@@ -355,7 +355,7 @@ class _FrameViewBase:
         self._guide_cursor = False
         self.setMouseTracking(True)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        self.setMinimumSize(160, 90)
+        self.setMinimumSize(scale.px(160), scale.px(90))
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
 
     def set_image(self, image: QImage | None, message: str = "", full: tuple[int, int] | None = None, par: float | None = None) -> None:
@@ -693,7 +693,7 @@ class TimecodeField(QLineEdit):
     def __init__(self, name: str, parent: QWidget | None = None) -> None:
         super().__init__("00:00:00:00", parent)
         self.setObjectName(f"{name}.timecode")
-        self.setFixedWidth(110)
+        self.setFixedWidth(scale.px(110))
         self.setFrame(False)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)  # never the window's first focus
         self._restyle()
@@ -2298,7 +2298,7 @@ class SourceDragButton(QToolButton):
         self.setAutoRaise(True)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setCursor(Qt.CursorShape.OpenHandCursor)
-        self.setFixedSize(30 if video and audio else 22, 22)
+        self.setFixedSize(scale.px(30) if video and audio else scale.px(22), scale.px(22))
         self._press: QPointF | None = None
 
     def paintEvent(self, e: QPaintEvent) -> None:
@@ -2342,7 +2342,7 @@ class WaveformView(QWidget):
         super().__init__(monitor)
         self.monitor = monitor
         self.setObjectName("source.waveform")
-        self.setMinimumHeight(40)
+        self.setMinimumHeight(scale.px(40))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self._press: QPointF | None = None
 

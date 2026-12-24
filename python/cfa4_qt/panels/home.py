@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, tr
+from ..design import scale
 
 GITHUB = "https://github.com/CFA4-video-editor/CinemaFundArchitecture4"
 ISSUES = "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/issues"
@@ -89,7 +90,7 @@ class HomePage(QScrollArea):
             b.setIconSize(QSize(48, 48))
             b.setText(f"{tr(title)}\n{tr(subtitle)}")
             b.setToolTip(tr(subtitle))
-            b.setMinimumSize(220, 130)
+            b.setMinimumSize(scale.px(220), scale.px(130))
             b.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             # egui's card: a filled rounded box, lighter under the pointer
             b.setStyleSheet("QToolButton { background: palette(button); border: none; border-radius: 8px; padding: 12px; }"

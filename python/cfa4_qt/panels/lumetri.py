@@ -136,7 +136,7 @@ class Slider(QWidget):
         self.label = label
         self.gradient = gradient
         self.setObjectName(f"lumetri.param.{pid}")
-        self.setFixedHeight(26)
+        self.setFixedHeight(scale.px(26))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.info: dict[str, Any] = {}
         self.value = 0.0
@@ -144,7 +144,7 @@ class Slider(QWidget):
         self.spin = HotSpin(self)
         self.spin.setObjectName(f"lumetri.param.{pid}.value")
         self.spin.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.spin.setFixedWidth(VALUE_W - 4)
+        self.spin.setFixedWidth(VALUE_W - scale.px(4))
         # a typed value applies at once; a scrub is sent like a drag of the track (one undo step)
         self.spin.edited.connect(self._edited)
         row = QHBoxLayout(self)
@@ -257,7 +257,7 @@ class ChannelButton(QToolButton):
         super().__init__(parent)
         self.color = color
         self.setCheckable(True)
-        self.setFixedSize(18, 18)
+        self.setFixedSize(scale.px(18), scale.px(18))
 
     def paintEvent(self, _e: QPaintEvent) -> None:
         p = QPainter(self)
@@ -289,7 +289,7 @@ class CurveEditor(QWidget):
         self.line: list[float] = []
         self.dragging: int | None = None
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.setMinimumWidth(80)
+        self.setMinimumWidth(scale.px(80))
 
     def set_curve(self, pid: str, color: QColor, info: dict[str, Any]) -> None:
         if pid != self.pid:
@@ -411,7 +411,7 @@ class ColorWheel(QWidget):
         self.offset = [0.0, 0.0]
         self.lightness = 0.0
         self.drag: str | None = None
-        self.setMinimumSize(60, 60)
+        self.setMinimumSize(scale.px(60), scale.px(60))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
     def set_values(self, offset: Any, lightness: Any) -> None:
@@ -512,7 +512,7 @@ class SectionHeader(QWidget):
         super().__init__(parent)
         self.title = title
         self.setObjectName(f"lumetri.section.{title}")
-        self.setFixedHeight(40)
+        self.setFixedHeight(scale.px(40))
         self.expanded = False
         self.on = True
 
@@ -679,7 +679,7 @@ class LumetriColorPanel(QWidget):
         h = QHBoxLayout(row)
         h.setContentsMargins(4, 2, 0, 2)
         text = QLabel(tr(label))
-        text.setFixedWidth(LABEL_W - 4)
+        text.setFixedWidth(LABEL_W - scale.px(4))
         text.setEnabled(False)
         combo = QComboBox(row)
         combo.setObjectName(f"lumetri.{key}")
@@ -809,11 +809,11 @@ class LumetriColorPanel(QWidget):
         ref_row = QHBoxLayout()
         ref_row.setContentsMargins(4, 2, 0, 2)
         text = QLabel(tr("Reference"))
-        text.setFixedWidth(LABEL_W - 4)
+        text.setFixedWidth(LABEL_W - scale.px(4))
         text.setEnabled(False)
         self.reference = QLineEdit("00:00:00:00")
         self.reference.setObjectName("lumetri.match.reference")
-        self.reference.setFixedWidth(96)
+        self.reference.setFixedWidth(scale.px(96))
         ref_row.addWidget(text)
         ref_row.addWidget(self.reference)
         ref_row.addStretch(1)

@@ -67,6 +67,7 @@ from .panels.export import ExportDialog
 from .panels.export_dialogs import EXPORT_DIALOGS, ExportSettingsDialog
 from .panels.fx_editor import FxEditor, target_key
 from .panels.home import HomePage
+from .design import scale
 from .panels.info import InfoPanel, MarkersPanel, MetadataPanel, NotesPanel
 from .panels.dcp_validation import DcpValidationDialog
 from .panels.kdm_dialog import KdmDialog
@@ -985,7 +986,7 @@ class MainWindow(QMainWindow):
             else:
                 bar = QWidget(dock)
                 bar.setObjectName(f"dock.{name}.{mode}")
-                bar.setFixedHeight(6 if mode == "grip" else 0)
+                bar.setFixedHeight(scale.px(6) if mode == "grip" else 0)
                 bar.setToolTip(tr(name))
                 dock.setTitleBarWidget(bar)
         dock_commands.add_menu_buttons(self)

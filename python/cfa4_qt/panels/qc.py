@@ -43,6 +43,7 @@ from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from ..design import content_panels as CP
+from ..design import scale
 
 JOB_POLL_MS = 400
 FRAME_WIDTH = 640  # the engine's thumbnail limit
@@ -191,7 +192,7 @@ class QcDialog(QDialog):
         self.profile_label.setObjectName("qc.profile")
         self.reasons = QListWidget(self)
         self.reasons.setObjectName("qc.reasons")
-        self.reasons.setMaximumHeight(110)
+        self.reasons.setMaximumHeight(scale.px(110))
         self.run_button = QPushButton(tr("Check Now"), self)
         self.run_button.setObjectName("qc.run")
         self.run_button.clicked.connect(self.run_check)

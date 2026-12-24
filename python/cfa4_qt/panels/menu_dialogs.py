@@ -47,6 +47,7 @@ from PySide6.QtWidgets import (
 from ..i18n import N_, fmt, tr
 from .clip_dialogs import ClipDialog, _num
 from ..design import content_panels as CP
+from ..design import scale
 
 # command -> (title, automation prefix, OK text)
 MENU_DIALOGS: dict[str, tuple[str, str, str]] = {
@@ -123,7 +124,7 @@ class MenuDialog(ClipDialog):
         self.status = status  # where a finished command says what it did (the status bar)
         self.result: QLabel | None = None
         super().__init__(parent, state, run)
-        self.setMinimumWidth(420)
+        self.setMinimumWidth(scale.px(420))
 
     def meta(self) -> tuple[str, str, str]:
         return MENU_DIALOGS.get(self.command, (self.command, "menuDialog", N_("OK")))
@@ -208,7 +209,7 @@ class MenuDialog(ClipDialog):
         row = self._row(label)
         b = QPushButton(self)
         b.setObjectName(f"{self.pre}.{key}")
-        b.setFixedSize(48, 22)
+        b.setFixedSize(scale.px(48), scale.px(22))
         hex_label = QLabel(self)
 
         def show() -> None:

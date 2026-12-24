@@ -33,6 +33,7 @@ from .. import theme
 from ..branding import logo_pixmap
 from ..i18n import fmt, tr
 from .home import GITHUB, ISSUES
+from ..design import scale
 
 LIST_HEIGHT = 360  # egui's LIST_HEIGHT: the window stays on screen
 
@@ -176,7 +177,7 @@ class AboutDialog(QDialog):
             b = QPushButton(label, page)
             b.setObjectName(f"about.{lid}")
             b.setToolTip(url)
-            b.setMinimumHeight(36 if primary else 28)
+            b.setMinimumHeight(scale.px(36) if primary else scale.px(28))
             b.setFlat(not primary)
             b.setDefault(primary)
             b.clicked.connect(lambda _c=False, u=url: self.open_url(u))
@@ -188,13 +189,13 @@ class AboutDialog(QDialog):
         lic.setStyleSheet(f"color: {theme.current().text_dim};")
         lay.addWidget(lic)
         lay.addStretch(1)
-        page.setMinimumWidth(380)
+        page.setMinimumWidth(scale.px(380))
         return page
 
     # ----- Contributors -----
     def _contributors_page(self) -> QWidget:
         page = QWidget(self)
-        page.setMinimumWidth(680)
+        page.setMinimumWidth(scale.px(680))
         bar = FlowLayout(spacing=6)
         bar.addWidget(QLabel(tr("Show"), page))
         self.name_buttons: dict[str, QToolButton] = {}
@@ -331,7 +332,7 @@ class AboutDialog(QDialog):
     # ----- Models -----
     def _models_page(self) -> QWidget:
         page = QWidget(self)
-        page.setMinimumWidth(680)
+        page.setMinimumWidth(scale.px(680))
         lay = QVBoxLayout(page)
         models = self.credits.models
         if not models:

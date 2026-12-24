@@ -196,7 +196,7 @@ class ThemePreview(QWidget):
     def __init__(self, tokens: theme.Tokens, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.t = tokens
-        self.setFixedHeight(128)
+        self.setFixedHeight(scale.px(128))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
     def paintEvent(self, _e: QPaintEvent) -> None:
@@ -304,7 +304,7 @@ class Swatch(QToolButton):
     def __init__(self, name: str, colour: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName(name)
-        self.setFixedSize(36, 20)
+        self.setFixedSize(scale.px(36), scale.px(20))
         self.colour = colour
         self.clicked.connect(self._pick)
         self.set_colour(colour)
@@ -498,7 +498,7 @@ class PreferencesDialog(QDialog):
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.Shape.NoFrame)
         self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFixedSize(PAGE_W, 600)
+        self.scroll.setFixedSize(PAGE_W, scale.px(600))
         body.addWidget(self.scroll)
         outer.addLayout(body)
         buttons = QHBoxLayout()
@@ -525,7 +525,7 @@ class PreferencesDialog(QDialog):
         b = QPushButton(text, self)
         b.setObjectName(name)
         b.setAutoDefault(False)
-        b.setMinimumSize(82, 30)
+        b.setMinimumSize(scale.px(82), scale.px(30))
         return b
 
     # ----- engine -----
@@ -571,7 +571,7 @@ class PreferencesDialog(QDialog):
             b.setCheckable(True)
             b.setFlat(True)
             b.setAutoDefault(False)
-            b.setFixedHeight(25)
+            b.setFixedHeight(scale.px(25))
             b.setToolTip(tr(str(c.get("title") or cid)))
             indent = 20 if group is not None else 8
             b.setStyleSheet(f"QPushButton {{ text-align: left; padding-left: {indent}px; border: none; }}"
@@ -588,7 +588,7 @@ class PreferencesDialog(QDialog):
         gid = str(group.get("id") or "")
         label = QLabel(tr(str(group.get("title") or gid)), self.list_box)
         label.setObjectName(f"settings.group.{gid}")
-        label.setFixedHeight(25)
+        label.setFixedHeight(scale.px(25))
         label.setStyleSheet(f"padding-left: 8px; font-weight: bold; color: {theme.current().text_dim};")
         self.list_layout.insertWidget(self.list_layout.count() - 1, label)
 
@@ -852,7 +852,7 @@ class PreferencesDialog(QDialog):
         elif t == "label":
             h.addWidget(field_label(label, row, self.label_w))
             swatch = QLabel(row)
-            swatch.setFixedSize(14, 14)
+            swatch.setFixedSize(scale.px(14), scale.px(14))
 
             def paint_swatch(swatch: QLabel = swatch, key: str = key) -> None:
                 name = choice_text(get(self.values, key))
@@ -953,7 +953,7 @@ class PreferencesDialog(QDialog):
             s.setValue(max(lo, min(hi, value)))
             s.valueChanged.connect(lambda v, key=key: self.set_value(key, float(v)))
         s.setObjectName(f"settings.{key}")
-        s.setFixedWidth(84)
+        s.setFixedWidth(scale.px(84))
         s.setKeyboardTracking(False)
         return s
 
@@ -992,7 +992,7 @@ class PreferencesDialog(QDialog):
         swatch = Swatch(f"settings.{key}", choice_text(get(self.values, key)), box)
         hexe = QLineEdit(choice_text(get(self.values, key)), box)
         hexe.setObjectName(f"settings.{key}.hex")
-        hexe.setFixedWidth(76)
+        hexe.setFixedWidth(scale.px(76))
         hexe.setStyleSheet("font-family: monospace;")
 
         def picked(s: str) -> None:
@@ -1270,7 +1270,7 @@ class PreferencesDialog(QDialog):
 
     def _label_colors(self, parent: QWidget) -> QWidget:
         box = QGroupBox(tr("Label Colors"), parent)
-        box.setFixedWidth(250)
+        box.setFixedWidth(scale.px(250))
         grid = QGridLayout(box)
         grid.setHorizontalSpacing(10)
         grid.setVerticalSpacing(5)
@@ -1279,7 +1279,7 @@ class PreferencesDialog(QDialog):
             nk, ck = f"labels.colors.{lid}.name", f"labels.colors.{lid}.color"
             edit = QLineEdit(choice_text(get(self.values, nk)), box)
             edit.setObjectName(f"settings.{nk}")
-            edit.setFixedWidth(136)
+            edit.setFixedWidth(scale.px(136))
             edit.textEdited.connect(lambda s, nk=nk: self.set_value(nk, s))
             grid.addWidget(edit, i, 0)
             sw = Swatch(f"settings.{ck}", choice_text(get(self.values, ck)), box)
@@ -1956,7 +1956,7 @@ class PreferencesDialog(QDialog):
         log.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
         log.setMaximumBlockCount(self.MONITOR_LINES)
         log.setStyleSheet("font-family: monospace;")
-        log.setMinimumHeight(180)
+        log.setMinimumHeight(scale.px(180))
         log.setPlaceholderText(tr("Press Start Monitor, then move a control."))
         log.setPlainText("\n".join(self.monitor_lines))
         v.addWidget(log)
@@ -2171,7 +2171,7 @@ class PreferencesDialog(QDialog):
         combo.setCurrentIndex(i)
         if modified:
             combo.setItemText(i, fmt("{name} (Modified)", name=current))
-        combo.setFixedWidth(150)
+        combo.setFixedWidth(scale.px(150))
 
         def pick(p: dict[str, Any] | None) -> None:
             if p is None:

@@ -64,6 +64,7 @@ from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
 from .fx_editor import HAS_EDITOR
 from ..design import content_panels as CP
+from ..design import scale
 
 TEXT_LAYER = "graphic_text"  # cfa4_project::graphic::TEXT_LAYER
 # a pause longer than this starts a new undo step for the next change of the same value
@@ -450,7 +451,7 @@ class ParamRow(LinedRow):
         self.graph_twirl.setAutoRaise(True)
         self.graph_twirl.setText("▸")
         self.graph_twirl.setToolTip(tr("Show graphs"))
-        self.graph_twirl.setFixedWidth(14)
+        self.graph_twirl.setFixedWidth(scale.px(14))
         policy = self.graph_twirl.sizePolicy()
         policy.setRetainSizeWhenHidden(True)
         self.graph_twirl.setSizePolicy(policy)
@@ -470,7 +471,7 @@ class ParamRow(LinedRow):
         self.stopwatch.clicked.connect(self._toggle_animation)
         label = QLabel(tr(str(info.get("label") or self.id)), self)
         label.setToolTip(label.text())
-        label.setMinimumWidth(40)
+        label.setMinimumWidth(scale.px(40))
         label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         unit = str(info.get("unit") or "")
         self.editor: QWidget
@@ -525,7 +526,7 @@ class ParamRow(LinedRow):
             self.editor = note
         self.editor.setObjectName(f"{name}.value")
         if not self.spins:
-            self.editor.setMinimumWidth(56)
+            self.editor.setMinimumWidth(scale.px(56))
             self.editor.setSizePolicy(QSizePolicy.Policy.Ignored, self.editor.sizePolicy().verticalPolicy())
         self.prev_key = self._nav_button("◀", N_("Go to Previous Keyframe"), f"{name}.prevKeyframe", self._prev)
         self.add_key = self._nav_button("◇", N_("Add/Remove Keyframe"), f"{name}.keyframe", self._add_remove)
@@ -608,7 +609,7 @@ class ParamRow(LinedRow):
         b.setText(text)
         b.setToolTip(tr(tip))
         b.setAutoRaise(True)
-        b.setFixedWidth(18)
+        b.setFixedWidth(scale.px(18))
         # hidden while the parameter is not animated, keeping its place so values line up
         policy = b.sizePolicy()
         policy.setRetainSizeWhenHidden(True)
@@ -907,7 +908,7 @@ class MaskHeader(LinedRow):
         self.name.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.mode = QComboBox(self)
         self.mode.setObjectName(f"{name}.mode")
-        self.mode.setFixedWidth(96)
+        self.mode.setFixedWidth(scale.px(96))
         for label in MASK_MODES:
             self.mode.addItem(tr(label), label)
         self.mode.activated.connect(lambda i: panel.send("masks.set", {**self.target(), "mode": MASK_MODES[i]}))
@@ -1565,7 +1566,7 @@ class Ruler(QWidget):
         super().__init__(parent)
         self.panel = panel
         self.setObjectName("effectControls.ruler")
-        self.setFixedHeight(RULER_H + 4 + CLIP_BAR_H)
+        self.setFixedHeight(RULER_H + scale.px(4) + CLIP_BAR_H)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
     def lane_range(self) -> tuple[float, float]:
@@ -1718,7 +1719,7 @@ class SavePresetDialog(QDialog):
         v.addWidget(QLabel(tr("Description:"), self))
         self.description = QPlainTextEdit(self)
         self.description.setObjectName("savePreset.description")
-        self.description.setFixedHeight(70)
+        self.description.setFixedHeight(scale.px(70))
         v.addWidget(self.description)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, self)
         self.ok = buttons.button(QDialogButtonBox.StandardButton.Ok)
@@ -1802,7 +1803,7 @@ class EffectControlsPanel(QWidget):
         self.sequence_tab.setObjectName("effectControls.sequenceTab")
         for pill in (self.source_tab, self.sequence_tab):
             pill.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
-            pill.setFixedHeight(24)
+            pill.setFixedHeight(scale.px(24))
             ph.addWidget(pill, 1)
         self.ruler = Ruler(self, self.header)
         hh.addWidget(self.pills)

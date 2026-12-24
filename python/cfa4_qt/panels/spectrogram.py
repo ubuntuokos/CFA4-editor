@@ -18,6 +18,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVB
 
 from ..design import content_panels as CP
 from ..i18n import tr
+from ..design import scale
 
 MAX_FRAMES = 128
 MAX_BINS = 1025
@@ -48,7 +49,7 @@ class SpectrogramView(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("spectrogram.view")
-        self.setMinimumSize(160, 80)
+        self.setMinimumSize(scale.px(160), scale.px(80))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.frames: list[list[float]] = []
 

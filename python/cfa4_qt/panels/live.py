@@ -37,6 +37,7 @@ from ..engine import EngineClient
 from ..i18n import N_, tr
 from .credits import SHEET_FILTER, format_seconds
 from ..design import content_panels as CP
+from ..design import scale
 
 AUDIO_MODES = (("embedded", N_("In the page (OBS takes it from the Browser Source)")), ("separate", N_("Separate (a media source in OBS)")), ("ignore", N_("No sound")))
 # the program moves this often at most (ms); a frame that takes longer only slows it down
@@ -76,7 +77,7 @@ class Monitor(QLabel):
         super().__init__(parent)
         self.setObjectName(name)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.setMinimumSize(MONITOR_WIDTH // 2, MONITOR_WIDTH * 9 // 32)
+        self.setMinimumSize(MONITOR_WIDTH // scale.px(2), MONITOR_WIDTH * scale.px(9) // scale.px(32))
         self.setStyleSheet(f"background: {CP.LIVE_BG}; color: {CP.LIVE_TEXT};")
         self.pixmap_: QPixmap | None = None
 
@@ -158,7 +159,7 @@ class LiveDialog(QDialog):
             b = QPushButton(tr(label), self)
             b.setObjectName(f"live.button.{cid.removeprefix('live.')}")
             b.setToolTip(tr(tip))
-            b.setMinimumHeight(40)
+            b.setMinimumHeight(scale.px(40))
             b.clicked.connect(lambda _c=False, c=cid: self.run(c))
             controls.addWidget(b)
             self.buttons[cid] = b
@@ -223,7 +224,7 @@ class LiveDialog(QDialog):
         top = QHBoxLayout()
         left_w = QWidget(self)
         left_w.setLayout(left)
-        left_w.setMaximumWidth(420)
+        left_w.setMaximumWidth(scale.px(420))
         top.addWidget(left_w)
         right = QVBoxLayout()
         right.addLayout(monitors, 1)

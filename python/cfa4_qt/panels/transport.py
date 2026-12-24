@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QMenu, QToolButton, QWidget
 
 from ..i18n import N_, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 BUTTON = 28  # egui's TRANSPORT_BUTTON
 ICON = 18
@@ -190,7 +191,7 @@ class TransportBar(QWidget):
     def __init__(self, prefix: str, defs: tuple[TransportDef, ...], hidden: list[str], parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName(f"{prefix}.transport")
-        self.setFixedHeight(BUTTON + 6)
+        self.setFixedHeight(BUTTON + scale.px(6))
         self.prefix = prefix
         self.defs = defs
         self.hidden = list(hidden)
@@ -223,7 +224,7 @@ class TransportBar(QWidget):
         self.editor.setObjectName(f"{prefix}.transport.editor")
         self.editor.setIcon(transport_icon("plus", QColor(CP.DIM_GREY)))
         self.editor.setToolTip(tr("Button Editor"))
-        self.editor.setFixedSize(22, 22)
+        self.editor.setFixedSize(scale.px(22), scale.px(22))
         self.editor.setAutoRaise(True)
         self.editor.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.editor.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)

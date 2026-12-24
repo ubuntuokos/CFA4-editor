@@ -48,6 +48,7 @@ from ..timecode import TICKS_PER_SECOND
 from .credits_messages import note_text
 from .credits_templates import TemplateBrowser
 from .credits_workspace import PropertiesPanel, TimelineStrip, block_label
+from ..design import scale
 
 SHEET_FILTER = N_("Spreadsheets, credits files and Cinecred projects (*.ods *.xlsx *.csv *.tsv *.txt *.cfa4credits Styling.toml)")
 CREDITS_FILE_FILTER = N_("CFA4 credits file (*.cfa4credits)")
@@ -306,7 +307,7 @@ class CreditsDialog(QDialog):
         self.total.setObjectName("credits.total")
         self.warnings = QListWidget(self)
         self.warnings.setObjectName("credits.warnings")
-        self.warnings.setMaximumHeight(140)
+        self.warnings.setMaximumHeight(scale.px(140))
         self.warnings.setWordWrap(True)
         self.check_summary = QLabel(self)
         self.check_summary.setObjectName("credits.checkSummary")
@@ -328,7 +329,7 @@ class CreditsDialog(QDialog):
         self.picture = QLabel(self)
         self.picture.setObjectName("credits.picture")
         self.picture.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.picture.setMinimumSize(PREVIEW_WIDTH // 2, PREVIEW_WIDTH * 9 // 32)
+        self.picture.setMinimumSize(PREVIEW_WIDTH // scale.px(2), PREVIEW_WIDTH * scale.px(9) // scale.px(32))
         self.picture.setStyleSheet(f"background: {CP.CREDITS_PICTURE_BG}; color: {CP.CREDITS_PICTURE_TEXT};")
         self.position = QSlider(Qt.Orientation.Horizontal, self)
         self.position.setObjectName("credits.position")

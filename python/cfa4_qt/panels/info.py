@@ -208,7 +208,7 @@ class MarkersPanel(QWidget):
         for name in MARKER_FILTER:
             b = QToolButton(self)
             b.setObjectName(f"markers.filter.{name}")
-            b.setFixedSize(18, 18)
+            b.setFixedSize(scale.px(18), scale.px(18))
             b.setCheckable(True)
             b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             b.setToolTip(fmt("Show or hide {color} markers", color=tr(name)))

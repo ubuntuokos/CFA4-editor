@@ -45,6 +45,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 MATCH = [
     ("fileName", N_("File Name")),
@@ -185,7 +186,7 @@ class LinkMediaDialog(_Dialog):
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.verticalHeader().hide()
         self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        self.table.setMaximumHeight(200)
+        self.table.setMaximumHeight(scale.px(200))
         self.table.currentCellChanged.connect(lambda r, _c, _pr, _pc: self._pick_row(r))
         self.lay.addWidget(self.table)
         match = QHBoxLayout()
@@ -229,13 +230,13 @@ class LinkMediaDialog(_Dialog):
         left.addWidget(self.none)
         self.list = QListWidget(self)
         self.list.setObjectName("linkMedia.candidates")
-        self.list.setMaximumHeight(108)
+        self.list.setMaximumHeight(scale.px(108))
         self.list.currentRowChanged.connect(lambda _r: self._show_candidate())
         left.addWidget(self.list)
         found.addLayout(left, 1)
         self.preview = QLabel(tr("Preview"), self)
         self.preview.setObjectName("linkMedia.preview")
-        self.preview.setFixedSize(192, 108)
+        self.preview.setFixedSize(scale.px(192), scale.px(108))
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.preview.setStyleSheet(f"background: {CP.PREVIEW_PLACEHOLDER_BG}; color: {CP.GREY_LABEL_FALLBACK};")
         found.addWidget(self.preview)
@@ -443,7 +444,7 @@ class CreateProxiesDialog(_Dialog):
         self.destination = QLineEdit(self)
         self.destination.setObjectName("proxies.destination")
         self.destination.setPlaceholderText(tr("Next to the original media, in a Proxies folder"))
-        self.destination.setMinimumWidth(320)
+        self.destination.setMinimumWidth(scale.px(320))
         row.addWidget(self.destination, 1)
         row.addWidget(self.button("proxies.browse", N_("Browse…"), lambda: self.browse_folder(self.destination)))
         self.lay.addLayout(row)
@@ -551,7 +552,7 @@ class ProjectManagerDialog(_Dialog):
         row = QHBoxLayout()
         self.destination = QLineEdit(destination, self)
         self.destination.setObjectName("pm.destination")
-        self.destination.setMinimumWidth(360)
+        self.destination.setMinimumWidth(scale.px(360))
         self.destination.textChanged.connect(lambda _t: self._update_ok())
         row.addWidget(self.destination, 1)
         row.addWidget(self.button("pm.browse", N_("Browse…"), lambda: self.browse_folder(self.destination)))

@@ -61,10 +61,10 @@ class TimelineZoomBar(QWidget):
 
     # ----- geometry -----
     def bar_rect(self) -> QRectF:
-        from .timeline import HEADER_W
+        from .timeline import HEADER_W, z
 
         right = float(self.canvas.width())
-        return QRectF(float(HEADER_W), 2.0, max(0.0, right - HEADER_W), ZOOM_BAR_H - 4.0)
+        return QRectF(float(z(HEADER_W)), 2.0, max(0.0, right - z(HEADER_W)), ZOOM_BAR_H - 4.0)
 
     def _view(self) -> tuple[float, float, float, float]:
         """(sequence seconds, scroll seconds, pixels per second, seconds in view)."""

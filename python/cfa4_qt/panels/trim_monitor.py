@@ -91,10 +91,10 @@ class TrimPicture(QWidget):
         self.setCursor(Qt.CursorShape.SizeHorCursor)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         if which == "roll":
-            self.setFixedWidth(14)
+            self.setFixedWidth(scale.px(14))
         else:
             self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-            self.setMinimumSize(80, 45)
+            self.setMinimumSize(scale.px(80), scale.px(45))
 
     def drag_frames(self) -> int:
         return round(self._dx / PX_PER_FRAME)

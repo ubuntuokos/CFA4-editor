@@ -78,6 +78,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..design import content
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from .media_browser import FILES_MIME, dropped_files
@@ -1049,7 +1050,7 @@ class PreviewArea(QWidget):
         super().__init__(view)
         self.view = view
         self.row: dict[str, Any] | None = None
-        self.setFixedHeight(92)
+        self.setFixedHeight(scale.px(92))
 
     def paintEvent(self, _e: Any) -> None:
         p = QPainter(self)
@@ -1258,7 +1259,7 @@ class BinView(QWidget):
         self.size_slider.setObjectName(f"{prefix}.iconSize")
         self.size_slider.setRange(MIN_ICON, MAX_ICON)
         self.size_slider.setToolTip(tr("Zoom"))
-        self.size_slider.setMaximumWidth(120)
+        self.size_slider.setMaximumWidth(scale.px(120))
         self.size_slider.valueChanged.connect(self._size_changed)
         self.size_slider.sliderReleased.connect(self._size_released)
         foot.addWidget(self.size_slider)
