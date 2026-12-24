@@ -6841,7 +6841,6 @@ export.summary	Low	తక్కువ
 	Chroma subsampling	రంగు సబ్‌శాంప్లింగ్ (chroma)
 	Alpha channel	ఆల్ఫా ఛానెల్
 	Audio codecs	ఆడియో కోడెక్‌లు
-	Sample rate (Hz)	శాంప్లింగ్ రేట్ (Hz)
 	True peak at most (dBTP)	నిజమైన శిఖరం గరిష్ఠంగా (dBTP)
 	Programme loudness (LUFS)	కార్యక్రమ శబ్దం (LUFS)
 	A file with decode errors always fails.	డీకోడింగ్ లోపాలున్న ఫైల్ ఎల్లప్పుడూ విఫలమవుతుంది.

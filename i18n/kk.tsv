@@ -6898,7 +6898,6 @@ export.summary	Low	төмен
 	Chroma subsampling	Түстің төмен іріктелуі (chroma)
 	Alpha channel	Альфа арна
 	Audio codecs	Аудиокодектер
-	Sample rate (Hz)	Іріктеу жиілігі (Hz)
 	True peak at most (dBTP)	Нақты шың ең көбі (dBTP)
 	Programme loudness (LUFS)	Бағдарламаның қаттылығы (LUFS)
 	A file with decode errors always fails.	Декодтау қателері бар файл әрқашан өтпейді.

@@ -6890,7 +6890,6 @@
 	Chroma subsampling	크로마 서브샘플링
 	Alpha channel	알파 채널
 	Audio codecs	오디오 코덱
-	Sample rate (Hz)	샘플레이트(Hz)
 	True peak at most (dBTP)	트루 피크 최대(dBTP)
 	Programme loudness (LUFS)	프로그램 음량(LUFS)
 	A file with decode errors always fails.	디코딩 오류가 있는 파일은 항상 불합격입니다.
