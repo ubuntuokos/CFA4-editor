@@ -6692,3 +6692,11 @@ export.summary	Low	düşük
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: saat kayması {ppm} ppm, {minutes} dk içinde {ms} ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: kayma sabit değil ({times} sn civarı), bu yüzden otomatik düzeltilmiyor
 	Analyzing audio…	Ses çözümleniyor…
+	Review Notes	İnceleme Notları
+	Add Review Note	İnceleme Notu Ekle
+	List Review Notes	İnceleme Notlarını Listele
+	Remove Review Note	İnceleme Notunu Kaldır
+	Write a note for this range…	Bu aralık için bir not yazın…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	İnceleme notu yok. Not, giriş/çıkış aralığına ya da oynatma kafasındaki kareye aittir.
+	Review notes are not saved with the project.	İnceleme notları projeyle birlikte kaydedilmez.
+	{note} (changed since the note was made)	{note} (not oluşturulduktan sonra değişti)

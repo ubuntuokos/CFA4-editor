@@ -154,6 +154,7 @@ pub mod surface_profile;
 pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
+pub mod tacks;
 pub mod task_host;
 pub mod timecode_sync;
 pub mod track_apply;
@@ -637,6 +638,8 @@ pub struct Session {
     pub external_approvals: external_approval::Approvals,
     /// Prepared E1 edit plans waiting for `plan.commit` or `plan.discard` (memory only).
     pub prepared_plans: plan::PlanStore,
+    /// Review notes on time ranges (`tack.*`); memory only, gone with the project.
+    pub tacks: tacks::TackBook,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
@@ -807,6 +810,7 @@ impl Session {
             external_log_path: None,
             external_approvals: Default::default(),
             prepared_plans: Default::default(),
+            tacks: Default::default(),
             expr_trust: Default::default(),
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
@@ -1972,6 +1976,8 @@ mod stored_paths_tests;
 mod styles_tests;
 #[cfg(test)]
 mod sync_drift_tests;
+#[cfg(test)]
+mod tacks_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

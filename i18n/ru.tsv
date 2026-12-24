@@ -6674,3 +6674,11 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	Review Notes	Заметки проверки
+	Add Review Note	Добавить заметку проверки
+	List Review Notes	Список заметок проверки
+	Remove Review Note	Удалить заметку проверки
+	Write a note for this range…	Напишите заметку к этому диапазону…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нет заметок проверки. Заметка относится к диапазону между точками входа и выхода или к кадру у указателя воспроизведения.
+	Review notes are not saved with the project.	Заметки проверки не сохраняются вместе с проектом.
+	{note} (changed since the note was made)	{note} (изменено после создания заметки)

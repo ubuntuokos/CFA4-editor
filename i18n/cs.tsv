@@ -6691,3 +6691,11 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+	Review Notes	Poznámky ke kontrole
+	Add Review Note	Přidat poznámku ke kontrole
+	List Review Notes	Vypsat poznámky ke kontrole
+	Remove Review Note	Odebrat poznámku ke kontrole
+	Write a note for this range…	Napište poznámku k tomuto rozsahu…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
+	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
+	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)

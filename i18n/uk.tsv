@@ -6674,3 +6674,11 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+	Review Notes	Нотатки перевірки
+	Add Review Note	Додати нотатку перевірки
+	List Review Notes	Список нотаток перевірки
+	Remove Review Note	Вилучити нотатку перевірки
+	Write a note for this range…	Напишіть нотатку до цього діапазону…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Немає нотаток перевірки. Нотатка стосується діапазону між точками входу й виходу або кадру біля головки відтворення.
+	Review notes are not saved with the project.	Нотатки перевірки не зберігаються разом із проєктом.
+	{note} (changed since the note was made)	{note} (змінено після створення нотатки)

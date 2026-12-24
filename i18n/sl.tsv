@@ -6694,3 +6694,11 @@ export.summary	Low	nizka
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
+	Review Notes	Opombe pregleda
+	Add Review Note	Dodaj opombo pregleda
+	List Review Notes	Seznam opomb pregleda
+	Remove Review Note	Odstrani opombo pregleda
+	Write a note for this range…	Napišite opombo za ta obseg…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ni opomb pregleda. Opomba se nanaša na obseg med vhodno in izhodno točko ali na sličico pri predvajalni glavi.
+	Review notes are not saved with the project.	Opombe pregleda se ne shranijo s projektom.
+	{note} (changed since the note was made)	{note} (spremenjeno od nastanka opombe)

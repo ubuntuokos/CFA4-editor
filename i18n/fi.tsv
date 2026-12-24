@@ -6693,3 +6693,11 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+	Review Notes	Tarkistusmuistiinpanot
+	Add Review Note	Lisää tarkistusmuistiinpano
+	List Review Notes	Luettele tarkistusmuistiinpanot
+	Remove Review Note	Poista tarkistusmuistiinpano
+	Write a note for this range…	Kirjoita muistiinpano tälle välille…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
+	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
+	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)

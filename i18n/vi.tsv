@@ -6691,3 +6691,11 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+	Review Notes	Ghi chú duyệt
+	Add Review Note	Thêm ghi chú duyệt
+	List Review Notes	Liệt kê ghi chú duyệt
+	Remove Review Note	Xóa ghi chú duyệt
+	Write a note for this range…	Viết ghi chú cho đoạn này…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Chưa có ghi chú duyệt. Ghi chú gắn với đoạn từ điểm vào đến điểm ra, hoặc với khung hình tại đầu phát.
+	Review notes are not saved with the project.	Ghi chú duyệt không được lưu cùng dự án.
+	{note} (changed since the note was made)	{note} (đã thay đổi kể từ khi tạo ghi chú)

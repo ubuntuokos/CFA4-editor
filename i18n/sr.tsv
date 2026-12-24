@@ -6691,3 +6691,11 @@ export.summary	Low	низак
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: одступање сата {ppm} ppm, {ms} ms током {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: одступање није стално (око {times} s), па се не исправља аутоматски
 	Analyzing audio…	Анализа звука…
+	Review Notes	Белешке прегледа
+	Add Review Note	Додај белешку прегледа
+	List Review Notes	Списак бележака прегледа
+	Remove Review Note	Уклони белешку прегледа
+	Write a note for this range…	Напишите белешку за овај опсег…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нема бележака прегледа. Белешка се односи на опсег улазне и излазне тачке или на фрејм код главе за репродукцију.
+	Review notes are not saved with the project.	Белешке прегледа се не чувају са пројектом.
+	{note} (changed since the note was made)	{note} (промењено од прављења белешке)

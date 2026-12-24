@@ -6691,3 +6691,11 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	Review Notes	Revisienotities
+	Add Review Note	Revisienotitie toevoegen
+	List Review Notes	Revisienotities tonen
+	Remove Review Note	Revisienotitie verwijderen
+	Write a note for this range…	Schrijf een notitie bij dit bereik…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Geen revisienotities. Een notitie hoort bij het in/uit-bereik of bij het frame op de afspeelkop.
+	Review notes are not saved with the project.	Revisienotities worden niet met het project opgeslagen.
+	{note} (changed since the note was made)	{note} (gewijzigd sinds de notitie is gemaakt)

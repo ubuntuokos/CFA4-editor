@@ -5820,7 +5820,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():
@@ -16870,3 +16870,30 @@ def test_export_hardware_options_follow_the_gpu_caps(app):
     patch = rows.patch({"hwBFrameRefs", "hwTemporalFilter"}, {"hwBFrameRefs": True, "hwTemporalFilter": True})
     assert patch == {"hardwareTuning": {"hierarchicalB": True, "temporalFilter": True}}
     dlg.deleteLater()
+
+
+def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
+    """CFA4-FINAL-PLAN F4 (W-1): the panel adds a note through the engine, lists it and removes it."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None, 60_000)
+        panel = win.review_notes
+        win.docks["Review Notes"].show()
+        win.docks["Review Notes"].raise_()
+        assert wait_until(app, panel.isVisible)
+        panel.text.setText("too dark?")
+        panel.add_button.click()
+        assert wait_until(app, lambda: panel.list.count() == 1)
+        assert panel.list.item(0).text().endswith("Note: too dark?")
+        panel.list.setCurrentRow(0)
+        panel.remove_button.click()
+        assert wait_until(app, lambda: panel.list.count() == 0)
+    finally:
+        engine.stop()
+        win.close()

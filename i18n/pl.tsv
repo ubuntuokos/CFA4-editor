@@ -6691,3 +6691,11 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
 	Analyzing audio…	Analizowanie dźwięku…
+	Review Notes	Uwagi z przeglądu
+	Add Review Note	Dodaj uwagę z przeglądu
+	List Review Notes	Wyświetl uwagi z przeglądu
+	Remove Review Note	Usuń uwagę z przeglądu
+	Write a note for this range…	Napisz uwagę do tego zakresu…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Brak uwag z przeglądu. Uwaga dotyczy zakresu od punktu wejścia do wyjścia albo klatki przy głowicy odtwarzania.
+	Review notes are not saved with the project.	Uwagi z przeglądu nie są zapisywane z projektem.
+	{note} (changed since the note was made)	{note} (zmienione od czasu dodania uwagi)

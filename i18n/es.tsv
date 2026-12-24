@@ -6698,3 +6698,11 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+	Review Notes	Notas de revisión
+	Add Review Note	Añadir nota de revisión
+	List Review Notes	Listar notas de revisión
+	Remove Review Note	Quitar nota de revisión
+	Write a note for this range…	Escribe una nota para este intervalo…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	No hay notas de revisión. Una nota corresponde al intervalo de entrada/salida o al fotograma del cabezal de reproducción.
+	Review notes are not saved with the project.	Las notas de revisión no se guardan con el proyecto.
+	{note} (changed since the note was made)	{note} (ha cambiado desde que se creó la nota)

@@ -37,6 +37,7 @@ The engine runs the dry copy, the one undo step, save/reload and the source-medi
 
 | Item | Why | Where it goes |
 |---|---|---|
+| — (done) | Tacks are wired into the editor: `tack.add` / `tack.list` / `tack.remove` (`crates/engine/src/tacks.rs`) and the Qt6 Review Notes panel; session memory only | – |
 | `command_batch` `atomic: true` | E1 commands exist; the batch flag is a separate step | later E1 follow-up |
 | implementation of `TimelineAdapter` in the editor | needs the engine adapter | after E1 |
 | two copies of `ApprovalStatus` (here and in `cfa4-recipe`) | `cfa4-recipe` is in an open pull request (R1.5: no building on it) | after the F1 merge: `cfa4-recipe` re-exports this one |

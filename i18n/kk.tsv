@@ -6693,3 +6693,11 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	Review Notes	Тексеру жазбалары
+	Add Review Note	Тексеру жазбасын қосу
+	List Review Notes	Тексеру жазбаларының тізімі
+	Remove Review Note	Тексеру жазбасын жою
+	Write a note for this range…	Осы аралыққа жазба жазыңыз…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Тексеру жазбалары жоқ. Жазба кіру/шығу аралығына немесе ойнату басындағы кадрға қатысты болады.
+	Review notes are not saved with the project.	Тексеру жазбалары жобамен бірге сақталмайды.
+	{note} (changed since the note was made)	{note} (жазба жасалғаннан кейін өзгерген)

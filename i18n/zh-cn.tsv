@@ -6671,3 +6671,11 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
 	Analyzing audio…	正在分析音频…
+	Review Notes	审阅备注
+	Add Review Note	添加审阅备注
+	List Review Notes	列出审阅备注
+	Remove Review Note	移除审阅备注
+	Write a note for this range…	为此范围写一条备注…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	没有审阅备注。备注属于入点与出点之间的范围，或播放指示器处的帧。
+	Review notes are not saved with the project.	审阅备注不会随项目保存。
+	{note} (changed since the note was made)	{note}（添加备注后内容已更改）

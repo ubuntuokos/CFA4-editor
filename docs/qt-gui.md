@@ -182,6 +182,15 @@ at the source playhead unless a time is given, in media time. A source picture c
 decoder by whole-number decimation, so it is at least the asked size, not exactly it; the
 source sound is the media's own stream as stereo at `sampleRate` (default 48 000).
 
+## Review Notes
+
+Window ▸ Review Notes lists the active sequence's review notes (Tacks, CFA4-FINAL-PLAN F4, W-1):
+a note, question or error on a time range. Add takes the In/Out range, or the frame at the
+playhead. A click goes to the range. A note follows its clip when the clip moves, and is marked
+once the range plays differently. Notes are not markers: they are not saved with the project,
+not exported and not undo steps. Agents use the same commands (`tack.add`, `tack.list`,
+`tack.remove`).
+
 ## Known Qt issues
 
 Checked 2026-10-24 with PySide6 6.10.2, 6.10.3, 6.11.2 and 6.12.0 (offscreen and minimal

@@ -6699,3 +6699,11 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+	Review Notes	Catatan Peninjauan
+	Add Review Note	Tambah Catatan Peninjauan
+	List Review Notes	Daftar Catatan Peninjauan
+	Remove Review Note	Hapus Catatan Peninjauan
+	Write a note for this range…	Tulis catatan untuk rentang ini…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Belum ada catatan peninjauan. Catatan berlaku untuk rentang In/Out, atau untuk frame pada playhead.
+	Review notes are not saved with the project.	Catatan peninjauan tidak disimpan bersama proyek.
+	{note} (changed since the note was made)	{note} (berubah sejak catatan dibuat)

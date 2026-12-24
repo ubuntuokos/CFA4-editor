@@ -6694,3 +6694,11 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	Review Notes	Peržiūros pastabos
+	Add Review Note	Pridėti peržiūros pastabą
+	List Review Notes	Išvardyti peržiūros pastabas
+	Remove Review Note	Pašalinti peržiūros pastabą
+	Write a note for this range…	Parašykite pastabą šiam intervalui…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Peržiūros pastabų nėra. Pastaba priskiriama įėjimo ir išėjimo taškų intervalui arba kadrui ties atkūrimo galvute.
+	Review notes are not saved with the project.	Peržiūros pastabos neįrašomos su projektu.
+	{note} (changed since the note was made)	{note} (pakeista po pastabos sukūrimo)

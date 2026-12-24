@@ -6700,3 +6700,11 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	Review Notes	レビューメモ
+	Add Review Note	レビューメモを追加
+	List Review Notes	レビューメモを一覧表示
+	Remove Review Note	レビューメモを削除
+	Write a note for this range…	この範囲のメモを入力…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
+	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
+	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）

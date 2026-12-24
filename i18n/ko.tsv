@@ -6685,3 +6685,11 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: 클록 드리프트 {ppm} ppm, {minutes}분 동안 {ms}ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: 드리프트가 일정하지 않아({times}초 부근) 자동으로 보정하지 않습니다
 	Analyzing audio…	오디오 분석 중…
+	Review Notes	검토 메모
+	Add Review Note	검토 메모 추가
+	List Review Notes	검토 메모 목록
+	Remove Review Note	검토 메모 제거
+	Write a note for this range…	이 구간에 대한 메모 작성…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	검토 메모가 없습니다. 메모는 시작/끝 지점 구간 또는 재생 헤드 위치의 프레임에 붙습니다.
+	Review notes are not saved with the project.	검토 메모는 프로젝트에 저장되지 않습니다.
+	{note} (changed since the note was made)	{note} (메모 작성 후 변경됨)

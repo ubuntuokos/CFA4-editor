@@ -6696,3 +6696,11 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name} : dérive d’horloge {ppm} ppm, {ms} ms sur {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name} : la dérive n’est pas constante (vers {times} s), elle n’est donc pas corrigée automatiquement
 	Analyzing audio…	Analyse de l’audio…
+	Review Notes	Notes de relecture
+	Add Review Note	Ajouter une note de relecture
+	List Review Notes	Lister les notes de relecture
+	Remove Review Note	Supprimer la note de relecture
+	Write a note for this range…	Écrivez une note pour cette plage…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Aucune note de relecture. Une note porte sur la plage d’entrée/sortie ou sur l’image à la tête de lecture.
+	Review notes are not saved with the project.	Les notes de relecture ne sont pas enregistrées avec le projet.
+	{note} (changed since the note was made)	{note} (modifié depuis la création de la note)

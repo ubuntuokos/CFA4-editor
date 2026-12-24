@@ -6693,3 +6693,11 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+	Review Notes	Gennemgangsnoter
+	Add Review Note	Tilføj gennemgangsnote
+	List Review Notes	Vis gennemgangsnoter
+	Remove Review Note	Fjern gennemgangsnote
+	Write a note for this range…	Skriv en note til dette område…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ingen gennemgangsnoter. En note hører til ind/ud-området eller til billedet ved afspilningshovedet.
+	Review notes are not saved with the project.	Gennemgangsnoter gemmes ikke med projektet.
+	{note} (changed since the note was made)	{note} (ændret siden noten blev lavet)
