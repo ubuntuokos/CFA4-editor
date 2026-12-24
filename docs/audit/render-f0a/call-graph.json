@@ -6376,6 +6376,13 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "graphic.rs",
+   "name": "TrimProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "graphic_design.rs",
    "name": "CharStyle"
   },
@@ -17571,6 +17578,11 @@
    "from": "cfa4-render/remix.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/shape_trim.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/subspace.rs",
