@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from ..engine import EngineClient
 from ..i18n import decimal, tr
 
@@ -148,7 +149,7 @@ class Field(QWidget):
         self.edit.setObjectName(object_name)
         self.error = QLabel(self)
         self.error.setObjectName(object_name + ".error")
-        self.error.setStyleSheet("color: #c0392b;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.addWidget(self.edit, 1)
