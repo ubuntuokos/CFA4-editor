@@ -36,4 +36,13 @@ impl Reject {
             Reject::Limit(_) => "limit",
         }
     }
+
+    /// The operation and the parameter key the refusal is about, where it names them (for the Qt6 panel's texts).
+    pub fn subject(&self) -> (Option<&str>, Option<&str>) {
+        match self {
+            Reject::UnknownOperation(op) => (Some(op.as_str()), None),
+            Reject::UnknownParam { op, key } | Reject::BadParam { op, key, .. } => (Some(op), Some(key.as_str())),
+            _ => (None, None),
+        }
+    }
 }
