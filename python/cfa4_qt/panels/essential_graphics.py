@@ -479,6 +479,15 @@ CHAR_STYLE_KEYS = {
     "tracking": "tracking",
     "baseline_shift": "baselineShift",
     "caps": "caps",
+    # per-character strokes (upstream #3938)
+    "stroke": "stroke",
+    "stroke_color": "strokeColor",
+    "stroke_width": "strokeWidth",
+    "stroke_type": "strokeType",
+    "stroke2": "stroke2",
+    "stroke2_color": "stroke2Color",
+    "stroke2_width": "stroke2Width",
+    "stroke2_type": "stroke2Type",
 }
 
 
