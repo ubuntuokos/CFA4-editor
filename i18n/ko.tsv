@@ -250,6 +250,7 @@
 	At playback end, return to beginning when restarting playback	재생 끝에서 다시 재생 시 처음으로 돌아가기
 	At Startup	시작 시
 	At Unnumbered Markers	번호 없는 마커에
+	At Beat Markers	비트 마커에
 	Att	어택
 	Attach Proxies…	프록시 연결…
 	Find Camera Proxies	카메라 프록시 찾기
