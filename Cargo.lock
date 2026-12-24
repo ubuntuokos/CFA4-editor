@@ -3216,7 +3216,7 @@ dependencies = [
  "aes-gcm",
  "argon2",
  "chrono",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "rustix 1.1.6",
  "serde",
  "serde_json",
