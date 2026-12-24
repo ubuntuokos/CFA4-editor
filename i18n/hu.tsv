@@ -7234,3 +7234,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	ASC CDL correction	ASC CDL korrekció
 	LUT Library	LUT-könyvtár
 	User LUT folder	Saját LUT-mappa
+	Validate…	Ellenőrzés…
+	3D Asset Check	3D-eszköz ellenőrzése
+	Skeleton:	Csontváz:
+	Check results:	Az ellenőrzés eredménye:
+	Save Report…	Jelentés mentése…
+	Not verifiable	Nem ellenőrizhető
+	Check error	Ellenőrzési hiba
+	The report was saved.	A jelentés elmentve.
