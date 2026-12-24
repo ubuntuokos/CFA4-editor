@@ -67,7 +67,7 @@ def with_appearance(t: Tokens, highlight: str | None, accessible_contrast: bool)
         if _hex(c) != t.accent:
 
             def tint(s: float, v: float) -> str:
-                h, sat, val, _a = c.getHsvF()
+                h, sat, val = c.hsvHueF(), c.hsvSaturationF(), c.valueF()
                 return _hex(QColor.fromHsvF(max(0.0, h), min(1.0, sat * s), min(1.0, val * v)))
 
             changes.update(focus=tint(0.92, 1.06), playhead=tint(0.92, 1.06), timecode=tint(0.98, 1.09), hot_text=tint(0.98, 1.09), track_target=tint(1.0, 0.865))

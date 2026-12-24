@@ -12,6 +12,7 @@ cancel button (``jobs.cancel``); finished jobs on request.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import QRectF, QSettings, Qt, QTimer, Signal
@@ -49,6 +50,8 @@ class TimecodePanel(QWidget):
         self.setObjectName("panel.Timecode")
         self.settings: QSettings | None = None
         self.rows: list[dict[str, str]] = [dict(DEFAULT_ROW)]
+        # the window's "ask the engine again" callback (``changed``); None: none
+        self.on_change: Callable[[], None] | None = None
         self.show_name = True
         self.values: list[dict[str, Any]] = []  # the engine's readout of each row
         self.active = "program"  # which monitor "Active Monitor" means now
