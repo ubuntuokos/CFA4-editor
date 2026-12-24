@@ -6868,3 +6868,11 @@ export.summary	Low	төмен
 	Touch screen: not detected	Сенсорлық экран: анықталмады
 	Touchpad gestures: detected	Тачпад қимылдары: анықталды
 	Touchpad gestures: not detected	Тачпад қимылдары: анықталмады
+	Analyze the motion of this clip now; click again to stop	Осы клиптің қозғалысын қазір талдау; тоқтату үшін қайта басыңыз
+	Analyzing {done}/{total}	Талдау {done}/{total}
+	Analysis stopped	Талдау тоқтатылды
+	Cached analyses: {files} ({size})	Кештегі талдаулар: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: кескіннің ығысуын ғана қадағалайды. Ең жылдам, артефакт аз.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: еңкеюді және масштаб ауытқуын да түзетеді.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: камераның тұтас бұрылысын түзетеді. Қолмен түсірілген кадрлардың көбіне жарайды.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: параллакс дірілін де кетіру үшін кескінді иеді. Ең баяу; ұзақ, бақылауға болатын кадрлар керек.

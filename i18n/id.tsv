@@ -6874,3 +6874,11 @@
 	Touch screen: not detected	Layar sentuh: tidak terdeteksi
 	Touchpad gestures: detected	Gestur touchpad: terdeteksi
 	Touchpad gestures: not detected	Gestur touchpad: tidak terdeteksi
+	Analyze the motion of this clip now; click again to stop	Analisis gerakan klip ini sekarang; klik lagi untuk berhenti
+	Analyzing {done}/{total}	Menganalisis {done}/{total}
+	Analysis stopped	Analisis dihentikan
+	Cached analyses: {files} ({size})	Analisis tersimpan: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: hanya mengikuti pergeseran gambar. Tercepat, artefak paling sedikit.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: juga memperbaiki kemiringan dan pergeseran zoom.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: memperbaiki putaran kamera secara keseluruhan. Cocok untuk kebanyakan bidikan genggam.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: melengkungkan gambar untuk menghilangkan goyangan paralaks juga. Paling lambat; butuh bidikan panjang yang bisa dilacak.

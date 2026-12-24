@@ -6868,3 +6868,11 @@ export.summary	Low	madal
 	Touch screen: not detected	Puuteekraan: ei tuvastatud
 	Touchpad gestures: detected	Puuteplaadi liigutused: tuvastatud
 	Touchpad gestures: not detected	Puuteplaadi liigutused: ei tuvastatud
+	Analyze the motion of this clip now; click again to stop	Analüüsi selle klipi liikumist nüüd; peatamiseks klõpsa uuesti
+	Analyzing {done}/{total}	Analüüsimine {done}/{total}
+	Analysis stopped	Analüüs peatatud
+	Cached analyses: {files} ({size})	Vahemälus olevad analüüsid: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: jälgib ainult pildi nihet. Kiireim, vähim artefakte.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: parandab ka kallet ja suumi triivi.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: parandab kaamera pööret tervikuna. Sobib enamikule käsitsi võtetest.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: painutab pilti, et eemaldada ka parallaksi värin. Aeglaseim; vajab pikki, jälgitavaid kaadreid.

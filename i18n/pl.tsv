@@ -6866,3 +6866,11 @@ export.summary	Low	niska
 	Touch screen: not detected	Ekran dotykowy: nie wykryto
 	Touchpad gestures: detected	Gesty touchpada: wykryto
 	Touchpad gestures: not detected	Gesty touchpada: nie wykryto
+	Analyze the motion of this clip now; click again to stop	Przeanalizuj teraz ruch tego klipu; kliknij ponownie, aby zatrzymać
+	Analyzing {done}/{total}	Analiza {done}/{total}
+	Analysis stopped	Analiza zatrzymana
+	Cached analyses: {files} ({size})	Analizy w pamięci podręcznej: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: śledzi tylko przesunięcie obrazu. Najszybsza, najmniej artefaktów.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: koryguje też przechył i dryf powiększenia.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: koryguje obrót kamery jako całości. Dobra do większości ujęć z ręki.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: wygina obraz, usuwając także drżenie paralaksy. Najwolniejsza; wymaga długich, dających się śledzić ujęć.

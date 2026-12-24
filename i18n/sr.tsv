@@ -6866,3 +6866,11 @@ export.summary	Low	низак
 	Touch screen: not detected	Екран осетљив на додир: није откривен
 	Touchpad gestures: detected	Покрети на тачпеду: откривени
 	Touchpad gestures: not detected	Покрети на тачпеду: нису откривени
+	Analyze the motion of this clip now; click again to stop	Анализирај кретање овог клипа сада; поновни клик зауставља
+	Analyzing {done}/{total}	Анализирање {done}/{total}
+	Analysis stopped	Анализа је заустављена
+	Cached analyses: {files} ({size})	Анализе у кешу: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: прати само померање слике. Најбрже, са најмање артефаката.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: исправља и нагиб и клизање зума.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: исправља окретање камере као целине. Добро за већину снимака из руке.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: савија слику да уклони и дрхтање услед паралаксе. Најспорије; тражи дуге снимке који се могу пратити.

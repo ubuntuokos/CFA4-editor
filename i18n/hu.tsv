@@ -7100,3 +7100,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Touch screen: not detected	Érintőképernyő: nem észlelhető
 	Touchpad gestures: detected	Érintőpad-gesztusok: észlelve
 	Touchpad gestures: not detected	Érintőpad-gesztusok: nem észlelhetők
+	Analyze the motion of this clip now; click again to stop	A klip mozgásának elemzése most; újabb kattintás leállítja
+	Analyzing {done}/{total}	Elemzés {done}/{total}
+	Analysis stopped	Az elemzés leállítva
+	Cached analyses: {files} ({size})	Tárolt elemzések: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: csak a kép eltolódását követi. A leggyorsabb, a legkevesebb műtermékkel.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: a dőlést és a nagyítás elcsúszását is javítja.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: a kamera egészének fordulását javítja. A legtöbb kézi felvételhez jó.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: a képet meghajlítva a parallaxis-remegést is kiszedi. A leglassabb; hosszú, követhető felvétel kell hozzá.

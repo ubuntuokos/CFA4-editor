@@ -6849,3 +6849,11 @@
 	Touch screen: not detected	Сенсорний екран: не виявлено
 	Touchpad gestures: detected	Жести тачпада: виявлено
 	Touchpad gestures: not detected	Жести тачпада: не виявлено
+	Analyze the motion of this clip now; click again to stop	Проаналізувати рух цього кліпу зараз; повторне клацання зупинить
+	Analyzing {done}/{total}	Аналіз {done}/{total}
+	Analysis stopped	Аналіз зупинено
+	Cached analyses: {files} ({size})	Аналізи в кеші: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: стежить лише за зсувом зображення. Найшвидший, найменше артефактів.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: також виправляє нахил і дрейф масштабу.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: виправляє поворот камери загалом. Добре для більшості зйомки з рук.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: згинає кадр, щоб прибрати й тремтіння від паралакса. Найповільніший; потрібні довгі, придатні для стеження кадри.

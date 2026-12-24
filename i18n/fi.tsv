@@ -6868,3 +6868,11 @@ export.summary	Low	matala
 	Touch screen: not detected	Kosketusnäyttöä ei havaittu
 	Touchpad gestures: detected	Kosketuslevyn eleet: havaittu
 	Touchpad gestures: not detected	Kosketuslevyn eleitä ei havaittu
+	Analyze the motion of this clip now; click again to stop	Analysoi tämän leikkeen liike nyt; pysäytä napsauttamalla uudelleen
+	Analyzing {done}/{total}	Analysoidaan {done}/{total}
+	Analysis stopped	Analyysi pysäytetty
+	Cached analyses: {files} ({size})	Välimuistissa olevat analyysit: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: seuraa vain kuvan siirtymää. Nopein, vähiten artefakteja.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: korjaa myös kallistuksen ja zoomin ajautumisen.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: korjaa kameran kääntymisen kokonaisuutena. Hyvä useimpiin käsivaraisiin kuviin.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: taivuttaa kuvaa poistaakseen myös parallaksivärinän. Hitain; vaatii pitkiä, seurattavia kuvia.

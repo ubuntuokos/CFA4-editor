@@ -6868,3 +6868,11 @@ export.summary	Low	χαμηλή
 	Touch screen: not detected	Οθόνη αφής: δεν εντοπίστηκε
 	Touchpad gestures: detected	Χειρονομίες επιφάνειας αφής: εντοπίστηκαν
 	Touchpad gestures: not detected	Χειρονομίες επιφάνειας αφής: δεν εντοπίστηκαν
+	Analyze the motion of this clip now; click again to stop	Ανάλυση της κίνησης αυτού του κλιπ τώρα· κάντε ξανά κλικ για διακοπή
+	Analyzing {done}/{total}	Ανάλυση {done}/{total}
+	Analysis stopped	Η ανάλυση διακόπηκε
+	Cached analyses: {files} ({size})	Αναλύσεις στη μνήμη cache: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: ακολουθεί μόνο τη μετατόπιση της εικόνας. Το ταχύτερο, με τα λιγότερα ελαττώματα.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: διορθώνει και την κλίση και την ολίσθηση του ζουμ.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: διορθώνει την περιστροφή της κάμερας συνολικά. Κατάλληλο για τα περισσότερα πλάνα με το χέρι.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: λυγίζει την εικόνα ώστε να αφαιρεθεί και το τρέμουλο παράλλαξης. Το πιο αργό· θέλει μακριά, ανιχνεύσιμα πλάνα.

@@ -6860,3 +6860,11 @@
 	Touch screen: not detected	터치 스크린: 감지되지 않음
 	Touchpad gestures: detected	터치패드 제스처: 감지됨
 	Touchpad gestures: not detected	터치패드 제스처: 감지되지 않음
+	Analyze the motion of this clip now; click again to stop	이 클립의 움직임을 지금 분석합니다. 다시 클릭하면 중지합니다
+	Analyzing {done}/{total}	분석 중 {done}/{total}
+	Analysis stopped	분석이 중지되었습니다
+	Cached analyses: {files} ({size})	캐시된 분석: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: 화면의 이동만 따라갑니다. 가장 빠르고 아티팩트가 가장 적습니다.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: 기울기와 줌 드리프트도 보정합니다.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: 카메라 전체의 회전을 보정합니다. 대부분의 핸드헬드 촬영에 적합합니다.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: 화면을 휘어 시차 흔들림도 제거합니다. 가장 느리며 길고 추적 가능한 촬영이 필요합니다.

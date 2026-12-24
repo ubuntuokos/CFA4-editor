@@ -6868,3 +6868,11 @@ export.summary	Low	lav
 	Touch screen: not detected	Berøringsskærm: ikke fundet
 	Touchpad gestures: detected	Touchpad-bevægelser: fundet
 	Touchpad gestures: not detected	Touchpad-bevægelser: ikke fundet
+	Analyze the motion of this clip now; click again to stop	Analysér dette klips bevægelse nu; klik igen for at stoppe
+	Analyzing {done}/{total}	Analyserer {done}/{total}
+	Analysis stopped	Analysen er stoppet
+	Cached analyses: {files} ({size})	Cachede analyser: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: følger kun billedets forskydning. Hurtigst, med færrest artefakter.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: retter også hældning og zoomdrift.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: retter kameraets drejning som helhed. God til de fleste håndholdte optagelser.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: bøjer billedet for også at fjerne parallakserystelser. Langsomst; kræver lange, sporbare optagelser.

@@ -6869,3 +6869,11 @@ export.summary	Low	žema
 	Touch screen: not detected	Jutiklinis ekranas: neaptiktas
 	Touchpad gestures: detected	Jutiklinės planšetės gestai: aptikti
 	Touchpad gestures: not detected	Jutiklinės planšetės gestai: neaptikti
+	Analyze the motion of this clip now; click again to stop	Analizuoti šio klipo judesį dabar; spustelėkite dar kartą, kad sustabdytumėte
+	Analyzing {done}/{total}	Analizuojama {done}/{total}
+	Analysis stopped	Analizė sustabdyta
+	Cached analyses: {files} ({size})	Talpykloje esančios analizės: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: seka tik vaizdo poslinkį. Greičiausias, mažiausiai artefaktų.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: taiso ir pasvirimą, ir mastelio dreifą.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: taiso viso fotoaparato posūkį. Tinka daugumai filmuotų iš rankų kadrų.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: išlenkia vaizdą, kad pašalintų ir paralaksės drebėjimą. Lėčiausias; reikia ilgų, sekamų kadrų.

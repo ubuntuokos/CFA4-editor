@@ -6846,3 +6846,11 @@
 	Touch screen: not detected	触摸屏：未检测到
 	Touchpad gestures: detected	触摸板手势：已检测到
 	Touchpad gestures: not detected	触摸板手势：未检测到
+	Analyze the motion of this clip now; click again to stop	立即分析此剪辑的运动；再次单击可停止
+	Analyzing {done}/{total}	正在分析 {done}/{total}
+	Analysis stopped	分析已停止
+	Cached analyses: {files} ({size})	已缓存的分析：{files}（{size}）
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position：只跟随画面的位移。最快，伪影最少。
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation：同时校正倾斜和缩放漂移。
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective：校正相机整体的转动。适合大多数手持镜头。
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp：扭曲画面以同时消除视差抖动。最慢，需要较长且可跟踪的镜头。

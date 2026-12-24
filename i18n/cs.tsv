@@ -6866,3 +6866,11 @@ export.summary	Low	nízká
 	Touch screen: not detected	Dotyková obrazovka: nezjištěna
 	Touchpad gestures: detected	Gesta touchpadu: zjištěna
 	Touchpad gestures: not detected	Gesta touchpadu: nezjištěna
+	Analyze the motion of this clip now; click again to stop	Analyzovat pohyb tohoto klipu hned; dalším kliknutím zastavíte
+	Analyzing {done}/{total}	Analyzuji {done}/{total}
+	Analysis stopped	Analýza zastavena
+	Cached analyses: {files} ({size})	Analýzy v mezipaměti: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: sleduje jen posun obrazu. Nejrychlejší, nejméně artefaktů.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: opravuje i náklon a drift přiblížení.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: opravuje otočení kamery jako celku. Vhodné pro většinu záběrů z ruky.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: ohýbá obraz, aby odstranil i chvění z paralaxy. Nejpomalejší; potřebuje dlouhé, sledovatelné záběry.
