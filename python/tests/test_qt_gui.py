@@ -2083,7 +2083,7 @@ def test_real_engine_keyboard_shortcuts_editor_as_egui(app, tmp_path: Path, monk
     win.show()
     engine.start()
     Qt = QtCore.Qt
-    razor = lambda: [k.toString() for k in win.tools.actions["razor"].shortcuts()]
+    razor = lambda: [k.toString() for k in win.tools.tool_actions["razor"].shortcuts()]
     try:
         assert wait_until(app, lambda: len(win.registry.commands) > 100 and win.local_keys is not None, 60_000)
         assert win.local_keys.get("tool.razor") == ["C"] and razor() == ["C"]
@@ -6393,7 +6393,7 @@ def test_tools_panel_and_every_timeline_tool(app, tmp_path: Path):
         wait_until(app, lambda: False, 300)
         # the panel: egui's 8 groups
         assert len(win.tools.buttons) == len(GROUPS) == 8
-        assert all(a.isEnabled() for a in win.tools.actions.values()), "every egui tool works in Qt"
+        assert all(a.isEnabled() for a in win.tools.tool_actions.values()), "every egui tool works in Qt"
         assert "Tools" in win.docks and not win.docks["Tools"].isHidden()
         # egui's keys pick the tools
         for key, tool in (("B", "ripple"), ("N", "rolling"), ("R", "rateStretch"), ("Y", "slip"), ("U", "slide"), ("A", "trackSelectForward"), ("H", "hand"), ("Z", "zoom"), ("C", "razor"), ("V", "selection")):
@@ -6404,7 +6404,7 @@ def test_tools_panel_and_every_timeline_tool(app, tmp_path: Path):
         # flyout rows tools.select.<Tool>
         names = lambda: [b.objectName() for b in win.tools.buttons]
         assert names() == ["tools.Selection", "tools.TrackSelectForward", "tools.RateStretch", "tools.Razor", "tools.Slide", "tools.Pen", "tools.Zoom", "tools.Type"]
-        assert sorted(a.objectName() for a in win.tools.actions.values()) == sorted(f"tools.select.{t[:1].upper()}{t[1:]}" for t in TOOLS)
+        assert sorted(a.objectName() for a in win.tools.tool_actions.values()) == sorted(f"tools.select.{t[:1].upper()}{t[1:]}" for t in TOOLS)
         QtTest.QTest.keyClick(win, Qt.Key.Key_A, Qt.KeyboardModifier.ShiftModifier)
         assert wait_until(app, lambda: "tools.TrackSelectBackward" in names(), 2_000), names()
         QtTest.QTest.keyClick(win, Qt.Key.Key_V)
@@ -6476,7 +6476,7 @@ def test_tools_panel_and_every_timeline_tool(app, tmp_path: Path):
         assert canvas.pps > pps
         QtTest.QTest.mouseClick(canvas, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.AltModifier, QtCore.QPoint(700, 200))
         assert abs(canvas.pps - pps) < 1e-6
-        assert all(TOOLS[t].available for g in GROUPS for t in (x.id for x in g) if win.tools.actions[t].isEnabled())
+        assert all(TOOLS[t].available for g in GROUPS for t in (x.id for x in g) if win.tools.tool_actions[t].isEnabled())
     finally:
         win._quit_confirmed = True
         win.close()
@@ -13411,7 +13411,7 @@ def test_about_window_as_egui(app, fake_engine: Path, tmp_path: Path):
         assert count.text() == "4 contributors · 4 commits"
 
         def names() -> list[str]:
-            body = dlg.scroll.widget()
+            body = dlg.credits_scroll.widget()
             return [re.sub("<[^>]+>", "", w.text()) for w in body.findChildren(QtWidgets.QLabel) if w.text().startswith("<a ")]
 
         # first commit, oldest first (egui's default); a PR-only contributor last

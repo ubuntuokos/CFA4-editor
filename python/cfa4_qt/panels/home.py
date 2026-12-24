@@ -113,14 +113,14 @@ class HomePage(QScrollArea):
         links.setSpacing(12)
         self.links: dict[str, QPushButton] = {}
         for i, (lid, label, url) in enumerate(LINKS):
-            b = QPushButton(tr(label), body)
-            b.setObjectName(f"import.link.{lid}")
-            b.setToolTip(url)
-            b.setDefault(i == 0)  # the primary (accent) button, as egui's first link
-            b.setAutoDefault(False)
-            b.clicked.connect(lambda _c=False, u=url: QDesktopServices.openUrl(QUrl(u)))
-            links.addWidget(b)
-            self.links[lid] = b
+            link = QPushButton(tr(label), body)
+            link.setObjectName(f"import.link.{lid}")
+            link.setToolTip(url)
+            link.setDefault(i == 0)  # the primary (accent) button, as egui's first link
+            link.setAutoDefault(False)
+            link.clicked.connect(lambda _c=False, u=url: QDesktopServices.openUrl(QUrl(u)))
+            links.addWidget(link)
+            self.links[lid] = link
         links.addStretch(1)
         lay.addLayout(links)
         lay.addStretch(1)
