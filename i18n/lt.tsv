@@ -6966,3 +6966,6 @@ export.summary	Low	žema
 	Kernel driver	Branduolio tvarkyklė
 	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Užšifruota Interop kompozicija turi nešifruotus subtitrus, nes Interop subtitrų užšifruoti negalima (ISDCF Doc 14)
+	Note on Picture	Pastaba vaizde
+	Click or drag on the Program monitor	Spustelėkite arba vilkite programos monitoriuje
+	Write a note for this spot…	Parašykite pastabą šiai vietai…

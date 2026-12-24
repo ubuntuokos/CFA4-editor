@@ -6963,3 +6963,6 @@ export.summary	Low	nízká
 	Kernel driver	Ovladač jádra
 	Reported by the hardware, not measured.	Hlásí hardware, neměřeno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrovaná kompozice Interop má titulky nešifrované, protože titulky Interop nelze šifrovat (ISDCF Doc 14)
+	Note on Picture	Poznámka do obrazu
+	Click or drag on the Program monitor	Klikněte nebo táhněte v programovém monitoru
+	Write a note for this spot…	Napište poznámku k tomuto místu…

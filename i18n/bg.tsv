@@ -6966,3 +6966,6 @@ export.summary	Low	ниско
 	Kernel driver	Драйвер на ядрото
 	Reported by the hardware, not measured.	Съобщено от хардуера, не измерено.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрована Interop композиция има субтитрите си в чист вид, защото Interop субтитрите не могат да се шифроват (ISDCF Doc 14)
+	Note on Picture	Бележка върху картината
+	Click or drag on the Program monitor	Щракнете или плъзнете върху програмния монитор
+	Write a note for this spot…	Напишете бележка за това място…

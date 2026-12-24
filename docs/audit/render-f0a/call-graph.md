@@ -561,7 +561,9 @@ graph LR
 | `cfa4-engine/sync.rs` | `cfa4-media` | `AudioStreamInfo`, `MAX_AUDIO_BUFFER_BYTES` |
 | `cfa4-engine/sync.rs` | `cfa4-project` | `ItemId`, `MediaClip` |
 | `cfa4-engine/sync.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-engine/tacks.rs` | `cfa4-project` | `ClipId`, `Shared` |
+| `cfa4-engine/tacks.rs` | `cfa4-geom` | `Affine` |
+| `cfa4-engine/tacks.rs` | `cfa4-project` | `ClipId`, `Shared`, `graphic` |
+| `cfa4-engine/tacks.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix`, `source_par`, `source_size` |
 | `cfa4-engine/tacks.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/timecode_sync.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/timeline_adapter.rs` | `cfa4-time` | `Tick`, `TimeRange` |

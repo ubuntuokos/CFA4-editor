@@ -6965,3 +6965,6 @@ export.summary	Low	låg
 	Kernel driver	Kärndrivrutin
 	Reported by the hardware, not measured.	Rapporterat av hårdvaran, inte mätt.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	En krypterad Interop-komposition har sina undertexter okrypterade, eftersom Interop-undertexter inte kan krypteras (ISDCF Doc 14)
+	Note on Picture	Anteckning i bilden
+	Click or drag on the Program monitor	Klicka eller dra i programmonitorn
+	Write a note for this spot…	Skriv en anteckning för den här platsen…

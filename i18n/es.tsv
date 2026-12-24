@@ -6973,3 +6973,6 @@
 	Kernel driver	Controlador del kernel
 	Reported by the hardware, not measured.	Informado por el hardware, no medido.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Una composición Interop cifrada tiene sus subtítulos sin cifrar, porque los subtítulos Interop no se pueden cifrar (ISDCF Doc 14)
+	Note on Picture	Nota en la imagen
+	Click or drag on the Program monitor	Haz clic o arrastra en el monitor de programa
+	Write a note for this spot…	Escribe una nota para este punto…

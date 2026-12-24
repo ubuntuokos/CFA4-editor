@@ -6964,3 +6964,6 @@ export.summary	Low	düşük
 	Kernel driver	Çekirdek sürücüsü
 	Reported by the hardware, not measured.	Donanım bildirdi, ölçülmedi.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Şifrelenmiş bir Interop kompozisyonunun altyazıları şifresizdir, çünkü Interop altyazıları şifrelenemez (ISDCF Doc 14)
+	Note on Picture	Görüntüye not
+	Click or drag on the Program monitor	Program monitöründe tıklayın veya sürükleyin
+	Write a note for this spot…	Bu nokta için bir not yazın…

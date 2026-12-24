@@ -6943,3 +6943,6 @@
 	Kernel driver	内核驱动程序
 	Reported by the hardware, not measured.	由硬件报告，未经实测。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕为明文，因为 Interop 字幕无法加密（ISDCF Doc 14）
+	Note on Picture	在画面上添加备注
+	Click or drag on the Program monitor	在节目监视器上单击或拖动
+	Write a note for this spot…	为此位置写备注…

@@ -6962,3 +6962,6 @@ export.summary	Low	低
 	Kernel driver	核心驅動程式
 	Reported by the hardware, not measured.	由硬體回報，未經實測。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕為明文，因為 Interop 字幕無法加密（ISDCF Doc 14）
+	Note on Picture	在畫面上加註記
+	Click or drag on the Program monitor	在節目監視器上按一下或拖曳
+	Write a note for this spot…	為此位置撰寫註記…

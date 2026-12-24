@@ -6968,3 +6968,6 @@
 	Kernel driver	Pilote du noyau
 	Reported by the hardware, not measured.	Indiqué par le matériel, non mesuré.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Une composition Interop chiffrée a ses sous-titres en clair, car les sous-titres Interop ne peuvent pas être chiffrés (ISDCF Doc 14)
+	Note on Picture	Note sur l’image
+	Click or drag on the Program monitor	Cliquez ou faites glisser sur le moniteur du programme
+	Write a note for this spot…	Écrivez une note pour cet endroit…

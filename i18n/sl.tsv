@@ -6966,3 +6966,6 @@ export.summary	Low	nizka
 	Kernel driver	Gonilnik jedra
 	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana kompozicija Interop ima podnapise nešifrirane, ker podnapisov Interop ni mogoče šifrirati (ISDCF Doc 14)
+	Note on Picture	Opomba na sliki
+	Click or drag on the Program monitor	Kliknite ali povlecite na programskem monitorju
+	Write a note for this spot…	Napišite opombo za to mesto…

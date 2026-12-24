@@ -6963,3 +6963,6 @@ export.summary	Low	thấp
 	Kernel driver	Trình điều khiển nhân
 	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Một composition Interop được mã hóa có phụ đề không mã hóa, vì phụ đề Interop không thể mã hóa (ISDCF Doc 14)
+	Note on Picture	Ghi chú trên hình
+	Click or drag on the Program monitor	Nhấp hoặc kéo trên màn hình chương trình
+	Write a note for this spot…	Viết ghi chú cho vị trí này…

@@ -6946,3 +6946,6 @@
 	Kernel driver	Драйвер ядра
 	Reported by the hardware, not measured.	Повідомлено обладнанням, не виміряно.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	В зашифрованій композиції Interop субтитри не зашифровані, бо субтитри Interop не можна шифрувати (ISDCF Doc 14)
+	Note on Picture	Нотатка на зображенні
+	Click or drag on the Program monitor	Клацніть або протягніть на програмному моніторі
+	Write a note for this spot…	Напишіть нотатку для цього місця…

@@ -6965,3 +6965,6 @@ export.summary	Low	төмен
 	Kernel driver	Ядро драйвері
 	Reported by the hardware, not measured.	Жабдық хабарлаған, өлшенбеген.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрланған Interop композициясының субтитрлері шифрланбаған, себебі Interop субтитрлерін шифрлау мүмкін емес (ISDCF Doc 14)
+	Note on Picture	Кескінге жазба
+	Click or drag on the Program monitor	Бағдарлама мониторында басыңыз немесе сүйреңіз
+	Write a note for this spot…	Осы орынға жазба жазыңыз…
