@@ -435,7 +435,7 @@ class PreferencesDialog(QDialog):
         self.cameras.field = self._schema_field
         self.cameras.value = self.local.value
         # Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
-        self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
+        self.tablets = TabletPages(self, self._hardware_changed, pens or tablets, engine=engine)
         self.midi = MidiPages(self, engine, self._hardware_changed, lambda: self.values)
         self.midi.open_page = self.select_page
         # Controller Devices: the device catalogue (CFA4-HW-CONTROL-SURFACES-001 §6.1)

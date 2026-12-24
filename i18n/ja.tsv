@@ -6722,6 +6722,10 @@
 	Track plane forward and apply	平面を順方向にトラッキングして適用
 	Tracking {done}/{total}	トラッキング中 {done}/{total}
 	Plane applied	平面を適用しました
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	カーネルが検出
+	Kernel driver	カーネルドライバー
+	Reported by the hardware, not measured.	ハードウェアの申告値であり、実測ではありません。
 	External source: {summary}	外部ソース: {summary}
 	{provider}, revision {revision}, {file}	{provider}、リビジョン {revision}、{file}
 	{provider}, revision {revision}	{provider}、リビジョン {revision}
@@ -6765,3 +6769,10 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
 	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
 	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	ペンでここに描いてテストします。
+	Copy the report	レポートをコピー
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	手動設定です。CFA4 はこれらのコマンドを一切実行しません。
+	Install preview (not run)	インストールのプレビュー（実行されません）
+	Undo preview (not run)	元に戻す手順のプレビュー（実行されません）

@@ -6947,6 +6947,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Track plane forward and apply	Sík követése előre és alkalmazás
 	Tracking {done}/{total}	Követés {done}/{total}
 	Plane applied	Sík alkalmazva
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	A kernel észlelte
+	Kernel driver	Kernelmeghajtó
+	Reported by the hardware, not measured.	A hardver jelzi, nincs megmérve.
 	External source: {summary}	Külső forrás: {summary}
 	{provider}, revision {revision}, {file}	{provider}, {revision}. revízió, {file}
 	{provider}, revision {revision}	{provider}, {revision}. revízió
@@ -6990,3 +6994,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nincs ellenőrzési megjegyzés. A megjegyzés a be- és kilépési pont közti tartományhoz, vagy a lejátszófejnél lévő képkockához tartozik.
 	Review notes are not saved with the project.	Az ellenőrzési megjegyzések nem mentődnek a projekttel.
 	{note} (changed since the note was made)	{note} (a megjegyzés óta megváltozott)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	A kipróbáláshoz rajzoljon ide a tollal.
+	Copy the report	Jelentés másolása
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Kézi beállítás. A CFA4 ezen parancsok egyikét sem futtatja.
+	Install preview (not run)	Telepítési előnézet (nem fut le)
+	Undo preview (not run)	Visszavonási előnézet (nem fut le)

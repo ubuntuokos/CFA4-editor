@@ -6696,6 +6696,10 @@
 	Track plane forward and apply	Отследить плоскость вперёд и применить
 	Tracking {done}/{total}	Отслеживание {done}/{total}
 	Plane applied	Плоскость применена
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Обнаружено ядром
+	Kernel driver	Драйвер ядра
+	Reported by the hardware, not measured.	Сообщено оборудованием, не измерено.
 	External source: {summary}	Внешний источник: {summary}
 	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизия {revision}
@@ -6739,3 +6743,10 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нет заметок проверки. Заметка относится к диапазону между точками входа и выхода или к кадру у указателя воспроизведения.
 	Review notes are not saved with the project.	Заметки проверки не сохраняются вместе с проектом.
 	{note} (changed since the note was made)	{note} (изменено после создания заметки)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Рисуйте здесь пером, чтобы проверить его.
+	Copy the report	Копировать отчёт
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ручная настройка. CFA4 не выполняет ни одну из этих команд.
+	Install preview (not run)	Предпросмотр установки (не выполняется)
+	Undo preview (not run)	Предпросмотр отмены (не выполняется)

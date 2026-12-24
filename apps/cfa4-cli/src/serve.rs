@@ -1138,6 +1138,9 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
         // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
         "devices.usbCameras" => Reply::ok(id, crate::settings_cmd::usb_cameras()),
+        // Settings ▸ Hardware & Devices ▸ Drawing Tablets: pen tablets from `/sys/class/input`
+        // (CFA4-DIGITAL-DRAWING-001 D2); what the hardware advertises, never measured values
+        "devices.tablets" => Reply::ok(id, crate::settings_cmd::tablets()),
         "hardware.memory" => Reply::ok(id, crate::settings_cmd::memory()),
         // Settings ▸ System ▸ Versions (CFA4-SETTINGS-PAGES-001 §8, P8): this engine's own version;
         // the backends' come from `media.backends`, the editor adds its own
@@ -1354,6 +1357,15 @@ mod tests {
     fn serve_answers_the_usb_cameras() {
         let mut s = Session::default();
         let r = handle(&mut s, json!(1), "devices.usbCameras", json!({})).expect("reply");
+        assert_eq!(r.json["ok"], json!(true), "{}", r.json);
+        assert!(r.json["result"]["devices"].is_array(), "{}", r.json);
+        assert!(r.json["result"]["notes"].is_array(), "{}", r.json);
+    }
+
+    #[test]
+    fn serve_answers_the_tablets() {
+        let mut s = Session::default();
+        let r = handle(&mut s, json!(1), "devices.tablets", json!({})).expect("reply");
         assert_eq!(r.json["ok"], json!(true), "{}", r.json);
         assert!(r.json["result"]["devices"].is_array(), "{}", r.json);
         assert!(r.json["result"]["notes"].is_array(), "{}", r.json);

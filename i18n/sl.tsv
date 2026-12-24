@@ -6716,6 +6716,10 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zaznalo jedro
+	Kernel driver	Gonilnik jedra
+	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	External source: {summary}	Zunanji vir: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
 	{provider}, revision {revision}	{provider}, revizija {revision}
@@ -6759,3 +6763,10 @@ export.summary	Low	nizka
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ni opomb pregleda. Opomba se nanaša na obseg med vhodno in izhodno točko ali na sličico pri predvajalni glavi.
 	Review notes are not saved with the project.	Opombe pregleda se ne shranijo s projektom.
 	{note} (changed since the note was made)	{note} (spremenjeno od nastanka opombe)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Za preizkus tukaj rišite s peresom.
+	Copy the report	Kopiraj poročilo
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ročna nastavitev. CFA4 ne zažene nobenega od teh ukazov.
+	Install preview (not run)	Predogled namestitve (se ne izvede)
+	Undo preview (not run)	Predogled razveljavitve (se ne izvede)

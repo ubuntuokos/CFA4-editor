@@ -6715,6 +6715,10 @@ export.summary	Low	madal
 	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
 	Tracking {done}/{total}	Jälgimine {done}/{total}
 	Plane applied	Tasapind rakendatud
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Tuuma tuvastatud
+	Kernel driver	Tuuma draiver
+	Reported by the hardware, not measured.	Riistvara teatatud, mõõtmata.
 	External source: {summary}	Väline allikas: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versioon {revision}, {file}
 	{provider}, revision {revision}	{provider}, versioon {revision}
@@ -6758,3 +6762,10 @@ export.summary	Low	madal
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ülevaatuse märkmeid pole. Märge kuulub sisse-/väljapunkti vahemiku või taasesituspea juures oleva kaadri juurde.
 	Review notes are not saved with the project.	Ülevaatuse märkmeid ei salvestata koos projektiga.
 	{note} (changed since the note was made)	{note} (muudetud pärast märkme loomist)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Katsetamiseks joonistage siia pliiatsiga.
+	Copy the report	Kopeeri aruanne
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Käsitsi seadistamine. CFA4 ei käivita ühtegi neist käskudest.
+	Install preview (not run)	Paigaldamise eelvaade (ei käivitata)
+	Undo preview (not run)	Tagasivõtmise eelvaade (ei käivitata)

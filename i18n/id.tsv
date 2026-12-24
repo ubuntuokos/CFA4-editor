@@ -6721,6 +6721,10 @@
 	Track plane forward and apply	Lacak bidang maju dan terapkan
 	Tracking {done}/{total}	Melacak {done}/{total}
 	Plane applied	Bidang diterapkan
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Terdeteksi oleh kernel
+	Kernel driver	Driver kernel
+	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.
 	External source: {summary}	Sumber eksternal: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisi {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisi {revision}
@@ -6764,3 +6768,10 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Belum ada catatan peninjauan. Catatan berlaku untuk rentang In/Out, atau untuk frame pada playhead.
 	Review notes are not saved with the project.	Catatan peninjauan tidak disimpan bersama proyek.
 	{note} (changed since the note was made)	{note} (berubah sejak catatan dibuat)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Gambar di sini dengan pena untuk mengujinya.
+	Copy the report	Salin laporan
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Penyiapan manual. CFA4 tidak menjalankan perintah apa pun di sini.
+	Install preview (not run)	Pratinjau pemasangan (tidak dijalankan)
+	Undo preview (not run)	Pratinjau pembatalan (tidak dijalankan)

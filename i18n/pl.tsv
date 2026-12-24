@@ -6713,6 +6713,10 @@ export.summary	Low	niska
 	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
 	Tracking {done}/{total}	Śledzenie {done}/{total}
 	Plane applied	Płaszczyzna zastosowana
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Wykryte przez jądro
+	Kernel driver	Sterownik jądra
+	Reported by the hardware, not measured.	Zgłoszone przez sprzęt, niemierzone.
 	External source: {summary}	Źródło zewnętrzne: {summary}
 	{provider}, revision {revision}, {file}	{provider}, wersja {revision}, {file}
 	{provider}, revision {revision}	{provider}, wersja {revision}
@@ -6756,3 +6760,10 @@ export.summary	Low	niska
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Brak uwag z przeglądu. Uwaga dotyczy zakresu od punktu wejścia do wyjścia albo klatki przy głowicy odtwarzania.
 	Review notes are not saved with the project.	Uwagi z przeglądu nie są zapisywane z projektem.
 	{note} (changed since the note was made)	{note} (zmienione od czasu dodania uwagi)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Narysuj tutaj piórkiem, aby je przetestować.
+	Copy the report	Kopiuj raport
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Konfiguracja ręczna. CFA4 nie uruchamia żadnego z tych poleceń.
+	Install preview (not run)	Podgląd instalacji (nie jest uruchamiany)
+	Undo preview (not run)	Podgląd cofnięcia (nie jest uruchamiany)

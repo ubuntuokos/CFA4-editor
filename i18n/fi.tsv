@@ -6715,6 +6715,10 @@ export.summary	Low	matala
 	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
 	Tracking {done}/{total}	Seurataan {done}/{total}
 	Plane applied	Taso käytetty
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Ytimen havaitsema
+	Kernel driver	Ytimen ajuri
+	Reported by the hardware, not measured.	Laitteiston ilmoittama, ei mitattu.
 	External source: {summary}	Ulkoinen lähde: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versio {revision}, {file}
 	{provider}, revision {revision}	{provider}, versio {revision}
@@ -6758,3 +6762,10 @@ export.summary	Low	matala
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
 	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
 	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Kokeile kynää piirtämällä tähän.
+	Copy the report	Kopioi raportti
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Manuaalinen asennus. CFA4 ei suorita mitään näistä komennoista.
+	Install preview (not run)	Asennuksen esikatselu (ei suoriteta)
+	Undo preview (not run)	Peruutuksen esikatselu (ei suoriteta)

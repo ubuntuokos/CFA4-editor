@@ -6720,6 +6720,10 @@
 	Track plane forward and apply	Seguir el plano hacia delante y aplicar
 	Tracking {done}/{total}	Siguiendo {done}/{total}
 	Plane applied	Plano aplicado
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Detectado por el kernel
+	Kernel driver	Controlador del kernel
+	Reported by the hardware, not measured.	Informado por el hardware, no medido.
 	External source: {summary}	Fuente externa: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisión {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisión {revision}
@@ -6763,3 +6767,10 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	No hay notas de revisión. Una nota corresponde al intervalo de entrada/salida o al fotograma del cabezal de reproducción.
 	Review notes are not saved with the project.	Las notas de revisión no se guardan con el proyecto.
 	{note} (changed since the note was made)	{note} (ha cambiado desde que se creó la nota)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Dibuje aquí con el lápiz para probarlo.
+	Copy the report	Copiar el informe
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Configuración manual. CFA4 no ejecuta ninguno de estos comandos.
+	Install preview (not run)	Vista previa de la instalación (no se ejecuta)
+	Undo preview (not run)	Vista previa de la reversión (no se ejecuta)

@@ -6713,6 +6713,10 @@ export.summary	Low	thấp
 	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
 	Tracking {done}/{total}	Đang theo dõi {done}/{total}
 	Plane applied	Đã áp dụng mặt phẳng
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Nhân hệ thống phát hiện
+	Kernel driver	Trình điều khiển nhân
+	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
 	External source: {summary}	Nguồn ngoài: {summary}
 	{provider}, revision {revision}, {file}	{provider}, phiên bản {revision}, {file}
 	{provider}, revision {revision}	{provider}, phiên bản {revision}
@@ -6756,3 +6760,10 @@ export.summary	Low	thấp
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Chưa có ghi chú duyệt. Ghi chú gắn với đoạn từ điểm vào đến điểm ra, hoặc với khung hình tại đầu phát.
 	Review notes are not saved with the project.	Ghi chú duyệt không được lưu cùng dự án.
 	{note} (changed since the note was made)	{note} (đã thay đổi kể từ khi tạo ghi chú)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Hãy vẽ ở đây bằng bút để thử.
+	Copy the report	Sao chép báo cáo
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Thiết lập thủ công. CFA4 không chạy bất kỳ lệnh nào trong số này.
+	Install preview (not run)	Xem trước cài đặt (không chạy)
+	Undo preview (not run)	Xem trước hoàn tác (không chạy)

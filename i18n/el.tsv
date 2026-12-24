@@ -6715,6 +6715,10 @@ export.summary	Low	χαμηλή
 	Track plane forward and apply	Παρακολούθηση επιπέδου προς τα εμπρός και εφαρμογή
 	Tracking {done}/{total}	Παρακολούθηση {done}/{total}
 	Plane applied	Το επίπεδο εφαρμόστηκε
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Εντοπίστηκε από τον πυρήνα
+	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
+	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
 	External source: {summary}	Εξωτερική πηγή: {summary}
 	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
 	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}
@@ -6758,3 +6762,10 @@ export.summary	Low	χαμηλή
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Δεν υπάρχουν σημειώσεις ελέγχου. Μια σημείωση αφορά το διάστημα εισόδου/εξόδου ή το καρέ στην κεφαλή αναπαραγωγής.
 	Review notes are not saved with the project.	Οι σημειώσεις ελέγχου δεν αποθηκεύονται με το έργο.
 	{note} (changed since the note was made)	{note} (άλλαξε μετά τη δημιουργία της σημείωσης)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Σχεδιάστε εδώ με τη γραφίδα για δοκιμή.
+	Copy the report	Αντιγραφή της αναφοράς
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Μη αυτόματη ρύθμιση. Το CFA4 δεν εκτελεί καμία από αυτές τις εντολές.
+	Install preview (not run)	Προεπισκόπηση εγκατάστασης (δεν εκτελείται)
+	Undo preview (not run)	Προεπισκόπηση αναίρεσης (δεν εκτελείται)

@@ -6713,6 +6713,10 @@ export.summary	Low	laag
 	Track plane forward and apply	Vlak vooruit volgen en toepassen
 	Tracking {done}/{total}	Volgen {done}/{total}
 	Plane applied	Vlak toegepast
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Door de kernel gedetecteerd
+	Kernel driver	Kernelstuurprogramma
+	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	External source: {summary}	Externe bron: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisie {revision}
@@ -6756,3 +6760,10 @@ export.summary	Low	laag
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Geen revisienotities. Een notitie hoort bij het in/uit-bereik of bij het frame op de afspeelkop.
 	Review notes are not saved with the project.	Revisienotities worden niet met het project opgeslagen.
 	{note} (changed since the note was made)	{note} (gewijzigd sinds de notitie is gemaakt)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Teken hier met de pen om hem te testen.
+	Copy the report	Rapport kopiëren
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Handmatige installatie. CFA4 voert geen van deze opdrachten uit.
+	Install preview (not run)	Voorbeeld van de installatie (niet uitgevoerd)
+	Undo preview (not run)	Voorbeeld van het ongedaan maken (niet uitgevoerd)

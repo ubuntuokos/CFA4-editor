@@ -6713,6 +6713,10 @@ export.summary	Low	nízká
 	Track plane forward and apply	Sledovat rovinu vpřed a použít
 	Tracking {done}/{total}	Sledování {done}/{total}
 	Plane applied	Rovina použita
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zjištěno jádrem
+	Kernel driver	Ovladač jádra
+	Reported by the hardware, not measured.	Hlásí hardware, neměřeno.
 	External source: {summary}	Externí zdroj: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
 	{provider}, revision {revision}	{provider}, revize {revision}
@@ -6756,3 +6760,10 @@ export.summary	Low	nízká
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
 	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
 	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Pro vyzkoušení tu kreslete perem.
+	Copy the report	Zkopírovat zprávu
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ruční nastavení. CFA4 žádný z těchto příkazů nespouští.
+	Install preview (not run)	Náhled instalace (nespuštěno)
+	Undo preview (not run)	Náhled odinstalace (nespuštěno)
