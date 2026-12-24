@@ -15,6 +15,7 @@
 //! - [`effector`]: field/falloff weights (linear, radial, index, repeatable random) that change those copies; strength, phase and the falloff
 //!   curve can be keyed over time ([`effector::EffectorKey`]).
 //! - [`extrude`]: 3D text extrusion, closed outline contours to a capped, optionally bevelled triangle mesh.
+//! - [`particles`]: the basic particle emitter (N-7): seeded, closed-form in time, size and colour curves.
 //! - [`trim`]: trim path, a start/end/offset window on a [`MotionPath`], wrapping on closed paths.
 //!
 //! Nothing here reads files, uses the clock or a random generator, so every machine computes the same
@@ -26,6 +27,7 @@ pub mod effector;
 pub mod error;
 pub mod extrude;
 pub mod limits;
+pub mod particles;
 pub mod path;
 pub mod repeater;
 pub mod stagger;
@@ -34,6 +36,7 @@ pub mod trim;
 pub use effector::{Delta, Effector, EffectorKey, Falloff, Field, phase_at, sample_keys};
 pub use error::MotionError;
 pub use extrude::{ExtrudeParams, ExtrudedMesh, extrude};
+pub use particles::{Emitter as ParticleEmitter, Particle, Shape as ParticleShape};
 pub use path::{BakedKey, MotionPath, PathEase, Waypoint};
 pub use repeater::{Instance, Layout, Repeater};
 pub use stagger::{StaggerOrder, unit_progress, unit_rank};

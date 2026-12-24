@@ -2736,6 +2736,7 @@ dependencies = [
  "cfa4-h264",
  "cfa4-h264enc",
  "cfa4-media",
+ "cfa4-motion",
  "cfa4-project",
  "cfa4-text",
  "cfa4-time",

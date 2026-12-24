@@ -11,6 +11,7 @@ workspace = true
 
 [dependencies]
 cfa4-time = { workspace = true }
+cfa4-motion = { workspace = true }
 cfa4-geom = { workspace = true }
 cfa4-color = { workspace = true }
 cfa4-frame = { workspace = true }

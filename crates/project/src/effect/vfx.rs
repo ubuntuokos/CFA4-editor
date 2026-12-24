@@ -32,6 +32,8 @@ pub const GLITCH_INTERVALS: &[&str] = &["Infinite", "Periodic"];
 /// Pixelate cell shapes (`cfa4_render` `vfx::pixelate`, in this order).
 pub const PIXELATE_SHAPES: &[&str] = &["Square", "Hexagon", "Circle", "Diamond", "Triangle", "LED"];
 pub const ECHO_OPERATORS: &[&str] = &["Add", "Maximum", "Minimum", "Screen", "Composite In Back", "Composite In Front", "Blend"];
+/// Particles: how a particle is drawn (`cfa4_render` `vfx::stylize::particles`, in this order).
+pub const PARTICLE_SHAPES: &[&str] = &["Sprite", "Point"];
 pub const SIMPLE_BLEND: &[&str] = &["Normal", "Add", "Screen", "Multiply", "Overlay"];
 
 const LIGHT_TYPES: &[&str] = &["None", "Directional", "Omni", "Spotlight"];
@@ -568,8 +570,13 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 px("speed", "Velocity", 300.0, 5000.0, 1000.0),
                 pct("speed_random", "Velocity Random", 30.0),
                 fs("gravity", "Gravity", 200.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
+                fs("wind", "Wind", 0.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
                 px("size", "Particle Size", 6.0, 200.0, 50.0),
+                fs("size_end", "Size at End of Life", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0),
+                ch("shape", "Shape", PARTICLE_SHAPES, 0),
                 col("color", "Color", [1.0, 0.85, 0.4, 1.0]),
+                b("use_end_color", "Change Color Over Life", false),
+                col("color_end", "End Color", [1.0, 0.85, 0.4, 1.0]),
                 b("fade", "Fade Out", true),
                 b("composite", "Composite on Original", true),
                 seed(),
