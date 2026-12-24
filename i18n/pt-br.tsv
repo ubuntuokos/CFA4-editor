@@ -6701,3 +6701,5 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: desvio de relógio {ppm} ppm, {ms} ms em {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: o desvio não é constante (por volta de {times} s), por isso não é corrigido automaticamente
 	Analyzing audio…	Analisando o áudio…
+	Faster	Mais rápido
+	Slower	Mais lento

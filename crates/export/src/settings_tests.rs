@@ -1444,8 +1444,11 @@ fn builtin_presets_are_valid_and_unique() {
     for p in &all {
         p.settings.validate().unwrap();
         assert!(p.builtin && !p.category.is_empty() && !p.description.is_empty(), "{}", p.name);
-        // a preset is only offered when an encoder and a container path exist for it
-        assert!(available(p.settings.format) && unavailable_reason(p.settings.format).is_none(), "{}", p.name);
+        // a preset is only offered when an encoder and a container path exist for it; the H.266 ones
+        // wait for `cfa4-ffmpeg` to register VVenC (the preset list hides them until then)
+        if p.settings.format != Format::Vvc {
+            assert!(available(p.settings.format) && unavailable_reason(p.settings.format).is_none(), "{}", p.name);
+        }
     }
     assert_eq!(presets::find_builtin("match source - adaptive high bitrate").unwrap().name, presets::DEFAULT_PRESET);
     let json = serde_json::to_value(&all[0]).unwrap();

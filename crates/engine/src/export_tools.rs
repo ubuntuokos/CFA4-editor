@@ -1677,6 +1677,8 @@ fn presets_list(s: &mut Session, p: &Value) -> Result<Value> {
         .filter(|x| cat.as_ref().is_none_or(|c| x.category.to_ascii_lowercase() == *c))
         .filter(|x| !fav || s.export_presets.is_favorite(&x.name))
         .filter(|x| fmt.is_none_or(|f| x.settings.format == f))
+        // a built-in preset of a format with no encoder here (H.266 without libvvenc) is not offered
+        .filter(|x| !x.builtin || cfa4_export::available(x.settings.format))
         .map(|x| preset_json(s, x, false))
         .collect();
     Ok(json!({"presets": v, "default": DEFAULT_PRESET, "quickPreset": s.export_queue.quick_preset}))

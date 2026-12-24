@@ -64,6 +64,19 @@ pub fn default_hls_ladder() -> Vec<crate::HlsRung> {
     [1080, 720, 480, 360].into_iter().map(|height| crate::HlsRung { height, bitrate_kbps: hls_rung_kbps(height) }).collect()
 }
 
+/// An H.266 (VVC) MP4 at the sequence's frame size: constant quantiser `qp` and a VVenC speed preset,
+/// AAC 320 kbps. The four built-in profiles differ only in these two (VVC-FR-5).
+fn vvc(qp: f32, speed: crate::VvcSpeed) -> ExportSettings {
+    ExportSettings {
+        format: Format::Vvc,
+        bitrate_mode: BitrateMode::Crf,
+        crf: qp,
+        vvc_speed: speed,
+        audio: AudioSettings { codec: AudioCodec::Aac, sample_rate: Some(48_000), channels: 2, bitrate_kbps: 320, bits: 16, ..Default::default() },
+        ..Default::default()
+    }
+}
+
 fn adaptive(bpp: f32) -> ExportSettings {
     ExportSettings { adaptive_bitrate: Some(bpp), max_bitrate_kbps: None, ..h264(None, 10_000, 0) }
 }
@@ -267,6 +280,25 @@ pub fn builtin_presets() -> Vec<ExportPreset> {
                 audio: AudioSettings { codec: AudioCodec::Aac, sample_rate: Some(48_000), channels: 2, bitrate_kbps: 160, bits: 16, ..Default::default() },
                 ..h264(None, 6_000, 9_000)
             },
+        ),
+        p(
+            "H.266 (VVC) Fast",
+            web,
+            "H.266 (VVC) MP4 at the sequence's frame size, VVenC faster, quantiser 34, AAC 320 kbps; the quickest of the four H.266 profiles",
+            vvc(34.0, crate::VvcSpeed::Faster),
+        ),
+        p("H.266 (VVC) General", web, "H.266 (VVC) MP4 at the sequence's frame size, VVenC fast, quantiser 32, AAC 320 kbps", vvc(32.0, crate::VvcSpeed::Fast)),
+        p(
+            "H.266 (VVC) High Quality",
+            web,
+            "H.266 (VVC) MP4 at the sequence's frame size, VVenC medium, quantiser 27, AAC 320 kbps",
+            vvc(27.0, crate::VvcSpeed::Medium),
+        ),
+        p(
+            "H.266 (VVC) Archive",
+            web,
+            "H.266 (VVC) MP4 at the sequence's frame size, VVenC slow, quantiser 22, AAC 320 kbps; slow to encode, small for its quality",
+            vvc(22.0, crate::VvcSpeed::Slow),
         ),
         p("Apple ProRes 422 HQ", bc, "QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM", mov(Format::ProRes, "hq")),
         p("Apple ProRes 422", bc, "QuickTime, ProRes 422, 24-bit 48 kHz PCM", mov(Format::ProRes, "standard")),
