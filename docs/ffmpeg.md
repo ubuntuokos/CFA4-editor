@@ -62,7 +62,7 @@ projektre:
    `/opt/cfa4/ffmpeg-VERSION`-t elfogadja, és nem tölt le. Az új buildhez töröld a régit
    (`sudo rm -rf /opt/cfa4/ffmpeg-VERSION`), majd futtasd újra a `scripts/dev/fetch-ffmpeg.sh`-t.
 
-## FFmpeg a Flatpak-csomagban (CFA4-FFMPEG-9.1-001 R16, D14)
+## FFmpeg a Flatpak-csomagban (R16, D14)
 
 A kiadási Flatpak (`packaging/linux/flatpak/io.github.ubuntuokos.cfa4.bundle.yml`) a tarballból viszi a CFA4 FFmpeg-et
 (`lib/cfa4/ffmpeg-<verzió>`; a verzió a `packaging/ffmpeg-version.env`-ből jön). A fejlesztői jegyzék
