@@ -220,7 +220,8 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/control.py` | egui's JSON-lines control channel (`--control`), automation ids |
 | `python/cfa4_qt/crash.py` | never-crash guard for the Python side (log + error window) |
 | `python/cfa4_qt/audio_backend.py`, `media_backends.py` | audio output (QAudioSink), media backend listing |
-| `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | egui's design tokens, CFA4 logo, user desktop entry |
+| `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | the theme (Qt palette and style sheet from the tokens), CFA4 logo, user desktop entry |
+| `python/cfa4_qt/design/` | the design system (CFA4-DESIGN-SYSTEM-001): `primitives.py` raw scales, `tokens.py` semantic colours per theme (Darkest, Dark, Light, CFA4), `qss.py` the style sheet from the tokens, `content.py` / `content_panels.py` colours of content, `contrast.py` the contrast helper; no Qt import except for `QColor` in `Tokens.c()`; a colour literal outside it fails `scripts/ci/check_design_tokens.py` |
 | `python/cfa4_qt/status_bar.py`, `hot_number.py`, `calc.py`, `timecode.py`, `dialogs.py` | shared widgets and helpers |
 | `python/cfa4_qt/credits.py`, `export_summary.py` | About credits, export summary lines |
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |

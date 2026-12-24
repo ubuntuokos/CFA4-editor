@@ -127,6 +127,8 @@ pub struct Runtime {
     /// F1b-C: what was last planned per device, and the counters `surface.state` shows.
     planned: HashMap<String, crate::surface_out::Snapshot>,
     fb_produced: u64,
+    /// F2-A: editing sessions, undo stacks and banks.
+    edit: crate::surface_edit::Editor,
     fb_unsupported: std::collections::BTreeSet<String>,
     /// MG5 context-aware drag: the object under the pointer for the gesture being delivered.
     /// Set and cleared by `gesture_ui` around one delivery. MIDI and HID never read it.
@@ -147,6 +149,7 @@ impl Default for Runtime {
             kernel_dropped: 0,
             planned: HashMap::new(),
             fb_produced: 0,
+            edit: crate::surface_edit::Editor::default(),
             fb_unsupported: std::collections::BTreeSet::new(),
             gesture_target: Value::Null,
             events: Vec::new(),
@@ -155,6 +158,10 @@ impl Default for Runtime {
 }
 
 impl Runtime {
+    pub fn editor(&mut self) -> &mut crate::surface_edit::Editor {
+        &mut self.edit
+    }
+
     pub fn set_gesture_target(&mut self, target: Value) {
         self.gesture_target = target;
     }

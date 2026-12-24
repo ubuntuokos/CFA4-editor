@@ -430,6 +430,20 @@ pub fn hap(data: &[u8]) {
     }
 }
 
+/// Intel TSNC `.tsnc` bundles (plan CFA4-TECH-INTEL-TSNC-001, P5): whatever parses must be consistent.
+pub fn tsnc(data: &[u8]) {
+    if let Ok(b) = cfa4_tsnc::Bundle::parse(data) {
+        for l in &b.network.layers {
+            assert_eq!(l.weights.len(), l.weight_count as usize);
+            assert_eq!(l.bias.len(), l.bias_count as usize);
+            let _ = l.weight(l.width.saturating_sub(1), l.height.saturating_sub(1));
+        }
+        for l in &b.latents {
+            assert_eq!(l.mip_range(l.mip_count.saturating_sub(1)).map(|r| r.end), Some(l.data.len()));
+        }
+    }
+}
+
 pub fn utvideo(data: &[u8]) {
     let mut i = Input::new(data);
     let fourcc = i.fourcc(&[*b"ULRG", *b"ULRA", *b"ULY0", *b"ULY2", *b"ULY4", *b"ULH0", *b"ULH2", *b"ULH4", *b"UQY2", *b"UQRG", *b"UQRA"]);
@@ -1374,6 +1388,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("jxl", "cfa4-jxl", jxl),
     ("dng", "cfa4-dng", dng),
     ("hap", "cfa4-hap", hap),
+    ("tsnc", "cfa4-tsnc", tsnc),
     ("utvideo", "cfa4-utvideo", utvideo),
     ("huffyuv", "cfa4-huffyuv", huffyuv),
     ("ffv1", "cfa4-ffv1", ffv1),

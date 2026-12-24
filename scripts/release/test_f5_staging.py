@@ -301,6 +301,33 @@ class F5StagingTests(unittest.TestCase):
             with self.assertRaisesRegex(AuditError, "not written atomically"):
                 f5.qc_smoke(cli, source, work, os.environ)
 
+    def test_ff_smoke_accepts_the_packaged_ff_and_fails_closed(self):
+        """CFA4-FF-CLI-001 §8 (CS-8): help, dry-run JSON, a named refusal with exit 2, a real transcode."""
+        script = """#!/usr/bin/env python3
+import json, sys
+a = sys.argv[1:]
+if a == ["help"]:
+    print("  ff [-y|-n] -i <input> [options] <output>" if "NOHELP" not in __import__("os").environ else "x")
+elif a[:1] == ["ff"] and "--dry-run" in a:
+    print(json.dumps({"schema_version": 1, "calls": [{"command": c} for c in
+          ["file.import", "file.newSequence", "file.exportMedia"]]}))
+elif a[:1] == ["ff"] and "-filter_complex" in a:
+    sys.stderr.write("cfa4-cli: ff: -filter_complex: not supported\\n"); sys.exit(2)
+elif a[:1] == ["ff"]:
+    open(a[-1], "wb").write(b"mp4")
+elif a[:1] == ["import"]:
+    print("{}")
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            cli = Path(tmp) / "cfa4-cli"
+            cli.write_text(script)
+            cli.chmod(0o755)
+            result = f5.ff_smoke(cli, Path(tmp) / "in.mp4", Path(tmp) / "work", dict(os.environ))
+            self.assertEqual(result["refusal_exit"], 2)
+            self.assertEqual(result["schema_version"], 1)
+            with self.assertRaisesRegex(AuditError, "no ff section"):
+                f5.ff_smoke(cli, Path(tmp) / "in.mp4", Path(tmp) / "work", {**os.environ, "NOHELP": "1"})
+
     def test_invalid_command_is_not_success(self):
         with self.assertRaisesRegex(AuditError, "unable to run"):
             f5.invoke(["/nonexistent-cfa4-f5-command"], timeout=1)

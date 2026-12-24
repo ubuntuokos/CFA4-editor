@@ -12,6 +12,7 @@ cancel button (``jobs.cancel``); finished jobs on request.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import QRectF, QSettings, Qt, QTimer, Signal
@@ -19,6 +20,7 @@ from PySide6.QtGui import QAction, QContextMenuEvent, QFont, QPainter, QPaintEve
 from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QMenu, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .export import format_eta
 
@@ -49,6 +51,8 @@ class TimecodePanel(QWidget):
         self.setObjectName("panel.Timecode")
         self.settings: QSettings | None = None
         self.rows: list[dict[str, str]] = [dict(DEFAULT_ROW)]
+        # the window's "ask the engine again" callback (``changed``); None: none
+        self.on_change: Callable[[], None] | None = None
         self.show_name = True
         self.values: list[dict[str, Any]] = []  # the engine's readout of each row
         self.active = "program"  # which monitor "Active Monitor" means now
@@ -170,7 +174,7 @@ class TimecodePanel(QWidget):
             p.drawText(QRectF(r.left(), r.top(), r.width(), size * 1.25), Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop, str(v.get("value")))
             if self.show_name and "mode" in v:
                 f = QFont(self.font())
-                f.setPixelSize(11)
+                f.setPixelSize(scale.font_px(11))
                 p.setFont(f)
                 p.setPen(T.c("text_dim"))
                 p.drawText(QRectF(r.left(), r.top() + size * 1.25 + 2, r.width(), 14), Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop, self.caption(v))
@@ -283,7 +287,7 @@ class JobRow(QWidget):
         p.setBrush(T.c("row_alt"))
         p.drawRoundedRect(r, 3, 3)
         f = QFont(self.font())
-        f.setPixelSize(12)
+        f.setPixelSize(scale.font_px(12))
         f.setBold(True)
         p.setFont(f)
         p.setPen(T.c("text"))
@@ -298,7 +302,7 @@ class JobRow(QWidget):
         p.setBrush(T.c("danger") if err and done else T.c("accent"))
         p.drawRoundedRect(QRectF(bar.left(), bar.top(), bar.width() * frac, bar.height()), 3, 3)
         f.setBold(False)
-        f.setPixelSize(11)
+        f.setPixelSize(scale.font_px(11))
         p.setFont(f)
         p.setPen(QPen(T.c("danger") if err else T.c("text_dim")))
         p.drawText(QRectF(8, 32, self.width() - 16, 14), Qt.AlignmentFlag.AlignVCenter, self.status())

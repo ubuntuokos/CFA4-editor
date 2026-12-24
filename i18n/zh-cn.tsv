@@ -6671,3 +6671,25 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
 	Analyzing audio…	正在分析音频…
+	Insert the selected words at the playhead	在播放指示器处插入所选文字
+	Overwrite with the selected words at the playhead	在播放指示器处用所选文字覆盖
+	Show Source Transcript (Shift+Z)	显示源转录文本（Shift+Z）
+	A subclip is inserted whole. Open its master clip to pick words.	子剪辑会整段插入。要挑选文字，请打开其主剪辑。
+	Transcribe clip	转录剪辑
+	Open a clip in the Source monitor to see its transcript.	在源监视器中打开剪辑即可查看其转录文本。
+	UI Font Size	界面字体大小
+	Copy Keyframes	复制关键帧
+	Paste Keyframes	粘贴关键帧
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	已导入：{imported}，已跳过：{skipped}（已存在），已拒绝：{failed}
+	Changed by hand	已手动修改
+	Back to Template Value	恢复为模板值
+	Changed by hand: {count}	手动修改项：{count}
+	Update From Template	从模板更新
+	Hand-changed values kept: {count}	保留的手动修改值：{count}
+	Reset to Template Value	重置为模板值
+	Apply New Version	应用新版本
+	Track Plane	跟踪平面
+	Track plane backward and apply	向后跟踪平面并应用
+	Track plane forward and apply	向前跟踪平面并应用
+	Tracking {done}/{total}	正在跟踪 {done}/{total}
+	Plane applied	已应用平面

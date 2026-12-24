@@ -6693,3 +6693,25 @@ export.summary	Low	madal
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
+	Insert the selected words at the playhead	Lisa valitud sõnad taasesituspea juurde
+	Overwrite with the selected words at the playhead	Kirjuta taasesituspea juures valitud sõnadega üle
+	Show Source Transcript (Shift+Z)	Kuva allika transkriptsioon (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alamklipp lisatakse tervikuna. Sõnade valimiseks avage selle põhiklipp.
+	Transcribe clip	Transkribeeri klipp
+	Open a clip in the Source monitor to see its transcript.	Transkriptsiooni nägemiseks avage klipp allikamonitoris.
+	UI Font Size	Kasutajaliidese fondi suurus
+	Copy Keyframes	Kopeeri võtmekaadrid
+	Paste Keyframes	Kleebi võtmekaadrid
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Imporditud: {imported}, vahele jäetud: {skipped} (juba olemas), tagasi lükatud: {failed}
+	Changed by hand	Käsitsi muudetud
+	Back to Template Value	Tagasi malli väärtusele
+	Changed by hand: {count}	Käsitsi muudetud: {count}
+	Update From Template	Uuenda mallist
+	Hand-changed values kept: {count}	Säilitatud käsitsi muudetud väärtused: {count}
+	Reset to Template Value	Lähtesta malli väärtusele
+	Apply New Version	Rakenda uus versioon
+	Track Plane	Tasapinna jälgimine
+	Track plane backward and apply	Jälgi tasapinda tagasi ja rakenda
+	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
+	Tracking {done}/{total}	Jälgimine {done}/{total}
+	Plane applied	Tasapind rakendatud

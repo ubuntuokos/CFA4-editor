@@ -6691,3 +6691,25 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	Insert the selected words at the playhead	Geselecteerde woorden invoegen bij de afspeelkop
+	Overwrite with the selected words at the playhead	Bij de afspeelkop overschrijven met de geselecteerde woorden
+	Show Source Transcript (Shift+Z)	Brontranscriptie tonen (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Een subclip wordt in zijn geheel ingevoegd. Open de hoofdclip om woorden te kiezen.
+	Transcribe clip	Clip transcriberen
+	Open a clip in the Source monitor to see its transcript.	Open een clip in de bronmonitor om de transcriptie te zien.
+	UI Font Size	Lettergrootte van de interface
+	Copy Keyframes	Keyframes kopiëren
+	Paste Keyframes	Keyframes plakken
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Geïmporteerd: {imported}, overgeslagen: {skipped} (al aanwezig), geweigerd: {failed}
+	Changed by hand	Handmatig gewijzigd
+	Back to Template Value	Terug naar sjabloonwaarde
+	Changed by hand: {count}	Handmatig gewijzigd: {count}
+	Update From Template	Bijwerken vanuit sjabloon
+	Hand-changed values kept: {count}	Behouden handmatig gewijzigde waarden: {count}
+	Reset to Template Value	Herstellen naar sjabloonwaarde
+	Apply New Version	Nieuwe versie toepassen
+	Track Plane	Vlak volgen
+	Track plane backward and apply	Vlak achteruit volgen en toepassen
+	Track plane forward and apply	Vlak vooruit volgen en toepassen
+	Tracking {done}/{total}	Volgen {done}/{total}
+	Plane applied	Vlak toegepast

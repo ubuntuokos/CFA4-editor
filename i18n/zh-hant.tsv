@@ -6690,3 +6690,25 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	Insert the selected words at the playhead	在播放指示器插入所選文字
+	Overwrite with the selected words at the playhead	在播放指示器以所選文字覆寫
+	Show Source Transcript (Shift+Z)	顯示來源文字稿（Shift+Z）
+	A subclip is inserted whole. Open its master clip to pick words.	子剪輯會整段插入。要挑選文字，請開啟其主剪輯。
+	Transcribe clip	轉錄剪輯
+	Open a clip in the Source monitor to see its transcript.	在來源監看器開啟剪輯即可查看其文字稿。
+	UI Font Size	介面字型大小
+	Copy Keyframes	複製關鍵影格
+	Paste Keyframes	貼上關鍵影格
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	已匯入：{imported}，已略過：{skipped}（已存在），已拒絕：{failed}
+	Changed by hand	已手動修改
+	Back to Template Value	還原為範本值
+	Changed by hand: {count}	手動修改項目：{count}
+	Update From Template	從範本更新
+	Hand-changed values kept: {count}	保留的手動修改值：{count}
+	Reset to Template Value	重設為範本值
+	Apply New Version	套用新版本
+	Track Plane	追蹤平面
+	Track plane backward and apply	向後追蹤平面並套用
+	Track plane forward and apply	向前追蹤平面並套用
+	Tracking {done}/{total}	正在追蹤 {done}/{total}
+	Plane applied	已套用平面

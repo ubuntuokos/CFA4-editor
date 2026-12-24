@@ -38,6 +38,7 @@ use cfa4_frame::{Chroma, PixelData, VideoFrame};
 use cfa4_render::Blend;
 use cfa4_render::plan::{FramePlan, PlanLayer, PlanStep};
 
+pub mod compressed;
 pub mod export_renderer;
 pub mod fx;
 pub mod lut;
@@ -1294,6 +1295,8 @@ fn quad_bounds(l: &PlanLayer, w: u32, h: u32) -> Option<(u32, u32, u32, u32)> {
 
 #[cfg(test)]
 mod blend_tests;
+#[cfg(test)]
+mod compressed_tests;
 #[cfg(test)]
 mod fx_tests;
 #[cfg(test)]

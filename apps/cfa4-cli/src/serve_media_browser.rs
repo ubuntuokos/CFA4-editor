@@ -108,6 +108,7 @@ fn preview_project(path: &str, info: cfa4_media::MediaInfo) -> Project {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             metadata: Default::default(),

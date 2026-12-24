@@ -127,6 +127,20 @@ raises the floor, so re-run the measurement and update `nfpm.yaml` with it.
 After packaging, the job prints the `.deb`'s metadata and contents, runs `ldd` on the binary and
 runs each AppImage with `--version`.
 
+**`cfa4-cli ff` in the packages (CFA4-FF-CLI-001 §8, FF-5).** `ff` is a subcommand of `cfa4-cli`: no
+new binary, and no `ffmpeg` or `ffprobe` command in any package. Entry points: the `.deb` puts
+`cfa4-cli` on the `PATH` (`/usr/bin`); the tarball installs it into `<prefix>/bin` (`~/.local/bin` by
+default, which the user adds to `PATH`); the Flatpak runs it as
+`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 ff ...` and sees only `home`, `/media`,
+`/run/media` and `/mnt`; the AppImage's `AppRun` starts only the GUI, so `ff` there needs
+`./cfa4-<v>-linux-x86_64.AppImage --appimage-extract` and `squashfs-root/usr/bin/cfa4-cli`. The
+packaged FFmpeg libraries do the work; the base build has no x264/x265, so `-c:v libx264` is a usage
+error there. The `docs/` folder is not packaged: the reference is `cfa4-cli help`, in English. The
+packaging audit (`scripts/release/f5_staged_runtime.py`, `ff_smoke`) checks in every format that
+`help` lists `ff`, that the `--dry-run` JSON has `schema_version` 1, that an unsupported option exits 2
+and is named first, and that a real transcode runs and opens again. The state of each option goes
+into the release notes; it can only widen between releases (N, then S, then T).
+
 **AppImage updates.** Each AppImage embeds update information,
 `gh-releases-zsync|ubuntuokos|CFA4-editor|latest|cfa4-*-linux-<arch>.AppImage.zsync`, and
 `appimagetool` writes the matching `.zsync` beside it (the job installs `zsync` for

@@ -6694,3 +6694,25 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	Insert the selected words at the playhead	Įterpti pažymėtus žodžius ties atkūrimo galvute
+	Overwrite with the selected words at the playhead	Perrašyti pažymėtais žodžiais ties atkūrimo galvute
+	Show Source Transcript (Shift+Z)	Rodyti šaltinio transkripciją (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Poklipis įterpiamas visas. Norėdami rinktis žodžius, atverkite pagrindinį klipą.
+	Transcribe clip	Transkribuoti klipą
+	Open a clip in the Source monitor to see its transcript.	Atverkite klipą šaltinio monitoriuje, kad matytumėte jo transkripciją.
+	UI Font Size	Sąsajos šrifto dydis
+	Copy Keyframes	Kopijuoti pagrindinius kadrus
+	Paste Keyframes	Įklijuoti pagrindinius kadrus
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importuota: {imported}, praleista: {skipped} (jau yra), atmesta: {failed}
+	Changed by hand	Pakeista rankiniu būdu
+	Back to Template Value	Grįžti prie šablono reikšmės
+	Changed by hand: {count}	Pakeista rankiniu būdu: {count}
+	Update From Template	Atnaujinti iš šablono
+	Hand-changed values kept: {count}	Išsaugotos rankiniu būdu pakeistos reikšmės: {count}
+	Reset to Template Value	Atkurti šablono reikšmę
+	Apply New Version	Taikyti naują versiją
+	Track Plane	Sekti plokštumą
+	Track plane backward and apply	Sekti plokštumą atgal ir pritaikyti
+	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
+	Tracking {done}/{total}	Sekama {done}/{total}
+	Plane applied	Plokštuma pritaikyta

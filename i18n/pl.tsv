@@ -6691,3 +6691,25 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
 	Analyzing audio…	Analizowanie dźwięku…
+	Insert the selected words at the playhead	Wstaw zaznaczone słowa w miejscu głowicy odtwarzania
+	Overwrite with the selected words at the playhead	Nadpisz zaznaczonymi słowami w miejscu głowicy odtwarzania
+	Show Source Transcript (Shift+Z)	Pokaż transkrypcję źródła (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podklip jest wstawiany w całości. Aby wybierać słowa, otwórz klip główny.
+	Transcribe clip	Transkrybuj klip
+	Open a clip in the Source monitor to see its transcript.	Otwórz klip w monitorze źródłowym, aby zobaczyć jego transkrypcję.
+	UI Font Size	Rozmiar czcionki interfejsu
+	Copy Keyframes	Kopiuj klatki kluczowe
+	Paste Keyframes	Wklej klatki kluczowe
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Zaimportowano: {imported}, pominięto: {skipped} (już istnieją), odrzucono: {failed}
+	Changed by hand	Zmienione ręcznie
+	Back to Template Value	Przywróć wartość z szablonu
+	Changed by hand: {count}	Zmienione ręcznie: {count}
+	Update From Template	Aktualizuj z szablonu
+	Hand-changed values kept: {count}	Zachowane wartości zmienione ręcznie: {count}
+	Reset to Template Value	Przywróć do wartości z szablonu
+	Apply New Version	Zastosuj nową wersję
+	Track Plane	Śledzenie płaszczyzny
+	Track plane backward and apply	Śledź płaszczyznę wstecz i zastosuj
+	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
+	Tracking {done}/{total}	Śledzenie {done}/{total}
+	Plane applied	Płaszczyzna zastosowana
