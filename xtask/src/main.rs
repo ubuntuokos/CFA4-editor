@@ -139,6 +139,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("dcp", 0),
     ("apv", 0),
     ("dng", 0),
+    ("arriraw", 0),
     ("av1", 0),
     ("av2", 0),
     ("vvc", 0),

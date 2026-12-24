@@ -1411,6 +1411,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("msvideo", "cfa4-msvideo", msvideo),
     ("g729", "cfa4-g729", g729),
     ("mace", "cfa4-mace", mace),
+    ("arriraw", "cfa4-arriraw", arriraw),
     ("truespeech", "cfa4-truespeech", truespeech),
     ("ilbc", "cfa4-ilbc", ilbc),
     ("musepack", "cfa4-musepack", musepack),
@@ -1457,6 +1458,38 @@ pub fn mace(data: &[u8]) {
     for pkt in body.chunks(1 + usize::from(sel >> 2) % 64) {
         let _ = d.decode(pkt);
     }
+}
+/// ARRIRAW: the bytes as a file (header, 12-bit packing, processing with a flat reconstruction),
+/// and as an MXF picture element with the first byte choosing the coding, layout and geometry.
+pub fn arriraw(data: &[u8]) {
+    use cfa4_arriraw as a;
+    if let Ok((header, ph)) = a::decode_ari(data) {
+        if let Ok(p) = a::ProcessParams::from_header(&header) {
+            // bound the work: the picture is only developed when it is small
+            if ph.samples.len() <= 1 << 20 {
+                let _ = a::develop(&ph, &p, |_, w, h, _| vec![300.0; w * h * 3]);
+            }
+        }
+    }
+    let (head, body) = data.split_at(data.len().min(3));
+    let sel = head.first().copied().unwrap_or(0);
+    let coding = match sel % 5 {
+        0 => a::Coding::Packed12,
+        1 => a::Coding::ReversePacked12,
+        2 => a::Coding::Packed13,
+        3 => a::Coding::Hde12,
+        _ => a::Coding::Hde13,
+    };
+    let cfa = match sel >> 3 & 3 {
+        0 => a::Cfa::Grbg,
+        1 => a::Cfa::Gbrg,
+        2 => a::Cfa::Bggr,
+        _ => a::Cfa::Rggb,
+    };
+    let (w, h) = (1 + u32::from(head.get(1).copied().unwrap_or(0)) % 64, 1 + u32::from(head.get(2).copied().unwrap_or(0)) % 64);
+    let _ = a::photosites_from_element(body, usize::from(sel >> 5), w, h, cfa, coding);
+    let _ = a::mxf::coding_from_label(data.get(..16).unwrap_or(&[]));
+    let _ = a::mxf::cfa_from_label(data.get(..16).unwrap_or(&[]));
 }
 /// TrueSpeech: random packets of random sizes through one decoder.
 pub fn truespeech(data: &[u8]) {
