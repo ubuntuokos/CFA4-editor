@@ -4987,6 +4987,10 @@ export.summary	Low	låg
 	Missed its start	Missade starten
 	Missed its start at {time}	Missade starten kl. {time}
 	Starts at {time}	Startar kl. {time}
+	Low priority	Låg prioritet
+	High priority	Hög prioritet
+	Move up	Flytta upp
+	Move down	Flytta ner
 	Subtitle kind	Typ av undertexter
 	Subtitles	Undertexter
 	Captions for the hearing impaired	Textning för hörselskadade

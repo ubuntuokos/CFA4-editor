@@ -4988,6 +4988,10 @@ export.summary	Low	žema
 	Missed its start	Praleistas pradžios laikas
 	Missed its start at {time}	Praleistas pradžios laikas {time}
 	Starts at {time}	Prasideda {time}
+	Low priority	Žemas prioritetas
+	High priority	Aukštas prioritetas
+	Move up	Perkelti aukštyn
+	Move down	Perkelti žemyn
 	Subtitle kind	Subtitrų rūšis
 	Subtitles	Subtitrai
 	Captions for the hearing impaired	Subtitrai neprigirdintiesiems

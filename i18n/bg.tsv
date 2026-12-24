@@ -4988,6 +4988,10 @@ export.summary	Low	ниско
 	Missed its start	Пропуснат старт
 	Missed its start at {time}	Пропуснат старт в {time}
 	Starts at {time}	Стартира в {time}
+	Low priority	Нисък приоритет
+	High priority	Висок приоритет
+	Move up	Премести нагоре
+	Move down	Премести надолу
 	Subtitle kind	Вид субтитри
 	Subtitles	Субтитри
 	Captions for the hearing impaired	Надписи за хора с увреден слух

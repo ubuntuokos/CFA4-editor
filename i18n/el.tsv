@@ -4987,6 +4987,10 @@ export.summary	Low	χαμηλή
 	Missed its start	Χάθηκε η εκκίνηση
 	Missed its start at {time}	Χάθηκε η εκκίνηση στις {time}
 	Starts at {time}	Ξεκινά στις {time}
+	Low priority	Χαμηλή προτεραιότητα
+	High priority	Υψηλή προτεραιότητα
+	Move up	Μετακίνηση πάνω
+	Move down	Μετακίνηση κάτω
 	Subtitle kind	Είδος υποτίτλων
 	Subtitles	Υπότιτλοι
 	Captions for the hearing impaired	Υπότιτλοι για κωφούς και βαρήκοους

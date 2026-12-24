@@ -4985,6 +4985,10 @@ export.summary	Low	thấp
 	Missed its start	Bỏ lỡ thời điểm bắt đầu
 	Missed its start at {time}	Bỏ lỡ thời điểm bắt đầu lúc {time}
 	Starts at {time}	Bắt đầu lúc {time}
+	Low priority	Ưu tiên thấp
+	High priority	Ưu tiên cao
+	Move up	Chuyển lên
+	Move down	Chuyển xuống
 	Subtitle kind	Loại phụ đề
 	Subtitles	Phụ đề
 	Captions for the hearing impaired	Phụ đề cho người khiếm thính

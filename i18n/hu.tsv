@@ -4775,6 +4775,10 @@ export.summary	Low	alacsony
 	Missed its start	Lekéste az indulást
 	Missed its start at {time}	Lekéste az indulást ({time})
 	Starts at {time}	Indulás: {time}
+	Low priority	Alacsony prioritás
+	High priority	Magas prioritás
+	Move up	Előbbre
+	Move down	Hátrébb
 	Devices	Eszközök
 	Use	Használat
 	Device	Eszköz

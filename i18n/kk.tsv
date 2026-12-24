@@ -4987,6 +4987,10 @@ export.summary	Low	төмен
 	Missed its start	Бастау өткізіп алынды
 	Missed its start at {time}	{time} бастау өткізіп алынды
 	Starts at {time}	{time} басталады
+	Low priority	Төмен басымдық
+	High priority	Жоғары басымдық
+	Move up	Жоғары жылжыту
+	Move down	Төмен жылжыту
 	Subtitle kind	Субтитр түрі
 	Subtitles	Субтитрлер
 	Captions for the hearing impaired	Есту қабілеті нашар адамдарға арналған субтитрлер

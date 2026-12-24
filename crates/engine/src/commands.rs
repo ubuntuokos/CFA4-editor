@@ -1968,6 +1968,31 @@ fn build() -> Vec<CommandSpec> {
             crate::export_tools::pump_queue(s, false);
             Ok(serde_json::json!({"id": id, "state": state}))
         }),
+        // TCC-T5: a task that has not started goes ahead or back within its class. Not a project
+        // edit, and the task ids live only as long as the session: out of the command journal
+        CommandSpec {
+            id: "tasks.setPriority",
+            label: "Set Task Priority",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"id":str,"version":n,"priority":"low|normal|high"}"#,
+            enabled: always,
+            run: |s, p| {
+                const C: &str = "tasks.setPriority";
+                let id = str_p(p, "id").ok_or_else(|| bad(C, "need `id`"))?;
+                let version = u64_p(p, "version").ok_or_else(|| bad(C, "need `version` (as `tasks.list` reports it)"))?;
+                let priority = match str_p(p, "priority") {
+                    Some("low") => cfa4_tasks::Priority::Low,
+                    Some("normal") => cfa4_tasks::Priority::Normal,
+                    Some("high") => cfa4_tasks::Priority::High,
+                    _ => return Err(bad(C, "need `priority` (low, normal, high)")),
+                };
+                let state = s.tasks.set_priority(id, version, priority).map_err(|e| bad(C, e))?;
+                crate::export_tools::pump_queue(s, false);
+                Ok(serde_json::json!({"id": id, "state": state}))
+            },
+            journal: false,
+        },
         // CFA4-AI-JOBS-001 WP5: a person's decision on an AI job step's writing tool call. The
         // shared entry point refuses it (human_only, ADR 0017); only the GUI's gesture path runs
         // it. This is the only writer of APPROVED on the session's approval ledger (D-G); license

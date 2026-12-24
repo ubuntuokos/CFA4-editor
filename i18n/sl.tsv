@@ -4988,6 +4988,10 @@ export.summary	Low	nizka
 	Missed its start	Zamujen začetek
 	Missed its start at {time}	Zamujen začetek ob {time}
 	Starts at {time}	Začne se ob {time}
+	Low priority	Nizka prednost
+	High priority	Visoka prednost
+	Move up	Premakni gor
+	Move down	Premakni dol
 	Subtitle kind	Vrsta podnapisov
 	Subtitles	Podnapisi
 	Captions for the hearing impaired	Podnapisi za naglušne

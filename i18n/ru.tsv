@@ -4964,6 +4964,10 @@
 	Missed its start	Пропущен запуск
 	Missed its start at {time}	Пропущен запуск в {time}
 	Starts at {time}	Запуск в {time}
+	Low priority	Низкий приоритет
+	High priority	Высокий приоритет
+	Move up	Переместить вверх
+	Move down	Переместить вниз
 	Subtitle kind	Тип субтитров
 	Subtitles	Субтитры
 	Captions for the hearing impaired	Субтитры для людей с нарушением слуха

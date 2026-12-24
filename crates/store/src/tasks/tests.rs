@@ -269,6 +269,20 @@ async fn contract<B: crate::TaskBackend>(backend: &B) {
     backend.submit(task("c-2", 1), 5).await.expect("submit");
     let events = backend.tick(6, "w", &mut manager, &snap(), &monitor).await.expect("tick");
     assert_eq!(events.iter().filter(|e| matches!(e, QueueEvent::Started { .. })).count(), 1);
+
+    // TCC-T5: a raised waiting task starts first; a stale version and a running task are refused
+    let a = backend.submit(task("p-a", 8), 7).await.expect("submit");
+    let b = backend.submit(task("p-b", 8), 8).await.expect("submit");
+    assert!(backend.set_priority("p-b", b.version.saturating_add(1), Priority::High).await.is_err());
+    backend.set_priority("p-b", b.version, Priority::High).await.expect("raise");
+    let raised = backend.get("p-b").await.expect("get").expect("task");
+    assert_eq!((raised.priority, raised.version), (Priority::High, b.version.saturating_add(1)));
+    let c2 = backend.get("c-2").await.expect("get").expect("task");
+    assert!(backend.set_priority("c-2", c2.version, Priority::Low).await.is_err(), "running");
+    backend.finish("c-2", "w", State::Succeeded, 9, "done", &mut manager).await.expect("finish");
+    backend.tick(10, "w", &mut manager, &snap(), &monitor).await.expect("tick");
+    assert_eq!(backend.get("p-b").await.expect("get").map(|t| t.state), Some(State::Running));
+    assert_eq!(backend.get(&a.id).await.expect("get").map(|t| t.state), Some(State::Waiting));
 }
 
 #[tokio::test]

@@ -652,6 +652,22 @@ impl Queue {
         t.set_state(State::Queued, now, Actor::User, "resumed by the user")
     }
 
+    /// The user moves a task that has not started ahead or back within its class (TCC-T5): the
+    /// class order, the budget and the running tasks are not touched. The state stays, the
+    /// version moves on.
+    pub fn set_priority(&mut self, id: &str, expected_version: u64, priority: Priority) -> Result<(), QueueError> {
+        let t = self.get_mut(id)?;
+        t.check_version(expected_version)?;
+        if t.state == State::Running || t.state == State::Cancelling || t.state.is_terminal() {
+            return Err(QueueError::NotAllowed { id: id.to_owned(), from: t.state, to: t.state });
+        }
+        if t.priority != priority {
+            t.priority = priority;
+            t.version = t.version.saturating_add(1);
+        }
+        Ok(())
+    }
+
     /// A new start time for a scheduled or paused task (a missed start's next slot, or the user
     /// moving it).
     pub fn reschedule(&mut self, id: &str, expected_version: u64, at: UtcMs, now: UtcMs) -> Result<(), QueueError> {
@@ -965,5 +981,28 @@ mod tests {
         let back: Queue = serde_json::from_str(&json).unwrap();
         assert_eq!(back, q);
         assert!(json.contains(r#""start":{"mode":"atWithResources","at":5}"#), "{json}");
+    }
+
+    #[test]
+    fn a_raised_task_starts_first_within_its_class_only() {
+        let mut q = Queue::new(QueueConfig::default());
+        let mut manager = Manager::new(Budget::new(&snap().nominal, &BudgetSettings::default()));
+        let monitor = Monitor::default();
+        q.submit(task("first", Class::Background, Priority::Normal, 8, StartMode::Now), 0).unwrap();
+        let second = q.submit(task("second", Class::Background, Priority::Normal, 8, StartMode::Now), 1).unwrap().version;
+        let low = q.submit(task("lower", Class::Speculative, Priority::Normal, 8, StartMode::Now), 2).unwrap().version;
+        assert!(matches!(q.set_priority("second", second + 1, Priority::High), Err(QueueError::Stale { .. })));
+        q.set_priority("second", second, Priority::High).unwrap();
+        // a higher priority never jumps over a class
+        q.set_priority("lower", low, Priority::High).unwrap();
+        assert_eq!(q.get("second").map(|t| (t.state, t.version)), Some((State::Queued, second + 1)));
+        q.tick(3, "w", &mut manager, &snap(), &monitor).unwrap();
+        assert_eq!(q.get("second").map(|t| t.state), Some(State::Running));
+        assert_eq!(q.get("first").map(|t| t.state), Some(State::Waiting));
+        assert_eq!(q.get("lower").map(|t| t.state), Some(State::Waiting));
+        // a running task is not moved
+        let v = q.get("second").map_or(0, |t| t.version);
+        assert!(matches!(q.set_priority("second", v, Priority::Low), Err(QueueError::NotAllowed { .. })));
+        assert!(matches!(q.set_priority("nope", 1, Priority::Low), Err(QueueError::NotFound { .. })));
     }
 }

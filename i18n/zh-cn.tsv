@@ -4967,6 +4967,10 @@
 	Missed its start	错过了开始时间
 	Missed its start at {time}	错过了 {time} 的开始
 	Starts at {time}	将于 {time} 开始
+	Low priority	低优先级
+	High priority	高优先级
+	Move up	上移
+	Move down	下移
 	Subtitle kind	字幕类型
 	Subtitles	字幕
 	Captions for the hearing impaired	听障人士字幕

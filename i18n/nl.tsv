@@ -4985,6 +4985,10 @@ export.summary	Low	laag
 	Missed its start	Start gemist
 	Missed its start at {time}	Start om {time} gemist
 	Starts at {time}	Start om {time}
+	Low priority	Lage prioriteit
+	High priority	Hoge prioriteit
+	Move up	Omhoog
+	Move down	Omlaag
 	Subtitle kind	Soort ondertitels
 	Subtitles	Ondertitels
 	Captions for the hearing impaired	Ondertitels voor doven en slechthorenden

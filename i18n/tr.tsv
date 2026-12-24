@@ -4986,6 +4986,10 @@ export.summary	Low	düşük
 	Missed its start	Başlangıç kaçırıldı
 	Missed its start at {time}	{time} başlangıcı kaçırıldı
 	Starts at {time}	Başlangıç: {time}
+	Low priority	Düşük öncelik
+	High priority	Yüksek öncelik
+	Move up	Yukarı taşı
+	Move down	Aşağı taşı
 	Subtitle kind	Altyazı türü
 	Subtitles	Altyazılar
 	Captions for the hearing impaired	İşitme engelliler için altyazı

@@ -9,7 +9,7 @@
 use std::future::Future;
 use std::sync::{Mutex, PoisonError};
 
-use cfa4_tasks::{Manager, Monitor, NewTask, Queue, QueueConfig, QueueError, QueueEvent, Request, Snapshot, State, Task, UtcMs};
+use cfa4_tasks::{Manager, Monitor, NewTask, Priority, Queue, QueueConfig, QueueError, QueueEvent, Request, Snapshot, State, Task, UtcMs};
 
 use crate::{StoreError, TaskStore};
 
@@ -37,6 +37,7 @@ pub trait TaskBackend: Send + Sync {
     fn resume(&self, id: &str, expected_version: u64, now: UtcMs) -> impl Future<Output = Result<(), StoreError>> + Send;
     fn reschedule(&self, id: &str, expected_version: u64, at: UtcMs, now: UtcMs) -> impl Future<Output = Result<(), StoreError>> + Send;
     fn unblock(&self, id: &str, expected_version: u64, request: Request, now: UtcMs) -> impl Future<Output = Result<(), StoreError>> + Send;
+    fn set_priority(&self, id: &str, expected_version: u64, priority: Priority) -> impl Future<Output = Result<(), StoreError>> + Send;
 }
 
 /// The queue in memory: the reference implementation of [`TaskBackend`].
@@ -119,6 +120,10 @@ impl TaskBackend for MemoryTaskStore {
     async fn unblock(&self, id: &str, expected_version: u64, request: Request, now: UtcMs) -> Result<(), StoreError> {
         self.run(|q| q.unblock(id, expected_version, request, now))
     }
+
+    async fn set_priority(&self, id: &str, expected_version: u64, priority: Priority) -> Result<(), StoreError> {
+        self.run(|q| q.set_priority(id, expected_version, priority))
+    }
 }
 
 impl TaskBackend for TaskStore {
@@ -157,5 +162,8 @@ impl TaskBackend for TaskStore {
     }
     async fn unblock(&self, id: &str, expected_version: u64, request: Request, now: UtcMs) -> Result<(), StoreError> {
         TaskStore::unblock(self, id, expected_version, request, now).await
+    }
+    async fn set_priority(&self, id: &str, expected_version: u64, priority: Priority) -> Result<(), StoreError> {
+        TaskStore::set_priority(self, id, expected_version, priority).await
     }
 }

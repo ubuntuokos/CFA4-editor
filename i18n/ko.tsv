@@ -4979,6 +4979,10 @@
 	Missed its start	시작 시각을 놓침
 	Missed its start at {time}	{time}의 시작을 놓침
 	Starts at {time}	{time}에 시작
+	Low priority	낮은 우선순위
+	High priority	높은 우선순위
+	Move up	위로 이동
+	Move down	아래로 이동
 	Subtitle kind	자막 종류
 	Subtitles	자막
 	Captions for the hearing impaired	청각 장애인용 캡션

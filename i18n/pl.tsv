@@ -4985,6 +4985,10 @@ export.summary	Low	niska
 	Missed its start	Pominięty start
 	Missed its start at {time}	Pominięty start o {time}
 	Starts at {time}	Start o {time}
+	Low priority	Niski priorytet
+	High priority	Wysoki priorytet
+	Move up	Przesuń w górę
+	Move down	Przesuń w dół
 	Subtitle kind	Rodzaj napisów
 	Subtitles	Napisy
 	Captions for the hearing impaired	Napisy dla niesłyszących

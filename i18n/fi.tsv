@@ -4987,6 +4987,10 @@ export.summary	Low	matala
 	Missed its start	Alku jäi väliin
 	Missed its start at {time}	Alku klo {time} jäi väliin
 	Starts at {time}	Alkaa klo {time}
+	Low priority	Matala prioriteetti
+	High priority	Korkea prioriteetti
+	Move up	Siirrä ylös
+	Move down	Siirrä alas
 	Subtitle kind	Tekstityksen laji
 	Subtitles	Tekstitykset
 	Captions for the hearing impaired	Tekstitykset kuulovammaisille

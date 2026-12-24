@@ -199,3 +199,28 @@ def test_a_job_the_engine_can_hold_gets_a_pause_and_a_resume_button(app: Any) ->
         assert button is not None, name
         button.click()
     assert sent == [("render.pause", {"job": 1}), ("render.resume", {"job": 2})]
+
+
+def test_a_task_not_yet_started_is_moved_up_and_down(app: Any) -> None:
+    waiting = {"id": "export-2", "label": "Export: B", "state": "waiting", "class": "finalRender", "priority": "normal", "version": 4,
+               "waitingFor": ["not enough memory"]}  # fmt: skip
+    rows = tm.task_rows([waiting, {**waiting, "id": "a", "priority": "high"}, {**waiting, "id": "b", "state": "running"},
+                         {**waiting, "id": "c", "version": "4"}, {**waiting, "id": "d", "priority": "urgent"}])  # fmt: skip
+    assert [a[3:] for a in rows[0]["actions"]] == [
+        ("tasks.setPriority", {"id": "export-2", "version": 4, "priority": "high"}),
+        ("tasks.setPriority", {"id": "export-2", "version": 4, "priority": "low"}),
+    ]
+    assert [a[0] for a in rows[1]["actions"]] == ["lower"] and rows[1]["detail"] == "High priority · not enough memory"
+    assert [r["actions"] for r in rows[2:]] == [[], [], []]
+
+    panel = tm.TaskManagerPanel(FakeEngine())
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.set_source("queue", tm.task_rows([waiting]))
+    panel.set_source("queue", tm.task_rows([{**waiting, "version": 5}]))  # the row changed
+    button = panel.findChild(QtWidgets.QToolButton, "taskManager.task.export-2.raise")
+    buttons = [b for b in panel.tree.findChildren(QtWidgets.QToolButton) if b.objectName() == "taskManager.task.export-2.raise"]
+    assert button is not None
+    buttons[-1].click()  # a replaced cell is deleted later; the newest one is the shown one
+    assert sent == [("tasks.setPriority", {"id": "export-2", "version": 5, "priority": "high"})]
+    panel.close()

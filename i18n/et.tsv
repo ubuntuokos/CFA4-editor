@@ -4987,6 +4987,10 @@ export.summary	Low	madal
 	Missed its start	Algus jäi vahele
 	Missed its start at {time}	Algus kell {time} jäi vahele
 	Starts at {time}	Algab kell {time}
+	Low priority	Madal prioriteet
+	High priority	Kõrge prioriteet
+	Move up	Liiguta üles
+	Move down	Liiguta alla
 	Subtitle kind	Subtiitrite liik
 	Subtitles	Subtiitrid
 	Captions for the hearing impaired	Subtiitrid kuulmispuudega inimestele

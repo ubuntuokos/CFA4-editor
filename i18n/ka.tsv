@@ -4988,6 +4988,10 @@ export.summary	Low	დაბალი
 	Missed its start	გამოტოვებულია დაწყება
 	Missed its start at {time}	გამოტოვებულია დაწყება {time}-ზე
 	Starts at {time}	იწყება {time}-ზე
+	Low priority	დაბალი პრიორიტეტი
+	High priority	მაღალი პრიორიტეტი
+	Move up	ზემოთ გადატანა
+	Move down	ქვემოთ გადატანა
 	Subtitle kind	სუბტიტრების სახეობა
 	Subtitles	სუბტიტრები
 	Captions for the hearing impaired	სუბტიტრები სმენადაქვეითებულთათვის

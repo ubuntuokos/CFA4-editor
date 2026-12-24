@@ -4985,6 +4985,10 @@ export.summary	Low	低
 	Missed its start	錯過了開始時間
 	Missed its start at {time}	錯過了 {time} 的開始
 	Starts at {time}	將於 {time} 開始
+	Low priority	低優先順序
+	High priority	高優先順序
+	Move up	上移
+	Move down	下移
 	Subtitle kind	字幕類型
 	Subtitles	字幕
 	Captions for the hearing impaired	聽障人士字幕

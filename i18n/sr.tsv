@@ -4985,6 +4985,10 @@ export.summary	Low	низак
 	Missed its start	Пропуштен почетак
 	Missed its start at {time}	Пропуштен почетак у {time}
 	Starts at {time}	Почиње у {time}
+	Low priority	Низак приоритет
+	High priority	Висок приоритет
+	Move up	Помери горе
+	Move down	Помери доле
 	Subtitle kind	Врста титлова
 	Subtitles	Титлови
 	Captions for the hearing impaired	Титлови за особе оштећеног слуха

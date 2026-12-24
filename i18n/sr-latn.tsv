@@ -4987,6 +4987,10 @@ export.summary	Low	nizak
 	Missed its start	Propušten početak
 	Missed its start at {time}	Propušten početak u {time}
 	Starts at {time}	Počinje u {time}
+	Low priority	Nizak prioritet
+	High priority	Visok prioritet
+	Move up	Pomeri gore
+	Move down	Pomeri dole
 	Subtitle kind	Vrsta titlova
 	Subtitles	Titlovi
 	Captions for the hearing impaired	Titlovi za osobe oštećenog sluha

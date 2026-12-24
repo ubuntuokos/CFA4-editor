@@ -4995,6 +4995,10 @@
 	Missed its start	開始時刻を逃しました
 	Missed its start at {time}	{time} の開始を逃しました
 	Starts at {time}	{time} に開始
+	Low priority	優先度: 低
+	High priority	優先度: 高
+	Move up	上へ移動
+	Move down	下へ移動
 	Subtitle kind	字幕の種類
 	Subtitles	字幕
 	Captions for the hearing impaired	聴覚障害者向けキャプション

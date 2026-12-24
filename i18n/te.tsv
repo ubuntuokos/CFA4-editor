@@ -4974,6 +4974,10 @@ export.summary	Low	తక్కువ
 	Missed its start	ప్రారంభం తప్పిపోయింది
 	Missed its start at {time}	{time} వద్ద ప్రారంభం తప్పిపోయింది
 	Starts at {time}	{time} వద్ద ప్రారంభమవుతుంది
+	Low priority	తక్కువ ప్రాధాన్యత
+	High priority	అధిక ప్రాధాన్యత
+	Move up	పైకి తరలించు
+	Move down	కిందికి తరలించు
 	Subtitle kind	ఉపశీర్షికల రకం
 	Subtitles	ఉపశీర్షికలు
 	Captions for the hearing impaired	వినికిడి లోపం ఉన్నవారి కోసం క్యాప్షన్‌లు

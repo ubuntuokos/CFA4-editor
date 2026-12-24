@@ -4987,6 +4987,10 @@ export.summary	Low	lav
 	Missed its start	Startede ikke til tiden
 	Missed its start at {time}	Startede ikke kl. {time}
 	Starts at {time}	Starter kl. {time}
+	Low priority	Lav prioritet
+	High priority	Høj prioritet
+	Move up	Flyt op
+	Move down	Flyt ned
 	Subtitle kind	Undertekststype
 	Subtitles	Undertekster
 	Captions for the hearing impaired	Tekstning for hørehæmmede

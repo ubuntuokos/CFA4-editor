@@ -4985,6 +4985,10 @@ export.summary	Low	nízká
 	Missed its start	Zmeškaný začátek
 	Missed its start at {time}	Zmeškaný začátek v {time}
 	Starts at {time}	Začíná v {time}
+	Low priority	Nízká priorita
+	High priority	Vysoká priorita
+	Move up	Posunout nahoru
+	Move down	Posunout dolů
 	Subtitle kind	Druh titulků
 	Subtitles	Titulky
 	Captions for the hearing impaired	Titulky pro neslyšící a nedoslýchavé
