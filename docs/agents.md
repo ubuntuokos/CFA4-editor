@@ -297,14 +297,6 @@ For any UI change, look at the result.
 `QT_QPA_PLATFORM=offscreen .venv/bin/cfa4-qt --demo --smoke --screenshot qt.png` and open the PNG;
 `python/tests/test_qt_gui.py` drives the GUI in tests.
 
-**egui editor** (frozen; bug fixes only):
-
-1. Set `CFA4_CONTROL_TOKEN` (§2), then `cargo run --release -p cfa4 -- --control 9876`
-2. Drive the feature through the control channel or the MCP bridge: commands, then clicks and drags
-   by automation id.
-3. Assert on `ui.inspect`, `ui.elements` and `sequence.inspect`.
-4. Take `ui.screenshot` (the whole window and the panel you changed) and open the PNG.
-
 Screenshots you commit must follow [`docs/rules/assets.md`](../docs/rules/assets.md) §1: CFA4 only, openly licensed
 media, sidecar and `ATTRIBUTION.md` entry.
 

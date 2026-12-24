@@ -2449,9 +2449,8 @@ def test_export_sends_binaural_stereo(app):
 
 
 # egui's Export ids the Qt window has no widget for yet, and why
-# Every widget id egui's Export mode registers (crates/ui-egui/src/panels/export_mode.rs), frozen
-# here so the Qt check keeps working once egui is removed (CFA4-QT6-FINISH-001 Q5); while the egui
-# source is there, the test checks this list still matches it.
+# Every widget id egui's Export mode registered (the removed crates/ui-egui/src/panels/export_mode.rs),
+# frozen here as the expected list (CFA4-QT6-FINISH-001 Q5).
 EGUI_EXPORT_IDS: frozenset[str] = frozenset({
     "export.audio.bitrate", "export.audio.bits", "export.audio.channels", "export.audio.codec",
     "export.audio.flacLevel", "export.audio.include", "export.audio.sampleRate", "export.button",
@@ -2480,7 +2479,6 @@ def test_export_widgets_carry_eguis_automation_ids(app):
     """Every widget id egui's Export mode registers (``EGUI_EXPORT_IDS``) names the same control in
     the Qt Export window, once, so an agent drives both frontends by the same
     ids; the few Qt has no widget for are listed with the reason."""
-    import re
 
     from cfa4_qt.panels.export import ExportDialog
 
@@ -2491,12 +2489,6 @@ def test_export_widgets_carry_eguis_automation_ids(app):
             return 0
 
     egui = set(EGUI_EXPORT_IDS)
-    rs = Path(__file__).resolve().parents[2] / "crates/ui-egui/src/panels/export_mode.rs"
-    if rs.exists():  # egui is still in the tree: the frozen list is its current one
-        pattern = r'(?:reg\.add\(|(?:check|combo|combo_why|draft_text|drag|placement_combo|text)\(ui, (?:&mut )?reg,\s*)"(export\.[A-Za-z0-9_.]+)"'
-        source = set(re.findall(pattern, rs.read_text()))
-        assert len(source) > 60 and "export.video.bitrateMode" in source, "the egui source still registers its ids this way"
-        assert source == egui, ("update EGUI_EXPORT_IDS", sorted(source ^ egui))
     dlg = ExportDialog(Engine())  # type: ignore[arg-type]
     names = [w.objectName() for w in dlg.findChildren(QtWidgets.QWidget) if w.objectName().startswith("export.")]
     missing = sorted(i for i in egui - set(names) if i not in EXPORT_IDS_NOT_IN_QT)
@@ -13385,7 +13377,7 @@ def _credits_people():
 
 
 def test_credits_sort_and_names_as_egui():
-    """crates/ui-egui/src/credits.rs's tests, on the Qt GUI's credits."""
+    """The former egui credits tests, on the Qt GUI's credits."""
     from cfa4_qt.credits import Contributor, day, group, signed, sorted_contributors
 
     p = Contributor("bob", "Bobby", None)

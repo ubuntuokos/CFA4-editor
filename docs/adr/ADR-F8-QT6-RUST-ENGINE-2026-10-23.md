@@ -1,8 +1,8 @@
 # CFA4 ADR F8 – Qt6 editor / Rust engine boundary
 
 **Date:** 2026-10-23  
-**Status:** ACCEPTED_ARCHITECTURE_FOR_IMPLEMENTATION; QT6_GUI_IN_PROGRESS (see `docs/qt-parity.md`)  
-**Amended:** 2026-10-24 (engine server boundary, egui freeze and deletion rule); 2026-11-08 (phase status, finish plan)  
+**Status:** ACCEPTED; QT6_GUI_DONE (egui removed 2026-12-24; the manual rows 1.9, 1.10 and 5.5 stay open, see `docs/qt-parity.md`)  
+**Amended:** 2026-10-24 (engine server boundary, egui freeze and deletion rule); 2026-11-08 (phase status, finish plan); 2026-12-24 (egui removal)  
 **Release:** HOLD
 
 ## Decision
@@ -120,3 +120,13 @@ not decide anything recorded here: it lists the open decisions for the owner.
 Do not mark F8 runtime/UI acceptance until phases 2–7 have their own
 recorded tests. The earlier egui/NVENC/NVDEC hardware and GUI evidence
 remains accepted without repetition.
+
+## Amendment 2026-12-24: egui removed
+
+Owner decision (István, 2026-12-24, "töröld az eguit"): the egui editor (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`) is removed
+(CFA4-QT6-FINISH-001 Q5). The owner waived the condition that every parity row is ✅: the manual rows
+1.9 (real desktops), 1.10 (built AppImage and Flatpak on a desktop) and 5.5 (GPU measurement on the
+reference machine) stay open and are tracked in `docs/qt-parity.md`; they are Qt 6 checks and do not
+need egui. The comparison table `docs/qt-parity.md` is now an archive. The engine, the old upstream
+project files' openability, the control channel and the automation ids are unchanged. The vendored
+`vendor/cfa4-libs/ui` (egui controls) was removed with it (EGUI-REMOVE, PR #1774).

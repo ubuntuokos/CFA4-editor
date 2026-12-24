@@ -390,7 +390,6 @@ const NOT_CODECS: &[&str] = &[
     "tlx",
     "tts",
     "tts-text",
-    "ui-egui",
     "sfx",
     "face",
 ];
