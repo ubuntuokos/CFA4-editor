@@ -6674,3 +6674,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	Low priority	Низкий приоритет
+	High priority	Высокий приоритет
+	Move earlier in the queue	Передвинуть раньше в очереди
+	Move later in the queue	Передвинуть позже в очереди

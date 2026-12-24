@@ -265,6 +265,14 @@ async fn contract<B: crate::TaskBackend>(backend: &B) {
 
     backend.finish("c-1", "w", State::Succeeded, 4, "done", &mut manager).await.expect("finish");
     assert_eq!(backend.get("c-1").await.expect("get").map(|t| t.state), Some(State::Succeeded));
+    // priority: only before the start, and only with the current version
+    let queued = backend.submit(task("c-3", 1), 4).await.expect("submit");
+    assert!(backend.set_priority("c-3", queued.version.saturating_add(1), Priority::High).await.is_err());
+    backend.set_priority("c-3", queued.version, Priority::High).await.expect("priority");
+    let raised = backend.get("c-3").await.expect("get").expect("task");
+    assert_eq!((raised.priority, raised.version), (Priority::High, queued.version + 1));
+    assert!(backend.set_priority("c-1", running.version.saturating_add(1), Priority::High).await.is_err(), "it has ended");
+    assert_eq!(backend.cancel("c-3", raised.version, 4).await.expect("cancel"), State::Cancelled);
     // the reservation came back: a second task of the same size starts
     backend.submit(task("c-2", 1), 5).await.expect("submit");
     let events = backend.tick(6, "w", &mut manager, &snap(), &monitor).await.expect("tick");

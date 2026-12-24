@@ -6691,3 +6691,7 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+	Low priority	Ưu tiên thấp
+	High priority	Ưu tiên cao
+	Move earlier in the queue	Chuyển lên trước trong hàng đợi
+	Move later in the queue	Chuyển ra sau trong hàng đợi

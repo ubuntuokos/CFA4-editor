@@ -49,6 +49,10 @@ EXPORT_STATES = {"ready": N_("Ready"), "encoding": N_("Encoding"), "done": N_("D
 WAITING = "waiting"
 # the user's choices on a task that has not started (``tasks.decide``), e.g. after a missed start
 DECISIONS = (("runNow", N_("Run now"), "▶"), ("nextSlot", N_("Next slot"), "⏭"), ("cancel", N_("Cancel"), "✕"))
+# tasks that have not started can be moved within their class (``tasks.setPriority``)
+NOT_STARTED = ("scheduled", "queued", "waiting", "paused", "blocked")
+PRIORITIES = ("low", "normal", "high")
+PRIORITY_NOTES = {"low": N_("Low priority"), "high": N_("High priority")}
 POLL_MS = 1000
 MAX_ROWS = 500  # per source: what an engine sends is untrusted
 
@@ -158,8 +162,22 @@ def export_rows(result: Any) -> list[dict[str, Any]]:
     return out
 
 
+def _moves(task: dict[str, Any]) -> list[tuple[str, str, str, str, dict[str, Any]]]:
+    """"Move earlier" and "Move later" for a task that has not started."""
+    priority, version, tid = str(task.get("priority") or ""), task.get("version"), task.get("id")
+    if task.get("state") not in NOT_STARTED or priority not in PRIORITIES or type(version) is not int or not isinstance(tid, str):
+        return []
+    at = PRIORITIES.index(priority)
+    out = []
+    for key, label, icon, to in (("earlier", N_("Move earlier in the queue"), "▲", at + 1), ("later", N_("Move later in the queue"), "▼", at - 1)):
+        if 0 <= to < len(PRIORITIES):
+            out.append((key, tr(label), icon, "tasks.setPriority", {"id": tid, "version": version, "priority": PRIORITIES[to]}))
+    return out
+
+
 def task_rows(tasks: Any) -> list[dict[str, Any]]:
-    """``tasks.list`` as rows (read only: the jobs and exports above own their tasks)."""
+    """``tasks.list`` as rows: the jobs and exports above own their tasks, so here the user only
+    decides about a missed start and reorders what has not started."""
     out = []
     for t in (tasks if isinstance(tasks, list) else [])[:MAX_ROWS]:
         if not isinstance(t, dict):
@@ -182,6 +200,9 @@ def task_rows(tasks: Any) -> list[dict[str, Any]]:
             detail = fmt("Starts at {time}", time=at)
         else:
             detail = "; ".join(waiting_for) if waiting_for else asked
+        note = PRIORITY_NOTES.get(str(t.get("priority") or ""))
+        if note:
+            detail = " · ".join(p for p in (tr(note), detail) if p)
         out.append({
             "kind": "task",
             "id": t.get("id"),
@@ -190,7 +211,7 @@ def task_rows(tasks: Any) -> list[dict[str, Any]]:
             "detail": detail,
             "eta": "",
             "finished": state in ("succeeded", "failed", "cancelled"),
-            "actions": [(key, tr(label), icon, "tasks.decide", {"id": t["id"], "action": key}) for key, label, icon in DECISIONS if key in offered] if decide else [],
+            "actions": [(key, tr(label), icon, "tasks.decide", {"id": t["id"], "action": key}) for key, label, icon in DECISIONS if key in offered] if decide else _moves(t),
         })
     return out
 
@@ -358,7 +379,8 @@ class TaskManagerPanel(QWidget):
             if current is not None:
                 self.tree.removeItemWidget(item, ACTION_COL)
             return
-        signature = f"{key}:" + ",".join(a[0] for a in actions)
+        # the parameters too: a button must send the task's current version
+        signature = f"{key}:" + ",".join(f"{a[0]}={a[4]}" for a in actions)
         if current is not None and current.property("signature") == signature:
             return
         cell = QWidget()

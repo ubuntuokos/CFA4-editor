@@ -6693,3 +6693,7 @@ export.summary	Low	låg
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klockdrift {ppm} ppm, {ms} ms över {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
 	Analyzing audio…	Analyserar ljud…
+	Low priority	Låg prioritet
+	High priority	Hög prioritet
+	Move earlier in the queue	Flytta fram i kön
+	Move later in the queue	Flytta bak i kön

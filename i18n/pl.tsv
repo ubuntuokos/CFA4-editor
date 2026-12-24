@@ -6691,3 +6691,7 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
 	Analyzing audio…	Analizowanie dźwięku…
+	Low priority	Niski priorytet
+	High priority	Wysoki priorytet
+	Move earlier in the queue	Przesuń wcześniej w kolejce
+	Move later in the queue	Przesuń później w kolejce

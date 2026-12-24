@@ -258,6 +258,20 @@ impl TaskHost {
         self.get(id).map(|t| t.state).ok_or_else(|| format!("task `{id}` was dropped"))
     }
 
+    /// The user moves `id` (at `version`) within its class before it starts (`low`, `normal`,
+    /// `high`), then runs a scheduler step.
+    pub fn set_priority(&mut self, id: &str, version: u64, priority: &str) -> Result<(), String> {
+        let priority = match priority {
+            "low" => Priority::Low,
+            "normal" => Priority::Normal,
+            "high" => Priority::High,
+            other => return Err(format!("unknown priority `{other}` (low, normal, high)")),
+        };
+        self.queue.set_priority(id, version, priority).map_err(|e| format!("{e:?}"))?;
+        self.tick();
+        Ok(())
+    }
+
     /// Name task `id` for the user (shown by `tasks.list`).
     pub fn set_label(&mut self, id: &str, label: &str) {
         let label: String = label.chars().take(MAX_LABEL).collect();
@@ -447,6 +461,7 @@ impl TaskHost {
                         "state": t.state,
                         "class": t.request.class,
                         "priority": t.priority,
+                        "version": t.version,
                         "ramBytes": t.request.ram_bytes,
                         "cpuMilli": t.request.cpu_milli,
                         "submittedAt": t.submitted_at,

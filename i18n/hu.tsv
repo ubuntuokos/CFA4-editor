@@ -6925,3 +6925,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	Low priority	Alacsony prioritás
+	High priority	Magas prioritás
+	Move earlier in the queue	Előbbre a sorban
+	Move later in the queue	Hátrébb a sorban
