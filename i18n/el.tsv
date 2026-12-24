@@ -6693,3 +6693,14 @@ export.summary	Low	χαμηλή
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
 	Analyzing audio…	Ανάλυση ήχου…
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Το τοπικό περιβάλλον εκτέλεσης συμπερασμάτων δεν είναι εγκατεστημένο.
+	The local inference runtime is not running. Turn it on first.	Το τοπικό περιβάλλον εκτέλεσης συμπερασμάτων δεν εκτελείται. Ενεργοποιήστε το πρώτα.
+	Confirm the expert-use warning first.	Επιβεβαιώστε πρώτα την προειδοποίηση για χρήση από ειδικούς.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Η μηχανή συμπερασμάτων δεν απάντησε ή σταμάτησε. Απενεργοποιήστε και ενεργοποιήστε ξανά το περιβάλλον εκτέλεσης.
+	The runtime does not support this model or this engine version.	Το περιβάλλον εκτέλεσης δεν υποστηρίζει αυτό το μοντέλο ή αυτή την έκδοση της μηχανής.
+	The model files are missing or have changed. Check the model in the Model Manager.	Τα αρχεία του μοντέλου λείπουν ή έχουν αλλάξει. Ελέγξτε το μοντέλο στον Διαχειριστή μοντέλων.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Η άδεια χρήσης αυτού του μοντέλου δεν έχει γίνει ακόμη αποδεκτή. Αποδεχτείτε την στον Διαχειριστή μοντέλων.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Δεν υπάρχει αρκετή μνήμη ή η συσκευή είναι απασχολημένη ή μη διαθέσιμη. Δοκιμάστε αργότερα ή επιλέξτε μικρότερο μοντέλο.
+	The security policy refused the request.	Η πολιτική ασφαλείας απέρριψε το αίτημα.
+	The runtime could not complete the request. The details are in the diagnostics export.	Το περιβάλλον εκτέλεσης δεν μπόρεσε να ολοκληρώσει το αίτημα. Οι λεπτομέρειες βρίσκονται στην εξαγωγή διαγνωστικών.

@@ -116,13 +116,13 @@ def test_an_installed_runtime_needs_the_confirmation_then_starts_and_stops_throu
     d.close()
 
 
-def test_a_failed_start_shows_the_engines_message_and_leaves_the_switch_off(app: Any) -> None:
-    engine = RuntimeEngine({"state": "stopped", "installed": True}, start_error="the AI service did not report ready")
+def test_a_failed_start_shows_a_translated_sentence_for_the_code_and_leaves_the_switch_off(app: Any) -> None:
+    engine = RuntimeEngine({"state": "stopped", "installed": True}, start_error="AI_RUNTIME_START_FAILED: the AI service did not report ready")
     d = PreferencesDialog(None, engine, RUNTIME_PAGE, devices=audio)
     _status, confirm, enable, err = _boxes(d)
     confirm.setChecked(True)
     enable.setChecked(True)
-    assert "did not report ready" in err.text() and err.isVisibleTo(d)
+    assert "did not answer" in err.text() and "did not report ready" not in err.text() and err.isVisibleTo(d)
     assert not enable.isChecked()
     d.close()
 

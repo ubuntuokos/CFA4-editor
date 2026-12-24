@@ -6698,3 +6698,14 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	El entorno de inferencia local no está instalado.
+	The local inference runtime is not running. Turn it on first.	El entorno de inferencia local no se está ejecutando. Actívalo primero.
+	Confirm the expert-use warning first.	Confirma primero el aviso de uso para expertos.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	El motor de inferencia no ha respondido o se ha detenido. Desactiva y vuelve a activar el entorno.
+	The runtime does not support this model or this engine version.	El entorno no admite este modelo ni esta versión del motor.
+	The model files are missing or have changed. Check the model in the Model Manager.	Faltan los archivos del modelo o han cambiado. Revisa el modelo en el Gestor de modelos.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Aún no se ha aceptado la licencia de este modelo. Acéptala en el Gestor de modelos.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	No hay memoria suficiente, o el dispositivo está ocupado o no disponible. Inténtalo más tarde o elige un modelo más pequeño.
+	The security policy refused the request.	La política de seguridad ha rechazado la solicitud.
+	The runtime could not complete the request. The details are in the diagnostics export.	El entorno no ha podido completar la solicitud. Los detalles están en la exportación de diagnóstico.

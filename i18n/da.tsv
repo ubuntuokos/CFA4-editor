@@ -6693,3 +6693,14 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Den lokale inferenskørsel er ikke installeret.
+	The local inference runtime is not running. Turn it on first.	Den lokale inferenskørsel kører ikke. Slå den til først.
+	Confirm the expert-use warning first.	Bekræft først advarslen om ekspertbrug.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Inferensmotoren svarede ikke eller er stoppet. Slå kørslen fra og til igen.
+	The runtime does not support this model or this engine version.	Kørslen understøtter ikke denne model eller denne motorversion.
+	The model files are missing or have changed. Check the model in the Model Manager.	Modelfilerne mangler eller er ændret. Tjek modellen i Modelstyringen.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licensen til denne model er endnu ikke accepteret. Accepter den i Modelstyringen.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Der er ikke nok hukommelse, eller enheden er optaget eller utilgængelig. Prøv igen senere, eller vælg en mindre model.
+	The security policy refused the request.	Sikkerhedspolitikken afviste anmodningen.
+	The runtime could not complete the request. The details are in the diagnostics export.	Kørslen kunne ikke gennemføre anmodningen. Detaljerne står i diagnoseeksporten.

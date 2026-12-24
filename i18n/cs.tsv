@@ -6691,3 +6691,14 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Místní inferenční běhové prostředí není nainstalováno.
+	The local inference runtime is not running. Turn it on first.	Místní inferenční běhové prostředí neběží. Nejdřív ho zapněte.
+	Confirm the expert-use warning first.	Nejdřív potvrďte upozornění pro zkušené uživatele.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Inferenční modul neodpověděl nebo se zastavil. Běhové prostředí vypněte a znovu zapněte.
+	The runtime does not support this model or this engine version.	Běhové prostředí tento model ani tuto verzi modulu nepodporuje.
+	The model files are missing or have changed. Check the model in the Model Manager.	Soubory modelu chybí nebo se změnily. Zkontrolujte model ve Správci modelů.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licence tohoto modelu ještě nebyla přijata. Přijměte ji ve Správci modelů.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Není dost paměti, nebo je zařízení zaneprázdněné či nedostupné. Zkuste to později nebo zvolte menší model.
+	The security policy refused the request.	Bezpečnostní zásady požadavek odmítly.
+	The runtime could not complete the request. The details are in the diagnostics export.	Běhové prostředí požadavek nedokázalo dokončit. Podrobnosti jsou v diagnostickém exportu.
