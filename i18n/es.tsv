@@ -6741,3 +6741,6 @@
 	{count} texts revealed	{count} textos revelados
 	Quick Clip Reveal	Revelado del clip rápido
 	Quick Clip Sticker	Pegatina del clip rápido
+	Render previews automatically when idle	Renderizar previsualizaciones automáticamente en inactividad
+	Idle time before automatic rendering	Tiempo de inactividad antes del renderizado automático
+	Disk limit for automatic previews	Límite de disco para previsualizaciones automáticas

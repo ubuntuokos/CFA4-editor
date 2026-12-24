@@ -6736,3 +6736,6 @@ export.summary	Low	niska
 	{count} texts revealed	Otkriveno tekstova: {count}
 	Quick Clip Reveal	Otkrivanje brzog isječka
 	Quick Clip Sticker	Naljepnica brzog isječka
+	Render previews automatically when idle	Automatski renderiraj preglede u mirovanju
+	Idle time before automatic rendering	Vrijeme mirovanja prije automatskog renderiranja
+	Disk limit for automatic previews	Ograničenje diska za automatske preglede

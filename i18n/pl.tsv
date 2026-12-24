@@ -6734,3 +6734,6 @@ export.summary	Low	niska
 	{count} texts revealed	Odsłonięte teksty: {count}
 	Quick Clip Reveal	Odsłona szybkiego klipu
 	Quick Clip Sticker	Naklejka szybkiego klipu
+	Render previews automatically when idle	Automatycznie renderuj podglądy podczas bezczynności
+	Idle time before automatic rendering	Czas bezczynności przed automatycznym renderowaniem
+	Disk limit for automatic previews	Limit dysku dla automatycznych podglądów

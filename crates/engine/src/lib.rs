@@ -17,6 +17,9 @@ pub mod ai_jobs_approval;
 pub mod ai_runtime;
 pub mod as02_import;
 mod atrac_convert;
+pub mod auto_previews;
+#[cfg(test)]
+mod auto_previews_tests;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
@@ -683,6 +686,8 @@ pub struct Session {
     pub sfx: Option<cfa4_sfx::Library>,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
+    /// Automatic background preview rendering (CG4).
+    pub auto_previews: auto_previews::AutoPreviews,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
     pub live: live::LiveState,
     /// Keyboard shortcuts (active bindings, presets; `shortcuts.*` commands).
@@ -842,6 +847,7 @@ impl Session {
             styles: Vec::new(),
             sfx: None,
             trim_play: Default::default(),
+            auto_previews: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
             offline: Default::default(),
@@ -961,6 +967,12 @@ impl Session {
         p.last_sent = Some(cur);
     }
 
+    /// A host shows a frame, plays or otherwise works with the project: automatic preview
+    /// rendering gives way and waits for the next quiet time.
+    pub fn note_activity(&mut self) {
+        auto_previews::note_activity(self);
+    }
+
     /// Apply worker notifications (call regularly, e.g. once per UI frame). Also applies the
     /// results of finished proxy / ingest jobs.
     pub fn poll_persistence(&mut self) {
@@ -972,6 +984,7 @@ impl Session {
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
+        auto_previews::poll(self);
         panels::log_jobs(self);
         let Some(p) = self.persistence.as_mut() else { return };
         for ev in p.drain_events() {
@@ -1078,6 +1091,9 @@ impl Session {
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
         let spec = commands::find(id).ok_or_else(|| EngineError::UnknownCommand(id.to_string()))?;
+        if self.exec_depth == 0 && spec.journal && id != "jobs.cancel" {
+            auto_previews::note_activity(self);
+        }
         if self.exec_depth == 0 && spec.journal && self.trim_play.active() {
             self.settle_trim_playback(id);
         }

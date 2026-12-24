@@ -6714,3 +6714,6 @@
 	{count} texts revealed	已显示 {count} 段文字
 	Quick Clip Reveal	快速剪辑出现效果
 	Quick Clip Sticker	快速剪辑贴纸
+	Render previews automatically when idle	空闲时自动渲染预览
+	Idle time before automatic rendering	自动渲染前的空闲时间
+	Disk limit for automatic previews	自动预览的磁盘上限

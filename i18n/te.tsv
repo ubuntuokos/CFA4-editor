@@ -6679,3 +6679,6 @@ export.summary	Low	తక్కువ
 	{count} texts revealed	{count} వచనాలు వెల్లడించబడ్డాయి
 	Quick Clip Reveal	క్విక్ క్లిప్ వెల్లడి
 	Quick Clip Sticker	క్విక్ క్లిప్ స్టిక్కర్
+	Render previews automatically when idle	నిష్క్రియంగా ఉన్నప్పుడు ప్రివ్యూలను స్వయంచాలకంగా రెండర్ చేయి
+	Idle time before automatic rendering	స్వయంచాలక రెండరింగ్‌కు ముందు నిష్క్రియ సమయం
+	Disk limit for automatic previews	స్వయంచాలక ప్రివ్యూల డిస్క్ పరిమితి

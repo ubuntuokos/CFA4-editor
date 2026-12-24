@@ -6737,3 +6737,6 @@ export.summary	Low	დაბალი
 	{count} texts revealed	გამოჩნდა {count} ტექსტი
 	Quick Clip Reveal	სწრაფი კლიპის გამოჩენა
 	Quick Clip Sticker	სწრაფი კლიპის სტიკერი
+	Render previews automatically when idle	წინასწარი ხედების ავტომატური რენდერი უმოქმედობისას
+	Idle time before automatic rendering	უმოქმედობის დრო ავტომატურ რენდერამდე
+	Disk limit for automatic previews	ავტომატური წინასწარი ხედების დისკის ლიმიტი

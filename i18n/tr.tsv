@@ -6735,3 +6735,6 @@ export.summary	Low	düşük
 	{count} texts revealed	{count} metin gösterildi
 	Quick Clip Reveal	Hızlı klip gösterimi
 	Quick Clip Sticker	Hızlı klip çıkartması
+	Render previews automatically when idle	Boştayken önizlemeleri otomatik işle
+	Idle time before automatic rendering	Otomatik işlemeden önceki boşta kalma süresi
+	Disk limit for automatic previews	Otomatik önizlemeler için disk sınırı

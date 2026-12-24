@@ -6736,3 +6736,6 @@ export.summary	Low	låg
 	{count} texts revealed	{count} texter avslöjade
 	Quick Clip Reveal	Snabbklippets avslöjande
 	Quick Clip Sticker	Snabbklippets klistermärke
+	Render previews automatically when idle	Rendera förhandsvisningar automatiskt vid inaktivitet
+	Idle time before automatic rendering	Inaktiv tid före automatisk rendering
+	Disk limit for automatic previews	Diskgräns för automatiska förhandsvisningar

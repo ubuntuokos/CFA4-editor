@@ -6742,3 +6742,6 @@
 	{count} texts revealed	{count} teks diungkap
 	Quick Clip Reveal	Pengungkapan Klip Cepat
 	Quick Clip Sticker	Stiker Klip Cepat
+	Render previews automatically when idle	Render pratinjau otomatis saat menganggur
+	Idle time before automatic rendering	Waktu menganggur sebelum render otomatis
+	Disk limit for automatic previews	Batas disk untuk pratinjau otomatis

@@ -6733,3 +6733,6 @@ export.summary	Low	低
 	{count} texts revealed	已顯示 {count} 段文字
 	Quick Clip Reveal	快速剪輯出現效果
 	Quick Clip Sticker	快速剪輯貼紙
+	Render previews automatically when idle	閒置時自動算繪預覽
+	Idle time before automatic rendering	自動算繪前的閒置時間
+	Disk limit for automatic previews	自動預覽的磁碟上限

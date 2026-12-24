@@ -6737,3 +6737,6 @@ export.summary	Low	ниско
 	{count} texts revealed	{count} разкрити текста
 	Quick Clip Reveal	Разкриване в бърз клип
 	Quick Clip Sticker	Стикер в бърз клип
+	Render previews automatically when idle	Автоматично рендиране на прегледи при бездействие
+	Idle time before automatic rendering	Време на бездействие преди автоматично рендиране
+	Disk limit for automatic previews	Ограничение на диска за автоматични прегледи

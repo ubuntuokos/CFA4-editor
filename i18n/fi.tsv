@@ -6736,3 +6736,6 @@ export.summary	Low	matala
 	{count} texts revealed	{count} tekstiä paljastettu
 	Quick Clip Reveal	Pikaleikkeen paljastus
 	Quick Clip Sticker	Pikaleikkeen tarra
+	Render previews automatically when idle	Renderöi esikatselut automaattisesti joutilaana
+	Idle time before automatic rendering	Joutoaika ennen automaattista renderöintiä
+	Disk limit for automatic previews	Automaattisten esikatselujen levytilaraja

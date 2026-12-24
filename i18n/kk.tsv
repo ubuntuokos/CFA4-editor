@@ -6736,3 +6736,6 @@ export.summary	Low	төмен
 	{count} texts revealed	{count} мәтін ашылды
 	Quick Clip Reveal	Жылдам клип ашуы
 	Quick Clip Sticker	Жылдам клип стикері
+	Render previews automatically when idle	Бос тұрғанда алдын ала қарауды автоматты түрде рендерлеу
+	Idle time before automatic rendering	Автоматты рендерлеуге дейінгі бос тұру уақыты
+	Disk limit for automatic previews	Автоматты алдын ала қарауға арналған диск шегі

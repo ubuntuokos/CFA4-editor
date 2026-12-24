@@ -6737,3 +6737,6 @@ export.summary	Low	nizka
 	{count} texts revealed	Razkrita besedila: {count}
 	Quick Clip Reveal	Razkritje hitrega posnetka
 	Quick Clip Sticker	Nalepka hitrega posnetka
+	Render previews automatically when idle	Samodejno upodobi predoglede v mirovanju
+	Idle time before automatic rendering	Čas mirovanja pred samodejnim upodabljanjem
+	Disk limit for automatic previews	Omejitev diska za samodejne predoglede

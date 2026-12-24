@@ -6736,3 +6736,6 @@ export.summary	Low	madal
 	{count} texts revealed	Avatud tekste: {count}
 	Quick Clip Reveal	Kiirklipi avaldus
 	Quick Clip Sticker	Kiirklipi kleebis
+	Render previews automatically when idle	Renderda eelvaated automaatselt jõudeolekus
+	Idle time before automatic rendering	Jõudeoleku aeg enne automaatset renderdamist
+	Disk limit for automatic previews	Automaatsete eelvaadete kettapiirang

@@ -6743,3 +6743,6 @@
 	{count} texts revealed	{count} 個のテキストを表示
 	Quick Clip Reveal	クイッククリップの表示効果
 	Quick Clip Sticker	クイッククリップのステッカー
+	Render previews automatically when idle	アイドル時にプレビューを自動レンダリング
+	Idle time before automatic rendering	自動レンダリングまでのアイドル時間
+	Disk limit for automatic previews	自動プレビューのディスク上限

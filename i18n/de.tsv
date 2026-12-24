@@ -6741,3 +6741,6 @@
 	{count} texts revealed	{count} Texte enthüllt
 	Quick Clip Reveal	Schnellclip-Enthüllung
 	Quick Clip Sticker	Schnellclip-Sticker
+	Render previews automatically when idle	Vorschauen bei Leerlauf automatisch rendern
+	Idle time before automatic rendering	Leerlaufzeit vor dem automatischen Rendern
+	Disk limit for automatic previews	Speicherlimit für automatische Vorschauen

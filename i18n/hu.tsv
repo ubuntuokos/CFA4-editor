@@ -6968,3 +6968,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{count} texts revealed	{count} szöveg felfedve
 	Quick Clip Reveal	Gyors klip felfedése
 	Quick Clip Sticker	Gyors klip matricája
+	Render previews automatically when idle	Előnézetek automatikus renderelése tétlenségkor
+	Idle time before automatic rendering	Tétlenségi idő az automatikus renderelés előtt
+	Disk limit for automatic previews	Az automatikus előnézetek lemezkorlátja

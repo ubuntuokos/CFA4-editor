@@ -6734,3 +6734,6 @@ export.summary	Low	nízká
 	{count} texts revealed	Odhaleno textů: {count}
 	Quick Clip Reveal	Odhalení rychlého klipu
 	Quick Clip Sticker	Nálepka rychlého klipu
+	Render previews automatically when idle	Automaticky renderovat náhledy při nečinnosti
+	Idle time before automatic rendering	Doba nečinnosti před automatickým renderováním
+	Disk limit for automatic previews	Limit disku pro automatické náhledy

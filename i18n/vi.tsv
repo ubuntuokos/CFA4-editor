@@ -6734,3 +6734,6 @@ export.summary	Low	thấp
 	{count} texts revealed	Đã hiện {count} chữ
 	Quick Clip Reveal	Hiệu ứng hiện của clip nhanh
 	Quick Clip Sticker	Nhãn dán của clip nhanh
+	Render previews automatically when idle	Tự động kết xuất bản xem trước khi rảnh
+	Idle time before automatic rendering	Thời gian rảnh trước khi tự động kết xuất
+	Disk limit for automatic previews	Giới hạn đĩa cho bản xem trước tự động

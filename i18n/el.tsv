@@ -6736,3 +6736,6 @@ export.summary	Low	χαμηλή
 	{count} texts revealed	Αποκαλύφθηκαν {count} κείμενα
 	Quick Clip Reveal	Αποκάλυψη γρήγορου κλιπ
 	Quick Clip Sticker	Αυτοκόλλητο γρήγορου κλιπ
+	Render previews automatically when idle	Αυτόματη απόδοση προεπισκοπήσεων σε αδράνεια
+	Idle time before automatic rendering	Χρόνος αδράνειας πριν από την αυτόματη απόδοση
+	Disk limit for automatic previews	Όριο δίσκου για αυτόματες προεπισκοπήσεις

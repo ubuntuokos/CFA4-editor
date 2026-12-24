@@ -6717,3 +6717,6 @@
 	{count} texts revealed	Показано текстів: {count}
 	Quick Clip Reveal	Поява у швидкому кліпі
 	Quick Clip Sticker	Стікер швидкого кліпу
+	Render previews automatically when idle	Автоматично прораховувати перегляди під час простою
+	Idle time before automatic rendering	Час простою перед автоматичним прорахунком
+	Disk limit for automatic previews	Ліміт диска для автоматичних переглядів

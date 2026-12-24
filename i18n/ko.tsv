@@ -6728,3 +6728,6 @@
 	{count} texts revealed	텍스트 {count}개 표시됨
 	Quick Clip Reveal	빠른 클립 표시 효과
 	Quick Clip Sticker	빠른 클립 스티커
+	Render previews automatically when idle	유휴 상태일 때 미리보기 자동 렌더링
+	Idle time before automatic rendering	자동 렌더링 전 유휴 시간
+	Disk limit for automatic previews	자동 미리보기 디스크 한도

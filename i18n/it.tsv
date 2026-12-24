@@ -6734,3 +6734,6 @@
 	{count} texts revealed	{count} testi rivelati
 	Quick Clip Reveal	Rivelazione clip rapida
 	Quick Clip Sticker	Adesivo clip rapida
+	Render previews automatically when idle	Renderizza automaticamente le anteprime quando inattivo
+	Idle time before automatic rendering	Tempo di inattività prima del rendering automatico
+	Disk limit for automatic previews	Limite su disco per le anteprime automatiche

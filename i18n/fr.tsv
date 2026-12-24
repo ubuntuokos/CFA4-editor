@@ -6739,3 +6739,6 @@
 	{count} texts revealed	{count} textes révélés
 	Quick Clip Reveal	Révélation du clip rapide
 	Quick Clip Sticker	Autocollant du clip rapide
+	Render previews automatically when idle	Calculer automatiquement les aperçus en période d’inactivité
+	Idle time before automatic rendering	Délai d’inactivité avant le calcul automatique
+	Disk limit for automatic previews	Limite de disque pour les aperçus automatiques
