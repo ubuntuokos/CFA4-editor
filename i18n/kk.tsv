@@ -6645,3 +6645,10 @@ export.summary	Low	төмен
 	GENERATING	ГЕНЕРАЦИЯ
 	ERROR	ҚАТЕ
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset кескін трек файлының сақталған және белсенді аймағын және дәл бір MCASubDescriptors элементін береді (RDD 52, 8.6-бөлім, ST 429-16)
+	Apply Anyway	Бәрібір қолдану
+	Correct clock drift (changes clip speed)	Сағат ауытқуын түзету (клип жылдамдығын өзгертеді)
+	{name}: offset {seconds} s, reliable match	{name}: ығысу {seconds} с, сенімді сәйкестік
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: ығысу {seconds} с, сенімсіз сәйкестік. Тексеріңіз немесе маркерлерді не In нүктелерін пайдаланыңыз.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
+	Analyzing audio…	Дыбыс талдануда…

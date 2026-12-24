@@ -6643,3 +6643,10 @@ export.summary	Low	thấp
 	GENERATING	ĐANG TẠO
 	ERROR	LỖI
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset cung cấp vùng hình ảnh đã lưu và vùng hoạt động của tệp rãnh hình ảnh cùng đúng một phần tử MCASubDescriptors (RDD 52, mục 8.6, ST 429-16)
+	Apply Anyway	Vẫn áp dụng
+	Correct clock drift (changes clip speed)	Sửa độ trôi đồng hồ (thay đổi tốc độ clip)
+	{name}: offset {seconds} s, reliable match	{name}: độ lệch {seconds} giây, khớp đáng tin cậy
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: độ lệch {seconds} giây, khớp không đáng tin cậy. Hãy kiểm tra, hoặc dùng điểm đánh dấu hay điểm In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
+	Analyzing audio…	Đang phân tích âm thanh…

@@ -6645,3 +6645,10 @@ export.summary	Low	lav
 	GENERATING	GENERERER
 	ERROR	FEJL
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset angiver det lagrede og det aktive billedområde for billedsporfilen og netop ét MCASubDescriptors-element (RDD 52, afsnit 8.6, ST 429-16)
+	Apply Anyway	Anvend alligevel
+	Correct clock drift (changes clip speed)	Ret urets afdrift (ændrer klippets hastighed)
+	{name}: offset {seconds} s, reliable match	{name}: forskydning {seconds} s, pålideligt match
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: forskydning {seconds} s, upålideligt match. Kontrollér det, eller brug markører eller In-punkter.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
+	Analyzing audio…	Analyserer lyd…

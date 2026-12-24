@@ -6643,3 +6643,10 @@ export.summary	Low	niska
 	GENERATING	GENEROWANIE
 	ERROR	BŁĄD
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset podaje zapisany i aktywny obszar obrazu pliku ścieżki obrazu oraz dokładnie jeden element MCASubDescriptors (RDD 52, sekcja 8.6, ST 429-16)
+	Apply Anyway	Zastosuj mimo to
+	Correct clock drift (changes clip speed)	Koryguj dryf zegara (zmienia szybkość klipu)
+	{name}: offset {seconds} s, reliable match	{name}: przesunięcie {seconds} s, wiarygodne dopasowanie
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: przesunięcie {seconds} s, niewiarygodne dopasowanie. Sprawdź je albo użyj znaczników lub punktów In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
+	Analyzing audio…	Analizowanie dźwięku…

@@ -6645,3 +6645,10 @@ export.summary	Low	niska
 	GENERATING	GENERIRANJE
 	ERROR	POGREŠKA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset daje pohranjeno i aktivno područje slike datoteke slikovnog zapisa i točno jedan element MCASubDescriptors (RDD 52, odjeljak 8.6, ST 429-16)
+	Apply Anyway	Ipak primijeni
+	Correct clock drift (changes clip speed)	Ispravi odstupanje sata (mijenja brzinu isječka)
+	{name}: offset {seconds} s, reliable match	{name}: pomak {seconds} s, pouzdano podudaranje
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: pomak {seconds} s, nepouzdano podudaranje. Provjerite ga ili upotrijebite markere ili In točke.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tijekom {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
+	Analyzing audio…	Analiza zvuka…

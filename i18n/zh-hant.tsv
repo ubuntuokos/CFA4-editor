@@ -6642,3 +6642,10 @@ export.summary	Low	低
 	GENERATING	產生中
 	ERROR	錯誤
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 給出影像軌道檔案的儲存區域和作用區域，以及恰好一個 MCASubDescriptors 元素（RDD 52 第 8.6 節，ST 429-16）
+	Apply Anyway	仍然套用
+	Correct clock drift (changes clip speed)	校正時脈漂移（會改變剪輯速度）
+	{name}: offset {seconds} s, reliable match	{name}：偏移 {seconds} 秒，比對可靠
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}：偏移 {seconds} 秒，比對不可靠。請檢查，或改用標記或入點。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
+	Analyzing audio…	正在分析音訊…

@@ -6652,3 +6652,10 @@
 	GENERATING	生成中
 	ERROR	エラー
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset は映像トラックファイルの保存領域とアクティブ領域、および MCASubDescriptors 要素をちょうど 1 つ持つ（RDD 52 セクション 8.6、ST 429-16）
+	Apply Anyway	このまま適用
+	Correct clock drift (changes clip speed)	クロックのずれを補正（クリップの速度を変更）
+	{name}: offset {seconds} s, reliable match	{name}: オフセット {seconds} 秒、信頼できる一致
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: オフセット {seconds} 秒、一致の信頼性が低いです。確認するか、マーカーまたはイン点を使用してください。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
+	Analyzing audio…	音声を解析中…

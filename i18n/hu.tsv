@@ -6877,3 +6877,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	GENERATING	GENERÁL
 	ERROR	HIBA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	A CompositionMetadataAsset megadja a képsávfájl tárolt és aktív képterületét, valamint pontosan egy MCASubDescriptors elemet (RDD 52, 8.6. szakasz, ST 429-16)
+	Apply Anyway	Alkalmazás mégis
+	Correct clock drift (changes clip speed)	Órajel-sodródás javítása (módosítja a klip sebességét)
+	{name}: offset {seconds} s, reliable match	{name}: eltolás {seconds} s, megbízható egyezés
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: eltolás {seconds} s, megbízhatatlan egyezés. Ellenőrizze, vagy használjon jelölőt vagy In pontot.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
+	Analyzing audio…	Hang elemzése…

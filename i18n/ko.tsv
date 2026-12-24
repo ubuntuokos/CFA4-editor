@@ -6637,3 +6637,10 @@
 	GENERATING	생성 중
 	ERROR	오류
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 영상 트랙 파일의 저장 영역과 활성 영역, 그리고 정확히 하나의 MCASubDescriptors 요소를 제공합니다(RDD 52 8.6절, ST 429-16)
+	Apply Anyway	그래도 적용
+	Correct clock drift (changes clip speed)	클록 드리프트 보정(클립 속도 변경)
+	{name}: offset {seconds} s, reliable match	{name}: 오프셋 {seconds}초, 신뢰할 수 있는 일치
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: 오프셋 {seconds}초, 신뢰할 수 없는 일치입니다. 확인하거나 마커 또는 시작 지점을 사용하세요.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: 클록 드리프트 {ppm} ppm, {minutes}분 동안 {ms}ms
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: 드리프트가 일정하지 않아({times}초 부근) 자동으로 보정하지 않습니다
+	Analyzing audio…	오디오 분석 중…

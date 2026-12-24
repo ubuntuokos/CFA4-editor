@@ -6643,3 +6643,10 @@
 	GENERATING	GENERAZIONE
 	ERROR	ERRORE
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Il CompositionMetadataAsset indica l'area d'immagine memorizzata e attiva del file di traccia immagine e esattamente un elemento MCASubDescriptors (RDD 52, sezione 8.6, ST 429-16)
+	Apply Anyway	Applica comunque
+	Correct clock drift (changes clip speed)	Correggi la deriva dell’orologio (cambia la velocità della clip)
+	{name}: offset {seconds} s, reliable match	{name}: scostamento {seconds} s, corrispondenza affidabile
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: scostamento {seconds} s, corrispondenza inaffidabile. Controllala o usa marcatori o punti di attacco.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva dell’orologio {ppm} ppm, {ms} ms in {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva non è costante (intorno a {times} s), quindi non viene corretta automaticamente
+	Analyzing audio…	Analisi dell’audio…

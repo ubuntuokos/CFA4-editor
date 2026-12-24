@@ -6588,3 +6588,10 @@ export.summary	Low	తక్కువ
 	GENERATING	సృష్టిస్తోంది
 	ERROR	లోపం
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset చిత్ర ట్రాక్ ఫైల్ యొక్క నిల్వ చేసిన మరియు యాక్టివ్ చిత్ర ప్రాంతాన్ని మరియు సరిగ్గా ఒక MCASubDescriptors మూలకాన్ని ఇస్తుంది (RDD 52, విభాగం 8.6, ST 429-16)
+	Apply Anyway	అయినా వర్తింపజేయి
+	Correct clock drift (changes clip speed)	గడియారపు డ్రిఫ్ట్‌ను సరిచేయి (క్లిప్ వేగం మారుతుంది)
+	{name}: offset {seconds} s, reliable match	{name}: ఆఫ్‌సెట్ {seconds} సె, నమ్మదగిన సరిపోలిక
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: ఆఫ్‌సెట్ {seconds} సె, నమ్మలేని సరిపోలిక. సరిచూడండి, లేదా మార్కర్లు లేదా In పాయింట్లు వాడండి.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
+	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…

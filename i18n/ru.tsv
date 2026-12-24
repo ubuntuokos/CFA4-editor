@@ -6626,3 +6626,10 @@
 	GENERATING	ГЕНЕРАЦИЯ
 	ERROR	ОШИБКА
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset задаёт сохранённую и активную область изображения файла видеодорожки и ровно один элемент MCASubDescriptors (RDD 52, раздел 8.6, ST 429-16)
+	Apply Anyway	Всё равно применить
+	Correct clock drift (changes clip speed)	Исправить уход часов (меняет скорость клипа)
+	{name}: offset {seconds} s, reliable match	{name}: смещение {seconds} с, надёжное совпадение
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: смещение {seconds} с, ненадёжное совпадение. Проверьте его или используйте маркеры либо точки входа.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
+	Analyzing audio…	Анализ звука…

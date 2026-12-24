@@ -6643,3 +6643,10 @@ export.summary	Low	laag
 	GENERATING	GENEREREN
 	ERROR	FOUT
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Het CompositionMetadataAsset geeft het opgeslagen en het actieve beeldgebied van het beeld-trackbestand en precies één MCASubDescriptors-element (RDD 52, sectie 8.6, ST 429-16)
+	Apply Anyway	Toch toepassen
+	Correct clock drift (changes clip speed)	Klokafwijking corrigeren (wijzigt de clipsnelheid)
+	{name}: offset {seconds} s, reliable match	{name}: verschuiving {seconds} s, betrouwbare overeenkomst
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: verschuiving {seconds} s, onbetrouwbare overeenkomst. Controleer deze of gebruik markeringen of In-punten.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
+	Analyzing audio…	Audio analyseren…

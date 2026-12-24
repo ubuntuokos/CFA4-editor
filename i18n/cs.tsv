@@ -6643,3 +6643,10 @@ export.summary	Low	nízká
 	GENERATING	GENEROVÁNÍ
 	ERROR	CHYBA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí uloženou a aktivní oblast obrazu souboru obrazové stopy a právě jeden prvek MCASubDescriptors (RDD 52, oddíl 8.6, ST 429-16)
+	Apply Anyway	Přesto použít
+	Correct clock drift (changes clip speed)	Opravit odchylku hodin (změní rychlost klipu)
+	{name}: offset {seconds} s, reliable match	{name}: posun {seconds} s, spolehlivá shoda
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: posun {seconds} s, nespolehlivá shoda. Zkontrolujte ji nebo použijte značky či body In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
+	Analyzing audio…	Analýza zvuku…

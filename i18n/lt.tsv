@@ -6646,3 +6646,10 @@ export.summary	Low	žema
 	GENERATING	GENERAVIMAS
 	ERROR	KLAIDA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset pateikia vaizdo takelio failo saugomą ir aktyvią vaizdo sritį bei lygiai vieną MCASubDescriptors elementą (RDD 52, 8.6 skyrius, ST 429-16)
+	Apply Anyway	Vis tiek taikyti
+	Correct clock drift (changes clip speed)	Taisyti laikrodžio nuokrypį (pakeičia klipo greitį)
+	{name}: offset {seconds} s, reliable match	{name}: poslinkis {seconds} s, patikimas atitikmuo
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: poslinkis {seconds} s, nepatikimas atitikmuo. Patikrinkite arba naudokite žymes ar In taškus.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
+	Analyzing audio…	Analizuojamas garsas…
