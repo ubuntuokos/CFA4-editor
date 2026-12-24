@@ -84,7 +84,7 @@ def finite(value: Any, fallback: float = 0.0) -> float:
 
 def fx_of(x: float, r: QRectF) -> float:
     u = max(0.0, min(1.0, (x - r.left()) / max(1.0, r.width())))
-    return F_MIN * (F_MAX / F_MIN) ** u
+    return float(F_MIN * (F_MAX / F_MIN) ** u)
 
 
 def x_of(f: float, r: QRectF) -> float:
@@ -351,7 +351,7 @@ class FxEditor(QDialog):
         bands = QWidget(body)
         bands.setFixedSize(w, 170)
         colw = w / n
-        labels = self.data.get("labels") if isinstance(self.data.get("labels"), list) else []
+        labels = _v if isinstance(_v := self.data.get("labels"), list) else []
         for i in range(n):
             label = str(labels[i]) if i < len(labels) else ""
             fader = BandFader(self, bands, f"b{i + 1}", label)

@@ -73,9 +73,12 @@ def mb(b: int) -> str:
 
 
 def missing_rows(answer: Any) -> list[dict[str, Any]]:
-    """``media.linkMedia``'s ``missing`` list, damaged entries left out."""
+    """``media.linkMedia``'s ``missing`` list, damaged entries left out. A stale proxy is not
+    missing media (its file is there; linking cannot help, making the proxy again does)."""
     rows = answer.get("missing") if isinstance(answer, dict) else None
-    return [r for r in rows if isinstance(r, dict) and _int(r.get("item")) is not None] if isinstance(rows, list) else []
+    if not isinstance(rows, list):
+        return []
+    return [r for r in rows if isinstance(r, dict) and _int(r.get("item")) is not None and r.get("status") != "proxyStale"]
 
 
 def candidates_of(answer: Any) -> list[tuple[str, bool, bool | None, str]]:

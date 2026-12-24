@@ -181,6 +181,56 @@ pub fn note_hw_fallback() {
     FALLBACKS.fetch_add(1, Ordering::Relaxed);
 }
 
+/// What NVDEC decoders alone did (a subset of [`HwStats`]: VA-API and FFmpeg decoders count only
+/// there), so a stream NVDEC took can be told from one it left to VA-API or software.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct NvdecStats {
+    /// Pictures NVDEC decoders output.
+    pub frames: u64,
+    /// NVDEC decoders created.
+    pub sessions: u64,
+    /// Streams the NVDEC factory refused (no NVIDIA GPU, unsupported profile, size, chroma
+    /// format or bit depth), whoever decoded them afterwards.
+    pub declined: u64,
+    /// NVDEC decoders that failed mid-stream and continued in software.
+    pub fallbacks: u64,
+}
+
+static NVDEC_FRAMES: AtomicU64 = AtomicU64::new(0);
+static NVDEC_SESSIONS: AtomicU64 = AtomicU64::new(0);
+static NVDEC_DECLINED: AtomicU64 = AtomicU64::new(0);
+static NVDEC_FALLBACKS: AtomicU64 = AtomicU64::new(0);
+
+/// The NVDEC counters so far (they only grow: diff two readings to measure an interval).
+pub fn nvdec_stats() -> NvdecStats {
+    NvdecStats {
+        frames: NVDEC_FRAMES.load(Ordering::Relaxed),
+        sessions: NVDEC_SESSIONS.load(Ordering::Relaxed),
+        declined: NVDEC_DECLINED.load(Ordering::Relaxed),
+        fallbacks: NVDEC_FALLBACKS.load(Ordering::Relaxed),
+    }
+}
+
+/// An NVDEC decoder output `n` pictures.
+pub fn note_nvdec_frames(n: usize) {
+    NVDEC_FRAMES.fetch_add(n as u64, Ordering::Relaxed);
+}
+
+/// An NVDEC decoder was created.
+pub fn note_nvdec_session() {
+    NVDEC_SESSIONS.fetch_add(1, Ordering::Relaxed);
+}
+
+/// The NVDEC factory refused a stream.
+pub fn note_nvdec_declined() {
+    NVDEC_DECLINED.fetch_add(1, Ordering::Relaxed);
+}
+
+/// An NVDEC decoder switched to software mid-stream.
+pub fn note_nvdec_fallback() {
+    NVDEC_FALLBACKS.fetch_add(1, Ordering::Relaxed);
+}
+
 /// The two codecs whose `avcC` / `hvcC` streams hardware decoders take.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NalCodec {
@@ -499,6 +549,19 @@ mod tests {
             super::note_nvdec_output(true, false);
         }
         assert!(super::nvdec_outputs().0 < 1000);
+    }
+
+    /// The NVDEC counters only grow, each by its own note.
+    #[test]
+    fn nvdec_counters_grow_independently() {
+        let a = super::nvdec_stats();
+        super::note_nvdec_frames(3);
+        super::note_nvdec_session();
+        super::note_nvdec_declined();
+        super::note_nvdec_declined();
+        super::note_nvdec_fallback();
+        let b = super::nvdec_stats();
+        assert!(b.frames >= a.frames + 3 && b.sessions > a.sessions && b.declined >= a.declined + 2 && b.fallbacks > a.fallbacks);
     }
 
     use super::*;

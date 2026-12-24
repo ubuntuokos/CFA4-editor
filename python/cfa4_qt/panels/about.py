@@ -240,14 +240,14 @@ class AboutDialog(QDialog):
         self.count = QLabel(page)
         self.count.setObjectName("about.credits.count")
         self.count.setStyleSheet(f"color: {theme.current().text_dim};")
-        self.scroll = QScrollArea(page)
-        self.scroll.setObjectName("about.credits.list")
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setFixedHeight(LIST_HEIGHT)
+        self.credits_scroll = QScrollArea(page)
+        self.credits_scroll.setObjectName("about.credits.list")
+        self.credits_scroll.setWidgetResizable(True)
+        self.credits_scroll.setFixedHeight(LIST_HEIGHT)
         lay = QVBoxLayout(page)
         lay.addLayout(bar)
         lay.addWidget(self.count)
-        lay.addWidget(self.scroll, 1)
+        lay.addWidget(self.credits_scroll, 1)
         return page
 
     def set_view(self, names: str | None = None, key: str | None = None, ascending: bool | None = None, table: bool | None = None) -> None:
@@ -326,7 +326,7 @@ class AboutDialog(QDialog):
                     dot.setStyleSheet(f"color: {dim};")
                     flow.addWidget(dot)
                 flow.addWidget(_link(c.name(self.names), f"https://github.com/{c.login}", c.summary(), body))
-        self.scroll.setWidget(body)
+        self.credits_scroll.setWidget(body)
 
     # ----- Models -----
     def _models_page(self) -> QWidget:

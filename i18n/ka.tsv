@@ -6664,6 +6664,7 @@ export.summary	Low	დაბალი
 	{count} variants made	შეიქმნა {count} ვარიანტი
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	შეავსეთ ერთი მწკრივი მაინც: მისაზიდი, მოწოდება მოქმედებისკენ, მთხრობელი, ენა ან თანაფარდობა
 	Quick Clip Variants	სწრაფი კლიპის ვარიანტები
+	UI Font Size	ინტერფეისის შრიფტის ზომა
 	Not recommended on this machine.	ამ კომპიუტერზე არ არის რეკომენდებული.
 	Preparation needed.	საჭიროა მომზადება.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare მოდული ჩატვირთულია, მაგრამ ბარათებს შორის კოპირება არ არის შემოწმებული: გაუშვით სახელმძღვანელოს კოპირების ტესტი.
@@ -6700,7 +6701,6 @@ export.summary	Low	დაბალი
 	A subclip is inserted whole. Open its master clip to pick words.	ქვეკლიპი მთლიანად ისმება. სიტყვების ასარჩევად გახსენით მთავარი კლიპი.
 	Transcribe clip	კლიპის ტრანსკრიფცია
 	Open a clip in the Source monitor to see its transcript.	ტრანსკრიპტის სანახავად გახსენით კლიპი წყაროს მონიტორში.
-	UI Font Size	ინტერფეისის შრიფტის ზომა
 	Copy Keyframes	საკვანძო კადრების კოპირება
 	Paste Keyframes	საკვანძო კადრების ჩასმა
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	იმპორტირებულია: {imported}, გამოტოვებულია: {skipped} (უკვე არსებობს), უარყოფილია: {failed}
@@ -6719,3 +6719,43 @@ export.summary	Low	დაბალი
 	External source: {summary}	გარე წყარო: {summary}
 	{provider}, revision {revision}, {file}	{provider}, რევიზია {revision}, {file}
 	{provider}, revision {revision}	{provider}, რევიზია {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	სიტყვა-სიტყვით
+	Pop	ამოხტომა
+	No reveal	გამოჩენის გარეშე
+	Yellow badge	ყვითელი ნიშანი
+	White bubble	თეთრი ბუშტი
+	Outlined text	კონტურიანი ტექსტი
+	In the center	ცენტრში
+	Near the top	ზედა ნაწილთან
+	Near the bottom	ქვედა ნაწილთან
+	Reveals and Stickers	გამოჩენები და სტიკერები
+	Start on the beat	დაწყება რიტმზე
+	Reveal Texts	ტექსტების გამოჩენა
+	Sticker text, e.g. NEW!	სტიკერის ტექსტი, მაგ. ახალი!
+	Add Sticker	სტიკერის დამატება
+	{count} texts revealed	გამოჩნდა {count} ტექსტი
+	Quick Clip Reveal	სწრაფი კლიპის გამოჩენა
+	Quick Clip Sticker	სწრაფი კლიპის სტიკერი
+	Render previews automatically when idle	წინასწარი ხედების ავტომატური რენდერი უმოქმედობისას
+	Idle time before automatic rendering	უმოქმედობის დრო ავტომატურ რენდერამდე
+	Disk limit for automatic previews	ავტომატური წინასწარი ხედების დისკის ლიმიტი
+	live data	პირდაპირი მონაცემები
+	Data Source…	მონაცემთა წყარო…
+	Fill the selected graphic cue's properties from a CSV or JSON file	არჩეული გრაფიკული cue-ს თვისებების შევსება CSV ან JSON ფაილიდან
+	Data row	მონაცემთა სტრიქონი
+	Data files (*.csv *.json)	მონაცემთა ფაილები (*.csv *.json)
+	Data Source	მონაცემთა წყარო
+	A change of the file also changes the picture on air	ფაილის ცვლილება ეთერში არსებულ გამოსახულებასაც ცვლის
+	Data file	მონაცემთა ფაილი
+	Only a graphic made from a template can take data.	მონაცემების მიღება მხოლოდ შაბლონიდან შექმნილ გრაფიკას შეუძლია.
+	Bind Graphic Data	გრაფიკაზე მონაცემების მიბმა
+	Read Graphic Data	გრაფიკის მონაცემების წაკითხვა
+	Review Notes	შემოწმების შენიშვნები
+	Add Review Note	შემოწმების შენიშვნის დამატება
+	List Review Notes	შემოწმების შენიშვნების სია
+	Remove Review Note	შემოწმების შენიშვნის წაშლა
+	Write a note for this range…	დაწერეთ შენიშვნა ამ დიაპაზონისთვის…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	შემოწმების შენიშვნები არ არის. შენიშვნა ეკუთვნის შესვლისა და გასვლის წერტილებს შორის დიაპაზონს ან დაკვრის თავთან მდებარე კადრს.
+	Review notes are not saved with the project.	შემოწმების შენიშვნები პროექტთან ერთად არ ინახება.
+	{note} (changed since the note was made)	{note} (შეიცვალა შენიშვნის შექმნის შემდეგ)

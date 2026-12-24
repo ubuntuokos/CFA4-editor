@@ -57,6 +57,7 @@ from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
 from .panels.recipes import RecipeBrowserPanel
 from .panels.object_view import ObjectViewPanel
+from .panels.review_notes import ReviewNotesPanel
 from .panels.production_board import ProductionBoardPanel
 from .panels.sfx import SfxPanel
 from .panels.spectrogram import SpectrogramPanel
@@ -180,7 +181,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 28  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library
+LAYOUT_VERSION = 29  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -213,6 +214,7 @@ DOCK_PLAN = (
     ("Spectrogram", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Production Board", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Object View", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Review Notes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Creative Projects", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Intelligent Canvas", Qt.DockWidgetArea.LeftDockWidgetArea),
@@ -353,7 +355,7 @@ def result_status(command: str, result: Any) -> str | None:
 
 
 SYNC_DIALOGS = {"clip.synchronize": "synchronize", "clip.mergeClips": "merge", "clip.createMulticam": "multicam"}
-EDITS_AT_PLAYHEAD = frozenset({"source.insert", "source.overwrite", "sequence.lift", "sequence.extract", "effects.eyedropper", "effects.pickWhiteBalance"})
+EDITS_AT_PLAYHEAD = frozenset({"source.insert", "source.overwrite", "sequence.lift", "sequence.extract", "effects.eyedropper", "effects.pickWhiteBalance", "tack.add"})
 
 class MainWindow(QMainWindow):
     def __init__(self, engine: EngineClient, settings: QSettings | None = None) -> None:
@@ -428,6 +430,7 @@ class MainWindow(QMainWindow):
         self.effect_controls.attach_settings(self.settings)
         self.history = HistoryPanel(self)
         self.markers = MarkersPanel(self)
+        self.review_notes = ReviewNotesPanel(engine, self)
         self.info = InfoPanel(self)
         self.metadata = MetadataPanel(self)
         self.notes = NotesPanel(self)
@@ -528,6 +531,7 @@ class MainWindow(QMainWindow):
             "Spectrogram": self.spectrogram,
             "Production Board": self.production_board,
             "Object View": self.object_view,
+            "Review Notes": self.review_notes,
             "Plan Review": self.plan_review,
             "Creative Projects": self.creative_projects,
             "Intelligent Canvas": self.creative_canvas,
@@ -631,6 +635,7 @@ class MainWindow(QMainWindow):
         self.monitor.multicam_command.connect(self.multicam.view_command)
         self.monitor.multicam_record.connect(self.multicam.toggle_record)
         self.markers.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
+        self.review_notes.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
         self.effect_controls.eyedropper_armed.connect(self.monitor.overlay.arm_eyedropper)
@@ -749,7 +754,8 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Sound Effects"], d["Spectrogram"])
         win.tabifyDockWidget(d["Spectrogram"], d["Production Board"])
         win.tabifyDockWidget(d["Production Board"], d["Object View"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Object View"], d["Review Notes"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -2517,6 +2523,7 @@ class MainWindow(QMainWindow):
         if self.monitor.playing and self.sequence is not None:
             self.sequence["playhead"] = self.monitor.playhead
         self.timeline.set_sequence(self.sequence)
+        self.review_notes.set_sequence(self.sequence)
         self.monitor.set_sequence(self.sequence, self.revision)
         self.reference.set_sequence(self.sequence, self.revision)
         self.update_scopes()
@@ -3859,6 +3866,12 @@ class MainWindow(QMainWindow):
             popup = self.quick_export = QuickExport(self.engine, self)
             popup.status.connect(self._log_status)
         popup.open_at(at, self.sequence)
+
+    def open_credits_workspace(self) -> None:
+        """The CFA4 Credits menu entry (`cfa4-qt --credits` with no file): the full workspace."""
+        self.open_credits()
+        if self.credits_dialog is not None:
+            self.credits_dialog.set_full_view(True)
 
     def open_credits_file(self, path: str) -> None:
         """A credits file, template or spreadsheet opened from the file manager or the command

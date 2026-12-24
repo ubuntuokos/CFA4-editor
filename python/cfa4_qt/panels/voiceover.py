@@ -61,7 +61,7 @@ class Capture(Protocol):
     float32 frames from ``read``."""
 
     def open(self) -> tuple[int, int]: ...
-    def read(self) -> array: ...
+    def read(self) -> array[float]: ...
     def discard(self) -> None: ...
     def stop(self) -> None: ...
 
@@ -112,7 +112,7 @@ class QtCapture:
             raise RuntimeError(tr("The audio input could not be started"))
         return max(1, fmt_.sampleRate()), self.channels
 
-    def read(self) -> array:
+    def read(self) -> array[float]:
         out = array("f")
         if self.io is None:
             return out

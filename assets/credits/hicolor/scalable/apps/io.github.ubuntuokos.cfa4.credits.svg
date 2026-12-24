@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>CFA4 Credits</title>
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f4a63"/>
+      <stop offset="1" stop-color="#15202c"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="88" fill="url(#screen)"/>
+  <rect x="32" y="32" width="448" height="448" rx="80" fill="none" stroke="#6f93b3" stroke-width="16"/>
+  <!-- the credits roll: roles right-aligned, names left-aligned to one gutter, fading at both ends -->
+  <g fill="#8fb4d3">
+    <rect x="144" y="92" width="88" height="36" rx="18" opacity="0.4"/>
+    <rect x="96" y="164" width="136" height="44" rx="22"/>
+    <rect x="128" y="304" width="104" height="44" rx="22"/>
+    <rect x="152" y="384" width="80" height="36" rx="18" opacity="0.4"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="264" y="92" width="112" height="36" rx="18" opacity="0.4"/>
+    <rect x="264" y="164" width="120" height="44" rx="22"/>
+    <rect x="264" y="304" width="152" height="44" rx="22"/>
+    <rect x="264" y="384" width="104" height="36" rx="18" opacity="0.4"/>
+  </g>
+  <!-- the highlighted row -->
+  <rect x="80" y="232" width="152" height="48" rx="24" fill="#ff8a5c"/>
+  <rect x="264" y="232" width="168" height="48" rx="24" fill="#ff8a5c"/>
+</svg>

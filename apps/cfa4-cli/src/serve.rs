@@ -1214,6 +1214,8 @@ pub fn run(mut s: Session) {
     let mut syncing = false;
     // a live graphics source of the studio is drawn here about once per program frame
     let mut studio_feeding = false;
+    // this host reports what it shows and plays, so automatic previews may run (CG4)
+    s.auto_previews.host = true;
     loop {
         let wait = if jobs || studio_feeding {
             Duration::from_millis(5)
@@ -1242,6 +1244,10 @@ pub fn run(mut s: Session) {
                 Ok((id, method, params)) => {
                     // a panic in one command must not end the session: the GUI keeps its project
                     let rid = id.clone();
+                    // a shown frame or played sound: automatic preview rendering gives way
+                    if ["frame.", "audio.", "multicam.", "source."].iter().any(|p| method.starts_with(p)) {
+                        s.note_activity();
+                    }
                     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| handle(&mut s, id, &method, params))) {
                         Ok(Some(r)) => Some(r),
                         Ok(None) => {

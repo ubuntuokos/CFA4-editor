@@ -477,6 +477,12 @@ fn sample_entry(c: &Codec, private: &[u8], v: Option<&cfa4_matroska::VideoInfo>,
         Codec::Apv { apvc } => SampleEntry::apv(cfa4_isobmff::ApvConfig::parse(apvc).unwrap_or_default(), w, h),
         Codec::Avc { avcc } => SampleEntry::avc(AvcConfig::parse(avcc).ok()?, w, h),
         Codec::Hevc { hvcc } => SampleEntry::hevc(HevcConfig::parse(hvcc).ok()?, w, h),
+        // CodecPrivate is the record itself; the MP4 entry keeps the `vvcC` box payload, whose
+        // 4-byte version and flags come first
+        Codec::Vvc { vvcc } => {
+            let boxed: Vec<u8> = if vvcc.is_empty() { Vec::new() } else { [0u8; 4].into_iter().chain(vvcc.iter().copied()).collect() };
+            SampleEntry::vvc(boxed, w, h)
+        }
         Codec::ProRes { fourcc } => SampleEntry::prores(FourCc(fourcc.unwrap_or(*b"apcn")), w, h),
         Codec::Mjpeg => SampleEntry::jpeg(w, h),
         Codec::VfwFourcc { fourcc, .. } if fourcc.eq_ignore_ascii_case(b"CFHD") => SampleEntry::cineform(w, h),
@@ -611,6 +617,7 @@ fn codec_label(c: &Codec) -> String {
     match c {
         Codec::Avc { .. } => "H.264".into(),
         Codec::Hevc { .. } => "HEVC".into(),
+        Codec::Vvc { .. } => "H.266/VVC".into(),
         Codec::Vp8 => "VP8".into(),
         Codec::Vp9 { .. } => "VP9".into(),
         Codec::Av1 { .. } => "AV1".into(),

@@ -10,6 +10,7 @@
 
 use std::sync::atomic::Ordering;
 
+use cfa4_tasks::Priority;
 use cfa4_tasks::manager::Class;
 
 use crate::task_host::{Admission, Outcome};
@@ -46,11 +47,13 @@ pub struct Need {
     pub class: Class,
     pub ram_bytes: u64,
     pub cpu_milli: u64,
+    /// Queued behind everything else (CG4 automatic previews).
+    pub low: bool,
 }
 
 impl Need {
     pub const fn background(ram_mib: u64, cpus: u64) -> Need {
-        Need { class: Class::Background, ram_bytes: ram_mib.saturating_mul(1 << 20), cpu_milli: cpus.saturating_mul(1000) }
+        Need { class: Class::Background, ram_bytes: ram_mib.saturating_mul(1 << 20), cpu_milli: cpus.saturating_mul(1000), low: false }
     }
 }
 
@@ -87,7 +90,8 @@ pub fn start(s: &mut Session, job: u64, need: Need, name: &str, run: impl FnOnce
     let task = s.tasks.new_id("job");
     let label = s.jobs.iter().find(|j| j.id == job).map_or_else(|| name.to_owned(), |j| j.label.clone());
     s.tasks.set_label(&task, &label);
-    match s.tasks.admit(&task, |h| h.fit(need.class, need.ram_bytes, need.cpu_milli)) {
+    let priority = if need.low { Priority::Low } else { Priority::Normal };
+    match s.tasks.admit_with(&task, priority, |h| h.fit(need.class, need.ram_bytes, need.cpu_milli)) {
         Admission::Start => spawn(s, job, task, name, Box::new(run)),
         Admission::Wait(reasons) => {
             set_status(s, job, format!("Waiting: {}", reasons.join("; ")));

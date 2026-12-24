@@ -17,6 +17,9 @@ pub mod ai_jobs_approval;
 pub mod ai_runtime;
 pub mod as02_import;
 mod atrac_convert;
+pub mod auto_previews;
+#[cfg(test)]
+mod auto_previews_tests;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
@@ -77,6 +80,7 @@ mod keyframe_move;
 mod layer_ids;
 pub mod legibility;
 pub mod live;
+mod live_data;
 pub mod ltc_read;
 mod marker_export;
 pub mod marker_exports;
@@ -114,6 +118,7 @@ pub mod quick_clip_captions;
 pub mod quick_clip_dub;
 pub mod quick_clip_fit;
 pub mod quick_clip_reframe;
+pub mod quick_clip_reveal;
 pub mod quick_clip_suggest;
 pub mod quick_clip_template;
 pub mod quick_clip_variants;
@@ -154,6 +159,7 @@ pub mod spectrogram;
 pub mod stabilizer_analyze;
 pub mod studio;
 pub mod styles;
+pub mod surface_builtin;
 pub mod surface_edit;
 pub mod surface_feedback;
 pub mod surface_out;
@@ -161,8 +167,10 @@ pub mod surface_profile;
 pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
+pub mod tacks;
 pub mod task_host;
 pub mod timecode_sync;
+pub mod timeline_adapter;
 pub mod track_apply;
 pub mod transcript;
 pub mod trim;
@@ -228,6 +236,44 @@ pub fn set_temp_dir(dir: Option<std::path::PathBuf>) -> std::path::PathBuf {
     let dir = usable_temp_dir(dir);
     *TEMP_OVERRIDE.write().unwrap_or_else(std::sync::PoisonError::into_inner) = dir;
     temp_dir()
+}
+
+/// A folder under [`temp_dir`] that only this user can enter, created fresh the first time it is asked
+/// for and the same for the rest of the process (a new one if the cached folder was removed). Use it, not a fixed name in the shared temp folder:
+/// another local user can pre-create that name and plant links in it. An error when no folder could
+/// be created (a missing `TMPDIR`): callers must not fall back to creating the path themselves, which
+/// would make it with the default mode.
+pub fn private_temp_dir() -> std::io::Result<std::path::PathBuf> {
+    use std::hash::{BuildHasher, Hasher};
+    // The folder and the (device, inode) it was created with.
+    static DIR: std::sync::Mutex<Option<(std::path::PathBuf, Option<(u64, u64)>)>> = std::sync::Mutex::new(None);
+    fn identity(p: &std::path::Path) -> Option<(u64, u64)> {
+        use std::os::unix::fs::MetadataExt;
+        std::fs::symlink_metadata(p).ok().map(|m| (m.dev(), m.ino()))
+    }
+    let mut cached = DIR.lock().unwrap_or_else(|e| e.into_inner());
+    // A folder removed or swapped since (a temp cleaner, then another user's folder or link at the
+    // same name) is replaced by a new private one, not recreated by a caller with the default mode.
+    // shortcut: this is a check at reuse; a swap between the check and the write needs directory-handle I/O.
+    if let Some((d, _)) = cached.as_ref().filter(|(d, id)| std::fs::symlink_metadata(d).is_ok_and(|m| m.is_dir()) && identity(d) == *id) {
+        return Ok(d.clone());
+    }
+    let mut last = None;
+    for _ in 0..16 {
+        let nonce = std::collections::hash_map::RandomState::new().build_hasher().finish();
+        let path = temp_dir().join(format!("CFA4-{nonce:016x}"));
+        let mut dir = std::fs::DirBuilder::new();
+        std::os::unix::fs::DirBuilderExt::mode(&mut dir, 0o700);
+        // `create` fails when the name exists, so a folder someone else made is never accepted
+        match dir.create(&path) {
+            Ok(()) => {
+                *cached = Some((path.clone(), identity(&path)));
+                return Ok(path);
+            }
+            Err(e) => last = Some(e),
+        }
+    }
+    Err(last.unwrap_or_else(|| std::io::Error::other("no private temp folder")))
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -659,6 +705,8 @@ pub struct Session {
     pub external_approvals: external_approval::Approvals,
     /// Prepared E1 edit plans waiting for `plan.commit` or `plan.discard` (memory only).
     pub prepared_plans: plan::PlanStore,
+    /// Review notes on time ranges (`tack.*`); memory only, gone with the project.
+    pub tacks: tacks::TackBook,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
@@ -694,6 +742,8 @@ pub struct Session {
     pub sfx: Option<cfa4_sfx::Library>,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
+    /// Automatic background preview rendering (CG4).
+    pub auto_previews: auto_previews::AutoPreviews,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
     pub live: live::LiveState,
     /// Keyboard shortcuts (active bindings, presets; `shortcuts.*` commands).
@@ -761,6 +811,8 @@ pub struct Session {
     /// Each media file's size and modification time when last seen (Settings ▸ Media ▸
     /// Automatically refresh growing files, [`media_watch`]).
     pub media_stamps: std::collections::HashMap<String, media_watch::Stamp>,
+    /// Media files that changed on disk this session, with their new identity.
+    pub(crate) media_changed: std::collections::HashMap<String, cfa4_project::MediaIdentity>,
     /// The stamps being taken on a worker thread ([`Session::start_media_scan`]).
     pub media_scan: Option<media_watch::MediaScan>,
 }
@@ -835,6 +887,7 @@ impl Session {
             external_log_path: None,
             external_approvals: Default::default(),
             prepared_plans: Default::default(),
+            tacks: Default::default(),
             expr_trust: Default::default(),
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
@@ -851,6 +904,7 @@ impl Session {
             styles: Vec::new(),
             sfx: None,
             trim_play: Default::default(),
+            auto_previews: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
             offline: Default::default(),
@@ -882,6 +936,7 @@ impl Session {
             layer_refs: None,
             caption_log: Default::default(),
             media_stamps: Default::default(),
+            media_changed: Default::default(),
             media_scan: None,
         }
     }
@@ -969,6 +1024,12 @@ impl Session {
         p.last_sent = Some(cur);
     }
 
+    /// A host shows a frame, plays or otherwise works with the project: automatic preview
+    /// rendering gives way and waits for the next quiet time.
+    pub fn note_activity(&mut self) {
+        auto_previews::note_activity(self);
+    }
+
     /// Apply worker notifications (call regularly, e.g. once per UI frame). Also applies the
     /// results of finished proxy / ingest jobs.
     pub fn poll_persistence(&mut self) {
@@ -980,6 +1041,7 @@ impl Session {
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
+        auto_previews::poll(self);
         panels::log_jobs(self);
         let Some(p) = self.persistence.as_mut() else { return };
         for ev in p.drain_events() {
@@ -1086,6 +1148,9 @@ impl Session {
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
         let spec = commands::find(id).ok_or_else(|| EngineError::UnknownCommand(id.to_string()))?;
+        if self.exec_depth == 0 && spec.journal && id != "jobs.cancel" {
+            auto_previews::note_activity(self);
+        }
         if self.exec_depth == 0 && spec.journal && self.trim_play.active() {
             self.settle_trim_playback(id);
         }
@@ -1111,6 +1176,9 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if r.is_ok() && (matches!(id, "edit.undo" | "edit.redo") || id.starts_with("history.")) {
+            self.reapply_media_changes();
+        }
         if let (Some(before), true) = (&before, r.is_ok()) {
             caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
         }
@@ -1934,6 +2002,8 @@ mod quick_clip_fit_tests;
 #[cfg(test)]
 mod quick_clip_reframe_tests;
 #[cfg(test)]
+mod quick_clip_reveal_tests;
+#[cfg(test)]
 mod quick_clip_suggest_tests;
 #[cfg(test)]
 mod quick_clip_template_tests;
@@ -2010,6 +2080,8 @@ mod styles_tests;
 #[cfg(test)]
 mod sync_drift_tests;
 #[cfg(test)]
+mod tacks_tests;
+#[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod timeline_move_tests;
@@ -2027,6 +2099,8 @@ mod vdb_tests;
 mod vfx_tests;
 #[cfg(test)]
 mod voiceover_tests;
+#[cfg(all(test, feature = "vvc-external"))]
+mod vvc_editing_tests;
 #[cfg(test)]
 mod work_area_tests;
 #[cfg(test)]
@@ -2039,3 +2113,15 @@ mod source_placement_tests;
 mod frame_export_tests;
 #[cfg(test)]
 mod wasm_clock_tests;
+
+#[cfg(test)]
+mod private_temp_dir_tests {
+    #[test]
+    fn the_private_temp_dir_is_new_owner_only_and_stable() {
+        use std::os::unix::fs::PermissionsExt;
+        let d = super::private_temp_dir().unwrap();
+        assert!(d.is_dir());
+        assert_eq!(std::fs::metadata(&d).unwrap().permissions().mode() & 0o777, 0o700);
+        assert_eq!(d, super::private_temp_dir().unwrap());
+    }
+}
