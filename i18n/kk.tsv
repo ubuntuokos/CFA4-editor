@@ -6694,6 +6694,10 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Кадр сілтемесі…
+	Shot Reference	Кадр сілтемесі
+	Shot UUID (empty removes the reference):	Кадрдың UUID мәні (бос қалдырса, сілтеме жойылады):
 	Insert the selected words at the playhead	Таңдалған сөздерді ойнату басына кірістіру
 	Overwrite with the selected words at the playhead	Ойнату басында таңдалған сөздермен үстінен жазу
 	Show Source Transcript (Shift+Z)	Дереккөз транскриптін көрсету (Shift+Z)

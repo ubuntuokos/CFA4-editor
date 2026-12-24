@@ -6700,6 +6700,10 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Referensi shot…
+	Shot Reference	Referensi shot
+	Shot UUID (empty removes the reference):	UUID shot (kosongkan untuk menghapus referensi):
 	Insert the selected words at the playhead	Sisipkan kata terpilih di playhead
 	Overwrite with the selected words at the playhead	Timpa dengan kata terpilih di playhead
 	Show Source Transcript (Shift+Z)	Tampilkan transkrip sumber (Shift+Z)

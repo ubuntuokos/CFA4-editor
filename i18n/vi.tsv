@@ -6692,6 +6692,10 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Tham chiếu cảnh quay…
+	Shot Reference	Tham chiếu cảnh quay
+	Shot UUID (empty removes the reference):	UUID cảnh quay (để trống để xóa tham chiếu):
 	Insert the selected words at the playhead	Chèn các từ đã chọn tại đầu phát
 	Overwrite with the selected words at the playhead	Ghi đè bằng các từ đã chọn tại đầu phát
 	Show Source Transcript (Shift+Z)	Hiện bản chép lời của nguồn (Shift+Z)

@@ -6672,6 +6672,10 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
 	Analyzing audio…	正在分析音频…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	镜头引用…
+	Shot Reference	镜头引用
+	Shot UUID (empty removes the reference):	镜头 UUID（留空则移除引用）：
 	Insert the selected words at the playhead	在播放指示器处插入所选文字
 	Overwrite with the selected words at the playhead	在播放指示器处用所选文字覆盖
 	Show Source Transcript (Shift+Z)	显示源转录文本（Shift+Z）

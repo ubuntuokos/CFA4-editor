@@ -506,6 +506,7 @@ impl<'a, 'i> Imp<'a, 'i, '_> {
             let start = if src_in == Tick::ZERO && speed == 1.0 { rel } else { src_in + scaled(rel, speed) };
             let d = attr_time(m, "duration").unwrap_or(Tick::ZERO);
             out.push(Marker {
+                shot_ref: None,
                 id: MarkerId(self.b.alloc()),
                 start,
                 duration: if d <= frame { Tick::ZERO } else { d },

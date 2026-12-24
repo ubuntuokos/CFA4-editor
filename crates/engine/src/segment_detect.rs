@@ -457,6 +457,7 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
                 continue;
             }
             m.markers.push(Marker {
+                shot_ref: None,
                 id: MarkerId(id),
                 start: *a,
                 duration: *b - *a,

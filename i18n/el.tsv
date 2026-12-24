@@ -6694,6 +6694,10 @@ export.summary	Low	χαμηλή
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
 	Analyzing audio…	Ανάλυση ήχου…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Αναφορά πλάνου…
+	Shot Reference	Αναφορά πλάνου
+	Shot UUID (empty removes the reference):	UUID πλάνου (το κενό αφαιρεί την αναφορά):
 	Insert the selected words at the playhead	Εισαγωγή των επιλεγμένων λέξεων στην κεφαλή αναπαραγωγής
 	Overwrite with the selected words at the playhead	Αντικατάσταση με τις επιλεγμένες λέξεις στην κεφαλή αναπαραγωγής
 	Show Source Transcript (Shift+Z)	Εμφάνιση μεταγραφής πηγής (Shift+Z)

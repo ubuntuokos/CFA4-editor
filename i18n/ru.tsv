@@ -6675,6 +6675,10 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Ссылка на кадр…
+	Shot Reference	Ссылка на кадр
+	Shot UUID (empty removes the reference):	UUID кадра (пустое поле удаляет ссылку):
 	Insert the selected words at the playhead	Вставить выбранные слова в позицию указателя воспроизведения
 	Overwrite with the selected words at the playhead	Перезаписать выбранными словами в позиции указателя воспроизведения
 	Show Source Transcript (Shift+Z)	Показать расшифровку источника (Shift+Z)

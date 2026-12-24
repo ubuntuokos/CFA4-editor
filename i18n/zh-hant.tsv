@@ -6691,6 +6691,10 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	鏡頭參照…
+	Shot Reference	鏡頭參照
+	Shot UUID (empty removes the reference):	鏡頭 UUID（留空則移除參照）：
 	Insert the selected words at the playhead	在播放指示器插入所選文字
 	Overwrite with the selected words at the playhead	在播放指示器以所選文字覆寫
 	Show Source Transcript (Shift+Z)	顯示來源文字稿（Shift+Z）

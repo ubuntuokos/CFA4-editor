@@ -6694,6 +6694,10 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Reference til indstilling…
+	Shot Reference	Reference til indstilling
+	Shot UUID (empty removes the reference):	Indstillingens UUID (tomt felt fjerner referencen):
 	Insert the selected words at the playhead	Indsæt de valgte ord ved afspilningshovedet
 	Overwrite with the selected words at the playhead	Overskriv med de valgte ord ved afspilningshovedet
 	Show Source Transcript (Shift+Z)	Vis kildens transskription (Shift+Z)
