@@ -6693,3 +6693,8 @@ export.summary	Low	madal
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
+	Track Plane	Tasapinna jälgimine
+	Track plane backward and apply	Jälgi tasapinda tagasi ja rakenda
+	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
+	Tracking {done}/{total}	Jälgimine {done}/{total}
+	Plane applied	Tasapind rakendatud

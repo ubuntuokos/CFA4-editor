@@ -6698,3 +6698,8 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+	Track Plane	Seguir plano
+	Track plane backward and apply	Seguir el plano hacia atrás y aplicar
+	Track plane forward and apply	Seguir el plano hacia delante y aplicar
+	Tracking {done}/{total}	Siguiendo {done}/{total}
+	Plane applied	Plano aplicado

@@ -6693,3 +6693,8 @@ export.summary	Low	nizak
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tokom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+	Track Plane	Praćenje ravni
+	Track plane backward and apply	Prati ravan unazad i primeni
+	Track plane forward and apply	Prati ravan unapred i primeni
+	Tracking {done}/{total}	Praćenje {done}/{total}
+	Plane applied	Ravan primenjena

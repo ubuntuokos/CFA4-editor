@@ -6925,3 +6925,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	Track Plane	Sík követése
+	Track plane backward and apply	Sík követése visszafelé és alkalmazás
+	Track plane forward and apply	Sík követése előre és alkalmazás
+	Tracking {done}/{total}	Követés {done}/{total}
+	Plane applied	Sík alkalmazva

@@ -6674,3 +6674,8 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	Track Plane	Отслеживание плоскости
+	Track plane backward and apply	Отследить плоскость назад и применить
+	Track plane forward and apply	Отследить плоскость вперёд и применить
+	Tracking {done}/{total}	Отслеживание {done}/{total}
+	Plane applied	Плоскость применена

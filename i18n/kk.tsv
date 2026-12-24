@@ -6693,3 +6693,8 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	Track Plane	Жазықтықты бақылау
+	Track plane backward and apply	Жазықтықты артқа бақылап, қолдану
+	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
+	Tracking {done}/{total}	Бақылау {done}/{total}
+	Plane applied	Жазықтық қолданылды

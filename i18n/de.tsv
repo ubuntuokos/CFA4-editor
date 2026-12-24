@@ -6698,3 +6698,8 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	Track Plane	Ebene verfolgen
+	Track plane backward and apply	Ebene rückwärts verfolgen und anwenden
+	Track plane forward and apply	Ebene vorwärts verfolgen und anwenden
+	Tracking {done}/{total}	Verfolgung {done}/{total}
+	Plane applied	Ebene angewendet

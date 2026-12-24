@@ -6691,3 +6691,8 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
 	Analyzing audio…	Analizowanie dźwięku…
+	Track Plane	Śledzenie płaszczyzny
+	Track plane backward and apply	Śledź płaszczyznę wstecz i zastosuj
+	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
+	Tracking {done}/{total}	Śledzenie {done}/{total}
+	Plane applied	Płaszczyzna zastosowana

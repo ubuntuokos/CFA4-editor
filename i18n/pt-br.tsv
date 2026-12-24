@@ -6701,3 +6701,8 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: desvio de relógio {ppm} ppm, {ms} ms em {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: o desvio não é constante (por volta de {times} s), por isso não é corrigido automaticamente
 	Analyzing audio…	Analisando o áudio…
+	Track Plane	Rastrear plano
+	Track plane backward and apply	Rastrear o plano para trás e aplicar
+	Track plane forward and apply	Rastrear o plano para frente e aplicar
+	Tracking {done}/{total}	Rastreando {done}/{total}
+	Plane applied	Plano aplicado

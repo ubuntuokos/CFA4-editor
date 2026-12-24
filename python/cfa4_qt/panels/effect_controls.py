@@ -200,7 +200,9 @@ def paint_key(p: QPainter, c: QPointF, interpolation: Any, color: QColor) -> Non
 
 
 # commands the engine runs at its playhead (animated values are evaluated or keyed there)
-AT_PLAYHEAD = frozenset({"effects.toggleAnimation", "effects.resetParam", "effects.reset"})
+AT_PLAYHEAD = frozenset({"effects.toggleAnimation", "effects.resetParam", "effects.reset", "tracking.plane"})
+# the effects whose picture follows a plane: they get the "track the plane" row
+PLANE_TARGETS = {"corner_pin": "cornerPin", "motion": "motion"}
 
 
 class LinedRow(QWidget):
@@ -321,6 +323,105 @@ class CustomSetupRow(LinedRow):
         self.edit.setAutoDefault(False)
         self.edit.setGeometry(160, 2, 60, ROW_H - 4)
         self.edit.clicked.connect(lambda: panel.fx_editor.emit({"clip": clip, "effect": index}))
+
+
+class PlaneTrackRow(LinedRow):
+    """Under Corner Pin / Motion: follow a plane of the clip backward or forward from the playhead
+    (``tracking.plane``, a job) and write the result into this effect (``tracking.applyToEffect``,
+    one undo step). A click while it runs stops it; what was tracked up to then is still applied."""
+
+    def __init__(self, panel: EffectControlsPanel, parent: QWidget, clip: int, index: int, effect: str, name: str) -> None:
+        super().__init__(parent)
+        self.panel = panel
+        self.clip = clip
+        self.target = PLANE_TARGETS.get(effect, "cornerPin")
+        self.job: int | None = None
+        self.setFixedHeight(ROW_H)
+        self.setObjectName(f"{name}.planeTrack")
+        label = QLabel(tr("Track Plane"), self)
+        label.setStyleSheet(f"color: {theme.current().text_dim};")
+        label.move(42, 0)
+        label.setFixedHeight(ROW_H)
+        self.buttons: dict[str, QToolButton] = {}
+        for i, (text, direction, tip) in enumerate((
+                ("◀◀", "backward", N_("Track plane backward and apply")),
+                ("▶▶", "forward", N_("Track plane forward and apply")))):
+            b = QToolButton(self)
+            b.setObjectName(f"{name}.planeTrack.{direction}")
+            b.setText(text)
+            b.setAutoRaise(True)
+            b.setToolTip(tr(tip))
+            b.setProperty("cfa4_tip", tip)
+            b.setGeometry(160 + 28 * i, 2, 26, ROW_H - 4)
+            b.clicked.connect(lambda _c=False, d=direction: self.track(d))
+            self.buttons[direction] = b
+        self.status = QLabel(self)
+        self.status.setObjectName(f"{name}.planeTrack.status")
+        self.status.setGeometry(220, 0, 200, ROW_H)
+        self.timer = QTimer(self, interval=300)
+        self.timer.timeout.connect(self.poll)
+
+    def track(self, direction: str) -> None:
+        if self.job is not None:
+            self.panel.send("jobs.cancel", {"job": self.job})
+            return
+        engine = self.panel.engine
+        if engine is None or not getattr(engine, "running", False):
+            return
+        self.panel.flush()
+        self.panel.stop_playback()
+        self.status.setText("")
+        engine.execute("tracking.plane", {"clip": self.clip, "direction": direction}, on_reply=self.started, on_error=self.failed)
+
+    def started(self, reply: Any, _blob: Any = None) -> None:
+        job = reply.get("job") if isinstance(reply, dict) else None
+        if as_int(job, -1) != job or job < 0:
+            self.failed("")
+            return
+        self.job = job
+        for b in self.buttons.values():
+            b.setToolTip(tr("Stop tracking"))
+        self.timer.start()
+
+    def poll(self) -> None:
+        engine = self.panel.engine
+        if engine is None or self.job is None:
+            self.timer.stop()
+            return
+        engine.execute("jobs.list", {}, on_reply=self.polled, on_error=self.failed)
+
+    def polled(self, reply: Any, _blob: Any = None) -> None:
+        job = next((j for j in reply if isinstance(j, dict) and j.get("id") == self.job), None) if isinstance(reply, list) else None
+        if job is None:
+            self.failed("")
+        elif job.get("finished"):
+            self.finish(job)
+        else:
+            self.status.setText(fmt("Tracking {done}/{total}", done=as_int(job.get("done")), total=as_int(job.get("total"))))
+
+    def finish(self, job: dict[str, Any]) -> None:
+        result = job.get("result")
+        error = result.get("error") if isinstance(result, dict) else None
+        tracked = self.job
+        self.reset()
+        if error:
+            self.status.setText(str(error))
+            return
+        engine = self.panel.engine
+        if engine is None or tracked is None:
+            return
+        engine.execute("tracking.applyToEffect", {"clip": self.clip, "plane": tracked, "to": self.target},
+                       on_reply=lambda _r, _b=None: self.status.setText(tr("Plane applied")), on_error=self.failed)
+
+    def failed(self, message: Any = "") -> None:
+        self.reset()
+        self.status.setText(str(message))
+
+    def reset(self) -> None:
+        self.timer.stop()
+        self.job = None
+        for b in self.buttons.values():
+            b.setToolTip(tr(str(b.property("cfa4_tip"))))
 
 
 class ParamRow(LinedRow):
@@ -2115,6 +2216,9 @@ class EffectControlsPanel(QWidget):
                     custom = CustomSetupRow(self, self.column, cid, index, str(e.get("effect")))
                     self.custom_rows[(cid, index)] = custom
                     self._add(custom)
+                if str(e.get("effect") or "") in PLANE_TARGETS:
+                    plane = PlaneTrackRow(self, self.column, cid, index, str(e.get("effect")), f"{prefix}.{index}")
+                    self._add(plane)
                 params: list[ParamRow] = []
                 for info in e.get("params") or []:
                     if isinstance(info, dict):
@@ -2342,12 +2446,15 @@ class EffectControlsPanel(QWidget):
         reset, removed or reordered effect."""
         self.flush()
         if command in AT_PLAYHEAD:
-            # the engine acts at its playhead, which stays where playback started: stop on the
-            # shown frame first (the stop seeks the engine there)
-            monitor = getattr(self.main_window(), "monitor", None)
-            if monitor is not None and getattr(monitor, "playing", False):
-                monitor.stop()
+            self.stop_playback()
         self.command.emit(command, params)
+
+    def stop_playback(self) -> None:
+        """The engine acts at its playhead, which stays where playback started: stop on the shown
+        frame first (the stop seeks the engine there)."""
+        monitor = getattr(self.main_window(), "monitor", None)
+        if monitor is not None and getattr(monitor, "playing", False):
+            monitor.stop()
 
     def flush(self) -> None:
         """Send the coalesced values now (also before a save or an unsaved-changes check)."""

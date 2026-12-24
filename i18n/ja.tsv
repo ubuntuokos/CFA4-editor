@@ -6700,3 +6700,8 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	Track Plane	平面をトラッキング
+	Track plane backward and apply	平面を逆方向にトラッキングして適用
+	Track plane forward and apply	平面を順方向にトラッキングして適用
+	Tracking {done}/{total}	トラッキング中 {done}/{total}
+	Plane applied	平面を適用しました
