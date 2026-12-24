@@ -27,6 +27,7 @@ from .structure import config as scfg
 from .structure import entities as ent
 from .structure import operations as ops
 from .dashboard import handlers as dh
+from .planning import handlers as ph
 from .search import handlers as sh
 from .task import handlers as th
 from .workflow import generated as wf_generated
@@ -43,7 +44,7 @@ class Param:
     help: str = ""
 
 
-_JSON_TYPES: dict[str, dict[str, Any]] = {"str": {"type": "string"}, "int": {"type": "integer"}, "bool": {"type": "boolean"}, "uuid": {"type": "string", "format": "uuid"}, "date": {"type": "string", "format": "date"}, "json": {"type": "object"}, "array": {"type": "array", "items": {"type": "object"}}, "uuids": {"type": "array", "items": {"type": "string", "format": "uuid"}}}
+_JSON_TYPES: dict[str, dict[str, Any]] = {"str": {"type": "string"}, "int": {"type": "integer"}, "bool": {"type": "boolean"}, "uuid": {"type": "string", "format": "uuid"}, "date": {"type": "string", "format": "date"}, "json": {"type": "object"}, "array": {"type": "array", "items": {"type": "object"}}, "list": {"type": "array", "items": {"type": ["string", "integer"]}}, "uuids": {"type": "array", "items": {"type": "string", "format": "uuid"}}}
 
 
 @dataclass(frozen=True)
@@ -661,6 +662,42 @@ COMMANDS: dict[str, Command] = {
                 (Param("id", "uuid", True),), sh.saved_delete),
         Command("backlot.search.saved.run", "command.backlot.search.saved.run", ("Search", "Saved", "Run"),
                 (Param("id", "uuid", True), Param("limit", "int"), Param("after", "str"), Param("facets", "bool")), sh.saved_run, modifies=False),
+        # ---- Resource Planning, preparation (step 15, G2-15 section 6): resources, teams, calendars (no load, Gantt or forecast yet)
+        Command("backlot.resource.create", "command.backlot.resource.create", ("Resources", "New"),
+                (Param("person_id", "uuid", True), Param("roles", "list", help="roles, e.g. animator, compositor"), Param("note", "str")), ph.resource_create),
+        Command("backlot.resource.update", "command.backlot.resource.update", ("Resources", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("roles", "list"), Param("note", "str")), ph.resource_update),
+        Command("backlot.resource.retire", "command.backlot.resource.retire", ("Resources", "Retire"),
+                (Param("id", "uuid", True), Param("retired", "bool", help="false brings the resource back")), ph.resource_retire),
+        Command("backlot.resource.get", "command.backlot.resource.get", ("Resources", "Get"), (Param("id", "uuid", True),), ph.resource_get, modifies=False),
+        Command("backlot.resource.list", "command.backlot.resource.list", ("Resources", "List"),
+                (Param("include_retired", "bool"), Param("role", "str"), Param("limit", "int"), Param("offset", "int")), ph.resource_list, modifies=False),
+        Command("backlot.resource.calendar.set", "command.backlot.resource.calendar.set", ("Resources", "Work time"),
+                (Param("resource_id", "uuid", True), Param("calendar_id", "uuid", True), Param("valid_from", "date", True), Param("percent", "int", help="1..100, part time")),
+                ph.resource_calendar_set),
+        Command("backlot.calendar.create", "command.backlot.calendar.create", ("Resources", "Calendars", "New"),
+                (Param("code", "str", True), Param("name", "str", True), Param("weekly_minutes", "list", True, "Monday..Sunday, minutes"), Param("country", "str")),
+                ph.calendar_create),
+        Command("backlot.calendar.get", "command.backlot.calendar.get", ("Resources", "Calendars", "Get"), (Param("id", "uuid", True),), ph.calendar_get, modifies=False),
+        Command("backlot.calendar.list", "command.backlot.calendar.list", ("Resources", "Calendars", "List"), (), ph.calendar_list, modifies=False),
+        Command("backlot.calendar.exception.add", "command.backlot.calendar.exception.add", ("Resources", "Calendars", "Add exception"),
+                (Param("calendar_id", "uuid", help="a holiday, other_off or extra_work of a calendar"), Param("resource_id", "uuid", help="a leave, other_off or extra_work of one resource"),
+                 Param("kind", "str", True, "holiday, leave, other_off, extra_work"), Param("date_from", "date", True), Param("date_to", "date"),
+                 Param("minutes_override", "int", help="the day's minutes; needed by extra_work, otherwise 0 = whole day off"), Param("label", "str")),
+                ph.exception_add),
+        Command("backlot.calendar.exception.remove", "command.backlot.calendar.exception.remove", ("Resources", "Calendars", "Remove exception"),
+                (Param("id", "uuid", True),), ph.exception_remove),
+        Command("backlot.calendar.exception.list", "command.backlot.calendar.exception.list", ("Resources", "Calendars", "Exceptions"),
+                (Param("calendar_id", "uuid"), Param("resource_id", "uuid"), Param("date_from", "date", True), Param("date_to", "date")), ph.exception_list, modifies=False),
+        Command("backlot.team.create", "command.backlot.team.create", ("Resources", "Teams", "New"),
+                (Param("code", "str", True), Param("name", "str", True), Param("kind", "str", help="department or team"), Param("production_id", "uuid"), Param("label_key", "str")),
+                ph.team_create),
+        Command("backlot.team.list", "command.backlot.team.list", ("Resources", "Teams", "List"),
+                (Param("production_id", "uuid"), Param("include_retired", "bool"), Param("limit", "int"), Param("offset", "int")), ph.team_list, modifies=False),
+        Command("backlot.team.member.add", "command.backlot.team.member.add", ("Resources", "Teams", "Add member"),
+                (Param("team_id", "uuid", True), Param("resource_id", "uuid", True), Param("valid_from", "date"), Param("valid_until", "date")), ph.team_member_add),
+        Command("backlot.team.member.remove", "command.backlot.team.member.remove", ("Resources", "Teams", "End membership"),
+                (Param("team_id", "uuid", True), Param("resource_id", "uuid", True), Param("valid_until", "date")), ph.team_member_remove),
         Command("backlot.open", "command.backlot.open", ("View", "BacklotHub"),
                 (Param("production_id", "uuid"), Param("task_id", "uuid")), _open_ui, modifies=False),
         Command("backlot.comment.list", "command.backlot.comment.list", ("Comment", "List"),
@@ -689,7 +726,7 @@ def _coerce(param: Param, raw: Any) -> Any:
             if not isinstance(raw, list):
                 raise ValueError("a list of uuids is expected")
             return [x if isinstance(x, uuid.UUID) else uuid.UUID(str(x)) for x in raw]
-        if param.kind == "array":
+        if param.kind in ("array", "list"):
             if not isinstance(raw, list):
                 raise ValueError("a list is expected")
             return raw
