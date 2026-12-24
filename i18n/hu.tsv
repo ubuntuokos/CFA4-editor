@@ -506,6 +506,14 @@
 	Shadow Density	Árnyéksűrűség
 	Reflectivity	Tükrözőképesség
 	Add Reflection To Plate	Tükröződés hozzáadása a felvételhez
+	Unshadowed Level From	Árnyékolatlan szint forrása
+	Stored First-Frame Brightness (0 = measure)	Tárolt első képkocka fényereje (0 = mérés)
+	Brightest Surface Per Frame	Legfényesebb felület képkockánként
+	Measured From First Frame	Mért az első képkockából
+	Fixed Value	Rögzített érték
+	Holdout Layer	Kitakaró réteg
+	Holdout From	Kitakarás forrása
+	Holdout Feather	Kitakarás lágyítása
 	Reflection	Tükröződés
 	Synthetic	Szintetikus
 	Tan	Homok

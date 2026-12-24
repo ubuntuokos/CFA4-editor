@@ -185,7 +185,7 @@ pub fn background(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
 /// The matte of `track` as an image-sized plane in `.a` (alpha or luminance), feathered by
 /// `feather` pixels. `stretch` maps the plane through the layer-to-output transform, otherwise it
 /// is stretched over the whole picture.
-fn matte_plane(img: &Image, track: &Image, m: &Affine, stretch: bool, luma_src: bool, feather: f32) -> Image {
+pub(super) fn matte_plane(img: &Image, track: &Image, m: &Affine, stretch: bool, luma_src: bool, feather: f32) -> Image {
     let (iw, ih) = (img.w, img.h);
     let mut plane = Image::new(iw, ih);
     plane.px.par_chunks_mut(iw * 4).enumerate().for_each(|(y, row)| {

@@ -715,6 +715,14 @@
 	Shadow Density	Schattendichte
 	Reflectivity	Reflexionsgrad
 	Add Reflection To Plate	Reflexion zur Aufnahme addieren
+	Unshadowed Level From	Schattenfreier Pegel aus
+	Stored First-Frame Brightness (0 = measure)	Gespeicherte Helligkeit des ersten Bildes (0 = messen)
+	Brightest Surface Per Frame	Hellste Fläche pro Bild
+	Measured From First Frame	Gemessen am ersten Bild
+	Fixed Value	Fester Wert
+	Holdout Layer	Holdout-Ebene
+	Holdout From	Holdout aus
+	Holdout Feather	Holdout-Weichzeichnung
 	Reflection	Reflexion
 	Edit Cameras…	Kameras bearbeiten…
 	Add Marker (M)	Marker hinzufügen (M)
