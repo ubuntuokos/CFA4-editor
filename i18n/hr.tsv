@@ -6663,6 +6663,7 @@ export.summary	Low	niska
 	{count} variants made	Izrađeno inačica: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Ispunite barem jedan redak: udicu, poziv na akciju, pripovjedača, jezik ili omjer slike
 	Quick Clip Variants	Inačice brzog isječka
+	UI Font Size	Veličina fonta sučelja
 	Not recommended on this machine.	Ne preporučuje se na ovom računalu.
 	Preparation needed.	Potrebna je priprema.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je učitan, ali kopiranje između kartica nije provjereno: pokrenite test kopiranja iz vodiča.
@@ -6699,7 +6700,6 @@ export.summary	Low	niska
 	A subclip is inserted whole. Open its master clip to pick words.	Podisječak se umeće cijeli. Za odabir riječi otvorite njegov glavni isječak.
 	Transcribe clip	Transkribiraj isječak
 	Open a clip in the Source monitor to see its transcript.	Otvorite isječak u izvornom monitoru da biste vidjeli njegov transkript.
-	UI Font Size	Veličina fonta sučelja
 	Copy Keyframes	Kopiraj ključne kadrove
 	Paste Keyframes	Zalijepi ključne kadrove
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}
@@ -6719,3 +6719,46 @@ export.summary	Low	niska
 	Detected by the kernel	Otkrila jezgra
 	Kernel driver	Upravljački program jezgre
 	Reported by the hardware, not measured.	Prijavio hardver, nije izmjereno.
+	External source: {summary}	Vanjski izvor: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
+	{provider}, revision {revision}	{provider}, revizija {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Riječ po riječ
+	Pop	Iskakanje
+	No reveal	Bez otkrivanja
+	Yellow badge	Žuta oznaka
+	White bubble	Bijeli oblačić
+	Outlined text	Obrubljeni tekst
+	In the center	U sredini
+	Near the top	Pri vrhu
+	Near the bottom	Pri dnu
+	Reveals and Stickers	Otkrivanja i naljepnice
+	Start on the beat	Počni na taktu
+	Reveal Texts	Otkrij tekstove
+	Sticker text, e.g. NEW!	Tekst naljepnice, npr. NOVO!
+	Add Sticker	Dodaj naljepnicu
+	{count} texts revealed	Otkriveno tekstova: {count}
+	Quick Clip Reveal	Otkrivanje brzog isječka
+	Quick Clip Sticker	Naljepnica brzog isječka
+	Render previews automatically when idle	Automatski renderiraj preglede u mirovanju
+	Idle time before automatic rendering	Vrijeme mirovanja prije automatskog renderiranja
+	Disk limit for automatic previews	Ograničenje diska za automatske preglede
+	live data	podaci uživo
+	Data Source…	Izvor podataka…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Popuni svojstva odabrane grafičke stavke iz CSV ili JSON datoteke
+	Data row	Redak podataka
+	Data files (*.csv *.json)	Podatkovne datoteke (*.csv *.json)
+	Data Source	Izvor podataka
+	A change of the file also changes the picture on air	Promjena datoteke mijenja i sliku u programu
+	Data file	Podatkovna datoteka
+	Only a graphic made from a template can take data.	Samo grafika izrađena iz predloška može primati podatke.
+	Bind Graphic Data	Poveži podatke s grafikom
+	Read Graphic Data	Čitaj podatke grafike
+	Review Notes	Bilješke pregleda
+	Add Review Note	Dodaj bilješku pregleda
+	List Review Notes	Popis bilješki pregleda
+	Remove Review Note	Ukloni bilješku pregleda
+	Write a note for this range…	Napišite bilješku za ovaj raspon…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nema bilješki pregleda. Bilješka se odnosi na raspon ulazne i izlazne točke ili na sličicu kod glave reprodukcije.
+	Review notes are not saved with the project.	Bilješke pregleda ne spremaju se s projektom.
+	{note} (changed since the note was made)	{note} (promijenjeno od izrade bilješke)

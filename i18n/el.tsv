@@ -6663,6 +6663,7 @@ export.summary	Low	χαμηλή
 	{count} variants made	Δημιουργήθηκαν {count} παραλλαγές
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Συμπληρώστε τουλάχιστον μία γραμμή: άγκιστρο, παρότρυνση για δράση, αφηγητή, γλώσσα ή αναλογία
 	Quick Clip Variants	Παραλλαγές γρήγορου κλιπ
+	UI Font Size	Μέγεθος γραμματοσειράς διεπαφής
 	Not recommended on this machine.	Δεν συνιστάται σε αυτόν τον υπολογιστή.
 	Preparation needed.	Απαιτείται προετοιμασία.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Η μονάδα VRAMShare έχει φορτωθεί, αλλά η αντιγραφή μεταξύ των καρτών δεν έχει επαληθευτεί: εκτελέστε τη δοκιμή αντιγραφής του οδηγού.
@@ -6699,7 +6700,6 @@ export.summary	Low	χαμηλή
 	A subclip is inserted whole. Open its master clip to pick words.	Το υποκλίπ εισάγεται ολόκληρο. Ανοίξτε το κύριο κλιπ για να επιλέξετε λέξεις.
 	Transcribe clip	Μεταγραφή κλιπ
 	Open a clip in the Source monitor to see its transcript.	Ανοίξτε ένα κλιπ στην οθόνη πηγής για να δείτε τη μεταγραφή του.
-	UI Font Size	Μέγεθος γραμματοσειράς διεπαφής
 	Copy Keyframes	Αντιγραφή καρέ-κλειδιών
 	Paste Keyframes	Επικόλληση καρέ-κλειδιών
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Εισήχθησαν: {imported}, παραλείφθηκαν: {skipped} (υπάρχουν ήδη), απορρίφθηκαν: {failed}
@@ -6719,3 +6719,46 @@ export.summary	Low	χαμηλή
 	Detected by the kernel	Εντοπίστηκε από τον πυρήνα
 	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
 	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
+	External source: {summary}	Εξωτερική πηγή: {summary}
+	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
+	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Λέξη προς λέξη
+	Pop	Αναδυόμενο
+	No reveal	Χωρίς αποκάλυψη
+	Yellow badge	Κίτρινη ετικέτα
+	White bubble	Λευκό συννεφάκι
+	Outlined text	Κείμενο με περίγραμμα
+	In the center	Στο κέντρο
+	Near the top	Κοντά στην κορυφή
+	Near the bottom	Κοντά στο κάτω μέρος
+	Reveals and Stickers	Αποκαλύψεις και αυτοκόλλητα
+	Start on the beat	Έναρξη στον ρυθμό
+	Reveal Texts	Αποκάλυψη κειμένων
+	Sticker text, e.g. NEW!	Κείμενο αυτοκόλλητου, π.χ. ΝΕΟ!
+	Add Sticker	Προσθήκη αυτοκόλλητου
+	{count} texts revealed	Αποκαλύφθηκαν {count} κείμενα
+	Quick Clip Reveal	Αποκάλυψη γρήγορου κλιπ
+	Quick Clip Sticker	Αυτοκόλλητο γρήγορου κλιπ
+	Render previews automatically when idle	Αυτόματη απόδοση προεπισκοπήσεων σε αδράνεια
+	Idle time before automatic rendering	Χρόνος αδράνειας πριν από την αυτόματη απόδοση
+	Disk limit for automatic previews	Όριο δίσκου για αυτόματες προεπισκοπήσεις
+	live data	ζωντανά δεδομένα
+	Data Source…	Πηγή δεδομένων…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Συμπλήρωση των ιδιοτήτων του επιλεγμένου γραφικού cue από αρχείο CSV ή JSON
+	Data row	Γραμμή δεδομένων
+	Data files (*.csv *.json)	Αρχεία δεδομένων (*.csv *.json)
+	Data Source	Πηγή δεδομένων
+	A change of the file also changes the picture on air	Η αλλαγή του αρχείου αλλάζει και την εικόνα στον αέρα
+	Data file	Αρχείο δεδομένων
+	Only a graphic made from a template can take data.	Μόνο γραφικό που φτιάχτηκε από πρότυπο μπορεί να δεχτεί δεδομένα.
+	Bind Graphic Data	Σύνδεση δεδομένων με γραφικό
+	Read Graphic Data	Ανάγνωση δεδομένων γραφικού
+	Review Notes	Σημειώσεις ελέγχου
+	Add Review Note	Προσθήκη σημείωσης ελέγχου
+	List Review Notes	Λίστα σημειώσεων ελέγχου
+	Remove Review Note	Αφαίρεση σημείωσης ελέγχου
+	Write a note for this range…	Γράψτε μια σημείωση για αυτό το διάστημα…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Δεν υπάρχουν σημειώσεις ελέγχου. Μια σημείωση αφορά το διάστημα εισόδου/εξόδου ή το καρέ στην κεφαλή αναπαραγωγής.
+	Review notes are not saved with the project.	Οι σημειώσεις ελέγχου δεν αποθηκεύονται με το έργο.
+	{note} (changed since the note was made)	{note} (άλλαξε μετά τη δημιουργία της σημείωσης)

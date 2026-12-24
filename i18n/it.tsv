@@ -6661,6 +6661,7 @@
 	{count} variants made	{count} varianti create
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Compila almeno una riga: un gancio, un invito all’azione, un narratore, una lingua o le proporzioni
 	Quick Clip Variants	Varianti della clip rapida
+	UI Font Size	Dimensione carattere interfaccia
 	Not recommended on this machine.	Non consigliato su questo computer.
 	Preparation needed.	È necessaria una preparazione.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Il modulo VRAMShare è caricato, ma la copia tra le schede non è verificata: esegui il test di copia della guida.
@@ -6697,7 +6698,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Una clip secondaria viene inserita per intero. Apri la clip principale per scegliere le parole.
 	Transcribe clip	Trascrivi clip
 	Open a clip in the Source monitor to see its transcript.	Apri una clip nel monitor sorgente per vederne la trascrizione.
-	UI Font Size	Dimensione carattere interfaccia
 	Copy Keyframes	Copia fotogrammi chiave
 	Paste Keyframes	Incolla fotogrammi chiave
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importati: {imported}, saltati: {skipped} (già presenti), rifiutati: {failed}
@@ -6717,3 +6717,46 @@
 	Detected by the kernel	Rilevato dal kernel
 	Kernel driver	Driver del kernel
 	Reported by the hardware, not measured.	Dichiarato dall'hardware, non misurato.
+	External source: {summary}	Origine esterna: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisione {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisione {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Parola per parola
+	Pop	Comparsa
+	No reveal	Nessuna rivelazione
+	Yellow badge	Etichetta gialla
+	White bubble	Fumetto bianco
+	Outlined text	Testo con contorno
+	In the center	Al centro
+	Near the top	Vicino all’alto
+	Near the bottom	Vicino al basso
+	Reveals and Stickers	Rivelazioni e adesivi
+	Start on the beat	Inizia sul battito
+	Reveal Texts	Rivela testi
+	Sticker text, e.g. NEW!	Testo dell’adesivo, es. NUOVO!
+	Add Sticker	Aggiungi adesivo
+	{count} texts revealed	{count} testi rivelati
+	Quick Clip Reveal	Rivelazione clip rapida
+	Quick Clip Sticker	Adesivo clip rapida
+	Render previews automatically when idle	Renderizza automaticamente le anteprime quando inattivo
+	Idle time before automatic rendering	Tempo di inattività prima del rendering automatico
+	Disk limit for automatic previews	Limite su disco per le anteprime automatiche
+	live data	dati in diretta
+	Data Source…	Sorgente dati…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Compila le proprietà del cue grafico selezionato da un file CSV o JSON
+	Data row	Riga dati
+	Data files (*.csv *.json)	File di dati (*.csv *.json)
+	Data Source	Sorgente dati
+	A change of the file also changes the picture on air	Una modifica del file cambia anche l’immagine in onda
+	Data file	File di dati
+	Only a graphic made from a template can take data.	Solo una grafica creata da un modello può ricevere dati.
+	Bind Graphic Data	Collega dati alla grafica
+	Read Graphic Data	Leggi dati della grafica
+	Review Notes	Note di revisione
+	Add Review Note	Aggiungi nota di revisione
+	List Review Notes	Elenca note di revisione
+	Remove Review Note	Rimuovi nota di revisione
+	Write a note for this range…	Scrivi una nota per questo intervallo…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nessuna nota di revisione. Una nota riguarda l’intervallo di attacco/stacco o il fotogramma alla testina di riproduzione.
+	Review notes are not saved with the project.	Le note di revisione non vengono salvate con il progetto.
+	{note} (changed since the note was made)	{note} (modificato dopo la creazione della nota)

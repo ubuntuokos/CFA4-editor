@@ -312,6 +312,7 @@ const NOT_CODECS: &[&str] = &[
     "midi",
     "hrtf",
     "account-client",
+    "secret-broker",
     "audit",
     "automation",
     "avi",

@@ -6663,6 +6663,7 @@ export.summary	Low	lav
 	{count} variants made	{count} varianter lavet
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Udfyld mindst én række: en krog, en opfordring til handling, en fortæller, et sprog eller et billedformat
 	Quick Clip Variants	Varianter af hurtigklip
+	UI Font Size	Skriftstørrelse i brugerfladen
 	Not recommended on this machine.	Anbefales ikke på denne computer.
 	Preparation needed.	Forberedelse nødvendig.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-modulet er indlæst, men kopieringen mellem kortene er ikke bekræftet: kør vejledningens kopitest.
@@ -6699,7 +6700,6 @@ export.summary	Low	lav
 	A subclip is inserted whole. Open its master clip to pick words.	Et underklip indsættes helt. Åbn hovedklippet for at vælge ord.
 	Transcribe clip	Transskriber klip
 	Open a clip in the Source monitor to see its transcript.	Åbn et klip i kildemonitoren for at se dets transskription.
-	UI Font Size	Skriftstørrelse i brugerfladen
 	Copy Keyframes	Kopiér nøglebilleder
 	Paste Keyframes	Indsæt nøglebilleder
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importeret: {imported}, sprunget over: {skipped} (findes allerede), afvist: {failed}
@@ -6719,3 +6719,46 @@ export.summary	Low	lav
 	Detected by the kernel	Registreret af kernen
 	Kernel driver	Kernedriver
 	Reported by the hardware, not measured.	Rapporteret af hardwaren, ikke målt.
+	External source: {summary}	Ekstern kilde: {summary}
+	{provider}, revision {revision}, {file}	{provider}, udgave {revision}, {file}
+	{provider}, revision {revision}	{provider}, udgave {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Ord for ord
+	Pop	Pop
+	No reveal	Ingen afsløring
+	Yellow badge	Gult skilt
+	White bubble	Hvid boble
+	Outlined text	Tekst med kontur
+	In the center	I midten
+	Near the top	Nær toppen
+	Near the bottom	Nær bunden
+	Reveals and Stickers	Afsløringer og klistermærker
+	Start on the beat	Start på taktslaget
+	Reveal Texts	Afslør tekster
+	Sticker text, e.g. NEW!	Klistermærketekst, f.eks. NY!
+	Add Sticker	Tilføj klistermærke
+	{count} texts revealed	{count} tekster afsløret
+	Quick Clip Reveal	Afsløring i hurtigklip
+	Quick Clip Sticker	Klistermærke i hurtigklip
+	Render previews automatically when idle	Render forhåndsvisninger automatisk ved inaktivitet
+	Idle time before automatic rendering	Inaktiv tid før automatisk rendering
+	Disk limit for automatic previews	Diskgrænse for automatiske forhåndsvisninger
+	live data	livedata
+	Data Source…	Datakilde…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Udfyld den valgte grafik-cues egenskaber fra en CSV- eller JSON-fil
+	Data row	Datarække
+	Data files (*.csv *.json)	Datafiler (*.csv *.json)
+	Data Source	Datakilde
+	A change of the file also changes the picture on air	En ændring af filen ændrer også billedet i udsendelsen
+	Data file	Datafil
+	Only a graphic made from a template can take data.	Kun grafik lavet ud fra en skabelon kan modtage data.
+	Bind Graphic Data	Bind data til grafik
+	Read Graphic Data	Læs grafikdata
+	Review Notes	Gennemgangsnoter
+	Add Review Note	Tilføj gennemgangsnote
+	List Review Notes	Vis gennemgangsnoter
+	Remove Review Note	Fjern gennemgangsnote
+	Write a note for this range…	Skriv en note til dette område…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ingen gennemgangsnoter. En note hører til ind/ud-området eller til billedet ved afspilningshovedet.
+	Review notes are not saved with the project.	Gennemgangsnoter gemmes ikke med projektet.
+	{note} (changed since the note was made)	{note} (ændret siden noten blev lavet)
