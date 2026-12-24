@@ -352,3 +352,106 @@ fn hostile_profile_command_params_are_errors() {
     assert_eq!(descriptions(&mut s), before);
     assert!(!dir.exists() || std::fs::read_dir(&dir).unwrap().next().is_none(), "nothing written");
 }
+
+/// Share profiles (CFA4-SEQUENCE-PROFILES-001, P3): export writes one bundle, import reads it back
+/// on another machine, never overwrites, and says what it skipped, renamed or refused.
+#[test]
+fn export_and_import_share_profiles() {
+    let (mut a, _) = session("sequence-profiles-share-a");
+    a.execute("sequenceProfiles.save", json!({"profile": profile("My HDV")})).unwrap();
+    a.execute("sequenceProfiles.save", json!({"profile": profile("Other")})).unwrap();
+    let out = tmp_dir("sequence-profiles-share-out").join("profiles.json");
+    // by default the user's own profiles, not the built-in ones
+    let r = a.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy()})).unwrap();
+    assert_eq!(r["exported"], json!(["My HDV", "Other"]));
+    // the file is not replaced unless asked
+    let e = a.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy()})).unwrap_err().to_string();
+    assert!(e.contains("exists"), "{e}");
+    a.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy(), "descriptions": ["my  hdv", "HD 1080p 25 fps"], "overwrite": true})).unwrap();
+
+    // another machine: the same bundle, with one profile already there
+    let (mut b, _) = session("sequence-profiles-share-b");
+    a.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy(), "overwrite": true})).unwrap();
+    b.execute(
+        "sequenceProfiles.save",
+        json!({"profile": {"description": "Other", "width": 640, "height": 480, "displayAspect": [4, 3], "pixelAspect": [1, 1], "fps": [30, 1]}}),
+    )
+    .unwrap();
+    let r = b.execute("sequenceProfiles.import", json!({"path": out.to_string_lossy()})).unwrap();
+    assert_eq!(r["imported"], json!(["My HDV"]));
+    assert_eq!(r["skipped"], json!(["Other"]));
+    assert_eq!(r["failed"], json!([]));
+    // the one already there is untouched
+    let kept = b.execute("sequenceProfiles.list", json!({})).unwrap();
+    let other = kept["profiles"].as_array().unwrap().iter().find(|p| p["description"] == "Other").unwrap();
+    assert_eq!(other["width"], 640);
+    // renaming keeps both
+    let r = b.execute("sequenceProfiles.import", json!({"path": out.to_string_lossy(), "onConflict": "rename"})).unwrap();
+    assert_eq!(r["imported"], json!(["My HDV (imported)", "Other (imported)"]));
+    // both renamed copies are listed
+    assert!(descriptions(&mut b).contains(&"Other (imported)".to_string()));
+}
+
+/// Hostile import files and parameters: errors, nothing written, and one bad profile in a bundle
+/// does not stop the good ones.
+#[test]
+fn hostile_import_files_are_errors() {
+    let (mut s, _) = session("sequence-profiles-import-bad");
+    let dir = tmp_dir("sequence-profiles-import-bad-files");
+    let write = |name: &str, bytes: &[u8]| {
+        let p = dir.join(name);
+        std::fs::write(&p, bytes).unwrap();
+        p.to_string_lossy().into_owned()
+    };
+    let good = profile("Good");
+    let bundle =
+        |version: Value, profiles: Value| serde_json::to_vec(&json!({"format": "cfa4.sequence-profiles", "version": version, "profiles": profiles})).unwrap();
+    let bad = [
+        ("empty", write("empty.json", b"")),
+        ("not json", write("text.json", b"hello")),
+        ("array", write("array.json", b"[1]")),
+        ("format number", write("fmt.json", br#"{"format": 1}"#)),
+        ("unknown format", write("other.json", br#"{"format": "something.else"}"#)),
+        ("no profiles", write("noprof.json", &serde_json::to_vec(&json!({"format": "cfa4.sequence-profiles", "version": 1})).unwrap())),
+        ("profiles not a list", write("notlist.json", &bundle(json!(1), json!({"a": 1})))),
+        ("version 0", write("v0.json", &bundle(json!(0), json!([good])))),
+        ("version future", write("v9.json", &bundle(json!(9), json!([good])))),
+        ("version text", write("vt.json", &bundle(json!("1"), json!([good])))),
+        ("too large", write("big.json", &vec![b' '; 2 * 1024 * 1024 + 1])),
+        ("missing", dir.join("nothing.json").to_string_lossy().into_owned()),
+        ("a folder", dir.to_string_lossy().into_owned()),
+    ];
+    for (why, path) in &bad {
+        assert!(s.execute("sequenceProfiles.import", json!({"path": path})).is_err(), "{why} should be refused");
+    }
+    assert!(user(&mut s).is_empty(), "nothing was written");
+    // wrong parameters
+    let ok = write("ok.json", &bundle(json!(1), json!([good])));
+    for p in [json!({}), json!({"path": 7}), json!({"path": ok.clone(), "onConflict": "overwrite"}), json!({"path": ok.clone(), "onConflict": 1})] {
+        assert!(s.execute("sequenceProfiles.import", p.clone()).is_err(), "{p}");
+    }
+    for p in [
+        json!({}),
+        json!({"path": ""}),
+        json!({"path": 3}),
+        json!({"path": dir.join("x.json").to_string_lossy(), "descriptions": "a"}),
+        json!({"path": dir.join("x.json").to_string_lossy(), "descriptions": [1]}),
+        json!({"path": dir.join("x.json").to_string_lossy(), "descriptions": ["no such profile"]}),
+        json!({"path": dir.join("x.json").to_string_lossy()}),
+    ] {
+        assert!(s.execute("sequenceProfiles.export", p.clone()).is_err(), "{p}");
+    }
+    assert!(!dir.join("x.json").exists());
+    // one bad profile among good ones: the good ones come in, the bad one is reported
+    let mixed = write("mixed.json", &bundle(json!(1), json!([good, {"description": "Bad", "width": 0}, 5])));
+    let r = s.execute("sequenceProfiles.import", json!({"path": mixed})).unwrap();
+    assert_eq!(r["imported"], json!(["Good"]));
+    assert_eq!(r["failed"].as_array().unwrap().len(), 2);
+    // a single profile file is accepted too
+    let single = write("single.json", &serde_json::to_vec(&json!({"format": "cfa4.sequence-profile", "version": 1, "description": "Single", "width": 1920, "height": 1080, "displayAspect": [16, 9], "pixelAspect": [1, 1], "fps": [25, 1]})).unwrap());
+    let r = s.execute("sequenceProfiles.import", json!({"path": single})).unwrap();
+    assert_eq!(r["imported"], json!(["Single"]));
+    // a session without a profiles folder says so
+    let mut bare = Session::default();
+    assert!(bare.execute("sequenceProfiles.import", json!({"path": ok})).unwrap()["failed"].as_array().unwrap().len() == 1);
+}

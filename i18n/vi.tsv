@@ -6693,3 +6693,25 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+	Insert the selected words at the playhead	Chèn các từ đã chọn tại đầu phát
+	Overwrite with the selected words at the playhead	Ghi đè bằng các từ đã chọn tại đầu phát
+	Show Source Transcript (Shift+Z)	Hiện bản chép lời của nguồn (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Clip con được chèn nguyên vẹn. Hãy mở clip gốc để chọn từ.
+	Transcribe clip	Chép lời clip
+	Open a clip in the Source monitor to see its transcript.	Mở một clip trong màn hình nguồn để xem bản chép lời.
+	UI Font Size	Cỡ chữ giao diện
+	Copy Keyframes	Sao chép khung hình chính
+	Paste Keyframes	Dán khung hình chính
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Đã nhập: {imported}, bỏ qua: {skipped} (đã có), từ chối: {failed}
+	Changed by hand	Đã sửa bằng tay
+	Back to Template Value	Trở về giá trị của mẫu
+	Changed by hand: {count}	Đã sửa bằng tay: {count}
+	Update From Template	Cập nhật từ mẫu
+	Hand-changed values kept: {count}	Giá trị sửa bằng tay được giữ lại: {count}
+	Reset to Template Value	Đặt lại về giá trị của mẫu
+	Apply New Version	Áp dụng phiên bản mới
+	Track Plane	Theo dõi mặt phẳng
+	Track plane backward and apply	Theo dõi mặt phẳng lùi và áp dụng
+	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
+	Tracking {done}/{total}	Đang theo dõi {done}/{total}
+	Plane applied	Đã áp dụng mặt phẳng

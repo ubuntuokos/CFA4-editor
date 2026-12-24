@@ -6676,3 +6676,25 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	Insert the selected words at the playhead	Вставить выбранные слова в позицию указателя воспроизведения
+	Overwrite with the selected words at the playhead	Перезаписать выбранными словами в позиции указателя воспроизведения
+	Show Source Transcript (Shift+Z)	Показать расшифровку источника (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Подклип вставляется целиком. Чтобы выбирать слова, откройте основной клип.
+	Transcribe clip	Расшифровать клип
+	Open a clip in the Source monitor to see its transcript.	Откройте клип в мониторе источника, чтобы увидеть его расшифровку.
+	UI Font Size	Размер шрифта интерфейса
+	Copy Keyframes	Копировать ключевые кадры
+	Paste Keyframes	Вставить ключевые кадры
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортировано: {imported}, пропущено: {skipped} (уже есть), отклонено: {failed}
+	Changed by hand	Изменено вручную
+	Back to Template Value	Вернуть значение шаблона
+	Changed by hand: {count}	Изменено вручную: {count}
+	Update From Template	Обновить из шаблона
+	Hand-changed values kept: {count}	Сохранено значений, изменённых вручную: {count}
+	Reset to Template Value	Сбросить к значению шаблона
+	Apply New Version	Применить новую версию
+	Track Plane	Отслеживание плоскости
+	Track plane backward and apply	Отследить плоскость назад и применить
+	Track plane forward and apply	Отследить плоскость вперёд и применить
+	Tracking {done}/{total}	Отслеживание {done}/{total}
+	Plane applied	Плоскость применена

@@ -20,7 +20,7 @@ pub mod testsrc;
 
 pub use contract::{ExtentView, RecordError, RecordHandle, RecordJob, RecordReport, Recorder, SharedExtent};
 pub use events::Event;
-pub use growing::GrowingSource;
+pub use growing::{GrowingSource, guard};
 pub use integrity::{Digest, DigestSource, HashingWriter, Verdict, verify_ranges};
 pub use monitor::{Incident, Monitor};
 pub use recover::{RecoverError, RecoveryReport, recover, recover_file};

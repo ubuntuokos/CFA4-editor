@@ -6695,3 +6695,25 @@ export.summary	Low	låg
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klockdrift {ppm} ppm, {ms} ms över {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
 	Analyzing audio…	Analyserar ljud…
+	Insert the selected words at the playhead	Infoga de markerade orden vid uppspelningshuvudet
+	Overwrite with the selected words at the playhead	Skriv över med de markerade orden vid uppspelningshuvudet
+	Show Source Transcript (Shift+Z)	Visa källans transkription (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Ett underklipp infogas i sin helhet. Öppna huvudklippet för att välja ord.
+	Transcribe clip	Transkribera klipp
+	Open a clip in the Source monitor to see its transcript.	Öppna ett klipp i källmonitorn för att se dess transkription.
+	UI Font Size	Teckenstorlek i gränssnittet
+	Copy Keyframes	Kopiera nyckelbildrutor
+	Paste Keyframes	Klistra in nyckelbildrutor
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importerade: {imported}, hoppade över: {skipped} (finns redan), avvisade: {failed}
+	Changed by hand	Ändrat för hand
+	Back to Template Value	Tillbaka till mallens värde
+	Changed by hand: {count}	Ändrat för hand: {count}
+	Update From Template	Uppdatera från mallen
+	Hand-changed values kept: {count}	Behållna handändrade värden: {count}
+	Reset to Template Value	Återställ till mallens värde
+	Apply New Version	Tillämpa ny version
+	Track Plane	Följ plan
+	Track plane backward and apply	Följ planet bakåt och tillämpa
+	Track plane forward and apply	Följ planet framåt och tillämpa
+	Tracking {done}/{total}	Följer {done}/{total}
+	Plane applied	Plan tillämpad

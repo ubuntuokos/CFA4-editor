@@ -6700,3 +6700,25 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	Insert the selected words at the playhead	Ausgewählte Wörter am Abspielkopf einfügen
+	Overwrite with the selected words at the playhead	Am Abspielkopf mit den ausgewählten Wörtern überschreiben
+	Show Source Transcript (Shift+Z)	Quelltranskript anzeigen (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Ein Subclip wird als Ganzes eingefügt. Öffnen Sie seinen Masterclip, um Wörter auszuwählen.
+	Transcribe clip	Clip transkribieren
+	Open a clip in the Source monitor to see its transcript.	Öffnen Sie einen Clip im Quellmonitor, um sein Transkript zu sehen.
+	UI Font Size	Schriftgröße der Oberfläche
+	Copy Keyframes	Keyframes kopieren
+	Paste Keyframes	Keyframes einfügen
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importiert: {imported}, übersprungen: {skipped} (schon vorhanden), abgelehnt: {failed}
+	Changed by hand	Von Hand geändert
+	Back to Template Value	Zurück zum Vorlagenwert
+	Changed by hand: {count}	Von Hand geändert: {count}
+	Update From Template	Aus Vorlage aktualisieren
+	Hand-changed values kept: {count}	Beibehaltene von Hand geänderte Werte: {count}
+	Reset to Template Value	Auf Vorlagenwert zurücksetzen
+	Apply New Version	Neue Version anwenden
+	Track Plane	Ebene verfolgen
+	Track plane backward and apply	Ebene rückwärts verfolgen und anwenden
+	Track plane forward and apply	Ebene vorwärts verfolgen und anwenden
+	Tracking {done}/{total}	Verfolgung {done}/{total}
+	Plane applied	Ebene angewendet

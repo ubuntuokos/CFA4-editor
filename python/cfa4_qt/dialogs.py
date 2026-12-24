@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 )
 
 from . import locations
+from .design import scale
 from .commands import Command, parse_value
 from .i18n import N_, fmt, tr
 from .design import content_panels as CP
@@ -546,12 +547,12 @@ class ErrorDialog(QDialog):
         self.message.setWordWrap(True)
         self.message.setMaximumWidth(460)
         self.message.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.message.setStyleSheet("font-family: monospace; font-size: 11px;")
+        self.message.setStyleSheet(f"font-family: monospace; font-size: {scale.font_px(11)}px;")
         layout.addWidget(self.message)
         self.details = QLabel(self)
         self.details.setObjectName("error.details")
         self.details.setWordWrap(True)
-        self.details.setStyleSheet("font-size: 11px;")
+        self.details.setStyleSheet(f"font-size: {scale.font_px(11)}px;")
         layout.addWidget(self.details)
         row = QHBoxLayout()
         save_button = QPushButton(tr("Save Project"), self)

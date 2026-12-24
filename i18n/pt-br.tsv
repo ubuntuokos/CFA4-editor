@@ -6703,3 +6703,25 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: desvio de relógio {ppm} ppm, {ms} ms em {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: o desvio não é constante (por volta de {times} s), por isso não é corrigido automaticamente
 	Analyzing audio…	Analisando o áudio…
+	Insert the selected words at the playhead	Inserir as palavras selecionadas no indicador de reprodução
+	Overwrite with the selected words at the playhead	Sobrescrever com as palavras selecionadas no indicador de reprodução
+	Show Source Transcript (Shift+Z)	Mostrar a transcrição da fonte (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Um subclipe é inserido por inteiro. Abra o clipe mestre para escolher palavras.
+	Transcribe clip	Transcrever clipe
+	Open a clip in the Source monitor to see its transcript.	Abra um clipe no monitor de origem para ver a transcrição.
+	UI Font Size	Tamanho da fonte da interface
+	Copy Keyframes	Copiar quadros-chave
+	Paste Keyframes	Colar quadros-chave
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, ignorados: {skipped} (já existem), recusados: {failed}
+	Changed by hand	Alterado manualmente
+	Back to Template Value	Voltar ao valor do modelo
+	Changed by hand: {count}	Alterados manualmente: {count}
+	Update From Template	Atualizar a partir do modelo
+	Hand-changed values kept: {count}	Valores alterados manualmente mantidos: {count}
+	Reset to Template Value	Redefinir para o valor do modelo
+	Apply New Version	Aplicar nova versão
+	Track Plane	Rastrear plano
+	Track plane backward and apply	Rastrear o plano para trás e aplicar
+	Track plane forward and apply	Rastrear o plano para frente e aplicar
+	Tracking {done}/{total}	Rastreando {done}/{total}
+	Plane applied	Plano aplicado

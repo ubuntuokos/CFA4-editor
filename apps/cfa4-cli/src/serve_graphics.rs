@@ -111,6 +111,9 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
     }
     out["params"] = Value::Object(params);
     out["effectIndex"] = json!(idx[l]);
+    let uid = cfa4_project::gtemplate::layer_uid(e);
+    out["uid"] = json!(uid);
+    out["manual"] = json!(cfa4_engine::graphic_manual_of(&it, uid));
     out["kind"] = json!(layer_kind(e));
     if let Some(item) = e.layer.as_ref().and_then(|x| x.item) {
         // the picture a media layer shows: its project item's name (empty when it was deleted)

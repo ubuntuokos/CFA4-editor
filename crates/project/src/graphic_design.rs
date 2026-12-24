@@ -415,6 +415,23 @@ pub struct GraphicMeta {
     /// A page of a credits sequence made from a spreadsheet (`graphics.credits.*`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub credits: Option<Box<CreditsLink>>,
+    /// What a generator (a graphics template or an agent's scene) last wrote into the layers, so
+    /// an update can keep the values changed by hand (`graphics.template.update`,
+    /// `graphics.regenerate.apply`). Empty for graphics made without one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub baseline: Vec<LayerBaseline>,
+}
+
+/// One generated layer of [`GraphicMeta::baseline`].
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct LayerBaseline {
+    /// The layer's uid in the clip.
+    pub uid: u64,
+    /// Its uid in the generator's content (they differ when the clip already used that uid).
+    pub source: u64,
+    /// Fingerprint of each unit (parameter id, `enabled`, `pin`, …) as generated.
+    pub units: std::collections::BTreeMap<String, u64>,
 }
 
 /// Links a credits page clip to its credits document, so the credits can be refreshed from

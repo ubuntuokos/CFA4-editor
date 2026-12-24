@@ -163,6 +163,7 @@ mod tests {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             };
             let id = p.add_item("hdr", Label::Iris, ItemKind::Media(clip), None);
@@ -208,6 +209,7 @@ mod tests {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         };
         let id = p.add_item("exr", Label::Iris, ItemKind::Media(clip), None);

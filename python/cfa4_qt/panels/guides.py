@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..engine import EngineClient
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
@@ -197,7 +198,7 @@ class GuideLayer:
         p.fillRect(QRectF(0, 0, RULER, RULER), bg)
         pic, kx, ky = self.scale()
         f = QFont(p.font())
-        f.setPixelSize(8)
+        f.setPixelSize(scale.font_px(8))
         p.setFont(f)
         tick, text = QColor(T.tl_ruler_tick), QColor(T.tl_ruler_text)
         for r, vertical, k, o in ((top, False, kx, pic.left()), (left, True, ky, pic.top())):

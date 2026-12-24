@@ -6687,3 +6687,25 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: 클록 드리프트 {ppm} ppm, {minutes}분 동안 {ms}ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: 드리프트가 일정하지 않아({times}초 부근) 자동으로 보정하지 않습니다
 	Analyzing audio…	오디오 분석 중…
+	Insert the selected words at the playhead	선택한 단어를 재생 헤드에 삽입
+	Overwrite with the selected words at the playhead	재생 헤드에서 선택한 단어로 덮어쓰기
+	Show Source Transcript (Shift+Z)	소스 대본 표시(Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	하위 클립은 전체가 삽입됩니다. 단어를 고르려면 마스터 클립을 여세요.
+	Transcribe clip	클립 받아쓰기
+	Open a clip in the Source monitor to see its transcript.	대본을 보려면 소스 모니터에서 클립을 여세요.
+	UI Font Size	UI 글꼴 크기
+	Copy Keyframes	키프레임 복사
+	Paste Keyframes	키프레임 붙여넣기
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	가져옴: {imported}, 건너뜀: {skipped}(이미 있음), 거부됨: {failed}
+	Changed by hand	직접 변경됨
+	Back to Template Value	템플릿 값으로 되돌리기
+	Changed by hand: {count}	직접 변경됨: {count}
+	Update From Template	템플릿에서 업데이트
+	Hand-changed values kept: {count}	유지된 직접 변경 값: {count}
+	Reset to Template Value	템플릿 값으로 재설정
+	Apply New Version	새 버전 적용
+	Track Plane	평면 추적
+	Track plane backward and apply	평면을 뒤로 추적하고 적용
+	Track plane forward and apply	평면을 앞으로 추적하고 적용
+	Tracking {done}/{total}	추적 중 {done}/{total}
+	Plane applied	평면이 적용됨

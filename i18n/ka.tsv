@@ -6696,3 +6696,25 @@ export.summary	Low	დაბალი
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
 	Analyzing audio…	აუდიოს ანალიზი…
+	Insert the selected words at the playhead	არჩეული სიტყვების ჩასმა დაკვრის თავთან
+	Overwrite with the selected words at the playhead	დაკვრის თავთან არჩეული სიტყვებით გადაწერა
+	Show Source Transcript (Shift+Z)	წყაროს ტრანსკრიპტის ჩვენება (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	ქვეკლიპი მთლიანად ისმება. სიტყვების ასარჩევად გახსენით მთავარი კლიპი.
+	Transcribe clip	კლიპის ტრანსკრიფცია
+	Open a clip in the Source monitor to see its transcript.	ტრანსკრიპტის სანახავად გახსენით კლიპი წყაროს მონიტორში.
+	UI Font Size	ინტერფეისის შრიფტის ზომა
+	Copy Keyframes	საკვანძო კადრების კოპირება
+	Paste Keyframes	საკვანძო კადრების ჩასმა
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	იმპორტირებულია: {imported}, გამოტოვებულია: {skipped} (უკვე არსებობს), უარყოფილია: {failed}
+	Changed by hand	ხელით შეცვლილი
+	Back to Template Value	შაბლონის მნიშვნელობაზე დაბრუნება
+	Changed by hand: {count}	ხელით შეცვლილი: {count}
+	Update From Template	განახლება შაბლონიდან
+	Hand-changed values kept: {count}	შენარჩუნებული ხელით შეცვლილი მნიშვნელობები: {count}
+	Reset to Template Value	შაბლონის მნიშვნელობაზე ჩამოყრა
+	Apply New Version	ახალი ვერსიის გამოყენება
+	Track Plane	სიბრტყის თვალყურდევნება
+	Track plane backward and apply	სიბრტყის უკან თვალყურდევნება და გამოყენება
+	Track plane forward and apply	სიბრტყის წინ თვალყურდევნება და გამოყენება
+	Tracking {done}/{total}	თვალყურდევნება {done}/{total}
+	Plane applied	სიბრტყე გამოყენებულია

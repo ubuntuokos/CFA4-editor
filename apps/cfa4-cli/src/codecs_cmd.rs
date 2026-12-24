@@ -278,6 +278,7 @@ const NOT_CODECS: &[&str] = &[
     "adapters",
     "hdrvivid",
     "pkg-validate",
+    "tsnc",
     "texture-backend",
     "texture-model",
     "texture-host",

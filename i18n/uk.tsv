@@ -6676,3 +6676,25 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+	Insert the selected words at the playhead	Вставити вибрані слова в позицію вказівника відтворення
+	Overwrite with the selected words at the playhead	Перезаписати вибраними словами в позиції вказівника відтворення
+	Show Source Transcript (Shift+Z)	Показати транскрипт джерела (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Підкліп вставляється цілком. Щоб вибирати слова, відкрийте основний кліп.
+	Transcribe clip	Транскрибувати кліп
+	Open a clip in the Source monitor to see its transcript.	Відкрийте кліп у моніторі джерела, щоб побачити його транскрипт.
+	UI Font Size	Розмір шрифту інтерфейсу
+	Copy Keyframes	Копіювати ключові кадри
+	Paste Keyframes	Вставити ключові кадри
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Імпортовано: {imported}, пропущено: {skipped} (вже є), відхилено: {failed}
+	Changed by hand	Змінено вручну
+	Back to Template Value	Повернути значення шаблону
+	Changed by hand: {count}	Змінено вручну: {count}
+	Update From Template	Оновити з шаблону
+	Hand-changed values kept: {count}	Збережено значень, змінених вручну: {count}
+	Reset to Template Value	Скинути до значення шаблону
+	Apply New Version	Застосувати нову версію
+	Track Plane	Відстеження площини
+	Track plane backward and apply	Відстежити площину назад і застосувати
+	Track plane forward and apply	Відстежити площину вперед і застосувати
+	Tracking {done}/{total}	Відстеження {done}/{total}
+	Plane applied	Площину застосовано

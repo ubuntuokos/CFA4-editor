@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex};
 
 use cfa4_export::{ExportSettings, Format, Progress, Report};
 use cfa4_media::{MediaKind, SharedSource};
-use cfa4_project::{IngestAction, ItemId, ItemKind, MediaClip, MediaRef, Project, SequenceSettings, TrackKind};
+use cfa4_project::{IngestAction, ItemId, ItemKind, MediaClip, MediaIdentity, MediaRef, Project, SequenceSettings, TrackKind};
 use cfa4_time::{Tick, TimeRange};
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -84,6 +84,8 @@ pub struct PendingJob {
     pub on_done: OnDone,
     /// (item, output path) for each finished output.
     pub outputs: Arc<Mutex<Vec<(ItemId, String)>>>,
+    /// What each source looked like when the job started.
+    sources: Vec<(ItemId, Option<MediaIdentity>)>,
 }
 
 /// Transcode `range` (whole media when None) of one media clip to `out` with `preset`, blocking.
@@ -263,6 +265,7 @@ fn start_job(s: &mut Session, label: String, work: Vec<(ItemId, ReservedOutput, 
         total += frame_count(&clip, None);
         tasks.push((item, clip, name, src, output, pr));
     }
+    let sources = tasks.iter().map(|t| (t.0, t.1.identity)).collect();
     let id = s.jobs.iter().map(|j| j.id).max().unwrap_or(0) + 1;
     let job = crate::Job { id, label, progress: Default::default(), result: Default::default() };
     job.progress.total.store(total, std::sync::atomic::Ordering::Relaxed);
@@ -310,7 +313,7 @@ fn start_job(s: &mut Session, label: String, work: Vec<(ItemId, ReservedOutput, 
     };
     let run = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), run);
     s.jobs.push(job);
-    s.media_jobs.push(PendingJob { job: id, on_done, outputs });
+    s.media_jobs.push(PendingJob { job: id, on_done, outputs, sources });
     if wait || cfg!(target_arch = "wasm32") {
         run();
         poll(s);
@@ -337,7 +340,7 @@ pub fn poll(s: &mut Session) {
             continue;
         }
         let r = match pj.on_done {
-            OnDone::AttachProxies => attach(s, &outs, false).map(|_| ()),
+            OnDone::AttachProxies => attach_made_from(s, &outs, false, &pj.sources).map(|_| ()),
             OnDone::ReplaceMedia => replace_media(s, &outs),
             OnDone::Nothing => Ok(()),
         };
@@ -374,6 +377,12 @@ pub(crate) fn check_proxy(s: &Session, item: ItemId, path: &str) -> Result<()> {
 
 /// Attach proxies (checked unless `force`). One undo step.
 pub fn attach(s: &mut Session, pairs: &[(ItemId, String)], force: bool) -> Result<Value> {
+    attach_made_from(s, pairs, force, &[])
+}
+
+/// [`attach`], for proxies a job made: `made_from` is what each source looked like when the job
+/// started, so a file replaced while it ran leaves its proxy stale.
+fn attach_made_from(s: &mut Session, pairs: &[(ItemId, String)], force: bool, made_from: &[(ItemId, Option<MediaIdentity>)]) -> Result<Value> {
     if !force {
         for (i, p) in pairs {
             check_proxy(s, *i, p)?;
@@ -384,6 +393,7 @@ pub fn attach(s: &mut Session, pairs: &[(ItemId, String)], force: bool) -> Resul
         for (i, p) in &pairs {
             if let Some(m) = proj.item_mut(*i).and_then(|it| it.as_media_mut()) {
                 m.proxy = Some(MediaRef::File { path: p.clone() });
+                m.proxy_source = made_from.iter().find(|(id, _)| id == i).map_or(m.identity, |(_, identity)| *identity);
             }
         }
         Ok(())
@@ -393,7 +403,7 @@ pub fn attach(s: &mut Session, pairs: &[(ItemId, String)], force: bool) -> Resul
 
 fn replace_media(s: &mut Session, outs: &[(ItemId, String)]) -> Result<()> {
     for (i, p) in outs {
-        let q = json!({"item": i.0, "path": p, "force": true, "relinkOthers": false});
+        let q = json!({"item": i.0, "path": p, "force": true, "relinkOthers": false, "keepProxy": true});
         crate::relink::relink(s, &q)?;
     }
     Ok(())
@@ -731,6 +741,7 @@ pub fn commands() -> Vec<CommandSpec> {
                 let mut q = p.clone();
                 q["match"] = json!({"fileName": false, "extension": false});
                 q["relinkOthers"] = json!(false);
+                q["keepProxy"] = json!(true);
                 crate::relink::relink(s, &q)
             },
             journal: true,

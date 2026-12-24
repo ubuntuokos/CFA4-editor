@@ -6695,3 +6695,25 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+	Insert the selected words at the playhead	Indsæt de valgte ord ved afspilningshovedet
+	Overwrite with the selected words at the playhead	Overskriv med de valgte ord ved afspilningshovedet
+	Show Source Transcript (Shift+Z)	Vis kildens transskription (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Et underklip indsættes helt. Åbn hovedklippet for at vælge ord.
+	Transcribe clip	Transskriber klip
+	Open a clip in the Source monitor to see its transcript.	Åbn et klip i kildemonitoren for at se dets transskription.
+	UI Font Size	Skriftstørrelse i brugerfladen
+	Copy Keyframes	Kopiér nøglebilleder
+	Paste Keyframes	Indsæt nøglebilleder
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importeret: {imported}, sprunget over: {skipped} (findes allerede), afvist: {failed}
+	Changed by hand	Ændret manuelt
+	Back to Template Value	Tilbage til skabelonens værdi
+	Changed by hand: {count}	Ændret manuelt: {count}
+	Update From Template	Opdater fra skabelon
+	Hand-changed values kept: {count}	Bevarede manuelt ændrede værdier: {count}
+	Reset to Template Value	Nulstil til skabelonens værdi
+	Apply New Version	Anvend ny version
+	Track Plane	Følg plan
+	Track plane backward and apply	Følg planet baglæns og anvend
+	Track plane forward and apply	Følg planet fremad og anvend
+	Tracking {done}/{total}	Følger {done}/{total}
+	Plane applied	Plan anvendt

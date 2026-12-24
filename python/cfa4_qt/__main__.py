@@ -6,6 +6,11 @@ import argparse
 import os
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from .engine import EngineClient
+    from .main_window import MainWindow
 
 # files that open in the Credits workspace rather than as a project (docs/credits.md; the
 # packaged io.github.ubuntuokos.cfa4.credits.desktop hands them over)
@@ -36,7 +41,7 @@ def launch_files(files: list[str]) -> tuple[str | None, str | None, list[str]]:
     return project, credits, media
 
 
-def import_at_start(engine, window, paths: list[str]) -> None:
+def import_at_start(engine: EngineClient, window: MainWindow, paths: list[str]) -> None:
     """egui's launch import: once the engine runs (and has opened the launch project, if any),
     `file.import` with the media files given on the command line. Errors go to the status bar and
     the Events panel like any command's; nothing is imported for an empty list."""
@@ -46,7 +51,7 @@ def import_at_start(engine, window, paths: list[str]) -> None:
 
     given = list(paths)
 
-    def started(_hello: dict) -> None:
+    def started(_hello: dict[str, Any]) -> None:
         QTimer.singleShot(0, lambda: window.execute("file.import", {"paths": given}))
 
     engine.started.connect(started)
@@ -203,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
 
         request = launch_request([*([project] if project else []), *media])
 
-        def quick(_hello: dict, request: tuple[str, dict] = request) -> None:
+        def quick(_hello: dict[str, Any], request: tuple[str, dict[str, Any]] = request) -> None:
             QTimer.singleShot(0, lambda: window.enter_quick_clip(request))
 
         engine.started.connect(quick)
@@ -212,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
         import_at_start(engine, window, media)
     if credits:
         # once the engine has a sequence: the workspace lays out against its frame
-        def open_credits(_hello: dict, path: str = credits) -> None:
+        def open_credits(_hello: dict[str, Any], path: str = credits) -> None:
             QTimer.singleShot(0, lambda: window.open_credits_file(path))
 
         engine.started.connect(open_credits)
@@ -229,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
             window.close()
             app.quit()
 
-        def ready(_hello: dict) -> None:
+        def ready(_hello: dict[str, Any]) -> None:
             status["code"] = 0
             QTimer.singleShot(2500, finish)
 

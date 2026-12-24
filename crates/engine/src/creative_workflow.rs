@@ -204,7 +204,7 @@ fn skills_json(engine: &CreativeEngine) -> Value {
         .iter()
         .flat_map(|sk| {
             sk.versions.iter().map(|v| {
-                json!({
+                let mut row = json!({
                     "id": v.skill_id,
                     "version": v.version,
                     "name": v.name,
@@ -218,7 +218,11 @@ fn skills_json(engine: &CreativeEngine) -> Value {
                     "license": v.license,
                     "blocked": !v.state.executable(),
                     "hash": v.content_hash,
-                })
+                });
+                if !v.steps.is_empty() {
+                    row["steps"] = json!(v.steps);
+                }
+                row
             })
         })
         .collect();
@@ -409,7 +413,38 @@ fn approve_proposal(s: &mut Session, p: &Value) -> Result<Value> {
     canvas_json(need_engine_ref(s)?)
 }
 
+/// The text-only guides that ship with CFA4 (OF-3). Importing one puts it in the usual skill
+/// lifecycle: it still needs review and a person's release before an agent may use it. Nothing
+/// runs: a skill is text.
+fn builtin_skill(name: &str) -> Option<Result<SkillVersion>> {
+    let body = match name {
+        "graphics-scene" => include_str!("skills/graphics-scene.md"),
+        _ => return None,
+    };
+    let skill = SkillVersion::new(
+        "graphics-scene",
+        1,
+        "Write and check a graphic scene",
+        "How to read, change and check a graphic clip",
+        "Graphic scene authoring",
+        "GPL-3.0-or-later",
+        SkillOrigin::Builtin,
+        body,
+    )
+    .map(|mut sk| {
+        sk.steps = body.lines().filter(|l| !l.trim().is_empty()).map(str::to_owned).collect();
+        sk
+    });
+    Some(skill.map_err(other))
+}
+
 fn import_skill(s: &mut Session, p: &Value) -> Result<Value> {
+    if let Some(name) = str_p(p, "builtin") {
+        let skill = builtin_skill(name).ok_or_else(|| bad("creative.skill.import", "no such built-in skill"))??;
+        need_engine(s)?.import_skill(skill).map_err(other)?;
+        remember(s);
+        return Ok(skills_json(need_engine_ref(s)?));
+    }
     let id = req_str(p, "creative.skill.import", "id")?;
     let version = u64_p(p, "version").unwrap_or(1) as u32;
     let name = req_str(p, "creative.skill.import", "name")?;
@@ -607,7 +642,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec(
             "creative.skill.import",
             "Import Creative Skill",
-            r#"{"id":str,"version":int?,"name":str,"license":str,"origin":str?,"body":str?}"#,
+            r#"{"builtin":"graphics-scene"} or {"id":str,"version":int?,"name":str,"license":str,"origin":str?,"body":str?}"#,
             import_skill,
             true,
         ),

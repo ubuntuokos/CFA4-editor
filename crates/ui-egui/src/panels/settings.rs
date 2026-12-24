@@ -122,9 +122,16 @@ pub fn appearance_context_menu(app: &mut Cfa4App, ui: &mut Ui) {
     }
 }
 
-/// Keys the Appearance page draws as the mode selector and theme cards instead of plain fields.
-const APPEARANCE_KEYS: &[&str] =
-    &["appearance.appearanceMode", "appearance.lightTheme", "appearance.darkTheme", "appearance.colorTheme", "appearance.favoriteThemes"];
+/// Keys the Appearance page draws as the mode selector and theme cards instead of plain fields,
+/// and `appearance.uiFontSize`, which only the Qt6 GUI reads (no new egui surface).
+const APPEARANCE_KEYS: &[&str] = &[
+    "appearance.appearanceMode",
+    "appearance.lightTheme",
+    "appearance.darkTheme",
+    "appearance.colorTheme",
+    "appearance.favoriteThemes",
+    "appearance.uiFontSize",
+];
 
 /// A small CFA4 editor painted with `t`'s colours: the header with the Import / Edit / Export
 /// tabs, the Source and Program monitors, the Project panel, the tools, the Timeline with video and
