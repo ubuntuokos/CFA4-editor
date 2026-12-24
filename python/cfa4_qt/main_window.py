@@ -47,6 +47,7 @@ from .i18n import system_language as i18n_system_language
 from .import_report import open_import_report
 from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
+from .notify import WorkNotifier
 from .panels.about import AboutDialog
 from .panels.clip_dialogs import DIALOGS as CLIP_DIALOGS
 from .panels.clip_dialogs import ClipDialog
@@ -697,6 +698,11 @@ class MainWindow(QMainWindow):
         engine.event.connect(self._on_event)
         self.gestures = GestureLayer(self, engine)
         engine.job.connect(self._job_started)
+        # desktop notifications for long work while the window is not active (TCC T4)
+        self.notifier = WorkNotifier(engine, self)
+        engine.job.connect(self.notifier.job_started)
+        engine.started.connect(lambda _hello: self.notifier.start())
+        engine.stopped.connect(lambda _reason: self.notifier.stop())
         engine.failure.connect(lambda m: self.events.log(m, error=True))
         engine.stopped.connect(self._on_engine_stopped)
 
