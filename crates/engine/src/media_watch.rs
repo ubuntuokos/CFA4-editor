@@ -32,7 +32,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use cfa4_project::{ItemId, ItemKind, MediaRef, Project};
+use cfa4_project::{ItemId, ItemKind, MediaIdentity, MediaRef, Project};
 use serde_json::{Value, json};
 
 use crate::{MediaPool, Result, Session};
@@ -150,6 +150,33 @@ impl Session {
         Some(self.apply_media_stamps(stamps))
     }
 
+    /// After undo or redo: a clip of a file that changed on disk this session gets the identity
+    /// the file has now, so that a proxy of its old content stays out of use.
+    pub(crate) fn reapply_media_changes(&mut self) {
+        let outdated: Vec<(ItemId, MediaIdentity)> = self
+            .project
+            .items
+            .iter()
+            .filter_map(|(id, it)| {
+                let m = it.as_media()?;
+                let MediaRef::File { path } = &m.media else { return None };
+                let now = *self.media_changed.get(path)?;
+                (m.identity.is_some() && m.identity != Some(now)).then_some((*id, now))
+            })
+            .collect();
+        if outdated.is_empty() {
+            return;
+        }
+        let p = Arc::make_mut(&mut self.project);
+        for (id, now) in outdated {
+            if let Some(m) = p.item_mut(id).and_then(|i| i.as_media_mut()) {
+                m.keep_proxy_source();
+                m.identity = Some(now);
+            }
+        }
+        self.bump_view();
+    }
+
     /// Compare the media files' stamps with the ones last seen and read the changed files
     /// again. Returns `{refreshed: [item ids]}`.
     fn apply_media_stamps(&mut self, now: Vec<(String, Option<Stamp>)>) -> Result<Value> {
@@ -222,6 +249,9 @@ impl Session {
                         m.keep_proxy_source();
                     }
                     m.identity = identity;
+                    if let Some(identity) = identity {
+                        self.media_changed.insert(path.clone(), identity);
+                    }
                 }
             }
             self.media.insert_file_as(id, &path, src, carrier);

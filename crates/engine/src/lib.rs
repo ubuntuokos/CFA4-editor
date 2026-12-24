@@ -749,6 +749,8 @@ pub struct Session {
     /// Each media file's size and modification time when last seen (Settings ▸ Media ▸
     /// Automatically refresh growing files, [`media_watch`]).
     pub media_stamps: std::collections::HashMap<String, media_watch::Stamp>,
+    /// Media files that changed on disk this session, with their new identity.
+    pub(crate) media_changed: std::collections::HashMap<String, cfa4_project::MediaIdentity>,
     /// The stamps being taken on a worker thread ([`Session::start_media_scan`]).
     pub media_scan: Option<media_watch::MediaScan>,
 }
@@ -870,6 +872,7 @@ impl Session {
             layer_refs: None,
             caption_log: Default::default(),
             media_stamps: Default::default(),
+            media_changed: Default::default(),
             media_scan: None,
         }
     }
@@ -1099,6 +1102,9 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if r.is_ok() && (matches!(id, "edit.undo" | "edit.redo") || id.starts_with("history.")) {
+            self.reapply_media_changes();
+        }
         if let (Some(before), true) = (&before, r.is_ok()) {
             caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
         }

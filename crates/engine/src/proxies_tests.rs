@@ -469,6 +469,23 @@ fn replaced_footage_does_not_play_the_old_proxy() {
     s.execute("media.replaceFootage", json!({"item": items[0].0, "path": b.to_string_lossy()})).unwrap();
     assert!(media(&s).proxy_is_stale());
 
+    // keeping proxies while linking does not make a stale one current
+    s.execute("media.reconnectFullRes", json!({"item": items[0].0, "path": b.to_string_lossy()})).unwrap();
+    assert!(media(&s).proxy_is_stale(), "still made from other media");
+
+    // a file that changed on disk keeps its new identity through undo
+    let now = media(&s).identity.expect("linked media has an identity");
+    let p = std::sync::Arc::make_mut(&mut s.project);
+    let m = p.item_mut(items[0]).unwrap().as_media_mut().unwrap();
+    let cfa4_project::MediaRef::File { path } = &m.media else { panic!("file media") };
+    let path = path.clone();
+    let older = cfa4_project::MediaIdentity { size: 1, fingerprint: 1 };
+    m.identity = Some(older);
+    m.proxy_source = None;
+    s.media_changed.insert(path, now);
+    s.reapply_media_changes();
+    assert!(media(&s).identity == Some(now) && media(&s).proxy_is_stale());
+
     // making the proxy again clears it
     s.execute("media.createProxies", json!({"items": [items[0].0], "preset": "prores_proxy_half", "wait": true})).unwrap();
     assert!(!media(&s).proxy_is_stale());
