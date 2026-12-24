@@ -2,9 +2,9 @@
 """Validate CFA4 local candidate artifacts without publishing or installing packages.
 
 This is a package-structure/checksum gate, not a clean-install or license gate. It lists the
-real contents of the .deb (dpkg-deb) and of the AppImage (its squashfs, with unsquashfs, without
-running it) and requires the licence and attribution files in each (#220).
-The Flatpak bundle's internal ref and the AppImage runtime are tested in F5.
+real contents of the .deb (dpkg-deb) and of the tarball and requires the licence and attribution
+files in each (#220). Only these two formats exist (amd64; no AppImage and no Flatpak, owner
+decision 2026-12-24).
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 APP_ID = "io.github.ubuntuokos.cfa4"
-FORMATS = ("deb", "AppImage", "flatpak", "tar.gz")
+FORMATS = ("deb", "tar.gz")
 def pinned_ffmpeg_version(root: Path = Path(__file__).resolve().parents[2]) -> str:
     """CFA4_FFMPEG_VERSION from packaging/ffmpeg-version.env, the one place it is set (CFA4-FFMPEG-9.1-001 R1)."""
     path = root / "packaging" / "ffmpeg-version.env"
@@ -42,9 +42,8 @@ FFMPEG_DOCS = ("share/doc/ffmpeg/BUILDINFO", "share/doc/ffmpeg/COPYING.GPLv3", "
                "share/doc/ffmpeg/AMF-LICENSE.txt")
 # Patent-restricted libraries belong only in cfa4-restricted-extras (docs/licensing.md §7).
 RESTRICTED = re.compile(r"(^|/)libx26[45]\.so")
-# The AppImage's and the Flatpak's own PySide6 / Qt 6 (stage-pyside6.py) and its licences.
+# No package carries its own PySide6 / Qt 6 (the .deb and the tarball use Ubuntu's python3-pyside6.*).
 PYSIDE6_DIR = "usr/lib/cfa4/pyside6"
-PYSIDE6_DOCS = ("LICENSE.LGPL-3.0", "LICENSE.LGPL-2.1", "PYSIDE6-QT-NOTICE.txt")
 # CFA4's own DCP-o-matic (plan CFA4-DCPOMATIC-001 D9, packaging/linux/stage-dcpomatic.sh): only in the
 # .deb, in a private folder off PATH, with no .desktop file, icon or man page of its own.
 DCPOMATIC_DIR = "usr/lib/cfa4/dcpomatic"
@@ -263,20 +262,6 @@ def verify_surface_runtime(sizes: dict[str, int], bindir: str, pythondir: str, p
         raise AuditError(f"{package} lacks translation catalogs in {pythondir}/cfa4_qt/i18n: {missing}")
 
 
-# What each Flatpak manifest must still do: the bundle copies the tarball's Python tree (with its
-# catalogs) and cfa4-cli; the from-source manifest copies the catalogs itself.
-FLATPAK_MANIFEST_LINES = {
-    "io.github.ubuntuokos.cfa4.bundle.yml": ("install -Dm755 bin/cfa4-cli /app/bin/cfa4-cli",
-                                             "cp -R lib/cfa4/python lib/cfa4/pyside6 /app/lib/cfa4/",
-                                             # the credits entry and MIME types, as in every format (C25d)
-                                             "/app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop",
-                                             "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml"),
-    "io.github.ubuntuokos.cfa4.yml": ("install -Dm755 target/release/cfa4-cli /app/bin/cfa4-cli",
-                                      "cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/",
-                                      "/app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop",
-                                      "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml"),
-}
-
 # CFA4-TITLE-CREDITS-001 1.1 §18 (C25d, L-15, L-18): every format carries the hidden credits entry
 # that opens .cfa4credits / .cfa4credtpl in the Qt GUI; the tarball's is read: it starts cfa4-qt,
 # claims the two credits types and has its name in Hungarian and Spanish (L-18 (1): hu/en/es).
@@ -298,18 +283,6 @@ def verify_credits_entry(text: str, package: str) -> None:
         raise AuditError(f"{package} credits entry lacks its name in: {[lang or 'en' for lang in missing]}")
 
 
-def verify_flatpak_manifests(root: Path = ROOT) -> None:
-    """The Flatpak is not built here: its two manifests are read for the lines that bring
-    `cfa4-cli` and the catalogs into the app."""
-    for name, lines in FLATPAK_MANIFEST_LINES.items():
-        path = root / "packaging/linux/flatpak" / name
-        try:
-            text = path.read_text(encoding="utf-8")
-        except OSError as exc:
-            raise AuditError(f"Flatpak manifest unreadable: {path}: {exc}") from exc
-        missing = [line for line in lines if line not in text]
-        if missing:
-            raise AuditError(f"Flatpak manifest {name} no longer has: {missing}")
 
 SHOTCUT_SCOPE_SOURCES = (
     "packaging/linux/io.github.ubuntuokos.cfa4.mime.xml",
@@ -350,7 +323,7 @@ def verify_shotcut_scope_sources(root: Path = ROOT) -> None:
 
 
 def parse_listing(listing: str, strip: str) -> dict[str, int]:
-    """Regular files and links of a `dpkg-deb --contents` / `unsquashfs -lls` listing
+    """Regular files and links of a `dpkg-deb --contents` listing
     ("-rw-r--r-- root/root 1234 2026-11-08 07:00 ./usr/bin/cfa4"), relative to `strip`, with their
     sizes (a link counts as non-empty)."""
     entries: dict[str, int] = {}
@@ -583,55 +556,6 @@ def verify_restricted_deb(path: Path, version: str) -> None:
     check_restricted_sbom(text, actual)
 
 
-def appimage_offset(path: Path) -> int:
-    """Where the squashfs starts: right after the runtime ELF's section header table."""
-    with path.open("rb") as file:
-        elf = file.read(64)
-        if len(elf) < 64 or elf[:5] != b"\x7fELF\x02" or elf[5] != 1:
-            raise AuditError("AppImage is not a 64-bit little-endian ELF")
-        if int.from_bytes(elf[18:20], "little") != 62:
-            raise AuditError("AppImage ELF machine is not x86_64")
-        shoff = int.from_bytes(elf[40:48], "little")
-        shentsize = int.from_bytes(elf[58:60], "little")
-        shnum = int.from_bytes(elf[60:62], "little")
-        offset = shoff + shentsize * shnum
-        file.seek(offset)
-        if file.read(4) != b"hsqs":
-            raise AuditError("AppImage carries no squashfs after its runtime")
-    return offset
-
-
-def verify_appimage(path: Path) -> None:
-    offset = appimage_offset(path)
-    try:
-        listing = subprocess.check_output(
-            ["unsquashfs", "-o", str(offset), "-lls", str(path)],
-            text=True, stderr=subprocess.STDOUT, timeout=120,
-        )
-    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
-        raise AuditError(f"unsquashfs listing of the AppImage unavailable or failed: {exc}") from exc
-    sizes = parse_listing(listing, "squashfs-root/")
-    for entry in (
-        "AppRun", f"{APP_ID}.desktop", f"{APP_ID}.png", ".DirIcon",
-        "usr/bin/cfa4", "usr/bin/cfa4-cli", "usr/bin/cfa4-qt",
-        "usr/lib/cfa4/python/cfa4_qt/__main__.py",
-        f"{PYSIDE6_DIR}/PySide6/__init__.py",
-        f"usr/share/metainfo/{APP_ID}.metainfo.xml",
-        f"usr/{CREDITS_ENTRY}",
-        f"usr/share/mime/packages/{APP_ID}.xml",
-    ):
-        if sizes.get(entry, 0) <= 0:
-            raise AuditError(f"AppImage missing {entry}")
-    verify_launcher_is_qt(sizes, "usr/bin", "AppImage")
-    verify_ffmpeg(set(sizes), f"usr/{FFMPEG_DIR}", "AppImage")
-    verify_docs(sizes, "usr/share/doc/cfa4", "AppImage")
-    verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", "AppImage")
-    verify_shotcut_scope(set(sizes), "AppImage")
-    missing = [doc for doc in PYSIDE6_DOCS if sizes.get(f"usr/share/doc/cfa4/pyside6/{doc}", 0) <= 0]
-    if missing:
-        raise AuditError(f"AppImage lacks the bundled PySide6 / Qt licences: {missing}")
-
-
 def verify_package_set(dist: Path, version: str) -> dict:
     names = expected_names(version)
     source = dcpomatic_source_name(version)
@@ -639,16 +563,13 @@ def verify_package_set(dist: Path, version: str) -> dict:
     verify_dcpomatic_source(dist / source)
     prefix = f"cfa4-{version}-linux-x86_64"
     verify_deb(dist / f"{prefix}.deb", version)
-    verify_appimage(dist / f"{prefix}.AppImage")
     verify_tarball(dist / f"{prefix}.tar.gz", version)
-    verify_flatpak_manifests()
     verify_shotcut_scope_sources()
     # The restricted extras are built only on request (package.sh --formats "deb restricted"): checked
     # when present, never required.
     restricted = dist / f"cfa4-restricted-extras-{version}-linux-x86_64.deb"
     if restricted.is_file():
         verify_restricted_deb(restricted, version)
-    # Flatpak bundle internal metadata and launch are checked during F5 clean installation.
     return {
         "application": "CFA4",
         "version": version,
@@ -657,9 +578,7 @@ def verify_package_set(dist: Path, version: str) -> dict:
         "files": [{"name": name, "bytes": (dist / name).stat().st_size, "sha256": hashes[name]}
                   for name in names],
         "sources": [{"name": source, "bytes": (dist / source).stat().st_size, "sha256": hashes[source]}],
-        "limitations": ["Flatpak ref/runtime not inspected",
-                        "AppImage contents listed, its runtime not executed",
-                        "no clean-install, distribution or license approval"],
+        "limitations": ["no clean-install, distribution or license approval"],
     }
 
 
