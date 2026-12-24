@@ -322,3 +322,23 @@ fn a_manifest_of_thousands_of_files_is_compared_correctly() {
         r.findings.iter().filter(|f| f.rule == INTEG_STALE && f.status == Status::Fail).map(|f| f.location.file.as_deref().unwrap_or("")).collect();
     assert_eq!(listed, ["f0008.bin"]);
 }
+
+#[test]
+fn the_report_carries_the_sha256_of_the_manifest() {
+    let p = good();
+    let r = p.run(basic());
+    let want = sha256(&fs::read(p.0.join("MANIFEST.blake3")).unwrap());
+    assert_eq!(r.manifest_sha256.as_deref(), Some(want.as_str()));
+    assert!(r.to_json().contains("manifest_sha256"));
+    // a changed manifest is another package identity
+    p.put("MANIFEST.blake3", b"# changed\n");
+    assert_ne!(p.run(basic()).manifest_sha256.as_deref(), Some(want.as_str()));
+    // no manifest file, or a profile without one: no hash, and the key is not written
+    fs::remove_file(p.0.join("MANIFEST.blake3")).unwrap();
+    let r = p.run(basic());
+    assert_eq!(r.manifest_sha256, None);
+    assert!(!r.to_json().contains("manifest_sha256"));
+    let mut prof = basic();
+    prof.manifest = None;
+    assert_eq!(p.run(prof).manifest_sha256, None);
+}

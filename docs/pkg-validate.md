@@ -83,6 +83,10 @@ Without `--report` the report JSON is printed; with it the report is saved atomi
 `overall` is `PASS` (verdict PASS, no warning), `WARN` (verdict PASS with at least one warning) or `FAIL`
 (a failed rule, and also an incomplete or interrupted check: a package that was not fully checked is never a pass).
 
+The report also carries `manifest_sha256`: the SHA-256 of the manifest file, which lists the hash of every
+file and so identifies the content of the package (owner decision 2026-12-24). It is absent when the profile has no
+manifest or the manifest is missing, too large or unreadable.
+
 | Exit code | Meaning |
 |---|---|
 | 0 | PASS |

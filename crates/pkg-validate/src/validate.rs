@@ -4,7 +4,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::manifest::{self, Manifest};
-use crate::profile::PackageProfile;
+use crate::profile::{Algorithm, PackageProfile};
 use crate::report::{Counts, Overall, ProfileInfo, SCHEMA, ValidationReport, Verdict};
 use crate::rules::*;
 use crate::walk::{Walk, walk};
@@ -115,6 +115,13 @@ pub fn validate(req: &ValidationRequest, control: &ValidationControl) -> Result<
             other => out.push(Finding::new(other, Status::Unchecked, "rule is not implemented by this validator")),
         }
     }
+    let manifest_sha256 = profile.manifest.as_ref().and_then(|spec| {
+        let e = w.files.iter().find(|e| e.path == spec.file)?;
+        if e.size > req.limits.max_manifest_bytes {
+            return None;
+        }
+        hashing::file_hash(&req.root.join(&e.path), Algorithm::Sha256, &control.cancel).ok().flatten()
+    });
     let findings = out.finish();
     let verdict = Verdict::of(profile, &findings);
     let counts = Counts::of(&findings);
@@ -125,6 +132,7 @@ pub fn validate(req: &ValidationRequest, control: &ValidationControl) -> Result<
         profile: ProfileInfo { id: profile.id.clone(), version: profile.version, title: profile.title.clone() },
         root: req.root.display().to_string(),
         files: w.files.len(),
+        manifest_sha256,
         counts,
         findings,
     })
