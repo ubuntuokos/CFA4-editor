@@ -206,3 +206,36 @@ register_type(
         ),
     )
 )
+
+register_type(
+    SearchType(
+        name="story",
+        from_sql="backlot.story x JOIN backlot.status s ON s.id = x.status_id",
+        production_sql="x.production_id",
+        title_sql="x.title",
+        code_sql="x.code",
+        status_sql="s.code",
+        path_sql=None,
+        snippet_sql="x.summary",
+        text_columns=("x.code", "x.title"),
+        default_order="x.code",
+        fields=(Field("code", "x.code", "text"), Field("title", "x.title", "text"), _STATUS, _CATEGORY, Field("owner", "x.owner_person_id", "uuid")),
+        retired_sql="x.archived_at",
+    )
+)
+register_type(
+    SearchType(
+        name="rundown",
+        from_sql="backlot.rundown x JOIN backlot.status s ON s.id = x.status_id",
+        production_sql="x.production_id",
+        title_sql="x.title",
+        code_sql="x.code",
+        status_sql="s.code",
+        path_sql=None,
+        snippet_sql=None,
+        text_columns=("x.code", "x.title"),
+        default_order="x.planned_start ASC NULLS LAST, x.code",
+        fields=(Field("code", "x.code", "text"), Field("title", "x.title", "text"), _STATUS, _CATEGORY, Field("planned_start", "x.planned_start", "date")),
+        retired_sql="x.archived_at",
+    )
+)
