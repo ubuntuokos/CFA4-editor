@@ -75,7 +75,9 @@ other binary, including upstream's own release download. Bump all four values in
 ELF, without running it) and requires in each the programs, the Qt GUI, the FFmpeg libraries
 with their licences and every licence/attribution file of `scripts/ci/check-package-docs.sh`
 (including `THIRD-PARTY-LICENSES.txt` and the `cfa4.cdx.json` SBOM); the AppImage also needs its
-PySide6 / Qt licences. The self-hosted four-formats job applies it to the real packages. On every
+PySide6 / Qt licences. It also rejects a package that carries `melt`, an MLT library or the Shotcut test
+fixtures, and a MIME, `.desktop` or `nfpm.yaml` source that claims `.mlt`/`.kdenlive` or depends on `melt`
+(plan CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001 §13.5). The self-hosted four-formats job applies it to the real packages. On every
 packaging pull request the hosted `package-contents` job of `cfa4-release-candidate.yml` builds the
 pinned nfpm, builds a real `.deb` from `nfpm.yaml` with the repository's real licence, desktop
 and Qt GUI files (`scripts/release/deb-contents-check.sh`; only the binaries, FFmpeg and the crate
@@ -139,7 +141,10 @@ runs `cfa4-cli --version` in the sandbox. Users install it with
 submission (its header says how to build it). Both manifests must keep the same runtime and
 `finish-args`, and install the app and `cfa4-cli`, which runs the
 headless commands and the MCP server in the sandbox
-(`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 mcp`). packaging-lint checks this.
+(`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 mcp`). Both also grant the live studio's portal access (`--talk-name=org.freedesktop.portal.Desktop`,
+`--filesystem=xdg-run/pipewire-0`; the camera and the screen come through the portals, no `--device=all`;
+CFA4-LIVE-STUDIO-001 D17); the bundle installs libobs and `cfa4-studio-host` from a tarball made with
+`package.sh --formats "tar live-studio"`. packaging-lint checks this.
 Both also carry the Qt 6 GUI and start it (`command: cfa4-qt`, owner decision 2026-11-12; `cfa4` is the
 Qt GUI's launcher too, no egui editor, owner decision 2026-11-14, Q4.3): the bundle from the tarball, the from-source manifest staging it as
 `package.sh` does, with PySide6 / Qt 6 from the wheels pinned in `requirements/linux-amd64.txt`

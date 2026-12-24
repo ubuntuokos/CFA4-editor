@@ -343,6 +343,15 @@ impl Worker {
         self.produce(input, staging, out_name, args)
     }
 
+    /// `ktx extract`: decodes level 0 of a KTX2 file in the staging directory to an 8-bit PNG `out_name` (the tool's
+    /// own decoder handles UASTC, ETC1S and ASTC alike), the image the quality metrics compare with the source.
+    ///
+    /// # Errors
+    /// Any [`Error`]; a partial output is removed.
+    pub fn extract_png(&self, input: &Path, staging: &Staging, out_name: &str) -> Result<Artifact, Error> {
+        self.produce(input, staging, out_name, vec![OsString::from("extract")])
+    }
+
     /// `ktx validate`: checks a KTX2 file. An invalid file is `Ok` with `valid == false`.
     ///
     /// # Errors

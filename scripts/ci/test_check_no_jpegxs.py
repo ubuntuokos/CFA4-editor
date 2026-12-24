@@ -68,5 +68,27 @@ class CheckNoJpegXsTests(unittest.TestCase):
             self.assertEqual(check.main(["--tree", tmp]), 1)
 
 
+class PackageScriptWiringTests(unittest.TestCase):
+    """package.sh runs the checker on every path that makes a package (XII.5), the live-studio one included."""
+
+    SCRIPT = Path(__file__).resolve().parents[2] / "packaging/linux/package.sh"
+
+    def calls(self) -> list[str]:
+        return [ln.strip() for ln in self.SCRIPT.read_text(encoding="utf-8").splitlines() if "check_no_jpegxs.py" in ln]
+
+    def test_the_live_studio_tree_and_every_deb_are_checked(self) -> None:
+        calls = "\n".join(self.calls())
+        self.assertIn('--tree "$LIVE"', calls)
+        for deb in ('"$DIST/$BASENAME.deb"', 'cfa4-restricted-extras-$VERSION-linux-$ARCH.deb', 'cfa4-live-studio-$VERSION-linux-$ARCH.deb'):
+            self.assertTrue(any("--deb" in c and deb in c for c in self.calls()), deb)
+
+    def test_the_ffmpeg_codec_list_is_checked(self) -> None:
+        self.assertTrue(any("--codecs -" in c for c in self.calls()))
+
+    def test_the_live_tree_is_checked_before_it_is_packed(self) -> None:
+        text = self.SCRIPT.read_text(encoding="utf-8")
+        self.assertLess(text.index('--tree "$LIVE"'), text.index('"$HERE/nfpm-live-studio.yaml"'))
+
+
 if __name__ == "__main__":
     unittest.main()

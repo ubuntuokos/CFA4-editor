@@ -147,6 +147,7 @@ pub mod styles;
 pub mod surface_feedback;
 pub mod surface_out;
 pub mod surface_profile;
+pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
 pub mod task_host;

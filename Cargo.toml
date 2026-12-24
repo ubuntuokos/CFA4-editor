@@ -218,6 +218,7 @@ cfa4-texture-model = { path = "crates/texture-model" }
 cfa4-texture-backend = { path = "crates/texture-backend" }
 cfa4-texture-host = { path = "crates/texture-host" }
 cfa4-texture-ktx = { path = "crates/texture-ktx" }
+cfa4-texture-orch = { path = "crates/texture-orch" }
 cfa4-cfx = { path = "crates/cfx" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
 cfa4-account-client = { path = "crates/account-client" }

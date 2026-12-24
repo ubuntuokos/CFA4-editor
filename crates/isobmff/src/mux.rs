@@ -28,11 +28,31 @@ pub struct WriterOptions {
     /// [`MAX_CHAPTERS`] are written (the later ones are dropped) and titles are cut to
     /// [`MAX_CHAPTER_TITLE_BYTES`] at a character boundary.
     pub chapters: Vec<Chapter>,
+    /// Cover picture written as the iTunes `covr` item (`moov/udta/meta/ilst`), which players show as
+    /// the file's artwork. Bytes past [`MAX_COVER_BYTES`] are not written.
+    pub cover: Option<Cover>,
 }
+
+/// Picture format of a [`Cover`]; it is the type code of the `data` atom (13 JPEG, 14 PNG).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CoverFormat {
+    Jpeg,
+    Png,
+}
+
+/// A cover picture: the encoded JPEG or PNG file as it is.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Cover {
+    pub format: CoverFormat,
+    pub data: Vec<u8>,
+}
+
+/// Largest cover picture written, in bytes.
+pub const MAX_COVER_BYTES: usize = 16 * 1024 * 1024;
 
 impl WriterOptions {
     pub fn new(brand: Brand) -> Self {
-        WriterOptions { brand, movie_timescale: 1000, metadata: Vec::new(), chapters: Vec::new() }
+        WriterOptions { brand, movie_timescale: 1000, metadata: Vec::new(), chapters: Vec::new(), cover: None }
     }
 }
 
@@ -657,7 +677,8 @@ fn write_udta(b: &mut BoxBuf, opts: &WriterOptions) {
             Some(([0xA9, a, b, c], cut_utf8(v, usize::from(u16::MAX))))
         })
         .collect();
-    if items.is_empty() && opts.chapters.is_empty() {
+    let cover = opts.cover.as_ref().filter(|c| !c.data.is_empty() && c.data.len() <= MAX_COVER_BYTES);
+    if items.is_empty() && opts.chapters.is_empty() && cover.is_none() {
         return;
     }
     let u = b.start(b"udta");
@@ -669,7 +690,36 @@ fn write_udta(b: &mut BoxBuf, opts: &WriterOptions) {
         b.end(m);
     }
     write_chpl(b, &opts.chapters);
+    if let Some(c) = cover {
+        write_cover(b, c);
+    }
     b.end(u);
+}
+
+/// iTunes-style artwork: `meta` (a full box) with an `mdir` handler and an `ilst` holding `covr`, whose
+/// `data` atom has the picture type code as its flags and a zero locale.
+fn write_cover(b: &mut BoxBuf, c: &Cover) {
+    let meta = b.start_full(b"meta", 0, 0);
+    let hdlr = b.start_full(b"hdlr", 0, 0);
+    b.u32(0); // pre_defined
+    b.bytes(b"mdir");
+    b.bytes(b"appl");
+    b.zeros(8); // reserved
+    b.u8(0); // empty name
+    b.end(hdlr);
+    let ilst = b.start(b"ilst");
+    let covr = b.start(b"covr");
+    let code = match c.format {
+        CoverFormat::Jpeg => 13,
+        CoverFormat::Png => 14,
+    };
+    let data = b.start_full(b"data", 0, code);
+    b.u32(0); // locale
+    b.bytes(&c.data);
+    b.end(data);
+    b.end(covr);
+    b.end(ilst);
+    b.end(meta);
 }
 
 /// Nero `chpl`: version 1, flags 0, 4 reserved bytes, a one-byte count, then per chapter the start
@@ -1381,6 +1431,38 @@ mod tests {
 
     /// Regression: the length of a value over 65 535 bytes was written `as u16`, so the length
     /// field disagreed with the atom size and the value read back was a wrapped-around prefix.
+    #[test]
+    fn cover_is_written_as_the_itunes_covr_item() {
+        let picture = vec![0x89, b'P', b'N', b'G', 1, 2, 3, 4, 5];
+        let mut opts = WriterOptions::new(Brand::Mp4);
+        opts.cover = Some(Cover { format: CoverFormat::Png, data: picture.clone() });
+        let udta = udta_of(&opts);
+        // udta > meta (full box) > hdlr + ilst > covr > data (flags 14 = PNG, locale 0, the bytes)
+        let at = |hay: &[u8], needle: &[u8]| hay.windows(needle.len()).position(|w| w == needle);
+        let meta = at(&udta, b"meta").expect("meta");
+        assert_eq!(&udta[meta + 4..meta + 8], &[0, 0, 0, 0], "meta is a full box");
+        let hdlr = at(&udta, b"hdlr").expect("hdlr");
+        assert_eq!(&udta[hdlr + 12..hdlr + 16], b"mdir");
+        let data = at(&udta, b"data").expect("data");
+        assert!(at(&udta[..data], b"covr").is_some() && at(&udta[..data], b"ilst").is_some());
+        assert_eq!(&udta[data + 4..data + 8], &[0, 0, 0, 14], "flags carry the PNG type code");
+        assert_eq!(&udta[data + 8..data + 12], &[0, 0, 0, 0], "locale");
+        assert_eq!(&udta[data + 12..], &picture[..]);
+        // the sizes of udta, meta, ilst, covr and data all end at the picture's last byte
+        let size = |from: usize| u32::from_be_bytes([udta[from - 4], udta[from - 3], udta[from - 2], udta[from - 1]]) as usize;
+        assert_eq!(size(meta) + meta - 4, udta.len());
+        assert_eq!(size(data) + data - 4, udta.len());
+    }
+
+    #[test]
+    fn an_empty_or_oversized_cover_writes_nothing() {
+        let mut opts = WriterOptions::new(Brand::Mp4);
+        opts.cover = Some(Cover { format: CoverFormat::Jpeg, data: Vec::new() });
+        assert!(udta_of(&opts).is_empty());
+        opts.cover = Some(Cover { format: CoverFormat::Jpeg, data: vec![0; MAX_COVER_BYTES + 1] });
+        assert!(udta_of(&opts).is_empty());
+    }
+
     #[test]
     fn long_udta_value_is_cut_not_wrapped() {
         let mut opts = WriterOptions::new(Brand::Mp4);

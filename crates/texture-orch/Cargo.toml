@@ -1,0 +1,23 @@
+[package]
+name = "cfa4-texture-orch"
+description = "Orchestration of the Texture Compression Fabric (layer L3, plan CFA4-TECH-INTEL-TSNC-001, P3b-4b): the content-addressed cache key of a job, a cache index trait with no database knowledge, and one run that reuses a validated cached result or encodes, measures, publishes and records a new one, leaving nothing behind on failure or cancellation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-texture-model = { workspace = true }
+cfa4-texture-backend = { workspace = true }
+cfa4-texture-ktx = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+cfa4-texture-host = { workspace = true }
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }

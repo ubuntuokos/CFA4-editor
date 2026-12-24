@@ -106,6 +106,16 @@ needs a new owner decision and its own plan (RTL interface layout, Devanagari sh
 **Updates (L-26).** There is no apt repository or Flathub entry; an update is the replacement of the released package, checked
 against `SHA256SUMS.txt`, and the interface makes no network update check.
 
+## DeckLink (CFA4-DECKLINK-001 §10.1)
+
+State of the DeckLink texts (F1a.11; updated in F7.8, F8.2 and the Qt6 panels). The host and the engine give machine codes and English text; the interface translates what the user sees.
+
+| Surface | Status |
+|---|---|
+| `io.*` methods of `cfa4-cli serve` (F1a.9) | no interface text yet: control channel, errors and MCP stay English; no `tl!` string and no menu entry exist, so no catalog row is due |
+| `RecordReport.lost` (F1a.8) | machine codes (`dropped_frames`, `format_change`, `markers`) with English detail; the interface text for them comes with the recording status in the Qt6 panels |
+| "Desktop Video not installed" guidance, busy card, tally, signal state | not written yet (F1b, F7.8); each needs a `tl!`/`tlf!` string and the complete catalog rule above |
+
 ## Revision history
 
 | Date | Change | Summary |

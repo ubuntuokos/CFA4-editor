@@ -81,6 +81,7 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("rdd52-bv21", 4, "adds DCP.RDD52.010, the RDD 52 and ISDCF Doc 9 timed text rules (ISDCF-03)"),
     ("rdd52-bv21", 5, "adds DCP.RDD52.011, the channel assignment and MCA label rules of sound track files (ISDCF-05)"),
     ("rdd52-bv21", 6, "adds DCP.RDD52.012, the DCP Constraints Profile and MainSoundConfiguration of the composition metadata (ISDCF-04)"),
+    ("rdd52-bv21", 7, "adds DCP.RDD52.013, the stored and active picture area and the MCASubDescriptors element of the composition metadata (ISDCF-04)"),
 ];
 
 /// The profile file format.
@@ -198,6 +199,7 @@ impl Profile {
                     if version >= 4 { &[RDD52_TIMED_TEXT] } else { &[] },
                     if version >= 5 { &[RDD52_MCA] } else { &[] },
                     if version >= 6 { &[RDD52_METADATA_FIELDS] } else { &[] },
+                    if version >= 7 { &[RDD52_AREAS] } else { &[] },
                 ]
                 .concat(),
                 aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF]),

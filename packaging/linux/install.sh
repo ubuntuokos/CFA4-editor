@@ -90,6 +90,28 @@ if [ -n "$ffmpeg_dir" ]; then
     fi
   done
 fi
+# The live studio (CFA4-LIVE-STUDIO-001 XII.4), when this tarball carries it: CFA4's libobs build and the
+# studio host, found by the engine next to cfa4-cli (../lib/cfa4/libobs-VERSION, $ORIGIN RUNPATH). Replaced as
+# a whole like the FFmpeg; the Ubuntu libraries it loads are listed in share/doc/cfa4-live-studio/DEPENDS.txt.
+obs_dir=
+for candidate in "$source_dir"/lib/cfa4/libobs-*; do
+  if [ -d "$candidate/lib" ]; then
+    if [ -n "$obs_dir" ]; then
+      echo "error: more than one libobs in $source_dir/lib/cfa4" >&2
+      exit 1
+    fi
+    obs_dir="lib/cfa4/${candidate##*/}"
+  fi
+done
+if [ -n "$obs_dir" ]; then
+  [ -f "$source_dir/bin/cfa4-studio-host" ] || fail "$source_dir/bin/cfa4-studio-host is missing next to $obs_dir"
+  for old in "$prefix"/lib/cfa4/libobs-*; do
+    [ -d "$old" ] && rm -rf -- "$old"
+  done
+  mkdir -p -- "$prefix/lib/cfa4"
+  cp -R -- "$source_dir/$obs_dir" "$prefix/$obs_dir"
+  install -m755 -- "$source_dir/bin/cfa4-studio-host" "$prefix/bin/cfa4-studio-host"
+fi
 
 # Use an absolute path so launching from the application menu does not depend on PATH.
 # Escape the Exec argument, then the desktop entry's string value (two separate layers).

@@ -36,8 +36,14 @@ pub const MAX_PROFILE_BYTES: usize = 64 * 1024;
 pub const MAX_ID_LEN: usize = 64;
 
 /// The profiles CFA4 ships, as (id, TOML source).
-pub const BUILTIN: &[(&str, &str)] =
-    &[("delivery-web", include_str!("../profiles/delivery-web.toml")), ("broadcast-ebu-r128", include_str!("../profiles/broadcast-ebu-r128.toml"))];
+pub const BUILTIN: &[(&str, &str)] = &[
+    ("delivery-web", include_str!("../profiles/delivery-web.toml")),
+    ("broadcast-ebu-r128", include_str!("../profiles/broadcast-ebu-r128.toml")),
+    ("archive-ffv1-mkv", include_str!("../profiles/archive-ffv1-mkv.toml")),
+    ("archive-prores-mov", include_str!("../profiles/archive-prores-mov.toml")),
+    ("mezzanine", include_str!("../profiles/mezzanine.toml")),
+    ("custom-blank", include_str!("../profiles/custom-blank.toml")),
+];
 
 /// Whether a check (or the human review) must have a result for the QC to pass.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -382,7 +388,7 @@ unexpected_streams = "warn"
 
     #[test]
     fn v1_profiles_are_unchanged() {
-        for (id, _) in BUILTIN {
+        for id in ["delivery-web", "broadcast-ebu-r128"] {
             let p = QcProfile::builtin(id).unwrap();
             assert_eq!(p.schema, PROFILE_SCHEMA);
             assert!(p.target.is_none() && p.tolerance.is_none());

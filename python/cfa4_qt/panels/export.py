@@ -48,6 +48,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
 from .export_dcpomatic import ExportDcpomatic
@@ -549,7 +550,7 @@ class ExportDialog(QDialog):
         self.range_warning = QLabel(tr("Sequence In/Out is only 1 frame. Choose Entire Sequence to export the whole sequence."), self)
         self.range_warning.setObjectName("export.range.warning")
         self.range_warning.setWordWrap(True)
-        self.range_warning.setStyleSheet("color: #d04040")
+        self.range_warning.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.range_warning.setVisible(False)
 
         self.width_spin = QSpinBox(self)
@@ -823,7 +824,7 @@ class ExportDialog(QDialog):
         self.problem = QLabel(self)
         self.problem.setObjectName("export.problem")
         self.problem.setWordWrap(True)
-        self.problem.setStyleSheet("color: #d04040")
+        self.problem.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.problem.setVisible(False)
 
         self.export_button = QPushButton(tr("Export"), self)
@@ -2020,7 +2021,7 @@ class ExportDialog(QDialog):
             self._resolve_timer.start()
             message = f"{tr('Settings not taken')}: {message}"
         self.summary.setText(message)
-        self.summary.setStyleSheet("color: #d04040")
+        self.summary.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.range_warning.setVisible(False)
         self.problem.setVisible(False)
         self.export_button.setEnabled(False)
@@ -2028,7 +2029,7 @@ class ExportDialog(QDialog):
 
     def _error(self, message: str) -> None:
         self.summary.setText(message)
-        self.summary.setStyleSheet("color: #d04040")
+        self.summary.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
 
     # ----- queue -----
     def _smart_said(self, message: str, error: bool) -> None:

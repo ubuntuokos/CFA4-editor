@@ -388,6 +388,37 @@ class FourFormatArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(audit.AuditError, "no longer has"):
             audit.verify_flatpak_manifests(root)
 
+    def test_the_real_packaging_sources_claim_no_mlt_project_type(self):
+        """CS-3, CS-4: the repository's own MIME, desktop and nfpm files pass; a planted claim fails."""
+        audit.verify_shotcut_scope_sources()
+        root = Path(self.tmp.name) / "scope-repo"
+        for rel in audit.SHOTCUT_SCOPE_SOURCES:
+            target = root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("# a comment may name melt\n<glob pattern=\"*.fcproj\"/>\n", encoding="utf-8")
+        audit.verify_shotcut_scope_sources(root)
+        for planted in ('<glob pattern="*.mlt"/>', "MimeType=application/x-kdenlive;", "  - melt (>= 7)"):
+            (root / audit.SHOTCUT_SCOPE_SOURCES[0]).write_text(planted, encoding="utf-8")
+            with self.assertRaisesRegex(audit.AuditError, "foreign project format"):
+                audit.verify_shotcut_scope_sources(root)
+        (root / audit.SHOTCUT_SCOPE_SOURCES[0]).unlink()
+        with self.assertRaisesRegex(audit.AuditError, "unreadable"):
+            audit.verify_shotcut_scope_sources(root)
+
+    def test_a_package_without_melt_or_shotcut_fixtures_passes_and_others_fail(self):
+        """CS-4, CS-6 in every format's name list (13.5 item 3)."""
+        audit.verify_shotcut_scope({"usr/bin/cfa4", "usr/lib/cfa4/python/cfa4_qt/__main__.py"}, ".deb")
+        for stray in ("usr/bin/melt", "usr/lib/libmlt-7.so.7", "share/cfa4/tests/data/shotcut/a.mlt",
+                      "usr/share/cfa4/sc5-make-fixtures.sh"):
+            with self.assertRaisesRegex(audit.AuditError, "test or oracle files"):
+                audit.verify_shotcut_scope({"usr/bin/cfa4", stray}, "tarball")
+
+    def test_reject_tarball_carrying_melt(self):
+        path = self.dist / self.names[2]
+        self.make_tar(path, extra={"bin/melt"})
+        with self.assertRaisesRegex(audit.AuditError, "test or oracle files"):
+            audit.verify_tarball(path, VERSION)
+
     def test_reject_appimage_without_squashfs(self):
         path = self.dist / self.names[1]
         path.write_bytes(elf_runtime() + b"not a filesystem")
