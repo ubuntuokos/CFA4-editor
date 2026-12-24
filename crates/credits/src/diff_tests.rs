@@ -58,6 +58,10 @@ fn doc_round_trip_and_refusals() {
     assert_eq!(d.credits().unwrap().pages[0].blocks[0].body, vec!["Ann"]);
     assert!(CreditsDoc::from_bytes(br#"{"format":"other"}"#).is_err());
     assert!(CreditsDoc::from_bytes(br#"{"format":"cfa4.credits","version":99}"#).is_err());
+    // version 2 (hand edits) reads; a document without edits is still written as version 1
+    assert!(CreditsDoc::from_bytes(br#"{"format":"cfa4.credits","version":2,"edits":[]}"#).is_ok());
+    assert!(d.to_file_text().unwrap().contains("\"version\": 1"));
+    assert!(CreditsDoc::from_bytes(br#"{"format":"cfa4.credits","version":2,"edits":[{"key":"k"}]}"#).is_err());
     assert!(CreditsDoc::from_bytes(b"{not json").is_err());
     assert!(!is_doc(b"Head,Body\n"));
     // read_rows does not mistake a document for a CSV with one strange column

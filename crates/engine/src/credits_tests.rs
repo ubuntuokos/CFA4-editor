@@ -1402,3 +1402,88 @@ fn genre_templates_render_names_in_many_scripts() {
         }
     }
 }
+
+#[test]
+fn a_credits_file_keeps_hand_edits_into_a_new_project() {
+    let mut s = demo("credits-doc-edits");
+    let dir = tmp_dir("credits-doc-edits");
+    let sheet = dir.join("credits.csv");
+    std::fs::write(&sheet, SHEET).unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    // without hand edits the file stays version 1, which every CFA4 reads
+    let plain = dir.join("plain.cfa4credits");
+    let r = s.execute("graphics.credits.save", json!({"to": plain, "clip": roll.0})).unwrap();
+    assert_eq!(r["edits"].as_u64(), Some(0), "{r}");
+    let d: Value = serde_json::from_slice(&std::fs::read(&plain).unwrap()).unwrap();
+    assert_eq!((d["version"].as_u64(), d.get("edits")), (Some(1), None), "{d}");
+
+    hand_edit(&mut s, roll, "Cast", "Szereplők");
+    let file = dir.join("edited.cfa4credits");
+    let r = s.execute("graphics.credits.save", json!({"to": file, "clip": roll.0})).unwrap();
+    assert_eq!(r["edits"].as_u64(), Some(1), "{r}");
+    let d: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+    assert_eq!(d["version"].as_u64(), Some(2), "{d}");
+    assert_eq!(d["edits"].as_array().unwrap().len(), 1);
+    assert_ne!(d["edits"][0]["base"].as_u64(), Some(0), "the layer it was made on is known");
+
+    // a new project: the hand edit is back, and the pages see it as one
+    std::fs::remove_file(&sheet).unwrap();
+    let mut n = demo("credits-doc-edits-new");
+    let v = n.execute("graphics.credits.import", json!({"path": file})).unwrap();
+    assert_eq!((v["keptEdits"].as_u64(), v["lostEdits"].as_u64()), (Some(1), Some(0)), "{v}");
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    let t = texts(&n, roll);
+    assert!(t.contains(&"Szereplők".to_string()) && !t.contains(&"Cast".to_string()), "{t:?}");
+    assert!(!item(&n, roll).graphic.unwrap().credits.unwrap().doc.contains("\"edits\""), "the pages keep it on the timeline only");
+    let again = n.execute("graphics.credits.save", json!({"to": dir.join("again.cfa4credits"), "clip": roll.0})).unwrap();
+    assert_eq!(again["edits"].as_u64(), Some(1), "saved again, the edit goes with it: {again}");
+}
+
+#[test]
+fn hostile_hand_edits_in_a_credits_file_are_left_out_or_refused() {
+    let mut s = demo("credits-doc-hostile");
+    let dir = tmp_dir("credits-doc-hostile");
+    let sheet = dir.join("credits.csv");
+    std::fs::write(&sheet, SHEET).unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    hand_edit(&mut s, roll, "Cast", "Szereplők");
+    let file = dir.join("edited.cfa4credits");
+    s.execute("graphics.credits.save", json!({"to": file, "clip": roll.0})).unwrap();
+    let mut d: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+    let edit = d["edits"][0].clone();
+    // an unknown key, a layer of another kind, the same key twice
+    let mut unknown = edit.clone();
+    unknown["key"] = json!("no such key");
+    let mut other = edit.clone();
+    other["layer"]["effect"] = json!("graphic_shape");
+    d["edits"] = json!([edit.clone(), edit, unknown, other]);
+    let bad = dir.join("bad.cfa4credits");
+    write_doc(&bad, &d);
+    let mut n = demo("credits-doc-hostile-new");
+    let v = n.execute("graphics.credits.import", json!({"path": bad})).unwrap();
+    assert_eq!((v["keptEdits"].as_u64(), v["lostEdits"].as_u64()), (Some(1), Some(3)), "{v}");
+
+    // damaged edits, or too many: an error, nothing placed
+    d["edits"] = json!([{"key": 7}]);
+    write_doc(&bad, &d);
+    assert!(n.execute("graphics.credits.import", json!({"path": bad})).is_err());
+    let one = first_edit(&file);
+    d["edits"] = Value::Array(vec![one; cfa4_credits::doc::MAX_EDITS + 1]);
+    write_doc(&bad, &d);
+    assert!(n.execute("graphics.credits.import", json!({"path": bad})).is_err());
+}
+
+/// Write a document as CFA4 does: its format first (a reader looks for it at the start).
+fn write_doc(path: &std::path::Path, d: &Value) {
+    let mut rest = d.clone();
+    rest.as_object_mut().unwrap().remove("format");
+    let text = serde_json::to_string(&rest).unwrap().replacen('{', "{\"format\":\"cfa4.credits\",", 1);
+    std::fs::write(path, text).unwrap();
+}
+
+fn first_edit(file: &std::path::Path) -> Value {
+    let d: Value = serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap();
+    d["edits"][0].clone()
+}

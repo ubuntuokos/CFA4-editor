@@ -542,6 +542,20 @@ szöveg), C20c az átmenetek a stáblista-oldalstílusból.
   `params` mezőt kap; a Qt6 Credits munkaterület az átmenet nevét (az új típusokét is,
   fordítva) és a Text Reveal szövegét mutatja. **A C20 ezzel kész.**
 
+### C22 – Kétirányú kapcsolat (CFA4-TITLE-CREDITS-001 19.3)
+
+A 2026-12-24-i sorrendmódosítás (C22 → C23 → C21) szerint, egymás utáni PR-okban, friss main-ből.
+
+- **C22a – kézi módosítások a dokumentumban:** a `.cfa4credits` 2. változata `edits` mezőben
+  rétegkulcsonként tárolja a kézzel módosított réteget és az alapállapot (a generált réteg)
+  ujjlenyomatát. A `graphics.credits.save` elhelyezett stáblistából (`clip` vagy kijelölés)
+  beleírja (`edits` a válaszban); az `import` visszarakja (azonos elrendezésnél csak a módosított
+  beállításokat, különben a teljes réteget; `keptEdits` / `lostEdits`), a frissítés pedig a
+  szokott módon megtartja, mert a módosítás az idővonalon él (az oldalak a dokumentumot a
+  módosítások nélkül tárolják). Módosítás nélkül a fájl 1. változatú marad, így a régebbi CFA4 is
+  megnyitja. Ellenséges bemenet: legfeljebb 4096 módosítás, `MAX_DOC_BYTES`; ismeretlen kulcs vagy
+  más fajta réteg kimarad, sérült módosítás hiba, semmi sem kerül az idővonalra.
+
 ## 5. Sorrend és függőségek
 
 ```text
