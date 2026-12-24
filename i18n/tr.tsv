@@ -123,6 +123,7 @@
 	Continuous Bezier	Sürekli Bezier
 	Copy Paste Includes Sequence Markers	Kopyala-Yapıştır Sekans İşaretçilerini İçerir
 	Create Captions from Transcript…	Transkriptten Altyazı Oluştur…
+	Create Captions from Narration	Anlatımdan Altyazı Oluştur
 	Create Multi-Camera Source Sequence…	Çok Kameralı Kaynak Sekansı Oluştur…
 	Create Proxies…	Proxy Oluştur…
 	Crossfade	Çapraz Geçiş
@@ -4351,6 +4352,8 @@ export.summary	Low	düşük
 	No preview	Önizleme yok
 	Placing…	Yerleştiriliyor…
 	Placed {n} pages on the timeline.	Zaman çizelgesine {n} sayfa yerleştirildi.
+	Select Entire Credits	Jeneriğin Tamamını Seç
+	Showing the credits selected on the timeline.	Zaman çizelgesinde seçili jenerik gösteriliyor.
 	Credits Page Picture	Jenerik sayfası resmi
 	Preview Credits	Jeneriği önizle
 	Credits Styles	Jenerik stilleri
@@ -6757,3 +6760,118 @@ export.summary	Low	düşük
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	İnceleme notu yok. Not, giriş/çıkış aralığına ya da oynatma kafasındaki kareye aittir.
 	Review notes are not saved with the project.	İnceleme notları projeyle birlikte kaydedilmez.
 	{note} (changed since the note was made)	{note} (not oluşturulduktan sonra değişti)
+	A file name cannot be used. Rename the file and try again.	Bir dosya adı kullanılamıyor. Dosyayı yeniden adlandırıp tekrar deneyin.
+	A file or folder was not accepted. See the details.	Bir dosya veya klasör kabul edilmedi. Ayrıntılara bakın.
+	A limit was exceeded or something required is missing. See the details.	Bir sınır aşıldı ya da gerekli bir şey eksik. Ayrıntılara bakın.
+	A source file changed during the run. Nothing was written.	Bir kaynak dosya çalışma sırasında değişti. Hiçbir şey yazılmadı.
+	Add at least one input file.	En az bir girdi dosyası ekleyin.
+	Audio peaks	Ses tepeleri
+	Black level limit	Siyah düzeyi sınırı
+	CFA4's own FFmpeg	CFA4'ün kendi FFmpeg'i
+	Canceled	İptal edildi
+	Check Installation	Kurulumu denetle
+	Check the content	İçerik denetimi
+	Choose a work folder.	Bir çalışma klasörü seçin.
+	Choose an output file name.	Bir çıktı dosyası adı seçin.
+	Contact sheet file name	Temas şeridi dosyası
+	Cut sensitivity	Kesim duyarlılığı
+	Cut tolerance (s)	Kesim toleransı (sn)
+	Deep analysis	Ek ölçümler
+	Delivery Check	Teslim denetimi
+	Detect Black Borders	Siyah kenar algılama
+	EDL file name	EDL dosyası
+	Elapsed	Geçen süre
+	Export ProRes	ProRes olarak dışa aktar
+	FFmpeg license	FFmpeg lisansı
+	FFmpeg or ffprobe was not found.	FFmpeg veya ffprobe bulunamadı.
+	FFmpeg version	FFmpeg sürümü
+	Find Scenes	Sahne algılama
+	Find beats	Vuruşları algıla
+	Follow the center of motion	Hareketi izle
+	Frame-accurate cut	Kare doğruluğunda kesim
+	Highlight ratio	Öne çıkan an oranı
+	Ink-saving colors	Mürekkep tasarruflu renkler
+	Input files:	Girdi dosyaları:
+	Job Monitor	İş İzleyici
+	Keep the edit list	Kurgu listesini koru
+	Largest file (MB)	En büyük boyut (MB)
+	List only	Yalnızca listele
+	Longest duration (s)	En uzun süre (sn)
+	Longest scene (s)	En uzun sahne (sn)
+	Loudness range (LU)	Ses düzeyi aralığı (LU)
+	Margin (s)	Pay (sn)
+	Measure only	Yalnızca ölç
+	Media Operations	Medya İşlemleri
+	Media inspection tool (ffprobe)	Medya inceleme aracı (ffprobe)
+	Minimum confidence	En düşük güven
+	Most cuts	En çok kesim sayısı
+	Normalize Loudness	Ses düzeyi düzeltme
+	Operation	İşlem
+	Operation:	İşlem:
+	Output file name:	Çıktı dosyası adı:
+	Platform	Hedef platform
+	Probe	Medya bilgisi
+	Python version	Python sürümü
+	Quarterly review of the skill version	Medya araçları sürümünün üç aylık incelemesi
+	Rank by	Sıralama ölçütü
+	Refused	Reddedildi
+	Round to (pixels)	Şuna yuvarla (piksel)
+	Run	Çalıştır
+	Sample rate (Hz)	Örnekleme hızı (Hz)
+	Sampled	Örneklenmiş
+	Samples	Örnekler
+	Seconds to examine	Taranacak saniye
+	Segments (START-END, …)	Bölümler (BAŞLANGIÇ-BİTİŞ, …)
+	Sheet width (pixels)	Genişlik (px)
+	Shortest piece to keep (s)	Tutulacak en kısa parça (sn)
+	Shortest scene (s)	En kısa sahne (sn)
+	Shortest silence (s)	En kısa sessizlik (sn)
+	Shots	Çekimler
+	Silence threshold (dB)	Sessizlik eşiği (dB)
+	Skill folder	Medya araçları klasörü
+	Skill scripts	Medya araçları betikleri
+	Skill version	Medya araçları sürümü
+	Skip the loudness check	Ses düzeyi denetimini atla
+	Speech	Konuşma
+	Speech aware	Konuşmaya duyarlı
+	Target duration (s)	Hedef uzunluk (sn)
+	Target loudness (LUFS)	Hedef ses düzeyi (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Aracın yanıtı okunamadı veya çıktı dosyası eksik.
+	The installation has a problem.	Kurulumda bir sorun var.
+	The installation is ready.	Kurulum hazır.
+	The list of operations is not available yet.	İşlem listesi henüz kullanılamıyor.
+	The operation did not complete.	İşlem tamamlanmadı.
+	The operation failed. The source files are unchanged.	İşlem başarısız oldu. Kaynak dosyalar değişmedi.
+	The operation took too long and was stopped.	İşlem çok uzun sürdü ve durduruldu.
+	The operation used too much memory and was stopped.	İşlem çok fazla bellek kullandı ve durduruldu.
+	The operation was canceled. No output file was written.	İşlem iptal edildi. Çıktı dosyası yazılmadı.
+	The operation “{op}” has no setting “{key}”.	“{op}” işleminin “{key}” ayarı yok.
+	The operation “{op}” is not available.	“{op}” işlemi kullanılamıyor.
+	The request could not be read.	İstek okunamadı.
+	The result did not pass the check. See the details.	Sonuç denetimi geçemedi. Ayrıntılara bakın.
+	The setting “{key}” of “{op}” has an invalid value.	“{op}” işleminin “{key}” ayarının değeri geçersiz.
+	Tiles (columns x rows)	Kutucuklar (sütun x satır)
+	Time map file name	Zaman haritası dosyası
+	True peak limit (dBTP)	Gerçek tepe sınırı (dBTP)
+	Variable frame rate guard	Değişken kare hızı koruması
+	Waiting	Bekliyor
+	Work folder:	Çalışma klasörü:
+	“{value}” is not a valid number for “{name}”.	“{value}”, “{name}” için geçerli bir sayı değil.
+	Click Lock: hold the button still to drag without holding it	Click Lock: basılı tutmadan sürüklemek için düğmeyi kıpırdatmadan basılı tutun
+	Click Lock: click to drop, Esc to cancel	Click Lock: bırakmak için tıklayın, iptal için Esc
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Çekim başvurusu…
+	Shot Reference	Çekim başvurusu
+	Shot UUID (empty removes the reference):	Çekim UUID'si (boş bırakılırsa başvuru kaldırılır):
+	Touch screen: detected	Dokunmatik ekran: algılandı
+	Touch screen: not detected	Dokunmatik ekran: algılanmadı
+	Touchpad gestures: detected	Dokunmatik yüzey hareketleri: algılandı
+	Touchpad gestures: not detected	Dokunmatik yüzey hareketleri: algılanmadı
+	Analyze the motion of this clip now; click again to stop	Bu klibin hareketini şimdi çözümle; durdurmak için tekrar tıklayın
+	Analyzing {done}/{total}	Çözümleniyor {done}/{total}
+	Analysis stopped	Çözümleme durduruldu
+	Cached analyses: {files} ({size})	Önbellekteki çözümlemeler: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: yalnızca görüntünün kaymasını izler. En hızlısı, en az artefakt.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: eğimi ve yakınlaştırma kaymasını da düzeltir.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: kameranın bütün olarak dönüşünü düzeltir. Çoğu elde çekime uygundur.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: görüntüyü bükerek paralaks titremesini de giderir. En yavaşıdır; uzun, izlenebilir çekimler gerekir.

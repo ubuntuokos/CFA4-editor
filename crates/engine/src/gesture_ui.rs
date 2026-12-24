@@ -386,7 +386,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec(
             "surface.gesture.sample",
             "Mouse Gesture Sample",
-            r#"{"op":"press"|"move"|"release"|"cancel"|"focus"|"activate"|"tick"|"wheel","code?":int,"x?":int,"y?":int,"dx?":int,"dy?":int,"tNs?":int,"modifiers?":int,"from?":"editor"|"window","context?":str,"widget?":str,"conflict?":bool,"target?":{"kind":"mediaAsset","path":str}|{"kind":"timelineClip","clip":int}|{"kind":"keyframe","clip":int,"effect":int|str,"param":str,"mask?":int,"mediaTime":int}|{"kind":"trackKeyframe","strip":str,"lane":str,"time":int}}"#,
+            r#"{"op":"press"|"move"|"release"|"cancel"|"focus"|"activate"|"tick"|"wheel"|"native","fingers?":int,"zoom?":int,"rotate?":int,"panX?":int,"panY?":int,"code?":int,"x?":int,"y?":int,"dx?":int,"dy?":int,"tNs?":int,"modifiers?":int,"from?":"editor"|"window","context?":str,"widget?":str,"conflict?":bool,"target?":{"kind":"mediaAsset","path":str}|{"kind":"timelineClip","clip":int}|{"kind":"keyframe","clip":int,"effect":int|str,"param":str,"mask?":int,"mediaTime":int}|{"kind":"trackKeyframe","strip":str,"lane":str,"time":int}}"#,
             sample,
         ),
         spec(
@@ -551,6 +551,7 @@ fn sample(s: &mut Session, p: &Value) -> Result<Value> {
     let claimed = p.get("claimed").and_then(Value::as_bool).unwrap_or(false);
     let dx = wheel_delta(p, "dx")?;
     let dy = wheel_delta(p, "dy")?;
+    let native = (op == "native").then(|| NativeGesture::read(p));
     let target = resolve_target(s, read_target(p.get("target"))?);
     let prefs = s.prefs.control_surfaces.clone();
     let reply = with_ui(|ui| {
@@ -581,6 +582,9 @@ fn sample(s: &mut Session, p: &Value) -> Result<Value> {
                 ui.clock
             }
         };
+        if let Some(native) = native {
+            return feed_native(ui, &prefs, native, widget, context.as_deref(), &target);
+        }
         let sample =
             PointerSampleIn { op, code, x, y, dx, dy, modifiers, t_ns, conflict, widget, explicit: context.as_deref(), target: &target, probe, claimed };
         feed_qt(ui, &prefs, &sample)
@@ -908,6 +912,71 @@ fn begin_learn(ui: &mut UiState, mode: &str, phase: &str, id: &str, spatial: boo
         }
         _ => Err(bad("learn mode or phase is not usable")),
     }
+}
+
+/// CFA4-INPUT-ADAPTER-001 G3: what one finished touchpad or touch screen gesture moved, as Qt
+/// summed it up. Zoom is in thousandths of the starting size, rotation in thousandths of a degree
+/// (clockwise positive), the pan in pixels.
+#[derive(Clone, Copy)]
+struct NativeGesture {
+    fingers: i32,
+    zoom: i32,
+    rotate: i32,
+    pan_x: i32,
+    pan_y: i32,
+}
+
+/// Below these a touch is not a gesture: 15 % size change, 15 degrees, 100 px with three fingers.
+const NATIVE_MIN_ZOOM: u32 = 150;
+const NATIVE_MIN_ROTATE: u32 = 15_000;
+const NATIVE_MIN_PAN: u32 = 100;
+
+impl NativeGesture {
+    fn read(p: &Value) -> Self {
+        let field = |key: &str| i32_field(p, key).unwrap_or(0);
+        Self { fingers: field("fingers"), zoom: field("zoom"), rotate: field("rotate"), pan_x: field("panX"), pan_y: field("panY") }
+    }
+
+    /// The gesture id. A three-finger swipe is the same id as the mouse stroke in that
+    /// direction; two fingers moving together stay the panels' scroll.
+    fn id(self) -> Option<&'static str> {
+        if self.zoom.unsigned_abs() >= NATIVE_MIN_ZOOM {
+            return Some(if self.zoom > 0 { "native.pinch.out" } else { "native.pinch.in" });
+        }
+        if self.rotate.unsigned_abs() >= NATIVE_MIN_ROTATE {
+            return Some(if self.rotate > 0 { "native.rotate.right" } else { "native.rotate.left" });
+        }
+        let (x, y) = (self.pan_x.unsigned_abs(), self.pan_y.unsigned_abs());
+        if self.fingers < 3 || x.max(y) < NATIVE_MIN_PAN {
+            return None;
+        }
+        Some(match (x >= y, self.pan_x > 0, self.pan_y > 0) {
+            (true, true, _) => "direction.right",
+            (true, false, _) => "direction.left",
+            (false, _, true) => "direction.down",
+            (false, _, false) => "direction.up",
+        })
+    }
+}
+
+/// A native gesture runs through the same binding, context and built-in lookup as a mouse stroke.
+fn feed_native(ui: &mut UiState, prefs: &ControlSurfacePrefs, native: NativeGesture, widget: &str, explicit: Option<&str>, target: &Value) -> Result<Value> {
+    begin_sample(ui, prefs, false, widget, explicit);
+    let capturing = !matches!(ui.mode, Mode::Off);
+    let id = native.id();
+    let mut delivered = None;
+    if let Some(id) = id {
+        let held = std::mem::replace(&mut ui.target, target.clone());
+        let input = SurfaceInput::Gesture { id: id.to_string(), context: String::new() };
+        let result = deliver_if_live(ui, prefs, Some(input), capturing);
+        ui.target = held;
+        delivered = result?;
+    }
+    let mut body = view_with_button(ui, prefs, &held_view(ui, None), Some((delivered, ui.runtime.hold_count())));
+    if let Some(obj) = body.as_object_mut() {
+        obj.insert("native".into(), json!({"id": id}));
+    }
+    Ok(body)
 }
 
 struct PointerSampleIn<'a> {
@@ -3752,6 +3821,40 @@ mod tests {
         s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
         let short = stroke(&mut s, QT_RIGHT);
         assert_ne!(short["outcome"]["id"], "direction.right");
+    }
+
+    #[test]
+    fn a_native_gesture_runs_the_bound_command_and_the_timeline_built_in() {
+        let mut s = session();
+        s.execute("surface.gesture.configure", json!({"enabled": true, "armed": true})).unwrap();
+        s.execute("surface.gesture.map", json!({"op": "set", "id": "native.pinch.out", "command": "playback.toggle"})).unwrap();
+        let count = || crate::surface_runtime::with(|rt| rt.events.iter().filter(|e| e["event"] == "surfaceAction").count());
+        let send = |s: &mut Session, extra: Value| {
+            let mut body = json!({"op": "native", "from": "window", "fingers": 2, "context": "global"});
+            body.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
+            s.execute("surface.gesture.sample", body).unwrap()
+        };
+        let view = send(&mut s, json!({"zoom": 500}));
+        assert_eq!(view["native"]["id"], "native.pinch.out");
+        assert_eq!(count(), 1);
+        let view = send(&mut s, json!({"zoom": 10}));
+        assert!(view["native"]["id"].is_null());
+        let _ = send(&mut s, json!({"fingers": 3, "panX": 200, "context": "Timeline"}));
+        assert_eq!(count(), 2);
+    }
+
+    #[test]
+    fn native_gestures_are_recognized_in_the_engine() {
+        let n = |fingers, zoom, rotate, pan_x, pan_y| super::NativeGesture { fingers, zoom, rotate, pan_x, pan_y }.id();
+        assert_eq!(n(2, 400, 0, 0, 0), Some("native.pinch.out"));
+        assert_eq!(n(2, -400, 90_000, 0, 0), Some("native.pinch.in"));
+        assert_eq!(n(2, 10, 20_000, 0, 0), Some("native.rotate.right"));
+        assert_eq!(n(2, 0, -20_000, 0, 0), Some("native.rotate.left"));
+        assert_eq!(n(3, 0, 0, 150, 20), Some("direction.right"));
+        assert_eq!(n(4, 0, 0, -10, -150), Some("direction.up"));
+        assert_eq!(n(2, 0, 0, 500, 0), None, "two fingers keep scrolling");
+        assert_eq!(n(3, 100, 10_000, 50, 50), None);
+        assert_eq!(n(3, i32::MIN, i32::MIN, i32::MIN, i32::MIN), Some("native.pinch.in"));
     }
 
     #[test]

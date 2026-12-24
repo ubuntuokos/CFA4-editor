@@ -126,6 +126,7 @@
 	Continuous Bezier	Kontinuerlig Bézier
 	Copy Paste Includes Sequence Markers	Kopiera och klistra in tar med sekvensmarkörer
 	Create Captions from Transcript…	Skapa undertexter från transkription…
+	Create Captions from Narration	Skapa undertexter från speakerrösten
 	Create Multi-Camera Source Sequence…	Skapa källsekvens för flera kameror…
 	Create Proxies…	Skapa proxyfiler…
 	Crossfade	Korstoning
@@ -4352,6 +4353,8 @@ export.summary	Low	låg
 	No preview	Ingen förhandsvisning
 	Placing…	Placerar…
 	Placed {n} pages on the timeline.	{n} sidor placerades på tidslinjen.
+	Select Entire Credits	Markera hela eftertexten
+	Showing the credits selected on the timeline.	Visar eftertexterna som är markerade på tidslinjen.
 	Credits Page Picture	Bild av eftertextsida
 	Preview Credits	Förhandsvisa eftertexter
 	Credits Styles	Eftertextstilar
@@ -6758,3 +6761,118 @@ export.summary	Low	låg
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Inga granskningsanteckningar. En anteckning hör till in/ut-området eller till bildrutan vid spelhuvudet.
 	Review notes are not saved with the project.	Granskningsanteckningar sparas inte med projektet.
 	{note} (changed since the note was made)	{note} (ändrat sedan anteckningen gjordes)
+	A file name cannot be used. Rename the file and try again.	Ett filnamn kan inte användas. Byt namn på filen och försök igen.
+	A file or folder was not accepted. See the details.	En fil eller mapp godtogs inte. Se detaljerna.
+	A limit was exceeded or something required is missing. See the details.	En gräns överskreds eller något som krävs saknas. Se detaljerna.
+	A source file changed during the run. Nothing was written.	En källfil ändrades under körningen. Ingenting skrevs.
+	Add at least one input file.	Lägg till minst en indatafil.
+	Audio peaks	Ljudtoppar
+	Black level limit	Gräns för svartnivå
+	CFA4's own FFmpeg	CFA4:s egen FFmpeg
+	Canceled	Avbruten
+	Check Installation	Kontrollera installationen
+	Check the content	Innehållskontroll
+	Choose a work folder.	Välj en arbetsmapp.
+	Choose an output file name.	Välj ett namn på utdatafilen.
+	Contact sheet file name	Kontaktkopians fil
+	Cut sensitivity	Klippkänslighet
+	Cut tolerance (s)	Klipptolerans (s)
+	Deep analysis	Extra mätningar
+	Delivery Check	Leveranskontroll
+	Detect Black Borders	Upptäckt av svarta kanter
+	EDL file name	EDL-fil
+	Elapsed	Förfluten tid
+	Export ProRes	Exportera som ProRes
+	FFmpeg license	FFmpeg-licens
+	FFmpeg or ffprobe was not found.	FFmpeg eller ffprobe hittades inte.
+	FFmpeg version	FFmpeg-version
+	Find Scenes	Scenigenkänning
+	Find beats	Upptäck taktslag
+	Follow the center of motion	Följ rörelse
+	Frame-accurate cut	Bildexakt klippning
+	Highlight ratio	Andel höjdpunkter
+	Ink-saving colors	Bläcksparande färger
+	Input files:	Indatafiler:
+	Job Monitor	Jobbövervakning
+	Keep the edit list	Behåll klipplistan
+	Largest file (MB)	Största storlek (MB)
+	List only	Endast lista
+	Longest duration (s)	Längsta längd (s)
+	Longest scene (s)	Längsta scen (s)
+	Loudness range (LU)	Ljudstyrkeomfång (LU)
+	Margin (s)	Marginal (s)
+	Measure only	Endast mätning
+	Media Operations	Mediaåtgärder
+	Media inspection tool (ffprobe)	Verktyg för mediagranskning (ffprobe)
+	Minimum confidence	Lägsta säkerhet
+	Most cuts	Högsta antal klipp
+	Normalize Loudness	Ljudstyrkekorrigering
+	Operation	Åtgärd
+	Operation:	Åtgärd:
+	Output file name:	Utdatafilens namn:
+	Platform	Plattform
+	Probe	Medieinformation
+	Python version	Python-version
+	Quarterly review of the skill version	Kvartalsvis granskning av mediaverktygens version
+	Rank by	Rangordna efter
+	Refused	Nekad
+	Round to (pixels)	Avrunda till (pixlar)
+	Run	Kör
+	Sample rate (Hz)	Samplingsfrekvens (Hz)
+	Sampled	Provtagen
+	Samples	Prover
+	Seconds to examine	Sekunder att skanna
+	Segments (START-END, …)	Segment (START-SLUT, …)
+	Sheet width (pixels)	Bredd (px)
+	Shortest piece to keep (s)	Kortaste stycke att behålla (s)
+	Shortest scene (s)	Kortaste scen (s)
+	Shortest silence (s)	Kortaste tystnad (s)
+	Shots	Tagningar
+	Silence threshold (dB)	Tystnadströskel (dB)
+	Skill folder	Mediaverktygens mapp
+	Skill scripts	Mediaverktygens skript
+	Skill version	Mediaverktygens version
+	Skip the loudness check	Hoppa över ljudstyrkekontrollen
+	Speech	Tal
+	Speech aware	Talmedveten
+	Target duration (s)	Mållängd (s)
+	Target loudness (LUFS)	Målljudstyrka (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Verktygets svar kunde inte läsas, eller så saknas utdatafilen.
+	The installation has a problem.	Installationen har ett problem.
+	The installation is ready.	Installationen är klar.
+	The list of operations is not available yet.	Listan över åtgärder är inte tillgänglig än.
+	The operation did not complete.	Åtgärden slutfördes inte.
+	The operation failed. The source files are unchanged.	Åtgärden misslyckades. Källfilerna är oförändrade.
+	The operation took too long and was stopped.	Åtgärden tog för lång tid och stoppades.
+	The operation used too much memory and was stopped.	Åtgärden använde för mycket minne och stoppades.
+	The operation was canceled. No output file was written.	Åtgärden avbröts. Ingen utdatafil skrevs.
+	The operation “{op}” has no setting “{key}”.	Åtgärden ”{op}” har ingen inställning ”{key}”.
+	The operation “{op}” is not available.	Åtgärden ”{op}” är inte tillgänglig.
+	The request could not be read.	Begäran kunde inte läsas.
+	The result did not pass the check. See the details.	Resultatet klarade inte kontrollen. Se detaljerna.
+	The setting “{key}” of “{op}” has an invalid value.	Inställningen ”{key}” för ”{op}” har ett ogiltigt värde.
+	Tiles (columns x rows)	Rutor (kolumner x rader)
+	Time map file name	Tidskartans fil
+	True peak limit (dBTP)	Gräns för True Peak (dBTP)
+	Variable frame rate guard	Skydd för variabel bildfrekvens
+	Waiting	Väntar
+	Work folder:	Arbetsmapp:
+	“{value}” is not a valid number for “{name}”.	”{value}” är inte ett giltigt tal för ”{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: håll knappen stilla för att dra utan att hålla den nedtryckt
+	Click Lock: click to drop, Esc to cancel	Click Lock: klicka för att släppa, Esc avbryter
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Tagningsreferens…
+	Shot Reference	Tagningsreferens
+	Shot UUID (empty removes the reference):	Tagningens UUID (tomt fält tar bort referensen):
+	Touch screen: detected	Pekskärm: hittad
+	Touch screen: not detected	Pekskärm: inte hittad
+	Touchpad gestures: detected	Styrplattegester: hittade
+	Touchpad gestures: not detected	Styrplattegester: inte hittade
+	Analyze the motion of this clip now; click again to stop	Analysera klippets rörelse nu; klicka igen för att stoppa
+	Analyzing {done}/{total}	Analyserar {done}/{total}
+	Analysis stopped	Analysen stoppad
+	Cached analyses: {files} ({size})	Cachade analyser: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: följer bara bildens förskjutning. Snabbast, med minst artefakter.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: korrigerar även lutning och zoomdrift.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: korrigerar kamerans vridning som helhet. Bra för de flesta handhållna tagningar.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: böjer bilden för att även ta bort parallaxskakning. Långsammast; kräver långa, spårbara tagningar.

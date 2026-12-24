@@ -400,7 +400,7 @@ class EffectsPanel(QWidget):
     def _show_grid(self) -> None:
         wide = self.width() > WIDE_PX and self.grid_folder is not None
         self.grid.setVisible(wide)
-        self.tree.setMaximumWidth(300 if wide else 16_777_215)
+        self.tree.setMaximumWidth(scale.px(300) if wide else 16_777_215)
         if not wide:
             return
         names = [str(p.get("name")) for p in self.lumetri.get("presets") or [] if isinstance(p, dict) and p.get("folder") == self.grid_folder]

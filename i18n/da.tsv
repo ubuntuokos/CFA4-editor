@@ -131,6 +131,7 @@
 	Copy	Kopier
 	Copy Paste Includes Sequence Markers	Kopier og indsæt medtager sekvensmarkører
 	Create Captions from Transcript…	Opret undertekster fra transskription…
+	Create Captions from Narration	Opret undertekster fra speak
 	Create Multi-Camera Source Sequence…	Opret flerkamera-kildesekvens…
 	Create Proxies…	Opret proxyer…
 	Crossfade	Krydsfade
@@ -4352,6 +4353,8 @@ export.summary	Low	lav
 	No preview	Ingen forhåndsvisning
 	Placing…	Placerer…
 	Placed {n} pages on the timeline.	{n} sider placeret på tidslinjen.
+	Select Entire Credits	Marker alle rulletekster
+	Showing the credits selected on the timeline.	Viser de rulletekster, der er valgt på tidslinjen.
 	Credits Page Picture	Billede af rulletekstside
 	Preview Credits	Forhåndsvis rulletekster
 	Credits Styles	Rulletekststilarter
@@ -6758,3 +6761,118 @@ export.summary	Low	lav
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ingen gennemgangsnoter. En note hører til ind/ud-området eller til billedet ved afspilningshovedet.
 	Review notes are not saved with the project.	Gennemgangsnoter gemmes ikke med projektet.
 	{note} (changed since the note was made)	{note} (ændret siden noten blev lavet)
+	A file name cannot be used. Rename the file and try again.	Et filnavn kan ikke bruges. Omdøb filen, og prøv igen.
+	A file or folder was not accepted. See the details.	En fil eller mappe blev ikke accepteret. Se detaljerne.
+	A limit was exceeded or something required is missing. See the details.	En grænse blev overskredet, eller noget påkrævet mangler. Se detaljerne.
+	A source file changed during the run. Nothing was written.	En kildefil ændrede sig under kørslen. Intet blev skrevet.
+	Add at least one input file.	Tilføj mindst én inputfil.
+	Audio peaks	Lydtoppe
+	Black level limit	Grænse for sortniveau
+	CFA4's own FFmpeg	CFA4's egen FFmpeg
+	Canceled	Annulleret
+	Check Installation	Kontrollér installationen
+	Check the content	Indholdskontrol
+	Choose a work folder.	Vælg en arbejdsmappe.
+	Choose an output file name.	Vælg et navn til outputfilen.
+	Contact sheet file name	Kontaktarkets fil
+	Cut sensitivity	Klipfølsomhed
+	Cut tolerance (s)	Kliptolerance (s)
+	Deep analysis	Ekstra målinger
+	Delivery Check	Leveringskontrol
+	Detect Black Borders	Registrering af sorte kanter
+	EDL file name	EDL-fil
+	Elapsed	Forløbet
+	Export ProRes	Eksportér som ProRes
+	FFmpeg license	FFmpeg-licens
+	FFmpeg or ffprobe was not found.	FFmpeg eller ffprobe blev ikke fundet.
+	FFmpeg version	FFmpeg-version
+	Find Scenes	Scenegenkendelse
+	Find beats	Registrér taktslag
+	Follow the center of motion	Følg bevægelse
+	Frame-accurate cut	Billednøjagtig klipning
+	Highlight ratio	Andel af højdepunkter
+	Ink-saving colors	Blæksparende farver
+	Input files:	Inputfiler:
+	Job Monitor	Jobovervågning
+	Keep the edit list	Behold klippelisten
+	Largest file (MB)	Største størrelse (MB)
+	List only	Kun liste
+	Longest duration (s)	Længste varighed (s)
+	Longest scene (s)	Længste scene (s)
+	Loudness range (LU)	Lydstyrkeområde (LU)
+	Margin (s)	Margen (s)
+	Measure only	Kun måling
+	Media Operations	Medieoperationer
+	Media inspection tool (ffprobe)	Værktøj til mediekontrol (ffprobe)
+	Minimum confidence	Mindste sikkerhed
+	Most cuts	Højeste antal klip
+	Normalize Loudness	Lydstyrkekorrektion
+	Operation	Handling
+	Operation:	Handling:
+	Output file name:	Outputfilens navn:
+	Platform	Målplatform
+	Probe	Medieoplysninger
+	Python version	Python-version
+	Quarterly review of the skill version	Kvartalsvis gennemgang af medieværktøjernes version
+	Rank by	Rangér efter
+	Refused	Afvist
+	Round to (pixels)	Afrund til (pixels)
+	Run	Kør
+	Sample rate (Hz)	Samplingfrekvens (Hz)
+	Sampled	Udtaget som stikprøve
+	Samples	Prøver
+	Seconds to examine	Sekunder at scanne
+	Segments (START-END, …)	Segmenter (START-SLUT, …)
+	Sheet width (pixels)	Bredde (px)
+	Shortest piece to keep (s)	Korteste stykke, der beholdes (s)
+	Shortest scene (s)	Korteste scene (s)
+	Shortest silence (s)	Korteste stilhed (s)
+	Shots	Optagelser
+	Silence threshold (dB)	Tærskel for stilhed (dB)
+	Skill folder	Medieværktøjernes mappe
+	Skill scripts	Medieværktøjernes scripts
+	Skill version	Medieværktøjernes version
+	Skip the loudness check	Spring lydstyrkekontrollen over
+	Speech	Tale
+	Speech aware	Taleorienteret
+	Target duration (s)	Mållængde (s)
+	Target loudness (LUFS)	Mållydstyrke (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Værktøjets svar kunne ikke læses, eller outputfilen mangler.
+	The installation has a problem.	Installationen har et problem.
+	The installation is ready.	Installationen er klar.
+	The list of operations is not available yet.	Listen over handlinger er ikke tilgængelig endnu.
+	The operation did not complete.	Handlingen blev ikke fuldført.
+	The operation failed. The source files are unchanged.	Handlingen mislykkedes. Kildefilerne er uændrede.
+	The operation took too long and was stopped.	Handlingen tog for lang tid og blev stoppet.
+	The operation used too much memory and was stopped.	Handlingen brugte for meget hukommelse og blev stoppet.
+	The operation was canceled. No output file was written.	Handlingen blev annulleret. Der blev ikke skrevet nogen outputfil.
+	The operation “{op}” has no setting “{key}”.	Handlingen "{op}" har ingen indstilling "{key}".
+	The operation “{op}” is not available.	Handlingen "{op}" er ikke tilgængelig.
+	The request could not be read.	Anmodningen kunne ikke læses.
+	The result did not pass the check. See the details.	Resultatet bestod ikke kontrollen. Se detaljerne.
+	The setting “{key}” of “{op}” has an invalid value.	Indstillingen "{key}" for "{op}" har en ugyldig værdi.
+	Tiles (columns x rows)	Felter (kolonner x rækker)
+	Time map file name	Tidskortets fil
+	True peak limit (dBTP)	Grænse for true peak (dBTP)
+	Variable frame rate guard	Beskyttelse af variabel billedhastighed
+	Waiting	Venter
+	Work folder:	Arbejdsmappe:
+	“{value}” is not a valid number for “{name}”.	"{value}" er ikke et gyldigt tal for "{name}".
+	Click Lock: hold the button still to drag without holding it	Click Lock: hold knappen stille for at trække uden at holde den nede
+	Click Lock: click to drop, Esc to cancel	Click Lock: klik for at slippe, Esc annullerer
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Reference til indstilling…
+	Shot Reference	Reference til indstilling
+	Shot UUID (empty removes the reference):	Indstillingens UUID (tomt felt fjerner referencen):
+	Touch screen: detected	Berøringsskærm: fundet
+	Touch screen: not detected	Berøringsskærm: ikke fundet
+	Touchpad gestures: detected	Touchpad-bevægelser: fundet
+	Touchpad gestures: not detected	Touchpad-bevægelser: ikke fundet
+	Analyze the motion of this clip now; click again to stop	Analysér dette klips bevægelse nu; klik igen for at stoppe
+	Analyzing {done}/{total}	Analyserer {done}/{total}
+	Analysis stopped	Analysen er stoppet
+	Cached analyses: {files} ({size})	Cachede analyser: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: følger kun billedets forskydning. Hurtigst, med færrest artefakter.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: retter også hældning og zoomdrift.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: retter kameraets drejning som helhed. God til de fleste håndholdte optagelser.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: bøjer billedet for også at fjerne parallakserystelser. Langsomst; kræver lange, sporbare optagelser.

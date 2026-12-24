@@ -123,6 +123,7 @@
 	Continuous Bezier	Plynulá Bézierova
 	Copy Paste Includes Sequence Markers	Kopírovat a vložit včetně značek sekvence
 	Create Captions from Transcript…	Vytvořit titulky z přepisu…
+	Create Captions from Narration	Vytvořit titulky z komentáře
 	Create Multi-Camera Source Sequence…	Vytvořit zdrojovou vícekamerovou sekvenci…
 	Create Proxies…	Vytvořit proxy…
 	Crossfade	Prolnutí
@@ -4350,6 +4351,8 @@ export.summary	Low	nízká
 	No preview	Bez náhledu
 	Placing…	Umísťování…
 	Placed {n} pages on the timeline.	Na časovou osu umístěno stránek: {n}.
+	Select Entire Credits	Vybrat celé titulky tvůrců
+	Showing the credits selected on the timeline.	Zobrazují se titulky tvůrců vybrané na časové ose.
 	Credits Page Picture	Obrázek stránky titulků tvůrců
 	Preview Credits	Náhled titulků tvůrců
 	Credits Styles	Styly titulků tvůrců
@@ -6756,3 +6759,118 @@ export.summary	Low	nízká
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
 	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
 	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)
+	A file name cannot be used. Rename the file and try again.	Název souboru nelze použít. Přejmenujte soubor a zkuste to znovu.
+	A file or folder was not accepted. See the details.	Soubor nebo složka nebyly přijaty. Viz podrobnosti.
+	A limit was exceeded or something required is missing. See the details.	Byl překročen limit nebo chybí něco potřebného. Viz podrobnosti.
+	A source file changed during the run. Nothing was written.	Zdrojový soubor se během běhu změnil. Nic se nezapsalo.
+	Add at least one input file.	Přidejte alespoň jeden vstupní soubor.
+	Audio peaks	Zvukové špičky
+	Black level limit	Limit úrovně černé
+	CFA4's own FFmpeg	Vlastní FFmpeg programu CFA4
+	Canceled	Zrušeno
+	Check Installation	Zkontrolovat instalaci
+	Check the content	Kontrola obsahu
+	Choose a work folder.	Vyberte pracovní složku.
+	Choose an output file name.	Vyberte název výstupního souboru.
+	Contact sheet file name	Soubor kontaktního archu
+	Cut sensitivity	Citlivost střihu
+	Cut tolerance (s)	Tolerance střihu (s)
+	Deep analysis	Další měření
+	Delivery Check	Kontrola před odevzdáním
+	Detect Black Borders	Detekce černých okrajů
+	EDL file name	Soubor EDL
+	Elapsed	Uplynulo
+	Export ProRes	Exportovat jako ProRes
+	FFmpeg license	Licence FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg nebo ffprobe nebyl nalezen.
+	FFmpeg version	Verze FFmpeg
+	Find Scenes	Detekce scén
+	Find beats	Rozpoznávat údery
+	Follow the center of motion	Sledovat pohyb
+	Frame-accurate cut	Střih přesný na snímek
+	Highlight ratio	Poměr nejzajímavějších míst
+	Ink-saving colors	Barvy šetřící inkoust
+	Input files:	Vstupní soubory:
+	Job Monitor	Sledování úloh
+	Keep the edit list	Zachovat střihový seznam
+	Largest file (MB)	Největší velikost (MB)
+	List only	Pouze vypsat
+	Longest duration (s)	Nejdelší doba trvání (s)
+	Longest scene (s)	Nejdelší scéna (s)
+	Loudness range (LU)	Rozsah hlasitosti (LU)
+	Margin (s)	Rezerva (s)
+	Measure only	Pouze měřit
+	Media Operations	Operace s médii
+	Media inspection tool (ffprobe)	Nástroj pro kontrolu médií (ffprobe)
+	Minimum confidence	Minimální jistota
+	Most cuts	Nejvyšší počet střihů
+	Normalize Loudness	Korekce hlasitosti
+	Operation	Operace
+	Operation:	Operace:
+	Output file name:	Název výstupního souboru:
+	Platform	Platforma
+	Probe	Informace o médiu
+	Python version	Verze Pythonu
+	Quarterly review of the skill version	Čtvrtletní kontrola verze mediálních nástrojů
+	Rank by	Seřadit podle
+	Refused	Odmítnuto
+	Round to (pixels)	Zaokrouhlit na (pixely)
+	Run	Spustit
+	Sample rate (Hz)	Vzorkovací frekvence (Hz)
+	Sampled	Vzorkováno
+	Samples	Vzorky
+	Seconds to examine	Sekundy ke zkoumání
+	Segments (START-END, …)	Úseky (ZAČÁTEK-KONEC, …)
+	Sheet width (pixels)	Šířka (px)
+	Shortest piece to keep (s)	Nejkratší zachovaný úsek (s)
+	Shortest scene (s)	Nejkratší scéna (s)
+	Shortest silence (s)	Nejkratší ticho (s)
+	Shots	Záběry
+	Silence threshold (dB)	Práh ticha (dB)
+	Skill folder	Složka mediálních nástrojů
+	Skill scripts	Skripty mediálních nástrojů
+	Skill version	Verze mediálních nástrojů
+	Skip the loudness check	Přeskočit kontrolu hlasitosti
+	Speech	Řeč
+	Speech aware	S ohledem na řeč
+	Target duration (s)	Cílová délka (s)
+	Target loudness (LUFS)	Cílová hlasitost (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Odpověď nástroje nelze přečíst, nebo chybí výstupní soubor.
+	The installation has a problem.	Instalace má problém.
+	The installation is ready.	Instalace je připravena.
+	The list of operations is not available yet.	Seznam operací zatím není k dispozici.
+	The operation did not complete.	Operace nebyla dokončena.
+	The operation failed. The source files are unchanged.	Operace se nezdařila. Zdrojové soubory jsou beze změny.
+	The operation took too long and was stopped.	Operace trvala příliš dlouho a byla zastavena.
+	The operation used too much memory and was stopped.	Operace použila příliš mnoho paměti a byla zastavena.
+	The operation was canceled. No output file was written.	Operace byla zrušena. Nebyl zapsán žádný výstupní soubor.
+	The operation “{op}” has no setting “{key}”.	Operace „{op}“ nemá nastavení „{key}“.
+	The operation “{op}” is not available.	Operace „{op}“ není dostupná.
+	The request could not be read.	Požadavek nelze přečíst.
+	The result did not pass the check. See the details.	Výsledek neprošel kontrolou. Viz podrobnosti.
+	The setting “{key}” of “{op}” has an invalid value.	Nastavení „{key}“ operace „{op}“ má neplatnou hodnotu.
+	Tiles (columns x rows)	Dlaždice (sloupce x řádky)
+	Time map file name	Soubor časové mapy
+	True peak limit (dBTP)	Limit skutečné špičky (dBTP)
+	Variable frame rate guard	Ochrana proměnlivé snímkové frekvence
+	Waiting	Čeká
+	Work folder:	Pracovní složka:
+	“{value}” is not a valid number for “{name}”.	„{value}“ není platné číslo pro „{name}“.
+	Click Lock: hold the button still to drag without holding it	Click Lock: podržte tlačítko bez pohybu a táhněte bez jeho držení
+	Click Lock: click to drop, Esc to cancel	Click Lock: kliknutím pustíte, Esc zruší
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Odkaz na záběr…
+	Shot Reference	Odkaz na záběr
+	Shot UUID (empty removes the reference):	UUID záběru (prázdné pole odkaz odstraní):
+	Touch screen: detected	Dotyková obrazovka: zjištěna
+	Touch screen: not detected	Dotyková obrazovka: nezjištěna
+	Touchpad gestures: detected	Gesta touchpadu: zjištěna
+	Touchpad gestures: not detected	Gesta touchpadu: nezjištěna
+	Analyze the motion of this clip now; click again to stop	Analyzovat pohyb tohoto klipu hned; dalším kliknutím zastavíte
+	Analyzing {done}/{total}	Analyzuji {done}/{total}
+	Analysis stopped	Analýza zastavena
+	Cached analyses: {files} ({size})	Analýzy v mezipaměti: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: sleduje jen posun obrazu. Nejrychlejší, nejméně artefaktů.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: opravuje i náklon a drift přiblížení.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: opravuje otočení kamery jako celku. Vhodné pro většinu záběrů z ruky.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: ohýbá obraz, aby odstranil i chvění z paralaxy. Nejpomalejší; potřebuje dlouhé, sledovatelné záběry.

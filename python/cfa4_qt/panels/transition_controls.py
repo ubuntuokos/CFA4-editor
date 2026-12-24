@@ -22,7 +22,7 @@ import math
 from typing import Any
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QFont, QMouseEvent, QPainter, QPaintEvent, QPen, QPolygonF
+from PySide6.QtGui import QColor, QFont, QMouseEvent, QPainter, QPaintEvent, QPen, QPolygonF, QStandardItemModel
 from PySide6.QtWidgets import (
     QCheckBox,
     QColorDialog,
@@ -54,6 +54,7 @@ from .effect_controls import (
 )
 from .timeline import duration_frames
 from ..design import content
+from ..design import scale
 
 RULER_H = 24
 BAR_H = 18
@@ -87,7 +88,7 @@ class TransitionLane(QWidget):
         self.view = view
         self.setObjectName("effectControls.transition.timeline")
         self.setMouseTracking(True)
-        self.setMinimumWidth(30)
+        self.setMinimumWidth(scale.px(30))
         self._drag: dict[str, Any] | None = None
         self._seeking = False
 
@@ -96,7 +97,8 @@ class TransitionLane(QWidget):
         """The cut with one and a half times the transition's duration either side; held still
         while a drag changes the transition under it."""
         if self._drag is not None:
-            return self._drag["view"]
+            view: tuple[int, int] = self._drag["view"]
+            return view
         d = self.view.data or {}
         frame = max(1, as_int(d.get("frame"), 1))
         half = max(as_int(d.get("duration")), frame, 1) * 3 // 2
@@ -154,7 +156,7 @@ class TransitionLane(QWidget):
         x, r0, r2 = self.cut_x(), self.row_rect(0), self.row_rect(2)
         return QRectF(x - CUT_PX, r0.top(), 2 * CUT_PX, r2.bottom() - r0.top())
 
-    def grab(self, x: float) -> str:
+    def edge_at(self, x: float) -> str:
         """The end a press at ``x`` grabs ("in", "out") or "" for the middle."""
         span = self.span_rect()
         zone = min(EDGE_PX, span.width() / 3)
@@ -254,7 +256,7 @@ class TransitionLane(QWidget):
             # Premiere's "Move a cut and transition together" (one timeline.roll on release)
             self._drag = {"edge": "cut", "x": pos.x(), "view": self.span_of_view(), "delta": 0}
         elif self.span_rect().contains(pos):
-            self._drag = {"edge": self.grab(pos.x()), "x": pos.x(), "view": self.span_of_view(), "delta": 0,
+            self._drag = {"edge": self.edge_at(pos.x()), "x": pos.x(), "view": self.span_of_view(), "delta": 0,
                           "start": as_int(d.get("start")), "duration": as_int(d.get("duration")), "begun": False}
 
     def mouseMoveEvent(self, e: QMouseEvent) -> None:
@@ -267,7 +269,7 @@ class TransitionLane(QWidget):
             if (cut := self.cut_rect()) is not None and cut.contains(pos):
                 self.setCursor(Qt.CursorShape.SplitHCursor)
             elif self.span_rect().contains(pos):
-                self.setCursor(Qt.CursorShape.SizeHorCursor if self.grab(pos.x()) else Qt.CursorShape.OpenHandCursor)
+                self.setCursor(Qt.CursorShape.SizeHorCursor if self.edge_at(pos.x()) else Qt.CursorShape.OpenHandCursor)
             else:
                 self.unsetCursor()
             return
@@ -324,11 +326,11 @@ class TransitionControls(QWidget):
         self.title.setObjectName("effectControls.transition.title")
         self.title.setStyleSheet(f"color: {theme.current().text_dim};")
         left.addWidget(self.title)
-        self.scroll = QScrollArea(self.left)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        left.addWidget(self.scroll, 1)
+        self.scroll_area = QScrollArea(self.left)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        left.addWidget(self.scroll_area, 1)
         self.divider = Divider(panel, self)
         self.divider.setObjectName("effectControls.transition.divider")
         self.lane = TransitionLane(self)
@@ -402,7 +404,8 @@ class TransitionControls(QWidget):
         self.duration.set_value(max(1, as_int(data.get("frames"), 1)))
         align = str(data.get("align") or "center")
         # Custom Start is shown, not chosen (it is where a dragged transition ends up)
-        custom = self.alignment.model().item(self.alignment.findData("custom"))
+        model = self.alignment.model()
+        custom = model.item(self.alignment.findData("custom")) if isinstance(model, QStandardItemModel) else None
         if custom is not None:
             custom.setEnabled(align == "custom")
         self.alignment.setCurrentIndex(max(0, self.alignment.findData(align)))
@@ -415,7 +418,7 @@ class TransitionControls(QWidget):
         self.lane.update()
 
     def _build(self, params: list[dict[str, Any]], masks: list[dict[str, Any]] | None = None) -> None:
-        old = self.scroll.takeWidget()
+        old = self.scroll_area.takeWidget()
         for w in (self.duration, self.alignment, self.reverse, self.reset):
             w.setParent(self)
         if old is not None:
@@ -454,7 +457,7 @@ class TransitionControls(QWidget):
         grid.addWidget(self.reset, row, 0, 1, 2, Qt.AlignmentFlag.AlignLeft)
         grid.setRowStretch(row + 1, 1)
         grid.setColumnStretch(1, 1)
-        self.scroll.setWidget(column)
+        self.scroll_area.setWidget(column)
 
     def _mask_tools(self, parent: QWidget) -> QWidget:
         tools = QWidget(parent)
@@ -555,13 +558,13 @@ class TransitionControls(QWidget):
             # typed text (Text Reveal, F10-C20b): sent when editing finishes
             line = QLineEdit(parent)
             line.setObjectName(eid)
-            line.setMinimumWidth(160)
+            line.setMinimumWidth(scale.px(160))
             line.editingFinished.connect(lambda pid=pid, line=line: self._send_text(pid, line))
             editor = line
         elif kind == "color":
             editor = QToolButton(parent)
             editor.setObjectName(eid)
-            editor.setFixedSize(36, 18)
+            editor.setFixedSize(scale.px(36), scale.px(18))
             editor.clicked.connect(lambda _c=False, pid=pid: self._pick_color(pid))
         elif kind == "point":
             editor = QWidget(parent)

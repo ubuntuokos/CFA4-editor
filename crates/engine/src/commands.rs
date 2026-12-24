@@ -2961,7 +2961,7 @@ fn build() -> Vec<CommandSpec> {
             "Add Marker",
             ["Markers"],
             Some("M"),
-            r#"{"target":"program|source","time":ticks?,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?}"#,
+            r#"{"target":"program|source","time":ticks?,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?,"shotRef":uuid?}"#,
             always,
             |s, p| {
                 if let Some(v) = crate::source_monitor::route(s, "markers.add", p)? {
@@ -2974,9 +2974,10 @@ fn build() -> Vec<CommandSpec> {
                 let color = marker_color_p(p, "markers.add")?.unwrap_or(Label::Green);
                 let dur = p.get("durationFrames").and_then(Value::as_i64).map(|f| s.sequence_rate().tick_of(f)).unwrap_or_default();
                 let kind = marker_kind_p(p, "markers.add")?.unwrap_or(MarkerKind::Comment);
+                let shot_ref = crate::shots::shot_ref_param(p, "markers.add")?.flatten();
                 let id = s.edit_sequence("Add Marker", |q, ctx, _| {
                     let id = MarkerId(ctx.alloc());
-                    q.markers.push(Marker { id, start: t, duration: dur, name, comment, kind, color });
+                    q.markers.push(Marker { id, start: t, duration: dur, name, comment, kind, color, shot_ref });
                     q.markers.sort_by_key(|m| m.start);
                     Ok(id)
                 })?;
@@ -3040,7 +3041,7 @@ fn build() -> Vec<CommandSpec> {
             "Edit Marker…",
             [],
             None,
-            r#"{"target":"program|source","marker":id,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?}"#,
+            r#"{"target":"program|source","marker":id,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?,"shotRef":uuid|""?}"#,
             always,
             |s, p| {
                 if let Some(v) = crate::source_monitor::route(s, "markers.edit", p)? {
@@ -3050,6 +3051,7 @@ fn build() -> Vec<CommandSpec> {
                 let rate = s.sequence_rate();
                 let color = marker_color_p(p, "markers.edit")?;
                 let kind = marker_kind_p(p, "markers.edit")?;
+                let shot_ref = crate::shots::shot_ref_param(p, "markers.edit")?;
                 let p = p.clone();
                 s.edit_sequence("Edit Marker", |q, _, _| {
                     let m = q.markers.iter_mut().find(|m| m.id == id).ok_or_else(|| bad("markers.edit", "no such marker"))?;
@@ -3067,6 +3069,9 @@ fn build() -> Vec<CommandSpec> {
                     }
                     if let Some(f) = p.get("durationFrames").and_then(Value::as_i64) {
                         m.duration = rate.tick_of(f);
+                    }
+                    if let Some(r) = shot_ref {
+                        m.shot_ref = r;
                     }
                     Ok(())
                 })?;
@@ -5706,6 +5711,8 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
                 v["volume"] = volume_line(i);
                 // a Text to Speech narration (the Qt GUI asks `tts.inspect` only for those)
                 v["narration"] = json!(s.project.narrations.contains_key(&i.item));
+                // a page of placed credits: its group (the clip menu's Select Entire Credits)
+                v["credits"] = json!(crate::credits::link_of(i).map(|l| l.group));
                 v
             }).collect::<Vec<_>>(),
             "transitions": t.transitions.iter().map(|x| json!({"id": x.id.0, "effect": x.effect.effect, "name": x.effect.def().map_or(x.effect.effect.as_str(), |d| d.name), "start": x.start.0, "duration": x.duration.0, "from": x.from.map(|c| c.0), "to": x.to.map(|c| c.0), "reverse": x.reverse, "align": cfa4_edit::transitions::bounds(t, x).map(|b| cfa4_edit::transitions::alignment(x, b.1, rate.frame_duration()).id()), "params": x.effect.params.iter().map(|(k, v)| (k.clone(), serde_json::to_value(&v.value).unwrap_or_default())).collect::<serde_json::Map<_, _>>()})).collect::<Vec<_>>(),
@@ -5725,7 +5732,7 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         // the work area bar, when shown (Qt GUI; upstream #3087)
         "workArea": q.work_area.map(|w| json!({"start": w.start.0, "end": w.end().0})),
         "split": q.split,
-        "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color.name()})).collect::<Vec<_>>(),
+        "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color.name(), "shotRef": m.shot_ref})).collect::<Vec<_>>(),
         "video": q.video_tracks.iter().map(|t| tr(t)).collect::<Vec<_>>(),
         // an audio track's automation lanes too (the Timeline's track keyframes)
         "audio": q.audio_tracks.iter().map(|t| {

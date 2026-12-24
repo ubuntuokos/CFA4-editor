@@ -68,6 +68,7 @@ from .panels.export import ExportDialog
 from .panels.export_dialogs import EXPORT_DIALOGS, ExportSettingsDialog
 from .panels.fx_editor import FxEditor, target_key
 from .panels.home import HomePage
+from .design import scale
 from .panels.info import InfoPanel, MarkersPanel, MetadataPanel, NotesPanel
 from .panels.dcp_validation import DcpValidationDialog
 from .panels.kdm_dialog import KdmDialog
@@ -991,7 +992,7 @@ class MainWindow(QMainWindow):
             else:
                 bar = QWidget(dock)
                 bar.setObjectName(f"dock.{name}.{mode}")
-                bar.setFixedHeight(6 if mode == "grip" else 0)
+                bar.setFixedHeight(scale.px(6) if mode == "grip" else 0)
                 bar.setToolTip(tr(name))
                 dock.setTitleBarWidget(bar)
         dock_commands.add_menu_buttons(self)
@@ -1405,6 +1406,7 @@ class MainWindow(QMainWindow):
         self.engine.call("engine.commands", on_reply=self._on_commands)
         self.engine.execute("effects.list", {}, on_reply=self._on_effects_list)
         self.load_appearance()
+        self.load_timeline_prefs()
         self.load_locations()
         self.refresh_timecode_devices()
         self.timecode_sync.report()  # a restarted engine knows nothing of the player
@@ -1413,6 +1415,16 @@ class MainWindow(QMainWindow):
         recovery = hello.get("recovery")
         if isinstance(recovery, list) and any(isinstance(c, dict) for c in recovery):
             QTimer.singleShot(0, lambda c=list(recovery): self._offer_recovery(c))
+
+    def load_timeline_prefs(self) -> None:
+        """The Timeline's own reading of Settings ▸ Timeline (Click Lock)."""
+
+        def got(result: Any, _data: bytes | None) -> None:
+            if isinstance(result, dict):
+                value = result.get("value", result)
+                self.timeline.canvas.click_lock = value is True
+
+        self.engine.execute("prefs.get", {"key": "timeline.clickLock"}, on_reply=got, on_error=lambda _m: None)
 
     # ----- appearance -----
     def load_appearance(self) -> None:
@@ -2218,6 +2230,7 @@ class MainWindow(QMainWindow):
         if isinstance(mode, str):
             self.set_interface_mode(mode)
         self.load_appearance()
+        self.load_timeline_prefs()
         self.load_locations()
         self.load_audio_output()
         lang = changes.get("general.interfaceLanguage")
@@ -2471,6 +2484,11 @@ class MainWindow(QMainWindow):
             self.docks["Project"].raise_()
         elif kind == "surfaceAction":
             self.run_surface_action(ev)
+        elif kind == "surfaceDisconnected":
+            # G4: only a pointer device can be the one holding a Timeline drag (IA-07: a
+            # controller going away leaves the mouse alone)
+            if str(ev.get("device") or "").startswith("evdev:"):
+                self.timeline.canvas.cancel_drag("device")
 
     # ----- state refresh -----
     def schedule_refresh(self) -> None:
@@ -2540,6 +2558,8 @@ class MainWindow(QMainWindow):
         self.media_browser.refresh()
         self.text_panel.set_sequence(self.sequence, self.monitor.playhead)
         self.update_inspectors()
+        if self.credits_dialog is not None:
+            self.credits_dialog.follow_sequence(self.sequence)
         if self.quick_clip_window is not None:
             self.quick_clip_window.schedule_refresh()
 
@@ -2657,6 +2677,11 @@ class MainWindow(QMainWindow):
         if cid == "graphics.credits.import" and not params:
             # from the menu or a key, the Credits window; an agent's parameters import directly
             self.open_credits()
+            if self.credits_dialog is not None:
+                self.credits_dialog.follow_sequence(self.sequence, opened=True)
+            return True
+        if cid == "graphics.credits.select":
+            self.select_credits(params or {})
             return True
         if cid == "graphics.credits.refresh" and not params:
             # the row-by-row review window; an agent's parameters refresh directly
@@ -3881,11 +3906,23 @@ class MainWindow(QMainWindow):
         if dlg is None:
             return
         dlg.set_full_view(True)
+        dlg.show_placed(None)
         if path.lower().endswith(".cfa4credtpl"):
             dlg.use_template_file(path)
         else:
-            dlg.path.setText(path)
-            dlg.refresh()
+            dlg.choose_path(path)
+
+    def select_credits(self, params: dict[str, Any]) -> None:
+        """The timeline's clip menu ▸ Select Entire Credits: every page with its backgrounds and
+        pictures; an open Credits window shows them."""
+
+        def selected(result: Any, _b: bytes | None) -> None:
+            self.schedule_refresh()
+            clip = result.get("clip") if isinstance(result, dict) else None
+            if self.credits_dialog is not None and self.credits_dialog.isVisible() and isinstance(clip, int):
+                self.credits_dialog.show_placed(clip)
+
+        self.engine.execute("graphics.credits.select", params, on_reply=selected, on_error=lambda m: self._command_failed("graphics.credits.select", m))
 
     def open_credits_refresh(self, clip: int | None = None) -> None:
         """Graphics and Titles ▸ Refresh Credits from Spreadsheet…: the changes, row by row."""

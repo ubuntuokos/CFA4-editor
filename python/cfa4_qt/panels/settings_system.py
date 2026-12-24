@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 SYSTEM_PAGE = "systemComponents"
 SYSTEM_TITLE = N_("System Settings (root)")
@@ -327,7 +328,7 @@ class SystemPage:
             text.setObjectName(f"settings.system.{c.id}.planText")
             text.setReadOnly(True)
             text.setPlainText(f"{title}:\n" + ("\n".join(shown.lines) or tr("Nothing to do.")))
-            text.setFixedHeight(110)
+            text.setFixedHeight(scale.px(110))
             v.addWidget(text)
         msg = self.messages.get(c.id)
         if msg:

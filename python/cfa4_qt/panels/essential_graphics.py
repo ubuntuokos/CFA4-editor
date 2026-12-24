@@ -168,7 +168,7 @@ class GlyphButton(QToolButton):
         super().__init__(parent)
         self.how = how
         self.setToolTip(tip)
-        self.setFixedSize(24, 22)
+        self.setFixedSize(scale.px(24), scale.px(22))
         self.setAutoRaise(True)
 
     def paintEvent(self, _e: QPaintEvent) -> None:
@@ -194,7 +194,7 @@ class SectionHeader(QWidget):
         self.title = title
         self.open = open_
         self.setObjectName(f"graphics.section.{title.replace(' ', '')}")
-        self.setFixedHeight(34)
+        self.setFixedHeight(scale.px(34))
         self.extra: QWidget | None = None
 
     def resizeEvent(self, _e: Any) -> None:
@@ -232,7 +232,7 @@ class ColorButton(QPushButton):
     def __init__(self, name: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName(name)
-        self.setFixedSize(34, 20)
+        self.setFixedSize(scale.px(34), scale.px(20))
         self.color = CP.WHITE
         self.clicked.connect(self._pick)
 
@@ -667,12 +667,12 @@ class GraphicEditor(QWidget):
     def _row(self, label: str, pid: str | None = None) -> QHBoxLayout:
         """egui's property row: a stopwatch for an animatable property, the label, the controls."""
         w = QWidget(self.body)
-        w.setFixedHeight(28)
+        w.setFixedHeight(scale.px(28))
         h = QHBoxLayout(w)
         h.setContentsMargins(0, 0, 0, 0)
         h.setSpacing(4)
         sw = QToolButton(w)
-        sw.setFixedSize(16, 16)
+        sw.setFixedSize(scale.px(16), scale.px(16))
         sw.setAutoRaise(True)
         info = ((self.data.get("params") or {}).get(pid) or {}) if pid else {}
         if info.get("animatable"):
@@ -723,7 +723,7 @@ class GraphicEditor(QWidget):
         b.setObjectName(f"graphics.prop.{pid}.reset")
         b.setText("↺")
         b.setAutoRaise(True)
-        b.setFixedSize(16, 16)
+        b.setFixedSize(scale.px(16), scale.px(16))
         b.setToolTip(tr("Back to Template Value"))
         b.clicked.connect(lambda _c=False, p=pid: self._reset_to_template([p]))
         h.addWidget(b)
@@ -838,7 +838,7 @@ class GraphicEditor(QWidget):
         head = QHBoxLayout()
         head.setContentsMargins(0, 6, 0, 6)
         swatch = QLabel(body)
-        swatch.setFixedSize(12, 12)
+        swatch.setFixedSize(scale.px(12), scale.px(12))
         swatch.setStyleSheet(f"background: {d.get('labelColor') or CP.GREY_SWATCH_FALLBACK}; border-radius: 2px;")
         name = QLabel(str(d.get("name") or ""), body)
         name.setObjectName("graphics.name")
@@ -945,7 +945,7 @@ class GraphicEditor(QWidget):
             b.setText(text)
             b.setToolTip(tip)
             b.setAutoRaise(True)
-            b.setFixedSize(26, 22)
+            b.setFixedSize(scale.px(26), scale.px(22))
             b.clicked.connect(slot)
             bar.addWidget(b)
             return b
@@ -988,7 +988,7 @@ class GraphicEditor(QWidget):
             li = entry.get("layer")
             row = QWidget(self.body)
             row.setObjectName(f"graphics.layers.{li}")
-            row.setFixedHeight(26)
+            row.setFixedHeight(scale.px(26))
             on = li == layer
             row.setAutoFillBackground(False)
             if on:
@@ -998,7 +998,7 @@ class GraphicEditor(QWidget):
             h.setContentsMargins(30 if entry.get("inGroup") else 14, 0, 4, 0)
             icon = {"text": "T", "group": "▤", "media": "▣", "camera": "◎"}.get(str(entry.get("kind")), "◆")
             kind = QLabel(icon, row)
-            kind.setFixedWidth(16)
+            kind.setFixedWidth(scale.px(16))
             kind.setStyleSheet(f"color: {t.text_dim}; font-weight: 600; background: transparent;")
             name = QLabel(str(entry.get("name") or ""), row)
             name.setStyleSheet("background: transparent;")
@@ -1097,7 +1097,7 @@ class GraphicEditor(QWidget):
             b.setObjectName(f"graphics.pin.{name}")
             b.setText(name[:1].upper())
             b.setCheckable(True)
-            b.setFixedSize(26, 22)
+            b.setFixedSize(scale.px(26), scale.px(22))
             b.clicked.connect(send_edges)
             edges[name] = b
             row.addWidget(b)
@@ -1151,14 +1151,14 @@ class GraphicEditor(QWidget):
         wrench.setText("🔧")
         wrench.setAutoRaise(True)
         wrench.setToolTip(tr("Text Properties"))
-        wrench.setFixedSize(22, 22)
+        wrench.setFixedSize(scale.px(22), scale.px(22))
         wrench.clicked.connect(self._text_properties)
         head.extra = wrench
         if not opened:
             return
         source = QPlainTextEdit(self.body)
         source.setObjectName("graphics.sourceText")
-        source.setFixedHeight(52)
+        source.setFixedHeight(scale.px(52))
         source.setContentsMargins(14, 0, 0, 0)
 
         def typed() -> None:
@@ -1183,7 +1183,7 @@ class GraphicEditor(QWidget):
         row = self._row(tr("Font"), "font")
         font = QComboBox(self.body)
         font.setObjectName("graphics.prop.font")
-        font.setMinimumWidth(90)
+        font.setMinimumWidth(scale.px(90))
         font.addItems(families)
         font.activated.connect(lambda _i: font.currentText() != self.param("font") and self.set("font", font.currentText()))
         row.addWidget(font)
@@ -1191,7 +1191,7 @@ class GraphicEditor(QWidget):
         row = self._row(tr("Font Style"), "font_style")
         style = QComboBox(self.body)
         style.setObjectName("graphics.prop.font_style")
-        style.setMinimumWidth(90)
+        style.setMinimumWidth(scale.px(90))
         style.activated.connect(lambda _i: style.currentText() != self.param("font_style") and self.set("font_style", style.currentText()))
         row.addWidget(style)
         row.addStretch(1)
@@ -1252,7 +1252,7 @@ class GraphicEditor(QWidget):
             b.setText(text)
             b.setToolTip(tip)
             b.setCheckable(True)
-            b.setFixedSize(26, 22)
+            b.setFixedSize(scale.px(26), scale.px(22))
             if css:
                 b.setStyleSheet(f"QToolButton {{ {css} }}")
             if pid == "all_caps":

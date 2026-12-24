@@ -168,7 +168,7 @@ class ScopesView(QWidget):
         self._served: dict[str, int] = {}  # scope kind -> when it was last asked for
         self._serial = 0
         self.message = ""
-        self.setMinimumSize(120, 90)
+        self.setMinimumSize(scale.px(120), scale.px(90))
 
     def set_frame(self, time: int | None, revision: Any) -> None:
         self.time, self.revision = time, revision

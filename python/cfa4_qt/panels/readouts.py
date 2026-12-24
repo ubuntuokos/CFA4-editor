@@ -63,7 +63,7 @@ class TimecodePanel(QWidget):
         self.add.setToolTip(tr("Add a timecode row"))
         self.add.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.add.clicked.connect(self.add_row)
-        self.setMinimumHeight(60)
+        self.setMinimumHeight(scale.px(60))
 
     # ----- rows -----
     def attach_settings(self, settings: QSettings | None) -> None:
@@ -225,7 +225,7 @@ class JobRow(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setFixedHeight(48)
+        self.setFixedHeight(scale.px(48))
         self.job: dict[str, Any] = {}
         self.stop = QToolButton(self)
         self.stop.setText("✕")

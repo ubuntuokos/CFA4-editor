@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..i18n import tr
 from ..design import content_panels as CP
+from ..design import scale
 
 STAR = QColor(CP.PRESET_STAR)
 
@@ -207,7 +208,7 @@ class PresetManager(QDialog):
             h.addWidget(row, 1)
             fmt_label = QLabel(str(p.get("formatLabel") or ""), line)
             fmt_label.setEnabled(False)
-            fmt_label.setFixedWidth(150)  # a column, as egui's rows of one width
+            fmt_label.setFixedWidth(scale.px(150))  # a column, as egui's rows of one width
             h.addWidget(fmt_label)
             if p.get("builtin") is not True:
                 user = QLabel(tr("User"), line)

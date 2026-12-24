@@ -384,7 +384,7 @@ graph LR
 | `cfa4-engine/multicam.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/narration.rs` | `cfa4-audio-dsp` | `resample` |
 | `cfa4-engine/narration.rs` | `cfa4-export` | `Progress`, `Report` |
-| `cfa4-engine/narration.rs` | `cfa4-project` | `ClipId` |
+| `cfa4-engine/narration.rs` | `cfa4-project` | `CaptionFormat`, `TrackItem` |
 | `cfa4-engine/narration.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/objects.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-engine/objects.rs` | `cfa4-project` | `ClipId`, `ItemId`, `object` |
@@ -518,7 +518,7 @@ graph LR
 | `cfa4-engine/settings.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/short_clips.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/shortcuts.rs` | `cfa4-project` | `legacy` |
-| `cfa4-engine/shots.rs` | `cfa4-project` | `MarkerKind` |
+| `cfa4-engine/shots.rs` | `cfa4-project` | `MarkerKind`, `Sequence` |
 | `cfa4-engine/shots.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/silence.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/silence.rs` | `cfa4-project` | `ClipId`, `ItemId`, `ItemKind` |
@@ -814,6 +814,7 @@ graph LR
 | `cfa4-render/audio_fx.rs` | `cfa4-project` | `EffectInstance`, `EffectKind`, `ParamValue`, `effect`, `find_effect` |
 | `cfa4-render/audio_fx.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-render/blend.rs` | `cfa4-color` | `linear_to_srgb` |
+| `cfa4-render/camera_path.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/cftrack.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-render/cftrack.rs` | `cfa4-project` | `TrackMethod` |
 | `cfa4-render/color_match.rs` | `cfa4-color` | `WorkingSpace` |
@@ -1065,7 +1066,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 910 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 913 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 
@@ -1125,7 +1126,7 @@ A többi 910 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (38)
+### Job, sor, folyamat, megszakítás (39)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1157,6 +1158,7 @@ A többi 910 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-gstreamer` | `lib.rs` | struct | `Status` |
 | `cfa4-qc` | `report.rs` | enum | `RenderStatus` |
 | `cfa4-qc` | `report.rs` | enum | `Status` |
+| `cfa4-render` | `camera_path.rs` | struct | `Step` |
 | `cfa4-render` | `cftrack.rs` | struct | `CorrStep` |
 | `cfa4-render` | `plan.rs` | enum | `PlanStep` |
 | `cfa4-render` | `plane.rs` | struct | `PlaneStep` |

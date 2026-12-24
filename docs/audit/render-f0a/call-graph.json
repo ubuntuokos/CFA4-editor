@@ -2176,6 +2176,13 @@
    "class": "job",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "camera_path.rs",
+   "name": "Step"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "cftrack.rs",
    "name": "CorrStep"
   },
@@ -6844,6 +6851,20 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "narration.rs",
+   "name": "NarrationCue"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "narration.rs",
+   "name": "NarrationWord"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "narration.rs",
    "name": "VocalPitch"
@@ -7617,6 +7638,13 @@
    "kind": "struct",
    "module": "target.rs",
    "name": "VideoTarget"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "camera_path.rs",
+   "name": "CameraPath"
   },
   {
    "class": "other",
@@ -12839,7 +12867,12 @@
   },
   {
    "from": "cfa4-engine/narration.rs",
-   "item": "ClipId",
+   "item": "CaptionFormat",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/narration.rs",
+   "item": "TrackItem",
    "to": "cfa4-project"
   },
   {
@@ -14080,6 +14113,11 @@
   {
    "from": "cfa4-engine/shots.rs",
    "item": "MarkerKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/shots.rs",
+   "item": "Sequence",
    "to": "cfa4-project"
   },
   {
@@ -16851,6 +16889,11 @@
    "from": "cfa4-render/blend.rs",
    "item": "linear_to_srgb",
    "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/camera_path.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
   },
   {
    "from": "cfa4-render/cftrack.rs",

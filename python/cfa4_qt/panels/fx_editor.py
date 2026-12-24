@@ -49,6 +49,7 @@ from .. import theme
 from ..design import content
 from ..hot_number import HotSpin
 from ..i18n import fmt, tr
+from ..design import scale
 
 # effects with a graphical editor (egui's ``has_editor``)
 HAS_EDITOR = frozenset({"parametric_eq", "graphic_eq", "graphic_eq_20", "graphic_eq_30", "multiband_compressor", "dynamics_rack"})
@@ -349,7 +350,7 @@ class FxEditor(QDialog):
         col.setContentsMargins(0, 0, 0, 0)
         col.addWidget(ResponsePlot(self, body, w, 140, 24.0))
         bands = QWidget(body)
-        bands.setFixedSize(w, 170)
+        bands.setFixedSize(w, scale.px(170))
         colw = w / n
         labels = _v if isinstance(_v := self.data.get("labels"), list) else []
         for i in range(n):
@@ -377,7 +378,7 @@ class FxEditor(QDialog):
         bands = QHBoxLayout()
         for b in range(1, 5):
             box = QWidget(body)
-            box.setFixedWidth(150)
+            box.setFixedWidth(scale.px(150))
             v = QVBoxLayout(box)
             v.setContentsMargins(0, 0, 0, 0)
             v.setSpacing(2)
@@ -420,7 +421,7 @@ class FxEditor(QDialog):
 
         def column(items: list[tuple[str, str, str, bool] | None]) -> QWidget:
             w = QWidget(body)
-            w.setFixedWidth(330)
+            w.setFixedWidth(scale.px(330))
             v = QVBoxLayout(w)
             v.setContentsMargins(0, 0, 0, 0)
             v.setSpacing(2)
@@ -501,7 +502,7 @@ class FxSlider(QWidget):
         self.log = log and lo > 0.0
         self.dragging = False
         self.setObjectName(f"fxEditor.{ed.fx}.param.{pid}")
-        self.setFixedHeight(22)
+        self.setFixedHeight(scale.px(22))
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         h = QHBoxLayout(self)
@@ -829,7 +830,7 @@ class CrossoverStrip(QWidget):
     def __init__(self, ed: FxEditor, parent: QWidget) -> None:
         super().__init__(parent)
         self.ed = ed
-        self.setFixedSize(640, 70)
+        self.setFixedSize(scale.px(640), scale.px(70))
         ed.plots.append(self)
         self.handles = [CrossoverHandle(ed, self, k) for k in range(3)]
         ed.syncs.extend(self.handles)

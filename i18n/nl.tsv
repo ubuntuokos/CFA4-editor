@@ -124,6 +124,7 @@
 	Continuous Bezier	Doorlopende bezier
 	Copy Paste Includes Sequence Markers	Kopiëren en plakken neemt reeksmarkeringen mee
 	Create Captions from Transcript…	Ondertitels maken van transcript…
+	Create Captions from Narration	Ondertiteling maken van voice-over
 	Create Multi-Camera Source Sequence…	Multicamera-bronreeks maken…
 	Create Proxies…	Proxy's maken…
 	Crossfade	Crossfade
@@ -4350,6 +4351,8 @@ export.summary	Low	laag
 	No preview	Geen voorbeeld
 	Placing…	Plaatsen…
 	Placed {n} pages on the timeline.	{n} pagina's op de tijdlijn geplaatst.
+	Select Entire Credits	Volledige aftiteling selecteren
+	Showing the credits selected on the timeline.	De op de tijdlijn geselecteerde aftiteling wordt weergegeven.
 	Credits Page Picture	Afbeelding van aftitelingspagina
 	Preview Credits	Voorbeeld van aftiteling
 	Credits Styles	Aftitelingsstijlen
@@ -6756,3 +6759,118 @@ export.summary	Low	laag
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Geen revisienotities. Een notitie hoort bij het in/uit-bereik of bij het frame op de afspeelkop.
 	Review notes are not saved with the project.	Revisienotities worden niet met het project opgeslagen.
 	{note} (changed since the note was made)	{note} (gewijzigd sinds de notitie is gemaakt)
+	A file name cannot be used. Rename the file and try again.	Een bestandsnaam kan niet worden gebruikt. Hernoem het bestand en probeer het opnieuw.
+	A file or folder was not accepted. See the details.	Een bestand of map is niet geaccepteerd. Zie de details.
+	A limit was exceeded or something required is missing. See the details.	Een limiet is overschreden of iets vereiste ontbreekt. Zie de details.
+	A source file changed during the run. Nothing was written.	Een bronbestand is tijdens de uitvoering veranderd. Er is niets geschreven.
+	Add at least one input file.	Voeg minstens één invoerbestand toe.
+	Audio peaks	Audiopieken
+	Black level limit	Limiet voor zwartniveau
+	CFA4's own FFmpeg	De eigen FFmpeg van CFA4
+	Canceled	Geannuleerd
+	Check Installation	Installatie controleren
+	Check the content	Inhoudscontrole
+	Choose a work folder.	Kies een werkmap.
+	Choose an output file name.	Kies een naam voor het uitvoerbestand.
+	Contact sheet file name	Bestand van het contactblad
+	Cut sensitivity	Snijgevoeligheid
+	Cut tolerance (s)	Snijtolerantie (s)
+	Deep analysis	Extra metingen
+	Delivery Check	Leveringscontrole
+	Detect Black Borders	Detectie van zwarte randen
+	EDL file name	EDL-bestand
+	Elapsed	Verstreken
+	Export ProRes	Exporteren als ProRes
+	FFmpeg license	FFmpeg-licentie
+	FFmpeg or ffprobe was not found.	FFmpeg of ffprobe is niet gevonden.
+	FFmpeg version	FFmpeg-versie
+	Find Scenes	Scènedetectie
+	Find beats	Beats detecteren
+	Follow the center of motion	Beweging volgen
+	Frame-accurate cut	Beeldnauwkeurig knippen
+	Highlight ratio	Verhouding hoogtepunten
+	Ink-saving colors	Inktbesparende kleuren
+	Input files:	Invoerbestanden:
+	Job Monitor	Taakbewaking
+	Keep the edit list	Bewerkingslijst behouden
+	Largest file (MB)	Grootste omvang (MB)
+	List only	Alleen weergeven
+	Longest duration (s)	Langste duur (s)
+	Longest scene (s)	Langste scène (s)
+	Loudness range (LU)	Luidheidsbereik (LU)
+	Margin (s)	Marge (s)
+	Measure only	Alleen meten
+	Media Operations	Mediabewerkingen
+	Media inspection tool (ffprobe)	Hulpmiddel voor mediacontrole (ffprobe)
+	Minimum confidence	Minimale zekerheid
+	Most cuts	Maximaal aantal sneden
+	Normalize Loudness	Luidheidscorrectie
+	Operation	Bewerking
+	Operation:	Bewerking:
+	Output file name:	Naam van het uitvoerbestand:
+	Platform	Doelplatform
+	Probe	Media-informatie
+	Python version	Python-versie
+	Quarterly review of the skill version	Driemaandelijkse controle van de versie van de mediahulpmiddelen
+	Rank by	Rangschikken op
+	Refused	Geweigerd
+	Round to (pixels)	Afronden op (pixels)
+	Run	Uitvoeren
+	Sample rate (Hz)	Samplefrequentie (Hz)
+	Sampled	Bemonsterd
+	Samples	Monsters
+	Seconds to examine	Te scannen seconden
+	Segments (START-END, …)	Segmenten (BEGIN-EIND, …)
+	Sheet width (pixels)	Breedte (px)
+	Shortest piece to keep (s)	Kortste te behouden stuk (s)
+	Shortest scene (s)	Kortste scène (s)
+	Shortest silence (s)	Kortste stilte (s)
+	Shots	Opnamen
+	Silence threshold (dB)	Stiltedrempel (dB)
+	Skill folder	Map met mediahulpmiddelen
+	Skill scripts	Scripts van de mediahulpmiddelen
+	Skill version	Versie van de mediahulpmiddelen
+	Skip the loudness check	Luidheidscontrole overslaan
+	Speech	Spraak
+	Speech aware	Spraakbewust
+	Target duration (s)	Doellengte (s)
+	Target loudness (LUFS)	Doelluidheid (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Het antwoord van het hulpmiddel kon niet worden gelezen, of het uitvoerbestand ontbreekt.
+	The installation has a problem.	De installatie heeft een probleem.
+	The installation is ready.	De installatie is gereed.
+	The list of operations is not available yet.	De lijst met bewerkingen is nog niet beschikbaar.
+	The operation did not complete.	De bewerking is niet voltooid.
+	The operation failed. The source files are unchanged.	De bewerking is mislukt. De bronbestanden zijn ongewijzigd.
+	The operation took too long and was stopped.	De bewerking duurde te lang en is gestopt.
+	The operation used too much memory and was stopped.	De bewerking gebruikte te veel geheugen en is gestopt.
+	The operation was canceled. No output file was written.	De bewerking is geannuleerd. Er is geen uitvoerbestand geschreven.
+	The operation “{op}” has no setting “{key}”.	De bewerking “{op}” heeft geen instelling “{key}”.
+	The operation “{op}” is not available.	De bewerking “{op}” is niet beschikbaar.
+	The request could not be read.	Het verzoek kon niet worden gelezen.
+	The result did not pass the check. See the details.	Het resultaat kwam niet door de controle. Zie de details.
+	The setting “{key}” of “{op}” has an invalid value.	De instelling “{key}” van “{op}” heeft een ongeldige waarde.
+	Tiles (columns x rows)	Tegels (kolommen x rijen)
+	Time map file name	Bestand van de tijdkaart
+	True peak limit (dBTP)	Limiet voor true peak (dBTP)
+	Variable frame rate guard	Beveiliging voor variabele framesnelheid
+	Waiting	Wacht
+	Work folder:	Werkmap:
+	“{value}” is not a valid number for “{name}”.	“{value}” is geen geldig getal voor “{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: houd de knop stil om te slepen zonder hem ingedrukt te houden
+	Click Lock: click to drop, Esc to cancel	Click Lock: klik om neer te zetten, Esc om te annuleren
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Shotverwijzing…
+	Shot Reference	Shotverwijzing
+	Shot UUID (empty removes the reference):	UUID van het shot (leeg verwijdert de verwijzing):
+	Touch screen: detected	Aanraakscherm: gedetecteerd
+	Touch screen: not detected	Aanraakscherm: niet gedetecteerd
+	Touchpad gestures: detected	Touchpadgebaren: gedetecteerd
+	Touchpad gestures: not detected	Touchpadgebaren: niet gedetecteerd
+	Analyze the motion of this clip now; click again to stop	Analyseer de beweging van deze clip nu; klik nogmaals om te stoppen
+	Analyzing {done}/{total}	Analyseren {done}/{total}
+	Analysis stopped	Analyse gestopt
+	Cached analyses: {files} ({size})	Geanalyseerd in cache: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: volgt alleen de verschuiving van het beeld. Het snelst, met de minste artefacten.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrigeert ook kanteling en zoomdrift.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrigeert de draaiing van de camera als geheel. Goed voor de meeste handheld-opnamen.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: buigt het beeld om ook parallaxtrilling te verwijderen. Het traagst; vereist lange, volgbare opnamen.

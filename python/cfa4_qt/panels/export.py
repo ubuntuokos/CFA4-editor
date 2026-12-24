@@ -61,6 +61,7 @@ from .export_rows import ExportRows, _show_combo
 from .preset_manager import PresetManager
 from .qc import QcDialog
 from .smart_export import SmartExportBox
+from ..design import scale
 
 RANGES = (("entire", N_("Entire Sequence")), ("inOut", N_("Sequence In/Out")), ("workArea", N_("Work Area")), ("custom", N_("Custom")))
 BITRATE_MODES = (("vbr1Pass", N_("VBR, 1 pass")), ("vbr2Pass", N_("VBR, 2 pass")), ("cbr", N_("CBR")), ("crf", N_("Constant quality (CRF)")))
@@ -676,7 +677,7 @@ class ExportDialog(QDialog):
         self.as02_versions = QListWidget(self)
         self.as02_versions.setObjectName("export.video.mxfAs02Versions")
         self.as02_versions.setToolTip(tr("Tick the sequences to write as further versions in the AS-02 bundle"))
-        self.as02_versions.setMaximumHeight(110)
+        self.as02_versions.setMaximumHeight(scale.px(110))
         # MXF OP1a: AMWA AS-11 metadata in bmx's text forms (empty Core = no AS-11 metadata)
         self.as11_text: dict[str, QPlainTextEdit] = {}
         # the placeholders show bmx's text forms (item names and time codes, not translated)
@@ -691,7 +692,7 @@ class ExportDialog(QDialog):
             t = QPlainTextEdit(self)
             t.setObjectName(f"export.video.{key}")
             t.setPlaceholderText(hint)
-            t.setFixedHeight(72)
+            t.setFixedHeight(scale.px(72))
             t.setTabChangesFocus(True)
             self.as11_text[key] = t
         self.quality = QSpinBox(self)
@@ -902,7 +903,7 @@ class ExportDialog(QDialog):
         self.destinations.setFont(font)
         self.media_file = QLabel(tr("Media File"), self)
         self.media_file.setObjectName("export.destination.mediaFile")
-        self.media_file.setMinimumHeight(26)
+        self.media_file.setMinimumHeight(scale.px(26))
         self.media_file.setContentsMargins(10, 0, 10, 0)
         # egui fills the row with the selected-row colour: Media File is always the chosen destination
         self.media_file.setAutoFillBackground(True)

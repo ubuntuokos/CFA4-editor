@@ -21,6 +21,7 @@ from PySide6.QtWidgets import QSizePolicy, QWidget
 from .. import theme
 from ..design import content
 from ..i18n import tr
+from ..design import scale
 
 FLOOR = -90.0
 RELEASE_DB_PER_S = 20.0
@@ -195,7 +196,7 @@ class AudioMetersPanel(QWidget):
         super().__init__(parent)
         self.setObjectName("panel.AudioMeters")
         self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
-        self.setMinimumWidth(24)
+        self.setMinimumWidth(scale.px(24))
         self.monitors: list[Any] = []
         self.levels: list[float] = [FLOOR, FLOOR]  # dB, per channel
         self.holds: list[float] = [FLOOR, FLOOR]

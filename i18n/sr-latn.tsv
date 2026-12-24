@@ -124,6 +124,7 @@
 	Continuous Bezier	Kontinuirani Bezje
 	Copy Paste Includes Sequence Markers	Kopiranje i lepljenje uključuje markere sekvence
 	Create Captions from Transcript…	Napravi titlove iz transkripta…
+	Create Captions from Narration	Napravi titlove iz naracije
 	Create Multi-Camera Source Sequence…	Napravi izvornu sekvencu sa više kamera…
 	Create Proxies…	Napravi proksije…
 	Crossfade	Unakrsno utapanje
@@ -4352,6 +4353,8 @@ export.summary	Low	nizak
 	No preview	Nema pregleda
 	Placing…	Postavljanje…
 	Placed {n} pages on the timeline.	Na vremensku liniju postavljeno stranica: {n}.
+	Select Entire Credits	Izaberi celu špicu
+	Showing the credits selected on the timeline.	Prikazuje se špica izabrana na vremenskoj liniji.
 	Credits Page Picture	Slika stranice špice
 	Preview Credits	Pregled špice
 	Credits Styles	Stilovi špice
@@ -6758,3 +6761,118 @@ export.summary	Low	nizak
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nema beležaka pregleda. Beleška se odnosi na opseg ulazne i izlazne tačke ili na frejm kod glave za reprodukciju.
 	Review notes are not saved with the project.	Beleške pregleda se ne čuvaju sa projektom.
 	{note} (changed since the note was made)	{note} (promenjeno od pravljenja beleške)
+	A file name cannot be used. Rename the file and try again.	Naziv datoteke ne može da se koristi. Preimenujte datoteku i pokušajte ponovo.
+	A file or folder was not accepted. See the details.	Datoteka ili fascikla nije prihvaćena. Pogledajte detalje.
+	A limit was exceeded or something required is missing. See the details.	Premašeno je ograničenje ili nedostaje nešto potrebno. Pogledajte detalje.
+	A source file changed during the run. Nothing was written.	Izvorna datoteka se promenila tokom izvršavanja. Ništa nije zapisano.
+	Add at least one input file.	Dodajte bar jednu ulaznu datoteku.
+	Audio peaks	Zvučni vrhovi
+	Black level limit	Granica nivoa crne
+	CFA4's own FFmpeg	Sopstveni FFmpeg programa CFA4
+	Canceled	Otkazano
+	Check Installation	Proveri instalaciju
+	Check the content	Provera sadržaja
+	Choose a work folder.	Izaberite radnu fasciklu.
+	Choose an output file name.	Izaberite naziv izlazne datoteke.
+	Contact sheet file name	Datoteka kontaktnog lista
+	Cut sensitivity	Osetljivost sečenja
+	Cut tolerance (s)	Tolerancija sečenja (s)
+	Deep analysis	Dodatna merenja
+	Delivery Check	Provera isporuke
+	Detect Black Borders	Prepoznavanje crnih ivica
+	EDL file name	EDL datoteka
+	Elapsed	Proteklo
+	Export ProRes	Izvezi kao ProRes
+	FFmpeg license	Licenca za FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg ili ffprobe nije pronađen.
+	FFmpeg version	Verzija FFmpeg-a
+	Find Scenes	Prepoznavanje scena
+	Find beats	Prepoznaj udarce ritma
+	Follow the center of motion	Prati kretanje
+	Frame-accurate cut	Sečenje tačno do sličice
+	Highlight ratio	Udeo istaknutih trenutaka
+	Ink-saving colors	Boje koje štede mastilo
+	Input files:	Ulazne datoteke:
+	Job Monitor	Nadzor zadataka
+	Keep the edit list	Zadrži spisak montaže
+	Largest file (MB)	Najveća veličina (MB)
+	List only	Samo spisak
+	Longest duration (s)	Najduže trajanje (s)
+	Longest scene (s)	Najduža scena (s)
+	Loudness range (LU)	Opseg jačine zvuka (LU)
+	Margin (s)	Rezerva (s)
+	Measure only	Samo merenje
+	Media Operations	Medijske operacije
+	Media inspection tool (ffprobe)	Alat za pregled medija (ffprobe)
+	Minimum confidence	Najmanja pouzdanost
+	Most cuts	Najveći broj sečenja
+	Normalize Loudness	Ispravka jačine zvuka
+	Operation	Operacija
+	Operation:	Operacija:
+	Output file name:	Naziv izlazne datoteke:
+	Platform	Platforma
+	Probe	Informacije o mediju
+	Python version	Verzija Pythona
+	Quarterly review of the skill version	Tromesečna provera verzije medijskih alata
+	Rank by	Poređaj prema
+	Refused	Odbijeno
+	Round to (pixels)	Zaokruži na (piksela)
+	Run	Pokreni
+	Sample rate (Hz)	Učestalost uzorkovanja (Hz)
+	Sampled	Uzorkovano
+	Samples	Uzorci
+	Seconds to examine	Sekunde za skeniranje
+	Segments (START-END, …)	Odsečci (POČETAK-KRAJ, …)
+	Sheet width (pixels)	Širina (px)
+	Shortest piece to keep (s)	Najkraći deo koji se zadržava (s)
+	Shortest scene (s)	Najkraća scena (s)
+	Shortest silence (s)	Najkraća tišina (s)
+	Shots	Kadrovi
+	Silence threshold (dB)	Prag tišine (dB)
+	Skill folder	Fascikla medijskih alata
+	Skill scripts	Skripte medijskih alata
+	Skill version	Verzija medijskih alata
+	Skip the loudness check	Preskoči proveru jačine zvuka
+	Speech	Govor
+	Speech aware	Uz obzir na govor
+	Target duration (s)	Ciljna dužina (s)
+	Target loudness (LUFS)	Ciljna jačina zvuka (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Odgovor alata nije moglo da se pročita ili nedostaje izlazna datoteka.
+	The installation has a problem.	Instalacija ima problem.
+	The installation is ready.	Instalacija je spremna.
+	The list of operations is not available yet.	Spisak operacija još nije dostupan.
+	The operation did not complete.	Operacija nije završena.
+	The operation failed. The source files are unchanged.	Operacija nije uspela. Izvorne datoteke nisu promenjene.
+	The operation took too long and was stopped.	Operacija je trajala predugo i zaustavljena je.
+	The operation used too much memory and was stopped.	Operacija je upotrebila previše memorije i zaustavljena je.
+	The operation was canceled. No output file was written.	Operacija je otkazana. Izlazna datoteka nije zapisana.
+	The operation “{op}” has no setting “{key}”.	Operacija „{op}” nema podešavanje „{key}”.
+	The operation “{op}” is not available.	Operacija „{op}” nije dostupna.
+	The request could not be read.	Zahtev nije mogao da se pročita.
+	The result did not pass the check. See the details.	Rezultat nije prošao proveru. Pogledajte detalje.
+	The setting “{key}” of “{op}” has an invalid value.	Podešavanje „{key}” operacije „{op}” ima nevažeću vrednost.
+	Tiles (columns x rows)	Pločice (kolone x redovi)
+	Time map file name	Datoteka vremenske mape
+	True peak limit (dBTP)	Granica pravog vrha (dBTP)
+	Variable frame rate guard	Zaštita promenljive brzine sličica
+	Waiting	Čeka
+	Work folder:	Radna fascikla:
+	“{value}” is not a valid number for “{name}”.	„{value}” nije važeći broj za „{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: držite dugme mirno da biste prevlačili bez držanja
+	Click Lock: click to drop, Esc to cancel	Click Lock: kliknite za spuštanje, Esc za otkazivanje
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Referenca kadra…
+	Shot Reference	Referenca kadra
+	Shot UUID (empty removes the reference):	UUID kadra (prazno polje uklanja referencu):
+	Touch screen: detected	Ekran osetljiv na dodir: otkriven
+	Touch screen: not detected	Ekran osetljiv na dodir: nije otkriven
+	Touchpad gestures: detected	Pokreti na tačpedu: otkriveni
+	Touchpad gestures: not detected	Pokreti na tačpedu: nisu otkriveni
+	Analyze the motion of this clip now; click again to stop	Analiziraj kretanje ovog klipa sada; ponovni klik zaustavlja
+	Analyzing {done}/{total}	Analiziranje {done}/{total}
+	Analysis stopped	Analiza je zaustavljena
+	Cached analyses: {files} ({size})	Analize u kešu: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: prati samo pomeranje slike. Najbrže, sa najmanje artefakata.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: ispravlja i nagib i klizanje zuma.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: ispravlja okretanje kamere kao celine. Dobro za većinu snimaka iz ruke.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: savija sliku da ukloni i drhtanje usled paralakse. Najsporije; traži duge snimke koji se mogu pratiti.

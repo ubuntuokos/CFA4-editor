@@ -7207,7 +7207,7 @@ def test_real_engine_properties_caption_as_egui(app, tmp_path: Path):
         assert wait_until(app, lambda: caption() is not None, 10_000)
         win.execute("captions.select", {"captions": [caption()["id"]]})
         assert wait_until(app, cap_panel.isVisible, 10_000)
-        assert not props.empty.isVisible() and not props.scroll.isVisible() and not props.graphic.isVisible()
+        assert not props.empty.isVisible() and not props.scroll_area.isVisible() and not props.graphic.isVisible()
         assert field("header").text().startswith("C1 · ")
         assert field("text").toPlainText() == "Hello there"
         assert field("in").text() == "00:00:00:00"
@@ -8796,7 +8796,7 @@ def test_real_engine_quick_export_as_egui(app, tmp_path: Path):
         button.click()
         q = win.quick_export
         go = q.findChild(QtWidgets.QPushButton, "quickExport.go")
-        assert wait_until(app, lambda: q.isVisible() and q.rows and q.path and "–" not in q.size.text() and q.size.text(), 20_000), q.size.text()
+        assert wait_until(app, lambda: q.isVisible() and q.rows and q.path and "–" not in q.size_label.text() and q.size_label.text(), 20_000), q.size_label.text()
         seq = str(win.sequence.get("name"))
         assert q.file.text() == f"{seq}.mp4" and q.location.text(), (q.file.text(), q.location.text())
         assert q.rows["Match Source – Adaptive High Bitrate"].isChecked()
@@ -11577,7 +11577,7 @@ def test_properties_panel(app, tmp_path: Path):
         video = next(c for t in win.sequence["video"] for c in t.get("items") or [])
         win.execute("timeline.select", {"clips": [video["clip"]]})
         win._seek_program(int(video["start"]) + (int(video["end"]) - int(video["start"])) // 2)
-        assert wait_until(app, lambda: props.clip is not None and props.clip.get("clip") == video["clip"] and props.scroll.isVisibleTo(props), 20_000)
+        assert wait_until(app, lambda: props.clip is not None and props.clip.get("clip") == video["clip"] and props.scroll_area.isVisibleTo(props), 20_000)
         assert props.title.text() == video.get("name")
         assert props.speed.text().startswith(tr("Speed {n}%").split("{")[0])
         for title in ("Transform", "Crop"):
@@ -11585,7 +11585,7 @@ def test_properties_panel(app, tmp_path: Path):
 
         # a Scale scrub (half a percent a pixel) is one undo step
         scale = spin("properties.motion.scale")
-        props.scroll.ensureWidgetVisible(scale)
+        props.scroll_area.ensureWidgetVisible(scale)
         app.processEvents()
         start = scale.value()
         line = scale.lineEdit()
@@ -11654,7 +11654,7 @@ def test_properties_panel(app, tmp_path: Path):
         # a graphic clip shows the graphic editor
         win.execute("graphics.newText", {"text": "Props"})
         assert wait_until(app, lambda: props.graphic.isVisibleTo(props) and props.graphic.editor.param("text") == "Props", 20_000)
-        assert not props.scroll.isVisibleTo(props) and not props.graphic.tabs.isVisibleTo(props)
+        assert not props.scroll_area.isVisibleTo(props) and not props.graphic.tabs.isVisibleTo(props)
     finally:
         win._quit_confirmed = True
         win.close()
@@ -12427,6 +12427,35 @@ def test_marketing_commands_ask_for_their_spreadsheet_and_report_results(app, tm
     assert result_status("export.batchVariants", None) is None
     assert result_status("markers.addBeats", {"count": "x", "bpm": True}) == "0 beat markers added (0.0 BPM)"
     assert result_status("file.save", {}) is None
+
+
+def test_the_marker_menu_sets_and_clears_the_shot_reference(app, monkeypatch):
+    """PS-2: Markers panel ▸ right-click ▸ Shot Reference… sends ``markers.edit {shotRef}``; a
+    cancelled or unchanged dialog sends nothing."""
+    from cfa4_qt.panels import info
+    from PySide6 import QtGui
+
+    panel = info.MarkersPanel()
+    sent = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.list.set_markers([{"id": 7, "start": 0, "name": "A", "shotRef": "old"}], 1, "")
+    answers = iter([("  new  ", True), ("x", False), ("old", True), ("", True)])
+    asked = []
+
+    def get_text(*args, **kwargs):
+        asked.append(kwargs.get("text"))
+        return next(answers)
+
+    monkeypatch.setattr(info.QInputDialog, "getText", get_text)
+    menu = panel.list.menu_for(0)
+    action = next(a for a in menu.findChildren(QtGui.QAction) if a.objectName() == "markers.menu.shotRef")
+    for _ in range(4):
+        action.trigger()
+    assert asked == ["old"] * 4
+    assert sent == [
+        ("markers.edit", {"target": "program", "marker": 7, "shotRef": "new"}),
+        ("markers.edit", {"target": "program", "marker": 7, "shotRef": ""}),
+    ]
 
 
 def test_batch_shots_asks_for_the_marker_kind_and_the_folder(app, tmp_path: Path, monkeypatch):
@@ -15751,6 +15780,100 @@ def test_real_engine_credits_workspace(app, tmp_path: Path):
         engine.stop()
 
 
+def test_selected_credits_are_the_ones_with_every_page_selected():
+    from cfa4_qt.panels.credits import credits_pages, selected_credits
+
+    def sequence(selection: list) -> dict:
+        items = [{"clip": 1, "credits": 1}, {"clip": 2, "credits": 1}, {"clip": 5, "credits": 5}, {"clip": 9, "credits": None}]
+        return {"video": [{"items": items}, {"items": [{"clip": 10}, "x"]}, None], "selection": selection}
+
+    assert credits_pages(sequence([])) == {1: 1, 2: 1, 5: 5}
+    assert selected_credits(sequence([1, 2, 9])) == 1
+    assert selected_credits(sequence([2, 10])) is None  # one page is not the whole credits
+    assert selected_credits(sequence([2, 5])) == 5
+    assert selected_credits(sequence([])) is None and selected_credits(None) is None
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_select_entire_credits(app, tmp_path: Path):
+    """C22b: the clip menu of a credits page selects the whole credits; an open Credits window shows
+    them, follows a refresh, and goes back to a spreadsheet when one is chosen."""
+    from cfa4_qt.i18n import tr
+    from cfa4_qt.main_window import MainWindow
+    from cfa4_qt.panels.credits import credits_pages, selected_credits
+
+    # everything under the engine's data directory, which it may read and write in any setup
+    data = tmp_path / "data"
+    data.mkdir()
+    sheet = data / "credits.csv"
+    sheet.write_text("Body,Page Style,Page Runtime\nFIRST,Card,60s\nSECOND,Card,60s\nTHIRD,Card,60s\n", encoding="utf-8")
+    other = data / "other.csv"
+    other.write_text("Body,Page Style\nALONE,Card\n", encoding="utf-8")
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(data)])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    canvas = win.timeline.canvas
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and "graphics.credits.select" in win.registry.commands, 60_000)
+        canvas.setMinimumHeight(480)
+        win.execute("graphics.credits.import", {"path": str(sheet), "time": 0})
+        assert wait_until(app, lambda: len(credits_pages(win.sequence)) == 3, 30_000)
+        win.execute("timeline.select", {"clips": []})
+        assert wait_until(app, lambda: win.sequence["selection"] == [], 10_000)
+
+        def menu_on(credits: bool):
+            row, clip = next((r, c) for r in canvas.rows for c in r.track.get("items") or [] if (c.get("credits") is not None) is credits)
+            before = canvas.last_menu
+            QtTest.QTest.mouseClick(canvas, QtCore.Qt.MouseButton.RightButton, pos=canvas.clip_rect(row, clip).center().toPoint())
+            assert wait_until(app, lambda: canvas.last_menu is not before and canvas.last_menu.isVisible(), 10_000)
+            return canvas.last_menu
+
+        # the window first: it has no spreadsheet yet
+        win.invoke("graphics.credits.import")
+        dlg = win.credits_dialog
+        assert dlg is not None and dlg.placed is None and dlg.pages.rowCount() == 0
+        name = "timeline.clipMenu.graphics.credits.select"
+        menu = menu_on(True)
+        entry = menu.actions()[0]
+        assert entry.objectName() == name and entry.text() == tr("Select Entire Credits")
+        entry.trigger()
+        menu.close()
+        assert wait_until(app, lambda: selected_credits(win.sequence) is not None, 10_000)
+        assert set(credits_pages(win.sequence)) <= set(win.sequence["selection"])
+        # the open window shows them; they are placed already
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 3, 30_000), dlg.status.text()
+        assert dlg.placed in credits_pages(win.sequence) and dlg.status.text() == tr("Showing the credits selected on the timeline.")
+        assert not dlg.import_button.isEnabled() and dlg.save_button.isEnabled() and not dlg.styling.isEnabled()
+        assert wait_until(app, lambda: dlg.picture.pixmap() is not None and not dlg.picture.pixmap().isNull(), 30_000)
+        saved = data / "placed.cfa4credits"
+        dlg.save_to(str(saved))
+        assert wait_until(app, saved.is_file, 10_000), dlg.status.text()
+        # a refresh makes new clips: the window shows the new pages
+        sheet.write_text("Body,Page Style,Page Runtime\nFIRST,Card,60s\nSECOND,Card,60s\n", encoding="utf-8")
+        win.execute("graphics.credits.refresh", {"clip": dlg.placed})
+        assert wait_until(app, lambda: len(credits_pages(win.sequence)) == 2, 30_000)
+        win.execute("graphics.credits.select", {"clip": next(iter(credits_pages(win.sequence)))})
+        assert wait_until(app, lambda: selected_credits(win.sequence) is not None, 10_000)
+        win.invoke("graphics.credits.import")
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 2, 30_000), dlg.status.text()
+        # a spreadsheet chosen: back to it
+        dlg.choose_path(str(other))
+        assert dlg.placed is None and dlg.styling.isEnabled()
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1, 30_000), dlg.status.text()
+        assert dlg.import_button.isEnabled()
+        dlg.close()
+        # any other clip's menu has no such entry
+        assert name not in [a.objectName() for a in menu_on(False).actions()]
+        canvas.last_menu.close()
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
 def test_credits_files_from_the_command_line(tmp_path: Path):
     from cfa4_qt.__main__ import credits_file
 
@@ -16209,20 +16332,20 @@ def test_real_engine_load_kdm_dialog(app, tmp_path: Path):
         dlg = win.kdm_dialog
         assert dlg is not None and dlg.isVisible()
         dlg.load()
-        assert dlg.result.toPlainText() == "Choose the KDM file and the private key."
+        assert dlg.result_box.toPlainText() == "Choose the KDM file and the private key."
         dlg.kdm_path.setText(str(tmp_path / "kdm.xml"))
         dlg.key_path.setText(str(tmp_path / "other.pem"))
         dlg.load()
-        assert wait_until(app, lambda: "not made for this private key" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
+        assert wait_until(app, lambda: "not made for this private key" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
         dlg.key_path.setText(str(tmp_path / "key.pem"))
         # #1028: an unsigned KDM is refused, also with the box ticked
         assert not dlg.allow_unverified.isChecked()
         for tick in (False, True):
             dlg.allow_unverified.setChecked(tick)
-            dlg.result.clear()
+            dlg.result_box.clear()
             dlg.load()
-            assert wait_until(app, lambda: "not signed" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
-            assert "not loaded" in dlg.result.toPlainText()
+            assert wait_until(app, lambda: "not signed" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
+            assert "not loaded" in dlg.result_box.toPlainText()
         if not (tmp_path / "plain.xml").exists():
             assert not os.environ.get("CFA4_REQUIRE_ORACLES"), "xmlsec1 not found"
             pytest.skip("xmlsec1 not found")
@@ -16230,18 +16353,18 @@ def test_real_engine_load_kdm_dialog(app, tmp_path: Path):
         dlg.kdm_path.setText(str(tmp_path / "plain.xml"))
         dlg.allow_unverified.setChecked(False)
         dlg.load()
-        assert wait_until(app, lambda: "certificate chain does not check out" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
+        assert wait_until(app, lambda: "certificate chain does not check out" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
         dlg.allow_unverified.setChecked(True)
         dlg.load()
-        assert wait_until(app, lambda: dlg.result.toPlainText().startswith("Encrypted Test: 1 keys loaded"), 20_000), dlg.result.toPlainText()
-        assert "MDAK" in dlg.result.toPlainText() and "5a5a5a5a-5a5a" in dlg.result.toPlainText()
-        last = dlg.result.toPlainText().splitlines()[-1]
+        assert wait_until(app, lambda: dlg.result_box.toPlainText().startswith("Encrypted Test: 1 keys loaded"), 20_000), dlg.result_box.toPlainText()
+        assert "MDAK" in dlg.result_box.toPlainText() and "5a5a5a5a-5a5a" in dlg.result_box.toPlainText()
+        last = dlg.result_box.toPlainText().splitlines()[-1]
         assert last.startswith("Signature not verified: certificate CS.signer") and "ST 430-2" in last, last
         got: list = []
         engine.execute("dcp.keys", {}, on_reply=lambda r, _b: got.append(r))
         assert wait_until(app, lambda: got, 10_000) and got[0]["keyIds"] == ["5a5a5a5a-5a5a-5a5a-5a5a-5a5a5a5a5a5a"]
         dlg.forget()
-        assert wait_until(app, lambda: dlg.result.toPlainText() == "DCP keys forgotten", 10_000)
+        assert wait_until(app, lambda: dlg.result_box.toPlainText() == "DCP keys forgotten", 10_000)
         got.clear()
         engine.execute("dcp.keys", {}, on_reply=lambda r, _b: got.append(r))
         assert wait_until(app, lambda: got, 10_000) and got[0]["keyIds"] == []

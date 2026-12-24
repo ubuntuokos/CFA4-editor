@@ -370,3 +370,64 @@ fn b_pictures_do_not_cost_bits() {
         assert!(delta < 5.0, "bframes {bf}: BD-rate {delta:+.1} % against P only");
     }
 }
+
+/// A one-byte-tagged prefix SEI NAL unit (user data registered by ITU-T T.35, payload `[0x26, tag]`).
+fn tagged_sei(tag: u8) -> Vec<u8> {
+    vec![39 << 1, 1, 4, 2, 0x26, tag, 0x80]
+}
+
+/// A per-picture SEI is written in front of that picture's slices and stays with it through the
+/// B-picture reordering: every access unit carries exactly the tag of its own presentation time.
+#[test]
+fn per_picture_sei_follows_its_picture_through_reordering() {
+    let mut cfg = EncoderConfig::new(176, 144, 25, 1);
+    cfg.rate = RateControl::Qp(30);
+    cfg.keyint = 0;
+    cfg.bframes = 2;
+    cfg.hierarchical = true;
+    let (w, h) = (176usize, 144usize);
+    let mut enc = Encoder::new(cfg).expect("encoder");
+    let mut packets = Vec::new();
+    for t in 0..7usize {
+        let c = content(w, h, t);
+        let f = YuvFrame::U8 { y: &c[0], u: &c[1], v: &c[2], y_stride: w, uv_stride: w / 2 };
+        packets.extend(enc.encode_with_sei(&f, t as i64, Some(&tagged_sei(100 + t as u8))).expect("encode"));
+    }
+    packets.extend(enc.flush().expect("flush"));
+    assert_eq!(packets.len(), 7);
+    assert!(packets.iter().any(|p| matches!(p.frame_type, FrameType::B | FrameType::BNonRef)));
+    for p in &packets {
+        let nals = cfa4_bitstream::annexb_nals(&p.data);
+        let sei: Vec<&&[u8]> = nals.iter().filter(|n| n.first().map(|b| (b >> 1) & 0x3f) == Some(39) && n.get(4) == Some(&0x26)).collect();
+        assert_eq!(sei.len(), 1, "pts {}: one per-picture SEI", p.pts);
+        let tag = *sei[0].iter().rev().nth(1).expect("tag");
+        assert_eq!(tag, 100 + p.pts as u8, "pts {}", p.pts);
+        // it sits directly in front of the slices
+        let at = nals.iter().position(|n| std::ptr::eq(*n, *sei[0])).expect("position");
+        assert!(matches!(nals.get(at + 1).and_then(|n| n.first()).map(|b| (b >> 1) & 0x3f), Some(0..=21)), "pts {}: slice follows", p.pts);
+    }
+    // the stream still decodes
+    assert_eq!(decode(&packets).len(), 7);
+}
+
+/// Anything but one bounded prefix SEI NAL unit is refused, and the picture is not consumed.
+#[test]
+fn per_picture_sei_is_validated() {
+    let cfg = EncoderConfig::new(176, 144, 25, 1);
+    let (w, h) = (176usize, 144usize);
+    let mut enc = Encoder::new(cfg).expect("encoder");
+    let c = content(w, h, 0);
+    let f = YuvFrame::U8 { y: &c[0], u: &c[1], v: &c[2], y_stride: w, uv_stride: w / 2 };
+    for bad in [
+        vec![],
+        vec![39 << 1],
+        vec![40 << 1, 1, 4, 2, 0x26, 1, 0x80],
+        vec![32 << 1, 1, 4, 2, 0x26, 1, 0x80],
+        vec![39 << 1, 1, 0, 0, 0].into_iter().chain(std::iter::repeat_n(0u8, 5000)).collect(),
+    ] {
+        assert!(matches!(enc.encode_with_sei(&f, 0, Some(&bad)), Err(EncodeError::InvalidConfig(_))), "{} bytes", bad.len());
+    }
+    let mut out = enc.encode_with_sei(&f, 0, Some(&tagged_sei(1))).expect("a valid SEI after refusals");
+    out.extend(enc.flush().expect("flush"));
+    assert_eq!(out.len(), 1);
+}

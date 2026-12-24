@@ -115,7 +115,16 @@ fn add_beats(s: &mut Session, p: &Value) -> Result<Value> {
         for (k, t) in &times {
             let id = MarkerId(ctx.alloc());
             let name = if every == 4 { format!("Bar {}", k / 4 + 1) } else { format!("Beat {}", k + 1) };
-            q.markers.push(Marker { id, start: *t, duration: Tick::default(), name, comment: comment.clone(), kind: MarkerKind::Comment, color });
+            q.markers.push(Marker {
+                shot_ref: None,
+                id,
+                start: *t,
+                duration: Tick::default(),
+                name,
+                comment: comment.clone(),
+                kind: MarkerKind::Comment,
+                color,
+            });
             ids.push(id.0);
         }
         q.markers.sort_by_key(|m| m.start);

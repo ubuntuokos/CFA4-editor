@@ -142,6 +142,7 @@ pub struct Bridge {
     seq: BTreeMap<String, u64>,
     ready: Option<HelloInfo>,
     ended: bool,
+    gone: Vec<DeviceId>,
 }
 
 /// The binding name of key `index` (0-based) of control group `group`: `key1`…, `button1`….
@@ -211,6 +212,10 @@ impl Bridge {
     pub fn ended(&self) -> bool {
         self.ended
     }
+    /// The devices disconnected since the last call.
+    pub fn take_gone(&mut self) -> Vec<DeviceId> {
+        std::mem::take(&mut self.gone)
+    }
     pub fn devices(&self) -> impl Iterator<Item = &AdapterDevice> {
         self.devices.values()
     }
@@ -226,7 +231,7 @@ impl Bridge {
             AdapterEvent::Problem(m) => out.problems.push(m),
             AdapterEvent::Ended => {
                 self.ended = true;
-                self.devices.clear();
+                self.gone.extend(std::mem::take(&mut self.devices).into_values().map(|d| d.id));
             }
             AdapterEvent::Wire(Event::Connected { device, model, vid, pid, serial_hash, serial_unique, controls, .. }) => {
                 let id = serial_hash
@@ -238,7 +243,9 @@ impl Bridge {
                 self.devices.insert(device.clone(), AdapterDevice { id, model, vid, pid, controls, wire_id: device });
             }
             AdapterEvent::Wire(Event::Disconnected { device }) => {
-                self.devices.remove(&device);
+                if let Some(d) = self.devices.remove(&device) {
+                    self.gone.push(d.id);
+                }
                 self.seq.remove(&device);
             }
             AdapterEvent::Wire(Event::Input { device, control, index, action, ts_ns }) => {
@@ -507,6 +514,8 @@ mod tests {
         assert_eq!(o1.inputs[0].at, MonoNs(5));
         b.apply(AdapterEvent::Wire(Event::Disconnected { device: "hid:0300:1010:/dev/hidraw3".into() }), MonoNs(8));
         assert_eq!(b.devices().count(), 0);
+        assert_eq!(b.take_gone().len(), 1, "G4: the session hears which device went away");
+        assert!(b.take_gone().is_empty());
         b.apply(AdapterEvent::Ended, MonoNs(9));
         assert!(b.ended());
     }

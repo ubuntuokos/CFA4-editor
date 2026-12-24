@@ -121,6 +121,7 @@
 	Continuous Bezier	Bezier liên tục
 	Copy Paste Includes Sequence Markers	Sao chép và dán kèm điểm đánh dấu của chuỗi
 	Create Captions from Transcript…	Tạo phụ đề từ bản ghi lời…
+	Create Captions from Narration	Tạo phụ đề từ lời thuyết minh
 	Create Multi-Camera Source Sequence…	Tạo chuỗi nguồn đa camera…
 	Create Proxies…	Tạo proxy…
 	Crossfade	Chuyển âm chéo
@@ -4350,6 +4351,8 @@ export.summary	Low	thấp
 	No preview	Không có bản xem trước
 	Placing…	Đang đặt…
 	Placed {n} pages on the timeline.	Đã đặt {n} trang lên dòng thời gian.
+	Select Entire Credits	Chọn toàn bộ danh đề
+	Showing the credits selected on the timeline.	Đang hiển thị danh đề đã chọn trên dòng thời gian.
 	Credits Page Picture	Hình trang danh đề
 	Preview Credits	Xem trước danh đề
 	Credits Styles	Kiểu danh đề
@@ -6756,3 +6759,118 @@ export.summary	Low	thấp
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Chưa có ghi chú duyệt. Ghi chú gắn với đoạn từ điểm vào đến điểm ra, hoặc với khung hình tại đầu phát.
 	Review notes are not saved with the project.	Ghi chú duyệt không được lưu cùng dự án.
 	{note} (changed since the note was made)	{note} (đã thay đổi kể từ khi tạo ghi chú)
+	A file name cannot be used. Rename the file and try again.	Không thể dùng tên tệp. Hãy đổi tên tệp rồi thử lại.
+	A file or folder was not accepted. See the details.	Một tệp hoặc thư mục không được chấp nhận. Xem chi tiết.
+	A limit was exceeded or something required is missing. See the details.	Đã vượt quá giới hạn hoặc thiếu thứ cần thiết. Xem chi tiết.
+	A source file changed during the run. Nothing was written.	Một tệp nguồn đã thay đổi trong lúc chạy. Chưa ghi gì cả.
+	Add at least one input file.	Hãy thêm ít nhất một tệp đầu vào.
+	Audio peaks	Đỉnh âm thanh
+	Black level limit	Giới hạn mức đen
+	CFA4's own FFmpeg	FFmpeg riêng của CFA4
+	Canceled	Đã hủy
+	Check Installation	Kiểm tra cài đặt
+	Check the content	Kiểm tra nội dung
+	Choose a work folder.	Hãy chọn một thư mục làm việc.
+	Choose an output file name.	Hãy chọn tên tệp đầu ra.
+	Contact sheet file name	Tệp bảng thu nhỏ
+	Cut sensitivity	Độ nhạy khi cắt
+	Cut tolerance (s)	Dung sai khi cắt (giây)
+	Deep analysis	Phép đo bổ sung
+	Delivery Check	Kiểm tra bàn giao
+	Detect Black Borders	Phát hiện viền đen
+	EDL file name	Tệp EDL
+	Elapsed	Đã trôi qua
+	Export ProRes	Xuất sang ProRes
+	FFmpeg license	Giấy phép FFmpeg
+	FFmpeg or ffprobe was not found.	Không tìm thấy FFmpeg hoặc ffprobe.
+	FFmpeg version	Phiên bản FFmpeg
+	Find Scenes	Phát hiện cảnh
+	Find beats	Phát hiện nhịp
+	Follow the center of motion	Bám theo chuyển động
+	Frame-accurate cut	Cắt chính xác từng khung hình
+	Highlight ratio	Tỷ lệ đoạn nổi bật
+	Ink-saving colors	Màu tiết kiệm mực
+	Input files:	Tệp đầu vào:
+	Job Monitor	Trình theo dõi tác vụ
+	Keep the edit list	Giữ danh sách dựng
+	Largest file (MB)	Kích thước lớn nhất (MB)
+	List only	Chỉ liệt kê
+	Longest duration (s)	Thời lượng dài nhất (giây)
+	Longest scene (s)	Cảnh dài nhất (giây)
+	Loudness range (LU)	Dải độ lớn âm thanh (LU)
+	Margin (s)	Biên (giây)
+	Measure only	Chỉ đo
+	Media Operations	Thao tác phương tiện
+	Media inspection tool (ffprobe)	Công cụ kiểm tra phương tiện (ffprobe)
+	Minimum confidence	Độ tin cậy tối thiểu
+	Most cuts	Số lần cắt tối đa
+	Normalize Loudness	Hiệu chỉnh độ lớn âm thanh
+	Operation	Thao tác
+	Operation:	Thao tác:
+	Output file name:	Tên tệp đầu ra:
+	Platform	Nền tảng
+	Probe	Thông tin phương tiện
+	Python version	Phiên bản Python
+	Quarterly review of the skill version	Xem xét hằng quý phiên bản công cụ phương tiện
+	Rank by	Xếp theo
+	Refused	Bị từ chối
+	Round to (pixels)	Làm tròn đến (điểm ảnh)
+	Run	Chạy
+	Sample rate (Hz)	Tần số lấy mẫu (Hz)
+	Sampled	Đã lấy mẫu
+	Samples	Mẫu
+	Seconds to examine	Số giây cần quét
+	Segments (START-END, …)	Đoạn (BẮT ĐẦU-KẾT THÚC, …)
+	Sheet width (pixels)	Chiều rộng (px)
+	Shortest piece to keep (s)	Đoạn ngắn nhất được giữ lại (giây)
+	Shortest scene (s)	Cảnh ngắn nhất (giây)
+	Shortest silence (s)	Khoảng lặng ngắn nhất (giây)
+	Shots	Cú máy
+	Silence threshold (dB)	Ngưỡng im lặng (dB)
+	Skill folder	Thư mục công cụ phương tiện
+	Skill scripts	Tập lệnh công cụ phương tiện
+	Skill version	Phiên bản công cụ phương tiện
+	Skip the loudness check	Bỏ qua kiểm tra độ lớn âm thanh
+	Speech	Giọng nói
+	Speech aware	Nhận biết giọng nói
+	Target duration (s)	Độ dài mục tiêu (giây)
+	Target loudness (LUFS)	Độ lớn mục tiêu (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Không đọc được phản hồi của công cụ, hoặc thiếu tệp đầu ra.
+	The installation has a problem.	Cài đặt có vấn đề.
+	The installation is ready.	Cài đặt đã sẵn sàng.
+	The list of operations is not available yet.	Danh sách thao tác chưa khả dụng.
+	The operation did not complete.	Thao tác chưa hoàn tất.
+	The operation failed. The source files are unchanged.	Thao tác không thành công. Các tệp nguồn không thay đổi.
+	The operation took too long and was stopped.	Thao tác mất quá nhiều thời gian và đã bị dừng.
+	The operation used too much memory and was stopped.	Thao tác dùng quá nhiều bộ nhớ và đã bị dừng.
+	The operation was canceled. No output file was written.	Thao tác đã bị hủy. Chưa ghi tệp đầu ra nào.
+	The operation “{op}” has no setting “{key}”.	Thao tác “{op}” không có cài đặt “{key}”.
+	The operation “{op}” is not available.	Thao tác “{op}” không khả dụng.
+	The request could not be read.	Không đọc được yêu cầu.
+	The result did not pass the check. See the details.	Kết quả không qua được bước kiểm tra. Xem chi tiết.
+	The setting “{key}” of “{op}” has an invalid value.	Cài đặt “{key}” của “{op}” có giá trị không hợp lệ.
+	Tiles (columns x rows)	Ô (cột x hàng)
+	Time map file name	Tệp bản đồ thời gian
+	True peak limit (dBTP)	Giới hạn đỉnh thực (dBTP)
+	Variable frame rate guard	Bảo vệ tốc độ khung hình thay đổi
+	Waiting	Đang chờ
+	Work folder:	Thư mục làm việc:
+	“{value}” is not a valid number for “{name}”.	“{value}” không phải là số hợp lệ cho “{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: giữ yên nút để kéo mà không cần giữ
+	Click Lock: click to drop, Esc to cancel	Click Lock: bấm để thả, Esc để hủy
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Tham chiếu cảnh quay…
+	Shot Reference	Tham chiếu cảnh quay
+	Shot UUID (empty removes the reference):	UUID cảnh quay (để trống để xóa tham chiếu):
+	Touch screen: detected	Màn hình cảm ứng: đã phát hiện
+	Touch screen: not detected	Màn hình cảm ứng: không phát hiện
+	Touchpad gestures: detected	Cử chỉ bàn di chuột: đã phát hiện
+	Touchpad gestures: not detected	Cử chỉ bàn di chuột: không phát hiện
+	Analyze the motion of this clip now; click again to stop	Phân tích chuyển động của clip này ngay; nhấp lần nữa để dừng
+	Analyzing {done}/{total}	Đang phân tích {done}/{total}
+	Analysis stopped	Đã dừng phân tích
+	Cached analyses: {files} ({size})	Phân tích đã lưu đệm: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: chỉ theo dõi độ dịch của hình ảnh. Nhanh nhất, ít lỗi hình nhất.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: cũng sửa độ nghiêng và độ trôi của zoom.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: sửa chuyển động xoay của toàn bộ máy quay. Phù hợp với hầu hết cảnh quay cầm tay.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: uốn cong hình ảnh để loại bỏ cả rung do thị sai. Chậm nhất; cần cảnh quay dài, theo dõi được.

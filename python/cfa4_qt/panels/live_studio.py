@@ -25,6 +25,7 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QSize
 from ..engine import EngineClient
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 RING = "live-studio"  # frame.render-style shm ring name (serve_shm.rs: 1–16 letters, digits, -)
 FRAME_MS = 33  # ask for a frame about 30 times a second (one request in flight at a time)
@@ -95,7 +96,7 @@ class LiveStudioPreview(QWidget):
         self.picture = QLabel(self)
         self.picture.setObjectName("live_studio.picture")
         self.picture.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.picture.setMinimumSize(320, 180)
+        self.picture.setMinimumSize(scale.px(320), scale.px(180))
         self.picture.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.picture.setStyleSheet(f"background: {CP.BLACK};")
         self.status = QLabel(tr("Live studio: stopped"), self)

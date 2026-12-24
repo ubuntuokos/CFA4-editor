@@ -13,6 +13,7 @@ every action is an engine command (``mediaBrowser.navigate``, ``.select``, ``.fa
 from __future__ import annotations
 
 from collections import OrderedDict
+from collections.abc import Sequence
 from typing import Any
 
 from PySide6.QtCore import QEvent, QMimeData, QPoint, QRect, QSettings, QSize, Qt, QTimer, QUrl, Signal
@@ -42,6 +43,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import content
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 FILES_MIME = "application/x-cfa4-files"  # newline-separated paths (Media Browser drags)
 PATH_ROLE = Qt.ItemDataRole.UserRole
@@ -90,7 +92,7 @@ def files_mime(paths: list[str]) -> QMimeData:
 def dropped_files(mime: QMimeData) -> list[str]:
     """Paths dropped from the Media Browser or a file manager."""
     if mime.hasFormat(FILES_MIME):
-        return [p for p in bytes(mime.data(FILES_MIME)).decode(errors="replace").split("\n") if p]
+        return [p for p in bytes(mime.data(FILES_MIME).data()).decode(errors="replace").split("\n") if p]
     return [u.toLocalFile() for u in mime.urls() if u.isLocalFile()]
 
 
@@ -181,13 +183,13 @@ class FileList(QTreeWidget):
         for i in range(self.topLevelItemCount()):
             it = self.topLevelItem(i)
             e = it.data(0, ENTRY_ROLE) if it is not None else None
-            if isinstance(e, dict) and e.get("name"):
+            if it is not None and isinstance(e, dict) and e.get("name"):
                 r = view_part(self, self.visualItemRect(it))
                 if not r.isEmpty():
                     out.append((f"mediaBrowser.entry.{e['name']}", r, str(e["name"])))
         return out
 
-    def mimeData(self, items: list[QTreeWidgetItem]) -> QMimeData:
+    def mimeData(self, items: Sequence[QTreeWidgetItem]) -> QMimeData:
         return files_mime([str(i.data(0, PATH_ROLE)) for i in items if not (i.data(0, ENTRY_ROLE) or {}).get("isDir")])
 
     def mimeTypes(self) -> list[str]:
@@ -216,7 +218,7 @@ class Thumbnails(QListWidget):
         self.setMouseTracking(True)
         self.viewport().setMouseTracking(True)
 
-    def mimeData(self, items: list[QListWidgetItem]) -> QMimeData:
+    def mimeData(self, items: Sequence[QListWidgetItem]) -> QMimeData:
         return files_mime([str(i.data(PATH_ROLE)) for i in items if not (i.data(ENTRY_ROLE) or {}).get("isDir")])
 
     def mimeTypes(self) -> list[str]:
@@ -367,7 +369,7 @@ class MediaBrowserPanel(QWidget):
         row2.setContentsMargins(6, 0, 6, 0)
         self.ingest = QCheckBox(tr("Ingest"), self)
         self.ingest.setObjectName("mediaBrowser.ingest")
-        self.ingest.toggled.connect(lambda on: self._updating or self.send("project.ingestSettings", {"enabled": on}))
+        self.ingest.toggled.connect(self._ingest_toggled)
         gear = QToolButton(self)
         gear.setObjectName("mediaBrowser.ingestSettings")
         gear.setText("⚙")
@@ -376,7 +378,7 @@ class MediaBrowserPanel(QWidget):
         gear.clicked.connect(lambda: self.invoke.emit("project.ingestSettings"))
         self.image_sequence = QCheckBox(tr("Import as Image Sequence"), self)
         self.image_sequence.setObjectName("mediaBrowser.importAsImageSequence")
-        self.image_sequence.toggled.connect(lambda on: self._updating or self.settings_cmd({"importAsImageSequence": on}))
+        self.image_sequence.toggled.connect(self._image_sequence_toggled)
         row2.addWidget(self.ingest)
         row2.addWidget(gear)
         row2.addSpacing(12)
@@ -445,7 +447,7 @@ class MediaBrowserPanel(QWidget):
         self.size_slider = QSlider(Qt.Orientation.Horizontal, self)
         self.size_slider.setObjectName("mediaBrowser.thumbnailSize")
         self.size_slider.setRange(60, 320)
-        self.size_slider.setFixedWidth(120)
+        self.size_slider.setFixedWidth(scale.px(120))
         self.size_slider.valueChanged.connect(self._size_changed)
         self.size_slider.sliderReleased.connect(lambda: self.settings_cmd({"thumbnailSize": float(self.size_slider.value())}))
         foot.addWidget(self.count, 1)
@@ -565,7 +567,7 @@ class MediaBrowserPanel(QWidget):
         self.list.setHeaderLabels([tr(c) for c in columns])
         self.list.column_keys = columns
         for i, c in enumerate(columns):
-            self.list.setColumnWidth(i, 220 if c == "Name" else 110)
+            self.list.setColumnWidth(i, scale.px(220) if c == "Name" else scale.px(110))
         dim = theme.current().c("text_dim")
         for e in entries:
             cells = [str(c) for c in e.get("cells") or []]
@@ -895,6 +897,14 @@ class MediaBrowserPanel(QWidget):
         self._request_visible()
 
     # ----- panel -> engine -----
+    def _ingest_toggled(self, on: bool) -> None:
+        if not self._updating:
+            self.send("project.ingestSettings", {"enabled": on})
+
+    def _image_sequence_toggled(self, on: bool) -> None:
+        if not self._updating:
+            self.settings_cmd({"importAsImageSequence": on})
+
     def send(self, command: str, params: dict[str, Any]) -> None:
         self.command.emit(command, params)
 
@@ -976,14 +986,14 @@ class MediaBrowserPanel(QWidget):
         menu.exec(at)
 
     def reveal(self, path: str) -> None:
-        e = next((x for x in self.data.get("entries") or [] if x.get("path") == path), {})
+        e: dict[str, Any] = next((x for x in self.data.get("entries") or [] if x.get("path") == path), {})
         folder = path if e.get("isDir") else (str(self.data.get("dir") or "") or path)
         QDesktopServices.openUrl(QUrl.fromLocalFile(folder))
 
     def _tree_menu(self, pos: QPoint) -> None:
         it = self.tree.itemAt(pos)
         path = it.data(0, PATH_ROLE) if it is not None else None
-        if not isinstance(path, str):
+        if it is None or not isinstance(path, str):
             return
         section = str(it.data(0, SECTION_ROLE) or "")
         fav = any(r.get("path") == path for r in self.roots.get("favorites") or [] if isinstance(r, dict))

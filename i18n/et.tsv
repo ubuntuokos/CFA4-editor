@@ -129,6 +129,7 @@
 	Continuous Bezier	Pidev Bezier
 	Copy Paste Includes Sequence Markers	Kopeerimine ja kleepimine hõlmab jada markereid
 	Create Captions from Transcript…	Loo pealdised transkriptsioonist…
+	Create Captions from Narration	Loo subtiitrid jutustusest
 	Create Multi-Camera Source Sequence…	Loo mitme kaameraga lähtejada…
 	Create Proxies…	Loo asendusfailid…
 	Crossfade	Ristsulandus
@@ -4352,6 +4353,8 @@ export.summary	Low	madal
 	No preview	Eelvaade puudub
 	Placing…	Paigutamine…
 	Placed {n} pages on the timeline.	Ajaskaalale paigutati lehti: {n}.
+	Select Entire Credits	Vali kõik tiitrid
+	Showing the credits selected on the timeline.	Kuvatakse ajaskaalal valitud tiitrid.
 	Credits Page Picture	Tiitrilehe pilt
 	Preview Credits	Tiitrite eelvaade
 	Credits Styles	Tiitrite stiilid
@@ -6758,3 +6761,118 @@ export.summary	Low	madal
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ülevaatuse märkmeid pole. Märge kuulub sisse-/väljapunkti vahemiku või taasesituspea juures oleva kaadri juurde.
 	Review notes are not saved with the project.	Ülevaatuse märkmeid ei salvestata koos projektiga.
 	{note} (changed since the note was made)	{note} (muudetud pärast märkme loomist)
+	A file name cannot be used. Rename the file and try again.	Failinime ei saa kasutada. Nimeta fail ümber ja proovi uuesti.
+	A file or folder was not accepted. See the details.	Faili või kausta ei aktsepteeritud. Vaata üksikasju.
+	A limit was exceeded or something required is missing. See the details.	Piir ületati või midagi vajalikku puudub. Vaata üksikasju.
+	A source file changed during the run. Nothing was written.	Lähtefail muutus käitamise ajal. Midagi ei kirjutatud.
+	Add at least one input file.	Lisa vähemalt üks sisendfail.
+	Audio peaks	Helitipud
+	Black level limit	Musta taseme piir
+	CFA4's own FFmpeg	CFA4 oma FFmpeg
+	Canceled	Tühistatud
+	Check Installation	Kontrolli paigaldust
+	Check the content	Sisu kontroll
+	Choose a work folder.	Vali töökaust.
+	Choose an output file name.	Vali väljundfaili nimi.
+	Contact sheet file name	Kontaktilehe fail
+	Cut sensitivity	Lõikamise tundlikkus
+	Cut tolerance (s)	Lõikamise tolerants (s)
+	Deep analysis	Lisamõõtmised
+	Delivery Check	Üleandmiskontroll
+	Detect Black Borders	Mustade servade tuvastamine
+	EDL file name	EDL-fail
+	Elapsed	Möödunud aeg
+	Export ProRes	Ekspordi ProRes-vormingus
+	FFmpeg license	FFmpegi litsents
+	FFmpeg or ffprobe was not found.	FFmpegi või ffprobe'i ei leitud.
+	FFmpeg version	FFmpegi versioon
+	Find Scenes	Stseenide tuvastamine
+	Find beats	Tuvasta taktilöögid
+	Follow the center of motion	Jälgi liikumist
+	Frame-accurate cut	Kaadritäpne lõikus
+	Highlight ratio	Esiletõstetud kohtade osakaal
+	Ink-saving colors	Tinti säästvad värvid
+	Input files:	Sisendfailid:
+	Job Monitor	Tööde jälgija
+	Keep the edit list	Säilita lõikeloend
+	Largest file (MB)	Suurim maht (MB)
+	List only	Ainult loend
+	Longest duration (s)	Pikim kestus (s)
+	Longest scene (s)	Pikim stseen (s)
+	Loudness range (LU)	Valjuse vahemik (LU)
+	Margin (s)	Varu (s)
+	Measure only	Ainult mõõtmine
+	Media Operations	Meediatoimingud
+	Media inspection tool (ffprobe)	Meedia kontrollimise tööriist (ffprobe)
+	Minimum confidence	Vähim kindlus
+	Most cuts	Lõigete suurim arv
+	Normalize Loudness	Valjuse korrigeerimine
+	Operation	Toiming
+	Operation:	Toiming:
+	Output file name:	Väljundfaili nimi:
+	Platform	Platvorm
+	Probe	Meedia teave
+	Python version	Pythoni versioon
+	Quarterly review of the skill version	Meediatööriistade versiooni kvartaalne ülevaatus
+	Rank by	Järjesta
+	Refused	Tagasi lükatud
+	Round to (pixels)	Ümarda (pikslitele)
+	Run	Käivita
+	Sample rate (Hz)	Diskreetimissagedus (Hz)
+	Sampled	Valimina
+	Samples	Valimid
+	Seconds to examine	Skannitavad sekundid
+	Segments (START-END, …)	Lõigud (ALGUS-LÕPP, …)
+	Sheet width (pixels)	Laius (px)
+	Shortest piece to keep (s)	Lühim säilitatav lõik (s)
+	Shortest scene (s)	Lühim stseen (s)
+	Shortest silence (s)	Lühim vaikus (s)
+	Shots	Võtted
+	Silence threshold (dB)	Vaikuse lävi (dB)
+	Skill folder	Meediatööriistade kaust
+	Skill scripts	Meediatööriistade skriptid
+	Skill version	Meediatööriistade versioon
+	Skip the loudness check	Jäta valjuse kontroll vahele
+	Speech	Kõne
+	Speech aware	Kõnet arvestav
+	Target duration (s)	Siht pikkus (s)
+	Target loudness (LUFS)	Sihtvaljus (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Tööriista vastust ei saanud lugeda või väljundfail puudub.
+	The installation has a problem.	Paigaldusel on probleem.
+	The installation is ready.	Paigaldus on valmis.
+	The list of operations is not available yet.	Toimingute loend ei ole veel saadaval.
+	The operation did not complete.	Toiming ei lõppenud.
+	The operation failed. The source files are unchanged.	Toiming ebaõnnestus. Lähtefailid on muutmata.
+	The operation took too long and was stopped.	Toiming kestis liiga kaua ja peatati.
+	The operation used too much memory and was stopped.	Toiming kasutas liiga palju mälu ja peatati.
+	The operation was canceled. No output file was written.	Toiming tühistati. Väljundfaili ei kirjutatud.
+	The operation “{op}” has no setting “{key}”.	Toimingul „{op}” ei ole sätet „{key}”.
+	The operation “{op}” is not available.	Toiming „{op}” ei ole saadaval.
+	The request could not be read.	Päringut ei saanud lugeda.
+	The result did not pass the check. See the details.	Tulemus ei läbinud kontrolli. Vaata üksikasju.
+	The setting “{key}” of “{op}” has an invalid value.	Toimingu „{op}” sättel „{key}” on kehtetu väärtus.
+	Tiles (columns x rows)	Ruudud (veerud x read)
+	Time map file name	Ajakaardi fail
+	True peak limit (dBTP)	Tegeliku tipu piir (dBTP)
+	Variable frame rate guard	Muutuva kaadrisageduse kaitse
+	Waiting	Ootab
+	Work folder:	Töökaust:
+	“{value}” is not a valid number for “{name}”.	„{value}” ei ole sätte „{name}” jaoks kehtiv arv.
+	Click Lock: hold the button still to drag without holding it	Click Lock: hoidke nuppu paigal, et lohistada seda all hoidmata
+	Click Lock: click to drop, Esc to cancel	Click Lock: paigutamiseks klõpsake, tühistamiseks Esc
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Kaadri viide…
+	Shot Reference	Kaadri viide
+	Shot UUID (empty removes the reference):	Kaadri UUID (tühi väli eemaldab viite):
+	Touch screen: detected	Puuteekraan: tuvastatud
+	Touch screen: not detected	Puuteekraan: ei tuvastatud
+	Touchpad gestures: detected	Puuteplaadi liigutused: tuvastatud
+	Touchpad gestures: not detected	Puuteplaadi liigutused: ei tuvastatud
+	Analyze the motion of this clip now; click again to stop	Analüüsi selle klipi liikumist nüüd; peatamiseks klõpsa uuesti
+	Analyzing {done}/{total}	Analüüsimine {done}/{total}
+	Analysis stopped	Analüüs peatatud
+	Cached analyses: {files} ({size})	Vahemälus olevad analüüsid: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: jälgib ainult pildi nihet. Kiireim, vähim artefakte.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: parandab ka kallet ja suumi triivi.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: parandab kaamera pööret tervikuna. Sobib enamikule käsitsi võtetest.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: painutab pilti, et eemaldada ka parallaksi värin. Aeglaseim; vajab pikki, jälgitavaid kaadreid.
