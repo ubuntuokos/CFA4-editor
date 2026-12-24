@@ -6,7 +6,8 @@
 //! - DVCPRO 50: 4:2:2 at 720x480 / 720x576. DVCPRO HD: 4:2:2 1080i (1280x1080 at 59.94 Hz,
 //!   1440x1080 at 50 Hz) and 720p (960x720 at 59.94 / 50 frames/s); the coded size is anamorphic
 //!   (16:9 display through [`Profile::sample_aspect`]).
-//! - [`Encoder`]: 25 Mbit/s DV / DVCAM and DVCPRO 25 frames with time code and 16-bit audio.
+//! - [`Encoder`]: 25 Mbit/s DV / DVCAM and DVCPRO 25 frames with time code and 16-bit audio, and
+//!   DVCPRO 50 and DVCPRO HD frames (picture and time code, silent sound blocks).
 //! - Input: one DIF frame (from a raw `.dv` / `.dif` file, an AVI, MOV or MXF sample). Output:
 //!   planar 8-bit Y, Cb, Cr at the coded size (no setup / range change; DV is bottom field
 //!   first).
@@ -38,7 +39,7 @@ use std::ops::Range;
 
 pub use audio::{Audio, AudioFormat, SOURCE_PACK_OFFSET, audio_format, decode_audio, source_pack_samples};
 pub use dif::{Aspect, ChromaFormat, Format, Profile, System, probe};
-pub use encode::{Encoder, EncoderConfig, EncoderInput, put_audio, put_timecode};
+pub use encode::{Encoder, EncoderConfig, EncoderInput, HdLayout, put_audio, put_timecode};
 pub use subcode::{Timecode, timecode};
 
 use dif::{BLOCK_SIZE, SEQUENCE_SIZE};

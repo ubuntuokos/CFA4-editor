@@ -9,7 +9,8 @@ The crate decodes DIF frames (step DV-1 of the DV/DVCPRO plan). `cfa4-codecs` im
 the engine as 4:2:2, and the stream info's aspect, sampling and colour come from the first
 frame (`cfa4_codecs::video::dv_stream_info`). DVCPRO 50 and DVCPRO HD are DV-3 (`pro.rs`). DV-4
 adds the audio (`decode_audio`): raw `.dv` files and type-1 AVI files (`iavs`, video and the
-sound inside its DIF frames) play it. DV-5a adds the encoder (`encode.rs`, 25 Mbit/s formats).
+sound inside its DIF frames) play it. DV-5a adds the encoder (`encode.rs`, 25 Mbit/s formats), DV-5d
+DVCPRO 50 and DV-5e DVCPRO HD encoding.
 
 ## Sources and licence
 
@@ -91,10 +92,12 @@ type-1 and type-2 DV AVI files.
 
 ## Encoder
 
-`Encoder::new(EncoderConfig { system, format, aspect })` encodes 25 Mbit/s frames: DV / DVCAM
-(525/60 4:1:1, 625/50 4:2:0) and DVCPRO 25 (4:1:1), and 50 Mbit/s DVCPRO 50 (4:2:2, two DIF
-channels, 16x8 macroblocks whose slots 1 and 3 are unused blocks; DVCPRO 50 frames carry silence
-and no AAUX pack yet). `encode(&EncoderInput { y, cb, cr, audio,
+`Encoder::new(EncoderConfig { system, format, aspect, hd })` encodes 25 Mbit/s frames: DV / DVCAM
+(525/60 4:1:1, 625/50 4:2:0) and DVCPRO 25 (4:1:1), 50 Mbit/s DVCPRO 50 (4:2:2, two DIF
+channels, 16x8 macroblocks whose slots 1 and 3 are unused blocks) and 100 Mbit/s DVCPRO HD
+(DV-5e, 4:2:2, always 16:9; `hd` picks 1080i, 1280x1080 at `System::Lines525` or 1440x1080 at
+`System::Lines625` in four channels, or 720p, 960x720 at either system in two). DVCPRO 50 and HD
+frames carry silence and no AAUX pack yet (DVCPRO HD sound is DV-5f). `encode(&EncoderInput { y, cb, cr, audio,
 timecode })` takes planes in the format's chroma (`EncoderConfig::chroma`) and returns one DIF
 frame of `frame_size()` bytes.
 
@@ -116,6 +119,17 @@ frame of `frame_size()` bytes.
 - Written from the decoder's structure and the published DIF layout, reusing the crate's
   tables (the DVCPRO 50 macroblock positions come from the decoder's `pro.rs`); no encoder source
   (libdv, FFmpeg) was read. `encode.rs` is GPL-3.0-or-later.
+- DVCPRO HD (`encode.rs`, the inverse of `pro.rs`): the macroblock positions are the decoder's
+  (`pro::coords`, REMAP of 1080i60, the 32x8 macroblocks of the last 1080 row); every macroblock
+  has eight 8x8 blocks (Y0-Y3, Cr0, Cr1, Cb0, Cb1) in 10-byte areas (Cb in 8-byte), the DCT is
+  always 8-8, and an interlaced 1080 macroblock whose fields differ much more than its lines is
+  field coded (the mode bit of its blocks; 720p never). The DV100 quantiser takes the QNO as an
+  index into the step table (QNO 1 the finest, 15 the coarsest, so the segment's search runs from
+  QNO 1 up) with the block's class (0-3, doubling the step) from its largest weighted
+  coefficient. Each segment has 2560 AC bits. The DIF block IDs carry the channel (FSC bit for
+  odd channels, the reserved bit below it cleared for channels 2 and 3 of 1080i), the video
+  segments the picture does not use (1080i50 sequence 11 of channels 1-3, 720p50 sequences 10
+  and 11) hold zeros, and 720p frames are not shifted (first block ID `0x07`).
 - Speed: segments encode in parallel (feature `threads`).
 
 ## Tests
@@ -135,9 +149,14 @@ frame of `frame_size()` bytes.
   fixtures into `target/fixtures/dv`.
 - Encoder unit tests: every `(run, amplitude)` code decodes back, round trips through the
   decoder for all three formats (no coding errors, PSNR > 38 dB on a textured picture, time
-  code and audio exact), the 525/60 audio cycle, noise still fits.
+  code and audio exact), the 525/60 audio cycle, noise still fits; DVCPRO HD: the block cutting is
+  the exact inverse of the decoder's placement (frame and field macroblocks, last row, all four
+  layouts), round trip, field coding, frame structure (IDs, zeroed segments), noise, and the DV100
+  quantiser is the decoder's inverse.
 - `tests/encoder_oracle.rs`: lavfi patterns (525 4:1:1, 625 4:2:0 16:9 interlaced, DVCPRO 25
-  625, DVCPRO 50 525 and 625 16:9 interlaced; no audio check for DVCPRO 50) encoded by `Encoder`: ffmpeg reads the format, decodes the pictures within ±3 of our
+  625, DVCPRO 50 525 and 625 16:9 interlaced, DVCPRO HD 1080i60, 1080i50 interlaced, 720p50 and
+  720p60; no audio check for DVCPRO 50 / HD) encoded by `Encoder`: ffmpeg reads the format, decodes the pictures within ±3 of our
   decode, reads the time code and decodes the audio bit-exactly; PSNR against the source is
   compared with ffmpeg's `dvvideo` on the same frames (measured: 51.5 / 47.8 / 53.3 dB, ffmpeg
-  50.1 / 47.0 / 51.6 dB).
+  50.1 / 47.0 / 51.6 dB; DVCPRO HD 1080i60 / 1080i50 / 720p50 / 720p60: 51.4 / 42.1 / 47.9 / 40.0 dB,
+  ffmpeg 50.7 / 41.7 / 46.8 / 39.2 dB).
