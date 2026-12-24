@@ -4175,7 +4175,6 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::essential_sound::commands());
     v.extend(crate::vdb::commands());
     v.extend(crate::expr::commands());
-    v.extend(crate::vfx_graph::commands());
     v.extend(crate::external_approval::commands());
     v.extend(crate::plan::commands());
     v.extend(crate::color::commands());

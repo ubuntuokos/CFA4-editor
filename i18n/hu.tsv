@@ -6895,12 +6895,3 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{count} variants made	{count} változat elkészült
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Tölts ki legalább egy sort: horog, cselekvésre ösztönzés, narrátor, nyelv vagy képarány
 	Quick Clip Variants	Gyors klip változatai
-	List VFX Graphs	VFX-gráfok listázása
-	Add VFX Graph	VFX-gráf hozzáadása
-	Set VFX Graph	VFX-gráf beállítása
-	Remove VFX Graph	VFX-gráf eltávolítása
-	Add VFX Node	VFX-csomópont hozzáadása
-	Set VFX Node	VFX-csomópont beállítása
-	Remove VFX Node	VFX-csomópont eltávolítása
-	Add VFX Edge	VFX-él hozzáadása
-	Remove VFX Edge	VFX-él eltávolítása
