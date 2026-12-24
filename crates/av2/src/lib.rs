@@ -19,6 +19,9 @@ pub mod intra_mode;
 pub mod mv_read;
 pub mod mv_stack;
 pub mod inv_transform;
+pub mod intra_pred;
+#[rustfmt::skip]
+pub mod intra_tables;
 pub mod obu;
 pub mod palette_dip;
 pub mod partition;
