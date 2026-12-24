@@ -22,12 +22,6 @@ Exit codes: 0 done, 1 failed, 2 rejected (nothing ran).
 
 `doctor` gives every check that is not `ok` a stable `code` (`runtime::CHECK_CODES`, for example `ffmpeg_too_old`, `pin_review_due`); the Qt6 panel maps the code, or the `error.kind`, to one translated text, and `detail` stays free English text shown only as "Details" (plan "Nyelvi támogatás", L3/L4). The crate itself translates nothing (L2).
 
-Phase F4: the Qt6 window (Tools ▸ Video Tools ▸ Media Operations…) and its Job Monitor start `cfa4-cli media-ops list`,
-`doctor` and `run --cancel-on-stdin` as their own processes (the engine process is confined and cannot run the
-launcher or read arbitrary inputs). A job first asks the engine's task queue (`tasks.check`) whether there is room and
-waits otherwise. Cancel writes a `cancel` line to the run's standard input (the end of the input cancels too); the
-runner then stops the whole process group (AC-10).
-
 Install for development: `scripts/dev/install-ffmpeg-skill.sh` (user directory, no sudo).
 Overrides: `CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`, `CFA4_MEDIA_OPS_PYTHON`.
 
