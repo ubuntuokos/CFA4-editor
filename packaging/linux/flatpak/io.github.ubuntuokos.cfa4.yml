@@ -112,7 +112,7 @@ modules:
       # the sandboxed model downloader, next to cfa4-cli (gaps.md G19)
       - install -Dm755 target/release/cfa4-fetch /app/bin/cfa4-fetch
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.desktop /app/share/applications/io.github.ubuntuokos.cfa4.desktop
-      # credits files open in the Qt GUI's Credits workspace (hidden from the menus), as in package.sh
+      # credits files open in the Qt GUI's Credits workspace, which has its own menu entry, as in package.sh
       - python3 packaging/linux/l10n_entries.py desktop --i18n i18n packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop
       # the Quick Clip menu entry (cfa4-qt --quick-clip), as in package.sh
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop /app/share/applications/io.github.ubuntuokos.cfa4.quickclip.desktop
@@ -129,7 +129,7 @@ modules:
       - python3 packaging/linux/l10n_entries.py mime --i18n i18n packaging/linux/io.github.ubuntuokos.cfa4.mime.xml /app/share/mime/packages/io.github.ubuntuokos.cfa4.xml
       # the mpv playback shaders with their README, as in package.sh (CFA4-SHADERS-001 Z1)
       - install -d /app/share/cfa4/mpv-shaders && install -m644 packaging/mpv-shaders/*.glsl packaging/mpv-shaders/README.md /app/share/cfa4/mpv-shaders/
-      - mkdir -p /app/share/icons && cp -R assets/cfa4/hicolor /app/share/icons/
+      - mkdir -p /app/share/icons && cp -R assets/cfa4/hicolor /app/share/icons/ && cp -R assets/credits/hicolor /app/share/icons/
       - >-
         version=$(awk '/^\[/{p=($0=="[workspace.package]");next} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml);
         install -d /app/share/metainfo;

@@ -56,7 +56,7 @@ class XDGDesktopMetadataTests(unittest.TestCase):
 
     def test_credits_types_open_in_the_qt_workspace_and_claim_nothing_else(self) -> None:
         """Credits plan C9: `.cfa4credits` / `.cfa4credtpl` are CFA4's own types in its namespace,
-        opened by the Qt GUI through a hidden entry; Cinecred's files are never claimed."""
+        opened by the Qt GUI through its own menu entry (C23a); Cinecred's files are never claimed."""
         tree = ET.parse(PACKAGE / f"{APP}.mime.xml")
         globs = {
             t.get("type"): [g.get("pattern") for g in t.findall(MIME_NS + "glob")]
@@ -74,12 +74,12 @@ class XDGDesktopMetadataTests(unittest.TestCase):
         with (PACKAGE / f"{APP}.credits.desktop").open(encoding="utf-8") as file:
             config.read_file(file)
         entry = config["Desktop Entry"]
-        self.assertEqual(entry["Exec"], "cfa4-qt %f")
+        self.assertEqual(entry["Exec"], "cfa4-qt --credits %f")
         self.assertEqual(entry["TryExec"], "cfa4-qt")
-        self.assertEqual(entry["NoDisplay"], "true")
-        self.assertEqual(entry["Icon"], APP)
+        self.assertNotIn("NoDisplay", entry)
+        self.assertEqual(entry["Icon"], f"{APP}.credits")
         self.assertEqual(set(filter(None, entry["MimeType"].split(";"))), {"application/x-cfa4-credits", "application/x-cfa4-credits-template"})
-        # the main entry does not claim them: the hidden credits entry opens them in the workspace
+        # the main entry does not claim them: the credits entry opens them in the workspace
         self.assertNotIn("application/x-cfa4-credits", desktop_metadata()["MimeType"])
         contents = (PACKAGE / "package.sh").read_text(encoding="utf-8")
         self.assertIn("$HERE/$APP_ID.credits.desktop", contents)
@@ -105,6 +105,22 @@ class XDGDesktopMetadataTests(unittest.TestCase):
         title = root.find("{http://www.w3.org/2000/svg}title")
         self.assertIsNotNone(title)
         self.assertIn("CFA4", title.text or "")
+
+    def test_credits_icon_is_its_own_gpl_drawing_and_is_packaged(self) -> None:
+        """CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a, §19.5/2: an original SVG under the GPL, outside
+        assets/cfa4 (the logo's licence covers that folder), staged by every package recipe."""
+        icon = ROOT / "assets/credits/hicolor/scalable/apps" / f"{APP}.credits.svg"
+        root = ET.parse(icon).getroot()
+        self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertEqual(root.findtext("{http://www.w3.org/2000/svg}title"), "CFA4 Credits")
+        tags = {e.tag.rpartition("}")[2] for e in root.iter() if isinstance(e.tag, str)}
+        self.assertFalse(tags & {"image", "use", "text", "script", "foreignObject"}, tags)
+        sidecar = icon.with_name(icon.name + ".attribution").read_text(encoding="utf-8")
+        self.assertRegex(sidecar, r"(?m)^license:\s+GPL-3\.0-or-later$")
+        self.assertRegex(sidecar, r"(?m)^source:\s+original work$")
+        for recipe in (PACKAGE / "package.sh", PACKAGE / "flatpak" / f"{APP}.yml", ROOT / "scripts/release/deb-contents-check.sh"):
+            self.assertIn("assets/credits/hicolor", recipe.read_text(encoding="utf-8"), recipe.name)
+        self.assertIn(f"scalable/apps/{APP}.credits.svg", (PACKAGE / "copyright").read_text(encoding="utf-8"))
 
     def test_appstream_identity_and_nontrivial_first_paragraph(self) -> None:
         xml = ET.parse(PACKAGE / f"{APP}.metainfo.xml.in").getroot()

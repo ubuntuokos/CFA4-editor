@@ -19,6 +19,12 @@ Copyright: CFA4 project owner (István Horváth)
 License: LicenseRef-CFA4-Logo
  See /usr/share/doc/cfa4/LICENSE-logo.txt.
 
+Files: usr/share/icons/hicolor/scalable/apps/io.github.ubuntuokos.cfa4.credits.svg
+Copyright: CFA4 contributors
+License: GPL-3.0-or-later
+ The CFA4 Credits icon, an original drawing that is not part of the CFA4 logo.
+ See /usr/share/doc/cfa4/LICENSE.
+
 Files: fonts embedded in the cfa4 binaries (Inter, JetBrains Mono, Noto Serif)
 Copyright: The Inter Project Authors; The JetBrains Mono Project Authors;
  Google LLC / The Noto Project Authors

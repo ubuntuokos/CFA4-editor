@@ -15788,6 +15788,11 @@ def test_real_engine_credits_file_and_template_open_in_the_workspace(app, tmp_pa
         saved = tmp_path / "film.cfa4credits"
         engine.execute("graphics.credits.save", {"to": str(saved), "from": {"path": str(sheet)}})
         assert wait_until(app, saved.is_file, 20_000)
+        # C23a: the CFA4 Credits menu entry starts without a file: the full workspace, empty
+        win.open_credits_workspace()
+        assert win.credits_dialog is not None and win.credits_dialog.isVisible() and win.credits_dialog.full_view
+        assert win.credits_dialog.path.text() == ""
+        win.credits_dialog.close()
         win.open_credits_file(str(saved))
         dlg = win.credits_dialog
         assert dlg is not None and dlg.isVisible() and dlg.full_view

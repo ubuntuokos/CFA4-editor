@@ -62,7 +62,14 @@ def main(argv: list[str] | None = None) -> int:
         "the Credits workspace, and media files to import (as the egui editor: the first project opens, "
         "every other file is imported)",
     )
-    parser.add_argument("--credits", metavar="FILE", help="open this credits file (.cfa4credits), template (.cfa4credtpl) or spreadsheet in the Credits workspace")
+    parser.add_argument(
+        "--credits",
+        nargs="?",
+        const="",
+        metavar="FILE",
+        help="start in the Credits workspace, with this credits file (.cfa4credits), template (.cfa4credtpl) or "
+        "spreadsheet when one is given",
+    )
     parser.add_argument(
         "--quick-clip",
         action="store_true",
@@ -216,6 +223,9 @@ def main(argv: list[str] | None = None) -> int:
             QTimer.singleShot(0, lambda: window.open_credits_file(path))
 
         engine.started.connect(open_credits)
+    elif args.credits is not None:
+        # the CFA4 Credits menu entry (F10-C23a) starts without a file: the empty workspace
+        engine.started.connect(lambda _hello: QTimer.singleShot(0, window.open_credits_workspace))
 
     if args.smoke:
         status = {"code": 1}
