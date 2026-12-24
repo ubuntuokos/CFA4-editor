@@ -6645,3 +6645,4 @@ export.summary	Low	తక్కువ
 	UI Font Size	UI ఫాంట్ పరిమాణం
 	Copy Keyframes	కీఫ్రేమ్‌లను కాపీ చేయి
 	Paste Keyframes	కీఫ్రేమ్‌లను అతికించు
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	దిగుమతి చేసినవి: {imported}, దాటవేసినవి: {skipped} (ఇప్పటికే ఉన్నాయి), తిరస్కరించినవి: {failed}

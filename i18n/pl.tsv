@@ -6700,3 +6700,4 @@ export.summary	Low	niska
 	UI Font Size	Rozmiar czcionki interfejsu
 	Copy Keyframes	Kopiuj klatki kluczowe
 	Paste Keyframes	Wklej klatki kluczowe
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Zaimportowano: {imported}, pominięto: {skipped} (już istnieją), odrzucono: {failed}

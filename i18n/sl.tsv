@@ -6703,3 +6703,4 @@ export.summary	Low	nizka
 	UI Font Size	Velikost pisave vmesnika
 	Copy Keyframes	Kopiraj ključne sličice
 	Paste Keyframes	Prilepi ključne sličice
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvoženo: {imported}, preskočeno: {skipped} (že obstajajo), zavrnjeno: {failed}

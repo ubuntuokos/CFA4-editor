@@ -6700,3 +6700,4 @@ export.summary	Low	thấp
 	UI Font Size	Cỡ chữ giao diện
 	Copy Keyframes	Sao chép khung hình chính
 	Paste Keyframes	Dán khung hình chính
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Đã nhập: {imported}, bỏ qua: {skipped} (đã có), từ chối: {failed}

@@ -6702,3 +6702,4 @@ export.summary	Low	төмен
 	UI Font Size	Интерфейс қаріп өлшемі
 	Copy Keyframes	Кілттік кадрларды көшіру
 	Paste Keyframes	Кілттік кадрларды қою
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортталды: {imported}, өткізілді: {skipped} (бұрыннан бар), қабылданбады: {failed}

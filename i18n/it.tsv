@@ -6700,3 +6700,4 @@
 	UI Font Size	Dimensione carattere interfaccia
 	Copy Keyframes	Copia fotogrammi chiave
 	Paste Keyframes	Incolla fotogrammi chiave
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importati: {imported}, saltati: {skipped} (già presenti), rifiutati: {failed}

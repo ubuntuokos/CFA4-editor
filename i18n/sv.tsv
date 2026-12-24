@@ -6702,3 +6702,4 @@ export.summary	Low	låg
 	UI Font Size	Teckenstorlek i gränssnittet
 	Copy Keyframes	Kopiera nyckelbildrutor
 	Paste Keyframes	Klistra in nyckelbildrutor
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importerade: {imported}, hoppade över: {skipped} (finns redan), avvisade: {failed}

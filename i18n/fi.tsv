@@ -6702,3 +6702,4 @@ export.summary	Low	matala
 	UI Font Size	Käyttöliittymän fonttikoko
 	Copy Keyframes	Kopioi avainkehykset
 	Paste Keyframes	Liitä avainkehykset
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Tuotu: {imported}, ohitettu: {skipped} (jo olemassa), hylätty: {failed}

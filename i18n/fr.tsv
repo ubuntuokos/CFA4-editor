@@ -6705,3 +6705,4 @@
 	UI Font Size	Taille de police de l'interface
 	Copy Keyframes	Copier les images clés
 	Paste Keyframes	Coller les images clés
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importés : {imported}, ignorés : {skipped} (déjà présents), refusés : {failed}

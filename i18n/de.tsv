@@ -6707,3 +6707,4 @@
 	UI Font Size	Schriftgröße der Oberfläche
 	Copy Keyframes	Keyframes kopieren
 	Paste Keyframes	Keyframes einfügen
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importiert: {imported}, übersprungen: {skipped} (schon vorhanden), abgelehnt: {failed}

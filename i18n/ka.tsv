@@ -6703,3 +6703,4 @@ export.summary	Low	დაბალი
 	UI Font Size	ინტერფეისის შრიფტის ზომა
 	Copy Keyframes	საკვანძო კადრების კოპირება
 	Paste Keyframes	საკვანძო კადრების ჩასმა
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	იმპორტირებულია: {imported}, გამოტოვებულია: {skipped} (უკვე არსებობს), უარყოფილია: {failed}

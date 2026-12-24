@@ -6934,3 +6934,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	UI Font Size	Felület betűmérete
 	Copy Keyframes	Kulcskockák másolása
 	Paste Keyframes	Kulcskockák beillesztése
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importálva: {imported}, kihagyva: {skipped} (már megvan), elutasítva: {failed}

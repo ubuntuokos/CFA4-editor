@@ -6699,3 +6699,4 @@ export.summary	Low	低
 	UI Font Size	介面字型大小
 	Copy Keyframes	複製關鍵影格
 	Paste Keyframes	貼上關鍵影格
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	已匯入：{imported}，已略過：{skipped}（已存在），已拒絕：{failed}

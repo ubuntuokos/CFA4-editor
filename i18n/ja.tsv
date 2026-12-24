@@ -6709,3 +6709,4 @@
 	UI Font Size	UI のフォントサイズ
 	Copy Keyframes	キーフレームをコピー
 	Paste Keyframes	キーフレームを貼り付け
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	インポート: {imported}、スキップ: {skipped}（既にあります）、拒否: {failed}

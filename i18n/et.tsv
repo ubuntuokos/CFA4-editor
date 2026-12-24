@@ -6702,3 +6702,4 @@ export.summary	Low	madal
 	UI Font Size	Kasutajaliidese fondi suurus
 	Copy Keyframes	Kopeeri võtmekaadrid
 	Paste Keyframes	Kleebi võtmekaadrid
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Imporditud: {imported}, vahele jäetud: {skipped} (juba olemas), tagasi lükatud: {failed}

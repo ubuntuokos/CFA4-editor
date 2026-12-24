@@ -6700,3 +6700,4 @@ export.summary	Low	низак
 	UI Font Size	Величина фонта интерфејса
 	Copy Keyframes	Копирај кључне кадрове
 	Paste Keyframes	Налепи кључне кадрове
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Увезено: {imported}, прескочено: {skipped} (већ постоје), одбијено: {failed}

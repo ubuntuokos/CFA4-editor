@@ -6694,3 +6694,4 @@
 	UI Font Size	UI 글꼴 크기
 	Copy Keyframes	키프레임 복사
 	Paste Keyframes	키프레임 붙여넣기
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	가져옴: {imported}, 건너뜀: {skipped}(이미 있음), 거부됨: {failed}

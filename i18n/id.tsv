@@ -6708,3 +6708,4 @@
 	UI Font Size	Ukuran font UI
 	Copy Keyframes	Salin Bingkai Kunci
 	Paste Keyframes	Tempel Bingkai Kunci
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Diimpor: {imported}, dilewati: {skipped} (sudah ada), ditolak: {failed}

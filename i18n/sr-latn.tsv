@@ -6702,3 +6702,4 @@ export.summary	Low	nizak
 	UI Font Size	Veličina fonta interfejsa
 	Copy Keyframes	Kopiraj ključne kadrove
 	Paste Keyframes	Nalepi ključne kadrove
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}

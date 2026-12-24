@@ -6703,3 +6703,4 @@ export.summary	Low	ниско
 	UI Font Size	Размер на шрифта на интерфейса
 	Copy Keyframes	Копиране на ключови кадри
 	Paste Keyframes	Поставяне на ключови кадри
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортирани: {imported}, пропуснати: {skipped} (вече съществуват), отхвърлени: {failed}

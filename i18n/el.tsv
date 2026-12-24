@@ -6702,3 +6702,4 @@ export.summary	Low	χαμηλή
 	UI Font Size	Μέγεθος γραμματοσειράς διεπαφής
 	Copy Keyframes	Αντιγραφή καρέ-κλειδιών
 	Paste Keyframes	Επικόλληση καρέ-κλειδιών
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Εισήχθησαν: {imported}, παραλείφθηκαν: {skipped} (υπάρχουν ήδη), απορρίφθηκαν: {failed}

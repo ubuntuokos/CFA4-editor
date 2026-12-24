@@ -6707,3 +6707,4 @@
 	UI Font Size	Tamaño de fuente de la interfaz
 	Copy Keyframes	Copiar fotogramas clave
 	Paste Keyframes	Pegar fotogramas clave
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, omitidos: {skipped} (ya existen), rechazados: {failed}

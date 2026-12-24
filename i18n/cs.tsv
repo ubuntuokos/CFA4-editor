@@ -6700,3 +6700,4 @@ export.summary	Low	nízká
 	UI Font Size	Velikost písma rozhraní
 	Copy Keyframes	Kopírovat klíčové snímky
 	Paste Keyframes	Vložit klíčové snímky
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importováno: {imported}, přeskočeno: {skipped} (už existují), odmítnuto: {failed}

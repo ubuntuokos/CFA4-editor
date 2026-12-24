@@ -6700,3 +6700,4 @@ export.summary	Low	laag
 	UI Font Size	Lettergrootte van de interface
 	Copy Keyframes	Keyframes kopiëren
 	Paste Keyframes	Keyframes plakken
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Geïmporteerd: {imported}, overgeslagen: {skipped} (al aanwezig), geweigerd: {failed}

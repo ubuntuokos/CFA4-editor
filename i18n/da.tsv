@@ -6702,3 +6702,4 @@ export.summary	Low	lav
 	UI Font Size	Skriftstørrelse i brugerfladen
 	Copy Keyframes	Kopiér nøglebilleder
 	Paste Keyframes	Indsæt nøglebilleder
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importeret: {imported}, sprunget over: {skipped} (findes allerede), afvist: {failed}

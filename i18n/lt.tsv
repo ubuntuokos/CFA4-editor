@@ -6703,3 +6703,4 @@ export.summary	Low	žema
 	UI Font Size	Sąsajos šrifto dydis
 	Copy Keyframes	Kopijuoti pagrindinius kadrus
 	Paste Keyframes	Įklijuoti pagrindinius kadrus
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importuota: {imported}, praleista: {skipped} (jau yra), atmesta: {failed}

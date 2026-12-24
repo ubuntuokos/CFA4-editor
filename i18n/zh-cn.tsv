@@ -6680,3 +6680,4 @@
 	UI Font Size	界面字体大小
 	Copy Keyframes	复制关键帧
 	Paste Keyframes	粘贴关键帧
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	已导入：{imported}，已跳过：{skipped}（已存在），已拒绝：{failed}

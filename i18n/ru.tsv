@@ -6683,3 +6683,4 @@
 	UI Font Size	Размер шрифта интерфейса
 	Copy Keyframes	Копировать ключевые кадры
 	Paste Keyframes	Вставить ключевые кадры
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортировано: {imported}, пропущено: {skipped} (уже есть), отклонено: {failed}
