@@ -6645,3 +6645,8 @@ export.summary	Low	ниско
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРИРАНЕ
 	ERROR	ГРЕШКА
+	Use for AI tasks	Използване за AI задачи
+	This card drives the display, so a large AI task can make it stutter.	Тази карта управлява екрана, затова голяма AI задача може да го накара да насича.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 не може да определи дали тази карта управлява екран, затова я третира така, сякаш го прави.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 не може да прочете обема на паметта или адреса на тази карта, затова тя не може да бъде настроена за AI задачи.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 изброява GPU и NPU, които системата съобщава, и не променя нищо в системата; „Използване за AI задачи“ е настройка само на CFA4. Всяка задача се изпълнява и на процесора, когато никой ускорител не може да я поеме.

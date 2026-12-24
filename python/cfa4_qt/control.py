@@ -50,6 +50,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .human_only import HUMAN_ONLY_PROPERTY
 from .panels.clip_dialogs import ClipDialog
 from .panels.export_effects import SECTION_KEYS
 from .panels.monitor_view import RESOLUTIONS, MonitorView
@@ -656,6 +657,7 @@ class ControlServer(QObject):
         if not click:
             QTest.mouseMove(w, at)
             return
+        refuse_human_only(w)
         button = BUTTONS.get(str(p.get("button") or "left"))
         if button is None:
             raise ControlError("button must be left, right or middle")
@@ -677,6 +679,8 @@ class ControlServer(QObject):
     def drag(self, p: dict[str, Any]) -> None:
         w, start = self._at(p.get("from"))
         target, end = self._at(p.get("to"))
+        refuse_human_only(w)
+        refuse_human_only(target)
         end = w.mapFromGlobal(target.mapToGlobal(end))
         steps = p.get("steps")
         steps = 8 if steps is None else steps  # null (the MCP bridge's omitted steps) is the default
@@ -713,6 +717,8 @@ class ControlServer(QObject):
     def type_text(target: QWidget, text: str) -> None:
         """Type ``text``: ASCII as key clicks (so keys mean what they mean there), any other
         character as a key event carrying it (``QTest.keyClicks`` would pass it through Latin-1)."""
+        if any(ch in " \r\n" for ch in text):
+            refuse_human_only(target)
         for ch in text:
             if ord(ch) < 128:
                 QTest.keyClicks(target, ch)
@@ -738,6 +744,8 @@ class ControlServer(QObject):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", DeprecationWarning)
                 QApplication.setActiveWindow(target.window())
+        if combo.key() in (Qt.Key.Key_Space, Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Select):
+            refuse_human_only(target)
         QTest.keyClick(target, combo.key(), combo.keyboardModifiers())
 
     def set(self, p: dict[str, Any]) -> None:
@@ -1262,6 +1270,14 @@ class ControlServer(QObject):
         buf.open(QIODevice.OpenModeFlag.WriteOnly)
         image.save(buf, "PNG")
         return {"png": base64.b64encode(bytes(data.data())).decode(), "width": image.width(), "height": image.height()}
+
+
+def refuse_human_only(w: QWidget | None) -> None:
+    """Raise when ``w`` (or a widget holding it) is one only the person may operate."""
+    while w is not None:
+        if w.property(HUMAN_ONLY_PROPERTY):
+            raise ControlError("HUMAN_ONLY_REFUSED: only the person can change this control")
+        w = w.parentWidget()
 
 
 def name_standard_buttons(dialog: QWidget) -> None:

@@ -1133,7 +1133,13 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         // Settings ▸ Hardware & Devices ▸ Accelerators and Media & Playback ▸ Decoding & Encoding
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
-        "hardware.inventory" => Reply::ok(id, hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware)),
+        "hardware.inventory" => {
+            // the probe is cached; the per-card AI use follows the preferences and NVML on each call
+            let mut report = hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware);
+            let compute = cfa4_platform::nvml::devices().iter().filter_map(|d| Some((d.pci.to_string(), d.compute_capability?))).collect();
+            cfa4_engine::hardware_prefs::annotate(&mut report, &cfa4_platform::nvml::sample(), &s.prefs.hardware.ai_gpus, &compute);
+            Reply::ok(id, report)
+        }
         "codecs.capabilities" => Reply::ok(id, hardware_report(&params, &CODECS, crate::codecs_cmd::codecs)),
         // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
         // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
@@ -1203,6 +1209,8 @@ fn hardware_report(params: &Value, cache: &std::sync::Mutex<Option<Value>>, prob
 
 /// Serves until stdin closes or `app.quit` arrives.
 pub fn run(mut s: Session) {
+    // the task queue sees NVIDIA's VRAM too (NVML lives above the engine layer)
+    s.tasks.set_sampler(std::sync::Arc::new(cfa4_platform::nvml::sample));
     let rx = spawn_reader();
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
     let _ = std::thread::Builder::new().name("cfa4-display-gpu".into()).spawn(|| {

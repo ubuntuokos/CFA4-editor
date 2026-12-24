@@ -6642,3 +6642,8 @@ export.summary	Low	laag
 	TRANSCRIPT	TRANSCRIPTIE
 	GENERATING	GENEREREN
 	ERROR	FOUT
+	Use for AI tasks	Gebruiken voor AI-taken
+	This card drives the display, so a large AI task can make it stutter.	Deze kaart stuurt het beeldscherm aan, dus een grote AI-taak kan haperingen veroorzaken.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan niet vaststellen of deze kaart een beeldscherm aanstuurt en behandelt haar daarom alsof dat zo is.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan de geheugengrootte of het adres van deze kaart niet lezen, dus kan ze niet voor AI-taken worden ingesteld.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 toont de gpu's en npu's die het systeem meldt en wijzigt niets aan het systeem; ‘Gebruiken voor AI-taken’ is alleen een instelling van CFA4. Elke taak draait ook op de cpu als geen enkele versneller hem kan overnemen.

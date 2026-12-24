@@ -6651,3 +6651,8 @@
 	TRANSCRIPT	文字起こし
 	GENERATING	生成中
 	ERROR	エラー
+	Use for AI tasks	AI タスクに使用する
+	This card drives the display, so a large AI task can make it stutter.	このカードは画面表示を担当しているため、大きな AI タスクで表示がカクつくことがあります。
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	このカードが画面表示を担当しているかどうか CFA4 には判別できないため、担当しているものとして扱います。
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	このカードのメモリ容量またはアドレスを CFA4 が読み取れないため、AI タスク用に設定できません。
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 はシステムが報告する GPU と NPU を一覧表示し、システムは何も変更しません。「AI タスクに使用する」は CFA4 だけの設定です。アクセラレーターが処理できない場合、すべてのジョブは CPU でも実行されます。

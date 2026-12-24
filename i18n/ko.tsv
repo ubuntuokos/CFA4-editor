@@ -6636,3 +6636,8 @@
 	TRANSCRIPT	전사
 	GENERATING	생성 중
 	ERROR	오류
+	Use for AI tasks	AI 작업에 사용
+	This card drives the display, so a large AI task can make it stutter.	이 카드는 화면을 구동하므로 큰 AI 작업이 화면을 끊기게 할 수 있습니다.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4는 이 카드가 화면을 구동하는지 알 수 없으므로 구동하는 것으로 간주합니다.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4가 이 카드의 메모리 크기나 주소를 읽을 수 없어 AI 작업용으로 설정할 수 없습니다.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4는 시스템이 보고하는 GPU와 NPU를 나열하며 시스템은 아무것도 변경하지 않습니다. “AI 작업에 사용”은 CFA4만의 설정입니다. 가속기가 처리할 수 없는 경우 모든 작업은 CPU에서도 실행됩니다.

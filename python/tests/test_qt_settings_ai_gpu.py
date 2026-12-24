@@ -1,0 +1,96 @@
+"""The per-card "Use for AI tasks" switch of Settings ▸ Accelerators (CFA4-ADAPTIVE-CAPABILITY-001 §8),
+against a stub engine: a display card, a headless card, one with unknown VRAM and no GPU; only the
+person's click writes it, and the control channel cannot."""
+
+from __future__ import annotations
+
+import os
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+if TYPE_CHECKING:
+    from PySide6 import QtWidgets
+else:
+    QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
+
+from cfa4_qt.control import ControlError, refuse_human_only  # noqa: E402
+from cfa4_qt.hardware_report import Hardware  # noqa: E402
+from cfa4_qt.panels.settings_hardware import ACCELERATORS_PAGE, HardwarePages  # noqa: E402
+
+KEY = "0000:07:00.0/10de:24b0"
+
+
+def gpu(node: str, *, display: bool | None, setting: bool | None = None, reason: str = "", key: str = KEY) -> dict[str, Any]:
+    default = display is False and not reason
+    return {
+        "kind": "gpu", "vendor": "nvidia", "pci_vendor": 0x10DE, "pci_device": 0x24B0, "driver": "nvidia", "node": f"gpu:{node}",
+        "drivesDisplay": display,
+        "aiUse": {"key": key, "enabled": default if setting is None else setting, "default": default, "setting": setting, "reason": reason or None},
+    }
+
+
+class Engine:
+    def __init__(self, devices: list[dict[str, Any]]) -> None:
+        self.devices = devices
+        self.human: list[tuple[str, Any]] = []
+        self.reports = 0
+
+    def call(self, method: str, _params: Any, on_reply: Any, _on_error: Any) -> None:
+        if method == "hardware.inventory":
+            self.reports += 1
+            on_reply({"inventory": {"devices": self.devices}, "plans": []})
+
+    def execute_human(self, command: str, params: Any, on_reply: Any, _on_error: Any) -> None:
+        self.human.append((command, params))
+        on_reply(None, None)
+
+
+@pytest.fixture(scope="module")
+def app() -> Any:
+    return QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+
+
+def switch(engine: Engine, node: str) -> tuple[HardwarePages, QtWidgets.QWidget, QtWidgets.QCheckBox | None]:
+    pages = HardwarePages(engine, lambda _page: None)
+    pages.load(ACCELERATORS_PAGE)
+    pages.selected[ACCELERATORS_PAGE] = f"gpu:{node}"
+    parent = QtWidgets.QWidget()
+    page = pages.accelerators(parent)
+    return pages, parent, page.findChild(QtWidgets.QCheckBox, f"settings.accelerators.aiUse.{node}")
+
+
+def test_a_display_card_is_off_and_warns_and_a_click_is_the_persons(app: Any) -> None:
+    engine = Engine([gpu("renderd128", display=True, reason="drivesDisplay")])
+    _pages, parent, check = switch(engine, "renderd128")
+    assert check is not None and check.isEnabled() and not check.isChecked()
+    assert parent.findChild(QtWidgets.QLabel, "settings.accelerators.aiUse.display") is not None
+    with pytest.raises(ControlError, match="HUMAN_ONLY_REFUSED"):
+        refuse_human_only(check)
+    reports = engine.reports
+    check.click()
+    assert engine.human == [("prefs.set", {"key": f"hardware.aiGpus.{KEY}", "value": True})]
+    assert engine.reports == reports + 1, "the report is asked again"
+
+
+def test_a_headless_card_is_on_and_a_switched_off_one_is_not(app: Any) -> None:
+    for setting, checked in ((None, True), (False, False)):
+        _pages, parent, check = switch(Engine([gpu("renderd129", display=False, setting=setting)]), "renderd129")
+        assert check is not None and check.isChecked() is checked
+        assert parent.findChild(QtWidgets.QLabel, "settings.accelerators.aiUse.display") is None
+
+
+def test_unknown_memory_disables_the_switch_and_says_why(app: Any) -> None:
+    _pages, parent, check = switch(Engine([gpu("renderd128", display=None, reason="vramUnknown")]), "renderd128")
+    assert check is not None and not check.isEnabled()
+    assert parent.findChild(QtWidgets.QLabel, "settings.accelerators.aiUse.unknown") is not None
+
+
+def test_no_switch_without_a_gpu_or_from_an_older_engine(app: Any) -> None:
+    old = gpu("renderd128", display=False)
+    del old["aiUse"]
+    for devices in ([], [old]):
+        _pages, _parent, check = switch(Engine(devices), "renderd128")
+        assert check is None
+    assert Hardware.parse({"inventory": {"devices": [old]}}).devices[0].ai_use is None

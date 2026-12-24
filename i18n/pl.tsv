@@ -6642,3 +6642,8 @@ export.summary	Low	niska
 	TRANSCRIPT	TRANSKRYPCJA
 	GENERATING	GENEROWANIE
 	ERROR	BŁĄD
+	Use for AI tasks	Używaj do zadań AI
+	This card drives the display, so a large AI task can make it stutter.	Ta karta obsługuje ekran, więc duże zadanie AI może powodować przycinanie obrazu.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 nie może ustalić, czy ta karta obsługuje ekran, dlatego traktuje ją tak, jakby obsługiwała.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 nie może odczytać rozmiaru pamięci ani adresu tej karty, więc nie można jej ustawić do zadań AI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 wyświetla procesory GPU i NPU zgłoszone przez system i niczego nie zmienia w systemie; „Używaj do zadań AI” to ustawienie wyłącznie CFA4. Każde zadanie działa też na CPU, gdy żaden akcelerator nie może go przejąć.

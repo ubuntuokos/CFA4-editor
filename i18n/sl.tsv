@@ -6645,3 +6645,8 @@ export.summary	Low	nizka
 	TRANSCRIPT	PREPIS
 	GENERATING	USTVARJANJE
 	ERROR	NAPAKA
+	Use for AI tasks	Uporabi za opravila UI
+	This card drives the display, so a large AI task can make it stutter.	Ta kartica poganja zaslon, zato lahko veliko opravilo UI povzroči zatikanje slike.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ne more ugotoviti, ali ta kartica poganja zaslon, zato jo obravnava, kot da ga.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ne more prebrati velikosti pomnilnika ali naslova te kartice, zato je ni mogoče nastaviti za opravila UI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 našteje grafične in nevronske procesorje, ki jih sporoča sistem, in v sistemu ničesar ne spreminja; »Uporabi za opravila UI« je nastavitev samo za CFA4. Vsako opravilo teče tudi na procesorju, če ga noben pospeševalnik ne more prevzeti.

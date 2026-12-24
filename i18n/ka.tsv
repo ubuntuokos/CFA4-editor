@@ -6645,3 +6645,8 @@ export.summary	Low	დაბალი
 	TRANSCRIPT	ტრანსკრიფცია
 	GENERATING	გენერირება
 	ERROR	შეცდომა
+	Use for AI tasks	AI ამოცანებისთვის გამოყენება
+	This card drives the display, so a large AI task can make it stutter.	ეს ბარათი ეკრანს მართავს, ამიტომ დიდმა AI ამოცანამ შეიძლება შეფერხება გამოიწვიოს.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ვერ ადგენს, მართავს თუ არა ეს ბარათი ეკრანს, ამიტომ მას ისე ეპყრობა, თითქოს მართავს.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ვერ კითხულობს ამ ბარათის მეხსიერების ზომას ან მისამართს, ამიტომ მისი AI ამოცანებისთვის დაყენება შეუძლებელია.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 ჩამოთვლის სისტემის მიერ მოხსენებულ GPU-სა და NPU-ს და სისტემაში არაფერს ცვლის; „AI ამოცანებისთვის გამოყენება“ მხოლოდ CFA4-ის პარამეტრია. ყოველი დავალება CPU-ზეც სრულდება, როცა მას არცერთი აქსელერატორი ვერ აიღებს.

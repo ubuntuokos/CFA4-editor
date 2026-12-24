@@ -6587,3 +6587,8 @@ export.summary	Low	తక్కువ
 	TRANSCRIPT	లిప్యంతరీకరణ
 	GENERATING	సృష్టిస్తోంది
 	ERROR	లోపం
+	Use for AI tasks	AI పనులకు ఉపయోగించు
+	This card drives the display, so a large AI task can make it stutter.	ఈ కార్డ్ డిస్‌ప్లేను నడుపుతోంది, కాబట్టి పెద్ద AI పని వల్ల అది తడబడవచ్చు.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	ఈ కార్డ్ డిస్‌ప్లేను నడుపుతోందో లేదో CFA4 తెలుసుకోలేదు, కాబట్టి నడుపుతున్నట్లుగానే పరిగణిస్తుంది.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	ఈ కార్డ్ మెమరీ పరిమాణం లేదా చిరునామాను CFA4 చదవలేదు, కాబట్టి దీన్ని AI పనులకు సెట్ చేయలేరు.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	సిస్టమ్ నివేదించే GPUలు మరియు NPUలను CFA4 జాబితా చేస్తుంది, సిస్టమ్‌లో ఏమీ మార్చదు; “AI పనులకు ఉపయోగించు” అనేది CFA4 సెట్టింగ్ మాత్రమే. ఏ యాక్సిలరేటర్ తీసుకోలేనప్పుడు ప్రతి జాబ్ CPUలో కూడా నడుస్తుంది.

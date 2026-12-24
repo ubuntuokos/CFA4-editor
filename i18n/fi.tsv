@@ -6644,3 +6644,8 @@ export.summary	Low	matala
 	TRANSCRIPT	LITTEROINTI
 	GENERATING	LUODAAN
 	ERROR	VIRHE
+	Use for AI tasks	Käytä tekoälytehtäviin
+	This card drives the display, so a large AI task can make it stutter.	Tämä kortti ohjaa näyttöä, joten suuri tekoälytehtävä voi saada kuvan nykimään.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ei pysty selvittämään, ohjaako tämä kortti näyttöä, joten sitä kohdellaan kuin se ohjaisi.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ei pysty lukemaan tämän kortin muistin kokoa tai osoitetta, joten sitä ei voi asettaa tekoälytehtäviin.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 listaa järjestelmän ilmoittamat GPU:t ja NPU:t eikä muuta järjestelmässä mitään; ”Käytä tekoälytehtäviin” on vain CFA4:n asetus. Jokainen työ ajetaan myös suorittimella, kun mikään kiihdytin ei voi ottaa sitä.

@@ -12,9 +12,11 @@
 
 use std::collections::BTreeMap;
 
+use cfa4_tasks::budget::{Budget, BudgetSettings};
 use cfa4_tasks::gpumem::PciAddress;
+use cfa4_tasks::{Snapshot, resources::GpuNominal};
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Value, json};
 
 /// The preference path of the map.
 pub const AI_GPUS_KEY: &str = "hardware.aiGpus";
@@ -85,6 +87,40 @@ pub fn switch_key_in(params: &Value) -> Option<String> {
     single.or(many).map(str::to_string)
 }
 
+/// Add to every GPU of a `hardware.inventory` report (`inventory.devices[]`) its `pciAddress`,
+/// `drivesDisplay`, `vramBytes`, `computeCapability` and `aiUse`: the card's preference `key`,
+/// whether it takes AI work now (`enabled`) and without a switch (`default`), the switch itself
+/// (`setting`, `null` when not set) and why not (`reason`). A number that is not known is `null`.
+pub fn annotate(report: &mut Value, snap: &Snapshot, ai_gpus: &BTreeMap<String, bool>, compute: &BTreeMap<String, (u32, u32)>) {
+    let nominal = &snap.nominal;
+    let budget = Budget::new(nominal, &BudgetSettings { ai_gpus: ai_gpus.clone(), ..BudgetSettings::default() });
+    let unset = Budget::new(nominal, &BudgetSettings::default());
+    let Some(devices) = report.pointer_mut("/inventory/devices").and_then(Value::as_array_mut) else { return };
+    for device in devices {
+        let Some(node) = device.get("node").and_then(Value::as_str).and_then(|id| id.strip_prefix("gpu:")) else { continue };
+        let Some(gpu) = nominal.gpus.iter().find(|g| g.node.eq_ignore_ascii_case(node)) else { continue };
+        let Some(fields) = device.as_object_mut() else { continue };
+        fields.insert("pciAddress".into(), json!(gpu.pci));
+        fields.insert("drivesDisplay".into(), json!(gpu.drives_display));
+        fields.insert("vramBytes".into(), json!(gpu.vram_total_bytes));
+        let capability = gpu.pci.as_ref().and_then(|p| compute.get(p)).map(|(major, minor)| format!("{major}.{minor}"));
+        fields.insert("computeCapability".into(), json!(capability));
+        fields.insert("aiUse".into(), ai_use(gpu, ai_gpus, &budget, &unset));
+    }
+}
+
+fn ai_use(gpu: &GpuNominal, ai_gpus: &BTreeMap<String, bool>, budget: &Budget, unset: &Budget) -> Value {
+    let key = gpu.ai_key();
+    let setting = key.as_ref().and_then(|k| ai_gpus.get(k));
+    let reason = budget
+        .excluded
+        .iter()
+        .filter_map(|e| serde_json::to_value(e).ok())
+        .find(|e| e.get("node").and_then(Value::as_str) == Some(gpu.node.as_str()))
+        .and_then(|e| e.get("reason").cloned());
+    json!({"key": key, "enabled": budget.gpu(&gpu.node).is_some(), "default": unset.gpu(&gpu.node).is_some(), "setting": setting, "reason": reason})
+}
+
 #[cfg(test)]
 mod tests {
     use serde_json::json;
@@ -97,6 +133,37 @@ mod tests {
 
     fn key() -> String {
         format!("{AI_GPUS_KEY}.{CARD}")
+    }
+
+    #[test]
+    fn the_inventory_says_what_each_card_may_do() {
+        use cfa4_tasks::resources::Nominal;
+        let gpu = |node: &str, display, pci: &str| GpuNominal {
+            node: node.into(),
+            vendor: cfa4_route::Vendor::Nvidia,
+            driver: "nvidia".into(),
+            vram_total_bytes: Some(8 << 30),
+            drives_display: Some(display),
+            pci: Some(pci.into()),
+            pci_id: Some("10de:24b0".into()),
+        };
+        let snap = Snapshot {
+            nominal: Nominal { gpus: vec![gpu("renderD128", true, "0000:07:00.0"), gpu("renderD129", false, "0000:41:00.0")], ..Nominal::default() },
+            ..Snapshot::default()
+        };
+        let mut report = json!({"inventory": {"devices": [{"node": "gpu:renderd128"}, {"node": "gpu:renderd129"}, {"node": "npu:accel0"}]}});
+        let switches = BTreeMap::from([(CARD.to_string(), true)]);
+        annotate(&mut report, &snap, &switches, &BTreeMap::from([("0000:07:00.0".to_string(), (8, 6))]));
+        let devices = &report["inventory"]["devices"];
+        assert_eq!(devices[0]["aiUse"], json!({"key": CARD, "enabled": true, "default": false, "setting": true, "reason": null}));
+        assert_eq!(
+            (&devices[0]["pciAddress"], &devices[0]["computeCapability"], &devices[0]["drivesDisplay"]),
+            (&json!("0000:07:00.0"), &json!("8.6"), &json!(true))
+        );
+        assert_eq!((&devices[1]["aiUse"]["enabled"], &devices[1]["aiUse"]["setting"]), (&json!(true), &json!(null)));
+        assert!(devices[2].get("aiUse").is_none(), "no switch on an NPU");
+        annotate(&mut report, &snap, &BTreeMap::new(), &BTreeMap::new());
+        assert_eq!(report["inventory"]["devices"][0]["aiUse"]["reason"], json!("drivesDisplay"));
     }
 
     #[test]

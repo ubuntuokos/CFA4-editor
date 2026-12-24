@@ -6642,3 +6642,8 @@ export.summary	Low	nízká
 	TRANSCRIPT	PŘEPIS
 	GENERATING	GENEROVÁNÍ
 	ERROR	CHYBA
+	Use for AI tasks	Používat pro úlohy AI
+	This card drives the display, so a large AI task can make it stutter.	Tato karta obsluhuje obrazovku, takže velká úloha AI může způsobit zasekávání obrazu.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 nedokáže zjistit, zda tato karta obsluhuje obrazovku, proto s ní zachází, jako by ji obsluhovala.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 nedokáže přečíst velikost paměti nebo adresu této karty, proto ji nelze nastavit pro úlohy AI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 vypisuje GPU a NPU, které systém hlásí, a v systému nic nemění; „Používat pro úlohy AI“ je pouze nastavení CFA4. Každá úloha běží také na CPU, když ji žádný akcelerátor nepřevezme.

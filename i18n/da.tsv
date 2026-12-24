@@ -6644,3 +6644,8 @@ export.summary	Low	lav
 	TRANSCRIPT	TRANSSKRIPTION
 	GENERATING	GENERERER
 	ERROR	FEJL
+	Use for AI tasks	Brug til AI-opgaver
+	This card drives the display, so a large AI task can make it stutter.	Dette kort styrer skærmen, så en stor AI-opgave kan få den til at hakke.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan ikke afgøre, om dette kort styrer en skærm, så det behandles, som om det gør.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan ikke læse kortets hukommelsesstørrelse eller adresse, så det kan ikke indstilles til AI-opgaver.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 viser de GPU'er og NPU'er, systemet rapporterer, og ændrer intet på systemet; „Brug til AI-opgaver“ er kun en indstilling i CFA4. Hvert job kører også på CPU'en, når ingen accelerator kan tage det.

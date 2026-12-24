@@ -6642,3 +6642,8 @@
 	TRANSCRIPT	TRASCRIZIONE
 	GENERATING	GENERAZIONE
 	ERROR	ERRORE
+	Use for AI tasks	Usa per le attività di IA
+	This card drives the display, so a large AI task can make it stutter.	Questa scheda pilota lo schermo, quindi un’attività di IA pesante può farlo scattare.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 non riesce a stabilire se questa scheda pilota uno schermo, quindi la tratta come se lo facesse.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 non riesce a leggere la dimensione della memoria o l’indirizzo di questa scheda, quindi non può essere impostata per le attività di IA.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 elenca le GPU e NPU segnalate dal sistema e non modifica nulla nel sistema; «Usa per le attività di IA» è un’impostazione solo di CFA4. Ogni lavoro viene eseguito anche sulla CPU quando nessun acceleratore può occuparsene.

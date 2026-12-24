@@ -6622,3 +6622,8 @@
 	TRANSCRIPT	转录
 	GENERATING	生成中
 	ERROR	错误
+	Use for AI tasks	用于 AI 任务
+	This card drives the display, so a large AI task can make it stutter.	此显卡正在驱动显示器,大型 AI 任务可能导致画面卡顿。
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 无法判断此显卡是否驱动显示器,因此按驱动显示器处理。
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 无法读取此显卡的显存大小或地址,因此无法将其设置用于 AI 任务。
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 列出系统报告的 GPU 和 NPU,不对系统做任何更改;“用于 AI 任务”只是 CFA4 自身的设置。当没有加速器能接手时,每个任务也会在 CPU 上运行。

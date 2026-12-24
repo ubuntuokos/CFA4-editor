@@ -6645,3 +6645,8 @@ export.summary	Low	žema
 	TRANSCRIPT	TRANSKRIPCIJA
 	GENERATING	GENERAVIMAS
 	ERROR	KLAIDA
+	Use for AI tasks	Naudoti DI užduotims
+	This card drives the display, so a large AI task can make it stutter.	Ši plokštė valdo ekraną, todėl didelė DI užduotis gali sukelti trūkčiojimą.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 negali nustatyti, ar ši plokštė valdo ekraną, todėl su ja elgiamasi taip, lyg valdytų.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 negali nuskaityti šios plokštės atminties dydžio ar adreso, todėl jos negalima nustatyti DI užduotims.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 išvardija sistemos pranešamus GPU ir NPU ir nieko nekeičia sistemoje; „Naudoti DI užduotims“ yra tik CFA4 nustatymas. Kiekvienas darbas vykdomas ir procesoriuje, kai jo negali perimti joks spartintuvas.

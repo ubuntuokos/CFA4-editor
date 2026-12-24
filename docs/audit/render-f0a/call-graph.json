@@ -3513,6 +3513,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "hardware_prefs.rs",
+   "name": "HardwarePrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "hte.rs",
    "name": "HteState"
   },
@@ -9233,6 +9240,11 @@
   },
   {
    "from": "cfa4-cli/serve.rs",
+   "item": "hardware_prefs",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve.rs",
    "item": "mixer",
    "to": "cfa4-engine"
   },
@@ -11515,6 +11527,11 @@
    "from": "cfa4-engine/graphics.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/hardware_prefs.rs",
+   "item": "Vendor",
+   "to": "cfa4-route"
   },
   {
    "from": "cfa4-engine/hte.rs",

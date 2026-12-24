@@ -126,6 +126,33 @@ def _watchlist(raw: Any) -> tuple[UnlockWatch, ...]:
 
 
 @dataclass(frozen=True)
+class AiUse:
+    """``aiUse`` of one GPU in ``hardware.inventory`` (CFA4-ADAPTIVE-CAPABILITY-001 §8): whether it takes
+    AI work, and the user's switch for it (``setting`` None: not set)."""
+
+    key: str  # "" when the card cannot be identified, so nothing can be saved for it
+    enabled: bool
+    default: bool
+    setting: bool | None
+    reason: str = ""
+    drives_display: bool | None = None
+
+    @property
+    def checked(self) -> bool:
+        return self.default if self.setting is None else self.setting
+
+    @staticmethod
+    def parse(device: Any) -> AiUse | None:
+        raw = _obj(device).get("aiUse")
+        if not isinstance(raw, dict) or not isinstance(raw.get("enabled"), bool):
+            return None
+        setting = raw.get("setting")
+        display = _obj(device).get("drivesDisplay")
+        return AiUse(_str(raw.get("key")), raw["enabled"], raw.get("default") is True, setting if isinstance(setting, bool) else None,
+                     _str(raw.get("reason")), display if isinstance(display, bool) else None)
+
+
+@dataclass(frozen=True)
 class Device:
     kind: str
     vendor: str
@@ -135,6 +162,7 @@ class Device:
     node: str
     name: str = ""
     gpu_unlock: GpuUnlock | None = None  # NVIDIA GPUs of an engine with the datasheet (CFA4-SETTINGS-HW-007)
+    ai_use: AiUse | None = None  # GPUs of an engine with the per-card AI switch
 
     @property
     def pci_id(self) -> str:
@@ -239,7 +267,7 @@ class Hardware:
         devices = tuple(
             Device(_str(d.get("kind"), "gpu"), _str(d.get("vendor"), "other"), _ident(d.get("pci_vendor")),
                    _ident(d.get("pci_device")), _str(d.get("driver")), _str(d.get("node")), _str(d.get("name")),
-                   GpuUnlock.parse(d.get("gpuUnlock")))
+                   GpuUnlock.parse(d.get("gpuUnlock")), AiUse.parse(d))
             for d in inv.get("devices") or [] if isinstance(d, dict)
         )
         plans = []
