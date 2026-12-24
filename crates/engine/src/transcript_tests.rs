@@ -218,3 +218,38 @@ fn download_model_needs_the_accepted_licence() {
         assert!(e.contains("licenseAccepted"), "{p}: {e}");
     }
 }
+
+#[test]
+fn source_clip_words_mark_the_source_range_and_insert() {
+    let (mut s, item, _) = session();
+    s.execute("transcript.generate", json!({"items": [item.0]})).unwrap();
+    let sequence_before = words(&mut s);
+    s.execute("source.open", json!({"item": item.0})).unwrap();
+
+    let r = s.execute("transcript.inspect", json!({"item": item.0})).unwrap();
+    assert_eq!((r["words"].as_array().unwrap().len(), r["subclip"].clone()), (6, json!(false)), "{r}");
+    assert_eq!(r["words"][0]["start"].as_i64(), Some(s.project.transcripts[&item].words[0].start.0), "media time");
+    let hits = s.execute("transcript.search", json!({"query": "second", "item": item.0})).unwrap();
+    assert_eq!(hits["matches"][0]["from"], 3);
+
+    // "Second speaker here." as the Source In / Out, rounded outward to frames
+    let (first, last) = (&r["words"][3], &r["words"][5]);
+    s.execute("markers.markIn", json!({"target": "source", "time": first["markIn"]})).unwrap();
+    s.execute("markers.markOut", json!({"target": "source", "time": last["markOut"]})).unwrap();
+    let rate = s.project.item(item).unwrap().frame_rate();
+    let view = s.execute("source.inspect", json!({})).unwrap();
+    let (mark_in, mark_out) = (Tick(view["markIn"].as_i64().unwrap()), Tick(view["markOut"].as_i64().unwrap()));
+    assert!(mark_in.0 <= first["start"].as_i64().unwrap() && first["start"].as_i64().unwrap() - mark_in.0 < rate.frame_duration().0);
+    assert!((mark_out + rate.frame_duration()).0 >= last["end"].as_i64().unwrap());
+
+    let before = s.active_sequence().unwrap().clone();
+    let ids = s.execute("source.overwrite", json!({})).unwrap();
+    let id = cfa4_project::ClipId(ids["clips"][0].as_u64().unwrap());
+    let q = s.active_sequence().unwrap();
+    assert_eq!(q.find_item(id).unwrap().1.source_in, mark_in);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.active_sequence().unwrap(), &before);
+    assert_eq!(words(&mut s), sequence_before, "the sequence transcript is as it was");
+
+    assert!(s.execute("transcript.inspect", json!({"item": u64::MAX})).is_err());
+}

@@ -6643,3 +6643,9 @@
 	GENERATING	GENERAZIONE
 	ERROR	ERRORE
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Il CompositionMetadataAsset indica l'area d'immagine memorizzata e attiva del file di traccia immagine e esattamente un elemento MCASubDescriptors (RDD 52, sezione 8.6, ST 429-16)
+	Insert the selected words at the playhead	Inserisci le parole selezionate sulla testina di riproduzione
+	Overwrite with the selected words at the playhead	Sovrascrivi con le parole selezionate sulla testina di riproduzione
+	Show Source Transcript (Shift+Z)	Mostra la trascrizione della sorgente (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Una clip secondaria viene inserita per intero. Apri la clip principale per scegliere le parole.
+	Transcribe clip	Trascrivi clip
+	Open a clip in the Source monitor to see its transcript.	Apri una clip nel monitor sorgente per vederne la trascrizione.

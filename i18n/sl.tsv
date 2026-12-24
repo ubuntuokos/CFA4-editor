@@ -6646,3 +6646,9 @@ export.summary	Low	nizka
 	GENERATING	USTVARJANJE
 	ERROR	NAPAKA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset navaja shranjeno in aktivno območje slike datoteke slikovne sledi ter natanko en element MCASubDescriptors (RDD 52, razdelek 8.6, ST 429-16)
+	Insert the selected words at the playhead	Vstavi izbrane besede na predvajalno glavo
+	Overwrite with the selected words at the playhead	Prepiši z izbranimi besedami na predvajalni glavi
+	Show Source Transcript (Shift+Z)	Pokaži prepis vira (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podposnetek se vstavi v celoti. Za izbiro besed odprite glavni posnetek.
+	Transcribe clip	Prepiši posnetek
+	Open a clip in the Source monitor to see its transcript.	Za prikaz prepisa odprite posnetek v izvornem monitorju.

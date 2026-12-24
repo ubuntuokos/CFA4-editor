@@ -6645,3 +6645,9 @@ export.summary	Low	madal
 	GENERATING	GENEREERIMINE
 	ERROR	VIGA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset annab pildiraja faili salvestatud ja aktiivse pildiala ning täpselt ühe MCASubDescriptors-elemendi (RDD 52, jaotis 8.6, ST 429-16)
+	Insert the selected words at the playhead	Lisa valitud sõnad taasesituspea juurde
+	Overwrite with the selected words at the playhead	Kirjuta taasesituspea juures valitud sõnadega üle
+	Show Source Transcript (Shift+Z)	Kuva allika transkriptsioon (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alamklipp lisatakse tervikuna. Sõnade valimiseks avage selle põhiklipp.
+	Transcribe clip	Transkribeeri klipp
+	Open a clip in the Source monitor to see its transcript.	Transkriptsiooni nägemiseks avage klipp allikamonitoris.

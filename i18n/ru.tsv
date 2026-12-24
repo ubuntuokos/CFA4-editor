@@ -6626,3 +6626,9 @@
 	GENERATING	ГЕНЕРАЦИЯ
 	ERROR	ОШИБКА
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset задаёт сохранённую и активную область изображения файла видеодорожки и ровно один элемент MCASubDescriptors (RDD 52, раздел 8.6, ST 429-16)
+	Insert the selected words at the playhead	Вставить выбранные слова в позицию указателя воспроизведения
+	Overwrite with the selected words at the playhead	Перезаписать выбранными словами в позиции указателя воспроизведения
+	Show Source Transcript (Shift+Z)	Показать расшифровку источника (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Подклип вставляется целиком. Чтобы выбирать слова, откройте основной клип.
+	Transcribe clip	Расшифровать клип
+	Open a clip in the Source monitor to see its transcript.	Откройте клип в мониторе источника, чтобы увидеть его расшифровку.

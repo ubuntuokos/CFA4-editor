@@ -667,6 +667,7 @@ class MainWindow(QMainWindow):
         self.monitor.trim.changed.connect(self.schedule_refresh)
         self.monitor.trim.playhead.connect(self._trim_playhead)
         self.source_monitor.playhead_moved.connect(lambda _t: self.update_timecode())
+        self.source_monitor.playhead_moved.connect(self.text_panel.set_source_playhead)
         self.docks["Timecode"].visibilityChanged.connect(lambda shown: shown and self.update_timecode())
         self.docks["Progress"].visibilityChanged.connect(lambda shown: shown and self.update_jobs())
         self.docks["Task Manager"].visibilityChanged.connect(self.task_manager.watch)
@@ -2500,6 +2501,7 @@ class MainWindow(QMainWindow):
     def _on_source(self, result: Any, _b: bytes | None) -> None:
         self.source_state = result if isinstance(result, dict) else None
         self.source_monitor.set_source(self.source_state, self.revision)
+        self.text_panel.set_source(self.source_state)
         if self.source_monitor.source is None and self.active_monitor == "source":
             self.active_monitor = "program"
 

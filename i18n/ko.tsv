@@ -6637,3 +6637,9 @@
 	GENERATING	생성 중
 	ERROR	오류
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 영상 트랙 파일의 저장 영역과 활성 영역, 그리고 정확히 하나의 MCASubDescriptors 요소를 제공합니다(RDD 52 8.6절, ST 429-16)
+	Insert the selected words at the playhead	선택한 단어를 재생 헤드에 삽입
+	Overwrite with the selected words at the playhead	재생 헤드에서 선택한 단어로 덮어쓰기
+	Show Source Transcript (Shift+Z)	소스 대본 표시(Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	하위 클립은 전체가 삽입됩니다. 단어를 고르려면 마스터 클립을 여세요.
+	Transcribe clip	클립 받아쓰기
+	Open a clip in the Source monitor to see its transcript.	대본을 보려면 소스 모니터에서 클립을 여세요.

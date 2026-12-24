@@ -6643,3 +6643,9 @@ export.summary	Low	thấp
 	GENERATING	ĐANG TẠO
 	ERROR	LỖI
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset cung cấp vùng hình ảnh đã lưu và vùng hoạt động của tệp rãnh hình ảnh cùng đúng một phần tử MCASubDescriptors (RDD 52, mục 8.6, ST 429-16)
+	Insert the selected words at the playhead	Chèn các từ đã chọn tại đầu phát
+	Overwrite with the selected words at the playhead	Ghi đè bằng các từ đã chọn tại đầu phát
+	Show Source Transcript (Shift+Z)	Hiện bản chép lời của nguồn (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Clip con được chèn nguyên vẹn. Hãy mở clip gốc để chọn từ.
+	Transcribe clip	Chép lời clip
+	Open a clip in the Source monitor to see its transcript.	Mở một clip trong màn hình nguồn để xem bản chép lời.
