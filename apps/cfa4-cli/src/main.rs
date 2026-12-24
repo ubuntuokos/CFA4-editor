@@ -37,6 +37,7 @@ mod crypt_cmd;
 mod engine_log;
 mod ff_args;
 mod ff_cmd;
+mod gpu_multi;
 mod gpu_transfer;
 mod media_ops;
 mod mi_bench;
@@ -204,6 +205,13 @@ SUBCOMMANDS
                                 (status `unsupported`); exit code 1 only when the data differs
   mi-bench lexical --cases f.json [--k 10] [--split selection]
                                 lexical search measurement (Recall@K, p95) against the media index; JSON
+  gpu-multi-check [--n N] [--layers K] [--repeat R] [--devices PCI,PCI]
+                                CFA4-VRAMSHARE-001 WP-04: a chain of K matrix products (N x N)
+                                on each hardware GPU alone and split between every ordered pair
+                                (by rows and by layers), compared with the primary's own result.
+                                JSON report; N 1-2048 (default 1024), K 1-16 (default 8), R 1-100
+                                (default 5). Fewer than two GPUs: status `unavailable`. Writes no
+                                file. Exit code 1 when a run differs, fails or falls back
   settings schema [category]    the Settings schema (groups, categories, fields, values) as JSON
   settings get [key]            the saved preferences of the data directory, or one key
   settings set '<json>'         set preferences (a JSON object of key: value); validated and saved
@@ -747,6 +755,27 @@ async fn cli() {
             let mib = number("--size", gpu_transfer::DEFAULT_MIB, gpu_transfer::MAX_MIB);
             let repeat = number("--repeat", u64::from(gpu_transfer::DEFAULT_REPEAT), u64::from(gpu_transfer::MAX_REPEAT));
             let (report, ok) = gpu_transfer::run(mib, u32::try_from(repeat).unwrap_or(gpu_transfer::DEFAULT_REPEAT));
+            outln!("{report:#}");
+            if !ok {
+                std::process::exit(1);
+            }
+        }
+        "gpu-multi-check" => {
+            let number = |name: &str, default: u32, max: u32| match a.opt(name) {
+                None => default,
+                Some(v) => v.parse().ok().filter(|n| (1..=max).contains(n)).unwrap_or_else(|| usage(format!("{name} takes a number from 1 to {max}"))),
+            };
+            let devices = a.opt("--devices").map(|v| match v.split_once(',') {
+                Some((first, second)) if !first.is_empty() && !second.is_empty() && first != second => [first.to_owned(), second.to_owned()],
+                _ => usage("--devices takes two different PCI addresses separated by a comma"),
+            });
+            let options = gpu_multi::Options {
+                n: number("--n", gpu_multi::DEFAULT_N, cfa4_gpu::multi::MAX_N),
+                layers: number("--layers", gpu_multi::DEFAULT_LAYERS, cfa4_gpu::multi::MAX_LAYERS),
+                repeat: number("--repeat", gpu_multi::DEFAULT_REPEAT, gpu_multi::MAX_REPEAT),
+                devices,
+            };
+            let (report, ok) = gpu_multi::run(&options);
             outln!("{report:#}");
             if !ok {
                 std::process::exit(1);
