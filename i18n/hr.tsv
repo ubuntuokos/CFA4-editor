@@ -6946,3 +6946,16 @@ export.summary	Low	niska
 	Halation	Halacija
 	Dither 8-bit output	Dithering 8-bitnog izlaza
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Smanjuje trake u glatkim prijelazima; ne utječe na 10-bitni i HDR izlaz
+	Monitor Assist	Pomoćni prikazi monitora
+	Monitoring LUT	LUT za nadzor
+	False Color	Lažne boje
+	Zebra Stripes	Zebra pruge
+	Gamut and Clipping Warning	Upozorenje na gamut i rezanje
+	Assist Levels…	Razine pomoćnih prikaza…
+	SDR levels (IRE)	SDR razine (IRE)
+	HDR levels (cd/m²)	HDR razine (cd/m²)
+	False color level {n}	Razina lažne boje {n}
+	Zebra low	Donja zebra
+	Zebra high	Gornja zebra
+	The levels must ascend.	Razine moraju biti uzlazne.
+	The monitoring LUT is no longer in the project.	LUT za nadzor više nije u projektu.

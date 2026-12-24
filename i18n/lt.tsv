@@ -6947,3 +6947,16 @@ export.summary	Low	žema
 	Halation	Halacija
 	Dither 8-bit output	8 bitų išvesties maišymas (dithering)
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Sumažina juostas glotniuose perėjimuose; neveikia 10 bitų ir HDR išvesties
+	Monitor Assist	Monitoriaus pagalbiniai rodiniai
+	Monitoring LUT	Stebėjimo LUT
+	False Color	Netikros spalvos
+	Zebra Stripes	Zebro juostos
+	Gamut and Clipping Warning	Spalvų gamos ir apkirpimo įspėjimas
+	Assist Levels…	Pagalbinių rodinių lygiai…
+	SDR levels (IRE)	SDR lygiai (IRE)
+	HDR levels (cd/m²)	HDR lygiai (cd/m²)
+	False color level {n}	Netikros spalvos lygis {n}
+	Zebra low	Apatinis zebras
+	Zebra high	Viršutinis zebras
+	The levels must ascend.	Lygiai turi būti didėjantys.
+	The monitoring LUT is no longer in the project.	Stebėjimo LUT projekte nebėra.

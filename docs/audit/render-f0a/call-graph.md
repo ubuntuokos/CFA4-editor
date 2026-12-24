@@ -145,7 +145,7 @@ graph LR
 | `cfa4-cli/serve.rs` | `cfa4-gpu` | `ExportRenderer` |
 | `cfa4-cli/serve.rs` | `cfa4-media` | `cancel`, `wav` |
 | `cfa4-cli/serve.rs` | `cfa4-project` | `ItemId`, `ItemKind`, `Project`, `par_ratio` |
-| `cfa4-cli/serve.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `audio`, `mixer`, `render_item` |
+| `cfa4-cli/serve.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `assist`, `audio`, `mixer`, `render_item` |
 | `cfa4-cli/serve.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `parse_timecode` |
 | `cfa4-cli/serve_feedback.rs` | `cfa4-engine` | `control_surfaces`, `surface_runtime` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-engine` | `Session`, `graphic_manual_of` |
@@ -337,7 +337,7 @@ graph LR
 | `cfa4-engine/lib.rs` | `cfa4-export` | `Exporter`, `Progress`, `Report`, `Step` |
 | `cfa4-engine/lib.rs` | `cfa4-media` | `MediaError`, `MediaKind`, `SharedReader`, `SharedSource`, `reader`, `sequence` |
 | `cfa4-engine/lib.rs` | `cfa4-project` | `AutomationMode`, `Caption`, `ClipId`, `EffectInstance`, `ItemKind`, `Label`, `Marker`, `MediaIdentity`, `ProjectView`, `SequenceView`, `TrackItem`, `TransitionId`, `validate_frame_size` |
-| `cfa4-engine/lib.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `output_size`, `render_sequence`, `render_sequence_rgba8` |
+| `cfa4-engine/lib.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `assist`, `luts`, `output_size`, `render_sequence`, `render_sequence_rgba8` |
 | `cfa4-engine/lib.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/live.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/live.rs` | `cfa4-geom` | `Affine` |
@@ -807,6 +807,7 @@ graph LR
 | `cfa4-qc/picture.rs` | `cfa4-time` | `Tick` |
 | `cfa4-qc/run.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-qc/target.rs` | `cfa4-media` | `AudioStreamInfo` |
+| `cfa4-render/assist.rs` | `cfa4-color` | `ColorPipeline`, `Lut3d`, `spaces` |
 | `cfa4-render/audio.rs` | `cfa4-audio-dsp` | `channels` |
 | `cfa4-render/audio.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-render/audio.rs` | `cfa4-project` | `AudioChannels` |
@@ -1067,9 +1068,9 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 913 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 916 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (38)
+### Képkocka, kép, pixel (39)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1078,6 +1079,7 @@ A többi 913 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-cli` | `serve_surface.rs` | struct | `SurfaceError` |
 | `cfa4-engine` | `control_surfaces.rs` | struct | `ControlSurfacePrefs` |
 | `cfa4-engine` | `keyboard.rs` | struct | `FrameExportTarget` |
+| `cfa4-engine` | `lib.rs` | struct | `AssistFrame` |
 | `cfa4-engine` | `sequence_tools.rs` | struct | `DuplicateFrames` |
 | `cfa4-export` | `lib.rs` | struct | `EncoderFrame` |
 | `cfa4-export` | `lib.rs` | trait | `FrameRenderer` |

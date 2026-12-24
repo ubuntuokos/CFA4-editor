@@ -6945,3 +6945,16 @@ export.summary	Low	düşük
 	Halation	Halasyon
 	Dither 8-bit output	8 bit çıktıya titreme (dithering) uygula
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Yumuşak geçişlerdeki şeritlenmeyi azaltır; 10 bit ve HDR çıktıyı etkilemez
+	Monitor Assist	Monitör Yardımcıları
+	Monitoring LUT	İzleme LUT'u
+	False Color	Sahte Renk
+	Zebra Stripes	Zebra çizgileri
+	Gamut and Clipping Warning	Gamut ve Kırpma Uyarısı
+	Assist Levels…	Yardımcı Düzeyleri…
+	SDR levels (IRE)	SDR düzeyleri (IRE)
+	HDR levels (cd/m²)	HDR düzeyleri (cd/m²)
+	False color level {n}	Sahte renk düzeyi {n}
+	Zebra low	Alt zebra
+	Zebra high	Üst zebra
+	The levels must ascend.	Düzeyler artan sırada olmalıdır.
+	The monitoring LUT is no longer in the project.	İzleme LUT'u artık projede değil.

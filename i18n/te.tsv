@@ -6890,3 +6890,16 @@ export.summary	Low	తక్కువ
 	Halation	హాలేషన్
 	Dither 8-bit output	8-బిట్ అవుట్‌పుట్‌కు డిథరింగ్
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	మృదువైన గ్రేడియంట్లలో పట్టీలను తగ్గిస్తుంది; 10-బిట్ మరియు HDR అవుట్‌పుట్‌పై ప్రభావం ఉండదు
+	Monitor Assist	మానిటర్ సహాయకాలు
+	Monitoring LUT	పర్యవేక్షణ LUT
+	False Color	ఫాల్స్ కలర్
+	Zebra Stripes	జీబ్రా చారలు
+	Gamut and Clipping Warning	గామట్ మరియు క్లిప్పింగ్ హెచ్చరిక
+	Assist Levels…	సహాయక స్థాయిలు…
+	SDR levels (IRE)	SDR స్థాయిలు (IRE)
+	HDR levels (cd/m²)	HDR స్థాయిలు (cd/m²)
+	False color level {n}	ఫాల్స్ కలర్ స్థాయి {n}
+	Zebra low	దిగువ జీబ్రా
+	Zebra high	ఎగువ జీబ్రా
+	The levels must ascend.	స్థాయిలు ఆరోహణ క్రమంలో ఉండాలి.
+	The monitoring LUT is no longer in the project.	పర్యవేక్షణ LUT ఇప్పుడు ప్రాజెక్ట్‌లో లేదు.

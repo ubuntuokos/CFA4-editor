@@ -6954,3 +6954,16 @@
 	Media Index Status	Estado del índice de medios
 	Index Media	Indexar medios
 	Search Media	Buscar medios
+	Monitor Assist	Ayudas de monitor
+	Monitoring LUT	LUT de monitorización
+	False Color	Falso color
+	Zebra Stripes	Rayas de cebra
+	Gamut and Clipping Warning	Aviso de gama y recorte
+	Assist Levels…	Niveles de las ayudas…
+	SDR levels (IRE)	Niveles SDR (IRE)
+	HDR levels (cd/m²)	Niveles HDR (cd/m²)
+	False color level {n}	Nivel {n} de falso color
+	Zebra low	Cebra inferior
+	Zebra high	Cebra superior
+	The levels must ascend.	Los niveles deben ser ascendentes.
+	The monitoring LUT is no longer in the project.	La LUT de monitorización ya no está en el proyecto.

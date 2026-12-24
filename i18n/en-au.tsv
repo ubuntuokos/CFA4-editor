@@ -16,3 +16,5 @@
 # Clip menu item "Toggle Effect" are spelt the same here, so this catalog needs no entry for them (shown as written).
 	Input Color Space	Input Colour Space
 	Output Color Space	Output Colour Space
+	False Color	False Colour
+	False color level {n}	False colour level {n}

@@ -6927,3 +6927,16 @@
 	Halation	Ореол (галация)
 	Dither 8-bit output	Дизеринг 8-битного вывода
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Уменьшает полосы на плавных градиентах; не влияет на 10-битный и HDR-вывод
+	Monitor Assist	Вспомогательные режимы монитора
+	Monitoring LUT	LUT мониторинга
+	False Color	Ложные цвета
+	Zebra Stripes	Зебра
+	Gamut and Clipping Warning	Предупреждение о гамуте и клиппинге
+	Assist Levels…	Уровни вспомогательных режимов…
+	SDR levels (IRE)	Уровни SDR (IRE)
+	HDR levels (cd/m²)	Уровни HDR (кд/м²)
+	False color level {n}	Уровень ложных цветов {n}
+	Zebra low	Нижняя зебра
+	Zebra high	Верхняя зебра
+	The levels must ascend.	Уровни должны идти по возрастанию.
+	The monitoring LUT is no longer in the project.	LUT мониторинга больше нет в проекте.

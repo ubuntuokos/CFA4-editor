@@ -6946,3 +6946,16 @@ export.summary	Low	lav
 	Halation	Halodannelse
 	Dither 8-bit output	Dithering af 8-bit-output
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Mindsker banding i bløde overgange; ingen virkning på 10-bit- og HDR-output
+	Monitor Assist	Skærmhjælp
+	Monitoring LUT	Visnings-LUT
+	False Color	Falske farver
+	Zebra Stripes	Zebrastriber
+	Gamut and Clipping Warning	Advarsel om farveskala og klipning
+	Assist Levels…	Niveauer for skærmhjælp…
+	SDR levels (IRE)	SDR-niveauer (IRE)
+	HDR levels (cd/m²)	HDR-niveauer (cd/m²)
+	False color level {n}	Niveau {n} for falske farver
+	Zebra low	Nedre zebra
+	Zebra high	Øvre zebra
+	The levels must ascend.	Niveauerne skal være stigende.
+	The monitoring LUT is no longer in the project.	Visnings-LUT'en er ikke længere i projektet.

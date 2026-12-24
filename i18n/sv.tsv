@@ -6946,3 +6946,16 @@ export.summary	Low	låg
 	Halation	Halationsgloria
 	Dither 8-bit output	Dithra 8-bitars utdata
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Minskar bandning i mjuka toningar; påverkar inte 10-bitars och HDR-utdata
+	Monitor Assist	Bildskärmshjälp
+	Monitoring LUT	Visnings-LUT
+	False Color	Falska färger
+	Zebra Stripes	Zebraränder
+	Gamut and Clipping Warning	Varning för färgomfång och klippning
+	Assist Levels…	Nivåer för bildskärmshjälp…
+	SDR levels (IRE)	SDR-nivåer (IRE)
+	HDR levels (cd/m²)	HDR-nivåer (cd/m²)
+	False color level {n}	Nivå {n} för falska färger
+	Zebra low	Nedre zebra
+	Zebra high	Övre zebra
+	The levels must ascend.	Nivåerna måste vara stigande.
+	The monitoring LUT is no longer in the project.	Visnings-LUT:en finns inte längre i projektet.

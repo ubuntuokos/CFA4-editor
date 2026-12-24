@@ -6947,3 +6947,16 @@ export.summary	Low	төмен
 	Halation	Галация
 	Dither 8-bit output	8 биттік шығысқа дизеринг қолдану
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Біркелкі градиенттердегі жолақтарды азайтады; 10 биттік және HDR шығысына әсер етпейді
+	Monitor Assist	Монитордың көмекші көріністері
+	Monitoring LUT	Бақылау LUT
+	False Color	Жалған түстер
+	Zebra Stripes	Зебра жолақтары
+	Gamut and Clipping Warning	Гамма және қиылу ескертуі
+	Assist Levels…	Көмекші деңгейлер…
+	SDR levels (IRE)	SDR деңгейлері (IRE)
+	HDR levels (cd/m²)	HDR деңгейлері (cd/m²)
+	False color level {n}	Жалған түс деңгейі {n}
+	Zebra low	Төменгі зебра
+	Zebra high	Жоғарғы зебра
+	The levels must ascend.	Деңгейлер өсу ретімен болуы керек.
+	The monitoring LUT is no longer in the project.	Бақылау LUT енді жобада жоқ.

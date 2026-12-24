@@ -6946,3 +6946,16 @@ export.summary	Low	χαμηλή
 	Halation	Άλως φιλμ
 	Dither 8-bit output	Dithering σε έξοδο 8 bit
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Μειώνει τις λωρίδες στις ομαλές διαβαθμίσεις· δεν επηρεάζει την έξοδο 10 bit και HDR
+	Monitor Assist	Βοηθήματα οθόνης
+	Monitoring LUT	LUT παρακολούθησης
+	False Color	Ψευδοχρώματα
+	Zebra Stripes	Ρίγες ζέβρας
+	Gamut and Clipping Warning	Προειδοποίηση γκάμας και ψαλιδισμού
+	Assist Levels…	Στάθμες βοηθημάτων…
+	SDR levels (IRE)	Στάθμες SDR (IRE)
+	HDR levels (cd/m²)	Στάθμες HDR (cd/m²)
+	False color level {n}	Στάθμη ψευδοχρώματος {n}
+	Zebra low	Κάτω ζέβρα
+	Zebra high	Άνω ζέβρα
+	The levels must ascend.	Οι στάθμες πρέπει να είναι αύξουσες.
+	The monitoring LUT is no longer in the project.	Το LUT παρακολούθησης δεν υπάρχει πια στο έργο.

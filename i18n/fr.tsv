@@ -6950,3 +6950,16 @@
 	Halation	Halo argentique
 	Dither 8-bit output	Tramer la sortie 8 bits
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Réduit les bandes dans les dégradés doux ; sans effet sur les sorties 10 bits et HDR
+	Monitor Assist	Aides de moniteur
+	Monitoring LUT	LUT de monitoring
+	False Color	Fausses couleurs
+	Zebra Stripes	Zébrures
+	Gamut and Clipping Warning	Alerte de gamut et d'écrêtage
+	Assist Levels…	Niveaux des aides…
+	SDR levels (IRE)	Niveaux SDR (IRE)
+	HDR levels (cd/m²)	Niveaux HDR (cd/m²)
+	False color level {n}	Niveau de fausse couleur {n}
+	Zebra low	Zébra bas
+	Zebra high	Zébra haut
+	The levels must ascend.	Les niveaux doivent être croissants.
+	The monitoring LUT is no longer in the project.	La LUT de monitoring n'est plus dans le projet.

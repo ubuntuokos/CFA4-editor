@@ -6947,3 +6947,16 @@ export.summary	Low	დაბალი
 	Halation	ჰალაცია
 	Dither 8-bit output	8-ბიტიანი გამოტანის დიზერინგი
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	ამცირებს ზოლებს მდორე გრადიენტებში; 10-ბიტიან და HDR გამოტანაზე არ მოქმედებს
+	Monitor Assist	მონიტორის დამხმარეები
+	Monitoring LUT	მონიტორინგის LUT
+	False Color	ცრუ ფერები
+	Zebra Stripes	ზებრა ზოლები
+	Gamut and Clipping Warning	გამისა და ჩამოჭრის გაფრთხილება
+	Assist Levels…	დამხმარეების დონეები…
+	SDR levels (IRE)	SDR დონეები (IRE)
+	HDR levels (cd/m²)	HDR დონეები (cd/m²)
+	False color level {n}	ცრუ ფერის დონე {n}
+	Zebra low	ქვედა ზებრა
+	Zebra high	ზედა ზებრა
+	The levels must ascend.	დონეები ზრდადი უნდა იყოს.
+	The monitoring LUT is no longer in the project.	მონიტორინგის LUT აღარ არის პროექტში.

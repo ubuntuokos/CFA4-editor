@@ -6944,3 +6944,16 @@ export.summary	Low	thấp
 	Halation	Quầng sáng
 	Dither 8-bit output	Dithering đầu ra 8 bit
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Giảm dải màu trên chuyển sắc mượt; không ảnh hưởng đến đầu ra 10 bit và HDR
+	Monitor Assist	Trợ giúp màn hình
+	Monitoring LUT	LUT giám sát
+	False Color	Màu giả
+	Zebra Stripes	Sọc ngựa vằn
+	Gamut and Clipping Warning	Cảnh báo gam màu và cắt ngưỡng
+	Assist Levels…	Mức trợ giúp…
+	SDR levels (IRE)	Mức SDR (IRE)
+	HDR levels (cd/m²)	Mức HDR (cd/m²)
+	False color level {n}	Mức màu giả {n}
+	Zebra low	Sọc vằn dưới
+	Zebra high	Sọc vằn trên
+	The levels must ascend.	Các mức phải tăng dần.
+	The monitoring LUT is no longer in the project.	LUT giám sát không còn trong dự án.

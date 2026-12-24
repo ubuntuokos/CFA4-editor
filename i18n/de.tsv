@@ -6951,3 +6951,16 @@
 	Halation	Lichthof
 	Dither 8-bit output	8-Bit-Ausgabe dithern
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Verringert Streifenbildung in weichen Verläufen; ohne Wirkung auf 10-Bit- und HDR-Ausgabe
+	Monitor Assist	Monitorhilfen
+	Monitoring LUT	Monitoring-LUT
+	False Color	Falschfarben
+	Zebra Stripes	Zebrastreifen
+	Gamut and Clipping Warning	Gamut- und Clipping-Warnung
+	Assist Levels…	Schwellen der Monitorhilfen…
+	SDR levels (IRE)	SDR-Schwellen (IRE)
+	HDR levels (cd/m²)	HDR-Schwellen (cd/m²)
+	False color level {n}	Falschfarben-Schwelle {n}
+	Zebra low	Zebra unten
+	Zebra high	Zebra oben
+	The levels must ascend.	Die Schwellen müssen aufsteigend sein.
+	The monitoring LUT is no longer in the project.	Die Monitoring-LUT ist nicht mehr im Projekt.

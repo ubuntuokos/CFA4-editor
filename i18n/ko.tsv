@@ -6939,3 +6939,16 @@
 	Halation	헐레이션
 	Dither 8-bit output	8비트 출력에 디더링 적용
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	부드러운 그라데이션의 밴딩을 줄입니다. 10비트 및 HDR 출력에는 영향이 없습니다
+	Monitor Assist	모니터 보조 표시
+	Monitoring LUT	모니터링 LUT
+	False Color	폴스 컬러
+	Zebra Stripes	제브라
+	Gamut and Clipping Warning	색역 및 클리핑 경고
+	Assist Levels…	보조 표시 레벨…
+	SDR levels (IRE)	SDR 레벨 (IRE)
+	HDR levels (cd/m²)	HDR 레벨 (cd/m²)
+	False color level {n}	폴스 컬러 레벨 {n}
+	Zebra low	제브라 하한
+	Zebra high	제브라 상한
+	The levels must ascend.	레벨은 오름차순이어야 합니다.
+	The monitoring LUT is no longer in the project.	모니터링 LUT가 더 이상 프로젝트에 없습니다.

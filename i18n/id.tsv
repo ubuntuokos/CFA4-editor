@@ -6952,3 +6952,16 @@
 	Halation	Halasi
 	Dither 8-bit output	Dithering keluaran 8-bit
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Mengurangi garis-garis pada gradasi halus; tidak berpengaruh pada keluaran 10-bit dan HDR
+	Monitor Assist	Bantuan Monitor
+	Monitoring LUT	LUT Pemantauan
+	False Color	Warna Palsu
+	Zebra Stripes	Garis zebra
+	Gamut and Clipping Warning	Peringatan Gamut dan Kliping
+	Assist Levels…	Level Bantuan…
+	SDR levels (IRE)	Level SDR (IRE)
+	HDR levels (cd/m²)	Level HDR (cd/m²)
+	False color level {n}	Level warna palsu {n}
+	Zebra low	Zebra bawah
+	Zebra high	Zebra atas
+	The levels must ascend.	Level harus berurutan naik.
+	The monitoring LUT is no longer in the project.	LUT pemantauan sudah tidak ada di proyek.

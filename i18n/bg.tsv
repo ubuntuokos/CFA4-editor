@@ -6947,3 +6947,16 @@ export.summary	Low	ниско
 	Halation	Халация (ореол)
 	Dither 8-bit output	Дитъринг при 8-битов изход
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Намалява ивиците в плавните преходи; не влияе на 10-битов и HDR изход
+	Monitor Assist	Помощ при наблюдение
+	Monitoring LUT	LUT за наблюдение
+	False Color	Фалшив цвят
+	Zebra Stripes	Зебра ивици
+	Gamut and Clipping Warning	Предупреждение за гама и изрязване
+	Assist Levels…	Нива на помощните изгледи…
+	SDR levels (IRE)	SDR нива (IRE)
+	HDR levels (cd/m²)	HDR нива (cd/m²)
+	False color level {n}	Ниво на фалшив цвят {n}
+	Zebra low	Долна зебра
+	Zebra high	Горна зебра
+	The levels must ascend.	Нивата трябва да са във възходящ ред.
+	The monitoring LUT is no longer in the project.	LUT за наблюдение вече не е в проекта.

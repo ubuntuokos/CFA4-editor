@@ -6954,3 +6954,16 @@
 	Halation	ハレーション
 	Dither 8-bit output	8 ビット出力にディザをかける
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	滑らかなグラデーションのバンディングを軽減します。10 ビット出力と HDR 出力には影響しません
+	Monitor Assist	モニター補助表示
+	Monitoring LUT	モニタリングLUT
+	False Color	フォルスカラー
+	Zebra Stripes	ゼブラ
+	Gamut and Clipping Warning	色域・クリッピング警告
+	Assist Levels…	補助表示のレベル…
+	SDR levels (IRE)	SDRレベル (IRE)
+	HDR levels (cd/m²)	HDRレベル (cd/m²)
+	False color level {n}	フォルスカラーのレベル {n}
+	Zebra low	ゼブラ下限
+	Zebra high	ゼブラ上限
+	The levels must ascend.	レベルは昇順で指定してください。
+	The monitoring LUT is no longer in the project.	モニタリングLUTはプロジェクトにありません。

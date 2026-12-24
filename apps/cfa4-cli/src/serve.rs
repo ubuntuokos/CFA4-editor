@@ -292,6 +292,18 @@ fn display_renderer() -> Option<&'static (std::sync::Mutex<DisplayGpu>, bool)> {
     .as_ref()
 }
 
+/// `frame.render {assist}`: the monitor's assist views; `None` when absent or all off.
+fn assist_param(p: &Value) -> Result<Option<cfa4_render::assist::Assist>, String> {
+    match p.get("assist") {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) => {
+            let a: cfa4_render::assist::Assist = serde_json::from_value(v.clone()).map_err(|e| format!("bad `assist`: {e}"))?;
+            a.check().map_err(|e| format!("bad `assist`: {e}"))?;
+            Ok(a.is_active().then_some(a))
+        }
+    }
+}
+
 fn render_frame_at(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
     if wants_source(p)? {
         let item = source_item(s, p)?;
@@ -316,21 +328,30 @@ fn render_frame_at(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
     let t = time_param(s, p)?;
     // the Alpha display mode needs the linear picture's alpha; otherwise an opaque video frame goes
     // straight to sRGB bytes (upstream #3608)
+    let keep_alpha = p.get("alpha").and_then(Value::as_bool).unwrap_or(false);
+    let assist = assist_param(p)?;
+    // absent: a hardware GPU's compositor when there is one; true: any adapter's, software
+    // rasterisers included (tests); false: the CPU renderer
+    let gpu = match p.get("gpu") {
+        None | Some(Value::Null) => None,
+        Some(Value::Bool(b)) => Some(*b),
+        Some(_) => return Err("`gpu` must be true or false".into()),
+    };
+    // the Alpha display needs the linear picture: no compositor for it
+    let display = if gpu == Some(false) || keep_alpha { None } else { display_renderer().filter(|r| gpu == Some(true) || !r.1) };
+    let mut guard = display.map(|(m, _)| m.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
+    let renderer = guard.as_mut().map(|r| &mut **r as &mut dyn cfa4_engine::DisplayRenderer);
     let mut drew_on_gpu = false;
-    let (fw, fh, bytes, offline) = if p.get("alpha").and_then(Value::as_bool).unwrap_or(false) {
+    let mut assist_meta = None;
+    let (fw, fh, bytes, offline) = if let Some(assist) = &assist {
+        let f = s.try_render_program_assist(scale, t, assist, keep_alpha, renderer).map_err(|e| e.to_string())?;
+        drew_on_gpu = f.on_gpu;
+        assist_meta = Some(json!({"unit": f.unit, "legend": f.legend, "lutMissing": f.lut_missing}));
+        (f.w, f.h, f.px, f.offline)
+    } else if keep_alpha {
         let (img, offline) = s.try_render_program_with_offline_at(scale, t).map_err(|e| e.to_string())?;
         (img.w, img.h, frame_bytes(&img, p), offline)
     } else {
-        // absent: a hardware GPU's compositor when there is one; true: any adapter's, software
-        // rasterisers included (tests); false: the CPU renderer
-        let gpu = match p.get("gpu") {
-            None | Some(Value::Null) => None,
-            Some(Value::Bool(b)) => Some(*b),
-            Some(_) => return Err("`gpu` must be true or false".into()),
-        };
-        let display = if gpu == Some(false) { None } else { display_renderer().filter(|r| gpu == Some(true) || !r.1) };
-        let mut guard = display.map(|(m, _)| m.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
-        let renderer = guard.as_mut().map(|r| &mut **r as &mut dyn cfa4_engine::DisplayRenderer);
         let (fw, fh, bytes, offline, on_gpu) = s.try_render_program_rgba8_using(scale, t, renderer).map_err(|e| e.to_string())?;
         drew_on_gpu = on_gpu;
         (fw, fh, bytes, offline)
@@ -338,10 +359,11 @@ fn render_frame_at(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
     let offline: Vec<Value> = offline.iter().filter_map(|o| serde_json::to_value(o).ok()).collect();
     let par = cfa4_project::par_ratio(seq.settings.par);
     let renderer = if drew_on_gpu { "gpu" } else { "cpu" };
-    Ok((
-        json!({"w": fw, "h": fh, "fullW": w, "fullH": h, "pixelAspect": par, "format": "rgba8", "time": t.0, "offline": offline, "target": "program", "renderer": renderer}),
-        bytes,
-    ))
+    let mut meta = json!({"w": fw, "h": fh, "fullW": w, "fullH": h, "pixelAspect": par, "format": "rgba8", "time": t.0, "offline": offline, "target": "program", "renderer": renderer});
+    if let Some(a) = assist_meta {
+        meta["assist"] = a;
+    }
+    Ok((meta, bytes))
 }
 
 fn audio_frames(p: &Value) -> Result<usize, String> {
@@ -1434,6 +1456,63 @@ mod tests {
         let unknown = handle(&mut s, json!(8), "nope", json!({})).expect("reply");
         assert_eq!(unknown.json["ok"], json!(false));
         assert!(handle(&mut s, json!(9), "app.quit", json!({})).is_none());
+    }
+
+    #[test]
+    fn assist_views_mark_only_the_frame_that_asks_for_them() {
+        let mut s = Session::default();
+        let _ = s.execute("file.openDemoProject", json!({}));
+        let frame = |s: &mut Session, extra: Value| {
+            let mut p = json!({"maxWidth": 96, "seconds": 1.0});
+            if let (Some(p), Some(e)) = (p.as_object_mut(), extra.as_object()) {
+                p.extend(e.clone());
+            }
+            handle(s, json!(1), "frame.render", p).expect("reply")
+        };
+        let plain = frame(&mut s, json!({"gpu": false}));
+        let revision = s.revision;
+        let off = frame(&mut s, json!({"gpu": false, "assist": {"falseColor": false, "lut": ""}}));
+        assert_eq!(off.binary, plain.binary, "all views off is the ordinary frame");
+        assert!(off.json["result"].get("assist").is_none());
+        let on = frame(&mut s, json!({"gpu": false, "assist": {"falseColor": true, "zebra": true}}));
+        assert_eq!(on.json["ok"], json!(true), "{}", on.json);
+        assert_eq!(on.json["result"]["assist"]["unit"], json!("ire"));
+        assert_eq!(on.json["result"]["assist"]["legend"].as_array().map(Vec::len), Some(6));
+        assert_ne!(on.binary, plain.binary);
+        // view parameters only: the project and the next ordinary frame are as before
+        assert_eq!(s.revision, revision);
+        assert_eq!(frame(&mut s, json!({"gpu": false})).binary, plain.binary);
+        // the gamut warning takes the linear picture and keeps the size
+        let gamut = frame(&mut s, json!({"gpu": false, "assist": {"gamut": true}}));
+        assert_eq!(gamut.binary.as_ref().map(Vec::len), plain.binary.as_ref().map(Vec::len));
+        // a LUT that is not there is reported, not an error
+        let lost = frame(&mut s, json!({"gpu": false, "assist": {"lut": "lib:nope"}}));
+        assert_eq!(lost.json["result"]["assist"]["lutMissing"], json!(true), "{}", lost.json);
+        assert_eq!(lost.binary, plain.binary);
+        for bad in [json!({"zebra": 1}), json!({"sdr": {"falseColor": [1, 2]}}), json!({"sdr": {"zebraLow": -1}}), json!({"nope": true})] {
+            let r = frame(&mut s, json!({"assist": bad}));
+            assert_eq!(r.json["ok"], json!(false), "{}", r.json);
+        }
+    }
+
+    #[test]
+    fn assist_views_agree_between_the_gpu_and_cpu_frames() {
+        let mut s = Session::default();
+        let _ = s.execute("file.openDemoProject", json!({}));
+        let frame = |s: &mut Session, gpu: bool| {
+            let p = json!({"maxWidth": 96, "seconds": 1.0, "gpu": gpu, "assist": {"falseColor": true, "zebra": true}});
+            handle(s, json!(1), "frame.render", p).expect("reply")
+        };
+        let (cpu, gpu) = (frame(&mut s, false), frame(&mut s, true));
+        if gpu.json["result"]["renderer"] != json!("gpu") {
+            eprintln!("SKIPPED: no GPU adapter draws this frame");
+            return;
+        }
+        let (a, b) = (cpu.binary.expect("cpu pixels"), gpu.binary.expect("gpu pixels"));
+        assert_eq!(a.len(), b.len());
+        // a level next to a threshold may fall on either side by the renderers' rounding
+        let differing = a.chunks_exact(4).zip(b.chunks_exact(4)).filter(|(a, b)| a.iter().zip(b.iter()).any(|(a, b)| a.abs_diff(*b) > 4)).count();
+        assert!(differing * 100 <= a.len() / 4 * 3, "{differing} of {} pixels differ", a.len() / 4);
     }
 
     #[test]

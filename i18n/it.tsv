@@ -6944,3 +6944,16 @@
 	Halation	Alonatura
 	Dither 8-bit output	Dithering dell'uscita a 8 bit
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Riduce le bande nelle sfumature uniformi; non ha effetto sulle uscite a 10 bit e HDR
+	Monitor Assist	Ausili del monitor
+	Monitoring LUT	LUT di monitoraggio
+	False Color	Falsi colori
+	Zebra Stripes	Strisce zebrate
+	Gamut and Clipping Warning	Avviso di gamut e clipping
+	Assist Levels…	Livelli degli ausili…
+	SDR levels (IRE)	Livelli SDR (IRE)
+	HDR levels (cd/m²)	Livelli HDR (cd/m²)
+	False color level {n}	Livello falso colore {n}
+	Zebra low	Zebra inferiore
+	Zebra high	Zebra superiore
+	The levels must ascend.	I livelli devono essere crescenti.
+	The monitoring LUT is no longer in the project.	La LUT di monitoraggio non è più nel progetto.
