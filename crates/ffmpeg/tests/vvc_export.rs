@@ -36,8 +36,11 @@ fn forbid_skip(reason: &str, vars: &[&str]) {
 }
 
 fn project(frames: i64) -> (Arc<Project>, ItemId, SourceMap) {
+    project_at(frames, FrameRate::FPS_24)
+}
+
+fn project_at(frames: i64, r: FrameRate) -> (Arc<Project>, ItemId, SourceMap) {
     let mut p = Project::new("x");
-    let r = FrameRate::FPS_24;
     let g = GeneratorSource::new(Generator::ColorMatte { color: [1.0, 0.0, 0.0, 1.0] }, 320, 180, r, Tick(4 * TICKS_PER_SECOND));
     let info = g.info().clone();
     let red = p.add_item(
@@ -190,5 +193,57 @@ fn the_vtm_and_ffmpeg_decode_the_exported_file_to_the_same_pictures() {
     assert!(vtm_pictures == o.stdout, "the VTM and FFmpeg decode different pictures");
     for f in [&path, &bit, &yuv] {
         let _ = std::fs::remove_file(f);
+    }
+}
+
+/// The ffprobe next to `CFA4_FFMPEG` (or on the path).
+fn ffprobe() -> String {
+    match std::env::var("CFA4_FFMPEG") {
+        Ok(f) => std::path::Path::new(&f).with_file_name("ffprobe").to_string_lossy().into_owned(),
+        Err(_) => "ffprobe".into(),
+    }
+}
+
+/// A fractional frame rate (30000/1001, 24000/1001): the composition offsets are whole frames of the
+/// track timescale, so the display times stay on the exact 1001-unit grid, decode times increase by
+/// one frame each and no picture is shown before it is decoded.
+#[test]
+fn fractional_frame_rates_keep_exact_timestamps() {
+    cfa4_ffmpeg::vvc_export::register();
+    if !available(Format::Vvc) {
+        skip("no libvvenc in the linked FFmpeg");
+        return;
+    }
+    for (name, rate) in [("f2997.mp4", FrameRate::FPS_29_97), ("f2398.mp4", FrameRate::FPS_23_976)] {
+        let (p, seq, m) = project_at(30, rate);
+        let path = out(name);
+        // B-frame reordering is what makes the offsets non-zero: the faster preset reorders
+        let report = export(&p, seq, &settings(&path, BitrateMode::Crf, VvcSpeed::Faster), &m, &Progress::default()).unwrap();
+        assert_eq!(report.frames, 30, "{name}");
+        let o =
+            Command::new(ffprobe()).args(["-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts,dts", "-of", "csv=p=0"]).arg(&path).output();
+        let Ok(o) = o else {
+            skip_cli("no ffprobe");
+            return;
+        };
+        assert!(o.status.success() && o.stderr.is_empty(), "{name}: {}", String::from_utf8_lossy(&o.stderr));
+        let rows: Vec<(i64, i64)> = String::from_utf8_lossy(&o.stdout)
+            .lines()
+            .filter_map(|l| {
+                let (pts, dts) = l.split_once(',')?;
+                Some((pts.trim().parse().ok()?, dts.trim().parse().ok()?))
+            })
+            .collect();
+        assert_eq!(rows.len(), 30, "{name}: one packet per picture");
+        let den = rate.den;
+        // decode times: one frame (`den` units of the 1/num timescale) apart
+        assert!(rows.windows(2).all(|w| w[1].1 - w[0].1 == den), "{name}: dts step is one frame: {rows:?}");
+        // no picture is shown before it is decoded
+        assert!(rows.iter().all(|(pts, dts)| pts >= dts), "{name}: pts >= dts: {rows:?}");
+        // the display times are the 30 frames on the exact grid, whatever the order of the packets
+        let mut shown: Vec<i64> = rows.iter().map(|r| r.0).collect();
+        shown.sort_unstable();
+        assert!(shown.windows(2).all(|w| w[1] - w[0] == den), "{name}: display times on the {den}-unit grid: {shown:?}");
+        let _ = std::fs::remove_file(&path);
     }
 }
