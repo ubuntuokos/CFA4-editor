@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 LEVELS = ("info", "warning", "error")
 LEVEL_LABELS = {"info": N_("Info"), "warning": N_("Warning"), "error": N_("Error")}
@@ -82,7 +83,7 @@ def glyph(level: str, size: int = 14) -> QIcon:
         p.drawEllipse(c, 5, 5)
     p.setPen(QColor(CP.BLACK))
     f = p.font()
-    f.setPixelSize(8)
+    f.setPixelSize(scale.font_px(8))
     f.setBold(True)
     p.setFont(f)
     p.drawText(QRectF(c.x() - 5, c.y() - 5 + (1 if level == "warning" else 0), 10, 10), Qt.AlignmentFlag.AlignCenter, "i" if level == "info" else "!")

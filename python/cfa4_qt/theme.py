@@ -19,6 +19,7 @@ from PySide6.QtGui import QColor, QGuiApplication, QPalette
 from PySide6.QtWidgets import QApplication, QProxyStyle, QStyle
 
 from .design import primitives as P
+from .design import scale
 from .design.contrast import ensure_contrast
 from .design.qss import style_sheet
 from .design.tokens import BY_KIND, DARK, DARKEST, LIGHT, Tokens
@@ -41,6 +42,7 @@ __all__ = [
     "current",
     "palette",
     "style_sheet",
+    "scale",
     "system_is_light",
     "tokens_from_prefs",
     "with_appearance",
@@ -99,6 +101,7 @@ def tokens_from_prefs(appearance: dict[str, Any] | None) -> Tokens:
     shown_theme): the light or the dark theme of the Appearance Mode, Auto following the system
     (dark when it gives no answer)."""
     a = appearance or {}
+    scale.set_size(a.get("uiFontSize"))  # DS6: the interface size travels with the theme; a missing key is 13
     mode = str(a.get("appearanceMode") or "dark")
     light = mode == "light" or (mode == "auto" and system_is_light() is True)
     name = str(a.get("lightTheme") or "light") if light else str(a.get("darkTheme") or "darkest")
@@ -164,6 +167,23 @@ def apply(t: Tokens, app: QApplication | None = None) -> None:
         app.setStyle(MenuScrollStyle())
         app.setProperty("cfa4MenuScrollStyle", True)
     app.setPalette(palette(t))
+    _apply_font_size(app)
     sheet = style_sheet(t)
     if app.styleSheet() != sheet:  # re-polishing every widget is the slow part
         app.setStyleSheet(sheet)
+
+
+def _apply_font_size(app: QApplication) -> None:
+    """DS6: the application font follows the interface size (``appearance.uiFontSize``); the font the platform gave
+    the application is the 13 pt one, so the default size leaves it as it is."""
+    base = app.property("cfa4BasePointSizeF")
+    if not isinstance(base, float):
+        base = app.font().pointSizeF()
+        app.setProperty("cfa4BasePointSizeF", base)
+    if base <= 0:
+        return
+    f = app.font()
+    want = base * scale.factor()
+    if abs(f.pointSizeF() - want) > 0.01:
+        f.setPointSizeF(want)
+        app.setFont(f)

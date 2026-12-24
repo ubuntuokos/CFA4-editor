@@ -66,6 +66,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..audio_mapping import layout, spread
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
@@ -589,7 +590,7 @@ class _FrameViewBase:
                 label = tr(dict(DISPLAYS).get(self.mv.display, ""))
                 p.setPen(QColor(CP.DIM_GREY))
                 f = p.font()
-                f.setPixelSize(11)
+                f.setPixelSize(scale.font_px(11))
                 p.setFont(f)
                 p.drawText(QRectF(0, 6, self.width() - 8, 16), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop, label)
         if self.overlay is not None and img is not None and not img.isNull():
@@ -634,7 +635,7 @@ class _FrameViewBase:
         p.drawRect(safe)
         label = next((lab for k, lab, _i in SOCIAL_ZONES if k == self.mv.social_zone), "")
         f = p.font()
-        f.setPixelSize(10)
+        f.setPixelSize(scale.font_px(10))
         p.setFont(f)
         p.setPen(QColor(*CP.SOCIAL_LABEL))
         p.drawText(safe.adjusted(4, 4, -4, -4), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, label)
@@ -701,7 +702,7 @@ class TimecodeField(QLineEdit):
 
     def _restyle(self) -> None:
         c = theme.current().timecode
-        sheet = f"QLineEdit {{ color: {c}; background: transparent; border: none; font-family: monospace; font-size: 14px; }}"
+        sheet = f"QLineEdit {{ color: {c}; background: transparent; border: none; font-family: monospace; font-size: {scale.font_px(14)}px; }}"
         if self.styleSheet() != sheet:  # setting it changes the palette again
             self.setStyleSheet(sheet)
 
@@ -887,7 +888,7 @@ class Monitor(QWidget):
         self._restyle()
 
     def _restyle(self) -> None:
-        sheet = f"QLabel {{ color: {theme.current().text_dim}; font-family: monospace; font-size: 14px; }}"
+        sheet = f"QLabel {{ color: {theme.current().text_dim}; font-family: monospace; font-size: {scale.font_px(14)}px; }}"
         if self.duration_label.styleSheet() != sheet:
             self.duration_label.setStyleSheet(sheet)
         self.wrench.setIcon(transport_icon("wrench", icon_color(self)))

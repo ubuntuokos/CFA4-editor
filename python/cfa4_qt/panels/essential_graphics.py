@@ -45,6 +45,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..hot_number import HotSpin
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
@@ -214,7 +215,7 @@ class SectionHeader(QWidget):
         else:
             p.drawPolygon([QPointF(3, mid - 5), QPointF(9, mid), QPointF(3, mid + 5)])
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(t.c("text"))

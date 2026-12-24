@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
@@ -95,7 +96,7 @@ def _empty_state(parent: QWidget, title: str, note: str, buttons: list[tuple[str
     v.addStretch(1)
     head = QLabel(tr(title), w)
     font = head.font()
-    font.setPixelSize(16)
+    font.setPixelSize(scale.font_px(16))
     font.setWeight(QFont.Weight.DemiBold)
     head.setFont(font)
     head.setAlignment(Qt.AlignmentFlag.AlignCenter)
