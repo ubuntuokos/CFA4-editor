@@ -2,6 +2,10 @@
 question or error on a time range; it is not a marker, is not saved or exported, and is marked when
 its range no longer plays as it did. The engine holds them (``tack.add`` / ``tack.list`` /
 ``tack.remove``); this panel lists them, goes to one on click and adds or removes them.
+
+*Note on Picture* (CFA4-OPENFILM-CAPABILITY-ADAPTATION-001, OF-4) arms the Program monitor: a
+click or a drag there gives the next note its spot (``tack.add`` ``point`` / ``rect``). The listed
+spots are drawn on the monitor while the playhead is in their range.
 """
 
 from __future__ import annotations
@@ -9,7 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QShowEvent
+from PySide6.QtGui import QHideEvent, QShowEvent
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QComboBox,
@@ -34,6 +38,8 @@ MAX_CHARS = 1000  # cfa4_approval::MAX_TACK_CHARS
 
 class ReviewNotesPanel(QWidget):
     command = Signal(str, dict)  # an engine command to run
+    pick_armed = Signal(bool)  # the Program monitor should take (or stop taking) a spot
+    spots_changed = Signal(list, object)  # the notes with a spot, and the one waiting to be added
 
     def __init__(self, engine: EngineClient, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -41,6 +47,7 @@ class ReviewNotesPanel(QWidget):
         self.engine = engine
         self.sequence: dict[str, Any] | None = None
         self.tacks: list[dict[str, Any]] = []
+        self.pending: dict[str, Any] | None = None  # the picked spot of the note being written
         self.empty = QLabel(tr("No review notes. A note belongs to the In/Out range, or to the frame at the playhead."), self)
         self.empty.setObjectName("tacks.empty")
         self.empty.setWordWrap(True)
@@ -52,6 +59,7 @@ class ReviewNotesPanel(QWidget):
         self.list.itemClicked.connect(self._go)
         self.list.itemActivated.connect(self._go)
         self.list.itemSelectionChanged.connect(self._enable)
+        self.list.itemSelectionChanged.connect(self._show_spots)
         self.kind = QComboBox(self)
         self.kind.setObjectName("tacks.kind")
         for key, name in KINDS:
@@ -60,6 +68,11 @@ class ReviewNotesPanel(QWidget):
         self.text.setObjectName("tacks.text")
         self.text.setMaxLength(MAX_CHARS)
         self.text.setPlaceholderText(tr("Write a note for this range…"))
+        self.pick_button = QPushButton(tr("Note on Picture"), self)
+        self.pick_button.setObjectName("tacks.pick")
+        self.pick_button.setCheckable(True)
+        self.pick_button.setToolTip(tr("Click or drag on the Program monitor"))
+        self.pick_button.toggled.connect(self._pick_toggled)
         self.text.returnPressed.connect(self.add)
         self.text.textChanged.connect(lambda _t: self._enable())
         self.add_button = QPushButton(tr("Add"), self)
@@ -77,6 +90,7 @@ class ReviewNotesPanel(QWidget):
         row.addWidget(self.text, 1)
         buttons = QHBoxLayout()
         buttons.addWidget(self.add_button)
+        buttons.addWidget(self.pick_button)
         buttons.addStretch(1)
         buttons.addWidget(self.remove_button)
         layout = QVBoxLayout(self)
@@ -90,6 +104,8 @@ class ReviewNotesPanel(QWidget):
 
     def set_sequence(self, sequence: dict[str, Any] | None) -> None:
         """The active sequence, after every project change."""
+        if (sequence or {}).get("id") != (self.sequence or {}).get("id"):
+            self.clear_spot()
         self.sequence = sequence
         if sequence is None:
             self.set_tacks([])
@@ -100,6 +116,40 @@ class ReviewNotesPanel(QWidget):
     def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self.refresh()
+
+    def hideEvent(self, e: QHideEvent) -> None:
+        # a closed panel no longer follows the notes: nothing stays on the picture
+        super().hideEvent(e)
+        self.clear_spot()
+        self.spots_changed.emit([], None)
+
+    # ----- the spot on the picture -----
+    def _pick_toggled(self, on: bool) -> None:
+        self.pick_armed.emit(on and self.pending is None)
+        if not on:
+            self._set_pending(None)
+
+    def set_spot(self, spot: dict[str, Any]) -> None:
+        """The monitor picked a spot: ``{"point" | "rect", "start"}``."""
+        if not self.pick_button.isChecked():
+            return
+        self._set_pending(spot)
+        self.text.setFocus(Qt.FocusReason.OtherFocusReason)
+
+    def clear_spot(self) -> None:
+        self.pick_button.setChecked(False)
+
+    def _set_pending(self, spot: dict[str, Any] | None) -> None:
+        self.pending = spot
+        self.text.setPlaceholderText(tr("Write a note for this spot…") if spot else tr("Write a note for this range…"))
+        self._show_spots()
+
+    def _show_spots(self) -> None:
+        if not self.isVisible():
+            return
+        selected = self.selected_id()
+        shown = [{**t, "selected": t.get("id") == selected} for t in self.tacks if isinstance(t.get("spot"), dict)]
+        self.spots_changed.emit(shown, self.pending)
 
     def refresh(self) -> None:
         # without a sequence the engine refuses the query
@@ -135,6 +185,7 @@ class ReviewNotesPanel(QWidget):
                 self.list.setCurrentItem(item)
         self.empty.setVisible(not self.tacks)
         self._enable()
+        self._show_spots()
 
     def selected_id(self) -> int | None:
         items = self.list.selectedItems()
@@ -143,6 +194,7 @@ class ReviewNotesPanel(QWidget):
 
     def _enable(self) -> None:
         self.add_button.setEnabled(self.sequence is not None and bool(self.text.text().strip()))
+        self.pick_button.setEnabled(self.sequence is not None)
         self.remove_button.setEnabled(self.selected_id() is not None)
 
     def _go(self, item: QListWidgetItem) -> None:
@@ -154,8 +206,10 @@ class ReviewNotesPanel(QWidget):
         text = self.text.text().strip()
         if not text or self.sequence is None:
             return
-        self.command.emit("tack.add", {"text": text, "kind": str(self.kind.currentData())})
+        params = {"text": text, "kind": str(self.kind.currentData()), **(self.pending or {})}
+        self.command.emit("tack.add", params)
         self.text.clear()
+        self.clear_spot()
 
     def remove(self) -> None:
         selected = self.selected_id()

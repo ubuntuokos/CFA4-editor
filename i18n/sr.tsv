@@ -6756,3 +6756,6 @@ export.summary	Low	низак
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нема бележака прегледа. Белешка се односи на опсег улазне и излазне тачке или на фрејм код главе за репродукцију.
 	Review notes are not saved with the project.	Белешке прегледа се не чувају са пројектом.
 	{note} (changed since the note was made)	{note} (промењено од прављења белешке)
+	Note on Picture	Белешка на слици
+	Click or drag on the Program monitor	Кликните или превуците на програмском монитору
+	Write a note for this spot…	Напишите белешку за ово место…

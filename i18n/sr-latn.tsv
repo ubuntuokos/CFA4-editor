@@ -6758,3 +6758,6 @@ export.summary	Low	nizak
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nema beležaka pregleda. Beleška se odnosi na opseg ulazne i izlazne tačke ili na frejm kod glave za reprodukciju.
 	Review notes are not saved with the project.	Beleške pregleda se ne čuvaju sa projektom.
 	{note} (changed since the note was made)	{note} (promenjeno od pravljenja beleške)
+	Note on Picture	Beleška na slici
+	Click or drag on the Program monitor	Kliknite ili prevucite na programskom monitoru
+	Write a note for this spot…	Napišite belešku za ovo mesto…

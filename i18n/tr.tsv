@@ -6757,3 +6757,6 @@ export.summary	Low	düşük
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	İnceleme notu yok. Not, giriş/çıkış aralığına ya da oynatma kafasındaki kareye aittir.
 	Review notes are not saved with the project.	İnceleme notları projeyle birlikte kaydedilmez.
 	{note} (changed since the note was made)	{note} (not oluşturulduktan sonra değişti)
+	Note on Picture	Görüntüye not
+	Click or drag on the Program monitor	Program monitöründe tıklayın veya sürükleyin
+	Write a note for this spot…	Bu nokta için bir not yazın…

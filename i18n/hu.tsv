@@ -6990,3 +6990,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nincs ellenőrzési megjegyzés. A megjegyzés a be- és kilépési pont közti tartományhoz, vagy a lejátszófejnél lévő képkockához tartozik.
 	Review notes are not saved with the project.	Az ellenőrzési megjegyzések nem mentődnek a projekttel.
 	{note} (changed since the note was made)	{note} (a megjegyzés óta megváltozott)
+	Note on Picture	Megjegyzés a képre
+	Click or drag on the Program monitor	Kattints vagy húzz a Program monitoron
+	Write a note for this spot…	Írj megjegyzést ehhez a helyhez…

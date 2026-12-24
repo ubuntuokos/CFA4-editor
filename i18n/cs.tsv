@@ -6756,3 +6756,6 @@ export.summary	Low	nízká
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
 	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
 	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)
+	Note on Picture	Poznámka do obrazu
+	Click or drag on the Program monitor	Klikněte nebo táhněte v programovém monitoru
+	Write a note for this spot…	Napište poznámku k tomuto místu…

@@ -6758,3 +6758,6 @@ export.summary	Low	lav
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ingen gennemgangsnoter. En note hører til ind/ud-området eller til billedet ved afspilningshovedet.
 	Review notes are not saved with the project.	Gennemgangsnoter gemmes ikke med projektet.
 	{note} (changed since the note was made)	{note} (ændret siden noten blev lavet)
+	Note on Picture	Note på billedet
+	Click or drag on the Program monitor	Klik eller træk på programmonitoren
+	Write a note for this spot…	Skriv en note til dette sted…

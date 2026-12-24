@@ -244,6 +244,8 @@ class ProgramOverlay(QObject):
     pen_finished = Signal()
     eyedropper_done = Signal()  # the armed eyedropper picked (or was let go with Esc)
     text_selection_changed = Signal()  # the Type tool's caret or selected characters moved
+    spot_picked = Signal(dict)  # a review note's place: {"point" | "rect", "start"}
+    spot_cancelled = Signal()  # picking was let go with Esc
 
     def __init__(self, view: QWidget, engine: Any, send: Callable[[str, dict[str, Any]], None]) -> None:
         super().__init__(view)
@@ -269,6 +271,11 @@ class ProgramOverlay(QObject):
         self._busy = False
         self._again = False
         self.graphics = GraphicsTools(self)  # the Selection / shape / pen tools on graphic layers
+        # review notes (OF-4): picking a spot, the drag doing it, and the spots to draw
+        self.spot_armed = False
+        self.spot_drag: list[QPointF] | None = None
+        self.note_spots: list[dict[str, Any]] = []
+        self.pending_spot: dict[str, Any] | None = None
 
     # ----- engine -----
     def refresh(self) -> None:
@@ -482,6 +489,7 @@ class ProgramOverlay(QObject):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         if self.pen is None:
             self.graphics.paint(p)
+        self._paint_spots(p)
         if self.pen is not None:
             self._paint_pen(p)
         else:
@@ -713,6 +721,93 @@ class ProgramOverlay(QObject):
                     last[2], last[3] = tx, ty
         self.view.update()
 
+    # ----- review note spots -----
+    def arm_spot(self, on: bool) -> None:
+        """The next click or drag on the picture is a review note's spot."""
+        self.spot_armed = on
+        self.spot_drag = None
+        if on:
+            self.stop_pen()
+            self.drag = None
+            self.view.setCursor(Qt.CursorShape.CrossCursor)
+        else:
+            self.view.unsetCursor()
+        self.view.update()
+
+    def set_spots(self, spots: list[dict[str, Any]], pending: Any = None) -> None:
+        self.note_spots = [t for t in spots if isinstance(t, dict)]
+        self.pending_spot = pending if isinstance(pending, dict) else None
+        self.view.update()
+
+    def _spot_at(self, at: QPointF) -> QPointF | None:
+        """``at`` in frame pixels, kept inside the frame."""
+        view = self.frame_to_view()
+        if view is None:
+            return None
+        inv, ok = view.inverted()
+        if not ok:
+            return None
+        fw, fh = (finite(v) for v in (self.data or {})["frame"])
+        q = inv.map(at)
+        return QPointF(min(max(q.x(), 0.0), fw), min(max(q.y(), 0.0), fh))
+
+    def _spot_release(self, e: QMouseEvent) -> bool:
+        ends, self.spot_drag = self.spot_drag, None
+        if ends is None:
+            return False
+        a, b = self._spot_at(ends[0]), self._spot_at(e.position())
+        if a is None or b is None:
+            return True
+        box = QRectF(a, b).normalized()
+        spot: dict[str, Any]
+        if length(e.position() - ends[0]) >= 4 and box.width() >= 1 and box.height() >= 1:
+            spot = {"rect": [box.x(), box.y(), box.width(), box.height()]}
+        else:
+            spot = {"point": [b.x(), b.y()]}
+        spot["start"] = int(getattr(self.monitor, "playhead", 0) or 0)
+        self.arm_spot(False)
+        self.spot_picked.emit(spot)
+        return True
+
+    def spot_shape(self, spot: dict[str, Any]) -> QRectF | None:
+        """A spot on the view; a point is an empty rectangle there."""
+        view = self.frame_to_view()
+        if view is None:
+            return None
+        rect, at = spot.get("rect"), point(spot.get("point"))
+        if isinstance(rect, list) and len(rect) == 4:
+            x, y, w, h = (finite(v) for v in rect)
+            return view.mapRect(QRectF(x, y, w, h))
+        return QRectF(view.map(at), view.map(at)) if at is not None else None
+
+    def shown_spots(self) -> list[tuple[QRectF, bool]]:
+        """The spots to draw now (on the view, and whether highlighted): the listed notes whose
+        range holds the playhead, and the spot being written."""
+        now = int(getattr(self.monitor, "playhead", 0) or 0)
+        out: list[tuple[QRectF, bool]] = []
+        for t in self.note_spots:
+            if finite(t.get("start")) <= now < finite(t.get("end")) and isinstance(t.get("spot"), dict):
+                r = self.spot_shape(t["spot"])
+                if r is not None:
+                    out.append((r, t.get("selected") is True))
+        r = self.spot_shape(self.pending_spot) if self.pending_spot else None
+        if r is not None:
+            out.append((r, True))
+        return out
+
+    def _paint_spots(self, p: QPainter) -> None:
+        shapes = self.shown_spots()
+        if self.spot_drag is not None:
+            shapes.append((QRectF(*self.spot_drag).normalized(), True))
+        accent = theme.current().c("accent")
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        for r, selected in shapes:
+            p.setPen(QPen(accent, 2.5 if selected else 1.0))
+            if r.width() > 0 and r.height() > 0:
+                p.drawRect(r)
+            else:
+                p.drawEllipse(r.topLeft(), ANCHOR_RADIUS, ANCHOR_RADIUS)
+
     # ----- input -----
     def arm_eyedropper(self, target: dict[str, Any] | None) -> None:
         self.eyedropper = target
@@ -736,6 +831,14 @@ class ProgramOverlay(QObject):
 
     def press(self, e: QMouseEvent) -> bool:
         """A press on the view: True when the overlay took it."""
+        if self.spot_armed:
+            if e.button() != Qt.MouseButton.LeftButton:
+                return False
+            if getattr(self.monitor, "playing", False):
+                self.monitor.stop()
+            elif self.view.picture_rect().contains(e.position()):
+                self.spot_drag = [e.position(), e.position()]
+            return True
         if self.eyedropper is not None:
             return self._eyedropper_press(e)
         if self.pen is not None:
@@ -842,6 +945,11 @@ class ProgramOverlay(QObject):
         return self.graphics.press(e)
 
     def move(self, e: QMouseEvent) -> bool:
+        if self.spot_armed:
+            if self.spot_drag is not None:
+                self.spot_drag[1] = e.position()
+                self.view.update()
+            return True
         if self.eyedropper is not None:
             self.view.setCursor(Qt.CursorShape.CrossCursor)
             return True
@@ -913,6 +1021,8 @@ class ProgramOverlay(QObject):
         self.view.update()
 
     def release(self, e: QMouseEvent) -> bool:
+        if self.spot_armed:
+            return self._spot_release(e)
         if self.pen is not None:
             self.drag = None
             return True
@@ -947,6 +1057,8 @@ class ProgramOverlay(QObject):
 
     def double_click(self, e: QMouseEvent) -> bool:
         """Double-clicking a clip's picture selects it and its Motion (its box comes up)."""
+        if self.spot_armed:
+            return True
         if self.pen is not None or not self.enabled or e.button() != Qt.MouseButton.LeftButton:
             return self.pen is not None
         if self.graphics.double_click(e):
@@ -969,6 +1081,8 @@ class ProgramOverlay(QObject):
         """Keys the overlay takes ahead of the app's shortcuts (Enter closes the pen's mask, not
         Render Effects In to Out; Ctrl+Z takes back a pen point, not an edit)."""
         k, mods = e.key(), e.modifiers()
+        if self.spot_armed:
+            return k == Qt.Key.Key_Escape
         if self.eyedropper is not None:
             return k == Qt.Key.Key_Escape
         if self.graphics.claims_key(e):
@@ -993,6 +1107,10 @@ class ProgramOverlay(QObject):
     def key(self, e: QKeyEvent) -> bool:
         if e.key() == Qt.Key.Key_Control:
             self.modifiers_changed(e.modifiers())
+        if self.spot_armed and e.key() == Qt.Key.Key_Escape:
+            self.arm_spot(False)
+            self.spot_cancelled.emit()
+            return True
         if self.pen is None and self.graphics.key(e):
             return True
         if self.eyedropper is not None and e.key() == Qt.Key.Key_Escape:

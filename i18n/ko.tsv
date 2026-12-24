@@ -6750,3 +6750,6 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	검토 메모가 없습니다. 메모는 시작/끝 지점 구간 또는 재생 헤드 위치의 프레임에 붙습니다.
 	Review notes are not saved with the project.	검토 메모는 프로젝트에 저장되지 않습니다.
 	{note} (changed since the note was made)	{note} (메모 작성 후 변경됨)
+	Note on Picture	화면에 메모
+	Click or drag on the Program monitor	프로그램 모니터를 클릭하거나 드래그하세요
+	Write a note for this spot…	이 위치에 대한 메모 작성…

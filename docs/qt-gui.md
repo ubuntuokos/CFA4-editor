@@ -194,6 +194,13 @@ once the range plays differently. Notes are not markers: they are not saved with
 not exported and not undo steps. Agents use the same commands (`tack.add`, `tack.list`,
 `tack.remove`).
 
+*Note on Picture* (CFA4-OPENFILM-CAPABILITY-ADAPTATION-001, OF-4) then a click or a drag on the
+Program monitor gives the note its place: `tack.add` `point` `[x, y]` or `rect`
+`[x, y, width, height]` in sequence frame pixels. The note belongs to the frame at the playhead and
+records the clip and graphic layer (`uid`) under the point, or under the middle of the rectangle.
+`tack.list` returns it as `spot`; the monitor draws it while the playhead is in the note's range.
+The hit test uses a layer's content box and the clip's Motion, not its effects or transparency.
+
 ## Known Qt issues
 
 Checked 2026-10-24 with PySide6 6.10.2, 6.10.3, 6.11.2 and 6.12.0 (offscreen and minimal

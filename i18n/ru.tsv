@@ -6739,3 +6739,6 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нет заметок проверки. Заметка относится к диапазону между точками входа и выхода или к кадру у указателя воспроизведения.
 	Review notes are not saved with the project.	Заметки проверки не сохраняются вместе с проектом.
 	{note} (changed since the note was made)	{note} (изменено после создания заметки)
+	Note on Picture	Заметка на изображении
+	Click or drag on the Program monitor	Щёлкните или проведите по программному монитору
+	Write a note for this spot…	Напишите заметку к этому месту…

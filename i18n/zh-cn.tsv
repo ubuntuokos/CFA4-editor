@@ -6736,3 +6736,6 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	没有审阅备注。备注属于入点与出点之间的范围，或播放指示器处的帧。
 	Review notes are not saved with the project.	审阅备注不会随项目保存。
 	{note} (changed since the note was made)	{note}（添加备注后内容已更改）
+	Note on Picture	在画面上添加备注
+	Click or drag on the Program monitor	在节目监视器上单击或拖动
+	Write a note for this spot…	为此位置写备注…

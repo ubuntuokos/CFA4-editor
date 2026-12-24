@@ -6755,3 +6755,6 @@ export.summary	Low	低
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	沒有審閱備註。備註屬於入點與出點之間的範圍，或播放指示器處的影格。
 	Review notes are not saved with the project.	審閱備註不會隨專案儲存。
 	{note} (changed since the note was made)	{note}（新增備註後內容已變更）
+	Note on Picture	在畫面上加註記
+	Click or drag on the Program monitor	在節目監視器上按一下或拖曳
+	Write a note for this spot…	為此位置撰寫註記…

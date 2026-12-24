@@ -6756,3 +6756,6 @@ export.summary	Low	thấp
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Chưa có ghi chú duyệt. Ghi chú gắn với đoạn từ điểm vào đến điểm ra, hoặc với khung hình tại đầu phát.
 	Review notes are not saved with the project.	Ghi chú duyệt không được lưu cùng dự án.
 	{note} (changed since the note was made)	{note} (đã thay đổi kể từ khi tạo ghi chú)
+	Note on Picture	Ghi chú trên hình
+	Click or drag on the Program monitor	Nhấp hoặc kéo trên màn hình chương trình
+	Write a note for this spot…	Viết ghi chú cho vị trí này…

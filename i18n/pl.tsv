@@ -6756,3 +6756,6 @@ export.summary	Low	niska
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Brak uwag z przeglądu. Uwaga dotyczy zakresu od punktu wejścia do wyjścia albo klatki przy głowicy odtwarzania.
 	Review notes are not saved with the project.	Uwagi z przeglądu nie są zapisywane z projektem.
 	{note} (changed since the note was made)	{note} (zmienione od czasu dodania uwagi)
+	Note on Picture	Notatka na obrazie
+	Click or drag on the Program monitor	Kliknij lub przeciągnij na monitorze programu
+	Write a note for this spot…	Napisz notatkę do tego miejsca…

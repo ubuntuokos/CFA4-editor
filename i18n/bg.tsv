@@ -6759,3 +6759,6 @@ export.summary	Low	ниско
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Няма бележки за преглед. Бележката се отнася за диапазона между входната и изходната точка или за кадъра при главата за възпроизвеждане.
 	Review notes are not saved with the project.	Бележките за преглед не се запазват с проекта.
 	{note} (changed since the note was made)	{note} (променено след създаването на бележката)
+	Note on Picture	Бележка върху картината
+	Click or drag on the Program monitor	Щракнете или плъзнете върху програмния монитор
+	Write a note for this spot…	Напишете бележка за това място…

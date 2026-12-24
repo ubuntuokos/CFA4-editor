@@ -6759,3 +6759,6 @@ export.summary	Low	žema
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Peržiūros pastabų nėra. Pastaba priskiriama įėjimo ir išėjimo taškų intervalui arba kadrui ties atkūrimo galvute.
 	Review notes are not saved with the project.	Peržiūros pastabos neįrašomos su projektu.
 	{note} (changed since the note was made)	{note} (pakeista po pastabos sukūrimo)
+	Note on Picture	Pastaba vaizde
+	Click or drag on the Program monitor	Spustelėkite arba vilkite programos monitoriuje
+	Write a note for this spot…	Parašykite pastabą šiai vietai…

@@ -6758,3 +6758,6 @@ export.summary	Low	matala
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
 	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
 	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)
+	Note on Picture	Huomautus kuvaan
+	Click or drag on the Program monitor	Napsauta tai vedä ohjelmamonitorissa
+	Write a note for this spot…	Kirjoita huomautus tähän kohtaan…

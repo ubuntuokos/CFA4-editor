@@ -126,3 +126,85 @@ fn notes_go_away_with_the_project() {
         assert!(tacks(&mut s).is_empty(), "{command}");
     }
 }
+
+/// A 1920×1080 graphic on top of the demo with one 400×200 rectangle in the middle.
+fn with_rectangle() -> (Session, u64, u64) {
+    let mut s = demo();
+    s.execute("playhead.set", json!({"frame": 0})).expect("playhead");
+    let r = s.execute("graphics.newRectangle", json!({"size": [400, 200], "position": [960, 540]})).expect("shape");
+    let clip = r["clip"].as_u64().expect("clip");
+    let uid = r["uid"].as_u64().expect("uid");
+    (s, clip, uid)
+}
+
+fn spot(s: &mut Session, p: Value) -> Value {
+    let mut params = json!({"text": "here"});
+    for (k, v) in p.as_object().into_iter().flatten() {
+        params[k.as_str()] = v.clone();
+    }
+    s.execute("tack.add", params).expect("add")["spot"].clone()
+}
+
+#[test]
+fn a_spot_names_the_layer_under_it_also_when_rotated_and_scaled() {
+    let (mut s, clip, uid) = with_rectangle();
+    let q = s.active_sequence().expect("sequence");
+    let (w, h) = (f64::from(q.settings.width), f64::from(q.settings.height));
+    assert_eq!((w, h), (1920.0, 1080.0), "the demo's frame");
+    let hit = spot(&mut s, json!({"point": [960, 540]}));
+    assert_eq!((&hit["clip"], &hit["uid"], &hit["point"]), (&json!(clip), &json!(uid), &json!([960.0, 540.0])));
+    // beside the rectangle there is only what is below it
+    assert_ne!(spot(&mut s, json!({"point": [960, 720]}))["clip"], json!(clip));
+    // turned upright and half again as large, the box is 300 wide and 600 tall
+    s.execute("graphics.set", json!({"clip": clip, "uid": uid, "props": {"rotation": 90, "scale": 150, "scale_width": 150}})).expect("turn");
+    assert_eq!(spot(&mut s, json!({"point": [960, 800]}))["uid"], json!(uid));
+    assert_ne!(spot(&mut s, json!({"point": [1200, 540]}))["clip"], json!(clip));
+    // a rectangle is looked up under its middle
+    let hit = spot(&mut s, json!({"rect": [900, 700, 120, 100]}));
+    assert_eq!((&hit["uid"], &hit["rect"]), (&json!(uid), &json!([900.0, 700.0, 120.0, 100.0])));
+    let listed = tacks(&mut s);
+    assert_eq!(listed.last().map(|t| &t["spot"]["uid"]), Some(&json!(uid)));
+}
+
+#[test]
+fn the_front_layer_wins_and_a_hidden_one_is_passed_over() {
+    let (mut s, clip, below) = with_rectangle();
+    let top = s.execute("graphics.newEllipse", json!({"clip": clip, "size": [100, 100], "position": [960, 540]})).expect("ellipse");
+    assert_eq!(spot(&mut s, json!({"point": [960, 540]}))["uid"], top["uid"]);
+    s.execute("graphics.set", json!({"clip": clip, "uid": top["uid"], "props": {"opacity": 0}})).expect("hide");
+    assert_eq!(spot(&mut s, json!({"point": [960, 540]}))["uid"], json!(below));
+}
+
+#[test]
+fn a_spot_is_for_the_frame_on_screen_and_stays_out_of_the_project() {
+    let (mut s, ..) = with_rectangle();
+    s.execute("markers.markIn", json!({"frame": 2})).expect("in");
+    s.execute("markers.markOut", json!({"frame": 5})).expect("out");
+    s.execute("playhead.set", json!({"frame": 1})).expect("playhead");
+    let project = s.project.clone();
+    spot(&mut s, json!({"point": [960, 540]}));
+    let l = tacks(&mut s);
+    assert_eq!((&l[0]["startFrame"], &l[0]["endFrame"]), (&json!(1), &json!(2)), "not the marks");
+    assert_eq!(s.project, project, "neither the note nor its spot is in the project");
+}
+
+#[test]
+fn hostile_spots_are_refused() {
+    let mut s = demo();
+    for p in [
+        json!({"point": [1]}),
+        json!({"point": ["a", 2]}),
+        json!({"point": [-1, 5]}),
+        json!({"point": [1e300, 5]}),
+        json!({"point": [5, 5], "rect": [0, 0, 1, 1]}),
+        json!({"rect": [0, 0, 0, 10]}),
+        json!({"rect": [1900, 0, 100, 10]}),
+        json!({"rect": [0, 0, 1e308, 1e308]}),
+        json!({"rect": {}}),
+    ] {
+        let mut params = p.clone();
+        params["text"] = json!("x");
+        assert!(s.execute("tack.add", params).is_err(), "{p}");
+    }
+    assert!(tacks(&mut s).is_empty());
+}

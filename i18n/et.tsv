@@ -6758,3 +6758,6 @@ export.summary	Low	madal
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ülevaatuse märkmeid pole. Märge kuulub sisse-/väljapunkti vahemiku või taasesituspea juures oleva kaadri juurde.
 	Review notes are not saved with the project.	Ülevaatuse märkmeid ei salvestata koos projektiga.
 	{note} (changed since the note was made)	{note} (muudetud pärast märkme loomist)
+	Note on Picture	Märkus pildile
+	Click or drag on the Program monitor	Klõpsake või lohistage programmimonitoril
+	Write a note for this spot…	Kirjutage märkus selle koha kohta…
