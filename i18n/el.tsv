@@ -6942,3 +6942,5 @@ export.summary	Low	χαμηλή
 	The LUT expects {lut}, but the clip signal is {signal}.	Το LUT αναμένει {lut}, αλλά το σήμα του κλιπ είναι {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Διπλή μετατροπή log: το κλιπ αποκωδικοποιείται ήδη από {space}.
 	Halation	Άλως φιλμ
+	Dither 8-bit output	Dithering σε έξοδο 8 bit
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Μειώνει τις λωρίδες στις ομαλές διαβαθμίσεις· δεν επηρεάζει την έξοδο 10 bit και HDR

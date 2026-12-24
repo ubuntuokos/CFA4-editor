@@ -6942,3 +6942,5 @@ export.summary	Low	låg
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT:en förväntar {lut}, men klippets signal är {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dubbel log-konvertering: klippet avkodas redan från {space}.
 	Halation	Halationsgloria
+	Dither 8-bit output	Dithra 8-bitars utdata
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Minskar bandning i mjuka toningar; påverkar inte 10-bitars och HDR-utdata

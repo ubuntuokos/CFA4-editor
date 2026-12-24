@@ -535,6 +535,11 @@ pub struct ExportSettings {
     /// Burn the visible caption tracks into the picture (Export ▸ Captions ▸ Burn Captions Into
     /// Video).
     pub burn_captions: bool,
+    /// Add a fixed, small dither pattern before the picture is rounded to 8 bits, against banding
+    /// in smooth gradients. Off by default; it has no effect on 10-bit and deeper output, nor on
+    /// HDR ([`ExportSettings::codes_8_bit`]).
+    #[serde(default)]
+    pub dither: bool,
     /// This export is one part of a larger job (render previews): the caller owns
     /// `progress.total`, `finished` and the final status; this call only adds to `done`.
     #[serde(default)]
@@ -1077,6 +1082,7 @@ impl Default for ExportSettings {
             quality: 90,
             bitrate_kbps: 20_000,
             burn_captions: false,
+            dither: false,
             part_of_batch: false,
             max_threads: 0,
             prores_profile: String::new(),
@@ -1179,6 +1185,32 @@ fn default_crf() -> f32 {
 }
 
 impl ExportSettings {
+    /// Whether the picture of this (SDR) export is coded with 8 bits per component, so that
+    /// [`ExportSettings::dither`] acts on it.
+    pub fn codes_8_bit(&self) -> bool {
+        use cfa4_dnx::Profile;
+        if self.format.is_mxf() && self.mxf_video_codec == MxfVideoCodec::Uyvy {
+            return true;
+        }
+        match self.video_format() {
+            Format::H264
+            | Format::Hevc
+            | Format::Av1
+            | Format::WebM
+            | Format::Mjpeg
+            | Format::Dv
+            | Format::Mpeg2
+            | Format::PngSequence
+            | Format::TiffSequence
+            | Format::BmpSequence
+            | Format::JpegSequence
+            | Format::TgaSequence
+            | Format::Gif => true,
+            Format::DnxHr => !matches!(dnx_profile(&self.dnx_profile), Profile::Hqx | Profile::Hd1235 | Profile::Hd1241 | Profile::Hd1250),
+            _ => false,
+        }
+    }
+
     /// A DVD-Video export with soft 3:2 pulldown ([`ExportSettings::dvd_pulldown`] is `soft`).
     pub(crate) fn dvd_soft_pulldown(&self) -> bool {
         self.dvd_pulldown.trim() == "soft"
@@ -4132,6 +4164,8 @@ mod audio_copy_tests;
 mod boundary_reencode_tests;
 #[cfg(test)]
 mod dcp_tests;
+#[cfg(test)]
+mod dither_tests;
 #[cfg(test)]
 mod imf_tests;
 #[cfg(test)]

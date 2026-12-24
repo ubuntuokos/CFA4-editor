@@ -6940,3 +6940,5 @@ export.summary	Low	thấp
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT yêu cầu {lut}, nhưng tín hiệu của clip là {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Chuyển đổi log hai lần: clip đã được giải mã từ {space}.
 	Halation	Quầng sáng
+	Dither 8-bit output	Dithering đầu ra 8 bit
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Giảm dải màu trên chuyển sắc mượt; không ảnh hưởng đến đầu ra 10 bit và HDR

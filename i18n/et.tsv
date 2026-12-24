@@ -6942,3 +6942,5 @@ export.summary	Low	madal
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT eeldab {lut}, kuid klipi signaal on {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Topelt log-teisendus: klipp on juba dekodeeritud vormingust {space}.
 	Halation	Halatsioon
+	Dither 8-bit output	8-bitise väljundi ditherdamine
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Vähendab triibutust sujuvates üleminekutes; 10-bitist ja HDR-väljundit ei mõjuta

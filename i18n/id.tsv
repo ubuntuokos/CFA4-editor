@@ -6948,3 +6948,5 @@
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT mengharapkan {lut}, tetapi sinyal klip adalah {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Konversi log ganda: klip sudah didekode dari {space}.
 	Halation	Halasi
+	Dither 8-bit output	Dithering keluaran 8-bit
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Mengurangi garis-garis pada gradasi halus; tidak berpengaruh pada keluaran 10-bit dan HDR

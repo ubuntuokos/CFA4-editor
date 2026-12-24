@@ -1,0 +1,4 @@
+# CFA4-PROFESSIONAL-COLOR-SUITE-001 C5 (dithering of 8-bit exports).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Dither 8-bit output
+Reduces banding in smooth gradients; no effect on 10-bit and HDR output

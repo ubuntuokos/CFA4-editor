@@ -6943,3 +6943,5 @@ export.summary	Low	төмен
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} күтеді, бірақ клип сигналы {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Қос log түрлендіру: клип қазірдің өзінде {space} форматынан декодталған.
 	Halation	Галация
+	Dither 8-bit output	8 биттік шығысқа дизеринг қолдану
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Біркелкі градиенттердегі жолақтарды азайтады; 10 биттік және HDR шығысына әсер етпейді

@@ -6943,3 +6943,5 @@ export.summary	Low	ниско
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT очаква {lut}, но сигналът на клипа е {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Двойно log преобразуване: клипът вече е декодиран от {space}.
 	Halation	Халация (ореол)
+	Dither 8-bit output	Дитъринг при 8-битов изход
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Намалява ивиците в плавните преходи; не влияе на 10-битов и HDR изход

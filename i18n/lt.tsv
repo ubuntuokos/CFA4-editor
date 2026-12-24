@@ -6943,3 +6943,5 @@ export.summary	Low	žema
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT tikisi {lut}, bet klipo signalas yra {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dviguba log konversija: klipas jau dekoduojamas iš {space}.
 	Halation	Halacija
+	Dither 8-bit output	8 bitų išvesties maišymas (dithering)
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Sumažina juostas glotniuose perėjimuose; neveikia 10 bitų ir HDR išvesties

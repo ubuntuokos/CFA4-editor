@@ -9554,6 +9554,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         rows.gpu.setChecked(not rows.gpu.isChecked())
         rows.max_depth.setChecked(True)
         rows.max_quality.setChecked(True)
+        rows.dither.setChecked(True)
         assert not rows.field_order.model().item(1).isEnabled(), "progressive frames only"
         assert rows.field_order.currentText() == "Progressive" and rows.field_order.currentData() == "progressive"
         pick(dlg.bitrate_mode, "vbr2Pass")
@@ -9563,6 +9564,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         assert s["frameRate"] == {"num": 25, "den": 1} and s["pixelAspect"] == [4, 3]
         assert (s["h264Profile"], s["h264Level"], s["maxBitrateKbps"]) == ("main", 41, 20_000)
         assert s["renderAtMaxDepth"] is True and s["maxRenderQuality"] is True and s["gpuRendering"] in ("auto", "off")
+        assert s["dither"] is True
         pick(dlg.bitrate_mode, "crf")
         assert shown(rows.crf) and not shown(rows.max_bitrate)
         rows.crf.setValue(30)

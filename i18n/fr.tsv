@@ -6946,3 +6946,5 @@
 	The LUT expects {lut}, but the clip signal is {signal}.	La LUT attend {lut}, mais le signal du clip est {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Double conversion log : le clip est déjà décodé depuis {space}.
 	Halation	Halo argentique
+	Dither 8-bit output	Tramer la sortie 8 bits
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Réduit les bandes dans les dégradés doux ; sans effet sur les sorties 10 bits et HDR

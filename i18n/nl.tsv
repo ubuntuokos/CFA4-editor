@@ -6940,3 +6940,5 @@ export.summary	Low	laag
 	The LUT expects {lut}, but the clip signal is {signal}.	De LUT verwacht {lut}, maar het clipsignaal is {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dubbele log-conversie: de clip wordt al vanuit {space} gedecodeerd.
 	Halation	Halovorming
+	Dither 8-bit output	8-bits uitvoer ditheren
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Vermindert banding in vloeiende verlopen; geen effect op 10-bits en HDR-uitvoer

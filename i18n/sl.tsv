@@ -6944,3 +6944,5 @@ export.summary	Low	nizka
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT pričakuje {lut}, signal posnetka pa je {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dvojna log pretvorba: posnetek se že dekodira iz {space}.
 	Halation	Halacija
+	Dither 8-bit output	Stresanje 8-bitnega izhoda
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Zmanjša pasove v gladkih prehodih; na 10-bitni izhod in izhod HDR ne vpliva

@@ -6923,3 +6923,5 @@
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT ожидает {lut}, а сигнал клипа — {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Двойное log-преобразование: клип уже декодируется из {space}.
 	Halation	Ореол (галация)
+	Dither 8-bit output	Дизеринг 8-битного вывода
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Уменьшает полосы на плавных градиентах; не влияет на 10-битный и HDR-вывод

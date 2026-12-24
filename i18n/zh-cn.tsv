@@ -6920,3 +6920,5 @@
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT 需要 {lut}，但剪辑信号为 {signal}。
 	Double log conversion: the clip is already decoded from {space}.	重复的 Log 转换：剪辑已按 {space} 解码。
 	Halation	光晕
+	Dither 8-bit output	对 8 位输出进行抖动处理
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	减少平滑渐变中的色带；对 10 位和 HDR 输出无影响

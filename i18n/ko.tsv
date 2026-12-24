@@ -6935,3 +6935,5 @@
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT는 {lut}을(를) 요구하지만 클립 신호는 {signal}입니다.
 	Double log conversion: the clip is already decoded from {space}.	로그 변환 중복: 클립이 이미 {space}에서 디코딩됩니다.
 	Halation	헐레이션
+	Dither 8-bit output	8비트 출력에 디더링 적용
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	부드러운 그라데이션의 밴딩을 줄입니다. 10비트 및 HDR 출력에는 영향이 없습니다

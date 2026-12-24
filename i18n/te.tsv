@@ -6886,3 +6886,5 @@ export.summary	Low	తక్కువ
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} ఆశిస్తోంది, కానీ క్లిప్ సిగ్నల్ {signal}.
 	Double log conversion: the clip is already decoded from {space}.	ద్వంద్వ log మార్పిడి: క్లిప్ ఇప్పటికే {space} నుండి డీకోడ్ చేయబడింది.
 	Halation	హాలేషన్
+	Dither 8-bit output	8-బిట్ అవుట్‌పుట్‌కు డిథరింగ్
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	మృదువైన గ్రేడియంట్లలో పట్టీలను తగ్గిస్తుంది; 10-బిట్ మరియు HDR అవుట్‌పుట్‌పై ప్రభావం ఉండదు

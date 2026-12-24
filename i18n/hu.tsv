@@ -7174,3 +7174,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The LUT expects {lut}, but the clip signal is {signal}.	A LUT {lut} jelet vár, de a klip jele {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Kettős log-átalakítás: a klip már {space} logból van dekódolva.
 	Halation	Haláció (fényudvar)
+	Dither 8-bit output	Dithering a 8 bites kimeneten
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Csökkenti a sávosodást a sima átmenetekben; a 10 bites és HDR kimenetre nem hat

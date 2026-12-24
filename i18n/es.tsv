@@ -6947,3 +6947,5 @@
 	The LUT expects {lut}, but the clip signal is {signal}.	La LUT espera {lut}, pero la señal del clip es {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Doble conversión log: el clip ya se decodifica desde {space}.
 	Halation	Halación
+	Dither 8-bit output	Aplicar tramado a la salida de 8 bits
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Reduce las bandas en los degradados suaves; no afecta a la salida de 10 bits ni HDR

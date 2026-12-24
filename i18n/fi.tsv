@@ -6942,3 +6942,5 @@ export.summary	Low	matala
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT odottaa: {lut}, mutta leikkeen signaali on {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Kaksinkertainen log-muunnos: leike puretaan jo muodosta {space}.
 	Halation	Halaatio
+	Dither 8-bit output	Sekoita 8-bittinen tuloste (dither)
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Vähentää raidoittumista tasaisissa liukuväreissä; ei vaikuta 10-bittiseen eikä HDR-tulosteeseen
