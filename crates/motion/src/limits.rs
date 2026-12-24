@@ -14,3 +14,7 @@ pub const MAX_UNITS: usize = 100_000;
 pub const MAX_COPIES: usize = 10_000;
 /// Most points one trimmed path may be sampled into.
 pub const MAX_TRIM_POINTS: usize = 4097;
+/// Most full turns of a spiral layout (either direction).
+pub const MAX_SPIRAL_TURNS: f64 = 1_000.0;
+/// Most keyframes of one effector.
+pub const MAX_EFFECTOR_KEYS: usize = 64;
