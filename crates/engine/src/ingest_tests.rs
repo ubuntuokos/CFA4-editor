@@ -221,3 +221,33 @@ fn state_commands_are_journaled_and_status_is_a_query() {
     assert!(crate::commands::find("ingest.status").unwrap().meta().read_only);
     assert!(crate::commands::find("ingest.verify").unwrap().meta().read_only);
 }
+
+#[test]
+fn start_follows_the_growing_file_and_stop_lets_go_of_it() {
+    let mut s = plain_session();
+    assert!(s.growing.is_empty());
+    let r = start(&mut s, json!({"inject": {"frames": 10}}));
+    assert_eq!(r["ok"], true);
+    assert!(r["growing"].get("error").is_none(), "{r}");
+    assert!(!s.growing.is_empty(), "the file being written is followed through the recorder's extent");
+    let id = r["id"].as_u64().unwrap();
+    let r = result(s.execute("ingest.stop", json!({"id": id})).unwrap());
+    assert_eq!(r["ok"], true);
+    assert!(s.growing.is_empty(), "a finished file is read as the plain file");
+}
+
+#[test]
+fn a_failed_start_or_stop_never_leaves_a_file_followed() {
+    let mut s = plain_session();
+    let r = start(&mut s, json!({"inject": {"failStart": true}}));
+    assert_eq!(r["ok"], false);
+    assert!(s.growing.is_empty(), "a recording that never started follows nothing");
+
+    let r = start(&mut s, json!({"inject": {"failStop": true}}));
+    assert_eq!(r["ok"], true);
+    assert!(!s.growing.is_empty());
+    let id = r["id"].as_u64().unwrap();
+    let r = result(s.execute("ingest.stop", json!({"id": id})).unwrap());
+    assert_eq!(r["ok"], false, "the backend failed while closing");
+    assert!(s.growing.is_empty(), "the recording is Recoverable: nothing writes the file any more");
+}
