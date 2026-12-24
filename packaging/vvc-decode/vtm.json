@@ -1,0 +1,7 @@
+{
+  "description": "The VTM commit (the JVET reference decoder, DecoderApp) that decodes the H.266 files CFA4 exports, the second decoder of gate G3 (CFA4-VVC-001 VVC-03). A test tool only: never linked, bundled or shipped. Change it only together with a new G3 run.",
+  "repo": "https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM.git",
+  "commit": "ba166fd31acc050329d40012cd945b52023fdf57",
+  "version": "VTM-23.14",
+  "license": "BSD-3-Clause-Clear"
+}
