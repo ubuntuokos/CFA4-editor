@@ -6715,6 +6715,20 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "narration.rs",
+   "name": "NarrationCue"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "narration.rs",
+   "name": "NarrationWord"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "narration.rs",
    "name": "VocalPitch"
@@ -12426,7 +12440,7 @@
   },
   {
    "from": "cfa4-engine/narration.rs",
-   "item": "ClipId",
+   "item": "transcript",
    "to": "cfa4-project"
   },
   {

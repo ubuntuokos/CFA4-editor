@@ -7,6 +7,12 @@ clip behaviour: `crates/engine/src/narration.rs`.
   the limits (64 KB script, 30-minute narration, pace 0.5–2×, pitch ±12 semitones).
 - `script`: pause markers `[pause 1s]` / `[pause 500ms]` (case-insensitive, capped at 10 s;
   malformed markers are read as text).
+- Cue markers `[cue name]` (CFA4-EXPLAINER-VIDEO-001): a named point in the script, never
+  spoken and without effect on the audio; a repeated name is refused, a malformed marker stays
+  text. `timing` returns, for the natural voices only, when each written word is spoken and where
+  each cue falls (from the model's own predicted durations, not from recognition). The engine
+  keeps both on the narration (`tts.inspect`) and `captions.fromNarration` makes captions from
+  them; the built-in voices time no words, and nothing is estimated for them.
 - `formant`: the built-in voices **Basic Female** and **Basic Male**, an original source–filter
   formant synthesizer: spelling rules → phone targets → glottal pulse train through three two-pole
   resonators, plus filtered noise for fricatives and bursts. No download, works in the web build.

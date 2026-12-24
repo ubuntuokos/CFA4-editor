@@ -383,6 +383,8 @@ fn next_id_is_raised_past_every_id_in_the_file() {
                     pitch: Default::default(),
                     pace: 1.0,
                     speech_duration: Tick(1),
+                    words: Vec::new(),
+                    cues: Vec::new(),
                 };
                 p.narrations.insert(ItemId(BIG), narration);
             }),

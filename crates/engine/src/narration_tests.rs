@@ -474,3 +474,73 @@ fn unique_wav_path_gives_up_instead_of_looping_forever() {
     }
     assert!(crate::voiceover::unique_wav_path(&s, "/nonexistent-dir", "Narration").is_err());
 }
+
+/// A narration with made-up word times, as a natural voice would record them.
+fn timed_narration(s: &mut Session, dir: &str) -> u64 {
+    let r = s.execute("tts.create", json!({"text": "One two. [cue mid] Three four.", "dir": dir})).unwrap();
+    let item = ItemId(r["item"].as_u64().unwrap());
+    let ms = |m: i64| Tick::from_units(m, 1000);
+    let n = std::sync::Arc::make_mut(&mut s.project).narrations.get_mut(&item).unwrap();
+    assert!(n.words.is_empty() && n.cues.is_empty(), "the built-in voices do not time words");
+    n.words = [("One", 0, 200), ("two.", 200, 500), ("Three", 700, 900), ("four.", 900, 1200)]
+        .map(|(t, a, b)| cfa4_project::NarrationWord { text: t.into(), start: ms(a), end: ms(b) })
+        .to_vec();
+    n.cues = vec![cfa4_project::NarrationCue { name: "mid".into(), time: ms(700) }];
+    r["clip"].as_u64().unwrap()
+}
+
+#[test]
+fn captions_from_a_narration_say_the_script_at_the_spoken_times() {
+    let mut s = demo();
+    let c = timed_narration(&mut s, &tmp("captions"));
+    let start = clip(&s, c).start;
+    let inspected = s.execute("tts.inspect", json!({"clip": c})).unwrap();
+    assert_eq!(inspected["narration"]["cues"][0]["name"], "mid");
+    assert_eq!(inspected["narration"]["words"].as_array().unwrap().len(), 4);
+
+    let (tracks, undo) = (s.active_sequence().unwrap().caption_tracks.len(), s.history.undo.len());
+    let r = s.execute("captions.fromNarration", json!({"clip": c, "maxChars": 8})).unwrap();
+    assert_eq!(s.history.undo.len(), undo + 1);
+    let track = s.active_sequence().unwrap().caption_tracks.iter().find(|t| t.id.0 == r["track"].as_u64().unwrap()).unwrap().clone();
+    let text: Vec<String> = track.captions.iter().flat_map(|c| c.text.split_whitespace().map(str::to_string)).collect();
+    assert_eq!(text, ["One", "two.", "Three", "four."]);
+    let times: Vec<Tick> = track.captions.iter().flat_map(|c| c.ext.word_times.iter().map(|w| w.start)).collect();
+    assert_eq!(times, [0, 200, 700, 900].map(|m| start + Tick::from_units(m, 1000)));
+
+    // not over captions that are there
+    assert!(s.execute("captions.fromNarration", json!({"clip": c, "track": track.id.0})).is_err());
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.active_sequence().unwrap().caption_tracks.len(), tracks);
+    for bad in [json!({"maxChars": 0}), json!({"maxSeconds": "x"}), json!({"track": 999_999})] {
+        let mut p = bad.clone();
+        p["clip"] = json!(c);
+        assert!(s.execute("captions.fromNarration", p).is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn words_trimmed_off_the_clip_are_left_out_and_untimed_narrations_refused() {
+    let mut s = demo();
+    let c = timed_narration(&mut s, &tmp("trim"));
+    let seq = s.state.active_sequence.unwrap();
+    let (_, it) = std::sync::Arc::make_mut(&mut s.project).sequence_mut(seq).unwrap().find_item_mut(ClipId(c)).unwrap();
+    it.source_in = Tick::from_units(600, 1000);
+    it.duration = Tick::from_units(400, 1000);
+    let words = crate::narration::words_on_timeline(&s, ClipId(c)).unwrap();
+    assert_eq!(words.iter().map(|w| w.text.as_str()).collect::<Vec<_>>(), ["Three"]);
+    assert_eq!(words[0].start, clip(&s, c).start + Tick::from_units(100, 1000));
+
+    let r = s.execute("tts.create", json!({"text": "No word times.", "dir": tmp("untimed")})).unwrap();
+    let e = s.execute("captions.fromNarration", json!({"clip": r["clip"]})).unwrap_err();
+    assert!(e.to_string().contains("no word times"), "{e}");
+}
+
+#[test]
+fn cue_markers_are_not_heard_and_a_repeated_one_is_refused() {
+    let mut s = demo();
+    let dir = tmp("cues");
+    let a = s.execute("tts.create", json!({"text": "Data goes in. [cue out] A result comes out.", "dir": dir})).unwrap();
+    let b = s.execute("tts.create", json!({"text": "Data goes in. A result comes out.", "dir": dir})).unwrap();
+    assert_eq!(wav_samples(a["path"].as_str().unwrap()), wav_samples(b["path"].as_str().unwrap()));
+    assert!(s.execute("tts.create", json!({"text": "[cue a] x [cue a]", "dir": dir})).is_err());
+}

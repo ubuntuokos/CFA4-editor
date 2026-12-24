@@ -1,5 +1,7 @@
 //! Text normalization: script → spoken words (see the crate docs).
 
+use std::ops::Range;
+
 /// Language a script is normalized for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Lang {
@@ -53,10 +55,17 @@ const MAX_PAUSE_MARKER_BYTES: usize = 64;
 /// tokens, never a crash. Malformed pause markers become plain text rather than an
 /// error. Deterministic: the same input and language always give the same tokens.
 pub fn normalize(text: &str, lang: Lang) -> Result<Vec<Token>, NormalizeError> {
+    Ok(normalize_spans(text, lang)?.into_iter().map(|(t, _)| t).collect())
+}
+
+/// [`normalize`], with the byte range of `text` each token came from. A written form that is
+/// spoken as several words (`$5.50`) gives several tokens with the same range.
+pub fn normalize_spans(text: &str, lang: Lang) -> Result<Vec<(Token, Range<usize>)>, NormalizeError> {
     if text.len() > MAX_INPUT {
         return Err(NormalizeError::TooLong);
     }
     let mut out: Vec<Token> = Vec::new();
+    let mut spans: Vec<Range<usize>> = Vec::new();
     let mut pos = 0usize;
     while pos < text.len() {
         if !text.is_char_boundary(pos) {
@@ -65,6 +74,7 @@ pub fn normalize(text: &str, lang: Lang) -> Result<Vec<Token>, NormalizeError> {
         }
         let rest = text.get(pos..).unwrap_or("");
         let Some(c) = rest.chars().next() else { break };
+        let start = pos;
         match c {
             _ if c.is_whitespace() => pos += c.len_utf8(),
             '[' => match parse_pause(rest) {
@@ -182,8 +192,9 @@ pub fn normalize(text: &str, lang: Lang) -> Result<Vec<Token>, NormalizeError> {
                 out.push(Token::Punct(c));
             }
         }
+        spans.resize(out.len(), start..pos);
     }
-    Ok(out)
+    Ok(out.into_iter().zip(spans).collect())
 }
 
 fn push_words(out: &mut Vec<Token>, words: &[String]) {

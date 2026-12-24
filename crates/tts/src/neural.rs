@@ -11,9 +11,12 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use cfa4_audio_dsp::AudioEffect;
 use cfa4_tts_text::{Chunk, Lang, Lexicon, Overrides};
+use std::ops::Range;
 
 use crate::catalog;
 use crate::kokoro::{KOKORO_RATE, Kokoro, VoicePack};
+use crate::script::strip_cues;
+use crate::timing::{self, Piece};
 use crate::{Audio, MAX_SECONDS, Params, TtsError, Voice, VoiceInfo, check_text};
 
 /// Silence between sentences, ms.
@@ -73,13 +76,17 @@ impl Voice for NeuralVoice {
     fn synthesize(&self, text: &str, params: &Params) -> Result<Audio, TtsError> {
         check_text(text)?;
         params.check()?;
-        let chunks = cfa4_tts_text::phonemize(text, Lang::EnUs, &self.lexicon, &Overrides::default()).map_err(|e| TtsError::Invalid(e.to_string()))?;
+        let (text, cues) = strip_cues(text).map_err(TtsError::Invalid)?;
+        let chunks = cfa4_tts_text::phonemize_timed(&text, Lang::EnUs, &self.lexicon, &Overrides::default()).map_err(|e| TtsError::Invalid(e.to_string()))?;
+        let mut pieces: Vec<Piece> = Vec::new();
+        let mut markers: Vec<Range<usize>> = Vec::new();
         let rate = KOKORO_RATE;
         let max = (MAX_SECONDS * f64::from(rate)) as usize;
         let mut out: Vec<f32> = Vec::new();
         let mut spoke = false;
         for (i, c) in chunks.iter().enumerate() {
-            match c {
+            markers.extend(c.marker.clone());
+            match &c.chunk {
                 Chunk::Pause { millis } => {
                     let n = (u64::from(*millis) * u64::from(rate) / 1000) as usize;
                     out.resize(out.len().saturating_add(n), 0.0);
@@ -91,7 +98,14 @@ impl Voice for NeuralVoice {
                     if spoke {
                         out.resize(out.len().saturating_add((SENTENCE_GAP_MS * rate / 1000) as usize), 0.0);
                     }
-                    let s = self.model.speak(p, &self.pack, params.pace, i as u64 + 1)?;
+                    let (s, ranges) = self.model.speak_timed(p, &self.pack, params.pace, i as u64 + 1)?;
+                    let base = out.len() as u64;
+                    for w in &c.words {
+                        let spoken = ranges.get(w.phonemes.clone()).unwrap_or_default();
+                        if let (Some(a), Some(b)) = (spoken.iter().find(|r| !r.is_empty()), spoken.iter().rfind(|r| !r.is_empty())) {
+                            pieces.push(Piece { source: w.source.clone(), start: base + a.start as u64, end: base + b.end as u64 });
+                        }
+                    }
                     out.extend_from_slice(&s);
                     spoke = true;
                 }
@@ -112,7 +126,9 @@ impl Voice for NeuralVoice {
             let g = 0.98 / peak;
             out.iter_mut().for_each(|x| *x *= g);
         }
-        Ok(Audio { samples: out, sample_rate: rate })
+        let words = timing::words(&text, &markers, &pieces);
+        let cues = timing::cues(&text, &markers, &pieces, cues, out.len() as u64);
+        Ok(Audio { samples: out, sample_rate: rate, words, cues })
     }
 }
 
@@ -130,4 +146,48 @@ fn pitch_shift(mut x: Vec<f32>, semitones: f64, rate: u32) -> Vec<f32> {
     x.drain(..lat.min(x.len()));
     x.truncate(n);
     x
+}
+
+/// With the real model (`CFA4_KOKORO_DIR`, as the tests of `crate::kokoro`); they skip otherwise.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn voice() -> Option<NeuralVoice> {
+        let dir = PathBuf::from(std::env::var_os("CFA4_KOKORO_DIR")?);
+        let model = Arc::new(Kokoro::load(&dir).unwrap());
+        let lexicon = Arc::new(Lexicon::parse_cmudict(&std::fs::read(dir.join("cmudict.dict")).unwrap()).unwrap());
+        let pack = Arc::new(VoicePack::load(&dir.join("af_heart.pt")).unwrap());
+        Some(NeuralVoice { info: catalog::find("af_heart")?.info, model, lexicon, pack })
+    }
+
+    #[test]
+    fn times_every_written_word_and_cue() {
+        let Some(v) = voice() else { return };
+        let script = "Data goes in. [cue mid] It costs $5.50, about 3 % more. [pause 1s] Done. [cue end]";
+        let a = v.synthesize(script, &Params::default()).unwrap();
+        let texts: Vec<&str> = a.words.iter().map(|w| w.text.as_str()).collect();
+        assert_eq!(texts, ["Data", "goes", "in.", "It", "costs", "$5.50,", "about", "3 %", "more.", "Done."]);
+        let mut at = 0;
+        for w in &a.words {
+            println!("{:>6.3} {:>6.3} {}", w.start as f64 / 24_000.0, w.end as f64 / 24_000.0, w.text);
+            assert!(w.start >= at && w.end > w.start, "{w:?}");
+            at = w.end;
+        }
+        assert!(at <= a.samples.len() as u64);
+        assert_eq!(a.cues[0].sample, a.words[3].start);
+        assert_eq!(a.cues[1].sample, a.samples.len() as u64);
+        // the pause is between "more." and "Done.", and is silent
+        let (from, to) = (a.words[8].end as usize, a.words[9].start as usize);
+        assert!(to - from >= 24_000, "{from}..{to}");
+        // cue markers change nothing that is heard
+        let plain = v.synthesize(&script.replace("[cue mid] ", "").replace(" [cue end]", ""), &Params::default()).unwrap();
+        assert_eq!(a.samples, plain.samples);
+        // the words are where the sound is: each has energy, the pause none
+        let loud = |r: std::ops::Range<usize>| a.samples[r].iter().fold(0f32, |m, x| m.max(x.abs()));
+        for w in &a.words {
+            assert!(loud(w.start as usize..w.end as usize) > 0.02, "{w:?}");
+        }
+        assert_eq!(loud(from + 12_000..from + 24_000), 0.0);
+    }
 }
