@@ -241,6 +241,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-arriraw"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-audiovivid"
 version = "0.10.0"
 dependencies = [
@@ -523,6 +530,7 @@ dependencies = [
  "cfa4-anc",
  "cfa4-ape",
  "cfa4-apv",
+ "cfa4-arriraw",
  "cfa4-audiovivid",
  "cfa4-auro",
  "cfa4-av1",

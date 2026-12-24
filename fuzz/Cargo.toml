@@ -106,6 +106,7 @@ cfa4-flic = { path = "../crates/flic" }
 cfa4-indeo = { path = "../crates/indeo" }
 cfa4-g729 = { path = "../crates/g729" }
 cfa4-mace = { path = "../crates/mace" }
+cfa4-arriraw = { path = "../crates/arriraw" }
 cfa4-truespeech = { path = "../crates/truespeech" }
 cfa4-ilbc = { path = "../crates/ilbc" }
 cfa4-musepack = { path = "../crates/musepack" }
@@ -770,6 +771,13 @@ bench = false
 [[bin]]
 name = "mace"
 path = "fuzz_targets/mace.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "arriraw"
+path = "fuzz_targets/arriraw.rs"
 test = false
 doc = false
 bench = false

@@ -119,6 +119,7 @@ cfa4-rawadapter = { path = "crates/rawadapter" }
 cfa4-redline = { path = "crates/redline" }
 cfa4-apv = { path = "crates/apv" }
 cfa4-dng = { path = "crates/dng" }
+cfa4-arriraw = { path = "crates/arriraw" }
 cfa4-g729 = { path = "crates/g729" }
 cfa4-mace = { path = "crates/mace" }
 cfa4-truespeech = { path = "crates/truespeech" }
