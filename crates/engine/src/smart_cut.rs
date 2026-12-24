@@ -500,7 +500,7 @@ fn start_single(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let body = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), body);
     s.jobs.push(job);
-    crate::background::start(s, id, crate::background::Need::interactive(256, 1), "cfa4-smart-cut", body)?;
+    std::thread::Builder::new().name("cfa4-smart-cut".into()).spawn(body).map_err(|e| EngineError::Other(e.to_string()))?;
     Ok(json!({"scope": "source", "job": id, "poll": "jobs.list", "cancel": "export.cancel"}))
 }
 

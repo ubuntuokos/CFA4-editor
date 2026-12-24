@@ -176,20 +176,3 @@ fn reexport_without_a_project_or_package_says_why_and_writes_nothing() {
     assert_eq!(entries.len(), 1, "only the original package: {entries:?}");
     let _ = std::fs::remove_dir_all(&dir);
 }
-
-/// TASK-CONTROL-CENTER T1: a DCP snapshot waits, and a cancelled one says so.
-#[test]
-fn a_snapshot_waits_for_the_task_queue() {
-    let dir = scratch("queued");
-    let (mut s, pkg) = exported(&dir);
-    let job = crate::background::starved::waits_cancels_and_runs(
-        &mut s,
-        "dcp.snapshot",
-        json!({"root": pkg.to_string_lossy(), "dest": dir.join("backup").to_string_lossy()}),
-    );
-    assert!(out(s.execute("dcp.repair.job", json!({"job": job})).unwrap())["manifestId"].is_string());
-    // the job cancelled while it waited is answered, not "running" for ever
-    let cancelled = job - 1;
-    assert!(s.execute("dcp.repair.job", json!({"job": cancelled})).unwrap_err().to_string().contains("cancelled"));
-    let _ = std::fs::remove_dir_all(&dir);
-}

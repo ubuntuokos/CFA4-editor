@@ -20,7 +20,7 @@ use cfa4_redline::locate::{Redline, find};
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, always, bad, checked_u32_p};
-use crate::{Result, Session};
+use crate::{EngineError, Result, Session};
 
 /// The output folders of the running import jobs: two jobs never write into the same folder.
 static OUT_DIRS: Mutex<BTreeSet<PathBuf>> = Mutex::new(BTreeSet::new());
@@ -197,8 +197,8 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
             None => Err(bad(CMD, "the job did not finish")),
         };
     }
+    std::thread::Builder::new().name("redline".into()).spawn(run_job).map_err(|e| EngineError::Other(e.to_string()))?;
     s.jobs.push(job);
-    crate::background::start(s, id, crate::background::Need::background(1024, 2), "redline", run_job)?;
     Ok(json!({"job": id, "output": out_dir.display().to_string()}))
 }
 

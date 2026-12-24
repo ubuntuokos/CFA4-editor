@@ -303,12 +303,3 @@ fn validate_fails_a_tampered_matroska_copy() {
         assert_eq!(v["passed"], false);
     }
 }
-
-/// TASK-CONTROL-CENTER T1: a background Stream Copy waits for its turn.
-#[test]
-fn a_stream_copy_waits_for_the_task_queue() {
-    let (mut s, src, dir) = setup("copy-queued");
-    let mut p = copy(&src, &dir.join("q.mp4"), json!({}));
-    p["wait"] = json!(false);
-    crate::background::starved::waits_cancels_and_runs(&mut s, "export.start", p);
-}

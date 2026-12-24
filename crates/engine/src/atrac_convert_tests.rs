@@ -119,12 +119,3 @@ fn bad_requests_are_errors() {
     assert!(s.execute(CMD, json!({"input": junk, "output": d.join("y.wav"), "wait": true})).is_err());
     assert!(!d.join("y.wav").exists());
 }
-
-/// TASK-CONTROL-CENTER T1: the converter waits for its turn.
-#[test]
-fn the_converter_waits_for_the_task_queue() {
-    let d = dir("queued");
-    let src = source_wav(&d, 2, 44_100);
-    let mut s = Session::default();
-    crate::background::starved::waits_cancels_and_runs(&mut s, CMD, json!({"input": src, "output": d.join("q.at3")}));
-}

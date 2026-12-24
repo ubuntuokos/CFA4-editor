@@ -244,16 +244,3 @@ fn user_profiles_are_saved_duplicated_listed_and_deleted() {
     assert!(crate::qc::load_profile(&s, "qc.run", Some("my-ffv1")).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
-
-/// TASK-CONTROL-CENTER T1: a QC check waits for its turn.
-#[test]
-fn a_qc_check_waits_for_the_task_queue() {
-    let (mut s, _) = session();
-    s.execute(
-        "file.exportMedia",
-        json!({"format":"h264", "path":"/work/q.mp4", "range":"custom", "startTime":0, "endTime":cfa4_time::TICKS_PER_SECOND, "wait":true}),
-    )
-    .unwrap();
-    crate::background::starved::waits_cancels_and_runs(&mut s, "qc.run", json!({"path":"/work/q.mp4"}));
-    assert!(s.qc.pending.is_empty());
-}

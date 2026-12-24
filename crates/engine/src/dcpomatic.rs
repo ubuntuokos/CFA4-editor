@@ -23,7 +23,7 @@ use cfa4_dcpomatic::{
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, always, bad, checked_u32_p};
-use crate::{Result, Session};
+use crate::{EngineError, Result, Session};
 
 /// The progress scale of a job: creating the film is the first 2 %, encoding the rest.
 const STEPS: u64 = 1000;
@@ -328,8 +328,9 @@ fn make_dcp(s: &mut Session, p: &Value) -> Result<Value> {
             None => Err(bad(CMD, "the job did not finish")),
         };
     }
+    // The job is listed only once its thread runs, so a failed start leaves no job without a runner.
+    std::thread::Builder::new().name("dcpomatic".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
     s.jobs.push(job);
-    crate::background::start(s, id, crate::background::Need::background(2048, 4), "dcpomatic", run)?;
     let mut out = json!({"job": id, "filmDir": film_dir});
     merge(&mut out, keep);
     Ok(out)

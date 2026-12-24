@@ -456,7 +456,7 @@ fn start_job(s: &mut Session, reads: Vec<ClipRead>, sp: SilenceParams, detector:
     };
     let work = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), work);
     s.jobs.push(job);
-    crate::background::start(s, id, crate::background::Need::interactive(512, 1), "cfa4-silence", work)?;
+    std::thread::Builder::new().name("cfa4-silence".into()).spawn(work).map_err(|e| EngineError::Other(e.to_string()))?;
     Ok(json!({"job": id, "clips": n, "skipped": skipped}))
 }
 
