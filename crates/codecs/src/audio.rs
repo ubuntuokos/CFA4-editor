@@ -217,7 +217,8 @@ fn vorbis_to_wav_order(channels: usize) -> Option<&'static [usize]> {
 /// surrounds, LFE): output channel → decoded channel, giving the WAV/SMPTE order (L R C LFE Ls Rs)
 /// used elsewhere, as the AC-3 decoder does and the AAC encoder's caller undoes on export. Only the
 /// unambiguous channel configurations 3–6, 11 (6.1: … LFE, back centre, sides) and 12 (7.1: … LFE,
-/// backs, sides); 1, 2, 7 and PCE layouts keep the decoded order.
+/// backs, sides); 1, 2, 7 and other PCE layouts keep the decoded order
+/// ([`cfa4_aac::AudioSpecificConfig::speaker_config`]).
 fn aac_to_wav_order(channel_config: u8) -> Option<&'static [usize]> {
     Some(match channel_config {
         3 => &[1, 2, 0],
@@ -447,7 +448,8 @@ impl PacketDecoder {
                 if let Some(up) = up {
                     out = up.process(out);
                 }
-                let out = reorder(out, aac_to_wav_order(dec.config().channel_config));
+                // a program config element that spells out a configuration has its speakers
+                let out = reorder(out, aac_to_wav_order(dec.config().speaker_config()));
                 self.channels = out.len();
                 return Ok(out);
             }
@@ -826,8 +828,9 @@ impl Upsample2x {
     }
 
     pub fn process(&mut self, input: Vec<Vec<f32>>) -> Vec<Vec<f32>> {
-        if self.hist.len() < input.len() {
-            self.hist.resize(input.len(), vec![0.0; 2 * UPSAMPLE_HALF]);
+        if self.hist.len() != input.len() {
+            // a new channel layout: the old history belongs to other speakers
+            self.hist = vec![vec![0.0; 2 * UPSAMPLE_HALF]; input.len()];
         }
         let m = UPSAMPLE_HALF;
         input
