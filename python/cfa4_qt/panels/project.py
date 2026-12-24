@@ -1156,7 +1156,7 @@ class BinView(QWidget):
         self.setObjectName(f"{prefix}.view")
 
         head = QHBoxLayout()
-        head.setContentsMargins(4, 0, 4, 0)
+        head.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.up = QToolButton(self)
         self.up.setObjectName(f"{prefix}.up")
         self.up.setText("⤴")
@@ -1178,7 +1178,7 @@ class BinView(QWidget):
         head.addWidget(self.menu_button)
 
         search = QHBoxLayout()
-        search.setContentsMargins(4, 0, 4, 0)
+        search.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.filter = QLineEdit(self)
         self.filter.setObjectName(f"{prefix}.search")
         self.filter.setPlaceholderText(tr("Search"))
@@ -1242,7 +1242,7 @@ class BinView(QWidget):
         self.icons.setMovement(QListWidget.Movement.Static)
         self.icons.setUniformItemSizes(True)
         self.icons.setWrapping(True)
-        self.icons.setSpacing(4)
+        self.icons.setSpacing(scale.px(4))
         self.icons.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.icons.setDragEnabled(True)
         self.icons.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
@@ -1284,7 +1284,7 @@ class BinView(QWidget):
         self.stack.addWidget(self.free_scroll)
 
         foot = QHBoxLayout()
-        foot.setContentsMargins(4, 0, 4, 0)
+        foot.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.view_buttons: dict[str, QToolButton] = {}
         for key, text, tip in (("list", "☰", N_("List View")), ("icon", "▦", N_("Icon View")), ("freeform", "⧉", N_("Freeform View"))):
             b = QToolButton(self)
@@ -1338,8 +1338,8 @@ class BinView(QWidget):
             foot.addWidget(b)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 2, 2, 2)
-        layout.setSpacing(3)
+        layout.setContentsMargins(scale.px(2), scale.px(2), scale.px(2), scale.px(2))
+        layout.setSpacing(scale.px(3))
         layout.addLayout(head)
         layout.addLayout(search)
         self.external_meta = QLabel(self)

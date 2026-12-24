@@ -143,8 +143,8 @@ class FxEditor(QDialog):
         self.setSizeGripEnabled(False)
         self.setObjectName("fxEditor")
         self.outer = QVBoxLayout(self)
-        self.outer.setContentsMargins(8, 8, 8, 8)
-        self.outer.setSpacing(6)
+        self.outer.setContentsMargins(scale.px(8), scale.px(8), scale.px(8), scale.px(8))
+        self.outer.setSpacing(scale.px(6))
         self.body: QWidget | None = None
         line = QFrame(self)
         line.setFrameShape(QFrame.Shape.HLine)
@@ -381,7 +381,7 @@ class FxEditor(QDialog):
             box.setFixedWidth(scale.px(150))
             v = QVBoxLayout(box)
             v.setContentsMargins(0, 0, 0, 0)
-            v.setSpacing(2)
+            v.setSpacing(scale.px(2))
             title = QLabel(fmt("Band {n}", n=b), box)
             f = title.font()
             f.setBold(True)
@@ -424,7 +424,7 @@ class FxEditor(QDialog):
             w.setFixedWidth(scale.px(330))
             v = QVBoxLayout(w)
             v.setContentsMargins(0, 0, 0, 0)
-            v.setSpacing(2)
+            v.setSpacing(scale.px(2))
             for it in items:
                 if it is None:
                     line = QFrame(w)
@@ -506,8 +506,8 @@ class FxSlider(QWidget):
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         h = QHBoxLayout(self)
-        h.setContentsMargins(self.TRACK_W + 6, 0, 0, 0)
-        h.setSpacing(4)
+        h.setContentsMargins(self.TRACK_W + scale.px(6), 0, 0, 0)
+        h.setSpacing(scale.px(4))
         # egui shows up to two decimals: whole numbers on wide ranges
         decimals = 0 if hi - lo >= 1000 else 1 if hi - lo >= 20 else 2
         self.spin = HotSpin(self, lo, hi, decimals, max((hi - lo) / 300.0, 0.01))

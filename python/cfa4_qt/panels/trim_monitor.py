@@ -195,8 +195,8 @@ class TrimMonitor(QWidget):
         self._frame_busy: dict[str, bool] = {"out": False, "in": False}
 
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(6, 4, 6, 4)
-        lay.setSpacing(2)
+        lay.setContentsMargins(scale.px(6), scale.px(4), scale.px(6), scale.px(4))
+        lay.setSpacing(scale.px(2))
         head = QHBoxLayout()
         self.out_name = QLabel("", self)
         self.out_name.setObjectName("trimMonitor.outName")
@@ -223,7 +223,7 @@ class TrimMonitor(QWidget):
         lay.addLayout(pics, 1)
 
         counters = QHBoxLayout()
-        counters.setContentsMargins(4, 0, 4, 0)
+        counters.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
 
         def counter(name: str) -> QLabel:
             label = QLabel("", self)
@@ -248,7 +248,7 @@ class TrimMonitor(QWidget):
         lay.addLayout(counters)
 
         bar = QHBoxLayout()
-        bar.setSpacing(4)
+        bar.setSpacing(scale.px(4))
         bar.addStretch(1)
         self.buttons: dict[str, QToolButton] = {}
         for key, tip, width in (

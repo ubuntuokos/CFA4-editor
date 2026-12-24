@@ -523,7 +523,7 @@ class ProjectManagerDialog(_Dialog):
             self.modes[key] = b
         self.preset_box = QWidget(self)
         self.preset_lay = QVBoxLayout(self.preset_box)
-        self.preset_lay.setContentsMargins(20, 0, 0, 0)
+        self.preset_lay.setContentsMargins(scale.px(20), 0, 0, 0)
         self.preset_group = QButtonGroup(self)
         self.lay.addWidget(self.preset_box)
         self.heading(N_("Options"))

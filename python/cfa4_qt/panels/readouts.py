@@ -329,7 +329,7 @@ class ProgressPanel(QWidget):
         self.list = QWidget(self)
         self.lay = QVBoxLayout(self.list)
         self.lay.setContentsMargins(0, 0, 0, 0)
-        self.lay.setSpacing(4)
+        self.lay.setSpacing(scale.px(4))
         self.empty_text = QLabel(tr("No background jobs."), self.list)
         self.empty_text.setObjectName("progress.empty")
         self.lay.addWidget(self.empty_text)
@@ -339,7 +339,7 @@ class ProgressPanel(QWidget):
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setWidget(self.list)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         layout.addWidget(self.finished)
         layout.addWidget(scroll, 1)
         self.rows: list[JobRow] = []

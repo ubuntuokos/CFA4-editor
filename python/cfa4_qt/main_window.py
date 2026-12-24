@@ -563,7 +563,7 @@ class MainWindow(QMainWindow):
         # egui's status bar: the tool's hint on the left, the running job and the engine on the right
         self.status_hint = QLabel(self)
         self.status_hint.setObjectName("status.hint")
-        self.status_hint.setContentsMargins(8, 0, 0, 0)
+        self.status_hint.setContentsMargins(scale.px(8), 0, 0, 0)
         self.statusBar().addWidget(self.status_hint, 1)
         self.job_status = JobStatus(self)
         self.job_status.cancel.connect(lambda jid: self.execute("jobs.cancel", {"job": jid}))
@@ -1452,8 +1452,8 @@ class MainWindow(QMainWindow):
             corner = QWidget(self.menuBar())
             corner.setObjectName("header")
             row = QHBoxLayout(corner)
-            row.setContentsMargins(0, 0, 4, 0)
-            row.setSpacing(2)
+            row.setContentsMargins(0, 0, scale.px(4), 0)
+            row.setSpacing(scale.px(2))
 
             def tool(name: str, text: str, tip: str, slot: Callable[[], object] | None = None) -> QToolButton:
                 b = QToolButton(corner)
@@ -1493,8 +1493,8 @@ class MainWindow(QMainWindow):
             corner = self.mode_corner = QWidget(self.menuBar())
             corner.setObjectName("header.modes")
             row = QHBoxLayout(corner)
-            row.setContentsMargins(4, 0, 8, 0)
-            row.setSpacing(2)
+            row.setContentsMargins(scale.px(4), 0, scale.px(8), 0)
+            row.setSpacing(scale.px(2))
             home = QToolButton(corner)
             home.setObjectName("header.home")
             home.setAutoRaise(True)

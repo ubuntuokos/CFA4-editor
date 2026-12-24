@@ -34,6 +34,7 @@ from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, SETTINGS, 
 from .settings_cameras import CAMERAS_PAGE
 from .settings_devices import LOG_LINES
 from .settings_overview import EXTRA_ROWS, Row
+from ..design import scale
 
 TABLETS_PAGE = "tablets"
 MIDI_PAGE = "midi"
@@ -218,7 +219,7 @@ class TabletPages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it."), dim=True))
         col.addWidget(_refresh(box, "settings.tablets.refresh", lambda: self.load(TABLETS_PAGE, refresh=True)), 0, Qt.AlignmentFlag.AlignLeft)
         col.addWidget(label(box, tr(TABLETS_TITLE), "settings.tablets.status", bold=True))
@@ -386,7 +387,7 @@ class MidiPages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages."), dim=True))
         col.addWidget(_refresh(box, "settings.midi.refresh", lambda: self.load(MIDI_PAGE, refresh=True)), 0, Qt.AlignmentFlag.AlignLeft)
         if self.surfaces is None:

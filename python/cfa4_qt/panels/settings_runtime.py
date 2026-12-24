@@ -23,6 +23,7 @@ from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QVBoxLayout, QWidget
 
 from .. import theme
 from ..i18n import N_, tr
+from ..design import scale
 
 RUNTIME_PAGE = "localAiRuntime"
 RUNTIME_TITLE = N_("Inference Runtime")
@@ -36,7 +37,7 @@ def runtime_page(parent: QWidget, label: Callable[..., QLabel], engine: Any = No
     box.setObjectName("settings.runtime")
     col = QVBoxLayout(box)
     col.setContentsMargins(0, 0, 0, 0)
-    col.setSpacing(10)
+    col.setSpacing(scale.px(10))
 
     warn = QFrame(box)
     warn.setFrameShape(QFrame.Shape.StyledPanel)
