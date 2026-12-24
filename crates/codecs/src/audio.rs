@@ -20,6 +20,10 @@ use crate::{CodecError, Result};
 #[path = "audio_panic_tests.rs"]
 mod panic_tests;
 
+#[cfg(test)]
+#[path = "audio_damage_tests.rs"]
+mod damage_tests;
+
 /// A decoder that unwound may have partially changed its state. Keep it quarantined, including
 /// across seeks, until its owner creates a fresh decoder. Ordinary decode errors remain retryable.
 struct SymphoniaDecoder {
@@ -898,6 +902,22 @@ fn latm_value(r: &mut cfa4_bitstream::BitReader<'_>) -> Option<u32> {
     r.read_bits(8 * n).ok()
 }
 
+/// The program config element `r` has reached inside a `StreamMuxConfig`'s `AudioSpecificConfig`,
+/// leaving the reader after it. The element aligns its comment to a byte of the
+/// `AudioSpecificConfig`, which may start at any bit of a LATM frame, and starts on such a byte
+/// itself: so the bits are lined up from here to read it.
+fn latm_program_config(r: &mut cfa4_bitstream::BitReader<'_>) -> Option<cfa4_aac::ProgramConfig> {
+    let mut rest = r.clone();
+    let mut lined_up = Vec::with_capacity(rest.bits_left() / 8);
+    while let Ok(b) = rest.read_bits(8) {
+        lined_up.push(b as u8);
+    }
+    let mut pce = cfa4_bitstream::BitReader::new(&lined_up);
+    let config = cfa4_aac::ProgramConfig::parse(&mut pce).ok()?;
+    r.skip(pce.position()).ok()?;
+    Some(config)
+}
+
 /// StreamMuxConfig after `audioMuxVersion`, leaving the reader after it.
 fn stream_mux_config(r: &mut cfa4_bitstream::BitReader<'_>) -> Option<LatmConfig> {
     let version = r.read_bits(1).ok()?;
@@ -915,9 +935,8 @@ fn stream_mux_config(r: &mut cfa4_bitstream::BitReader<'_>) -> Option<LatmConfig
     if sub_frames != 0 || programs != 0 || layers != 0 {
         return None;
     }
-    if version == 1 {
-        latm_value(r)?; // ascLen
-    }
+    let asc_len = if version == 1 { Some(latm_value(r)? as usize) } else { None };
+    let asc_start = r.position();
     // AudioSpecificConfig
     let aot = r.read_bits(5).ok()?;
     let sf = r.read_bits(4).ok()?;
@@ -930,6 +949,23 @@ fn stream_mux_config(r: &mut cfa4_bitstream::BitReader<'_>) -> Option<LatmConfig
     let _extension = r.read_bits(1).ok()?;
     if frame_length_flag != 0 || depends_on_core != 0 {
         return None;
+    }
+    let sample_rate = *AAC_RATES.get(sf as usize)?;
+    let (asc, channels) = if ch == 0 {
+        // the layout is in a program config element
+        let pce = latm_program_config(r)?;
+        let cfg = cfa4_aac::AudioSpecificConfig { pce: Some(pce), ..cfa4_aac::AudioSpecificConfig::lc(sf as u8, 0) };
+        let channels = u32::try_from(cfg.channels()).ok().filter(|&n| n > 0)?;
+        (cfg.to_bytes(), channels)
+    } else {
+        // `ch` is an index into ISO/IEC 14496-3 Table 1.19, not a count: 7 and 12 are eight
+        // channels, 11 is seven, and a reserved configuration has no layout
+        let channels = cfa4_aac::config_layout(ch as u8)?.iter().map(|e| e.0.channels() as u32).sum();
+        (asc_bytes(2, sf as u8, ch as u8), channels)
+    };
+    // what ascLen counts past the fields read here is fill
+    if let Some(len) = asc_len {
+        r.skip(len.saturating_sub(r.position() - asc_start)).ok()?;
     }
     let frame_length_type = r.read_bits(3).ok()?;
     if frame_length_type != 0 {
@@ -953,7 +989,7 @@ fn stream_mux_config(r: &mut cfa4_bitstream::BitReader<'_>) -> Option<LatmConfig
     if r.read_bits(1).ok()? == 1 {
         r.read_bits(8).ok()?; // crcCheckSum
     }
-    Some(LatmConfig { asc: asc_bytes(2, sf as u8, ch as u8), sample_rate: *AAC_RATES.get(sf as usize)?, channels: if ch == 0 { 2 } else { ch } })
+    Some(LatmConfig { asc, sample_rate, channels })
 }
 
 /// The configuration carried in a LOAS frame (`None` if it reuses an earlier one or is not
@@ -993,6 +1029,10 @@ pub fn latm_split(frame: &[u8], last: &mut Option<LatmConfig>) -> Option<(Vec<u8
         if b != 255 {
             break;
         }
+    }
+    // each payload byte is a byte of this frame: a longer claim is damage, and must not size a buffer
+    if len > frame.len() {
+        return None;
     }
     let mut payload = Vec::with_capacity(len);
     for _ in 0..len {
@@ -1097,8 +1137,16 @@ pub fn decode_dvd_lpcm(data: &[u8], channels: usize, bits: u32) -> Vec<Vec<f32>>
 
 /// Decode interleaved PCM bytes into planar f32.
 pub fn decode_pcm(data: &[u8], cfg: &cfa4_isobmff::PcmConfig) -> Vec<Vec<f32>> {
+    // the channel count comes from the file: never allocate a plane per claimed channel
+    if cfg.channels > cfa4_media::MAX_AUDIO_CHANNELS {
+        return Vec::new();
+    }
     let ch = cfg.channels.max(1) as usize;
     let bps = (cfg.bits as usize).div_ceil(8);
+    // an `ipcm` / `fpcm` entry may declare 0 bits: there is nothing to decode (and no divisor)
+    if bps == 0 {
+        return vec![Vec::new(); ch];
+    }
     let n = data.len() / (bps * ch);
     let mut out = vec![Vec::with_capacity(n); ch];
     for i in 0..n {
@@ -1565,6 +1613,15 @@ impl AudioFileSource {
             if samples.is_empty() {
                 samples = vec![Vec::new(); channels.len()];
             }
+            let have = samples.first().map_or(0, Vec::len);
+            // Symphonia's FLAC demuxer drops a frame whose checksum fails and resyncs on the next:
+            // the jump in the timestamps is the audio that was lost, and stays as silence.
+            let lost = if params.codec == CODEC_ID_FLAC { lost_frames(u64::try_from(pkt.pts.get()).unwrap_or(0), have as u64, track.num_frames) } else { 0 };
+            let add = channels.first().map_or(0, Vec::len).saturating_add(lost);
+            check_decoded_budget(have, add, samples.len())?;
+            for out in &mut samples {
+                out.resize(have.saturating_add(lost), 0.0);
+            }
             for (out, channel) in samples.iter_mut().zip(channels) {
                 out.extend(channel);
             }
@@ -1595,6 +1652,27 @@ impl AudioFileSource {
         };
         Ok(Self { info, rate, samples })
     }
+}
+
+/// The longest jump taken as lost audio in a FLAC file that declares no length.
+const MAX_UNDECLARED_GAP: u64 = 1 << 20;
+
+/// The frames lost before a packet stamped `pts` when `have` are decoded: never past the `declared`
+/// length of the stream, and without one a jump longer than any packet is not believed.
+fn lost_frames(pts: u64, have: u64, declared: Option<u64>) -> usize {
+    let lost = pts.saturating_sub(have);
+    let room = declared.filter(|&n| n > 0).map_or(MAX_UNDECLARED_GAP, |n| n.saturating_sub(have));
+    if lost <= room { usize::try_from(lost).unwrap_or(0) } else { 0 }
+}
+
+/// Whether `have` frames of `channels` channels plus `add` more stay within [`MAX_ADTS_SAMPLES`]:
+/// compact packets decode to blocks far larger than themselves, so a small file could otherwise
+/// exhaust memory.
+fn check_decoded_budget(have: usize, add: usize, channels: usize) -> Result<()> {
+    if have.saturating_add(add).saturating_mul(channels) > MAX_ADTS_SAMPLES {
+        return Err(CodecError::Unsupported("audio too long to decode into memory (over 4 GiB decoded): shorten or transcode it".into()));
+    }
+    Ok(())
 }
 
 /// The length of an ID3v2 tag at the start of `bytes` (0 without one): a 10-byte header, a
@@ -1757,21 +1835,21 @@ pub(crate) fn aac_units(bytes: &[u8]) -> Vec<(Vec<u8>, Vec<u8>)> {
 }
 
 /// AAC access units decoded with our AAC decoder (HE-AAC upsampled to its output rate), at most
-/// `max_units` of them: (output sample rate, planar samples). Units with another configuration
-/// than the first are skipped, and a unit that does not decode keeps its duration as silence.
+/// `max_units` of them: (output sample rate, planar samples). The stream's configuration is the
+/// one most of its first units share, so a damaged first header does not silence the file; a unit
+/// with another configuration, or one that does not decode, keeps its duration as silence.
 /// `Ok(None)` when nothing decodes; an error past [`MAX_ADTS_SAMPLES`].
 pub(crate) fn decode_aac_units(units: &[(Vec<u8>, Vec<u8>)], max_units: usize) -> Result<Option<(u32, Vec<Vec<f32>>)>> {
-    let Some(asc) = units.first().map(|f| f.0.clone()) else { return Ok(None) };
+    let head = units.get(..units.len().min(8)).unwrap_or_default();
+    // (`max_by_key` keeps the last of equals: searched backwards, the earliest unit wins a tie)
+    let Some(asc) = head.iter().rev().max_by_key(|u| head.iter().filter(|o| o.0 == u.0).count()).map(|u| u.0.clone()) else { return Ok(None) };
     let Some(rate) = aac_output_rate(&asc, units.iter().take(8).map(|f| f.1.as_slice())) else { return Ok(None) };
     let mut dec = PacketDecoder::aac(&asc, rate)?;
     let mut out: Vec<Vec<f32>> = Vec::new();
     let mut total = 0usize;
     let mut last = 0usize;
     for (cfg, payload) in units.iter().take(max_units) {
-        if *cfg != asc {
-            continue;
-        }
-        let decoded = dec.decode(payload, 0).ok().filter(|c| out.is_empty() || c.len() == out.len());
+        let decoded = (*cfg == asc).then(|| dec.decode(payload, 0).ok()).flatten().filter(|c| out.is_empty() || c.len() == out.len());
         match decoded {
             Some(c) if out.is_empty() => {
                 last = c.first().map_or(0, Vec::len);
