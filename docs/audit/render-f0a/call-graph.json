@@ -3705,6 +3705,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "media_watch.rs",
+   "name": "GrowingFiles"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "type",
    "module": "media_watch.rs",
    "name": "MediaScan"
