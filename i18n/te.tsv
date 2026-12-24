@@ -6908,3 +6908,17 @@ export.summary	Low	తక్కువ
 	Kernel driver	కెర్నెల్ డ్రైవర్
 	Reported by the hardware, not measured.	హార్డ్‌వేర్ తెలిపినది, కొలవబడలేదు.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	గుప్తీకరించిన Interop కంపోజిషన్‌లో ఉపశీర్షికలు గుప్తీకరించబడవు, ఎందుకంటే Interop ఉపశీర్షికలను గుప్తీకరించలేరు (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	ఈ కోడెక్‌ను ఎంచుకున్న కంటైనర్‌లో ఉంచలేము.
+	This container is not supported for copying.	ఈ కంటైనర్ కాపీ చేయడానికి మద్దతు లేదు.
+	This cut point cannot be copied without re-encoding.	ఈ కట్ పాయింట్‌ను మళ్లీ ఎన్‌కోడ్ చేయకుండా కాపీ చేయలేము.
+	The settings do not match the source.	సెట్టింగ్‌లు మూలంతో సరిపోలడం లేదు.
+	The source has invalid timestamps.	మూలానికి చెల్లని టైమ్‌స్టాంప్‌లు ఉన్నాయి.
+	This stream format cannot be copied unchanged.	ఈ స్ట్రీమ్ ఫార్మాట్‌ను మార్చకుండా కాపీ చేయలేము.
+	A bit-exact copy would need a change to the stream data.	బిట్-ఖచ్చితమైన కాపీకి స్ట్రీమ్ డేటాలో మార్పు అవసరమవుతుంది.
+	This change is not allowed in this copy mode.	ఈ కాపీ మోడ్‌లో ఈ మార్పు అనుమతించబడదు.
+	The bit-exact copy failed its check.	బిట్-ఖచ్చితమైన కాపీ తనిఖీలో విఫలమైంది.
+	The compatible copy failed its check.	అనుకూల కాపీ తనిఖీలో విఫలమైంది.
+	The source file changed during the copy.	కాపీ చేస్తున్నప్పుడు మూల ఫైల్ మారింది.
+	Reading or writing the file failed.	ఫైల్‌ను చదవడం లేదా రాయడం విఫలమైంది.
+	Copy cancelled.	కాపీ రద్దు చేయబడింది.
+	The output file could not be written safely.	అవుట్‌పుట్ ఫైల్‌ను సురక్షితంగా రాయలేకపోయాము.

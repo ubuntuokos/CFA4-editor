@@ -6963,3 +6963,17 @@ export.summary	Low	laag
 	Kernel driver	Kernelstuurprogramma
 	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Een versleutelde Interop-compositie heeft haar ondertitels onversleuteld, omdat Interop-ondertitels niet kunnen worden versleuteld (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Deze codec kan niet in de gekozen container.
+	This container is not supported for copying.	Deze container wordt niet ondersteund voor kopiëren.
+	This cut point cannot be copied without re-encoding.	Dit knippunt kan niet zonder hercoderen worden gekopieerd.
+	The settings do not match the source.	De instellingen komen niet overeen met de bron.
+	The source has invalid timestamps.	De bron heeft ongeldige tijdstempels.
+	This stream format cannot be copied unchanged.	Dit streamformaat kan niet ongewijzigd worden gekopieerd.
+	A bit-exact copy would need a change to the stream data.	Een bitexacte kopie zou een wijziging van de streamgegevens vereisen.
+	This change is not allowed in this copy mode.	Deze wijziging is in deze kopieermodus niet toegestaan.
+	The bit-exact copy failed its check.	De bitexacte kopie is niet door de controle gekomen.
+	The compatible copy failed its check.	De compatibele kopie is niet door de controle gekomen.
+	The source file changed during the copy.	Het bronbestand is tijdens het kopiëren gewijzigd.
+	Reading or writing the file failed.	Het bestand lezen of schrijven is mislukt.
+	Copy cancelled.	Kopiëren geannuleerd.
+	The output file could not be written safely.	Het uitvoerbestand kon niet veilig worden geschreven.

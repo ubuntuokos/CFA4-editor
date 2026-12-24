@@ -6968,3 +6968,17 @@
 	Kernel driver	Pilote du noyau
 	Reported by the hardware, not measured.	Indiqué par le matériel, non mesuré.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Une composition Interop chiffrée a ses sous-titres en clair, car les sous-titres Interop ne peuvent pas être chiffrés (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Ce codec ne peut pas aller dans le conteneur choisi.
+	This container is not supported for copying.	Ce conteneur n'est pas pris en charge pour la copie.
+	This cut point cannot be copied without re-encoding.	Ce point de coupe ne peut pas être copié sans réencodage.
+	The settings do not match the source.	Les réglages ne correspondent pas à la source.
+	The source has invalid timestamps.	La source contient des horodatages non valides.
+	This stream format cannot be copied unchanged.	Ce format de flux ne peut pas être copié sans modification.
+	A bit-exact copy would need a change to the stream data.	Une copie à l'identique exigerait de modifier les données du flux.
+	This change is not allowed in this copy mode.	Cette modification n'est pas autorisée dans ce mode de copie.
+	The bit-exact copy failed its check.	La copie à l'identique a échoué à sa vérification.
+	The compatible copy failed its check.	La copie compatible a échoué à sa vérification.
+	The source file changed during the copy.	Le fichier source a changé pendant la copie.
+	Reading or writing the file failed.	La lecture ou l'écriture du fichier a échoué.
+	Copy cancelled.	Copie annulée.
+	The output file could not be written safely.	Le fichier de sortie n'a pas pu être écrit en toute sécurité.

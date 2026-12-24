@@ -6957,3 +6957,17 @@
 	Kernel driver	커널 드라이버
 	Reported by the hardware, not measured.	하드웨어가 보고한 값이며 측정값이 아닙니다.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	암호화된 Interop 컴포지션의 자막은 암호화되지 않습니다. Interop 자막은 암호화할 수 없기 때문입니다(ISDCF Doc 14)
+	This codec cannot go into the chosen container.	이 코덱은 선택한 컨테이너에 넣을 수 없습니다.
+	This container is not supported for copying.	이 컨테이너는 복사를 지원하지 않습니다.
+	This cut point cannot be copied without re-encoding.	이 컷 지점은 다시 인코딩하지 않고는 복사할 수 없습니다.
+	The settings do not match the source.	설정이 원본과 일치하지 않습니다.
+	The source has invalid timestamps.	원본의 타임스탬프가 올바르지 않습니다.
+	This stream format cannot be copied unchanged.	이 스트림 형식은 변경 없이 복사할 수 없습니다.
+	A bit-exact copy would need a change to the stream data.	비트 단위로 동일한 복사본을 만들려면 스트림 데이터를 변경해야 합니다.
+	This change is not allowed in this copy mode.	이 변경은 이 복사 모드에서 허용되지 않습니다.
+	The bit-exact copy failed its check.	비트 단위 동일 복사본이 검사를 통과하지 못했습니다.
+	The compatible copy failed its check.	호환 복사본이 검사를 통과하지 못했습니다.
+	The source file changed during the copy.	복사하는 동안 원본 파일이 변경되었습니다.
+	Reading or writing the file failed.	파일을 읽거나 쓰지 못했습니다.
+	Copy cancelled.	복사가 취소되었습니다.
+	The output file could not be written safely.	출력 파일을 안전하게 쓰지 못했습니다.

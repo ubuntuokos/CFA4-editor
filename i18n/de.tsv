@@ -6984,3 +6984,17 @@
 	Kernel driver	Kerneltreiber
 	Reported by the hardware, not measured.	Von der Hardware gemeldet, nicht gemessen.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Eine verschlüsselte Interop-Composition hat ihre Untertitel im Klartext, weil Interop-Untertitel nicht verschlüsselt werden können (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Dieser Codec kann nicht in den gewählten Container.
+	This container is not supported for copying.	Dieser Container wird für das Kopieren nicht unterstützt.
+	This cut point cannot be copied without re-encoding.	Diese Schnittstelle lässt sich nicht ohne Neukodierung kopieren.
+	The settings do not match the source.	Die Einstellungen passen nicht zur Quelle.
+	The source has invalid timestamps.	Die Quelle hat ungültige Zeitstempel.
+	This stream format cannot be copied unchanged.	Dieses Datenstromformat lässt sich nicht unverändert kopieren.
+	A bit-exact copy would need a change to the stream data.	Eine bitgenaue Kopie würde eine Änderung der Datenstromdaten erfordern.
+	This change is not allowed in this copy mode.	Diese Änderung ist in diesem Kopiermodus nicht erlaubt.
+	The bit-exact copy failed its check.	Die bitgenaue Kopie hat die Prüfung nicht bestanden.
+	The compatible copy failed its check.	Die kompatible Kopie hat die Prüfung nicht bestanden.
+	The source file changed during the copy.	Die Quelldatei hat sich während des Kopierens geändert.
+	Reading or writing the file failed.	Lesen oder Schreiben der Datei ist fehlgeschlagen.
+	Copy cancelled.	Kopieren abgebrochen.
+	The output file could not be written safely.	Die Ausgabedatei konnte nicht sicher geschrieben werden.

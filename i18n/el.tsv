@@ -6965,3 +6965,17 @@ export.summary	Low	χαμηλή
 	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
 	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Μια κρυπτογραφημένη σύνθεση Interop έχει τους υπότιτλους σε καθαρό κείμενο, επειδή οι υπότιτλοι Interop δεν μπορούν να κρυπτογραφηθούν (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Αυτός ο κωδικοποιητής δεν μπορεί να μπει στο επιλεγμένο κοντέινερ.
+	This container is not supported for copying.	Αυτό το κοντέινερ δεν υποστηρίζεται για αντιγραφή.
+	This cut point cannot be copied without re-encoding.	Αυτό το σημείο κοπής δεν μπορεί να αντιγραφεί χωρίς επανακωδικοποίηση.
+	The settings do not match the source.	Οι ρυθμίσεις δεν ταιριάζουν με την πηγή.
+	The source has invalid timestamps.	Η πηγή έχει μη έγκυρες χρονοσφραγίδες.
+	This stream format cannot be copied unchanged.	Αυτή η μορφή ροής δεν μπορεί να αντιγραφεί αναλλοίωτη.
+	A bit-exact copy would need a change to the stream data.	Ένα ακριβές κατά bit αντίγραφο θα απαιτούσε αλλαγή των δεδομένων της ροής.
+	This change is not allowed in this copy mode.	Αυτή η αλλαγή δεν επιτρέπεται σε αυτή τη λειτουργία αντιγραφής.
+	The bit-exact copy failed its check.	Το ακριβές κατά bit αντίγραφο απέτυχε στον έλεγχο.
+	The compatible copy failed its check.	Το συμβατό αντίγραφο απέτυχε στον έλεγχο.
+	The source file changed during the copy.	Το αρχείο προέλευσης άλλαξε κατά την αντιγραφή.
+	Reading or writing the file failed.	Η ανάγνωση ή η εγγραφή του αρχείου απέτυχε.
+	Copy cancelled.	Η αντιγραφή ακυρώθηκε.
+	The output file could not be written safely.	Το αρχείο εξόδου δεν μπόρεσε να γραφτεί με ασφάλεια.

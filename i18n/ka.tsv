@@ -6966,3 +6966,17 @@ export.summary	Low	დაბალი
 	Kernel driver	ბირთვის დრაივერი
 	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	დაშიფრულ Interop კომპოზიციას სუბტიტრები დაუშიფრავი აქვს, რადგან Interop სუბტიტრების დაშიფვრა შეუძლებელია (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	ამ კოდეკის არჩეულ კონტეინერში ჩადება შეუძლებელია.
+	This container is not supported for copying.	ეს კონტეინერი კოპირებისთვის მხარდაჭერილი არ არის.
+	This cut point cannot be copied without re-encoding.	ამ ჭრის წერტილის კოპირება ხელახალი კოდირების გარეშე შეუძლებელია.
+	The settings do not match the source.	პარამეტრები წყაროს არ ემთხვევა.
+	The source has invalid timestamps.	წყაროს დროის ანაბეჭდები არასწორია.
+	This stream format cannot be copied unchanged.	ამ ნაკადის ფორმატის უცვლელად კოპირება შეუძლებელია.
+	A bit-exact copy would need a change to the stream data.	ბიტი-ბიტზე იდენტური ასლისთვის ნაკადის მონაცემების შეცვლა დაგჭირდებოდა.
+	This change is not allowed in this copy mode.	ეს ცვლილება ამ კოპირების რეჟიმში დაშვებული არ არის.
+	The bit-exact copy failed its check.	ბიტი-ბიტზე იდენტურმა ასლმა შემოწმება ვერ გაიარა.
+	The compatible copy failed its check.	თავსებადმა ასლმა შემოწმება ვერ გაიარა.
+	The source file changed during the copy.	წყაროს ფაილი კოპირებისას შეიცვალა.
+	Reading or writing the file failed.	ფაილის წაკითხვა ან ჩაწერა ვერ მოხერხდა.
+	Copy cancelled.	კოპირება გაუქმდა.
+	The output file could not be written safely.	გამოსატანი ფაილის უსაფრთხოდ ჩაწერა ვერ მოხერხდა.

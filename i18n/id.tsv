@@ -6971,3 +6971,17 @@
 	Kernel driver	Driver kernel
 	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Komposisi Interop terenkripsi memiliki subtitel tanpa enkripsi, karena subtitel Interop tidak dapat dienkripsi (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Kodek ini tidak dapat dimasukkan ke wadah yang dipilih.
+	This container is not supported for copying.	Wadah ini tidak didukung untuk penyalinan.
+	This cut point cannot be copied without re-encoding.	Titik potong ini tidak dapat disalin tanpa pengodean ulang.
+	The settings do not match the source.	Pengaturan tidak cocok dengan sumber.
+	The source has invalid timestamps.	Sumber memiliki stempel waktu yang tidak valid.
+	This stream format cannot be copied unchanged.	Format aliran ini tidak dapat disalin tanpa perubahan.
+	A bit-exact copy would need a change to the stream data.	Salinan identik bit demi bit memerlukan perubahan pada data aliran.
+	This change is not allowed in this copy mode.	Perubahan ini tidak diizinkan dalam mode penyalinan ini.
+	The bit-exact copy failed its check.	Salinan identik bit demi bit gagal dalam pemeriksaan.
+	The compatible copy failed its check.	Salinan kompatibel gagal dalam pemeriksaan.
+	The source file changed during the copy.	Berkas sumber berubah selama penyalinan.
+	Reading or writing the file failed.	Gagal membaca atau menulis berkas.
+	Copy cancelled.	Penyalinan dibatalkan.
+	The output file could not be written safely.	Berkas keluaran tidak dapat ditulis dengan aman.

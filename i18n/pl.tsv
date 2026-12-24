@@ -6963,3 +6963,17 @@ export.summary	Low	niska
 	Kernel driver	Sterownik jądra
 	Reported by the hardware, not measured.	Zgłoszone przez sprzęt, niemierzone.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Zaszyfrowana kompozycja Interop ma napisy niezaszyfrowane, ponieważ napisów Interop nie można szyfrować (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Ten kodek nie może trafić do wybranego kontenera.
+	This container is not supported for copying.	Ten kontener nie jest obsługiwany przy kopiowaniu.
+	This cut point cannot be copied without re-encoding.	Tego punktu cięcia nie można skopiować bez ponownego kodowania.
+	The settings do not match the source.	Ustawienia nie pasują do źródła.
+	The source has invalid timestamps.	Źródło ma nieprawidłowe znaczniki czasu.
+	This stream format cannot be copied unchanged.	Tego formatu strumienia nie można skopiować bez zmian.
+	A bit-exact copy would need a change to the stream data.	Kopia bit w bit wymagałaby zmiany danych strumienia.
+	This change is not allowed in this copy mode.	Ta zmiana nie jest dozwolona w tym trybie kopiowania.
+	The bit-exact copy failed its check.	Kopia bit w bit nie przeszła kontroli.
+	The compatible copy failed its check.	Kopia zgodna nie przeszła kontroli.
+	The source file changed during the copy.	Plik źródłowy zmienił się podczas kopiowania.
+	Reading or writing the file failed.	Odczyt lub zapis pliku nie powiódł się.
+	Copy cancelled.	Kopiowanie anulowane.
+	The output file could not be written safely.	Nie udało się bezpiecznie zapisać pliku wyjściowego.

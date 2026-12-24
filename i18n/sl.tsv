@@ -6966,3 +6966,17 @@ export.summary	Low	nizka
 	Kernel driver	Gonilnik jedra
 	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana kompozicija Interop ima podnapise nešifrirane, ker podnapisov Interop ni mogoče šifrirati (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Tega kodeka ni mogoče dati v izbrani vsebnik.
+	This container is not supported for copying.	Ta vsebnik ni podprt za kopiranje.
+	This cut point cannot be copied without re-encoding.	Te točke reza ni mogoče kopirati brez ponovnega kodiranja.
+	The settings do not match the source.	Nastavitve se ne ujemajo z virom.
+	The source has invalid timestamps.	Vir ima neveljavne časovne žige.
+	This stream format cannot be copied unchanged.	Te oblike toka ni mogoče kopirati nespremenjene.
+	A bit-exact copy would need a change to the stream data.	Bitno enaka kopija bi zahtevala spremembo podatkov toka.
+	This change is not allowed in this copy mode.	Ta sprememba v tem načinu kopiranja ni dovoljena.
+	The bit-exact copy failed its check.	Bitno enaka kopija ni prestala preverjanja.
+	The compatible copy failed its check.	Združljiva kopija ni prestala preverjanja.
+	The source file changed during the copy.	Izvorna datoteka se je med kopiranjem spremenila.
+	Reading or writing the file failed.	Branje ali pisanje datoteke ni uspelo.
+	Copy cancelled.	Kopiranje preklicano.
+	The output file could not be written safely.	Izhodne datoteke ni bilo mogoče varno zapisati.

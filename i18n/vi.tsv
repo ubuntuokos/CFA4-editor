@@ -6963,3 +6963,17 @@ export.summary	Low	thấp
 	Kernel driver	Trình điều khiển nhân
 	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Một composition Interop được mã hóa có phụ đề không mã hóa, vì phụ đề Interop không thể mã hóa (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Bộ mã hóa này không thể đưa vào vùng chứa đã chọn.
+	This container is not supported for copying.	Vùng chứa này không được hỗ trợ để sao chép.
+	This cut point cannot be copied without re-encoding.	Điểm cắt này không thể sao chép mà không mã hóa lại.
+	The settings do not match the source.	Các thiết lập không khớp với nguồn.
+	The source has invalid timestamps.	Nguồn có dấu thời gian không hợp lệ.
+	This stream format cannot be copied unchanged.	Định dạng luồng này không thể sao chép nguyên trạng.
+	A bit-exact copy would need a change to the stream data.	Bản sao giống hệt từng bit sẽ cần thay đổi dữ liệu luồng.
+	This change is not allowed in this copy mode.	Thay đổi này không được phép ở chế độ sao chép này.
+	The bit-exact copy failed its check.	Bản sao giống hệt từng bit không vượt qua bước kiểm tra.
+	The compatible copy failed its check.	Bản sao tương thích không vượt qua bước kiểm tra.
+	The source file changed during the copy.	Tệp nguồn đã thay đổi trong lúc sao chép.
+	Reading or writing the file failed.	Đọc hoặc ghi tệp không thành công.
+	Copy cancelled.	Đã hủy sao chép.
+	The output file could not be written safely.	Không thể ghi tệp đầu ra một cách an toàn.

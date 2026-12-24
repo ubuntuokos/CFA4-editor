@@ -6965,3 +6965,17 @@ export.summary	Low	matala
 	Kernel driver	Ytimen ajuri
 	Reported by the hardware, not measured.	Laitteiston ilmoittama, ei mitattu.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Salatun Interop-kompositio sisältää tekstitykset salaamattomina, koska Interop-tekstityksiä ei voi salata (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Tätä koodekkia ei voi laittaa valittuun säilöön.
+	This container is not supported for copying.	Tätä säiliötä ei tueta kopioinnissa.
+	This cut point cannot be copied without re-encoding.	Tätä leikkauskohtaa ei voi kopioida ilman uudelleenkoodausta.
+	The settings do not match the source.	Asetukset eivät vastaa lähdettä.
+	The source has invalid timestamps.	Lähteen aikaleimat ovat virheellisiä.
+	This stream format cannot be copied unchanged.	Tätä virtamuotoa ei voi kopioida muuttamattomana.
+	A bit-exact copy would need a change to the stream data.	Bitintarkka kopio vaatisi virran tietojen muuttamista.
+	This change is not allowed in this copy mode.	Tämä muutos ei ole sallittu tässä kopiointitilassa.
+	The bit-exact copy failed its check.	Bitintarkka kopio ei läpäissyt tarkistusta.
+	The compatible copy failed its check.	Yhteensopiva kopio ei läpäissyt tarkistusta.
+	The source file changed during the copy.	Lähdetiedosto muuttui kopioinnin aikana.
+	Reading or writing the file failed.	Tiedoston lukeminen tai kirjoittaminen epäonnistui.
+	Copy cancelled.	Kopiointi peruttu.
+	The output file could not be written safely.	Tulostiedostoa ei voitu kirjoittaa turvallisesti.

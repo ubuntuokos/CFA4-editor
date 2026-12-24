@@ -6963,3 +6963,17 @@ export.summary	Low	низак
 	Kernel driver	Драјвер језгра
 	Reported by the hardware, not measured.	Пријавио хардвер, није измерено.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрована Interop композиција има титлове нешифроване јер се Interop титлови не могу шифровати (ISDCF Doc 14)
+	This codec cannot go into the chosen container.	Овај кодек не може у изабрани контејнер.
+	This container is not supported for copying.	Овај контејнер није подржан за копирање.
+	This cut point cannot be copied without re-encoding.	Ова тачка реза не може се копирати без поновног кодирања.
+	The settings do not match the source.	Подешавања се не поклапају са извором.
+	The source has invalid timestamps.	Извор има неважеће временске ознаке.
+	This stream format cannot be copied unchanged.	Овај формат тока не може се копирати непромењен.
+	A bit-exact copy would need a change to the stream data.	Копија бит по бит захтевала би промену података тока.
+	This change is not allowed in this copy mode.	Ова промена није дозвољена у овом режиму копирања.
+	The bit-exact copy failed its check.	Копија бит по бит није прошла проверу.
+	The compatible copy failed its check.	Компатибилна копија није прошла проверу.
+	The source file changed during the copy.	Изворна датотека се променила током копирања.
+	Reading or writing the file failed.	Читање или писање датотеке није успело.
+	Copy cancelled.	Копирање је отказано.
+	The output file could not be written safely.	Излазна датотека није могла бити безбедно записана.
