@@ -73,7 +73,11 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("video.scan", "picture", "Declared field order against measured combing (interlaced or progressive)"),
     findings("video.black", "picture", "Black or blank frames"),
     findings("video.frozen", "picture", "Frozen picture (the same picture held for two seconds or more)"),
-    findings("video.flash", "picture", "Flash pre-screen (more than 3 general flashes in a second; information, not certification)"),
+    findings(
+        "video.flash",
+        "picture",
+        "Flash pre-screen (more than 3 general, area-weighted or red flashes in a second, regular stripe patterns; information, not certification)",
+    ),
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
     value("video.referenceSsim", "picture", "SSIM of export frames against preview references", "SSIM"),

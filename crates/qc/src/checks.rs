@@ -855,15 +855,38 @@ fn video_flash(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
         Ok(p) => p,
         Err(r) => return *r,
     };
-    let (ev, dropped) = events(&picture::flash_findings(&p.flash_runs), c.rate, true, "");
-    let more = p.flash_runs_total.saturating_sub(p.flash_runs.len() as u64);
-    let mut r = judged(id, spec, Status::Warn, ev, dropped.saturating_add(more));
+    let parts: [(Findings, &str, u64); 4] = [
+        (picture::flash_findings(&p.flash_runs), "", p.flash_runs_total.saturating_sub(p.flash_runs.len() as u64)),
+        (picture::flash_findings(&p.area_flash_runs), "area-weighted: ", p.area_flash_runs_total.saturating_sub(p.area_flash_runs.len() as u64)),
+        (picture::flash_findings(&p.red_flash_runs), "red: ", p.red_flash_runs_total.saturating_sub(p.red_flash_runs.len() as u64)),
+        (picture::pattern_findings(&p.pattern_runs), "pattern: ", p.pattern_runs_total.saturating_sub(p.pattern_runs.len() as u64)),
+    ];
+    let (mut ev, mut dropped) = (Vec::new(), 0u64);
+    for (list, prefix, more) in &parts {
+        let (e, d) = events(list, c.rate, true, prefix);
+        ev.extend(e);
+        dropped = dropped.saturating_add(d).saturating_add(*more);
+    }
+    let mut r = judged(id, spec, Status::Warn, ev, dropped);
     r.detail.insert("flashes".into(), json!(p.flash_total));
     r.detail.insert("flashRuns".into(), json!(p.flash_runs_total));
+    r.detail.insert("areaFlashes".into(), json!(p.area_flash_total));
+    r.detail.insert("areaFlashRuns".into(), json!(p.area_flash_runs_total));
+    r.detail.insert("redFlashes".into(), json!(p.red_flash_total));
+    r.detail.insert("redFlashRuns".into(), json!(p.red_flash_runs_total));
+    r.detail.insert("patternRuns".into(), json!(p.pattern_runs_total));
     r.detail.insert("swing".into(), json!(crate::flash::SWING));
     r.detail.insert("darkLimit".into(), json!(crate::flash::DARK));
     r.detail.insert("maxFlashesPerSecond".into(), json!(crate::flash::MAX_FLASHES));
-    r.detail.insert("scope".into(), json!("pre-screen of general flashes on the whole picture (ITU-R BT.1702 style); not a certification"));
+    r.detail.insert("areaShare".into(), json!(crate::flash::AREA));
+    r.detail.insert("redSwing".into(), json!(crate::flash::RED_SWING));
+    r.detail.insert("redShare".into(), json!(crate::flash::RED_SHARE));
+    r.detail.insert("patternPairs".into(), json!(crate::flash::PATTERN_PAIRS));
+    r.detail.insert("patternMinMs".into(), json!(crate::flash::PATTERN_MIN_MS));
+    r.detail.insert(
+        "scope".into(),
+        json!("pre-screen on the whole picture and on a 64x36 colour grid: general, area-weighted and saturated-red flashes and stripe patterns (ITU-R BT.1702 style); not a certification"),
+    );
     r
 }
 
