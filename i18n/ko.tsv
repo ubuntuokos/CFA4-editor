@@ -6504,6 +6504,7 @@
 	Object	객체
 	Pause	일시 정지
 	Resume	다시 시작
+	This job cannot be paused.	이 작업은 일시 중지할 수 없습니다.
 	Skill	스킬
 	Step	단계
 	Apply this edit plan?	이 편집 계획을 적용하시겠습니까?

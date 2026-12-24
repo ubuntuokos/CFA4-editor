@@ -6737,6 +6737,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Object	Objektum
 	Pause	Szünet
 	Resume	Folytatás
+	This job cannot be paused.	Ez a feladat nem szüneteltethető.
 	Skill	Készség
 	Step	Lépés
 	Apply this edit plan?	Alkalmazza ezt a szerkesztési tervet?

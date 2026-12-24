@@ -86,10 +86,18 @@ def _cancel(cmd: str, params: dict[str, Any]) -> list[tuple[str, str, str, str, 
     return [("cancel", tr("Cancel"), "✕", cmd, params)]
 
 
+NOT_PAUSABLE = N_("This job cannot be paused.")
+
+
 def _hold(job: dict[str, Any], paused: bool) -> list[tuple[str, str, str, str, dict[str, Any]]]:
     """The pause or resume action of a job the engine can hold (``pausable``; ``render.pause`` /
-    ``render.resume``), else none."""
-    if job.get("pausable") is not True:
+    ``render.resume``). A job the engine says it cannot hold (``pausable`` is ``False``) gets a
+    disabled Pause that carries the reason (empty command, ``{"disabled": reason}``), so the user
+    learns before the click, not from an error after it; an engine that does not tell gets none."""
+    pausable = job.get("pausable")
+    if pausable is False:
+        return [("pause", tr("Pause"), "⏸", "", {"disabled": tr(NOT_PAUSABLE)})]
+    if pausable is not True:
         return []
     if paused:
         return [("resume", tr("Resume"), "▶", "render.resume", {"job": job.get("id")})]
@@ -373,7 +381,14 @@ class TaskManagerPanel(QWidget):
             b.setAutoRaise(True)
             b.setToolTip(label)
             b.setAccessibleName(f"{label}: {r['name']}")
-            b.clicked.connect(lambda _c=False, cmd=cmd, params=params: self._act(cmd, params))
+            if not cmd:
+                # an action the engine says is not possible: shown disabled, with the reason
+                reason = str(params.get("disabled") or "")
+                b.setEnabled(False)
+                b.setToolTip(f"{label}: {reason}" if reason else label)
+                b.setAccessibleDescription(reason)
+            else:
+                b.clicked.connect(lambda _c=False, cmd=cmd, params=params: self._act(cmd, params))
             lay.addWidget(b)
         lay.addStretch(1)
         self.tree.setItemWidget(item, ACTION_COL, cell)

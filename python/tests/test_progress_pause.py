@@ -53,3 +53,29 @@ def test_the_buttons_send_the_render_commands(qapp: QApplication) -> None:
     panel.set_jobs([_job(pausable=True, paused=True)])
     panel.rows[0].hold.click()
     assert sent == [("render.pause", {"job": 7}), ("render.resume", {"job": 7})]
+
+
+def test_a_job_the_engine_says_cannot_hold_shows_a_disabled_pause_with_the_reason(qapp: QApplication) -> None:
+    """N-4: ``pausable: false`` is told before the click: the button is there, disabled, and says why;
+    a click sends nothing."""
+    panel = ProgressPanel()
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda cmd, params: sent.append((cmd, params)))
+    panel.set_jobs([_job(pausable=False)])
+    hold = panel.rows[0].hold
+    assert not hold.isHidden() and not hold.isEnabled()
+    assert hold.objectName() == "progress.pause.7"
+    assert "cannot be paused" in hold.toolTip() or "szüneteltet" in hold.toolTip()
+    assert hold.accessibleDescription() != ""
+    hold.click()
+    assert sent == []
+    # the same row, once the engine says it can: enabled, no reason
+    panel.set_jobs([_job(pausable=True, paused=False)])
+    hold = panel.rows[0].hold
+    assert hold.isEnabled() and hold.accessibleDescription() == ""
+    # a finished job shows no hold button at all, and a non-boolean answer counts as not told
+    row = JobRow()
+    row.set_job(_job(pausable=False, finished=True))
+    assert row.hold.isHidden()
+    row.set_job(_job(pausable="no"))
+    assert row.hold.isHidden()

@@ -6512,6 +6512,7 @@ export.summary	Low	nizak
 	Object	Objekat
 	Pause	Pauziraj
 	Resume	Nastavi
+	This job cannot be paused.	Ovaj posao se ne može pauzirati.
 	Skill	Veština
 	Step	Korak
 	Apply this edit plan?	Primeniti ovaj plan montaže?

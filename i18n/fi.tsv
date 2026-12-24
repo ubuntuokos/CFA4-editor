@@ -6512,6 +6512,7 @@ export.summary	Low	matala
 	Object	Objekti
 	Pause	Keskeytä
 	Resume	Jatka
+	This job cannot be paused.	Tätä työtä ei voi keskeyttää.
 	Skill	Taito
 	Step	Vaihe
 	Apply this edit plan?	Otetaanko tämä muokkaussuunnitelma käyttöön?

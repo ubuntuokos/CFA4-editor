@@ -6513,6 +6513,7 @@ export.summary	Low	დაბალი
 	Object	ობიექტი
 	Pause	პაუზა
 	Resume	გაგრძელება
+	This job cannot be paused.	ამ დავალების პაუზაზე დაყენება შეუძლებელია.
 	Skill	უნარი
 	Step	ნაბიჯი
 	Apply this edit plan?	გამოვიყენოთ ეს რედაქტირების გეგმა?

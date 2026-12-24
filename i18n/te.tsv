@@ -6456,6 +6456,7 @@ export.summary	Low	తక్కువ
 	Object	వస్తువు
 	Pause	పాజ్
 	Resume	కొనసాగించు
+	This job cannot be paused.	ఈ పనిని పాజ్ చేయడం సాధ్యం కాదు.
 	Skill	నైపుణ్యం
 	Step	దశ
 	Apply this edit plan?	ఈ ఎడిట్ ప్లాన్‌ను వర్తింపజేయాలా?

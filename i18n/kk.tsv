@@ -6512,6 +6512,7 @@ export.summary	Low	төмен
 	Object	Нысан
 	Pause	Кідірту
 	Resume	Жалғастыру
+	This job cannot be paused.	Бұл тапсырманы кідіртуге болмайды.
 	Skill	Дағды
 	Step	Қадам
 	Apply this edit plan?	Осы өңдеу жоспарын қолдану керек пе?
