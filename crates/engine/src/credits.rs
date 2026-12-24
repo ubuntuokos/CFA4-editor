@@ -27,7 +27,7 @@
 //!   hand; `graphics.credits.refresh` applies the accepted changes, keeps the hand edits whose
 //!   block is unchanged, and replaces the pages in place, as one undo step.
 
-use cfa4_credits::doc::{CreditsDoc, SourceRef};
+use cfa4_credits::doc::{CreditsDoc, ManualEdit, SourceRef};
 use cfa4_credits::layout::{Frame, Measure};
 use cfa4_credits::{Laid, Styling};
 use cfa4_geom::Vec2;
@@ -569,7 +569,8 @@ fn place_pages(
 ) -> Result<(Vec<Value>, Tick)> {
     let rate = s.sequence_rate();
     let (frame_w, frame_h) = s.active_sequence().map(|q| (f64::from(q.settings.width), f64::from(q.settings.height))).unwrap_or((1920.0, 1080.0));
-    let doc_text = doc.to_compact();
+    // without its hand edits: those of placed pages live on the timeline
+    let doc_text = CreditsDoc { edits: Vec::new(), ..doc.clone() }.to_compact();
     let mut t = start;
     let mut placed = Vec::new();
     let mut items: Vec<(std::path::PathBuf, ItemId)> = Vec::new();
@@ -887,10 +888,49 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
     let t = crate::commands::time_p(s, p, "").unwrap_or_else(|| s.playhead());
     // one undo step, and nothing left behind if a page cannot be placed
     let track = u64_p(p, "track");
-    let out = s.edit_group("Import Credits", |s| place_pages(s, CMD, "Import Credits", l, &doc, base, t, track, &Vec::new()))?;
+    let (overrides, lost) = doc_overrides(&doc, &l);
+    let out = s.edit_group("Import Credits", |s| place_pages(s, CMD, "Import Credits", l, &doc, base, t, track, &overrides))?;
     s.state.graphic_layers.clear();
     let group = out.0.first().and_then(|v| v["clip"].as_u64());
-    Ok(json!({"clips": out.0, "end": out.1.0, "group": group, "sheet": info.chosen, "warnings": warnings}))
+    Ok(json!({
+        "clips": out.0, "end": out.1.0, "group": group, "sheet": info.chosen, "warnings": warnings,
+        "keptEdits": overrides.len(), "lostEdits": lost,
+    }))
+}
+
+/// The layers of laid-out pages by key.
+fn keyed_layers(l: &Laid) -> Vec<(&str, &EffectInstance)> {
+    l.pages
+        .iter()
+        .flat_map(|pg| {
+            pg.layers.iter().filter_map(|e| {
+                let uid = cfa4_project::gtemplate::layer_uid(e);
+                pg.keys.iter().find(|(u, _)| *u == uid).map(|(_, k)| (k.as_str(), e))
+            })
+        })
+        .collect()
+}
+
+/// A document's hand edits as overrides of the laid-out pages `l`, and how many were left out (no
+/// layer of their key any more, or a layer of another kind). The layer as generated is the base
+/// only when it is the one the edit was made on; otherwise the user's layer is taken whole.
+fn doc_overrides(doc: &CreditsDoc, l: &Laid) -> (Overrides, usize) {
+    let generated = keyed_layers(l);
+    let mut out: Overrides = Vec::new();
+    let mut lost = 0usize;
+    for ed in doc.edits.iter().take(cfa4_credits::doc::MAX_EDITS) {
+        let Some((_, g)) = generated.iter().find(|(k, _)| !ed.key.is_empty() && *k == ed.key) else {
+            lost += 1;
+            continue;
+        };
+        if g.effect != ed.layer.effect || out.iter().any(|(k, _, _)| *k == ed.key) {
+            lost += 1;
+            continue;
+        }
+        let base = (ed.base != 0 && cfa4_credits::doc::layer_fingerprint(g) == ed.base).then(|| (*g).clone());
+        out.push((ed.key.clone(), ed.layer.clone(), base));
+    }
+    (out, lost)
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -945,12 +985,23 @@ fn save(s: &mut Session, p: &Value) -> Result<Value> {
     let out = str_p(p, "to").or_else(|| str_p(p, "file")).ok_or_else(|| bad(CMD, "need `to` (the .cfa4credits file to write)"))?.to_string();
     let doc = match p.get("from") {
         Some(from) if from.is_object() => doc_p(s, CMD, from)?.0,
-        _ => group_doc(CMD, &group_p(s, CMD, p)?)?,
+        _ => {
+            let group = group_p(s, CMD, p)?;
+            let mut doc = group_doc(CMD, &group)?;
+            // the hand edits go with it (version 2), each with the layer it was made from
+            let manual = manual_edits(s, &group)?;
+            doc.edits = baselined(s, CMD, &doc, &manual)
+                .into_iter()
+                .take(cfa4_credits::doc::MAX_EDITS)
+                .map(|(key, layer, base)| ManualEdit { key, base: base.as_ref().map_or(0, cfa4_credits::doc::layer_fingerprint), layer })
+                .collect();
+            doc
+        }
     };
     let out = if std::path::Path::new(&out).extension().is_some() { out } else { format!("{out}.{}", cfa4_credits::doc::EXTENSION) };
     let text = doc.to_file_text().map_err(|e| bad(CMD, e.to_string()))?;
     s.services.write_file(&out, text.as_bytes()).map_err(|e| EngineError::Other(format!("{out}: {e}")))?;
-    Ok(json!({"path": out, "rows": doc.table.len()}))
+    Ok(json!({"path": out, "rows": doc.table.len(), "edits": doc.edits.len()}))
 }
 
 /// The spreadsheet a document came from, as it is now.
