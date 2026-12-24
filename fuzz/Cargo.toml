@@ -37,6 +37,7 @@ cfa4-dv = { path = "../crates/dv" }
 cfa4-ffv1 = { path = "../crates/ffv1" }
 cfa4-h264 = { path = "../crates/h264" }
 cfa4-hap = { path = "../crates/hap" }
+cfa4-tsnc = { path = "../crates/tsnc" }
 cfa4-heif = { path = "../crates/heif" }
 cfa4-hevc = { path = "../crates/hevc" }
 cfa4-huffyuv = { path = "../crates/huffyuv" }
@@ -923,6 +924,13 @@ bench = false
 [[bin]]
 name = "audiovivid"
 path = "fuzz_targets/audiovivid.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tsnc"
+path = "fuzz_targets/tsnc.rs"
 test = false
 doc = false
 bench = false

@@ -67,6 +67,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("speex", 0),
     ("amr", 0),
     ("hap", 0),
+    ("tsnc", 0),
     ("utvideo", 0),
     ("lagarith", 0),
     ("svq3", 0),
