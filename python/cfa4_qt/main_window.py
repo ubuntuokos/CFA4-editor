@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import QByteArray, QElapsedTimer, QEvent, QPoint, QProcess, QRect, QSettings, Qt, QTimer, QUrl
-from PySide6.QtGui import QAction, QActionGroup, QCloseEvent, QCursor, QDesktopServices, QKeyEvent, QKeySequence
+from PySide6.QtGui import QAction, QActionGroup, QCloseEvent, QCursor, QDesktopServices, QKeyEvent, QKeySequence, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import (
     QAbstractSpinBox,
     QApplication,
@@ -109,6 +109,7 @@ from .panels.settings import MENU as SETTINGS_MENU
 from .panels.settings import PreferencesDialog
 from .panels.shortcuts import ShortcutsDialog
 from .panels.side import HistoryPanel, LibrariesPanel
+from .panels.guides import SaveGuidesDialog
 from .panels.template_dialogs import ExportTemplateDialog, ReplaceFontsDialog
 from .panels.text import TextPanel
 from .panels.timeline import TimelinePanel, project_has_sequence
@@ -274,7 +275,7 @@ COMPACT_PANELS = ("Tools", "Audio Meters")  # egui's compact panels: no tab stri
 METERS_W = 116  # the Audio Meters right of the Timeline, as egui's
 
 # engine playhead commands that act on the Source monitor's playhead when it has the focus
-SOURCE_STEPS = {
+SOURCE_STEPS: dict[str, int | str] = {
     "playhead.stepForward": 1,
     "playhead.stepBack": -1,
     "playhead.start": "start",
@@ -366,6 +367,9 @@ class MainWindow(QMainWindow):
         # their panel-scoped keys (keys, panel), dispatched by the focused panel as the engine's
         self.local_panel_keys: dict[str, list[tuple[str, str]]] = {}
         self.shortcuts_dialog: ShortcutsDialog | None = None
+        # Window and Tools menus: rebuilt with the menus
+        self._window_menu: QMenu | None = None
+        self._tools_menu: QMenu | None = None
         self.project: dict[str, Any] | None = None
         self.sequence: dict[str, Any] | None = None
         self.state: dict[str, Any] = {}
@@ -405,7 +409,7 @@ class MainWindow(QMainWindow):
             mon.attach_settings(self.settings)
             self.tools.tool_selected.connect(lambda tool, m=mon: m.view.set_hand(tool == "hand"))
             mon.run.connect(self.run_preset)
-            mon.message.connect(lambda m: (self.events.log(m, error=True), self.statusBar().showMessage(m, 6000), self._audio_message(m)))
+            mon.message.connect(self._monitor_message)
             mon.status.connect(lambda m: self.statusBar().showMessage(m, 6000))
             mon.program_peer = self.monitor
         self.meters = AudioMetersPanel(self)
@@ -413,9 +417,7 @@ class MainWindow(QMainWindow):
         self.object_view = ObjectViewPanel(self)
         for mon in (self.monitor, self.source_monitor):
             mon.object_positions.connect(self.object_view.set_positions)
-        self.object_view.mix_changed.connect(
-            lambda: [setattr(m, "object_mix", self.object_view.mix.params()) for m in (self.monitor, self.source_monitor)]
-        )
+        self.object_view.mix_changed.connect(self._object_mix_changed)
         self.project_panel = ProjectPanel(engine, self)
         self.effects = EffectsPanel(engine, self)
         self.effects.attach_settings(self.settings)
@@ -655,21 +657,21 @@ class MainWindow(QMainWindow):
         self.monitor.overlay.text_selection_changed.connect(self.essential_graphics.editor.selection_changed)
         self.tts.status.connect(lambda text: self.statusBar().showMessage(text, 6000))
         self.tts.changed.connect(self.schedule_refresh)
-        self.tts.bring_forward.connect(lambda: (self.docks["Text to Speech"].show(), self.docks["Text to Speech"].raise_()))
+        self.tts.bring_forward.connect(lambda: self._bring_forward("Text to Speech"))
         app = QApplication.instance()
         if isinstance(app, QApplication):
             app.focusChanged.connect(self._focus_changed)
         self.project_panel.invoke.connect(self.invoke)
         self.project_panel.run.connect(self.run_preset)
-        self.project_panel.message.connect(lambda text: (self.events.log(text, error=True), self.statusBar().showMessage(text, 6000)))
+        self.project_panel.message.connect(self._report_error)
         self.timeline.canvas.seek.connect(self._scrub)
         self.monitor.playhead_moved.connect(self._playback_moved)
         self.monitor.trim.changed.connect(self.schedule_refresh)
         self.monitor.trim.playhead.connect(self._trim_playhead)
         self.source_monitor.playhead_moved.connect(lambda _t: self.update_timecode())
         self.source_monitor.playhead_moved.connect(self.text_panel.set_source_playhead)
-        self.docks["Timecode"].visibilityChanged.connect(lambda shown: shown and self.update_timecode())
-        self.docks["Progress"].visibilityChanged.connect(lambda shown: shown and self.update_jobs())
+        self.docks["Timecode"].visibilityChanged.connect(lambda shown: self._if_shown(shown, self.update_timecode))
+        self.docks["Progress"].visibilityChanged.connect(lambda shown: self._if_shown(shown, self.update_jobs))
         self.docks["Task Manager"].visibilityChanged.connect(self.task_manager.watch)
         self.docks["Recipes"].visibilityChanged.connect(self.recipes.watch)
         self.docks["Sound Effects"].visibilityChanged.connect(self.sfx.watch)
@@ -680,11 +682,11 @@ class MainWindow(QMainWindow):
         self.docks["Creative Skill Library"].visibilityChanged.connect(self.creative_skills.watch)
         self.creative_projects.human_command.connect(self.human_execute)
         self.creative_skills.human_command.connect(self.human_execute)
-        self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_mixer())
-        self.docks["Audio Clip Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_clip_mixer())
-        self.docks["Lumetri Color"].visibilityChanged.connect(lambda shown: shown and self.update_lumetri())
-        self.docks["Essential Sound"].visibilityChanged.connect(lambda shown: shown and self.update_essential_sound())
-        self.docks["Essential Graphics"].visibilityChanged.connect(lambda shown: shown and self.update_essential_graphics())
+        self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: self._if_shown(shown, self.update_mixer))
+        self.docks["Audio Clip Mixer"].visibilityChanged.connect(lambda shown: self._if_shown(shown, self.update_clip_mixer))
+        self.docks["Lumetri Color"].visibilityChanged.connect(lambda shown: self._if_shown(shown, self.update_lumetri))
+        self.docks["Essential Sound"].visibilityChanged.connect(lambda shown: self._if_shown(shown, self.update_essential_sound))
+        self.docks["Essential Graphics"].visibilityChanged.connect(lambda shown: self._if_shown(shown, self.update_essential_graphics))
         self.docks["Text"].visibilityChanged.connect(lambda shown: shown and QTimer.singleShot(0, self.text_panel.refresh))
 
         self._refresh_timer = QTimer(self, singleShot=True, interval=40)
@@ -695,7 +697,7 @@ class MainWindow(QMainWindow):
         self._enabled_timer.timeout.connect(self._refresh_enabled)
 
         engine.started.connect(self._on_started)
-        engine.event.connect(self._on_event)
+        engine.engine_event.connect(self._on_event)
         self.gestures = GestureLayer(self, engine)
         engine.job.connect(self._job_started)
         engine.failure.connect(lambda m: self.events.log(m, error=True))
@@ -885,7 +887,7 @@ class MainWindow(QMainWindow):
         self.resizeDocks([self.docks["Timeline"]], [int(h * self.TIMELINE_SHARE)], Qt.Orientation.Vertical)
         self.resizeDocks([self.docks["Tools"], self.docks["Audio Meters"]], [TOOLS_W, METERS_W], Qt.Orientation.Horizontal)
 
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         if self._fit_pending:
             self._fit_pending = False
@@ -915,10 +917,11 @@ class MainWindow(QMainWindow):
         def stale(bar: QTabBar) -> bool:
             # a bar whose tabs are no longer one group of open docks (another layout's group)
             docks = [by_title.get(t) for t in tabs(bar)]
-            if not docks or any(dk is None or dk.isHidden() for dk in docks):
+            open_docks = [dk for dk in docks if dk is not None and not dk.isHidden()]
+            if not docks or len(open_docks) != len(docks):
                 return True
-            group = {docks[0], *(x for x in self.tabifiedDockWidgets(docks[0]) if not x.isHidden())}
-            return group != set(docks)
+            group = {open_docks[0], *(x for x in self.tabifiedDockWidgets(open_docks[0]) if not x.isHidden())}
+            return group != set(open_docks)
 
         visible = [b for b in self.findChildren(QTabBar) if b.parent() is self and b.isVisible()]
         fresh = {tabs(b) for b in visible if b not in old}
@@ -977,7 +980,8 @@ class MainWindow(QMainWindow):
                 continue
             dock.setProperty("titleMode", mode)
             if mode == "title":
-                dock.setTitleBarWidget(None)
+                # Qt takes nullptr here (the default title bar); PySide6's stub lacks `None`
+                dock.setTitleBarWidget(None)  # type: ignore[arg-type]
             else:
                 bar = QWidget(dock)
                 bar.setObjectName(f"dock.{name}.{mode}")
@@ -1212,31 +1216,31 @@ class MainWindow(QMainWindow):
             self.local_keys or {},
         )
         local: dict[str, QAction] = {}
-        menus = {a.menu().objectName(): a for a in self.menuBar().actions() if a.menu()}
+        menus = {m.objectName(): m for a in self.menuBar().actions() if isinstance(m := a.menu(), QMenu)}
         view = menus.get("menu.View")
         if view is not None:
-            view.menu().addSeparator()
-            build_view_menu(view.menu(), self.focused_monitor)
-            view.menu().addSeparator()
-            appearance = view.menu().addMenu(tr("Appearance"))
+            view.addSeparator()
+            build_view_menu(view, self.focused_monitor)
+            view.addSeparator()
+            appearance = view.addMenu(tr("Appearance"))
             appearance.setObjectName("menu.View.Appearance")
             for a in self.theme_actions.actions():
                 appearance.addAction(a)
             appearance.addAction(self.next_mode_action)
-            lang = view.menu().addMenu(tr("Language"))
+            lang = view.addMenu(tr("Language"))
             lang.setObjectName("menu.View.Language")
             for a in self.lang_actions.actions():
                 lang.addAction(a)
         edit = menus.get("menu.Edit")
         if edit is not None:
-            edit.menu().addSeparator()
-            prefs = edit.menu().addMenu(tr("Preferences"))
+            edit.addSeparator()
+            prefs = edit.addMenu(tr("Preferences"))
             prefs.setObjectName("menu.Edit.Preferences")
             for page, label in SETTINGS_MENU:
                 a = prefs.addAction(tr(label))
                 a.setObjectName(f"app.settings.{page}")
-                keys = [QKeySequence(q) for q in self._local_keys(a.objectName(), "Cmd+," if page == "general" else "")]
-                a.setShortcuts([k for k in keys if k.toString() not in self.registry.claimed_keys])
+                pref_keys = [QKeySequence(q) for q in self._local_keys(a.objectName(), "Cmd+," if page == "general" else "")]
+                a.setShortcuts([k for k in pref_keys if k.toString() not in self.registry.claimed_keys])
                 a.triggered.connect(lambda _c=False, pg=page: self.open_settings(pg))
                 local[a.objectName()] = a
         self._build_appearance_button()
@@ -1246,20 +1250,21 @@ class MainWindow(QMainWindow):
             self.removeAction(action)
             if action is not self.reset_layout:  # kept across rebuilds
                 action.deleteLater()
-        if getattr(self, "_window_menu", None) is not None:
+        if self._window_menu is not None:
             self._window_menu.deleteLater()
         window_menu = QMenu(tr("Window"), self.menuBar())
         self._window_menu = window_menu
         window_menu.setObjectName("menu.Window")
         # Tools (Video / Audio / Publication Tools), before Window; rebuilt with the menus
-        if getattr(self, "_tools_menu", None) is not None:
+        if self._tools_menu is not None:
             self._tools_menu.deleteLater()
         tools_menu = self._tools_menu = QMenu(tr("Tools"), self.menuBar())
         build_tools_menu(self, tools_menu)
         # DCPOM-4: File ▸ Export ▸ DCP with DCP-o-matic… / Create KDM…
         add_dcpomatic_export_items(self)
-        help_action = menus.get("menu.Help")
-        if help_action is not None:
+        help_menu = menus.get("menu.Help")
+        if help_menu is not None:
+            help_action = help_menu.menuAction()
             self.menuBar().insertMenu(help_action, tools_menu)
             self.menuBar().insertMenu(help_action, window_menu)
         else:
@@ -1307,7 +1312,7 @@ class MainWindow(QMainWindow):
         ids = ("audio.toggleScrubbing", "timeline.toggleMuteTargetedAudio", "timeline.toggleSoloTargetedAudio")
         return [a for cid in ids if (a := self.registry.action(cid, self)) is not None]
 
-    def _build_ac17_menus(self, menus: dict[str, QAction], local: dict[str, QAction]) -> None:
+    def _build_ac17_menus(self, menus: dict[str, QMenu], local: dict[str, QAction]) -> None:
         """AC-17: File ▸ Media Browser (Go Back, Go Forward, Up One Level, Add to / Remove from Favorites)
         and Clip ▸ Apply Effect / Remove Effect over the Qt-run commands in ``local``. Their keys stay
         the engine's (the Media Browser's only while it has focus), shown as a hint here."""
@@ -1323,14 +1328,14 @@ class MainWindow(QMainWindow):
 
         file_menu = menus.get("menu.File")
         if file_menu is not None:
-            browser = QMenu(tr("Media Browser"), file_menu.menu())
+            browser = QMenu(tr("Media Browser"), file_menu)
             browser.setObjectName("menu.File.Media Browser")
             for cid in MEDIA_BROWSER_COMMANDS:
                 browser.addAction(hinted(cid))
             browser.aboutToShow.connect(self._update_media_browser_menu)
             # greyed only while the menu is open: the keys (scoped to the panel) test the panel's own state
             browser.aboutToHide.connect(self._enable_media_browser_menu)
-            items = file_menu.menu().actions()
+            items = file_menu.actions()
             imp = next((a for a in items if a.objectName() == "command.file.importFromMediaBrowser"), None)
             if imp is not None:
                 # right after Import from Media Browser
@@ -1341,22 +1346,25 @@ class MainWindow(QMainWindow):
                 if after is not None and items.index(after) > 0 and items[items.index(after) - 1].isSeparator():
                     after = items[items.index(after) - 1]
             if after is not None:
-                file_menu.menu().insertMenu(after, browser)
+                file_menu.insertMenu(after, browser)
             else:
-                file_menu.menu().addMenu(browser)
+                file_menu.addMenu(browser)
             self._media_browser_menu = browser
             if "external.import" in self.registry.commands:
                 from .external_import_dialog import open_external_import
 
-                external = QAction(tr("Import External File…"), file_menu.menu())
+                external = QAction(tr("Import External File…"), file_menu)
                 external.setObjectName("command.external.import")
                 external.triggered.connect(lambda _c=False: open_external_import(self))
-                file_menu.menu().insertAction(after, external) if after is not None else file_menu.menu().addAction(external)
+                if after is not None:
+                    file_menu.insertAction(after, external)
+                else:
+                    file_menu.addAction(external)
         clip_menu = menus.get("menu.Clip")
         if clip_menu is not None:
-            clip_menu.menu().addSeparator()
+            clip_menu.addSeparator()
             for cid in ("effects.applySelected", "effects.removeSelected", "effects.toggleSelected"):
-                clip_menu.menu().addAction(hinted(cid))
+                clip_menu.addAction(hinted(cid))
 
     def _enable_media_browser_menu(self) -> None:
         for cid in MEDIA_BROWSER_COMMANDS:
@@ -1439,7 +1447,7 @@ class MainWindow(QMainWindow):
             row.setContentsMargins(0, 0, 4, 0)
             row.setSpacing(2)
 
-            def tool(name: str, text: str, tip: str, slot: Callable[[], None] | None = None) -> QToolButton:
+            def tool(name: str, text: str, tip: str, slot: Callable[[], object] | None = None) -> QToolButton:
                 b = QToolButton(corner)
                 b.setObjectName(name)
                 b.setAutoRaise(True)
@@ -1535,7 +1543,7 @@ class MainWindow(QMainWindow):
         bottom = self.statusBar().geometry().top() if self.statusBar().isVisible() else self.height()
         self.home.setGeometry(0, top, self.width(), max(0, bottom - top))
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         if self.mode == "Import":
             self._place_home()
@@ -1561,7 +1569,7 @@ class MainWindow(QMainWindow):
         popup = getattr(self, "quick_export", None)
         if popup is None:
             popup = self.quick_export = QuickExport(self.engine, self)
-            popup.status.connect(lambda text: (self.events.log(text), self.statusBar().showMessage(text, 6000)))
+            popup.status.connect(self._log_status)
         if popup.isVisible():
             popup.close()
             return
@@ -1961,7 +1969,11 @@ class MainWindow(QMainWindow):
                 self._command_failed(cid, m)
                 then(False)
 
-            self.engine.execute(cid, params, on_reply=lambda _r, _b: (self.schedule_refresh(), then(True)), on_error=failed)
+            def done(_r: Any, _b: bytes | None) -> None:
+                self.schedule_refresh()
+                then(True)
+
+            self.engine.execute(cid, params, on_reply=done, on_error=failed)
 
         def show(general: Any, profiles: Any = None) -> None:
             samples = not (isinstance(general, dict) and general.get("audioDisplay") == "Milliseconds")
@@ -2059,6 +2071,43 @@ class MainWindow(QMainWindow):
         self.last_dialog = dialog
         dialog.open()
         return dialog
+
+    def _close_window(self) -> None:
+        self.close()
+
+    def _log_status(self, text: str) -> None:
+        """A passing message: logged in Events (not as an error) and shown in the status bar."""
+        self.events.log(text)
+        self.statusBar().showMessage(text, 6000)
+
+    def _enabled_then(self, commands: Any, then: Callable[[bool], None], ok: bool) -> None:
+        self.registry.update_enabled(commands)
+        then(ok)
+
+    def _report_error(self, text: str) -> None:
+        """An error: logged in Events and shown in the status bar."""
+        self.events.log(text, error=True)
+        self.statusBar().showMessage(text, 6000)
+
+    def _monitor_message(self, text: str) -> None:
+        """A monitor's error: as ``_report_error``, and spoken when audio messages are on."""
+        self._report_error(text)
+        self._audio_message(text)
+
+    def _object_mix_changed(self) -> None:
+        for m in (self.monitor, self.source_monitor):
+            m.object_mix = self.object_view.mix.params()
+
+    def _bring_forward(self, title: str) -> None:
+        dock = self.docks[title]
+        dock.show()
+        dock.raise_()
+
+    @staticmethod
+    def _if_shown(shown: bool, update: Callable[[], None]) -> None:
+        """A dock's ``visibilityChanged``: refresh it only when it is shown."""
+        if shown:
+            update()
 
     def _audio_message(self, text: str) -> None:
         """Keep the monitors' audio output messages of this session for Settings ▸ Audio Hardware."""
@@ -2245,12 +2294,11 @@ class MainWindow(QMainWindow):
         Not Now / Discard; opened without blocking."""
 
         def run(command: str, params: dict[str, Any], then: Callable[[Any], None]) -> None:
-            self.engine.execute(
-                command,
-                params,
-                on_reply=lambda r, _b: (self.schedule_refresh(), then(r)),
-                on_error=lambda m: (self.events.log(m, error=True), self.statusBar().showMessage(m, 6000)),
-            )
+            def done(r: Any, _b: bytes | None) -> None:
+                self.schedule_refresh()
+                then(r)
+
+            self.engine.execute(command, params, on_reply=done, on_error=self._report_error)
 
         old = getattr(self, "recovery_dialog", None)
         if old is not None:
@@ -2534,11 +2582,12 @@ class MainWindow(QMainWindow):
             # the engine's playhead is still where Program playback started: stopping sends the
             # shown frame first, so the edit lands where the timeline shows the playhead
             self.monitor.stop()
+        sent = params or {}
         self.engine.execute(
             command,
-            params or {},
-            on_reply=lambda r, _b, c=command: self._command_done(c, r),
-            on_error=lambda m, c=command, p=params or {}: self._command_failed(c, m, p),
+            sent,
+            on_reply=lambda r, _b: self._command_done(command, r),
+            on_error=lambda m: self._command_failed(command, m, sent),
         )
 
     def _command_done(self, command: str, result: Any = None) -> None:
@@ -2775,7 +2824,7 @@ class MainWindow(QMainWindow):
             if not v.guides:
                 raise ValueError("there are no guides to save")
             d = mon.open_save_guides()
-            if d is not None and isinstance(params.get("name"), str):
+            if isinstance(d, SaveGuidesDialog) and isinstance(params.get("name"), str):
                 d.name.setText(params["name"])
                 d.save()
             return {"dialog": "saveGuides"}
@@ -2811,7 +2860,8 @@ class MainWindow(QMainWindow):
         """A control surface button was pressed (``surfaceAction``): run its command as its key
         would (a disabled command does nothing)."""
         cid = str(ev.get("command") or "")
-        params = ev.get("params") if isinstance(ev.get("params"), dict) else {}
+        raw = ev.get("params")
+        params: dict[str, Any] = raw if isinstance(raw, dict) else {}
         if cid in ("mixer.stripVolume", "mixer.stripPan"):
             # a fader or knob: the Audio Track Mixer strip follows it
             lane = "volume" if cid == "mixer.stripVolume" else "pan"
@@ -2821,7 +2871,10 @@ class MainWindow(QMainWindow):
                     # an endless encoder: a step from where the strip is now
                     self.mixer.surface_value(lane, strip, None, float(params["delta"]))
                 else:
-                    self.mixer.surface_value(lane, strip, float(params.get("value")))
+                    value = params.get("value")
+                    if value is None:
+                        return  # float(None): as a TypeError, nothing to follow
+                    self.mixer.surface_value(lane, strip, float(value))
             except (TypeError, ValueError):
                 return
             return
@@ -2884,7 +2937,7 @@ class MainWindow(QMainWindow):
         # replies come in request order: these enabled states follow the command above
         self.engine.call(
             "engine.commands",
-            on_reply=lambda r, _b: (self.registry.update_enabled(r), then(ok[0])),
+            on_reply=lambda r, _b: self._enabled_then(r, then, ok[0]),
             on_error=lambda _m: then(ok[0]),
         )
         self.schedule_refresh()
@@ -2943,7 +2996,11 @@ class MainWindow(QMainWindow):
                     self._show_template_dialog(ReplaceFontsDialog(used, families, self._template_run, self))
 
             def keep(key: str) -> Callable[[Any, bytes | None], None]:
-                return lambda r, _b: (got.__setitem__(key, r if isinstance(r, list) else []), both())
+                def got_list(r: Any, _b: bytes | None) -> None:
+                    got[key] = r if isinstance(r, list) else []
+                    both()
+
+                return got_list
 
             failed = lambda m: self.statusBar().showMessage(m, 6000)
             self.engine.execute("graphics.fonts.used", {}, on_reply=keep("used"), on_error=failed)
@@ -2963,7 +3020,11 @@ class MainWindow(QMainWindow):
         dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.template_dialog = dialog
         self.last_dialog = dialog
-        dialog.finished.connect(lambda _r, d=dialog: self.template_dialog is d and setattr(self, "template_dialog", None))
+        def finished(_r: int) -> None:
+            if self.template_dialog is dialog:
+                self.template_dialog = None
+
+        dialog.finished.connect(finished)
         dialog.open()
 
     def interpret_footage(self, cid: str, params: dict[str, Any]) -> bool:
@@ -3127,7 +3188,7 @@ class MainWindow(QMainWindow):
         self.engine.execute(
             cmd.id,
             params,
-            on_reply=lambda r, _b, c=cmd.id: self._command_result(c, r),
+            on_reply=lambda r, _b: self._command_result(cmd.id, r),
             on_error=lambda m: self._ask_params(cmd, m, params),
         )
 
@@ -3272,7 +3333,11 @@ class MainWindow(QMainWindow):
             editor = FxEditor(target, query, self)
             editor.now = lambda: int(self.monitor.playhead) if self.monitor.playing else None
             editor.command.connect(self.execute)
-            editor.closed.connect(lambda ed: self.fx_editors.pop(ed.key, None) if self.fx_editors.get(ed.key) is ed else None)
+            def editor_closed(ed: FxEditor) -> None:
+                if self.fx_editors.get(ed.key) is ed:
+                    self.fx_editors.pop(ed.key, None)
+
+            editor.closed.connect(editor_closed)
             self.fx_editors[key] = editor
             editor.refresh()
         editor.show()
@@ -3797,7 +3862,7 @@ class MainWindow(QMainWindow):
         popup = getattr(self, "quick_export", None)
         if popup is None:
             popup = self.quick_export = QuickExport(self.engine, self)
-            popup.status.connect(lambda text: (self.events.log(text), self.statusBar().showMessage(text, 6000)))
+            popup.status.connect(self._log_status)
         popup.open_at(at, self.sequence)
 
     def open_credits_file(self, path: str) -> None:
@@ -3988,7 +4053,7 @@ class MainWindow(QMainWindow):
         if self.engine.running and not self._quit_confirmed and self.voiceover.busy:
             # the take goes into the project first, so the unsaved-changes check includes it
             e.ignore()
-            self.voiceover.finish_then(self.close)
+            self.voiceover.finish_then(self._close_window)
             return
         if self.engine.running and not self._quit_confirmed:
             e.ignore()

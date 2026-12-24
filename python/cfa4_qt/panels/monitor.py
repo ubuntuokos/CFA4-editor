@@ -774,6 +774,8 @@ class Monitor(QWidget):
         self.headphone_monitor: dict[str, Any] | None = None
         # the Object View's solo / mute (monitor.objects), heard on the headphones only (B-08)
         self.object_mix: dict[str, Any] | None = None
+        # a control surface's shuttle ring asked for silent shuttling (spec §4)
+        self.surface_shuttle_mute = False
         self.view = new_frame_view(self.target, self.mv, self)
         self.view.view_changed.connect(self._view_changed)
         self.view.guides_changed.connect(self._guides_changed)

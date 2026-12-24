@@ -470,7 +470,7 @@ class PreferencesDialog(QDialog):
         self.profile_warnings: list[str] = []
         self.profile_conflicts: list[str] = []
         self.profile_file_warnings: list[str] = []
-        event = getattr(engine, "event", None)
+        event = getattr(engine, "engine_event", None)
         if event is not None:
             event.connect(self._engine_event)
         self.finished.connect(lambda _r: self._stop_reading())
