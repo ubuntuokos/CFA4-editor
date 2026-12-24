@@ -2483,6 +2483,11 @@ class MainWindow(QMainWindow):
             self.docks["Project"].raise_()
         elif kind == "surfaceAction":
             self.run_surface_action(ev)
+        elif kind == "surfaceDisconnected":
+            # G4: only a pointer device can be the one holding a Timeline drag (IA-07: a
+            # controller going away leaves the mouse alone)
+            if str(ev.get("device") or "").startswith("evdev:"):
+                self.timeline.canvas.cancel_drag("device")
 
     # ----- state refresh -----
     def schedule_refresh(self) -> None:
