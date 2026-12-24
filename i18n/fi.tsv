@@ -6760,3 +6760,100 @@ export.summary	Low	matala
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
 	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
 	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)
+	A file name cannot be used. Rename the file and try again.	Tiedostonimeä ei voi käyttää. Nimeä tiedosto uudelleen ja yritä uudelleen.
+	A file or folder was not accepted. See the details.	Tiedostoa tai kansiota ei hyväksytty. Katso lisätiedot.
+	A limit was exceeded or something required is missing. See the details.	Raja ylittyi tai jotakin vaadittua puuttuu. Katso lisätiedot.
+	A source file changed during the run. Nothing was written.	Lähdetiedosto muuttui ajon aikana. Mitään ei kirjoitettu.
+	Add at least one input file.	Lisää vähintään yksi syötetiedosto.
+	Audio peaks	Äänihuiput
+	Black level limit	Mustan tason raja
+	CFA4's own FFmpeg	CFA4:n oma FFmpeg
+	Canceled	Peruutettu
+	Check Installation	Tarkista asennus
+	Check the content	Sisällön tarkistus
+	Choose a work folder.	Valitse työkansio.
+	Choose an output file name.	Valitse tulostiedoston nimi.
+	Contact sheet file name	Kontaktiarkin tiedosto
+	Cut sensitivity	Leikkausherkkyys
+	Cut tolerance (s)	Leikkaustoleranssi (s)
+	Deep analysis	Lisämittaukset
+	Delivery Check	Toimitustarkistus
+	Detect Black Borders	Mustien reunojen tunnistus
+	EDL file name	EDL-tiedosto
+	Elapsed	Kulunut aika
+	Export ProRes	Vie ProRes-muodossa
+	FFmpeg license	FFmpegin lisenssi
+	FFmpeg or ffprobe was not found.	FFmpegiä tai ffprobea ei löytynyt.
+	FFmpeg version	FFmpegin versio
+	Find Scenes	Kohtausten tunnistus
+	Find beats	Tunnista iskut
+	Follow the center of motion	Seuraa liikettä
+	Frame-accurate cut	Kuvatarkka leikkaus
+	Highlight ratio	Kohokohtien osuus
+	Ink-saving colors	Mustetta säästävät värit
+	Input files:	Syötetiedostot:
+	Job Monitor	Töiden valvonta
+	Keep the edit list	Säilytä leikkauslista
+	Largest file (MB)	Suurin koko (MB)
+	List only	Vain luettelo
+	Longest duration (s)	Pisin kesto (s)
+	Longest scene (s)	Pisin kohtaus (s)
+	Loudness range (LU)	Äänenvoimakkuuden vaihteluväli (LU)
+	Margin (s)	Varaväli (s)
+	Measure only	Vain mittaus
+	Media Operations	Mediatoiminnot
+	Media inspection tool (ffprobe)	Median tarkastustyökalu (ffprobe)
+	Minimum confidence	Pienin varmuus
+	Most cuts	Leikkausten enimmäismäärä
+	Normalize Loudness	Äänenvoimakkuuden korjaus
+	Operation	Toiminto
+	Operation:	Toiminto:
+	Output file name:	Tulostiedoston nimi:
+	Platform	Alusta
+	Probe	Median tiedot
+	Python version	Pythonin versio
+	Quarterly review of the skill version	Mediatyökalujen version neljännesvuosittainen tarkistus
+	Rank by	Järjestä perusteella
+	Refused	Hylätty
+	Round to (pixels)	Pyöristä (kuvapisteisiin)
+	Run	Suorita
+	Sample rate (Hz)	Näytteenottotaajuus (Hz)
+	Sampled	Otantana
+	Samples	Näytteet
+	Seconds to examine	Skannattavat sekunnit
+	Segments (START-END, …)	Jaksot (ALKU-LOPPU, …)
+	Sheet width (pixels)	Leveys (px)
+	Shortest piece to keep (s)	Lyhin säilytettävä pätkä (s)
+	Shortest scene (s)	Lyhin kohtaus (s)
+	Shortest silence (s)	Lyhin hiljaisuus (s)
+	Shots	Otokset
+	Silence threshold (dB)	Hiljaisuuden kynnys (dB)
+	Skill folder	Mediatyökalujen kansio
+	Skill scripts	Mediatyökalujen komentosarjat
+	Skill version	Mediatyökalujen versio
+	Skip the loudness check	Ohita äänenvoimakkuuden tarkistus
+	Speech	Puhe
+	Speech aware	Puhetietoinen
+	Target duration (s)	Tavoitepituus (s)
+	Target loudness (LUFS)	Tavoiteäänenvoimakkuus (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Työkalun vastausta ei voitu lukea tai tulostiedosto puuttuu.
+	The installation has a problem.	Asennuksessa on ongelma.
+	The installation is ready.	Asennus on valmis.
+	The list of operations is not available yet.	Toimintojen luettelo ei ole vielä käytettävissä.
+	The operation did not complete.	Toiminto ei valmistunut.
+	The operation failed. The source files are unchanged.	Toiminto epäonnistui. Lähdetiedostot ovat ennallaan.
+	The operation took too long and was stopped.	Toiminto kesti liian kauan ja se pysäytettiin.
+	The operation used too much memory and was stopped.	Toiminto käytti liikaa muistia ja se pysäytettiin.
+	The operation was canceled. No output file was written.	Toiminto peruttiin. Tulostiedostoa ei kirjoitettu.
+	The operation “{op}” has no setting “{key}”.	Toiminnolla ”{op}” ei ole asetusta ”{key}”.
+	The operation “{op}” is not available.	Toiminto ”{op}” ei ole käytettävissä.
+	The request could not be read.	Pyyntöä ei voitu lukea.
+	The result did not pass the check. See the details.	Tulos ei läpäissyt tarkistusta. Katso lisätiedot.
+	The setting “{key}” of “{op}” has an invalid value.	Toiminnon ”{op}” asetuksella ”{key}” on virheellinen arvo.
+	Tiles (columns x rows)	Ruudut (sarakkeet x rivit)
+	Time map file name	Aikakartan tiedosto
+	True peak limit (dBTP)	Todellisen huipun raja (dBTP)
+	Variable frame rate guard	Vaihtuvan kuvataajuuden suojaus
+	Waiting	Odottaa
+	Work folder:	Työkansio:
+	“{value}” is not a valid number for “{name}”.	”{value}” ei ole kelvollinen luku kohteelle ”{name}”.

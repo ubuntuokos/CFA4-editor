@@ -6752,3 +6752,100 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	검토 메모가 없습니다. 메모는 시작/끝 지점 구간 또는 재생 헤드 위치의 프레임에 붙습니다.
 	Review notes are not saved with the project.	검토 메모는 프로젝트에 저장되지 않습니다.
 	{note} (changed since the note was made)	{note} (메모 작성 후 변경됨)
+	A file name cannot be used. Rename the file and try again.	파일 이름을 사용할 수 없습니다. 파일 이름을 바꾼 뒤 다시 시도하세요.
+	A file or folder was not accepted. See the details.	파일 또는 폴더가 받아들여지지 않았습니다. 자세한 내용을 확인하세요.
+	A limit was exceeded or something required is missing. See the details.	한도를 넘었거나 필요한 항목이 없습니다. 자세한 내용을 확인하세요.
+	A source file changed during the run. Nothing was written.	실행 중에 원본 파일이 바뀌었습니다. 아무것도 기록되지 않았습니다.
+	Add at least one input file.	입력 파일을 하나 이상 추가하세요.
+	Audio peaks	오디오 피크
+	Black level limit	검정 레벨 한계
+	CFA4's own FFmpeg	CFA4 전용 FFmpeg
+	Canceled	취소됨
+	Check Installation	설치 확인
+	Check the content	내용 검사
+	Choose a work folder.	작업 폴더를 선택하세요.
+	Choose an output file name.	출력 파일 이름을 선택하세요.
+	Contact sheet file name	콘택트 시트 파일
+	Cut sensitivity	컷 민감도
+	Cut tolerance (s)	컷 허용 오차(초)
+	Deep analysis	추가 측정
+	Delivery Check	납품 검사
+	Detect Black Borders	검은 테두리 감지
+	EDL file name	EDL 파일
+	Elapsed	경과 시간
+	Export ProRes	ProRes로 내보내기
+	FFmpeg license	FFmpeg 라이선스
+	FFmpeg or ffprobe was not found.	FFmpeg 또는 ffprobe를 찾을 수 없습니다.
+	FFmpeg version	FFmpeg 버전
+	Find Scenes	장면 감지
+	Find beats	비트 감지
+	Follow the center of motion	움직임 따라가기
+	Frame-accurate cut	프레임 단위 정확한 컷
+	Highlight ratio	하이라이트 비율
+	Ink-saving colors	잉크 절약 색상
+	Input files:	입력 파일:
+	Job Monitor	작업 모니터
+	Keep the edit list	편집 목록 유지
+	Largest file (MB)	최대 크기(MB)
+	List only	목록만
+	Longest duration (s)	최장 길이(초)
+	Longest scene (s)	가장 긴 장면(초)
+	Loudness range (LU)	음량 범위(LU)
+	Margin (s)	여유(초)
+	Measure only	측정만
+	Media Operations	미디어 작업
+	Media inspection tool (ffprobe)	미디어 검사 도구(ffprobe)
+	Minimum confidence	최소 신뢰도
+	Most cuts	최대 컷 수
+	Normalize Loudness	음량 보정
+	Operation	작업
+	Operation:	작업:
+	Output file name:	출력 파일 이름:
+	Platform	플랫폼
+	Probe	미디어 정보
+	Python version	Python 버전
+	Quarterly review of the skill version	미디어 도구 버전의 분기별 검토
+	Rank by	정렬 기준
+	Refused	거부됨
+	Round to (pixels)	반올림 단위(픽셀)
+	Run	실행
+	Sample rate (Hz)	샘플 레이트(Hz)
+	Sampled	표본 추출
+	Samples	샘플
+	Seconds to examine	검사할 초
+	Segments (START-END, …)	구간(시작-끝, …)
+	Sheet width (pixels)	너비(px)
+	Shortest piece to keep (s)	남길 가장 짧은 부분(초)
+	Shortest scene (s)	가장 짧은 장면(초)
+	Shortest silence (s)	가장 짧은 무음(초)
+	Shots	샷
+	Silence threshold (dB)	무음 기준값(dB)
+	Skill folder	미디어 도구 폴더
+	Skill scripts	미디어 도구 스크립트
+	Skill version	미디어 도구 버전
+	Skip the loudness check	음량 검사 건너뛰기
+	Speech	음성
+	Speech aware	음성 인식 반영
+	Target duration (s)	목표 길이(초)
+	Target loudness (LUFS)	목표 음량(LUFS)
+	The answer of the tool could not be read, or the output file is missing.	도구의 응답을 읽을 수 없거나 출력 파일이 없습니다.
+	The installation has a problem.	설치에 문제가 있습니다.
+	The installation is ready.	설치가 준비되었습니다.
+	The list of operations is not available yet.	작업 목록을 아직 사용할 수 없습니다.
+	The operation did not complete.	작업이 완료되지 않았습니다.
+	The operation failed. The source files are unchanged.	작업에 실패했습니다. 원본 파일은 변경되지 않았습니다.
+	The operation took too long and was stopped.	작업이 너무 오래 걸려 중지되었습니다.
+	The operation used too much memory and was stopped.	작업이 메모리를 너무 많이 사용하여 중지되었습니다.
+	The operation was canceled. No output file was written.	작업이 취소되었습니다. 출력 파일이 기록되지 않았습니다.
+	The operation “{op}” has no setting “{key}”.	“{op}” 작업에는 “{key}” 설정이 없습니다.
+	The operation “{op}” is not available.	“{op}” 작업을 사용할 수 없습니다.
+	The request could not be read.	요청을 읽을 수 없습니다.
+	The result did not pass the check. See the details.	결과가 검사를 통과하지 못했습니다. 자세한 내용을 확인하세요.
+	The setting “{key}” of “{op}” has an invalid value.	“{op}”의 “{key}” 설정 값이 올바르지 않습니다.
+	Tiles (columns x rows)	타일(열 x 행)
+	Time map file name	타임맵 파일
+	True peak limit (dBTP)	트루 피크 한도(dBTP)
+	Variable frame rate guard	가변 프레임 레이트 보호
+	Waiting	대기 중
+	Work folder:	작업 폴더:
+	“{value}” is not a valid number for “{name}”.	“{value}”은(는) “{name}”에 사용할 수 있는 숫자가 아닙니다.

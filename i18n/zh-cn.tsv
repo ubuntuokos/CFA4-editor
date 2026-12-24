@@ -6738,3 +6738,100 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	没有审阅备注。备注属于入点与出点之间的范围，或播放指示器处的帧。
 	Review notes are not saved with the project.	审阅备注不会随项目保存。
 	{note} (changed since the note was made)	{note}（添加备注后内容已更改）
+	A file name cannot be used. Rename the file and try again.	无法使用该文件名。请重命名文件后重试。
+	A file or folder was not accepted. See the details.	文件或文件夹未被接受。请查看详细信息。
+	A limit was exceeded or something required is missing. See the details.	已超出限制，或缺少必需的内容。请查看详细信息。
+	A source file changed during the run. Nothing was written.	运行期间源文件发生了变化。未写入任何内容。
+	Add at least one input file.	请至少添加一个输入文件。
+	Audio peaks	音频峰值
+	Black level limit	黑电平上限
+	CFA4's own FFmpeg	CFA4 自带的 FFmpeg
+	Canceled	已取消
+	Check Installation	检查安装
+	Check the content	内容检查
+	Choose a work folder.	请选择工作文件夹。
+	Choose an output file name.	请选择输出文件名。
+	Contact sheet file name	联系表文件
+	Cut sensitivity	剪切灵敏度
+	Cut tolerance (s)	剪切容差（秒）
+	Deep analysis	附加测量
+	Delivery Check	交付检查
+	Detect Black Borders	黑边检测
+	EDL file name	EDL 文件
+	Elapsed	已用时间
+	Export ProRes	导出为 ProRes
+	FFmpeg license	FFmpeg 许可证
+	FFmpeg or ffprobe was not found.	找不到 FFmpeg 或 ffprobe。
+	FFmpeg version	FFmpeg 版本
+	Find Scenes	场景检测
+	Find beats	检测节拍
+	Follow the center of motion	跟随运动
+	Frame-accurate cut	逐帧精确剪切
+	Highlight ratio	精彩片段比例
+	Ink-saving colors	节省墨水的颜色
+	Input files:	输入文件：
+	Job Monitor	任务监视器
+	Keep the edit list	保留编辑列表
+	Largest file (MB)	最大大小（MB）
+	List only	仅列出
+	Longest duration (s)	最长时长（秒）
+	Longest scene (s)	最长场景（秒）
+	Loudness range (LU)	响度范围（LU）
+	Margin (s)	余量（秒）
+	Measure only	仅测量
+	Media Operations	媒体操作
+	Media inspection tool (ffprobe)	媒体检查工具（ffprobe）
+	Minimum confidence	最低置信度
+	Most cuts	最多剪切次数
+	Normalize Loudness	响度校正
+	Operation	操作
+	Operation:	操作：
+	Output file name:	输出文件名：
+	Platform	平台
+	Probe	媒体信息
+	Python version	Python 版本
+	Quarterly review of the skill version	媒体工具版本的季度审查
+	Rank by	排序依据
+	Refused	已拒绝
+	Round to (pixels)	取整到（像素）
+	Run	运行
+	Sample rate (Hz)	采样率（Hz）
+	Sampled	已抽样
+	Samples	采样数
+	Seconds to examine	检查的秒数
+	Segments (START-END, …)	片段（开始-结束，…）
+	Sheet width (pixels)	宽度（px）
+	Shortest piece to keep (s)	保留的最短片段（秒）
+	Shortest scene (s)	最短场景（秒）
+	Shortest silence (s)	最短静音（秒）
+	Shots	镜头
+	Silence threshold (dB)	静音阈值（dB）
+	Skill folder	媒体工具文件夹
+	Skill scripts	媒体工具脚本
+	Skill version	媒体工具版本
+	Skip the loudness check	跳过响度检查
+	Speech	语音
+	Speech aware	识别语音
+	Target duration (s)	目标长度（秒）
+	Target loudness (LUFS)	目标响度（LUFS）
+	The answer of the tool could not be read, or the output file is missing.	无法读取工具的响应，或输出文件缺失。
+	The installation has a problem.	安装存在问题。
+	The installation is ready.	安装已就绪。
+	The list of operations is not available yet.	操作列表暂不可用。
+	The operation did not complete.	操作未完成。
+	The operation failed. The source files are unchanged.	操作失败。源文件未更改。
+	The operation took too long and was stopped.	操作耗时过长，已停止。
+	The operation used too much memory and was stopped.	操作占用内存过多，已停止。
+	The operation was canceled. No output file was written.	操作已取消。未写入输出文件。
+	The operation “{op}” has no setting “{key}”.	操作“{op}”没有设置“{key}”。
+	The operation “{op}” is not available.	操作“{op}”不可用。
+	The request could not be read.	无法读取该请求。
+	The result did not pass the check. See the details.	结果未通过检查。请查看详细信息。
+	The setting “{key}” of “{op}” has an invalid value.	“{op}”的设置“{key}”值无效。
+	Tiles (columns x rows)	图块（列 x 行）
+	Time map file name	时间映射文件
+	True peak limit (dBTP)	真峰值上限（dBTP）
+	Variable frame rate guard	可变帧率保护
+	Waiting	等待中
+	Work folder:	工作文件夹：
+	“{value}” is not a valid number for “{name}”.	“{value}”不是“{name}”的有效数字。

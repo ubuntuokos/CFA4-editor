@@ -6741,3 +6741,100 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нет заметок проверки. Заметка относится к диапазону между точками входа и выхода или к кадру у указателя воспроизведения.
 	Review notes are not saved with the project.	Заметки проверки не сохраняются вместе с проектом.
 	{note} (changed since the note was made)	{note} (изменено после создания заметки)
+	A file name cannot be used. Rename the file and try again.	Имя файла нельзя использовать. Переименуйте файл и повторите попытку.
+	A file or folder was not accepted. See the details.	Файл или папка не принят. См. подробности.
+	A limit was exceeded or something required is missing. See the details.	Превышен предел или отсутствует необходимое. См. подробности.
+	A source file changed during the run. Nothing was written.	Исходный файл изменился во время выполнения. Ничего не записано.
+	Add at least one input file.	Добавьте хотя бы один входной файл.
+	Audio peaks	Пики звука
+	Black level limit	Предел уровня чёрного
+	CFA4's own FFmpeg	Собственный FFmpeg программы CFA4
+	Canceled	Отменено
+	Check Installation	Проверить установку
+	Check the content	Проверка содержимого
+	Choose a work folder.	Выберите рабочую папку.
+	Choose an output file name.	Выберите имя выходного файла.
+	Contact sheet file name	Файл контактного листа
+	Cut sensitivity	Чувствительность разреза
+	Cut tolerance (s)	Допуск разреза (с)
+	Deep analysis	Дополнительные измерения
+	Delivery Check	Проверка перед сдачей
+	Detect Black Borders	Поиск чёрных полос
+	EDL file name	Файл EDL
+	Elapsed	Прошло
+	Export ProRes	Экспорт в ProRes
+	FFmpeg license	Лицензия FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg или ffprobe не найден.
+	FFmpeg version	Версия FFmpeg
+	Find Scenes	Поиск сцен
+	Find beats	Находить биты
+	Follow the center of motion	Следовать за движением
+	Frame-accurate cut	Покадровая точная резка
+	Highlight ratio	Доля ярких моментов
+	Ink-saving colors	Цвета с экономией чернил
+	Input files:	Входные файлы:
+	Job Monitor	Монитор заданий
+	Keep the edit list	Сохранить список монтажа
+	Largest file (MB)	Наибольший размер (МБ)
+	List only	Только список
+	Longest duration (s)	Наибольшая длительность (с)
+	Longest scene (s)	Самая длинная сцена (с)
+	Loudness range (LU)	Диапазон громкости (LU)
+	Margin (s)	Запас (с)
+	Measure only	Только измерение
+	Media Operations	Медиаоперации
+	Media inspection tool (ffprobe)	Средство проверки медиа (ffprobe)
+	Minimum confidence	Минимальная достоверность
+	Most cuts	Наибольшее число разрезов
+	Normalize Loudness	Коррекция громкости
+	Operation	Операция
+	Operation:	Операция:
+	Output file name:	Имя выходного файла:
+	Platform	Платформа
+	Probe	Сведения о медиафайле
+	Python version	Версия Python
+	Quarterly review of the skill version	Ежеквартальная проверка версии медиаинструментов
+	Rank by	Сортировать по
+	Refused	Отклонено
+	Round to (pixels)	Округлять до (пикселей)
+	Run	Выполнить
+	Sample rate (Hz)	Частота дискретизации (Гц)
+	Sampled	Выборочно
+	Samples	Выборки
+	Seconds to examine	Секунд для анализа
+	Segments (START-END, …)	Отрезки (НАЧАЛО-КОНЕЦ, …)
+	Sheet width (pixels)	Ширина (пикс.)
+	Shortest piece to keep (s)	Самый короткий сохраняемый фрагмент (с)
+	Shortest scene (s)	Самая короткая сцена (с)
+	Shortest silence (s)	Самая короткая пауза (с)
+	Shots	Планы
+	Silence threshold (dB)	Порог тишины (дБ)
+	Skill folder	Папка медиаинструментов
+	Skill scripts	Скрипты медиаинструментов
+	Skill version	Версия медиаинструментов
+	Skip the loudness check	Пропустить проверку громкости
+	Speech	Речь
+	Speech aware	С учётом речи
+	Target duration (s)	Целевая длина (с)
+	Target loudness (LUFS)	Целевая громкость (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Не удалось прочитать ответ инструмента, либо выходной файл отсутствует.
+	The installation has a problem.	В установке есть проблема.
+	The installation is ready.	Установка готова.
+	The list of operations is not available yet.	Список операций пока недоступен.
+	The operation did not complete.	Операция не завершена.
+	The operation failed. The source files are unchanged.	Операция не удалась. Исходные файлы не изменены.
+	The operation took too long and was stopped.	Операция шла слишком долго и была остановлена.
+	The operation used too much memory and was stopped.	Операция использовала слишком много памяти и была остановлена.
+	The operation was canceled. No output file was written.	Операция отменена. Выходной файл не записан.
+	The operation “{op}” has no setting “{key}”.	У операции «{op}» нет параметра «{key}».
+	The operation “{op}” is not available.	Операция «{op}» недоступна.
+	The request could not be read.	Не удалось прочитать запрос.
+	The result did not pass the check. See the details.	Результат не прошёл проверку. См. подробности.
+	The setting “{key}” of “{op}” has an invalid value.	У параметра «{key}» операции «{op}» недопустимое значение.
+	Tiles (columns x rows)	Плитки (столбцы x строки)
+	Time map file name	Файл карты времени
+	True peak limit (dBTP)	Предел истинного пика (dBTP)
+	Variable frame rate guard	Защита от переменной частоты кадров
+	Waiting	Ожидает
+	Work folder:	Рабочая папка:
+	“{value}” is not a valid number for “{name}”.	«{value}» — недопустимое число для параметра «{name}».

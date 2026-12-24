@@ -6768,3 +6768,100 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nenhuma nota de revisão. Uma nota pertence ao intervalo de entrada/saída ou ao quadro na agulha de reprodução.
 	Review notes are not saved with the project.	As notas de revisão não são salvas com o projeto.
 	{note} (changed since the note was made)	{note} (alterado desde que a nota foi criada)
+	A file name cannot be used. Rename the file and try again.	Um nome de arquivo não pode ser usado. Renomeie o arquivo e tente de novo.
+	A file or folder was not accepted. See the details.	Um arquivo ou uma pasta não foi aceito. Veja os detalhes.
+	A limit was exceeded or something required is missing. See the details.	Um limite foi excedido ou falta algo necessário. Veja os detalhes.
+	A source file changed during the run. Nothing was written.	Um arquivo de origem mudou durante a execução. Nada foi gravado.
+	Add at least one input file.	Adicione pelo menos um arquivo de entrada.
+	Audio peaks	Picos de áudio
+	Black level limit	Limite do nível de preto
+	CFA4's own FFmpeg	O FFmpeg próprio do CFA4
+	Canceled	Cancelada
+	Check Installation	Verificar a instalação
+	Check the content	Verificação do conteúdo
+	Choose a work folder.	Escolha uma pasta de trabalho.
+	Choose an output file name.	Escolha um nome para o arquivo de saída.
+	Contact sheet file name	Arquivo da folha de contato
+	Cut sensitivity	Sensibilidade de corte
+	Cut tolerance (s)	Tolerância de corte (s)
+	Deep analysis	Medições adicionais
+	Delivery Check	Verificação de entrega
+	Detect Black Borders	Detecção de bordas pretas
+	EDL file name	Arquivo EDL
+	Elapsed	Decorrido
+	Export ProRes	Exportar como ProRes
+	FFmpeg license	Licença do FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg ou ffprobe não foi encontrado.
+	FFmpeg version	Versão do FFmpeg
+	Find Scenes	Detecção de cenas
+	Find beats	Detectar batidas
+	Follow the center of motion	Acompanhar o movimento
+	Frame-accurate cut	Corte exato no quadro
+	Highlight ratio	Proporção de destaques
+	Ink-saving colors	Cores econômicas em tinta
+	Input files:	Arquivos de entrada:
+	Job Monitor	Monitor de tarefas
+	Keep the edit list	Manter a lista de edição
+	Largest file (MB)	Tamanho máximo (MB)
+	List only	Somente listar
+	Longest duration (s)	Duração máxima (s)
+	Longest scene (s)	Cena mais longa (s)
+	Loudness range (LU)	Faixa de volume sonoro (LU)
+	Margin (s)	Margem (s)
+	Measure only	Somente medir
+	Media Operations	Operações de mídia
+	Media inspection tool (ffprobe)	Ferramenta de inspeção de mídia (ffprobe)
+	Minimum confidence	Confiança mínima
+	Most cuts	Máximo de cortes
+	Normalize Loudness	Correção de volume sonoro
+	Operation	Operação
+	Operation:	Operação:
+	Output file name:	Nome do arquivo de saída:
+	Platform	Plataforma
+	Probe	Informações da mídia
+	Python version	Versão do Python
+	Quarterly review of the skill version	Revisão trimestral da versão das ferramentas de mídia
+	Rank by	Ordenar por
+	Refused	Recusada
+	Round to (pixels)	Arredondar para (pixels)
+	Run	Executar
+	Sample rate (Hz)	Taxa de amostragem (Hz)
+	Sampled	Amostrado
+	Samples	Amostras
+	Seconds to examine	Segundos a analisar
+	Segments (START-END, …)	Segmentos (INÍCIO-FIM, …)
+	Sheet width (pixels)	Largura (px)
+	Shortest piece to keep (s)	Trecho mais curto a manter (s)
+	Shortest scene (s)	Cena mais curta (s)
+	Shortest silence (s)	Silêncio mais curto (s)
+	Shots	Planos
+	Silence threshold (dB)	Limite de silêncio (dB)
+	Skill folder	Pasta das ferramentas de mídia
+	Skill scripts	Scripts das ferramentas de mídia
+	Skill version	Versão das ferramentas de mídia
+	Skip the loudness check	Ignorar a verificação de volume
+	Speech	Fala
+	Speech aware	Sensível à fala
+	Target duration (s)	Duração de destino (s)
+	Target loudness (LUFS)	Volume de destino (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	A resposta da ferramenta não pôde ser lida, ou o arquivo de saída está faltando.
+	The installation has a problem.	A instalação tem um problema.
+	The installation is ready.	A instalação está pronta.
+	The list of operations is not available yet.	A lista de operações ainda não está disponível.
+	The operation did not complete.	A operação não foi concluída.
+	The operation failed. The source files are unchanged.	A operação falhou. Os arquivos de origem não foram alterados.
+	The operation took too long and was stopped.	A operação demorou demais e foi interrompida.
+	The operation used too much memory and was stopped.	A operação usou memória demais e foi interrompida.
+	The operation was canceled. No output file was written.	A operação foi cancelada. Nenhum arquivo de saída foi gravado.
+	The operation “{op}” has no setting “{key}”.	A operação “{op}” não tem a configuração “{key}”.
+	The operation “{op}” is not available.	A operação “{op}” não está disponível.
+	The request could not be read.	A solicitação não pôde ser lida.
+	The result did not pass the check. See the details.	O resultado não passou na verificação. Veja os detalhes.
+	The setting “{key}” of “{op}” has an invalid value.	A configuração “{key}” de “{op}” tem um valor inválido.
+	Tiles (columns x rows)	Blocos (colunas x linhas)
+	Time map file name	Arquivo do mapa de tempo
+	True peak limit (dBTP)	Limite de pico real (dBTP)
+	Variable frame rate guard	Proteção de taxa de quadros variável
+	Waiting	Aguardando
+	Work folder:	Pasta de trabalho:
+	“{value}” is not a valid number for “{name}”.	“{value}” não é um número válido para “{name}”.

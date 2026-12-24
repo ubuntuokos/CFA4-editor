@@ -6758,3 +6758,100 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nessuna nota di revisione. Una nota riguarda l’intervallo di attacco/stacco o il fotogramma alla testina di riproduzione.
 	Review notes are not saved with the project.	Le note di revisione non vengono salvate con il progetto.
 	{note} (changed since the note was made)	{note} (modificato dopo la creazione della nota)
+	A file name cannot be used. Rename the file and try again.	Un nome di file non può essere usato. Rinomina il file e riprova.
+	A file or folder was not accepted. See the details.	Un file o una cartella non è stato accettato. Vedi i dettagli.
+	A limit was exceeded or something required is missing. See the details.	È stato superato un limite o manca qualcosa di necessario. Vedi i dettagli.
+	A source file changed during the run. Nothing was written.	Un file sorgente è cambiato durante l'esecuzione. Non è stato scritto nulla.
+	Add at least one input file.	Aggiungi almeno un file di ingresso.
+	Audio peaks	Picchi audio
+	Black level limit	Limite del livello del nero
+	CFA4's own FFmpeg	L'FFmpeg di CFA4
+	Canceled	Annullato
+	Check Installation	Controlla l'installazione
+	Check the content	Controllo del contenuto
+	Choose a work folder.	Scegli una cartella di lavoro.
+	Choose an output file name.	Scegli un nome per il file di uscita.
+	Contact sheet file name	File del provino a contatto
+	Cut sensitivity	Sensibilità del taglio
+	Cut tolerance (s)	Tolleranza del taglio (s)
+	Deep analysis	Misurazioni aggiuntive
+	Delivery Check	Controllo di consegna
+	Detect Black Borders	Rilevamento dei bordi neri
+	EDL file name	File EDL
+	Elapsed	Trascorso
+	Export ProRes	Esporta come ProRes
+	FFmpeg license	Licenza di FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg o ffprobe non è stato trovato.
+	FFmpeg version	Versione di FFmpeg
+	Find Scenes	Rilevamento delle scene
+	Find beats	Rileva i battiti
+	Follow the center of motion	Segui il movimento
+	Frame-accurate cut	Taglio preciso al fotogramma
+	Highlight ratio	Rapporto dei momenti salienti
+	Ink-saving colors	Colori a risparmio d'inchiostro
+	Input files:	File di ingresso:
+	Job Monitor	Monitor attività
+	Keep the edit list	Mantieni la lista di montaggio
+	Largest file (MB)	Dimensione massima (MB)
+	List only	Solo elenco
+	Longest duration (s)	Durata massima (s)
+	Longest scene (s)	Scena più lunga (s)
+	Loudness range (LU)	Gamma di volume sonoro (LU)
+	Margin (s)	Margine (s)
+	Measure only	Solo misurazione
+	Media Operations	Operazioni multimediali
+	Media inspection tool (ffprobe)	Strumento di ispezione multimediale (ffprobe)
+	Minimum confidence	Affidabilità minima
+	Most cuts	Numero massimo di tagli
+	Normalize Loudness	Correzione del volume sonoro
+	Operation	Operazione
+	Operation:	Operazione:
+	Output file name:	Nome del file di uscita:
+	Platform	Piattaforma
+	Probe	Informazioni sul file multimediale
+	Python version	Versione di Python
+	Quarterly review of the skill version	Revisione trimestrale della versione degli strumenti multimediali
+	Rank by	Ordina per
+	Refused	Rifiutata
+	Round to (pixels)	Arrotonda a (pixel)
+	Run	Esegui
+	Sample rate (Hz)	Frequenza di campionamento (Hz)
+	Sampled	Campionato
+	Samples	Campioni
+	Seconds to examine	Secondi da analizzare
+	Segments (START-END, …)	Segmenti (INIZIO-FINE, …)
+	Sheet width (pixels)	Larghezza (px)
+	Shortest piece to keep (s)	Parte più breve da conservare (s)
+	Shortest scene (s)	Scena più breve (s)
+	Shortest silence (s)	Silenzio più breve (s)
+	Shots	Inquadrature
+	Silence threshold (dB)	Soglia di silenzio (dB)
+	Skill folder	Cartella degli strumenti multimediali
+	Skill scripts	Script degli strumenti multimediali
+	Skill version	Versione degli strumenti multimediali
+	Skip the loudness check	Salta il controllo del volume
+	Speech	Parlato
+	Speech aware	Sensibile al parlato
+	Target duration (s)	Durata di destinazione (s)
+	Target loudness (LUFS)	Volume di destinazione (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	La risposta dello strumento non è leggibile, oppure manca il file di uscita.
+	The installation has a problem.	L'installazione ha un problema.
+	The installation is ready.	L'installazione è pronta.
+	The list of operations is not available yet.	L'elenco delle operazioni non è ancora disponibile.
+	The operation did not complete.	L'operazione non è stata completata.
+	The operation failed. The source files are unchanged.	L'operazione non è riuscita. I file sorgente sono invariati.
+	The operation took too long and was stopped.	L'operazione ha impiegato troppo tempo ed è stata fermata.
+	The operation used too much memory and was stopped.	L'operazione ha usato troppa memoria ed è stata fermata.
+	The operation was canceled. No output file was written.	L'operazione è stata annullata. Nessun file di uscita è stato scritto.
+	The operation “{op}” has no setting “{key}”.	L'operazione «{op}» non ha l'impostazione «{key}».
+	The operation “{op}” is not available.	L'operazione «{op}» non è disponibile.
+	The request could not be read.	Non è stato possibile leggere la richiesta.
+	The result did not pass the check. See the details.	Il risultato non ha superato il controllo. Vedi i dettagli.
+	The setting “{key}” of “{op}” has an invalid value.	L'impostazione «{key}» di «{op}» ha un valore non valido.
+	Tiles (columns x rows)	Riquadri (colonne x righe)
+	Time map file name	File della mappa temporale
+	True peak limit (dBTP)	Limite del picco reale (dBTP)
+	Variable frame rate guard	Protezione frame rate variabile
+	Waiting	In attesa
+	Work folder:	Cartella di lavoro:
+	“{value}” is not a valid number for “{name}”.	«{value}» non è un numero valido per «{name}».

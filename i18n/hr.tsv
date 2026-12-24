@@ -6760,3 +6760,100 @@ export.summary	Low	niska
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nema bilješki pregleda. Bilješka se odnosi na raspon ulazne i izlazne točke ili na sličicu kod glave reprodukcije.
 	Review notes are not saved with the project.	Bilješke pregleda ne spremaju se s projektom.
 	{note} (changed since the note was made)	{note} (promijenjeno od izrade bilješke)
+	A file name cannot be used. Rename the file and try again.	Naziv datoteke ne može se koristiti. Preimenujte datoteku i pokušajte ponovno.
+	A file or folder was not accepted. See the details.	Datoteka ili mapa nije prihvaćena. Pogledajte pojedinosti.
+	A limit was exceeded or something required is missing. See the details.	Prekoračeno je ograničenje ili nedostaje nešto potrebno. Pogledajte pojedinosti.
+	A source file changed during the run. Nothing was written.	Izvorna datoteka promijenila se tijekom izvođenja. Ništa nije zapisano.
+	Add at least one input file.	Dodajte barem jednu ulaznu datoteku.
+	Audio peaks	Zvučni vrhovi
+	Black level limit	Granica razine crne
+	CFA4's own FFmpeg	Vlastiti FFmpeg programa CFA4
+	Canceled	Otkazano
+	Check Installation	Provjeri instalaciju
+	Check the content	Provjera sadržaja
+	Choose a work folder.	Odaberite radnu mapu.
+	Choose an output file name.	Odaberite naziv izlazne datoteke.
+	Contact sheet file name	Datoteka kontaktnog lista
+	Cut sensitivity	Osjetljivost rezanja
+	Cut tolerance (s)	Tolerancija rezanja (s)
+	Deep analysis	Dodatna mjerenja
+	Delivery Check	Provjera isporuke
+	Detect Black Borders	Prepoznavanje crnih rubova
+	EDL file name	EDL datoteka
+	Elapsed	Proteklo
+	Export ProRes	Izvezi kao ProRes
+	FFmpeg license	Licenca za FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg ili ffprobe nije pronađen.
+	FFmpeg version	Verzija FFmpega
+	Find Scenes	Prepoznavanje scena
+	Find beats	Prepoznaj udarce ritma
+	Follow the center of motion	Prati kretanje
+	Frame-accurate cut	Rezanje točno do sličice
+	Highlight ratio	Udio istaknutih trenutaka
+	Ink-saving colors	Boje koje štede tintu
+	Input files:	Ulazne datoteke:
+	Job Monitor	Nadzor zadataka
+	Keep the edit list	Zadrži popis montaže
+	Largest file (MB)	Najveća veličina (MB)
+	List only	Samo popis
+	Longest duration (s)	Najdulje trajanje (s)
+	Longest scene (s)	Najdulja scena (s)
+	Loudness range (LU)	Raspon glasnoće (LU)
+	Margin (s)	Rezerva (s)
+	Measure only	Samo mjerenje
+	Media Operations	Medijske operacije
+	Media inspection tool (ffprobe)	Alat za pregled medija (ffprobe)
+	Minimum confidence	Najmanja pouzdanost
+	Most cuts	Najveći broj rezova
+	Normalize Loudness	Ispravak glasnoće
+	Operation	Operacija
+	Operation:	Operacija:
+	Output file name:	Naziv izlazne datoteke:
+	Platform	Platforma
+	Probe	Informacije o mediju
+	Python version	Verzija Pythona
+	Quarterly review of the skill version	Tromjesečna provjera verzije medijskih alata
+	Rank by	Poredaj prema
+	Refused	Odbijeno
+	Round to (pixels)	Zaokruži na (piksela)
+	Run	Pokreni
+	Sample rate (Hz)	Frekvencija uzorkovanja (Hz)
+	Sampled	Uzorkovano
+	Samples	Uzorci
+	Seconds to examine	Sekunde za skeniranje
+	Segments (START-END, …)	Odsječci (POČETAK-KRAJ, …)
+	Sheet width (pixels)	Širina (px)
+	Shortest piece to keep (s)	Najkraći dio koji se zadržava (s)
+	Shortest scene (s)	Najkraća scena (s)
+	Shortest silence (s)	Najkraća tišina (s)
+	Shots	Kadrovi
+	Silence threshold (dB)	Prag tišine (dB)
+	Skill folder	Mapa medijskih alata
+	Skill scripts	Skripte medijskih alata
+	Skill version	Verzija medijskih alata
+	Skip the loudness check	Preskoči provjeru glasnoće
+	Speech	Govor
+	Speech aware	Uz obzir na govor
+	Target duration (s)	Ciljna duljina (s)
+	Target loudness (LUFS)	Ciljna glasnoća (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Odgovor alata nije se mogao pročitati ili nedostaje izlazna datoteka.
+	The installation has a problem.	Instalacija ima problem.
+	The installation is ready.	Instalacija je spremna.
+	The list of operations is not available yet.	Popis operacija još nije dostupan.
+	The operation did not complete.	Operacija nije dovršena.
+	The operation failed. The source files are unchanged.	Operacija nije uspjela. Izvorne datoteke nisu promijenjene.
+	The operation took too long and was stopped.	Operacija je trajala predugo i zaustavljena je.
+	The operation used too much memory and was stopped.	Operacija je upotrijebila previše memorije i zaustavljena je.
+	The operation was canceled. No output file was written.	Operacija je otkazana. Izlazna datoteka nije zapisana.
+	The operation “{op}” has no setting “{key}”.	Operacija „{op}” nema postavku „{key}”.
+	The operation “{op}” is not available.	Operacija „{op}” nije dostupna.
+	The request could not be read.	Zahtjev se nije mogao pročitati.
+	The result did not pass the check. See the details.	Rezultat nije prošao provjeru. Pogledajte pojedinosti.
+	The setting “{key}” of “{op}” has an invalid value.	Postavka „{key}” operacije „{op}” ima nevaljanu vrijednost.
+	Tiles (columns x rows)	Pločice (stupci x reci)
+	Time map file name	Datoteka vremenske karte
+	True peak limit (dBTP)	Granica stvarnog vrha (dBTP)
+	Variable frame rate guard	Zaštita promjenjive brzine sličica
+	Waiting	Čeka
+	Work folder:	Radna mapa:
+	“{value}” is not a valid number for “{name}”.	„{value}” nije valjan broj za „{name}”.
