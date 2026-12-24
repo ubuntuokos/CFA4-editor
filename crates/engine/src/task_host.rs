@@ -258,6 +258,35 @@ impl TaskHost {
         self.get(id).map(|t| t.state).ok_or_else(|| format!("task `{id}` was dropped"))
     }
 
+    /// What is free and what CFA4 holds, for the Task Manager's header (`tasks.resources`). It
+    /// reads the sample the queue itself uses (at most one every [`SAMPLE_EVERY`]); a number
+    /// nobody can read is `null`, never 0.
+    pub fn resources(&mut self) -> serde_json::Value {
+        self.refresh(false);
+        let budget = self.manager.budget();
+        let gpus: Vec<serde_json::Value> = self
+            .snap
+            .nominal
+            .gpus
+            .iter()
+            .map(|g| {
+                serde_json::json!({
+                    "node": g.node,
+                    "vramTotalBytes": g.vram_total_bytes,
+                    "vramFreeBytes": self.snap.vram_free_bytes(&g.node),
+                    "vramReservedBytes": self.manager.reserved_vram_bytes(&g.node),
+                })
+            })
+            .collect();
+        serde_json::json!({
+            "ramFreeBytes": self.snap.ram_free_effective_bytes(),
+            "ramReservedBytes": self.manager.reserved_ram_bytes(),
+            "cpuBudgetMilli": budget.cpu_milli,
+            "cpuReservedMilli": self.manager.reserved_cpu_milli(),
+            "gpus": gpus,
+        })
+    }
+
     /// Name task `id` for the user (shown by `tasks.list`).
     pub fn set_label(&mut self, id: &str, label: &str) {
         let label: String = label.chars().take(MAX_LABEL).collect();
@@ -600,6 +629,53 @@ mod tests {
         h.schedule("x", now + MIN, None, MissedStart::RunLate).unwrap();
         assert!(h.decide("x", "explode").is_err());
         assert!(h.schedule("tz", now, Some("Nowhere/Atlantis".into()), MissedStart::RunLate).is_err());
+    }
+
+    #[test]
+    fn resources_show_what_is_read_and_reserved_and_sample_no_faster() {
+        use cfa4_tasks::resources::{Current, GpuCurrent, GpuNominal, Nominal};
+        let reads = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let count = reads.clone();
+        let gpu = |node: &str, total| GpuNominal {
+            node: node.into(),
+            vendor: cfa4_route::Vendor::Amd,
+            driver: "amdgpu".into(),
+            vram_total_bytes: total,
+            drives_display: Some(false),
+        };
+        let mut h = TaskHost::new(Arc::new(move || {
+            count.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            Snapshot {
+                nominal: Nominal {
+                    ram_physical_bytes: Some(32 * GIB),
+                    cpus_online: Some(8),
+                    gpus: vec![gpu("renderD128", Some(8 * GIB)), gpu("renderD129", None)],
+                    ..Nominal::default()
+                },
+                current: Current {
+                    ram_available_bytes: Some(20 * GIB),
+                    gpus: vec![GpuCurrent { node: "renderD128".into(), vram_used_bytes: Some(GIB), busy_percent: None }],
+                    ..Current::default()
+                },
+                notes: vec![],
+            }
+        }));
+        let small = |h: &mut TaskHost| h.fit(Class::Background, 2 * GIB, 1000);
+        assert_eq!(h.admit("job-1", small), Admission::Start);
+        let got = h.resources();
+        assert_eq!((got["ramFreeBytes"].as_u64(), got["ramReservedBytes"].as_u64()), (Some(20 * GIB), Some(2 * GIB)));
+        assert_eq!(got["cpuReservedMilli"], 1000);
+        assert_eq!(got["gpus"][0]["vramFreeBytes"].as_u64(), Some(7 * GIB));
+        assert!(got["gpus"][1]["vramFreeBytes"].is_null() && got["gpus"][1]["vramTotalBytes"].is_null());
+        for _ in 0..50 {
+            h.resources();
+        }
+        assert_eq!(reads.load(std::sync::atomic::Ordering::Relaxed), 1, "one sample per SAMPLE_EVERY");
+
+        let mut empty = TaskHost::new(Arc::new(Snapshot::default));
+        let got = empty.resources();
+        assert!(got["ramFreeBytes"].is_null() && got["cpuBudgetMilli"].is_null());
+        assert_eq!(got["gpus"], serde_json::json!([]));
     }
 
     /// A journal that keeps what it was told.

@@ -6693,3 +6693,7 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	unknown	белгісіз
+	Free memory {free}, reserved {reserved}	Бос жад {free}, резервтелгені {reserved}
+	Processors reserved {reserved} of {budget}	Резервтелген процессорлар: {budget} ішінен {reserved}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: бос VRAM {free}, резервтелгені {reserved}

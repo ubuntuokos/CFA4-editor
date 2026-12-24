@@ -6694,3 +6694,7 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	unknown	nežinoma
+	Free memory {free}, reserved {reserved}	Laisva atmintis {free}, rezervuota {reserved}
+	Processors reserved {reserved} of {budget}	Rezervuota procesorių {reserved} iš {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: laisva VRAM {free}, rezervuota {reserved}

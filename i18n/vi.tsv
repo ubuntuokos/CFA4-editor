@@ -6691,3 +6691,7 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+	unknown	không rõ
+	Free memory {free}, reserved {reserved}	Bộ nhớ trống {free}, đã giữ chỗ {reserved}
+	Processors reserved {reserved} of {budget}	Bộ xử lý đã giữ chỗ {reserved} trên {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM trống {free}, đã giữ chỗ {reserved}

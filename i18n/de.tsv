@@ -6698,3 +6698,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	unknown	unbekannt
+	Free memory {free}, reserved {reserved}	Freier Speicher {free}, reserviert {reserved}
+	Processors reserved {reserved} of {budget}	Reservierte Prozessoren {reserved} von {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: freier VRAM {free}, reserviert {reserved}

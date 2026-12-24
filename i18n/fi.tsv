@@ -6693,3 +6693,7 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+	unknown	tuntematon
+	Free memory {free}, reserved {reserved}	Vapaa muisti {free}, varattu {reserved}
+	Processors reserved {reserved} of {budget}	Varattuja suorittimia {reserved}/{budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vapaa VRAM {free}, varattu {reserved}
