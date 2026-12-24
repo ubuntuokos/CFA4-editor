@@ -2188,6 +2188,13 @@
   },
   {
    "class": "job",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "multi/mod.rs",
+   "name": "Job"
+  },
+  {
+   "class": "job",
    "crate": "cfa4-gstreamer",
    "kind": "struct",
    "module": "lib.rs",
@@ -2820,6 +2827,13 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "struct",
+   "module": "gpu_multi.rs",
+   "name": "Options"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
    "module": "serve.rs",
    "name": "Reply"
   },
@@ -3235,6 +3249,13 @@
    "kind": "struct",
    "module": "background.rs",
    "name": "Need"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "camera_hw.rs",
+   "name": "CameraHost"
   },
   {
    "class": "other",
@@ -5627,6 +5648,20 @@
    "class": "other",
    "crate": "cfa4-gpu",
    "kind": "struct",
+   "module": "multi/mod.rs",
+   "name": "Outcome"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "enum",
+   "module": "multi/mod.rs",
+   "name": "Strategy"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
    "module": "objmask.rs",
    "name": "GpuObjectMask"
   },
@@ -7713,6 +7748,13 @@
    "class": "other",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "camera_smooth.rs",
+   "name": "SmoothPath"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "cftrack.rs",
    "name": "CorrTracker"
   },
@@ -9335,6 +9377,11 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-cli/camera_host.rs",
+   "item": "camera_hw",
+   "to": "cfa4-engine"
+  },
+  {
    "from": "cfa4-cli/codecs_cmd.rs",
    "item": "Format",
    "to": "cfa4-export"
@@ -9373,6 +9420,21 @@
    "from": "cfa4-cli/ff_cmd.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/gpu_multi.rs",
+   "item": "export_renderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_multi.rs",
+   "item": "multi",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_multi.rs",
+   "item": "transfer",
+   "to": "cfa4-gpu"
   },
   {
    "from": "cfa4-cli/gpu_transfer.rs",
@@ -9452,6 +9514,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "ExportRenderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "multi",
    "to": "cfa4-gpu"
   },
   {
@@ -10228,6 +10295,11 @@
    "from": "cfa4-engine/auto_previews.rs",
    "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/autosave.rs",
+   "item": "reader",
+   "to": "cfa4-media"
   },
   {
    "from": "cfa4-engine/autosave.rs",
@@ -13120,6 +13192,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/particle_emitter.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/particle_emitter.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/paste_media.rs",
    "item": "BinId",
    "to": "cfa4-project"
@@ -13143,6 +13225,11 @@
    "from": "cfa4-engine/perf.rs",
    "item": "pool",
    "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-engine/perf.rs",
+   "item": "animated",
+   "to": "cfa4-media"
   },
   {
    "from": "cfa4-engine/perf.rs",
@@ -17546,6 +17633,11 @@
   },
   {
    "from": "cfa4-render/mask.rs",
+   "item": "WorkingSpace",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
    "item": "Rect",
    "to": "cfa4-geom"
   },
@@ -17572,6 +17664,11 @@
   {
    "from": "cfa4-render/mask.rs",
    "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
+   "item": "find_effect",
    "to": "cfa4-project"
   },
   {
