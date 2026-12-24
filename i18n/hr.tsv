@@ -1837,6 +1837,7 @@
 	Apply Default Video Transition	Primijeni zadani video prijelaz
 	Apply a cut at each detected cut point	Primijeni rez na svakoj otkrivenoj točki reza
 	At Unnumbered Markers	Na nenumeriranim oznakama
+	At Beat Markers	Na oznakama ritma
 	Audio Only	Samo zvuk
 	Audio Previews:	Pregledi zvuka:
 	Audio analysis:	Analiza zvuka:
@@ -4832,6 +4833,7 @@ export.summary	Low	niska
 	Filter messages	Filtriraj poruke
 	Idle	Neaktivan
 	Kernel dropped: {count}	Jezgra je odbacila: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Odlazna povratna informacija: {sent} poslano, {dropped} odbačeno, {offline} bez uređaja, {errors} pogrešaka, {unsupported} nepodržano
 	Learn Assignments…	Učenje dodjela…
 	Load profile	Učitaj profil
 	MIDI Monitor…	MIDI monitor…
@@ -6644,3 +6646,72 @@ export.summary	Low	niska
 	TRANSCRIPT	TRANSKRIPT
 	GENERATING	GENERIRANJE
 	ERROR	POGREŠKA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset daje pohranjeno i aktivno područje slike datoteke slikovnog zapisa i točno jedan element MCASubDescriptors (RDD 52, odjeljak 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Inačice
+	Hook	Udica
+	Call to action	Poziv na akciju
+	Narrator	Pripovjedač
+	Add Variant	Dodaj inačicu
+	Remove Variant	Ukloni inačicu
+	Queue for export	Stavi u red za izvoz
+	Make Variants	Izradi inačice
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Svaki redak postaje zasebna sekvenca iz ovog isječka: mediji su zajednički, nove su samo razlike
+	The quick clip's sound	Zvuk brzog isječka
+	Same aspect	Isti omjer slike
+	Making variants…	Izrada inačica…
+	{count} variants made	Izrađeno inačica: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Ispunite barem jedan redak: udicu, poziv na akciju, pripovjedača, jezik ili omjer slike
+	Quick Clip Variants	Inačice brzog isječka
+	Not recommended on this machine.	Ne preporučuje se na ovom računalu.
+	Preparation needed.	Potrebna je priprema.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je učitan, ali kopiranje između kartica nije provjereno: pokrenite test kopiranja iz vodiča.
+	Cannot be determined: some data cannot be read.	Nije moguće utvrditi: neke podatke nije moguće pročitati.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Dvije kartice su na dva različita procesora, pa izravno kopiranje može biti sporije nego preko memorije sustava. Uz isključeno računalo premjestite obje kartice u utore istog procesora.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Obje kartice su iza skupa čipova, gdje se kopije mogu izgubiti bez poruke o pogrešci. Stavite barem jednu karticu u utor povezan s procesorom.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Memorijski prozor (BAR1) je malen, pa se mogu dijeliti samo mali međuspremnici. U BIOS-u uključite Above 4G Decoding i Resizable BAR ili pogledajte vodič.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot je uključen, pa se lokalno izgrađen modul može učitati samo ako ga potpišete vlastitim ključem.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU prevodi adrese: vodič zahtijeva opciju jezgre iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ova grana NVIDIA upravljačkog programa nije podržana (podržane: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare nije učitan.
+	Processor of each card	Procesor svake kartice
+	Slot wiring	Spoj utora
+	Memory window (BAR1)	Memorijski prozor (BAR1)
+	NVIDIA driver version	Verzija NVIDIA upravljačkog programa
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Nije čitljivo: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Ne morate ništa učiniti: podaci između kartica idu preko memorije sustava.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nijedna funkcija CFA4 još ne koristi VRAMShare. Instalacija pomaže samo vašim programima (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Ako vaše kartice podržavaju CUDA P2P (provjerite: nvidia-smi topo -p2p r), koristite to umjesto VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Upozorenje: VRAMShare je eksperimentalan. Zamjenjuje NVIDIA modul jezgre ponovno izgrađenim. Grafička sesija se zaustavlja tijekom zamjene, pogreška upravljačkog programa ili jezgre može zaustaviti računalo i uzrokovati gubitak podataka, a podrška za vaš par kartica nije zajamčena.
+	Setup guide of the VRAMShare project ({version})	Vodič za instalaciju projekta VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Dijeljenje memorije između grafičkih kartica (VRAMShare)
+	Apply Anyway	Ipak primijeni
+	Correct clock drift (changes clip speed)	Ispravi odstupanje sata (mijenja brzinu isječka)
+	{name}: offset {seconds} s, reliable match	{name}: pomak {seconds} s, pouzdano podudaranje
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: pomak {seconds} s, nepouzdano podudaranje. Provjerite ga ili upotrijebite markere ili In točke.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tijekom {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
+	Analyzing audio…	Analiza zvuka…
+	Insert the selected words at the playhead	Umetni odabrane riječi na glavu za reprodukciju
+	Overwrite with the selected words at the playhead	Prepiši odabranim riječima na glavi za reprodukciju
+	Show Source Transcript (Shift+Z)	Prikaži transkript izvora (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podisječak se umeće cijeli. Za odabir riječi otvorite njegov glavni isječak.
+	Transcribe clip	Transkribiraj isječak
+	Open a clip in the Source monitor to see its transcript.	Otvorite isječak u izvornom monitoru da biste vidjeli njegov transkript.
+	UI Font Size	Veličina fonta sučelja
+	Copy Keyframes	Kopiraj ključne kadrove
+	Paste Keyframes	Zalijepi ključne kadrove
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}
+	Changed by hand	Ručno promijenjeno
+	Back to Template Value	Vrati vrijednost predloška
+	Changed by hand: {count}	Ručno promijenjeno: {count}
+	Update From Template	Ažuriraj iz predloška
+	Hand-changed values kept: {count}	Zadržane ručno promijenjene vrijednosti: {count}
+	Reset to Template Value	Vrati na vrijednost predloška
+	Apply New Version	Primijeni novu verziju
+	Track Plane	Praćenje ravnine
+	Track plane backward and apply	Prati ravninu unatrag i primijeni
+	Track plane forward and apply	Prati ravninu unaprijed i primijeni
+	Tracking {done}/{total}	Praćenje {done}/{total}
+	Plane applied	Ravnina primijenjena

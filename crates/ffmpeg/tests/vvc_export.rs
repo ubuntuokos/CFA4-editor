@@ -52,6 +52,7 @@ fn project(frames: i64) -> (Arc<Project>, ItemId, SourceMap) {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,
@@ -140,4 +141,54 @@ fn two_pass_and_odd_sizes_are_refused() {
     let s = settings(&path, BitrateMode::Vbr2Pass, VvcSpeed::Fast);
     assert!(export(&p, seq, &s, &m, &Progress::default()).is_err());
     assert!(!path.exists());
+}
+
+/// The VTM (JVET reference decoder, `scripts/dev/vvc-decoder.py vtm`, or `CFA4_VTM_DECODER`).
+fn vtm() -> Option<PathBuf> {
+    let from_env = std::env::var_os("CFA4_VTM_DECODER").map(PathBuf::from);
+    let default = cfa4_testkit::workspace_root().join("target").join("vvc-vtm").join("bin").join("DecoderApp");
+    from_env.into_iter().chain([default]).find(|p| p.is_file())
+}
+
+/// Gate G3 (CFA4-VVC-001): the exported file is decoded by the VTM and by FFmpeg, to the same
+/// pictures, bit for bit.
+#[test]
+fn the_vtm_and_ffmpeg_decode_the_exported_file_to_the_same_pictures() {
+    cfa4_ffmpeg::vvc_export::register();
+    if !available(Format::Vvc) {
+        skip("no libvvenc in the linked FFmpeg");
+        return;
+    }
+    let Some(vtm) = vtm() else {
+        skip("no VTM DecoderApp (python3 scripts/dev/vvc-decoder.py vtm, or CFA4_VTM_DECODER)");
+        return;
+    };
+    let ffmpeg = std::env::var("CFA4_FFMPEG").unwrap_or_else(|_| "ffmpeg".into());
+    let (p, seq, m) = project(30);
+    let path = out("vtm.mp4");
+    export(&p, seq, &settings(&path, BitrateMode::Crf, VvcSpeed::Faster), &m, &Progress::default()).unwrap();
+
+    // the elementary stream the VTM reads
+    let bit = out("vtm.266");
+    let o =
+        Command::new(&ffmpeg).args(["-v", "error", "-y", "-i"]).arg(&path).args(["-c", "copy", "-bsf:v", "vvc_mp4toannexb", "-f", "vvc"]).arg(&bit).output();
+    let Ok(o) = o else {
+        skip_cli("no ffmpeg CLI");
+        return;
+    };
+    assert!(o.status.success() && o.stderr.is_empty(), "annex b: {}", String::from_utf8_lossy(&o.stderr));
+    let yuv = out("vtm.yuv");
+    let o = Command::new(&vtm).arg("-b").arg(&bit).arg("-o").arg(&yuv).args(["-d", "10"]).output().unwrap();
+    assert!(o.status.success(), "VTM: {}{}", String::from_utf8_lossy(&o.stdout), String::from_utf8_lossy(&o.stderr));
+    let vtm_pictures = std::fs::read(&yuv).unwrap();
+
+    let o = Command::new(&ffmpeg).args(["-v", "error", "-i"]).arg(&path).args(["-f", "rawvideo", "-pix_fmt", "yuv420p10le", "-"]).output().unwrap();
+    assert!(o.status.success() && o.stderr.is_empty(), "ffmpeg: {}", String::from_utf8_lossy(&o.stderr));
+    let picture = 320 * 180 * 3 / 2 * 2;
+    assert_eq!(o.stdout.len(), 30 * picture, "FFmpeg decodes 30 pictures");
+    assert_eq!(vtm_pictures.len(), o.stdout.len(), "the VTM decodes as many pictures as FFmpeg");
+    assert!(vtm_pictures == o.stdout, "the VTM and FFmpeg decode different pictures");
+    for f in [&path, &bit, &yuv] {
+        let _ = std::fs::remove_file(f);
+    }
 }

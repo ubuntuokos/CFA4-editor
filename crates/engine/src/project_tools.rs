@@ -25,11 +25,12 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use cfa4_project::{BinEntry, FindOp, FindQuery, FindRow, ItemId, ItemKind, MarkerKind, MediaRef, Project, SearchBin, TrackKind};
+use cfa4_project::{BinEntry, FindOp, FindQuery, FindRow, ItemId, ItemKind, Marker, MarkerKind, MediaRef, Project, SearchBin, TrackKind};
 use cfa4_time::{Tick, TimeDisplay, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use crate::beat_markers::is_beat_marker;
 use crate::commands::{CommandSpec, always, bad, bool_p, has_project_selection, has_seq, str_p, u64_p};
 use crate::{EngineError, Result, Session};
 
@@ -178,7 +179,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             "Automate to Sequence…",
             &["Clip"],
             None,
-            r#"{"items":[id]?,"ordering":"sort|selection","placement":"sequentially|unnumberedMarkers","method":"insert|overwrite","overlapFrames":n=30,"stillFrames":n?,"videoTransition":bool=true,"audioTransition":bool=true,"ignoreAudio":bool=false,"ignoreVideo":bool=false}"#,
+            r#"{"items":[id]?,"ordering":"sort|selection","placement":"sequentially|unnumberedMarkers|beatMarkers","method":"insert|overwrite","overlapFrames":n=30,"stillFrames":n?,"videoTransition":bool=true,"audioTransition":bool=true,"ignoreAudio":bool=false,"ignoreVideo":bool=false}"#,
             can_automate,
             automate_to_sequence,
         ),
@@ -1239,8 +1240,8 @@ fn generate_waveform(s: &mut Session, p: &Value) -> Result<Value> {
 // ---------------------------------------------------------------------------------------------
 
 /// Clip ▸ Automate to Sequence…: place the selected Project panel items in the active sequence
-/// at the playhead (sequentially, or at the sequence's unnumbered — unnamed — markers), by insert
-/// or overwrite, on the source-patched tracks. Consecutive clips overlap by `overlapFrames`
+/// at the playhead (sequentially, at the sequence's unnumbered — unnamed — markers, or at its beat
+/// markers), by insert or overwrite, on the source-patched tracks. Consecutive clips overlap by `overlapFrames`
 /// (taken from the outgoing clip's tail) and get the default transitions over the overlap. One
 /// undo step.
 fn automate_to_sequence(s: &mut Session, p: &Value) -> Result<Value> {
@@ -1248,8 +1249,11 @@ fn automate_to_sequence(s: &mut Session, p: &Value) -> Result<Value> {
     let ordering = str_p(p, "ordering").unwrap_or("sort");
     let placement = str_p(p, "placement").unwrap_or("sequentially");
     let method = str_p(p, "method").unwrap_or("insert");
-    if !matches!(ordering, "sort" | "selection") || !matches!(placement, "sequentially" | "unnumberedMarkers") || !matches!(method, "insert" | "overwrite") {
-        return Err(bad(cmd, "ordering: sort|selection, placement: sequentially|unnumberedMarkers, method: insert|overwrite"));
+    if !matches!(ordering, "sort" | "selection")
+        || !matches!(placement, "sequentially" | "unnumberedMarkers" | "beatMarkers")
+        || !matches!(method, "insert" | "overwrite")
+    {
+        return Err(bad(cmd, "ordering: sort|selection, placement: sequentially|unnumberedMarkers|beatMarkers, method: insert|overwrite"));
     }
     let q = s.active_sequence().ok_or(EngineError::NoSequence)?;
     let rate = q.settings.frame_rate;
@@ -1290,11 +1294,19 @@ fn automate_to_sequence(s: &mut Session, p: &Value) -> Result<Value> {
     }
     // destinations. `cut_overlap[k]` is the overlap between clip k and k+1 (placement-clamped).
     let mut cut_overlap: Vec<Tick> = Vec::new();
-    let starts: Vec<Tick> = if placement == "unnumberedMarkers" {
-        let mut m: Vec<Tick> = q.markers.iter().filter(|m| m.name.is_empty() && m.kind == MarkerKind::Comment).map(|m| rate.snap(m.start)).collect();
+    let at_markers = placement != "sequentially";
+    let starts: Vec<Tick> = if at_markers {
+        let beats = placement == "beatMarkers";
+        let wanted = |m: &&Marker| if beats { is_beat_marker(m) } else { m.name.is_empty() && m.kind == MarkerKind::Comment };
+        let mut m: Vec<Tick> = q.markers.iter().filter(wanted).map(|m| rate.snap(m.start)).collect();
         m.sort();
+        if beats {
+            // two beats can snap to the same sequence frame
+            m.dedup();
+        }
         if m.is_empty() {
-            return Err(EngineError::Other("the sequence has no unnumbered markers".into()));
+            let what = if beats { "beat" } else { "unnumbered" };
+            return Err(EngineError::Other(format!("the sequence has no {what} markers")));
         }
         plan.truncate(m.len());
         m.truncate(plan.len());
@@ -1335,7 +1347,7 @@ fn automate_to_sequence(s: &mut Session, p: &Value) -> Result<Value> {
     let mut placed = Vec::new();
     let mut result: Result<()> = Ok(());
     for (k, ((id, r), at)) in plan.iter().zip(&starts).enumerate() {
-        let insert = method == "insert" && placement == "unnumberedMarkers";
+        let insert = method == "insert" && at_markers;
         match crate::commands::place_item(s, *id, *r, *at, vdest, adest, insert, "Automate to Sequence", None) {
             Ok(ids) => placed.push((k, ids)),
             Err(e) => {

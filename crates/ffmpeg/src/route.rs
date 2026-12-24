@@ -91,6 +91,74 @@ pub fn amf_route_backend() -> Option<Arc<dyn Backend>> {
     Some(Arc::new(AmfRoute { id }))
 }
 
+/// The router id of the H.266 encoder (`routing.toml`, task [`VVC_TASK`]).
+pub const VVC_ROUTE_ID: &str = "ffmpeg-libvvenc";
+
+/// The router task of H.266 encoding.
+pub const VVC_TASK: &str = "video.encode.vvc";
+
+/// Whether the routing order of [`VVC_TASK`] names [`VVC_ROUTE_ID`]: a table (the user's file on
+/// top of the shipped one) that leaves it out keeps H.266 export closed.
+pub fn vvc_routed_in(table: &cfa4_route::Table) -> bool {
+    cfa4_route::TaskId::new(VVC_TASK).is_ok_and(|task| table.order(&task, Family::CodecEncode).iter().any(|b| b.as_str() == VVC_ROUTE_ID))
+}
+
+/// Whether the linked FFmpeg has the `libvvenc` encoder.
+#[cfg(feature = "ffmpeg")]
+fn libvvenc_present() -> bool {
+    crate::vvc_export::has_libvvenc()
+}
+
+#[cfg(not(feature = "ffmpeg"))]
+fn libvvenc_present() -> bool {
+    false
+}
+
+/// The `ffmpeg-libvvenc` route: H.266 encoding through FFmpeg's libvvenc (VVC-03, ADR 0013).
+struct LibvvencRoute {
+    id: BackendId,
+}
+
+impl Backend for LibvvencRoute {
+    fn id(&self) -> &BackendId {
+        &self.id
+    }
+
+    fn devices<'a>(&self, inventory: &'a Inventory) -> Vec<&'a Device> {
+        inventory.devices().iter().filter(|d| d.kind == DeviceKind::Cpu).collect()
+    }
+
+    fn accepts(&self, task: &Task, _device: &Device) -> Result<(), String> {
+        if task.family != Family::CodecEncode || task.id.as_str() != VVC_TASK {
+            return Err("this route encodes H.266 only".into());
+        }
+        if !crate::compiled_in() {
+            return Err("this build of CFA4 was made without the FFmpeg backend".into());
+        }
+        if !crate::registered() {
+            return Err(format!("no usable FFmpeg (GPL-3 build, {} or later) was found", crate::min_version_text()));
+        }
+        if !crate::enabled() {
+            return Err("the FFmpeg backend is switched off in Settings ▸ Media Backends".into());
+        }
+        if !libvvenc_present() {
+            return Err("the FFmpeg in use has no libvvenc (it comes with cfa4-restricted-extras)".into());
+        }
+        Ok(())
+    }
+
+    fn serves(&self, family: Family) -> bool {
+        family == Family::CodecEncode
+    }
+}
+
+/// The libvvenc route to register with the router. `None` only if the shipped id were invalid,
+/// which a test rules out.
+pub fn libvvenc_route_backend() -> Option<Arc<dyn Backend>> {
+    let id = BackendId::new(VVC_ROUTE_ID).ok()?;
+    Some(Arc::new(LibvvencRoute { id }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -103,6 +171,28 @@ mod tests {
         let table = Table::builtin().unwrap_or_else(|e| panic!("{e}"));
         let text = format!("{table:?}");
         assert!(text.contains("\"ffmpeg\""), "routing.toml must name the ffmpeg backend");
+    }
+
+    #[test]
+    fn the_libvvenc_route_takes_only_h266_encoding_and_says_why_not() {
+        let Some(backend) = libvvenc_route_backend() else { panic!("route id must be valid") };
+        let cpu = Device::cpu();
+        let vvc = Task::new("video.encode.vvc", Family::CodecEncode).unwrap_or_else(|e| panic!("{e}"));
+        let reason = backend.accepts(&vvc, &cpu).err().unwrap_or_default();
+        assert!(!reason.is_empty(), "nothing registered FFmpeg here: declined with a reason");
+        let h264 = Task::new("video.encode.h264", Family::CodecEncode).unwrap_or_else(|e| panic!("{e}"));
+        assert!(backend.accepts(&h264, &cpu).err().unwrap_or_default().contains("H.266"));
+        let decode = Task::new("video.decode.vvc", Family::CodecDecode).unwrap_or_else(|e| panic!("{e}"));
+        assert!(backend.accepts(&decode, &cpu).is_err());
+        assert!(backend.serves(Family::CodecEncode) && !backend.serves(Family::CodecDecode));
+    }
+
+    #[test]
+    fn the_shipped_table_routes_h266_encoding_and_a_user_table_can_close_it() {
+        let table = Table::builtin().unwrap_or_else(|e| panic!("{e}"));
+        assert!(vvc_routed_in(&table));
+        let user = Table::parse("[compute.task.\"video.encode.vvc\"]\norder = [\"software\"]\n").unwrap_or_else(|e| panic!("{e}"));
+        assert!(!vvc_routed_in(&table.merged(user)));
     }
 
     #[test]

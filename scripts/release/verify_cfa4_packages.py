@@ -311,6 +311,43 @@ def verify_flatpak_manifests(root: Path = ROOT) -> None:
         if missing:
             raise AuditError(f"Flatpak manifest {name} no longer has: {missing}")
 
+SHOTCUT_SCOPE_SOURCES = (
+    "packaging/linux/io.github.ubuntuokos.cfa4.mime.xml",
+    "packaging/linux/io.github.ubuntuokos.cfa4.desktop",
+    "packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop",
+    "packaging/linux/nfpm.yaml",
+)
+# a foreign project format the package must not claim (CS-3) and the MLT tools it must not need (CS-4)
+FOREIGN_FORMAT = re.compile(r"\*\.(mlt|kdenlive)\b|application/(x-)?(mlt|kdenlive)|\bmelt\b|libmlt", re.IGNORECASE)
+
+
+def verify_shotcut_scope(names: set[str], package: str) -> None:
+    """Plan CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001 13.5 (CS-4, CS-6): the package carries no `melt`
+    or MLT library (it is only a test oracle) and none of the Shotcut test fixtures or their
+    generator script."""
+    stray = sorted(
+        name for name in names
+        if Path(name).name in ("melt", "mlt-melt") or Path(name).name.startswith("libmlt")
+        or "tests/data/shotcut" in name or Path(name).name == "sc5-make-fixtures.sh"
+    )
+    if stray:
+        raise AuditError(f"{package} carries Shotcut/MLT test or oracle files: {stray}")
+
+
+def verify_shotcut_scope_sources(root: Path = ROOT) -> None:
+    """CS-3 and CS-4: the MIME definition, the `.desktop` files and `nfpm.yaml` neither claim
+    `.mlt`/`.kdenlive` (a Shotcut project is imported through the menu, not registered) nor name
+    `melt`/MLT as a dependency."""
+    for rel in SHOTCUT_SCOPE_SOURCES:
+        try:
+            text = (root / rel).read_text(encoding="utf-8")
+        except OSError as exc:
+            raise AuditError(f"packaging source unreadable: {rel}: {exc}") from exc
+        found = sorted({match.group(0) for line in text.splitlines()
+                        if not line.lstrip().startswith("#") for match in FOREIGN_FORMAT.finditer(line)})
+        if found:
+            raise AuditError(f"{rel} claims a foreign project format or an MLT dependency: {found}")
+
 
 def parse_listing(listing: str, strip: str) -> dict[str, int]:
     """Regular files and links of a `dpkg-deb --contents` / `unsquashfs -lls` listing
@@ -368,6 +405,7 @@ def verify_tarball(path: Path, version: str) -> None:
         verify_ffmpeg(set(files), FFMPEG_DIR, "tarball")
         verify_docs({name: member.size for name, member in files.items()}, "share/doc/cfa4", "tarball")
         verify_surface_runtime({name: member.size for name, member in files.items()}, "bin", "lib/cfa4/python", "tarball")
+        verify_shotcut_scope(set(files), "tarball")
         for name in ("install.sh", "bin/cfa4", "bin/cfa4-cli", "bin/cfa4-qt"):
             if not files[name].mode & 0o111 or files[name].size == 0:
                 raise AuditError(f"tarball executable invalid: {name}")
@@ -435,6 +473,7 @@ def verify_deb(path: Path, version: str) -> None:
     verify_dcpomatic(names, ".deb")
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
+    verify_shotcut_scope(names, ".deb")
     # the Ubuntu archive provides PySide6 to the .deb; it never carries its own
     if any(name.startswith(PYSIDE6_DIR + "/") for name in names):
         raise AuditError(".deb bundles PySide6; it depends on python3-pyside6.* instead")
@@ -587,6 +626,7 @@ def verify_appimage(path: Path) -> None:
     verify_ffmpeg(set(sizes), f"usr/{FFMPEG_DIR}", "AppImage")
     verify_docs(sizes, "usr/share/doc/cfa4", "AppImage")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", "AppImage")
+    verify_shotcut_scope(set(sizes), "AppImage")
     missing = [doc for doc in PYSIDE6_DOCS if sizes.get(f"usr/share/doc/cfa4/pyside6/{doc}", 0) <= 0]
     if missing:
         raise AuditError(f"AppImage lacks the bundled PySide6 / Qt licences: {missing}")
@@ -602,6 +642,7 @@ def verify_package_set(dist: Path, version: str) -> dict:
     verify_appimage(dist / f"{prefix}.AppImage")
     verify_tarball(dist / f"{prefix}.tar.gz", version)
     verify_flatpak_manifests()
+    verify_shotcut_scope_sources()
     # The restricted extras are built only on request (package.sh --formats "deb restricted"): checked
     # when present, never required.
     restricted = dist / f"cfa4-restricted-extras-{version}-linux-x86_64.deb"

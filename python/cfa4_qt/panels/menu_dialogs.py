@@ -519,7 +519,7 @@ class MenuDialog(ClipDialog):
     def _automate(self) -> None:
         self._label(fmt("To {name}", name=_str(self.info.get("sequence"))))
         self.radio_row("ordering", N_("Ordering:"), [("sort", N_("Sort Order")), ("selection", N_("Selection Order"))])
-        self.radio_row("placement", N_("Placement:"), [("sequentially", N_("Sequentially")), ("unnumberedMarkers", N_("At Unnumbered Markers"))])
+        self.radio_row("placement", N_("Placement:"), [("sequentially", N_("Sequentially")), ("unnumberedMarkers", N_("At Unnumbered Markers")), ("beatMarkers", N_("At Beat Markers"))])
         self.radio_row("method", N_("Method:"), [("insert", N_("Insert Edit")), ("overwrite", N_("Overwrite Edit"))])
         self.number("overlapFrames", N_("Clip Overlap:"), 0, 600, " " + tr("frames"), 0)
         self.number("stillFrames", N_("Frames per Still:"), 1, 100_000, " " + tr("frames"), 0)

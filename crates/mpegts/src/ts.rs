@@ -207,6 +207,9 @@ pub(crate) fn codec_of(stream_type: u8, desc: &[u8], hdmv: bool) -> Codec {
         0x11 => Codec::AacLatm,
         0x1B => Codec::H264,
         0x24 => Codec::Hevc,
+        0xD2 => Codec::Avs2,
+        0xD4 => Codec::Avs3,
+        0xD5 => Codec::AudioVivid,
         0x80 if hdmv => Codec::LpcmBluray,
         0x80 => Codec::Mpeg2Video,
         0x81 => Codec::Ac3,
@@ -418,6 +421,9 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, packet_size: usize, sync_off
                             units: Vec::new(),
                             lpcm: None,
                             aob: None,
+                            avs: crate::uwa::find_avs3_descriptor(desc).or_else(|| crate::uwa::find_avs2_descriptor(desc)),
+                            hdr_vivid: crate::uwa::find_cuvv_descriptor(desc),
+                            utc_range_ms: None,
                             pes_packets: 0,
                             skipped_bytes: 0,
                         };
@@ -441,6 +447,12 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, packet_size: usize, sync_off
             let (hdr, bytes) = e.asm.packet(pk.pusi, pk.payload);
             if let Some(h) = hdr {
                 e.stream.pes_packets += 1;
+                if let Some(t) = h.private_data.as_ref().and_then(crate::uwa::parse_timestamp)
+                    && t.valid
+                {
+                    let r = &mut e.stream.utc_range_ms;
+                    *r = Some(r.map_or((t.utc_ms, t.utc_ms), |(a, b)| (a.min(t.utc_ms), b.max(t.utc_ms))));
+                }
                 let pts = h.pts.map(|t| unwrap.unwrap(t));
                 let dts = h.dts.map(|t| unwrap.unwrap(t));
                 e.split.pes_start(pts, dts);

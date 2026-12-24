@@ -388,6 +388,17 @@ jobs:
         env:
           CFA4_REQUIRE_ORACLES: "1"
         run: cargo test --workspace --exclude cfa4-ui --release --locked --timings
+      # CineCert evidence (plan CFA4-CINECERT-001 ch.17, CC-8e): the acceptance tests write one
+      # `<package>.provenance.json` per package here. Upload only; it must not fail this job.
+      - name: Keep the CineCert acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        continue-on-error: true
+        with:
+          name: cinema-acceptance-evidence
+          path: target/tmp/cinema-acceptance/*.provenance.json
+          retention-days: 30
+          if-no-files-found: warn
 
   # P15 (docs/plans/CFA4-DATA-PG-001-1.0.md §10, PG-1/PG-2): the store's tests need a real
   # PostgreSQL 18, the reference machine's major version (P11). Until this job existed every

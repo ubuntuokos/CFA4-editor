@@ -19,6 +19,7 @@
 mod bits;
 mod config;
 mod decoder;
+mod dither;
 mod entropy;
 mod residual;
 

@@ -1842,6 +1842,7 @@
 	Apply Default Video Transition	Әдепкі бейне ауысуды қолдану
 	Apply a cut at each detected cut point	Әр анықталған қиық нүктесінде кесу
 	At Unnumbered Markers	Нөмірленбеген белгілерде
+	At Beat Markers	Ырғақ белгілерінде
 	Audio Only	Тек аудио
 	Audio Previews:	Аудио алдын ала қараулары:
 	Audio analysis:	Аудио талдауы:
@@ -4833,6 +4834,7 @@ export.summary	Low	төмен
 	Filter messages	Хабарларды сүзу
 	Idle	Бос
 	Kernel dropped: {count}	Ядро тастады: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Шығыс кері байланыс: {sent} жіберілді, {dropped} тасталды, {offline} құрылғысыз, {errors} қате, {unsupported} қолдау көрсетілмейді
 	Learn Assignments…	Тағайындауды үйрену…
 	Load profile	Профильді жүктеу
 	MIDI Monitor…	MIDI мониторы…
@@ -6644,3 +6646,72 @@ export.summary	Low	төмен
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ
 	ERROR	ҚАТЕ
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset кескін трек файлының сақталған және белсенді аймағын және дәл бір MCASubDescriptors элементін береді (RDD 52, 8.6-бөлім, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Нұсқалар
+	Hook	Ілмек
+	Call to action	Әрекетке шақыру
+	Narrator	Диктор
+	Add Variant	Нұсқа қосу
+	Remove Variant	Нұсқаны өшіру
+	Queue for export	Экспорт кезегіне қою
+	Make Variants	Нұсқаларды жасау
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Әр жол осы клиптен жеке тізбекке айналады: медиа ортақ, тек айырмашылықтар жаңа
+	The quick clip's sound	Жылдам клиптің дыбысы
+	Same aspect	Бірдей арақатынас
+	Making variants…	Нұсқалар жасалуда…
+	{count} variants made	{count} нұсқа жасалды
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Кемінде бір жолды толтырыңыз: ілмек, әрекетке шақыру, диктор, тіл немесе арақатынас
+	Quick Clip Variants	Жылдам клип нұсқалары
+	Not recommended on this machine.	Бұл компьютерде ұсынылмайды.
+	Preparation needed.	Дайындық қажет.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare модулі жүктелген, бірақ карталар арасындағы көшіру тексерілмеген: нұсқаулықтағы көшіру сынағын іске қосыңыз.
+	Cannot be determined: some data cannot be read.	Анықтау мүмкін емес: кейбір деректер оқылмайды.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Екі карта екі бөлек процессорда, сондықтан тікелей көшіру жүйелік жад арқылы өтуден баяу болуы мүмкін. Компьютерді өшіріп, екі картаны да бір процессордың слоттарына ауыстырыңыз.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Екі карта да чипсеттің артында, онда көшірмелер қатесіз жоғалуы мүмкін. Кемінде бір картаны процессорға қосылған слотқа салыңыз.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Жад терезесі (BAR1) кішкентай, сондықтан тек шағын буферлерді бөлісуге болады. BIOS-та Above 4G Decoding мен Resizable BAR-ды қосыңыз немесе нұсқаулықты қараңыз.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot қосулы, сондықтан жергілікті құрастырылған модуль өз кілтіңізбен қол қойғанда ғана жүктеледі.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU мекенжайларды түрлендіріп тұр: нұсқаулыққа iommu=pt ядро параметрі керек.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	NVIDIA драйверінің бұл тармағына қолдау жоқ (қолдау бар: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare модулі жүктелмеген.
+	Processor of each card	Әр картаның процессоры
+	Slot wiring	Слоттың қосылуы
+	Memory window (BAR1)	Жад терезесі (BAR1)
+	NVIDIA driver version	NVIDIA драйверінің нұсқасы
+	VRAMShare module	VRAMShare модулі
+	Not readable: {items}	Оқылмайды: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Ештеңе істеудің қажеті жоқ: деректер карталар арасында жүйелік жад арқылы өтеді.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	CFA4-тің бірде-бір функциясы әзірге VRAMShare-ді пайдаланбайды. Орнату тек өз бағдарламаларыңызға көмектеседі (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Карталарыңыз CUDA P2P-ні қолдаса (nvidia-smi topo -p2p r арқылы тексеріңіз), VRAMShare орнына соны пайдаланыңыз.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Ескерту: VRAMShare тәжірибелік. Ол NVIDIA ядро модулін қайта құрастырылғанымен ауыстырады. Ауыстыру кезінде графикалық сеанс тоқтайды, драйвер не ядро қатесі компьютерді тоқтатып, деректердің жоғалуына әкелуі мүмкін, ал карталар жұбыңызға қолдау кепілдендірілмейді.
+	Setup guide of the VRAMShare project ({version})	VRAMShare жобасының орнату нұсқаулығы ({version})
+	Memory sharing between graphics cards (VRAMShare)	Видеокарталар арасында жадты бөлісу (VRAMShare)
+	Apply Anyway	Бәрібір қолдану
+	Correct clock drift (changes clip speed)	Сағат ауытқуын түзету (клип жылдамдығын өзгертеді)
+	{name}: offset {seconds} s, reliable match	{name}: ығысу {seconds} с, сенімді сәйкестік
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: ығысу {seconds} с, сенімсіз сәйкестік. Тексеріңіз немесе маркерлерді не In нүктелерін пайдаланыңыз.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
+	Analyzing audio…	Дыбыс талдануда…
+	Insert the selected words at the playhead	Таңдалған сөздерді ойнату басына кірістіру
+	Overwrite with the selected words at the playhead	Ойнату басында таңдалған сөздермен үстінен жазу
+	Show Source Transcript (Shift+Z)	Дереккөз транскриптін көрсету (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Ішкі клип толық кірістіріледі. Сөздерді таңдау үшін негізгі клипті ашыңыз.
+	Transcribe clip	Клипті транскрипциялау
+	Open a clip in the Source monitor to see its transcript.	Транскриптін көру үшін клипті дереккөз мониторында ашыңыз.
+	UI Font Size	Интерфейс қаріп өлшемі
+	Copy Keyframes	Кілттік кадрларды көшіру
+	Paste Keyframes	Кілттік кадрларды қою
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортталды: {imported}, өткізілді: {skipped} (бұрыннан бар), қабылданбады: {failed}
+	Changed by hand	Қолмен өзгертілген
+	Back to Template Value	Үлгі мәніне қайтару
+	Changed by hand: {count}	Қолмен өзгертілген: {count}
+	Update From Template	Үлгіден жаңарту
+	Hand-changed values kept: {count}	Сақталған қолмен өзгертілген мәндер: {count}
+	Reset to Template Value	Үлгі мәніне ысыру
+	Apply New Version	Жаңа нұсқаны қолдану
+	Track Plane	Жазықтықты бақылау
+	Track plane backward and apply	Жазықтықты артқа бақылап, қолдану
+	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
+	Tracking {done}/{total}	Бақылау {done}/{total}
+	Plane applied	Жазықтық қолданылды

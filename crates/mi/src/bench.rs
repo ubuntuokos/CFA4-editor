@@ -314,5 +314,8 @@ impl Report {
     }
 }
 
+mod runner;
+pub use runner::{LexicalCase, LexicalRun, MIN_LATENCY_SAMPLES, TARGET_LEXICAL_RECALL_AT_10, TARGET_SEARCH_P95_US, lexical_measurements, run_lexical};
+
 #[cfg(test)]
 mod tests;

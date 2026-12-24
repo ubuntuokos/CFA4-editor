@@ -28,7 +28,8 @@ routeren át (R5.2).
 | `-c:v kodek` | `file.exportMedia` `format` / `settings` | S | Csak a `cfa4-cli codecs` listájában szereplő, exportálható kodek; egyéb: hiba a lista említésével. |
 | `-c:a kodek` | `audioCodec` (`aac`, `pcm`, `flac`, `opus`, `ac3`, `mp2`, `auto`) | T | `pcm_*` változatok egy `pcm`-re képződnek; a bitmélység külön a konténertől függ. |
 | `-c copy`, `-c:v copy`, `-c:a copy` | smart-render / átcsomagolás | N | Egyelőre nem támogatott: kilépési kód 2 és hibaüzenet, nem csendes újrakódolás. A smart-render / átcsomagolás későbbi tervmódosítás (jóváhagyással). |
-| `-b:v`, `-b:a` | `bitrateKbps` (+ `bitrateMode`) | T | `k`/`M` utótag ellenőrzötten; a `-b:v` `vbr1Pass` módot ad. A hangbitráta külön `audio` beállításra képződik, ha a motor ismeri (FF-1-ben ellenőrzendő). |
+| `-b:v` | `bitrateKbps` (+ `bitrateMode`) | T | `k`/`M` utótag ellenőrzötten; a `vbr1Pass` módot adja. |
+| `-b:a` | – | N | Még nem támogatott: kilépési kód 2 és hibaüzenet (a hangbitráta külön `audio` beállítás lenne, ha a motor ismeri; tervmódosítás kell). |
 | `-crf N` | `bitrateMode: "crf"`, `crf` (0..51) | T | Ugyanaz a skála H.264/HEVC-nél; más kodeknél a CFA4 saját minőségskálája lehet (`quality` 0..100): a leképezést kodekenként a tesztek rögzítik. |
 | `-preset név` | `preset` | S | Az ffmpeg sebesség-preset (`fast`, `slow`…) **nem** azonos a CFA4 export-presetjével. FF-1-ben csak az ismert export-presetek nevei fogadhatók el; az ffmpeg-nevek hibát adnak. |
 | `-s WxH`, `-vf scale=W:H` | `width`, `height` | T | Csak egész, pozitív érték; `-1`/`-2` (arányőrző): FF-1-ben a bemenetből számolva, vagy N. |
@@ -40,10 +41,20 @@ routeren át (R5.2).
 | `-vn` | hang-formátum (`wav`, `aiff`, `aac`, `flac`) | S | Csak ha a kimenet kiterjesztése hangformátum; egyébként hiba. |
 | `-f formátum` | `format` | S | Az engine formátumlistája (`h264`, `hevc`, `prores`, `dnxhr`, `mxf-op1a`, `wav`…); az ffmpeg-konténernevek (`mp4`, `mov`, `matroska`) a kodek-/kiterjesztés-párosból következnek; nem leképezhető név: hiba. |
 | `-y` / `-n` | felülírás engedélyezése / tiltása | T | Alapérték: meglévő kimenet esetén hiba (nem interaktív), `-y`-nal felülír. |
-| `-map 0:v:N`, `0:a:N` | sávválasztás | S | Csak az első bemenet, csak sorszámos választás. |
-| `-metadata kulcs=érték` | `settings` metaadat | S | Rövid, korlátos kulcs/érték; a támogatott kulcsok köre FF-1-ben rögzítendő. |
+| `-map 0:v:N`, `0:a:N` | – | N | Még nem támogatott: kilépési kód 2 és hibaüzenet. A sávválasztás későbbi tervmódosítás. |
+| `-metadata kulcs=érték` | – | N | Még nem támogatott: kilépési kód 2 és hibaüzenet. |
 | `-hide_banner`, `-loglevel`, `-nostdin` | – | T | Elfogadott, hatás nélküli (szkript-kompatibilitás). Csak ez a három hatástalan kapcsoló; minden más ismeretlen hiba. |
 | `-filter_complex`, `-f lavfi`, hálózati kimenet, több kimenet | – | N | Nem cél (terv §7.4). |
+
+## Hibaüzenet-szerződés és gépi kimenet (CFA4-FF-CLI-001 §8, NY-3, NY-7)
+
+- A hibaüzenetek, a súgó és a jelzések **angolok** és nem fordíthatók (R5.8, `docs/localization-parity.md`); a `cfa4-cli` nem olvas nyelvi környezeti változót.
+- Használati hiba alakja: `cfa4-cli: ff: <kapcsoló>: <ok>`, kilépési kód 2. Egy elutasított kapcsoló (nem támogatott, hiányzó, hibás vagy túl hosszú érték) neve mindig az üzenet elején áll; a szerződést az `ff_args.rs` tesztje rögzíti. Az ok szövege javítható, a kapcsoló neve és a kód nem.
+- A `--dry-run` JSON `schema_version` mezője 1; szerkezeti változás új szám és új golden-teszt.
+- A `cfa4-cli help` `ff` szakasza és ez a táblázat ugyanazt a kapcsolólistát adja: a `help_and_doc_list_every_accepted_option` teszt bukik, ha eltérnek.
+- A csomagolt felhasználó referenciája az angol `cfa4-cli help` (a csomag nem szállítja a `docs/` mappát).
+- **Flatpak:** a sandbox csak a `home`, `/media`, `/run/media` és `/mnt` útvonalat látja; más útvonal bemenete vagy kimenete futási hiba (kód 1). Hívás: `flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 ff …`.
+- **Kodekek az alapcsomagban:** az x264/x265 nincs benne (`docs/licensing.md` §7), ezért `-c:v libx264` az alapcsomagban hibát ad a `cfa4-cli codecs` említésével; a restricted csomagváltozatban a lista szerint működik.
 
 ## Kilépési kódok (FF-2)
 

@@ -31,7 +31,7 @@ pub use worker::{Describe, DescribeError, HandshakeError, PathPolicy, Ratio, Res
 
 // The existing types the contract is made of (not redefined).
 pub use cfa4_frame::convert::{Conversion, Cost, PixelFormat, Unsupported, convert, plan};
-pub use cfa4_frame::side::{FrameSideData, Residency, Rotation};
+pub use cfa4_frame::side::{DynamicHdr, FrameSideData, Residency, Rotation};
 pub use cfa4_frame::{AudioBuffer, VideoFrame};
 pub use cfa4_route::{Declined, Family, Reason};
 pub use cfa4_tasks::{Class, RenderEvent, RenderEventKind, RenderFallback, RenderProgress, RenderState, State};

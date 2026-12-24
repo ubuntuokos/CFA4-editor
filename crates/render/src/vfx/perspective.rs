@@ -128,13 +128,20 @@ fn perspective_path(env: &dyn FxEnv, now: f64, detailed: bool) -> Option<Arc<Per
     let src_w = env.source_size().0.max(1) as f32;
     let target_w = if detailed { 960.0 } else { 480.0 };
     let scale = (target_w / src_w).min(1.0);
+    super::temporal::analysis_begin(n);
+    // the pool threads carry the job's cancel flag and hints, so a stop is seen between frames
+    let ctx = cfa4_media::cancel::Context::current();
     let frames: Vec<Option<Prepared>> = (0..n)
         .into_par_iter()
         .map(|k| {
-            if cfa4_media::cancel::cancelled() {
-                return None;
-            }
-            env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)))
+            ctx.clone().run(|| {
+                if cfa4_media::cancel::cancelled() {
+                    return None;
+                }
+                let f = env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)));
+                super::temporal::analysis_tick();
+                f
+            })
         })
         .collect();
     if cfa4_media::cancel::cancelled() {

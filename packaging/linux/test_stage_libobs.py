@@ -80,6 +80,32 @@ class StageLibobs(unittest.TestCase):
         self.assertTrue((doc / "BUILDINFO").is_file() and (doc / "SHA256SUMS").is_file())
         self.assertEqual(depends.read_text(encoding="utf-8"), "", "the fixture needs only glibc")
 
+    @unittest.skipUnless(shutil.which("patchelf"), "needs patchelf")
+    def test_bundle_layout_is_relocatable(self) -> None:
+        done = self.stage(self.fake_prefix(), "--bundle", "--ffmpeg-name", "ffmpeg-8.1.1")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        dest = self.root / "dest"
+        base = dest / "usr/lib/cfa4/libobs-33.0.1"
+        self.assertFalse((dest / "opt").exists())
+        self.assertTrue((base / "lib/libobs.so.30").exists())
+
+        def runpath(lib: Path) -> str:
+            return subprocess.run(["patchelf", "--print-rpath", str(lib)], capture_output=True, text=True, check=True).stdout.strip()
+
+        self.assertEqual(runpath(base / "lib/libobs.so.30.0.0"), "$ORIGIN/../lib:$ORIGIN/../../ffmpeg-8.1.1/lib")
+        self.assertEqual(
+            runpath(base / "lib/obs-modules/core/linux-v4l2.so"),
+            "$ORIGIN/../../../lib:$ORIGIN/../../../../ffmpeg-8.1.1/lib",
+        )
+        doc = dest / "usr/share/doc/cfa4-live-studio/libobs"
+        self.assertTrue((doc / "COPYING").is_file() and (doc / "RELOCATED").is_file())
+        self.assertFalse((base / "share/doc/libobs").exists(), "no absolute link in a relocatable bundle")
+
+    def test_bundle_needs_the_ffmpeg_name(self) -> None:
+        done = self.stage(self.fake_prefix(), "--bundle")
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("--ffmpeg-name", done.stderr)
+
     def test_refuses_another_set_of_modules(self) -> None:
         done = self.stage(self.fake_prefix(modules=MODULES[:2]))
         self.assertNotEqual(done.returncode, 0)

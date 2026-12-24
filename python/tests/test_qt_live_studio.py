@@ -124,7 +124,7 @@ class FakeEngine:
         self.scenes: list[dict[str, Any]] = []
         self.current: int | None = None
         self.next_id = 1
-        self.event = type("Sig", (), {"connect": lambda self, f: None})()
+        self.engine_event = type("Sig", (), {"connect": lambda self, f: None})()
         self.frames = type("F", (), {"enabled": False})()
 
     def call(self, *_a: Any, **_k: Any) -> int:

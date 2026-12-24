@@ -82,7 +82,7 @@ impl Pkg {
         fs::write(self.0.join("MANIFEST.sha256"), t).unwrap();
     }
     fn run(&self) -> ValidationReport {
-        validate(&ValidationRequest::new(&self.0, PackageProfile::builtin("broadcast-master-archive").unwrap()), &ValidationControl::new()).unwrap()
+        validate(&ValidationRequest::new(&self.0, qc_only_profile()), &ValidationControl::new()).unwrap()
     }
 }
 
@@ -94,6 +94,13 @@ impl Drop for Pkg {
 
 fn status_of(r: &ValidationReport, rule: &str) -> Status {
     r.findings.iter().filter(|f| f.rule == rule).map(|f| f.status).max().unwrap_or(Status::Unchecked)
+}
+
+/// The archive profile without the metadata declaration (PV-3): these tests are about the QC evidence.
+fn qc_only_profile() -> PackageProfile {
+    let mut p = PackageProfile::builtin("broadcast-master-archive").unwrap();
+    p.meta = None;
+    p
 }
 
 const MASTER: &[u8] = b"the master essence, long enough to hash";
@@ -230,7 +237,7 @@ fn report_made_with_another_qc_profile_fails() {
 #[test]
 fn profiles_without_qc_keep_the_qc_rules_not_applicable() {
     let p = good("noqc");
-    let mut prof = PackageProfile::builtin("broadcast-master-archive").unwrap();
+    let mut prof = qc_only_profile();
     prof.qc = None;
     let r = validate(&ValidationRequest::new(&p.0, prof), &ValidationControl::new()).unwrap();
     for rule in [QC_PRESENT, QC_VALID, QC_BOUND, QC_VERDICT, VER_SCHEMA, VER_PROFILE] {
@@ -241,7 +248,7 @@ fn profiles_without_qc_keep_the_qc_rules_not_applicable() {
 #[test]
 fn oversized_report_is_not_read() {
     let p = good("big");
-    let mut req = ValidationRequest::new(&p.0, PackageProfile::builtin("broadcast-master-archive").unwrap());
+    let mut req = ValidationRequest::new(&p.0, qc_only_profile());
     req.limits.max_report_bytes = 10;
     let r = validate(&req, &ValidationControl::new()).unwrap();
     assert_eq!(status_of(&r, QC_PRESENT), Status::Fail);
@@ -251,6 +258,6 @@ fn oversized_report_is_not_read() {
 #[test]
 fn builtin_profile_round_trips_with_qc_spec() {
     let p = PackageProfile::builtin("broadcast-master-archive").unwrap();
-    assert_eq!(p.version, 2);
+    assert_eq!(p.version, 3);
     assert_eq!(PackageProfile::from_json(&p.to_json()).unwrap(), p);
 }

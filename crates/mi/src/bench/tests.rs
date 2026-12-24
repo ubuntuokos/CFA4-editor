@@ -175,3 +175,75 @@ fn a_report_must_be_reproducible_and_consistent() {
     unmeasured.measurements[0].outcome = Outcome::NotMeasured;
     assert!(unmeasured.validate().is_err());
 }
+
+mod runner {
+    use cfa4_time::Tick;
+
+    use super::*;
+    use crate::anchor::TimeAnchor;
+    use crate::index::{IndexPriority, MAX_HITS, MediaIndex, MemoryIndex};
+    use crate::provenance::Provenance;
+
+    fn at(s: i64) -> TimeAnchor {
+        let t = |x: i64| Tick(x * 254_016_000_000);
+        TimeAnchor::new(t(s), t(s + 2)).expect("anchor")
+    }
+
+    fn index() -> MemoryIndex {
+        let i = MemoryIndex::new();
+        i.request_index("/m/a.mov", IndexPriority::Requested).expect("request");
+        i.add_text("/m/a.mov", at(1), "Árvíztűrő tükörfúrógép a műhelyben", Provenance::SourceDerived).expect("line");
+        i.add_text("/m/a.mov", at(5), "a kutya a parton fut", Provenance::SourceDerived).expect("line");
+        i
+    }
+
+    fn case(query: &str, path: &str, second: i64) -> LexicalCase {
+        LexicalCase { query: query.into(), expected: vec![(path.into(), at(second).start().0)] }
+    }
+
+    #[test]
+    fn the_runner_finds_accentless_queries_and_counts_misses() {
+        let idx = index();
+        let cases = [case("arvizturo muhelyben", "/m/a.mov", 1), case("KUTYA parton", "/m/a.mov", 5), case("macska", "/m/a.mov", 5)];
+        let run = run_lexical(&idx, &cases, 10).expect("run");
+        assert_eq!((run.recall.hits, run.recall.total), (2, 3), "the third case is a real miss");
+        assert_eq!(run.latencies_us.len(), 3);
+        let lines = lexical_measurements(&run, Split::Selection).expect("lines");
+        assert_eq!(lines[0].metric, "lexical_recall_at_10_path_time_order");
+        assert_eq!(lines[0].outcome, Outcome::BelowTarget, "2 of 3: even the upper bound is under 95%");
+        assert_eq!(lines[1].outcome, Outcome::Inconclusive, "three latencies cannot give a p95");
+        assert!(lines.iter().all(|m| m.samples == 3 && m.value.is_finite()));
+    }
+
+    #[test]
+    fn hostile_input_is_an_error_not_a_miss() {
+        let idx = index();
+        let good = case("kutya", "/m/a.mov", 5);
+        assert!(run_lexical(&idx, &[], 10).is_err());
+        assert!(run_lexical(&idx, std::slice::from_ref(&good), 0).is_err());
+        assert!(run_lexical(&idx, std::slice::from_ref(&good), MAX_HITS + 1).is_err());
+        assert!(run_lexical(&idx, &[LexicalCase { query: "kutya".into(), expected: vec![] }], 10).is_err());
+        assert!(run_lexical(&idx, &[LexicalCase { query: "   ".into(), expected: good.expected.clone() }], 10).is_err(), "an empty query fails the run");
+        assert!(run_lexical(&idx, &[LexicalCase { query: "a\0b".into(), expected: good.expected }], 10).is_err());
+    }
+
+    #[test]
+    fn a_target_exists_only_for_recall_at_ten() {
+        let idx = index();
+        let run = run_lexical(&idx, &[case("kutya", "/m/a.mov", 5)], 5).expect("run");
+        let lines = lexical_measurements(&run, Split::Train).expect("lines");
+        assert_eq!(lines[0].target, None);
+        assert_eq!(lines[1].target, Some(TARGET_SEARCH_P95_US));
+    }
+
+    #[test]
+    fn twenty_fast_searches_meet_the_latency_target_and_enough_hits_meet_recall() {
+        let idx = index();
+        let cases: Vec<LexicalCase> = (0..MIN_LATENCY_SAMPLES.max(400)).map(|_| case("kutya", "/m/a.mov", 5)).collect();
+        let run = run_lexical(&idx, &cases, 10).expect("run");
+        let lines = lexical_measurements(&run, Split::FinalTest).expect("lines");
+        assert_eq!(lines[0].outcome, Outcome::MeetsTarget, "400 of 400 clears 95%");
+        assert_eq!(lines[1].outcome, Outcome::MeetsTarget);
+        assert!(lines.iter().all(|m| m.outcome != Outcome::NotMeasured));
+    }
+}

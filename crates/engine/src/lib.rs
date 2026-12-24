@@ -47,6 +47,7 @@ pub mod demo;
 pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
+pub mod export_queue_store;
 pub mod export_tools;
 pub mod expr;
 pub mod external_approval;
@@ -59,6 +60,10 @@ pub mod gate;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
+mod graphic_describe;
+mod graphic_merge;
+pub use graphic_merge::manual_of as graphic_manual_of;
+mod graphic_frames;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod hte;
@@ -67,7 +72,9 @@ mod inspect_filter;
 pub mod interchange;
 mod kdm;
 pub mod keyboard;
+mod keyframe_clip;
 mod keyframe_move;
+mod layer_ids;
 pub mod legibility;
 pub mod live;
 pub mod ltc_read;
@@ -89,6 +96,7 @@ mod pack;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod pkg;
 pub mod plan;
 pub mod plane_track;
 pub mod presets;
@@ -108,6 +116,7 @@ pub mod quick_clip_fit;
 pub mod quick_clip_reframe;
 pub mod quick_clip_suggest;
 pub mod quick_clip_template;
+pub mod quick_clip_variants;
 mod raw_adapter;
 pub mod recipes;
 mod redline;
@@ -142,11 +151,14 @@ mod smart_render;
 pub mod social;
 pub mod source_monitor;
 pub mod spectrogram;
+pub mod stabilizer_analyze;
 pub mod studio;
 pub mod styles;
+pub mod surface_edit;
 pub mod surface_feedback;
 pub mod surface_out;
 pub mod surface_profile;
+pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
 pub mod task_host;
@@ -583,6 +595,9 @@ pub struct EditorState {
     /// places whichever was copied last.
     #[serde(skip)]
     pub caption_clipboard: Vec<(usize, cfa4_project::Caption)>,
+    /// Keyframes copied in Effect Controls (`effects.copyKeyframes`), apart from the clip clipboard.
+    #[serde(skip)]
+    pub keyframe_clipboard: Vec<keyframe_clip::CopiedKeyframe>,
     /// The last Edit ▸ Find… (Find Next continues it).
     #[serde(default)]
     pub find: Option<project_tools::FindState>,
@@ -675,6 +690,10 @@ pub struct Session {
     pub offline: relink::OfflineState,
     /// Proxy / ingest / project-manager jobs whose results still have to be applied to the project.
     pub media_jobs: Vec<proxies::PendingJob>,
+    /// Recordings of the ingest core (`ingest.*`; plan CFA4-TV-INGEST-RUNDOWN-001), memory only.
+    pub ingest: ingest::IngestHub,
+    /// Files a recorder is still writing, and how much of each is durably on disk (`media_watch`).
+    pub growing: media_watch::GrowingFiles,
     /// Mask tracking jobs whose keyframes are still being written.
     pub mask_jobs: Vec<masks::PendingTrack>,
     /// Object tracking jobs whose samples are still being written.
@@ -691,6 +710,8 @@ pub struct Session {
     pub export_presets: export_tools::ExportPresetLibrary,
     /// The export queue (session state, not saved with the project).
     pub export_queue: export_tools::ExportQueue,
+    /// Where the export queue is saved (CG3); `None` without a data directory.
+    pub queue_store: Option<export_queue_store::QueueStore>,
     /// The CFA4-wide task queue and resource manager this session's heavy work goes through
     /// (ACS-6; the export queue is its first client).
     pub tasks: task_host::TaskHost,
@@ -721,6 +742,8 @@ pub struct Session {
     pub browser: media_browser::BrowserState,
     /// Nesting depth of [`Session::execute`] (commands that run other commands).
     exec_depth: u32,
+    /// Layer `ref` names of the running `plan.prepare` (None outside a plan).
+    pub(crate) layer_refs: Option<std::collections::BTreeMap<String, (cfa4_project::ClipId, u64)>>,
     /// Cue-level change log of the caption tracks (F2.5); session-local, bounded.
     pub caption_log: caption_revision::ChangeLog,
     /// Each media file's size and modification time when last seen (Settings ▸ Media ▸
@@ -820,6 +843,8 @@ impl Session {
             shortcuts: shortcuts::Shortcuts::new(),
             offline: Default::default(),
             media_jobs: Vec::new(),
+            ingest: Default::default(),
+            growing: Default::default(),
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
             scene_jobs: Vec::new(),
@@ -828,6 +853,7 @@ impl Session {
             presets: Default::default(),
             export_presets: Default::default(),
             export_queue: Default::default(),
+            queue_store: None,
             tasks: Default::default(),
             hte: Default::default(),
             creative: Default::default(),
@@ -841,6 +867,7 @@ impl Session {
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            layer_refs: None,
             caption_log: Default::default(),
             media_stamps: Default::default(),
             media_scan: None,
@@ -892,6 +919,7 @@ impl Session {
         self.export_presets.set_dir(&cfg.data_dir);
         self.prefs_path = Some(prefs_path);
         self.apply_media_cache();
+        export_queue_store::attach(self, &cfg.data_dir);
         // Auto Reframe follows faces once the YuNet model is downloaded (Quick Clip F2)
         crate::quick_clip_reframe::install_finder();
         self.persistence = Some(autosave::Persistence::start(&cfg, self.prefs.auto_save.clone())?);
@@ -1076,6 +1104,13 @@ impl Session {
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
+            if id.starts_with("export.") {
+                export_queue_store::save(self);
+            }
+        }
+        // every graphic layer keeps a stable id (opened projects, new and pasted layers)
+        if r.is_ok() && (spec.journal || id.starts_with("file.")) {
+            layer_ids::normalize(&mut self.project);
         }
         // source graphics: an edited instance updates the shared layers and the other instances
         if r.is_ok() && spec.journal && id.starts_with("graphics.") && !self.project.source_graphics.is_empty() {
@@ -1853,6 +1888,8 @@ mod par_tests;
 #[cfg(test)]
 mod paste_media_tests;
 #[cfg(test)]
+mod pkg_tests;
+#[cfg(test)]
 mod place_items_tests;
 #[cfg(test)]
 mod plan_tests;
@@ -1890,6 +1927,8 @@ mod quick_clip_suggest_tests;
 mod quick_clip_template_tests;
 #[cfg(test)]
 mod quick_clip_tests;
+#[cfg(test)]
+mod quick_clip_variants_tests;
 #[cfg(test)]
 mod recipes_tests;
 #[cfg(test)]
@@ -1951,9 +1990,13 @@ mod spectrogram_tests;
 #[cfg(test)]
 mod split_edit_ripple_trim_tests;
 #[cfg(test)]
+mod stabilizer_analyze_tests;
+#[cfg(test)]
 mod stored_paths_tests;
 #[cfg(test)]
 mod styles_tests;
+#[cfg(test)]
+mod sync_drift_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

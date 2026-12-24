@@ -73,7 +73,7 @@ class HotSpin(QDoubleSpinBox):
         v = evaluate(text, self.value())
         return None if v is None else max(self.minimum(), min(self.maximum(), v))
 
-    def validate(self, text: str, pos: int) -> object:
+    def validate(self, text: str, pos: int) -> tuple[QValidator.State, str, int]:
         # anything may be typed; Enter takes it when it reads as a number or a calculation
         state = QValidator.State.Acceptable if self._typed(text) is not None else QValidator.State.Intermediate
         return (state, text, pos)

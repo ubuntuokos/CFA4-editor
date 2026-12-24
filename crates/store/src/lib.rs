@@ -27,6 +27,7 @@ pub mod cache;
 pub mod dbtoml;
 pub mod listen;
 pub mod mi;
+pub mod mi_asr;
 pub mod mi_engine;
 pub mod mi_indexer;
 pub mod mi_subtitles;
@@ -42,6 +43,7 @@ pub mod setup;
 pub mod story;
 pub mod story_api;
 pub mod tasks;
+pub mod texture_cache;
 
 use std::time::Duration;
 

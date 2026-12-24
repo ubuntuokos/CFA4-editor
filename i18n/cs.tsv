@@ -1605,6 +1605,7 @@
 	Apply Default Video Transition	Použít výchozí obrazový přechod
 	Apply a cut at each detected cut point	Použít střih v každém rozpoznaném bodě střihu
 	At Unnumbered Markers	U nečíslovaných značek
+	At Beat Markers	U značek dob
 	Audio Only	Jen zvuk
 	Audio Previews:	Náhledy zvuku:
 	Audio analysis:	Analýza zvuku:
@@ -4831,6 +4832,7 @@ export.summary	Low	nízká
 	Filter messages	Filtrovat zprávy
 	Idle	Nečinný
 	Kernel dropped: {count}	Jádro zahodilo: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Odchozí zpětná vazba: {sent} odesláno, {dropped} zahozeno, {offline} bez zařízení, {errors} chyb, {unsupported} nepodporováno
 	Learn Assignments…	Učit přiřazení…
 	Load profile	Načíst profil
 	MIDI Monitor…	Monitor MIDI…
@@ -6642,3 +6644,72 @@ export.summary	Low	nízká
 	TRANSCRIPT	PŘEPIS
 	GENERATING	GENEROVÁNÍ
 	ERROR	CHYBA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí uloženou a aktivní oblast obrazu souboru obrazové stopy a právě jeden prvek MCASubDescriptors (RDD 52, oddíl 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianty
+	Hook	Háček
+	Call to action	Výzva k akci
+	Narrator	Vypravěč
+	Add Variant	Přidat variantu
+	Remove Variant	Odebrat variantu
+	Queue for export	Zařadit do exportu
+	Make Variants	Vytvořit varianty
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Každý řádek se stane vlastní sekvencí z tohoto klipu: média jsou sdílená, nové jsou jen rozdíly
+	The quick clip's sound	Zvuk rychlého klipu
+	Same aspect	Stejný poměr stran
+	Making variants…	Vytváření variant…
+	{count} variants made	Vytvořeno variant: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vyplňte alespoň jeden řádek: háček, výzvu k akci, vypravěče, jazyk nebo poměr stran
+	Quick Clip Variants	Varianty rychlého klipu
+	Not recommended on this machine.	Na tomto počítači se nedoporučuje.
+	Preparation needed.	Je nutná příprava.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je zaveden, ale kopírování mezi kartami není ověřeno: spusťte test kopírování z návodu.
+	Cannot be determined: some data cannot be read.	Nelze zjistit: některé údaje nelze přečíst.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Obě karty jsou na dvou různých procesorech, takže přímé kopírování může být pomalejší než přes systémovou paměť. Při vypnutém počítači přesuňte obě karty do slotů stejného procesoru.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Obě karty jsou za čipovou sadou, kde se kopie mohou ztratit bez chybového hlášení. Dejte alespoň jednu kartu do slotu připojeného přímo k procesoru.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Paměťové okno (BAR1) je malé, takže lze sdílet jen malé buffery. Zapněte v BIOSu Above 4G Decoding a Resizable BAR, nebo se podívejte do návodu.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot je zapnutý, takže místně sestavený modul lze zavést jen po podepsání vlastním klíčem.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU překládá adresy: návod vyžaduje volbu jádra iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Tato větev ovladače NVIDIA není podporována (podporované: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare není zaveden.
+	Processor of each card	Procesor každé karty
+	Slot wiring	Zapojení slotu
+	Memory window (BAR1)	Paměťové okno (BAR1)
+	NVIDIA driver version	Verze ovladače NVIDIA
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Nelze přečíst: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Nemusíte nic dělat: data mezi kartami procházejí systémovou pamětí.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Žádná funkce CFA4 zatím VRAMShare nepoužívá. Instalace pomůže jen vašim vlastním programům (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Pokud vaše karty podporují CUDA P2P (ověřte: nvidia-smi topo -p2p r), použijte jej místo VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Varování: VRAMShare je experimentální. Nahrazuje modul jádra NVIDIA znovu sestaveným. Grafické sezení se během výměny zastaví, chyba ovladače nebo jádra může zastavit počítač a způsobit ztrátu dat a podpora vaší dvojice karet není zaručena.
+	Setup guide of the VRAMShare project ({version})	Návod k instalaci projektu VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Sdílení paměti mezi grafickými kartami (VRAMShare)
+	Apply Anyway	Přesto použít
+	Correct clock drift (changes clip speed)	Opravit odchylku hodin (změní rychlost klipu)
+	{name}: offset {seconds} s, reliable match	{name}: posun {seconds} s, spolehlivá shoda
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: posun {seconds} s, nespolehlivá shoda. Zkontrolujte ji nebo použijte značky či body In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
+	Analyzing audio…	Analýza zvuku…
+	Insert the selected words at the playhead	Vložit vybraná slova na pozici přehrávací hlavy
+	Overwrite with the selected words at the playhead	Přepsat vybranými slovy na pozici přehrávací hlavy
+	Show Source Transcript (Shift+Z)	Zobrazit přepis zdroje (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podklip se vkládá celý. Chcete-li vybírat slova, otevřete hlavní klip.
+	Transcribe clip	Přepsat klip
+	Open a clip in the Source monitor to see its transcript.	Otevřete klip ve zdrojovém monitoru, abyste viděli jeho přepis.
+	UI Font Size	Velikost písma rozhraní
+	Copy Keyframes	Kopírovat klíčové snímky
+	Paste Keyframes	Vložit klíčové snímky
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importováno: {imported}, přeskočeno: {skipped} (už existují), odmítnuto: {failed}
+	Changed by hand	Změněno ručně
+	Back to Template Value	Zpět na hodnotu ze šablony
+	Changed by hand: {count}	Změněno ručně: {count}
+	Update From Template	Aktualizovat ze šablony
+	Hand-changed values kept: {count}	Zachované ručně změněné hodnoty: {count}
+	Reset to Template Value	Obnovit hodnotu ze šablony
+	Apply New Version	Použít novou verzi
+	Track Plane	Sledování roviny
+	Track plane backward and apply	Sledovat rovinu zpět a použít
+	Track plane forward and apply	Sledovat rovinu vpřed a použít
+	Tracking {done}/{total}	Sledování {done}/{total}
+	Plane applied	Rovina použita

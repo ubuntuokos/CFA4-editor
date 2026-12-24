@@ -17,8 +17,8 @@ use std::sync::atomic::Ordering;
 use cfa4_export::atomic::Overwrite;
 use cfa4_export::copy::adapter::Adapter;
 use cfa4_export::copy::{
-    CopyContainer, CopyError, CopyErrorCode, CopyReport, StrictCopyRequest, is_matroska, matroska_copy_tracks, stream_copy_compatible, stream_copy_strict,
-    validate_copy,
+    CopyContainer, CopyError, CopyErrorCode, CopyReport, StrictCopyRequest, is_matroska, matroska_copy_tracks, mp4_matroska_tracks, stream_copy_compatible,
+    stream_copy_strict, validate_copy,
 };
 use cfa4_export::mpegts_profile::MpegTsProfile;
 use cfa4_export::{Progress, Report};
@@ -200,9 +200,12 @@ fn gate(
 ) -> std::result::Result<Vec<Option<&'static str>>, (CopyErrorCode, String)> {
     let ts = matches!(container, CopyContainer::MpegTs | CopyContainer::M2ts);
     match (guarantee, container) {
-        (_, CopyContainer::Matroska | CopyContainer::WebM) => Err((
+        (Guarantee::Strict, CopyContainer::Matroska | CopyContainer::WebM) => {
+            mp4_matroska_tracks(f, container, Some(tracks)).map(|t| vec![None; t.len()]).map_err(|e| (e.code, e.message))
+        }
+        (Guarantee::Compatible, CopyContainer::Matroska | CopyContainer::WebM) => Err((
             CopyErrorCode::ContainerUnsupported,
-            "an MP4 / QuickTime source into Matroska / WebM is not implemented for Stream Copy yet (a Matroska source is)".into(),
+            "Compatible Stream Copy writes MP4, QuickTime and transport streams; Matroska / WebM is a Strict (bit-exact) copy".into(),
         )),
         (Guarantee::Strict, CopyContainer::MpegTs | CopyContainer::M2ts) => Err((
             CopyErrorCode::PayloadModificationRequired,

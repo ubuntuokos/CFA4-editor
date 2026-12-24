@@ -99,7 +99,15 @@ pub const CATALOG: &[Entry] = &[
     entry(F::CodecEncode, "vaapi", Planned, &[G], None, "crates/platform/src/vaapi", "H.264 / HEVC on AMD and Intel (docs/gaps.md G5)"),
     entry(F::CodecEncode, "software", Done, &[C], None, "crates/h264enc, crates/prores, crates/dnx, crates/apv", "built-in encoders"),
     entry(F::CodecEncode, "ffmpeg", Planned, &[G, C], None, "ADR 0005", "FFmpeg 9 supplementary backend"),
-    entry(F::CodecEncode, "ffmpeg-libvvenc", Planned, &[C], None, "ADR 0013", "H.266/VVC encoding through FFmpeg's libvvenc (cfa4-restricted-extras, VVC-03)"),
+    entry(
+        F::CodecEncode,
+        "ffmpeg-libvvenc",
+        Done,
+        &[C],
+        None,
+        "crates/ffmpeg (vvc_export)",
+        "H.266/VVC encoding through FFmpeg's libvvenc (cfa4-restricted-extras, ADR 0013)",
+    ),
     entry(F::CodecEncode, "gstreamer-va", Planned, &[G], None, "crates/gstreamer", "VA encoders through GStreamer (ADR 0002)"),
     entry(F::Ai, "openvino-npu", Planned, &[N], INTEL, "crates/platform", "Intel NPU through OpenVINO (ADR 0004 phase 4)"),
     entry(F::Ai, "burn-cuda", Planned, &[G], NVIDIA, "crates/speech, crates/tts", "Burn on CUDA (ADR 0004 phase 2)"),
@@ -117,6 +125,15 @@ pub const CATALOG: &[Entry] = &[
     entry(F::Ai, "burn-vulkan", Planned, &[G], None, "crates/speech, crates/tts", "Burn on Vulkan, any GPU vendor (ADR 0004 phase 2)"),
     entry(F::Ai, "candle-cpu", Done, &[C], None, "crates/speech, crates/tts", "Whisper and Kokoro on candle"),
     entry(F::Compute, "wgpu-compute", Planned, &[G], None, "crates/gpu", "denoise, stabilisation, optical flow in compute shaders"),
+    entry(
+        F::Compute,
+        "ktx2",
+        Done,
+        &[C],
+        None,
+        "crates/texture-ktx (route.rs)",
+        "KTX2 / Basis texture encode, transcode and quality decode in the confined ktx worker; only the texture.* tasks (CFA4-TECH-INTEL-TSNC-001)",
+    ),
     entry(F::Compute, "cpu", Done, &[C], None, "crates/engine, crates/audio-dsp", "CPU implementations"),
 ];
 

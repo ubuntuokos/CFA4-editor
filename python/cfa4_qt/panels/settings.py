@@ -49,6 +49,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..gesture_hud import warning_text
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
@@ -73,7 +74,7 @@ LABEL_W = 250
 PAGE_W = 900 - LIST_W - 60
 HELP_URL = "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/blob/main/docs/project-files.md#settings"
 LIGHT_THEMES = (("light", "Light"),)
-DARK_THEMES = (("darkest", "Darkest"), ("dark", "Dark"))
+DARK_THEMES = (("darkest", "Darkest"), ("dark", "Dark"), ("cfa4", "CFA4"))
 APPEARANCE_MODES = (("auto", "Sync with system"), ("dark", "Dark"), ("light", "Light"))
 DURATION_UNITS = (("frames", "Frames"), ("seconds", "Seconds"))
 # drawn as the Appearance page's mode selector and theme cards, not as plain fields
@@ -470,7 +471,7 @@ class PreferencesDialog(QDialog):
         self.profile_warnings: list[str] = []
         self.profile_conflicts: list[str] = []
         self.profile_file_warnings: list[str] = []
-        event = getattr(engine, "event", None)
+        event = getattr(engine, "engine_event", None)
         if event is not None:
             event.connect(self._engine_event)
         self.finished.connect(lambda _r: self._stop_reading())
@@ -759,7 +760,7 @@ class PreferencesDialog(QDialog):
     def _note(self, parent: QWidget, text: str, name: str = "") -> QLabel:
         label = QLabel(tr(text), parent)
         label.setWordWrap(True)
-        label.setStyleSheet(f"color: {theme.current().text_dim}; font-size: 11.5px;")
+        label.setStyleSheet(f"color: {theme.current().text_dim}; font-size: {scale.font_px(11.5)}px;")
         if name:
             label.setObjectName(name)
         return label
@@ -1327,6 +1328,19 @@ class PreferencesDialog(QDialog):
         return fmt("{received} received, {dispatched} dispatched, {coalesced} coalesced, {stalls} stalls, {errors} errors",
                    received=n("received"), dispatched=n("dispatched"), coalesced=n("coalesced"), stalls=n("stalls"), errors=n("errors"))
 
+    def _feedback_text(self) -> str:
+        out = self.surface_state.get("midiOut")
+        out = out if isinstance(out, dict) else {}
+        fb = self.surface_state.get("feedback")
+        unsupported = fb.get("unsupported") if isinstance(fb, dict) else None
+
+        def n(key: str) -> int:
+            got = out.get(key)
+            return int(got) if isinstance(got, int) and not isinstance(got, bool) else 0
+        return fmt("Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported",
+                   sent=n("sent"), dropped=n("dropped"), offline=n("offline"), errors=n("errors"),
+                   unsupported=len(unsupported) if isinstance(unsupported, list) else 0)
+
     def _paint_text(self, name: str, text: str) -> None:
         w = self.findChild(QLabel, name)
         if w is None:
@@ -1348,6 +1362,7 @@ class PreferencesDialog(QDialog):
         dropped = self.surface_state.get("kernelDropped")
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         self._paint_text("settings.controlSurfaces.kernelDropped", fmt("Kernel dropped: {count}", count=count))
+        self._paint_text("settings.controlSurfaces.feedbackOut", self._feedback_text())
 
     def _load_surface_extras(self) -> None:
         def state(r: Any, _b: Any) -> None:
@@ -1449,6 +1464,7 @@ class PreferencesDialog(QDialog):
         dropped = self.surface_state.get("kernelDropped")
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         v.addWidget(self._note(box, fmt("Kernel dropped: {count}", count=count), "settings.controlSurfaces.kernelDropped"))
+        v.addWidget(self._note(box, self._feedback_text(), "settings.controlSurfaces.feedbackOut"))
         if not devices:
             v.addWidget(self._note(box, "No MIDI controller or jog/shuttle device was found. Connect one and press Refresh.",
                                    "settings.controlSurfaces.empty"))

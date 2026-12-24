@@ -1667,6 +1667,7 @@
 	Apply Default Video Transition	Прилагане на видео прехода по подразбиране
 	Apply a cut at each detected cut point	Прилагане на срез във всяка открита точка на смяна
 	At Unnumbered Markers	При неномерирани маркери
+	At Beat Markers	При маркери за ритъм
 	Audio Only	Само аудио
 	Audio Previews:	Аудио визуализации:
 	Audio analysis:	Аудио анализ:
@@ -4834,6 +4835,7 @@ export.summary	Low	ниско
 	Filter messages	Филтриране на съобщения
 	Idle	В покой
 	Kernel dropped: {count}	Ядрото отхвърли: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Изходящи сигнали: {sent} изпратени, {dropped} отхвърлени, {offline} без устройство, {errors} грешки, {unsupported} неподдържани
 	Learn Assignments…	Научаване на назначения…
 	Load profile	Зареждане на профил
 	MIDI Monitor…	MIDI монитор…
@@ -6645,3 +6647,72 @@ export.summary	Low	ниско
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРИРАНЕ
 	ERROR	ГРЕШКА
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset дава запазената и активната област на картината на файла с изображение и точно един елемент MCASubDescriptors (RDD 52, раздел 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Варианти
+	Hook	Кукичка
+	Call to action	Призив за действие
+	Narrator	Диктор
+	Add Variant	Добавяне на вариант
+	Remove Variant	Премахване на вариант
+	Queue for export	Към опашката за експорт
+	Make Variants	Създаване на варианти
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Всеки ред става отделна последователност от този клип: медията е обща, ново е само различното
+	The quick clip's sound	Звукът на бързия клип
+	Same aspect	Същото съотношение
+	Making variants…	Създаване на варианти…
+	{count} variants made	Създадени варианти: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Попълнете поне един ред: кукичка, призив за действие, диктор, език или съотношение
+	Quick Clip Variants	Варианти на бързия клип
+	Not recommended on this machine.	Не се препоръчва на този компютър.
+	Preparation needed.	Необходима е подготовка.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модулът VRAMShare е зареден, но копирането между картите не е проверено: изпълнете теста за копиране от ръководството.
+	Cannot be determined: some data cannot be read.	Не може да се определи: някои данни не могат да бъдат прочетени.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Двете карти са на два различни процесора, затова прякото копиране може да е по-бавно от минаването през системната памет. При изключен компютър преместете двете карти в слотове на един и същ процесор.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	И двете карти са зад чипсета, където копия могат да се губят без грешка. Поставете поне една карта в слот, свързан с процесора.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Прозорецът на паметта (BAR1) е малък, затова могат да се споделят само малки буфери. Включете Above 4G Decoding и Resizable BAR в BIOS или вижте ръководството.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot е включен, затова локално компилиран модул може да се зареди само ако го подпишете със собствен ключ.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU преобразува адреси: ръководството изисква опцията на ядрото iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Този клон на драйвера на NVIDIA не се поддържа (поддържани: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Модулът VRAMShare не е зареден.
+	Processor of each card	Процесор на всяка карта
+	Slot wiring	Свързване на слота
+	Memory window (BAR1)	Прозорец на паметта (BAR1)
+	NVIDIA driver version	Версия на драйвера на NVIDIA
+	VRAMShare module	Модул VRAMShare
+	Not readable: {items}	Не може да се прочете: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Не е нужно да правите нищо: данните минават между картите през системната памет.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Все още никоя функция на CFA4 не използва VRAMShare. Инсталирането помага само на вашите програми (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Ако картите ви поддържат CUDA P2P (проверете с nvidia-smi topo -p2p r), използвайте него вместо VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Предупреждение: VRAMShare е експериментален. Той заменя модул на ядрото на NVIDIA с прекомпилиран. Графичната сесия спира по време на смяната, грешка в драйвера или ядрото може да спре компютъра и да доведе до загуба на данни, а поддръжката на вашата двойка карти не е гарантирана.
+	Setup guide of the VRAMShare project ({version})	Ръководство за инсталиране на проекта VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Споделяне на памет между графични карти (VRAMShare)
+	Apply Anyway	Приложи въпреки това
+	Correct clock drift (changes clip speed)	Коригирай отклонението на часовника (променя скоростта на клипа)
+	{name}: offset {seconds} s, reliable match	{name}: отместване {seconds} s, надеждно съвпадение
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: отместване {seconds} s, ненадеждно съвпадение. Проверете го или използвайте маркери или входни точки.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: отклонение на часовника {ppm} ppm, {ms} ms за {minutes} мин
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
+	Analyzing audio…	Анализиране на звука…
+	Insert the selected words at the playhead	Вмъкни избраните думи при позицията за възпроизвеждане
+	Overwrite with the selected words at the playhead	Презапиши с избраните думи при позицията за възпроизвеждане
+	Show Source Transcript (Shift+Z)	Покажи транскрипта на източника (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Подклипът се вмъква целият. Отворете основния клип, за да избирате думи.
+	Transcribe clip	Транскрибиране на клипа
+	Open a clip in the Source monitor to see its transcript.	Отворете клип в монитора на източника, за да видите транскрипта му.
+	UI Font Size	Размер на шрифта на интерфейса
+	Copy Keyframes	Копиране на ключови кадри
+	Paste Keyframes	Поставяне на ключови кадри
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортирани: {imported}, пропуснати: {skipped} (вече съществуват), отхвърлени: {failed}
+	Changed by hand	Променено ръчно
+	Back to Template Value	Обратно към стойността от шаблона
+	Changed by hand: {count}	Променени ръчно: {count}
+	Update From Template	Обновяване от шаблона
+	Hand-changed values kept: {count}	Запазени ръчно променени стойности: {count}
+	Reset to Template Value	Нулиране към стойността от шаблона
+	Apply New Version	Прилагане на нова версия
+	Track Plane	Следене на равнина
+	Track plane backward and apply	Следи равнината назад и приложи
+	Track plane forward and apply	Следи равнината напред и приложи
+	Tracking {done}/{total}	Следене {done}/{total}
+	Plane applied	Равнината е приложена

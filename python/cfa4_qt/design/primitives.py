@@ -4,7 +4,7 @@ Panels never use these directly; they read the semantic tokens (:mod:`.tokens`, 
 
 **Colour names.** ``<FAMILY>_<L>``: ``L`` is the colour's HSL lightness in thousandths (0 black, 1000 white),
 so the names sort light to dark and a new step slots in without renaming the others. Families: ``GREY``
-(neutral), ``SLATE`` (desaturated, under 20 % HSL saturation), ``BLUE``, ``VIOLET``, ``RED``. Near-duplicates
+(neutral), ``SLATE`` (desaturated, under 20 % HSL saturation), ``BLUE``, ``VIOLET``, ``RED``, and for the CFA4 theme ``STEEL`` (cool blue-grey) and ``AMBER``. Near-duplicates
 (``BLUE_633`` / ``BLUE_635``) are the parity themes' own values and stay until a later stage merges them.
 
 **Sizes** are logical pixels (Qt scales them on high-DPI screens). The type, space and radius scales are the
@@ -87,6 +87,32 @@ BLUE_812: Final = "#becbe0"
 VIOLET_878: Final = "#ded7e9"
 
 RED_551: Final = "#dc513d"
+
+# DS5, the CFA4 theme: ``STEEL`` is a cool blue-grey (hue 232°, 13 % saturation) from the slate of the CFA4 logo,
+# ``AMBER`` is the bronze of the logo's mark, the theme's one accent family.
+STEEL_63: Final = "#0d0e13"
+STEEL_84: Final = "#121319"
+STEEL_116: Final = "#1a1b21"
+STEEL_135: Final = "#1e1f27"
+STEEL_145: Final = "#20212a"
+STEEL_149: Final = "#21232b"
+STEEL_175: Final = "#272832"
+STEEL_184: Final = "#292b35"
+STEEL_200: Final = "#2c2e3a"
+STEEL_229: Final = "#333542"
+STEEL_249: Final = "#373a48"
+STEEL_290: Final = "#404354"
+STEEL_300: Final = "#434556"
+STEEL_420: Final = "#5d6179"
+STEEL_600: Final = "#8c8fa6"
+STEEL_729: Final = "#b1b4c3"
+STEEL_851: Final = "#d4d5de"
+
+AMBER_373: Final = "#8a5f34"
+AMBER_424: Final = "#946c44"
+AMBER_533: Final = "#b48c5c"
+AMBER_675: Final = "#dcb47c"
+AMBER_769: Final = "#f4cc94"
 
 
 # --- type ---------------------------------------------------------------------------------------------------

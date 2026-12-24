@@ -94,12 +94,24 @@ if [[ $(cat "$D/.mode" 2>/dev/null) != "$mode" ]]; then
 fi
 
 # name, url, commit. Full clones: the version strings come from `git describe` (a shallow
-# clone printed "2.18.51 fatal: amb" in the audit).
+# clone printed "2.18.51 fatal: amb" in the audit). git.carlh.net is at times unreachable or drops
+# the connection, so a clone gets $DCPOM_FETCH_TRIES tries (default 5) with growing waits between
+# them; one that stalls (under 1 kB/s for a minute) or runs for 20 minutes counts as failed. It
+# is made beside its final place, so an interrupted one is never taken for a complete one.
 fetch() {
-  local name=$1 url=$2 commit=$3
+  local name=$1 url=$2 commit=$3 tries=${DCPOM_FETCH_TRIES:-5} try=1
   if [[ ! -d $D/$name/.git ]]; then
     t "fetch $name"
-    git clone -q "$url" "$D/$name"
+    while :; do
+      rm -rf "${D:?}/$name.part"
+      timeout 1200 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 clone -q "$url" "$D/$name.part" && break
+      (( try < tries )) || { echo "$name: $url could not be cloned in $tries tries" >&2; exit 1; }
+      t "fetch $name: try $try of $tries failed; waiting $((try * ${DCPOM_FETCH_WAIT:-30})) s"
+      sleep $((try * ${DCPOM_FETCH_WAIT:-30}))
+      try=$((try + 1))
+    done
+    rm -rf "${D:?}/$name"
+    mv "$D/$name.part" "$D/$name"
   fi
   git -C "$D/$name" -c advice.detachedHead=false checkout -q "$commit"
   [[ $(git -C "$D/$name" rev-parse HEAD) == "$commit" ]] || { echo "$name is not at $commit" >&2; exit 1; }
@@ -116,7 +128,10 @@ fetch dcpomatic https://github.com/cth103/dcpomatic.git 920fb9b04461eb28558407dd
 if [[ ! -d $P/include/fast_float ]]; then
   t fast_float
   fetch fast_float https://github.com/fastfloat/fast_float.git 50a80a73ab2ab256ba1c3bf86923ddd8b4202bc7  # v8.0.2
-  cp -r "$D/fast_float/include/fast_float" "$P/include/"
+  # Copied beside its final place first: a CI cache also keeps an unfinished build.
+  rm -rf "$P/include/fast_float.part"
+  cp -r "$D/fast_float/include/fast_float" "$P/include/fast_float.part"
+  mv "$P/include/fast_float.part" "$P/include/fast_float"
 fi
 
 waf_build() { # dir, extra configure args
@@ -137,7 +152,10 @@ waf_build dcpomatic "$dcpomatic_args"
 
 if [[ ! -x $P/bin/dcpomatic2_openssl ]]; then
   t "build dcpomatic2_openssl"
-  (cd "$D/openssl" && ./Configure no-shared no-tests -fPIC >/dev/null && make -s -j"$J" build_programs >/dev/null && cp apps/openssl "$P/bin/dcpomatic2_openssl")
+  (cd "$D/openssl" && ./Configure no-shared no-tests -fPIC >/dev/null && make -s -j"$J" build_programs >/dev/null)
+  # A half-copied tool would pass the -x test above in the next run, so it gets its name last.
+  cp "$D/openssl/apps/openssl" "$P/bin/dcpomatic2_openssl.part"
+  mv "$P/bin/dcpomatic2_openssl.part" "$P/bin/dcpomatic2_openssl"
 fi
 
 t "check"

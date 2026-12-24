@@ -288,3 +288,66 @@ impl<'a> Temporal<'a> {
         Ok((value == 1, count))
     }
 }
+
+/// `tiledSizeDecoderInitialize`: `count` chunk sizes in a prefix-coded chunk (two tables, least
+/// and most significant byte) at the start of `data`; the sizes and the bytes the chunk takes.
+pub(crate) fn read_sizes(data: &[u8], count: usize, signed: bool) -> Result<(Vec<i16>, usize), Error> {
+    let mut bits = Bits::new(data);
+    let lsb = Table::parse(&mut bits)?;
+    let msb = Table::parse(&mut bits)?;
+    let mut sizes = Vec::with_capacity(count.min(1 << 16));
+    for _ in 0..count {
+        let l = lsb.decode(&mut bits)?;
+        let size = if l & 1 != 0 {
+            let m = msb.decode(&mut bits)?;
+            let v = (u16::from(m) << 7) | u16::from(l >> 1);
+            if signed { (((v & 0x4000) << 1) | v) as i16 } else { v as i16 }
+        } else {
+            let v = l >> 1;
+            if signed { i16::from((((v & 0x40) << 1) | v) as i8) } else { i16::from(v) }
+        };
+        sizes.push(size);
+    }
+    Ok((sizes, bits.consumed_bytes()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn pack(bits: &str) -> Vec<u8> {
+        let bits: String = bits.chars().filter(|c| *c != ' ').collect();
+        let mut out = vec![0u8; bits.len().div_ceil(8)];
+        for (i, c) in bits.chars().enumerate() {
+            if c == '1' {
+                out[i / 8] |= 0x80 >> (i % 8);
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn sizes_with_single_symbol_tables() {
+        // LSB table: one symbol 0x0A (min 0, max 0); MSB table: empty (31, 31); no size needs it.
+        let data = pack("0000000000 00001010 1111111111");
+        let data: Vec<u8> = data.into_iter().chain([0xEE]).collect();
+        let (sizes, used) = read_sizes(&data, 3, false).unwrap_or_default();
+        assert_eq!(sizes, vec![5, 5, 5]);
+        assert_eq!(used, 4);
+    }
+
+    #[test]
+    fn signed_sizes_extend_the_sign() {
+        // LSB symbol 0xFE: even, 7-bit value 0x7F with bit 6 set: -1.
+        let data = pack("0000000000 11111110 1111111111");
+        let (sizes, _) = read_sizes(&data, 2, true).unwrap_or_default();
+        assert_eq!(sizes, vec![-1, -1]);
+        let (unsigned, _) = read_sizes(&data, 2, false).unwrap_or_default();
+        assert_eq!(unsigned, vec![127, 127]);
+    }
+
+    #[test]
+    fn truncated_size_lists_are_errors() {
+        assert!(read_sizes(&[], 1, false).is_err());
+    }
+}

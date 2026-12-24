@@ -65,7 +65,9 @@ chosen shot, keeping its place and length (`quickClip.templateFromReference`, `q
 sentence in its own place, lowers, mutes or keeps the original voice, and replaces the captions with the dubbed text;
 another language is offered only when a translation model is installed (`quickClip.dub`). The status line's
 activity indicator (`quickClip.activity`, its `activity` property) shows TRANSCRIPT while speech is transcribed,
-GENERATING while a narration or dub voice is made, and ERROR (the message as its tooltip) until the next command. F2's framing is on the Trim step:
+GENERATING while a narration or dub voice is made, and ERROR (the message as its tooltip) until the next command. The Export step's Variants table makes one
+sequence per row from the clip (hook, call to action, narrator, language, aspect), each queued for export in one undo
+step (`quickClip.variants`); a language is offered only when a translation model is installed. F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a
@@ -218,7 +220,8 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/control.py` | egui's JSON-lines control channel (`--control`), automation ids |
 | `python/cfa4_qt/crash.py` | never-crash guard for the Python side (log + error window) |
 | `python/cfa4_qt/audio_backend.py`, `media_backends.py` | audio output (QAudioSink), media backend listing |
-| `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | egui's design tokens, CFA4 logo, user desktop entry |
+| `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | the theme (Qt palette and style sheet from the tokens), CFA4 logo, user desktop entry |
+| `python/cfa4_qt/design/` | the design system (CFA4-DESIGN-SYSTEM-001): `primitives.py` raw scales, `tokens.py` semantic colours per theme (Darkest, Dark, Light, CFA4), `qss.py` the style sheet from the tokens, `content.py` / `content_panels.py` colours of content, `contrast.py` the contrast helper; no Qt import except for `QColor` in `Tokens.c()`; a colour literal outside it fails `scripts/ci/check_design_tokens.py` |
 | `python/cfa4_qt/status_bar.py`, `hot_number.py`, `calc.py`, `timecode.py`, `dialogs.py` | shared widgets and helpers |
 | `python/cfa4_qt/credits.py`, `export_summary.py` | About credits, export summary lines |
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |

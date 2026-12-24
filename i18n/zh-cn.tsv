@@ -1471,6 +1471,7 @@
 	Clear Muddiness	清除浑浊
 	Client	客户端
 	Clip	剪辑
+	Cloner…	克隆器…
 	Clip Level	剪辑电平
 	Clipping	削波
 	Clock Wipe	时钟擦除
@@ -2784,6 +2785,7 @@
 	Placement:	放置：
 	Sequentially	顺序
 	At Unnumbered Markers	在未编号标记处
+	At Beat Markers	在节拍标记处
 	Method:	方法：
 	Insert Edit	插入编辑
 	Overwrite Edit	覆盖编辑
@@ -4809,6 +4811,7 @@
 	Filter messages	筛选消息
 	Idle	空闲
 	Kernel dropped: {count}	内核丢弃：{count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	输出反馈：已发送 {sent}，已丢弃 {dropped}，无设备 {offline}，错误 {errors}，不支持 {unsupported}
 	Learn Assignments…	学习分配…
 	Load profile	加载配置
 	MIDI Monitor…	MIDI 监视器…
@@ -6617,8 +6620,76 @@
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	这是调研清单，不是支持清单。CFA4 不会安装任何驱动程序：请继续使用系统已在使用的驱动程序。
 	The driver catalog could not be read.	无法读取驱动程序目录。
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 指明 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1，并提供有效的 MainSoundConfiguration（RDD 52 第 8.6 节，ST 429-16）
-	Cloner…	克隆器…
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	转录
 	GENERATING	生成中
 	ERROR	错误
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 给出图像轨道文件的存储区域和活动区域，以及恰好一个 MCASubDescriptors 元素（RDD 52 第 8.6 节，ST 429-16）
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	变体
+	Hook	开场钩子
+	Call to action	行动号召
+	Narrator	旁白
+	Add Variant	添加变体
+	Remove Variant	移除变体
+	Queue for export	加入导出队列
+	Make Variants	制作变体
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	每一行都会从此剪辑生成独立的序列：媒体共享，只有差异是新的
+	The quick clip's sound	快速剪辑的声音
+	Same aspect	相同宽高比
+	Making variants…	正在制作变体…
+	{count} variants made	已制作 {count} 个变体
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	请至少填写一行：开场钩子、行动号召、旁白、语言或宽高比
+	Quick Clip Variants	快速剪辑变体
+	Not recommended on this machine.	不建议在此计算机上使用。
+	Preparation needed.	需要做准备工作。
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare 模块已加载，但显卡之间的复制尚未验证：请运行指南中的复制测试。
+	Cannot be determined: some data cannot be read.	无法确定：部分数据无法读取。
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	两张显卡分别连接在两个不同的处理器上，因此直接复制可能比经由系统内存更慢。请关机后将两张显卡都移到同一处理器的插槽上。
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	两张显卡都位于芯片组之后，复制的数据可能在没有任何错误提示的情况下丢失。请至少将一张显卡插入直连处理器的插槽。
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	内存窗口（BAR1）较小，因此只能共享小缓冲区。请在 BIOS 中开启 Above 4G Decoding 和 Resizable BAR，或查看指南。
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot 已开启，本地编译的模块只有用您自己的密钥签名后才能加载。
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU 正在转换地址：指南要求使用内核参数 iommu=pt。
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	不支持此 NVIDIA 驱动分支（支持：580、590、595、615、620）。
+	The VRAMShare module is not loaded.	VRAMShare 模块未加载。
+	Processor of each card	每张显卡所属的处理器
+	Slot wiring	插槽连接方式
+	Memory window (BAR1)	内存窗口（BAR1）
+	NVIDIA driver version	NVIDIA 驱动版本
+	VRAMShare module	VRAMShare 模块
+	Not readable: {items}	无法读取：{items}
+	You do not have to do anything: data moves between the cards through system memory.	您无需做任何操作：数据经由系统内存在显卡之间传输。
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	CFA4 目前还没有任何功能使用 VRAMShare。安装它只对您自己的程序（llama.cpp、PyTorch、vLLM）有帮助。
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	如果您的显卡支持 CUDA P2P（用 nvidia-smi topo -p2p r 检查），请使用它而不是 VRAMShare。
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	警告：VRAMShare 仍处于实验阶段。它会用重新编译的模块替换 NVIDIA 内核模块。替换期间图形会话会停止，驱动或内核故障可能导致计算机停机并丢失数据，且不保证支持您的显卡组合。
+	Setup guide of the VRAMShare project ({version})	VRAMShare 项目安装指南（{version}）
+	Memory sharing between graphics cards (VRAMShare)	显卡之间的内存共享（VRAMShare）
+	Apply Anyway	仍然应用
+	Correct clock drift (changes clip speed)	校正时钟漂移（会改变剪辑速度）
+	{name}: offset {seconds} s, reliable match	{name}：偏移 {seconds} 秒，匹配可靠
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}：偏移 {seconds} 秒，匹配不可靠。请检查，或改用标记或入点。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
+	Analyzing audio…	正在分析音频…
+	Insert the selected words at the playhead	在播放指示器处插入所选文字
+	Overwrite with the selected words at the playhead	在播放指示器处用所选文字覆盖
+	Show Source Transcript (Shift+Z)	显示源转录文本（Shift+Z）
+	A subclip is inserted whole. Open its master clip to pick words.	子剪辑会整段插入。要挑选文字，请打开其主剪辑。
+	Transcribe clip	转录剪辑
+	Open a clip in the Source monitor to see its transcript.	在源监视器中打开剪辑即可查看其转录文本。
+	UI Font Size	界面字体大小
+	Copy Keyframes	复制关键帧
+	Paste Keyframes	粘贴关键帧
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	已导入：{imported}，已跳过：{skipped}（已存在），已拒绝：{failed}
+	Changed by hand	已手动修改
+	Back to Template Value	恢复为模板值
+	Changed by hand: {count}	手动修改项：{count}
+	Update From Template	从模板更新
+	Hand-changed values kept: {count}	保留的手动修改值：{count}
+	Reset to Template Value	重置为模板值
+	Apply New Version	应用新版本
+	Track Plane	跟踪平面
+	Track plane backward and apply	向后跟踪平面并应用
+	Track plane forward and apply	向前跟踪平面并应用
+	Tracking {done}/{total}	正在跟踪 {done}/{total}
+	Plane applied	已应用平面

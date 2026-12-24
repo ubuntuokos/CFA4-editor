@@ -2823,6 +2823,7 @@
 	Placement:	Penempatan:
 	Sequentially	Berurutan
 	At Unnumbered Markers	Di Penanda Tanpa Nomor
+	At Beat Markers	Di Penanda Ketukan
 	Method:	Metode:
 	Insert Edit	Edit Sisip
 	Overwrite Edit	Edit Timpa
@@ -4837,6 +4838,7 @@
 	Filter messages	Saring pesan
 	Idle	Diam
 	Kernel dropped: {count}	Dibuang kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Umpan balik keluar: {sent} terkirim, {dropped} dibuang, {offline} tanpa perangkat, {errors} kesalahan, {unsupported} tidak didukung
 	Learn Assignments…	Pelajari penetapan…
 	Load profile	Muat profil
 	MIDI Monitor…	Monitor MIDI…
@@ -6650,3 +6652,72 @@
 	TRANSCRIPT	TRANSKRIP
 	GENERATING	MEMBUAT
 	ERROR	GALAT
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset memberi area gambar tersimpan dan aktif dari berkas trek gambar serta tepat satu elemen MCASubDescriptors (RDD 52 bagian 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varian
+	Hook	Kait
+	Call to action	Ajakan bertindak
+	Narrator	Narator
+	Add Variant	Tambah Varian
+	Remove Variant	Hapus Varian
+	Queue for export	Masukkan ke antrean ekspor
+	Make Variants	Buat Varian
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Setiap baris menjadi sekuens sendiri dari klip ini: media dipakai bersama, hanya perbedaannya yang baru
+	The quick clip's sound	Suara klip cepat
+	Same aspect	Rasio aspek sama
+	Making variants…	Membuat varian…
+	{count} variants made	{count} varian dibuat
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Isi setidaknya satu baris: kait, ajakan bertindak, narator, bahasa, atau rasio aspek
+	Quick Clip Variants	Varian Klip Cepat
+	Not recommended on this machine.	Tidak disarankan pada komputer ini.
+	Preparation needed.	Perlu persiapan.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare sudah dimuat, tetapi penyalinan antar kartu belum diverifikasi: jalankan uji salin dari panduan.
+	Cannot be determined: some data cannot be read.	Tidak dapat ditentukan: sebagian data tidak bisa dibaca.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kedua kartu berada pada dua prosesor berbeda, sehingga salinan langsung bisa lebih lambat daripada lewat memori sistem. Matikan komputer, lalu pindahkan kedua kartu ke slot milik prosesor yang sama.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Kedua kartu berada di belakang chipset, tempat salinan bisa hilang tanpa pesan galat. Pasang setidaknya satu kartu di slot yang terhubung ke prosesor.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Jendela memori (BAR1) kecil, sehingga hanya buffer kecil yang bisa dibagikan. Aktifkan Above 4G Decoding dan Resizable BAR di BIOS, atau lihat panduan.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot aktif, sehingga modul yang dibangun sendiri hanya bisa dimuat jika Anda menandatanganinya dengan kunci sendiri.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU sedang menerjemahkan alamat: panduan memerlukan opsi kernel iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Cabang driver NVIDIA ini tidak didukung (didukung: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare belum dimuat.
+	Processor of each card	Prosesor tiap kartu
+	Slot wiring	Sambungan slot
+	Memory window (BAR1)	Jendela memori (BAR1)
+	NVIDIA driver version	Versi driver NVIDIA
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Tidak terbaca: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Anda tidak perlu melakukan apa pun: data berpindah antar kartu lewat memori sistem.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Belum ada fitur CFA4 yang memakai VRAMShare. Memasangnya hanya membantu program Anda sendiri (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Jika kartu Anda mendukung CUDA P2P (periksa dengan nvidia-smi topo -p2p r), gunakan itu sebagai ganti VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Peringatan: VRAMShare bersifat eksperimental. Ia mengganti modul kernel NVIDIA dengan hasil bangun ulang. Sesi grafis berhenti selama penggantian, kesalahan driver atau kernel dapat menghentikan komputer dan menghilangkan data, dan dukungan untuk pasangan kartu Anda tidak dijamin.
+	Setup guide of the VRAMShare project ({version})	Panduan pemasangan proyek VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Berbagi memori antar kartu grafis (VRAMShare)
+	Apply Anyway	Tetap terapkan
+	Correct clock drift (changes clip speed)	Koreksi pergeseran jam (mengubah kecepatan klip)
+	{name}: offset {seconds} s, reliable match	{name}: selisih {seconds} d, kecocokan andal
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: selisih {seconds} d, kecocokan tidak andal. Periksa, atau gunakan penanda atau titik In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
+	Analyzing audio…	Menganalisis audio…
+	Insert the selected words at the playhead	Sisipkan kata terpilih di playhead
+	Overwrite with the selected words at the playhead	Timpa dengan kata terpilih di playhead
+	Show Source Transcript (Shift+Z)	Tampilkan transkrip sumber (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Subklip disisipkan utuh. Buka klip induknya untuk memilih kata.
+	Transcribe clip	Transkripsikan klip
+	Open a clip in the Source monitor to see its transcript.	Buka klip di monitor sumber untuk melihat transkripnya.
+	UI Font Size	Ukuran font UI
+	Copy Keyframes	Salin Bingkai Kunci
+	Paste Keyframes	Tempel Bingkai Kunci
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Diimpor: {imported}, dilewati: {skipped} (sudah ada), ditolak: {failed}
+	Changed by hand	Diubah manual
+	Back to Template Value	Kembali ke nilai templat
+	Changed by hand: {count}	Diubah manual: {count}
+	Update From Template	Perbarui dari templat
+	Hand-changed values kept: {count}	Nilai yang diubah manual dan dipertahankan: {count}
+	Reset to Template Value	Atur ulang ke nilai templat
+	Apply New Version	Terapkan versi baru
+	Track Plane	Lacak Bidang
+	Track plane backward and apply	Lacak bidang mundur dan terapkan
+	Track plane forward and apply	Lacak bidang maju dan terapkan
+	Tracking {done}/{total}	Melacak {done}/{total}
+	Plane applied	Bidang diterapkan

@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use cfa4_gpu::export_renderer::is_software_rasterizer;
 use cfa4_gpu::transfer::{Control, GpuTransfer, HostStaging, MAX_CHUNK_BYTES, TransferDevice, TransferRequest, vulkan_adapters};
+use cfa4_platform::interop::dmabuf::{PROBE_BYTES, Verdict};
 use serde_json::{Value, json};
 
 /// Payload limits in MiB: free VRAM is not known on every driver, so the check stays small.
@@ -67,18 +68,52 @@ fn direction(from: &Arc<TransferDevice>, to: &Arc<TransferDevice>, bytes: u64, r
     (json!({"from": name(from), "to": name(to), "path": transfer.path(), "ok": ok, "runs": runs}), ok)
 }
 
-/// The report and whether nothing failed. Fewer than two hardware GPUs is "unavailable", which
-/// is not a failure.
-pub fn run(mib: u64, repeat: u32) -> (Value, bool) {
-    let bytes = mib.clamp(1, MAX_MIB) * 1024 * 1024;
-    let repeat = repeat.clamp(1, MAX_REPEAT);
-    let adapters: Vec<_> = vulkan_adapters()
+fn hardware_adapters() -> Vec<wgpu::Adapter> {
+    vulkan_adapters()
         .into_iter()
         .filter(|a| {
             let info = a.get_info();
             !is_software_rasterizer(&info.name, info.device_type)
         })
+        .collect()
+}
+
+/// WP-03b: the DMA-BUF probe between every ordered pair of hardware GPUs. The flag is whether
+/// nothing went wrong: a driver that refuses is a finding, data that differs is a failure.
+pub fn dmabuf_probe() -> (Value, bool) {
+    let adapters = hardware_adapters();
+    let directions = cfa4_platform::interop::dmabuf::probe(&adapters);
+    let ok = directions.iter().all(|d| d.verdict != Verdict::Mismatch);
+    let status = if !ok {
+        "mismatch"
+    } else if directions.is_empty() {
+        "unavailable"
+    } else if directions.iter().all(|d| d.verdict == Verdict::Supported) {
+        "supported"
+    } else {
+        "unsupported"
+    };
+    let directions: Vec<Value> = directions
+        .iter()
+        .map(|d| {
+            let steps: Vec<Value> = d.steps.iter().map(|s| json!({"name": s.name, "ok": s.ok, "detail": s.detail})).collect();
+            json!({
+                "from": {"pci": d.from.pci, "name": d.from.name},
+                "to": {"pci": d.to.pci, "name": d.to.name},
+                "supported": d.verdict == Verdict::Supported,
+                "steps": steps,
+            })
+        })
         .collect();
+    (json!({"status": status, "bytes": PROBE_BYTES, "directions": directions}), ok)
+}
+
+/// The report and whether nothing failed. Fewer than two hardware GPUs is "unavailable", which
+/// is not a failure.
+pub fn run(mib: u64, repeat: u32) -> (Value, bool) {
+    let bytes = mib.clamp(1, MAX_MIB) * 1024 * 1024;
+    let repeat = repeat.clamp(1, MAX_REPEAT);
+    let adapters = hardware_adapters();
     let mut devices = Vec::new();
     let mut errors = Vec::new();
     for adapter in &adapters {

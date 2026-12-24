@@ -2820,6 +2820,7 @@
 	Placement:	Posicionamento:
 	Sequentially	Sequencialmente
 	At Unnumbered Markers	Em marcadores não numerados
+	At Beat Markers	Em marcadores de batida
 	Method:	Método:
 	Insert Edit	Edição de inserção
 	Overwrite Edit	Edição de sobrescrita
@@ -4840,6 +4841,7 @@
 	Filter messages	Filtrar mensagens
 	Idle	Ocioso
 	Kernel dropped: {count}	Descartados pelo kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Retorno enviado: {sent} enviados, {dropped} descartados, {offline} sem dispositivo, {errors} erros, {unsupported} sem suporte
 	Learn Assignments…	Aprender atribuições…
 	Load profile	Carregar perfil
 	MIDI Monitor…	Monitor MIDI…
@@ -6652,3 +6654,72 @@
 	TRANSCRIPT	TRANSCRIÇÃO
 	GENERATING	GERANDO
 	ERROR	ERRO
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	O CompositionMetadataAsset fornece a área de imagem armazenada e ativa do arquivo de trilha de imagem e exatamente um elemento MCASubDescriptors (RDD 52, seção 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantes
+	Hook	Gancho
+	Call to action	Chamada para ação
+	Narrator	Narrador
+	Add Variant	Adicionar variante
+	Remove Variant	Remover variante
+	Queue for export	Colocar na fila de exportação
+	Make Variants	Criar variantes
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Cada linha vira uma sequência própria deste clipe: a mídia é compartilhada, só as diferenças são novas
+	The quick clip's sound	O som do clipe rápido
+	Same aspect	Mesma proporção
+	Making variants…	Criando variantes…
+	{count} variants made	{count} variantes criadas
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Preencha pelo menos uma linha: um gancho, uma chamada para ação, um narrador, um idioma ou uma proporção
+	Quick Clip Variants	Variantes do clipe rápido
+	Not recommended on this machine.	Não recomendado neste computador.
+	Preparation needed.	É necessário preparar.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	O módulo VRAMShare está carregado, mas a cópia entre as placas não foi verificada: execute o teste de cópia do guia.
+	Cannot be determined: some data cannot be read.	Não é possível determinar: alguns dados não podem ser lidos.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	As duas placas estão em dois processadores diferentes, então uma cópia direta pode ser mais lenta que passar pela memória do sistema. Com o computador desligado, coloque as duas placas em slots do mesmo processador.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	As duas placas estão atrás do chipset, onde cópias podem se perder sem erro. Coloque pelo menos uma placa em um slot ligado ao processador.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	A janela de memória (BAR1) é pequena, então só buffers pequenos podem ser compartilhados. Ative Above 4G Decoding e Resizable BAR na BIOS, ou consulte o guia.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	O Secure Boot está ativado, então um módulo compilado localmente só pode ser carregado se você o assinar com sua própria chave.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	A IOMMU está traduzindo endereços: o guia exige a opção de kernel iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Este ramo do driver NVIDIA não é compatível (compatíveis: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	O módulo VRAMShare não está carregado.
+	Processor of each card	Processador de cada placa
+	Slot wiring	Ligação do slot
+	Memory window (BAR1)	Janela de memória (BAR1)
+	NVIDIA driver version	Versão do driver NVIDIA
+	VRAMShare module	Módulo VRAMShare
+	Not readable: {items}	Não foi possível ler: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Você não precisa fazer nada: os dados passam entre as placas pela memória do sistema.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nenhum recurso do CFA4 usa o VRAMShare ainda. Instalá-lo só ajuda seus próprios programas (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Se suas placas suportam CUDA P2P (verifique com nvidia-smi topo -p2p r), use-o em vez do VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Aviso: o VRAMShare é experimental. Ele substitui um módulo de kernel da NVIDIA por um recompilado. A sessão gráfica para durante a troca, uma falha do driver ou do kernel pode travar o computador e perder dados, e o suporte ao seu par de placas não é garantido.
+	Setup guide of the VRAMShare project ({version})	Guia de instalação do projeto VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Compartilhamento de memória entre placas de vídeo (VRAMShare)
+	Apply Anyway	Aplicar mesmo assim
+	Correct clock drift (changes clip speed)	Corrigir o desvio de relógio (altera a velocidade do clipe)
+	{name}: offset {seconds} s, reliable match	{name}: deslocamento {seconds} s, correspondência confiável
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: deslocamento {seconds} s, correspondência não confiável. Verifique ou use marcadores ou pontos de entrada.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: desvio de relógio {ppm} ppm, {ms} ms em {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: o desvio não é constante (por volta de {times} s), por isso não é corrigido automaticamente
+	Analyzing audio…	Analisando o áudio…
+	Insert the selected words at the playhead	Inserir as palavras selecionadas no indicador de reprodução
+	Overwrite with the selected words at the playhead	Sobrescrever com as palavras selecionadas no indicador de reprodução
+	Show Source Transcript (Shift+Z)	Mostrar a transcrição da fonte (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Um subclipe é inserido por inteiro. Abra o clipe mestre para escolher palavras.
+	Transcribe clip	Transcrever clipe
+	Open a clip in the Source monitor to see its transcript.	Abra um clipe no monitor de origem para ver a transcrição.
+	UI Font Size	Tamanho da fonte da interface
+	Copy Keyframes	Copiar quadros-chave
+	Paste Keyframes	Colar quadros-chave
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, ignorados: {skipped} (já existem), recusados: {failed}
+	Changed by hand	Alterado manualmente
+	Back to Template Value	Voltar ao valor do modelo
+	Changed by hand: {count}	Alterados manualmente: {count}
+	Update From Template	Atualizar a partir do modelo
+	Hand-changed values kept: {count}	Valores alterados manualmente mantidos: {count}
+	Reset to Template Value	Redefinir para o valor do modelo
+	Apply New Version	Aplicar nova versão
+	Track Plane	Rastrear plano
+	Track plane backward and apply	Rastrear o plano para trás e aplicar
+	Track plane forward and apply	Rastrear o plano para frente e aplicar
+	Tracking {done}/{total}	Rastreando {done}/{total}
+	Plane applied	Plano aplicado

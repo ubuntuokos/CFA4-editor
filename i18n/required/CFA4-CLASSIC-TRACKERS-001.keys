@@ -1,0 +1,7 @@
+# Required interface strings of CFA4-CLASSIC-TRACKERS-001 T6b (the Track Plane row of Corner Pin / Motion in Effect Controls).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Track Plane
+Track plane backward and apply
+Track plane forward and apply
+Tracking {done}/{total}
+Plane applied
