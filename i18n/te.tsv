@@ -6660,3 +6660,318 @@ export.summary	Low	తక్కువ
 	Plane applied	సమతలం వర్తింపజేయబడింది
 	Faster	మరింత వేగంగా
 	Slower	మరింత నెమ్మదిగా
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	కంట్రోలర్ల నుండి వచ్చే ప్రతి MIDI సందేశాన్ని వచ్చిన వెంటనే చూపుతుంది, కంట్రోలర్ ఏదైనా పంపుతోందా, ఏమి పంపుతోందా అని తనిఖీ చేయడానికి. MIDI Clock, Active Sensing వదిలివేయబడతాయి.
+	No assignments yet.	ఇంకా కేటాయింపులు లేవు.
+	Press or move a control on the controller…	కంట్రోలర్‌లోని నియంత్రణను నొక్కండి లేదా కదిలించండి…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	ఒక ఆదేశాన్ని (ఫేడర్ లేదా నాబ్ కోసం మిక్సర్ స్ట్రిప్‌ను) ఎంచుకోండి, నేర్పించు నొక్కండి, ఆపై బటన్ నొక్కండి లేదా నియంత్రణను సగం కంటే ఎక్కువ కదిలించండి. సరే కేటాయింపులను సేవ్ చేస్తుంది.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	దాని బటన్‌లకు ఆదేశాలను కేటాయించడానికి MIDI కంట్రోలర్ లేదా ShuttlePRO ను కనెక్ట్ చేయండి.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	ఫోల్డర్…
+	File name:	ఫైల్ పేరు:
+	Replace files that exist	ఇప్పటికే ఉన్న ఫైల్‌లను భర్తీ చేయండి
+	Nothing is lost.	ఏదీ కోల్పోదు.
+	Read the report, then press Export.	నివేదికను చదివి, ఆపై ఎగుమతి నొక్కండి.
+	Written: {files}	వ్రాయబడింది: {files}
+gesture.state	Release	విడుదల
+gesture.modifier	Shift	Shift
+gesture.direction	right	కుడి
+gesture.direction	left	ఎడమ
+gesture.direction	up	పైకి
+gesture.direction	down	క్రిందికి
+gesture.direction	up-left	పై-ఎడమ
+gesture.direction	up-right	పై-కుడి
+gesture.direction	down-left	కింది-ఎడమ
+gesture.direction	down-right	కింది-కుడి
+gesture.combo	hold	పట్టుకోవడం
+gesture.activation	press	నొక్కడం
+gesture.activation	release	విడుదల
+gesture.button	left button	ఎడమ బటన్
+gesture.button	right button	కుడి బటన్
+gesture.button	middle button	మధ్య బటన్
+gesture.button	unknown button	తెలియని బటన్
+gesture.button	learned button {n}	నేర్చుకున్న బటన్ {n}
+gesture.button	button	బటన్
+gesture.role	primary	ప్రాథమిక
+gesture.role	secondary	ద్వితీయ
+gesture.role	middle	మధ్య
+gesture.role	learned	నేర్చుకున్న
+gesture.role	unknown	తెలియని
+gesture.hand	unknown	తెలియని
+gesture.hand	manual	మాన్యువల్
+gesture.hand	calibration	క్రమాంకనం
+gesture.hand	desktop	డెస్క్‌టాప్
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: ఈ మౌస్‌లో మధ్య బటన్ అనుకరణ సక్రియంగా ఉంది ({devices}): సిస్టమ్ ప్రాథమిక + ద్వితీయ రాకర్‌ను లేదా రెండు బటన్ల కలయికను మధ్య క్లిక్‌గా మారుస్తుంది. దాన్ని సిస్టమ్ సెట్టింగ్‌లు ▸ మౌస్‌లో ఆఫ్ చేయండి లేదా అదనపు బటన్ ఉపయోగించండి.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: విండో ఈ బటన్ యొక్క సొంత నొక్కును GUI కి వదిలివేస్తుంది (దాని క్లిక్, మెను, మధ్య బటన్‌తో ట్యాబ్ మూసివేత). ఇది స్ట్రోక్ ఎడిటర్‌లో మాత్రమే నడుస్తుంది; విండోలో నేర్చుకున్న బటన్ ఉపయోగించండి.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: GUI లో సంజ్ఞ బటన్ లేని చక్రం {use}. స్ట్రోక్ ఎడిటర్ మాత్రమే దాన్ని పంపుతుంది; విండో GUI చక్రాన్ని ఉంచుతుంది.
+gesture.warning	scrolls the Timeline	టైమ్‌లైన్‌ను స్క్రోల్ చేస్తుంది
+gesture.warning	zooms the Timeline	టైమ్‌లైన్‌ను జూమ్ చేస్తుంది
+gesture.warning	scrolls the Timeline tracks	టైమ్‌లైన్ ట్రాక్‌లను స్క్రోల్ చేస్తుంది
+gesture.warning	scrolls the panel under the pointer	పాయింటర్ కింద ఉన్న ప్యానెల్‌ను స్క్రోల్ చేస్తుంది
+gesture.warning	may be used by the panel under the pointer	పాయింటర్ కింద ఉన్న ప్యానెల్ ఉపయోగించవచ్చు
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	ప్రాథమిక బటన్‌తో లాగడం అనేది ప్యానెల్ యొక్క సొంత దీర్ఘచతురస్ర ఎంపిక. ఇది స్ట్రోక్ ఎడిటర్‌లో మాత్రమే నడుస్తుంది; విండో మార్గం ప్రాథమిక బటన్‌ను GUI కి వదిలివేస్తుంది.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: సిస్టమ్ మధ్య బటన్ అనుకరణ ప్రాథమిక + ద్వితీయ రాకర్‌ను మధ్య క్లిక్‌గా మార్చగలదు. విండోలో (§2.10, 2026-12-01) ప్రాథమిక బటన్ వేచి ఉంటుంది, ద్వితీయ నొక్కు ఈ రాకర్ కోసం మాత్రమే GUI నుండి తీసుకోబడుతుంది.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	సంజ్ఞ {id} కేటాయింపు నిలిపివేయబడింది: ఆదేశం ప్లేబ్యాక్, ప్లేహెడ్, విండో లేదా V-19 సంజ్ఞ ఆదేశం కాదు
+gesture.warning	gesture template {id} is disabled: more than {n} points	సంజ్ఞ టెంప్లేట్ {id} నిలిపివేయబడింది: {n} కంటే ఎక్కువ పాయింట్లు
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev నిల్వ చేయబడుతుంది కానీ తెరవబడదు; Qt మార్గం అలాగే ఉంటుంది
+gesture.error	invalid parameters for `{cmd}`: {msg}	`{cmd}` కు చెల్లని పారామీటర్లు: {msg}
+gesture.error	a caption target needs caption	క్యాప్షన్ లక్ష్యానికి caption అవసరం
+gesture.error	a combination needs 2 roles	కలయికకు 2 పాత్రలు అవసరం
+gesture.error	a combination needs 2 to 8 roles	కలయికకు 2 నుండి 8 పాత్రలు అవసరం
+gesture.error	a hold needs one role	పట్టుకోవడానికి ఒక పాత్ర అవసరం
+gesture.error	a keyframe target needs clip	కీఫ్రేమ్ లక్ష్యానికి clip అవసరం
+gesture.error	a keyframe target needs effect	కీఫ్రేమ్ లక్ష్యానికి effect అవసరం
+gesture.error	a keyframe target needs param	కీఫ్రేమ్ లక్ష్యానికి param అవసరం
+gesture.error	a media asset target needs path	మీడియా ఆస్తి లక్ష్యానికి path అవసరం
+gesture.error	a multi-button gesture needs a gesture id	బహుళ-బటన్ సంజ్ఞకు సంజ్ఞ ID అవసరం
+gesture.error	a point is not a pair	పాయింట్ ఒక జత కాదు
+gesture.error	a point is not an integer	పాయింట్ పూర్ణాంకం కాదు
+gesture.error	a point is out of range	పాయింట్ పరిధి వెలుపల ఉంది
+gesture.error	a project item target needs item	ప్రాజెక్ట్ అంశం లక్ష్యానికి item అవసరం
+gesture.error	a rocker needs two different roles, first then second	రాకర్‌కు రెండు వేర్వేరు పాత్రలు అవసరం, మొదట మొదటిది, తర్వాత రెండవది
+gesture.error	a role is not a number	పాత్ర సంఖ్య కాదు
+gesture.error	a target has an unknown field	లక్ష్యానికి తెలియని ఫీల్డ్ ఉంది
+gesture.error	a target is an object	లక్ష్యం ఒక ఆబ్జెక్ట్
+gesture.error	a threshold is out of range	థ్రెషోల్డ్ పరిధి వెలుపల ఉంది
+gesture.error	a timeline clip target needs clip	టైమ్‌లైన్ క్లిప్ లక్ష్యానికి clip అవసరం
+gesture.error	a track keyframe target needs lane	ట్రాక్ కీఫ్రేమ్ లక్ష్యానికి lane అవసరం
+gesture.error	a track keyframe target needs strip	ట్రాక్ కీఫ్రేమ్ లక్ష్యానికి strip అవసరం
+gesture.error	a transition target needs transition	ట్రాన్సిషన్ లక్ష్యానికి transition అవసరం
+gesture.error	a wheel delta is an integer of at most 100000	చక్రం డెల్టా గరిష్ఠంగా 100000 ఉన్న పూర్ణాంకం
+gesture.error	a wheel takes 0 to 8 roles	చక్రం 0 నుండి 8 పాత్రలను తీసుకుంటుంది
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	చక్రం ట్రిగ్గర్‌కు పైకి, క్రిందికి, ఎడమ లేదా కుడి చక్రం అవసరం, మరియు చక్రం ట్రిగ్గర్ మాత్రమే ఒకదాన్ని తీసుకుంటుంది
+gesture.error	activation is press or release	సక్రియం press లేదా release
+gesture.error	activation on release is for a rocker	విడుదలపై సక్రియం రాకర్ కోసం
+gesture.error	an applied effect target needs clip	వర్తింపజేసిన ఎఫెక్ట్ లక్ష్యానికి clip అవసరం
+gesture.error	an applied effect target needs effect	వర్తింపజేసిన ఎఫెక్ట్ లక్ష్యానికి effect అవసరం
+gesture.error	an applied effect target needs index	వర్తింపజేసిన ఎఫెక్ట్ లక్ష్యానికి index అవసరం
+gesture.error	an area selection runs no command; the panel applies it to its own selection	ప్రాంత ఎంపిక ఆదేశాన్ని నడపదు; ప్యానెల్ దాన్ని తన సొంత ఎంపికకు వర్తింపజేస్తుంది
+gesture.error	an area selection takes 1 to 8 roles	ప్రాంత ఎంపిక 1 నుండి 8 పాత్రలను తీసుకుంటుంది
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	ప్రాంత ట్రిగ్గర్‌కు ప్రాంతాన్ని ఎంచుకోవడం, జోడించడం లేదా ఎంపిక తీసివేయడం అవసరం, మరియు ప్రాంత ట్రిగ్గర్ మాత్రమే ఒకదాన్ని తీసుకుంటుంది
+gesture.error	an effect target needs effect	ఎఫెక్ట్ లక్ష్యానికి effect అవసరం
+gesture.error	area is select, add or deselect	area అనేది select, add లేదా deselect
+gesture.error	button name is not usable	బటన్ పేరు ఉపయోగించలేనిది
+gesture.error	code is required	code తప్పనిసరి
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	ఆదేశం ప్లేబ్యాక్, ప్లేహెడ్, విండో లేదా V-19 సంజ్ఞ ఆదేశం కాదు
+gesture.error	context is not usable	సందర్భం ఉపయోగించలేనిది
+gesture.error	device is an evdev device id	device అనేది evdev పరికర ID
+gesture.error	device is pointer:seat or an evdev device id	device అనేది pointer:seat లేదా evdev పరికర ID
+gesture.error	document format is not a gesture profile	పత్రం ఫార్మాట్ సంజ్ఞ ప్రొఫైల్ కాదు
+gesture.error	document is required	document తప్పనిసరి
+gesture.error	draw a gesture first	ముందుగా ఒక సంజ్ఞను గీయండి
+gesture.error	enabled, swap or takeOver is required	enabled, swap లేదా takeOver తప్పనిసరి
+gesture.error	from is editor or window	from అనేది editor లేదా window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	సంజ్ఞ చక్రం, రాకర్ లేదా సంజ్ఞ ట్రిగ్గర్‌కు చెందినది
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	సంజ్ఞకు {samples} నమూనాలు ఉన్నాయి; పరిమితి {MAX_SAMPLES}
+gesture.error	gesture id is not usable	సంజ్ఞ ID ఉపయోగించలేనిది
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	సంజ్ఞ టెంప్లేట్ `{id}` కు {points} పాయింట్లు ఉన్నాయి; పరిమితి {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	సంజ్ఞ టెంప్లేట్ ఉపయోగించలేనిది
+gesture.error	hand is follow, right or left	hand అనేది follow, right లేదా left
+gesture.error	hud is not an object	hud ఒక ఆబ్జెక్ట్ కాదు
+gesture.error	learn mode or phase is not usable	నేర్చుకునే మోడ్ లేదా దశ ఉపయోగించలేనిది
+gesture.error	op is export, import, save, load or delete	op అనేది export, import, save, load లేదా delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op అనేది press, move, release, cancel, focus, activate, tick లేదా wheel
+gesture.error	op is set or remove	op అనేది set లేదా remove
+gesture.error	params are too long	params చాలా పొడవుగా ఉన్నాయి
+gesture.error	params is an object	params ఒక ఆబ్జెక్ట్
+gesture.error	points are empty or too long	పాయింట్లు ఖాళీగా లేదా చాలా పొడవుగా ఉన్నాయి
+gesture.error	points are required	పాయింట్లు తప్పనిసరి
+gesture.error	profile is missing	ప్రొఫైల్ లేదు
+gesture.error	roles are a list	roles ఒక జాబితా
+gesture.error	roles are required	roles తప్పనిసరి
+gesture.error	spatial is required	spatial తప్పనిసరి
+gesture.error	state is required	state తప్పనిసరి
+gesture.error	swap is auto, swaps or keeps	swap అనేది auto, swaps లేదా keeps
+gesture.error	takeOver is another evdev device id	takeOver మరొక evdev పరికర ID
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	లక్ష్య రకం mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem లేదా appliedEffect
+gesture.error	target path is not usable	లక్ష్య మార్గం ఉపయోగించలేనిది
+gesture.error	target {key} is a time below 2^62	లక్ష్యం {key} అనేది 2^62 కంటే తక్కువ సమయం
+gesture.error	target {what} is an index of at most 4096	లక్ష్యం {what} అనేది గరిష్ఠంగా 4096 ఉన్న సూచిక
+gesture.error	target {what} is not usable	లక్ష్యం {what} ఉపయోగించలేనిది
+gesture.error	the file is not a pointer profile	ఫైల్ పాయింటర్ ప్రొఫైల్ కాదు
+gesture.error	the old device is still plugged in	పాత పరికరం ఇంకా ప్లగ్ చేయబడి ఉంది
+gesture.error	thresholds are out of range	థ్రెషోల్డ్‌లు పరిధి వెలుపల ఉన్నాయి
+gesture.error	timeoutMs is at most 10000	timeoutMs గరిష్ఠంగా 10000
+gesture.error	too many bindings on this device	ఈ పరికరంలో చాలా బైండింగ్‌లు ఉన్నాయి
+gesture.error	too many button names	చాలా బటన్ పేర్లు ఉన్నాయి
+gesture.error	too many combinations	చాలా కలయికలు ఉన్నాయి
+gesture.error	too many evdev devices	చాలా evdev పరికరాలు ఉన్నాయి
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	తెలియని evdev పరికరం
+gesture.error	unknown evdev device	trigger అనేది chord, hold, wheel, rocker, gesture లేదా area
+gesture.error	wheel is up, down, left or right	wheel అనేది up, down, left లేదా right
+gesture.error	widget is not usable	విడ్జెట్ ఉపయోగించలేనిది
+gesture.error	{key} is out of range	{key} పరిధి వెలుపల ఉంది
+gesture.error	{key} is required	{key} తప్పనిసరి
+	(deleted)	(తొలగించబడింది)
+	Add comment	వ్యాఖ్యను జోడించండి
+	All states	అన్ని స్థితులు
+	Approve	ఆమోదించండి
+	Assign	కేటాయించండి
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	వ్యాఖ్య (కొన్ని దశలకు అవసరం)
+	Comments	వ్యాఖ్యలు
+	Due date	గడువు తేదీ
+	Estimate	అంచనా
+	Flow	ప్రవాహం
+	Make ready	సిద్ధం చేయండి
+	New person	కొత్త వ్యక్తి
+	New subtask	కొత్త ఉప-పని
+	New task	కొత్త పని
+	Omit	విస్మరించండి
+	Overdue	గడువు దాటింది
+	People	వ్యక్తులు
+	Person	వ్యక్తి
+	Priority	ప్రాధాన్యత
+	Request changes	మార్పులను అభ్యర్థించండి
+	Retire	నిలిపివేయండి
+	Select the parent task first.	ముందుగా మాతృ పనిని ఎంచుకోండి.
+	Someone else changed this meanwhile. Refresh and try again.	ఈలోగా మరెవరో దీన్ని మార్చారు. రిఫ్రెష్ చేసి మళ్ళీ ప్రయత్నించండి.
+	Submit for review	సమీక్షకు సమర్పించండి
+	Subtasks can be nested at most three levels deep.	ఉప-పనులను గరిష్ఠంగా మూడు స్థాయిల లోతు వరకు నెస్ట్ చేయవచ్చు.
+	The command was refused:	ఆదేశం తిరస్కరించబడింది:
+	The comment is too long.	వ్యాఖ్య చాలా పొడవుగా ఉంది.
+	The database is not reachable.	డేటాబేస్ అందుబాటులో లేదు.
+	The due date is before the start date.	గడువు తేదీ ప్రారంభ తేదీకి ముందు ఉంది.
+	The element does not accept this kind of task.	ఈ మూలకం ఈ రకమైన పనిని అంగీకరించదు.
+	The task has subtasks or history and cannot be deleted; retire it instead.	పనికి ఉప-పనులు లేదా చరిత్ర ఉన్నాయి కాబట్టి తొలగించలేరు; బదులుగా దాన్ని నిలిపివేయండి.
+	The task no longer exists.	పని ఇకపై లేదు.
+	The two tasks belong to different productions.	రెండు పనులు వేర్వేరు నిర్మాణాలకు చెందినవి.
+	This dependency would make the tasks wait for each other.	ఈ ఆధారపడటం వల్ల పనులు ఒకదానికొకటి వేచి ఉండాల్సి వస్తుంది.
+	This step is not allowed yet.	ఈ దశ ఇంకా అనుమతించబడదు.
+	This step needs a comment.	ఈ దశకు వ్యాఖ్య అవసరం.
+	Urgent	అత్యవసరం
+	You are not allowed to do this.	దీన్ని చేయడానికి మీకు అనుమతి లేదు.
+	min	నిమి
+	waits for {id} ({kind})	{id} ({kind}) కోసం వేచి ఉంది
+	{id} waits for this ({kind})	{id} దీని కోసం వేచి ఉంది ({kind})
+	(late)	(ఆలస్యం)
+	Clear filter	ఫిల్టర్‌ను క్లియర్ చేయండి
+	Dashboard	డ్యాష్‌బోర్డ్
+	Due soon	త్వరలో గడువు
+	Filter from the dashboard:	డ్యాష్‌బోర్డ్ నుండి ఫిల్టర్:
+	Milestones	మైలురాళ్లు
+	My tasks	నా పనులు
+	On hold	నిలిపి ఉంచబడింది
+	Overdue tasks	గడువు దాటిన పనులు
+	Production	నిర్మాణం
+	Productions	నిర్మాణాలు
+	Recent changes	ఇటీవలి మార్పులు
+	Tasks	పనులు
+	Tasks by type and state	రకం మరియు స్థితి వారీగా పనులు
+	This tile failed: {code}	ఈ టైల్ విఫలమైంది: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, తదుపరి {next}, {late} ఆలస్యమైన మైలురాళ్లు, {over} గడువు దాటినవి
+	{n} active productions	{n} క్రియాశీల నిర్మాణాలు
+	{n} tasks	{n} పనులు
+	The search could not be understood.	శోధన అర్థం కాలేదు.
+	This saved search uses a field that no longer exists. Edit it to continue.	ఈ సేవ్ చేసిన శోధన ఇకపై లేని ఫీల్డ్‌ను ఉపయోగిస్తోంది. కొనసాగడానికి దాన్ని సవరించండి.
+	This comparison cannot be used on that field.	ఈ పోలికను ఆ ఫీల్డ్‌లో ఉపయోగించలేరు.
+	The filter is too complex.	ఫిల్టర్ చాలా సంక్లిష్టంగా ఉంది.
+	The search took too long. Make it more specific.	శోధనకు చాలా సమయం పట్టింది. దాన్ని మరింత నిర్దిష్టంగా చేయండి.
+	This kind of object cannot be searched.	ఈ రకమైన ఆబ్జెక్ట్‌లో శోధించలేరు.
+	The saved search no longer exists.	సేవ్ చేసిన శోధన ఇకపై లేదు.
+	Organization	సంస్థ
+	Element	మూలకం
+	Parent	మాతృ
+	Children	పిల్లలు
+	Linked	లింక్ చేయబడింది
+	Subtasks	ఉప-పనులు
+	Waits for	వేచి ఉంది
+	Top level	అగ్ర స్థాయి
+	Belongs to	చెందినది
+	Search tasks, elements, comments…	పనులు, మూలకాలు, వ్యాఖ్యలను శోధించండి…
+	This production only	ఈ నిర్మాణం మాత్రమే
+	Save search	శోధనను సేవ్ చేయండి
+	Delete saved	సేవ్ చేసినదాన్ని తొలగించండి
+	Code	కోడ్
+	More results	మరిన్ని ఫలితాలు
+	Related	సంబంధిత
+	Nothing found.	ఏమీ కనుగొనబడలేదు.
+	Saved searches	సేవ్ చేసిన శోధనలు
+	shared	భాగస్వామ్యం చేయబడింది
+	Name of the search	శోధన పేరు
+	There is nothing to open for this kind of object.	ఈ రకమైన ఆబ్జెక్ట్ కోసం తెరవడానికి ఏమీ లేదు.
+	CFA4 may not open the device.	పరికరాన్ని తెరవడానికి CFA4 కు అనుమతి లేకపోవచ్చు.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	పరికరాన్ని మళ్ళీ ప్లగ్ చేయండి. CFA4 .deb ప్యాకేజీ నుండి ఇన్‌స్టాల్ చేయబడకపోతే, ఇన్‌స్టాల్ చేయవలసిన udev నియమాన్ని చూడటానికి కంట్రోలర్‌ల పేజీని తెరవండి.
+	Another program is using the device.	మరొక ప్రోగ్రామ్ పరికరాన్ని ఉపయోగిస్తోంది.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	ఆ ప్రోగ్రామ్‌ను (ఉదాహరణకు Bitfocus Companion) మూసివేసి పరికరాన్ని మళ్ళీ ప్లగ్ చేయండి; CFA4 దాన్ని స్వాధీనం చేసుకోదు.
+	The device's firmware does not answer as expected.	పరికరం ఫర్మ్‌వేర్ ఆశించినట్లు స్పందించడం లేదు.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	తయారీదారు సాధనంతో పరికరాన్ని అప్‌డేట్ చేయండి లేదా రీసెట్ చేయండి, ఆపై మళ్ళీ కనెక్ట్ చేయండి; కొనసాగితే డయాగ్నస్టిక్ డేటాను పంపండి.
+	The device or the adapter speaks a protocol this CFA4 does not know.	పరికరం లేదా అడాప్టర్ ఈ CFA4 కు తెలియని ప్రోటోకాల్‌ను మాట్లాడుతోంది.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	CFA4 మరియు దాని అడాప్టర్‌లను ఒకే వెర్షన్‌కు అప్‌డేట్ చేసి, ఆపై అడాప్టర్‌ను పునఃప్రారంభించండి.
+	The device stopped answering.	పరికరం స్పందించడం ఆగిపోయింది.
+	Check the cable and the USB port, then plug the device in again.	కేబుల్ మరియు USB పోర్ట్‌ను తనిఖీ చేసి, ఆపై పరికరాన్ని మళ్ళీ ప్లగ్ చేయండి.
+	Reading or writing the device failed.	పరికరాన్ని చదవడం లేదా వ్రాయడం విఫలమైంది.
+	Plug the device in again; if it repeats, save the Diagnostics data.	పరికరాన్ని మళ్ళీ ప్లగ్ చేయండి; పునరావృతమైతే డయాగ్నస్టిక్ డేటాను సేవ్ చేయండి.
+	The adapter received a command it could not read.	అడాప్టర్ చదవలేని ఆదేశాన్ని అందుకుంది.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	అడాప్టర్‌ను పునఃప్రారంభించండి; పునరావృతమైతే డయాగ్నస్టిక్ డేటాతో నివేదించండి.
+	The device is no longer connected.	పరికరం ఇకపై కనెక్ట్ కాలేదు.
+	Connect the device again.	పరికరాన్ని మళ్ళీ కనెక్ట్ చేయండి.
+	The device has no such key or output.	పరికరానికి అలాంటి కీ లేదా అవుట్‌పుట్ లేదు.
+	Choose a control the device has (see the Compatibility tab).	పరికరానికి ఉన్న నియంత్రణను ఎంచుకోండి (అనుకూలత ట్యాబ్ చూడండి).
+	The adapter failed unexpectedly.	అడాప్టర్ ఊహించని విధంగా విఫలమైంది.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	అడాప్టర్‌ను పునఃప్రారంభించండి; ఇతర పరికరాలు పని చేస్తూనే ఉంటాయి. డయాగ్నస్టిక్ డేటాతో నివేదించండి.
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+	Artistic	కళాత్మక
+	Shadow/Reflection Catcher	నీడ/ప్రతిబింబ క్యాచర్
+	Unshadowed Brightness (0 = brightest surface)	నీడ లేని ప్రకాశం (0 = అత్యంత ప్రకాశవంతమైన ఉపరితలం)
+	Shadow Threshold	నీడ పరిమితి
+	Shadow Density	నీడ సాంద్రత
+	Reflectivity	ప్రతిబింబ సామర్థ్యం
+	Add Reflection To Plate	ప్లేట్‌కు ప్రతిబింబాన్ని జోడించు
+	Reflection	ప్రతిబింబం
+	Rolling Shutter Repair	రోలింగ్ షట్టర్ మరమ్మతు
+	Clear Silence Markers	నిశ్శబ్ద మార్కర్లను తొలగించు
+	Detect Silence	నిశ్శబ్దాన్ని గుర్తించు
+	HSL Qualifier	HSL క్వాలిఫయర్
+	Lightness Min	కాంతి కనిష్ఠం
+	Lightness Max	కాంతి గరిష్ఠం
+	Keep Selection	ఎంపికను ఉంచు
+	Remove Selection	ఎంపికను తొలగించు
+	Matte View	మ్యాట్ వీక్షణ
+	Channel Matte	ఛానల్ మ్యాట్
+	Matte Channel	మ్యాట్ ఛానల్
+	Displacement Map	స్థానభ్రంశ మ్యాప్
+	Map	మ్యాప్
+	Horizontal Channel	సమాంతర ఛానల్
+	Vertical Channel	నిలువు ఛానల్
+	Edges	అంచులు
+	Clamp	క్లాంప్
+	Wrap	చుట్టు
+	Transparent	పారదర్శకం
+	Blur Type	బ్లర్ రకం
+	Blur Center	బ్లర్ కేంద్రం
+	Best	ఉత్తమం
+	Box Blur	బాక్స్ బ్లర్
+	Blur Radius	బ్లర్ వ్యాసార్థం
+	Iterations	పునరావృత్తులు
+	Fractal Noise	ఫ్రాక్టల్ నాయిస్
+	Fractal	ఫ్రాక్టల్
+	Gate	గేట్
+	Measure Production	ఉత్పత్తిని కొలువు
+	Polar Coordinates	ధ్రువ నిరూపకాలు
+	Conversion	మార్పిడి
+	Rectangular to Polar	దీర్ఘచతురస్రం నుండి ధ్రువానికి
+	Polar to Rectangular	ధ్రువం నుండి దీర్ఘచతురస్రానికి
+	Motion Tile	మోషన్ టైల్
+	Tile Center	టైల్ కేంద్రం
+	Tile Width	టైల్ వెడల్పు
+	Tile Height	టైల్ ఎత్తు
+	Output Width	అవుట్‌పుట్ వెడల్పు
+	Output Height	అవుట్‌పుట్ ఎత్తు
+	Mirror Edges	అంచులను ప్రతిబింబించు
+	Set Caption Style/Layer/Review/Lock	శీర్షిక శైలి/పొర/సమీక్ష/లాక్ సెట్ చేయి
+	Time Displacement	సమయ స్థానభ్రంశం
+	Max Displacement (seconds)	గరిష్ఠ స్థానభ్రంశం (సెకన్లు)
+	Ripple	అలలు
+	Ripple Center	అలల కేంద్రం
+	Brown-Conrady	Brown-Conrady
+	Undistort	వక్రీకరణ తొలగింపు
+	Radial K1	రేడియల్ K1
+	Radial K2	రేడియల్ K2
+	Radial K3	రేడియల్ K3
+	Tangential P1	టాంజెన్షియల్ P1
+	Tangential P2	టాంజెన్షియల్ P2
+	Focal Length (px, 0 = frame width)	ఫోకల్ పొడవు (px, 0 = ఫ్రేమ్ వెడల్పు)
+	Principal Point	ప్రధాన బిందువు

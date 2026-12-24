@@ -6715,3 +6715,258 @@
 	Plane applied	Piano applicato
 	Faster	Più veloce
 	Slower	Più lento
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	Alta
+export.summary	Medium	Media
+export.summary	Low	Bassa
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Mostra ogni messaggio MIDI dei controller appena arriva, per verificare se un controller invia qualcosa e che cosa. MIDI Clock e Active Sensing sono esclusi.
+	No assignments yet.	Nessuna assegnazione ancora.
+	Press or move a control on the controller…	Premi o muovi un controllo sul controller…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Scegli un comando (o una traccia del mixer per un fader o una manopola), premi Impara, poi premi il pulsante o muovi il controllo oltre la metà. OK salva le assegnazioni.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Collega un controller MIDI o uno ShuttlePRO per assegnare comandi ai suoi pulsanti.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Cartella…
+	File name:	Nome del file:
+	Replace files that exist	Sostituisci i file esistenti
+	Nothing is lost.	Non si perde nulla.
+	Read the report, then press Export.	Leggi il rapporto, poi premi Esporta.
+	Written: {files}	Scritto: {files}
+gesture.state	Release	Rilascio
+gesture.modifier	Shift	Maiusc
+gesture.direction	right	destra
+gesture.direction	left	sinistra
+gesture.direction	up	su
+gesture.direction	down	giù
+gesture.direction	up-left	su-sinistra
+gesture.direction	up-right	su-destra
+gesture.direction	down-left	giù-sinistra
+gesture.direction	down-right	giù-destra
+gesture.combo	hold	tenuta
+gesture.activation	press	pressione
+gesture.activation	release	rilascio
+gesture.button	left button	pulsante sinistro
+gesture.button	right button	pulsante destro
+gesture.button	middle button	pulsante centrale
+gesture.button	unknown button	pulsante sconosciuto
+gesture.button	learned button {n}	pulsante appreso {n}
+gesture.button	button	pulsante
+gesture.role	primary	primario
+gesture.role	secondary	secondario
+gesture.role	middle	centrale
+gesture.role	learned	appreso
+gesture.role	unknown	sconosciuto
+gesture.hand	unknown	sconosciuta
+gesture.hand	manual	manuale
+gesture.hand	calibration	calibrazione
+gesture.hand	desktop	desktop
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: l'emulazione del pulsante centrale è attiva su questo mouse ({devices}): il sistema trasforma un bilanciere primario + secondario o una combinazione di due pulsanti in un clic centrale. Disattivala in Impostazioni di sistema ▸ Mouse oppure usa un pulsante aggiuntivo.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: la finestra lascia all'interfaccia la pressione propria di questo pulsante (il suo clic, il suo menu, la chiusura delle schede con il pulsante centrale). Funziona solo nell'editor dei tratti; nella finestra usa un pulsante appreso.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: la rotellina senza pulsante gesto {use} nell'interfaccia. Solo l'editor dei tratti la invia; la finestra mantiene la rotellina dell'interfaccia.
+gesture.warning	scrolls the Timeline	scorre la timeline
+gesture.warning	zooms the Timeline	zooma la timeline
+gesture.warning	scrolls the Timeline tracks	scorre le tracce della timeline
+gesture.warning	scrolls the panel under the pointer	scorre il pannello sotto il puntatore
+gesture.warning	may be used by the panel under the pointer	può essere usata dal pannello sotto il puntatore
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	un trascinamento con il pulsante primario è la selezione a riquadro del pannello stesso. Funziona solo nell'editor dei tratti; il percorso della finestra lascia il pulsante primario all'interfaccia.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: l'emulazione del pulsante centrale del sistema può trasformare un bilanciere primario + secondario in un clic centrale. Nella finestra (§2.10, 2026-12-01) il primario attende e la pressione secondaria viene sottratta all'interfaccia solo per questo bilanciere.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	l'assegnazione del gesto {id} è disattivata: il comando non è di riproduzione, di indicatore di riproduzione, di finestra né un comando gesto V-19
+gesture.warning	gesture template {id} is disabled: more than {n} points	il modello di gesto {id} è disattivato: più di {n} punti
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev è memorizzato ma non viene aperto; il percorso Qt resta
+gesture.error	invalid parameters for `{cmd}`: {msg}	parametri non validi per `{cmd}`: {msg}
+gesture.error	a caption target needs caption	una destinazione sottotitolo richiede caption
+gesture.error	a combination needs 2 roles	una combinazione richiede 2 ruoli
+gesture.error	a combination needs 2 to 8 roles	una combinazione richiede da 2 a 8 ruoli
+gesture.error	a hold needs one role	una tenuta richiede un ruolo
+gesture.error	a keyframe target needs clip	una destinazione fotogramma chiave richiede clip
+gesture.error	a keyframe target needs effect	una destinazione fotogramma chiave richiede effect
+gesture.error	a keyframe target needs param	una destinazione fotogramma chiave richiede param
+gesture.error	a media asset target needs path	una destinazione risorsa multimediale richiede path
+gesture.error	a multi-button gesture needs a gesture id	un gesto a più pulsanti richiede un id gesto
+gesture.error	a point is not a pair	un punto non è una coppia
+gesture.error	a point is not an integer	un punto non è un intero
+gesture.error	a point is out of range	un punto è fuori intervallo
+gesture.error	a project item target needs item	una destinazione elemento di progetto richiede item
+gesture.error	a rocker needs two different roles, first then second	un bilanciere richiede due ruoli diversi, prima il primo, poi il secondo
+gesture.error	a role is not a number	un ruolo non è un numero
+gesture.error	a target has an unknown field	una destinazione ha un campo sconosciuto
+gesture.error	a target is an object	una destinazione è un oggetto
+gesture.error	a threshold is out of range	una soglia è fuori intervallo
+gesture.error	a timeline clip target needs clip	una destinazione clip della timeline richiede clip
+gesture.error	a track keyframe target needs lane	una destinazione fotogramma chiave di traccia richiede lane
+gesture.error	a track keyframe target needs strip	una destinazione fotogramma chiave di traccia richiede strip
+gesture.error	a transition target needs transition	una destinazione transizione richiede transition
+gesture.error	a wheel delta is an integer of at most 100000	un delta della rotellina è un intero di al massimo 100000
+gesture.error	a wheel takes 0 to 8 roles	una rotellina accetta da 0 a 8 ruoli
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	un innesco rotellina richiede rotellina su, giù, sinistra o destra, e solo un innesco rotellina ne accetta uno
+gesture.error	activation is press or release	l'attivazione è press o release
+gesture.error	activation on release is for a rocker	l'attivazione al rilascio è per un bilanciere
+gesture.error	an applied effect target needs clip	una destinazione effetto applicato richiede clip
+gesture.error	an applied effect target needs effect	una destinazione effetto applicato richiede effect
+gesture.error	an applied effect target needs index	una destinazione effetto applicato richiede index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	una selezione d'area non esegue alcun comando; il pannello la applica alla propria selezione
+gesture.error	an area selection takes 1 to 8 roles	una selezione d'area accetta da 1 a 8 ruoli
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	un innesco d'area richiede selezionare, aggiungere o deselezionare area, e solo un innesco d'area ne accetta uno
+gesture.error	an effect target needs effect	una destinazione effetto richiede effect
+gesture.error	area is select, add or deselect	area è select, add o deselect
+gesture.error	button name is not usable	il nome del pulsante non è utilizzabile
+gesture.error	code is required	code è obbligatorio
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	il comando non è di riproduzione, di indicatore di riproduzione, di finestra né un comando gesto V-19
+gesture.error	context is not usable	il contesto non è utilizzabile
+gesture.error	device is an evdev device id	device è un id di dispositivo evdev
+gesture.error	device is pointer:seat or an evdev device id	device è pointer:seat o un id di dispositivo evdev
+gesture.error	document format is not a gesture profile	il formato del documento non è un profilo di gesti
+gesture.error	document is required	document è obbligatorio
+gesture.error	draw a gesture first	disegna prima un gesto
+gesture.error	enabled, swap or takeOver is required	enabled, swap o takeOver è obbligatorio
+gesture.error	from is editor or window	from è editor o window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	il gesto appartiene a un innesco rotellina, bilanciere o gesto
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	il gesto ha {samples} campioni; il limite è {MAX_SAMPLES}
+gesture.error	gesture id is not usable	l'id del gesto non è utilizzabile
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	il modello di gesto `{id}` ha {points} punti; il limite è {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	il modello di gesto non è utilizzabile
+gesture.error	hand is follow, right or left	hand è follow, right o left
+gesture.error	hud is not an object	hud non è un oggetto
+gesture.error	learn mode or phase is not usable	la modalità di apprendimento o la fase non è utilizzabile
+gesture.error	op is export, import, save, load or delete	op è export, import, save, load o delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op è press, move, release, cancel, focus, activate, tick o wheel
+gesture.error	op is set or remove	op è set o remove
+gesture.error	params are too long	i parametri sono troppo lunghi
+gesture.error	params is an object	params è un oggetto
+gesture.error	points are empty or too long	i punti sono vuoti o troppo lunghi
+gesture.error	points are required	i punti sono obbligatori
+gesture.error	profile is missing	manca il profilo
+gesture.error	roles are a list	roles è un elenco
+gesture.error	roles are required	roles è obbligatorio
+gesture.error	spatial is required	spatial è obbligatorio
+gesture.error	state is required	state è obbligatorio
+gesture.error	swap is auto, swaps or keeps	swap è auto, swaps o keeps
+gesture.error	takeOver is another evdev device id	takeOver è un altro id di dispositivo evdev
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	il tipo di destinazione è mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem o appliedEffect
+gesture.error	target path is not usable	il percorso della destinazione non è utilizzabile
+gesture.error	target {key} is a time below 2^62	la destinazione {key} è un tempo inferiore a 2^62
+gesture.error	target {what} is an index of at most 4096	la destinazione {what} è un indice di al massimo 4096
+gesture.error	target {what} is not usable	la destinazione {what} non è utilizzabile
+gesture.error	the file is not a pointer profile	il file non è un profilo del puntatore
+gesture.error	the old device is still plugged in	il vecchio dispositivo è ancora collegato
+gesture.error	thresholds are out of range	le soglie sono fuori intervallo
+gesture.error	timeoutMs is at most 10000	timeoutMs è al massimo 10000
+gesture.error	too many bindings on this device	troppe associazioni su questo dispositivo
+gesture.error	too many button names	troppi nomi di pulsante
+gesture.error	too many combinations	troppe combinazioni
+gesture.error	too many evdev devices	troppi dispositivi evdev
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	dispositivo evdev sconosciuto
+gesture.error	unknown evdev device	trigger è chord, hold, wheel, rocker, gesture o area
+gesture.error	wheel is up, down, left or right	wheel è up, down, left o right
+gesture.error	widget is not usable	il widget non è utilizzabile
+gesture.error	{key} is out of range	{key} è fuori intervallo
+gesture.error	{key} is required	{key} è obbligatorio
+	(deleted)	(eliminato)
+	Add comment	Aggiungi commento
+	All states	Tutti gli stati
+	Approve	Approva
+	Assign	Assegna
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Commento (richiesto da alcuni passaggi)
+	Comments	Commenti
+	Due date	Scadenza
+	Estimate	Stima
+	Flow	Flusso
+	Make ready	Rendi pronto
+	New person	Nuova persona
+	New subtask	Nuova sottoattività
+	New task	Nuova attività
+	Omit	Ometti
+	Overdue	In ritardo
+	People	Persone
+	Person	Persona
+	Priority	Priorità
+	Request changes	Richiedi modifiche
+	Retire	Ritira
+	Select the parent task first.	Seleziona prima l'attività padre.
+	Someone else changed this meanwhile. Refresh and try again.	Qualcun altro l'ha modificato nel frattempo. Aggiorna e riprova.
+	Submit for review	Invia per la revisione
+	Subtasks can be nested at most three levels deep.	Le sottoattività possono essere annidate al massimo su tre livelli.
+	The command was refused:	Il comando è stato rifiutato:
+	The comment is too long.	Il commento è troppo lungo.
+	The database is not reachable.	Il database non è raggiungibile.
+	The due date is before the start date.	La scadenza è precedente alla data di inizio.
+	The element does not accept this kind of task.	L'elemento non accetta questo tipo di attività.
+	The task has subtasks or history and cannot be deleted; retire it instead.	L'attività ha sottoattività o cronologia e non può essere eliminata; ritirala invece.
+	The task no longer exists.	L'attività non esiste più.
+	The two tasks belong to different productions.	Le due attività appartengono a produzioni diverse.
+	This dependency would make the tasks wait for each other.	Questa dipendenza farebbe attendere le attività a vicenda.
+	This step is not allowed yet.	Questo passaggio non è ancora consentito.
+	This step needs a comment.	Questo passaggio richiede un commento.
+	Urgent	Urgente
+	You are not allowed to do this.	Non hai il permesso di farlo.
+	min	min
+	waits for {id} ({kind})	attende {id} ({kind})
+	{id} waits for this ({kind})	{id} attende questa ({kind})
+	(late)	(in ritardo)
+	Clear filter	Cancella filtro
+	Dashboard	Dashboard
+	Due soon	In scadenza
+	Filter from the dashboard:	Filtro dalla dashboard:
+	Milestones	Traguardi
+	My tasks	Le mie attività
+	On hold	In sospeso
+	Overdue tasks	Attività in ritardo
+	Production	Produzione
+	Productions	Produzioni
+	Recent changes	Modifiche recenti
+	Tasks	Attività
+	Tasks by type and state	Attività per tipo e stato
+	This tile failed: {code}	Questo riquadro non è riuscito: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, prossimo {next}, {late} traguardi in ritardo, {over} in ritardo
+	{n} active productions	{n} produzioni attive
+	{n} tasks	{n} attività
+	The search could not be understood.	Impossibile comprendere la ricerca.
+	This saved search uses a field that no longer exists. Edit it to continue.	Questa ricerca salvata usa un campo che non esiste più. Modificala per continuare.
+	This comparison cannot be used on that field.	Questo confronto non può essere usato su quel campo.
+	The filter is too complex.	Il filtro è troppo complesso.
+	The search took too long. Make it more specific.	La ricerca ha richiesto troppo tempo. Rendila più specifica.
+	This kind of object cannot be searched.	Questo tipo di oggetto non può essere cercato.
+	The saved search no longer exists.	La ricerca salvata non esiste più.
+	Organization	Organizzazione
+	Element	Elemento
+	Parent	Padre
+	Children	Figli
+	Linked	Collegato
+	Subtasks	Sottoattività
+	Waits for	Attende
+	Top level	Livello superiore
+	Belongs to	Appartiene a
+	Search tasks, elements, comments…	Cerca attività, elementi, commenti…
+	This production only	Solo questa produzione
+	Save search	Salva ricerca
+	Delete saved	Elimina salvata
+	Code	Codice
+	More results	Altri risultati
+	Related	Correlato
+	Nothing found.	Non è stato trovato nulla.
+	Saved searches	Ricerche salvate
+	shared	condivisa
+	Name of the search	Nome della ricerca
+	There is nothing to open for this kind of object.	Non c'è nulla da aprire per questo tipo di oggetto.
+	CFA4 may not open the device.	CFA4 potrebbe non poter aprire il dispositivo.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Ricollega il dispositivo. Se CFA4 non è stato installato dal pacchetto .deb, apri la pagina Controller per vedere la regola udev da installare.
+	Another program is using the device.	Un altro programma sta usando il dispositivo.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Chiudi l'altro programma (per esempio Bitfocus Companion) e ricollega il dispositivo; CFA4 non lo prende in carico.
+	The device's firmware does not answer as expected.	Il firmware del dispositivo non risponde come previsto.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Aggiorna o reimposta il dispositivo con lo strumento del suo produttore, poi ricollegalo; invia i dati di diagnostica se persiste.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Il dispositivo o l'adattatore usa un protocollo che questo CFA4 non conosce.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Aggiorna CFA4 e i suoi adattatori alla stessa versione, poi riavvia l'adattatore.
+	The device stopped answering.	Il dispositivo ha smesso di rispondere.
+	Check the cable and the USB port, then plug the device in again.	Controlla il cavo e la porta USB, poi ricollega il dispositivo.
+	Reading or writing the device failed.	La lettura o la scrittura del dispositivo non è riuscita.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Ricollega il dispositivo; se si ripete, salva i dati di diagnostica.
+	The adapter received a command it could not read.	L'adattatore ha ricevuto un comando che non ha potuto leggere.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Riavvia l'adattatore; se si ripete, segnalalo con i dati di diagnostica.
+	The device is no longer connected.	Il dispositivo non è più collegato.
+	Connect the device again.	Ricollega il dispositivo.
+	The device has no such key or output.	Il dispositivo non ha questo tasto o questa uscita.
+	Choose a control the device has (see the Compatibility tab).	Scegli un controllo che il dispositivo possiede (vedi la scheda Compatibilità).
+	The adapter failed unexpectedly.	L'adattatore ha avuto un errore imprevisto.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Riavvia l'adattatore; gli altri dispositivi continuano a funzionare. Segnalalo con i dati di diagnostica.

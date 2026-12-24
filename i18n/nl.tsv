@@ -6715,3 +6715,255 @@ export.summary	Low	laag
 	Plane applied	Vlak toegepast
 	Faster	Sneller
 	Slower	Langzamer
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Toont elk MIDI-bericht van de controllers zodra het binnenkomt, om te controleren of een controller iets verstuurt en wat. MIDI Clock en Active Sensing worden weggelaten.
+	No assignments yet.	Nog geen toewijzingen.
+	Press or move a control on the controller…	Druk op een regelaar of beweeg die op de controller…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Kies een opdracht (of een mixerkanaal voor een fader of draaiknop), druk op Leren en druk dan op de knop of beweeg de regelaar voorbij het midden. OK slaat de toewijzingen op.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Sluit een MIDI-controller of een ShuttlePRO aan om opdrachten aan de knoppen toe te wijzen.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Map…
+	File name:	Bestandsnaam:
+	Replace files that exist	Bestaande bestanden vervangen
+	Nothing is lost.	Er gaat niets verloren.
+	Read the report, then press Export.	Lees het rapport en druk dan op Exporteren.
+	Written: {files}	Geschreven: {files}
+gesture.state	Release	Loslaten
+gesture.modifier	Shift	Shift
+gesture.direction	right	rechts
+gesture.direction	left	links
+gesture.direction	up	omhoog
+gesture.direction	down	omlaag
+gesture.direction	up-left	linksboven
+gesture.direction	up-right	rechtsboven
+gesture.direction	down-left	linksonder
+gesture.direction	down-right	rechtsonder
+gesture.combo	hold	vasthouden
+gesture.activation	press	indrukken
+gesture.activation	release	loslaten
+gesture.button	left button	linkerknop
+gesture.button	right button	rechterknop
+gesture.button	middle button	middelste knop
+gesture.button	unknown button	onbekende knop
+gesture.button	learned button {n}	aangeleerde knop {n}
+gesture.button	button	knop
+gesture.role	primary	primair
+gesture.role	secondary	secundair
+gesture.role	middle	middelste
+gesture.role	learned	aangeleerd
+gesture.role	unknown	onbekend
+gesture.hand	unknown	onbekend
+gesture.hand	manual	handmatig
+gesture.hand	calibration	kalibratie
+gesture.hand	desktop	bureaublad
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: middelste-knopemulatie is actief op deze muis ({devices}): het systeem maakt van een primair + secundair wipgebaar of een combinatie van twee knoppen een middelste klik. Schakel het uit in Systeeminstellingen ▸ Muis of gebruik een extra knop.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: het venster laat het eigen indrukken van deze knop aan de interface over (de klik, het menu, het sluiten van tabbladen met de middelste knop). Dit werkt alleen in de streekeditor; gebruik in het venster een aangeleerde knop.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: het wiel zonder gebaarknop {use} in de interface. Alleen de streekeditor stuurt het; het venster houdt het wiel van de interface.
+gesture.warning	scrolls the Timeline	scrolt de tijdlijn
+gesture.warning	zooms the Timeline	zoomt de tijdlijn
+gesture.warning	scrolls the Timeline tracks	scrolt de tijdlijnsporen
+gesture.warning	scrolls the panel under the pointer	scrolt het paneel onder de aanwijzer
+gesture.warning	may be used by the panel under the pointer	kan worden gebruikt door het paneel onder de aanwijzer
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	slepen met de primaire knop is de eigen kadertjesselectie van het paneel. Het werkt alleen in de streekeditor; het vensterpad laat de primaire knop aan de interface.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: de middelste-knopemulatie van het systeem kan van een primair + secundair wipgebaar een middelste klik maken. In het venster (§2.10, 2026-12-01) wacht de primaire knop en wordt het secundaire indrukken alleen voor dit wipgebaar aan de interface onttrokken.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	toewijzing van gebaar {id} is uitgeschakeld: de opdracht is geen afspeel-, afspeelkop-, venster- of V-19-gebaaropdracht
+gesture.warning	gesture template {id} is disabled: more than {n} points	gebaarsjabloon {id} is uitgeschakeld: meer dan {n} punten
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev wordt opgeslagen maar niet geopend; het Qt-pad blijft
+gesture.error	invalid parameters for `{cmd}`: {msg}	ongeldige parameters voor `{cmd}`: {msg}
+gesture.error	a caption target needs caption	een ondertiteldoel heeft caption nodig
+gesture.error	a combination needs 2 roles	een combinatie heeft 2 rollen nodig
+gesture.error	a combination needs 2 to 8 roles	een combinatie heeft 2 tot 8 rollen nodig
+gesture.error	a hold needs one role	vasthouden heeft één rol nodig
+gesture.error	a keyframe target needs clip	een keyframedoel heeft clip nodig
+gesture.error	a keyframe target needs effect	een keyframedoel heeft effect nodig
+gesture.error	a keyframe target needs param	een keyframedoel heeft param nodig
+gesture.error	a media asset target needs path	een mediabestanddoel heeft path nodig
+gesture.error	a multi-button gesture needs a gesture id	een gebaar met meerdere knoppen heeft een gebaar-id nodig
+gesture.error	a point is not a pair	een punt is geen paar
+gesture.error	a point is not an integer	een punt is geen geheel getal
+gesture.error	a point is out of range	een punt valt buiten het bereik
+gesture.error	a project item target needs item	een projectitemdoel heeft item nodig
+gesture.error	a rocker needs two different roles, first then second	een wipgebaar heeft twee verschillende rollen nodig, eerst de eerste, dan de tweede
+gesture.error	a role is not a number	een rol is geen getal
+gesture.error	a target has an unknown field	een doel heeft een onbekend veld
+gesture.error	a target is an object	een doel is een object
+gesture.error	a threshold is out of range	een drempel valt buiten het bereik
+gesture.error	a timeline clip target needs clip	een tijdlijnclipdoel heeft clip nodig
+gesture.error	a track keyframe target needs lane	een sporen-keyframedoel heeft lane nodig
+gesture.error	a track keyframe target needs strip	een sporen-keyframedoel heeft strip nodig
+gesture.error	a transition target needs transition	een overgangsdoel heeft transition nodig
+gesture.error	a wheel delta is an integer of at most 100000	een wieldelta is een geheel getal van hoogstens 100000
+gesture.error	a wheel takes 0 to 8 roles	een wiel neemt 0 tot 8 rollen
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	een wieltrigger heeft wiel omhoog, omlaag, links of rechts nodig, en alleen een wieltrigger neemt er een
+gesture.error	activation is press or release	activering is press of release
+gesture.error	activation on release is for a rocker	activering bij loslaten is voor een wipgebaar
+gesture.error	an applied effect target needs clip	een doel met toegepast effect heeft clip nodig
+gesture.error	an applied effect target needs effect	een doel met toegepast effect heeft effect nodig
+gesture.error	an applied effect target needs index	een doel met toegepast effect heeft index nodig
+gesture.error	an area selection runs no command; the panel applies it to its own selection	een gebiedsselectie voert geen opdracht uit; het paneel past die toe op de eigen selectie
+gesture.error	an area selection takes 1 to 8 roles	een gebiedsselectie neemt 1 tot 8 rollen
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	een gebiedstrigger heeft gebied selecteren, toevoegen of deselecteren nodig, en alleen een gebiedstrigger neemt er een
+gesture.error	an effect target needs effect	een effectdoel heeft effect nodig
+gesture.error	area is select, add or deselect	area is select, add of deselect
+gesture.error	button name is not usable	de knopnaam is niet bruikbaar
+gesture.error	code is required	code is vereist
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	de opdracht is geen afspeel-, afspeelkop-, venster- of V-19-gebaaropdracht
+gesture.error	context is not usable	context is niet bruikbaar
+gesture.error	device is an evdev device id	device is een evdev-apparaat-id
+gesture.error	device is pointer:seat or an evdev device id	device is pointer:seat of een evdev-apparaat-id
+gesture.error	document format is not a gesture profile	het documentformaat is geen gebarenprofiel
+gesture.error	document is required	document is vereist
+gesture.error	draw a gesture first	teken eerst een gebaar
+gesture.error	enabled, swap or takeOver is required	enabled, swap of takeOver is vereist
+gesture.error	from is editor or window	from is editor of window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	het gebaar hoort bij een wiel-, wip- of gebaartrigger
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	het gebaar heeft {samples} samples; de limiet is {MAX_SAMPLES}
+gesture.error	gesture id is not usable	het gebaar-id is niet bruikbaar
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	gebaarsjabloon `{id}` heeft {points} punten; de limiet is {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	het gebaarsjabloon is niet bruikbaar
+gesture.error	hand is follow, right or left	hand is follow, right of left
+gesture.error	hud is not an object	hud is geen object
+gesture.error	learn mode or phase is not usable	leermodus of fase is niet bruikbaar
+gesture.error	op is export, import, save, load or delete	op is export, import, save, load of delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op is press, move, release, cancel, focus, activate, tick of wheel
+gesture.error	op is set or remove	op is set of remove
+gesture.error	params are too long	params zijn te lang
+gesture.error	params is an object	params is een object
+gesture.error	points are empty or too long	punten zijn leeg of te lang
+gesture.error	points are required	punten zijn vereist
+gesture.error	profile is missing	profiel ontbreekt
+gesture.error	roles are a list	roles is een lijst
+gesture.error	roles are required	roles is vereist
+gesture.error	spatial is required	spatial is vereist
+gesture.error	state is required	state is vereist
+gesture.error	swap is auto, swaps or keeps	swap is auto, swaps of keeps
+gesture.error	takeOver is another evdev device id	takeOver is een ander evdev-apparaat-id
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	doelsoort is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem of appliedEffect
+gesture.error	target path is not usable	doelpad is niet bruikbaar
+gesture.error	target {key} is a time below 2^62	doel {key} is een tijd onder 2^62
+gesture.error	target {what} is an index of at most 4096	doel {what} is een index van hoogstens 4096
+gesture.error	target {what} is not usable	doel {what} is niet bruikbaar
+gesture.error	the file is not a pointer profile	het bestand is geen aanwijzerprofiel
+gesture.error	the old device is still plugged in	het oude apparaat zit nog aangesloten
+gesture.error	thresholds are out of range	drempels vallen buiten het bereik
+gesture.error	timeoutMs is at most 10000	timeoutMs is hoogstens 10000
+gesture.error	too many bindings on this device	te veel koppelingen op dit apparaat
+gesture.error	too many button names	te veel knopnamen
+gesture.error	too many combinations	te veel combinaties
+gesture.error	too many evdev devices	te veel evdev-apparaten
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	onbekend evdev-apparaat
+gesture.error	unknown evdev device	trigger is chord, hold, wheel, rocker, gesture of area
+gesture.error	wheel is up, down, left or right	wheel is up, down, left of right
+gesture.error	widget is not usable	widget is niet bruikbaar
+gesture.error	{key} is out of range	{key} valt buiten het bereik
+gesture.error	{key} is required	{key} is vereist
+	(deleted)	(verwijderd)
+	Add comment	Opmerking toevoegen
+	All states	Alle statussen
+	Approve	Goedkeuren
+	Assign	Toewijzen
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Opmerking (nodig bij sommige stappen)
+	Comments	Opmerkingen
+	Due date	Einddatum
+	Estimate	Schatting
+	Flow	Verloop
+	Make ready	Gereedmaken
+	New person	Nieuwe persoon
+	New subtask	Nieuwe subtaak
+	New task	Nieuwe taak
+	Omit	Overslaan
+	Overdue	Te laat
+	People	Personen
+	Person	Persoon
+	Priority	Prioriteit
+	Request changes	Wijzigingen vragen
+	Retire	Buiten gebruik stellen
+	Select the parent task first.	Selecteer eerst de bovenliggende taak.
+	Someone else changed this meanwhile. Refresh and try again.	Iemand anders heeft dit intussen gewijzigd. Vernieuw en probeer het opnieuw.
+	Submit for review	Indienen voor beoordeling
+	Subtasks can be nested at most three levels deep.	Subtaken kunnen hoogstens drie niveaus diep genest worden.
+	The command was refused:	De opdracht is geweigerd:
+	The comment is too long.	De opmerking is te lang.
+	The database is not reachable.	De database is niet bereikbaar.
+	The due date is before the start date.	De einddatum ligt vóór de startdatum.
+	The element does not accept this kind of task.	Het element accepteert dit soort taak niet.
+	The task has subtasks or history and cannot be deleted; retire it instead.	De taak heeft subtaken of geschiedenis en kan niet worden verwijderd; stel hem in plaats daarvan buiten gebruik.
+	The task no longer exists.	De taak bestaat niet meer.
+	The two tasks belong to different productions.	De twee taken horen bij verschillende producties.
+	This dependency would make the tasks wait for each other.	Deze afhankelijkheid zou ervoor zorgen dat de taken op elkaar wachten.
+	This step is not allowed yet.	Deze stap is nog niet toegestaan.
+	This step needs a comment.	Deze stap heeft een opmerking nodig.
+	Urgent	Dringend
+	You are not allowed to do this.	Je mag dit niet doen.
+	min	min
+	waits for {id} ({kind})	wacht op {id} ({kind})
+	{id} waits for this ({kind})	{id} wacht op deze ({kind})
+	(late)	(te laat)
+	Clear filter	Filter wissen
+	Dashboard	Dashboard
+	Due soon	Binnenkort aan de beurt
+	Filter from the dashboard:	Filter vanuit het dashboard:
+	Milestones	Mijlpalen
+	My tasks	Mijn taken
+	On hold	In de wacht
+	Overdue tasks	Taken die te laat zijn
+	Production	Productie
+	Productions	Producties
+	Recent changes	Recente wijzigingen
+	Tasks	Taken
+	Tasks by type and state	Taken per type en status
+	This tile failed: {code}	Deze tegel is mislukt: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, volgende {next}, {late} mijlpalen te laat, {over} te laat
+	{n} active productions	{n} actieve producties
+	{n} tasks	{n} taken
+	The search could not be understood.	De zoekopdracht kon niet worden begrepen.
+	This saved search uses a field that no longer exists. Edit it to continue.	Deze opgeslagen zoekopdracht gebruikt een veld dat niet meer bestaat. Bewerk haar om door te gaan.
+	This comparison cannot be used on that field.	Deze vergelijking kan niet op dat veld worden gebruikt.
+	The filter is too complex.	Het filter is te complex.
+	The search took too long. Make it more specific.	De zoekopdracht duurde te lang. Maak haar specifieker.
+	This kind of object cannot be searched.	Dit soort object kan niet worden doorzocht.
+	The saved search no longer exists.	De opgeslagen zoekopdracht bestaat niet meer.
+	Organization	Organisatie
+	Element	Element
+	Parent	Bovenliggend
+	Children	Onderliggend
+	Linked	Gekoppeld
+	Subtasks	Subtaken
+	Waits for	Wacht op
+	Top level	Hoogste niveau
+	Belongs to	Hoort bij
+	Search tasks, elements, comments…	Zoek taken, elementen, opmerkingen…
+	This production only	Alleen deze productie
+	Save search	Zoekopdracht opslaan
+	Delete saved	Opgeslagene verwijderen
+	Code	Code
+	More results	Meer resultaten
+	Related	Gerelateerd
+	Nothing found.	Niets gevonden.
+	Saved searches	Opgeslagen zoekopdrachten
+	shared	gedeeld
+	Name of the search	Naam van de zoekopdracht
+	There is nothing to open for this kind of object.	Voor dit soort object is er niets te openen.
+	CFA4 may not open the device.	CFA4 mag het apparaat misschien niet openen.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Sluit het apparaat opnieuw aan. Als CFA4 niet vanuit het .deb-pakket is geïnstalleerd, open dan de pagina Controllers om de te installeren udev-regel te zien.
+	Another program is using the device.	Een ander programma gebruikt het apparaat.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Sluit het andere programma (bijvoorbeeld Bitfocus Companion) en sluit het apparaat opnieuw aan; CFA4 neemt het niet over.
+	The device's firmware does not answer as expected.	De firmware van het apparaat antwoordt niet zoals verwacht.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Werk het apparaat bij of reset het met het hulpprogramma van de fabrikant en verbind het opnieuw; stuur de diagnosegegevens als het blijft duren.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Het apparaat of de adapter spreekt een protocol dat deze CFA4 niet kent.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Werk CFA4 en de adapters bij naar dezelfde versie en start de adapter opnieuw.
+	The device stopped answering.	Het apparaat antwoordt niet meer.
+	Check the cable and the USB port, then plug the device in again.	Controleer de kabel en de USB-poort en sluit het apparaat opnieuw aan.
+	Reading or writing the device failed.	Lezen van of schrijven naar het apparaat is mislukt.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Sluit het apparaat opnieuw aan; als het zich herhaalt, sla dan de diagnosegegevens op.
+	The adapter received a command it could not read.	De adapter kreeg een opdracht die hij niet kon lezen.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Start de adapter opnieuw; als het zich herhaalt, meld het dan met de diagnosegegevens.
+	The device is no longer connected.	Het apparaat is niet meer verbonden.
+	Connect the device again.	Verbind het apparaat opnieuw.
+	The device has no such key or output.	Het apparaat heeft die toets of uitgang niet.
+	Choose a control the device has (see the Compatibility tab).	Kies een regelaar die het apparaat heeft (zie het tabblad Compatibiliteit).
+	The adapter failed unexpectedly.	De adapter is onverwacht uitgevallen.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Start de adapter opnieuw; de andere apparaten blijven werken. Meld het met de diagnosegegevens.

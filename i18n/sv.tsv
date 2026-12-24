@@ -6717,3 +6717,255 @@ export.summary	Low	låg
 	Plane applied	Plan tillämpad
 	Faster	Snabbare
 	Slower	Långsammare
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Visar varje MIDI-meddelande från kontrollerna när det kommer, för att kontrollera om en kontroll skickar något och vad. MIDI Clock och Active Sensing utelämnas.
+	No assignments yet.	Inga tilldelningar ännu.
+	Press or move a control on the controller…	Tryck på eller rör ett reglage på kontrollern…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Välj ett kommando (eller en mixerkanal för en fader eller ratt), tryck på Lär in och tryck sedan på knappen eller rör reglaget förbi halva vägen. OK sparar tilldelningarna.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Anslut en MIDI-kontroll eller en ShuttlePRO för att tilldela kommandon till dess knappar.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Mapp…
+	File name:	Filnamn:
+	Replace files that exist	Ersätt befintliga filer
+	Nothing is lost.	Inget går förlorat.
+	Read the report, then press Export.	Läs rapporten och tryck sedan på Exportera.
+	Written: {files}	Skrivet: {files}
+gesture.state	Release	Släpp
+gesture.modifier	Shift	Skift
+gesture.direction	right	höger
+gesture.direction	left	vänster
+gesture.direction	up	upp
+gesture.direction	down	ner
+gesture.direction	up-left	upp-vänster
+gesture.direction	up-right	upp-höger
+gesture.direction	down-left	ner-vänster
+gesture.direction	down-right	ner-höger
+gesture.combo	hold	håll
+gesture.activation	press	tryck
+gesture.activation	release	släpp
+gesture.button	left button	vänster knapp
+gesture.button	right button	höger knapp
+gesture.button	middle button	mittenknapp
+gesture.button	unknown button	okänd knapp
+gesture.button	learned button {n}	inlärd knapp {n}
+gesture.button	button	knapp
+gesture.role	primary	primär
+gesture.role	secondary	sekundär
+gesture.role	middle	mitten
+gesture.role	learned	inlärd
+gesture.role	unknown	okänd
+gesture.hand	unknown	okänd
+gesture.hand	manual	manuell
+gesture.hand	calibration	kalibrering
+gesture.hand	desktop	skrivbord
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: emulering av mittenknappen är aktiv på den här musen ({devices}): systemet gör en primär + sekundär vippa eller en kombination av två knappar till ett mittenklick. Stäng av den i Systeminställningar ▸ Mus eller använd en extra knapp.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: fönstret överlåter den här knappens egna tryck till gränssnittet (dess klick, dess meny, stängning av flikar med mittenknappen). Det fungerar bara i penseldragsredigeraren; använd en inlärd knapp i fönstret.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: hjulet utan gestknapp {use} i gränssnittet. Bara penseldragsredigeraren skickar det; fönstret behåller gränssnittets hjul.
+gesture.warning	scrolls the Timeline	rullar tidslinjen
+gesture.warning	zooms the Timeline	zoomar tidslinjen
+gesture.warning	scrolls the Timeline tracks	rullar tidslinjens spår
+gesture.warning	scrolls the panel under the pointer	rullar panelen under pekaren
+gesture.warning	may be used by the panel under the pointer	kan användas av panelen under pekaren
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	ett drag med primärknappen är panelens egen rektangelmarkering. Det fungerar bara i penseldragsredigeraren; fönstrets väg lämnar primärknappen åt gränssnittet.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: systemets emulering av mittenknappen kan göra en primär + sekundär vippa till ett mittenklick. I fönstret (§2.10, 2026-12-01) väntar primärknappen och det sekundära trycket tas från gränssnittet bara för den här vippan.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	tilldelningen av gesten {id} är avstängd: kommandot är inte ett uppspelnings-, spelhuvuds-, fönster- eller V-19-gestkommando
+gesture.warning	gesture template {id} is disabled: more than {n} points	gestmallen {id} är avstängd: fler än {n} punkter
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev lagras men öppnas inte; Qt-vägen finns kvar
+gesture.error	invalid parameters for `{cmd}`: {msg}	ogiltiga parametrar för `{cmd}`: {msg}
+gesture.error	a caption target needs caption	ett undertextmål behöver caption
+gesture.error	a combination needs 2 roles	en kombination behöver 2 roller
+gesture.error	a combination needs 2 to 8 roles	en kombination behöver 2 till 8 roller
+gesture.error	a hold needs one role	ett håll behöver en roll
+gesture.error	a keyframe target needs clip	ett nyckelbildsmål behöver clip
+gesture.error	a keyframe target needs effect	ett nyckelbildsmål behöver effect
+gesture.error	a keyframe target needs param	ett nyckelbildsmål behöver param
+gesture.error	a media asset target needs path	ett mediefilsmål behöver path
+gesture.error	a multi-button gesture needs a gesture id	en gest med flera knappar behöver ett gest-id
+gesture.error	a point is not a pair	en punkt är inte ett par
+gesture.error	a point is not an integer	en punkt är inte ett heltal
+gesture.error	a point is out of range	en punkt ligger utanför intervallet
+gesture.error	a project item target needs item	ett projektobjektsmål behöver item
+gesture.error	a rocker needs two different roles, first then second	en vippa behöver två olika roller, först den första, sedan den andra
+gesture.error	a role is not a number	en roll är inte ett tal
+gesture.error	a target has an unknown field	ett mål har ett okänt fält
+gesture.error	a target is an object	ett mål är ett objekt
+gesture.error	a threshold is out of range	ett tröskelvärde ligger utanför intervallet
+gesture.error	a timeline clip target needs clip	ett tidslinjeklippsmål behöver clip
+gesture.error	a track keyframe target needs lane	ett spårnyckelbildsmål behöver lane
+gesture.error	a track keyframe target needs strip	ett spårnyckelbildsmål behöver strip
+gesture.error	a transition target needs transition	ett övergångsmål behöver transition
+gesture.error	a wheel delta is an integer of at most 100000	ett hjuldelta är ett heltal på högst 100000
+gesture.error	a wheel takes 0 to 8 roles	ett hjul tar 0 till 8 roller
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	en hjulutlösare behöver hjul upp, ner, vänster eller höger, och bara en hjulutlösare tar ett
+gesture.error	activation is press or release	aktivering är press eller release
+gesture.error	activation on release is for a rocker	aktivering vid släpp är för en vippa
+gesture.error	an applied effect target needs clip	ett mål för använd effekt behöver clip
+gesture.error	an applied effect target needs effect	ett mål för använd effekt behöver effect
+gesture.error	an applied effect target needs index	ett mål för använd effekt behöver index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	ett områdesval kör inget kommando; panelen tillämpar det på sitt eget val
+gesture.error	an area selection takes 1 to 8 roles	ett områdesval tar 1 till 8 roller
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	en områdesutlösare behöver välj, lägg till eller avmarkera område, och bara en områdesutlösare tar ett
+gesture.error	an effect target needs effect	ett effektmål behöver effect
+gesture.error	area is select, add or deselect	area är select, add eller deselect
+gesture.error	button name is not usable	knappnamnet går inte att använda
+gesture.error	code is required	code krävs
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	kommandot är inte ett uppspelnings-, spelhuvuds-, fönster- eller V-19-gestkommando
+gesture.error	context is not usable	kontexten går inte att använda
+gesture.error	device is an evdev device id	device är ett evdev-enhets-id
+gesture.error	device is pointer:seat or an evdev device id	device är pointer:seat eller ett evdev-enhets-id
+gesture.error	document format is not a gesture profile	dokumentformatet är inte en gestprofil
+gesture.error	document is required	document krävs
+gesture.error	draw a gesture first	rita en gest först
+gesture.error	enabled, swap or takeOver is required	enabled, swap eller takeOver krävs
+gesture.error	from is editor or window	from är editor eller window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	gesten hör till en hjul-, vipp- eller gestutlösare
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	gesten har {samples} sampel; gränsen är {MAX_SAMPLES}
+gesture.error	gesture id is not usable	gest-id går inte att använda
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	gestmallen `{id}` har {points} punkter; gränsen är {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	gestmallen går inte att använda
+gesture.error	hand is follow, right or left	hand är follow, right eller left
+gesture.error	hud is not an object	hud är inte ett objekt
+gesture.error	learn mode or phase is not usable	inlärningsläge eller fas går inte att använda
+gesture.error	op is export, import, save, load or delete	op är export, import, save, load eller delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op är press, move, release, cancel, focus, activate, tick eller wheel
+gesture.error	op is set or remove	op är set eller remove
+gesture.error	params are too long	params är för långa
+gesture.error	params is an object	params är ett objekt
+gesture.error	points are empty or too long	punkterna är tomma eller för långa
+gesture.error	points are required	punkter krävs
+gesture.error	profile is missing	profil saknas
+gesture.error	roles are a list	roles är en lista
+gesture.error	roles are required	roles krävs
+gesture.error	spatial is required	spatial krävs
+gesture.error	state is required	state krävs
+gesture.error	swap is auto, swaps or keeps	swap är auto, swaps eller keeps
+gesture.error	takeOver is another evdev device id	takeOver är ett annat evdev-enhets-id
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	måltyp är mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem eller appliedEffect
+gesture.error	target path is not usable	målsökvägen går inte att använda
+gesture.error	target {key} is a time below 2^62	mål {key} är en tid under 2^62
+gesture.error	target {what} is an index of at most 4096	mål {what} är ett index på högst 4096
+gesture.error	target {what} is not usable	mål {what} går inte att använda
+gesture.error	the file is not a pointer profile	filen är inte en pekarprofil
+gesture.error	the old device is still plugged in	den gamla enheten är fortfarande ansluten
+gesture.error	thresholds are out of range	trösklarna ligger utanför intervallet
+gesture.error	timeoutMs is at most 10000	timeoutMs är högst 10000
+gesture.error	too many bindings on this device	för många bindningar på den här enheten
+gesture.error	too many button names	för många knappnamn
+gesture.error	too many combinations	för många kombinationer
+gesture.error	too many evdev devices	för många evdev-enheter
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	okänd evdev-enhet
+gesture.error	unknown evdev device	trigger är chord, hold, wheel, rocker, gesture eller area
+gesture.error	wheel is up, down, left or right	wheel är up, down, left eller right
+gesture.error	widget is not usable	widgeten går inte att använda
+gesture.error	{key} is out of range	{key} ligger utanför intervallet
+gesture.error	{key} is required	{key} krävs
+	(deleted)	(borttagen)
+	Add comment	Lägg till kommentar
+	All states	Alla tillstånd
+	Approve	Godkänn
+	Assign	Tilldela
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Kommentar (krävs för vissa steg)
+	Comments	Kommentarer
+	Due date	Förfallodatum
+	Estimate	Uppskattning
+	Flow	Flöde
+	Make ready	Gör klar
+	New person	Ny person
+	New subtask	Ny deluppgift
+	New task	Ny uppgift
+	Omit	Utelämna
+	Overdue	Försenad
+	People	Personer
+	Person	Person
+	Priority	Prioritet
+	Request changes	Begär ändringar
+	Retire	Avveckla
+	Select the parent task first.	Välj först den överordnade uppgiften.
+	Someone else changed this meanwhile. Refresh and try again.	Någon annan har ändrat detta under tiden. Uppdatera och försök igen.
+	Submit for review	Skicka för granskning
+	Subtasks can be nested at most three levels deep.	Deluppgifter kan kapslas högst tre nivåer djupt.
+	The command was refused:	Kommandot nekades:
+	The comment is too long.	Kommentaren är för lång.
+	The database is not reachable.	Databasen går inte att nå.
+	The due date is before the start date.	Förfallodatumet ligger före startdatumet.
+	The element does not accept this kind of task.	Elementet tar inte emot den här typen av uppgift.
+	The task has subtasks or history and cannot be deleted; retire it instead.	Uppgiften har deluppgifter eller historik och kan inte tas bort; avveckla den i stället.
+	The task no longer exists.	Uppgiften finns inte längre.
+	The two tasks belong to different productions.	De två uppgifterna hör till olika produktioner.
+	This dependency would make the tasks wait for each other.	Det här beroendet skulle få uppgifterna att vänta på varandra.
+	This step is not allowed yet.	Det här steget är inte tillåtet ännu.
+	This step needs a comment.	Det här steget behöver en kommentar.
+	Urgent	Brådskande
+	You are not allowed to do this.	Du har inte behörighet att göra detta.
+	min	min
+	waits for {id} ({kind})	väntar på {id} ({kind})
+	{id} waits for this ({kind})	{id} väntar på denna ({kind})
+	(late)	(sen)
+	Clear filter	Rensa filter
+	Dashboard	Översikt
+	Due soon	Förfaller snart
+	Filter from the dashboard:	Filter från översikten:
+	Milestones	Milstolpar
+	My tasks	Mina uppgifter
+	On hold	Pausad
+	Overdue tasks	Försenade uppgifter
+	Production	Produktion
+	Productions	Produktioner
+	Recent changes	Senaste ändringar
+	Tasks	Uppgifter
+	Tasks by type and state	Uppgifter efter typ och tillstånd
+	This tile failed: {code}	Den här rutan misslyckades: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, nästa {next}, {late} sena milstolpar, {over} försenade
+	{n} active productions	{n} aktiva produktioner
+	{n} tasks	{n} uppgifter
+	The search could not be understood.	Sökningen gick inte att tolka.
+	This saved search uses a field that no longer exists. Edit it to continue.	Den här sparade sökningen använder ett fält som inte längre finns. Redigera den för att fortsätta.
+	This comparison cannot be used on that field.	Den här jämförelsen kan inte användas på det fältet.
+	The filter is too complex.	Filtret är för komplext.
+	The search took too long. Make it more specific.	Sökningen tog för lång tid. Gör den mer specifik.
+	This kind of object cannot be searched.	Den här typen av objekt går inte att söka i.
+	The saved search no longer exists.	Den sparade sökningen finns inte längre.
+	Organization	Organisation
+	Element	Element
+	Parent	Överordnad
+	Children	Underordnade
+	Linked	Länkad
+	Subtasks	Deluppgifter
+	Waits for	Väntar på
+	Top level	Översta nivån
+	Belongs to	Tillhör
+	Search tasks, elements, comments…	Sök uppgifter, element, kommentarer…
+	This production only	Bara den här produktionen
+	Save search	Spara sökning
+	Delete saved	Ta bort sparad
+	Code	Kod
+	More results	Fler resultat
+	Related	Relaterat
+	Nothing found.	Inget hittades.
+	Saved searches	Sparade sökningar
+	shared	delad
+	Name of the search	Sökningens namn
+	There is nothing to open for this kind of object.	Det finns inget att öppna för den här typen av objekt.
+	CFA4 may not open the device.	CFA4 kanske inte får öppna enheten.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Anslut enheten igen. Om CFA4 inte installerades från .deb-paketet, öppna sidan Kontroller för att se udev-regeln som ska installeras.
+	Another program is using the device.	Ett annat program använder enheten.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Stäng det andra programmet (till exempel Bitfocus Companion) och anslut enheten igen; CFA4 tar inte över den.
+	The device's firmware does not answer as expected.	Enhetens firmware svarar inte som förväntat.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Uppdatera eller återställ enheten med tillverkarens verktyg och anslut den sedan igen; skicka diagnostikdata om det kvarstår.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Enheten eller adaptern talar ett protokoll som den här CFA4 inte känner till.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Uppdatera CFA4 och dess adaptrar till samma version och starta sedan om adaptern.
+	The device stopped answering.	Enheten slutade svara.
+	Check the cable and the USB port, then plug the device in again.	Kontrollera kabeln och USB-porten och anslut sedan enheten igen.
+	Reading or writing the device failed.	Läsning eller skrivning av enheten misslyckades.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Anslut enheten igen; om det upprepas, spara diagnostikdata.
+	The adapter received a command it could not read.	Adaptern fick ett kommando som den inte kunde läsa.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Starta om adaptern; om det upprepas, rapportera det med diagnostikdata.
+	The device is no longer connected.	Enheten är inte längre ansluten.
+	Connect the device again.	Anslut enheten igen.
+	The device has no such key or output.	Enheten har ingen sådan tangent eller utgång.
+	Choose a control the device has (see the Compatibility tab).	Välj ett reglage som enheten har (se fliken Kompatibilitet).
+	The adapter failed unexpectedly.	Adaptern misslyckades oväntat.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Starta om adaptern; de andra enheterna fortsätter fungera. Rapportera det med diagnostikdata.

@@ -6723,3 +6723,258 @@
 	Plane applied	Bidang diterapkan
 	Faster	Lebih cepat
 	Slower	Lebih lambat
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	Tinggi
+export.summary	Medium	Sedang
+export.summary	Low	Rendah
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Menampilkan setiap pesan MIDI dari kontroler saat tiba, untuk memeriksa apakah kontroler mengirim sesuatu dan apa yang dikirim. MIDI Clock dan Active Sensing tidak disertakan.
+	No assignments yet.	Belum ada penetapan.
+	Press or move a control on the controller…	Tekan atau gerakkan kontrol pada kontroler…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Pilih perintah (atau saluran mixer untuk fader atau knob), tekan Pelajari, lalu tekan tombol atau gerakkan kontrol melewati setengah jalan. OK menyimpan penetapan.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Hubungkan kontroler MIDI atau ShuttlePRO untuk menetapkan perintah ke tombolnya.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Folder…
+	File name:	Nama file:
+	Replace files that exist	Ganti file yang sudah ada
+	Nothing is lost.	Tidak ada yang hilang.
+	Read the report, then press Export.	Baca laporan, lalu tekan Ekspor.
+	Written: {files}	Ditulis: {files}
+gesture.state	Release	Lepas
+gesture.modifier	Shift	Shift
+gesture.direction	right	kanan
+gesture.direction	left	kiri
+gesture.direction	up	atas
+gesture.direction	down	bawah
+gesture.direction	up-left	kiri atas
+gesture.direction	up-right	kanan atas
+gesture.direction	down-left	kiri bawah
+gesture.direction	down-right	kanan bawah
+gesture.combo	hold	tahan
+gesture.activation	press	tekan
+gesture.activation	release	lepas
+gesture.button	left button	tombol kiri
+gesture.button	right button	tombol kanan
+gesture.button	middle button	tombol tengah
+gesture.button	unknown button	tombol tidak dikenal
+gesture.button	learned button {n}	tombol yang dipelajari {n}
+gesture.button	button	tombol
+gesture.role	primary	utama
+gesture.role	secondary	sekunder
+gesture.role	middle	tengah
+gesture.role	learned	dipelajari
+gesture.role	unknown	tidak dikenal
+gesture.hand	unknown	tidak dikenal
+gesture.hand	manual	manual
+gesture.hand	calibration	kalibrasi
+gesture.hand	desktop	desktop
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: emulasi tombol tengah aktif pada mouse ini ({devices}): sistem mengubah ayunan utama + sekunder atau kombinasi dua tombol menjadi klik tengah. Matikan di Pengaturan Sistem ▸ Mouse, atau gunakan tombol tambahan.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: jendela menyerahkan penekanan tombol ini sendiri kepada antarmuka (kliknya, menunya, penutupan tab dengan tombol tengah). Ini hanya berjalan di editor goresan; gunakan tombol yang dipelajari di jendela.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: roda tanpa tombol gestur {use} di antarmuka. Hanya editor goresan yang mengirimkannya; jendela mempertahankan roda antarmuka.
+gesture.warning	scrolls the Timeline	menggulir Timeline
+gesture.warning	zooms the Timeline	memperbesar Timeline
+gesture.warning	scrolls the Timeline tracks	menggulir trek Timeline
+gesture.warning	scrolls the panel under the pointer	menggulir panel di bawah penunjuk
+gesture.warning	may be used by the panel under the pointer	dapat digunakan oleh panel di bawah penunjuk
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	seret dengan tombol utama adalah pilihan kotak milik panel itu sendiri. Ini hanya berjalan di editor goresan; jalur jendela menyerahkan tombol utama kepada antarmuka.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: emulasi tombol tengah oleh sistem dapat mengubah ayunan utama + sekunder menjadi klik tengah. Di jendela (§2.10, 2026-12-01) tombol utama menunggu dan penekanan sekunder diambil dari antarmuka hanya untuk ayunan ini.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	penetapan gestur {id} dinonaktifkan: perintah bukan perintah pemutaran, kepala putar, jendela, atau gestur V-19
+gesture.warning	gesture template {id} is disabled: more than {n} points	templat gestur {id} dinonaktifkan: lebih dari {n} titik
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev disimpan tetapi tidak dibuka; jalur Qt tetap
+gesture.error	invalid parameters for `{cmd}`: {msg}	parameter tidak valid untuk `{cmd}`: {msg}
+gesture.error	a caption target needs caption	target teks takarir memerlukan caption
+gesture.error	a combination needs 2 roles	kombinasi memerlukan 2 peran
+gesture.error	a combination needs 2 to 8 roles	kombinasi memerlukan 2 sampai 8 peran
+gesture.error	a hold needs one role	tahan memerlukan satu peran
+gesture.error	a keyframe target needs clip	target keyframe memerlukan clip
+gesture.error	a keyframe target needs effect	target keyframe memerlukan effect
+gesture.error	a keyframe target needs param	target keyframe memerlukan param
+gesture.error	a media asset target needs path	target aset media memerlukan path
+gesture.error	a multi-button gesture needs a gesture id	gestur multi-tombol memerlukan ID gestur
+gesture.error	a point is not a pair	titik bukan pasangan
+gesture.error	a point is not an integer	titik bukan bilangan bulat
+gesture.error	a point is out of range	titik berada di luar rentang
+gesture.error	a project item target needs item	target item proyek memerlukan item
+gesture.error	a rocker needs two different roles, first then second	ayunan memerlukan dua peran berbeda, pertama yang pertama lalu yang kedua
+gesture.error	a role is not a number	peran bukan angka
+gesture.error	a target has an unknown field	target memiliki bidang tidak dikenal
+gesture.error	a target is an object	target adalah objek
+gesture.error	a threshold is out of range	ambang berada di luar rentang
+gesture.error	a timeline clip target needs clip	target klip timeline memerlukan clip
+gesture.error	a track keyframe target needs lane	target keyframe trek memerlukan lane
+gesture.error	a track keyframe target needs strip	target keyframe trek memerlukan strip
+gesture.error	a transition target needs transition	target transisi memerlukan transition
+gesture.error	a wheel delta is an integer of at most 100000	delta roda adalah bilangan bulat paling banyak 100000
+gesture.error	a wheel takes 0 to 8 roles	roda menerima 0 sampai 8 peran
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	pemicu roda memerlukan roda atas, bawah, kiri, atau kanan, dan hanya pemicu roda yang menerimanya
+gesture.error	activation is press or release	aktivasi adalah press atau release
+gesture.error	activation on release is for a rocker	aktivasi saat dilepas untuk ayunan
+gesture.error	an applied effect target needs clip	target efek terterap memerlukan clip
+gesture.error	an applied effect target needs effect	target efek terterap memerlukan effect
+gesture.error	an applied effect target needs index	target efek terterap memerlukan index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	pemilihan area tidak menjalankan perintah; panel menerapkannya pada pilihannya sendiri
+gesture.error	an area selection takes 1 to 8 roles	pemilihan area menerima 1 sampai 8 peran
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	pemicu area memerlukan pilih, tambah, atau batal pilih area, dan hanya pemicu area yang menerimanya
+gesture.error	an effect target needs effect	target efek memerlukan effect
+gesture.error	area is select, add or deselect	area adalah select, add, atau deselect
+gesture.error	button name is not usable	nama tombol tidak dapat digunakan
+gesture.error	code is required	code wajib diisi
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	perintah bukan perintah pemutaran, kepala putar, jendela, atau gestur V-19
+gesture.error	context is not usable	konteks tidak dapat digunakan
+gesture.error	device is an evdev device id	device adalah ID perangkat evdev
+gesture.error	device is pointer:seat or an evdev device id	device adalah pointer:seat atau ID perangkat evdev
+gesture.error	document format is not a gesture profile	format dokumen bukan profil gestur
+gesture.error	document is required	document wajib diisi
+gesture.error	draw a gesture first	gambar gestur terlebih dahulu
+gesture.error	enabled, swap or takeOver is required	enabled, swap, atau takeOver wajib diisi
+gesture.error	from is editor or window	from adalah editor atau window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	gestur milik pemicu roda, ayunan, atau gestur
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	gestur memiliki {samples} sampel; batasnya {MAX_SAMPLES}
+gesture.error	gesture id is not usable	ID gestur tidak dapat digunakan
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	templat gestur `{id}` memiliki {points} titik; batasnya {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	templat gestur tidak dapat digunakan
+gesture.error	hand is follow, right or left	hand adalah follow, right, atau left
+gesture.error	hud is not an object	hud bukan objek
+gesture.error	learn mode or phase is not usable	mode belajar atau fase tidak dapat digunakan
+gesture.error	op is export, import, save, load or delete	op adalah export, import, save, load, atau delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op adalah press, move, release, cancel, focus, activate, tick, atau wheel
+gesture.error	op is set or remove	op adalah set atau remove
+gesture.error	params are too long	params terlalu panjang
+gesture.error	params is an object	params adalah objek
+gesture.error	points are empty or too long	titik kosong atau terlalu panjang
+gesture.error	points are required	titik wajib diisi
+gesture.error	profile is missing	profil tidak ada
+gesture.error	roles are a list	roles adalah daftar
+gesture.error	roles are required	roles wajib diisi
+gesture.error	spatial is required	spatial wajib diisi
+gesture.error	state is required	state wajib diisi
+gesture.error	swap is auto, swaps or keeps	swap adalah auto, swaps, atau keeps
+gesture.error	takeOver is another evdev device id	takeOver adalah ID perangkat evdev lain
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	jenis target adalah mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem, atau appliedEffect
+gesture.error	target path is not usable	jalur target tidak dapat digunakan
+gesture.error	target {key} is a time below 2^62	target {key} adalah waktu di bawah 2^62
+gesture.error	target {what} is an index of at most 4096	target {what} adalah indeks paling banyak 4096
+gesture.error	target {what} is not usable	target {what} tidak dapat digunakan
+gesture.error	the file is not a pointer profile	file bukan profil penunjuk
+gesture.error	the old device is still plugged in	perangkat lama masih terpasang
+gesture.error	thresholds are out of range	ambang berada di luar rentang
+gesture.error	timeoutMs is at most 10000	timeoutMs paling banyak 10000
+gesture.error	too many bindings on this device	terlalu banyak pengikatan pada perangkat ini
+gesture.error	too many button names	terlalu banyak nama tombol
+gesture.error	too many combinations	terlalu banyak kombinasi
+gesture.error	too many evdev devices	terlalu banyak perangkat evdev
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	perangkat evdev tidak dikenal
+gesture.error	unknown evdev device	trigger adalah chord, hold, wheel, rocker, gesture, atau area
+gesture.error	wheel is up, down, left or right	wheel adalah up, down, left, atau right
+gesture.error	widget is not usable	widget tidak dapat digunakan
+gesture.error	{key} is out of range	{key} berada di luar rentang
+gesture.error	{key} is required	{key} wajib diisi
+	(deleted)	(dihapus)
+	Add comment	Tambah komentar
+	All states	Semua status
+	Approve	Setujui
+	Assign	Tetapkan
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Komentar (diperlukan oleh beberapa langkah)
+	Comments	Komentar
+	Due date	Tenggat
+	Estimate	Perkiraan
+	Flow	Alur
+	Make ready	Siapkan
+	New person	Orang baru
+	New subtask	Subtugas baru
+	New task	Tugas baru
+	Omit	Lewati
+	Overdue	Terlambat
+	People	Orang
+	Person	Orang
+	Priority	Prioritas
+	Request changes	Minta perubahan
+	Retire	Pensiunkan
+	Select the parent task first.	Pilih tugas induk terlebih dahulu.
+	Someone else changed this meanwhile. Refresh and try again.	Orang lain mengubah ini sementara itu. Segarkan dan coba lagi.
+	Submit for review	Kirim untuk ditinjau
+	Subtasks can be nested at most three levels deep.	Subtugas dapat disarangkan paling banyak tiga tingkat.
+	The command was refused:	Perintah ditolak:
+	The comment is too long.	Komentar terlalu panjang.
+	The database is not reachable.	Basis data tidak dapat dijangkau.
+	The due date is before the start date.	Tenggat sebelum tanggal mulai.
+	The element does not accept this kind of task.	Elemen tidak menerima jenis tugas ini.
+	The task has subtasks or history and cannot be deleted; retire it instead.	Tugas memiliki subtugas atau riwayat dan tidak dapat dihapus; pensiunkan saja.
+	The task no longer exists.	Tugas sudah tidak ada.
+	The two tasks belong to different productions.	Kedua tugas itu milik produksi yang berbeda.
+	This dependency would make the tasks wait for each other.	Ketergantungan ini akan membuat tugas saling menunggu.
+	This step is not allowed yet.	Langkah ini belum diizinkan.
+	This step needs a comment.	Langkah ini memerlukan komentar.
+	Urgent	Mendesak
+	You are not allowed to do this.	Anda tidak diizinkan melakukan ini.
+	min	mnt
+	waits for {id} ({kind})	menunggu {id} ({kind})
+	{id} waits for this ({kind})	{id} menunggu ini ({kind})
+	(late)	(terlambat)
+	Clear filter	Hapus filter
+	Dashboard	Dasbor
+	Due soon	Segera jatuh tempo
+	Filter from the dashboard:	Filter dari dasbor:
+	Milestones	Tonggak
+	My tasks	Tugas saya
+	On hold	Ditahan
+	Overdue tasks	Tugas terlambat
+	Production	Produksi
+	Productions	Produksi
+	Recent changes	Perubahan terbaru
+	Tasks	Tugas
+	Tasks by type and state	Tugas menurut jenis dan status
+	This tile failed: {code}	Petak ini gagal: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, berikutnya {next}, {late} tonggak terlambat, {over} lewat tenggat
+	{n} active productions	{n} produksi aktif
+	{n} tasks	{n} tugas
+	The search could not be understood.	Pencarian tidak dapat dipahami.
+	This saved search uses a field that no longer exists. Edit it to continue.	Pencarian tersimpan ini memakai bidang yang sudah tidak ada. Edit untuk melanjutkan.
+	This comparison cannot be used on that field.	Perbandingan ini tidak dapat digunakan pada bidang itu.
+	The filter is too complex.	Filter terlalu rumit.
+	The search took too long. Make it more specific.	Pencarian memakan waktu terlalu lama. Buat lebih spesifik.
+	This kind of object cannot be searched.	Jenis objek ini tidak dapat dicari.
+	The saved search no longer exists.	Pencarian tersimpan sudah tidak ada.
+	Organization	Organisasi
+	Element	Elemen
+	Parent	Induk
+	Children	Anak
+	Linked	Tertaut
+	Subtasks	Subtugas
+	Waits for	Menunggu
+	Top level	Tingkat teratas
+	Belongs to	Milik
+	Search tasks, elements, comments…	Cari tugas, elemen, komentar…
+	This production only	Hanya produksi ini
+	Save search	Simpan pencarian
+	Delete saved	Hapus yang tersimpan
+	Code	Kode
+	More results	Hasil lainnya
+	Related	Terkait
+	Nothing found.	Tidak ada yang ditemukan.
+	Saved searches	Pencarian tersimpan
+	shared	dibagikan
+	Name of the search	Nama pencarian
+	There is nothing to open for this kind of object.	Tidak ada yang dapat dibuka untuk jenis objek ini.
+	CFA4 may not open the device.	CFA4 mungkin tidak diizinkan membuka perangkat.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Pasang kembali perangkat. Jika CFA4 tidak dipasang dari paket .deb, buka halaman Kontroler untuk melihat aturan udev yang perlu dipasang.
+	Another program is using the device.	Program lain sedang menggunakan perangkat.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Tutup program lain (misalnya Bitfocus Companion) dan pasang kembali perangkat; CFA4 tidak mengambil alihnya.
+	The device's firmware does not answer as expected.	Firmware perangkat tidak menjawab seperti yang diharapkan.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Perbarui atau atur ulang perangkat dengan alat dari pembuatnya, lalu hubungkan kembali; kirim data diagnostik jika berlanjut.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Perangkat atau adaptor memakai protokol yang tidak dikenal CFA4 ini.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Perbarui CFA4 dan adaptornya ke versi yang sama, lalu mulai ulang adaptor.
+	The device stopped answering.	Perangkat berhenti menjawab.
+	Check the cable and the USB port, then plug the device in again.	Periksa kabel dan port USB, lalu pasang kembali perangkat.
+	Reading or writing the device failed.	Membaca atau menulis ke perangkat gagal.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Pasang kembali perangkat; jika berulang, simpan data diagnostik.
+	The adapter received a command it could not read.	Adaptor menerima perintah yang tidak dapat dibacanya.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Mulai ulang adaptor; jika berulang, laporkan dengan data diagnostik.
+	The device is no longer connected.	Perangkat tidak lagi terhubung.
+	Connect the device again.	Hubungkan kembali perangkat.
+	The device has no such key or output.	Perangkat tidak memiliki tombol atau keluaran itu.
+	Choose a control the device has (see the Compatibility tab).	Pilih kontrol yang dimiliki perangkat (lihat tab Kompatibilitas).
+	The adapter failed unexpectedly.	Adaptor gagal secara tak terduga.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Mulai ulang adaptor; perangkat lain tetap berfungsi. Laporkan dengan data diagnostik.

@@ -6718,3 +6718,255 @@ export.summary	Low	ниско
 	Plane applied	Равнината е приложена
 	Faster	По-бързо
 	Slower	По-бавно
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Показва всяко MIDI съобщение от контролерите при пристигането му, за да се провери дали контролерът изпраща нещо и какво. MIDI Clock и Active Sensing се пропускат.
+	No assignments yet.	Още няма назначения.
+	Press or move a control on the controller…	Натиснете или преместете контрола на контролера…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Изберете команда (или канал на миксера за фейдър или копче), натиснете „Научи“, после натиснете бутона или преместете контрола отвъд половината. „ОК“ запазва назначенията.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Свържете MIDI контролер или ShuttlePRO, за да назначите команди на бутоните му.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Папка…
+	File name:	Име на файла:
+	Replace files that exist	Замени съществуващите файлове
+	Nothing is lost.	Нищо не се губи.
+	Read the report, then press Export.	Прочетете отчета, после натиснете „Експортиране“.
+	Written: {files}	Записано: {files}
+gesture.state	Release	Отпускане
+gesture.modifier	Shift	Shift
+gesture.direction	right	надясно
+gesture.direction	left	наляво
+gesture.direction	up	нагоре
+gesture.direction	down	надолу
+gesture.direction	up-left	нагоре-наляво
+gesture.direction	up-right	нагоре-надясно
+gesture.direction	down-left	надолу-наляво
+gesture.direction	down-right	надолу-надясно
+gesture.combo	hold	задържане
+gesture.activation	press	натискане
+gesture.activation	release	отпускане
+gesture.button	left button	ляв бутон
+gesture.button	right button	десен бутон
+gesture.button	middle button	среден бутон
+gesture.button	unknown button	непознат бутон
+gesture.button	learned button {n}	научен бутон {n}
+gesture.button	button	бутон
+gesture.role	primary	основна
+gesture.role	secondary	допълнителна
+gesture.role	middle	средна
+gesture.role	learned	научена
+gesture.role	unknown	непозната
+gesture.hand	unknown	непозната
+gesture.hand	manual	ръчна
+gesture.hand	calibration	калибриране
+gesture.hand	desktop	работен плот
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: емулацията на средния бутон е активна за тази мишка ({devices}): системата превръща основно + допълнително люлеене или комбинация от два бутона в щракване със средния. Изключете я в Системни настройки ▸ Мишка или използвайте допълнителен бутон.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: прозорецът оставя собственото натискане на този бутон на интерфейса (щракването, менюто, затварянето на раздели със средния бутон). Това работи само в редактора на щрихи; в прозореца използвайте научен бутон.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: колелото без бутон за жест {use} в интерфейса. Изпраща го само редакторът на щрихи; прозорецът запазва колелото на интерфейса.
+gesture.warning	scrolls the Timeline	превърта времевата линия
+gesture.warning	zooms the Timeline	мащабира времевата линия
+gesture.warning	scrolls the Timeline tracks	превърта пистите на времевата линия
+gesture.warning	scrolls the panel under the pointer	превърта панела под показалеца
+gesture.warning	may be used by the panel under the pointer	може да се ползва от панела под показалеца
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	влаченето с основния бутон е собственото очертаване на панела. Това работи само в редактора на щрихи; пътят на прозореца оставя основния бутон на интерфейса.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: системната емулация на средния бутон може да превърне основно + допълнително люлеене в щракване със средния. В прозореца (§2.10, 2026-12-01) основният бутон изчаква, а допълнителното натискане се отнема от интерфейса само за това люлеене.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	назначението на жест {id} е изключено: командата не е за възпроизвеждане, глава за възпроизвеждане, прозорец или команда за жест V-19
+gesture.warning	gesture template {id} is disabled: more than {n} points	шаблонът за жест {id} е изключен: повече от {n} точки
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev се запазва, но не се отваря; пътят на Qt остава
+gesture.error	invalid parameters for `{cmd}`: {msg}	невалидни параметри за `{cmd}`: {msg}
+gesture.error	a caption target needs caption	целта „субтитър“ изисква caption
+gesture.error	a combination needs 2 roles	комбинацията изисква 2 роли
+gesture.error	a combination needs 2 to 8 roles	комбинацията изисква от 2 до 8 роли
+gesture.error	a hold needs one role	задържането изисква една роля
+gesture.error	a keyframe target needs clip	целта „ключов кадър“ изисква clip
+gesture.error	a keyframe target needs effect	целта „ключов кадър“ изисква effect
+gesture.error	a keyframe target needs param	целта „ключов кадър“ изисква param
+gesture.error	a media asset target needs path	целта „медиен ресурс“ изисква path
+gesture.error	a multi-button gesture needs a gesture id	жестът с няколко бутона изисква идентификатор на жест
+gesture.error	a point is not a pair	точка не е двойка
+gesture.error	a point is not an integer	точка не е цяло число
+gesture.error	a point is out of range	точка е извън обхвата
+gesture.error	a project item target needs item	целта „елемент на проекта“ изисква item
+gesture.error	a rocker needs two different roles, first then second	люлеенето изисква две различни роли, първо първата, после втората
+gesture.error	a role is not a number	роля не е число
+gesture.error	a target has an unknown field	целта има непознато поле
+gesture.error	a target is an object	целта е обект
+gesture.error	a threshold is out of range	праг е извън обхвата
+gesture.error	a timeline clip target needs clip	целта „клип на времевата линия“ изисква clip
+gesture.error	a track keyframe target needs lane	целта „ключов кадър на писта“ изисква lane
+gesture.error	a track keyframe target needs strip	целта „ключов кадър на писта“ изисква strip
+gesture.error	a transition target needs transition	целта „преход“ изисква transition
+gesture.error	a wheel delta is an integer of at most 100000	делтата на колелото е цяло число най-много 100000
+gesture.error	a wheel takes 0 to 8 roles	колелото приема от 0 до 8 роли
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	спусъкът на колелото изисква колело нагоре, надолу, наляво или надясно и само спусък на колело приема такова
+gesture.error	activation is press or release	активирането е press или release
+gesture.error	activation on release is for a rocker	активирането при отпускане е за люлеене
+gesture.error	an applied effect target needs clip	целта „приложен ефект“ изисква clip
+gesture.error	an applied effect target needs effect	целта „приложен ефект“ изисква effect
+gesture.error	an applied effect target needs index	целта „приложен ефект“ изисква index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	избор на област не изпълнява команда; панелът го прилага към собствения си избор
+gesture.error	an area selection takes 1 to 8 roles	изборът на област приема от 1 до 8 роли
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	спусъкът на област изисква избор, добавяне или премахване на избор на област и само спусък на област приема такова
+gesture.error	an effect target needs effect	целта „ефект“ изисква effect
+gesture.error	area is select, add or deselect	area е select, add или deselect
+gesture.error	button name is not usable	името на бутона не е използваемо
+gesture.error	code is required	code е задължително
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	командата не е за възпроизвеждане, глава за възпроизвеждане, прозорец или команда за жест V-19
+gesture.error	context is not usable	контекстът не е използваем
+gesture.error	device is an evdev device id	device е идентификатор на evdev устройство
+gesture.error	device is pointer:seat or an evdev device id	device е pointer:seat или идентификатор на evdev устройство
+gesture.error	document format is not a gesture profile	форматът на документа не е профил на жестове
+gesture.error	document is required	document е задължително
+gesture.error	draw a gesture first	първо нарисувайте жест
+gesture.error	enabled, swap or takeOver is required	изисква се enabled, swap или takeOver
+gesture.error	from is editor or window	from е editor или window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	жестът принадлежи на спусък на колело, люлеене или жест
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	жестът има {samples} отчета; границата е {MAX_SAMPLES}
+gesture.error	gesture id is not usable	идентификаторът на жеста не е използваем
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	шаблонът за жест `{id}` има {points} точки; границата е {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	шаблонът за жест не е използваем
+gesture.error	hand is follow, right or left	hand е follow, right или left
+gesture.error	hud is not an object	hud не е обект
+gesture.error	learn mode or phase is not usable	режимът на обучение или фазата не е използваема
+gesture.error	op is export, import, save, load or delete	op е export, import, save, load или delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op е press, move, release, cancel, focus, activate, tick или wheel
+gesture.error	op is set or remove	op е set или remove
+gesture.error	params are too long	параметрите са твърде дълги
+gesture.error	params is an object	params е обект
+gesture.error	points are empty or too long	точките са празни или твърде дълги
+gesture.error	points are required	точките са задължителни
+gesture.error	profile is missing	профилът липсва
+gesture.error	roles are a list	roles е списък
+gesture.error	roles are required	roles е задължително
+gesture.error	spatial is required	spatial е задължително
+gesture.error	state is required	state е задължително
+gesture.error	swap is auto, swaps or keeps	swap е auto, swaps или keeps
+gesture.error	takeOver is another evdev device id	takeOver е друг идентификатор на evdev устройство
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	видът цел е mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem или appliedEffect
+gesture.error	target path is not usable	пътят на целта не е използваем
+gesture.error	target {key} is a time below 2^62	целта {key} е време под 2^62
+gesture.error	target {what} is an index of at most 4096	целта {what} е индекс най-много 4096
+gesture.error	target {what} is not usable	целта {what} не е използваема
+gesture.error	the file is not a pointer profile	файлът не е профил на показалец
+gesture.error	the old device is still plugged in	старото устройство все още е включено
+gesture.error	thresholds are out of range	праговете са извън обхвата
+gesture.error	timeoutMs is at most 10000	timeoutMs е най-много 10000
+gesture.error	too many bindings on this device	твърде много обвързвания на това устройство
+gesture.error	too many button names	твърде много имена на бутони
+gesture.error	too many combinations	твърде много комбинации
+gesture.error	too many evdev devices	твърде много evdev устройства
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	непознато evdev устройство
+gesture.error	unknown evdev device	trigger е chord, hold, wheel, rocker, gesture или area
+gesture.error	wheel is up, down, left or right	wheel е up, down, left или right
+gesture.error	widget is not usable	приспособлението не е използваемо
+gesture.error	{key} is out of range	{key} е извън обхвата
+gesture.error	{key} is required	{key} е задължително
+	(deleted)	(изтрито)
+	Add comment	Добавяне на коментар
+	All states	Всички състояния
+	Approve	Одобряване
+	Assign	Назначаване
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Коментар (нужен за някои стъпки)
+	Comments	Коментари
+	Due date	Краен срок
+	Estimate	Оценка
+	Flow	Поток
+	Make ready	Подготви
+	New person	Нов човек
+	New subtask	Нова подзадача
+	New task	Нова задача
+	Omit	Пропусни
+	Overdue	Просрочено
+	People	Хора
+	Person	Човек
+	Priority	Приоритет
+	Request changes	Поискай промени
+	Retire	Извеждане от употреба
+	Select the parent task first.	Първо изберете родителската задача.
+	Someone else changed this meanwhile. Refresh and try again.	Междувременно някой друг е променил това. Обновете и опитайте отново.
+	Submit for review	Изпрати за преглед
+	Subtasks can be nested at most three levels deep.	Подзадачите могат да се влагат най-много на три нива.
+	The command was refused:	Командата беше отказана:
+	The comment is too long.	Коментарът е твърде дълъг.
+	The database is not reachable.	Базата данни не е достъпна.
+	The due date is before the start date.	Крайният срок е преди началната дата.
+	The element does not accept this kind of task.	Елементът не приема този вид задача.
+	The task has subtasks or history and cannot be deleted; retire it instead.	Задачата има подзадачи или история и не може да бъде изтрита; изведете я от употреба.
+	The task no longer exists.	Задачата вече не съществува.
+	The two tasks belong to different productions.	Двете задачи принадлежат на различни продукции.
+	This dependency would make the tasks wait for each other.	Тази зависимост би накарала задачите да чакат една друга.
+	This step is not allowed yet.	Тази стъпка още не е разрешена.
+	This step needs a comment.	Тази стъпка изисква коментар.
+	Urgent	Спешно
+	You are not allowed to do this.	Нямате право да направите това.
+	min	мин
+	waits for {id} ({kind})	чака {id} ({kind})
+	{id} waits for this ({kind})	{id} чака тази ({kind})
+	(late)	(със закъснение)
+	Clear filter	Изчисти филтъра
+	Dashboard	Табло
+	Due soon	Скоро изтича срокът
+	Filter from the dashboard:	Филтър от таблото:
+	Milestones	Основни етапи
+	My tasks	Моите задачи
+	On hold	Задържано
+	Overdue tasks	Просрочени задачи
+	Production	Продукция
+	Productions	Продукции
+	Recent changes	Скорошни промени
+	Tasks	Задачи
+	Tasks by type and state	Задачи по вид и състояние
+	This tile failed: {code}	Тази плочка не успя: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, следва {next}, закъснели етапи: {late}, просрочени: {over}
+	{n} active productions	Активни продукции: {n}
+	{n} tasks	Задачи: {n}
+	The search could not be understood.	Търсенето не можа да бъде разбрано.
+	This saved search uses a field that no longer exists. Edit it to continue.	Това запазено търсене използва поле, което вече не съществува. Редактирайте го, за да продължите.
+	This comparison cannot be used on that field.	Това сравнение не може да се използва за това поле.
+	The filter is too complex.	Филтърът е твърде сложен.
+	The search took too long. Make it more specific.	Търсенето отне твърде дълго. Направете го по-конкретно.
+	This kind of object cannot be searched.	В този вид обект не може да се търси.
+	The saved search no longer exists.	Запазеното търсене вече не съществува.
+	Organization	Организация
+	Element	Елемент
+	Parent	Родител
+	Children	Наследници
+	Linked	Свързано
+	Subtasks	Подзадачи
+	Waits for	Чака
+	Top level	Най-горно ниво
+	Belongs to	Принадлежи на
+	Search tasks, elements, comments…	Търсене на задачи, елементи, коментари…
+	This production only	Само тази продукция
+	Save search	Запази търсенето
+	Delete saved	Изтрий запазеното
+	Code	Код
+	More results	Още резултати
+	Related	Свързано
+	Nothing found.	Нищо не е намерено.
+	Saved searches	Запазени търсения
+	shared	споделено
+	Name of the search	Име на търсенето
+	There is nothing to open for this kind of object.	За този вид обект няма какво да се отвори.
+	CFA4 may not open the device.	CFA4 може да няма право да отвори устройството.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Включете устройството отново. Ако CFA4 не е инсталиран от пакета .deb, отворете страницата „Контролери“, за да видите udev правилото за инсталиране.
+	Another program is using the device.	Друга програма използва устройството.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Затворете другата програма (например Bitfocus Companion) и включете устройството отново; CFA4 не го превзема.
+	The device's firmware does not answer as expected.	Фърмуерът на устройството не отговаря както се очаква.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Обновете или нулирайте устройството с инструмента на производителя, после го свържете отново; изпратете диагностичните данни, ако продължи.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Устройството или адаптерът говори протокол, който този CFA4 не познава.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Обновете CFA4 и адаптерите му до една и съща версия, после рестартирайте адаптера.
+	The device stopped answering.	Устройството спря да отговаря.
+	Check the cable and the USB port, then plug the device in again.	Проверете кабела и USB порта, после включете устройството отново.
+	Reading or writing the device failed.	Четенето или записът на устройството не успя.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Включете устройството отново; ако се повтори, запазете диагностичните данни.
+	The adapter received a command it could not read.	Адаптерът получи команда, която не можа да прочете.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Рестартирайте адаптера; ако се повтори, докладвайте с диагностичните данни.
+	The device is no longer connected.	Устройството вече не е свързано.
+	Connect the device again.	Свържете устройството отново.
+	The device has no such key or output.	Устройството няма такъв клавиш или изход.
+	Choose a control the device has (see the Compatibility tab).	Изберете контрол, който устройството има (вижте раздела „Съвместимост“).
+	The adapter failed unexpectedly.	Адаптерът отказа неочаквано.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Рестартирайте адаптера; останалите устройства продължават да работят. Докладвайте с диагностичните данни.

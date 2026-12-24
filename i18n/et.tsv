@@ -6717,3 +6717,255 @@ export.summary	Low	madal
 	Plane applied	Tasapind rakendatud
 	Faster	Kiirem
 	Slower	Aeglasem
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Näitab iga kontrolleritelt saabuvat MIDI-teadet selle saabumisel, et kontrollida, kas kontroller midagi saadab ja mida. MIDI Clock ja Active Sensing jäetakse välja.
+	No assignments yet.	Määranguid pole veel.
+	Press or move a control on the controller…	Vajuta kontrolleri juhtelementi või liiguta seda…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Vali käsk (või mikseri kanal liugurile või nupule), vajuta Õpeta ja seejärel vajuta nuppu või liiguta juhtelementi üle poole. OK salvestab määrangud.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Ühenda MIDI-kontroller või ShuttlePRO, et määrata käske selle nuppudele.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Kaust…
+	File name:	Faili nimi:
+	Replace files that exist	Asenda olemasolevad failid
+	Nothing is lost.	Midagi ei lähe kaduma.
+	Read the report, then press Export.	Loe aruanne läbi ja vajuta seejärel Ekspordi.
+	Written: {files}	Kirjutatud: {files}
+gesture.state	Release	Vabastamine
+gesture.modifier	Shift	Shift
+gesture.direction	right	paremale
+gesture.direction	left	vasakule
+gesture.direction	up	üles
+gesture.direction	down	alla
+gesture.direction	up-left	üles-vasakule
+gesture.direction	up-right	üles-paremale
+gesture.direction	down-left	alla-vasakule
+gesture.direction	down-right	alla-paremale
+gesture.combo	hold	hoidmine
+gesture.activation	press	vajutus
+gesture.activation	release	vabastamine
+gesture.button	left button	vasak nupp
+gesture.button	right button	parem nupp
+gesture.button	middle button	keskmine nupp
+gesture.button	unknown button	tundmatu nupp
+gesture.button	learned button {n}	õpitud nupp {n}
+gesture.button	button	nupp
+gesture.role	primary	esmane
+gesture.role	secondary	teisene
+gesture.role	middle	keskmine
+gesture.role	learned	õpitud
+gesture.role	unknown	tundmatu
+gesture.hand	unknown	tundmatu
+gesture.hand	manual	käsitsi
+gesture.hand	calibration	kalibreerimine
+gesture.hand	desktop	töölaud
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: selle hiire keskmise nupu emulatsioon on aktiivne ({devices}): süsteem muudab esmase + teisese kiige või kahe nupu kombinatsiooni keskmiseks klõpsuks. Lülita see välja jaotises Süsteemiseaded ▸ Hiir või kasuta lisanuppu.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: aken jätab selle nupu enda vajutuse kasutajaliidesele (selle klõpsu, menüü, kaartide sulgemise keskmise nupuga). See töötab ainult tõmbeeditoris; kasuta aknas õpitud nuppu.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: ratas ilma žestinuputa {use} kasutajaliideses. Selle saadab ainult tõmbeeditor; aken säilitab kasutajaliidese ratta.
+gesture.warning	scrolls the Timeline	kerib ajatelge
+gesture.warning	zooms the Timeline	suumib ajatelge
+gesture.warning	scrolls the Timeline tracks	kerib ajatelje radu
+gesture.warning	scrolls the panel under the pointer	kerib kursori all olevat paneeli
+gesture.warning	may be used by the panel under the pointer	seda võib kasutada kursori all olev paneel
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	esmase nupuga lohistamine on paneeli enda ristkülikvalik. See töötab ainult tõmbeeditoris; akna tee jätab esmase nupu kasutajaliidesele.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: süsteemi keskmise nupu emulatsioon võib muuta esmase + teisese kiige keskmiseks klõpsuks. Aknas (§2.10, 2026-12-01) esmane nupp ootab ja teisene vajutus võetakse kasutajaliidesest ainult selle kiige jaoks.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	žesti {id} määrang on keelatud: käsk ei ole esitus-, esituspea-, akna- ega V-19 žestikäsk
+gesture.warning	gesture template {id} is disabled: more than {n} points	žestimall {id} on keelatud: rohkem kui {n} punkti
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev salvestatakse, kuid seda ei avata; Qt tee jääb
+gesture.error	invalid parameters for `{cmd}`: {msg}	kehtetud parameetrid käsule `{cmd}`: {msg}
+gesture.error	a caption target needs caption	subtiitri siht vajab caption
+gesture.error	a combination needs 2 roles	kombinatsioon vajab 2 rolli
+gesture.error	a combination needs 2 to 8 roles	kombinatsioon vajab 2 kuni 8 rolli
+gesture.error	a hold needs one role	hoidmine vajab ühte rolli
+gesture.error	a keyframe target needs clip	võtmekaadri siht vajab clip
+gesture.error	a keyframe target needs effect	võtmekaadri siht vajab effect
+gesture.error	a keyframe target needs param	võtmekaadri siht vajab param
+gesture.error	a media asset target needs path	meediaressursi siht vajab path
+gesture.error	a multi-button gesture needs a gesture id	mitme nupuga žest vajab žesti ID-d
+gesture.error	a point is not a pair	punkt ei ole paar
+gesture.error	a point is not an integer	punkt ei ole täisarv
+gesture.error	a point is out of range	punkt on vahemikust väljas
+gesture.error	a project item target needs item	projektielemendi siht vajab item
+gesture.error	a rocker needs two different roles, first then second	kiik vajab kahte erinevat rolli, kõigepealt esimest, siis teist
+gesture.error	a role is not a number	roll ei ole arv
+gesture.error	a target has an unknown field	sihil on tundmatu väli
+gesture.error	a target is an object	siht on objekt
+gesture.error	a threshold is out of range	lävi on vahemikust väljas
+gesture.error	a timeline clip target needs clip	ajatelje klipi siht vajab clip
+gesture.error	a track keyframe target needs lane	raja võtmekaadri siht vajab lane
+gesture.error	a track keyframe target needs strip	raja võtmekaadri siht vajab strip
+gesture.error	a transition target needs transition	ülemineku siht vajab transition
+gesture.error	a wheel delta is an integer of at most 100000	ratta delta on täisarv, mis on kuni 100000
+gesture.error	a wheel takes 0 to 8 roles	ratas võtab 0 kuni 8 rolli
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	ratta päästik vajab ratast üles, alla, vasakule või paremale ja ainult ratta päästik võtab ühe
+gesture.error	activation is press or release	aktiveerimine on press või release
+gesture.error	activation on release is for a rocker	aktiveerimine vabastamisel on kiige jaoks
+gesture.error	an applied effect target needs clip	rakendatud efekti siht vajab clip
+gesture.error	an applied effect target needs effect	rakendatud efekti siht vajab effect
+gesture.error	an applied effect target needs index	rakendatud efekti siht vajab index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	alavalik ei käivita käsku; paneel rakendab seda oma valikule
+gesture.error	an area selection takes 1 to 8 roles	alavalik võtab 1 kuni 8 rolli
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	ala päästik vajab ala valimist, lisamist või valiku eemaldamist ja ainult ala päästik võtab ühe
+gesture.error	an effect target needs effect	efekti siht vajab effect
+gesture.error	area is select, add or deselect	area on select, add või deselect
+gesture.error	button name is not usable	nupu nime ei saa kasutada
+gesture.error	code is required	code on nõutav
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	käsk ei ole esitus-, esituspea-, akna- ega V-19 žestikäsk
+gesture.error	context is not usable	konteksti ei saa kasutada
+gesture.error	device is an evdev device id	device on evdev-seadme ID
+gesture.error	device is pointer:seat or an evdev device id	device on pointer:seat või evdev-seadme ID
+gesture.error	document format is not a gesture profile	dokumendi vorming ei ole žestiprofiil
+gesture.error	document is required	document on nõutav
+gesture.error	draw a gesture first	joonista kõigepealt žest
+gesture.error	enabled, swap or takeOver is required	enabled, swap või takeOver on nõutav
+gesture.error	from is editor or window	from on editor või window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	žest kuulub ratta, kiige või žesti päästikule
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	žestil on {samples} proovi; piir on {MAX_SAMPLES}
+gesture.error	gesture id is not usable	žesti ID-d ei saa kasutada
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	žestimallil `{id}` on {points} punkti; piir on {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	žestimalli ei saa kasutada
+gesture.error	hand is follow, right or left	hand on follow, right või left
+gesture.error	hud is not an object	hud ei ole objekt
+gesture.error	learn mode or phase is not usable	õpperežiimi või faasi ei saa kasutada
+gesture.error	op is export, import, save, load or delete	op on export, import, save, load või delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op on press, move, release, cancel, focus, activate, tick või wheel
+gesture.error	op is set or remove	op on set või remove
+gesture.error	params are too long	params on liiga pikad
+gesture.error	params is an object	params on objekt
+gesture.error	points are empty or too long	punktid on tühjad või liiga pikad
+gesture.error	points are required	punktid on nõutavad
+gesture.error	profile is missing	profiil puudub
+gesture.error	roles are a list	roles on loend
+gesture.error	roles are required	roles on nõutav
+gesture.error	spatial is required	spatial on nõutav
+gesture.error	state is required	state on nõutav
+gesture.error	swap is auto, swaps or keeps	swap on auto, swaps või keeps
+gesture.error	takeOver is another evdev device id	takeOver on teine evdev-seadme ID
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	sihi liik on mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem või appliedEffect
+gesture.error	target path is not usable	sihi teed ei saa kasutada
+gesture.error	target {key} is a time below 2^62	siht {key} on aeg alla 2^62
+gesture.error	target {what} is an index of at most 4096	siht {what} on indeks, mis on kuni 4096
+gesture.error	target {what} is not usable	sihti {what} ei saa kasutada
+gesture.error	the file is not a pointer profile	fail ei ole osutiprofiil
+gesture.error	the old device is still plugged in	vana seade on endiselt ühendatud
+gesture.error	thresholds are out of range	läved on vahemikust väljas
+gesture.error	timeoutMs is at most 10000	timeoutMs on kuni 10000
+gesture.error	too many bindings on this device	sellel seadmel on liiga palju sidumisi
+gesture.error	too many button names	liiga palju nupunimesid
+gesture.error	too many combinations	liiga palju kombinatsioone
+gesture.error	too many evdev devices	liiga palju evdev-seadmeid
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	tundmatu evdev-seade
+gesture.error	unknown evdev device	trigger on chord, hold, wheel, rocker, gesture või area
+gesture.error	wheel is up, down, left or right	wheel on up, down, left või right
+gesture.error	widget is not usable	vidinat ei saa kasutada
+gesture.error	{key} is out of range	{key} on vahemikust väljas
+gesture.error	{key} is required	{key} on nõutav
+	(deleted)	(kustutatud)
+	Add comment	Lisa kommentaar
+	All states	Kõik olekud
+	Approve	Kinnita
+	Assign	Määra
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Kommentaar (vajalik mõne sammu jaoks)
+	Comments	Kommentaarid
+	Due date	Tähtaeg
+	Estimate	Hinnang
+	Flow	Voog
+	Make ready	Tee valmis
+	New person	Uus isik
+	New subtask	Uus alamülesanne
+	New task	Uus ülesanne
+	Omit	Jäta välja
+	Overdue	Üle tähtaja
+	People	Isikud
+	Person	Isik
+	Priority	Prioriteet
+	Request changes	Küsi muudatusi
+	Retire	Kasutuselt kõrvaldada
+	Select the parent task first.	Vali kõigepealt ülemülesanne.
+	Someone else changed this meanwhile. Refresh and try again.	Keegi teine muutis seda vahepeal. Värskenda ja proovi uuesti.
+	Submit for review	Esita ülevaatuseks
+	Subtasks can be nested at most three levels deep.	Alamülesandeid saab pesastada kuni kolme taseme sügavuselt.
+	The command was refused:	Käsk lükati tagasi:
+	The comment is too long.	Kommentaar on liiga pikk.
+	The database is not reachable.	Andmebaas ei ole kättesaadav.
+	The due date is before the start date.	Tähtaeg on enne alguskuupäeva.
+	The element does not accept this kind of task.	Element ei võta seda liiki ülesannet vastu.
+	The task has subtasks or history and cannot be deleted; retire it instead.	Ülesandel on alamülesandeid või ajalugu ja seda ei saa kustutada; kõrvalda see selle asemel kasutuselt.
+	The task no longer exists.	Ülesannet enam ei ole.
+	The two tasks belong to different productions.	Need kaks ülesannet kuuluvad eri tootmistesse.
+	This dependency would make the tasks wait for each other.	See sõltuvus paneks ülesanded üksteist ootama.
+	This step is not allowed yet.	See samm ei ole veel lubatud.
+	This step needs a comment.	See samm vajab kommentaari.
+	Urgent	Kiire
+	You are not allowed to do this.	Sul ei ole selleks luba.
+	min	min
+	waits for {id} ({kind})	ootab {id} ({kind})
+	{id} waits for this ({kind})	{id} ootab seda ({kind})
+	(late)	(hilinenud)
+	Clear filter	Tühjenda filter
+	Dashboard	Töölaud
+	Due soon	Varsti tähtaeg
+	Filter from the dashboard:	Filter töölaualt:
+	Milestones	Verstapostid
+	My tasks	Minu ülesanded
+	On hold	Ootel
+	Overdue tasks	Üle tähtaja ülesanded
+	Production	Tootmine
+	Productions	Tootmised
+	Recent changes	Hiljutised muudatused
+	Tasks	Ülesanded
+	Tasks by type and state	Ülesanded tüübi ja oleku järgi
+	This tile failed: {code}	See paan ebaõnnestus: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, järgmine {next}, {late} hilinenud verstaposti, {over} üle tähtaja
+	{n} active productions	{n} aktiivset tootmist
+	{n} tasks	{n} ülesannet
+	The search could not be understood.	Otsingust ei saanud aru.
+	This saved search uses a field that no longer exists. Edit it to continue.	See salvestatud otsing kasutab välja, mida enam ei ole. Jätkamiseks muuda seda.
+	This comparison cannot be used on that field.	Seda võrdlust ei saa selles väljas kasutada.
+	The filter is too complex.	Filter on liiga keeruline.
+	The search took too long. Make it more specific.	Otsing võttis liiga kaua aega. Täpsusta seda.
+	This kind of object cannot be searched.	Seda liiki objektist ei saa otsida.
+	The saved search no longer exists.	Salvestatud otsingut enam ei ole.
+	Organization	Organisatsioon
+	Element	Element
+	Parent	Ülem
+	Children	Alamad
+	Linked	Seotud
+	Subtasks	Alamülesanded
+	Waits for	Ootab
+	Top level	Kõrgeim tase
+	Belongs to	Kuulub
+	Search tasks, elements, comments…	Otsi ülesandeid, elemente, kommentaare…
+	This production only	Ainult see tootmine
+	Save search	Salvesta otsing
+	Delete saved	Kustuta salvestatud
+	Code	Kood
+	More results	Veel tulemusi
+	Related	Seotud
+	Nothing found.	Midagi ei leitud.
+	Saved searches	Salvestatud otsingud
+	shared	jagatud
+	Name of the search	Otsingu nimi
+	There is nothing to open for this kind of object.	Seda liiki objekti jaoks ei ole midagi avada.
+	CFA4 may not open the device.	CFA4-l ei pruugi olla luba seadet avada.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Ühenda seade uuesti. Kui CFA4 ei paigaldatud .deb-paketist, ava leht Kontrollerid, et näha paigaldatavat udev-reeglit.
+	Another program is using the device.	Seadet kasutab teine programm.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Sulge teine programm (näiteks Bitfocus Companion) ja ühenda seade uuesti; CFA4 ei võta seda üle.
+	The device's firmware does not answer as expected.	Seadme püsivara ei vasta ootuspäraselt.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Uuenda või lähtesta seade tootja tööriistaga ja ühenda see seejärel uuesti; kui probleem püsib, saada diagnostikaandmed.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Seade või adapter kasutab protokolli, mida see CFA4 ei tunne.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Uuenda CFA4 ja selle adapterid samale versioonile ja taaskäivita seejärel adapter.
+	The device stopped answering.	Seade lakkas vastamast.
+	Check the cable and the USB port, then plug the device in again.	Kontrolli kaablit ja USB-porti ning ühenda seade seejärel uuesti.
+	Reading or writing the device failed.	Seadme lugemine või kirjutamine ebaõnnestus.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Ühenda seade uuesti; kui see kordub, salvesta diagnostikaandmed.
+	The adapter received a command it could not read.	Adapter sai käsu, mida ta ei suutnud lugeda.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Taaskäivita adapter; kui see kordub, teata sellest koos diagnostikaandmetega.
+	The device is no longer connected.	Seade ei ole enam ühendatud.
+	Connect the device again.	Ühenda seade uuesti.
+	The device has no such key or output.	Seadmel ei ole sellist klahvi ega väljundit.
+	Choose a control the device has (see the Compatibility tab).	Vali juhtelement, mis seadmel on (vaata vahekaarti Ühilduvus).
+	The adapter failed unexpectedly.	Adapter ebaõnnestus ootamatult.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Taaskäivita adapter; teised seadmed töötavad edasi. Teata sellest koos diagnostikaandmetega.
