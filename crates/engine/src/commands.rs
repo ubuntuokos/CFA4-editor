@@ -4229,6 +4229,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::segment_io::commands());
     v.extend(crate::qc::commands());
     v.extend(crate::ingest::commands());
+    v.extend(crate::pkg::commands());
     v.extend(crate::dcp_validation::commands());
     v.extend(crate::dcp_package::commands());
     v.extend(crate::dcp_repair::commands());

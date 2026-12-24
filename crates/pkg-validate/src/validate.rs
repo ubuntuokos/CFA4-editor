@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::manifest::{self, Manifest};
 use crate::profile::PackageProfile;
-use crate::report::{Counts, ProfileInfo, SCHEMA, ValidationReport, Verdict};
+use crate::report::{Counts, Overall, ProfileInfo, SCHEMA, ValidationReport, Verdict};
 use crate::rules::*;
 use crate::walk::{Walk, walk};
 use crate::{Finding, Limits, Location, Status, ValidationError, glob, hashing};
@@ -116,13 +116,16 @@ pub fn validate(req: &ValidationRequest, control: &ValidationControl) -> Result<
         }
     }
     let findings = out.finish();
+    let verdict = Verdict::of(profile, &findings);
+    let counts = Counts::of(&findings);
     Ok(ValidationReport {
         schema: SCHEMA.into(),
-        verdict: Verdict::of(profile, &findings),
+        verdict,
+        overall: Overall::of(verdict, &counts),
         profile: ProfileInfo { id: profile.id.clone(), version: profile.version, title: profile.title.clone() },
         root: req.root.display().to_string(),
         files: w.files.len(),
-        counts: Counts::of(&findings),
+        counts,
         findings,
     })
 }
