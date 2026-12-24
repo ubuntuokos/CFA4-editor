@@ -24,6 +24,7 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QStandardItemModel
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
@@ -133,10 +134,10 @@ def draft_from(settings: Any, name: str = "") -> Draft:
     """A draft from ``sequence.inspect``'s ``settings`` (serde ``SequenceSettings``); damaged
     values read as the defaults."""
     st = settings if isinstance(settings, dict) else {}
-    fr = st.get("frame_rate") if isinstance(st.get("frame_rate"), dict) else {}
+    fr = _v if isinstance(_v := st.get("frame_rate"), dict) else {}
     fps = sane_rate(_int(fr.get("num"), 24_000, 1, 10**9), _int(fr.get("den"), 1001, 1, 10**9))
-    par = st.get("par") if isinstance(st.get("par"), list) and len(st["par"]) == 2 else [1, 1]
-    color = st.get("color") if isinstance(st.get("color"), dict) else {}
+    par = _v if isinstance(_v := st.get("par"), list) and len(_v) == 2 else [1, 1]
+    color = _v if isinstance(_v := st.get("color"), dict) else {}
     return Draft(
         name=name,
         fps=fps,
@@ -377,8 +378,8 @@ class SequenceSettingsDialog(QDialog):
         self.channels = self._fixed_combo("channels", "2")
         channels_label = QLabel(tr("Number of Channels:"), self)
         channels_label.setEnabled(False)
-        for w in (self.mix, channels_label, self.channels):
-            mix.addWidget(w)
+        for part in (self.mix, channels_label, self.channels):
+            mix.addWidget(part)
         mix.addStretch(1)
         af.addRow(tr("Channel Format:"), mix)
         self.sample_rate = self._combo("sampleRate", self._pick_rate)
@@ -471,7 +472,11 @@ class SequenceSettingsDialog(QDialog):
         form = QFormLayout(page)
         for key, label, value in (("video", N_("Video:"), self.d.video_tracks), ("audio", N_("Audio:"), self.d.audio_tracks)):
             row = QHBoxLayout()
-            spin = self._spin(f"tracks.{key}", 0, MAX_TRACKS, value, lambda v, k=key: self._set(f"{k}_tracks", v))
+
+            def set_tracks(v: int, k: str = key) -> None:
+                self._set(f"{k}_tracks", v)
+
+            spin = self._spin(f"tracks.{key}", 0, MAX_TRACKS, value, set_tracks)
             row.addWidget(spin)
             row.addWidget(QLabel(tr("tracks"), self))
             row.addStretch(1)
@@ -505,12 +510,12 @@ class SequenceSettingsDialog(QDialog):
         if prof is None:
             self.profile = None
             return
-        fps = prof.get("fps") if isinstance(prof.get("fps"), list) and len(prof["fps"]) == 2 else [25, 1]
+        fps = _v if isinstance(_v := prof.get("fps"), list) and len(_v) == 2 else [25, 1]
         self.d.width = _int(prof.get("width"), self.d.width, 1, MAX_FRAME_SIDE)
         self.d.height = _int(prof.get("height"), self.d.height, 1, MAX_FRAME_SIDE)
         self.d.fps = sane_rate(_int(fps[0], 25, 1, 10**9), _int(fps[1], 1, 1, 10**9))
         self.d.drop_frame = supports_drop_frame(*self.d.fps)
-        par = prof.get("pixelAspect") if isinstance(prof.get("pixelAspect"), list) and len(prof["pixelAspect"]) == 2 else [1, 1]
+        par = _v if isinstance(_v := prof.get("pixelAspect"), list) and len(_v) == 2 else [1, 1]
         self.d.par = (_int(par[0], 1, 1), _int(par[1], 1, 1))
         self.profile = str(name)
         self._sync()
@@ -562,7 +567,8 @@ class SequenceSettingsDialog(QDialog):
             self.video_display.addItem(text, key)
         for text in (N_("Feet + Frames 16mm"), N_("Feet + Frames 35mm"), N_("Frames")):
             self.video_display.addItem(tr(text), None)
-            item = self.video_display.model().item(self.video_display.count() - 1)
+            model = self.video_display.model()
+            item = model.item(self.video_display.count() - 1) if isinstance(model, QStandardItemModel) else None
             if item is not None:
                 item.setEnabled(False)
                 item.setToolTip(tr(NOT_YET))
@@ -578,8 +584,8 @@ class SequenceSettingsDialog(QDialog):
             hz.insert(0, d.sample_rate)
         self.sample_rate.blockSignals(True)
         self.sample_rate.clear()
-        for r in hz:
-            self.sample_rate.addItem(f"{r} Hz", r)
+        for rate in hz:
+            self.sample_rate.addItem(f"{rate} Hz", rate)
         self.sample_rate.setCurrentIndex(hz.index(d.sample_rate))
         self.sample_rate.blockSignals(False)
         if hasattr(self, "working"):

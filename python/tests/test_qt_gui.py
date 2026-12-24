@@ -7189,7 +7189,7 @@ def test_real_engine_properties_caption_as_egui(app, tmp_path: Path):
         assert wait_until(app, lambda: caption() is not None, 10_000)
         win.execute("captions.select", {"captions": [caption()["id"]]})
         assert wait_until(app, cap_panel.isVisible, 10_000)
-        assert not props.empty.isVisible() and not props.scroll.isVisible() and not props.graphic.isVisible()
+        assert not props.empty.isVisible() and not props.scroll_area.isVisible() and not props.graphic.isVisible()
         assert field("header").text().startswith("C1 · ")
         assert field("text").toPlainText() == "Hello there"
         assert field("in").text() == "00:00:00:00"
@@ -8777,7 +8777,7 @@ def test_real_engine_quick_export_as_egui(app, tmp_path: Path):
         button.click()
         q = win.quick_export
         go = q.findChild(QtWidgets.QPushButton, "quickExport.go")
-        assert wait_until(app, lambda: q.isVisible() and q.rows and q.path and "–" not in q.size.text() and q.size.text(), 20_000), q.size.text()
+        assert wait_until(app, lambda: q.isVisible() and q.rows and q.path and "–" not in q.size_label.text() and q.size_label.text(), 20_000), q.size_label.text()
         seq = str(win.sequence.get("name"))
         assert q.file.text() == f"{seq}.mp4" and q.location.text(), (q.file.text(), q.location.text())
         assert q.rows["Match Source – Adaptive High Bitrate"].isChecked()
@@ -11558,7 +11558,7 @@ def test_properties_panel(app, tmp_path: Path):
         video = next(c for t in win.sequence["video"] for c in t.get("items") or [])
         win.execute("timeline.select", {"clips": [video["clip"]]})
         win._seek_program(int(video["start"]) + (int(video["end"]) - int(video["start"])) // 2)
-        assert wait_until(app, lambda: props.clip is not None and props.clip.get("clip") == video["clip"] and props.scroll.isVisibleTo(props), 20_000)
+        assert wait_until(app, lambda: props.clip is not None and props.clip.get("clip") == video["clip"] and props.scroll_area.isVisibleTo(props), 20_000)
         assert props.title.text() == video.get("name")
         assert props.speed.text().startswith(tr("Speed {n}%").split("{")[0])
         for title in ("Transform", "Crop"):
@@ -11566,7 +11566,7 @@ def test_properties_panel(app, tmp_path: Path):
 
         # a Scale scrub (half a percent a pixel) is one undo step
         scale = spin("properties.motion.scale")
-        props.scroll.ensureWidgetVisible(scale)
+        props.scroll_area.ensureWidgetVisible(scale)
         app.processEvents()
         start = scale.value()
         line = scale.lineEdit()
@@ -11635,7 +11635,7 @@ def test_properties_panel(app, tmp_path: Path):
         # a graphic clip shows the graphic editor
         win.execute("graphics.newText", {"text": "Props"})
         assert wait_until(app, lambda: props.graphic.isVisibleTo(props) and props.graphic.editor.param("text") == "Props", 20_000)
-        assert not props.scroll.isVisibleTo(props) and not props.graphic.tabs.isVisibleTo(props)
+        assert not props.scroll_area.isVisibleTo(props) and not props.graphic.tabs.isVisibleTo(props)
     finally:
         win._quit_confirmed = True
         win.close()
@@ -16185,20 +16185,20 @@ def test_real_engine_load_kdm_dialog(app, tmp_path: Path):
         dlg = win.kdm_dialog
         assert dlg is not None and dlg.isVisible()
         dlg.load()
-        assert dlg.result.toPlainText() == "Choose the KDM file and the private key."
+        assert dlg.result_box.toPlainText() == "Choose the KDM file and the private key."
         dlg.kdm_path.setText(str(tmp_path / "kdm.xml"))
         dlg.key_path.setText(str(tmp_path / "other.pem"))
         dlg.load()
-        assert wait_until(app, lambda: "not made for this private key" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
+        assert wait_until(app, lambda: "not made for this private key" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
         dlg.key_path.setText(str(tmp_path / "key.pem"))
         # #1028: an unsigned KDM is refused, also with the box ticked
         assert not dlg.allow_unverified.isChecked()
         for tick in (False, True):
             dlg.allow_unverified.setChecked(tick)
-            dlg.result.clear()
+            dlg.result_box.clear()
             dlg.load()
-            assert wait_until(app, lambda: "not signed" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
-            assert "not loaded" in dlg.result.toPlainText()
+            assert wait_until(app, lambda: "not signed" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
+            assert "not loaded" in dlg.result_box.toPlainText()
         if not (tmp_path / "plain.xml").exists():
             assert not os.environ.get("CFA4_REQUIRE_ORACLES"), "xmlsec1 not found"
             pytest.skip("xmlsec1 not found")
@@ -16206,18 +16206,18 @@ def test_real_engine_load_kdm_dialog(app, tmp_path: Path):
         dlg.kdm_path.setText(str(tmp_path / "plain.xml"))
         dlg.allow_unverified.setChecked(False)
         dlg.load()
-        assert wait_until(app, lambda: "certificate chain does not check out" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
+        assert wait_until(app, lambda: "certificate chain does not check out" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
         dlg.allow_unverified.setChecked(True)
         dlg.load()
-        assert wait_until(app, lambda: dlg.result.toPlainText().startswith("Encrypted Test: 1 keys loaded"), 20_000), dlg.result.toPlainText()
-        assert "MDAK" in dlg.result.toPlainText() and "5a5a5a5a-5a5a" in dlg.result.toPlainText()
-        last = dlg.result.toPlainText().splitlines()[-1]
+        assert wait_until(app, lambda: dlg.result_box.toPlainText().startswith("Encrypted Test: 1 keys loaded"), 20_000), dlg.result_box.toPlainText()
+        assert "MDAK" in dlg.result_box.toPlainText() and "5a5a5a5a-5a5a" in dlg.result_box.toPlainText()
+        last = dlg.result_box.toPlainText().splitlines()[-1]
         assert last.startswith("Signature not verified: certificate CS.signer") and "ST 430-2" in last, last
         got: list = []
         engine.execute("dcp.keys", {}, on_reply=lambda r, _b: got.append(r))
         assert wait_until(app, lambda: got, 10_000) and got[0]["keyIds"] == ["5a5a5a5a-5a5a-5a5a-5a5a-5a5a5a5a5a5a"]
         dlg.forget()
-        assert wait_until(app, lambda: dlg.result.toPlainText() == "DCP keys forgotten", 10_000)
+        assert wait_until(app, lambda: dlg.result_box.toPlainText() == "DCP keys forgotten", 10_000)
         got.clear()
         engine.execute("dcp.keys", {}, on_reply=lambda r, _b: got.append(r))
         assert wait_until(app, lambda: got, 10_000) and got[0]["keyIds"] == []
