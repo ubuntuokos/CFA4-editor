@@ -343,20 +343,20 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.21.1 | #5604 | Release: [upstream] v0.21.1 (hotfix for #5568) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.21.0 | #1388 | M6.5: bound null-monitor transport and throttle preview polling | A | átvesz (Qt6) | kézi port | – | – | tervezett |
-| 0.21.0 | #2474 | fix(media): bound decoded animated GIF and APNG frames in shared cache | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
+| 0.21.0 | #2474 | fix(media): bound decoded animated GIF and APNG frames in shared cache | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.21.0 | #2708 | fix(media): bound decoded animated GIF and APNG frames in shared cache | A | átvesz | kézi port | – | – | tervezett |
 | 0.21.0 | #2954 | fix(format): reject oversized persisted media dimensions | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
-| 0.21.0 | #4756 | test: allow bounded coverage overhead in pin-chain stress test | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
-| 0.21.0 | #4777 | test: bound coverage-slowed performance checks | A | átvesz | tisztán | U1-A4 | – | PR nyitva |
-| 0.21.0 | #4795 | Interchange: bound XML nesting and node counts | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
-| 0.21.0 | #4796 | engine: cap project files at 256 MiB on every read | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
+| 0.21.0 | #4756 | test: allow bounded coverage overhead in pin-chain stress test | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
+| 0.21.0 | #4777 | test: bound coverage-slowed performance checks | A | átvesz | tisztán | U1-A4 | #1806 | PR nyitva |
+| 0.21.0 | #4795 | Interchange: bound XML nesting and node counts | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
+| 0.21.0 | #4796 | engine: cap project files at 256 MiB on every read | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.21.0 | #4866 | dng: use shared bounded classic TIFF reader | A | átvesz | kézi port | – | – | tervezett |
 | 0.21.0 | #4867 | dng: use shared bounded raw strip and tile decoder | A | átvesz | kézi port | – | – | tervezett |
 | 0.21.0 | #4868 | dng: use shared bounded opcode envelopes | A | átvesz | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.21.0 | #4881 | Use shared bounded SFNT metadata discovery | A | átvesz | tisztán | – | – | tervezett |
 | 0.21.0 | #4926 | Stills: share strict PSD PackBits rows without allocation overhead | A | átvesz | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.21.0 | #4927 | Stills: bound YCbCr TIFF metadata before typed array allocation | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
-| 0.21.0 | #5194 | test: keep the pin-chain time bound out of coverage runs | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
+| 0.21.0 | #4927 | Stills: bound YCbCr TIFF metadata before typed array allocation | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
+| 0.21.0 | #5194 | test: keep the pin-chain time bound out of coverage runs | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.21.0 | #2119 | export: GPU-rendered SDR exports read back the finished sRGB RGBA8 frame (1.6x faster NVENC export) | B | átvesz | kézi port | – | – | tervezett |
 | 0.21.0 | #2218 | fix(fcpxml): import and export adjust-conform (fit by default) | B | átvesz | kézi port | – | – | tervezett |
 | 0.21.0 | #2255 | fix(interchange): FCPXML connected clip with an unusable lane is reported, not silently dropped | B | átvesz | kézi port | – | – | tervezett |
@@ -489,8 +489,8 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #5340 | Roll out nightly signing pin, macOS Resources/docs layout, and profile reopen fix | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.21.0 | #5351 | ci(nightly): enable all signed Linux package formats (deb, rpm, appimage, flatpak, oci, arch) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.21.0 | #5352 | ci: pin [upstream]/[upstream]-common-actions to @main universally | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
-| 0.20.1 | #4170 | audio: bound project-driven buffer sizes before allocating | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
-| 0.20.1 | #4229 | codecs: bound the search for a random-access sample and honour cancellation in it | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
+| 0.20.1 | #4170 | audio: bound project-driven buffer sizes before allocating | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
+| 0.20.1 | #4229 | codecs: bound the search for a random-access sample and honour cancellation in it | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.20.1 | #4260 | tests: write artifacts into a fresh private temp folder instead of a predictable name | A | átvesz | kézi port | – | – | tervezett |
 | 0.20.1 | #4264 | engine, ui: default screenshot, session log and voice-over folders go in a private temp folder | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
 | 0.20.1 | #4187 | codecs: evict interior GOP cache frames when both ends are protected | B | átvesz | kézi port | – | – | tervezett |
@@ -505,9 +505,9 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.20.1 | #4684 | CI: nightly release dry run | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.20.0 | #4191 | project: index pin targets and bound pin chains | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
 | 0.20.0 | #4211 | mpeg2v: stop decoding pictures once an access unit has overflowed | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
-| 0.20.0 | #4218 | render: bound Lightning, Write-on, Warp Stabilizer smoothing and Simple Text work | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
-| 0.20.0 | #4237 | render: cap the effect scale a mismatched stored media width can produce | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
-| 0.20.0 | #4238 | audio-dsp, aac, dng: bound the remix joint loop, the encoder's batch copying, pack depth and tag merging | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
+| 0.20.0 | #4218 | render: bound Lightning, Write-on, Warp Stabilizer smoothing and Simple Text work | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
+| 0.20.0 | #4237 | render: cap the effect scale a mismatched stored media width can produce | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
+| 0.20.0 | #4238 | audio-dsp, aac, dng: bound the remix joint loop, the encoder's batch copying, pack depth and tag merging | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.20.0 | #4263 | codecs, dng: refuse a LATM payload longer than its frame and a raw sample vector shorter than its image before | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
 | 0.20.0 | #3000 | #2633: the scrub playhead no longer waits for the audio device | B | átvesz | kézi port | – | – | tervezett |
 | 0.20.0 | #4208 | hevc: a failed decode call keeps only the newest queued pictures | B | átvesz | kézi port | – | – | tervezett |
@@ -578,11 +578,11 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.19.0 | #4420 | [upstream]-web: window.[upstream] takes its request functions from craft-web-api | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.19.0 | #4537 | Updates: the updater reports installing, ready, installed and failed, and installs at exit | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.19.0 | #4565 | Updates: take craft-update from [upstream]-libs main at 1b34eba41 | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
-| 0.18.0 | #4029 | Interchange export: saturate timecodes and PCM fields on hostile project values | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
+| 0.18.0 | #4029 | Interchange export: saturate timecodes and PCM fields on hostile project values | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.18.0 | #4048 | ogg: bound the packet list open() builds at 256 MiB | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
 | 0.18.0 | #4101 | dnx: cap decoded frame memory and reject repeated scan line indices | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
 | 0.18.0 | #4110 | captions: bound caption outline dilation work | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
-| 0.18.0 | #4115 | security(mcp): bound queued parse-error replies so unread output stalls input | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
+| 0.18.0 | #4115 | security(mcp): bound queued parse-error replies so unread output stalls input | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.18.0 | #4121 | captions: cap the CEA-708 text an MCC import retains | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
 | 0.18.0 | #4140 | project: bound the speaker index a transcript word may carry | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
 | 0.18.0 | #4186 | render: bound subclip recursion in the preview cost estimate | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
@@ -590,8 +590,8 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #4200 | render: cap Long Shadow and Glint lengths at the picture extent | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
 | 0.18.0 | #4203 | codecs: cap the decoded samples a standalone file or Vorbis stream keeps in memory | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
 | 0.18.0 | #4214 | media: bound still pixel count and YCbCr TIFF strips before allocating | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
-| 0.18.0 | #4216 | interchange: refuse repeated AAF storage ownership and bound weak paths, Bento names and FCP7 link lists | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
-| 0.18.0 | #4228 | codecs: bound AVI window copying, packet reads, H.264 head collection and decoded-packet caches | A | átvesz | kézi port | U1-A4 | – | PR nyitva |
+| 0.18.0 | #4216 | interchange: refuse repeated AAF storage ownership and bound weak paths, Bento names and FCP7 link lists | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
+| 0.18.0 | #4228 | codecs: bound AVI window copying, packet reads, H.264 head collection and decoded-packet caches | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.18.0 | #1684 | Speed/Duration ▸ Maintain Audio Pitch time-stretches a clip's audio instead of resampling it | B | átvesz | kézi port | – | – | tervezett |
 | 0.18.0 | #2845 | interchange: AAF/OMF audio tracks keep their names | B | átvesz | kézi port | – | – | tervezett |
 | 0.18.0 | #3938 | M10.7: fix per-character Stroke and Stroke 2 controls | B | átvesz | kézi port | – | – | tervezett |
