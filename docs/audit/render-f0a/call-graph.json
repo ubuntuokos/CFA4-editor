@@ -4426,6 +4426,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "tacks.rs",
+   "name": "TackBook"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "task_host.rs",
    "name": "Admission"
@@ -14112,6 +14119,21 @@
   {
    "from": "cfa4-engine/sync.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "Shared",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
