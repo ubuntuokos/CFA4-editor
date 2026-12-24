@@ -1960,7 +1960,11 @@ fn build() -> Vec<CommandSpec> {
             has_seq,
             crate::export_tools::export_media
         ),
-        query!("jobs.list", "List Jobs", "{}", |s, _| Ok(Value::Array(s.jobs.iter().map(|j| crate::export_tools::job_json(s, j)).collect()))),
+        query!("jobs.list", "List Jobs", "{}", |s, _| {
+            // a host with no per-frame loop (headless MCP) starts its waiting jobs by asking
+            crate::background::pump(s);
+            Ok(Value::Array(s.jobs.iter().map(|j| crate::export_tools::job_json(s, j)).collect()))
+        }),
         // ACS-6: the CFA4 task queue the heavy work goes through (state, request, why it waits)
         query!("tasks.list", "List Tasks", "{}", |s, _| Ok(s.tasks.to_json())),
         // ACS-5: the user's decision on a task that has not started, e.g. after a missed start

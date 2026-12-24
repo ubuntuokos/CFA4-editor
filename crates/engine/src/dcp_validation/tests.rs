@@ -149,3 +149,13 @@ fn repair_plan_sorts_the_findings_and_changes_nothing() {
     assert!(std::fs::read_dir(&dir).unwrap().next().is_none(), "the package folder is untouched");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// TASK-CONTROL-CENTER T1: a DCP validation waits for its turn.
+#[test]
+fn a_validation_waits_for_the_task_queue() {
+    let (mut s, _) = session();
+    let dir = temp("queued");
+    crate::background::starved::waits_cancels_and_runs(&mut s, "dcp.validate", json!({"root": dir.to_string_lossy()}));
+    assert!(s.dcp_validation.pending.is_empty());
+    std::fs::remove_dir_all(dir).unwrap();
+}

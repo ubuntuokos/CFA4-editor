@@ -163,7 +163,7 @@ pub(crate) fn start(s: &mut Session, cmd: &str, root: String, profile: Profile, 
         run();
         poll(s);
     } else {
-        std::thread::Builder::new().name("cfa4-dcp-validate".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
+        crate::background::start(s, id, crate::background::Need::background(1024, 2), "cfa4-dcp-validate", run)?;
     }
     let mut out = json!({"job": id, "root": root});
     if wait && let Some((_, rep)) = s.dcp_validation.reports.iter().find(|(r, _)| *r == root) {

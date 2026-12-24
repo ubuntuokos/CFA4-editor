@@ -785,8 +785,24 @@ fn write_sidecar(s: &Session, project: &Project, seq: ItemId, settings: &ExportS
     Ok(Some(path))
 }
 
-/// Run an export of `seq` in `project` as a background job (or now, with `wait`); returns the job id.
-pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut settings: ExportSettings, label: String, wait: bool) -> Result<u64> {
+/// Run an export of `seq` in `project` as a background job (or now, with `wait`); returns the job
+/// id. The job waits in the CFA4 task queue until the machine has room for it.
+pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, settings: ExportSettings, label: String, wait: bool) -> Result<u64> {
+    let need = export_need(&project, seq, &settings);
+    export_job(s, project, seq, settings, label, wait, Some(need))
+}
+
+/// [`spawn_export`]'s job. `need` is `None` when the caller already holds the reservation (an item
+/// of the export queue).
+fn export_job(
+    s: &mut Session,
+    project: Arc<Project>,
+    seq: ItemId,
+    mut settings: ExportSettings,
+    label: String,
+    wait: bool,
+    need: Option<crate::background::Need>,
+) -> Result<u64> {
     let format = settings.format;
     if !cfa4_export::available(format) {
         return Err(EngineError::Other(format!("{} export is not available (no encoder registered)", format.label())));
@@ -829,6 +845,8 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
     s.jobs.push(job);
     if wait || cfg!(target_arch = "wasm32") {
         run();
+    } else if let Some(need) = need {
+        crate::background::start(s, id, need, "cfa4-export", run)?;
     } else {
         std::thread::Builder::new().name("cfa4-export".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
     }
@@ -1201,7 +1219,7 @@ fn advance_queue(s: &mut Session, wait: bool) {
         let label = format!("Queue: {} → {}", it.sequence_name, file_name(&it.settings.path));
         let spawned = match it.dcpomatic.clone() {
             Some(o) => crate::dcpomatic_export::spawn(s, it.project.clone(), it.sequence, it.settings.clone(), o, label, wait),
-            None => spawn_export(s, it.project.clone(), it.sequence, it.settings.clone(), label, wait),
+            None => export_job(s, it.project.clone(), it.sequence, it.settings.clone(), label, wait, None),
         };
         match spawned {
             Ok(job) => {
@@ -1229,10 +1247,17 @@ fn advance_queue(s: &mut Session, wait: bool) {
 
 /// What an export asks of the machine: a few frames of the output size at full precision plus the
 /// encoder's working set, and up to four CPUs (clamped to the budget by [`crate::task_host`]).
+fn export_need(project: &Project, seq: ItemId, settings: &ExportSettings) -> crate::background::Need {
+    let (w, h) = settings.frame_size.or_else(|| project.sequence(seq).map(|q| (q.settings.width, q.settings.height))).unwrap_or((1920, 1080));
+    let frame = u64::from(w).saturating_mul(u64::from(h)).saturating_mul(16);
+    crate::background::Need { class: Class::FinalRender, ram_bytes: frame.saturating_mul(8).saturating_add(256 << 20), cpu_milli: 4000, low: false }
+}
+
+/// A queued item's request; DCP-o-matic needs at least 2 GiB on top of the master's render.
 fn export_request(h: &mut TaskHost, it: &QueueItem) -> Request {
-    let (w, hgt) = it.settings.frame_size.or_else(|| it.project.sequence(it.sequence).map(|q| (q.settings.width, q.settings.height))).unwrap_or((1920, 1080));
-    let frame = u64::from(w).saturating_mul(u64::from(hgt)).saturating_mul(16);
-    h.fit(Class::FinalRender, frame.saturating_mul(8).saturating_add(256 << 20), 4000)
+    let need = export_need(&it.project, it.sequence, &it.settings);
+    let ram = if it.dcpomatic.is_some() { need.ram_bytes.max(2048 << 20) } else { need.ram_bytes };
+    h.fit(need.class, ram, need.cpu_milli)
 }
 
 /// The queue stopped: items that have not started give their task up (they ask again on start).

@@ -317,7 +317,7 @@ fn spawn(
         run();
         poll(s);
     } else {
-        std::thread::Builder::new().name("cfa4-qc".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
+        crate::background::start(s, id, crate::background::Need::background(512, 1), "cfa4-qc", run)?;
     }
     Ok(id)
 }
