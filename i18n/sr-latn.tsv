@@ -6693,3 +6693,9 @@ export.summary	Low	nizak
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tokom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+	Insert the selected words at the playhead	Umetni izabrane reči na glavu za reprodukciju
+	Overwrite with the selected words at the playhead	Prepiši izabranim rečima na glavi za reprodukciju
+	Show Source Transcript (Shift+Z)	Prikaži transkript izvora (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podisečak se umeće ceo. Da biste birali reči, otvorite njegov glavni isečak.
+	Transcribe clip	Transkribuj isečak
+	Open a clip in the Source monitor to see its transcript.	Otvorite isečak u izvornom monitoru da biste videli njegov transkript.

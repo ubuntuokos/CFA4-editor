@@ -6674,3 +6674,9 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+	Insert the selected words at the playhead	Вставити вибрані слова в позицію вказівника відтворення
+	Overwrite with the selected words at the playhead	Перезаписати вибраними словами в позиції вказівника відтворення
+	Show Source Transcript (Shift+Z)	Показати транскрипт джерела (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Підкліп вставляється цілком. Щоб вибирати слова, відкрийте основний кліп.
+	Transcribe clip	Транскрибувати кліп
+	Open a clip in the Source monitor to see its transcript.	Відкрийте кліп у моніторі джерела, щоб побачити його транскрипт.

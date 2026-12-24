@@ -6693,3 +6693,9 @@ export.summary	Low	madal
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
+	Insert the selected words at the playhead	Lisa valitud sõnad taasesituspea juurde
+	Overwrite with the selected words at the playhead	Kirjuta taasesituspea juures valitud sõnadega üle
+	Show Source Transcript (Shift+Z)	Kuva allika transkriptsioon (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alamklipp lisatakse tervikuna. Sõnade valimiseks avage selle põhiklipp.
+	Transcribe clip	Transkribeeri klipp
+	Open a clip in the Source monitor to see its transcript.	Transkriptsiooni nägemiseks avage klipp allikamonitoris.

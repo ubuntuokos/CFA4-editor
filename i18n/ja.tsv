@@ -6700,3 +6700,9 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	Insert the selected words at the playhead	選択した単語を再生ヘッドに挿入
+	Overwrite with the selected words at the playhead	選択した単語で再生ヘッド位置を上書き
+	Show Source Transcript (Shift+Z)	ソースのトランスクリプトを表示（Shift+Z）
+	A subclip is inserted whole. Open its master clip to pick words.	サブクリップは全体が挿入されます。単語を選ぶにはマスタークリップを開いてください。
+	Transcribe clip	クリップを文字起こし
+	Open a clip in the Source monitor to see its transcript.	トランスクリプトを表示するには、ソースモニターでクリップを開いてください。

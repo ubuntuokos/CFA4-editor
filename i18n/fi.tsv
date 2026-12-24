@@ -6693,3 +6693,9 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+	Insert the selected words at the playhead	Lisää valitut sanat toistopään kohdalle
+	Overwrite with the selected words at the playhead	Korvaa toistopään kohdalta valituilla sanoilla
+	Show Source Transcript (Shift+Z)	Näytä lähteen litterointi (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alileike lisätään kokonaisena. Valitse sanat avaamalla sen pääleike.
+	Transcribe clip	Litteroi leike
+	Open a clip in the Source monitor to see its transcript.	Näet litteroinnin avaamalla leikkeen lähdemonitorissa.

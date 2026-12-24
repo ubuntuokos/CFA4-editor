@@ -6698,3 +6698,9 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+	Insert the selected words at the playhead	Insertar las palabras seleccionadas en el cabezal de reproducción
+	Overwrite with the selected words at the playhead	Sobrescribir con las palabras seleccionadas en el cabezal de reproducción
+	Show Source Transcript (Shift+Z)	Mostrar la transcripción de origen (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Un subclip se inserta entero. Abra su clip maestro para elegir palabras.
+	Transcribe clip	Transcribir clip
+	Open a clip in the Source monitor to see its transcript.	Abra un clip en el monitor de origen para ver su transcripción.
