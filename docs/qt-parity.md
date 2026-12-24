@@ -1,4 +1,4 @@
-# Qt 6 GUI ↔ egui parity (point by point)
+# Qt 6 GUI ↔ egui parity (point by point) — ARCHIVE
 
 > **2026-12-24: egui removed.** At the owner's explicit order ("töröld az eguit") `crates/ui-egui`,
 > `apps/cfa4` (the egui desktop app) and `vendor/cfa4-libs/ui` (its widget library) were deleted, with their
