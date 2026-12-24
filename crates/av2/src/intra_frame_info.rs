@@ -9,16 +9,25 @@
 //! frame-level grids belong to the block decoder: they are inputs, and what the spec stores into
 //! a grid is returned in [`IntraFrameModeInfo`] for the caller to write.
 //!
-//! Intra block copy (`use_intrabc == 1`, which needs `find_mv_stack` and `assign_mv`) is not
-//! implemented: such a block is [`Error::Unsupported`], never a panic.
+//! Intra block copy (`use_intrabc == 1`) is parsed too: `read_intrabc_info` (§5.20.5.4) with
+//! `find_mv_stack` ([`crate::mv_stack`]) and `assign_mv` ([`crate::mv_read`]). The decoded
+//! neighbours and the bank of recent block vectors are inputs ([`IbcInputs`]); the block vector
+//! and the data to store are returned in [`IntrabcBlock`]. Whether the vector is valid
+//! (`is_mv_valid`, a bitstream conformance requirement on the encoder) is not checked, and the
+//! prediction itself is not part of this module.
 
-use crate::block_flags::{CflAlphas, CflInputs, DeltaQParams, read_ccso_blk, read_cdef_idx, read_cfl_alphas, read_delta_qindex, read_use_gdf};
+use crate::block_flags::{CflAlphas, CflInputs, DeltaQParams, read_ccso_blk, read_cdef_idx, read_cfl_alphas, read_delta_qindex, read_skip, read_use_gdf};
 use crate::block_tables::{BLOCK_4X4, BLOCK_8X8, BLOCK_64X64, BLOCK_SIZES, NUM_4X4_WIDE};
-use crate::cdf_default::{DEFAULT_INTRABC_CDF, DEFAULT_SEG_ID_EXT_FLAG_CDF, DEFAULT_SEGMENT_ID_CDF, DEFAULT_SEGMENT_ID_EXT_CDF};
+use crate::cdf_default::{
+    DEFAULT_INTRABC_CDF, DEFAULT_INTRABC_MODE_CDF, DEFAULT_INTRABC_PRECISION_CDF, DEFAULT_MORPH_PRED_CDF, DEFAULT_SEG_ID_EXT_FLAG_CDF, DEFAULT_SEGMENT_ID_CDF,
+    DEFAULT_SEGMENT_ID_EXT_CDF,
+};
 use crate::cdf_set::CdfSet;
 use crate::intra_mode::{
     DC_PRED, FSC_MAX, UV_CFL_PRED, UvModeInputs, UvModeRead, YModeInfo, YModeInputs, YModeRead, neg_deinterleave, read_intra_uv_mode, read_intra_y_mode,
 };
+use crate::mv_read::{MV_INTRABC_CONTEXT, MV_PRECISION_ONE_PEL, MV_PRECISION_QUARTER_PEL, lower_mv_precision, mv_clamp_to_integer, read_mv_shell};
+use crate::mv_stack::{IbcStack, IbcStackParams, MvGrid, RefMvBank, find_ibc_mv_stack};
 use crate::palette_dip::{DipInfo, DipInputs, Palette, PaletteInputs, read_dip_mode_info, read_palette_mode_info};
 use crate::partition::{block_height, block_width};
 use crate::symbol::SymbolDecoder;
@@ -216,6 +225,26 @@ pub struct IntraFrameParams {
     pub enable_mrls: bool,
     pub enable_dip: bool,
     pub enable_idtx_intra: bool,
+    pub ibc: IntrabcFrameParams,
+}
+
+/// Frame-level inputs of the intra block copy syntax.
+#[derive(Debug, Clone, Copy)]
+pub struct IntrabcFrameParams {
+    pub force_integer_mv: bool,
+    pub enable_bawp: bool,
+    pub stack: IbcStackParams,
+}
+
+/// The decoded neighbours and the block vector bank for an intra block copy block.
+#[derive(Debug, Clone, Copy)]
+pub struct IbcInputs<'a> {
+    pub grid: &'a dyn MvGrid,
+    pub bank: &'a RefMvBank,
+    /// The sum of `Skips` over the neighbours in `NPosBuf` (`skip_flag` context).
+    pub skip_ctx: usize,
+    /// The sum of `MorphPreds` over the neighbours in `NPos` (`morph_pred` context).
+    pub morph_ctx: usize,
 }
 
 /// What the block decoder knows about the block and its neighbours.
@@ -253,6 +282,7 @@ pub struct IntraBlockInputs<'a> {
     /// `PaletteColors` of the above and left neighbours that `get_palette_cache` uses.
     pub palette_above: &'a [u16],
     pub palette_left: &'a [u16],
+    pub ibc: IbcInputs<'a>,
 }
 
 /// The luma mode info the chroma tree takes from the block grids.
@@ -268,7 +298,7 @@ pub struct LumaFromGrid {
 pub struct IntraFrameModeInfo {
     pub segment_id: u8,
     pub lossless: bool,
-    /// Always 0: `skip_flag` is only read for intra block copy.
+    /// `skip_flag`: only read for intra block copy, 0 otherwise.
     pub skip_flag: bool,
     pub use_gdf: Option<bool>,
     /// A new `cdef_idx` for the block's 64x64 unit.
@@ -282,9 +312,72 @@ pub struct IntraFrameModeInfo {
     pub cfl: Option<CflAlphas>,
     pub palette: Palette,
     pub dip: DipInfo,
+    /// Set for a block that uses intra block copy (`is_inter == 1`); `y`, `palette` and `dip`
+    /// then hold the values `read_intrabc_info` sets (`DC_PRED`, no palette, no DIP).
+    pub ibc: Option<IntrabcBlock>,
 }
 
-/// `intra_frame_mode_info` (§5.20.5.3) for the supported (non intra block copy) blocks.
+/// The result of `read_intrabc_info` (§5.20.5.4).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct IntrabcBlock {
+    /// `BlockMvs[ 0 ]` as `[ row, column ]` in 1/8 sample units.
+    pub mv: [i32; 2],
+    /// `PredMvs[ 0 ]` (`RefStackMv[ RefMvIdx ][ 0 ]`, lowered to `MvPrecision` for `NEWMV`).
+    pub pred_mv: [i32; 2],
+    /// `intrabc_mode`: 1 means no motion vector difference.
+    pub intrabc_mode: bool,
+    pub ref_mv_idx: u32,
+    /// `MvPrecision` of the block.
+    pub mv_precision: u32,
+    pub morph_pred: bool,
+    /// The candidate stack the vector was predicted from.
+    pub stack: IbcStack,
+}
+
+/// `read_intrabc_info()` (§5.20.5.4) together with `assign_mv( 0 )` (§5.20.7.13).
+fn read_intrabc_info(sym: &mut SymbolDecoder<'_>, cdfs: &mut CdfSet, f: &IntraFrameParams, b: &IntraBlockInputs<'_>) -> Result<IntrabcBlock> {
+    let stack = find_ibc_mv_stack(b.ibc.grid, b.ibc.bank, &f.ibc.stack, b.mi_row, b.mi_col, b.mi_size);
+    let m = f.ibc.stack.max_bvp_drl_bits_minus_1 + 1;
+    let intrabc_mode = sym.read_symbol(cdfs.cdf_mut(&DEFAULT_INTRABC_MODE_CDF, &[])?)? != 0;
+    let mut ref_mv_idx = 0;
+    for idx in 0..m {
+        if sym.read_literal(1) == 0 {
+            ref_mv_idx = idx;
+            break;
+        }
+        ref_mv_idx = idx + 1;
+    }
+    let mut precision = if f.ibc.force_integer_mv { MV_PRECISION_ONE_PEL } else { MV_PRECISION_QUARTER_PEL };
+    if !intrabc_mode && !f.ibc.force_integer_mv {
+        let quarter = sym.read_symbol(cdfs.cdf_mut(&DEFAULT_INTRABC_PRECISION_CDF, &[])?)? != 0;
+        precision = if quarter { MV_PRECISION_QUARTER_PEL } else { MV_PRECISION_ONE_PEL };
+    }
+    // assign_mv( 0 ) for use_intrabc: NEARMV when intrabc_mode, else NEWMV.
+    let mut pred_mv = *stack.mvs.get(ref_mv_idx as usize).ok_or(Error::Invalid("ref mv index"))?;
+    let mut diff = [0i32; 2];
+    if !intrabc_mode {
+        // MvPrecision < MV_PRECISION_HALF_PEL here means one sample precision.
+        if precision == MV_PRECISION_ONE_PEL {
+            pred_mv = lower_mv_precision(precision, pred_mv);
+        }
+        diff = read_mv_shell(sym, cdfs, MV_INTRABC_CONTEXT, precision)?;
+        // `is_mvd_sign_derive_allowed` is 0 for intra block copy: every non-zero component has a sign.
+        for d in &mut diff {
+            if *d != 0 && sym.read_literal(1) != 0 {
+                *d = -*d;
+            }
+        }
+    }
+    let mv = [mv_clamp_to_integer(i64::from(pred_mv[0]) + i64::from(diff[0])), mv_clamp_to_integer(i64::from(pred_mv[1]) + i64::from(diff[1]))];
+    let morph_pred = if f.allow_screen_content_tools && f.ibc.enable_bawp {
+        sym.read_symbol(cdfs.cdf_mut(&DEFAULT_MORPH_PRED_CDF, &[b.ibc.morph_ctx.min(2)])?)? != 0
+    } else {
+        false
+    };
+    Ok(IntrabcBlock { mv, pred_mv, intrabc_mode, ref_mv_idx, mv_precision: precision, morph_pred, stack })
+}
+
+/// `intra_frame_mode_info` (§5.20.5.3).
 pub fn read_intra_frame_mode_info(
     sym: &mut SymbolDecoder<'_>,
     cdfs: &mut CdfSet,
@@ -296,16 +389,19 @@ pub fn read_intra_frame_mode_info(
         return Err(Error::Invalid("block size"));
     }
     let (bw, bh) = (block_width(b.mi_size), block_height(b.mi_size));
-    let skip_flag = false;
+    // `skip_flag` is only read for intra block copy; with `SegIdPreSkip` the segment id is read
+    // before it and sees 0.
+    let mut skip_flag = false;
     let mut segment = None;
     if f.seg.seg_id_pre_skip {
         segment = Some(read_intra_segment_id(sym, cdfs, &f.seg, &b.seg_neighbours, b.chroma_tree, b.colocated_segment_id, skip_flag)?);
     }
+    let mut use_intrabc = false;
     if f.allow_intrabc && !b.chroma_tree && bw <= MAX_BC_PALETTE_SIZE && bh <= MAX_BC_PALETTE_SIZE && b.mi_size != BLOCK_64X64 {
-        let use_intrabc = sym.read_symbol(cdfs.cdf_mut(&DEFAULT_INTRABC_CDF, &[b.intrabc_ctx.min(2)])?)? != 0;
-        if use_intrabc {
-            return Err(Error::Unsupported("intra block copy"));
-        }
+        use_intrabc = sym.read_symbol(cdfs.cdf_mut(&DEFAULT_INTRABC_CDF, &[b.intrabc_ctx.min(2)])?)? != 0;
+    }
+    if use_intrabc {
+        skip_flag = read_skip(sym, cdfs, b.ibc.skip_ctx, false)?;
     }
     let (segment_id, lossless) = match segment {
         Some(s) => s,
@@ -316,8 +412,27 @@ pub fn read_intra_frame_mode_info(
         use_gdf = read_gdf(sym, cdfs, &f.gdf, f.sb_size, b.mi_row, b.mi_col)?;
         cdef_idx = read_cdef(sym, cdfs, &f.cdef, skip_flag, b.cdef_unset, b.cdef_ctx)?;
         ccso_blk = read_ccso(sym, cdfs, &f.ccso, b.mi_row, b.mi_col, b.ccso_left_blk)?;
-        // `MiSize == SbSize && skip_flag` is false: `skip_flag` is 0 here.
-        current_q_index = read_delta_qindex(sym, cdfs, &f.delta_q, b.current_q_index, b.read_deltas)?;
+        let read_delta = b.read_deltas && !(b.mi_size == f.sb_size && skip_flag);
+        current_q_index = read_delta_qindex(sym, cdfs, &f.delta_q, b.current_q_index, read_delta)?;
+    }
+    if use_intrabc {
+        let ibc = read_intrabc_info(sym, cdfs, f, b)?;
+        let y = YModeRead { mode: YModeInfo { y_mode: DC_PRED, angle_delta: 0, joint_mode: DC_PRED }, fsc_mode: 0, mrl_index: 0, mrl_sec_index: 0 };
+        return Ok(IntraFrameModeInfo {
+            segment_id,
+            lossless,
+            skip_flag,
+            use_gdf,
+            cdef_idx,
+            ccso_blk,
+            current_q_index,
+            y,
+            uv: None,
+            cfl: None,
+            palette: Palette::default(),
+            dip: DipInfo::default(),
+            ibc: Some(ibc),
+        });
     }
     let allow_fsc = f.enable_idtx_intra && bw <= FSC_MAX && bh <= FSC_MAX;
     let y = if b.chroma_tree {
@@ -402,13 +517,15 @@ pub fn read_intra_frame_mode_info(
             },
         )?
     };
-    Ok(IntraFrameModeInfo { segment_id, lossless, skip_flag, use_gdf, cdef_idx, ccso_blk, current_q_index, y, uv, cfl, palette, dip })
+    Ok(IntraFrameModeInfo { segment_id, lossless, skip_flag, use_gdf, cdef_idx, ccso_blk, current_q_index, y, uv, cfl, palette, dip, ibc: None })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::block_tables::{BLOCK_16X16, BLOCK_128X128};
+    use crate::mv_stack::EmptyMvGrid;
+    use crate::seq_tools::DrlReorder;
 
     fn data() -> Vec<u8> {
         (0..160u32).map(|i| (i * 197 + 41) as u8).collect()
@@ -442,6 +559,18 @@ mod tests {
             enable_mrls: true,
             enable_dip: true,
             enable_idtx_intra: true,
+            ibc: IntrabcFrameParams {
+                force_integer_mv: false,
+                enable_bawp: true,
+                stack: IbcStackParams {
+                    mi_rows: 128,
+                    mi_cols: 128,
+                    sb_size: sb,
+                    drl_reorder: DrlReorder::Always,
+                    enable_refmvbank: true,
+                    max_bvp_drl_bits_minus_1: 1,
+                },
+            },
         }
     }
 
@@ -470,6 +599,7 @@ mod tests {
             neighbour_use_dip: 1,
             palette_above: &[],
             palette_left: &[],
+            ibc: IbcInputs { grid: &EmptyMvGrid, bank: &RefMvBank::EMPTY, skip_ctx: 1, morph_ctx: 0 },
         }
     }
 
@@ -599,9 +729,19 @@ mod tests {
                 match read_intra_frame_mode_info(&mut sym, &mut cdfs, &f, &b) {
                     Ok(m) => {
                         ok += 1;
+                        if let Some(ibc) = &m.ibc {
+                            intrabc += 1;
+                            assert!(!chroma_tree && m.uv.is_none() && m.palette.size == 0 && !m.dip.use_dip);
+                            assert_eq!(m.y.mode.y_mode, DC_PRED);
+                            assert!(ibc.ref_mv_idx <= f.ibc.stack.max_bvp_drl_bits_minus_1 + 1);
+                            assert!(ibc.mv.iter().all(|c| c.abs() <= 1 << 16));
+                            if ibc.intrabc_mode {
+                                assert_eq!(ibc.mv, ibc.pred_mv, "NEARMV has no difference");
+                            }
+                        }
                         assert!(usize::from(m.segment_id) < MAX_SEGMENTS);
                         assert!((1..=255).contains(&m.current_q_index) || chroma_tree);
-                        assert!(!m.skip_flag);
+                        assert!(!m.skip_flag || m.ibc.is_some());
                         assert!(m.cdef_idx.is_none_or(|c| u32::from(c) < 4));
                         if let Some(uv) = m.uv {
                             assert!(uv.uv_mode <= UV_CFL_PRED);
@@ -618,7 +758,6 @@ mod tests {
                             assert_eq!(m.palette.size, 0);
                         }
                     }
-                    Err(Error::Unsupported("intra block copy")) => intrabc += 1,
                     Err(Error::Invalid(_)) => {}
                     Err(e) => panic!("{e:?}"),
                 }
@@ -626,6 +765,48 @@ mod tests {
         }
         assert!(ok > 100, "only {ok} blocks parsed");
         assert!(intrabc > 0, "the intra block copy branch was never reached");
+    }
+
+    #[derive(Debug)]
+    struct LeftNeighbour;
+
+    impl MvGrid for LeftNeighbour {
+        fn cell(&self, row: i32, col: i32) -> Option<crate::mv_stack::MvCell> {
+            // one 16x16 intra block copy block at rows 8..12, columns 4..8
+            ((8..12).contains(&row) && (4..8).contains(&col)).then_some(crate::mv_stack::MvCell {
+                is_inter: true,
+                ref_frame: [crate::mv_stack::INTRA_FRAME, crate::mv_stack::NONE],
+                mv: [[-40, -96], [0; 2]],
+                mi_col_base: 4,
+            })
+        }
+    }
+
+    #[test]
+    fn intrabc_block_predicts_from_the_neighbour_and_reads_its_own_skip_flag() {
+        let d = data();
+        let (mut found, mut skipped) = (0, 0);
+        for seed in 0..64usize {
+            let mut sym = SymbolDecoder::new(&d[seed % 48..], false).unwrap();
+            let mut cdfs = CdfSet::new(100);
+            let mut f = frame(BLOCK_128X128);
+            f.seg.segmentation_enabled = false;
+            f.ibc.force_integer_mv = seed % 2 == 0;
+            let mut b = block(BLOCK_16X16, false, 8, 8);
+            b.ibc.grid = &LeftNeighbour;
+            if let Ok(m) = read_intra_frame_mode_info(&mut sym, &mut cdfs, &f, &b)
+                && let Some(ibc) = m.ibc
+            {
+                found += 1;
+                skipped += usize::from(m.skip_flag);
+                assert_eq!(ibc.stack.mvs[0], [-40, -96], "the left block is the first candidate");
+                assert_eq!(ibc.mv_precision, if f.ibc.force_integer_mv { MV_PRECISION_ONE_PEL } else { ibc.mv_precision });
+                if ibc.intrabc_mode {
+                    assert_eq!(ibc.mv, ibc.stack.mvs[ibc.ref_mv_idx as usize]);
+                }
+            }
+        }
+        assert!(found > 5 && skipped > 0, "found {found}, skipped {skipped}");
     }
 
     #[test]
