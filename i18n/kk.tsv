@@ -6719,3 +6719,16 @@ export.summary	Low	төмен
 	{provider}, revision {revision}, {file}	{provider}, нұсқа {revision}, {file}
 	{provider}, revision {revision}	{provider}, нұсқа {revision}
 	Ticked attributes are removed.	Белгіленген атрибуттар жойылады.
+	Three-Way Color Corrector	Үш бағытты түс түзеткіш
+	Tonal Range	Тондық ауқым
+	Shadow Hue	Көлеңкелер: Реңк
+	Shadow Balance	Көлеңкелер: Баланс
+	Shadow Level	Көлеңкелер: Деңгей
+	Shadow Softness	Көлеңкелер: Жұмсақтық
+	Midtone Hue	Орта реңктер: Реңк
+	Midtone Balance	Орта реңктер: Баланс
+	Midtone Level	Орта реңктер: Деңгей
+	Highlight Hue	Ашық аймақтар: Реңк
+	Highlight Balance	Ашық аймақтар: Баланс
+	Highlight Level	Ашық аймақтар: Деңгей
+	Highlight Softness	Ашық аймақтар: Жұмсақтық

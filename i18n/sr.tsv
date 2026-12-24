@@ -6717,3 +6717,16 @@ export.summary	Low	низак
 	{provider}, revision {revision}, {file}	{provider}, ревизија {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизија {revision}
 	Ticked attributes are removed.	Означени атрибути се уклањају.
+	Three-Way Color Corrector	Тросмерни коректор боја
+	Tonal Range	Тонски опсег
+	Shadow Hue	Сенке: Нијанса
+	Shadow Balance	Сенке: Баланс
+	Shadow Level	Сенке: Ниво
+	Shadow Softness	Сенке: Мекоћа
+	Midtone Hue	Средњи тонови: Нијанса
+	Midtone Balance	Средњи тонови: Баланс
+	Midtone Level	Средњи тонови: Ниво
+	Highlight Hue	Светли тонови: Нијанса
+	Highlight Balance	Светли тонови: Баланс
+	Highlight Level	Светли тонови: Ниво
+	Highlight Softness	Светли тонови: Мекоћа

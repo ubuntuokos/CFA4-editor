@@ -6716,3 +6716,16 @@ export.summary	Low	低
 	{provider}, revision {revision}, {file}	{provider}，修訂版 {revision}，{file}
 	{provider}, revision {revision}	{provider}，修訂版 {revision}
 	Ticked attributes are removed.	勾選的屬性會被移除。
+	Three-Way Color Corrector	三向色彩校正器
+	Tonal Range	色調範圍
+	Shadow Hue	陰影：色相
+	Shadow Balance	陰影：平衡
+	Shadow Level	陰影：位準
+	Shadow Softness	陰影：柔和度
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：平衡
+	Midtone Level	中間調：位準
+	Highlight Hue	亮部：色相
+	Highlight Balance	亮部：平衡
+	Highlight Level	亮部：位準
+	Highlight Softness	亮部：柔和度

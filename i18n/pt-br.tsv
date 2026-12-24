@@ -6727,3 +6727,16 @@
 	{provider}, revision {revision}, {file}	{provider}, revisão {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisão {revision}
 	Ticked attributes are removed.	Os atributos marcados são removidos.
+	Three-Way Color Corrector	Corretor de cores de três vias
+	Tonal Range	Faixa tonal
+	Shadow Hue	Sombras: Matiz
+	Shadow Balance	Sombras: Balanço
+	Shadow Level	Sombras: Nível
+	Shadow Softness	Sombras: Suavidade
+	Midtone Hue	Meios-tons: Matiz
+	Midtone Balance	Meios-tons: Balanço
+	Midtone Level	Meios-tons: Nível
+	Highlight Hue	Realces: Matiz
+	Highlight Balance	Realces: Balanço
+	Highlight Level	Realces: Nível
+	Highlight Softness	Realces: Suavidade

@@ -6720,3 +6720,16 @@ export.summary	Low	დაბალი
 	{provider}, revision {revision}, {file}	{provider}, რევიზია {revision}, {file}
 	{provider}, revision {revision}	{provider}, რევიზია {revision}
 	Ticked attributes are removed.	მონიშნული ატრიბუტები წაიშლება.
+	Three-Way Color Corrector	სამმხრივი ფერის კორექტორი
+	Tonal Range	ტონალური დიაპაზონი
+	Shadow Hue	ჩრდილები: ფერის ტონი
+	Shadow Balance	ჩრდილები: ბალანსი
+	Shadow Level	ჩრდილები: დონე
+	Shadow Softness	ჩრდილები: სირბილე
+	Midtone Hue	შუა ტონები: ფერის ტონი
+	Midtone Balance	შუა ტონები: ბალანსი
+	Midtone Level	შუა ტონები: დონე
+	Highlight Hue	ნათელი ტონები: ფერის ტონი
+	Highlight Balance	ნათელი ტონები: ბალანსი
+	Highlight Level	ნათელი ტონები: დონე
+	Highlight Softness	ნათელი ტონები: სირბილე

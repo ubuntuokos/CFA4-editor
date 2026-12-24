@@ -6717,3 +6717,16 @@ export.summary	Low	thấp
 	{provider}, revision {revision}, {file}	{provider}, phiên bản {revision}, {file}
 	{provider}, revision {revision}	{provider}, phiên bản {revision}
 	Ticked attributes are removed.	Các thuộc tính được đánh dấu sẽ bị xóa.
+	Three-Way Color Corrector	Trình chỉnh màu ba hướng
+	Tonal Range	Dải tông màu
+	Shadow Hue	Vùng tối: Sắc độ
+	Shadow Balance	Vùng tối: Cân bằng
+	Shadow Level	Vùng tối: Mức
+	Shadow Softness	Vùng tối: Độ mềm
+	Midtone Hue	Tông trung gian: Sắc độ
+	Midtone Balance	Tông trung gian: Cân bằng
+	Midtone Level	Tông trung gian: Mức
+	Highlight Hue	Vùng sáng: Sắc độ
+	Highlight Balance	Vùng sáng: Cân bằng
+	Highlight Level	Vùng sáng: Mức
+	Highlight Softness	Vùng sáng: Độ mềm

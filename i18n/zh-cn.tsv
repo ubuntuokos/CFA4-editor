@@ -6697,3 +6697,17 @@
 	{provider}, revision {revision}, {file}	{provider}，修订版 {revision}，{file}
 	{provider}, revision {revision}	{provider}，修订版 {revision}
 	Ticked attributes are removed.	勾选的属性将被移除。
+	Three-Way Color Corrector	三向颜色校正器
+	Tonal Range	色调范围
+	Shadow Hue	阴影：色相
+	Shadow Balance	阴影：平衡
+	Shadow Level	阴影：级别
+	Shadow Softness	阴影：柔和度
+	Shadow Threshold	阴影：阈值
+	Midtone Hue	中间调：色相
+	Midtone Balance	中间调：平衡
+	Midtone Level	中间调：级别
+	Highlight Hue	高光：色相
+	Highlight Balance	高光：平衡
+	Highlight Level	高光：级别
+	Highlight Softness	高光：柔和度

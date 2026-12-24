@@ -6724,3 +6724,16 @@
 	{provider}, revision {revision}, {file}	{provider}, Revision {revision}, {file}
 	{provider}, revision {revision}	{provider}, Revision {revision}
 	Ticked attributes are removed.	Angehakte Attribute werden entfernt.
+	Three-Way Color Corrector	Dreiwege-Farbkorrektur
+	Tonal Range	Tonwertbereich
+	Shadow Hue	Tiefen: Farbton
+	Shadow Balance	Tiefen: Balance
+	Shadow Level	Tiefen: Pegel
+	Shadow Softness	Tiefen: Weichheit
+	Midtone Hue	Mitteltöne: Farbton
+	Midtone Balance	Mitteltöne: Balance
+	Midtone Level	Mitteltöne: Pegel
+	Highlight Hue	Lichter: Farbton
+	Highlight Balance	Lichter: Balance
+	Highlight Level	Lichter: Pegel
+	Highlight Softness	Lichter: Weichheit

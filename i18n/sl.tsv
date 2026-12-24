@@ -6720,3 +6720,16 @@ export.summary	Low	nizka
 	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
 	{provider}, revision {revision}	{provider}, revizija {revision}
 	Ticked attributes are removed.	Označeni atributi se odstranijo.
+	Three-Way Color Corrector	Tripotni barvni korektor
+	Tonal Range	Tonski razpon
+	Shadow Hue	Sence: Odtenek
+	Shadow Balance	Sence: Ravnovesje
+	Shadow Level	Sence: Raven
+	Shadow Softness	Sence: Mehkoba
+	Midtone Hue	Srednji toni: Odtenek
+	Midtone Balance	Srednji toni: Ravnovesje
+	Midtone Level	Srednji toni: Raven
+	Highlight Hue	Svetli deli: Odtenek
+	Highlight Balance	Svetli deli: Ravnovesje
+	Highlight Level	Svetli deli: Raven
+	Highlight Softness	Svetli deli: Mehkoba

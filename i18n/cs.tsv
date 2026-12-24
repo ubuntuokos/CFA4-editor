@@ -6717,3 +6717,16 @@ export.summary	Low	nízká
 	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
 	{provider}, revision {revision}	{provider}, revize {revision}
 	Ticked attributes are removed.	Zaškrtnuté atributy se odstraní.
+	Three-Way Color Corrector	Třícestná korekce barev
+	Tonal Range	Tónový rozsah
+	Shadow Hue	Stíny: Odstín
+	Shadow Balance	Stíny: Vyvážení
+	Shadow Level	Stíny: Úroveň
+	Shadow Softness	Stíny: Měkkost
+	Midtone Hue	Střední tóny: Odstín
+	Midtone Balance	Střední tóny: Vyvážení
+	Midtone Level	Střední tóny: Úroveň
+	Highlight Hue	Světla: Odstín
+	Highlight Balance	Světla: Vyvážení
+	Highlight Level	Světla: Úroveň
+	Highlight Softness	Světla: Měkkost

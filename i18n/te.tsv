@@ -6662,3 +6662,17 @@ export.summary	Low	తక్కువ
 	{provider}, revision {revision}, {file}	{provider}, సవరణ {revision}, {file}
 	{provider}, revision {revision}	{provider}, సవరణ {revision}
 	Ticked attributes are removed.	టిక్ చేసిన లక్షణాలు తీసివేయబడతాయి.
+	Three-Way Color Corrector	మూడు-మార్గాల రంగు సవరణ
+	Tonal Range	టోనల్ పరిధి
+	Shadow Hue	నీడలు: హ్యూ
+	Shadow Balance	నీడలు: బ్యాలెన్స్
+	Shadow Level	నీడలు: స్థాయి
+	Shadow Softness	నీడలు: మెత్తదనం
+	Shadow Threshold	నీడలు: థ్రెషోల్డ్
+	Midtone Hue	మిడ్‌టోన్స్: హ్యూ
+	Midtone Balance	మిడ్‌టోన్స్: బ్యాలెన్స్
+	Midtone Level	మిడ్‌టోన్స్: స్థాయి
+	Highlight Hue	హైలైట్స్: హ్యూ
+	Highlight Balance	హైలైట్స్: బ్యాలెన్స్
+	Highlight Level	హైలైట్స్: స్థాయి
+	Highlight Softness	హైలైట్స్: మెత్తదనం

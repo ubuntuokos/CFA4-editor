@@ -6718,3 +6718,16 @@ export.summary	Low	düşük
 	{provider}, revision {revision}, {file}	{provider}, sürüm {revision}, {file}
 	{provider}, revision {revision}	{provider}, sürüm {revision}
 	Ticked attributes are removed.	İşaretli öznitelikler kaldırılır.
+	Three-Way Color Corrector	Üç Yönlü Renk Düzeltici
+	Tonal Range	Ton Aralığı
+	Shadow Hue	Gölgeler: Renk Tonu
+	Shadow Balance	Gölgeler: Denge
+	Shadow Level	Gölgeler: Seviye
+	Shadow Softness	Gölgeler: Yumuşaklık
+	Midtone Hue	Orta tonlar: Renk Tonu
+	Midtone Balance	Orta tonlar: Denge
+	Midtone Level	Orta tonlar: Seviye
+	Highlight Hue	Parlak Tonlar: Renk Tonu
+	Highlight Balance	Parlak Tonlar: Denge
+	Highlight Level	Parlak Tonlar: Seviye
+	Highlight Softness	Parlak Tonlar: Yumuşaklık

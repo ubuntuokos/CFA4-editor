@@ -6719,3 +6719,16 @@ export.summary	Low	lav
 	{provider}, revision {revision}, {file}	{provider}, udgave {revision}, {file}
 	{provider}, revision {revision}	{provider}, udgave {revision}
 	Ticked attributes are removed.	Markerede attributter fjernes.
+	Three-Way Color Corrector	Trevejs farvekorrektion
+	Tonal Range	Toneområde
+	Shadow Hue	Skygger: Farvetone
+	Shadow Balance	Skygger: Balance
+	Shadow Level	Skygger: Niveau
+	Shadow Softness	Skygger: Blødhed
+	Midtone Hue	Mellemtoner: Farvetone
+	Midtone Balance	Mellemtoner: Balance
+	Midtone Level	Mellemtoner: Niveau
+	Highlight Hue	Højlys: Farvetone
+	Highlight Balance	Højlys: Balance
+	Highlight Level	Højlys: Niveau
+	Highlight Softness	Højlys: Blødhed

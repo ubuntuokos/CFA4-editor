@@ -6720,3 +6720,16 @@ export.summary	Low	žema
 	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
 	{provider}, revision {revision}	{provider}, versija {revision}
 	Ticked attributes are removed.	Pažymėti atributai pašalinami.
+	Three-Way Color Corrector	Trijų krypčių spalvų korektorius
+	Tonal Range	Tonų diapazonas
+	Shadow Hue	Šešėliai: Atspalvis
+	Shadow Balance	Šešėliai: Balansas
+	Shadow Level	Šešėliai: Lygis
+	Shadow Softness	Šešėliai: Švelnumas
+	Midtone Hue	Vidutiniai tonai: Atspalvis
+	Midtone Balance	Vidutiniai tonai: Balansas
+	Midtone Level	Vidutiniai tonai: Lygis
+	Highlight Hue	Šviesiosios sritys: Atspalvis
+	Highlight Balance	Šviesiosios sritys: Balansas
+	Highlight Level	Šviesiosios sritys: Lygis
+	Highlight Softness	Šviesiosios sritys: Švelnumas

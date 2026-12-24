@@ -6700,3 +6700,16 @@
 	{provider}, revision {revision}, {file}	{provider}, ревізія {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревізія {revision}
 	Ticked attributes are removed.	Позначені атрибути видаляються.
+	Three-Way Color Corrector	Трисмуговий коректор кольору
+	Tonal Range	Тональний діапазон
+	Shadow Hue	Тіні: Відтінок
+	Shadow Balance	Тіні: Баланс
+	Shadow Level	Тіні: Рівень
+	Shadow Softness	Тіні: М'якість
+	Midtone Hue	Середні тони: Відтінок
+	Midtone Balance	Середні тони: Баланс
+	Midtone Level	Середні тони: Рівень
+	Highlight Hue	Світлі ділянки: Відтінок
+	Highlight Balance	Світлі ділянки: Баланс
+	Highlight Level	Світлі ділянки: Рівень
+	Highlight Softness	Світлі ділянки: М'якість

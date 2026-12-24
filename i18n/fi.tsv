@@ -6719,3 +6719,16 @@ export.summary	Low	matala
 	{provider}, revision {revision}, {file}	{provider}, versio {revision}, {file}
 	{provider}, revision {revision}	{provider}, versio {revision}
 	Ticked attributes are removed.	Valitut määritteet poistetaan.
+	Three-Way Color Corrector	Kolmitievärikorjain
+	Tonal Range	Sävyalue
+	Shadow Hue	Varjot: Sävy
+	Shadow Balance	Varjot: Tasapaino
+	Shadow Level	Varjot: Taso
+	Shadow Softness	Varjot: Pehmeys
+	Midtone Hue	Keskisävyt: Sävy
+	Midtone Balance	Keskisävyt: Tasapaino
+	Midtone Level	Keskisävyt: Taso
+	Highlight Hue	Kohokohdat: Sävy
+	Highlight Balance	Kohokohdat: Tasapaino
+	Highlight Level	Kohokohdat: Taso
+	Highlight Softness	Kohokohdat: Pehmeys

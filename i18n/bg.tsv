@@ -6720,3 +6720,16 @@ export.summary	Low	ниско
 	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизия {revision}
 	Ticked attributes are removed.	Отметнатите атрибути се премахват.
+	Three-Way Color Corrector	Трипътен цветен коректор
+	Tonal Range	Тонален диапазон
+	Shadow Hue	Сенки: Оттенък
+	Shadow Balance	Сенки: Баланс
+	Shadow Level	Сенки: Ниво
+	Shadow Softness	Сенки: Мекота
+	Midtone Hue	Средни тонове: Оттенък
+	Midtone Balance	Средни тонове: Баланс
+	Midtone Level	Средни тонове: Ниво
+	Highlight Hue	Светли тонове: Оттенък
+	Highlight Balance	Светли тонове: Баланс
+	Highlight Level	Светли тонове: Ниво
+	Highlight Softness	Светли тонове: Мекота

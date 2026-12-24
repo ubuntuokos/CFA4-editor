@@ -6711,3 +6711,16 @@
 	{provider}, revision {revision}, {file}	{provider}, 리비전 {revision}, {file}
 	{provider}, revision {revision}	{provider}, 리비전 {revision}
 	Ticked attributes are removed.	선택한 속성은 제거됩니다.
+	Three-Way Color Corrector	3방향 색상 교정
+	Tonal Range	톤 범위
+	Shadow Hue	어두운 영역: 색조
+	Shadow Balance	어두운 영역: 밸런스
+	Shadow Level	어두운 영역: 레벨
+	Shadow Softness	어두운 영역: 부드러움
+	Midtone Hue	중간 톤: 색조
+	Midtone Balance	중간 톤: 밸런스
+	Midtone Level	중간 톤: 레벨
+	Highlight Hue	밝은 영역: 색조
+	Highlight Balance	밝은 영역: 밸런스
+	Highlight Level	밝은 영역: 레벨
+	Highlight Softness	밝은 영역: 부드러움

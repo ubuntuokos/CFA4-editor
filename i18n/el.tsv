@@ -6719,3 +6719,16 @@ export.summary	Low	χαμηλή
 	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
 	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}
 	Ticked attributes are removed.	Τα επιλεγμένα χαρακτηριστικά αφαιρούνται.
+	Three-Way Color Corrector	Διορθωτής χρώματος τριών κατευθύνσεων
+	Tonal Range	Τονικό εύρος
+	Shadow Hue	Σκιές: Απόχρωση
+	Shadow Balance	Σκιές: Ισορροπία
+	Shadow Level	Σκιές: Στάθμη
+	Shadow Softness	Σκιές: Απαλότητα
+	Midtone Hue	Μεσαίοι τόνοι: Απόχρωση
+	Midtone Balance	Μεσαίοι τόνοι: Ισορροπία
+	Midtone Level	Μεσαίοι τόνοι: Στάθμη
+	Highlight Hue	Φωτεινές περιοχές: Απόχρωση
+	Highlight Balance	Φωτεινές περιοχές: Ισορροπία
+	Highlight Level	Φωτεινές περιοχές: Στάθμη
+	Highlight Softness	Φωτεινές περιοχές: Απαλότητα

@@ -6951,3 +6951,16 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{provider}, revision {revision}, {file}	{provider}, {revision}. revízió, {file}
 	{provider}, revision {revision}	{provider}, {revision}. revízió
 	Ticked attributes are removed.	A bejelölt attribútumok törlődnek.
+	Three-Way Color Corrector	Háromutas színkorrektor
+	Tonal Range	Tónustartomány
+	Shadow Hue	Árnyékok: Színárnyalat
+	Shadow Balance	Árnyékok: Egyensúly
+	Shadow Level	Árnyékok: Szint
+	Shadow Softness	Árnyékok: Lágyság
+	Midtone Hue	Középtónusok: Színárnyalat
+	Midtone Balance	Középtónusok: Egyensúly
+	Midtone Level	Középtónusok: Szint
+	Highlight Hue	Csúcsfények: Színárnyalat
+	Highlight Balance	Csúcsfények: Egyensúly
+	Highlight Level	Csúcsfények: Szint
+	Highlight Softness	Csúcsfények: Lágyság

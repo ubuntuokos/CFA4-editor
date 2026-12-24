@@ -6725,3 +6725,16 @@
 	{provider}, revision {revision}, {file}	{provider}, revisi {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisi {revision}
 	Ticked attributes are removed.	Atribut yang dicentang akan dihapus.
+	Three-Way Color Corrector	Korektor Warna Tiga Arah
+	Tonal Range	Rentang Tonal
+	Shadow Hue	Bayangan: Hue
+	Shadow Balance	Bayangan: Keseimbangan
+	Shadow Level	Bayangan: Level
+	Shadow Softness	Bayangan: Kelembutan
+	Midtone Hue	Nada Tengah: Hue
+	Midtone Balance	Nada Tengah: Keseimbangan
+	Midtone Level	Nada Tengah: Level
+	Highlight Hue	Sorotan: Hue
+	Highlight Balance	Sorotan: Keseimbangan
+	Highlight Level	Sorotan: Level
+	Highlight Softness	Sorotan: Kelembutan
