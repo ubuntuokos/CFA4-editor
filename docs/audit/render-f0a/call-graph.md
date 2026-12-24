@@ -1204,7 +1204,7 @@ A többi 886 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (25)
+### Szín (26)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1224,6 +1224,7 @@ A többi 886 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `settings.rs` | struct | `LabelColor` |
 | `cfa4-engine` | `surface_feedback.rs` | enum | `TallyColor` |
 | `cfa4-export` | `lib.rs` | struct | `ColorSignal` |
+| `cfa4-frame` | `side.rs` | enum | `DynamicHdr` |
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
 | `cfa4-gpu` | `transfer/device.rs` | struct | `TransferDevice` |
 | `cfa4-gpu` | `transfer/mod.rs` | trait | `GpuTransfer` |
