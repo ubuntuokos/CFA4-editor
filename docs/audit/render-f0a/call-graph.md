@@ -366,7 +366,7 @@ graph LR
 | `cfa4-engine/multicam.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/narration.rs` | `cfa4-audio-dsp` | `resample` |
 | `cfa4-engine/narration.rs` | `cfa4-export` | `Progress`, `Report` |
-| `cfa4-engine/narration.rs` | `cfa4-project` | `ClipId` |
+| `cfa4-engine/narration.rs` | `cfa4-project` | `CaptionFormat`, `TrackItem` |
 | `cfa4-engine/narration.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/objects.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-engine/objects.rs` | `cfa4-project` | `ClipId`, `ItemId`, `object` |
@@ -1036,7 +1036,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 886 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 888 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 

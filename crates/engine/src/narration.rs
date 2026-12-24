@@ -30,7 +30,8 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use serde_json::{Value, json};
 
-use cfa4_project::{ClipId, ItemId, ItemKind, MediaRef, Narration, TrackId, TrackKind, VocalPitch};
+use cfa4_edit::transcript::{CaptionRules, SeqWord, blocks_to_captions, caption_blocks};
+use cfa4_project::{CaptionFormat, CaptionTrack, ClipId, ItemId, ItemKind, MediaRef, Narration, NarrationCue, NarrationWord, TrackId, TrackKind, VocalPitch};
 use cfa4_time::{Tick, TimeRange};
 use cfa4_tts as tts;
 
@@ -83,7 +84,9 @@ fn settings(cmd: &str, p: &Value, base: Option<&Narration>) -> Result<Narration>
         Some(v) => v.as_f64().ok_or_else(|| bad(cmd, "`pace` must be a number"))?,
         None => base.map_or(1.0, |b| b.pace),
     };
-    let n = Narration { text, language: info.language.to_string(), voice, pitch, pace, speech_duration: Tick::ZERO };
+    // a repeated or surplus cue is reported before synthesis
+    tts::script::strip_cues(&text).map_err(|e| bad(cmd, e))?;
+    let n = Narration { text, language: info.language.to_string(), voice, pitch, pace, speech_duration: Tick::ZERO, words: Vec::new(), cues: Vec::new() };
     n.check().map_err(|e| bad(cmd, e))?;
     Ok(n)
 }
@@ -134,6 +137,13 @@ fn to_sequence_audio(s: &Session, audio: &tts::Audio) -> (Vec<f32>, u32) {
     }
     let planar = cfa4_audio_dsp::resample::resample_planar(std::slice::from_ref(&audio.samples), from, to);
     (planar.into_iter().next().unwrap_or_default(), to)
+}
+
+/// Keep the voice's word and cue times in media time (resampling keeps seconds).
+fn set_timing(n: &mut Narration, audio: &tts::Audio) {
+    let at = |sample: usize| Tick::from_units(sample as i64, i64::from(audio.sample_rate.max(1)));
+    n.words = audio.words.iter().map(|w| NarrationWord { text: w.text.clone(), start: at(w.start), end: at(w.end) }).collect();
+    n.cues = audio.cues.iter().map(|c| NarrationCue { name: c.name.clone(), at: at(c.at) }).collect();
 }
 
 fn cache_put(c: &SynthCache, key: String, a: Arc<tts::Audio>) {
@@ -251,6 +261,7 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
     let (samples, rate) = to_sequence_audio(s, &audio);
     let dur = Tick::from_units(samples.len() as i64, i64::from(rate));
     n.speech_duration = dur;
+    set_timing(&mut n, &audio);
     let range = TimeRange::new(at, dur);
     let track = placement(s, p, range)?;
     let n0 = s.history.undo.len();
@@ -357,6 +368,7 @@ pub(crate) fn regenerate(s: &mut Session, cmd: &str, p: &Value, duration: Option
     let (mut samples, rate) = to_sequence_audio(s, &audio);
     let speech = samples.len();
     n.speech_duration = Tick::from_units(speech as i64, i64::from(rate));
+    set_timing(&mut n, &audio);
     // the clip keeps its length: pad the file with silence to what the clip plays
     let needed = needed_samples(clip_dur, speed, rate);
     if needed > samples.len() {
@@ -411,6 +423,70 @@ fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let n = s.project.narrations.get(&item).ok_or_else(|| bad(cmd, "not a narration"))?;
     Ok(json!({"item": item.0, "clip": clip, "narration": n}))
+}
+
+const CAPTIONS: &str = "captions.fromNarration";
+
+/// The narration's words as they are heard on the timeline through `clip` (trimmed-off words are
+/// left out).
+pub(crate) fn timeline_words(n: &Narration, it: &cfa4_project::TrackItem) -> Vec<SeqWord> {
+    let to_timeline = |m: Tick| it.start + Tick(((m - it.source_in).0 as f64 / it.speed).round() as i64);
+    n.words
+        .iter()
+        .enumerate()
+        .filter_map(|(index, w)| {
+            let (a, b) = (to_timeline(w.start), to_timeline(w.end.max(w.start)));
+            let middle = Tick(a.0.saturating_add(b.0.saturating_sub(a.0) / 2));
+            (middle >= it.start && middle < it.end()).then(|| SeqWord {
+                text: w.text.clone(),
+                start: a.max(it.start),
+                end: b.min(it.end()).max(a.max(it.start)),
+                clip: it.id,
+                item: it.item,
+                index,
+                track: 0,
+                speaker: None,
+                confidence: 1.0,
+            })
+        })
+        .collect()
+}
+
+/// A caption track with the narration's own script, timed by the voice (no speech recognition).
+fn captions_from_narration(s: &mut Session, p: &Value) -> Result<Value> {
+    let clip = target_clip(s, p).ok_or_else(|| bad(CAPTIONS, "select a narration clip (or pass `clip`)"))?;
+    let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+    let (_, it) = seq.find_item(clip).ok_or_else(|| bad(CAPTIONS, "no such clip"))?;
+    if it.reverse || it.frame_hold.is_some() || !(it.speed.is_finite() && it.speed > 0.0) {
+        return Err(bad(CAPTIONS, "a reversed or held clip has no captions"));
+    }
+    let n = s.project.narrations.get(&it.item).ok_or_else(|| bad(CAPTIONS, "the clip is not a narration"))?;
+    if n.words.is_empty() {
+        return Err(bad(CAPTIONS, "this narration has no word times: choose a natural voice and save it again"));
+    }
+    let words = timeline_words(n, it);
+    if words.is_empty() {
+        return Err(bad(CAPTIONS, "the clip is trimmed to silence"));
+    }
+    let d = CaptionRules::default();
+    let rules = CaptionRules {
+        max_chars: u64_p(p, "maxChars").map_or(d.max_chars, |n| n.clamp(1, 200) as usize),
+        lines: u64_p(p, "lines").map_or(d.lines, |n| n.clamp(1, 2) as usize),
+        ..d
+    };
+    let blocks = caption_blocks(&words, &rules, s.sequence_rate());
+    let format = str_p(p, "format").and_then(CaptionFormat::from_name).unwrap_or_default();
+    let name = str_p(p, "name").unwrap_or(BASE_NAME).to_string();
+    let count = blocks.len();
+    let track = s.edit_sequence("Create Captions from Narration", |q, ctx, st| {
+        let id = TrackId(ctx.alloc());
+        let mut t = CaptionTrack::new(id, name, format);
+        t.captions = blocks_to_captions(&blocks, ctx);
+        q.caption_tracks.insert(0, t);
+        st.caption_selection.clear();
+        Ok(id)
+    })?;
+    Ok(json!({"track": track.0, "captions": count}))
 }
 
 fn new_job(s: &mut Session, label: String) -> crate::Job {
@@ -561,6 +637,14 @@ pub fn commands() -> Vec<CommandSpec> {
             true,
         ),
         spec("tts.edit", "Edit Narration", r#"{"clip":id?,"text":str?,"voice":str?,"pitch":str?,"pace":f64?,"dir":str?}"#, has_narration_clip, edit, true),
+        spec(
+            CAPTIONS,
+            "Create Captions from Narration",
+            r#"{"clip":id?,"maxChars":n?,"lines":1|2?,"format":str?,"name":str?}"#,
+            has_narration_clip,
+            captions_from_narration,
+            true,
+        ),
         spec("tts.inspect", "Inspect Narration", r#"{"clip":id?,"item":id?}"#, always, inspect, false),
         spec(
             "tts.render",

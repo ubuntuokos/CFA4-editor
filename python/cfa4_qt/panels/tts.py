@@ -256,8 +256,12 @@ class TextToSpeechPanel(QWidget):
             f" QPushButton:disabled {{ background: {t.field_bg}; color: {t.text_faint}; }}"
         )
         self.save.clicked.connect(self._save)
+        self.captions = QPushButton(body)
+        self.captions.setObjectName("tts.createCaptions")
+        self.captions.clicked.connect(self._create_captions)
         foot.addWidget(self.preview, 1)
         foot.addWidget(self.save, 1)
+        foot.addWidget(self.captions, 1)
         v = QVBoxLayout(self)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(0)
@@ -577,6 +581,12 @@ class TextToSpeechPanel(QWidget):
         else:
             self.start("tts.create", p, False)
 
+    def _create_captions(self) -> None:
+        if self.loaded_from is not None:
+            self.engine.execute(
+                "captions.fromNarration", {"clip": self.loaded_from[0]}, on_error=lambda m: self.status.emit(m)
+            )
+
     def _ask_download(self) -> None:
         self.confirm_download = True
         self.download_error = ""
@@ -737,3 +747,6 @@ class TextToSpeechPanel(QWidget):
         self.preview.setEnabled(self.can_say())
         self.save.setText("+  " + (tr("Save") if self.loaded_from is not None else tr("Add to timeline")))
         self.save.setEnabled(self.can_say() and self.has_sequence)
+        self.captions.setText(tr("Create captions"))
+        self.captions.setVisible(self.loaded_from is not None)
+        self.captions.setEnabled(self.pending is None and self.has_sequence)
