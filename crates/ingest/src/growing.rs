@@ -5,10 +5,48 @@
 use std::sync::Arc;
 
 use cfa4_frame::{AudioBuffer, VideoFrame};
-use cfa4_media::{FrameRequest, MediaError, MediaInfo, MediaSource, Result};
+use cfa4_media::{FrameRequest, MediaError, MediaInfo, MediaSource, ObjectAudio, Result, SharedSource};
 use cfa4_time::Tick;
 
 use crate::contract::SharedExtent;
+
+/// A [`SharedSource`] as a concrete type, so [`GrowingSource`] can wrap what the media pool holds.
+pub struct Shared(pub SharedSource);
+
+impl MediaSource for Shared {
+    fn info(&self) -> &MediaInfo {
+        self.0.info()
+    }
+    fn video_frame(&self, req: FrameRequest) -> Result<Arc<VideoFrame>> {
+        self.0.video_frame(req)
+    }
+    fn audio(&self, start: i64, frames: usize, sample_rate: u32) -> Result<AudioBuffer> {
+        self.0.audio(start, frames, sample_rate)
+    }
+    fn audio_stream(&self, stream: usize, start: i64, frames: usize, sample_rate: u32) -> Result<AudioBuffer> {
+        self.0.audio_stream(stream, start, frames, sample_rate)
+    }
+    fn carrier(&self) -> Option<SharedSource> {
+        self.0.carrier()
+    }
+    fn set_dnx_conventions(&self, ffmpeg: Option<bool>) {
+        self.0.set_dnx_conventions(ffmpeg);
+    }
+    fn dnx_ffmpeg_detected(&self) -> Option<bool> {
+        self.0.dnx_ffmpeg_detected()
+    }
+    fn missing_keys(&self) -> Vec<String> {
+        self.0.missing_keys()
+    }
+    fn object_audio(&self, start: i64, frames: usize) -> Option<Result<ObjectAudio>> {
+        self.0.object_audio(start, frames)
+    }
+}
+
+/// `src` limited to what `extent` says is durable, as a source the media pool can hold.
+pub fn guard(src: SharedSource, extent: SharedExtent) -> SharedSource {
+    Arc::new(GrowingSource::new(Shared(src), extent))
+}
 
 /// `inner` limited to what `extent` says is durable.
 pub struct GrowingSource<S: MediaSource> {
@@ -49,6 +87,23 @@ impl<S: MediaSource> MediaSource for GrowingSource<S> {
             }
         }
         self.inner.audio_stream(stream, start, frames, sample_rate)
+    }
+
+    /// The Auro-3D carrier is the same file, so it is held to the same boundary.
+    fn carrier(&self) -> Option<SharedSource> {
+        self.inner.carrier().map(|c| guard(c, self.extent.clone()))
+    }
+    fn set_dnx_conventions(&self, ffmpeg: Option<bool>) {
+        self.inner.set_dnx_conventions(ffmpeg);
+    }
+    fn dnx_ffmpeg_detected(&self) -> Option<bool> {
+        self.inner.dnx_ffmpeg_detected()
+    }
+    fn missing_keys(&self) -> Vec<String> {
+        self.inner.missing_keys()
+    }
+    fn object_audio(&self, start: i64, frames: usize) -> Option<Result<ObjectAudio>> {
+        self.inner.object_audio(start, frames)
     }
 }
 

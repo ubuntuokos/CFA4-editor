@@ -692,6 +692,8 @@ pub struct Session {
     pub media_jobs: Vec<proxies::PendingJob>,
     /// Recordings of the ingest core (`ingest.*`; plan CFA4-TV-INGEST-RUNDOWN-001), memory only.
     pub ingest: ingest::IngestHub,
+    /// Files a recorder is still writing, and how much of each is durably on disk (`media_watch`).
+    pub growing: media_watch::GrowingFiles,
     /// Mask tracking jobs whose keyframes are still being written.
     pub mask_jobs: Vec<masks::PendingTrack>,
     /// Object tracking jobs whose samples are still being written.
@@ -842,6 +844,7 @@ impl Session {
             offline: Default::default(),
             media_jobs: Vec::new(),
             ingest: Default::default(),
+            growing: Default::default(),
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
             scene_jobs: Vec::new(),
