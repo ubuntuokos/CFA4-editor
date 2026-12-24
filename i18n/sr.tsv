@@ -6691,3 +6691,7 @@ export.summary	Low	низак
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: одступање сата {ppm} ppm, {ms} ms током {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: одступање није стално (око {times} s), па се не исправља аутоматски
 	Analyzing audio…	Анализа звука…
+	Low priority	Низак приоритет
+	High priority	Висок приоритет
+	Move earlier in the queue	Помери напред у реду
+	Move later in the queue	Помери назад у реду

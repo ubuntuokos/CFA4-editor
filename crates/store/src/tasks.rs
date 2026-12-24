@@ -344,6 +344,10 @@ impl TaskStore {
     pub async fn unblock(&self, id: &str, expected_version: u64, request: cfa4_tasks::Request, now: UtcMs) -> Result<(), StoreError> {
         self.one(id, None, |q, _| q.unblock(id, expected_version, request, now)).await
     }
+
+    pub async fn set_priority(&self, id: &str, expected_version: u64, priority: Priority) -> Result<(), StoreError> {
+        self.one(id, None, |q, _| q.set_priority(id, expected_version, priority)).await
+    }
 }
 
 fn start_at(t: &Task) -> Option<i64> {

@@ -6691,3 +6691,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva dell’orologio {ppm} ppm, {ms} ms in {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva non è costante (intorno a {times} s), quindi non viene corretta automaticamente
 	Analyzing audio…	Analisi dell’audio…
+	Low priority	Priorità bassa
+	High priority	Priorità alta
+	Move earlier in the queue	Sposta avanti nella coda
+	Move later in the queue	Sposta indietro nella coda

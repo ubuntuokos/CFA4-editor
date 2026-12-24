@@ -199,3 +199,28 @@ def test_a_job_the_engine_can_hold_gets_a_pause_and_a_resume_button(app: Any) ->
         assert button is not None, name
         button.click()
     assert sent == [("render.pause", {"job": 1}), ("render.resume", {"job": 2})]
+
+
+def test_a_task_that_has_not_started_can_move_earlier_or_later(app: Any) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    task = {"id": "job-2", "state": "waiting", "class": "background", "priority": "normal", "version": 3, "waitingFor": ["not enough memory"]}
+    panel.set_source("queue", tm.task_rows([task]))
+    earlier = panel.findChild(QtWidgets.QToolButton, "taskManager.task.job-2.earlier")
+    assert earlier is not None and panel.findChild(QtWidgets.QToolButton, "taskManager.task.job-2.later") is not None
+    earlier.click()
+    assert sent == [("tasks.setPriority", {"id": "job-2", "version": 3, "priority": "high"})]
+
+    # a newer version replaces the buttons, so a click never sends the old one
+    panel.set_source("queue", tm.task_rows([{**task, "priority": "high", "version": 4}]))
+    app.processEvents()
+    QtWidgets.QApplication.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+    assert panel.findChild(QtWidgets.QToolButton, "taskManager.task.job-2.earlier") is None, "already the highest"
+    later = panel.findChild(QtWidgets.QToolButton, "taskManager.task.job-2.later")
+    assert later is not None
+    later.click()
+    assert sent[-1] == ("tasks.setPriority", {"id": "job-2", "version": 4, "priority": "normal"})
+    assert "High priority" in child(panel.groups["queue"], 0).text(2)
+    assert tm.task_rows([{**task, "state": "running"}])[0]["actions"] == []

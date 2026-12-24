@@ -1960,6 +1960,18 @@ fn build() -> Vec<CommandSpec> {
         query!("jobs.list", "List Jobs", "{}", |s, _| Ok(Value::Array(s.jobs.iter().map(|j| crate::export_tools::job_json(s, j)).collect()))),
         // ACS-6: the CFA4 task queue the heavy work goes through (state, request, why it waits)
         query!("tasks.list", "List Tasks", "{}", |s, _| Ok(s.tasks.to_json())),
+        // CFA4-TASK-CONTROL-CENTER-001 T5: reorder a task that has not started, within its class
+        cmd!("tasks.setPriority", "Set Task Priority", [], None, r#"{"id":str,"version":u64,"priority":"low|normal|high"}"#, always, |s, p| {
+            const CMD: &str = "tasks.setPriority";
+            let id = str_p(p, "id").ok_or_else(|| bad(CMD, "need `id`"))?;
+            let version = u64_p(p, "version").ok_or_else(|| bad(CMD, "need `version` (from `tasks.list`)"))?;
+            let priority = str_p(p, "priority").ok_or_else(|| bad(CMD, "need `priority`"))?;
+            s.tasks.set_priority(id, version, priority).map_err(|e| bad(CMD, e))?;
+            // the owners collect what the step started
+            crate::background::pump(s);
+            crate::export_tools::pump_queue(s, false);
+            Ok(Value::Null)
+        }),
         // ACS-5: the user's decision on a task that has not started, e.g. after a missed start
         cmd!("tasks.decide", "Decide on a Task", [], None, r#"{"id":str,"action":"runNow|nextSlot|cancel"}"#, always, |s, p| {
             let id = str_p(p, "id").ok_or_else(|| bad("tasks.decide", "need `id`"))?;

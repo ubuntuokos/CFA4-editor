@@ -9,7 +9,7 @@
 
 use crate::manager::{Manager, Request};
 use crate::monitor::Monitor;
-use crate::queue::{NewTask, Queue, QueueConfig, QueueError, QueueEvent, State, Task, UtcMs};
+use crate::queue::{NewTask, Priority, Queue, QueueConfig, QueueError, QueueEvent, State, Task, UtcMs};
 use crate::resources::Snapshot;
 
 /// The queue operations the engine needs; the same set as the store's async `TaskBackend`.
@@ -29,6 +29,7 @@ pub trait QueueBackend: Send {
     fn resume(&mut self, id: &str, expected_version: u64, now: UtcMs) -> Result<(), QueueError>;
     fn reschedule(&mut self, id: &str, expected_version: u64, at: UtcMs, now: UtcMs) -> Result<(), QueueError>;
     fn unblock(&mut self, id: &str, expected_version: u64, request: Request, now: UtcMs) -> Result<(), QueueError>;
+    fn set_priority(&mut self, id: &str, expected_version: u64, priority: Priority) -> Result<(), QueueError>;
     /// Drop finished tasks older than `before`; says how many.
     fn prune(&mut self, before: UtcMs) -> Result<usize, QueueError>;
 }
@@ -77,6 +78,9 @@ impl QueueBackend for Queue {
     fn unblock(&mut self, id: &str, expected_version: u64, request: Request, now: UtcMs) -> Result<(), QueueError> {
         Queue::unblock(self, id, expected_version, request, now)
     }
+    fn set_priority(&mut self, id: &str, expected_version: u64, priority: Priority) -> Result<(), QueueError> {
+        Queue::set_priority(self, id, expected_version, priority)
+    }
     fn prune(&mut self, before: UtcMs) -> Result<usize, QueueError> {
         Ok(Queue::prune(self, before))
     }
@@ -86,7 +90,7 @@ impl QueueBackend for Queue {
 mod tests {
     use super::*;
     use crate::manager::Class;
-    use crate::queue::{MissedStart, Priority, StartMode};
+    use crate::queue::{MissedStart, StartMode};
 
     fn new(id: &str) -> NewTask {
         NewTask {
