@@ -76,8 +76,8 @@ pub use dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
 pub use dcp_out::DcpClosedText;
 pub use dcp_out::{
-    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, dcdm_code, dcp_content_kind, dcp_export_rate, dcp_isdcf_date, dcp_isdcf_name, dcp_language,
-    dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
+    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, MAX_DCP_EXTRA_SUBTITLES, dcdm_code, dcp_content_kind, dcp_export_rate,
+    dcp_extra_subtitle_languages, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
 };
 pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
 pub use hls_vtt::SubtitleTrack;
@@ -729,6 +729,13 @@ pub struct ExportSettings {
     /// DCP / IMF subtitle language, an RFC 5646 tag (empty = [`ExportSettings::dcp_language`]).
     #[serde(default)]
     pub dcp_subtitle_language: String,
+    /// DCP language versions (ISDCF-13): further subtitle languages, RFC 5646 tags. Each one takes
+    /// the enabled caption track of the sequence with that language and becomes a track file of its
+    /// own with its own `MainSubtitle` in the same reel; the first caption track and
+    /// [`ExportSettings::dcp_subtitle_language`] stay the package's primary subtitles, and the ISDCF
+    /// name does not change. Needs `dcp_subtitles`; at most [`crate::MAX_DCP_EXTRA_SUBTITLES`].
+    #[serde(default)]
+    pub dcp_extra_subtitle_languages: Vec<String>,
     /// DCP subtitle font: an OpenType / TrueType file embedded in the timed text track file
     /// (empty = the bundled Inter Regular, SIL OFL 1.1).
     #[serde(default)]
@@ -1129,6 +1136,7 @@ impl Default for ExportSettings {
             dcp_language: String::new(),
             dcp_subtitles: false,
             dcp_subtitle_language: String::new(),
+            dcp_extra_subtitle_languages: Vec::new(),
             dcp_subtitle_font: String::new(),
             dcp_subtitle_depth: None,
             dcp_closed_text: String::new(),
