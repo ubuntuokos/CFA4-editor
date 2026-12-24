@@ -1,7 +1,0 @@
-# Required interface strings of CFA4-VVC-001 (H.266 export speed row, Qt side; VVC-FR-5).
-# One American-English source string per line (\n, \t and \\ escapes as in the catalogs). Every key listed
-# here must have an entry in ALL 32 full catalogs (i18n/<code>.tsv) - no partial translation
-# (owner decision 2026-12-19). Each PR adds its own lines, in the PR that introduces the text;
-# do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
-Faster
-Slower

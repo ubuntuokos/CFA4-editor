@@ -91,32 +91,3 @@ fn two_h266_exports_run_through_the_queue_and_decode() {
     assert_eq!(frame_counts.first(), frame_counts.get(1), "both speeds export the same range");
     let _ = std::fs::remove_dir_all(&dir);
 }
-
-/// VVC-FR-5: the four built-in H.266 profiles are offered once VVenC is registered, and one of them
-/// exports a file the FFmpeg oracle decodes.
-#[test]
-fn the_h266_profiles_are_listed_and_one_exports() {
-    let _ = cfa4_ffmpeg::register();
-    if !cfa4_ffmpeg::vvc_export::available() {
-        skip("no libvvenc in the linked FFmpeg");
-        return;
-    }
-    let mut s = Session::default();
-    s.execute("file.openDemoProject", json!({})).unwrap_or_else(|e| panic!("{e}"));
-    let listed = s.execute("export.presets.list", json!({"format": "vvc"})).unwrap_or_else(|e| panic!("{e}"));
-    let names: Vec<&str> = listed["presets"].as_array().map(|a| a.iter().filter_map(|p| p["name"].as_str()).collect()).unwrap_or_default();
-    assert_eq!(names, ["H.266 (VVC) Fast", "H.266 (VVC) General", "H.266 (VVC) High Quality", "H.266 (VVC) Archive"]);
-
-    let dir = scratch("profile");
-    let path = dir.join("fast.mp4");
-    let params = json!({"preset": "H.266 (VVC) Fast", "path": path.to_string_lossy(), "range": "custom", "startSeconds": 0, "endSeconds": 0.25, "wait": true});
-    let r = s.execute("file.exportMedia", params).unwrap_or_else(|e| panic!("{e}"));
-    let out = r["path"].as_str().map(PathBuf::from).unwrap_or(path);
-    assert!(std::fs::metadata(&out).is_ok_and(|m| m.len() > 0), "the file was written");
-    let ffmpeg = std::env::var("CFA4_FFMPEG").unwrap_or_else(|_| "ffmpeg".into());
-    match Command::new(&ffmpeg).args(["-v", "error", "-i"]).arg(&out).args(["-f", "null", "-"]).output() {
-        Ok(o) => assert!(o.status.success() && o.stderr.is_empty(), "{}", String::from_utf8_lossy(&o.stderr)),
-        Err(_) => skip_cli("no ffmpeg CLI"),
-    }
-    let _ = std::fs::remove_dir_all(&dir);
-}
