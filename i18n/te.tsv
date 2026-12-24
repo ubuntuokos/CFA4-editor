@@ -6636,3 +6636,14 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	స్థానిక ఇన్ఫరెన్స్ రన్‌టైమ్ ఇన్‌స్టాల్ చేయబడలేదు.
+	The local inference runtime is not running. Turn it on first.	స్థానిక ఇన్ఫరెన్స్ రన్‌టైమ్ నడవడం లేదు. ముందుగా దాన్ని ఆన్ చేయండి.
+	Confirm the expert-use warning first.	ముందుగా నిపుణుల వినియోగ హెచ్చరికను నిర్ధారించండి.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	ఇన్ఫరెన్స్ ఇంజిన్ స్పందించలేదు లేదా ఆగిపోయింది. రన్‌టైమ్‌ను ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి.
+	The runtime does not support this model or this engine version.	ఈ మోడల్‌ను లేదా ఈ ఇంజిన్ వెర్షన్‌ను రన్‌టైమ్ సపోర్ట్ చేయదు.
+	The model files are missing or have changed. Check the model in the Model Manager.	మోడల్ ఫైళ్లు లేవు లేదా మారాయి. మోడల్ మేనేజర్‌లో మోడల్‌ను తనిఖీ చేయండి.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	ఈ మోడల్ లైసెన్స్‌ను ఇంకా అంగీకరించలేదు. మోడల్ మేనేజర్‌లో అంగీకరించండి.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	తగినంత మెమరీ లేదు, లేదా పరికరం బిజీగా ఉంది లేదా అందుబాటులో లేదు. తర్వాత మళ్లీ ప్రయత్నించండి లేదా చిన్న మోడల్‌ను ఎంచుకోండి.
+	The security policy refused the request.	భద్రతా విధానం అభ్యర్థనను తిరస్కరించింది.
+	The runtime could not complete the request. The details are in the diagnostics export.	రన్‌టైమ్ అభ్యర్థనను పూర్తి చేయలేకపోయింది. వివరాలు డయాగ్నస్టిక్స్ ఎగుమతిలో ఉన్నాయి.

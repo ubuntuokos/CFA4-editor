@@ -6693,3 +6693,14 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Жергілікті қорытынды орындау ортасы орнатылмаған.
+	The local inference runtime is not running. Turn it on first.	Жергілікті қорытынды орындау ортасы жұмыс істеп тұрған жоқ. Алдымен оны қосыңыз.
+	Confirm the expert-use warning first.	Алдымен сарапшыларға арналған ескертуді растаңыз.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Қорытынды қозғалтқышы жауап бермеді немесе тоқтап қалды. Орындау ортасын өшіріп, қайта қосыңыз.
+	The runtime does not support this model or this engine version.	Орындау ортасы бұл модельді немесе қозғалтқыштың бұл нұсқасын қолдамайды.
+	The model files are missing or have changed. Check the model in the Model Manager.	Модель файлдары жоқ немесе өзгерген. Модельді Модель менеджерінде тексеріңіз.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Бұл модельдің лицензиясы әлі қабылданбаған. Оны Модель менеджерінде қабылдаңыз.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Жады жеткіліксіз немесе құрылғы бос емес не қолжетімсіз. Кейінірек қайталап көріңіз немесе кішірек модельді таңдаңыз.
+	The security policy refused the request.	Қауіпсіздік саясаты сұрауды қабылдамады.
+	The runtime could not complete the request. The details are in the diagnostics export.	Орындау ортасы сұрауды аяқтай алмады. Мәліметтер диагностика экспортында.

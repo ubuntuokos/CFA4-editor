@@ -6693,3 +6693,14 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Paikallista päättelyajoympäristöä ei ole asennettu.
+	The local inference runtime is not running. Turn it on first.	Paikallinen päättelyajoympäristö ei ole käynnissä. Ota se ensin käyttöön.
+	Confirm the expert-use warning first.	Vahvista ensin asiantuntijakäytön varoitus.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Päättelymoottori ei vastannut tai se on pysähtynyt. Sammuta ajoympäristö ja käynnistä se uudelleen.
+	The runtime does not support this model or this engine version.	Ajoympäristö ei tue tätä mallia tai tätä moottoriversiota.
+	The model files are missing or have changed. Check the model in the Model Manager.	Mallin tiedostot puuttuvat tai ovat muuttuneet. Tarkista malli Mallienhallinnassa.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Tämän mallin lisenssiä ei ole vielä hyväksytty. Hyväksy se Mallienhallinnassa.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Muistia ei ole riittävästi tai laite on varattu tai ei käytettävissä. Yritä myöhemmin uudelleen tai valitse pienempi malli.
+	The security policy refused the request.	Tietoturvakäytäntö hylkäsi pyynnön.
+	The runtime could not complete the request. The details are in the diagnostics export.	Ajoympäristö ei voinut suorittaa pyyntöä loppuun. Lisätiedot ovat diagnostiikkaviennissä.

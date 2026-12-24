@@ -6685,3 +6685,14 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: 클록 드리프트 {ppm} ppm, {minutes}분 동안 {ms}ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: 드리프트가 일정하지 않아({times}초 부근) 자동으로 보정하지 않습니다
 	Analyzing audio…	오디오 분석 중…
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	로컬 추론 런타임이 설치되어 있지 않습니다.
+	The local inference runtime is not running. Turn it on first.	로컬 추론 런타임이 실행 중이 아닙니다. 먼저 켜세요.
+	Confirm the expert-use warning first.	먼저 전문가용 경고를 확인하세요.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	추론 엔진이 응답하지 않거나 중지되었습니다. 런타임을 껐다가 다시 켜세요.
+	The runtime does not support this model or this engine version.	런타임이 이 모델 또는 이 엔진 버전을 지원하지 않습니다.
+	The model files are missing or have changed. Check the model in the Model Manager.	모델 파일이 없거나 변경되었습니다. 모델 관리자에서 모델을 확인하세요.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	이 모델의 라이선스에 아직 동의하지 않았습니다. 모델 관리자에서 동의하세요.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	메모리가 부족하거나 장치가 사용 중이거나 사용할 수 없습니다. 나중에 다시 시도하거나 더 작은 모델을 선택하세요.
+	The security policy refused the request.	보안 정책이 요청을 거부했습니다.
+	The runtime could not complete the request. The details are in the diagnostics export.	런타임이 요청을 완료하지 못했습니다. 자세한 내용은 진단 내보내기에 있습니다.

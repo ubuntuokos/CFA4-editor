@@ -44,6 +44,22 @@ fn other<T: std::fmt::Display>(m: T) -> EngineError {
     EngineError::Other(m.to_string())
 }
 
+/// A runtime error with a stable code: `AI_RUNTIME_<KIND>: <English text>`. The Qt GUI shows a
+/// translated sentence chosen by the code (`python/cfa4_qt/ai_runtime_errors.py`, AC-16); the
+/// English text stays for the diagnostics export, the CLI, the control channel and the MCP.
+fn coded(kind: &str, message: impl std::fmt::Display) -> EngineError {
+    other(format!("AI_RUNTIME_{kind}: {message}"))
+}
+
+/// The service's own error kind (`invalid_request`, `license_required`…) as a code suffix. The
+/// service is a separate process, so anything but a short `[a-z_]` word is `UNKNOWN`.
+fn kind_code(kind: Option<&str>) -> String {
+    match kind {
+        Some(k) if !k.is_empty() && k.len() <= 40 && k.bytes().all(|b| b.is_ascii_lowercase() || b == b'_') => k.to_ascii_uppercase(),
+        _ => "UNKNOWN".to_owned(),
+    }
+}
+
 struct Paths {
     service: PathBuf,
     installation: PathBuf,
@@ -91,20 +107,21 @@ fn get(addr: SocketAddr, path: &str, token: &str) -> std::io::Result<(u16, Strin
 fn call_service(method: &str, path: &str, body: Option<&Value>, read_timeout: Duration) -> Result<Value> {
     let (addr, token) = {
         let mut g = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
-        let Some(r) = g.as_mut() else { return Err(other("the local inference runtime is not running (aiRuntime.start first)")) };
+        let Some(r) = g.as_mut() else { return Err(coded("NOT_RUNNING", "the local inference runtime is not running (aiRuntime.start first)")) };
         if !matches!(r.child.try_wait(), Ok(None)) {
-            return Err(other("the local inference runtime is not running (aiRuntime.start first)"));
+            return Err(coded("NOT_RUNNING", "the local inference runtime is not running (aiRuntime.start first)"));
         }
         (r.addr, r.token.clone())
     };
     let payload = body.map(Value::to_string);
-    let (status, text) =
-        request(addr, method, path, &token, payload.as_deref(), read_timeout).map_err(|e| other(format!("the AI service could not be reached: {e}")))?;
-    let v: Value = serde_json::from_str(&text).map_err(|_| other(format!("the AI service sent an unreadable answer (HTTP {status})")))?;
+    let (status, text) = request(addr, method, path, &token, payload.as_deref(), read_timeout)
+        .map_err(|e| coded("UNREACHABLE", format!("the AI service could not be reached: {e}")))?;
+    let v: Value = serde_json::from_str(&text).map_err(|_| coded("UNREADABLE", format!("the AI service sent an unreadable answer (HTTP {status})")))?;
     if status == 200 {
         Ok(v)
     } else {
-        Err(other(v["error"]["message"].as_str().map_or_else(|| format!("the AI service refused the request (HTTP {status})"), str::to_owned)))
+        let message = v["error"]["message"].as_str().map_or_else(|| format!("the AI service refused the request (HTTP {status})"), str::to_owned);
+        Err(coded(&kind_code(v["error"]["kind"].as_str()), message))
     }
 }
 
@@ -143,10 +160,13 @@ fn status(_: &mut Session, _: &Value) -> Result<Value> {
 
 fn start(_: &mut Session, p: &Value) -> Result<Value> {
     if bool_p(p, "confirmExpert") != Some(true) {
-        return Err(other("the expert-use warning must be shown and accepted first: pass `confirmExpert: true` after the user accepted it"));
+        return Err(coded("EXPERT_CONFIRM", "the expert-use warning must be shown and accepted first: pass `confirmExpert: true` after the user accepted it"));
     }
     let paths = paths().ok_or_else(|| {
-        other("the local inference runtime is not installed (CFA4_AI_SERVICE and CFA4_MAGNITUDE_INSTALLATION are not both set to existing files)")
+        coded(
+            "NOT_INSTALLED",
+            "the local inference runtime is not installed (CFA4_AI_SERVICE and CFA4_MAGNITUDE_INSTALLATION are not both set to existing files)",
+        )
     })?;
     let data_dir = crate::autosave::default_data_dir().map(|d| d.join("ai-runtime")).ok_or_else(|| other("no data directory for the runtime"))?;
     launch(&paths, &data_dir)
@@ -174,11 +194,11 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|e| other(format!("could not start the AI service: {e}")))?;
+        .map_err(|e| coded("START_FAILED", format!("could not start the AI service: {e}")))?;
     let stdin = child.stdin.take();
     let Some(out) = child.stdout.take() else {
         let _ = child.kill();
-        return Err(other("the AI service gave no output"));
+        return Err(coded("START_FAILED", "the AI service gave no output"));
     };
     // The ready line arrives on a helper thread so a silent service cannot hang the engine.
     let (tx, rx) = std::sync::mpsc::channel();
@@ -197,7 +217,7 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
     let Some(port) = port else {
         let mut r = Running { child, stdin, addr: SocketAddr::from(([127, 0, 0, 1], 0)), token };
         reap(&mut r);
-        return Err(other("the AI service did not report ready"));
+        return Err(coded("START_FAILED", "the AI service did not report ready"));
     };
     let addr = SocketAddr::from(([127, 0, 0, 1], port));
     *g = Some(Running { child, stdin, addr, token });
@@ -293,8 +313,10 @@ mod tests {
         }
         let mut s = session();
         assert_eq!(status(&mut s, &json!({})).unwrap()["state"], "notInstalled");
-        assert!(start(&mut s, &json!({})).unwrap_err().to_string().contains("confirmExpert"));
-        assert!(start(&mut s, &json!({"confirmExpert": true})).unwrap_err().to_string().contains("not installed"));
+        let e = start(&mut s, &json!({})).unwrap_err().to_string();
+        assert!(e.starts_with("AI_RUNTIME_EXPERT_CONFIRM: ") && e.contains("confirmExpert"), "{e}");
+        let e = start(&mut s, &json!({"confirmExpert": true})).unwrap_err().to_string();
+        assert!(e.starts_with("AI_RUNTIME_NOT_INSTALLED: ") && e.contains("not installed"), "{e}");
         assert_eq!(stop(&mut s, &json!({})).unwrap()["state"], "stopped");
     }
 
@@ -349,10 +371,22 @@ sys.stdin.read()
         assert!(register(&mut s, &json!({})).unwrap_err().to_string().contains("manifest"));
         let e = infer(&mut s, &json!({"request": {"job_id": "j"}})).unwrap_err().to_string();
         assert!(e.contains("no such model"), "{e}");
+        // the service's error kind becomes the stable code the GUI translates (AC-16)
+        assert!(e.starts_with("AI_RUNTIME_INVALID_REQUEST: "), "{e}");
         assert_eq!(stop(&mut s, &json!({})).unwrap()["state"], "stopped");
         assert_eq!(stop(&mut s, &json!({})).unwrap()["wasRunning"], false);
-        assert!(models(&mut s, &json!({})).unwrap_err().to_string().contains("not running"));
+        let e = models(&mut s, &json!({})).unwrap_err().to_string();
+        assert!(e.starts_with("AI_RUNTIME_NOT_RUNNING: ") && e.contains("not running"), "{e}");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_service_error_kind_is_only_ever_a_short_upper_case_word() {
+        assert_eq!(kind_code(Some("license_required")), "LICENSE_REQUIRED");
+        assert_eq!(kind_code(Some("Bad Kind: x")), "UNKNOWN");
+        assert_eq!(kind_code(Some("")), "UNKNOWN");
+        assert_eq!(kind_code(Some(&"a".repeat(41))), "UNKNOWN");
+        assert_eq!(kind_code(None), "UNKNOWN");
     }
 
     #[test]

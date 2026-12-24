@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # the Magnitude runtime UI files (extend when the Magnitude parts of the Model Manager, resource
 # warnings or diagnostics export get their own UI code)
-MAGNITUDE_FILES = ["python/cfa4_qt/panels/settings_runtime.py"]
+MAGNITUDE_FILES = ["python/cfa4_qt/panels/settings_runtime.py", "python/cfa4_qt/ai_runtime_errors.py"]
 CALLS = {"tr", "N_", "fmt"}
 SPELLING_ONLY = {"en", "en-gb", "en-au"}
 
