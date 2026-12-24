@@ -896,7 +896,7 @@ pub(crate) fn native_entries() -> Vec<Entry> {
     v.push(mpeg2);
     // packet copy: H.264, HEVC and AV1 into MP4 / MOV (WP-04, WP-07 cfa4-export smart_cut), MPEG-2
     // video into program / transport streams (WP-09 cfa4-export smart_cut_mpeg);
-    // boundary re-encode: H.264 (WP-06), HEVC (WP-07) and AV1 (K12) into MP4 / MOV (cfa4-export boundary_reencode)
+    // boundary re-encode: H.264 (WP-06), HEVC (WP-07) and AV1 (K12) into MP4 / MOV (cfa4-export boundary_reencode), H.264 and HEVC of a Matroska source (R2-08, boundary_reencode_mkv)
     for codec in Codec::ALL {
         for container in Container::ALL {
             if codec == H264 && matches!(container, Mp4 | Mov) {
@@ -929,6 +929,9 @@ pub(crate) fn native_entries() -> Vec<Entry> {
             } else if codec == Hevc && matches!(container, Mp4 | Mov) {
                 let evidence = "cfa4-export boundary_reencode_hevc (MP4 / MOV source, Main / Main 10 4:2:0 progressive); crates/export/src/boundary_reencode_hevc_tests.rs (ffmpeg framemd5)";
                 v.push(row(k(BoundaryReencode, codec, container), Native, Supported, evidence));
+            } else if matches!(codec, H264 | Hevc) && container == Matroska {
+                let evidence = "cfa4-export boundary_reencode_mkv (Matroska source, through a video-only MP4 bridge, 8-bit 4:2:0 progressive); crates/export/src/boundary_reencode_mkv_tests.rs (PSNR, ffmpeg framemd5)";
+                v.push(row(k(BoundaryReencode, codec, container), Native, Supported, evidence));
             } else if codec == Av1 && matches!(container, Mp4 | Mov) {
                 let evidence = "cfa4-export boundary_reencode_av1 (MP4 / MOV source, Main 4:2:0 8 / 10 bit, own AV1 encoder); crates/export/src/boundary_reencode_av1_tests.rs (PSNR, ffmpeg framemd5)";
                 v.push(row(k(BoundaryReencode, codec, container), Native, Supported, evidence));
@@ -940,7 +943,7 @@ pub(crate) fn native_entries() -> Vec<Entry> {
                     k(BoundaryReencode, codec, container),
                     Native,
                     Unsupported,
-                    "boundary re-encode is implemented only for H.264, HEVC and AV1 into MP4 / MOV and MPEG-2 video into program / transport streams",
+                    "boundary re-encode is implemented only for H.264, HEVC and AV1 into MP4 / MOV, H.264 and HEVC of Matroska sources, and MPEG-2 video into program / transport streams",
                 ));
             }
             if codec == H264 && matches!(container, Mp4 | Mov) {

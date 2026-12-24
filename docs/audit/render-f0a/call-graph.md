@@ -595,6 +595,7 @@ graph LR
 | `cfa4-export/boundary_reencode.rs` | `cfa4-smart-edit` | `capabilities`, `media_index`, `plan` |
 | `cfa4-export/boundary_reencode_av1.rs` | `cfa4-smart-edit` | `av1_index`, `media_index`, `plan` |
 | `cfa4-export/boundary_reencode_hevc.rs` | `cfa4-smart-edit` | `capabilities`, `media_index`, `plan` |
+| `cfa4-export/boundary_reencode_mkv.rs` | `cfa4-smart-edit` | `capabilities`, `h264_index`, `hevc_index`, `media_index`, `plan`, `timestamp` |
 | `cfa4-export/boundary_reencode_mpeg.rs` | `cfa4-smart-edit` | `capabilities`, `media_index`, `plan`, `timestamp` |
 | `cfa4-export/dcp_iab.rs` | `cfa4-audio-dsp` | `channels` |
 | `cfa4-export/dcp_out.rs` | `cfa4-color` | `srgb_to_linear` |
@@ -997,6 +998,10 @@ graph LR
 | `cfa4-export` | `boundary_reencode.rs` | `check_mp4_boundary_reencode` |
 | `cfa4-export` | `boundary_reencode.rs` | `execute_mp4_boundary_reencode` |
 | `cfa4-export` | `boundary_reencode.rs` | `verify_mp4_boundary_reencode` |
+| `cfa4-export` | `boundary_reencode_mkv.rs` | `check_mkv_boundary_reencode` |
+| `cfa4-export` | `boundary_reencode_mkv.rs` | `execute_mkv_boundary_reencode` |
+| `cfa4-export` | `boundary_reencode_mkv.rs` | `mkv_reencode_interval` |
+| `cfa4-export` | `boundary_reencode_mkv.rs` | `plan_mkv_reencode_audio` |
 | `cfa4-export` | `boundary_reencode_mpeg.rs` | `check_mpeg_boundary_reencode` |
 | `cfa4-export` | `boundary_reencode_mpeg.rs` | `execute_mpeg_boundary_reencode` |
 | `cfa4-export` | `boundary_reencode_mpeg.rs` | `verify_mpeg_boundary_reencode` |
@@ -1065,7 +1070,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 910 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 911 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 

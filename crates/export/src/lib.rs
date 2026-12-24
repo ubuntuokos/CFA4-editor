@@ -31,6 +31,7 @@ mod boundary_reencode_av1_tests;
 mod boundary_reencode_hevc;
 #[cfg(test)]
 mod boundary_reencode_hevc_tests;
+pub mod boundary_reencode_mkv;
 pub mod boundary_reencode_mpeg;
 #[cfg(test)]
 mod boundary_reencode_mpeg_tests;
@@ -4128,6 +4129,8 @@ mod surround_tests;
 mod audio_copy_bitstream_tests;
 #[cfg(test)]
 mod audio_copy_tests;
+#[cfg(test)]
+mod boundary_reencode_mkv_tests;
 #[cfg(test)]
 mod boundary_reencode_tests;
 #[cfg(test)]
