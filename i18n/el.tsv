@@ -6693,3 +6693,5 @@ export.summary	Low	χαμηλή
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
 	Analyzing audio…	Ανάλυση ήχου…
+	Waiting for your decision	Αναμένει την απόφασή σας
+	External request: {who}	Εξωτερικό αίτημα: {who}
