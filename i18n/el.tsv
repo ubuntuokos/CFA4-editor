@@ -6964,3 +6964,4 @@ export.summary	Low	χαμηλή
 	Detected by the kernel	Εντοπίστηκε από τον πυρήνα
 	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
 	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Μια κρυπτογραφημένη σύνθεση Interop έχει τους υπότιτλους σε καθαρό κείμενο, επειδή οι υπότιτλοι Interop δεν μπορούν να κρυπτογραφηθούν (ISDCF Doc 14)

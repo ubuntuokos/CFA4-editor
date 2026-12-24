@@ -6962,3 +6962,4 @@ export.summary	Low	laag
 	Detected by the kernel	Door de kernel gedetecteerd
 	Kernel driver	Kernelstuurprogramma
 	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Een versleutelde Interop-compositie heeft haar ondertitels onversleuteld, omdat Interop-ondertitels niet kunnen worden versleuteld (ISDCF Doc 14)

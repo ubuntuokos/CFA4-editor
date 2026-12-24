@@ -6907,3 +6907,4 @@ export.summary	Low	తక్కువ
 	Detected by the kernel	కెర్నెల్ గుర్తించింది
 	Kernel driver	కెర్నెల్ డ్రైవర్
 	Reported by the hardware, not measured.	హార్డ్‌వేర్ తెలిపినది, కొలవబడలేదు.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	గుప్తీకరించిన Interop కంపోజిషన్‌లో ఉపశీర్షికలు గుప్తీకరించబడవు, ఎందుకంటే Interop ఉపశీర్షికలను గుప్తీకరించలేరు (ISDCF Doc 14)

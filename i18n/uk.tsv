@@ -6945,3 +6945,4 @@
 	Detected by the kernel	Виявлено ядром
 	Kernel driver	Драйвер ядра
 	Reported by the hardware, not measured.	Повідомлено обладнанням, не виміряно.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	В зашифрованій композиції Interop субтитри не зашифровані, бо субтитри Interop не можна шифрувати (ISDCF Doc 14)

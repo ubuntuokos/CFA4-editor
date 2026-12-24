@@ -6965,3 +6965,4 @@ export.summary	Low	დაბალი
 	Detected by the kernel	ბირთვის მიერ აღმოჩენილი
 	Kernel driver	ბირთვის დრაივერი
 	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	დაშიფრულ Interop კომპოზიციას სუბტიტრები დაუშიფრავი აქვს, რადგან Interop სუბტიტრების დაშიფვრა შეუძლებელია (ISDCF Doc 14)

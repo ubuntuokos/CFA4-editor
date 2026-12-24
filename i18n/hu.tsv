@@ -7213,3 +7213,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Detected by the kernel	A kernel észlelte
 	Kernel driver	Kernelmeghajtó
 	Reported by the hardware, not measured.	A hardver jelzi, nincs megmérve.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	A titkosított Interop kompozíció feliratai titkosítatlanok, mert az Interop feliratok nem titkosíthatók (ISDCF Doc 14)

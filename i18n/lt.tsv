@@ -6965,3 +6965,4 @@ export.summary	Low	žema
 	Detected by the kernel	Aptiko branduolys
 	Kernel driver	Branduolio tvarkyklė
 	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Užšifruota Interop kompozicija turi nešifruotus subtitrus, nes Interop subtitrų užšifruoti negalima (ISDCF Doc 14)
