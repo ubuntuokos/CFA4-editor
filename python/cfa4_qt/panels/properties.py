@@ -35,6 +35,7 @@ from .caption_properties import CaptionProperties
 from .essential_graphics import EssentialGraphicsPanel, SectionHeader
 from .timeline import LABEL_COLORS
 from ..design import content
+from ..design import scale
 
 SEND_DELAY_MS = 30  # scrub values are coalesced this long
 GESTURE_GAP_MS = 600  # values further apart than this are separate undo steps
@@ -121,7 +122,7 @@ class PropRow:
         if tip:
             b.setToolTip(tr(tip))
         b.setAutoRaise(True)
-        b.setFixedSize(16, 22)
+        b.setFixedSize(scale.px(16), scale.px(22))
         b.setStyleSheet("QToolButton { border: none; padding: 0; }")
         b.clicked.connect(slot)
         return b
@@ -236,7 +237,7 @@ class PropertiesPanel(QWidget):
         head = QHBoxLayout()
         head.setSpacing(8)
         self.swatch = QLabel(self.body)
-        self.swatch.setFixedSize(12, 12)
+        self.swatch.setFixedSize(scale.px(12), scale.px(12))
         self.title = QLabel(self.body)
         self.title.setObjectName("properties.name")
         font = self.title.font()
@@ -258,7 +259,7 @@ class PropertiesPanel(QWidget):
             reset.setText("↺")
             reset.setToolTip(tr("Reset Effect"))
             reset.setAutoRaise(True)
-            reset.setFixedSize(20, 20)
+            reset.setFixedSize(scale.px(20), scale.px(20))
             reset.clicked.connect(lambda _c=False, e=reset_effect, a=kind == "audio": self._reset(e, a))
             header.extra = reset
             rows = QWidget(self.body)
@@ -278,7 +279,7 @@ class PropertiesPanel(QWidget):
         self.lay.addSpacing(12)
         self.speed = QPushButton(self.body)
         self.speed.setObjectName("properties.speed")
-        self.speed.setFixedSize(118, 26)
+        self.speed.setFixedSize(scale.px(118), scale.px(26))
         self.speed.clicked.connect(lambda: self.invoke.emit("clip.speedDuration"))
         self.lay.addWidget(self.speed)
         self.lay.addStretch(1)

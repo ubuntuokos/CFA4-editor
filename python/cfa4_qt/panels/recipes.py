@@ -57,6 +57,7 @@ from PySide6.QtWidgets import (
 from ..design import content_panels as CP
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 ALL = "all"
 CATEGORIES = {
@@ -178,7 +179,7 @@ class CurvePreview(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("recipes.preview")
-        self.setMinimumHeight(140)
+        self.setMinimumHeight(scale.px(140))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.tracks: list[dict[str, Any]] = []
         self.duration = 1.0

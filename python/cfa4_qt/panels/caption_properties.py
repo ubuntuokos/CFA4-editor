@@ -13,6 +13,7 @@ from PySide6.QtGui import QFontDatabase
 from PySide6.QtWidgets import QGridLayout, QLabel, QLineEdit, QPlainTextEdit, QVBoxLayout, QWidget
 
 from ..i18n import N_, tr
+from ..design import scale
 
 EDGE_LABEL_W = 70  # egui's label column
 TC_W = 100  # egui's timecode field
@@ -41,7 +42,7 @@ class CaptionProperties(QWidget):
         lay.setSpacing(4)
         self.header = QLabel(self)
         self.header.setObjectName("properties.caption.header")
-        self.header.setFixedHeight(30)
+        self.header.setFixedHeight(scale.px(30))
         font = self.header.font()
         font.setBold(True)
         self.header.setFont(font)

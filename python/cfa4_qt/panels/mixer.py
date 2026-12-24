@@ -679,10 +679,10 @@ class TrackMixerPanel(QWidget):
         self.menu_button.setMenu(QMenu(self.menu_button))
         self.menu_button.menu().aboutToShow.connect(self._fill_menu)
         for b in (self.fx_button, self.menu_button):
-            b.setFixedSize(16, 20)
+            b.setFixedSize(scale.px(16), scale.px(20))
             side.addWidget(b)
         side.addStretch(1)
-        self.side.setFixedWidth(18)
+        self.side.setFixedWidth(scale.px(18))
         self.strips_box = QWidget()
         self.strips_layout = QHBoxLayout(self.strips_box)
         self.strips_layout.setContentsMargins(0, 2, 0, 2)
@@ -1240,7 +1240,7 @@ class ClipMixerPanel(QWidget):
         layout.addWidget(self.empty)
         layout.addWidget(self.scroll, 1)
         self.strips: list[ClipStrip] = []
-        self.box.setMinimumHeight(260)
+        self.box.setMinimumHeight(scale.px(260))
 
     def set_state(self, result: Any) -> None:
         data = result if isinstance(result, dict) else {}

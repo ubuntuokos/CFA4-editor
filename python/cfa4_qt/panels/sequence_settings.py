@@ -45,6 +45,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 NOT_YET = N_("Not supported in CFA4 yet")
 LINEAR = N_("CFA4 always composites in linear light")
@@ -245,7 +246,7 @@ class SequenceSettingsDialog(QDialog):
         self.audio_samples = audio_samples
         self.sent: list[tuple[str, dict[str, Any]]] = []
         self.setWindowTitle(tr("New Sequence") if draft.new_sequence else tr("Sequence Settings"))
-        self.setMinimumWidth(620)
+        self.setMinimumWidth(scale.px(620))
         lay = QVBoxLayout(self)
         tabs = QHBoxLayout()
         self.stack = QStackedWidget(self)
@@ -307,13 +308,13 @@ class SequenceSettingsDialog(QDialog):
 
     def _fixed_value(self, name: str, value: str) -> QPushButton:
         b = QPushButton(value, self)
-        b.setMinimumWidth(64)
+        b.setMinimumWidth(scale.px(64))
         self._named(b, name, NOT_YET)
         return b
 
     def _combo(self, name: str, slot: Callable[[int], None]) -> QComboBox:
         c = QComboBox(self)
-        c.setMinimumWidth(260)
+        c.setMinimumWidth(scale.px(260))
         self._named(c, name)
         c.activated.connect(slot)
         return c
@@ -365,7 +366,7 @@ class SequenceSettingsDialog(QDialog):
         af = QFormLayout(audio)
         mix = QHBoxLayout()
         self.mix = self._combo("channelFormat", lambda i: self._set("mix", MIXES[i] if 0 <= i < len(MIXES) else "Stereo"))
-        self.mix.setMinimumWidth(120)
+        self.mix.setMinimumWidth(scale.px(120))
         for m in MIXES:
             self.mix.addItem(tr(m), m)
         self.channels = self._fixed_combo("channels", "2")
@@ -433,7 +434,7 @@ class SequenceSettingsDialog(QDialog):
     def _color(self, page: QWidget) -> None:
         form = QFormLayout(page)
         self.working = self._combo("workingSpace", lambda i: self._set("working_space", WORKING_SPACES[i][0] if 0 <= i < len(WORKING_SPACES) else "rec709"))
-        self.working.setMinimumWidth(220)
+        self.working.setMinimumWidth(scale.px(220))
         for key, label in WORKING_SPACES:
             self.working.addItem(tr(label), key)
         form.addRow(tr("Working Color Space:"), self.working)

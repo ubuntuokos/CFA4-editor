@@ -57,7 +57,7 @@ from .panels.monitor_view import RESOLUTIONS, MonitorView
 from .panels.preset_manager import PresetManager
 from .panels.quick_export import quick_presets
 from .panels.template_dialogs import ExportTemplateDialog, ReplaceFontsDialog
-from .panels.timeline import HEADER_W, RULER_H, THUMBNAIL_MODES
+from .panels.timeline import HEADER_W, RULER_H, THUMBNAIL_MODES, z
 from .panels.tools import TOOLS
 
 # egui's ThemeKind::from_name → the appearance.colorTheme preference it sets
@@ -1203,7 +1203,7 @@ class ControlServer(QObject):
         if not canvas.sequence or not canvas.rect().contains(pos):
             return {"hit": "none"}
         t = canvas.time_at(pos.x())
-        if pos.y() < RULER_H and pos.x() >= HEADER_W:
+        if pos.y() < z(RULER_H) and pos.x() >= z(HEADER_W):
             return {"hit": "ruler", "time": t}
         tool = canvas.tool
         if tool in ("selection", "pen"):

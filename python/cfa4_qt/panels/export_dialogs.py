@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 from .. import locations
 from ..i18n import N_, fmt, tr
 from .clip_dialogs import ClipDialog, _int
+from ..design import scale
 
 EXPORT_DIALOGS = {
     "file.exportFrame": (N_("Export Frame"), "exportFrame"),
@@ -116,7 +117,7 @@ class ExportSettingsDialog(ClipDialog):
         row = self._row(N_("Path:"))
         self.folder_edit = QLineEdit(str(p.get("folder") or ""), self)
         self.folder_edit.setObjectName("exportFrame.path")
-        self.folder_edit.setMinimumWidth(300)
+        self.folder_edit.setMinimumWidth(scale.px(300))
         self.folder_edit.textChanged.connect(self._folder_changed)
         row.addWidget(self.folder_edit, 1)
         row = QHBoxLayout()

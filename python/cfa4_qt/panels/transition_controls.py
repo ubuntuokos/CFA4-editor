@@ -54,6 +54,7 @@ from .effect_controls import (
 )
 from .timeline import duration_frames
 from ..design import content
+from ..design import scale
 
 RULER_H = 24
 BAR_H = 18
@@ -87,7 +88,7 @@ class TransitionLane(QWidget):
         self.view = view
         self.setObjectName("effectControls.transition.timeline")
         self.setMouseTracking(True)
-        self.setMinimumWidth(30)
+        self.setMinimumWidth(scale.px(30))
         self._drag: dict[str, Any] | None = None
         self._seeking = False
 
@@ -557,13 +558,13 @@ class TransitionControls(QWidget):
             # typed text (Text Reveal, F10-C20b): sent when editing finishes
             line = QLineEdit(parent)
             line.setObjectName(eid)
-            line.setMinimumWidth(160)
+            line.setMinimumWidth(scale.px(160))
             line.editingFinished.connect(lambda pid=pid, line=line: self._send_text(pid, line))
             editor = line
         elif kind == "color":
             editor = QToolButton(parent)
             editor.setObjectName(eid)
-            editor.setFixedSize(36, 18)
+            editor.setFixedSize(scale.px(36), scale.px(18))
             editor.clicked.connect(lambda _c=False, pid=pid: self._pick_color(pid))
         elif kind == "point":
             editor = QWidget(parent)

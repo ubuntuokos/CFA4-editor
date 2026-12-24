@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import fmt, tr
+from ..design import scale
 
 
 def saved_when(cand: dict[str, Any]) -> str:
@@ -62,7 +63,7 @@ class RecoveryDialog(QDialog):
         super().__init__(parent)
         self.setObjectName("recovery")
         self.setWindowTitle(tr("Recover Unsaved Changes"))
-        self.setMinimumWidth(520)
+        self.setMinimumWidth(scale.px(520))
         self.run = run
         self.candidates: list[dict[str, Any]] = []
         self.choice = 0

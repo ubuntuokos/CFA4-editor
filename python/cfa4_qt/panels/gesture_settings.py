@@ -39,6 +39,7 @@ from ..gesture_hud import (
     warning_text,
 )
 from ..i18n import fmt, tr
+from ..design import scale
 
 
 def qt_int(value: object) -> int:
@@ -64,7 +65,7 @@ class StrokePad(QWidget):
     def __init__(self, name: str, page: GesturePage) -> None:
         super().__init__(page)
         self.setObjectName(name)
-        self.setMinimumHeight(72)
+        self.setMinimumHeight(scale.px(72))
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self._page = page
