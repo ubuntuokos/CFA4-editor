@@ -612,5 +612,56 @@ class RestrictedDebTests(unittest.TestCase):
             audit.verify_restricted_deb(self.build(arch="arm64"), VERSION)
 
 
+class LiveStudioDebTests(unittest.TestCase):
+    """verify_live_studio_deb on a real (synthetic) .deb: the host, its AppArmor profile and the scripts (SECURITY-001 C3)."""
+
+    PROFILE = (audit.ROOT / "packaging/linux/apparmor/cfa4-studio-host").read_text(encoding="utf-8")
+    SCRIPT = (audit.ROOT / "packaging/linux/postinst-live-studio.sh").read_text(encoding="utf-8")
+
+    def build(self, *, profile: str | None = None, script: str | None = None, with_profile: bool = True,
+              version: str = VERSION, arch: str = "amd64") -> Path:
+        work = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, work, True)
+        root = work / "pkg"
+        (root / "usr/bin").mkdir(parents=True)
+        (root / "usr/bin/cfa4-studio-host").write_bytes(b"host")
+        if with_profile:
+            (root / "etc/apparmor.d").mkdir(parents=True)
+            (root / "etc/apparmor.d/cfa4-studio-host").write_text(profile or self.PROFILE, encoding="utf-8")
+        (root / "DEBIAN").mkdir()
+        (root / "DEBIAN/control").write_text(
+            f"Package: cfa4-live-studio\nVersion: {version}-1\nArchitecture: {arch}\n"
+            "Maintainer: t <t@example.org>\nDescription: test\n", encoding="utf-8")
+        for name in ("postinst", "postrm"):
+            path = root / "DEBIAN" / name
+            path.write_text(script or self.SCRIPT, encoding="utf-8")
+            path.chmod(0o755)
+        deb = work / "live.deb"
+        subprocess.run(["dpkg-deb", "--root-owner-group", "-b", str(root), str(deb)], check=True, capture_output=True)
+        return deb
+
+    def test_matching_package_passes(self):
+        audit.verify_live_studio_deb(self.build(), VERSION)
+
+    def test_missing_profile_fails(self):
+        with self.assertRaisesRegex(audit.AuditError, "lacks the AppArmor profile"):
+            audit.verify_live_studio_deb(self.build(with_profile=False), VERSION)
+
+    def test_profile_without_userns_fails(self):
+        profile = "\n".join(line for line in self.PROFILE.splitlines() if line.strip() != "userns,")
+        with self.assertRaisesRegex(audit.AuditError, "does not grant"):
+            audit.verify_live_studio_deb(self.build(profile=profile), VERSION)
+
+    def test_scripts_that_do_not_load_the_profile_fail(self):
+        with self.assertRaisesRegex(audit.AuditError, "does not load or unload"):
+            audit.verify_live_studio_deb(self.build(script="#!/bin/sh\nexit 0\n"), VERSION)
+
+    def test_wrong_version_or_architecture_fails(self):
+        with self.assertRaisesRegex(audit.AuditError, "Version"):
+            audit.verify_live_studio_deb(self.build(version="9.9.9"), VERSION)
+        with self.assertRaisesRegex(audit.AuditError, "Architecture"):
+            audit.verify_live_studio_deb(self.build(arch="arm64"), VERSION)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -43,3 +43,10 @@ contents:
   - src: ${LIVE}/usr/share/doc/cfa4-live-studio/
     dst: /usr/share/doc/cfa4-live-studio/
     type: tree
+  # SECURITY-001 1.2 C3: the studio host's AppArmor profile (userns), a conffile so local changes stay
+  - src: packaging/linux/apparmor/cfa4-studio-host
+    dst: /etc/apparmor.d/cfa4-studio-host
+    type: config|noreplace
+scripts:
+  postinstall: packaging/linux/postinst-live-studio.sh
+  postremove: packaging/linux/postinst-live-studio.sh
