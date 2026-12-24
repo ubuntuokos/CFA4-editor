@@ -333,7 +333,7 @@ fn slice_nal(p: &Pic, cabac: bool) -> Vec<u8> {
                 write_pcm(&mut w, s);
                 e.init();
             }
-            e.terminate(&mut w, i + 1 == NMB); // end_of_slice_flag
+            e.terminate(&mut w, i + 1 == p.mbs.len()); // end_of_slice_flag
         }
         w.align_zero();
     }
@@ -738,6 +738,15 @@ fn a_slice_overlapping_decoded_macroblocks_is_refused() {
     let again = Pic { first_mb: 1, idr: true, ref_idc: 1, mbs: vec![Some(random_mb(&mut seed))], ..Pic::default() };
     // one thread: the job has run, and recorded its error, when `decode` returns
     assert_refused(&mut Decoder::with_threads(1), &[headers(), intra_picture(NMB), slice_nal(&again, false)].concat(), "overlaps");
+}
+
+#[test]
+fn a_cabac_slice_overlapping_decoded_macroblocks_is_refused() {
+    let mut seed = 5u32;
+    let all = Pic { idr: true, ref_idc: 1, mbs: (0..NMB).map(|_| Some(random_mb(&mut seed))).collect(), ..Pic::default() };
+    let again = Pic { first_mb: 1, idr: true, ref_idc: 1, mbs: vec![Some(random_mb(&mut seed))], ..Pic::default() };
+    let stream = [sps(77, 2, false, PocType::T2), pps(true, false), slice_nal(&all, true), slice_nal(&again, true)].concat();
+    assert_refused(&mut Decoder::with_threads(1), &stream, "overlaps");
 }
 
 #[test]
