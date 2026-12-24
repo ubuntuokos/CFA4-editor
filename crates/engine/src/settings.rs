@@ -56,6 +56,9 @@ pub struct GeneralPrefs {
     pub show_compatibility_issues: bool,
     pub show_project_bin_in_tab: bool,
     pub show_mask_tracker_preview: bool,
+    /// Qt GUI: a desktop notification when long work ends or a decision waits while CFA4 is not
+    /// the active window.
+    pub desktop_notifications: bool,
     /// Interface mode (CFA4-SETTINGS-PAGES-001 P6): `full` (every workspace and panel) | `simple`
     /// (a workspace with the Project panel, the monitors, the Timeline and Export). The commands
     /// and menus are the same in both; the Qt GUI changes the workspace.
@@ -83,6 +86,7 @@ impl Default for GeneralPrefs {
             show_compatibility_issues: true,
             show_project_bin_in_tab: true,
             show_mask_tracker_preview: true,
+            desktop_notifications: true,
             interface_mode: "full".into(),
             recent_projects: Vec::new(),
         }
@@ -1480,6 +1484,7 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+            b("general.desktopNotifications", "Desktop notifications for long work and decisions", true),
             f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
             Row::Note(
                 "Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.",
