@@ -39,6 +39,7 @@ mod klv;
 pub mod mca;
 pub mod mca_vocab;
 mod meta;
+pub mod mga;
 mod peek;
 pub mod regxml;
 mod source;

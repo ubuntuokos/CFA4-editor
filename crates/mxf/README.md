@@ -45,6 +45,7 @@ Implemented from the SMPTE documents (editions used):
 | SMPTE ST 422 | 2022, Table 3 | the IMF JPEG 2000 picture coding labels (profile and level from Rsiz) |
 | SMPTE ST 377-4 | (via asdcplib's dictionary and real DCP-o-matic files) | MCA labels (writer and reader): soundfield group and audio channel label sub-descriptors on the sound descriptor; `mca::sound_mca` reads the `ChannelAssignment`, the channel count and the label sub-descriptors back from the header partition |
 | SMPTE ST 377-42 | 2021, Tables 3, 5, 7 | the MCA Label Controlled Vocabulary as data (`mca_vocab`): 28 channel, 19 soundfield group and 3 group-of-soundfield-groups labels with their symbols, `lookup` (the registry version byte is ignored), `by_symbol` and `check` of a label against the kind of sub-descriptor that carries it. Read only; the values of ST 428-12 and ST 2067-8 are not in the table. Plan: CFA4-SMPTE-GAP-002 chapter D (SZ-E E3) |
+| SMPTE ST 2127-1 | 2022 | MGA in the MXF Generic Container, recognition and pass-through only (`mga`, no writer): the Sound Element key and its frame/clip wrapping (Table 3), the essence container, sound coding and MGA Soundfield labels (Tables 4, 5, 13), and `sound_mga` reads the MGA Sound Essence Descriptor, MGA Audio Metadata sub-descriptors (link id, index, identifier, payload ULs) and MGA Soundfield Group section links from the header partition. Tested on hand-built sets, there is no real MGA file; the ST 2109 metadata itself is not interpreted. Plan: CFA4-SMPTE-GAP-002 chapter D (SZ-E E4) |
 
 ## Timed text track files
 
