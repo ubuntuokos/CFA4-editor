@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import uuid
+from typing import Any
 
 import pytest
 
@@ -19,15 +20,15 @@ from backlot_helpers import ME, OTHER, backlot_events, count, make_production  #
 SEC = 254_016_000_000
 
 
-def _story(engine: Engine, pid: uuid.UUID, code: str = "S1", **extra: object) -> dict:
+def _story(engine: Engine, pid: uuid.UUID, code: str = "S1", **extra: object) -> dict[str, Any]:
     return svc.create_story(engine, pid, {"code": code, "title": f"Story {code}", **extra}, ME)
 
 
-def _rundown(engine: Engine, pid: uuid.UUID, code: str = "R1", **extra: object) -> dict:
+def _rundown(engine: Engine, pid: uuid.UUID, code: str = "R1", **extra: object) -> dict[str, Any]:
     return svc.create_rundown(engine, pid, {"code": code, "title": f"Rundown {code}", **extra}, ME)
 
 
-def _uid(d: dict) -> uuid.UUID:
+def _uid(d: dict[str, Any]) -> uuid.UUID:
     return uuid.UUID(d["id"])
 
 
@@ -44,7 +45,7 @@ def test_a_story_is_created_in_the_first_status_with_version_one_and_an_audit_ev
     for bad in ({"code": "bad code", "title": "t"}, {"code": "A", "title": ""}, {"code": "A", "title": "t", "planned_duration_tick": -1},
                 {"code": "A", "title": "t", "planned_duration_tick": 1.5}, {"code": "A", "title": "t", "status": "approved"}):
         with pytest.raises((e.InvalidInput, e.RundownDurationInvalid)):
-            svc.create_story(engine, pid, bad, ME)  # type: ignore[arg-type]
+            svc.create_story(engine, pid, bad, ME)
 
 
 def test_a_content_change_makes_a_new_version_and_a_stale_write_is_refused(engine: Engine) -> None:

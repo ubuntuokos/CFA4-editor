@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 import uuid
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from typing import Any
 
@@ -619,7 +619,7 @@ def _timing_event(u: Uow, row: Mapping[Any, Any], before: Mapping[str, Any], aft
         )  # fmt: skip
 
 
-def _content_tx(engine: Engine, rundown_id: uuid.UUID, actor: Actor, work: Any) -> Any:
+def _content_tx[T](engine: Engine, rundown_id: uuid.UUID, actor: Actor, work: Callable[[Uow, Mapping[Any, Any]], T]) -> T:
     """Lock the rundown, check the writer and that it is not archived, run ``work(u, rundown_row)``, add the timing event."""
     try:
         with uow(engine, actor) as u:
@@ -839,7 +839,7 @@ def rundown_timing(engine: Engine, rundown_id: uuid.UUID, actor: Actor | None = 
             row = load_rundown(conn, rundown_id)
             _require_member(conn, row["production_id"], actor, None)
             out = _timing_of(conn, rundown_id)
-            end = timing.planned_end(row["planned_start"], int(out["planned_total_tick"]))  # type: ignore[call-overload]
+            end = timing.planned_end(row["planned_start"], int(out["planned_total_tick"]))
             out["planned_start"] = _jsonable(row["planned_start"])
             out["planned_end"] = _jsonable(end)
             out["rundown_id"] = str(rundown_id)
