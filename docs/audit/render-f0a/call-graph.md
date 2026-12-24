@@ -294,6 +294,7 @@ graph LR
 | `cfa4-engine/gate.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-project` | `ClipId`, `ItemId`, `TransitionId`, `find_effect` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/graphic_describe.rs` | `cfa4-project` | `ClipId`, `graphic` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-project` | `CaptionAlign`, `CaptionAnchor`, `ClipId`, `Param`, `ParamKind`, `StyleRun`, `TrackKind`, `find_effect`, `graphic`, `graphic_design`, `gtemplate` |
@@ -315,6 +316,7 @@ graph LR
 | `cfa4-engine/keyframe_clip.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/keyframe_move.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/keyframe_move.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/layer_ids.rs` | `cfa4-project` | `EffectInstance`, `gtemplate` |
 | `cfa4-engine/legibility.rs` | `cfa4-project` | `ItemKind`, `graphic`, `validate_frame_size` |
 | `cfa4-engine/legibility.rs` | `cfa4-render` | `RenderOptions`, `graphic_clip`, `output_size`, `render_sequence` |
 | `cfa4-engine/legibility.rs` | `cfa4-time` | `Tick` |
@@ -529,6 +531,9 @@ graph LR
 | `cfa4-engine/source_monitor.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-audio-dsp` | `spectrogram` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-render` | `audio` |
+| `cfa4-engine/stabilizer_analyze.rs` | `cfa4-export` | `Report` |
+| `cfa4-engine/stabilizer_analyze.rs` | `cfa4-media` | `cancel` |
+| `cfa4-engine/stabilizer_analyze.rs` | `cfa4-render` | `RenderOptions`, `render_sequence`, `vfx` |
 | `cfa4-engine/studio.rs` | `cfa4-geom` | `Affine`, `Vec2` |
 | `cfa4-engine/studio.rs` | `cfa4-media` | `still` |
 | `cfa4-engine/studio.rs` | `cfa4-project` | `Param`, `Project`, `graphic`, `studio` |
@@ -962,6 +967,8 @@ graph LR
 | `cfa4-engine` | `sequence_extras.rs` | `mix_peak_db` |
 | `cfa4-engine` | `settings.rs` | `previews_root` |
 | `cfa4-engine` | `studio.rs` | `render_source` |
+| `cfa4-engine` | `surface_edit.rs` | `cmd_export` |
+| `cfa4-engine` | `surface_edit.rs` | `export` |
 | `cfa4-engine` | `voiceover.rs` | `mix_cues` |
 | `cfa4-export` | `audio_copy.rs` | `mux_audio_tracks` |
 | `cfa4-export` | `audio_copy.rs` | `mux_with_audio` |
@@ -1036,7 +1043,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 884 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 890 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 
@@ -1204,7 +1211,7 @@ A többi 884 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (25)
+### Szín (26)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1224,6 +1231,7 @@ A többi 884 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `settings.rs` | struct | `LabelColor` |
 | `cfa4-engine` | `surface_feedback.rs` | enum | `TallyColor` |
 | `cfa4-export` | `lib.rs` | struct | `ColorSignal` |
+| `cfa4-frame` | `side.rs` | enum | `DynamicHdr` |
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
 | `cfa4-gpu` | `transfer/device.rs` | struct | `TransferDevice` |
 | `cfa4-gpu` | `transfer/mod.rs` | trait | `GpuTransfer` |

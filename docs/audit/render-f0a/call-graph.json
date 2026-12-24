@@ -703,6 +703,16 @@
   },
   {
    "crate": "cfa4-engine",
+   "fn": "cmd_export",
+   "module": "surface_edit.rs"
+  },
+  {
+   "crate": "cfa4-engine",
+   "fn": "export",
+   "module": "surface_edit.rs"
+  },
+  {
+   "crate": "cfa4-engine",
    "fn": "mix_cues",
    "module": "voiceover.rs"
   },
@@ -4342,6 +4352,20 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_edit.rs",
+   "name": "Editor"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "surface_edit.rs",
+   "name": "Fault"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "surface_feedback.rs",
    "name": "LedOutput"
@@ -5451,6 +5475,13 @@
    "kind": "enum",
    "module": "validation.rs",
    "name": "Verdict"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "enum",
+   "module": "compressed.rs",
+   "name": "UploadError"
   },
   {
    "class": "other",
@@ -14061,6 +14092,31 @@
   {
    "from": "cfa4-engine/spectrogram.rs",
    "item": "audio",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "cancel",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "RenderOptions",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "render_sequence",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "vfx",
    "to": "cfa4-render"
   },
   {
