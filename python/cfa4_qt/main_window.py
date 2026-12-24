@@ -87,6 +87,7 @@ from .panels.mixer import ClipMixerPanel, TrackMixerPanel
 from .panels.monitor import Monitor, ProgramMonitor, SourceMonitor
 from .panels.monitor_view import build_view_menu
 from .panels.multicam import EditCamerasDialog, MulticamController, SyncDialog
+from .panels.multicam_auto import AutoSwitchDialog
 from .panels.project import ProjectPanel
 from .panels.properties import PropertiesPanel
 from .panels.quick_export import QuickExport
@@ -1686,6 +1687,19 @@ class MainWindow(QMainWindow):
         dialog.open()
         return dialog
 
+    def open_auto_switch(self) -> AutoSwitchDialog:
+        """Clip ▸ Multi-Camera ▸ Automatic Switching…"""
+
+        def done(text: str) -> None:
+            self.statusBar().showMessage(text, 6000)
+            self.schedule_refresh()
+
+        dialog = AutoSwitchDialog(self, self.engine, (self.sequence or {}).get("settings"), done)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.last_dialog = dialog
+        dialog.open()
+        return dialog
+
     def open_clip_dialog(self, cid: str) -> None:
         """An Edit / Clip / File menu command's dialog, from the engine's ``dialog.defaults``."""
 
@@ -3066,6 +3080,9 @@ class MainWindow(QMainWindow):
             return
         if cmd.id in SYNC_DIALOGS:
             self.open_sync_dialog(SYNC_DIALOGS[cmd.id])
+            return
+        if cmd.id == "multicam.autoSwitch":
+            self.open_auto_switch()
             return
         if cmd.id == "clip.remix.properties":
             self.open_remix_properties()

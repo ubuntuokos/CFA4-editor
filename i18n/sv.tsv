@@ -6645,3 +6645,17 @@ export.summary	Low	låg
 	GENERATING	GENERERAR
 	ERROR	FEL
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset anger bildspårsfilens lagrade och aktiva bildyta och exakt ett MCASubDescriptors-element (RDD 52, avsnitt 8.6, ST 429-16)
+	Automatic Switching…	Automatisk växling…
+	Automatic Switching	Automatisk växling
+	Separate microphones	Separata mikrofoner
+	Transcript speakers (less accurate)	Talare från transkriptet (mindre exakt)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Kortaste tagning (s):
+	Cut before speech (s):	Klipp före tal (s):
+	Not a microphone	Inte en mikrofon
+	No camera	Ingen kamera
+	None (keep the shot)	Ingen (behåll tagningen)
+	The multi-camera source has no transcript with speakers.	Multikamerakällan har inget transkript med talare.
+	Starts on {camera}	Börjar på {camera}
+	No cuts: nobody speaks long enough to switch.	Inga klipp: ingen talar tillräckligt länge för att växla.
+	{n} cut(s)	{n} klipp

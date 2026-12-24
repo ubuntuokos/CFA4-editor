@@ -6643,3 +6643,17 @@ export.summary	Low	thấp
 	GENERATING	ĐANG TẠO
 	ERROR	LỖI
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset cung cấp vùng hình ảnh đã lưu và vùng hoạt động của tệp rãnh hình ảnh cùng đúng một phần tử MCASubDescriptors (RDD 52, mục 8.6, ST 429-16)
+	Automatic Switching…	Tự động chuyển máy…
+	Automatic Switching	Tự động chuyển máy
+	Separate microphones	Micrô riêng
+	Transcript speakers (less accurate)	Người nói trong bản ghi lời (kém chính xác hơn)
+	Wide camera:	Máy quay toàn cảnh:
+	Shortest shot (s):	Cảnh ngắn nhất (giây):
+	Cut before speech (s):	Cắt trước lời nói (giây):
+	Not a microphone	Không phải micrô
+	No camera	Không có máy quay
+	None (keep the shot)	Không (giữ cảnh)
+	The multi-camera source has no transcript with speakers.	Nguồn nhiều máy quay không có bản ghi lời kèm người nói.
+	Starts on {camera}	Bắt đầu từ {camera}
+	No cuts: nobody speaks long enough to switch.	Không có điểm cắt: không ai nói đủ lâu để chuyển.
+	{n} cut(s)	{n} điểm cắt

@@ -6646,3 +6646,17 @@ export.summary	Low	žema
 	GENERATING	GENERAVIMAS
 	ERROR	KLAIDA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset pateikia vaizdo takelio failo saugomą ir aktyvią vaizdo sritį bei lygiai vieną MCASubDescriptors elementą (RDD 52, 8.6 skyrius, ST 429-16)
+	Automatic Switching…	Automatinis perjungimas…
+	Automatic Switching	Automatinis perjungimas
+	Separate microphones	Atskiri mikrofonai
+	Transcript speakers (less accurate)	Kalbėtojai iš transkripcijos (mažiau tikslu)
+	Wide camera:	Bendro plano kamera:
+	Shortest shot (s):	Trumpiausias kadras (s):
+	Cut before speech (s):	Pjūvis prieš kalbą (s):
+	Not a microphone	Ne mikrofonas
+	No camera	Be kameros
+	None (keep the shot)	Nėra (palikti kadrą)
+	The multi-camera source has no transcript with speakers.	Kelių kamerų šaltinis neturi transkripcijos su kalbėtojais.
+	Starts on {camera}	Pradedama nuo {camera}
+	No cuts: nobody speaks long enough to switch.	Pjūvių nėra: niekas nekalba pakankamai ilgai, kad būtų perjungta.
+	{n} cut(s)	{n} pjūvis(-iai)

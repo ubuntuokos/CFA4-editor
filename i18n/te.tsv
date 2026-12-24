@@ -6588,3 +6588,17 @@ export.summary	Low	తక్కువ
 	GENERATING	సృష్టిస్తోంది
 	ERROR	లోపం
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset చిత్ర ట్రాక్ ఫైల్ యొక్క నిల్వ చేసిన మరియు యాక్టివ్ చిత్ర ప్రాంతాన్ని మరియు సరిగ్గా ఒక MCASubDescriptors మూలకాన్ని ఇస్తుంది (RDD 52, విభాగం 8.6, ST 429-16)
+	Automatic Switching…	ఆటోమేటిక్ స్విచింగ్…
+	Automatic Switching	ఆటోమేటిక్ స్విచింగ్
+	Separate microphones	వేర్వేరు మైక్రోఫోన్లు
+	Transcript speakers (less accurate)	ట్రాన్స్‌క్రిప్ట్ వక్తలు (తక్కువ ఖచ్చితత్వం)
+	Wide camera:	వైడ్ కెమెరా:
+	Shortest shot (s):	అతి చిన్న షాట్ (సె):
+	Cut before speech (s):	మాటకు ముందు కట్ (సె):
+	Not a microphone	మైక్రోఫోన్ కాదు
+	No camera	కెమెరా లేదు
+	None (keep the shot)	ఏదీ లేదు (షాట్ కొనసాగించు)
+	The multi-camera source has no transcript with speakers.	మల్టీ-కెమెరా సోర్స్‌లో వక్తలతో ట్రాన్స్‌క్రిప్ట్ లేదు.
+	Starts on {camera}	{camera} తో ప్రారంభం
+	No cuts: nobody speaks long enough to switch.	కట్‌లు లేవు: మారడానికి సరిపడా సేపు ఎవరూ మాట్లాడరు.
+	{n} cut(s)	{n} కట్(లు)

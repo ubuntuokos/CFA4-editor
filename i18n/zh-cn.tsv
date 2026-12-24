@@ -6623,3 +6623,17 @@
 	GENERATING	生成中
 	ERROR	错误
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 给出图像轨道文件的存储区域和活动区域，以及恰好一个 MCASubDescriptors 元素（RDD 52 第 8.6 节，ST 429-16）
+	Automatic Switching…	自动切换…
+	Automatic Switching	自动切换
+	Separate microphones	独立麦克风
+	Transcript speakers (less accurate)	转录中的说话人（准确度较低）
+	Wide camera:	全景机位：
+	Shortest shot (s):	最短镜头（秒）：
+	Cut before speech (s):	说话前切换（秒）：
+	Not a microphone	不是麦克风
+	No camera	无机位
+	None (keep the shot)	无（保持当前镜头）
+	The multi-camera source has no transcript with speakers.	多机位源没有带说话人的转录。
+	Starts on {camera}	从{camera}开始
+	No cuts: nobody speaks long enough to switch.	无剪切点：没有人说话时间长到需要切换。
+	{n} cut(s)	{n} 个剪切点

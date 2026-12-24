@@ -6643,3 +6643,17 @@ export.summary	Low	низак
 	GENERATING	ГЕНЕРИСАЊЕ
 	ERROR	ГРЕШКА
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset даје сачувану и активну област слике датотеке видео записа и тачно један елемент MCASubDescriptors (RDD 52, одељак 8.6, ST 429-16)
+	Automatic Switching…	Аутоматско пребацивање…
+	Automatic Switching	Аутоматско пребацивање
+	Separate microphones	Одвојени микрофони
+	Transcript speakers (less accurate)	Говорници из транскрипта (мање тачно)
+	Wide camera:	Широка камера:
+	Shortest shot (s):	Најкраћи кадар (с):
+	Cut before speech (s):	Рез пре говора (с):
+	Not a microphone	Није микрофон
+	No camera	Без камере
+	None (keep the shot)	Ниједна (задржи кадар)
+	The multi-camera source has no transcript with speakers.	Вишекамерни извор нема транскрипт са говорницима.
+	Starts on {camera}	Почиње са {camera}
+	No cuts: nobody speaks long enough to switch.	Нема резова: нико не говори довољно дуго за пребацивање.
+	{n} cut(s)	{n} рез(ова)

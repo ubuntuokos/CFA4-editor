@@ -1,0 +1,16 @@
+# Required interface strings of automatic multi-camera switching (multicam.autoSwitch).
+# One American-English source string per line; every key is translated in all 32 full catalogs.
+Automatic Switching…
+Automatic Switching
+Separate microphones
+Transcript speakers (less accurate)
+Wide camera:
+Shortest shot (s):
+Cut before speech (s):
+Not a microphone
+No camera
+None (keep the shot)
+The multi-camera source has no transcript with speakers.
+Starts on {camera}
+No cuts: nobody speaks long enough to switch.
+{n} cut(s)

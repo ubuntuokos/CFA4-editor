@@ -6646,3 +6646,17 @@ export.summary	Low	დაბალი
 	GENERATING	გენერირება
 	ERROR	შეცდომა
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset მიუთითებს სურათის ტრეკის ფაილის შენახულ და აქტიურ არეს და ზუსტად ერთ MCASubDescriptors ელემენტს (RDD 52, ნაწილი 8.6, ST 429-16)
+	Automatic Switching…	ავტომატური გადართვა…
+	Automatic Switching	ავტომატური გადართვა
+	Separate microphones	ცალკე მიკროფონები
+	Transcript speakers (less accurate)	მოსაუბრეები ტრანსკრიპტიდან (ნაკლებად ზუსტი)
+	Wide camera:	ფართო ხედის კამერა:
+	Shortest shot (s):	უმოკლესი კადრი (წმ):
+	Cut before speech (s):	ჭრა საუბრამდე (წმ):
+	Not a microphone	არ არის მიკროფონი
+	No camera	კამერის გარეშე
+	None (keep the shot)	არცერთი (კადრი დარჩეს)
+	The multi-camera source has no transcript with speakers.	მრავალკამერიან წყაროს არ აქვს ტრანსკრიპტი მოსაუბრეებით.
+	Starts on {camera}	იწყება კამერით {camera}
+	No cuts: nobody speaks long enough to switch.	ჭრა არ არის: არავინ საუბრობს გადასართავად საკმარისად დიდხანს.
+	{n} cut(s)	{n} ჭრა

@@ -3736,6 +3736,20 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "multicam_auto.rs",
+   "name": "Heard"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "multicam_auto.rs",
+   "name": "Rules"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "type",
    "module": "narration.rs",
    "name": "SynthCache"
@@ -12350,6 +12364,51 @@
   {
    "from": "cfa4-engine/multicam.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "sync",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "DemoScene",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "SequenceSettings",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "SourceProvider",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/multicam_auto.rs",
+   "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
   },
   {
