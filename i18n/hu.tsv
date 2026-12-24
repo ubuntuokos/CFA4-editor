@@ -5737,6 +5737,10 @@ export.summary	Low	alacsony
 	The 3D asset was imported.	A 3D-eszköz importálva.
 	The 3D asset was relinked.	A 3D-eszköz újrakötve.
 	The 3D asset was removed.	A 3D-eszköz eltávolítva.
+	3D clips of this asset:	Az eszköz 3D-klipjei:
+	The 3D clip was changed.	A 3D-klip módosítva.
+	Render request: animation time {secs} s (route {route}).	Renderelési kérés: animációs idő {secs} mp ({route} út).
+	That time is outside the clip.	Ez az időpont a klipen kívül van.
 	All files are as imported.	Minden fájl az importáltnak megfelelő.
 	Some files changed or are missing.	Néhány fájl megváltozott vagy hiányzik.
 	Clip Black	Fekete vágása

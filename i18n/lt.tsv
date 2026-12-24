@@ -5683,6 +5683,10 @@ export.summary	Low	žema
 	Cannot be read	Nepavyksta perskaityti
 	missing	trūksta
 	The 3D asset was removed.	3D išteklius pašalintas.
+	3D clips of this asset:	Šio ištekliaus 3D klipai:
+	The 3D clip was changed.	3D klipas pakeistas.
+	Render request: animation time {secs} s (route {route}).	Atvaizdavimo užklausa: animacijos laikas {secs} s ({route} kelias).
+	That time is outside the clip.	Šis laikas yra už klipo ribų.
 	The 3D asset was imported.	3D išteklius importuotas.
 	Clip Black	Juodos apkirpimas
 	Clip White	Baltos apkirpimas

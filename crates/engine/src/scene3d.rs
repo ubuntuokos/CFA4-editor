@@ -6,7 +6,11 @@
 //! per asset and switching loses nothing (P-A3).
 
 use cfa4_model3d::{Format, Limits, Scene3d as Model};
-use cfa4_project::scene3d::{AssetDependency, AssetSummary, MAX_ASSETS, MAX_ENTRIES, NodeOverride, Route, Scene3dAsset, UnsupportedItem};
+use cfa4_project::scene3d::{
+    AssetDependency, AssetSummary, MAX_ASSETS, MAX_CLIPS, MAX_ENTRIES, MAX_SPEED_TERM, MAX_TEXT, NodeOverride, Route, Scene3dAsset, Scene3dClip,
+    UnsupportedItem,
+};
+use cfa4_time::Tick;
 use serde_json::{Value, json};
 use std::path::Path;
 
@@ -31,6 +35,23 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             true,
         ),
         c("scene3d.remove", "Remove 3D Asset", r#"{"id":n}"#, remove, true),
+        c(
+            "scene3d.clipAdd",
+            "Add 3D Clip",
+            r#"{"asset":n,"duration":n,"name":str?,"camera":n|null?,"animation":n|null?,"animStart":n?,"speedNum":n?,"speedDen":n?,"loop":bool?}"#,
+            clip_add,
+            true,
+        ),
+        c(
+            "scene3d.clipSet",
+            "Edit 3D Clip",
+            r#"{"id":n,"name":str?,"camera":n|null?,"animation":n|null?,"duration":n?,"animStart":n?,"speedNum":n?,"speedDen":n?,"loop":bool?}"#,
+            clip_set,
+            true,
+        ),
+        c("scene3d.clipRemove", "Remove 3D Clip", r#"{"id":n}"#, clip_remove, true),
+        c("scene3d.clipList", "List 3D Clips", "{}", clip_list, false),
+        c("scene3d.clipPreview", "Preview Request of a 3D Clip", r#"{"id":n,"at":n}"#, clip_preview, false),
     ]
     .into_iter()
     .chain(crate::scene3d_core::commands())
@@ -242,6 +263,11 @@ fn relink(s: &mut Session, p: &Value) -> Result<Value> {
                 a.overrides.clear();
                 a.active_camera = None;
                 a.active_animation = None;
+                // indices of the old file mean nothing in a different one
+                for c in proj.scene3d.clips.iter_mut().filter(|c| c.asset == id) {
+                    c.camera = None;
+                    c.animation = None;
+                }
             }
         }
         bump_scene(proj);
@@ -329,6 +355,8 @@ fn remove(s: &mut Session, p: &Value) -> Result<Value> {
     check_revision(s, C, p)?;
     s.edit("Remove 3D Asset", |proj, _| {
         proj.scene3d.assets.retain(|a| a.id != id);
+        // a clip cannot outlive its asset; one undo step brings both back
+        proj.scene3d.clips.retain(|c| c.asset != id);
         bump_scene(proj);
         Ok(())
     })?;
@@ -370,4 +398,164 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let files = write_export(&plan, out_dir, &stem, bool_p(p, "overwrite").unwrap_or(false)).map_err(|e| bad(C, e.to_string()))?;
     Ok(json!({"written": true, "loss": loss, "files": files.iter().map(|f| f.to_string_lossy()).collect::<Vec<_>>()}))
+}
+
+/// An optional integer parameter that may be `null`: `Ok(None)` when absent, `Ok(Some(None))` for null.
+fn opt_idx(cmd: &str, p: &Value, key: &str, limit: u64) -> Result<Option<Option<u64>>> {
+    match p.get(key) {
+        None => Ok(None),
+        Some(Value::Null) => Ok(Some(None)),
+        Some(v) => {
+            let i = v.as_u64().ok_or_else(|| bad(cmd, format!("`{key}` is an index or null")))?;
+            if i >= limit { Err(bad(cmd, format!("`{key}` {i} is out of range ({limit})"))) } else { Ok(Some(Some(i))) }
+        }
+    }
+}
+
+fn int_p(cmd: &str, p: &Value, key: &str, lo: i64, hi: i64) -> Result<Option<i64>> {
+    match p.get(key) {
+        None => Ok(None),
+        Some(v) => {
+            let n = v.as_i64().filter(|n| (lo..=hi).contains(n)).ok_or_else(|| bad(cmd, format!("`{key}` is a whole number from {lo} to {hi}")))?;
+            Ok(Some(n))
+        }
+    }
+}
+
+fn clip_view(c: &Scene3dClip) -> Value {
+    json!({
+        "id": c.id, "name": c.name, "asset": c.asset, "camera": c.camera, "animation": c.animation,
+        "animStart": c.anim_start.0, "duration": c.duration.0, "speedNum": c.speed_num, "speedDen": c.speed_den, "loop": c.looped,
+    })
+}
+
+/// Applies the optional fields of `p` to `c` (shared by add and set); validates against `a`.
+fn apply_clip(cmd: &str, p: &Value, a: &Scene3dAsset, c: &mut Scene3dClip) -> Result<()> {
+    if let Some(n) = str_p(p, "name") {
+        if n.len() > MAX_TEXT {
+            return Err(bad(cmd, "`name` is too long"));
+        }
+        c.name = n.to_string();
+    }
+    if let Some(v) = opt_idx(cmd, p, "camera", a.summary.cameras)? {
+        c.camera = v;
+    }
+    if let Some(v) = opt_idx(cmd, p, "animation", a.summary.animations)? {
+        c.animation = v;
+    }
+    if let Some(n) = int_p(cmd, p, "duration", 1, Tick::MAX.0)? {
+        c.duration = Tick(n);
+    }
+    if let Some(n) = int_p(cmd, p, "animStart", 0, Tick::MAX.0)? {
+        c.anim_start = Tick(n);
+    }
+    if let Some(n) = int_p(cmd, p, "speedNum", 1, MAX_SPEED_TERM)? {
+        c.speed_num = n;
+    }
+    if let Some(n) = int_p(cmd, p, "speedDen", 1, MAX_SPEED_TERM)? {
+        c.speed_den = n;
+    }
+    if let Some(b) = bool_p(p, "loop") {
+        c.looped = b;
+    }
+    Ok(())
+}
+
+fn clip_add(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipAdd";
+    let asset = u64_p(p, "asset").ok_or_else(|| bad(C, "need `asset`"))?;
+    if p.get("duration").is_none() {
+        return Err(bad(C, "need `duration` (ticks)"));
+    }
+    let a = s.project.scene3d.get(asset).ok_or_else(|| bad(C, format!("no 3D asset {asset}")))?.clone();
+    if s.project.scene3d.clips.len() >= MAX_CLIPS {
+        return Err(bad(C, format!("a project holds at most {MAX_CLIPS} 3D clips")));
+    }
+    // default pick: what the asset has selected
+    let mut clip = Scene3dClip {
+        id: 0,
+        name: format!("{} clip", a.name),
+        asset,
+        camera: a.active_camera,
+        animation: a.active_animation,
+        anim_start: Tick::ZERO,
+        duration: Tick(1),
+        speed_num: 1,
+        speed_den: 1,
+        looped: false,
+    };
+    apply_clip(C, p, &a, &mut clip)?;
+    let id = s.edit("Add 3D Clip", |proj, _| {
+        clip.id = proj.alloc_id();
+        let id = clip.id;
+        proj.scene3d.clips.push(clip);
+        Ok(id)
+    })?;
+    Ok(json!({"id": id, "clip": s.project.scene3d.clip(id).map(clip_view)}))
+}
+
+fn clip_id(cmd: &str, s: &Session, p: &Value) -> Result<(u64, Scene3dClip)> {
+    let id = id_p(cmd, p)?;
+    let c = s.project.scene3d.clip(id).ok_or_else(|| bad(cmd, format!("no 3D clip {id}")))?.clone();
+    Ok((id, c))
+}
+
+fn clip_set(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipSet";
+    let (id, mut clip) = clip_id(C, s, p)?;
+    let a = s.project.scene3d.get(clip.asset).ok_or_else(|| bad(C, "the clip's asset is gone"))?.clone();
+    apply_clip(C, p, &a, &mut clip)?;
+    s.edit("Edit 3D Clip", |proj, _| {
+        if let Some(c) = proj.scene3d.clips.iter_mut().find(|c| c.id == id) {
+            *c = clip;
+        }
+        Ok(())
+    })?;
+    Ok(json!({"id": id, "clip": s.project.scene3d.clip(id).map(clip_view)}))
+}
+
+fn clip_remove(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipRemove";
+    let (id, _) = clip_id(C, s, p)?;
+    s.edit("Remove 3D Clip", |proj, _| {
+        proj.scene3d.clips.retain(|c| c.id != id);
+        Ok(())
+    })?;
+    Ok(json!({"id": id}))
+}
+
+fn clip_list(s: &mut Session, _p: &Value) -> Result<Value> {
+    Ok(json!({"clips": s.project.scene3d.clips.iter().map(clip_view).collect::<Vec<_>>()}))
+}
+
+/// The time-dependent preview of a clip as a *request*: which file, route, camera, animation and
+/// animation time a backend must render for the clip-local tick `at`. The editor has no 3D
+/// renderer of its own (OPENUSD-3D-001 §11b/2: no render engine); the picture comes from the
+/// route-A backend (VFX-8), so this command never produces pixels (`rendered: false`).
+fn clip_preview(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipPreview";
+    let (id, clip) = clip_id(C, s, p)?;
+    let at = int_p(C, p, "at", i64::MIN / 4, i64::MAX / 4)?.ok_or_else(|| bad(C, "need `at` (ticks from the clip start)"))?;
+    let a = s.project.scene3d.get(clip.asset).ok_or_else(|| bad(C, "the clip's asset is gone"))?;
+    // the animation's length comes from the file, so the pick must still match it
+    let doc = s.path.as_deref().map(Path::new);
+    let anim_len = match clip.animation {
+        None => Tick::ZERO,
+        Some(i) => {
+            let path = crate::doc_path::resolve(&a.path, doc).map_err(|e| bad(C, e.to_string()))?;
+            let (model, hash) = read_asset(Path::new(&path)).map_err(|e| bad(C, e))?;
+            if hash != a.sha256 {
+                return Err(bad(C, "the file changed since it was imported; check it and relink first"));
+            }
+            let secs = model.animations.get(i as usize).map(|x| x.duration_secs).ok_or_else(|| bad(C, "the animation no longer exists in the file"))?;
+            if secs.is_finite() && secs > 0.0 { Tick::from_seconds_f64(secs.min(1.0e6)) } else { Tick::ZERO }
+        }
+    };
+    let time = clip.animation_time(Tick(at), anim_len);
+    Ok(json!({
+        "id": id, "rendered": false, "inside": time.is_some(),
+        "asset": a.id, "path": a.path, "sha256": a.sha256, "route": if a.route == Route::A { "A" } else { "B" },
+        "camera": clip.camera, "animation": clip.animation,
+        "animationTime": time.map(|t| t.0), "animationSeconds": time.map(Tick::seconds),
+    }))
 }

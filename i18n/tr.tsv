@@ -5681,6 +5681,10 @@ export.summary	Low	düşük
 	Cannot be read	Okunamıyor
 	missing	eksik
 	The 3D asset was removed.	3B varlık kaldırıldı.
+	3D clips of this asset:	Bu varlığın 3B klipleri:
+	The 3D clip was changed.	3B klip değiştirildi.
+	Render request: animation time {secs} s (route {route}).	Render isteği: animasyon süresi {secs} sn (yol {route}).
+	That time is outside the clip.	Bu zaman klibin dışında.
 	The 3D asset was imported.	3B varlık içe aktarıldı.
 	Clip Black	Siyahı kırp
 	Clip White	Beyazı kırp

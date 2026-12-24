@@ -5680,6 +5680,10 @@ export.summary	Low	低
 	Cannot be read	無法讀取
 	missing	遺失
 	The 3D asset was removed.	已移除 3D 資產。
+	3D clips of this asset:	此資源的3D剪輯：
+	The 3D clip was changed.	3D剪輯已變更。
+	Render request: animation time {secs} s (route {route}).	轉譯要求：動畫時間 {secs} 秒（路徑 {route}）。
+	That time is outside the clip.	該時間在剪輯之外。
 	The 3D asset was imported.	已匯入 3D 資產。
 	Clip Black	黑色裁切
 	Clip White	白色裁切

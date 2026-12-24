@@ -5682,6 +5682,10 @@ export.summary	Low	χαμηλή
 	Cannot be read	Δεν είναι δυνατή η ανάγνωση
 	missing	λείπει
 	The 3D asset was removed.	Το στοιχείο 3D αφαιρέθηκε.
+	3D clips of this asset:	Κλιπ 3D αυτού του στοιχείου:
+	The 3D clip was changed.	Το κλιπ 3D άλλαξε.
+	Render request: animation time {secs} s (route {route}).	Αίτημα απόδοσης: χρόνος κίνησης {secs} s (διαδρομή {route}).
+	That time is outside the clip.	Αυτή η χρονική στιγμή είναι εκτός του κλιπ.
 	The 3D asset was imported.	Το στοιχείο 3D εισήχθη.
 	Clip Black	Αποκοπή μαύρου
 	Clip White	Αποκοπή λευκού

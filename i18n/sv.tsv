@@ -5682,6 +5682,10 @@ export.summary	Low	låg
 	Cannot be read	Kan inte läsas
 	missing	saknas
 	The 3D asset was removed.	3D-tillgången togs bort.
+	3D clips of this asset:	3D-klipp för den här tillgången:
+	The 3D clip was changed.	3D-klippet ändrades.
+	Render request: animation time {secs} s (route {route}).	Renderingsbegäran: animationstid {secs} s (väg {route}).
+	That time is outside the clip.	Tidpunkten ligger utanför klippet.
 	The 3D asset was imported.	3D-tillgången importerades.
 	Clip Black	Klipp svart
 	Clip White	Klipp vitt

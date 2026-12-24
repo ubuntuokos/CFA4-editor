@@ -5688,6 +5688,10 @@
 	Cannot be read	Nicht lesbar
 	missing	fehlt
 	The 3D asset was removed.	Das 3D-Asset wurde entfernt.
+	3D clips of this asset:	3D-Clips dieses Assets:
+	The 3D clip was changed.	Der 3D-Clip wurde geändert.
+	Render request: animation time {secs} s (route {route}).	Render-Anfrage: Animationszeit {secs} s (Weg {route}).
+	That time is outside the clip.	Dieser Zeitpunkt liegt außerhalb des Clips.
 	The 3D asset was imported.	Das 3D-Asset wurde importiert.
 	Clip Black	Schwarz beschneiden
 	Clip White	Weiß beschneiden

@@ -5682,6 +5682,10 @@ export.summary	Low	lav
 	Cannot be read	Kan ikke læses
 	missing	mangler
 	The 3D asset was removed.	3D-aktivet blev fjernet.
+	3D clips of this asset:	3D-klip for dette aktiv:
+	The 3D clip was changed.	3D-klippet blev ændret.
+	Render request: animation time {secs} s (route {route}).	Gengivelsesanmodning: animationstid {secs} s (rute {route}).
+	That time is outside the clip.	Tidspunktet ligger uden for klippet.
 	The 3D asset was imported.	3D-aktivet blev importeret.
 	Clip Black	Klip sort
 	Clip White	Klip hvid

@@ -5685,6 +5685,10 @@
 	Cannot be read	Illisible
 	missing	manquant
 	The 3D asset was removed.	La ressource 3D a été supprimée.
+	3D clips of this asset:	Clips 3D de cet élément :
+	The 3D clip was changed.	Le clip 3D a été modifié.
+	Render request: animation time {secs} s (route {route}).	Demande de rendu : temps d'animation {secs} s (voie {route}).
+	That time is outside the clip.	Cet instant est en dehors du clip.
 	The 3D asset was imported.	La ressource 3D a été importée.
 	Clip Black	Écrêtage du noir
 	Clip White	Écrêtage du blanc

@@ -5690,6 +5690,10 @@
 	Cannot be read	読み取れません
 	missing	見つかりません
 	The 3D asset was removed.	3Dアセットを削除しました。
+	3D clips of this asset:	このアセットの3Dクリップ:
+	The 3D clip was changed.	3Dクリップを変更しました。
+	Render request: animation time {secs} s (route {route}).	レンダリング要求: アニメーション時間 {secs} 秒（経路 {route}）。
+	That time is outside the clip.	その時間はクリップの範囲外です。
 	The 3D asset was imported.	3Dアセットを読み込みました。
 	Clip Black	クリップブラック
 	Clip White	クリップホワイト

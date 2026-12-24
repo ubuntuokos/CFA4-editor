@@ -5680,6 +5680,10 @@ export.summary	Low	laag
 	Cannot be read	Kan niet worden gelezen
 	missing	ontbreekt
 	The 3D asset was removed.	De 3D-asset is verwijderd.
+	3D clips of this asset:	3D-clips van dit item:
+	The 3D clip was changed.	De 3D-clip is gewijzigd.
+	Render request: animation time {secs} s (route {route}).	Renderverzoek: animatietijd {secs} s (route {route}).
+	That time is outside the clip.	Dat tijdstip valt buiten de clip.
 	The 3D asset was imported.	De 3D-asset is geïmporteerd.
 	Clip Black	Zwart afkappen
 	Clip White	Wit afkappen

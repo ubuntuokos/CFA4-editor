@@ -5680,6 +5680,10 @@ export.summary	Low	niska
 	Cannot be read	Nie można odczytać
 	missing	brak
 	The 3D asset was removed.	Zasób 3D został usunięty.
+	3D clips of this asset:	Klipy 3D tego zasobu:
+	The 3D clip was changed.	Klip 3D został zmieniony.
+	Render request: animation time {secs} s (route {route}).	Żądanie renderowania: czas animacji {secs} s (ścieżka {route}).
+	That time is outside the clip.	Ta chwila leży poza klipem.
 	The 3D asset was imported.	Zasób 3D został zaimportowany.
 	Clip Black	Obcięcie czerni
 	Clip White	Obcięcie bieli

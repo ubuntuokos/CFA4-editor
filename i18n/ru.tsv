@@ -5659,6 +5659,10 @@
 	Cannot be read	Невозможно прочитать
 	missing	отсутствует
 	The 3D asset was removed.	3D-ресурс удалён.
+	3D clips of this asset:	3D-клипы этого ресурса:
+	The 3D clip was changed.	3D-клип изменён.
+	Render request: animation time {secs} s (route {route}).	Запрос на рендеринг: время анимации {secs} с (путь {route}).
+	That time is outside the clip.	Этот момент находится вне клипа.
 	The 3D asset was imported.	3D-ресурс импортирован.
 	Inner/Outer Matte	Внутренняя/внешняя маска
 	Clip Black	Обрезка чёрного

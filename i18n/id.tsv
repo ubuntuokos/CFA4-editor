@@ -5688,6 +5688,10 @@
 	Cannot be read	Tidak dapat dibaca
 	missing	hilang
 	The 3D asset was removed.	Aset 3D dihapus.
+	3D clips of this asset:	Klip 3D dari aset ini:
+	The 3D clip was changed.	Klip 3D diubah.
+	Render request: animation time {secs} s (route {route}).	Permintaan render: waktu animasi {secs} dtk (jalur {route}).
+	That time is outside the clip.	Waktu itu berada di luar klip.
 	The 3D asset was imported.	Aset 3D diimpor.
 	Clip Black	Pangkas Hitam
 	Clip White	Pangkas Putih

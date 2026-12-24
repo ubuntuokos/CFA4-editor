@@ -5682,6 +5682,10 @@ export.summary	Low	nizak
 	Cannot be read	Nije moguće pročitati
 	missing	nedostaje
 	The 3D asset was removed.	3D resurs je uklonjen.
+	3D clips of this asset:	3D klipovi ovog sredstva:
+	The 3D clip was changed.	3D klip je promenjen.
+	Render request: animation time {secs} s (route {route}).	Zahtev za renderovanje: vreme animacije {secs} s (putanja {route}).
+	That time is outside the clip.	Taj trenutak je van klipa.
 	The 3D asset was imported.	3D resurs je uvezen.
 	Clip Black	Odsecanje crne
 	Clip White	Odsecanje bele
