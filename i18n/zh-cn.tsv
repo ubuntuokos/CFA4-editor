@@ -1471,6 +1471,7 @@
 	Clear Muddiness	清除浑浊
 	Client	客户端
 	Clip	剪辑
+	Cloner…	克隆器…
 	Clip Level	剪辑电平
 	Clipping	削波
 	Clock Wipe	时钟擦除
@@ -4809,6 +4810,7 @@
 	Filter messages	筛选消息
 	Idle	空闲
 	Kernel dropped: {count}	内核丢弃：{count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	输出反馈：已发送 {sent}，已丢弃 {dropped}，无设备 {offline}，错误 {errors}，不支持 {unsupported}
 	Learn Assignments…	学习分配…
 	Load profile	加载配置
 	MIDI Monitor…	MIDI 监视器…
@@ -6617,9 +6619,24 @@
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	这是调研清单，不是支持清单。CFA4 不会安装任何驱动程序：请继续使用系统已在使用的驱动程序。
 	The driver catalog could not be read.	无法读取驱动程序目录。
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 指明 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1，并提供有效的 MainSoundConfiguration（RDD 52 第 8.6 节，ST 429-16）
-	Cloner…	克隆器…
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	转录
 	GENERATING	生成中
 	ERROR	错误
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 给出图像轨道文件的存储区域和活动区域，以及恰好一个 MCASubDescriptors 元素（RDD 52 第 8.6 节，ST 429-16）
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	变体
+	Hook	开场钩子
+	Call to action	行动号召
+	Narrator	旁白
+	Add Variant	添加变体
+	Remove Variant	移除变体
+	Queue for export	加入导出队列
+	Make Variants	制作变体
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	每一行都会从此剪辑生成独立的序列：媒体共享，只有差异是新的
+	The quick clip's sound	快速剪辑的声音
+	Same aspect	相同宽高比
+	Making variants…	正在制作变体…
+	{count} variants made	已制作 {count} 个变体
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	请至少填写一行：开场钩子、行动号召、旁白、语言或宽高比
+	Quick Clip Variants	快速剪辑变体

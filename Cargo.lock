@@ -1437,6 +1437,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-audiovivid"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-audit"
 version = "0.10.0"
 dependencies = [
@@ -2126,6 +2135,7 @@ dependencies = [
  "cfa4-geom",
  "cfa4-h264",
  "cfa4-h264enc",
+ "cfa4-hdrvivid",
  "cfa4-hevc",
  "cfa4-hrtf",
  "cfa4-iab",
@@ -2417,6 +2427,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-hdrvivid"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
+ "proptest",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-heif"
 version = "0.10.0"
 dependencies = [
@@ -2538,6 +2558,7 @@ dependencies = [
  "cfa4-media",
  "cfa4-project",
  "cfa4-time",
+ "flate2",
  "proptest",
  "roxmltree",
  "serde",
@@ -3284,6 +3305,7 @@ dependencies = [
  "cfa4-plan-review",
  "cfa4-route",
  "cfa4-tasks",
+ "cfa4-texture-orch",
  "cfa4-time",
  "chrono",
  "deadpool-postgres",
@@ -3477,7 +3499,9 @@ dependencies = [
 name = "cfa4-texture-ktx"
 version = "0.10.0"
 dependencies = [
+ "cfa4-hap",
  "cfa4-metrics",
+ "cfa4-route",
  "cfa4-texture-backend",
  "cfa4-texture-host",
  "cfa4-texture-model",

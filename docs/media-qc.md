@@ -25,6 +25,15 @@ cfa4-cli qc export.mp4 --contact-sheet export.qc.png # also write the contact sh
 cfa4-cli qc export.mp4 --no-decode                    # only what the file says about itself
 ```
 
+`--profile` takes a built-in id, the id of one of your own profiles, or a `.toml` file.
+`cfa4-cli qc profiles list`, `qc profiles show <id|file.toml>` and `qc profiles check <file.toml>`
+list the profiles, print one, and say whether a file is a usable profile.
+
+Your own profiles live in `$XDG_CONFIG_HOME/cfa4/qc-profiles/<id>.toml` (else
+`~/.config/cfa4/qc-profiles/`). The id is the file name and can only use `a-z`, `0-9` and `-`
+(at most 64 characters, never a path, never a built-in id). The report records the profile's
+`id`, `version` and `sha256`, so an edited profile is told apart from the one a report used.
+
 The report is written atomically. Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE (1 is an
 error, 2 a usage error).
 
@@ -47,7 +56,12 @@ so every frontend, the control channel and MCP use the same commands:
 | `qc.run` `{"path"?, "queueItem"?, "profile"?, "expect"?, "wait"?}` | checks a file, or a finished queued export; for a queue item the render plan (frames rendered, rate, size, audio) and the links (project, sequence, export job, preset, render outcome) come from the item; `expect` refines the plan |
 | `qc.report.get` `{"path"}` | the verified report of a file (or its report path): verdict, summary, contact sheet path, the review questions and the full report |
 | `qc.review.save` `{"path", "review"}` | stores the human review (answers, findings with severity, time code and note) in the report and recomputes the verdict |
-| `qc.profiles.list` | the built-in profiles and their checks |
+| `qc.profiles.list` | the built-in profiles and the user's own (`source`: `builtin` or `user`), with their checks; a user file that cannot be used is listed under `unusable` with the reason |
+| `qc.profiles.get` `{"id"}` | one profile with its TOML text, `version` and `sha256` |
+| `qc.profiles.validate` `{"toml"}` | whether a text is a usable profile, and whether it can be saved as a user profile |
+| `qc.profiles.save` `{"toml"}` | validates and saves a user profile atomically; the `version` rises above the one on disk when the profile changed, an unchanged profile is left as it is |
+| `qc.profiles.duplicate` `{"from","id","title"?}` | copies a built-in or user profile under a new id (version 1) |
+| `qc.profiles.delete` `{"id"}` | removes a user profile (a built-in one is refused) |
 | `qc.index` | the reports recorded for the saved project |
 
 `export.queue.add` takes `"qc": "<profile>"` (or `true` for `delivery-web`): each output is
@@ -192,6 +206,15 @@ EBU R 128. Programme loudness −23 LUFS ±0.5 (warn to ±1), true peak ≤ −1
 no clipped samples, loudness range reported (optional), frame count exact, duration and A/V end
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
 for a broadcaster's own spec.
+
+**UWA parameter profiles** (`cfa4-qc-profile/2`, owner-approved 2026-12-23, plan `CODEC-BACKLOG-PLAN`, chapter "UWA-szabványok hasznosítása", item U2):
+`uwa-012-1-programme-4k` / `uwa-012-1-programme-8k` (T/UWA 012.1-2023: MXF OP1a, 4:2:2 or 4:4:4, 10 or 12 bit, BT.2020 HLG or PQ, audio 48 kHz
+or higher, true peak ≤ −2 dBTP, loudness −24 LKFS ±2 LU, A/V offset 20 ms, warn to 60 ms), `uwa-012-3-avs2-4k` / `uwa-012-3-avs3-8k`
+(T/UWA 012.3-2022: picture size, 4:2:0, 10 or 12 bit, BT.2020 HLG or PQ), `uwa-008-4k-edited-exchange` / `uwa-008-4k-compressed-exchange`
+(T/UWA 008-2022 §4.3.1 / §4.3.2: 3840×2160 or larger, 10 bit or more, BT.2020 HLG or PQ, 48 kHz). They check parameters only: a pass is not an
+UWA certification and the profiles never say "compliant". The standards' text is not copied; only the numeric requirements are. Not checked
+because no QC check measures it yet: bitrate and bitrate window, frame rate, GOP length, CBR fluctuation, signal range, programme length.
+The codec is not constrained either (the probe labels of AVS2/AVS3/XAVC-I/JPEG XS are not settled); the picture size, depth, chroma and colour are.
 
 ## Resumable run (TV-F1)
 

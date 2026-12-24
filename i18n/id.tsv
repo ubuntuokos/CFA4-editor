@@ -4837,6 +4837,7 @@
 	Filter messages	Saring pesan
 	Idle	Diam
 	Kernel dropped: {count}	Dibuang kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Umpan balik keluar: {sent} terkirim, {dropped} dibuang, {offline} tanpa perangkat, {errors} kesalahan, {unsupported} tidak didukung
 	Learn Assignments…	Pelajari penetapan…
 	Load profile	Muat profil
 	MIDI Monitor…	Monitor MIDI…
@@ -6651,3 +6652,19 @@
 	GENERATING	MEMBUAT
 	ERROR	GALAT
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset memberi area gambar tersimpan dan aktif dari berkas trek gambar serta tepat satu elemen MCASubDescriptors (RDD 52 bagian 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varian
+	Hook	Kait
+	Call to action	Ajakan bertindak
+	Narrator	Narator
+	Add Variant	Tambah Varian
+	Remove Variant	Hapus Varian
+	Queue for export	Masukkan ke antrean ekspor
+	Make Variants	Buat Varian
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Setiap baris menjadi sekuens sendiri dari klip ini: media dipakai bersama, hanya perbedaannya yang baru
+	The quick clip's sound	Suara klip cepat
+	Same aspect	Rasio aspek sama
+	Making variants…	Membuat varian…
+	{count} variants made	{count} varian dibuat
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Isi setidaknya satu baris: kait, ajakan bertindak, narator, bahasa, atau rasio aspek
+	Quick Clip Variants	Varian Klip Cepat

@@ -4827,6 +4827,7 @@ export.summary	Low	niska
 	Filter messages	Filtruj komunikaty
 	Idle	Bezczynny
 	Kernel dropped: {count}	Porzucone przez jądro: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Sprzężenie zwrotne do urządzenia: {sent} wysłano, {dropped} odrzucono, {offline} bez urządzenia, {errors} błędów, {unsupported} nieobsługiwane
 	Learn Assignments…	Uczenie przypisań…
 	Load profile	Wczytaj profil
 	MIDI Monitor…	Monitor MIDI…
@@ -6643,3 +6644,19 @@ export.summary	Low	niska
 	GENERATING	GENEROWANIE
 	ERROR	BŁĄD
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset podaje zapisany i aktywny obszar obrazu pliku ścieżki obrazu oraz dokładnie jeden element MCASubDescriptors (RDD 52, sekcja 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Warianty
+	Hook	Haczyk
+	Call to action	Wezwanie do działania
+	Narrator	Lektor
+	Add Variant	Dodaj wariant
+	Remove Variant	Usuń wariant
+	Queue for export	Dodaj do kolejki eksportu
+	Make Variants	Utwórz warianty
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Każdy wiersz staje się osobną sekwencją z tego klipu: multimedia są wspólne, nowe są tylko różnice
+	The quick clip's sound	Dźwięk szybkiego klipu
+	Same aspect	Te same proporcje
+	Making variants…	Tworzenie wariantów…
+	{count} variants made	Utworzono wariantów: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Wypełnij co najmniej jeden wiersz: haczyk, wezwanie do działania, lektora, język lub proporcje
+	Quick Clip Variants	Warianty szybkiego klipu

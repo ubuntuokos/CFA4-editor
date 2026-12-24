@@ -38,7 +38,7 @@ pub struct FfJob {
 }
 
 /// Options that take a value (the next argument).
-const VALUED: &[&str] = &[
+pub(crate) const VALUED: &[&str] = &[
     "-i",
     "-c",
     "-c:v",
@@ -65,7 +65,7 @@ const VALUED: &[&str] = &[
     "-v",
 ];
 /// Options without a value.
-const FLAGS: &[&str] = &["-y", "-n", "-an", "-vn", "-hide_banner", "-nostdin"];
+pub(crate) const FLAGS: &[&str] = &["-y", "-n", "-an", "-vn", "-hide_banner", "-nostdin"];
 /// Accepted and without effect: script compatibility (`docs/cli-ff.md`).
 const NO_EFFECT: &[&str] = &["-hide_banner", "-nostdin", "-loglevel", "-v"];
 /// ffmpeg encoder speed presets: not CFA4 export presets.
@@ -119,7 +119,7 @@ pub fn parse(args: &[String]) -> Result<FfJob, String> {
                     job.audio_codec = Some(audio_codec(&v)?);
                 }
             }
-            "-b:v" => job.bitrate_kbps = Some(parse_bitrate_kbps(&v)?),
+            "-b:v" => job.bitrate_kbps = Some(named(a, parse_bitrate_kbps(&v))?),
             "-crf" => {
                 let n: u8 = v.parse().map_err(|_| format!("-crf: expected 0..51, got `{v}`"))?;
                 if n > 51 {
@@ -133,12 +133,12 @@ pub fn parse(args: &[String]) -> Result<FfJob, String> {
                 }
                 job.preset = Some(v);
             }
-            "-s" => job.size = Some(parse_size(&v)?),
-            "-vf" => job.size = Some(parse_scale(&v)?),
-            "-r" => job.fps = Some(parse_rate(&v)?),
-            "-ss" => job.start = Some(parse_time(&v)?),
-            "-to" => job.end = Some(parse_time(&v)?),
-            "-t" => duration = Some(parse_time(&v)?),
+            "-s" => job.size = Some(named(a, parse_size(&v))?),
+            "-vf" => job.size = Some(named(a, parse_scale(&v))?),
+            "-r" => job.fps = Some(named(a, parse_rate(&v))?),
+            "-ss" => job.start = Some(named(a, parse_time(&v))?),
+            "-to" => job.end = Some(named(a, parse_time(&v))?),
+            "-t" => duration = Some(named(a, parse_time(&v))?),
             "-f" => fmt = Some(v),
             "-b:a" | "-map" | "-metadata" => return Err(format!("{a}: not supported yet (docs/cli-ff.md)")),
             _ => return Err(unsupported(a)),
@@ -170,6 +170,11 @@ pub fn parse(args: &[String]) -> Result<FfJob, String> {
     }
     job.format = Some(pick_format(&job, vcodec.as_deref(), fmt.as_deref())?);
     Ok(job)
+}
+
+/// A value error with the option named first (CFA4-FF-CLI-001 §8, NY-3): kept as is when it already is.
+fn named<T>(opt: &str, r: Result<T, String>) -> Result<T, String> {
+    r.map_err(|e| if e.starts_with(&format!("{opt}:")) || e.starts_with(&format!("{opt} ")) { e } else { format!("{opt}: {e}") })
 }
 
 fn unsupported(opt: &str) -> String {
@@ -477,5 +482,59 @@ mod tests {
         assert!(j.copy_video && j.copy_audio);
         let j = p("-i a -c:v copy -c:a aac o.mov").unwrap();
         assert!(j.copy_video && !j.copy_audio && j.audio_codec == Some("aac"));
+    }
+
+    /// The error contract (CFA4-FF-CLI-001 §8, NY-3): a refused option is named first in the message.
+    #[test]
+    fn a_refused_option_is_named_first() {
+        let long = format!("-i a -ss {} o.mp4", "1".repeat(5000));
+        let cases: Vec<(String, &str)> = vec![
+            ("-i a -filter_complex x o.mp4".into(), "-filter_complex"),
+            ("-i a -b:a 128k o.mp4".into(), "-b:a"),
+            ("-i a -map 0:v o.mp4".into(), "-map"),
+            ("-i a -metadata t=x o.mp4".into(), "-metadata"),
+            ("-i a -vf eq=1 o.mp4".into(), "-vf"),
+            ("-i a -preset slow o.mp4".into(), "-preset"),
+            ("-i a -c:v nonsense o.mp4".into(), "-c:v"),
+            ("-i a -c:a nonsense o.mp4".into(), "-c:a"),
+            ("-i a -crf 99 o.mp4".into(), "-crf"),
+            ("-i a -crf x o.mp4".into(), "-crf"),
+            ("-i a -b:v xyz o.mp4".into(), "-b:v"),
+            ("-i a -s 0x0 o.mp4".into(), "-s"),
+            ("-i a -r 0 o.mp4".into(), "-r"),
+            ("-i a -ss x o.mp4".into(), "-ss"),
+            ("-i a -to x o.mp4".into(), "-to"),
+            ("-i a -t x o.mp4".into(), "-t"),
+            ("-i a -f nope o.mp4".into(), "-f"),
+            ("-i a o.mp4 -b:v".into(), "-b:v"),
+            (long, "-ss"),
+        ];
+        for (cmd, opt) in cases {
+            let e = p(&cmd).err().unwrap_or_else(|| panic!("`{}` was accepted", &cmd[..cmd.len().min(60)]));
+            assert!(
+                e.starts_with(&format!("{opt}:")) || e.starts_with(&format!("{opt} ")),
+                "`{}`: the message does not start with `{opt}`: {e}",
+                &cmd[..cmd.len().min(60)]
+            );
+        }
+    }
+
+    /// The options the parser accepts, `cfa4-cli help` and `docs/cli-ff.md` name the same set.
+    #[test]
+    fn help_and_doc_list_every_accepted_option() {
+        let help = crate::HELP;
+        let from = help.find("  ff [-y|-n] -i <input>").expect("an ff section in `cfa4-cli help`");
+        let to = help[from..].find("  export --list-presets").map_or(help.len(), |n| from + n);
+        let tokens: std::collections::HashSet<&str> =
+            help[from..to].split(|c: char| c.is_whitespace() || ",()/;[]|.".contains(c)).filter(|t| t.starts_with('-')).collect();
+        let doc = include_str!("../../../docs/cli-ff.md");
+        // spellings of an option that the doc table lists under its short name
+        const ALIASES: &[&str] = &["-codec", "-codec:v", "-codec:a", "-vcodec", "-acodec", "-v"];
+        for o in VALUED.iter().chain(FLAGS) {
+            assert!(tokens.contains(o), "`cfa4-cli help` does not mention {o}");
+            if !ALIASES.contains(o) {
+                assert!(doc.contains(&format!("`{o}")), "docs/cli-ff.md does not list {o}");
+            }
+        }
     }
 }

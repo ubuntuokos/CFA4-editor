@@ -42,6 +42,7 @@ pub mod setup;
 pub mod story;
 pub mod story_api;
 pub mod tasks;
+pub mod texture_cache;
 
 use std::time::Duration;
 

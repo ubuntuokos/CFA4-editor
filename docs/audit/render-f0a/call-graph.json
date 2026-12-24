@@ -3947,6 +3947,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "quick_clip_variants.rs",
+   "name": "Row"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "relink.rs",
    "name": "Candidate"
   },
@@ -9228,6 +9235,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-cli/qc.rs",
+   "item": "userdir",
+   "to": "cfa4-qc"
+  },
+  {
    "from": "cfa4-cli/serve.rs",
    "item": "LoudnessMeter",
    "to": "cfa4-audio-dsp"
@@ -12988,6 +13000,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-engine/qc.rs",
+   "item": "userdir",
+   "to": "cfa4-qc"
+  },
+  {
    "from": "cfa4-engine/quick_clip.rs",
    "item": "ItemId",
    "to": "cfa4-project"
@@ -13139,6 +13156,16 @@
   },
   {
    "from": "cfa4-engine/quick_clip_template.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_variants.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_variants.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

@@ -19,6 +19,7 @@ from PySide6.QtGui import QColor, QGuiApplication, QPalette
 from PySide6.QtWidgets import QApplication, QProxyStyle, QStyle
 
 from .design import primitives as P
+from .design.contrast import ensure_contrast
 from .design.qss import style_sheet
 from .design.tokens import BY_KIND, DARK, DARKEST, LIGHT, Tokens
 from .i18n import N_
@@ -76,6 +77,10 @@ def with_appearance(t: Tokens, highlight: str | None, accessible_contrast: bool)
             changes.update(text_dim=P.GREY_157, text_faint=P.GREY_314, field_border=P.GREY_431)
         else:
             changes.update(text_dim=t.text, text_faint=P.GREY_659, tab_text=t.tab_text_active, field_border=P.GREY_416, separator=P.GREY_314)
+        # DS4 (D-DS3): the highlighted text and the timecode read with 4.5:1 on the panel in this layer; the parity
+        # themes keep their values
+        for name in ("hot_text", "timecode"):
+            changes[name] = ensure_contrast(changes.get(name, getattr(t, name)), t.panel_bg)
     return replace(t, **changes)
 
 

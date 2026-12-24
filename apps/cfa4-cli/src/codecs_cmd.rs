@@ -222,6 +222,13 @@ static ROWS: &[Row] = &[
         Detect("decoder crate only (library API): SIMPLE mono / stereo ASF; no A-SPX, A-CPL, SSF, immersive channel modes"),
         NoEnc,
     ),
+    audio(
+        "Audio Vivid (GY/T 363-2023)",
+        &["audiovivid"],
+        Own,
+        Detect("decoder crate only (library API): AASF / AATF container headers; no audio decoding yet"),
+        NoEnc,
+    ),
     audio("Monkey's Audio (APE)", &["ape"], Ported, Sw(""), NoEnc),
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),
     audio("Nintendo DSP ADPCM / PCM streams", &["nstream"], Ported, Sw("in .brstm, .bfstm and .bcstm files"), NoEnc),
@@ -269,6 +276,7 @@ static ROWS: &[Row] = &[
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
     "adapters",
+    "hdrvivid",
     "pkg-validate",
     "texture-backend",
     "texture-model",

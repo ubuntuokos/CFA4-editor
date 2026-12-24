@@ -401,6 +401,8 @@ fn oversized_unit_is_refused_without_reserving_it() {
             units: vec![Unit { pts: None, dts: None, key: true, disposable: false, size: u32::MAX, pos: 0, offset: 0, picture: None }],
             lpcm: None,
             aob: None,
+            avs: None,
+            utc_range_ms: None,
             pes_packets: 0,
             skipped_bytes: 0,
         }],

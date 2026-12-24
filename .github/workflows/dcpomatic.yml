@@ -7,11 +7,14 @@ name: CFA4 DCP-o-matic (pinned build, real DCP)
 # then an encrypted DCP and a KDM for a test certificate that CFA4 plays after `dcp.loadKdm`
 # (crates/engine/src/dcpomatic_real_tests.rs, phase 3).
 # Then the package test (phase DCPOM-5): the same chain built for the .deb's private folder against
-# CFA4's FFmpeg (in the same cache, $DCPOM_DIR/package), installed in /usr/lib/cfa4/dcpomatic as the
+# CFA4's FFmpeg (in /opt/cfa4/dcpomatic-build, with its own cache, which
+# cfa4-four-formats-hosted.yml shares), installed in /usr/lib/cfa4/dcpomatic as the
 # .deb carries it, and the same tests run against it (packaging/linux/test-dcpomatic-install.sh):
 # nothing on PATH, no menu entry, DCPs from CFA4.
 #
-# Non-blocking at first (D10): not a required check, `continue-on-error`. Runs only on
+# Not a required check (D10), so it holds up no merge, but a failure shows as a failure (plan
+# CFA4-DCPOMATIC-002 E2). A pull request's cache is not visible to other pull requests: run this
+# once on main (workflow_dispatch) after the build script changed, to fill the shared one. Runs only on
 # workflow_dispatch or the PR `cfa4-full-validation` label event (docs/rules/platform.md, CI rule), and on PRs
 # only when the DCP-o-matic backend changed.
 on:
@@ -36,10 +39,9 @@ concurrency:
 jobs:
   real-dcp:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.label.name == 'cfa4-full-validation')
-    name: DCP-o-matic 2.18.51 → DCP → full-integrity (non-blocking)
+    name: DCP-o-matic 2.18.51 → DCP → full-integrity (not a required check)
     runs-on: ubuntu-26.04
     timeout-minutes: 180
-    continue-on-error: true
     env:
       DCPOM_DIR: ${{ github.workspace }}/../dcpom
     steps:
@@ -51,13 +53,25 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg patchelf binutils
-      - name: Cache the DCP-o-matic build
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore the DCP-o-matic build
+        id: dev_cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}/../dcpom
           key: cfa4-dcpomatic-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh') }}
+          restore-keys: |
+            cfa4-dcpomatic-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh') }}-partial-
       - name: Build (or verify cached) DCP-o-matic 2.18.51
+        id: dev_build
         run: bash scripts/dev/build-dcpomatic.sh
+      # Saved even when the build failed (a partial one under its own key): the sources already
+      # fetched are not downloaded again. An exact hit has nothing new to save.
+      - name: Save the DCP-o-matic build
+        if: ${{ !cancelled() && steps.dev_cache.outputs.cache-hit != 'true' && steps.dev_build.outcome != 'skipped' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/../dcpom
+          key: cfa4-dcpomatic-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh') }}${{ steps.dev_build.outcome != 'success' && format('-partial-{0}-{1}', github.run_id, github.run_attempt) || '' }}
       - name: Rust toolchain from rust-toolchain.toml
         run: |
           rustup show
@@ -76,7 +90,28 @@ jobs:
         run: cargo test --locked --release -p cfa4-dcpomatic
       - name: CFA4's FFmpeg (the .deb carries it; the package build links it)
         run: bash scripts/dev/fetch-ffmpeg.sh
+      - name: Folder of the DCP-o-matic package build
+        run: |
+          sudo mkdir -p /opt/cfa4/dcpomatic-build
+          sudo chown "$(id -u):$(id -g)" /opt/cfa4/dcpomatic-build
+      - name: Restore the DCP-o-matic package build
+        id: package_cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /opt/cfa4/dcpomatic-build
+          key: cfa4-dcpomatic-package-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh', 'packaging/ffmpeg-version.env') }}
+          restore-keys: |
+            cfa4-dcpomatic-package-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh', 'packaging/ffmpeg-version.env') }}-partial-
       - name: Build (or verify cached) DCP-o-matic 2.18.51 for /usr/lib/cfa4/dcpomatic (the .deb)
-        run: DCPOM_DIR="$DCPOM_DIR/package" DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic bash scripts/dev/build-dcpomatic.sh
+        id: package_build
+        run: DCPOM_DIR=/opt/cfa4/dcpomatic-build DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic bash scripts/dev/build-dcpomatic.sh
+      # Saved even when the build failed (a partial one under its own key): the sources already
+      # fetched are not downloaded again. An exact hit has nothing new to save.
+      - name: Save the DCP-o-matic package build
+        if: ${{ !cancelled() && steps.package_cache.outputs.cache-hit != 'true' && steps.package_build.outcome != 'skipped' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /opt/cfa4/dcpomatic-build
+          key: cfa4-dcpomatic-package-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh', 'packaging/ffmpeg-version.env') }}${{ steps.package_build.outcome != 'success' && format('-partial-{0}-{1}', github.run_id, github.run_attempt) || '' }}
       - name: Package test - stage, install, nothing on PATH or in the menu, real DCPs from CFA4 (phase 5)
-        run: DCPOM_DIR="$DCPOM_DIR/package" bash packaging/linux/test-dcpomatic-install.sh
+        run: DCPOM_DIR=/opt/cfa4/dcpomatic-build bash packaging/linux/test-dcpomatic-install.sh

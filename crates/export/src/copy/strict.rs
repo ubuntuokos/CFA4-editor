@@ -217,12 +217,7 @@ pub fn stream_copy_strict(req: &StrictCopyRequest, progress: &Progress) -> Resul
                  Strict Stream Copy cannot write it (Compatible Stream Copy can, SCE-001 §2.1)",
             ));
         }
-        CopyContainer::Matroska | CopyContainer::WebM => {
-            return Err(CopyError::new(
-                Code::ContainerUnsupported,
-                "an MP4 / QuickTime source into Matroska / WebM is not implemented for Stream Copy yet (a Matroska source is)",
-            ));
-        }
+        CopyContainer::Matroska | CopyContainer::WebM => return super::mp4_matroska::stream_copy_mp4_to_matroska(req, progress),
     };
     let src = File::open(&req.source).map_err(|e| io(format!("{}: {e}", req.source.display())))?;
     let before = stamp(&src);

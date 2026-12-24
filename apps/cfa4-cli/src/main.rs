@@ -130,6 +130,20 @@ SUBCOMMANDS
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
                                 warns on stderr and exits 1, unless --allow-offline accepts it
+  ff [-y|-n] -i <input> [options] <output>
+                                ffmpeg-style transcoding on the engine (docs/cli-ff.md): one input,
+                                one output, options before the output file. Supported: -c:v /
+                                -codec:v / -vcodec (a codec from `codecs`), -c:a / -codec:a / -acodec
+                                (aac, flac, opus, ac3, mp2, pcm_*), -c / -codec (both), -b:v (800k, 5M),
+                                -crf 0-51, -preset (a CFA4 export preset, not an ffmpeg speed
+                                preset), -s WxH, -vf scale=W:H, -r N or N/D, -ss / -to / -t (exact
+                                times: 90, 1:30.5, 00:01:30.500), -an, -vn, -f, -y, -n; accepted and
+                                ignored: -hide_banner, -nostdin, -loglevel, -v. Not supported yet
+                                (usage error): -c copy, -b:a, -map, -metadata. Any other option is an
+                                error that names it (exit 2), never silently ignored. --dry-run prints
+                                the engine calls as JSON (\"schema_version\": 1) and runs nothing.
+                                Exit 0 done, 1 run error (missing input, existing output without -y,
+                                export failed), 2 usage error
   export --list-presets [query] list export presets (name, category, format) as JSON
   render --seconds S --out f.png [--scale 0.5] [--allow-offline]
                                 render one Program frame to PNG (offline media: as for export)
@@ -144,6 +158,7 @@ SUBCOMMANDS
                                 media info as JSON, with MXF / Ogg / BWF details; with
                                 --image-sequence <media> is the first numbered still of a sequence;
                                 a .cfa4enc file is read with --password-file, without an unencrypted copy
+  qc profiles list|show <id|file.toml>|check <file.toml>
   qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json]
      [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]
                                 media QC (docs/media-qc.md): input, integrity, audio and picture
@@ -176,6 +191,10 @@ SUBCOMMANDS
                                 it bit for bit. JSON report; size 1-256 MiB (default 64), repeat
                                 1-100 (default 3). Fewer than two GPUs: status `unavailable`.
                                 Writes no file. Exit code 1 when a transfer fails
+  gpu-transfer-check --dmabuf-probe
+                                WP-03b: can one GPU read another's buffer as a DMA_BUF? 4 MiB
+                                both ways, every step in the JSON report. A refusal is a result
+                                (status `unsupported`); exit code 1 only when the data differs
   settings schema [category]    the Settings schema (groups, categories, fields, values) as JSON
   settings get [key]            the saved preferences of the data directory, or one key
   settings set '<json>'         set preferences (a JSON object of key: value); validated and saved
@@ -595,6 +614,10 @@ async fn cli() {
                 Err(e) => fail(e),
             }
         }
+        "qc" if a.pos(1) == Some("profiles") => match qc::profiles(a.pos(2), a.pos(3)) {
+            Ok(v) => print(&a, &v),
+            Err(e) => usage(format!("qc {e}")),
+        },
         "qc" => {
             let path = a.pos(1).unwrap_or_else(|| {
                 usage("qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json] [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]")
@@ -677,6 +700,13 @@ async fn cli() {
                     }
                 }
                 Err(e) => fail(e),
+            }
+        }
+        "gpu-transfer-check" if a.flag("--dmabuf-probe") => {
+            let (report, ok) = gpu_transfer::dmabuf_probe();
+            outln!("{report:#}");
+            if !ok {
+                std::process::exit(1);
             }
         }
         "gpu-transfer-check" => {

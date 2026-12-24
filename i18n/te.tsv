@@ -4818,6 +4818,7 @@ export.summary	Low	తక్కువ
 	Filter messages	సందేశాలను వడపోయి
 	Idle	నిష్క్రియం
 	Kernel dropped: {count}	కెర్నల్ వదిలింది: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	అవుట్‌గోయింగ్ ఫీడ్‌బ్యాక్: {sent} పంపబడ్డాయి, {dropped} తొలగించబడ్డాయి, {offline} పరికరం లేకుండా, {errors} లోపాలు, {unsupported} మద్దతు లేదు
 	Learn Assignments…	కేటాయింపులు నేర్చుకోండి…
 	Load profile	ప్రొఫైల్ లోడ్
 	MIDI Monitor…	MIDI మానిటర్…
@@ -6588,3 +6589,19 @@ export.summary	Low	తక్కువ
 	GENERATING	సృష్టిస్తోంది
 	ERROR	లోపం
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset చిత్ర ట్రాక్ ఫైల్ యొక్క నిల్వ చేసిన మరియు యాక్టివ్ చిత్ర ప్రాంతాన్ని మరియు సరిగ్గా ఒక MCASubDescriptors మూలకాన్ని ఇస్తుంది (RDD 52, విభాగం 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	రూపాంతరాలు
+	Hook	హుక్
+	Call to action	చర్యకు పిలుపు
+	Narrator	వ్యాఖ్యాత
+	Add Variant	రూపాంతరం జోడించు
+	Remove Variant	రూపాంతరం తీసివేయి
+	Queue for export	ఎగుమతి వరుసలో ఉంచు
+	Make Variants	రూపాంతరాలు చేయి
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	ప్రతి వరుస ఈ క్లిప్ నుండి తన సొంత సీక్వెన్స్ అవుతుంది: మీడియా పంచుకోబడుతుంది, తేడాలు మాత్రమే కొత్తవి
+	The quick clip's sound	త్వరిత క్లిప్ ధ్వని
+	Same aspect	అదే నిష్పత్తి
+	Making variants…	రూపాంతరాలు చేస్తోంది…
+	{count} variants made	{count} రూపాంతరాలు చేయబడ్డాయి
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	కనీసం ఒక వరుస నింపండి: హుక్, చర్యకు పిలుపు, వ్యాఖ్యాత, భాష లేదా నిష్పత్తి
+	Quick Clip Variants	త్వరిత క్లిప్ రూపాంతరాలు

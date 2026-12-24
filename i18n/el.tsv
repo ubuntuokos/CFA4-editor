@@ -4830,6 +4830,7 @@ export.summary	Low	χαμηλή
 	Filter messages	Φιλτράρισμα μηνυμάτων
 	Idle	Αδρανές
 	Kernel dropped: {count}	Απορρίφθηκαν από τον πυρήνα: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Αποστολή ανατροφοδότησης: {sent} στάλθηκαν, {dropped} απορρίφθηκαν, {offline} χωρίς συσκευή, {errors} σφάλματα, {unsupported} μη υποστηριζόμενα
 	Learn Assignments…	Εκμάθηση αναθέσεων…
 	Load profile	Φόρτωση προφίλ
 	MIDI Monitor…	Οθόνη MIDI…
@@ -6645,3 +6646,19 @@ export.summary	Low	χαμηλή
 	GENERATING	ΔΗΜΙΟΥΡΓΙΑ
 	ERROR	ΣΦΑΛΜΑ
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Το CompositionMetadataAsset δίνει την αποθηκευμένη και την ενεργή περιοχή εικόνας του αρχείου εικόνας και ακριβώς ένα στοιχείο MCASubDescriptors (RDD 52, ενότητα 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Παραλλαγές
+	Hook	Άγκιστρο
+	Call to action	Παρότρυνση για δράση
+	Narrator	Αφηγητής
+	Add Variant	Προσθήκη παραλλαγής
+	Remove Variant	Αφαίρεση παραλλαγής
+	Queue for export	Στην ουρά εξαγωγής
+	Make Variants	Δημιουργία παραλλαγών
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Κάθε γραμμή γίνεται δική της ακολουθία από αυτό το κλιπ: τα πολυμέσα είναι κοινά, νέες είναι μόνο οι διαφορές
+	The quick clip's sound	Ο ήχος του γρήγορου κλιπ
+	Same aspect	Ίδια αναλογία
+	Making variants…	Δημιουργία παραλλαγών…
+	{count} variants made	Δημιουργήθηκαν {count} παραλλαγές
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Συμπληρώστε τουλάχιστον μία γραμμή: άγκιστρο, παρότρυνση για δράση, αφηγητή, γλώσσα ή αναλογία
+	Quick Clip Variants	Παραλλαγές γρήγορου κλιπ

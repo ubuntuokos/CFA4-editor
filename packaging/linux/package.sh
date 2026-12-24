@@ -393,7 +393,10 @@ fi
 "$STAGE/usr/bin/cfa4-cli" --version
 # AC-12 (plan CFA4-HW-CONTROL-SURFACES-001, 13.8.1): the adapter child process of the Controllers page
 # starts from this binary; --probe lists HID devices without opening them (an empty list is fine)
-"$STAGE/usr/bin/cfa4-cli" surfaces --adapter mirabox-family --probe >/dev/null
+# (a CI container without the kernel's HID subsystem fails to enumerate: CFA4_PACKAGE_SKIP_HID_PROBE=1 skips only this probe)
+if [[ "${CFA4_PACKAGE_SKIP_HID_PROBE:-0}" != 1 ]]; then
+  "$STAGE/usr/bin/cfa4-cli" surfaces --adapter mirabox-family --probe >/dev/null
+fi
 if [[ "$WITH_FFMPEG" == 1 ]]; then
   # The staged binaries must start on the bundled FFmpeg alone (no /opt/cfa4 needed) and report it.
   # the engine is the packages' only native program (Q4.3)
@@ -418,6 +421,9 @@ fi
 # -P: the staged package, never a checkout's python/ that the caller's directory would put first
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.i18n as i; assert i.CATALOG_DIR == i.PACKAGED_CATALOGS; miss = [c for c in i.LANGUAGES if c != "en" and not ((i.CATALOG_DIR / f"{c}.tsv").is_file() and (i.CATALOG_DIR / f"{c}.tsv.attribution").is_file())]; assert not miss, miss' \
   || { echo "error: the staged Qt GUI lacks a catalog or its attribution for a language code (Q6.3)" >&2; exit 1; }
+# the design system imports without Qt (CFA4-DESIGN-SYSTEM-001 DS4)
+PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.design.tokens, cfa4_qt.design.qss, cfa4_qt.design.content, cfa4_qt.design.contrast as c; assert c.ratio("#000000", "#ffffff") > 20' \
+  || { echo "error: the staged Qt GUI lacks a working cfa4_qt/design/" >&2; exit 1; }
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.credits as c; assert c.CREDITS_DIR.name == "credits" and c.load().contributors' \
   || { echo "error: the staged Qt GUI does not find its credits" >&2; exit 1; }
 echo "==> done"

@@ -120,7 +120,9 @@ const LAYERS: &[(&str, u8)] = &[
     ("theora", 0),
     ("sstp", 0),
     ("evc", 0),
+    ("hdrvivid", 0),
     ("ac4", 0),
+    ("audiovivid", 0),
     ("cavs", 0),
     ("avs2", 0),
     ("avs3", 0),
@@ -252,6 +254,7 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 
 /// Allowed same-layer edges (from, to).
 const SAME_LAYER: &[(&str, &str)] = &[
+    ("texture-ktx", "route"),
     ("hrtf", "audio-dsp"),
     ("recipe", "approval"),
     ("creative-workflow", "approval"),

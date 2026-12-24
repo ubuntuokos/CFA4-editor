@@ -4833,6 +4833,7 @@ export.summary	Low	төмен
 	Filter messages	Хабарларды сүзу
 	Idle	Бос
 	Kernel dropped: {count}	Ядро тастады: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Шығыс кері байланыс: {sent} жіберілді, {dropped} тасталды, {offline} құрылғысыз, {errors} қате, {unsupported} қолдау көрсетілмейді
 	Learn Assignments…	Тағайындауды үйрену…
 	Load profile	Профильді жүктеу
 	MIDI Monitor…	MIDI мониторы…
@@ -6645,3 +6646,19 @@ export.summary	Low	төмен
 	GENERATING	ГЕНЕРАЦИЯ
 	ERROR	ҚАТЕ
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset кескін трек файлының сақталған және белсенді аймағын және дәл бір MCASubDescriptors элементін береді (RDD 52, 8.6-бөлім, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Нұсқалар
+	Hook	Ілмек
+	Call to action	Әрекетке шақыру
+	Narrator	Диктор
+	Add Variant	Нұсқа қосу
+	Remove Variant	Нұсқаны өшіру
+	Queue for export	Экспорт кезегіне қою
+	Make Variants	Нұсқаларды жасау
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Әр жол осы клиптен жеке тізбекке айналады: медиа ортақ, тек айырмашылықтар жаңа
+	The quick clip's sound	Жылдам клиптің дыбысы
+	Same aspect	Бірдей арақатынас
+	Making variants…	Нұсқалар жасалуда…
+	{count} variants made	{count} нұсқа жасалды
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Кемінде бір жолды толтырыңыз: ілмек, әрекетке шақыру, диктор, тіл немесе арақатынас
+	Quick Clip Variants	Жылдам клип нұсқалары

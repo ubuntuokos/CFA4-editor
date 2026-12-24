@@ -431,7 +431,10 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual(archive.extractfile(qt).read(), (HERE / "cfa4-qt").read_bytes())
             for path in ("lib/cfa4/python/cfa4_qt/__main__.py", "lib/cfa4/python/cfa4_qt/i18n/hu.tsv",
                          "lib/cfa4/python/cfa4_qt/i18n/de.tsv",
-                         "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution"):
+                         "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution",
+                         # the design system (CFA4-DESIGN-SYSTEM-001 DS4): the package must carry it
+                         "lib/cfa4/python/cfa4_qt/design/tokens.py", "lib/cfa4/python/cfa4_qt/design/qss.py",
+                         "lib/cfa4/python/cfa4_qt/design/content.py", "lib/cfa4/python/cfa4_qt/design/contrast.py"):
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)
             # the mpv playback shaders and their README (CFA4-SHADERS-001 Z1)
             shaders = sorted(q.name for q in (HERE.parent / "mpv-shaders").glob("*.glsl"))
