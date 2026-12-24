@@ -22,6 +22,9 @@ pub mod auto_previews;
 mod auto_previews_tests;
 pub mod autosave;
 pub mod background;
+mod background_fx;
+#[cfg(test)]
+mod background_fx_tests;
 pub mod beat_markers;
 pub mod calibration_noise;
 pub mod camera_proxies;
