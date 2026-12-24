@@ -895,7 +895,8 @@ impl Lut {
                 for g in 0..n {
                     for b in 0..n {
                         let e = c.data.get(r + g * n + b * n * n).ok_or("cube data shorter than its size")?;
-                        let _ = writeln!(s, "            {} {} {}", e[0], e[1], e[2]);
+                        // no indent: a 65³ table must stay within the project's LUT size limit
+                        let _ = writeln!(s, "{} {} {}", e[0], e[1], e[2]);
                     }
                 }
             }

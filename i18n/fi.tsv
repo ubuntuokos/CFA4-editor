@@ -6722,3 +6722,20 @@ export.summary	Low	matala
 	LUT Type	LUT-tyyppi
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT odottaa: {lut}, mutta leikkeen signaali on {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Kaksinkertainen log-muunnos: leike puretaan jo muodosta {space}.
+	Save Grade as LUT…	Tallenna värimäärittely LUT-tiedostona…
+	Identity HaldCLUT…	Neutraali HaldCLUT…
+	Import CDL…	Tuo CDL…
+	Export CDL…	Vie CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Tallenna leikkeen väritehosteet .cube- tai .clf-LUT-tiedostona
+	LUT size	LUT-koko
+	not a per-pixel color effect	ei ole pikselikohtainen väritehoste
+	masked effect	maskattu tehoste
+	keyframed: current frame value used	avainkehystetty: käytettiin nykyisen kehyksen arvoa
+	HSL Denoise	HSL-kohinanpoisto
+	HSL Blur	HSL-sumennus
+	HSL Show Mask	HSL-maskin näyttö
+	{path}: grade saved as LUT	{path}: värimäärittely tallennettu LUT-tiedostona
+	Not in the LUT: {effect} ({reason})	Ei mukana LUT-tiedostossa: {effect} ({reason})
+	ASC CDL correction	ASC CDL -korjaus
+	LUT Library	LUT-kirjasto
+	User LUT folder	Käyttäjän LUT-kansio

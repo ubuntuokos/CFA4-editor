@@ -127,11 +127,18 @@ fn lut_meta(p: &Value, cmd: &str) -> Result<LutMeta> {
 fn import_lut(s: &mut Session, path: &str, name: Option<&str>, meta: LutMeta) -> Result<(String, Value)> {
     let (input_space, output_space, kind) =
         (meta.input.map(|c| c.id().to_string()), meta.output.map(|c| c.id().to_string()), meta.kind.map(|k| k.id().to_string()));
-    let text = std::fs::read_to_string(path).map_err(|e| bad("lut.import", format!("{path}: {e}")))?;
+    let hald = std::path::Path::new(path).extension().is_some_and(|e| e.eq_ignore_ascii_case("png"));
+    let text = if hald {
+        // a Hald CLUT picture is stored in the project as the cube it holds
+        crate::grade_exchange::read_hald(path).map_err(|e| bad("lut.import", e))?.to_cube()
+    } else {
+        std::fs::read_to_string(path).map_err(|e| bad("lut.import", format!("{path}: {e}")))?
+    };
     if text.len() > cfa4_project::MAX_LUT_TEXT_BYTES {
         return Err(bad("lut.import", format!("{path}: LUT source exceeds the {} byte limit", cfa4_project::MAX_LUT_TEXT_BYTES)));
     }
-    let fmt = LutFormat::from_path(path).ok_or_else(|| bad("lut.import", "expected a .cube, .3dl or .clf file"))?;
+    let fmt = if hald { Some(LutFormat::Cube) } else { LutFormat::from_path(path) };
+    let fmt = fmt.ok_or_else(|| bad("lut.import", "expected a .cube, .3dl, .clf or Hald CLUT .png file"))?;
     let lut = Lut::parse(&text, Some(fmt)).map_err(|e| bad("lut.import", format!("{path}: {e}")))?;
     let stem = std::path::Path::new(path).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "LUT".into());
     let name = name.map(str::to_string).unwrap_or(stem);

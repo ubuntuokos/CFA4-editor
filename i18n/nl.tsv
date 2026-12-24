@@ -6720,3 +6720,20 @@ export.summary	Low	laag
 	LUT Type	LUT-type
 	The LUT expects {lut}, but the clip signal is {signal}.	De LUT verwacht {lut}, maar het clipsignaal is {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dubbele log-conversie: de clip wordt al vanuit {space} gedecodeerd.
+	Save Grade as LUT…	Grading opslaan als LUT…
+	Identity HaldCLUT…	Neutrale HaldCLUT…
+	Import CDL…	CDL importeren…
+	Export CDL…	CDL exporteren…
+	Save the clip's color effects as a .cube or .clf LUT	De kleureffecten van de clip opslaan als .cube- of .clf-LUT
+	LUT size	LUT-grootte
+	not a per-pixel color effect	geen kleureffect per pixel
+	masked effect	gemaskeerd effect
+	keyframed: current frame value used	met keyframes: waarde van het huidige frame gebruikt
+	HSL Denoise	HSL-ruisonderdrukking
+	HSL Blur	HSL-vervaging
+	HSL Show Mask	HSL-maskerweergave
+	{path}: grade saved as LUT	{path}: grading opgeslagen als LUT
+	Not in the LUT: {effect} ({reason})	Niet in de LUT: {effect} ({reason})
+	ASC CDL correction	ASC CDL-correctie
+	LUT Library	LUT-bibliotheek
+	User LUT folder	Map met eigen LUT's

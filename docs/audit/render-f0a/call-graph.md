@@ -153,7 +153,7 @@ graph LR
 | `cfa4-cli/serve_graphics.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_live.rs` | `cfa4-engine` | `Session`, `live`, `studio` |
 | `cfa4-cli/serve_live.rs` | `cfa4-project` | `SourceKind`, `studio` |
-| `cfa4-cli/serve_lumetri.rs` | `cfa4-engine` | `Session` |
+| `cfa4-cli/serve_lumetri.rs` | `cfa4-engine` | `Session`, `grade_exchange` |
 | `cfa4-cli/serve_lumetri.rs` | `cfa4-project` | `ClipId`, `Param` |
 | `cfa4-cli/serve_lumetri.rs` | `cfa4-render` | `effects`, `lumetri_presets`, `luts` |
 | `cfa4-cli/serve_lumetri.rs` | `cfa4-time` | `Tick` |
@@ -296,6 +296,10 @@ graph LR
 | `cfa4-engine/gate.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-project` | `ClipId`, `ItemId`, `TransitionId`, `find_effect` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/grade_exchange.rs` | `cfa4-color` | `Lut`, `cdl` |
+| `cfa4-engine/grade_exchange.rs` | `cfa4-project` | `ClipId`, `Sequence`, `TrackItem`, `find_effect` |
+| `cfa4-engine/grade_exchange.rs` | `cfa4-render` | `bake` |
+| `cfa4-engine/grade_exchange.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/graphic_describe.rs` | `cfa4-project` | `ClipId`, `graphic`, `graphic_design` |
 | `cfa4-engine/graphic_frames.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/graphic_frames.rs` | `cfa4-media` | `cancel`, `pending` |
@@ -564,6 +568,7 @@ graph LR
 | `cfa4-engine/transcript.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-engine/trim.rs` | `cfa4-project` | `ClipId`, `Track` |
 | `cfa4-engine/trim.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/user_luts.rs` | `cfa4-color` | `LutFormat` |
 | `cfa4-engine/variants.rs` | `cfa4-project` | `ItemId`, `Sequence`, `graphic`, `graphic_design` |
 | `cfa4-engine/vdb.rs` | `cfa4-media` | `sequence` |
 | `cfa4-engine/vdb.rs` | `cfa4-project` | `BinId`, `ItemId` |
@@ -804,6 +809,10 @@ graph LR
 | `cfa4-render/audio_fx.rs` | `cfa4-audio-dsp` | `AudioEffect`, `Unit`, `create_effect`, `effect_info` |
 | `cfa4-render/audio_fx.rs` | `cfa4-project` | `EffectInstance`, `EffectKind`, `ParamValue`, `effect`, `find_effect` |
 | `cfa4-render/audio_fx.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
+| `cfa4-render/bake.rs` | `cfa4-color` | `GradeSpace`, `Lut` |
+| `cfa4-render/bake.rs` | `cfa4-metrics` | `delta_e_srgb8` |
+| `cfa4-render/bake.rs` | `cfa4-project` | `EffectInstance`, `ItemKind`, `graphic` |
+| `cfa4-render/bake.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-render/blend.rs` | `cfa4-color` | `linear_to_srgb` |
 | `cfa4-render/cftrack.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-render/cftrack.rs` | `cfa4-project` | `TrackMethod` |
@@ -1056,7 +1065,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 904 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 908 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 
@@ -1225,7 +1234,7 @@ A többi 904 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (30)
+### Szín (31)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1244,6 +1253,7 @@ A többi 904 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `settings.rs` | struct | `ColorPrefs` |
 | `cfa4-engine` | `settings.rs` | struct | `LabelColor` |
 | `cfa4-engine` | `surface_feedback.rs` | enum | `TallyColor` |
+| `cfa4-engine` | `user_luts.rs` | struct | `UserLut` |
 | `cfa4-export` | `lib.rs` | struct | `ColorSignal` |
 | `cfa4-frame` | `side.rs` | enum | `DynamicHdr` |
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |

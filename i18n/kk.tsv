@@ -6722,3 +6722,20 @@ export.summary	Low	төмен
 	LUT Type	LUT түрі
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} күтеді, бірақ клип сигналы {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Қос log түрлендіру: клип қазірдің өзінде {space} форматынан декодталған.
+	Save Grade as LUT…	Түс түзетуін LUT ретінде сақтау…
+	Identity HaldCLUT…	Бейтарап HaldCLUT…
+	Import CDL…	CDL импорттау…
+	Export CDL…	CDL экспорттау…
+	Save the clip's color effects as a .cube or .clf LUT	Клиптің түс эффектілерін .cube немесе .clf LUT ретінде сақтау
+	LUT size	LUT өлшемі
+	not a per-pixel color effect	пиксельдік түс эффектісі емес
+	masked effect	маскалы эффект
+	keyframed: current frame value used	негізгі кадрлы: ағымдағы кадрдың мәні алынды
+	HSL Denoise	HSL шуды жою
+	HSL Blur	HSL бұлыңғырлау
+	HSL Show Mask	HSL масканы көрсету
+	{path}: grade saved as LUT	{path}: түзету LUT ретінде сақталды
+	Not in the LUT: {effect} ({reason})	LUT құрамында жоқ: {effect} ({reason})
+	ASC CDL correction	ASC CDL түзетуі
+	LUT Library	LUT кітапханасы
+	User LUT folder	Пайдаланушы LUT қалтасы

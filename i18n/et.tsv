@@ -6722,3 +6722,20 @@ export.summary	Low	madal
 	LUT Type	LUT-i tüüp
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT eeldab {lut}, kuid klipi signaal on {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Topelt log-teisendus: klipp on juba dekodeeritud vormingust {space}.
+	Save Grade as LUT…	Salvesta värvikorrektsioon LUT-ina…
+	Identity HaldCLUT…	Neutraalne HaldCLUT…
+	Import CDL…	Impordi CDL…
+	Export CDL…	Ekspordi CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Salvesta klipi värviefektid .cube- või .clf-LUT-ina
+	LUT size	LUT-i suurus
+	not a per-pixel color effect	ei ole pikslipõhine värviefekt
+	masked effect	maskiga efekt
+	keyframed: current frame value used	võtmekaadritega: kasutati praeguse kaadri väärtust
+	HSL Denoise	HSL-i müraeemaldus
+	HSL Blur	HSL-i hägustus
+	HSL Show Mask	HSL-i maski kuvamine
+	{path}: grade saved as LUT	{path}: korrektsioon salvestati LUT-ina
+	Not in the LUT: {effect} ({reason})	Pole LUT-is: {effect} ({reason})
+	ASC CDL correction	ASC CDL korrektsioon
+	LUT Library	LUT-ide kogu
+	User LUT folder	Kasutaja LUT-ide kaust

@@ -6720,3 +6720,20 @@
 	LUT Type	Tipo di LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	La LUT si aspetta {lut}, ma il segnale della clip è {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Doppia conversione log: la clip è già decodificata da {space}.
+	Save Grade as LUT…	Salva la correzione colore come LUT…
+	Identity HaldCLUT…	HaldCLUT neutro…
+	Import CDL…	Importa CDL…
+	Export CDL…	Esporta CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Salva gli effetti colore della clip come LUT .cube o .clf
+	LUT size	Dimensione LUT
+	not a per-pixel color effect	non è un effetto colore per pixel
+	masked effect	effetto con maschera
+	keyframed: current frame value used	con fotogrammi chiave: usato il valore del fotogramma corrente
+	HSL Denoise	Riduzione rumore HSL
+	HSL Blur	Sfocatura HSL
+	HSL Show Mask	Mostra maschera HSL
+	{path}: grade saved as LUT	{path}: correzione salvata come LUT
+	Not in the LUT: {effect} ({reason})	Non incluso nella LUT: {effect} ({reason})
+	ASC CDL correction	Correzione ASC CDL
+	LUT Library	Libreria LUT
+	User LUT folder	Cartella LUT utente

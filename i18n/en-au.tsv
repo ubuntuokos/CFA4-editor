@@ -16,3 +16,5 @@
 # Clip menu item "Toggle Effect" are spelt the same here, so this catalog needs no entry for them (shown as written).
 	Input Color Space	Input Colour Space
 	Output Color Space	Output Colour Space
+	Save the clip's color effects as a .cube or .clf LUT	Save the clip's colour effects as a .cube or .clf LUT
+	not a per-pixel color effect	not a per-pixel colour effect

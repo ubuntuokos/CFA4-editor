@@ -6720,3 +6720,20 @@ export.summary	Low	niska
 	LUT Type	Typ LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT oczekuje {lut}, a sygnał klipu to {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Podwójna konwersja log: klip jest już dekodowany z {space}.
+	Save Grade as LUT…	Zapisz korekcję jako LUT…
+	Identity HaldCLUT…	Neutralny HaldCLUT…
+	Import CDL…	Importuj CDL…
+	Export CDL…	Eksportuj CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Zapisuje efekty kolorów klipu jako LUT .cube lub .clf
+	LUT size	Rozmiar LUT
+	not a per-pixel color effect	to nie jest efekt kolorów na poziomie pikseli
+	masked effect	efekt z maską
+	keyframed: current frame value used	z klatkami kluczowymi: użyto wartości bieżącej klatki
+	HSL Denoise	Odszumianie HSL
+	HSL Blur	Rozmycie HSL
+	HSL Show Mask	Podgląd maski HSL
+	{path}: grade saved as LUT	{path}: korekcję zapisano jako LUT
+	Not in the LUT: {effect} ({reason})	Poza LUT: {effect} ({reason})
+	ASC CDL correction	Korekcja ASC CDL
+	LUT Library	Biblioteka LUT
+	User LUT folder	Folder LUT użytkownika

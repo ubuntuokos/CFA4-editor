@@ -521,6 +521,10 @@
    "to": "cfa4-testkit"
   },
   {
+   "from": "cfa4-render",
+   "to": "cfa4-metrics"
+  },
+  {
    "from": "cfa4-smart-edit",
    "to": "cfa4-testkit"
   }
@@ -1625,6 +1629,13 @@
    "kind": "enum",
    "module": "surface_feedback.rs",
    "name": "TallyColor"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "user_luts.rs",
+   "name": "UserLut"
   },
   {
    "class": "colour",
@@ -2871,6 +2882,20 @@
    "kind": "struct",
    "module": "studio_feeds.rs",
    "name": "MediaFeed"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "cdl.rs",
+   "name": "Cdl"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "cdl.rs",
+   "name": "CdlFormat"
   },
   {
    "class": "other",
@@ -7601,6 +7626,20 @@
    "class": "other",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "bake.rs",
+   "name": "Baked"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "bake.rs",
+   "name": "Skipped"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "cftrack.rs",
    "name": "CorrTracker"
   },
@@ -9649,6 +9688,11 @@
   },
   {
    "from": "cfa4-cli/serve_lumetri.rs",
+   "item": "grade_exchange",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_lumetri.rs",
    "item": "ClipId",
    "to": "cfa4-project"
   },
@@ -11589,6 +11633,46 @@
   },
   {
    "from": "cfa4-engine/gesture_ui.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/grade_exchange.rs",
+   "item": "Lut",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/grade_exchange.rs",
+   "item": "cdl",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/grade_exchange.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/grade_exchange.rs",
+   "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/grade_exchange.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/grade_exchange.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/grade_exchange.rs",
+   "item": "bake",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/grade_exchange.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -14538,6 +14622,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/user_luts.rs",
+   "item": "LutFormat",
+   "to": "cfa4-color"
+  },
+  {
    "from": "cfa4-engine/variants.rs",
    "item": "ItemId",
    "to": "cfa4-project"
@@ -16714,6 +16803,46 @@
   },
   {
    "from": "cfa4-render/audio_fx.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/bake.rs",
+   "item": "GradeSpace",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/bake.rs",
+   "item": "Lut",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/bake.rs",
+   "item": "delta_e_srgb8",
+   "to": "cfa4-metrics"
+  },
+  {
+   "from": "cfa4-render/bake.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/bake.rs",
+   "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/bake.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/bake.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/bake.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

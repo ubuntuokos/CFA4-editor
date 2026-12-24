@@ -206,10 +206,16 @@ covers every clip. The edit is the same either way. From Bin starts each clip at
 no media outside its range, so there a kept In is moved to the subclip's first or last frame, and
 the result's `sourceInClamped: [ids]` (present with `keepSourceIn`) names the clips it was moved for.
 
+**LUT library, HaldCLUT, ASC CDL and baking** (`crates/engine/src/grade_exchange.rs`):
+`lut.folder {refresh?, wait?}` (the LUTs of the user folder, setting `color.lutFolder`: `{folder, scanning, luts: [{path, name, format}]}`; it is read on a background thread, at most 500 files, three folders deep),
+`lut.exportHald {path, level?: 2–16 = 8, bitDepth?: 8|16 = 16}` (identity HaldCLUT PNG; a graded one is imported with `lut.import`, which takes `.png` too),
+`lut.bakeGrade {clip?, path, size?: 33|65 = 33, time?}` (the clip's per-pixel colour effects — Lumetri's non-spatial parts, ASC CDL, Tint — as a `.cube` or `.clf`; the answer's `skipped: [{effect, reason}]` names what is not in it: `not_color`, `mask`, `keyframes` (the value at `time` is used), `vignette`, `sharpen`, `hsl_denoise`, `hsl_blur`, `hsl_show_mask`. Sequence and adjustment-layer effects are not baked; an HDR sequence is baked at the default HDR White),
+`cdl.read {path}`, `cdl.import {clip?, path, index? | id?}` (`.cc`, `.ccc`, `.cdl`, into the clip's `asc_cdl` effect; one undo step; values outside the effect's ranges are an error), `cdl.export {clip?, path, time?}`.
+
 **Colour** (`crates/engine/src/color.rs`): `sequence.colorSettings {workingSpace: rec709|rec2100-pq|
 rec2100-hlg, wideGamut, autoToneMap}`, `clip.interpretFootage {items?, colorSpace?: auto|<id>, pixelAspect?: [num, den]|file, auroDecoding?: bool}`
 (`auroDecoding: false` plays an Auro-3D carrier as its own channels, #323),
-`color.spaces`, `media.colorInfo {item}`, `media.auroInfo {item}` (`{carrier, decoding, audio}`); LUTs: `lut.import {path, name?, inputSpace?, outputSpace?, kind?}` (colour space ids and `technical`/`creative`; importing the same file again updates what is given), `lut.list` (each entry with `inputSpace`, `outputSpace`, `kind`, `null` when unknown),
+`color.spaces`, `media.colorInfo {item}`, `media.auroInfo {item}` (`{carrier, decoding, audio}`); LUTs: `lut.import {path (cube, 3dl, clf or HaldCLUT png), name?, inputSpace?, outputSpace?, kind?}` (colour space ids and `technical`/`creative`; importing the same file again updates what is given), `lut.list` (each entry with `inputSpace`, `outputSpace`, `kind`, `null` when unknown),
 `lut.remove {id}`, `lut.export {lut, path, format?}` (cube, 3dl or clf), `lut.checkProfile {path, profile?}` (checks a `.clf` file against the SMPTE ST 2136-10 broadcast profiles, `Live_Broadcast_LUT33` / `Live_Broadcast_LUT65` / `Live_Broadcast_Advanced`, or the one it declares; answers `{path, profile, conforms, findings[{severity, message}]}` and changes nothing), `lumetri.setInputLut` / `lumetri.setLook
 {clip?, lut: lib:<id>|builtin:<id>|"", path?, inputSpace?, outputSpace?, kind?}`, `lumetri.setSection {clip?, section, on?}`,
 `lumetri.applyMatch {clip?, referenceTime|referenceFrame|referenceTimecode, faceDetection?}`. Without

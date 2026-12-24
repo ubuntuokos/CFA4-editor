@@ -6954,3 +6954,20 @@ gesture.error	{key} is required	{key} megadása kötelező
 	LUT Type	LUT típusa
 	The LUT expects {lut}, but the clip signal is {signal}.	A LUT {lut} jelet vár, de a klip jele {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Kettős log-átalakítás: a klip már {space} logból van dekódolva.
+	Save Grade as LUT…	Színkorrekció mentése LUT-ként…
+	Identity HaldCLUT…	Semleges HaldCLUT…
+	Import CDL…	CDL importálása…
+	Export CDL…	CDL exportálása…
+	Save the clip's color effects as a .cube or .clf LUT	A klip színeffektjeinek mentése .cube vagy .clf LUT-ként
+	LUT size	LUT mérete
+	not a per-pixel color effect	nem képpontonkénti színeffekt
+	masked effect	maszkolt effekt
+	keyframed: current frame value used	kulcskockás: az aktuális képkocka értéke került be
+	HSL Denoise	HSL zajszűrés
+	HSL Blur	HSL elmosás
+	HSL Show Mask	HSL maszk megjelenítése
+	{path}: grade saved as LUT	{path}: a színkorrekció LUT-ként mentve
+	Not in the LUT: {effect} ({reason})	Nincs benne a LUT-ban: {effect} ({reason})
+	ASC CDL correction	ASC CDL korrekció
+	LUT Library	LUT-könyvtár
+	User LUT folder	Saját LUT-mappa

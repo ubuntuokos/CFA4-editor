@@ -6722,3 +6722,20 @@ export.summary	Low	nizak
 	LUT Type	Vrsta LUT-a
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT očekuje {lut}, a signal klipa je {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dvostruka log konverzija: klip se već dekodira iz {space}.
+	Save Grade as LUT…	Sačuvaj korekciju boje kao LUT…
+	Identity HaldCLUT…	Neutralni HaldCLUT…
+	Import CDL…	Uvezi CDL…
+	Export CDL…	Izvezi CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Sačuvaj efekte boje klipa kao LUT .cube ili .clf
+	LUT size	Veličina LUT-a
+	not a per-pixel color effect	nije efekat boje po pikselu
+	masked effect	efekat sa maskom
+	keyframed: current frame value used	sa ključnim kadrovima: upotrebljena je vrednost trenutnog kadra
+	HSL Denoise	HSL uklanjanje šuma
+	HSL Blur	HSL zamućenje
+	HSL Show Mask	HSL prikaz maske
+	{path}: grade saved as LUT	{path}: korekcija sačuvana kao LUT
+	Not in the LUT: {effect} ({reason})	Nije u LUT-u: {effect} ({reason})
+	ASC CDL correction	ASC CDL korekcija
+	LUT Library	Biblioteka LUT-ova
+	User LUT folder	Fascikla korisničkih LUT-ova

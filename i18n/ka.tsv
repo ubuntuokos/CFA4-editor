@@ -6723,3 +6723,20 @@ export.summary	Low	დაბალი
 	LUT Type	LUT-ის ტიპი
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT ელოდება {lut}-ს, მაგრამ კლიპის სიგნალია {signal}.
 	Double log conversion: the clip is already decoded from {space}.	ორმაგი log-გარდაქმნა: კლიპი უკვე დეკოდირებულია {space}-დან.
+	Save Grade as LUT…	ფერის კორექციის შენახვა LUT-ად…
+	Identity HaldCLUT…	ნეიტრალური HaldCLUT…
+	Import CDL…	CDL-ის იმპორტი…
+	Export CDL…	CDL-ის ექსპორტი…
+	Save the clip's color effects as a .cube or .clf LUT	კლიპის ფერის ეფექტების შენახვა .cube ან .clf LUT-ად
+	LUT size	LUT-ის ზომა
+	not a per-pixel color effect	არ არის პიქსელური ფერის ეფექტი
+	masked effect	ნიღბიანი ეფექტი
+	keyframed: current frame value used	საკვანძო კადრებით: გამოყენებულია მიმდინარე კადრის მნიშვნელობა
+	HSL Denoise	HSL ხმაურის მოცილება
+	HSL Blur	HSL გაბუნდოვნება
+	HSL Show Mask	HSL ნიღბის ჩვენება
+	{path}: grade saved as LUT	{path}: კორექცია შენახულია LUT-ად
+	Not in the LUT: {effect} ({reason})	LUT-ში არ არის: {effect} ({reason})
+	ASC CDL correction	ASC CDL კორექცია
+	LUT Library	LUT ბიბლიოთეკა
+	User LUT folder	მომხმარებლის LUT საქაღალდე

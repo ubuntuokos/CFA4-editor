@@ -6720,3 +6720,20 @@ export.summary	Low	thấp
 	LUT Type	Loại LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT yêu cầu {lut}, nhưng tín hiệu của clip là {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Chuyển đổi log hai lần: clip đã được giải mã từ {space}.
+	Save Grade as LUT…	Lưu chỉnh màu thành LUT…
+	Identity HaldCLUT…	HaldCLUT trung tính…
+	Import CDL…	Nhập CDL…
+	Export CDL…	Xuất CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Lưu hiệu ứng màu của clip thành LUT .cube hoặc .clf
+	LUT size	Kích thước LUT
+	not a per-pixel color effect	không phải hiệu ứng màu theo từng điểm ảnh
+	masked effect	hiệu ứng có mặt nạ
+	keyframed: current frame value used	có khung hình khóa: dùng giá trị của khung hiện tại
+	HSL Denoise	Khử nhiễu HSL
+	HSL Blur	Làm mờ HSL
+	HSL Show Mask	Hiện mặt nạ HSL
+	{path}: grade saved as LUT	{path}: đã lưu chỉnh màu thành LUT
+	Not in the LUT: {effect} ({reason})	Không có trong LUT: {effect} ({reason})
+	ASC CDL correction	Hiệu chỉnh ASC CDL
+	LUT Library	Thư viện LUT
+	User LUT folder	Thư mục LUT người dùng
