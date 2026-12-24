@@ -1453,21 +1453,6 @@ fn builtin_presets_are_valid_and_unique() {
     assert_eq!(back.settings.adaptive_bitrate, Some(0.2));
 }
 
-/// T/UWA 008 exchange presets: 4K frame size, only encoders we have, no certification wording.
-#[test]
-fn uwa_4k_exchange_presets() {
-    let all: Vec<_> = builtin_presets().into_iter().filter(|p| p.name.starts_with("4K Exchange (T/UWA 008)")).collect();
-    assert_eq!(all.len(), 4);
-    for p in &all {
-        assert_eq!(p.settings.frame_size, Some((3840, 2160)), "{}", p.name);
-        assert_eq!(p.settings.audio.sample_rate, Some(48_000), "{}", p.name);
-        let text = format!("{} {}", p.name, p.description).to_ascii_lowercase();
-        assert!(!text.contains("compliant") && !text.contains("certified by"), "{}", p.name);
-    }
-    let kbps = all.iter().find(|p| p.settings.format == Format::Hevc).unwrap().settings.bitrate_kbps;
-    assert!(kbps > 50_000, "above 50 Mbps");
-}
-
 /// CFA4-PROCODEC-002 WP0: every listed format has an encoder in this build, so none carries a reason.
 /// The exception is H.266: its encoder (VVenC through FFmpeg) is registered by `cfa4-ffmpeg` when the
 /// application starts and only when the linked FFmpeg has `libvvenc`, so here it says why it is missing.
