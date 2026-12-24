@@ -1625,6 +1625,13 @@
   },
   {
    "class": "colour",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "vvenc.rs",
+   "name": "Hdr"
+  },
+  {
+   "class": "colour",
    "crate": "cfa4-gpu",
    "kind": "struct",
    "module": "lut.rs",
