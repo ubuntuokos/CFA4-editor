@@ -301,6 +301,8 @@ pub struct Stream {
     pub aob: Option<AobFormat>,
     /// AVS2/AVS3 video descriptor from the PMT (T/UWA 012.2 §5.4-5.5).
     pub avs: Option<uwa::AvsVideoDescriptor>,
+    /// HDR Vivid PMT descriptors (T/UWA 005.2-1 §7.5.2).
+    pub hdr_vivid: Option<uwa::CuvvDescriptor>,
     /// First and last valid UTC time stamp (ms since 1970) from the PES private data
     /// (T/UWA 012.2 §5.6).
     pub utc_range_ms: Option<(u64, u64)>,

@@ -293,6 +293,7 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool, dvd_audio: bool
                         lpcm,
                         aob,
                         avs: None,
+                        hdr_vivid: None,
                         utc_range_ms: None,
                         pes_packets: 0,
                         skipped_bytes: 0,
