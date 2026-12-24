@@ -205,6 +205,7 @@ fn restore(s: &mut Session, store: &mut QueueStore) {
             waiting_for: Vec::new(),
             import_when_done: x.import_when_done,
             imported: Vec::new(),
+            shot_ref: None,
             dcpomatic: x.dcpomatic,
         });
     }
