@@ -294,3 +294,12 @@ other check, with their reason when they are `NOT_RUN` (no FFmpeg in the build, 
 Settings ▸ Media Backends); there is no window code for them. Playing the export at
 a flagged time code needs a preview that does not import the file into the project; it is not
 there yet. `test_real_engine_quality_check_through_the_export_window` covers the round trip.
+
+**Quality check profiles** (plan `MEDIA-QC-2026-10-27` chapter 9). The Quality Check window and the Export panel (under "Check quality after export")
+have a profile picker: the built-in profiles first, your own below, with a one-line summary of the one chosen; the Export panel sends the chosen id as `"qc"`.
+**Profile…** opens the editor (`python/cfa4_qt/panels/qc_profiles.py`), which reads the profile with `qc.profiles.get` and saves with `qc.profiles.save`: tabs
+for General, Container and video, Audio, Loudness, Tolerance and Checks, every bound editable, the decimal comma accepted in the Hungarian UI, and all invalid
+fields marked at once with nothing sent. A built-in profile opens as a copy named `my-<id>` ("Save as My Profile"); your own keeps its id, saving raises its version,
+**Delete** removes it, **Discard Changes** reloads it. Your own profiles are the files in `$XDG_CONFIG_HOME/cfa4/qc-profiles/`. The picker and the editor
+only send engine commands (`qc.profiles.list|get|validate|save|delete`), so everything is also available from the CLI (`cfa4-cli qc profiles ...`). Every
+text is translated in all 32 full catalogs (`i18n/required/CFA4-MEDIA-QC.keys`). Tests: `python/tests/test_qt_qc_profiles.py`.
