@@ -166,7 +166,7 @@ cp -R "$ROOT/python/cfa4_qt" "$QT_PY/"
 find "$QT_PY" -name __pycache__ -type d -prune -exec rm -rf {} +
 mkdir -p "$QT_PY/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"
-# the About window's credits, as egui bakes them in (crates/ui-egui/build.rs)
+# the About window's credits (the Qt GUI reads them from its package)
 mkdir -p "$QT_PY/cfa4_qt/credits"
 cp "$ROOT/contributors/contributors.json" "$ROOT/contributors/people.toml" "$QT_PY/cfa4_qt/credits/"
 # CFA4's FFmpeg (ADR 0005 step 4). Relocatable formats: the libraries with the third-party ones they

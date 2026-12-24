@@ -30,8 +30,8 @@ def test_repository_git_source_inventory() -> None:
 def test_moving_git_ref_is_rejected() -> None:
     manifest, lock = snapshot()
     manifest = copy.deepcopy(manifest)
-    manifest["workspace"]["dependencies"]["cfa4-ui"]["git"] = UPSTREAM
-    manifest["workspace"]["dependencies"]["cfa4-ui"]["rev"] = "main"
+    manifest["workspace"]["dependencies"]["cfa4-docpath"]["git"] = UPSTREAM
+    manifest["workspace"]["dependencies"]["cfa4-docpath"]["rev"] = "main"
     assert any("unapproved Git source" in error for error in validate_snapshot(manifest, lock))
 
 
@@ -46,16 +46,16 @@ def test_lockfile_pin_must_match_manifest() -> None:
     manifest, lock = snapshot()
     lock = copy.deepcopy(lock)
     for package in lock["package"]:
-        if package["name"] == "cfa4-ui":
+        if package["name"] == "cfa4-docpath":
             package["source"] = "git+" + UPSTREAM + "?rev=main#deadbeef"
-    assert any("vendored cfa4-ui must have no remote source" in error for error in validate_snapshot(manifest, lock))
+    assert any("vendored cfa4-docpath must have no remote source" in error for error in validate_snapshot(manifest, lock))
 
 
 def test_missing_locked_package_is_rejected() -> None:
     manifest, lock = snapshot()
     lock = copy.deepcopy(lock)
-    lock["package"] = [package for package in lock["package"] if package["name"] != "cfa4-ui"]
-    assert any("missing approved package cfa4-ui" in error for error in validate_snapshot(manifest, lock))
+    lock["package"] = [package for package in lock["package"] if package["name"] != "cfa4-docpath"]
+    assert any("missing approved package cfa4-docpath" in error for error in validate_snapshot(manifest, lock))
 
 
 def test_unexpected_transitive_git_package_is_rejected() -> None:
@@ -102,8 +102,8 @@ def test_vendored_source_integrity() -> None:
 
 def test_ui_is_local_without_locked_git_source() -> None:
     manifest, lock = snapshot()
-    assert manifest["workspace"]["dependencies"]["cfa4-ui"]["path"] == "vendor/cfa4-libs/ui"
-    assert all("source" not in package for package in lock["package"] if package["name"] == "cfa4-ui")
+    assert manifest["workspace"]["dependencies"]["cfa4-docpath"]["path"] == "vendor/cfa4-libs/docpath"
+    assert all("source" not in package for package in lock["package"] if package["name"] == "cfa4-docpath")
 
 
 def test_no_direct_cargo_git_source_remains() -> None:

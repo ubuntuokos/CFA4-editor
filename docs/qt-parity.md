@@ -1,4 +1,6 @@
-# Qt 6 GUI ↔ egui parity (point by point)
+# Qt 6 GUI ↔ egui parity (point by point) — ARCHIVE
+
+**Archive (owner decision 2026-12-24, CFA4-QT6-FINISH-001 Q5):** the egui editor is removed; this table is kept as the record of the comparison and of the open manual rows 1.9, 1.10 and 5.5. The text below describes the egui-era state.
 
 **Owner decision (2026-10-24):** the egui editor (`crates/ui-egui`, `apps/cfa4`) is deleted
 **only when the Qt 6 GUI does, point by point, everything the egui editor does.** Until then:

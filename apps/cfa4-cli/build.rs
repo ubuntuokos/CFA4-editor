@@ -1,5 +1,5 @@
 //! With the `ffmpeg` feature on Linux, the FFmpeg run-time search path of `cfa4-cli`: the same rule
-//! as `apps/cfa4/build.rs` (`ffmpeg_runpath`), so the CLI and the app load the same FFmpeg build.
+//! as `crates/ffmpeg/build.rs` (`ffmpeg_runpath`), so the CLI and the crate's tests load the same FFmpeg build.
 
 fn main() -> Result<(), String> {
     println!("cargo:rerun-if-changed=build.rs");
