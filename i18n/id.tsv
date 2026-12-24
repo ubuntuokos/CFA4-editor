@@ -6699,3 +6699,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+	unknown	tidak diketahui
+	Free memory {free}, reserved {reserved}	Memori bebas {free}, dicadangkan {reserved}
+	Processors reserved {reserved} of {budget}	Prosesor dicadangkan {reserved} dari {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM bebas {free}, dicadangkan {reserved}

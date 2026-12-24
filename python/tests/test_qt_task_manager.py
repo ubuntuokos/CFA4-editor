@@ -101,7 +101,7 @@ def test_panel_shows_three_sources_cancels_and_survives_an_engine_without_the_qu
     panel.watch(True)
     assert panel.poll.isActive()
     panel.refresh()  # a second poll while the first is unanswered asks nothing more
-    assert sorted(c for c, *_ in engine.pending) == ["export.queue.list", "jobs.list", "tasks.list"]
+    assert sorted(c for c, *_ in engine.pending) == ["export.queue.list", "jobs.list", "tasks.list", "tasks.resources"]
     engine.take("jobs.list")[0](JOBS, None)
     engine.take("export.queue.list")[0](EXPORTS, None)
     engine.take("tasks.list")[1]("unknown command `tasks.list`")
@@ -199,3 +199,22 @@ def test_a_job_the_engine_can_hold_gets_a_pause_and_a_resume_button(app: Any) ->
         assert button is not None, name
         button.click()
     assert sent == [("render.pause", {"job": 1}), ("render.resume", {"job": 2})]
+
+
+def test_the_header_shows_free_and_reserved_resources_and_says_unknown(app: Any) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    panel.show()
+    panel.refresh()
+    full = {"ramFreeBytes": 20 * GIB, "ramReservedBytes": 2 * GIB, "cpuBudgetMilli": 7000, "cpuReservedMilli": 1000,
+            "gpus": [{"node": "renderD128", "vramFreeBytes": None, "vramReservedBytes": 0}]}
+    engine.take("tasks.resources")[0](full, None)
+    text = panel.resources.text()
+    assert panel.resources.isVisible()
+    assert "20.0 GiB" in text and "1 of 7" in text and "renderD128: free VRAM unknown, reserved 0.0 GiB" in text
+    assert "unknown" in tm.resources_line({}) and tm.resources_line("x") == ""
+
+    panel.refresh()
+    engine.take("tasks.resources")[1]("unknown command `tasks.resources`")
+    assert not panel.resources.isVisible()
+    panel.close()

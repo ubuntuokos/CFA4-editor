@@ -6700,3 +6700,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	unknown	不明
+	Free memory {free}, reserved {reserved}	空きメモリ {free}、予約済み {reserved}
+	Processors reserved {reserved} of {budget}	予約済みプロセッサ {budget} 中 {reserved}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: 空き VRAM {free}、予約済み {reserved}

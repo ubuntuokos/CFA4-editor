@@ -6690,3 +6690,7 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	unknown	未知
+	Free memory {free}, reserved {reserved}	可用記憶體 {free}，已保留 {reserved}
+	Processors reserved {reserved} of {budget}	已保留處理器 {reserved}/{budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}：可用顯示記憶體 {free}，已保留 {reserved}

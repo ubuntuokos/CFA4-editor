@@ -6636,3 +6636,7 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+	unknown	తెలియదు
+	Free memory {free}, reserved {reserved}	ఖాళీ మెమరీ {free}, రిజర్వ్ చేసినది {reserved}
+	Processors reserved {reserved} of {budget}	రిజర్వ్ చేసిన ప్రాసెసర్లు {budget}లో {reserved}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ఖాళీ VRAM {free}, రిజర్వ్ చేసినది {reserved}

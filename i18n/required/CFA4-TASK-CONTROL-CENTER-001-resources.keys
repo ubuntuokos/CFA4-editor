@@ -1,0 +1,5 @@
+# Task Control Center T6: resource line.
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Free memory {free}, reserved {reserved}
+Processors reserved {reserved} of {budget}
+{gpu}: free VRAM {free}, reserved {reserved}

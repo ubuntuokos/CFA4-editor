@@ -6691,3 +6691,7 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	unknown	onbekend
+	Free memory {free}, reserved {reserved}	Vrij geheugen {free}, gereserveerd {reserved}
+	Processors reserved {reserved} of {budget}	Gereserveerde processors {reserved} van {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vrij VRAM {free}, gereserveerd {reserved}

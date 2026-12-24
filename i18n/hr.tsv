@@ -6693,3 +6693,7 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tijekom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+	unknown	nepoznato
+	Free memory {free}, reserved {reserved}	Slobodna memorija {free}, rezervirano {reserved}
+	Processors reserved {reserved} of {budget}	Rezervirani procesori {reserved} od {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: slobodan VRAM {free}, rezervirano {reserved}
