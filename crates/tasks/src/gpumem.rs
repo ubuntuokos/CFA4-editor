@@ -113,10 +113,14 @@ pub struct PciMemoryReading {
     pub vram_used_bytes: Option<u64>,
 }
 
-/// The PCI address behind a render node (`/sys/class/drm/<node>/device`).
+/// The PCI address behind a render node (`/sys/class/drm/<node>/device`). An NVIDIA GPU without a
+/// render node is named `nvidia:<address>` (the `/proc/driver/nvidia` listing), which says it itself.
 pub fn node_pci_address_root(root: &Path, node: &str) -> Option<PciAddress> {
     if node.is_empty() || node.contains('/') || node.contains("..") {
         return None;
+    }
+    if let Some(address) = node.strip_prefix("nvidia:") {
+        return PciAddress::parse(address);
     }
     let target = fs::canonicalize(root.join("sys/class/drm").join(node).join("device")).ok()?;
     PciAddress::parse(target.file_name()?.to_str()?)

@@ -970,6 +970,15 @@ impl Session {
     pub fn set_prefs(&mut self, p: autosave::Preferences) -> std::io::Result<()> {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
+        let saved = match &self.prefs_path {
+            Some(path) => p.save(path),
+            None => Ok(()),
+        };
+        let mut p = p;
+        if saved.is_err() {
+            // an AI switch the disk did not take must not steer the scheduler
+            p.hardware = self.prefs.hardware.clone();
+        }
         self.prefs = p;
         self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         self.prefs.apply_hardware_decoding();
@@ -983,10 +992,6 @@ impl Session {
         if let Some(w) = &self.persistence {
             w.set_prefs(self.prefs.auto_save.clone());
         }
-        let saved = match &self.prefs_path {
-            Some(path) => self.prefs.save(path),
-            None => Ok(()),
-        };
         if surfaces_changed
             && let Some(path) = &self.prefs_path
             && let Some(data) = path.parent()

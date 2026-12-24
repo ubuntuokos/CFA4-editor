@@ -211,4 +211,17 @@ mod tests {
         assert_eq!(s.prefs.hardware.ai_gpus.get(CARD), Some(&false));
         assert!(s.execute("prefs.reset", json!({"category": "hardware"})).is_err());
     }
+
+    #[test]
+    fn a_switch_that_cannot_be_saved_is_not_applied() {
+        let file = std::env::temp_dir().join(format!("cfa4-ai-gpu-unwritable-{}", std::process::id()));
+        std::fs::write(&file, b"not a directory").unwrap();
+        let mut s = Session { prefs_path: Some(file.join("preferences.json")), ..Session::default() };
+        let mut p = s.prefs.clone();
+        p.hardware.ai_gpus.insert(key(), true);
+        assert!(s.set_prefs(p).is_err());
+        assert!(s.prefs.hardware.ai_gpus.is_empty());
+        assert!(s.tasks.settings().ai_gpus.is_empty());
+        let _ = std::fs::remove_file(&file);
+    }
 }
