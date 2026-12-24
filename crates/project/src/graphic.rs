@@ -273,12 +273,6 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 fl("sides", "Polygon Sides", 6.0, (3.0, 64.0), (3.0, 16.0), "", S),
                 fl("corner_radius", "Corner Radius", 0.0, (0.0, 10_000.0), (0.0, 200.0), "", S),
                 p("points", "Path Points", ParamKind::Curve { hue: false }, ParamValue::Curve(vec![]), false, S),
-                // D-3b: trim path on the closed outline (the outline is then drawn as a line)
-                bo("trim", "Trim Path", false, S),
-                fl("trim_start", "Trim Start", 0.0, (0.0, 100.0), (0.0, 100.0), "%", S),
-                fl("trim_end", "Trim End", 100.0, (0.0, 100.0), (0.0, 100.0), "%", S),
-                fl("trim_offset", "Trim Offset", 0.0, (-1000.0, 1000.0), (-100.0, 100.0), "%", S),
-                fl("trim_width", "Trim Line Width", 4.0, (0.0, 10_000.0), (0.0, 100.0), "px", S),
             ],
         ),
         layer_def(
@@ -439,21 +433,6 @@ pub struct ShapeProps {
     pub corner_radius: f32,
     /// Path vertices in layer pixels (shape 3), closed.
     pub points: Vec<[f32; 2]>,
-    /// Trim Path (D-3b): the outline drawn as a line of which only a part shows (`None` = off).
-    pub trim: Option<TrimProps>,
-}
-
-/// A shape layer's trim path: a window on its closed outline, as fractions of the outline length.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct TrimProps {
-    /// Where the visible part starts (`0..=1`, `start <= end`).
-    pub start: f64,
-    /// Where it ends (`0..=1`).
-    pub end: f64,
-    /// How far the window is moved along the outline (a fraction; wraps round the closed outline).
-    pub offset: f64,
-    /// The line's width in layer pixels.
-    pub width: f32,
 }
 
 /// A media layer (F10-C19b): a project item's picture in a box centred on the layer origin.
@@ -650,16 +629,6 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 sides: ff(e, "sides", t).round().clamp(3.0, 64.0) as u32,
                 corner_radius: ff(e, "corner_radius", t).max(0.0),
                 points: val(e, "points", t).as_curve().map(<[_]>::to_vec).unwrap_or_default(),
-                trim: bb(e, "trim", t).then(|| {
-                    let unit = |id: &str| (f64::from(ff(e, id, t)) / 100.0).clamp(0.0, 1.0);
-                    let (a, b) = (unit("trim_start"), unit("trim_end"));
-                    TrimProps {
-                        start: a.min(b),
-                        end: a.max(b),
-                        offset: (f64::from(ff(e, "trim_offset", t)) / 100.0).clamp(-10.0, 10.0),
-                        width: ff(e, "trim_width", t).clamp(0.0, 10_000.0),
-                    }
-                }),
             })
         }
         MEDIA_LAYER => {
