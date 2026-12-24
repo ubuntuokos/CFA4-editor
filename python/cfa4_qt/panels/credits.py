@@ -176,6 +176,24 @@ def format_seconds(ticks: Any) -> str:
     return f"{whole // 60}:{whole % 60:02d}{sep}{tenth}"
 
 
+def credits_pages(sequence: dict[str, Any] | None) -> dict[int, int]:
+    """The pages of placed credits in ``sequence.inspect``'s reply: clip id -> credits group."""
+    items = [i for t in (sequence or {}).get("video") or [] if isinstance(t, dict) for i in t.get("items") or [] if isinstance(i, dict)]
+    return {i["clip"]: i["credits"] for i in items if isinstance(i.get("clip"), int) and isinstance(i.get("credits"), int)}
+
+
+def selected_credits(sequence: dict[str, Any] | None) -> int | None:
+    """A page of the first selected credits whose every page is selected, or None."""
+    pages = credits_pages(sequence)
+    selection = [c for c in (sequence or {}).get("selection") or [] if isinstance(c, int)]
+    chosen = set(selection)
+    for clip in selection:
+        group = pages.get(clip)
+        if group is not None and all(c in chosen for c, g in pages.items() if g == group):
+            return clip
+    return None
+
+
 class CreditsDialog(QDialog):
     """Non-modal: the editor stays usable while the sheet is being written."""
 
@@ -195,6 +213,8 @@ class CreditsDialog(QDialog):
         self._thumb_generation = 0
         self._loading = False
         self.full_view = False
+        # the placed credits shown instead of the spreadsheet: a page of them (its clip id)
+        self.placed: int | None = None
 
         # ----- source -----
         self.path = QLineEdit(self)
@@ -493,9 +513,36 @@ class CreditsDialog(QDialog):
                 # moving the slider asks for the picture at the block
                 self.position.setValue(round(at * 100))
 
+    # ----- placed credits -----
+    def show_placed(self, clip: int | None) -> None:
+        """Show the placed credits ``clip`` is a page of (as they were accepted), or with None the
+        spreadsheet again. The fields that belong to a spreadsheet wait meanwhile."""
+        if clip == self.placed:
+            return
+        self._set_placed(clip)
+        self.refresh()
+
+    def _set_placed(self, clip: int | None) -> None:
+        self.placed = clip
+        for w in (self.pictures, self.styling, self.template, self.new_sheet_button, self.browse_templates_button):
+            w.setEnabled(clip is None)
+        self.sheet.setEnabled(clip is None and self.sheet.count() > 1)
+
+    def follow_sequence(self, sequence: dict[str, Any] | None, opened: bool = False) -> None:
+        """The sequence changed (``opened``: the window was just opened): entirely selected credits
+        are shown when the window opens; the ones shown are followed when a refresh, a fit or a
+        template replaced their pages, and left when they are gone."""
+        group = selected_credits(sequence)
+        if opened:
+            self.show_placed(group)
+        elif self.placed is not None and self.placed not in credits_pages(sequence):
+            self.show_placed(group)
+
     # ----- parameters -----
     def params(self) -> dict[str, Any]:
-        """The engine parameters the fields stand for."""
+        """The engine parameters of the credits shown: the placed ones, or what the fields stand for."""
+        if self.placed is not None:
+            return {"clip": self.placed}
         p: dict[str, Any] = {"path": self.path.text().strip()}
         if self.sheet.isEnabled() and self.sheet.currentData() is not None:
             p["sheet"] = self.sheet.currentData()
@@ -609,6 +656,10 @@ class CreditsDialog(QDialog):
         if ok and name.strip():
             self.save_template(name.strip())
 
+    def _source(self) -> dict[str, Any]:
+        """The credits shown, as the save commands take them: placed ones, or import parameters."""
+        return self.params() if self.placed is not None else {"from": self.params()}
+
     def save_template(self, name: str, where: str = "user") -> None:
         """Save the spreadsheet's look (its styling or template, and its rows as the sample)."""
 
@@ -618,7 +669,7 @@ class CreditsDialog(QDialog):
 
         self.engine.execute(
             "graphics.credits.template.save",
-            {"name": name, "where": where, "from": self.params()},
+            {"name": name, "where": where, **self._source()},
             on_reply=done,
             on_error=lambda m: self.status.setText(m),
         )
@@ -632,11 +683,12 @@ class CreditsDialog(QDialog):
         elif full:
             self.set_full_view(True)
         if path:
+            self._set_placed(None)
             self.path.setText(path)
         self.show()
         self.raise_()
         self.activateWindow()
-        if self.path.text().strip():
+        if self.placed is not None or self.path.text().strip():
             self.refresh()
 
     # ----- file pickers -----
@@ -644,15 +696,21 @@ class CreditsDialog(QDialog):
         text = self.path.text().strip()
         return str(Path(text).expanduser().parent) if text else str(Path.home())
 
+    def choose_path(self, path: str) -> None:
+        """Show the spreadsheet, credits file or Cinecred project ``path``."""
+        self._set_placed(None)
+        self.path.setText(path)
+        self.refresh()
+
     def _browse(self) -> None:
         path, _ = QFileDialog.getOpenFileName(self, tr("Credits Spreadsheet"), self._start_dir(), tr(SHEET_FILTER))
         if path:
-            self.path.setText(path)
+            self.choose_path(path)
 
     def _browse_cinecred(self) -> None:
         path = QFileDialog.getExistingDirectory(self, tr("Cinecred Project…"), self._start_dir())
         if path:
-            self.path.setText(path)
+            self.choose_path(path)
 
     def _browse_pictures(self) -> None:
         path = QFileDialog.getExistingDirectory(self, tr("Pictures"), self.pictures.text().strip() or self._start_dir())
@@ -666,6 +724,7 @@ class CreditsDialog(QDialog):
 
     def _changed(self, _text: str) -> None:
         if not self._loading:
+            self._set_placed(None)  # a spreadsheet was chosen: it is shown
             self._debounce.start()
 
     def _sheet_changed(self, _index: int) -> None:
@@ -676,7 +735,8 @@ class CreditsDialog(QDialog):
     def refresh(self) -> None:
         """Ask the engine to lay out the sheet as it stands."""
         self._debounce.stop()
-        if not self.path.text().strip():
+        if self.placed is None and not self.path.text().strip():
+            self._generation += 1  # a reply still on its way is for what was shown before
             self._show(None, "")
             return
         self._generation += 1
@@ -703,18 +763,19 @@ class CreditsDialog(QDialog):
         pages = (preview or {}).get("pages") or []
         self._loading = True
         try:
-            sheets = (preview or {}).get("sheets") or []
-            chosen = (preview or {}).get("sheet") or ""
-            if [self.sheet.itemText(i) for i in range(self.sheet.count())] != sheets:
-                self.sheet.clear()
-                for name in sheets:
-                    self.sheet.addItem(name, name)
-            if chosen:
-                self.sheet.setCurrentIndex(max(0, self.sheet.findData(chosen)))
-            self.sheet.setEnabled(len(sheets) > 1)
-            if not sheets:
-                self.sheet.clear()
-                self.sheet.addItem(tr("(one table)"), None)
+            if self.placed is None:  # placed credits have no worksheets; the choice waits
+                sheets = (preview or {}).get("sheets") or []
+                chosen = (preview or {}).get("sheet") or ""
+                if [self.sheet.itemText(i) for i in range(self.sheet.count())] != sheets:
+                    self.sheet.clear()
+                    for name in sheets:
+                        self.sheet.addItem(name, name)
+                if chosen:
+                    self.sheet.setCurrentIndex(max(0, self.sheet.findData(chosen)))
+                self.sheet.setEnabled(len(sheets) > 1)
+                if not sheets:
+                    self.sheet.clear()
+                    self.sheet.addItem(tr("(one table)"), None)
         finally:
             self._loading = False
         selected = self.pages.currentRow()
@@ -762,12 +823,12 @@ class CreditsDialog(QDialog):
         self.check_summary.setText(
             tr("Checks: {errors} errors, {warnings} warnings").replace("{errors}", str(errors)).replace("{warnings}", str(warns)) if pages else ""
         )
-        self.import_button.setEnabled(bool(pages))
+        self.import_button.setEnabled(bool(pages) and self.placed is None)
         self.save_button.setEnabled(bool(pages))
         if error:
             self.status.setText(error)
         elif pages:
-            self.status.setText("")
+            self.status.setText(tr("Showing the credits selected on the timeline.") if self.placed is not None else "")
         else:
             self.status.setText(tr("Choose a credits spreadsheet."))
         if not pages:
@@ -826,11 +887,11 @@ class CreditsDialog(QDialog):
             written = result.get("path") if isinstance(result, dict) else path
             self.status.setText(tr("Saved: {path}").replace("{path}", str(written)))
 
-        self.engine.execute("graphics.credits.save", {"to": path, "from": self.params()}, on_reply=done, on_error=self.status.setText)
+        self.engine.execute("graphics.credits.save", {"to": path, **self._source()}, on_reply=done, on_error=self.status.setText)
 
     def place(self) -> None:
         """Place the credits at the playhead (one undo step)."""
-        if not (self.preview or {}).get("pages"):
+        if self.placed is not None or not (self.preview or {}).get("pages"):
             return
         self.import_button.setEnabled(False)
         self.status.setText(tr("Placing…"))

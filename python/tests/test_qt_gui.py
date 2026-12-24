@@ -15732,6 +15732,100 @@ def test_real_engine_credits_workspace(app, tmp_path: Path):
         engine.stop()
 
 
+def test_selected_credits_are_the_ones_with_every_page_selected():
+    from cfa4_qt.panels.credits import credits_pages, selected_credits
+
+    def sequence(selection: list) -> dict:
+        items = [{"clip": 1, "credits": 1}, {"clip": 2, "credits": 1}, {"clip": 5, "credits": 5}, {"clip": 9, "credits": None}]
+        return {"video": [{"items": items}, {"items": [{"clip": 10}, "x"]}, None], "selection": selection}
+
+    assert credits_pages(sequence([])) == {1: 1, 2: 1, 5: 5}
+    assert selected_credits(sequence([1, 2, 9])) == 1
+    assert selected_credits(sequence([2, 10])) is None  # one page is not the whole credits
+    assert selected_credits(sequence([2, 5])) == 5
+    assert selected_credits(sequence([])) is None and selected_credits(None) is None
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_select_entire_credits(app, tmp_path: Path):
+    """C22b: the clip menu of a credits page selects the whole credits; an open Credits window shows
+    them, follows a refresh, and goes back to a spreadsheet when one is chosen."""
+    from cfa4_qt.i18n import tr
+    from cfa4_qt.main_window import MainWindow
+    from cfa4_qt.panels.credits import credits_pages, selected_credits
+
+    # everything under the engine's data directory, which it may read and write in any setup
+    data = tmp_path / "data"
+    data.mkdir()
+    sheet = data / "credits.csv"
+    sheet.write_text("Body,Page Style,Page Runtime\nFIRST,Card,60s\nSECOND,Card,60s\nTHIRD,Card,60s\n", encoding="utf-8")
+    other = data / "other.csv"
+    other.write_text("Body,Page Style\nALONE,Card\n", encoding="utf-8")
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(data)])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    canvas = win.timeline.canvas
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and "graphics.credits.select" in win.registry.commands, 60_000)
+        canvas.setMinimumHeight(480)
+        win.execute("graphics.credits.import", {"path": str(sheet), "time": 0})
+        assert wait_until(app, lambda: len(credits_pages(win.sequence)) == 3, 30_000)
+        win.execute("timeline.select", {"clips": []})
+        assert wait_until(app, lambda: win.sequence["selection"] == [], 10_000)
+
+        def menu_on(credits: bool):
+            row, clip = next((r, c) for r in canvas.rows for c in r.track.get("items") or [] if (c.get("credits") is not None) is credits)
+            before = canvas.last_menu
+            QtTest.QTest.mouseClick(canvas, QtCore.Qt.MouseButton.RightButton, pos=canvas.clip_rect(row, clip).center().toPoint())
+            assert wait_until(app, lambda: canvas.last_menu is not before and canvas.last_menu.isVisible(), 10_000)
+            return canvas.last_menu
+
+        # the window first: it has no spreadsheet yet
+        win.invoke("graphics.credits.import")
+        dlg = win.credits_dialog
+        assert dlg is not None and dlg.placed is None and dlg.pages.rowCount() == 0
+        name = "timeline.clipMenu.graphics.credits.select"
+        menu = menu_on(True)
+        entry = menu.actions()[0]
+        assert entry.objectName() == name and entry.text() == tr("Select Entire Credits")
+        entry.trigger()
+        menu.close()
+        assert wait_until(app, lambda: selected_credits(win.sequence) is not None, 10_000)
+        assert set(credits_pages(win.sequence)) <= set(win.sequence["selection"])
+        # the open window shows them; they are placed already
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 3, 30_000), dlg.status.text()
+        assert dlg.placed in credits_pages(win.sequence) and dlg.status.text() == tr("Showing the credits selected on the timeline.")
+        assert not dlg.import_button.isEnabled() and dlg.save_button.isEnabled() and not dlg.styling.isEnabled()
+        assert wait_until(app, lambda: dlg.picture.pixmap() is not None and not dlg.picture.pixmap().isNull(), 30_000)
+        saved = data / "placed.cfa4credits"
+        dlg.save_to(str(saved))
+        assert wait_until(app, saved.is_file, 10_000), dlg.status.text()
+        # a refresh makes new clips: the window shows the new pages
+        sheet.write_text("Body,Page Style,Page Runtime\nFIRST,Card,60s\nSECOND,Card,60s\n", encoding="utf-8")
+        win.execute("graphics.credits.refresh", {"clip": dlg.placed})
+        assert wait_until(app, lambda: len(credits_pages(win.sequence)) == 2, 30_000)
+        win.execute("graphics.credits.select", {"clip": next(iter(credits_pages(win.sequence)))})
+        assert wait_until(app, lambda: selected_credits(win.sequence) is not None, 10_000)
+        win.invoke("graphics.credits.import")
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 2, 30_000), dlg.status.text()
+        # a spreadsheet chosen: back to it
+        dlg.choose_path(str(other))
+        assert dlg.placed is None and dlg.styling.isEnabled()
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1, 30_000), dlg.status.text()
+        assert dlg.import_button.isEnabled()
+        dlg.close()
+        # any other clip's menu has no such entry
+        assert name not in [a.objectName() for a in menu_on(False).actions()]
+        canvas.last_menu.close()
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
 def test_credits_files_from_the_command_line(tmp_path: Path):
     from cfa4_qt.__main__ import credits_file
 

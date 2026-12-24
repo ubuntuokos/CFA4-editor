@@ -2494,6 +2494,8 @@ class MainWindow(QMainWindow):
         self.media_browser.refresh()
         self.text_panel.set_sequence(self.sequence, self.monitor.playhead)
         self.update_inspectors()
+        if self.credits_dialog is not None:
+            self.credits_dialog.follow_sequence(self.sequence)
         if self.quick_clip_window is not None:
             self.quick_clip_window.schedule_refresh()
 
@@ -2609,6 +2611,11 @@ class MainWindow(QMainWindow):
         if cid == "graphics.credits.import" and not params:
             # from the menu or a key, the Credits window; an agent's parameters import directly
             self.open_credits()
+            if self.credits_dialog is not None:
+                self.credits_dialog.follow_sequence(self.sequence, opened=True)
+            return True
+        if cid == "graphics.credits.select":
+            self.select_credits(params or {})
             return True
         if cid == "graphics.credits.refresh" and not params:
             # the row-by-row review window; an agent's parameters refresh directly
@@ -3798,11 +3805,23 @@ class MainWindow(QMainWindow):
         if dlg is None:
             return
         dlg.set_full_view(True)
+        dlg.show_placed(None)
         if path.lower().endswith(".cfa4credtpl"):
             dlg.use_template_file(path)
         else:
-            dlg.path.setText(path)
-            dlg.refresh()
+            dlg.choose_path(path)
+
+    def select_credits(self, params: dict[str, Any]) -> None:
+        """The timeline's clip menu ▸ Select Entire Credits: every page with its backgrounds and
+        pictures; an open Credits window shows them."""
+
+        def selected(result: Any, _b: bytes | None) -> None:
+            self.schedule_refresh()
+            clip = result.get("clip") if isinstance(result, dict) else None
+            if self.credits_dialog is not None and self.credits_dialog.isVisible() and isinstance(clip, int):
+                self.credits_dialog.show_placed(clip)
+
+        self.engine.execute("graphics.credits.select", params, on_reply=selected, on_error=lambda m: self._command_failed("graphics.credits.select", m))
 
     def open_credits_refresh(self, clip: int | None = None) -> None:
         """Graphics and Titles ▸ Refresh Credits from Spreadsheet…: the changes, row by row."""

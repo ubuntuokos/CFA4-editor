@@ -4350,6 +4350,8 @@
 	Pictures	画像
 	Place at Playhead	再生ヘッドの位置に配置
 	Placed {n} pages on the timeline.	{n}ページをタイムラインに配置しました。
+	Select Entire Credits	クレジット全体を選択
+	Showing the credits selected on the timeline.	タイムラインで選択したクレジットを表示しています。
 	Placing…	配置中…
 	Reading…	読み込み中…
 	Row {row}: {message}	{row}行目: {message}

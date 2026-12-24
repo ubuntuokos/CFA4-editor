@@ -4322,6 +4322,8 @@
 	Pictures	图片
 	Place at Playhead	放置在播放头处
 	Placed {n} pages on the timeline.	已在时间线上放置 {n} 页。
+	Select Entire Credits	选择整个演职员表
+	Showing the credits selected on the timeline.	正在显示时间线上选中的演职员表。
 	Placing…	正在放置…
 	Reading…	正在读取…
 	Row {row}: {message}	第 {row} 行:{message}
