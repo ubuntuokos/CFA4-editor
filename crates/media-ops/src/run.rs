@@ -94,7 +94,7 @@ fn hex(bytes: &[u8]) -> String {
 pub(crate) struct Fingerprint {
     size: u64,
     mtime: Option<std::time::SystemTime>,
-    sha256: String,
+    pub(crate) sha256: String,
 }
 
 pub(crate) fn fingerprint(path: &Path) -> std::io::Result<Fingerprint> {
