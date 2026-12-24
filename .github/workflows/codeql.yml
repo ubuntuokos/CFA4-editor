@@ -32,7 +32,9 @@ jobs:
   analyze:
     name: CodeQL (${{ matrix.language }})
     runs-on: ubuntu-26.04
-    timeout-minutes: 60
+    # Rust needs longer (measured 2026-12-24, ~3170 files): ~9 min extraction and ~45 min
+    # queries, most of it type inference, so a 60 min limit cancelled runs just before upload.
+    timeout-minutes: ${{ matrix.language == 'rust' && 120 || 60 }}
     permissions:
       contents: read
       actions: read
