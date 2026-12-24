@@ -1110,6 +1110,7 @@ mod clip_tests {
                 clip(10, 0, 1, 0, false),
                 clip(10, 0, i64::MAX, 1, false),
             ],
+            ..Scene3d::default()
         };
         assert_eq!(s.sanitize(), 4);
         assert_eq!(s.clips.len(), 1);
