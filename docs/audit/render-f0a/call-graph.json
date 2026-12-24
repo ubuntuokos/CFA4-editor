@@ -2176,6 +2176,13 @@
    "class": "job",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "camera_path.rs",
+   "name": "Step"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "cftrack.rs",
    "name": "CorrStep"
   },
@@ -7631,6 +7638,13 @@
    "kind": "struct",
    "module": "target.rs",
    "name": "VideoTarget"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "camera_path.rs",
+   "name": "CameraPath"
   },
   {
    "class": "other",
@@ -16875,6 +16889,11 @@
    "from": "cfa4-render/blend.rs",
    "item": "linear_to_srgb",
    "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/camera_path.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
   },
   {
    "from": "cfa4-render/cftrack.rs",
