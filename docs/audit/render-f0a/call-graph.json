@@ -11410,6 +11410,76 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "cancel",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "pending",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "Shared",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "picture",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "RenderOptions",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "graphic_clip",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "output_size",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "render_sequence",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "format_timecode_frames",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/graphic_templates.rs",
    "item": "encode_png",
    "to": "cfa4-export"

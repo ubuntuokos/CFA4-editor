@@ -295,6 +295,12 @@ graph LR
 | `cfa4-engine/gesture_ui.rs` | `cfa4-project` | `ClipId`, `ItemId`, `TransitionId`, `find_effect` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/graphic_describe.rs` | `cfa4-project` | `ClipId`, `graphic` |
+| `cfa4-engine/graphic_frames.rs` | `cfa4-export` | `Report` |
+| `cfa4-engine/graphic_frames.rs` | `cfa4-media` | `cancel`, `pending` |
+| `cfa4-engine/graphic_frames.rs` | `cfa4-project` | `ClipId`, `ItemKind`, `Shared`, `graphic` |
+| `cfa4-engine/graphic_frames.rs` | `cfa4-qc` | `picture` |
+| `cfa4-engine/graphic_frames.rs` | `cfa4-render` | `RenderOptions`, `graphic_clip`, `output_size`, `render_sequence` |
+| `cfa4-engine/graphic_frames.rs` | `cfa4-time` | `FrameRate`, `format_timecode_frames` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-project` | `CaptionAlign`, `CaptionAnchor`, `ClipId`, `Param`, `ParamKind`, `StyleRun`, `TrackKind`, `find_effect`, `graphic`, `graphic_design`, `gtemplate` |

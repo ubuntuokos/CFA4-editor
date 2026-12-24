@@ -4185,6 +4185,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::studio::commands());
     v.extend(crate::dialog_defaults::commands());
     v.extend(crate::legibility::commands());
+    v.extend(crate::graphic_frames::commands());
     v.extend(crate::shortcuts::commands());
     v.extend(crate::relink::commands());
     v.extend(crate::kdm::commands());

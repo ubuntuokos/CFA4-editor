@@ -307,6 +307,30 @@ counted. The check works on the graphic's canvas before the clip's Motion. Resul
 `checked` (text layers), `count`, `counts` per kind and `issues` (`kind`, `title`, `time`, `clip`,
 `layer`, `name`, `contrast`, `needed`); `markers: false` only reports.
 
+### Layout checks and the frame sheet
+
+The check also looks at each graphic clip at its start, the end of its responsive intro, its middle,
+the start of its outro and its last frame, and reports each problem once, at the first of those times
+(`at`, with the layer's `uid`):
+
+| kind | found when |
+|---|---|
+| `offFrame` | a visible layer is partly or wholly outside the frame. Not reported while it slides in or out (responsive intro / outro; without them, an animated layer is judged at the middle only), for rolls and crawls, or for a shape or picture that covers the whole frame |
+| `textOverflow` | paragraph text does not fit its box |
+| `textOverlap` | the boxes of two visible text layers overlap |
+| `missingFont` | the font family is not installed |
+| `missingMedia` | a picture layer's item is gone or cannot be read |
+
+Findings are warnings: nothing is changed or blocked, apart from the markers as before.
+
+`graphics.frameSheet {clip? | range, times? | count, columns?, tileWidth?, path?, background?}`
+writes one PNG with the frames as the Program monitor renders them, each with its timecode below
+(at most 64 frames and 8192×8192 pixels). Without `times`, `count` or `range` a clip is shown at the
+five times above. With `background: true` it is a job that `jobs.cancel` stops between frames.
+
+The built-in text guide "Write and check a graphic scene" is added with
+`creative.skill.import {"builtin": "graphics-scene"}` and then follows the usual skill review and release.
+
 ## Not yet
 
 Bézier curves in the pen tool (paths are polygons), and template controls grouped into folders.

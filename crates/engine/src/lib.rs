@@ -60,6 +60,7 @@ pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
+mod graphic_frames;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod hte;
