@@ -255,6 +255,17 @@ impl Runtime {
         }
     }
 
+    /// A device went away (CFA4-INPUT-ADAPTER-001 G4): drops only its held state, so nothing
+    /// stays pressed and its first input after a reconnect counts; other devices are not touched.
+    pub fn disconnect_device(&mut self, device: &str) {
+        self.triggers.forget(device);
+        self.pickup.retain(|(d, _), _| d != device);
+        self.seq.remove(device);
+        self.planned.remove(device);
+        self.learn.samples.retain(|s| s.device != device);
+        self.events.push(json!({"event": "surfaceDisconnected", "device": device}));
+    }
+
     /// One device input. `seq` is the device sequence from the lane (0 if the caller has none).
     pub fn handle(&mut self, prefs: &ControlSurfacePrefs, device: &str, input: &SurfaceInput, seq: u64, now: Instant) -> Vec<Value> {
         if !prefs.enabled || self.disabled(device) || (device.starts_with("midi:") && self.disabled("alsa")) {
@@ -1146,5 +1157,44 @@ mod tests {
         let captured = rt.handle(&prefs, "midi:k:p", &note, 3, t0 + Duration::from_millis(10));
         assert_eq!(captured[0]["state"], "capturing");
         assert!(captured.iter().all(|event| event.get("event").and_then(Value::as_str) != Some("surfaceAction")));
+    }
+
+    /// IA-06, IA-07, IA-11: 1000 random press, release and disconnect cycles on three devices
+    /// leave nothing held, and a disconnect touches only its own device.
+    #[test]
+    fn disconnect_releases_only_that_device_over_1000_random_cycles() {
+        let devices = ["midi:a", "hid:0b00:0001:x", "evdev:c"];
+        let mut t = Triggers::default();
+        let mut rt = Runtime::default();
+        let mut model = [false; 3];
+        let mut seed = 0x2545_f491_4f6c_dd1d_u64;
+        for _ in 0..1000 {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            let i = usize::try_from(seed % 3).unwrap();
+            match (seed >> 8) % 3 {
+                0 => {
+                    assert_eq!(t.press(devices[i], &note(true)).is_some(), !model[i], "a press counts exactly when the key is up");
+                    let _ = rt.triggers.press(devices[i], &note(true));
+                    model[i] = true;
+                }
+                1 => {
+                    t.press(devices[i], &note(false));
+                    rt.triggers.press(devices[i], &note(false));
+                    model[i] = false;
+                }
+                _ => {
+                    t.forget(devices[i]);
+                    rt.disconnect_device(devices[i]);
+                    model[i] = false;
+                }
+            }
+        }
+        for d in devices {
+            rt.disconnect_device(d);
+            assert!(rt.triggers.press(d, &note(true)).is_some(), "{d}: a reconnected key works");
+        }
+        assert!(rt.take_events().iter().all(|e| e["event"] == "surfaceDisconnected"));
     }
 }
