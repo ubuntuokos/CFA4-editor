@@ -4213,6 +4213,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::credits::commands());
     v.extend(crate::live::commands());
     v.extend(crate::studio::commands());
+    v.extend(crate::camera_hw::commands());
     v.extend(crate::dialog_defaults::commands());
     v.extend(crate::legibility::commands());
     v.extend(crate::graphic_frames::commands());

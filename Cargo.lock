@@ -2575,9 +2575,11 @@ dependencies = [
  "cfa4-route",
  "cfa4-testkit",
  "cfa4-time",
+ "libc",
  "libloading 0.9.1",
  "log",
  "pollster",
+ "serde",
  "wgpu",
 ]
 
