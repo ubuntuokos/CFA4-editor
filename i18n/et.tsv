@@ -6965,3 +6965,4 @@ export.summary	Low	madal
 	Kernel driver	Tuuma draiver
 	Reported by the hardware, not measured.	Riistvara teatatud, mõõtmata.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Krüpteeritud Interop-kompositsioonil on subtiitrid krüpteerimata, sest Interopi subtiitreid ei saa krüpteerida (ISDCF Doc 14)
+	Bank {bank} of {banks}	Pank {bank} / {banks}

@@ -6963,3 +6963,4 @@ export.summary	Low	niska
 	Kernel driver	Sterownik jądra
 	Reported by the hardware, not measured.	Zgłoszone przez sprzęt, niemierzone.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Zaszyfrowana kompozycja Interop ma napisy niezaszyfrowane, ponieważ napisów Interop nie można szyfrować (ISDCF Doc 14)
+	Bank {bank} of {banks}	Bank {bank} z {banks}

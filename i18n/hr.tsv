@@ -6965,3 +6965,4 @@ export.summary	Low	niska
 	Kernel driver	Upravljački program jezgre
 	Reported by the hardware, not measured.	Prijavio hardver, nije izmjereno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana Interop kompozicija ima titlove nešifrirane jer se Interop titlovi ne mogu šifrirati (ISDCF Doc 14)
+	Bank {bank} of {banks}	Banka {bank} od {banks}

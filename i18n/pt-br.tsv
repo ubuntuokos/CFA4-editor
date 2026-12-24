@@ -6973,3 +6973,4 @@
 	Kernel driver	Driver do kernel
 	Reported by the hardware, not measured.	Informado pelo hardware, não medido.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Uma composição Interop criptografada tem as legendas sem criptografia, porque legendas Interop não podem ser criptografadas (ISDCF Doc 14)
+	Bank {bank} of {banks}	Banco {bank} de {banks}
