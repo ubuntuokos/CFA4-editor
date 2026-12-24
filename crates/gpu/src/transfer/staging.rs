@@ -137,7 +137,7 @@ impl HostStaging {
 
 /// `size` bytes of `buffer` from `offset` (both aligned), through a staging buffer that is freed
 /// before this returns.
-fn read_back(on: &TransferDevice, buffer: &wgpu::Buffer, offset: u64, size: u64, deadline: Instant) -> Result<Vec<u8>, TransferError> {
+pub(crate) fn read_back(on: &TransferDevice, buffer: &wgpu::Buffer, offset: u64, size: u64, deadline: Instant) -> Result<Vec<u8>, TransferError> {
     let device = on.device();
     let staging = device.create_buffer(&wgpu::BufferDescriptor {
         label: Some("cfa4 transfer staging"),
