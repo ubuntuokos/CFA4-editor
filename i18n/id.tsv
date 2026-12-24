@@ -6882,3 +6882,61 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: juga memperbaiki kemiringan dan pergeseran zoom.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: memperbaiki putaran kamera secara keseluruhan. Cocok untuk kebanyakan bidikan genggam.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: melengkungkan gambar untuk menghilangkan goyangan paralaks juga. Paling lambat; butuh bidikan panjang yang bisa dilacak.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Memenuhi
+	Warns	Memperingatkan
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Lihat, salin, atau ubah batas profil ini
+	Quality Check Profile	Profil pemeriksaan kualitas
+	Mandatory	Wajib
+	Optional	Opsional
+	Ignore	Abaikan
+	Forbid	Larang
+	Require	Wajibkan
+	Warn	Peringatkan
+	Name (id)	Nama (id)
+	Human review	Tinjauan manusia
+	Containers allowed	Kontainer yang diizinkan
+	Video codecs	Kodek video
+	Bit depth	Kedalaman bit
+	Chroma subsampling	Subsampling warna (chroma)
+	Alpha channel	Kanal alfa
+	Audio codecs	Kodek audio
+	True peak at most (dBTP)	Puncak sebenarnya paling tinggi (dBTP)
+	Programme loudness (LUFS)	Kenyaringan program (LUFS)
+	A file with decode errors always fails.	Berkas dengan kesalahan dekode selalu gagal.
+	Frame count may differ by	Jumlah frame boleh berbeda paling banyak
+	Duration may differ by (ms)	Durasi boleh berbeda paling banyak (ms)
+	Audio and picture end apart by (ms)	Akhir audio dan gambar boleh berbeda paling banyak (ms)
+	Streams the plan does not expect	Aliran yang tidak diharapkan rencana
+	Discard Changes	Buang perubahan
+	Saved.	Tersimpan.
+	Web delivery	Pengiriman web
+	Broadcast (EBU R 128)	Siaran (EBU R 128)
+	Archive: FFV1 in Matroska	Arsip: FFV1 di Matroska
+	Archive: ProRes in QuickTime	Arsip: ProRes di QuickTime
+	Mezzanine	Perantara (mezzanine)
+	Blank (basic checks only)	Kosong (hanya pemeriksaan dasar)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Berkas untuk streaming dan unduhan: kenyaringan, puncak, gambar, dan dekode bersih.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Pengiriman siaran menurut EBU R 128: -23 LUFS, puncak sebenarnya, panjang tepat per frame.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arsip tanpa kehilangan: FFV1 di Matroska, minimal 10 bit, audio PCM minimal 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arsip atau master: ProRes 422 HQ atau 4444 di QuickTime, audio PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Salinan kerja antarlangkah: ProRes atau DNxHR, audio PCM, tinjauan manusia opsional.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Hanya membuka, mendekode, dan menghitung frame: titik awal untuk batas Anda sendiri.
+	from	dari
+	to	sampai
+	Built-in	Bawaan
+	Requirement	Persyaratan
+	Passes from	Memenuhi dari
+	Passes to	Memenuhi sampai
+	Warns outside	Memperingatkan di luar
+	Container and video	Kontainer dan video
+	Checks	Pemeriksaan
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Ini profil bawaan. Beri nama sendiri lalu simpan: salinannya bebas Anda ubah.
+	Your own profile. Saving it raises its version.	Profil Anda sendiri. Menyimpannya menaikkan versinya.
+	Save as My Profile	Simpan sebagai profil saya
+	Needed	Wajib diisi
+	Not a valid value	Nilai tidak valid
+	Needed when a warning band is set	Wajib bila pita peringatan ditetapkan
+	Needed when a warning list is set	Wajib bila daftar peringatan ditetapkan
+	Some values are not valid; they are marked next to the field.	Beberapa nilai tidak valid; ditandai di samping kolom.

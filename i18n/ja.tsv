@@ -6883,3 +6883,62 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: 傾きとズームのずれも補正します。
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: カメラ全体の回転を補正します。ほとんどの手持ち撮影に適しています。
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: 画像を変形して視差の揺れも除去します。最も遅く、長く追跡しやすい映像が必要です。
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	適合
+	Warns	警告
+	Profile…	プロファイル…
+	Look at, copy or change the limits of this profile	このプロファイルの限界値を表示、コピー、変更します
+	Quality Check Profile	品質チェックのプロファイル
+	Mandatory	必須
+	Optional	任意
+	Ignore	無視
+	Forbid	禁止
+	Require	必要
+	Warn	警告する
+	Name (id)	名前 (ID)
+	Human review	人による確認
+	Containers allowed	許可するコンテナー
+	Video codecs	ビデオコーデック
+	Bit depth	ビット深度
+	Chroma subsampling	クロマサブサンプリング
+	Alpha channel	アルファチャンネル
+	Audio codecs	オーディオコーデック
+	Sample rate (Hz)	サンプルレート (Hz)
+	True peak at most (dBTP)	トゥルーピーク上限 (dBTP)
+	Programme loudness (LUFS)	プログラムのラウドネス (LUFS)
+	A file with decode errors always fails.	デコードエラーのあるファイルは常に不合格です。
+	Frame count may differ by	フレーム数の許容差
+	Duration may differ by (ms)	長さの許容差 (ms)
+	Audio and picture end apart by (ms)	音声と映像の終了位置の許容差 (ms)
+	Streams the plan does not expect	計画にないストリーム
+	Discard Changes	変更を破棄
+	Saved.	保存しました。
+	Web delivery	Web配信
+	Broadcast (EBU R 128)	放送 (EBU R 128)
+	Archive: FFV1 in Matroska	アーカイブ: Matroska の FFV1
+	Archive: ProRes in QuickTime	アーカイブ: QuickTime の ProRes
+	Mezzanine	中間 (mezzanine)
+	Blank (basic checks only)	空 (基本チェックのみ)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	ストリーミングとダウンロード向けファイル: ラウドネス、ピーク、映像、問題のないデコード。
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128 に基づく放送納品: -23 LUFS、トゥルーピーク、フレーム単位で正確な長さ。
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	可逆アーカイブ: Matroska の FFV1、10ビット以上、24ビット以上の PCM 音声。
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	アーカイブまたはマスター: QuickTime の ProRes 422 HQ または 4444、PCM 音声。
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	工程間の作業用コピー: ProRes または DNxHR、PCM 音声、人による確認は任意。
+	Only opens, decodes and counts frames: a starting point for your own limits.	開く、デコードする、フレームを数えるだけ: 独自の限界値を決めるための出発点です。
+	from	から
+	to	まで
+	Built-in	組み込み
+	Requirement	要件
+	Passes from	適合の下限
+	Passes to	適合の上限
+	Warns outside	警告の範囲外
+	Container and video	コンテナーとビデオ
+	Checks	チェック
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	これは組み込みのプロファイルです。独自の名前を付けて保存してください。コピーは自由に変更できます。
+	Your own profile. Saving it raises its version.	独自のプロファイルです。保存するとバージョンが上がります。
+	Save as My Profile	マイプロファイルとして保存
+	Needed	入力必須
+	Not a valid value	無効な値です
+	Needed when a warning band is set	警告範囲を設定した場合は必須
+	Needed when a warning list is set	警告リストを設定した場合は必須
+	Some values are not valid; they are marked next to the field.	無効な値があります。フィールドの横に印が付いています。

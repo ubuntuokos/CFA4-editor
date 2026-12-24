@@ -6874,3 +6874,61 @@ export.summary	Low	niska
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: koryguje też przechył i dryf powiększenia.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: koryguje obrót kamery jako całości. Dobra do większości ujęć z ręki.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: wygina obraz, usuwając także drżenie paralaksy. Najwolniejsza; wymaga długich, dających się śledzić ujęć.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Spełnia
+	Warns	Ostrzega
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Zobacz, skopiuj lub zmień granice tego profilu
+	Quality Check Profile	Profil kontroli jakości
+	Mandatory	Obowiązkowe
+	Optional	Opcjonalne
+	Ignore	Ignoruj
+	Forbid	Zabroń
+	Require	Wymagaj
+	Warn	Ostrzegaj
+	Name (id)	Nazwa (id)
+	Human review	Przegląd przez człowieka
+	Containers allowed	Dozwolone kontenery
+	Video codecs	Kodeki wideo
+	Bit depth	Głębia bitowa
+	Chroma subsampling	Podpróbkowanie koloru (chroma)
+	Alpha channel	Kanał alfa
+	Audio codecs	Kodeki audio
+	True peak at most (dBTP)	Szczyt rzeczywisty najwyżej (dBTP)
+	Programme loudness (LUFS)	Głośność programu (LUFS)
+	A file with decode errors always fails.	Plik z błędami dekodowania zawsze nie przechodzi.
+	Frame count may differ by	Liczba klatek może się różnić najwyżej o
+	Duration may differ by (ms)	Długość może się różnić najwyżej o (ms)
+	Audio and picture end apart by (ms)	Koniec dźwięku i obrazu może się różnić najwyżej o (ms)
+	Streams the plan does not expect	Strumienie, których plan nie przewiduje
+	Discard Changes	Odrzuć zmiany
+	Saved.	Zapisano.
+	Web delivery	Dostawa internetowa
+	Broadcast (EBU R 128)	Nadawanie (EBU R 128)
+	Archive: FFV1 in Matroska	Archiwum: FFV1 w Matroska
+	Archive: ProRes in QuickTime	Archiwum: ProRes w QuickTime
+	Mezzanine	Pośredni (mezzanine)
+	Blank (basic checks only)	Pusty (tylko kontrole podstawowe)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Pliki do strumieniowania i pobierania: głośność, szczyty, obraz i czyste dekodowanie.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Dostawa do nadawania wg EBU R 128: -23 LUFS, szczyt rzeczywisty, długość co do klatki.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Archiwum bezstratne: FFV1 w Matroska, co najmniej 10 bitów, dźwięk PCM co najmniej 24 bity.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archiwum lub master: ProRes 422 HQ lub 4444 w QuickTime, dźwięk PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Kopia robocza między krokami: ProRes lub DNxHR, dźwięk PCM, przegląd przez człowieka opcjonalny.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Tylko otwiera, dekoduje i liczy klatki: punkt wyjścia dla własnych granic.
+	from	od
+	to	do
+	Built-in	Wbudowane
+	Requirement	Wymaganie
+	Passes from	Spełnia od
+	Passes to	Spełnia do
+	Warns outside	Ostrzega poza
+	Container and video	Kontener i wideo
+	Checks	Kontrole
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	To profil wbudowany. Nadaj mu własną nazwę i zapisz: kopię możesz dowolnie zmieniać.
+	Your own profile. Saving it raises its version.	Własny profil. Zapis podnosi jego wersję.
+	Save as My Profile	Zapisz jako mój profil
+	Needed	Wymagane wypełnienie
+	Not a valid value	Nieprawidłowa wartość
+	Needed when a warning band is set	Wymagane, gdy ustawiono pasmo ostrzeżeń
+	Needed when a warning list is set	Wymagane, gdy ustawiono listę ostrzeżeń
+	Some values are not valid; they are marked next to the field.	Niektóre wartości są nieprawidłowe; zaznaczono je obok pola.

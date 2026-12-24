@@ -6876,3 +6876,61 @@ export.summary	Low	χαμηλή
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: διορθώνει και την κλίση και την ολίσθηση του ζουμ.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: διορθώνει την περιστροφή της κάμερας συνολικά. Κατάλληλο για τα περισσότερα πλάνα με το χέρι.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: λυγίζει την εικόνα ώστε να αφαιρεθεί και το τρέμουλο παράλλαξης. Το πιο αργό· θέλει μακριά, ανιχνεύσιμα πλάνα.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Πληροί
+	Warns	Προειδοποιεί
+	Profile…	Προφίλ…
+	Look at, copy or change the limits of this profile	Δείτε, αντιγράψτε ή αλλάξτε τα όρια αυτού του προφίλ
+	Quality Check Profile	Προφίλ ελέγχου ποιότητας
+	Mandatory	Υποχρεωτικό
+	Optional	Προαιρετικό
+	Ignore	Παράβλεψη
+	Forbid	Απαγόρευση
+	Require	Απαίτηση
+	Warn	Προειδοποίηση
+	Name (id)	Όνομα (id)
+	Human review	Ανθρώπινος έλεγχος
+	Containers allowed	Επιτρεπόμενοι περιέκτες
+	Video codecs	Κωδικοποιητές βίντεο
+	Bit depth	Βάθος bit
+	Chroma subsampling	Υποδειγματοληψία χρώματος (chroma)
+	Alpha channel	Κανάλι άλφα
+	Audio codecs	Κωδικοποιητές ήχου
+	True peak at most (dBTP)	Πραγματική κορυφή το πολύ (dBTP)
+	Programme loudness (LUFS)	Ένταση προγράμματος (LUFS)
+	A file with decode errors always fails.	Ένα αρχείο με σφάλματα αποκωδικοποίησης αποτυγχάνει πάντα.
+	Frame count may differ by	Ο αριθμός καρέ μπορεί να διαφέρει το πολύ κατά
+	Duration may differ by (ms)	Η διάρκεια μπορεί να διαφέρει το πολύ κατά (ms)
+	Audio and picture end apart by (ms)	Το τέλος ήχου και εικόνας μπορεί να διαφέρει το πολύ κατά (ms)
+	Streams the plan does not expect	Ροές που το σχέδιο δεν περιμένει
+	Discard Changes	Απόρριψη αλλαγών
+	Saved.	Αποθηκεύτηκε.
+	Web delivery	Διανομή στο διαδίκτυο
+	Broadcast (EBU R 128)	Μετάδοση (EBU R 128)
+	Archive: FFV1 in Matroska	Αρχείο: FFV1 σε Matroska
+	Archive: ProRes in QuickTime	Αρχείο: ProRes σε QuickTime
+	Mezzanine	Ενδιάμεσο (mezzanine)
+	Blank (basic checks only)	Κενό (μόνο βασικοί έλεγχοι)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Αρχεία για ροή και λήψη: ένταση, κορυφές, εικόνα και καθαρή αποκωδικοποίηση.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Παράδοση για μετάδοση κατά EBU R 128: -23 LUFS, πραγματική κορυφή, διάρκεια ακριβής στο καρέ.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Αρχείο χωρίς απώλειες: FFV1 σε Matroska, τουλάχιστον 10 bit, ήχος PCM τουλάχιστον 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Αρχείο ή master: ProRes 422 HQ ή 4444 σε QuickTime, ήχος PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Αντίγραφο εργασίας ανάμεσα στα βήματα: ProRes ή DNxHR, ήχος PCM, ο ανθρώπινος έλεγχος είναι προαιρετικός.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Μόνο ανοίγει, αποκωδικοποιεί και μετρά καρέ: αφετηρία για δικά σας όρια.
+	from	από
+	to	έως
+	Built-in	Ενσωματωμένο
+	Requirement	Απαίτηση
+	Passes from	Πληροί από
+	Passes to	Πληροί έως
+	Warns outside	Προειδοποιεί εκτός
+	Container and video	Περιέκτης και βίντεο
+	Checks	Έλεγχοι
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Αυτό είναι ενσωματωμένο προφίλ. Δώστε του δικό σας όνομα και αποθηκεύστε το: το αντίγραφο είναι δικό σας να το αλλάξετε.
+	Your own profile. Saving it raises its version.	Δικό σας προφίλ. Η αποθήκευση αυξάνει την έκδοσή του.
+	Save as My Profile	Αποθήκευση ως δικό μου προφίλ
+	Needed	Απαιτείται συμπλήρωση
+	Not a valid value	Μη έγκυρη τιμή
+	Needed when a warning band is set	Απαιτείται όταν έχει οριστεί ζώνη προειδοποίησης
+	Needed when a warning list is set	Απαιτείται όταν έχει οριστεί λίστα προειδοποίησης
+	Some values are not valid; they are marked next to the field.	Ορισμένες τιμές δεν είναι έγκυρες· σημειώνονται δίπλα στο πεδίο.

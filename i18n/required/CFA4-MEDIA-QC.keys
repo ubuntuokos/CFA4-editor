@@ -1,0 +1,63 @@
+# Required interface strings of the CFA4-MEDIA-QC project (docs/plans: MEDIA-QC-2026-10-27, chapter 9: selectable archive profiles).
+# One American-English source string per line (\n, \t and \\ escapes as in the catalogs). Every key listed
+# here must have an entry in ALL 32 full catalogs (i18n/<code>.tsv) - no partial translation
+# (owner decision 2026-12-19). Each phase's PR adds its own lines, in the PR that introduces the text;
+# do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
+Passes
+Warns
+Profile…
+Look at, copy or change the limits of this profile
+Quality Check Profile
+Mandatory
+Optional
+Ignore
+Forbid
+Require
+Warn
+Name (id)
+Human review
+Containers allowed
+Video codecs
+Bit depth
+Chroma subsampling
+Alpha channel
+Audio codecs
+Sample rate (Hz)
+True peak at most (dBTP)
+Programme loudness (LUFS)
+A file with decode errors always fails.
+Frame count may differ by
+Duration may differ by (ms)
+Audio and picture end apart by (ms)
+Streams the plan does not expect
+Discard Changes
+Saved.
+Web delivery
+Broadcast (EBU R 128)
+Archive: FFV1 in Matroska
+Archive: ProRes in QuickTime
+Mezzanine
+Blank (basic checks only)
+Streaming and download files: loudness, peaks, picture and a clean decode.
+Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.
+Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.
+Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.
+Working copy between steps: ProRes or DNxHR, PCM audio, review optional.
+Only opens, decodes and counts frames: a starting point for your own limits.
+from
+to
+Built-in
+Requirement
+Passes from
+Passes to
+Warns outside
+Container and video
+Checks
+This is a built-in profile. Give it your own name and save it: the copy is yours to change.
+Your own profile. Saving it raises its version.
+Save as My Profile
+Needed
+Not a valid value
+Needed when a warning band is set
+Needed when a warning list is set
+Some values are not valid; they are marked next to the field.

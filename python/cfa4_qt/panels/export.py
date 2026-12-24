@@ -60,6 +60,7 @@ from .export_preview import PreviewColumn
 from .export_rows import ExportRows, _show_combo
 from .preset_manager import PresetManager
 from .qc import QcDialog
+from .qc_profiles import ProfilePicker
 from .smart_export import SmartExportBox
 from ..design import scale
 
@@ -815,6 +816,9 @@ class ExportDialog(QDialog):
         self.qc_after = QCheckBox(tr("Check quality after export"), self)
         self.qc_after.setObjectName("export.qcAfter")
         self.qc_after.setToolTip(tr("Run the media quality check on the finished file (docs/media-qc.md)"))
+        self.qc_profile = ProfilePicker(self.engine, "export.qcProfile", compact=True, parent=self)
+        self.qc_profile.setEnabled(False)
+        self.qc_after.toggled.connect(self.qc_profile.setEnabled)
 
         self.summary = QLabel(self)
         self.summary.setObjectName("export.summary")
@@ -839,6 +843,7 @@ class ExportDialog(QDialog):
         close.clicked.connect(self.hide)
         buttons = QHBoxLayout()
         buttons.addWidget(self.qc_after)
+        buttons.addWidget(self.qc_profile)
         buttons.addStretch(1)
         buttons.addWidget(self.queue_button)
         buttons.addWidget(self.export_button)
@@ -1916,7 +1921,7 @@ class ExportDialog(QDialog):
         if self.sequence is not None and self.sequence.get("id") is not None:
             p["sequence"] = self.sequence["id"]
         if self.qc_after.isChecked():
-            p["qc"] = QC_PROFILE
+            p["qc"] = self.qc_profile.current_id() or QC_PROFILE
         self.dcpomatic.patch_params(p)
         return p
 

@@ -6877,3 +6877,62 @@ export.summary	Low	nizka
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: popravi tudi nagib in zdrs povečave.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: popravi vrtenje kamere kot celote. Dobro za večino posnetkov iz roke.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: upogne sliko, da odstrani tudi tresenje zaradi paralakse. Najpočasnejše; potrebuje dolge posnetke, ki jim je mogoče slediti.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Ustreza
+	Warns	Opozarja
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Oglejte si, kopirajte ali spremenite meje tega profila
+	Quality Check Profile	Profil preverjanja kakovosti
+	Mandatory	Obvezno
+	Optional	Neobvezno
+	Ignore	Prezri
+	Forbid	Prepovej
+	Require	Zahtevaj
+	Warn	Opozori
+	Name (id)	Ime (id)
+	Human review	Človeški pregled
+	Containers allowed	Dovoljeni vsebniki
+	Video codecs	Video kodeki
+	Bit depth	Bitna globina
+	Chroma subsampling	Podvzorčenje barve (chroma)
+	Alpha channel	Kanal alfa
+	Audio codecs	Avdio kodeki
+	Sample rate (Hz)	Vzorčna frekvenca (Hz)
+	True peak at most (dBTP)	Dejanski vrh največ (dBTP)
+	Programme loudness (LUFS)	Glasnost programa (LUFS)
+	A file with decode errors always fails.	Datoteka z napakami dekodiranja vedno pade.
+	Frame count may differ by	Število sličic se sme razlikovati največ za
+	Duration may differ by (ms)	Trajanje se sme razlikovati največ za (ms)
+	Audio and picture end apart by (ms)	Konec zvoka in slike se sme razlikovati največ za (ms)
+	Streams the plan does not expect	Tokovi, ki jih načrt ne pričakuje
+	Discard Changes	Zavrzi spremembe
+	Saved.	Shranjeno.
+	Web delivery	Spletna dostava
+	Broadcast (EBU R 128)	Oddajanje (EBU R 128)
+	Archive: FFV1 in Matroska	Arhiv: FFV1 v Matroski
+	Archive: ProRes in QuickTime	Arhiv: ProRes v QuickTimeu
+	Mezzanine	Vmesni (mezzanine)
+	Blank (basic checks only)	Prazen (samo osnovna preverjanja)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Datoteke za pretakanje in prenos: glasnost, vrhovi, slika in čisto dekodiranje.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Dostava za oddajanje po EBU R 128: -23 LUFS, dejanski vrh, dolžina na sličico natančno.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arhiv brez izgub: FFV1 v Matroski, vsaj 10 bitov, zvok PCM z vsaj 24 biti.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arhiv ali master: ProRes 422 HQ ali 4444 v QuickTimeu, zvok PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Delovna kopija med koraki: ProRes ali DNxHR, zvok PCM, človeški pregled ni obvezen.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Samo odpre, dekodira in šteje sličice: izhodišče za lastne meje.
+	from	od
+	to	do
+	Built-in	Vgrajeno
+	Requirement	Zahteva
+	Passes from	Ustreza od
+	Passes to	Ustreza do
+	Warns outside	Opozori zunaj
+	Container and video	Vsebnik in video
+	Checks	Preverjanja
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	To je vgrajen profil. Dajte mu svoje ime in ga shranite: kopijo lahko prosto spreminjate.
+	Your own profile. Saving it raises its version.	Lasten profil. Shranjevanje poveča njegovo različico.
+	Save as My Profile	Shrani kot moj profil
+	Needed	Obvezno izpolniti
+	Not a valid value	Neveljavna vrednost
+	Needed when a warning band is set	Obvezno, kadar je nastavljen pas opozorila
+	Needed when a warning list is set	Obvezno, kadar je nastavljen seznam opozoril
+	Some values are not valid; they are marked next to the field.	Nekatere vrednosti so neveljavne; označene so ob polju.

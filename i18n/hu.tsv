@@ -7108,3 +7108,61 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: a dőlést és a nagyítás elcsúszását is javítja.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: a kamera egészének fordulását javítja. A legtöbb kézi felvételhez jó.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: a képet meghajlítva a parallaxis-remegést is kiszedi. A leglassabb; hosszú, követhető felvétel kell hozzá.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Web delivery	Webes közzététel
+	Broadcast (EBU R 128)	Műsorszórás (EBU R 128)
+	Archive: FFV1 in Matroska	Archívum: FFV1 Matroskában
+	Archive: ProRes in QuickTime	Archívum: ProRes QuickTime-ban
+	Mezzanine	Köztes (mezzanine)
+	Blank (basic checks only)	Üres (csak alapellenőrzések)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Streamelésre és letöltésre szánt fájlok: hangerő, csúcsok, kép és hibátlan dekódolás.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Műsorszórási átadás az EBU R 128 szerint: -23 LUFS, valódi csúcs, képkocka-pontos hossz.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Veszteségmentes archívum: FFV1 Matroskában, legalább 10 bit, legalább 24 bites PCM hang.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archívum vagy master: ProRes 422 HQ vagy 4444 QuickTime-ban, PCM hang.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Munkamásolat a lépések között: ProRes vagy DNxHR, PCM hang, az emberi átnézés nem kötelező.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Csak megnyit, dekódol és képkockát számol: kiindulópont a saját határértékeidhez.
+	Not a valid value	Érvénytelen érték
+	from	-tól
+	to	-ig
+	Passes	Megfelel
+	Warns	Figyelmeztet
+	Needed when a warning band is set	Kötelező, ha figyelmeztető sáv van megadva
+	Needed when a warning list is set	Kötelező, ha figyelmeztető lista van megadva
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Nézd meg, másold le vagy módosítsd a profil határértékeit
+	Built-in	Beépített
+	Quality Check Profile	Minőségellenőrzési profil
+	Mandatory	Kötelező
+	Optional	Nem kötelező
+	Ignore	Mellőz
+	Forbid	Tilt
+	Require	Megkövetel
+	Warn	Figyelmeztet
+	Name (id)	Név (azonosító)
+	Human review	Emberi átnézés
+	Containers allowed	Megengedett konténerek
+	Video codecs	Videókodekek
+	Bit depth	Bitmélység
+	Chroma subsampling	Színfelbontás (chroma)
+	Alpha channel	Alfa-csatorna
+	Audio codecs	Hangkodekek
+	True peak at most (dBTP)	Valódi csúcs legfeljebb (dBTP)
+	Programme loudness (LUFS)	Műsor hangereje (LUFS)
+	A file with decode errors always fails.	A dekódolási hibás fájl mindig megbukik.
+	Frame count may differ by	A képkockaszám eltérhet legfeljebb
+	Duration may differ by (ms)	A hossz eltérhet legfeljebb (ms)
+	Audio and picture end apart by (ms)	A hang és a kép vége eltérhet legfeljebb (ms)
+	Streams the plan does not expect	A tervben nem szereplő adatfolyamok
+	Requirement	Követelmény
+	Passes from	Megfelel ettől
+	Passes to	Megfelel eddig
+	Warns outside	Figyelmeztet ezen kívül
+	Container and video	Konténer és videó
+	Checks	Ellenőrzések
+	Discard Changes	Változtatások elvetése
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Ez egy beépített profil. Adj neki saját nevet és mentsd el: a másolatot szabadon módosíthatod.
+	Your own profile. Saving it raises its version.	Saját profil. A mentés megemeli a verzióját.
+	Save as My Profile	Mentés saját profilként
+	Needed	Kötelező kitölteni
+	Some values are not valid; they are marked next to the field.	Néhány érték érvénytelen; a mező mellett jelöltük.
+	Saved.	Mentve.

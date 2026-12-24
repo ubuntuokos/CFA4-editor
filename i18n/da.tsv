@@ -6876,3 +6876,61 @@ export.summary	Low	lav
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: retter også hældning og zoomdrift.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: retter kameraets drejning som helhed. God til de fleste håndholdte optagelser.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: bøjer billedet for også at fjerne parallakserystelser. Langsomst; kræver lange, sporbare optagelser.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Opfylder
+	Warns	Advarer
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Se, kopiér eller ændr grænserne for denne profil
+	Quality Check Profile	Profil for kvalitetskontrol
+	Mandatory	Obligatorisk
+	Optional	Valgfri
+	Ignore	Ignorér
+	Forbid	Forbyd
+	Require	Kræv
+	Warn	Advar
+	Name (id)	Navn (id)
+	Human review	Menneskelig gennemgang
+	Containers allowed	Tilladte containere
+	Video codecs	Videokodeks
+	Bit depth	Bitdybde
+	Chroma subsampling	Farveundersampling (chroma)
+	Alpha channel	Alfakanal
+	Audio codecs	Lydkodeks
+	True peak at most (dBTP)	True peak højst (dBTP)
+	Programme loudness (LUFS)	Programmets lydstyrke (LUFS)
+	A file with decode errors always fails.	En fil med dekodningsfejl dumper altid.
+	Frame count may differ by	Antallet af billeder må højst afvige med
+	Duration may differ by (ms)	Varigheden må højst afvige med (ms)
+	Audio and picture end apart by (ms)	Lydens og billedets slutning må højst afvige med (ms)
+	Streams the plan does not expect	Streams som planen ikke forventer
+	Discard Changes	Kassér ændringer
+	Saved.	Gemt.
+	Web delivery	Webudgivelse
+	Broadcast (EBU R 128)	Tv-udsendelse (EBU R 128)
+	Archive: FFV1 in Matroska	Arkiv: FFV1 i Matroska
+	Archive: ProRes in QuickTime	Arkiv: ProRes i QuickTime
+	Mezzanine	Mellemformat (mezzanine)
+	Blank (basic checks only)	Tom (kun grundkontroller)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Filer til streaming og download: lydstyrke, toppe, billede og ren dekodning.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Broadcast-levering efter EBU R 128: -23 LUFS, true peak, billedpræcis længde.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Tabsfrit arkiv: FFV1 i Matroska, mindst 10 bit, PCM-lyd på mindst 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arkiv eller master: ProRes 422 HQ eller 4444 i QuickTime, PCM-lyd.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Arbejdskopi mellem trinene: ProRes eller DNxHR, PCM-lyd, menneskelig gennemgang er valgfri.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Åbner, dekoder og tæller kun billeder: et udgangspunkt for dine egne grænser.
+	from	fra
+	to	til
+	Built-in	Indbygget
+	Requirement	Krav
+	Passes from	Opfylder fra
+	Passes to	Opfylder til
+	Warns outside	Advarer uden for
+	Container and video	Container og video
+	Checks	Kontroller
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Dette er en indbygget profil. Giv den dit eget navn og gem den: kopien kan du frit ændre.
+	Your own profile. Saving it raises its version.	Din egen profil. Når du gemmer, stiger dens version.
+	Save as My Profile	Gem som min profil
+	Needed	Skal udfyldes
+	Not a valid value	Ugyldig værdi
+	Needed when a warning band is set	Påkrævet, når et advarselsbånd er angivet
+	Needed when a warning list is set	Påkrævet, når en advarselsliste er angivet
+	Some values are not valid; they are marked next to the field.	Nogle værdier er ugyldige; de er markeret ved feltet.

@@ -6819,3 +6819,62 @@ export.summary	Low	తక్కువ
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: వంపును, జూమ్ డ్రిఫ్ట్‌ను కూడా సరిచేస్తుంది.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: కెమెరా మొత్తం తిరగడాన్ని సరిచేస్తుంది. చాలా చేతితో తీసిన షాట్‌లకు మంచిది.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: పారలాక్స్ వణుకును కూడా తొలగించడానికి చిత్రాన్ని వంచుతుంది. అత్యంత నెమ్మది; పొడవైన, ట్రాక్ చేయదగిన షాట్‌లు కావాలి.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	అనుగుణం
+	Warns	హెచ్చరిస్తుంది
+	Profile…	ప్రొఫైల్…
+	Look at, copy or change the limits of this profile	ఈ ప్రొఫైల్ పరిమితులను చూడండి, కాపీ చేయండి లేదా మార్చండి
+	Quality Check Profile	నాణ్యత తనిఖీ ప్రొఫైల్
+	Mandatory	తప్పనిసరి
+	Optional	ఐచ్ఛికం
+	Ignore	విస్మరించు
+	Forbid	నిషేధించు
+	Require	అవసరం
+	Warn	హెచ్చరించు
+	Name (id)	పేరు (id)
+	Human review	మనిషి సమీక్ష
+	Containers allowed	అనుమతించిన కంటైనర్లు
+	Video codecs	వీడియో కోడెక్‌లు
+	Bit depth	బిట్ లోతు
+	Chroma subsampling	రంగు సబ్‌శాంప్లింగ్ (chroma)
+	Alpha channel	ఆల్ఫా ఛానెల్
+	Audio codecs	ఆడియో కోడెక్‌లు
+	Sample rate (Hz)	శాంప్లింగ్ రేట్ (Hz)
+	True peak at most (dBTP)	నిజమైన శిఖరం గరిష్ఠంగా (dBTP)
+	Programme loudness (LUFS)	కార్యక్రమ శబ్దం (LUFS)
+	A file with decode errors always fails.	డీకోడింగ్ లోపాలున్న ఫైల్ ఎల్లప్పుడూ విఫలమవుతుంది.
+	Frame count may differ by	ఫ్రేమ్‌ల సంఖ్య గరిష్ఠంగా ఇంతవరకు తేడా ఉండవచ్చు
+	Duration may differ by (ms)	వ్యవధి గరిష్ఠంగా ఇంతవరకు తేడా ఉండవచ్చు (ms)
+	Audio and picture end apart by (ms)	ధ్వని, చిత్రం ముగింపు గరిష్ఠంగా ఇంతవరకు తేడా ఉండవచ్చు (ms)
+	Streams the plan does not expect	ప్లాన్ ఆశించని స్ట్రీమ్‌లు
+	Discard Changes	మార్పులను వదిలివేయి
+	Saved.	సేవ్ చేయబడింది.
+	Web delivery	వెబ్ డెలివరీ
+	Broadcast (EBU R 128)	ప్రసారం (EBU R 128)
+	Archive: FFV1 in Matroska	ఆర్కైవ్: Matroskaలో FFV1
+	Archive: ProRes in QuickTime	ఆర్కైవ్: QuickTimeలో ProRes
+	Mezzanine	మధ్యంతర (mezzanine)
+	Blank (basic checks only)	ఖాళీ (ప్రాథమిక తనిఖీలు మాత్రమే)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	స్ట్రీమింగ్, డౌన్‌లోడ్ ఫైళ్లు: శబ్దం, శిఖరాలు, చిత్రం, శుభ్రమైన డీకోడింగ్.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128 ప్రకారం ప్రసార డెలివరీ: -23 LUFS, నిజమైన శిఖరం, ఫ్రేమ్ ఖచ్చితమైన నిడివి.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	నష్టరహిత ఆర్కైవ్: Matroskaలో FFV1, కనీసం 10 బిట్, కనీసం 24 బిట్ PCM ధ్వని.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	ఆర్కైవ్ లేదా మాస్టర్: QuickTimeలో ProRes 422 HQ లేదా 4444, PCM ధ్వని.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	దశల మధ్య పని కాపీ: ProRes లేదా DNxHR, PCM ధ్వని, మనిషి సమీక్ష ఐచ్ఛికం.
+	Only opens, decodes and counts frames: a starting point for your own limits.	ఫ్రేమ్‌లను తెరిచి, డీకోడ్ చేసి, లెక్కిస్తుంది మాత్రమే: మీ సొంత పరిమితులకు ప్రారంభ స్థానం.
+	from	నుండి
+	to	వరకు
+	Built-in	అంతర్నిర్మిత
+	Requirement	అవసరం
+	Passes from	దీని నుండి అనుగుణం
+	Passes to	దీని వరకు అనుగుణం
+	Warns outside	వెలుపల హెచ్చరిస్తుంది
+	Container and video	కంటైనర్ మరియు వీడియో
+	Checks	తనిఖీలు
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	ఇది అంతర్నిర్మిత ప్రొఫైల్. దీనికి మీ సొంత పేరు ఇచ్చి సేవ్ చేయండి: కాపీని మీరు స్వేచ్ఛగా మార్చవచ్చు.
+	Your own profile. Saving it raises its version.	మీ సొంత ప్రొఫైల్. సేవ్ చేస్తే దాని వెర్షన్ పెరుగుతుంది.
+	Save as My Profile	నా ప్రొఫైల్‌గా సేవ్ చేయి
+	Needed	తప్పనిసరిగా నింపాలి
+	Not a valid value	చెల్లని విలువ
+	Needed when a warning band is set	హెచ్చరిక పరిధి ఇచ్చినప్పుడు తప్పనిసరి
+	Needed when a warning list is set	హెచ్చరిక జాబితా ఇచ్చినప్పుడు తప్పనిసరి
+	Some values are not valid; they are marked next to the field.	కొన్ని విలువలు చెల్లవు; అవి ఫీల్డ్ పక్కన గుర్తించబడ్డాయి.
