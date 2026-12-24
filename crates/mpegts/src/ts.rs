@@ -257,6 +257,7 @@ pub(crate) fn codec_of(stream_type: u8, desc: &[u8], hdmv: bool) -> Codec {
         0x11 => Codec::AacLatm,
         0x1B => Codec::H264,
         0x24 => Codec::Hevc,
+        0x33 => Codec::Vvc,
         0xD2 => Codec::Avs2,
         0xD4 => Codec::Avs3,
         0xD5 => Codec::AudioVivid,

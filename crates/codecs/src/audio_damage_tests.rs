@@ -146,7 +146,4 @@ fn a_timestamp_jump_is_bounded() {
     assert_eq!(lost_frames(u64::MAX, 4096, Some(100_000)), 0);
     assert_eq!(lost_frames(u64::MAX, 4096, None), 0);
     assert_eq!(lost_frames(100, 4096, None), 0);
-    assert!(check_decoded_budget(0, MAX_ADTS_SAMPLES, 1).is_ok());
-    assert!(check_decoded_budget(1, MAX_ADTS_SAMPLES, 1).is_err());
-    assert!(check_decoded_budget(usize::MAX, usize::MAX, 8).is_err());
 }

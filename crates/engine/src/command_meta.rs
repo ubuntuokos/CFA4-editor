@@ -47,6 +47,7 @@ pub const DESTRUCTIVE: &[&str] = &[
     "mixer.deleteSubmix",
     "presets.delete",
     "project.delete",
+    "tack.remove",
 ];
 
 /// State-changing commands that are safe to run twice (setting a value, not toggling or appending).

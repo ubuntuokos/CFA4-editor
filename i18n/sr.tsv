@@ -6661,6 +6661,7 @@ export.summary	Low	низак
 	{count} variants made	Направљено варијанти: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Попуните бар један ред: удицу, позив на акцију, приповедача, језик или однос страница
 	Quick Clip Variants	Варијанте брзог клипа
+	UI Font Size	Величина фонта интерфејса
 	Not recommended on this machine.	Не препоручује се на овом рачунару.
 	Preparation needed.	Потребна је припрема.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модул VRAMShare је учитан, али копирање између картица није проверено: покрените тест копирања из упутства.
@@ -6697,7 +6698,6 @@ export.summary	Low	низак
 	A subclip is inserted whole. Open its master clip to pick words.	Подисечак се умеће цео. Да бисте бирали речи, отворите његов главни исечак.
 	Transcribe clip	Транскрибуј исечак
 	Open a clip in the Source monitor to see its transcript.	Отворите исечак у изворном монитору да бисте видели његов транскрипт.
-	UI Font Size	Величина фонта интерфејса
 	Copy Keyframes	Копирај кључне кадрове
 	Paste Keyframes	Налепи кључне кадрове
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Увезено: {imported}, прескочено: {skipped} (већ постоје), одбијено: {failed}
@@ -6716,3 +6716,43 @@ export.summary	Low	низак
 	External source: {summary}	Спољни извор: {summary}
 	{provider}, revision {revision}, {file}	{provider}, ревизија {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизија {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Реч по реч
+	Pop	Искакање
+	No reveal	Без откривања
+	Yellow badge	Жута ознака
+	White bubble	Бели облачић
+	Outlined text	Текст са обрисом
+	In the center	У средини
+	Near the top	При врху
+	Near the bottom	При дну
+	Reveals and Stickers	Откривања и налепнице
+	Start on the beat	Почни на такту
+	Reveal Texts	Откриј текстове
+	Sticker text, e.g. NEW!	Текст налепнице, нпр. НОВО!
+	Add Sticker	Додај налепницу
+	{count} texts revealed	Откривено текстова: {count}
+	Quick Clip Reveal	Откривање брзог клипа
+	Quick Clip Sticker	Налепница брзог клипа
+	Render previews automatically when idle	Аутоматски рендеруј прегледе у мировању
+	Idle time before automatic rendering	Време мировања пре аутоматског рендеровања
+	Disk limit for automatic previews	Ограничење диска за аутоматске прегледе
+	live data	подаци уживо
+	Data Source…	Извор података…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Попуни својства изабране графичке ставке из CSV или JSON датотеке
+	Data row	Ред података
+	Data files (*.csv *.json)	Датотеке са подацима (*.csv *.json)
+	Data Source	Извор података
+	A change of the file also changes the picture on air	Промена датотеке мења и слику у програму
+	Data file	Датотека са подацима
+	Only a graphic made from a template can take data.	Податке може да прими само графика направљена из шаблона.
+	Bind Graphic Data	Повежи податке са графиком
+	Read Graphic Data	Читај податке графике
+	Review Notes	Белешке прегледа
+	Add Review Note	Додај белешку прегледа
+	List Review Notes	Списак бележака прегледа
+	Remove Review Note	Уклони белешку прегледа
+	Write a note for this range…	Напишите белешку за овај опсег…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нема бележака прегледа. Белешка се односи на опсег улазне и излазне тачке или на фрејм код главе за репродукцију.
+	Review notes are not saved with the project.	Белешке прегледа се не чувају са пројектом.
+	{note} (changed since the note was made)	{note} (промењено од прављења белешке)

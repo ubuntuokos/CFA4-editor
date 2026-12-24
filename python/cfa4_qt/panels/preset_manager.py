@@ -155,7 +155,7 @@ class PresetManager(QDialog):
     def rebuild(self) -> None:
         while self.list_lay.count():
             item = self.list_lay.takeAt(0)
-            w = item.widget()
+            w = item.widget() if item is not None else None
             if w is not None:
                 w.deleteLater()
         self.rows, self.stars = {}, {}
@@ -198,7 +198,12 @@ class PresetManager(QDialog):
             row.setToolTip(tr(str(p.get("description") or "")))
             row.setChecked(preset_key(name) == preset_key(self.selected))
             row.clicked.connect(lambda _c=False, n=name: self.select(n))
-            row.double.connect(lambda n=name: (self.select(n), self.accept_selected()))
+
+            def chosen(n: str = name) -> None:
+                self.select(n)
+                self.accept_selected()
+
+            row.double.connect(chosen)
             h.addWidget(row, 1)
             fmt_label = QLabel(str(p.get("formatLabel") or ""), line)
             fmt_label.setEnabled(False)

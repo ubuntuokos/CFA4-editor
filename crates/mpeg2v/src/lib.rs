@@ -635,7 +635,7 @@ impl Decoder {
     fn finish_picture(&mut self, data: &[u8], pts: i64) {
         let Some(pd) = self.pending.take() else { return };
         if self.output_overflow {
-            return; // the access unit is already refused: do not decode more pictures for it
+            return; // the access unit is already refused: do not allocate or decode more pictures for it
         }
         if pd.slices.is_empty() {
             self.errors += 1;
@@ -687,7 +687,7 @@ impl Decoder {
             }
         }
         if self.output_overflow {
-            return; // pairing an unpaired field output the last allowed picture
+            return; // pairing an unpaired field output the last allowed picture: refuse before allocating and decoding this one
         }
         // B pictures need their forward reference unless the GOP is closed
         if ptype == PictureType::B && second.is_none() && (self.bwd.is_none() || (self.fwd.is_none() && !self.closed_gop)) {

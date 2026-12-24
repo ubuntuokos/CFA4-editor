@@ -6670,6 +6670,7 @@
 	{count} variants made	{count} 件のバリエーションを作成しました
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	少なくとも 1 行を入力してください：フック、行動喚起、ナレーター、言語、またはアスペクト比
 	Quick Clip Variants	クイッククリップのバリエーション
+	UI Font Size	UI のフォントサイズ
 	Not recommended on this machine.	このコンピューターでは推奨されません。
 	Preparation needed.	準備が必要です。
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare モジュールは読み込まれていますが、カード間のコピーは未検証です。ガイドのコピーテストを実行してください。
@@ -6706,7 +6707,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	サブクリップは全体が挿入されます。単語を選ぶにはマスタークリップを開いてください。
 	Transcribe clip	クリップを文字起こし
 	Open a clip in the Source monitor to see its transcript.	トランスクリプトを表示するには、ソースモニターでクリップを開いてください。
-	UI Font Size	UI のフォントサイズ
 	Copy Keyframes	キーフレームをコピー
 	Paste Keyframes	キーフレームを貼り付け
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	インポート: {imported}、スキップ: {skipped}（既にあります）、拒否: {failed}
@@ -6725,3 +6725,43 @@
 	External source: {summary}	外部ソース: {summary}
 	{provider}, revision {revision}, {file}	{provider}、リビジョン {revision}、{file}
 	{provider}, revision {revision}	{provider}、リビジョン {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	単語ごと
+	Pop	ポップ
+	No reveal	表示効果なし
+	Yellow badge	黄色のバッジ
+	White bubble	白い吹き出し
+	Outlined text	縁取りテキスト
+	In the center	中央
+	Near the top	上寄り
+	Near the bottom	下寄り
+	Reveals and Stickers	表示効果とステッカー
+	Start on the beat	ビートで開始
+	Reveal Texts	テキストを表示
+	Sticker text, e.g. NEW!	ステッカーの文字（例: NEW!）
+	Add Sticker	ステッカーを追加
+	{count} texts revealed	{count} 個のテキストを表示
+	Quick Clip Reveal	クイッククリップの表示効果
+	Quick Clip Sticker	クイッククリップのステッカー
+	Render previews automatically when idle	アイドル時にプレビューを自動レンダリング
+	Idle time before automatic rendering	自動レンダリングまでのアイドル時間
+	Disk limit for automatic previews	自動プレビューのディスク上限
+	live data	ライブデータ
+	Data Source…	データソース…
+	Fill the selected graphic cue's properties from a CSV or JSON file	選択したグラフィックキューのプロパティを CSV または JSON ファイルから入力
+	Data row	データ行
+	Data files (*.csv *.json)	データファイル (*.csv *.json)
+	Data Source	データソース
+	A change of the file also changes the picture on air	ファイルの変更でオンエア中の映像も変わる
+	Data file	データファイル
+	Only a graphic made from a template can take data.	データを受け取れるのはテンプレートから作成したグラフィックのみです。
+	Bind Graphic Data	グラフィックにデータを割り当て
+	Read Graphic Data	グラフィックのデータを読み込み
+	Review Notes	レビューメモ
+	Add Review Note	レビューメモを追加
+	List Review Notes	レビューメモを一覧表示
+	Remove Review Note	レビューメモを削除
+	Write a note for this range…	この範囲のメモを入力…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
+	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
+	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）

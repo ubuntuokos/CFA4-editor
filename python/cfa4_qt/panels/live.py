@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, tr
 from .credits import SHEET_FILTER, format_seconds
+from .live_data import LiveDataDialog
 from ..design import content_panels as CP
 
 AUDIO_MODES = (("embedded", N_("In the page (OBS takes it from the Browser Source)")), ("separate", N_("Separate (a media source in OBS)")), ("ignore", N_("No sound")))
@@ -54,6 +55,11 @@ def cue_text(cue: dict[str, Any]) -> str:
     text = f"{name} — {kind}, " + tr("{n} pages").replace("{n}", str(pages)) + f", {format_seconds(cue.get('duration'))}"
     if cue.get("audio"):
         text += " ♪"
+    data = cue.get("data")
+    if isinstance(data, dict):
+        text += " — " + tr("live data")
+        if data.get("warning"):
+            text += " ⚠"
     return text
 
 
@@ -65,7 +71,9 @@ def png_pixmap(result: Any) -> QPixmap | None:
         data = base64.b64decode(result.get("pngBase64") or "", validate=True)
     except (ValueError, TypeError):
         return None
-    image = QImage.fromData(data, "PNG")
+    # loadFromData, not fromData: PySide6's stubs give fromData's format as bytes, but it takes a str
+    image = QImage()
+    image.loadFromData(data, "PNG")
     return None if image.isNull() else QPixmap.fromImage(image)
 
 
@@ -122,6 +130,18 @@ class LiveDialog(QDialog):
         cue_buttons.addWidget(add_credits, 0, 0)
         cue_buttons.addWidget(add_clip, 0, 1)
         cue_buttons.addWidget(self.remove_button, 1, 1)
+        self.data_button = QPushButton(tr("Data Source…"), self)
+        self.data_button.setObjectName("live.data.source")
+        self.data_button.setToolTip(tr("Fill the selected graphic cue's properties from a CSV or JSON file"))
+        self.data_button.clicked.connect(self.open_data_source)
+        cue_buttons.addWidget(self.data_button, 1, 0)
+        self.data_row = QSpinBox(self)
+        self.data_row.setObjectName("live.data.row")
+        self.data_row.setRange(1, 10_000)
+        self.data_row.valueChanged.connect(self._row_changed)
+        cue_buttons.addWidget(QLabel(tr("Data row"), self), 2, 0)
+        cue_buttons.addWidget(self.data_row, 2, 1)
+        self.cues.currentItemChanged.connect(lambda _a, _b: self._update_data_controls())
         left = QVBoxLayout()
         left.addWidget(QLabel(tr("Cues"), self))
         left.addWidget(self.cues, 1)
@@ -219,6 +239,11 @@ class LiveDialog(QDialog):
         self.status = QLabel(self)
         self.status.setObjectName("live.status")
         self.status.setWordWrap(True)
+        self.data_warning = QLabel(self)
+        self.data_warning.setObjectName("live.data.warning")
+        self.data_warning.setWordWrap(True)
+        self.data_warning.setStyleSheet(f"color: {CP.LIVE_ON_AIR};")
+        self.data_warning.hide()
 
         top = QHBoxLayout()
         left_w = QWidget(self)
@@ -232,6 +257,7 @@ class LiveDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.addLayout(top, 1)
         layout.addWidget(output)
+        layout.addWidget(self.data_warning)
         layout.addWidget(self.status)
         self.resize(1200, 640)
 
@@ -305,6 +331,10 @@ class LiveDialog(QDialog):
         self.buttons["live.continue"].setEnabled(held)
         self.buttons["live.update"].setEnabled(bool(cues))
         self.remove_button.setEnabled(bool(cues))
+        self._update_data_controls()
+        warnings = [f"{c.get('name')}: {c['data']['warning']}" for c in cues if isinstance(c.get("data"), dict) and c["data"].get("warning")]
+        self.data_warning.setText("\n".join(warnings))
+        self.data_warning.setVisible(bool(warnings))
         server = state.get("server") if isinstance(state.get("server"), dict) else None
         self.url.setText(str(server.get("url")) if server else "")
         self.page_button.blockSignals(True)
@@ -341,6 +371,8 @@ class LiveDialog(QDialog):
             program = self.state.get("program") if isinstance(self.state.get("program"), dict) else None
             if isinstance(result, dict) and program is not None and (result.get("page") != program.get("page") or result.get("finished") != program.get("finished")):
                 self.refresh()
+            else:
+                self._data_changed(result)
 
         def failed(message: str) -> None:
             self._ticking = False
@@ -361,11 +393,48 @@ class LiveDialog(QDialog):
                 self._monitor_busy[w] = False
                 pm = None if (isinstance(result, dict) and result.get("empty")) else png_pixmap(result)
                 m.show_pixmap(pm, e)
+                self._data_changed(result)
 
             def failed(_m: str, w: str = which) -> None:
                 self._monitor_busy[w] = False
 
             self.engine.execute("live.frame", {"which": which, "width": MONITOR_WIDTH}, on_reply=done, on_error=failed)
+
+    # ----- data source -----
+    def _selected_cue(self) -> dict[str, Any] | None:
+        item = self.cues.currentItem()
+        wanted = item.data(Qt.ItemDataRole.UserRole) if item else self.state.get("preview")
+        return next((c for c in self.state.get("cues") or [] if isinstance(c, dict) and c.get("id") == wanted), None)
+
+    def _update_data_controls(self) -> None:
+        cue = self._selected_cue()
+        self.data_button.setEnabled(bool(cue and isinstance(cue.get("clip"), int)))
+        data = cue.get("data") if cue else None
+        self.data_row.setEnabled(isinstance(data, dict))
+        if isinstance(data, dict) and isinstance(data.get("row"), int):
+            self.data_row.blockSignals(True)
+            self.data_row.setValue(data["row"] + 1)
+            self.data_row.blockSignals(False)
+
+    def _data_changed(self, result: Any) -> None:
+        """The engine read a data file again: ask for the status (warnings, rows)."""
+        if isinstance(result, dict) and result.get("dataRev") not in (None, self.state.get("dataRev")):
+            self.state["dataRev"] = result["dataRev"]
+            self.refresh()
+
+    def _row_changed(self, row: int) -> None:
+        cue = self._selected_cue()
+        if cue and isinstance(cue.get("data"), dict):
+            self.run("live.update", {"id": cue["id"], "row": row - 1})
+
+    def open_data_source(self) -> None:
+        cue = self._selected_cue()
+        if not cue or not isinstance(cue.get("clip"), int):
+            return
+        dialog = LiveDataDialog(self.engine, cue["clip"], self)
+        cue_id = cue.get("id")
+        dialog.bound.connect(lambda: self.run("live.update", {"id": cue_id}))
+        dialog.open()
 
     # ----- cues -----
     def add_credits(self, path: str) -> None:

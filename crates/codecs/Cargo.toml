@@ -141,5 +141,17 @@ name = "vvc_conformance"
 required-features = ["vvc-external"]
 
 [[test]]
+name = "vvc_editing"
+required-features = ["vvc-external"]
+
+[[test]]
 name = "vvc_perf"
+required-features = ["vvc-external"]
+
+[[test]]
+name = "vvc_containers"
+required-features = ["vvc-external"]
+
+[[test]]
+name = "vvc_rasl"
 required-features = ["vvc-external"]

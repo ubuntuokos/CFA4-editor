@@ -690,7 +690,9 @@ fn publish_counters() {
 pub fn upkeep(s: &Session) -> Vec<Value> {
     // MG7 E6: the stored per-device switches (`evdevDevices`) count from the first scan
     gesture_ui::evdev_load(s);
-    let prefs = &s.prefs.control_surfaces;
+    // the assignments of an embedded profile (X-Touch Mini, nanoKONTROL2) lie under the user's own
+    let effective = cfa4_engine::surface_builtin::effective(&s.prefs.control_surfaces);
+    let prefs = &*effective;
     STATE.with(|st| {
         let mut st = st.borrow_mut();
         let now = Instant::now();

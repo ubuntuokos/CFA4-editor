@@ -67,7 +67,10 @@ another language is offered only when a translation model is installed (`quickCl
 activity indicator (`quickClip.activity`, its `activity` property) shows TRANSCRIPT while speech is transcribed,
 GENERATING while a narration or dub voice is made, and ERROR (the message as its tooltip) until the next command. The Export step's Variants table makes one
 sequence per row from the clip (hook, call to action, narrator, language, aspect), each queued for export in one undo
-step (`quickClip.variants`); a language is offered only when a translation model is installed. F2's framing is on the Trim step:
+step (`quickClip.variants`); a language is offered only when a translation model is installed. On the Captions step,
+Reveal Texts makes every text of the clip appear word by word, typed, popping or scrambled, starting on the next beat
+(`quickClip.reveal`), and Add Sticker puts a short text on a yellow badge, a white bubble or outlined at the playhead
+(`quickClip.sticker`); both stay ordinary text layers. F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a
@@ -181,6 +184,15 @@ With `target: "source"` both render the Source monitor instead: the clip open th
 at the source playhead unless a time is given, in media time. A source picture comes from the
 decoder by whole-number decimation, so it is at least the asked size, not exactly it; the
 source sound is the media's own stream as stereo at `sampleRate` (default 48 000).
+
+## Review Notes
+
+Window ▸ Review Notes lists the active sequence's review notes (Tacks, CFA4-FINAL-PLAN F4, W-1):
+a note, question or error on a time range. Add takes the In/Out range, or the frame at the
+playhead. A click goes to the range. A note follows its clip when the clip moves, and is marked
+once the range plays differently. Notes are not markers: they are not saved with the project,
+not exported and not undo steps. Agents use the same commands (`tack.add`, `tack.list`,
+`tack.remove`).
 
 ## Known Qt issues
 
