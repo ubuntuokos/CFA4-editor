@@ -5,8 +5,6 @@
   "target": "Ubuntu 26.04 AMD64",
   "artifact_formats": [
     "deb",
-    "AppImage",
-    "flatpak",
     "tar.gz"
   ],
   "parent_repository_policy": "READ_ONLY_UPSTREAM",

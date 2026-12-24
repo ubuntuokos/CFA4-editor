@@ -74,6 +74,4 @@ def test_an_installed_gui_has_every_language_code_with_its_attribution(tmp_path:
 def test_every_package_format_takes_the_catalogs_from_the_one_staged_tree():
     script = (ROOT / "packaging/linux/package.sh").read_text(encoding="utf-8")
     assert 'cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"' in script
-    assert 'cp -R "$STAGE" "$APPDIR"' in script  # the AppImage is the staged tree
-    flatpak = (ROOT / "packaging/linux/flatpak-bundle.sh").read_text(encoding="utf-8")
-    assert "$TARBALL" in flatpak  # the Flatpak is built from package.sh's tarball
+    assert 'cp -R "$STAGE/usr" "$WORK/tar/$BASENAME"' in script  # the tarball is the staged tree
