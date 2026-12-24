@@ -11,8 +11,8 @@ import json
 from dataclasses import asdict
 from typing import Any
 
-from PySide6.QtCore import QSettings
-from PySide6.QtGui import QImage
+from PySide6.QtCore import QEvent, QSettings
+from PySide6.QtGui import QImage, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMenu, QStackedWidget, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
@@ -95,7 +95,7 @@ class ReferenceMonitor(QWidget):
         if self.timecode.styleSheet() != sheet:
             self.timecode.setStyleSheet(sheet)
 
-    def changeEvent(self, e) -> None:
+    def changeEvent(self, e: QEvent) -> None:
         super().changeEvent(e)
         if e.type() == e.Type.PaletteChange and hasattr(self, "timecode"):
             self._restyle()
@@ -221,11 +221,11 @@ class ReferenceMonitor(QWidget):
         self._wanted = (t, self.revision, w, h)
         self._pump()
 
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self.request()
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.request()
 
