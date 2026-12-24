@@ -6942,3 +6942,4 @@ export.summary	Low	төмен
 	LUT Type	LUT түрі
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} күтеді, бірақ клип сигналы {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Қос log түрлендіру: клип қазірдің өзінде {space} форматынан декодталған.
+	Halation	Галация

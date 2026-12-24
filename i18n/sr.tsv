@@ -6940,3 +6940,4 @@ export.summary	Low	низак
 	LUT Type	Врста LUT-а
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT очекује {lut}, а сигнал клипа је {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Двострука log конверзија: клип се већ декодира из {space}.
+	Halation	Халација

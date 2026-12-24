@@ -6919,3 +6919,4 @@
 	LUT Type	LUT 类型
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT 需要 {lut}，但剪辑信号为 {signal}。
 	Double log conversion: the clip is already decoded from {space}.	重复的 Log 转换：剪辑已按 {space} 解码。
+	Halation	光晕

@@ -6941,3 +6941,4 @@ export.summary	Low	madal
 	LUT Type	LUT-i tüüp
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT eeldab {lut}, kuid klipi signaal on {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Topelt log-teisendus: klipp on juba dekodeeritud vormingust {space}.
+	Halation	Halatsioon

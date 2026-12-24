@@ -6885,3 +6885,4 @@ export.summary	Low	తక్కువ
 	LUT Type	LUT రకం
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} ఆశిస్తోంది, కానీ క్లిప్ సిగ్నల్ {signal}.
 	Double log conversion: the clip is already decoded from {space}.	ద్వంద్వ log మార్పిడి: క్లిప్ ఇప్పటికే {space} నుండి డీకోడ్ చేయబడింది.
+	Halation	హాలేషన్

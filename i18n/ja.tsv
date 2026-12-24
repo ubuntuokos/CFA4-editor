@@ -6949,3 +6949,4 @@
 	LUT Type	LUTの種類
 	The LUT expects {lut}, but the clip signal is {signal}.	LUTは{lut}を想定していますが、クリップの信号は{signal}です。
 	Double log conversion: the clip is already decoded from {space}.	Log変換が二重です：クリップはすでに{space}からデコードされています。
+	Halation	ハレーション

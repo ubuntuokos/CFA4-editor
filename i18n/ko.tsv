@@ -6934,3 +6934,4 @@
 	LUT Type	LUT 유형
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT는 {lut}을(를) 요구하지만 클립 신호는 {signal}입니다.
 	Double log conversion: the clip is already decoded from {space}.	로그 변환 중복: 클립이 이미 {space}에서 디코딩됩니다.
+	Halation	헐레이션

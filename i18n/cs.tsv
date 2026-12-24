@@ -6939,3 +6939,4 @@ export.summary	Low	nízká
 	LUT Type	Typ LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT očekává {lut}, ale signál klipu je {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dvojitý převod z logu: klip je již dekódován z {space}.
+	Halation	Halace

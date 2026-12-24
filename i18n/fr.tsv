@@ -6945,3 +6945,4 @@
 	LUT Type	Type de LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	La LUT attend {lut}, mais le signal du clip est {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Double conversion log : le clip est déjà décodé depuis {space}.
+	Halation	Halo argentique

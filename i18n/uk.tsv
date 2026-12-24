@@ -6922,3 +6922,4 @@
 	LUT Type	Тип LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT очікує {lut}, а сигнал кліпу — {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Подвійне log-перетворення: кліп уже декодується з {space}.
+	Halation	Ореол (галація)

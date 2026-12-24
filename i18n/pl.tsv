@@ -6939,3 +6939,4 @@ export.summary	Low	niska
 	LUT Type	Typ LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT oczekuje {lut}, a sygnał klipu to {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Podwójna konwersja log: klip jest już dekodowany z {space}.
+	Halation	Halacja

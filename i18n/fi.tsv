@@ -6941,3 +6941,4 @@ export.summary	Low	matala
 	LUT Type	LUT-tyyppi
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT odottaa: {lut}, mutta leikkeen signaali on {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Kaksinkertainen log-muunnos: leike puretaan jo muodosta {space}.
+	Halation	Halaatio

@@ -6942,3 +6942,4 @@ export.summary	Low	დაბალი
 	LUT Type	LUT-ის ტიპი
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT ელოდება {lut}-ს, მაგრამ კლიპის სიგნალია {signal}.
 	Double log conversion: the clip is already decoded from {space}.	ორმაგი log-გარდაქმნა: კლიპი უკვე დეკოდირებულია {space}-დან.
+	Halation	ჰალაცია

@@ -6942,3 +6942,4 @@ export.summary	Low	žema
 	LUT Type	LUT tipas
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT tikisi {lut}, bet klipo signalas yra {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dviguba log konversija: klipas jau dekoduojamas iš {space}.
+	Halation	Halacija

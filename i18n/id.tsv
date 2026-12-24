@@ -6947,3 +6947,4 @@
 	LUT Type	Jenis LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT mengharapkan {lut}, tetapi sinyal klip adalah {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Konversi log ganda: klip sudah didekode dari {space}.
+	Halation	Halasi

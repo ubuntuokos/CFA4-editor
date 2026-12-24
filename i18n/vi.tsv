@@ -6939,3 +6939,4 @@ export.summary	Low	thấp
 	LUT Type	Loại LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT yêu cầu {lut}, nhưng tín hiệu của clip là {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Chuyển đổi log hai lần: clip đã được giải mã từ {space}.
+	Halation	Quầng sáng

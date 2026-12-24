@@ -6941,3 +6941,4 @@ export.summary	Low	lav
 	LUT Type	LUT-type
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT'en forventer {lut}, men klippets signal er {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Dobbelt log-konvertering: klippet er allerede afkodet fra {space}.
+	Halation	Halodannelse

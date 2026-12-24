@@ -6938,3 +6938,4 @@ export.summary	Low	低
 	LUT Type	LUT 類型
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT 需要 {lut}，但剪輯訊號為 {signal}。
 	Double log conversion: the clip is already decoded from {space}.	重複的 Log 轉換：剪輯已依 {space} 解碼。
+	Halation	光暈

@@ -6941,3 +6941,4 @@ export.summary	Low	χαμηλή
 	LUT Type	Τύπος LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	Το LUT αναμένει {lut}, αλλά το σήμα του κλιπ είναι {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Διπλή μετατροπή log: το κλιπ αποκωδικοποιείται ήδη από {space}.
+	Halation	Άλως φιλμ

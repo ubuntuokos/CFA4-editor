@@ -6942,3 +6942,4 @@ export.summary	Low	ниско
 	LUT Type	Тип LUT
 	The LUT expects {lut}, but the clip signal is {signal}.	LUT очаква {lut}, но сигналът на клипа е {signal}.
 	Double log conversion: the clip is already decoded from {space}.	Двойно log преобразуване: клипът вече е декодиран от {space}.
+	Halation	Халация (ореол)
