@@ -3860,6 +3860,12 @@ class MainWindow(QMainWindow):
             popup.status.connect(self._log_status)
         popup.open_at(at, self.sequence)
 
+    def open_credits_workspace(self) -> None:
+        """The CFA4 Credits menu entry (`cfa4-qt --credits` with no file): the full workspace."""
+        self.open_credits()
+        if self.credits_dialog is not None:
+            self.credits_dialog.set_full_view(True)
+
     def open_credits_file(self, path: str) -> None:
         """A credits file, template or spreadsheet opened from the file manager or the command
         line: the full Credits workspace with it (a template is chosen, with its sample sheet)."""

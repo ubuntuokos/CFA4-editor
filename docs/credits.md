@@ -488,10 +488,11 @@ fails leaves the old pages as they were.
 
 `.cfa4credits` and templates (`.cfa4credtpl`) are CFA4's own file types in CFA4's namespace:
 `application/x-cfa4-credits` and `application/x-cfa4-credits-template`
-(`packaging/linux/io.github.ubuntuokos.cfa4.mime.xml`). The packages (.deb, tarball) install a
-hidden desktop entry, `io.github.ubuntuokos.cfa4.credits.desktop`, that opens them with the Qt
-GUI (`cfa4-qt FILE`, or `cfa4-qt --credits FILE` for a spreadsheet too): the full Credits
-workspace, with the file; a template is chosen as the template and, with no spreadsheet yet, its
+(`packaging/linux/io.github.ubuntuokos.cfa4.mime.xml`). Every package installs a
+menu entry of its own, CFA4 Credits (`io.github.ubuntuokos.cfa4.credits.desktop`, F10-C23a), with
+its own icon (`assets/credits/`, an original GPL drawing, not the CFA4 logo). It starts the Qt GUI
+with `cfa4-qt --credits [FILE]` (a spreadsheet works too; `cfa4-qt FILE` opens a credits file as
+well): the full Credits workspace, with the file, or empty when started from the menu; a template is chosen as the template and, with no spreadsheet yet, its
 sample sheet opens.
 
 The entry's name, generic name and comment and the two types' descriptions are translated in every
@@ -514,11 +515,13 @@ gate run on installed packages (L-18); CFA4-TITLE-CREDITS-001 1.1 §18, C25d. Al
 
 | What | .deb / AppImage | tarball | Flatpak | Checked by |
 |---|---|---|---|---|
-| hidden credits entry `io.github.ubuntuokos.cfa4.credits.desktop` | `usr/share/applications/` | `share/applications/` (`install.sh` writes the absolute `cfa4-qt`) | `/app/share/applications/` (both manifests) | `scripts/release/verify_cfa4_packages.py` (every format; the tarball's opens the credits types in `cfa4-qt` and has its `hu` and `es` names), `desktop-file-validate` in `package.sh` |
+| credits menu entry `io.github.ubuntuokos.cfa4.credits.desktop` | `usr/share/applications/` | `share/applications/` (`install.sh` writes the absolute `cfa4-qt`) | `/app/share/applications/` (both manifests) | `scripts/release/verify_cfa4_packages.py` (every format; the tarball's opens the credits types in `cfa4-qt --credits`, is not hidden, and has its icon and its `hu` and `es` names), `desktop-file-validate` in `package.sh` |
+| credits icon `io.github.ubuntuokos.cfa4.credits.svg` (C23a) | `usr/share/icons/hicolor/scalable/apps/` | `share/icons/hicolor/scalable/apps/` | `/app/share/icons/hicolor/scalable/apps/` (both manifests) | `verify_cfa4_packages.py` (every format), `scripts/ci/test_cfa4_xdg.py`, `cargo xtask assets` |
 | MIME types `application/x-cfa4-credits`, `application/x-cfa4-credits-template` (`io.github.ubuntuokos.cfa4.xml`) | `usr/share/mime/packages/` | `share/mime/packages/` | `/app/share/mime/packages/` | the same; `scripts/ci/test_cfa4_xdg.py` |
 | the credits' UI texts and engine notes in the 32 finished catalogs (`i18n/*.tsv`) | `usr/lib/cfa4/python/cfa4_qt/i18n/` | `lib/cfa4/python/cfa4_qt/i18n/` | `/app/lib/cfa4/python/cfa4_qt/i18n/` | `verify_cfa4_packages.py` (all catalogs), `python/tests/test_credits_translations.py` (100 %, C25a) |
 
-Release gate rows (L-18), on each installed format: a `.cfa4credits` and a `.cfa4credtpl` opened
+Release gate rows (L-18), on each installed format: CFA4 Credits is in the application menu with its
+own icon and starts the empty Credits workspace; a `.cfa4credits` and a `.cfa4credtpl` opened
 from the file manager, and `cfa4-qt --credits FILE`, open in the Qt GUI's Credits workspace; the
 entry's name and the types' descriptions read right in `hu`, `en` and `es`; the built-in genre
 templates draw Japanese, Korean, Chinese, Georgian and Telugu names with the installed fonts, a
