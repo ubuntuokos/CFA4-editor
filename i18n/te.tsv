@@ -6606,6 +6606,7 @@ export.summary	Low	తక్కువ
 	{count} variants made	{count} రూపాంతరాలు చేయబడ్డాయి
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	కనీసం ఒక వరుస నింపండి: హుక్, చర్యకు పిలుపు, వ్యాఖ్యాత, భాష లేదా నిష్పత్తి
 	Quick Clip Variants	త్వరిత క్లిప్ రూపాంతరాలు
+	UI Font Size	UI ఫాంట్ పరిమాణం
 	Not recommended on this machine.	ఈ కంప్యూటర్‌లో సిఫార్సు చేయబడదు.
 	Preparation needed.	సన్నాహం అవసరం.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare మాడ్యూల్ లోడ్ అయింది, కానీ కార్డుల మధ్య కాపీ ధృవీకరించబడలేదు: గైడ్‌లోని కాపీ పరీక్షను అమలు చేయండి.
@@ -6636,3 +6637,67 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+	Insert the selected words at the playhead	ఎంచుకున్న పదాలను ప్లేహెడ్ వద్ద చొప్పించు
+	Overwrite with the selected words at the playhead	ప్లేహెడ్ వద్ద ఎంచుకున్న పదాలతో ఓవర్‌రైట్ చేయి
+	Show Source Transcript (Shift+Z)	మూలం ట్రాన్స్‌క్రిప్ట్ చూపు (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	సబ్‌క్లిప్ మొత్తంగా చొప్పించబడుతుంది. పదాలు ఎంచుకోవడానికి దాని మాస్టర్ క్లిప్ తెరవండి.
+	Transcribe clip	క్లిప్‌ను లిప్యంతరీకరించు
+	Open a clip in the Source monitor to see its transcript.	ట్రాన్స్‌క్రిప్ట్ చూడటానికి మూల మానిటర్‌లో క్లిప్ తెరవండి.
+	Copy Keyframes	కీఫ్రేమ్‌లను కాపీ చేయి
+	Paste Keyframes	కీఫ్రేమ్‌లను అతికించు
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	దిగుమతి చేసినవి: {imported}, దాటవేసినవి: {skipped} (ఇప్పటికే ఉన్నాయి), తిరస్కరించినవి: {failed}
+	Changed by hand	చేతితో మార్చబడింది
+	Back to Template Value	టెంప్లేట్ విలువకు తిరిగి వెళ్లు
+	Changed by hand: {count}	చేతితో మార్చినవి: {count}
+	Update From Template	టెంప్లేట్ నుండి నవీకరించు
+	Hand-changed values kept: {count}	ఉంచిన చేతితో మార్చిన విలువలు: {count}
+	Reset to Template Value	టెంప్లేట్ విలువకు రీసెట్ చేయి
+	Apply New Version	కొత్త వెర్షన్‌ను వర్తింపజేయి
+	Track Plane	సమతలాన్ని ట్రాక్ చేయండి
+	Track plane backward and apply	సమతలాన్ని వెనుకకు ట్రాక్ చేసి వర్తింపజేయండి
+	Track plane forward and apply	సమతలాన్ని ముందుకు ట్రాక్ చేసి వర్తింపజేయండి
+	Tracking {done}/{total}	ట్రాకింగ్ {done}/{total}
+	Plane applied	సమతలం వర్తింపజేయబడింది
+	External source: {summary}	బాహ్య మూలం: {summary}
+	{provider}, revision {revision}, {file}	{provider}, సవరణ {revision}, {file}
+	{provider}, revision {revision}	{provider}, సవరణ {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	పదం పదంగా
+	Pop	పాప్
+	No reveal	వెల్లడి లేదు
+	Yellow badge	పసుపు బ్యాడ్జ్
+	White bubble	తెల్ల బుడగ
+	Outlined text	అంచు గల వచనం
+	In the center	మధ్యలో
+	Near the top	పైభాగానికి దగ్గరగా
+	Near the bottom	కిందిభాగానికి దగ్గరగా
+	Reveals and Stickers	వెల్లడులు మరియు స్టిక్కర్లు
+	Start on the beat	బీట్‌పై ప్రారంభించు
+	Reveal Texts	వచనాలను వెల్లడించు
+	Sticker text, e.g. NEW!	స్టిక్కర్ వచనం, ఉదా. NEW!
+	Add Sticker	స్టిక్కర్ జోడించు
+	{count} texts revealed	{count} వచనాలు వెల్లడించబడ్డాయి
+	Quick Clip Reveal	క్విక్ క్లిప్ వెల్లడి
+	Quick Clip Sticker	క్విక్ క్లిప్ స్టిక్కర్
+	Render previews automatically when idle	నిష్క్రియంగా ఉన్నప్పుడు ప్రివ్యూలను స్వయంచాలకంగా రెండర్ చేయి
+	Idle time before automatic rendering	స్వయంచాలక రెండరింగ్‌కు ముందు నిష్క్రియ సమయం
+	Disk limit for automatic previews	స్వయంచాలక ప్రివ్యూల డిస్క్ పరిమితి
+	live data	ప్రత్యక్ష డేటా
+	Data Source…	డేటా మూలం…
+	Fill the selected graphic cue's properties from a CSV or JSON file	ఎంచుకున్న గ్రాఫిక్ cue లక్షణాలను CSV లేదా JSON ఫైల్ నుండి నింపండి
+	Data row	డేటా వరుస
+	Data files (*.csv *.json)	డేటా ఫైళ్లు (*.csv *.json)
+	Data Source	డేటా మూలం
+	A change of the file also changes the picture on air	ఫైల్‌లో మార్పు ప్రసారంలో ఉన్న చిత్రాన్ని కూడా మారుస్తుంది
+	Data file	డేటా ఫైల్
+	Only a graphic made from a template can take data.	టెంప్లేట్ నుండి చేసిన గ్రాఫిక్ మాత్రమే డేటాను తీసుకోగలదు.
+	Bind Graphic Data	గ్రాఫిక్‌కు డేటాను అనుసంధానించు
+	Read Graphic Data	గ్రాఫిక్ డేటాను చదువు
+	Review Notes	సమీక్ష గమనికలు
+	Add Review Note	సమీక్ష గమనికను జోడించు
+	List Review Notes	సమీక్ష గమనికల జాబితా
+	Remove Review Note	సమీక్ష గమనికను తీసివేయి
+	Write a note for this range…	ఈ పరిధికి ఒక గమనిక రాయండి…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	సమీక్ష గమనికలు లేవు. గమనిక ఇన్/అవుట్ పరిధికి లేదా ప్లేహెడ్ వద్ద ఉన్న ఫ్రేమ్‌కు చెందుతుంది.
+	Review notes are not saved with the project.	సమీక్ష గమనికలు ప్రాజెక్ట్‌తో సేవ్ చేయబడవు.
+	{note} (changed since the note was made)	{note} (గమనిక చేసిన తర్వాత మారింది)

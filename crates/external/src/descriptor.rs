@@ -681,4 +681,28 @@ setup_url = "https://www.pelda.hu/fejlesztok/alkalmazasok"
             refused(&with_auth(&format!("{t}\n")).replace("method = \"device_code\"", "method = \"device_code\"\nauthorize_url = \"https://www.pelda.hu/a\""));
         assert!(e.contains(&DescriptorError::AuthNotForMethod("authorize_url", "device_code".into())), "{e:?}");
     }
+
+    /// The shipped Wikimedia Commons descriptor (F2, 2026-12-22) passes the validator.
+    #[test]
+    fn shipped_wikimedia_commons_descriptor_is_valid() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/external-providers/download-wikimedia-commons.toml");
+        let text = std::fs::read_to_string(path).expect("descriptor file is in the repository");
+        let d = validate_descriptor(&text).expect("shipped descriptor must be valid");
+        assert_eq!(d.schema, 1);
+        assert_eq!(d.id, "download:wikimedia-commons");
+        assert_eq!(d.name, "Wikimedia Commons");
+        assert_eq!(d.kinds, vec!["download".to_string()]);
+        assert_eq!(d.allowed_hosts, vec!["commons.wikimedia.org".to_string(), "upload.wikimedia.org".to_string()]);
+        assert_eq!(d.url_schemes, vec!["https://commons.wikimedia.org/wiki/File:*".to_string()]);
+        assert_eq!(d.endpoint.as_deref(), Some("https://commons.wikimedia.org/w/api.php"));
+        assert_eq!(d.tos_source.as_deref(), Some("https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"));
+        assert_eq!(d.tos_date.as_deref(), Some("2026-12-22"));
+        assert_eq!(d.tos_permits, vec!["download".to_string()]);
+        assert!(d.tos_quote.as_deref().is_some_and(|q| q.contains("Reuse of content that we host is welcome")));
+        assert_eq!(d.legal_gate.as_deref(), Some("F2-wikimedia-commons-2026-12-22"));
+        assert!(d.licence_note.as_deref().is_some_and(|n| n.contains("ShareAlike")));
+        assert!(d.auth.is_none());
+        // The file name is the id with ':' replaced by '-'.
+        assert!(path.ends_with(&format!("{}.toml", d.id.replace(':', "-"))));
+    }
 }

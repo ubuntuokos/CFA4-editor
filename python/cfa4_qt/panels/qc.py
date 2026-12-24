@@ -709,10 +709,10 @@ class QcDialog(QDialog):
             description = text(row, 0)
             if not description:
                 continue
-            combo = self.findings.cellWidget(row, 1)
+            severity = self.findings.cellWidget(row, 1)
             finding: dict[str, Any] = {
                 "description": description,
-                "severity": combo.currentData() if isinstance(combo, QComboBox) else "minor",
+                "severity": severity.currentData() if isinstance(severity, QComboBox) else "minor",
                 "note": text(row, 3),
             }
             pos = parse_position(text(row, 2), rate)

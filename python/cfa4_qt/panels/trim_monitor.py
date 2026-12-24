@@ -24,6 +24,7 @@ from PySide6.QtGui import QColor, QImage, QKeyEvent, QKeySequence, QMouseEvent, 
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import scale
 from ..engine import EngineClient
 from ..i18n import N_, tr
 from ..timecode import drop_frame, format_timecode, frame_ticks
@@ -154,7 +155,7 @@ class TrimPicture(QWidget):
                 p.drawRect(pic.adjusted(-1, -1, 1, 1))
         if self._press is not None:
             f = p.font()
-            f.setPixelSize(14)
+            f.setPixelSize(scale.font_px(14))
             f.setBold(True)
             p.setFont(f)
             p.setPen(self.color)
@@ -228,7 +229,7 @@ class TrimMonitor(QWidget):
             label = QLabel("", self)
             label.setObjectName(f"trimMonitor.{name}")
             f = label.font()
-            f.setPixelSize(14)
+            f.setPixelSize(scale.font_px(14))
             f.setBold(True)
             label.setFont(f)
             return label

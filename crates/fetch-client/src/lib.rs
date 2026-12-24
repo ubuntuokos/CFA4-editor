@@ -38,18 +38,30 @@ pub const PROGRAM_ENV: &str = "CFA4_FETCH";
 pub const MAX_REQUEST: u64 = 1 << 20;
 
 /// The largest event line the client reads (bytes); a longer one is an error.
-const MAX_LINE: u64 = 64 << 10;
+pub const MAX_LINE: u64 = 64 << 10;
 
 /// Files in one request.
 const MAX_FILES: usize = 256;
 
-/// How long the downloader may stay silent (no progress line) before it is stopped: a server that
+/// How long a model download may stay silent (no progress line) before it is stopped: a server that
 /// stops sending in the middle of a file would otherwise hold the download forever. A progress line
-/// comes every 256 KiB, so this fails only a link slower than about 1 KB/s.
+/// comes every 256 KiB, so this fails only a link slower than about 1 KB/s (DP-3: model downloads
+/// keep 300 s).
 pub const STALL: Duration = Duration::from_secs(300);
+
+/// How long an external-source download may stay silent (no progress line) before it is stopped
+/// (plan §5.1 point 8; DP-3).
+pub const EXTERNAL_STALL: Duration = Duration::from_secs(120);
 
 /// How long the downloader may keep its output open after its last line (done or error).
 const LINGER: Duration = Duration::from_secs(5);
+
+/// How long a child gets to exit after `SIGINT` before its process group receives `SIGKILL`
+/// (plan §5.1 point 7; DP-1).
+const STOP_GRACE: Duration = Duration::from_secs(5);
+
+/// How often a stopping child is polled during [`STOP_GRACE`].
+const STOP_POLL: Duration = Duration::from_millis(50);
 
 /// Event lines buffered between the reader thread and [`run`]; when full, the reader (and so the
 /// downloader writing to the pipe) waits.
@@ -248,6 +260,12 @@ impl Request {
     pub fn total_size(&self) -> Option<u64> {
         self.files.iter().try_fold(0u64, |t, f| t.checked_add(f.size))
     }
+
+    /// True for an external-source request (oEmbed, probe, or a download pinned to `allowed_hosts`).
+    /// Model downloads (`Kind::Download` with `allowed_hosts: None`) return `false`.
+    pub fn is_external(&self) -> bool {
+        self.kind != Kind::Download || self.allowed_hosts.is_some()
+    }
 }
 
 /// Where `cfa4-fetch` is: [`PROGRAM_ENV`] when set, else next to the running program.
@@ -263,25 +281,145 @@ pub fn locate() -> Option<PathBuf> {
 /// Download progress: `(bytes done, bytes total, file)`; return false to cancel.
 pub type Progress<'a> = &'a mut dyn FnMut(u64, u64, &str) -> bool;
 
-/// Run `program` (normally [`locate`]'s) on `req`: send the request, report progress, and stop the
-/// process when `progress` returns false. `extra_args` are passed to the program (the engine passes
-/// `--unprotected` only after the user's explicit opt-in, plan D4).
-pub fn run(program: &Path, extra_args: &[&str], req: &Request, progress: Progress<'_>) -> Result<(), FetchError> {
-    run_with(program, extra_args, req, progress, STALL)
+/// A private (`0o700`) directory for `HOME`, `TMPDIR` and the child's working directory, removed
+/// with everything inside when dropped (plan §5.1 point 3; DP-1).
+struct Scratch(PathBuf);
+
+impl Scratch {
+    fn new() -> std::io::Result<Self> {
+        use std::os::unix::fs::DirBuilderExt as _;
+        static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
+        let dir = std::env::temp_dir().join(format!("cfa4-fetch-{}-{nanos}-{n}", std::process::id()));
+        std::fs::DirBuilder::new().mode(0o700).create(&dir)?;
+        let scratch = Self(dir);
+        for sub in ["home", "tmp"] {
+            std::fs::DirBuilder::new().mode(0o700).create(scratch.0.join(sub))?;
+        }
+        Ok(scratch)
+    }
+
+    fn path(&self) -> &Path {
+        &self.0
+    }
+
+    fn home(&self) -> PathBuf {
+        self.0.join("home")
+    }
+
+    fn tmp(&self) -> PathBuf {
+        self.0.join("tmp")
+    }
 }
 
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+/// Refuse `--unprotected` on external requests before any process is started (DP-5).
+fn check_extra_args(req: &Request, extra_args: &[&str]) -> Result<(), FetchError> {
+    if req.is_external() && extra_args.contains(&"--unprotected") {
+        return Err(FetchError::Invalid("--unprotected is not allowed for external requests".into()));
+    }
+    Ok(())
+}
+
+/// Start `program` in its own process group (`process_group(0)`), retrying transient `ETXTBSY`
+/// briefly (DP-1). External requests get a cleared environment (`LANG`/`LC_ALL`, fallback
+/// `LANG=C.UTF-8`) and a private `0o700` working directory / `HOME` / `TMPDIR`.
+fn spawn_fetch(program: &Path, extra_args: &[&str], tag: &str, external: bool) -> Result<(std::process::Child, Option<Scratch>), FetchError> {
+    use std::os::unix::process::CommandExt as _;
+    let mut cmd = Command::new(program);
+    let scratch = if external {
+        let s = Scratch::new()?;
+        cmd.env_clear();
+        for key in ["LANG", "LC_ALL"] {
+            if let Some(val) = std::env::var_os(key) {
+                cmd.env(key, val);
+            }
+        }
+        if std::env::var_os("LANG").is_none() && std::env::var_os("LC_ALL").is_none() {
+            cmd.env("LANG", "C.UTF-8");
+        }
+        cmd.env("HOME", s.home()).env("TMPDIR", s.tmp()).current_dir(s.path());
+        Some(s)
+    } else {
+        None
+    };
+    cmd.args(extra_args).args(["--tag", tag]).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).process_group(0);
+    let mut tries = 0u32;
+    loop {
+        match cmd.spawn() {
+            Ok(child) => return Ok((child, scratch)),
+            Err(e) if e.kind() == std::io::ErrorKind::ExecutableFileBusy && tries < 50 => {
+                tries += 1;
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Err(FetchError::NotFound),
+            Err(e) => return Err(FetchError::Io(e)),
+        }
+    }
+}
+
+fn signal_group(child: &std::process::Child, sig: rustix::process::Signal) {
+    if let Some(pid) = rustix::process::Pid::from_raw(child.id().cast_signed()) {
+        let _ = rustix::process::kill_process_group(pid, sig);
+    }
+}
+
+/// Stop `child` and its whole process group: `SIGINT` first, then `SIGKILL` if it has not exited
+/// within `grace` (plan §5.1 point 7; DP-1).
+fn stop_group(child: &mut std::process::Child, grace: Duration) -> std::io::Result<std::process::ExitStatus> {
+    if let Some(status) = child.try_wait()? {
+        signal_group(child, rustix::process::Signal::KILL);
+        return Ok(status);
+    }
+    signal_group(child, rustix::process::Signal::INT);
+    let until = Instant::now() + grace;
+    while Instant::now() < until {
+        if let Some(status) = child.try_wait()? {
+            signal_group(child, rustix::process::Signal::KILL);
+            return Ok(status);
+        }
+        std::thread::sleep(STOP_POLL);
+    }
+    signal_group(child, rustix::process::Signal::KILL);
+    child.wait()
+}
+
+/// Default stall timeout for `req`: [`EXTERNAL_STALL`] (120 s) for external downloads, [`STALL`]
+/// (300 s) for model downloads (DP-3).
+pub fn default_stall(req: &Request) -> Duration {
+    if req.is_external() { EXTERNAL_STALL } else { STALL }
+}
+
+/// Run `program` (normally [`locate`]'s) on `req`: send the request, report progress, and stop the
+/// process when `progress` returns false. `extra_args` are passed to the program (the engine passes
+/// `--unprotected` only after the user's explicit opt-in for model downloads, plan D4 and DP-5).
+/// Uses [`EXTERNAL_STALL`] (120 s) for external downloads and [`STALL`] (300 s) for model downloads.
+pub fn run(program: &Path, extra_args: &[&str], req: &Request, progress: Progress<'_>) -> Result<(), FetchError> {
+    run_with_stall(program, extra_args, req, progress, default_stall(req))
+}
+
+/// Like [`run`], with an explicit stall timeout `stall` (DP-3).
+pub fn run_with_stall(program: &Path, extra_args: &[&str], req: &Request, progress: Progress<'_>, stall: Duration) -> Result<(), FetchError> {
+    run_with_grace(program, extra_args, req, progress, stall, STOP_GRACE)
+}
+
+#[cfg(test)]
 fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progress<'_>, stall: Duration) -> Result<(), FetchError> {
+    run_with_grace(program, extra_args, req, progress, stall, STOP_GRACE)
+}
+
+fn run_with_grace(program: &Path, extra_args: &[&str], req: &Request, progress: Progress<'_>, stall: Duration, stop_grace: Duration) -> Result<(), FetchError> {
+    check_extra_args(req, extra_args)?;
     req.validate().map_err(FetchError::Invalid)?;
     let body = serde_json::to_vec(req).map_err(|e| FetchError::Invalid(e.to_string()))?;
     let tag = unique_tag();
-    let mut child = Command::new(program)
-        .args(extra_args)
-        .args(["--tag", tag.as_str()])
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { FetchError::NotFound } else { FetchError::Io(e) })?;
+    let (mut child, _scratch) = spawn_fetch(program, extra_args, &tag, req.is_external())?;
     // the request is written on its own thread: a downloader that does not read it would otherwise
     // block this call before the stall watchdog runs. The thread ends when the request is written or
     // the pipe closes (a closed pipe shows in the downloader's exit); it is not waited for.
@@ -290,14 +428,12 @@ fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progre
             let _ = stdin.write_all(&body);
         });
         if let Err(e) = writer {
-            let _ = child.kill();
-            let _ = child.wait();
+            let _ = stop_group(&mut child, stop_grace);
             return Err(FetchError::Io(e));
         }
     }
     let Some(stdout) = child.stdout.take() else {
-        let _ = child.kill();
-        let _ = child.wait();
+        let _ = stop_group(&mut child, stop_grace);
         return Err(FetchError::Failed("no output from the downloader".into()));
     };
     // lines are read on their own thread so a stalled download can still be cancelled
@@ -333,8 +469,7 @@ fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progre
     let reader = match spawned {
         Ok(r) => r,
         Err(e) => {
-            let _ = child.kill();
-            let _ = child.wait();
+            let _ = stop_group(&mut child, stop_grace);
             return Err(FetchError::Io(e));
         }
     };
@@ -367,7 +502,7 @@ fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progre
                 outcome.get_or_insert(Err(FetchError::Failed(message)));
                 ended.get_or_insert_with(Instant::now);
                 // a failed downloader is stopped now, not when it closes its output
-                let _ = child.kill();
+                break;
             }
             Ok(Err(e)) => {
                 outcome.get_or_insert(Err(FetchError::Failed(e)));
@@ -387,8 +522,7 @@ fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progre
             break;
         }
         if !progress(last.0, last.1, &last.2) {
-            let _ = child.kill();
-            let _ = child.wait();
+            let _ = stop_group(&mut child, stop_grace);
             // announcements still in the pipe count too; the reader thread then ends when the pipe
             // closes (or, waiting on the full queue, when the queue is dropped): not waited for
             drain(req, &rx, &mut owned);
@@ -399,12 +533,13 @@ fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progre
         }
     }
     // the output ended, or the process is stopped now: after an error, a stall, an unreadable line,
-    // or output still open after the last line (killing an exited process does nothing)
-    if !matches!(outcome, Some(Ok(()))) || ended.is_some_and(|t| t.elapsed() > LINGER) {
-        let _ = child.kill();
-    }
-    // a downloader that closed its output but does not exit is stopped too
-    let status = finish(&mut child, LINGER)?;
+    // or output still open after the last line
+    let status = if !matches!(outcome, Some(Ok(()))) || ended.is_some_and(|t| t.elapsed() > LINGER) {
+        stop_group(&mut child, stop_grace)?
+    } else {
+        // a downloader that closed its output but does not exit is stopped too
+        finish(&mut child, LINGER, stop_grace)?
+    };
     drain(req, &rx, &mut owned);
     // the reader thread is not waited for: a process the downloader left behind may still hold
     // the pipe open. It ends when the pipe closes, or at once when it waits on the full queue,
@@ -434,40 +569,36 @@ pub enum Reply {
 }
 
 /// Run `program` on an oEmbed or probe request and return its single answer. The process is stopped
-/// when it has not answered within [`QUERY_TIMEOUT`]; `extra_args` are as for [`run`].
+/// when it has not answered within [`QUERY_TIMEOUT`]; `extra_args` are as for [`run`] (except
+/// `--unprotected`, which is always rejected for external requests, DP-5).
 pub fn query(program: &Path, extra_args: &[&str], req: &Request) -> Result<Reply, FetchError> {
-    query_with(program, extra_args, req, QUERY_TIMEOUT)
+    query_with_grace(program, extra_args, req, QUERY_TIMEOUT, STOP_GRACE)
 }
 
+#[cfg(test)]
 fn query_with(program: &Path, extra_args: &[&str], req: &Request, timeout: Duration) -> Result<Reply, FetchError> {
+    query_with_grace(program, extra_args, req, timeout, STOP_GRACE)
+}
+
+fn query_with_grace(program: &Path, extra_args: &[&str], req: &Request, timeout: Duration, stop_grace: Duration) -> Result<Reply, FetchError> {
     if req.kind == Kind::Download {
         return Err(FetchError::Invalid("not an oEmbed or probe request".into()));
     }
+    check_extra_args(req, extra_args)?;
     req.validate().map_err(FetchError::Invalid)?;
     let body = serde_json::to_vec(req).map_err(|e| FetchError::Invalid(e.to_string()))?;
-    let mut child = Command::new(program)
-        .args(extra_args)
-        .args(["--tag", unique_tag().as_str()])
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { FetchError::NotFound } else { FetchError::Io(e) })?;
-    let stop = |child: &mut std::process::Child| {
-        let _ = child.kill();
-        let _ = child.wait();
-    };
+    let (mut child, _scratch) = spawn_fetch(program, extra_args, &unique_tag(), true)?;
     if let Some(mut stdin) = child.stdin.take() {
         let writer = std::thread::Builder::new().name("cfa4-fetch-request".into()).spawn(move || {
             let _ = stdin.write_all(&body);
         });
         if let Err(e) = writer {
-            stop(&mut child);
+            let _ = stop_group(&mut child, stop_grace);
             return Err(FetchError::Io(e));
         }
     }
     let Some(stdout) = child.stdout.take() else {
-        stop(&mut child);
+        let _ = stop_group(&mut child, stop_grace);
         return Err(FetchError::Failed("no output from the downloader".into()));
     };
     let (tx, rx) = mpsc::sync_channel::<Result<Event, String>>(QUEUE);
@@ -498,7 +629,7 @@ fn query_with(program: &Path, extra_args: &[&str], req: &Request, timeout: Durat
         }
     });
     if let Err(e) = spawned {
-        stop(&mut child);
+        let _ = stop_group(&mut child, stop_grace);
         return Err(FetchError::Io(e));
     }
     let until = Instant::now() + timeout;
@@ -518,22 +649,25 @@ fn query_with(program: &Path, extra_args: &[&str], req: &Request, timeout: Durat
             Err(mpsc::RecvTimeoutError::Disconnected) => break Err(FetchError::Failed("the downloader stopped without answering".into())),
         }
     };
-    stop(&mut child);
+    if outcome.is_ok() {
+        let _ = finish(&mut child, LINGER, stop_grace);
+    } else {
+        let _ = stop_group(&mut child, stop_grace);
+    }
     outcome
 }
 
-/// Wait at most `grace` for `child` to exit, then stop it.
-fn finish(child: &mut std::process::Child, grace: Duration) -> std::io::Result<std::process::ExitStatus> {
-    let until = Instant::now() + grace;
+/// Wait at most `linger` for `child` to exit on its own, then stop its process group.
+fn finish(child: &mut std::process::Child, linger: Duration, stop_grace: Duration) -> std::io::Result<std::process::ExitStatus> {
+    let until = Instant::now() + linger;
     loop {
         if let Some(status) = child.try_wait()? {
             return Ok(status);
         }
         if Instant::now() >= until {
-            let _ = child.kill();
-            return child.wait();
+            return stop_group(child, stop_grace);
         }
-        std::thread::sleep(Duration::from_millis(50));
+        std::thread::sleep(STOP_POLL);
     }
 }
 

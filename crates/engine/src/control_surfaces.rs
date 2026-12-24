@@ -628,7 +628,12 @@ pub const PROFILES: &[BuiltinProfile] = &[
 ];
 
 fn profiles(_: &mut Session, _: &Value) -> Result<Value> {
-    let list: Vec<Value> = PROFILES.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true})).collect();
+    let embedded = crate::surface_builtin::all();
+    let list: Vec<Value> = PROFILES
+        .iter()
+        .map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true}))
+        .chain(embedded.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": false, "builtin": true})))
+        .collect();
     Ok(json!({"profiles": list}))
 }
 
@@ -719,6 +724,16 @@ pub fn commands() -> Vec<CommandSpec> {
             run_feedback_test,
         ),
         spec("surface.state", "Control Surface State", r#"{"device?":str}"#, run_state),
+        spec("surface.saveProfile", "Save Control Surface Profile", r#"{"device":str,"name":str}"#, crate::surface_edit::cmd_save),
+        spec("surface.deleteProfile", "Delete Control Surface Profile", r#"{"name":str}"#, crate::surface_edit::cmd_delete),
+        spec("surface.export", "Export Control Surface Profile", r#"{"name":str,"path":str}"#, crate::surface_edit::cmd_export),
+        spec("surface.import", "Import Control Surface Profile", r#"{"path":str,"name?":str}"#, crate::surface_edit::cmd_import),
+        spec("surface.undo", "Undo Control Surface Edit", r#"{"device":str}"#, crate::surface_edit::cmd_undo),
+        spec("surface.redo", "Redo Control Surface Edit", r#"{"device":str}"#, crate::surface_edit::cmd_redo),
+        spec("surface.begin", "Begin Editing Control Surface", r#"{"device":str}"#, crate::surface_edit::cmd_begin),
+        spec("surface.end", "End Editing Control Surface", r#"{"device":str}"#, crate::surface_edit::cmd_end),
+        spec("surface.cancelEditing", "Cancel Editing Control Surface", r#"{"device":str}"#, crate::surface_edit::cmd_cancel),
+        spec("surface.bank", "Control Surface Bank", r#"{"device":str,"bank?":int,"step?":int}"#, crate::surface_edit::cmd_bank),
         spec("surface.audit", "Audit Control Surface", r#"{"device?":str}"#, run_audit),
         CommandSpec {
             id: "surface.profile.warnings",

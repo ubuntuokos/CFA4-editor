@@ -153,7 +153,7 @@ def multicam_menu(menu: QMenu, host: MenuHost, picked: list[dict[str, Any]]) -> 
     cameras = [c for c in first.get("cameras") or [] if isinstance(c, dict) and isinstance(c.get("angle"), int)]
     if enabled and cameras:
         sub.addSeparator()
-        mc = first.get("multicam") if isinstance(first.get("multicam"), dict) else {}
+        mc = _v if isinstance(_v := first.get("multicam"), dict) else {}
         clips = [c.get("clip") for c in nests]
         for cam in cameras:
             angle = cam["angle"]

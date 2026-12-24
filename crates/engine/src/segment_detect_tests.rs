@@ -35,6 +35,7 @@ fn make_movie(path: &Path, shots: &[(Generator, i64, bool)]) {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         };
         let item = p.add_item(&format!("shot{k}"), Label::Iris, ItemKind::Media(clip), None);

@@ -6661,6 +6661,7 @@ export.summary	Low	laag
 	{count} variants made	{count} varianten gemaakt
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vul ten minste één rij in: een haak, een oproep tot actie, een verteller, een taal of een beeldverhouding
 	Quick Clip Variants	Varianten van snelle clip
+	UI Font Size	Lettergrootte van de interface
 	Not recommended on this machine.	Niet aanbevolen op deze computer.
 	Preparation needed.	Voorbereiding nodig.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	De VRAMShare-module is geladen, maar het kopiëren tussen de kaarten is niet gecontroleerd: voer de kopieertest uit de handleiding uit.
@@ -6691,3 +6692,67 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	Insert the selected words at the playhead	Geselecteerde woorden invoegen bij de afspeelkop
+	Overwrite with the selected words at the playhead	Bij de afspeelkop overschrijven met de geselecteerde woorden
+	Show Source Transcript (Shift+Z)	Brontranscriptie tonen (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Een subclip wordt in zijn geheel ingevoegd. Open de hoofdclip om woorden te kiezen.
+	Transcribe clip	Clip transcriberen
+	Open a clip in the Source monitor to see its transcript.	Open een clip in de bronmonitor om de transcriptie te zien.
+	Copy Keyframes	Keyframes kopiëren
+	Paste Keyframes	Keyframes plakken
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Geïmporteerd: {imported}, overgeslagen: {skipped} (al aanwezig), geweigerd: {failed}
+	Changed by hand	Handmatig gewijzigd
+	Back to Template Value	Terug naar sjabloonwaarde
+	Changed by hand: {count}	Handmatig gewijzigd: {count}
+	Update From Template	Bijwerken vanuit sjabloon
+	Hand-changed values kept: {count}	Behouden handmatig gewijzigde waarden: {count}
+	Reset to Template Value	Herstellen naar sjabloonwaarde
+	Apply New Version	Nieuwe versie toepassen
+	Track Plane	Vlak volgen
+	Track plane backward and apply	Vlak achteruit volgen en toepassen
+	Track plane forward and apply	Vlak vooruit volgen en toepassen
+	Tracking {done}/{total}	Volgen {done}/{total}
+	Plane applied	Vlak toegepast
+	External source: {summary}	Externe bron: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisie {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Woord voor woord
+	Pop	Pop
+	No reveal	Geen onthulling
+	Yellow badge	Geel label
+	White bubble	Witte ballon
+	Outlined text	Omlijnde tekst
+	In the center	In het midden
+	Near the top	Bij de bovenkant
+	Near the bottom	Bij de onderkant
+	Reveals and Stickers	Onthullingen en stickers
+	Start on the beat	Op de beat starten
+	Reveal Texts	Teksten onthullen
+	Sticker text, e.g. NEW!	Stickertekst, bijv. NIEUW!
+	Add Sticker	Sticker toevoegen
+	{count} texts revealed	{count} teksten onthuld
+	Quick Clip Reveal	Snelle-clip-onthulling
+	Quick Clip Sticker	Snelle-clip-sticker
+	Render previews automatically when idle	Voorbeelden automatisch renderen bij inactiviteit
+	Idle time before automatic rendering	Inactieve tijd vóór automatisch renderen
+	Disk limit for automatic previews	Schijflimiet voor automatische voorbeelden
+	live data	livegegevens
+	Data Source…	Gegevensbron…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Eigenschappen van de geselecteerde grafische cue vullen uit een CSV- of JSON-bestand
+	Data row	Gegevensrij
+	Data files (*.csv *.json)	Gegevensbestanden (*.csv *.json)
+	Data Source	Gegevensbron
+	A change of the file also changes the picture on air	Een wijziging van het bestand verandert ook het beeld in de uitzending
+	Data file	Gegevensbestand
+	Only a graphic made from a template can take data.	Alleen een uit een sjabloon gemaakte grafiek kan gegevens ontvangen.
+	Bind Graphic Data	Gegevens aan grafiek koppelen
+	Read Graphic Data	Grafiekgegevens lezen
+	Review Notes	Revisienotities
+	Add Review Note	Revisienotitie toevoegen
+	List Review Notes	Revisienotities tonen
+	Remove Review Note	Revisienotitie verwijderen
+	Write a note for this range…	Schrijf een notitie bij dit bereik…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Geen revisienotities. Een notitie hoort bij het in/uit-bereik of bij het frame op de afspeelkop.
+	Review notes are not saved with the project.	Revisienotities worden niet met het project opgeslagen.
+	{note} (changed since the note was made)	{note} (gewijzigd sinds de notitie is gemaakt)

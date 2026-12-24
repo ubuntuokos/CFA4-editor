@@ -26,6 +26,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
+    QFileDialog,
     QFormLayout,
     QHBoxLayout,
     QLabel,
@@ -383,6 +384,8 @@ class SequenceProfiles(QDialog):
             ("duplicate", tr("Duplicate"), self.duplicate),
             ("delete", tr("Delete"), self.delete),
             ("apply", tr("Apply to Sequence"), self.apply),
+            ("import", tr("Import…"), self.import_profiles),
+            ("export", tr("Export…"), self.export_profiles),
         ):
             b = QPushButton(label, self)
             b.setObjectName(f"sequenceProfiles.{key}")
@@ -438,6 +441,7 @@ class SequenceProfiles(QDialog):
         self.buttons["duplicate"].setEnabled(bool(p))
         self.buttons["delete"].setEnabled(user)
         self.buttons["apply"].setEnabled(bool(p) and self.has_sequence)
+        self.buttons["export"].setEnabled(any(q.get("builtin") is False for q in self.profiles))
         if not p:
             self.details.setText("")
             return
@@ -532,6 +536,54 @@ class SequenceProfiles(QDialog):
             "sequenceProfiles.apply", {"description": desc}, on_reply=done, on_error=lambda m: self.status(str(m))
         )
 
+    def import_profiles(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, tr("Sequence Profiles"), "", "JSON (*.json)")
+        if not path:
+            return
+
+        def done(r: Any, _b: Any = None) -> None:
+            self.status(import_summary(r))
+            self.fill(r.get("profiles") if isinstance(r, dict) else None)
+
+        # an import never replaces a profile: one that is already there is skipped
+        self.engine.execute(
+            "sequenceProfiles.import",
+            {"path": path, "onConflict": "skip"},
+            on_reply=done,
+            on_error=lambda m: self.status(str(m)),
+        )
+
+    def export_profiles(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(self, tr("Sequence Profiles"), "sequence-profiles.json", "JSON (*.json)")
+        if not path:
+            return
+
+        def done(r: Any, _b: Any = None) -> None:
+            self.status(fmt("Exported to {path}", path=path))
+
+        # the file dialog has already asked about replacing an existing file
+        self.engine.execute(
+            "sequenceProfiles.export",
+            {"path": path, "overwrite": True},
+            on_reply=done,
+            on_error=lambda m: self.status(str(m)),
+        )
+
+
+def import_summary(r: Any) -> str:
+    """The status line after an import, from the engine's ``imported`` / ``skipped`` / ``failed`` lists."""
+
+    def count(key: str) -> int:
+        v = r.get(key) if isinstance(r, dict) else None
+        return len(v) if isinstance(v, list) else 0
+
+    return fmt(
+        "Imported {imported}, skipped {skipped} (already there), refused {failed}",
+        imported=count("imported"),
+        skipped=count("skipped"),
+        failed=count("failed"),
+    )
+
 
 __all__ = [
     "ProfileDraft",
@@ -539,6 +591,7 @@ __all__ = [
     "SequenceProfiles",
     "display_aspect_for",
     "draft_from",
+    "import_summary",
     "pixel_aspect_for",
     "problem",
     "profile_params",

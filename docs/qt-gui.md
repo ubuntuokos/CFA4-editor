@@ -67,7 +67,10 @@ another language is offered only when a translation model is installed (`quickCl
 activity indicator (`quickClip.activity`, its `activity` property) shows TRANSCRIPT while speech is transcribed,
 GENERATING while a narration or dub voice is made, and ERROR (the message as its tooltip) until the next command. The Export step's Variants table makes one
 sequence per row from the clip (hook, call to action, narrator, language, aspect), each queued for export in one undo
-step (`quickClip.variants`); a language is offered only when a translation model is installed. F2's framing is on the Trim step:
+step (`quickClip.variants`); a language is offered only when a translation model is installed. On the Captions step,
+Reveal Texts makes every text of the clip appear word by word, typed, popping or scrambled, starting on the next beat
+(`quickClip.reveal`), and Add Sticker puts a short text on a yellow badge, a white bubble or outlined at the playhead
+(`quickClip.sticker`); both stay ordinary text layers. F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a
@@ -182,6 +185,15 @@ at the source playhead unless a time is given, in media time. A source picture c
 decoder by whole-number decimation, so it is at least the asked size, not exactly it; the
 source sound is the media's own stream as stereo at `sampleRate` (default 48 000).
 
+## Review Notes
+
+Window ▸ Review Notes lists the active sequence's review notes (Tacks, CFA4-FINAL-PLAN F4, W-1):
+a note, question or error on a time range. Add takes the In/Out range, or the frame at the
+playhead. A click goes to the range. A note follows its clip when the clip moves, and is marked
+once the range plays differently. Notes are not markers: they are not saved with the project,
+not exported and not undo steps. Agents use the same commands (`tack.add`, `tack.list`,
+`tack.remove`).
+
 ## Known Qt issues
 
 Checked 2026-10-24 with PySide6 6.10.2, 6.10.3, 6.11.2 and 6.12.0 (offscreen and minimal
@@ -220,7 +232,8 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/control.py` | egui's JSON-lines control channel (`--control`), automation ids |
 | `python/cfa4_qt/crash.py` | never-crash guard for the Python side (log + error window) |
 | `python/cfa4_qt/audio_backend.py`, `media_backends.py` | audio output (QAudioSink), media backend listing |
-| `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | egui's design tokens, CFA4 logo, user desktop entry |
+| `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | the theme (Qt palette and style sheet from the tokens), CFA4 logo, user desktop entry |
+| `python/cfa4_qt/design/` | the design system (CFA4-DESIGN-SYSTEM-001): `primitives.py` raw scales, `tokens.py` semantic colours per theme (Darkest, Dark, Light, CFA4), `qss.py` the style sheet from the tokens, `content.py` / `content_panels.py` colours of content, `contrast.py` the contrast helper; no Qt import except for `QColor` in `Tokens.c()`; a colour literal outside it fails `scripts/ci/check_design_tokens.py` |
 | `python/cfa4_qt/status_bar.py`, `hot_number.py`, `calc.py`, `timecode.py`, `dialogs.py` | shared widgets and helpers |
 | `python/cfa4_qt/credits.py`, `export_summary.py` | About credits, export summary lines |
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |

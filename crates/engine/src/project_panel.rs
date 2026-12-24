@@ -417,6 +417,7 @@ pub fn cell(p: &Project, it: &ProjectItem, column: &str) -> (String, SortKey) {
             None => String::new(),
         }),
         "Proxy" => text(match media {
+            Some(m) if m.proxy_is_stale() => "Out of date".into(),
             Some(m) if m.proxy.is_some() => "Attached".into(),
             Some(_) => "None".into(),
             None => String::new(),
