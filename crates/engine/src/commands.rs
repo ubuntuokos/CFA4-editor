@@ -3627,12 +3627,14 @@ fn build() -> Vec<CommandSpec> {
                 }
                 crate::EffectSel::of(c, &rest, if i > idx { i - 1 } else { i })
             });
+            let (size, at) = (crate::graphic_lines::canvas_of(s, c), s.playhead());
             s.edit_sequence("Remove Effect", |q, _, _| {
                 let (_, it) = q.find_item_mut(c).ok_or(cfa4_edit::EditError::NoItem(c))?;
                 if it.effects.get(idx).and_then(|e| e.def()).is_some_and(|d| d.intrinsic) {
                     return Err(EngineError::Other("intrinsic effects cannot be removed".into()));
                 }
                 if idx < it.effects.len() {
+                    crate::graphic_lines::release_ties_to(it, idx, size, at);
                     it.effects.remove(idx);
                 }
                 Ok(())
@@ -4180,6 +4182,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
+    v.extend(crate::graphic_lines::commands());
     v.extend(crate::credits::commands());
     v.extend(crate::live::commands());
     v.extend(crate::studio::commands());

@@ -6694,3 +6694,13 @@ export.summary	Low	დაბალი
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
 	Analyzing audio…	აუდიოს ანალიზი…
+	Arrow	ისარი
+	Straight	სწორი
+	Elbow	კუთხოვანი
+	Line Width	ხაზის სისქე
+	Start Cap	საწყისი ბოლო
+	End Cap	საბოლოო ბოლო
+	Route	მარშრუტი
+	New Arrow	ახალი ისარი
+	Connect Line	ხაზის მიერთება
+	Disconnect Line	ხაზის გამორთვა

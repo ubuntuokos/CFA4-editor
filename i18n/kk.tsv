@@ -6693,3 +6693,13 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	Arrow	Көрсеткі
+	Straight	Түзу
+	Elbow	Бұрышты
+	Line Width	Сызық қалыңдығы
+	Start Cap	Бастапқы ұшы
+	End Cap	Соңғы ұшы
+	Route	Бағыт
+	New Arrow	Жаңа көрсеткі
+	Connect Line	Сызықты жалғау
+	Disconnect Line	Сызықты ажырату

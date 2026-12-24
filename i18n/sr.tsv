@@ -6691,3 +6691,13 @@ export.summary	Low	низак
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: одступање сата {ppm} ppm, {ms} ms током {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: одступање није стално (око {times} s), па се не исправља аутоматски
 	Analyzing audio…	Анализа звука…
+	Arrow	Стрелица
+	Straight	Права
+	Elbow	Под углом
+	Line Width	Дебљина линије
+	Start Cap	Почетни завршетак
+	End Cap	Крајњи завршетак
+	Route	Путања
+	New Arrow	Нова стрелица
+	Connect Line	Повежи линију
+	Disconnect Line	Одвоји линију

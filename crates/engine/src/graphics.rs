@@ -62,7 +62,7 @@ pub fn target_clip(s: &Session, p: &Value) -> Option<ClipId> {
     seq.video_tracks.iter().rev().filter_map(|tr| tr.item_at(t)).map(|it| it.id).find(|c| is_graphic(s, seq, *c))
 }
 
-fn has_graphic(s: &Session) -> std::result::Result<(), String> {
+pub(crate) fn has_graphic(s: &Session) -> std::result::Result<(), String> {
     has_seq(s)?;
     target_clip(s, &Value::Null).map(|_| ()).ok_or_else(|| "select a graphic clip".into())
 }
@@ -119,7 +119,7 @@ fn listed_layers(s: &Session, clip: ClipId, p: &Value) -> Result<Option<Vec<usiz
 }
 
 /// The `ref` a creating command was given, checked before anything changes.
-fn ref_p<'a>(s: &Session, cmd: &str, p: &'a Value) -> Result<Option<&'a str>> {
+pub(crate) fn ref_p<'a>(s: &Session, cmd: &str, p: &'a Value) -> Result<Option<&'a str>> {
     let Some(v) = p.get("ref").filter(|v| !v.is_null()) else { return Ok(None) };
     let name = v.as_str().filter(|n| !n.is_empty() && n.len() <= 64).ok_or_else(|| bad(cmd, "`ref` must be 1 … 64 bytes of text"))?;
     let Some(refs) = s.layer_refs.as_ref() else { return Err(bad(cmd, "`ref` works only inside `plan.prepare`")) };
@@ -130,7 +130,7 @@ fn ref_p<'a>(s: &Session, cmd: &str, p: &'a Value) -> Result<Option<&'a str>> {
 }
 
 /// What a creating command returns: the clip, the layer's index and uid; records its `ref`.
-fn created(s: &mut Session, clip: ClipId, layer: usize, name: Option<&str>) -> Value {
+pub(crate) fn created(s: &mut Session, clip: ClipId, layer: usize, name: Option<&str>) -> Value {
     let uid = s
         .active_sequence()
         .and_then(|q| q.find_item(clip))
@@ -160,7 +160,7 @@ pub(crate) fn graphic_source(p: &mut cfa4_project::Project, w: u32, h: u32, rate
 
 /// Place a new graphic clip holding `layer` at the playhead: on the first video track above the
 /// topmost clip at the playhead that is free for the duration (a track is added if needed).
-fn new_graphic_clip(s: &mut Session, cmd: &str, layer: cfa4_project::EffectInstance, name: &str, p: &Value) -> Result<ClipId> {
+pub(crate) fn new_graphic_clip(s: &mut Session, cmd: &str, layer: cfa4_project::EffectInstance, name: &str, p: &Value) -> Result<ClipId> {
     let mut layer = layer;
     layer.layer.get_or_insert_with(Default::default).uid = 1;
     let seconds = f64_p(p, "seconds").unwrap_or(5.0).max(0.01);
@@ -237,7 +237,7 @@ pub(crate) fn place_video_clip(
 }
 
 /// Add a layer to an existing graphic clip; returns the new layer index.
-fn add_layer(s: &mut Session, clip: ClipId, mut layer: cfa4_project::EffectInstance) -> Result<usize> {
+pub(crate) fn add_layer(s: &mut Session, clip: ClipId, mut layer: cfa4_project::EffectInstance) -> Result<usize> {
     let frame = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
     cfa4_project::resolve_auto_points(&mut layer, frame, frame);
     s.edit_sequence("Add Graphic Layer", |q, _, st| {
@@ -315,6 +315,8 @@ pub(crate) fn choice_opts(id: &str) -> &'static [&'static str] {
         "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
         "shape" => SHAPE_OPTS,
         "fit" => graphic::FIT_OPTS,
+        "start_cap" | "end_cap" => graphic::LINE_CAP_OPTS,
+        "route" => graphic::LINE_ROUTE_OPTS,
         _ => &[],
     }
 }
@@ -563,6 +565,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 "scale": sp.transform.scale.y * 100.0,
                 "scaleWidth": sp.transform.scale.x * 100.0,
                 "uid": extra.map_or(0, |x| x.uid),
+                "connect": extra.and_then(|x| x.connect.as_ref()).map(|c| serde_json::to_value(c).unwrap_or_default()),
                 "group": group,
                 "depth": sp.depth,
                 "pin": extra.and_then(|x| x.pin.as_ref()).map(|p| serde_json::to_value(p).unwrap_or_default()),
@@ -1210,7 +1213,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Shape",
             &[],
             None,
-            r#"{"shape":"rectangle|ellipse|polygon|path","position":[x,y]? (the shape's centre),"size":[w,h]=[400,200],"points":[[x,y],…]?,"clip":id? (add the shape to this graphic),"ref":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
+            r#"{"shape":"rectangle|ellipse|polygon|path|line" (arrows and connectors: graphics.newLine),"position":[x,y]? (the shape's centre),"size":[w,h]=[400,200],"points":[[x,y],…]?,"clip":id? (add the shape to this graphic),"ref":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
             has_seq,
             |s, p| {
                 let shape = str_p(p, "shape").unwrap_or("rectangle").to_ascii_lowercase();
@@ -1228,6 +1231,9 @@ pub fn commands() -> Vec<CommandSpec> {
                     .unwrap_or_default();
                 if k == 3 && points.len() < 3 {
                     return Err(bad("graphics.newShape", "a path needs at least 3 points"));
+                }
+                if k == graphic::SHAPE_LINE && !points.is_empty() && !(2..=graphic::LINE_MAX_POINTS).contains(&points.len()) {
+                    return Err(bad("graphics.newShape", "a line takes 2 to 64 points"));
                 }
                 let layer = new_shape_layer(k, pos, size, points);
                 let layer_ref = ref_p(s, "graphics.newShape", p)?;
@@ -1347,8 +1353,10 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("graphics.deleteLayer", "Delete Graphic Layer", &[], None, r#"{"clip":id?,"layer":n?,"uid":uid?}"#, has_graphic, |s, p| {
             let clip = target_clip(s, p).ok_or_else(|| bad("graphics.deleteLayer", "no graphic clip"))?;
             let (_, ei) = layer_effect_index(s, clip, p)?;
+            let (size, at) = (crate::graphic_lines::canvas_of(s, clip), s.playhead());
             s.edit_sequence("Delete Graphic Layer", |q, _, st| {
                 let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                crate::graphic_lines::release_ties_to(it, ei, size, at);
                 it.effects.remove(ei);
                 st.graphic_layers.clear();
                 Ok(())

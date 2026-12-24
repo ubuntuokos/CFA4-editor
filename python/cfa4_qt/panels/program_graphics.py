@@ -221,6 +221,10 @@ class Layer:
         self.local = [_num(x) for x in lb]
         self.text = d.get("text") if isinstance(d.get("text"), dict) else None
         self.shape = d.get("shape") if isinstance(d.get("shape"), dict) else None
+        self.uid = d.get("uid")
+        line = (self.shape or {}).get("line")
+        self.line = line if isinstance(line, dict) else None
+        self.boxed = not (d.get("group") or d.get("camera"))
         self.position = _pt(d.get("position"))
         self.anchor = _pt(d.get("anchor"))
         sc = d.get("scale") if isinstance(d.get("scale"), list) and len(d["scale"]) == 2 else [100, 100]
@@ -232,6 +236,13 @@ class Layer:
     def quad(self) -> list[QPointF]:
         x0, y0, x1, y1 = self.local
         return [self.map(x0, y0), self.map(x1, y0), self.map(x1, y1), self.map(x0, y1)]
+
+    def line_ends(self) -> list[QPointF]:
+        """A line's two ends on screen (none for any other layer)."""
+        ends = (self.line or {}).get("ends")
+        if not isinstance(ends, list) or len(ends) != 2 or not all(isinstance(e, list) for e in ends):
+            return []
+        return [self.map(_num(e[0]), _num(e[1])) for e in ends]
 
     def screen_scale(self) -> float:
         t = self.to_screen
@@ -824,6 +835,11 @@ class GraphicsTools:
             p.setPen(QPen(accent, 1))
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawPolygon(QPolygonF(q))
+            if v.line is not None:  # a line is shaped by its ends, not its box
+                p.setBrush(white)
+                for end in v.line_ends():
+                    p.drawEllipse(end, 4.5, 4.5)
+                continue
             overflow = v.paragraph() and bool((v.text or {}).get("overflow"))
             for n, c in enumerate(q):
                 r = QRectF(c.x() - 3.5, c.y() - 3.5, 7, 7)
@@ -965,6 +981,12 @@ class GraphicsTools:
         # Selection: the selected layers' anchor point, handles, corner circles; then any layer
         sel = self.selected()
         for v in sel:
+            for n, end in enumerate(v.line_ends()):
+                if _len(end - at) <= HANDLE_GRAB:
+                    self.drag = {"kind": "lineEnd", "n": n, "view": v, "start": at, "cur": None}
+                    return True
+        sel = [v for v in sel if v.line is None]  # a line has no anchor or box handles
+        for v in sel:
             if _len(v.anchor_screen() - at) <= HANDLE_GRAB:
                 self.drag = {"kind": "anchor", "view": v, "start": at, "cur": None}
                 return True
@@ -979,6 +1001,7 @@ class GraphicsTools:
                 if _len(c - at) <= CORNER_GRAB:
                     self.drag = {"kind": "corner", "n": n, "view": v, "start": at, "cur": None}
                     return True
+        sel = self.selected()
         v = next((x for x in self.layers() if x.hit(at)), None)
         if v is not None:
             if not any(s.clip == v.clip and s.layer == v.layer for s in sel):
@@ -1030,6 +1053,8 @@ class GraphicsTools:
             delta = _linear_inverse(v.canvas_to_screen, d.get("off", cur - d["start"]))
             send("graphics.set", {"clip": v.clip, "layer": v.layer, "shown": True,
                                   "props": {"position": [v.position.x() + delta.x(), v.position.y() + delta.y()]}})
+        elif kind == "lineEnd" and moved and v is not None:
+            self._drop_line_end(v, d["n"], cur)
         elif kind == "move" and v is not None:
             send("graphics.selectLayer", {"clip": v.clip, "layers": [v.layer]})
         elif kind == "handle" and moved and v is not None:
@@ -1071,6 +1096,19 @@ class GraphicsTools:
                 self.new_text(d["start"], cur if moved and self.tool == "type" else None)
         self.overlay.view.update()
         return True
+
+    def _drop_line_end(self, v: Layer, n: int, at: QPointF) -> None:
+        """An end dropped on another layer follows it; dropped elsewhere it stays there."""
+        key = ("from", "to")[n]
+        target = next((x for x in self.layers() if x.clip == v.clip and x.line is None and x.boxed and x.uid and x.hit(at)), None)
+        if target is not None:
+            self.overlay.send("graphics.connect", {"clip": v.clip, "layer": v.layer, key: target.uid})
+            return
+        inverse, ok = v.canvas_to_screen.inverted()
+        if ok:
+            c = inverse.map(at)
+            end = ("start", "end")[n]
+            self.overlay.send("graphics.disconnect", {"clip": v.clip, "layer": v.layer, "end": end, "point": [c.x(), c.y()]})
 
     def _pen_click(self, at: QPointF) -> None:
         target = self.canvas_target()

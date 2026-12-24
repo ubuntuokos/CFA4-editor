@@ -6698,3 +6698,13 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+	Arrow	Flecha
+	Straight	Recta
+	Elbow	En ángulo
+	Line Width	Grosor de línea
+	Start Cap	Remate inicial
+	End Cap	Remate final
+	Route	Recorrido
+	New Arrow	Nueva flecha
+	Connect Line	Conectar línea
+	Disconnect Line	Desconectar línea

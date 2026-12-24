@@ -49,11 +49,47 @@ pub struct LayerExtra {
     /// transform and opacity apply on top of the layer's own, and its stagger delays the layer.
     #[serde(skip_serializing_if = "is_zero")]
     pub group: u64,
+    /// The layers a line's ends are tied to (CFA4-EXPLAINER-VIDEO-001 EX-1).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub connect: Option<Connector>,
+}
+
+/// A line's ties: each end may follow a layer of the same graphic.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Connector {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<LineEnd>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<LineEnd>,
+}
+
+impl Connector {
+    pub fn any(&self) -> bool {
+        self.from.is_some() || self.to.is_some()
+    }
+}
+
+/// One tied end: the target layer and the edge of its box.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LineEnd {
+    pub uid: u64,
+    /// Index into [`LINE_SIDE_OPTS`] (0 = the nearest edge).
+    #[serde(skip_serializing_if = "is_zero_side")]
+    pub side: u32,
+}
+
+/// Where on the target's box a line end sits (the middle of that edge).
+pub const LINE_SIDE_OPTS: &[&str] = &["Auto", "Left", "Top", "Right", "Bottom"];
+
+fn is_zero_side(v: &u32) -> bool {
+    *v == 0
 }
 
 impl LayerExtra {
     pub fn is_empty(&self) -> bool {
-        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0
+        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0 && self.connect.is_none()
     }
 }
 

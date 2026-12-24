@@ -77,6 +77,12 @@ CHOICE_NAMES = (
     N_("Ellipse"),
     N_("Polygon"),
     N_("Path"),
+    N_("Line"),
+    N_("None"),
+    N_("Arrow"),
+    N_("Circle"),
+    N_("Straight"),
+    N_("Elbow"),
     N_("Solid"),
     N_("Linear Gradient"),
     N_("Outer"),
@@ -160,6 +166,10 @@ def paint_glyph(p: QPainter, r: QRectF, how: str, c: QColor) -> None:
             xa = cx - w / 2 if how == "pc" else x1 - w if how == "pr" else x0
             p.drawLine(QPointF(xa, y), QPointF(xa + w, y))
     p.restore()
+
+
+# the index of the open line in the engine's shape names
+SHAPE_LINE = 4
 
 
 class GlyphButton(QToolButton):
@@ -593,6 +603,7 @@ class GraphicEditor(QWidget):
             data.get("pin") is not None,
             flags,
             (params.get("fill_kind") or {}).get("value"),
+            (params.get("shape") or {}).get("value"),
             len(self.fonts),
         )
         if shape != self._shape:
@@ -768,6 +779,13 @@ class GraphicEditor(QWidget):
 
         self._updaters.append(update)
 
+    def _line(self) -> None:
+        self.number(tr("Line Width"), "line_width", 0.25, 0, 1000, 1, "")
+        for label, pid, options in ((tr("Start Cap"), "start_cap", "lineCaps"), (tr("End Cap"), "end_cap", "lineCaps"), (tr("Route"), "route", "lineRoutes")):
+            row = self._row(label)
+            self.choice(row, pid, [str(x) for x in self.data.get(options) or []], 120)
+            row.addStretch(1)
+
     def _build(self) -> None:
         self._clear()
         self._labels = []
@@ -820,9 +838,12 @@ class GraphicEditor(QWidget):
             row = self._row(tr("Shape"))
             self.choice(row, "shape", [str(x) for x in d.get("shapes") or []], 120)
             row.addStretch(1)
-            self.point(tr("Size"), "size")
-            self.number(tr("Corner Radius"), "corner_radius", 0.5, 0, 10_000, 0, "")
-            self.number(tr("Polygon Sides"), "sides", 0.05, 3, 64, 0, "")
+            if self.param("shape") == SHAPE_LINE:
+                self._line()
+            else:
+                self.point(tr("Size"), "size")
+                self.number(tr("Corner Radius"), "corner_radius", 0.5, 0, 10_000, 0, "")
+                self.number(tr("Polygon Sides"), "sides", 0.05, 3, 64, 0, "")
         if d.get("kind") == "media" and self._section("Media")[0]:
             self._media()
         if d.get("kind") == "group":
@@ -886,6 +907,7 @@ class GraphicEditor(QWidget):
             tr("New Ellipse"),
             lambda: self.panel.send("graphics.newShape", {"clip": clip, "shape": "ellipse", "size": [200, 200]}),
         )
+        tool("graphics.NewArrow", "↗", tr("New Arrow"), lambda: self.panel.send("graphics.newLine", {"clip": clip, "endCap": "arrow"}))
         tool(
             "graphics.NewMediaLayer",
             "▣",

@@ -6698,3 +6698,13 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	Arrow	Pfeil
+	Straight	Gerade
+	Elbow	Winklig
+	Line Width	Linienstärke
+	Start Cap	Anfangsende
+	End Cap	Endende
+	Route	Verlauf
+	New Arrow	Neuer Pfeil
+	Connect Line	Linie verbinden
+	Disconnect Line	Linie trennen

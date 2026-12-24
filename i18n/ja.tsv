@@ -6700,3 +6700,13 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	Arrow	矢印
+	Straight	直線
+	Elbow	カギ線
+	Line Width	線の太さ
+	Start Cap	始点の形
+	End Cap	終点の形
+	Route	経路
+	New Arrow	新規矢印
+	Connect Line	線を接続
+	Disconnect Line	線の接続を解除

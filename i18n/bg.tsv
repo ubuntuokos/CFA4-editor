@@ -6694,3 +6694,13 @@ export.summary	Low	ниско
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: отклонение на часовника {ppm} ppm, {ms} ms за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
 	Analyzing audio…	Анализиране на звука…
+	Arrow	Стрелка
+	Straight	Права
+	Elbow	Чупка
+	Line Width	Дебелина на линията
+	Start Cap	Начален накрайник
+	End Cap	Краен накрайник
+	Route	Трасе
+	New Arrow	Нова стрелка
+	Connect Line	Свързване на линия
+	Disconnect Line	Разкачване на линия

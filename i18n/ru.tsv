@@ -6674,3 +6674,13 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	Arrow	Стрелка
+	Straight	Прямая
+	Elbow	Ломаная
+	Line Width	Толщина линии
+	Start Cap	Начальный наконечник
+	End Cap	Конечный наконечник
+	Route	Маршрут
+	New Arrow	Новая стрелка
+	Connect Line	Присоединить линию
+	Disconnect Line	Отсоединить линию
