@@ -93,6 +93,7 @@
 	Clear Selected Marker	Ausgewählten Marker entfernen
 	Clip	Clip
 	Cloner…	Klonierer…
+	Particle Emitter…	Partikelemitter…
 	Close	Schließen
 	Close All Other Projects	Alle anderen Projekte schließen
 	Close All Projects	Alle Projekte schließen
@@ -4235,6 +4236,11 @@
 	Velocity Random	Zufällige Geschwindigkeit
 	Gravity	Schwerkraft
 	Particle Size	Partikelgröße
+	Wind	Wind
+	Size at End of Life	Größe am Lebensende
+	Change Color Over Life	Farbe über die Lebensdauer ändern
+	Sprite	Sprite
+	Point	Punkt
 	Keyhole	Schlüsselloch
 	Burn Away	Wegbrennen
 	Burn Size	Brandgröße

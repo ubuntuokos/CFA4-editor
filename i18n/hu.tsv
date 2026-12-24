@@ -115,6 +115,7 @@
 	Clear Selected Marker	Kijelölt jelölő törlése
 	Clip	Klip
 	Cloner…	Klónozó…
+	Particle Emitter…	Részecske-kibocsátó…
 	Close	Bezárás
 	Close All Other Projects	Minden más projekt bezárása
 	Close All Projects	Minden projekt bezárása
@@ -4261,6 +4262,11 @@ export.summary	Low	alacsony
 	Velocity Random	Sebesség véletlenszerűsége
 	Gravity	Gravitáció
 	Particle Size	Részecskeméret
+	Wind	Szél
+	Size at End of Life	Méret az élettartam végén
+	Change Color Over Life	Szín változtatása az élettartam alatt
+	Sprite	Sprite
+	Point	Pont
 	Keyhole	Kulcslyuk
 	Burn Away	Kiégés
 	Burn Size	Égés mérete

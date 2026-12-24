@@ -1378,12 +1378,65 @@ fn particles_are_a_pure_function_of_time() {
     assert!(alone.px.chunks(4).any(|p| p[3] > 0.5), "the particles stay opaque");
 }
 
+/// N-7: the new controls. The defaults keep the old look (constant size and colour, no wind).
+#[test]
+fn particles_basic_emitter_controls() {
+    let img = solid(96, 64, [0.0, 0.0, 0.0]);
+    let mut e = inst("particles");
+    set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(48.0, 32.0)));
+    set(&mut e, "composite", ParamValue::Bool(false));
+    setf(&mut e, "gravity", 0.0);
+    setf(&mut e, "speed", 0.0);
+    setf(&mut e, "spread", 0.0);
+    setf(&mut e, "rate", 2.0);
+    setf(&mut e, "life", 4.0);
+    setf(&mut e, "size", 20.0);
+    let at = |e: &EffectInstance| run("particles", e, &img, &FxCtx { seconds: 1.25, ..cx() });
+    let lit = |o: &Image| o.px.chunks(4).filter(|p| p[3] > 0.0).count();
+    // standing still: births at 0, 0.5 and 1 s, so stacked sprites of 20 px
+    let steady = lit(&at(&e));
+    assert!(steady > 250, "{steady}");
+    // the same emitter, but the sprite shrinks to nothing: smaller at 1 s of a 4 s life
+    setf(&mut e, "size_end", 0.0);
+    assert!(lit(&at(&e)) < steady);
+    setf(&mut e, "size_end", 100.0);
+    // a point is one dot, wherever the size is set
+    set(&mut e, "shape", ParamValue::Choice(1));
+    let dots = lit(&at(&e));
+    assert!((1..=9).contains(&dots), "{dots}");
+    set(&mut e, "shape", ParamValue::Choice(0));
+    // colour over life: the end colour only counts when it is switched on
+    let before = at(&e);
+    set(&mut e, "color_end", ParamValue::Color([0.0, 0.0, 1.0, 1.0]));
+    assert_eq!(max_diff(&before, &at(&e)), 0.0);
+    set(&mut e, "use_end_color", ParamValue::Bool(true));
+    let after = at(&e);
+    assert!(max_diff(&before, &after) > 0.01);
+    let c = after.get(48, 32);
+    assert!(c[2] > before.get(48, 32)[2], "bluer than before: {c:?}");
+    // wind pushes sideways: the centre of mass moves right
+    let centre = |o: &Image| -> f32 {
+        let (mut sum, mut n) = (0.0f32, 0.0f32);
+        for y in 0..o.h {
+            for x in 0..o.w {
+                let a = o.get(x, y)[3];
+                sum += a * x as f32;
+                n += a;
+            }
+        }
+        sum / n.max(1e-6)
+    };
+    let still = centre(&at(&e));
+    setf(&mut e, "wind", 100.0);
+    assert!(centre(&at(&e)) > still + 5.0);
+}
+
 #[test]
 fn particles_survive_hostile_values() {
     let img = picture(16, 12);
     let mut e = inst("particles");
     for v in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -1e9, 1e9] {
-        for k in ["rate", "life", "direction", "spread", "speed", "speed_random", "gravity", "size", "seed"] {
+        for k in ["rate", "life", "direction", "spread", "speed", "speed_random", "gravity", "wind", "size", "size_end", "seed"] {
             setf(&mut e, k, v);
         }
         set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(v, v)));

@@ -65,6 +65,7 @@ pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_merge;
+pub mod particle_emitter;
 pub use graphic_merge::manual_of as graphic_manual_of;
 mod graphic_frames;
 pub mod graphic_templates;
@@ -1953,6 +1954,8 @@ mod otio_size_tests;
 mod panels_tests;
 #[cfg(test)]
 mod par_tests;
+#[cfg(test)]
+mod particle_emitter_tests;
 #[cfg(test)]
 mod paste_media_tests;
 #[cfg(test)]

@@ -12,6 +12,7 @@
 //!
 //! - [`repeater`]: the Cloner, `count` copies placed by a layout (line, grid, circle) with compounding steps.
 //! - [`effector`]: field/falloff weights (linear, radial, index, repeatable random) that change those copies.
+//! - [`particles`]: the basic particle emitter (N-7): seeded, closed-form in time, size and colour curves.
 //! - [`trim`]: trim path, a start/end/offset window on a [`MotionPath`], wrapping on closed paths.
 //!
 //! Nothing here reads files, uses the clock or a random generator, so every machine computes the same
@@ -22,6 +23,7 @@
 pub mod effector;
 pub mod error;
 pub mod limits;
+pub mod particles;
 pub mod path;
 pub mod repeater;
 pub mod stagger;
@@ -29,6 +31,7 @@ pub mod trim;
 
 pub use effector::{Delta, Effector, Falloff, Field, phase_at};
 pub use error::MotionError;
+pub use particles::{Emitter as ParticleEmitter, Particle, Shape as ParticleShape};
 pub use path::{BakedKey, MotionPath, PathEase, Waypoint};
 pub use repeater::{Instance, Layout, Repeater};
 pub use stagger::{StaggerOrder, unit_progress, unit_rank};
