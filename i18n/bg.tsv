@@ -6518,6 +6518,7 @@ export.summary	Low	ниско
 	Object	Обект
 	Pause	Пауза
 	Resume	Продължи
+	This job cannot be paused.	Тази задача не може да бъде поставена на пауза.
 	Skill	Умение
 	Step	Стъпка
 	Apply this edit plan?	Да се приложи ли този план за редакция?

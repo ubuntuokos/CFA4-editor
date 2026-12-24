@@ -6520,6 +6520,7 @@
 	Object	Objet
 	Pause	Mettre en pause
 	Resume	Reprendre
+	This job cannot be paused.	Cette tâche ne peut pas être mise en pause.
 	Skill	Compétence
 	Step	Étape
 	Apply this edit plan?	Appliquer ce plan de montage ?

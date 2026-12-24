@@ -6525,6 +6525,7 @@
 	Object	オブジェクト
 	Pause	一時停止
 	Resume	再開
+	This job cannot be paused.	このジョブは一時停止できません。
 	Skill	スキル
 	Step	ステップ
 	Apply this edit plan?	この編集プランを適用しますか？

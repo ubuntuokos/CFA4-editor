@@ -6517,6 +6517,7 @@ export.summary	Low	lav
 	Object	Objekt
 	Pause	Pause afspilning
 	Resume	Fortsæt
+	This job cannot be paused.	Dette job kan ikke sættes på pause.
 	Skill	Færdighed
 	Step	Trin
 	Apply this edit plan?	Anvend denne redigeringsplan?

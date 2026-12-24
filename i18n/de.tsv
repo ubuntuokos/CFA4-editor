@@ -6523,6 +6523,7 @@
 	Object	Objekt
 	Pause	Pausieren
 	Resume	Fortsetzen
+	This job cannot be paused.	Dieser Auftrag kann nicht pausiert werden.
 	Skill	Fertigkeit
 	Step	Schritt
 	Apply this edit plan?	Diesen Schnittplan anwenden?

@@ -6497,6 +6497,7 @@
 	Object	对象
 	Pause	暂停
 	Resume	继续
+	This job cannot be paused.	此任务无法暂停。
 	Skill	技能
 	Step	步骤
 	Apply this edit plan?	要应用此编辑计划吗？

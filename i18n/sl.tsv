@@ -6518,6 +6518,7 @@ export.summary	Low	nizka
 	Object	Predmet
 	Pause	Začasno ustavi
 	Resume	Nadaljuj
+	This job cannot be paused.	Tega opravila ni mogoče začasno ustaviti.
 	Skill	Veščina
 	Step	Korak
 	Apply this edit plan?	Uveljavim ta načrt montaže?
