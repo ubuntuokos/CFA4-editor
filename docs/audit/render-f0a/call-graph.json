@@ -1621,6 +1621,13 @@
   },
   {
    "class": "colour",
+   "crate": "cfa4-frame",
+   "kind": "enum",
+   "module": "side.rs",
+   "name": "DynamicHdr"
+  },
+  {
+   "class": "colour",
    "crate": "cfa4-gpu",
    "kind": "struct",
    "module": "lut.rs",
