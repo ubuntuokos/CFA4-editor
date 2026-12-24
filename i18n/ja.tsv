@@ -6769,3 +6769,6 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
 	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
 	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	ペンでここに描いてテストします。
+	Copy the report	レポートをコピー

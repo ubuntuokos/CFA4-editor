@@ -6759,3 +6759,6 @@ export.summary	Low	低
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	沒有審閱備註。備註屬於入點與出點之間的範圍，或播放指示器處的影格。
 	Review notes are not saved with the project.	審閱備註不會隨專案儲存。
 	{note} (changed since the note was made)	{note}（新增備註後內容已變更）
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	請用筆在此處書寫以進行測試。
+	Copy the report	複製報告

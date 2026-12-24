@@ -6763,3 +6763,6 @@ export.summary	Low	nizka
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ni opomb pregleda. Opomba se nanaša na obseg med vhodno in izhodno točko ali na sličico pri predvajalni glavi.
 	Review notes are not saved with the project.	Opombe pregleda se ne shranijo s projektom.
 	{note} (changed since the note was made)	{note} (spremenjeno od nastanka opombe)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Za preizkus tukaj rišite s peresom.
+	Copy the report	Kopiraj poročilo

@@ -30,6 +30,7 @@ from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from .. import drawing_tablet_catalog, theme
 from ..i18n import N_, fmt, tr
+from ..pen_test import PenTestWidget
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, SETTINGS, DeviceEntry, DevicePage, rows_widget
 from .settings_cameras import CAMERAS_PAGE
 from .settings_devices import LOG_LINES
@@ -229,7 +230,7 @@ class TabletPages(QObject):
 
     def _tab(self, key: str, e: DeviceEntry, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
         if key == "diagnostics":
-            return label(parent, "\n".join(self.log) or tr("Nothing to report."), "settings.tablets.log")
+            return self._diagnostics(parent, label)
         if key == "drivers":
             return self._drivers(parent, label)
         t = next((x for x in self.tablets or [] if x.id == e.id), None)
@@ -254,6 +255,16 @@ class TabletPages(QObject):
             return box
         return label(parent, tr("The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here."), dim=True)
 
+
+    def _diagnostics(self, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
+        """The log and the live pen test (CFA4-DIGITAL-DRAWING-001 D2, plan 6.1)."""
+        box = QWidget(parent)
+        col = QVBoxLayout(box)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.addWidget(label(box, "\n".join(self.log) or tr("Nothing to report."), "settings.tablets.log"))
+        devices = [f"{f.usb_id if f.vendor_id is not None else 'unknown id'} {f.driver or 'no driver'}".strip() for f in self.sysfs]
+        col.addWidget(PenTestWidget(box, devices))
+        return box
 
     def _drivers(self, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
         """The research catalog (CFA4-DIGITAL-DRAWING-001 D2, plan 6.1): name, package, licence and the

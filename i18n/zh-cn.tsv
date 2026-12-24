@@ -6740,3 +6740,6 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	没有审阅备注。备注属于入点与出点之间的范围，或播放指示器处的帧。
 	Review notes are not saved with the project.	审阅备注不会随项目保存。
 	{note} (changed since the note was made)	{note}（添加备注后内容已更改）
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	请用笔在此处书写以进行测试。
+	Copy the report	复制报告

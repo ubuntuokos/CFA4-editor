@@ -6760,3 +6760,6 @@ export.summary	Low	niska
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Brak uwag z przeglądu. Uwaga dotyczy zakresu od punktu wejścia do wyjścia albo klatki przy głowicy odtwarzania.
 	Review notes are not saved with the project.	Uwagi z przeglądu nie są zapisywane z projektem.
 	{note} (changed since the note was made)	{note} (zmienione od czasu dodania uwagi)
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Narysuj tutaj piórkiem, aby je przetestować.
+	Copy the report	Kopiuj raport
