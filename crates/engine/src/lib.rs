@@ -146,6 +146,7 @@ mod smart_render;
 pub mod social;
 pub mod source_monitor;
 pub mod spectrogram;
+pub mod stabilizer_analyze;
 pub mod studio;
 pub mod styles;
 pub mod surface_feedback;
@@ -1966,6 +1967,8 @@ mod social_tests;
 mod spectrogram_tests;
 #[cfg(test)]
 mod split_edit_ripple_trim_tests;
+#[cfg(test)]
+mod stabilizer_analyze_tests;
 #[cfg(test)]
 mod stored_paths_tests;
 #[cfg(test)]

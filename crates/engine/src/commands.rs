@@ -4213,6 +4213,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::track_apply::commands());
     v.extend(crate::objects::commands());
     v.extend(crate::objects_track::commands());
+    v.extend(crate::stabilizer_analyze::commands());
     v.extend(crate::plane_track::commands());
     v.extend(crate::scene3d::commands());
     v.extend(crate::route_cmd::commands());
