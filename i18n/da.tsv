@@ -6693,3 +6693,6 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+	Stopped with the engine	Stoppet sammen med motoren
+	No finished tasks yet.	Ingen afsluttede opgaver endnu.
+	{n} unreadable records left out	{n} ulæselige poster udeladt

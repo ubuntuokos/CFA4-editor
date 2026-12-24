@@ -1960,6 +1960,8 @@ fn build() -> Vec<CommandSpec> {
         query!("jobs.list", "List Jobs", "{}", |s, _| Ok(Value::Array(s.jobs.iter().map(|j| crate::export_tools::job_json(s, j)).collect()))),
         // ACS-6: the CFA4 task queue the heavy work goes through (state, request, why it waits)
         query!("tasks.list", "List Tasks", "{}", |s, _| Ok(s.tasks.to_json())),
+        // CFA4-TASK-CONTROL-CENTER-001 T2: the ended tasks of this and earlier sessions, read only
+        query!("tasks.history", "Task History", r#"{"limit":u64=100,"before":{updatedUs,session,id}?}"#, crate::task_history::history),
         // ACS-5: the user's decision on a task that has not started, e.g. after a missed start
         cmd!("tasks.decide", "Decide on a Task", [], None, r#"{"id":str,"action":"runNow|nextSlot|cancel"}"#, always, |s, p| {
             let id = str_p(p, "id").ok_or_else(|| bad("tasks.decide", "need `id`"))?;

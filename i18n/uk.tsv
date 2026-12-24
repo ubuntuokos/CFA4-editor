@@ -6674,3 +6674,6 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+	Stopped with the engine	Зупинено разом із рушієм
+	No finished tasks yet.	Завершених завдань ще немає.
+	{n} unreadable records left out	Пропущено нечитабельних записів: {n}

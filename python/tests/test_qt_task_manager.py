@@ -199,3 +199,40 @@ def test_a_job_the_engine_can_hold_gets_a_pause_and_a_resume_button(app: Any) ->
         assert button is not None, name
         button.click()
     assert sent == [("render.pause", {"job": 1}), ("render.resume", {"job": 2})]
+
+
+def test_history_is_read_only_when_opened_and_says_when_it_is_not_available(app: Any) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    panel.resize(800, 400)
+    panel.show()
+    panel.watch(True)
+    history = panel.groups["history"]
+    assert not history.isExpanded()
+    assert "tasks.history" not in [c for c, *_ in engine.pending], "collapsed: not read"
+    assert ("taskManager.group.history", "collapsed") in [(p[0], p[2]) for p in panel.tree.automation_parts()]
+    history.setExpanded(True)
+    assert [p for c, p, *_ in engine.pending if c == "tasks.history"] == [{"limit": tm.HISTORY_ROWS}]
+    reply = {
+        "entries": [
+            {"id": "job-1", "session": "7-1", "state": "interrupted", "name": "Proxy", "error": None, "updatedAt": 1_700_000_000_000},
+            {"id": "job-2", "session": "7-1", "state": "failed", "name": None, "error": "disk full", "updatedAt": 0},
+        ],
+        "skipped": 1,
+    }
+    engine.take("tasks.history")[0](reply, None)
+    assert [child(history, i).text(0) for i in range(history.childCount())] == ["Proxy", "job-2", "1 unreadable records left out"]
+    assert child(history, 0).text(1) == "Stopped with the engine"
+    assert child(history, 1).text(2).endswith("disk full")
+    assert panel.tree.itemWidget(child(history, 0), tm.ACTION_COL) is None, "history offers nothing to run"
+
+    panel._read_history()
+    engine.take("tasks.history")[1]("the task history is not available")
+    assert history.childCount() == 1 and child(history, 0).text(0).startswith("Not available:")
+    panel.watch(False)
+    panel.close()
+
+
+def test_history_rows_from_hostile_replies() -> None:
+    for bad in (None, 3, "x", {"entries": "no", "skipped": "nan"}, {"entries": [None, 1]}):
+        assert [r["id"] for r in tm.history_rows(bad)] == ["none"]

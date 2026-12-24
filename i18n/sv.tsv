@@ -6693,3 +6693,6 @@ export.summary	Low	låg
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klockdrift {ppm} ppm, {ms} ms över {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
 	Analyzing audio…	Analyserar ljud…
+	Stopped with the engine	Stoppad tillsammans med motorn
+	No finished tasks yet.	Inga avslutade uppgifter ännu.
+	{n} unreadable records left out	{n} oläsbara poster utelämnade
