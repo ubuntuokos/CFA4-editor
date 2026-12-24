@@ -6874,3 +6874,11 @@ export.summary	Low	thấp
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: cũng sửa độ nghiêng và độ trôi của zoom.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: sửa chuyển động xoay của toàn bộ máy quay. Phù hợp với hầu hết cảnh quay cầm tay.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: uốn cong hình ảnh để loại bỏ cả rung do thị sai. Chậm nhất; cần cảnh quay dài, theo dõi được.
+	Validate…	Kiểm tra hợp lệ…
+	3D Asset Check	Kiểm tra tài nguyên 3D
+	Skeleton:	Bộ xương:
+	Check results:	Kết quả kiểm tra:
+	Save Report…	Lưu báo cáo…
+	Not verifiable	Không thể xác minh
+	Check error	Lỗi kiểm tra
+	The report was saved.	Đã lưu báo cáo.

@@ -6819,3 +6819,11 @@ export.summary	Low	తక్కువ
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: వంపును, జూమ్ డ్రిఫ్ట్‌ను కూడా సరిచేస్తుంది.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: కెమెరా మొత్తం తిరగడాన్ని సరిచేస్తుంది. చాలా చేతితో తీసిన షాట్‌లకు మంచిది.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: పారలాక్స్ వణుకును కూడా తొలగించడానికి చిత్రాన్ని వంచుతుంది. అత్యంత నెమ్మది; పొడవైన, ట్రాక్ చేయదగిన షాట్‌లు కావాలి.
+	Validate…	ధృవీకరించు…
+	3D Asset Check	3D ఆస్తి తనిఖీ
+	Skeleton:	అస్థిపంజరం:
+	Check results:	తనిఖీ ఫలితాలు:
+	Save Report…	నివేదికను సేవ్ చేయి…
+	Not verifiable	ధృవీకరించలేము
+	Check error	తనిఖీ లోపం
+	The report was saved.	నివేదిక సేవ్ చేయబడింది.

@@ -6875,3 +6875,11 @@ export.summary	Low	düşük
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: eğimi ve yakınlaştırma kaymasını da düzeltir.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: kameranın bütün olarak dönüşünü düzeltir. Çoğu elde çekime uygundur.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: görüntüyü bükerek paralaks titremesini de giderir. En yavaşıdır; uzun, izlenebilir çekimler gerekir.
+	Validate…	Doğrula…
+	3D Asset Check	3B varlık denetimi
+	Skeleton:	İskelet:
+	Check results:	Denetim sonuçları:
+	Save Report…	Raporu kaydet…
+	Not verifiable	Doğrulanamıyor
+	Check error	Denetim hatası
+	The report was saved.	Rapor kaydedildi.

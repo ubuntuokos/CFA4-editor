@@ -6877,3 +6877,11 @@ export.summary	Low	žema
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: taiso ir pasvirimą, ir mastelio dreifą.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: taiso viso fotoaparato posūkį. Tinka daugumai filmuotų iš rankų kadrų.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: išlenkia vaizdą, kad pašalintų ir paralaksės drebėjimą. Lėčiausias; reikia ilgų, sekamų kadrų.
+	Validate…	Tikrinti…
+	3D Asset Check	3D išteklio patikra
+	Skeleton:	Griaučiai:
+	Check results:	Patikros rezultatai:
+	Save Report…	Įrašyti ataskaitą…
+	Not verifiable	Neįmanoma patikrinti
+	Check error	Patikros klaida
+	The report was saved.	Ataskaita įrašyta.

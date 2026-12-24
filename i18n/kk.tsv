@@ -6876,3 +6876,11 @@ export.summary	Low	төмен
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: еңкеюді және масштаб ауытқуын да түзетеді.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: камераның тұтас бұрылысын түзетеді. Қолмен түсірілген кадрлардың көбіне жарайды.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: параллакс дірілін де кетіру үшін кескінді иеді. Ең баяу; ұзақ, бақылауға болатын кадрлар керек.
+	Validate…	Тексеру…
+	3D Asset Check	3D ресурсын тексеру
+	Skeleton:	Қаңқа:
+	Check results:	Тексеру нәтижелері:
+	Save Report…	Есепті сақтау…
+	Not verifiable	Тексеру мүмкін емес
+	Check error	Тексеру қатесі
+	The report was saved.	Есеп сақталды.

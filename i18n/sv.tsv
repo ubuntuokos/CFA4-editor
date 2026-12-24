@@ -6876,3 +6876,11 @@ export.summary	Low	låg
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: korrigerar även lutning och zoomdrift.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: korrigerar kamerans vridning som helhet. Bra för de flesta handhållna tagningar.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: böjer bilden för att även ta bort parallaxskakning. Långsammast; kräver långa, spårbara tagningar.
+	Validate…	Validera…
+	3D Asset Check	Kontroll av 3D-resurs
+	Skeleton:	Skelett:
+	Check results:	Kontrollresultat:
+	Save Report…	Spara rapport…
+	Not verifiable	Kan inte verifieras
+	Check error	Kontrollfel
+	The report was saved.	Rapporten har sparats.

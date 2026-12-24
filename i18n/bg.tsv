@@ -6877,3 +6877,11 @@ export.summary	Low	ниско
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: коригира и наклона, и отклонението на мащаба.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: коригира завъртането на камерата като цяло. Подходящ за повечето снимки от ръка.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: огъва картината, за да премахне и треперенето от паралакс. Най-бавен; изисква дълги, проследими кадри.
+	Validate…	Проверка…
+	3D Asset Check	Проверка на 3D ресурс
+	Skeleton:	Скелет:
+	Check results:	Резултати от проверката:
+	Save Report…	Запазване на отчета…
+	Not verifiable	Не може да се провери
+	Check error	Грешка при проверката
+	The report was saved.	Отчетът е запазен.

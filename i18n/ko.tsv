@@ -6868,3 +6868,11 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: 기울기와 줌 드리프트도 보정합니다.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: 카메라 전체의 회전을 보정합니다. 대부분의 핸드헬드 촬영에 적합합니다.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: 화면을 휘어 시차 흔들림도 제거합니다. 가장 느리며 길고 추적 가능한 촬영이 필요합니다.
+	Validate…	검증…
+	3D Asset Check	3D 에셋 검사
+	Skeleton:	스켈레톤:
+	Check results:	검사 결과:
+	Save Report…	보고서 저장…
+	Not verifiable	확인할 수 없음
+	Check error	검사 오류
+	The report was saved.	보고서를 저장했습니다.

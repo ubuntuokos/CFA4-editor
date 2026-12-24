@@ -34,6 +34,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     ]
     .into_iter()
     .chain(crate::scene3d_core::commands())
+    .chain(crate::scene3d_validate::commands())
     .collect()
 }
 

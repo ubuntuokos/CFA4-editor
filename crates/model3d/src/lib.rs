@@ -16,20 +16,26 @@ mod export;
 mod geometry;
 mod gltf;
 mod obj;
+mod rig;
 mod stl;
+mod validate;
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod validate_tests;
 
 pub use deps::{hash_file, resolve_dependencies};
 pub use export::{ExportFormat, ExportOptions, ExportPlan, LossItem, plan_export, write_export};
 pub use geometry::{MeshGeometry, SceneGeometry, parse_geometry, read_geometry_file};
+pub use rig::{MAX_JOINTS, MAX_MORPH_TARGETS};
+pub use validate::{Finding, Joint, RULESET_VERSION, Report, RuleResult, Status, Validation, validate_file};
 
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
 /// Version of this importer; stored in the project so a newer importer can be detected.
-pub const IMPORTER_VERSION: u32 = 1;
+pub const IMPORTER_VERSION: u32 = 2;
 
 /// Resource limits for one read. Hostile files hit these and fail with [`Error::TooLarge`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

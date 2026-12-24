@@ -6876,3 +6876,11 @@ export.summary	Low	matala
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: korjaa myös kallistuksen ja zoomin ajautumisen.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: korjaa kameran kääntymisen kokonaisuutena. Hyvä useimpiin käsivaraisiin kuviin.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: taivuttaa kuvaa poistaakseen myös parallaksivärinän. Hitain; vaatii pitkiä, seurattavia kuvia.
+	Validate…	Tarkista…
+	3D Asset Check	3D-resurssin tarkistus
+	Skeleton:	Luuranko:
+	Check results:	Tarkistuksen tulokset:
+	Save Report…	Tallenna raportti…
+	Not verifiable	Ei voida varmistaa
+	Check error	Tarkistusvirhe
+	The report was saved.	Raportti tallennettiin.

@@ -6874,3 +6874,11 @@ export.summary	Low	laag
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrigeert ook kanteling en zoomdrift.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrigeert de draaiing van de camera als geheel. Goed voor de meeste handheld-opnamen.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: buigt het beeld om ook parallaxtrilling te verwijderen. Het traagst; vereist lange, volgbare opnamen.
+	Validate…	Valideren…
+	3D Asset Check	Controle van 3D-asset
+	Skeleton:	Skelet:
+	Check results:	Controleresultaten:
+	Save Report…	Rapport opslaan…
+	Not verifiable	Niet te controleren
+	Check error	Controlefout
+	The report was saved.	Het rapport is opgeslagen.

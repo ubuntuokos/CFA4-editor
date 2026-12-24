@@ -6874,3 +6874,11 @@ export.summary	Low	niska
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: koryguje też przechył i dryf powiększenia.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: koryguje obrót kamery jako całości. Dobra do większości ujęć z ręki.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: wygina obraz, usuwając także drżenie paralaksy. Najwolniejsza; wymaga długich, dających się śledzić ujęć.
+	Validate…	Sprawdź…
+	3D Asset Check	Kontrola zasobu 3D
+	Skeleton:	Szkielet:
+	Check results:	Wyniki kontroli:
+	Save Report…	Zapisz raport…
+	Not verifiable	Nie można zweryfikować
+	Check error	Błąd kontroli
+	The report was saved.	Raport został zapisany.

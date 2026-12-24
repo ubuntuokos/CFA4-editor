@@ -7108,3 +7108,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: a dőlést és a nagyítás elcsúszását is javítja.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: a kamera egészének fordulását javítja. A legtöbb kézi felvételhez jó.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: a képet meghajlítva a parallaxis-remegést is kiszedi. A leglassabb; hosszú, követhető felvétel kell hozzá.
+	Validate…	Ellenőrzés…
+	3D Asset Check	3D-eszköz ellenőrzése
+	Skeleton:	Csontváz:
+	Check results:	Az ellenőrzés eredménye:
+	Save Report…	Jelentés mentése…
+	Not verifiable	Nem ellenőrizhető
+	Check error	Ellenőrzési hiba
+	The report was saved.	A jelentés elmentve.
