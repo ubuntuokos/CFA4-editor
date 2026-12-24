@@ -6718,3 +6718,26 @@
 	Track plane forward and apply	Suivre le plan en avant et appliquer
 	Tracking {done}/{total}	Suivi {done}/{total}
 	Plane applied	Plan appliqué
+# CFA4-HUMANIZER-001
+	Accept	Accepter
+	Added: {kind} “{value}”	Ajouté : {kind} « {value} »
+	Check rewrite	Vérifier la réécriture
+	Formal and informal address are mixed	Tutoiement et vouvoiement mélangés
+	Humanizer	Humaniseur de texte
+	Long sentences: {words} words on average	Phrases longues : {words} mots en moyenne
+	Missing or changed: {kind} “{value}”	Manquant ou modifié : {kind} « {value} »
+	No style hints	Aucune remarque de style
+	Nothing protected changed	Aucun contenu protégé n’a changé
+	Number	Nombre
+	Original	Texte d’origine
+	Pasted text	Texte collé
+	Protected content	Contenu protégé
+	Quotation	Citation textuelle
+	Rewrite	Réécriture
+	Rewrite applied	Réécriture appliquée
+	Stock phrase: “{phrase}”	Formule toute faite : « {phrase} »
+	Style hints	Remarques de style
+	Term	Terme
+	Text to Speech script	Script de synthèse vocale
+	Tidy up	Mettre au propre
+	{count} sentences start with “{word}”	{count} phrases commencent par « {word} »

@@ -6713,3 +6713,26 @@ export.summary	Low	thấp
 	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
 	Tracking {done}/{total}	Đang theo dõi {done}/{total}
 	Plane applied	Đã áp dụng mặt phẳng
+# CFA4-HUMANIZER-001
+	Accept	Chấp nhận
+	Added: {kind} “{value}”	Đã thêm: {kind} “{value}”
+	Check rewrite	Kiểm tra bản viết lại
+	Formal and informal address are mixed	Lẫn lộn cách xưng hô trang trọng và thân mật
+	Humanizer	Trình nhân văn hóa văn bản
+	Long sentences: {words} words on average	Câu dài: trung bình {words} từ
+	Missing or changed: {kind} “{value}”	Thiếu hoặc đã đổi: {kind} “{value}”
+	No style hints	Không có gợi ý văn phong
+	Nothing protected changed	Không có nội dung được bảo vệ nào thay đổi
+	Number	Số
+	Original	Bản gốc
+	Pasted text	Văn bản đã dán
+	Protected content	Nội dung được bảo vệ
+	Quotation	Trích dẫn
+	Rewrite	Bản viết lại
+	Rewrite applied	Đã áp dụng bản viết lại
+	Stock phrase: “{phrase}”	Cụm từ sáo mòn: “{phrase}”
+	Style hints	Gợi ý văn phong
+	Term	Thuật ngữ
+	Text to Speech script	Kịch bản chuyển văn bản thành giọng nói
+	Tidy up	Dọn gọn
+	{count} sentences start with “{word}”	{count} câu bắt đầu bằng “{word}”

@@ -6715,3 +6715,26 @@ export.summary	Low	niska
 	Track plane forward and apply	Prati ravninu unaprijed i primijeni
 	Tracking {done}/{total}	Praćenje {done}/{total}
 	Plane applied	Ravnina primijenjena
+# CFA4-HUMANIZER-001
+	Accept	Prihvati
+	Added: {kind} “{value}”	Dodano: {kind} „{value}”
+	Check rewrite	Provjeri preradu
+	Formal and informal address are mixed	Miješaju se „ti” i „vi”
+	Humanizer	Humanizator teksta
+	Long sentences: {words} words on average	Duge rečenice: prosječno {words} riječi
+	Missing or changed: {kind} “{value}”	Nedostaje ili je promijenjeno: {kind} „{value}”
+	No style hints	Nema stilskih savjeta
+	Nothing protected changed	Ništa zaštićeno nije promijenjeno
+	Number	Broj
+	Original	Izvornik
+	Pasted text	Zalijepljeni tekst
+	Protected content	Zaštićeni sadržaj
+	Quotation	Citat
+	Rewrite	Prerada
+	Rewrite applied	Prerada je primijenjena
+	Stock phrase: “{phrase}”	Otrcana fraza: „{phrase}”
+	Style hints	Stilski savjeti
+	Term	Pojam
+	Text to Speech script	Predložak za pretvaranje teksta u govor
+	Tidy up	Uredi
+	{count} sentences start with “{word}”	{count} rečenica počinje riječju „{word}”

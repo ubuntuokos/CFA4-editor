@@ -6721,3 +6721,26 @@
 	Track plane forward and apply	Lacak bidang maju dan terapkan
 	Tracking {done}/{total}	Melacak {done}/{total}
 	Plane applied	Bidang diterapkan
+# CFA4-HUMANIZER-001
+	Accept	Terima
+	Added: {kind} “{value}”	Ditambahkan: {kind} “{value}”
+	Check rewrite	Periksa penulisan ulang
+	Formal and informal address are mixed	Sapaan resmi dan akrab tercampur
+	Humanizer	Pemanusiawi teks
+	Long sentences: {words} words on average	Kalimat panjang: rata-rata {words} kata
+	Missing or changed: {kind} “{value}”	Hilang atau berubah: {kind} “{value}”
+	No style hints	Tidak ada saran gaya
+	Nothing protected changed	Tidak ada isi terlindung yang berubah
+	Number	Angka
+	Original	Teks asli
+	Pasted text	Teks tempelan
+	Protected content	Isi terlindung
+	Quotation	Kutipan
+	Rewrite	Penulisan ulang
+	Rewrite applied	Penulisan ulang diterapkan
+	Stock phrase: “{phrase}”	Frasa klise: “{phrase}”
+	Style hints	Saran gaya
+	Term	Istilah
+	Text to Speech script	Naskah teks ke ucapan
+	Tidy up	Rapikan
+	{count} sentences start with “{word}”	{count} kalimat diawali dengan “{word}”

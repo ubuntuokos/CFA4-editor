@@ -6716,3 +6716,26 @@ export.summary	Low	žema
 	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
 	Tracking {done}/{total}	Sekama {done}/{total}
 	Plane applied	Plokštuma pritaikyta
+# CFA4-HUMANIZER-001
+	Accept	Priimti
+	Added: {kind} “{value}”	Pridėta: {kind} „{value}“
+	Check rewrite	Tikrinti perrašytą tekstą
+	Formal and informal address are mixed	Sumaišyti kreipiniai „tu“ ir „jūs“
+	Humanizer	Teksto sužmogintojas
+	Long sentences: {words} words on average	Ilgi sakiniai: vidutiniškai {words} žodž.
+	Missing or changed: {kind} “{value}”	Trūksta arba pakeista: {kind} „{value}“
+	No style hints	Stiliaus pastabų nėra
+	Nothing protected changed	Niekas, kas apsaugota, nepakeista
+	Number	Skaičius
+	Original	Originalas
+	Pasted text	Įklijuotas tekstas
+	Protected content	Apsaugotas turinys
+	Quotation	Citata
+	Rewrite	Perrašytas tekstas
+	Rewrite applied	Perrašytas tekstas pritaikytas
+	Stock phrase: “{phrase}”	Nuvalkiota frazė: „{phrase}“
+	Style hints	Stiliaus pastabos
+	Term	Terminas
+	Text to Speech script	Teksto įgarsinimo scenarijus
+	Tidy up	Sutvarkyti
+	{count} sentences start with “{word}”	Sakinių, prasidedančių žodžiu „{word}“: {count}

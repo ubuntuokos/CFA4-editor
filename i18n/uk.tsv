@@ -6696,3 +6696,26 @@
 	Track plane forward and apply	Відстежити площину вперед і застосувати
 	Tracking {done}/{total}	Відстеження {done}/{total}
 	Plane applied	Площину застосовано
+# CFA4-HUMANIZER-001
+	Accept	Прийняти
+	Added: {kind} “{value}”	Додано: {kind} «{value}»
+	Check rewrite	Перевірити перероблений текст
+	Formal and informal address are mixed	Змішано звертання на «ти» і на «ви»
+	Humanizer	Олюднення тексту
+	Long sentences: {words} words on average	Довгі речення: у середньому {words} слів
+	Missing or changed: {kind} “{value}”	Відсутнє або змінене: {kind} «{value}»
+	No style hints	Зауважень щодо стилю немає
+	Nothing protected changed	Захищений вміст не змінено
+	Number	Число
+	Original	Оригінал
+	Pasted text	Вставлений текст
+	Protected content	Захищений вміст
+	Quotation	Цитата
+	Rewrite	Перероблений текст
+	Rewrite applied	Перероблений текст застосовано
+	Stock phrase: “{phrase}”	Штамп: «{phrase}»
+	Style hints	Зауваження щодо стилю
+	Term	Термін
+	Text to Speech script	Сценарій озвучення тексту
+	Tidy up	Упорядкувати
+	{count} sentences start with “{word}”	Речень, що починаються з «{word}»: {count}

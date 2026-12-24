@@ -6715,3 +6715,26 @@ export.summary	Low	χαμηλή
 	Track plane forward and apply	Παρακολούθηση επιπέδου προς τα εμπρός και εφαρμογή
 	Tracking {done}/{total}	Παρακολούθηση {done}/{total}
 	Plane applied	Το επίπεδο εφαρμόστηκε
+# CFA4-HUMANIZER-001
+	Accept	Αποδοχή
+	Added: {kind} “{value}”	Προστέθηκε: {kind} «{value}»
+	Check rewrite	Έλεγχος αναδιατύπωσης
+	Formal and informal address are mixed	Αναμειγνύονται ο ενικός και ο πληθυντικός ευγενείας
+	Humanizer	Εξανθρωπισμός κειμένου
+	Long sentences: {words} words on average	Μεγάλες προτάσεις: κατά μέσο όρο {words} λέξεις
+	Missing or changed: {kind} “{value}”	Λείπει ή άλλαξε: {kind} «{value}»
+	No style hints	Δεν υπάρχουν υποδείξεις ύφους
+	Nothing protected changed	Δεν άλλαξε τίποτα προστατευμένο
+	Number	Αριθμός
+	Original	Πρωτότυπο
+	Pasted text	Επικολλημένο κείμενο
+	Protected content	Προστατευμένο περιεχόμενο
+	Quotation	Παράθεμα
+	Rewrite	Αναδιατύπωση
+	Rewrite applied	Η αναδιατύπωση εφαρμόστηκε
+	Stock phrase: “{phrase}”	Τετριμμένη φράση: «{phrase}»
+	Style hints	Υποδείξεις ύφους
+	Term	Όρος
+	Text to Speech script	Σενάριο εκφώνησης από κείμενο
+	Tidy up	Τακτοποίηση
+	{count} sentences start with “{word}”	{count} προτάσεις αρχίζουν με «{word}»

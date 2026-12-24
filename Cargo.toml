@@ -177,6 +177,7 @@ cfa4-ai-workers = { path = "crates/ai-workers" }
 # CFA4-sdk worker protocol, vendored snapshot (vendor/cfa4-sdk/cfa4-ai-protocol/SOURCE_MANIFEST.json)
 cfa4-ai-protocol = { version = "0.2.0", path = "vendor/cfa4-sdk/cfa4-ai-protocol" }
 cfa4-tts = { path = "crates/tts" }
+cfa4-humanize = { path = "crates/humanize" }
 cfa4-tts-text = { path = "crates/tts-text" }
 cfa4-hte = { path = "crates/hte" }
 cfa4-render = { path = "crates/render" }

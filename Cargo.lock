@@ -2050,6 +2050,7 @@ dependencies = [
  "cfa4-h264enc",
  "cfa4-hevc",
  "cfa4-hte",
+ "cfa4-humanize",
  "cfa4-iab",
  "cfa4-ingest",
  "cfa4-interchange",
@@ -2481,6 +2482,13 @@ name = "cfa4-huffyuv"
 version = "0.10.0"
 dependencies = [
  "cfa4-avi",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-humanize"
+version = "0.10.0"
+dependencies = [
  "thiserror 2.0.21",
 ]
 

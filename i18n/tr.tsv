@@ -6714,3 +6714,26 @@ export.summary	Low	düşük
 	Track plane forward and apply	Düzlemi ileriye izle ve uygula
 	Tracking {done}/{total}	İzleniyor {done}/{total}
 	Plane applied	Düzlem uygulandı
+# CFA4-HUMANIZER-001
+	Accept	Kabul et
+	Added: {kind} “{value}”	Eklendi: {kind} “{value}”
+	Check rewrite	Yeniden yazımı denetle
+	Formal and informal address are mixed	Sen ve siz hitabı karışmış
+	Humanizer	Metin insanileştirici
+	Long sentences: {words} words on average	Uzun cümleler: ortalama {words} sözcük
+	Missing or changed: {kind} “{value}”	Eksik veya değişmiş: {kind} “{value}”
+	No style hints	Biçem önerisi yok
+	Nothing protected changed	Korunan hiçbir şey değişmedi
+	Number	Sayı
+	Original	Özgün metin
+	Pasted text	Yapıştırılan metin
+	Protected content	Korunan içerik
+	Quotation	Alıntı
+	Rewrite	Yeniden yazım
+	Rewrite applied	Yeniden yazım uygulandı
+	Stock phrase: “{phrase}”	Kalıp ifade: “{phrase}”
+	Style hints	Biçem önerileri
+	Term	Terim
+	Text to Speech script	Metinden konuşmaya metni
+	Tidy up	Derle toparla
+	{count} sentences start with “{word}”	{count} cümle “{word}” ile başlıyor

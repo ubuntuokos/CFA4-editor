@@ -6713,3 +6713,26 @@ export.summary	Low	laag
 	Track plane forward and apply	Vlak vooruit volgen en toepassen
 	Tracking {done}/{total}	Volgen {done}/{total}
 	Plane applied	Vlak toegepast
+# CFA4-HUMANIZER-001
+	Accept	Accepteren
+	Added: {kind} “{value}”	Toegevoegd: {kind} ‘{value}’
+	Check rewrite	Herschrijving controleren
+	Formal and informal address are mixed	Je en u worden door elkaar gebruikt
+	Humanizer	Tekstvermenselijker
+	Long sentences: {words} words on average	Lange zinnen: gemiddeld {words} woorden
+	Missing or changed: {kind} “{value}”	Ontbreekt of gewijzigd: {kind} ‘{value}’
+	No style hints	Geen stijltips
+	Nothing protected changed	Niets beschermds is gewijzigd
+	Number	Getal
+	Original	Origineel
+	Pasted text	Geplakte tekst
+	Protected content	Beschermde inhoud
+	Quotation	Citaat
+	Rewrite	Herschrijving
+	Rewrite applied	Herschrijving toegepast
+	Stock phrase: “{phrase}”	Cliché: ‘{phrase}’
+	Style hints	Stijltips
+	Term	Vakterm
+	Text to Speech script	Script voor tekst-naar-spraak
+	Tidy up	Opschonen
+	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’

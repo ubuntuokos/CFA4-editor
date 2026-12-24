@@ -6693,3 +6693,26 @@
 	Track plane forward and apply	向前跟踪平面并应用
 	Tracking {done}/{total}	正在跟踪 {done}/{total}
 	Plane applied	已应用平面
+# CFA4-HUMANIZER-001
+	Accept	接受
+	Added: {kind} “{value}”	新增了：{kind}“{value}”
+	Check rewrite	检查改写
+	Formal and informal address are mixed	敬称与非敬称混用
+	Humanizer	文本润色拟人化
+	Long sentences: {words} words on average	长句：平均 {words} 个词
+	Missing or changed: {kind} “{value}”	缺失或已更改：{kind}“{value}”
+	No style hints	没有文风提示
+	Nothing protected changed	受保护内容未改变
+	Number	数字
+	Original	原文
+	Pasted text	粘贴的文本
+	Protected content	受保护内容
+	Quotation	引文
+	Rewrite	改写
+	Rewrite applied	已应用改写
+	Stock phrase: “{phrase}”	套话：“{phrase}”
+	Style hints	文风提示
+	Term	术语
+	Text to Speech script	文本转语音脚本
+	Tidy up	整理
+	{count} sentences start with “{word}”	有 {count} 个句子以“{word}”开头

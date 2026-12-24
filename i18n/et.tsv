@@ -6715,3 +6715,26 @@ export.summary	Low	madal
 	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
 	Tracking {done}/{total}	Jälgimine {done}/{total}
 	Plane applied	Tasapind rakendatud
+# CFA4-HUMANIZER-001
+	Accept	Nõustu
+	Added: {kind} “{value}”	Lisatud: {kind} „{value}“
+	Check rewrite	Kontrolli ümbersõnastust
+	Formal and informal address are mixed	Sina- ja teievorm on segamini
+	Humanizer	Teksti inimlikustaja
+	Long sentences: {words} words on average	Pikad laused: keskmiselt {words} sõna
+	Missing or changed: {kind} “{value}”	Puudub või on muudetud: {kind} „{value}“
+	No style hints	Stiilisoovitusi pole
+	Nothing protected changed	Midagi kaitstut ei muudetud
+	Number	Arv
+	Original	Algtekst
+	Pasted text	Kleebitud tekst
+	Protected content	Kaitstud sisu
+	Quotation	Tsitaat
+	Rewrite	Ümbersõnastus
+	Rewrite applied	Ümbersõnastus rakendatud
+	Stock phrase: “{phrase}”	Kulunud väljend: „{phrase}“
+	Style hints	Stiilisoovitused
+	Term	Termin
+	Text to Speech script	Kõnesünteesi tekst
+	Tidy up	Korrasta
+	{count} sentences start with “{word}”	{count} lauset algab sõnaga „{word}“

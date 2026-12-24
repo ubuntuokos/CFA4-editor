@@ -6658,3 +6658,26 @@ export.summary	Low	తక్కువ
 	Track plane forward and apply	సమతలాన్ని ముందుకు ట్రాక్ చేసి వర్తింపజేయండి
 	Tracking {done}/{total}	ట్రాకింగ్ {done}/{total}
 	Plane applied	సమతలం వర్తింపజేయబడింది
+# CFA4-HUMANIZER-001
+	Accept	ఆమోదించు
+	Added: {kind} “{value}”	చేర్చబడింది: {kind} “{value}”
+	Check rewrite	తిరిగి రాసిన పాఠాన్ని తనిఖీ చేయి
+	Formal and informal address are mixed	గౌరవ, అనధికార సంబోధనలు కలిసిపోయాయి
+	Humanizer	పాఠ్య సహజీకరణ
+	Long sentences: {words} words on average	పొడవైన వాక్యాలు: సగటున {words} పదాలు
+	Missing or changed: {kind} “{value}”	లేదు లేదా మారింది: {kind} “{value}”
+	No style hints	శైలి సూచనలు లేవు
+	Nothing protected changed	రక్షిత అంశాలేవీ మారలేదు
+	Number	సంఖ్య
+	Original	మూల పాఠం
+	Pasted text	అతికించిన పాఠం
+	Protected content	రక్షిత అంశాలు
+	Quotation	ఉల్లేఖన
+	Rewrite	తిరిగి రాసిన పాఠం
+	Rewrite applied	తిరిగి రాసిన పాఠం వర్తింపజేయబడింది
+	Stock phrase: “{phrase}”	అరిగిపోయిన పదబంధం: “{phrase}”
+	Style hints	శైలి సూచనలు
+	Term	పారిభాషిక పదం
+	Text to Speech script	టెక్స్ట్ టు స్పీచ్ స్క్రిప్ట్
+	Tidy up	చక్కదిద్దు
+	{count} sentences start with “{word}”	{count} వాక్యాలు “{word}”తో మొదలవుతున్నాయి

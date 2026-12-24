@@ -210,6 +210,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("tts", 2),
     ("tts-text", 2),
     ("hte", 2),
+    ("humanize", 2), // CFA4-HUMANIZER-001: depends on nothing (pure text checks)
     ("creative-workflow", 2),
     ("interchange", 2),
     ("rawadapter", 2),

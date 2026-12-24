@@ -6713,3 +6713,26 @@ export.summary	Low	niska
 	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
 	Tracking {done}/{total}	Śledzenie {done}/{total}
 	Plane applied	Płaszczyzna zastosowana
+# CFA4-HUMANIZER-001
+	Accept	Zaakceptuj
+	Added: {kind} “{value}”	Dodano: {kind} „{value}”
+	Check rewrite	Sprawdź przeróbkę
+	Formal and informal address are mixed	Pomieszane formy „ty” i „Pan/Pani”
+	Humanizer	Uczłowieczanie tekstu
+	Long sentences: {words} words on average	Długie zdania: średnio {words} słów
+	Missing or changed: {kind} “{value}”	Brakuje lub zmieniono: {kind} „{value}”
+	No style hints	Brak uwag o stylu
+	Nothing protected changed	Nic chronionego się nie zmieniło
+	Number	Liczba
+	Original	Oryginał
+	Pasted text	Wklejony tekst
+	Protected content	Treści chronione
+	Quotation	Cytat
+	Rewrite	Przeróbka
+	Rewrite applied	Zastosowano przeróbkę
+	Stock phrase: “{phrase}”	Oklepany zwrot: „{phrase}”
+	Style hints	Uwagi o stylu
+	Term	Termin
+	Text to Speech script	Scenariusz syntezy mowy
+	Tidy up	Uporządkuj
+	{count} sentences start with “{word}”	Zdania zaczynające się od „{word}”: {count}

@@ -6947,3 +6947,26 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Track plane forward and apply	Sík követése előre és alkalmazás
 	Tracking {done}/{total}	Követés {done}/{total}
 	Plane applied	Sík alkalmazva
+# CFA4-HUMANIZER-001
+	Accept	Elfogadás
+	Added: {kind} “{value}”	Hozzáadva: {kind} „{value}”
+	Check rewrite	Átírás ellenőrzése
+	Formal and informal address are mixed	Keveredik a tegezés és a magázás
+	Humanizer	Humanizáló
+	Long sentences: {words} words on average	Hosszú mondatok: átlagosan {words} szó
+	Missing or changed: {kind} “{value}”	Hiányzik vagy megváltozott: {kind} „{value}”
+	No style hints	Nincs stílusjelzés
+	Nothing protected changed	Védett tartalom nem változott
+	Number	Szám
+	Original	Eredeti
+	Pasted text	Beillesztett szöveg
+	Protected content	Védett tartalom
+	Quotation	Idézet
+	Rewrite	Átírás
+	Rewrite applied	Az átírás alkalmazva
+	Stock phrase: “{phrase}”	Sablonos fordulat: „{phrase}”
+	Style hints	Stílusjelzések
+	Term	Szakkifejezés
+	Text to Speech script	A szövegfelolvasó szövege
+	Tidy up	Rendezés
+	{count} sentences start with “{word}”	{count} mondat kezdődik ezzel: „{word}”

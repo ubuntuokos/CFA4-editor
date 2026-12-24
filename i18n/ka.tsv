@@ -6716,3 +6716,26 @@ export.summary	Low	დაბალი
 	Track plane forward and apply	სიბრტყის წინ თვალყურდევნება და გამოყენება
 	Tracking {done}/{total}	თვალყურდევნება {done}/{total}
 	Plane applied	სიბრტყე გამოყენებულია
+# CFA4-HUMANIZER-001
+	Accept	მიღება
+	Added: {kind} “{value}”	დამატებულია: {kind} „{value}“
+	Check rewrite	გადაწერილის შემოწმება
+	Formal and informal address are mixed	შერეულია „შენ“ და „თქვენ“ მიმართვა
+	Humanizer	ტექსტის გაადამიანურება
+	Long sentences: {words} words on average	გრძელი წინადადებები: საშუალოდ {words} სიტყვა
+	Missing or changed: {kind} “{value}”	აკლია ან შეიცვალა: {kind} „{value}“
+	No style hints	სტილის შენიშვნები არ არის
+	Nothing protected changed	დაცული არაფერი შეცვლილა
+	Number	რიცხვი
+	Original	ორიგინალი
+	Pasted text	ჩასმული ტექსტი
+	Protected content	დაცული შიგთავსი
+	Quotation	ციტატა
+	Rewrite	გადაწერილი
+	Rewrite applied	გადაწერილი გამოყენებულია
+	Stock phrase: “{phrase}”	გაცვეთილი ფრაზა: „{phrase}“
+	Style hints	სტილის შენიშვნები
+	Term	ტერმინი
+	Text to Speech script	ტექსტის გახმოვანების სცენარი
+	Tidy up	მოწესრიგება
+	{count} sentences start with “{word}”	{count} წინადადება იწყება სიტყვით „{word}“

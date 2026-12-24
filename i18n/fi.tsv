@@ -6715,3 +6715,26 @@ export.summary	Low	matala
 	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
 	Tracking {done}/{total}	Seurataan {done}/{total}
 	Plane applied	Taso käytetty
+# CFA4-HUMANIZER-001
+	Accept	Hyväksy
+	Added: {kind} “{value}”	Lisätty: {kind} ”{value}”
+	Check rewrite	Tarkista uudelleenkirjoitus
+	Formal and informal address are mixed	Sinuttelu ja teitittely sekaisin
+	Humanizer	Tekstin inhimillistäjä
+	Long sentences: {words} words on average	Pitkiä virkkeitä: keskimäärin {words} sanaa
+	Missing or changed: {kind} “{value}”	Puuttuu tai muuttunut: {kind} ”{value}”
+	No style hints	Ei tyylivinkkejä
+	Nothing protected changed	Mitään suojattua ei muutettu
+	Number	Luku
+	Original	Alkuperäinen
+	Pasted text	Liitetty teksti
+	Protected content	Suojattu sisältö
+	Quotation	Lainaus
+	Rewrite	Uudelleenkirjoitus
+	Rewrite applied	Uudelleenkirjoitus otettu käyttöön
+	Stock phrase: “{phrase}”	Kulunut fraasi: ”{phrase}”
+	Style hints	Tyylivinkit
+	Term	Termi
+	Text to Speech script	Puhesynteesin käsikirjoitus
+	Tidy up	Siisti
+	{count} sentences start with “{word}”	{count} virkettä alkaa sanalla ”{word}”

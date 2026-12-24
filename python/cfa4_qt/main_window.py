@@ -114,6 +114,7 @@ from .panels.template_dialogs import ExportTemplateDialog, ReplaceFontsDialog
 from .panels.text import TextPanel
 from .panels.timeline import TimelinePanel, project_has_sequence
 from .panels.tools import ToolsPanel, tool_commands
+from .panels.humanizer import HumanizerPanel
 from .panels.tts import TextToSpeechPanel
 from .panels.voiceover import VoiceOverRecorder, VoiceOverSettingsDialog
 from .status_bar import JobStatus, tool_hint
@@ -180,7 +181,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 28  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library
+LAYOUT_VERSION = 29  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Humanizer
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -223,6 +224,7 @@ DOCK_PLAN = (
     ("Lumetri Color", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Sound", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Text to Speech", Qt.DockWidgetArea.RightDockWidgetArea),
+    ("Humanizer", Qt.DockWidgetArea.RightDockWidgetArea),
     ("History", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Tools", Qt.DockWidgetArea.BottomDockWidgetArea),
     ("Timeline", Qt.DockWidgetArea.BottomDockWidgetArea),
@@ -466,6 +468,8 @@ class MainWindow(QMainWindow):
         self.essential_graphics = EssentialGraphicsPanel(engine, self)
         self.essential_graphics.attach_settings(self.settings)
         self.tts = TextToSpeechPanel(engine, self)
+        self.humanizer = HumanizerPanel(engine, self)
+        self.humanizer.narration_text = self.tts.text.toPlainText
         self._project_generation = 0  # counts project opens: two untitled projects share a name
         self.last_dialog: QDialog | None = None  # the last frontend dialog opened (tests, agents)
         self.template_dialog: QDialog | None = None  # Export As Motion Graphics Template / Replace Fonts
@@ -543,6 +547,7 @@ class MainWindow(QMainWindow):
             "Essential Sound": self.essential_sound,
             "Essential Graphics": self.essential_graphics,
             "Text to Speech": self.tts,
+            "Humanizer": self.humanizer,
         }
         for name, area in DOCK_PLAN:
             self._dock(name, widgets[name], area)
@@ -606,6 +611,7 @@ class MainWindow(QMainWindow):
             self.essential_sound,
             self.essential_graphics,
             self.tts,
+            self.humanizer,
         ):
             panel.command.connect(self.execute)
         self.media_browser.attach_settings(self.settings)
@@ -657,6 +663,8 @@ class MainWindow(QMainWindow):
         self.monitor.overlay.text_selection_changed.connect(self.essential_graphics.editor.selection_changed)
         self.tts.status.connect(lambda text: self.statusBar().showMessage(text, 6000))
         self.tts.changed.connect(self.schedule_refresh)
+        self.humanizer.status.connect(lambda text: self.statusBar().showMessage(text, 6000))
+        self.humanizer.to_narration.connect(self._humanized_narration)
         self.tts.bring_forward.connect(lambda: self._bring_forward("Text to Speech"))
         app = QApplication.instance()
         if isinstance(app, QApplication):
@@ -761,9 +769,11 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Text"], d["Lumetri Color"])
         win.tabifyDockWidget(d["Lumetri Color"], d["Essential Sound"])  # egui's Audio workspace
         win.tabifyDockWidget(d["Essential Sound"], d["Text to Speech"])
+        win.tabifyDockWidget(d["Text to Speech"], d["Humanizer"])
         d["Lumetri Color"].hide()
         d["Essential Sound"].hide()
         d["Text to Speech"].hide()
+        d["Humanizer"].hide()
         for name in ("Source", "Project", "Properties", "Timeline"):
             d[name].raise_()
         win.resizeDocks([d["Timeline"]], [300], Qt.Orientation.Vertical)
@@ -2097,6 +2107,11 @@ class MainWindow(QMainWindow):
     def _object_mix_changed(self) -> None:
         for m in (self.monitor, self.source_monitor):
             m.object_mix = self.object_view.mix.params()
+
+    def _humanized_narration(self, text: str) -> None:
+        """The Humanizer's accepted script goes to Text to Speech, where Save regenerates it."""
+        self.tts.text.setPlainText(text)
+        self._bring_forward("Text to Speech")
 
     def _bring_forward(self, title: str) -> None:
         dock = self.docks[title]

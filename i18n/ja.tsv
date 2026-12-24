@@ -6722,3 +6722,26 @@
 	Track plane forward and apply	平面を順方向にトラッキングして適用
 	Tracking {done}/{total}	トラッキング中 {done}/{total}
 	Plane applied	平面を適用しました
+# CFA4-HUMANIZER-001
+	Accept	適用する
+	Added: {kind} “{value}”	追加されています: {kind}「{value}」
+	Check rewrite	書き直しを確認
+	Formal and informal address are mixed	敬体とくだけた呼び方が混在しています
+	Humanizer	文章の自然化
+	Long sentences: {words} words on average	長い文: 平均{words}語
+	Missing or changed: {kind} “{value}”	欠落または変更: {kind}「{value}」
+	No style hints	文体の指摘はありません
+	Nothing protected changed	保護対象は変わっていません
+	Number	数値
+	Original	原文
+	Pasted text	貼り付けたテキスト
+	Protected content	保護対象
+	Quotation	引用
+	Rewrite	書き直し
+	Rewrite applied	書き直しを適用しました
+	Stock phrase: “{phrase}”	決まり文句:「{phrase}」
+	Style hints	文体の指摘
+	Term	用語
+	Text to Speech script	テキスト読み上げの原稿
+	Tidy up	整える
+	{count} sentences start with “{word}”	{count}個の文が「{word}」で始まっています

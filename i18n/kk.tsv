@@ -6715,3 +6715,26 @@ export.summary	Low	төмен
 	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
 	Tracking {done}/{total}	Бақылау {done}/{total}
 	Plane applied	Жазықтық қолданылды
+# CFA4-HUMANIZER-001
+	Accept	Қабылдау
+	Added: {kind} “{value}”	Қосылған: {kind} «{value}»
+	Check rewrite	Қайта жазылғанды тексеру
+	Formal and informal address are mixed	«Сен» мен «сіз» араласып кеткен
+	Humanizer	Мәтінді табиғиландыру
+	Long sentences: {words} words on average	Ұзын сөйлемдер: орташа есеппен {words} сөз
+	Missing or changed: {kind} “{value}”	Жоқ немесе өзгерген: {kind} «{value}»
+	No style hints	Стиль бойынша ескерту жоқ
+	Nothing protected changed	Қорғалған ештеңе өзгермеген
+	Number	Сан
+	Original	Түпнұсқа
+	Pasted text	Қойылған мәтін
+	Protected content	Қорғалған мазмұн
+	Quotation	Дәйексөз
+	Rewrite	Қайта жазылған нұсқа
+	Rewrite applied	Қайта жазылған нұсқа қолданылды
+	Stock phrase: “{phrase}”	Жаттанды тіркес: «{phrase}»
+	Style hints	Стиль ескертулері
+	Term	Термин
+	Text to Speech script	Мәтінді дыбыстау сценарийі
+	Tidy up	Ретке келтіру
+	{count} sentences start with “{word}”	{count} сөйлем «{word}» сөзінен басталады

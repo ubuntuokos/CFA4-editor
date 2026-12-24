@@ -63,6 +63,7 @@ cfa4-rawadapter = { workspace = true }
 cfa4-redline = { workspace = true }
 cfa4-interchange = { workspace = true }
 cfa4-captions = { workspace = true }
+cfa4-humanize = { workspace = true }
 uuid = { version = "1", default-features = false, features = ["std", "v7"] }
 cfa4-credits = { workspace = true }
 cfa4-surface-model = { workspace = true }

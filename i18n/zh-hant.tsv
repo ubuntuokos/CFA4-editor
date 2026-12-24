@@ -6712,3 +6712,26 @@ export.summary	Low	低
 	Track plane forward and apply	向前追蹤平面並套用
 	Tracking {done}/{total}	正在追蹤 {done}/{total}
 	Plane applied	已套用平面
+# CFA4-HUMANIZER-001
+	Accept	接受
+	Added: {kind} “{value}”	新增了：{kind}「{value}」
+	Check rewrite	檢查改寫
+	Formal and informal address are mixed	敬稱與非敬稱混用
+	Humanizer	文字潤飾擬人化
+	Long sentences: {words} words on average	長句：平均 {words} 個詞
+	Missing or changed: {kind} “{value}”	缺少或已變更：{kind}「{value}」
+	No style hints	沒有文風提示
+	Nothing protected changed	受保護內容未變動
+	Number	數字
+	Original	原文
+	Pasted text	貼上的文字
+	Protected content	受保護內容
+	Quotation	引文
+	Rewrite	改寫
+	Rewrite applied	已套用改寫
+	Stock phrase: “{phrase}”	套語：「{phrase}」
+	Style hints	文風提示
+	Term	術語
+	Text to Speech script	文字轉語音腳本
+	Tidy up	整理
+	{count} sentences start with “{word}”	有 {count} 個句子以「{word}」開頭

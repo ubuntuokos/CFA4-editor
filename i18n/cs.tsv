@@ -6713,3 +6713,26 @@ export.summary	Low	nízká
 	Track plane forward and apply	Sledovat rovinu vpřed a použít
 	Tracking {done}/{total}	Sledování {done}/{total}
 	Plane applied	Rovina použita
+# CFA4-HUMANIZER-001
+	Accept	Přijmout
+	Added: {kind} “{value}”	Přidáno: {kind} „{value}“
+	Check rewrite	Zkontrolovat přepis
+	Formal and informal address are mixed	Míchá se tykání a vykání
+	Humanizer	Polidšťovač textu
+	Long sentences: {words} words on average	Dlouhé věty: v průměru {words} slov
+	Missing or changed: {kind} “{value}”	Chybí nebo se změnilo: {kind} „{value}“
+	No style hints	Žádné stylistické tipy
+	Nothing protected changed	Nic chráněného se nezměnilo
+	Number	Číslo
+	Original	Původní text
+	Pasted text	Vložený text
+	Protected content	Chráněný obsah
+	Quotation	Citace
+	Rewrite	Přepis
+	Rewrite applied	Přepis použit
+	Stock phrase: “{phrase}”	Otřepaná fráze: „{phrase}“
+	Style hints	Stylistické tipy
+	Term	Termín
+	Text to Speech script	Scénář pro převod textu na řeč
+	Tidy up	Upravit
+	{count} sentences start with “{word}”	{count} vět začíná slovem „{word}“

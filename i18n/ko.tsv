@@ -6707,3 +6707,26 @@
 	Track plane forward and apply	평면을 앞으로 추적하고 적용
 	Tracking {done}/{total}	추적 중 {done}/{total}
 	Plane applied	평면이 적용됨
+# CFA4-HUMANIZER-001
+	Accept	수락
+	Added: {kind} “{value}”	추가됨: {kind} “{value}”
+	Check rewrite	다시 쓴 글 검사
+	Formal and informal address are mixed	높임말과 반말이 섞여 있습니다
+	Humanizer	글 자연스럽게 다듬기
+	Long sentences: {words} words on average	긴 문장: 평균 {words}단어
+	Missing or changed: {kind} “{value}”	빠졌거나 바뀜: {kind} “{value}”
+	No style hints	문체 지적 사항 없음
+	Nothing protected changed	보호 대상은 바뀌지 않았습니다
+	Number	숫자
+	Original	원문
+	Pasted text	붙여 넣은 텍스트
+	Protected content	보호 대상
+	Quotation	인용문
+	Rewrite	다시 쓴 글
+	Rewrite applied	다시 쓴 글을 적용했습니다
+	Stock phrase: “{phrase}”	상투적 표현: “{phrase}”
+	Style hints	문체 지적
+	Term	용어
+	Text to Speech script	텍스트 음성 변환 원고
+	Tidy up	정돈
+	{count} sentences start with “{word}”	{count}개 문장이 “{word}”(으)로 시작합니다

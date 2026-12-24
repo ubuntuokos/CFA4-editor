@@ -6716,3 +6716,26 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+# CFA4-HUMANIZER-001
+	Accept	Sprejmi
+	Added: {kind} “{value}”	Dodano: {kind} „{value}“
+	Check rewrite	Preveri predelavo
+	Formal and informal address are mixed	Tikanje in vikanje sta pomešana
+	Humanizer	Počlovečevalnik besedila
+	Long sentences: {words} words on average	Dolgi stavki: povprečno {words} besed
+	Missing or changed: {kind} “{value}”	Manjka ali je spremenjeno: {kind} „{value}“
+	No style hints	Ni slogovnih namigov
+	Nothing protected changed	Nič zaščitenega se ni spremenilo
+	Number	Število
+	Original	Izvirnik
+	Pasted text	Prilepljeno besedilo
+	Protected content	Zaščitena vsebina
+	Quotation	Navedek
+	Rewrite	Predelava
+	Rewrite applied	Predelava je uporabljena
+	Stock phrase: “{phrase}”	Obrabljena fraza: „{phrase}“
+	Style hints	Slogovni namigi
+	Term	Izraz
+	Text to Speech script	Scenarij za pretvorbo besedila v govor
+	Tidy up	Uredi
+	{count} sentences start with “{word}”	Stavki, ki se začnejo z „{word}“: {count}

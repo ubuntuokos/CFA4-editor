@@ -6716,3 +6716,26 @@ export.summary	Low	ниско
 	Track plane forward and apply	Следи равнината напред и приложи
 	Tracking {done}/{total}	Следене {done}/{total}
 	Plane applied	Равнината е приложена
+# CFA4-HUMANIZER-001
+	Accept	Приемане
+	Added: {kind} “{value}”	Добавено: {kind} „{value}“
+	Check rewrite	Проверка на преработката
+	Formal and informal address are mixed	Смесени са официално и неофициално обръщение
+	Humanizer	Очовечаване на текст
+	Long sentences: {words} words on average	Дълги изречения: средно {words} думи
+	Missing or changed: {kind} “{value}”	Липсва или е променено: {kind} „{value}“
+	No style hints	Няма стилови бележки
+	Nothing protected changed	Нищо защитено не е променено
+	Number	Число
+	Original	Оригинал
+	Pasted text	Поставен текст
+	Protected content	Защитено съдържание
+	Quotation	Цитат
+	Rewrite	Преработка
+	Rewrite applied	Преработката е приложена
+	Stock phrase: “{phrase}”	Шаблонен израз: „{phrase}“
+	Style hints	Стилови бележки
+	Term	Термин
+	Text to Speech script	Сценарий за синтез на реч
+	Tidy up	Подреждане
+	{count} sentences start with “{word}”	{count} изречения започват с „{word}“

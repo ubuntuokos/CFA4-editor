@@ -6715,3 +6715,26 @@ export.summary	Low	lav
 	Track plane forward and apply	Følg planet fremad og anvend
 	Tracking {done}/{total}	Følger {done}/{total}
 	Plane applied	Plan anvendt
+# CFA4-HUMANIZER-001
+	Accept	Accepter
+	Added: {kind} “{value}”	Tilføjet: {kind} “{value}”
+	Check rewrite	Kontrollér omskrivningen
+	Formal and informal address are mixed	Formel og uformel tiltale er blandet
+	Humanizer	Tekstmenneskeliggører
+	Long sentences: {words} words on average	Lange sætninger: {words} ord i gennemsnit
+	Missing or changed: {kind} “{value}”	Mangler eller er ændret: {kind} “{value}”
+	No style hints	Ingen stilforslag
+	Nothing protected changed	Intet beskyttet er ændret
+	Number	Tal
+	Original	Originaltekst
+	Pasted text	Indsat tekst
+	Protected content	Beskyttet indhold
+	Quotation	Citat
+	Rewrite	Omskrivning
+	Rewrite applied	Omskrivningen er anvendt
+	Stock phrase: “{phrase}”	Fortærsket vending: “{phrase}”
+	Style hints	Stilforslag
+	Term	Fagterm
+	Text to Speech script	Manuskript til tekst til tale
+	Tidy up	Ryd op
+	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”
