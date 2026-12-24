@@ -6669,6 +6669,7 @@
 	{count} variants made	{count} varian dibuat
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Isi setidaknya satu baris: kait, ajakan bertindak, narator, bahasa, atau rasio aspek
 	Quick Clip Variants	Varian Klip Cepat
+	UI Font Size	Ukuran font UI
 	Not recommended on this machine.	Tidak disarankan pada komputer ini.
 	Preparation needed.	Perlu persiapan.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare sudah dimuat, tetapi penyalinan antar kartu belum diverifikasi: jalankan uji salin dari panduan.
@@ -6705,7 +6706,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Subklip disisipkan utuh. Buka klip induknya untuk memilih kata.
 	Transcribe clip	Transkripsikan klip
 	Open a clip in the Source monitor to see its transcript.	Buka klip di monitor sumber untuk melihat transkripnya.
-	UI Font Size	Ukuran font UI
 	Copy Keyframes	Salin Bingkai Kunci
 	Paste Keyframes	Tempel Bingkai Kunci
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Diimpor: {imported}, dilewati: {skipped} (sudah ada), ditolak: {failed}
@@ -6721,3 +6721,46 @@
 	Track plane forward and apply	Lacak bidang maju dan terapkan
 	Tracking {done}/{total}	Melacak {done}/{total}
 	Plane applied	Bidang diterapkan
+	External source: {summary}	Sumber eksternal: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisi {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisi {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Kata demi kata
+	Pop	Muncul
+	No reveal	Tanpa pengungkapan
+	Yellow badge	Lencana kuning
+	White bubble	Gelembung putih
+	Outlined text	Teks bergaris tepi
+	In the center	Di tengah
+	Near the top	Dekat atas
+	Near the bottom	Dekat bawah
+	Reveals and Stickers	Pengungkapan dan Stiker
+	Start on the beat	Mulai pada ketukan
+	Reveal Texts	Ungkap Teks
+	Sticker text, e.g. NEW!	Teks stiker, mis. BARU!
+	Add Sticker	Tambah Stiker
+	{count} texts revealed	{count} teks diungkap
+	Quick Clip Reveal	Pengungkapan Klip Cepat
+	Quick Clip Sticker	Stiker Klip Cepat
+	Render previews automatically when idle	Render pratinjau otomatis saat menganggur
+	Idle time before automatic rendering	Waktu menganggur sebelum render otomatis
+	Disk limit for automatic previews	Batas disk untuk pratinjau otomatis
+	live data	data langsung
+	Data Source…	Sumber data…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Isi properti cue grafis terpilih dari berkas CSV atau JSON
+	Data row	Baris data
+	Data files (*.csv *.json)	Berkas data (*.csv *.json)
+	Data Source	Sumber data
+	A change of the file also changes the picture on air	Perubahan berkas juga mengubah gambar yang sedang tayang
+	Data file	Berkas data
+	Only a graphic made from a template can take data.	Hanya grafis yang dibuat dari templat yang dapat menerima data.
+	Bind Graphic Data	Tautkan data grafis
+	Read Graphic Data	Baca data grafis
+	Review Notes	Catatan Peninjauan
+	Add Review Note	Tambah Catatan Peninjauan
+	List Review Notes	Daftar Catatan Peninjauan
+	Remove Review Note	Hapus Catatan Peninjauan
+	Write a note for this range…	Tulis catatan untuk rentang ini…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Belum ada catatan peninjauan. Catatan berlaku untuk rentang In/Out, atau untuk frame pada playhead.
+	Review notes are not saved with the project.	Catatan peninjauan tidak disimpan bersama proyek.
+	{note} (changed since the note was made)	{note} (berubah sejak catatan dibuat)

@@ -1,0 +1,27 @@
+[package]
+name = "cfa4-secret-broker-bin"
+description = "CFA4 Secret Broker daemon binary (cfa4-secret-broker): hardened Linux Unix-socket secret broker (CFA4-ACCOUNT-001 §6, D-SB1..D-SB3)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "cfa4_secret_broker_bin"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cfa4-secret-broker"
+path = "src/main.rs"
+
+[dependencies]
+cfa4-secret-broker = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+zeroize = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.27"

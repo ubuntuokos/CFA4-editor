@@ -6660,6 +6660,7 @@ export.summary	Low	低
 	{count} variants made	已製作 {count} 個變體
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	請至少填寫一列：開場鉤子、行動呼籲、旁白、語言或長寬比
 	Quick Clip Variants	快速剪輯變體
+	UI Font Size	介面字型大小
 	Not recommended on this machine.	不建議在此電腦上使用。
 	Preparation needed.	需要先做準備。
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare 模組已載入，但顯示卡之間的複製尚未驗證：請執行指南中的複製測試。
@@ -6696,7 +6697,6 @@ export.summary	Low	低
 	A subclip is inserted whole. Open its master clip to pick words.	子剪輯會整段插入。要挑選文字，請開啟其主剪輯。
 	Transcribe clip	轉錄剪輯
 	Open a clip in the Source monitor to see its transcript.	在來源監看器開啟剪輯即可查看其文字稿。
-	UI Font Size	介面字型大小
 	Copy Keyframes	複製關鍵影格
 	Paste Keyframes	貼上關鍵影格
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	已匯入：{imported}，已略過：{skipped}（已存在），已拒絕：{failed}
@@ -6712,3 +6712,46 @@ export.summary	Low	低
 	Track plane forward and apply	向前追蹤平面並套用
 	Tracking {done}/{total}	正在追蹤 {done}/{total}
 	Plane applied	已套用平面
+	External source: {summary}	外部來源：{summary}
+	{provider}, revision {revision}, {file}	{provider}，修訂版 {revision}，{file}
+	{provider}, revision {revision}	{provider}，修訂版 {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	逐字
+	Pop	彈出
+	No reveal	無出現效果
+	Yellow badge	黃色徽章
+	White bubble	白色氣泡
+	Outlined text	描邊文字
+	In the center	置中
+	Near the top	靠近頂部
+	Near the bottom	靠近底部
+	Reveals and Stickers	出現效果與貼紙
+	Start on the beat	依節拍開始
+	Reveal Texts	顯示文字
+	Sticker text, e.g. NEW!	貼紙文字，例如 NEW!
+	Add Sticker	新增貼紙
+	{count} texts revealed	已顯示 {count} 段文字
+	Quick Clip Reveal	快速剪輯出現效果
+	Quick Clip Sticker	快速剪輯貼紙
+	Render previews automatically when idle	閒置時自動算繪預覽
+	Idle time before automatic rendering	自動算繪前的閒置時間
+	Disk limit for automatic previews	自動預覽的磁碟上限
+	live data	即時資料
+	Data Source…	資料來源…
+	Fill the selected graphic cue's properties from a CSV or JSON file	從 CSV 或 JSON 檔案填入所選圖形提示項的屬性
+	Data row	資料列
+	Data files (*.csv *.json)	資料檔案 (*.csv *.json)
+	Data Source	資料來源
+	A change of the file also changes the picture on air	檔案變更時播出畫面也隨之變更
+	Data file	資料檔案
+	Only a graphic made from a template can take data.	只有由範本製作的圖形才能接收資料。
+	Bind Graphic Data	為圖形綁定資料
+	Read Graphic Data	讀取圖形資料
+	Review Notes	審閱備註
+	Add Review Note	新增審閱備註
+	List Review Notes	列出審閱備註
+	Remove Review Note	移除審閱備註
+	Write a note for this range…	為此範圍寫一則備註…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	沒有審閱備註。備註屬於入點與出點之間的範圍，或播放指示器處的影格。
+	Review notes are not saved with the project.	審閱備註不會隨專案儲存。
+	{note} (changed since the note was made)	{note}（新增備註後內容已變更）

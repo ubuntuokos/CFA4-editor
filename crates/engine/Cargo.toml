@@ -23,6 +23,8 @@ yunet = ["cfa4-face/yunet"]
 speech-download = []
 # Natural voices for Text to Speech: Kokoro-82M on candle (CPU) and their download.
 neural-voices = ["cfa4-tts/kokoro", "speech-download"]
+# H.266/VVC through the external `cfa4-vvc-decode` helper (ADR 0013): the VVC-04 editing tests.
+vvc-external = ["cfa4-codecs/vvc-external"]
 
 [dependencies]
 cfa4-time = { workspace = true }
@@ -103,6 +105,7 @@ web-time = "1"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 base64 = { workspace = true }
 cfa4-testkit = { workspace = true }
+cfa4-vvc = { workspace = true }
 cfa4-h264enc = { workspace = true }
 cfa4-hevc = { workspace = true }
 cfa4-av1 = { workspace = true }

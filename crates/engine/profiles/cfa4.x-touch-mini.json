@@ -1,0 +1,343 @@
+{
+  "format": "cfa4-surface-profile",
+  "version": 1,
+  "id": "cfa4.x-touch-mini",
+  "name": "Behringer X-Touch Mini",
+  "builtin": true,
+  "driver": "generic-midi",
+  "match": {
+    "midiPortName": "X-TOUCH MINI"
+  },
+  "banks": 1,
+  "controls": [
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 1
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A1"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 2
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A2"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 3
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A3"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 4
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A4"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 5
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A5"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 6
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A6"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 7
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A7"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 8
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A8"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 9
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "Mix"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 11
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A1"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 12
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A2"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 13
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A3"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 14
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A4"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 15
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A5"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 16
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A6"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 17
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A7"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 18
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A8"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "cc",
+          "number": 10
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "Mix"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "note",
+          "number": 8
+        }
+      },
+      "mode": "trigger",
+      "command": "playhead.stepBack"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "note",
+          "number": 9
+        }
+      },
+      "mode": "trigger",
+      "command": "playhead.stepForward"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "note",
+          "number": 10
+        }
+      },
+      "mode": "trigger",
+      "command": "playback.toggle"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "note",
+          "number": 11
+        }
+      },
+      "mode": "trigger",
+      "command": "playback.stop"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "note",
+          "number": 12
+        }
+      },
+      "mode": "trigger",
+      "command": "playback.loop"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "note",
+          "number": 13
+        }
+      },
+      "mode": "trigger",
+      "command": "edit.undo"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 10,
+          "kind": "note",
+          "number": 14
+        }
+      },
+      "mode": "trigger",
+      "command": "edit.redo"
+    }
+  ]
+}

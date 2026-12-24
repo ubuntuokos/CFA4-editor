@@ -1635,6 +1635,13 @@
   },
   {
    "class": "colour",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "vvenc.rs",
+   "name": "Hdr"
+  },
+  {
+   "class": "colour",
    "crate": "cfa4-frame",
    "kind": "enum",
    "module": "side.rs",
@@ -3667,6 +3674,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "live_data.rs",
+   "name": "CueData"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "live_data.rs",
+   "name": "Table"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "ltc_read.rs",
    "name": "LtcFound"
   },
@@ -4381,6 +4402,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "surface_builtin.rs",
+   "name": "Profile"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "surface_edit.rs",
    "name": "Editor"
   },
@@ -4492,6 +4520,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "tacks.rs",
+   "name": "TackBook"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "task_host.rs",
    "name": "Admission"
@@ -4509,6 +4544,13 @@
    "kind": "struct",
    "module": "timecode_sync.rs",
    "name": "SyncRuntime"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "timeline_adapter.rs",
+   "name": "SessionTimelineAdapter"
   },
   {
    "class": "other",
@@ -6343,6 +6385,13 @@
    "kind": "struct",
    "module": "graphic_design.rs",
    "name": "CreditsLink"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_design.rs",
+   "name": "DataBinding"
   },
   {
    "class": "other",
@@ -8581,6 +8630,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "auto_previews.rs",
+   "name": "AutoPreviews"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "clip_ops.rs",
    "name": "SourceView"
   },
@@ -8674,6 +8730,13 @@
    "kind": "struct",
    "module": "task_host.rs",
    "name": "Preview"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "timeline_adapter.rs",
+   "name": "ArtifactSource"
   },
   {
    "class": "render",
@@ -9800,6 +9863,11 @@
    "to": "cfa4-engine"
   },
   {
+   "from": "cfa4-cli/serve_surface.rs",
+   "item": "surface_builtin",
+   "to": "cfa4-engine"
+  },
+  {
    "from": "cfa4-cli/serve_tcsync.rs",
    "item": "Session",
    "to": "cfa4-engine"
@@ -10026,6 +10094,16 @@
   },
   {
    "from": "cfa4-engine/atrac_convert.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/auto_previews.rs",
+   "item": "preview",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/auto_previews.rs",
    "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
   },
@@ -12131,6 +12209,11 @@
   },
   {
    "from": "cfa4-engine/lib.rs",
+   "item": "MediaIdentity",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
    "item": "ProjectView",
    "to": "cfa4-project"
   },
@@ -12236,6 +12319,31 @@
   },
   {
    "from": "cfa4-engine/live.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -12477,6 +12585,11 @@
   {
    "from": "cfa4-engine/media_pool.rs",
    "item": "sequence",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/media_pool.rs",
+   "item": "validate_audio_buffer_shape",
    "to": "cfa4-media"
   },
   {
@@ -13485,6 +13598,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "essential",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/quick_clip_suggest.rs",
    "item": "ClipId",
    "to": "cfa4-project"
@@ -14450,8 +14583,33 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "Shared",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/timecode_sync.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/timeline_adapter.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/timeline_adapter.rs",
+   "item": "TimeRange",
    "to": "cfa4-time"
   },
   {

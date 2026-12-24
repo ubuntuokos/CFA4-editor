@@ -6655,6 +6655,7 @@
 	{count} variants made	변형 {count}개를 만들었습니다
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	한 행 이상을 채우세요: 훅, 행동 유도, 내레이터, 언어 또는 화면 비율
 	Quick Clip Variants	퀵 클립 변형
+	UI Font Size	UI 글꼴 크기
 	Not recommended on this machine.	이 컴퓨터에서는 권장하지 않습니다.
 	Preparation needed.	준비가 필요합니다.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare 모듈이 로드되었지만 카드 간 복사는 검증되지 않았습니다. 안내서의 복사 테스트를 실행하세요.
@@ -6691,7 +6692,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	하위 클립은 전체가 삽입됩니다. 단어를 고르려면 마스터 클립을 여세요.
 	Transcribe clip	클립 받아쓰기
 	Open a clip in the Source monitor to see its transcript.	대본을 보려면 소스 모니터에서 클립을 여세요.
-	UI Font Size	UI 글꼴 크기
 	Copy Keyframes	키프레임 복사
 	Paste Keyframes	키프레임 붙여넣기
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	가져옴: {imported}, 건너뜀: {skipped}(이미 있음), 거부됨: {failed}
@@ -6707,3 +6707,46 @@
 	Track plane forward and apply	평면을 앞으로 추적하고 적용
 	Tracking {done}/{total}	추적 중 {done}/{total}
 	Plane applied	평면이 적용됨
+	External source: {summary}	외부 소스: {summary}
+	{provider}, revision {revision}, {file}	{provider}, 리비전 {revision}, {file}
+	{provider}, revision {revision}	{provider}, 리비전 {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	단어별
+	Pop	팝
+	No reveal	표시 효과 없음
+	Yellow badge	노란 배지
+	White bubble	흰 말풍선
+	Outlined text	외곽선 텍스트
+	In the center	가운데
+	Near the top	위쪽
+	Near the bottom	아래쪽
+	Reveals and Stickers	표시 효과와 스티커
+	Start on the beat	비트에 맞춰 시작
+	Reveal Texts	텍스트 표시
+	Sticker text, e.g. NEW!	스티커 문구(예: NEW!)
+	Add Sticker	스티커 추가
+	{count} texts revealed	텍스트 {count}개 표시됨
+	Quick Clip Reveal	빠른 클립 표시 효과
+	Quick Clip Sticker	빠른 클립 스티커
+	Render previews automatically when idle	유휴 상태일 때 미리보기 자동 렌더링
+	Idle time before automatic rendering	자동 렌더링 전 유휴 시간
+	Disk limit for automatic previews	자동 미리보기 디스크 한도
+	live data	실시간 데이터
+	Data Source…	데이터 소스…
+	Fill the selected graphic cue's properties from a CSV or JSON file	CSV 또는 JSON 파일에서 선택한 그래픽 큐의 속성 채우기
+	Data row	데이터 행
+	Data files (*.csv *.json)	데이터 파일 (*.csv *.json)
+	Data Source	데이터 소스
+	A change of the file also changes the picture on air	파일이 바뀌면 방송 중인 화면도 바뀜
+	Data file	데이터 파일
+	Only a graphic made from a template can take data.	템플릿으로 만든 그래픽만 데이터를 받을 수 있습니다.
+	Bind Graphic Data	그래픽 데이터 연결
+	Read Graphic Data	그래픽 데이터 읽기
+	Review Notes	검토 메모
+	Add Review Note	검토 메모 추가
+	List Review Notes	검토 메모 목록
+	Remove Review Note	검토 메모 제거
+	Write a note for this range…	이 구간에 대한 메모 작성…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	검토 메모가 없습니다. 메모는 시작/끝 지점 구간 또는 재생 헤드 위치의 프레임에 붙습니다.
+	Review notes are not saved with the project.	검토 메모는 프로젝트에 저장되지 않습니다.
+	{note} (changed since the note was made)	{note} (메모 작성 후 변경됨)

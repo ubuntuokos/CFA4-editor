@@ -6644,6 +6644,7 @@
 	{count} variants made	Создано вариантов: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заполните хотя бы одну строку: зацепку, призыв к действию, диктора, язык или соотношение сторон
 	Quick Clip Variants	Варианты быстрого клипа
+	UI Font Size	Размер шрифта интерфейса
 	Not recommended on this machine.	На этом компьютере не рекомендуется.
 	Preparation needed.	Требуется подготовка.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модуль VRAMShare загружен, но копирование между картами не проверено: запустите тест копирования из руководства.
@@ -6680,7 +6681,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Подклип вставляется целиком. Чтобы выбирать слова, откройте основной клип.
 	Transcribe clip	Расшифровать клип
 	Open a clip in the Source monitor to see its transcript.	Откройте клип в мониторе источника, чтобы увидеть его расшифровку.
-	UI Font Size	Размер шрифта интерфейса
 	Copy Keyframes	Копировать ключевые кадры
 	Paste Keyframes	Вставить ключевые кадры
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортировано: {imported}, пропущено: {skipped} (уже есть), отклонено: {failed}
@@ -6696,3 +6696,46 @@
 	Track plane forward and apply	Отследить плоскость вперёд и применить
 	Tracking {done}/{total}	Отслеживание {done}/{total}
 	Plane applied	Плоскость применена
+	External source: {summary}	Внешний источник: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизия {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	По словам
+	Pop	Всплывание
+	No reveal	Без появления
+	Yellow badge	Жёлтый значок
+	White bubble	Белый пузырь
+	Outlined text	Текст с контуром
+	In the center	По центру
+	Near the top	Ближе к верху
+	Near the bottom	Ближе к низу
+	Reveals and Stickers	Появления и стикеры
+	Start on the beat	Начинать в такт
+	Reveal Texts	Показать тексты
+	Sticker text, e.g. NEW!	Текст стикера, напр. НОВОЕ!
+	Add Sticker	Добавить стикер
+	{count} texts revealed	Показано текстов: {count}
+	Quick Clip Reveal	Появление в быстром клипе
+	Quick Clip Sticker	Стикер быстрого клипа
+	Render previews automatically when idle	Автоматически просчитывать превью при простое
+	Idle time before automatic rendering	Время простоя до автоматического просчёта
+	Disk limit for automatic previews	Лимит диска для автоматических превью
+	live data	живые данные
+	Data Source…	Источник данных…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Заполнить свойства выбранной графической реплики из файла CSV или JSON
+	Data row	Строка данных
+	Data files (*.csv *.json)	Файлы данных (*.csv *.json)
+	Data Source	Источник данных
+	A change of the file also changes the picture on air	Изменение файла меняет и изображение в эфире
+	Data file	Файл данных
+	Only a graphic made from a template can take data.	Данные может принимать только графика, созданная из шаблона.
+	Bind Graphic Data	Привязать данные к графике
+	Read Graphic Data	Прочитать данные графики
+	Review Notes	Заметки проверки
+	Add Review Note	Добавить заметку проверки
+	List Review Notes	Список заметок проверки
+	Remove Review Note	Удалить заметку проверки
+	Write a note for this range…	Напишите заметку к этому диапазону…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нет заметок проверки. Заметка относится к диапазону между точками входа и выхода или к кадру у указателя воспроизведения.
+	Review notes are not saved with the project.	Заметки проверки не сохраняются вместе с проектом.
+	{note} (changed since the note was made)	{note} (изменено после создания заметки)

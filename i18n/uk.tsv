@@ -6644,6 +6644,7 @@
 	{count} variants made	Створено варіантів: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заповніть щонайменше один рядок: гачок, заклик до дії, диктора, мову або співвідношення сторін
 	Quick Clip Variants	Варіанти швидкого кліпу
+	UI Font Size	Розмір шрифту інтерфейсу
 	Not recommended on this machine.	На цьому комп’ютері не рекомендується.
 	Preparation needed.	Потрібна підготовка.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модуль VRAMShare завантажено, але копіювання між картами не перевірено: запустіть тест копіювання з посібника.
@@ -6680,7 +6681,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Підкліп вставляється цілком. Щоб вибирати слова, відкрийте основний кліп.
 	Transcribe clip	Транскрибувати кліп
 	Open a clip in the Source monitor to see its transcript.	Відкрийте кліп у моніторі джерела, щоб побачити його транскрипт.
-	UI Font Size	Розмір шрифту інтерфейсу
 	Copy Keyframes	Копіювати ключові кадри
 	Paste Keyframes	Вставити ключові кадри
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Імпортовано: {imported}, пропущено: {skipped} (вже є), відхилено: {failed}
@@ -6696,3 +6696,46 @@
 	Track plane forward and apply	Відстежити площину вперед і застосувати
 	Tracking {done}/{total}	Відстеження {done}/{total}
 	Plane applied	Площину застосовано
+	External source: {summary}	Зовнішнє джерело: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревізія {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревізія {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Слово за словом
+	Pop	Вискакування
+	No reveal	Без появи
+	Yellow badge	Жовтий значок
+	White bubble	Біла бульбашка
+	Outlined text	Текст з контуром
+	In the center	По центру
+	Near the top	Ближче до верху
+	Near the bottom	Ближче до низу
+	Reveals and Stickers	Появи та стікери
+	Start on the beat	Починати в такт
+	Reveal Texts	Показати тексти
+	Sticker text, e.g. NEW!	Текст стікера, напр. НОВЕ!
+	Add Sticker	Додати стікер
+	{count} texts revealed	Показано текстів: {count}
+	Quick Clip Reveal	Поява у швидкому кліпі
+	Quick Clip Sticker	Стікер швидкого кліпу
+	Render previews automatically when idle	Автоматично прораховувати перегляди під час простою
+	Idle time before automatic rendering	Час простою перед автоматичним прорахунком
+	Disk limit for automatic previews	Ліміт диска для автоматичних переглядів
+	live data	живі дані
+	Data Source…	Джерело даних…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Заповнити властивості вибраної графічної репліки з файлу CSV або JSON
+	Data row	Рядок даних
+	Data files (*.csv *.json)	Файли даних (*.csv *.json)
+	Data Source	Джерело даних
+	A change of the file also changes the picture on air	Зміна файлу змінює й зображення в ефірі
+	Data file	Файл даних
+	Only a graphic made from a template can take data.	Дані може приймати лише графіка, створена з шаблону.
+	Bind Graphic Data	Прив’язати дані до графіки
+	Read Graphic Data	Прочитати дані графіки
+	Review Notes	Нотатки перевірки
+	Add Review Note	Додати нотатку перевірки
+	List Review Notes	Список нотаток перевірки
+	Remove Review Note	Вилучити нотатку перевірки
+	Write a note for this range…	Напишіть нотатку до цього діапазону…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Немає нотаток перевірки. Нотатка стосується діапазону між точками входу й виходу або кадру біля головки відтворення.
+	Review notes are not saved with the project.	Нотатки перевірки не зберігаються разом із проєктом.
+	{note} (changed since the note was made)	{note} (змінено після створення нотатки)

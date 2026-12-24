@@ -6664,6 +6664,7 @@ export.summary	Low	ниско
 	{count} variants made	Създадени варианти: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Попълнете поне един ред: кукичка, призив за действие, диктор, език или съотношение
 	Quick Clip Variants	Варианти на бързия клип
+	UI Font Size	Размер на шрифта на интерфейса
 	Not recommended on this machine.	Не се препоръчва на този компютър.
 	Preparation needed.	Необходима е подготовка.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модулът VRAMShare е зареден, но копирането между картите не е проверено: изпълнете теста за копиране от ръководството.
@@ -6700,7 +6701,6 @@ export.summary	Low	ниско
 	A subclip is inserted whole. Open its master clip to pick words.	Подклипът се вмъква целият. Отворете основния клип, за да избирате думи.
 	Transcribe clip	Транскрибиране на клипа
 	Open a clip in the Source monitor to see its transcript.	Отворете клип в монитора на източника, за да видите транскрипта му.
-	UI Font Size	Размер на шрифта на интерфейса
 	Copy Keyframes	Копиране на ключови кадри
 	Paste Keyframes	Поставяне на ключови кадри
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортирани: {imported}, пропуснати: {skipped} (вече съществуват), отхвърлени: {failed}
@@ -6716,3 +6716,46 @@ export.summary	Low	ниско
 	Track plane forward and apply	Следи равнината напред и приложи
 	Tracking {done}/{total}	Следене {done}/{total}
 	Plane applied	Равнината е приложена
+	External source: {summary}	Външен източник: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизия {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Дума по дума
+	Pop	Изскачане
+	No reveal	Без разкриване
+	Yellow badge	Жълт етикет
+	White bubble	Бял балон
+	Outlined text	Текст с контур
+	In the center	В центъра
+	Near the top	Близо до горния край
+	Near the bottom	Близо до долния край
+	Reveals and Stickers	Разкривания и стикери
+	Start on the beat	Начало в такт
+	Reveal Texts	Разкрий текстовете
+	Sticker text, e.g. NEW!	Текст на стикера, напр. НОВО!
+	Add Sticker	Добави стикер
+	{count} texts revealed	{count} разкрити текста
+	Quick Clip Reveal	Разкриване в бърз клип
+	Quick Clip Sticker	Стикер в бърз клип
+	Render previews automatically when idle	Автоматично рендиране на прегледи при бездействие
+	Idle time before automatic rendering	Време на бездействие преди автоматично рендиране
+	Disk limit for automatic previews	Ограничение на диска за автоматични прегледи
+	live data	данни на живо
+	Data Source…	Източник на данни…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Попълване на свойствата на избрания графичен cue от CSV или JSON файл
+	Data row	Ред с данни
+	Data files (*.csv *.json)	Файлове с данни (*.csv *.json)
+	Data Source	Източник на данни
+	A change of the file also changes the picture on air	Промяна на файла променя и картината в ефир
+	Data file	Файл с данни
+	Only a graphic made from a template can take data.	Само графика, направена от шаблон, може да приема данни.
+	Bind Graphic Data	Свързване на данни с графика
+	Read Graphic Data	Четене на данни за графика
+	Review Notes	Бележки за преглед
+	Add Review Note	Добавяне на бележка за преглед
+	List Review Notes	Списък на бележките за преглед
+	Remove Review Note	Премахване на бележка за преглед
+	Write a note for this range…	Напишете бележка за този диапазон…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Няма бележки за преглед. Бележката се отнася за диапазона между входната и изходната точка или за кадъра при главата за възпроизвеждане.
+	Review notes are not saved with the project.	Бележките за преглед не се запазват с проекта.
+	{note} (changed since the note was made)	{note} (променено след създаването на бележката)

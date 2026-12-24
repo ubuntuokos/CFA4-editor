@@ -6663,6 +6663,7 @@ export.summary	Low	төмен
 	{count} variants made	{count} нұсқа жасалды
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Кемінде бір жолды толтырыңыз: ілмек, әрекетке шақыру, диктор, тіл немесе арақатынас
 	Quick Clip Variants	Жылдам клип нұсқалары
+	UI Font Size	Интерфейс қаріп өлшемі
 	Not recommended on this machine.	Бұл компьютерде ұсынылмайды.
 	Preparation needed.	Дайындық қажет.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare модулі жүктелген, бірақ карталар арасындағы көшіру тексерілмеген: нұсқаулықтағы көшіру сынағын іске қосыңыз.
@@ -6699,7 +6700,6 @@ export.summary	Low	төмен
 	A subclip is inserted whole. Open its master clip to pick words.	Ішкі клип толық кірістіріледі. Сөздерді таңдау үшін негізгі клипті ашыңыз.
 	Transcribe clip	Клипті транскрипциялау
 	Open a clip in the Source monitor to see its transcript.	Транскриптін көру үшін клипті дереккөз мониторында ашыңыз.
-	UI Font Size	Интерфейс қаріп өлшемі
 	Copy Keyframes	Кілттік кадрларды көшіру
 	Paste Keyframes	Кілттік кадрларды қою
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортталды: {imported}, өткізілді: {skipped} (бұрыннан бар), қабылданбады: {failed}
@@ -6715,3 +6715,46 @@ export.summary	Low	төмен
 	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
 	Tracking {done}/{total}	Бақылау {done}/{total}
 	Plane applied	Жазықтық қолданылды
+	External source: {summary}	Сыртқы дереккөз: {summary}
+	{provider}, revision {revision}, {file}	{provider}, нұсқа {revision}, {file}
+	{provider}, revision {revision}	{provider}, нұсқа {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Сөзбе-сөз
+	Pop	Қалқып шығу
+	No reveal	Ашусыз
+	Yellow badge	Сары белгі
+	White bubble	Ақ көпіршік
+	Outlined text	Контурлы мәтін
+	In the center	Ортасында
+	Near the top	Жоғарғы жаққа жақын
+	Near the bottom	Төменгі жаққа жақын
+	Reveals and Stickers	Ашулар мен стикерлер
+	Start on the beat	Ырғақпен бастау
+	Reveal Texts	Мәтіндерді ашу
+	Sticker text, e.g. NEW!	Стикер мәтіні, мыс. ЖАҢА!
+	Add Sticker	Стикер қосу
+	{count} texts revealed	{count} мәтін ашылды
+	Quick Clip Reveal	Жылдам клип ашуы
+	Quick Clip Sticker	Жылдам клип стикері
+	Render previews automatically when idle	Бос тұрғанда алдын ала қарауды автоматты түрде рендерлеу
+	Idle time before automatic rendering	Автоматты рендерлеуге дейінгі бос тұру уақыты
+	Disk limit for automatic previews	Автоматты алдын ала қарауға арналған диск шегі
+	live data	тікелей деректер
+	Data Source…	Дерек көзі…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Таңдалған графикалық cue қасиеттерін CSV немесе JSON файлынан толтыру
+	Data row	Дерек жолы
+	Data files (*.csv *.json)	Дерек файлдары (*.csv *.json)
+	Data Source	Дерек көзі
+	A change of the file also changes the picture on air	Файлдың өзгеруі эфирдегі кескінді де өзгертеді
+	Data file	Дерек файлы
+	Only a graphic made from a template can take data.	Деректерді тек үлгіден жасалған графика қабылдай алады.
+	Bind Graphic Data	Графикаға дерек байланыстыру
+	Read Graphic Data	График деректерін оқу
+	Review Notes	Тексеру жазбалары
+	Add Review Note	Тексеру жазбасын қосу
+	List Review Notes	Тексеру жазбаларының тізімі
+	Remove Review Note	Тексеру жазбасын жою
+	Write a note for this range…	Осы аралыққа жазба жазыңыз…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Тексеру жазбалары жоқ. Жазба кіру/шығу аралығына немесе ойнату басындағы кадрға қатысты болады.
+	Review notes are not saved with the project.	Тексеру жазбалары жобамен бірге сақталмайды.
+	{note} (changed since the note was made)	{note} (жазба жасалғаннан кейін өзгерген)

@@ -6666,6 +6666,7 @@
 	{count} variants made	{count} variantes créées
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Remplissez au moins une ligne : une accroche, un appel à l’action, un narrateur, une langue ou un format
 	Quick Clip Variants	Variantes du clip rapide
+	UI Font Size	Taille de police de l'interface
 	Not recommended on this machine.	Non recommandé sur cette machine.
 	Preparation needed.	Préparation nécessaire.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Le module VRAMShare est chargé, mais la copie entre les cartes n’est pas vérifiée : lancez le test de copie du guide.
@@ -6702,7 +6703,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Un sous-élément est inséré en entier. Ouvrez son élément principal pour choisir des mots.
 	Transcribe clip	Transcrire l’élément
 	Open a clip in the Source monitor to see its transcript.	Ouvrez un élément dans le moniteur source pour voir sa transcription.
-	UI Font Size	Taille de police de l'interface
 	Copy Keyframes	Copier les images clés
 	Paste Keyframes	Coller les images clés
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importés : {imported}, ignorés : {skipped} (déjà présents), refusés : {failed}
@@ -6718,3 +6718,46 @@
 	Track plane forward and apply	Suivre le plan en avant et appliquer
 	Tracking {done}/{total}	Suivi {done}/{total}
 	Plane applied	Plan appliqué
+	External source: {summary}	Source externe : {summary}
+	{provider}, revision {revision}, {file}	{provider}, révision {revision}, {file}
+	{provider}, revision {revision}	{provider}, révision {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Mot par mot
+	Pop	Apparition
+	No reveal	Sans révélation
+	Yellow badge	Badge jaune
+	White bubble	Bulle blanche
+	Outlined text	Texte contouré
+	In the center	Au centre
+	Near the top	Près du haut
+	Near the bottom	Près du bas
+	Reveals and Stickers	Révélations et autocollants
+	Start on the beat	Démarrer sur le temps
+	Reveal Texts	Révéler les textes
+	Sticker text, e.g. NEW!	Texte de l’autocollant, p. ex. NOUVEAU !
+	Add Sticker	Ajouter un autocollant
+	{count} texts revealed	{count} textes révélés
+	Quick Clip Reveal	Révélation du clip rapide
+	Quick Clip Sticker	Autocollant du clip rapide
+	Render previews automatically when idle	Calculer automatiquement les aperçus en période d’inactivité
+	Idle time before automatic rendering	Délai d’inactivité avant le calcul automatique
+	Disk limit for automatic previews	Limite de disque pour les aperçus automatiques
+	live data	données en direct
+	Data Source…	Source de données…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Remplir les propriétés du cue graphique sélectionné à partir d’un fichier CSV ou JSON
+	Data row	Ligne de données
+	Data files (*.csv *.json)	Fichiers de données (*.csv *.json)
+	Data Source	Source de données
+	A change of the file also changes the picture on air	Une modification du fichier change aussi l’image à l’antenne
+	Data file	Fichier de données
+	Only a graphic made from a template can take data.	Seul un habillage créé à partir d’un modèle peut recevoir des données.
+	Bind Graphic Data	Lier des données au graphique
+	Read Graphic Data	Lire les données du graphique
+	Review Notes	Notes de relecture
+	Add Review Note	Ajouter une note de relecture
+	List Review Notes	Lister les notes de relecture
+	Remove Review Note	Supprimer la note de relecture
+	Write a note for this range…	Écrivez une note pour cette plage…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Aucune note de relecture. Une note porte sur la plage d’entrée/sortie ou sur l’image à la tête de lecture.
+	Review notes are not saved with the project.	Les notes de relecture ne sont pas enregistrées avec le projet.
+	{note} (changed since the note was made)	{note} (modifié depuis la création de la note)

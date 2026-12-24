@@ -36,7 +36,7 @@ let au: Vec<u8> = file.read_unit(&bytes, v, 0)?;      // the first access unit
 - **Program streams**: MPEG-2 and MPEG-1 packs, system headers, the program stream map (stream
   types for elementary stream ids), padding, private stream 2 (DVD navigation) skipped, private
   stream 1 split by sub-stream id. Garbage resynchronises on the next pack or PES start code.
-- **Streams**: MPEG-1/2 video, H.264, HEVC, MPEG audio, AAC (ADTS, LATM/LOAS), AC-3, E-AC-3,
+- **Streams**: MPEG-1/2 video, H.264, HEVC, H.266/VVC (`stream_type` 0x33), MPEG audio, AAC (ADTS, LATM/LOAS), AC-3, E-AC-3,
   DTS, TrueHD, Blu-ray LPCM, DVD LPCM (format from the sub-stream header), DVD-Audio LPCM
   (`open_dvd_audio`: the AOB header with both channel groups), PGS / DVB / teletext
   subtitles; DTS-UHD (ETSI TS 103 491 Annex C: private stream 0x06 with the 0x7F/0x21 descriptor,
@@ -47,8 +47,9 @@ let au: Vec<u8> = file.read_unit(&bytes, v, 0)?;      // the first access unit
     picture_structure) — with the sequence / GOP headers before it; picture type, temporal
     reference, field structure, top_field_first, repeat_first_field, progressive_frame, closed
     GOP / broken link. A PTS belongs to the unit whose picture start code is in that PES.
-  - H.264 / HEVC: PES packets with a timestamp (a PES without one continues the previous unit);
-    random access from IDR / IRAP NAL types; disposable when every slice is a non-reference.
+  - H.264 / HEVC / H.266: PES packets with a timestamp (a PES without one continues the previous unit);
+    random access from IDR / IRAP NAL types (H.266: IDR, CRA, GDR); disposable when every slice is a
+    non-reference (never for H.266: the NAL header does not say, `ph_non_ref_pic_flag` does).
   - Audio: one frame per unit from the frame headers (sync re-hunted after garbage; a header
     found while hunting is confirmed by the next one); a PTS belongs to the first frame starting
     in the PES.
@@ -110,7 +111,7 @@ let file = m.finish()?;
 
 - One program per TS (the first in the PAT); no program switching, no section-based
   metadata (SDT / EIT), no scrambled streams.
-- H.264 / HEVC access units follow PES packets: streams that put several pictures in one PES
+- H.264 / HEVC / H.266 access units follow PES packets: streams that put several pictures in one PES
   packet (rare in practice; not seen in broadcast, AVCHD or FFmpeg output) would be indexed as
   one unit.
 - DVD navigation (IFO / NAV packets), multiple VOB concatenation and angle interleaving are not
