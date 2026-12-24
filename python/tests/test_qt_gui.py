@@ -10505,7 +10505,7 @@ def test_dark_theme_and_egui_panel_chrome(app, tmp_path: Path):
         assert win.docks["Tools"].property("titleMode") == "grip"
         assert win.docks["Audio Meters"].titleBarWidget().height() == 6
         appearance = next(a.menu() for a in win.menuBar().actions() if a.menu() and a.menu().objectName() == "menu.View").findChild(QtWidgets.QMenu, "menu.View.Appearance")
-        assert [a.objectName() for a in appearance.actions()] == ["view.theme.darkest", "view.theme.dark", "view.theme.light", "view.appearanceMode.next"]
+        assert [a.objectName() for a in appearance.actions()] == ["view.theme.darkest", "view.theme.dark", "view.theme.light", "view.theme.cfa4", "view.appearanceMode.next"]
         win.set_theme("light")
         assert wait_until(app, lambda: theme.current().kind == "light", 10_000)
         assert app.palette().color(QtGui.QPalette.ColorRole.Window).name() == "#e8e8e8"

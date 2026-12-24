@@ -61,7 +61,7 @@ from .panels.timeline import HEADER_W, RULER_H, THUMBNAIL_MODES
 from .panels.tools import TOOLS
 
 # egui's ThemeKind::from_name → the appearance.colorTheme preference it sets
-THEME_NAMES = {"dark": "darkest", "darkest": "darkest", "medium": "dark", "grey": "dark", "gray": "dark", "light": "light"}
+THEME_NAMES = {"dark": "darkest", "darkest": "darkest", "medium": "dark", "grey": "dark", "gray": "dark", "light": "light", "cfa4": "cfa4"}
 
 
 def tool_by_name(name: Any) -> str | None:
@@ -769,7 +769,7 @@ class ControlServer(QObject):
         if theme_name is not None:
             pref = THEME_NAMES.get(theme_name.lower()) if isinstance(theme_name, str) else None
             if pref is None:
-                raise ControlError("unknown theme (dark, medium, light)")
+                raise ControlError("unknown theme (dark, medium, light, cfa4)")
             win.set_theme(pref)
         res = p.get("playbackRes")
         if res is not None:
