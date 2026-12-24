@@ -6674,3 +6674,5 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+	Dither 8-bit output	Дизеринг 8-бітного виводу
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Зменшує смуги на плавних градієнтах; не впливає на 10-бітний і HDR-вивід

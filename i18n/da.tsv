@@ -6693,3 +6693,5 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+	Dither 8-bit output	Dithering af 8-bit-output
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Mindsker banding i bløde overgange; ingen virkning på 10-bit- og HDR-output

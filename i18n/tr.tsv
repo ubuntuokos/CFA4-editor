@@ -6692,3 +6692,5 @@ export.summary	Low	düşük
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: saat kayması {ppm} ppm, {minutes} dk içinde {ms} ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: kayma sabit değil ({times} sn civarı), bu yüzden otomatik düzeltilmiyor
 	Analyzing audio…	Ses çözümleniyor…
+	Dither 8-bit output	8 bit çıktıya titreme (dithering) uygula
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Yumuşak geçişlerdeki şeritlenmeyi azaltır; 10 bit ve HDR çıktıyı etkilemez

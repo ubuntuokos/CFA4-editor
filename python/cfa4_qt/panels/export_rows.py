@@ -172,6 +172,9 @@ class ExportRows(QObject):
         self.max_depth.setObjectName("export.video.maxDepth")
         self.max_quality = QCheckBox(tr("Use Maximum Render Quality"), parent)
         self.max_quality.setObjectName("export.video.maxQuality")
+        self.dither = QCheckBox(tr("Dither 8-bit output"), parent)
+        self.dither.setObjectName("export.video.dither")
+        self.dither.setToolTip(tr("Reduces banding in smooth gradients; no effect on 10-bit and HDR output"))
         self.sample_rate = _combo(parent, "export.audio.sampleRate", SAMPLE_RATES)
         self.dsd_rate = _combo(parent, "export.audio.dsdRate", DSD_RATES, translate=False)
         self.channels = _combo(parent, "export.audio.channels", CHANNELS)
@@ -228,6 +231,7 @@ class ExportRows(QObject):
             check_row("gpu", self.gpu, ("gpuRendering",), "auto", "off"),
             check_row("maxDepth", self.max_depth, ("renderAtMaxDepth",)),
             check_row("maxQuality", self.max_quality, ("maxRenderQuality",)),
+            check_row("dither", self.dither, ("dither",)),
             combo_row("sampleRate", self.sample_rate, ("audio", "sample_rate")),
             Row("dsdRate", self.dsd_rate, ("audio", "dsd"), lambda: self.dsd_rate.currentData(),
                 lambda v: _show_combo(self.dsd_rate, dsd_multiple(v))),
@@ -260,6 +264,7 @@ class ExportRows(QObject):
         video.addRow(tr("GPU Rendering"), self.gpu)
         video.addRow(self.max_depth)
         video.addRow(self.max_quality)
+        video.addRow(self.dither)
         audio.addRow(tr("Sample Rate"), self.sample_rate)
         audio.addRow(tr("Sample Rate"), self.dsd_rate)
         audio.addRow(tr("Channels"), self.channels)
@@ -370,7 +375,7 @@ class ExportRows(QObject):
             "hwUniDirectionalB": hw and caps.get("uniDirectionalB") is True,
             "hwBFrameRefs": hw and caps.get("bFrameRefs") is True,
             "hwTemporalFilter": hw and caps.get("temporalFilter") is True,
-            "gpu": has_video, "maxDepth": has_video, "maxQuality": has_video,
+            "gpu": has_video, "maxDepth": has_video, "maxQuality": has_video, "dither": has_video,
             "sampleRate": has_audio and not dsd, "dsdRate": has_audio and dsd, "channels": has_audio, "binaural": has_audio,
             "bits": has_audio and pcm_or_flac, "flacLevel": has_audio and flac,
         }

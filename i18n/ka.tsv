@@ -6694,3 +6694,5 @@ export.summary	Low	დაბალი
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
 	Analyzing audio…	აუდიოს ანალიზი…
+	Dither 8-bit output	8-ბიტიანი გამოტანის დიზერინგი
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	ამცირებს ზოლებს მდორე გრადიენტებში; 10-ბიტიან და HDR გამოტანაზე არ მოქმედებს

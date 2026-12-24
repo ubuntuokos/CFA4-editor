@@ -6696,3 +6696,5 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name} : dérive d’horloge {ppm} ppm, {ms} ms sur {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name} : la dérive n’est pas constante (vers {times} s), elle n’est donc pas corrigée automatiquement
 	Analyzing audio…	Analyse de l’audio…
+	Dither 8-bit output	Tramer la sortie 8 bits
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Réduit les bandes dans les dégradés doux ; sans effet sur les sorties 10 bits et HDR

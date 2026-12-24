@@ -6691,3 +6691,5 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+	Dither 8-bit output	Rozptylování 8bitového výstupu
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Omezuje pruhování v plynulých přechodech; na 10bitový a HDR výstup nemá vliv

@@ -6698,3 +6698,5 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	Dither 8-bit output	8-Bit-Ausgabe dithern
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Verringert Streifenbildung in weichen Verläufen; ohne Wirkung auf 10-Bit- und HDR-Ausgabe

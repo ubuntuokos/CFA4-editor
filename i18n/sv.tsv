@@ -6693,3 +6693,5 @@ export.summary	Low	låg
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klockdrift {ppm} ppm, {ms} ms över {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
 	Analyzing audio…	Analyserar ljud…
+	Dither 8-bit output	Dithra 8-bitars utdata
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Minskar bandning i mjuka toningar; påverkar inte 10-bitars och HDR-utdata

@@ -6925,3 +6925,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	Dither 8-bit output	Dithering a 8 bites kimeneten
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Csökkenti a sávosodást a sima átmenetekben; a 10 bites és HDR kimenetre nem hat

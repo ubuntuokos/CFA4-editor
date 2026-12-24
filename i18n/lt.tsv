@@ -6694,3 +6694,5 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	Dither 8-bit output	8 bitų išvesties maišymas (dithering)
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Sumažina juostas glotniuose perėjimuose; neveikia 10 bitų ir HDR išvesties

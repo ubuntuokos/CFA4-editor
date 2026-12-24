@@ -6694,3 +6694,5 @@ export.summary	Low	ниско
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: отклонение на часовника {ppm} ppm, {ms} ms за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
 	Analyzing audio…	Анализиране на звука…
+	Dither 8-bit output	Дитъринг при 8-битов изход
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Намалява ивиците в плавните преходи; не влияе на 10-битов и HDR изход

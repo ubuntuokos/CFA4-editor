@@ -6693,3 +6693,5 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+	Dither 8-bit output	Sekoita 8-bittinen tuloste (dither)
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Vähentää raidoittumista tasaisissa liukuväreissä; ei vaikuta 10-bittiseen eikä HDR-tulosteeseen

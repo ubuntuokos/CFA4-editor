@@ -6693,3 +6693,5 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tijekom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+	Dither 8-bit output	Dithering 8-bitnog izlaza
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Smanjuje trake u glatkim prijelazima; ne utječe na 10-bitni i HDR izlaz

@@ -6693,3 +6693,5 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	Dither 8-bit output	8 биттік шығысқа дизеринг қолдану
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Біркелкі градиенттердегі жолақтарды азайтады; 10 биттік және HDR шығысына әсер етпейді
