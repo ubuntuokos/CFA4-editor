@@ -18,6 +18,16 @@ fn skip(reason: &str) {
     eprintln!("SKIPPED: {reason}");
 }
 
+/// A missing ffmpeg CLI: both switches forbid skipping.
+fn skip_cli(reason: &str) {
+    for var in ["CFA4_REQUIRE_VVC_ORACLE", "CFA4_REQUIRE_ORACLES"] {
+        if std::env::var(var).is_ok_and(|v| matches!(v.trim(), "1" | "true" | "yes" | "on")) {
+            panic!("{reason}, and {var}=1 forbids skipping");
+        }
+    }
+    eprintln!("SKIPPED: {reason}");
+}
+
 fn scratch(name: &str) -> PathBuf {
     let d = cfa4_testkit::workspace_root().join("target").join("export-tests").join(format!("vvc-queue-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
@@ -58,14 +68,26 @@ fn two_h266_exports_run_through_the_queue_and_decode() {
     assert_eq!(items(&mut s).len(), ids.len());
 
     let ffmpeg = std::env::var("CFA4_FFMPEG").unwrap_or_else(|_| "ffmpeg".into());
+    let mut frame_counts = Vec::new();
     for name in ["a.mp4", "b.mp4"] {
         let path = dir.join(name);
         assert!(std::fs::metadata(&path).is_ok_and(|m| m.len() > 0), "{name} was written");
         let Ok(o) = Command::new(&ffmpeg).args(["-v", "error", "-i"]).arg(&path).args(["-f", "null", "-"]).output() else {
-            skip("no ffmpeg CLI");
+            skip_cli("no ffmpeg CLI");
             return;
         };
         assert!(o.status.success() && o.stderr.is_empty(), "{name}: {}", String::from_utf8_lossy(&o.stderr));
+        // the file is H.266 and holds more than one picture
+        let Ok(o) = Command::new(&ffmpeg).args(["-v", "info", "-progress", "pipe:1", "-i"]).arg(&path).args(["-f", "null", "-"]).output() else {
+            skip_cli("no ffmpeg CLI");
+            return;
+        };
+        assert!(String::from_utf8_lossy(&o.stderr).contains("Video: vvc"), "{name} is not H.266");
+        let frames =
+            String::from_utf8_lossy(&o.stdout).lines().filter_map(|l| l.strip_prefix("frame=").and_then(|v| v.trim().parse::<u64>().ok())).max().unwrap_or(0);
+        assert!(frames > 1, "{name} holds {frames} pictures");
+        frame_counts.push(frames);
     }
+    assert_eq!(frame_counts.first(), frame_counts.get(1), "both speeds export the same range");
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -59,7 +59,10 @@ def run(cmd: list[str], **kw) -> None:
 
 def fetch(pin: dict, src: Path) -> None:
     if src.exists():
-        return
+        head = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
+        if head == pin["commit"]:
+            return
+        shutil.rmtree(src)  # a checkout of another (older) pin: start again
     src.parent.mkdir(parents=True, exist_ok=True)
     for cmd in (
         ["git", "init", "-q", str(src)],
