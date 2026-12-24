@@ -6662,3 +6662,4 @@ export.summary	Low	nizak
 	{count} variants made	Napravljeno varijanti: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Popunite bar jedan red: udicu, poziv na akciju, pripovedača, jezik ili odnos stranica
 	Quick Clip Variants	Varijante brzog klipa
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}

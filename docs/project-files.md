@@ -485,6 +485,17 @@ description is taken are left out of the list. Commands: `sequenceProfiles.list`
 pixel aspect and frame rate in one undo step and lists in `notApplied` what CFA4 sequences can't
 take yet (`interlaced`, `spherical`).
 
+Sharing: `sequenceProfiles.export {path, descriptions?, overwrite?}` writes the user's own profiles
+(or the named ones, built-in included) as one bundle,
+`{"format": "cfa4.sequence-profiles", "version": 1, "profiles": [{…}, …]}` (each entry as in the
+file above, without `format` and `version`), and refuses to replace an existing file unless
+`overwrite` is true. `sequenceProfiles.import {path, onConflict?}` reads a bundle or a single
+`cfa4.sequence-profile` file (at most 2 MiB, at most 2048 profiles) and never overwrites: a profile
+whose description is taken is skipped (`onConflict: "skip"`, the default) or saved as
+“… (imported)”, “… (imported 2)”, … (`"rename"`). The reply lists `imported`, `skipped` and `failed`
+(a bad profile in a bundle is refused on its own; the others still come in). The Sequence Profiles
+dialog has Import… and Export… buttons for both.
+
 The built-in list (`builtin_profiles()`) holds the common delivery formats, all with square pixels
 unless noted: HD 1080p and UHD 2160p at 23.976, 24, 25, 29.97, 30, 50, 59.94 and 60 fps; HD 720p at
 25, 29.97, 50 and 59.94 fps; DCI 2K Flat (1998×1080), DCI 2K Scope (2048×858) and DCI 4K Full

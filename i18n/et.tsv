@@ -6662,3 +6662,4 @@ export.summary	Low	madal
 	{count} variants made	Loodud {count} varianti
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täida vähemalt üks rida: konks, tegevusele kutse, jutustaja, keel või kuvasuhe
 	Quick Clip Variants	Kiirklipi variandid
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Imporditud: {imported}, vahele jäetud: {skipped} (juba olemas), tagasi lükatud: {failed}

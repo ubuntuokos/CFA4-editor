@@ -6660,3 +6660,4 @@ export.summary	Low	laag
 	{count} variants made	{count} varianten gemaakt
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vul ten minste één rij in: een haak, een oproep tot actie, een verteller, een taal of een beeldverhouding
 	Quick Clip Variants	Varianten van snelle clip
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Geïmporteerd: {imported}, overgeslagen: {skipped} (al aanwezig), geweigerd: {failed}

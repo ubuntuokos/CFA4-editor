@@ -6670,3 +6670,4 @@
 	{count} variants made	{count} variantes criadas
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Preencha pelo menos uma linha: um gancho, uma chamada para ação, um narrador, um idioma ou uma proporção
 	Quick Clip Variants	Variantes do clipe rápido
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, ignorados: {skipped} (já existem), recusados: {failed}

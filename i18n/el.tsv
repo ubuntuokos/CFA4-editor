@@ -6662,3 +6662,4 @@ export.summary	Low	χαμηλή
 	{count} variants made	Δημιουργήθηκαν {count} παραλλαγές
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Συμπληρώστε τουλάχιστον μία γραμμή: άγκιστρο, παρότρυνση για δράση, αφηγητή, γλώσσα ή αναλογία
 	Quick Clip Variants	Παραλλαγές γρήγορου κλιπ
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Εισήχθησαν: {imported}, παραλείφθηκαν: {skipped} (υπάρχουν ήδη), απορρίφθηκαν: {failed}

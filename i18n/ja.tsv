@@ -6669,3 +6669,4 @@
 	{count} variants made	{count} 件のバリエーションを作成しました
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	少なくとも 1 行を入力してください：フック、行動喚起、ナレーター、言語、またはアスペクト比
 	Quick Clip Variants	クイッククリップのバリエーション
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	インポート: {imported}、スキップ: {skipped}（既にあります）、拒否: {failed}

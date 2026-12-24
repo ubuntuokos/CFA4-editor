@@ -6662,3 +6662,4 @@ export.summary	Low	låg
 	{count} variants made	{count} varianter skapade
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Fyll i minst en rad: en krok, en uppmaning till handling, en berättare, ett språk eller ett bildformat
 	Quick Clip Variants	Snabbklippsvarianter
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importerade: {imported}, hoppade över: {skipped} (finns redan), avvisade: {failed}

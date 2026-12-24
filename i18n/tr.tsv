@@ -6661,3 +6661,4 @@ export.summary	Low	düşük
 	{count} variants made	{count} varyant oluşturuldu
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	En az bir satırı doldurun: kanca, eylem çağrısı, anlatıcı, dil veya en boy oranı
 	Quick Clip Variants	Hızlı Klip Varyantları
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	İçe aktarılan: {imported}, atlanan: {skipped} (zaten var), reddedilen: {failed}
