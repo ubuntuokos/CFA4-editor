@@ -67,6 +67,11 @@ PacketVideo; portions (C) 2004 and 2007 3GPP Organizational Partners (ARIB, ATIS
 TTC), 3GPP TS 26.073 and 26.173. Licensed under the Apache License, Version 2.0. See
 crates/amr/LICENSE.opencore-amr and crates/amr/NOTICE.opencore-amr.
 
+The motion, gait, day/night and ink maths in crates/lineart are ported from line-art-animation
+(https://github.com/jdhruv14/line-art-animation, commit f9be468823ce9efa763be038dca1a90077d2404e):
+Copyright (c) 2026 JDhruv14. Licensed under the MIT licence; the licence text ships with every package
+as LICENSE-line-art-animation (source: crates/lineart/LICENSE-line-art-animation).
+
 The live studio (crates/obs, apps/cfa4-studio-host) runs libobs, the core of OBS Studio
 (https://obsproject.com): Copyright (C) Lain Bailey and the OBS Studio contributors, licensed under
 the GNU General Public License, version 2 or later (some files ISC, MIT, BSD or LGPL-2.1-or-later).
