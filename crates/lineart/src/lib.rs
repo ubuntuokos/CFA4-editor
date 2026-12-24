@@ -10,6 +10,7 @@
 //! * [`motion`]: easing, seeded random, springs, pendulums, wind, keyed sequences and curves.
 //! * [`gait`]: the walk, shuffle and run solver (a planted foot never slides).
 //! * [`daynight`]: the time-of-day palette.
+//! * [`figures`]: the L3 figures (own design), as lists of drawing primitives.
 //! * [`ink`]: figure-space geometry and the path data of the pen drawing primitives.
 //!
 //! Time here is figure time in seconds and phase in cycles (`f64`), as in the original; the
@@ -17,6 +18,7 @@
 
 pub mod daynight;
 pub mod gait;
+pub mod figures;
 pub mod ink;
 pub mod motion;
 
