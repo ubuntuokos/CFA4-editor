@@ -53,6 +53,7 @@ fn add_media(p: &mut Project, map: &mut SourceMap, g: Generator) -> cfa4_project
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,

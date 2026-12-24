@@ -919,6 +919,7 @@ fn import_source(
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: Some(identity),
             }),
             bin,

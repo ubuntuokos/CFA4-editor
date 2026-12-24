@@ -59,6 +59,7 @@ fn matte_secs(color: [f32; 4], w: u32, h: u32, tone_db: Option<f32>, secs: i64) 
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,
