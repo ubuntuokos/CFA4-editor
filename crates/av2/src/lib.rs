@@ -15,6 +15,9 @@ pub mod cdf_set;
 pub mod frame;
 pub mod intra_frame_info;
 pub mod intra_mode;
+pub mod intra_pred;
+#[rustfmt::skip]
+pub mod intra_tables;
 pub mod obu;
 pub mod palette_dip;
 pub mod partition;
