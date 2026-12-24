@@ -209,7 +209,7 @@ the result's `sourceInClamped: [ids]` (present with `keepSourceIn`) names the cl
 **Colour** (`crates/engine/src/color.rs`): `sequence.colorSettings {workingSpace: rec709|rec2100-pq|
 rec2100-hlg, wideGamut, autoToneMap}`, `clip.interpretFootage {items?, colorSpace?: auto|<id>, pixelAspect?: [num, den]|file, auroDecoding?: bool}`
 (`auroDecoding: false` plays an Auro-3D carrier as its own channels, #323),
-`color.spaces`, `media.colorInfo {item}`, `media.auroInfo {item}` (`{carrier, decoding, audio}`); LUTs: `lut.import {path, name?}`, `lut.list`,
+`color.spaces`, `media.colorInfo {item}` (its `suggestion` is `null` or `{colorSpace, label, source, gamma, primaries}` from the camera's recording metadata, today Sony `NonRealTimeMeta`; accept it with `clip.interpretFootage {colorSpace}`), `media.auroInfo {item}` (`{carrier, decoding, audio}`); LUTs: `lut.import {path, name?}`, `lut.list`,
 `lut.remove {id}`, `lut.export {lut, path, format?}` (cube, 3dl or clf), `lut.checkProfile {path, profile?}` (checks a `.clf` file against the SMPTE ST 2136-10 broadcast profiles, `Live_Broadcast_LUT33` / `Live_Broadcast_LUT65` / `Live_Broadcast_Advanced`, or the one it declares; answers `{path, profile, conforms, findings[{severity, message}]}` and changes nothing), `lumetri.setInputLut` / `lumetri.setLook
 {clip?, lut: lib:<id>|builtin:<id>|"", path?}`, `lumetri.setSection {clip?, section, on?}`,
 `lumetri.applyMatch {clip?, referenceTime|referenceFrame|referenceTimecode, faceDetection?}`. Without

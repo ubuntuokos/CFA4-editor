@@ -1016,6 +1016,8 @@
 	Color Management · {n} item	Správa barev · {n} položka
 	Color Management · {n} items	Správa barev · položky: {n}
 	Media colour space (from file metadata): {detected}	Barevný prostor média (z metadat souboru): {detected}
+	Camera metadata ({source}) suggests: {space}	Metadata kamery ({source}) navrhují: {space}
+	Use suggested colour space	Použít navržený barevný prostor
 	Override media colour space:	Přepsat barevný prostor média:
 	Decode Auro-3D height channels	Dekódovat výškové kanály Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Vypnuto: soubor přehrává vlastní kanály, jako bez dekodéru Auro-3D.

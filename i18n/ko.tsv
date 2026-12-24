@@ -1866,6 +1866,8 @@
 	Media Cache Management	미디어 캐시 관리
 	Media Cache…	미디어 캐시…
 	Media colour space (from file metadata): {detected}	미디어 색 공간(파일 메타데이터): {detected}
+	Camera metadata ({source}) suggests: {space}	카메라 메타데이터({source}) 권장: {space}
+	Use suggested colour space	권장 색 공간 사용
 	Media Duration	미디어 지속 시간
 	Media End	미디어 끝
 	Media File	미디어 파일

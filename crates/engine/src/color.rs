@@ -524,7 +524,10 @@ fn color_info(s: &mut Session, p: &Value) -> Result<Value> {
     let Some(ItemKind::Media(m)) = s.project.item(id).map(|i| &i.kind) else { return Err(bad("media.colorInfo", "not a media item")) };
     let detected = m.info.video.as_ref().map(|v| ColorSpace::from_info(&v.color));
     let effective = detected.map(|d| cfa4_render::colorman::effective_space(m, d)).or(m.interpret.color_space);
+    let suggestion = detected.and_then(|d| camera_suggestion(s, m, d));
     Ok(json!({
+        // what the camera recorded about itself, offered for Interpret Footage; never applied here
+        "suggestion": suggestion,
         "detected": detected.map(|c| c.id()),
         "detectedLabel": detected.map(|c| c.label()),
         "metadata": m.info.video.as_ref().map(|v| json!({"transfer": format!("{:?}", v.color.transfer), "primaries": format!("{:?}", v.color.primaries), "matrix": format!("{:?}", v.color.matrix), "range": format!("{:?}", v.color.range)})),
@@ -535,6 +538,27 @@ fn color_info(s: &mut Session, p: &Value) -> Result<Value> {
         // mastering display / content light level and the peak tone mapping uses
         "hdrMetadata": m.info.video.as_ref().and_then(|v| v.hdr),
         "toneMapPeakNits": m.info.video.as_ref().and_then(|v| v.hdr.and_then(|h| h.peak_nits())),
+    }))
+}
+
+/// The colour space the camera's recording metadata names (CFA4-PROFESSIONAL-COLOR-SUITE-001 C3),
+/// when it says more than the stream's own codes do. None for offline media, and when the stream
+/// is signalled as PQ, HLG or linear: the two would contradict each other.
+fn camera_suggestion(s: &Session, m: &cfa4_project::MediaClip, detected: ColorSpace) -> Option<Value> {
+    use cfa4_color::Transfer;
+    let cfa4_project::MediaRef::File { path } = &m.media else { return None };
+    if m.offline || matches!(m.info.video.as_ref()?.color.transfer, Transfer::Pq | Transfer::Hlg | Transfer::Linear) {
+        return None;
+    }
+    let file = s.media.follow(path).ok()?;
+    let meta = cfa4_media::camera_meta::read_cached(std::path::Path::new(&file))?;
+    let cs = meta.color_space().filter(|cs| *cs != detected)?;
+    Some(json!({
+        "colorSpace": cs.id(),
+        "label": cs.label(),
+        "source": cfa4_media::camera_meta::SONY_SOURCE,
+        "gamma": meta.gamma,
+        "primaries": meta.primaries,
     }))
 }
 

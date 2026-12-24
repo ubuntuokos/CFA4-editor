@@ -380,6 +380,8 @@
 	Color Management · {n} item	Gestione del colore · {n} elemento
 	Color Management · {n} items	Gestione del colore · {n} elementi
 	Media colour space (from file metadata): {detected}	Spazio colore del media (dai metadati del file): {detected}
+	Camera metadata ({source}) suggests: {space}	I metadati della videocamera ({source}) suggeriscono: {space}
+	Use suggested colour space	Usa lo spazio colore suggerito
 	Override media colour space:	Sostituisci spazio colore del media:
 	Use file metadata	Usa i metadati del file
 	Sequence Color Management	Gestione del colore della sequenza

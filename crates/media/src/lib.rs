@@ -17,6 +17,7 @@ pub mod auro;
 pub mod backend_only;
 pub mod backends;
 pub mod cache;
+pub mod camera_meta;
 pub mod cancel;
 pub mod digits;
 pub mod dpx;

@@ -1084,6 +1084,8 @@
 	Color Management · {n} item	ფერების მართვა · {n} ელემენტი
 	Color Management · {n} items	ფერების მართვა · {n} ელემენტი
 	Media colour space (from file metadata): {detected}	მედიის ფერთა სივრცე (ფაილის მეტამონაცემებიდან): {detected}
+	Camera metadata ({source}) suggests: {space}	კამერის მეტამონაცემები ({source}) გთავაზობთ: {space}
+	Use suggested colour space	შემოთავაზებული ფერთა სივრცის გამოყენება
 	Override media colour space:	მედიის ფერთა სივრცის ჩანაცვლება:
 	Decode Auro-3D height channels	Auro-3D სიმაღლის არხების დეკოდირება
 	Off: the file plays its own channels, as without an Auro-3D decoder.	გამორთული: ფაილი თავის არხებს უკრავს, როგორც Auro-3D დეკოდერის გარეშე.

@@ -384,6 +384,8 @@
 	Color Management · {n} item	カラーマネジメント · {n} 項目
 	Color Management · {n} items	カラーマネジメント · {n} 項目
 	Media colour space (from file metadata): {detected}	メディアのカラースペース (ファイルのメタデータから): {detected}
+	Camera metadata ({source}) suggests: {space}	カメラのメタデータ（{source}）の推奨: {space}
+	Use suggested colour space	推奨カラースペースを使用
 	Override media colour space:	メディアのカラースペースを上書き:
 	Use file metadata	ファイルのメタデータを使用
 	Sequence Color Management	シーケンスのカラーマネジメント

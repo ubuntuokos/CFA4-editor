@@ -1181,6 +1181,8 @@
 	Color Management · {n} item	Värvihaldus · {n} üksus
 	Color Management · {n} items	Värvihaldus · {n} üksust
 	Media colour space (from file metadata): {detected}	Meedia värviruum (faili metaandmetest): {detected}
+	Camera metadata ({source}) suggests: {space}	Kaamera metaandmed ({source}) soovitavad: {space}
+	Use suggested colour space	Kasuta soovitatud värviruumi
 	Override media colour space:	Alista meedia värviruum:
 	Decode Auro-3D height channels	Dekodeeri Auro-3D kõrguskanalid
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Väljas: fail esitab oma kanalid nagu ilma Auro-3D dekoodrita.

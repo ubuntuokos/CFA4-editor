@@ -1164,6 +1164,8 @@
 	Color Management · {n} item	రంగు నిర్వహణ · {n} అంశం
 	Color Management · {n} items	రంగు నిర్వహణ · {n} అంశాలు
 	Media colour space (from file metadata): {detected}	మీడియా కలర్ స్పేస్ (ఫైల్ మెటాడేటా నుండి): {detected}
+	Camera metadata ({source}) suggests: {space}	కెమెరా మెటాడేటా ({source}) సూచన: {space}
+	Use suggested colour space	సూచించిన కలర్ స్పేస్‌ను వాడు
 	Override media colour space:	మీడియా కలర్ స్పేస్‌ను భర్తీ చేయి:
 	Decode Auro-3D height channels	Auro-3D ఎత్తు ఛానెల్‌లను డీకోడ్ చేయి
 	Off: the file plays its own channels, as without an Auro-3D decoder.	ఆఫ్: Auro-3D డీకోడర్ లేనట్లుగానే, ఫైల్ దాని స్వంత ఛానెల్‌లను ప్లే చేస్తుంది.

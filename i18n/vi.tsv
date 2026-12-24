@@ -1014,6 +1014,8 @@
 	Color Management · {n} item	Quản lý màu · {n} mục
 	Color Management · {n} items	Quản lý màu · {n} mục
 	Media colour space (from file metadata): {detected}	Không gian màu của phương tiện (từ siêu dữ liệu tệp): {detected}
+	Camera metadata ({source}) suggests: {space}	Siêu dữ liệu máy quay ({source}) đề xuất: {space}
+	Use suggested colour space	Dùng không gian màu được đề xuất
 	Override media colour space:	Ghi đè không gian màu của phương tiện:
 	Decode Auro-3D height channels	Giải mã kênh độ cao Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Tắt: tệp phát các kênh của chính nó, như khi không có bộ giải mã Auro-3D.

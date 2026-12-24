@@ -385,6 +385,8 @@
 	Color Management · {n} item	Gestion des couleurs · {n} élément
 	Color Management · {n} items	Gestion des couleurs · {n} éléments
 	Media colour space (from file metadata): {detected}	Espace colorimétrique du média (d'après les métadonnées du fichier) : {detected}
+	Camera metadata ({source}) suggests: {space}	Les métadonnées de la caméra ({source}) suggèrent : {space}
+	Use suggested colour space	Utiliser l’espace colorimétrique suggéré
 	Override media colour space:	Remplacer l'espace colorimétrique du média :
 	Use file metadata	Utiliser les métadonnées du fichier
 	Sequence Color Management	Gestion des couleurs de la séquence

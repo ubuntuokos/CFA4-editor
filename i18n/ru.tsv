@@ -408,6 +408,8 @@
 	Color Management · {n} item	Управление цветом · {n} элемент
 	Color Management · {n} items	Управление цветом · {n} элементов
 	Media colour space (from file metadata): {detected}	Цветовое пространство медиа (из метаданных файла): {detected}
+	Camera metadata ({source}) suggests: {space}	Метаданные камеры ({source}) предлагают: {space}
+	Use suggested colour space	Использовать предложенное цветовое пространство
 	Override media colour space:	Переопределить цветовое пространство медиа:
 	Use file metadata	Использовать метаданные файла
 	Sequence Color Management	Управление цветом секвенции

@@ -1202,6 +1202,8 @@
 	Color Management · {n} item	Upravljanje barv · {n} element
 	Color Management · {n} items	Upravljanje barv · elementov: {n}
 	Media colour space (from file metadata): {detected}	Barvni prostor predstavnosti (iz metapodatkov datoteke): {detected}
+	Camera metadata ({source}) suggests: {space}	Metapodatki kamere ({source}) predlagajo: {space}
+	Use suggested colour space	Uporabi predlagani barvni prostor
 	Override media colour space:	Preglasi barvni prostor predstavnosti:
 	Decode Auro-3D height channels	Dekodiraj višinske kanale Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Izklopljeno: datoteka predvaja svoje kanale, kot brez dekodirnika Auro-3D.
