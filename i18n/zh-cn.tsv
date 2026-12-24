@@ -6640,3 +6640,6 @@
 	{count} variants made	已制作 {count} 个变体
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	请至少填写一行：开场钩子、行动号召、旁白、语言或宽高比
 	Quick Clip Variants	快速剪辑变体
+	Render previews automatically when idle	空闲时自动渲染预览
+	Idle time before automatic rendering	自动渲染前的空闲时间
+	Disk limit for automatic previews	自动预览的磁盘上限

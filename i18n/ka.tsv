@@ -6663,3 +6663,6 @@ export.summary	Low	დაბალი
 	{count} variants made	შეიქმნა {count} ვარიანტი
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	შეავსეთ ერთი მწკრივი მაინც: მისაზიდი, მოწოდება მოქმედებისკენ, მთხრობელი, ენა ან თანაფარდობა
 	Quick Clip Variants	სწრაფი კლიპის ვარიანტები
+	Render previews automatically when idle	წინასწარი ხედების ავტომატური რენდერი უმოქმედობისას
+	Idle time before automatic rendering	უმოქმედობის დრო ავტომატურ რენდერამდე
+	Disk limit for automatic previews	ავტომატური წინასწარი ხედების დისკის ლიმიტი

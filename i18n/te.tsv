@@ -6605,3 +6605,6 @@ export.summary	Low	తక్కువ
 	{count} variants made	{count} రూపాంతరాలు చేయబడ్డాయి
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	కనీసం ఒక వరుస నింపండి: హుక్, చర్యకు పిలుపు, వ్యాఖ్యాత, భాష లేదా నిష్పత్తి
 	Quick Clip Variants	త్వరిత క్లిప్ రూపాంతరాలు
+	Render previews automatically when idle	నిష్క్రియంగా ఉన్నప్పుడు ప్రివ్యూలను స్వయంచాలకంగా రెండర్ చేయి
+	Idle time before automatic rendering	స్వయంచాలక రెండరింగ్‌కు ముందు నిష్క్రియ సమయం
+	Disk limit for automatic previews	స్వయంచాలక ప్రివ్యూల డిస్క్ పరిమితి

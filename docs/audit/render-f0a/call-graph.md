@@ -200,6 +200,8 @@ graph LR
 | `cfa4-engine/atrac_convert.rs` | `cfa4-export` | `Progress`, `Report`, `write_wav` |
 | `cfa4-engine/atrac_convert.rs` | `cfa4-media` | `open_path` |
 | `cfa4-engine/atrac_convert.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
+| `cfa4-engine/auto_previews.rs` | `cfa4-render` | `preview` |
+| `cfa4-engine/auto_previews.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-engine/autosave.rs` | `cfa4-project` | `AudioType`, `EssentialSound`, `Project` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-audio-dsp` | `remix` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-project` | `ClipId`, `TrackItem` |
@@ -1232,12 +1234,13 @@ A többi 883 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-qc` | `target.rs` | struct | `ColorTarget` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
-### Render, kompozíció, előnézet, proxy (72)
+### Render, kompozíció, előnézet, proxy (73)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
 | `cfa4-audio-dsp` | `effects/mod.rs` | struct | `EffectInfo` |
 | `cfa4-audio-dsp` | `remix.rs` | struct | `Plan` |
+| `cfa4-engine` | `auto_previews.rs` | struct | `AutoPreviews` |
 | `cfa4-engine` | `clip_ops.rs` | struct | `SourceView` |
 | `cfa4-engine` | `gesture_evdev.rs` | enum | `HandSource` |
 | `cfa4-engine` | `lib.rs` | trait | `DisplayRenderer` |

@@ -6660,3 +6660,6 @@
 	{count} variants made	{count} varianti create
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Compila almeno una riga: un gancio, un invito all’azione, un narratore, una lingua o le proporzioni
 	Quick Clip Variants	Varianti della clip rapida
+	Render previews automatically when idle	Renderizza automaticamente le anteprime quando inattivo
+	Idle time before automatic rendering	Tempo di inattività prima del rendering automatico
+	Disk limit for automatic previews	Limite su disco per le anteprime automatiche

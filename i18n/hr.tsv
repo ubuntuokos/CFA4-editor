@@ -6662,3 +6662,6 @@ export.summary	Low	niska
 	{count} variants made	Izrađeno inačica: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Ispunite barem jedan redak: udicu, poziv na akciju, pripovjedača, jezik ili omjer slike
 	Quick Clip Variants	Inačice brzog isječka
+	Render previews automatically when idle	Automatski renderiraj preglede u mirovanju
+	Idle time before automatic rendering	Vrijeme mirovanja prije automatskog renderiranja
+	Disk limit for automatic previews	Ograničenje diska za automatske preglede

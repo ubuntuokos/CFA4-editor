@@ -6643,3 +6643,6 @@
 	{count} variants made	Створено варіантів: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заповніть щонайменше один рядок: гачок, заклик до дії, диктора, мову або співвідношення сторін
 	Quick Clip Variants	Варіанти швидкого кліпу
+	Render previews automatically when idle	Автоматично прораховувати перегляди під час простою
+	Idle time before automatic rendering	Час простою перед автоматичним прорахунком
+	Disk limit for automatic previews	Ліміт диска для автоматичних переглядів

@@ -8406,6 +8406,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "auto_previews.rs",
+   "name": "AutoPreviews"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "clip_ops.rs",
    "name": "SourceView"
   },
@@ -9846,6 +9853,16 @@
   },
   {
    "from": "cfa4-engine/atrac_convert.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/auto_previews.rs",
+   "item": "preview",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/auto_previews.rs",
    "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
   },

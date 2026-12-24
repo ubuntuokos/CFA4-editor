@@ -6654,3 +6654,6 @@
 	{count} variants made	변형 {count}개를 만들었습니다
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	한 행 이상을 채우세요: 훅, 행동 유도, 내레이터, 언어 또는 화면 비율
 	Quick Clip Variants	퀵 클립 변형
+	Render previews automatically when idle	유휴 상태일 때 미리보기 자동 렌더링
+	Idle time before automatic rendering	자동 렌더링 전 유휴 시간
+	Disk limit for automatic previews	자동 미리보기 디스크 한도

@@ -6662,3 +6662,6 @@ export.summary	Low	matala
 	{count} variants made	{count} versiota luotu
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täytä vähintään yksi rivi: koukku, toimintakehotus, kertoja, kieli tai kuvasuhde
 	Quick Clip Variants	Pikaleikkeen versiot
+	Render previews automatically when idle	Renderöi esikatselut automaattisesti joutilaana
+	Idle time before automatic rendering	Joutoaika ennen automaattista renderöintiä
+	Disk limit for automatic previews	Automaattisten esikatselujen levytilaraja

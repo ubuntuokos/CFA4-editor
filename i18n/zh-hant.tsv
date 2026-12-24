@@ -6659,3 +6659,6 @@ export.summary	Low	低
 	{count} variants made	已製作 {count} 個變體
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	請至少填寫一列：開場鉤子、行動呼籲、旁白、語言或長寬比
 	Quick Clip Variants	快速剪輯變體
+	Render previews automatically when idle	閒置時自動算繪預覽
+	Idle time before automatic rendering	自動算繪前的閒置時間
+	Disk limit for automatic previews	自動預覽的磁碟上限

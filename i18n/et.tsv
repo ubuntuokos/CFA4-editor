@@ -6662,3 +6662,6 @@ export.summary	Low	madal
 	{count} variants made	Loodud {count} varianti
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täida vähemalt üks rida: konks, tegevusele kutse, jutustaja, keel või kuvasuhe
 	Quick Clip Variants	Kiirklipi variandid
+	Render previews automatically when idle	Renderda eelvaated automaatselt jõudeolekus
+	Idle time before automatic rendering	Jõudeoleku aeg enne automaatset renderdamist
+	Disk limit for automatic previews	Automaatsete eelvaadete kettapiirang

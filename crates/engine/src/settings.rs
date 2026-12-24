@@ -1073,6 +1073,11 @@ pub struct TimelinePrefs {
     pub add_tracks_automatically: bool,
     /// Files dropped onto the Timeline are placed directly on it.
     pub drop_import_to_timeline: bool,
+    /// Render previews automatically while nothing else happens (CG4).
+    pub auto_render_previews: bool,
+    pub auto_render_idle_seconds: u32,
+    /// Disk limit of the automatically rendered previews, in GB.
+    pub auto_render_cap_gb: u32,
 }
 
 impl Default for TimelinePrefs {
@@ -1100,6 +1105,9 @@ impl Default for TimelinePrefs {
             restore_open_sequences: true,
             add_tracks_automatically: true,
             drop_import_to_timeline: true,
+            auto_render_previews: false,
+            auto_render_idle_seconds: 5,
+            auto_render_cap_gb: 20,
         }
     }
 }
@@ -1964,6 +1972,9 @@ static CATEGORIES: &[Category] = &[
             b("timeline.returnToBeginning", "At playback end, return to beginning when restarting playback", true),
             b("timeline.outOfSyncUnlinked", "Display out of sync indicators for unlinked clips", false),
             b("timeline.playAfterRendering", "Play after rendering previews", true),
+            b("timeline.autoRenderPreviews", "Render previews automatically when idle", true),
+            f("timeline.autoRenderIdleSeconds", "Idle time before automatic rendering", int(1.0, 600.0, "seconds"), true),
+            f("timeline.autoRenderCapGb", "Disk limit for automatic previews", int(1.0, 1000.0, "GB"), true),
             b("timeline.clipMismatchWarning", "Show Clip Mismatch Warning dialog", false),
             b("timeline.matchFrameSetsIn", "Match frame sets in point", false),
             b("timeline.restoreOpenSequences", "Restore open sequences when opening projects", true),

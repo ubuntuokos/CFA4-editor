@@ -6660,3 +6660,6 @@ export.summary	Low	nízká
 	{count} variants made	Vytvořeno variant: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vyplňte alespoň jeden řádek: háček, výzvu k akci, vypravěče, jazyk nebo poměr stran
 	Quick Clip Variants	Varianty rychlého klipu
+	Render previews automatically when idle	Automaticky renderovat náhledy při nečinnosti
+	Idle time before automatic rendering	Doba nečinnosti před automatickým renderováním
+	Disk limit for automatic previews	Limit disku pro automatické náhledy

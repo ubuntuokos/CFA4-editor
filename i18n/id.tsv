@@ -6668,3 +6668,6 @@
 	{count} variants made	{count} varian dibuat
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Isi setidaknya satu baris: kait, ajakan bertindak, narator, bahasa, atau rasio aspek
 	Quick Clip Variants	Varian Klip Cepat
+	Render previews automatically when idle	Render pratinjau otomatis saat menganggur
+	Idle time before automatic rendering	Waktu menganggur sebelum render otomatis
+	Disk limit for automatic previews	Batas disk untuk pratinjau otomatis

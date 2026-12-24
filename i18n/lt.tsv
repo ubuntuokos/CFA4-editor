@@ -6663,3 +6663,6 @@ export.summary	Low	žema
 	{count} variants made	Sukurta variantų: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Užpildykite bent vieną eilutę: kabliuką, raginimą veikti, pasakotoją, kalbą arba kraštinių santykį
 	Quick Clip Variants	Greitojo klipo variantai
+	Render previews automatically when idle	Automatiškai atvaizduoti peržiūras neveikos metu
+	Idle time before automatic rendering	Neveikos laikas prieš automatinį atvaizdavimą
+	Disk limit for automatic previews	Automatinių peržiūrų disko riba
