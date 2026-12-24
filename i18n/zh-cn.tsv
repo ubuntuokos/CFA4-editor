@@ -6736,3 +6736,4 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	没有审阅备注。备注属于入点与出点之间的范围，或播放指示器处的帧。
 	Review notes are not saved with the project.	审阅备注不会随项目保存。
 	{note} (changed since the note was made)	{note}（添加备注后内容已更改）
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕为明文，因为 Interop 字幕无法加密（ISDCF Doc 14）

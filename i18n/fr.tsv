@@ -6761,3 +6761,4 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Aucune note de relecture. Une note porte sur la plage d’entrée/sortie ou sur l’image à la tête de lecture.
 	Review notes are not saved with the project.	Les notes de relecture ne sont pas enregistrées avec le projet.
 	{note} (changed since the note was made)	{note} (modifié depuis la création de la note)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Une composition Interop chiffrée a ses sous-titres en clair, car les sous-titres Interop ne peuvent pas être chiffrés (ISDCF Doc 14)

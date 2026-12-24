@@ -6756,3 +6756,4 @@ export.summary	Low	niska
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Brak uwag z przeglądu. Uwaga dotyczy zakresu od punktu wejścia do wyjścia albo klatki przy głowicy odtwarzania.
 	Review notes are not saved with the project.	Uwagi z przeglądu nie są zapisywane z projektem.
 	{note} (changed since the note was made)	{note} (zmienione od czasu dodania uwagi)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Zaszyfrowana kompozycja Interop ma napisy niezaszyfrowane, ponieważ napisów Interop nie można szyfrować (ISDCF Doc 14)

@@ -6759,3 +6759,4 @@ export.summary	Low	žema
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Peržiūros pastabų nėra. Pastaba priskiriama įėjimo ir išėjimo taškų intervalui arba kadrui ties atkūrimo galvute.
 	Review notes are not saved with the project.	Peržiūros pastabos neįrašomos su projektu.
 	{note} (changed since the note was made)	{note} (pakeista po pastabos sukūrimo)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Užšifruota Interop kompozicija turi nešifruotus subtitrus, nes Interop subtitrų užšifruoti negalima (ISDCF Doc 14)

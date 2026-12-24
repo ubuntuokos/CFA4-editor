@@ -6759,3 +6759,4 @@ export.summary	Low	nizka
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ni opomb pregleda. Opomba se nanaša na obseg med vhodno in izhodno točko ali na sličico pri predvajalni glavi.
 	Review notes are not saved with the project.	Opombe pregleda se ne shranijo s projektom.
 	{note} (changed since the note was made)	{note} (spremenjeno od nastanka opombe)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana kompozicija Interop ima podnapise nešifrirane, ker podnapisov Interop ni mogoče šifrirati (ISDCF Doc 14)

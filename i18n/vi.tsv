@@ -6756,3 +6756,4 @@ export.summary	Low	thấp
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Chưa có ghi chú duyệt. Ghi chú gắn với đoạn từ điểm vào đến điểm ra, hoặc với khung hình tại đầu phát.
 	Review notes are not saved with the project.	Ghi chú duyệt không được lưu cùng dự án.
 	{note} (changed since the note was made)	{note} (đã thay đổi kể từ khi tạo ghi chú)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Một composition Interop được mã hóa có phụ đề không mã hóa, vì phụ đề Interop không thể mã hóa (ISDCF Doc 14)

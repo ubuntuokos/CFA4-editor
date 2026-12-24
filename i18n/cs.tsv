@@ -6756,3 +6756,4 @@ export.summary	Low	nízká
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
 	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
 	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrovaná kompozice Interop má titulky nešifrované, protože titulky Interop nelze šifrovat (ISDCF Doc 14)

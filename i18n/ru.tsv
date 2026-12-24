@@ -6739,3 +6739,4 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нет заметок проверки. Заметка относится к диапазону между точками входа и выхода или к кадру у указателя воспроизведения.
 	Review notes are not saved with the project.	Заметки проверки не сохраняются вместе с проектом.
 	{note} (changed since the note was made)	{note} (изменено после создания заметки)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	У зашифрованной композиции Interop субтитры не зашифрованы, потому что субтитры Interop нельзя шифровать (ISDCF Doc 14)

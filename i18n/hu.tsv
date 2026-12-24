@@ -6990,3 +6990,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nincs ellenőrzési megjegyzés. A megjegyzés a be- és kilépési pont közti tartományhoz, vagy a lejátszófejnél lévő képkockához tartozik.
 	Review notes are not saved with the project.	Az ellenőrzési megjegyzések nem mentődnek a projekttel.
 	{note} (changed since the note was made)	{note} (a megjegyzés óta megváltozott)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	A titkosított Interop kompozíció feliratai titkosítatlanok, mert az Interop feliratok nem titkosíthatók (ISDCF Doc 14)

@@ -6758,3 +6758,4 @@ export.summary	Low	χαμηλή
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Δεν υπάρχουν σημειώσεις ελέγχου. Μια σημείωση αφορά το διάστημα εισόδου/εξόδου ή το καρέ στην κεφαλή αναπαραγωγής.
 	Review notes are not saved with the project.	Οι σημειώσεις ελέγχου δεν αποθηκεύονται με το έργο.
 	{note} (changed since the note was made)	{note} (άλλαξε μετά τη δημιουργία της σημείωσης)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Μια κρυπτογραφημένη σύνθεση Interop έχει τους υπότιτλους σε καθαρό κείμενο, επειδή οι υπότιτλοι Interop δεν μπορούν να κρυπτογραφηθούν (ISDCF Doc 14)

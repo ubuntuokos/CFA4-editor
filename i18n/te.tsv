@@ -6701,3 +6701,4 @@ export.summary	Low	తక్కువ
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	సమీక్ష గమనికలు లేవు. గమనిక ఇన్/అవుట్ పరిధికి లేదా ప్లేహెడ్ వద్ద ఉన్న ఫ్రేమ్‌కు చెందుతుంది.
 	Review notes are not saved with the project.	సమీక్ష గమనికలు ప్రాజెక్ట్‌తో సేవ్ చేయబడవు.
 	{note} (changed since the note was made)	{note} (గమనిక చేసిన తర్వాత మారింది)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	గుప్తీకరించిన Interop కంపోజిషన్‌లో ఉపశీర్షికలు గుప్తీకరించబడవు, ఎందుకంటే Interop ఉపశీర్షికలను గుప్తీకరించలేరు (ISDCF Doc 14)

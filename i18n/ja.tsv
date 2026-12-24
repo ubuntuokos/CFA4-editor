@@ -6765,3 +6765,4 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
 	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
 	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	暗号化された Interop コンポジションの字幕は平文です。Interop の字幕は暗号化できないためです（ISDCF Doc 14）

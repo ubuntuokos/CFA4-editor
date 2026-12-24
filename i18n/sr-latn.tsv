@@ -6758,3 +6758,4 @@ export.summary	Low	nizak
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nema beležaka pregleda. Beleška se odnosi na opseg ulazne i izlazne tačke ili na frejm kod glave za reprodukciju.
 	Review notes are not saved with the project.	Beleške pregleda se ne čuvaju sa projektom.
 	{note} (changed since the note was made)	{note} (promenjeno od pravljenja beleške)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrovana Interop kompozicija ima titlove nešifrovane jer se Interop titlovi ne mogu šifrovati (ISDCF Doc 14)

@@ -6758,3 +6758,4 @@ export.summary	Low	madal
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ülevaatuse märkmeid pole. Märge kuulub sisse-/väljapunkti vahemiku või taasesituspea juures oleva kaadri juurde.
 	Review notes are not saved with the project.	Ülevaatuse märkmeid ei salvestata koos projektiga.
 	{note} (changed since the note was made)	{note} (muudetud pärast märkme loomist)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Krüpteeritud Interop-kompositsioonil on subtiitrid krüpteerimata, sest Interopi subtiitreid ei saa krüpteerida (ISDCF Doc 14)

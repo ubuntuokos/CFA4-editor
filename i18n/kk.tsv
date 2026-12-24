@@ -6758,3 +6758,4 @@ export.summary	Low	төмен
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Тексеру жазбалары жоқ. Жазба кіру/шығу аралығына немесе ойнату басындағы кадрға қатысты болады.
 	Review notes are not saved with the project.	Тексеру жазбалары жобамен бірге сақталмайды.
 	{note} (changed since the note was made)	{note} (жазба жасалғаннан кейін өзгерген)
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрланған Interop композициясының субтитрлері шифрланбаған, себебі Interop субтитрлерін шифрлау мүмкін емес (ISDCF Doc 14)
