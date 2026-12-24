@@ -65,7 +65,9 @@ def png_pixmap(result: Any) -> QPixmap | None:
         data = base64.b64decode(result.get("pngBase64") or "", validate=True)
     except (ValueError, TypeError):
         return None
-    image = QImage.fromData(data, "PNG")
+    # loadFromData, not fromData: PySide6's stubs give fromData's format as bytes, but it takes a str
+    image = QImage()
+    image.loadFromData(data, "PNG")
     return None if image.isNull() else QPixmap.fromImage(image)
 
 

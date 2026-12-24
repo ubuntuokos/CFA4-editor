@@ -32,8 +32,11 @@ def saved_when(cand: dict[str, Any]) -> str:
     when = cand.get("savedAt")
     if isinstance(when, str) and when:
         return when
+    unix = cand.get("savedUnix")
+    if unix is None:
+        return tr("an unknown time")
     try:
-        return datetime.datetime.fromtimestamp(int(cand.get("savedUnix")), tz=datetime.UTC).astimezone().strftime("%Y-%m-%d %H:%M:%S")
+        return datetime.datetime.fromtimestamp(int(unix), tz=datetime.UTC).astimezone().strftime("%Y-%m-%d %H:%M:%S")
     except (TypeError, ValueError, OverflowError, OSError):
         return tr("an unknown time")
 
