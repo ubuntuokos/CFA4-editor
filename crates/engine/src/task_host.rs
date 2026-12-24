@@ -283,7 +283,15 @@ impl TaskHost {
     pub fn preview(&mut self, class: Class, ram_bytes: u64, cpu_milli: u64) -> Preview {
         self.refresh(false);
         let request = self.fit(class, ram_bytes, cpu_milli);
-        let ahead = self.all().iter().filter(|t| matches!(t.state, State::Queued | State::Waiting) && class_rank(t.request.class) <= class_rank(class)).count();
+        // a new task has normal priority: a lowered one of its class does not go before it
+        let ahead = self
+            .all()
+            .iter()
+            .filter(|t| {
+                let rank = class_rank(t.request.class);
+                matches!(t.state, State::Queued | State::Waiting) && (rank < class_rank(class) || (rank == class_rank(class) && t.priority >= Priority::Normal))
+            })
+            .count();
         let queued = |ahead: usize| if ahead == 1 { "1 task is ahead in the queue".to_owned() } else { format!("{ahead} tasks are ahead in the queue") };
         match self.manager.check(&request, &self.snap, &self.monitor) {
             Ok(_) if ahead == 0 => Preview { verdict: "start", reasons: Vec::new(), ahead },
@@ -615,6 +623,18 @@ mod tests {
         h.schedule("x", now + MIN, None, MissedStart::RunLate).unwrap();
         assert!(h.decide("x", "explode").is_err());
         assert!(h.schedule("tz", now, Some("Nowhere/Atlantis".into()), MissedStart::RunLate).is_err());
+    }
+
+    #[test]
+    fn a_lowered_task_is_not_ahead_of_a_new_one() {
+        let mut h = host_with(Some(14 * GIB));
+        let big = |h: &mut TaskHost| h.fit(Class::Background, 10 * GIB, 1000);
+        assert_eq!(h.admit("job-1", big), Admission::Start);
+        assert!(matches!(h.admit("job-2", big), Admission::Wait(_)));
+        assert_eq!(h.preview(Class::Background, GIB, 1000).ahead, 1);
+        let version = h.task("job-2").map_or(0, |t| t.version);
+        h.set_priority("job-2", version, "low").expect("lowered");
+        assert_eq!(h.preview(Class::Background, GIB, 1000).ahead, 0);
     }
 
     /// A journal that keeps what it was told.
