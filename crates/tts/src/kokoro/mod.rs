@@ -13,6 +13,7 @@ mod layers;
 mod model;
 mod weights;
 
+use std::ops::Range;
 use std::path::Path;
 
 use crate::TtsError;
@@ -53,6 +54,12 @@ impl Kokoro {
 
     /// Speak `phonemes` with `voice` at `speed` (0.5–2). Deterministic for a given `seed`.
     pub fn speak(&self, phonemes: &str, voice: &VoicePack, speed: f64, seed: u64) -> Result<Vec<f32>, TtsError> {
+        Ok(self.speak_timed(phonemes, voice, speed, seed)?.0)
+    }
+
+    /// [`Kokoro::speak`], and the sample range of every character of `phonemes` (empty for a
+    /// character outside the vocabulary).
+    pub fn speak_timed(&self, phonemes: &str, voice: &VoicePack, speed: f64, seed: u64) -> Result<(Vec<f32>, Vec<Range<usize>>), TtsError> {
         if !(0.5..=2.0).contains(&speed) {
             return Err(TtsError::Invalid("speed must be between 0.5 and 2".into()));
         }
@@ -64,12 +71,32 @@ impl Kokoro {
             return Err(TtsError::Invalid(format!("at most {MAX_PHONEMES} phonemes per pass")));
         }
         let style = weights::style_for(&voice.0, ids.len(), self.model.device())?;
-        let out = self.model.forward(&ids, &style, speed, seed)?;
+        let (out, frames) = self.model.forward(&ids, &style, speed, seed)?;
         if out.iter().any(|s| !s.is_finite()) {
             return Err(TtsError::Model("the model produced invalid samples".into()));
         }
-        Ok(out)
+        let spoken = phonemes.chars().map(|c| self.vocab.contains_key(&c));
+        let ranges = sample_ranges(spoken, &frames, out.len());
+        Ok((out, ranges))
     }
+}
+
+/// Share `samples` out over `frames` (leading boundary token, one per spoken character, trailing
+/// boundary token) and give each character its range.
+fn sample_ranges(spoken: impl Iterator<Item = bool>, frames: &[usize], samples: usize) -> Vec<Range<usize>> {
+    let total = frames.iter().fold(0u128, |a, n| a.saturating_add(*n as u128)).max(1);
+    let sample = |frame: u128| usize::try_from(frame.saturating_mul(samples as u128) / total).map_or(samples, |s| s.min(samples));
+    let mut tokens = frames.iter().skip(1);
+    let mut at = frames.first().map_or(0, |n| *n as u128);
+    spoken
+        .map(|is_token| {
+            let start = sample(at);
+            if is_token {
+                at = at.saturating_add(tokens.next().map_or(0, |n| *n as u128));
+            }
+            start..sample(at)
+        })
+        .collect()
 }
 
 /// Tests with the real model run when `CFA4_KOKORO_DIR` names a directory holding

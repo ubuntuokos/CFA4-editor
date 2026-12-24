@@ -18,6 +18,66 @@ pub enum Segment {
 /// The marker *Add pause* inserts.
 pub const PAUSE_MARKER: &str = "[pause 1s]";
 
+/// Most cue points one script may hold.
+pub const MAX_CUES: usize = 256;
+/// Longest cue name, in characters.
+pub const MAX_CUE_NAME: usize = 64;
+
+/// A named point in a script (`[cue name]`): `at` is the byte offset in the text the marker was
+/// removed from where it stood.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Cue {
+    pub name: String,
+    pub at: usize,
+}
+
+/// Take the `[cue name]` markers out of `text`. They are not spoken and do not split speech, so a
+/// voice reads the result exactly as it would read the script without them. A bracket that is not
+/// a well-formed marker stays as text; a repeated name or more than [`MAX_CUES`] is an error.
+pub fn strip_cues(text: &str) -> Result<(String, Vec<Cue>), String> {
+    let mut out = String::with_capacity(text.len());
+    let mut cues: Vec<Cue> = Vec::new();
+    let mut names = std::collections::BTreeSet::new();
+    let mut rest = text;
+    while let Some(open) = rest.find('[') {
+        let (before, from) = rest.split_at(open);
+        out.push_str(before);
+        let marker = from.find(']').and_then(|c| Some((c, cue_name(from.get(1..c)?)?)));
+        let Some((close, name)) = marker else {
+            out.push('[');
+            rest = from.get(1..).unwrap_or("");
+            continue;
+        };
+        if !names.insert(name.to_string()) {
+            return Err(format!("the cue `{name}` is in the script twice"));
+        }
+        if cues.len() >= MAX_CUES {
+            return Err(format!("a script holds at most {MAX_CUES} cues"));
+        }
+        rest = from.get(close + 1..).unwrap_or("");
+        // two words the marker stood between stay two words
+        if out.chars().next_back().is_some_and(char::is_alphanumeric) && rest.chars().next().is_some_and(char::is_alphanumeric) {
+            out.push(' ');
+        }
+        cues.push(Cue { name: name.to_string(), at: out.len() });
+    }
+    out.push_str(rest);
+    Ok((out, cues))
+}
+
+/// The name in `cue name` (the inside of a marker), or None.
+fn cue_name(inner: &str) -> Option<&str> {
+    let inner = inner.trim();
+    let keyword = inner.get(..3)?;
+    let after = inner.get(3..)?;
+    if !keyword.eq_ignore_ascii_case("cue") || !after.starts_with(char::is_whitespace) {
+        return None;
+    }
+    let name = after.trim();
+    let valid = !name.is_empty() && name.chars().count() <= MAX_CUE_NAME && name.chars().all(|c| c.is_alphanumeric() || c == '_' || c == '-');
+    valid.then_some(name)
+}
+
 /// Split `text` into speech and pauses, in order. Empty speech pieces are dropped.
 pub fn parse(text: &str) -> Vec<Segment> {
     let mut out = Vec::new();
@@ -82,6 +142,21 @@ mod tests {
         assert_eq!(parse("[Pause 500 ms]Go"), vec![Segment::Pause { millis: 500 }, sp("Go")]);
         assert_eq!(parse("a[pause 1.5s][pause 2s]b"), vec![sp("a"), Segment::Pause { millis: 1500 }, Segment::Pause { millis: 2000 }, sp("b")]);
         assert_eq!(parse(PAUSE_MARKER), vec![Segment::Pause { millis: 1000 }]);
+    }
+
+    #[test]
+    fn cues_are_removed_without_changing_the_words() {
+        let (text, cues) = strip_cues("Data goes in. [cue in] A result[CUE out]comes [pause 1s] out. [cue end]").unwrap();
+        assert_eq!(text, "Data goes in.  A result comes [pause 1s] out. ");
+        let names: Vec<&str> = cues.iter().map(|c| c.name.as_str()).collect();
+        assert_eq!(names, ["in", "out", "end"]);
+        assert_eq!(cues.last().map(|c| c.at), Some(text.len()));
+        for s in ["[cue]", "[cue a b]", "[cuex]", "[cue a", "[note]", "[[", "[cue é!]"] {
+            assert_eq!(strip_cues(s).unwrap(), (s.to_string(), Vec::new()), "{s}");
+        }
+        assert!(strip_cues("[cue a] x [cue a]").is_err());
+        let many: String = (0..=MAX_CUES).map(|i| format!("[cue c{i}] ")).collect();
+        assert!(strip_cues(&many).is_err());
     }
 
     #[test]

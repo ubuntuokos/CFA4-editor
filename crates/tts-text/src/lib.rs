@@ -22,5 +22,5 @@
 mod normalize;
 pub mod phonemize;
 
-pub use normalize::{Lang, NormalizeError, Token, normalize};
-pub use phonemize::{Chunk, LexError, Lexicon, MAX_CHUNK_CHARS, Overrides, SYMBOLS, phonemize};
+pub use normalize::{Lang, NormalizeError, Token, normalize, normalize_spans};
+pub use phonemize::{Chunk, LexError, Lexicon, MAX_CHUNK_CHARS, Overrides, SYMBOLS, TimedChunk, WordSpan, phonemize, phonemize_timed};

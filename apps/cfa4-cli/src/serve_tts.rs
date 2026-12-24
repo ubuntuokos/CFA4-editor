@@ -50,14 +50,14 @@ mod tests {
     fn resamples_the_preview_for_the_device() {
         let mut s = Session::default();
         assert!(preview_audio(&s, &json!({})).is_err(), "nothing previewed yet");
-        s.tts_preview = Some(Arc::new(cfa4_tts::Audio { samples: vec![0.0, 1.0, 0.0, -1.0], sample_rate: 24_000 }));
+        s.tts_preview = Some(Arc::new(cfa4_tts::Audio { samples: vec![0.0, 1.0, 0.0, -1.0], sample_rate: 24_000, ..Default::default() }));
         let (meta, bytes) = preview_audio(&s, &json!({"sampleRate": 48_000, "channels": 2})).expect("audio");
         assert_eq!(meta["frames"], json!(8));
         assert_eq!(bytes.len(), 8 * 2 * 4);
         let v: Vec<f32> = bytes.chunks(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect();
         assert_eq!(&v[..6], &[0.0, 0.0, 0.5, 0.5, 1.0, 1.0]);
         // longer than the GUI takes in one reply: an error, not an oversized reply
-        s.tts_preview = Some(Arc::new(cfa4_tts::Audio { samples: vec![0.0; 24_000 * 60 * 24], sample_rate: 24_000 }));
+        s.tts_preview = Some(Arc::new(cfa4_tts::Audio { samples: vec![0.0; 24_000 * 60 * 24], sample_rate: 24_000, ..Default::default() }));
         assert!(preview_audio(&s, &json!({"sampleRate": 48_000, "channels": 2})).is_err());
         assert!(preview_audio(&s, &json!({"sampleRate": 8_000, "channels": 1})).is_ok());
         assert!(preview_audio(&s, &json!({"channels": 0})).is_err());
