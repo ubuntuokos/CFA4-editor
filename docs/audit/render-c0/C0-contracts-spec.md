@@ -21,7 +21,7 @@
 | Render-esemény | `RenderEvent`, `RenderEventKind`, `RenderProgress`, `RenderFallback` (`cfa4-tasks/src/render.rs`) | az adapter, amely az `Exporter` haladását ebbe tölti (a kliens rétege) |
 | Cancel | `Queue::cancel`, `Progress.cancel`; mérés: 20/20 megszakítás, medián ≈ 5–7 ms (`render-c0/C0-cancel-latency.md`) | Küszöb@F0 PENDING (referenciagép) |
 | Atomikus kimenet | `AtomicOutput` (`atomic.rs`), SIGKILL-mérés a #1738-ban; a fő exportút (`Out::Atomic`) már használja, a megszakítás utáni fájlmentességet teszt kényszeríti ki (`cancel_latency_tests.rs`) | **a csomag-kimenetek (DCP, IMF, MXF, OP-Atom: `Out::create_path`) még helyben írnak**; ezek átállítása nyitott |
-| Frame ABI | `VideoFrame` + `FrameSideData` (forrás-azonosító, forgatás, HDR, `Residency`); matte-sík (`MatteFrame`, `MatteRef`) a #1823-ban | timecode a `FrameSideData`-ban (a matte már hordozza) |
+| Frame ABI | `VideoFrame` + `FrameSideData` (forrás-azonosító, forgatás, HDR, `dynamic_hdr`, `Residency`); matte-sík (`MatteFrame`, `MatteRef`) a #1823-ban | timecode a `FrameSideData`-ban (a matte már hordozza) |
 | Konverziós mátrix | `cfa4_frame::convert::plan/convert`, 25 pár tesztelve, `Unsupported` explicit | GPU-sor (PENDING, `crates/gpu` kötés) |
 | Audio ABI | `AudioBuffer` (planáris f32, `sample_rate`); `ChannelLayout` és `AudioFormat` a #1823-ban | 24 bit és 48/96 kHz mérése az F0V-harnessen (MQ-7) |
 | Időmodell | `Tick` (254 016 000 000/s), racionális `FrameRate` | timeline→média PTS és a VFR-szabály igazolása valódi VFR klippel |
@@ -102,3 +102,5 @@ Szemantikus verzió (`ContractVersion { major, minor }`). Szerződésteszt: (1) 
 ## 12. Mit nem ellenőriztem
 
 A #1823 crate lefordul, 20 tesztje zöld, a `cargo xtask layers` ok (L3). A jelen állapotot a `main` forrásából és a repóban lévő C0-dokumentumokból olvastam; ebben a lépésben nem futtattam új mérést. A `cfa4-export`, `cfa4-route` és a SECURITY-001 gazdáinak egyetértése a D4–D6 pontokra nincs meg. A CFA4-AI_modules tárolót (ADR 0008 szerződései) nem olvastam.
+
+**Kiegészítés (2026-12-24, HDR Vivid H6b).** A `FrameSideData` új, opcionális `dynamic_hdr` mezőt kap (`DynamicHdr::HdrVivid { payload }`: a T.35 SEI-hasznos teher a country code nélkül). Alapérték üres, kihagyódik a JSON-ból, ezért a régi peer számára nincs különbség; a `ContractVersion` 0.2 marad (az „Csak bővítés” elv szerint, István/koordinátor döntése).
