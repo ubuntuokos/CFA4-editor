@@ -35,6 +35,11 @@ class CheckNoJpegXsTests(unittest.TestCase):
         dirty = clean + " DEV.L. jpegxs  JPEG XS (ISO/IEC 21122)\n"
         self.assertEqual(len(check.scan_codecs(dirty, "x")), 1)
 
+    def test_a_bare_descriptor_without_decoder_and_encoder_is_not_a_codec(self) -> None:
+        self.assertEqual(check.scan_codecs(" ..VILS jpegxs               JPEG XS\n", "x"), [])
+        self.assertEqual(len(check.scan_codecs(" D.VILS jpegxs               JPEG XS\n", "x")), 1)
+        self.assertEqual(len(check.scan_codecs(" .EVILS jpegxs              JPEG XS\n", "x")), 1)
+
     def test_rtp_encoding_name_counts(self) -> None:
         self.assertEqual(len(check.scan_codecs("a=rtpmap:96 jxsv/90000", "x")), 1)
 
