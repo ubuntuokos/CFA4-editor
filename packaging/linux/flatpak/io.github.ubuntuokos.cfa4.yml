@@ -129,6 +129,8 @@ modules:
       - python3 packaging/linux/l10n_entries.py mime --i18n i18n packaging/linux/io.github.ubuntuokos.cfa4.mime.xml /app/share/mime/packages/io.github.ubuntuokos.cfa4.xml
       # the mpv playback shaders with their README, as in package.sh (CFA4-SHADERS-001 Z1)
       - install -d /app/share/cfa4/mpv-shaders && install -m644 packaging/mpv-shaders/*.glsl packaging/mpv-shaders/README.md /app/share/cfa4/mpv-shaders/
+      # the built-in control-surface profiles, as in package.sh (CFA4-CONTROL-SURFACE-001 F2-B2)
+      - install -d /app/share/cfa4/control-surfaces && install -m644 crates/engine/profiles/*.json /app/share/cfa4/control-surfaces/
       - mkdir -p /app/share/icons && cp -R assets/cfa4/hicolor /app/share/icons/ && cp -R assets/credits/hicolor /app/share/icons/
       - >-
         version=$(awk '/^\[/{p=($0=="[workspace.package]");next} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml);
