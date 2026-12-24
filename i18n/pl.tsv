@@ -6713,3 +6713,6 @@ export.summary	Low	niska
 	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
 	Tracking {done}/{total}	Śledzenie {done}/{total}
 	Plane applied	Płaszczyzna zastosowana
+	External source: {summary}	Źródło zewnętrzne: {summary}
+	{provider}, revision {revision}, {file}	{provider}, wersja {revision}, {file}
+	{provider}, revision {revision}	{provider}, wersja {revision}

@@ -6716,3 +6716,6 @@ export.summary	Low	žema
 	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
 	Tracking {done}/{total}	Sekama {done}/{total}
 	Plane applied	Plokštuma pritaikyta
+	External source: {summary}	Išorinis šaltinis: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
+	{provider}, revision {revision}	{provider}, versija {revision}

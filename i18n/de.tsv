@@ -6720,3 +6720,6 @@
 	Track plane forward and apply	Ebene vorwärts verfolgen und anwenden
 	Tracking {done}/{total}	Verfolgung {done}/{total}
 	Plane applied	Ebene angewendet
+	External source: {summary}	Externe Quelle: {summary}
+	{provider}, revision {revision}, {file}	{provider}, Revision {revision}, {file}
+	{provider}, revision {revision}	{provider}, Revision {revision}

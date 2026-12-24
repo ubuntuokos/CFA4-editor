@@ -6715,3 +6715,6 @@ export.summary	Low	niska
 	Track plane forward and apply	Prati ravninu unaprijed i primijeni
 	Tracking {done}/{total}	Praćenje {done}/{total}
 	Plane applied	Ravnina primijenjena
+	External source: {summary}	Vanjski izvor: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
+	{provider}, revision {revision}	{provider}, revizija {revision}

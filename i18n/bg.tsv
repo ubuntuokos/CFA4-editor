@@ -6716,3 +6716,6 @@ export.summary	Low	ниско
 	Track plane forward and apply	Следи равнината напред и приложи
 	Tracking {done}/{total}	Следене {done}/{total}
 	Plane applied	Равнината е приложена
+	External source: {summary}	Външен източник: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизия {revision}

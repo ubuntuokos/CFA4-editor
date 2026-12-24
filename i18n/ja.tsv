@@ -6722,3 +6722,6 @@
 	Track plane forward and apply	平面を順方向にトラッキングして適用
 	Tracking {done}/{total}	トラッキング中 {done}/{total}
 	Plane applied	平面を適用しました
+	External source: {summary}	外部ソース: {summary}
+	{provider}, revision {revision}, {file}	{provider}、リビジョン {revision}、{file}
+	{provider}, revision {revision}	{provider}、リビジョン {revision}

@@ -6696,3 +6696,6 @@
 	Track plane forward and apply	Отследить плоскость вперёд и применить
 	Tracking {done}/{total}	Отслеживание {done}/{total}
 	Plane applied	Плоскость применена
+	External source: {summary}	Внешний источник: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизия {revision}

@@ -6713,3 +6713,6 @@ export.summary	Low	thấp
 	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
 	Tracking {done}/{total}	Đang theo dõi {done}/{total}
 	Plane applied	Đã áp dụng mặt phẳng
+	External source: {summary}	Nguồn ngoài: {summary}
+	{provider}, revision {revision}, {file}	{provider}, phiên bản {revision}, {file}
+	{provider}, revision {revision}	{provider}, phiên bản {revision}

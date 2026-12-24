@@ -6718,3 +6718,6 @@
 	Track plane forward and apply	Suivre le plan en avant et appliquer
 	Tracking {done}/{total}	Suivi {done}/{total}
 	Plane applied	Plan appliqué
+	External source: {summary}	Source externe : {summary}
+	{provider}, revision {revision}, {file}	{provider}, révision {revision}, {file}
+	{provider}, revision {revision}	{provider}, révision {revision}

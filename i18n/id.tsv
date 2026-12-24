@@ -6721,3 +6721,6 @@
 	Track plane forward and apply	Lacak bidang maju dan terapkan
 	Tracking {done}/{total}	Melacak {done}/{total}
 	Plane applied	Bidang diterapkan
+	External source: {summary}	Sumber eksternal: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisi {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisi {revision}

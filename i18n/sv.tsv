@@ -6715,3 +6715,6 @@ export.summary	Low	låg
 	Track plane forward and apply	Följ planet framåt och tillämpa
 	Tracking {done}/{total}	Följer {done}/{total}
 	Plane applied	Plan tillämpad
+	External source: {summary}	Extern källa: {summary}
+	{provider}, revision {revision}, {file}	{provider}, utgåva {revision}, {file}
+	{provider}, revision {revision}	{provider}, utgåva {revision}

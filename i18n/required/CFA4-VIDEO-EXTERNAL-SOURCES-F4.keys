@@ -1,0 +1,4 @@
+# Required interface strings of CFA4-VIDEO-EXTERNAL-SOURCES-001 F4 (DP-11 Project panel external metadata).
+External source: {summary}
+{provider}, revision {revision}, {file}
+{provider}, revision {revision}

@@ -6707,3 +6707,6 @@
 	Track plane forward and apply	평면을 앞으로 추적하고 적용
 	Tracking {done}/{total}	추적 중 {done}/{total}
 	Plane applied	평면이 적용됨
+	External source: {summary}	외부 소스: {summary}
+	{provider}, revision {revision}, {file}	{provider}, 리비전 {revision}, {file}
+	{provider}, revision {revision}	{provider}, 리비전 {revision}

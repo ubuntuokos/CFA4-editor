@@ -1350,16 +1350,6 @@ class MainWindow(QMainWindow):
             else:
                 file_menu.addMenu(browser)
             self._media_browser_menu = browser
-            if "external.import" in self.registry.commands:
-                from .external_import_dialog import open_external_import
-
-                external = QAction(tr("Import External File…"), file_menu)
-                external.setObjectName("command.external.import")
-                external.triggered.connect(lambda _c=False: open_external_import(self))
-                if after is not None:
-                    file_menu.insertAction(after, external)
-                else:
-                    file_menu.addAction(external)
         clip_menu = menus.get("menu.Clip")
         if clip_menu is not None:
             clip_menu.addSeparator()
@@ -3092,6 +3082,11 @@ class MainWindow(QMainWindow):
             return
         if cmd.id in ("file.exportMedia", "export.queue.add"):
             self.open_export()
+            return
+        if cmd.id == "external.import" and not given:
+            from .external_import_dialog import open_external_import
+
+            open_external_import(self)
             return
         if self.ui_command(cmd.id):
             # a menu item or key whose dialog or file manager is the frontend's (clip and menu
