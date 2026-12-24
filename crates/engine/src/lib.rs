@@ -168,6 +168,7 @@ pub mod surface_runtime;
 pub mod sync;
 pub mod task_host;
 pub mod timecode_sync;
+pub mod timeline_adapter;
 pub mod track_apply;
 pub mod transcript;
 pub mod trim;
