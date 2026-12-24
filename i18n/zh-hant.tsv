@@ -6857,3 +6857,7 @@ export.summary	Low	低
 	“{value}” is not a valid number for “{name}”.	「{value}」不是「{name}」的有效數字。
 	Click Lock: hold the button still to drag without holding it	Click Lock：按住按鈕不動，即可放開按鈕拖曳
 	Click Lock: click to drop, Esc to cancel	Click Lock：按一下放下，按 Esc 取消
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	鏡頭參照…
+	Shot Reference	鏡頭參照
+	Shot UUID (empty removes the reference):	鏡頭 UUID（留空則移除參照）：

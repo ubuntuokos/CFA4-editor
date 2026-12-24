@@ -605,6 +605,10 @@ pub struct Marker {
     pub comment: String,
     pub kind: MarkerKind,
     pub color: Label,
+    /// The production shot the marker stands for: the UUID of a BacklotHub shot, only a reference
+    /// (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 PS-2). The engine checks the format. Schema v23.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shot_ref: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

@@ -6861,3 +6861,7 @@ export.summary	Low	დაბალი
 	“{value}” is not a valid number for “{name}”.	„{value}“ არ არის სწორი რიცხვი პარამეტრისთვის „{name}“.
 	Click Lock: hold the button still to drag without holding it	Click Lock: გეჭიროთ ღილაკი უძრავად, რომ დაჭერის გარეშე გადაათრიოთ
 	Click Lock: click to drop, Esc to cancel	Click Lock: დააწკაპეთ ჩასაგდებად, Esc გასაუქმებლად
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	კადრის მითითება…
+	Shot Reference	კადრის მითითება
+	Shot UUID (empty removes the reference):	კადრის UUID (ცარიელი შლის მითითებას):

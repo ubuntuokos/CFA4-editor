@@ -7092,3 +7092,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	“{value}” is not a valid number for “{name}”.	A(z) „{value}” nem érvényes szám a következőhöz: „{name}”.
 	Click Lock: hold the button still to drag without holding it	Click Lock: a gombot mozdulatlanul tartva nyomva tartás nélkül húzhat
 	Click Lock: click to drop, Esc to cancel	Click Lock: kattintson a lerakáshoz, Esc a megszakításhoz
+# CFA4-UNREAL PS-2 shot reference
+	Shot Reference…	Shot-hivatkozás…
+	Shot Reference	Shot-hivatkozás
+	Shot UUID (empty removes the reference):	A shot UUID-ja (üresen hagyva törli a hivatkozást):

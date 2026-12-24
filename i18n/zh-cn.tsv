@@ -6838,3 +6838,7 @@
 	“{value}” is not a valid number for “{name}”.	“{value}”不是“{name}”的有效数字。
 	Click Lock: hold the button still to drag without holding it	Click Lock：按住按钮不动，即可松开按钮拖动
 	Click Lock: click to drop, Esc to cancel	Click Lock：单击放下，按 Esc 取消
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	镜头引用…
+	Shot Reference	镜头引用
+	Shot UUID (empty removes the reference):	镜头 UUID（留空则移除引用）：

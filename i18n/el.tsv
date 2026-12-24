@@ -6860,3 +6860,7 @@ export.summary	Low	χαμηλή
 	“{value}” is not a valid number for “{name}”.	Το «{value}» δεν είναι έγκυρος αριθμός για το «{name}».
 	Click Lock: hold the button still to drag without holding it	Click Lock: κρατήστε το κουμπί ακίνητο για σύρσιμο χωρίς να το πατάτε
 	Click Lock: click to drop, Esc to cancel	Click Lock: κλικ για απόθεση, Esc για ακύρωση
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Αναφορά πλάνου…
+	Shot Reference	Αναφορά πλάνου
+	Shot UUID (empty removes the reference):	UUID πλάνου (το κενό αφαιρεί την αναφορά):

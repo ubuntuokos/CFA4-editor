@@ -6859,3 +6859,7 @@ export.summary	Low	düşük
 	“{value}” is not a valid number for “{name}”.	“{value}”, “{name}” için geçerli bir sayı değil.
 	Click Lock: hold the button still to drag without holding it	Click Lock: basılı tutmadan sürüklemek için düğmeyi kıpırdatmadan basılı tutun
 	Click Lock: click to drop, Esc to cancel	Click Lock: bırakmak için tıklayın, iptal için Esc
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Çekim başvurusu…
+	Shot Reference	Çekim başvurusu
+	Shot UUID (empty removes the reference):	Çekim UUID'si (boş bırakılırsa başvuru kaldırılır):

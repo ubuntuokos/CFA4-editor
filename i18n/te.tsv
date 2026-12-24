@@ -6803,3 +6803,7 @@ export.summary	Low	తక్కువ
 	“{value}” is not a valid number for “{name}”.	“{value}” అనేది “{name}” కు చెల్లుబాటయ్యే సంఖ్య కాదు.
 	Click Lock: hold the button still to drag without holding it	Click Lock: బటన్‌ను పట్టుకోకుండా లాగడానికి దాన్ని కదలకుండా నొక్కి ఉంచండి
 	Click Lock: click to drop, Esc to cancel	Click Lock: వదలడానికి క్లిక్ చేయండి, రద్దుకు Esc
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	షాట్ సూచన…
+	Shot Reference	షాట్ సూచన
+	Shot UUID (empty removes the reference):	షాట్ UUID (ఖాళీగా ఉంచితే సూచన తొలగుతుంది):

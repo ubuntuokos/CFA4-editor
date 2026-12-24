@@ -6852,3 +6852,7 @@
 	“{value}” is not a valid number for “{name}”.	“{value}”은(는) “{name}”에 사용할 수 있는 숫자가 아닙니다.
 	Click Lock: hold the button still to drag without holding it	Click Lock: 버튼을 움직이지 않고 누르고 있으면 누르지 않은 채 끌 수 있습니다
 	Click Lock: click to drop, Esc to cancel	Click Lock: 클릭하여 놓기, Esc로 취소
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	샷 참조…
+	Shot Reference	샷 참조
+	Shot UUID (empty removes the reference):	샷 UUID(비워 두면 참조 제거):

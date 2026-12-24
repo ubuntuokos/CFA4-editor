@@ -6860,3 +6860,7 @@ export.summary	Low	madal
 	“{value}” is not a valid number for “{name}”.	„{value}” ei ole sätte „{name}” jaoks kehtiv arv.
 	Click Lock: hold the button still to drag without holding it	Click Lock: hoidke nuppu paigal, et lohistada seda all hoidmata
 	Click Lock: click to drop, Esc to cancel	Click Lock: paigutamiseks klõpsake, tühistamiseks Esc
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Kaadri viide…
+	Shot Reference	Kaadri viide
+	Shot UUID (empty removes the reference):	Kaadri UUID (tühi väli eemaldab viite):

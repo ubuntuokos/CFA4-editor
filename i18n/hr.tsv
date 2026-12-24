@@ -6860,3 +6860,7 @@ export.summary	Low	niska
 	“{value}” is not a valid number for “{name}”.	„{value}” nije valjan broj za „{name}”.
 	Click Lock: hold the button still to drag without holding it	Click Lock: držite tipku mirno za povlačenje bez držanja
 	Click Lock: click to drop, Esc to cancel	Click Lock: kliknite za ispuštanje, Esc za odustajanje
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Referenca kadra…
+	Shot Reference	Referenca kadra
+	Shot UUID (empty removes the reference):	UUID kadra (prazno polje uklanja referencu):

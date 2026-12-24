@@ -12429,6 +12429,35 @@ def test_marketing_commands_ask_for_their_spreadsheet_and_report_results(app, tm
     assert result_status("file.save", {}) is None
 
 
+def test_the_marker_menu_sets_and_clears_the_shot_reference(app, monkeypatch):
+    """PS-2: Markers panel ▸ right-click ▸ Shot Reference… sends ``markers.edit {shotRef}``; a
+    cancelled or unchanged dialog sends nothing."""
+    from cfa4_qt.panels import info
+    from PySide6 import QtGui
+
+    panel = info.MarkersPanel()
+    sent = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.list.set_markers([{"id": 7, "start": 0, "name": "A", "shotRef": "old"}], 1, "")
+    answers = iter([("  new  ", True), ("x", False), ("old", True), ("", True)])
+    asked = []
+
+    def get_text(*args, **kwargs):
+        asked.append(kwargs.get("text"))
+        return next(answers)
+
+    monkeypatch.setattr(info.QInputDialog, "getText", get_text)
+    menu = panel.list.menu_for(0)
+    action = next(a for a in menu.findChildren(QtGui.QAction) if a.objectName() == "markers.menu.shotRef")
+    for _ in range(4):
+        action.trigger()
+    assert asked == ["old"] * 4
+    assert sent == [
+        ("markers.edit", {"target": "program", "marker": 7, "shotRef": "new"}),
+        ("markers.edit", {"target": "program", "marker": 7, "shotRef": ""}),
+    ]
+
+
 def test_batch_shots_asks_for_the_marker_kind_and_the_folder(app, tmp_path: Path, monkeypatch):
     """File ▸ Export ▸ Batch Shots from Markers… (plan CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-2b)
     asks which markers cut the shots, whether the queue starts, and the folder; the queued shots

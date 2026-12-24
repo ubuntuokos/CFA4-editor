@@ -6860,3 +6860,7 @@ export.summary	Low	lav
 	“{value}” is not a valid number for “{name}”.	"{value}" er ikke et gyldigt tal for "{name}".
 	Click Lock: hold the button still to drag without holding it	Click Lock: hold knappen stille for at trække uden at holde den nede
 	Click Lock: click to drop, Esc to cancel	Click Lock: klik for at slippe, Esc annullerer
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Reference til indstilling…
+	Shot Reference	Reference til indstilling
+	Shot UUID (empty removes the reference):	Indstillingens UUID (tomt felt fjerner referencen):

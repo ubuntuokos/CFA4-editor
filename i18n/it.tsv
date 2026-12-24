@@ -6858,3 +6858,7 @@
 	“{value}” is not a valid number for “{name}”.	«{value}» non è un numero valido per «{name}».
 	Click Lock: hold the button still to drag without holding it	Click Lock: tieni fermo il pulsante per trascinare senza tenerlo premuto
 	Click Lock: click to drop, Esc to cancel	Click Lock: clic per rilasciare, Esc per annullare
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Riferimento inquadratura…
+	Shot Reference	Riferimento inquadratura
+	Shot UUID (empty removes the reference):	UUID dell'inquadratura (vuoto rimuove il riferimento):

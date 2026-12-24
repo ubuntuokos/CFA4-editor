@@ -6858,3 +6858,7 @@ export.summary	Low	thấp
 	“{value}” is not a valid number for “{name}”.	“{value}” không phải là số hợp lệ cho “{name}”.
 	Click Lock: hold the button still to drag without holding it	Click Lock: giữ yên nút để kéo mà không cần giữ
 	Click Lock: click to drop, Esc to cancel	Click Lock: bấm để thả, Esc để hủy
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Tham chiếu cảnh quay…
+	Shot Reference	Tham chiếu cảnh quay
+	Shot UUID (empty removes the reference):	UUID cảnh quay (để trống để xóa tham chiếu):

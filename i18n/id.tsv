@@ -6866,3 +6866,7 @@
 	“{value}” is not a valid number for “{name}”.	“{value}” bukan angka yang valid untuk “{name}”.
 	Click Lock: hold the button still to drag without holding it	Click Lock: tahan tombol tanpa bergerak untuk menyeret tanpa terus menekannya
 	Click Lock: click to drop, Esc to cancel	Click Lock: klik untuk melepas, Esc untuk batal
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Referensi shot…
+	Shot Reference	Referensi shot
+	Shot UUID (empty removes the reference):	UUID shot (kosongkan untuk menghapus referensi):

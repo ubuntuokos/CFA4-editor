@@ -6858,3 +6858,7 @@ export.summary	Low	niska
 	“{value}” is not a valid number for “{name}”.	„{value}” nie jest prawidłową liczbą dla „{name}”.
 	Click Lock: hold the button still to drag without holding it	Click Lock: przytrzymaj przycisk bez ruchu, aby przeciągać bez trzymania go
 	Click Lock: click to drop, Esc to cancel	Click Lock: kliknij, aby upuścić, Esc anuluje
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Odniesienie do ujęcia…
+	Shot Reference	Odniesienie do ujęcia
+	Shot UUID (empty removes the reference):	UUID ujęcia (puste pole usuwa odniesienie):

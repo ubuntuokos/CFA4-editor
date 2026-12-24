@@ -6841,3 +6841,7 @@
 	Create Captions from Narration	Створити субтитри з озвучення
 	Click Lock: hold the button still to drag without holding it	Click Lock: утримуйте кнопку нерухомо, щоб перетягувати, не тримаючи її
 	Click Lock: click to drop, Esc to cancel	Click Lock: клацніть, щоб відпустити, Esc — скасувати
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Посилання на кадр…
+	Shot Reference	Посилання на кадр
+	Shot UUID (empty removes the reference):	UUID кадру (порожнє поле прибирає посилання):

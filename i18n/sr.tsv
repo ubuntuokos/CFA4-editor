@@ -6858,3 +6858,7 @@ export.summary	Low	низак
 	“{value}” is not a valid number for “{name}”.	„{value}” није важећи број за „{name}”.
 	Click Lock: hold the button still to drag without holding it	Click Lock: држите дугме мирно да бисте превлачили без држања
 	Click Lock: click to drop, Esc to cancel	Click Lock: кликните за спуштање, Esc за отказивање
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Референца кадра…
+	Shot Reference	Референца кадра
+	Shot UUID (empty removes the reference):	UUID кадра (празно поље уклања референцу):
