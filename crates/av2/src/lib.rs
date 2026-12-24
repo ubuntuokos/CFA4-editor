@@ -17,6 +17,7 @@ pub mod intra_frame_info;
 pub mod intra_mode;
 pub mod obu;
 pub mod palette_dip;
+pub mod palette_tokens;
 pub mod partition;
 pub mod seq;
 pub mod seq_tools;
