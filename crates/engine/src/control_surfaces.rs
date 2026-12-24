@@ -628,7 +628,12 @@ pub const PROFILES: &[BuiltinProfile] = &[
 ];
 
 fn profiles(_: &mut Session, _: &Value) -> Result<Value> {
-    let list: Vec<Value> = PROFILES.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true})).collect();
+    let embedded = crate::surface_builtin::all();
+    let list: Vec<Value> = PROFILES
+        .iter()
+        .map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true}))
+        .chain(embedded.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": false, "builtin": true})))
+        .collect();
     Ok(json!({"profiles": list}))
 }
 

@@ -1,0 +1,315 @@
+{
+  "format": "cfa4-surface-profile",
+  "version": 1,
+  "id": "cfa4.nanokontrol2",
+  "name": "Korg nanoKONTROL2",
+  "builtin": true,
+  "driver": "generic-midi",
+  "match": {
+    "midiPortName": "nanoKONTROL2"
+  },
+  "banks": 1,
+  "controls": [
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 0
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A1"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 1
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A2"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 2
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A3"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 3
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A4"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 4
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A5"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 5
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A6"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 6
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A7"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 7
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripVolume",
+      "params": {
+        "strip": "A8"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 16
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A1"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 17
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A2"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 18
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A3"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 19
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A4"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 20
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A5"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 21
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A6"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 22
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A7"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 23
+        }
+      },
+      "mode": "absolute",
+      "command": "mixer.stripPan",
+      "params": {
+        "strip": "A8"
+      }
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 41
+        }
+      },
+      "mode": "trigger",
+      "command": "playback.toggle"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 42
+        }
+      },
+      "mode": "trigger",
+      "command": "playback.stop"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 43
+        }
+      },
+      "mode": "trigger",
+      "command": "playhead.stepBack"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 44
+        }
+      },
+      "mode": "trigger",
+      "command": "playhead.stepForward"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 46
+        }
+      },
+      "mode": "trigger",
+      "command": "playback.loop"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 58
+        }
+      },
+      "mode": "trigger",
+      "command": "edit.undo"
+    },
+    {
+      "control": {
+        "midi": {
+          "channel": 0,
+          "kind": "cc",
+          "number": 59
+        }
+      },
+      "mode": "trigger",
+      "command": "edit.redo"
+    }
+  ]
+}
