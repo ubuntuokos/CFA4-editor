@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from ..i18n import fmt, tr
 
@@ -38,6 +38,10 @@ class ModelRecommendCard(QWidget):
         root.addWidget(self.title)
         root.addWidget(self.body)
         root.addWidget(self.detail)
+        # wrapped text needs its height for the width: never let the card shrink below it (DS6e)
+        for lab in (self.body, self.detail):
+            lab.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.MinimumExpanding)
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.MinimumExpanding)
 
     def refresh(self) -> None:
         if not getattr(self.engine, "running", False):
