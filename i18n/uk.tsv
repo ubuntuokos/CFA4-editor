@@ -6674,3 +6674,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Посилання на кадр…
+	Shot Reference	Посилання на кадр
+	Shot UUID (empty removes the reference):	UUID кадру (порожнє поле прибирає посилання):

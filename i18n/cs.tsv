@@ -6691,3 +6691,7 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Odkaz na záběr…
+	Shot Reference	Odkaz na záběr
+	Shot UUID (empty removes the reference):	UUID záběru (prázdné pole odkaz odstraní):

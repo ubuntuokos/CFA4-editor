@@ -6693,3 +6693,7 @@ export.summary	Low	madal
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Kaadri viide…
+	Shot Reference	Kaadri viide
+	Shot UUID (empty removes the reference):	Kaadri UUID (tühi väli eemaldab viite):

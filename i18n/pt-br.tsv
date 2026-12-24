@@ -6701,3 +6701,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: desvio de relógio {ppm} ppm, {ms} ms em {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: o desvio não é constante (por volta de {times} s), por isso não é corrigido automaticamente
 	Analyzing audio…	Analisando o áudio…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Referência de plano…
+	Shot Reference	Referência de plano
+	Shot UUID (empty removes the reference):	UUID do plano (vazio remove a referência):

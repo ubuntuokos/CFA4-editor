@@ -6694,3 +6694,7 @@ export.summary	Low	nizka
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Sklic na posnetek…
+	Shot Reference	Sklic na posnetek
+	Shot UUID (empty removes the reference):	UUID posnetka (prazno polje odstrani sklic):

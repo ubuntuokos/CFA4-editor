@@ -6691,3 +6691,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva dell’orologio {ppm} ppm, {ms} ms in {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva non è costante (intorno a {times} s), quindi non viene corretta automaticamente
 	Analyzing audio…	Analisi dell’audio…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Riferimento inquadratura…
+	Shot Reference	Riferimento inquadratura
+	Shot UUID (empty removes the reference):	UUID dell'inquadratura (vuoto rimuove il riferimento):

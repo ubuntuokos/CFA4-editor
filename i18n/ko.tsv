@@ -6685,3 +6685,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: 클록 드리프트 {ppm} ppm, {minutes}분 동안 {ms}ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: 드리프트가 일정하지 않아({times}초 부근) 자동으로 보정하지 않습니다
 	Analyzing audio…	오디오 분석 중…
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	샷 참조…
+	Shot Reference	샷 참조
+	Shot UUID (empty removes the reference):	샷 UUID(비워 두면 참조 제거):

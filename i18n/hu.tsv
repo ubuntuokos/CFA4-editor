@@ -6925,3 +6925,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+# CFA4-UNREAL PS-2 shot reference
+	Shot Reference…	Shot-hivatkozás…
+	Shot Reference	Shot-hivatkozás
+	Shot UUID (empty removes the reference):	A shot UUID-ja (üresen hagyva törli a hivatkozást):

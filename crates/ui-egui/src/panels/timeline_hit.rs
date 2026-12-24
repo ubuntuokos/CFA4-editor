@@ -438,6 +438,7 @@ mod tests {
         let (mut seq, l, _) = fixture(clips());
         let off = Tick::from_seconds_f64(3.017);
         seq.markers.push(cfa4_project::Marker {
+            shot_ref: None,
             id: cfa4_project::MarkerId(9),
             start: off,
             duration: Tick::ZERO,
@@ -458,6 +459,7 @@ mod tests {
         let (mut seq, layout, _) = fixture(clips());
         for id in [9, 10] {
             seq.markers.push(cfa4_project::Marker {
+                shot_ref: None,
                 id: cfa4_project::MarkerId(id),
                 start: Tick::from_seconds_f64(3.0),
                 duration: Tick::from_seconds_f64(2.0),

@@ -573,6 +573,7 @@ fn a_dvd_video_folder_has_ifo_bup_and_vob_files_that_lsdvd_reads() {
     // a chapter marker at 0.7 s: it falls in the second GOP (0.6 s on)
     let mut pr = (*p).clone();
     pr.sequence_mut(seq).unwrap().markers.push(cfa4_project::Marker {
+        shot_ref: None,
         id: cfa4_project::MarkerId(1),
         start: Tick(TICKS_PER_SECOND * 7 / 10),
         duration: Tick::ZERO,
@@ -672,6 +673,7 @@ fn a_dvd_video_export_with_a_menu_writes_the_menu_vobs() {
     let (p, seq, m) = project();
     let mut pr = (*p).clone();
     pr.sequence_mut(seq).unwrap().markers.push(cfa4_project::Marker {
+        shot_ref: None,
         id: cfa4_project::MarkerId(1),
         start: Tick(TICKS_PER_SECOND * 7 / 10),
         duration: Tick::ZERO,
@@ -747,6 +749,7 @@ fn a_blu_ray_folder_has_the_bdmv_tables_and_a_clip_that_ffprobe_reads() {
     let (p, seq, m) = project();
     let mut pr = (*p).clone();
     pr.sequence_mut(seq).unwrap().markers.push(cfa4_project::Marker {
+        shot_ref: None,
         id: cfa4_project::MarkerId(1),
         start: Tick(TICKS_PER_SECOND / 2),
         duration: Tick::ZERO,

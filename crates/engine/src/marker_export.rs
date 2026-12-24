@@ -124,6 +124,7 @@ mod tests {
     }
     fn marker(id: u64, start: Tick, duration: Tick, name: &str) -> Marker {
         Marker {
+            shot_ref: None,
             id: MarkerId(id),
             start,
             duration,
