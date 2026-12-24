@@ -89,6 +89,12 @@ impl Default for GeneralPrefs {
     }
 }
 
+/// The Qt6 GUI's base font size, in points: the range of `appearance.uiFontSize` and today's size
+/// (a missing key, an old preferences file and an old engine all mean this).
+pub const UI_FONT_SIZE_MIN: u32 = 7;
+pub const UI_FONT_SIZE_MAX: u32 = 24;
+pub const UI_FONT_SIZE_DEFAULT: u32 = 13;
+
 /// Settings ▸ Appearance.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -114,6 +120,10 @@ pub struct AppearancePrefs {
     /// "UI Scale": `auto` (default: the scale the operating system reports) or a fixed
     /// percentage of [`UI_SCALES`] (`100` = one point per physical pixel).
     pub ui_scale: String,
+    /// "UI Font Size" of the Qt6 GUI (CFA4-DESIGN-SYSTEM-001 DS6): the base font size in points,
+    /// [`UI_FONT_SIZE_MIN`] to [`UI_FONT_SIZE_MAX`]; every other size, spacing and control height of
+    /// the Qt GUI scales with it ([`UI_FONT_SIZE_DEFAULT`] = today's size). The egui editor ignores it.
+    pub ui_font_size: u32,
     /// "Animate zoom, scrolling and menus" (#2325): off, the Timeline zooms and scrolls in one
     /// step and menus, collapsing sections and tooltips appear without a fade.
     pub animations: bool,
@@ -130,6 +140,7 @@ impl Default for AppearancePrefs {
             accessible_contrast: false,
             highlight_color: DEFAULT_HIGHLIGHT.into(),
             ui_scale: "auto".into(),
+            ui_font_size: UI_FONT_SIZE_DEFAULT,
             animations: true,
         }
     }
@@ -1517,6 +1528,7 @@ static CATEGORIES: &[Category] = &[
             b("appearance.accessibleContrast", "Accessible color contrast", true),
             f("appearance.highlightColor", "Highlight Color", Kind::Color, true),
             f("appearance.uiScale", "UI Scale", Kind::Choice(UI_SCALES), true),
+            f("appearance.uiFontSize", "UI Font Size", int(UI_FONT_SIZE_MIN as f64, UI_FONT_SIZE_MAX as f64, "pt"), true),
             b("appearance.animations", "Animate zoom, scrolling and menus", true),
         ],
     },
@@ -2050,6 +2062,13 @@ pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
             seen.push(id);
         }
         return Ok(());
+    }
+    if key == "appearance.uiFontSize" {
+        // a whole number of points in the range; the other numbers are only clamped by `sanitize`
+        return match v.as_u64() {
+            Some(n) if (u64::from(UI_FONT_SIZE_MIN)..=u64::from(UI_FONT_SIZE_MAX)).contains(&n) => Ok(()),
+            _ => Err(format!("`{key}` must be a whole number from {UI_FONT_SIZE_MIN} to {UI_FONT_SIZE_MAX}")),
+        };
     }
     let kind = match field(key) {
         Some(f) => f.kind,
