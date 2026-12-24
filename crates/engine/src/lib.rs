@@ -59,6 +59,7 @@ pub mod gate;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
+mod graphic_describe;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod hte;
@@ -68,6 +69,7 @@ pub mod interchange;
 mod kdm;
 pub mod keyboard;
 mod keyframe_move;
+mod layer_ids;
 pub mod legibility;
 pub mod live;
 pub mod ltc_read;
@@ -89,6 +91,7 @@ mod pack;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod pkg;
 pub mod plan;
 pub mod plane_track;
 pub mod presets;
@@ -723,6 +726,8 @@ pub struct Session {
     pub browser: media_browser::BrowserState,
     /// Nesting depth of [`Session::execute`] (commands that run other commands).
     exec_depth: u32,
+    /// Layer `ref` names of the running `plan.prepare` (None outside a plan).
+    pub(crate) layer_refs: Option<std::collections::BTreeMap<String, (cfa4_project::ClipId, u64)>>,
     /// Cue-level change log of the caption tracks (F2.5); session-local, bounded.
     pub caption_log: caption_revision::ChangeLog,
     /// Each media file's size and modification time when last seen (Settings ▸ Media ▸
@@ -843,6 +848,7 @@ impl Session {
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            layer_refs: None,
             caption_log: Default::default(),
             media_stamps: Default::default(),
             media_scan: None,
@@ -1078,6 +1084,10 @@ impl Session {
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
+        }
+        // every graphic layer keeps a stable id (opened projects, new and pasted layers)
+        if r.is_ok() && (spec.journal || id.starts_with("file.")) {
+            layer_ids::normalize(&mut self.project);
         }
         // source graphics: an edited instance updates the shared layers and the other instances
         if r.is_ok() && spec.journal && id.starts_with("graphics.") && !self.project.source_graphics.is_empty() {
@@ -1855,6 +1865,8 @@ mod par_tests;
 #[cfg(test)]
 mod paste_media_tests;
 #[cfg(test)]
+mod pkg_tests;
+#[cfg(test)]
 mod place_items_tests;
 #[cfg(test)]
 mod plan_tests;
@@ -1958,6 +1970,8 @@ mod split_edit_ripple_trim_tests;
 mod stored_paths_tests;
 #[cfg(test)]
 mod styles_tests;
+#[cfg(test)]
+mod sync_drift_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

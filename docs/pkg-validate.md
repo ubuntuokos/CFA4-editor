@@ -3,7 +3,7 @@
 Read-only validation of a broadcast delivery package, in the pattern of `cfa4-dcp-validate`:
 rules with stable ids, versioned profiles, a verdict kept apart from the findings. Plan:
 CFA4-TV-F2-CSOMAG-VALIDATOR-RESZLETES-TERV (steps PV-0 … PV-5). PV-1 added the structure, name and integrity rules, PV-2 the QC evidence and version
-rules, PV-3 the metadata and subtitle rules (plan: CFA4-TV-F2-PV-3-META-SUB-TERV). The `pkg.validate` command and CLI come in PV-4.
+rules, PV-3 the metadata and subtitle rules (plan: CFA4-TV-F2-PV-3-META-SUB-TERV). PV-4 the `pkg.validate` command, `cfa4-cli pkg validate` and the result codes (section "Command and CLI").
 
 The result states (`PASS`, `NOT_APPLICABLE`, `WARNING`, `SKIPPED`, `UNCHECKED`, `INTERRUPTED`, `FAIL`), their
 JSON form and the mapping to the Media QC states are the same as the DCP validator's. No code is shared
@@ -67,6 +67,31 @@ decoding); duration and the end of a subtitle may differ by the profile's `meta.
 A profile without a `meta` section makes these rules not applicable. Whatever cannot be compared
 (no metadata file, a master that cannot be measured, an unreadable subtitle) is `UNCHECKED`, never
 `PASS`.
+
+## Command and CLI (PV-4)
+
+The engine command `pkg.validate` (`{"root": folder, "profile": id or .json file, "out": file?}`; default profile
+`broadcast-delivery-basic`) checks a package folder and answers with `report` (`cfa4-pkg-report/1`), `overall`,
+`verdict`, `exitCode`, a text `summary` and `savedTo`. It reads the package and writes nothing into it: an
+`out` path inside the package is refused. Every entry point (control channel, MCP, CLI) dispatches this one id.
+
+```
+cfa4-cli pkg validate <folder> [--profile ID|file.json] [--report out.json]
+```
+
+Without `--report` the report JSON is printed; with it the report is saved atomically and a summary is printed.
+`overall` is `PASS` (verdict PASS, no warning), `WARN` (verdict PASS with at least one warning) or `FAIL`
+(a failed rule, and also an incomplete or interrupted check: a package that was not fully checked is never a pass).
+
+| Exit code | Meaning |
+|---|---|
+| 0 | PASS |
+| 1 | WARN |
+| 2 | FAIL |
+
+The plan fixes these codes (D4). They overlap with the CLI's general codes (1 is an error, 2 a usage error, as for
+every subcommand), so a script that must tell them apart reads `overall` in the JSON or `exitCode` from the
+`pkg.validate` command instead of the process status.
 
 ## Profiles
 

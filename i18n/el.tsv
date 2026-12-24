@@ -1629,6 +1629,7 @@
 	Apply Default Video Transition	Εφαρμογή προεπιλεγμένης μετάβασης βίντεο
 	Apply a cut at each detected cut point	Τομή σε κάθε εντοπισμένο σημείο αλλαγής
 	At Unnumbered Markers	Σε μη αριθμημένους δείκτες
+	At Beat Markers	Στους δείκτες ρυθμού
 	Audio Only	Μόνο ήχος
 	Audio Previews:	Προεπισκοπήσεις ήχου:
 	Audio analysis:	Ανάλυση ήχου:
@@ -6663,3 +6664,33 @@ export.summary	Low	χαμηλή
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Συμπληρώστε τουλάχιστον μία γραμμή: άγκιστρο, παρότρυνση για δράση, αφηγητή, γλώσσα ή αναλογία
 	Quick Clip Variants	Παραλλαγές γρήγορου κλιπ
 	UI Font Size	Μέγεθος γραμματοσειράς διεπαφής
+	Not recommended on this machine.	Δεν συνιστάται σε αυτόν τον υπολογιστή.
+	Preparation needed.	Απαιτείται προετοιμασία.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Η μονάδα VRAMShare έχει φορτωθεί, αλλά η αντιγραφή μεταξύ των καρτών δεν έχει επαληθευτεί: εκτελέστε τη δοκιμή αντιγραφής του οδηγού.
+	Cannot be determined: some data cannot be read.	Δεν μπορεί να προσδιοριστεί: ορισμένα δεδομένα δεν διαβάζονται.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Οι δύο κάρτες είναι σε δύο διαφορετικούς επεξεργαστές, οπότε η άμεση αντιγραφή μπορεί να είναι πιο αργή από τη μνήμη συστήματος. Με τον υπολογιστή σβηστό, μεταφέρετε και τις δύο κάρτες σε υποδοχές του ίδιου επεξεργαστή.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Και οι δύο κάρτες είναι πίσω από το chipset, όπου τα αντίγραφα μπορεί να χαθούν χωρίς σφάλμα. Βάλτε τουλάχιστον μία κάρτα σε υποδοχή συνδεδεμένη στον επεξεργαστή.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Το παράθυρο μνήμης (BAR1) είναι μικρό, οπότε μοιράζονται μόνο μικροί buffer. Ενεργοποιήστε τα Above 4G Decoding και Resizable BAR στο BIOS ή δείτε τον οδηγό.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Το Secure Boot είναι ενεργό, οπότε μια τοπικά μεταγλωττισμένη μονάδα φορτώνεται μόνο αν την υπογράψετε με δικό σας κλειδί.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	Το IOMMU μεταφράζει διευθύνσεις: ο οδηγός απαιτεί την επιλογή πυρήνα iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Αυτός ο κλάδος οδηγού NVIDIA δεν υποστηρίζεται (υποστηρίζονται: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Η μονάδα VRAMShare δεν έχει φορτωθεί.
+	Processor of each card	Επεξεργαστής κάθε κάρτας
+	Slot wiring	Σύνδεση της υποδοχής
+	Memory window (BAR1)	Παράθυρο μνήμης (BAR1)
+	NVIDIA driver version	Έκδοση οδηγού NVIDIA
+	VRAMShare module	Μονάδα VRAMShare
+	Not readable: {items}	Δεν διαβάζεται: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Δεν χρειάζεται να κάνετε τίποτα: τα δεδομένα περνούν μεταξύ των καρτών από τη μνήμη συστήματος.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Καμία λειτουργία του CFA4 δεν χρησιμοποιεί ακόμη το VRAMShare. Η εγκατάσταση βοηθά μόνο τα δικά σας προγράμματα (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Αν οι κάρτες σας υποστηρίζουν CUDA P2P (έλεγχος: nvidia-smi topo -p2p r), χρησιμοποιήστε αυτό αντί για το VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Προειδοποίηση: το VRAMShare είναι πειραματικό. Αντικαθιστά μια μονάδα πυρήνα της NVIDIA με επαναμεταγλωττισμένη. Η γραφική συνεδρία σταματά κατά την αλλαγή, ένα σφάλμα οδηγού ή πυρήνα μπορεί να σταματήσει τον υπολογιστή και να χαθούν δεδομένα, και η υποστήριξη του ζεύγους καρτών σας δεν είναι εγγυημένη.
+	Setup guide of the VRAMShare project ({version})	Οδηγός εγκατάστασης του έργου VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Κοινή χρήση μνήμης μεταξύ καρτών γραφικών (VRAMShare)
+	Apply Anyway	Εφαρμογή ούτως ή άλλως
+	Correct clock drift (changes clip speed)	Διόρθωση απόκλισης ρολογιού (αλλάζει την ταχύτητα του κλιπ)
+	{name}: offset {seconds} s, reliable match	{name}: μετατόπιση {seconds} s, αξιόπιστη αντιστοίχιση
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: μετατόπιση {seconds} s, αναξιόπιστη αντιστοίχιση. Ελέγξτε την ή χρησιμοποιήστε δείκτες ή σημεία In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
+	Analyzing audio…	Ανάλυση ήχου…

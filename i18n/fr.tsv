@@ -2818,6 +2818,7 @@
 	Placement:	Placement :
 	Sequentially	Séquentiellement
 	At Unnumbered Markers	Aux marqueurs non numérotés
+	At Beat Markers	Aux marqueurs de rythme
 	Method:	Méthode :
 	Insert Edit	Montage par insertion
 	Overwrite Edit	Montage par écrasement
@@ -6666,3 +6667,33 @@
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Remplissez au moins une ligne : une accroche, un appel à l’action, un narrateur, une langue ou un format
 	Quick Clip Variants	Variantes du clip rapide
 	UI Font Size	Taille de police de l'interface
+	Not recommended on this machine.	Non recommandé sur cette machine.
+	Preparation needed.	Préparation nécessaire.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Le module VRAMShare est chargé, mais la copie entre les cartes n’est pas vérifiée : lancez le test de copie du guide.
+	Cannot be determined: some data cannot be read.	Impossible à déterminer : certaines données sont illisibles.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Les deux cartes sont sur deux processeurs différents, une copie directe peut donc être plus lente que par la mémoire système. Machine éteinte, placez les deux cartes dans des emplacements du même processeur.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Les deux cartes sont derrière le chipset, où des copies peuvent se perdre sans erreur. Placez au moins une carte dans un emplacement relié au processeur.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	La fenêtre mémoire (BAR1) est petite, seuls de petits tampons peuvent donc être partagés. Activez Above 4G Decoding et Resizable BAR dans le BIOS, ou consultez le guide.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot est activé : un module compilé localement ne peut être chargé que si vous le signez avec votre propre clé.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	L’IOMMU traduit les adresses : le guide exige l’option du noyau iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Cette branche du pilote NVIDIA n’est pas prise en charge (prises en charge : 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Le module VRAMShare n’est pas chargé.
+	Processor of each card	Processeur de chaque carte
+	Slot wiring	Câblage de l’emplacement
+	Memory window (BAR1)	Fenêtre mémoire (BAR1)
+	NVIDIA driver version	Version du pilote NVIDIA
+	VRAMShare module	Module VRAMShare
+	Not readable: {items}	Illisible : {items}
+	You do not have to do anything: data moves between the cards through system memory.	Vous n’avez rien à faire : les données passent d’une carte à l’autre par la mémoire système.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Aucune fonction de CFA4 n’utilise encore VRAMShare. L’installer n’aide que vos propres programmes (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Si vos cartes prennent en charge CUDA P2P (vérifiez avec nvidia-smi topo -p2p r), utilisez-le plutôt que VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Avertissement : VRAMShare est expérimental. Il remplace un module noyau NVIDIA par un module recompilé. La session graphique s’arrête pendant le changement, une erreur du pilote ou du noyau peut bloquer la machine et faire perdre des données, et la prise en charge de votre paire de cartes n’est pas garantie.
+	Setup guide of the VRAMShare project ({version})	Guide d’installation du projet VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Partage de mémoire entre cartes graphiques (VRAMShare)
+	Apply Anyway	Appliquer quand même
+	Correct clock drift (changes clip speed)	Corriger la dérive d’horloge (modifie la vitesse du clip)
+	{name}: offset {seconds} s, reliable match	{name} : décalage {seconds} s, correspondance fiable
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name} : décalage {seconds} s, correspondance peu fiable. Vérifiez-la ou utilisez des marqueurs ou des points d’entrée.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name} : dérive d’horloge {ppm} ppm, {ms} ms sur {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name} : la dérive n’est pas constante (vers {times} s), elle n’est donc pas corrigée automatiquement
+	Analyzing audio…	Analyse de l’audio…

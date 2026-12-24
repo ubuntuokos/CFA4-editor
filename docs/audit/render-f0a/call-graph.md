@@ -294,6 +294,7 @@ graph LR
 | `cfa4-engine/gate.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-project` | `ClipId`, `ItemId`, `TransitionId`, `find_effect` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/graphic_describe.rs` | `cfa4-project` | `ClipId`, `graphic` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-project` | `CaptionAlign`, `CaptionAnchor`, `ClipId`, `Param`, `ParamKind`, `StyleRun`, `TrackKind`, `find_effect`, `graphic`, `graphic_design`, `gtemplate` |
@@ -313,6 +314,7 @@ graph LR
 | `cfa4-engine/keyboard.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-engine/keyframe_move.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/keyframe_move.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/layer_ids.rs` | `cfa4-project` | `EffectInstance`, `gtemplate` |
 | `cfa4-engine/legibility.rs` | `cfa4-project` | `ItemKind`, `graphic`, `validate_frame_size` |
 | `cfa4-engine/legibility.rs` | `cfa4-render` | `RenderOptions`, `graphic_clip`, `output_size`, `render_sequence` |
 | `cfa4-engine/legibility.rs` | `cfa4-time` | `Tick` |
@@ -1034,7 +1036,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 883 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 886 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 

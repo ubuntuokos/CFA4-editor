@@ -7,6 +7,12 @@
 //! a tool is missing. `CFA4_AVS2_ORACLE_DIR` names the directory holding `xavs2`, `davs2`,
 //! `xavs2-10bit` and `davs2-10bit`; unset, they are looked up on `PATH`.
 //!
+//! A third, independent decoder joins the comparison when it is built (`scripts/ci/install-xrd-oracle.sh`,
+//! from the PKU-VCL xRD1.0 archive named by `CFA4_XRD_SRC`): every stream above is also decoded by
+//! `xrddec` and must come out equal. `CFA4_XRD_ORACLE_DIR` names the directory holding `xrddec` (else
+//! `target/xrd-oracle/bin`, else `PATH`); without it that part is skipped. What xrddec does with the
+//! streams of the encoder xrdenc is in `xrd_oracle.rs`.
+//!
 //! Two known disagreements between the reference tools decide which comparison a case makes:
 //! - davs2 decides whether the LCU row below belongs to another slice (SAO, without cross-slice
 //!   filtering) from the slice numbers of the *previous* picture, because that row is not decoded
@@ -23,6 +29,15 @@ fn tool(name: &str) -> PathBuf {
         Some(dir) => Path::new(&dir).join(name),
         None => PathBuf::from(name),
     }
+}
+
+/// xRD1.0's decoder: `CFA4_XRD_ORACLE_DIR`, else the build directory of the install script, else `PATH`.
+fn xrddec() -> PathBuf {
+    if let Some(dir) = std::env::var_os("CFA4_XRD_ORACLE_DIR") {
+        return Path::new(&dir).join("xrddec");
+    }
+    let built = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/xrd-oracle/bin/xrddec");
+    if built.is_file() { built } else { PathBuf::from("xrddec") }
 }
 
 fn have(name: &str) -> bool {
@@ -166,6 +181,30 @@ fn run(cases: &[Case<'_>]) {
             let want = std::fs::read(&reference).unwrap();
             assert!(want == ours, "{}: differs from davs2, {}", case.name, first_difference(&want, &ours));
         }
+        // xrddec writes its pictures like davs2 does (10-bit streams signalled as 8-bit output are
+        // rounded to 8 bits), so it is held to the same output as the other two, except for the
+        // streams in `XRD_DIFFERS`; with `CFA4_XRD_REPORT` set it only reports
+        // every disagreement and never fails on one.
+        if Command::new(xrddec()).stdout(Stdio::null()).stderr(Stdio::null()).status().is_ok() {
+            let xrd = dir.join(format!("{}.xrddec.yuv", case.name));
+            let status = Command::new(xrddec()).arg("-i").arg(&stream).arg("-o").arg(&xrd).stdout(Stdio::null()).stderr(Stdio::null()).status().unwrap();
+            assert!(status.success(), "{}: xrddec failed", case.name);
+            let want = std::fs::read(&xrd).unwrap();
+            if XRD_DIFFERS.contains(&case.name) || std::env::var_os("CFA4_XRD_REPORT").is_some() {
+                let known = XRD_DIFFERS.contains(&case.name);
+                eprintln!(
+                    "{}: xrddec {} ({})",
+                    case.name,
+                    if want == ours { "agrees" } else { "differs" },
+                    if known { "known, see XRD_DIFFERS" } else { "CFA4_XRD_REPORT" }
+                );
+            } else {
+                assert!(want == ours, "{}: differs from xrddec, {}", case.name, first_difference(&want, &ours));
+                eprintln!("{}: equal to xrddec", case.name);
+            }
+        } else {
+            eprintln!("SKIPPED (xRD oracle): xrddec is not installed (scripts/ci/install-xrd-oracle.sh)");
+        }
         if case.check != Check::Davs2 {
             let want = std::fs::read(&recon).unwrap();
             assert!(want == ours, "{}: differs from the encoder's reconstruction, {}", case.name, first_difference(&want, &ours));
@@ -180,6 +219,39 @@ fn tail(out: &std::process::Output) -> String {
     let lines: Vec<&str> = text.lines().collect();
     lines[lines.len().saturating_sub(8)..].join(" | ")
 }
+
+/// Streams of xavs2 that xrddec (PKU-VCL xRD1.0) decodes differently from davs2, from this crate and
+/// from the encoder's own reconstruction, which agree with each other. They are not excluded from the
+/// other comparisons, and xrddec's other pictures of these streams are equal. Measured with the xRD1.0
+/// build of `scripts/ci/install-xrd-oracle.sh` (-O0 and -O2 alike, one decoding thread or four):
+/// - Only the B pictures 1 and 2 of each group of pictures differ (1 alone in the six-picture streams;
+///   1, 2, 9 and 10 in `ra_intra_period`), and they differ from the first coding tree block on, by
+///   large amounts (up to 244 in a sample), through the rest of the picture. The intra picture and
+///   every other picture of the stream are equal, also the later ones that refer to the same pictures.
+/// - The streams have a group of pictures that is not full (6 to 8 pictures after the intra picture,
+///   the random access tests with 9 pictures have none), or a closed group (`ra_intra_period`). Random
+///   access with full groups (`ra_fast`, `ra_slow`, `ra_tools`, `ra_bframes3`), low delay, all intra
+///   and Main 10 decode identically; so does everything xrdenc writes (`xrd_oracle.rs`).
+/// - xRD1.0 keeps other reference indices than davs2 for B_Skip and B_Direct blocks (`predict.cc`:
+///   0 and 0, davs2: forward 1 and backward 0; the same in `aec.cc`'s `pdir2refidx`). Setting davs2's
+///   values in xrddec does not remove the disagreement, and breaks the decoding of xrdenc's streams,
+///   so that is not the cause (or not all of it).
+///
+/// The cause is not found, and which decoder follows the standard (GB/T 33475.2-2016, not available to
+/// the project) is not settled. The names are those of the cases below.
+const XRD_DIFFERS: &[&str] = &[
+    "ra_intra_period",
+    "odd_size",
+    "lcu32",
+    "lcu16",
+    "qp_chroma_delta",
+    "loop_filter_offsets",
+    "rate_control",
+    "slices",
+    "slices_sao",
+    "slices_sao_cross",
+    "slices_alf",
+];
 
 const TOOLS: &[&str] = &["--SAOEnable=1", "--ALFEnable=1", "--NSQT=1", "--SDIP=1", "--SECTEnable=1", "--InterAMP=1", "--PMVREnable=1"];
 

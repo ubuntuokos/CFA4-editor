@@ -2808,6 +2808,7 @@
 	Placement:	配置:
 	Sequentially	順番に
 	At Unnumbered Markers	番号なしマーカーの位置に
+	At Beat Markers	ビートマーカーの位置に
 	Method:	方法:
 	Insert Edit	挿入編集
 	Overwrite Edit	上書き編集
@@ -6670,3 +6671,33 @@
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	少なくとも 1 行を入力してください：フック、行動喚起、ナレーター、言語、またはアスペクト比
 	Quick Clip Variants	クイッククリップのバリエーション
 	UI Font Size	UI のフォントサイズ
+	Not recommended on this machine.	このコンピューターでは推奨されません。
+	Preparation needed.	準備が必要です。
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare モジュールは読み込まれていますが、カード間のコピーは未検証です。ガイドのコピーテストを実行してください。
+	Cannot be determined: some data cannot be read.	判定できません。一部のデータを読み取れません。
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	2 枚のカードは別々のプロセッサーに接続されているため、直接コピーはシステムメモリー経由より遅くなることがあります。電源を切った状態で、両方のカードを同じプロセッサーのスロットに移してください。
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	両方のカードがチップセット側にあり、エラーなしでコピーが失われることがあります。少なくとも 1 枚はプロセッサー直結のスロットに装着してください。
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	メモリーウィンドウ（BAR1）が小さいため、小さなバッファーしか共有できません。BIOS で Above 4G Decoding と Resizable BAR を有効にするか、ガイドを参照してください。
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot が有効なため、ローカルでビルドしたモジュールは自分の鍵で署名しないと読み込めません。
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU がアドレス変換を行っています。ガイドではカーネルオプション iommu=pt が必要です。
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	この NVIDIA ドライバー系列はサポートされていません（対応: 580、590、595、615、620）。
+	The VRAMShare module is not loaded.	VRAMShare モジュールは読み込まれていません。
+	Processor of each card	各カードのプロセッサー
+	Slot wiring	スロットの接続
+	Memory window (BAR1)	メモリーウィンドウ（BAR1）
+	NVIDIA driver version	NVIDIA ドライバーのバージョン
+	VRAMShare module	VRAMShare モジュール
+	Not readable: {items}	読み取れません: {items}
+	You do not have to do anything: data moves between the cards through system memory.	何もする必要はありません。カード間のデータはシステムメモリーを経由します。
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	CFA4 の機能はまだ VRAMShare を使用していません。インストールが役立つのはご自身のプログラム（llama.cpp、PyTorch、vLLM）だけです。
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	カードが CUDA P2P に対応している場合（nvidia-smi topo -p2p r で確認）、VRAMShare ではなくそちらを使用してください。
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	警告: VRAMShare は実験的なものです。NVIDIA のカーネルモジュールを再ビルドしたものに置き換えます。切り替え中はグラフィックセッションが停止し、ドライバーやカーネルの不具合でコンピューターが停止してデータが失われることがあります。お使いのカードの組み合わせの対応は保証されません。
+	Setup guide of the VRAMShare project ({version})	VRAMShare プロジェクトのセットアップガイド（{version}）
+	Memory sharing between graphics cards (VRAMShare)	グラフィックカード間のメモリー共有（VRAMShare）
+	Apply Anyway	このまま適用
+	Correct clock drift (changes clip speed)	クロックのずれを補正（クリップの速度を変更）
+	{name}: offset {seconds} s, reliable match	{name}: オフセット {seconds} 秒、信頼できる一致
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: オフセット {seconds} 秒、一致の信頼性が低いです。確認するか、マーカーまたはイン点を使用してください。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
+	Analyzing audio…	音声を解析中…

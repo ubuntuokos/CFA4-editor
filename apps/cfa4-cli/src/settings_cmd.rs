@@ -78,7 +78,26 @@ pub fn hardware() -> Value {
         None => Table::builtin().map(|t| (t, None)),
     };
     let root = Path::new("/");
-    hardware_from(cfa4_route::probe::probe(root), cfa4_route::rocm::probe(root), table)
+    let mut report = hardware_from(cfa4_route::probe::probe(root), cfa4_route::rocm::probe(root), table);
+    // card-to-card memory sharing (CFA4-VRAMSHARE-001 WP-07a): only with two or more NVIDIA GPUs
+    if let Some(sharing) = cfa4_platform::peer_sharing::report()
+        && let Some(obj) = report.as_object_mut()
+    {
+        obj.insert("peerSharing".into(), peer_sharing_json(&sharing));
+    }
+    report
+}
+
+fn peer_sharing_json(report: &cfa4_platform::peer_sharing::Report) -> Value {
+    let pairs: Vec<Value> = report
+        .pairs
+        .iter()
+        .map(|p| {
+            let checks: Vec<Value> = p.checks.iter().map(|(id, c)| json!({ "id": id, "status": c.name() })).collect();
+            json!({ "a": p.a, "b": p.b, "state": p.state.name(), "checks": checks })
+        })
+        .collect();
+    json!({ "state": report.state.name(), "pairs": pairs })
 }
 
 /// The PTP/MTP cameras and phones on USB (`devices.usbCameras`, CFA4-SETTINGS-HW-006 R1).

@@ -1647,6 +1647,7 @@
 	Apply Default Video Transition	Примени подразумевани видео прелаз
 	Apply a cut at each detected cut point	Примени рез на свакој откривеној тачки реза
 	At Unnumbered Markers	На ненумерисаним маркерима
+	At Beat Markers	На маркерима ритма
 	Audio Only	Само аудио
 	Audio Previews:	Аудио прегледи:
 	Audio analysis:	Анализа звука:
@@ -6661,3 +6662,33 @@ export.summary	Low	низак
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Попуните бар један ред: удицу, позив на акцију, приповедача, језик или однос страница
 	Quick Clip Variants	Варијанте брзог клипа
 	UI Font Size	Величина фонта интерфејса
+	Not recommended on this machine.	Не препоручује се на овом рачунару.
+	Preparation needed.	Потребна је припрема.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модул VRAMShare је учитан, али копирање између картица није проверено: покрените тест копирања из упутства.
+	Cannot be determined: some data cannot be read.	Не може да се утврди: неки подаци не могу да се прочитају.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Две картице су на два различита процесора, па директно копирање може бити спорије него преко системске меморије. Уз искључен рачунар преместите обе картице у слотове истог процесора.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Обе картице су иза чипсета, где копије могу да се изгубе без поруке о грешци. Ставите бар једну картицу у слот повезан са процесором.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Меморијски прозор (BAR1) је мали, па могу да се деле само мали бафери. У BIOS-у укључите Above 4G Decoding и Resizable BAR или погледајте упутство.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot је укључен, па локално направљен модул може да се учита само ако га потпишете сопственим кључем.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU преводи адресе: упутство захтева опцију језгра iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ова грана NVIDIA драјвера није подржана (подржане: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Модул VRAMShare није учитан.
+	Processor of each card	Процесор сваке картице
+	Slot wiring	Веза слота
+	Memory window (BAR1)	Меморијски прозор (BAR1)
+	NVIDIA driver version	Верзија NVIDIA драјвера
+	VRAMShare module	Модул VRAMShare
+	Not readable: {items}	Не може да се прочита: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Не морате ништа да радите: подаци између картица иду преко системске меморије.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Ниједна функција CFA4 још не користи VRAMShare. Инсталација помаже само вашим програмима (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Ако ваше картице подржавају CUDA P2P (проверите: nvidia-smi topo -p2p r), користите то уместо VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Упозорење: VRAMShare је експерименталан. Замењује NVIDIA модул језгра поново направљеним. Графичка сесија се зауставља током замене, грешка драјвера или језгра може да заустави рачунар и изазове губитак података, а подршка за ваш пар картица није загарантована.
+	Setup guide of the VRAMShare project ({version})	Упутство за инсталацију пројекта VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Дељење меморије између графичких картица (VRAMShare)
+	Apply Anyway	Ипак примени
+	Correct clock drift (changes clip speed)	Исправи одступање сата (мења брзину клипа)
+	{name}: offset {seconds} s, reliable match	{name}: помак {seconds} s, поуздано подударање
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: помак {seconds} s, непоуздано подударање. Проверите га или користите маркере или In тачке.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: одступање сата {ppm} ppm, {ms} ms током {minutes} мин
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: одступање није стално (око {times} s), па се не исправља аутоматски
+	Analyzing audio…	Анализа звука…

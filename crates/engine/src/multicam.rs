@@ -140,7 +140,7 @@ fn base_commands() -> Vec<CommandSpec> {
             "clip.synchronize",
             "Synchronize…",
             &["Clip"],
-            r#"{"method":"in|out|timecode|marker|audio","clips":[id]?,"reference":clip?,"track":"V1"|"A1"?,"ignoreHours":bool?,"marker":str?,"offset":frames?}"#,
+            r#"{"method":"in|out|timecode|marker|audio","clips":[id]?,"reference":clip?,"track":"V1"|"A1"?,"ignoreHours":bool?,"marker":str?,"offset":frames?,"dryRun":bool?,"correctDrift":bool?}"#,
             can_synchronize,
             synchronize,
             true,
@@ -149,7 +149,7 @@ fn base_commands() -> Vec<CommandSpec> {
             "clip.mergeClips",
             "Merge Clips…",
             &["Clip"],
-            r#"{"items":[id]?,"method":"in|out|timecode|marker|audio","name":str?,"removeVideoAudio":bool?,"ignoreHours":bool?,"marker":str?,"offset":frames?}"#,
+            r#"{"items":[id]?,"method":"in|out|timecode|marker|audio","name":str?,"removeVideoAudio":bool?,"ignoreHours":bool?,"marker":str?,"offset":frames?,"dryRun":bool?,"correctDrift":bool?}"#,
             has_two_items,
             merge_clips,
             true,
@@ -158,7 +158,7 @@ fn base_commands() -> Vec<CommandSpec> {
             "clip.createMulticam",
             "Create Multi-Camera Source Sequence…",
             &["Clip"],
-            r#"{"items":[id]?,"name":str?,"method":"in|out|timecode|marker|audio","ignoreHours":bool?,"marker":str?,"offset":frames?,"audio":"camera1|all|switch","cameraNames":"clip|track|metadata","processedBin":bool?,"reference":item?}"#,
+            r#"{"items":[id]?,"name":str?,"method":"in|out|timecode|marker|audio","ignoreHours":bool?,"marker":str?,"offset":frames?,"audio":"camera1|all|switch","cameraNames":"clip|track|metadata","processedBin":bool?,"reference":item?,"dryRun":bool?,"correctDrift":bool?}"#,
             has_items,
             create_multicam,
             true,
@@ -315,14 +315,19 @@ fn frame_align(exact: Tick, rate: FrameRate) -> (Tick, Tick) {
 }
 
 /// A track item showing `range` of `item` whose media time `range.start` sits at timeline `exact`.
-fn placed_item(p: &mut Project, item: ItemId, kind: TrackKind, exact: Tick, range: TimeRange, settings: &SequenceSettings) -> Option<TrackItem> {
+fn drift_p(p: &Value, rate: FrameRate) -> Option<sync::DriftOptions> {
+    Some(sync::DriftOptions { rate, correct: bool_p(p, "correctDrift").unwrap_or(false) })
+}
+
+fn placed_item(p: &mut Project, item: ItemId, kind: TrackKind, exact: Tick, range: TimeRange, speed: f64, settings: &SequenceSettings) -> Option<TrackItem> {
     let rate = settings.frame_rate;
     let (start, shift) = frame_align(exact, rate);
-    let src = TimeRange::from_bounds(range.start + shift, range.end());
+    let src = TimeRange::from_bounds(range.start + Tick((shift.0 as f64 * speed).round() as i64), range.end());
     let mut ti = p.make_track_item(item, kind, start, src, rate)?;
     // whole frames that fit in the media
-    let frames = rate.frame_at(src.duration).max(1);
+    let frames = rate.frame_at(Tick((src.duration.0 as f64 / speed).round() as i64)).max(1);
     ti.duration = rate.tick_of(frames);
+    ti.speed = speed;
     if kind == TrackKind::Video {
         let size = sync_source_size(p, item).unwrap_or((settings.width, settings.height));
         for e in &mut ti.effects {
@@ -397,11 +402,26 @@ fn synchronize(s: &mut Session, p: &Value) -> Result<Value> {
         (0..units.len()).min_by_key(|&i| (if units[i].rep_track.0 == TrackKind::Video { 0 } else { 1 }, units[i].rep_track.1)).unwrap_or(0)
     };
     let clips: Vec<SyncClip> = units.iter().map(|u| sync::timeline_clip(&s.project, &u.rep)).collect();
-    let anchors = sync::anchors(s, &clips, reference, &method, offset_p(p, rate))?;
+    let mut anchors = sync::anchors(s, &clips, reference, &method, offset_p(p, rate), drift_p(p, rate))?;
+    // a corrected clip plays at the reference's speed times its drift factor; a clip whose speed
+    // already differs from the reference's by more than a drift is left as the user set it
+    let ref_speed = units[reference].rep.speed.abs();
+    let speeds: Vec<f64> = units
+        .iter()
+        .zip(&mut anchors)
+        .map(|(u, a)| {
+            if a.speed != 1.0 && !u.rep.reverse && (u.rep.speed.abs() - ref_speed).abs() < 1e-3 {
+                ref_speed * a.speed
+            } else {
+                a.speed = 1.0;
+                u.rep.speed.abs()
+            }
+        })
+        .collect();
     // timeline time of each unit's anchor must equal the reference's
-    let at = |u: &Unit, a: Tick| u.rep.start + Tick(((a - u.rep.source_in).0 as f64 / u.rep.speed.abs().max(1e-9)).round() as i64);
-    let t_ref = at(&units[reference], anchors[reference].anchor);
-    let mut deltas: Vec<Tick> = units.iter().zip(&anchors).map(|(u, a)| t_ref - at(u, a.anchor)).collect();
+    let at = |u: &Unit, a: Tick, speed: f64| u.rep.start + Tick(((a - u.rep.source_in).0 as f64 / speed.max(1e-9)).round() as i64);
+    let t_ref = at(&units[reference], anchors[reference].anchor, speeds[reference]);
+    let mut deltas: Vec<Tick> = units.iter().zip(&anchors).zip(&speeds).map(|((u, a), sp)| t_ref - at(u, a.anchor, *sp)).collect();
     // nothing may move before the sequence start: shift everything (reference too) right
     let min_start = units
         .iter()
@@ -415,8 +435,9 @@ fn synchronize(s: &mut Session, p: &Value) -> Result<Value> {
     let mut moved = 0usize;
     let mut placements: Vec<(TrackId, TrackItem)> = Vec::new();
     let mut remove: Vec<ClipId> = Vec::new();
-    for (u, d) in units.iter().zip(&deltas) {
-        if *d == Tick::ZERO {
+    for ((u, d), speed) in units.iter().zip(&deltas).zip(&speeds) {
+        let respeed = (u.rep.speed.abs() - speed).abs() > 1e-9;
+        if *d == Tick::ZERO && !respeed {
             continue;
         }
         moved += 1;
@@ -427,6 +448,12 @@ fn synchronize(s: &mut Session, p: &Value) -> Result<Value> {
             let Some((tid, it)) = q.find_item(*m) else { continue };
             let mut it = it.clone();
             it.start += dd;
+            if respeed {
+                // the same stretch of media at the new speed, in whole frames
+                let media_len = it.source_out() - it.source_in;
+                it.speed = speed.copysign(it.speed);
+                it.duration = rate.tick_of(rate.frame_at(Tick((media_len.0 as f64 / speed) as i64)).max(1));
+            }
             if shift > Tick::ZERO {
                 it.source_in += Tick((shift.0 as f64 * it.speed.abs()).round() as i64);
                 it.duration = (it.duration - rate.frame_duration()).max(rate.frame_duration());
@@ -437,6 +464,9 @@ fn synchronize(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let starts: Vec<Tick> = units.iter().zip(&deltas).map(|(u, d)| u.rep.start + *d).collect();
     let rep = sync::report(&clips, &anchors, &starts, rate);
+    if bool_p(p, "dryRun").unwrap_or(false) {
+        return Ok(json!({"dryRun": true, "moved": moved, "reference": reference, "clips": rep}));
+    }
     if moved > 0 {
         let media = s.media.clone();
         s.edit(&format!("Synchronize ({})", method.name()), |pr, st| {
@@ -530,7 +560,7 @@ fn merge_clips(s: &mut Session, p: &Value) -> Result<Value> {
     let clips: Vec<SyncClip> = order.iter().map(|&i| clips[i].clone()).collect();
     let settings = settings_for(s, clips[0].item);
     let rate = settings.frame_rate;
-    let anchors = sync::anchors(s, &clips, 0, &method, offset_p(p, rate))?;
+    let anchors = sync::anchors(s, &clips, 0, &method, offset_p(p, rate), drift_p(p, rate))?;
     let starts = sync::placements(&clips, &anchors, rate, false);
     let remove_video_audio = bool_p(p, "removeVideoAudio").unwrap_or(false);
     let name = str_p(p, "name").map(str::to_string).unwrap_or_else(|| format!("{} - Merged", clips[0].name));
@@ -539,6 +569,9 @@ fn merge_clips(s: &mut Session, p: &Value) -> Result<Value> {
     let audio_items: Vec<usize> = (1..clips.len()).collect();
     let n_audio = audio_items.len() + vid_audio as usize;
     let rep = sync::report(&clips, &anchors, &starts, rate);
+    if bool_p(p, "dryRun").unwrap_or(false) {
+        return Ok(json!({"dryRun": true, "clips": rep}));
+    }
     let bin = s.project.root.parent_of(clips[0].item).filter(|b| *b != s.project.root.id);
     let id = s.edit("Merge Clips", |pr, st| {
         let sid = pr.new_sequence(&name, settings.clone(), video.is_some() as usize, n_audio, bin);
@@ -546,17 +579,19 @@ fn merge_clips(s: &mut Session, p: &Value) -> Result<Value> {
         let mut a_items = Vec::new();
         let link = pr.alloc_id();
         if video.is_some() {
-            let mut v = placed_item(pr, clips[0].item, TrackKind::Video, starts[0], clips[0].range, &settings).ok_or_else(|| bad(cmd, "bad video clip"))?;
+            let mut v =
+                placed_item(pr, clips[0].item, TrackKind::Video, starts[0], clips[0].range, 1.0, &settings).ok_or_else(|| bad(cmd, "bad video clip"))?;
             v.link = Some(link);
             v_items.push(v);
             if vid_audio {
-                let mut a = placed_item(pr, clips[0].item, TrackKind::Audio, starts[0], clips[0].range, &settings).ok_or_else(|| bad(cmd, "bad clip"))?;
+                let mut a = placed_item(pr, clips[0].item, TrackKind::Audio, starts[0], clips[0].range, 1.0, &settings).ok_or_else(|| bad(cmd, "bad clip"))?;
                 a.link = Some(link);
                 a_items.push(a);
             }
         }
         for &i in &audio_items {
-            let mut a = placed_item(pr, clips[i].item, TrackKind::Audio, starts[i], clips[i].range, &settings).ok_or_else(|| bad(cmd, "bad audio clip"))?;
+            let mut a = placed_item(pr, clips[i].item, TrackKind::Audio, starts[i], clips[i].range, anchors[i].speed, &settings)
+                .ok_or_else(|| bad(cmd, "bad audio clip"))?;
             a.link = Some(link);
             a_items.push(a);
         }
@@ -607,9 +642,12 @@ fn create_multicam(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let settings = settings_for(s, clips[reference].item);
     let rate = settings.frame_rate;
-    let anchors = sync::anchors(s, &clips, reference, &method, offset_p(p, rate))?;
+    let anchors = sync::anchors(s, &clips, reference, &method, offset_p(p, rate), drift_p(p, rate))?;
     let starts = sync::placements(&clips, &anchors, rate, false);
     let rep = sync::report(&clips, &anchors, &starts, rate);
+    if bool_p(p, "dryRun").unwrap_or(false) {
+        return Ok(json!({"dryRun": true, "clips": rep}));
+    }
     let name = str_p(p, "name").map(str::to_string).unwrap_or_else(|| format!("{} Multicam", clips[reference].name));
     let move_processed = bool_p(p, "processedBin").unwrap_or(false);
     let flags: Vec<(bool, bool)> = clips.iter().map(|c| (has_v(s, c), has_a(s, c))).collect();
@@ -630,14 +668,14 @@ fn create_multicam(s: &mut Session, p: &Value) -> Result<Value> {
             let link = (hv && ha).then(|| pr.alloc_id());
             let mut cam = Camera { name: names[k].clone(), video_track: None, audio_tracks: Vec::new(), enabled: true, source: Some(c.item) };
             if hv {
-                let mut v = placed_item(pr, c.item, TrackKind::Video, starts[k], c.range, &settings).ok_or_else(|| bad(cmd, "bad clip"))?;
+                let mut v = placed_item(pr, c.item, TrackKind::Video, starts[k], c.range, anchors[k].speed, &settings).ok_or_else(|| bad(cmd, "bad clip"))?;
                 v.link = link;
                 placed.push((TrackKind::Video, vi, v));
                 cam.video_track = Some(vtracks[vi]);
                 vi += 1;
             }
             if ha {
-                let mut a = placed_item(pr, c.item, TrackKind::Audio, starts[k], c.range, &settings).ok_or_else(|| bad(cmd, "bad clip"))?;
+                let mut a = placed_item(pr, c.item, TrackKind::Audio, starts[k], c.range, anchors[k].speed, &settings).ok_or_else(|| bad(cmd, "bad clip"))?;
                 a.link = link;
                 placed.push((TrackKind::Audio, ai, a));
                 cam.audio_tracks.push(atracks[ai]);

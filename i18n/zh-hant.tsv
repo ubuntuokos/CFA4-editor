@@ -1604,6 +1604,7 @@
 	Apply Default Video Transition	套用預設影片轉場
 	Apply a cut at each detected cut point	在每個檢測到的切點套用剪下
 	At Unnumbered Markers	在未編號標記處
+	At Beat Markers	在節拍標記處
 	Audio Only	僅音訊
 	Audio Previews:	音訊預覽：
 	Audio analysis:	音訊分析：
@@ -6660,3 +6661,33 @@ export.summary	Low	低
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	請至少填寫一列：開場鉤子、行動呼籲、旁白、語言或長寬比
 	Quick Clip Variants	快速剪輯變體
 	UI Font Size	介面字型大小
+	Not recommended on this machine.	不建議在此電腦上使用。
+	Preparation needed.	需要先做準備。
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare 模組已載入，但顯示卡之間的複製尚未驗證：請執行指南中的複製測試。
+	Cannot be determined: some data cannot be read.	無法判斷：部分資料無法讀取。
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	兩張顯示卡分別連接在兩個不同的處理器上，因此直接複製可能比經由系統記憶體更慢。請關機後將兩張顯示卡都移到同一處理器的插槽。
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	兩張顯示卡都在晶片組之後，複製的資料可能在沒有任何錯誤訊息下遺失。請至少將一張顯示卡插入直連處理器的插槽。
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	記憶體視窗（BAR1）較小，因此只能共用小型緩衝區。請在 BIOS 中開啟 Above 4G Decoding 與 Resizable BAR，或參閱指南。
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot 已開啟，本機編譯的模組須以您自己的金鑰簽署後才能載入。
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU 正在轉換位址：指南要求使用核心參數 iommu=pt。
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	不支援此 NVIDIA 驅動程式分支（支援：580、590、595、615、620）。
+	The VRAMShare module is not loaded.	VRAMShare 模組未載入。
+	Processor of each card	每張顯示卡所屬的處理器
+	Slot wiring	插槽連接方式
+	Memory window (BAR1)	記憶體視窗（BAR1）
+	NVIDIA driver version	NVIDIA 驅動程式版本
+	VRAMShare module	VRAMShare 模組
+	Not readable: {items}	無法讀取：{items}
+	You do not have to do anything: data moves between the cards through system memory.	您無需做任何事：資料經由系統記憶體在顯示卡之間傳輸。
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	CFA4 目前尚無任何功能使用 VRAMShare。安裝它只對您自己的程式（llama.cpp、PyTorch、vLLM）有幫助。
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	如果您的顯示卡支援 CUDA P2P（以 nvidia-smi topo -p2p r 檢查），請使用它而非 VRAMShare。
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	警告：VRAMShare 仍屬實驗性質。它會以重新編譯的模組取代 NVIDIA 核心模組。更換期間圖形工作階段會停止，驅動程式或核心錯誤可能導致電腦停擺並遺失資料，且不保證支援您的顯示卡組合。
+	Setup guide of the VRAMShare project ({version})	VRAMShare 專案安裝指南（{version}）
+	Memory sharing between graphics cards (VRAMShare)	顯示卡之間的記憶體共享（VRAMShare）
+	Apply Anyway	仍然套用
+	Correct clock drift (changes clip speed)	校正時脈漂移（會改變剪輯速度）
+	{name}: offset {seconds} s, reliable match	{name}：偏移 {seconds} 秒，比對可靠
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}：偏移 {seconds} 秒，比對不可靠。請檢查，或改用標記或入點。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
+	Analyzing audio…	正在分析音訊…
