@@ -6721,3 +6721,7 @@
 	Track plane forward and apply	Lacak bidang maju dan terapkan
 	Tracking {done}/{total}	Melacak {done}/{total}
 	Plane applied	Bidang diterapkan
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Terdeteksi oleh kernel
+	Kernel driver	Driver kernel
+	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.

@@ -6722,3 +6722,7 @@
 	Track plane forward and apply	平面を順方向にトラッキングして適用
 	Tracking {done}/{total}	トラッキング中 {done}/{total}
 	Plane applied	平面を適用しました
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	カーネルが検出
+	Kernel driver	カーネルドライバー
+	Reported by the hardware, not measured.	ハードウェアの申告値であり、実測ではありません。

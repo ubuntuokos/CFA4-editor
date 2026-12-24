@@ -6716,3 +6716,7 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zaznalo jedro
+	Kernel driver	Gonilnik jedra
+	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.

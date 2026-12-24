@@ -6658,3 +6658,7 @@ export.summary	Low	తక్కువ
 	Track plane forward and apply	సమతలాన్ని ముందుకు ట్రాక్ చేసి వర్తింపజేయండి
 	Tracking {done}/{total}	ట్రాకింగ్ {done}/{total}
 	Plane applied	సమతలం వర్తింపజేయబడింది
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	కెర్నెల్ గుర్తించింది
+	Kernel driver	కెర్నెల్ డ్రైవర్
+	Reported by the hardware, not measured.	హార్డ్‌వేర్ తెలిపినది, కొలవబడలేదు.

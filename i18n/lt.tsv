@@ -6716,3 +6716,7 @@ export.summary	Low	žema
 	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
 	Tracking {done}/{total}	Sekama {done}/{total}
 	Plane applied	Plokštuma pritaikyta
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Aptiko branduolys
+	Kernel driver	Branduolio tvarkyklė
+	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
