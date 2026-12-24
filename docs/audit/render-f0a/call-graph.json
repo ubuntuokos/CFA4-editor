@@ -6230,6 +6230,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic_design.rs",
+   "name": "LayerBaseline"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_design.rs",
    "name": "LayerExtra"
   },
   {
@@ -9338,6 +9345,11 @@
   },
   {
    "from": "cfa4-cli/serve_graphics.rs",
+   "item": "graphic_manual_of",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_graphics.rs",
    "item": "ClipId",
    "to": "cfa4-project"
   },
@@ -11332,6 +11344,61 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/graphic_describe.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_describe.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_describe.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "resolve_auto_points",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/graphic_templates.rs",
    "item": "encode_png",
    "to": "cfa4-export"
@@ -11615,6 +11682,16 @@
    "from": "cfa4-engine/keyframe_move.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/layer_ids.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layer_ids.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/legibility.rs",

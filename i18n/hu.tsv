@@ -6876,3 +6876,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	TRANSCRIPT	ÁTIRAT
 	GENERATING	GENERÁL
 	ERROR	HIBA
+	Changed by hand	Kézzel módosítva
+	Back to Template Value	Vissza a sablon értékére
+	Changed by hand: {count}	Kézzel módosítva: {count}
+	Update From Template	Frissítés a sablonból
+	Reset to Template Value	Visszaállítás a sablon értékére
+	Apply New Version	Új változat alkalmazása
+	Hand-changed values kept: {count}	Megtartott, kézzel módosított értékek: {count}

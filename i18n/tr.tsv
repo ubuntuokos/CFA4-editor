@@ -6643,3 +6643,10 @@ export.summary	Low	düşük
 	TRANSCRIPT	TRANSKRİPT
 	GENERATING	OLUŞTURULUYOR
 	ERROR	HATA
+	Changed by hand	Elle değiştirildi
+	Back to Template Value	Şablon değerine dön
+	Changed by hand: {count}	Elle değiştirilen: {count}
+	Update From Template	Şablondan güncelle
+	Hand-changed values kept: {count}	Korunan elle değiştirilmiş değerler: {count}
+	Reset to Template Value	Şablon değerine sıfırla
+	Apply New Version	Yeni sürümü uygula

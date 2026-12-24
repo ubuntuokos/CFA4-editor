@@ -6644,3 +6644,10 @@ export.summary	Low	matala
 	TRANSCRIPT	LITTEROINTI
 	GENERATING	LUODAAN
 	ERROR	VIRHE
+	Changed by hand	Muutettu käsin
+	Back to Template Value	Palauta mallin arvo
+	Changed by hand: {count}	Muutettu käsin: {count}
+	Update From Template	Päivitä mallista
+	Hand-changed values kept: {count}	Säilytetyt käsin muutetut arvot: {count}
+	Reset to Template Value	Palauta mallin arvoon
+	Apply New Version	Käytä uutta versiota

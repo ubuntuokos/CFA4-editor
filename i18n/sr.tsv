@@ -6642,3 +6642,10 @@ export.summary	Low	низак
 	TRANSCRIPT	ТРАНСКРИПТ
 	GENERATING	ГЕНЕРИСАЊЕ
 	ERROR	ГРЕШКА
+	Changed by hand	Ручно измењено
+	Back to Template Value	Врати вредност шаблона
+	Changed by hand: {count}	Ручно измењено: {count}
+	Update From Template	Ажурирај из шаблона
+	Hand-changed values kept: {count}	Задржане ручно измењене вредности: {count}
+	Reset to Template Value	Ресетуј на вредност шаблона
+	Apply New Version	Примени нову верзију

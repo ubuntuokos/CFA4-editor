@@ -6636,3 +6636,10 @@
 	TRANSCRIPT	전사
 	GENERATING	생성 중
 	ERROR	오류
+	Changed by hand	직접 변경됨
+	Back to Template Value	템플릿 값으로 되돌리기
+	Changed by hand: {count}	직접 변경됨: {count}
+	Update From Template	템플릿에서 업데이트
+	Hand-changed values kept: {count}	유지된 직접 변경 값: {count}
+	Reset to Template Value	템플릿 값으로 재설정
+	Apply New Version	새 버전 적용

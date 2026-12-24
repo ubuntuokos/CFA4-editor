@@ -6644,3 +6644,10 @@ export.summary	Low	madal
 	TRANSCRIPT	TRANSKRIPTSIOON
 	GENERATING	GENEREERIMINE
 	ERROR	VIGA
+	Changed by hand	Käsitsi muudetud
+	Back to Template Value	Tagasi malli väärtusele
+	Changed by hand: {count}	Käsitsi muudetud: {count}
+	Update From Template	Uuenda mallist
+	Hand-changed values kept: {count}	Säilitatud käsitsi muudetud väärtused: {count}
+	Reset to Template Value	Lähtesta malli väärtusele
+	Apply New Version	Rakenda uus versioon

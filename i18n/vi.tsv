@@ -6642,3 +6642,10 @@ export.summary	Low	thấp
 	TRANSCRIPT	BẢN GHI
 	GENERATING	ĐANG TẠO
 	ERROR	LỖI
+	Changed by hand	Đã sửa bằng tay
+	Back to Template Value	Trở về giá trị của mẫu
+	Changed by hand: {count}	Đã sửa bằng tay: {count}
+	Update From Template	Cập nhật từ mẫu
+	Hand-changed values kept: {count}	Giá trị sửa bằng tay được giữ lại: {count}
+	Reset to Template Value	Đặt lại về giá trị của mẫu
+	Apply New Version	Áp dụng phiên bản mới

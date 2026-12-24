@@ -6644,3 +6644,10 @@ export.summary	Low	lav
 	TRANSCRIPT	TRANSSKRIPTION
 	GENERATING	GENERERER
 	ERROR	FEJL
+	Changed by hand	Ændret manuelt
+	Back to Template Value	Tilbage til skabelonens værdi
+	Changed by hand: {count}	Ændret manuelt: {count}
+	Update From Template	Opdater fra skabelon
+	Hand-changed values kept: {count}	Bevarede manuelt ændrede værdier: {count}
+	Reset to Template Value	Nulstil til skabelonens værdi
+	Apply New Version	Anvend ny version

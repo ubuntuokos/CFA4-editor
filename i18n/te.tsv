@@ -6587,3 +6587,10 @@ export.summary	Low	తక్కువ
 	TRANSCRIPT	లిప్యంతరీకరణ
 	GENERATING	సృష్టిస్తోంది
 	ERROR	లోపం
+	Changed by hand	చేతితో మార్చబడింది
+	Back to Template Value	టెంప్లేట్ విలువకు తిరిగి వెళ్లు
+	Changed by hand: {count}	చేతితో మార్చినవి: {count}
+	Update From Template	టెంప్లేట్ నుండి నవీకరించు
+	Hand-changed values kept: {count}	ఉంచిన చేతితో మార్చిన విలువలు: {count}
+	Reset to Template Value	టెంప్లేట్ విలువకు రీసెట్ చేయి
+	Apply New Version	కొత్త వెర్షన్‌ను వర్తింపజేయి

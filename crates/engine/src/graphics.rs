@@ -572,7 +572,11 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
             }))
         })
         .collect();
-    let meta = it.graphic.as_deref().map(|m| serde_json::to_value(m).unwrap_or_default());
+    // the baseline is bookkeeping (`graphics.describe` says what was changed by hand)
+    let meta = it
+        .graphic
+        .as_deref()
+        .map(|m| serde_json::to_value(cfa4_project::graphic_design::GraphicMeta { baseline: Vec::new(), ..m.clone() }).unwrap_or_default());
     let source = s.project.source_graphics.contains_key(&it.item).then_some(it.item.0);
     Ok(
         json!({"clip": clip.0, "name": it.name, "start": it.start.0, "duration": it.duration.0, "canvas": [size.0, size.1], "layers": layers, "graphic": meta, "sourceGraphic": source}),

@@ -6651,3 +6651,10 @@
 	TRANSCRIPT	文字起こし
 	GENERATING	生成中
 	ERROR	エラー
+	Changed by hand	手動で変更
+	Back to Template Value	テンプレートの値に戻す
+	Changed by hand: {count}	手動で変更: {count}
+	Update From Template	テンプレートから更新
+	Hand-changed values kept: {count}	保持した手動変更の値: {count}
+	Reset to Template Value	テンプレートの値にリセット
+	Apply New Version	新しいバージョンを適用

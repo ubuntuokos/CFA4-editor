@@ -6647,3 +6647,10 @@
 	TRANSCRIPT	TRANSCRIPTION
 	GENERATING	GÉNÉRATION
 	ERROR	ERREUR
+	Changed by hand	Modifié à la main
+	Back to Template Value	Revenir à la valeur du modèle
+	Changed by hand: {count}	Modifiés à la main : {count}
+	Update From Template	Mettre à jour depuis le modèle
+	Hand-changed values kept: {count}	Valeurs modifiées à la main conservées : {count}
+	Reset to Template Value	Rétablir la valeur du modèle
+	Apply New Version	Appliquer la nouvelle version

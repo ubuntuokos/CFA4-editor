@@ -241,6 +241,23 @@ engine at runtime.
 | `graphics.template.remove` | Browse tab | `template` (user templates) |
 | `graphics.template.set` / `graphics.template.controls` | Essential Graphics ▸ Edit | `clip`, `control`, `value` / `values` |
 | `graphics.template.thumbnail` | (query) | `template`, `width`, `path` (PNG) |
+| `graphics.template.update` | Essential Graphics ▸ Update From Template | `clip`, `dryRun` — the template's current content; hand-made changes stay |
+| `graphics.template.resetValue` | Essential Graphics ▸ ↺ / Back to Template Value | `clip`, `uid`, `params` |
+| `graphics.regenerate.apply` | (agent) | `clip`, `layers` (the whole scene), `take`, `dryRun`; without `clip` creates the graphic (`name`, `seconds`, `time`, `track`) |
+
+**Hand-made changes.** A graphic made by a template or by `graphics.regenerate.apply` records a fingerprint of every value the generator wrote. An update is a three-way merge of that record, the clip and the new content:
+
+| Situation | Result |
+|---|---|
+| value unchanged by hand | the new value |
+| changed by hand, the new content has the old value | the hand-made value |
+| changed by hand, the new content changed it too | the hand-made value, listed in `conflicts` |
+| layer deleted by hand | stays deleted |
+| layer added by hand | untouched |
+| layer dropped by the new content, unchanged | removed |
+| layer dropped by the new content, changed | kept, listed in `conflicts` |
+
+A keyframed parameter is one value. A conflict is overwritten only when `take` names it (`{"uid":n,"params":["size"]}`; `"layer"` removes a changed layer). `dryRun` returns the same `changes`, `conflicts`, `added` and `removed` without changing anything. `graphics.describe` marks each generated layer and lists its `manual` values. Graphics made before this record was kept are refused: apply the template again. Credits pages keep their own refresh (`graphics.credits.refresh`).
 
 User templates live in `<data dir>/Graphics Templates/`.
 

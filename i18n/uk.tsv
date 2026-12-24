@@ -6625,3 +6625,10 @@
 	TRANSCRIPT	ТРАНСКРИПЦІЯ
 	GENERATING	ГЕНЕРУВАННЯ
 	ERROR	ПОМИЛКА
+	Changed by hand	Змінено вручну
+	Back to Template Value	Повернути значення шаблону
+	Changed by hand: {count}	Змінено вручну: {count}
+	Update From Template	Оновити з шаблону
+	Hand-changed values kept: {count}	Збережено значень, змінених вручну: {count}
+	Reset to Template Value	Скинути до значення шаблону
+	Apply New Version	Застосувати нову версію

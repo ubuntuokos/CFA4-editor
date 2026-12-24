@@ -6644,3 +6644,10 @@ export.summary	Low	niska
 	TRANSCRIPT	TRANSKRIPT
 	GENERATING	GENERIRANJE
 	ERROR	POGREŠKA
+	Changed by hand	Ručno promijenjeno
+	Back to Template Value	Vrati vrijednost predloška
+	Changed by hand: {count}	Ručno promijenjeno: {count}
+	Update From Template	Ažuriraj iz predloška
+	Hand-changed values kept: {count}	Zadržane ručno promijenjene vrijednosti: {count}
+	Reset to Template Value	Vrati na vrijednost predloška
+	Apply New Version	Primijeni novu verziju

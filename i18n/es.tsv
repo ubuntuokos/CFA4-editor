@@ -6649,3 +6649,10 @@
 	TRANSCRIPT	TRANSCRIPCIÓN
 	GENERATING	GENERANDO
 	ERROR	ERROR
+	Changed by hand	Modificado a mano
+	Back to Template Value	Volver al valor de la plantilla
+	Changed by hand: {count}	Modificado a mano: {count}
+	Update From Template	Actualizar desde la plantilla
+	Reset to Template Value	Restablecer al valor de la plantilla
+	Apply New Version	Aplicar la nueva versión
+	Hand-changed values kept: {count}	Valores modificados a mano conservados: {count}

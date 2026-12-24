@@ -6645,3 +6645,10 @@ export.summary	Low	nizka
 	TRANSCRIPT	PREPIS
 	GENERATING	USTVARJANJE
 	ERROR	NAPAKA
+	Changed by hand	Ročno spremenjeno
+	Back to Template Value	Nazaj na vrednost predloge
+	Changed by hand: {count}	Ročno spremenjeno: {count}
+	Update From Template	Posodobi iz predloge
+	Hand-changed values kept: {count}	Ohranjene ročno spremenjene vrednosti: {count}
+	Reset to Template Value	Ponastavi na vrednost predloge
+	Apply New Version	Uporabi novo različico

@@ -6644,3 +6644,10 @@ export.summary	Low	төмен
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ
 	ERROR	ҚАТЕ
+	Changed by hand	Қолмен өзгертілген
+	Back to Template Value	Үлгі мәніне қайтару
+	Changed by hand: {count}	Қолмен өзгертілген: {count}
+	Update From Template	Үлгіден жаңарту
+	Hand-changed values kept: {count}	Сақталған қолмен өзгертілген мәндер: {count}
+	Reset to Template Value	Үлгі мәніне ысыру
+	Apply New Version	Жаңа нұсқаны қолдану

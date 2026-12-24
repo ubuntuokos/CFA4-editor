@@ -6644,3 +6644,10 @@ export.summary	Low	nizak
 	TRANSCRIPT	TRANSKRIPT
 	GENERATING	GENERISANJE
 	ERROR	GREŠKA
+	Changed by hand	Ručno izmenjeno
+	Back to Template Value	Vrati vrednost šablona
+	Changed by hand: {count}	Ručno izmenjeno: {count}
+	Update From Template	Ažuriraj iz šablona
+	Hand-changed values kept: {count}	Zadržane ručno izmenjene vrednosti: {count}
+	Reset to Template Value	Resetuj na vrednost šablona
+	Apply New Version	Primeni novu verziju

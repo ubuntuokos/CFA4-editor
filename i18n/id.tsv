@@ -6650,3 +6650,10 @@
 	TRANSCRIPT	TRANSKRIP
 	GENERATING	MEMBUAT
 	ERROR	GALAT
+	Changed by hand	Diubah manual
+	Back to Template Value	Kembali ke nilai templat
+	Changed by hand: {count}	Diubah manual: {count}
+	Update From Template	Perbarui dari templat
+	Hand-changed values kept: {count}	Nilai yang diubah manual dan dipertahankan: {count}
+	Reset to Template Value	Atur ulang ke nilai templat
+	Apply New Version	Terapkan versi baru

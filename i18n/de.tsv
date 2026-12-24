@@ -6649,3 +6649,10 @@
 	TRANSCRIPT	TRANSKRIPT
 	GENERATING	GENERIERUNG
 	ERROR	FEHLER
+	Changed by hand	Von Hand geändert
+	Back to Template Value	Zurück zum Vorlagenwert
+	Changed by hand: {count}	Von Hand geändert: {count}
+	Update From Template	Aus Vorlage aktualisieren
+	Hand-changed values kept: {count}	Beibehaltene von Hand geänderte Werte: {count}
+	Reset to Template Value	Auf Vorlagenwert zurücksetzen
+	Apply New Version	Neue Version anwenden

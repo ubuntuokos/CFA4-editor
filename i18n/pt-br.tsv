@@ -6652,3 +6652,10 @@
 	TRANSCRIPT	TRANSCRIÇÃO
 	GENERATING	GERANDO
 	ERROR	ERRO
+	Changed by hand	Alterado manualmente
+	Back to Template Value	Voltar ao valor do modelo
+	Changed by hand: {count}	Alterados manualmente: {count}
+	Update From Template	Atualizar a partir do modelo
+	Hand-changed values kept: {count}	Valores alterados manualmente mantidos: {count}
+	Reset to Template Value	Redefinir para o valor do modelo
+	Apply New Version	Aplicar nova versão

@@ -6642,3 +6642,10 @@ export.summary	Low	laag
 	TRANSCRIPT	TRANSCRIPTIE
 	GENERATING	GENEREREN
 	ERROR	FOUT
+	Changed by hand	Handmatig gewijzigd
+	Back to Template Value	Terug naar sjabloonwaarde
+	Changed by hand: {count}	Handmatig gewijzigd: {count}
+	Update From Template	Bijwerken vanuit sjabloon
+	Hand-changed values kept: {count}	Behouden handmatig gewijzigde waarden: {count}
+	Reset to Template Value	Herstellen naar sjabloonwaarde
+	Apply New Version	Nieuwe versie toepassen
