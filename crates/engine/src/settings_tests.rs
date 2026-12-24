@@ -1130,8 +1130,8 @@ fn export_dir_follows_the_pinned_folder() {
 fn capture_folder_is_used_without_a_project_scratch_disk() {
     let mut s = Session::default();
     s.prefs.locations.capture = "/srv/capture".into();
-    assert_eq!(crate::voiceover::media_dir(&s, &json!(null), "Captured"), "/srv/capture");
-    assert_eq!(crate::voiceover::media_dir(&s, &json!({"dir": "/x"}), "Captured"), "/x", "an explicit folder wins");
+    assert_eq!(crate::voiceover::media_dir(&s, &json!(null), "Captured").unwrap(), "/srv/capture");
+    assert_eq!(crate::voiceover::media_dir(&s, &json!({"dir": "/x"}), "Captured").unwrap(), "/x", "an explicit folder wins");
 }
 
 #[test]
