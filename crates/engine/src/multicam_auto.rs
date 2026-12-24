@@ -598,4 +598,49 @@ mod tests {
             assert!(s.execute(CMD, p).is_err());
         }
     }
+
+    #[test]
+    fn three_speakers_get_their_own_cameras() {
+        use crate::media_test_util::{make_movie, tmp_dir};
+        use cfa4_media::DemoScene;
+
+        let dir = tmp_dir("mc-auto-three");
+        let paths: Vec<_> = ["a.mov", "b.mov", "c.mov", "one.wav", "two.wav", "three.wav"].iter().map(|f| dir.join(f)).collect();
+        for (p, scene) in paths.iter().zip([DemoScene::OceanSunset, DemoScene::CityNight, DemoScene::Aurora]) {
+            make_movie(p, scene, 160, 90, 240);
+        }
+        mic(&paths[3], &[(0.0, 3.0)], 1);
+        mic(&paths[4], &[(3.0, 6.0)], 2);
+        mic(&paths[5], &[(6.0, 10.0)], 3);
+        let mut s = Session::default();
+        let names: Vec<String> = paths.iter().map(|p| p.to_string_lossy().into_owned()).collect();
+        let r = s.execute("file.import", json!({"paths": names})).unwrap();
+        let items: Vec<u64> = r["items"].as_array().unwrap().iter().map(|v| v.as_u64().unwrap()).collect();
+        s.execute("project.select", json!({"items": items})).unwrap();
+        let r = s.execute("clip.createMulticam", json!({"items": items, "method": "in"})).unwrap();
+        let src = cfa4_project::ItemId(r["sequence"].as_u64().unwrap());
+        let mut project = (*s.project).clone();
+        let settings = cfa4_project::SequenceSettings { width: 160, height: 90, frame_rate: cfa4_time::FrameRate::FPS_24, ..Default::default() };
+        let edit_seq = project.new_sequence("Cut", settings, 2, 2, None);
+        s.project = std::sync::Arc::new(project);
+        s.state.active_sequence = Some(edit_seq);
+        s.execute("source.open", json!({"item": src.0})).unwrap();
+        s.execute("source.overwrite", json!({})).unwrap();
+        let clip = s.active_sequence().unwrap().video_tracks[0].items[0].id.0;
+        let source = s.project.sequence(src).unwrap();
+        let mics: Vec<Value> = items[3..]
+            .iter()
+            .enumerate()
+            .map(|(n, item)| {
+                let track = source.audio_tracks.iter().position(|t| t.items.iter().any(|i| i.item.0 == *item)).unwrap();
+                json!({"track": track, "camera": n + 1})
+            })
+            .collect();
+        s.execute(CMD, json!({"clips": [clip], "microphones": mics})).unwrap();
+        let q = s.active_sequence().unwrap();
+        let cuts: Vec<(i64, u32)> = q.video_tracks[0].items.iter().map(|i| (q.settings.frame_rate.frame_at(i.start), i.multicam.unwrap().angle)).collect();
+        assert_eq!(cuts.iter().map(|c| c.1).collect::<Vec<_>>(), [0, 1, 2], "{cuts:?}");
+        // speech starts at 3 s and 6 s, pre-roll 0.25 s, ±0.3 s
+        assert!((cuts[1].0 - 66).abs() <= 7 && (cuts[2].0 - 138).abs() <= 7, "{cuts:?}");
+    }
 }
