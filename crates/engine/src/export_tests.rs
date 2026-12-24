@@ -1461,6 +1461,11 @@ fn dcp_subtitle_params() {
     let setting = |s: &Session, p: Value| crate::export_tools::settings_from_params(s, &p, "file.exportMedia").map(|(_, st)| st);
     let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpLanguage": "en-US", "dcpSubtitles": true, "dcpSubtitleLanguage": " hu ", "dcpSubtitleFont": " /fonts/a.otf "})).unwrap();
     assert_eq!((st.dcp_subtitles, st.dcp_subtitle_language.as_str(), st.dcp_subtitle_font.as_str()), (true, "hu", "/fonts/a.otf"));
+    // ISDCF-13: the language versions
+    let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpLanguage": "en-US", "dcpSubtitles": true, "dcpExtraSubtitleLanguages": [" de ", "fr-FR"]}))
+        .unwrap();
+    assert_eq!(st.dcp_extra_subtitle_languages, ["de", "fr-FR"]);
+    assert!(setting(&s, json!({"path": "pkg", "format": "dcp", "dcpExtraSubtitleLanguages": "de"})).is_err());
     // SD-06: the 3D subtitle depth (ST 428-7:2014 Zposition)
     let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpStereo": "sbs", "dcpSubtitles": true, "dcpLanguage": "en-US", "dcpSubtitleDepth": -1.5}))
         .unwrap();

@@ -960,6 +960,7 @@ fn immersive_copy_honours_cancel() {
         audio: false,
         active: (1998, 1080),
         subtitles: None,
+        extra_subtitles: Vec::new(),
     };
     for after in [0, 2, 5] {
         let mut mux = DcpMux::new(setup()).unwrap();
@@ -1185,6 +1186,110 @@ fn subtitles_in_a_timed_text_track_file() {
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
         let _ = std::fs::remove_file(&x);
     }
+}
+
+/// `project_with_captions` with a German and a French caption track after the primary one.
+fn project_with_language_versions() -> (Arc<Project>, ItemId, SourceMap) {
+    let (p, seq, m) = project_with_captions();
+    let mut p = Arc::unwrap_or_clone(p);
+    let r = FrameRate::new(25, 1);
+    for (name, language, text) in [("Untertitel", "de", "Hallo Welt"), ("Sous-titres", "fr-FR", "Bonjour")] {
+        let tid = cfa4_project::TrackId(p.alloc_id());
+        let mut ct = cfa4_project::CaptionTrack::new(tid, name.into(), cfa4_project::CaptionFormat::Subtitle);
+        ct.language = language.into();
+        let id = cfa4_project::ClipId(p.alloc_id());
+        ct.captions.push(cfa4_project::Caption {
+            id,
+            start: r.tick_of(1),
+            duration: r.tick_of(5),
+            text: text.into(),
+            speaker: None,
+            cue_id: None,
+            settings: String::new(),
+            ext: Default::default(),
+        });
+        p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
+    }
+    (Arc::new(p), seq, m)
+}
+
+/// ISDCF-13: language versions: each extra subtitle language is a track file and a `MainSubtitle`
+/// of its own in the one reel, the language list of the CPL metadata names all of them, the
+/// ISDCF name stays the primary language's.
+#[test]
+fn subtitle_language_versions() {
+    let (p, seq, m) = project_with_language_versions();
+    let dir = tmp("language-versions");
+    let s = ExportSettings {
+        format: Format::Dcp,
+        path: dir.clone(),
+        range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(25, 1).tick_of(10))),
+        dcp_language: "en-US".into(),
+        dcp_subtitles: true,
+        dcp_extra_subtitle_languages: vec!["de".into(), " fr-FR ".into()],
+        ..Default::default()
+    };
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    assert_eq!(r.extra_files.len(), 8, "{:?}", r.extra_files);
+    let cpl = std::fs::read_to_string(file(&dir, "cpl_")).unwrap();
+    assert_eq!(cpl.matches("<MainSubtitle>").count(), 3);
+    let languages: Vec<&str> = cpl.split("<MainSubtitle>").skip(1).map(|b| element(b, "Language").unwrap()).collect();
+    assert_eq!(languages, ["en-US", "de", "fr-FR"]);
+    let meta = block(&cpl, "meta:CompositionMetadataAsset").unwrap();
+    assert_eq!(element(meta, "meta:MainSubtitleLanguageList"), Some("en-US de fr-FR"));
+    // every CPL subtitle is a track file of its own with the language of its reel
+    let mut ids = Vec::new();
+    for (n, b) in cpl.split("<MainSubtitle>").skip(1).enumerate() {
+        let id = element(b, "Id").unwrap().trim_start_matches("urn:uuid:").to_string();
+        assert!(!ids.contains(&id), "track file ids differ");
+        let path = Path::new(&dir).join(format!("sub_{id}.mxf"));
+        let sub = std::fs::read(&path).unwrap();
+        let tt = cfa4_mxf::open_timed_text(&sub).unwrap();
+        let xml = String::from_utf8(tt.read_document(&sub).unwrap()).unwrap();
+        let reel = cfa4_captions::dcst::parse_reel(&xml).unwrap();
+        assert_eq!(reel.language.as_deref(), Some(["en-US", "de", "fr-FR"][n]));
+        assert_eq!(reel.document.cues.len(), if n == 0 { 2 } else { 1 });
+        ids.push(id);
+    }
+    let pkl = std::fs::read_to_string(file(&dir, "pkl_")).unwrap();
+    assert_eq!(pkl.split("<Asset>").count() - 1, 6, "CPL, picture, sound, three subtitles");
+    assert!(
+        crate::dcp_isdcf_name(&s, "Film", "20261114").contains("_EN-EN_") || crate::dcp_isdcf_name(&s, "Film", "20261114").contains("_EN-"),
+        "the name keeps the primary language"
+    );
+}
+
+/// ISDCF-13: the language versions need a caption track of that language, the subtitles on and
+/// well-formed, different tags.
+#[test]
+fn subtitle_language_versions_checked() {
+    let mut s = ExportSettings { format: Format::Dcp, dcp_language: "en-US".into(), dcp_subtitles: true, ..Default::default() };
+    s.dcp_extra_subtitle_languages = vec!["de".into(), "".into()];
+    assert!(s.validate().is_ok());
+    assert_eq!(crate::dcp_extra_subtitle_languages(&s), Some(vec!["de"]));
+    for bad in [vec!["magyar nyelv"], vec!["de", "DE"], vec!["en-US"], vec!["x"]] {
+        s.dcp_extra_subtitle_languages = bad.iter().map(|t| t.to_string()).collect();
+        assert!(s.validate().is_err(), "{bad:?}");
+    }
+    s.dcp_extra_subtitle_languages = (0..16).map(|n| format!("a{}", char::from(b'a' + n))).collect();
+    assert!(s.validate().is_err(), "more than {}", crate::MAX_DCP_EXTRA_SUBTITLES);
+    s.dcp_extra_subtitle_languages = vec!["de".into()];
+    s.dcp_subtitles = false;
+    assert!(s.validate().is_err(), "needs the subtitles");
+
+    // no caption track of that language
+    let (p, seq, m) = project_with_captions();
+    let s = ExportSettings {
+        format: Format::Dcp,
+        path: tmp("language-missing"),
+        range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(25, 1).tick_of(2))),
+        dcp_language: "en-US".into(),
+        dcp_subtitles: true,
+        dcp_extra_subtitle_languages: vec!["de".into()],
+        ..Default::default()
+    };
+    let e = export(&p, seq, &s, &m, &Progress::default()).unwrap_err();
+    assert!(e.to_string().contains("no further enabled caption track"), "{e}");
 }
 
 /// #938: the subtitle settings: the language falls back to the package's and is needed; a font
