@@ -279,3 +279,23 @@ fn every_rule_id_is_documented() {
         assert!(doc.contains(id), "{id} is not in docs/pkg-validate.md");
     }
 }
+
+#[test]
+fn the_report_carries_the_sha256_of_the_manifest() {
+    let p = good();
+    let r = p.run(basic());
+    let want = sha256(&fs::read(p.0.join("MANIFEST.blake3")).unwrap());
+    assert_eq!(r.manifest_sha256.as_deref(), Some(want.as_str()));
+    assert!(r.to_json().contains("manifest_sha256"));
+    // a changed manifest is another package identity
+    p.put("MANIFEST.blake3", b"# changed\n");
+    assert_ne!(p.run(basic()).manifest_sha256.as_deref(), Some(want.as_str()));
+    // no manifest file, or a profile without one: no hash, and the key is not written
+    fs::remove_file(p.0.join("MANIFEST.blake3")).unwrap();
+    let r = p.run(basic());
+    assert_eq!(r.manifest_sha256, None);
+    assert!(!r.to_json().contains("manifest_sha256"));
+    let mut prof = basic();
+    prof.manifest = None;
+    assert_eq!(p.run(prof).manifest_sha256, None);
+}
