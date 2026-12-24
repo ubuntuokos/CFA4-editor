@@ -6699,3 +6699,4 @@ export.summary	Low	matala
 	A subclip is inserted whole. Open its master clip to pick words.	Alileike lisätään kokonaisena. Valitse sanat avaamalla sen pääleike.
 	Transcribe clip	Litteroi leike
 	Open a clip in the Source monitor to see its transcript.	Näet litteroinnin avaamalla leikkeen lähdemonitorissa.
+	UI Font Size	Käyttöliittymän fonttikoko

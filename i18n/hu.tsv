@@ -6931,3 +6931,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A subclip is inserted whole. Open its master clip to pick words.	Az alklip egészben kerül be. A szavak kiválasztásához nyissa meg a fő klipet.
 	Transcribe clip	Klip átírása
 	Open a clip in the Source monitor to see its transcript.	Nyisson meg egy klipet a Forrás monitorban az átirata megtekintéséhez.
+	UI Font Size	Felület betűmérete
