@@ -39,7 +39,7 @@ jobs:
           assert 'Experimental Linux Qt 6 shell' in p
           assert 'NOT the complete video editor' in p
           assert 'Qt6 Widgets + PySide6' in adr
-          assert 'QT6_GUI_IN_PROGRESS' in adr
+          assert 'QT6_GUI_DONE' in adr
           assert '127.0.0.1:' in bridge
           assert 'READ_ONLY_OPERATIONS' in bridge
           print('PASS: Qt6 is the frontend, Rust retained')
