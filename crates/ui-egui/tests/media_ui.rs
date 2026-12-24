@@ -40,6 +40,7 @@ fn make_movie(path: &Path, scene: DemoScene, w: u32, h: u32, frames: i64) {
         markers: vec![],
         offline: false,
         proxy: None,
+        proxy_source: None,
         identity: None,
     };
     let mut p = Project::new("fixture");
@@ -198,6 +199,7 @@ fn source_transport_steps_every_frame_at_a_fractional_tick_rate() {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,
@@ -241,6 +243,7 @@ fn source_menu_steps_use_ordinals_for_explicit_targets_and_focus() {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,
@@ -317,6 +320,7 @@ fn zero_tick_frame_duration_source() -> (Driver, Tick) {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,

@@ -188,7 +188,8 @@ if has deb; then
     --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-$DCPOMATIC_VERSION-source.tar.gz"
 fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
-# credits files open in the Qt GUI's Credits workspace (cfa4-qt; hidden from the menus)
+# credits files open in the Qt GUI's Credits workspace, which has its own menu entry
+# (cfa4-qt --credits; CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a);
 # its translations come from the i18n/ catalogs (R5.8; CFA4-TITLE-CREDITS-001 1.1 §18 C25c)
 python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
@@ -206,6 +207,8 @@ install -d "$STAGE/usr/share/cfa4/mpv-shaders"
 install -m644 "$ROOT"/packaging/mpv-shaders/*.glsl "$ROOT/packaging/mpv-shaders/README.md" "$STAGE/usr/share/cfa4/mpv-shaders/"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/cfa4/hicolor" "$STAGE/usr/share/icons/"
+# the credits entry's own icon (F10-C23a), GPL, not part of the logo
+cp -R "$ROOT/assets/credits/hicolor" "$STAGE/usr/share/icons/"
 mkdir -p "$STAGE/usr/share/doc/cfa4"
 copy_docs "$STAGE/usr/share/doc/cfa4"
 # Debian-style copyright summary (the full texts sit next to it).

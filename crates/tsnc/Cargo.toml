@@ -1,0 +1,16 @@
+[package]
+name = "cfa4-tsnc"
+description = "Independent, safe-Rust reader for the Intel TSNC `.tsnc` bundle format, version 2 (and 1), written from the public file-format document (plan CFA4-TECH-INTEL-TSNC-001, P5). Never panics on hostile input."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

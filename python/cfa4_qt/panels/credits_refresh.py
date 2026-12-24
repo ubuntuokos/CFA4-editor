@@ -71,7 +71,7 @@ class CreditsRefreshDialog(QDialog):
         self.engine = engine
         self.clip: int | None = None
         self.source: str | None = None
-        self.result: dict[str, Any] | None = None
+        self.reply: dict[str, Any] | None = None
 
         self.heading = QLabel(self)
         self.heading.setObjectName("creditsRefresh.heading")
@@ -157,7 +157,7 @@ class CreditsRefreshDialog(QDialog):
         self.engine.execute("graphics.credits.diff", self._params(), on_reply=lambda r, _b: self._show(r), on_error=self._failed)
 
     def _failed(self, message: str) -> None:
-        self.result = None
+        self.reply = None
         self.changes.setRowCount(0)
         self.manual.setText("")
         self.heading.setText("")
@@ -169,7 +169,7 @@ class CreditsRefreshDialog(QDialog):
     def _show(self, result: Any) -> None:
         if not isinstance(result, dict):
             return
-        self.result = result
+        self.reply = result
         # from now on Apply works on the credits shown here, whatever is selected meanwhile
         if isinstance(result.get("clip"), int):
             self.clip = result["clip"]
@@ -245,7 +245,7 @@ class CreditsRefreshDialog(QDialog):
 
     def apply(self) -> None:
         """Replace the pages with the accepted changes (one undo step)."""
-        if self.result is None:
+        if self.reply is None:
             return
         params = {**self._params(), "accept": self.accepted_ids(), "keepManual": self.keep_manual.isChecked()}
         self.apply_button.setEnabled(False)

@@ -1,0 +1,27 @@
+[package]
+name = "cfa4-secret-broker"
+description = "CFA4 Secret Broker library: Argon2id + AES-256-GCM encrypted vault, SO_PEERCRED + exe SHA-256 allowlist, SCM_RIGHTS sealed memfd secret leases, and write authorization (CFA4-ACCOUNT-001 §6, D-SB1..D-SB3)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aes-gcm = { workspace = true }
+argon2 = { workspace = true }
+chrono = { workspace = true }
+getrandom = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+zeroize = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "fs", "net", "process"] }
+
+[dev-dependencies]
+tempfile = "3.27"
