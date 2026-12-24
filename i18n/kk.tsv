@@ -6640,6 +6640,14 @@ export.summary	Low	төмен
 	The driver catalog could not be read.	Драйверлер каталогын оқу мүмкін болмады.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 мәнін көрсетеді және жарамды MainSoundConfiguration береді (RDD 52, 8.6-бөлім, ST 429-16)
 	Cloner…	Клондаушы…
+	Device choice	Құрылғыны таңдау
+	Preview and compositing	Алдын ала қарау және композиция
+	CPU only	Тек CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Өндірушіге тән бэкендтерге рұқсат беру (мысалы, NVIDIA декодері)
+	Reset to Automatic	Автоматты күйге қайтару
+	A change applies after CFA4 restarts.	Өзгеріс CFA4 қайта іске қосылғаннан кейін қолданылады.
+	The saved choices cannot be used: {warning}	Сақталған таңдауды пайдалану мүмкін емес: {warning}
+	The choice was not saved: {error}	Таңдау сақталмады: {error}
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ

@@ -6872,6 +6872,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Kutatási lista, nem támogatási lista. A CFA4 nem telepít meghajtót: tartsa meg azt, amelyet a rendszere már használ.
 	The driver catalog could not be read.	A meghajtókatalógust nem sikerült beolvasni.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	A CompositionMetadataAsset megnevezi a DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 értéket, és érvényes MainSoundConfiguration-t ad meg (RDD 52, 8.6. szakasz, ST 429-16)
+	Device choice	Eszközválasztás
+	Preview and compositing	Előnézet és kompozitálás
+	CPU only	Csak CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Gyártóspecifikus háttérmotorok engedélyezése (például az NVIDIA dekódere)
+	Reset to Automatic	Visszaállítás Automatikusra
+	A change applies after CFA4 restarts.	A módosítás a CFA4 újraindítása után lép életbe.
+	The saved choices cannot be used: {warning}	A mentett választások nem használhatók: {warning}
+	The choice was not saved: {error}	A választás nem lett mentve: {error}
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ÁTIRAT
 	GENERATING	GENERÁL

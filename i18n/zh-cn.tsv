@@ -6618,6 +6618,14 @@
 	The driver catalog could not be read.	无法读取驱动程序目录。
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 指明 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1，并提供有效的 MainSoundConfiguration（RDD 52 第 8.6 节，ST 429-16）
 	Cloner…	克隆器…
+	Device choice	设备选择
+	Preview and compositing	预览与合成
+	CPU only	仅 CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	允许特定厂商的后端（如 NVIDIA 解码器）
+	Reset to Automatic	恢复为自动
+	A change applies after CFA4 restarts.	更改将在重启 CFA4 后生效。
+	The saved choices cannot be used: {warning}	已保存的选择无法使用：{warning}
+	The choice was not saved: {error}	未能保存该选择：{error}
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	转录
 	GENERATING	生成中
