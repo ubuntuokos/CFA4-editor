@@ -282,18 +282,18 @@ class PropertiesPanel(QWidget):
         self.speed.clicked.connect(lambda: self.invoke.emit("clip.speedDuration"))
         self.lay.addWidget(self.speed)
         self.lay.addStretch(1)
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setWidget(self.body)
-        self.scroll.hide()
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setWidget(self.body)
+        self.scroll_area.hide()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.empty, 1)
         layout.addWidget(self.graphic, 1)
         layout.addWidget(self.caption, 1)
-        layout.addWidget(self.scroll, 1)
+        layout.addWidget(self.scroll_area, 1)
 
     def attach_settings(self, settings: QSettings) -> None:
         self.settings = settings
@@ -306,7 +306,7 @@ class PropertiesPanel(QWidget):
 
     def resizeEvent(self, e: Any) -> None:
         super().resizeEvent(e)
-        w = max(90, min(LABEL_W, int(self.scroll.viewport().width() * 0.38)))
+        w = max(90, min(LABEL_W, int(self.scroll_area.viewport().width() * 0.38)))
         for label in self._labels:
             label.setFixedWidth(w)
 
@@ -359,7 +359,7 @@ class PropertiesPanel(QWidget):
             self.set_sequence({**(self.sequence or {}), "captionSelection": []})
             return
         self.flush()
-        for w in (self.empty, self.graphic, self.scroll):
+        for w in (self.empty, self.graphic, self.scroll_area):
             w.hide()
         self.caption.set_caption(*found)
         self.caption.show()
@@ -430,7 +430,7 @@ class PropertiesPanel(QWidget):
         self.caption.hide()
         self.empty.setVisible(not has)
         self.graphic.setVisible(has and graphic is not None)
-        self.scroll.setVisible(has and graphic is None)
+        self.scroll_area.setVisible(has and graphic is None)
         if graphic is not None:
             self.graphic.set_state(graphic)
         self.clip = clip if clip is not None and clip.get("clip") is not None else None

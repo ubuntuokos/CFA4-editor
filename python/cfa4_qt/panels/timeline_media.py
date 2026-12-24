@@ -18,6 +18,9 @@ from PySide6.QtGui import QImage
 
 from ..timecode import TICKS_PER_SECOND
 
+# what a thumbnail or a waveform shows (media, times, size…): the cache key
+MediaKey = tuple[Any, ...]
+
 MAX_IN_FLIGHT = 3
 MAX_THUMBS = 400
 MAX_PEAKS = 200
@@ -34,17 +37,17 @@ class TimelineMedia(QObject):
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self.engine: Any = None
-        self.thumbs: OrderedDict[tuple, QImage | None] = OrderedDict()
-        self.peaks: OrderedDict[tuple, list[tuple[float, float]] | None] = OrderedDict()
+        self.thumbs: OrderedDict[MediaKey, QImage | None] = OrderedDict()
+        self.peaks: OrderedDict[MediaKey, list[tuple[float, float]] | None] = OrderedDict()
         # per-channel waveforms (SC-3): the key is a peaks key plus ``"channels"``, the value one
         # peaks list per channel; their memory is bounded by MAX_CHANNEL_VALUES, not by count
-        self.channel_peaks: OrderedDict[tuple, list[list[tuple[float, float]]] | None] = OrderedDict()
-        self._queue: deque[tuple[str, tuple]] = deque()
-        self._queued: set[tuple[str, tuple]] = set()
+        self.channel_peaks: OrderedDict[MediaKey, list[list[tuple[float, float]]] | None] = OrderedDict()
+        self._queue: deque[tuple[str, MediaKey]] = deque()
+        self._queued: set[tuple[str, MediaKey]] = set()
         self._in_flight = 0
         # what the paint in progress looked up: never evicted, or the next paint asks again
         self._paint = 0
-        self._used: dict[tuple, int] = {}
+        self._used: dict[MediaKey, int] = {}
 
     def begin_paint(self) -> None:
         """A new paint of the timeline starts: what it looks up is the working set."""
@@ -52,7 +55,7 @@ class TimelineMedia(QObject):
         if len(self._used) > 4 * (MAX_THUMBS + MAX_PEAKS):  # forget lookups that are long gone
             self._used = {k: v for k, v in self._used.items() if v >= self._paint - 1}
 
-    def _evict(self, cache: OrderedDict, kind: str, limit: int) -> None:
+    def _evict(self, cache: OrderedDict[MediaKey, Any], kind: str, limit: int) -> None:
         """Drop the least recently used entries beyond ``limit``, but none the current paint
         shows (it would ask for them again at once, endlessly)."""
         while len(cache) > limit:
@@ -144,7 +147,7 @@ class TimelineMedia(QObject):
                     dst.extend(src)
         return out or None
 
-    def _channel_piece(self, key: tuple) -> list[list[tuple[float, float]]] | None:
+    def _channel_piece(self, key: MediaKey) -> list[list[tuple[float, float]]] | None:
         self._used[("cpeaks", key)] = self._paint
         if key in self.channel_peaks:
             self.channel_peaks.move_to_end(key)
@@ -152,7 +155,7 @@ class TimelineMedia(QObject):
         self._enqueue("cpeaks", key)
         return None
 
-    def _piece(self, key: tuple) -> list[tuple[float, float]] | None:
+    def _piece(self, key: MediaKey) -> list[tuple[float, float]] | None:
         self._used[("peaks", key)] = self._paint
         if key in self.peaks:
             self.peaks.move_to_end(key)
@@ -161,7 +164,7 @@ class TimelineMedia(QObject):
         return None
 
     # ----- requests -----
-    def _enqueue(self, kind: str, key: tuple) -> None:
+    def _enqueue(self, kind: str, key: MediaKey) -> None:
         job = (kind, key)
         if job not in self._queued:
             self._queued.add(job)
@@ -191,24 +194,28 @@ class TimelineMedia(QObject):
                 params: dict[str, Any] = {"item": item, "start": t0, "end": t1, "buckets": buckets, "stream": stream}
                 if split:
                     params["perChannel"] = True
-                engine.call(
-                    "media.peaks",
-                    params,
-                    on_reply=(lambda r, b, k=key, n=buckets: self._channel_peaks_done(k, n, r, b))
-                    if split
-                    else (lambda r, b, k=key: self._peaks_done(k, r, b)),
-                    on_error=(lambda _m, k=key: self._channel_peaks_done(k, 0, None, None))
-                    if split
-                    else (lambda _m, k=key: self._peaks_done(k, None, None)),
-                )
+                if split:
+                    engine.call(
+                        "media.peaks",
+                        params,
+                        on_reply=lambda r, b, k=key, n=buckets: self._channel_peaks_done(k, n, r, b),
+                        on_error=lambda _m, k=key: self._channel_peaks_done(k, 0, None, None),
+                    )
+                else:
+                    engine.call(
+                        "media.peaks",
+                        params,
+                        on_reply=lambda r, b, k=key: self._peaks_done(k, r, b),
+                        on_error=lambda _m, k=key: self._peaks_done(k, None, None),
+                    )
 
-    def _finish(self, kind: str, key: tuple) -> None:
+    def _finish(self, kind: str, key: MediaKey) -> None:
         self._in_flight = max(0, self._in_flight - 1)
         self._queued.discard((kind, key))
         self.updated.emit()
         self._pump()
 
-    def _thumb_done(self, key: tuple, result: Any, data: bytes | None) -> None:
+    def _thumb_done(self, key: MediaKey, result: Any, data: bytes | None) -> None:
         image = None
         if isinstance(result, dict) and data:
             w, h = int(result.get("w") or 0), int(result.get("h") or 0)
@@ -218,7 +225,7 @@ class TimelineMedia(QObject):
         self._evict(self.thumbs, "thumb", MAX_THUMBS)
         self._finish("thumb", key)
 
-    def _peaks_done(self, key: tuple, result: Any, data: bytes | None) -> None:
+    def _peaks_done(self, key: MediaKey, result: Any, data: bytes | None) -> None:
         peaks = None
         if isinstance(result, dict) and data and len(data) % 8 == 0:
             values = struct.unpack(f"<{len(data) // 4}f", data)
@@ -227,7 +234,7 @@ class TimelineMedia(QObject):
         self._evict(self.peaks, "peaks", MAX_PEAKS)
         self._finish("peaks", key)
 
-    def _channel_peaks_done(self, key: tuple, buckets: int, result: Any, data: bytes | None) -> None:
+    def _channel_peaks_done(self, key: MediaKey, buckets: int, result: Any, data: bytes | None) -> None:
         channels = None
         if isinstance(result, dict) and data and buckets > 0:
             n = result.get("channels")

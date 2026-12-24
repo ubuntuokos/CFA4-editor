@@ -44,7 +44,7 @@ def describe(r: Any) -> str:
     if not isinstance(r, dict):
         return ""
     title = str(r.get("title") or r.get("annotation") or "KDM")
-    keys = r.get("keys") if isinstance(r.get("keys"), list) else []
+    keys = _v if isinstance(_v := r.get("keys"), list) else []
     lines = [fmt("{title}: {count} keys loaded", title=title, count=len(keys))]
     for k in keys:
         if isinstance(k, dict):
@@ -54,17 +54,17 @@ def describe(r: Any) -> str:
     sig = r.get("signature")
     if isinstance(sig, dict):
         if sig.get("valid") is True:
-            chain = sig.get("chain") if isinstance(sig.get("chain"), list) else []
+            chain = _v if isinstance(_v := sig.get("chain"), list) else []
             lines.append(fmt("Signature verified: {chain}", chain=" ← ".join(str(c) for c in chain)))
         else:
             lines.append(fmt("Signature not verified: {problem}", problem=str(sig.get("problem") or "?")))
     # #1144: a Key Delivery Bundle: how many of its KDMs were for this key, and which were refused
     bundle = r.get("bundle")
     if isinstance(bundle, dict):
-        kdms = r.get("kdms") if isinstance(r.get("kdms"), list) else []
+        kdms = _v if isinstance(_v := r.get("kdms"), list) else []
         total, other = bundle.get("kdms", 0), r.get("otherRecipients", 0)
         lines.append(fmt("Bundle: {loaded} of {total} KDMs loaded, {other} for other recipients", loaded=len(kdms), total=total, other=other))
-        for x in r.get("refused") if isinstance(r.get("refused"), list) else []:
+        for x in _v if isinstance(_v := r.get("refused"), list) else []:
             if isinstance(x, dict):
                 lines.append(fmt("Not loaded: {path}: {problem}", path=str(x.get("path", "?")), problem=str(x.get("problem", "?"))))
     return "\n".join(lines)
@@ -100,9 +100,9 @@ class KdmDialog(QDialog):
         form.addRow("", self.allow_unverified)
         note = QLabel(tr("The keys stay in memory only, until Forget DCP Keys or the end of the session."), self)
         note.setWordWrap(True)
-        self.result = QPlainTextEdit(self)
-        self.result.setObjectName("kdm.result")
-        self.result.setReadOnly(True)
+        self.result_box = QPlainTextEdit(self)
+        self.result_box.setObjectName("kdm.result")
+        self.result_box.setReadOnly(True)
         buttons = QDialogButtonBox(self)
         self.load_button = buttons.addButton(tr("Load KDM"), QDialogButtonBox.ButtonRole.AcceptRole)
         self.load_button.setObjectName("kdm.load")
@@ -117,7 +117,7 @@ class KdmDialog(QDialog):
         lay = QVBoxLayout(self)
         lay.addLayout(form)
         lay.addWidget(note)
-        lay.addWidget(self.result, 1)
+        lay.addWidget(self.result_box, 1)
         lay.addWidget(buttons)
         self.resize(640, 360)
 
@@ -129,7 +129,7 @@ class KdmDialog(QDialog):
     def load(self) -> None:
         kdm, key = self.kdm_path.text().strip(), self.key_path.text().strip()
         if not kdm or not key:
-            self.result.setPlainText(tr("Choose the KDM file and the private key."))
+            self.result_box.setPlainText(tr("Choose the KDM file and the private key."))
             return
         params: dict[str, Any] = {"kdm": os.path.expanduser(kdm), "privateKey": os.path.expanduser(key)}
         if self.allow_unverified.isChecked():
@@ -138,18 +138,18 @@ class KdmDialog(QDialog):
 
         def got(r: Any, _b: bytes | None) -> None:
             self.load_button.setEnabled(True)
-            self.result.setPlainText(describe(r))
+            self.result_box.setPlainText(describe(r))
             self.changed()
 
         def failed(m: str) -> None:
             self.load_button.setEnabled(True)
-            self.result.setPlainText(str(m))
+            self.result_box.setPlainText(str(m))
 
         self.engine.execute("dcp.loadKdm", params, on_reply=got, on_error=failed)
 
     def forget(self) -> None:
         def got(_r: Any, _b: bytes | None) -> None:
-            self.result.setPlainText(tr("DCP keys forgotten"))
+            self.result_box.setPlainText(tr("DCP keys forgotten"))
             self.changed()
 
-        self.engine.execute("dcp.clearKeys", {}, on_reply=got, on_error=lambda m: self.result.setPlainText(str(m)))
+        self.engine.execute("dcp.clearKeys", {}, on_reply=got, on_error=lambda m: self.result_box.setPlainText(str(m)))
