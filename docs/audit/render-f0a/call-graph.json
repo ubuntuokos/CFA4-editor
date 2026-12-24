@@ -434,6 +434,10 @@
   },
   {
    "from": "cfa4-ffmpeg",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-ffmpeg",
    "to": "cfa4-metrics"
   },
   {
@@ -11396,6 +11400,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/graphic_describe.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_describe.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/graphic_templates.rs",
    "item": "encode_png",
    "to": "cfa4-export"
@@ -11679,6 +11693,16 @@
    "from": "cfa4-engine/keyframe_move.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/layer_ids.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layer_ids.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/legibility.rs",
