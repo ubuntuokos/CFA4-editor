@@ -6662,3 +6662,5 @@ export.summary	Low	madal
 	{count} variants made	Loodud {count} varianti
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täida vähemalt üks rida: konks, tegevusele kutse, jutustaja, keel või kuvasuhe
 	Quick Clip Variants	Kiirklipi variandid
+	Copy Keyframes	Kopeeri võtmekaadrid
+	Paste Keyframes	Kleebi võtmekaadrid

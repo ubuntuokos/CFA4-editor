@@ -3527,6 +3527,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "keyframe_clip.rs",
+   "name": "CopiedKeyframe"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "EditorState"
   },
@@ -11646,6 +11653,21 @@
   },
   {
    "from": "cfa4-engine/keyboard.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/keyframe_clip.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/keyframe_clip.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/keyframe_clip.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

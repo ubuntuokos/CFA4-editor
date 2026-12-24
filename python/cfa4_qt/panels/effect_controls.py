@@ -1440,6 +1440,15 @@ class KeyLane(QWidget):
         for k, label in EASING_PRESETS:
             choice(presets, k, label)
         menu.addSeparator()
+        copy = menu.addAction(tr("Copy"))
+        copy.setObjectName("effectControls.keyframeMenu.copy")
+        selected = list(self.panel.keyframe_selection)
+        keys = selected if key["ref"] in selected else [key["ref"]]
+        copy.triggered.connect(lambda: self.panel.send_copy_keyframes(keys))
+        paste = menu.addAction(tr("Paste"))
+        paste.setObjectName("effectControls.keyframeMenu.paste")
+        paste.setEnabled(self.panel.keyframes_copied)
+        paste.triggered.connect(lambda: self.panel.send("effects.pasteKeyframes", {}))
         clear = menu.addAction(tr("Clear"))
         clear.setObjectName("effectControls.keyframeMenu.clear")
         clear.triggered.connect(lambda: self.panel.send("effects.deleteKeyframe", params))
@@ -1653,6 +1662,7 @@ class EffectControlsPanel(QWidget):
         self.masks: dict[tuple[int, int, int], tuple[MaskHeader, list[ParamRow], MaskInvertedRow]] = {}
         self.mask_tools: dict[tuple[int, int], MaskToolsRow] = {}
         self.keyframe_selection: list[tuple[Any, ...]] = []
+        self.keyframes_copied = False
         self.split = 0  # the list's width
         self.user_split = 0  # the width the divider was dragged to (0: egui's default)
         self.last_menu: QMenu | None = None
@@ -2265,6 +2275,35 @@ class EffectControlsPanel(QWidget):
         if not keys:
             return False
         self.set_keyframe_selection(keys)
+        return True
+
+    def has_focus(self) -> bool:
+        focus = QApplication.focusWidget()
+        return focus is not None and (focus is self or self.isAncestorOf(focus))
+
+    def copy_keyframes(self) -> bool:
+        """Edit ▸ Copy with the panel focused and keyframes selected. False otherwise (the
+        Timeline copies its clips then)."""
+        if not self.keyframe_selection or not self.has_focus():
+            return False
+        self.send_copy_keyframes(self.keyframe_selection)
+        return True
+
+    def send_copy_keyframes(self, keys: list[tuple[Any, ...]]) -> None:
+        refs = []
+        for clip, effect, param, mask, media in keys:
+            ref: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "time": media}
+            if mask is not None:
+                ref["mask"] = mask
+            refs.append(ref)
+        self.keyframes_copied = bool(refs)
+        self.send("effects.copyKeyframes", {"keyframes": refs})
+
+    def paste_keyframes(self) -> bool:
+        """Edit ▸ Paste with the panel focused, after keyframes were copied here."""
+        if not self.keyframes_copied or not self.has_focus():
+            return False
+        self.send("effects.pasteKeyframes", {})
         return True
 
     def move_keyframes(self, keys: list[tuple[Any, ...]], delta: int) -> None:

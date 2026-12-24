@@ -3014,6 +3014,14 @@ class MainWindow(QMainWindow):
             return
         if cmd.id == "edit.selectAll" and self.effect_controls.select_all_keyframes():
             return
+        if cmd.id == "edit.copy" and self.effect_controls.copy_keyframes():
+            return
+        if cmd.id == "edit.paste":
+            if self.effect_controls.paste_keyframes():
+                return
+        elif cmd.id in ("edit.copy", "edit.cut"):
+            # what was copied last is what Paste places
+            self.effect_controls.keyframes_copied = False
         if self.monitor.playing and cmd.id.startswith(("playhead.", "edit.", "timeline.", "markers.")):
             self.monitor.stop()
         if cmd.id == "app.quit":
