@@ -1959,6 +1959,9 @@
 	Length	Longueur
 	Lens Blur	Flou de l'objectif
 	Lens Distortion	Distorsion de l'objectif
+	Lens Calibration	Calibration de l’objectif
+	Import calibration…	Importer la calibration…
+	Import Lens Calibration	Importer la calibration de l’objectif
 	Lens Flare	Reflet d'objectif
 	Lens Type	Type d'objectif
 	Level 1	Niveau 1

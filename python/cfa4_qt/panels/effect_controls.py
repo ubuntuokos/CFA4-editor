@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -203,6 +204,8 @@ def paint_key(p: QPainter, c: QPointF, interpolation: Any, color: QColor) -> Non
 AT_PLAYHEAD = frozenset({"effects.toggleAnimation", "effects.resetParam", "effects.reset", "tracking.plane"})
 # the effects whose picture follows a plane: they get the "track the plane" row
 PLANE_TARGETS = {"corner_pin": "cornerPin", "motion": "motion"}
+# the effect that takes a lens calibration file (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 N-1)
+LENS_EFFECT = "lens_distortion"
 
 
 class LinedRow(QWidget):
@@ -422,6 +425,38 @@ class PlaneTrackRow(LinedRow):
         self.job = None
         for b in self.buttons.values():
             b.setToolTip(tr(str(b.property("cfa4_tip"))))
+
+
+class LensCalibrationRow(LinedRow):
+    """Under Lens Distortion: "Import calibration…" reads an OpenCV-style calibration file
+    (``lens.importCalibration``): Brown-Conrady model, ``k1``..``k3``, ``p1``, ``p2``, the focal
+    length and the principal point, in one undo step. The engine refuses a bad file with a reason
+    (the status bar and the event log show it); nothing changes then."""
+
+    def __init__(self, panel: EffectControlsPanel, parent: QWidget, clip: int, index: int, name: str) -> None:
+        super().__init__(parent)
+        self.panel = panel
+        self.clip = clip
+        self.index = index
+        self.setFixedHeight(ROW_H)
+        self.setObjectName(f"{name}.lensCalibration")
+        label = QLabel(tr("Lens Calibration"), self)
+        label.setStyleSheet(f"color: {theme.current().text_dim};")
+        label.move(42, 0)
+        label.setFixedHeight(ROW_H)
+        self.button = QPushButton(tr("Import calibration…"), self)
+        self.button.setObjectName(f"{name}.lensCalibration.import")
+        self.button.setAutoDefault(False)
+        self.button.setGeometry(160, 2, 150, ROW_H - 4)
+        self.button.clicked.connect(self.choose)
+
+    def choose(self) -> None:
+        path, _filter = QFileDialog.getOpenFileName(self, tr("Import Lens Calibration"), "", "*.json")
+        if path:
+            self.import_file(path)
+
+    def import_file(self, path: str) -> None:
+        self.panel.send("lens.importCalibration", {"clip": self.clip, "effect": self.index, "path": path})
 
 
 class ParamRow(LinedRow):
@@ -2226,6 +2261,8 @@ class EffectControlsPanel(QWidget):
                     custom = CustomSetupRow(self, self.column, cid, index, str(e.get("effect")))
                     self.custom_rows[(cid, index)] = custom
                     self._add(custom)
+                if str(e.get("effect") or "") == LENS_EFFECT:
+                    self._add(LensCalibrationRow(self, self.column, cid, index, f"{prefix}.{index}"))
                 if str(e.get("effect") or "") in PLANE_TARGETS:
                     plane = PlaneTrackRow(self, self.column, cid, index, str(e.get("effect")), f"{prefix}.{index}")
                     self._add(plane)

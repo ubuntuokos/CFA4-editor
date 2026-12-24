@@ -3153,6 +3153,9 @@ export.summary	Low	alacsony
 	Length	Hossz
 	Lens Blur	Objektíves elmosás
 	Lens Distortion	Objektívtorzítás
+	Lens Calibration	Objektívkalibráció
+	Import calibration…	Kalibráció importálása…
+	Import Lens Calibration	Objektívkalibráció importálása
 	Lens Flare	Objektív-fényfolt
 	Lens Type	Objektív típusa
 	Level 1	1. szint

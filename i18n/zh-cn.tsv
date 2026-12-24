@@ -1926,6 +1926,9 @@
 	Length	长度
 	Lens Blur	镜头模糊
 	Lens Distortion	镜头畸变
+	Lens Calibration	镜头校准
+	Import calibration…	导入校准…
+	Import Lens Calibration	导入镜头校准
 	Lens Flare	镜头光晕
 	Lens Type	镜头类型
 	Level 1	级别 1

@@ -1,0 +1,5 @@
+# Required interface strings of CFA4-UNREAL-CAPABILITY-ADAPTATION-001 N-1 (the Lens Calibration row of Lens Distortion in Effect Controls).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Lens Calibration
+Import calibration…
+Import Lens Calibration

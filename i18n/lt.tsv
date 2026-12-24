@@ -2954,6 +2954,9 @@
 	Length	Ilgis
 	Lens Blur	Objektyvo suliejimas
 	Lens Distortion	Objektyvo iškraipymas
+	Lens Calibration	Objektyvo kalibravimas
+	Import calibration…	Importuoti kalibravimą…
+	Import Lens Calibration	Importuoti objektyvo kalibravimą
 	Lens Flare	Objektyvo blyksnis
 	Lens Type	Objektyvo tipas
 	Level 1	1 lygis

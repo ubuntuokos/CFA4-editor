@@ -1986,6 +1986,9 @@
 	Length	Länge
 	Lens Blur	Objektivunschärfe
 	Lens Distortion	Objektivverzerrung
+	Lens Calibration	Objektivkalibrierung
+	Import calibration…	Kalibrierung importieren…
+	Import Lens Calibration	Objektivkalibrierung importieren
 	Lens Flare	Blendenfleck
 	Lens Type	Objektivtyp
 	Level 1	Ebene 1

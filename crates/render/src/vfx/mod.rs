@@ -23,6 +23,7 @@ pub(crate) use color::cdl;
 pub(crate) mod distort;
 pub(crate) mod glitch;
 mod immersive;
+pub mod lens_calibration;
 pub(crate) mod light_looks;
 mod lights;
 pub mod mosh;

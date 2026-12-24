@@ -1949,6 +1949,9 @@
 	Length	長さ
 	Lens Blur	レンズぼかし
 	Lens Distortion	レンズゆがみ
+	Lens Calibration	レンズキャリブレーション
+	Import calibration…	キャリブレーションを読み込む…
+	Import Lens Calibration	レンズキャリブレーションを読み込む
 	Lens Flare	レンズフレア
 	Lens Type	レンズの種類
 	Level 1	レベル 1
