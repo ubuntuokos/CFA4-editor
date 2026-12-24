@@ -6674,3 +6674,258 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	Высокая
+export.summary	Medium	Средняя
+export.summary	Low	Низкая
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Показывает каждое MIDI-сообщение от контроллеров по мере поступления, чтобы проверить, отправляет ли контроллер что-либо и что именно. MIDI Clock и Active Sensing не показываются.
+	No assignments yet.	Назначений пока нет.
+	Press or move a control on the controller…	Нажмите или переместите элемент управления на контроллере…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Выберите команду (или канал микшера для фейдера или регулятора), нажмите «Обучить», затем нажмите кнопку или переместите регулятор за половину хода. «ОК» сохраняет назначения.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Подключите MIDI-контроллер или ShuttlePRO, чтобы назначать команды его кнопкам.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Папка…
+	File name:	Имя файла:
+	Replace files that exist	Заменять существующие файлы
+	Nothing is lost.	Ничего не потеряно.
+	Read the report, then press Export.	Прочитайте отчёт, затем нажмите «Экспорт».
+	Written: {files}	Записано: {files}
+gesture.state	Release	Отпускание
+gesture.modifier	Shift	Shift
+gesture.direction	right	вправо
+gesture.direction	left	влево
+gesture.direction	up	вверх
+gesture.direction	down	вниз
+gesture.direction	up-left	вверх-влево
+gesture.direction	up-right	вверх-вправо
+gesture.direction	down-left	вниз-влево
+gesture.direction	down-right	вниз-вправо
+gesture.combo	hold	удержание
+gesture.activation	press	нажатие
+gesture.activation	release	отпускание
+gesture.button	left button	левая кнопка
+gesture.button	right button	правая кнопка
+gesture.button	middle button	средняя кнопка
+gesture.button	unknown button	неизвестная кнопка
+gesture.button	learned button {n}	обученная кнопка {n}
+gesture.button	button	кнопка
+gesture.role	primary	основная
+gesture.role	secondary	дополнительная
+gesture.role	middle	средняя
+gesture.role	learned	обученная
+gesture.role	unknown	неизвестная
+gesture.hand	unknown	неизвестная
+gesture.hand	manual	ручная
+gesture.hand	calibration	калибровка
+gesture.hand	desktop	рабочий стол
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: для этой мыши включена эмуляция средней кнопки ({devices}): система превращает качание основной + дополнительной кнопок или комбинацию двух кнопок в щелчок средней. Отключите её в Параметрах системы ▸ Мышь или используйте дополнительную кнопку.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: окно оставляет собственное нажатие этой кнопки интерфейсу (щелчок, меню, закрытие вкладки средней кнопкой). Это работает только в редакторе штрихов; в окне используйте обученную кнопку.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: колесо без кнопки жеста {use} в интерфейсе. Его отправляет только редактор штрихов; окно сохраняет колесо интерфейса.
+gesture.warning	scrolls the Timeline	прокручивает таймлайн
+gesture.warning	zooms the Timeline	масштабирует таймлайн
+gesture.warning	scrolls the Timeline tracks	прокручивает дорожки таймлайна
+gesture.warning	scrolls the panel under the pointer	прокручивает панель под указателем
+gesture.warning	may be used by the panel under the pointer	может использоваться панелью под указателем
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	перетаскивание основной кнопкой — это собственное выделение рамкой панели. Это работает только в редакторе штрихов; путь окна оставляет основную кнопку интерфейсу.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: эмуляция средней кнопки системой может превратить качание основной + дополнительной кнопок в щелчок средней. В окне (§2.10, 2026-12-01) основная кнопка ждёт, а нажатие дополнительной забирается у интерфейса только для этого качания.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	назначение жеста {id} отключено: команда не относится к воспроизведению, указателю воспроизведения, окну и не является командой жеста V-19
+gesture.warning	gesture template {id} is disabled: more than {n} points	шаблон жеста {id} отключён: более {n} точек
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev сохраняется, но не открывается; путь Qt остаётся
+gesture.error	invalid parameters for `{cmd}`: {msg}	недопустимые параметры для `{cmd}`: {msg}
+gesture.error	a caption target needs caption	для цели «субтитр» нужен caption
+gesture.error	a combination needs 2 roles	для комбинации нужны 2 роли
+gesture.error	a combination needs 2 to 8 roles	для комбинации нужно от 2 до 8 ролей
+gesture.error	a hold needs one role	для удержания нужна одна роль
+gesture.error	a keyframe target needs clip	для цели «ключевой кадр» нужен clip
+gesture.error	a keyframe target needs effect	для цели «ключевой кадр» нужен effect
+gesture.error	a keyframe target needs param	для цели «ключевой кадр» нужен param
+gesture.error	a media asset target needs path	для цели «медиаресурс» нужен path
+gesture.error	a multi-button gesture needs a gesture id	для жеста с несколькими кнопками нужен идентификатор жеста
+gesture.error	a point is not a pair	точка не является парой
+gesture.error	a point is not an integer	точка не является целым числом
+gesture.error	a point is out of range	точка вне допустимого диапазона
+gesture.error	a project item target needs item	для цели «элемент проекта» нужен item
+gesture.error	a rocker needs two different roles, first then second	для качания нужны две разные роли: сначала первая, затем вторая
+gesture.error	a role is not a number	роль не является числом
+gesture.error	a target has an unknown field	у цели неизвестное поле
+gesture.error	a target is an object	цель является объектом
+gesture.error	a threshold is out of range	порог вне допустимого диапазона
+gesture.error	a timeline clip target needs clip	для цели «клип таймлайна» нужен clip
+gesture.error	a track keyframe target needs lane	для цели «ключевой кадр дорожки» нужен lane
+gesture.error	a track keyframe target needs strip	для цели «ключевой кадр дорожки» нужен strip
+gesture.error	a transition target needs transition	для цели «переход» нужен transition
+gesture.error	a wheel delta is an integer of at most 100000	дельта колеса — целое число не более 100000
+gesture.error	a wheel takes 0 to 8 roles	колесо принимает от 0 до 8 ролей
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	для триггера колеса нужно колесо вверх, вниз, влево или вправо, и только триггер колеса принимает его
+gesture.error	activation is press or release	активация — press или release
+gesture.error	activation on release is for a rocker	активация при отпускании предназначена для качания
+gesture.error	an applied effect target needs clip	для цели «применённый эффект» нужен clip
+gesture.error	an applied effect target needs effect	для цели «применённый эффект» нужен effect
+gesture.error	an applied effect target needs index	для цели «применённый эффект» нужен index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	выделение области не выполняет команду; панель применяет его к собственному выделению
+gesture.error	an area selection takes 1 to 8 roles	выделение области принимает от 1 до 8 ролей
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	для триггера области нужно выделить, добавить или снять выделение области, и только триггер области принимает его
+gesture.error	an effect target needs effect	для цели «эффект» нужен effect
+gesture.error	area is select, add or deselect	area — select, add или deselect
+gesture.error	button name is not usable	имя кнопки непригодно
+gesture.error	code is required	code обязателен
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	команда не относится к воспроизведению, указателю воспроизведения, окну и не является командой жеста V-19
+gesture.error	context is not usable	контекст непригоден
+gesture.error	device is an evdev device id	device — идентификатор устройства evdev
+gesture.error	device is pointer:seat or an evdev device id	device — pointer:seat или идентификатор устройства evdev
+gesture.error	document format is not a gesture profile	формат документа не является профилем жестов
+gesture.error	document is required	document обязателен
+gesture.error	draw a gesture first	сначала нарисуйте жест
+gesture.error	enabled, swap or takeOver is required	требуется enabled, swap или takeOver
+gesture.error	from is editor or window	from — editor или window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	жест принадлежит триггеру колеса, качания или жеста
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	в жесте {samples} отсчётов; предел — {MAX_SAMPLES}
+gesture.error	gesture id is not usable	идентификатор жеста непригоден
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	в шаблоне жеста `{id}` {points} точек; предел — {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	шаблон жеста непригоден
+gesture.error	hand is follow, right or left	hand — follow, right или left
+gesture.error	hud is not an object	hud не является объектом
+gesture.error	learn mode or phase is not usable	режим обучения или фаза непригодны
+gesture.error	op is export, import, save, load or delete	op — export, import, save, load или delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op — press, move, release, cancel, focus, activate, tick или wheel
+gesture.error	op is set or remove	op — set или remove
+gesture.error	params are too long	параметры слишком длинные
+gesture.error	params is an object	params является объектом
+gesture.error	points are empty or too long	точки пусты или слишком длинные
+gesture.error	points are required	точки обязательны
+gesture.error	profile is missing	профиль отсутствует
+gesture.error	roles are a list	roles — список
+gesture.error	roles are required	roles обязателен
+gesture.error	spatial is required	spatial обязателен
+gesture.error	state is required	state обязателен
+gesture.error	swap is auto, swaps or keeps	swap — auto, swaps или keeps
+gesture.error	takeOver is another evdev device id	takeOver — другой идентификатор устройства evdev
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	вид цели — mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem или appliedEffect
+gesture.error	target path is not usable	путь цели непригоден
+gesture.error	target {key} is a time below 2^62	цель {key} — время меньше 2^62
+gesture.error	target {what} is an index of at most 4096	цель {what} — индекс не более 4096
+gesture.error	target {what} is not usable	цель {what} непригодна
+gesture.error	the file is not a pointer profile	файл не является профилем указателя
+gesture.error	the old device is still plugged in	старое устройство всё ещё подключено
+gesture.error	thresholds are out of range	пороги вне допустимого диапазона
+gesture.error	timeoutMs is at most 10000	timeoutMs не более 10000
+gesture.error	too many bindings on this device	слишком много привязок на этом устройстве
+gesture.error	too many button names	слишком много имён кнопок
+gesture.error	too many combinations	слишком много комбинаций
+gesture.error	too many evdev devices	слишком много устройств evdev
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	неизвестное устройство evdev
+gesture.error	unknown evdev device	trigger — chord, hold, wheel, rocker, gesture или area
+gesture.error	wheel is up, down, left or right	wheel — up, down, left или right
+gesture.error	widget is not usable	виджет непригоден
+gesture.error	{key} is out of range	{key} вне допустимого диапазона
+gesture.error	{key} is required	{key} обязателен
+	(deleted)	(удалено)
+	Add comment	Добавить комментарий
+	All states	Все состояния
+	Approve	Утвердить
+	Assign	Назначить
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Комментарий (нужен для некоторых шагов)
+	Comments	Комментарии
+	Due date	Срок
+	Estimate	Оценка
+	Flow	Поток
+	Make ready	Подготовить
+	New person	Новый человек
+	New subtask	Новая подзадача
+	New task	Новая задача
+	Omit	Пропустить
+	Overdue	Просрочено
+	People	Люди
+	Person	Человек
+	Priority	Приоритет
+	Request changes	Запросить изменения
+	Retire	Закрыть
+	Select the parent task first.	Сначала выберите родительскую задачу.
+	Someone else changed this meanwhile. Refresh and try again.	Кто-то другой изменил это за это время. Обновите и повторите.
+	Submit for review	Отправить на проверку
+	Subtasks can be nested at most three levels deep.	Подзадачи можно вкладывать не более чем на три уровня.
+	The command was refused:	Команда отклонена:
+	The comment is too long.	Комментарий слишком длинный.
+	The database is not reachable.	База данных недоступна.
+	The due date is before the start date.	Срок раньше даты начала.
+	The element does not accept this kind of task.	Элемент не принимает задачи такого вида.
+	The task has subtasks or history and cannot be deleted; retire it instead.	У задачи есть подзадачи или история, её нельзя удалить; закройте её.
+	The task no longer exists.	Задачи больше не существует.
+	The two tasks belong to different productions.	Эти две задачи относятся к разным постановкам.
+	This dependency would make the tasks wait for each other.	Эта зависимость заставила бы задачи ждать друг друга.
+	This step is not allowed yet.	Этот шаг пока не разрешён.
+	This step needs a comment.	Для этого шага нужен комментарий.
+	Urgent	Срочно
+	You are not allowed to do this.	У вас нет прав на это действие.
+	min	мин
+	waits for {id} ({kind})	ждёт {id} ({kind})
+	{id} waits for this ({kind})	{id} ждёт эту ({kind})
+	(late)	(с опозданием)
+	Clear filter	Сбросить фильтр
+	Dashboard	Панель
+	Due soon	Скоро срок
+	Filter from the dashboard:	Фильтр с панели:
+	Milestones	Вехи
+	My tasks	Мои задачи
+	On hold	Приостановлено
+	Overdue tasks	Просроченные задачи
+	Production	Постановка
+	Productions	Постановки
+	Recent changes	Недавние изменения
+	Tasks	Задачи
+	Tasks by type and state	Задачи по типу и состоянию
+	This tile failed: {code}	Эта плитка не сработала: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, далее {next}, вех с опозданием: {late}, просрочено: {over}
+	{n} active productions	Активных постановок: {n}
+	{n} tasks	Задач: {n}
+	The search could not be understood.	Не удалось понять поиск.
+	This saved search uses a field that no longer exists. Edit it to continue.	Этот сохранённый поиск использует поле, которого больше нет. Измените его, чтобы продолжить.
+	This comparison cannot be used on that field.	Это сравнение нельзя использовать для данного поля.
+	The filter is too complex.	Фильтр слишком сложный.
+	The search took too long. Make it more specific.	Поиск занял слишком много времени. Уточните его.
+	This kind of object cannot be searched.	Объекты этого вида нельзя искать.
+	The saved search no longer exists.	Сохранённого поиска больше нет.
+	Organization	Организация
+	Element	Элемент
+	Parent	Родитель
+	Children	Дочерние
+	Linked	Связано
+	Subtasks	Подзадачи
+	Waits for	Ждёт
+	Top level	Верхний уровень
+	Belongs to	Принадлежит
+	Search tasks, elements, comments…	Поиск задач, элементов, комментариев…
+	This production only	Только эта постановка
+	Save search	Сохранить поиск
+	Delete saved	Удалить сохранённый
+	Code	Код
+	More results	Ещё результаты
+	Related	Связанное
+	Nothing found.	Ничего не найдено.
+	Saved searches	Сохранённые поиски
+	shared	общий
+	Name of the search	Название поиска
+	There is nothing to open for this kind of object.	Для объекта этого вида нечего открывать.
+	CFA4 may not open the device.	У CFA4 может не быть прав открыть устройство.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Подключите устройство заново. Если CFA4 установлен не из пакета .deb, откройте страницу «Контроллеры», чтобы увидеть правило udev для установки.
+	Another program is using the device.	Устройство использует другая программа.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Закройте другую программу (например, Bitfocus Companion) и подключите устройство заново; CFA4 не перехватывает его.
+	The device's firmware does not answer as expected.	Прошивка устройства отвечает не так, как ожидалось.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Обновите или сбросьте устройство средством его производителя, затем подключите заново; если проблема сохраняется, отправьте диагностические данные.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Устройство или адаптер использует протокол, неизвестный этой версии CFA4.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Обновите CFA4 и его адаптеры до одной версии, затем перезапустите адаптер.
+	The device stopped answering.	Устройство перестало отвечать.
+	Check the cable and the USB port, then plug the device in again.	Проверьте кабель и порт USB, затем подключите устройство заново.
+	Reading or writing the device failed.	Не удалось прочитать данные с устройства или записать на него.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Подключите устройство заново; если повторится, сохраните диагностические данные.
+	The adapter received a command it could not read.	Адаптер получил команду, которую не смог прочитать.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Перезапустите адаптер; если повторится, сообщите об этом с диагностическими данными.
+	The device is no longer connected.	Устройство больше не подключено.
+	Connect the device again.	Подключите устройство снова.
+	The device has no such key or output.	У устройства нет такой клавиши или такого выхода.
+	Choose a control the device has (see the Compatibility tab).	Выберите элемент управления, который есть у устройства (см. вкладку «Совместимость»).
+	The adapter failed unexpectedly.	Адаптер неожиданно завершился с ошибкой.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Перезапустите адаптер; остальные устройства продолжают работать. Сообщите об этом с диагностическими данными.

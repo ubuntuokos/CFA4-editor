@@ -6674,3 +6674,258 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	Високий
+export.summary	Medium	Середній
+export.summary	Low	Низький
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Показує кожне MIDI-повідомлення від контролерів у міру надходження, щоб перевірити, чи надсилає контролер щось і що саме. MIDI Clock і Active Sensing не показуються.
+	No assignments yet.	Призначень поки немає.
+	Press or move a control on the controller…	Натисніть або перемістіть елемент керування на контролері…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Виберіть команду (або канал мікшера для фейдера чи регулятора), натисніть «Навчити», потім натисніть кнопку або перемістіть регулятор за половину ходу. «ОК» зберігає призначення.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Підключіть MIDI-контролер або ShuttlePRO, щоб призначати команди його кнопкам.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Тека…
+	File name:	Назва файлу:
+	Replace files that exist	Замінювати наявні файли
+	Nothing is lost.	Нічого не втрачено.
+	Read the report, then press Export.	Прочитайте звіт, потім натисніть «Експортувати».
+	Written: {files}	Записано: {files}
+gesture.state	Release	Відпускання
+gesture.modifier	Shift	Shift
+gesture.direction	right	вправо
+gesture.direction	left	вліво
+gesture.direction	up	вгору
+gesture.direction	down	вниз
+gesture.direction	up-left	вгору-вліво
+gesture.direction	up-right	вгору-вправо
+gesture.direction	down-left	вниз-вліво
+gesture.direction	down-right	вниз-вправо
+gesture.combo	hold	утримання
+gesture.activation	press	натискання
+gesture.activation	release	відпускання
+gesture.button	left button	ліва кнопка
+gesture.button	right button	права кнопка
+gesture.button	middle button	середня кнопка
+gesture.button	unknown button	невідома кнопка
+gesture.button	learned button {n}	навчена кнопка {n}
+gesture.button	button	кнопка
+gesture.role	primary	основна
+gesture.role	secondary	додаткова
+gesture.role	middle	середня
+gesture.role	learned	навчена
+gesture.role	unknown	невідома
+gesture.hand	unknown	невідома
+gesture.hand	manual	ручна
+gesture.hand	calibration	калібрування
+gesture.hand	desktop	робочий стіл
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: для цієї миші ввімкнено емуляцію середньої кнопки ({devices}): система перетворює гойдання основної + додаткової кнопок або комбінацію двох кнопок на клік середньої. Вимкніть її в Параметрах системи ▸ Миша або скористайтеся додатковою кнопкою.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: вікно залишає власне натискання цієї кнопки інтерфейсу (клік, меню, закриття вкладки середньою кнопкою). Це працює лише в редакторі штрихів; у вікні використовуйте навчену кнопку.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: колесо без кнопки жесту {use} в інтерфейсі. Його надсилає лише редактор штрихів; вікно зберігає колесо інтерфейсу.
+gesture.warning	scrolls the Timeline	прокручує монтажну стрічку
+gesture.warning	zooms the Timeline	масштабує монтажну стрічку
+gesture.warning	scrolls the Timeline tracks	прокручує доріжки монтажної стрічки
+gesture.warning	scrolls the panel under the pointer	прокручує панель під вказівником
+gesture.warning	may be used by the panel under the pointer	може використовуватися панеллю під вказівником
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	перетягування основною кнопкою — це власне виділення рамкою панелі. Це працює лише в редакторі штрихів; шлях вікна залишає основну кнопку інтерфейсу.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: емуляція середньої кнопки системою може перетворити гойдання основної + додаткової кнопок на клік середньої. У вікні (§2.10, 2026-12-01) основна кнопка чекає, а натискання додаткової забирається в інтерфейсу лише для цього гойдання.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	призначення жесту {id} вимкнено: команда не стосується відтворення, вказівника відтворення, вікна і не є командою жесту V-19
+gesture.warning	gesture template {id} is disabled: more than {n} points	шаблон жесту {id} вимкнено: понад {n} точок
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev зберігається, але не відкривається; шлях Qt залишається
+gesture.error	invalid parameters for `{cmd}`: {msg}	недійсні параметри для `{cmd}`: {msg}
+gesture.error	a caption target needs caption	для цілі «субтитр» потрібен caption
+gesture.error	a combination needs 2 roles	для комбінації потрібні 2 ролі
+gesture.error	a combination needs 2 to 8 roles	для комбінації потрібно від 2 до 8 ролей
+gesture.error	a hold needs one role	для утримання потрібна одна роль
+gesture.error	a keyframe target needs clip	для цілі «ключовий кадр» потрібен clip
+gesture.error	a keyframe target needs effect	для цілі «ключовий кадр» потрібен effect
+gesture.error	a keyframe target needs param	для цілі «ключовий кадр» потрібен param
+gesture.error	a media asset target needs path	для цілі «медіаресурс» потрібен path
+gesture.error	a multi-button gesture needs a gesture id	для жесту з кількома кнопками потрібен ідентифікатор жесту
+gesture.error	a point is not a pair	точка не є парою
+gesture.error	a point is not an integer	точка не є цілим числом
+gesture.error	a point is out of range	точка поза допустимим діапазоном
+gesture.error	a project item target needs item	для цілі «елемент проєкту» потрібен item
+gesture.error	a rocker needs two different roles, first then second	для гойдання потрібні дві різні ролі: спершу перша, потім друга
+gesture.error	a role is not a number	роль не є числом
+gesture.error	a target has an unknown field	у цілі невідоме поле
+gesture.error	a target is an object	ціль є об'єктом
+gesture.error	a threshold is out of range	поріг поза допустимим діапазоном
+gesture.error	a timeline clip target needs clip	для цілі «кліп монтажної стрічки» потрібен clip
+gesture.error	a track keyframe target needs lane	для цілі «ключовий кадр доріжки» потрібен lane
+gesture.error	a track keyframe target needs strip	для цілі «ключовий кадр доріжки» потрібен strip
+gesture.error	a transition target needs transition	для цілі «перехід» потрібен transition
+gesture.error	a wheel delta is an integer of at most 100000	дельта колеса — ціле число не більше 100000
+gesture.error	a wheel takes 0 to 8 roles	колесо приймає від 0 до 8 ролей
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	для тригера колеса потрібне колесо вгору, вниз, вліво або вправо, і лише тригер колеса його приймає
+gesture.error	activation is press or release	активація — press або release
+gesture.error	activation on release is for a rocker	активація при відпусканні призначена для гойдання
+gesture.error	an applied effect target needs clip	для цілі «застосований ефект» потрібен clip
+gesture.error	an applied effect target needs effect	для цілі «застосований ефект» потрібен effect
+gesture.error	an applied effect target needs index	для цілі «застосований ефект» потрібен index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	виділення області не виконує команду; панель застосовує його до власного виділення
+gesture.error	an area selection takes 1 to 8 roles	виділення області приймає від 1 до 8 ролей
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	для тригера області потрібно виділити, додати або зняти виділення області, і лише тригер області його приймає
+gesture.error	an effect target needs effect	для цілі «ефект» потрібен effect
+gesture.error	area is select, add or deselect	area — select, add або deselect
+gesture.error	button name is not usable	назва кнопки непридатна
+gesture.error	code is required	code обов'язковий
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	команда не стосується відтворення, вказівника відтворення, вікна і не є командою жесту V-19
+gesture.error	context is not usable	контекст непридатний
+gesture.error	device is an evdev device id	device — ідентифікатор пристрою evdev
+gesture.error	device is pointer:seat or an evdev device id	device — pointer:seat або ідентифікатор пристрою evdev
+gesture.error	document format is not a gesture profile	формат документа не є профілем жестів
+gesture.error	document is required	document обов'язковий
+gesture.error	draw a gesture first	спершу намалюйте жест
+gesture.error	enabled, swap or takeOver is required	потрібен enabled, swap або takeOver
+gesture.error	from is editor or window	from — editor або window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	жест належить тригеру колеса, гойдання або жесту
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	у жесті {samples} відліків; межа — {MAX_SAMPLES}
+gesture.error	gesture id is not usable	ідентифікатор жесту непридатний
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	у шаблоні жесту `{id}` {points} точок; межа — {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	шаблон жесту непридатний
+gesture.error	hand is follow, right or left	hand — follow, right або left
+gesture.error	hud is not an object	hud не є об'єктом
+gesture.error	learn mode or phase is not usable	режим навчання або фаза непридатні
+gesture.error	op is export, import, save, load or delete	op — export, import, save, load або delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op — press, move, release, cancel, focus, activate, tick або wheel
+gesture.error	op is set or remove	op — set або remove
+gesture.error	params are too long	параметри задовгі
+gesture.error	params is an object	params є об'єктом
+gesture.error	points are empty or too long	точки порожні або задовгі
+gesture.error	points are required	точки обов'язкові
+gesture.error	profile is missing	профіль відсутній
+gesture.error	roles are a list	roles — список
+gesture.error	roles are required	roles обов'язковий
+gesture.error	spatial is required	spatial обов'язковий
+gesture.error	state is required	state обов'язковий
+gesture.error	swap is auto, swaps or keeps	swap — auto, swaps або keeps
+gesture.error	takeOver is another evdev device id	takeOver — інший ідентифікатор пристрою evdev
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	вид цілі — mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem або appliedEffect
+gesture.error	target path is not usable	шлях цілі непридатний
+gesture.error	target {key} is a time below 2^62	ціль {key} — час менший за 2^62
+gesture.error	target {what} is an index of at most 4096	ціль {what} — індекс не більше 4096
+gesture.error	target {what} is not usable	ціль {what} непридатна
+gesture.error	the file is not a pointer profile	файл не є профілем вказівника
+gesture.error	the old device is still plugged in	старий пристрій досі підключено
+gesture.error	thresholds are out of range	пороги поза допустимим діапазоном
+gesture.error	timeoutMs is at most 10000	timeoutMs не більше 10000
+gesture.error	too many bindings on this device	забагато прив'язок на цьому пристрої
+gesture.error	too many button names	забагато назв кнопок
+gesture.error	too many combinations	забагато комбінацій
+gesture.error	too many evdev devices	забагато пристроїв evdev
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	невідомий пристрій evdev
+gesture.error	unknown evdev device	trigger — chord, hold, wheel, rocker, gesture або area
+gesture.error	wheel is up, down, left or right	wheel — up, down, left або right
+gesture.error	widget is not usable	віджет непридатний
+gesture.error	{key} is out of range	{key} поза допустимим діапазоном
+gesture.error	{key} is required	{key} обов'язковий
+	(deleted)	(видалено)
+	Add comment	Додати коментар
+	All states	Усі стани
+	Approve	Затвердити
+	Assign	Призначити
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Коментар (потрібен для деяких кроків)
+	Comments	Коментарі
+	Due date	Термін
+	Estimate	Оцінка
+	Flow	Потік
+	Make ready	Підготувати
+	New person	Нова особа
+	New subtask	Нова підзадача
+	New task	Нова задача
+	Omit	Пропустити
+	Overdue	Прострочено
+	People	Люди
+	Person	Особа
+	Priority	Пріоритет
+	Request changes	Запросити зміни
+	Retire	Закрити
+	Select the parent task first.	Спершу виберіть батьківську задачу.
+	Someone else changed this meanwhile. Refresh and try again.	Хтось інший змінив це за цей час. Оновіть і повторіть.
+	Submit for review	Надіслати на перевірку
+	Subtasks can be nested at most three levels deep.	Підзадачі можна вкладати щонайбільше на три рівні.
+	The command was refused:	Команду відхилено:
+	The comment is too long.	Коментар задовгий.
+	The database is not reachable.	База даних недоступна.
+	The due date is before the start date.	Термін раніший за дату початку.
+	The element does not accept this kind of task.	Елемент не приймає задач такого виду.
+	The task has subtasks or history and cannot be deleted; retire it instead.	У задачі є підзадачі або історія, її не можна видалити; натомість закрийте її.
+	The task no longer exists.	Задачі більше не існує.
+	The two tasks belong to different productions.	Ці дві задачі належать до різних постановок.
+	This dependency would make the tasks wait for each other.	Ця залежність змусила б задачі чекати одна одну.
+	This step is not allowed yet.	Цей крок поки не дозволено.
+	This step needs a comment.	Для цього кроку потрібен коментар.
+	Urgent	Терміново
+	You are not allowed to do this.	У вас немає прав на цю дію.
+	min	хв
+	waits for {id} ({kind})	чекає на {id} ({kind})
+	{id} waits for this ({kind})	{id} чекає на цю ({kind})
+	(late)	(із запізненням)
+	Clear filter	Скинути фільтр
+	Dashboard	Панель
+	Due soon	Невдовзі термін
+	Filter from the dashboard:	Фільтр з панелі:
+	Milestones	Віхи
+	My tasks	Мої задачі
+	On hold	Призупинено
+	Overdue tasks	Прострочені задачі
+	Production	Постановка
+	Productions	Постановки
+	Recent changes	Нещодавні зміни
+	Tasks	Задачі
+	Tasks by type and state	Задачі за типом і станом
+	This tile failed: {code}	Ця плитка не спрацювала: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, далі {next}, віх із запізненням: {late}, прострочено: {over}
+	{n} active productions	Активних постановок: {n}
+	{n} tasks	Задач: {n}
+	The search could not be understood.	Не вдалося зрозуміти пошук.
+	This saved search uses a field that no longer exists. Edit it to continue.	Цей збережений пошук використовує поле, якого вже немає. Змініть його, щоб продовжити.
+	This comparison cannot be used on that field.	Це порівняння не можна використати для цього поля.
+	The filter is too complex.	Фільтр надто складний.
+	The search took too long. Make it more specific.	Пошук тривав надто довго. Уточніть його.
+	This kind of object cannot be searched.	Об'єкти цього виду не можна шукати.
+	The saved search no longer exists.	Збереженого пошуку вже немає.
+	Organization	Організація
+	Element	Елемент
+	Parent	Батьківський
+	Children	Дочірні
+	Linked	Пов'язане
+	Subtasks	Підзадачі
+	Waits for	Чекає на
+	Top level	Верхній рівень
+	Belongs to	Належить до
+	Search tasks, elements, comments…	Пошук задач, елементів, коментарів…
+	This production only	Лише ця постановка
+	Save search	Зберегти пошук
+	Delete saved	Видалити збережений
+	Code	Код
+	More results	Більше результатів
+	Related	Пов'язане
+	Nothing found.	Нічого не знайдено.
+	Saved searches	Збережені пошуки
+	shared	спільний
+	Name of the search	Назва пошуку
+	There is nothing to open for this kind of object.	Для об'єкта цього виду нічого відкривати.
+	CFA4 may not open the device.	CFA4, можливо, не має прав відкрити пристрій.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Підключіть пристрій знову. Якщо CFA4 установлено не з пакета .deb, відкрийте сторінку «Контролери», щоб побачити правило udev для встановлення.
+	Another program is using the device.	Пристрій використовує інша програма.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Закрийте іншу програму (наприклад, Bitfocus Companion) і підключіть пристрій знову; CFA4 його не перехоплює.
+	The device's firmware does not answer as expected.	Прошивка пристрою відповідає не так, як очікувалося.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Оновіть або скиньте пристрій засобом його виробника, потім підключіть знову; якщо проблема лишається, надішліть діагностичні дані.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Пристрій або адаптер використовує протокол, невідомий цій версії CFA4.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Оновіть CFA4 та його адаптери до однієї версії, потім перезапустіть адаптер.
+	The device stopped answering.	Пристрій перестав відповідати.
+	Check the cable and the USB port, then plug the device in again.	Перевірте кабель і порт USB, потім підключіть пристрій знову.
+	Reading or writing the device failed.	Не вдалося прочитати дані з пристрою або записати на нього.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Підключіть пристрій знову; якщо повториться, збережіть діагностичні дані.
+	The adapter received a command it could not read.	Адаптер отримав команду, яку не зміг прочитати.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Перезапустіть адаптер; якщо повториться, повідомте про це з діагностичними даними.
+	The device is no longer connected.	Пристрій більше не підключено.
+	Connect the device again.	Підключіть пристрій знову.
+	The device has no such key or output.	У пристрою немає такої клавіші чи виходу.
+	Choose a control the device has (see the Compatibility tab).	Виберіть елемент керування, який є в пристрою (див. вкладку «Сумісність»).
+	The adapter failed unexpectedly.	Адаптер несподівано завершився з помилкою.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Перезапустіть адаптер; інші пристрої продовжують працювати. Повідомте про це з діагностичними даними.
