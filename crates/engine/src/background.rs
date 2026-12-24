@@ -1,6 +1,6 @@
-//! Background jobs through the CFA4 task queue (ACS-6): proxies, transcodes, the project manager,
-//! scene detection, mask tracking, preview renders and narration ask [`crate::task_host`] for
-//! their resources before their thread starts.
+//! Background jobs through the CFA4 task queue (ACS-6, CFA4-TASK-CONTROL-CENTER-001 T1): every
+//! job with a thread of its own (proxies, analyses, DCP work, copies, direct exports, …) asks
+//! [`crate::task_host`] for its resources before the thread starts.
 //!
 //! A job is listed (`jobs.list`) from the moment it is asked for. When the machine has no room for
 //! it, it waits with its reason in its status line and starts from [`pump`] (called with the
@@ -50,7 +50,16 @@ pub struct Need {
 
 impl Need {
     pub const fn background(ram_mib: u64, cpus: u64) -> Need {
-        Need { class: Class::Background, ram_bytes: ram_mib.saturating_mul(1 << 20), cpu_milli: cpus.saturating_mul(1000) }
+        Need::new(Class::Background, ram_mib, cpus)
+    }
+
+    /// A job the user waits for in an open window.
+    pub const fn interactive(ram_mib: u64, cpus: u64) -> Need {
+        Need::new(Class::Interactive, ram_mib, cpus)
+    }
+
+    pub const fn new(class: Class, ram_mib: u64, cpus: u64) -> Need {
+        Need { class, ram_bytes: ram_mib.saturating_mul(1 << 20), cpu_milli: cpus.saturating_mul(1000) }
     }
 }
 
@@ -76,6 +85,8 @@ fn spawn(s: &mut Session, job: u64, task: String, name: &str, run: Run) -> Resul
         }
         Err(e) => {
             s.tasks.end(&task, Outcome::Failed);
+            // the job is already listed: do not leave it "running" without a thread
+            fail(s, job, e.to_string());
             Err(EngineError::Other(e.to_string()))
         }
     }
@@ -84,6 +95,7 @@ fn spawn(s: &mut Session, job: u64, task: String, name: &str, run: Run) -> Resul
 /// Start job `job` (already in `s.jobs`) on a thread named `name` once the task queue gives it
 /// `need`; until then it waits. `run` is the guarded job body.
 pub fn start(s: &mut Session, job: u64, need: Need, name: &str, run: impl FnOnce() + Send + 'static) -> Result<()> {
+    release_finished(s);
     let task = s.tasks.new_id("job");
     let label = s.jobs.iter().find(|j| j.id == job).map_or_else(|| name.to_owned(), |j| j.label.clone());
     s.tasks.set_label(&task, &label);
@@ -102,8 +114,8 @@ pub fn start(s: &mut Session, job: u64, need: Need, name: &str, run: impl FnOnce
     }
 }
 
-/// Release the resources of finished jobs and start the waiting ones that fit now.
-pub fn pump(s: &mut Session) {
+/// Release the resources of the jobs whose thread has finished.
+fn release_finished(s: &mut Session) {
     let running = std::mem::take(&mut s.background.running);
     for (job, task) in running {
         let result = s.jobs.iter().find(|j| j.id == job).map(|j| j.result.lock().unwrap_or_else(|e| e.into_inner()).clone());
@@ -118,6 +130,11 @@ pub fn pump(s: &mut Session) {
         };
         s.tasks.end(&task, outcome);
     }
+}
+
+/// Release the resources of finished jobs and start the waiting ones that fit now.
+pub fn pump(s: &mut Session) {
+    release_finished(s);
     let waiting = std::mem::take(&mut s.background.waiting);
     for w in waiting {
         let cancelled = s.jobs.iter().find(|j| j.id == w.job).is_none_or(|j| j.progress.cancel.load(Ordering::Relaxed));
@@ -130,7 +147,7 @@ pub fn pump(s: &mut Session) {
             Admission::Start => {
                 set_status(s, w.job, String::new());
                 if let Err(e) = spawn(s, w.job, w.task, &w.name, w.run) {
-                    fail(s, w.job, e.to_string());
+                    log::warn!("could not start a waiting job: {e}");
                 }
             }
             Admission::Wait(reasons) => {

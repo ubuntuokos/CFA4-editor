@@ -1973,6 +1973,8 @@ mod styles_tests;
 #[cfg(test)]
 mod sync_drift_tests;
 #[cfg(test)]
+mod task_queue_jobs_tests;
+#[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod timeline_move_tests;

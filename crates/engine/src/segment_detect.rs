@@ -27,7 +27,7 @@ use serde_json::{Value, json};
 
 use crate::clip_ops::source_view;
 use crate::commands::{CommandSpec, always, bad, tick_or_time_p};
-use crate::{EngineError, Result, Session};
+use crate::{Result, Session};
 
 /// Longest side of the pictures analysed (speed; the measures don't need detail).
 const ANALYSIS_WIDTH: f64 = 256.0;
@@ -353,7 +353,7 @@ fn start(s: &mut Session, p: &Value, kind: ScanKind, cmd: &str) -> Result<Value>
         run();
         return proposal_of(s, id, cmd);
     }
-    std::thread::Builder::new().name("cfa4-segment-scan".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
+    crate::background::start(s, id, crate::background::Need::background(512, 1), "cfa4-segment-scan", run)?;
     Ok(json!({"job": id, "item": item.0, "kind": kind.name(), "state": "running"}))
 }
 

@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use cfa4_dcp_validate::snapshot::{self, LogEntry, Manifest};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, str_p};
-use crate::{EngineError, Result, Session};
+use crate::{Result, Session};
 
 /// Results kept in the session (the oldest is dropped first).
 const MAX_RESULTS: usize = 16;
@@ -74,7 +74,7 @@ fn start(
         run();
         return answer(&outcome, cmd, id);
     }
-    std::thread::Builder::new().name("cfa4-dcp-repair".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
+    crate::background::start(s, id, crate::background::Need::background(1024, 2), "cfa4-dcp-repair", run)?;
     Ok(json!({"job": id}))
 }
 

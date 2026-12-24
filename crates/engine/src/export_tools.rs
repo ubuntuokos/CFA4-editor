@@ -34,6 +34,7 @@ use cfa4_time::{FrameRate, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use crate::background::Need;
 use crate::commands::{CommandSpec, always, bad, bool_p, f64_p, has_seq, str_p, time_p, u64_p};
 use crate::task_host::{Admission, Outcome, TaskHost};
 use crate::{EngineError, Event, Result, Session};
@@ -786,7 +787,17 @@ fn write_sidecar(s: &Session, project: &Project, seq: ItemId, settings: &ExportS
 }
 
 /// Run an export of `seq` in `project` as a background job (or now, with `wait`); returns the job id.
-pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut settings: ExportSettings, label: String, wait: bool) -> Result<u64> {
+/// With `need` the job asks the task queue for it and waits while the machine has no room; `None`
+/// means the caller (the export queue) already holds the resources.
+pub fn spawn_export(
+    s: &mut Session,
+    project: Arc<Project>,
+    seq: ItemId,
+    mut settings: ExportSettings,
+    label: String,
+    wait: bool,
+    need: Option<Need>,
+) -> Result<u64> {
     let format = settings.format;
     if !cfa4_export::available(format) {
         return Err(EngineError::Other(format!("{} export is not available (no encoder registered)", format.label())));
@@ -829,6 +840,8 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
     s.jobs.push(job);
     if wait || cfg!(target_arch = "wasm32") {
         run();
+    } else if let Some(need) = need {
+        crate::background::start(s, id, need, "cfa4-export", run)?;
     } else {
         std::thread::Builder::new().name("cfa4-export".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
     }
@@ -871,7 +884,8 @@ pub fn export_media(s: &mut Session, p: &Value) -> Result<Value> {
     settings.path = output_path(s, p, seq, &settings, None);
     let wait = bool_p(p, "wait").unwrap_or(false);
     let path = settings.path.clone();
-    let id = spawn_export(s, project, seq, settings, format!("Export {}", file_name(&path)), wait)?;
+    let need = export_need(&project, seq, &settings);
+    let id = spawn_export(s, project, seq, settings, format!("Export {}", file_name(&path)), wait, Some(need))?;
     let mut out = json!({"job": id, "path": path, "warnings": warnings});
     if let Some(pr) = preset {
         out["preset"] = json!(pr.name);
@@ -1190,7 +1204,7 @@ pub fn pump_queue(s: &mut Session, wait: bool) {
         let label = format!("Queue: {} → {}", it.sequence_name, file_name(&it.settings.path));
         let spawned = match it.dcpomatic.clone() {
             Some(o) => crate::dcpomatic_export::spawn(s, it.project.clone(), it.sequence, it.settings.clone(), o, label, wait),
-            None => spawn_export(s, it.project.clone(), it.sequence, it.settings.clone(), label, wait),
+            None => spawn_export(s, it.project.clone(), it.sequence, it.settings.clone(), label, wait, None),
         };
         match spawned {
             Ok(job) => {
@@ -1217,10 +1231,15 @@ pub fn pump_queue(s: &mut Session, wait: bool) {
 
 /// What an export asks of the machine: a few frames of the output size at full precision plus the
 /// encoder's working set, and up to four CPUs (clamped to the budget by [`crate::task_host`]).
+fn export_need(project: &Project, seq: ItemId, settings: &ExportSettings) -> Need {
+    let (w, h) = settings.frame_size.or_else(|| project.sequence(seq).map(|q| (q.settings.width, q.settings.height))).unwrap_or((1920, 1080));
+    let frame = u64::from(w).saturating_mul(u64::from(h)).saturating_mul(16);
+    Need { class: Class::FinalRender, ram_bytes: frame.saturating_mul(8).saturating_add(256 << 20), cpu_milli: 4000 }
+}
+
 fn export_request(h: &mut TaskHost, it: &QueueItem) -> Request {
-    let (w, hgt) = it.settings.frame_size.or_else(|| it.project.sequence(it.sequence).map(|q| (q.settings.width, q.settings.height))).unwrap_or((1920, 1080));
-    let frame = u64::from(w).saturating_mul(u64::from(hgt)).saturating_mul(16);
-    h.fit(Class::FinalRender, frame.saturating_mul(8).saturating_add(256 << 20), 4000)
+    let need = export_need(&it.project, it.sequence, &it.settings);
+    h.fit(need.class, need.ram_bytes, need.cpu_milli)
 }
 
 /// The queue stopped: items that have not started give their task up (they ask again on start).
@@ -1554,7 +1573,8 @@ fn quick(s: &mut Session, p: &Value) -> Result<Value> {
     settings.path = output_path(s, &q, seq, &settings, None);
     let wait = bool_p(p, "wait").unwrap_or(false);
     let path = settings.path.clone();
-    let id = spawn_export(s, project, seq, settings, format!("Quick Export {}", file_name(&path)), wait)?;
+    let need = export_need(&project, seq, &settings);
+    let id = spawn_export(s, project, seq, settings, format!("Quick Export {}", file_name(&path)), wait, Some(need))?;
     let used = preset.map(|x| x.name).unwrap_or(name);
     s.export_queue.quick_preset = Some(used.clone());
     Ok(json!({"job": id, "path": path, "preset": used, "warnings": warnings}))
