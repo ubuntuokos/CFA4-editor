@@ -1132,6 +1132,8 @@ A többi 913 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 |---|---|---|---|
 | `cfa4-cli` | `ff_args.rs` | struct | `FfJob` |
 | `cfa4-engine` | `ai_jobs_approval.rs` | struct | `AiJobAudit` |
+| `cfa4-engine` | `ai_jobs_commands.rs` | struct | `AiJobs` |
+| `cfa4-engine` | `ai_jobs_commands.rs` | struct | `JobRecord` |
 | `cfa4-engine` | `autosave.rs` | struct | `Status` |
 | `cfa4-engine` | `autosave.rs` | enum | `WorkerEvent` |
 | `cfa4-engine` | `dcp_export.rs` | enum | `DcpStatus` |

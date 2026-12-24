@@ -1994,6 +1994,20 @@
    "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "ai_jobs_commands.rs",
+   "name": "AiJobs"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "ai_jobs_commands.rs",
+   "name": "JobRecord"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "autosave.rs",
    "name": "Status"
   },
