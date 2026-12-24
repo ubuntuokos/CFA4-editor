@@ -1421,14 +1421,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cfa4-arriraw"
-version = "0.10.0"
-dependencies = [
- "cfa4-dng",
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "cfa4-atracenc"
 version = "0.10.0"
 dependencies = [
