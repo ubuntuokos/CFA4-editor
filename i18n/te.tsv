@@ -1799,6 +1799,7 @@
 	Apply Default Video Transition	డిఫాల్ట్ వీడియో ట్రాన్సిషన్ వర్తింపజేయి
 	Apply a cut at each detected cut point	గుర్తించిన ప్రతి కట్ పాయింట్ వద్ద కట్ వర్తింపజేయి
 	At Unnumbered Markers	సంఖ్య లేని మార్కర్ల వద్ద
+	At Beat Markers	బీట్ మార్కర్ల వద్ద
 	Audio Only	ఆడియో మాత్రమే
 	Audio Previews:	ఆడియో ప్రివ్యూలు:
 	Audio analysis:	ఆడియో విశ్లేషణ:
@@ -6605,3 +6606,33 @@ export.summary	Low	తక్కువ
 	{count} variants made	{count} రూపాంతరాలు చేయబడ్డాయి
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	కనీసం ఒక వరుస నింపండి: హుక్, చర్యకు పిలుపు, వ్యాఖ్యాత, భాష లేదా నిష్పత్తి
 	Quick Clip Variants	త్వరిత క్లిప్ రూపాంతరాలు
+	Not recommended on this machine.	ఈ కంప్యూటర్‌లో సిఫార్సు చేయబడదు.
+	Preparation needed.	సన్నాహం అవసరం.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare మాడ్యూల్ లోడ్ అయింది, కానీ కార్డుల మధ్య కాపీ ధృవీకరించబడలేదు: గైడ్‌లోని కాపీ పరీక్షను అమలు చేయండి.
+	Cannot be determined: some data cannot be read.	నిర్ధారించలేము: కొంత డేటాను చదవలేము.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	రెండు కార్డులు రెండు వేర్వేరు ప్రాసెసర్లపై ఉన్నాయి, కాబట్టి నేరుగా కాపీ చేయడం సిస్టమ్ మెమరీ ద్వారా కంటే నెమ్మదిగా ఉండవచ్చు. కంప్యూటర్ ఆఫ్ చేసి, రెండు కార్డులను ఒకే ప్రాసెసర్ స్లాట్లలోకి మార్చండి.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	రెండు కార్డులు చిప్‌సెట్ వెనుక ఉన్నాయి, అక్కడ ఎలాంటి లోపం చూపకుండా కాపీలు పోవచ్చు. కనీసం ఒక కార్డును ప్రాసెసర్‌కు అనుసంధానించిన స్లాట్‌లో ఉంచండి.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	మెమరీ విండో (BAR1) చిన్నది, కాబట్టి చిన్న బఫర్‌లను మాత్రమే పంచుకోవచ్చు. BIOSలో Above 4G Decoding మరియు Resizable BAR ఆన్ చేయండి, లేదా గైడ్ చూడండి.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot ఆన్‌లో ఉంది, కాబట్టి స్థానికంగా నిర్మించిన మాడ్యూల్‌ను మీ స్వంత కీతో సంతకం చేస్తేనే లోడ్ చేయవచ్చు.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU చిరునామాలను అనువదిస్తోంది: గైడ్‌కు iommu=pt కెర్నెల్ ఎంపిక అవసరం.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	ఈ NVIDIA డ్రైవర్ శాఖకు మద్దతు లేదు (మద్దతు ఉన్నవి: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare మాడ్యూల్ లోడ్ కాలేదు.
+	Processor of each card	ప్రతి కార్డు ప్రాసెసర్
+	Slot wiring	స్లాట్ అనుసంధానం
+	Memory window (BAR1)	మెమరీ విండో (BAR1)
+	NVIDIA driver version	NVIDIA డ్రైవర్ వెర్షన్
+	VRAMShare module	VRAMShare మాడ్యూల్
+	Not readable: {items}	చదవలేము: {items}
+	You do not have to do anything: data moves between the cards through system memory.	మీరు ఏమీ చేయనవసరం లేదు: డేటా సిస్టమ్ మెమరీ ద్వారా కార్డుల మధ్య వెళ్తుంది.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	ఇంకా ఏ CFA4 ఫీచర్ కూడా VRAMShareను ఉపయోగించడం లేదు. దీన్ని ఇన్‌స్టాల్ చేయడం మీ స్వంత ప్రోగ్రామ్‌లకు (llama.cpp, PyTorch, vLLM) మాత్రమే ఉపయోగపడుతుంది.
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	మీ కార్డులు CUDA P2Pకి మద్దతిస్తే (nvidia-smi topo -p2p r తో తనిఖీ చేయండి), VRAMShare బదులు దాన్ని ఉపయోగించండి.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	హెచ్చరిక: VRAMShare ప్రయోగాత్మకం. ఇది ఒక NVIDIA కెర్నెల్ మాడ్యూల్‌ను తిరిగి నిర్మించిన దానితో భర్తీ చేస్తుంది. మార్పు సమయంలో గ్రాఫికల్ సెషన్ ఆగిపోతుంది, డ్రైవర్ లేదా కెర్నెల్ లోపం కంప్యూటర్‌ను ఆపివేసి డేటా నష్టానికి దారితీయవచ్చు, మీ కార్డుల జతకు మద్దతు హామీ లేదు.
+	Setup guide of the VRAMShare project ({version})	VRAMShare ప్రాజెక్ట్ సెటప్ గైడ్ ({version})
+	Memory sharing between graphics cards (VRAMShare)	గ్రాఫిక్స్ కార్డుల మధ్య మెమరీ భాగస్వామ్యం (VRAMShare)
+	Apply Anyway	అయినా వర్తింపజేయి
+	Correct clock drift (changes clip speed)	గడియారపు డ్రిఫ్ట్‌ను సరిచేయి (క్లిప్ వేగం మారుతుంది)
+	{name}: offset {seconds} s, reliable match	{name}: ఆఫ్‌సెట్ {seconds} సె, నమ్మదగిన సరిపోలిక
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: ఆఫ్‌సెట్ {seconds} సె, నమ్మలేని సరిపోలిక. సరిచూడండి, లేదా మార్కర్లు లేదా In పాయింట్లు వాడండి.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
+	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…

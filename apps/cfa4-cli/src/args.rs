@@ -34,6 +34,7 @@ const VALUED: &[&str] = &[
     "--lfe-db",
     "--size",
     "--repeat",
+    "--report",
 ];
 
 #[derive(Debug, Default)]
