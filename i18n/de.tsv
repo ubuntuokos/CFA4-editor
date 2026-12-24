@@ -6744,3 +6744,14 @@
 	Render previews automatically when idle	Vorschauen bei Leerlauf automatisch rendern
 	Idle time before automatic rendering	Leerlaufzeit vor dem automatischen Rendern
 	Disk limit for automatic previews	Speicherlimit für automatische Vorschauen
+	live data	Live-Daten
+	Data Source…	Datenquelle…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Eigenschaften des ausgewählten Grafik-Cues aus einer CSV- oder JSON-Datei füllen
+	Data row	Datenzeile
+	Data files (*.csv *.json)	Datendateien (*.csv *.json)
+	Data Source	Datenquelle
+	A change of the file also changes the picture on air	Eine Änderung der Datei ändert auch das Sendebild
+	Data file	Datendatei
+	Only a graphic made from a template can take data.	Nur eine aus einer Vorlage erstellte Grafik kann Daten aufnehmen.
+	Bind Graphic Data	Grafikdaten verknüpfen
+	Read Graphic Data	Grafikdaten lesen

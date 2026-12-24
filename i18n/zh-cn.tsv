@@ -6717,3 +6717,14 @@
 	Render previews automatically when idle	空闲时自动渲染预览
 	Idle time before automatic rendering	自动渲染前的空闲时间
 	Disk limit for automatic previews	自动预览的磁盘上限
+	live data	实时数据
+	Data Source…	数据源…
+	Fill the selected graphic cue's properties from a CSV or JSON file	从 CSV 或 JSON 文件填充所选图形提示项的属性
+	Data row	数据行
+	Data files (*.csv *.json)	数据文件 (*.csv *.json)
+	Data Source	数据源
+	A change of the file also changes the picture on air	文件更改时播出画面也随之更改
+	Data file	数据文件
+	Only a graphic made from a template can take data.	只有由模板制作的图形才能接收数据。
+	Bind Graphic Data	为图形绑定数据
+	Read Graphic Data	读取图形数据

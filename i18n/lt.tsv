@@ -6740,3 +6740,14 @@ export.summary	Low	žema
 	Render previews automatically when idle	Automatiškai atvaizduoti peržiūras neveikos metu
 	Idle time before automatic rendering	Neveikos laikas prieš automatinį atvaizdavimą
 	Disk limit for automatic previews	Automatinių peržiūrų disko riba
+	live data	tiesioginiai duomenys
+	Data Source…	Duomenų šaltinis…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Užpildyti pažymėtos grafikos žymos savybes iš CSV arba JSON failo
+	Data row	Duomenų eilutė
+	Data files (*.csv *.json)	Duomenų failai (*.csv *.json)
+	Data Source	Duomenų šaltinis
+	A change of the file also changes the picture on air	Failo pakeitimas pakeičia ir eteryje rodomą vaizdą
+	Data file	Duomenų failas
+	Only a graphic made from a template can take data.	Duomenis gali priimti tik iš šablono sukurta grafika.
+	Bind Graphic Data	Susieti duomenis su grafika
+	Read Graphic Data	Skaityti grafikos duomenis

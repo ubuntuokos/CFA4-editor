@@ -6720,3 +6720,14 @@
 	Render previews automatically when idle	Автоматично прораховувати перегляди під час простою
 	Idle time before automatic rendering	Час простою перед автоматичним прорахунком
 	Disk limit for automatic previews	Ліміт диска для автоматичних переглядів
+	live data	живі дані
+	Data Source…	Джерело даних…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Заповнити властивості вибраної графічної репліки з файлу CSV або JSON
+	Data row	Рядок даних
+	Data files (*.csv *.json)	Файли даних (*.csv *.json)
+	Data Source	Джерело даних
+	A change of the file also changes the picture on air	Зміна файлу змінює й зображення в ефірі
+	Data file	Файл даних
+	Only a graphic made from a template can take data.	Дані може приймати лише графіка, створена з шаблону.
+	Bind Graphic Data	Прив’язати дані до графіки
+	Read Graphic Data	Прочитати дані графіки

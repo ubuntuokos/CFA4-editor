@@ -3643,6 +3643,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "live_data.rs",
+   "name": "CueData"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "live_data.rs",
+   "name": "Table"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "ltc_read.rs",
    "name": "LtcFound"
   },
@@ -6298,6 +6312,13 @@
    "kind": "struct",
    "module": "graphic_design.rs",
    "name": "CreditsLink"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_design.rs",
+   "name": "DataBinding"
   },
   {
    "class": "other",
@@ -11986,6 +12007,31 @@
   },
   {
    "from": "cfa4-engine/live.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

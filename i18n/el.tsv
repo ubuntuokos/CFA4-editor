@@ -6739,3 +6739,14 @@ export.summary	Low	χαμηλή
 	Render previews automatically when idle	Αυτόματη απόδοση προεπισκοπήσεων σε αδράνεια
 	Idle time before automatic rendering	Χρόνος αδράνειας πριν από την αυτόματη απόδοση
 	Disk limit for automatic previews	Όριο δίσκου για αυτόματες προεπισκοπήσεις
+	live data	ζωντανά δεδομένα
+	Data Source…	Πηγή δεδομένων…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Συμπλήρωση των ιδιοτήτων του επιλεγμένου γραφικού cue από αρχείο CSV ή JSON
+	Data row	Γραμμή δεδομένων
+	Data files (*.csv *.json)	Αρχεία δεδομένων (*.csv *.json)
+	Data Source	Πηγή δεδομένων
+	A change of the file also changes the picture on air	Η αλλαγή του αρχείου αλλάζει και την εικόνα στον αέρα
+	Data file	Αρχείο δεδομένων
+	Only a graphic made from a template can take data.	Μόνο γραφικό που φτιάχτηκε από πρότυπο μπορεί να δεχτεί δεδομένα.
+	Bind Graphic Data	Σύνδεση δεδομένων με γραφικό
+	Read Graphic Data	Ανάγνωση δεδομένων γραφικού

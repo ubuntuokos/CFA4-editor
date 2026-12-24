@@ -6742,3 +6742,14 @@
 	Render previews automatically when idle	Calculer automatiquement les aperçus en période d’inactivité
 	Idle time before automatic rendering	Délai d’inactivité avant le calcul automatique
 	Disk limit for automatic previews	Limite de disque pour les aperçus automatiques
+	live data	données en direct
+	Data Source…	Source de données…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Remplir les propriétés du cue graphique sélectionné à partir d’un fichier CSV ou JSON
+	Data row	Ligne de données
+	Data files (*.csv *.json)	Fichiers de données (*.csv *.json)
+	Data Source	Source de données
+	A change of the file also changes the picture on air	Une modification du fichier change aussi l’image à l’antenne
+	Data file	Fichier de données
+	Only a graphic made from a template can take data.	Seul un habillage créé à partir d’un modèle peut recevoir des données.
+	Bind Graphic Data	Lier des données au graphique
+	Read Graphic Data	Lire les données du graphique

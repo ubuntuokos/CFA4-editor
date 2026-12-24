@@ -6682,3 +6682,14 @@ export.summary	Low	తక్కువ
 	Render previews automatically when idle	నిష్క్రియంగా ఉన్నప్పుడు ప్రివ్యూలను స్వయంచాలకంగా రెండర్ చేయి
 	Idle time before automatic rendering	స్వయంచాలక రెండరింగ్‌కు ముందు నిష్క్రియ సమయం
 	Disk limit for automatic previews	స్వయంచాలక ప్రివ్యూల డిస్క్ పరిమితి
+	live data	ప్రత్యక్ష డేటా
+	Data Source…	డేటా మూలం…
+	Fill the selected graphic cue's properties from a CSV or JSON file	ఎంచుకున్న గ్రాఫిక్ cue లక్షణాలను CSV లేదా JSON ఫైల్ నుండి నింపండి
+	Data row	డేటా వరుస
+	Data files (*.csv *.json)	డేటా ఫైళ్లు (*.csv *.json)
+	Data Source	డేటా మూలం
+	A change of the file also changes the picture on air	ఫైల్‌లో మార్పు ప్రసారంలో ఉన్న చిత్రాన్ని కూడా మారుస్తుంది
+	Data file	డేటా ఫైల్
+	Only a graphic made from a template can take data.	టెంప్లేట్ నుండి చేసిన గ్రాఫిక్ మాత్రమే డేటాను తీసుకోగలదు.
+	Bind Graphic Data	గ్రాఫిక్‌కు డేటాను అనుసంధానించు
+	Read Graphic Data	గ్రాఫిక్ డేటాను చదువు

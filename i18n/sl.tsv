@@ -6740,3 +6740,14 @@ export.summary	Low	nizka
 	Render previews automatically when idle	Samodejno upodobi predoglede v mirovanju
 	Idle time before automatic rendering	Čas mirovanja pred samodejnim upodabljanjem
 	Disk limit for automatic previews	Omejitev diska za samodejne predoglede
+	live data	podatki v živo
+	Data Source…	Vir podatkov…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Izpolni lastnosti izbrane grafične postavke iz datoteke CSV ali JSON
+	Data row	Vrstica podatkov
+	Data files (*.csv *.json)	Podatkovne datoteke (*.csv *.json)
+	Data Source	Vir podatkov
+	A change of the file also changes the picture on air	Sprememba datoteke spremeni tudi sliko v etru
+	Data file	Podatkovna datoteka
+	Only a graphic made from a template can take data.	Podatke lahko sprejme le grafika, izdelana iz predloge.
+	Bind Graphic Data	Poveži podatke z grafiko
+	Read Graphic Data	Preberi podatke grafike

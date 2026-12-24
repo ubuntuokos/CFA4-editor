@@ -6739,3 +6739,14 @@ export.summary	Low	låg
 	Render previews automatically when idle	Rendera förhandsvisningar automatiskt vid inaktivitet
 	Idle time before automatic rendering	Inaktiv tid före automatisk rendering
 	Disk limit for automatic previews	Diskgräns för automatiska förhandsvisningar
+	live data	livedata
+	Data Source…	Datakälla…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Fyll den valda grafikposten med egenskaper från en CSV- eller JSON-fil
+	Data row	Datarad
+	Data files (*.csv *.json)	Datafiler (*.csv *.json)
+	Data Source	Datakälla
+	A change of the file also changes the picture on air	En ändring av filen ändrar även bilden i sändning
+	Data file	Datafil
+	Only a graphic made from a template can take data.	Endast grafik skapad från en mall kan ta emot data.
+	Bind Graphic Data	Koppla data till grafik
+	Read Graphic Data	Läs grafikdata

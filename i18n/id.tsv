@@ -6745,3 +6745,14 @@
 	Render previews automatically when idle	Render pratinjau otomatis saat menganggur
 	Idle time before automatic rendering	Waktu menganggur sebelum render otomatis
 	Disk limit for automatic previews	Batas disk untuk pratinjau otomatis
+	live data	data langsung
+	Data Source…	Sumber data…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Isi properti cue grafis terpilih dari berkas CSV atau JSON
+	Data row	Baris data
+	Data files (*.csv *.json)	Berkas data (*.csv *.json)
+	Data Source	Sumber data
+	A change of the file also changes the picture on air	Perubahan berkas juga mengubah gambar yang sedang tayang
+	Data file	Berkas data
+	Only a graphic made from a template can take data.	Hanya grafis yang dibuat dari templat yang dapat menerima data.
+	Bind Graphic Data	Tautkan data grafis
+	Read Graphic Data	Baca data grafis

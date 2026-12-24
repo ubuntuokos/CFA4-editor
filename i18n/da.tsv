@@ -6739,3 +6739,14 @@ export.summary	Low	lav
 	Render previews automatically when idle	Render forhåndsvisninger automatisk ved inaktivitet
 	Idle time before automatic rendering	Inaktiv tid før automatisk rendering
 	Disk limit for automatic previews	Diskgrænse for automatiske forhåndsvisninger
+	live data	livedata
+	Data Source…	Datakilde…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Udfyld den valgte grafik-cues egenskaber fra en CSV- eller JSON-fil
+	Data row	Datarække
+	Data files (*.csv *.json)	Datafiler (*.csv *.json)
+	Data Source	Datakilde
+	A change of the file also changes the picture on air	En ændring af filen ændrer også billedet i udsendelsen
+	Data file	Datafil
+	Only a graphic made from a template can take data.	Kun grafik lavet ud fra en skabelon kan modtage data.
+	Bind Graphic Data	Bind data til grafik
+	Read Graphic Data	Læs grafikdata

@@ -6747,3 +6747,14 @@
 	Render previews automatically when idle	Renderizar prévias automaticamente quando ocioso
 	Idle time before automatic rendering	Tempo ocioso antes da renderização automática
 	Disk limit for automatic previews	Limite de disco para prévias automáticas
+	live data	dados ao vivo
+	Data Source…	Fonte de dados…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Preencher as propriedades do cue gráfico selecionado a partir de um arquivo CSV ou JSON
+	Data row	Linha de dados
+	Data files (*.csv *.json)	Arquivos de dados (*.csv *.json)
+	Data Source	Fonte de dados
+	A change of the file also changes the picture on air	Uma alteração no arquivo também muda a imagem no ar
+	Data file	Arquivo de dados
+	Only a graphic made from a template can take data.	Somente um gráfico criado a partir de um modelo pode receber dados.
+	Bind Graphic Data	Vincular dados ao gráfico
+	Read Graphic Data	Ler dados do gráfico

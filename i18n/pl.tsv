@@ -6737,3 +6737,14 @@ export.summary	Low	niska
 	Render previews automatically when idle	Automatycznie renderuj podglądy podczas bezczynności
 	Idle time before automatic rendering	Czas bezczynności przed automatycznym renderowaniem
 	Disk limit for automatic previews	Limit dysku dla automatycznych podglądów
+	live data	dane na żywo
+	Data Source…	Źródło danych…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Wypełnij właściwości wybranej pozycji graficznej z pliku CSV lub JSON
+	Data row	Wiersz danych
+	Data files (*.csv *.json)	Pliki danych (*.csv *.json)
+	Data Source	Źródło danych
+	A change of the file also changes the picture on air	Zmiana pliku zmienia też obraz na antenie
+	Data file	Plik danych
+	Only a graphic made from a template can take data.	Dane może przyjmować tylko grafika utworzona z szablonu.
+	Bind Graphic Data	Powiąż dane z grafiką
+	Read Graphic Data	Odczytaj dane grafiki

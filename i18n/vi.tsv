@@ -6737,3 +6737,14 @@ export.summary	Low	thấp
 	Render previews automatically when idle	Tự động kết xuất bản xem trước khi rảnh
 	Idle time before automatic rendering	Thời gian rảnh trước khi tự động kết xuất
 	Disk limit for automatic previews	Giới hạn đĩa cho bản xem trước tự động
+	live data	dữ liệu trực tiếp
+	Data Source…	Nguồn dữ liệu…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Điền thuộc tính của cue đồ họa đã chọn từ tệp CSV hoặc JSON
+	Data row	Hàng dữ liệu
+	Data files (*.csv *.json)	Tệp dữ liệu (*.csv *.json)
+	Data Source	Nguồn dữ liệu
+	A change of the file also changes the picture on air	Thay đổi tệp cũng thay đổi hình đang phát sóng
+	Data file	Tệp dữ liệu
+	Only a graphic made from a template can take data.	Chỉ đồ họa tạo từ mẫu mới nhận được dữ liệu.
+	Bind Graphic Data	Gắn dữ liệu cho đồ họa
+	Read Graphic Data	Đọc dữ liệu đồ họa

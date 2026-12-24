@@ -574,6 +574,14 @@ sequence (a title, a lower third), prepared as **cues**.
   so; use OBS from obsproject.com's PPA or Flatpak, or add a Browser Source by hand with the
   live page's address.
 
+**Data source** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 §30.3): a cue made from a template graphic
+can take its editable properties from a local CSV file (header row, then rows) or JSON file (an
+object, or a list of objects). *Data Source…* maps fields to properties; *Data row* picks the row
+while on air. The preview follows the file; the picture on air changes on UPDATE, or at once when
+the binding says so. The values go on the cue's own copy: the clip in the project does not change;
+the binding is saved with the clip. Files are at most 1 MiB, 10 000 rows, 256 fields; an unreadable
+or half-written file keeps the last good values and shows a warning.
+
 The same layout and graphics renderer as the editor draws the program (pictures and picture
 backgrounds included; videos in credits are left out on air). The live state is the session's:
 nothing is saved in the project or undone. The full live studio (OBS Studio's capabilities in
@@ -588,7 +596,9 @@ CFA4) and the running order (rundown) follow in their own plan,
 | `live.cue.remove` | `id` (not while on air) |
 | `live.preview` | `id`, or `next: true` |
 | `live.take`, `live.next`, `live.previous`, `live.hold`, `live.continue`, `live.out` | — |
-| `live.update` | `id`? (default on air, else preview), new credits parameters? |
+| `live.update` | `id`? (default on air, else preview), `row`? (data row of a data-bound cue), new credits parameters? |
+| `live.data.bind` | `clip` (a graphic made from a template), `path` (CSV or JSON; empty removes), `fields` ({property id: field}), `row`?, `auto`? (a change of the file also changes the picture on air) |
+| `live.data.read` | `path`?, `clip`? → `{fields, rows, controls, binding, error}` |
 | `live.tick` | `at`? (seconds into the page) → draws the program for the page, advances run-out pages → `{seq, onAir, page, finished}` |
 | `live.frame` | `which` (program/preview), `width`, `page`?, `at`? → `{pngBase64, width, height, cue, page, time, empty}` |
 | `live.audio` | `mode` (embedded/separate/ignore), `width`? (program picture width) |

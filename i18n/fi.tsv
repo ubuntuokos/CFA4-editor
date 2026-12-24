@@ -6739,3 +6739,14 @@ export.summary	Low	matala
 	Render previews automatically when idle	Renderöi esikatselut automaattisesti joutilaana
 	Idle time before automatic rendering	Joutoaika ennen automaattista renderöintiä
 	Disk limit for automatic previews	Automaattisten esikatselujen levytilaraja
+	live data	reaaliaikainen data
+	Data Source…	Tietolähde…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täytä valitun grafiikkakohteen ominaisuudet CSV- tai JSON-tiedostosta
+	Data row	Tietorivi
+	Data files (*.csv *.json)	Datatiedostot (*.csv *.json)
+	Data Source	Tietolähde
+	A change of the file also changes the picture on air	Tiedoston muutos muuttaa myös lähetyksessä olevaa kuvaa
+	Data file	Datatiedosto
+	Only a graphic made from a template can take data.	Vain mallista tehty grafiikka voi ottaa vastaan tietoja.
+	Bind Graphic Data	Liitä tiedot grafiikkaan
+	Read Graphic Data	Lue grafiikan tiedot

@@ -6746,3 +6746,14 @@
 	Render previews automatically when idle	アイドル時にプレビューを自動レンダリング
 	Idle time before automatic rendering	自動レンダリングまでのアイドル時間
 	Disk limit for automatic previews	自動プレビューのディスク上限
+	live data	ライブデータ
+	Data Source…	データソース…
+	Fill the selected graphic cue's properties from a CSV or JSON file	選択したグラフィックキューのプロパティを CSV または JSON ファイルから入力
+	Data row	データ行
+	Data files (*.csv *.json)	データファイル (*.csv *.json)
+	Data Source	データソース
+	A change of the file also changes the picture on air	ファイルの変更でオンエア中の映像も変わる
+	Data file	データファイル
+	Only a graphic made from a template can take data.	データを受け取れるのはテンプレートから作成したグラフィックのみです。
+	Bind Graphic Data	グラフィックにデータを割り当て
+	Read Graphic Data	グラフィックのデータを読み込み

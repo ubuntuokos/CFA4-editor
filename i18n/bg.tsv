@@ -6740,3 +6740,14 @@ export.summary	Low	ниско
 	Render previews automatically when idle	Автоматично рендиране на прегледи при бездействие
 	Idle time before automatic rendering	Време на бездействие преди автоматично рендиране
 	Disk limit for automatic previews	Ограничение на диска за автоматични прегледи
+	live data	данни на живо
+	Data Source…	Източник на данни…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Попълване на свойствата на избрания графичен cue от CSV или JSON файл
+	Data row	Ред с данни
+	Data files (*.csv *.json)	Файлове с данни (*.csv *.json)
+	Data Source	Източник на данни
+	A change of the file also changes the picture on air	Промяна на файла променя и картината в ефир
+	Data file	Файл с данни
+	Only a graphic made from a template can take data.	Само графика, направена от шаблон, може да приема данни.
+	Bind Graphic Data	Свързване на данни с графика
+	Read Graphic Data	Четене на данни за графика

@@ -6737,3 +6737,14 @@ export.summary	Low	nízká
 	Render previews automatically when idle	Automaticky renderovat náhledy při nečinnosti
 	Idle time before automatic rendering	Doba nečinnosti před automatickým renderováním
 	Disk limit for automatic previews	Limit disku pro automatické náhledy
+	live data	živá data
+	Data Source…	Zdroj dat…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Vyplnit vlastnosti vybrané grafické položky ze souboru CSV nebo JSON
+	Data row	Řádek dat
+	Data files (*.csv *.json)	Datové soubory (*.csv *.json)
+	Data Source	Zdroj dat
+	A change of the file also changes the picture on air	Změna souboru změní i obraz ve vysílání
+	Data file	Datový soubor
+	Only a graphic made from a template can take data.	Data může přijímat jen grafika vytvořená ze šablony.
+	Bind Graphic Data	Připojit data ke grafice
+	Read Graphic Data	Načíst data grafiky
