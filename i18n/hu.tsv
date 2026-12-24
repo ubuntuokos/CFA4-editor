@@ -6925,3 +6925,100 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	A file name cannot be used. Rename the file and try again.	A fájlnév nem használható. Nevezze át a fájlt, és próbálja újra.
+	A file or folder was not accepted. See the details.	Egy fájl vagy mappa nem fogadható el. Lásd a részleteket.
+	A limit was exceeded or something required is missing. See the details.	Egy korlát túllépve, vagy hiányzik valami szükséges. Lásd a részleteket.
+	A source file changed during the run. Nothing was written.	Egy forrásfájl megváltozott a futás közben. Semmi nem lett kiírva.
+	Add at least one input file.	Adjon hozzá legalább egy bemeneti fájlt.
+	Audio peaks	Hangcsúcsok
+	Black level limit	Feketeszint-határ
+	CFA4's own FFmpeg	A CFA4 saját FFmpeg-je
+	Canceled	Megszakítva
+	Check Installation	Telepítés ellenőrzése
+	Check the content	Tartalom ellenőrzése
+	Choose a work folder.	Válasszon munkamappát.
+	Choose an output file name.	Adja meg a kimeneti fájl nevét.
+	Contact sheet file name	Kontaktlap fájlja
+	Cut sensitivity	Vágási érzékenység
+	Cut tolerance (s)	Vágási tűrés (mp)
+	Deep analysis	Kiegészítő mérések
+	Delivery Check	Átadási ellenőrzés
+	Detect Black Borders	Fekete szegély keresése
+	EDL file name	EDL-fájl
+	Elapsed	Eltelt idő
+	Export ProRes	Exportálás ProRes formátumba
+	FFmpeg license	FFmpeg-licenc
+	FFmpeg or ffprobe was not found.	Az FFmpeg vagy az ffprobe nem található.
+	FFmpeg version	FFmpeg-verzió
+	Find Scenes	Jelenetkeresés
+	Find beats	Ütemek felismerése
+	Follow the center of motion	Mozgás követése
+	Frame-accurate cut	Képkockapontos vágás
+	Highlight ratio	Kiemelési arány
+	Ink-saving colors	Tintatakarékos színek
+	Input files:	Bemeneti fájlok:
+	Job Monitor	Feladatfigyelő
+	Keep the edit list	Szerkesztési lista megtartása
+	Largest file (MB)	Legnagyobb méret (MB)
+	List only	Csak listázás
+	Longest duration (s)	Leghosszabb időtartam (mp)
+	Longest scene (s)	Leghosszabb jelenet (mp)
+	Loudness range (LU)	Hangerőtartomány (LU)
+	Margin (s)	Ráhagyás (mp)
+	Measure only	Csak mérés
+	Media Operations	Médiaműveletek
+	Media inspection tool (ffprobe)	Médiavizsgáló eszköz (ffprobe)
+	Minimum confidence	Legkisebb megbízhatóság
+	Most cuts	Legtöbb vágás
+	Normalize Loudness	Hangerő-kiegyenlítés
+	Operation	Művelet
+	Operation:	Művelet:
+	Output file name:	Kimeneti fájl neve:
+	Platform	Közzétételi platform
+	Probe	Médiainformáció
+	Python version	Python-verzió
+	Quarterly review of the skill version	A médiaeszköz-verzió negyedéves felülvizsgálata
+	Rank by	Rangsorolás szempontja
+	Refused	Elutasítva
+	Round to (pixels)	Kerekítés (képpont)
+	Run	Futtatás
+	Sample rate (Hz)	Mintavételi frekvencia (Hz)
+	Sampled	Mintavételezett
+	Samples	Minták
+	Seconds to examine	Beolvasandó másodpercek
+	Segments (START-END, …)	Szakaszok (KEZDET-VÉG, …)
+	Sheet width (pixels)	Szélesség (px)
+	Shortest piece to keep (s)	Megtartandó legrövidebb darab (mp)
+	Shortest scene (s)	Legrövidebb jelenet (mp)
+	Shortest silence (s)	Legrövidebb csend (mp)
+	Shots	Snittek
+	Silence threshold (dB)	Csendküszöb (dB)
+	Skill folder	Médiaeszközök mappája
+	Skill scripts	Médiaeszközök szkriptjei
+	Skill version	Médiaeszközök verziója
+	Skip the loudness check	Hangerő-ellenőrzés kihagyása
+	Speech	Beszéd
+	Speech aware	Beszédérzékeny
+	Target duration (s)	Célhossz (mp)
+	Target loudness (LUFS)	Célhangerő (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Az eszköz válasza nem olvasható, vagy hiányzik a kimeneti fájl.
+	The installation has a problem.	A telepítésben hiba van.
+	The installation is ready.	A telepítés kész.
+	The list of operations is not available yet.	A műveletek listája még nem érhető el.
+	The operation did not complete.	A művelet nem fejeződött be.
+	The operation failed. The source files are unchanged.	A művelet nem sikerült. A forrásfájlok változatlanok.
+	The operation took too long and was stopped.	A művelet túl sokáig tartott, ezért leállt.
+	The operation used too much memory and was stopped.	A művelet túl sok memóriát használt, ezért leállt.
+	The operation was canceled. No output file was written.	A művelet megszakadt. Kimeneti fájl nem készült.
+	The operation “{op}” has no setting “{key}”.	A(z) „{op}” műveletnek nincs „{key}” beállítása.
+	The operation “{op}” is not available.	A(z) „{op}” művelet nem érhető el.
+	The request could not be read.	A kérést nem sikerült beolvasni.
+	The result did not pass the check. See the details.	Az eredmény nem felelt meg az ellenőrzésnek. Lásd a részleteket.
+	The setting “{key}” of “{op}” has an invalid value.	A(z) „{op}” művelet „{key}” beállításának értéke érvénytelen.
+	Tiles (columns x rows)	Csempék (oszlop x sor)
+	Time map file name	Időtérkép fájlja
+	True peak limit (dBTP)	Valódi csúcs határa (dBTP)
+	Variable frame rate guard	Változó képkockasebesség védelme
+	Waiting	Várakozik
+	Work folder:	Munkamappa:
+	“{value}” is not a valid number for “{name}”.	A(z) „{value}” nem érvényes szám a következőhöz: „{name}”.

@@ -1,0 +1,102 @@
+# Required interface strings of the CFA4-FFMPEG-SKILL project, phase F4 (docs/plans: CFA4-FFMPEG-SKILL-PLAN-001, "Nyelvi támogatás").
+# One American-English source string per line (\n, \t and \\ escapes as in the catalogs). Every key listed
+# here must have an entry in ALL 32 full catalogs (i18n/<code>.tsv) - no partial translation
+# (owner decision 2026-12-19). Each phase's PR adds its own lines, in the PR that introduces the text;
+# do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
+A file name cannot be used. Rename the file and try again.
+A file or folder was not accepted. See the details.
+A limit was exceeded or something required is missing. See the details.
+A source file changed during the run. Nothing was written.
+Add at least one input file.
+Audio peaks
+Black level limit
+CFA4's own FFmpeg
+Canceled
+Check Installation
+Check the content
+Choose a work folder.
+Choose an output file name.
+Contact sheet file name
+Cut sensitivity
+Cut tolerance (s)
+Deep analysis
+Delivery Check
+Detect Black Borders
+EDL file name
+Elapsed
+Export ProRes
+FFmpeg license
+FFmpeg or ffprobe was not found.
+FFmpeg version
+Find Scenes
+Find beats
+Follow the center of motion
+Frame-accurate cut
+Highlight ratio
+Ink-saving colors
+Input files:
+Job Monitor
+Keep the edit list
+Largest file (MB)
+List only
+Longest duration (s)
+Longest scene (s)
+Loudness range (LU)
+Margin (s)
+Measure only
+Media Operations
+Media inspection tool (ffprobe)
+Minimum confidence
+Most cuts
+Normalize Loudness
+Operation
+Operation:
+Output file name:
+Platform
+Probe
+Python version
+Quarterly review of the skill version
+Rank by
+Refused
+Round to (pixels)
+Run
+Sample rate (Hz)
+Sampled
+Samples
+Seconds to examine
+Segments (START-END, …)
+Sheet width (pixels)
+Shortest piece to keep (s)
+Shortest scene (s)
+Shortest silence (s)
+Shots
+Silence threshold (dB)
+Skill folder
+Skill scripts
+Skill version
+Skip the loudness check
+Speech
+Speech aware
+Target duration (s)
+Target loudness (LUFS)
+The answer of the tool could not be read, or the output file is missing.
+The installation has a problem.
+The installation is ready.
+The list of operations is not available yet.
+The operation did not complete.
+The operation failed. The source files are unchanged.
+The operation took too long and was stopped.
+The operation used too much memory and was stopped.
+The operation was canceled. No output file was written.
+The operation “{op}” has no setting “{key}”.
+The operation “{op}” is not available.
+The request could not be read.
+The result did not pass the check. See the details.
+The setting “{key}” of “{op}” has an invalid value.
+Tiles (columns x rows)
+Time map file name
+True peak limit (dBTP)
+Variable frame rate guard
+Waiting
+Work folder:
+“{value}” is not a valid number for “{name}”.

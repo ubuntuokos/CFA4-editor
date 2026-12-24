@@ -6691,3 +6691,100 @@ export.summary	Low	низак
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: одступање сата {ppm} ppm, {ms} ms током {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: одступање није стално (око {times} s), па се не исправља аутоматски
 	Analyzing audio…	Анализа звука…
+	A file name cannot be used. Rename the file and try again.	Назив датотеке не може да се користи. Преименујте датотеку и покушајте поново.
+	A file or folder was not accepted. See the details.	Датотека или фасцикла није прихваћена. Погледајте детаље.
+	A limit was exceeded or something required is missing. See the details.	Премашено је ограничење или недостаје нешто потребно. Погледајте детаље.
+	A source file changed during the run. Nothing was written.	Изворна датотека се променила током извршавања. Ништа није записано.
+	Add at least one input file.	Додајте бар једну улазну датотеку.
+	Audio peaks	Звучни врхови
+	Black level limit	Граница нивоа црне
+	CFA4's own FFmpeg	Сопствени FFmpeg програма CFA4
+	Canceled	Отказано
+	Check Installation	Провери инсталацију
+	Check the content	Провера садржаја
+	Choose a work folder.	Изаберите радну фасциклу.
+	Choose an output file name.	Изаберите назив излазне датотеке.
+	Contact sheet file name	Датотека контактног листа
+	Cut sensitivity	Осетљивост сечења
+	Cut tolerance (s)	Толеранција сечења (s)
+	Deep analysis	Додатна мерења
+	Delivery Check	Провера испоруке
+	Detect Black Borders	Препознавање црних ивица
+	EDL file name	EDL датотека
+	Elapsed	Протекло
+	Export ProRes	Извези као ProRes
+	FFmpeg license	Лиценца за FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg или ffprobe није пронађен.
+	FFmpeg version	Верзија FFmpeg-а
+	Find Scenes	Препознавање сцена
+	Find beats	Препознај ударце ритма
+	Follow the center of motion	Прати кретање
+	Frame-accurate cut	Сечење тачно до сличице
+	Highlight ratio	Удео истакнутих тренутака
+	Ink-saving colors	Боје које штеде мастило
+	Input files:	Улазне датотеке:
+	Job Monitor	Надзор задатака
+	Keep the edit list	Задржи списак монтаже
+	Largest file (MB)	Највећа величина (MB)
+	List only	Само списак
+	Longest duration (s)	Најдуже трајање (s)
+	Longest scene (s)	Најдужа сцена (s)
+	Loudness range (LU)	Опсег јачине звука (LU)
+	Margin (s)	Резерва (s)
+	Measure only	Само мерење
+	Media Operations	Медијске операције
+	Media inspection tool (ffprobe)	Алат за преглед медија (ffprobe)
+	Minimum confidence	Најмања поузданост
+	Most cuts	Највећи број сечења
+	Normalize Loudness	Исправка јачине звука
+	Operation	Операција
+	Operation:	Операција:
+	Output file name:	Назив излазне датотеке:
+	Platform	Платформа
+	Probe	Информације о медију
+	Python version	Верзија Pythona
+	Quarterly review of the skill version	Тромесечна провера верзије медијских алата
+	Rank by	Поређај према
+	Refused	Одбијено
+	Round to (pixels)	Заокружи на (пиксела)
+	Run	Покрени
+	Sample rate (Hz)	Учестаност узорковања (Hz)
+	Sampled	Узорковано
+	Samples	Узорци
+	Seconds to examine	Секунде за скенирање
+	Segments (START-END, …)	Одсечци (ПОЧЕТАК-КРАЈ, …)
+	Sheet width (pixels)	Ширина (px)
+	Shortest piece to keep (s)	Најкраћи део који се задржава (s)
+	Shortest scene (s)	Најкраћа сцена (s)
+	Shortest silence (s)	Најкраћа тишина (s)
+	Shots	Кадрови
+	Silence threshold (dB)	Праг тишине (dB)
+	Skill folder	Фасцикла медијских алата
+	Skill scripts	Скрипте медијских алата
+	Skill version	Верзија медијских алата
+	Skip the loudness check	Прескочи проверу јачине звука
+	Speech	Говор
+	Speech aware	Уз обзир на говор
+	Target duration (s)	Циљна дужина (s)
+	Target loudness (LUFS)	Циљна јачина звука (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Одговор алата није могло да се прочита или недостаје излазна датотека.
+	The installation has a problem.	Инсталација има проблем.
+	The installation is ready.	Инсталација је спремна.
+	The list of operations is not available yet.	Списак операција још није доступан.
+	The operation did not complete.	Операција није завршена.
+	The operation failed. The source files are unchanged.	Операција није успела. Изворне датотеке нису промењене.
+	The operation took too long and was stopped.	Операција је трајала предуго и заустављена је.
+	The operation used too much memory and was stopped.	Операција је употребила превише меморије и заустављена је.
+	The operation was canceled. No output file was written.	Операција је отказана. Излазна датотека није записана.
+	The operation “{op}” has no setting “{key}”.	Операција „{op}” нема подешавање „{key}”.
+	The operation “{op}” is not available.	Операција „{op}” није доступна.
+	The request could not be read.	Захтев није могао да се прочита.
+	The result did not pass the check. See the details.	Резултат није прошао проверу. Погледајте детаље.
+	The setting “{key}” of “{op}” has an invalid value.	Подешавање „{key}” операције „{op}” има неважећу вредност.
+	Tiles (columns x rows)	Плочице (колоне x редови)
+	Time map file name	Датотека временске мапе
+	True peak limit (dBTP)	Граница правог врха (dBTP)
+	Variable frame rate guard	Заштита променљиве брзине сличица
+	Waiting	Чека
+	Work folder:	Радна фасцикла:
+	“{value}” is not a valid number for “{name}”.	„{value}” није важећи број за „{name}”.

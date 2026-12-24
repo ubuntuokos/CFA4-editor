@@ -6691,3 +6691,100 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
 	Analyzing audio…	Analizowanie dźwięku…
+	A file name cannot be used. Rename the file and try again.	Nazwy pliku nie można użyć. Zmień nazwę pliku i spróbuj ponownie.
+	A file or folder was not accepted. See the details.	Plik lub folder nie został zaakceptowany. Zobacz szczegóły.
+	A limit was exceeded or something required is missing. See the details.	Przekroczono limit lub brakuje czegoś wymaganego. Zobacz szczegóły.
+	A source file changed during the run. Nothing was written.	Plik źródłowy zmienił się podczas uruchomienia. Nic nie zapisano.
+	Add at least one input file.	Dodaj co najmniej jeden plik wejściowy.
+	Audio peaks	Szczyty dźwięku
+	Black level limit	Limit poziomu czerni
+	CFA4's own FFmpeg	Własny FFmpeg programu CFA4
+	Canceled	Anulowano
+	Check Installation	Sprawdź instalację
+	Check the content	Kontrola zawartości
+	Choose a work folder.	Wybierz folder roboczy.
+	Choose an output file name.	Wybierz nazwę pliku wyjściowego.
+	Contact sheet file name	Plik arkusza poglądowego
+	Cut sensitivity	Czułość cięcia
+	Cut tolerance (s)	Tolerancja cięcia (s)
+	Deep analysis	Dodatkowe pomiary
+	Delivery Check	Kontrola dostawy
+	Detect Black Borders	Wykrywanie czarnych krawędzi
+	EDL file name	Plik EDL
+	Elapsed	Upłynęło
+	Export ProRes	Eksportuj jako ProRes
+	FFmpeg license	Licencja FFmpeg
+	FFmpeg or ffprobe was not found.	Nie znaleziono FFmpeg lub ffprobe.
+	FFmpeg version	Wersja FFmpeg
+	Find Scenes	Wykrywanie scen
+	Find beats	Wykrywaj uderzenia rytmu
+	Follow the center of motion	Śledź ruch
+	Frame-accurate cut	Cięcie co do klatki
+	Highlight ratio	Proporcja najciekawszych fragmentów
+	Ink-saving colors	Kolory oszczędzające tusz
+	Input files:	Pliki wejściowe:
+	Job Monitor	Monitor zadań
+	Keep the edit list	Zachowaj listę montażową
+	Largest file (MB)	Największy rozmiar (MB)
+	List only	Tylko lista
+	Longest duration (s)	Najdłuższy czas trwania (s)
+	Longest scene (s)	Najdłuższa scena (s)
+	Loudness range (LU)	Zakres głośności (LU)
+	Margin (s)	Margines (s)
+	Measure only	Tylko pomiar
+	Media Operations	Operacje na multimediach
+	Media inspection tool (ffprobe)	Narzędzie do badania multimediów (ffprobe)
+	Minimum confidence	Minimalna pewność
+	Most cuts	Maksymalna liczba cięć
+	Normalize Loudness	Korekta głośności
+	Operation	Operacja
+	Operation:	Operacja:
+	Output file name:	Nazwa pliku wyjściowego:
+	Platform	Platforma
+	Probe	Informacje o multimediach
+	Python version	Wersja Pythona
+	Quarterly review of the skill version	Kwartalny przegląd wersji narzędzi multimedialnych
+	Rank by	Uszereguj według
+	Refused	Odrzucono
+	Round to (pixels)	Zaokrąglij do (pikseli)
+	Run	Uruchom
+	Sample rate (Hz)	Częstotliwość próbkowania (Hz)
+	Sampled	Próbkowane
+	Samples	Próbki
+	Seconds to examine	Sekundy do przeskanowania
+	Segments (START-END, …)	Segmenty (POCZĄTEK-KONIEC, …)
+	Sheet width (pixels)	Szerokość (px)
+	Shortest piece to keep (s)	Najkrótszy zachowywany fragment (s)
+	Shortest scene (s)	Najkrótsza scena (s)
+	Shortest silence (s)	Najkrótsza cisza (s)
+	Shots	Ujęcia
+	Silence threshold (dB)	Próg ciszy (dB)
+	Skill folder	Folder narzędzi multimedialnych
+	Skill scripts	Skrypty narzędzi multimedialnych
+	Skill version	Wersja narzędzi multimedialnych
+	Skip the loudness check	Pomiń kontrolę głośności
+	Speech	Mowa
+	Speech aware	Uwzględnij mowę
+	Target duration (s)	Docelowa długość (s)
+	Target loudness (LUFS)	Docelowa głośność (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Nie można odczytać odpowiedzi narzędzia albo brakuje pliku wyjściowego.
+	The installation has a problem.	Instalacja ma problem.
+	The installation is ready.	Instalacja jest gotowa.
+	The list of operations is not available yet.	Lista operacji nie jest jeszcze dostępna.
+	The operation did not complete.	Operacja nie została ukończona.
+	The operation failed. The source files are unchanged.	Operacja nie powiodła się. Pliki źródłowe są niezmienione.
+	The operation took too long and was stopped.	Operacja trwała zbyt długo i została zatrzymana.
+	The operation used too much memory and was stopped.	Operacja zużyła zbyt dużo pamięci i została zatrzymana.
+	The operation was canceled. No output file was written.	Operację anulowano. Nie zapisano pliku wyjściowego.
+	The operation “{op}” has no setting “{key}”.	Operacja „{op}” nie ma ustawienia „{key}”.
+	The operation “{op}” is not available.	Operacja „{op}” jest niedostępna.
+	The request could not be read.	Nie można odczytać żądania.
+	The result did not pass the check. See the details.	Wynik nie przeszedł kontroli. Zobacz szczegóły.
+	The setting “{key}” of “{op}” has an invalid value.	Ustawienie „{key}” operacji „{op}” ma nieprawidłową wartość.
+	Tiles (columns x rows)	Kafelki (kolumny x wiersze)
+	Time map file name	Plik mapy czasu
+	True peak limit (dBTP)	Limit szczytu rzeczywistego (dBTP)
+	Variable frame rate guard	Zabezpieczenie zmiennej liczby klatek
+	Waiting	Oczekuje
+	Work folder:	Folder roboczy:
+	“{value}” is not a valid number for “{name}”.	„{value}” nie jest prawidłową liczbą dla „{name}”.

@@ -6636,3 +6636,100 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+	A file name cannot be used. Rename the file and try again.	ఫైల్ పేరును ఉపయోగించలేరు. ఫైల్ పేరు మార్చి మళ్లీ ప్రయత్నించండి.
+	A file or folder was not accepted. See the details.	ఒక ఫైల్ లేదా ఫోల్డర్ ఆమోదించబడలేదు. వివరాలను చూడండి.
+	A limit was exceeded or something required is missing. See the details.	పరిమితి మించిపోయింది లేదా అవసరమైనది ఏదో లేదు. వివరాలను చూడండి.
+	A source file changed during the run. Nothing was written.	అమలు సమయంలో ఒక మూల ఫైల్ మారింది. ఏదీ వ్రాయబడలేదు.
+	Add at least one input file.	కనీసం ఒక ఇన్‌పుట్ ఫైల్‌ను జోడించండి.
+	Audio peaks	ఆడియో శిఖరాలు
+	Black level limit	నలుపు స్థాయి పరిమితి
+	CFA4's own FFmpeg	CFA4 స్వంత FFmpeg
+	Canceled	రద్దు చేయబడింది
+	Check Installation	ఇన్‌స్టాలేషన్‌ను తనిఖీ చేయండి
+	Check the content	కంటెంట్ తనిఖీ
+	Choose a work folder.	పని ఫోల్డర్‌ను ఎంచుకోండి.
+	Choose an output file name.	అవుట్‌పుట్ ఫైల్ పేరును ఎంచుకోండి.
+	Contact sheet file name	కాంటాక్ట్ షీట్ ఫైల్
+	Cut sensitivity	కట్ సున్నితత్వం
+	Cut tolerance (s)	కట్ సహన పరిమితి (సె.)
+	Deep analysis	అదనపు కొలతలు
+	Delivery Check	డెలివరీ తనిఖీ
+	Detect Black Borders	నల్ల అంచుల గుర్తింపు
+	EDL file name	EDL ఫైల్
+	Elapsed	గడిచిన సమయం
+	Export ProRes	ProRes గా ఎగుమతి చేయండి
+	FFmpeg license	FFmpeg లైసెన్స్
+	FFmpeg or ffprobe was not found.	FFmpeg లేదా ffprobe కనుగొనబడలేదు.
+	FFmpeg version	FFmpeg వెర్షన్
+	Find Scenes	సన్నివేశాల గుర్తింపు
+	Find beats	బీట్‌లను గుర్తించండి
+	Follow the center of motion	కదలికను అనుసరించండి
+	Frame-accurate cut	ఫ్రేమ్ ఖచ్చితత్వంతో కత్తిరింపు
+	Highlight ratio	ముఖ్యమైన క్షణాల నిష్పత్తి
+	Ink-saving colors	సిరా ఆదా చేసే రంగులు
+	Input files:	ఇన్‌పుట్ ఫైళ్లు:
+	Job Monitor	జాబ్ మానిటర్
+	Keep the edit list	ఎడిట్ జాబితాను ఉంచండి
+	Largest file (MB)	గరిష్ఠ పరిమాణం (MB)
+	List only	జాబితా మాత్రమే
+	Longest duration (s)	గరిష్ఠ వ్యవధి (సె.)
+	Longest scene (s)	అతి పొడవైన సన్నివేశం (సె.)
+	Loudness range (LU)	శబ్ద స్థాయి పరిధి (LU)
+	Margin (s)	మార్జిన్ (సె.)
+	Measure only	కొలత మాత్రమే
+	Media Operations	మీడియా ఆపరేషన్లు
+	Media inspection tool (ffprobe)	మీడియా తనిఖీ సాధనం (ffprobe)
+	Minimum confidence	కనీస విశ్వసనీయత
+	Most cuts	గరిష్ఠ కత్తిరింపుల సంఖ్య
+	Normalize Loudness	శబ్ద స్థాయి సవరణ
+	Operation	ఆపరేషన్
+	Operation:	ఆపరేషన్:
+	Output file name:	అవుట్‌పుట్ ఫైల్ పేరు:
+	Platform	ప్లాట్‌ఫామ్
+	Probe	మీడియా సమాచారం
+	Python version	Python వెర్షన్
+	Quarterly review of the skill version	మీడియా సాధనాల వెర్షన్ త్రైమాసిక సమీక్ష
+	Rank by	క్రమబద్ధీకరణ ఆధారం
+	Refused	తిరస్కరించబడింది
+	Round to (pixels)	ఇలా రౌండ్ చేయండి (పిక్సెళ్లు)
+	Run	అమలు చేయండి
+	Sample rate (Hz)	నమూనా రేటు (Hz)
+	Sampled	నమూనా తీసినది
+	Samples	నమూనాలు
+	Seconds to examine	స్కాన్ చేయవలసిన సెకన్లు
+	Segments (START-END, …)	విభాగాలు (ప్రారంభం-ముగింపు, …)
+	Sheet width (pixels)	వెడల్పు (px)
+	Shortest piece to keep (s)	ఉంచవలసిన అతి చిన్న భాగం (సె.)
+	Shortest scene (s)	అతి చిన్న సన్నివేశం (సె.)
+	Shortest silence (s)	అతి చిన్న నిశ్శబ్దం (సె.)
+	Shots	షాట్‌లు
+	Silence threshold (dB)	నిశ్శబ్ద పరిమితి (dB)
+	Skill folder	మీడియా సాధనాల ఫోల్డర్
+	Skill scripts	మీడియా సాధనాల స్క్రిప్ట్‌లు
+	Skill version	మీడియా సాధనాల వెర్షన్
+	Skip the loudness check	శబ్ద స్థాయి తనిఖీని దాటవేయండి
+	Speech	మాట
+	Speech aware	మాటను గమనించేది
+	Target duration (s)	లక్ష్య నిడివి (సె.)
+	Target loudness (LUFS)	లక్ష్య శబ్ద స్థాయి (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	సాధనం ప్రతిస్పందనను చదవలేకపోయాం, లేదా అవుట్‌పుట్ ఫైల్ లేదు.
+	The installation has a problem.	ఇన్‌స్టాలేషన్‌లో సమస్య ఉంది.
+	The installation is ready.	ఇన్‌స్టాలేషన్ సిద్ధంగా ఉంది.
+	The list of operations is not available yet.	ఆపరేషన్ల జాబితా ఇంకా అందుబాటులో లేదు.
+	The operation did not complete.	ఆపరేషన్ పూర్తి కాలేదు.
+	The operation failed. The source files are unchanged.	ఆపరేషన్ విఫలమైంది. మూల ఫైళ్లు మారలేదు.
+	The operation took too long and was stopped.	ఆపరేషన్ చాలా ఎక్కువ సమయం తీసుకుంది, కాబట్టి ఆపివేయబడింది.
+	The operation used too much memory and was stopped.	ఆపరేషన్ చాలా ఎక్కువ మెమరీని ఉపయోగించింది, కాబట్టి ఆపివేయబడింది.
+	The operation was canceled. No output file was written.	ఆపరేషన్ రద్దు చేయబడింది. అవుట్‌పుట్ ఫైల్ వ్రాయబడలేదు.
+	The operation “{op}” has no setting “{key}”.	“{op}” ఆపరేషన్‌కు “{key}” సెట్టింగ్ లేదు.
+	The operation “{op}” is not available.	“{op}” ఆపరేషన్ అందుబాటులో లేదు.
+	The request could not be read.	అభ్యర్థనను చదవలేకపోయాం.
+	The result did not pass the check. See the details.	ఫలితం తనిఖీని దాటలేదు. వివరాలను చూడండి.
+	The setting “{key}” of “{op}” has an invalid value.	“{op}” యొక్క “{key}” సెట్టింగ్‌కు చెల్లని విలువ ఉంది.
+	Tiles (columns x rows)	టైల్స్ (నిలువు వరుసలు x అడ్డు వరుసలు)
+	Time map file name	టైమ్ మ్యాప్ ఫైల్
+	True peak limit (dBTP)	నిజమైన శిఖర పరిమితి (dBTP)
+	Variable frame rate guard	మారే ఫ్రేమ్ రేట్ రక్షణ
+	Waiting	వేచి ఉంది
+	Work folder:	పని ఫోల్డర్:
+	“{value}” is not a valid number for “{name}”.	“{value}” అనేది “{name}” కు చెల్లుబాటయ్యే సంఖ్య కాదు.

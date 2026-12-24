@@ -229,3 +229,9 @@
 # same here, so this catalog needs no entry for it (shown as written).
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error "No applied effect under the pointer" and the
 # Clip menu item "Toggle Effect" are spelt the same here, so this catalog needs no entry for them (shown as written).
+	Canceled	Cancelled
+	FFmpeg license	FFmpeg licence
+	Follow the center of motion	Follow the centre of motion
+	Ink-saving colors	Ink-saving colours
+	Normalize Loudness	Normalise Loudness
+	The operation was canceled. No output file was written.	The operation was cancelled. No output file was written.

@@ -6694,3 +6694,100 @@ export.summary	Low	ниско
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: отклонение на часовника {ppm} ppm, {ms} ms за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
 	Analyzing audio…	Анализиране на звука…
+	A file name cannot be used. Rename the file and try again.	Име на файл не може да се използва. Преименувайте файла и опитайте отново.
+	A file or folder was not accepted. See the details.	Файл или папка не беше приета. Вижте подробностите.
+	A limit was exceeded or something required is missing. See the details.	Надвишен е лимит или липсва нещо необходимо. Вижте подробностите.
+	A source file changed during the run. Nothing was written.	Изходен файл се промени по време на изпълнението. Нищо не беше записано.
+	Add at least one input file.	Добавете поне един входен файл.
+	Audio peaks	Звукови пикове
+	Black level limit	Граница на нивото на черното
+	CFA4's own FFmpeg	Собственият FFmpeg на CFA4
+	Canceled	Отказано
+	Check Installation	Проверка на инсталацията
+	Check the content	Проверка на съдържанието
+	Choose a work folder.	Изберете работна папка.
+	Choose an output file name.	Изберете име на изходния файл.
+	Contact sheet file name	Файл на контактния лист
+	Cut sensitivity	Чувствителност на рязането
+	Cut tolerance (s)	Допуск при рязане (с)
+	Deep analysis	Допълнителни измервания
+	Delivery Check	Проверка преди предаване
+	Detect Black Borders	Откриване на черни ивици
+	EDL file name	EDL файл
+	Elapsed	Изминало време
+	Export ProRes	Експорт като ProRes
+	FFmpeg license	Лиценз на FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg или ffprobe не е намерен.
+	FFmpeg version	Версия на FFmpeg
+	Find Scenes	Откриване на сцени
+	Find beats	Откриване на ритмични удари
+	Follow the center of motion	Следване на движението
+	Frame-accurate cut	Рязане с точност до кадър
+	Highlight ratio	Дял на ярките моменти
+	Ink-saving colors	Цветове, спестяващи мастило
+	Input files:	Входни файлове:
+	Job Monitor	Монитор на задачите
+	Keep the edit list	Запазване на монтажния списък
+	Largest file (MB)	Най-голям размер (MB)
+	List only	Само списък
+	Longest duration (s)	Най-дълга продължителност (с)
+	Longest scene (s)	Най-дълга сцена (с)
+	Loudness range (LU)	Диапазон на силата на звука (LU)
+	Margin (s)	Резерв (с)
+	Measure only	Само измерване
+	Media Operations	Медийни операции
+	Media inspection tool (ffprobe)	Инструмент за проверка на медии (ffprobe)
+	Minimum confidence	Минимална сигурност
+	Most cuts	Най-голям брой разрези
+	Normalize Loudness	Корекция на силата на звука
+	Operation	Операция
+	Operation:	Операция:
+	Output file name:	Име на изходния файл:
+	Platform	Платформа
+	Probe	Информация за медията
+	Python version	Версия на Python
+	Quarterly review of the skill version	Тримесечен преглед на версията на медийните инструменти
+	Rank by	Подреждане по
+	Refused	Отхвърлено
+	Round to (pixels)	Закръгляване до (пиксела)
+	Run	Изпълни
+	Sample rate (Hz)	Честота на дискретизация (Hz)
+	Sampled	С извадка
+	Samples	Проби
+	Seconds to examine	Секунди за сканиране
+	Segments (START-END, …)	Сегменти (НАЧАЛО-КРАЙ, …)
+	Sheet width (pixels)	Ширина (px)
+	Shortest piece to keep (s)	Най-кратко запазвано парче (с)
+	Shortest scene (s)	Най-кратка сцена (с)
+	Shortest silence (s)	Най-кратка тишина (с)
+	Shots	Кадри
+	Silence threshold (dB)	Праг на тишината (dB)
+	Skill folder	Папка на медийните инструменти
+	Skill scripts	Скриптове на медийните инструменти
+	Skill version	Версия на медийните инструменти
+	Skip the loudness check	Пропускане на проверката на силата на звука
+	Speech	Реч
+	Speech aware	С отчитане на речта
+	Target duration (s)	Целева дължина (с)
+	Target loudness (LUFS)	Целева сила на звука (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Отговорът на инструмента не може да бъде прочетен или изходният файл липсва.
+	The installation has a problem.	Инсталацията има проблем.
+	The installation is ready.	Инсталацията е готова.
+	The list of operations is not available yet.	Списъкът с операции още не е наличен.
+	The operation did not complete.	Операцията не приключи.
+	The operation failed. The source files are unchanged.	Операцията не успя. Изходните файлове са непроменени.
+	The operation took too long and was stopped.	Операцията отне твърде дълго и беше спряна.
+	The operation used too much memory and was stopped.	Операцията използва твърде много памет и беше спряна.
+	The operation was canceled. No output file was written.	Операцията беше отменена. Не е записан изходен файл.
+	The operation “{op}” has no setting “{key}”.	Операцията „{op}“ няма настройка „{key}“.
+	The operation “{op}” is not available.	Операцията „{op}“ не е налична.
+	The request could not be read.	Заявката не можа да бъде прочетена.
+	The result did not pass the check. See the details.	Резултатът не премина проверката. Вижте подробностите.
+	The setting “{key}” of “{op}” has an invalid value.	Настройката „{key}“ на „{op}“ има невалидна стойност.
+	Tiles (columns x rows)	Плочки (колони x редове)
+	Time map file name	Файл на времевата карта
+	True peak limit (dBTP)	Граница на истинския пик (dBTP)
+	Variable frame rate guard	Защита при променлива честота на кадрите
+	Waiting	Чака
+	Work folder:	Работна папка:
+	“{value}” is not a valid number for “{name}”.	„{value}“ не е валидно число за „{name}“.

@@ -364,6 +364,63 @@ fn doctor_accepts_a_complete_fake_installation() {
     assert!(runtime::doctor(&old).checks.iter().any(|c| c.id == "ffmpeg.version" && c.status == runtime::Status::Fail));
 }
 
+#[test]
+fn every_failed_or_warned_check_has_a_known_code_and_a_passed_one_has_none() {
+    let missing =
+        Runtime { skill_dir: "/nonexistent/skill".into(), ffmpeg_bin: "/usr/bin".into(), python: "/nonexistent/python3".into(), min_ffmpeg: (99, 0, 0) };
+    let d = runtime::doctor(&missing);
+    let mut seen = Vec::new();
+    for c in &d.checks {
+        match (c.status, c.code) {
+            (runtime::Status::Ok, code) => assert!(code.is_none(), "{}", c.id),
+            (_, Some(code)) => {
+                assert!(runtime::CHECK_CODES.contains(&code), "{code}");
+                seen.push(code);
+            }
+            (_, None) => panic!("{} has no code", c.id),
+        }
+    }
+    for code in ["skill_dir_missing", "skill_pin_mismatch", "skill_scripts_missing", "ffmpeg_is_system", "python_unreadable"] {
+        assert!(seen.contains(&code), "{code}");
+    }
+    // the code is part of the JSON, the free text stays as it was
+    let json = serde_json::to_value(&d).unwrap();
+    assert!(json["checks"].as_array().unwrap().iter().all(|c| c["detail"].is_string() && c["code"].is_string() == (c["status"] != "ok")));
+    // codes are unique, snake_case and stable
+    let mut sorted = runtime::CHECK_CODES.to_vec();
+    sorted.sort_unstable();
+    sorted.dedup();
+    assert_eq!(sorted.len(), runtime::CHECK_CODES.len());
+    assert!(runtime::CHECK_CODES.iter().all(|c| c.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')));
+}
+
+#[test]
+fn an_old_ffmpeg_and_a_passed_check_get_their_codes() {
+    let root = Dir::new("doctor-codes");
+    let skill = root.0.join("skill");
+    std::fs::create_dir_all(skill.join("scripts")).unwrap();
+    std::fs::write(skill.join("CFA4-PIN"), format!("version={}\ncommit={}\n", runtime::PINNED_VERSION, runtime::PINNED_COMMIT)).unwrap();
+    for o in OPERATIONS {
+        std::fs::write(skill.join(o.script), "").unwrap();
+    }
+    let bin = root.0.join("bin");
+    std::fs::create_dir_all(&bin).unwrap();
+    std::fs::write(bin.join("ffmpeg"), "#!/bin/sh\necho 'ffmpeg version 4.2 configuration: --enable-gpl'\n").unwrap();
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(bin.join("ffmpeg"), std::fs::Permissions::from_mode(0o755)).unwrap();
+    let py = bin.join("python3");
+    std::fs::write(&py, "#!/bin/sh\necho 'Python 3.8.1'\n").unwrap();
+    std::fs::set_permissions(&py, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let rt = Runtime { skill_dir: skill, ffmpeg_bin: bin, python: py, min_ffmpeg: (99, 0, 0) };
+    let d = runtime::doctor(&rt);
+    let code = |id: &str| d.checks.iter().find(|c| c.id == id).and_then(|c| c.code);
+    assert_eq!(code("ffmpeg.version"), Some("ffmpeg_too_old"));
+    assert_eq!(code("python.version"), Some("python_too_old"));
+    assert_eq!(code("ffprobe.present"), Some("ffprobe_missing"));
+    assert_eq!(code("skill.dir"), None);
+    assert_eq!(code("ffmpeg.license"), None);
+}
+
 mod contract {
     use super::*;
     use serde_json::Value;

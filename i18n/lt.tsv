@@ -6694,3 +6694,100 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	A file name cannot be used. Rename the file and try again.	Failo pavadinimo naudoti negalima. Pervardykite failą ir bandykite dar kartą.
+	A file or folder was not accepted. See the details.	Failas arba aplankas nepriimtas. Žr. išsamią informaciją.
+	A limit was exceeded or something required is missing. See the details.	Viršyta riba arba trūksta kažko būtino. Žr. išsamią informaciją.
+	A source file changed during the run. Nothing was written.	Šaltinio failas pasikeitė vykdymo metu. Nieko neįrašyta.
+	Add at least one input file.	Pridėkite bent vieną įvesties failą.
+	Audio peaks	Garso viršūnės
+	Black level limit	Juodos spalvos lygio riba
+	CFA4's own FFmpeg	Paties CFA4 FFmpeg
+	Canceled	Atšaukta
+	Check Installation	Patikrinti diegimą
+	Check the content	Turinio patikra
+	Choose a work folder.	Pasirinkite darbo aplanką.
+	Choose an output file name.	Pasirinkite išvesties failo pavadinimą.
+	Contact sheet file name	Kontaktinio lapo failas
+	Cut sensitivity	Karpymo jautrumas
+	Cut tolerance (s)	Karpymo paklaida (s)
+	Deep analysis	Papildomi matavimai
+	Delivery Check	Pristatymo patikra
+	Detect Black Borders	Juodų kraštų aptikimas
+	EDL file name	EDL failas
+	Elapsed	Praėjo
+	Export ProRes	Eksportuoti kaip ProRes
+	FFmpeg license	FFmpeg licencija
+	FFmpeg or ffprobe was not found.	FFmpeg arba ffprobe nerasta.
+	FFmpeg version	FFmpeg versija
+	Find Scenes	Scenų aptikimas
+	Find beats	Aptikti ritmo smūgius
+	Follow the center of motion	Sekti judesį
+	Frame-accurate cut	Tikslus iki kadro karpymas
+	Highlight ratio	Svarbiausių vietų santykis
+	Ink-saving colors	Rašalą taupančios spalvos
+	Input files:	Įvesties failai:
+	Job Monitor	Užduočių stebėjimas
+	Keep the edit list	Palikti karpymo sąrašą
+	Largest file (MB)	Didžiausias dydis (MB)
+	List only	Tik sąrašas
+	Longest duration (s)	Ilgiausia trukmė (s)
+	Longest scene (s)	Ilgiausia scena (s)
+	Loudness range (LU)	Garsumo diapazonas (LU)
+	Margin (s)	Atsarga (s)
+	Measure only	Tik matuoti
+	Media Operations	Medijos operacijos
+	Media inspection tool (ffprobe)	Medijos tikrinimo įrankis (ffprobe)
+	Minimum confidence	Mažiausias tikrumas
+	Most cuts	Didžiausias karpymų skaičius
+	Normalize Loudness	Garsumo korekcija
+	Operation	Operacija
+	Operation:	Operacija:
+	Output file name:	Išvesties failo pavadinimas:
+	Platform	Platforma
+	Probe	Medijos informacija
+	Python version	Python versija
+	Quarterly review of the skill version	Kas ketvirtį atliekama medijos įrankių versijos peržiūra
+	Rank by	Rikiuoti pagal
+	Refused	Atmesta
+	Round to (pixels)	Apvalinti iki (pikselių)
+	Run	Vykdyti
+	Sample rate (Hz)	Diskretizavimo dažnis (Hz)
+	Sampled	Imama mėginiais
+	Samples	Mėginiai
+	Seconds to examine	Skenuojamos sekundės
+	Segments (START-END, …)	Atkarpos (PRADŽIA-PABAIGA, …)
+	Sheet width (pixels)	Plotis (px)
+	Shortest piece to keep (s)	Trumpiausias paliekamas gabalas (s)
+	Shortest scene (s)	Trumpiausia scena (s)
+	Shortest silence (s)	Trumpiausia tyla (s)
+	Shots	Kadrai
+	Silence threshold (dB)	Tylos slenkstis (dB)
+	Skill folder	Medijos įrankių aplankas
+	Skill scripts	Medijos įrankių scenarijai
+	Skill version	Medijos įrankių versija
+	Skip the loudness check	Praleisti garsumo patikrą
+	Speech	Kalba
+	Speech aware	Atsižvelgiantis į kalbą
+	Target duration (s)	Tikslinis ilgis (s)
+	Target loudness (LUFS)	Tikslinis garsumas (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Įrankio atsakymo nepavyko perskaityti arba trūksta išvesties failo.
+	The installation has a problem.	Diegimas turi problemą.
+	The installation is ready.	Diegimas paruoštas.
+	The list of operations is not available yet.	Operacijų sąrašas dar nepasiekiamas.
+	The operation did not complete.	Operacija nebuvo baigta.
+	The operation failed. The source files are unchanged.	Operacija nepavyko. Šaltinio failai nepakito.
+	The operation took too long and was stopped.	Operacija užtruko per ilgai ir buvo sustabdyta.
+	The operation used too much memory and was stopped.	Operacija panaudojo per daug atminties ir buvo sustabdyta.
+	The operation was canceled. No output file was written.	Operacija buvo atšaukta. Išvesties failas neįrašytas.
+	The operation “{op}” has no setting “{key}”.	Operacija „{op}“ neturi nustatymo „{key}“.
+	The operation “{op}” is not available.	Operacija „{op}“ nepasiekiama.
+	The request could not be read.	Užklausos nepavyko perskaityti.
+	The result did not pass the check. See the details.	Rezultatas neatitiko patikros. Žr. išsamią informaciją.
+	The setting “{key}” of “{op}” has an invalid value.	Operacijos „{op}“ nustatymo „{key}“ reikšmė netinkama.
+	Tiles (columns x rows)	Plytelės (stulpeliai x eilutės)
+	Time map file name	Laiko žemėlapio failas
+	True peak limit (dBTP)	Tikrosios viršūnės riba (dBTP)
+	Variable frame rate guard	Kintamo kadrų dažnio apsauga
+	Waiting	Laukia
+	Work folder:	Darbo aplankas:
+	“{value}” is not a valid number for “{name}”.	„{value}“ nėra tinkamas skaičius nustatymui „{name}“.

@@ -6698,3 +6698,100 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+	A file name cannot be used. Rename the file and try again.	No se puede usar un nombre de archivo. Cambie el nombre del archivo e inténtelo de nuevo.
+	A file or folder was not accepted. See the details.	No se aceptó un archivo o una carpeta. Consulte los detalles.
+	A limit was exceeded or something required is missing. See the details.	Se superó un límite o falta algo necesario. Consulte los detalles.
+	A source file changed during the run. Nothing was written.	Un archivo de origen cambió durante la ejecución. No se escribió nada.
+	Add at least one input file.	Añada al menos un archivo de entrada.
+	Audio peaks	Picos de audio
+	Black level limit	Límite del nivel de negro
+	CFA4's own FFmpeg	El FFmpeg propio de CFA4
+	Canceled	Cancelada
+	Check Installation	Comprobar la instalación
+	Check the content	Comprobación del contenido
+	Choose a work folder.	Elija una carpeta de trabajo.
+	Choose an output file name.	Elija un nombre para el archivo de salida.
+	Contact sheet file name	Archivo de la hoja de contactos
+	Cut sensitivity	Sensibilidad de corte
+	Cut tolerance (s)	Tolerancia de corte (s)
+	Deep analysis	Mediciones adicionales
+	Delivery Check	Comprobación de entrega
+	Detect Black Borders	Detección de bordes negros
+	EDL file name	Archivo EDL
+	Elapsed	Transcurrido
+	Export ProRes	Exportar como ProRes
+	FFmpeg license	Licencia de FFmpeg
+	FFmpeg or ffprobe was not found.	No se encontró FFmpeg o ffprobe.
+	FFmpeg version	Versión de FFmpeg
+	Find Scenes	Detección de escenas
+	Find beats	Detectar tiempos
+	Follow the center of motion	Seguir el movimiento
+	Frame-accurate cut	Corte exacto al fotograma
+	Highlight ratio	Proporción de momentos destacados
+	Ink-saving colors	Colores que ahorran tinta
+	Input files:	Archivos de entrada:
+	Job Monitor	Monitor de tareas
+	Keep the edit list	Conservar la lista de edición
+	Largest file (MB)	Tamaño máximo (MB)
+	List only	Solo listar
+	Longest duration (s)	Duración máxima (s)
+	Longest scene (s)	Escena más larga (s)
+	Loudness range (LU)	Rango de volumen sonoro (LU)
+	Margin (s)	Margen (s)
+	Measure only	Solo medir
+	Media Operations	Operaciones de medios
+	Media inspection tool (ffprobe)	Herramienta de inspección de medios (ffprobe)
+	Minimum confidence	Confianza mínima
+	Most cuts	Máximo de cortes
+	Normalize Loudness	Corrección de volumen sonoro
+	Operation	Operación
+	Operation:	Operación:
+	Output file name:	Nombre del archivo de salida:
+	Platform	Plataforma
+	Probe	Información del medio
+	Python version	Versión de Python
+	Quarterly review of the skill version	Revisión trimestral de la versión de las herramientas de medios
+	Rank by	Ordenar por
+	Refused	Rechazada
+	Round to (pixels)	Redondear a (píxeles)
+	Run	Ejecutar
+	Sample rate (Hz)	Frecuencia de muestreo (Hz)
+	Sampled	Muestreado
+	Samples	Muestras
+	Seconds to examine	Segundos que analizar
+	Segments (START-END, …)	Segmentos (INICIO-FIN, …)
+	Sheet width (pixels)	Ancho (px)
+	Shortest piece to keep (s)	Fragmento más corto que se conserva (s)
+	Shortest scene (s)	Escena más corta (s)
+	Shortest silence (s)	Silencio más corto (s)
+	Shots	Planos
+	Silence threshold (dB)	Umbral de silencio (dB)
+	Skill folder	Carpeta de las herramientas de medios
+	Skill scripts	Scripts de las herramientas de medios
+	Skill version	Versión de las herramientas de medios
+	Skip the loudness check	Omitir la comprobación de volumen
+	Speech	Voz
+	Speech aware	Sensible a la voz
+	Target duration (s)	Duración objetivo (s)
+	Target loudness (LUFS)	Volumen objetivo (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	No se pudo leer la respuesta de la herramienta, o falta el archivo de salida.
+	The installation has a problem.	La instalación tiene un problema.
+	The installation is ready.	La instalación está lista.
+	The list of operations is not available yet.	La lista de operaciones aún no está disponible.
+	The operation did not complete.	La operación no se completó.
+	The operation failed. The source files are unchanged.	La operación falló. Los archivos de origen no han cambiado.
+	The operation took too long and was stopped.	La operación tardó demasiado y se detuvo.
+	The operation used too much memory and was stopped.	La operación usó demasiada memoria y se detuvo.
+	The operation was canceled. No output file was written.	La operación se canceló. No se escribió ningún archivo de salida.
+	The operation “{op}” has no setting “{key}”.	La operación «{op}» no tiene el ajuste «{key}».
+	The operation “{op}” is not available.	La operación «{op}» no está disponible.
+	The request could not be read.	No se pudo leer la solicitud.
+	The result did not pass the check. See the details.	El resultado no superó la comprobación. Consulte los detalles.
+	The setting “{key}” of “{op}” has an invalid value.	El ajuste «{key}» de «{op}» tiene un valor no válido.
+	Tiles (columns x rows)	Mosaicos (columnas x filas)
+	Time map file name	Archivo del mapa de tiempo
+	True peak limit (dBTP)	Límite de pico real (dBTP)
+	Variable frame rate guard	Protección de velocidad de fotogramas variable
+	Waiting	En espera
+	Work folder:	Carpeta de trabajo:
+	“{value}” is not a valid number for “{name}”.	«{value}» no es un número válido para «{name}».

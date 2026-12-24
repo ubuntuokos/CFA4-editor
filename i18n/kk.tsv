@@ -6693,3 +6693,100 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	A file name cannot be used. Rename the file and try again.	Файл атын пайдалану мүмкін емес. Файлдың атын өзгертіп, қайталап көріңіз.
+	A file or folder was not accepted. See the details.	Файл немесе қалта қабылданбады. Мәліметтерді қараңыз.
+	A limit was exceeded or something required is missing. See the details.	Шектеу асып кетті немесе қажетті нәрсе жетіспейді. Мәліметтерді қараңыз.
+	A source file changed during the run. Nothing was written.	Орындалу кезінде бастапқы файл өзгерді. Ештеңе жазылмады.
+	Add at least one input file.	Кемінде бір кіріс файлын қосыңыз.
+	Audio peaks	Аудио шыңдары
+	Black level limit	Қара деңгей шегі
+	CFA4's own FFmpeg	CFA4-тің өз FFmpeg-і
+	Canceled	Бас тартылды
+	Check Installation	Орнатуды тексеру
+	Check the content	Мазмұнды тексеру
+	Choose a work folder.	Жұмыс қалтасын таңдаңыз.
+	Choose an output file name.	Шығыс файлының атын таңдаңыз.
+	Contact sheet file name	Контактілі парақ файлы
+	Cut sensitivity	Кесу сезімталдығы
+	Cut tolerance (s)	Кесу рұқсат шегі (с)
+	Deep analysis	Қосымша өлшемдер
+	Delivery Check	Тапсыру тексерісі
+	Detect Black Borders	Қара жиектерді табу
+	EDL file name	EDL файлы
+	Elapsed	Өткен уақыт
+	Export ProRes	ProRes ретінде экспорттау
+	FFmpeg license	FFmpeg лицензиясы
+	FFmpeg or ffprobe was not found.	FFmpeg немесе ffprobe табылмады.
+	FFmpeg version	FFmpeg нұсқасы
+	Find Scenes	Көріністерді табу
+	Find beats	Ырғақ соққыларын табу
+	Follow the center of motion	Қозғалысты қадағалау
+	Frame-accurate cut	Кадрға дәл кесу
+	Highlight ratio	Ең жарқын сәттер үлесі
+	Ink-saving colors	Сия үнемдейтін түстер
+	Input files:	Кіріс файлдары:
+	Job Monitor	Тапсырмалар мониторы
+	Keep the edit list	Монтаж тізімін сақтау
+	Largest file (MB)	Ең үлкен өлшем (MB)
+	List only	Тек тізім
+	Longest duration (s)	Ең ұзақ ұзақтық (с)
+	Longest scene (s)	Ең ұзын көрініс (с)
+	Loudness range (LU)	Қаттылық ауқымы (LU)
+	Margin (s)	Қор (с)
+	Measure only	Тек өлшеу
+	Media Operations	Медиа әрекеттері
+	Media inspection tool (ffprobe)	Медианы тексеру құралы (ffprobe)
+	Minimum confidence	Ең төмен сенімділік
+	Most cuts	Кесулердің ең көп саны
+	Normalize Loudness	Дыбыс қаттылығын түзету
+	Operation	Әрекет
+	Operation:	Әрекет:
+	Output file name:	Шығыс файлының аты:
+	Platform	Платформа
+	Probe	Медиа туралы ақпарат
+	Python version	Python нұсқасы
+	Quarterly review of the skill version	Медиа құралдары нұсқасын тоқсан сайынғы тексеру
+	Rank by	Сұрыптау негізі
+	Refused	Қабылданбады
+	Round to (pixels)	Дөңгелектеу (пиксель)
+	Run	Іске қосу
+	Sample rate (Hz)	Дискреттеу жиілігі (Hz)
+	Sampled	Іріктеп алынған
+	Samples	Үлгілер
+	Seconds to examine	Сканерленетін секундтар
+	Segments (START-END, …)	Сегменттер (БАСТАЛУЫ-СОҢЫ, …)
+	Sheet width (pixels)	Ені (px)
+	Shortest piece to keep (s)	Сақталатын ең қысқа бөлік (с)
+	Shortest scene (s)	Ең қысқа көрініс (с)
+	Shortest silence (s)	Ең қысқа тыныштық (с)
+	Shots	Кадрлар
+	Silence threshold (dB)	Тыныштық шегі (dB)
+	Skill folder	Медиа құралдары қалтасы
+	Skill scripts	Медиа құралдарының скрипттері
+	Skill version	Медиа құралдары нұсқасы
+	Skip the loudness check	Қаттылық тексерісін өткізіп жіберу
+	Speech	Сөйлеу
+	Speech aware	Сөйлеуді ескеру
+	Target duration (s)	Мақсатты ұзындық (с)
+	Target loudness (LUFS)	Мақсатты қаттылық (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Құралдың жауабын оқу мүмкін болмады немесе шығыс файлы жоқ.
+	The installation has a problem.	Орнатуда мәселе бар.
+	The installation is ready.	Орнату дайын.
+	The list of operations is not available yet.	Әрекеттер тізімі әлі қолжетімсіз.
+	The operation did not complete.	Әрекет аяқталмады.
+	The operation failed. The source files are unchanged.	Әрекет сәтсіз аяқталды. Бастапқы файлдар өзгерген жоқ.
+	The operation took too long and was stopped.	Әрекет тым ұзаққа созылып, тоқтатылды.
+	The operation used too much memory and was stopped.	Әрекет тым көп жад пайдаланып, тоқтатылды.
+	The operation was canceled. No output file was written.	Әрекет бас тартылды. Шығыс файлы жазылмады.
+	The operation “{op}” has no setting “{key}”.	«{op}» әрекетінде «{key}» параметрі жоқ.
+	The operation “{op}” is not available.	«{op}» әрекеті қолжетімсіз.
+	The request could not be read.	Сұранысты оқу мүмкін болмады.
+	The result did not pass the check. See the details.	Нәтиже тексеруден өтпеді. Мәліметтерді қараңыз.
+	The setting “{key}” of “{op}” has an invalid value.	«{op}» әрекетінің «{key}» параметрінің мәні жарамсыз.
+	Tiles (columns x rows)	Тақтайшалар (бағандар x жолдар)
+	Time map file name	Уақыт картасының файлы
+	True peak limit (dBTP)	Нақты шың шегі (dBTP)
+	Variable frame rate guard	Айнымалы кадр жиілігінен қорғау
+	Waiting	Күтуде
+	Work folder:	Жұмыс қалтасы:
+	“{value}” is not a valid number for “{name}”.	«{value}» — «{name}» үшін жарамды сан емес.

@@ -6699,3 +6699,100 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+	A file name cannot be used. Rename the file and try again.	Nama berkas tidak dapat digunakan. Ganti nama berkas lalu coba lagi.
+	A file or folder was not accepted. See the details.	Sebuah berkas atau folder tidak diterima. Lihat detailnya.
+	A limit was exceeded or something required is missing. See the details.	Batas terlampaui atau ada yang diperlukan tetapi hilang. Lihat detailnya.
+	A source file changed during the run. Nothing was written.	Berkas sumber berubah selama proses berjalan. Tidak ada yang ditulis.
+	Add at least one input file.	Tambahkan setidaknya satu berkas masukan.
+	Audio peaks	Puncak audio
+	Black level limit	Batas tingkat hitam
+	CFA4's own FFmpeg	FFmpeg milik CFA4 sendiri
+	Canceled	Dibatalkan
+	Check Installation	Periksa instalasi
+	Check the content	Pemeriksaan isi
+	Choose a work folder.	Pilih folder kerja.
+	Choose an output file name.	Pilih nama berkas keluaran.
+	Contact sheet file name	Berkas lembar kontak
+	Cut sensitivity	Sensitivitas pemotongan
+	Cut tolerance (s)	Toleransi pemotongan (dtk)
+	Deep analysis	Pengukuran tambahan
+	Delivery Check	Pemeriksaan pengiriman
+	Detect Black Borders	Deteksi tepi hitam
+	EDL file name	Berkas EDL
+	Elapsed	Berlalu
+	Export ProRes	Ekspor sebagai ProRes
+	FFmpeg license	Lisensi FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg atau ffprobe tidak ditemukan.
+	FFmpeg version	Versi FFmpeg
+	Find Scenes	Deteksi adegan
+	Find beats	Deteksi ketukan
+	Follow the center of motion	Ikuti gerakan
+	Frame-accurate cut	Potong tepat per bingkai
+	Highlight ratio	Rasio sorotan
+	Ink-saving colors	Warna hemat tinta
+	Input files:	Berkas masukan:
+	Job Monitor	Pemantau Tugas
+	Keep the edit list	Pertahankan daftar suntingan
+	Largest file (MB)	Ukuran terbesar (MB)
+	List only	Hanya daftar
+	Longest duration (s)	Durasi terlama (dtk)
+	Longest scene (s)	Adegan terpanjang (dtk)
+	Loudness range (LU)	Rentang kenyaringan (LU)
+	Margin (s)	Margin (dtk)
+	Measure only	Hanya ukur
+	Media Operations	Operasi Media
+	Media inspection tool (ffprobe)	Alat pemeriksa media (ffprobe)
+	Minimum confidence	Keyakinan minimum
+	Most cuts	Jumlah potongan terbanyak
+	Normalize Loudness	Koreksi kenyaringan
+	Operation	Operasi
+	Operation:	Operasi:
+	Output file name:	Nama berkas keluaran:
+	Platform	Platform tujuan
+	Probe	Informasi media
+	Python version	Versi Python
+	Quarterly review of the skill version	Tinjauan triwulanan atas versi alat media
+	Rank by	Urutkan menurut
+	Refused	Ditolak
+	Round to (pixels)	Bulatkan ke (piksel)
+	Run	Jalankan
+	Sample rate (Hz)	Laju sampel (Hz)
+	Sampled	Diambil sampel
+	Samples	Sampel
+	Seconds to examine	Detik yang dipindai
+	Segments (START-END, …)	Segmen (AWAL-AKHIR, …)
+	Sheet width (pixels)	Lebar (px)
+	Shortest piece to keep (s)	Potongan terpendek yang dipertahankan (dtk)
+	Shortest scene (s)	Adegan terpendek (dtk)
+	Shortest silence (s)	Keheningan terpendek (dtk)
+	Shots	Pengambilan gambar
+	Silence threshold (dB)	Ambang keheningan (dB)
+	Skill folder	Folder alat media
+	Skill scripts	Skrip alat media
+	Skill version	Versi alat media
+	Skip the loudness check	Lewati pemeriksaan kenyaringan
+	Speech	Ucapan
+	Speech aware	Peka ucapan
+	Target duration (s)	Panjang target (dtk)
+	Target loudness (LUFS)	Kenyaringan target (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Jawaban alat tidak dapat dibaca, atau berkas keluaran hilang.
+	The installation has a problem.	Instalasi bermasalah.
+	The installation is ready.	Instalasi siap.
+	The list of operations is not available yet.	Daftar operasi belum tersedia.
+	The operation did not complete.	Operasi tidak selesai.
+	The operation failed. The source files are unchanged.	Operasi gagal. Berkas sumber tidak berubah.
+	The operation took too long and was stopped.	Operasi berjalan terlalu lama dan dihentikan.
+	The operation used too much memory and was stopped.	Operasi memakai terlalu banyak memori dan dihentikan.
+	The operation was canceled. No output file was written.	Operasi dibatalkan. Tidak ada berkas keluaran yang ditulis.
+	The operation “{op}” has no setting “{key}”.	Operasi “{op}” tidak memiliki pengaturan “{key}”.
+	The operation “{op}” is not available.	Operasi “{op}” tidak tersedia.
+	The request could not be read.	Permintaan tidak dapat dibaca.
+	The result did not pass the check. See the details.	Hasil tidak lulus pemeriksaan. Lihat detailnya.
+	The setting “{key}” of “{op}” has an invalid value.	Pengaturan “{key}” pada “{op}” memiliki nilai yang tidak valid.
+	Tiles (columns x rows)	Petak (kolom x baris)
+	Time map file name	Berkas peta waktu
+	True peak limit (dBTP)	Batas puncak sebenarnya (dBTP)
+	Variable frame rate guard	Perlindungan laju bingkai variabel
+	Waiting	Menunggu
+	Work folder:	Folder kerja:
+	“{value}” is not a valid number for “{name}”.	“{value}” bukan angka yang valid untuk “{name}”.

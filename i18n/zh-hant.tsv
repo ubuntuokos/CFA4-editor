@@ -6690,3 +6690,100 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	A file name cannot be used. Rename the file and try again.	無法使用該檔名。請重新命名檔案後再試一次。
+	A file or folder was not accepted. See the details.	檔案或資料夾未被接受。請查看詳細資料。
+	A limit was exceeded or something required is missing. See the details.	已超出限制，或缺少必要的內容。請查看詳細資料。
+	A source file changed during the run. Nothing was written.	執行期間來源檔案發生了變化。未寫入任何內容。
+	Add at least one input file.	請至少新增一個輸入檔案。
+	Audio peaks	音訊峰值
+	Black level limit	黑位準上限
+	CFA4's own FFmpeg	CFA4 內建的 FFmpeg
+	Canceled	已取消
+	Check Installation	檢查安裝
+	Check the content	內容檢查
+	Choose a work folder.	請選擇工作資料夾。
+	Choose an output file name.	請選擇輸出檔名。
+	Contact sheet file name	接觸表檔案
+	Cut sensitivity	剪切靈敏度
+	Cut tolerance (s)	剪切容差（秒）
+	Deep analysis	額外測量
+	Delivery Check	交付檢查
+	Detect Black Borders	黑邊偵測
+	EDL file name	EDL 檔案
+	Elapsed	已經過時間
+	Export ProRes	匯出為 ProRes
+	FFmpeg license	FFmpeg 授權
+	FFmpeg or ffprobe was not found.	找不到 FFmpeg 或 ffprobe。
+	FFmpeg version	FFmpeg 版本
+	Find Scenes	場景偵測
+	Find beats	偵測節拍
+	Follow the center of motion	跟隨運動
+	Frame-accurate cut	逐格精確剪切
+	Highlight ratio	精彩片段比例
+	Ink-saving colors	節省墨水的顏色
+	Input files:	輸入檔案：
+	Job Monitor	工作監視器
+	Keep the edit list	保留編輯清單
+	Largest file (MB)	最大大小（MB）
+	List only	僅列出
+	Longest duration (s)	最長時間長度（秒）
+	Longest scene (s)	最長場景（秒）
+	Loudness range (LU)	響度範圍（LU）
+	Margin (s)	餘裕（秒）
+	Measure only	僅測量
+	Media Operations	媒體操作
+	Media inspection tool (ffprobe)	媒體檢查工具（ffprobe）
+	Minimum confidence	最低信賴度
+	Most cuts	最多剪切次數
+	Normalize Loudness	響度校正
+	Operation	操作
+	Operation:	操作：
+	Output file name:	輸出檔名：
+	Platform	平台
+	Probe	媒體資訊
+	Python version	Python 版本
+	Quarterly review of the skill version	媒體工具版本的季度審查
+	Rank by	排序依據
+	Refused	已拒絕
+	Round to (pixels)	四捨五入到（像素）
+	Run	執行
+	Sample rate (Hz)	取樣率（Hz）
+	Sampled	已抽樣
+	Samples	取樣數
+	Seconds to examine	檢查的秒數
+	Segments (START-END, …)	片段（開始-結束，…）
+	Sheet width (pixels)	寬度（px）
+	Shortest piece to keep (s)	保留的最短片段（秒）
+	Shortest scene (s)	最短場景（秒）
+	Shortest silence (s)	最短靜音（秒）
+	Shots	鏡頭
+	Silence threshold (dB)	靜音門檻（dB）
+	Skill folder	媒體工具資料夾
+	Skill scripts	媒體工具指令碼
+	Skill version	媒體工具版本
+	Skip the loudness check	略過響度檢查
+	Speech	語音
+	Speech aware	辨識語音
+	Target duration (s)	目標長度（秒）
+	Target loudness (LUFS)	目標響度（LUFS）
+	The answer of the tool could not be read, or the output file is missing.	無法讀取工具的回應，或輸出檔案遺失。
+	The installation has a problem.	安裝有問題。
+	The installation is ready.	安裝已就緒。
+	The list of operations is not available yet.	操作清單目前無法使用。
+	The operation did not complete.	操作未完成。
+	The operation failed. The source files are unchanged.	操作失敗。來源檔案未變更。
+	The operation took too long and was stopped.	操作耗時過長，已停止。
+	The operation used too much memory and was stopped.	操作使用的記憶體過多，已停止。
+	The operation was canceled. No output file was written.	操作已取消。未寫入輸出檔案。
+	The operation “{op}” has no setting “{key}”.	操作「{op}」沒有設定「{key}」。
+	The operation “{op}” is not available.	操作「{op}」無法使用。
+	The request could not be read.	無法讀取該要求。
+	The result did not pass the check. See the details.	結果未通過檢查。請查看詳細資料。
+	The setting “{key}” of “{op}” has an invalid value.	「{op}」的設定「{key}」值無效。
+	Tiles (columns x rows)	圖塊（欄 x 列）
+	Time map file name	時間對應檔案
+	True peak limit (dBTP)	真峰值上限（dBTP）
+	Variable frame rate guard	可變影格率保護
+	Waiting	等待中
+	Work folder:	工作資料夾：
+	“{value}” is not a valid number for “{name}”.	「{value}」不是「{name}」的有效數字。

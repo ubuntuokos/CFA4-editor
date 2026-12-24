@@ -6694,3 +6694,100 @@ export.summary	Low	დაბალი
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
 	Analyzing audio…	აუდიოს ანალიზი…
+	A file name cannot be used. Rename the file and try again.	ფაილის სახელის გამოყენება შეუძლებელია. გადაარქვით ფაილს სახელი და სცადეთ ხელახლა.
+	A file or folder was not accepted. See the details.	ფაილი ან საქაღალდე არ იქნა მიღებული. იხილეთ დეტალები.
+	A limit was exceeded or something required is missing. See the details.	ლიმიტი გადაჭარბებულია ან აკლია რაღაც აუცილებელი. იხილეთ დეტალები.
+	A source file changed during the run. Nothing was written.	წყარო ფაილი შესრულებისას შეიცვალა. არაფერი ჩაწერილა.
+	Add at least one input file.	დაამატეთ მინიმუმ ერთი შესატანი ფაილი.
+	Audio peaks	აუდიოს პიკები
+	Black level limit	შავის დონის ზღვარი
+	CFA4's own FFmpeg	CFA4-ის საკუთარი FFmpeg
+	Canceled	გაუქმებულია
+	Check Installation	ინსტალაციის შემოწმება
+	Check the content	შიგთავსის შემოწმება
+	Choose a work folder.	აირჩიეთ სამუშაო საქაღალდე.
+	Choose an output file name.	აირჩიეთ გამოსატანი ფაილის სახელი.
+	Contact sheet file name	კონტაქტური ფურცლის ფაილი
+	Cut sensitivity	ჭრის მგრძნობელობა
+	Cut tolerance (s)	ჭრის ტოლერანტობა (წმ)
+	Deep analysis	დამატებითი გაზომვები
+	Delivery Check	ჩაბარების შემოწმება
+	Detect Black Borders	შავი კიდეების აღმოჩენა
+	EDL file name	EDL ფაილი
+	Elapsed	გასული დრო
+	Export ProRes	ექსპორტი ProRes-ად
+	FFmpeg license	FFmpeg-ის ლიცენზია
+	FFmpeg or ffprobe was not found.	FFmpeg ან ffprobe ვერ მოიძებნა.
+	FFmpeg version	FFmpeg-ის ვერსია
+	Find Scenes	სცენების აღმოჩენა
+	Find beats	რიტმის დარტყმების აღმოჩენა
+	Follow the center of motion	მოძრაობის მიდევნება
+	Frame-accurate cut	კადრის სიზუსტით ჭრა
+	Highlight ratio	მნიშვნელოვანი მომენტების წილი
+	Ink-saving colors	მელანდამზოგავი ფერები
+	Input files:	შესატანი ფაილები:
+	Job Monitor	დავალებების მონიტორი
+	Keep the edit list	მონტაჟის სიის შენარჩუნება
+	Largest file (MB)	უდიდესი ზომა (MB)
+	List only	მხოლოდ სია
+	Longest duration (s)	უდიდესი ხანგრძლივობა (წმ)
+	Longest scene (s)	უგრძესი სცენა (წმ)
+	Loudness range (LU)	სიმძლავრის დიაპაზონი (LU)
+	Margin (s)	მარაგი (წმ)
+	Measure only	მხოლოდ გაზომვა
+	Media Operations	მედიის ოპერაციები
+	Media inspection tool (ffprobe)	მედიის შემოწმების ხელსაწყო (ffprobe)
+	Minimum confidence	მინიმალური სანდოობა
+	Most cuts	ჭრების უდიდესი რაოდენობა
+	Normalize Loudness	ხმის სიმძლავრის კორექცია
+	Operation	ოპერაცია
+	Operation:	ოპერაცია:
+	Output file name:	გამოსატანი ფაილის სახელი:
+	Platform	პლატფორმა
+	Probe	მედიის ინფორმაცია
+	Python version	Python-ის ვერსია
+	Quarterly review of the skill version	მედიახელსაწყოების ვერსიის კვარტალური გადასინჯვა
+	Rank by	დალაგება
+	Refused	უარყოფილია
+	Round to (pixels)	დამრგვალება (პიქსელებში)
+	Run	გაშვება
+	Sample rate (Hz)	დისკრეტიზაციის სიხშირე (Hz)
+	Sampled	შერჩევით
+	Samples	ნიმუშები
+	Seconds to examine	სკანირების წამები
+	Segments (START-END, …)	სეგმენტები (დასაწყისი-დასასრული, …)
+	Sheet width (pixels)	სიგანე (px)
+	Shortest piece to keep (s)	შესანარჩუნებელი უმოკლესი მონაკვეთი (წმ)
+	Shortest scene (s)	უმოკლესი სცენა (წმ)
+	Shortest silence (s)	უმოკლესი სიჩუმე (წმ)
+	Shots	კადრები
+	Silence threshold (dB)	სიჩუმის ზღვარი (dB)
+	Skill folder	მედიახელსაწყოების საქაღალდე
+	Skill scripts	მედიახელსაწყოების სკრიპტები
+	Skill version	მედიახელსაწყოების ვერსია
+	Skip the loudness check	სიმძლავრის შემოწმების გამოტოვება
+	Speech	მეტყველება
+	Speech aware	მეტყველების გათვალისწინებით
+	Target duration (s)	სამიზნე სიგრძე (წმ)
+	Target loudness (LUFS)	სამიზნე სიმძლავრე (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	ხელსაწყოს პასუხის წაკითხვა ვერ მოხერხდა, ან გამოსატანი ფაილი აკლია.
+	The installation has a problem.	ინსტალაციას პრობლემა აქვს.
+	The installation is ready.	ინსტალაცია მზადაა.
+	The list of operations is not available yet.	ოპერაციების სია ჯერ არ არის ხელმისაწვდომი.
+	The operation did not complete.	ოპერაცია არ დასრულებულა.
+	The operation failed. The source files are unchanged.	ოპერაცია ვერ შესრულდა. წყარო ფაილები უცვლელია.
+	The operation took too long and was stopped.	ოპერაცია ძალიან დიდხანს გაგრძელდა და გაჩერდა.
+	The operation used too much memory and was stopped.	ოპერაციამ ძალიან ბევრი მეხსიერება გამოიყენა და გაჩერდა.
+	The operation was canceled. No output file was written.	ოპერაცია გაუქმდა. გამოსატანი ფაილი არ ჩაწერილა.
+	The operation “{op}” has no setting “{key}”.	ოპერაციას „{op}“ არ აქვს პარამეტრი „{key}“.
+	The operation “{op}” is not available.	ოპერაცია „{op}“ მიუწვდომელია.
+	The request could not be read.	მოთხოვნის წაკითხვა ვერ მოხერხდა.
+	The result did not pass the check. See the details.	შედეგმა შემოწმება ვერ გაიარა. იხილეთ დეტალები.
+	The setting “{key}” of “{op}” has an invalid value.	ოპერაციის „{op}“ პარამეტრის „{key}“ მნიშვნელობა არასწორია.
+	Tiles (columns x rows)	ფილები (სვეტები x მწკრივები)
+	Time map file name	დროის რუკის ფაილი
+	True peak limit (dBTP)	ჭეშმარიტი პიკის ზღვარი (dBTP)
+	Variable frame rate guard	ცვლადი კადრების სიხშირის დაცვა
+	Waiting	ელოდება
+	Work folder:	სამუშაო საქაღალდე:
+	“{value}” is not a valid number for “{name}”.	„{value}“ არ არის სწორი რიცხვი პარამეტრისთვის „{name}“.

@@ -6700,3 +6700,100 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	A file name cannot be used. Rename the file and try again.	このファイル名は使えません。ファイル名を変更してからもう一度お試しください。
+	A file or folder was not accepted. See the details.	ファイルまたはフォルダーが受け付けられませんでした。詳細をご確認ください。
+	A limit was exceeded or something required is missing. See the details.	上限を超えたか、必要なものが足りません。詳細をご確認ください。
+	A source file changed during the run. Nothing was written.	実行中にソースファイルが変更されました。何も書き込まれていません。
+	Add at least one input file.	入力ファイルを1つ以上追加してください。
+	Audio peaks	オーディオピーク
+	Black level limit	黒レベルの上限
+	CFA4's own FFmpeg	CFA4専用のFFmpeg
+	Canceled	キャンセル済み
+	Check Installation	インストールを確認
+	Check the content	内容のチェック
+	Choose a work folder.	作業フォルダーを選んでください。
+	Choose an output file name.	出力ファイル名を指定してください。
+	Contact sheet file name	コンタクトシートのファイル
+	Cut sensitivity	カットの感度
+	Cut tolerance (s)	カットの許容値（秒）
+	Deep analysis	追加の測定
+	Delivery Check	納品チェック
+	Detect Black Borders	黒い縁の検出
+	EDL file name	EDLファイル
+	Elapsed	経過時間
+	Export ProRes	ProResで書き出し
+	FFmpeg license	FFmpegのライセンス
+	FFmpeg or ffprobe was not found.	FFmpegまたはffprobeが見つかりません。
+	FFmpeg version	FFmpegのバージョン
+	Find Scenes	シーン検出
+	Find beats	ビートを検出
+	Follow the center of motion	動きを追う
+	Frame-accurate cut	フレーム単位の正確なカット
+	Highlight ratio	ハイライトの割合
+	Ink-saving colors	インク節約カラー
+	Input files:	入力ファイル:
+	Job Monitor	ジョブモニター
+	Keep the edit list	編集リストを保持
+	Largest file (MB)	最大サイズ（MB）
+	List only	一覧のみ
+	Longest duration (s)	最長の長さ（秒）
+	Longest scene (s)	最長シーン（秒）
+	Loudness range (LU)	ラウドネスレンジ（LU）
+	Margin (s)	余白（秒）
+	Measure only	測定のみ
+	Media Operations	メディア操作
+	Media inspection tool (ffprobe)	メディア検査ツール（ffprobe）
+	Minimum confidence	最小の信頼度
+	Most cuts	カットの最大数
+	Normalize Loudness	音量の補正
+	Operation	操作
+	Operation:	操作:
+	Output file name:	出力ファイル名:
+	Platform	プラットフォーム
+	Probe	メディア情報
+	Python version	Pythonのバージョン
+	Quarterly review of the skill version	メディアツールのバージョンの四半期ごとの確認
+	Rank by	並べ替えの基準
+	Refused	拒否
+	Round to (pixels)	丸める単位（ピクセル）
+	Run	実行
+	Sample rate (Hz)	サンプルレート（Hz）
+	Sampled	サンプリング
+	Samples	サンプル数
+	Seconds to examine	調べる秒数
+	Segments (START-END, …)	セグメント（開始-終了、…）
+	Sheet width (pixels)	幅（px）
+	Shortest piece to keep (s)	残す最短の部分（秒）
+	Shortest scene (s)	最短シーン（秒）
+	Shortest silence (s)	最短の無音（秒）
+	Shots	ショット
+	Silence threshold (dB)	無音のしきい値（dB）
+	Skill folder	メディアツールのフォルダー
+	Skill scripts	メディアツールのスクリプト
+	Skill version	メディアツールのバージョン
+	Skip the loudness check	ラウドネスのチェックを省略
+	Speech	音声
+	Speech aware	音声を考慮
+	Target duration (s)	目標の長さ（秒）
+	Target loudness (LUFS)	目標ラウドネス（LUFS）
+	The answer of the tool could not be read, or the output file is missing.	ツールの応答を読み取れないか、出力ファイルがありません。
+	The installation has a problem.	インストールに問題があります。
+	The installation is ready.	インストールの準備ができています。
+	The list of operations is not available yet.	操作の一覧はまだ利用できません。
+	The operation did not complete.	操作は完了しませんでした。
+	The operation failed. The source files are unchanged.	操作に失敗しました。ソースファイルは変更されていません。
+	The operation took too long and was stopped.	操作に時間がかかりすぎたため、停止しました。
+	The operation used too much memory and was stopped.	操作がメモリを使いすぎたため、停止しました。
+	The operation was canceled. No output file was written.	操作はキャンセルされました。出力ファイルは書き込まれていません。
+	The operation “{op}” has no setting “{key}”.	操作「{op}」に設定「{key}」はありません。
+	The operation “{op}” is not available.	操作「{op}」は利用できません。
+	The request could not be read.	リクエストを読み取れませんでした。
+	The result did not pass the check. See the details.	結果が確認を通過しませんでした。詳細をご確認ください。
+	The setting “{key}” of “{op}” has an invalid value.	「{op}」の設定「{key}」の値が正しくありません。
+	Tiles (columns x rows)	タイル（列 x 行）
+	Time map file name	タイムマップのファイル
+	True peak limit (dBTP)	トゥルーピーク上限（dBTP）
+	Variable frame rate guard	可変フレームレートの保護
+	Waiting	待機中
+	Work folder:	作業フォルダー:
+	“{value}” is not a valid number for “{name}”.	「{value}」は「{name}」に使える数値ではありません。

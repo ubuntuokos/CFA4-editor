@@ -6693,3 +6693,100 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+	A file name cannot be used. Rename the file and try again.	Et filnavn kan ikke bruges. Omdøb filen, og prøv igen.
+	A file or folder was not accepted. See the details.	En fil eller mappe blev ikke accepteret. Se detaljerne.
+	A limit was exceeded or something required is missing. See the details.	En grænse blev overskredet, eller noget påkrævet mangler. Se detaljerne.
+	A source file changed during the run. Nothing was written.	En kildefil ændrede sig under kørslen. Intet blev skrevet.
+	Add at least one input file.	Tilføj mindst én inputfil.
+	Audio peaks	Lydtoppe
+	Black level limit	Grænse for sortniveau
+	CFA4's own FFmpeg	CFA4's egen FFmpeg
+	Canceled	Annulleret
+	Check Installation	Kontrollér installationen
+	Check the content	Indholdskontrol
+	Choose a work folder.	Vælg en arbejdsmappe.
+	Choose an output file name.	Vælg et navn til outputfilen.
+	Contact sheet file name	Kontaktarkets fil
+	Cut sensitivity	Klipfølsomhed
+	Cut tolerance (s)	Kliptolerance (s)
+	Deep analysis	Ekstra målinger
+	Delivery Check	Leveringskontrol
+	Detect Black Borders	Registrering af sorte kanter
+	EDL file name	EDL-fil
+	Elapsed	Forløbet
+	Export ProRes	Eksportér som ProRes
+	FFmpeg license	FFmpeg-licens
+	FFmpeg or ffprobe was not found.	FFmpeg eller ffprobe blev ikke fundet.
+	FFmpeg version	FFmpeg-version
+	Find Scenes	Scenegenkendelse
+	Find beats	Registrér taktslag
+	Follow the center of motion	Følg bevægelse
+	Frame-accurate cut	Billednøjagtig klipning
+	Highlight ratio	Andel af højdepunkter
+	Ink-saving colors	Blæksparende farver
+	Input files:	Inputfiler:
+	Job Monitor	Jobovervågning
+	Keep the edit list	Behold klippelisten
+	Largest file (MB)	Største størrelse (MB)
+	List only	Kun liste
+	Longest duration (s)	Længste varighed (s)
+	Longest scene (s)	Længste scene (s)
+	Loudness range (LU)	Lydstyrkeområde (LU)
+	Margin (s)	Margen (s)
+	Measure only	Kun måling
+	Media Operations	Medieoperationer
+	Media inspection tool (ffprobe)	Værktøj til mediekontrol (ffprobe)
+	Minimum confidence	Mindste sikkerhed
+	Most cuts	Højeste antal klip
+	Normalize Loudness	Lydstyrkekorrektion
+	Operation	Handling
+	Operation:	Handling:
+	Output file name:	Outputfilens navn:
+	Platform	Målplatform
+	Probe	Medieoplysninger
+	Python version	Python-version
+	Quarterly review of the skill version	Kvartalsvis gennemgang af medieværktøjernes version
+	Rank by	Rangér efter
+	Refused	Afvist
+	Round to (pixels)	Afrund til (pixels)
+	Run	Kør
+	Sample rate (Hz)	Samplingfrekvens (Hz)
+	Sampled	Udtaget som stikprøve
+	Samples	Prøver
+	Seconds to examine	Sekunder at scanne
+	Segments (START-END, …)	Segmenter (START-SLUT, …)
+	Sheet width (pixels)	Bredde (px)
+	Shortest piece to keep (s)	Korteste stykke, der beholdes (s)
+	Shortest scene (s)	Korteste scene (s)
+	Shortest silence (s)	Korteste stilhed (s)
+	Shots	Optagelser
+	Silence threshold (dB)	Tærskel for stilhed (dB)
+	Skill folder	Medieværktøjernes mappe
+	Skill scripts	Medieværktøjernes scripts
+	Skill version	Medieværktøjernes version
+	Skip the loudness check	Spring lydstyrkekontrollen over
+	Speech	Tale
+	Speech aware	Taleorienteret
+	Target duration (s)	Mållængde (s)
+	Target loudness (LUFS)	Mållydstyrke (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Værktøjets svar kunne ikke læses, eller outputfilen mangler.
+	The installation has a problem.	Installationen har et problem.
+	The installation is ready.	Installationen er klar.
+	The list of operations is not available yet.	Listen over handlinger er ikke tilgængelig endnu.
+	The operation did not complete.	Handlingen blev ikke fuldført.
+	The operation failed. The source files are unchanged.	Handlingen mislykkedes. Kildefilerne er uændrede.
+	The operation took too long and was stopped.	Handlingen tog for lang tid og blev stoppet.
+	The operation used too much memory and was stopped.	Handlingen brugte for meget hukommelse og blev stoppet.
+	The operation was canceled. No output file was written.	Handlingen blev annulleret. Der blev ikke skrevet nogen outputfil.
+	The operation “{op}” has no setting “{key}”.	Handlingen "{op}" har ingen indstilling "{key}".
+	The operation “{op}” is not available.	Handlingen "{op}" er ikke tilgængelig.
+	The request could not be read.	Anmodningen kunne ikke læses.
+	The result did not pass the check. See the details.	Resultatet bestod ikke kontrollen. Se detaljerne.
+	The setting “{key}” of “{op}” has an invalid value.	Indstillingen "{key}" for "{op}" har en ugyldig værdi.
+	Tiles (columns x rows)	Felter (kolonner x rækker)
+	Time map file name	Tidskortets fil
+	True peak limit (dBTP)	Grænse for true peak (dBTP)
+	Variable frame rate guard	Beskyttelse af variabel billedhastighed
+	Waiting	Venter
+	Work folder:	Arbejdsmappe:
+	“{value}” is not a valid number for “{name}”.	"{value}" er ikke et gyldigt tal for "{name}".
