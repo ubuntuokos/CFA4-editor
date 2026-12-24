@@ -22,6 +22,7 @@ sha2 = { workspace = true }
 
 [dev-dependencies]
 cfa4-testkit = { workspace = true }
+cfa4-lineart = { workspace = true }
 cfa4-color = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-time = { workspace = true }
