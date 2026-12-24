@@ -414,7 +414,8 @@ def test_without_the_program_the_window_says_so_and_does_not_crash(app: Any) -> 
         engine = FakeEngine()
         media_ops_cli = "/nonexistent/cfa4-cli"
 
-    d = MediaOpsDialog(Win())
+    win = Win()
+    d = MediaOpsDialog(win)
     app.processEvents()
     d.cli_path = lambda: None  # type: ignore[method-assign]
     d._cli(["media-ops", "list"], lambda answer, _code, _err: d._got_catalog(answer))
@@ -450,34 +451,63 @@ def real_supports_cancel_flag() -> bool:
     return "--cancel-on-stdin" in out.stdout + out.stderr
 
 
-@pytest.mark.skipif(not real_supports_cancel_flag(), reason="no cfa4-cli with media-ops --cancel-on-stdin built")
-def test_the_real_program_lists_the_catalog_and_refuses_a_bad_request(app: Any, tmp_path: Path) -> None:
-    class Win(QtWidgets.QWidget):
-        engine = FakeEngine()
-        media_ops_cli = str(REAL)
+REAL_SCRIPT = """
+import json, os, sys, tempfile, time
+from pathlib import Path
+os.environ["QT_QPA_PLATFORM"] = "offscreen"
+from PySide6 import QtWidgets
+from cfa4_qt.media_ops_dialog import MediaOpsDialog
+from cfa4_qt.media_ops_model import Job
 
-    d = MediaOpsDialog(Win())
+app = QtWidgets.QApplication([])
+
+
+class Win(QtWidgets.QWidget):
+    class engine:
+        @staticmethod
+        def execute(*_a, **_k):
+            return 1
+
+    media_ops_cli = sys.argv[1]
+
+
+def pump(done):
     end = time.monotonic() + 30
-    while d.operation.count() < 9 and time.monotonic() < end:
+    while not done() and time.monotonic() < end:
         app.processEvents()
         time.sleep(0.01)
-    assert [d.operation.itemData(i) for i in range(d.operation.count())] == [
-        "probe", "check", "scenes", "cropdetect", "look", "loudness", "cut", "silence", "export",
-    ]  # fmt: skip
-    clip = tmp_path / "a.mov"
-    clip.write_text("x")
-    d.operation.setCurrentIndex(d.operation.findData("probe"))
-    d.add_inputs([str(clip)])
-    d.work_dir.setText(str(tmp_path))
-    request, reason = d.request()
-    assert request is not None, reason
-    request["params"] = {"codec": "x"}  # a key the catalog does not have
-    d.jobs.append(job := __import__("cfa4_qt.media_ops_model", fromlist=["Job"]).Job(op="probe", inputs=[str(clip)], output="", request=request))
-    d._add_row(job)
-    d._start(job)
-    end = time.monotonic() + 30
-    while not job.final() and time.monotonic() < end:
-        app.processEvents()
-        time.sleep(0.01)
-    assert job.state == "rejected" and job.error_kind == "unknown_param"
-    assert "Probe" in job.summary()
+
+
+win = Win()
+d = MediaOpsDialog(win)
+pump(lambda: d.operation.count() >= 9)
+names = [d.operation.itemData(i) for i in range(d.operation.count())]
+tmp = Path(tempfile.mkdtemp())
+clip = tmp / "a.mov"
+clip.write_text("x")
+d.operation.setCurrentIndex(d.operation.findData("probe"))
+d.add_inputs([str(clip)])
+d.work_dir.setText(str(tmp))
+request, reason = d.request()
+assert request is not None, reason
+request["params"] = {"codec": "x"}
+job = Job(op="probe", inputs=[str(clip)], output="", request=request)
+d.jobs.append(job)
+d._add_row(job)
+d._start(job)
+pump(job.final)
+print(json.dumps({"names": names, "state": job.state, "kind": job.error_kind, "summary": job.summary()}))
+"""
+
+
+@pytest.mark.skipif(not real_supports_cancel_flag(), reason="no cfa4-cli with media-ops --cancel-on-stdin built")
+def test_the_real_program_lists_the_catalog_and_refuses_a_bad_request() -> None:
+    """The built ``cfa4-cli`` (run in a clean interpreter): the nine operations, and a key the catalog lacks is refused."""
+    import subprocess
+
+    done = subprocess.run([sys.executable, "-c", REAL_SCRIPT, str(REAL)], capture_output=True, text=True, timeout=120, check=False)
+    assert done.returncode == 0, done.stderr
+    result = json.loads(done.stdout.strip().splitlines()[-1])
+    assert result["names"] == ["probe", "check", "scenes", "cropdetect", "look", "loudness", "cut", "silence", "export"]
+    assert result["state"] == "rejected" and result["kind"] == "unknown_param"
+    assert "Probe" in result["summary"]
