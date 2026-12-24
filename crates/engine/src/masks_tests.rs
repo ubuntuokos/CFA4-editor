@@ -167,7 +167,7 @@ struct Moving {
     info: cfa4_media::MediaInfo,
 }
 
-fn texture(u: f64, v: f64) -> f64 {
+pub(crate) fn texture(u: f64, v: f64) -> f64 {
     let s = (u * 0.21).sin() * (v * 0.17).cos() + 0.5 * ((u + v) * 0.43).sin() + 0.35 * ((u * 0.9 - v * 0.6).sin() * (v * 0.75).cos());
     let (iu, iv) = ((u / 6.0).floor() as i64, (v / 6.0).floor() as i64);
     let mut x = (iu.wrapping_mul(73_856_093) ^ iv.wrapping_mul(19_349_663)) as u64;
