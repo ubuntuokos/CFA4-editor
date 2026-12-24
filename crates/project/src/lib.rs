@@ -54,7 +54,7 @@ pub use keyframe::{Interpolation, Keyframe, Param, ParamValue};
 pub use mask::{Mask, MaskMode, MaskPath, MaskSource, MaskVertex, TrackMethod, Tracker};
 pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
-pub use narration::{Narration, VocalPitch};
+pub use narration::{Narration, NarrationCue, NarrationWord, VocalPitch};
 pub use shared::Shared;
 pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};

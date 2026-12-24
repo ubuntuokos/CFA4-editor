@@ -20,6 +20,7 @@
 use crate::normalize::{self, Lang, NormalizeError, Token};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
+use std::ops::Range;
 
 /// Maximum characters in one [`Chunk::Phonemes`]; longer sentences are split.
 pub const MAX_CHUNK_CHARS: usize = 400;
@@ -227,31 +228,45 @@ pub enum Chunk {
     },
 }
 
+/// Where one script word went in a phoneme chunk.
+#[derive(Clone, Debug, PartialEq)]
+pub struct WordSpan {
+    /// Byte range of the script it was read from (see [`crate::normalize::normalize_spans`]).
+    pub source: Range<usize>,
+    /// Char range of its phonemes in the chunk.
+    pub chars: Range<usize>,
+}
+
 /// Script → chunks: normalize, then phonemize each sentence (one
 /// [`Chunk::Phonemes`] per sentence, split when over [`MAX_CHUNK_CHARS`]).
 /// Never crashes; hostile input degrades (docs/rules/never-crash.md §0).
 pub fn phonemize(text: &str, lang: Lang, lex: &Lexicon, overrides: &Overrides) -> Result<Vec<Chunk>, NormalizeError> {
-    let tokens = normalize::normalize(text, lang)?;
+    Ok(phonemize_spans(text, lang, lex, overrides)?.into_iter().map(|(c, _)| c).collect())
+}
+
+/// [`phonemize`], with the script words of each chunk (empty for pauses).
+pub fn phonemize_spans(text: &str, lang: Lang, lex: &Lexicon, overrides: &Overrides) -> Result<Vec<(Chunk, Vec<WordSpan>)>, NormalizeError> {
+    let tokens = normalize::normalize_spans(text, lang)?;
     let overrides = bounded_overrides(overrides);
-    let mut chunks: Vec<Chunk> = Vec::new();
-    let mut sentence: Vec<Token> = Vec::new();
-    for token in tokens {
+    let mut chunks = Vec::new();
+    let mut sentence: Vec<(Token, Range<usize>)> = Vec::new();
+    for (token, span) in tokens {
         match token {
             Token::SentenceEnd => {
                 // The sentence terminator attaches to the last word as a period.
-                sentence.push(Token::Punct('.'));
+                sentence.push((Token::Punct('.'), span));
                 flush_sentence(&mut sentence, &mut chunks, lex, &overrides, lang);
             }
             Token::SentenceEndWith(c) => {
                 // `?` and `!` shape Kokoro's intonation; keep them.
-                sentence.push(Token::Punct(c));
+                sentence.push((Token::Punct(c), span));
                 flush_sentence(&mut sentence, &mut chunks, lex, &overrides, lang);
             }
             Token::Pause { millis } => {
                 flush_sentence(&mut sentence, &mut chunks, lex, &overrides, lang);
-                chunks.push(Chunk::Pause { millis });
+                chunks.push((Chunk::Pause { millis }, Vec::new()));
             }
-            other => sentence.push(other),
+            other => sentence.push((other, span)),
         }
     }
     flush_sentence(&mut sentence, &mut chunks, lex, &overrides, lang);
@@ -276,17 +291,27 @@ fn bounded_overrides(overrides: &Overrides) -> BTreeMap<String, String> {
 }
 
 /// Phonemize one buffered sentence into zero or more `Phonemes` chunks.
-fn flush_sentence(sentence: &mut Vec<Token>, chunks: &mut Vec<Chunk>, lex: &Lexicon, overrides: &BTreeMap<String, String>, lang: Lang) {
+fn flush_sentence(
+    sentence: &mut Vec<(Token, Range<usize>)>,
+    chunks: &mut Vec<(Chunk, Vec<WordSpan>)>,
+    lex: &Lexicon,
+    overrides: &BTreeMap<String, String>,
+    lang: Lang,
+) {
     let tokens = std::mem::take(sentence);
     let mut out = String::new();
-    for token in &tokens {
+    // script range → byte range in `out`
+    let mut words: Vec<(Range<usize>, Range<usize>)> = Vec::new();
+    for (token, span) in &tokens {
         match token {
             Token::Word(w) => {
                 let Some(p) = word_phonemes(w, lex, Some(overrides), lang) else { continue };
                 if !out.is_empty() {
                     out.push(' ');
                 }
+                let at = out.len();
                 out.push_str(&p);
+                words.push((span.clone(), at..out.len()));
             }
             Token::Punct(c) => {
                 if KEPT_PUNCT.contains(c) {
@@ -296,10 +321,22 @@ fn flush_sentence(sentence: &mut Vec<Token>, chunks: &mut Vec<Chunk>, lex: &Lexi
             Token::Pause { .. } | Token::SentenceEnd | Token::SentenceEndWith(_) => {}
         }
     }
-    for piece in split_long_chunk(out) {
-        if !piece.is_empty() {
-            chunks.push(Chunk::Phonemes(piece));
+    let mut from = 0;
+    for piece in split_long_chunk(out.clone()) {
+        if piece.is_empty() {
+            continue;
         }
+        // pieces are substrings of `out`, in order
+        let at = out.get(from..).and_then(|rest| rest.find(&piece)).map_or(from, |i| from + i);
+        let end = at + piece.len();
+        from = end;
+        let chars = |b: usize| out.get(at..b).map_or(0, |s| s.chars().count());
+        let inside = words
+            .iter()
+            .filter(|(_, r)| r.start < end && r.end > at)
+            .map(|(source, r)| WordSpan { source: source.clone(), chars: chars(r.start.max(at))..chars(r.end.min(end)) })
+            .collect();
+        chunks.push((Chunk::Phonemes(piece), inside));
     }
 }
 

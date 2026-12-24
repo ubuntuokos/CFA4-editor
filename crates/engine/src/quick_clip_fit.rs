@@ -116,7 +116,7 @@ fn pace_range(p: &Value) -> Result<(f64, f64)> {
 }
 
 fn at_pace(n: &Narration, text: &str, pace: f64) -> Narration {
-    Narration { text: text.to_string(), pace, speech_duration: Tick::ZERO, ..n.clone() }
+    Narration { text: text.to_string(), pace, speech_duration: Tick::ZERO, words: Vec::new(), cues: Vec::new(), ..n.clone() }
 }
 
 /// A pace rounded to thousandths (the narration settings keep a readable value).
