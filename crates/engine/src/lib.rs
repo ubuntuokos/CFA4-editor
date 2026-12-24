@@ -81,6 +81,7 @@ pub mod media_route;
 pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
+pub mod multicam_auto;
 pub mod narration;
 pub mod objects;
 pub mod objects_track;

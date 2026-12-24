@@ -6651,3 +6651,17 @@
 	GENERATING	MEMBUAT
 	ERROR	GALAT
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset memberi area gambar tersimpan dan aktif dari berkas trek gambar serta tepat satu elemen MCASubDescriptors (RDD 52 bagian 8.6, ST 429-16)
+	Automatic Switching…	Peralihan Otomatis…
+	Automatic Switching	Peralihan Otomatis
+	Separate microphones	Mikrofon terpisah
+	Transcript speakers (less accurate)	Pembicara dari transkrip (kurang akurat)
+	Wide camera:	Kamera lebar:
+	Shortest shot (s):	Shot terpendek (d):
+	Cut before speech (s):	Potong sebelum bicara (d):
+	Not a microphone	Bukan mikrofon
+	No camera	Tanpa kamera
+	None (keep the shot)	Tidak ada (pertahankan shot)
+	The multi-camera source has no transcript with speakers.	Sumber multikamera tidak memiliki transkrip dengan pembicara.
+	Starts on {camera}	Mulai dari {camera}
+	No cuts: nobody speaks long enough to switch.	Tidak ada potongan: tidak ada yang bicara cukup lama untuk beralih.
+	{n} cut(s)	{n} potongan

@@ -6637,3 +6637,17 @@
 	GENERATING	생성 중
 	ERROR	오류
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 영상 트랙 파일의 저장 영역과 활성 영역, 그리고 정확히 하나의 MCASubDescriptors 요소를 제공합니다(RDD 52 8.6절, ST 429-16)
+	Automatic Switching…	자동 전환…
+	Automatic Switching	자동 전환
+	Separate microphones	개별 마이크
+	Transcript speakers (less accurate)	자막 기록의 화자(정확도 낮음)
+	Wide camera:	와이드 카메라:
+	Shortest shot (s):	가장 짧은 샷(초):
+	Cut before speech (s):	발화 전 컷(초):
+	Not a microphone	마이크 아님
+	No camera	카메라 없음
+	None (keep the shot)	없음(샷 유지)
+	The multi-camera source has no transcript with speakers.	멀티 카메라 소스에 화자가 있는 자막 기록이 없습니다.
+	Starts on {camera}	{camera}에서 시작
+	No cuts: nobody speaks long enough to switch.	컷 없음: 전환할 만큼 오래 말하는 사람이 없습니다.
+	{n} cut(s)	컷 {n}개

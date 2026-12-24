@@ -6645,3 +6645,17 @@ export.summary	Low	matala
 	GENERATING	LUODAAN
 	ERROR	VIRHE
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset antaa kuvaraitatiedoston tallennetun ja aktiivisen kuva-alueen sekä täsmälleen yhden MCASubDescriptors-elementin (RDD 52, kohta 8.6, ST 429-16)
+	Automatic Switching…	Automaattinen vaihto…
+	Automatic Switching	Automaattinen vaihto
+	Separate microphones	Erilliset mikrofonit
+	Transcript speakers (less accurate)	Puhujat litteroinnista (epätarkempi)
+	Wide camera:	Laajakuvakamera:
+	Shortest shot (s):	Lyhin otos (s):
+	Cut before speech (s):	Leikkaus ennen puhetta (s):
+	Not a microphone	Ei mikrofoni
+	No camera	Ei kameraa
+	None (keep the shot)	Ei mitään (pidä otos)
+	The multi-camera source has no transcript with speakers.	Monikameralähteessä ei ole litterointia, jossa on puhujat.
+	Starts on {camera}	Alkaa kamerasta {camera}
+	No cuts: nobody speaks long enough to switch.	Ei leikkauksia: kukaan ei puhu tarpeeksi pitkään vaihtoa varten.
+	{n} cut(s)	{n} leikkaus(ta)

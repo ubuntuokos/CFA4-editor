@@ -6643,3 +6643,17 @@ export.summary	Low	nízká
 	GENERATING	GENEROVÁNÍ
 	ERROR	CHYBA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí uloženou a aktivní oblast obrazu souboru obrazové stopy a právě jeden prvek MCASubDescriptors (RDD 52, oddíl 8.6, ST 429-16)
+	Automatic Switching…	Automatické přepínání…
+	Automatic Switching	Automatické přepínání
+	Separate microphones	Samostatné mikrofony
+	Transcript speakers (less accurate)	Mluvčí z přepisu (méně přesné)
+	Wide camera:	Celková kamera:
+	Shortest shot (s):	Nejkratší záběr (s):
+	Cut before speech (s):	Střih před řečí (s):
+	Not a microphone	Není mikrofon
+	No camera	Žádná kamera
+	None (keep the shot)	Žádná (ponechat záběr)
+	The multi-camera source has no transcript with speakers.	Zdroj z více kamer nemá přepis s mluvčími.
+	Starts on {camera}	Začíná na {camera}
+	No cuts: nobody speaks long enough to switch.	Žádné střihy: nikdo nemluví dost dlouho na přepnutí.
+	{n} cut(s)	{n} střih(ů)

@@ -6645,3 +6645,17 @@ export.summary	Low	lav
 	GENERATING	GENERERER
 	ERROR	FEJL
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset angiver det lagrede og det aktive billedområde for billedsporfilen og netop ét MCASubDescriptors-element (RDD 52, afsnit 8.6, ST 429-16)
+	Automatic Switching…	Automatisk skift…
+	Automatic Switching	Automatisk skift
+	Separate microphones	Separate mikrofoner
+	Transcript speakers (less accurate)	Talere fra udskriften (mindre nøjagtigt)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Korteste indstilling (s):
+	Cut before speech (s):	Klip før tale (s):
+	Not a microphone	Ikke en mikrofon
+	No camera	Intet kamera
+	None (keep the shot)	Ingen (behold indstillingen)
+	The multi-camera source has no transcript with speakers.	Multikamerakilden har ingen udskrift med talere.
+	Starts on {camera}	Starter på {camera}
+	No cuts: nobody speaks long enough to switch.	Ingen klip: ingen taler længe nok til at skifte.
+	{n} cut(s)	{n} klip

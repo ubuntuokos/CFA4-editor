@@ -6650,3 +6650,17 @@
 	GENERATING	GENERANDO
 	ERROR	ERROR
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	El CompositionMetadataAsset indica el área de imagen almacenada y activa del archivo de imagen y exactamente un elemento MCASubDescriptors (RDD 52, sección 8.6, ST 429-16)
+	Automatic Switching…	Cambio automático…
+	Automatic Switching	Cambio automático
+	Separate microphones	Micrófonos separados
+	Transcript speakers (less accurate)	Hablantes de la transcripción (menos preciso)
+	Wide camera:	Cámara general:
+	Shortest shot (s):	Plano más corto (s):
+	Cut before speech (s):	Corte antes del habla (s):
+	Not a microphone	No es un micrófono
+	No camera	Sin cámara
+	None (keep the shot)	Ninguna (mantener el plano)
+	The multi-camera source has no transcript with speakers.	La fuente multicámara no tiene transcripción con hablantes.
+	Starts on {camera}	Empieza en {camera}
+	No cuts: nobody speaks long enough to switch.	Sin cortes: nadie habla lo suficiente para cambiar.
+	{n} cut(s)	{n} corte(s)

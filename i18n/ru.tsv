@@ -6626,3 +6626,17 @@
 	GENERATING	ГЕНЕРАЦИЯ
 	ERROR	ОШИБКА
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset задаёт сохранённую и активную область изображения файла видеодорожки и ровно один элемент MCASubDescriptors (RDD 52, раздел 8.6, ST 429-16)
+	Automatic Switching…	Автоматическое переключение…
+	Automatic Switching	Автоматическое переключение
+	Separate microphones	Отдельные микрофоны
+	Transcript speakers (less accurate)	Говорящие из расшифровки (менее точно)
+	Wide camera:	Камера общего плана:
+	Shortest shot (s):	Самый короткий план (с):
+	Cut before speech (s):	Склейка до начала речи (с):
+	Not a microphone	Не микрофон
+	No camera	Без камеры
+	None (keep the shot)	Нет (оставить план)
+	The multi-camera source has no transcript with speakers.	В многокамерном источнике нет расшифровки с говорящими.
+	Starts on {camera}	Начинается с {camera}
+	No cuts: nobody speaks long enough to switch.	Склеек нет: никто не говорит достаточно долго для переключения.
+	{n} cut(s)	Склеек: {n}

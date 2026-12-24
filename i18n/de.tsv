@@ -6650,3 +6650,17 @@
 	GENERATING	GENERIERUNG
 	ERROR	FEHLER
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Das CompositionMetadataAsset gibt den gespeicherten und den aktiven Bildbereich der Bild-Track-Datei an und enthält genau ein MCASubDescriptors-Element (RDD 52, Abschnitt 8.6, ST 429-16)
+	Automatic Switching…	Automatisches Umschalten…
+	Automatic Switching	Automatisches Umschalten
+	Separate microphones	Getrennte Mikrofone
+	Transcript speakers (less accurate)	Sprecher aus dem Transkript (ungenauer)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Kürzeste Einstellung (s):
+	Cut before speech (s):	Schnitt vor dem Sprechen (s):
+	Not a microphone	Kein Mikrofon
+	No camera	Keine Kamera
+	None (keep the shot)	Keine (Einstellung behalten)
+	The multi-camera source has no transcript with speakers.	Die Multikameraquelle hat kein Transkript mit Sprechern.
+	Starts on {camera}	Beginnt mit {camera}
+	No cuts: nobody speaks long enough to switch.	Keine Schnitte: Niemand spricht lange genug zum Umschalten.
+	{n} cut(s)	{n} Schnitt(e)

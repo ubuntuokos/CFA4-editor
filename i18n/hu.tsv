@@ -6877,3 +6877,17 @@ gesture.error	{key} is required	{key} megadása kötelező
 	GENERATING	GENERÁL
 	ERROR	HIBA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	A CompositionMetadataAsset megadja a képsávfájl tárolt és aktív képterületét, valamint pontosan egy MCASubDescriptors elemet (RDD 52, 8.6. szakasz, ST 429-16)
+	Automatic Switching…	Automatikus váltás…
+	Automatic Switching	Automatikus váltás
+	Separate microphones	Külön mikrofonok
+	Transcript speakers (less accurate)	Beszélők az átiratból (pontatlanabb)
+	Wide camera:	Totálkamera:
+	Shortest shot (s):	Legrövidebb beállítás (mp):
+	Cut before speech (s):	Vágás a megszólalás előtt (mp):
+	Not a microphone	Nem mikrofon
+	No camera	Nincs kamera
+	None (keep the shot)	Nincs (marad a beállítás)
+	The multi-camera source has no transcript with speakers.	A multikamerás forrásnak nincs beszélőket tartalmazó átirata.
+	Starts on {camera}	Kezdő kamera: {camera}
+	No cuts: nobody speaks long enough to switch.	Nincs vágás: senki sem beszél elég hosszan a váltáshoz.
+	{n} cut(s)	{n} vágás

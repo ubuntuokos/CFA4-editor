@@ -699,7 +699,7 @@ pub fn multicam_clip_at(s: &Session, t: Tick) -> Option<(TrackId, TrackItem)> {
 }
 
 /// Resolve `camera` (1-based, shown order) or `angle` (0-based) for the source of `clip`.
-fn angle_p(s: &Session, p: &Value, source: ItemId, cmd: &str) -> Result<u32> {
+pub(crate) fn angle_p(s: &Session, p: &Value, source: ItemId, cmd: &str) -> Result<u32> {
     let q = s.project.sequence(source).ok_or_else(|| bad(cmd, "not a multi-camera clip"))?;
     let cams = q.cameras();
     if let Some(a) = u64_p(p, "angle") {
@@ -767,7 +767,7 @@ fn has_nested_selection(s: &Session) -> std::result::Result<(), String> {
 
 /// Clip ▸ Multi-Camera ▸ Flatten: the selection (with its linked clips) holds an enabled
 /// multi-camera clip, as [`flatten`] needs.
-fn has_multicam_selection(s: &Session) -> std::result::Result<(), String> {
+pub(crate) fn has_multicam_selection(s: &Session) -> std::result::Result<(), String> {
     has_selection(s)?;
     let q = s.active_sequence().ok_or("no sequence")?;
     let multicam = with_links(s, &s.state.selection).iter().any(|c| q.find_item(*c).is_some_and(|(_, i)| i.multicam.is_some_and(|m| m.enabled)));
