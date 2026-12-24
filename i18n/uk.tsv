@@ -408,6 +408,8 @@
 	Color Management · {n} item	Керування кольором · {n} елемент
 	Color Management · {n} items	Керування кольором · {n} елементів
 	Media colour space (from file metadata): {detected}	Колірний простір медіа (з метаданих файлу): {detected}
+	Camera metadata ({source}) suggests: {space}	Метадані камери ({source}) пропонують: {space}
+	Use suggested colour space	Використати запропонований колірний простір
 	Override media colour space:	Перевизначити колірний простір медіа:
 	Use file metadata	Використовувати метадані файлу
 	Sequence Color Management	Керування кольором секвенції

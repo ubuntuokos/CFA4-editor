@@ -391,6 +391,8 @@
 	Color Management · {n} item	Manajemen Warna · {n} item
 	Color Management · {n} items	Manajemen Warna · {n} item
 	Media colour space (from file metadata): {detected}	Ruang warna media (dari metadata berkas): {detected}
+	Camera metadata ({source}) suggests: {space}	Metadata kamera ({source}) menyarankan: {space}
+	Use suggested colour space	Gunakan ruang warna yang disarankan
 	Override media colour space:	Timpa ruang warna media:
 	Use file metadata	Gunakan metadata berkas
 	Sequence Color Management	Manajemen Warna Sekuens

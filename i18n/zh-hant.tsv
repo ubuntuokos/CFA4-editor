@@ -1016,6 +1016,8 @@
 	Color Management · {n} item	色彩管理 · {n} 項
 	Color Management · {n} items	色彩管理 · {n} 項
 	Media colour space (from file metadata): {detected}	媒體色彩空間（來自檔案後設資料）：{detected}
+	Camera metadata ({source}) suggests: {space}	攝影機中繼資料（{source}）建議：{space}
+	Use suggested colour space	使用建議的色彩空間
 	Override media colour space:	覆蓋媒體色彩空間：
 	Decode Auro-3D height channels	解碼 Auro-3D 高度聲道
 	Off: the file plays its own channels, as without an Auro-3D decoder.	關：檔案播放自身的聲道，與沒有 Auro-3D 解碼器時相同。

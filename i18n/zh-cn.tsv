@@ -379,6 +379,8 @@
 	Color Management · {n} item	色彩管理 · {n} 项
 	Color Management · {n} items	色彩管理 · {n} 项
 	Media colour space (from file metadata): {detected}	媒体色彩空间（来自文件元数据）：{detected}
+	Camera metadata ({source}) suggests: {space}	摄像机元数据（{source}）建议：{space}
+	Use suggested colour space	使用建议的色彩空间
 	Override media colour space:	覆盖媒体色彩空间：
 	Use file metadata	使用文件元数据
 	Sequence Color Management	序列色彩管理

@@ -195,6 +195,38 @@ fn interpret_footage_and_sequence_colour_settings() {
     assert!(s.execute("sequence.colorSettings", json!({"workingSpace": "xyz"})).is_err());
 }
 
+/// Camera metadata (Sony NonRealTimeMeta) is offered by `media.colorInfo`, changes nothing by
+/// itself, and accepting it is one Interpret Footage undo step.
+#[test]
+fn camera_log_metadata_is_suggested_and_not_applied() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    let item = s.active_sequence().unwrap().find_item(clip).unwrap().1.item;
+    let xml = br#"<NonRealTimeMeta><AcquisitionRecord><Group name="CameraUnitMetadata"><Item name="CaptureGammaEquation" value="s-log3-cine"/><Item name="CaptureColorPrimaries" value="s-gamut3-cine"/></Group></AcquisitionRecord></NonRealTimeMeta>"#;
+    let boxed = |kind: &[u8; 4], payload: &[u8]| [&((payload.len() + 8) as u32).to_be_bytes()[..], kind, payload].concat();
+    let hdlr = boxed(b"hdlr", &[&[0u8; 8][..], b"nrtm", &[0u8; 13]].concat());
+    let meta = [&[0u8; 4][..], &hdlr, &boxed(b"xml ", &[&[0u8; 4][..], xml].concat())].concat();
+    let path = tmp("camera-log.mp4");
+    std::fs::write(&path, [boxed(b"ftyp", b"XAVC\0\0\0\0mp42"), boxed(b"meta", &meta)].concat()).unwrap();
+    // nothing to suggest for the demo's own footage
+    assert!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["suggestion"].is_null());
+    s.edit("test media", |pr, _| {
+        if let Some(cfa4_project::ItemKind::Media(m)) = pr.item_mut(item).map(|i| &mut i.kind) {
+            m.media = cfa4_project::MediaRef::File { path: path.clone() };
+        }
+        Ok(())
+    })
+    .unwrap();
+    let info = s.execute("media.colorInfo", json!({"item": item.0})).unwrap();
+    assert_eq!(info["suggestion"]["colorSpace"], "slog3-sgamut3cine", "{info}");
+    assert_eq!(info["suggestion"]["source"], "Sony NonRealTimeMeta");
+    assert!(info["override"].is_null() && info["effective"] == info["detected"], "not applied: {info}");
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": info["suggestion"]["colorSpace"]})).unwrap();
+    assert_eq!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["effective"], "slog3-sgamut3cine");
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["override"].is_null());
+}
+
 /// RED Log3G10 / REDWideGamutRGB (REDCINE-X exports, #252): offered in the colour space list,
 /// interpretable, rendered as tone-mapped log, and as a built-in camera conversion LUT.
 #[test]

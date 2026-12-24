@@ -1091,6 +1091,8 @@
 	Color Management · {n} item	Värinhallinta · {n} kohde
 	Color Management · {n} items	Värinhallinta · {n} kohdetta
 	Media colour space (from file metadata): {detected}	Median väriavaruus (tiedoston metatiedoista): {detected}
+	Camera metadata ({source}) suggests: {space}	Kameran metatiedot ({source}) ehdottavat: {space}
+	Use suggested colour space	Käytä ehdotettua väriavaruutta
 	Override media colour space:	Ohita median väriavaruus:
 	Decode Auro-3D height channels	Pura Auro-3D-korkeuskanavat
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Pois: tiedosto toistaa omat kanavansa kuten ilman Auro-3D-dekooderia.

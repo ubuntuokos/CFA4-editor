@@ -1197,6 +1197,8 @@
 	Color Management · {n} item	Spalvų valdymas · {n} elementas
 	Color Management · {n} items	Spalvų valdymas · {n} elementai
 	Media colour space (from file metadata): {detected}	Medijos spalvų erdvė (iš failo metaduomenų): {detected}
+	Camera metadata ({source}) suggests: {space}	Kameros metaduomenys ({source}) siūlo: {space}
+	Use suggested colour space	Naudoti siūlomą spalvų erdvę
 	Override media colour space:	Nepaisyti medijos spalvų erdvės:
 	Decode Auro-3D height channels	Dekoduoti Auro-3D aukščio kanalus
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Išjungta: failas leidžia savo kanalus, kaip be Auro-3D dekoderio.

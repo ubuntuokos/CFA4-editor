@@ -418,6 +418,8 @@
 	Color Management · {n} item	Farbmanagement · {n} Element
 	Color Management · {n} items	Farbmanagement · {n} Elemente
 	Media colour space (from file metadata): {detected}	Farbraum des Mediums (aus den Datei-Metadaten): {detected}
+	Camera metadata ({source}) suggests: {space}	Kamera-Metadaten ({source}) schlagen vor: {space}
+	Use suggested colour space	Vorgeschlagenen Farbraum verwenden
 	Override media colour space:	Farbraum des Mediums überschreiben:
 	Use file metadata	Datei-Metadaten verwenden
 	Sequence Color Management	Farbmanagement der Sequenz

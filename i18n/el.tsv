@@ -1035,6 +1035,8 @@
 	Color Management · {n} item	Διαχείριση χρωμάτων · {n} στοιχείο
 	Color Management · {n} items	Διαχείριση χρωμάτων · {n} στοιχεία
 	Media colour space (from file metadata): {detected}	Χρωματικός χώρος πολυμέσων (από τα μεταδεδομένα του αρχείου): {detected}
+	Camera metadata ({source}) suggests: {space}	Τα μεταδεδομένα της κάμερας ({source}) προτείνουν: {space}
+	Use suggested colour space	Χρήση του προτεινόμενου χρωματικού χώρου
 	Override media colour space:	Παράκαμψη χρωματικού χώρου πολυμέσων:
 	Decode Auro-3D height channels	Αποκωδικοποίηση καναλιών ύψους Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Ανενεργό: το αρχείο αναπαράγει τα δικά του κανάλια, όπως χωρίς αποκωδικοποιητή Auro-3D.

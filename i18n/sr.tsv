@@ -1043,6 +1043,8 @@
 	Color Management · {n} item	Управљање бојама · {n} ставка
 	Color Management · {n} items	Управљање бојама · {n} ставки
 	Media colour space (from file metadata): {detected}	Простор боја медија (из метаподатака датотеке): {detected}
+	Camera metadata ({source}) suggests: {space}	Метаподаци камере ({source}) предлажу: {space}
+	Use suggested colour space	Користи предложени простор боја
 	Override media colour space:	Замени простор боја медија:
 	Decode Auro-3D height channels	Декодирај Auro-3D висинске канале
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Искључено: датотека репродукује сопствене канале, као без Auro-3D декодера.

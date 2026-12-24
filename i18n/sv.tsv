@@ -1072,6 +1072,8 @@
 	Color Management · {n} item	Färghantering · {n} objekt
 	Color Management · {n} items	Färghantering · {n} objekt
 	Media colour space (from file metadata): {detected}	Mediets färgrymd (från filens metadata): {detected}
+	Camera metadata ({source}) suggests: {space}	Kamerans metadata ({source}) föreslår: {space}
+	Use suggested colour space	Använd den föreslagna färgrymden
 	Override media colour space:	Åsidosätt mediets färgrymd:
 	Decode Auro-3D height channels	Avkoda Auro-3D-höjdkanaler
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Av: filen spelar sina egna kanaler, som utan en Auro-3D-avkodare.

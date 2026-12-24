@@ -1691,6 +1691,13 @@
   },
   {
    "class": "colour",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "camera_meta.rs",
+   "name": "CameraColor"
+  },
+  {
+   "class": "colour",
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "lib.rs",
@@ -10400,6 +10407,11 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "Transfer",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "clf_broadcast",
    "to": "cfa4-color"
   },
@@ -10420,6 +10432,11 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "camera_meta",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "ClipId",
    "to": "cfa4-project"
   },
@@ -10436,6 +10453,11 @@
   {
    "from": "cfa4-engine/color.rs",
    "item": "MAX_PIXEL_ASPECT",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
+   "item": "MediaClip",
    "to": "cfa4-project"
   },
   {
@@ -16217,6 +16239,11 @@
    "from": "cfa4-media/cache.rs",
    "item": "VideoFrame",
    "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-media/camera_meta.rs",
+   "item": "ColorSpace",
+   "to": "cfa4-color"
   },
   {
    "from": "cfa4-media/cancel.rs",

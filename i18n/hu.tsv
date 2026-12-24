@@ -1270,6 +1270,8 @@
 	Color Management · {n} item	Színkezelés · {n} elem
 	Color Management · {n} items	Színkezelés · {n} elem
 	Media colour space (from file metadata): {detected}	Média színtere (a fájl metaadataiból): {detected}
+	Camera metadata ({source}) suggests: {space}	A kamera metaadata ({source}) szerint: {space}
+	Use suggested colour space	A javasolt színtér használata
 	Override media colour space:	Média színterének felülírása:
 	Decode Auro-3D height channels	Auro-3D magassági csatornák dekódolása
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Kikapcsolva a fájl saját csatornái szólnak, mint Auro-3D dekóder nélkül.

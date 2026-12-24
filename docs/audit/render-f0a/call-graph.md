@@ -222,11 +222,11 @@ graph LR
 | `cfa4-engine/cloner.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/cloner.rs` | `cfa4-project` | `ClipId`, `Track`, `TrackId`, `TrackItem` |
 | `cfa4-engine/cloner.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
-| `cfa4-engine/color.rs` | `cfa4-color` | `ColorSpace`, `clf_broadcast` |
+| `cfa4-engine/color.rs` | `cfa4-color` | `ColorSpace`, `Transfer`, `clf_broadcast` |
 | `cfa4-engine/color.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/color.rs` | `cfa4-geom` | `Vec2` |
-| `cfa4-engine/color.rs` | `cfa4-media` | `AudioStreamInfo` |
-| `cfa4-engine/color.rs` | `cfa4-project` | `ClipId`, `DnxConventions`, `MAX_LUT_TEXT_BYTES`, `MAX_PIXEL_ASPECT`, `MediaRef`, `Param`, `TrackItem`, `checked_par` |
+| `cfa4-engine/color.rs` | `cfa4-media` | `AudioStreamInfo`, `camera_meta` |
+| `cfa4-engine/color.rs` | `cfa4-project` | `ClipId`, `DnxConventions`, `MAX_LUT_TEXT_BYTES`, `MAX_PIXEL_ASPECT`, `MediaClip`, `MediaRef`, `Param`, `TrackItem`, `checked_par` |
 | `cfa4-engine/color.rs` | `cfa4-render` | `RenderOptions`, `color_match`, `colorman`, `lumetri_presets`, `luts`, `render_clip`, `render_sequence` |
 | `cfa4-engine/color.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/commands.rs` | `cfa4-color` | `WorkingSpace`, `parse_hex`, `to_hex` |
@@ -722,6 +722,7 @@ graph LR
 | `cfa4-media/animated.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-media/auro.rs` | `cfa4-time` | `Tick` |
 | `cfa4-media/cache.rs` | `cfa4-frame` | `VideoFrame` |
+| `cfa4-media/camera_meta.rs` | `cfa4-color` | `ColorSpace` |
 | `cfa4-media/cancel.rs` | `cfa4-time` | `Tick` |
 | `cfa4-media/dpx.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-media/dpx.rs` | `cfa4-frame` | `Chroma`, `default_matrix` |
@@ -1236,7 +1237,7 @@ A többi 913 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (31)
+### Szín (32)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1264,6 +1265,7 @@ A többi 913 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-gpu` | `transfer/mod.rs` | enum | `TransferError` |
 | `cfa4-gpu` | `transfer/mod.rs` | struct | `TransferReport` |
 | `cfa4-gpu` | `transfer/mod.rs` | struct | `TransferRequest` |
+| `cfa4-media` | `camera_meta.rs` | struct | `CameraColor` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 | `cfa4-qc` | `target.rs` | struct | `ColorTarget` |
 | `cfa4-render` | `luts.rs` | enum | `LutKind` |

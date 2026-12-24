@@ -1006,6 +1006,8 @@
 	Color Management · {n} item	Zarządzanie kolorami · elementy: {n}
 	Color Management · {n} items	Zarządzanie kolorami · elementy: {n}
 	Media colour space (from file metadata): {detected}	Przestrzeń kolorów multimediów (z metadanych pliku): {detected}
+	Camera metadata ({source}) suggests: {space}	Metadane kamery ({source}) sugerują: {space}
+	Use suggested colour space	Użyj sugerowanej przestrzeni barw
 	Override media colour space:	Zastąp przestrzeń kolorów multimediów:
 	Decode Auro-3D height channels	Dekoduj kanały wysokości Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Wył.: plik odtwarza własne kanały, jak bez dekodera Auro-3D.
