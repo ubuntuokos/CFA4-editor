@@ -1,0 +1,9 @@
+# Audio sync report and clock drift correction (Synchronize, Merge Clips, Multi-Camera).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Apply Anyway
+Correct clock drift (changes clip speed)
+{name}: offset {seconds} s, reliable match
+{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.
+{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min
+{name}: the drift is not constant (around {times} s), so it is not corrected automatically
+Analyzing audio…

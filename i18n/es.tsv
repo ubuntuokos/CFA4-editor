@@ -1062,7 +1062,6 @@
 	Size	Tamaño
 	Corner Radius	Radio de esquina
 	Polygon Sides	Lados del polígono
-	Trim Path	Recortar trazados
 	Fill	Relleno
 	Stroke	Trazo
 	Stroke 2	Trazo 2
@@ -1501,6 +1500,7 @@
 	Clear Muddiness	Eliminar turbiedad
 	Client	Cliente
 	Clip	Clip
+	Cloner…	Clonador…
 	Clip Level	Nivel del clip
 	Clipping	Recorte
 	Clock Wipe	Barrido de reloj
@@ -2819,6 +2819,7 @@
 	Placement:	Ubicación:
 	Sequentially	Secuencialmente
 	At Unnumbered Markers	En marcadores sin numerar
+	At Beat Markers	En marcadores de ritmo
 	Method:	Método:
 	Insert Edit	Edición de inserción
 	Overwrite Edit	Edición de sobrescritura
@@ -4838,6 +4839,7 @@
 	Filter messages	Filtrar mensajes
 	Idle	Inactivo
 	Kernel dropped: {count}	Descartados por el núcleo: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Retroalimentación enviada: {sent} enviados, {dropped} descartados, {offline} sin dispositivo, {errors} errores, {unsupported} no admitidos
 	Learn Assignments…	Aprender asignaciones…
 	Load profile	Cargar perfil
 	MIDI Monitor…	Monitor MIDI…
@@ -6645,8 +6647,119 @@
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Una lista de investigación, no una lista de compatibilidad. CFA4 no instala ningún controlador: conserve el que su sistema ya usa.
 	The driver catalog could not be read.	No se pudo leer el catálogo de controladores.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	El CompositionMetadataAsset indica el DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 y da una MainSoundConfiguration válida (RDD 52, sección 8.6, ST 429-16)
-	Cloner…	Clonador…
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSCRIPCIÓN
 	GENERATING	GENERANDO
 	ERROR	ERROR
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	El CompositionMetadataAsset indica el área de imagen almacenada y activa del archivo de imagen y exactamente un elemento MCASubDescriptors (RDD 52, sección 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantes
+	Hook	Gancho
+	Call to action	Llamada a la acción
+	Narrator	Narrador
+	Add Variant	Añadir variante
+	Remove Variant	Quitar variante
+	Queue for export	Poner en cola de exportación
+	Make Variants	Crear variantes
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Cada fila se convierte en su propia secuencia de este clip: los medios se comparten, solo las diferencias son nuevas
+	The quick clip's sound	El sonido del clip rápido
+	Same aspect	Misma relación de aspecto
+	Making variants…	Creando variantes…
+	{count} variants made	{count} variantes creadas
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Rellena al menos una fila: un gancho, una llamada a la acción, un narrador, un idioma o una relación de aspecto
+	Quick Clip Variants	Variantes del clip rápido
+	UI Font Size	Tamaño de fuente de la interfaz
+	Not recommended on this machine.	No se recomienda en este equipo.
+	Preparation needed.	Se necesita preparación.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	El módulo VRAMShare está cargado, pero la copia entre las tarjetas no está verificada: ejecute la prueba de copia de la guía.
+	Cannot be determined: some data cannot be read.	No se puede determinar: no se pueden leer algunos datos.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Las dos tarjetas están en dos procesadores distintos, por lo que una copia directa puede ser más lenta que pasar por la memoria del sistema. Con el equipo apagado, coloque ambas tarjetas en ranuras del mismo procesador.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Ambas tarjetas están detrás del chipset, donde las copias pueden perderse sin ningún error. Coloque al menos una tarjeta en una ranura conectada al procesador.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	La ventana de memoria (BAR1) es pequeña, así que solo se pueden compartir búferes pequeños. Active Above 4G Decoding y Resizable BAR en la BIOS, o consulte la guía.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot está activado, por lo que un módulo compilado localmente no se puede cargar salvo que lo firme con su propia clave.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	El IOMMU está traduciendo direcciones: la guía necesita la opción del kernel iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Esta rama del controlador NVIDIA no es compatible (compatibles: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	El módulo VRAMShare no está cargado.
+	Processor of each card	Procesador de cada tarjeta
+	Slot wiring	Cableado de la ranura
+	Memory window (BAR1)	Ventana de memoria (BAR1)
+	NVIDIA driver version	Versión del controlador NVIDIA
+	VRAMShare module	Módulo VRAMShare
+	Not readable: {items}	No se puede leer: {items}
+	You do not have to do anything: data moves between the cards through system memory.	No tiene que hacer nada: los datos pasan entre las tarjetas por la memoria del sistema.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Ninguna función de CFA4 usa todavía VRAMShare. Instalarlo solo ayuda a sus propios programas (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Si sus tarjetas admiten CUDA P2P (compruébelo con nvidia-smi topo -p2p r), úselo en lugar de VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Advertencia: VRAMShare es experimental. Sustituye un módulo del kernel de NVIDIA por uno recompilado. La sesión gráfica se detiene durante el cambio, un fallo del controlador o del kernel puede detener el equipo y perder datos, y no se garantiza la compatibilidad con su par de tarjetas.
+	Setup guide of the VRAMShare project ({version})	Guía de instalación del proyecto VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Memoria compartida entre tarjetas gráficas (VRAMShare)
+	Apply Anyway	Aplicar de todos modos
+	Correct clock drift (changes clip speed)	Corregir la deriva del reloj (cambia la velocidad del clip)
+	{name}: offset {seconds} s, reliable match	{name}: desfase {seconds} s, coincidencia fiable
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: desfase {seconds} s, coincidencia poco fiable. Compruébela o use marcadores o puntos de entrada.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
+	Analyzing audio…	Analizando audio…
+	Insert the selected words at the playhead	Insertar las palabras seleccionadas en el cabezal de reproducción
+	Overwrite with the selected words at the playhead	Sobrescribir con las palabras seleccionadas en el cabezal de reproducción
+	Show Source Transcript (Shift+Z)	Mostrar la transcripción de origen (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Un subclip se inserta entero. Abra su clip maestro para elegir palabras.
+	Transcribe clip	Transcribir clip
+	Open a clip in the Source monitor to see its transcript.	Abra un clip en el monitor de origen para ver su transcripción.
+	Copy Keyframes	Copiar fotogramas clave
+	Paste Keyframes	Pegar fotogramas clave
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, omitidos: {skipped} (ya existen), rechazados: {failed}
+	Changed by hand	Modificado a mano
+	Back to Template Value	Volver al valor de la plantilla
+	Changed by hand: {count}	Modificado a mano: {count}
+	Update From Template	Actualizar desde la plantilla
+	Reset to Template Value	Restablecer al valor de la plantilla
+	Apply New Version	Aplicar la nueva versión
+	Hand-changed values kept: {count}	Valores modificados a mano conservados: {count}
+	Track Plane	Seguir plano
+	Track plane backward and apply	Seguir el plano hacia atrás y aplicar
+	Track plane forward and apply	Seguir el plano hacia delante y aplicar
+	Tracking {done}/{total}	Siguiendo {done}/{total}
+	Plane applied	Plano aplicado
+	External source: {summary}	Fuente externa: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisión {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisión {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Palabra por palabra
+	Pop	Aparición
+	No reveal	Sin revelado
+	Yellow badge	Etiqueta amarilla
+	White bubble	Bocadillo blanco
+	Outlined text	Texto con contorno
+	In the center	En el centro
+	Near the top	Cerca de arriba
+	Near the bottom	Cerca de abajo
+	Reveals and Stickers	Revelados y pegatinas
+	Start on the beat	Empezar en el tiempo
+	Reveal Texts	Revelar textos
+	Sticker text, e.g. NEW!	Texto de la pegatina, p. ej. ¡NUEVO!
+	Add Sticker	Añadir pegatina
+	{count} texts revealed	{count} textos revelados
+	Quick Clip Reveal	Revelado del clip rápido
+	Quick Clip Sticker	Pegatina del clip rápido
+	Render previews automatically when idle	Renderizar previsualizaciones automáticamente en inactividad
+	Idle time before automatic rendering	Tiempo de inactividad antes del renderizado automático
+	Disk limit for automatic previews	Límite de disco para previsualizaciones automáticas
+	live data	datos en directo
+	Data Source…	Fuente de datos…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Rellenar las propiedades del cue gráfico seleccionado desde un archivo CSV o JSON
+	Data row	Fila de datos
+	Data files (*.csv *.json)	Archivos de datos (*.csv *.json)
+	Data Source	Fuente de datos
+	A change of the file also changes the picture on air	Un cambio en el archivo cambia también la imagen en emisión
+	Data file	Archivo de datos
+	Only a graphic made from a template can take data.	Solo un gráfico creado a partir de una plantilla puede recibir datos.
+	Bind Graphic Data	Vincular datos al gráfico
+	Read Graphic Data	Leer datos del gráfico
+	Review Notes	Notas de revisión
+	Add Review Note	Añadir nota de revisión
+	List Review Notes	Listar notas de revisión
+	Remove Review Note	Quitar nota de revisión
+	Write a note for this range…	Escribe una nota para este intervalo…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	No hay notas de revisión. Una nota corresponde al intervalo de entrada/salida o al fotograma del cabezal de reproducción.
+	Review notes are not saved with the project.	Las notas de revisión no se guardan con el proyecto.
+	{note} (changed since the note was made)	{note} (ha cambiado desde que se creó la nota)

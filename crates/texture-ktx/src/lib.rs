@@ -13,6 +13,9 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod quality;
+pub mod route;
+
 use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::io::Read;
@@ -250,6 +253,8 @@ impl KtxBackend {
         manifest.payload_hash = first.payload_hash.clone();
         manifest.textures = textures;
         manifest.quality_metrics.payload_bytes = Some(total);
+        // no fallback variant is written by this backend, so the package is the payload
+        manifest.quality_metrics.package_bytes = Some(total);
         manifest.provenance.tool = format!("cfa4-texture-ktx {}", env!("CARGO_PKG_VERSION"));
         manifest.validate().map_err(|e| invalid(format!("the assembled manifest is invalid: {e}")))?;
         Ok(manifest)
@@ -299,6 +304,77 @@ impl CompressionBackend for KtxBackend {
         let staging = Staging::new(dir).map_err(host_error)?;
         let checked = self.worker.validate(payload, &staging).map_err(host_error)?;
         Ok(ValidationReport { payload_hash_ok: hash_ok, decodes: checked.valid, notes: checked.messages })
+    }
+}
+
+/// The whole of a regular file, at most `max` bytes.
+fn read_bounded(path: &Path, max: u64) -> Result<Vec<u8>, BackendError> {
+    let meta = fs::symlink_metadata(path).map_err(|e| invalid(format!("{}: {e}", path.display())))?;
+    if !meta.is_file() {
+        return Err(invalid(format!("{} is not a regular file", path.display())));
+    }
+    if meta.len() > max {
+        return Err(BackendError::new(BackendErrorCode::ResourceLimit, format!("{} is larger than {max} bytes", path.display())));
+    }
+    let mut bytes = Vec::new();
+    File::open(path).and_then(|f| f.take(max.saturating_add(1)).read_to_end(&mut bytes)).map_err(|e| internal(format!("{}: {e}", path.display())))?;
+    if u64::try_from(bytes.len()).map_or(true, |n| n > max) {
+        return Err(BackendError::new(BackendErrorCode::ResourceLimit, format!("{} grew past {max} bytes while it was read", path.display())));
+    }
+    Ok(bytes)
+}
+
+impl KtxBackend {
+    /// Measures how far the decoded textures are from their sources and returns `manifest` with
+    /// `quality_metrics.channels` filled (P3b-4a): per channel binding the PSNR, the SSIM and, for colour channels, the
+    /// CIEDE2000 mean ([`quality`]). `sources` are the files `manifest.source_assets` describe (checked against their
+    /// SHA-256 again), the encoded files are in `staging_dir` under their `payload_uri` file names (checked against
+    /// their hashes). The worker decodes each KTX2 file to a temporary PNG in `staging_dir`, which is removed whether
+    /// or not the measurement succeeds. Nothing else in the manifest changes.
+    ///
+    /// # Errors
+    /// [`BackendErrorCode::InvalidInput`] for a manifest with no per-texture payloads, a changed source or payload, or
+    /// an image the PNG reader refuses (the encoder takes only 8-bit PNG sources); the worker's own errors otherwise.
+    pub fn measure_quality(&self, manifest: &Manifest, sources: &[PathBuf], staging_dir: &Path) -> Result<Manifest, BackendError> {
+        manifest.validate().map_err(|e| invalid(format!("manifest: {e}")))?;
+        if sources.len() != manifest.source_assets.len() {
+            return Err(invalid(format!("{} source files for {} source assets", sources.len(), manifest.source_assets.len())));
+        }
+        if manifest.textures.iter().any(|t| t.source_index.is_none() || t.covers_all_sources) {
+            return Err(invalid("quality is measured for per-texture payloads only"));
+        }
+        let staging = Staging::new(staging_dir).map_err(host_error)?;
+        let mut out = manifest.clone();
+        for texture in &manifest.textures {
+            let Some(index) = texture.source_index.and_then(|i| usize::try_from(i).ok()) else {
+                return Err(invalid("a texture has no source index"));
+            };
+            let (source_path, asset) = sources.get(index).zip(manifest.source_assets.get(index)).ok_or_else(|| invalid(format!("no source {index}")))?;
+            let source_bytes = read_bounded(source_path, MAX_SOURCE_BYTES)?;
+            let source_hash: String = Sha256::digest(&source_bytes).iter().map(|b| format!("{b:02x}")).collect();
+            if source_hash != asset.sha256 {
+                return Err(invalid(format!("source {index} ({}) does not match the sha256 of its source asset", asset.asset_id)));
+            }
+            let file_name = texture.payload_uri.rsplit('/').next().ok_or_else(|| invalid("empty payload path"))?;
+            let encoded = staging.dir().join(file_name);
+            if sha256_file(&encoded)? != texture.payload_hash {
+                return Err(invalid(format!("staged {file_name} does not match its hash in the manifest")));
+            }
+            let decoded_name = format!("texture-{index}.decoded.png");
+            let artifact = self.worker.extract_png(&encoded, &staging, &decoded_name).map_err(host_error)?;
+            let decoded_bytes = read_bounded(&artifact.path, MAX_SOURCE_BYTES);
+            let _ = fs::remove_file(&artifact.path);
+            let source_image = quality::decode_png(&source_bytes).map_err(|e| invalid(format!("source {index}: {e}")))?;
+            let decoded_image = quality::decode_png(&decoded_bytes?).map_err(|e| invalid(format!("decoded texture {index}: {e}")))?;
+            for binding in manifest.channel_semantics.iter().filter(|c| usize::try_from(c.source_index).is_ok_and(|i| i == index)) {
+                let channel = usize::try_from(binding.source_channel).map_err(|_| invalid("channel index out of range"))?;
+                let metrics = quality::measure(&source_image, &decoded_image, binding.semantic, channel)
+                    .map_err(|e| invalid(format!("{:?} of source {index}: {e}", binding.semantic)))?;
+                out.quality_metrics.channels.insert(binding.semantic, metrics);
+            }
+        }
+        out.validate().map_err(|e| invalid(format!("the manifest with quality is invalid: {e}")))?;
+        Ok(out)
     }
 }
 

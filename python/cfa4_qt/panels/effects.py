@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, tr
 
 EFFECT_MIME = "application/x-cfa4-effect"  # an effect id, `preset:<name>` or `lumetri:<name>`
@@ -73,7 +74,7 @@ def _icon(kind: str, accent: bool = False) -> QIcon:
             p.drawLine(1, 13, 13, 1)
         else:
             f = QFont(p.font())
-            f.setPixelSize(7)
+            f.setPixelSize(scale.font_px(7))
             p.setFont(f)
             p.drawText(QRect(1, 1, 12, 12), Qt.AlignmentFlag.AlignCenter, "fx")
     p.end()
@@ -91,7 +92,7 @@ class BadgeDelegate(QStyledItemDelegate):
         t = theme.current()
         p.save()
         f = QFont(opt.font)
-        f.setPixelSize(9)
+        f.setPixelSize(scale.font_px(9))
         p.setFont(f)
         x = opt.rect.right() - 8
         for label in badges:

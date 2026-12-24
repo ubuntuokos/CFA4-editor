@@ -106,10 +106,21 @@ needs a new owner decision and its own plan (RTL interface layout, Devanagari sh
 **Updates (L-26).** There is no apt repository or Flathub entry; an update is the replacement of the released package, checked
 against `SHA256SUMS.txt`, and the interface makes no network update check.
 
+## DeckLink (CFA4-DECKLINK-001 §10.1)
+
+State of the DeckLink texts (F1a.11; updated in F7.8, F8.2 and the Qt6 panels). The host and the engine give machine codes and English text; the interface translates what the user sees.
+
+| Surface | Status |
+|---|---|
+| `io.*` methods of `cfa4-cli serve` (F1a.9) | no interface text yet: control channel, errors and MCP stay English; no `tl!` string and no menu entry exist, so no catalog row is due |
+| `RecordReport.lost` (F1a.8) | machine codes (`dropped_frames`, `format_change`, `markers`) with English detail; the interface text for them comes with the recording status in the Qt6 panels |
+| "Desktop Video not installed" guidance, busy card, tally, signal state | not written yet (F1b, F7.8); each needs a `tl!`/`tlf!` string and the complete catalog rule above |
+
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-24 | minor | DS5 (CFA4-DESIGN-SYSTEM-001): the new CFA4 theme's name is the product name "CFA4", which every catalog already has (en-gb and en-au spell it the same); the design package's labels are checked against `es.tsv` and `hu.tsv` by `test_design_contrast.py` |
 | 2026-12-20 | minor | Hindi and Arabic recorded as not supported languages (FINAL-PLAN L-22); no update repository, update by package replacement (L-26) |
 | 2026-11-10 | minor | Polish (pl) added, complete: 4,072 entries (570 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |
 | 2026-11-10 | minor | Turkish (tr) added, complete: 4,072 entries (500 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |

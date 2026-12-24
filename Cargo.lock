@@ -1437,6 +1437,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-audiovivid"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-audit"
 version = "0.10.0"
 dependencies = [
@@ -2055,6 +2064,7 @@ dependencies = [
  "cfa4-mpegts",
  "cfa4-mxf",
  "cfa4-pack",
+ "cfa4-pkg-validate",
  "cfa4-project",
  "cfa4-qc",
  "cfa4-rawadapter",
@@ -2077,6 +2087,7 @@ dependencies = [
  "cfa4-tts",
  "cfa4-usd-import",
  "cfa4-vdb",
+ "cfa4-vvc",
  "chrono",
  "image",
  "log",
@@ -2126,6 +2137,7 @@ dependencies = [
  "cfa4-geom",
  "cfa4-h264",
  "cfa4-h264enc",
+ "cfa4-hdrvivid",
  "cfa4-hevc",
  "cfa4-hrtf",
  "cfa4-iab",
@@ -2203,6 +2215,7 @@ dependencies = [
 name = "cfa4-fetch-client"
 version = "0.10.0"
 dependencies = [
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "tempfile",
@@ -2218,6 +2231,7 @@ dependencies = [
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-dng",
+ "cfa4-engine",
  "cfa4-export",
  "cfa4-frame",
  "cfa4-isobmff",
@@ -2417,6 +2431,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-hdrvivid"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
+ "proptest",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-heif"
 version = "0.10.0"
 dependencies = [
@@ -2538,6 +2562,7 @@ dependencies = [
  "cfa4-media",
  "cfa4-project",
  "cfa4-time",
+ "flate2",
  "proptest",
  "roxmltree",
  "serde",
@@ -2914,8 +2939,14 @@ name = "cfa4-pkg-validate"
 version = "0.10.0"
 dependencies = [
  "blake3",
+ "cfa4-aac",
+ "cfa4-captions",
  "cfa4-dcp-validate",
+ "cfa4-h264enc",
+ "cfa4-isobmff",
+ "cfa4-media",
  "cfa4-qc",
+ "cfa4-time",
  "serde",
  "serde_json",
  "sha2",
@@ -3009,6 +3040,7 @@ dependencies = [
  "cfa4-isobmff",
  "cfa4-media",
  "cfa4-mxf",
+ "cfa4-prores",
  "cfa4-testkit",
  "cfa4-time",
  "png",
@@ -3113,7 +3145,6 @@ dependencies = [
  "cfa4-h264",
  "cfa4-h264enc",
  "cfa4-media",
- "cfa4-motion",
  "cfa4-project",
  "cfa4-text",
  "cfa4-time",
@@ -3177,6 +3208,34 @@ dependencies = [
  "cfa4-color",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "cfa4-secret-broker"
+version = "0.10.0"
+dependencies = [
+ "aes-gcm",
+ "argon2",
+ "chrono",
+ "getrandom 0.4.4",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "zeroize",
+]
+
+[[package]]
+name = "cfa4-secret-broker-bin"
+version = "0.10.0"
+dependencies = [
+ "cfa4-secret-broker",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "zeroize",
 ]
 
 [[package]]
@@ -3278,6 +3337,7 @@ dependencies = [
  "cfa4-plan-review",
  "cfa4-route",
  "cfa4-tasks",
+ "cfa4-texture-orch",
  "cfa4-time",
  "chrono",
  "deadpool-postgres",
@@ -3471,9 +3531,13 @@ dependencies = [
 name = "cfa4-texture-ktx"
 version = "0.10.0"
 dependencies = [
+ "cfa4-hap",
+ "cfa4-metrics",
+ "cfa4-route",
  "cfa4-texture-backend",
  "cfa4-texture-host",
  "cfa4-texture-model",
+ "miniz_oxide 0.9.1",
  "sha2",
 ]
 
@@ -3484,6 +3548,21 @@ dependencies = [
  "proptest",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-texture-orch"
+version = "0.10.0"
+dependencies = [
+ "cfa4-texture-backend",
+ "cfa4-texture-host",
+ "cfa4-texture-ktx",
+ "cfa4-texture-model",
+ "miniz_oxide 0.9.1",
+ "serde",
+ "serde_json",
+ "sha2",
  "thiserror 2.0.21",
 ]
 
@@ -3534,6 +3613,14 @@ name = "cfa4-truespeech"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-tsnc"
+version = "0.10.0"
+dependencies = [
+ "proptest",
  "thiserror 2.0.21",
 ]
 

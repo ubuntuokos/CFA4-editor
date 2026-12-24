@@ -48,6 +48,12 @@ finish-args:
   # (owner decision 2026-12-21; external network requests stay off by default and require
   # explicit user opt-in and per-request approval).
   - --share=network
+  # Live studio (CFA4-LIVE-STUDIO-001 1.7, XII.4, D17): the camera and the screen come through the
+  # XDG desktop portals and PipeWire (libobs's linux-pipewire module), never through a direct
+  # /dev/video* node: direct V4L2 exists only in the .deb, AppImage and tarball, so there is no
+  # --device=all here (test_flatpak_device_border.py). The PipeWire socket is the audio side.
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --filesystem=xdg-run/pipewire-0
   # Deliberately not granted: host-wide filesystem access.
 modules:
   # MIT Kerberos (libgssapi_krb5.so.2): the Qt 6 wheels' QtNetwork and QtMultimedia need it and the
@@ -88,7 +94,7 @@ modules:
       # the sandboxed model downloader, next to cfa4-cli (gaps.md G19)
       - install -Dm755 bin/cfa4-fetch /app/bin/cfa4-fetch
       - install -Dm644 share/applications/io.github.ubuntuokos.cfa4.desktop /app/share/applications/io.github.ubuntuokos.cfa4.desktop
-      # credits files open in the Qt GUI's Credits workspace (hidden from the menus), with the
+      # credits files open in the Qt GUI's Credits workspace, which has its own menu entry, with the
       # translations package.sh wrote into it, as in the .deb, the tarball and the from-source
       # manifest (CFA4-TITLE-CREDITS-001 1.1 §18 C25d, L-15)
       - install -Dm644 share/applications/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop
@@ -106,6 +112,18 @@ modules:
       # refuses a tarball with any other or with more than one). No patent-restricted encoder: x264/x265 exist only in the
       # cfa4-restricted-extras .deb.
       - mkdir -p /app/lib/cfa4 && cp -R lib/cfa4/ffmpeg-* /app/lib/cfa4/
+      # The live studio (CFA4-LIVE-STUDIO-001 XII.4, S0p), when the tarball carries it (package.sh
+      # --formats "tar live-studio"): CFA4's own libobs 33.0.1 build, from the pinned source and SHA-256 of
+      # scripts/dev/build-libobs-33.0.1.sh (BUILDINFO names it), and the studio host. The engine finds both next
+      # to cfa4-cli (../lib/cfa4/libobs-VERSION, $ORIGIN RUNPATH). The camera and the screen come through the
+      # portals (finish-args), the host is the same program as in the other formats. Licences: GPL-2.0-or-later
+      # libobs, in share/doc/cfa4-live-studio.
+      - |
+        if ls lib/cfa4/libobs-* >/dev/null 2>&1; then
+          cp -R lib/cfa4/libobs-* /app/lib/cfa4/
+          install -Dm755 bin/cfa4-studio-host /app/bin/cfa4-studio-host
+          cp -R share/doc/cfa4-live-studio /app/share/doc/
+        fi
       # The Qt 6 GUI (docs/qt-parity.md 1.10), the bundle's command: `flatpak run io.github.ubuntuokos.cfa4`.
       # Its Python package, and the PySide6 / Qt 6 that flatpak-bundle.sh staged from the pinned
       # wheels (the runtime's python3 runs it; the licences went to share/doc/cfa4/pyside6 above).

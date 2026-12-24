@@ -42,6 +42,7 @@ mod media_ops;
 mod probe;
 mod qc;
 mod serve;
+mod serve_feedback;
 mod serve_graphics;
 mod serve_io;
 mod serve_keyimg;
@@ -129,6 +130,20 @@ SUBCOMMANDS
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
                                 warns on stderr and exits 1, unless --allow-offline accepts it
+  ff [-y|-n] -i <input> [options] <output>
+                                ffmpeg-style transcoding on the engine (docs/cli-ff.md): one input,
+                                one output, options before the output file. Supported: -c:v /
+                                -codec:v / -vcodec (a codec from `codecs`), -c:a / -codec:a / -acodec
+                                (aac, flac, opus, ac3, mp2, pcm_*), -c / -codec (both), -b:v (800k, 5M),
+                                -crf 0-51, -preset (a CFA4 export preset, not an ffmpeg speed
+                                preset), -s WxH, -vf scale=W:H, -r N or N/D, -ss / -to / -t (exact
+                                times: 90, 1:30.5, 00:01:30.500), -an, -vn, -f, -y, -n; accepted and
+                                ignored: -hide_banner, -nostdin, -loglevel, -v. Not supported yet
+                                (usage error): -c copy, -b:a, -map, -metadata. Any other option is an
+                                error that names it (exit 2), never silently ignored. --dry-run prints
+                                the engine calls as JSON (\"schema_version\": 1) and runs nothing.
+                                Exit 0 done, 1 run error (missing input, existing output without -y,
+                                export failed), 2 usage error
   export --list-presets [query] list export presets (name, category, format) as JSON
   render --seconds S --out f.png [--scale 0.5] [--allow-offline]
                                 render one Program frame to PNG (offline media: as for export)
@@ -143,6 +158,7 @@ SUBCOMMANDS
                                 media info as JSON, with MXF / Ogg / BWF details; with
                                 --image-sequence <media> is the first numbered still of a sequence;
                                 a .cfa4enc file is read with --password-file, without an unencrypted copy
+  qc profiles list|show <id|file.toml>|check <file.toml>
   qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json]
      [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]
                                 media QC (docs/media-qc.md): input, integrity, audio and picture
@@ -152,6 +168,12 @@ SUBCOMMANDS
                                 --checkpoint keeps the decode progress per stream, so an
                                 interrupted run of the same file continues (removed when done).
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
+  pkg validate <folder> [--profile ID|file.json] [--report out.json]
+                                check a broadcast delivery package folder with a package profile (default
+                                broadcast-delivery-basic; docs/pkg-validate.md); runs the engine command
+                                pkg.validate; prints the cfa4-pkg-report/1 JSON, or saves it with --report
+                                (outside the package) and prints a summary. Read-only.
+                                Exit code: 0 PASS, 1 WARN, 2 FAIL (also an incomplete check)
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
   media-ops list | doctor | plan '<request>' | run [--unconfined] '<request>'
@@ -175,6 +197,10 @@ SUBCOMMANDS
                                 it bit for bit. JSON report; size 1-256 MiB (default 64), repeat
                                 1-100 (default 3). Fewer than two GPUs: status `unavailable`.
                                 Writes no file. Exit code 1 when a transfer fails
+  gpu-transfer-check --dmabuf-probe
+                                WP-03b: can one GPU read another's buffer as a DMA_BUF? 4 MiB
+                                both ways, every step in the JSON report. A refusal is a result
+                                (status `unsupported`); exit code 1 only when the data differs
   settings schema [category]    the Settings schema (groups, categories, fields, values) as JSON
   settings get [key]            the saved preferences of the data directory, or one key
   settings set '<json>'         set preferences (a JSON object of key: value); validated and saved
@@ -594,6 +620,10 @@ async fn cli() {
                 Err(e) => fail(e),
             }
         }
+        "qc" if a.pos(1) == Some("profiles") => match qc::profiles(a.pos(2), a.pos(3)) {
+            Ok(v) => print(&a, &v),
+            Err(e) => usage(format!("qc {e}")),
+        },
         "qc" => {
             let path = a.pos(1).unwrap_or_else(|| {
                 usage("qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json] [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]")
@@ -611,6 +641,27 @@ async fn cli() {
             }
             let _ = std::io::Write::flush(&mut std::io::stdout());
             std::process::exit(qc::exit_code(report.summary.verdict));
+        }
+        "pkg" => {
+            let (Some("validate"), Some(root)) = (a.pos(1), a.pos(2)) else { usage("pkg validate <folder> [--profile ID|file.json] [--report out.json]") };
+            let mut params = json!({"root": root});
+            if let Some(p) = a.opt("--profile") {
+                params["profile"] = json!(p);
+            }
+            if let Some(out) = a.opt("--report") {
+                params["out"] = json!(out);
+            }
+            let mut b = Backend::open(&a);
+            let v = b.exec("pkg.validate", params).await.unwrap_or_else(|e| fail(format!("pkg validate: {e}")));
+            let v = v.get("result").unwrap_or(&v);
+            if a.opt("--report").is_some() {
+                outln!("{}", v.get("summary").and_then(Value::as_str).unwrap_or_default().trim_end());
+            } else {
+                print(&a, v.get("report").unwrap_or(v));
+            }
+            let _ = std::io::Write::flush(&mut std::io::stdout());
+            // a missing code is the strict one: a package that could not be judged is not a pass
+            std::process::exit(v.get("exitCode").and_then(Value::as_i64).and_then(|c| i32::try_from(c).ok()).unwrap_or(2));
         }
         "binaural" => {
             let (Some(input), Some(out)) = (a.pos(1), a.pos(2)) else {
@@ -676,6 +727,13 @@ async fn cli() {
                     }
                 }
                 Err(e) => fail(e),
+            }
+        }
+        "gpu-transfer-check" if a.flag("--dmabuf-probe") => {
+            let (report, ok) = gpu_transfer::dmabuf_probe();
+            outln!("{report:#}");
+            if !ok {
+                std::process::exit(1);
             }
         }
         "gpu-transfer-check" => {
@@ -934,7 +992,7 @@ async fn cli() {
             diag(format_args!("rendered {}x{} in {:.1} ms → {out}", img.w, img.h, dt.as_secs_f64() * 1000.0));
         }
         "serve" => {
-            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--autosave", "--no-db"]) {
+            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--autosave", "--no-db", "--confine"]) {
                 usage(format!("unknown serve option `{opt}`"));
             }
             let Backend::Local(mut s) = Backend::open(&a) else { usage("serve is headless; it cannot use --bridge") };
@@ -964,13 +1022,20 @@ async fn cli() {
                     Err(e) => diag(format_args!("cfa4-cli serve: the media index is off ({e}); editing is not affected")),
                 }
             }
-            // B3: confine after the project, helpers and store sockets are open, before the serve loop
-            let data = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir);
-            let report = cfa4_engine::security::confine_engine(&s, data.as_deref());
-            if let Some(why) = &report.fallback {
-                diag(format_args!("cfa4-cli serve: sandbox fallback ({why}); security.status reports the missing protection"));
-            } else if report.applied {
-                diag(format_args!("cfa4-cli serve: engine confined with the Landlock/seccomp profile"));
+            // B3: confine after the project, helpers and store sockets are open, before the serve loop.
+            // Off by default (owner decision, CFA4-DCPOMATIC-002 E1, 2026-12-23, #1496): the profile has no
+            // per-file permission yet, so it blocks files outside the project folder and the DCP-o-matic
+            // tools. It comes back (`--confine`, then by default) together with the file permissions.
+            if a.flag("--confine") {
+                let data = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir);
+                let report = cfa4_engine::security::confine_engine(&s, data.as_deref());
+                if let Some(why) = &report.fallback {
+                    diag(format_args!("cfa4-cli serve: sandbox fallback ({why}); security.status reports the missing protection"));
+                } else if report.applied {
+                    diag(format_args!("cfa4-cli serve: engine confined with the Landlock/seccomp profile"));
+                }
+            } else {
+                diag(format_args!("cfa4-cli serve: engine confinement is off (start with --confine to apply the Landlock/seccomp profile)"));
             }
             serve::run(*s);
         }

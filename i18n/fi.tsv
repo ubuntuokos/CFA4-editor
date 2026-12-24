@@ -908,7 +908,6 @@
 	Pinned Edges	Kiinnitetyt reunat
 	Point Text	Pisteteksti
 	Polygon Sides	Monikulmion sivut
-	Trim Path	Polun rajaus
 	Postroll	Jälkirulla
 	Preroll	Esirulla
 	Responsive Design - Position	Responsiivinen suunnittelu – sijainti
@@ -1705,6 +1704,7 @@
 	Apply Default Video Transition	Käytä oletusvideosiirtymää
 	Apply a cut at each detected cut point	Lisää leikkaus jokaiseen havaittuun leikkauskohtaan
 	At Unnumbered Markers	Numeroimattomissa merkeissä
+	At Beat Markers	Iskumerkeissä
 	Audio Only	Vain ääni
 	Audio Previews:	Äänen esikatselut:
 	Audio analysis:	Äänen analyysi:
@@ -4832,6 +4832,7 @@ export.summary	Low	matala
 	Filter messages	Suodata viestit
 	Idle	Jouten
 	Kernel dropped: {count}	Ydin hylkäsi: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Lähtevä palaute: {sent} lähetetty, {dropped} hylätty, {offline} ilman laitetta, {errors} virhettä, {unsupported} ei tuettu
 	Learn Assignments…	Opi kytkennät…
 	Load profile	Lataa profiili
 	MIDI Monitor…	MIDI-valvonta…
@@ -6645,3 +6646,115 @@ export.summary	Low	matala
 	TRANSCRIPT	LITTEROINTI
 	GENERATING	LUODAAN
 	ERROR	VIRHE
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset antaa kuvaraitatiedoston tallennetun ja aktiivisen kuva-alueen sekä täsmälleen yhden MCASubDescriptors-elementin (RDD 52, kohta 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Versiot
+	Hook	Koukku
+	Call to action	Toimintakehotus
+	Narrator	Kertoja
+	Add Variant	Lisää versio
+	Remove Variant	Poista versio
+	Queue for export	Lisää vientijonoon
+	Make Variants	Luo versiot
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Jokaisesta rivistä tulee oma sekvenssi tästä leikkeestä: media on yhteinen, vain erot ovat uusia
+	The quick clip's sound	Pikaleikkeen ääni
+	Same aspect	Sama kuvasuhde
+	Making variants…	Luodaan versioita…
+	{count} variants made	{count} versiota luotu
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täytä vähintään yksi rivi: koukku, toimintakehotus, kertoja, kieli tai kuvasuhde
+	Quick Clip Variants	Pikaleikkeen versiot
+	UI Font Size	Käyttöliittymän fonttikoko
+	Not recommended on this machine.	Ei suositella tällä koneella.
+	Preparation needed.	Valmisteluja tarvitaan.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-moduuli on ladattu, mutta korttien välistä kopiointia ei ole varmennettu: aja ohjeen kopiointitesti.
+	Cannot be determined: some data cannot be read.	Ei voida määrittää: joitakin tietoja ei voi lukea.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kortit ovat kahdessa eri suorittimessa, joten suora kopiointi voi olla hitaampaa kuin järjestelmämuistin kautta. Siirrä koneen ollessa sammutettuna molemmat kortit saman suorittimen paikkoihin.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Molemmat kortit ovat piirisarjan takana, missä kopiot voivat kadota ilman virheilmoitusta. Aseta vähintään yksi kortti suorittimeen kytkettyyn paikkaan.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Muisti-ikkuna (BAR1) on pieni, joten vain pieniä puskureita voi jakaa. Ota Above 4G Decoding ja Resizable BAR käyttöön BIOSissa tai katso ohje.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot on käytössä, joten paikallisesti käännetyn moduulin voi ladata vain, jos allekirjoitat sen omalla avaimella.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU kääntää osoitteita: ohje vaatii ytimen valitsimen iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Tätä NVIDIA-ajurihaaraa ei tueta (tuetut: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare-moduulia ei ole ladattu.
+	Processor of each card	Kunkin kortin suoritin
+	Slot wiring	Korttipaikan kytkentä
+	Memory window (BAR1)	Muisti-ikkuna (BAR1)
+	NVIDIA driver version	NVIDIA-ajurin versio
+	VRAMShare module	VRAMShare-moduuli
+	Not readable: {items}	Ei voi lukea: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Sinun ei tarvitse tehdä mitään: tiedot kulkevat korttien välillä järjestelmämuistin kautta.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Mikään CFA4:n toiminto ei vielä käytä VRAMSharea. Asentaminen auttaa vain omia ohjelmiasi (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Jos korttisi tukevat CUDA P2P:tä (tarkista: nvidia-smi topo -p2p r), käytä sitä VRAMSharen sijaan.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Varoitus: VRAMShare on kokeellinen. Se korvaa NVIDIAn ydinmoduulin uudelleen käännetyllä. Graafinen istunto pysähtyy vaihdon ajaksi, ajurin tai ytimen virhe voi pysäyttää koneen ja hävittää tietoja, eikä korttiparisi tukea taata.
+	Setup guide of the VRAMShare project ({version})	VRAMShare-projektin asennusohje ({version})
+	Memory sharing between graphics cards (VRAMShare)	Näytönohjainten välinen muistin jakaminen (VRAMShare)
+	Apply Anyway	Käytä silti
+	Correct clock drift (changes clip speed)	Korjaa kellon ryömintä (muuttaa leikkeen nopeutta)
+	{name}: offset {seconds} s, reliable match	{name}: siirtymä {seconds} s, luotettava vastaavuus
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: siirtymä {seconds} s, epäluotettava vastaavuus. Tarkista se tai käytä merkkejä tai In-kohtia.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
+	Analyzing audio…	Analysoidaan ääntä…
+	Insert the selected words at the playhead	Lisää valitut sanat toistopään kohdalle
+	Overwrite with the selected words at the playhead	Korvaa toistopään kohdalta valituilla sanoilla
+	Show Source Transcript (Shift+Z)	Näytä lähteen litterointi (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alileike lisätään kokonaisena. Valitse sanat avaamalla sen pääleike.
+	Transcribe clip	Litteroi leike
+	Open a clip in the Source monitor to see its transcript.	Näet litteroinnin avaamalla leikkeen lähdemonitorissa.
+	Copy Keyframes	Kopioi avainkehykset
+	Paste Keyframes	Liitä avainkehykset
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Tuotu: {imported}, ohitettu: {skipped} (jo olemassa), hylätty: {failed}
+	Changed by hand	Muutettu käsin
+	Back to Template Value	Palauta mallin arvo
+	Changed by hand: {count}	Muutettu käsin: {count}
+	Update From Template	Päivitä mallista
+	Hand-changed values kept: {count}	Säilytetyt käsin muutetut arvot: {count}
+	Reset to Template Value	Palauta mallin arvoon
+	Apply New Version	Käytä uutta versiota
+	Track Plane	Seuraa tasoa
+	Track plane backward and apply	Seuraa tasoa taaksepäin ja käytä
+	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
+	Tracking {done}/{total}	Seurataan {done}/{total}
+	Plane applied	Taso käytetty
+	External source: {summary}	Ulkoinen lähde: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versio {revision}, {file}
+	{provider}, revision {revision}	{provider}, versio {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Sana kerrallaan
+	Pop	Ponnahdus
+	No reveal	Ei paljastusta
+	Yellow badge	Keltainen merkki
+	White bubble	Valkoinen kupla
+	Outlined text	Ääriviivateksti
+	In the center	Keskellä
+	Near the top	Ylhäällä
+	Near the bottom	Alhaalla
+	Reveals and Stickers	Paljastukset ja tarrat
+	Start on the beat	Aloita tahdissa
+	Reveal Texts	Paljasta tekstit
+	Sticker text, e.g. NEW!	Tarran teksti, esim. UUSI!
+	Add Sticker	Lisää tarra
+	{count} texts revealed	{count} tekstiä paljastettu
+	Quick Clip Reveal	Pikaleikkeen paljastus
+	Quick Clip Sticker	Pikaleikkeen tarra
+	Render previews automatically when idle	Renderöi esikatselut automaattisesti joutilaana
+	Idle time before automatic rendering	Joutoaika ennen automaattista renderöintiä
+	Disk limit for automatic previews	Automaattisten esikatselujen levytilaraja
+	live data	reaaliaikainen data
+	Data Source…	Tietolähde…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täytä valitun grafiikkakohteen ominaisuudet CSV- tai JSON-tiedostosta
+	Data row	Tietorivi
+	Data files (*.csv *.json)	Datatiedostot (*.csv *.json)
+	Data Source	Tietolähde
+	A change of the file also changes the picture on air	Tiedoston muutos muuttaa myös lähetyksessä olevaa kuvaa
+	Data file	Datatiedosto
+	Only a graphic made from a template can take data.	Vain mallista tehty grafiikka voi ottaa vastaan tietoja.
+	Bind Graphic Data	Liitä tiedot grafiikkaan
+	Read Graphic Data	Lue grafiikan tiedot
+	Review Notes	Tarkistusmuistiinpanot
+	Add Review Note	Lisää tarkistusmuistiinpano
+	List Review Notes	Luettele tarkistusmuistiinpanot
+	Remove Review Note	Poista tarkistusmuistiinpano
+	Write a note for this range…	Kirjoita muistiinpano tälle välille…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
+	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
+	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)

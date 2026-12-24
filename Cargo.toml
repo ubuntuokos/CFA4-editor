@@ -97,7 +97,9 @@ cfa4-canopus = { path = "crates/canopus" }
 cfa4-theora = { path = "crates/theora" }
 cfa4-sstp = { path = "crates/sstp" }
 cfa4-evc = { path = "crates/evc" }
+cfa4-hdrvivid = { path = "crates/hdrvivid" }
 cfa4-ac4 = { path = "crates/ac4" }
+cfa4-audiovivid = { path = "crates/audiovivid" }
 cfa4-cavs = { path = "crates/cavs" }
 cfa4-avs2 = { path = "crates/avs2" }
 cfa4-avs3 = { path = "crates/avs3" }
@@ -189,6 +191,7 @@ cfa4-gate = { path = "crates/gate" }
 cfa4-pack = { path = "crates/pack" }
 cfa4-ctx = { path = "crates/ctx" }
 cfa4-qc = { path = "crates/qc" }
+cfa4-pkg-validate = { path = "crates/pkg-validate" }
 cfa4-ingest = { path = "crates/ingest" }
 cfa4-ingest-capture = { path = "crates/ingest-capture" }
 cfa4-export = { path = "crates/export" }
@@ -218,9 +221,12 @@ cfa4-texture-model = { path = "crates/texture-model" }
 cfa4-texture-backend = { path = "crates/texture-backend" }
 cfa4-texture-host = { path = "crates/texture-host" }
 cfa4-texture-ktx = { path = "crates/texture-ktx" }
+cfa4-texture-orch = { path = "crates/texture-orch" }
+cfa4-tsnc = { path = "crates/tsnc" }
 cfa4-cfx = { path = "crates/cfx" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
 cfa4-account-client = { path = "crates/account-client" }
+cfa4-secret-broker = { path = "crates/secret-broker" }
 cfa4-system-helper = { path = "apps/cfa4-system-helper" }
 cfa4-external = { path = "crates/external" }
 cfa4-creative-workflow = { path = "crates/creative-workflow" }
@@ -237,6 +243,7 @@ chrono = { version = "0.4.45", default-features = false, features = ["std"] }
 rayon = "1"
 proptest = "1"
 roxmltree = "0.21"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 # D-Cinema decryption (ST 429-6 encrypted triplets, ST 430-1 KDM; #933): RustCrypto, MIT OR Apache-2.0
 aes = "0.9"
 # Password-protected export files (CFA4-NYILT-TITKOSITAS-001, E1): RustCrypto, MIT OR Apache-2.0

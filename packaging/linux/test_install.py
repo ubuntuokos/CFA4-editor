@@ -136,8 +136,10 @@ class InstallTests(unittest.TestCase):
         result = self.install("--prefix", prefix)
         self.assertEqual(result.returncode, 0, result.stderr)
         entry = (prefix / "share/applications" / f"{APP_ID}.credits.desktop").read_text()
-        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" %f\n', entry)
+        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" --credits %f\n', entry)
         self.assertIn(f"TryExec={prefix}/bin/cfa4-qt\n", entry)
+        self.assertNotIn("NoDisplay", entry)
+        self.assertIn(f"Icon={APP_ID}.credits\n", entry)
         self.assertIn("MimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;", entry)
         if shutil.which("desktop-file-validate"):
             subprocess.run(["desktop-file-validate", str(prefix / "share/applications" / f"{APP_ID}.credits.desktop")], check=True)
@@ -307,6 +309,34 @@ class InstallTests(unittest.TestCase):
         self.assertTrue((installed / "share/doc/ffmpeg/BUILDINFO").is_file())
         self.assertFalse(stale.exists(), "a library of an older release stays behind")
 
+    def test_live_studio_bundle_installs_next_to_the_binaries_and_replaces_an_older_one(self):
+        obs = self.bundle / "lib/cfa4/libobs-33.0.1"
+        (obs / "lib/obs-modules/core").mkdir(parents=True)
+        (obs / "lib/libobs.so.30").write_text("new\n")
+        (self.bundle / "bin/cfa4-studio-host").write_text("#!/bin/sh\n")
+        prefix = self.root / "destination"
+        older = prefix / "lib/cfa4/libobs-32.0.0/lib/libobs.so.30"
+        older.parent.mkdir(parents=True)
+        older.write_text("old\n")
+        result = self.install("--prefix", prefix)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((prefix / "lib/cfa4/libobs-33.0.1/lib/libobs.so.30").read_text(), "new\n")
+        host = prefix / "bin/cfa4-studio-host"
+        self.assertTrue(host.is_file() and os.access(host, os.X_OK))
+        self.assertFalse(older.exists(), "a libobs of an earlier release stays behind")
+
+    def test_a_live_studio_bundle_without_the_host_is_refused(self):
+        (self.bundle / "lib/cfa4/libobs-33.0.1/lib").mkdir(parents=True)
+        result = self.install("--prefix", self.root / "destination")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("cfa4-studio-host", result.stderr)
+
+    def test_a_tarball_without_the_live_studio_installs_none(self):
+        prefix = self.root / "destination"
+        result = self.install("--prefix", prefix)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((prefix / "bin/cfa4-studio-host").exists())
+
     def test_an_older_bundled_ffmpeg_is_removed_on_upgrade(self):
         ffmpeg = self.bundle / f"lib/cfa4/ffmpeg-{FFMPEG_VERSION}"
         (ffmpeg / "lib").mkdir(parents=True)
@@ -403,7 +433,10 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual(archive.extractfile(qt).read(), (HERE / "cfa4-qt").read_bytes())
             for path in ("lib/cfa4/python/cfa4_qt/__main__.py", "lib/cfa4/python/cfa4_qt/i18n/hu.tsv",
                          "lib/cfa4/python/cfa4_qt/i18n/de.tsv",
-                         "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution"):
+                         "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution",
+                         # the design system (CFA4-DESIGN-SYSTEM-001 DS4): the package must carry it
+                         "lib/cfa4/python/cfa4_qt/design/tokens.py", "lib/cfa4/python/cfa4_qt/design/qss.py",
+                         "lib/cfa4/python/cfa4_qt/design/content.py", "lib/cfa4/python/cfa4_qt/design/contrast.py"):
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)
             # the mpv playback shaders and their README (CFA4-SHADERS-001 Z1)
             shaders = sorted(q.name for q in (HERE.parent / "mpv-shaders").glob("*.glsl"))

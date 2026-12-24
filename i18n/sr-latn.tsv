@@ -865,7 +865,6 @@
 	Pinned Edges	Prikačene ivice
 	Point Text	Tačkasti tekst
 	Polygon Sides	Stranice mnogougla
-	Trim Path	Skraćivanje putanje
 	Postroll	Naknadna reprodukcija
 	Preroll	Prethodna reprodukcija
 	Responsive Design - Position	Prilagodljiv dizajn – položaj
@@ -1650,6 +1649,7 @@
 	Apply Default Video Transition	Primeni podrazumevani video prelaz
 	Apply a cut at each detected cut point	Primeni rez na svakoj otkrivenoj tački reza
 	At Unnumbered Markers	Na nenumerisanim markerima
+	At Beat Markers	Na markerima ritma
 	Audio Only	Samo audio
 	Audio Previews:	Audio pregledi:
 	Audio analysis:	Analiza zvuka:
@@ -4834,6 +4834,7 @@ export.summary	Low	nizak
 	Filter messages	Filtriraj poruke
 	Idle	Neaktivan
 	Kernel dropped: {count}	Jezgro je odbacilo: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Odlazna povratna informacija: {sent} poslato, {dropped} odbačeno, {offline} bez uređaja, {errors} grešaka, {unsupported} nepodržano
 	Learn Assignments…	Učenje dodela…
 	Load profile	Učitaj profil
 	MIDI Monitor…	MIDI monitor…
@@ -6645,3 +6646,115 @@ export.summary	Low	nizak
 	TRANSCRIPT	TRANSKRIPT
 	GENERATING	GENERISANJE
 	ERROR	GREŠKA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset daje sačuvanu i aktivnu oblast slike datoteke video zapisa i tačno jedan element MCASubDescriptors (RDD 52, odeljak 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varijante
+	Hook	Udica
+	Call to action	Poziv na akciju
+	Narrator	Pripovedač
+	Add Variant	Dodaj varijantu
+	Remove Variant	Ukloni varijantu
+	Queue for export	Stavi u red za izvoz
+	Make Variants	Napravi varijante
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Svaki red postaje zasebna sekvenca iz ovog klipa: mediji su zajednički, nove su samo razlike
+	The quick clip's sound	Zvuk brzog klipa
+	Same aspect	Isti odnos stranica
+	Making variants…	Pravljenje varijanti…
+	{count} variants made	Napravljeno varijanti: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Popunite bar jedan red: udicu, poziv na akciju, pripovedača, jezik ili odnos stranica
+	Quick Clip Variants	Varijante brzog klipa
+	UI Font Size	Veličina fonta interfejsa
+	Not recommended on this machine.	Ne preporučuje se na ovom računaru.
+	Preparation needed.	Potrebna je priprema.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je učitan, ali kopiranje između kartica nije provereno: pokrenite test kopiranja iz uputstva.
+	Cannot be determined: some data cannot be read.	Ne može da se utvrdi: neki podaci ne mogu da se pročitaju.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Dve kartice su na dva različita procesora, pa direktno kopiranje može biti sporije nego preko sistemske memorije. Uz isključen računar premestite obe kartice u slotove istog procesora.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Obe kartice su iza čipseta, gde kopije mogu da se izgube bez poruke o grešci. Stavite bar jednu karticu u slot povezan sa procesorom.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Memorijski prozor (BAR1) je mali, pa mogu da se dele samo mali baferi. U BIOS-u uključite Above 4G Decoding i Resizable BAR ili pogledajte uputstvo.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot je uključen, pa lokalno napravljen modul može da se učita samo ako ga potpišete sopstvenim ključem.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU prevodi adrese: uputstvo zahteva opciju jezgra iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ova grana NVIDIA drajvera nije podržana (podržane: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare nije učitan.
+	Processor of each card	Procesor svake kartice
+	Slot wiring	Veza slota
+	Memory window (BAR1)	Memorijski prozor (BAR1)
+	NVIDIA driver version	Verzija NVIDIA drajvera
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Ne može da se pročita: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Ne morate ništa da radite: podaci između kartica idu preko sistemske memorije.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nijedna funkcija CFA4 još ne koristi VRAMShare. Instalacija pomaže samo vašim programima (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Ako vaše kartice podržavaju CUDA P2P (proverite: nvidia-smi topo -p2p r), koristite to umesto VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Upozorenje: VRAMShare je eksperimentalan. Zamenjuje NVIDIA modul jezgra ponovo napravljenim. Grafička sesija se zaustavlja tokom zamene, greška drajvera ili jezgra može da zaustavi računar i izazove gubitak podataka, a podrška za vaš par kartica nije zagarantovana.
+	Setup guide of the VRAMShare project ({version})	Uputstvo za instalaciju projekta VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Deljenje memorije između grafičkih kartica (VRAMShare)
+	Apply Anyway	Ipak primeni
+	Correct clock drift (changes clip speed)	Ispravi odstupanje sata (menja brzinu klipa)
+	{name}: offset {seconds} s, reliable match	{name}: pomak {seconds} s, pouzdano podudaranje
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: pomak {seconds} s, nepouzdano podudaranje. Proverite ga ili koristite markere ili In tačke.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tokom {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
+	Analyzing audio…	Analiza zvuka…
+	Insert the selected words at the playhead	Umetni izabrane reči na glavu za reprodukciju
+	Overwrite with the selected words at the playhead	Prepiši izabranim rečima na glavi za reprodukciju
+	Show Source Transcript (Shift+Z)	Prikaži transkript izvora (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podisečak se umeće ceo. Da biste birali reči, otvorite njegov glavni isečak.
+	Transcribe clip	Transkribuj isečak
+	Open a clip in the Source monitor to see its transcript.	Otvorite isečak u izvornom monitoru da biste videli njegov transkript.
+	Copy Keyframes	Kopiraj ključne kadrove
+	Paste Keyframes	Nalepi ključne kadrove
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}
+	Changed by hand	Ručno izmenjeno
+	Back to Template Value	Vrati vrednost šablona
+	Changed by hand: {count}	Ručno izmenjeno: {count}
+	Update From Template	Ažuriraj iz šablona
+	Hand-changed values kept: {count}	Zadržane ručno izmenjene vrednosti: {count}
+	Reset to Template Value	Resetuj na vrednost šablona
+	Apply New Version	Primeni novu verziju
+	Track Plane	Praćenje ravni
+	Track plane backward and apply	Prati ravan unazad i primeni
+	Track plane forward and apply	Prati ravan unapred i primeni
+	Tracking {done}/{total}	Praćenje {done}/{total}
+	Plane applied	Ravan primenjena
+	External source: {summary}	Spoljni izvor: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
+	{provider}, revision {revision}	{provider}, revizija {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Reč po reč
+	Pop	Iskakanje
+	No reveal	Bez otkrivanja
+	Yellow badge	Žuta oznaka
+	White bubble	Beli oblačić
+	Outlined text	Tekst sa obrisom
+	In the center	U sredini
+	Near the top	Pri vrhu
+	Near the bottom	Pri dnu
+	Reveals and Stickers	Otkrivanja i nalepnice
+	Start on the beat	Počni na taktu
+	Reveal Texts	Otkrij tekstove
+	Sticker text, e.g. NEW!	Tekst nalepnice, npr. NOVO!
+	Add Sticker	Dodaj nalepnicu
+	{count} texts revealed	Otkriveno tekstova: {count}
+	Quick Clip Reveal	Otkrivanje brzog klipa
+	Quick Clip Sticker	Nalepnica brzog klipa
+	Render previews automatically when idle	Automatski renderuj preglede u mirovanju
+	Idle time before automatic rendering	Vreme mirovanja pre automatskog renderovanja
+	Disk limit for automatic previews	Ograničenje diska za automatske preglede
+	live data	podaci uživo
+	Data Source…	Izvor podataka…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Popuni svojstva izabrane grafičke stavke iz CSV ili JSON datoteke
+	Data row	Red podataka
+	Data files (*.csv *.json)	Datoteke sa podacima (*.csv *.json)
+	Data Source	Izvor podataka
+	A change of the file also changes the picture on air	Promena datoteke menja i sliku u programu
+	Data file	Datoteka sa podacima
+	Only a graphic made from a template can take data.	Podatke može da primi samo grafika napravljena iz šablona.
+	Bind Graphic Data	Poveži podatke sa grafikom
+	Read Graphic Data	Čitaj podatke grafike
+	Review Notes	Beleške pregleda
+	Add Review Note	Dodaj belešku pregleda
+	List Review Notes	Spisak beležaka pregleda
+	Remove Review Note	Ukloni belešku pregleda
+	Write a note for this range…	Napišite belešku za ovaj opseg…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nema beležaka pregleda. Beleška se odnosi na opseg ulazne i izlazne tačke ili na frejm kod glave za reprodukciju.
+	Review notes are not saved with the project.	Beleške pregleda se ne čuvaju sa projektom.
+	{note} (changed since the note was made)	{note} (promenjeno od pravljenja beleške)

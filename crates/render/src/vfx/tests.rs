@@ -1975,6 +1975,7 @@ mod pipeline {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,
@@ -2585,4 +2586,73 @@ fn rolling_shutter_repair_off_changes_nothing() {
     assert_eq!(a.px, b.px);
     let on = smooth_frame(2, 192, 128, 0xA51, |e| set(e, "rolling_shutter", ParamValue::Bool(true)));
     assert!(on.px.iter().all(|v| v.is_finite()));
+}
+
+static COUNTED_FRAMES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// A picture that counts the frames drawn (one per frame: its first pixel).
+fn counted(x: f64, y: f64, _: f64) -> [f32; 3] {
+    if x == 0.5 && y == 0.5 {
+        COUNTED_FRAMES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+    [0.5, 0.5, 0.5]
+}
+
+/// The analysis pool threads see the job's cancel flag (CFA4-STABILIZER-001, S8): a stopped
+/// analysis decodes no more frames. Before,
+/// only the calling thread knew the flag, so every frame was decoded before the stop was noticed.
+#[test]
+fn a_cancelled_stabilizer_analysis_decodes_no_more_frames() {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let env = ClipEnv { w: 32, h: 24, fps: 24.0, secs: 2.0, now: 0.0, key: 8801, seq: (32, 24), pic: counted };
+    clear_stabilizer_cache();
+    COUNTED_FRAMES.store(0, Ordering::Relaxed);
+    let stop = std::sync::Arc::new(AtomicBool::new(true));
+    let path = cfa4_media::cancel::with_cancel(&stop, || temporal::stabilizer_path(&env, 0.0, cfa4_project::TrackMethod::Position, false));
+    assert!(path.is_none(), "a cancelled analysis gives no path");
+    assert_eq!(COUNTED_FRAMES.load(Ordering::Relaxed), 0, "no frame is decoded after the stop");
+
+    // not cancelled: every frame is decoded once and the progress reaches the total
+    COUNTED_FRAMES.store(0, Ordering::Relaxed);
+    let running = std::sync::Arc::new(AtomicBool::new(false));
+    let path = cfa4_media::cancel::with_cancel(&running, || temporal::stabilizer_path(&env, 0.0, cfa4_project::TrackMethod::Position, false));
+    assert!(path.is_some());
+    assert_eq!(COUNTED_FRAMES.load(Ordering::Relaxed), 48);
+    // (the progress counter is one per process, so other analyses running beside this test may
+    // move it: only that it counts something is checked here; the engine test pins the numbers)
+    assert!(crate::vfx::analysis_progress().1 > 0);
+}
+
+#[test]
+fn extreme_long_shadow_and_glint_lengths_finish() {
+    let mut img = Image::new(16, 16);
+    img.px[(8 * 16 + 8) * 4..(8 * 16 + 8) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+    // an infinite Long Shadow length used to keep its doubling loop running forever
+    for len in [f64::INFINITY, f64::MAX, 1e30] {
+        for id in ["long_shadow", "glint"] {
+            let mut e = inst(id);
+            setf(&mut e, "length", len);
+            let o = run(id, &e, &img, &cx());
+            assert!(o.px.iter().all(|v| !v.is_nan()), "{id} at {len}");
+        }
+    }
+}
+
+/// A length beyond the picture's extent still sets the weighting: only the work is capped.
+#[test]
+fn lengths_past_the_picture_keep_their_fade_and_weighting() {
+    let mut img = Image::new(16, 16);
+    img.px[(8 * 16 + 8) * 4..(8 * 16 + 8) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+    let render = |id: &str, len: f64| {
+        let mut e = inst(id);
+        setf(&mut e, "length", len);
+        run(id, &e, &img, &cx())
+    };
+    let total = |o: &Image| o.px.iter().map(|&v| v as f64).sum::<f64>();
+    // 32 is the extent of this 16 x 16 picture
+    let (shadow_320, shadow_far) = (total(&render("long_shadow", 320.0)), total(&render("long_shadow", 1e9)));
+    assert!(shadow_320 > 0.9 * shadow_far, "fade over the requested 320 px ({shadow_320}) must stay near the unfaded shadow ({shadow_far})");
+    assert!(shadow_320 < shadow_far, "the fade still follows the requested length: {shadow_320} vs {shadow_far}");
+    let (glint_32, glint_320) = (total(&render("glint", 32.0)), total(&render("glint", 320.0)));
+    assert!((glint_32 - glint_320).abs() > 0.01 * glint_32.abs(), "glint weighting follows the requested length: {glint_32} vs {glint_320}");
 }

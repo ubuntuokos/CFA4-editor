@@ -160,17 +160,8 @@ fn draw_text_run(l: &Layout, tfx: &TextFx, m: &Xform, out: &mut Mask, origin: (i
     }
 }
 
-/// A shape layer's outline in layer pixels (centred on the layer origin). With Trim Path on, the
-/// outline is drawn as a line of the trim's width, and only the trimmed part of it shows.
+/// A shape layer's outline in layer pixels (centred on the layer origin).
 pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
-    match &s.trim {
-        Some(t) => crate::shape_trim::trimmed_line(&shape_outline(s), t),
-        None => shape_outline(s),
-    }
-}
-
-/// The untrimmed outline of a shape layer.
-fn shape_outline(s: &ShapeProps) -> cfa4_text::Path {
     let (w, h) = (s.size.0 / 2.0, s.size.1 / 2.0);
     match s.shape {
         1 => cfa4_text::Path::ellipse(0.0, 0.0, w, h),
@@ -199,12 +190,8 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
                 None => l.bounds,
             }
         }
-        // the box does not follow the trim, so a moving trim does not move pinned layouts
-        LayerContent::Shape(s) => match shape_outline(s).bounds() {
-            Some(b) => {
-                let g = s.trim.map_or(0.0, |t| t.width / 2.0);
-                [b.0 - g, b.1 - g, b.2 + g, b.3 + g]
-            }
+        LayerContent::Shape(s) => match shape_path(s).bounds() {
+            Some(b) => [b.0, b.1, b.2, b.3],
             None => [0.0; 4],
         },
         LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
@@ -1506,40 +1493,6 @@ mod tests {
         let sh = img.get(150, 135);
         assert!(sh[3] > 0.5 && sh[0] < 0.05 && sh[2] < 0.05, "black shadow {sh:?}");
         assert_eq!(img.get(20, 20)[3], 0.0);
-    }
-
-    /// The number of pixels a trimmed rectangle layer lights, and which ones.
-    fn trim_lit(start: f64, end: f64, offset: f64, width: f64) -> Vec<(usize, usize)> {
-        let mut e = new_shape_layer(0, Vec2::new(100.0, 100.0), Vec2::new(80.0, 40.0), vec![]);
-        set(&mut e, "fill_color", ParamValue::Color([1.0, 1.0, 1.0, 1.0]));
-        set(&mut e, "trim", ParamValue::Bool(true));
-        set(&mut e, "trim_start", ParamValue::Float(start));
-        set(&mut e, "trim_end", ParamValue::Float(end));
-        set(&mut e, "trim_offset", ParamValue::Float(offset));
-        set(&mut e, "trim_width", ParamValue::Float(width));
-        let mut img = Image::new(200, 200);
-        render_graphic_layers(&[e], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
-        (0..200).flat_map(|y| (0..200).map(move |x| (x, y))).filter(|&(x, y)| img.get(x, y)[3] > 0.5).collect()
-    }
-
-    #[test]
-    fn trim_path_draws_only_the_asked_part_of_the_outline_as_a_line() {
-        let full = trim_lit(0.0, 100.0, 0.0, 4.0);
-        let quarter = trim_lit(0.0, 25.0, 0.0, 4.0);
-        // the outline is a line, not a filled box
-        assert!(!full.contains(&(100, 100)) && !quarter.contains(&(100, 100)));
-        assert!(full.len() > 800, "the whole outline lights {} px", full.len());
-        let ratio = quarter.len() as f64 / full.len() as f64;
-        assert!((0.2..0.32).contains(&ratio), "a quarter of the length lights about a quarter: {ratio}");
-        // moving the window moves the lit part; a wrapped window (0.9 + 0.25) is still a quarter
-        let moved = trim_lit(0.0, 25.0, 50.0, 4.0);
-        assert!(moved.iter().filter(|p| quarter.contains(p)).count() < moved.len() / 4);
-        let wrapped = trim_lit(0.0, 25.0, 90.0, 4.0);
-        assert!((wrapped.len() as f64 / quarter.len() as f64 - 1.0).abs() < 0.15, "{} vs {}", wrapped.len(), quarter.len());
-        // nothing to show, and a hostile width, draw nothing without panicking
-        assert!(trim_lit(30.0, 30.0, 0.0, 4.0).is_empty());
-        assert!(trim_lit(0.0, 100.0, 0.0, 0.0).is_empty());
-        let _ = trim_lit(-1e9, f64::NAN, 1e30, 1e12);
     }
 
     #[test]

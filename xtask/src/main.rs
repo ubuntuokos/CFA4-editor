@@ -67,6 +67,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("speex", 0),
     ("amr", 0),
     ("hap", 0),
+    ("tsnc", 0),
     ("utvideo", 0),
     ("lagarith", 0),
     ("svq3", 0),
@@ -120,7 +121,9 @@ const LAYERS: &[(&str, u8)] = &[
     ("theora", 0),
     ("sstp", 0),
     ("evc", 0),
+    ("hdrvivid", 0),
     ("ac4", 0),
+    ("audiovivid", 0),
     ("cavs", 0),
     ("avs2", 0),
     ("avs3", 0),
@@ -177,6 +180,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("texture-backend", 1),
     ("texture-host", 1),
     ("texture-ktx", 1),
+    ("texture-orch", 3),
     ("tasks", 2),
     ("preview", 2),
     ("plan-review", 2),
@@ -229,6 +233,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("fetch-client", 3),
     ("account-client", 3),
     ("media-host-client", 3),
+    ("secret-broker", 3),
     ("format", 3),
     ("engine", 4),
     ("platform", 5),
@@ -244,6 +249,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("fetch", 6),
     ("media-host", 6),
     ("system-helper", 6),
+    ("secret-broker-bin", 6),
 ];
 
 /// L0 crates that are not codecs/containers (no `bitstream`-only restriction).
@@ -251,6 +257,7 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 
 /// Allowed same-layer edges (from, to).
 const SAME_LAYER: &[(&str, &str)] = &[
+    ("texture-ktx", "route"),
     ("hrtf", "audio-dsp"),
     ("recipe", "approval"),
     ("creative-workflow", "approval"),
@@ -270,6 +277,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("texture-ktx", "texture-model"),
     ("texture-ktx", "texture-backend"),
     ("texture-ktx", "texture-host"),
+    ("texture-ktx", "metrics"),
     ("media", "frame"),
     ("io-core", "frame"),
     ("capture", "frame"),

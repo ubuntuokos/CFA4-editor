@@ -283,7 +283,11 @@ def build_view_menu(menu: QMenu, monitor: Callable[[], Any]) -> list[QAction]:
         a.triggered.connect(lambda on, at=attr: monitor().set_view(**{at: bool(on)}))
         menu.addAction(a)
         added.append(a)
-        toggles.append((a, lambda v, at=attr: bool(getattr(v, at))))
+
+        def flag(v: MonitorView, at: str = attr) -> bool:
+            return bool(getattr(v, at))
+
+        toggles.append((a, flag))
     add = QAction(tr("Add Guide…"), menu)
     add.setObjectName("view.addGuide")
     add.triggered.connect(lambda: monitor().open_add_guide())

@@ -77,6 +77,7 @@ PANELS = (
     PanelEntry(N_("Spectrogram")),
     PanelEntry(N_("Production Board")),
     PanelEntry(N_("Object View")),
+    PanelEntry(N_("Review Notes")),
     PanelEntry(N_("Reference Monitor")),
     PanelEntry(N_("Timecode")),
     PanelEntry(N_("Project Notes")),
@@ -277,7 +278,13 @@ def panel_action(window: QMainWindow, entry: PanelEntry, dock: QDockWidget | Non
     elif central is not None:  # the Program monitor is the central area: always open
         action.setCheckable(True)
         action.setChecked(True)
-        action.triggered.connect(lambda _c=False: (action.setChecked(True), central.setFocus()))
+        program: QWidget = central
+
+        def keep_open(_checked: bool = False) -> None:
+            action.setChecked(True)
+            program.setFocus()
+
+        action.triggered.connect(keep_open)
     else:
         action.setEnabled(False)
         action.setToolTip(tr(NOT_YET))

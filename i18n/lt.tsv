@@ -1002,7 +1002,6 @@
 	Pinned Edges	Prisegti kraštai
 	Point Text	Taško tekstas
 	Polygon Sides	Daugiakampio kraštinės
-	Trim Path	Kelio apkirpimas
 	Postroll	Po įrašo
 	Preroll	Prieš įrašą
 	Responsive Design - Position	Prisitaikantis dizainas – padėtis
@@ -1835,6 +1834,7 @@
 	Apply Default Video Transition	Taikyti numatytąjį vaizdo perėjimą
 	Apply a cut at each detected cut point	Karpyti ties kiekvienu aptiktu karpymo tašku
 	At Unnumbered Markers	Ties nenumeruotomis žymėmis
+	At Beat Markers	Ties ritmo žymėmis
 	Audio Only	Tik garsas
 	Audio Previews:	Garso peržiūros:
 	Audio analysis:	Garso analizė:
@@ -4831,6 +4831,7 @@ export.summary	Low	žema
 	Filter messages	Filtruoti pranešimus
 	Idle	Laukia
 	Kernel dropped: {count}	Branduolys atmetė: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Siunčiamas grįžtamasis ryšys: {sent} išsiųsta, {dropped} atmesta, {offline} be įrenginio, {errors} klaidų, {unsupported} nepalaikoma
 	Learn Assignments…	Mokytis priskyrimų…
 	Load profile	Įkelti profilį
 	MIDI Monitor…	MIDI monitorius…
@@ -6646,3 +6647,115 @@ export.summary	Low	žema
 	TRANSCRIPT	TRANSKRIPCIJA
 	GENERATING	GENERAVIMAS
 	ERROR	KLAIDA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset pateikia vaizdo takelio failo saugomą ir aktyvią vaizdo sritį bei lygiai vieną MCASubDescriptors elementą (RDD 52, 8.6 skyrius, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantai
+	Hook	Kabliukas
+	Call to action	Raginimas veikti
+	Narrator	Pasakotojas
+	Add Variant	Pridėti variantą
+	Remove Variant	Pašalinti variantą
+	Queue for export	Įtraukti į eksporto eilę
+	Make Variants	Kurti variantus
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Kiekviena eilutė tampa atskira šio klipo seka: medija bendra, naujos tik skirtys
+	The quick clip's sound	Greitojo klipo garsas
+	Same aspect	Tas pats kraštinių santykis
+	Making variants…	Kuriami variantai…
+	{count} variants made	Sukurta variantų: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Užpildykite bent vieną eilutę: kabliuką, raginimą veikti, pasakotoją, kalbą arba kraštinių santykį
+	Quick Clip Variants	Greitojo klipo variantai
+	UI Font Size	Sąsajos šrifto dydis
+	Not recommended on this machine.	Šiame kompiuteryje nerekomenduojama.
+	Preparation needed.	Reikia pasiruošti.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare modulis įkeltas, bet kopijavimas tarp plokščių nepatikrintas: paleiskite vadovo kopijavimo testą.
+	Cannot be determined: some data cannot be read.	Nustatyti neįmanoma: kai kurių duomenų nuskaityti nepavyksta.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Dvi plokštės prijungtos prie dviejų skirtingų procesorių, todėl tiesioginis kopijavimas gali būti lėtesnis nei per sistemos atmintį. Išjungę kompiuterį perkelkite abi plokštes į to paties procesoriaus lizdus.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Abi plokštės yra už mikroschemų rinkinio, kur kopijos gali dingti be klaidos pranešimo. Bent vieną plokštę įstatykite į tiesiogiai su procesoriumi sujungtą lizdą.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Atminties langas (BAR1) mažas, todėl galima bendrinti tik mažus buferius. BIOS įjunkite Above 4G Decoding ir Resizable BAR arba žr. vadovą.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot įjungtas, todėl vietoje sukompiliuotą modulį galima įkelti tik pasirašius jį savo raktu.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU verčia adresus: vadovui reikia branduolio parinkties iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ši NVIDIA tvarkyklės atšaka nepalaikoma (palaikomos: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare modulis neįkeltas.
+	Processor of each card	Kiekvienos plokštės procesorius
+	Slot wiring	Lizdo jungtis
+	Memory window (BAR1)	Atminties langas (BAR1)
+	NVIDIA driver version	NVIDIA tvarkyklės versija
+	VRAMShare module	VRAMShare modulis
+	Not readable: {items}	Nepavyksta nuskaityti: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Jums nieko daryti nereikia: duomenys tarp plokščių keliauja per sistemos atmintį.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Dar nė viena CFA4 funkcija nenaudoja VRAMShare. Įdiegimas padeda tik jūsų pačių programoms (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Jei jūsų plokštės palaiko CUDA P2P (patikrinkite: nvidia-smi topo -p2p r), naudokite jį vietoj VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Įspėjimas: VRAMShare yra eksperimentinis. Jis pakeičia NVIDIA branduolio modulį perkompiliuotu. Keičiant sustabdomas grafinis seansas, tvarkyklės ar branduolio klaida gali sustabdyti kompiuterį ir sunaikinti duomenis, o jūsų plokščių poros palaikymas negarantuojamas.
+	Setup guide of the VRAMShare project ({version})	VRAMShare projekto diegimo vadovas ({version})
+	Memory sharing between graphics cards (VRAMShare)	Atminties bendrinimas tarp vaizdo plokščių (VRAMShare)
+	Apply Anyway	Vis tiek taikyti
+	Correct clock drift (changes clip speed)	Taisyti laikrodžio nuokrypį (pakeičia klipo greitį)
+	{name}: offset {seconds} s, reliable match	{name}: poslinkis {seconds} s, patikimas atitikmuo
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: poslinkis {seconds} s, nepatikimas atitikmuo. Patikrinkite arba naudokite žymes ar In taškus.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
+	Analyzing audio…	Analizuojamas garsas…
+	Insert the selected words at the playhead	Įterpti pažymėtus žodžius ties atkūrimo galvute
+	Overwrite with the selected words at the playhead	Perrašyti pažymėtais žodžiais ties atkūrimo galvute
+	Show Source Transcript (Shift+Z)	Rodyti šaltinio transkripciją (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Poklipis įterpiamas visas. Norėdami rinktis žodžius, atverkite pagrindinį klipą.
+	Transcribe clip	Transkribuoti klipą
+	Open a clip in the Source monitor to see its transcript.	Atverkite klipą šaltinio monitoriuje, kad matytumėte jo transkripciją.
+	Copy Keyframes	Kopijuoti pagrindinius kadrus
+	Paste Keyframes	Įklijuoti pagrindinius kadrus
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importuota: {imported}, praleista: {skipped} (jau yra), atmesta: {failed}
+	Changed by hand	Pakeista rankiniu būdu
+	Back to Template Value	Grįžti prie šablono reikšmės
+	Changed by hand: {count}	Pakeista rankiniu būdu: {count}
+	Update From Template	Atnaujinti iš šablono
+	Hand-changed values kept: {count}	Išsaugotos rankiniu būdu pakeistos reikšmės: {count}
+	Reset to Template Value	Atkurti šablono reikšmę
+	Apply New Version	Taikyti naują versiją
+	Track Plane	Sekti plokštumą
+	Track plane backward and apply	Sekti plokštumą atgal ir pritaikyti
+	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
+	Tracking {done}/{total}	Sekama {done}/{total}
+	Plane applied	Plokštuma pritaikyta
+	External source: {summary}	Išorinis šaltinis: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
+	{provider}, revision {revision}	{provider}, versija {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Žodis po žodžio
+	Pop	Iššokimas
+	No reveal	Be atskleidimo
+	Yellow badge	Geltonas ženklelis
+	White bubble	Baltas debesėlis
+	Outlined text	Kontūrinis tekstas
+	In the center	Centre
+	Near the top	Arčiau viršaus
+	Near the bottom	Arčiau apačios
+	Reveals and Stickers	Atskleidimai ir lipdukai
+	Start on the beat	Pradėti ritmu
+	Reveal Texts	Atskleisti tekstus
+	Sticker text, e.g. NEW!	Lipduko tekstas, pvz., NAUJA!
+	Add Sticker	Pridėti lipduką
+	{count} texts revealed	Atskleista tekstų: {count}
+	Quick Clip Reveal	Greitojo klipo atskleidimas
+	Quick Clip Sticker	Greitojo klipo lipdukas
+	Render previews automatically when idle	Automatiškai atvaizduoti peržiūras neveikos metu
+	Idle time before automatic rendering	Neveikos laikas prieš automatinį atvaizdavimą
+	Disk limit for automatic previews	Automatinių peržiūrų disko riba
+	live data	tiesioginiai duomenys
+	Data Source…	Duomenų šaltinis…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Užpildyti pažymėtos grafikos žymos savybes iš CSV arba JSON failo
+	Data row	Duomenų eilutė
+	Data files (*.csv *.json)	Duomenų failai (*.csv *.json)
+	Data Source	Duomenų šaltinis
+	A change of the file also changes the picture on air	Failo pakeitimas pakeičia ir eteryje rodomą vaizdą
+	Data file	Duomenų failas
+	Only a graphic made from a template can take data.	Duomenis gali priimti tik iš šablono sukurta grafika.
+	Bind Graphic Data	Susieti duomenis su grafika
+	Read Graphic Data	Skaityti grafikos duomenis
+	Review Notes	Peržiūros pastabos
+	Add Review Note	Pridėti peržiūros pastabą
+	List Review Notes	Išvardyti peržiūros pastabas
+	Remove Review Note	Pašalinti peržiūros pastabą
+	Write a note for this range…	Parašykite pastabą šiam intervalui…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Peržiūros pastabų nėra. Pastaba priskiriama įėjimo ir išėjimo taškų intervalui arba kadrui ties atkūrimo galvute.
+	Review notes are not saved with the project.	Peržiūros pastabos neįrašomos su projektu.
+	{note} (changed since the note was made)	{note} (pakeista po pastabos sukūrimo)

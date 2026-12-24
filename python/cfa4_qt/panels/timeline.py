@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..design import content
 from ..calc import evaluate
 from ..i18n import N_, fmt, tr
@@ -1299,7 +1300,7 @@ class TimelineCanvas(QWidget):
         p.save()
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         font = QFont(self.font_small)
-        font.setPixelSize(9)
+        font.setPixelSize(scale.font_px(9))
         p.setFont(font)
         for _pid, x, top, is_in, tag in self.split_marks():
             dx = 4.0 if is_in else -4.0
@@ -1320,12 +1321,12 @@ class TimelineCanvas(QWidget):
         T = theme.current()
         c = QRectF(self.rect()).center()
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         p.setFont(font)
         p.setPen(T.c("text_dim"))
         p.drawText(QRectF(0, c.y() - 12 - 12, self.width(), 24), Qt.AlignmentFlag.AlignCenter, tr("Drop media here to create sequence."))
         if self.project_has_sequence:
-            font.setPixelSize(12)
+            font.setPixelSize(scale.font_px(12))
             p.setFont(font)
             p.drawText(
                 QRectF(0, c.y() + 50 - 12, self.width(), 24), Qt.AlignmentFlag.AlignCenter, tr("Double-click a sequence in the Project panel to open it here.")
@@ -1336,7 +1337,7 @@ class TimelineCanvas(QWidget):
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(T.c("accent_hover" if self._demo_hover else "accent"))
         p.drawRoundedRect(b, 13, 13)
-        font.setPixelSize(12)
+        font.setPixelSize(scale.font_px(12))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(T.c("text_on_accent"))

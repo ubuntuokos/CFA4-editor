@@ -1085,7 +1085,6 @@
 	Size	Розмір
 	Corner Radius	Радіус кутів
 	Polygon Sides	Сторін багатокутника
-	Trim Path	Обрізання контуру
 	Fill	Заливка
 	Stroke	Обведення
 	Stroke 2	Обведення 2
@@ -2822,6 +2821,7 @@
 	Placement:	Розміщення:
 	Sequentially	Послідовно
 	At Unnumbered Markers	На маркерах без номера
+	At Beat Markers	На маркерах ритму
 	Method:	Метод:
 	Insert Edit	Вставлення
 	Overwrite Edit	Перезапис
@@ -4812,6 +4812,7 @@
 	Filter messages	Фільтр повідомлень
 	Idle	Очікування
 	Kernel dropped: {count}	Відкинуто ядром: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Зворотний зв’язок на пристрій: {sent} надіслано, {dropped} відкинуто, {offline} без пристрою, {errors} помилок, {unsupported} не підтримується
 	Learn Assignments…	Навчання призначень…
 	Load profile	Завантажити профіль
 	MIDI Monitor…	Монітор MIDI…
@@ -6626,3 +6627,115 @@
 	TRANSCRIPT	ТРАНСКРИПЦІЯ
 	GENERATING	ГЕНЕРУВАННЯ
 	ERROR	ПОМИЛКА
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset задає збережену й активну область зображення файлу відеодоріжки та рівно один елемент MCASubDescriptors (RDD 52, розділ 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Варіанти
+	Hook	Гачок
+	Call to action	Заклик до дії
+	Narrator	Диктор
+	Add Variant	Додати варіант
+	Remove Variant	Вилучити варіант
+	Queue for export	Поставити в чергу експорту
+	Make Variants	Створити варіанти
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Кожен рядок стає окремою послідовністю з цього кліпу: медіа спільні, нові лише відмінності
+	The quick clip's sound	Звук швидкого кліпу
+	Same aspect	Те саме співвідношення сторін
+	Making variants…	Створення варіантів…
+	{count} variants made	Створено варіантів: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заповніть щонайменше один рядок: гачок, заклик до дії, диктора, мову або співвідношення сторін
+	Quick Clip Variants	Варіанти швидкого кліпу
+	UI Font Size	Розмір шрифту інтерфейсу
+	Not recommended on this machine.	На цьому комп’ютері не рекомендується.
+	Preparation needed.	Потрібна підготовка.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модуль VRAMShare завантажено, але копіювання між картами не перевірено: запустіть тест копіювання з посібника.
+	Cannot be determined: some data cannot be read.	Визначити неможливо: частину даних не вдається прочитати.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Дві карти під’єднані до двох різних процесорів, тому пряме копіювання може бути повільнішим, ніж через системну пам’ять. Вимкнувши комп’ютер, переставте обидві карти в слоти одного процесора.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Обидві карти за чипсетом, де копії можуть губитися без повідомлення про помилку. Вставте принаймні одну карту в слот, під’єднаний до процесора.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Вікно пам’яті (BAR1) мале, тому можна спільно використовувати лише невеликі буфери. Увімкніть у BIOS Above 4G Decoding і Resizable BAR або перегляньте посібник.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot увімкнено, тому локально зібраний модуль завантажиться, лише якщо підписати його власним ключем.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU транслює адреси: посібник вимагає параметра ядра iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ця гілка драйвера NVIDIA не підтримується (підтримуються: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Модуль VRAMShare не завантажено.
+	Processor of each card	Процесор кожної карти
+	Slot wiring	Під’єднання слота
+	Memory window (BAR1)	Вікно пам’яті (BAR1)
+	NVIDIA driver version	Версія драйвера NVIDIA
+	VRAMShare module	Модуль VRAMShare
+	Not readable: {items}	Не читається: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Нічого робити не потрібно: дані передаються між картами через системну пам’ять.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Поки жодна функція CFA4 не використовує VRAMShare. Встановлення допоможе лише вашим власним програмам (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Якщо ваші карти підтримують CUDA P2P (перевірте: nvidia-smi topo -p2p r), користуйтеся ним замість VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Попередження: VRAMShare експериментальний. Він замінює модуль ядра NVIDIA перезібраним. Графічний сеанс на час заміни зупиняється, збій драйвера чи ядра може зупинити комп’ютер і призвести до втрати даних, а підтримка вашої пари карт не гарантується.
+	Setup guide of the VRAMShare project ({version})	Посібник зі встановлення проєкту VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Спільне використання пам’яті відеокартами (VRAMShare)
+	Apply Anyway	Усе одно застосувати
+	Correct clock drift (changes clip speed)	Виправити відхилення годинника (змінює швидкість кліпу)
+	{name}: offset {seconds} s, reliable match	{name}: зсув {seconds} с, надійний збіг
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: зсув {seconds} с, ненадійний збіг. Перевірте його або скористайтеся маркерами чи точками входу.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
+	Analyzing audio…	Аналіз звуку…
+	Insert the selected words at the playhead	Вставити вибрані слова в позицію вказівника відтворення
+	Overwrite with the selected words at the playhead	Перезаписати вибраними словами в позиції вказівника відтворення
+	Show Source Transcript (Shift+Z)	Показати транскрипт джерела (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Підкліп вставляється цілком. Щоб вибирати слова, відкрийте основний кліп.
+	Transcribe clip	Транскрибувати кліп
+	Open a clip in the Source monitor to see its transcript.	Відкрийте кліп у моніторі джерела, щоб побачити його транскрипт.
+	Copy Keyframes	Копіювати ключові кадри
+	Paste Keyframes	Вставити ключові кадри
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Імпортовано: {imported}, пропущено: {skipped} (вже є), відхилено: {failed}
+	Changed by hand	Змінено вручну
+	Back to Template Value	Повернути значення шаблону
+	Changed by hand: {count}	Змінено вручну: {count}
+	Update From Template	Оновити з шаблону
+	Hand-changed values kept: {count}	Збережено значень, змінених вручну: {count}
+	Reset to Template Value	Скинути до значення шаблону
+	Apply New Version	Застосувати нову версію
+	Track Plane	Відстеження площини
+	Track plane backward and apply	Відстежити площину назад і застосувати
+	Track plane forward and apply	Відстежити площину вперед і застосувати
+	Tracking {done}/{total}	Відстеження {done}/{total}
+	Plane applied	Площину застосовано
+	External source: {summary}	Зовнішнє джерело: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревізія {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревізія {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Слово за словом
+	Pop	Вискакування
+	No reveal	Без появи
+	Yellow badge	Жовтий значок
+	White bubble	Біла бульбашка
+	Outlined text	Текст з контуром
+	In the center	По центру
+	Near the top	Ближче до верху
+	Near the bottom	Ближче до низу
+	Reveals and Stickers	Появи та стікери
+	Start on the beat	Починати в такт
+	Reveal Texts	Показати тексти
+	Sticker text, e.g. NEW!	Текст стікера, напр. НОВЕ!
+	Add Sticker	Додати стікер
+	{count} texts revealed	Показано текстів: {count}
+	Quick Clip Reveal	Поява у швидкому кліпі
+	Quick Clip Sticker	Стікер швидкого кліпу
+	Render previews automatically when idle	Автоматично прораховувати перегляди під час простою
+	Idle time before automatic rendering	Час простою перед автоматичним прорахунком
+	Disk limit for automatic previews	Ліміт диска для автоматичних переглядів
+	live data	живі дані
+	Data Source…	Джерело даних…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Заповнити властивості вибраної графічної репліки з файлу CSV або JSON
+	Data row	Рядок даних
+	Data files (*.csv *.json)	Файли даних (*.csv *.json)
+	Data Source	Джерело даних
+	A change of the file also changes the picture on air	Зміна файлу змінює й зображення в ефірі
+	Data file	Файл даних
+	Only a graphic made from a template can take data.	Дані може приймати лише графіка, створена з шаблону.
+	Bind Graphic Data	Прив’язати дані до графіки
+	Read Graphic Data	Прочитати дані графіки
+	Review Notes	Нотатки перевірки
+	Add Review Note	Додати нотатку перевірки
+	List Review Notes	Список нотаток перевірки
+	Remove Review Note	Вилучити нотатку перевірки
+	Write a note for this range…	Напишіть нотатку до цього діапазону…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Немає нотаток перевірки. Нотатка стосується діапазону між точками входу й виходу або кадру біля головки відтворення.
+	Review notes are not saved with the project.	Нотатки перевірки не зберігаються разом із проєктом.
+	{note} (changed since the note was made)	{note} (змінено після створення нотатки)

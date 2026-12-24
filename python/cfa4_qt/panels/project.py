@@ -1042,6 +1042,41 @@ class FreeformCanvas(QWidget):
         self.update()
 
 
+def _parse_external_list(result: Any) -> dict[int, tuple[str, list[dict[str, Any]]]]:
+    """Parse external.list reply into {item_id: (item_name, [record, ...])}."""
+    out: dict[int, tuple[str, list[dict[str, Any]]]] = {}
+    items = result.get("items") if isinstance(result, dict) else None
+    for entry in items if isinstance(items, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        item_id = entry.get("item")
+        if not isinstance(item_id, int) or isinstance(item_id, bool):
+            continue
+        recs: list[dict[str, Any]] = []
+        for r in entry.get("records") or []:
+            rec = r.get("record") if isinstance(r, dict) else None
+            if isinstance(rec, dict):
+                recs.append(rec)
+        if recs:
+            out[item_id] = (str(entry.get("name") or ""), recs)
+    return out
+
+
+def _format_external_record(rec: dict[str, Any]) -> str:
+    """Format one ExternalRecord (provider, revision, file name) for the Project panel."""
+    provider = str(rec.get("provider") or "")
+    revision = str(rec.get("revision") or 1)
+    raw = rec.get("retrieval")
+    retrieval: dict[str, Any] = raw if isinstance(raw, dict) else {}
+    fields_raw = rec.get("fields")
+    fields: dict[str, Any] = fields_raw if isinstance(fields_raw, dict) else {}
+    file_raw = str(retrieval.get("file_name") or fields.get("file_name") or "")
+    file_name = Path(file_raw).name if file_raw else ""
+    if file_name:
+        return fmt("{provider}, revision {revision}, {file}", provider=provider, revision=revision, file=file_name)
+    return fmt("{provider}, revision {revision}", provider=provider, revision=revision)
+
+
 class PreviewArea(QWidget):
     """The selected item's poster frame and its properties (egui's ``preview_area``)."""
 
@@ -1070,11 +1105,17 @@ class PreviewArea(QWidget):
             p.drawImage(QRectF(th.center().x() - w / 2, th.center().y() - h / 2, w, h), img)
         cells = row.get("cells") if isinstance(row.get("cells"), dict) else {}
         video = f", {cells.get('Video Info')}" if row.get("hasVideo") and cells.get("Video Info") else ""
+        item_id = row.get("item")
+        ext_summary = (
+            self.view.panel.external_summary_for(item_id)
+            if isinstance(item_id, int) and not isinstance(item_id, bool)
+            else ""
+        )
         lines = [
             str(row.get("name") or ""),
             f"{tr(str(row.get('type') or ''))}{video}",
             ", ".join(str(x) for x in (cells.get("Media Duration"), cells.get("Frame Rate")) if x),
-            str(cells.get("Audio Info") or ""),
+            fmt("External source: {summary}", summary=ext_summary) if ext_summary else str(cells.get("Audio Info") or ""),
             fmt("Video Usage: {vu}  Audio Usage: {au}", vu=row.get("videoUsage", 0), au=row.get("audioUsage", 0)),
         ]
         y = 6.0
@@ -1300,8 +1341,14 @@ class BinView(QWidget):
         layout.setSpacing(3)
         layout.addLayout(head)
         layout.addLayout(search)
+        self.external_meta = QLabel(self)
+        self.external_meta.setObjectName(f"{prefix}.externalMetadata")
+        self.external_meta.setWordWrap(True)
+        self.external_meta.hide()
+
         layout.addWidget(self.preview)
         layout.addWidget(self.stack, 1)
+        layout.addWidget(self.external_meta)
         layout.addLayout(foot)
         self._apply_mode()
 
@@ -1453,6 +1500,7 @@ class BinView(QWidget):
             pv = d.get("preview")
             self.preview.row = pv if isinstance(pv, dict) else None
             self.preview.update()
+        self.update_external_metadata()
 
     def _apply_mode(self) -> None:
         mode = self.mode
@@ -1600,7 +1648,59 @@ class BinView(QWidget):
             bins = [it.data(0, BIN_ROLE) for it in self.tree.selectedItems() if it.data(0, BIN_ROLE) is not None]
         self.selected_bin = bins[-1] if bins and not items else None
         del view
+        self.update_external_metadata()
         self.panel.command.emit("project.select", {"items": items})
+
+    def update_external_metadata(self) -> None:
+        """Show external.list origin metadata for the selected item(s), or all items with
+        external sources when nothing is selected (CFA4-VIDEO-EXTERNAL-SOURCES-001 DP-11)."""
+        sources = self.panel.external_sources
+        parts: list[str] = []
+        sel = self.selected_items()
+        if sel:
+            matched = [item_id for item_id in sel if item_id in sources]
+            for item_id in matched:
+                name, recs = sources[item_id]
+                summary = "; ".join(_format_external_record(r) for r in recs)
+                parts.append(f"{name}: {summary}" if len(matched) > 1 and name else summary)
+        elif sources:
+            for item_id in sorted(sources):
+                name, recs = sources[item_id]
+                summary = "; ".join(_format_external_record(r) for r in recs)
+                parts.append(f"{name}: {summary}" if name else summary)
+        if parts:
+            self.external_meta.setText(fmt("External source: {summary}", summary=" | ".join(parts)))
+            self.external_meta.show()
+        else:
+            self.external_meta.clear()
+            self.external_meta.hide()
+        self._apply_external_tooltips()
+
+    def _apply_external_tooltips(self) -> None:
+        sources = self.panel.external_sources
+        def walk_tree(it: QTreeWidgetItem) -> None:
+            item_id = it.data(0, ITEM_ROLE)
+            if isinstance(item_id, int) and not isinstance(item_id, bool) and item_id in sources:
+                summary = self.panel.external_summary_for(item_id)
+                if summary and not it.toolTip(0):
+                    it.setToolTip(0, fmt("External source: {summary}", summary=summary))
+            for i in range(it.childCount()):
+                child = it.child(i)
+                if child is not None:
+                    walk_tree(child)
+        for i in range(self.tree.topLevelItemCount()):
+            top = self.tree.topLevelItem(i)
+            if top is not None:
+                walk_tree(top)
+        for i in range(self.icons.count()):
+            lit = self.icons.item(i)
+            if lit is None:
+                continue
+            item_id = lit.data(ITEM_ROLE)
+            if isinstance(item_id, int) and not isinstance(item_id, bool) and item_id in sources:
+                summary = self.panel.external_summary_for(item_id)
+                if summary and not lit.toolTip():
+                    lit.setToolTip(fmt("External source: {summary}", summary=summary))
 
     def _open(self, item: Any, bin_id: Any, row: Any) -> None:
         if isinstance(bin_id, int):
@@ -2184,6 +2284,7 @@ class ProjectPanel(QWidget):
         self.engine = engine
         self.project: dict[str, Any] | None = None
         self.view: dict[str, Any] = {}  # project.view.get
+        self.external_sources: dict[int, tuple[str, list[dict[str, Any]]]] = {}  # external.list
         self.presets: list[dict[str, Any]] = []
         self.dialog: QDialog | None = None  # the open dialog (egui's ``project_panel.dialog``)
         self.media = TimelineMedia(self)
@@ -2261,8 +2362,24 @@ class ProjectPanel(QWidget):
         engine = self.engine
         if engine is not None and getattr(engine, "running", False):
             engine.execute("project.view.get", {}, on_reply=lambda r, _b: self._got_view(r), on_error=lambda _m: self._got_view(None))
+            engine.execute("external.list", {}, on_reply=lambda r, _b: self._got_external_sources(r), on_error=lambda _m: self._got_external_sources(None))
         else:
             self._got_view(None)
+            self._got_external_sources(None)
+
+    def _got_external_sources(self, result: Any) -> None:
+        self.external_sources = _parse_external_list(result)
+        for v in self.views():
+            v.update_external_metadata()
+            if v.preview.isVisible():
+                v.preview.update()
+
+    def external_summary_for(self, item_id: int) -> str:
+        entry = self.external_sources.get(item_id)
+        if entry is None:
+            return ""
+        _name, recs = entry
+        return "; ".join(_format_external_record(r) for r in recs)
 
     def _got_view(self, result: Any) -> None:
         self.view = result if isinstance(result, dict) else {}

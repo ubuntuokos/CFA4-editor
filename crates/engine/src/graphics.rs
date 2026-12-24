@@ -4,7 +4,9 @@
 //! (see `cfa4_project::graphic`). Commands address a clip by `clip` (default: the first
 //! selected graphic clip, else the topmost graphic clip under the playhead) and a layer by
 //! `layer` = index among the clip's graphic layers, 0 = back (default: the selected layer, else
-//! the frontmost). Property values are keyframe-aware: on an animated property they set the value
+//! the frontmost). `uid` (or `uids` for several) names a layer by its stable id instead, and the
+//! creating commands take a `ref` name that later steps of one `plan.prepare` use as a `uid`.
+//! Property values are keyframe-aware: on an animated property they set the value
 //! at the playhead.
 
 use cfa4_geom::Vec2;
@@ -18,7 +20,7 @@ use crate::commands::{CommandSpec, always, bad, bool_p, f64_p, has_seq, str_p, t
 use crate::{EngineError, Result, Session};
 
 type Run = fn(&mut Session, &Value) -> Result<Value>;
-const ANIM_PARAMS: &str = r#"{"clip":id?,"layer":n|name?,"duration":seconds?,"delay":seconds?}"#;
+const ANIM_PARAMS: &str = r#"{"clip":id?,"layer":n|name?,"uid":uid?,"duration":seconds?,"delay":seconds?}"#;
 type Enabled = fn(&Session) -> std::result::Result<(), String>;
 
 fn spec(
@@ -48,6 +50,11 @@ pub fn target_clip(s: &Session, p: &Value) -> Option<ClipId> {
     if let Some(c) = u64_p(p, "clip").map(ClipId) {
         return is_graphic(s, seq, c).then_some(c);
     }
+    // a `ref` given as `uid` also says which clip
+    if let Some(name) = p.get("uid").and_then(Value::as_str) {
+        let (c, _) = *s.layer_refs.as_ref()?.get(name)?;
+        return is_graphic(s, seq, c).then_some(c);
+    }
     if let Some(c) = s.state.selection.iter().copied().find(|c| is_graphic(s, seq, *c)) {
         return Some(c);
     }
@@ -68,6 +75,11 @@ pub(crate) fn layer_effect_index(s: &Session, clip: ClipId, p: &Value) -> Result
     if idx.is_empty() {
         return Err(bad("graphics", "the graphic has no layers"));
     }
+    if let Some(v) = p.get("uid").filter(|v| !v.is_null()) {
+        let l = layer_of_uid(s, &it.effects, clip, v)?;
+        let e = *idx.get(l).ok_or_else(|| bad("graphics", "no such layer"))?;
+        return Ok((l, e));
+    }
     let l = match p.get("layer") {
         Some(Value::Number(n)) => n.as_u64().unwrap_or(0) as usize,
         Some(Value::String(name)) => (0..idx.len())
@@ -77,6 +89,57 @@ pub(crate) fn layer_effect_index(s: &Session, clip: ClipId, p: &Value) -> Result
     };
     let e = *idx.get(l).ok_or_else(|| bad("graphics", format!("no layer {l}")))?;
     Ok((l, e))
+}
+
+/// Layer index of the layer of `clip` with id `v`: a `uid` number, or inside `plan.prepare` the
+/// `ref` an earlier step gave its layer. An unknown id is an error, never another layer.
+fn layer_of_uid(s: &Session, effects: &[EffectInstance], clip: ClipId, v: &Value) -> Result<usize> {
+    let uid = match v {
+        Value::String(name) => match s.layer_refs.as_ref().and_then(|r| r.get(name)) {
+            Some((c, uid)) if *c == clip => *uid,
+            Some(_) => return Err(bad("graphics", format!("`{name}` is a layer of another clip"))),
+            None => return Err(bad("graphics", format!("no layer ref `{name}` (a `ref` works inside `plan.prepare`)"))),
+        },
+        _ => v.as_u64().ok_or_else(|| bad("graphics", "`uid` must be a number or a `ref` name"))?,
+    };
+    layer_indices(effects)
+        .iter()
+        .position(|&ei| uid != 0 && effects.get(ei).is_some_and(|e| cfa4_project::gtemplate::layer_uid(e) == uid))
+        .ok_or_else(|| bad("graphics", format!("no layer with uid {uid}")))
+}
+
+/// The layer indices a command names with `uids` (ids or refs) or `layers` (positions).
+fn listed_layers(s: &Session, clip: ClipId, p: &Value) -> Result<Option<Vec<usize>>> {
+    if let Some(a) = p.get("uids").and_then(Value::as_array) {
+        let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+        let (_, it) = seq.find_item(clip).ok_or_else(|| bad("graphics", "no such clip"))?;
+        return a.iter().map(|v| layer_of_uid(s, &it.effects, clip, v)).collect::<Result<Vec<_>>>().map(Some);
+    }
+    Ok(p.get("layers").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_u64).map(|v| v as usize).collect()))
+}
+
+/// The `ref` a creating command was given, checked before anything changes.
+fn ref_p<'a>(s: &Session, cmd: &str, p: &'a Value) -> Result<Option<&'a str>> {
+    let Some(v) = p.get("ref").filter(|v| !v.is_null()) else { return Ok(None) };
+    let name = v.as_str().filter(|n| !n.is_empty() && n.len() <= 64).ok_or_else(|| bad(cmd, "`ref` must be 1 … 64 bytes of text"))?;
+    let Some(refs) = s.layer_refs.as_ref() else { return Err(bad(cmd, "`ref` works only inside `plan.prepare`")) };
+    if refs.contains_key(name) {
+        return Err(bad(cmd, format!("`ref` `{name}` is already used")));
+    }
+    Ok(Some(name))
+}
+
+/// What a creating command returns: the clip, the layer's index and uid; records its `ref`.
+fn created(s: &mut Session, clip: ClipId, layer: usize, name: Option<&str>) -> Value {
+    let uid = s
+        .active_sequence()
+        .and_then(|q| q.find_item(clip))
+        .and_then(|(_, it)| layer_indices(&it.effects).get(layer).and_then(|&ei| it.effects.get(ei)))
+        .map_or(0, cfa4_project::gtemplate::layer_uid);
+    if let (Some(name), Some(refs)) = (name, s.layer_refs.as_mut()) {
+        refs.insert(name.to_string(), (clip, uid));
+    }
+    json!({"clip": clip.0, "layer": layer, "uid": uid})
 }
 
 pub(crate) fn vec2_p(p: &Value, k: &str) -> Option<Vec2> {
@@ -98,6 +161,8 @@ pub(crate) fn graphic_source(p: &mut cfa4_project::Project, w: u32, h: u32, rate
 /// Place a new graphic clip holding `layer` at the playhead: on the first video track above the
 /// topmost clip at the playhead that is free for the duration (a track is added if needed).
 fn new_graphic_clip(s: &mut Session, cmd: &str, layer: cfa4_project::EffectInstance, name: &str, p: &Value) -> Result<ClipId> {
+    let mut layer = layer;
+    layer.layer.get_or_insert_with(Default::default).uid = 1;
     let seconds = f64_p(p, "seconds").unwrap_or(5.0).max(0.01);
     // Here `seconds` is duration, not the generic time parser's placement alias.
     let mut placement = p.clone();
@@ -179,6 +244,7 @@ fn add_layer(s: &mut Session, clip: ClipId, mut layer: cfa4_project::EffectInsta
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
         // new layers go in front: after the last graphic layer
         let pos = layer_indices(&it.effects).last().map_or(it.effects.len(), |l| l + 1);
+        layer.layer.get_or_insert_with(Default::default).uid = crate::layer_ids::next_uid(&it.effects);
         it.effects.insert(pos, layer);
         let n = layer_indices(&it.effects).len() - 1;
         st.selection = vec![clip];
@@ -208,10 +274,6 @@ fn param_id(k: &str) -> &str {
         "boxHeight" => "box_height",
         "anchorPoint" => "anchor",
         "cornerRadius" => "corner_radius",
-        "trimStart" => "trim_start",
-        "trimEnd" => "trim_end",
-        "trimOffset" => "trim_offset",
-        "trimWidth" => "trim_width",
         "perspTilt" | "perspectiveTilt" => "persp_tilt",
         "perspTurn" | "perspectiveTurn" => "persp_turn",
         "perspDistance" | "perspectiveDistance" => "persp_distance",
@@ -239,23 +301,28 @@ fn param_id(k: &str) -> &str {
     }
 }
 
+/// The names of a choice parameter's options (empty when the parameter has none).
+pub(crate) fn choice_opts(id: &str) -> &'static [&'static str] {
+    match id {
+        "align" => graphic::ALIGN_OPTS,
+        "caps" => graphic::CAPS_OPTS,
+        "stroke_type" | "stroke2_type" => graphic::STROKE_OPTS,
+        "fill_kind" => graphic::FILL_KIND_OPTS,
+        "reveal" => graphic::REVEAL_OPTS,
+        "blend" => cfa4_project::effect::BLEND_MODES,
+        "char_anim" => graphic::CHAR_ANIM_OPTS,
+        "char_order" | "stagger_order" => graphic::CHAR_ORDER_OPTS,
+        "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
+        "shape" => SHAPE_OPTS,
+        "fit" => graphic::FIT_OPTS,
+        _ => &[],
+    }
+}
+
 /// JSON value for a property, accepting names for choices ("center", "small caps", "ellipse"…).
 pub(crate) fn to_param(template: &ParamValue, id: &str, v: &Value) -> Option<ParamValue> {
     if let (ParamValue::Choice(_), Value::String(name)) = (template, v) {
-        let opts: &[&str] = match id {
-            "align" => graphic::ALIGN_OPTS,
-            "caps" => graphic::CAPS_OPTS,
-            "stroke_type" | "stroke2_type" => graphic::STROKE_OPTS,
-            "fill_kind" => graphic::FILL_KIND_OPTS,
-            "reveal" => graphic::REVEAL_OPTS,
-            "blend" => cfa4_project::effect::BLEND_MODES,
-            "char_anim" => graphic::CHAR_ANIM_OPTS,
-            "char_order" | "stagger_order" => graphic::CHAR_ORDER_OPTS,
-            "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
-            "shape" => SHAPE_OPTS,
-            "fit" => graphic::FIT_OPTS,
-            _ => &[],
-        };
+        let opts = choice_opts(id);
         let n = name.to_ascii_lowercase().replace('_', " ");
         let n = if n == "centre" { "center".to_string() } else { n };
         return opts.iter().position(|o| o.to_ascii_lowercase() == n).map(|i| ParamValue::Choice(i as u32));
@@ -275,7 +342,7 @@ fn param_entry<'a>(e: &'a mut EffectInstance, id: &str) -> Option<&'a mut Param>
 
 /// Set properties `props` on layer `e` (keyframe-aware at media time `mt`). Changing the text
 /// keeps per-character styles on their characters.
-fn apply_props(e: &mut EffectInstance, props: &serde_json::Map<String, Value>, mt: Tick) -> Result<()> {
+pub(crate) fn apply_props(e: &mut EffectInstance, props: &serde_json::Map<String, Value>, mt: Tick) -> Result<()> {
     for (k, v) in props {
         if k == "enabled" {
             e.enabled = v.as_bool().unwrap_or(true);
@@ -505,7 +572,11 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
             }))
         })
         .collect();
-    let meta = it.graphic.as_deref().map(|m| serde_json::to_value(m).unwrap_or_default());
+    // the baseline is bookkeeping (`graphics.describe` says what was changed by hand)
+    let meta = it
+        .graphic
+        .as_deref()
+        .map(|m| serde_json::to_value(cfa4_project::graphic_design::GraphicMeta { baseline: Vec::new(), ..m.clone() }).unwrap_or_default());
     let source = s.project.source_graphics.contains_key(&it.item).then_some(it.item.0);
     Ok(
         json!({"clip": clip.0, "name": it.name, "start": it.start.0, "duration": it.duration.0, "canvas": [size.0, size.1], "layers": layers, "graphic": meta, "sourceGraphic": source}),
@@ -544,8 +615,8 @@ fn layer_boxes(s: &Session, clip: ClipId, layers: &[usize]) -> Result<(Vec<(usiz
 }
 
 fn layers_p(s: &Session, clip: ClipId, p: &Value) -> Result<Vec<usize>> {
-    if let Some(a) = p.get("layers").and_then(Value::as_array) {
-        return Ok(a.iter().filter_map(Value::as_u64).map(|v| v as usize).collect());
+    if let Some(listed) = listed_layers(s, clip, p)? {
+        return Ok(listed);
     }
     if !s.state.graphic_layers.is_empty() {
         return Ok(s.state.graphic_layers.clone());
@@ -829,7 +900,7 @@ fn has_graphics_in_seq(s: &Session) -> std::result::Result<(), String> {
     if graphic_clips(s).is_empty() { Err("the sequence has no graphics".into()) } else { Ok(()) }
 }
 
-const ALIGN_PARAMS: &str = r#"{"clip":id?,"layers":[n]? (default: the selected layers; selected video clips move by Motion Position)}"#;
+const ALIGN_PARAMS: &str = r#"{"clip":id?,"layers":[n]|"uids":[uid]? (default: the selected layers; selected video clips move by Motion Position)}"#;
 
 macro_rules! align_cmd {
     ($id:literal, $label:literal, $menu:expr, $how:literal, $mode:expr, $en:expr) => {
@@ -839,7 +910,9 @@ macro_rules! align_cmd {
 
 macro_rules! arrange_cmd {
     ($id:literal, $label:literal, $sc:literal, $to:literal) => {
-        spec($id, $label, &["Graphics and Titles", "Arrange"], Some($sc), r#"{"clip":id?,"layer":n?}"#, has_graphic, |s, p| arrange_layer(s, p, json!($to)))
+        spec($id, $label, &["Graphics and Titles", "Arrange"], Some($sc), r#"{"clip":id?,"layer":n?,"uid":uid?}"#, has_graphic, |s, p| {
+            arrange_layer(s, p, json!($to))
+        })
     };
 }
 
@@ -988,15 +1061,12 @@ fn menu_commands() -> Vec<CommandSpec> {
             "Reset All Parameters",
             &["Graphics and Titles"],
             None,
-            r#"{"clip":id?,"layers":[n]? (default: the selected layers, else all)}"#,
+            r#"{"clip":id?,"layers":[n]|"uids":[uid]? (default: the selected layers, else all)}"#,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.resetAllParameters", "no graphic clip"))?;
                 let frame = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
-                let want: Vec<usize> = match p.get("layers").and_then(Value::as_array) {
-                    Some(a) => a.iter().filter_map(Value::as_u64).map(|v| v as usize).collect(),
-                    None => s.state.graphic_layers.clone(),
-                };
+                let want = listed_layers(s, clip, p)?.unwrap_or_else(|| s.state.graphic_layers.clone());
                 let n = s.edit_sequence("Reset All Parameters", |q, _, _| {
                     let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
                     let mut n = 0;
@@ -1100,7 +1170,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Text",
             &["Graphics and Titles", "New Layer"],
             Some("Cmd+T"),
-            r#"{"text":str="New Text","position":[x,y]? (point text: its alignment point on the first baseline; with `box`: the box's top-left corner),"box":[w,h]? (paragraph text wrapped in a box this size),"clip":id?,"newClip":bool?,"vertical":bool=false,"size":px=100,"font":str?,"fontStyle":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
+            r#"{"text":str="New Text","position":[x,y]? (point text: its alignment point on the first baseline; with `box`: the box's top-left corner),"box":[w,h]? (paragraph text wrapped in a box this size),"clip":id?,"newClip":bool?,"ref":str?,"vertical":bool=false,"size":px=100,"font":str?,"fontStyle":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
             has_seq,
             |s, p| {
                 let text = str_p(p, "text").unwrap_or("New Text").to_string();
@@ -1126,6 +1196,7 @@ pub fn commands() -> Vec<CommandSpec> {
                         layer.params.insert(id.into(), Param::new(ParamValue::Text(v.into())));
                     }
                 }
+                let layer_ref = ref_p(s, "graphics.newText", p)?;
                 let into = if p.get("newClip").and_then(Value::as_bool) == Some(true) { None } else { u64_p(p, "clip").map(ClipId) };
                 let into = into.filter(|c| s.active_sequence().is_some_and(|q| is_graphic(s, q, *c)));
                 let (clip, layer_i) = match into {
@@ -1135,7 +1206,7 @@ pub fn commands() -> Vec<CommandSpec> {
                         (new_graphic_clip(s, "graphics.newText", layer, &name, p)?, 0)
                     }
                 };
-                Ok(json!({"clip": clip.0, "layer": layer_i}))
+                Ok(created(s, clip, layer_i, layer_ref))
             },
         ),
         spec(
@@ -1143,7 +1214,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Shape",
             &[],
             None,
-            r#"{"shape":"rectangle|ellipse|polygon|path","position":[x,y]? (the shape's centre),"size":[w,h]=[400,200],"points":[[x,y],…]?,"clip":id? (add the shape to this graphic),"seconds":f64=5,"track":index?,"time":ticks?}"#,
+            r#"{"shape":"rectangle|ellipse|polygon|path","position":[x,y]? (the shape's centre),"size":[w,h]=[400,200],"points":[[x,y],…]?,"clip":id? (add the shape to this graphic),"ref":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
             has_seq,
             |s, p| {
                 let shape = str_p(p, "shape").unwrap_or("rectangle").to_ascii_lowercase();
@@ -1163,12 +1234,13 @@ pub fn commands() -> Vec<CommandSpec> {
                     return Err(bad("graphics.newShape", "a path needs at least 3 points"));
                 }
                 let layer = new_shape_layer(k, pos, size, points);
+                let layer_ref = ref_p(s, "graphics.newShape", p)?;
                 let into = u64_p(p, "clip").map(ClipId).filter(|c| s.active_sequence().is_some_and(|q| is_graphic(s, q, *c)));
                 let (clip, layer_i) = match into {
                     Some(c) => (c, add_layer(s, c, layer)?),
                     None => (new_graphic_clip(s, "graphics.newShape", layer, "Shape", p)?, 0),
                 };
-                Ok(json!({"clip": clip.0, "layer": layer_i}))
+                Ok(created(s, clip, layer_i, layer_ref))
             },
         ),
         spec(
@@ -1176,7 +1248,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Media Layer",
             &[],
             None,
-            r#"{"item":id? (a picture or video project item; default: the one selected in the Project panel),"position":[x,y]? (the layer's centre),"size":[w,h]? (default: the item's frame, fitted in the sequence frame),"clip":id? (add the layer to this graphic),"seconds":f64=5,"track":index?,"time":ticks?}"#,
+            r#"{"item":id? (a picture or video project item; default: the one selected in the Project panel),"position":[x,y]? (the layer's centre),"size":[w,h]? (default: the item's frame, fitted in the sequence frame),"clip":id? (add the layer to this graphic),"ref":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
             has_seq,
             |s, p| {
                 let item = u64_p(p, "item")
@@ -1203,12 +1275,13 @@ pub fn commands() -> Vec<CommandSpec> {
                     return Err(bad("graphics.newMedia", "`size` must be positive"));
                 }
                 let layer = new_media_layer(item, pos, size);
+                let layer_ref = ref_p(s, "graphics.newMedia", p)?;
                 let into = u64_p(p, "clip").map(ClipId).filter(|c| s.active_sequence().is_some_and(|q| is_graphic(s, q, *c)));
                 let (clip, layer_i) = match into {
                     Some(c) => (c, add_layer(s, c, layer)?),
                     None => (new_graphic_clip(s, "graphics.newMedia", layer, &name, p)?, 0),
                 };
-                Ok(json!({"clip": clip.0, "layer": layer_i}))
+                Ok(created(s, clip, layer_i, layer_ref))
             },
         ),
         spec(
@@ -1216,7 +1289,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Edit Text",
             &[],
             None,
-            r#"{"clip":id?,"layer":n|name?,"text":str,"merge":bool? (coalesce with the previous Edit Text undo step)}"#,
+            r#"{"clip":id?,"layer":n|name?,"uid":uid?,"text":str,"merge":bool? (coalesce with the previous Edit Text undo step)}"#,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.setText", "no graphic clip"))?;
@@ -1239,7 +1312,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Set Graphic Properties",
             &[],
             None,
-            r##"{"clip":id?,"layer":n|name?,"props":{"font":"Inter","font_style":"Bold","size":120,"align":"center","tracking":50,"leading":0,"fill_color":"#ffcc00","stroke":true,"stroke_width":6,"background":true,"shadow":true,"position":[x,y],"scale":100,"rotation":0,"opacity":100,…},"time":ticks?,"merge":bool?,"begin":bool?,"shown":bool? (true: `position` is where the layer is shown, after its pins: a monitor drag)}"##,
+            r##"{"clip":id?,"layer":n|name?,"uid":uid?,"props":{"font":"Inter","font_style":"Bold","size":120,"align":"center","tracking":50,"leading":0,"fill_color":"#ffcc00","stroke":true,"stroke_width":6,"background":true,"shadow":true,"position":[x,y],"scale":100,"rotation":0,"opacity":100,…},"time":ticks?,"merge":bool?,"begin":bool?,"shown":bool? (true: `position` is where the layer is shown, after its pins: a monitor drag)}"##,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.set", "no graphic clip"))?;
@@ -1264,19 +1337,18 @@ pub fn commands() -> Vec<CommandSpec> {
             "Text Layer Type",
             &[],
             None,
-            r#"{"clip":id?,"layer":n|name?,"type":"point|paragraph" (point: no box, handles scale the text; paragraph: the text wraps in a box that handles resize)}"#,
+            r#"{"clip":id?,"layer":n|name?,"uid":uid?,"type":"point|paragraph" (point: no box, handles scale the text; paragraph: the text wraps in a box that handles resize)}"#,
             has_graphic,
             set_text_type,
         ),
-        spec("graphics.selectLayer", "Select Graphic Layer", &[], None, r#"{"clip":id?,"layers":[n]}"#, has_graphic, |s, p| {
+        spec("graphics.selectLayer", "Select Graphic Layer", &[], None, r#"{"clip":id?,"layers":[n]|"uids":[uid]}"#, has_graphic, |s, p| {
             let clip = target_clip(s, p).ok_or_else(|| bad("graphics.selectLayer", "no graphic clip"))?;
-            let layers: Vec<usize> =
-                p.get("layers").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_u64).map(|v| v as usize).collect()).unwrap_or_default();
+            let layers = listed_layers(s, clip, p)?.unwrap_or_default();
             s.state.selection = vec![clip];
             s.state.graphic_layers = layers;
             Ok(Value::Null)
         }),
-        spec("graphics.deleteLayer", "Delete Graphic Layer", &[], None, r#"{"clip":id?,"layer":n?}"#, has_graphic, |s, p| {
+        spec("graphics.deleteLayer", "Delete Graphic Layer", &[], None, r#"{"clip":id?,"layer":n?,"uid":uid?}"#, has_graphic, |s, p| {
             let clip = target_clip(s, p).ok_or_else(|| bad("graphics.deleteLayer", "no graphic clip"))?;
             let (_, ei) = layer_effect_index(s, clip, p)?;
             s.edit_sequence("Delete Graphic Layer", |q, _, st| {
@@ -1292,7 +1364,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Group",
             &[],
             None,
-            r#"{"clip":id?,"layers":[n]? (default: the selected layers)} (puts the layers in a new group layer that moves, turns, scales, fades and staggers them together; returns the group's layer index)"#,
+            r#"{"clip":id?,"layers":[n]|"uids":[uid]? (default: the selected layers)} (puts the layers in a new group layer that moves, turns, scales, fades and staggers them together; returns the group's layer index)"#,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.group", "no graphic clip"))?;
@@ -1329,6 +1401,7 @@ pub fn commands() -> Vec<CommandSpec> {
                 if members.is_empty() {
                     return Err(bad("graphics.group", "select the layers to group (a group cannot go in a group)"));
                 }
+                let layer_ref = ref_p(s, "graphics.group", p)?;
                 let n = s.edit_sequence("Group Layers", |q, _, st| {
                     let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
                     let idx = layer_indices(&it.effects);
@@ -1354,7 +1427,7 @@ pub fn commands() -> Vec<CommandSpec> {
                     st.graphic_layers = vec![n];
                     Ok(n)
                 })?;
-                Ok(json!({"clip": clip.0, "layer": n}))
+                Ok(created(s, clip, n, layer_ref))
             },
         ),
         spec(
@@ -1380,11 +1453,13 @@ pub fn commands() -> Vec<CommandSpec> {
                 if let Some(n) = existing {
                     s.state.selection = vec![clip];
                     s.state.graphic_layers = vec![n];
-                    return Ok(json!({"clip": clip.0, "layer": n}));
+                    let layer_ref = ref_p(s, "graphics.newCamera", p)?;
+                    return Ok(created(s, clip, n, layer_ref));
                 }
                 let cam = graphic::new_camera_layer(Vec2::new(f64::from(size.0) / 2.0, f64::from(size.1) / 2.0));
+                let layer_ref = ref_p(s, "graphics.newCamera", p)?;
                 let n = add_layer(s, clip, cam)?;
-                Ok(json!({"clip": clip.0, "layer": n}))
+                Ok(created(s, clip, n, layer_ref))
             },
         ),
         spec(
@@ -1392,7 +1467,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Ungroup",
             &[],
             None,
-            r#"{"clip":id?,"layer":n? (the group, or one of its layers; default: the selected layer)} (removes the group layer; its layers stay where their own transforms put them)"#,
+            r#"{"clip":id?,"layer":n?,"uid":uid? (the group, or one of its layers; default: the selected layer)} (removes the group layer; its layers stay where their own transforms put them)"#,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.ungroup", "no graphic clip"))?;
@@ -1422,7 +1497,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Arrange Graphic Layer",
             &[],
             None,
-            r#"{"clip":id?,"layer":n?,"to":"front|back|forward|backward"|index}"#,
+            r#"{"clip":id?,"layer":n?,"uid":uid?,"to":"front|back|forward|backward"|index}"#,
             has_graphic,
             |s, p| {
                 let to = p.get("to").cloned().unwrap_or(json!("front"));
@@ -1434,7 +1509,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Align Layers",
             &[],
             None,
-            r#"{"clip":id?,"layers":[n]?,"align":"left|hcenter|right|top|vcenter|bottom","to":"frame|group|selection"="frame" (frame: each layer; group: the layers' union; one layer always aligns to the frame)}"#,
+            r#"{"clip":id?,"layers":[n]|"uids":[uid]?,"align":"left|hcenter|right|top|vcenter|bottom","to":"frame|group|selection"="frame" (frame: each layer; group: the layers' union; one layer always aligns to the frame)}"#,
             has_graphic,
             |s, p| {
                 let how = str_p(p, "align").ok_or_else(|| bad("graphics.align", "need `align`"))?.to_string();
@@ -1451,7 +1526,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Distribute Layers",
             &[],
             None,
-            r#"{"clip":id?,"layers":[n] (3 or more)?,"axis":"horizontal|vertical","space":bool=false (equal gaps instead of equal centre spacing)}"#,
+            r#"{"clip":id?,"layers":[n]|"uids":[uid] (3 or more)?,"axis":"horizontal|vertical","space":bool=false (equal gaps instead of equal centre spacing)}"#,
             has_graphic,
             |s, p| {
                 let vertical = str_p(p, "axis") == Some("vertical");
@@ -1462,6 +1537,10 @@ pub fn commands() -> Vec<CommandSpec> {
         query("graphics.list", "List Graphic Layers", r#"{"clip":id?}"#, |s, p| {
             let clip = target_clip(s, p).ok_or_else(|| bad("graphics.list", "no graphic clip"))?;
             list_layers(s, clip)
+        }),
+        query("graphics.describe", "Describe Graphic", r#"{"clip":id?} (every layer with its uid, parameters and keyframes)"#, |s, p| {
+            let clip = target_clip(s, p).ok_or_else(|| bad("graphics.describe", "no graphic clip"))?;
+            crate::graphic_describe::describe(s, clip)
         }),
         query("fonts.list", "List Fonts", r#"{"system":bool=true (scan the system font folders)}"#, |_, p| {
             if p.get("system").and_then(Value::as_bool).unwrap_or(true) {

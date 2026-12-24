@@ -992,7 +992,6 @@
 	Pinned Edges	Kinnitatud servad
 	Point Text	Punkttekst
 	Polygon Sides	Hulknurga küljed
-	Trim Path	Tee kärpimine
 	Postroll	Järelkerimine
 	Preroll	Eelkerimine
 	Responsive Design - Position	Kohanduv kujundus – asukoht
@@ -1823,6 +1822,7 @@
 	Apply Default Video Transition	Rakenda video vaikeüleminek
 	Apply a cut at each detected cut point	Tee igas tuvastatud lõikepunktis lõige
 	At Unnumbered Markers	Nummerdamata markeritel
+	At Beat Markers	Löögimarkeritel
 	Audio Only	Ainult heli
 	Audio Previews:	Heli eelvaated:
 	Audio analysis:	Helianalüüs:
@@ -4833,6 +4833,7 @@ export.summary	Low	madal
 	Filter messages	Filtreeri sõnumid
 	Idle	Jõude
 	Kernel dropped: {count}	Kernel jättis kõrvale: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Väljuv tagasiside: {sent} saadetud, {dropped} hüljatud, {offline} seadmeta, {errors} viga, {unsupported} toetamata
 	Learn Assignments…	Õpi määranguid…
 	Load profile	Laadi profiil
 	MIDI Monitor…	MIDI-monitor…
@@ -6645,3 +6646,115 @@ export.summary	Low	madal
 	TRANSCRIPT	TRANSKRIPTSIOON
 	GENERATING	GENEREERIMINE
 	ERROR	VIGA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset annab pildiraja faili salvestatud ja aktiivse pildiala ning täpselt ühe MCASubDescriptors-elemendi (RDD 52, jaotis 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variandid
+	Hook	Konks
+	Call to action	Tegevusele kutse
+	Narrator	Jutustaja
+	Add Variant	Lisa variant
+	Remove Variant	Eemalda variant
+	Queue for export	Lisa ekspordijärjekorda
+	Make Variants	Loo variandid
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Igast reast saab sellest klipist oma jada: meedia on ühine, uued on ainult erinevused
+	The quick clip's sound	Kiirklipi heli
+	Same aspect	Sama kuvasuhe
+	Making variants…	Variantide loomine…
+	{count} variants made	Loodud {count} varianti
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täida vähemalt üks rida: konks, tegevusele kutse, jutustaja, keel või kuvasuhe
+	Quick Clip Variants	Kiirklipi variandid
+	UI Font Size	Kasutajaliidese fondi suurus
+	Not recommended on this machine.	Selles arvutis ei soovitata.
+	Preparation needed.	Vajalik on ettevalmistus.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare’i moodul on laaditud, kuid kaartidevaheline kopeerimine pole kontrollitud: käivita juhendi kopeerimistest.
+	Cannot be determined: some data cannot be read.	Ei saa kindlaks teha: osa andmeid pole loetavad.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kaks kaarti on kahe erineva protsessori küljes, seega võib otsekopeerimine olla aeglasem kui süsteemimälu kaudu. Tõsta väljalülitatud arvutis mõlemad kaardid sama protsessori pesadesse.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Mõlemad kaardid on kiibistiku taga, kus koopiad võivad veateateta kaduma minna. Pane vähemalt üks kaart protsessoriga ühendatud pesasse.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Mäluaken (BAR1) on väike, seega saab jagada ainult väikeseid puhvreid. Lülita BIOS-is sisse Above 4G Decoding ja Resizable BAR või vaata juhendit.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot on sisse lülitatud, seega saab kohapeal ehitatud mooduli laadida ainult siis, kui allkirjastad selle oma võtmega.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU tõlgib aadresse: juhend nõuab tuuma valikut iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Seda NVIDIA draiveriharu ei toetata (toetatud: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare’i moodul pole laaditud.
+	Processor of each card	Iga kaardi protsessor
+	Slot wiring	Pesa ühendus
+	Memory window (BAR1)	Mäluaken (BAR1)
+	NVIDIA driver version	NVIDIA draiveri versioon
+	VRAMShare module	VRAMShare’i moodul
+	Not readable: {items}	Pole loetav: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Sa ei pea midagi tegema: andmed liiguvad kaartide vahel süsteemimälu kaudu.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Ükski CFA4 funktsioon ei kasuta veel VRAMShare’i. Paigaldamine aitab ainult sinu enda programme (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Kui sinu kaardid toetavad CUDA P2P-d (kontrolli: nvidia-smi topo -p2p r), kasuta seda VRAMShare’i asemel.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Hoiatus: VRAMShare on katseline. See asendab NVIDIA tuumamooduli ümberehitatud mooduliga. Graafiline seanss peatub vahetuse ajaks, draiveri või tuuma viga võib arvuti peatada ja põhjustada andmekadu ning sinu kaardipaari tugi pole tagatud.
+	Setup guide of the VRAMShare project ({version})	VRAMShare’i projekti paigaldusjuhend ({version})
+	Memory sharing between graphics cards (VRAMShare)	Mälu jagamine graafikakaartide vahel (VRAMShare)
+	Apply Anyway	Rakenda siiski
+	Correct clock drift (changes clip speed)	Paranda kella triiv (muudab klipi kiirust)
+	{name}: offset {seconds} s, reliable match	{name}: nihe {seconds} s, usaldusväärne vaste
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: nihe {seconds} s, ebausaldusväärne vaste. Kontrollige seda või kasutage markereid või In-punkte.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
+	Analyzing audio…	Heli analüüsimine…
+	Insert the selected words at the playhead	Lisa valitud sõnad taasesituspea juurde
+	Overwrite with the selected words at the playhead	Kirjuta taasesituspea juures valitud sõnadega üle
+	Show Source Transcript (Shift+Z)	Kuva allika transkriptsioon (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alamklipp lisatakse tervikuna. Sõnade valimiseks avage selle põhiklipp.
+	Transcribe clip	Transkribeeri klipp
+	Open a clip in the Source monitor to see its transcript.	Transkriptsiooni nägemiseks avage klipp allikamonitoris.
+	Copy Keyframes	Kopeeri võtmekaadrid
+	Paste Keyframes	Kleebi võtmekaadrid
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Imporditud: {imported}, vahele jäetud: {skipped} (juba olemas), tagasi lükatud: {failed}
+	Changed by hand	Käsitsi muudetud
+	Back to Template Value	Tagasi malli väärtusele
+	Changed by hand: {count}	Käsitsi muudetud: {count}
+	Update From Template	Uuenda mallist
+	Hand-changed values kept: {count}	Säilitatud käsitsi muudetud väärtused: {count}
+	Reset to Template Value	Lähtesta malli väärtusele
+	Apply New Version	Rakenda uus versioon
+	Track Plane	Tasapinna jälgimine
+	Track plane backward and apply	Jälgi tasapinda tagasi ja rakenda
+	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
+	Tracking {done}/{total}	Jälgimine {done}/{total}
+	Plane applied	Tasapind rakendatud
+	External source: {summary}	Väline allikas: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versioon {revision}, {file}
+	{provider}, revision {revision}	{provider}, versioon {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Sõna-sõnalt
+	Pop	Hüpe
+	No reveal	Ilma avaldamiseta
+	Yellow badge	Kollane silt
+	White bubble	Valge mull
+	Outlined text	Kontuuriga tekst
+	In the center	Keskel
+	Near the top	Ülaosas
+	Near the bottom	Allosas
+	Reveals and Stickers	Avaldused ja kleebised
+	Start on the beat	Alusta löögil
+	Reveal Texts	Ava tekstid
+	Sticker text, e.g. NEW!	Kleebise tekst, nt UUS!
+	Add Sticker	Lisa kleebis
+	{count} texts revealed	Avatud tekste: {count}
+	Quick Clip Reveal	Kiirklipi avaldus
+	Quick Clip Sticker	Kiirklipi kleebis
+	Render previews automatically when idle	Renderda eelvaated automaatselt jõudeolekus
+	Idle time before automatic rendering	Jõudeoleku aeg enne automaatset renderdamist
+	Disk limit for automatic previews	Automaatsete eelvaadete kettapiirang
+	live data	reaalajas andmed
+	Data Source…	Andmeallikas…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täida valitud graafikakirje omadused CSV- või JSON-failist
+	Data row	Andmerida
+	Data files (*.csv *.json)	Andmefailid (*.csv *.json)
+	Data Source	Andmeallikas
+	A change of the file also changes the picture on air	Faili muutmine muudab ka eetris olevat pilti
+	Data file	Andmefail
+	Only a graphic made from a template can take data.	Andmeid saab vastu võtta ainult mallist tehtud graafika.
+	Bind Graphic Data	Seo andmed graafikaga
+	Read Graphic Data	Loe graafika andmeid
+	Review Notes	Ülevaatuse märkmed
+	Add Review Note	Lisa ülevaatuse märge
+	List Review Notes	Loetle ülevaatuse märkmed
+	Remove Review Note	Eemalda ülevaatuse märge
+	Write a note for this range…	Kirjuta märge selle vahemiku kohta…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ülevaatuse märkmeid pole. Märge kuulub sisse-/väljapunkti vahemiku või taasesituspea juures oleva kaadri juurde.
+	Review notes are not saved with the project.	Ülevaatuse märkmeid ei salvestata koos projektiga.
+	{note} (changed since the note was made)	{note} (muudetud pärast märkme loomist)

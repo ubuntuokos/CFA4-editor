@@ -39,6 +39,27 @@ CAPTION_STYLES: dict[str, str] = {
     "boxed": N_("White on a dark box"),
     "yellow": N_("Yellow, outlined"),
 }
+# the reveal presets (the engine's quick_clip_reveal::REVEALS), the default first
+REVEAL_PRESETS: dict[str, str] = {
+    "wordByWord": N_("Word by word"),
+    "typewriter": N_("Typewriter"),
+    "pop": N_("Pop"),
+    "scramble": N_("Scramble"),
+    "none": N_("No reveal"),
+}
+# the sticker styles and places (quick_clip_reveal::STICKER_STYLES, STICKER_PLACES), the default first
+STICKER_STYLES: dict[str, str] = {
+    "badge": N_("Yellow badge"),
+    "bubble": N_("White bubble"),
+    "outline": N_("Outlined text"),
+}
+STICKER_PLACES: dict[str, str] = {
+    "center": N_("In the center"),
+    "top": N_("Near the top"),
+    "bottom": N_("Near the bottom"),
+}
+# the longest sticker text the engine accepts (quick_clip_reveal::MAX_STICKER_TEXT)
+MAX_STICKER_TEXT = 40
 # the split-screen layouts (the engine's quickClip.splitScreen), the default first
 SPLIT_LAYOUTS: dict[str, str] = {
     "stacked": N_("Top and bottom"),
@@ -143,6 +164,14 @@ class Dub:
 
 
 @dataclass(frozen=True)
+class MadeVariant:
+    """One entry of the ``variants`` list of a ``quickClip.state`` reply (F5)."""
+
+    sequence: int
+    name: str
+
+
+@dataclass(frozen=True)
 class Voice:
     """A narration voice of a ``tts.voices`` reply."""
 
@@ -178,6 +207,8 @@ class QuickState:
     dub: Dub | None = None
     # the languages a translation engine can dub into (empty: only the transcript's own language)
     dub_languages: tuple[str, ...] = ()
+    # the variants made from the quick clip (F5), oldest first
+    variants: tuple[MadeVariant, ...] = ()
     steps: tuple[tuple[str, bool], ...] = field(default_factory=lambda: tuple((s, True) for s in STEP_LABELS))
 
     def step_enabled(self, step: str) -> bool:
@@ -230,6 +261,7 @@ def parse_state(result: Any) -> QuickState:
         untranscribed=tuple(
             i for i in (_int(v) for v in _list(result.get("untranscribed"))) if i is not None and i >= 0
         ),
+        variants=parse_variants(result.get("variants")),
         steps=tuple(steps) if steps else QuickState().steps,
     )
 
@@ -310,6 +342,28 @@ def caption_text_request(line: CaptionLine, text: str) -> tuple[str, dict[str, A
     if not text or text == line.text:
         return None
     return "captions.setText", {"caption": line.caption, "text": text}
+
+
+def reveal_request(preset: str, on_beat: bool) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.reveal`` request: every text of the quick clip revealed with ``preset`` (an
+    unknown preset falls back to the default), started on the next beat when ``on_beat``."""
+    return "quickClip.reveal", {
+        "preset": preset if preset in REVEAL_PRESETS else next(iter(REVEAL_PRESETS)),
+        "onBeat": bool(on_beat),
+    }
+
+
+def sticker_request(text: str, style: str, place: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.sticker`` request at the playhead; None for a text the engine would refuse
+    (empty, too long or more than one line). Unknown styles and places fall back to the defaults."""
+    text = text.strip()
+    if not text or len(text) > MAX_STICKER_TEXT or any(not c.isprintable() for c in text):
+        return None
+    return "quickClip.sticker", {
+        "text": text,
+        "style": style if style in STICKER_STYLES else next(iter(STICKER_STYLES)),
+        "position": place if place in STICKER_PLACES else next(iter(STICKER_PLACES)),
+    }
 
 
 def fit_request(narration: Narration, mode: str, text: str | None = None) -> tuple[str, dict[str, Any]] | None:
@@ -542,3 +596,71 @@ class Activity:
             if self.running.get(kind, 0) > 0:
                 return kind
         return "error" if self.error is not None else ""
+
+
+# ----- variants (F5) -----
+# the columns of the variant table, in order
+VARIANT_COLUMNS: tuple[str, ...] = (
+    N_("Name"),
+    N_("Hook"),
+    N_("Call to action"),
+    N_("Narrator"),
+    N_("Language"),
+    N_("Aspect"),
+)
+# the engine's quick_clip_variants limits
+MAX_VARIANTS = 20
+MAX_VARIANT_TEXT = 300
+
+
+def parse_variants(value: Any) -> tuple[MadeVariant, ...]:
+    """The ``variants`` of a ``quickClip.state`` reply (malformed entries left out)."""
+    out: list[MadeVariant] = []
+    for v in _list(value):
+        if not isinstance(v, dict):
+            continue
+        seq, name = _int(v.get("sequence")), v.get("name")
+        if seq is not None and isinstance(name, str):
+            out.append(MadeVariant(seq, name))
+    return tuple(out)
+
+
+@dataclass(frozen=True)
+class VariantRow:
+    """One row of the variant table as the user filled it in (empty text: not asked for)."""
+
+    name: str = ""
+    hook: str = ""
+    cta: str = ""
+    voice: str | None = None
+    language: str | None = None
+    aspect: str | None = None
+
+
+def variants_request(rows: list[VariantRow], export: bool) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.variants`` request for the table's rows (blank rows left out); None when
+    no row is left, there are too many, or a text is too long (the engine would refuse it)."""
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        row: dict[str, Any] = {}
+        for key, text in (("name", r.name), ("hook", r.hook), ("cta", r.cta)):
+            text = text.strip()
+            if len(text) > MAX_VARIANT_TEXT:
+                return None
+            if text:
+                row[key] = text
+        if r.voice:
+            row["voice"] = r.voice
+        if r.language:
+            if not _LANGUAGE.fullmatch(r.language):
+                return None
+            row["language"] = r.language
+        if r.aspect:
+            if r.aspect not in ASPECTS:
+                return None
+            row["aspect"] = r.aspect
+        if row:
+            out.append(row)
+    if not out or len(out) > MAX_VARIANTS:
+        return None
+    return "quickClip.variants", {"variants": out, "export": export}

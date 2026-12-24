@@ -221,8 +221,7 @@ fn texts(s: &mut Session, segs: &[Segment], target: &str) -> Result<Vec<(String,
     Ok(out)
 }
 
-fn quick_words(s: &Session) -> Result<(ItemId, Vec<SeqWord>)> {
-    let seq = marked(s).ok_or_else(|| bad(CMD, "there is no quick clip yet: open media in the quick mode first"))?;
+fn quick_words(s: &Session, seq: ItemId) -> Result<Vec<SeqWord>> {
     let q = s.project.sequence(seq).ok_or(EngineError::NoSequence)?;
     let dub = own_track(s, seq);
     // the words of the original speech only: a dub track has no transcript of its own anyway
@@ -236,7 +235,7 @@ fn quick_words(s: &Session) -> Result<(ItemId, Vec<SeqWord>)> {
     if words.len() > MAX_WORDS {
         return Err(EngineError::Other(format!("the transcript has {} words; at most {MAX_WORDS} can be dubbed", words.len())));
     }
-    Ok((seq, words))
+    Ok(words)
 }
 
 /// The audio track Quick Dub made in `seq`, if it still exists.
@@ -275,9 +274,37 @@ fn dub_track(s: &mut Session, seq: ItemId) -> Result<TrackId> {
 }
 
 fn dub(s: &mut Session, p: &Value) -> Result<Value> {
+    let seq = marked(s).ok_or_else(|| bad(CMD, "there is no quick clip yet: open media in the quick mode first"))?;
+    let dubbed = dub_in(s, p, seq)?;
+    let mut out = crate::quick_clip::state_json(s);
+    out["dubbed"] = dubbed;
+    Ok(out)
+}
+
+/// Check `p` (the `quickClip.dub` options) without changing anything: the voice is installed and
+/// its language is the dub's (F5's variants check every row before they make one).
+pub(crate) fn check_options(s: &Session, p: &Value, seq: ItemId) -> Result<()> {
+    let o = options(p)?;
+    let words = quick_words(s, seq)?;
+    let lang_of = |w: &SeqWord| s.project.transcripts.get(&w.item).map(|t| t.language.clone()).unwrap_or_default();
+    let targets = translation_targets(s);
+    for sg in segments(&words, lang_of) {
+        let spoken = o.language.clone().unwrap_or_else(|| sg.language.clone());
+        if !spoken.is_empty() && spoken != o.voice_language {
+            return Err(bad(CMD, format!("the voice `{}` speaks {}, but the dub would be in {spoken}", o.voice, o.voice_language)));
+        }
+        if o.language.is_some() && !sg.language.is_empty() && sg.language != spoken && !targets.contains(&spoken) {
+            return Err(bad(CMD, format!("no translation model translates into {spoken}; nothing was changed")));
+        }
+    }
+    Ok(())
+}
+
+/// Quick Dub in sequence `seq` (the quick clip, or one of its F5 variants): the `dubbed` reply.
+pub(crate) fn dub_in(s: &mut Session, p: &Value, seq: ItemId) -> Result<Value> {
     let o = options(p)?;
     let dir = opt_str(p, "dir")?.map(str::to_string);
-    let (seq, words) = quick_words(s)?;
+    let words = quick_words(s, seq)?;
     let q = s.project.sequence(seq).ok_or(EngineError::NoSequence)?;
     let lang_of = |w: &SeqWord| s.project.transcripts.get(&w.item).map(|t| t.language.clone()).unwrap_or_default();
     let segs = segments(&words, lang_of);
@@ -399,8 +426,7 @@ fn dub(s: &mut Session, p: &Value) -> Result<Value> {
         })
         .collect();
     let overflow: Vec<u64> = lines.iter().zip(&clips).filter(|(l, _)| l.overflow).map(|(_, c)| *c).collect();
-    let mut out = crate::quick_clip::state_json(s);
-    out["dubbed"] = json!({
+    Ok(json!({
         "track": track.0,
         "voice": o.voice,
         "language": target,
@@ -410,8 +436,7 @@ fn dub(s: &mut Session, p: &Value) -> Result<Value> {
         "overflow": overflow,
         "skipped": skipped,
         "captions": captions,
-    });
-    Ok(out)
+    }))
 }
 
 /// The `dub` entry of `quickClip.state`: the dub track, voice, language and clip count (null

@@ -933,7 +933,6 @@
 	Pinned Edges	Fastgjorte kanter
 	Point Text	Punkttekst
 	Polygon Sides	Polygonsider
-	Trim Path	Beskær sti
 	Postroll	Efterløb
 	Preroll	Forløb
 	Responsive Design - Position	Responsivt design – placering
@@ -1728,6 +1727,7 @@
 	Apply Default Video Transition	Anvend standardvideoovergang
 	Apply a cut at each detected cut point	Anvend et klip ved hvert registreret klippunkt
 	At Unnumbered Markers	Ved unummererede markører
+	At Beat Markers	Ved taktslagsmarkører
 	Audio Only	Kun lyd
 	Audio Previews:	Lydeksempler:
 	Audio analysis:	Lydanalyse:
@@ -4832,6 +4832,7 @@ export.summary	Low	lav
 	Filter messages	Filtrér beskeder
 	Idle	I ro
 	Kernel dropped: {count}	Kernen kasserede: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Udgående feedback: {sent} sendt, {dropped} kasseret, {offline} uden enhed, {errors} fejl, {unsupported} ikke understøttet
 	Learn Assignments…	Lær tildelinger…
 	Load profile	Indlæs profil
 	MIDI Monitor…	MIDI-overvågning…
@@ -6645,3 +6646,115 @@ export.summary	Low	lav
 	TRANSCRIPT	TRANSSKRIPTION
 	GENERATING	GENERERER
 	ERROR	FEJL
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset angiver det lagrede og det aktive billedområde for billedsporfilen og netop ét MCASubDescriptors-element (RDD 52, afsnit 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianter
+	Hook	Krog
+	Call to action	Opfordring til handling
+	Narrator	Fortæller
+	Add Variant	Tilføj variant
+	Remove Variant	Fjern variant
+	Queue for export	Sæt i eksportkø
+	Make Variants	Lav varianter
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Hver række bliver sin egen sekvens fra dette klip: mediet deles, kun forskellene er nye
+	The quick clip's sound	Lyden fra hurtigklippet
+	Same aspect	Samme billedformat
+	Making variants…	Laver varianter…
+	{count} variants made	{count} varianter lavet
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Udfyld mindst én række: en krog, en opfordring til handling, en fortæller, et sprog eller et billedformat
+	Quick Clip Variants	Varianter af hurtigklip
+	UI Font Size	Skriftstørrelse i brugerfladen
+	Not recommended on this machine.	Anbefales ikke på denne computer.
+	Preparation needed.	Forberedelse nødvendig.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-modulet er indlæst, men kopieringen mellem kortene er ikke bekræftet: kør vejledningens kopitest.
+	Cannot be determined: some data cannot be read.	Kan ikke afgøres: nogle data kan ikke læses.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	De to kort sidder på to forskellige processorer, så en direkte kopi kan være langsommere end via systemhukommelsen. Sluk computeren, og flyt begge kort til stik på samme processor.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Begge kort sidder bag chipsættet, hvor kopier kan gå tabt uden fejlmelding. Sæt mindst ét kort i et stik, der er forbundet til processoren.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Hukommelsesvinduet (BAR1) er lille, så kun små buffere kan deles. Slå Above 4G Decoding og Resizable BAR til i BIOS, eller se vejledningen.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot er slået til, så et lokalt bygget modul kan kun indlæses, hvis du signerer det med din egen nøgle.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU'en oversætter adresser: vejledningen kræver kerneindstillingen iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Denne NVIDIA-drivergren understøttes ikke (understøttede: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare-modulet er ikke indlæst.
+	Processor of each card	Hvert korts processor
+	Slot wiring	Stikkets forbindelse
+	Memory window (BAR1)	Hukommelsesvindue (BAR1)
+	NVIDIA driver version	NVIDIA-driverens version
+	VRAMShare module	VRAMShare-modul
+	Not readable: {items}	Kan ikke læses: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Du behøver ikke gøre noget: data går mellem kortene via systemhukommelsen.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Ingen CFA4-funktion bruger VRAMShare endnu. Installation hjælper kun dine egne programmer (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Hvis dine kort understøtter CUDA P2P (tjek med nvidia-smi topo -p2p r), så brug det i stedet for VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Advarsel: VRAMShare er eksperimentel. Det erstatter et NVIDIA-kernemodul med et genbygget. Den grafiske session stopper under skiftet, en driver- eller kernefejl kan standse computeren og give datatab, og understøttelse af dit kortpar er ikke garanteret.
+	Setup guide of the VRAMShare project ({version})	VRAMShare-projektets installationsvejledning ({version})
+	Memory sharing between graphics cards (VRAMShare)	Hukommelsesdeling mellem grafikkort (VRAMShare)
+	Apply Anyway	Anvend alligevel
+	Correct clock drift (changes clip speed)	Ret urets afdrift (ændrer klippets hastighed)
+	{name}: offset {seconds} s, reliable match	{name}: forskydning {seconds} s, pålideligt match
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: forskydning {seconds} s, upålideligt match. Kontrollér det, eller brug markører eller In-punkter.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
+	Analyzing audio…	Analyserer lyd…
+	Insert the selected words at the playhead	Indsæt de valgte ord ved afspilningshovedet
+	Overwrite with the selected words at the playhead	Overskriv med de valgte ord ved afspilningshovedet
+	Show Source Transcript (Shift+Z)	Vis kildens transskription (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Et underklip indsættes helt. Åbn hovedklippet for at vælge ord.
+	Transcribe clip	Transskriber klip
+	Open a clip in the Source monitor to see its transcript.	Åbn et klip i kildemonitoren for at se dets transskription.
+	Copy Keyframes	Kopiér nøglebilleder
+	Paste Keyframes	Indsæt nøglebilleder
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importeret: {imported}, sprunget over: {skipped} (findes allerede), afvist: {failed}
+	Changed by hand	Ændret manuelt
+	Back to Template Value	Tilbage til skabelonens værdi
+	Changed by hand: {count}	Ændret manuelt: {count}
+	Update From Template	Opdater fra skabelon
+	Hand-changed values kept: {count}	Bevarede manuelt ændrede værdier: {count}
+	Reset to Template Value	Nulstil til skabelonens værdi
+	Apply New Version	Anvend ny version
+	Track Plane	Følg plan
+	Track plane backward and apply	Følg planet baglæns og anvend
+	Track plane forward and apply	Følg planet fremad og anvend
+	Tracking {done}/{total}	Følger {done}/{total}
+	Plane applied	Plan anvendt
+	External source: {summary}	Ekstern kilde: {summary}
+	{provider}, revision {revision}, {file}	{provider}, udgave {revision}, {file}
+	{provider}, revision {revision}	{provider}, udgave {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Ord for ord
+	Pop	Pop
+	No reveal	Ingen afsløring
+	Yellow badge	Gult skilt
+	White bubble	Hvid boble
+	Outlined text	Tekst med kontur
+	In the center	I midten
+	Near the top	Nær toppen
+	Near the bottom	Nær bunden
+	Reveals and Stickers	Afsløringer og klistermærker
+	Start on the beat	Start på taktslaget
+	Reveal Texts	Afslør tekster
+	Sticker text, e.g. NEW!	Klistermærketekst, f.eks. NY!
+	Add Sticker	Tilføj klistermærke
+	{count} texts revealed	{count} tekster afsløret
+	Quick Clip Reveal	Afsløring i hurtigklip
+	Quick Clip Sticker	Klistermærke i hurtigklip
+	Render previews automatically when idle	Render forhåndsvisninger automatisk ved inaktivitet
+	Idle time before automatic rendering	Inaktiv tid før automatisk rendering
+	Disk limit for automatic previews	Diskgrænse for automatiske forhåndsvisninger
+	live data	livedata
+	Data Source…	Datakilde…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Udfyld den valgte grafik-cues egenskaber fra en CSV- eller JSON-fil
+	Data row	Datarække
+	Data files (*.csv *.json)	Datafiler (*.csv *.json)
+	Data Source	Datakilde
+	A change of the file also changes the picture on air	En ændring af filen ændrer også billedet i udsendelsen
+	Data file	Datafil
+	Only a graphic made from a template can take data.	Kun grafik lavet ud fra en skabelon kan modtage data.
+	Bind Graphic Data	Bind data til grafik
+	Read Graphic Data	Læs grafikdata
+	Review Notes	Gennemgangsnoter
+	Add Review Note	Tilføj gennemgangsnote
+	List Review Notes	Vis gennemgangsnoter
+	Remove Review Note	Fjern gennemgangsnote
+	Write a note for this range…	Skriv en note til dette område…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ingen gennemgangsnoter. En note hører til ind/ud-området eller til billedet ved afspilningshovedet.
+	Review notes are not saved with the project.	Gennemgangsnoter gemmes ikke med projektet.
+	{note} (changed since the note was made)	{note} (ændret siden noten blev lavet)

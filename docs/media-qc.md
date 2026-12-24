@@ -25,6 +25,15 @@ cfa4-cli qc export.mp4 --contact-sheet export.qc.png # also write the contact sh
 cfa4-cli qc export.mp4 --no-decode                    # only what the file says about itself
 ```
 
+`--profile` takes a built-in id, the id of one of your own profiles, or a `.toml` file.
+`cfa4-cli qc profiles list`, `qc profiles show <id|file.toml>` and `qc profiles check <file.toml>`
+list the profiles, print one, and say whether a file is a usable profile.
+
+Your own profiles live in `$XDG_CONFIG_HOME/cfa4/qc-profiles/<id>.toml` (else
+`~/.config/cfa4/qc-profiles/`). The id is the file name and can only use `a-z`, `0-9` and `-`
+(at most 64 characters, never a path, never a built-in id). The report records the profile's
+`id`, `version` and `sha256`, so an edited profile is told apart from the one a report used.
+
 The report is written atomically. Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE (1 is an
 error, 2 a usage error).
 
@@ -44,10 +53,15 @@ so every frontend, the control channel and MCP use the same commands:
 
 | Command | Does |
 |---|---|
-| `qc.run` `{"path"?, "queueItem"?, "profile"?, "expect"?, "wait"?}` | checks a file, or a finished queued export; for a queue item the render plan (frames rendered, rate, size, audio) and the links (project, sequence, export job, preset, render outcome) come from the item; `expect` refines the plan |
+| `qc.run` `{"path"?, "queueItem"?, "profile"?, "expect"?, "captions"?, "wait"?}` | checks a file, or a finished queued export; for a queue item the render plan (frames rendered, rate, size, audio) and the links (project, sequence, export job, preset, render outcome) come from the item; `expect` refines the plan |
 | `qc.report.get` `{"path"}` | the verified report of a file (or its report path): verdict, summary, contact sheet path, the review questions and the full report |
 | `qc.review.save` `{"path", "review"}` | stores the human review (answers, findings with severity, time code and note) in the report and recomputes the verdict |
-| `qc.profiles.list` | the built-in profiles and their checks |
+| `qc.profiles.list` | the built-in profiles and the user's own (`source`: `builtin` or `user`), with their checks; a user file that cannot be used is listed under `unusable` with the reason |
+| `qc.profiles.get` `{"id"}` | one profile with its TOML text, `version` and `sha256` |
+| `qc.profiles.validate` `{"toml"}` | whether a text is a usable profile, and whether it can be saved as a user profile |
+| `qc.profiles.save` `{"toml"}` | validates and saves a user profile atomically; the `version` rises above the one on disk when the profile changed, an unchanged profile is left as it is |
+| `qc.profiles.duplicate` `{"from","id","title"?}` | copies a built-in or user profile under a new id (version 1) |
+| `qc.profiles.delete` `{"id"}` | removes a user profile (a built-in one is refused) |
 | `qc.index` | the reports recorded for the saved project |
 
 `export.queue.add` takes `"qc": "<profile>"` (or `true` for `delivery-web`): each output is
@@ -108,7 +122,7 @@ every track.
 | `video.black` | black pictures: 98 % of the luma at most 10 % above black (as `ffmpeg blackdetect`). Runs inside the programme WARN with start and end; black at the very start or end (fades, slates) is counted in the detail only; an all-black file FAILs |
 | `video.scan` | declared field order against measured combing (a line differs from both neighbours in the same direction by more than 24 of 255 levels at 0.5 % of the sampled pixels). A stream declared progressive with combing in at least 10 % of the pictures, or declared interlaced without any combing, WARNs; 16-bit pictures are not measured (NOT_RUN when none can be) (TV-F1, TV-02) |
 | `video.frozen` | a frozen picture: consecutive pictures whose mean luma difference (64×36 grid) is at most 0.5 of 255 levels, held for 2 s or more (50 pictures when there are no presentation times). Black pictures are left to `video.black`. Each run WARNs with start and end; a pre-screen to look at, not a verdict (stills and slates are legitimate). Not in a built-in profile yet: name it in a profile (TV-F1) |
-| `video.flash` | flash pre-screen by the public ITU-R BT.1702 / Ofcom rule, on the whole picture's mean relative luminance (64×36 grid, gamma 2.4 undone): a swing of 0.10 or more is a transition, two opposing transitions whose darker level is below 0.80 are a flash, more than 3 flashes in any 1 s WARN (start and end of the stretch). **Information, not certification**: no area weighting, no red-flash or spatial-pattern test yet (follow-up); certified checking needs an external tool. Optional in both built-in profiles |
+| `video.flash` | flash pre-screen by the public ITU-R BT.1702 / Ofcom rule, on the whole picture's mean relative luminance (64×36 grid, gamma 2.4 undone): a swing of 0.10 or more is a transition, two opposing transitions whose darker level is below 0.80 are a flash, more than 3 flashes in any 1 s WARN (start and end of the stretch). On a 64×36 colour grid it also tests flashes weighted by area (at least 25 % of the cells must change by a transition between two pictures), saturated-red flashes (R/(R+G+B) ≥ 0.8 in one of the states and a change of R−G−B of at least 20/320 in linear light over 25 % of the cells) and regular stripes (more than 5 light-dark pairs along at least 25 % of the rows or columns, on screen for 0.5 s or more); findings are prefixed `area-weighted:`, `red:` and `pattern:`. Stripes finer than a grid cell and diagonal stripes are not seen. **Information, not certification**; certified checking needs an external tool. Optional in both built-in profiles |
 | `mxf.as11` | MXF only (a file that is not MXF FAILs): AS-11 Core / UK DPP metadata. A file with no AS-11 framework FAILs; with a known `ShimName` (`UK DPP HD` / `UK DPP SD`) the metadata, the OP1a pattern and the programme parts are checked by the same rules the writer enforces (`cfa4-mxf` `as11_shim`); an unknown shim name is the file's own and only the parts are checked. One event per problem. Not in a built-in profile: name it in the profile of an MXF delivery (TV-F1) |
 | `mxf.mca` | MXF only: the multichannel-audio labels of the sound (ST 377-4). No channel labels at all WARNs; labels that do not cover each channel once, a label with no dictionary entry, or a channel pointing at a missing soundfield group FAIL. Not in a built-in profile (TV-F1) |
 | `video.clipBlack`, `video.clipWhite` | share of luma samples beyond the EBU R 103 limits, −1 % and 103 % (8-bit limited range: below 13.8, above 241.6; full range: the first and last code), %. The worst picture is an event |
@@ -160,7 +174,7 @@ lossy audio), which is why the loudness bound is wider than the 0.1 LU of the me
 
 ### Caption QC (module `cfa4_qc::captions`, TV-F1d)
 
-Timing and layout rules on a parsed caption document (`cfa4-captions`), rule-based: `captions.empty`, `captions.order`, `captions.overlap`, `captions.duration` (default 833 ms to 7 s on screen), `captions.readingSpeed` (17 characters per second), `captions.lineLength` (42 characters) and `captions.lineCount` (2 lines). Every limit is a field of `CaptionLimits`. Inline tags do not count as characters. The module only reads; wiring it into a QC run (how the caption file reaches the run) is a separate step.
+Timing and layout rules on a parsed caption document (`cfa4-captions`), rule-based: `captions.empty`, `captions.order`, `captions.overlap`, `captions.duration` (default 833 ms to 7 s on screen), `captions.readingSpeed` (17 characters per second), `captions.lineLength` (42 characters) and `captions.lineCount` (2 lines). Every limit is a field of `CaptionLimits`. Inline tags do not count as characters. The module only reads. In a QC run the rules are the checks `captions.empty`, `captions.order`, `captions.overlap`, `captions.duration`, `captions.readingSpeed`, `captions.lineLength` and `captions.lineCount` (group `captions`): the caption file reaches the run as `Options::captions` (a parsed `cfa4_captions::Document` and its limits) or, in the engine, as the `captions` parameter of `qc.run` (path of an SRT, WebVTT, SCC, MCC, STL, TTML, DFXP or ASS file; the format is detected from the content). Each check lists its rule's findings at the cue (start and end tick, cue number); a failing optional check is a WARN. **Without a caption file the checks are `NOT_RUN`, never PASS.** The limits are the defaults of `CaptionLimits`; the built-in `broadcast-ebu-r128` profile lists the checks as optional.
 
 `integrity.frameCount` and `integrity.duration` are the difference from the render plan
 (0 = as planned).
@@ -192,6 +206,15 @@ EBU R 128. Programme loudness −23 LUFS ±0.5 (warn to ±1), true peak ≤ −1
 no clipped samples, loudness range reported (optional), frame count exact, duration and A/V end
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
 for a broadcaster's own spec.
+
+**UWA parameter profiles** (`cfa4-qc-profile/2`, owner-approved 2026-12-23, plan `CODEC-BACKLOG-PLAN`, chapter "UWA-szabványok hasznosítása", item U2):
+`uwa-012-1-programme-4k` / `uwa-012-1-programme-8k` (T/UWA 012.1-2023: MXF OP1a, 4:2:2 or 4:4:4, 10 or 12 bit, BT.2020 HLG or PQ, audio 48 kHz
+or higher, true peak ≤ −2 dBTP, loudness −24 LKFS ±2 LU, A/V offset 20 ms, warn to 60 ms), `uwa-012-3-avs2-4k` / `uwa-012-3-avs3-8k`
+(T/UWA 012.3-2022: picture size, 4:2:0, 10 or 12 bit, BT.2020 HLG or PQ), `uwa-008-4k-edited-exchange` / `uwa-008-4k-compressed-exchange`
+(T/UWA 008-2022 §4.3.1 / §4.3.2: 3840×2160 or larger, 10 bit or more, BT.2020 HLG or PQ, 48 kHz). They check parameters only: a pass is not an
+UWA certification and the profiles never say "compliant". The standards' text is not copied; only the numeric requirements are. Not checked
+because no QC check measures it yet: bitrate and bitrate window, frame rate, GOP length, CBR fluctuation, signal range, programme length.
+The codec is not constrained either (the probe labels of AVS2/AVS3/XAVC-I/JPEG XS are not settled); the picture size, depth, chroma and colour are.
 
 ## Resumable run (TV-F1)
 

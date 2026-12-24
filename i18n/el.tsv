@@ -856,7 +856,6 @@
 	Pinned Edges	Καρφιτσωμένες άκρες
 	Point Text	Κείμενο σημείου
 	Polygon Sides	Πλευρές πολυγώνου
-	Trim Path	Περικοπή διαδρομής
 	Postroll	Μετά την αναπαραγωγή
 	Preroll	Πριν από την αναπαραγωγή
 	Responsive Design - Position	Προσαρμοστική σχεδίαση - Θέση
@@ -1630,6 +1629,7 @@
 	Apply Default Video Transition	Εφαρμογή προεπιλεγμένης μετάβασης βίντεο
 	Apply a cut at each detected cut point	Τομή σε κάθε εντοπισμένο σημείο αλλαγής
 	At Unnumbered Markers	Σε μη αριθμημένους δείκτες
+	At Beat Markers	Στους δείκτες ρυθμού
 	Audio Only	Μόνο ήχος
 	Audio Previews:	Προεπισκοπήσεις ήχου:
 	Audio analysis:	Ανάλυση ήχου:
@@ -4831,6 +4831,7 @@ export.summary	Low	χαμηλή
 	Filter messages	Φιλτράρισμα μηνυμάτων
 	Idle	Αδρανές
 	Kernel dropped: {count}	Απορρίφθηκαν από τον πυρήνα: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Αποστολή ανατροφοδότησης: {sent} στάλθηκαν, {dropped} απορρίφθηκαν, {offline} χωρίς συσκευή, {errors} σφάλματα, {unsupported} μη υποστηριζόμενα
 	Learn Assignments…	Εκμάθηση αναθέσεων…
 	Load profile	Φόρτωση προφίλ
 	MIDI Monitor…	Οθόνη MIDI…
@@ -6645,3 +6646,115 @@ export.summary	Low	χαμηλή
 	TRANSCRIPT	ΑΠΟΜΑΓΝΗΤΟΦΩΝΗΣΗ
 	GENERATING	ΔΗΜΙΟΥΡΓΙΑ
 	ERROR	ΣΦΑΛΜΑ
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Το CompositionMetadataAsset δίνει την αποθηκευμένη και την ενεργή περιοχή εικόνας του αρχείου εικόνας και ακριβώς ένα στοιχείο MCASubDescriptors (RDD 52, ενότητα 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Παραλλαγές
+	Hook	Άγκιστρο
+	Call to action	Παρότρυνση για δράση
+	Narrator	Αφηγητής
+	Add Variant	Προσθήκη παραλλαγής
+	Remove Variant	Αφαίρεση παραλλαγής
+	Queue for export	Στην ουρά εξαγωγής
+	Make Variants	Δημιουργία παραλλαγών
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Κάθε γραμμή γίνεται δική της ακολουθία από αυτό το κλιπ: τα πολυμέσα είναι κοινά, νέες είναι μόνο οι διαφορές
+	The quick clip's sound	Ο ήχος του γρήγορου κλιπ
+	Same aspect	Ίδια αναλογία
+	Making variants…	Δημιουργία παραλλαγών…
+	{count} variants made	Δημιουργήθηκαν {count} παραλλαγές
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Συμπληρώστε τουλάχιστον μία γραμμή: άγκιστρο, παρότρυνση για δράση, αφηγητή, γλώσσα ή αναλογία
+	Quick Clip Variants	Παραλλαγές γρήγορου κλιπ
+	UI Font Size	Μέγεθος γραμματοσειράς διεπαφής
+	Not recommended on this machine.	Δεν συνιστάται σε αυτόν τον υπολογιστή.
+	Preparation needed.	Απαιτείται προετοιμασία.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Η μονάδα VRAMShare έχει φορτωθεί, αλλά η αντιγραφή μεταξύ των καρτών δεν έχει επαληθευτεί: εκτελέστε τη δοκιμή αντιγραφής του οδηγού.
+	Cannot be determined: some data cannot be read.	Δεν μπορεί να προσδιοριστεί: ορισμένα δεδομένα δεν διαβάζονται.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Οι δύο κάρτες είναι σε δύο διαφορετικούς επεξεργαστές, οπότε η άμεση αντιγραφή μπορεί να είναι πιο αργή από τη μνήμη συστήματος. Με τον υπολογιστή σβηστό, μεταφέρετε και τις δύο κάρτες σε υποδοχές του ίδιου επεξεργαστή.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Και οι δύο κάρτες είναι πίσω από το chipset, όπου τα αντίγραφα μπορεί να χαθούν χωρίς σφάλμα. Βάλτε τουλάχιστον μία κάρτα σε υποδοχή συνδεδεμένη στον επεξεργαστή.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Το παράθυρο μνήμης (BAR1) είναι μικρό, οπότε μοιράζονται μόνο μικροί buffer. Ενεργοποιήστε τα Above 4G Decoding και Resizable BAR στο BIOS ή δείτε τον οδηγό.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Το Secure Boot είναι ενεργό, οπότε μια τοπικά μεταγλωττισμένη μονάδα φορτώνεται μόνο αν την υπογράψετε με δικό σας κλειδί.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	Το IOMMU μεταφράζει διευθύνσεις: ο οδηγός απαιτεί την επιλογή πυρήνα iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Αυτός ο κλάδος οδηγού NVIDIA δεν υποστηρίζεται (υποστηρίζονται: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Η μονάδα VRAMShare δεν έχει φορτωθεί.
+	Processor of each card	Επεξεργαστής κάθε κάρτας
+	Slot wiring	Σύνδεση της υποδοχής
+	Memory window (BAR1)	Παράθυρο μνήμης (BAR1)
+	NVIDIA driver version	Έκδοση οδηγού NVIDIA
+	VRAMShare module	Μονάδα VRAMShare
+	Not readable: {items}	Δεν διαβάζεται: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Δεν χρειάζεται να κάνετε τίποτα: τα δεδομένα περνούν μεταξύ των καρτών από τη μνήμη συστήματος.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Καμία λειτουργία του CFA4 δεν χρησιμοποιεί ακόμη το VRAMShare. Η εγκατάσταση βοηθά μόνο τα δικά σας προγράμματα (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Αν οι κάρτες σας υποστηρίζουν CUDA P2P (έλεγχος: nvidia-smi topo -p2p r), χρησιμοποιήστε αυτό αντί για το VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Προειδοποίηση: το VRAMShare είναι πειραματικό. Αντικαθιστά μια μονάδα πυρήνα της NVIDIA με επαναμεταγλωττισμένη. Η γραφική συνεδρία σταματά κατά την αλλαγή, ένα σφάλμα οδηγού ή πυρήνα μπορεί να σταματήσει τον υπολογιστή και να χαθούν δεδομένα, και η υποστήριξη του ζεύγους καρτών σας δεν είναι εγγυημένη.
+	Setup guide of the VRAMShare project ({version})	Οδηγός εγκατάστασης του έργου VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Κοινή χρήση μνήμης μεταξύ καρτών γραφικών (VRAMShare)
+	Apply Anyway	Εφαρμογή ούτως ή άλλως
+	Correct clock drift (changes clip speed)	Διόρθωση απόκλισης ρολογιού (αλλάζει την ταχύτητα του κλιπ)
+	{name}: offset {seconds} s, reliable match	{name}: μετατόπιση {seconds} s, αξιόπιστη αντιστοίχιση
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: μετατόπιση {seconds} s, αναξιόπιστη αντιστοίχιση. Ελέγξτε την ή χρησιμοποιήστε δείκτες ή σημεία In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
+	Analyzing audio…	Ανάλυση ήχου…
+	Insert the selected words at the playhead	Εισαγωγή των επιλεγμένων λέξεων στην κεφαλή αναπαραγωγής
+	Overwrite with the selected words at the playhead	Αντικατάσταση με τις επιλεγμένες λέξεις στην κεφαλή αναπαραγωγής
+	Show Source Transcript (Shift+Z)	Εμφάνιση μεταγραφής πηγής (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Το υποκλίπ εισάγεται ολόκληρο. Ανοίξτε το κύριο κλιπ για να επιλέξετε λέξεις.
+	Transcribe clip	Μεταγραφή κλιπ
+	Open a clip in the Source monitor to see its transcript.	Ανοίξτε ένα κλιπ στην οθόνη πηγής για να δείτε τη μεταγραφή του.
+	Copy Keyframes	Αντιγραφή καρέ-κλειδιών
+	Paste Keyframes	Επικόλληση καρέ-κλειδιών
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Εισήχθησαν: {imported}, παραλείφθηκαν: {skipped} (υπάρχουν ήδη), απορρίφθηκαν: {failed}
+	Changed by hand	Άλλαξε με το χέρι
+	Back to Template Value	Επαναφορά στην τιμή του προτύπου
+	Changed by hand: {count}	Άλλαξαν με το χέρι: {count}
+	Update From Template	Ενημέρωση από το πρότυπο
+	Hand-changed values kept: {count}	Τιμές με χειροκίνητη αλλαγή που διατηρήθηκαν: {count}
+	Reset to Template Value	Επαναφορά στην τιμή του προτύπου
+	Apply New Version	Εφαρμογή νέας έκδοσης
+	Track Plane	Παρακολούθηση επιπέδου
+	Track plane backward and apply	Παρακολούθηση επιπέδου προς τα πίσω και εφαρμογή
+	Track plane forward and apply	Παρακολούθηση επιπέδου προς τα εμπρός και εφαρμογή
+	Tracking {done}/{total}	Παρακολούθηση {done}/{total}
+	Plane applied	Το επίπεδο εφαρμόστηκε
+	External source: {summary}	Εξωτερική πηγή: {summary}
+	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
+	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Λέξη προς λέξη
+	Pop	Αναδυόμενο
+	No reveal	Χωρίς αποκάλυψη
+	Yellow badge	Κίτρινη ετικέτα
+	White bubble	Λευκό συννεφάκι
+	Outlined text	Κείμενο με περίγραμμα
+	In the center	Στο κέντρο
+	Near the top	Κοντά στην κορυφή
+	Near the bottom	Κοντά στο κάτω μέρος
+	Reveals and Stickers	Αποκαλύψεις και αυτοκόλλητα
+	Start on the beat	Έναρξη στον ρυθμό
+	Reveal Texts	Αποκάλυψη κειμένων
+	Sticker text, e.g. NEW!	Κείμενο αυτοκόλλητου, π.χ. ΝΕΟ!
+	Add Sticker	Προσθήκη αυτοκόλλητου
+	{count} texts revealed	Αποκαλύφθηκαν {count} κείμενα
+	Quick Clip Reveal	Αποκάλυψη γρήγορου κλιπ
+	Quick Clip Sticker	Αυτοκόλλητο γρήγορου κλιπ
+	Render previews automatically when idle	Αυτόματη απόδοση προεπισκοπήσεων σε αδράνεια
+	Idle time before automatic rendering	Χρόνος αδράνειας πριν από την αυτόματη απόδοση
+	Disk limit for automatic previews	Όριο δίσκου για αυτόματες προεπισκοπήσεις
+	live data	ζωντανά δεδομένα
+	Data Source…	Πηγή δεδομένων…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Συμπλήρωση των ιδιοτήτων του επιλεγμένου γραφικού cue από αρχείο CSV ή JSON
+	Data row	Γραμμή δεδομένων
+	Data files (*.csv *.json)	Αρχεία δεδομένων (*.csv *.json)
+	Data Source	Πηγή δεδομένων
+	A change of the file also changes the picture on air	Η αλλαγή του αρχείου αλλάζει και την εικόνα στον αέρα
+	Data file	Αρχείο δεδομένων
+	Only a graphic made from a template can take data.	Μόνο γραφικό που φτιάχτηκε από πρότυπο μπορεί να δεχτεί δεδομένα.
+	Bind Graphic Data	Σύνδεση δεδομένων με γραφικό
+	Read Graphic Data	Ανάγνωση δεδομένων γραφικού
+	Review Notes	Σημειώσεις ελέγχου
+	Add Review Note	Προσθήκη σημείωσης ελέγχου
+	List Review Notes	Λίστα σημειώσεων ελέγχου
+	Remove Review Note	Αφαίρεση σημείωσης ελέγχου
+	Write a note for this range…	Γράψτε μια σημείωση για αυτό το διάστημα…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Δεν υπάρχουν σημειώσεις ελέγχου. Μια σημείωση αφορά το διάστημα εισόδου/εξόδου ή το καρέ στην κεφαλή αναπαραγωγής.
+	Review notes are not saved with the project.	Οι σημειώσεις ελέγχου δεν αποθηκεύονται με το έργο.
+	{note} (changed since the note was made)	{note} (άλλαξε μετά τη δημιουργία της σημείωσης)

@@ -101,7 +101,8 @@ A KDM for one projector (its media block's certificate, a PEM file the cinema se
 - Times are UTC (`YYYY-MM-DD HH:MM:SS`); `validFrom` defaults to `now`. Give either `validFor` (`hours`,
   `days`, `weeks`, `years`) or `validUntil`.
 - `formulation`: `modifiedTransitional1` (default), `multipleModifiedTransitional1`, `dciAny`, `dciSpecific`
-  (with `trustedDevices`: certificate files).
+  (with `trustedDevices`: certificate files). The two DCI forms are refused for an Interop DCP, which takes only
+  the transitional ones (ISDCF-08); nothing runs then.
 - `disableForensicMarkingPicture`, `disableForensicMarkingAudio`: only when the distributor asks for it.
 - It returns `{"kdms": [...]}`, the KDM file(s) written into `output`. The signing chain is the one in the configuration folder
   (`configDir`, by default `~/.config/cfa4/dcpomatic`), the same one that signed the DCP.
@@ -116,7 +117,8 @@ DCP-o-matic's configuration and signing chain live in `~/.config/cfa4/dcpomatic`
 subfolder), so the user's own DCP-o-matic settings are never touched.
 
 Check the result with CFA4's DCP validation ([dcp-validation.md](dcp-validation.md)); the acceptance is the
-`full-integrity` profile, for SMPTE and Interop, with a subtitle track.
+`full-integrity` and `smpte-cinema` / `interop-cinema` profiles, for SMPTE and Interop, with a subtitle track,
+and libdcp's `dcpverify` (built with DCP-o-matic, not shipped) must report no error.
 
 ## In the Qt GUI (phase 4)
 
@@ -189,8 +191,14 @@ packages; `scripts/release/verify_cfa4_packages.py` (`verify_dcpomatic_source`) 
 component, this checkout's build and staging scripts, and a `BUILDINFO` naming exactly the pinned commits. A development build (without `DCPOM_RUNTIME_DIR`)
 is refused, because it would look for libdcp's data in its build folder.
 
+**In CI:** a clone is retried (`DCPOM_FETCH_TRIES`, default 5), since `git.carlh.net` is at times unreachable,
+and the cache is saved after a failed build too, so the next run fetches only what is missing. A pull request's
+cache is not visible to other pull requests: after `scripts/dev/build-dcpomatic.sh` changed on `main`, run
+`dcpomatic.yml` there once (workflow_dispatch) to fill the shared one. The job is not a required check, but its
+failure shows as a failure.
+
 **Package test:** `DCPOM_DIR=… packaging/linux/test-dcpomatic-install.sh` (CI: the last steps of
-`dcpomatic.yml`, with the build in its cache) stages the build, installs it into `/usr/lib/cfa4/dcpomatic/` as the `.deb` would, and checks
+`dcpomatic.yml`, with the build in `/opt/cfa4/dcpomatic-build`, whose cache `cfa4-four-formats-hosted.yml` shares) stages the build, installs it into `/usr/lib/cfa4/dcpomatic/` as the `.deb` would, and checks
 that every library resolves from there or from a `Depends` package, that no DCP-o-matic program is on `PATH` and
 there is no menu entry or man page, that `cfa4-cli`'s `dcpomatic.status` finds it with no setting, and that CFA4
 makes real DCPs with it (SMPTE and Interop, validated `full-integrity`; encrypted with a KDM, played after
@@ -207,13 +215,14 @@ passed `full-integrity` (16 findings, none failing), and the encrypted DCP with 
 ### Package contents inventory (FINAL-PLAN L-16, CFA4-DCPOMATIC-002 K5)
 
 The DCP-o-matic rows of the package contents inventory, in the L-16 form. Flatpak permissions do not apply:
-no Flatpak carries it (D8).
+no Flatpak carries it (D8). *Base* or *optional* is L-24: nothing of DCP-o-matic is a separate download. The last
+column is L-33.
 
-| Content | `.deb` | tar.gz | AppImage | Flatpak | Installed at | Test step |
-|---|---|---|---|---|---|---|
-| The four tools (`dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli`, `dcpomatic2_openssl`) and their links | yes | no (D8) | no (D8) | no (D8) | `/usr/lib/cfa4/dcpomatic/bin/`, links in `/usr/lib/cfa4/dcpomatic/` | `packaging/linux/test-dcpomatic-install.sh`; `verify_cfa4_packages.py` `verify_dcpomatic` |
-| The libraries of the pinned chain | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/lib/` | the same (every library resolves) |
-| Fonts and libdcp data (language tags, schemas, ratings) | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/{dcpomatic2,libdcp}/` | the same (real SMPTE and Interop DCPs, `full-integrity`) |
-| Licences and `BUILDINFO` | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/doc/` | `verify_dcpomatic` |
-| GPL source of all of it | released beside the `.deb` | | | | `cfa4-VERSION-dcpomatic-DCPVERSION-source.tar.gz` in `SHA256SUMS` | `verify_dcpomatic_source`, `scripts/release/test_four_formats.py` |
-| The CFA4 Qt and engine code for DCP-o-matic, and its translations | yes | yes | yes | yes | with the rest of CFA4 | `python/tests/test_qt_dcpomatic.py`, `python/tests/test_i18n_dcpomatic.py`; without the tools the items say why (D6) |
+| Content | `.deb` | tar.gz | AppImage | Flatpak | Installed at | Test step | Base / optional | Gate → workflow → evidence |
+|---|---|---|---|---|---|---|---|---|
+| The four tools (`dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli`, `dcpomatic2_openssl`) and their links | yes | no (D8) | no (D8) | no (D8) | `/usr/lib/cfa4/dcpomatic/bin/`, links in `/usr/lib/cfa4/dcpomatic/` | `packaging/linux/test-dcpomatic-install.sh`; `verify_cfa4_packages.py` `verify_dcpomatic` | base | package test → `dcpomatic.yml` → log of the step "Package test"; `.deb` audit → `cfa4-four-formats-hosted.yml` → `SHA256SUMS` and F5 report in the job summary |
+| The libraries of the pinned chain | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/lib/` | the same (every library resolves) | base | package test → `dcpomatic.yml` → the same log |
+| Fonts and libdcp data (language tags, schemas, ratings) | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/{dcpomatic2,libdcp}/` | the same (real SMPTE and Interop DCPs, `full-integrity`) | base | package test → `dcpomatic.yml` → the same log |
+| Licences and `BUILDINFO` | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/doc/` | `verify_dcpomatic` | base | `.deb` audit → `cfa4-four-formats-hosted.yml` → its log |
+| GPL source of all of it | released beside the `.deb` | | | | `cfa4-VERSION-dcpomatic-DCPVERSION-source.tar.gz` in `SHA256SUMS` | `verify_dcpomatic_source`, `scripts/release/test_four_formats.py` | beside the package | `verify_dcpomatic_source` → `cfa4-four-formats-hosted.yml` → its log and `SHA256SUMS` |
+| The CFA4 Qt and engine code for DCP-o-matic, and its translations | yes | yes | yes | yes | with the rest of CFA4 | `python/tests/test_qt_dcpomatic.py`, `python/tests/test_i18n_dcpomatic.py`; without the tools the items say why (D6) | base | Python tests → `ci-linux.yml` (`cfa4-full-validation`) → its log; the real-engine DCP test of `test_qt_dcpomatic.py` runs only by hand |
