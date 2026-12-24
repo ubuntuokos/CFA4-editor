@@ -13811,6 +13811,16 @@
   },
   {
    "from": "cfa4-engine/scene3d.rs",
+   "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/scene3d.rs",
+   "item": "Label",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/scene3d.rs",
    "item": "Project",
    "to": "cfa4-project"
   },

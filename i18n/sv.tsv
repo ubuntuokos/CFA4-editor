@@ -5686,6 +5686,8 @@ export.summary	Low	låg
 	The 3D clip was changed.	3D-klippet ändrades.
 	Render request: animation time {secs} s (route {route}).	Renderingsbegäran: animationstid {secs} s (väg {route}).
 	That time is outside the clip.	Tidpunkten ligger utanför klippet.
+	Place on timeline	Placera på tidslinjen
+	The 3D clip was placed on the timeline.	3D-klippet placerades på tidslinjen.
 	The 3D asset was imported.	3D-tillgången importerades.
 	Clip Black	Klipp svart
 	Clip White	Klipp vitt

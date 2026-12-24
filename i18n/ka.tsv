@@ -5687,6 +5687,8 @@ export.summary	Low	დაბალი
 	The 3D clip was changed.	3D კლიპი შეიცვალა.
 	Render request: animation time {secs} s (route {route}).	რენდერის მოთხოვნა: ანიმაციის დრო {secs} წმ (გზა {route}).
 	That time is outside the clip.	ეს დრო კლიპის გარეთაა.
+	Place on timeline	დროის ხაზზე განთავსება
+	The 3D clip was placed on the timeline.	3D კლიპი დროის ხაზზე განთავსდა.
 	The 3D asset was imported.	3D რესურსი შემოვიდა.
 	Clip Black	შავის შეკვეცა
 	Clip White	თეთრის შეკვეცა

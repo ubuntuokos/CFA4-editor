@@ -484,7 +484,7 @@ graph LR
 | `cfa4-engine/render_events.rs` | `cfa4-export` | `Progress` |
 | `cfa4-engine/render_job.rs` | `cfa4-export` | `ExportError`, `Progress`, `Report` |
 | `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `report` |
-| `cfa4-engine/scene3d.rs` | `cfa4-project` | `Project`, `scene3d` |
+| `cfa4-engine/scene3d.rs` | `cfa4-project` | `ItemKind`, `Label`, `Project`, `scene3d` |
 | `cfa4-engine/scene3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-time` | `Tick` |

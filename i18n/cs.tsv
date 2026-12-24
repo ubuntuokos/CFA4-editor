@@ -5684,6 +5684,8 @@ export.summary	Low	nízká
 	The 3D clip was changed.	3D klip byl změněn.
 	Render request: animation time {secs} s (route {route}).	Požadavek na vykreslení: čas animace {secs} s (cesta {route}).
 	That time is outside the clip.	Tento čas je mimo klip.
+	Place on timeline	Umístit na časovou osu
+	The 3D clip was placed on the timeline.	3D klip byl umístěn na časovou osu.
 	The 3D asset was imported.	3D aktivum bylo importováno.
 	Clip Black	Ořez černé
 	Clip White	Ořez bílé

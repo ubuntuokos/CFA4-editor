@@ -60,6 +60,9 @@
 //! - **v23** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-6): 3D clips (`Project::scene3d.clips`):
 //!   camera and animation pick, length, start and speed per clip. No-op step (every field has a
 //!   default and older projects have no clips); older builds would drop them when saving.
+//! - **v24** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-6b): a 3D clip is a timeline source
+//!   (`ItemKind::Scene3dClip`, a bin item that clips on video tracks point at). No-op step: older
+//!   files have none; an older build cannot read a project that holds one.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -82,7 +85,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -468,6 +471,12 @@ fn v22_to_v23(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v23 → v24: 3D clips as timeline sources (`ItemKind::Scene3dClip`, D-6b). Nothing to convert:
+/// older files have none.
+fn v23_to_v24(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 /// Deepest JSON nesting the v20 → v21 walk follows (a damaged file must not overflow the stack).
 const CUE_WALK_DEPTH: usize = 64;
 
@@ -539,7 +548,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 23);
+        assert_eq!(SCHEMA_VERSION, 24);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -552,7 +561,7 @@ mod tests {
             "project": {"caption_tracks": [{"id": 1, "captions": [cue(1, 0, "Hello"), cue(2, 200, "<i>Bye</i>")]}]},
         });
         let migrated = migrate_with(MIGRATIONS, old.clone(), 20).unwrap();
-        assert_eq!(migrated["schema_version"], 23);
+        assert_eq!(migrated["schema_version"], 24);
         let cues = migrated["project"]["caption_tracks"][0]["captions"].as_array().unwrap();
         let mut seen = std::collections::HashSet::new();
         for (c, orig) in cues.iter().zip(old["project"]["caption_tracks"][0]["captions"].as_array().unwrap()) {

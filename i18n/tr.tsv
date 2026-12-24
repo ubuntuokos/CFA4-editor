@@ -5685,6 +5685,8 @@ export.summary	Low	düşük
 	The 3D clip was changed.	3B klip değiştirildi.
 	Render request: animation time {secs} s (route {route}).	Render isteği: animasyon süresi {secs} sn (yol {route}).
 	That time is outside the clip.	Bu zaman klibin dışında.
+	Place on timeline	Zaman çizelgesine yerleştir
+	The 3D clip was placed on the timeline.	3D klip zaman çizelgesine yerleştirildi.
 	The 3D asset was imported.	3B varlık içe aktarıldı.
 	Clip Black	Siyahı kırp
 	Clip White	Beyazı kırp

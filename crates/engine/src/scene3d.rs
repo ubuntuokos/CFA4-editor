@@ -51,6 +51,8 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         ),
         c("scene3d.clipRemove", "Remove 3D Clip", r#"{"id":n}"#, clip_remove, true),
         c("scene3d.clipList", "List 3D Clips", "{}", clip_list, false),
+        c("scene3d.clipPlace", "Place 3D Clip on the Timeline", r#"{"id":n,"time":n?,"frame":n?,"seconds":n?,"track":n?}"#, clip_place, true),
+        c("scene3d.itemPreview", "Preview Request of a Timeline 3D Clip", r#"{"clip":n,"time":n?,"frame":n?,"seconds":n?}"#, item_preview, false),
         c("scene3d.clipPreview", "Preview Request of a 3D Clip", r#"{"id":n,"at":n}"#, clip_preview, false),
     ]
     .into_iter()
@@ -356,7 +358,7 @@ fn remove(s: &mut Session, p: &Value) -> Result<Value> {
     s.edit("Remove 3D Asset", |proj, _| {
         proj.scene3d.assets.retain(|a| a.id != id);
         // a clip cannot outlive its asset; one undo step brings both back
-        proj.scene3d.clips.retain(|c| c.asset != id);
+        proj.drop_scene3d_clips(|c| c.asset == id);
         bump_scene(proj);
         Ok(())
     })?;
@@ -518,7 +520,7 @@ fn clip_remove(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "scene3d.clipRemove";
     let (id, _) = clip_id(C, s, p)?;
     s.edit("Remove 3D Clip", |proj, _| {
-        proj.scene3d.clips.retain(|c| c.id != id);
+        proj.drop_scene3d_clips(|c| c.id == id);
         Ok(())
     })?;
     Ok(json!({"id": id}))
@@ -536,26 +538,68 @@ fn clip_preview(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "scene3d.clipPreview";
     let (id, clip) = clip_id(C, s, p)?;
     let at = int_p(C, p, "at", i64::MIN / 4, i64::MAX / 4)?.ok_or_else(|| bad(C, "need `at` (ticks from the clip start)"))?;
-    let a = s.project.scene3d.get(clip.asset).ok_or_else(|| bad(C, "the clip's asset is gone"))?;
+    preview_request(s, C, id, &clip, Tick(at))
+}
+
+fn preview_request(s: &Session, c: &str, id: u64, clip: &Scene3dClip, at: Tick) -> Result<Value> {
+    let a = s.project.scene3d.get(clip.asset).ok_or_else(|| bad(c, "the clip's asset is gone"))?;
     // the animation's length comes from the file, so the pick must still match it
     let doc = s.path.as_deref().map(Path::new);
     let anim_len = match clip.animation {
         None => Tick::ZERO,
         Some(i) => {
-            let path = crate::doc_path::resolve(&a.path, doc).map_err(|e| bad(C, e.to_string()))?;
-            let (model, hash) = read_asset(Path::new(&path)).map_err(|e| bad(C, e))?;
+            let path = crate::doc_path::resolve(&a.path, doc).map_err(|e| bad(c, e.to_string()))?;
+            let (model, hash) = read_asset(Path::new(&path)).map_err(|e| bad(c, e))?;
             if hash != a.sha256 {
-                return Err(bad(C, "the file changed since it was imported; check it and relink first"));
+                return Err(bad(c, "the file changed since it was imported; check it and relink first"));
             }
-            let secs = model.animations.get(i as usize).map(|x| x.duration_secs).ok_or_else(|| bad(C, "the animation no longer exists in the file"))?;
+            let secs = model.animations.get(i as usize).map(|x| x.duration_secs).ok_or_else(|| bad(c, "the animation no longer exists in the file"))?;
             if secs.is_finite() && secs > 0.0 { Tick::from_seconds_f64(secs.min(1.0e6)) } else { Tick::ZERO }
         }
     };
-    let time = clip.animation_time(Tick(at), anim_len);
+    let time = clip.animation_time(at, anim_len);
     Ok(json!({
         "id": id, "rendered": false, "inside": time.is_some(),
         "asset": a.id, "path": a.path, "sha256": a.sha256, "route": if a.route == Route::A { "A" } else { "B" },
         "camera": clip.camera, "animation": clip.animation,
         "animationTime": time.map(|t| t.0), "animationSeconds": time.map(Tick::seconds),
     }))
+}
+
+/// `scene3d.clipPlace`: the 3D clip as a real timeline clip (video track, at `time` or the
+/// playhead, the clip's own length, one undo step). It is draggable and trimmable like any other
+/// clip; its picture stays empty until a 3D backend renders it (VFX-8), so nothing is drawn.
+fn clip_place(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipPlace";
+    let (id, clip) = clip_id(C, s, p)?;
+    s.project.scene3d.get(clip.asset).ok_or_else(|| bad(C, "the clip's asset is gone"))?;
+    let (name, dur) = (clip.name.clone(), clip.duration);
+    let existing = s.project.items.values().find(|i| matches!(&i.kind, cfa4_project::ItemKind::Scene3dClip(c) if *c == id)).map(|i| i.id);
+    let item_name = name.clone();
+    let ti = crate::graphics::place_video_clip(s, C, &name, p, "Place 3D Clip", Vec::new(), move |pr, _| {
+        let item = existing.unwrap_or_else(|| pr.add_item(&item_name, cfa4_project::Label::Mango, cfa4_project::ItemKind::Scene3dClip(id), None));
+        (item, dur)
+    })?;
+    Ok(json!({"id": id, "clip": ti.0}))
+}
+
+/// `scene3d.itemPreview`: the render request for a 3D clip on the timeline at sequence time `time`
+/// (default the playhead): trims and the clip's own speed, loop and start are applied. No pixels.
+fn item_preview(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.itemPreview";
+    let cid = crate::commands::clip_p(p, "clip").ok_or_else(|| bad(C, "need `clip` (a timeline clip)"))?;
+    let t = crate::commands::time_p(s, p, "").unwrap_or_else(|| s.playhead());
+    let seq = s.active_sequence().ok_or(crate::EngineError::NoSequence)?;
+    let ti = seq.all_tracks().find_map(|tr| tr.item(cid)).ok_or_else(|| bad(C, "no such timeline clip"))?;
+    let id = match s.project.item(ti.item).map(|i| &i.kind) {
+        Some(cfa4_project::ItemKind::Scene3dClip(c)) => *c,
+        _ => return Err(bad(C, "the clip is not a 3D clip")),
+    };
+    let clip = s.project.scene3d.clip(id).ok_or_else(|| bad(C, "the 3D clip is gone"))?.clone();
+    // the clip's local tick: how far into it the timeline clip is, plus what was trimmed off its head
+    let local = (t - ti.start) + ti.source_in;
+    let inside = t >= ti.start && t < ti.end();
+    let mut v = preview_request(s, C, id, &clip, if inside { local } else { Tick(-1) })?;
+    v["clip"] = json!(cid.0);
+    Ok(v)
 }

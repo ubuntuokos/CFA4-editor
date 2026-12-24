@@ -5663,6 +5663,8 @@
 	The 3D clip was changed.	3D-клип изменён.
 	Render request: animation time {secs} s (route {route}).	Запрос на рендеринг: время анимации {secs} с (путь {route}).
 	That time is outside the clip.	Этот момент находится вне клипа.
+	Place on timeline	Поместить на таймлайн
+	The 3D clip was placed on the timeline.	3D-клип помещён на таймлайн.
 	The 3D asset was imported.	3D-ресурс импортирован.
 	Inner/Outer Matte	Внутренняя/внешняя маска
 	Clip Black	Обрезка чёрного

@@ -5686,6 +5686,8 @@ export.summary	Low	niska
 	The 3D clip was changed.	3D isječak je promijenjen.
 	Render request: animation time {secs} s (route {route}).	Zahtjev za renderiranje: vrijeme animacije {secs} s (put {route}).
 	That time is outside the clip.	To je vrijeme izvan isječka.
+	Place on timeline	Postavi na vremensku crtu
+	The 3D clip was placed on the timeline.	3D-klip je postavljen na vremensku crtu.
 	The 3D asset was imported.	3D resurs je uvezen.
 	Clip Black	Rezanje crne
 	Clip White	Rezanje bijele

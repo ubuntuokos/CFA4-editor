@@ -1814,7 +1814,10 @@ fn media_duration_beside(p: &Project, _pool: &MediaPool, id: ItemId, taken: Opti
                 id = *parent;
                 continue;
             }
-            cfa4_project::ItemKind::AdjustmentLayer { .. } | cfa4_project::ItemKind::Graphic { .. } | cfa4_project::ItemKind::Volume(_) => None,
+            cfa4_project::ItemKind::AdjustmentLayer { .. }
+            | cfa4_project::ItemKind::Graphic { .. }
+            | cfa4_project::ItemKind::Volume(_)
+            | cfa4_project::ItemKind::Scene3dClip(_) => None,
         };
     }
     None

@@ -29,7 +29,7 @@ pub fn item_icon(k: &ItemKind) -> Icon {
         ItemKind::Sequence(_) => Icon::Sequence,
         ItemKind::Subclip { .. } => Icon::Film,
         ItemKind::AdjustmentLayer { .. } | ItemKind::Graphic { .. } => Icon::Adjust,
-        ItemKind::Volume(_) => Icon::Grid,
+        ItemKind::Volume(_) | ItemKind::Scene3dClip(_) => Icon::Grid,
     }
 }
 

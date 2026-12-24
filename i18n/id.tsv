@@ -5692,6 +5692,8 @@
 	The 3D clip was changed.	Klip 3D diubah.
 	Render request: animation time {secs} s (route {route}).	Permintaan render: waktu animasi {secs} dtk (jalur {route}).
 	That time is outside the clip.	Waktu itu berada di luar klip.
+	Place on timeline	Tempatkan di timeline
+	The 3D clip was placed on the timeline.	Klip 3D ditempatkan di timeline.
 	The 3D asset was imported.	Aset 3D diimpor.
 	Clip Black	Pangkas Hitam
 	Clip White	Pangkas Putih

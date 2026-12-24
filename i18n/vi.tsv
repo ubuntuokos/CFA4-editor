@@ -5684,6 +5684,8 @@ export.summary	Low	thấp
 	The 3D clip was changed.	Đã thay đổi clip 3D.
 	Render request: animation time {secs} s (route {route}).	Yêu cầu kết xuất: thời gian hoạt ảnh {secs} giây (đường {route}).
 	That time is outside the clip.	Thời điểm đó nằm ngoài clip.
+	Place on timeline	Đặt lên timeline
+	The 3D clip was placed on the timeline.	Đã đặt clip 3D lên timeline.
 	The 3D asset was imported.	Đã nhập tài nguyên 3D.
 	Clip Black	Cắt đen
 	Clip White	Cắt trắng

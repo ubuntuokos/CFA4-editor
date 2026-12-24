@@ -5671,6 +5671,8 @@ export.summary	Low	తక్కువ
 	The 3D clip was changed.	3D క్లిప్ మార్చబడింది.
 	Render request: animation time {secs} s (route {route}).	రెండర్ అభ్యర్థన: యానిమేషన్ సమయం {secs} సె. (మార్గం {route}).
 	That time is outside the clip.	ఆ సమయం క్లిప్ వెలుపల ఉంది.
+	Place on timeline	టైమ్‌లైన్‌పై ఉంచండి
+	The 3D clip was placed on the timeline.	3D క్లిప్ టైమ్‌లైన్‌పై ఉంచబడింది.
 	The 3D asset was imported.	3D ఆస్తి దిగుమతి చేయబడింది.
 	Clip Black	నలుపు క్లిప్
 	Clip White	తెలుపు క్లిప్

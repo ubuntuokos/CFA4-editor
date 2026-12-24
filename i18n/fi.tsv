@@ -5686,6 +5686,8 @@ export.summary	Low	matala
 	The 3D clip was changed.	3D-klippiä muutettiin.
 	Render request: animation time {secs} s (route {route}).	Renderöintipyyntö: animaation aika {secs} s (reitti {route}).
 	That time is outside the clip.	Tämä ajankohta on klipin ulkopuolella.
+	Place on timeline	Aseta aikajanalle
+	The 3D clip was placed on the timeline.	3D-klippi asetettiin aikajanalle.
 	The 3D asset was imported.	3D-aineisto tuotiin.
 	Clip Black	Mustan leikkaus
 	Clip White	Valkoisen leikkaus

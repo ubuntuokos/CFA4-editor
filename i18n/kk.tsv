@@ -5686,6 +5686,8 @@ export.summary	Low	төмен
 	The 3D clip was changed.	3D клип өзгертілді.
 	Render request: animation time {secs} s (route {route}).	Рендерлеу сұрауы: анимация уақыты {secs} с ({route} жолы).
 	That time is outside the clip.	Бұл уақыт клиптен тыс.
+	Place on timeline	Уақыт кестесіне қою
+	The 3D clip was placed on the timeline.	3D клип уақыт кестесіне қойылды.
 	The 3D asset was imported.	3D активі импортталды.
 	Clip Black	Қараны қию
 	Clip White	Ақты қию
