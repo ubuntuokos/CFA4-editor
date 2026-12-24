@@ -37,6 +37,7 @@ mod file;
 mod index;
 mod klv;
 pub mod mca;
+pub mod mca_vocab;
 mod meta;
 mod peek;
 pub mod regxml;

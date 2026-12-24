@@ -44,6 +44,7 @@ Implemented from the SMPTE documents (editions used):
 | SMPTE ST 2067-21 | 2026 | IMF App 2E pictures (writer): RGBA (QE.1 / QE.2 component ranges) or CDCI (narrow-range levels) descriptor, the JPEG 2000 sub-descriptor with coding style, quantization and J2CLayout |
 | SMPTE ST 422 | 2022, Table 3 | the IMF JPEG 2000 picture coding labels (profile and level from Rsiz) |
 | SMPTE ST 377-4 | (via asdcplib's dictionary and real DCP-o-matic files) | MCA labels (writer and reader): soundfield group and audio channel label sub-descriptors on the sound descriptor; `mca::sound_mca` reads the `ChannelAssignment`, the channel count and the label sub-descriptors back from the header partition |
+| SMPTE ST 377-42 | 2021, Tables 3, 5, 7 | the MCA Label Controlled Vocabulary as data (`mca_vocab`): 28 channel, 19 soundfield group and 3 group-of-soundfield-groups labels with their symbols, `lookup` (the registry version byte is ignored), `by_symbol` and `check` of a label against the kind of sub-descriptor that carries it. Read only; the values of ST 428-12 and ST 2067-8 are not in the table. Plan: CFA4-SMPTE-GAP-002 chapter D (SZ-E E3) |
 
 ## Timed text track files
 
