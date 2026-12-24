@@ -721,7 +721,7 @@ class TrackMixerPanel(QWidget):
             b = QToolButton(self)
             b.setObjectName(f"mixer.transport.{command}")  # egui's ids: the button's command
             b.setIcon(transport_icon(icon))
-            b.setIconSize(QSize(14, 14))
+            b.setIconSize(QSize(scale.px(14), scale.px(14)))
             b.setAutoRaise(True)
             b.setToolTip(tr(tip))
             b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -731,7 +731,7 @@ class TrackMixerPanel(QWidget):
         rec = QToolButton(self)
         rec.setObjectName("mixer.transport.voiceover.recordToggle")
         rec.setIcon(record_icon(False))
-        rec.setIconSize(QSize(14, 14))
+        rec.setIconSize(QSize(scale.px(14), scale.px(14)))
         rec.setAutoRaise(True)
         rec.setCheckable(True)
         rec.setToolTip(tr("Record (voice-over on the record-enabled track)"))
