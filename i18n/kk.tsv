@@ -6718,3 +6718,4 @@ export.summary	Low	төмен
 	External source: {summary}	Сыртқы дереккөз: {summary}
 	{provider}, revision {revision}, {file}	{provider}, нұсқа {revision}, {file}
 	{provider}, revision {revision}	{provider}, нұсқа {revision}
+	Ticked attributes are removed.	Белгіленген атрибуттар жойылады.

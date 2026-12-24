@@ -6661,3 +6661,4 @@ export.summary	Low	తక్కువ
 	External source: {summary}	బాహ్య మూలం: {summary}
 	{provider}, revision {revision}, {file}	{provider}, సవరణ {revision}, {file}
 	{provider}, revision {revision}	{provider}, సవరణ {revision}
+	Ticked attributes are removed.	టిక్ చేసిన లక్షణాలు తీసివేయబడతాయి.

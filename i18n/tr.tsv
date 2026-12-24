@@ -6717,3 +6717,4 @@ export.summary	Low	düşük
 	External source: {summary}	Harici kaynak: {summary}
 	{provider}, revision {revision}, {file}	{provider}, sürüm {revision}, {file}
 	{provider}, revision {revision}	{provider}, sürüm {revision}
+	Ticked attributes are removed.	İşaretli öznitelikler kaldırılır.

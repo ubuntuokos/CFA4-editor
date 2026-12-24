@@ -6718,3 +6718,4 @@ export.summary	Low	madal
 	External source: {summary}	Väline allikas: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versioon {revision}, {file}
 	{provider}, revision {revision}	{provider}, versioon {revision}
+	Ticked attributes are removed.	Märgitud atribuudid eemaldatakse.

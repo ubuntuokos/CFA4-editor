@@ -6710,3 +6710,4 @@
 	External source: {summary}	외부 소스: {summary}
 	{provider}, revision {revision}, {file}	{provider}, 리비전 {revision}, {file}
 	{provider}, revision {revision}	{provider}, 리비전 {revision}
+	Ticked attributes are removed.	선택한 속성은 제거됩니다.

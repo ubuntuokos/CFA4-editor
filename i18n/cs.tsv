@@ -6716,3 +6716,4 @@ export.summary	Low	nízká
 	External source: {summary}	Externí zdroj: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
 	{provider}, revision {revision}	{provider}, revize {revision}
+	Ticked attributes are removed.	Zaškrtnuté atributy se odstraní.

@@ -983,6 +983,7 @@ class FreeformCanvas(QWidget):
     def _select(self, items: set[int]) -> None:
         self.selected = set(items)
         self.update()
+        self.view.update_footer()
         self.view.panel.command.emit("project.select", {"items": sorted(self.selected)})
 
     def _hits(self, rect: QRectF) -> set[int]:
@@ -1313,6 +1314,7 @@ class BinView(QWidget):
         self.sort_button.menu().aboutToShow.connect(lambda: self._fill_sort_menu(self.sort_button.menu()))
         foot.addWidget(self.sort_button)
         foot.addStretch(1)
+        self.footer_buttons: dict[str, QToolButton] = {}
         for key, text, tip in (
             ("clip.automateToSequence", "⇶", N_("Automate to Sequence")),
             ("find", "🔍", N_("Find")),
@@ -1335,6 +1337,7 @@ class BinView(QWidget):
             else:
                 b.clicked.connect(lambda _c=False, k=key: self._footer(k))
             foot.addWidget(b)
+            self.footer_buttons[key] = b
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(2, 2, 2, 2)
@@ -1401,6 +1404,17 @@ class BinView(QWidget):
             return [it.data(ITEM_ROLE) for it in self.icons.selectedItems() if it.data(ITEM_ROLE) is not None]
         return [it.data(0, ITEM_ROLE) for it in self.tree.selectedItems() if it.data(0, ITEM_ROLE) is not None]
 
+    def update_footer(self) -> None:
+        """Clear and Automate to Sequence are grey with nothing to act on, as the panel's own
+        menu is (upstream #2106); a selected bin can be cleared but not automated."""
+        picked = bool(self.selected_items())
+        automate = self.footer_buttons.get("clip.automateToSequence")
+        clear = self.footer_buttons.get("project.delete")
+        if automate is not None:
+            automate.setEnabled(picked)
+        if clear is not None:
+            clear.setEnabled(picked or self.selected_bin is not None)
+
     # ----- data -----
     def refresh(self) -> None:
         engine = self.panel.engine
@@ -1455,6 +1469,7 @@ class BinView(QWidget):
         finally:
             self._updating = False
         self._update_head(selection)
+        self.update_footer()
         if self.top is not None:
             self.panel._update_tab_names()
 
@@ -1648,6 +1663,7 @@ class BinView(QWidget):
             bins = [it.data(0, BIN_ROLE) for it in self.tree.selectedItems() if it.data(0, BIN_ROLE) is not None]
         self.selected_bin = bins[-1] if bins and not items else None
         del view
+        self.update_footer()
         self.update_external_metadata()
         self.panel.command.emit("project.select", {"items": items})
 

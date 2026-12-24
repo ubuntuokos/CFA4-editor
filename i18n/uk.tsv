@@ -6699,3 +6699,4 @@
 	External source: {summary}	Зовнішнє джерело: {summary}
 	{provider}, revision {revision}, {file}	{provider}, ревізія {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревізія {revision}
+	Ticked attributes are removed.	Позначені атрибути видаляються.

@@ -6950,3 +6950,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	External source: {summary}	Külső forrás: {summary}
 	{provider}, revision {revision}, {file}	{provider}, {revision}. revízió, {file}
 	{provider}, revision {revision}	{provider}, {revision}. revízió
+	Ticked attributes are removed.	A bejelölt attribútumok törlődnek.

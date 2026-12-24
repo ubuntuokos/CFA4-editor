@@ -6719,3 +6719,4 @@ export.summary	Low	დაბალი
 	External source: {summary}	გარე წყარო: {summary}
 	{provider}, revision {revision}, {file}	{provider}, რევიზია {revision}, {file}
 	{provider}, revision {revision}	{provider}, რევიზია {revision}
+	Ticked attributes are removed.	მონიშნული ატრიბუტები წაიშლება.

@@ -6721,3 +6721,4 @@
 	External source: {summary}	Source externe : {summary}
 	{provider}, revision {revision}, {file}	{provider}, révision {revision}, {file}
 	{provider}, revision {revision}	{provider}, révision {revision}
+	Ticked attributes are removed.	Les attributs cochés sont supprimés.

@@ -6715,3 +6715,4 @@ export.summary	Low	低
 	External source: {summary}	外部來源：{summary}
 	{provider}, revision {revision}, {file}	{provider}，修訂版 {revision}，{file}
 	{provider}, revision {revision}	{provider}，修訂版 {revision}
+	Ticked attributes are removed.	勾選的屬性會被移除。

@@ -260,7 +260,7 @@ fn defaults(s: &Session, id: &str) -> Option<(Value, Value)> {
             // effects offered: the copied clips' (Paste) or the selected clips' (Remove) standard effects
             let mut names: Vec<(String, String)> = Vec::new();
             let mut add = |e: &cfa4_project::EffectInstance| {
-                if let Some(d) = e.def().filter(|d| !d.intrinsic && !cfa4_project::graphic::is_layer_id(d.id))
+                if let Some(d) = e.def().filter(|_| crate::clip_ops::is_attribute_effect(e))
                     && !names.iter().any(|n| n.0 == d.id)
                 {
                     names.push((d.id.to_string(), d.name.to_string()));

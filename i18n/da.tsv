@@ -6718,3 +6718,4 @@ export.summary	Low	lav
 	External source: {summary}	Ekstern kilde: {summary}
 	{provider}, revision {revision}, {file}	{provider}, udgave {revision}, {file}
 	{provider}, revision {revision}	{provider}, udgave {revision}
+	Ticked attributes are removed.	Markerede attributter fjernes.

@@ -6718,3 +6718,4 @@ export.summary	Low	låg
 	External source: {summary}	Extern källa: {summary}
 	{provider}, revision {revision}, {file}	{provider}, utgåva {revision}, {file}
 	{provider}, revision {revision}	{provider}, utgåva {revision}
+	Ticked attributes are removed.	Markerade attribut tas bort.

@@ -6716,3 +6716,4 @@ export.summary	Low	thấp
 	External source: {summary}	Nguồn ngoài: {summary}
 	{provider}, revision {revision}, {file}	{provider}, phiên bản {revision}, {file}
 	{provider}, revision {revision}	{provider}, phiên bản {revision}
+	Ticked attributes are removed.	Các thuộc tính được đánh dấu sẽ bị xóa.

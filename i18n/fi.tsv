@@ -6718,3 +6718,4 @@ export.summary	Low	matala
 	External source: {summary}	Ulkoinen lähde: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versio {revision}, {file}
 	{provider}, revision {revision}	{provider}, versio {revision}
+	Ticked attributes are removed.	Valitut määritteet poistetaan.

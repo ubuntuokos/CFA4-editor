@@ -918,10 +918,10 @@ class TimelineCanvas(QWidget):
 
     def track_select(self, row: Row, t: int, forward: bool, single_track: bool) -> list[Any]:
         """Track Select Forward/Backward: every clip ending after (starting before) ``t``, on
-        all tracks or (Shift) only the clicked one, as the egui editor does."""
+        all tracks or (Shift) only the clicked one. Locked tracks are skipped (upstream #2223)."""
         ids = []
         for r in self.rows:
-            if single_track and r is not row:
+            if single_track and r is not row or r.track.get("locked"):
                 continue
             for c in r.track.get("items") or []:
                 if (int(c.get("end") or 0) > t) if forward else (int(c.get("start") or 0) < t):

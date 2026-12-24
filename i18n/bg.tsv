@@ -6719,3 +6719,4 @@ export.summary	Low	ниско
 	External source: {summary}	Външен източник: {summary}
 	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизия {revision}
+	Ticked attributes are removed.	Отметнатите атрибути се премахват.

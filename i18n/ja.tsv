@@ -6725,3 +6725,4 @@
 	External source: {summary}	外部ソース: {summary}
 	{provider}, revision {revision}, {file}	{provider}、リビジョン {revision}、{file}
 	{provider}, revision {revision}	{provider}、リビジョン {revision}
+	Ticked attributes are removed.	チェックした属性は削除されます。

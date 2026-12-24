@@ -6716,3 +6716,4 @@ export.summary	Low	низак
 	External source: {summary}	Спољни извор: {summary}
 	{provider}, revision {revision}, {file}	{provider}, ревизија {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизија {revision}
+	Ticked attributes are removed.	Означени атрибути се уклањају.

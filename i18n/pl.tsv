@@ -6716,3 +6716,4 @@ export.summary	Low	niska
 	External source: {summary}	Źródło zewnętrzne: {summary}
 	{provider}, revision {revision}, {file}	{provider}, wersja {revision}, {file}
 	{provider}, revision {revision}	{provider}, wersja {revision}
+	Ticked attributes are removed.	Zaznaczone atrybuty zostaną usunięte.

@@ -289,6 +289,11 @@ class ClipDialog(QDialog):
     # ----- the dialogs -----
     def _attributes(self) -> None:
         v, a = self.info.get("video") is not False, self.info.get("audio") is not False
+        if self.command == "edit.removeAttributes":
+            # a ticked box means "remove" (upstream #4003)
+            hint = QLabel(tr("Ticked attributes are removed."), self)
+            hint.setObjectName(f"{self.pre}.hint")
+            self.body_lay.addWidget(hint)
         self._heading(N_("Video Attributes"))
         for k, label in INTRINSIC_VIDEO:
             self.check(k, label, v)

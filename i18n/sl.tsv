@@ -6719,3 +6719,4 @@ export.summary	Low	nizka
 	External source: {summary}	Zunanji vir: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
 	{provider}, revision {revision}	{provider}, revizija {revision}
+	Ticked attributes are removed.	Označeni atributi se odstranijo.

@@ -6696,3 +6696,4 @@
 	External source: {summary}	外部来源：{summary}
 	{provider}, revision {revision}, {file}	{provider}，修订版 {revision}，{file}
 	{provider}, revision {revision}	{provider}，修订版 {revision}
+	Ticked attributes are removed.	勾选的属性将被移除。

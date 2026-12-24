@@ -6719,3 +6719,4 @@ export.summary	Low	žema
 	External source: {summary}	Išorinis šaltinis: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
 	{provider}, revision {revision}	{provider}, versija {revision}
+	Ticked attributes are removed.	Pažymėti atributai pašalinami.

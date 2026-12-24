@@ -6716,3 +6716,4 @@ export.summary	Low	laag
 	External source: {summary}	Externe bron: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisie {revision}
+	Ticked attributes are removed.	Aangevinkte kenmerken worden verwijderd.

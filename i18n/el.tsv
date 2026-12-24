@@ -6718,3 +6718,4 @@ export.summary	Low	χαμηλή
 	External source: {summary}	Εξωτερική πηγή: {summary}
 	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
 	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}
+	Ticked attributes are removed.	Τα επιλεγμένα χαρακτηριστικά αφαιρούνται.
