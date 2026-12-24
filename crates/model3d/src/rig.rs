@@ -38,10 +38,14 @@ pub(crate) enum Path {
 
 pub(crate) struct Channel {
     pub animation: String,
+    /// Position of the animation in the file.
+    pub clip: usize,
     pub index: usize,
     pub node: Option<usize>,
     pub path: Option<Path>,
     pub cubic: bool,
+    /// STEP interpolation: the value holds until the next key.
+    pub step: bool,
     pub times: Vec<f64>,
     pub values: Vec<f64>,
 }
@@ -57,7 +61,7 @@ pub(crate) struct Rig {
     pub unread: Vec<(String, String)>,
 }
 
-struct Reader<'a> {
+pub(crate) struct Reader<'a> {
     root: &'a Value,
     buffers: &'a [Vec<u8>],
     limits: &'a Limits,
@@ -65,16 +69,20 @@ struct Reader<'a> {
     decoded: u64,
 }
 
-enum Fail {
+pub(crate) enum Fail {
     /// Past a limit: the whole read stops.
     Limit(Error),
     Broken(String),
     Unread(String),
 }
 
-impl Reader<'_> {
+impl<'a> Reader<'a> {
+    pub(crate) fn new(root: &'a Value, buffers: &'a [Vec<u8>], limits: &'a Limits, format: Format) -> Self {
+        Self { root, buffers, limits, format, decoded: 0 }
+    }
+
     /// All components of accessor `a` as numbers (normalized integers mapped to their range).
-    fn numbers(&mut self, a: usize) -> Result<(usize, Vec<f64>), Fail> {
+    pub(crate) fn numbers(&mut self, a: usize) -> Result<(usize, Vec<f64>), Fail> {
         let acc = arr(self.root, "accessors").get(a).ok_or_else(|| Fail::Broken(format!("accessor {a} is missing")))?;
         if acc.get("sparse").is_some() || acc.get("bufferView").is_none() {
             return Err(Fail::Unread(format!("accessor {a} is sparse or has no buffer view")));
@@ -124,12 +132,22 @@ impl Reader<'_> {
         Ok((comps, out))
     }
 
-    fn vec4(&mut self, a: usize) -> Result<Vec<[f64; 4]>, Fail> {
+    pub(crate) fn vec4(&mut self, a: usize) -> Result<Vec<[f64; 4]>, Fail> {
         let (comps, v) = self.numbers(a)?;
         if comps != 4 {
             return Err(Fail::Broken(format!("accessor {a} must be VEC4")));
         }
         Ok(v.chunks_exact(4).filter_map(|c| <[f64; 4]>::try_from(c).ok()).collect())
+    }
+}
+
+impl Fail {
+    /// For a caller that needs the data: every failure stops it.
+    pub(crate) fn into_error(self, format: Format) -> Error {
+        match self {
+            Fail::Limit(e) => e,
+            Fail::Broken(m) | Fail::Unread(m) => crate::invalid(format, m),
+        }
     }
 }
 
@@ -150,7 +168,7 @@ fn node_index(v: &Value, key: &str, nodes: usize) -> Option<usize> {
 }
 
 pub(crate) fn read(root: &Value, buffers: &[Vec<u8>], limits: &Limits, format: Format) -> Result<Rig, Error> {
-    let mut r = Reader { root, buffers, limits, format, decoded: 0 };
+    let mut r = Reader::new(root, buffers, limits, format);
     let mut rig = Rig::default();
     let nodes = arr(root, "nodes");
     let meshes = arr(root, "meshes");
@@ -289,6 +307,7 @@ pub(crate) fn read(root: &Value, buffers: &[Vec<u8>], limits: &Limits, format: F
                 continue;
             };
             let cubic = sampler.get("interpolation").and_then(Value::as_str) == Some("CUBICSPLINE");
+            let step = sampler.get("interpolation").and_then(Value::as_str) == Some("STEP");
             let read = |r: &mut Reader<'_>, key: &str| match idx(sampler, key) {
                 Some(a) => r.numbers(a).map(|x| x.1),
                 None => Err(Fail::Broken(format!("the sampler has no {key}"))),
@@ -307,7 +326,7 @@ pub(crate) fn read(root: &Value, buffers: &[Vec<u8>], limits: &Limits, format: F
                         rig.broken.push((element, "the number of values does not match the number of keys".into()));
                         continue;
                     }
-                    rig.channels.push(Channel { animation: animation.clone(), index: c, node, path, cubic, times, values });
+                    rig.channels.push(Channel { animation: animation.clone(), clip: i, index: c, node, path, cubic, step, times, values });
                 }
                 (Err(f), _) | (_, Err(f)) => rig.note(&element, f)?,
             }
