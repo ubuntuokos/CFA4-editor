@@ -1400,6 +1400,7 @@ class MainWindow(QMainWindow):
         self.engine.call("engine.commands", on_reply=self._on_commands)
         self.engine.execute("effects.list", {}, on_reply=self._on_effects_list)
         self.load_appearance()
+        self.load_timeline_prefs()
         self.load_locations()
         self.refresh_timecode_devices()
         self.timecode_sync.report()  # a restarted engine knows nothing of the player
@@ -1408,6 +1409,16 @@ class MainWindow(QMainWindow):
         recovery = hello.get("recovery")
         if isinstance(recovery, list) and any(isinstance(c, dict) for c in recovery):
             QTimer.singleShot(0, lambda c=list(recovery): self._offer_recovery(c))
+
+    def load_timeline_prefs(self) -> None:
+        """The Timeline's own reading of Settings ▸ Timeline (Click Lock)."""
+
+        def got(result: Any, _data: bytes | None) -> None:
+            if isinstance(result, dict):
+                value = result.get("value", result)
+                self.timeline.canvas.click_lock = value is True
+
+        self.engine.execute("prefs.get", {"key": "timeline.clickLock"}, on_reply=got, on_error=lambda _m: None)
 
     # ----- appearance -----
     def load_appearance(self) -> None:
@@ -2172,6 +2183,7 @@ class MainWindow(QMainWindow):
         if isinstance(mode, str):
             self.set_interface_mode(mode)
         self.load_appearance()
+        self.load_timeline_prefs()
         self.load_locations()
         self.load_audio_output()
         lang = changes.get("general.interfaceLanguage")

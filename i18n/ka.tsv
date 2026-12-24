@@ -6694,3 +6694,5 @@ export.summary	Low	დაბალი
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
 	Analyzing audio…	აუდიოს ანალიზი…
+	Click Lock: hold the button still to drag without holding it	Click Lock: გეჭიროთ ღილაკი უძრავად, რომ დაჭერის გარეშე გადაათრიოთ
+	Click Lock: click to drop, Esc to cancel	Click Lock: დააწკაპეთ ჩასაგდებად, Esc გასაუქმებლად

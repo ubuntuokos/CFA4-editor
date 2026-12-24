@@ -6692,3 +6692,5 @@ export.summary	Low	düşük
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: saat kayması {ppm} ppm, {minutes} dk içinde {ms} ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: kayma sabit değil ({times} sn civarı), bu yüzden otomatik düzeltilmiyor
 	Analyzing audio…	Ses çözümleniyor…
+	Click Lock: hold the button still to drag without holding it	Click Lock: basılı tutmadan sürüklemek için düğmeyi kıpırdatmadan basılı tutun
+	Click Lock: click to drop, Esc to cancel	Click Lock: bırakmak için tıklayın, iptal için Esc

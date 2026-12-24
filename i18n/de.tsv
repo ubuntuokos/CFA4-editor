@@ -6698,3 +6698,5 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	Click Lock: hold the button still to drag without holding it	Click Lock: Taste ruhig halten, um ohne gedrückte Taste zu ziehen
+	Click Lock: click to drop, Esc to cancel	Click Lock: Klicken zum Ablegen, Esc zum Abbrechen

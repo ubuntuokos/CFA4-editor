@@ -6690,3 +6690,5 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	Click Lock: hold the button still to drag without holding it	Click Lock：按住按鈕不動，即可放開按鈕拖曳
+	Click Lock: click to drop, Esc to cancel	Click Lock：按一下放下，按 Esc 取消

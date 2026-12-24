@@ -18,7 +18,7 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
@@ -199,6 +199,10 @@ CELL = 20
 VOICEOVER_RED = content.VOICEOVER_RED
 # Live-mutating Timeline drags: the engine already applied merged changes while the pointer moved.
 LIVE_DRAG_KINDS = frozenset({"transition", "volumeLine", "volumeKey"})
+
+# G2 Click Lock: only the drags that preview locally and send their command on the drop.
+CLICK_LOCK_KINDS = frozenset({"move", "trim", "roll", "stretch", "remix", "slip", "slide", "caption", "workArea", "laneKey"})
+CLICK_LOCK_HOLD_MS = 1000  # the button held still this long locks the drag
 
 
 @dataclass
@@ -538,6 +542,15 @@ class TimelineCanvas(QWidget):
         # G1: at most one pending drag-move (latest pointer position wins).
         self._pending_move: tuple[QPoint, Qt.KeyboardModifier] | None = None
         self._move_busy = False
+        # G2 Click Lock (Settings ▸ Timeline, off by default)
+        self.click_lock = False
+        self.click_locked = False
+        self._lock_release_pending = False  # the release of the press that locked is still to come
+        self._press_pos = QPoint()
+        self._lock_timer = QTimer(self)
+        self._lock_timer.setSingleShot(True)
+        self._lock_timer.setInterval(CLICK_LOCK_HOLD_MS)
+        self._lock_timer.timeout.connect(self._engage_click_lock)
         self._drop_preview: tuple[int, Row] | None = None
         self._effect_target: tuple[Row, dict[str, Any], str] | None = None  # an effect dragged over a clip
         self.last_dialog: QDialog | None = None
@@ -583,6 +596,7 @@ class TimelineCanvas(QWidget):
         del reason  # callers name the path; the cleanup is the same
         d = self._drag
         self._pending_move = None
+        self._end_click_lock()
         if d is None:
             return False
         self._drag = None
@@ -614,6 +628,25 @@ class TimelineCanvas(QWidget):
         if d.kind == "volumeLine":
             return (d.volume or {}).get("last") is not None
         return d.begun
+
+    def _arm_click_lock(self, pos: QPoint) -> None:
+        if self.click_lock and self._drag is not None and self._drag.kind in CLICK_LOCK_KINDS:
+            self._press_pos = pos
+            self._lock_timer.start()
+
+    def _engage_click_lock(self) -> None:
+        if self._drag is None or self._drag.kind not in CLICK_LOCK_KINDS:
+            return
+        self.click_locked = True
+        self._lock_release_pending = True
+        self.update()
+
+    def _end_click_lock(self) -> None:
+        self._lock_timer.stop()
+        self._lock_release_pending = False
+        if self.click_locked:
+            self.click_locked = False
+            self.update()
 
     def _flush_pending_move(self) -> None:
         pending = self._pending_move
@@ -1093,6 +1126,24 @@ class TimelineCanvas(QWidget):
             p.drawLine(int(x), 0, int(x), self.height())
             p.setBrush(T.c("playhead"))
             p.drawPolygon([QPoint(int(x) - 6, 0), QPoint(int(x) + 6, 0), QPoint(int(x), 9)])
+        if self.click_locked:
+            self._paint_click_lock(p)
+
+    def click_lock_badge_text(self) -> str:
+        return tr("Click Lock: click to drop, Esc to cancel")
+
+    def _paint_click_lock(self, p: QPainter) -> None:
+        T = theme.current()
+        text = self.click_lock_badge_text()
+        p.setFont(self.font_small)
+        fm = QFontMetrics(self.font_small)
+        box = QRect(0, 0, fm.horizontalAdvance(text) + 20, fm.height() + 8)
+        box.moveCenter(QPoint(self.width() // 2, self.tracks_top() + box.height() // 2 + 4))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(T.c("accent"))
+        p.drawRoundedRect(box, 6, 6)
+        p.setPen(T.c("text_on_accent"))
+        p.drawText(box, Qt.AlignmentFlag.AlignCenter, text)
 
     def _paint_edit_points(self, p: QPainter) -> None:
         """egui's trim brackets on the selected edit points: red for a ripple, yellow otherwise; a
@@ -2443,6 +2494,20 @@ class TimelineCanvas(QWidget):
         return menu
 
     def mousePressEvent(self, e: QMouseEvent) -> None:
+        if self.click_locked:  # the click that drops a locked drag; other buttons do nothing
+            if e.button() == Qt.MouseButton.LeftButton:
+                self._drop_locked(e)
+            return
+        self._press(e)
+        if e.button() == Qt.MouseButton.LeftButton:
+            self._arm_click_lock(e.position().toPoint())
+
+    def _drop_locked(self, e: QMouseEvent) -> None:
+        self._pending_move = (e.position().toPoint(), e.modifiers())
+        self._end_click_lock()
+        self._drop(e)
+
+    def _press(self, e: QMouseEvent) -> None:
         if not self.sequence:
             if e.button() == Qt.MouseButton.LeftButton and self.demo_button_rect().contains(e.position()):
                 self.command.emit("file.openDemoProject", {})
@@ -2704,6 +2769,10 @@ class TimelineCanvas(QWidget):
                 self.update()
             return
         if self._drag is not None:
+            if self._lock_timer.isActive():
+                travelled = (e.position().toPoint() - self._press_pos).manhattanLength()
+                if travelled >= QApplication.startDragDistance():
+                    self._lock_timer.stop()  # an ordinary drag: the button has to stay down
             self._pending_move = (e.position().toPoint(), e.modifiers())
             if self._move_busy:
                 return
@@ -2910,6 +2979,15 @@ class TimelineCanvas(QWidget):
         d.begun = True
 
     def mouseReleaseEvent(self, e: QMouseEvent) -> None:
+        if self.click_locked:
+            if e.button() == Qt.MouseButton.LeftButton:
+                self._lock_release_pending = False
+            return
+        self._lock_timer.stop()
+        self._drop(e)
+
+    def _drop(self, e: QMouseEvent) -> None:
+        """Finish the drag where the pointer is: send its command."""
         self._flush_pending_move()
         d, self._drag = self._drag, None
         if d is not None and d.kind == "workArea" and d.volume is not None:
@@ -3014,6 +3092,10 @@ class TimelineCanvas(QWidget):
         return out
 
     def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
+        if self.click_locked:  # a drop click soon after the locking release arrives as this
+            if e.button() == Qt.MouseButton.LeftButton and not self._lock_release_pending:
+                self._drop_locked(e)
+            return
         pos = e.position().toPoint()
         if self.work_area_at(pos) is not None:
             # the bar spans the part of the sequence the ruler shows (upstream #3087)

@@ -6693,3 +6693,5 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	Click Lock: hold the button still to drag without holding it	Click Lock: түймені қозғалтпай ұстап тұрсаңыз, оны баспай сүйрей аласыз
+	Click Lock: click to drop, Esc to cancel	Click Lock: қою үшін басыңыз, болдырмау үшін Esc

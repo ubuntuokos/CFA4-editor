@@ -6694,3 +6694,5 @@ export.summary	Low	nizka
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
+	Click Lock: hold the button still to drag without holding it	Click Lock: gumb držite pri miru, da vlečete brez držanja
+	Click Lock: click to drop, Esc to cancel	Click Lock: kliknite za spust, Esc za preklic

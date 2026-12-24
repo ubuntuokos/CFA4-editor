@@ -6693,3 +6693,5 @@ export.summary	Low	låg
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klockdrift {ppm} ppm, {ms} ms över {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
 	Analyzing audio…	Analyserar ljud…
+	Click Lock: hold the button still to drag without holding it	Click Lock: håll knappen stilla för att dra utan att hålla den nedtryckt
+	Click Lock: click to drop, Esc to cancel	Click Lock: klicka för att släppa, Esc avbryter

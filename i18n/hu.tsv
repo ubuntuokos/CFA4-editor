@@ -6925,3 +6925,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	Click Lock: hold the button still to drag without holding it	Click Lock: a gombot mozdulatlanul tartva nyomva tartás nélkül húzhat
+	Click Lock: click to drop, Esc to cancel	Click Lock: kattintson a lerakáshoz, Esc a megszakításhoz

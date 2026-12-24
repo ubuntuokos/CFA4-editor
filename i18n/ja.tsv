@@ -6700,3 +6700,5 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	Click Lock: hold the button still to drag without holding it	Click Lock: ボタンを動かさずに押し続けると、押さえたままにせずドラッグできます
+	Click Lock: click to drop, Esc to cancel	Click Lock: クリックで配置、Esc でキャンセル
