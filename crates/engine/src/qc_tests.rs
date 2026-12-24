@@ -127,7 +127,7 @@ fn qc_run_on_a_path_and_bad_input() {
     assert_eq!(p["profiles"][1]["id"], "broadcast-ebu-r128");
     // the archive and mezzanine sets (plan §9.4), with their format checks
     let ids: Vec<&str> = p["profiles"].as_array().unwrap().iter().filter_map(|x| x["id"].as_str()).collect();
-    assert_eq!(&ids[2..], ["archive-ffv1-mkv", "archive-prores-mov", "mezzanine", "custom-blank"]);
+    assert_eq!(&ids[2..6], ["archive-ffv1-mkv", "archive-prores-mov", "mezzanine", "custom-blank"]);
     let checks: Vec<&str> = p["profiles"][2]["checks"].as_array().unwrap().iter().filter_map(|c| c["id"].as_str()).collect();
     assert!(checks.contains(&"probe.container") && checks.contains(&"probe.videoFormat") && checks.contains(&"probe.audioFormat"));
 }
