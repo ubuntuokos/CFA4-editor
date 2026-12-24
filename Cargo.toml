@@ -220,6 +220,8 @@ cfa4-model3d = { path = "crates/model3d" }
 cfa4-texture-model = { path = "crates/texture-model" }
 cfa4-texture-backend = { path = "crates/texture-backend" }
 cfa4-texture-host = { path = "crates/texture-host" }
+cfa4-expr = { path = "crates/expr" }
+cfa4-expr-host = { path = "crates/expr-host" }
 cfa4-texture-ktx = { path = "crates/texture-ktx" }
 cfa4-texture-orch = { path = "crates/texture-orch" }
 cfa4-tsnc = { path = "crates/tsnc" }
