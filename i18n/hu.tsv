@@ -6925,6 +6925,28 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	Insert the selected words at the playhead	A kijelölt szavak beillesztése a lejátszófejnél
+	Overwrite with the selected words at the playhead	Felülírás a kijelölt szavakkal a lejátszófejnél
+	Show Source Transcript (Shift+Z)	Forrásátirat megjelenítése (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Az alklip egészben kerül be. A szavak kiválasztásához nyissa meg a fő klipet.
+	Transcribe clip	Klip átírása
+	Open a clip in the Source monitor to see its transcript.	Nyisson meg egy klipet a Forrás monitorban az átirata megtekintéséhez.
+	UI Font Size	Felület betűmérete
+	Copy Keyframes	Kulcskockák másolása
+	Paste Keyframes	Kulcskockák beillesztése
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importálva: {imported}, kihagyva: {skipped} (már megvan), elutasítva: {failed}
+	Changed by hand	Kézzel módosítva
+	Back to Template Value	Vissza a sablon értékére
+	Changed by hand: {count}	Kézzel módosítva: {count}
+	Update From Template	Frissítés a sablonból
+	Reset to Template Value	Visszaállítás a sablon értékére
+	Apply New Version	Új változat alkalmazása
+	Hand-changed values kept: {count}	Megtartott, kézzel módosított értékek: {count}
+	Track Plane	Sík követése
+	Track plane backward and apply	Sík követése visszafelé és alkalmazás
+	Track plane forward and apply	Sík követése előre és alkalmazás
+	Tracking {done}/{total}	Követés {done}/{total}
+	Plane applied	Sík alkalmazva
 	Use embedded ICC color profiles in still images	Az állóképek beágyazott ICC színprofiljainak használata
 	ICC profile: {profile}	ICC-profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: sérült vagy nem támogatott, sRGB-ként jelenik meg

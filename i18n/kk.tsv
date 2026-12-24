@@ -6693,6 +6693,28 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	Insert the selected words at the playhead	Таңдалған сөздерді ойнату басына кірістіру
+	Overwrite with the selected words at the playhead	Ойнату басында таңдалған сөздермен үстінен жазу
+	Show Source Transcript (Shift+Z)	Дереккөз транскриптін көрсету (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Ішкі клип толық кірістіріледі. Сөздерді таңдау үшін негізгі клипті ашыңыз.
+	Transcribe clip	Клипті транскрипциялау
+	Open a clip in the Source monitor to see its transcript.	Транскриптін көру үшін клипті дереккөз мониторында ашыңыз.
+	UI Font Size	Интерфейс қаріп өлшемі
+	Copy Keyframes	Кілттік кадрларды көшіру
+	Paste Keyframes	Кілттік кадрларды қою
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортталды: {imported}, өткізілді: {skipped} (бұрыннан бар), қабылданбады: {failed}
+	Changed by hand	Қолмен өзгертілген
+	Back to Template Value	Үлгі мәніне қайтару
+	Changed by hand: {count}	Қолмен өзгертілген: {count}
+	Update From Template	Үлгіден жаңарту
+	Hand-changed values kept: {count}	Сақталған қолмен өзгертілген мәндер: {count}
+	Reset to Template Value	Үлгі мәніне ысыру
+	Apply New Version	Жаңа нұсқаны қолдану
+	Track Plane	Жазықтықты бақылау
+	Track plane backward and apply	Жазықтықты артқа бақылап, қолдану
+	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
+	Tracking {done}/{total}	Бақылау {done}/{total}
+	Plane applied	Жазықтық қолданылды
 	Use embedded ICC color profiles in still images	Қозғалмайтын суреттердегі кірістірілген ICC түс профильдерін пайдалану
 	ICC profile: {profile}	ICC профилі: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC профилі: бүлінген немесе қолдау көрсетілмейді, sRGB ретінде көрсетіледі

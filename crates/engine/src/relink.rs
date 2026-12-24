@@ -83,7 +83,8 @@ pub struct Missing {
     pub name: String,
     pub file_name: String,
     pub path: String,
-    /// `missing` (file not found), `offline` (made offline) or `proxyMissing` (only the proxy).
+    /// `missing` (file not found), `offline` (made offline), `proxyMissing` (only the proxy) or
+    /// `proxyStale` (the proxy was made from other content).
     pub status: &'static str,
     pub duration: i64,
     pub start_timecode: Option<i64>,
@@ -112,6 +113,8 @@ pub fn scan(p: &Project, pool: &MediaPool, services: &dyn Services) -> Vec<Missi
             "offline"
         } else if !exists(path) {
             "missing"
+        } else if m.proxy_is_stale() {
+            "proxyStale"
         } else if let Some(MediaRef::File { path: pp }) = &m.proxy
             && !exists(pp)
         {
@@ -135,7 +138,7 @@ pub fn scan(p: &Project, pool: &MediaPool, services: &dyn Services) -> Vec<Missi
 /// Rescan and remember the result. Returns the list.
 pub fn refresh(s: &mut Session) -> Vec<Missing> {
     let list = scan(&s.project, &s.media, &*s.services);
-    s.offline.missing = list.iter().filter(|m| m.status != "proxyMissing").map(|m| ItemId(m.item)).collect();
+    s.offline.missing = list.iter().filter(|m| !matches!(m.status, "proxyMissing" | "proxyStale")).map(|m| ItemId(m.item)).collect();
     list
 }
 
@@ -322,8 +325,19 @@ struct Plan {
     cand: Candidate,
 }
 
+/// What a relink means for an attached proxy.
+#[derive(Clone, Copy, PartialEq)]
+enum ProxyRule {
+    /// The same media found again: stale only if the file's content differs.
+    Compare,
+    /// Replace Footage: other content even when the old file was never fingerprinted.
+    Replaced,
+    /// The new file is what the proxy stands for (Reconnect Full Resolution, a transcode).
+    Keep,
+}
+
 /// Apply planned relinks as one undo step.
-fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, label: &str) -> Result<Vec<Value>> {
+fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, proxies: ProxyRule, label: &str) -> Result<Vec<Value>> {
     let rows: Vec<Value> = plans.iter().map(|p| json!({"item": p.item.0, "path": p.cand.path})).collect();
     let carrier = |i: ItemId| s.project.item(i).and_then(|it| it.as_media()).is_some_and(|m| m.interpret.auro_as_carrier);
     let sources: Vec<(ItemId, String, cfa4_media::SharedSource, bool)> =
@@ -335,8 +349,15 @@ fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, label: &str) -
             let rate = m.info.frame_rate();
             m.media = MediaRef::File { path: p.cand.path.clone() };
             m.offline = false;
+            let differs = m.identity.is_some() && p.cand.identity.is_some() && m.identity != p.cand.identity;
+            if proxies == ProxyRule::Replaced || differs {
+                m.keep_proxy_source();
+            }
             if p.cand.identity.is_some() {
                 m.identity = p.cand.identity;
+            }
+            if proxies == ProxyRule::Keep && m.proxy.is_some() {
+                m.proxy_source = m.identity;
             }
             let mut shift = Tick::ZERO;
             if let Some(info) = &p.cand.info {
@@ -411,6 +432,13 @@ pub fn relink(s: &mut Session, p: &Value) -> Result<Value> {
     let item = u64_p(p, "item").map(ItemId).ok_or_else(|| bad("media.relink", "need `item`"))?;
     let path = str_p(p, "path").ok_or_else(|| bad("media.relink", "need `path`"))?.to_string();
     let force = bool_p(p, "force").unwrap_or(false);
+    let rule = if bool_p(p, "keepProxy").unwrap_or(false) {
+        ProxyRule::Keep
+    } else if bool_p(p, "replaced").unwrap_or(false) {
+        ProxyRule::Replaced
+    } else {
+        ProxyRule::Compare
+    };
     let o = MatchOptions::from_params(p);
     let old = match s.project.item(item).and_then(|i| i.as_media()).map(|m| m.media.clone()) {
         Some(MediaRef::File { path }) => path,
@@ -437,7 +465,7 @@ pub fn relink(s: &mut Session, p: &Value) -> Result<Value> {
     if o.relink_others {
         plans.extend(others(s, item, &old, &path, &o));
     }
-    let rows = apply(s, plans, o.align_timecode, "Link Media")?;
+    let rows = apply(s, plans, o.align_timecode, rule, "Link Media")?;
     Ok(json!({"relinked": rows, "remaining": s.offline.missing.iter().map(|i| i.0).collect::<Vec<_>>()}))
 }
 
@@ -477,7 +505,7 @@ pub fn auto_relink(s: &mut Session, p: &Value) -> Result<Value> {
     } else {
         return Err(bad("media.autoRelink", "need `from` and `to`, or `folder`"));
     }
-    let rows = if plans.is_empty() { Vec::new() } else { apply(s, plans, o.align_timecode, "Link Media")? };
+    let rows = if plans.is_empty() { Vec::new() } else { apply(s, plans, o.align_timecode, ProxyRule::Compare, "Link Media")? };
     refresh(s);
     Ok(json!({"relinked": rows, "failed": failed, "remaining": s.offline.missing.iter().map(|i| i.0).collect::<Vec<_>>()}))
 }
@@ -623,7 +651,9 @@ fn status_json(s: &Session, id: ItemId) -> Option<Value> {
         },
     };
     let proxy = match &m.proxy {
-        Some(MediaRef::File { path }) => json!({"path": path, "online": s.media.follow(path).is_ok_and(|file| s.services.file_size(&file).is_ok())}),
+        Some(MediaRef::File { path }) => {
+            json!({"path": path, "online": s.media.follow(path).is_ok_and(|file| s.services.file_size(&file).is_ok()), "stale": m.proxy_is_stale()})
+        }
         _ => Value::Null,
     };
     Some(json!({
@@ -712,6 +742,7 @@ pub fn commands() -> Vec<CommandSpec> {
                 let mut q = p.clone();
                 q["force"] = json!(true);
                 q["relinkOthers"] = json!(false);
+                q["replaced"] = json!(true);
                 relink(s, &q)
             },
             journal: true,

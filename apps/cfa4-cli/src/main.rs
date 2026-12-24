@@ -992,7 +992,7 @@ async fn cli() {
             diag(format_args!("rendered {}x{} in {:.1} ms → {out}", img.w, img.h, dt.as_secs_f64() * 1000.0));
         }
         "serve" => {
-            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--autosave", "--no-db"]) {
+            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--autosave", "--no-db", "--confine"]) {
                 usage(format!("unknown serve option `{opt}`"));
             }
             let Backend::Local(mut s) = Backend::open(&a) else { usage("serve is headless; it cannot use --bridge") };
@@ -1022,13 +1022,20 @@ async fn cli() {
                     Err(e) => diag(format_args!("cfa4-cli serve: the media index is off ({e}); editing is not affected")),
                 }
             }
-            // B3: confine after the project, helpers and store sockets are open, before the serve loop
-            let data = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir);
-            let report = cfa4_engine::security::confine_engine(&s, data.as_deref());
-            if let Some(why) = &report.fallback {
-                diag(format_args!("cfa4-cli serve: sandbox fallback ({why}); security.status reports the missing protection"));
-            } else if report.applied {
-                diag(format_args!("cfa4-cli serve: engine confined with the Landlock/seccomp profile"));
+            // B3: confine after the project, helpers and store sockets are open, before the serve loop.
+            // Off by default (owner decision, CFA4-DCPOMATIC-002 E1, 2026-12-23, #1496): the profile has no
+            // per-file permission yet, so it blocks files outside the project folder and the DCP-o-matic
+            // tools. It comes back (`--confine`, then by default) together with the file permissions.
+            if a.flag("--confine") {
+                let data = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir);
+                let report = cfa4_engine::security::confine_engine(&s, data.as_deref());
+                if let Some(why) = &report.fallback {
+                    diag(format_args!("cfa4-cli serve: sandbox fallback ({why}); security.status reports the missing protection"));
+                } else if report.applied {
+                    diag(format_args!("cfa4-cli serve: engine confined with the Landlock/seccomp profile"));
+                }
+            } else {
+                diag(format_args!("cfa4-cli serve: engine confinement is off (start with --confine to apply the Landlock/seccomp profile)"));
             }
             serve::run(*s);
         }

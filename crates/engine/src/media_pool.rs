@@ -396,7 +396,7 @@ impl MediaPool {
         let it = p.item(item)?;
         if proxies
             && !m.offline
-            && let Some(MediaRef::File { path }) = &m.proxy
+            && let Some(MediaRef::File { path }) = m.current_proxy()
             && let Some(s) = self.proxy_source(item, path, m, services, p.settings.still_icc)
         {
             return Some(s);

@@ -6693,6 +6693,28 @@ export.summary	Low	nizak
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tokom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+	Insert the selected words at the playhead	Umetni izabrane reči na glavu za reprodukciju
+	Overwrite with the selected words at the playhead	Prepiši izabranim rečima na glavi za reprodukciju
+	Show Source Transcript (Shift+Z)	Prikaži transkript izvora (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podisečak se umeće ceo. Da biste birali reči, otvorite njegov glavni isečak.
+	Transcribe clip	Transkribuj isečak
+	Open a clip in the Source monitor to see its transcript.	Otvorite isečak u izvornom monitoru da biste videli njegov transkript.
+	UI Font Size	Veličina fonta interfejsa
+	Copy Keyframes	Kopiraj ključne kadrove
+	Paste Keyframes	Nalepi ključne kadrove
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}
+	Changed by hand	Ručno izmenjeno
+	Back to Template Value	Vrati vrednost šablona
+	Changed by hand: {count}	Ručno izmenjeno: {count}
+	Update From Template	Ažuriraj iz šablona
+	Hand-changed values kept: {count}	Zadržane ručno izmenjene vrednosti: {count}
+	Reset to Template Value	Resetuj na vrednost šablona
+	Apply New Version	Primeni novu verziju
+	Track Plane	Praćenje ravni
+	Track plane backward and apply	Prati ravan unazad i primeni
+	Track plane forward and apply	Prati ravan unapred i primeni
+	Tracking {done}/{total}	Praćenje {done}/{total}
+	Plane applied	Ravan primenjena
 	Use embedded ICC color profiles in still images	Koristi ugrađene ICC profile boja u nepokretnim slikama
 	ICC profile: {profile}	ICC profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC profil: oštećen ili nepodržan, prikazuje se kao sRGB

@@ -3589,6 +3589,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-tsnc"
+version = "0.10.0"
+dependencies = [
+ "proptest",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-tta"
 version = "0.10.0"
 dependencies = [

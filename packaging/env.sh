@@ -60,6 +60,8 @@ copy_docs() {
   for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE NOTICE COPYRIGHT ATTRIBUTION.md; do
     if [ -f "$ROOT/$f" ]; then cp "$ROOT/$f" "$dest/"; fi
   done
+  # MIT licence text of the ported line-art maths (crates/lineart; NOTICE).
+  if [ -f "$ROOT/crates/lineart/LICENSE-line-art-animation" ]; then cp "$ROOT/crates/lineart/LICENSE-line-art-animation" "$dest/LICENSE-line-art-animation"; fi
   # Licence texts of the fonts bundled from assets/fonts (OFL-1.1, see ATTRIBUTION.md).
   for f in "$ROOT"/assets/fonts/OFL-*.txt; do
     if [ -f "$f" ]; then cp "$f" "$dest/"; fi

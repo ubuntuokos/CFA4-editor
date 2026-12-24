@@ -16,6 +16,17 @@
 //! the file changed, not the edit. A file seen for the first time is only remembered; one that
 //! can't be opened (still being written) is tried again once it changes again, not on every look.
 //!
+//! # Files a recorder is still writing (plan CFA4-TV-INGEST-RUNDOWN-001, IN-2)
+//!
+//! [`Session::follow_growing`] tells the session that a file is being written and how much of it is
+//! durably on disk ([`cfa4_ingest::SharedExtent`], advanced by the recorder). The file's media
+//! items are then read again at once, and every time the file changes, through
+//! [`cfa4_ingest::guard`]: a read past the boundary is a controlled `NotYet` (the renderer draws no
+//! picture for it), never a half-written frame, a hang or a crash. [`Session::finish_growing`]
+//! (the recording was finalized) reads the final file again without the boundary. Frames inside the
+//! boundary are the same before and after the file grows (the file is only appended to); the
+//! refresh bumps the view, so renders made while the frame was still `NotYet` are drawn again.
+//!
 //! [`MediaInfo`]: cfa4_media::MediaInfo
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -28,6 +39,21 @@ use crate::{MediaPool, Result, Session};
 
 /// A file's size and modification time (nanoseconds since 1970).
 pub type Stamp = (u64, u128);
+
+/// The files being written, by project path: how much of each the recorder has durably written.
+#[derive(Default)]
+pub struct GrowingFiles(BTreeMap<String, cfa4_ingest::SharedExtent>);
+
+impl GrowingFiles {
+    /// The boundary of the file opened for `path` (`file` is the path the media pool follows it to).
+    fn extent_of(&self, path: &str, file: &str) -> Option<cfa4_ingest::SharedExtent> {
+        self.0.get(path).or_else(|| self.0.get(file)).cloned()
+    }
+    /// Whether no file is being written.
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+}
 
 /// Stamps of the project's media files taken on a worker thread.
 pub type MediaScan = Arc<Mutex<Option<Vec<(String, Option<Stamp>)>>>>;
@@ -66,6 +92,36 @@ pub(crate) fn refresh_changed(s: &mut Session, _: &Value) -> Result<Value> {
 }
 
 impl Session {
+    /// Stamp the project's media files now and read the changed ones again.
+    fn look_now(&mut self) -> Result<Value> {
+        let now = media_files(&self.project, &self.media).into_iter().map(|(p, file)| (p, stamp(&file))).collect();
+        self.apply_media_stamps(now)
+    }
+
+    /// `path` is being written by a recorder, which has durably written up to `extent`: its media
+    /// items are read again now, held to that boundary. Returns `{refreshed: [item ids]}`.
+    pub fn follow_growing(&mut self, path: &str, extent: cfa4_ingest::SharedExtent) -> Result<Value> {
+        self.growing.0.insert(path.to_owned(), extent);
+        // A stamp no file has, so the next look sees a change (the file is read again, guarded).
+        self.media_stamps.insert(path.to_owned(), (0, 0));
+        self.look_now()
+    }
+
+    /// Register a file as being written without reading anything (tests of the first look).
+    #[cfg(test)]
+    pub(crate) fn growing_for_test(&mut self, path: &str, extent: cfa4_ingest::SharedExtent) {
+        self.growing.0.insert(path.to_owned(), extent);
+    }
+
+    /// The recording of `path` is finished: its media items are read again as the plain, final file.
+    pub fn finish_growing(&mut self, path: &str) -> Result<Value> {
+        if self.growing.0.remove(path).is_none() {
+            return Ok(json!({"refreshed": []}));
+        }
+        self.media_stamps.insert(path.to_owned(), (0, 0));
+        self.look_now()
+    }
+
     /// Start stamping the project's media files on a worker thread, unless a look is still
     /// running (or the build has no files to look at: the web app).
     pub fn start_media_scan(&mut self) {
@@ -107,7 +163,8 @@ impl Session {
                     self.media_stamps.insert(path, *old);
                 }
                 (old, Some(new)) => {
-                    if old.is_some_and(|o| *o != new) {
+                    // A file being written is read again on first sight too: it must be held to the boundary.
+                    if old.is_some_and(|o| *o != new) || (old.is_none() && self.growing.0.contains_key(&path)) {
                         changed.insert(path.clone());
                     }
                     self.media_stamps.insert(path, new);
@@ -129,7 +186,12 @@ impl Session {
             let Ok(file) = self.media.follow(path) else { continue };
             // Opened the way import opens it, so the info is what a new import would get.
             // (an Auro-3D carrier played as its own channels stays one, #323)
-            match self.media.open_file(&file, &*self.services).map(|src| crate::media_pool::interpreted(m, src, self.project.settings.still_icc)) {
+            let growing = self.growing.extent_of(path, &file);
+            let opened = self.media.open_file(&file, &*self.services).map(|src| match growing {
+                Some(extent) => cfa4_ingest::guard(src, extent),
+                None => src,
+            });
+            match opened.map(|src| crate::media_pool::interpreted(m, src, self.project.settings.still_icc)) {
                 Ok(src) => {
                     let mut info = src.info().clone();
                     if info.kind == cfa4_media::MediaKind::Still
@@ -159,6 +221,9 @@ impl Session {
                 icc = crate::media_pool::applies_icc(still_icc, m);
                 m.info = info;
                 if identity.is_some() {
+                    if identity != m.identity {
+                        m.keep_proxy_source();
+                    }
                     m.identity = identity;
                 }
             }

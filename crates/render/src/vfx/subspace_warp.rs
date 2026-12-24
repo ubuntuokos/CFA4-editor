@@ -394,13 +394,20 @@ pub(crate) fn trajectories_in(env: &dyn FxEnv, now: f64, detailed: bool, dir: Op
     }
     let src_w = env.source_size().0.max(1) as f32;
     let scale = ((if detailed { 960.0 } else { 480.0 }) / src_w).min(1.0);
+    super::temporal::analysis_begin(n);
+    // the pool threads carry the job's cancel flag and hints, so a stop is seen between frames
+    let ctx = cfa4_media::cancel::Context::current();
     let frames: Vec<Option<Prepared>> = (0..n)
         .into_par_iter()
         .map(|k| {
-            if cfa4_media::cancel::cancelled() {
-                return None;
-            }
-            env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)))
+            ctx.clone().run(|| {
+                if cfa4_media::cancel::cancelled() {
+                    return None;
+                }
+                let f = env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)));
+                super::temporal::analysis_tick();
+                f
+            })
         })
         .collect();
     let tr = Arc::new(trajectories::analyse(&frames, &|| cfa4_media::cancel::cancelled())?);

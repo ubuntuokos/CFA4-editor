@@ -921,6 +921,7 @@ fn import_source(
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: Some(identity),
             }),
             bin,
@@ -3953,6 +3954,24 @@ fn build() -> Vec<CommandSpec> {
             crate::keyframe_move::move_many
         ),
         cmd!(
+            "effects.copyKeyframes",
+            "Copy Keyframes",
+            [],
+            None,
+            r#"{"keyframes":[{"clip":id,"effect":index,"param":str,"mask":n?,"time":mediaTicks}]}"#,
+            has_seq,
+            crate::keyframe_clip::copy
+        ),
+        cmd!(
+            "effects.pasteKeyframes",
+            "Paste Keyframes",
+            [],
+            None,
+            r#"{"clips":[id]?,"time":ticks?,"effect":index?,"param":str?}"#,
+            has_seq,
+            crate::keyframe_clip::paste
+        ),
+        cmd!(
             "effects.setInterpolation",
             "Keyframe Interpolation",
             [],
@@ -4182,11 +4201,13 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
+    v.extend(crate::graphic_merge::commands());
     v.extend(crate::credits::commands());
     v.extend(crate::live::commands());
     v.extend(crate::studio::commands());
     v.extend(crate::dialog_defaults::commands());
     v.extend(crate::legibility::commands());
+    v.extend(crate::graphic_frames::commands());
     v.extend(crate::shortcuts::commands());
     v.extend(crate::relink::commands());
     v.extend(crate::kdm::commands());
@@ -4215,6 +4236,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::track_apply::commands());
     v.extend(crate::objects::commands());
     v.extend(crate::objects_track::commands());
+    v.extend(crate::stabilizer_analyze::commands());
     v.extend(crate::plane_track::commands());
     v.extend(crate::scene3d::commands());
     v.extend(crate::route_cmd::commands());

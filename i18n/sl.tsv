@@ -6694,6 +6694,28 @@ export.summary	Low	nizka
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
+	Insert the selected words at the playhead	Vstavi izbrane besede na predvajalno glavo
+	Overwrite with the selected words at the playhead	Prepiši z izbranimi besedami na predvajalni glavi
+	Show Source Transcript (Shift+Z)	Pokaži prepis vira (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podposnetek se vstavi v celoti. Za izbiro besed odprite glavni posnetek.
+	Transcribe clip	Prepiši posnetek
+	Open a clip in the Source monitor to see its transcript.	Za prikaz prepisa odprite posnetek v izvornem monitorju.
+	UI Font Size	Velikost pisave vmesnika
+	Copy Keyframes	Kopiraj ključne sličice
+	Paste Keyframes	Prilepi ključne sličice
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvoženo: {imported}, preskočeno: {skipped} (že obstajajo), zavrnjeno: {failed}
+	Changed by hand	Ročno spremenjeno
+	Back to Template Value	Nazaj na vrednost predloge
+	Changed by hand: {count}	Ročno spremenjeno: {count}
+	Update From Template	Posodobi iz predloge
+	Hand-changed values kept: {count}	Ohranjene ročno spremenjene vrednosti: {count}
+	Reset to Template Value	Ponastavi na vrednost predloge
+	Apply New Version	Uporabi novo različico
+	Track Plane	Sledenje ravnini
+	Track plane backward and apply	Sledi ravnini nazaj in uporabi
+	Track plane forward and apply	Sledi ravnini naprej in uporabi
+	Tracking {done}/{total}	Sledenje {done}/{total}
+	Plane applied	Ravnina uporabljena
 	Use embedded ICC color profiles in still images	Uporabi vdelane barvne profile ICC v mirujočih slikah
 	ICC profile: {profile}	Profil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: poškodovan ali nepodprt, prikazan kot sRGB

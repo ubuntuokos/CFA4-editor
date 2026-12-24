@@ -15,6 +15,8 @@ pub mod cdf_set;
 pub mod frame;
 pub mod intra_frame_info;
 pub mod intra_mode;
+pub mod mv_read;
+pub mod mv_stack;
 pub mod obu;
 pub mod palette_dip;
 pub mod partition;

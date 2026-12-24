@@ -18,8 +18,8 @@ from __future__ import annotations
 import html
 from typing import Any
 
-from PySide6.QtCore import Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QColor, QFont
+from PySide6.QtCore import QEvent, Qt, QTimer, QUrl, Signal
+from PySide6.QtGui import QColor, QFont, QKeyEvent
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
@@ -95,7 +96,7 @@ def _empty_state(parent: QWidget, title: str, note: str, buttons: list[tuple[str
     v.addStretch(1)
     head = QLabel(tr(title), w)
     font = head.font()
-    font.setPixelSize(16)
+    font.setPixelSize(scale.font_px(16))
     font.setWeight(QFont.Weight.DemiBold)
     head.setFont(font)
     head.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -134,6 +135,10 @@ class TranscriptTab(QWidget):
             [("text.transcript.generate", N_("Transcribe"))],
         )
         self.generate.clicked.connect(panel.transcribe)
+        self.empty_title = self.empty.findChildren(QLabel)[0]
+        # the Source view: the words of the clip in the Source monitor, instead of the sequence's
+        self.source_view = False
+        self.source_item: int | None = None
         self.body = QWidget(self)
         bar = QHBoxLayout()
         bar.setContentsMargins(10, 2, 10, 2)
@@ -153,6 +158,14 @@ class TranscriptTab(QWidget):
         captions.clicked.connect(lambda: panel.send("transcript.createCaptions", {}))
         for b in (self.extract, self.lift, fillers, captions):
             bar.addWidget(b)
+        self.sequence_tools = (self.extract, self.lift, fillers, captions)
+        self.insert = _tool(self.body, "text.transcript.insert", tr("Insert"), N_("Insert the selected words at the playhead"))
+        self.overwrite = _tool(self.body, "text.transcript.overwrite", tr("Overwrite"), N_("Overwrite with the selected words at the playhead"))
+        self.insert.clicked.connect(lambda: panel.send("source.insert", {}))
+        self.overwrite.clicked.connect(lambda: panel.send("source.overwrite", {}))
+        for b in (self.insert, self.overwrite):
+            b.setVisible(False)
+            bar.addWidget(b)
         bar.addStretch(1)
         self.view = QTextBrowser(self.body)
         self.view.setObjectName("text.transcript.words")
@@ -161,6 +174,11 @@ class TranscriptTab(QWidget):
         v = QVBoxLayout(self.body)
         v.setContentsMargins(0, 0, 0, 0)
         v.addLayout(bar)
+        self.subclip_note = QLabel(tr("A subclip is inserted whole. Open its master clip to pick words."), self.body)
+        self.subclip_note.setWordWrap(True)
+        self.subclip_note.setEnabled(False)
+        self.subclip_note.hide()
+        v.addWidget(self.subclip_note)
         v.addWidget(self.view, 1)
         self.stack = QStackedWidget(self)
         self.stack.addWidget(self.empty)
@@ -182,6 +200,15 @@ class TranscriptTab(QWidget):
             if speech
             else tr("This build has no speech-to-text; import a transcript with transcript.set.")
         )
+        if self.source_view:
+            self.empty_title.setText(tr("Transcribe clip"))
+            if self.source_item is None:
+                self.empty_note.setText(tr("Open a clip in the Source monitor to see its transcript."))
+        else:
+            self.empty_title.setText(tr("Transcribe sequence"))
+        self.generate.setVisible(not self.source_view or self.source_item is not None)
+        self.generate.setEnabled(speech or not self.source_view)
+        self.subclip_note.setVisible(self.source_view and bool(self.data.get("subclip")))
         self.stack.setCurrentWidget(self.body if n else self.empty)
         if self.sel and not (self.sel[0] < n and self.sel[1] < n):
             self.sel = None
@@ -197,9 +224,23 @@ class TranscriptTab(QWidget):
             self.current = cur
             self.render()
 
+    def set_source_view(self, on: bool) -> None:
+        self.source_view = on
+        self.sel = None
+        self.hits = set()
+        self.data = {}
+        self.search.clear()
+        for b in self.sequence_tools:
+            b.setVisible(not on)
+        for b in (self.insert, self.overwrite):
+            b.setVisible(on)
+        self.set_data({}, self.panel.speech)
+
     def _enable(self) -> None:
         for b in (self.extract, self.lift):
             b.setEnabled(self.sel is not None)
+        for b in (self.insert, self.overwrite):
+            b.setEnabled(self.sel is not None and not self.data.get("subclip"))
 
     def render(self) -> None:
         t = theme.current()
@@ -240,7 +281,14 @@ class TranscriptTab(QWidget):
     def select(self, i: int, extend: bool = False) -> None:
         self.sel = (self.sel[0], i) if extend and self.sel else (i, i)
         a, b = min(self.sel), max(self.sel)
-        self.panel.send("transcript.select", {"from": a, "to": b})
+        if not self.source_view:
+            self.panel.send("transcript.select", {"from": a, "to": b})
+        elif not self.data.get("subclip"):
+            # the Source In / Out: the engine gives each word's marks, rounded outward to frames
+            words = self.words[a : b + 1]
+            if words:
+                self.panel.send("markers.markIn", {"target": "source", "time": words[0].get("markIn")})
+                self.panel.send("markers.markOut", {"target": "source", "time": words[-1].get("markOut")})
         self._enable()
         self.render()
 
@@ -269,7 +317,12 @@ class TranscriptTab(QWidget):
             self.render()
 
         if engine is not None and getattr(engine, "running", False):
-            engine.execute("transcript.search", {"query": text}, on_reply=got)
+            params: dict[str, Any] = {"query": text}
+            if self.source_view:
+                if self.source_item is None:
+                    return
+                params["item"] = self.source_item
+            engine.execute("transcript.search", params, on_reply=got)
 
 
 class CaptionsTab(QWidget):
@@ -800,6 +853,10 @@ class TextPanel(QWidget):
         tabs = QHBoxLayout()
         tabs.addWidget(self.tabs)
         tabs.addStretch(1)
+        self.source_toggle = _tool(self, "text.transcript.source", tr("Source"), N_("Show Source Transcript (Shift+Z)"))
+        self.source_toggle.setCheckable(True)
+        self.source_toggle.toggled.connect(self._toggle_source)
+        tabs.addWidget(self.source_toggle)
         lay.addLayout(tabs)
         lay.addWidget(self.stack, 1)
         self._show_tab()
@@ -810,8 +867,44 @@ class TextPanel(QWidget):
     def set_tab(self, key: str) -> None:
         self.tabs.setCurrentIndex(next((i for i, (k, _l) in enumerate(TABS) if k == key), 0))
 
+    def _source_shown(self) -> bool:
+        return self.tab() == "Transcript" and self.transcript.source_view
+
+    def _toggle_source(self, on: bool) -> None:
+        self.transcript.set_source_view(on)
+        self._show_tab()
+        self.refresh()
+
+    def set_source(self, state: dict[str, Any] | None) -> None:
+        """What the Source monitor shows (the ``source.inspect`` reply)."""
+        item = (state or {}).get("item")
+        item = item if isinstance(item, int) else None
+        if item != self.transcript.source_item:
+            self.transcript.source_item = item
+            self.transcript.sel = None
+            self.transcript.search.clear()
+            if self.transcript.source_view:
+                self.transcript.set_data({}, self.speech)
+        if self.transcript.source_view:
+            self.refresh()
+
+    def set_source_playhead(self, ticks: int) -> None:
+        if self.transcript.source_view:
+            self.transcript.set_current(word_at(self.transcript.words, int(ticks)))
+
+    def event(self, e: QEvent) -> bool:
+        # Shift+Z is Zoom to Sequence elsewhere: with the focus in this panel it is the Source view
+        if e.type() in (QEvent.Type.ShortcutOverride, QEvent.Type.KeyPress) and isinstance(e, QKeyEvent):
+            if e.key() == Qt.Key.Key_Z and e.modifiers() == Qt.KeyboardModifier.ShiftModifier and self.tab() == "Transcript":
+                if e.type() == QEvent.Type.KeyPress:
+                    self.source_toggle.toggle()
+                e.accept()
+                return True
+        return super().event(e)
+
     def _show_tab(self) -> None:
-        if self.sequence is None:
+        self.source_toggle.setVisible(self.tab() == "Transcript")
+        if self.sequence is None and not self._source_shown():
             self.no_sequence.setText(
                 {
                     "Transcript": tr("Open a sequence to see its transcript"),
@@ -847,12 +940,18 @@ class TextPanel(QWidget):
         if ticks != self._playhead:
             self._playhead = int(ticks)
             # the word under the shown playhead: the engine's own stays where playback started
-            self.transcript.set_current(word_at(self.transcript.words, self._playhead))
+            if not self.transcript.source_view:
+                self.transcript.set_current(word_at(self.transcript.words, self._playhead))
             if self.tab() != "Graphics":
                 self.refresh()
 
     def send(self, command: str, params: dict[str, Any]) -> None:
         self.command.emit(command, params)
+
+    def _generate_params(self) -> dict[str, Any]:
+        if self._source_shown() and self.transcript.source_item is not None:
+            return {"items": [self.transcript.source_item]}
+        return {}
 
     def transcribe(self) -> None:
         """Transcribe: with an installed speech model at once; else the model's licence and
@@ -861,11 +960,13 @@ class TextPanel(QWidget):
         from ..speech_models import plan_transcribe
 
         if self.engine is None or not getattr(self.engine, "running", False):
-            self.send("transcript.generate", {})
+            self.send("transcript.generate", self._generate_params())
             return
 
+        base = self._generate_params()
+
         def run(model_id: str | None) -> None:
-            self.send("transcript.generate", {"model": model_id} if model_id else {})
+            self.send("transcript.generate", {**base, "model": model_id} if model_id else base)
 
         def reply(r: Any, _b: bytes | None) -> None:
             action, model = plan_transcribe(r)
@@ -878,7 +979,7 @@ class TextPanel(QWidget):
 
     def refresh(self) -> None:
         """Ask the engine for what the current tab shows (only while shown)."""
-        if self.engine is None or not getattr(self.engine, "running", False) or self.sequence is None:
+        if self.engine is None or not getattr(self.engine, "running", False) or (self.sequence is None and not self._source_shown()):
             return
         if not self.isVisible() or self.visibleRegion().isEmpty():  # a tab behind another keeps "visible"
             return
@@ -915,11 +1016,26 @@ class TextPanel(QWidget):
 
         call("text.inspect", {"time": self.playhead()}, self._on_text, command=False)
         if tab == "Transcript":
-            def transcript(r: Any) -> None:
-                self.transcript.set_data(r, self.speech)
-                self.transcript.set_current(word_at(self.transcript.words, self.playhead()))
+            item = self.transcript.source_item if self.transcript.source_view else None
 
-            call("transcript.inspect", {}, transcript)
+            def transcript(r: Any) -> None:
+                # a reply for a view or clip no longer shown is dropped
+                now = self.transcript.source_item if self.transcript.source_view else None
+                if now != item:
+                    return
+                self.transcript.set_data(r, self.speech)
+                if item is None:
+                    self.transcript.set_current(word_at(self.transcript.words, self.playhead()))
+                else:
+                    cur = (r or {}).get("current")
+                    self.transcript.set_current(cur)
+
+            if not self.transcript.source_view:
+                call("transcript.inspect", {}, transcript)
+            elif item is None:
+                self.transcript.set_data({}, self.speech)
+            else:
+                call("transcript.inspect", {"item": item}, transcript)
         elif tab == "Captions":
             call("captions.list", {}, self.captions.set_data)
             if not self._fonts_asked:

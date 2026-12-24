@@ -79,3 +79,145 @@ fn verify_is_a_query_and_leaves_the_project_alone() {
     s.execute("ingest.verify", json!({"path": "/rec/take.mkv", "digest": digest})).unwrap();
     assert_eq!(serde_json::to_value(&before).unwrap(), serde_json::to_value(&s.project).unwrap());
 }
+
+// ---- IN-1: `ingest.start`, `stop`, `status`, `recover`, `quarantine`, `release` (synthetic backend) ----
+
+fn plain_session() -> Session {
+    Session::new(Arc::new(MemoryFiles::default()))
+}
+
+fn start(s: &mut Session, extra: Value) -> Value {
+    let mut p = json!({"target": "take1.mkv", "audioTracks": 2});
+    if let (Some(p), Some(e)) = (p.as_object_mut(), extra.as_object()) {
+        p.extend(e.clone());
+    }
+    result(s.execute("ingest.start", p).unwrap())
+}
+
+#[test]
+fn start_status_stop_runs_the_session_to_finalized() {
+    let mut s = plain_session();
+    let r = start(&mut s, json!({"inject": {"frames": 50, "dropped": 2}}));
+    assert_eq!(r["ok"], true);
+    assert_eq!(r["state"], "Recording");
+    let id = r["id"].as_u64().unwrap();
+
+    let st = result(s.execute("ingest.status", json!({"id": id})).unwrap());
+    assert_eq!(st["state"], "Recording");
+    assert_eq!(st["target"], "take1.mkv");
+
+    let r = result(s.execute("ingest.stop", json!({"id": id})).unwrap());
+    assert_eq!(r["ok"], true);
+    assert_eq!(r["state"], "Finalized");
+    assert_eq!(r["report"]["frames"], 50);
+    assert_eq!(r["report"]["dropped"], 2);
+    assert_eq!(r["events"], json!(["ingest.recording.started", "ingest.recording.started", "ingest.recording.stopped", "ingest.media.finalized"]));
+
+    let all = result(s.execute("ingest.status", json!({})).unwrap());
+    assert_eq!(all["recordings"].as_array().unwrap().len(), 1);
+}
+
+#[test]
+fn invalid_input_is_an_error_not_a_panic() {
+    let mut s = plain_session();
+    assert!(s.execute("ingest.start", json!({})).is_err(), "no target");
+    assert!(s.execute("ingest.start", json!({"target": "a.mkv", "backend": "decklink"})).is_err());
+    assert!(s.execute("ingest.start", json!({"target": "a.mkv", "container": "avi"})).is_err());
+    assert!(s.execute("ingest.start", json!({"target": "a.mkv", "videoTracks": 0})).is_err(), "the core refuses a job without video");
+    assert!(s.execute("ingest.start", json!({"target": "a.mkv", "videoTracks": 1_000_000})).is_err());
+    assert!(s.execute("ingest.start", json!({"target": ""})).is_err());
+    assert!(s.execute("ingest.stop", json!({"id": 99})).is_err());
+    assert!(s.execute("ingest.stop", json!({})).is_err());
+    assert!(s.execute("ingest.status", json!({"id": 99})).is_err());
+    assert!(result(s.execute("ingest.status", json!({})).unwrap())["recordings"].as_array().unwrap().is_empty(), "a refused job leaves nothing behind");
+}
+
+#[test]
+fn illegal_transitions_are_refused_and_change_nothing() {
+    let mut s = plain_session();
+    let id = start(&mut s, json!({}))["id"].as_u64().unwrap();
+    for cmd in ["ingest.recover", "ingest.release"] {
+        assert!(s.execute(cmd, json!({"id": id, "reason": "x"})).is_err(), "{cmd} on a running recording");
+    }
+    assert!(s.execute("ingest.quarantine", json!({"id": id, "reason": "x"})).is_err());
+    s.execute("ingest.stop", json!({"id": id})).unwrap();
+    assert!(s.execute("ingest.stop", json!({"id": id})).is_err(), "stopped twice");
+    assert_eq!(result(s.execute("ingest.status", json!({"id": id})).unwrap())["state"], "Finalized");
+}
+
+#[test]
+fn failed_start_is_reported_and_failed_stop_leaves_it_recoverable() {
+    let mut s = plain_session();
+    let r = start(&mut s, json!({"inject": {"failStart": true}}));
+    assert_eq!(r["ok"], false);
+    assert_eq!(r["state"], "Interrupted");
+
+    let id = start(&mut s, json!({"inject": {"failStop": true}}))["id"].as_u64().unwrap();
+    let r = result(s.execute("ingest.stop", json!({"id": id})).unwrap());
+    assert_eq!(r["ok"], false);
+    assert_eq!(r["state"], "Recoverable");
+}
+
+#[test]
+fn recover_quarantine_and_release_keep_the_reasons() {
+    let mut s = plain_session();
+    let id = start(&mut s, json!({"inject": {"failStop": true}}))["id"].as_u64().unwrap();
+    s.execute("ingest.stop", json!({"id": id})).unwrap();
+
+    assert!(s.execute("ingest.quarantine", json!({"id": id})).is_err(), "a reason is required");
+    assert!(s.execute("ingest.quarantine", json!({"id": id, "reason": "  "})).is_err());
+    let r = result(s.execute("ingest.quarantine", json!({"id": id, "reason": "suspect tail"})).unwrap());
+    assert_eq!(r["state"], "Quarantined");
+    assert!(s.execute("ingest.recover", json!({"id": id})).is_err(), "a quarantined recording is not recovered directly");
+    assert!(s.execute("ingest.release", json!({"id": id})).is_err(), "release needs a reason too");
+    let r = result(s.execute("ingest.release", json!({"id": id, "reason": "checked by the editor"})).unwrap());
+    assert_eq!(r["state"], "Recoverable");
+    assert_eq!(
+        r["notes"],
+        json!([{"event": "ingest.media.quarantined", "reason": "suspect tail"}, {"event": "ingest.media.released", "reason": "checked by the editor"}])
+    );
+
+    let r = result(s.execute("ingest.recover", json!({"id": id})).unwrap());
+    assert_eq!(r["ok"], true);
+    assert_eq!(r["state"], "Recovered");
+}
+
+#[test]
+fn recover_with_files_repairs_into_a_new_file_and_reports_the_unrecoverable() {
+    let dir = std::env::temp_dir().join(format!("cfa4-ingest-cmd-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let input = dir.join("broken.mkv");
+    std::fs::write(&input, b"this is not a recording").unwrap();
+    let output = dir.join("fixed.mkv");
+
+    let mut s = plain_session();
+    let id = start(&mut s, json!({"inject": {"failStop": true}}))["id"].as_u64().unwrap();
+    s.execute("ingest.stop", json!({"id": id})).unwrap();
+
+    assert!(s.execute("ingest.recover", json!({"id": id, "input": input.to_str().unwrap()})).is_err(), "input without output");
+    let r = result(s.execute("ingest.recover", json!({"id": id, "input": input.to_str().unwrap(), "output": output.to_str().unwrap()})).unwrap());
+    assert_eq!(r["ok"], false, "garbage cannot be recovered");
+    assert_eq!(r["state"], "Recoverable", "so the caller can quarantine it");
+    assert_eq!(std::fs::read(&input).unwrap(), b"this is not a recording", "the input is never changed");
+    assert!(!output.exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_recording_table_is_bounded() {
+    let mut s = plain_session();
+    for _ in 0..64 {
+        start(&mut s, json!({}));
+    }
+    assert!(s.execute("ingest.start", json!({"target": "x.mkv"})).is_err());
+}
+
+#[test]
+fn state_commands_are_journaled_and_status_is_a_query() {
+    for id in ["ingest.start", "ingest.stop", "ingest.recover", "ingest.quarantine", "ingest.release"] {
+        let c = crate::commands::find(id).unwrap();
+        assert!(c.journal && !c.meta().read_only, "{id}");
+    }
+    assert!(crate::commands::find("ingest.status").unwrap().meta().read_only);
+    assert!(crate::commands::find("ingest.verify").unwrap().meta().read_only);
+}

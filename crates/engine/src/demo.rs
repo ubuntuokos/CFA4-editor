@@ -30,6 +30,7 @@ pub fn add_generator(p: &mut Project, pool: &MediaPool, src: GeneratorSource, na
         markers: vec![],
         offline: false,
         proxy: None,
+        proxy_source: None,
         identity: None,
     };
     let key = crate::media_pool::media_key(&clip, p.settings.still_icc);

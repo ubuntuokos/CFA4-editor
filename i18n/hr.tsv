@@ -6693,6 +6693,28 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tijekom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+	Insert the selected words at the playhead	Umetni odabrane riječi na glavu za reprodukciju
+	Overwrite with the selected words at the playhead	Prepiši odabranim riječima na glavi za reprodukciju
+	Show Source Transcript (Shift+Z)	Prikaži transkript izvora (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podisječak se umeće cijeli. Za odabir riječi otvorite njegov glavni isječak.
+	Transcribe clip	Transkribiraj isječak
+	Open a clip in the Source monitor to see its transcript.	Otvorite isječak u izvornom monitoru da biste vidjeli njegov transkript.
+	UI Font Size	Veličina fonta sučelja
+	Copy Keyframes	Kopiraj ključne kadrove
+	Paste Keyframes	Zalijepi ključne kadrove
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}
+	Changed by hand	Ručno promijenjeno
+	Back to Template Value	Vrati vrijednost predloška
+	Changed by hand: {count}	Ručno promijenjeno: {count}
+	Update From Template	Ažuriraj iz predloška
+	Hand-changed values kept: {count}	Zadržane ručno promijenjene vrijednosti: {count}
+	Reset to Template Value	Vrati na vrijednost predloška
+	Apply New Version	Primijeni novu verziju
+	Track Plane	Praćenje ravnine
+	Track plane backward and apply	Prati ravninu unatrag i primijeni
+	Track plane forward and apply	Prati ravninu unaprijed i primijeni
+	Tracking {done}/{total}	Praćenje {done}/{total}
+	Plane applied	Ravnina primijenjena
 	Use embedded ICC color profiles in still images	Koristi ugrađene ICC profile boja u fotografijama
 	ICC profile: {profile}	ICC profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC profil: oštećen ili nepodržan, prikazuje se kao sRGB

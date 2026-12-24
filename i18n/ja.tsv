@@ -6700,6 +6700,28 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	Insert the selected words at the playhead	選択した単語を再生ヘッドに挿入
+	Overwrite with the selected words at the playhead	選択した単語で再生ヘッド位置を上書き
+	Show Source Transcript (Shift+Z)	ソースのトランスクリプトを表示（Shift+Z）
+	A subclip is inserted whole. Open its master clip to pick words.	サブクリップは全体が挿入されます。単語を選ぶにはマスタークリップを開いてください。
+	Transcribe clip	クリップを文字起こし
+	Open a clip in the Source monitor to see its transcript.	トランスクリプトを表示するには、ソースモニターでクリップを開いてください。
+	UI Font Size	UI のフォントサイズ
+	Copy Keyframes	キーフレームをコピー
+	Paste Keyframes	キーフレームを貼り付け
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	インポート: {imported}、スキップ: {skipped}（既にあります）、拒否: {failed}
+	Changed by hand	手動で変更
+	Back to Template Value	テンプレートの値に戻す
+	Changed by hand: {count}	手動で変更: {count}
+	Update From Template	テンプレートから更新
+	Hand-changed values kept: {count}	保持した手動変更の値: {count}
+	Reset to Template Value	テンプレートの値にリセット
+	Apply New Version	新しいバージョンを適用
+	Track Plane	平面をトラッキング
+	Track plane backward and apply	平面を逆方向にトラッキングして適用
+	Track plane forward and apply	平面を順方向にトラッキングして適用
+	Tracking {done}/{total}	トラッキング中 {done}/{total}
+	Plane applied	平面を適用しました
 	Use embedded ICC color profiles in still images	静止画に埋め込まれた ICC カラープロファイルを使用
 	ICC profile: {profile}	ICC プロファイル: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC プロファイル: 破損または非対応のため sRGB として表示
