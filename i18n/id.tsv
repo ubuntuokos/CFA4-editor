@@ -6699,3 +6699,4 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+	Halation	Halasi
