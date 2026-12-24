@@ -6712,3 +6712,11 @@ export.summary	Low	低
 	Track plane forward and apply	向前追蹤平面並套用
 	Tracking {done}/{total}	正在追蹤 {done}/{total}
 	Plane applied	已套用平面
+	Analyze the motion of this clip now; click again to stop	立即分析此剪輯的運動；再按一下可停止
+	Analyzing {done}/{total}	正在分析 {done}/{total}
+	Analysis stopped	分析已停止
+	Cached analyses: {files} ({size})	已快取的分析：{files}（{size}）
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position：只跟隨畫面的位移。最快，偽影最少。
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation：同時校正傾斜和縮放漂移。
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective：校正攝影機整體的轉動。適合大多數手持鏡頭。
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp：扭曲畫面以同時消除視差抖動。最慢，需要較長且可追蹤的鏡頭。

@@ -6696,3 +6696,11 @@
 	Track plane forward and apply	Отследить плоскость вперёд и применить
 	Tracking {done}/{total}	Отслеживание {done}/{total}
 	Plane applied	Плоскость применена
+	Analyze the motion of this clip now; click again to stop	Проанализировать движение этого клипа сейчас; повторный щелчок остановит
+	Analyzing {done}/{total}	Анализ {done}/{total}
+	Analysis stopped	Анализ остановлен
+	Cached analyses: {files} ({size})	Анализы в кэше: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: следует только за сдвигом изображения. Самый быстрый, меньше всего артефактов.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: также исправляет наклон и дрейф масштаба.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: исправляет поворот камеры в целом. Подходит для большинства съёмок с рук.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: изгибает кадр, убирая и дрожание от параллакса. Самый медленный; нужны длинные, отслеживаемые кадры.

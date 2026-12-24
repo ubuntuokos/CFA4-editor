@@ -6720,3 +6720,11 @@
 	Track plane forward and apply	Seguir el plano hacia delante y aplicar
 	Tracking {done}/{total}	Siguiendo {done}/{total}
 	Plane applied	Plano aplicado
+	Analyze the motion of this clip now; click again to stop	Analizar ahora el movimiento de este clip; haz clic otra vez para detener
+	Analyzing {done}/{total}	Analizando {done}/{total}
+	Analysis stopped	Análisis detenido
+	Cached analyses: {files} ({size})	Análisis en caché: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: sigue solo el desplazamiento de la imagen. El más rápido y con menos artefactos.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrige también la inclinación y la deriva del zoom.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrige el giro de la cámara en conjunto. Bueno para la mayoría de tomas con cámara en mano.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: deforma la imagen para quitar también la vibración por paralaje. El más lento; necesita tomas largas y rastreables.

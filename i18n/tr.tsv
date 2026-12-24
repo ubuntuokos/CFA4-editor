@@ -6714,3 +6714,11 @@ export.summary	Low	düşük
 	Track plane forward and apply	Düzlemi ileriye izle ve uygula
 	Tracking {done}/{total}	İzleniyor {done}/{total}
 	Plane applied	Düzlem uygulandı
+	Analyze the motion of this clip now; click again to stop	Bu klibin hareketini şimdi çözümle; durdurmak için tekrar tıklayın
+	Analyzing {done}/{total}	Çözümleniyor {done}/{total}
+	Analysis stopped	Çözümleme durduruldu
+	Cached analyses: {files} ({size})	Önbellekteki çözümlemeler: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: yalnızca görüntünün kaymasını izler. En hızlısı, en az artefakt.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: eğimi ve yakınlaştırma kaymasını da düzeltir.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: kameranın bütün olarak dönüşünü düzeltir. Çoğu elde çekime uygundur.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: görüntüyü bükerek paralaks titremesini de giderir. En yavaşıdır; uzun, izlenebilir çekimler gerekir.

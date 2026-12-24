@@ -6658,3 +6658,11 @@ export.summary	Low	తక్కువ
 	Track plane forward and apply	సమతలాన్ని ముందుకు ట్రాక్ చేసి వర్తింపజేయండి
 	Tracking {done}/{total}	ట్రాకింగ్ {done}/{total}
 	Plane applied	సమతలం వర్తింపజేయబడింది
+	Analyze the motion of this clip now; click again to stop	ఈ క్లిప్ కదలికను ఇప్పుడు విశ్లేషించండి; ఆపడానికి మళ్లీ క్లిక్ చేయండి
+	Analyzing {done}/{total}	విశ్లేషణ {done}/{total}
+	Analysis stopped	విశ్లేషణ ఆపబడింది
+	Cached analyses: {files} ({size})	కాష్ చేసిన విశ్లేషణలు: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: చిత్రం జరగడాన్ని మాత్రమే అనుసరిస్తుంది. అత్యంత వేగవంతం, తక్కువ ఆర్టిఫ్యాక్ట్లు.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: వంపును, జూమ్ డ్రిఫ్ట్‌ను కూడా సరిచేస్తుంది.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: కెమెరా మొత్తం తిరగడాన్ని సరిచేస్తుంది. చాలా చేతితో తీసిన షాట్‌లకు మంచిది.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: పారలాక్స్ వణుకును కూడా తొలగించడానికి చిత్రాన్ని వంచుతుంది. అత్యంత నెమ్మది; పొడవైన, ట్రాక్ చేయదగిన షాట్‌లు కావాలి.

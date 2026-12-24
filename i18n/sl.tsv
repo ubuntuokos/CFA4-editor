@@ -6716,3 +6716,11 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+	Analyze the motion of this clip now; click again to stop	Analiziraj gibanje tega posnetka zdaj; ponoven klik ustavi
+	Analyzing {done}/{total}	Analiziranje {done}/{total}
+	Analysis stopped	Analiza ustavljena
+	Cached analyses: {files} ({size})	Analize v predpomnilniku: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: sledi samo premiku slike. Najhitrejše, z najmanj artefakti.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: popravi tudi nagib in zdrs povečave.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: popravi vrtenje kamere kot celote. Dobro za večino posnetkov iz roke.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: upogne sliko, da odstrani tudi tresenje zaradi paralakse. Najpočasnejše; potrebuje dolge posnetke, ki jim je mogoče slediti.

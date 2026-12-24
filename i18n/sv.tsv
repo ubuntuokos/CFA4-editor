@@ -6715,3 +6715,11 @@ export.summary	Low	låg
 	Track plane forward and apply	Följ planet framåt och tillämpa
 	Tracking {done}/{total}	Följer {done}/{total}
 	Plane applied	Plan tillämpad
+	Analyze the motion of this clip now; click again to stop	Analysera klippets rörelse nu; klicka igen för att stoppa
+	Analyzing {done}/{total}	Analyserar {done}/{total}
+	Analysis stopped	Analysen stoppad
+	Cached analyses: {files} ({size})	Cachade analyser: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: följer bara bildens förskjutning. Snabbast, med minst artefakter.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: korrigerar även lutning och zoomdrift.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: korrigerar kamerans vridning som helhet. Bra för de flesta handhållna tagningar.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: böjer bilden för att även ta bort parallaxskakning. Långsammast; kräver långa, spårbara tagningar.

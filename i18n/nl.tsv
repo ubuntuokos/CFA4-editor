@@ -6713,3 +6713,11 @@ export.summary	Low	laag
 	Track plane forward and apply	Vlak vooruit volgen en toepassen
 	Tracking {done}/{total}	Volgen {done}/{total}
 	Plane applied	Vlak toegepast
+	Analyze the motion of this clip now; click again to stop	Analyseer de beweging van deze clip nu; klik nogmaals om te stoppen
+	Analyzing {done}/{total}	Analyseren {done}/{total}
+	Analysis stopped	Analyse gestopt
+	Cached analyses: {files} ({size})	Geanalyseerd in cache: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: volgt alleen de verschuiving van het beeld. Het snelst, met de minste artefacten.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrigeert ook kanteling en zoomdrift.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrigeert de draaiing van de camera als geheel. Goed voor de meeste handheld-opnamen.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: buigt het beeld om ook parallaxtrilling te verwijderen. Het traagst; vereist lange, volgbare opnamen.
