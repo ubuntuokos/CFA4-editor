@@ -18,7 +18,7 @@
 use std::collections::VecDeque;
 use std::io::Write;
 
-use cfa4_dv::{Aspect, Encoder, EncoderConfig, EncoderInput, Format as DvFormat, System};
+use cfa4_dv::{Aspect, Encoder, EncoderConfig, EncoderInput, Format as DvFormat, HdLayout, System};
 use cfa4_isobmff::{FourCc, SampleEntry};
 use cfa4_time::FrameRate;
 
@@ -111,7 +111,7 @@ impl DvRawMux {
         if s.dv_avi_type > 2 {
             return Err(ExportError::Unsupported(format!("DV in AVI is type 1 or 2, not {}", s.dv_avi_type)));
         }
-        let config = EncoderConfig { system, format: dv_profile(&s.dv_profile), aspect: Aspect::Ratio4x3 };
+        let config = EncoderConfig { system, format: dv_profile(&s.dv_profile), aspect: Aspect::Ratio4x3, hd: HdLayout::default() };
         let (frames, audio) = (VecDeque::new(), [VecDeque::new(), VecDeque::new()]);
         let timecode = (timecode.0, timecode.1 && rate.supports_drop_frame());
         Ok(Self { out: Some(Out::create(s)?), avi: None, container, frame_w: w, frame_h: h, system, config, frames, audio, sound, index: 0, timecode, rate })
@@ -308,7 +308,7 @@ pub(crate) fn dv_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &Ex
             _ => Aspect::Ratio4x3,
         };
         let format = dv_profile(&s.dv_profile);
-        let enc = Encoder::new(EncoderConfig { system, format, aspect }).map_err(|e| ExportError::Encode(e.to_string()))?;
+        let enc = Encoder::new(EncoderConfig { system, format, aspect, hd: HdLayout::default() }).map_err(|e| ExportError::Encode(e.to_string()))?;
         let fourcc = FourCc(match (format, system) {
             (DvFormat::Dvcpro25, _) => *b"dvpp",
             (_, System::Lines525) => *b"dvc ",
@@ -526,7 +526,7 @@ mod tests {
                         // one sound chunk per frame, the frame's own sample count
                         assert_eq!(avi.streams[0].chunks.len(), avi.streams[1].chunks.len(), "{path}");
                         let system = if size.1 == 576 { System::Lines625 } else { System::Lines525 };
-                        let config = EncoderConfig { system, format: dv_profile(profile), aspect: Aspect::Ratio4x3 };
+                        let config = EncoderConfig { system, format: dv_profile(profile), aspect: Aspect::Ratio4x3, hd: HdLayout::default() };
                         for (i, c) in avi.streams[1].chunks.iter().enumerate() {
                             assert_eq!(c.size as usize, config.audio_samples(i as u64) * 4, "{path}: sound of frame {i}");
                         }
