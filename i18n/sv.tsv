@@ -6864,3 +6864,7 @@ export.summary	Low	låg
 	Shot Reference…	Tagningsreferens…
 	Shot Reference	Tagningsreferens
 	Shot UUID (empty removes the reference):	Tagningens UUID (tomt fält tar bort referensen):
+	Touch screen: detected	Pekskärm: hittad
+	Touch screen: not detected	Pekskärm: inte hittad
+	Touchpad gestures: detected	Styrplattegester: hittade
+	Touchpad gestures: not detected	Styrplattegester: inte hittade

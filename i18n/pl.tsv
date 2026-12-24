@@ -6862,3 +6862,7 @@ export.summary	Low	niska
 	Shot Reference…	Odniesienie do ujęcia…
 	Shot Reference	Odniesienie do ujęcia
 	Shot UUID (empty removes the reference):	UUID ujęcia (puste pole usuwa odniesienie):
+	Touch screen: detected	Ekran dotykowy: wykryto
+	Touch screen: not detected	Ekran dotykowy: nie wykryto
+	Touchpad gestures: detected	Gesty touchpada: wykryto
+	Touchpad gestures: not detected	Gesty touchpada: nie wykryto

@@ -14,6 +14,7 @@ from PySide6.QtGui import QMouseEvent, QWheelEvent
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QCompleter,
     QFormLayout,
     QGridLayout,
     QGroupBox,
@@ -29,7 +30,14 @@ from PySide6.QtWidgets import (
 )
 
 from ..gesture_errors import engine_error_text
-from ..gesture_hud import button_label, engine_modifiers, gesture_word, warning_text
+from ..gesture_hud import (
+    NATIVE_GESTURE_IDS,
+    button_label,
+    engine_modifiers,
+    gesture_capabilities,
+    gesture_word,
+    warning_text,
+)
 from ..i18n import fmt, tr
 
 
@@ -348,6 +356,7 @@ class GesturePage(QGroupBox):
         self._map_id = QLineEdit(box)
         self._map_id.setObjectName("settings.controlSurfaces.gesture.mapGesture")
         self._map_id.setPlaceholderText(tr("Gesture"))
+        self._map_id.setCompleter(QCompleter(list(NATIVE_GESTURE_IDS), box))
         self._map_context = QLineEdit(box)
         self._map_context.setObjectName("settings.controlSurfaces.gesture.mapContext")
         self._map_context.setPlaceholderText(tr("Context"))
@@ -420,6 +429,15 @@ class GesturePage(QGroupBox):
         self._qt_path = QLabel(tr("Qt pointer (this application)"), box)
         self._qt_path.setObjectName("settings.controlSurfaces.gesture.input.qt")
         layout.addWidget(self._qt_path)
+        # G3: what this machine reports; a missing capability is said, not imitated
+        screen, touchpad = gesture_capabilities()
+        for name, text in (
+            ("touchScreen", tr("Touch screen: detected") if screen else tr("Touch screen: not detected")),
+            ("touchpad", tr("Touchpad gestures: detected") if touchpad else tr("Touchpad gestures: not detected")),
+        ):
+            report = QLabel(text, box)
+            report.setObjectName(f"settings.controlSurfaces.gesture.input.{name}")
+            layout.addWidget(report)
         # MG7 E7 (plan 3.5, 3.8, t146u (4), t149u): one row per evdev pointer, switched one by one
         layout.addWidget(QLabel(tr("Evdev devices"), box))
         self._devices = QListWidget(box)

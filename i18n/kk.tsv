@@ -6864,3 +6864,7 @@ export.summary	Low	төмен
 	Shot Reference…	Кадр сілтемесі…
 	Shot Reference	Кадр сілтемесі
 	Shot UUID (empty removes the reference):	Кадрдың UUID мәні (бос қалдырса, сілтеме жойылады):
+	Touch screen: detected	Сенсорлық экран: анықталды
+	Touch screen: not detected	Сенсорлық экран: анықталмады
+	Touchpad gestures: detected	Тачпад қимылдары: анықталды
+	Touchpad gestures: not detected	Тачпад қимылдары: анықталмады

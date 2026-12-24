@@ -6856,3 +6856,7 @@
 	Shot Reference…	샷 참조…
 	Shot Reference	샷 참조
 	Shot UUID (empty removes the reference):	샷 UUID(비워 두면 참조 제거):
+	Touch screen: detected	터치 스크린: 감지됨
+	Touch screen: not detected	터치 스크린: 감지되지 않음
+	Touchpad gestures: detected	터치패드 제스처: 감지됨
+	Touchpad gestures: not detected	터치패드 제스처: 감지되지 않음

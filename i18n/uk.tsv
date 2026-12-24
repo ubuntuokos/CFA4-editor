@@ -6845,3 +6845,7 @@
 	Shot Reference…	Посилання на кадр…
 	Shot Reference	Посилання на кадр
 	Shot UUID (empty removes the reference):	UUID кадру (порожнє поле прибирає посилання):
+	Touch screen: detected	Сенсорний екран: виявлено
+	Touch screen: not detected	Сенсорний екран: не виявлено
+	Touchpad gestures: detected	Жести тачпада: виявлено
+	Touchpad gestures: not detected	Жести тачпада: не виявлено

@@ -6863,3 +6863,7 @@ export.summary	Low	düşük
 	Shot Reference…	Çekim başvurusu…
 	Shot Reference	Çekim başvurusu
 	Shot UUID (empty removes the reference):	Çekim UUID'si (boş bırakılırsa başvuru kaldırılır):
+	Touch screen: detected	Dokunmatik ekran: algılandı
+	Touch screen: not detected	Dokunmatik ekran: algılanmadı
+	Touchpad gestures: detected	Dokunmatik yüzey hareketleri: algılandı
+	Touchpad gestures: not detected	Dokunmatik yüzey hareketleri: algılanmadı

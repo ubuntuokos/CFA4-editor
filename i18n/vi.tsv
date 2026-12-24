@@ -6862,3 +6862,7 @@ export.summary	Low	thấp
 	Shot Reference…	Tham chiếu cảnh quay…
 	Shot Reference	Tham chiếu cảnh quay
 	Shot UUID (empty removes the reference):	UUID cảnh quay (để trống để xóa tham chiếu):
+	Touch screen: detected	Màn hình cảm ứng: đã phát hiện
+	Touch screen: not detected	Màn hình cảm ứng: không phát hiện
+	Touchpad gestures: detected	Cử chỉ bàn di chuột: đã phát hiện
+	Touchpad gestures: not detected	Cử chỉ bàn di chuột: không phát hiện

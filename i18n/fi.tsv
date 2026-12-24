@@ -6864,3 +6864,7 @@ export.summary	Low	matala
 	Shot Reference…	Otosviite…
 	Shot Reference	Otosviite
 	Shot UUID (empty removes the reference):	Otoksen UUID (tyhjä kenttä poistaa viitteen):
+	Touch screen: detected	Kosketusnäyttö: havaittu
+	Touch screen: not detected	Kosketusnäyttöä ei havaittu
+	Touchpad gestures: detected	Kosketuslevyn eleet: havaittu
+	Touchpad gestures: not detected	Kosketuslevyn eleitä ei havaittu

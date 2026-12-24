@@ -6865,3 +6865,7 @@ export.summary	Low	დაბალი
 	Shot Reference…	კადრის მითითება…
 	Shot Reference	კადრის მითითება
 	Shot UUID (empty removes the reference):	კადრის UUID (ცარიელი შლის მითითებას):
+	Touch screen: detected	სენსორული ეკრანი: აღმოჩენილია
+	Touch screen: not detected	სენსორული ეკრანი: ვერ მოიძებნა
+	Touchpad gestures: detected	ტაჩპადის ჟესტები: აღმოჩენილია
+	Touchpad gestures: not detected	ტაჩპადის ჟესტები: ვერ მოიძებნა

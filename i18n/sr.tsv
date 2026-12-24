@@ -6862,3 +6862,7 @@ export.summary	Low	низак
 	Shot Reference…	Референца кадра…
 	Shot Reference	Референца кадра
 	Shot UUID (empty removes the reference):	UUID кадра (празно поље уклања референцу):
+	Touch screen: detected	Екран осетљив на додир: откривен
+	Touch screen: not detected	Екран осетљив на додир: није откривен
+	Touchpad gestures: detected	Покрети на тачпеду: откривени
+	Touchpad gestures: not detected	Покрети на тачпеду: нису откривени

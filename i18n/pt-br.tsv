@@ -6872,3 +6872,7 @@
 	Shot Reference…	Referência de plano…
 	Shot Reference	Referência de plano
 	Shot UUID (empty removes the reference):	UUID do plano (vazio remove a referência):
+	Touch screen: detected	Tela sensível ao toque: detectada
+	Touch screen: not detected	Tela sensível ao toque: não detectada
+	Touchpad gestures: detected	Gestos do touchpad: detectados
+	Touchpad gestures: not detected	Gestos do touchpad: não detectados

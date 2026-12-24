@@ -6862,3 +6862,7 @@
 	Shot Reference…	Riferimento inquadratura…
 	Shot Reference	Riferimento inquadratura
 	Shot UUID (empty removes the reference):	UUID dell'inquadratura (vuoto rimuove il riferimento):
+	Touch screen: detected	Schermo tattile: rilevato
+	Touch screen: not detected	Schermo tattile: non rilevato
+	Touchpad gestures: detected	Gesti del touchpad: rilevati
+	Touchpad gestures: not detected	Gesti del touchpad: non rilevati

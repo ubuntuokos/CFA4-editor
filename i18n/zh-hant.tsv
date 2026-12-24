@@ -6861,3 +6861,7 @@ export.summary	Low	低
 	Shot Reference…	鏡頭參照…
 	Shot Reference	鏡頭參照
 	Shot UUID (empty removes the reference):	鏡頭 UUID（留空則移除參照）：
+	Touch screen: detected	觸控螢幕：已偵測到
+	Touch screen: not detected	觸控螢幕：未偵測到
+	Touchpad gestures: detected	觸控板手勢：已偵測到
+	Touchpad gestures: not detected	觸控板手勢：未偵測到

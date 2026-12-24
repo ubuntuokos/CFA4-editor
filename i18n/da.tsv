@@ -6864,3 +6864,7 @@ export.summary	Low	lav
 	Shot Reference…	Reference til indstilling…
 	Shot Reference	Reference til indstilling
 	Shot UUID (empty removes the reference):	Indstillingens UUID (tomt felt fjerner referencen):
+	Touch screen: detected	Berøringsskærm: fundet
+	Touch screen: not detected	Berøringsskærm: ikke fundet
+	Touchpad gestures: detected	Touchpad-bevægelser: fundet
+	Touchpad gestures: not detected	Touchpad-bevægelser: ikke fundet

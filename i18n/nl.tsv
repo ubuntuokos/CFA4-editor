@@ -6862,3 +6862,7 @@ export.summary	Low	laag
 	Shot Reference…	Shotverwijzing…
 	Shot Reference	Shotverwijzing
 	Shot UUID (empty removes the reference):	UUID van het shot (leeg verwijdert de verwijzing):
+	Touch screen: detected	Aanraakscherm: gedetecteerd
+	Touch screen: not detected	Aanraakscherm: niet gedetecteerd
+	Touchpad gestures: detected	Touchpadgebaren: gedetecteerd
+	Touchpad gestures: not detected	Touchpadgebaren: niet gedetecteerd

@@ -6864,3 +6864,7 @@ export.summary	Low	χαμηλή
 	Shot Reference…	Αναφορά πλάνου…
 	Shot Reference	Αναφορά πλάνου
 	Shot UUID (empty removes the reference):	UUID πλάνου (το κενό αφαιρεί την αναφορά):
+	Touch screen: detected	Οθόνη αφής: εντοπίστηκε
+	Touch screen: not detected	Οθόνη αφής: δεν εντοπίστηκε
+	Touchpad gestures: detected	Χειρονομίες επιφάνειας αφής: εντοπίστηκαν
+	Touchpad gestures: not detected	Χειρονομίες επιφάνειας αφής: δεν εντοπίστηκαν

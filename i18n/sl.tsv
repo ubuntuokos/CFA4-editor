@@ -6865,3 +6865,7 @@ export.summary	Low	nizka
 	Shot Reference…	Sklic na posnetek…
 	Shot Reference	Sklic na posnetek
 	Shot UUID (empty removes the reference):	UUID posnetka (prazno polje odstrani sklic):
+	Touch screen: detected	Zaslon na dotik: zaznan
+	Touch screen: not detected	Zaslon na dotik: ni zaznan
+	Touchpad gestures: detected	Poteze na sledilni ploščici: zaznane
+	Touchpad gestures: not detected	Poteze na sledilni ploščici: niso zaznane

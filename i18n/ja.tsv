@@ -6871,3 +6871,7 @@
 	Shot Reference…	ショット参照…
 	Shot Reference	ショット参照
 	Shot UUID (empty removes the reference):	ショットの UUID（空欄で参照を削除）：
+	Touch screen: detected	タッチスクリーン: 検出されました
+	Touch screen: not detected	タッチスクリーン: 検出されません
+	Touchpad gestures: detected	タッチパッドのジェスチャ: 検出されました
+	Touchpad gestures: not detected	タッチパッドのジェスチャ: 検出されません

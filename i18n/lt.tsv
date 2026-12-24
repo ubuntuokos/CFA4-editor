@@ -6865,3 +6865,7 @@ export.summary	Low	žema
 	Shot Reference…	Kadro nuoroda…
 	Shot Reference	Kadro nuoroda
 	Shot UUID (empty removes the reference):	Kadro UUID (tuščias laukas pašalina nuorodą):
+	Touch screen: detected	Jutiklinis ekranas: aptiktas
+	Touch screen: not detected	Jutiklinis ekranas: neaptiktas
+	Touchpad gestures: detected	Jutiklinės planšetės gestai: aptikti
+	Touchpad gestures: not detected	Jutiklinės planšetės gestai: neaptikti

@@ -6864,3 +6864,7 @@ export.summary	Low	madal
 	Shot Reference…	Kaadri viide…
 	Shot Reference	Kaadri viide
 	Shot UUID (empty removes the reference):	Kaadri UUID (tühi väli eemaldab viite):
+	Touch screen: detected	Puuteekraan: tuvastatud
+	Touch screen: not detected	Puuteekraan: ei tuvastatud
+	Touchpad gestures: detected	Puuteplaadi liigutused: tuvastatud
+	Touchpad gestures: not detected	Puuteplaadi liigutused: ei tuvastatud

@@ -1,0 +1,6 @@
+# Required interface strings of CFA4-INPUT-ADAPTER-001 G3 (capability report).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Touch screen: detected
+Touch screen: not detected
+Touchpad gestures: detected
+Touchpad gestures: not detected

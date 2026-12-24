@@ -6865,3 +6865,7 @@ export.summary	Low	ниско
 	Shot Reference…	Препратка към кадър…
 	Shot Reference	Препратка към кадър
 	Shot UUID (empty removes the reference):	UUID на кадъра (празно поле премахва препратката):
+	Touch screen: detected	Сензорен екран: открит
+	Touch screen: not detected	Сензорен екран: не е открит
+	Touchpad gestures: detected	Жестове с тъчпад: открити
+	Touchpad gestures: not detected	Жестове с тъчпад: не са открити

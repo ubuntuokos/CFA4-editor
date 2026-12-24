@@ -6842,3 +6842,7 @@
 	Shot Reference…	镜头引用…
 	Shot Reference	镜头引用
 	Shot UUID (empty removes the reference):	镜头 UUID（留空则移除引用）：
+	Touch screen: detected	触摸屏：已检测到
+	Touch screen: not detected	触摸屏：未检测到
+	Touchpad gestures: detected	触摸板手势：已检测到
+	Touchpad gestures: not detected	触摸板手势：未检测到

@@ -6862,3 +6862,7 @@ export.summary	Low	nízká
 	Shot Reference…	Odkaz na záběr…
 	Shot Reference	Odkaz na záběr
 	Shot UUID (empty removes the reference):	UUID záběru (prázdné pole odkaz odstraní):
+	Touch screen: detected	Dotyková obrazovka: zjištěna
+	Touch screen: not detected	Dotyková obrazovka: nezjištěna
+	Touchpad gestures: detected	Gesta touchpadu: zjištěna
+	Touchpad gestures: not detected	Gesta touchpadu: nezjištěna

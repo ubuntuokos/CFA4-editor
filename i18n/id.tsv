@@ -6870,3 +6870,7 @@
 	Shot Reference…	Referensi shot…
 	Shot Reference	Referensi shot
 	Shot UUID (empty removes the reference):	UUID shot (kosongkan untuk menghapus referensi):
+	Touch screen: detected	Layar sentuh: terdeteksi
+	Touch screen: not detected	Layar sentuh: tidak terdeteksi
+	Touchpad gestures: detected	Gestur touchpad: terdeteksi
+	Touchpad gestures: not detected	Gestur touchpad: tidak terdeteksi

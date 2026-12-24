@@ -6864,3 +6864,7 @@ export.summary	Low	nizak
 	Shot Reference…	Referenca kadra…
 	Shot Reference	Referenca kadra
 	Shot UUID (empty removes the reference):	UUID kadra (prazno polje uklanja referencu):
+	Touch screen: detected	Ekran osetljiv na dodir: otkriven
+	Touch screen: not detected	Ekran osetljiv na dodir: nije otkriven
+	Touchpad gestures: detected	Pokreti na tačpedu: otkriveni
+	Touchpad gestures: not detected	Pokreti na tačpedu: nisu otkriveni

@@ -6807,3 +6807,7 @@ export.summary	Low	తక్కువ
 	Shot Reference…	షాట్ సూచన…
 	Shot Reference	షాట్ సూచన
 	Shot UUID (empty removes the reference):	షాట్ UUID (ఖాళీగా ఉంచితే సూచన తొలగుతుంది):
+	Touch screen: detected	టచ్ స్క్రీన్: గుర్తించబడింది
+	Touch screen: not detected	టచ్ స్క్రీన్: గుర్తించబడలేదు
+	Touchpad gestures: detected	టచ్‌ప్యాడ్ సంజ్ఞలు: గుర్తించబడ్డాయి
+	Touchpad gestures: not detected	టచ్‌ప్యాడ్ సంజ్ఞలు: గుర్తించబడలేదు

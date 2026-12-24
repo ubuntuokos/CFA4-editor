@@ -7096,3 +7096,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Shot Reference…	Shot-hivatkozás…
 	Shot Reference	Shot-hivatkozás
 	Shot UUID (empty removes the reference):	A shot UUID-ja (üresen hagyva törli a hivatkozást):
+	Touch screen: detected	Érintőképernyő: észlelve
+	Touch screen: not detected	Érintőképernyő: nem észlelhető
+	Touchpad gestures: detected	Érintőpad-gesztusok: észlelve
+	Touchpad gestures: not detected	Érintőpad-gesztusok: nem észlelhetők
