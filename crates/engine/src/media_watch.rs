@@ -156,6 +156,9 @@ impl Session {
             if let Some(m) = p.item_mut(id).and_then(|i| i.as_media_mut()) {
                 m.info = info;
                 if identity.is_some() {
+                    if identity != m.identity {
+                        m.keep_proxy_source();
+                    }
                     m.identity = identity;
                 }
             }

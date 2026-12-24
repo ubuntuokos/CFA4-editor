@@ -214,7 +214,7 @@ impl FxEnv for ItemEnv<'_> {
             match &self.project.item(id)?.kind {
                 cfa4_project::ItemKind::Media(m) => {
                     let ident = m.identity?;
-                    for v in [ident.size, ident.fingerprint, m.proxy.is_some() as u64] {
+                    for v in [ident.size, ident.fingerprint, m.current_proxy().is_some() as u64] {
                         h = mix(h, v);
                     }
                     // frame-rate and other overrides change which frames the analysis sees
