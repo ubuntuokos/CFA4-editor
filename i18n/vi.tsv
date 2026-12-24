@@ -6957,3 +6957,7 @@ export.summary	Low	thấp
 	Zebra high	Sọc vằn trên
 	The levels must ascend.	Các mức phải tăng dần.
 	The monitoring LUT is no longer in the project.	LUT giám sát không còn trong dự án.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Nhân hệ thống phát hiện
+	Kernel driver	Trình điều khiển nhân
+	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.

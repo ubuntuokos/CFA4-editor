@@ -6957,3 +6957,7 @@ export.summary	Low	nízká
 	Zebra high	Horní zebra
 	The levels must ascend.	Úrovně musí být vzestupné.
 	The monitoring LUT is no longer in the project.	Náhledová LUT už v projektu není.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zjištěno jádrem
+	Kernel driver	Ovladač jádra
+	Reported by the hardware, not measured.	Hlásí hardware, neměřeno.

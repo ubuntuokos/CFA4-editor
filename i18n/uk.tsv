@@ -6940,3 +6940,7 @@
 	Zebra high	Верхня зебра
 	The levels must ascend.	Рівні мають зростати.
 	The monitoring LUT is no longer in the project.	LUT моніторингу більше немає в проєкті.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Виявлено ядром
+	Kernel driver	Драйвер ядра
+	Reported by the hardware, not measured.	Повідомлено обладнанням, не виміряно.

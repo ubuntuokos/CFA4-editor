@@ -6937,3 +6937,7 @@
 	Zebra high	斑马纹上限
 	The levels must ascend.	级别必须递增。
 	The monitoring LUT is no longer in the project.	监看 LUT 已不在项目中。
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	内核检测到
+	Kernel driver	内核驱动程序
+	Reported by the hardware, not measured.	由硬件报告，未经实测。

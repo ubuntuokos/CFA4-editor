@@ -6967,3 +6967,7 @@
 	Zebra high	Cebra superior
 	The levels must ascend.	Los niveles deben ser ascendentes.
 	The monitoring LUT is no longer in the project.	La LUT de monitorización ya no está en el proyecto.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Detectado por el kernel
+	Kernel driver	Controlador del kernel
+	Reported by the hardware, not measured.	Informado por el hardware, no medido.

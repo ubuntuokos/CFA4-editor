@@ -6960,3 +6960,7 @@ export.summary	Low	төмен
 	Zebra high	Жоғарғы зебра
 	The levels must ascend.	Деңгейлер өсу ретімен болуы керек.
 	The monitoring LUT is no longer in the project.	Бақылау LUT енді жобада жоқ.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Ядро анықтаған
+	Kernel driver	Ядро драйвері
+	Reported by the hardware, not measured.	Жабдық хабарлаған, өлшенбеген.
