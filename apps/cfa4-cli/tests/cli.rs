@@ -489,7 +489,9 @@ fn serve_confines_the_engine_only_with_confine() {
         drop(child.stdin.take()); // EOF ends the session
         let out = child.wait_with_output().expect("serve output");
         let _ = std::fs::remove_dir_all(&dir);
-        String::from_utf8_lossy(&out.stderr).into_owned()
+        let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
+        assert!(out.status.success(), "serve {extra:?} did not end cleanly on EOF: {stderr}");
+        stderr
     };
     let off = run(&[]);
     assert!(off.contains("engine confinement is off"), "{off}");
