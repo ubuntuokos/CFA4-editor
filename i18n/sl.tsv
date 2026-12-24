@@ -6694,3 +6694,14 @@ export.summary	Low	nizka
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
+	live data	podatki v živo
+	Data Source…	Vir podatkov…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Izpolni lastnosti izbrane grafične postavke iz datoteke CSV ali JSON
+	Data row	Vrstica podatkov
+	Data files (*.csv *.json)	Podatkovne datoteke (*.csv *.json)
+	Data Source	Vir podatkov
+	A change of the file also changes the picture on air	Sprememba datoteke spremeni tudi sliko v etru
+	Data file	Podatkovna datoteka
+	Only a graphic made from a template can take data.	Podatke lahko sprejme le grafika, izdelana iz predloge.
+	Bind Graphic Data	Poveži podatke z grafiko
+	Read Graphic Data	Preberi podatke grafike

@@ -6698,3 +6698,14 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+	live data	datos en directo
+	Data Source…	Fuente de datos…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Rellenar las propiedades del cue gráfico seleccionado desde un archivo CSV o JSON
+	Data row	Fila de datos
+	Data files (*.csv *.json)	Archivos de datos (*.csv *.json)
+	Data Source	Fuente de datos
+	A change of the file also changes the picture on air	Un cambio en el archivo cambia también la imagen en emisión
+	Data file	Archivo de datos
+	Only a graphic made from a template can take data.	Solo un gráfico creado a partir de una plantilla puede recibir datos.
+	Bind Graphic Data	Vincular datos al gráfico
+	Read Graphic Data	Leer datos del gráfico

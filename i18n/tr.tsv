@@ -6692,3 +6692,14 @@ export.summary	Low	düşük
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: saat kayması {ppm} ppm, {minutes} dk içinde {ms} ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: kayma sabit değil ({times} sn civarı), bu yüzden otomatik düzeltilmiyor
 	Analyzing audio…	Ses çözümleniyor…
+	live data	canlı veri
+	Data Source…	Veri kaynağı…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Seçili grafik cue özelliklerini bir CSV veya JSON dosyasından doldur
+	Data row	Veri satırı
+	Data files (*.csv *.json)	Veri dosyaları (*.csv *.json)
+	Data Source	Veri kaynağı
+	A change of the file also changes the picture on air	Dosyadaki değişiklik yayındaki görüntüyü de değiştirir
+	Data file	Veri dosyası
+	Only a graphic made from a template can take data.	Yalnızca şablondan yapılmış bir grafik veri alabilir.
+	Bind Graphic Data	Grafiğe veri bağla
+	Read Graphic Data	Grafik verisini oku

@@ -6693,3 +6693,14 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	live data	тікелей деректер
+	Data Source…	Дерек көзі…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Таңдалған графикалық cue қасиеттерін CSV немесе JSON файлынан толтыру
+	Data row	Дерек жолы
+	Data files (*.csv *.json)	Дерек файлдары (*.csv *.json)
+	Data Source	Дерек көзі
+	A change of the file also changes the picture on air	Файлдың өзгеруі эфирдегі кескінді де өзгертеді
+	Data file	Дерек файлы
+	Only a graphic made from a template can take data.	Деректерді тек үлгіден жасалған графика қабылдай алады.
+	Bind Graphic Data	Графикаға дерек байланыстыру
+	Read Graphic Data	График деректерін оқу

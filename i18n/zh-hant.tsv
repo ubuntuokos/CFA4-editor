@@ -6690,3 +6690,14 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	live data	即時資料
+	Data Source…	資料來源…
+	Fill the selected graphic cue's properties from a CSV or JSON file	從 CSV 或 JSON 檔案填入所選圖形提示項的屬性
+	Data row	資料列
+	Data files (*.csv *.json)	資料檔案 (*.csv *.json)
+	Data Source	資料來源
+	A change of the file also changes the picture on air	檔案變更時播出畫面也隨之變更
+	Data file	資料檔案
+	Only a graphic made from a template can take data.	只有由範本製作的圖形才能接收資料。
+	Bind Graphic Data	為圖形綁定資料
+	Read Graphic Data	讀取圖形資料

@@ -415,6 +415,25 @@ pub struct GraphicMeta {
     /// A page of a credits sequence made from a spreadsheet (`graphics.credits.*`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub credits: Option<Box<CreditsLink>>,
+    /// The local data file that fills the template's properties when the clip is a live cue
+    /// (`live.data.bind`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub data: Option<Box<DataBinding>>,
+}
+
+/// Binds a template graphic's editable properties to the fields of a local CSV or JSON file.
+/// Only the live cue's own copy of the clip takes the values; the clip itself does not change.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct DataBinding {
+    /// The data file.
+    pub path: String,
+    /// 0-based row of the table.
+    pub row: u32,
+    /// Template control id → field (column) name.
+    pub fields: std::collections::BTreeMap<String, String>,
+    /// A change of the file also changes the picture on air (else only the preview).
+    pub auto: bool,
 }
 
 /// Links a credits page clip to its credits document, so the credits can be refreshed from

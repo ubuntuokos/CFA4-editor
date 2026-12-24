@@ -6691,3 +6691,14 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	live data	livegegevens
+	Data Source…	Gegevensbron…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Eigenschappen van de geselecteerde grafische cue vullen uit een CSV- of JSON-bestand
+	Data row	Gegevensrij
+	Data files (*.csv *.json)	Gegevensbestanden (*.csv *.json)
+	Data Source	Gegevensbron
+	A change of the file also changes the picture on air	Een wijziging van het bestand verandert ook het beeld in de uitzending
+	Data file	Gegevensbestand
+	Only a graphic made from a template can take data.	Alleen een uit een sjabloon gemaakte grafiek kan gegevens ontvangen.
+	Bind Graphic Data	Gegevens aan grafiek koppelen
+	Read Graphic Data	Grafiekgegevens lezen

@@ -6691,3 +6691,14 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+	live data	živá data
+	Data Source…	Zdroj dat…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Vyplnit vlastnosti vybrané grafické položky ze souboru CSV nebo JSON
+	Data row	Řádek dat
+	Data files (*.csv *.json)	Datové soubory (*.csv *.json)
+	Data Source	Zdroj dat
+	A change of the file also changes the picture on air	Změna souboru změní i obraz ve vysílání
+	Data file	Datový soubor
+	Only a graphic made from a template can take data.	Data může přijímat jen grafika vytvořená ze šablony.
+	Bind Graphic Data	Připojit data ke grafice
+	Read Graphic Data	Načíst data grafiky

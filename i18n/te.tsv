@@ -6636,3 +6636,14 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+	live data	ప్రత్యక్ష డేటా
+	Data Source…	డేటా మూలం…
+	Fill the selected graphic cue's properties from a CSV or JSON file	ఎంచుకున్న గ్రాఫిక్ cue లక్షణాలను CSV లేదా JSON ఫైల్ నుండి నింపండి
+	Data row	డేటా వరుస
+	Data files (*.csv *.json)	డేటా ఫైళ్లు (*.csv *.json)
+	Data Source	డేటా మూలం
+	A change of the file also changes the picture on air	ఫైల్‌లో మార్పు ప్రసారంలో ఉన్న చిత్రాన్ని కూడా మారుస్తుంది
+	Data file	డేటా ఫైల్
+	Only a graphic made from a template can take data.	టెంప్లేట్ నుండి చేసిన గ్రాఫిక్ మాత్రమే డేటాను తీసుకోగలదు.
+	Bind Graphic Data	గ్రాఫిక్‌కు డేటాను అనుసంధానించు
+	Read Graphic Data	గ్రాఫిక్ డేటాను చదువు

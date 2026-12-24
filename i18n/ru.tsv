@@ -6674,3 +6674,14 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	live data	живые данные
+	Data Source…	Источник данных…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Заполнить свойства выбранной графической реплики из файла CSV или JSON
+	Data row	Строка данных
+	Data files (*.csv *.json)	Файлы данных (*.csv *.json)
+	Data Source	Источник данных
+	A change of the file also changes the picture on air	Изменение файла меняет и изображение в эфире
+	Data file	Файл данных
+	Only a graphic made from a template can take data.	Данные может принимать только графика, созданная из шаблона.
+	Bind Graphic Data	Привязать данные к графике
+	Read Graphic Data	Прочитать данные графики

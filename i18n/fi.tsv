@@ -6693,3 +6693,14 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+	live data	reaaliaikainen data
+	Data Source…	Tietolähde…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täytä valitun grafiikkakohteen ominaisuudet CSV- tai JSON-tiedostosta
+	Data row	Tietorivi
+	Data files (*.csv *.json)	Datatiedostot (*.csv *.json)
+	Data Source	Tietolähde
+	A change of the file also changes the picture on air	Tiedoston muutos muuttaa myös lähetyksessä olevaa kuvaa
+	Data file	Datatiedosto
+	Only a graphic made from a template can take data.	Vain mallista tehty grafiikka voi ottaa vastaan tietoja.
+	Bind Graphic Data	Liitä tiedot grafiikkaan
+	Read Graphic Data	Lue grafiikan tiedot

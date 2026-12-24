@@ -6693,3 +6693,14 @@ export.summary	Low	madal
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
+	live data	reaalajas andmed
+	Data Source…	Andmeallikas…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täida valitud graafikakirje omadused CSV- või JSON-failist
+	Data row	Andmerida
+	Data files (*.csv *.json)	Andmefailid (*.csv *.json)
+	Data Source	Andmeallikas
+	A change of the file also changes the picture on air	Faili muutmine muudab ka eetris olevat pilti
+	Data file	Andmefail
+	Only a graphic made from a template can take data.	Andmeid saab vastu võtta ainult mallist tehtud graafika.
+	Bind Graphic Data	Seo andmed graafikaga
+	Read Graphic Data	Loe graafika andmeid

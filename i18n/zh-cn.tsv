@@ -6671,3 +6671,14 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
 	Analyzing audio…	正在分析音频…
+	live data	实时数据
+	Data Source…	数据源…
+	Fill the selected graphic cue's properties from a CSV or JSON file	从 CSV 或 JSON 文件填充所选图形提示项的属性
+	Data row	数据行
+	Data files (*.csv *.json)	数据文件 (*.csv *.json)
+	Data Source	数据源
+	A change of the file also changes the picture on air	文件更改时播出画面也随之更改
+	Data file	数据文件
+	Only a graphic made from a template can take data.	只有由模板制作的图形才能接收数据。
+	Bind Graphic Data	为图形绑定数据
+	Read Graphic Data	读取图形数据

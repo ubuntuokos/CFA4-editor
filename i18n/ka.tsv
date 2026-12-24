@@ -6694,3 +6694,14 @@ export.summary	Low	დაბალი
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
 	Analyzing audio…	აუდიოს ანალიზი…
+	live data	პირდაპირი მონაცემები
+	Data Source…	მონაცემთა წყარო…
+	Fill the selected graphic cue's properties from a CSV or JSON file	არჩეული გრაფიკული cue-ს თვისებების შევსება CSV ან JSON ფაილიდან
+	Data row	მონაცემთა სტრიქონი
+	Data files (*.csv *.json)	მონაცემთა ფაილები (*.csv *.json)
+	Data Source	მონაცემთა წყარო
+	A change of the file also changes the picture on air	ფაილის ცვლილება ეთერში არსებულ გამოსახულებასაც ცვლის
+	Data file	მონაცემთა ფაილი
+	Only a graphic made from a template can take data.	მონაცემების მიღება მხოლოდ შაბლონიდან შექმნილ გრაფიკას შეუძლია.
+	Bind Graphic Data	გრაფიკაზე მონაცემების მიბმა
+	Read Graphic Data	გრაფიკის მონაცემების წაკითხვა

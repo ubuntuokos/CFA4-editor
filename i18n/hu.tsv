@@ -6925,3 +6925,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	live data	élő adat
+	Data Source…	Adatforrás…
+	Fill the selected graphic cue's properties from a CSV or JSON file	A kijelölt grafikus cue tulajdonságainak kitöltése CSV vagy JSON fájlból
+	Data row	Adatsor
+	Data files (*.csv *.json)	Adatfájlok (*.csv *.json)
+	Data Source	Adatforrás
+	A change of the file also changes the picture on air	A fájl változása az adásban lévő képet is megváltoztatja
+	Data file	Adatfájl
+	Only a graphic made from a template can take data.	Csak sablonból készült grafika fogadhat adatot.
+	Bind Graphic Data	Grafika adatkötése
+	Read Graphic Data	Grafika adatainak olvasása
