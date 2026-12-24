@@ -1309,3 +1309,31 @@ fn headphone_monitor_preferences_default_to_speakers_and_are_checked() {
     let old: settings::AudioHardwarePrefs = serde_json::from_value(json!({"bufferSize": 256})).unwrap();
     assert_eq!((old.monitor_mode.as_str(), old.monitor_room), ("speakers", 35));
 }
+
+#[test]
+fn cfa4_theme_is_a_dark_choice_and_the_old_values_keep_working() {
+    // DS5: the CFA4 theme is a fourth Color Theme, in the dark family
+    let mut s = Session::default();
+    set(&mut s, "appearance.colorTheme", json!("cfa4"));
+    assert_eq!((s.prefs.appearance.appearance_mode.as_str(), s.prefs.appearance.dark_theme.as_str()), ("dark", "cfa4"));
+    assert_eq!(s.prefs.appearance.color_theme, "cfa4");
+    set(&mut s, "appearance.darkTheme", json!("darkest"));
+    set(&mut s, "appearance.darkTheme", json!("cfa4"));
+    assert_eq!(s.prefs.appearance.shown_theme(None), "cfa4");
+    assert!(s.execute("prefs.set", json!({"key": "appearance.lightTheme", "value": "cfa4"})).is_err(), "not a light theme");
+    // the values of the other three are unchanged, in the order the clients list them
+    let themes: Vec<&str> = settings::DARK_THEMES.iter().chain(settings::LIGHT_THEMES).map(|(v, _)| *v).collect();
+    assert_eq!(themes, ["darkest", "dark", "cfa4", "light"]);
+    for old in ["darkest", "dark", "light"] {
+        set(&mut s, "appearance.colorTheme", json!(old));
+        assert_eq!(s.prefs.appearance.shown_theme(None), old, "{old}");
+    }
+    // an older engine or client that does not know "cfa4" never reads it as another theme by accident: a file
+    // with it loads here, and one with an unknown name still gets the defaults
+    let dir = tmp_dir("prefs-appearance-cfa4");
+    let path = dir.join("preferences.json");
+    std::fs::write(&path, json!({"version": 2, "appearance": {"colorTheme": "cfa4"}}).to_string()).unwrap();
+    let a = Preferences::load(&path).appearance;
+    assert_eq!((a.appearance_mode.as_str(), a.dark_theme.as_str(), a.shown_theme(None)), ("dark", "cfa4", "cfa4"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

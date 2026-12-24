@@ -21,16 +21,17 @@ from PySide6.QtWidgets import QApplication, QProxyStyle, QStyle
 from .design import primitives as P
 from .design.contrast import ensure_contrast
 from .design.qss import style_sheet
-from .design.tokens import BY_KIND, DARK, DARKEST, LIGHT, Tokens
+from .design.tokens import BY_KIND, CFA4, DARK, DARKEST, LIGHT, Tokens
 from .i18n import N_
 
 # (pref value, label): egui's Color Theme choices (View ▸ Appearance)
-THEMES: tuple[tuple[str, str], ...] = (("darkest", N_("Darkest")), ("dark", N_("Dark")), ("light", N_("Light")))
+THEMES: tuple[tuple[str, str], ...] = (("darkest", N_("Darkest")), ("dark", N_("Dark")), ("light", N_("Light")), ("cfa4", N_("CFA4")))
 APPEARANCE_MODES = ("auto", "light", "dark")
 
 __all__ = [
     "APPEARANCE_MODES",
     "BY_KIND",
+    "CFA4",
     "DARK",
     "DARKEST",
     "LIGHT",

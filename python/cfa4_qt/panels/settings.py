@@ -73,7 +73,7 @@ LABEL_W = 250
 PAGE_W = 900 - LIST_W - 60
 HELP_URL = "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/blob/main/docs/project-files.md#settings"
 LIGHT_THEMES = (("light", "Light"),)
-DARK_THEMES = (("darkest", "Darkest"), ("dark", "Dark"))
+DARK_THEMES = (("darkest", "Darkest"), ("dark", "Dark"), ("cfa4", "CFA4"))
 APPEARANCE_MODES = (("auto", "Sync with system"), ("dark", "Dark"), ("light", "Light"))
 DURATION_UNITS = (("frames", "Frames"), ("seconds", "Seconds"))
 # drawn as the Appearance page's mode selector and theme cards, not as plain fields
