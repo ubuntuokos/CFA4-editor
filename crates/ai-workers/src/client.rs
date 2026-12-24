@@ -110,23 +110,26 @@ fn worker_error(m: Message) -> JobError {
     }
 }
 
-/// Run one transcription: `hello`, `load`, `run`, `shutdown`.
-///
-/// `progress(fraction, stage)` returns `false` to stop; the caller then ends the worker process.
-///
-/// # Errors
-/// [`JobError`]: cancelled, an `error` from the worker, or a transport failure.
-#[allow(clippy::too_many_arguments)]
-pub fn run_job<R: BufRead, W: Write>(
+/// What one worker job is: its name, input audio, and the named JSON output.
+struct Job<'a> {
+    job: &'a str,
+    implementation: &'a str,
+    models_dir: &'a Path,
+    audio: &'a [f32],
+    params: cfa4_ai_protocol::Params,
+    output: &'a str,
+    output_bytes: u64,
+}
+
+/// `hello`, `load`, `run`, `shutdown` for one job; the JSON the worker wrote to its output.
+fn exchange<R: BufRead, W: Write>(
     reader: R,
     mut writer: W,
     shm_dir: &Path,
-    implementation: &str,
-    models_dir: &Path,
-    audio: &[f32],
-    opts: &Options,
+    job: Job<'_>,
     progress: &mut dyn FnMut(f32, &str) -> bool,
-) -> Result<Transcript, JobError> {
+) -> Result<Vec<u8>, JobError> {
+    let Job { job: job_name, implementation, models_dir, audio, params, output: out_name, output_bytes } = job;
     if audio.is_empty() || audio.len() > MAX_AUDIO_SAMPLES {
         return Err(JobError::Transport("the audio is empty or too long for the worker".into()));
     }
@@ -166,13 +169,7 @@ pub fn run_job<R: BufRead, W: Write>(
     let mut segs = Segments::new(shm_dir);
     let bytes: Vec<u8> = audio.iter().flat_map(|s| s.to_le_bytes()).collect();
     let input = segs.create(&bytes, bytes.len())?;
-    let output = segs.create(&[], usize::try_from(OUTPUT_BYTES).map_err(transport)?)?;
-    let mut params = cfa4_ai_protocol::Params::new();
-    if let Some(l) = &opts.language {
-        params.insert("language".into(), l.clone().into());
-    }
-    params.insert("diarize".into(), opts.diarize.into());
-    params.insert("max_speakers".into(), opts.max_speakers.clamp(1, 64).into());
+    let output = segs.create(&[], usize::try_from(output_bytes).map_err(transport)?)?;
     let inputs = BTreeMap::from([(
         "audio".to_string(),
         Buffer {
@@ -190,11 +187,11 @@ pub fn run_job<R: BufRead, W: Write>(
         },
     )]);
     let outputs = BTreeMap::from([(
-        "transcript".to_string(),
+        out_name.to_string(),
         Buffer {
             shm: output,
             offset: 0,
-            len: OUTPUT_BYTES,
+            len: output_bytes,
             kind: BufferKind::Json,
             width: None,
             height: None,
@@ -210,7 +207,7 @@ pub fn run_job<R: BufRead, W: Write>(
         &mut writer,
         &Message::Run(Run {
             id: run_id,
-            job: "transcribe".into(),
+            job: job_name.into(),
             implementation: implementation.to_string(),
             device: Device::Cpu,
             inputs,
@@ -237,13 +234,91 @@ pub fn run_job<R: BufRead, W: Write>(
             other => return Err(worker_error(other)),
         }
     };
-    let out = result.outputs.get("transcript").ok_or_else(|| JobError::Transport("the worker returned no transcript".into()))?;
-    let len = usize::try_from(out.len).map_err(transport)?;
-    if out.len > OUTPUT_BYTES {
-        return Err(JobError::Transport("the transcript is larger than the output buffer".into()));
+    let out = result.outputs.get(out_name).ok_or_else(|| JobError::Transport(format!("the worker returned no `{out_name}`")))?;
+    if out.len > output_bytes {
+        return Err(JobError::Transport(format!("the worker's `{out_name}` is larger than the output buffer")));
     }
+    let len = usize::try_from(out.len).map_err(transport)?;
     let json = segs.read(&out.shm, len)?;
     let _ = write_message(&mut writer, &Message::Shutdown(cfa4_ai_protocol::Shutdown { id: next() }));
     let _ = writer.flush();
+    Ok(json)
+}
+
+/// Run one transcription: `hello`, `load`, `run`, `shutdown`.
+///
+/// `progress(fraction, stage)` returns `false` to stop; the caller then ends the worker process.
+///
+/// # Errors
+/// [`JobError`]: cancelled, an `error` from the worker, or a transport failure.
+#[allow(clippy::too_many_arguments)]
+pub fn run_job<R: BufRead, W: Write>(
+    reader: R,
+    writer: W,
+    shm_dir: &Path,
+    implementation: &str,
+    models_dir: &Path,
+    audio: &[f32],
+    opts: &Options,
+    progress: &mut dyn FnMut(f32, &str) -> bool,
+) -> Result<Transcript, JobError> {
+    let mut params = cfa4_ai_protocol::Params::new();
+    if let Some(l) = &opts.language {
+        params.insert("language".into(), l.clone().into());
+    }
+    params.insert("diarize".into(), opts.diarize.into());
+    params.insert("max_speakers".into(), opts.max_speakers.clamp(1, 64).into());
+    let json = exchange(
+        reader,
+        writer,
+        shm_dir,
+        Job { job: "transcribe", implementation, models_dir, audio, params, output: "transcript", output_bytes: OUTPUT_BYTES },
+        progress,
+    )?;
     serde_json::from_slice::<Transcript>(&json).map_err(|e| JobError::Transport(format!("the worker's transcript is not valid: {e}")))
+}
+
+/// Largest VAD answer the host reads back (bytes): probabilities and flags of four hours of windows.
+const VAD_OUTPUT_BYTES: u64 = 32 << 20;
+
+/// Run the Silero VAD job (`silero-vad`): the voiced flag of every detector window of `audio`
+/// (16 kHz mono) and the window size in samples.
+///
+/// # Errors
+/// [`JobError`]: cancelled, an `error` from the worker (`model_missing` when the user has not
+/// downloaded the model), or a transport failure.
+pub fn run_vad<R: BufRead, W: Write>(
+    reader: R,
+    writer: W,
+    shm_dir: &Path,
+    models_dir: &Path,
+    audio: &[f32],
+    progress: &mut dyn FnMut(f32, &str) -> bool,
+) -> Result<(Vec<bool>, usize), JobError> {
+    let json = exchange(
+        reader,
+        writer,
+        shm_dir,
+        Job {
+            job: "vad",
+            implementation: "silero-vad",
+            models_dir,
+            audio,
+            params: cfa4_ai_protocol::Params::new(),
+            output: "vad",
+            output_bytes: VAD_OUTPUT_BYTES,
+        },
+        progress,
+    )?;
+    let bad = |what: &str| JobError::Transport(format!("the worker's VAD answer is not valid: {what}"));
+    let v: serde_json::Value = serde_json::from_slice(&json).map_err(|e| bad(&e.to_string()))?;
+    let window = v.get("window_samples").and_then(serde_json::Value::as_u64).filter(|w| *w > 0).ok_or_else(|| bad("window_samples"))?;
+    let voiced = v
+        .get("voiced")
+        .and_then(serde_json::Value::as_array)
+        .ok_or_else(|| bad("voiced"))?
+        .iter()
+        .map(|b| b.as_bool().ok_or_else(|| bad("voiced flag")))
+        .collect::<Result<Vec<bool>, JobError>>()?;
+    Ok((voiced, usize::try_from(window).map_err(transport)?))
 }
