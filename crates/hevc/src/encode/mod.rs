@@ -238,6 +238,8 @@ struct Pending {
     src: Source,
     pts: i64,
     idx: u64,
+    /// A complete prefix SEI NAL unit sent in front of this picture's slices (per-picture metadata).
+    sei: Option<Vec<u8>>,
 }
 
 /// How a picture is coded.
@@ -290,6 +292,8 @@ struct SliceJob<S> {
 
 /// Distance of the integer motion search border from the picture.
 const PAD: usize = 80;
+/// The most bytes one per-picture SEI NAL unit may take (an HDR Vivid message is a few tens of bytes).
+const MAX_PICTURE_SEI: usize = 4096;
 
 impl Encoder {
     pub fn new(cfg: EncoderConfig) -> Result<Self, EncodeError> {
@@ -361,10 +365,28 @@ impl Encoder {
     /// Encode one picture (given in display order). Returns the access units that became complete, in
     /// decoding order: with B pictures a call returns none until a mini-GOP is complete.
     pub fn encode(&mut self, frame: &YuvFrame<'_>, pts: i64) -> Result<Vec<Packet>, EncodeError> {
+        self.encode_with_sei(frame, pts, None)
+    }
+
+    /// [`Encoder::encode`] with a per-picture prefix SEI NAL unit (a complete NAL unit, header
+    /// included, `nal_unit_type` 39, e.g. HDR Vivid dynamic metadata). It is written right in front of
+    /// this picture's slices, so it stays with the picture through the B-picture reordering. Anything
+    /// else than a bounded prefix SEI is refused, and the picture is not consumed.
+    pub fn encode_with_sei(&mut self, frame: &YuvFrame<'_>, pts: i64, sei: Option<&[u8]>) -> Result<Vec<Packet>, EncodeError> {
+        let sei = match sei {
+            None => None,
+            Some(n) => {
+                let ok = n.len() >= 3 && n.len() <= MAX_PICTURE_SEI && n.first().map(|b| (b >> 1) & 0x3f) == Some(39) && n.get(1).is_some_and(|b| b & 7 == 1);
+                if !ok {
+                    return Err(EncodeError::InvalidConfig("the per-picture SEI must be one prefix SEI NAL unit of bounded size".into()));
+                }
+                Some(n.to_vec())
+            }
+        };
         let cfg = &self.cfg;
         match &mut self.core {
-            Core::E8(st) => st.push(cfg, frame, pts),
-            Core::E16(st) => st.push(cfg, frame, pts),
+            Core::E8(st) => st.push(cfg, frame, pts, sei),
+            Core::E16(st) => st.push(cfg, frame, pts, sei),
         }
     }
 
@@ -541,10 +563,10 @@ impl<S: Sample> State<S> {
         }
     }
 
-    fn push(&mut self, cfg: &EncoderConfig, frame: &YuvFrame<'_>, pts: i64) -> Result<Vec<Packet>, EncodeError> {
+    fn push(&mut self, cfg: &EncoderConfig, frame: &YuvFrame<'_>, pts: i64, sei: Option<Vec<u8>>) -> Result<Vec<Packet>, EncodeError> {
         let src = self.source(frame)?;
         self.pts_log.push(pts);
-        self.pending.push_back(Pending { src, pts, idx: self.next_idx });
+        self.pending.push_back(Pending { src, pts, idx: self.next_idx, sei });
         self.next_idx += 1;
         self.drain(cfg, false)
     }
@@ -561,7 +583,7 @@ impl<S: Sample> State<S> {
             for (i, &(pos, kind)) in order.iter().enumerate() {
                 let kind = if first_idr { Kind::Idr } else { kind };
                 let Some(p) = group.get(pos) else { continue };
-                let packet = self.code_picture(cfg, &p.src, p.pts, p.idx, kind)?;
+                let packet = self.code_picture(cfg, &p.src, p.pts, p.idx, p.sei.as_deref(), kind)?;
                 self.held.push_back((self.coded, packet));
                 self.coded += 1;
                 let pend: Vec<i32> = order[i + 1..].iter().filter_map(|&(q, _)| group.get(q)).map(|q| (q.idx - self.idr_idx) as i32).collect();
@@ -615,7 +637,7 @@ impl<S: Sample> State<S> {
         out
     }
 
-    fn code_picture(&mut self, cfg: &EncoderConfig, src: &Source, pts: i64, idx: u64, kind: Kind) -> Result<Packet, EncodeError> {
+    fn code_picture(&mut self, cfg: &EncoderConfig, src: &Source, pts: i64, idx: u64, pic_sei: Option<&[u8]>, kind: Kind) -> Result<Packet, EncodeError> {
         let idr = kind == Kind::Idr;
         if idr {
             self.dpb.clear();
@@ -787,6 +809,9 @@ impl<S: Sample> State<S> {
             if let Some(s) = &self.sei {
                 nals.push(s);
             }
+        }
+        if let Some(s) = pic_sei {
+            nals.push(s);
         }
         nals.extend(slices.iter().map(|s| s.as_slice()));
         // decode it: the decoder's picture (deblocked) becomes the reference
