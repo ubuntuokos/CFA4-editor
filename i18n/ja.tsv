@@ -6975,3 +6975,20 @@
 	Note on Picture	画面にメモ
 	Click or drag on the Program monitor	プログラムモニターをクリックまたはドラッグしてください
 	Write a note for this spot…	この場所のメモを書く…
+	Save Grade as LUT…	グレードを LUT として保存…
+	Identity HaldCLUT…	ニュートラル HaldCLUT…
+	Import CDL…	CDL を読み込む…
+	Export CDL…	CDL を書き出す…
+	Save the clip's color effects as a .cube or .clf LUT	クリップのカラーエフェクトを .cube または .clf の LUT として保存します
+	LUT size	LUT サイズ
+	not a per-pixel color effect	ピクセル単位のカラーエフェクトではありません
+	masked effect	マスクされたエフェクト
+	keyframed: current frame value used	キーフレームあり: 現在のフレームの値を使用
+	HSL Denoise	HSL ノイズ除去
+	HSL Blur	HSL ブラー
+	HSL Show Mask	HSL マスク表示
+	{path}: grade saved as LUT	{path}: グレードを LUT として保存しました
+	Not in the LUT: {effect} ({reason})	LUT に含まれません: {effect} ({reason})
+	ASC CDL correction	ASC CDL 補正
+	LUT Library	LUT ライブラリ
+	User LUT folder	ユーザー LUT フォルダー

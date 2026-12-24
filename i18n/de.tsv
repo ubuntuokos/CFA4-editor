@@ -6987,3 +6987,20 @@
 	Note on Picture	Notiz im Bild
 	Click or drag on the Program monitor	In den Programmmonitor klicken oder darin ziehen
 	Write a note for this spot…	Notiz zu dieser Stelle schreiben…
+	Save Grade as LUT…	Grading als LUT speichern…
+	Identity HaldCLUT…	Neutrales HaldCLUT…
+	Import CDL…	CDL importieren…
+	Export CDL…	CDL exportieren…
+	Save the clip's color effects as a .cube or .clf LUT	Die Farbeffekte des Clips als .cube- oder .clf-LUT speichern
+	LUT size	LUT-Größe
+	not a per-pixel color effect	kein Farbeffekt pro Pixel
+	masked effect	maskierter Effekt
+	keyframed: current frame value used	mit Keyframes: Wert des aktuellen Bilds verwendet
+	HSL Denoise	HSL-Entrauschen
+	HSL Blur	HSL-Weichzeichnen
+	HSL Show Mask	HSL-Maskenanzeige
+	{path}: grade saved as LUT	{path}: Grading als LUT gespeichert
+	Not in the LUT: {effect} ({reason})	Nicht in der LUT: {effect} ({reason})
+	ASC CDL correction	ASC-CDL-Korrektur
+	LUT Library	LUT-Bibliothek
+	User LUT folder	Ordner für eigene LUTs

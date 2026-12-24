@@ -6911,3 +6911,20 @@ export.summary	Low	తక్కువ
 	Note on Picture	చిత్రంపై గమనిక
 	Click or drag on the Program monitor	ప్రోగ్రామ్ మానిటర్‌పై క్లిక్ చేయండి లేదా లాగండి
 	Write a note for this spot…	ఈ స్థలానికి ఒక గమనిక రాయండి…
+	Save Grade as LUT…	గ్రేడ్‌ను LUTగా సేవ్ చేయి…
+	Identity HaldCLUT…	తటస్థ HaldCLUT…
+	Import CDL…	CDL దిగుమతి చేయి…
+	Export CDL…	CDL ఎగుమతి చేయి…
+	Save the clip's color effects as a .cube or .clf LUT	క్లిప్ రంగు ప్రభావాలను .cube లేదా .clf LUTగా సేవ్ చేయి
+	LUT size	LUT పరిమాణం
+	not a per-pixel color effect	ప్రతి పిక్సెల్ రంగు ప్రభావం కాదు
+	masked effect	మాస్క్ ఉన్న ప్రభావం
+	keyframed: current frame value used	కీఫ్రేమ్‌లు ఉన్నాయి: ప్రస్తుత ఫ్రేమ్ విలువ వాడబడింది
+	HSL Denoise	HSL నాయిస్ తొలగింపు
+	HSL Blur	HSL బ్లర్
+	HSL Show Mask	HSL మాస్క్ చూపు
+	{path}: grade saved as LUT	{path}: గ్రేడ్ LUTగా సేవ్ అయింది
+	Not in the LUT: {effect} ({reason})	LUTలో లేదు: {effect} ({reason})
+	ASC CDL correction	ASC CDL సవరణ
+	LUT Library	LUT లైబ్రరీ
+	User LUT folder	వినియోగదారు LUT ఫోల్డర్

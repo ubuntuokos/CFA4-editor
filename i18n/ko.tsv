@@ -6960,3 +6960,20 @@
 	Note on Picture	화면에 메모
 	Click or drag on the Program monitor	프로그램 모니터를 클릭하거나 드래그하세요
 	Write a note for this spot…	이 위치에 대한 메모 작성…
+	Save Grade as LUT…	그레이드를 LUT로 저장…
+	Identity HaldCLUT…	중립 HaldCLUT…
+	Import CDL…	CDL 가져오기…
+	Export CDL…	CDL 내보내기…
+	Save the clip's color effects as a .cube or .clf LUT	클립의 색상 효과를 .cube 또는 .clf LUT로 저장
+	LUT size	LUT 크기
+	not a per-pixel color effect	픽셀 단위 색상 효과가 아님
+	masked effect	마스크가 적용된 효과
+	keyframed: current frame value used	키프레임 사용: 현재 프레임 값을 적용
+	HSL Denoise	HSL 노이즈 제거
+	HSL Blur	HSL 흐림
+	HSL Show Mask	HSL 마스크 표시
+	{path}: grade saved as LUT	{path}: 그레이드를 LUT로 저장했습니다
+	Not in the LUT: {effect} ({reason})	LUT에 포함되지 않음: {effect} ({reason})
+	ASC CDL correction	ASC CDL 보정
+	LUT Library	LUT 라이브러리
+	User LUT folder	사용자 LUT 폴더

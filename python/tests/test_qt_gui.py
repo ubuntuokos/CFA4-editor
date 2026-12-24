@@ -4946,6 +4946,44 @@ def test_lumetri_clf_profile_button_sends_lut_check_profile(app, monkeypatch):
     ]
 
 
+def test_lumetri_grade_buttons_and_user_lut_folder(app, monkeypatch):
+    """CFA4-PROFESSIONAL-COLOR-SUITE-001 C2: the grade buttons send ``lut.bakeGrade``,
+    ``lut.exportHald`` and ``cdl.export``, ``Import CDL…`` hands the file to the main window, and a
+    LUT of the user folder is applied by its path."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    imports: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    panel.cdl_import.connect(lambda path, clip: imports.append((path, clip)))
+    luts = {"input": [{"ref": "", "name": "None"}], "look": [], "folder": [{"path": "/luts/a.cube", "name": "a"}]}
+    panel.set_state({"clip": 7, "effect": 0, "params": {"input_lut": {"value": ""}}, "luts": luts})
+    combo = panel.combos["input_lut"]
+    panel._lut("input_lut", combo.findData("file:/luts/a.cube"))
+    saves = iter([("/tmp/g", "Common LUT Format (*.clf)"), ("", ""), ("/tmp/h", ""), ("/tmp/c.ccc", "")])
+    monkeypatch.setattr(lm.QFileDialog, "getSaveFileName", lambda *a, **k: next(saves))
+    monkeypatch.setattr(lm.QFileDialog, "getOpenFileName", lambda *a, **k: ("/tmp/in.cdl", ""))
+    monkeypatch.setattr(lm.QInputDialog, "getItem", lambda *a, **k: ("65", True))
+    for name in ("saveGrade", "saveGrade", "hald", "cdlExport", "cdlImport"):
+        panel.findChild(QtWidgets.QPushButton, f"lumetri.{name}").click()
+    assert sent == [
+        ("lumetri.setInputLut", {"clip": 7, "path": "/luts/a.cube"}),
+        ("lut.bakeGrade", {"clip": 7, "path": "/tmp/g.clf", "size": 65}),
+        ("lut.exportHald", {"path": "/tmp/h.png"}),
+        ("cdl.export", {"clip": 7, "path": "/tmp/c.ccc"}),
+    ]
+    assert imports == [("/tmp/in.cdl", 7)]
+
+
+def test_bake_lines_name_the_file_and_what_is_left_out():
+    from cfa4_qt.main_window import bake_lines
+
+    lines = bake_lines({"path": "a.cube", "skipped": [{"effect": "lumetri", "reason": "vignette"}, 3]})
+    assert lines == ["a.cube: grade saved as LUT", "Not in the LUT: lumetri (Vignette)"]
+    assert bake_lines({"path": "b.clf", "skipped": []}) == ["b.clf: grade saved as LUT"]
+
+
 def test_profile_check_lines_say_the_verdict_and_every_finding():
     from cfa4_qt.main_window import profile_check_lines
 

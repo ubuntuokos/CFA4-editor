@@ -252,11 +252,13 @@ pub struct ColorPrefs {
     pub extended_dynamic_range: bool,
     /// HDR Graphics White (nits): `100` | `203` | `300`.
     pub hdr_graphics_white: String,
+    /// Folder whose LUTs every project offers (C2); empty = none.
+    pub lut_folder: String,
 }
 
 impl Default for ColorPrefs {
     fn default() -> Self {
-        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into() }
+        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into(), lut_folder: String::new() }
     }
 }
 
@@ -1666,6 +1668,7 @@ static CATEGORIES: &[Category] = &[
                     f("color.hdrGraphicsWhite", "HDR Graphics White (Nits)", Kind::Choice(HDR_WHITE), false),
                 ],
             ),
+            Row::Group("LUT Library", &[f("color.lutFolder", "User LUT folder", Kind::Path, true)]),
             Row::Note("For color management parameters, go to the Settings tab in the Lumetri Color panel."),
         ],
     },

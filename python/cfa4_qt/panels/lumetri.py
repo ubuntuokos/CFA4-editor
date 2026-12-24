@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
     QFileDialog,
     QFormLayout,
     QFrame,
+    QGridLayout,
     QHBoxLayout,
     QInputDialog,
     QLabel,
@@ -560,6 +561,8 @@ class SectionHeader(QWidget):
 
 class LumetriColorPanel(QWidget):
     command = Signal(str, dict)
+    cdl_import = Signal(str, int)  # file, clip: the main window asks which correction when needed
+    refresh_wanted = Signal()  # the user LUT folder is still being read
     eyedropper_armed = Signal(object)  # the White Balance Selector's target (effects.eyedropper) or None
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -579,6 +582,8 @@ class LumetriColorPanel(QWidget):
         self._send_timer = QTimer(self, singleShot=True, interval=SEND_DELAY_MS)
         self._send_timer.timeout.connect(self.flush)
         self._last_send = QElapsedTimer()
+        self._folder_timer = QTimer(self, singleShot=True, interval=500)
+        self._folder_timer.timeout.connect(self.refresh_wanted)
 
         self.header = QWidget(self)
         hl = QHBoxLayout(self.header)
@@ -594,6 +599,22 @@ class LumetriColorPanel(QWidget):
         self.fx.clicked.connect(self._toggle_fx)
         hl.addWidget(self.title, 1)
         hl.addWidget(self.fx)
+        self.grade_row = QWidget(self)
+        gl = QGridLayout(self.grade_row)
+        gl.setContentsMargins(12, 0, 12, 4)
+        grade_buttons = (
+            ("saveGrade", N_("Save Grade as LUT…"), self._save_grade),
+            ("hald", N_("Identity HaldCLUT…"), self._export_hald),
+            ("cdlImport", N_("Import CDL…"), self._import_cdl),
+            ("cdlExport", N_("Export CDL…"), self._export_cdl),
+        )
+        for n, (name, label, slot) in enumerate(grade_buttons):
+            button = QPushButton(tr(label), self.grade_row)
+            button.setObjectName(f"lumetri.{name}")
+            button.clicked.connect(lambda _c=False, f=slot: f())
+            gl.addWidget(button, n // 2, n % 2)
+            if name == "saveGrade":
+                button.setToolTip(tr("Save the clip's color effects as a .cube or .clf LUT"))
         self.placeholder = QLabel(tr("(no clip selected)"), self)
         self.placeholder.setObjectName("lumetri.placeholder")
         self.placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -612,6 +633,7 @@ class LumetriColorPanel(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.header)
+        layout.addWidget(self.grade_row)
         layout.addWidget(self.placeholder, 1)
         add_row = QHBoxLayout()
         add_row.setContentsMargins(scale.px(12), scale.px(8), scale.px(12), scale.px(8))
@@ -901,6 +923,7 @@ class LumetriColorPanel(QWidget):
         has_fx = has_clip and self.effect is not None
         self.placeholder.setVisible(not has_clip)
         self.header.setVisible(has_clip)
+        self.grade_row.setVisible(has_clip)
         self.add_button.setVisible(has_clip and not has_fx)
         self.scroll.setVisible(has_fx)
         self.fx.setVisible(has_fx)
@@ -921,8 +944,15 @@ class LumetriColorPanel(QWidget):
             if not combo.view().isVisible():
                 combo.setCurrentIndex(max(0, min(combo.count() - 1, int(finite((self.params.get(key) or {}).get("value"))))))
         luts = data.get("luts") if isinstance(data.get("luts"), dict) else {}
+        folder = [
+            {"ref": f"file:{e.get('path')}", "name": e.get("name")}
+            for e in luts.get("folder") or []
+            if isinstance(e, dict) and e.get("path")
+        ]
         for key, menu in (("input_lut", "input"), ("look_lut", "look")):
-            self._fill_lut(key, [e for e in luts.get(menu) or [] if isinstance(e, dict)])
+            self._fill_lut(key, [e for e in luts.get(menu) or [] if isinstance(e, dict)] + folder)
+        if luts.get("scanning"):
+            self._folder_timer.start()
         self.lut_spaces = [s for s in luts.get("spaces") or [] if isinstance(s, dict)]
         self._show_lut_warnings(data.get("warnings"))
         pid, color = CHANNELS[self.channel]
@@ -1038,13 +1068,16 @@ class LumetriColorPanel(QWidget):
         if self.clip_id is None:
             return
         if ref == "__browse__":
-            path, _f = QFileDialog.getOpenFileName(self, tr("LUT"), "", "LUT (*.cube *.3dl *.clf)")
+            path, _f = QFileDialog.getOpenFileName(self, tr("LUT"), "", "LUT (*.cube *.3dl *.clf *.png)")
             clip = self.clip_id
             info = self._ask_lut_info() if path else None
             if info is not None:
                 self.send(cmd, {"clip": clip, "path": path, **info})
             else:
                 self.set_state(self.data)
+            return
+        if isinstance(ref, str) and ref.startswith("file:"):
+            self.send(cmd, {"clip": self.clip_id, "path": ref.removeprefix("file:")})
             return
         if isinstance(ref, str) and ref != str((self.params.get(key) or {}).get("value") or ""):
             self.send(cmd, {"clip": self.clip_id, "lut": ref})
@@ -1112,6 +1145,60 @@ class LumetriColorPanel(QWidget):
         else:
             path = f"{path}.{fmt}"
         self.send("lut.export", {"lut": ref, "path": path, "format": fmt})
+
+    def _save_path(self, title: str, filters: dict[str, str]) -> str:
+        """Asks for a file to write; a name without one of the extensions gets the chosen filter's."""
+        path, chosen = QFileDialog.getSaveFileName(self, title, "", ";;".join(filters))
+        if not path:
+            return ""
+        ext = path.rsplit(".", 1)[-1].lower() if "." in path.rsplit("/", 1)[-1] else ""
+        return path if ext in filters.values() else f"{path}.{filters.get(chosen) or next(iter(filters.values()))}"
+
+    def _save_grade(self) -> None:
+        """``lut.bakeGrade``: the clip's per-pixel colour effects as a LUT file."""
+        clip = self.clip_id
+        if clip is None:
+            return
+        self.flush()
+        filters = {f"{tr('Cube LUT')} (*.cube)": "cube", f"{tr('Common LUT Format')} (*.clf)": "clf"}
+        path = self._save_path(tr("Save Grade as LUT…"), filters)
+        if not path:
+            return
+        size, ok = QInputDialog.getItem(self, tr("Save Grade as LUT…"), tr("LUT size"), ["33", "65"], 0, False)
+        if not ok:
+            return
+        params: dict[str, Any] = {"clip": clip, "path": path, "size": int(size)}
+        if self.playhead is not None:
+            params["time"] = self.playhead
+        self.send("lut.bakeGrade", params)
+
+    def _export_hald(self) -> None:
+        """``lut.exportHald``: the identity picture to grade in another program."""
+        path = self._save_path(tr("Identity HaldCLUT…"), {"PNG (*.png)": "png"})
+        if path:
+            self.send("lut.exportHald", {"path": path})
+
+    def _import_cdl(self) -> None:
+        clip = self.clip_id
+        if clip is None:
+            return
+        path, _f = QFileDialog.getOpenFileName(self, tr("Import CDL…"), "", "ASC CDL (*.cc *.ccc *.cdl)")
+        if path:
+            self.flush()
+            self.cdl_import.emit(path, clip)
+
+    def _export_cdl(self) -> None:
+        clip = self.clip_id
+        if clip is None:
+            return
+        filters = {"ASC CDL (*.cc)": "cc", "ASC CCC (*.ccc)": "ccc", "ASC CDL list (*.cdl)": "cdl"}
+        path = self._save_path(tr("Export CDL…"), filters)
+        if not path:
+            return
+        params: dict[str, Any] = {"clip": clip, "path": path}
+        if self.playhead is not None:
+            params["time"] = self.playhead
+        self.send("cdl.export", params)
 
     def _check_clf_profile(self) -> None:
         """``lut.checkProfile``: asks for a CLF file and a profile (or the one the file declares); the

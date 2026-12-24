@@ -6976,3 +6976,20 @@
 	Note on Picture	Nota na imagem
 	Click or drag on the Program monitor	Clique ou arraste no monitor de programa
 	Write a note for this spot…	Escreva uma nota para este ponto…
+	Save Grade as LUT…	Salvar correção como LUT…
+	Identity HaldCLUT…	HaldCLUT neutro…
+	Import CDL…	Importar CDL…
+	Export CDL…	Exportar CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Salva os efeitos de cor do clipe como LUT .cube ou .clf
+	LUT size	Tamanho da LUT
+	not a per-pixel color effect	não é um efeito de cor por pixel
+	masked effect	efeito com máscara
+	keyframed: current frame value used	com quadros-chave: usado o valor do quadro atual
+	HSL Denoise	Redução de ruído HSL
+	HSL Blur	Desfoque HSL
+	HSL Show Mask	Exibição da máscara HSL
+	{path}: grade saved as LUT	{path}: correção salva como LUT
+	Not in the LUT: {effect} ({reason})	Fora da LUT: {effect} ({reason})
+	ASC CDL correction	Correção ASC CDL
+	LUT Library	Biblioteca de LUTs
+	User LUT folder	Pasta de LUTs do usuário

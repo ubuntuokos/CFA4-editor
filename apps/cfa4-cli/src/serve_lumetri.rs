@@ -126,7 +126,9 @@ pub fn inspect(s: &Session, p: &Value) -> Result<Value, String> {
     out["end"] = json!(it.end().0);
     out["params"] = Value::Object(params);
     let spaces: Vec<Value> = cfa4_render::luts::spaces().map(|(id, label)| json!({"id": id, "label": label})).collect();
-    out["luts"] = json!({"input": input, "look": look, "spaces": spaces});
+    let (user, scanning) = cfa4_engine::grade_exchange::user_luts(s);
+    let user: Vec<Value> = user.iter().map(|(path, name)| json!({"path": path, "name": name})).collect();
+    out["luts"] = json!({"input": input, "look": look, "spaces": spaces, "folder": user, "scanning": scanning});
     out["warnings"] = cfa4_render::luts::check_clip(&s.project, seq, it)
         .iter()
         .map(|w| json!({"slot": w.slot, "code": w.code.id(), "lutSpace": w.lut_space.label(), "signalSpace": w.signal_space.label()}))

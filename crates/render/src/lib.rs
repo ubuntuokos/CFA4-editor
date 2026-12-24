@@ -12,6 +12,7 @@
 pub mod assist;
 pub mod audio;
 pub mod audio_fx;
+pub mod bake;
 pub mod blend;
 pub mod camera_path;
 pub mod camera_smooth;

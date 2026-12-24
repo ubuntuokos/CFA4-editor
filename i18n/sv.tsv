@@ -6968,3 +6968,20 @@ export.summary	Low	låg
 	Note on Picture	Anteckning i bilden
 	Click or drag on the Program monitor	Klicka eller dra i programmonitorn
 	Write a note for this spot…	Skriv en anteckning för den här platsen…
+	Save Grade as LUT…	Spara färggradering som LUT…
+	Identity HaldCLUT…	Neutral HaldCLUT…
+	Import CDL…	Importera CDL…
+	Export CDL…	Exportera CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Spara klippets färgeffekter som en .cube- eller .clf-LUT
+	LUT size	LUT-storlek
+	not a per-pixel color effect	inte en färgeffekt per pixel
+	masked effect	maskerad effekt
+	keyframed: current frame value used	med nyckelbildrutor: värdet för aktuell bildruta används
+	HSL Denoise	HSL-brusreducering
+	HSL Blur	HSL-oskärpa
+	HSL Show Mask	HSL-maskvisning
+	{path}: grade saved as LUT	{path}: graderingen sparad som LUT
+	Not in the LUT: {effect} ({reason})	Inte med i LUT: {effect} ({reason})
+	ASC CDL correction	ASC CDL-korrigering
+	LUT Library	LUT-bibliotek
+	User LUT folder	Mapp för egna LUT:ar

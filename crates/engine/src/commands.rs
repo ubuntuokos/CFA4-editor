@@ -4207,6 +4207,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::plan::commands());
     v.extend(crate::tacks::commands());
     v.extend(crate::color::commands());
+    v.extend(crate::grade_exchange::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
     v.extend(crate::graphic_merge::commands());

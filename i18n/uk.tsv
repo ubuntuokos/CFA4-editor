@@ -6949,3 +6949,20 @@
 	Note on Picture	Нотатка на зображенні
 	Click or drag on the Program monitor	Клацніть або протягніть на програмному моніторі
 	Write a note for this spot…	Напишіть нотатку для цього місця…
+	Save Grade as LUT…	Зберегти корекцію кольору як LUT…
+	Identity HaldCLUT…	Нейтральний HaldCLUT…
+	Import CDL…	Імпорт CDL…
+	Export CDL…	Експорт CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Зберегти колірні ефекти кліпу як LUT .cube або .clf
+	LUT size	Розмір LUT
+	not a per-pixel color effect	не є попіксельним колірним ефектом
+	masked effect	ефект із маскою
+	keyframed: current frame value used	з ключовими кадрами: взято значення поточного кадру
+	HSL Denoise	Шумозаглушення HSL
+	HSL Blur	Розмиття HSL
+	HSL Show Mask	Показ маски HSL
+	{path}: grade saved as LUT	{path}: корекцію збережено як LUT
+	Not in the LUT: {effect} ({reason})	Не ввійшло в LUT: {effect} ({reason})
+	ASC CDL correction	Корекція ASC CDL
+	LUT Library	Бібліотека LUT
+	User LUT folder	Тека LUT користувача

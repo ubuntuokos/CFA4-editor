@@ -6974,3 +6974,20 @@
 	Note on Picture	Catatan pada Gambar
 	Click or drag on the Program monitor	Klik atau seret di monitor Program
 	Write a note for this spot…	Tulis catatan untuk titik ini…
+	Save Grade as LUT…	Simpan grading sebagai LUT…
+	Identity HaldCLUT…	HaldCLUT netral…
+	Import CDL…	Impor CDL…
+	Export CDL…	Ekspor CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Simpan efek warna klip sebagai LUT .cube atau .clf
+	LUT size	Ukuran LUT
+	not a per-pixel color effect	bukan efek warna per piksel
+	masked effect	efek bermasker
+	keyframed: current frame value used	memakai keyframe: nilai bingkai saat ini digunakan
+	HSL Denoise	Pengurang derau HSL
+	HSL Blur	Buram HSL
+	HSL Show Mask	Tampilan masker HSL
+	{path}: grade saved as LUT	{path}: grading disimpan sebagai LUT
+	Not in the LUT: {effect} ({reason})	Tidak ada di LUT: {effect} ({reason})
+	ASC CDL correction	Koreksi ASC CDL
+	LUT Library	Pustaka LUT
+	User LUT folder	Folder LUT pengguna

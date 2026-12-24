@@ -6969,3 +6969,20 @@ export.summary	Low	žema
 	Note on Picture	Pastaba vaizde
 	Click or drag on the Program monitor	Spustelėkite arba vilkite programos monitoriuje
 	Write a note for this spot…	Parašykite pastabą šiai vietai…
+	Save Grade as LUT…	Išsaugoti spalvų korekciją kaip LUT…
+	Identity HaldCLUT…	Neutralus HaldCLUT…
+	Import CDL…	Importuoti CDL…
+	Export CDL…	Eksportuoti CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Išsaugoti klipo spalvų efektus kaip .cube arba .clf LUT
+	LUT size	LUT dydis
+	not a per-pixel color effect	ne pikselinis spalvų efektas
+	masked effect	efektas su kauke
+	keyframed: current frame value used	su raktiniais kadrais: naudota dabartinio kadro reikšmė
+	HSL Denoise	HSL triukšmo mažinimas
+	HSL Blur	HSL suliejimas
+	HSL Show Mask	HSL kaukės rodymas
+	{path}: grade saved as LUT	{path}: korekcija išsaugota kaip LUT
+	Not in the LUT: {effect} ({reason})	Nėra LUT: {effect} ({reason})
+	ASC CDL correction	ASC CDL korekcija
+	LUT Library	LUT biblioteka
+	User LUT folder	Naudotojo LUT aplankas

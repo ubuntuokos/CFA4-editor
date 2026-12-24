@@ -6968,3 +6968,20 @@ export.summary	Low	niska
 	Note on Picture	Bilješka na slici
 	Click or drag on the Program monitor	Kliknite ili povucite na programskom monitoru
 	Write a note for this spot…	Napišite bilješku za ovo mjesto…
+	Save Grade as LUT…	Spremi korekciju boje kao LUT…
+	Identity HaldCLUT…	Neutralni HaldCLUT…
+	Import CDL…	Uvezi CDL…
+	Export CDL…	Izvezi CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Spremi efekte boje isječka kao LUT .cube ili .clf
+	LUT size	Veličina LUT-a
+	not a per-pixel color effect	nije efekt boje po pikselu
+	masked effect	efekt s maskom
+	keyframed: current frame value used	s ključnim sličicama: korištena je vrijednost trenutne sličice
+	HSL Denoise	HSL uklanjanje šuma
+	HSL Blur	HSL zamućenje
+	HSL Show Mask	HSL prikaz maske
+	{path}: grade saved as LUT	{path}: korekcija spremljena kao LUT
+	Not in the LUT: {effect} ({reason})	Nije u LUT-u: {effect} ({reason})
+	ASC CDL correction	ASC CDL korekcija
+	LUT Library	Zbirka LUT-ova
+	User LUT folder	Mapa korisničkih LUT-ova

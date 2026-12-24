@@ -6966,3 +6966,20 @@ export.summary	Low	nízká
 	Note on Picture	Poznámka do obrazu
 	Click or drag on the Program monitor	Klikněte nebo táhněte v programovém monitoru
 	Write a note for this spot…	Napište poznámku k tomuto místu…
+	Save Grade as LUT…	Uložit korekci jako LUT…
+	Identity HaldCLUT…	Neutrální HaldCLUT…
+	Import CDL…	Importovat CDL…
+	Export CDL…	Exportovat CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Uloží barevné efekty klipu jako LUT .cube nebo .clf
+	LUT size	Velikost LUT
+	not a per-pixel color effect	není to barevný efekt po pixelech
+	masked effect	maskovaný efekt
+	keyframed: current frame value used	klíčované: použita hodnota aktuálního snímku
+	HSL Denoise	HSL redukce šumu
+	HSL Blur	HSL rozostření
+	HSL Show Mask	HSL zobrazení masky
+	{path}: grade saved as LUT	{path}: korekce uložena jako LUT
+	Not in the LUT: {effect} ({reason})	Není v LUT: {effect} ({reason})
+	ASC CDL correction	Korekce ASC CDL
+	LUT Library	Knihovna LUT
+	User LUT folder	Složka uživatelských LUT

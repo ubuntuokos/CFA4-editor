@@ -6968,3 +6968,20 @@ export.summary	Low	төмен
 	Note on Picture	Кескінге жазба
 	Click or drag on the Program monitor	Бағдарлама мониторында басыңыз немесе сүйреңіз
 	Write a note for this spot…	Осы орынға жазба жазыңыз…
+	Save Grade as LUT…	Түс түзетуін LUT ретінде сақтау…
+	Identity HaldCLUT…	Бейтарап HaldCLUT…
+	Import CDL…	CDL импорттау…
+	Export CDL…	CDL экспорттау…
+	Save the clip's color effects as a .cube or .clf LUT	Клиптің түс эффектілерін .cube немесе .clf LUT ретінде сақтау
+	LUT size	LUT өлшемі
+	not a per-pixel color effect	пиксельдік түс эффектісі емес
+	masked effect	маскалы эффект
+	keyframed: current frame value used	негізгі кадрлы: ағымдағы кадрдың мәні алынды
+	HSL Denoise	HSL шуды жою
+	HSL Blur	HSL бұлыңғырлау
+	HSL Show Mask	HSL масканы көрсету
+	{path}: grade saved as LUT	{path}: түзету LUT ретінде сақталды
+	Not in the LUT: {effect} ({reason})	LUT құрамында жоқ: {effect} ({reason})
+	ASC CDL correction	ASC CDL түзетуі
+	LUT Library	LUT кітапханасы
+	User LUT folder	Пайдаланушы LUT қалтасы

@@ -6976,3 +6976,20 @@
 	Note on Picture	Nota en la imagen
 	Click or drag on the Program monitor	Haz clic o arrastra en el monitor de programa
 	Write a note for this spot…	Escribe una nota para este punto…
+	Save Grade as LUT…	Guardar etalonaje como LUT…
+	Identity HaldCLUT…	HaldCLUT neutro…
+	Import CDL…	Importar CDL…
+	Export CDL…	Exportar CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Guarda los efectos de color del clip como LUT .cube o .clf
+	LUT size	Tamaño de la LUT
+	not a per-pixel color effect	no es un efecto de color por píxel
+	masked effect	efecto con máscara
+	keyframed: current frame value used	con fotogramas clave: se usa el valor del fotograma actual
+	HSL Denoise	Reducción de ruido HSL
+	HSL Blur	Desenfoque HSL
+	HSL Show Mask	Ver máscara HSL
+	{path}: grade saved as LUT	{path}: etalonaje guardado como LUT
+	Not in the LUT: {effect} ({reason})	No incluido en la LUT: {effect} ({reason})
+	ASC CDL correction	Corrección ASC CDL
+	LUT Library	Biblioteca de LUT
+	User LUT folder	Carpeta de LUT del usuario
