@@ -6746,3 +6746,7 @@
 # CFA4-DIGITAL-DRAWING-001 D2: live pen test
 	Draw here with the pen to test it.	Малюйте тут пером, щоб перевірити його.
 	Copy the report	Копіювати звіт
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ручне налаштування. CFA4 не виконує жодної з цих команд.
+	Install preview (not run)	Попередній перегляд встановлення (не виконується)
+	Undo preview (not run)	Попередній перегляд скасування (не виконується)

@@ -6997,3 +6997,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 # CFA4-DIGITAL-DRAWING-001 D2: live pen test
 	Draw here with the pen to test it.	A kipróbáláshoz rajzoljon ide a tollal.
 	Copy the report	Jelentés másolása
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Kézi beállítás. A CFA4 ezen parancsok egyikét sem futtatja.
+	Install preview (not run)	Telepítési előnézet (nem fut le)
+	Undo preview (not run)	Visszavonási előnézet (nem fut le)

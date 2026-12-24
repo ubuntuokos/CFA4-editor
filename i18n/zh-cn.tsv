@@ -6743,3 +6743,7 @@
 # CFA4-DIGITAL-DRAWING-001 D2: live pen test
 	Draw here with the pen to test it.	请用笔在此处书写以进行测试。
 	Copy the report	复制报告
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	手动设置。CFA4 不会运行其中任何命令。
+	Install preview (not run)	安装预览（不会运行）
+	Undo preview (not run)	撤销预览（不会运行）

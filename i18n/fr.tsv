@@ -6768,3 +6768,7 @@
 # CFA4-DIGITAL-DRAWING-001 D2: live pen test
 	Draw here with the pen to test it.	Dessinez ici avec le stylet pour le tester.
 	Copy the report	Copier le rapport
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Configuration manuelle. CFA4 n'exécute aucune de ces commandes.
+	Install preview (not run)	Aperçu de l'installation (non exécuté)
+	Undo preview (not run)	Aperçu de l'annulation (non exécuté)

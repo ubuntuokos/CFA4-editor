@@ -6772,3 +6772,7 @@
 # CFA4-DIGITAL-DRAWING-001 D2: live pen test
 	Draw here with the pen to test it.	ペンでここに描いてテストします。
 	Copy the report	レポートをコピー
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	手動設定です。CFA4 はこれらのコマンドを一切実行しません。
+	Install preview (not run)	インストールのプレビュー（実行されません）
+	Undo preview (not run)	元に戻す手順のプレビュー（実行されません）

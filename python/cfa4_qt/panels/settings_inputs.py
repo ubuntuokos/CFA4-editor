@@ -282,7 +282,33 @@ class TabletPages(QObject):
         col.addWidget(label(box, tr("Driver research catalog"), bold=True))
         rows = [(str(e.get("name", "")), driver_summary(e)) for e in entries]
         col.addWidget(rows_widget(box, rows, "settings.tablets.drivers"))
+        manual = manual_rows(entries)
+        if manual:
+            col.addWidget(label(box, tr("Manual setup. CFA4 runs none of these commands."), bold=True))
+            col.addWidget(rows_widget(box, manual, "settings.tablets.drivers.manual"))
         return box
+
+
+_PACKAGE = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,63}$")
+
+
+def manual_rows(entries: list[dict[str, Any]]) -> list[tuple[str, str]]:
+    """The D6 guide (plan 8, D6): per component its sources and, only when the catalog names an Ubuntu
+    package, the install and undo commands as text. Nothing is run; a component without a package gets no
+    command (none is invented), and a package name that is not a plain Debian name is left out."""
+    rows: list[tuple[str, str]] = []
+    for e in entries:
+        name = str(e.get("name", ""))
+        srcs = e.get("sources")
+        urls = [str(x["url"]) for x in srcs if isinstance(x, dict) and isinstance(x.get("url"), str)] if isinstance(srcs, list) else []
+        if urls:
+            rows.append((f"{name} · {tr('Source')}", "  ".join(urls)))
+        pkg = e.get("ubuntuPackage")
+        pname = pkg.get("name") if isinstance(pkg, dict) else None
+        if isinstance(pname, str) and _PACKAGE.match(pname):
+            rows.append((f"{name} · {tr('Install preview (not run)')}", f"sudo apt install {pname}"))
+            rows.append((f"{name} · {tr('Undo preview (not run)')}", f"sudo apt remove {pname}"))
+    return rows
 
 
 def driver_summary(e: dict[str, Any]) -> str:

@@ -6765,3 +6765,7 @@ export.summary	Low	χαμηλή
 # CFA4-DIGITAL-DRAWING-001 D2: live pen test
 	Draw here with the pen to test it.	Σχεδιάστε εδώ με τη γραφίδα για δοκιμή.
 	Copy the report	Αντιγραφή της αναφοράς
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Μη αυτόματη ρύθμιση. Το CFA4 δεν εκτελεί καμία από αυτές τις εντολές.
+	Install preview (not run)	Προεπισκόπηση εγκατάστασης (δεν εκτελείται)
+	Undo preview (not run)	Προεπισκόπηση αναίρεσης (δεν εκτελείται)
