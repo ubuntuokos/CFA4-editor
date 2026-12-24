@@ -36,6 +36,7 @@ pub mod plane;
 pub mod preview;
 pub mod remix;
 pub mod scene;
+mod stretch;
 pub mod subspace;
 pub mod template;
 pub mod track;

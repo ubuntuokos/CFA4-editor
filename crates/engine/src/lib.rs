@@ -9,6 +9,8 @@
 //! thanks to structural sharing: the tracks of a sequence and the clips of a track are
 //! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
+// `sequence.inspect` builds a clip's JSON with one `json!` call, past the default limit
+#![recursion_limit = "256"]
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;

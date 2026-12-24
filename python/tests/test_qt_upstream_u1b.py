@@ -11,6 +11,7 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 pytest.importorskip("PySide6.QtWidgets")
 
+from cfa4_qt.panels.clip_dialogs import finish
 from cfa4_qt.panels.project import BinView
 from cfa4_qt.panels.timeline import Row, TimelineCanvas
 
@@ -41,3 +42,9 @@ def test_footer_buttons_follow_the_selection(items: list[int], bin_id: int | Non
     BinView.update_footer(view)
     assert buttons["clip.automateToSequence"].enabled is automate
     assert buttons["project.delete"].enabled is clear
+
+
+def test_untouched_maintain_pitch_is_not_sent() -> None:
+    info = {"maintainPitch": False}
+    assert "maintainPitch" not in finish("clip.speedDuration", {"speed": 150, "maintainPitch": False}, info)
+    assert finish("clip.speedDuration", {"maintainPitch": True}, info)["maintainPitch"] is True
