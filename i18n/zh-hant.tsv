@@ -6690,3 +6690,6 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	Stopped with the engine	已隨引擎一起停止
+	No finished tasks yet.	尚無已結束的工作。
+	{n} unreadable records left out	已略過 {n} 筆無法讀取的紀錄

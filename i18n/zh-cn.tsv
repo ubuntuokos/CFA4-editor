@@ -6671,3 +6671,6 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
 	Analyzing audio…	正在分析音频…
+	Stopped with the engine	已随引擎一起停止
+	No finished tasks yet.	还没有已结束的任务。
+	{n} unreadable records left out	已略过 {n} 条无法读取的记录

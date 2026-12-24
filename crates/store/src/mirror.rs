@@ -12,7 +12,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, SyncSender, TryRecvError, sync
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use cfa4_tasks::{Task, TaskJournal};
+use cfa4_tasks::{Note, Task, TaskJournal};
 use serde_json::Value;
 
 use crate::tasks::state_name;
@@ -180,8 +180,15 @@ impl SessionMirror {
 }
 
 impl TaskJournal for SessionMirror {
-    fn record(&mut self, task: &Task) {
-        let Ok(doc) = serde_json::to_value(task) else { return };
+    fn record(&mut self, task: &Task, note: Note<'_>) {
+        let Ok(mut doc) = serde_json::to_value(task) else { return };
+        if let Some(fields) = doc.as_object_mut() {
+            for (key, value) in [("label", note.label), ("error", note.error)] {
+                if let Some(v) = value {
+                    fields.insert(key.to_owned(), Value::from(v));
+                }
+            }
+        }
         if self.tx.try_send((task.id.clone(), state_name(task.state), task.version, doc)).is_err() && self.dropped.fetch_add(1, Ordering::Relaxed) == 0 {
             log::warn!("task mirror: the database writer is behind; changes are dropped until it catches up");
         }

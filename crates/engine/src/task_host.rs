@@ -25,7 +25,8 @@ use cfa4_tasks::budget::{Budget, BudgetSettings};
 use cfa4_tasks::manager::{Class, Denied, Request, WaitReason};
 use cfa4_tasks::queue::class_rank;
 use cfa4_tasks::{
-    Manager, MissedStart, Monitor, NewTask, Priority, Queue, QueueBackend, QueueConfig, QueueEvent, Snapshot, StartMode, State, Task, TaskJournal,
+    Manager, MissedStart, Monitor, NewTask, Note, Priority, Queue, QueueBackend, QueueConfig, QueueEvent, Snapshot, StartMode, State, Task, TaskHistory,
+    TaskJournal,
 };
 
 /// Reads the machine's resources (tests install a fixed one).
@@ -68,6 +69,10 @@ pub struct TaskHost {
     next: u64,
     /// What each task is, as the user knows it (the job's or the export's name).
     labels: std::collections::HashMap<String, String>,
+    /// Why a failed task failed.
+    errors: std::collections::HashMap<String, String>,
+    /// The ended tasks of earlier sessions (`tasks.history`), injected by the application.
+    history: Option<Arc<dyn TaskHistory>>,
     /// Where changes are written behind, and what it was last told per task (version, state).
     journal: Option<Box<dyn TaskJournal>>,
     journaled: std::collections::HashMap<String, (u64, State)>,
@@ -86,6 +91,8 @@ pub struct Preview {
 
 /// Longest label kept (labels come from file and sequence names).
 const MAX_LABEL: usize = 200;
+/// Longest error message kept in the task record.
+const MAX_ERROR: usize = 500;
 
 impl Default for TaskHost {
     fn default() -> Self {
@@ -147,6 +154,8 @@ impl TaskHost {
             sampled: None,
             next: 0,
             labels: std::collections::HashMap::new(),
+            errors: std::collections::HashMap::new(),
+            history: None,
             journal: None,
             journaled: std::collections::HashMap::new(),
         }
@@ -158,6 +167,15 @@ impl TaskHost {
         self.journal = Some(journal);
         self.journaled.clear();
         self.sync_journal();
+    }
+
+    /// Where `tasks.history` reads from.
+    pub fn set_history(&mut self, history: Arc<dyn TaskHistory>) {
+        self.history = Some(history);
+    }
+
+    pub fn history(&self) -> Option<&dyn TaskHistory> {
+        self.history.as_deref()
     }
 
     /// Hand the journal the tasks that changed since it was last told.
@@ -178,7 +196,8 @@ impl TaskHost {
                 continue;
             }
             self.journaled.insert(t.id.clone(), now);
-            if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| journal.record(t))).is_err() {
+            let note = Note { label: self.labels.get(&t.id).map(String::as_str), error: self.errors.get(&t.id).map(String::as_str) };
+            if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| journal.record(t, note))).is_err() {
                 broken = true;
                 break;
             }
@@ -261,7 +280,12 @@ impl TaskHost {
     /// Name task `id` for the user (shown by `tasks.list`).
     pub fn set_label(&mut self, id: &str, label: &str) {
         let label: String = label.chars().take(MAX_LABEL).collect();
-        self.labels.insert(id.to_owned(), label);
+        if self.labels.get(id) != Some(&label) {
+            self.labels.insert(id.to_owned(), label);
+            // the record must name it even if the process dies before its next change
+            self.journaled.remove(id);
+            self.sync_journal();
+        }
     }
 
     /// Would a media task asking for `ram_bytes` and `cpu_milli` start now? Nothing is submitted or
@@ -360,7 +384,16 @@ impl TaskHost {
         let _ = self.queue.prune(now.saturating_sub(KEEP_FINISHED_MS));
         let present: std::collections::HashSet<String> = self.all().into_iter().map(|t| t.id).collect();
         self.labels.retain(|id, _| present.contains(id));
+        self.errors.retain(|id, _| present.contains(id));
         events
+    }
+
+    /// [`TaskHost::end`] for failed work, keeping `error` in the task record.
+    pub fn fail(&mut self, id: &str, error: &str) {
+        if self.get(id).is_some_and(|t| !t.state.is_terminal()) {
+            self.errors.insert(id.to_owned(), error.chars().take(MAX_ERROR).collect());
+        }
+        self.end(id, Outcome::Failed);
     }
 
     /// The work of `id` ended: release its resources. Unknown ids are ignored.
@@ -607,7 +640,7 @@ mod tests {
     struct Recorded(Arc<std::sync::Mutex<Vec<(String, State, u64)>>>);
 
     impl TaskJournal for Recorded {
-        fn record(&mut self, task: &cfa4_tasks::Task) {
+        fn record(&mut self, task: &cfa4_tasks::Task, _: cfa4_tasks::Note<'_>) {
             self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push((task.id.clone(), task.state, task.version));
         }
     }
@@ -649,7 +682,7 @@ mod tests {
     fn a_journal_that_panics_is_dropped_and_the_queue_goes_on() {
         struct Broken;
         impl TaskJournal for Broken {
-            fn record(&mut self, _: &cfa4_tasks::Task) {
+            fn record(&mut self, _: &cfa4_tasks::Task, _: cfa4_tasks::Note<'_>) {
                 std::panic::resume_unwind(Box::new("journal down"));
             }
         }

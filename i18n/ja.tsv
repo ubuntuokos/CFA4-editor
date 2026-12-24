@@ -6700,3 +6700,6 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	Stopped with the engine	エンジンと一緒に停止しました
+	No finished tasks yet.	終了したタスクはまだありません。
+	{n} unreadable records left out	読み取れない記録 {n} 件を除外しました

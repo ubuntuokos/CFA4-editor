@@ -154,6 +154,7 @@ pub mod surface_profile;
 pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
+mod task_history;
 pub mod task_host;
 pub mod timecode_sync;
 pub mod track_apply;

@@ -25,6 +25,7 @@ pub mod audit;
 pub mod backend;
 pub mod cache;
 pub mod dbtoml;
+pub mod history;
 pub mod listen;
 pub mod mi;
 pub mod mi_engine;
