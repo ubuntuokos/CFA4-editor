@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -323,8 +323,10 @@ fn integ_compare(rule: &str, req: &ValidationRequest, w: &Walk, m: &Result<Manif
         }
         INTEG_STALE => {
             let mut bad = 0;
+            // one set for the whole walk: a scan per manifest entry made 20 000 files 90 times slower than 1 000
+            let present: HashSet<&str> = w.files.iter().map(|e| e.path.as_str()).collect();
             for path in m.entries.keys() {
-                if !w.files.iter().any(|e| &e.path == path) {
+                if !present.contains(path.as_str()) {
                     bad += 1;
                     out.push(file(Finding::new(rule, Status::Fail, "manifest entry has no file"), path));
                 }
@@ -335,8 +337,9 @@ fn integ_compare(rule: &str, req: &ValidationRequest, w: &Walk, m: &Result<Manif
         }
         _ => {
             let mut bad = 0;
+            let present: HashSet<&str> = w.files.iter().map(|e| e.path.as_str()).collect();
             for (path, want) in &m.entries {
-                if !w.files.iter().any(|e| &e.path == path) {
+                if !present.contains(path.as_str()) {
                     continue; // reported by PKG.INTEG.004
                 }
                 match hashing::file_hash(&req.root.join(path), spec.algorithm, &control.cancel) {

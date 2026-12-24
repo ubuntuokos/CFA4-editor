@@ -279,3 +279,46 @@ fn every_rule_id_is_documented() {
         assert!(doc.contains(id), "{id} is not in docs/pkg-validate.md");
     }
 }
+
+#[test]
+fn one_folder_with_more_entries_than_the_limit_is_cut_and_fails() {
+    let p = Pkg::new("flat");
+    for i in 0..200 {
+        p.put(&format!("f{i:03}.bin"), b"x");
+    }
+    let mut req = ValidationRequest::new(&p.0, basic());
+    req.limits.max_files = 10;
+    let r = validate(&req, &ValidationControl::new()).unwrap();
+    assert_eq!(status_of(&r, STRUCT_LIMITS), Status::Fail);
+    assert!(r.files <= 10, "{} files listed", r.files);
+    assert_eq!(r.verdict, Verdict::Fail);
+}
+
+#[test]
+fn a_manifest_of_thousands_of_files_is_compared_correctly() {
+    let p = Pkg::new("many");
+    let names: Vec<String> = (0..3000).map(|i| format!("f{i:04}.bin")).collect();
+    for n in &names {
+        p.put(n, n.as_bytes());
+    }
+    let refs: Vec<&str> = names.iter().map(String::as_str).collect();
+    p.manifest("MANIFEST.blake3", false, &refs);
+    let r = p.run(basic());
+    assert_eq!(
+        r.verdict,
+        Verdict::Pass,
+        "{:#?}",
+        r.findings.iter().filter(|f| f.status != Status::Pass && f.status != Status::NotApplicable).collect::<Vec<_>>()
+    );
+    // one changed, one removed, one new: each rule names exactly its own deviation
+    p.put("f0007.bin", b"changed");
+    fs::remove_file(p.0.join("f0008.bin")).unwrap();
+    p.put("extra.bin", b"not in the manifest");
+    let r = p.run(basic());
+    assert_eq!(status_of(&r, INTEG_HASH), Status::Fail);
+    assert_eq!(status_of(&r, INTEG_STALE), Status::Fail);
+    assert_eq!(status_of(&r, INTEG_LISTED), Status::Fail);
+    let listed: Vec<&str> =
+        r.findings.iter().filter(|f| f.rule == INTEG_STALE && f.status == Status::Fail).map(|f| f.location.file.as_deref().unwrap_or("")).collect();
+    assert_eq!(listed, ["f0008.bin"]);
+}
