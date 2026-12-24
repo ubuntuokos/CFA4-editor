@@ -6713,3 +6713,6 @@
 	Track plane forward and apply	Traccia il piano in avanti e applica
 	Tracking {done}/{total}	Tracciamento {done}/{total}
 	Plane applied	Piano applicato
+	External source: {summary}	Origine esterna: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisione {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisione {revision}

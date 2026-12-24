@@ -6716,3 +6716,6 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+	External source: {summary}	Zunanji vir: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
+	{provider}, revision {revision}	{provider}, revizija {revision}

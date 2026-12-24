@@ -6713,3 +6713,6 @@ export.summary	Low	низак
 	Track plane forward and apply	Прати раван унапред и примени
 	Tracking {done}/{total}	Праћење {done}/{total}
 	Plane applied	Раван примењена
+	External source: {summary}	Спољни извор: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизија {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизија {revision}

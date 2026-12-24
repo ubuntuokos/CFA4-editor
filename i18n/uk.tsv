@@ -6696,3 +6696,6 @@
 	Track plane forward and apply	Відстежити площину вперед і застосувати
 	Tracking {done}/{total}	Відстеження {done}/{total}
 	Plane applied	Площину застосовано
+	External source: {summary}	Зовнішнє джерело: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревізія {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревізія {revision}

@@ -96,3 +96,14 @@ fn hostile_files_are_refused_and_change_nothing() {
     assert!(s.project.external.is_empty());
     let _: Value = s.execute("external.list", json!({})).unwrap();
 }
+
+#[test]
+fn external_import_is_registered_in_the_file_menu() {
+    let mut s = Session::default();
+    let list = s.execute("command.list", json!({})).unwrap();
+    let rows = list.as_array().expect("command.list array");
+    let import_cmd = rows.iter().find(|c| c["id"] == "external.import").expect("external.import command");
+    assert_eq!(import_cmd["menu"], json!(["File"]));
+    let list_cmd = rows.iter().find(|c| c["id"] == "external.list").expect("external.list command");
+    assert_eq!(list_cmd["menu"], json!([]));
+}

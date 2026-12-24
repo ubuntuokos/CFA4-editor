@@ -6713,3 +6713,6 @@ export.summary	Low	nízká
 	Track plane forward and apply	Sledovat rovinu vpřed a použít
 	Tracking {done}/{total}	Sledování {done}/{total}
 	Plane applied	Rovina použita
+	External source: {summary}	Externí zdroj: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
+	{provider}, revision {revision}	{provider}, revize {revision}

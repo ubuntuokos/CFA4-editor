@@ -6713,3 +6713,6 @@ export.summary	Low	laag
 	Track plane forward and apply	Vlak vooruit volgen en toepassen
 	Tracking {done}/{total}	Volgen {done}/{total}
 	Plane applied	Vlak toegepast
+	External source: {summary}	Externe bron: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisie {revision}

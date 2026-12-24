@@ -6715,3 +6715,6 @@ export.summary	Low	madal
 	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
 	Tracking {done}/{total}	Jälgimine {done}/{total}
 	Plane applied	Tasapind rakendatud
+	External source: {summary}	Väline allikas: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versioon {revision}, {file}
+	{provider}, revision {revision}	{provider}, versioon {revision}

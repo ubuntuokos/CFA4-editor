@@ -230,7 +230,7 @@ fn v17_to_v18(doc: Value) -> Result<Value, String> {
 
 ### 4.5 A szolgáltatóleíró adatfájl (KDN-18, V-11)
 
-- Hely: `data/external-providers/<id>.toml`.
+- Hely: `data/external-providers/<id>.toml`. A fájlnévben a `:` helyett `-` áll; az azonosító a fájlon belüli `id`.
 - A csomag a validátoron átment, F2-ben jóváhagyott leírókat viszi.
 - A felhasználó a Beállításokban nem vehet fel újat, csak a meglévőket kapcsolhatja be vagy ki.
 
