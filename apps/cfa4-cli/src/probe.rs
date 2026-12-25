@@ -157,7 +157,7 @@ pub fn probe(path: &str, image_sequence: bool, password: Option<&[u8]>) -> Resul
             std::fs::read_dir(&dir).map_err(|e| format!("{dir}: {e}"))?.flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
         let frames = sequence_frames(&n, &names);
         let name = std::path::Path::new(path).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
-        let loader: cfa4_media::sequence::FrameLoader = Arc::new(|p: &str| std::fs::read(p));
+        let loader: cfa4_media::sequence::FrameLoader = Arc::new(|p: &str| cfa4_media::reader::read_regular_file(std::path::Path::new(p)));
         // the timebase of a fresh install (Settings ▸ Media ▸ Indeterminate Media Timebase)
         let src = ImageSequenceSource::new(&name, frames, cfa4_time::FrameRate::FPS_29_97, loader).map_err(|e| format!("{path}: {e}"))?;
         let mut v = serde_json::to_value(cfa4_media::MediaSource::info(&src)).unwrap_or_default();
@@ -176,7 +176,7 @@ pub fn probe(path: &str, image_sequence: bool, password: Option<&[u8]>) -> Resul
         (cfa4_media::encrypted::read_decrypted(p, pw).map_err(|e| e.to_string())?, cfa4_media::encrypted::inner_name(p))
     } else {
         let name = std::path::Path::new(path).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| path.to_string());
-        (std::fs::read(path).map_err(|e| format!("{path}: {e}"))?.into(), name)
+        (cfa4_media::reader::read_regular_file(std::path::Path::new(path)).map_err(|e| format!("{path}: {e}"))?.into(), name)
     };
     // the container is recognised by the inner name of a protected file (take.mp4.cfa4enc is take.mp4)
     let path = if cfa4_media::encrypted::has_extension(std::path::Path::new(path)) { name.as_str() } else { path };

@@ -406,7 +406,7 @@ pub trait Services: Send + Sync {
 pub struct FsServices;
 impl Services for FsServices {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>> {
-        std::fs::read(path)
+        cfa4_media::reader::read_regular_file(std::path::Path::new(path))
     }
     fn read_file_bounded(&self, path: &str, max: u64) -> std::io::Result<Vec<u8>> {
         cfa4_media::reader::read_regular_file_bounded(std::path::Path::new(path), max)
@@ -441,7 +441,7 @@ impl Services for FsServices {
         Some(std::fs::read_dir(dir).map(|rd| rd.flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect()))
     }
     fn file_loader(&self) -> Option<cfa4_media::sequence::FrameLoader> {
-        Some(std::sync::Arc::new(|p: &str| std::fs::read(p)))
+        Some(std::sync::Arc::new(|p: &str| cfa4_media::reader::read_regular_file(std::path::Path::new(p))))
     }
     /// Media are read in place from the open file: a clip costs its index, not its size.
     #[cfg(unix)]
