@@ -13,6 +13,7 @@ workspace = true
 cfa4-texture-model = { workspace = true }
 cfa4-texture-backend = { workspace = true }
 cfa4-texture-ktx = { workspace = true }
+cfa4-texture-nntc = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }

@@ -379,7 +379,7 @@ impl KtxBackend {
     }
 }
 
-/// Moves the staged payloads of `manifest` from `staging_dir` into `final_dir` (at `payload_uri`) and writes
+/// Moves the staged payloads and fallback variants of `manifest` from `staging_dir` into `final_dir` (at `payload_uri`) and writes
 /// `manifest.json` beside them. Before anything moves, every staged file is hashed against the manifest and every
 /// destination must be free: an existing file is never replaced. If a step fails, what was moved is moved back or
 /// removed, so the final place holds a complete set or nothing of it. Both directories must be on one file system.
@@ -387,13 +387,16 @@ pub fn publish(manifest: &Manifest, staging_dir: &Path, final_dir: &Path) -> Res
     manifest.validate().map_err(|e| invalid(format!("manifest: {e}")))?;
     let json = manifest.to_json().map_err(|e| invalid(format!("manifest: {e}")))?;
     let mut plan: Vec<(PathBuf, PathBuf)> = Vec::new();
-    for t in &manifest.textures {
-        let name = t.payload_uri.rsplit('/').next().ok_or_else(|| invalid("empty payload path"))?;
+    // the payloads and, for a neural manifest, the conventional fallback files: one set, one publication
+    let files =
+        manifest.textures.iter().map(|t| (&t.payload_uri, &t.payload_hash)).chain(manifest.fallback_variants.iter().map(|f| (&f.payload_uri, &f.payload_hash)));
+    for (uri, hash) in files {
+        let name = uri.rsplit('/').next().ok_or_else(|| invalid("empty payload path"))?;
         let from = staging_dir.join(name);
-        if sha256_file(&from)? != t.payload_hash {
+        if sha256_file(&from)? != *hash {
             return Err(invalid(format!("staged {name} does not match its hash in the manifest")));
         }
-        let to = final_dir.join(&t.payload_uri);
+        let to = final_dir.join(uri);
         if fs::symlink_metadata(&to).is_ok() {
             return Err(invalid(format!("{} already exists and is never replaced", to.display())));
         }

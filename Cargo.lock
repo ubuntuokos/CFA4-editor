@@ -3163,6 +3163,7 @@ dependencies = [
  "cfa4-texture-host",
  "cfa4-texture-ktx",
  "cfa4-texture-model",
+ "cfa4-texture-nntc",
  "miniz_oxide 0.9.1",
  "serde",
  "serde_json",
