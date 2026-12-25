@@ -30,7 +30,6 @@ def dep(name: str, *kinds: str | None, version: str = "1.0.0") -> dict[str, Any]
 
 def metadata() -> dict[str, Any]:
     packages = [
-        package("cfa4", "0.1.0", None, "GPL-3.0-or-later"),
         package("cfa4-cli", "0.1.0", None, "GPL-3.0-or-later"),
         package("cfa4-engine", "0.1.0", None, "GPL-3.0-or-later"),
         package("cfa4-xtask", "0.1.0", None, "GPL-3.0-or-later"),
@@ -41,15 +40,14 @@ def metadata() -> dict[str, Any]:
         package("unused"),
     ]
     nodes = [
-        {"id": "cfa4 0.1.0", "deps": [dep("cfa4-engine", None, version="0.1.0"), dep("proptest", "dev")]},
-        {"id": "cfa4-cli 0.1.0", "deps": [dep("cfa4-engine", None, version="0.1.0")]},
+        {"id": "cfa4-cli 0.1.0", "deps": [dep("cfa4-engine", None, version="0.1.0"), dep("proptest", "dev")]},
         {
             "id": "cfa4-engine 0.1.0",
             "deps": [dep("serde", None, "dev"), dep("cc", "build"), dep("rsmpeg", None, version="0.18.1+ffmpeg.9.0")],
         },
         {"id": "cfa4-xtask 0.1.0", "deps": [dep("unused", None)]},
     ]
-    members = ["cfa4 0.1.0", "cfa4-cli 0.1.0", "cfa4-engine 0.1.0", "cfa4-xtask 0.1.0"]
+    members = ["cfa4-cli 0.1.0", "cfa4-engine 0.1.0", "cfa4-xtask 0.1.0"]
     return {"packages": packages, "workspace_members": members, "resolve": {"nodes": nodes}}
 
 
@@ -63,7 +61,7 @@ def by_name(doc: dict[str, Any]) -> dict[str, dict[str, Any]]:
 def test_only_crates_compiled_into_the_binaries() -> None:
     names = set(by_name(sbom.build_sbom(metadata(), CHECKSUMS, "0.1.0")))
     # dev (proptest), build-only (cc) and crates of other workspace binaries (unused) are out
-    assert names == {"cfa4", "cfa4-cli", "cfa4-engine", "serde", "rsmpeg"}
+    assert names == {"cfa4-cli", "cfa4-engine", "serde", "rsmpeg"}
 
 
 def test_component_fields() -> None:
@@ -78,14 +76,14 @@ def test_component_fields() -> None:
     assert rsmpeg["purl"] == "pkg:cargo/rsmpeg@0.18.1%2Bffmpeg.9.0"
     assert "hashes" not in rsmpeg
     assert rsmpeg["properties"] == [{"name": "cfa4:vendored", "value": "true"}]
-    assert components["cfa4"]["type"] == "application"
+    assert components["cfa4-cli"]["type"] == "application"
     assert components["cfa4-engine"]["supplier"] == {"name": "CFA4 contributors"}
 
 
 def test_dependency_graph() -> None:
     doc = sbom.build_sbom(metadata(), CHECKSUMS, "0.1.0")
     graph = {d["ref"]: d["dependsOn"] for d in doc["dependencies"]}
-    assert graph["pkg:generic/cfa4@0.1.0"] == ["pkg:cargo/cfa4-cli@0.1.0", "pkg:cargo/cfa4@0.1.0"]
+    assert graph["pkg:generic/cfa4@0.1.0"] == ["pkg:cargo/cfa4-cli@0.1.0"]
     assert graph["pkg:cargo/cfa4-engine@0.1.0"] == ["pkg:cargo/rsmpeg@0.18.1%2Bffmpeg.9.0", "pkg:cargo/serde@1.0.0"]
     refs = {c["bom-ref"] for c in doc["components"]}
     assert all(set(deps) <= refs for deps in graph.values())

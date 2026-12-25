@@ -7014,3 +7014,8 @@
 	MCA / MGA Labels	MCA / MGA 레이블
 	MCA / MGA Labels…	MCA / MGA 레이블…
 	Labels:	레이블:
+	ST 2046-1 Safe Areas	ST 2046-1 안전 영역
+	Safe Area Preset:	안전 영역 프리셋:
+	3-D Camera	3D 카메라
+	Field of View	시야각
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 카메라: 카메라의 실제 3D 경로를 따라가므로 깊이가 있고 카메라가 움직이는 장면도 자연스럽게 유지됩니다. 실제로 움직이는 카메라가 필요하며, 그렇지 않으면 Subspace Warp를 사용합니다.

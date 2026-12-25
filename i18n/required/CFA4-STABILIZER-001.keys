@@ -8,3 +8,6 @@ Position: follows only the shift of the picture. Fastest, fewest artifacts.
 Position, Scale, Rotation: also corrects tilt and zoom drift.
 Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.
 Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.
+3-D Camera
+Field of View
+3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.

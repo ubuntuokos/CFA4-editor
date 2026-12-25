@@ -7023,3 +7023,8 @@ export.summary	Low	დაბალი
 	MCA / MGA Labels	MCA / MGA იარლიყები
 	MCA / MGA Labels…	MCA / MGA იარლიყები…
 	Labels:	იარლიყები:
+	ST 2046-1 Safe Areas	ST 2046-1 უსაფრთხო არეები
+	Safe Area Preset:	უსაფრთხო არის პრესეტი:
+	3-D Camera	3D კამერა
+	Field of View	ხედვის ველი
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D კამერა: მიჰყვება კამერის რეალურ 3D ტრაექტორიას, ამიტომ სიღრმიანი და მოძრავი კამერით გადაღებული კადრები ბუნებრივი რჩება. საჭიროა კამერა, რომელიც ნამდვილად მოძრაობს; სხვა შემთხვევაში გამოიყენება Subspace Warp.

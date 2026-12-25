@@ -1071,6 +1071,7 @@ graph LR
 | `cfa4-render` | `blend.rs` | `composite` |
 | `cfa4-render` | `blend.rs` | `composite_at` |
 | `cfa4-render` | `blend.rs` | `mix_px` |
+| `cfa4-render` | `checkpoint.rs` | `encode` |
 | `cfa4-render` | `graphic_clip.rs` | `composite_raster` |
 | `cfa4-render` | `graphic_clip.rs` | `composite_raster_blend` |
 | `cfa4-render` | `graphic_clip.rs` | `render_graphic` |
@@ -1100,7 +1101,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 945 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (41)
 

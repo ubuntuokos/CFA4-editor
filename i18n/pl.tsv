@@ -7020,3 +7020,8 @@ export.summary	Low	niska
 	MCA / MGA Labels	MCA / MGA Etykiety
 	MCA / MGA Labels…	MCA / MGA Etykiety…
 	Labels:	Etykiety:
+	ST 2046-1 Safe Areas	ST 2046-1 Obszary bezpieczne
+	Safe Area Preset:	Ustawienie wstępne obszaru bezpiecznego:
+	3-D Camera	Kamera 3D
+	Field of View	Pole widzenia
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Kamera 3D: podąża za rzeczywistą trójwymiarową ścieżką kamery, dzięki czemu ujęcia z głębią i ruchomą kamerą pozostają naturalne. Wymaga kamery, która naprawdę się porusza; w przeciwnym razie używany jest Subspace Warp.
