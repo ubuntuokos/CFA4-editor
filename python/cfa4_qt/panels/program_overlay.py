@@ -852,7 +852,7 @@ class ProgramOverlay(QObject):
                 return False
             if getattr(self.monitor, "playing", False):
                 self.monitor.stop()
-            elif self.view.picture_rect().contains(e.position()):
+            elif self._picture_rect().contains(e.position()):
                 self.spot_drag = [e.position(), e.position()]
             return True
         if self.eyedropper is not None:
