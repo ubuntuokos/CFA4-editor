@@ -24,6 +24,7 @@ pub mod lane;
 pub mod midi;
 pub mod midi_in;
 pub mod midi_out;
+pub mod osc_in;
 pub mod pointer_desktop;
 pub mod pointer_in;
 pub mod pointer_reader;
