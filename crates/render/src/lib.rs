@@ -16,6 +16,7 @@ pub mod bake;
 pub mod blend;
 pub mod camera_path;
 pub mod camera_smooth;
+pub mod camera_warp;
 pub mod cftrack;
 pub mod color_match;
 pub mod colorman;
