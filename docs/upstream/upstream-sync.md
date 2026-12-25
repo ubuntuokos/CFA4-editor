@@ -758,7 +758,7 @@ regressziós tesztje; a könyvtár függőségként nem került be. Az egui-kód
 
 | Terület | Átvéve (A/B) | Nem vettük át (ok) | Állapot |
 | --- | --- | --- | --- |
-| AV1, HEVC, H.264, VP9 dekóder | memória- és képszámkorlát, túlcsordulás, átfedő szelet, pánikvédelem | új funkciók és gyorsítások | ágon |
-| VP8, MPEG-2, APV, DNx, FFV1, H.264 kódoló | szegmenstérkép, elutasított egység, alfa, ismétlődő szkennsor, kontextuskorlát, VBR/CBR túllövés | ProRes dekóder szigorítás (nincs összeomlási út) | ágon |
-| AAC, Opus, PCM, LATM, ADTS, FLAC | csatornakiosztás, sérült folyam, SILK mid-only, korlátos elrejtés | SBR (nincs SBR dekóder), HE-AAC jelzés | ágon |
-| Matroska, ISOBMFF, Ogg, MPEG-TS/PS, MXF, FileReader, TGA/DPX | keretek és költségkeretek, ReferenceBlock, óra, csonka fájl, FIFO, hibatűrő foglalás | TGA 256 MiB összkorlát (elutasítana mai nagy képeket), EXR/TIFF/HDR (saját, már korlátos kód) | ágon |
+| AV1, HEVC, H.264, VP9 dekóder | memória- és képszámkorlát, túlcsordulás, átfedő szelet, pánikvédelem | új funkciók és gyorsítások | PR nyitva |
+| VP8, MPEG-2, APV, DNx, FFV1, H.264 kódoló | szegmenstérkép, elutasított egység, alfa, ismétlődő szkennsor, kontextuskorlát, VBR/CBR túllövés | ProRes dekóder szigorítás (nincs összeomlási út) | PR nyitva |
+| AAC, Opus, PCM, LATM, ADTS, FLAC | csatornakiosztás, sérült folyam, SILK mid-only, korlátos elrejtés | SBR (nincs SBR dekóder), HE-AAC jelzés | PR nyitva |
+| Matroska, ISOBMFF, Ogg, MPEG-TS/PS, MXF, FileReader, TGA/DPX | keretek és költségkeretek, ReferenceBlock, óra, csonka fájl, FIFO, hibatűrő foglalás | TGA 256 MiB összkorlát (elutasítana mai nagy képeket), EXR/TIFF/HDR (saját, már korlátos kód) | PR nyitva |
