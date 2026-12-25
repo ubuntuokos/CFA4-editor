@@ -22,6 +22,11 @@ CONFIGURE_FLAGS := --prefix=$(PREFIX) --enable-gpl --enable-version3 --enable-sh
 %:
 	dh $@
 
+# Upstream's Makefile has distclean, but it fails in a tree that was never configured.
+override_dh_auto_clean:
+	test ! -f ffbuild/config.mak || $(MAKE) distclean
+	rm -rf debian/amf-include
+
 override_dh_auto_configure:
 	mkdir -p debian/amf-include
 	cp -R amf/amf/public/include debian/amf-include/AMF
