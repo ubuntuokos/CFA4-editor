@@ -260,3 +260,19 @@ def test_real_engine_u1d_select_all_and_track_select_take_captions(app: Any, tmp
     finally:
         win.close()
         engine.stop()
+
+
+def test_a_dragged_transition_snaps_like_a_clip(app: Any) -> None:  # noqa: F811
+    from cfa4_qt.panels.timeline import TimelineCanvas
+    from cfa4_qt.timecode import TICKS_PER_SECOND
+
+    canvas = TimelineCanvas.__new__(TimelineCanvas)
+    canvas.playhead, canvas.rows, canvas.pps = 10 * TICKS_PER_SECOND, [], 10.0
+    second = TICKS_PER_SECOND
+    near = second // 2  # 5 px from the playhead
+    # the Out end lands on the playhead; the In end too when it is the dragged one
+    assert canvas.snap_transition(5 * second, second, "out", 4 * second - near) == 4 * second
+    assert canvas.snap_transition(5 * second, second, "in", 5 * second - near) == 5 * second
+    # a move snaps with whichever end is near; far from any target it moves as dragged
+    assert canvas.snap_transition(5 * second, second, "", 4 * second - near) == 4 * second
+    assert canvas.snap_transition(5 * second, second, "", 2 * second) == 2 * second

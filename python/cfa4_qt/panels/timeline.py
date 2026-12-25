@@ -2919,7 +2919,7 @@ class TimelineCanvas(QWidget):
             self._scrub_to(pos.x())
             return
         if d.kind == "transition":
-            self._drag_transition(d, pos)
+            self._drag_transition(d, pos, mods)
             return
         if d.kind == "hand":
             dx, dy = pos.x() - d.origin.x(), pos.y() - d.origin.y()
@@ -3000,12 +3000,21 @@ class TimelineCanvas(QWidget):
             return d.shown
         return d.delta
 
-    def _drag_transition(self, d: Drag, pos: QPoint) -> None:
+    def snap_transition(self, start: int, duration: int, edge: str, delta: int) -> int:
+        """``delta`` moved so the dragged end (either end, for a move) lands on the nearest snap
+        target (upstream #4356); the engine still limits how far the transition can go."""
+        ends = [start] if edge == "in" else [start + duration] if edge == "out" else [start, start + duration]
+        hits = [(abs(at - end - delta), at - end) for end in ends for at in (self.snap(end + delta, set()),) if at != end + delta]
+        return min(hits, key=lambda h: h[0])[1] if hits else delta
+
+    def _drag_transition(self, d: Drag, pos: QPoint, mods: Qt.KeyboardModifier) -> None:
         """An end changes its duration from that end, the middle slides it over the cut: the
         engine applies the Timeline's rules to the span the drag began with; one undo step."""
         x = d.transition or {}
         ft = self.frame_ticks()
         delta = round((pos.x() - d.origin.x()) * TICKS_PER_SECOND / self.pps / ft) * ft
+        if not mods & Qt.KeyboardModifier.ShiftModifier:  # Shift drags without snapping, as for clips
+            delta = self.snap_transition(as_int(x.get("start")), as_int(x.get("duration")), d.edge or "", delta)
         if delta == d.delta:
             return
         d.delta = delta
