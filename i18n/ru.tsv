@@ -7008,3 +7008,4 @@
 	3-D Camera	3D-камера
 	Field of View	Поле зрения
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-камера: следует реальной 3D-траектории камеры, поэтому кадры с глубиной и движущейся камерой остаются естественными. Нужна камера, которая действительно движется; иначе используется Subspace Warp.
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Защищаемые форматы кадра

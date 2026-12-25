@@ -7025,3 +7025,4 @@ export.summary	Low	laag
 	3-D Camera	3D-camera
 	Field of View	Gezichtsveld
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-camera: volgt het echte 3D-pad van de camera, zodat opnamen met diepte en een bewegende camera natuurlijk blijven. Vereist een camera die echt beweegt; anders wordt Subspace Warp gebruikt.
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Beschermde beeldverhoudingen
