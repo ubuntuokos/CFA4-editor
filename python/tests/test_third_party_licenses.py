@@ -31,7 +31,6 @@ def _metadata(tmp: Path) -> dict[str, Any]:
                 "manifest_path": str(manifest), "license_file": None}
 
     packages = [
-        pkg("cfa4", _crate(tmp, "cfa4", {"LICENSE": "GPL"}), "GPL-3.0-or-later", None),
         pkg("cfa4-cli", _crate(tmp, "cfa4-cli", {}), "GPL-3.0-or-later", None),
         pkg("cfa4-engine", _crate(tmp, "cfa4-engine", {}), "GPL-3.0-or-later", None),
         pkg("serde", _crate(tmp, "serde", {"LICENSE-MIT": MIT_SERDE, "LICENSE-APACHE": APACHE, "README.md": "x"})),
@@ -48,8 +47,7 @@ def _metadata(tmp: Path) -> dict[str, Any]:
         return {"pkg": f"{name}-id", "dep_kinds": kinds or normal}
 
     nodes = [
-        {"id": "cfa4-id", "deps": [dep("cfa4-engine"), dep("criterion", [{"kind": "dev", "target": None}])]},
-        {"id": "cfa4-cli-id", "deps": [dep("cfa4-engine"), dep("cc", [{"kind": "build", "target": None}])]},
+        {"id": "cfa4-cli-id", "deps": [dep("cfa4-engine"), dep("criterion", [{"kind": "dev", "target": None}]), dep("cc", [{"kind": "build", "target": None}])]},
         {"id": "cfa4-engine-id", "deps": [dep("serde"), dep("zlib-rs"), dep("anyhow"), dep("nofile")]},
         {"id": "serde-id", "deps": []},
         {"id": "zlib-rs-id", "deps": [dep("serde")]},
@@ -61,14 +59,14 @@ def _metadata(tmp: Path) -> dict[str, Any]:
     ]
     return {
         "packages": packages,
-        "workspace_members": ["cfa4-id", "cfa4-cli-id", "cfa4-engine-id", "criterion-id-not-member"],
+        "workspace_members": ["cfa4-cli-id", "cfa4-engine-id", "criterion-id-not-member"],
         "resolve": {"nodes": nodes},
     }
 
 
 def test_only_normal_dependencies_of_the_binaries_ship(tmp_path: Path) -> None:
     ids = shipped_package_ids(_metadata(tmp_path))
-    assert ids == {"cfa4-id", "cfa4-cli-id", "cfa4-engine-id", "serde-id", "zlib-rs-id", "anyhow-id", "nofile-id"}
+    assert ids == {"cfa4-cli-id", "cfa4-engine-id", "serde-id", "zlib-rs-id", "anyhow-id", "nofile-id"}
 
 
 def test_workspace_code_is_left_out_and_texts_are_written_once(tmp_path: Path) -> None:
