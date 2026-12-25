@@ -11,7 +11,15 @@
 # A case passes only if every "Device Name:" line libplacebo logs for the device in use is GPU_NAME (a name
 # merely listed in the log proves nothing) and 8 real output frames exist. A failure is never reported as a CPU-fallback pass (R6.3).
 #
-# Usage: GPU_NAME="NVIDIA RTX A4000" bash scripts/dev/libplacebo-poc.sh [output-dir]
+# F2/2 (plan chapter 17.3, D-G15): with LIBPLACEBO_EXTRA=1 three more cases run after the two above, with the same
+# pass criterion (the device libplacebo logs is GPU_NAME, 8 real frames). They never change the exit status of the
+# two base cases; their result is only in results.tsv and the last line.
+#   inherit-vk<N>-nv12   format=nv12 before hwupload (N = LIBPLACEBO_EXTRA_VK, default 1 = the A4000 in Vulkan order)
+#   inherit-vk<N>-rgba   format=rgba before hwupload
+#   plain-gpu<N>         the plain case with libplacebo's own device selection (gpu=N), if this build has the option
+#
+# Usage: GPU_NAME="NVIDIA RTX A4000" [LIBPLACEBO_EXTRA=1 [LIBPLACEBO_EXTRA_VK=1]] \
+#        bash scripts/dev/libplacebo-poc.sh [output-dir]
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -116,7 +124,28 @@ for index in 0 1 2 3; do
 done
 [[ "$found" == 1 ]] || overall=1
 
+extra_fail=0
+if [[ "${LIBPLACEBO_EXTRA:-0}" == 1 ]]; then
+    xvk="${LIBPLACEBO_EXTRA_VK:-1}"
+    [[ "$xvk" =~ ^[0-3]$ ]] || die "LIBPLACEBO_EXTRA_VK must be 0..3"
+    run_case "inherit-vk$xvk-nv12" "$xvk" \
+        "format=nv12,hwupload,libplacebo=w=320:h=180:format=nv12:inherit_device=1,hwdownload,format=nv12" ||
+        extra_fail=1
+    run_case "inherit-vk$xvk-rgba" "$xvk" \
+        "format=rgba,hwupload,libplacebo=w=320:h=180:format=rgba:inherit_device=1,hwdownload,format=rgba" ||
+        extra_fail=1
+    if grep -Eq '^[[:space:]]+gpu[[:space:]]' <<<"$inherit_help"; then
+        run_case "plain-gpu$xvk" - "libplacebo=gpu=$xvk:w=320:h=180:format=yuv420p" || extra_fail=1
+    else
+        printf 'plain-gpu%s\tFAIL\tthis FFmpeg build'"'"'s libplacebo has no "gpu" option\n' "$xvk" >> "$RESULTS"
+        extra_fail=1
+    fi
+fi
+
 cat "$RESULTS"
+if [[ "${LIBPLACEBO_EXTRA:-0}" == 1 ]]; then
+    printf 'EXTRA cases (F2/2): %s\n' "$([[ "$extra_fail" == 0 ]] && echo 'all PASS' || echo 'at least one FAIL, see results.tsv')"
+fi
 if [[ "$overall" == 0 ]]; then
     printf 'PASS: both cases ran on %s. Evidence: %s\n' "$GPU_NAME" "$OUT"
 else
