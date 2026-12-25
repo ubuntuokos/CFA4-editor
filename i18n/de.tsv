@@ -6887,3 +6887,6 @@
 	Caption Track	Untertitelspur
 	Export .cube…	.cube exportieren…
 	Exported {path}; not in the LUT: {effects}	{path} exportiert; nicht in der LUT: {effects}
+	Slip: {offset} frame	Slip: {offset} Frame
+	Slip: {offset} frames	Slip: {offset} Frames
+	at the media limit	an der Mediengrenze

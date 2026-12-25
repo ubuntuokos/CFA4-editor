@@ -6880,3 +6880,6 @@ export.summary	Low	niska
 	Caption Track	Ścieżka napisów
 	Export .cube…	Eksportuj .cube…
 	Exported {path}; not in the LUT: {effects}	Wyeksportowano {path}; poza LUT: {effects}
+	Slip: {offset} frame	Poślizg: {offset} klatka
+	Slip: {offset} frames	Poślizg: {offset} klatek
+	at the media limit	na granicy materiału

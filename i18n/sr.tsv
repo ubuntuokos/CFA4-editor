@@ -6880,3 +6880,6 @@ export.summary	Low	низак
 	Caption Track	Трака титлова
 	Export .cube…	Izvezi .cube…
 	Exported {path}; not in the LUT: {effects}	Izvezeno {path}; nije u LUT-u: {effects}
+	Slip: {offset} frame	Клизање: {offset} кадар
+	Slip: {offset} frames	Клизање: {offset} кадрова
+	at the media limit	на граници медија

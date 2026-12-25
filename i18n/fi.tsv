@@ -6882,3 +6882,6 @@ export.summary	Low	matala
 	Caption Track	Tekstitysraita
 	Export .cube…	Vie .cube…
 	Exported {path}; not in the LUT: {effects}	Viety {path}; ei mukana LUT:ssa: {effects}
+	Slip: {offset} frame	Liu’utus: {offset} ruutu
+	Slip: {offset} frames	Liu’utus: {offset} ruutua
+	at the media limit	median rajalla

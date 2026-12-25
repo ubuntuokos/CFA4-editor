@@ -6890,3 +6890,6 @@
 	Caption Track	Faixa de legendas
 	Export .cube…	Exportar .cube…
 	Exported {path}; not in the LUT: {effects}	{path} exportado; fora da LUT: {effects}
+	Slip: {offset} frame	Deslizar conteúdo: {offset} quadro
+	Slip: {offset} frames	Deslizar conteúdo: {offset} quadros
+	at the media limit	no limite da mídia

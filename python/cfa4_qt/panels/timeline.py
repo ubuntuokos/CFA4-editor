@@ -501,6 +501,7 @@ class TimelineCanvas(QWidget):
     seek = Signal(object)  # ticks, while scrubbing (local preview); object, not a 32-bit int
     files_dropped = Signal(list, object, object)  # paths (Media Browser, file manager), time, track id
     files_dropped_empty = Signal(list)  # paths dropped on an empty Timeline: import, then a sequence from them
+    slip_dragged = Signal(object)  # a Slip drag moved: (clip id, media delta); None when it ends
     voiceover = Signal(object)  # an audio track header's microphone: record on that track (id) / stop
     voiceover_settings = Signal()  # …its menu: Voice-Over Record Settings…
     display_changed = Signal()  # SC-3: the waveform channel mode / channel zoom changed (the window keeps them)
@@ -608,6 +609,8 @@ class TimelineCanvas(QWidget):
         if d is None:
             return False
         self._drag = None
+        if d.kind == "slip":
+            self.slip_dragged.emit(None)
         if d.kind == "scrub":
             if self.playhead != d.origin_time:
                 self.playhead = d.origin_time
@@ -2936,6 +2939,12 @@ class TimelineCanvas(QWidget):
             ft = self.frame_ticks()
             raw = round((pos.x() - d.origin.x()) * TICKS_PER_SECOND / self.pps / ft) * ft
             d.delta = -raw if d.kind == "slip" else raw  # slip moves the media, not the clip
+            if d.kind == "slip" and d.clip is not None and isinstance(d.clip.get("clip"), int):
+                self.slip_dragged.emit((d.clip["clip"], d.delta))
+                # the offset at the pointer (the clip's media moved by the opposite of the drag)
+                sign = "-" if d.delta < 0 else "+"
+                drop = drop_frame((self.sequence or {}).get("settings") or {})
+                QToolTip.showText(self.mapToGlobal(pos), sign + format_timecode(abs(d.delta), ft, drop), self)
             self.update()
             return
         raw = int((pos.x() - d.origin.x()) * TICKS_PER_SECOND / self.pps)
@@ -3043,6 +3052,8 @@ class TimelineCanvas(QWidget):
         """Finish the drag where the pointer is: send its command."""
         self._flush_pending_move()
         d, self._drag = self._drag, None
+        if d is not None and d.kind == "slip":
+            self.slip_dragged.emit(None)
         if d is not None and d.kind == "workArea" and d.volume is not None:
             v = d.volume
             if (v["start"], v["end"]) != (v["s0"], v["e0"]):

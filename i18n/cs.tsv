@@ -6880,3 +6880,6 @@ export.summary	Low	nízká
 	Caption Track	Stopa titulků
 	Export .cube…	Exportovat .cube…
 	Exported {path}; not in the LUT: {effects}	Exportováno: {path}; v LUT chybí: {effects}
+	Slip: {offset} frame	Posun obsahu: {offset} snímek
+	Slip: {offset} frames	Posun obsahu: {offset} snímků
+	at the media limit	na hranici média

@@ -7114,3 +7114,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Caption Track	Feliratsáv
 	Export .cube…	.cube exportálása…
 	Exported {path}; not in the LUT: {effects}	Exportálva: {path}; a LUT-ból kimaradt: {effects}
+	Slip: {offset} frame	Belső csúsztatás: {offset} képkocka
+	Slip: {offset} frames	Belső csúsztatás: {offset} képkocka
+	at the media limit	a média határán

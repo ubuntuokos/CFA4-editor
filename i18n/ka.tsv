@@ -6883,3 +6883,6 @@ export.summary	Low	დაბალი
 	Caption Track	სუბტიტრების ბილიკი
 	Export .cube…	.cube ექსპორტი…
 	Exported {path}; not in the LUT: {effects}	ექსპორტირებულია {path}; LUT-ში არ შევიდა: {effects}
+	Slip: {offset} frame	Slip: {offset} კადრი
+	Slip: {offset} frames	Slip: {offset} კადრი
+	at the media limit	მედიის ზღვარზე

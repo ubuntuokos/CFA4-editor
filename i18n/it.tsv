@@ -6880,3 +6880,6 @@
 	Caption Track	Traccia sottotitoli
 	Export .cube…	Esporta .cube…
 	Exported {path}; not in the LUT: {effects}	Esportato {path}; non incluso nella LUT: {effects}
+	Slip: {offset} frame	Scorrimento sorgente: {offset} fotogramma
+	Slip: {offset} frames	Scorrimento sorgente: {offset} fotogrammi
+	at the media limit	al limite del media

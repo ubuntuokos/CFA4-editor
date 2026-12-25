@@ -635,6 +635,7 @@ class MainWindow(QMainWindow):
         self.timeline.canvas.files_dropped.connect(self.place_files)
         self.timeline.canvas.files_dropped_empty.connect(self.sequence_from_files)
         self.timeline.canvas.menu_host = self
+        self.timeline.canvas.slip_dragged.connect(lambda state: self.monitor.slip.drag(state, self.timeline.canvas.sequence))
         self.timeline.canvas.gop_marks_wanted.connect(lambda: self.update_gop_marks(force=True))
         self._gop_marks_revision: Any = None
         # voice-over recording: the audio track headers' microphones and the mixer's record button

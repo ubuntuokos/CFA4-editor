@@ -6882,3 +6882,6 @@ export.summary	Low	χαμηλή
 	Caption Track	Κομμάτι υποτίτλων
 	Export .cube…	Εξαγωγή .cube…
 	Exported {path}; not in the LUT: {effects}	Εξήχθη το {path}· εκτός LUT: {effects}
+	Slip: {offset} frame	Ολίσθηση: {offset} καρέ
+	Slip: {offset} frames	Ολίσθηση: {offset} καρέ
+	at the media limit	στο όριο του μέσου

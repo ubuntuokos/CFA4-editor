@@ -6882,3 +6882,6 @@ export.summary	Low	låg
 	Caption Track	Undertextspår
 	Export .cube…	Exportera .cube…
 	Exported {path}; not in the LUT: {effects}	Exporterade {path}; finns inte i LUT:en: {effects}
+	Slip: {offset} frame	Slip: {offset} bildruta
+	Slip: {offset} frames	Slip: {offset} bildrutor
+	at the media limit	vid mediets gräns

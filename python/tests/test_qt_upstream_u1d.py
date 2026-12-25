@@ -309,3 +309,32 @@ def test_real_engine_u1d_monitors_follow_the_display_format(app: Any, tmp_path: 
     finally:
         win.close()
         engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_u1d_slip_monitor(app: Any, tmp_path: Path) -> None:  # noqa: F811
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1440, 900)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        assert win.sequence is not None
+        clip = win.sequence["video"][0]["items"][1]
+        canvas, slip = win.timeline.canvas, win.monitor.slip
+        canvas.slip_dragged.emit((clip["clip"], canvas.frame_ticks() * 2))
+        assert wait_until(app, slip.isVisible, 30_000)
+        assert slip.shown["slipMonitor.offset"].startswith("Slip: ")
+        assert slip.shown["slipMonitor.in"].count(":") == 3
+        assert not slip.grab().isNull()
+        canvas.slip_dragged.emit(None)
+        assert not slip.isVisible() and not slip.shown
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()

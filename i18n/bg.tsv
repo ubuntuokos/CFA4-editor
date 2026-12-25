@@ -6883,3 +6883,6 @@ export.summary	Low	ниско
 	Caption Track	Пътека със субтитри
 	Export .cube…	Експортиране на .cube…
 	Exported {path}; not in the LUT: {effects}	Експортирано: {path}; извън LUT: {effects}
+	Slip: {offset} frame	Приплъзване: {offset} кадър
+	Slip: {offset} frames	Приплъзване: {offset} кадъра
+	at the media limit	в края на медията

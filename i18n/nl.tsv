@@ -6880,3 +6880,6 @@ export.summary	Low	laag
 	Caption Track	Ondertitelingsspoor
 	Export .cube…	.cube exporteren…
 	Exported {path}; not in the LUT: {effects}	{path} geëxporteerd; niet in de LUT: {effects}
+	Slip: {offset} frame	Slip: {offset} frame
+	Slip: {offset} frames	Slip: {offset} frames
+	at the media limit	aan de grens van de media

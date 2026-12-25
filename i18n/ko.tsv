@@ -6874,3 +6874,6 @@
 	Caption Track	캡션 트랙
 	Export .cube…	.cube 내보내기…
 	Exported {path}; not in the LUT: {effects}	{path} 내보냄, LUT에 포함되지 않음: {effects}
+	Slip: {offset} frame	슬립: {offset}프레임
+	Slip: {offset} frames	슬립: {offset}프레임
+	at the media limit	미디어 경계에 도달

@@ -6,3 +6,6 @@ Set as Default Transition
 Caption Track
 Export .cube…
 Exported {path}; not in the LUT: {effects}
+Slip: {offset} frame
+Slip: {offset} frames
+at the media limit

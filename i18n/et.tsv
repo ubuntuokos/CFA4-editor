@@ -6882,3 +6882,6 @@ export.summary	Low	madal
 	Caption Track	Subtiitrirada
 	Export .cube…	Ekspordi .cube…
 	Exported {path}; not in the LUT: {effects}	Eksporditud {path}; LUT-ist jäi välja: {effects}
+	Slip: {offset} frame	Libistus: {offset} kaader
+	Slip: {offset} frames	Libistus: {offset} kaadrit
+	at the media limit	meedia piiril

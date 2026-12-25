@@ -1854,11 +1854,14 @@ class ProgramMonitor(Monitor):
         self._ref_shown: tuple[Any, ...] | None = None
         self._ref_wanted = False
         self.grid.info_changed.connect(self._grid_info)
+        from .slip_monitor import SlipMonitor
         from .trim_monitor import TrimMonitor
 
         # trim mode: the two-up Trim Monitor covers the Program monitor (egui's panels::show)
         self.trim = TrimMonitor(engine, self)
         self.trim.command.connect(self.command.emit)
+        # a Slip drag covers it with the four-up Slip Monitor
+        self.slip = SlipMonitor(engine, self)
         self._apply_view(request=False)
 
     def set_view(self, **changes: Any) -> None:
@@ -2031,6 +2034,7 @@ class ProgramMonitor(Monitor):
     def resizeEvent(self, e) -> None:
         super().resizeEvent(e)
         self.trim.setGeometry(self.rect())
+        self.slip.setGeometry(self.rect())
 
     def has_content(self) -> bool:
         return self.sequence is not None

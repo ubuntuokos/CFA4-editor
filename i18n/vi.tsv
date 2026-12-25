@@ -6880,3 +6880,6 @@ export.summary	Low	thấp
 	Caption Track	Rãnh phụ đề
 	Export .cube…	Xuất .cube…
 	Exported {path}; not in the LUT: {effects}	Đã xuất {path}; không có trong LUT: {effects}
+	Slip: {offset} frame	Trượt: {offset} khung hình
+	Slip: {offset} frames	Trượt: {offset} khung hình
+	at the media limit	ở giới hạn phương tiện

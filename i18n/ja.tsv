@@ -6889,3 +6889,6 @@
 	Caption Track	キャプショントラック
 	Export .cube…	.cube を書き出し…
 	Exported {path}; not in the LUT: {effects}	{path} を書き出しました。LUT に含まれないもの: {effects}
+	Slip: {offset} frame	スリップ: {offset} フレーム
+	Slip: {offset} frames	スリップ: {offset} フレーム
+	at the media limit	メディアの端

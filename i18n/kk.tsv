@@ -6882,3 +6882,6 @@ export.summary	Low	төмен
 	Caption Track	Субтитр тректері
 	Export .cube…	.cube экспорттау…
 	Exported {path}; not in the LUT: {effects}	{path} экспортталды; LUT ішінде жоқ: {effects}
+	Slip: {offset} frame	Жылжыту: {offset} кадр
+	Slip: {offset} frames	Жылжыту: {offset} кадр
+	at the media limit	медиа шегінде

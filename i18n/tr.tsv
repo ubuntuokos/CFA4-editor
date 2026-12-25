@@ -6881,3 +6881,6 @@ export.summary	Low	düşük
 	Caption Track	Altyazı izi
 	Export .cube…	.cube dışa aktar…
 	Exported {path}; not in the LUT: {effects}	{path} dışa aktarıldı; LUT'ta yok: {effects}
+	Slip: {offset} frame	Kaydırma: {offset} kare
+	Slip: {offset} frames	Kaydırma: {offset} kare
+	at the media limit	medya sınırında

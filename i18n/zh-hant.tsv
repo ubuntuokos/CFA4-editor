@@ -6879,3 +6879,6 @@ export.summary	Low	低
 	Caption Track	字幕軌
 	Export .cube…	匯出 .cube…
 	Exported {path}; not in the LUT: {effects}	已匯出 {path}；LUT 中不包含：{effects}
+	Slip: {offset} frame	滑移：{offset} 影格
+	Slip: {offset} frames	滑移：{offset} 影格
+	at the media limit	已達媒體邊界

@@ -6888,3 +6888,6 @@
 	Caption Track	Trek takarir
 	Export .cube…	Ekspor .cube…
 	Exported {path}; not in the LUT: {effects}	{path} diekspor; tidak ada di LUT: {effects}
+	Slip: {offset} frame	Slip: {offset} bingkai
+	Slip: {offset} frames	Slip: {offset} bingkai
+	at the media limit	di batas media

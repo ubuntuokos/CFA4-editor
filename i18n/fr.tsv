@@ -6885,3 +6885,6 @@
 	Caption Track	Piste de sous-titres
 	Export .cube…	Exporter en .cube…
 	Exported {path}; not in the LUT: {effects}	{path} exporté ; absent de la LUT : {effects}
+	Slip: {offset} frame	Glissement : {offset} image
+	Slip: {offset} frames	Glissement : {offset} images
+	at the media limit	à la limite du média

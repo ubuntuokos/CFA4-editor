@@ -6825,3 +6825,6 @@ export.summary	Low	తక్కువ
 	Caption Track	క్యాప్షన్ ట్రాక్
 	Export .cube…	.cube ఎగుమతి…
 	Exported {path}; not in the LUT: {effects}	{path} ఎగుమతి అయింది; LUTలో లేనివి: {effects}
+	Slip: {offset} frame	స్లిప్: {offset} ఫ్రేమ్
+	Slip: {offset} frames	స్లిప్: {offset} ఫ్రేమ్‌లు
+	at the media limit	మీడియా పరిమితి వద్ద

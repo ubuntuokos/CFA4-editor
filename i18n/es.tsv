@@ -6887,3 +6887,6 @@
 	Caption Track	Pista de subtítulos
 	Export .cube…	Exportar .cube…
 	Exported {path}; not in the LUT: {effects}	Exportado {path}; no incluido en la LUT: {effects}
+	Slip: {offset} frame	Desplazamiento: {offset} fotograma
+	Slip: {offset} frames	Desplazamiento: {offset} fotogramas
+	at the media limit	en el límite del medio

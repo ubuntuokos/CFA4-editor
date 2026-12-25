@@ -6860,3 +6860,6 @@
 	Caption Track	字幕轨道
 	Export .cube…	导出 .cube…
 	Exported {path}; not in the LUT: {effects}	已导出 {path}；LUT 中不包含：{effects}
+	Slip: {offset} frame	错动：{offset} 帧
+	Slip: {offset} frames	错动：{offset} 帧
+	at the media limit	已到媒体边界

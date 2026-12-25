@@ -6883,3 +6883,6 @@ export.summary	Low	žema
 	Caption Track	Antraščių takelis
 	Export .cube…	Eksportuoti .cube…
 	Exported {path}; not in the LUT: {effects}	Eksportuota {path}; neįtraukta į LUT: {effects}
+	Slip: {offset} frame	Slinktis: {offset} kadras
+	Slip: {offset} frames	Slinktis: {offset} kadrai
+	at the media limit	ties medijos riba

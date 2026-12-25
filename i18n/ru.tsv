@@ -6863,3 +6863,6 @@
 	Caption Track	Дорожка субтитров
 	Export .cube…	Экспорт .cube…
 	Exported {path}; not in the LUT: {effects}	Экспортировано: {path}; не вошло в LUT: {effects}
+	Slip: {offset} frame	Скольжение: {offset} кадр
+	Slip: {offset} frames	Скольжение, кадров: {offset}
+	at the media limit	на границе медиа
