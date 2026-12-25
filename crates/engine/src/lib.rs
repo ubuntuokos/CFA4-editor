@@ -39,6 +39,7 @@ pub mod control_surfaces;
 mod copy_commands;
 pub mod creative_workflow;
 pub mod credits;
+pub mod dcp_drive;
 pub mod dcp_export;
 pub mod dcp_import;
 pub mod dcp_package;
