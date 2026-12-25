@@ -170,7 +170,8 @@ proxies (`media.createProxies`, `media.attachProxies`, `media.findCameraProxies`
 **Pause and resume a render** (KDN-61): `export.queue.pause {"id"?}` holds an encoding export between batches and `export.queue.resume {"id"?}` lets it continue; with no `id` every encoding export is affected (`changed` lists the ids). Only formats written batch by batch can pause (a named item of another format, or one that is not encoding, is an error; without an `id` those are skipped). Cancelling a paused export stops it. The queue list shows `paused`.
 **Project archive** (KDN-45): `file.projectManager … "archive": "zip"|"tar"` also packs the finished folder into one archive, `<destination>.zip|.tar` next to it or at `archivePath` (which may not lie inside the destination; an existing archive needs `overwrite`). Zip entries are stored, not deflated (project media is already compressed), UTF-8 named, and use ZIP64 wherever a size, offset or the entry count needs it; tar is POSIX ustar (GNU base-256 sizes past 8 GiB). Symbolic links are skipped, never followed. The archive is written as `<name>.part` and renamed when complete, so a cancel or error leaves no half archive. A dry run reports the archive path and writes nothing.
 
-**Moving clips**: `timeline.move {moves: [{clip, track, time}], insert?, linked?}` → `{moved: [clip ids]}`.
+**Moving clips**: `timeline.move {moves: [{clip, track, time}], insert?, linked?, captions?: [id]}` → `{moved: [clip ids]}`.
+`captions` move by the same offset as the first listed clip (all or nothing, one undo step; not with `copy` or `insert`).
 With Linked Selection on (the default; `linked` overrides the toggle for one call) the linked
 partners of a listed clip that are not listed themselves move by the same time offset and stay on
 their own tracks, so picture and sound stay in sync. Like a listed clip, a partner overwrites
@@ -210,7 +211,7 @@ the result's `sourceInClamped: [ids]` (present with `keepSourceIn`) names the cl
 rec2100-hlg, wideGamut, autoToneMap}`, `clip.interpretFootage {items?, colorSpace?: auto|<id>, pixelAspect?: [num, den]|file, auroDecoding?: bool}`
 (`auroDecoding: false` plays an Auro-3D carrier as its own channels, #323),
 `color.spaces`, `media.colorInfo {item}`, `media.auroInfo {item}` (`{carrier, decoding, audio}`); LUTs: `lut.import {path, name?}`, `lut.list`,
-`lut.remove {id}`, `lut.export {lut, path, format?}` (cube, 3dl or clf), `lut.checkProfile {path, profile?}` (checks a `.clf` file against the SMPTE ST 2136-10 broadcast profiles, `Live_Broadcast_LUT33` / `Live_Broadcast_LUT65` / `Live_Broadcast_Advanced`, or the one it declares; answers `{path, profile, conforms, findings[{severity, message}]}` and changes nothing), `lumetri.setInputLut` / `lumetri.setLook
+`lut.remove {id}`, `lut.export {lut, path, format?}` (cube, 3dl or clf), `lumetri.exportCube {path, clip?}` (the clip's Lumetri grade as a `.cube` file), `lut.checkProfile {path, profile?}` (checks a `.clf` file against the SMPTE ST 2136-10 broadcast profiles, `Live_Broadcast_LUT33` / `Live_Broadcast_LUT65` / `Live_Broadcast_Advanced`, or the one it declares; answers `{path, profile, conforms, findings[{severity, message}]}` and changes nothing), `lumetri.setInputLut` / `lumetri.setLook
 {clip?, lut: lib:<id>|builtin:<id>|"", path?}`, `lumetri.setSection {clip?, section, on?}`,
 `lumetri.applyMatch {clip?, referenceTime|referenceFrame|referenceTimecode, faceDetection?}`. Without
 params the menu entries open dialogs (ids `colorDialog.space.<id>`, `colorDialog.working.<id>`,

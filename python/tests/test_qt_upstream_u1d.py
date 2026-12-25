@@ -233,3 +233,30 @@ def test_real_engine_u1d_lumetri_exports_a_cube(app: Any, tmp_path: Path, monkey
         win._quit_confirmed = True
         win.close()
         engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_u1d_select_all_and_track_select_take_captions(app: Any, tmp_path: Path) -> None:  # noqa: F811
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+    tl = win.timeline.canvas
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        win.execute("captions.add", {"text": "Late", "seconds": 600, "durationSeconds": 2})
+        assert wait_until(app, lambda: bool(tl.caption_tracks()) and bool(tl.caption_tracks()[0].get("captions")), 30_000)
+        cid = tl.caption_tracks()[0]["captions"][0]["id"]
+
+        win.execute("edit.selectAll", {})
+        assert wait_until(app, lambda: cid in tl.caption_selection, 30_000)
+
+        assert cid in tl.track_select_captions(0, True)
+        assert cid not in tl.track_select_captions(0, False)
+    finally:
+        win.close()
+        engine.stop()

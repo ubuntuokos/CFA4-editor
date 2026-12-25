@@ -545,6 +545,7 @@ class TimelineCanvas(QWidget):
         self.playhead = 0
         self.tool = "selection"
         self._drag: Drag | None = None
+        self._drag_captions: list[Any] = []  # what a Track Select drag takes with its clips
         # G1: at most one pending drag-move (latest pointer position wins).
         self._pending_move: tuple[QPoint, Qt.KeyboardModifier] | None = None
         self._move_busy = False
@@ -972,6 +973,13 @@ class TimelineCanvas(QWidget):
                 if (int(c.get("end") or 0) > t) if forward else (int(c.get("start") or 0) < t):
                     ids.append(c.get("clip"))
         return ids
+
+    def track_select_captions(self, t: int, forward: bool) -> list[Any]:
+        """The captions Track Select takes with its clips, so subtitles stay in sync (upstream
+        #3388): those ending after (starting before) ``t`` on unlocked caption tracks."""
+        return [c.get("id") for track in self.caption_tracks() if track.get("locked") is not True
+                for c in track.get("captions") or []
+                if ((int(c.get("end") or 0) > t) if forward else (int(c.get("start") or 0) < t))]
 
     def snap(self, ticks: int, exclude: set[Any]) -> int:
         """Snap to the playhead and clip edges within SNAP_PX."""
@@ -2596,8 +2604,13 @@ class TimelineCanvas(QWidget):
             self.command.emit("timeline.select", {"clips": ids})
             if self.sequence is not None:
                 self.sequence["selection"] = ids
+            captions: list[Any] = []
+            if not mods & Qt.KeyboardModifier.ShiftModifier:  # Shift keeps to the clicked track
+                captions = self.track_select_captions(t, self.tool == "trackSelectForward")
+                self.command.emit("captions.select", {"captions": captions, "add": True})
             if clip is not None and ids:  # as in Premiere, a drag moves what was just selected
                 self._drag = Drag("move", clip, pos, int(clip.get("start") or 0))
+                self._drag_captions = captions
             return
         if clip is None:
             if pos.x() >= z(HEADER_W):
@@ -3090,6 +3103,9 @@ class TimelineCanvas(QWidget):
             params["insert"] = True
         if copy:
             params["copy"] = True
+        # an insert already carries the sync-locked caption tracks; a copy leaves captions alone
+        if self._drag_captions and not (insert or copy) and self.tool in ("trackSelectForward", "trackSelectBackward"):
+            params["captions"] = self._drag_captions
         self.command.emit("timeline.move", params)
 
     def _moved_rows(self, d: Drag) -> list[Row]:

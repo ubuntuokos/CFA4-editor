@@ -560,7 +560,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.19.0 | #3294 | vp9: best-fit buffer pool, no clearing of recycled strip planes and mode info | C | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.19.0 | #993 | #977: MP3 export with a clean-room Layer III encoder | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #1880 | Naming: Color Grading and Video Scopes for Lumetri; External Video Output | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.19.0 | #1962 | Timeline: box selection and Select All include captions | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.19.0 | #1962 | Timeline: box selection and Select All include captions | C+D | átvesz (motor; sávkijelölő egérkeret a Qt6-ban nincs) | kézi port | – | – | folyamatban |
 | 0.19.0 | #3547 | Enable Feet + Frames (35mm / 16mm) and Frames display formats | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #4093 | New Item and File > New put the item in the open bin | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #4127 | Lumetri: export a clip's grade as a .cube LUT | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
@@ -730,7 +730,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #3367 | edit: slip on frame-held no-length media has no floor either | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #1435 | Add shared custom colors and complete marker editing | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #3094 | graphics: gradient stops in Properties can carry opacity | C+D | átvesz (motor + Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
-| 0.16.0 | #3388 | timeline: address review of the Track Select caption move | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.16.0 | #3388 | timeline: address review of the Track Select caption move | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.16.0 | #3746 | Integration: backlog round r1 (244 PRs) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #1445 | ui: highlight selected items in the project bin | D | már megvan (Qt6): a Qt6 natív listája jelöli a kijelölt elemeket | tisztán | – | – | lezárva |
 | 0.16.0 | #2443 | [upstream]App::toast is gone; engine toasts reach the status bar | D | kihagy: egui-belső átrendezés | kézi port | – | – | lezárva |
