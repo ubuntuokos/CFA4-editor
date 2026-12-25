@@ -6965,3 +6965,31 @@ export.summary	Low	låg
 	Kernel driver	Kärndrivrutin
 	Reported by the hardware, not measured.	Rapporterat av hårdvaran, inte mätt.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	En krypterad Interop-komposition har sina undertexter okrypterade, eftersom Interop-undertexter inte kan krypteras (ISDCF Doc 14)
+	Note on Picture	Anteckning i bilden
+	Click or drag on the Program monitor	Klicka eller dra i programmonitorn
+	Write a note for this spot…	Skriv en anteckning för den här platsen…
+	Save Grade as LUT…	Spara färggradering som LUT…
+	Identity HaldCLUT…	Neutral HaldCLUT…
+	Import CDL…	Importera CDL…
+	Export CDL…	Exportera CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Spara klippets färgeffekter som en .cube- eller .clf-LUT
+	LUT size	LUT-storlek
+	not a per-pixel color effect	inte en färgeffekt per pixel
+	masked effect	maskerad effekt
+	keyframed: current frame value used	med nyckelbildrutor: värdet för aktuell bildruta används
+	HSL Denoise	HSL-brusreducering
+	HSL Blur	HSL-oskärpa
+	HSL Show Mask	HSL-maskvisning
+	{path}: grade saved as LUT	{path}: graderingen sparad som LUT
+	Not in the LUT: {effect} ({reason})	Inte med i LUT: {effect} ({reason})
+	ASC CDL correction	ASC CDL-korrigering
+	LUT Library	LUT-bibliotek
+	User LUT folder	Mapp för egna LUT:ar
+	Validate…	Validera…
+	3D Asset Check	Kontroll av 3D-resurs
+	Skeleton:	Skelett:
+	Check results:	Kontrollresultat:
+	Save Report…	Spara rapport…
+	Not verifiable	Kan inte verifieras
+	Check error	Kontrollfel
+	The report was saved.	Rapporten har sparats.

@@ -12,6 +12,7 @@
 pub mod assist;
 pub mod audio;
 pub mod audio_fx;
+pub mod bake;
 pub mod blend;
 pub mod camera_path;
 pub mod camera_smooth;
@@ -22,6 +23,7 @@ pub mod effects;
 pub mod epipolar;
 pub mod flow;
 pub mod gpufx;
+pub mod graph;
 pub mod graphic_clip;
 pub mod graphics;
 pub mod homography;

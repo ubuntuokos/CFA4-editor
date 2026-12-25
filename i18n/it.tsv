@@ -6963,3 +6963,31 @@
 	Kernel driver	Driver del kernel
 	Reported by the hardware, not measured.	Dichiarato dall'hardware, non misurato.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Una composizione Interop cifrata ha i sottotitoli in chiaro, perché i sottotitoli Interop non possono essere cifrati (ISDCF Doc 14)
+	Note on Picture	Nota sull’immagine
+	Click or drag on the Program monitor	Fai clic o trascina sul monitor Programma
+	Write a note for this spot…	Scrivi una nota per questo punto…
+	Save Grade as LUT…	Salva la correzione colore come LUT…
+	Identity HaldCLUT…	HaldCLUT neutro…
+	Import CDL…	Importa CDL…
+	Export CDL…	Esporta CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Salva gli effetti colore della clip come LUT .cube o .clf
+	LUT size	Dimensione LUT
+	not a per-pixel color effect	non è un effetto colore per pixel
+	masked effect	effetto con maschera
+	keyframed: current frame value used	con fotogrammi chiave: usato il valore del fotogramma corrente
+	HSL Denoise	Riduzione rumore HSL
+	HSL Blur	Sfocatura HSL
+	HSL Show Mask	Mostra maschera HSL
+	{path}: grade saved as LUT	{path}: correzione salvata come LUT
+	Not in the LUT: {effect} ({reason})	Non incluso nella LUT: {effect} ({reason})
+	ASC CDL correction	Correzione ASC CDL
+	LUT Library	Libreria LUT
+	User LUT folder	Cartella LUT utente
+	Validate…	Convalida…
+	3D Asset Check	Controllo della risorsa 3D
+	Skeleton:	Scheletro:
+	Check results:	Risultati del controllo:
+	Save Report…	Salva rapporto…
+	Not verifiable	Non verificabile
+	Check error	Errore di controllo
+	The report was saved.	Il rapporto è stato salvato.

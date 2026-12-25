@@ -6963,3 +6963,31 @@ export.summary	Low	laag
 	Kernel driver	Kernelstuurprogramma
 	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Een versleutelde Interop-compositie heeft haar ondertitels onversleuteld, omdat Interop-ondertitels niet kunnen worden versleuteld (ISDCF Doc 14)
+	Note on Picture	Notitie op het beeld
+	Click or drag on the Program monitor	Klik of sleep op de programmamonitor
+	Write a note for this spot…	Schrijf een notitie bij deze plek…
+	Save Grade as LUT…	Grading opslaan als LUT…
+	Identity HaldCLUT…	Neutrale HaldCLUT…
+	Import CDL…	CDL importeren…
+	Export CDL…	CDL exporteren…
+	Save the clip's color effects as a .cube or .clf LUT	De kleureffecten van de clip opslaan als .cube- of .clf-LUT
+	LUT size	LUT-grootte
+	not a per-pixel color effect	geen kleureffect per pixel
+	masked effect	gemaskeerd effect
+	keyframed: current frame value used	met keyframes: waarde van het huidige frame gebruikt
+	HSL Denoise	HSL-ruisonderdrukking
+	HSL Blur	HSL-vervaging
+	HSL Show Mask	HSL-maskerweergave
+	{path}: grade saved as LUT	{path}: grading opgeslagen als LUT
+	Not in the LUT: {effect} ({reason})	Niet in de LUT: {effect} ({reason})
+	ASC CDL correction	ASC CDL-correctie
+	LUT Library	LUT-bibliotheek
+	User LUT folder	Map met eigen LUT's
+	Validate…	Valideren…
+	3D Asset Check	Controle van 3D-asset
+	Skeleton:	Skelet:
+	Check results:	Controleresultaten:
+	Save Report…	Rapport opslaan…
+	Not verifiable	Niet te controleren
+	Check error	Controlefout
+	The report was saved.	Het rapport is opgeslagen.

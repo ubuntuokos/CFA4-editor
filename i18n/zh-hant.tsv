@@ -6962,3 +6962,31 @@ export.summary	Low	低
 	Kernel driver	核心驅動程式
 	Reported by the hardware, not measured.	由硬體回報，未經實測。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕為明文，因為 Interop 字幕無法加密（ISDCF Doc 14）
+	Note on Picture	在畫面上加註記
+	Click or drag on the Program monitor	在節目監視器上按一下或拖曳
+	Write a note for this spot…	為此位置撰寫註記…
+	Save Grade as LUT…	將調色另存為 LUT…
+	Identity HaldCLUT…	中性 HaldCLUT…
+	Import CDL…	匯入 CDL…
+	Export CDL…	匯出 CDL…
+	Save the clip's color effects as a .cube or .clf LUT	將剪輯的色彩效果儲存為 .cube 或 .clf LUT
+	LUT size	LUT 尺寸
+	not a per-pixel color effect	不是逐像素色彩效果
+	masked effect	含遮罩的效果
+	keyframed: current frame value used	含關鍵影格：使用目前影格的值
+	HSL Denoise	HSL 降噪
+	HSL Blur	HSL 模糊
+	HSL Show Mask	HSL 遮罩顯示
+	{path}: grade saved as LUT	{path}：調色已儲存為 LUT
+	Not in the LUT: {effect} ({reason})	未包含於 LUT：{effect}（{reason}）
+	ASC CDL correction	ASC CDL 校正
+	LUT Library	LUT 資料庫
+	User LUT folder	使用者 LUT 資料夾
+	Validate…	驗證…
+	3D Asset Check	3D 資產檢查
+	Skeleton:	骨架：
+	Check results:	檢查結果：
+	Save Report…	儲存報告…
+	Not verifiable	無法驗證
+	Check error	檢查錯誤
+	The report was saved.	報告已儲存。

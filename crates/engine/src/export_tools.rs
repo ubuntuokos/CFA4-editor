@@ -531,6 +531,11 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             .ok_or_else(|| bad(cmd, "dcpSubtitleLanguage: an RFC 5646 tag such as en-US or hu-HU (empty = the package language)"))?;
         settings.dcp_subtitle_language = tag.to_string();
     }
+    if let Some(v) = p.get("dcpExtraSubtitleLanguages") {
+        let list: Option<Vec<String>> = v.as_array().and_then(|a| a.iter().map(|t| t.as_str().map(|t| t.trim().to_string())).collect());
+        settings.dcp_extra_subtitle_languages =
+            list.ok_or_else(|| bad(cmd, "dcpExtraSubtitleLanguages: a list of RFC 5646 tags such as [\"en-US\", \"de\"]"))?;
+    }
     if let Some(v) = str_p(p, "dcpSubtitleFont") {
         settings.dcp_subtitle_font = v.trim().to_string();
     }

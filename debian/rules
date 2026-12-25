@@ -1,0 +1,34 @@
+#!/usr/bin/make -f
+# Offline source build (CFA4-TERJESZTES-001 T1). The crates come from rust-vendor/, which
+# scripts/release/make-source-package.sh puts into the orig tarball.
+export PATH := /usr/lib/rust-1.97/bin:$(PATH)
+export CARGO_HOME := $(CURDIR)/debian/cargo-home
+export CARGO_TARGET_DIR := $(CURDIR)/target
+
+# No cfa4-cli/ffmpeg: Ubuntu 26.04 has an older FFmpeg than CFA4_FFMPEG_MIN_VERSION (T2).
+FEATURES := cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
+
+%:
+	dh $@
+
+override_dh_auto_clean:
+	rm -rf debian/cargo-home target
+
+override_dh_clean:
+	dh_clean -Xrust-vendor/
+
+override_dh_auto_configure:
+	test -d rust-vendor
+	mkdir -p $(CARGO_HOME)
+	printf '[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' \
+	  $(CURDIR)/rust-vendor >$(CARGO_HOME)/config.toml
+
+override_dh_auto_build:
+	cargo build --release --offline --locked -p cfa4-cli --features "$(FEATURES)"
+	cargo build --release --offline --locked -p cfa4-fetch
+	cargo build --release --offline --locked -p cfa4-system-helper
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	CFA4_PACKAGE_FEATURES="$(FEATURES)" bash debian/stage.sh $(CURDIR) $(CURDIR)/debian/cfa4

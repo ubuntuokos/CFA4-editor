@@ -2728,6 +2728,7 @@ dependencies = [
 name = "cfa4-render"
 version = "0.10.0"
 dependencies = [
+ "blake3",
  "cfa4-audio-dsp",
  "cfa4-captions",
  "cfa4-color",
@@ -2737,6 +2738,7 @@ dependencies = [
  "cfa4-h264",
  "cfa4-h264enc",
  "cfa4-media",
+ "cfa4-metrics",
  "cfa4-motion",
  "cfa4-project",
  "cfa4-text",

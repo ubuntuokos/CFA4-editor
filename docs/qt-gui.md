@@ -162,7 +162,7 @@ line longer than 4 MiB is skipped with an error reply.
 | `scopes.image` | `{kind, time?, waveformType?, paradeType?, colorSpace?, brightness?, scale?, clamp?, rows?}` | `{kind, w, h, format: "rgba8premultiplied", lo, hi, nits, colorSpace, parades, nitsTicks?, extent?, skinToneDeg?, targets?, hls?}` + `w·h·4` bytes: one Lumetri scope's trace image of the active sequence's frame; the GUI draws the graticule |
 | `mediaBrowser.inspect` | `{path?, probe?}` | `{dir, canBack, canForward, canUp, selection, favorite, fileTypes, view, columns, importAsImageSequence, hoverScrub, thumbnailSize, recent, createFolderForImportedProjects, allowDuplicateMedia, ingest, fileTypeChoices, extensions, allColumns, entries: [{name, path, isDir, kind, numbered, inProject, cells}], pending, error?}`: the Media Browser; `cells` are the list columns' texts, probing at most `probe` (8) new files per call (`pending` are left) |
 | `mediaBrowser.thumbnail` | `{path, fraction?, width?}` | `{w, h, format: "rgba8", path, time}` + RGBA8: a file's thumbnail `fraction` (0.3) into it, in the project or not |
-| `lumetri.inspect` | `{clip?, time?}` | `{clip, name, hdr, effect, enabled, mediaTime, start, end, params: {id: {type, value, label, animated, …}}, luts: {input, look, spaces}, warnings: [{slot, code, lutSpace, signalSpace}]}`: the Lumetri Color panel; `warnings` (`space_mismatch`, `double_log`) are notes on a LUT whose known input space does not fit the signal it receives, and never change the picture; `clip: null` without a selected video clip, `effect: null` without a Lumetri effect; floats carry `min`/`max`/`softMin`/`softMax`/`decimals`/`default`, curves their points and the drawn `line` (128 y values) |
+| `lumetri.inspect` | `{clip?, time?}` | `{clip, name, hdr, effect, enabled, mediaTime, start, end, params: {id: {type, value, label, animated, …}}, luts: {input, look, spaces, folder: [{path, name}], scanning}, warnings: [{slot, code, lutSpace, signalSpace}]}`: the Lumetri Color panel; `warnings` (`space_mismatch`, `double_log`) are notes on a LUT whose known input space does not fit the signal it receives, and never change the picture; `clip: null` without a selected video clip, `effect: null` without a Lumetri effect; floats carry `min`/`max`/`softMin`/`softMax`/`decimals`/`default`, curves their points and the drawn `line` (128 y values) |
 | `text.inspect` | `{time?}` | `{sequence, graphics: [{clip, layer, start, timecode, track, name, text, at}], graphicSelection: {clips, layers}, captionFormats, speech}`: the Text panel's Graphics tab (every text layer of the sequence, by start, track, layer; `at` is the time its text is read and set at), the caption formats and whether speech-to-text is available |
 | `graphics.inspect` | `{time?}` | `{clip, name, labelColor, layers: [{layer, effectIndex, kind, name, enabled}], layer, kind, effectIndex, params: {id: {value, animatable, animated}}, pin, time: {intro, outro}, roll, rollModes, shapes, fillKinds, strokes, template}`: Essential Graphics ▸ Edit for the selected graphic clip (`clip: null` without one); the selected layer's properties at the playhead as `graphics.set` takes them (colours `#rrggbb`, points `[x, y]`, choices as indices), durations in sequence frames |
 | `tts.previewAudio` | `{sampleRate?, channels?}` | `{seconds, sampleRate, channels, frames}` + little-endian f32 frames: the last `tts.preview` (Text to Speech ▸ Preview, Hear this voice) resampled for the output device, every channel the same |
@@ -203,6 +203,13 @@ playhead. A click goes to the range. A note follows its clip when the clip moves
 once the range plays differently. Notes are not markers: they are not saved with the project,
 not exported and not undo steps. Agents use the same commands (`tack.add`, `tack.list`,
 `tack.remove`).
+
+*Note on Picture* (CFA4-OPENFILM-CAPABILITY-ADAPTATION-001, OF-4) then a click or a drag on the
+Program monitor gives the note its place: `tack.add` `point` `[x, y]` or `rect`
+`[x, y, width, height]` in sequence frame pixels. The note belongs to the frame at the playhead and
+records the clip and graphic layer (`uid`) under the point, or under the middle of the rectangle.
+`tack.list` returns it as `spot`; the monitor draws it while the playhead is in the note's range.
+The hit test uses a layer's content box and the clip's Motion, not its effects or transparency.
 
 ## Known Qt issues
 

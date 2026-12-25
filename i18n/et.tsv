@@ -6965,3 +6965,31 @@ export.summary	Low	madal
 	Kernel driver	Tuuma draiver
 	Reported by the hardware, not measured.	Riistvara teatatud, mõõtmata.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Krüpteeritud Interop-kompositsioonil on subtiitrid krüpteerimata, sest Interopi subtiitreid ei saa krüpteerida (ISDCF Doc 14)
+	Note on Picture	Märkus pildile
+	Click or drag on the Program monitor	Klõpsake või lohistage programmimonitoril
+	Write a note for this spot…	Kirjutage märkus selle koha kohta…
+	Save Grade as LUT…	Salvesta värvikorrektsioon LUT-ina…
+	Identity HaldCLUT…	Neutraalne HaldCLUT…
+	Import CDL…	Impordi CDL…
+	Export CDL…	Ekspordi CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Salvesta klipi värviefektid .cube- või .clf-LUT-ina
+	LUT size	LUT-i suurus
+	not a per-pixel color effect	ei ole pikslipõhine värviefekt
+	masked effect	maskiga efekt
+	keyframed: current frame value used	võtmekaadritega: kasutati praeguse kaadri väärtust
+	HSL Denoise	HSL-i müraeemaldus
+	HSL Blur	HSL-i hägustus
+	HSL Show Mask	HSL-i maski kuvamine
+	{path}: grade saved as LUT	{path}: korrektsioon salvestati LUT-ina
+	Not in the LUT: {effect} ({reason})	Pole LUT-is: {effect} ({reason})
+	ASC CDL correction	ASC CDL korrektsioon
+	LUT Library	LUT-ide kogu
+	User LUT folder	Kasutaja LUT-ide kaust
+	Validate…	Valideeri…
+	3D Asset Check	3D-vara kontroll
+	Skeleton:	Skelett:
+	Check results:	Kontrolli tulemused:
+	Save Report…	Salvesta aruanne…
+	Not verifiable	Ei saa kontrollida
+	Check error	Kontrolli viga
+	The report was saved.	Aruanne salvestati.

@@ -6966,3 +6966,31 @@ export.summary	Low	დაბალი
 	Kernel driver	ბირთვის დრაივერი
 	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	დაშიფრულ Interop კომპოზიციას სუბტიტრები დაუშიფრავი აქვს, რადგან Interop სუბტიტრების დაშიფვრა შეუძლებელია (ISDCF Doc 14)
+	Note on Picture	შენიშვნა გამოსახულებაზე
+	Click or drag on the Program monitor	დააწკაპუნეთ ან გადაათრიეთ პროგრამის მონიტორზე
+	Write a note for this spot…	დაწერეთ შენიშვნა ამ ადგილისთვის…
+	Save Grade as LUT…	ფერის კორექციის შენახვა LUT-ად…
+	Identity HaldCLUT…	ნეიტრალური HaldCLUT…
+	Import CDL…	CDL-ის იმპორტი…
+	Export CDL…	CDL-ის ექსპორტი…
+	Save the clip's color effects as a .cube or .clf LUT	კლიპის ფერის ეფექტების შენახვა .cube ან .clf LUT-ად
+	LUT size	LUT-ის ზომა
+	not a per-pixel color effect	არ არის პიქსელური ფერის ეფექტი
+	masked effect	ნიღბიანი ეფექტი
+	keyframed: current frame value used	საკვანძო კადრებით: გამოყენებულია მიმდინარე კადრის მნიშვნელობა
+	HSL Denoise	HSL ხმაურის მოცილება
+	HSL Blur	HSL გაბუნდოვნება
+	HSL Show Mask	HSL ნიღბის ჩვენება
+	{path}: grade saved as LUT	{path}: კორექცია შენახულია LUT-ად
+	Not in the LUT: {effect} ({reason})	LUT-ში არ არის: {effect} ({reason})
+	ASC CDL correction	ASC CDL კორექცია
+	LUT Library	LUT ბიბლიოთეკა
+	User LUT folder	მომხმარებლის LUT საქაღალდე
+	Validate…	შემოწმება…
+	3D Asset Check	3D რესურსის შემოწმება
+	Skeleton:	ჩონჩხი:
+	Check results:	შემოწმების შედეგები:
+	Save Report…	ანგარიშის შენახვა…
+	Not verifiable	შემოწმება შეუძლებელია
+	Check error	შემოწმების შეცდომა
+	The report was saved.	ანგარიში შენახულია.

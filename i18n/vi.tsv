@@ -6963,3 +6963,31 @@ export.summary	Low	thấp
 	Kernel driver	Trình điều khiển nhân
 	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Một composition Interop được mã hóa có phụ đề không mã hóa, vì phụ đề Interop không thể mã hóa (ISDCF Doc 14)
+	Note on Picture	Ghi chú trên hình
+	Click or drag on the Program monitor	Nhấp hoặc kéo trên màn hình chương trình
+	Write a note for this spot…	Viết ghi chú cho vị trí này…
+	Save Grade as LUT…	Lưu chỉnh màu thành LUT…
+	Identity HaldCLUT…	HaldCLUT trung tính…
+	Import CDL…	Nhập CDL…
+	Export CDL…	Xuất CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Lưu hiệu ứng màu của clip thành LUT .cube hoặc .clf
+	LUT size	Kích thước LUT
+	not a per-pixel color effect	không phải hiệu ứng màu theo từng điểm ảnh
+	masked effect	hiệu ứng có mặt nạ
+	keyframed: current frame value used	có khung hình khóa: dùng giá trị của khung hiện tại
+	HSL Denoise	Khử nhiễu HSL
+	HSL Blur	Làm mờ HSL
+	HSL Show Mask	Hiện mặt nạ HSL
+	{path}: grade saved as LUT	{path}: đã lưu chỉnh màu thành LUT
+	Not in the LUT: {effect} ({reason})	Không có trong LUT: {effect} ({reason})
+	ASC CDL correction	Hiệu chỉnh ASC CDL
+	LUT Library	Thư viện LUT
+	User LUT folder	Thư mục LUT người dùng
+	Validate…	Kiểm tra hợp lệ…
+	3D Asset Check	Kiểm tra tài nguyên 3D
+	Skeleton:	Bộ xương:
+	Check results:	Kết quả kiểm tra:
+	Save Report…	Lưu báo cáo…
+	Not verifiable	Không thể xác minh
+	Check error	Lỗi kiểm tra
+	The report was saved.	Đã lưu báo cáo.

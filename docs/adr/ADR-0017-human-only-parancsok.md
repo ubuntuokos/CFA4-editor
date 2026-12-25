@@ -149,3 +149,11 @@ A 2. fejezet szerint a `human_only` GUI-útvonal, a vezérlőcsatorna-védelem �
 | **B-6** | Az S3-1c várja meg az ADR 0017 GUI-útvonalát (6. fejezet) | igen |
 | **B-7** | Hely és mód: az ADR 0017 végén „1. módosítás”, külön, csak dokumentumot érintő PR | igen |
 
+### 1.1 kiegészítés: `skill.delete` (JÓVÁHAGYVA, István, 2026-12-24)
+
+Projekt: CFA4-SKILLS-PLAN-001, 13.6 (SM-3, D46), a H2 lépés. Kódot nem változtat.
+
+- **Új `human_only` tag:** `skill.delete`. A parancs az 1. módosítás után készült; a skill registry-bejegyzését, jelentéseit, állapotnaplóját és telepítési naplóját törli, ezért a `HUMAN_ONLY` lista tagja, akkor is, ha a kitettséget nem növeli.
+- **A `skill.override` nem külön parancs** a megvalósításban: a `skill.activate` `override_reason` paramétere, így annak a `human_only` jelölése fedi.
+- **Sorrend:** a listát a CFA4-AI_modules veszi fel (P-O2, SM-A). Az 1. módosítás 3–5., 7. és 9. pontja (challenge, motor-megbízás, párbeszéd) a skill-panellel együtt jár (S3-1c, S3-5); addig az ember a `skillqa` parancssorából aktivál (terv 13.3).
+

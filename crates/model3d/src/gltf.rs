@@ -15,7 +15,7 @@ fn u32_at(b: &[u8], at: usize) -> Option<u32> {
 }
 
 /// The JSON chunk and the optional BIN chunk of a GLB container.
-fn glb_chunks(bytes: &[u8]) -> Result<(&[u8], Option<&[u8]>), Error> {
+pub(crate) fn glb_chunks(bytes: &[u8]) -> Result<(&[u8], Option<&[u8]>), Error> {
     let bad = |m: &str| invalid(Format::Glb, m);
     if bytes.get(0..4) != Some(&GLB_MAGIC[..]) {
         return Err(bad("missing glTF magic"));
@@ -50,7 +50,7 @@ fn glb_chunks(bytes: &[u8]) -> Result<(&[u8], Option<&[u8]>), Error> {
     Ok((json, bin))
 }
 
-fn arr<'a>(v: &'a Value, key: &str) -> &'a [Value] {
+pub(crate) fn arr<'a>(v: &'a Value, key: &str) -> &'a [Value] {
     v.get(key).and_then(Value::as_array).map(Vec::as_slice).unwrap_or(&[])
 }
 
@@ -58,11 +58,11 @@ fn num(v: &Value, key: &str) -> Option<f64> {
     v.get(key).and_then(Value::as_f64).filter(|x| x.is_finite())
 }
 
-fn idx(v: &Value, key: &str) -> Option<usize> {
+pub(crate) fn idx(v: &Value, key: &str) -> Option<usize> {
     v.get(key).and_then(Value::as_u64).and_then(|x| usize::try_from(x).ok())
 }
 
-fn name_of(v: &Value, fallback: &str, i: usize) -> String {
+pub(crate) fn name_of(v: &Value, fallback: &str, i: usize) -> String {
     v.get("name").and_then(Value::as_str).map(str::to_string).unwrap_or_else(|| format!("{fallback} {i}"))
 }
 
@@ -137,7 +137,7 @@ fn local_matrix(n: &Value) -> [f64; 16] {
     mat_mul(&tm, &mat_mul(&r, &sm))
 }
 
-fn check_count(what: &'static str, n: usize, limits: &Limits) -> Result<(), Error> {
+pub(crate) fn check_count(what: &'static str, n: usize, limits: &Limits) -> Result<(), Error> {
     if n > limits.max_items { Err(Error::TooLarge { what, limit: limits.max_items as u64 }) } else { Ok(()) }
 }
 
@@ -200,7 +200,7 @@ pub(crate) fn parse(bytes: &[u8], format: Format, limits: &Limits, geo: Option<O
         let mesh = idx(n, "mesh").filter(|&m| m < meshes.len());
         let camera = idx(n, "camera").filter(|&c| c < cameras.len());
         if n.get("skin").is_some() {
-            scene.unsupported("skin", "skinned meshes are not interpreted");
+            scene.unsupported("skin", "skins are read for validation only; skinned meshes are not drawn or exported");
         }
         if n.get("extensions").and_then(|e| e.get("KHR_lights_punctual")).is_some() {
             scene.unsupported("light", "punctual lights are not interpreted");
@@ -252,7 +252,7 @@ pub(crate) fn parse(bytes: &[u8], format: Format, limits: &Limits, geo: Option<O
                 _ => scene.unsupported("primitive-mode", format!("mesh {i} has a point or line primitive (mode {mode})")),
             }
             if p.get("targets").is_some() {
-                scene.unsupported("morph-targets", "morph targets are not interpreted");
+                scene.unsupported("morph-targets", "morph targets are read for validation only; they are not drawn or exported");
             }
             if p.get("extensions").and_then(|e| e.get("KHR_draco_mesh_compression")).is_some() {
                 scene.unsupported("draco", "Draco-compressed geometry is not decoded");
@@ -344,8 +344,9 @@ fn b64(s: &str) -> Option<Vec<u8>> {
 }
 
 /// The bytes of every buffer: the GLB BIN chunk, a data URI or a file next to the asset.
-fn load_buffers(root: &Value, glb_bin: Option<&[u8]>, base: Option<&Path>, limits: &Limits, format: Format) -> Result<Vec<Vec<u8>>, Error> {
+pub(crate) fn load_buffers(root: &Value, glb_bin: Option<&[u8]>, base: Option<&Path>, limits: &Limits, format: Format) -> Result<Vec<Vec<u8>>, Error> {
     let mut out = Vec::new();
+    let mut total = 0u64;
     for (i, b) in arr(root, "buffers").iter().enumerate() {
         let data = match b.get("uri").and_then(Value::as_str) {
             None => glb_bin.map(<[u8]>::to_vec).filter(|_| i == 0).ok_or_else(|| invalid(format, "buffer without uri and no GLB binary chunk"))?,
@@ -363,7 +364,9 @@ fn load_buffers(root: &Value, glb_bin: Option<&[u8]>, base: Option<&Path>, limit
                 std::fs::read(&path).map_err(|e| Error::Io { path: path.display().to_string(), msg: e.to_string() })?
             }
         };
-        if data.len() as u64 > limits.max_bytes {
+        // one file named by many buffers must not multiply in memory
+        total = total.saturating_add(data.len() as u64);
+        if total > limits.max_bytes {
             return Err(Error::TooLarge { what: "buffer", limit: limits.max_bytes });
         }
         out.push(data);
@@ -372,7 +375,7 @@ fn load_buffers(root: &Value, glb_bin: Option<&[u8]>, base: Option<&Path>, limit
 }
 
 /// The byte range of accessor `a` elements: `(slice, stride, count)`.
-fn accessor_bytes<'a>(
+pub(crate) fn accessor_bytes<'a>(
     root: &Value,
     buffers: &'a [Vec<u8>],
     a: usize,

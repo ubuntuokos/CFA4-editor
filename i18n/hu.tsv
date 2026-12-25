@@ -7214,3 +7214,31 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Kernel driver	Kernelmeghajtó
 	Reported by the hardware, not measured.	A hardver jelzi, nincs megmérve.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	A titkosított Interop kompozíció feliratai titkosítatlanok, mert az Interop feliratok nem titkosíthatók (ISDCF Doc 14)
+	Note on Picture	Megjegyzés a képre
+	Click or drag on the Program monitor	Kattints vagy húzz a Program monitoron
+	Write a note for this spot…	Írj megjegyzést ehhez a helyhez…
+	Save Grade as LUT…	Színkorrekció mentése LUT-ként…
+	Identity HaldCLUT…	Semleges HaldCLUT…
+	Import CDL…	CDL importálása…
+	Export CDL…	CDL exportálása…
+	Save the clip's color effects as a .cube or .clf LUT	A klip színeffektjeinek mentése .cube vagy .clf LUT-ként
+	LUT size	LUT mérete
+	not a per-pixel color effect	nem képpontonkénti színeffekt
+	masked effect	maszkolt effekt
+	keyframed: current frame value used	kulcskockás: az aktuális képkocka értéke került be
+	HSL Denoise	HSL zajszűrés
+	HSL Blur	HSL elmosás
+	HSL Show Mask	HSL maszk megjelenítése
+	{path}: grade saved as LUT	{path}: a színkorrekció LUT-ként mentve
+	Not in the LUT: {effect} ({reason})	Nincs benne a LUT-ban: {effect} ({reason})
+	ASC CDL correction	ASC CDL korrekció
+	LUT Library	LUT-könyvtár
+	User LUT folder	Saját LUT-mappa
+	Validate…	Ellenőrzés…
+	3D Asset Check	3D-eszköz ellenőrzése
+	Skeleton:	Csontváz:
+	Check results:	Az ellenőrzés eredménye:
+	Save Report…	Jelentés mentése…
+	Not verifiable	Nem ellenőrizhető
+	Check error	Ellenőrzési hiba
+	The report was saved.	A jelentés elmentve.

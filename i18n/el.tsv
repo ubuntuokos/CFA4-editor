@@ -6965,3 +6965,31 @@ export.summary	Low	χαμηλή
 	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
 	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Μια κρυπτογραφημένη σύνθεση Interop έχει τους υπότιτλους σε καθαρό κείμενο, επειδή οι υπότιτλοι Interop δεν μπορούν να κρυπτογραφηθούν (ISDCF Doc 14)
+	Note on Picture	Σημείωση στην εικόνα
+	Click or drag on the Program monitor	Κάντε κλικ ή σύρετε στην οθόνη προγράμματος
+	Write a note for this spot…	Γράψτε μια σημείωση για αυτό το σημείο…
+	Save Grade as LUT…	Αποθήκευση διόρθωσης ως LUT…
+	Identity HaldCLUT…	Ουδέτερο HaldCLUT…
+	Import CDL…	Εισαγωγή CDL…
+	Export CDL…	Εξαγωγή CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Αποθήκευση των χρωματικών εφέ του κλιπ ως LUT .cube ή .clf
+	LUT size	Μέγεθος LUT
+	not a per-pixel color effect	δεν είναι χρωματικό εφέ ανά εικονοστοιχείο
+	masked effect	εφέ με μάσκα
+	keyframed: current frame value used	με καρέ-κλειδιά: χρησιμοποιήθηκε η τιμή του τρέχοντος καρέ
+	HSL Denoise	Αποθορυβοποίηση HSL
+	HSL Blur	Θόλωση HSL
+	HSL Show Mask	Εμφάνιση μάσκας HSL
+	{path}: grade saved as LUT	{path}: η διόρθωση αποθηκεύτηκε ως LUT
+	Not in the LUT: {effect} ({reason})	Εκτός LUT: {effect} ({reason})
+	ASC CDL correction	Διόρθωση ASC CDL
+	LUT Library	Βιβλιοθήκη LUT
+	User LUT folder	Φάκελος LUT χρήστη
+	Validate…	Επικύρωση…
+	3D Asset Check	Έλεγχος στοιχείου 3D
+	Skeleton:	Σκελετός:
+	Check results:	Αποτελέσματα ελέγχου:
+	Save Report…	Αποθήκευση αναφοράς…
+	Not verifiable	Δεν μπορεί να επαληθευτεί
+	Check error	Σφάλμα ελέγχου
+	The report was saved.	Η αναφορά αποθηκεύτηκε.

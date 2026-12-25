@@ -6946,3 +6946,31 @@
 	Kernel driver	Драйвер ядра
 	Reported by the hardware, not measured.	Сообщено оборудованием, не измерено.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	У зашифрованной композиции Interop субтитры не зашифрованы, потому что субтитры Interop нельзя шифровать (ISDCF Doc 14)
+	Note on Picture	Заметка на изображении
+	Click or drag on the Program monitor	Щёлкните или проведите по программному монитору
+	Write a note for this spot…	Напишите заметку к этому месту…
+	Save Grade as LUT…	Сохранить цветокоррекцию как LUT…
+	Identity HaldCLUT…	Нейтральный HaldCLUT…
+	Import CDL…	Импорт CDL…
+	Export CDL…	Экспорт CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Сохранить цветовые эффекты клипа как LUT .cube или .clf
+	LUT size	Размер LUT
+	not a per-pixel color effect	не является попиксельным цветовым эффектом
+	masked effect	эффект с маской
+	keyframed: current frame value used	с ключевыми кадрами: взято значение текущего кадра
+	HSL Denoise	Шумоподавление HSL
+	HSL Blur	Размытие HSL
+	HSL Show Mask	Показ маски HSL
+	{path}: grade saved as LUT	{path}: цветокоррекция сохранена как LUT
+	Not in the LUT: {effect} ({reason})	Не вошло в LUT: {effect} ({reason})
+	ASC CDL correction	Коррекция ASC CDL
+	LUT Library	Библиотека LUT
+	User LUT folder	Папка пользовательских LUT
+	Validate…	Проверить…
+	3D Asset Check	Проверка 3D-ресурса
+	Skeleton:	Скелет:
+	Check results:	Результаты проверки:
+	Save Report…	Сохранить отчёт…
+	Not verifiable	Невозможно проверить
+	Check error	Ошибка проверки
+	The report was saved.	Отчёт сохранён.

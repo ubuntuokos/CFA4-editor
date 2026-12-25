@@ -6965,3 +6965,31 @@ export.summary	Low	niska
 	Kernel driver	Upravljački program jezgre
 	Reported by the hardware, not measured.	Prijavio hardver, nije izmjereno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana Interop kompozicija ima titlove nešifrirane jer se Interop titlovi ne mogu šifrirati (ISDCF Doc 14)
+	Note on Picture	Bilješka na slici
+	Click or drag on the Program monitor	Kliknite ili povucite na programskom monitoru
+	Write a note for this spot…	Napišite bilješku za ovo mjesto…
+	Save Grade as LUT…	Spremi korekciju boje kao LUT…
+	Identity HaldCLUT…	Neutralni HaldCLUT…
+	Import CDL…	Uvezi CDL…
+	Export CDL…	Izvezi CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Spremi efekte boje isječka kao LUT .cube ili .clf
+	LUT size	Veličina LUT-a
+	not a per-pixel color effect	nije efekt boje po pikselu
+	masked effect	efekt s maskom
+	keyframed: current frame value used	s ključnim sličicama: korištena je vrijednost trenutne sličice
+	HSL Denoise	HSL uklanjanje šuma
+	HSL Blur	HSL zamućenje
+	HSL Show Mask	HSL prikaz maske
+	{path}: grade saved as LUT	{path}: korekcija spremljena kao LUT
+	Not in the LUT: {effect} ({reason})	Nije u LUT-u: {effect} ({reason})
+	ASC CDL correction	ASC CDL korekcija
+	LUT Library	Zbirka LUT-ova
+	User LUT folder	Mapa korisničkih LUT-ova
+	Validate…	Provjeri…
+	3D Asset Check	Provjera 3D resursa
+	Skeleton:	Kostur:
+	Check results:	Rezultati provjere:
+	Save Report…	Spremi izvješće…
+	Not verifiable	Nije provjerljivo
+	Check error	Pogreška provjere
+	The report was saved.	Izvješće je spremljeno.

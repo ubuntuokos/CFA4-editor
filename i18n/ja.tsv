@@ -6972,3 +6972,31 @@
 	Kernel driver	カーネルドライバー
 	Reported by the hardware, not measured.	ハードウェアの申告値であり、実測ではありません。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	暗号化された Interop コンポジションの字幕は平文です。Interop の字幕は暗号化できないためです（ISDCF Doc 14）
+	Note on Picture	画面にメモ
+	Click or drag on the Program monitor	プログラムモニターをクリックまたはドラッグしてください
+	Write a note for this spot…	この場所のメモを書く…
+	Save Grade as LUT…	グレードを LUT として保存…
+	Identity HaldCLUT…	ニュートラル HaldCLUT…
+	Import CDL…	CDL を読み込む…
+	Export CDL…	CDL を書き出す…
+	Save the clip's color effects as a .cube or .clf LUT	クリップのカラーエフェクトを .cube または .clf の LUT として保存します
+	LUT size	LUT サイズ
+	not a per-pixel color effect	ピクセル単位のカラーエフェクトではありません
+	masked effect	マスクされたエフェクト
+	keyframed: current frame value used	キーフレームあり: 現在のフレームの値を使用
+	HSL Denoise	HSL ノイズ除去
+	HSL Blur	HSL ブラー
+	HSL Show Mask	HSL マスク表示
+	{path}: grade saved as LUT	{path}: グレードを LUT として保存しました
+	Not in the LUT: {effect} ({reason})	LUT に含まれません: {effect} ({reason})
+	ASC CDL correction	ASC CDL 補正
+	LUT Library	LUT ライブラリ
+	User LUT folder	ユーザー LUT フォルダー
+	Validate…	検証…
+	3D Asset Check	3Dアセットの検証
+	Skeleton:	スケルトン:
+	Check results:	検証結果:
+	Save Report…	レポートを保存…
+	Not verifiable	検証不可
+	Check error	検証エラー
+	The report was saved.	レポートを保存しました。

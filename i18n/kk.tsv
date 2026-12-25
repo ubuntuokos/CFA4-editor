@@ -6965,3 +6965,31 @@ export.summary	Low	төмен
 	Kernel driver	Ядро драйвері
 	Reported by the hardware, not measured.	Жабдық хабарлаған, өлшенбеген.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрланған Interop композициясының субтитрлері шифрланбаған, себебі Interop субтитрлерін шифрлау мүмкін емес (ISDCF Doc 14)
+	Note on Picture	Кескінге жазба
+	Click or drag on the Program monitor	Бағдарлама мониторында басыңыз немесе сүйреңіз
+	Write a note for this spot…	Осы орынға жазба жазыңыз…
+	Save Grade as LUT…	Түс түзетуін LUT ретінде сақтау…
+	Identity HaldCLUT…	Бейтарап HaldCLUT…
+	Import CDL…	CDL импорттау…
+	Export CDL…	CDL экспорттау…
+	Save the clip's color effects as a .cube or .clf LUT	Клиптің түс эффектілерін .cube немесе .clf LUT ретінде сақтау
+	LUT size	LUT өлшемі
+	not a per-pixel color effect	пиксельдік түс эффектісі емес
+	masked effect	маскалы эффект
+	keyframed: current frame value used	негізгі кадрлы: ағымдағы кадрдың мәні алынды
+	HSL Denoise	HSL шуды жою
+	HSL Blur	HSL бұлыңғырлау
+	HSL Show Mask	HSL масканы көрсету
+	{path}: grade saved as LUT	{path}: түзету LUT ретінде сақталды
+	Not in the LUT: {effect} ({reason})	LUT құрамында жоқ: {effect} ({reason})
+	ASC CDL correction	ASC CDL түзетуі
+	LUT Library	LUT кітапханасы
+	User LUT folder	Пайдаланушы LUT қалтасы
+	Validate…	Тексеру…
+	3D Asset Check	3D ресурсын тексеру
+	Skeleton:	Қаңқа:
+	Check results:	Тексеру нәтижелері:
+	Save Report…	Есепті сақтау…
+	Not verifiable	Тексеру мүмкін емес
+	Check error	Тексеру қатесі
+	The report was saved.	Есеп сақталды.

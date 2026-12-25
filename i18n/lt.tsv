@@ -6966,3 +6966,31 @@ export.summary	Low	žema
 	Kernel driver	Branduolio tvarkyklė
 	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Užšifruota Interop kompozicija turi nešifruotus subtitrus, nes Interop subtitrų užšifruoti negalima (ISDCF Doc 14)
+	Note on Picture	Pastaba vaizde
+	Click or drag on the Program monitor	Spustelėkite arba vilkite programos monitoriuje
+	Write a note for this spot…	Parašykite pastabą šiai vietai…
+	Save Grade as LUT…	Išsaugoti spalvų korekciją kaip LUT…
+	Identity HaldCLUT…	Neutralus HaldCLUT…
+	Import CDL…	Importuoti CDL…
+	Export CDL…	Eksportuoti CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Išsaugoti klipo spalvų efektus kaip .cube arba .clf LUT
+	LUT size	LUT dydis
+	not a per-pixel color effect	ne pikselinis spalvų efektas
+	masked effect	efektas su kauke
+	keyframed: current frame value used	su raktiniais kadrais: naudota dabartinio kadro reikšmė
+	HSL Denoise	HSL triukšmo mažinimas
+	HSL Blur	HSL suliejimas
+	HSL Show Mask	HSL kaukės rodymas
+	{path}: grade saved as LUT	{path}: korekcija išsaugota kaip LUT
+	Not in the LUT: {effect} ({reason})	Nėra LUT: {effect} ({reason})
+	ASC CDL correction	ASC CDL korekcija
+	LUT Library	LUT biblioteka
+	User LUT folder	Naudotojo LUT aplankas
+	Validate…	Tikrinti…
+	3D Asset Check	3D išteklio patikra
+	Skeleton:	Griaučiai:
+	Check results:	Patikros rezultatai:
+	Save Report…	Įrašyti ataskaitą…
+	Not verifiable	Neįmanoma patikrinti
+	Check error	Patikros klaida
+	The report was saved.	Ataskaita įrašyta.

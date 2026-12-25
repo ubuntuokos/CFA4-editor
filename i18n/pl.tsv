@@ -6963,3 +6963,31 @@ export.summary	Low	niska
 	Kernel driver	Sterownik jądra
 	Reported by the hardware, not measured.	Zgłoszone przez sprzęt, niemierzone.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Zaszyfrowana kompozycja Interop ma napisy niezaszyfrowane, ponieważ napisów Interop nie można szyfrować (ISDCF Doc 14)
+	Note on Picture	Notatka na obrazie
+	Click or drag on the Program monitor	Kliknij lub przeciągnij na monitorze programu
+	Write a note for this spot…	Napisz notatkę do tego miejsca…
+	Save Grade as LUT…	Zapisz korekcję jako LUT…
+	Identity HaldCLUT…	Neutralny HaldCLUT…
+	Import CDL…	Importuj CDL…
+	Export CDL…	Eksportuj CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Zapisuje efekty kolorów klipu jako LUT .cube lub .clf
+	LUT size	Rozmiar LUT
+	not a per-pixel color effect	to nie jest efekt kolorów na poziomie pikseli
+	masked effect	efekt z maską
+	keyframed: current frame value used	z klatkami kluczowymi: użyto wartości bieżącej klatki
+	HSL Denoise	Odszumianie HSL
+	HSL Blur	Rozmycie HSL
+	HSL Show Mask	Podgląd maski HSL
+	{path}: grade saved as LUT	{path}: korekcję zapisano jako LUT
+	Not in the LUT: {effect} ({reason})	Poza LUT: {effect} ({reason})
+	ASC CDL correction	Korekcja ASC CDL
+	LUT Library	Biblioteka LUT
+	User LUT folder	Folder LUT użytkownika
+	Validate…	Sprawdź…
+	3D Asset Check	Kontrola zasobu 3D
+	Skeleton:	Szkielet:
+	Check results:	Wyniki kontroli:
+	Save Report…	Zapisz raport…
+	Not verifiable	Nie można zweryfikować
+	Check error	Błąd kontroli
+	The report was saved.	Raport został zapisany.

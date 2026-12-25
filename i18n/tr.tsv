@@ -6964,3 +6964,31 @@ export.summary	Low	düşük
 	Kernel driver	Çekirdek sürücüsü
 	Reported by the hardware, not measured.	Donanım bildirdi, ölçülmedi.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Şifrelenmiş bir Interop kompozisyonunun altyazıları şifresizdir, çünkü Interop altyazıları şifrelenemez (ISDCF Doc 14)
+	Note on Picture	Görüntüye not
+	Click or drag on the Program monitor	Program monitöründe tıklayın veya sürükleyin
+	Write a note for this spot…	Bu nokta için bir not yazın…
+	Save Grade as LUT…	Renk düzeltmeyi LUT olarak kaydet…
+	Identity HaldCLUT…	Nötr HaldCLUT…
+	Import CDL…	CDL içe aktar…
+	Export CDL…	CDL dışa aktar…
+	Save the clip's color effects as a .cube or .clf LUT	Klibin renk efektlerini .cube veya .clf LUT olarak kaydet
+	LUT size	LUT boyutu
+	not a per-pixel color effect	piksel bazlı bir renk efekti değil
+	masked effect	maskeli efekt
+	keyframed: current frame value used	anahtar kareli: geçerli karenin değeri kullanıldı
+	HSL Denoise	HSL gürültü giderme
+	HSL Blur	HSL bulanıklaştırma
+	HSL Show Mask	HSL maske gösterimi
+	{path}: grade saved as LUT	{path}: renk düzeltme LUT olarak kaydedildi
+	Not in the LUT: {effect} ({reason})	LUT'ta yok: {effect} ({reason})
+	ASC CDL correction	ASC CDL düzeltmesi
+	LUT Library	LUT kitaplığı
+	User LUT folder	Kullanıcı LUT klasörü
+	Validate…	Doğrula…
+	3D Asset Check	3B varlık denetimi
+	Skeleton:	İskelet:
+	Check results:	Denetim sonuçları:
+	Save Report…	Raporu kaydet…
+	Not verifiable	Doğrulanamıyor
+	Check error	Denetim hatası
+	The report was saved.	Rapor kaydedildi.

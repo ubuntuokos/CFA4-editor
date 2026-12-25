@@ -99,7 +99,7 @@ const REMAP: [[usize; 2]; 64] = [
 ];
 
 /// DV100 quantiser step by QNO (0 and 1 both mean no quantisation).
-const DV100_QSTEP: [u32; 16] = [1, 1, 2, 3, 4, 5, 6, 7, 8, 16, 18, 20, 22, 24, 28, 52];
+pub(crate) const DV100_QSTEP: [u32; 16] = [1, 1, 2, 3, 4, 5, 6, 7, 8, 16, 18, 20, 22, 24, 28, 52];
 
 /// DV100 weights in zigzag order (the "inverse" weights are the spec weights).
 const W1080_Y: [u32; 64] = [
@@ -119,8 +119,18 @@ const W720_C: [u32; 64] = [
     168, 168, 168, 182, 182, 192, 186, 192, 172, 186, 192, 394, 382, 354, 382, 394, 406, 394, 394, 406, 418, 438, 418, 464, 464, 492,
 ];
 
+/// The DV100 weights (zigzag order) of luma or chroma blocks of a 1080 or a 720 picture.
+pub(crate) fn hd_weights(is720: bool, chroma: bool) -> &'static [u32; 64] {
+    match (is720, chroma) {
+        (false, false) => &W1080_Y,
+        (false, true) => &W1080_C,
+        (true, false) => &W720_Y,
+        (true, true) => &W720_C,
+    }
+}
+
 /// Last macroblock row of 1080 lines (8-line units): its macroblocks are 32x8.
-const LAST_ROW_1080: usize = 134;
+pub(crate) const LAST_ROW_1080: usize = 134;
 
 /// Dequantise a DVCPRO HD block: `(level * (qstep << (class + 9)) * weight + 2^13) >> 14`, kept
 /// as FFmpeg computes it (wrapping to 16 bits), into natural order.
@@ -144,8 +154,8 @@ fn dequantise_hd(dc: i32, amps: &[i16; 64], class: u8, qno: u8, chroma: bool, is
     out
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Kind {
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Kind {
     /// DVCPRO 50: 16x8 macroblocks (Y0, Y2 used; Cr, Cb 8x8).
     Sd422,
     /// 1080i50, 1440 wide.
@@ -156,7 +166,7 @@ enum Kind {
     Hd960,
 }
 
-fn kind(p: &Profile) -> Option<Kind> {
+pub(crate) fn kind(p: &Profile) -> Option<Kind> {
     match (p.width, p.stype) {
         (720, 4) => Some(Kind::Sd422),
         (1440, _) => Some(Kind::Hd1440),
@@ -168,13 +178,18 @@ fn kind(p: &Profile) -> Option<Kind> {
 
 /// Video segments that carry no picture: channels 1-3 of DIF sequence 11 in 1080i50 and DIF
 /// sequences 10-11 in 720p50.
-fn skipped(p: &Profile, chan: usize, seq: usize) -> bool {
-    (p.width == 1440 && chan != 0 && seq == 11) || (p.is_720p() && seq > 9)
+pub(crate) fn skipped(p: &Profile, chan: usize, seq: usize) -> bool {
+    skipped_by(p.width, p.is_720p(), chan, seq)
+}
+
+/// [`skipped`] for a picture of `width` pixels (1440: 1080i50) that is 720p or not.
+pub(crate) fn skipped_by(width: u32, is720p: bool, chan: usize, seq: usize) -> bool {
+    (width == 1440 && chan != 0 && seq == 11) || (is720p && seq > 9)
 }
 
 /// Position (in units of 8 pixels / 8 lines) of macroblock `m` of video segment `slot` of DIF
 /// sequence `seq` of channel `chan`.
-fn coords(kind: Kind, sequences: usize, chan: usize, seq: usize, slot: usize, m: usize) -> (usize, usize) {
+pub(crate) fn coords(kind: Kind, sequences: usize, chan: usize, seq: usize, slot: usize, m: usize) -> (usize, usize) {
     let m = m % 5;
     let (x, y) = match kind {
         Kind::Hd1440 => {
@@ -230,11 +245,11 @@ fn adjust_720(frame: &[u8], mb_y: usize) -> usize {
 }
 
 /// One decoded macroblock: its position, field coding and pixel blocks.
-struct Mb {
-    mb_x: usize,
-    mb_y: usize,
-    field: bool,
-    blocks: Vec<[u8; 64]>,
+pub(crate) struct Mb {
+    pub(crate) mb_x: usize,
+    pub(crate) mb_y: usize,
+    pub(crate) field: bool,
+    pub(crate) blocks: Vec<[u8; 64]>,
 }
 
 fn decode_segment(frame: &[u8], p: &Profile, kind: Kind, chan: usize, seq: usize, slot: usize) -> (Vec<Mb>, u32, u32) {
@@ -286,7 +301,7 @@ fn put(plane: &mut [u8], stride: usize, x: usize, y: usize, step: usize, src: &[
     }
 }
 
-fn place(pic: &mut Picture, kind: Kind, mb: &Mb) {
+pub(crate) fn place(pic: &mut Picture, kind: Kind, mb: &Mb) {
     let (w, cw) = (pic.width as usize, (pic.width / 2) as usize);
     let (px, py, cx) = (mb.mb_x * 8, mb.mb_y * 8, mb.mb_x * 4);
     let b = |i: usize| mb.blocks.get(i).copied().unwrap_or([CONCEAL; 64]);
@@ -418,6 +433,9 @@ mod tests {
         coverage(profile(1, 0x14), true);
         coverage(profile(0, 0x18), true);
         coverage(profile(1, 0x18), true);
+        // the layout without the 720p shift, as the encoder writes it
+        coverage(profile(0, 0x18), false);
+        coverage(profile(1, 0x18), false);
         assert_eq!(profile(1, 4).chroma, ChromaFormat::Yuv422);
     }
 

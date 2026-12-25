@@ -321,6 +321,30 @@ def profile_check_lines(result: Any) -> list[str]:
     return lines
 
 
+BAKE_SKIPPED = {
+    "not_color": N_("not a per-pixel color effect"),
+    "mask": N_("masked effect"),
+    "keyframes": N_("keyframed: current frame value used"),
+    "vignette": N_("Vignette"),
+    "sharpen": N_("Sharpen"),
+    "hsl_denoise": N_("HSL Denoise"),
+    "hsl_blur": N_("HSL Blur"),
+    "hsl_show_mask": N_("HSL Show Mask"),
+}
+
+
+def bake_lines(result: dict[str, Any]) -> list[str]:
+    """``lut.bakeGrade``'s answer as event lines: the file, then what it leaves out."""
+    lines = [fmt("{path}: grade saved as LUT", path=str(result.get("path") or ""))]
+    for item in result.get("skipped") or []:
+        if not isinstance(item, dict):
+            continue
+        reason = BAKE_SKIPPED.get(str(item.get("reason")))
+        what = str(item.get("effect") or "")
+        lines.append(fmt("Not in the LUT: {effect} ({reason})", effect=what, reason=tr(reason) if reason else str(item.get("reason"))))
+    return lines
+
+
 def result_status(command: str, result: Any) -> str | None:
     """A status-bar line for commands whose result is not otherwise visible (beat markers,
     Check Before Export, social deliverables, batch variants), as egui says it."""
@@ -480,6 +504,8 @@ class MainWindow(QMainWindow):
         self.lumetri.program = self.monitor
         self.monitor.view_set.connect(self.lumetri.show_comparison)
         self.lumetri.attach_settings(self.settings)
+        self.lumetri.cdl_import.connect(self.import_cdl)
+        self.lumetri.refresh_wanted.connect(self.update_lumetri)
         self._lumetri_busy = False
         self._clip_mixer_busy = False
         self._mixer_busy = False
@@ -637,6 +663,10 @@ class MainWindow(QMainWindow):
         self.monitor.multicam_record.connect(self.multicam.toggle_record)
         self.markers.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
         self.review_notes.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
+        self.review_notes.pick_armed.connect(self.monitor.overlay.arm_spot)
+        self.review_notes.spots_changed.connect(self.monitor.overlay.set_spots)
+        self.monitor.overlay.spot_picked.connect(self.review_notes.set_spot)
+        self.monitor.overlay.spot_cancelled.connect(self.review_notes.clear_spot)
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
         self.effect_controls.eyedropper_armed.connect(self.monitor.overlay.arm_eyedropper)
@@ -2620,6 +2650,10 @@ class MainWindow(QMainWindow):
                     else fmt("Text legibility: {count} problems marked on the timeline (orange markers)", count=count))
             self.events.log(text, source=command)
             self.statusBar().showMessage(text, 6000)
+        if command == "lut.bakeGrade" and isinstance(result, dict):
+            for line in bake_lines(result):
+                self.events.log(line, source=command)
+                self.statusBar().showMessage(line, 10000)
         if command == "lut.checkProfile":
             lines = profile_check_lines(result)
             for line in lines:
@@ -3497,6 +3531,23 @@ class MainWindow(QMainWindow):
                 if row.eyedropper is not None:
                     row.eyedropper.setChecked(False)
         self.monitor.overlay.arm_eyedropper(target)
+
+    def import_cdl(self, path: str, clip: int) -> None:
+        """``cdl.import``; a file with several corrections asks which one."""
+
+        def read(result: Any, _b: bytes | None) -> None:
+            found = result.get("corrections") if isinstance(result, dict) else None
+            found = found if isinstance(found, list) else []
+            index = 0
+            if len(found) > 1:
+                names = [f"{n + 1}: {c.get('id') or ''}" for n, c in enumerate(found) if isinstance(c, dict)]
+                choice, ok = QInputDialog.getItem(self, tr("Import CDL…"), tr("ASC CDL correction"), names, 0, False)
+                if not ok:
+                    return
+                index = names.index(choice)
+            self.execute("cdl.import", {"clip": clip, "path": path, "index": index})
+
+        self.engine.execute("cdl.read", {"path": path}, on_reply=read, on_error=lambda m: self._command_failed("cdl.read", m))
 
     def update_lumetri(self) -> None:
         """The Lumetri Color panel: the selected video clip's Lumetri values at the playhead."""

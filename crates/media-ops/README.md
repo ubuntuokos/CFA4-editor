@@ -22,6 +22,12 @@ Exit codes: 0 done, 1 failed, 2 rejected (nothing ran).
 
 `doctor` gives every check that is not `ok` a stable `code` (`runtime::CHECK_CODES`, for example `ffmpeg_too_old`, `pin_review_due`); the Qt6 panel maps the code, or the `error.kind`, to one translated text, and `detail` stays free English text shown only as "Details" (plan "Nyelvi támogatás", L3/L4). The crate itself translates nothing (L2).
 
+Regression and language tests (plan F6, chapter "Nyelvi támogatás"): `tests_run` (AC-03, AC-10, AC-15 against a fake
+skill), `tests_i18n` (I18N-3: the child's environment and results are the same under `hu`, `ja` and `C`; I18N-5: accented,
+CJK, Cyrillic, spaced and NFC/NFD names, a name that is not UTF-8 is `path_rejected`; I18N-6: hostile skill text is
+bounded and never crashes), `apps/cfa4-cli/tests/media_ops_cli.rs` (exit codes 0/1/2). The real-skill parts run only with
+`CFA4_FFMPEG_SKILL_DIR` and `CFA4_FFMPEG_BIN` set.
+
 Install for development: `scripts/dev/install-ffmpeg-skill.sh` (user directory, no sudo).
 Overrides: `CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`, `CFA4_MEDIA_OPS_PYTHON`.
 

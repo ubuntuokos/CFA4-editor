@@ -54,3 +54,74 @@ def test_the_panel_lists_goes_to_adds_and_removes() -> None:
     assert panel.list.count() == 0 and not panel.add_button.isEnabled()
     panel.close()
     app.processEvents()
+
+
+def test_a_note_on_the_picture_is_picked_on_the_monitor_and_drawn() -> None:
+    from PySide6.QtCore import QEvent, QPointF, QRectF, Qt
+    from PySide6.QtGui import QKeyEvent, QMouseEvent
+    from PySide6.QtWidgets import QApplication, QWidget
+
+    from cfa4_qt.panels.program_overlay import ProgramOverlay
+    from cfa4_qt.panels.review_notes import ReviewNotesPanel
+
+    app = QApplication.instance() or QApplication([])
+
+    class _View(QWidget):
+        def picture_rect(self) -> QRectF:  # half size, offset by (10, 20)
+            return QRectF(10, 20, 960, 540)
+
+    class _Monitor:
+        playing = False
+        playhead = 254_016_000_000
+
+    view = _View()
+    overlay = ProgramOverlay(view, None, lambda _c, _p: None)
+    overlay.monitor = _Monitor()
+    overlay.data = {"frame": [1920, 1080]}
+    engine = _Engine()
+    panel = ReviewNotesPanel(engine)  # type: ignore[arg-type]
+    panel.pick_armed.connect(overlay.arm_spot)
+    panel.spots_changed.connect(overlay.set_spots)
+    overlay.spot_picked.connect(panel.set_spot)
+    overlay.spot_cancelled.connect(panel.clear_spot)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    engine.tacks = [{**TACK, "spot": {"point": [200, 100], "clip": 1, "uid": 2}}]
+    panel.show()
+    panel.set_sequence(SEQUENCE)
+    assert overlay.shown_spots() == [(QRectF(QPointF(110, 70), QPointF(110, 70)), False)]
+
+    def mouse(kind: QEvent.Type, x: float, y: float) -> QMouseEvent:
+        at = QPointF(x, y)
+        return QMouseEvent(kind, at, at, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+
+    def drag(a: tuple[float, float], b: tuple[float, float]) -> None:
+        assert overlay.press(mouse(QEvent.Type.MouseButtonPress, *a))
+        assert overlay.move(mouse(QEvent.Type.MouseMove, *b))
+        assert overlay.release(mouse(QEvent.Type.MouseButtonRelease, *b))
+
+    # a click is a point, in frame pixels
+    panel.pick_button.click()
+    drag((490, 290), (490, 290))
+    assert not overlay.spot_armed
+    panel.text.setText("this logo")
+    panel.add_button.click()
+    assert sent[-1] == ("tack.add", {"text": "this logo", "kind": "note", "point": [960.0, 540.0], "start": 254_016_000_000})
+    assert not panel.pick_button.isChecked() and panel.pending is None
+
+    # a drag is a rectangle, kept inside the frame
+    panel.pick_button.click()
+    drag((110, 70), (2000, 2000))
+    assert panel.pending == {"rect": [200.0, 100.0, 1720.0, 980.0], "start": 254_016_000_000}
+
+    # Esc lets go of picking
+    panel.pick_button.setChecked(False)
+    panel.pick_button.click()
+    assert overlay.spot_armed
+    assert overlay.key(QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier))
+    assert not overlay.spot_armed and not panel.pick_button.isChecked()
+
+    # a closed panel leaves nothing on the picture
+    panel.close()
+    app.processEvents()
+    assert overlay.shown_spots() == []

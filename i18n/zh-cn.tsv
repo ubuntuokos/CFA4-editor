@@ -6943,3 +6943,31 @@
 	Kernel driver	内核驱动程序
 	Reported by the hardware, not measured.	由硬件报告，未经实测。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕为明文，因为 Interop 字幕无法加密（ISDCF Doc 14）
+	Note on Picture	在画面上添加备注
+	Click or drag on the Program monitor	在节目监视器上单击或拖动
+	Write a note for this spot…	为此位置写备注…
+	Save Grade as LUT…	将调色另存为 LUT…
+	Identity HaldCLUT…	中性 HaldCLUT…
+	Import CDL…	导入 CDL…
+	Export CDL…	导出 CDL…
+	Save the clip's color effects as a .cube or .clf LUT	将剪辑的颜色效果保存为 .cube 或 .clf LUT
+	LUT size	LUT 尺寸
+	not a per-pixel color effect	不是逐像素颜色效果
+	masked effect	带蒙版的效果
+	keyframed: current frame value used	含关键帧：使用当前帧的值
+	HSL Denoise	HSL 降噪
+	HSL Blur	HSL 模糊
+	HSL Show Mask	HSL 蒙版显示
+	{path}: grade saved as LUT	{path}：调色已保存为 LUT
+	Not in the LUT: {effect} ({reason})	未包含在 LUT 中：{effect}（{reason}）
+	ASC CDL correction	ASC CDL 校正
+	LUT Library	LUT 库
+	User LUT folder	用户 LUT 文件夹
+	Validate…	验证…
+	3D Asset Check	3D 资源检查
+	Skeleton:	骨架：
+	Check results:	检查结果：
+	Save Report…	保存报告…
+	Not verifiable	无法验证
+	Check error	检查错误
+	The report was saved.	报告已保存。

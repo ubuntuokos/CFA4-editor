@@ -162,6 +162,65 @@ fn cfa4_dcp_export_with_subtitles_passes() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// ISDCF-13: a three-language package (a primary subtitle track and two language versions) from
+/// the export: every subtitle track file is checked against the composition, the native profiles
+/// and the CFA4 `rdd52-bv21` profile have no FAIL finding, and the CPL lists all the languages.
+#[test]
+fn cfa4_dcp_export_with_language_versions_passes() {
+    let (p, seq, m) = project24();
+    let mut p = Arc::unwrap_or_clone(p);
+    let r = FrameRate::new(24, 1);
+    for (k, (name, language, text)) in [("Felirat", "", "Első"), ("Untertitel", "de", "Hallo"), ("Sous-titres", "fr-FR", "Bonjour")].into_iter().enumerate() {
+        let tid = cfa4_project::TrackId(p.alloc_id());
+        let mut ct = cfa4_project::CaptionTrack::new(tid, name.into(), cfa4_project::CaptionFormat::Subtitle);
+        ct.language = language.into();
+        ct.captions.push(cfa4_project::Caption {
+            id: cfa4_project::ClipId(2_000 + k as u64),
+            start: r.tick_of(1),
+            duration: r.tick_of(3),
+            text: text.into(),
+            speaker: None,
+            cue_id: None,
+            settings: String::new(),
+            ext: Default::default(),
+        });
+        p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
+    }
+    let p = Arc::new(p);
+    let dir = std::env::temp_dir().join(format!("cfa4-dcp-validate-languages-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings {
+        format: Format::Dcp,
+        path: dir.to_string_lossy().into_owned(),
+        range: Some(TimeRange::new(Tick::ZERO, r.tick_of(5))),
+        dcp_content_kind: "test".into(),
+        dcp_language: "hu-HU".into(),
+        dcp_subtitles: true,
+        dcp_extra_subtitle_languages: vec!["de".into(), "fr-FR".into()],
+        ..Default::default()
+    };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let run = |profile: &str| NativeValidator.validate(&ValidationRequest::new(&dir, Profile::builtin(profile).unwrap()), &ValidationControl::new()).unwrap();
+    let quick = run("quick-scan");
+    assert_eq!(quick.verdict, Verdict::Pass, "{:?}", outcome(&quick));
+    // picture, sound, three subtitles, CPL, PKL
+    assert!(quick.assets_checked >= 7, "{}", quick.assets_checked);
+    let full = run("full-integrity");
+    assert_eq!(full.verdict, Verdict::Pass, "{:?}", outcome(&full));
+    let smpte = run("smpte-cinema");
+    let status = |rule: &str| smpte.findings.iter().filter(|f| f.rule == rule).map(|f| f.status).collect::<Vec<_>>();
+    assert_eq!(status(MXF_TRACK_FILES), [Status::Pass], "{:?}", outcome(&smpte));
+    assert_eq!(bv21_fails(&dir), Vec::<String>::new());
+    let cpl = std::fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| std::fs::read_to_string(e.ok()?.path()).ok())
+        .find(|t| t.contains("CompositionPlaylist"))
+        .expect("a CPL in the package");
+    assert_eq!(cpl.matches("<MainSubtitle>").count(), 3);
+    assert!(cpl.contains("<meta:MainSubtitleLanguageList>hu-HU de fr-FR</meta:MainSubtitleLanguageList>"), "language list");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// SD-04: a stereoscopic DCP (ST 429-10) from a side-by-side sequence: the native checks pass,
 /// the picture track file has two frames per edit unit, the CPL frame rate is twice the edit
 /// rate and the DCNC name says 3D.
