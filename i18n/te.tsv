@@ -6967,3 +6967,6 @@ export.summary	Low	తక్కువ
 	Labels:	లేబుల్‌లు:
 	ST 2046-1 Safe Areas	ST 2046-1 సురక్షిత ప్రాంతాలు
 	Safe Area Preset:	సురక్షిత ప్రాంత ప్రీసెట్:
+	3-D Camera	3D కెమెరా
+	Field of View	వీక్షణ క్షేత్రం
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D కెమెరా: కెమెరా నిజమైన 3D మార్గాన్ని అనుసరిస్తుంది, కాబట్టి లోతు ఉన్న, కెమెరా కదిలే షాట్లు సహజంగా ఉంటాయి. నిజంగా కదిలే కెమెరా అవసరం; లేకపోతే Subspace Warp వాడబడుతుంది.

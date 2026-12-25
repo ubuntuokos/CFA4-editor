@@ -7032,3 +7032,6 @@
 	Labels:	Etiquetas:
 	ST 2046-1 Safe Areas	ST 2046-1 Áreas seguras
 	Safe Area Preset:	Ajuste preestablecido de área segura:
+	3-D Camera	Cámara 3D
+	Field of View	Campo de visión
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Cámara 3D: sigue la trayectoria 3D real de la cámara, de modo que las tomas con profundidad y cámara en movimiento se vean naturales. Necesita una cámara que se mueva de verdad; si no, usa Subspace Warp.

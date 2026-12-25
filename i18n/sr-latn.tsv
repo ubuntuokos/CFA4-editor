@@ -7024,3 +7024,6 @@ export.summary	Low	nizak
 	Labels:	Oznake:
 	ST 2046-1 Safe Areas	ST 2046-1 Bezbedne oblasti
 	Safe Area Preset:	Unapred podešena bezbedna oblast:
+	3-D Camera	3D kamera
+	Field of View	Vidno polje
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: prati stvarnu 3D putanju kamere pa kadrovi sa dubinom i pokretnom kamerom ostaju prirodni. Potrebna je kamera koja se zaista pomera; inače se koristi Subspace Warp.

@@ -7024,3 +7024,6 @@ export.summary	Low	madal
 	Labels:	Sildid:
 	ST 2046-1 Safe Areas	ST 2046-1 Ohutud alad
 	Safe Area Preset:	Ohutu ala eelseadistus:
+	3-D Camera	3D-kaamera
+	Field of View	Vaatevälja
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kaamera: järgib kaamera tegelikku 3D-trajektoori, nii et sügavusega ja liikuva kaameraga kaadrid jäävad loomulikuks. Vajab kaamerat, mis tõesti liigub; muidu kasutatakse Subspace Warpi.

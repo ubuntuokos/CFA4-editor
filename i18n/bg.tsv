@@ -7025,3 +7025,6 @@ export.summary	Low	ниско
 	Labels:	Етикети:
 	ST 2046-1 Safe Areas	ST 2046-1 Безопасни зони
 	Safe Area Preset:	Предварителна настройка на безопасната зона:
+	3-D Camera	3D камера
+	Field of View	Зрително поле
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D камера: следва реалния 3D път на камерата, така че кадри с дълбочина и движеща се камера остават естествени. Изисква камера, която наистина се движи; иначе ползва Subspace Warp.

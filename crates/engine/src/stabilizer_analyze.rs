@@ -139,5 +139,7 @@ fn status(s: &mut Session, _: &Value) -> Result<Value> {
             }
         }
     }
-    Ok(json!({"analysing": running, "done": done, "total": total, "cacheFiles": files, "cacheBytes": bytes}))
+    Ok(
+        json!({"analysing": running, "done": done, "total": total, "cacheFiles": files, "cacheBytes": bytes, "cameraFallback": cfa4_render::vfx::camera_fallback()}),
+    )
 }
