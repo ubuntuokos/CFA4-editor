@@ -11014,7 +11014,7 @@ def test_lumetri_color(app, tmp_path: Path):
         win.execute("timeline.select", {"clips": [clip["clip"]]})
         assert wait_until(app, lambda: lc.clip_id == clip["clip"] and lc.add_button.isVisible(), 20_000), lc.data
         lc.add_button.click()
-        assert wait_until(app, lambda: lc.effect is not None and lc.scroll.isVisible(), 20_000), lc.data
+        assert wait_until(app, lambda: lc.effect is not None and lc.scroll_area.isVisible(), 20_000), lc.data
         assert lc.bodies["Basic Correction"].isVisible() and not lc.bodies["Curves"].isVisible()
         assert not lc.sliders["hdr_white"].isVisible(), "HDR rows only in an HDR sequence"
 
@@ -11022,7 +11022,7 @@ def test_lumetri_color(app, tmp_path: Path):
         assert wait_until(app, lambda: history()[-1:] == ["Apply Lumetri Color"], 10_000), history()
         steps = len(history())
         s = lc.sliders["exposure"]
-        lc.scroll.ensureWidgetVisible(s)
+        lc.scroll_area.ensureWidgetVisible(s)
         app.processEvents()
         t = s.track()
         y = int(t.center().y())
@@ -11057,7 +11057,7 @@ def test_lumetri_color(app, tmp_path: Path):
         assert wait_until(app, lambda: value("look") == 1, 10_000)
         assert lc.headers["HSL Secondary"].on is False
         head = lc.headers["HSL Secondary"]
-        lc.scroll.ensureWidgetVisible(head)
+        lc.scroll_area.ensureWidgetVisible(head)
         mouse.mouseClick(head, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, head.switch_rect().center().toPoint())
         assert wait_until(app, lambda: value("hsl_on") is True and lc.headers["HSL Secondary"].on, 10_000)
 
@@ -11066,7 +11066,7 @@ def test_lumetri_color(app, tmp_path: Path):
         mouse.mouseClick(curves, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(40, 20))
         assert lc.bodies["Curves"].isVisible()
         ed = lc.rgb_curve
-        lc.scroll.ensureWidgetVisible(ed)
+        lc.scroll_area.ensureWidgetVisible(ed)
         app.processEvents()
         a = ed.area()
         at = QtCore.QPoint(int(a.left() + a.width() * 0.5), int(a.bottom() - a.height() * 0.75))
@@ -11081,7 +11081,7 @@ def test_lumetri_color(app, tmp_path: Path):
         # Color Wheels: drag the midtones puck
         mouse.mouseClick(lc.headers["Color Wheels & Match"], Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(40, 20))
         wheel = next(w for w in lc.wheels if w.pid == "wheel_midtones")
-        lc.scroll.ensureWidgetVisible(wheel)
+        lc.scroll_area.ensureWidgetVisible(wheel)
         app.processEvents()
         c, _ro, r_in, _track = wheel.geometry_()
         mouse.mouseClick(wheel, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(int(c.x() + r_in / 2), int(c.y())))

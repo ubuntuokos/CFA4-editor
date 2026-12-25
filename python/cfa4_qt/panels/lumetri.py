@@ -625,11 +625,11 @@ class LumetriColorPanel(QWidget):
         self.body_layout = QVBoxLayout(self.body)
         self.body_layout.setContentsMargins(scale.px(12), 0, scale.px(12), scale.px(20))
         self.body_layout.setSpacing(scale.px(2))
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setWidget(self.body)
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setWidget(self.body)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.header)
@@ -640,7 +640,7 @@ class LumetriColorPanel(QWidget):
         add_row.addWidget(self.add_button)
         add_row.addStretch(1)
         layout.addLayout(add_row)
-        layout.addWidget(self.scroll, 1)
+        layout.addWidget(self.scroll_area, 1)
         self.sliders: dict[str, Slider] = {}
         self.headers: dict[str, SectionHeader] = {}
         self.bodies: dict[str, QWidget] = {}
@@ -925,7 +925,7 @@ class LumetriColorPanel(QWidget):
         self.header.setVisible(has_clip)
         self.grade_row.setVisible(has_clip)
         self.add_button.setVisible(has_clip and not has_fx)
-        self.scroll.setVisible(has_fx)
+        self.scroll_area.setVisible(has_fx)
         self.fx.setVisible(has_fx)
         self.title.setText(fmt("Master · {name}", name=str(data.get("name") or "")) if has_clip else "")
         if not has_fx:
@@ -1246,7 +1246,7 @@ class LumetriColorPanel(QWidget):
         if not (self.params.get(pid) or {}).get("animated"):
             return None
         start, end, ph = self.data.get("start"), self.data.get("end"), self.playhead
-        if not all(isinstance(v, int) for v in (start, end, ph)):
+        if not (isinstance(start, int) and isinstance(end, int) and isinstance(ph, int)):
             return None
         return max(start, min(ph, max(start, end - 1)))
 
