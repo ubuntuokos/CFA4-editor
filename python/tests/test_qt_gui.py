@@ -3215,7 +3215,16 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
         assert dlg.params()["mpeg2Container"] == "bdmv"
+        # Blu-ray subtitles (CFA4-BLURAY-001 B3): only for a BDMV folder, off until ticked
+        assert not dlg.dvd_subtitles.isEnabled() and dlg.bd_subtitles.isEnabled() and not dlg.bd_subtitle_language.isEnabled()
+        assert dlg.params()["bdSubtitles"] is False and "bdSubtitleLanguage" not in dlg.params()
+        dlg.bd_subtitles.setChecked(True)
+        dlg.bd_subtitle_language.setText("HUN")
+        assert dlg.bd_subtitle_language.isEnabled() and dlg.params()["bdSubtitles"] is True
+        assert dlg.params()["bdSubtitleLanguage"] == "hun"
+        dlg.bd_subtitles.setChecked(False)
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
+        assert not dlg.bd_subtitles.isEnabled() and "bdSubtitles" not in dlg.params()
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
         assert not dlg.dvd_subtitles.isEnabled() and "dvdSubtitles" not in dlg.params()

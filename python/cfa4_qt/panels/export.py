@@ -428,6 +428,15 @@ class ExportDialog(QDialog):
         self.dvd_subtitle_language.setObjectName("export.dvdSubtitleLanguage")
         self.dvd_subtitle_language.setPlaceholderText(tr("Subtitle language (en)"))
         self.dvd_subtitle_language.setMaxLength(2)
+        # Blu-ray only: the caption track as a switchable presentation graphics stream
+        self.bd_subtitles = QCheckBox(tr("Blu-ray subtitles"), self)
+        self.bd_subtitles.setObjectName("export.bdSubtitles")
+        self.bd_subtitle_language = QLineEdit(self)
+        self.bd_subtitle_language.setObjectName("export.bdSubtitleLanguage")
+        self.bd_subtitle_language.setPlaceholderText(tr("Subtitle language (eng)"))
+        self.bd_subtitle_language.setMaxLength(3)
+        for w in (self.bd_subtitles, self.bd_subtitle_language):
+            w.setEnabled(False)
         for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters, self.dvd_subtitles, self.dvd_subtitle_language):
             w.setEnabled(False)
         # a single-file export can be protected with a password (never part of params())
@@ -745,6 +754,8 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_menu_chapters)
         f.addRow("", self.dvd_subtitles)
         f.addRow("", self.dvd_subtitle_language)
+        f.addRow("", self.bd_subtitles)
+        f.addRow("", self.bd_subtitle_language)
         self.encryption.add_to(f)
         # H.264 / H.265 MP4 can be CENC-encrypted with the user's own key file
         self.cenc = CencRows(self)
@@ -1001,6 +1012,7 @@ class ExportDialog(QDialog):
         self.dvd_menu_title.textChanged.connect(self._changed)
         self.dvd_menu_chapters.toggled.connect(self._changed)
         self.dvd_subtitles.toggled.connect(self._container_changed)
+        self.bd_subtitles.toggled.connect(self._container_changed)
         self.dvd_subtitle_language.textChanged.connect(self._changed)
         self.range.currentIndexChanged.connect(self._range_changed)
         for w in (self.start, self.end):
@@ -1278,6 +1290,8 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
         self.dvd_subtitles.setChecked(bool(preset.get("dvdSubtitles")))
         self.dvd_subtitle_language.setText(str(preset.get("dvdSubtitleLanguage") or ""))
+        self.bd_subtitles.setChecked(bool(preset.get("bdSubtitles")))
+        self.bd_subtitle_language.setText(str(preset.get("bdSubtitleLanguage") or ""))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
         self.dcp_stereo.setCurrentIndex(max(0, self.dcp_stereo.findData(_stereo_id(preset.get("dcpStereo")))))
@@ -1390,6 +1404,9 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
+        bd = fmt == "mpeg2" and self.container.currentData() == "bdmv"
+        self.bd_subtitles.setEnabled(bd)
+        self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
         # MPEG-2 and ProRes code interlaced video (egui's Field Order); in MXF MPEG-2, XDCAM HD422
         # (1080i), D-10 (#949) or ProRes
         mxf_interlaced = fmt in MXF_FORMATS and (encoder_format(fmt, mxf_codec) == "mpeg2" or mxf_codec == "proRes")
@@ -1760,6 +1777,9 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
+        bd = mpeg2 and self.container.currentData() == "bdmv"
+        self.bd_subtitles.setEnabled(bd)
+        self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
         self._sync_encryption()
         self._sync_cenc()
         self._changed()  # the output path takes the new extension
@@ -1883,6 +1903,10 @@ class ExportDialog(QDialog):
             p["dvdSubtitles"] = self.dvd_subtitles.isChecked()
             if self.dvd_subtitles.isChecked() and self.dvd_subtitle_language.text().strip():
                 p["dvdSubtitleLanguage"] = self.dvd_subtitle_language.text().strip().lower()
+        if self.bd_subtitles.isEnabled():
+            p["bdSubtitles"] = self.bd_subtitles.isChecked()
+            if self.bd_subtitles.isChecked() and self.bd_subtitle_language.text().strip():
+                p["bdSubtitleLanguage"] = self.bd_subtitle_language.text().strip().lower()
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()
