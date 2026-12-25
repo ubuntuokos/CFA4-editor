@@ -450,7 +450,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #1854 | #1540: engine.execute over the control channel never opens a parameter dialog | D | már megvan (Qt6): a vezérlőcsatorna engine.execute úgy futtatja a parancsot, ahogy kapta, ablak nélkül | kézi port | – | – | lezárva |
 | 0.21.0 | #2359 | Add a hex field to colour parameters in Effect Controls | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #2425 | #2421: the layout in use when the app closes comes back at the next launch, saved workspace or not | D | már megvan (Qt6): a Qt6 bezáráskor menti, induláskor visszaállítja az elrendezést | kézi port | – | – | lezárva |
-| 0.21.0 | #3077 | Export: play and scrub the selected range before exporting | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #3077 | Export: play and scrub the selected range before exporting | D | átvesz (Qt6): lejátszás és tekerés a kijelölt tartományon, hang nélkül | kézi port | – | – | folyamatban |
 | 0.21.0 | #3218 | ui: playback on a slow source - short queue, newest picture | D | már megvan (Qt6): a monitor egyszerre egy képkockát kér, és várakozás közben csak a legújabb pozíciót tartja meg | kézi port | – | – | lezárva |
 | 0.21.0 | #4578 | #2960: target narrow gaps in context menus | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #4655 | playhead: stepping or an edit-point jump stops playback | D | már megvan (Qt6): a lejátszófej-parancsok a Qt6-ban leállítják a lejátszást | kézi port | – | – | lezárva |

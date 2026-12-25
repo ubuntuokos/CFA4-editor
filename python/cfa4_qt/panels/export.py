@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
 from ..design import content_panels as CP
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
+from ..timecode import drop_frame, frame_ticks
 from .export_dcpomatic import ExportDcpomatic
 from .export_cenc import FORMATS as CENC_FORMATS
 from .export_cenc import CencRows
@@ -704,7 +705,9 @@ class ExportDialog(QDialog):
         self.effects = EffectsSection(self)
         self.metadata = MetadataSection(self)
         self.preview = PreviewColumn(self)
+        self.preview.transport.moved.connect(lambda _t: self.refresh_preview())
         self._preview_busy = False
+        self._preview_stale = False
         # H.264 / H.265: MP4 or QuickTime (egui's Multiplexer section)
         self.multiplexer = QComboBox(self)
         self.multiplexer.setObjectName("export.multiplexer")
@@ -1113,9 +1116,13 @@ class ExportDialog(QDialog):
 
     def refresh_preview(self) -> None:
         """The preview's frame: the sequence at the playhead (egui's export preview)."""
-        if self.sequence is None or self._preview_busy:
+        if self.sequence is None:
+            return
+        if self._preview_busy:
+            self._preview_stale = True  # asked again with the newest position when this one answers
             return
         self._preview_busy = True
+        self._preview_stale = False
 
         def got(result: Any, data: bytes | None) -> None:
             self._preview_busy = False
@@ -1124,12 +1131,18 @@ class ExportDialog(QDialog):
                 if w > 0 and h > 0 and len(data) == w * h * 4:
                     image = QImage(data, w, h, w * 4, QImage.Format.Format_RGBA8888).copy()
                     self.preview.set_frame(image, (int(result.get("fullW") or 0), int(result.get("fullH") or 0)))
+            if self._preview_stale:
+                self.refresh_preview()
 
         def failed(_m: str) -> None:
             self._preview_busy = False
             self.preview.set_frame(None, (0, 0))
 
-        self.engine.call("frame.render", {"maxWidth": 500, "maxHeight": 500}, on_reply=got, on_error=failed)
+        params: dict[str, Any] = {"maxWidth": 500, "maxHeight": 500}
+        t = self.preview.transport.position()
+        if t is not None:
+            params["time"] = t
+        self.engine.call("frame.render", params, on_reply=got, on_error=failed)
 
     def open_preset_manager(self) -> None:
         """Preset ▸ More presets…: the Preset Manager on the current preset; OK applies its choice."""
@@ -1962,6 +1975,12 @@ class ExportDialog(QDialog):
             self._show_settings(r["settings"])
         path = (r.get("settings") or {}).get("path") if isinstance(r.get("settings"), dict) else None
         self.preview.show_resolved(r, str(path or self.path.text()), self.range.currentText(), "scaling" in self.touched)
+        rng = r.get("range")
+        seq = self.sequence or {}
+        settings = seq.get("settings") or {}
+        if isinstance(rng, dict) and isinstance(rng.get("start"), int) and isinstance(rng.get("duration"), int):
+            self.preview.transport.set_range(rng["start"], rng["duration"], frame_ticks(settings), drop_frame(settings),
+                                             int(seq.get("playhead") or 0))
         out = r.get("output") or {}
         rng = r.get("range") or {}
         parts = []
@@ -2305,5 +2324,6 @@ class ExportDialog(QDialog):
 
     def hideEvent(self, e) -> None:
         super().hideEvent(e)
+        self.preview.transport.stop()
         # keep polling while something encodes, so the editor hears when it is done
         self.refresh_queue()

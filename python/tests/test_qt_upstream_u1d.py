@@ -401,3 +401,25 @@ def test_about_credits_table_fits_without_side_scrolling(app: Any) -> None:  # n
         assert wait_until(app, lambda: bar.maximum() == 0 or d.width() >= room - 100, 5_000)
     finally:
         d.close()
+
+
+def test_export_preview_transport_plays_and_scrubs_the_range(app: Any) -> None:  # noqa: F811
+    from cfa4_qt.panels.export_preview import PreviewTransport
+
+    t = PreviewTransport()
+    seen: list[int] = []
+    t.moved.connect(seen.append)
+    assert t.position() is None and not t.isEnabled()
+    frame = 254_016_000_000 // 25
+    t.set_range(frame * 10, frame * 5, frame, False, frame * 12)
+    assert t.position() == frame * 12 and seen[-1] == frame * 12  # the playhead, inside the range
+    t.slider.setValue(4)
+    assert seen[-1] == frame * 14  # the range's last frame
+    t.play.setChecked(True)  # at the end: from the start again
+    assert t.slider.value() == 0
+    assert wait_until(app, lambda: not t.play.isChecked(), 5_000)
+    assert t.position() == frame * 14
+    t.set_range(0, frame * 5, frame, False, 0)  # the old position is outside: the playhead
+    assert t.position() == 0
+    t.set_range(0, 0, frame, False, 0)
+    assert t.position() is None and not t.isEnabled()
