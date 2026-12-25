@@ -149,7 +149,7 @@ class PresetGrid(QListWidget):
         super().__init__(parent)
         self.setObjectName("effects.presetGrid")
         self.setViewMode(QListWidget.ViewMode.IconMode)
-        self.setIconSize(QSize(150, 84))
+        self.setIconSize(QSize(scale.px(150), scale.px(84)))
         self.setGridSize(QSize(158, 112))
         self.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.setMovement(QListWidget.Movement.Static)
@@ -189,7 +189,7 @@ class EffectsPanel(QWidget):
         self.tree = EffectTree(self)
         self.tree.setObjectName("effects.tree")
         self.tree.setHeaderHidden(True)
-        self.tree.setIconSize(QSize(32, 18))  # a Lumetri preset's thumbnail; the 14 px icons stay 14 px
+        self.tree.setIconSize(QSize(scale.px(32), scale.px(18)))  # a Lumetri preset's thumbnail; the 14 px icons stay 14 px
         self.tree.setItemDelegate(BadgeDelegate(self.tree))
         self.tree.setDragEnabled(True)
         self.tree.setIndentation(16)

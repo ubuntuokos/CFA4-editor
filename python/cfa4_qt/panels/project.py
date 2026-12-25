@@ -1215,7 +1215,7 @@ class BinView(QWidget):
         self.tree.viewport().setAcceptDrops(True)
         self.tree.setEditTriggers(QAbstractItemView.EditTrigger.EditKeyPressed | QAbstractItemView.EditTrigger.SelectedClicked)
         self.tree.setAlternatingRowColors(True)
-        self.tree.setIconSize(QSize(36, 16))
+        self.tree.setIconSize(QSize(scale.px(36), scale.px(16)))
         self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tree.customContextMenuRequested.connect(lambda pos: self._context_menu(self.tree, pos))
         header = self.tree.header()
