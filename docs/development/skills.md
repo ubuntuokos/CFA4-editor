@@ -1,6 +1,6 @@
 # CFA4 skill-nyilvántartás
 
-> Állapot: él (2026-12-06). Forrás: [`CFA4-SKILLS-PLAN-001-FINAL-1.1.md`](../plans/CFA4-SKILLS-PLAN-001-FINAL-1.1.md)
+> Állapot: él (2026-12-06). Forrás: [`CFA4-SKILLS-PLAN-001-FINAL-1.1.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SKILLS-PLAN-001-FINAL-1.1.md)
 > (S2.1, D7; E1, E4). **A CFA4 skilljei és skill-tervei kizárólag a CFA4-editor tárolóban élnek**; a CFA4-sdk és a CFA4-AI_modules nem kap skillt (E1). A kódátvételi nyilvántartás ([`docs/licensing.md`](../licensing.md) §5) mintájára: egy helyen látszik,
 > mi engedélyezett, honnan jön, milyen licenccel és ítélettel.
 
@@ -39,7 +39,7 @@ Ez a nyilvántartás **ember által olvasott** lista a repó saját skilljeiről
 6a.5, a SkillEvaluator-terv FINAL 1.2) az **importált** skillek gépi nyoma. A kettő nem helyettesíti egymást; az importált, engedélyezett
 skill ide is bekerül egy sorral, a registry-bejegyzés azonosítójával.
 
-Első külső jelölt a lánchoz: az ffmpeg-skill (S3.3, D8), a CFA4 FFmpeg Skill terv 1.1 szerint ([`CFA4-FFMPEG-SKILL-PLAN-001.md`](../plans/CFA4-FFMPEG-SKILL-PLAN-001.md)).
+Első külső jelölt a lánchoz: az ffmpeg-skill (S3.3, D8), a CFA4 FFmpeg Skill terv 1.1 szerint ([`CFA4-FFMPEG-SKILL-PLAN-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-FFMPEG-SKILL-PLAN-001.md)).
 
 A fejlesztői skillek (a repóban) és az importált skillek (felhasználói gyökér: `$CFA4_SKILLS_HOME`, alapból `${XDG_DATA_HOME:-~/.local/share}/cfa4/skills`) két külön hely; a `skillqa` registry (`python/cfa4_devtools/skillqa/`) az utóbbit kezeli.
 

@@ -40,7 +40,7 @@ A tartalmi változások a korábbi tervekhez képest:
 | S1 | CinemaFundArchitecture4 `docs/kdenlive-parity.md` @ `c9b024f` (2026-10-27) | KDN-1–KDN-35, 11.4, 12, 12.1 |
 | S2 | CFA4-AI_modules `docs/kdenlive-parity.md` @ `e241771` (2026-10-30) | 11.3 (MI-részek az ADR 0006 szerint), KDN-2/KDN-4/KDN-6 új előfeltételei, KDN-6-döntés |
 | S3 | CFA4-KDENLIVE-CAPABILITY-ADAPTATION-001 v1.0 (2026-11-03) | A forkok listája, átvételi módszertan (A–E), függőségi igények |
-| S4 | [Subtitle Studio FINAL 1.2](SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md) (2026-10-30) és [1.1](SUBTITLE-STUDIO-PLAN-001-FINAL-1.1.md) | A feliratozás egész területe |
+| S4 | [Subtitle Studio FINAL 1.2](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md) (2026-10-30) és [1.1](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.1.md) | A feliratozás egész területe |
 | S5 | CFA4-AI_modules [ADR 0006](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/adr/ADR-0006-ai-processing-layer.md) (2026-10-30) és `docs/ai/hang-besorolas.csv` | MI-réteg, kapuk F0–F6, motorcsaládok |
 | S7 | Kdenlive-automatizálási forkok és kiegészítő tárolók, állapot 2026-11-22 (KDN-36): D-Ogi/kdenlive, D-Ogi/kdenlive-api, D-Ogi/mcp-kdenlive, DanEscher98/kdenlive, IO-AtelierTech/kdenlive-automation, 0xmeowmeow/vibecut, hive-agi/hive-kdenlive; a 11. pont tíz segédrepója és a `kdenlive` | Átvételi kategóriák és licencek: [végrehajtási terv](CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md) 3–4. pont |
 | S6 | [`open-editors-parity.md`](../open-editors-parity.md) (E1), [`venturi-parity.md`](../venturi-parity.md) (V3), [`control-protocol.md`](../control-protocol.md), [`agents.md`](../agents.md) | Ügynöki szerkesztés, vezérlőcsatorna |
@@ -266,7 +266,7 @@ közvetlenül Qt6-ban készül, nem egui-ban.
   áttűnések, hiányzó média. Javítva: a Kdenlive `kdenlive:SolidColor` színe (`0xRRGGBBAA`) helyesen
   jön át; a „Transition” nevű áttűnés a `transition_type` szerint képződik le; az üres `target_url`
   offline médiát ad (korábban a projektmappára mutatott).
-- **Közös MLT-mag** (tulajdonosi döntés, 2026-11-22): az MLT XML olvasó közös a Shotcut-importtal ([`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001-SC5-MLT-IMPORT.md`](CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001-SC5-MLT-IMPORT.md), SC-5); egy mag, dialektusonként külön leképezési tábla, nem készül külön MLT-implementáció.
+- **Közös MLT-mag** (tulajdonosi döntés, 2026-11-22): az MLT XML olvasó közös a Shotcut-importtal ([`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001-SC5-MLT-IMPORT.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001-SC5-MLT-IMPORT.md), SC-5); egy mag, dialektusonként külön leképezési tábla, nem készül külön MLT-implementáció.
 - **Kompatibilitási jelentés:** minden elem „támogatott / átalakított / nem támogatott” osztályba
   kerül; a jelentés az import után megjelenik.
 - **Orákulum:** a `melt` (MLT) csak a tesztekben fut, a Kdenlive-renderrel való képkockás
@@ -463,9 +463,9 @@ terv vagy nyitott PR részben lefed. Ezeket nem írjuk meg újra:
 | KDN-pont | Átfedés | Teendő |
 |---|---|---|
 | KDN-10 | A Qt6 motorja külön folyamat, van exportsor és Progress panel | Csak a render saját folyamata marad (lásd a KDN-10 sort) |
-| KDN-14 | [Smart Render](SMART-RENDER-2026-10-27.md) és [GOP Smart Cut](GOP-SMART-CUT-2026-10-27.md) terv; nyitott Smart Edit PR-ok (#215, #216, #219, #228, #229) | A szakaszolás és a vegyes copy/render összefűzés a Smart Renderből jön; a KDN-14 erre épül |
+| KDN-14 | [Smart Render](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SMART-RENDER-2026-10-27.md) és [GOP Smart Cut](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/GOP-SMART-CUT-2026-10-27.md) terv; nyitott Smart Edit PR-ok (#215, #216, #219, #228, #229) | A szakaszolás és a vegyes copy/render összefűzés a Smart Renderből jön; a KDN-14 erre épül |
 | KDN-15, KDN-23, KDN-29 | Nyitott QC-sorozat (`cfa4-qc`, `cfa4-cli qc`, Qt6 Quality Check ablak: #255, #302, #305, #306, #317, #319) | A KDN-23 és a KDN-15 ellenőrző lépése új `cfa4-qc`-szabály; a KDN-29 feliratszabályai QC-profil |
-| KDN-25 | [OTIO-integrációs terv](OTIO-INTEGRATION-2026-10-24.md) 4. fázisa (interop-mátrix), nyitott #44 (OTIO tesztorákulum) | A Kdenlive OTIO-része oda tartozik; a `melt`-összevetés csak a `.kdenlive` részre kell |
+| KDN-25 | [OTIO-integrációs terv](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/OTIO-INTEGRATION-2026-10-24.md) 4. fázisa (interop-mátrix), nyitott #44 (OTIO tesztorákulum) | A Kdenlive OTIO-része oda tartozik; a `melt`-összevetés csak a `.kdenlive` részre kell |
 | KDN-19, KDN-11, KDN-16 | Nyitott #182 (easing presetek), #188 (közösségimédia-export, kötegelt változatok) | Bekerülésük után a KDN-19 valószínűleg kész, a KDN-11 és a KDN-16 kisebb |
 
 **Szállítás** ([`coordination.md`](../coordination.md), tulajdonosi döntés 2026-10-27): ág mindig
@@ -519,7 +519,7 @@ kerül.
 |---|---|---|---|---|
 | **D1** | MI-réteg | ADR 0006 elfogadva (2026-10-30) a [CFA4-AI_modules](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/adr/ADR-0006-ai-processing-layer.md) repóban, kód még nincs; a fő repóban nincs ADR 0006. Az F0 kapuja a teljes Qt6-átállás | ADR 0006 F0–F6 | Az MI-t használó KDN-41 csak az ADR 0006 F3 (első képesség, teljes Előnézet → Alkalmazás lánc) után indul |
 | **D2** | Model Router | Az ADR 0006 1. eleme: `cfa4-ai-registry` (a CFA3 Model Router utódja) | ADR 0006 F1 | Nincs külön teendő; a „Model Router” név helyett a `cfa4-ai-registry` |
-| **D3** | HRB (Host Resource Broker) | Az ADR 0006 4. eleme: erőforrás-kezelő a `cfa4-ai-jobs`-ban. A CFA3 HRB-jétől a CFA4 nem függhet ([Subtitle Studio-terv](SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md)) | ADR 0006 F2 | Nincs külön teendő |
+| **D3** | HRB (Host Resource Broker) | Az ADR 0006 4. eleme: erőforrás-kezelő a `cfa4-ai-jobs`-ban. A CFA3 HRB-jétől a CFA4 nem függhet ([Subtitle Studio-terv](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md)) | ADR 0006 F2 | Nincs külön teendő |
 | **D4** | Event Fabric (CFA4-EVENT-FABRIC-001) | Ilyen dokumentum vagy kód egyik CFA4-repóban sincs. A vezérlőcsatorna csak kérés–válasz; esemény ma csak az MCP `notifications/progress` és `notifications/cancelled` | **KDN-39** | Eseményfeliratkozás a meglévő csatornákon; külön eseményinfrastruktúra nincs. Ha a CFA4-EVENT-FABRIC-001 máshol létezik, a KDN-36 ahhoz igazítja |
 | **D5** | API-hitelesítés és jogosultsági szintek | A vezérlőcsatorna TCP-n, hitelesítés nélkül megy (`control-protocol.md`). A Unix socketet (0600) és a mozdulat alatti visszatartást a V3 tervezi | V3, utána **KDN-38** | A V3 adja a szállítást; a KDN-38 csak a jogosultsági szinteket |
 | **D6** | AI-jóváhagyás, egy lépésben visszavonható terv | Nincs; az [E1](../open-editors-parity.md) tervezi (`plan.prepare` / `plan.commit`, revízióhoz kötve), MI-réteg nélkül indítható | E1 | Nincs külön teendő; a KDN-41 előfeltétele |

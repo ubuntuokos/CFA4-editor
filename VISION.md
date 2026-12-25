@@ -132,7 +132,7 @@ További, eddig hiányzó területek:
   Tulajdonosi döntés (2026-11-09): az **OBS Studio képességeit teljesen átveszi** a CFA4 egy
   önálló „Élő” munkaterületen (jelenetek, források, stúdió mód, műsorterv, kimenetek, kódolók),
   most a libobs-szal külön folyamatban, később részenként saját Rust kódra cserélve. Terv és
-  ütemezés: [`docs/plans/CFA4-LIVE-STUDIO-001.md`](docs/plans/CFA4-LIVE-STUDIO-001.md).
+  ütemezés: [`docs/plans/CFA4-LIVE-STUDIO-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md).
 
 ## 5. MI-funkciók (alapvetően helyi)
 
@@ -182,8 +182,8 @@ A dokumentumok és a hozzájuk tartozó kód a `main`-ben vannak (#35, 2026-10-2
 
 ## 8. Nyitott döntések
 
-- A 3D és a VFX mélysége: **eldöntve.** A 3D videó-projekt-függő: a projektben akkor van 3D, ha a felhasználó 3D-tartalmat importált bele, a 3D-tartalom nélküli projekteket nem érinti. Az első lépés a render-terv szerinti külső EXR-csere, a natív 3D-szerkesztés később jön. A kódot érintő fázisok (VFX-8, OpenUSD U1/U2, ARF-2, pontfelhő) egyenként külön tulajdonosi engedéllyel indulnak. Részletek: [CFA4-VFX-001](docs/plans/CFA4-VFX-001.md), [CFA4-OPENUSD-3D-001](docs/plans/CFA4-OPENUSD-3D-001-1.1.md).
+- A 3D és a VFX mélysége: **eldöntve.** A 3D videó-projekt-függő: a projektben akkor van 3D, ha a felhasználó 3D-tartalmat importált bele, a 3D-tartalom nélküli projekteket nem érinti. Az első lépés a render-terv szerinti külső EXR-csere, a natív 3D-szerkesztés később jön. A kódot érintő fázisok (VFX-8, OpenUSD U1/U2, ARF-2, pontfelhő) egyenként külön tulajdonosi engedéllyel indulnak. Részletek: [CFA4-VFX-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-VFX-001.md), [CFA4-OPENUSD-3D-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-OPENUSD-3D-001-1.1.md).
 - Mely videómegosztókra lehessen publikálni.
 - Mennyi MI-modell kerüljön a csomagba: **eldöntve** (tulajdonosi döntés, 2026-12-20, `AGENTS.md` R4.7). A CFA4 a modelleket nem terjeszti, csak az azokat használó alkalmazásokat; a csomag modellt nem tartalmaz. A felhasználó felelőssége, hogy a modell felhasználói feltételeit megismerje, és az első alkalommal magának töltse le.
 - Az „alapvetően helyi” MI mellett megengedett-e kivételesen, kifejezett felhasználói engedéllyel felhős szolgáltatás.
-  - Külső videóforrás (erre a területre eldöntve, tulajdonosi döntés V-5, 2026-11-15; [CFA4-VIDEO-EXTERNAL-SOURCES-001](docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-1.0.md)): oEmbed-metaadat és ÁSZF-engedélyes letöltés kapcsolhatóan, külön folyamatban (`cfa4-fetch`), alapból kikapcsolva, kérésenkénti jóváhagyással és naplózással. A felhős MI kérdése más területekre nyitott marad.
+  - Külső videóforrás (erre a területre eldöntve, tulajdonosi döntés V-5, 2026-11-15; [CFA4-VIDEO-EXTERNAL-SOURCES-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-1.0.md)): oEmbed-metaadat és ÁSZF-engedélyes letöltés kapcsolhatóan, külön folyamatban (`cfa4-fetch`), alapból kikapcsolva, kérésenkénti jóváhagyással és naplózással. A felhős MI kérdése más területekre nyitott marad.

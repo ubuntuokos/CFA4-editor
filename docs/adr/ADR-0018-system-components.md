@@ -1,7 +1,7 @@
 # ADR 0018 – Rendszerszintű komponensek (root-segéd)
 
 **Dátum:** 2026-11-28 (a tárolóba írva 2026-12-06) · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`,
-2026-11-28, a [CFA4-SETTINGS-HW-003](../plans/CFA4-SETTINGS-HW-003.md) D1 döntése) ·
+2026-11-28, a [CFA4-SETTINGS-HW-003](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SETTINGS-HW-003.md) D1 döntése) ·
 **Érintett rész:** új `apps/cfa4-system-helper`, `apps/cfa4-cli` (serve `system.*`), a Qt6 Beállítások
 „Rendszerszintű beállítások (root)” oldala, `packaging/linux/org.cfa4.system-helper.policy`.
 

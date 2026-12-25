@@ -2,7 +2,7 @@
 
 Pure-Rust (no `unsafe`) decoder for **WavPack** (`.wv`, Matroska `A_WAVPACK4`), a lossless and
 hybrid audio codec. It is an L0 crate: it depends only on `thiserror`. Codec backlog item CB-5.1
-([plan](../../docs/plans/CODEC-BACKLOG-PLAN-2026-10-27.md)).
+([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CODEC-BACKLOG-PLAN-2026-10-27.md)).
 
 ## Sources and licences
 

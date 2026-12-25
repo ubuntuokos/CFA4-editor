@@ -1,6 +1,6 @@
 # DCPVAL-LIBDCP-01 – A CFA4 DCP-exportja a libdcp `dcpverify`-án (mérés)
 
-**Terv:** [CFA4-DCPVAL-LIBDCP-001](../plans/CFA4-DCPVAL-LIBDCP-001-FINAL-1.0.md), 1. fázis · **Dátum:** 2026-11-14 · **Kód nem változott.**
+**Terv:** [CFA4-DCPVAL-LIBDCP-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DCPVAL-LIBDCP-001-FINAL-1.0.md), 1. fázis · **Dátum:** 2026-11-14 · **Kód nem változott.**
 
 ## 1. Mit mértem
 

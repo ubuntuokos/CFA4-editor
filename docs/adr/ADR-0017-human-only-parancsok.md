@@ -1,7 +1,7 @@
 # ADR 0017 – Human-only parancsok: a jóváhagyás nem hívható agentből
 
 **Dátum:** 2026-12-04 · **Állapot:** JÓVÁHAGYVA, VÉGLEGES (István, 2026-12-04; a döntések az A-1…A-5 kérdések mellett). Md-fájl, nem PR; az F1 első PR-jának része. Nem implementációs engedély. ·
-**Terv:** [`CFA4-DEV-PLANNOTATOR-001-F0-TERV.md`](../plans/CFA4-DEV-PLANNOTATOR-001-F0-TERV.md) (jóváhagyva 2026-12-04, Q-PR-1) ·
+**Terv:** [`CFA4-DEV-PLANNOTATOR-001-F0-TERV.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DEV-PLANNOTATOR-001-F0-TERV.md) (jóváhagyva 2026-12-04, Q-PR-1) ·
 **Érintett rész:** a motor parancsregisztere (`crates/engine`), a Qt6 GUI vezérlőcsatornája (`python/cfa4_qt/control.py`), az MCP-híd (`apps/cfa4-cli`), az `AGENTS.md` és a `CLAUDE.md` egy-egy sora; ez az ADR kódot nem változtat
 
 ## Háttér
@@ -84,7 +84,7 @@ A Plan Review jóváhagyása viszont **csak emberi döntés** lehet (handoff 10.
 
 ## Kapcsolódó dokumentumok
 
-- [`CFA4-DEV-PLANNOTATOR-001-F0-TERV.md`](../plans/CFA4-DEV-PLANNOTATOR-001-F0-TERV.md) (4.2, 4.6, 6., 9. fejezet)
+- [`CFA4-DEV-PLANNOTATOR-001-F0-TERV.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DEV-PLANNOTATOR-001-F0-TERV.md) (4.2, 4.6, 6., 9. fejezet)
 - `docs/control-protocol.md`, `python/cfa4_qt/control.py`, `docs/agents.md`
 - [ADR 0008](ADR-0008-cfa4-audit.md), `docs/plans/CFA4-SECURITY-001.md`
 

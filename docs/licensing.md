@@ -134,7 +134,7 @@ through files, pipes or command-line arguments are not part of CFA4's code and d
 licence. If such a program is bundled in a package, its own licence text and source offer must
 ship with it.
 
-**Bundled program: DCP-o-matic** (plan [CFA4-DCPOMATIC-001](plans/CFA4-DCPOMATIC-001-FINAL-1.0.md) D2/D9,
+**Bundled program: DCP-o-matic** (plan [CFA4-DCPOMATIC-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DCPOMATIC-001-FINAL-1.0.md) D2/D9,
 phase DCPOM-5). The CFA4 `.deb` carries CFA4's own build of the DCP-o-matic 2.18.51 command-line tools in
 `/usr/lib/cfa4/dcpomatic/` (off `PATH`, no menu entry, `.desktop` file, icon or man page, no GUI), started
 by CFA4 only, as separate processes. The other package formats carry no DCP-o-matic.
@@ -194,7 +194,7 @@ Third-party proprietary plug-ins are not loaded either (ADR 0003 §4).
 **The exceptions: the Blackmagic RAW adapter and the DeckLink I/O host** (two, and no others; the second is described after this paragraph).
 
 **The Blackmagic RAW adapter** (owner decision 2026-10-31, confirmed for this
-section on 2026-11-11, [CFA4-PROCODEC-002](plans/CFA4-PROCODEC-002-2026-11-11.md) work package
+section on 2026-11-11, [CFA4-PROCODEC-002](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-PROCODEC-002-2026-11-11.md) work package
 11). The BRAW adapter is CFA4 code under `GPL-3.0-or-later` with an additional permission under
 GPL-3 section 7 to link the Blackmagic RAW SDK. CFA4 never ships, downloads or installs the SDK:
 the user installs it from Blackmagic Design, and without it the adapter reports BRAW as
@@ -204,7 +204,7 @@ CFA4 crash (`docs/rules/never-crash.md` §0). The exact permission text goes int
 `art-cmd`) as external processes.
 
 **The DeckLink I/O host** (owner decision 2026-11-14, decision D1 of
-[CFA4-DECKLINK-001](plans/CFA4-DECKLINK-001-FINAL-1.0.md), same model as BRAW). The DeckLink I/O host
+[CFA4-DECKLINK-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DECKLINK-001-FINAL-1.0.md), same model as BRAW). The DeckLink I/O host
 (`cfa4-io-host`) is CFA4 code under `GPL-3.0-or-later` with an additional permission under GPL-3
 section 7 to link the runtime library of Blackmagic Desktop Video (`libDeckLinkAPI.so`). CFA4 never
 ships, downloads or installs Desktop Video: the user installs it from Blackmagic Design, and without
@@ -397,7 +397,7 @@ Current classification:
 |---|---|
 | x264, x265 (software H.264 / HEVC encoders, through the FFmpeg backend) | `cfa4-restricted-extras` (CFA4's FFmpeg `--restricted` build in `/opt/cfa4/ffmpeg-VERSION-restricted`; `packaging/linux/package.sh --formats "deb restricted"`, ADR 0005 step 4) |
 | CFA4's own codecs (H.264, HEVC, AAC, AC-3 and the other decoders, the H.264 encoder) | base package (owner decision, 2026-10-25) |
-| H.266/VVC: VVdeC decoder, VVenC and uvg266 encoders, FFmpeg `libvvenc` (all VVC components, decoding included; [CFA4-VVC-PLAN-001](plans/CFA4-VVC-PLAN-001-2026-11-07.md)) | `cfa4-restricted-extras` (owner decision, 2026-11-07) |
+| H.266/VVC: VVdeC decoder, VVenC and uvg266 encoders, FFmpeg `libvvenc` (all VVC components, decoding included; [CFA4-VVC-PLAN-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-VVC-PLAN-001-2026-11-07.md)) | `cfa4-restricted-extras` (owner decision, 2026-11-07) |
 
 A new patent-encumbered component goes to `cfa4-restricted-extras` unless the owner decides
 otherwise; record each decision in the table above.

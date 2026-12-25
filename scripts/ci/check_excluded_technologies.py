@@ -26,6 +26,21 @@ PR_REF_RE = re.compile(r"#\d+")
 ROW_ID_RE = re.compile(r"^\|\s*(EX-\d+)\s*\|")
 
 
+def _canonical_in_plans(root: Path, source: str) -> bool:
+    """A `docs/plans/**.md` source whose copy was removed because the plan lives only in CFA4-Plans.
+
+    AGENTS.md R1.14d: the plan is read from CFA4-Plans, so an absent local copy is not an error while the
+    register `docs/plans/README.md` exists. (The CFA4-Plans file itself cannot be checked offline.)
+    """
+    parts = Path(source).parts
+    return (
+        len(parts) >= 3
+        and parts[:2] == ("docs", "plans")
+        and source.endswith(".md")
+        and (root / "docs/plans/README.md").is_file()
+    )
+
+
 def split_row(line: str) -> list[str]:
     """Split a Markdown table row into trimmed cells."""
     return [cell.strip() for cell in line.strip().strip("|").split("|")]
@@ -137,7 +152,9 @@ def check(root: Path) -> list[str]:
             errors.append(f"{where}: no source path in backticks")
         for source in paths:
             target = root / source
-            if source.startswith("/") or ".." in Path(source).parts or not target.is_file():
+            if source.startswith("/") or ".." in Path(source).parts:
+                errors.append(f"{where}: source {source!r} is not a file in the repository")
+            elif not target.is_file() and not _canonical_in_plans(root, source):
                 errors.append(f"{where}: source {source!r} is not a file in the repository")
     # R4: ids are never removed or reused, so they run EX-001, EX-002, … without a gap.
     numbers = [int(ident[3:]) for ident in seen]

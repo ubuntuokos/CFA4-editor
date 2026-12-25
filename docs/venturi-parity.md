@@ -91,8 +91,8 @@ szűkíti. Szünettörlés csak átirattal van (`transcript.removePauses`), ehhe
    csökkenti a csendben „hallucinált” szöveget. **Kiegészíti a KDN-31–KDN-35-öt** (nagyobb
    modellek, élő mikrofonos felirat: ott a VAD dönti el, mikor zárul egy mondat).
 4. Teszt: generált beszéd+zaj fixture (`target/fixtures/`), a VAD-határok tűrése ±1 ablak (32 ms).
-5. **Elfogadási feltételek bővítése** (tulajdonos, 2026-11-20; a megvalósítási terv: [`CFA4-V1-SILENCE-REMOVAL-001`](plans/CFA4-V1-SILENCE-REMOVAL-001.md); forrás:
-   [`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001`](plans/CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md) 5.2):
+5. **Elfogadási feltételek bővítése** (tulajdonos, 2026-11-20; a megvalósítási terv: [`CFA4-V1-SILENCE-REMOVAL-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-V1-SILENCE-REMOVAL-001.md); forrás:
+   [`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md) 5.2):
    - **Régióelőnézet:** az észlelt csendes régiók előnézete és markerként megjelenítése, mielőtt bármi törlődne.
    - **Szerkeszthető kijelölés:** a régiók törlés előtt szerkeszthetők és kijelölhetők; nincs automatikus romboló törlés.
    - **Kötegelt elemzés:** több klip elemzése egy lépésben.
@@ -260,4 +260,4 @@ kódrészhez sor a [`licensing.md` §5](licensing.md) nyilvántartásban.
 - 2026-10-27: a tulajdonos jóváhagyta; 5. pont döntésekké alakítva.
 - 2026-10-27: MI-réteg szabály: V1 és V7 az MI-réteg után; javasolt kezdés V2, V3.
 - 2026-11-21: V1-A (energiaalapú csend-eltávolítás, `CFA4-V1-SILENCE-REMOVAL-001`) megvalósítva: `audio.detectSpeech`, `silence.regions`, `silence.keep`, `silence.clear`, `clip.removeSilence`, Qt6 párbeszéd; az elfogadási teszt `v1_silence_removal_acceptance` (`crates/engine/src/silence_tests.rs`). A V1-B (Silero) az MI-réteg után marad.
-- 2026-11-23: V1-B GUI-független része (István felmentette az F0 alól): `crates/speech` `vad::silero` (feature `silero`), `audio.detectSpeech {detector: "silero"}`, `speech.vadModel`, `speech.downloadVadModel`; a Qt6 „Speech model” érték és a Whisper-előszűrő (`transcript.generate {vadFilter}`) kész (2026-11-23, második szál); a ±1 ablakos igazolás valódi beszéddel és a `silero` acceptance a modellel hátra van ([`CFA4-V1-SILENCE-REMOVAL-001`](plans/CFA4-V1-SILENCE-REMOVAL-001.md) 13. pont).
+- 2026-11-23: V1-B GUI-független része (István felmentette az F0 alól): `crates/speech` `vad::silero` (feature `silero`), `audio.detectSpeech {detector: "silero"}`, `speech.vadModel`, `speech.downloadVadModel`; a Qt6 „Speech model” érték és a Whisper-előszűrő (`transcript.generate {vadFilter}`) kész (2026-11-23, második szál); a ±1 ablakos igazolás valódi beszéddel és a `silero` acceptance a modellel hátra van ([`CFA4-V1-SILENCE-REMOVAL-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-V1-SILENCE-REMOVAL-001.md) 13. pont).
