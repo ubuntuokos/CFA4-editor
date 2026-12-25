@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from PySide6.QtCore import QPointF, QRectF, QSettings, Qt, Signal
-from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QPaintEvent, QPen
+from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QPaintEvent, QPen, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QMenu, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
@@ -231,11 +231,11 @@ class ScopesView(QWidget):
         self.update()
         self._pump()
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.request()
 
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self.request()
 
@@ -327,12 +327,12 @@ class ScopesView(QWidget):
     def _vector_graticule(self, p: QPainter, sq: QRectF, hls: bool, meta: dict[str, Any]) -> None:
         c = sq.center()
         extent = float(meta.get("extent") or 0.6)
-        scale = sq.width() / 2 / extent
+        unit = sq.width() / 2 / extent
 
         def at(cb: float, cr: float) -> QPointF:
-            return QPointF(c.x() + cb * scale, c.y() - cr * scale)
+            return QPointF(c.x() + cb * unit, c.y() - cr * unit)
 
-        ring = 0.5 * scale
+        ring = 0.5 * unit
         p.setBrush(Qt.BrushStyle.NoBrush)
         p.setPen(QPen(QColor(content.SCOPE_GRID_STRONG), 1))
         p.drawEllipse(c, ring, ring)
@@ -457,7 +457,13 @@ class ScopesPanel(QWidget):
             a.setObjectName(oid)
             a.setCheckable(True)
             a.setChecked(on)
-            a.triggered.connect(lambda _c=False: (apply(), self.st.save(self.settings, "panels/scopes"), self._sync(), self.view.request()))
+            def triggered(_c: bool = False) -> None:
+                apply()
+                self.st.save(self.settings, "panels/scopes")
+                self._sync()
+                self.view.request()
+
+            a.triggered.connect(triggered)
 
         presets = m.addMenu(tr("Presets"))
         presets.setObjectName("scopes.menu.presets")
