@@ -50,7 +50,7 @@ mod system;
 
 pub use backend::QueueBackend;
 pub use budget::{Budget, BudgetSettings, GpuBudget, GpuExcluded};
-pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, ram_profile};
+pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, cpu_llm_floor, ram_profile};
 pub use index::{IndexJob, IndexStage};
 pub use journal::TaskJournal;
 pub use manager::{Class, Denied, GpuRequest, Grant, Manager, Request, ReservationId, Resource, WaitReason};
