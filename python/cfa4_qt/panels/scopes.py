@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from PySide6.QtCore import QPointF, QRectF, QSettings, Qt, Signal
-from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QPaintEvent, QPen
+from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QPaintEvent, QPen, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QMenu, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
@@ -231,11 +231,11 @@ class ScopesView(QWidget):
         self.update()
         self._pump()
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.request()
 
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self.request()
 
@@ -457,7 +457,13 @@ class ScopesPanel(QWidget):
             a.setObjectName(oid)
             a.setCheckable(True)
             a.setChecked(on)
-            a.triggered.connect(lambda _c=False: (apply(), self.st.save(self.settings, "panels/scopes"), self._sync(), self.view.request()))
+            def triggered(_c: bool = False) -> None:
+                apply()
+                self.st.save(self.settings, "panels/scopes")
+                self._sync()
+                self.view.request()
+
+            a.triggered.connect(triggered)
 
         presets = m.addMenu(tr("Presets"))
         presets.setObjectName("scopes.menu.presets")
