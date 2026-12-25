@@ -442,7 +442,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #3232 | ui: Lumetri Scopes computed off the UI thread | C+D | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.21.0 | #3318 | Move the example control port off 9876 and report collisions clearly | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #4763 | Use shared ProRes codec in [upstream] | C+D | kihagy: a saját ProRes crate marad (D8) | kézi port | – | – | lezárva |
-| 0.21.0 | #4793 | Properties panel: a text property change applies to every selected text clip (#4625) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #4793 | Properties panel: a text property change applies to every selected text clip (#4625) | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #4917 | Pin [upstream]-libs crates to [upstream]-libs main dc6adc3f | C+D | kihagy: külső könyvtár verzió-rögzítése (D8) | kézi port | – | – | lezárva |
 | 0.21.0 | #5090 | Adopt the shared AGENTS.md (RFC-0072) | C+D | kihagy: upstream szervezeti AGENTS.md | kézi port | – | – | lezárva |
 | 0.21.0 | #5214 | [upstream]: move to [upstream]-libs next (minimal port) | C+D | kihagy: átállás a külső könyvtárra (D8) | kézi port | – | – | lezárva |
@@ -523,7 +523,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.20.0 | #4616 | Graphics start: a failed fallback goes back up, and the error lists every mode tried (#2581) | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.20.0 | #4617 | Graphics start: test the mode in a child process first, so a hanging driver moves on or reports (#1061, #2634) | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.20.0 | #4560 | #2960: grey out Ripple Delete on a gap a sync-locked clip blocks | C+D | átvesz (motor + Qt6) | tisztán | – | – | folyamatban |
-| 0.20.0 | #4235 | ui: do not size waveform peak buffers from a claimed duration | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
+| 0.20.0 | #4235 | ui: do not size waveform peak buffers from a claimed duration | D | már megvan: a media.peaks a kért időtartamot és a vödrök számát korlátozza | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.20.0 | #4261 | xtask: bound the parity reference walk and report grouping, and the preview server's threads | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.20.0 | #4585 | Docs: fix Ultra Key article in the monitor eyedropper comment | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.20.0 | #4644 | tools: split spec table cells by line instead of a backtracking regex (SonarCloud S8786) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |

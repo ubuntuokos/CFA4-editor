@@ -66,6 +66,19 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         })
         .collect();
     let selected = s.state.graphic_layers.first().copied().filter(|l| *l < idx.len());
+    // the clips a property change goes to: this one, then every other selected graphic clip on
+    // an unlocked track whose layer at that place is the same kind (upstream #4793)
+    let mut group = vec![clip.0];
+    let shown = selected.unwrap_or(idx.len().saturating_sub(1));
+    let kind_at = |it: &cfa4_project::TrackItem| layer_indices(&it.effects).get(shown).and_then(|&i| it.effects.get(i)).map(|e| e.effect.clone());
+    if let Some(kind) = kind_at(&it) {
+        for &c in &s.state.selection {
+            let Some((track, other)) = seq.find_item(c) else { continue };
+            if !group.contains(&c.0) && graphic(&c) && seq.track(track).is_some_and(|t| !t.locked) && kind_at(other).as_ref() == Some(&kind) {
+                group.push(c.0);
+            }
+        }
+    }
     let label = s.prefs.labels.rgb(it.label);
     let m = it.graphic.as_deref().cloned().unwrap_or_default();
     let mut out = json!({
@@ -73,6 +86,7 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         "name": it.name,
         "labelColor": format!("#{:02x}{:02x}{:02x}", label[0], label[1], label[2]),
         "layers": layers,
+        "group": group,
         "layer": selected,
         "time": {"intro": frames(m.intro), "outro": frames(m.outro)},
         "roll": {
@@ -163,6 +177,7 @@ mod tests {
         assert_eq!(r["params"]["text"]["value"], json!("Hello Qt"), "{r}");
         assert!(r["params"]["position"]["value"].is_array());
         assert!(r["params"]["fill_color"]["value"].as_str().is_some_and(|c| c.starts_with('#')));
+        assert_eq!(r["group"].as_array().map(Vec::len), Some(1));
         assert_eq!(r["params"]["opacity"]["animatable"], json!(true));
         assert_eq!(r["roll"]["mode"], json!("off"));
         assert_eq!(r["pin"], Value::Null);

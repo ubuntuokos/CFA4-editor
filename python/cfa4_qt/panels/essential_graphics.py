@@ -652,6 +652,11 @@ class GraphicEditor(QWidget):
         monitor = getattr(self.window(), "monitor", None)
         if monitor is not None and getattr(monitor, "playing", False) and isinstance(getattr(monitor, "playhead", None), int):
             params["time"] = monitor.playhead  # the shown frame: the engine's playhead stays where playback started
+        group = self.data.get("group")
+        if "style" not in params and isinstance(group, list) and len(group) > 1 and group[0] == self.clip:
+            # several graphic clips selected: a layer property goes to all of them (upstream #4793)
+            del params["clip"]
+            params["clips"] = group
         self.panel.send("graphics.setCharStyle" if "style" in params else "graphics.set", params)
 
     # ----- building -----

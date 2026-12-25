@@ -855,3 +855,21 @@ fn a_camera_sees_layers_at_their_depth() {
     s.execute("graphics.deleteLayer", json!({"clip": clip, "layer": cam})).unwrap();
     assert_eq!(quad(&mut s), before);
 }
+
+#[test]
+fn graphics_set_on_several_clips_is_one_undo_step_or_nothing() {
+    let mut s = demo();
+    let new = |s: &mut Session, text: &str, frame: i64| {
+        let r = s.execute("graphics.newText", json!({"text": text, "frame": frame})).unwrap();
+        ClipId(r["clip"].as_u64().unwrap())
+    };
+    let (a, b) = (new(&mut s, "A", 0), new(&mut s, "B", 480));
+    let size = |s: &Session, c| layers(s, c).iter().map(|l| format!("{:?}", l)).collect::<String>();
+    let before = (size(&s, a), size(&s, b));
+    s.execute("graphics.set", json!({"clips": [a.0, b.0], "layer": 0, "props": {"size": 33}})).unwrap();
+    assert!(size(&s, a) != before.0 && size(&s, b) != before.1);
+    s.execute("edit.undo", Value::Null).unwrap();
+    assert_eq!((size(&s, a), size(&s, b)), before);
+    assert!(s.execute("graphics.set", json!({"clips": [a.0, 999_999], "props": {"size": 44}})).is_err());
+    assert_eq!(size(&s, a), before.0);
+}
