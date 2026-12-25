@@ -25,6 +25,7 @@ from PySide6.QtWidgets import QMenu
 
 from .adm_swap import open_adm_swap
 from .hfr_timecode import open_hfr_timecode
+from .tlx_inspector import open_tlx_inspector
 from .atrac_converter import open_atrac_converter
 from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
@@ -148,6 +149,10 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
 
         menu.aboutToShow.connect(hfr_shown)
         hfr_shown()
+    if "tlx.inspect" in getattr(win.registry, "commands", {"tlx.inspect": None}):
+        tlx = menu.addAction(tr("TLX Inspector…"))
+        tlx.setObjectName("tools.tlx.inspect")
+        tlx.triggered.connect(lambda _c=False: open_tlx_inspector(win))
 
     if "scene3d.list" in getattr(win.registry, "commands", {"scene3d.list": None}):
         tools3d = menu.addMenu(tr("3D Tools"))
