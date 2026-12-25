@@ -55,6 +55,13 @@ fn offline(s: &Session, it: &ProjectItem) -> (Option<&'static str>, bool) {
     (text, m.proxy.is_some())
 }
 
+/// Why an "Unreadable" item cannot be read (the media pool's error), for the badge's tooltip.
+fn unreadable_reason(s: &Session, it: &ProjectItem) -> Option<String> {
+    let (id, _, _) = s.project.resolve_media(it.id)?;
+    let st = s.media.offline_status(id)?;
+    (st.reason == cfa4_render::offline::OfflineReason::Unreadable && !st.error.is_empty()).then_some(st.error)
+}
+
 fn hex(c: [u8; 3]) -> String {
     format!("#{:02x}{:02x}{:02x}", c[0], c[1], c[2])
 }
@@ -94,6 +101,7 @@ fn item_row(s: &Session, it: &ProjectItem, depth: usize, columns: &[pp::Column])
         "hasVideo": it.has_video(),
         "hasAudio": it.has_audio(),
         "offline": offline,
+        "offlineReason": unreadable_reason(s, it),
         "proxy": proxy,
         "needsKey": p.resolve_media(it.id).map(|(id, _, _)| s.media.missing_keys(id)).unwrap_or_default(),
     })

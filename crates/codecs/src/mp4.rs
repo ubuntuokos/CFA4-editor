@@ -751,7 +751,8 @@ fn qt_mace(c: &CodecConfig) -> Option<cfa4_mace::Version> {
     }
 }
 
-fn codec_label(c: &CodecConfig) -> String {
+/// The display name of a sample entry's codec in the stream info; the no-decoder errors also use it.
+pub(crate) fn codec_label(c: &CodecConfig) -> String {
     if let Some(a) = qt_adpcm(c) {
         return a.name().into();
     }
@@ -782,6 +783,8 @@ fn codec_label(c: &CodecConfig) -> String {
         CodecConfig::Unknown { fourcc, .. } if fourcc.0 == *b"raw " => "Uncompressed RGB".into(),
         CodecConfig::Unknown { fourcc, .. } if fourcc.0 == *b"2vuy" => "Uncompressed YUV 4:2:2".into(),
         CodecConfig::Unknown { fourcc, .. } if fourcc.0 == *b"v210" => "Uncompressed YUV 4:2:2 10-bit".into(),
+        // the editing codec of iMovie and Final Cut; no decoder here reads it (upstream #4010)
+        CodecConfig::Unknown { fourcc, .. } if fourcc.0 == *b"icod" => "Apple Intermediate Codec".into(),
         CodecConfig::Unknown { fourcc, .. } if fourcc.0 == *b"a3ds" => "Auro-CX (unsupported)".into(),
         CodecConfig::Av2 { .. } => "AV2 (unsupported)".into(),
         CodecConfig::Vvc { .. } => "H.266/VVC (external decoder)".into(),
@@ -1034,6 +1037,39 @@ mod tests {
     use super::*;
     use cfa4_isobmff::{Brand, FourCc, Mp4Writer, SampleEntry, TrackConfig, WriteSample, WriterOptions};
     use cfa4_media::FrameRequest;
+
+    /// [`prores_mov`] with its sample entry retyped `icod`: an Apple Intermediate Codec MOV as far as
+    /// the demuxer can tell (there is no AIC encoder to make a real one).
+    fn aic_mov() -> Arc<[u8]> {
+        let mut b = prores_mov(cfa4_prores::Profile::Hq, b"apch", cfa4_prores::ChromaFormat::Yuv422, false).to_vec();
+        // stsd (ISO/IEC 14496-12 §8.5.2): type, version/flags, entry_count, then the first entry's size and type
+        let k = b.windows(4).position(|x| x == b"stsd").expect("stsd") + 16;
+        assert_eq!(&b[k..k + 4], b"apch");
+        b[k..k + 4].copy_from_slice(b"icod");
+        b.into()
+    }
+
+    /// #3646: Apple Intermediate Codec has no published specification and no decoder here. Probe names
+    /// it, and so do the errors a frame request and both decoder constructors return, instead of
+    /// "no decoder for unknown video".
+    #[test]
+    fn apple_intermediate_codec_is_named_though_nothing_decodes_it() {
+        let s = Mp4Source::open("aic.mov", aic_mov()).expect("open");
+        assert_eq!(s.info().video.as_ref().map(|v| v.codec.as_str()), Some("Apple Intermediate Codec"));
+        let why = "no decoder for Apple Intermediate Codec video";
+        match s.video_frame(FrameRequest::full(Tick::ZERO)) {
+            Err(MediaError::Unsupported(e)) => assert_eq!(e, why),
+            other => panic!("expected the no-decoder error, got {:?}", other.map(|_| ())),
+        }
+        let entry = &s.file.tracks[s.vtrack.expect("video track")].entries[0];
+        for r in [crate::make_video_decoder(entry), crate::software_video_decoder(entry)] {
+            match r {
+                Err(CodecError::Unsupported(e)) => assert_eq!(e, why),
+                Err(e) => panic!("expected the no-decoder error, got {e}"),
+                Ok(_) => panic!("a decoder accepted Apple Intermediate Codec"),
+            }
+        }
+    }
 
     /// A one-frame 64×32 ProRes MOV (bright left half, dark right half) whose `tkhd` matrix is
     /// replaced by `matrix` — built here, no media files.

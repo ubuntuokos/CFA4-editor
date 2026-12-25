@@ -1594,7 +1594,8 @@ class BinView(QWidget):
                     it.setFont(0, f)
                 if row.get("offline"):
                     it.setForeground(0, OFFLINE)
-                    it.setToolTip(0, tr(str(row.get("offline"))))
+                    why = row.get("offlineReason")  # why it is unreadable (upstream #4010)
+                    it.setToolTip(0, f"{tr(str(row.get('offline')))}\n{why}" if why else tr(str(row.get("offline"))))
                 keys = [k for k in row.get("needsKey") or [] if isinstance(k, str)]
                 if keys:
                     # an encrypted clip waiting for its KDM (#1053): which content keys it needs

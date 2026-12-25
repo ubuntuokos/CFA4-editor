@@ -233,6 +233,8 @@ pub fn make_video_decoder(entry: &cfa4_isobmff::SampleEntry) -> Result<Box<dyn V
 fn no_decoder(entry: &cfa4_isobmff::SampleEntry) -> CodecError {
     match entry.codec {
         cfa4_isobmff::CodecConfig::Av2 { .. } => CodecError::Unsupported(av2::unsupported_message(av2::Framing::Mp4)),
+        // an entry the parser keeps as `Unknown` is named as probe names it (upstream #4010)
+        cfa4_isobmff::CodecConfig::Unknown { .. } => CodecError::Unsupported(format!("no decoder for {} video", mp4::codec_label(&entry.codec))),
         _ => CodecError::Unsupported(format!("no decoder for {} video", entry.codec.name())),
     }
 }

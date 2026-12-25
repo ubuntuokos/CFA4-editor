@@ -654,7 +654,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #2719 | Import Premiere .prfpset files and add Presets folder context menu | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #3032 | render, gpu: adjustment layers composited on the GPU | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #3484 | render: turn display-rotated video on the GPU (#3467) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.18.0 | #4010 | Name Apple Intermediate Codec and show why a clip is unreadable (part of #3646) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.18.0 | #4010 | Name Apple Intermediate Codec and show why a clip is unreadable (part of #3646) | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.18.0 | #4087 | gpu: the off-screen instance reads wgpu's flag variables (#4084) | C+D | kihagy: csak WSL2 / Windows | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.18.0 | #1665 | Projects: Open Project asks to save unsaved changes first | D | már megvan (Qt6): a mentetlen változásokra a Qt6 a megnyitás előtt rákérdez (`confirm_unsaved`) | kézi port | – | – | lezárva |
 | 0.18.0 | #3708 | Monitor: full-screen Program monitor cinema mode (#3652) | D | tulajdonosi döntés | kézi port | – | – | tervezett |
