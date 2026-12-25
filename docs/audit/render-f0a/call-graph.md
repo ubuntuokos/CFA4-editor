@@ -390,6 +390,7 @@ graph LR
 | `cfa4-engine/multicam.rs` | `cfa4-project` | `BinId` |
 | `cfa4-engine/multicam.rs` | `cfa4-render` | `multicam` |
 | `cfa4-engine/multicam.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-engine/mxf_labels.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-engine/narration.rs` | `cfa4-audio-dsp` | `resample` |
 | `cfa4-engine/narration.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/narration.rs` | `cfa4-project` | `CaptionFormat`, `TrackItem` |

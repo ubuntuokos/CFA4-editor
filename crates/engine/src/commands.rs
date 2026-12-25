@@ -4225,6 +4225,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::adm_swap::commands());
     v.extend(crate::hfr_timecode::commands());
     v.extend(crate::tlx_inspect::commands());
+    v.extend(crate::mxf_labels::commands());
     v.extend(crate::dcpomatic::commands());
     v.extend(crate::proxies::commands());
     v.extend(crate::camera_proxies::commands());

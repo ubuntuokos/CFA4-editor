@@ -69,6 +69,7 @@ pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_merge;
 mod hfr_timecode;
+mod mxf_labels;
 pub mod particle_emitter;
 mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;

@@ -13205,6 +13205,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/mxf_labels.rs",
+   "item": "SharedReader",
+   "to": "cfa4-media"
+  },
+  {
    "from": "cfa4-engine/narration.rs",
    "item": "resample",
    "to": "cfa4-audio-dsp"
