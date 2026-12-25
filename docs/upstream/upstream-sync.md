@@ -439,8 +439,8 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #2351 | Slip Monitor: a live four-up in the Program monitor while slipping | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #2726 | Script: organize takes against screenplay lines | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #3215 | gpu: 10-bit video uploads as its codes, with no half-float conversion | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #3232 | ui: Lumetri Scopes computed off the UI thread | C+D | tulajdonosi döntés | tisztán | – | – | tervezett |
-| 0.21.0 | #3318 | Move the example control port off 9876 and report collisions clearly | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #3232 | ui: Lumetri Scopes computed off the UI thread | C+D | már megvan (Qt6): a scope-képeket a motor számolja (scopes.image), a Qt aszinkron válaszra vár, egyszerre egy kéréssel, így a felületet nem állítja meg | tisztán | – | – | lezárva |
+| 0.21.0 | #3318 | Move the example control port off 9876 and report collisions clearly | C+D | nem alkalmazható: az egui alkalmazás vezérlőportjáról és hídjáról szól; a Qt6 felület a motorral stdio-n beszél (cfa4-cli serve) | kézi port | – | – | lezárva |
 | 0.21.0 | #4763 | Use shared ProRes codec in [upstream] | C+D | kihagy: a saját ProRes crate marad (D8) | kézi port | – | – | lezárva |
 | 0.21.0 | #4793 | Properties panel: a text property change applies to every selected text clip (#4625) | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #4917 | Pin [upstream]-libs crates to [upstream]-libs main dc6adc3f | C+D | kihagy: külső könyvtár verzió-rögzítése (D8) | kézi port | – | – | lezárva |
@@ -451,7 +451,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #2359 | Add a hex field to colour parameters in Effect Controls | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #2425 | #2421: the layout in use when the app closes comes back at the next launch, saved workspace or not | D | már megvan (Qt6): a Qt6 bezáráskor menti, induláskor visszaállítja az elrendezést | kézi port | – | – | lezárva |
 | 0.21.0 | #3077 | Export: play and scrub the selected range before exporting | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #3218 | ui: playback on a slow source - short queue, newest picture | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #3218 | ui: playback on a slow source - short queue, newest picture | D | már megvan (Qt6): a monitor egyszerre egy képkockát kér, és várakozás közben csak a legújabb pozíciót tartja meg | kézi port | – | – | lezárva |
 | 0.21.0 | #4578 | #2960: target narrow gaps in context menus | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #4655 | playhead: stepping or an edit-point jump stops playback | D | már megvan (Qt6): a lejátszófej-parancsok a Qt6-ban leállítják a lejátszást | kézi port | – | – | lezárva |
 | 0.21.0 | #4760 | Project panel: Reveal in Project brings back a list scrolled sideways | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
