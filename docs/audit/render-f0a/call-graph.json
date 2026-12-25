@@ -14857,6 +14857,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/tlx_inspect.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/track_apply.rs",
    "item": "Rect",
    "to": "cfa4-geom"

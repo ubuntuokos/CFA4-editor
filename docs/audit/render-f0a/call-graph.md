@@ -571,6 +571,7 @@ graph LR
 | `cfa4-engine/tacks.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/timecode_sync.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/timeline_adapter.rs` | `cfa4-time` | `Tick`, `TimeRange` |
+| `cfa4-engine/tlx_inspect.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/track_apply.rs` | `cfa4-geom` | `Rect`, `Vec2` |
 | `cfa4-engine/track_apply.rs` | `cfa4-project` | `ClipId`, `find_effect` |
 | `cfa4-engine/track_apply.rs` | `cfa4-render` | `source_size` |
