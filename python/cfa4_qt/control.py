@@ -788,6 +788,9 @@ class ControlServer(QObject):
         st2046 = p.get("st2046SafeAreas")
         if isinstance(st2046, bool):
             win.monitor.set_view(st2046_safe=st2046)
+        rp20462 = p.get("rp20462ProtectedAspect")
+        if isinstance(rp20462, bool):
+            win.monitor.set_view(rp2046_2=rp20462)
         mode = p.get("mode")
         if mode is not None:
             if not isinstance(mode, str):

@@ -7005,3 +7005,4 @@
 	3-D Camera	3D 摄像机
 	Field of View	视野
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 摄像机：跟随摄像机真实的 3D 路径，使有景深且摄像机移动的镜头保持自然。需要真正移动的摄像机；否则使用 Subspace Warp。
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 受保护的宽高比

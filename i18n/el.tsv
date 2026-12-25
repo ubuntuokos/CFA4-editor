@@ -7027,3 +7027,4 @@ export.summary	Low	χαμηλή
 	3-D Camera	Κάμερα 3D
 	Field of View	Οπτικό πεδίο
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Κάμερα 3D: ακολουθεί την πραγματική τρισδιάστατη πορεία της κάμερας, ώστε τα πλάνα με βάθος και κινούμενη κάμερα να μένουν φυσικά. Χρειάζεται κάμερα που κινείται πραγματικά· αλλιώς χρησιμοποιεί το Subspace Warp.
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Προστατευμένοι λόγοι διαστάσεων

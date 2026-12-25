@@ -7276,3 +7276,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	3-D Camera	3D kamera
 	Field of View	Látómező
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: a kamera valódi 3D-s útját követi, így a mélységet tartalmazó, mozgó kamerás felvételek természetesek maradnak. Olyan kamera kell hozzá, amely tényleg mozog; különben a Subspace Warp dolgozik.
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Védett képarányok
