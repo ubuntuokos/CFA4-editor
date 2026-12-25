@@ -7242,3 +7242,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Not verifiable	Nem ellenőrizhető
 	Check error	Ellenőrzési hiba
 	The report was saved.	A jelentés elmentve.
+	Bank {bank} of {banks}	{bank}. bank, összesen {banks}

@@ -6990,3 +6990,4 @@ export.summary	Low	低
 	Not verifiable	無法驗證
 	Check error	檢查錯誤
 	The report was saved.	報告已儲存。
+	Bank {bank} of {banks}	第 {bank} 組，共 {banks} 組

@@ -54,6 +54,7 @@ from ..gesture_hud import warning_text
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
+from .settings_profile_library import library_box
 from .settings_audio import AUDIO_PAGE, HIDDEN_KEYS, AudioDevice, AudioPages, audio_devices
 from .settings_memory import HIDDEN_KEYS as MEMORY_HIDDEN_KEYS
 from .settings_memory import MEMORY_PAGE, MemoryPages
@@ -1300,6 +1301,7 @@ class PreferencesDialog(QDialog):
         col.addWidget(self._assignments(page))
         col.addWidget(gesture_page(self, page))
         col.addWidget(self._profile_editor(page))
+        col.addWidget(library_box(self, page, self._profile_device()))
         col.addWidget(self._profile_warnings_box(page))
         col.addWidget(self._midi_monitor(page))
         return page
