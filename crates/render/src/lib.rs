@@ -41,6 +41,7 @@ pub mod plane;
 pub mod preview;
 pub mod remix;
 pub mod scene;
+pub mod scheduler;
 pub mod subspace;
 pub mod template;
 pub mod track;
