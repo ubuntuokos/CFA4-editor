@@ -609,6 +609,7 @@ fn preview_item(app: &mut Cfa4App, ctx: &egui::Context, e: &Entry) -> Option<(Ar
             p.items.insert(
                 ItemId(id),
                 ProjectItem {
+                    custom_label_color: None,
                     id: ItemId(id),
                     name: e.name.clone(),
                     label: Label::Iris,

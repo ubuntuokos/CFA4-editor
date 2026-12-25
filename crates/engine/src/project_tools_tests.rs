@@ -642,6 +642,9 @@ fn automate_to_sequence_places_clips_on_beat_markers() {
         s.edit_sequence("beats", |q, ctx, _| {
             for t in &beats {
                 q.markers.push(cfa4_project::Marker {
+                    url: String::new(),
+                    author: String::new(),
+                    custom_color: None,
                     shot_ref: None,
                     id: cfa4_project::MarkerId(ctx.alloc()),
                     start: *t,

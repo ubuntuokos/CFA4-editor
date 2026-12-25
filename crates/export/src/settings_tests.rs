@@ -2079,6 +2079,9 @@ fn with_markers(p: Arc<Project>, seq: ItemId, marks: &[(i64, &str, &str, cfa4_pr
     let q = p.sequence_mut(seq).unwrap();
     for (i, (ms, name, comment, kind)) in marks.iter().enumerate() {
         q.markers.push(cfa4_project::Marker {
+            url: String::new(),
+            author: String::new(),
+            custom_color: None,
             shot_ref: None,
             id: cfa4_project::MarkerId(i as u64 + 1),
             start: Tick(ms * (TICKS_PER_SECOND / 1000)),

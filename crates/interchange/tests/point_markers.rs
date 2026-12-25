@@ -58,6 +58,9 @@ fn point_roundtrips_through_the_one_frame_convention() {
     {
         let q = p.sequence_mut(s).unwrap();
         q.markers.push(Marker {
+            url: String::new(),
+            author: String::new(),
+            custom_color: None,
             shot_ref: None,
             id: MarkerId(1),
             start: r.tick_of(24),
@@ -68,6 +71,9 @@ fn point_roundtrips_through_the_one_frame_convention() {
             color: Label::Blue,
         });
         q.markers.push(Marker {
+            url: String::new(),
+            author: String::new(),
+            custom_color: None,
             shot_ref: None,
             id: MarkerId(2),
             start: r.tick_of(48),

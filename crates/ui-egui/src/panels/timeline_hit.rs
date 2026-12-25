@@ -305,6 +305,7 @@ mod tests {
     /// A clip on screen from `x0` to `x1` px (the layout is 100 px per second).
     fn clip(id: u64, x0: f64, x1: f64) -> TrackItem {
         TrackItem {
+            custom_label_color: None,
             interchange: Default::default(),
             id: ClipId(id),
             item: ItemId(1),
@@ -438,6 +439,9 @@ mod tests {
         let (mut seq, l, _) = fixture(clips());
         let off = Tick::from_seconds_f64(3.017);
         seq.markers.push(cfa4_project::Marker {
+            url: String::new(),
+            author: String::new(),
+            custom_color: None,
             shot_ref: None,
             id: cfa4_project::MarkerId(9),
             start: off,
@@ -459,6 +463,9 @@ mod tests {
         let (mut seq, layout, _) = fixture(clips());
         for id in [9, 10] {
             seq.markers.push(cfa4_project::Marker {
+                url: String::new(),
+                author: String::new(),
+                custom_color: None,
                 shot_ref: None,
                 id: cfa4_project::MarkerId(id),
                 start: Tick::from_seconds_f64(3.0),

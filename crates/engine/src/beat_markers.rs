@@ -74,7 +74,7 @@ fn add_beats(s: &mut Session, p: &Value) -> Result<Value> {
     if ![1, 2, 4, 8].contains(&every) {
         return Err(bad(CMD, "`every` must be 1, 2, 4 or 8"));
     }
-    let color = marker_color_p(p, CMD)?.unwrap_or(Label::Cerulean);
+    let (color, custom_color) = marker_color_p(p, CMD)?.unwrap_or((Label::Cerulean, None));
     let replace = bool_p(p, "replace").unwrap_or(true);
     let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
     let sr = seq.settings.sample_rate.max(1) as i64;
@@ -116,6 +116,9 @@ fn add_beats(s: &mut Session, p: &Value) -> Result<Value> {
             let id = MarkerId(ctx.alloc());
             let name = if every == 4 { format!("Bar {}", k / 4 + 1) } else { format!("Beat {}", k + 1) };
             q.markers.push(Marker {
+                url: String::new(),
+                author: String::new(),
+                custom_color,
                 shot_ref: None,
                 id,
                 start: *t,

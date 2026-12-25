@@ -137,6 +137,9 @@ fn add_markers(s: &mut Session, media: ItemId, planned: Vec<(Tick, Tick, String,
                 continue;
             }
             m.markers.push(Marker {
+                url: String::new(),
+                author: String::new(),
+                custom_color: None,
                 shot_ref: None,
                 id: MarkerId(id),
                 start: *start,

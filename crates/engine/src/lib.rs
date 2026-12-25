@@ -10,6 +10,7 @@
 //! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
+#![recursion_limit = "256"]
 
 pub mod aaf_omf;
 mod adm_swap;
@@ -82,6 +83,7 @@ pub mod legibility;
 pub mod live;
 mod live_data;
 pub mod ltc_read;
+mod marker_edit;
 mod marker_export;
 pub mod marker_exports;
 pub mod masks;
@@ -97,6 +99,7 @@ pub mod objects;
 pub mod objects_track;
 mod opatom;
 mod pack;
+mod palette;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
@@ -636,6 +639,8 @@ pub struct EditorState {
     /// Marker colours hidden in the Markers panel (Show All Marker Colors clears this).
     #[serde(default)]
     pub hidden_marker_colors: Vec<cfa4_project::Label>,
+    #[serde(default)]
+    pub hidden_custom_marker_colors: Vec<cfa4_project::HexColor>,
     /// Sequence markers copied with the clipboard clips (start relative to the copied range).
     #[serde(skip)]
     pub clipboard_markers: Vec<cfa4_project::Marker>,
@@ -670,6 +675,8 @@ pub enum Event {
 
 pub struct Session {
     pub project: Arc<Project>,
+    /// Runtime identity of the opened project, stable across edits/undo and renewed on replacement.
+    pub project_instance: Arc<()>,
     pub history: History,
     pub revision: u64,
     pub saved_revision: u64,
@@ -858,6 +865,7 @@ impl Session {
     pub fn new(services: Arc<dyn Services>) -> Self {
         Self {
             project: Arc::new(Project::new("Untitled")),
+            project_instance: Arc::new(()),
             history: History { limit: 200, ..Default::default() },
             revision: 1,
             saved_revision: 1,

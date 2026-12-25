@@ -12,6 +12,9 @@ fn project_with_media_marker(rate: FrameRate) -> (cfa4_project::Project, cfa4_pr
     let a = media(&mut p, "/m/src.mov", true, true, rate);
     if let Some(m) = p.item_mut(a).and_then(|i| i.as_media_mut()) {
         m.markers.push(Marker {
+            url: String::new(),
+            author: String::new(),
+            custom_color: None,
             shot_ref: None,
             id: MarkerId(1),
             start: rate.tick_of(24),

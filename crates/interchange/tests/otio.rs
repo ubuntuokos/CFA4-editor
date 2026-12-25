@@ -176,6 +176,9 @@ fn project() -> (Project, cfa4_project::ItemId) {
         it.effect_mut("opacity").unwrap().params.insert("opacity".into(), op);
         it.effects.push(cfa4_project::find_effect("gaussian_blur").unwrap().instance());
         it.markers.push(Marker {
+            url: String::new(),
+            author: String::new(),
+            custom_color: None,
             shot_ref: None,
             id: MarkerId(5),
             start: r.tick_of(30),
@@ -191,6 +194,9 @@ fn project() -> (Project, cfa4_project::ItemId) {
         q.video_tracks[1].locked = true;
         q.audio_tracks[1].volume_db = -3.0;
         q.markers.push(Marker {
+            url: String::new(),
+            author: String::new(),
+            custom_color: None,
             shot_ref: None,
             id: MarkerId(6),
             start: r.tick_of(70),

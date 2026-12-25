@@ -251,18 +251,35 @@ pub(crate) fn named_items(s: &Session, spec: &CommandSpec, p: &Value) -> Option<
 pub(crate) fn bad(cmd: &str, msg: impl Into<String>) -> EngineError {
     EngineError::BadParams { cmd: cmd.into(), msg: msg.into() }
 }
-/// A marker's `color` param: absent (or null) is `None`; anything but a label name is an error
-/// that lists the accepted names, instead of silently becoming Green (#857).
-pub(crate) fn marker_color_p(p: &Value, cmd: &str) -> Result<Option<Label>> {
+/// A marker accepts either an unchanged preset label or an exact six-digit sRGB hex color.
+pub(crate) fn marker_color_p(p: &Value, cmd: &str) -> Result<Option<(Label, Option<cfa4_project::HexColor>)>> {
     let v = match p.get("color") {
         None | Some(Value::Null) => return Ok(None),
         Some(v) => v,
     };
-    v.as_str().and_then(Label::from_name).map(Some).ok_or_else(|| {
-        let names: Vec<&str> = Label::ALL.iter().map(|l| l.name()).collect();
-        bad(cmd, format!("unknown marker color {v}; use one of: {}", names.join(", ")))
-    })
+    if let Some(text) = v.as_str() {
+        if let Some(label) = Label::from_color_name(text) {
+            return Ok(Some((label, None)));
+        }
+        if let Some(hex) = cfa4_project::HexColor::parse(text) {
+            return Ok(Some((Label::Green, Some(hex))));
+        }
+    }
+    let names: Vec<&str> = Label::ALL.iter().map(|l| l.name()).chain(Label::COLOR_ALIASES.iter().map(|(name, _)| *name)).collect();
+    Err(bad(cmd, format!("unknown marker color {v}; use #RRGGBB or one of: {}", names.join(", "))))
 }
+
+/// Missing/null authors preserve the existing value; an empty string explicitly clears it.
+/// Reject non-text values, control characters and more than 1024 UTF-8 bytes before editing.
+pub(crate) fn marker_author_p(p: &Value, cmd: &str) -> Result<Option<String>> {
+    let Some(value) = p.get("author").filter(|v| !v.is_null()) else { return Ok(None) };
+    let text = value.as_str().ok_or_else(|| bad(cmd, "author must be text"))?;
+    if text.len() > 1024 || text.chars().any(char::is_control) {
+        return Err(bad(cmd, "author must be at most 1024 UTF-8 bytes without control characters"));
+    }
+    Ok(Some(text.to_string()))
+}
+
 /// The marker `kind` parameter (`comment`, `chapter`, `segmentation`, `webLink`, `flashCue`, any
 /// case); `None` when absent. Segmentation markers with a duration are the AS-11 programme parts
 /// of an MXF export (#1254).
@@ -1509,6 +1526,7 @@ fn build() -> Vec<CommandSpec> {
         cmd!("file.openDemoProject", "Demo Project", ["File", "New"], None, "{}", always, |s, _| {
             let (p, seq) = crate::demo::demo_project(&s.media);
             s.project = std::sync::Arc::new(p);
+            s.project_instance = std::sync::Arc::new(());
             s.history = Default::default();
             s.voiceover.abandon();
             s.tacks = Default::default();
@@ -2372,6 +2390,9 @@ fn build() -> Vec<CommandSpec> {
                     if let Some(it) = p.item(id).cloned() {
                         let bin = p.root.parent_of(id);
                         let nid = p.add_item(&format!("{} Copy", it.name), it.label, it.kind.clone(), bin);
+                        if let Some(copy) = p.item_mut(nid) {
+                            copy.custom_label_color = it.custom_label_color;
+                        }
                         out.push(nid);
                     }
                 }
@@ -2380,28 +2401,83 @@ fn build() -> Vec<CommandSpec> {
             })?;
             Ok(json!({"items": ids.iter().map(|i| i.0).collect::<Vec<_>>()}))
         }),
-        cmd!("edit.label", "Label", [], None, r#"{"label":"Violet|Iris|…"}"#, always, |s, p| {
-            let l = str_p(p, "label").and_then(Label::from_name).ok_or_else(|| bad("edit.label", "unknown label"))?;
-            let clips = s.state.selection.clone();
-            let items = s.state.project_selection.clone();
-            let seq = s.state.active_sequence;
-            s.edit("Label", |pr, _| {
-                for i in &items {
-                    if let Some(it) = pr.item_mut(*i) {
-                        it.label = l;
-                    }
+        cmd!(
+            "edit.label",
+            "Label",
+            [],
+            None,
+            r##"{"label":"preset|#RRGGBB","clips":[id]?,"items":[id]?,"sequence":id?,"saveColor":bool?}"##,
+            always,
+            |s, p| {
+                let text = str_p(p, "label").ok_or_else(|| bad("edit.label", "need a preset name or hex color"))?;
+                let preset = Label::from_color_name(text);
+                let custom = cfa4_project::HexColor::parse(text);
+                if preset.is_none() && custom.is_none() {
+                    return Err(bad("edit.label", "unknown label; use a preset or #RRGGBB"));
                 }
-                if let Some(q) = seq.and_then(|q| pr.sequence_mut(q)) {
-                    for c in &clips {
-                        if let Some((_, it)) = q.find_item_mut(*c) {
-                            it.label = l;
+                let explicit = p.get("clips").is_some() || p.get("items").is_some();
+                let clips: Vec<ClipId> = match p.get("clips") {
+                    Some(v) => serde_json::from_value(v.clone()).map_err(|_| bad("edit.label", "clips must be an array of ids"))?,
+                    None => {
+                        if explicit {
+                            Vec::new()
+                        } else {
+                            s.state.selection.clone()
                         }
                     }
+                };
+                let items: Vec<ItemId> = match p.get("items") {
+                    Some(v) => serde_json::from_value(v.clone()).map_err(|_| bad("edit.label", "items must be an array of ids"))?,
+                    None => {
+                        if explicit {
+                            Vec::new()
+                        } else {
+                            s.state.project_selection.clone()
+                        }
+                    }
+                };
+                let seq = match p.get("sequence") {
+                    Some(v) => Some(ItemId(v.as_u64().ok_or_else(|| bad("edit.label", "sequence must be an id"))?)),
+                    None => s.state.active_sequence,
+                };
+                let save = match p.get("saveColor") {
+                    Some(v) => v.as_bool().ok_or_else(|| bad("edit.label", "saveColor must be boolean"))?,
+                    None => false,
+                };
+                if save && custom.is_none() {
+                    return Err(bad("edit.label", "saveColor requires a hex color"));
                 }
-                Ok(())
-            })?;
-            Ok(Value::Null)
-        }),
+                s.edit("Label", |pr, _| {
+                    if let Some(color) = custom.filter(|_| save)
+                        && !pr.custom_colors.contains(&color)
+                    {
+                        if pr.custom_colors.len() >= 64 {
+                            return Err(bad("edit.label", "the project already has 64 custom colors"));
+                        }
+                        pr.custom_colors.push(color);
+                    }
+                    for i in &items {
+                        let it = pr.item_mut(*i).ok_or_else(|| bad("edit.label", "project item no longer exists"))?;
+                        if let Some(preset) = preset {
+                            it.label = preset;
+                        }
+                        it.custom_label_color = custom;
+                    }
+                    if !clips.is_empty() {
+                        let q = seq.and_then(|id| pr.sequence_mut(id)).ok_or(EngineError::NoSequence)?;
+                        for c in &clips {
+                            let (_, it) = q.find_item_mut(*c).ok_or_else(|| bad("edit.label", "clip no longer exists"))?;
+                            if let Some(preset) = preset {
+                                it.label = preset;
+                            }
+                            it.custom_label_color = custom;
+                        }
+                    }
+                    Ok(())
+                })?;
+                Ok(Value::Null)
+            }
+        ),
         // ================= Clip =================
         cmd!("clip.rename", "Rename…", ["Clip"], None, r#"{"clip":id?,"item":id?,"name":str}"#, always, |s, p| {
             let name = str_p(p, "name").ok_or_else(|| bad("clip.rename", "need `name`"))?.to_string();
@@ -3091,6 +3167,7 @@ fn build() -> Vec<CommandSpec> {
             })?;
             Ok(Value::Null)
         }),
+        cmd!("colors.addCustom", "Add Custom Color", [], None, r#"{"color":hex,"name":str?}"#, always, crate::palette::add),
         cmd!(
             "markers.add",
             "Add Marker",
@@ -3106,13 +3183,14 @@ fn build() -> Vec<CommandSpec> {
                 let t = sequence_time_p(s, p, "", "markers.add")?.unwrap_or(ph);
                 let name = str_p(p, "name").unwrap_or("").to_string();
                 let comment = str_p(p, "comment").unwrap_or("").to_string();
-                let color = marker_color_p(p, "markers.add")?.unwrap_or(Label::Green);
+                let (color, custom_color) = marker_color_p(p, "markers.add")?.unwrap_or((Label::Green, None));
+                let author = marker_author_p(p, "markers.add")?.unwrap_or_default();
                 let dur = p.get("durationFrames").and_then(Value::as_i64).map(|f| s.sequence_rate().tick_of(f)).unwrap_or_default();
                 let kind = marker_kind_p(p, "markers.add")?.unwrap_or(MarkerKind::Comment);
                 let shot_ref = crate::shots::shot_ref_param(p, "markers.add")?.flatten();
                 let id = s.edit_sequence("Add Marker", |q, ctx, _| {
                     let id = MarkerId(ctx.alloc());
-                    q.markers.push(Marker { id, start: t, duration: dur, name, comment, kind, color, shot_ref });
+                    q.markers.push(Marker { url: String::new(), author, custom_color, id, start: t, duration: dur, name, comment, kind, color, shot_ref });
                     q.markers.sort_by_key(|m| m.start);
                     Ok(id)
                 })?;
@@ -3176,43 +3254,21 @@ fn build() -> Vec<CommandSpec> {
             "Edit Marker…",
             [],
             None,
-            r#"{"target":"program|source","marker":id,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?,"shotRef":uuid|""?}"#,
+            r#"{"target":"program|source","sequence":id?,"item":id?,"marker":id|"markers":[id],"time":ticks?,"frame":i64?,"durationFrames":i64?,"name":str?,"comment":str?,"author":str?,"url":str?,"color":label_or_hex?,"kind":"comment|chapter|segmentation|webLink|flashCue"?,"shotRef":uuid|""?}"#,
             always,
-            |s, p| {
-                if let Some(v) = crate::source_monitor::route(s, "markers.edit", p)? {
-                    return Ok(v);
-                }
-                let id = u64_p(p, "marker").map(MarkerId).ok_or_else(|| bad("markers.edit", "need `marker`"))?;
-                let rate = s.sequence_rate();
-                let color = marker_color_p(p, "markers.edit")?;
-                let kind = marker_kind_p(p, "markers.edit")?;
-                let shot_ref = crate::shots::shot_ref_param(p, "markers.edit")?;
-                let p = p.clone();
-                s.edit_sequence("Edit Marker", |q, _, _| {
-                    let m = q.markers.iter_mut().find(|m| m.id == id).ok_or_else(|| bad("markers.edit", "no such marker"))?;
-                    if let Some(n) = str_p(&p, "name") {
-                        m.name = n.into();
-                    }
-                    if let Some(c) = str_p(&p, "comment") {
-                        m.comment = c.into();
-                    }
-                    if let Some(c) = color {
-                        m.color = c;
-                    }
-                    if let Some(k) = kind {
-                        m.kind = k;
-                    }
-                    if let Some(f) = p.get("durationFrames").and_then(Value::as_i64) {
-                        m.duration = rate.tick_of(f);
-                    }
-                    if let Some(r) = shot_ref {
-                        m.shot_ref = r;
-                    }
-                    Ok(())
-                })?;
-                Ok(Value::Null)
-            }
+            |s, p| crate::marker_edit::run(s, p, false)
         ),
+        cmd!(
+            "markers.delete",
+            "Delete Markers",
+            [],
+            None,
+            r#"{"target":"program|source","sequence":id?,"item":id?,"marker":id|"markers":[id]}"#,
+            always,
+            |s, p| crate::marker_edit::run(s, p, true)
+        ),
+        cmd!("colors.updateCustom", "Edit Custom Color", [], None, r#"{"color":hex,"replacement":hex?,"name":str?}"#, always, crate::palette::update),
+        cmd!("colors.removeCustom", "Remove Custom Color", [], None, r#"{"color":hex}"#, always, crate::palette::remove),
         // ================= Playhead / navigation =================
         cmd!("playhead.set", "Set Playhead", [], None, r#"{"time":ticks|"frame":i64|"seconds":f64|"timecode":str}"#, has_seq, |s, p| {
             let t = time_p(s, p, "").ok_or_else(|| bad("playhead.set", "need time/frame/seconds/timecode"))?;
@@ -4691,7 +4747,11 @@ fn copy_selection(s: &mut Session) {
     let max = sel.iter().filter_map(|c| q.find_item(*c).map(|(_, i)| i.end())).max().unwrap_or_default();
     // Copy Paste Includes Sequence Markers: the markers inside the copied span go along
     let markers: Vec<Marker> = if s.state.copy_paste_sequence_markers {
-        q.markers.iter().filter(|m| m.start >= min && m.start < max).map(|m| Marker { start: m.start - min, ..m.clone() }).collect()
+        q.markers
+            .iter()
+            .filter(|m| m.start >= min && m.start < max)
+            .map(|m| Marker { url: String::new(), author: String::new(), custom_color: None, start: m.start - min, ..m.clone() })
+            .collect()
     } else {
         Vec::new()
     };
@@ -4748,7 +4808,11 @@ fn cut_range(q: &cfa4_project::Sequence, tracks: &[TrackId], range: TimeRange, c
         c.2.start -= min;
     }
     let markers = if with_markers {
-        q.markers.iter().filter(|m| m.start >= min && m.start < max).map(|m| Marker { start: m.start - min, ..m.clone() }).collect()
+        q.markers
+            .iter()
+            .filter(|m| m.start >= min && m.start < max)
+            .map(|m| Marker { url: String::new(), author: String::new(), custom_color: None, start: m.start - min, ..m.clone() })
+            .collect()
     } else {
         Vec::new()
     };
@@ -4795,7 +4859,14 @@ fn paste(s: &mut Session, insert: bool) -> Result<Value> {
             crate::sequence_tools::ripple_markers(&mut q.markers, at, end - at);
         }
         for m in &markers {
-            q.markers.push(Marker { id: MarkerId(ctx.alloc()), start: m.start + at, ..m.clone() });
+            q.markers.push(Marker {
+                url: String::new(),
+                author: String::new(),
+                custom_color: None,
+                id: MarkerId(ctx.alloc()),
+                start: m.start + at,
+                ..m.clone()
+            });
         }
         q.markers.sort_by_key(|m| m.start);
         st.selection = ids;
@@ -5818,7 +5889,7 @@ pub fn inspect_project(s: &Session) -> Value {
             "children": b.children.iter().map(|c| match c {
                 cfa4_project::BinEntry::Item(i) => {
                     let it = p.item(*i);
-                    json!({"item": i.0, "name": it.map(|x| x.name.clone()), "type": it.map(|x| x.type_label()), "duration": it.map(|x| x.duration().0), "label": it.map(|x| x.label.name())})
+                    json!({"item": i.0, "name": it.map(|x| x.name.clone()), "type": it.map(|x| x.type_label()), "duration": it.map(|x| x.duration().0), "label": it.map(|x| x.label.name()), "customLabelColor": it.and_then(|x| x.custom_label_color)})
                 }
                 cfa4_project::BinEntry::Bin(b) => bin(b, p),
             }).collect::<Vec<_>>()
@@ -5845,7 +5916,7 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
                 "clip": i.id.0, "item": i.item.0, "name": i.name, "start": i.start.0, "duration": i.duration.0,
                 "startFrame": rate.frame_at(i.start), "durationFrames": rate.frame_at(i.duration), "sourceIn": i.source_in.0, "speed": i.speed, "reverse": i.reverse, "frameHold": i.frame_hold.map(|t| t.0),
                 "end": i.end().0, "endFrame": rate.frame_at(i.end()), "sourceOut": i.source_out().0, "gainDb": i.gain_db, "audioStream": i.audio_stream,
-                "enabled": i.enabled, "link": i.link, "label": i.label.name(),
+                "enabled": i.enabled, "link": i.link, "label": i.label.name(), "customLabelColor": i.custom_label_color,
                 // the clip menu's Multi-Camera submenu: nested sequences, their switch and cameras
                 "nested": s.project.sequence(i.item).is_some(),
                 "multicam": i.multicam.map(|m| json!({"enabled": m.enabled, "angle": m.angle})),
@@ -5877,7 +5948,7 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         // the work area bar, when shown (Qt GUI; upstream #3087)
         "workArea": q.work_area.map(|w| json!({"start": w.start.0, "end": w.end().0})),
         "split": q.split,
-        "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color.name(), "shotRef": m.shot_ref})).collect::<Vec<_>>(),
+        "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color_value(), "author": m.author, "url": m.url, "shotRef": m.shot_ref})).collect::<Vec<_>>(),
         "video": q.video_tracks.iter().map(|t| tr(t)).collect::<Vec<_>>(),
         // an audio track's automation lanes too (the Timeline's track keyframes)
         "audio": q.audio_tracks.iter().map(|t| {
@@ -6091,6 +6162,7 @@ fn install_project(s: &mut Session, proj: cfa4_project::Project, path: Option<St
     let first = proj.sequences().next().map(|i| i.id);
     s.media.add_stored(&proj, path.as_deref());
     s.project = std::sync::Arc::new(proj);
+    s.project_instance = std::sync::Arc::new(());
     s.history = Default::default();
     s.voiceover.abandon();
     s.tacks = Default::default();

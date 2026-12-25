@@ -728,7 +728,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #3171 | hevc: SAO border lines through the vectorised edge run | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #3200 | h264enc: pay back single-pass VBR/CBR overshoot within a short clip | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #3367 | edit: slip on frame-held no-length media has no floor either | C | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #1435 | Add shared custom colors and complete marker editing | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.16.0 | #1435 | Add shared custom colors and complete marker editing | C+D | motor: jelölő-URL, szerző, egyéni szín, palettakezelés (Qt6 felület folyamatban) | kézi port | – | – | folyamatban |
 | 0.16.0 | #3094 | graphics: gradient stops in Properties can carry opacity | C+D | átvesz (motor + Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
 | 0.16.0 | #3388 | timeline: address review of the Track Select caption move | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.16.0 | #3746 | Integration: backlog round r1 (244 PRs) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |

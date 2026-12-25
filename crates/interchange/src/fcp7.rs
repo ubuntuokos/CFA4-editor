@@ -781,6 +781,9 @@ fn read_markers(n: Node<'_, '_>, rate: FrameRate, b: &mut Builder) -> Vec<Marker
         let duration = if out_f > in_f { rate.tick_of(out_f) - start } else { Tick::ZERO };
         let color = child_text(m, "color").and_then(label_from).unwrap_or(Label::Green);
         out.push(Marker {
+            url: String::new(),
+            author: String::new(),
+            custom_color: None,
             shot_ref: None,
             id: MarkerId(b.alloc()),
             start,

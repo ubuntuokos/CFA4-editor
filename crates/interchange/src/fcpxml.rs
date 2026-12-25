@@ -476,7 +476,7 @@ impl<'a, 'i> Imp<'a, 'i, '_> {
         if primary {
             // Markers on primary storyline elements are timeline markers.
             for m in self.markers(el, local_start, Tick::ZERO, 1.0, ctx.seq_rate) {
-                seq.markers.push(Marker { start: t0 + m.start, ..m });
+                seq.markers.push(Marker { url: String::new(), author: String::new(), custom_color: None, start: t0 + m.start, ..m });
             }
         }
         // Connected clips and secondary storylines.
@@ -506,6 +506,9 @@ impl<'a, 'i> Imp<'a, 'i, '_> {
             let start = if src_in == Tick::ZERO && speed == 1.0 { rel } else { src_in + scaled(rel, speed) };
             let d = attr_time(m, "duration").unwrap_or(Tick::ZERO);
             out.push(Marker {
+                url: String::new(),
+                author: String::new(),
+                custom_color: None,
                 shot_ref: None,
                 id: MarkerId(self.b.alloc()),
                 start,

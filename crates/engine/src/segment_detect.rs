@@ -440,7 +440,7 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
                 Some(_) => Err(bad(cmd, format!("segment {n}: `{k}` must be a string"))),
             }
         };
-        let color = crate::commands::marker_color_p(v, cmd)?.unwrap_or(Label::Green);
+        let color = crate::commands::marker_color_p(v, cmd)?.unwrap_or((Label::Green, None));
         planned.push((a, b, text("name")?, text("comment")?, color));
     }
     let media = view.media;
@@ -457,6 +457,9 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
                 continue;
             }
             m.markers.push(Marker {
+                url: String::new(),
+                author: String::new(),
+                custom_color: color.1,
                 shot_ref: None,
                 id: MarkerId(id),
                 start: *a,
@@ -464,7 +467,7 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
                 name: name.clone(),
                 comment: comment.clone(),
                 kind: MarkerKind::Comment,
-                color: *color,
+                color: color.0,
             });
             added.push(id);
         }

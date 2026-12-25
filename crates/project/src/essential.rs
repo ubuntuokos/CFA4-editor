@@ -760,6 +760,7 @@ mod tests {
 
     fn clip() -> TrackItem {
         TrackItem {
+            custom_label_color: None,
             interchange: Default::default(),
             id: crate::ClipId(1),
             item: crate::ItemId(2),

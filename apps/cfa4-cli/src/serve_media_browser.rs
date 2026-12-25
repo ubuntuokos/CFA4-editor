@@ -96,6 +96,7 @@ fn preview_project(path: &str, info: cfa4_media::MediaInfo) -> Project {
     p.items.insert(
         PREVIEW_ID,
         ProjectItem {
+            custom_label_color: None,
             id: PREVIEW_ID,
             name: mb::base_name(path),
             label: Label::Iris,

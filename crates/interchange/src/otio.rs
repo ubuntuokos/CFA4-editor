@@ -428,7 +428,11 @@ impl Exp<'_, '_> {
         references.insert(active.clone(), self.media_ref(base, rate));
         // OTIO source times are in the reference's time (which starts at its available_range start).
         let origin = item_media(self.p, base).and_then(|m| m.info.start_timecode.map(|f| m.frame_rate().tick_of(f))).unwrap_or(Tick::ZERO);
-        let markers: Vec<Value> = it.markers.iter().map(|m| marker_json(&Marker { start: m.start + origin, ..m.clone() }, rate)).collect();
+        let markers: Vec<Value> = it
+            .markers
+            .iter()
+            .map(|m| marker_json(&Marker { url: String::new(), author: String::new(), custom_color: None, start: m.start + origin, ..m.clone() }, rate))
+            .collect();
         json!({
             "OTIO_SCHEMA": "Clip.2",
             "name": it.name,
@@ -1137,6 +1141,9 @@ impl Imp<'_, '_> {
                 .and_then(|l| serde_json::from_value::<Label>(l.clone()).ok())
                 .unwrap_or_else(|| color_label(m.get("color").and_then(Value::as_str).unwrap_or("")));
             out.push(Marker {
+                url: String::new(),
+                author: String::new(),
+                custom_color: None,
                 shot_ref: None,
                 id: MarkerId(self.b.alloc()),
                 start,

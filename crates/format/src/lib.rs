@@ -59,6 +59,8 @@
 //!   UUIDs; older builds would drop the new fields when saving.
 //! - **v23** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 PS-2): a marker's shot reference
 //!   (`Marker::shot_ref`). No-op step; older builds would drop it when saving.
+//! - **v24** (CFA4-UPSTREAM-SYNC-001, upstream #1435): marker address, author and exact colour, custom
+//!   label colours and the project's saved colours. No-op step; older builds would drop them when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -81,7 +83,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -477,6 +479,10 @@ fn v22_to_v23(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+fn v23_to_v24(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
         return Ok(doc);
@@ -536,10 +542,10 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 23);
+        assert_eq!(SCHEMA_VERSION, 24);
     }
 
-    /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
+    /// AC-24: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
     /// a fresh `cue_uuid` on each; saving and loading again keeps those ids.
     #[test]
     fn v20_caption_tracks_open_unchanged_and_get_cue_uuids() {

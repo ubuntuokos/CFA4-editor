@@ -322,6 +322,9 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
             q.markers.retain(|m| !is_check_marker(m));
             for i in &list {
                 q.markers.push(Marker {
+                    url: String::new(),
+                    author: String::new(),
+                    custom_color: None,
                     shot_ref: None,
                     id: MarkerId(ctx.alloc()),
                     start: i.start,

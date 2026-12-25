@@ -476,6 +476,9 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
             let t = ctx.rec(*tc, ev.df);
             let id = MarkerId(ctx.b.alloc());
             ctx.seq.markers.push(Marker {
+                url: String::new(),
+                author: String::new(),
+                custom_color: None,
                 shot_ref: None,
                 id,
                 start: t,

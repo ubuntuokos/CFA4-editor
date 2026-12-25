@@ -14,6 +14,9 @@ const RATE: FrameRate = FrameRate { num: 25, den: 1 };
 
 fn marker(id: u64, from: i64, frames: i64, name: &str) -> Marker {
     Marker {
+        url: String::new(),
+        author: String::new(),
+        custom_color: None,
         shot_ref: None,
         id: MarkerId(id),
         start: RATE.tick_of(from),
@@ -96,8 +99,9 @@ fn bad_segment_requests_are_refused() {
 
 #[test]
 fn hostile_marker_times_never_panic() {
-    let huge = Marker { start: Tick(i64::MAX - 1), duration: Tick(i64::MAX), ..marker(900, 0, 1, "x") };
-    let negative = Marker { start: Tick(i64::MIN), duration: Tick(5), ..marker(901, 0, 1, "y") };
+    let huge =
+        Marker { url: String::new(), author: String::new(), custom_color: None, start: Tick(i64::MAX - 1), duration: Tick(i64::MAX), ..marker(900, 0, 1, "x") };
+    let negative = Marker { url: String::new(), author: String::new(), custom_color: None, start: Tick(i64::MIN), duration: Tick(5), ..marker(901, 0, 1, "y") };
     let (mut s, item, dir) = with_markers("segments-hostile", vec![huge, negative]);
     let out = dir.join("{n}.mp4").to_string_lossy().into_owned();
     let _ = s.execute("segments.list", json!({"item": item.0}));
