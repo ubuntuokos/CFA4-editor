@@ -6991,3 +6991,7 @@
 	Reading or writing the file failed.	Не вдалося прочитати або записати файл.
 	Copy cancelled.	Копіювання скасовано.
 	The output file could not be written safely.	Не вдалося безпечно записати вихідний файл.
+	HFR Timecode	Таймкод HFR
+	HFR Timecode…	Таймкод HFR…
+	Frame count:	Кількість кадрів:
+	Codeword:	Кодове слово:

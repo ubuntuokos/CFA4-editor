@@ -7008,3 +7008,7 @@ export.summary	Low	thấp
 	Reading or writing the file failed.	Đọc hoặc ghi tệp không thành công.
 	Copy cancelled.	Đã hủy sao chép.
 	The output file could not be written safely.	Không thể ghi tệp đầu ra một cách an toàn.
+	HFR Timecode	Mã thời gian HFR
+	HFR Timecode…	Mã thời gian HFR…
+	Frame count:	Số khung hình:
+	Codeword:	Từ mã:

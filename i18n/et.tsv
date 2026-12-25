@@ -7010,3 +7010,7 @@ export.summary	Low	madal
 	Reading or writing the file failed.	Faili lugemine või kirjutamine ebaõnnestus.
 	Copy cancelled.	Kopeerimine tühistati.
 	The output file could not be written safely.	Väljundfaili ei õnnestunud turvaliselt kirjutada.
+	HFR Timecode	HFR-ajakood
+	HFR Timecode…	HFR-ajakood…
+	Frame count:	Kaadrite arv:
+	Codeword:	Koodisõna:

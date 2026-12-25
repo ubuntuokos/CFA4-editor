@@ -7013,3 +7013,7 @@
 	Reading or writing the file failed.	La lecture ou l'écriture du fichier a échoué.
 	Copy cancelled.	Copie annulée.
 	The output file could not be written safely.	Le fichier de sortie n'a pas pu être écrit en toute sécurité.
+	HFR Timecode	Timecode HFR
+	HFR Timecode…	Timecode HFR…
+	Frame count:	Nombre d'images :
+	Codeword:	Mot de code :

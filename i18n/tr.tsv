@@ -7009,3 +7009,7 @@ export.summary	Low	düşük
 	Reading or writing the file failed.	Dosya okunamadı veya yazılamadı.
 	Copy cancelled.	Kopyalama iptal edildi.
 	The output file could not be written safely.	Çıktı dosyası güvenli biçimde yazılamadı.
+	HFR Timecode	HFR Zaman Kodu
+	HFR Timecode…	HFR Zaman Kodu…
+	Frame count:	Kare sayısı:
+	Codeword:	Kod sözcüğü:

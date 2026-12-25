@@ -1,0 +1,6 @@
+# Required interface strings of CFA4-SMPTE-GAP-002 2.4 (E2: Tools > HFR Timecode, ST 12-3).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+HFR Timecode
+HFR Timecode…
+Frame count:
+Codeword:

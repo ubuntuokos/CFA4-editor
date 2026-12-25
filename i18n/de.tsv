@@ -7029,3 +7029,7 @@
 	Reading or writing the file failed.	Lesen oder Schreiben der Datei ist fehlgeschlagen.
 	Copy cancelled.	Kopieren abgebrochen.
 	The output file could not be written safely.	Die Ausgabedatei konnte nicht sicher geschrieben werden.
+	HFR Timecode	HFR-Timecode
+	HFR Timecode…	HFR-Timecode…
+	Frame count:	Bildanzahl:
+	Codeword:	Codewort:

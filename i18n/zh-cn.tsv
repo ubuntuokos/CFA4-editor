@@ -6988,3 +6988,7 @@
 	Reading or writing the file failed.	读取或写入文件失败。
 	Copy cancelled.	复制已取消。
 	The output file could not be written safely.	无法安全写入输出文件。
+	HFR Timecode	HFR 时间码
+	HFR Timecode…	HFR 时间码…
+	Frame count:	帧数：
+	Codeword:	码字：

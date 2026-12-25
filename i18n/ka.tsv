@@ -7011,3 +7011,7 @@ export.summary	Low	დაბალი
 	Reading or writing the file failed.	ფაილის წაკითხვა ან ჩაწერა ვერ მოხერხდა.
 	Copy cancelled.	კოპირება გაუქმდა.
 	The output file could not be written safely.	გამოსატანი ფაილის უსაფრთხოდ ჩაწერა ვერ მოხერხდა.
+	HFR Timecode	HFR ტაიმკოდი
+	HFR Timecode…	HFR ტაიმკოდი…
+	Frame count:	კადრების რაოდენობა:
+	Codeword:	კოდური სიტყვა:

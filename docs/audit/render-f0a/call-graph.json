@@ -12315,6 +12315,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/hfr_timecode.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/hfr_timecode.rs",
+   "item": "hfr",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/hte.rs",
    "item": "Report",
    "to": "cfa4-export"

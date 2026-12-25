@@ -6991,3 +6991,7 @@
 	Reading or writing the file failed.	Не удалось прочитать или записать файл.
 	Copy cancelled.	Копирование отменено.
 	The output file could not be written safely.	Не удалось безопасно записать выходной файл.
+	HFR Timecode	Тайм-код HFR
+	HFR Timecode…	Тайм-код HFR…
+	Frame count:	Число кадров:
+	Codeword:	Кодовое слово:

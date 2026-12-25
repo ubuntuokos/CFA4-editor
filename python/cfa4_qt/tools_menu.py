@@ -24,6 +24,7 @@ from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMenu
 
 from .adm_swap import open_adm_swap
+from .hfr_timecode import open_hfr_timecode
 from .atrac_converter import open_atrac_converter
 from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
@@ -134,6 +135,19 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         a = audio.addAction(tr(name))
         a.setObjectName(oid)
         a.triggered.connect(lambda _c=False, n=name: _show_dock(win, n))
+
+    if "timecode.hfr" in getattr(win.registry, "commands", {"timecode.hfr": None}):
+        # ST 12-3 calculator (plan CFA4-SMPTE-GAP-002 2.4 E2): enabled on a 72/96/100/120 fps sequence
+        hfr = menu.addAction(tr("HFR Timecode…"))
+        hfr.setObjectName("tools.timecode.hfr")
+        hfr.triggered.connect(lambda _c=False: open_hfr_timecode(win))
+
+        def hfr_shown() -> None:
+            cmd = getattr(win.registry, "commands", {}).get("timecode.hfr")
+            hfr.setEnabled(bool(getattr(cmd, "enabled", True)))
+
+        menu.aboutToShow.connect(hfr_shown)
+        hfr_shown()
 
     if "scene3d.list" in getattr(win.registry, "commands", {"scene3d.list": None}):
         tools3d = menu.addMenu(tr("3D Tools"))

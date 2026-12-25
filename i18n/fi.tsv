@@ -7010,3 +7010,7 @@ export.summary	Low	matala
 	Reading or writing the file failed.	Tiedoston lukeminen tai kirjoittaminen epäonnistui.
 	Copy cancelled.	Kopiointi peruttu.
 	The output file could not be written safely.	Tulostiedostoa ei voitu kirjoittaa turvallisesti.
+	HFR Timecode	HFR-aikakoodi
+	HFR Timecode…	HFR-aikakoodi…
+	Frame count:	Kuvien määrä:
+	Codeword:	Koodisana:

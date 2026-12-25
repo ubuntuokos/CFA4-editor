@@ -7008,3 +7008,7 @@ export.summary	Low	nízká
 	Reading or writing the file failed.	Čtení nebo zápis souboru se nezdařil.
 	Copy cancelled.	Kopírování zrušeno.
 	The output file could not be written safely.	Výstupní soubor se nepodařilo bezpečně zapsat.
+	HFR Timecode	HFR časový kód
+	HFR Timecode…	HFR časový kód…
+	Frame count:	Počet snímků:
+	Codeword:	Kódové slovo:

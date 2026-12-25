@@ -7007,3 +7007,7 @@ export.summary	Low	低
 	Reading or writing the file failed.	讀取或寫入檔案失敗。
 	Copy cancelled.	複製已取消。
 	The output file could not be written safely.	無法安全寫入輸出檔案。
+	HFR Timecode	HFR 時間碼
+	HFR Timecode…	HFR 時間碼…
+	Frame count:	影格數：
+	Codeword:	碼字：

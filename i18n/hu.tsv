@@ -7259,3 +7259,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Reading or writing the file failed.	A fájl olvasása vagy írása nem sikerült.
 	Copy cancelled.	A másolás megszakítva.
 	The output file could not be written safely.	A kimeneti fájlt nem sikerült biztonságosan kiírni.
+	HFR Timecode	HFR időkód
+	HFR Timecode…	HFR időkód…
+	Frame count:	Képkockák száma:
+	Codeword:	Kódszó:

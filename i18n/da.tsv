@@ -7010,3 +7010,7 @@ export.summary	Low	lav
 	Reading or writing the file failed.	Læsning eller skrivning af filen mislykkedes.
 	Copy cancelled.	Kopiering annulleret.
 	The output file could not be written safely.	Outputfilen kunne ikke skrives sikkert.
+	HFR Timecode	HFR-tidskode
+	HFR Timecode…	HFR-tidskode…
+	Frame count:	Antal billeder:
+	Codeword:	Kodeord:

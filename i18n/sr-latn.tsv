@@ -7010,3 +7010,7 @@ export.summary	Low	nizak
 	Reading or writing the file failed.	Čitanje ili pisanje datoteke nije uspelo.
 	Copy cancelled.	Kopiranje je otkazano.
 	The output file could not be written safely.	Izlazna datoteka nije mogla biti bezbedno zapisana.
+	HFR Timecode	HFR vremenski kod
+	HFR Timecode…	HFR vremenski kod…
+	Frame count:	Broj kadrova:
+	Codeword:	Kodna reč:

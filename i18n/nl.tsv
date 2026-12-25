@@ -7008,3 +7008,7 @@ export.summary	Low	laag
 	Reading or writing the file failed.	Het bestand lezen of schrijven is mislukt.
 	Copy cancelled.	Kopiëren geannuleerd.
 	The output file could not be written safely.	Het uitvoerbestand kon niet veilig worden geschreven.
+	HFR Timecode	HFR-tijdcode
+	HFR Timecode…	HFR-tijdcode…
+	Frame count:	Aantal frames:
+	Codeword:	Codewoord:

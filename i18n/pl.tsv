@@ -7008,3 +7008,7 @@ export.summary	Low	niska
 	Reading or writing the file failed.	Odczyt lub zapis pliku nie powiódł się.
 	Copy cancelled.	Kopiowanie anulowane.
 	The output file could not be written safely.	Nie udało się bezpiecznie zapisać pliku wyjściowego.
+	HFR Timecode	Kod czasowy HFR
+	HFR Timecode…	Kod czasowy HFR…
+	Frame count:	Liczba klatek:
+	Codeword:	Słowo kodowe:

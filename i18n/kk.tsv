@@ -7010,3 +7010,7 @@ export.summary	Low	төмен
 	Reading or writing the file failed.	Файлды оқу немесе жазу сәтсіз аяқталды.
 	Copy cancelled.	Көшіру тоқтатылды.
 	The output file could not be written safely.	Шығыс файлын қауіпсіз жазу мүмкін болмады.
+	HFR Timecode	HFR уақыт коды
+	HFR Timecode…	HFR уақыт коды…
+	Frame count:	Кадр саны:
+	Codeword:	Код сөзі:

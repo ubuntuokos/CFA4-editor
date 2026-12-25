@@ -7011,3 +7011,7 @@ export.summary	Low	ниско
 	Reading or writing the file failed.	Четенето или записът на файла не успя.
 	Copy cancelled.	Копирането е отменено.
 	The output file could not be written safely.	Изходният файл не можа да бъде записан безопасно.
+	HFR Timecode	HFR времеви код
+	HFR Timecode…	HFR времеви код…
+	Frame count:	Брой кадри:
+	Codeword:	Кодова дума:

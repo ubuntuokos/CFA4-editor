@@ -7010,3 +7010,7 @@ export.summary	Low	χαμηλή
 	Reading or writing the file failed.	Η ανάγνωση ή η εγγραφή του αρχείου απέτυχε.
 	Copy cancelled.	Η αντιγραφή ακυρώθηκε.
 	The output file could not be written safely.	Το αρχείο εξόδου δεν μπόρεσε να γραφτεί με ασφάλεια.
+	HFR Timecode	Χρονοκώδικας HFR
+	HFR Timecode…	Χρονοκώδικας HFR…
+	Frame count:	Πλήθος καρέ:
+	Codeword:	Κωδική λέξη:
