@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stage the built tree into the package directory. Same file list as packaging/linux/package.sh,
-# without FFmpeg and DCP-o-matic (CFA4-TERJESZTES-001 D4).
+# without FFmpeg (package cfa4-ffmpeg) and DCP-o-matic (CFA4-TERJESZTES-001 D4).
 set -euo pipefail
 ROOT="$1"
 STAGE="$2"

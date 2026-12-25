@@ -1,0 +1,52 @@
+Source: cfa4-ffmpeg
+Section: video
+Priority: optional
+Maintainer: CFA4 contributors <contributors@cfa4.invalid>
+Rules-Requires-Root: no
+Standards-Version: 4.7.0
+Homepage: https://ffmpeg.org/
+Build-Depends:
+ debhelper-compat (= 13),
+ glslc,
+ libdav1d-dev,
+ libdrm-dev,
+ libffmpeg-nvenc-dev,
+ libmp3lame-dev,
+ libopus-dev,
+ libva-dev,
+ libvpl-dev,
+ libvpx-dev,
+ libvulkan-dev (>= 1.4.317),
+ libwebp-dev,
+ nasm,
+ pkgconf,
+ zlib1g-dev
+
+Package: cfa4-ffmpeg
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Breaks: cfa4 (<< 0.10.0-0ubuntu1~)
+Replaces: cfa4 (<< 0.10.0-0ubuntu1~)
+Description: FFmpeg build used by the CFA4 video editor
+ The GPL-3 build of FFmpeg that CFA4's supplementary media backend links, in
+ /opt/cfa4. It does not replace or change Ubuntu's own FFmpeg. It contains no
+ non-free parts and no patent-restricted encoders.
+
+Package: cfa4-ffmpeg-dev
+Architecture: amd64
+Section: libdevel
+Depends:
+ cfa4-ffmpeg (= ${binary:Version}),
+ libdav1d-dev,
+ libdrm-dev,
+ libmp3lame-dev,
+ libopus-dev,
+ libva-dev,
+ libvpl-dev,
+ libvpx-dev,
+ libvulkan-dev,
+ libwebp-dev,
+ zlib1g-dev,
+ ${misc:Depends}
+Description: development files of CFA4's FFmpeg build
+ Headers, pkg-config files and link names, needed only to build CFA4.

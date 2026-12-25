@@ -1,0 +1,78 @@
+#!/usr/bin/make -f
+# CFA4's FFmpeg for the PPA (CFA4-TERJESZTES-001 T2), built offline from the upstream release.
+# Same configure flags as scripts/dev/build-ffmpeg.sh (python/tests/test_ffmpeg_ppa.py), but
+# every optional library is required, so a build never silently loses one.
+# scripts/release/make-ffmpeg-source-package.sh copies the version file here.
+# Ubuntu builds with LTO by default; FFmpeg's assembly does not link with it (build-ffmpeg.sh uses none).
+export DEB_BUILD_MAINT_OPTIONS := optimize=-lto
+
+include debian/ffmpeg-version.env
+
+PREFIX := /opt/cfa4/ffmpeg-$(CFA4_FFMPEG_VERSION)
+DEST := $(CURDIR)/debian/tmp
+PKG := $(CURDIR)/debian/cfa4-ffmpeg
+DEV := $(CURDIR)/debian/cfa4-ffmpeg-dev
+RUN_BUILT := env LD_LIBRARY_PATH=$(PKG)$(PREFIX)/lib $(PKG)$(PREFIX)/bin/ffmpeg -hide_banner
+
+CONFIGURE_FLAGS := --prefix=$(PREFIX) --enable-gpl --enable-version3 --enable-shared --disable-static \
+  --disable-doc --disable-debug --disable-ffplay --disable-autodetect \
+  --enable-pthreads --enable-zlib \
+  --enable-amf \
+  --enable-vaapi --enable-libdrm --enable-ffnvcodec --enable-nvenc --enable-nvdec --enable-cuvid \
+  --enable-libvpl --enable-libdav1d --enable-libvpx --enable-libopus --enable-libwebp \
+  --enable-libmp3lame --enable-vulkan --glslc=glslc
+
+%:
+	dh $@
+
+# Upstream's Makefile has distclean, but it fails in a tree that was never configured.
+override_dh_auto_clean:
+	test ! -f ffbuild/config.mak || $(MAKE) distclean
+	rm -rf debian/amf-include
+
+override_dh_auto_configure:
+	mkdir -p debian/amf-include
+	cp -R amf/amf/public/include debian/amf-include/AMF
+	./configure $(CONFIGURE_FLAGS) \
+	  --extra-cflags="-I$(CURDIR)/debian/amf-include" \
+	  --extra-ldflags="-Wl,--enable-new-dtags,-rpath,$(PREFIX)/lib" \
+	  || { tail -40 ffbuild/config.log; exit 1; }
+
+override_dh_auto_build:
+	$(MAKE) $(filter -j%,-j$(patsubst parallel=%,%,$(filter parallel=%,$(DEB_BUILD_OPTIONS))))
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	$(MAKE) install DESTDIR=$(DEST)
+	mkdir -p $(PKG)$(PREFIX)/lib $(DEV)$(PREFIX)/lib
+	cp -a $(DEST)$(PREFIX)/bin $(PKG)$(PREFIX)/
+	cp -a $(DEST)$(PREFIX)/lib/*.so.* $(PKG)$(PREFIX)/lib/
+	cp -a $(DEST)$(PREFIX)/include $(DEV)$(PREFIX)/
+	cp -a $(DEST)$(PREFIX)/lib/pkgconfig $(DEV)$(PREFIX)/lib/
+	find $(DEST)$(PREFIX)/lib -maxdepth 1 -name '*.so' -exec cp -a -t $(DEV)$(PREFIX)/lib {} +
+	mkdir -p $(PKG)$(PREFIX)/share/doc/ffmpeg
+	cp LICENSE.md COPYING.* $(PKG)$(PREFIX)/share/doc/ffmpeg/
+	cp amf/LICENSE.txt $(PKG)$(PREFIX)/share/doc/ffmpeg/AMF-LICENSE.txt
+	{ echo "FFmpeg $(CFA4_FFMPEG_VERSION), built for CFA4 from the Debian source package cfa4-ffmpeg."; \
+	  echo "Licence: GPL version 3 or later (--enable-gpl --enable-version3, never --enable-nonfree)."; \
+	  echo "Source: the unmodified upstream release (SHA-256 $(CFA4_FFMPEG_SOURCE_SHA256))."; \
+	  echo "AMF headers: tag $(CFA4_AMF_HEADERS_TAG), commit $(CFA4_AMF_HEADERS_COMMIT) (MIT)."; \
+	  echo "Build: base (no patent-restricted codecs)"; \
+	  echo "configure flags: $(CONFIGURE_FLAGS)"; } >$(PKG)$(PREFIX)/share/doc/ffmpeg/BUILDINFO
+	test "$$($(RUN_BUILT) -version | awk 'NR==1 {print $$3}')" = "$(CFA4_FFMPEG_VERSION)"
+	! $(RUN_BUILT) -buildconf | grep -q -- --enable-nonfree
+	$(RUN_BUILT) -encoders | awk '{print $$2}' | grep -qx apv_vulkan
+	! $(RUN_BUILT) -encoders | awk '{print $$2}' | grep -Eqx 'libx264|libx265|libvvenc'
+
+# The libraries are outside the linker's path, so dh_makeshlibs does not see them: write the
+# shlibs file that gives packages linking them (cfa4) their dependency.
+override_dh_makeshlibs:
+	mkdir -p $(PKG)/DEBIAN
+	for lib in $(PKG)$(PREFIX)/lib/*.so.*; do \
+	  objdump -p $$lib | sed -n 's/^ *SONAME *\(lib[^.]*\)\.so\.\([0-9]*\)$$/\1 \2 cfa4-ffmpeg (>= $(CFA4_FFMPEG_VERSION))/p'; \
+	done | sort -u >$(PKG)/DEBIAN/shlibs
+	test -s $(PKG)/DEBIAN/shlibs
+
+override_dh_shlibdeps:
+	dh_shlibdeps -l$(PKG)$(PREFIX)/lib

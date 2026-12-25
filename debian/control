@@ -9,6 +9,7 @@ Build-Depends:
  debhelper-compat (= 13),
  appstream,
  cargo-1.97,
+ cfa4-ffmpeg-dev,
  clang,
  cmake,
  desktop-file-utils,
@@ -56,5 +57,5 @@ Description: open-source native video editor
  effects, titles and captions, audio mixing and export. The editor is a Qt 6 GUI
  driving the Rust engine of cfa4-cli.
  .
- This source-built package has no FFmpeg backend, DCP mastering, live studio or
+ This source-built package has no DCP mastering, live studio or
  patent-restricted encoders yet.
