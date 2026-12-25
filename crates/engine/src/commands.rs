@@ -3406,6 +3406,11 @@ fn build() -> Vec<CommandSpec> {
                     .or_else(|| p.get("deltaFrames").and_then(Value::as_i64).map(|f| s.sequence_rate().tick_of(f)))
                     .unwrap_or_default();
                 let clips = with_links_p(s, p, c);
+                // a ripple trim's step records the ripple id, whichever command runs it
+                let outer = s.command_origin.clone();
+                if mode == TrimMode::Ripple {
+                    s.command_origin = Some(crate::trim::RIPPLE_TRIM_ORIGIN.to_string());
+                }
                 let applied = s.edit_sequence(if mode == TrimMode::Ripple { "Ripple Trim" } else { "Trim" }, |q, ctx, st| {
                     if q.find_item(c).is_some_and(|(t, _)| q.track(t).is_some_and(|tr| tr.locked)) {
                         return Err(edit::EditError::Locked.into());
@@ -3442,8 +3447,9 @@ fn build() -> Vec<CommandSpec> {
                         }
                     }
                     Ok(dd)
-                })?;
-                Ok(json!({"delta": applied.0}))
+                });
+                s.command_origin = outer;
+                Ok(json!({"delta": applied?.0}))
             }
         ),
         // ================= Trim mode =================
@@ -4316,9 +4322,17 @@ fn build() -> Vec<CommandSpec> {
             r#"{"kind":"Video"|"Audio"|"VideoTransition"|"AudioTransition"?,"folder":"Video Transitions/Wipe"?,"detail":bool?}"#,
             |_, p| Ok(list_effects(p))
         ),
-        query!("history.list", "List History", "{}", |s, _| Ok(
-            json!({"undo": s.history.undo.iter().map(|h| &h.0).collect::<Vec<_>>(), "redo": s.history.redo.iter().map(|h| &h.0).collect::<Vec<_>>()})
-        )),
+        query!("history.list", "List History", r#"{"commands"?:bool}"#, |s, p| {
+            let labels = |steps: &[(String, _, _)]| steps.iter().map(|h| h.0.clone()).collect::<Vec<_>>();
+            let mut out = json!({"undo": labels(&s.history.undo), "redo": labels(&s.history.redo)});
+            // the command that made each step (null for an edit made outside a command)
+            if p.get("commands").and_then(Value::as_bool).unwrap_or(false) {
+                let ids = |steps: &[(String, _, Option<String>)]| steps.iter().map(|h| h.2.clone()).collect::<Vec<_>>();
+                out["undoCommands"] = json!(ids(&s.history.undo));
+                out["redoCommands"] = json!(ids(&s.history.redo));
+            }
+            Ok(out)
+        }),
     ];
     crate::sequence_tools::splice(&mut v);
     v.extend(crate::captions::commands());

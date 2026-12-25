@@ -2529,7 +2529,7 @@ class MainWindow(QMainWindow):
         self.engine.execute(
             "sequence.inspect", {}, on_reply=self._on_sequence, on_error=lambda _m: self._on_sequence(None, None)
         )
-        self.engine.execute("history.list", {}, on_reply=lambda r, _b: self.history.set_history(r))
+        self.engine.execute("history.list", {"commands": True}, on_reply=lambda r, _b: self.history.set_history(r))
         self.events.refresh()
         self.update_render_bar()
         self.update_gop_marks()

@@ -365,3 +365,24 @@ def test_real_engine_u1d_cinema_mode(app: Any, tmp_path: Path) -> None:  # noqa:
         win._quit_confirmed = True
         win.close()
         engine.stop()
+
+
+def test_history_steps_show_the_icon_of_their_command(app: Any) -> None:  # noqa: F811
+    from cfa4_qt.panels.side import HistoryPanel, history_icon
+
+    panel = HistoryPanel()
+    panel.set_history({"undo": ["Razor", "Edit"], "redo": ["Slip"], "undoCommands": ["timeline.razor", None],
+                       "redoCommands": ["timeline.slip"]})
+    items = [panel.list.item(i) for i in range(panel.list.count())]
+    assert items[0].icon().isNull()  # Open
+    assert [not it.icon().isNull() for it in items[1:]] == [True, True, True]
+    color = QtGui.QColor("white")
+
+    def image(cid: str | None) -> Any:
+        return history_icon(cid, color).pixmap(32, 32).toImage()
+
+    assert image("timeline.razor") != image("something.else")
+    assert image(None) == image("something.else")
+    # a reply without the command lists (or with short ones) still fills the list
+    panel.set_history({"undo": ["A", "B"], "redo": [], "undoCommands": ["timeline.razor"]})
+    assert panel.list.count() == 3
