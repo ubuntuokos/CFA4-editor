@@ -1,5 +1,7 @@
 # CFA4-VIDEO-EXTERNAL-SOURCES-001 – F2 szolgáltatólista (jelöltek)
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-editor/docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-F2-SZOLGALTATOLISTA-1.0.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-F2-SZOLGALTATOLISTA-1.0.md); ez a másolat nem érvényes** (a CFA4-Plans a legfrissebben elfogadott; István, 2026-12-25, a Plans #406 átvitel után; CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
 > **Állapot:** JÓVÁHAGYVA – végleges (F2-SZOLGALTATOLISTA-1.0). Horváth István 2026-12-07-én 05:47-kor (Europe/Budapest) jóváhagyta: „jóváhagyom véglegesítsd”. A 0.3 tartalma változatlan; csak ez az állapotsor, a 4. fejezet és a fájlnév változott.
 > **A jóváhagyás hatálya:** a jelöltlistára és az előszűrésre (1.C), valamint arra, hogy az ÁSZF-ellenőrzés a „valódi jelöltmaggal” ABC-sorrendben haladjon. **Szolgáltatóleíró továbbra sem készülhet** a szolgáltatónkénti `legal_gate` bejegyzés előtt.
 > **Mi ez:** az F2 jogi kapu (F2–F6 terv, 3. fejezet) jelöltlistája. **Nem engedély és nem leíró**: egy sor sem kerülhet szolgáltatóleíróba, amíg az ÁSZF-ellenőrzés (`tos_source`, `tos_date`, `tos_quote`, `tos_permits`) és István `legal_gate` bejegyzése nincs meg (fő terv 4.5, 11. fejezet V-9). A fő terv nem nevez meg szolgáltatót (csak a YouTube-ot zárja ki), ezért a lista **az én javaslatom**; az „oEmbed van?” oszlopok ellenőrizetlenek, ahol nem írtam mást.
