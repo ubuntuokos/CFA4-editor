@@ -42,6 +42,11 @@ impl SliceInfo {
     }
 }
 
+/// Whether `decoded + add` macroblocks fit in a picture of `total`.
+fn mbs_fit(decoded: usize, add: usize, total: usize) -> bool {
+    decoded.checked_add(add).is_some_and(|n| n <= total)
+}
+
 /// The picture under construction: private reconstruction buffers plus the shared [`Frame`] that
 /// finished (deblocked) macroblock rows are published into.
 pub struct PicState<S> {
@@ -100,6 +105,15 @@ impl<S: deblock::Lanes> PicState<S> {
             rows_published: 0,
             skip_deblock: false,
         }
+    }
+
+    /// Fail when decoding `n` more macroblocks would exceed the picture's own count: a conforming
+    /// picture reconstructs each macroblock once, so overlapping slices (compact skip runs that
+    /// repeat a whole picture of prediction work) are refused before the work is done.
+    #[inline]
+    pub fn reserve_mbs(&self, n: usize) -> Result<()> {
+        ensure!(mbs_fit(self.decoded_mbs, n, self.mb_w * self.mb_h), "slice data overlaps macroblocks already decoded in this picture");
+        Ok(())
     }
 
     /// Reuse the buffers of a finished picture of the same size for a new frame.
@@ -2257,6 +2271,7 @@ impl<'a, S: deblock::Lanes> SliceDecoder<'a, S> {
             if !intra_slice {
                 let run = r.read_ue()? as usize;
                 ensure!(addr + run <= total, "mb_skip_run out of range");
+                self.pic.reserve_mbs(run)?;
                 for _ in 0..run {
                     self.start_mb(addr);
                     self.decode_skip()?;
@@ -2268,6 +2283,7 @@ impl<'a, S: deblock::Lanes> SliceDecoder<'a, S> {
                 }
                 ensure!(addr < total, "macroblock address {addr} out of range");
             }
+            self.pic.reserve_mbs(1)?;
             self.start_mb(addr);
             self.decode_mb_cavlc(r)?;
             self.pic.mb_done(addr);
@@ -2320,5 +2336,17 @@ impl<'a, S: deblock::Lanes> SliceDecoder<'a, S> {
             }
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod overlap_tests {
+    use super::mbs_fit;
+
+    #[test]
+    fn a_picture_takes_each_macroblock_once() {
+        assert!(mbs_fit(0, 99, 99));
+        assert!(!mbs_fit(1, 99, 99));
+        assert!(!mbs_fit(usize::MAX, 1, 99));
     }
 }

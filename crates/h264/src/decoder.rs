@@ -18,6 +18,10 @@ use cfa4_bitstream::{BitReader, annexb_nals, length_prefixed_nals, unescape_rbsp
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex};
 
+/// Most pictures one `decode` call may start: a chunk is an access unit, or a few in a transport
+/// stream packet. Each picture is a full frame, and small slices make them cheap to ask for.
+const MAX_PICTURES_PER_CALL: usize = 64;
+
 /// The decoder supports at most 16 reference pictures, so constructing more
 /// inferred gap pictures cannot improve a usable reference list.
 const MAX_INFERRED_GAP_FRAMES: u32 = 16;
@@ -106,6 +110,8 @@ pub struct Decoder {
     dpb: Dpb<FrameRef>,
     poc_state: PocState,
     prev_ref_frame_num: u32,
+    /// Pictures started by the current `decode` call (see [`MAX_PICTURES_PER_CALL`]).
+    call_pictures: usize,
     pending: Option<PendingPic>,
     /// The last picture was a first field (8.2.1: it pairs with an opposite-parity field of the
     /// same frame_num that follows).
@@ -171,6 +177,7 @@ impl Decoder {
             dpb: Dpb::new(),
             poc_state: PocState::default(),
             prev_ref_frame_num: 0,
+            call_pictures: 0,
             pending: None,
             first_field: None,
             next_id: 1,
@@ -253,6 +260,7 @@ impl Decoder {
             Some(n) => length_prefixed_nals(data, n)?,
             None => annexb_nals(data),
         };
+        self.call_pictures = 0;
         let mut result = Ok(());
         for nal in nals {
             if let Err(e) = self.handle_nal(nal, pts) {
@@ -445,6 +453,10 @@ impl Decoder {
     }
 
     fn start_picture(&mut self, sh: &SliceHeader, sps: &Arc<Sps>, pts: i64) -> Result<()> {
+        self.call_pictures += 1;
+        if self.call_pictures > MAX_PICTURES_PER_CALL {
+            return Err(Error::Invalid("too many pictures in one chunk".into()));
+        }
         let parity = sh.field_pic.then_some(sh.bottom_field as u8);
         // the second field of a complementary field pair (3.30, 3.29) is decoded into the frame of
         // the first one
