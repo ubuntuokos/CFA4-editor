@@ -6876,3 +6876,7 @@ export.summary	Low	matala
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: korjaa myös kallistuksen ja zoomin ajautumisen.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: korjaa kameran kääntymisen kokonaisuutena. Hyvä useimpiin käsivaraisiin kuviin.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: taivuttaa kuvaa poistaakseen myös parallaksivärinän. Hitain; vaatii pitkiä, seurattavia kuvia.
+	Project saved to {path}	Projekti tallennettu kohteeseen {path}
+	Copy of the project saved to {path}	Projektin kopio tallennettu kohteeseen {path}
+	Set as Default Transition	Aseta oletussiirtymäksi
+	Caption Track	Tekstitysraita

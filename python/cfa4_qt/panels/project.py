@@ -1616,6 +1616,11 @@ class BinView(QWidget):
         for it in reselect:
             it.setSelected(True)
         tree.verticalScrollBar().setValue(scroll)
+        if reselect and self.panel.reveal_pending:
+            # Reveal in Project: bring the clip's Name into view (upstream #4760, #4782)
+            self.panel.reveal_pending = False
+            tree.scrollToItem(reselect[0])
+            tree.horizontalScrollBar().setValue(0)
 
     def _fill_icons(self, rows: list[dict[str, Any]], selection: set[int]) -> None:
         lst = self.icons
@@ -1636,6 +1641,9 @@ class BinView(QWidget):
             lst.addItem(it)
             if selected:
                 it.setSelected(True)
+                if self.panel.reveal_pending:
+                    self.panel.reveal_pending = False
+                    lst.scrollToItem(it)
 
     # ----- interactions -----
     def _selection_changed(self) -> None:
@@ -2285,6 +2293,7 @@ class ProjectPanel(QWidget):
         self.engine = engine
         self.project: dict[str, Any] | None = None
         self.view: dict[str, Any] = {}  # project.view.get
+        self.reveal_pending = False  # Reveal in Project: scroll to the selected clip at the next fill
         self.external_sources: dict[int, tuple[str, list[dict[str, Any]]]] = {}  # external.list
         self.presets: list[dict[str, Any]] = []
         self.dialog: QDialog | None = None  # the open dialog (egui's ``project_panel.dialog``)
@@ -2329,6 +2338,12 @@ class ProjectPanel(QWidget):
         out = [self.stack.widget(i) for i in range(self.stack.count())]
         out += [w.findChild(BinView) for w in self.windows]
         return [v for v in out if isinstance(v, BinView)]
+
+    def shown_bin(self) -> int | None:
+        """The bin the shown Project tab is in, None at the root: New Item and File ▸ New make
+        their item there (upstream #4093)."""
+        view = self.stack.currentWidget()
+        return view.parent_param() if isinstance(view, BinView) else None
 
     def hover_mark(self, is_in: bool) -> bool:
         """I / O over a hover-scrubbed card sets that item's In / Out at the hovered time (egui's

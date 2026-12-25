@@ -6874,3 +6874,7 @@ export.summary	Low	laag
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrigeert ook kanteling en zoomdrift.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrigeert de draaiing van de camera als geheel. Goed voor de meeste handheld-opnamen.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: buigt het beeld om ook parallaxtrilling te verwijderen. Het traagst; vereist lange, volgbare opnamen.
+	Project saved to {path}	Project opgeslagen in {path}
+	Copy of the project saved to {path}	Kopie van het project opgeslagen in {path}
+	Set as Default Transition	Instellen als standaardovergang
+	Caption Track	Ondertitelingsspoor

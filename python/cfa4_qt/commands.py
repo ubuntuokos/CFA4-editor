@@ -343,6 +343,8 @@ class CommandRegistry:
             dispatcher = QAction(parent)
             dispatcher.setObjectName(f"shortcut.{q}")
             dispatcher.setShortcut(QKeySequence(q))
+            if "playback.toggle" in (fallback.get(q), *panels.values()):
+                dispatcher.setAutoRepeat(False)  # Play/Stop once per press (upstream #3795)
             dispatcher.triggered.connect(self._dispatcher_for(dict(panels), fallback.get(q)))
             parent.addAction(dispatcher)
             self._dispatchers.append(dispatcher)

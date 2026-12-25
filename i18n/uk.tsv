@@ -6857,3 +6857,7 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: також виправляє нахил і дрейф масштабу.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: виправляє поворот камери загалом. Добре для більшості зйомки з рук.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: згинає кадр, щоб прибрати й тремтіння від паралакса. Найповільніший; потрібні довгі, придатні для стеження кадри.
+	Project saved to {path}	Проєкт збережено в {path}
+	Copy of the project saved to {path}	Копію проєкту збережено в {path}
+	Set as Default Transition	Зробити типовим переходом
+	Caption Track	Доріжка субтитрів

@@ -350,12 +350,22 @@ def result_status(command: str, result: Any) -> str | None:
         if missing:
             text += "; " + fmt("no column for {names}", names=", ".join(missing))
         return text
+    if command in ("file.save", "file.saveAs", "file.saveCopy"):
+        path = result.get("path")
+        if not isinstance(path, str):
+            return None
+        if command == "file.saveCopy":
+            return fmt("Copy of the project saved to {path}", path=path)
+        return fmt("Project saved to {path}", path=path)
     if command == "export.batchShots":
         return fmt("{n} exports queued (the Export window shows the queue)", n=count("queued"))
     return None
 
 
 SYNC_DIALOGS = {"clip.synchronize": "synchronize", "clip.mergeClips": "merge", "clip.createMulticam": "multicam"}
+# the `file.new…` commands that take the `bin` the new item lands in
+NEW_IN_BIN = frozenset({"file.newSequence", "file.newAdjustmentLayer", "file.newBarsAndTone", "file.newBlackVideo",
+                        "file.newColorMatte", "file.newCountingLeader", "file.newTransparentVideo"})
 EDITS_AT_PLAYHEAD = frozenset({"source.insert", "source.overwrite", "sequence.lift", "sequence.extract", "effects.eyedropper", "effects.pickWhiteBalance", "tack.add"})
 
 class MainWindow(QMainWindow):
@@ -1001,6 +1011,7 @@ class MainWindow(QMainWindow):
     def _build_local_actions(self) -> None:
         self.play_action = QAction(tr("Play/Stop"), self)
         self.play_action.setObjectName("qt.playback.toggle")
+        self.play_action.setAutoRepeat(False)  # once per Space press, not on key repeat (upstream #3795)
         self.play_action.triggered.connect(lambda: self.transport("playback.toggle"))
         self.export_action = QAction(tr("Export Media…"), self)
         self.export_action.setObjectName("qt.export")
@@ -1711,7 +1722,7 @@ class MainWindow(QMainWindow):
                 self.schedule_refresh()
                 then(None, r)
 
-            self.engine.execute(command, params, on_reply=ok, on_error=lambda m: then(str(m), None))
+            self.engine.execute(command, self.in_open_bin(command, params), on_reply=ok, on_error=lambda m: then(str(m), None))
 
         def got(state: Any, _b: bytes | None) -> None:
             if not isinstance(state, dict):
@@ -1733,7 +1744,7 @@ class MainWindow(QMainWindow):
                 self.schedule_refresh()
                 then(None, r)
 
-            self.engine.execute(command, params, on_reply=ok, on_error=lambda m: then(str(m), None))
+            self.engine.execute(command, self.in_open_bin(command, params), on_reply=ok, on_error=lambda m: then(str(m), None))
 
         def got(state: Any, _b: bytes | None) -> None:
             if not isinstance(state, dict):
@@ -1981,7 +1992,7 @@ class MainWindow(QMainWindow):
                 self.schedule_refresh()
                 then(True)
 
-            self.engine.execute(cid, params, on_reply=done, on_error=failed)
+            self.engine.execute(cid, self.in_open_bin(cid, params), on_reply=done, on_error=failed)
 
         def show(general: Any, profiles: Any = None) -> None:
             samples = not (isinstance(general, dict) and general.get("audioDisplay") == "Milliseconds")
@@ -2479,9 +2490,13 @@ class MainWindow(QMainWindow):
             self.docks["Source"].show()
             self.docks["Source"].raise_()
             self.active_monitor = "source"
+            # the keys (Space: play) act on the opened clip, not on the panel it came from (upstream #3749)
+            self.source_monitor.setFocus(Qt.FocusReason.OtherFocusReason)
             self.schedule_refresh()
         elif kind == "revealInProject":
             self.docks["Project"].raise_()
+            self.project_panel.reveal_pending = True
+            self.project_panel.refresh_all()
         elif kind == "surfaceAction":
             self.run_surface_action(ev)
         elif kind == "surfaceDisconnected":
@@ -2589,6 +2604,14 @@ class MainWindow(QMainWindow):
             on_error=lambda m, c=command, p=params or {}: self._command_failed(c, m, p),
         )
 
+    def in_open_bin(self, command: str, params: dict[str, Any]) -> dict[str, Any]:
+        """``params`` with the Project panel's shown bin, for a command that makes a new item."""
+        if command in NEW_IN_BIN and "bin" not in params:
+            shown = self.project_panel.shown_bin()
+            if shown is not None:
+                return {**params, "bin": shown}
+        return params
+
     def execute(self, command: str, params: dict[str, Any] | None = None) -> None:
         """Run an engine command; errors go to the status bar and the Events panel."""
         if command == "playhead.set" and self.monitor.playing:
@@ -2599,7 +2622,7 @@ class MainWindow(QMainWindow):
             # the engine's playhead is still where Program playback started: stopping sends the
             # shown frame first, so the edit lands where the timeline shows the playhead
             self.monitor.stop()
-        sent = params or {}
+        sent = self.in_open_bin(command, params or {})
         self.engine.execute(
             command,
             sent,
@@ -3099,6 +3122,8 @@ class MainWindow(QMainWindow):
             return
         if cmd.id == "edit.selectAll" and self.effect_controls.select_all_keyframes():
             return
+        if cmd.id in ("edit.clear", "edit.rippleDelete") and self.effect_controls.clear_selected(cmd.id):
+            return
         if cmd.id == "edit.copy" and self.effect_controls.copy_keyframes():
             return
         if cmd.id == "edit.paste":
@@ -3173,6 +3198,7 @@ class MainWindow(QMainWindow):
         if params is not None:
             if params.get("__cancel__"):
                 return
+            params = self.in_open_bin(cmd.id, params)
             self.engine.execute(
                 cmd.id,
                 params,
@@ -3180,7 +3206,7 @@ class MainWindow(QMainWindow):
                 on_error=lambda m: self._command_failed(cmd.id, m),
             )
             return
-        auto = self.targeted(cmd, {})
+        auto = self.in_open_bin(cmd.id, self.targeted(cmd, {}))
         if self.missing_params(cmd, auto):
             self._ask_params(cmd, values=auto)
             return
@@ -3211,7 +3237,7 @@ class MainWindow(QMainWindow):
         dlg = ParamDialog(cmd, self, error, values)
         if not dlg.exec():
             return
-        params = dlg.params()
+        params = self.in_open_bin(cmd.id, dlg.params())
         self.engine.execute(
             cmd.id,
             params,

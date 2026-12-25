@@ -6874,3 +6874,7 @@ export.summary	Low	nízká
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: opravuje i náklon a drift přiblížení.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: opravuje otočení kamery jako celku. Vhodné pro většinu záběrů z ruky.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: ohýbá obraz, aby odstranil i chvění z paralaxy. Nejpomalejší; potřebuje dlouhé, sledovatelné záběry.
+	Project saved to {path}	Projekt uložen do {path}
+	Copy of the project saved to {path}	Kopie projektu uložena do {path}
+	Set as Default Transition	Nastavit jako výchozí přechod
+	Caption Track	Stopa titulků

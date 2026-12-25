@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import re
 from typing import Any
 
 from PySide6.QtCore import QElapsedTimer, QPoint, QPointF, QRectF, Qt, QTimer, Signal
@@ -588,6 +589,7 @@ class ParamRow(LinedRow):
         label.setToolTip(label.text())
         label.setMinimumWidth(scale.px(40))
         label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.label = label
         unit = str(info.get("unit") or "")
         self.editor: QWidget
         self.spins: list[HotSpin] = []
@@ -651,15 +653,22 @@ class ParamRow(LinedRow):
         reset.setText("↺")
         reset.setAutoRaise(True)
         reset.setToolTip(tr("Reset Parameter"))
-        reset.clicked.connect(lambda: self.panel.send(
-            "effects.resetParam", {"clip": self.clip, "effect": self.effect, "param": self.id}
-        ))
+        reset.clicked.connect(self._reset)
         h.addWidget(self.graph_twirl)
         h.addWidget(self.stopwatch)
         h.addWidget(label, 2)
         h.addWidget(self.editor, 3)
         self.eyedropper: QToolButton | None = None
+        self.hex_field: QLineEdit | None = None
         if self.kind == "color":
+            # type or paste a colour as #rrggbb, the form style guides use (upstream #2359)
+            self.hex_field = QLineEdit(self)
+            self.hex_field.setObjectName(f"{name}.hex")
+            self.hex_field.setPlaceholderText("#RRGGBB")
+            self.hex_field.setMaxLength(7)
+            self.hex_field.setFixedWidth(scale.px(64))
+            self.hex_field.editingFinished.connect(self._hex_typed)
+            h.addWidget(self.hex_field)
             # arm it, then click a pixel in the Program monitor (Esc cancels), as in egui
             self.eyedropper = QToolButton(self)
             self.eyedropper.setObjectName(f"{name}.eyedropper")
@@ -732,6 +741,17 @@ class ParamRow(LinedRow):
         b.clicked.connect(slot)
         return b
 
+    def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
+        # double-clicking a property's name resets it, as its reset button does (upstream #3735)
+        if (e.button() == Qt.MouseButton.LeftButton and self.mask is None
+                and self.label.geometry().contains(e.position().toPoint())):
+            self._reset()
+            return
+        super().mouseDoubleClickEvent(e)
+
+    def _reset(self) -> None:
+        self.panel.send("effects.resetParam", {"clip": self.clip, "effect": self.effect, "param": self.id})
+
     def mousePressEvent(self, e: QMouseEvent) -> None:
         # clicking one of an effect's properties selects the effect, as its header does
         if e.button() == Qt.MouseButton.LeftButton and self.mask is None:
@@ -753,6 +773,9 @@ class ParamRow(LinedRow):
         editing = self.editor.hasFocus() or any(s.hasFocus() for s in self.spins)
         if not editing:
             self._set_editor(value)
+        if self.id == "scale_width" and self.mask is None:
+            # the render ignores Scale Width while Uniform Scale is on (upstream #4381)
+            self.setEnabled(not self._uniform_scale(clip))
         for b in (self.prev_key, self.add_key, self.next_key):
             b.setVisible(self.animated)
         self.graph_twirl.setVisible(self.animated and self.graphable)
@@ -763,6 +786,14 @@ class ParamRow(LinedRow):
             ph = as_int(clip.get("playhead"))
             self.prev_key.setEnabled(any(t < ph for t in times))
             self.next_key.setEnabled(any(t > ph for t in times))
+
+    def _uniform_scale(self, clip: dict[str, Any]) -> bool:
+        for e in clip.get("effects") or []:
+            if isinstance(e, dict) and as_int(e.get("index")) == self.effect:
+                for p in e.get("params") or []:
+                    if isinstance(p, dict) and p.get("id") == "uniform_scale":
+                        return bool(p.get("value"))
+        return False
 
     def fill_fonts(self, current: str) -> None:
         """The Font (installed families) or Font Style (the shown family's styles, then Bold,
@@ -817,6 +848,8 @@ class ParamRow(LinedRow):
                 w.setText(c.name().upper())
                 w.setStyleSheet(f"background: {c.name()}; color: {CP.BLACK if c.lightness() > 128 else CP.WHITE};")
                 w.setProperty("cfa4_color", value)
+                if self.hex_field is not None and not self.hex_field.hasFocus():
+                    self.hex_field.setText(c.name().upper())
             elif isinstance(w, QLineEdit):
                 w.setText("" if value is None else str(value))
             elif isinstance(w, MaskTracking):
@@ -841,6 +874,21 @@ class ParamRow(LinedRow):
         color = QColorDialog.getColor(current, self.editor, tr(str(self.info.get("label") or self.id)),
                                       QColorDialog.ColorDialogOption.ShowAlphaChannel)
         if color.isValid():
+            self.panel.set_param(self, qcolor_to_value(color), immediate=True)
+
+    def _hex_typed(self) -> None:
+        field = self.hex_field
+        if field is None or not field.isModified():
+            return
+        field.setModified(False)
+        current = color_to_qcolor(self.editor.property("cfa4_color"))
+        text = field.text().strip().removeprefix("#")
+        color = QColor(f"#{text}") if re.fullmatch(r"[0-9a-fA-F]{6}", text) else QColor()
+        if not color.isValid():
+            field.setText(current.name().upper())
+            return
+        color.setAlpha(current.alpha())
+        if color != current:
             self.panel.set_param(self, qcolor_to_value(color), immediate=True)
 
     def _add_remove(self) -> None:
@@ -1247,7 +1295,7 @@ class KeyLane(QWidget):
                     continue
                 ref = (row.clip, row.effect, row.id, row.mask, m)
                 out.append({"ref": ref, "pos": QPointF(self.lane_x(row.snapshot, t), y), "interp": k.get("interpolation"),
-                            "time": t, "clip": row.snapshot})
+                            "time": t, "clip": row.snapshot, "enabled": row.isEnabled()})
         return out
 
     # ----- graphs -----
@@ -1316,9 +1364,13 @@ class KeyLane(QWidget):
 
     def _graph_hit(self, pos: QPointF) -> dict[str, Any] | None:
         for h in self.graph_handles():
+            if not h["graph"].row.isEnabled():
+                continue
             if abs(h["handle"].x() - pos.x()) <= 5 and abs(h["handle"].y() - pos.y()) <= 5:
                 return {"kind": "handle", "target": h, "offset": 0.0}
         for pt in self.graph_points():
+            if not pt["graph"].row.isEnabled():
+                continue
             if abs(pt["pos"].x() - pos.x()) <= 6 and abs(pt["pos"].y() - pos.y()) <= 6:
                 return {"kind": "value", "target": pt, "offset": 0.0}
         return None
@@ -1411,6 +1463,8 @@ class KeyLane(QWidget):
     def key_at(self, pos: QPointF) -> dict[str, Any] | None:
         best, dist = None, KEY_HIT
         for pt in self.points():
+            if not pt["enabled"]:
+                continue
             d = abs(pt["pos"].x() - pos.x())
             if d <= dist and abs(pt["pos"].y() - pos.y()) <= ROW_H / 2:
                 best, dist = pt, d
@@ -1583,7 +1637,7 @@ class KeyLane(QWidget):
         r = QRectF(a, b).normalized()
         chosen = list(base)
         for pt in self.points():
-            if r.contains(pt["pos"]) and pt["ref"] not in chosen:
+            if pt["enabled"] and r.contains(pt["pos"]) and pt["ref"] not in chosen:
                 chosen.append(pt["ref"])
         self.panel.set_keyframe_selection(chosen)
 
@@ -2428,6 +2482,7 @@ class EffectControlsPanel(QWidget):
             return
         shown = row.key in self.open_graphs and row.animated and row.isVisibleTo(self)
         row.graph_twirl.setText("▾" if row.key in self.open_graphs else "▸")
+        row.graph.setEnabled(row.isEnabled())
         if shown != row.graph.isVisibleTo(self):
             row.graph.setVisible(shown)
             if not shown:
@@ -2500,10 +2555,34 @@ class EffectControlsPanel(QWidget):
         focus = QApplication.focusWidget()
         if focus is None or not (focus is self or self.isAncestorOf(focus)):
             return False
-        keys = [pt["ref"] for pt in self.lane.points()]
+        keys = [pt["ref"] for pt in self.lane.points() if pt["enabled"]]
         if not keys:
             return False
         self.set_keyframe_selection(keys)
+        return True
+
+    def clear_selected(self, command: str) -> bool:
+        """Clear (Delete/Backspace) or Ripple Delete with the panel focused never reaches the
+        clip: it removes the selected effect, else the selected mask; fixed effects stay
+        (upstream #1400). False when the panel is not focused, or shows a transition that Clear
+        removes as it does from the Timeline."""
+        if not self.has_focus():
+            return False
+        if not self.clips:
+            return not (command == "edit.clear" and self.transition_view.isVisible())
+        effects = [(as_int(c.get("clip")), e) for c in self.clips for e in c.get("effects") or [] if isinstance(e, dict)]
+        selected = next(((cid, e) for cid, e in effects if e.get("selected")), None)
+        if selected is not None:
+            cid, effect = selected
+            if not effect.get("intrinsic"):
+                self.send("effects.remove", {"clip": cid, "index": as_int(effect.get("index"))})
+            return True
+        for cid, effect in effects:
+            for mask in effect.get("maskList") or []:
+                if isinstance(mask, dict) and mask.get("selected"):
+                    self.send("masks.remove", {"clip": cid, "effect": as_int(effect.get("index")),
+                                               "mask": as_int(mask.get("mask"))})
+                    return True
         return True
 
     def has_focus(self) -> bool:

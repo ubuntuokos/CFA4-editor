@@ -6877,3 +6877,7 @@ export.summary	Low	nizka
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: popravi tudi nagib in zdrs povečave.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: popravi vrtenje kamere kot celote. Dobro za večino posnetkov iz roke.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: upogne sliko, da odstrani tudi tresenje zaradi paralakse. Najpočasnejše; potrebuje dolge posnetke, ki jim je mogoče slediti.
+	Project saved to {path}	Projekt shranjen v {path}
+	Copy of the project saved to {path}	Kopija projekta shranjena v {path}
+	Set as Default Transition	Nastavi kot privzeti prehod
+	Caption Track	Sled podnapisov

@@ -188,8 +188,8 @@ class ScrubBar(QWidget):
             return "in"
         if not (need and self.mark_out is None) and self.shows(b_t) and max(b - EDGE_GRAB, mid) <= x <= b + EDGE_GRAB:
             return "out"
-        if not (need and (self.mark_in is None or self.mark_out is None)) and y >= 8 and min(a + 6, mid) <= x <= max(b - 6, mid) \
-                and (self.mark_in is not None or self.mark_out is not None):
+        # no monitor has a movable band until both marks exist (upstream #3671)
+        if self.mark_in is not None and self.mark_out is not None and y >= 8 and min(a + 6, mid) <= x <= max(b - 6, mid):
             return "move"
         return ""
 

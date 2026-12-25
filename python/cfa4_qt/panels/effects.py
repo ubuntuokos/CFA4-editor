@@ -457,7 +457,11 @@ class EffectsPanel(QWidget):
         kind = it.data(0, ROLE_KIND)
         eid = str(it.data(0, ROLE_ID))
         menu = QMenu(self)
-        if kind == "lumetri":
+        if kind == "transition":
+            # the transition Apply Default Transitions (Ctrl+D) adds from now on (upstream #3573)
+            menu.addAction(tr("Set as Default Transition"), lambda: self.command.emit(
+                "effects.setDefaultTransition", {"effect": eid})).setObjectName("effects.itemMenu.setDefaultTransition")
+        elif kind == "lumetri":
             menu.addAction(tr("Apply to Selected Clips"), lambda: self._apply(eid, kind)).setObjectName("effects.presetMenu.apply")
         elif kind == "preset":
             name = eid[len("preset:"):]

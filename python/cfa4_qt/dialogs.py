@@ -257,10 +257,12 @@ def caption_destination(path: str, chosen: str) -> tuple[str, str]:
 
 class CaptionExportDialog(QDialog):
     """File ▸ Export ▸ Captions… and the Text panel's Export captions… (upstream #3523): the File
-    Format of every format ``captions.export`` writes. Automation ids: ``captionExport.format``,
+    Format of every format ``captions.export`` writes, and with several caption tracks which one to
+    write (upstream #4060). Automation ids: ``captionExport.format``, ``captionExport.track``,
     ``captionExport.ok``, ``captionExport.cancel``."""
 
-    def __init__(self, parent: QWidget | None, chosen: str) -> None:
+    def __init__(self, parent: QWidget | None, chosen: str, tracks: list[dict[str, Any]] | None = None,
+                 track: Any = None) -> None:
         super().__init__(parent)
         self.setObjectName("captionExport")
         self.setWindowTitle(tr("Caption Export Settings"))
@@ -272,6 +274,18 @@ class CaptionExportDialog(QDialog):
         self.format.setCurrentIndex(max(0, self.format.findData(chosen)))
         self.format.setMinimumWidth(240)
         form.addRow(tr("File Format"), self.format)
+        self.track: QComboBox | None = None
+        if tracks is not None and len(tracks) > 1:
+            self.track = QComboBox(self)
+            self.track.setObjectName("captionExport.track")
+            for t in tracks:
+                label = str(t.get("label") or "")
+                name = str(t.get("name") or "")
+                self.track.addItem(f"{label} · {name}" if name and name != label else label, t.get("id"))
+            # the command's `track` is an id or a label such as "C2"; else the first track
+            at = next((i for i, t in enumerate(tracks) if track is not None and track in (t.get("id"), t.get("label"))), 0)
+            self.track.setCurrentIndex(at)
+            form.addRow(tr("Caption Track"), self.track)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, self)
         buttons.button(QDialogButtonBox.StandardButton.Ok).setObjectName("captionExport.ok")
         buttons.button(QDialogButtonBox.StandardButton.Cancel).setObjectName("captionExport.cancel")
@@ -282,6 +296,10 @@ class CaptionExportDialog(QDialog):
     def chosen(self) -> str:
         return str(self.format.currentData())
 
+    def chosen_track(self) -> Any:
+        """The picked track's id; None without a choice (the command's default)."""
+        return None if self.track is None else self.track.currentData()
+
 
 def caption_export_params(parent: QWidget, given: dict[str, Any]) -> dict[str, Any]:
     """Caption Export Settings, then a save panel offering only the chosen format. A ``format``
@@ -291,12 +309,14 @@ def caption_export_params(parent: QWidget, given: dict[str, Any]) -> dict[str, A
     settings = getattr(parent, "settings", None)
     last = settings.value(CAPTION_FORMAT_KEY, "") if settings is not None else ""
     chosen = caption_format(given.get("format")) or caption_format(last) or "srt"
-    dlg = CaptionExportDialog(parent, chosen)
+    seq = getattr(parent, "sequence", None)
+    raw = seq.get("captionTracks") if isinstance(seq, dict) else None
+    tracks = [t for t in raw if isinstance(t, dict)] if isinstance(raw, list) else []
+    dlg = CaptionExportDialog(parent, chosen, tracks, given.get("track"))
     if dlg.exec() != QDialog.DialogCode.Accepted:
         return {"__cancel__": True}
     chosen = dlg.chosen()
     name = dict(CAPTION_FORMATS)[chosen]
-    seq = getattr(parent, "sequence", None)
     stem = str((seq or {}).get("name") or "").strip() if isinstance(seq, dict) else ""
     stem = "".join("_" if c in " /\\:" else c for c in stem) or "Captions"
     answered, _ = QFileDialog.getSaveFileName(parent, tr("Export Captions"), f"{stem}.{chosen}", f"{name} (*.{chosen})")
@@ -311,7 +331,11 @@ def caption_export_params(parent: QWidget, given: dict[str, Any]) -> dict[str, A
         return {"__cancel__": True}
     if settings is not None:
         settings.setValue(CAPTION_FORMAT_KEY, written)
-    return {"path": path, "format": written}
+    params = {"path": path, "format": written}
+    track = dlg.chosen_track()  # without a choice the caller's own `track` stands
+    if track is not None:
+        params["track"] = track
+    return params
 
 
 def confirm_replace(parent: QWidget, title: str, path: str) -> bool:

@@ -6873,3 +6873,7 @@ export.summary	Low	低
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation：同時校正傾斜和縮放漂移。
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective：校正攝影機整體的轉動。適合大多數手持鏡頭。
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp：扭曲畫面以同時消除視差抖動。最慢，需要較長且可追蹤的鏡頭。
+	Project saved to {path}	專案已儲存至 {path}
+	Copy of the project saved to {path}	專案副本已儲存至 {path}
+	Set as Default Transition	設為預設轉場
+	Caption Track	字幕軌

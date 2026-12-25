@@ -6881,3 +6881,7 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrige también la inclinación y la deriva del zoom.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrige el giro de la cámara en conjunto. Bueno para la mayoría de tomas con cámara en mano.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: deforma la imagen para quitar también la vibración por paralaje. El más lento; necesita tomas largas y rastreables.
+	Project saved to {path}	Proyecto guardado en {path}
+	Copy of the project saved to {path}	Copia del proyecto guardada en {path}
+	Set as Default Transition	Establecer como transición predeterminada
+	Caption Track	Pista de subtítulos

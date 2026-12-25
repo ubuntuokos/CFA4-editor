@@ -6819,3 +6819,7 @@ export.summary	Low	తక్కువ
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: వంపును, జూమ్ డ్రిఫ్ట్‌ను కూడా సరిచేస్తుంది.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: కెమెరా మొత్తం తిరగడాన్ని సరిచేస్తుంది. చాలా చేతితో తీసిన షాట్‌లకు మంచిది.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: పారలాక్స్ వణుకును కూడా తొలగించడానికి చిత్రాన్ని వంచుతుంది. అత్యంత నెమ్మది; పొడవైన, ట్రాక్ చేయదగిన షాట్‌లు కావాలి.
+	Project saved to {path}	ప్రాజెక్ట్ {path}లో సేవ్ చేయబడింది
+	Copy of the project saved to {path}	ప్రాజెక్ట్ కాపీ {path}లో సేవ్ చేయబడింది
+	Set as Default Transition	డిఫాల్ట్ ట్రాన్సిషన్‌గా సెట్ చేయండి
+	Caption Track	క్యాప్షన్ ట్రాక్

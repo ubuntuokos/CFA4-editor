@@ -6883,3 +6883,7 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: 傾きとズームのずれも補正します。
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: カメラ全体の回転を補正します。ほとんどの手持ち撮影に適しています。
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: 画像を変形して視差の揺れも除去します。最も遅く、長く追跡しやすい映像が必要です。
+	Project saved to {path}	プロジェクトを {path} に保存しました
+	Copy of the project saved to {path}	プロジェクトのコピーを {path} に保存しました
+	Set as Default Transition	デフォルトのトランジションに設定
+	Caption Track	キャプショントラック

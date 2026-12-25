@@ -441,24 +441,24 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #3215 | gpu: 10-bit video uploads as its codes, with no half-float conversion | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #3232 | ui: Lumetri Scopes computed off the UI thread | C+D | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.21.0 | #3318 | Move the example control port off 9876 and report collisions clearly | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #4763 | Use shared ProRes codec in [upstream] | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #4763 | Use shared ProRes codec in [upstream] | C+D | kihagy: a saját ProRes crate marad (D8) | kézi port | – | – | lezárva |
 | 0.21.0 | #4793 | Properties panel: a text property change applies to every selected text clip (#4625) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #4917 | Pin [upstream]-libs crates to [upstream]-libs main dc6adc3f | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #5090 | Adopt the shared AGENTS.md (RFC-0072) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #5214 | [upstream]: move to [upstream]-libs next (minimal port) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #4917 | Pin [upstream]-libs crates to [upstream]-libs main dc6adc3f | C+D | kihagy: külső könyvtár verzió-rögzítése (D8) | kézi port | – | – | lezárva |
+| 0.21.0 | #5090 | Adopt the shared AGENTS.md (RFC-0072) | C+D | kihagy: upstream szervezeti AGENTS.md | kézi port | – | – | lezárva |
+| 0.21.0 | #5214 | [upstream]: move to [upstream]-libs next (minimal port) | C+D | kihagy: átállás a külső könyvtárra (D8) | kézi port | – | – | lezárva |
 | 0.21.0 | #5350 | ui: rename the Graphics and Titles menu to Graphics | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #1854 | #1540: engine.execute over the control channel never opens a parameter dialog | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #2359 | Add a hex field to colour parameters in Effect Controls | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #2425 | #2421: the layout in use when the app closes comes back at the next launch, saved workspace or not | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #2359 | Add a hex field to colour parameters in Effect Controls | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
+| 0.21.0 | #2425 | #2421: the layout in use when the app closes comes back at the next launch, saved workspace or not | D | már megvan (Qt6): a Qt6 bezáráskor menti, induláskor visszaállítja az elrendezést | kézi port | – | – | lezárva |
 | 0.21.0 | #3077 | Export: play and scrub the selected range before exporting | D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #3218 | ui: playback on a slow source - short queue, newest picture | D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #4578 | #2960: target narrow gaps in context menus | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #4655 | playhead: stepping or an edit-point jump stops playback | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #4760 | Project panel: Reveal in Project brings back a list scrolled sideways | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #4774 | tests: a ruler press while stopped is not counted across the scrub linger | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.21.0 | #4782 | Project panel: Reveal in Project scrolls to the source clip | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #4836 | playhead: stepping or an edit-point jump stops playback | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #4837 | tests: a ruler press while stopped is not counted across the scrub linger | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
+| 0.21.0 | #4655 | playhead: stepping or an edit-point jump stops playback | D | már megvan (Qt6): a lejátszófej-parancsok a Qt6-ban leállítják a lejátszást | kézi port | – | – | lezárva |
+| 0.21.0 | #4760 | Project panel: Reveal in Project brings back a list scrolled sideways | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
+| 0.21.0 | #4774 | tests: a ruler press while stopped is not counted across the scrub linger | D | kihagy: csak upstream egui-teszt | a fájl nincs a CFA4-ben | – | – | lezárva |
+| 0.21.0 | #4782 | Project panel: Reveal in Project scrolls to the source clip | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
+| 0.21.0 | #4836 | playhead: stepping or an edit-point jump stops playback | D | már megvan (Qt6): a lejátszófej-parancsok a Qt6-ban leállítják a lejátszást | kézi port | – | – | lezárva |
+| 0.21.0 | #4837 | tests: a ruler press while stopped is not counted across the scrub linger | D | kihagy: csak upstream egui-teszt | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.21.0 | #1681 | Pin craft-timeline and craft-captions to [upstream]-libs main | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.21.0 | #2577 | CI: prove the GPU tests run on lavapipe; fail when they skip | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.21.0 | #3714 | bs: Add Bosnian (bs) to the interface languages | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
@@ -522,7 +522,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.20.0 | #4243 | media, engine, export, cli: read only regular files, and check before opening | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.20.0 | #4616 | Graphics start: a failed fallback goes back up, and the error lists every mode tried (#2581) | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.20.0 | #4617 | Graphics start: test the mode in a child process first, so a hanging driver moves on or reports (#1061, #2634) | C | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.20.0 | #4560 | #2960: grey out Ripple Delete on a gap a sync-locked clip blocks | C+D | tulajdonosi döntés | tisztán | – | – | tervezett |
+| 0.20.0 | #4560 | #2960: grey out Ripple Delete on a gap a sync-locked clip blocks | C+D | átvesz (motor + Qt6) | tisztán | – | – | folyamatban |
 | 0.20.0 | #4235 | ui: do not size waveform peak buffers from a claimed duration | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.20.0 | #4261 | xtask: bound the parity reference walk and report grouping, and the preview server's threads | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.20.0 | #4585 | Docs: fix Ultra Key article in the monitor eyedropper comment | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
@@ -562,17 +562,17 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.19.0 | #1880 | Naming: Color Grading and Video Scopes for Lumetri; External Video Output | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #1962 | Timeline: box selection and Select All include captions | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #3547 | Enable Feet + Frames (35mm / 16mm) and Frames display formats | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.19.0 | #4093 | New Item and File > New put the item in the open bin | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.19.0 | #4093 | New Item and File > New put the item in the open bin | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #4127 | Lumetri: export a clip's grade as a .cube LUT | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.19.0 | #4307 | New Item and File > New make the item in the open bin | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.19.0 | #4307 | New Item and File > New make the item in the open bin | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #4309 | Lumetri: export a clip's grade as a .cube LUT | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.19.0 | #1400 | #1354: Backspace in Effect Controls removes the selected effect, not the clip | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.19.0 | #4060 | captions: the export dialog lets you choose the caption track | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.19.0 | #4094 | Number fields: no change is applied when a step hits the range limit | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.19.0 | #4220 | captions: the export dialog lets you choose the caption track | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.19.0 | #4306 | Number fields: Up/Down step the value while typing in it | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.19.0 | #4381 | Effect Controls: Scale Width is greyed out while Uniform Scale is on | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.19.0 | #4407 | Effect Controls: Scale Width is greyed out while Uniform Scale is on | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.19.0 | #1400 | #1354: Backspace in Effect Controls removes the selected effect, not the clip | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
+| 0.19.0 | #4060 | captions: the export dialog lets you choose the caption track | D | átvesz (Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
+| 0.19.0 | #4094 | Number fields: no change is applied when a step hits the range limit | D | már megvan (Qt6): a Qt6 számmezője (QDoubleSpinBox) a határon nem jelez változást | kézi port | – | – | lezárva |
+| 0.19.0 | #4220 | captions: the export dialog lets you choose the caption track | D | átvesz (Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
+| 0.19.0 | #4306 | Number fields: Up/Down step the value while typing in it | D | már megvan (Qt6): a Qt6 számmezője gépelés közben is lép a fel/le nyíllal | kézi port | – | – | lezárva |
+| 0.19.0 | #4381 | Effect Controls: Scale Width is greyed out while Uniform Scale is on | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
+| 0.19.0 | #4407 | Effect Controls: Scale Width is greyed out while Uniform Scale is on | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #4541 | Lumetri LUT export: export the clip the panel shows and name what the LUT leaves out | D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #4416 | Release: refresh contributor credits for each release (#4415) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.19.0 | #4420 | [upstream]-web: window.[upstream] takes its request functions from craft-web-api | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
@@ -655,8 +655,8 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #3032 | render, gpu: adjustment layers composited on the GPU | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #3484 | render: turn display-rotated video on the GPU (#3467) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #4010 | Name Apple Intermediate Codec and show why a clip is unreadable (part of #3646) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.18.0 | #4087 | gpu: the off-screen instance reads wgpu's flag variables (#4084) | C+D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.18.0 | #1665 | Projects: Open Project asks to save unsaved changes first | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.18.0 | #4087 | gpu: the off-screen instance reads wgpu's flag variables (#4084) | C+D | kihagy: csak WSL2 / Windows | a fájl nincs a CFA4-ben | – | – | lezárva |
+| 0.18.0 | #1665 | Projects: Open Project asks to save unsaved changes first | D | már megvan (Qt6): a mentetlen változásokra a Qt6 a megnyitás előtt rákérdez (`confirm_unsaved`) | kézi port | – | – | lezárva |
 | 0.18.0 | #3708 | Monitor: full-screen Program monitor cinema mode (#3652) | D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #4234 | About: credits tables fit without side-scrolling and their columns resize | D | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.18.0 | #4356 | Timeline: a dragged transition snaps like a trimmed clip (#4328) | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
@@ -696,11 +696,11 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.17.0 | #3930 | Read decades like 1990s as plural years in TTS normalizer | C | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.17.0 | #3776 | History: each step shows the icon of the tool or command that made it | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.17.0 | #3816 | Export: the time left counts down between batches; the status bar shows it once a second, in place | C+D | tulajdonosi döntés | tisztán | – | – | tervezett |
-| 0.17.0 | #3735 | Effect Controls: double-clicking a property's name resets it | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.17.0 | #3744 | ui: say where the project was saved in the status bar | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.17.0 | #3749 | Focus the Source monitor when a clip is opened in it (#3669) | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.17.0 | #3795 | Play/Stop once per Space press, not on key repeat | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.17.0 | #3897 | ui: media browser test re-maximizes after Shift+O opens Source | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
+| 0.17.0 | #3735 | Effect Controls: double-clicking a property's name resets it | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
+| 0.17.0 | #3744 | ui: say where the project was saved in the status bar | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
+| 0.17.0 | #3749 | Focus the Source monitor when a clip is opened in it (#3669) | D | átvesz (Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
+| 0.17.0 | #3795 | Play/Stop once per Space press, not on key repeat | D | átvesz (Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
+| 0.17.0 | #3897 | ui: media browser test re-maximizes after Shift+O opens Source | D | kihagy: csak upstream egui-teszt | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.17.0 | #3784 | i18n(sv): translate 49 new strings | E | tulajdonosi döntés | – | – | – | tervezett |
 | 0.16.0 | #512 | fix(gpu): the export device avoids Intel's crashing Vulkan driver too | A | átvesz | kézi port | – | – | tervezett |
 | 0.16.0 | #1716 | cfb: reject NUL in entry names, checked sector arithmetic, allocation-free name compare | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
@@ -729,19 +729,19 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #3200 | h264enc: pay back single-pass VBR/CBR overshoot within a short clip | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #3367 | edit: slip on frame-held no-length media has no floor either | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #1435 | Add shared custom colors and complete marker editing | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #3094 | graphics: gradient stops in Properties can carry opacity | C+D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
+| 0.16.0 | #3094 | graphics: gradient stops in Properties can carry opacity | C+D | átvesz (motor + Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
 | 0.16.0 | #3388 | timeline: address review of the Track Select caption move | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #3746 | Integration: backlog round r1 (244 PRs) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #1445 | ui: highlight selected items in the project bin | D | tulajdonosi döntés | tisztán | – | – | tervezett |
-| 0.16.0 | #2443 | [upstream]App::toast is gone; engine toasts reach the status bar | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #3372 | Properties: the arrow keys move the caret in a number field | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #3374 | ui: Thai fallback font for file and clip names | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #3431 | ui(lumetri): a plain click places a point on the curve | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.16.0 | #1445 | ui: highlight selected items in the project bin | D | már megvan (Qt6): a Qt6 natív listája jelöli a kijelölt elemeket | tisztán | – | – | lezárva |
+| 0.16.0 | #2443 | [upstream]App::toast is gone; engine toasts reach the status bar | D | kihagy: egui-belső átrendezés | kézi port | – | – | lezárva |
+| 0.16.0 | #3372 | Properties: the arrow keys move the caret in a number field | D | már megvan (Qt6): a Qt6 szövegmezőjében a nyilak a kurzort mozgatják | kézi port | – | – | lezárva |
+| 0.16.0 | #3374 | ui: Thai fallback font for file and clip names | D | kihagy: a Qt6 a rendszer betűtípus-tartalékát használja | kézi port | – | – | lezárva |
+| 0.16.0 | #3431 | ui(lumetri): a plain click places a point on the curve | D | már megvan (Qt6): a Qt6 görbén az egyszerű kattintás pontot tesz le | kézi port | – | – | lezárva |
 | 0.16.0 | #3563 | timeline: a box selection follows the audio scroll and the scroll its rows were laid out at | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #3573 | effects: add Set as Default Transition to the Effects panel context menu | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #3633 | ui: draw a floating panel's menu in its own window | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.16.0 | #3573 | effects: add Set as Default Transition to the Effects panel context menu | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
+| 0.16.0 | #3633 | ui: draw a floating panel's menu in its own window | D | kihagy: a Qt6 menüi natív ablakok | kézi port | – | – | lezárva |
 | 0.16.0 | #3655 | Select the whole value when a single-line text field gains focus | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.16.0 | #3671 | Source monitor: no Move range hand until both In and Out are set | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.16.0 | #3671 | Source monitor: no Move range hand until both In and Out are set | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.16.0 | #1953 | fix(macos): Edit menu copy and paste go to the graphic text being edited | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.16.0 | #2116 | docs: record the PSD import in the parity doc and gaps | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.16.0 | #2814 | docs(platform): update FFI architecture decision | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |

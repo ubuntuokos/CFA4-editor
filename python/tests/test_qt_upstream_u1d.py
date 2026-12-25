@@ -1,0 +1,148 @@
+"""CFA4-UPSTREAM-SYNC-001 U1, D ports: the Qt6 side of upstream user-interface changes, against the
+real Rust engine (when it is built)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+from test_qt_gui import REAL, app, free_top_level_widgets, no_modal_dialogs, wait_until  # noqa: F401
+
+QtCore = pytest.importorskip("PySide6.QtCore")
+QtTest = pytest.importorskip("PySide6.QtTest")
+QtGui = pytest.importorskip("PySide6.QtGui")
+QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+
+from cfa4_qt.engine import EngineClient
+
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_u1d_effect_controls_and_saving(app: Any, tmp_path: Path) -> None:  # noqa: F811
+    from cfa4_qt.main_window import MainWindow, result_status
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1440, 900)
+    win.show()
+    engine.start()
+    ec = win.effect_controls
+    def shown_effects() -> list[dict[str, Any]]:
+        return list((ec.clip or {}).get("effects") or [])
+
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        assert win.sequence is not None
+        clip = win.sequence["video"][0]["items"][1]
+        win.execute("timeline.select", {"clips": [clip["clip"]]})
+        assert wait_until(app, lambda: ec.clip_id == clip["clip"] and (0, "scale") in ec.rows, 30_000)
+        motion = next(e["index"] for e in shown_effects() if e["effect"] == "motion")
+
+        def param(pid: str) -> dict[str, Any]:
+            e = next(e for e in shown_effects() if e["effect"] == "motion")
+            return next(p for p in e["params"] if p["id"] == pid)
+
+        # Scale Width is greyed out while Uniform Scale is on (upstream #4381)
+        width = ec.rows[(motion, "scale_width")]
+        assert not width.isEnabled()
+        uniform = ec.rows[(motion, "uniform_scale")].editor
+        assert isinstance(uniform, QtWidgets.QCheckBox)
+        uniform.setChecked(False)
+        assert wait_until(app, lambda: width.isEnabled(), 30_000)
+
+        # double-clicking a property's name resets it (upstream #3735)
+        win.execute("effects.setParam", {"clip": clip["clip"], "effect": motion, "param": "scale", "value": 50.0})
+        assert wait_until(app, lambda: param("scale")["value"] == 50.0, 30_000)
+        scale = ec.rows[(motion, "scale")]
+        QtTest.QTest.mouseDClick(scale, QtCore.Qt.MouseButton.LeftButton, pos=scale.label.geometry().center())
+        assert wait_until(app, lambda: param("scale")["value"] == 100.0, 30_000)
+
+        # Clear with an effect selected removes the effect, never the clip (upstream #1400)
+        win.execute("effects.apply", {"effect": "gaussian_blur"})
+        assert wait_until(app, lambda: any(e["effect"] == "gaussian_blur" for e in shown_effects()), 30_000)
+        blur = next(e for e in shown_effects() if e["effect"] == "gaussian_blur")
+        win.execute("effects.select", {"clip": clip["clip"], "effect": blur["index"]})
+        assert wait_until(app, lambda: any(e.get("selected") and e["effect"] == "gaussian_blur"
+                                           for e in shown_effects()), 30_000)
+        win.activateWindow()
+        win.docks["Effect Controls"].raise_()
+        ec.setFocus()
+        assert wait_until(app, ec.has_focus, 10_000)
+        assert ec.clear_selected("edit.clear")
+        assert wait_until(app, lambda: not any(e["effect"] == "gaussian_blur" for e in shown_effects()), 30_000)
+        assert len((win.sequence or {})["video"][0]["items"]) >= 2
+        # only fixed effects left: the key is consumed and nothing is removed
+        assert ec.clear_selected("edit.rippleDelete")
+
+        # saving says where the project went (upstream #3744)
+        saved = tmp_path / "p.cfa4proj"
+        text = result_status("file.saveAs", {"path": str(saved)})
+        assert text is not None and str(saved) in text
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
+def test_time_bar_moves_the_range_only_when_both_marks_are_set(app: Any) -> None:  # noqa: F811
+    from cfa4_qt.panels.time_bar import ScrubBar
+
+    bar = ScrubBar("source")
+    bar.resize(600, 40)
+    bar.start, bar.end, bar.frame = 0, 1000, 10
+    bar.mark_in, bar.mark_out = 200, None
+    xs = range(0, 600, 3)
+    assert not any(bar.range_part(x, 10) == "move" for x in xs)
+    bar.mark_out = 800
+    assert any(bar.range_part(x, 10) == "move" for x in xs)
+
+
+def test_caption_export_offers_the_track_when_there_are_several(app: Any) -> None:  # noqa: F811
+    from cfa4_qt.dialogs import CaptionExportDialog
+
+    one = CaptionExportDialog(None, "srt", [{"id": 5, "label": "C1"}])
+    assert one.track is None and one.chosen_track() is None
+    two = CaptionExportDialog(None, "srt", [{"id": 5, "label": "C1"}, {"id": 6, "label": "C2"}], "C2")
+    assert two.chosen_track() == 6
+
+
+def test_gradient_colour_button_keeps_the_stops_opacity(app: Any) -> None:  # noqa: F811
+    from cfa4_qt.panels.essential_graphics import ColorButton
+
+    stop = ColorButton("graphics.prop.gradient_start", alpha=True)
+    stop.set_color("#ff000080")
+    assert (stop.color, stop.opacity) == ("#ff0000", 128)
+    half = QtGui.QColor(255, 0, 0, 128)
+    assert stop.value_of(half) == "#ff000080"
+    assert ColorButton("graphics.prop.fill_color").value_of(half) == "#ff0000"
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_u1d_new_item_lands_in_the_shown_bin(app: Any, tmp_path: Path) -> None:  # noqa: F811
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        replies: list[Any] = []
+        engine.execute("file.newBin", {"name": "Shots"}, on_reply=lambda r, _b: replies.append(r))
+        assert wait_until(app, lambda: bool(replies), 30_000)
+        bin_id = replies[0]["bin"]
+        view = win.project_panel.main
+        view.navigate(bin_id)
+        assert wait_until(app, lambda: win.project_panel.shown_bin() == bin_id, 30_000)
+        assert win.in_open_bin("file.newBarsAndTone", {}) == {"bin": bin_id}
+        assert win.in_open_bin("file.newBarsAndTone", {"bin": None}) == {"bin": None}
+        assert win.in_open_bin("file.save", {}) == {}
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()

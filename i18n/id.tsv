@@ -6882,3 +6882,7 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: juga memperbaiki kemiringan dan pergeseran zoom.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: memperbaiki putaran kamera secara keseluruhan. Cocok untuk kebanyakan bidikan genggam.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: melengkungkan gambar untuk menghilangkan goyangan paralaks juga. Paling lambat; butuh bidikan panjang yang bisa dilacak.
+	Project saved to {path}	Proyek disimpan ke {path}
+	Copy of the project saved to {path}	Salinan proyek disimpan ke {path}
+	Set as Default Transition	Tetapkan sebagai transisi default
+	Caption Track	Trek takarir
