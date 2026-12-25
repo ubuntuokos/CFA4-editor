@@ -282,6 +282,7 @@ const NOT_CODECS: &[&str] = &[
     "texture-backend",
     "texture-model",
     "texture-host",
+    "texture-nntc",
     "texture-ktx",
     "texture-orch",
     "pack",
