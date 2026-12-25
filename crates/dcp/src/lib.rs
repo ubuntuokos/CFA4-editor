@@ -29,6 +29,7 @@ mod cpl;
 pub mod isdcf;
 pub mod kdb;
 pub mod kdm;
+pub mod kdm_form;
 mod pkl;
 pub mod sha1;
 pub mod subtitle;
