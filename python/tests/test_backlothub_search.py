@@ -84,14 +84,14 @@ def test_the_schema_goes_up_and_down(info: str) -> None:
     eng = make_engine(info.replace("user=postgres", "user=cfa4_test_app"))
     try:
         migrate.upgrade(eng)
-        assert migrate.current(eng) == migrate.head() == "0008"
+        assert migrate.current(eng) == migrate.head() == "0009"
         migrate.downgrade(eng, "0007")
         with eng.connect() as conn:
             assert conn.execute(text("SELECT to_regclass('backlot.saved_search')")).scalar_one() is None
             assert conn.execute(text("SELECT count(*) FROM information_schema.columns WHERE column_name = 'search_vector'")).scalar_one() == 0
             assert conn.execute(text("SELECT count(*) FROM pg_ts_config WHERE cfgname LIKE 'backlot\\_%'")).scalar_one() == 0
         migrate.upgrade(eng)
-        assert migrate.current(eng) == "0008"
+        assert migrate.current(eng) == "0009"
     finally:
         eng.dispose()
 

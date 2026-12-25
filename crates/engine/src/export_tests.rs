@@ -1461,6 +1461,11 @@ fn dcp_subtitle_params() {
     let setting = |s: &Session, p: Value| crate::export_tools::settings_from_params(s, &p, "file.exportMedia").map(|(_, st)| st);
     let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpLanguage": "en-US", "dcpSubtitles": true, "dcpSubtitleLanguage": " hu ", "dcpSubtitleFont": " /fonts/a.otf "})).unwrap();
     assert_eq!((st.dcp_subtitles, st.dcp_subtitle_language.as_str(), st.dcp_subtitle_font.as_str()), (true, "hu", "/fonts/a.otf"));
+    // ISDCF-13: the language versions
+    let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpLanguage": "en-US", "dcpSubtitles": true, "dcpExtraSubtitleLanguages": [" de ", "fr-FR"]}))
+        .unwrap();
+    assert_eq!(st.dcp_extra_subtitle_languages, ["de", "fr-FR"]);
+    assert!(setting(&s, json!({"path": "pkg", "format": "dcp", "dcpExtraSubtitleLanguages": "de"})).is_err());
     // SD-06: the 3D subtitle depth (ST 428-7:2014 Zposition)
     let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpStereo": "sbs", "dcpSubtitles": true, "dcpLanguage": "en-US", "dcpSubtitleDepth": -1.5}))
         .unwrap();
@@ -1858,6 +1863,23 @@ fn the_dvd_subtitle_parameters_are_checked() {
     let (_, set) = run(json!("hu")).unwrap();
     assert!(set.dvd_subtitles && set.dvd_subtitle_language == "hu");
     assert!(run(json!("English")).unwrap_err().to_string().contains("dvdSubtitleLanguage"));
+}
+
+/// CFA4-BLURAY-001 B3: `bdSubtitles` and `bdSubtitleLanguage` reach the settings; a language that
+/// is not three lowercase letters is refused by name.
+#[test]
+fn the_blu_ray_subtitle_parameters_are_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(
+            &s,
+            &json!({"format": "mpeg2", "mpeg2Container": "bdmv", "bdSubtitles": true, "bdSubtitleLanguage": v}),
+            "file.exportMedia",
+        )
+    };
+    let (_, set) = run(json!("hun")).unwrap();
+    assert!(set.bd_subtitles && set.bd_subtitle_language == "hun");
+    assert!(run(json!("hu")).unwrap_err().to_string().contains("bdSubtitleLanguage"));
 }
 
 /// CFA4-NYILT-TITKOSITAS-001 E1b: the password comes from a file, never inline, and is not shown anywhere.

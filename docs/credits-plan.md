@@ -555,6 +555,11 @@ A 2026-12-24-i sorrendmódosítás (C22 → C23 → C21) szerint, egymás utáni
   módosítások nélkül tárolják). Módosítás nélkül a fájl 1. változatú marad, így a régebbi CFA4 is
   megnyitja. Ellenséges bemenet: legfeljebb 4096 módosítás, `MAX_DOC_BYTES`; ismeretlen kulcs vagy
   más fajta réteg kimarad, sérült módosítás hiba, semmi sem kerül az idővonalra.
+- **C22b – a stáblista egy objektumként:** a `graphics.credits.select` a csoport minden oldalát,
+  hátterét és képét kijelöli, így együtt mozgatható, másolható és törölhető (egy-egy visszavonás);
+  a Qt6 idővonalon a stáblista-oldal helyi menüjében *A teljes stáblista kijelölése*. A Credits
+  munkaterület a kijelölt stáblistát mutatja (a `graphics.credits.preview` és `.thumbnail`
+  `clip`-et is elfogad).
 
 ## 5. Sorrend és függőségek
 

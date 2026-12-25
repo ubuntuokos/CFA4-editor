@@ -5,7 +5,7 @@
 > Ha egy terv, PR vagy audit ellentmond ennek a dokumentumnak, ez a dokumentum az irányadó,
 > és az ellentmondást jelezni kell a tulajdonosnak (`ubuntuokos`), nem csendben feloldani.
 
-**Utolsó módosítás:** 2026-12-05 · **Tulajdonos:** ubuntuokos
+**Utolsó módosítás:** 2026-12-24 · **Tulajdonos:** ubuntuokos
 
 ## 1. Mi a CFA4?
 
@@ -123,6 +123,7 @@ További, eddig hiányzó területek:
 - **Publikálás:** kész videó előkészítése és feltöltése videómegosztókra, platformonkénti előbeállításokkal.
 - **Szinkronizálás:** átirat → fordítás → helyi gépi hang vagy saját felvétel → időzítés az eredeti szájmozgáshoz és vágáshoz.
 - **3D animáció:** 3D-s jelenetek, címek és animáció (a pontos mélység külön döntés).
+- **3D karakter-assetek:** importált, csontvázas 3D-modellek beolvasása, ellenőrzése és lejátszása a videóprojektben; karakterszerkesztő, rig/IK, retargeting és mocap nem cél.
 - **Élő adás:** a CFA4 grafikái (stáblista, alsó harmad, címek, szponzorkártya) élő
   műsorban is használhatók: előnézet és program, előre felkészített elemek (cue-k) betöltése,
   indítása (TAKE), léptetése (NEXT) és levétele (OUT), élő adatfrissítés (C10). Amíg a CFA4 élő

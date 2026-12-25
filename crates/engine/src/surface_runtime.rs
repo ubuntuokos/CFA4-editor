@@ -127,6 +127,8 @@ pub struct Runtime {
     /// F1b-C: what was last planned per device, and the counters `surface.state` shows.
     planned: HashMap<String, crate::surface_out::Snapshot>,
     fb_produced: u64,
+    /// F2-A: editing sessions, undo stacks and banks.
+    edit: crate::surface_edit::Editor,
     fb_unsupported: std::collections::BTreeSet<String>,
     /// MG5 context-aware drag: the object under the pointer for the gesture being delivered.
     /// Set and cleared by `gesture_ui` around one delivery. MIDI and HID never read it.
@@ -147,6 +149,7 @@ impl Default for Runtime {
             kernel_dropped: 0,
             planned: HashMap::new(),
             fb_produced: 0,
+            edit: crate::surface_edit::Editor::default(),
             fb_unsupported: std::collections::BTreeSet::new(),
             gesture_target: Value::Null,
             events: Vec::new(),
@@ -155,6 +158,10 @@ impl Default for Runtime {
 }
 
 impl Runtime {
+    pub fn editor(&mut self) -> &mut crate::surface_edit::Editor {
+        &mut self.edit
+    }
+
     pub fn set_gesture_target(&mut self, target: Value) {
         self.gesture_target = target;
     }
@@ -253,6 +260,17 @@ impl Runtime {
             self.learn.conflict = None;
             vec![json!({"event": "surfaceLearn", "state": "pending", "captured": body})]
         }
+    }
+
+    /// A device went away (CFA4-INPUT-ADAPTER-001 G4): drops only its held state, so nothing
+    /// stays pressed and its first input after a reconnect counts; other devices are not touched.
+    pub fn disconnect_device(&mut self, device: &str) {
+        self.triggers.forget(device);
+        self.pickup.retain(|(d, _), _| d != device);
+        self.seq.remove(device);
+        self.planned.remove(device);
+        self.learn.samples.retain(|s| s.device != device);
+        self.events.push(json!({"event": "surfaceDisconnected", "device": device}));
     }
 
     /// One device input. `seq` is the device sequence from the lane (0 if the caller has none).
@@ -813,7 +831,7 @@ pub fn audit(s: &Session) -> Value {
     json!(rows)
 }
 
-fn command_known(id: &str) -> bool {
+pub(crate) fn command_known(id: &str) -> bool {
     if crate::commands::find(id).is_some() || crate::control_surfaces::VALUE_COMMANDS.contains(&id) {
         return true;
     }
@@ -843,7 +861,7 @@ pub fn with<T>(f: impl FnOnce(&mut Runtime) -> T) -> T {
 }
 
 pub fn cmd_learn(s: &mut Session, p: &Value) -> Result<Value> {
-    let prefs = s.prefs.control_surfaces.clone();
+    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
     with(|rt| learn(rt, &prefs, p, Instant::now()))
 }
 
@@ -853,12 +871,12 @@ pub fn cmd_learn_cancel(_s: &mut Session, _p: &Value) -> Result<Value> {
 
 pub fn cmd_learn_confirm(s: &mut Session, p: &Value) -> Result<Value> {
     let accept = p.get("accept").and_then(Value::as_bool).ok_or_else(|| EngineError::Other("invalid_params: `accept` is required".into()))?;
-    let prefs = s.prefs.control_surfaces.clone();
+    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
     with(|rt| learn_confirm(rt, &prefs, accept, Instant::now()))
 }
 
 pub fn cmd_inject(s: &mut Session, p: &Value) -> Result<Value> {
-    let prefs = s.prefs.control_surfaces.clone();
+    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
     let raw = p.get("raw").and_then(Value::as_array).map(|a| a.iter().filter_map(|v| v.as_u64().and_then(|n| u8::try_from(n).ok())).collect::<Vec<_>>());
     if raw.as_deref().is_some_and(cfa4_surface_model::midi::is_timing) {
         let device = p.get("device").and_then(Value::as_str).unwrap_or("");
@@ -1146,5 +1164,44 @@ mod tests {
         let captured = rt.handle(&prefs, "midi:k:p", &note, 3, t0 + Duration::from_millis(10));
         assert_eq!(captured[0]["state"], "capturing");
         assert!(captured.iter().all(|event| event.get("event").and_then(Value::as_str) != Some("surfaceAction")));
+    }
+
+    /// IA-06, IA-07, IA-11: 1000 random press, release and disconnect cycles on three devices
+    /// leave nothing held, and a disconnect touches only its own device.
+    #[test]
+    fn disconnect_releases_only_that_device_over_1000_random_cycles() {
+        let devices = ["midi:a", "hid:0b00:0001:x", "evdev:c"];
+        let mut t = Triggers::default();
+        let mut rt = Runtime::default();
+        let mut model = [false; 3];
+        let mut seed = 0x2545_f491_4f6c_dd1d_u64;
+        for _ in 0..1000 {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            let i = usize::try_from(seed % 3).unwrap();
+            match (seed >> 8) % 3 {
+                0 => {
+                    assert_eq!(t.press(devices[i], &note(true)).is_some(), !model[i], "a press counts exactly when the key is up");
+                    let _ = rt.triggers.press(devices[i], &note(true));
+                    model[i] = true;
+                }
+                1 => {
+                    t.press(devices[i], &note(false));
+                    rt.triggers.press(devices[i], &note(false));
+                    model[i] = false;
+                }
+                _ => {
+                    t.forget(devices[i]);
+                    rt.disconnect_device(devices[i]);
+                    model[i] = false;
+                }
+            }
+        }
+        for d in devices {
+            rt.disconnect_device(d);
+            assert!(rt.triggers.press(d, &note(true)).is_some(), "{d}: a reconnected key works");
+        }
+        assert!(rt.take_events().iter().all(|e| e["event"] == "surfaceDisconnected"));
     }
 }

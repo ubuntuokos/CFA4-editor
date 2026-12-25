@@ -109,7 +109,10 @@ pub(crate) fn describe(s: &Session, clip: ClipId) -> Result<Value> {
                 let name = s.project.item(id).map(|p| p.name.clone());
                 json!({"item": id.0, "name": name, "missing": name.is_none()})
             });
+            let base = it.graphic.as_deref().and_then(|m| m.baseline.iter().find(|b| Some(b.uid) == x.map(|x| x.uid)));
             json!({
+                "generated": base.is_some(),
+                "manual": base.map(|b| crate::graphic_merge::manual_units(b, e)).unwrap_or_default(),
                 "uid": x.map_or(0, |x| x.uid),
                 "layer": i,
                 "effectIndex": ei,
@@ -131,7 +134,8 @@ pub(crate) fn describe(s: &Session, clip: ClipId) -> Result<Value> {
         "duration": it.duration.0,
         "canvas": [w, h],
         "layers": layers,
-        "graphic": it.graphic.as_deref().map(|m| serde_json::to_value(m).unwrap_or_default()),
+        // the baseline is bookkeeping; each layer says what was changed by hand
+        "graphic": it.graphic.as_deref().map(|m| serde_json::to_value(cfa4_project::graphic_design::GraphicMeta { baseline: Vec::new(), ..m.clone() }).unwrap_or_default()),
     });
     let size = serde_json::to_vec(&out).map_or(usize::MAX, |b| b.len());
     if size > MAX_BYTES {

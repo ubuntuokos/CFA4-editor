@@ -128,7 +128,10 @@ fetch dcpomatic https://github.com/cth103/dcpomatic.git 920fb9b04461eb28558407dd
 if [[ ! -d $P/include/fast_float ]]; then
   t fast_float
   fetch fast_float https://github.com/fastfloat/fast_float.git 50a80a73ab2ab256ba1c3bf86923ddd8b4202bc7  # v8.0.2
-  cp -r "$D/fast_float/include/fast_float" "$P/include/"
+  # Copied beside its final place first: a CI cache also keeps an unfinished build.
+  rm -rf "$P/include/fast_float.part"
+  cp -r "$D/fast_float/include/fast_float" "$P/include/fast_float.part"
+  mv "$P/include/fast_float.part" "$P/include/fast_float"
 fi
 
 waf_build() { # dir, extra configure args
@@ -149,7 +152,10 @@ waf_build dcpomatic "$dcpomatic_args"
 
 if [[ ! -x $P/bin/dcpomatic2_openssl ]]; then
   t "build dcpomatic2_openssl"
-  (cd "$D/openssl" && ./Configure no-shared no-tests -fPIC >/dev/null && make -s -j"$J" build_programs >/dev/null && cp apps/openssl "$P/bin/dcpomatic2_openssl")
+  (cd "$D/openssl" && ./Configure no-shared no-tests -fPIC >/dev/null && make -s -j"$J" build_programs >/dev/null)
+  # A half-copied tool would pass the -x test above in the next run, so it gets its name last.
+  cp "$D/openssl/apps/openssl" "$P/bin/dcpomatic2_openssl.part"
+  mv "$P/bin/dcpomatic2_openssl.part" "$P/bin/dcpomatic2_openssl"
 fi
 
 t "check"

@@ -54,6 +54,14 @@ Python checks, as in CI (`cfa4-gate`):
 .venv/bin/python -m pytest -q python/tests --ignore=python/tests/test_qt_gui.py
 ~~~
 
+A cloud session container (Claude Code, [AGENTS.md](../../AGENTS.md) R6.6) starts **without a `.venv`**. Create it
+as above before you run a gate that you will report as evidence. Only the dev-tool tests need no Qt and no
+installed package; they run with `PYTHONPATH=python python3 -m pytest -q python/tests/test_agent_rules_parity.py
+python/tests/test_spec_graph_parity.py python/tests/test_merge_guard.py python/tests/test_branch_owner_guard.py
+python/tests/test_pr_overlap.py` (without `PYTHONPATH=python`, `test_spec_graph_parity` fails with
+`ModuleNotFoundError: cfa4_devtools`). Such a run is a quick check, not the R6.1 gate. The first `cargo` call
+also downloads the toolchain pinned in `rust-toolchain.toml`, so it needs network access and its time is not constant.
+
 ## Developer tools / commands
 
 ~~~bash

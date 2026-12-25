@@ -127,6 +127,8 @@ validity, thumbprints, ST 430-2 problem), whether the signature verifies (`signa
 and why the chain does not keep ST 430-2 6.2 (`chainProblem`). A document whose chain cannot be read gets an
 `error` and no certificates. Whether the root is trusted is not decided (`DCP.SIG.002` is the check).
 
+`dcp.drive.scan {root, image?}` (ISDCF-07) checks a mounted delivery drive against ISDCF Doc 3, schema `cfa4-dcp-drive/1`: the asset maps found by the Doc 3 7.3 algorithm (`maps`), asset map references that leave their directory, files other users cannot read (`findings`, `DRIVE.*`), and with `image` (a disk image or block device, opened read-only) the partition table, file system, inode size and the 2 TB limit. It never writes; the commands that format a drive are only shown (`device.formatCommands`).
+
 Qt6 (DCP-23): after a check the window reads `dcp.package.info` and fills the **Package** (asset map, files with
 their state), **Composition** (reels, assets, markers) and **Security** (signed documents, encrypted assets by
 KeyId) tabs; double-clicking (or Enter on) a finding that names a file or an asset id shows it in the Package tree;

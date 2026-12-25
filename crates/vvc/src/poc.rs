@@ -22,6 +22,11 @@ pub struct PictureOrder {
     pub starts_cvs: bool,
     /// The decoder does not output the picture (a RASL picture of a CRA that starts a sequence).
     pub dropped: bool,
+    /// The picture header may carry `ph_pic_output_flag` (its PPS sets `pps_output_flag_present_flag`
+    /// and the picture is a reference picture), so whether the picture is output is not known
+    /// without decoding it: a decoder may leave it out. Reading the flag needs the whole picture
+    /// header, which depends on tools of the SPS far beyond what this module parses.
+    pub output_uncertain: bool,
 }
 
 /// The picture header fields the order needs, from the first bits of a picture header.
@@ -57,13 +62,40 @@ fn parse_picture_header(r: &mut BitReader<'_>, sps_of_pps: &dyn Fn(u32) -> Optio
     Ok(PicHeader { gdr_or_irap, non_ref, pps_id, lsb, msb_cycle })
 }
 
-/// PPS id → SPS id from the leading fields of a PPS (§ 7.3.2.4).
-fn pps_sps_ids(nal: &[u8]) -> Option<(u32, u32)> {
-    let rbsp = unescape_rbsp(nal.get(2..nal.len().min(2 + 16))?);
+/// What the leading fields of a PPS say (§ 7.3.2.5).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct PpsLead {
+    sps_id: u32,
+    /// `pps_output_flag_present_flag`; `false` when the fields up to it cannot be read.
+    output_flag_present: bool,
+}
+
+/// PPS id and what its leading fields say: `pps_pic_parameter_set_id`, `pps_seq_parameter_set_id`,
+/// the mixed-NAL-type flag, the picture size, the conformance and scaling windows, and then
+/// `pps_output_flag_present_flag`.
+fn pps_lead(nal: &[u8]) -> Option<(u32, PpsLead)> {
+    let rbsp = unescape_rbsp(nal.get(2..nal.len().min(2 + 64))?);
     let mut r = BitReader::new(&rbsp);
     let pps = r.read_bits(6).ok()?;
-    let sps = r.read_bits(4).ok()?;
-    Some((pps, sps))
+    let sps_id = r.read_bits(4).ok()?;
+    let output_flag_present = (|| -> crate::Result<bool> {
+        let _mixed_nalu_types = r.read_flag()?;
+        let _width = r.read_ue()?;
+        let _height = r.read_ue()?;
+        if r.read_flag()? {
+            for _ in 0..4 {
+                r.read_ue()?;
+            }
+        }
+        if r.read_flag()? {
+            for _ in 0..4 {
+                r.read_se()?;
+            }
+        }
+        Ok(r.read_flag()?)
+    })()
+    .unwrap_or(false);
+    Some((pps, PpsLead { sps_id, output_flag_present }))
 }
 
 /// Picture order counts of access units fed one by one (layer 0): the state of
@@ -71,7 +103,7 @@ fn pps_sps_ids(nal: &[u8]) -> Option<(u32, u32)> {
 #[derive(Debug)]
 pub struct PocTracker {
     spses: HashMap<u32, Sps>,
-    ppses: HashMap<u32, u32>,
+    ppses: HashMap<u32, PpsLead>,
     prev_tid0_poc: i64,
     after_eos: bool,
     cvs_starter_is_cra: bool,
@@ -108,14 +140,14 @@ impl PocTracker {
                     }
                 }
                 NalType::Pps => {
-                    if let Some((p, s)) = pps_sps_ids(nal) {
-                        self.ppses.insert(p, s);
+                    if let Some((p, lead)) = pps_lead(nal) {
+                        self.ppses.insert(p, lead);
                     }
                 }
                 NalType::PictureHeader => pending_ph = nal.get(2..nal.len().min(2 + 64)).map(unescape_rbsp),
                 NalType::EndOfSequence => eos = true,
                 t if t.is_vcl() && header.is_none() => {
-                    let lookup = |pps: u32| self.ppses.get(&pps).and_then(|s| self.spses.get(s)).cloned();
+                    let lookup = |pps: u32| self.ppses.get(&pps).and_then(|l| self.spses.get(&l.sps_id)).cloned();
                     let parsed = match pending_ph.take() {
                         Some(ph) => parse_picture_header(&mut BitReader::new(&ph), &lookup),
                         None => {
@@ -139,7 +171,8 @@ impl PocTracker {
             self.after_eos |= eos;
             return None;
         };
-        let Some(sps) = self.ppses.get(&ph.pps_id).and_then(|s| self.spses.get(s)) else {
+        let output_flag_present = self.ppses.get(&ph.pps_id).is_some_and(|l| l.output_flag_present);
+        let Some(sps) = self.ppses.get(&ph.pps_id).and_then(|l| self.spses.get(&l.sps_id)) else {
             self.after_eos |= eos;
             return None;
         };
@@ -173,7 +206,7 @@ impl PocTracker {
         }
         let _ = ph.gdr_or_irap;
         self.after_eos = eos;
-        Some(PictureOrder { poc, starts_cvs, dropped })
+        Some(PictureOrder { poc, starts_cvs, dropped, output_uncertain: output_flag_present && !ph.non_ref && !dropped })
     }
 }
 
@@ -210,6 +243,80 @@ pub fn presentation_order(aus: &[AccessUnit<'_>]) -> Option<Vec<usize>> {
 mod tests {
     use super::*;
     use crate::nal::annexb_access_units;
+
+    /// Bits written most significant first, for hand-made parameter sets.
+    #[derive(Default)]
+    struct Bits(Vec<bool>);
+
+    impl Bits {
+        fn put(&mut self, v: u32, n: u32) {
+            for k in (0..n).rev() {
+                self.0.push(v >> k & 1 == 1);
+            }
+        }
+        fn ue(&mut self, v: u32) {
+            let x = v + 1;
+            let len = 32 - x.leading_zeros();
+            self.put(0, len - 1);
+            self.put(x, len);
+        }
+        fn se(&mut self, v: i32) {
+            self.ue(if v > 0 { 2 * v as u32 - 1 } else { (-2 * v) as u32 });
+        }
+        /// A PPS NAL unit with `rbsp_trailing_bits`.
+        fn pps_nal(mut self) -> Vec<u8> {
+            self.put(1, 1);
+            while !self.0.len().is_multiple_of(8) {
+                self.put(0, 1);
+            }
+            let mut out = vec![0x00, (18 << 3) | 1];
+            out.extend(self.0.chunks(8).map(|c| c.iter().fold(0u8, |a, &b| a << 1 | u8::from(b))));
+            out
+        }
+    }
+
+    fn pps(id: u32, sps: u32, conf_window: bool, scaling_window: bool, output_flag: bool) -> Vec<u8> {
+        let mut b = Bits::default();
+        b.put(id, 6);
+        b.put(sps, 4);
+        b.put(0, 1); // pps_mixed_nalu_types_in_pic_flag
+        b.ue(416);
+        b.ue(240);
+        b.put(u32::from(conf_window), 1);
+        if conf_window {
+            (0..4).for_each(|k| b.ue(k));
+        }
+        b.put(u32::from(scaling_window), 1);
+        if scaling_window {
+            (0..4).for_each(|k| b.se(k - 2));
+        }
+        b.put(u32::from(output_flag), 1);
+        b.put(0b1011, 4); // what follows is not looked at
+        b.pps_nal()
+    }
+
+    #[test]
+    fn the_output_flag_of_a_pps_is_read_behind_the_optional_windows() {
+        for conf in [false, true] {
+            for scaling in [false, true] {
+                for flag in [false, true] {
+                    let nal = pps(5, 2, conf, scaling, flag);
+                    assert_eq!(pps_lead(&nal), Some((5, PpsLead { sps_id: 2, output_flag_present: flag })), "conf {conf} scaling {scaling}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_cut_off_pps_does_not_claim_an_output_flag() {
+        let nal = pps(1, 0, true, true, true);
+        for len in 2..nal.len().min(6) {
+            if let Some((_, lead)) = pps_lead(&nal[..len]) {
+                assert!(!lead.output_flag_present, "{len} bytes");
+            }
+        }
+        assert_eq!(pps_lead(&[0x00]), None);
+    }
 
     #[test]
     fn garbage_has_no_order() {

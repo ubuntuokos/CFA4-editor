@@ -46,6 +46,26 @@ projektre:
 - Ne másold a hash-t szét a projektekben: olvasd a `packaging/ffmpeg-version.env`-ből, vagy a CFA--ffmpeg
   kiadásának `.sha256` fájlából.
 
+## Flatpak és a gyorsítók
+
+(CFA4-FFMPEG-9.1-001 IX/e, R16, D14; csak leírás, kód nincs.)
+
+- A Flatpak kiadási csomagja (`packaging/linux/flatpak/io.github.ubuntuokos.cfa4.bundle.yml`) a tarballból viszi a CFA4
+  FFmpeg-jét (`lib/cfa4/ffmpeg-<verzió>`); a verzió a `packaging/ffmpeg-version.env`-ből jön. A fejlesztői jegyzék
+  (`io.github.ubuntuokos.cfa4.yml`) FFmpeg nélkül épül.
+- **`glslc`:** a Flatpakban nem kell. A SPIR-V a kiadott FFmpeg-buildben már benne van; a `glslc` csak a
+  `scripts/dev/build-ffmpeg.sh` build-eszköze, futáskor nem kell.
+- **AMD AMF:** a Flatpakban nem érhető el és nem csomagolható (az AMD zárt meghajtó-komponense; a CFA4 nem terjeszt
+  zárt részt, R3.4). A Media Backends lapon az állapot „AMF runtime not found”, és a VA-API, a Vulkan vagy a CPU út
+  fut. Ez a tervezett tartalék-viselkedés, nem hiba.
+- **NVIDIA-utak (NVDEC CUDA-tömb, GPU-interop):** Flatpakban nem ígértek. Az `--device=dri` megvan, de a `libcuda` és az
+  NVDEC-könyvtárak az `org.freedesktop.Platform.GL.nvidia-*` kiterjesztésből jönnének, és hogy ez a CUDA-tömb- és
+  interop-próbát átengedi-e, sandboxban nem mértük. A futásidejű próbák (M0, `probe-gpu-interop.sh`) a Flatpakban is
+  lefutnak, és hiba esetén tartalékra váltanak. A tényleges mérés halasztott fizikai teszt:
+  [`development/deferred-physical-tests.md`](development/deferred-physical-tests.md) (Flatpak NVIDIA-kiterjesztéssel).
+- **Szoftverközpont-szövegek:** a metainfóból és a `.desktop` fájlból jönnek (fordításuk a P7 szerinti generált fájlból);
+  gettext-`<translation>` elemet nem adunk meg, mert az alkalmazás a saját `i18n/*.tsv` katalógusait tölti be.
+
 ## Új verzió vagy új build kiadása
 
 1. Előbb a terv: új verzióhoz vagy buildhez a tulajdonos jóváhagyott terve kell
@@ -61,3 +81,21 @@ projektre:
 5. Azonos FFmpeg-verziójú új build (például `ffmpeg-9.1-cfa4-2`) esetén a `fetch-ffmpeg.sh` a már telepített
    `/opt/cfa4/ffmpeg-VERSION`-t elfogadja, és nem tölt le. Az új buildhez töröld a régit
    (`sudo rm -rf /opt/cfa4/ffmpeg-VERSION`), majd futtasd újra a `scripts/dev/fetch-ffmpeg.sh`-t.
+
+## FFmpeg a Flatpak-csomagban (R16, D14)
+
+A kiadási Flatpak (`packaging/linux/flatpak/io.github.ubuntuokos.cfa4.bundle.yml`) a tarballból viszi a CFA4 FFmpeg-et
+(`lib/cfa4/ffmpeg-<verzió>`; a verzió a `packaging/ffmpeg-version.env`-ből jön). A fejlesztői jegyzék
+(`io.github.ubuntuokos.cfa4.yml`) FFmpeg nélkül épül. A sandboxban a hardveres utakról ennyit állítunk:
+
+| Út | Flatpakban | Miért |
+|---|---|---|
+| VA-API, Vulkan, CPU | fut (`--device=dri`) | a GPU-meghajtót az `org.freedesktop.Platform.GL` kiterjesztés adja |
+| AMD AMF (`*_amf`) | **nincs**, a VA-API/Vulkan/CPU tartalék fut | az AMF-runtime (`libamfrt64.so.1`) AMD zárt meghajtó-komponense; a CFA4 nem terjeszt zárt részt (R3.4), ezért nem csomagolható. A Media Backends lapon az AMF állapota „not used”, az okban a runtime neve szerepel |
+| NVIDIA CUDA-tömb, GPU-interop | **nem ígért** | a `libcuda` és az NVDEC-könyvtárak az `org.freedesktop.Platform.GL.nvidia-*` kiterjesztésből jönnének; hogy ez átengedi-e a CUDA-tömb- és interop-próbát, sandboxban nem mértük |
+
+Az NVIDIA-utak futásidejű próbái (CUDA-tömb, GPU-interop M0) a Flatpakban is lefutnak, és hibánál az NVDEC a régi úton
+működik tovább, tehát nincs romlás, csak nincs gyorsítás. A tényleges mérés halasztott fizikai teszt:
+[`deferred-physical-tests.md`](development/deferred-physical-tests.md) (2026-12-24, „Flatpak NVIDIA-kiterjesztéssel”),
+amíg nincs mérés, ez a dokumentum az NVIDIA-utakra nem állít többet. A `glslc` a Flatpakban nem kell: csak a
+`build-ffmpeg.sh` build-eszköze, a Vulkan-shaderek az előre fordított FFmpeg-ben már benne vannak.

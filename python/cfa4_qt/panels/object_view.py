@@ -22,6 +22,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 MAX_OBJECTS = 128
 # Distance of the room's wall from the listener, in the engine's units (half room widths)
@@ -114,7 +115,7 @@ class RoomView(QWidget):
         self.kind = kind
         self.points: list[ObjectPoint] = []
         self.setObjectName(f"objectview.{kind}")
-        self.setMinimumSize(140, 140)
+        self.setMinimumSize(scale.px(140), scale.px(140))
 
     def _map(self, p: ObjectPoint) -> QPointF:
         side = min(self.width(), self.height()) - 16.0

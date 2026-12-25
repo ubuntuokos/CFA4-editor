@@ -49,7 +49,9 @@ class FrameMaps:
         if not isinstance(info, dict):
             return None
         path, offset, size = info.get("path"), info.get("offset"), info.get("len")
-        if not isinstance(path, str) or not all(isinstance(v, int) and not isinstance(v, bool) for v in (offset, size)):
+        if not isinstance(path, str) or not isinstance(offset, int) or not isinstance(size, int):
+            return None
+        if isinstance(offset, bool) or isinstance(size, bool):
             return None
         if not os.path.isabs(path) or not os.path.basename(path).startswith(SHM_PREFIX):
             return None
@@ -185,7 +187,7 @@ class EngineClient(QObject):
     """
 
     started = Signal(object)  # the `hello` reply (object: a dict through QVariantMap loses big ints)
-    event = Signal(object)  # engine notifications (projectChanged, toast, openSequence, ...)
+    engine_event = Signal(object)  # engine notifications (projectChanged, toast, openSequence, ...)
     stopped = Signal(str)  # the process ended; reason
     failure = Signal(str)  # any request error, for the Events panel
     job = Signal(object)  # job id; a reply named a background job (export, preview render): the status bar watches it
@@ -333,6 +335,7 @@ class EngineClient(QObject):
                 return
         # stdout can reach EOF a moment before the process is reaped: wait briefly so the exit
         # status is not lost from the reason the user sees
+        code: int | None
         try:
             code = process.wait(timeout=2)
         except subprocess.TimeoutExpired:
@@ -363,7 +366,7 @@ class EngineClient(QObject):
             self.failure.emit(str(message["__stderr__"]))
             return
         if "event" in message and "id" not in message:
-            self.event.emit(message)
+            self.engine_event.emit(message)
             return
         request_id = message.get("id")
         with self._lock:

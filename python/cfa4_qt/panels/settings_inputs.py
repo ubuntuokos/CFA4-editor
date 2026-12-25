@@ -20,6 +20,7 @@ Object names: ``settings.tablets.page`` / ``settings.midi.page`` (``.list``, ``.
 from __future__ import annotations
 
 import datetime
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -33,6 +34,7 @@ from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, SETTINGS, 
 from .settings_cameras import CAMERAS_PAGE
 from .settings_devices import LOG_LINES
 from .settings_overview import EXTRA_ROWS, Row
+from ..design import scale
 
 TABLETS_PAGE = "tablets"
 MIDI_PAGE = "midi"
@@ -53,6 +55,60 @@ class Tablet:
     buttons: int = 0
     seat: str = ""
     capabilities: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True)
+class SysfsTablet:
+    """A pen tablet the kernel lists in ``/sys/class/input`` (engine ``devices.tablets``, plan D2).
+    What it advertises is the hardware's own claim, never a measured value."""
+
+    sysfs: str
+    name: str
+    vendor_id: int | None
+    product_id: int | None
+    driver: str
+    advertised: frozenset[str]
+
+    @property
+    def usb_id(self) -> str:
+        if self.vendor_id is None or self.product_id is None:
+            return tr("Not available")
+        return f"{self.vendor_id:04x}:{self.product_id:04x}"
+
+
+def _id16(v: Any) -> int | None:
+    return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 0xFFFF else None
+
+
+def sysfs_tablets(reply: Any) -> tuple[list[SysfsTablet], list[str]]:
+    """``devices.tablets``'s answer as ``SysfsTablet``s and notes; anything malformed is left out."""
+    rows = reply.get("devices") if isinstance(reply, dict) else None
+    notes = reply.get("notes") if isinstance(reply, dict) else None
+    out: list[SysfsTablet] = []
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict) or not isinstance(r.get("sysfs"), str):
+            continue
+        adv = r.get("advertised")
+        flags = adv if isinstance(adv, dict) else {}
+        caps = frozenset(k for k, f in (("pressure", "pressure"), ("tilt", "tilt"), ("hover", "distance")) if flags.get(f) is True)
+        name, driver = r.get("name"), r.get("driver")
+        out.append(SysfsTablet(r["sysfs"], name if isinstance(name, str) else "", _id16(r.get("vendorId")), _id16(r.get("productId")),
+                               driver if isinstance(driver, str) else "", caps))
+    return out, [str(n) for n in notes if isinstance(n, str)] if isinstance(notes, list) else []
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def sysfs_match(t: Tablet, found: list[SysfsTablet]) -> SysfsTablet | None:
+    """The kernel entry of a Qt device, when their names agree (one contains the other). Never a guess."""
+    a = _norm(t.name)
+    for f in found:
+        b = _norm(f.name)
+        if a and b and (a in b or b in a):
+            return f
+    return None
 
 
 def tablets() -> list[Tablet]:
@@ -107,8 +163,10 @@ def _link(parent: QWidget, name: str, text: str, go: Callable[[], None]) -> QPus
 
 class TabletPages(QObject):
     def __init__(self, parent: QObject | None, changed: Callable[[str], None], tablets_fn: Callable[[], list[Tablet]] = tablets,
-                 catalog_fn: Callable[[], dict[str, Any]] = drawing_tablet_catalog.load_catalog) -> None:
+                 catalog_fn: Callable[[], dict[str, Any]] = drawing_tablet_catalog.load_catalog, engine: Any = None) -> None:
         super().__init__(parent)
+        self.engine = engine
+        self.sysfs: list[SysfsTablet] = []
         self.changed = changed
         self.tablets_fn = tablets_fn
         self.catalog_fn = catalog_fn
@@ -127,17 +185,45 @@ class TabletPages(QObject):
         else:
             _log(self.log, fmt("{count} tablet device(s) found", count=len(self.tablets)))
         self.changed(TABLETS_PAGE)
+        self._read_sysfs()
+
+    def _read_sysfs(self) -> None:
+        call = getattr(self.engine, "call", None)
+        if call is None:
+            return
+
+        def got(r: Any, _b: Any = None) -> None:
+            self.sysfs, notes = sysfs_tablets(r)
+            for n in notes:
+                _log(self.log, n)
+            _log(self.log, fmt("{count} tablet device(s) found", count=len(self.sysfs)))
+            self.changed(TABLETS_PAGE)
+
+        def failed(m: Any) -> None:
+            self.sysfs = []
+            _log(self.log, fmt("Reading the input devices failed: {error}", error=str(m)))
+            self.changed(TABLETS_PAGE)
+
+        call("devices.tablets", {}, on_reply=got, on_error=failed)
+
+    def _entries(self) -> list[DeviceEntry]:
+        """Qt's tablets first, then the kernel's pen devices Qt does not show (on Wayland a tablet may
+        appear in Qt only after the pen first touches it)."""
+        qt = self.tablets or []
+        out = [DeviceEntry(t.id, t.name, tr(TABLET_KINDS.get(t.kind, t.kind))) for t in qt]
+        matched = {m.sysfs for t in qt if (m := sysfs_match(t, self.sysfs)) is not None}
+        out += [DeviceEntry(f"sysfs:{f.sysfs}", f.name or f.sysfs, tr("Detected by the kernel")) for f in self.sysfs if f.sysfs not in matched]
+        return out
 
     def page(self, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it."), dim=True))
         col.addWidget(_refresh(box, "settings.tablets.refresh", lambda: self.load(TABLETS_PAGE, refresh=True)), 0, Qt.AlignmentFlag.AlignLeft)
         col.addWidget(label(box, tr(TABLETS_TITLE), "settings.tablets.status", bold=True))
-        entries = [DeviceEntry(t.id, t.name, tr(TABLET_KINDS.get(t.kind, t.kind))) for t in self.tablets or []]
-        col.addWidget(DevicePage(box, "settings.tablets.page", entries, lambda k, e, p: self._tab(k, e, p, label),
+        col.addWidget(DevicePage(box, "settings.tablets.page", self._entries(), lambda k, e, p: self._tab(k, e, p, label),
                                  (DETAILS, CAPABILITIES, SETTINGS, DRIVERS, DIAGNOSTICS), self.selected,
                                  lambda i: setattr(self, "selected", i), tr("No drawing tablet found.")))
         return box
@@ -148,14 +234,25 @@ class TabletPages(QObject):
         if key == "drivers":
             return self._drivers(parent, label)
         t = next((x for x in self.tablets or [] if x.id == e.id), None)
-        if t is None:
+        k = next((f for f in self.sysfs if f"sysfs:{f.sysfs}" == e.id), None) if t is None else sysfs_match(t, self.sysfs)
+        if t is None and k is None:
             return label(parent, tr("The device is gone."))
         if key == "details":
-            return rows_widget(parent, [(tr("Name"), t.name), (tr("Type"), tr(TABLET_KINDS.get(t.kind, t.kind))), (tr("Buttons"), str(t.buttons)),
-                                        (tr("System ID"), t.id), (tr("Seat"), t.seat)], "settings.tablets.details")
+            rows = ([(tr("Name"), t.name), (tr("Type"), tr(TABLET_KINDS.get(t.kind, t.kind))), (tr("Buttons"), str(t.buttons)),
+                     (tr("System ID"), t.id), (tr("Seat"), t.seat)] if t is not None else [(tr("Name"), k.name if k else "")])
+            if k is not None:
+                rows += [(tr("USB ID"), k.usb_id), (tr("Kernel driver"), k.driver or tr("Not available"))]
+            return rows_widget(parent, rows, "settings.tablets.details")
         if key == "capabilities":
-            return rows_widget(parent, [(tr(title), tr("Yes") if k in t.capabilities else tr("No")) for k, title in CAPABILITY_TITLES],
-                               "settings.tablets.capabilities")
+            have = t.capabilities if t is not None else (k.advertised if k else frozenset())
+            box = QWidget(parent)
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            if t is None:
+                col.addWidget(label(box, tr("Reported by the hardware, not measured."), dim=True))
+            col.addWidget(rows_widget(box, [(tr(title), tr("Yes") if c in have else tr("No")) for c, title in CAPABILITY_TITLES],
+                                      "settings.tablets.capabilities"))
+            return box
         return label(parent, tr("The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here."), dim=True)
 
 
@@ -290,7 +387,7 @@ class MidiPages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages."), dim=True))
         col.addWidget(_refresh(box, "settings.midi.refresh", lambda: self.load(MIDI_PAGE, refresh=True)), 0, Qt.AlignmentFlag.AlignLeft)
         if self.surfaces is None:

@@ -104,6 +104,7 @@ fn project(layers: &[Arc<VideoFrame>]) -> (Project, cfa4_project::ItemId, Source
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,

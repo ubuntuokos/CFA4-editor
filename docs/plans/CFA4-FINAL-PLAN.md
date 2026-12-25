@@ -1,5 +1,7 @@
 # CFA4-FINAL-PLAN – a négy videó-AI specifikáció egységes, végső terve
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-editor/docs/plans/CFA4-FINAL-PLAN.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-FINAL-PLAN.md); ez a másolat nem érvényes** (a CFA4-Plans a legfrissebben elfogadott; István, 2026-12-25, a Plans #406 átvitel után; CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
 > **Állapot:** **VÉGLEGES (FINAL), JÓVÁHAGYVA: István, 2026-12-05.** A terv összes döntési sora (D-1…D-27, C-1…C-20, S-1…S-12, H-1…H-22, G-1…G-13) ELDÖNTVE. **A jóváhagyás magára a tervre vonatkozik; az F0 indítása külön „F0 mehet” utasítást kér, addig fejlesztés nem indul.** Nem PR, nincs ág, nincs issue, nincs implementáció.
 > **Dátum:** 2026-12-04 · **Nyelv:** magyar · **Szerző:** Claude (projekt-szál)
 > **Egyesíti a négy specifikációt:**
