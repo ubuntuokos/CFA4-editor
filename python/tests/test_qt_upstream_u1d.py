@@ -386,3 +386,18 @@ def test_history_steps_show_the_icon_of_their_command(app: Any) -> None:  # noqa
     # a reply without the command lists (or with short ones) still fills the list
     panel.set_history({"undo": ["A", "B"], "redo": [], "undoCommands": ["timeline.razor"]})
     assert panel.list.count() == 3
+
+
+def test_about_credits_table_fits_without_side_scrolling(app: Any) -> None:  # noqa: F811
+    from cfa4_qt.panels import about
+
+    d = about.AboutDialog("engine", "1")
+    d.show()
+    try:
+        d.show_tab("contributors")
+        d.set_view(table=True)
+        room = d.screen().availableGeometry().width()
+        bar = d.credits_scroll.horizontalScrollBar()
+        assert wait_until(app, lambda: bar.maximum() == 0 or d.width() >= room - 100, 5_000)
+    finally:
+        d.close()

@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QLayoutItem,
     QPushButton,
     QScrollArea,
+    QStyle,
     QStackedWidget,
     QToolButton,
     QVBoxLayout,
@@ -328,6 +329,26 @@ class AboutDialog(QDialog):
                     flow.addWidget(dot)
                 flow.addWidget(_link(c.name(self.names), f"https://github.com/{c.login}", c.summary(), body))
         self.credits_scroll.setWidget(body)
+        self._fit_table(body)
+
+    def _fit_table(self, body: QWidget) -> None:
+        """The credits table is read without side-scrolling (upstream #4234): the window grows to
+        its width, as far as the screen allows."""
+        page = self.credits_scroll.parentWidget()
+        if page is None:
+            return
+        width = scale.px(680)
+        if self.table and body.layout() is not None:
+            bar = self.style().pixelMetric(QStyle.PixelMetric.PM_ScrollBarExtent)
+            lay = page.layout()
+            if lay is None:
+                return
+            margins = lay.contentsMargins()
+            need = body.minimumSizeHint().width() + bar + margins.left() + margins.right() + 2 * self.credits_scroll.frameWidth()
+            screen = self.screen()
+            room = screen.availableGeometry().width() - scale.px(48) if screen is not None else need
+            width = max(width, min(need, room))
+        page.setMinimumWidth(width)
 
     # ----- Models -----
     def _models_page(self) -> QWidget:
