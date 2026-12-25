@@ -5,7 +5,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use cfa4_texture_backend::{CompressionBackend, EncodeRequest};
+use cfa4_texture_backend::{CompressionBackend, DecodeRequest, EncodeRequest};
 use cfa4_texture_host::Worker;
 use cfa4_texture_model::Manifest;
 use cfa4_texture_nntc::NntcBackend;
@@ -113,10 +113,20 @@ fn run(backend: &NntcBackend, name: &str) -> Option<String> {
     };
     let report = backend.validate(&out.manifest, &out.payload).unwrap();
     assert!(report.payload_hash_ok && report.decodes, "{:?}", report.notes);
+    // P4-3: the CPU reference decode of the real payload (checked against the donor's own reconstruction in the PR report)
+    let decoded = root.join("decoded");
+    fs::create_dir_all(&decoded).unwrap();
+    backend.decode(&DecodeRequest { manifest: out.manifest.clone(), payload: out.payload.clone(), staging_dir: decoded.clone() }).unwrap();
+    let mut ppm_hash = String::new();
+    for n in 0..2 {
+        let ppm = fs::read(decoded.join(format!("nntc_decoded_t{n}.ppm"))).unwrap();
+        assert_eq!(ppm.len(), "P6\n64 64\n255\n".len() + 64 * 64 * 3);
+        ppm_hash.push_str(&hex(&ppm)[..12]);
+    }
     let sizes: Vec<u64> =
         out.manifest.textures.iter().map(|t| fs::metadata(staging.join(Path::new(&t.payload_uri).file_name().unwrap())).unwrap().len()).collect();
     let _ = fs::remove_dir_all(&root);
-    Some(format!("{} {sizes:?} {}", out.manifest.backend_version, out.manifest.textures[0].payload_hash))
+    Some(format!("{} {sizes:?} {} {ppm_hash}", out.manifest.backend_version, out.manifest.textures[0].payload_hash))
 }
 
 #[test]
