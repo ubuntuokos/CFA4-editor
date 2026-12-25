@@ -6994,3 +6994,17 @@ export.summary	Low	lav
 	Check error	Fejl i kontrollen
 	The report was saved.	Rapporten blev gemt.
 	Bank {bank} of {banks}	Bank {bank} af {banks}
+	This codec cannot go into the chosen container.	Denne codec kan ikke lægges i den valgte container.
+	This container is not supported for copying.	Denne container understøttes ikke til kopiering.
+	This cut point cannot be copied without re-encoding.	Dette klippepunkt kan ikke kopieres uden omkodning.
+	The settings do not match the source.	Indstillingerne passer ikke til kilden.
+	The source has invalid timestamps.	Kilden har ugyldige tidsstempler.
+	This stream format cannot be copied unchanged.	Dette strømformat kan ikke kopieres uændret.
+	A bit-exact copy would need a change to the stream data.	En bitnøjagtig kopi ville kræve en ændring af strømdataene.
+	This change is not allowed in this copy mode.	Denne ændring er ikke tilladt i denne kopieringstilstand.
+	The bit-exact copy failed its check.	Den bitnøjagtige kopi bestod ikke kontrollen.
+	The compatible copy failed its check.	Den kompatible kopi bestod ikke kontrollen.
+	The source file changed during the copy.	Kildefilen blev ændret under kopieringen.
+	Reading or writing the file failed.	Læsning eller skrivning af filen mislykkedes.
+	Copy cancelled.	Kopiering annulleret.
+	The output file could not be written safely.	Outputfilen kunne ikke skrives sikkert.

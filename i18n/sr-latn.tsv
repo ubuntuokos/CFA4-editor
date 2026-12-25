@@ -6994,3 +6994,17 @@ export.summary	Low	nizak
 	Check error	Greška pri proveri
 	The report was saved.	Izveštaj je sačuvan.
 	Bank {bank} of {banks}	Banka {bank} od {banks}
+	This codec cannot go into the chosen container.	Ovaj kodek ne može u izabrani kontejner.
+	This container is not supported for copying.	Ovaj kontejner nije podržan za kopiranje.
+	This cut point cannot be copied without re-encoding.	Ova tačka reza ne može se kopirati bez ponovnog kodiranja.
+	The settings do not match the source.	Podešavanja se ne poklapaju sa izvorom.
+	The source has invalid timestamps.	Izvor ima nevažeće vremenske oznake.
+	This stream format cannot be copied unchanged.	Ovaj format toka ne može se kopirati nepromenjen.
+	A bit-exact copy would need a change to the stream data.	Kopija bit po bit zahtevala bi promenu podataka toka.
+	This change is not allowed in this copy mode.	Ova promena nije dozvoljena u ovom režimu kopiranja.
+	The bit-exact copy failed its check.	Kopija bit po bit nije prošla proveru.
+	The compatible copy failed its check.	Kompatibilna kopija nije prošla proveru.
+	The source file changed during the copy.	Izvorna datoteka se promenila tokom kopiranja.
+	Reading or writing the file failed.	Čitanje ili pisanje datoteke nije uspelo.
+	Copy cancelled.	Kopiranje je otkazano.
+	The output file could not be written safely.	Izlazna datoteka nije mogla biti bezbedno zapisana.

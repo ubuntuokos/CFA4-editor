@@ -7002,3 +7002,17 @@
 	Check error	Error de comprobación
 	The report was saved.	El informe se ha guardado.
 	Bank {bank} of {banks}	Banco {bank} de {banks}
+	This codec cannot go into the chosen container.	Este códec no puede ir en el contenedor elegido.
+	This container is not supported for copying.	Este contenedor no se admite para copiar.
+	This cut point cannot be copied without re-encoding.	Este punto de corte no se puede copiar sin recodificar.
+	The settings do not match the source.	Los ajustes no coinciden con el origen.
+	The source has invalid timestamps.	El origen tiene marcas de tiempo no válidas.
+	This stream format cannot be copied unchanged.	Este formato de flujo no se puede copiar sin cambios.
+	A bit-exact copy would need a change to the stream data.	Una copia idéntica bit a bit exigiría cambiar los datos del flujo.
+	This change is not allowed in this copy mode.	Este cambio no está permitido en este modo de copia.
+	The bit-exact copy failed its check.	La copia idéntica bit a bit no superó su comprobación.
+	The compatible copy failed its check.	La copia compatible no superó su comprobación.
+	The source file changed during the copy.	El archivo de origen cambió durante la copia.
+	Reading or writing the file failed.	Falló la lectura o escritura del archivo.
+	Copy cancelled.	Copia cancelada.
+	The output file could not be written safely.	No se pudo escribir el archivo de salida de forma segura.

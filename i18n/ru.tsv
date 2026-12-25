@@ -6975,3 +6975,17 @@
 	Check error	Ошибка проверки
 	The report was saved.	Отчёт сохранён.
 	Bank {bank} of {banks}	Банк {bank} из {banks}
+	This codec cannot go into the chosen container.	Этот кодек нельзя поместить в выбранный контейнер.
+	This container is not supported for copying.	Этот контейнер не поддерживается для копирования.
+	This cut point cannot be copied without re-encoding.	Эту точку разреза нельзя скопировать без перекодирования.
+	The settings do not match the source.	Параметры не совпадают с источником.
+	The source has invalid timestamps.	В источнике недопустимые метки времени.
+	This stream format cannot be copied unchanged.	Этот формат потока нельзя скопировать без изменений.
+	A bit-exact copy would need a change to the stream data.	Для побитно точной копии пришлось бы изменить данные потока.
+	This change is not allowed in this copy mode.	Это изменение не разрешено в этом режиме копирования.
+	The bit-exact copy failed its check.	Побитно точная копия не прошла проверку.
+	The compatible copy failed its check.	Совместимая копия не прошла проверку.
+	The source file changed during the copy.	Исходный файл изменился во время копирования.
+	Reading or writing the file failed.	Не удалось прочитать или записать файл.
+	Copy cancelled.	Копирование отменено.
+	The output file could not be written safely.	Не удалось безопасно записать выходной файл.

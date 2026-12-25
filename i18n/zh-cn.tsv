@@ -6972,3 +6972,17 @@
 	Check error	检查错误
 	The report was saved.	报告已保存。
 	Bank {bank} of {banks}	第 {bank} 组，共 {banks} 组
+	This codec cannot go into the chosen container.	此编解码器无法放入所选容器。
+	This container is not supported for copying.	此容器不支持复制。
+	This cut point cannot be copied without re-encoding.	此剪辑点无法在不重新编码的情况下复制。
+	The settings do not match the source.	设置与源不匹配。
+	The source has invalid timestamps.	源的时间戳无效。
+	This stream format cannot be copied unchanged.	此流格式无法原样复制。
+	A bit-exact copy would need a change to the stream data.	按位一致的复制需要更改流数据。
+	This change is not allowed in this copy mode.	此更改在当前复制模式下不被允许。
+	The bit-exact copy failed its check.	按位一致的复制未通过检查。
+	The compatible copy failed its check.	兼容复制未通过检查。
+	The source file changed during the copy.	复制期间源文件发生了变化。
+	Reading or writing the file failed.	读取或写入文件失败。
+	Copy cancelled.	复制已取消。
+	The output file could not be written safely.	无法安全写入输出文件。

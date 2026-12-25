@@ -6994,3 +6994,17 @@ export.summary	Low	låg
 	Check error	Kontrollfel
 	The report was saved.	Rapporten har sparats.
 	Bank {bank} of {banks}	Bank {bank} av {banks}
+	This codec cannot go into the chosen container.	Den här kodeken kan inte läggas i den valda behållaren.
+	This container is not supported for copying.	Den här behållaren stöds inte för kopiering.
+	This cut point cannot be copied without re-encoding.	Den här klippunkten kan inte kopieras utan omkodning.
+	The settings do not match the source.	Inställningarna stämmer inte med källan.
+	The source has invalid timestamps.	Källan har ogiltiga tidsstämplar.
+	This stream format cannot be copied unchanged.	Det här strömformatet kan inte kopieras oförändrat.
+	A bit-exact copy would need a change to the stream data.	En bitexakt kopia skulle kräva en ändring av strömdata.
+	This change is not allowed in this copy mode.	Den här ändringen är inte tillåten i det här kopieringsläget.
+	The bit-exact copy failed its check.	Den bitexakta kopian klarade inte kontrollen.
+	The compatible copy failed its check.	Den kompatibla kopian klarade inte kontrollen.
+	The source file changed during the copy.	Källfilen ändrades under kopieringen.
+	Reading or writing the file failed.	Det gick inte att läsa eller skriva filen.
+	Copy cancelled.	Kopieringen avbröts.
+	The output file could not be written safely.	Utdatafilen kunde inte skrivas säkert.

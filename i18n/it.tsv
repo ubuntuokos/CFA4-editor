@@ -6992,3 +6992,17 @@
 	Check error	Errore di controllo
 	The report was saved.	Il rapporto è stato salvato.
 	Bank {bank} of {banks}	Banco {bank} di {banks}
+	This codec cannot go into the chosen container.	Questo codec non può andare nel contenitore scelto.
+	This container is not supported for copying.	Questo contenitore non è supportato per la copia.
+	This cut point cannot be copied without re-encoding.	Questo punto di taglio non può essere copiato senza ricodifica.
+	The settings do not match the source.	Le impostazioni non corrispondono alla sorgente.
+	The source has invalid timestamps.	La sorgente ha timestamp non validi.
+	This stream format cannot be copied unchanged.	Questo formato di flusso non può essere copiato senza modifiche.
+	A bit-exact copy would need a change to the stream data.	Una copia identica bit per bit richiederebbe di modificare i dati del flusso.
+	This change is not allowed in this copy mode.	Questa modifica non è consentita in questa modalità di copia.
+	The bit-exact copy failed its check.	La copia identica bit per bit non ha superato il controllo.
+	The compatible copy failed its check.	La copia compatibile non ha superato il controllo.
+	The source file changed during the copy.	Il file sorgente è cambiato durante la copia.
+	Reading or writing the file failed.	Lettura o scrittura del file non riuscita.
+	Copy cancelled.	Copia annullata.
+	The output file could not be written safely.	Impossibile scrivere il file di output in modo sicuro.

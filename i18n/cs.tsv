@@ -6992,3 +6992,17 @@ export.summary	Low	nízká
 	Check error	Chyba kontroly
 	The report was saved.	Zpráva byla uložena.
 	Bank {bank} of {banks}	Banka {bank} z {banks}
+	This codec cannot go into the chosen container.	Tento kodek nelze vložit do zvoleného kontejneru.
+	This container is not supported for copying.	Tento kontejner není pro kopírování podporován.
+	This cut point cannot be copied without re-encoding.	Tento střihový bod nelze zkopírovat bez překódování.
+	The settings do not match the source.	Nastavení neodpovídá zdroji.
+	The source has invalid timestamps.	Zdroj má neplatné časové značky.
+	This stream format cannot be copied unchanged.	Tento formát proudu nelze zkopírovat beze změny.
+	A bit-exact copy would need a change to the stream data.	Bitově přesná kopie by vyžadovala změnu dat proudu.
+	This change is not allowed in this copy mode.	Tato změna není v tomto režimu kopírování povolena.
+	The bit-exact copy failed its check.	Bitově přesná kopie neprošla kontrolou.
+	The compatible copy failed its check.	Kompatibilní kopie neprošla kontrolou.
+	The source file changed during the copy.	Zdrojový soubor se během kopírování změnil.
+	Reading or writing the file failed.	Čtení nebo zápis souboru se nezdařil.
+	Copy cancelled.	Kopírování zrušeno.
+	The output file could not be written safely.	Výstupní soubor se nepodařilo bezpečně zapsat.

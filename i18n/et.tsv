@@ -6994,3 +6994,17 @@ export.summary	Low	madal
 	Check error	Kontrolli viga
 	The report was saved.	Aruanne salvestati.
 	Bank {bank} of {banks}	Pank {bank} / {banks}
+	This codec cannot go into the chosen container.	Seda koodekit ei saa valitud konteinerisse panna.
+	This container is not supported for copying.	Seda konteinerit ei toetata kopeerimiseks.
+	This cut point cannot be copied without re-encoding.	Seda lõikepunkti ei saa ilma ümberkodeerimiseta kopeerida.
+	The settings do not match the source.	Seaded ei vasta allikale.
+	The source has invalid timestamps.	Allika ajatemplid on kehtetud.
+	This stream format cannot be copied unchanged.	Seda voovormingut ei saa muutmata kujul kopeerida.
+	A bit-exact copy would need a change to the stream data.	Bititäpne koopia nõuaks voo andmete muutmist.
+	This change is not allowed in this copy mode.	See muudatus pole selles kopeerimisrežiimis lubatud.
+	The bit-exact copy failed its check.	Bititäpne koopia ei läbinud kontrolli.
+	The compatible copy failed its check.	Ühilduv koopia ei läbinud kontrolli.
+	The source file changed during the copy.	Lähtefail muutus kopeerimise ajal.
+	Reading or writing the file failed.	Faili lugemine või kirjutamine ebaõnnestus.
+	Copy cancelled.	Kopeerimine tühistati.
+	The output file could not be written safely.	Väljundfaili ei õnnestunud turvaliselt kirjutada.

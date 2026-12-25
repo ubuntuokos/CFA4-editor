@@ -6995,3 +6995,17 @@ export.summary	Low	žema
 	Check error	Patikros klaida
 	The report was saved.	Ataskaita įrašyta.
 	Bank {bank} of {banks}	Bankas {bank} iš {banks}
+	This codec cannot go into the chosen container.	Šio kodeko negalima įdėti į pasirinktą konteinerį.
+	This container is not supported for copying.	Šis konteineris kopijuojant nepalaikomas.
+	This cut point cannot be copied without re-encoding.	Šio kirpimo taško negalima nukopijuoti be perkodavimo.
+	The settings do not match the source.	Nustatymai neatitinka šaltinio.
+	The source has invalid timestamps.	Šaltinio laiko žymos netinkamos.
+	This stream format cannot be copied unchanged.	Šio srauto formato negalima nukopijuoti nepakeisto.
+	A bit-exact copy would need a change to the stream data.	Bitas į bitą identiškai kopijai reikėtų pakeisti srauto duomenis.
+	This change is not allowed in this copy mode.	Šio pakeitimo šiuo kopijavimo režimu daryti negalima.
+	The bit-exact copy failed its check.	Bitas į bitą identiška kopija neišlaikė patikros.
+	The compatible copy failed its check.	Suderinama kopija neišlaikė patikros.
+	The source file changed during the copy.	Šaltinio failas kopijavimo metu pasikeitė.
+	Reading or writing the file failed.	Nepavyko perskaityti ar įrašyti failo.
+	Copy cancelled.	Kopijavimas atšauktas.
+	The output file could not be written safely.	Išvesties failo nepavyko saugiai įrašyti.

@@ -7001,3 +7001,17 @@
 	Check error	検証エラー
 	The report was saved.	レポートを保存しました。
 	Bank {bank} of {banks}	バンク {bank} / {banks}
+	This codec cannot go into the chosen container.	このコーデックは選択したコンテナに入れられません。
+	This container is not supported for copying.	このコンテナはコピーに対応していません。
+	This cut point cannot be copied without re-encoding.	このカット点は再エンコードなしではコピーできません。
+	The settings do not match the source.	設定がソースと一致しません。
+	The source has invalid timestamps.	ソースのタイムスタンプが無効です。
+	This stream format cannot be copied unchanged.	このストリーム形式は変更なしではコピーできません。
+	A bit-exact copy would need a change to the stream data.	ビット単位で同一のコピーには、ストリームデータの変更が必要です。
+	This change is not allowed in this copy mode.	この変更はこのコピーモードでは許可されていません。
+	The bit-exact copy failed its check.	ビット単位で同一のコピーは検査に合格しませんでした。
+	The compatible copy failed its check.	互換コピーは検査に合格しませんでした。
+	The source file changed during the copy.	コピー中にソースファイルが変更されました。
+	Reading or writing the file failed.	ファイルの読み込みまたは書き込みに失敗しました。
+	Copy cancelled.	コピーを取り消しました。
+	The output file could not be written safely.	出力ファイルを安全に書き込めませんでした。
