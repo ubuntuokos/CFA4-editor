@@ -7022,3 +7022,8 @@ export.summary	Low	låg
 	MCA / MGA Labels	MCA / MGA Etiketter
 	MCA / MGA Labels…	MCA / MGA Etiketter…
 	Labels:	Etiketter:
+	ST 2046-1 Safe Areas	ST 2046-1 Säkra områden
+	Safe Area Preset:	Förinställning för säkert område:
+	3-D Camera	3D-kamera
+	Field of View	Synfält
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: följer kamerans verkliga 3D-bana, så att bilder med djup och rörlig kamera förblir naturliga. Kräver en kamera som verkligen rör sig; annars används Subspace Warp.

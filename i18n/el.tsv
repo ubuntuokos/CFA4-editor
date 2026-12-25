@@ -7022,3 +7022,8 @@ export.summary	Low	χαμηλή
 	MCA / MGA Labels	MCA / MGA Ετικέτες
 	MCA / MGA Labels…	MCA / MGA Ετικέτες…
 	Labels:	Ετικέτες:
+	ST 2046-1 Safe Areas	ST 2046-1 Ασφαλείς περιοχές
+	Safe Area Preset:	Προεπιλογή ασφαλούς περιοχής:
+	3-D Camera	Κάμερα 3D
+	Field of View	Οπτικό πεδίο
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Κάμερα 3D: ακολουθεί την πραγματική τρισδιάστατη πορεία της κάμερας, ώστε τα πλάνα με βάθος και κινούμενη κάμερα να μένουν φυσικά. Χρειάζεται κάμερα που κινείται πραγματικά· αλλιώς χρησιμοποιεί το Subspace Warp.

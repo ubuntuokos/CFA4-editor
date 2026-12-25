@@ -7020,3 +7020,8 @@ export.summary	Low	nízká
 	MCA / MGA Labels	MCA / MGA Štítky
 	MCA / MGA Labels…	MCA / MGA Štítky…
 	Labels:	Štítky:
+	ST 2046-1 Safe Areas	ST 2046-1 Bezpečné oblasti
+	Safe Area Preset:	Předvolba bezpečné oblasti:
+	3-D Camera	3D kamera
+	Field of View	Zorné pole
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: sleduje skutečnou 3D dráhu kamery, takže záběry s hloubkou a pohybující se kamerou zůstanou přirozené. Vyžaduje kameru, která se opravdu pohybuje; jinak použije Subspace Warp.

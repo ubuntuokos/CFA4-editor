@@ -7041,3 +7041,8 @@
 	MCA / MGA Labels	MCA / MGA Kennzeichnungen
 	MCA / MGA Labels…	MCA / MGA Kennzeichnungen…
 	Labels:	Kennzeichnungen:
+	ST 2046-1 Safe Areas	ST 2046-1 Sicherheitsbereiche
+	Safe Area Preset:	Voreinstellung für Sicherheitsbereiche:
+	3-D Camera	3D-Kamera
+	Field of View	Sichtfeld
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-Kamera: folgt dem echten 3D-Kamerapfad, sodass Aufnahmen mit Tiefe und bewegter Kamera natürlich bleiben. Braucht eine Kamera, die sich wirklich bewegt; sonst wird Subspace Warp verwendet.
