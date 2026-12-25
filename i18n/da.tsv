@@ -6965,3 +6965,8 @@ export.summary	Low	lav
 	Kernel driver	Kernedriver
 	Reported by the hardware, not measured.	Rapporteret af hardwaren, ikke målt.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	En krypteret Interop-komposition har sine undertekster i klartekst, fordi Interop-undertekster ikke kan krypteres (ISDCF Doc 14)
+	TLX Inspector	TLX-inspektør
+	TLX Inspector…	TLX-inspektør…
+	Inspect	Undersøg
+	Items:	Elementer:
+	Profiles:	Profiler:

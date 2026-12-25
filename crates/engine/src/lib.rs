@@ -67,6 +67,7 @@ pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_merge;
 pub mod particle_emitter;
+mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
 mod graphic_frames;
 pub mod graphic_templates;
