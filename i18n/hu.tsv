@@ -7271,3 +7271,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	MCA / MGA Labels	MCA / MGA Címkék
 	MCA / MGA Labels…	MCA / MGA Címkék…
 	Labels:	Címkék:
+	HEVC 1080p Full HD	HEVC 1080p Full HD
+	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
+	AV1 1080p Full HD	AV1 1080p Full HD
+	AV1 2160p 4K Ultra HD	AV1 2160p 4K Ultra HD
+	iPhone and iPad 1080p HEVC	iPhone és iPad 1080p HEVC
+	Archive HEVC High Quality	Archív HEVC, magas minőség
+	Archive AV1 High Quality	Archív AV1, magas minőség
+	Archive	Archívum
+	H.265 (HEVC) 1920×1080, VBR 1 pass, 8 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080, VBR, 1 menet, 8 Mbps cél, AAC 320 kbps
+	H.265 (HEVC) 3840×2160, VBR 1 pass, 24 Mbps target, AAC 320 kbps	H.265 (HEVC) 3840×2160, VBR, 1 menet, 24 Mbps cél, AAC 320 kbps
+	AV1 1920×1080, VBR 1 pass, 6 Mbps target, AAC 320 kbps	AV1 1920×1080, VBR, 1 menet, 6 Mbps cél, AAC 320 kbps
+	AV1 3840×2160, VBR 1 pass, 18 Mbps target, AAC 320 kbps	AV1 3840×2160, VBR, 1 menet, 18 Mbps cél, AAC 320 kbps
+	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 MP4-ben Apple-eszközökhöz, VBR, 1 menet, 10 Mbps cél, AAC 320 kbps
+	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) a sorozat képméretén és képsebességén, állandó minőség (CRF 18), AAC 320 kbps
+	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 a sorozat képméretén és képsebességén, állandó minőség (CRF 24), AAC 320 kbps
