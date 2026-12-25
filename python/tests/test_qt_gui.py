@@ -7747,6 +7747,17 @@ def test_menu_dialogs_as_egui(app):
     assert general["titleSafe"] == [15.0, 20.0] and general["audioDisplay"] == "milliseconds" and general["renderer"] == "R1"
     assert scratch["videoPreviews"] is None
     assert wait_until(app, lambda: closed(d), 5000)
+    # the safe area preset: ST 2046-1 sets the title margins 10 % and the action margins 7 % (it starts as Custom)
+    d = MenuDialog(None, state, run)
+    d.show()
+    preset = child(d, "projectSettings.safePreset", QtWidgets.QComboBox)
+    assert preset.currentData() == "custom"
+    preset.setCurrentIndex(preset.findData("st2046"))
+    preset.activated.emit(preset.currentIndex())
+    assert child(d, "projectSettings.actionSafe.vertical", QtWidgets.QDoubleSpinBox).value() == 7.0
+    child(d, "projectSettings.ok", QtWidgets.QPushButton).click()
+    assert sent[-2][1]["titleSafe"] == [10.0, 10.0] and sent[-2][1]["actionSafe"] == [7.0, 7.0]
+    assert wait_until(app, lambda: closed(d), 5000)
     n = len(sent)
     d = MenuDialog(None, state, run)
     d.set_tab("ingest")
@@ -10451,11 +10462,11 @@ def test_program_monitor_controls_as_egui(app, tmp_path: Path, monkeypatch):
         # the wrench menu, as egui's
         mon._fill_wrench_menu()
         names = {a.objectName() for a in mon.wrench.menu().actions()}
-        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.showTransport", "program.settings.loop"} <= names
+        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.st2046SafeAreas", "program.settings.showTransport", "program.settings.loop"} <= names
         # the View menu acts on the focused monitor
         view_menu = next(a.menu() for a in win.menuBar().actions() if a.menu() and a.menu().objectName() == "menu.View")
         titles = [a.text() for a in view_menu.actions()]
-        assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles
+        assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles and "ST 2046-1 Safe Areas" in titles
         # the transport row: egui's buttons, Loop only from the Button Editor
         shown = [d.command for d in mon.transport.shown()]
         assert shown == [d.command for d in PROGRAM_BUTTONS if d.command != "playback.loop"]

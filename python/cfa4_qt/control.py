@@ -785,6 +785,9 @@ class ControlServer(QObject):
         safe = p.get("safeMargins")
         if isinstance(safe, bool):
             win.monitor.set_view(safe_margins=safe)
+        st2046 = p.get("st2046SafeAreas")
+        if isinstance(st2046, bool):
+            win.monitor.set_view(st2046_safe=st2046)
         mode = p.get("mode")
         if mode is not None:
             if not isinstance(mode, str):
