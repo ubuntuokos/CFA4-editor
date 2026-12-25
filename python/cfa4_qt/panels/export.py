@@ -12,11 +12,12 @@ from __future__ import annotations
 import copy
 import os
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from PySide6.QtCore import QObject, QRect, Qt, QTimer, Signal
-from PySide6.QtGui import QImage
+from PySide6.QtGui import QHideEvent, QImage
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -428,6 +429,7 @@ class ExportDialog(QDialog):
         self.dvd_subtitle_language.setObjectName("export.dvdSubtitleLanguage")
         self.dvd_subtitle_language.setPlaceholderText(tr("Subtitle language (en)"))
         self.dvd_subtitle_language.setMaxLength(2)
+        w: QWidget
         for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters, self.dvd_subtitles, self.dvd_subtitle_language):
             w.setEnabled(False)
         # a single-file export can be protected with a password (never part of params())
@@ -557,9 +559,9 @@ class ExportDialog(QDialog):
 
         self.width_spin = QSpinBox(self)
         self.height_spin = QSpinBox(self)
-        for spin, name in ((self.width_spin, "width"), (self.height_spin, "height")):
-            spin.setObjectName(f"export.video.{name}")
-            spin.setRange(0, 16384)
+        for size_spin, name in ((self.width_spin, "width"), (self.height_spin, "height")):
+            size_spin.setObjectName(f"export.video.{name}")
+            size_spin.setRange(0, 16384)
             spin.setSpecialValueText(tr("Match sequence"))
         # egui's Frame Size row: Match Source, else the width × height (the sequence's when turned off)
         self.match_size = QCheckBox(tr("Match Source"), self)
@@ -885,8 +887,10 @@ class ExportDialog(QDialog):
             b.setObjectName(f"export.queue.{name}")
             b.clicked.connect(slot)
             queue_buttons.addWidget(b, n_button // 4, n_button % 4)
-            if name in ("up", "down"):
-                setattr(self, f"queue_{name}", b)
+            if name == "up":
+                self.queue_up = b
+            elif name == "down":
+                self.queue_down = b
         self.table.itemSelectionChanged.connect(self._update_move_buttons)
         # egui's "Queue (n)" heading, and its hint while the queue is empty
         self.queue_box = queue_box = QGroupBox(tr("Queue ({n})").format(n=0), self)
@@ -1003,13 +1007,14 @@ class ExportDialog(QDialog):
         self.dvd_subtitles.toggled.connect(self._container_changed)
         self.dvd_subtitle_language.textChanged.connect(self._changed)
         self.range.currentIndexChanged.connect(self._range_changed)
-        for w in (self.start, self.end):
-            w.valueChanged.connect(self._changed)
-        for key, w in (("size", self.width_spin), ("size", self.height_spin), ("bitrate", self.bitrate), ("audioBitrate", self.audio_bitrate), ("gop", self.gop), ("bFrames", self.b_frames), ("quantizer", self.quantizer)):
-            w.valueChanged.connect(lambda _v, k=key: self._touch(k))
+        for range_spin in (self.start, self.end):
+            range_spin.valueChanged.connect(self._changed)
+        value_spin: QSpinBox | QDoubleSpinBox
+        for key, value_spin in (("size", self.width_spin), ("size", self.height_spin), ("bitrate", self.bitrate), ("audioBitrate", self.audio_bitrate), ("gop", self.gop), ("bFrames", self.b_frames), ("quantizer", self.quantizer)):
+            value_spin.valueChanged.connect(lambda _v, k=key: self._touch(k))
         self.match_size.toggled.connect(self._match_size_toggled)
-        for w in (self.width_spin, self.height_spin):
-            w.valueChanged.connect(lambda _v: self._sync_size_shown())
+        for size_spin in (self.width_spin, self.height_spin):
+            size_spin.valueChanged.connect(lambda _v: self._sync_size_shown())
         for c in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_kind):
             c.currentIndexChanged.connect(self._changed)
         self.dcp_immersive.currentIndexChanged.connect(self._immersive_changed)
@@ -1024,8 +1029,8 @@ class ExportDialog(QDialog):
         self.imf_lossless.toggled.connect(self._changed)
         for key, c in (("bitrateMode", self.bitrate_mode), ("audioCodec", self.audio_codec), ("chroma", self.chroma)):
             c.currentIndexChanged.connect(lambda _i, k=key: self._touch(k))
-        for key, b in (("hardware", self.hardware), ("audio", self.audio), ("alpha", self.alpha), ("dashManifest", self.dash_manifest), ("mxfAncCaptions", self.mxf_anc), ("mxfAs02", self.mxf_as02), ("dnxFfmpegCompat", self.dnx_ffmpeg)):
-            b.toggled.connect(lambda _on, k=key: self._touch(k))
+        for key, check in (("hardware", self.hardware), ("audio", self.audio), ("alpha", self.alpha), ("dashManifest", self.dash_manifest), ("mxfAncCaptions", self.mxf_anc), ("mxfAs02", self.mxf_as02), ("dnxFfmpegCompat", self.dnx_ffmpeg)):
+            check.toggled.connect(lambda _on, k=key: self._touch(k))
         for box in self.hls_ladder.values():
             box.toggled.connect(lambda _on: self._touch("hlsLadder"))
         self.hls_segment.valueChanged.connect(lambda _v: self._touch("hlsSegmentSeconds"))
@@ -1035,18 +1040,18 @@ class ExportDialog(QDialog):
         for key, t in self.as11_text.items():
             t.textChanged.connect(lambda k=key: self._touch(k))
         for key, c in self.format_choices.items():
-            c.currentIndexChanged.connect(lambda _i, k=key: (self._touch(k), self._sync_format_rows()))
+            c.currentIndexChanged.connect(self._format_choice_changed(key))
         self.quality.valueChanged.connect(lambda _v: self._touch("quality"))
         self.captions.changed.connect(lambda: self._touch("captions"))
         self.effects.changed.connect(lambda: self._touch("effects"))
         self.metadata.changed.connect(lambda: self._touch("metadata"))
         self.preview.scaling.currentIndexChanged.connect(lambda _i: self._touch("scaling"))
-        self.rows.changed.connect(lambda k: (self._touch(k), self._sync_rows()))
+        self.rows.changed.connect(self._row_changed)
         self.hardware.toggled.connect(lambda _on: self._sync_rows())
         self.bitrate_mode.currentIndexChanged.connect(lambda _i: self._sync_rows())
         self.audio_codec.currentIndexChanged.connect(lambda _i: self._sync_rows())
         self.audio.toggled.connect(lambda _on: self._sync_rows())
-        self.multiplexer.currentIndexChanged.connect(lambda _i: (self._touch("multiplexer"), self._container_changed()))
+        self.multiplexer.currentIndexChanged.connect(self._multiplexer_changed)
         self.path.textChanged.connect(self._changed)
         self._range_changed()
         self._sync_size_shown()
@@ -1179,7 +1184,7 @@ class ExportDialog(QDialog):
         if prof is None:
             return
         w, h = prof.get("width"), prof.get("height")
-        if all(isinstance(v, int) and not isinstance(v, bool) and 0 < v <= 16384 for v in (w, h)):
+        if isinstance(w, int) and not isinstance(w, bool) and 0 < w <= 16384 and isinstance(h, int) and not isinstance(h, bool) and 0 < h <= 16384:
             self.width_spin.setValue(w)
             self.height_spin.setValue(h)
         fps = prof.get("fps")
@@ -1191,9 +1196,9 @@ class ExportDialog(QDialog):
                 self._touch("fps")
         par = prof.get("pixelAspect")
         if isinstance(par, list) and len(par) == 2:
-            want = None if par[0] == par[1] else par
-            if self.rows.aspect.findData(want) >= 0:
-                _show_combo(self.rows.aspect, want)
+            want_par = None if par[0] == par[1] else par
+            if self.rows.aspect.findData(want_par) >= 0:
+                _show_combo(self.rows.aspect, want_par)
                 self._touch("aspect")
         self._changed()
 
@@ -1314,6 +1319,7 @@ class ExportDialog(QDialog):
         dcp = self._dcp()
         imf = self.format.currentData() == "imf"
         self._fill_kinds(IMF_KINDS if imf else DCP_KINDS)
+        w: QWidget
         for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_immersive):
             w.setEnabled(dcp)
         for w in (self.dcp_kind, self.dcp_language):
@@ -1609,9 +1615,9 @@ class ExportDialog(QDialog):
         else:
             st = (self.sequence or {}).get("settings")
             st = st if isinstance(st, dict) else {}
-            w, h = st.get("width"), st.get("height")
-            w = w if isinstance(w, int) and not isinstance(w, bool) and w > 0 else 1920
-            h = h if isinstance(h, int) and not isinstance(h, bool) and h > 0 else 1080
+            sw, sh = st.get("width"), st.get("height")
+            w = sw if isinstance(sw, int) and not isinstance(sw, bool) and sw > 0 else 1920
+            h = sh if isinstance(sh, int) and not isinstance(sh, bool) and sh > 0 else 1080
         self.width_spin.setValue(w)
         self.height_spin.setValue(h)
         self._sync_size_shown()
@@ -1694,8 +1700,8 @@ class ExportDialog(QDialog):
         self.dcp_iab_info.setText(tr("Reading the IAB source…"))
         self.engine.execute(
             "export.iabInfo", {"path": path},
-            on_reply=lambda r, _b, p=path: self._on_iab_info(p, r),
-            on_error=lambda m, p=path: self._on_iab_error(p, m),
+            on_reply=lambda r, _b: self._on_iab_info(path, r),
+            on_error=lambda m: self._on_iab_error(path, m),
         )
 
     def _on_iab_info(self, path: str, result: Any) -> None:
@@ -1730,7 +1736,7 @@ class ExportDialog(QDialog):
 
     def _dcp(self) -> bool:
         """A DCP: the output is a folder."""
-        return self.format.currentData() == "dcp"
+        return bool(self.format.currentData() == "dcp")
 
     def _package(self) -> bool:
         """A DCP or an IMF package, or a DVD-Video or Blu-ray disc folder: the output is a folder."""
@@ -1790,6 +1796,21 @@ class ExportDialog(QDialog):
             self._resolve_timer.start()
             if hasattr(self, "smart"):
                 self.smart.refresh()
+
+    def _format_choice_changed(self, key: str) -> Callable[[int], None]:
+        def changed(_i: int) -> None:
+            self._touch(key)
+            self._sync_format_rows()
+
+        return changed
+
+    def _row_changed(self, key: str) -> None:
+        self._touch(key)
+        self._sync_rows()
+
+    def _multiplexer_changed(self, _i: int) -> None:
+        self._touch("multiplexer")
+        self._container_changed()
 
     def _touch(self, key: str) -> None:
         if not self._loading:
@@ -1940,7 +1961,7 @@ class ExportDialog(QDialog):
         self.adaptive.setVisible(adaptive)
         self.fixed_bitrate.setVisible(adaptive)
         if adaptive:
-            self.adaptive.setText(tr("Adaptive ({bpp} bits per pixel)").format(bpp=decimal(f"{float(bpp):g}")))
+            self.adaptive.setText(tr("Adaptive ({bpp} bits per pixel)").format(bpp=decimal(f"{float(cast(float, bpp)):g}")))
         kbps = settings.get("bitrateKbps")
         if "bitrate" not in self.touched and isinstance(kbps, int) and not isinstance(kbps, bool) and kbps > 0:
             self.bitrate.blockSignals(True)
@@ -2222,9 +2243,9 @@ class ExportDialog(QDialog):
         self.table.setRowCount(len(items))
         for row, it in enumerate(items):
             status = str(it.get("status") or "").lower()
-            qc = it.get("qc") if isinstance(it.get("qc"), dict) else {}
+            qc: dict[str, Any] = q if isinstance(q := it.get("qc"), dict) else {}
             qc_status = str(qc.get("status") or "notChecked")
-            dcp = it.get("dcpValidation") if isinstance(it.get("dcpValidation"), dict) else {}
+            dcp: dict[str, Any] = v if isinstance(v := it.get("dcpValidation"), dict) else {}
             if dcp.get("profile"):  # a DCP package is validated (DCP-13), not media-checked: its result fills the column
                 qc, qc_status = dcp, str(dcp.get("status") or "notChecked")
             texts = [
@@ -2272,10 +2293,10 @@ class ExportDialog(QDialog):
                 self.finished_export.emit(str(it.get("path") or ""), status == "done")
             self._known_status[key] = status
         if self._follow is not None:
-            row = next((r for r, it in enumerate(items) if it.get("id") == self._follow), None)
+            follow_row = next((r for r, it in enumerate(items) if it.get("id") == self._follow), None)
             self._follow = None
-            if row is not None:
-                self.table.selectRow(row)
+            if follow_row is not None:
+                self.table.selectRow(follow_row)
         self._update_move_buttons()
         running = bool(data.get("running")) or any(
             str(i.get("status") or "").lower() == "encoding"
@@ -2308,7 +2329,7 @@ class ExportDialog(QDialog):
         self.qc_dialog.open_for(path_cell.toolTip() or path_cell.text(), id_cell.data(Qt.ItemDataRole.UserRole), run=qc_status == "notChecked")
         self._poll.start()
 
-    def hideEvent(self, e) -> None:
+    def hideEvent(self, e: QHideEvent) -> None:
         super().hideEvent(e)
         # keep polling while something encodes, so the editor hears when it is done
         self.refresh_queue()
