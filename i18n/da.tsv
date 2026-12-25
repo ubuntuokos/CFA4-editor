@@ -7022,3 +7022,6 @@ export.summary	Low	lav
 	MCA / MGA Labels	MCA / MGA Etiketter
 	MCA / MGA Labels…	MCA / MGA Etiketter…
 	Labels:	Etiketter:
+	3-D Camera	3D-kamera
+	Field of View	Synsfelt
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: følger kameraets reelle 3D-bane, så optagelser med dybde og et bevægeligt kamera forbliver naturlige. Kræver et kamera, der virkelig bevæger sig; ellers bruges Subspace Warp.

@@ -7021,3 +7021,6 @@ export.summary	Low	düşük
 	MCA / MGA Labels	MCA / MGA Etiketler
 	MCA / MGA Labels…	MCA / MGA Etiketler…
 	Labels:	Etiketler:
+	3-D Camera	3D Kamera
+	Field of View	Görüş alanı
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D Kamera: kameranın gerçek 3D yolunu izler; böylece derinlikli ve hareketli kamerayla çekilmiş sahneler doğal kalır. Gerçekten hareket eden bir kamera gerekir; aksi halde Subspace Warp kullanılır.

@@ -7023,3 +7023,6 @@ export.summary	Low	nizka
 	MCA / MGA Labels	MCA / MGA Nalepke
 	MCA / MGA Labels…	MCA / MGA Nalepke…
 	Labels:	Nalepke:
+	3-D Camera	3D kamera
+	Field of View	Vidno polje
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: sledi resnični 3D poti kamere, zato posnetki z globino in premikajočo se kamero ostanejo naravni. Potrebuje kamero, ki se res premika; sicer uporabi Subspace Warp.

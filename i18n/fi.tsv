@@ -7022,3 +7022,6 @@ export.summary	Low	matala
 	MCA / MGA Labels	MCA / MGA Nimiöt
 	MCA / MGA Labels…	MCA / MGA Nimiöt…
 	Labels:	Nimiöt:
+	3-D Camera	3D-kamera
+	Field of View	Näkökenttä
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: seuraa kameran todellista 3D-reittiä, joten syvyyttä sisältävät ja kameran liikkuessa kuvatut otokset pysyvät luonnollisina. Vaatii kameran, joka oikeasti liikkuu; muuten käytetään Subspace Warpia.

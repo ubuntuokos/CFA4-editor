@@ -7022,3 +7022,6 @@ export.summary	Low	төмен
 	MCA / MGA Labels	MCA / MGA Жапсырмалар
 	MCA / MGA Labels…	MCA / MGA Жапсырмалар…
 	Labels:	Жапсырмалар:
+	3-D Camera	3D камера
+	Field of View	Көру өрісі
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D камера: камераның нақты 3D траекториясын ұстанады, сондықтан тереңдігі бар және камера қозғалатын кадрлар табиғи күйінде қалады. Шынымен қозғалатын камера қажет; әйтпесе Subspace Warp қолданылады.

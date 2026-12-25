@@ -7029,3 +7029,6 @@
 	MCA / MGA Labels	MCA / MGA ラベル
 	MCA / MGA Labels…	MCA / MGA ラベル…
 	Labels:	ラベル:
+	3-D Camera	3Dカメラ
+	Field of View	視野
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3Dカメラ: カメラの実際の3D経路に従うので、奥行きのあるカメラ移動ショットも自然に保たれます。実際に動くカメラが必要で、そうでない場合はSubspace Warpを使います。

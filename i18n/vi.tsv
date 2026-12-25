@@ -7020,3 +7020,6 @@ export.summary	Low	thấp
 	MCA / MGA Labels	MCA / MGA Nhãn
 	MCA / MGA Labels…	MCA / MGA Nhãn…
 	Labels:	Nhãn:
+	3-D Camera	Camera 3D
+	Field of View	Trường nhìn
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Camera 3D: bám theo đường đi 3D thực của camera, nên cảnh có chiều sâu và camera di chuyển vẫn tự nhiên. Cần camera thực sự di chuyển; nếu không sẽ dùng Subspace Warp.

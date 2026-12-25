@@ -7028,3 +7028,6 @@
 	MCA / MGA Labels	MCA / MGA Label
 	MCA / MGA Labels…	MCA / MGA Label…
 	Labels:	Label:
+	3-D Camera	Kamera 3D
+	Field of View	Bidang pandang
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Kamera 3D: mengikuti jalur 3D kamera yang sebenarnya, sehingga bidikan dengan kedalaman dan kamera bergerak tetap alami. Perlu kamera yang benar-benar bergerak; jika tidak, Subspace Warp dipakai.

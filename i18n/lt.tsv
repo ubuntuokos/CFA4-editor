@@ -7023,3 +7023,6 @@ export.summary	Low	žema
 	MCA / MGA Labels	MCA / MGA Etiketės
 	MCA / MGA Labels…	MCA / MGA Etiketės…
 	Labels:	Etiketės:
+	3-D Camera	3D kamera
+	Field of View	Matymo laukas
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: seka tikrąją 3D kameros trajektoriją, todėl kadrai su gyliu ir judančia kamera išlieka natūralūs. Reikia kameros, kuri tikrai juda; kitaip naudojamas Subspace Warp.
