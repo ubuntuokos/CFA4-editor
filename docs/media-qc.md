@@ -1,7 +1,7 @@
 # Media QC
 
 Local quality control of media files before and after a render (`crates/qc`, `cfa4-qc`, layer
-L3). Plan and owner decisions: [plans/MEDIA-QC-2026-10-27.md](plans/MEDIA-QC-2026-10-27.md).
+L3). Plan and owner decisions: [plans/MEDIA-QC-2026-10-27.md](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/MEDIA-QC-2026-10-27.md).
 
 QC reads media and writes its own report. It never changes a project, a timeline or render
 settings, needs no cloud service, and runs on the CPU (a GPU path is optional). Measurements
@@ -9,7 +9,7 @@ use CFA4's own demuxers and decoders. An optional **second opinion** from FFmpeg
 checks, below) compares a second, independent reading of the file with the own one; it needs a build
 with the `ffmpeg` feature and is `NOT_RUN` otherwise
 ([ADR 0005](adr/ADR-0005-media-backends.md), section 8 of the
-[plan](plans/MEDIA-QC-2026-10-27.md)).
+[plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/MEDIA-QC-2026-10-27.md)).
 
 Status: stages A–G of the plan are on `main` (report schema, profiles, input, integrity, audio and picture checks,
 `cfa4-cli qc`, the engine's `qc.*` commands, the export queue's QC state and the Qt 6 Quality

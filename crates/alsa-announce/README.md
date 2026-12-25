@@ -1,7 +1,7 @@
 # cfa4-alsa-announce
 
 ALSA sequencer System Announce (hot-plug) for CFA4's device crates (layer L5; CFA4-CONTROL-SURFACE-001
-F1b-A, plan [CFA4-CONTROL-SURFACE-F1B-F2-PLAN](../../docs/plans/CFA4-CONTROL-SURFACE-F1B-F2-PLAN.md) D-2).
+F1b-A, plan [CFA4-CONTROL-SURFACE-F1B-F2-PLAN](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-CONTROL-SURFACE-F1B-F2-PLAN.md) D-2).
 
 - `subscribe(&seq, dest)`: subscribes a port of your client to the announce port (0:1).
 - `from_event(&mut ev)` / `classify(kind, addr)`: `PortStart`, `PortExit`, `ClientStart`, `ClientExit`; any other event is `None`.

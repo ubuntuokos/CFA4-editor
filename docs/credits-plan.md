@@ -6,7 +6,7 @@
 átdolgozva a CFA4 valós állapotára, a [`VISION.md`](../VISION.md) prioritásaira és a
 [GPL-3.0-or-later licencre](licensing.md).  
 **Kapcsolódó:** [ADR F10](adr/ADR-F10-CREDITS-SPREADSHEET-2026-10-23.md), [credits.md](credits.md), [ADR 0003](adr/ADR-0003-aswf-and-conversion-sources.md) (GPL-3 források)  
-**Folytatás (jóváhagyva 2026-11-14):** [CFA4-TITLE-CREDITS-001 1.1](plans/CFA4-TITLE-CREDITS-001-1.1.md) (az 1.0 a döntésekkel; [1.0](plans/CFA4-TITLE-CREDITS-001-1.0.md)), a C1–C15-tel való megfeleltetés és a döntések (Q1–Q18) a [CFA4-illesztési mellékletben](plans/CFA4-TITLE-CREDITS-001-1.0-CFA4-ILLESZTES.md)
+**Folytatás (jóváhagyva 2026-11-14):** [CFA4-TITLE-CREDITS-001 1.1](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-TITLE-CREDITS-001-1.1.md) (az 1.0 a döntésekkel; [1.0](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-TITLE-CREDITS-001-1.0.md)), a C1–C15-tel való megfeleltetés és a döntések (Q1–Q18) a [CFA4-illesztési mellékletben](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-TITLE-CREDITS-001-1.0-CFA4-ILLESZTES.md)
 
 ## 1. Miért kell módosítani
 
@@ -58,7 +58,7 @@ Elkészült és a `main`-en van (#36), illetve a `cfa4/credits-2` ágon:
 5. **Licenc:** a Cinecred (GPL-3.0-or-later) kódja a GPL-3-váltás óta felhasználható,
    fejléc-megőrzéssel és a [licensing.md §5](licensing.md) nyilvántartásba vétellel. Ahol
    egyszerűbb, saját megvalósítás készül (ahogy eddig).
-   *Megjegyzés (a tulajdonos döntése, 2026-11-14, [CFA4-TITLE-CREDITS-001 Q2](plans/CFA4-TITLE-CREDITS-001-1.0-CFA4-ILLESZTES.md)):*
+   *Megjegyzés (a tulajdonos döntése, 2026-11-14, [CFA4-TITLE-CREDITS-001 Q2](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-TITLE-CREDITS-001-1.0-CFA4-ILLESZTES.md)):*
    a stáblista további munkája tisztaszobás: forrás csak a Cinecred nyilvános útmutatója
    (cinecred.com/guide), a Cinecred forráskódja nem. A C7 korábbi nyilvántartási sora a
    `licensing.md` §5-ben történeti adatként marad.
@@ -247,7 +247,7 @@ fázisok mehetnek):
   Az OBS nem irányítja a CFA4-et.
 - **Qt6:** Grafika és címek ▸ Élő grafika… ablak: elemlista, ELŐNÉZET / PROGRAM monitor, a
   vezérlőgombok, élő oldal, hangmód, OBS-kapcsolat; magyarul és a többi kész nyelven.
-- **Folytatás:** a műsorterv (rundown) és az OBS-képességek beépítése a [CFA4-LIVE-STUDIO-001](plans/CFA4-LIVE-STUDIO-001.md)
+- **Folytatás:** a műsorterv (rundown) és az OBS-képességek beépítése a [CFA4-LIVE-STUDIO-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md)
   terv része (S4a; a tulajdonos döntése 2026-11-09); ott az Élő grafika ablaka az önálló „Élő”
   munkaterületbe olvad.
 - **Próba valódi OBS-szel** (2026-11-09, felhőben, Xvfb, Ubuntu OBS 30.0.2, obs-websocket
@@ -371,7 +371,7 @@ renderelőjében, Chrome nélkül, a stáblistában, a címekben és az élő gr
   közös renderelőjével; a stáblista oldalstílusa háttérként vagy rétegként használhatja.
 - **Vezérlés:** motorparancsok és Qt6-felület, mint minden grafikánál.
 - **Ütemezés:** a jövő évi kiadás; az L0–L2 a tulajdonos döntésére előrehozva, 2026 decemberétől (a terv v1.3, D7).
-- **Részletes terv:** [`CFA4-LINEART-001`](plans/CFA4-LINEART-001.md) (D1–D7 eldöntve, a
+- **Részletes terv:** [`CFA4-LINEART-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LINEART-001.md) (D1–D7 eldöntve, a
   tulajdonos jóváhagyásával).
 
 ### C16 – Címjelenetek a stáblista-dokumentumban (CFA4-TITLE-CREDITS-001, 0.3–0.4) – **KÉSZ (2026-11-14)**
@@ -586,7 +586,7 @@ gépen (Kubuntu referenciagép) végigvitt munkamenet igazolja: táblázat → s
 | §3 Story/Screenplay híd | halasztva | a CFA4-ben nincs forgatókönyv-alkalmazás; a táblázat tölti be ezt a szerepet |
 | §11 saját hangrendszer | kihagyva | a CFA4 idővonala és keverője ezt már tudja |
 | §14 önálló alkalmazás | halasztva | munkaterület a CFA4-en belül (C8); lásd 8. pont |
-| §17–19 OBS, élő adás, Show/Rundown | **C10 kész; a folytatás a CFA4-LIVE-STUDIO-001** | a tulajdonos döntései: 2026-10-25 tervezet, 2026-11-09 megvalósítás (C10); az OBS-képességek és a műsorterv a [CFA4-LIVE-STUDIO-001](plans/CFA4-LIVE-STUDIO-001.md) tervben |
+| §17–19 OBS, élő adás, Show/Rundown | **C10 kész; a folytatás a CFA4-LIVE-STUDIO-001** | a tulajdonos döntései: 2026-10-25 tervezet, 2026-11-09 megvalósítás (C10); az OBS-képességek és a műsorterv a [CFA4-LIVE-STUDIO-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md) tervben |
 | §21, §25, §32 HRB, Model Router, Canonical Gate, Evidence Registry, visszamenőleges audit | kihagyva | FA3-intézmények; a CFA4-ben a tesztek, ADR-ek és a kiadási kapuk (F9) felelnek meg nekik |
 | §2 teljes `.fa3credits` séma (személyek, cégek, jogi adatok, revíziók) | szűkítve | a `.cfa4credits` (C1) a forrást, a stílust és a sorokat tárolja; a teljes produkciós adatmodell csak Story-híddal lenne értelmes |
 
@@ -600,7 +600,7 @@ gépen (Kubuntu referenciagép) végigvitt munkamenet igazolja: táblázat → s
 5. ~~A C8–C10 indítása?~~ **Eldöntve (2026-11-09): mehet**, mert a Qt6 a végéhez közeledik; ütközésnél
    a Qt6 megy előre, a lánc utólag igazodik.
 6. ~~Az OBS funkcióinak beépítése és a műsorterv?~~ **Eldöntve (2026-11-09):** külön terv,
-   [CFA4-LIVE-STUDIO-001](plans/CFA4-LIVE-STUDIO-001.md) (jóváhagyva), külön munkamenetben.
+   [CFA4-LIVE-STUDIO-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md) (jóváhagyva), külön munkamenetben.
 7. ~~A `line-art-animation` használata a stáblistában?~~ **Eldöntve (2026-11-11): két lépcsőben** –
    ebben a kiadásban külső eszközként, ismétlődő videóháttérrel (C11), a jövő éviben saját
    Rust-rétegként (C12).

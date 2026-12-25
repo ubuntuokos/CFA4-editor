@@ -2,7 +2,7 @@
 
 The allow-listed [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) operations (pinned 2.22.1) as a Rust
 API, run as a **separate process** with CFA4's own FFmpeg first on `PATH`. Plan:
-[CFA4-FFMPEG-SKILL-PLAN-001](../../docs/plans/CFA4-FFMPEG-SKILL-PLAN-001.md). This is **not** a Claude/agent skill.
+[CFA4-FFMPEG-SKILL-PLAN-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-FFMPEG-SKILL-PLAN-001.md). This is **not** a Claude/agent skill.
 
 Phase F1: `catalog` (allow-list), `request` (JSON request), `paths` (path rules), `plan`
 (request → exact process, builds nothing), `runtime` (locations and `doctor`). Phase F2: `outcome` (skill result →

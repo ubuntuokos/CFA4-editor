@@ -1,6 +1,6 @@
 # cfa4-capture
 
-The device-independent capture and playout interface (HAL), layer L1, [CFA4-DECKLINK-001](../../docs/plans/CFA4-DECKLINK-001-FINAL-1.0.md) F0.5, plan 5.1.
+The device-independent capture and playout interface (HAL), layer L1, [CFA4-DECKLINK-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DECKLINK-001-FINAL-1.0.md) F0.5, plan 5.1.
 
 **State: the contract is complete (F1a.1).** The types (`DeviceId`, `Capabilities`, `CapturedFrame`, `OutFrame`, `HdrMetadata`, `FrameTimecode`, `FrameClocks`...) and the three object-safe traits `DeviceProvider`, `CaptureStream` and `PlayoutStream`, plus the checks every provider and command uses on hostile input: `VideoMode::validate` and `frame_ticks` (exact `Tick` length of a frame), `PcmBlock::validate`, `Capabilities::usable_modes` and `supports` (only what hardware, vendor API and CFA4 path all support is offered), `Availability::is_ready`. Providers: mock, replay (below); the DeckLink provider is `cfa4-decklink` (F1b).
 
