@@ -87,7 +87,6 @@ module = [
     "cfa4_qt.panels.essential_graphics",
     "cfa4_qt.panels.info",
     "cfa4_qt.panels.lumetri",
-    "cfa4_qt.panels.project",
     "cfa4_qt.panels.settings",
     "test_audio_backend",
     "test_calc",
