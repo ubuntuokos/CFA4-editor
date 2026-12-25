@@ -15681,6 +15681,11 @@
   },
   {
    "from": "cfa4-export/raster.rs",
+   "item": "Primaries",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/raster.rs",
    "item": "srgb_to_linear",
    "to": "cfa4-color"
   },

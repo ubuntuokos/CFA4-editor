@@ -646,7 +646,7 @@ graph LR
 | `cfa4-export/pipeline.rs` | `cfa4-render` | `Image`, `graphics`, `output_size`, `plan`, `render_sequence` |
 | `cfa4-export/pipeline.rs` | `cfa4-time` | `FrameRate`, `Tick`, `format_timecode_frames` |
 | `cfa4-export/presets.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-export/raster.rs` | `cfa4-color` | `srgb_to_linear`, `srgb_u8_to_linear_table` |
+| `cfa4-export/raster.rs` | `cfa4-color` | `Primaries`, `srgb_to_linear`, `srgb_u8_to_linear_table` |
 | `cfa4-export/raster.rs` | `cfa4-frame` | `PixelData` |
 | `cfa4-export/raster.rs` | `cfa4-media` | `FrameRequest`, `dpx`, `open_bytes`, `still` |
 | `cfa4-export/raster.rs` | `cfa4-testkit` | `ffmpeg_or_skip`, `ffprobe`, `fixtures` |

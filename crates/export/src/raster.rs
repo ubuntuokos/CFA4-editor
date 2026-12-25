@@ -86,6 +86,16 @@ impl DpxFormat {
     }
 }
 
+/// The high dynamic range signal a DPX file is written for (SMPTE ST 268-2, version `V2.0HDR`):
+/// BT.2100 PQ or HLG with BT.2020 primaries. Still sequences have no HDR route yet (they take
+/// straight sRGB R'G'B' floats), so only the writer and its tests use it for now.
+#[cfg_attr(not(test), allow(dead_code))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum DpxHdr {
+    Pq,
+    Hlg,
+}
+
 /// A DPX file: 10-bit RGB (8-bit values widened by bit replication, so 0 → 0 and 255 → 1023).
 #[cfg(test)]
 pub(crate) fn dpx(rgba: &[u8], w: u32, h: u32) -> Result<Vec<u8>> {
@@ -111,6 +121,22 @@ pub(crate) fn dpx_deep(rgba: &[u8], float: Option<&[f32]>, w: u32, h: u32, timin
 /// (method A), 16-bit components in 16-bit words; RGBA is descriptor 51. Alpha comes from the
 /// 8-bit `rgba` (straight, widened by bit replication).
 pub(crate) fn dpx_with(rgba: &[u8], float: Option<&[f32]>, w: u32, h: u32, timing: Option<StillTiming>, fmt: DpxFormat) -> Result<Vec<u8>> {
+    dpx_with_hdr(rgba, float, w, h, timing, fmt, None)
+}
+
+/// [`dpx_with`] for an HDR signal: the version is `V2.0HDR`, the datum mapping direction 1 (the
+/// first datum in the high bits, which the packing above already is) and the transfer and
+/// colorimetric fields name the signal (PQ 17 / HLG 19, BT.2020 14). `float` then holds the
+/// signal's non-linear R'G'B' (0..1), not sRGB.
+pub(crate) fn dpx_with_hdr(
+    rgba: &[u8],
+    float: Option<&[f32]>,
+    w: u32,
+    h: u32,
+    timing: Option<StillTiming>,
+    fmt: DpxFormat,
+    hdr: Option<DpxHdr>,
+) -> Result<Vec<u8>> {
     if !matches!(fmt.depth, 10 | 12 | 16) || (fmt.alpha && fmt.depth == 10) {
         return Err(ExportError::Unsupported(format!("DPX {}-bit{}", fmt.depth, if fmt.alpha { " RGBA" } else { "" })));
     }
@@ -142,7 +168,10 @@ pub(crate) fn dpx_with(rgba: &[u8], float: Option<&[f32]>, w: u32, h: u32, timin
     // file information header
     hd[0..4].copy_from_slice(b"SDPX");
     put32(&mut hd, 4, DPX_HEADER as u32); // offset to the image data
-    hd[8..16].copy_from_slice(b"V2.0\0\0\0\0");
+    hd[8..16].copy_from_slice(if hdr.is_some() { b"V2.0HDR\0" } else { b"V2.0\0\0\0\0" });
+    if hdr.is_some() {
+        hd[668] = 1; // datum mapping direction (field 16.2): first datum in the high bits
+    }
     put32(&mut hd, 16, file_size);
     put32(&mut hd, 20, 1); // ditto key: new frame
     put32(&mut hd, 24, 1664); // generic header length
@@ -159,8 +188,11 @@ pub(crate) fn dpx_with(rgba: &[u8], float: Option<&[f32]>, w: u32, h: u32, timin
     put32(&mut hd, el + 4, 0); // reference low data code
     put32(&mut hd, el + 12, (1u32 << fmt.depth) - 1); // reference high data code
     hd[el + 20] = if fmt.alpha { 51 } else { 50 }; // descriptor: RGBA / RGB
-    hd[el + 21] = 6; // transfer: ITU-R BT.709
-    hd[el + 22] = 6; // colorimetric: ITU-R BT.709
+    (hd[el + 21], hd[el + 22]) = match hdr {
+        None => (6, 6),                // ITU-R BT.709
+        Some(DpxHdr::Pq) => (17, 14),  // PQ, BT.2020
+        Some(DpxHdr::Hlg) => (19, 14), // HLG, BT.2020
+    };
     hd[el + 23] = fmt.depth; // bit depth
     put16(&mut hd, el + 24, if fmt.depth == 16 { 0 } else { 1 }); // packing: filled, method A (16-bit words are full)
     put16(&mut hd, el + 26, 0); // no encoding (uncompressed)
@@ -884,6 +916,30 @@ mod tests {
             assert!(exr(&[0; 4], u32::MAX, u32::MAX, true, c).is_err());
             assert!(exr(&[0; 7], 2, 1, false, c).is_err());
             assert!(exr(&[], 0, 1, false, c).is_err());
+        }
+    }
+
+    /// ST 268-2: an HDR DPX has version V2.0HDR, mapping direction 1 and the PQ / HLG and BT.2020
+    /// codes, carries the same codes as the SDR file, and our decoder reads it back as PQ / HLG.
+    #[test]
+    fn dpx_hdr_header_and_round_trip() {
+        use cfa4_color::{Primaries, Transfer};
+        use cfa4_frame::PixelData;
+        let px: Vec<u8> = (0..6u8).flat_map(|i| [i * 51, 255 - i * 51, i * 7, 255]).collect();
+        for (depth, hdr, transfer, tag) in [(10u8, DpxHdr::Pq, Transfer::Pq, 17u8), (12, DpxHdr::Hlg, Transfer::Hlg, 19), (16, DpxHdr::Pq, Transfer::Pq, 17)] {
+            let fmt = DpxFormat { depth, alpha: false };
+            let plain = dpx_with(&px, None, 3, 2, None, fmt).unwrap();
+            let f = dpx_with_hdr(&px, None, 3, 2, None, fmt, Some(hdr)).unwrap();
+            assert_eq!(&f[8..16], b"V2.0HDR\0");
+            assert_eq!((f[668], f[800 + 1], f[800 + 2]), (1, tag, 14), "{depth}-bit {hdr:?}");
+            // only the version, the direction and the two signal codes differ from the SDR file
+            let diff: Vec<usize> = (0..f.len()).filter(|&i| f[i] != plain[i]).collect();
+            assert_eq!(diff.iter().filter(|&&i| i > 16).copied().collect::<Vec<_>>(), [668, 801, 802]);
+            let d = cfa4_media::dpx::decode_deep("t.dpx", &f).unwrap();
+            let PixelData::Rgb16 { planes, .. } = &d.frame.data else { panic!("not Rgb16") };
+            let PixelData::Rgb16 { planes: sdr, .. } = &cfa4_media::dpx::decode_deep("t.dpx", &plain).unwrap().frame.data else { panic!() };
+            assert_eq!(planes.each_ref().map(|p| p.to_vec()), sdr.each_ref().map(|p| p.to_vec()), "{depth}-bit codes");
+            assert_eq!((d.frame.color.transfer, d.frame.color.primaries), (transfer, Primaries::Bt2020));
         }
     }
 }
