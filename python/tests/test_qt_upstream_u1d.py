@@ -189,7 +189,7 @@ def test_a_point_between_two_clips_is_a_gap_however_narrow(app: Any) -> None:  #
 
     from cfa4_qt.panels import timeline
 
-    canvas = next(c for c in vars(timeline).values() if isinstance(c, type) and "in_gap" in vars(c))
+    canvas: Any = next(c for c in vars(timeline).values() if isinstance(c, type) and "in_gap" in vars(c))
     row = SimpleNamespace(track={"items": [{"start": 0, "end": 10}, {"start": 11, "end": 20}]})
     view = SimpleNamespace(time_at=lambda x: x)
     assert canvas.in_gap(view, row, 10)
