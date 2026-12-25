@@ -441,6 +441,10 @@ pub fn tsnc(data: &[u8]) {
         for l in &b.latents {
             assert_eq!(l.mip_range(l.mip_count.saturating_sub(1)).map(|r| r.end), Some(l.data.len()));
         }
+        // P6-1: the CPU decoder accepts or refuses, and never panics on what parses.
+        if let Ok(d) = b.decoder() {
+            let _ = d.decode(&[[0.5; 3]; 4]);
+        }
     }
 }
 

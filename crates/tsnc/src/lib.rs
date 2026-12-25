@@ -3,9 +3,10 @@
 //!
 //! Written from the public file-format document of the donor SDK (pinned commit
 //! `36d994ae983f498a7c32dc63e65a80ea7866103b`, `docs/programming_guide/file_format.md`), not from
-//! its source code; no donor code is used (licensing R3.1/R3.2, nothing to register). It only
-//! **reads**: the donor's encoder cannot run on Linux (`BLOCKED_RUNTIME`, plan 13.7), and the
-//! shader side is phase P6.
+//! its source code; no donor code is used (licensing R3.1/R3.2, nothing to register). The
+//! reader only **reads**: the donor's encoder cannot run on Linux (`BLOCKED_RUNTIME`, plan 13.7).
+//! The CPU reference decoder (`decode`, phase P6-1) was written from the facts of the R8 donor
+//! reading; it copies no donor code either.
 //!
 //! A bundle is a header, a small MLP (layers of weights and biases, `f32` or `f16` on disk) and
 //! BC1 latent surfaces. [`Bundle::parse`] is the only way in from untrusted bytes:
@@ -24,12 +25,14 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+mod decode;
 mod error;
 mod half;
 
 #[cfg(test)]
 mod tests;
 
+pub use decode::{DecodeError, Decoder, INPUT_CHANNELS, LATENT_COUNT, MAX_OUTPUT_CHANNELS};
 pub use error::Error;
 
 use half::f16_to_f32;
