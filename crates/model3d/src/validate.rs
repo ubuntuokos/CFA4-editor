@@ -103,14 +103,14 @@ impl Found {
     }
 }
 
-struct Hierarchy {
-    parent: Vec<Option<usize>>,
+pub(crate) struct Hierarchy {
+    pub parent: Vec<Option<usize>>,
     /// Root of each node's tree; `None` inside a cycle.
     root: Vec<Option<usize>>,
     names: Vec<String>,
     /// Nodes that belong to a scene; `None` when the file lists no scene.
     in_scene: Option<Vec<bool>>,
-    faults: Vec<(String, String)>,
+    pub faults: Vec<(String, String)>,
 }
 
 impl Hierarchy {
@@ -120,7 +120,7 @@ impl Hierarchy {
 }
 
 /// Parent links, read leniently: a cycle or a second parent is noted, not fatal. Linear time.
-fn hierarchy(root: &Value) -> Hierarchy {
+pub(crate) fn hierarchy(root: &Value) -> Hierarchy {
     let nodes = arr(root, "nodes");
     let n = nodes.len();
     let names: Vec<String> = nodes.iter().enumerate().map(|(i, v)| name_of(v, "Node", i)).collect();
