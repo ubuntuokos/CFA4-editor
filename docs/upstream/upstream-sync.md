@@ -695,7 +695,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.17.0 | #3926 | cli: --save runs on one project take turns, so no edit is lost | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.17.0 | #3930 | Read decades like 1990s as plural years in TTS normalizer | C | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.17.0 | #3776 | History: each step shows the icon of the tool or command that made it | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.17.0 | #3816 | Export: the time left counts down between batches; the status bar shows it once a second, in place | C+D | tulajdonosi döntés | tisztán | – | – | tervezett |
+| 0.17.0 | #3816 | Export: the time left counts down between batches; the status bar shows it once a second, in place | C+D | átvesz (motor; a Qt állapotsor változatlan) | tisztán | – | – | folyamatban |
 | 0.17.0 | #3735 | Effect Controls: double-clicking a property's name resets it | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.17.0 | #3744 | ui: say where the project was saved in the status bar | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.17.0 | #3749 | Focus the Source monitor when a clip is opened in it (#3669) | D | átvesz (Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
