@@ -1860,6 +1860,23 @@ fn the_dvd_subtitle_parameters_are_checked() {
     assert!(run(json!("English")).unwrap_err().to_string().contains("dvdSubtitleLanguage"));
 }
 
+/// CFA4-BLURAY-001 B3: `bdSubtitles` and `bdSubtitleLanguage` reach the settings; a language that
+/// is not three lowercase letters is refused by name.
+#[test]
+fn the_blu_ray_subtitle_parameters_are_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(
+            &s,
+            &json!({"format": "mpeg2", "mpeg2Container": "bdmv", "bdSubtitles": true, "bdSubtitleLanguage": v}),
+            "file.exportMedia",
+        )
+    };
+    let (_, set) = run(json!("hun")).unwrap();
+    assert!(set.bd_subtitles && set.bd_subtitle_language == "hun");
+    assert!(run(json!("hu")).unwrap_err().to_string().contains("bdSubtitleLanguage"));
+}
+
 /// CFA4-NYILT-TITKOSITAS-001 E1b: the password comes from a file, never inline, and is not shown anywhere.
 #[test]
 fn the_encryption_password_is_read_from_a_file_and_not_shown() {

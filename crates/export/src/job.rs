@@ -301,6 +301,8 @@ pub struct Exporter {
     captions: Option<cfa4_captions::Document>,
     /// DVD-Video subtitles ([`ExportSettings::dvd_subtitles`]), coded.
     dvd_subtitles: Vec<crate::dvd_subtitle::SubtitleUnit>,
+    /// Blu-ray subtitles ([`ExportSettings::bd_subtitles`]), the presentation graphics segments.
+    bd_subtitles: Vec<cfa4_bluray::pgs::Segment>,
     /// AS-11 programme parts of an MXF OP1a export from the sequence's segmentation markers
     /// ([`crate::export_as11_parts`]).
     as11_parts: Vec<(i64, i64)>,
@@ -491,6 +493,13 @@ impl Exporter {
         } else {
             Vec::new()
         };
+        // the Blu-ray subtitle segments
+        let bd_subtitles = if settings.bd_subtitles && settings.format == Format::Mpeg2 {
+            let (format, rate) = crate::mpeg_out::bd_picture(pipe.w, pipe.h, pipe.rate, settings.field_order != crate::FieldOrder::Progressive)?;
+            crate::bd_subtitle::segments(&project, seq, range, pipe.w, pipe.h, format, rate)?
+        } else {
+            Vec::new()
+        };
         let closed = crate::DcpClosedText::of(&settings) != crate::DcpClosedText::Off;
         if matches!(settings.format, Format::Dcp | Format::Imf) && (settings.dcp_subtitles || closed) && captions.is_none() {
             let what = if settings.format == Format::Dcp { "DCP" } else { "IMF" };
@@ -529,6 +538,7 @@ impl Exporter {
             chapters: export_chapters(&project, seq, &settings, range),
             captions,
             dvd_subtitles,
+            bd_subtitles,
             as11_parts,
             vt: 0,
             at: None,
@@ -859,6 +869,7 @@ impl Exporter {
             let mux_rate = if bd.is_some() { (u64::from(peak) * 1000 + audio_bps) * 11 / 10 } else { crate::mpeg_out::mux_rate(peak, audio_bps) };
             let mut mpeg = MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?;
             mpeg.write_subtitles(&self.dvd_subtitles)?;
+            mpeg.write_bd_subtitles(&self.bd_subtitles)?;
             self.mpeg = Some(mpeg);
             return Ok(());
         }

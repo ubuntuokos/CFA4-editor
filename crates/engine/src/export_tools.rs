@@ -464,6 +464,16 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         }
         settings.dvd_subtitle_language = v.to_string();
     }
+    if let Some(v) = bool_p(p, "bdSubtitles") {
+        settings.bd_subtitles = v;
+    }
+    if let Some(v) = str_p(p, "bdSubtitleLanguage") {
+        let v = v.trim();
+        if !v.is_empty() && !(v.len() == 3 && v.bytes().all(|b| b.is_ascii_lowercase())) {
+            return Err(bad(cmd, "bdSubtitleLanguage: three lowercase letters (ISO 639-2), for example eng"));
+        }
+        settings.bd_subtitle_language = v.to_string();
+    }
     // Password-encrypted export: the password comes from a file the user names (one line, the
     // trailing newline is dropped), never inline, so it is not in command logs or automation state.
     if let Some(v) = str_p(p, "encryptionPasswordFile") {
@@ -1652,6 +1662,8 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "dvdMenu": pr.settings.dvd_menu,
         "dvdSubtitles": pr.settings.dvd_subtitles,
         "dvdSubtitleLanguage": pr.settings.dvd_subtitle_language,
+        "bdSubtitles": pr.settings.bd_subtitles,
+        "bdSubtitleLanguage": pr.settings.bd_subtitle_language,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
         "dcpStereo": pr.settings.dcp_stereo,
