@@ -100,10 +100,10 @@ fn hex(c: [u8; 4]) -> String {
 }
 
 /// The caption format of a file, if it is one (extension `.srt` / `.vtt` / `.scc` / `.mcc` /
-/// `.stl` / `.ttml` / `.dfxp` / `.xml`, confirmed by content).
+/// `.stl` / `.ttml` / `.dfxp` / `.xml` / `.smptett`, confirmed by content).
 pub fn detect(path: &str, bytes: &[u8]) -> Option<Format> {
     let ext = std::path::Path::new(path).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase);
-    if !matches!(ext.as_deref(), Some("srt" | "vtt" | "scc" | "webvtt" | "mcc" | "stl" | "ttml" | "dfxp" | "ass" | "ssa" | "xml")) {
+    if !matches!(ext.as_deref(), Some("srt" | "vtt" | "scc" | "webvtt" | "mcc" | "stl" | "ttml" | "dfxp" | "ass" | "ssa" | "xml" | "smptett")) {
         return None;
     }
     cfa4_captions::detect(bytes, ext.as_deref())
@@ -115,7 +115,7 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, name: O
     if format == Format::Ass {
         return import_ass(s, path, bytes, name);
     }
-    let doc = cfa4_captions::parse(bytes, format).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    let doc = cfa4_captions::parse_with_rate(bytes, format, Some(s.sequence_rate())).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     import_document(s, path, doc, format.name(), format.track_format(), format == Format::Scc, name)
 }
 
@@ -1247,7 +1247,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Captions…",
             &["File", "Export"],
             None,
-            r#"{"path":str,"format":"srt|vtt|scc|mcc|stl|ttml|dfxp"? (default: from the extension),"track":id|"C1"?,"dropFrame":bool=true}"#,
+            r#"{"path":str,"format":"srt|vtt|scc|mcc|stl|ttml|dfxp|smptett"? (default: from the extension),"track":id|"C1"?,"dropFrame":bool=true}"#,
             has_caption_track,
             export,
         ),
