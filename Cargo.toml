@@ -111,6 +111,7 @@ cfa4-j2k = { path = "crates/j2k" }
 cfa4-iab = { path = "crates/iab" }
 cfa4-hrtf = { path = "crates/hrtf" }
 cfa4-dcp = { path = "crates/dcp" }
+cfa4-cinema-pkg = { path = "crates/cinema-pkg" }
 cfa4-dcp-validate = { path = "crates/dcp-validate" }
 cfa4-dcp-inspect = { path = "crates/dcp-inspect" }
 cfa4-dcpomatic = { path = "crates/dcpomatic" }

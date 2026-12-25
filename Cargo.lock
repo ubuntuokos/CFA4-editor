@@ -1611,6 +1611,7 @@ dependencies = [
  "cfa4-av1",
  "cfa4-captions",
  "cfa4-cfx",
+ "cfa4-cinema-pkg",
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-creative-workflow",
