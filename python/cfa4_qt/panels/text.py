@@ -16,7 +16,7 @@ The engine reads it out (``transcript.inspect``, ``transcript.search``, ``captio
 from __future__ import annotations
 
 import html
-from typing import Any
+from typing import Any, cast
 
 from PySide6.QtCore import QEvent, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QColor, QFont, QKeyEvent
@@ -501,8 +501,8 @@ class CaptionsTab(QWidget):
 
     def _caption_at(self, ph: int) -> dict[str, Any] | None:
         for c in self.track().get("captions") or []:
-            if isinstance(c, dict) and int(c.get("start") or 0) <= ph < int(c.get("end") or 0):
-                return c
+            if int(c.get("start") or 0) <= ph < int(c.get("end") or 0):
+                return cast(dict[str, Any], c)
         return None
 
     def _fill(self) -> None:
