@@ -3,6 +3,9 @@
 # Same configure flags as scripts/dev/build-ffmpeg.sh (python/tests/test_ffmpeg_ppa.py), but
 # every optional library is required, so a build never silently loses one.
 # scripts/release/make-ffmpeg-source-package.sh copies the version file here.
+# Ubuntu builds with LTO by default; FFmpeg's assembly does not link with it (build-ffmpeg.sh uses none).
+export DEB_BUILD_MAINT_OPTIONS := optimize=-lto
+
 include debian/ffmpeg-version.env
 
 PREFIX := /opt/cfa4/ffmpeg-$(CFA4_FFMPEG_VERSION)
