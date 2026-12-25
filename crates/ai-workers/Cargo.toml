@@ -1,6 +1,6 @@
 [package]
 name = "cfa4-ai-workers"
-description = "CFA4 AI worker client (AI-MOVE phase 3): runs the speech worker over the CFA4 AI worker protocol v3 and exposes it as a cfa4-speech Transcriber; no network, no download"
+description = "CFA4 AI worker client (AI-MOVE phase 3): runs the speech worker over the CFA4 AI worker protocol v5, exposes it as a cfa4-speech Transcriber and runs text generation in the language-model worker; no network, no download"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

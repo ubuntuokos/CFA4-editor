@@ -54,12 +54,12 @@ pub struct Segments {
 }
 
 impl Segments {
-    fn new(dir: &Path) -> Self {
+    pub(crate) fn new(dir: &Path) -> Self {
         Self { dir: dir.to_path_buf(), names: Vec::new() }
     }
 
     /// Create a segment of `bytes` (zero filled, or the given content) and return its protocol name.
-    fn create(&mut self, content: &[u8], total: usize) -> Result<String, JobError> {
+    pub(crate) fn create(&mut self, content: &[u8], total: usize) -> Result<String, JobError> {
         let token = format!(
             "{:x}{:x}{:x}",
             std::process::id(),
@@ -75,7 +75,7 @@ impl Segments {
         Ok(format!("/{name}"))
     }
 
-    fn read(&self, shm: &str, len: usize) -> Result<Vec<u8>, JobError> {
+    pub(crate) fn read(&self, shm: &str, len: usize) -> Result<Vec<u8>, JobError> {
         let name = shm
             .strip_prefix('/')
             .filter(|n| self.names.iter().any(|m| m == n))
@@ -220,6 +220,7 @@ pub fn run_job<R: BufRead, W: Write>(
             seed: None,
             range: None,
             chunk: None,
+            sequence: None,
         }),
     )
     .map_err(transport)?;
