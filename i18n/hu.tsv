@@ -7117,3 +7117,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Slip: {offset} frame	Belső csúsztatás: {offset} képkocka
 	Slip: {offset} frames	Belső csúsztatás: {offset} képkocka
 	at the media limit	a média határán
+	Full Screen Program Monitor	Programmonitor teljes képernyőn

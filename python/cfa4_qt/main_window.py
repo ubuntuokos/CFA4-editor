@@ -48,6 +48,7 @@ from .import_report import open_import_report
 from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
 from .panels.about import AboutDialog
+from .panels.cinema import Cinema
 from .panels.clip_dialogs import DIALOGS as CLIP_DIALOGS
 from .panels.clip_dialogs import ClipDialog
 from .panels.credits import CreditsDialog
@@ -635,6 +636,7 @@ class MainWindow(QMainWindow):
         self.timeline.canvas.files_dropped.connect(self.place_files)
         self.timeline.canvas.files_dropped_empty.connect(self.sequence_from_files)
         self.timeline.canvas.menu_host = self
+        self.cinema = Cinema(self, self.monitor, self.toggle_full_screen)
         self.timeline.canvas.slip_dragged.connect(lambda state: self.monitor.slip.drag(state, self.timeline.canvas.sequence))
         self.timeline.canvas.gop_marks_wanted.connect(lambda: self.update_gop_marks(force=True))
         self._gop_marks_revision: Any = None
@@ -1165,6 +1167,7 @@ class MainWindow(QMainWindow):
             ("view.zoomIn", N_("Zoom In"), ["View"], "="),
             ("view.zoomOut", N_("Zoom Out"), ["View"], "-"),
             ("view.zoomToSequence", N_("Zoom to Sequence"), ["View"], "\\"),
+            ("view.fullScreenProgram", N_("Full Screen Program Monitor"), ["View"], ""),
             ("help.revealLogFiles", N_("Reveal Log Files…"), ["Help"], ""),
             ("help.systemCompatibilityReport", N_("System Compatibility Report…"), ["Help"], ""),
             ("sequence.profilesDialog", N_("Sequence Profiles…"), ["Sequence"], ""),
@@ -2773,6 +2776,9 @@ class MainWindow(QMainWindow):
                 dock_commands.run(self, cid, dict(params or {}))
             except dock_commands.DockError as e:
                 self._command_failed(cid, str(e))
+            return True
+        if cid == "view.fullScreenProgram":
+            self.cinema.toggle()
             return True
         if cid == "view.compare.setReference":
             p = params or {}

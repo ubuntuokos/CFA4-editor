@@ -338,3 +338,30 @@ def test_real_engine_u1d_slip_monitor(app: Any, tmp_path: Path) -> None:  # noqa
         win._quit_confirmed = True
         win.close()
         engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_u1d_cinema_mode(app: Any, tmp_path: Path) -> None:  # noqa: F811
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1440, 900)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        monitor, cinema = win.monitor, win.cinema
+        monitor.set_view(safe_margins=True)
+        view = monitor.view
+        cinema.toggle()
+        assert cinema.isVisible() and view.parentWidget() is cinema and not monitor.mv.safe_margins
+        assert wait_until(app, lambda: cinema.size() == win.size(), 10_000)
+        assert not cinema.toggle()
+        assert not cinema.isVisible() and view.parentWidget() is monitor and monitor.mv.safe_margins
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()

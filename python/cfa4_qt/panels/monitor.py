@@ -1849,6 +1849,7 @@ class ProgramMonitor(Monitor):
         self.compare_box.hide()
         row.addWidget(self.compare_box, 1)
         row.addWidget(self.view, 1)
+        self.view_row = row  # cinema mode borrows the picture and puts it back here
         lay.insertLayout(0, row, 1)
         self._ref_busy = False
         self._ref_shown: tuple[Any, ...] | None = None

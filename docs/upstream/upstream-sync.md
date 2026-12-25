@@ -657,7 +657,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #4010 | Name Apple Intermediate Codec and show why a clip is unreadable (part of #3646) | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.18.0 | #4087 | gpu: the off-screen instance reads wgpu's flag variables (#4084) | C+D | kihagy: csak WSL2 / Windows | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.18.0 | #1665 | Projects: Open Project asks to save unsaved changes first | D | már megvan (Qt6): a mentetlen változásokra a Qt6 a megnyitás előtt rákérdez (`confirm_unsaved`) | kézi port | – | – | lezárva |
-| 0.18.0 | #3708 | Monitor: full-screen Program monitor cinema mode (#3652) | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.18.0 | #3708 | Monitor: full-screen Program monitor cinema mode (#3652) | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.18.0 | #4234 | About: credits tables fit without side-scrolling and their columns resize | D | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.18.0 | #4356 | Timeline: a dragged transition snaps like a trimmed clip (#4328) | D | átvesz (Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
 | 0.18.0 | #3964 | i18n(zh-cn): translate the 41 strings the report listed as missing | E | tulajdonosi döntés | – | – | – | tervezett |
