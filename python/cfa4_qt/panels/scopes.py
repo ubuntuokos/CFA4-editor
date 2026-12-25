@@ -327,12 +327,12 @@ class ScopesView(QWidget):
     def _vector_graticule(self, p: QPainter, sq: QRectF, hls: bool, meta: dict[str, Any]) -> None:
         c = sq.center()
         extent = float(meta.get("extent") or 0.6)
-        scale = sq.width() / 2 / extent
+        unit = sq.width() / 2 / extent
 
         def at(cb: float, cr: float) -> QPointF:
-            return QPointF(c.x() + cb * scale, c.y() - cr * scale)
+            return QPointF(c.x() + cb * unit, c.y() - cr * unit)
 
-        ring = 0.5 * scale
+        ring = 0.5 * unit
         p.setBrush(Qt.BrushStyle.NoBrush)
         p.setPen(QPen(QColor(content.SCOPE_GRID_STRONG), 1))
         p.drawEllipse(c, ring, ring)
