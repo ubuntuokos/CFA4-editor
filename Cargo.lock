@@ -3151,8 +3151,10 @@ dependencies = [
  "cfa4-texture-backend",
  "cfa4-texture-host",
  "cfa4-texture-model",
+ "pollster",
  "serde_json",
  "sha2",
+ "wgpu",
 ]
 
 [[package]]
