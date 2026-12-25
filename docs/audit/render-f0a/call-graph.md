@@ -608,6 +608,8 @@ graph LR
 | `cfa4-export/audio_out.rs` | `cfa4-project` | `ItemId`, `TrackId` |
 | `cfa4-export/audio_out.rs` | `cfa4-render` | `SourceProvider`, `audio` |
 | `cfa4-export/audio_out.rs` | `cfa4-time` | `TimeRange` |
+| `cfa4-export/bd_subtitle.rs` | `cfa4-project` | `Caption` |
+| `cfa4-export/bd_subtitle.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-export/boundary_reencode.rs` | `cfa4-smart-edit` | `capabilities`, `media_index`, `plan` |
 | `cfa4-export/boundary_reencode_av1.rs` | `cfa4-smart-edit` | `av1_index`, `media_index`, `plan` |
 | `cfa4-export/boundary_reencode_hevc.rs` | `cfa4-smart-edit` | `capabilities`, `media_index`, `plan` |
@@ -838,6 +840,7 @@ graph LR
 | `cfa4-render/bake.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-render/blend.rs` | `cfa4-color` | `linear_to_srgb` |
 | `cfa4-render/camera_path.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-render/camera_warp.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/cftrack.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-render/cftrack.rs` | `cfa4-project` | `TrackMethod` |
 | `cfa4-render/color_match.rs` | `cfa4-color` | `WorkingSpace` |
@@ -908,6 +911,7 @@ graph LR
 | `cfa4-render/remix.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-render/remix.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/remix.rs` | `cfa4-time` | `Tick` |
+| `cfa4-render/scheduler.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/subspace.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/template.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-render/track.rs` | `cfa4-geom` | `Affine` |
@@ -1096,9 +1100,9 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 934 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 945 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (39)
+### Képkocka, kép, pixel (41)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1140,6 +1144,8 @@ A többi 934 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `mask.rs` | struct | `ObjectRaster` |
 | `cfa4-render` | `multicam.rs` | struct | `PageLayout` |
 | `cfa4-render` | `plan.rs` | enum | `FramePlan` |
+| `cfa4-render` | `scheduler.rs` | struct | `FrameCache` |
+| `cfa4-render` | `scheduler.rs` | struct | `FrameKey` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
 ### Idő (10)
@@ -1157,7 +1163,7 @@ A többi 934 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (40)
+### Job, sor, folyamat, megszakítás (43)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1194,6 +1200,9 @@ A többi 934 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `cftrack.rs` | struct | `CorrStep` |
 | `cfa4-render` | `plan.rs` | enum | `PlanStep` |
 | `cfa4-render` | `plane.rs` | struct | `PlaneStep` |
+| `cfa4-render` | `scheduler.rs` | struct | `CancelToken` |
+| `cfa4-render` | `scheduler.rs` | struct | `Job` |
+| `cfa4-render` | `scheduler.rs` | struct | `JobId` |
 | `cfa4-render` | `template.rs` | struct | `TemplateStep` |
 | `cfa4-render` | `track.rs` | struct | `Step` |
 | `cfa4-route` | `gpu_unlock.rs` | enum | `Status` |
