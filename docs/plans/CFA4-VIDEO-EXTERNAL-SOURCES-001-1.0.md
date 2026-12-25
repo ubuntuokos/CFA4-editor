@@ -1,5 +1,7 @@
 # CFA4-VIDEO-EXTERNAL-SOURCES-001 v1.0: külső videóforrások (metaadat, felirat, átirat, engedélyes letöltés)
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-editor/docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-1.0.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-1.0.md); ez a másolat nem érvényes** (a CFA4-Plans a legfrissebben elfogadott; István, 2026-12-25, a Plans #406 átvitel után; CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
 > **Elsőbbség (felülírási sorrend):** ez az alap-terv < [F1-1.0](CFA4-VIDEO-EXTERNAL-SOURCES-001-F1-1.0.md) < [F2–F6-1.0](CFA4-VIDEO-EXTERNAL-SOURCES-001-F2-F6-1.0.md) < [DÖNTÉSEK 2026-12-10](CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md); ütközés esetén a későbbi, a legfrissebben elfogadott érvényes. (CFA4-PLANS-DUPLIKACIO-001, 3. fejezet, István jóváhagyta 2026-12-19)
 
 > **Állapot:** JÓVÁHAGYVA – végleges (FINAL-1.0). Horváth István 2026-11-15-én 23:40-kor (Europe/Budapest) jóváhagyta. A V-1–V-14 döntéseket István 2026-11-15-én meghozta (11. fejezet). A jóváhagyás a tervre szól, nem megvalósítási engedély: minden fázis (F0–F6) külön engedélyt igényel, automatikus merge vagy kiadás nincs. A dokumentum a `main`-en van.

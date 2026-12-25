@@ -17,12 +17,19 @@
 //! size when unspecified), in video range unless the reference low / high data codes span the
 //! whole code range; 4:2:2 chroma is shared by the two pixels of a pair.
 //!
-//! Not decoded (an "unsupported" error): run-length encoded elements, 1-bit and floating-point
-//! components, transposed orientations.
+//! High dynamic range files (SMPTE ST 268-2, version `V2.0HDR`) are read too: the datum mapping
+//! direction (field 16.2) says whether the first datum of a 32-bit word sits in its low bits
+//! (0) or its high bits (1, what every earlier file does); the transfer (BT.2020, PQ, HLG, sRGB)
+//! and colorimetric (BT.2020, P3 D65) extensions set the frame's [`ColorInfo`] and are tagged in
+//! the media info's pixel format; and bit depth 253 (binary16 half-float RGB / RGBA) is decoded
+//! to linear float frames.
+//!
+//! Not decoded (an "unsupported" error): run-length encoded elements, 1-bit components, half-float
+//! Y'CbCr, ICTCP and BT.2020 constant-luminance signals, transposed orientations.
 
 use std::sync::Arc;
 
-use cfa4_color::{ColorInfo, Matrix, Range, normalize_c, normalize_y, ycbcr_to_rgb};
+use cfa4_color::{ColorInfo, Matrix, Primaries, Range, Transfer, linear_to_srgb, normalize_c, normalize_y, to_linear, ycbcr_to_rgb};
 use cfa4_frame::{Chroma, PixelData, VideoFrame};
 use cfa4_time::FrameRate;
 
@@ -76,10 +83,16 @@ enum Packing {
     Bytes,
     /// One 16-bit word per component; the value is `word >> shift` (12-bit method A: 4).
     Words { shift: u32 },
-    /// Three 10-bit components per 32-bit word, the first in the high bits, above `pad` bits.
-    Ten { pad: u32 },
+    /// Three 10-bit components per 32-bit word above `pad` bits: the first in the high bits, or
+    /// (`low_first`, ST 268-2 datum mapping direction 0) in the low bits.
+    Ten { pad: u32, low_first: bool },
+    /// Two 16-bit halves per 32-bit word, the value being `half >> shift`: the first component in
+    /// the high half, or (`low_first`) in the low half (12-bit components, ST 268-2 direction 0).
+    Halves { shift: u32, low_first: bool },
     /// `bits`-bit components back to back in 32-bit words, low bits first (packing 0).
     Packed { bits: u32 },
+    /// The same, high bits first (ST 268-2 datum mapping direction 1).
+    PackedHigh { bits: u32 },
 }
 
 impl Packing {
@@ -89,8 +102,9 @@ impl Packing {
         let raw = match self {
             Packing::Bytes => comps,
             Packing::Words { .. } => comps.checked_mul(2)?,
+            Packing::Halves { .. } => comps.checked_mul(2)?,
             Packing::Ten { .. } => comps.div_ceil(3).checked_mul(4)?,
-            Packing::Packed { bits } => comps.checked_mul(bits as usize)?.div_ceil(32).checked_mul(4)?,
+            Packing::Packed { bits } | Packing::PackedHigh { bits } => comps.checked_mul(bits as usize)?.div_ceil(32).checked_mul(4)?,
         };
         raw.checked_next_multiple_of(4)
     }
@@ -101,10 +115,16 @@ impl Packing {
         match self {
             Packing::Bytes => out.extend(line.iter().take(comps).map(|&b| u16::from(b))),
             Packing::Words { shift } => out.extend((0..comps).map(|i| order.u16(line, i * 2) >> shift)),
-            Packing::Ten { pad } => {
+            Packing::Halves { shift, low_first } => out.extend((0..comps).map(|i| {
+                let word = order.u32(line, i / 2 * 4);
+                let half = if (i % 2 == 0) == low_first { word & 0xFFFF } else { word >> 16 };
+                (half >> shift) as u16
+            })),
+            Packing::Ten { pad, low_first } => {
                 for w in 0..comps.div_ceil(3) {
                     let word = order.u32(line, w * 4);
-                    for s in [20 + pad, 10 + pad, pad] {
+                    let shifts = if low_first { [pad, 10 + pad, 20 + pad] } else { [20 + pad, 10 + pad, pad] };
+                    for s in shifts {
                         if out.len() < comps {
                             out.push(((word >> s) & 0x3FF) as u16);
                         }
@@ -118,6 +138,15 @@ impl Packing {
                     let at = bit / 32 * 4;
                     let pair = u64::from(order.u32(line, at)) | (u64::from(order.u32(line, at + 4)) << 32);
                     out.push(((pair >> (bit % 32)) & mask) as u16);
+                }
+            }
+            Packing::PackedHigh { bits } => {
+                let mask = (1u64 << bits) - 1;
+                for i in 0..comps {
+                    let bit = i * bits as usize;
+                    let at = bit / 32 * 4;
+                    let pair = (u64::from(order.u32(line, at)) << 32) | u64::from(order.u32(line, at + 4));
+                    out.push(((pair >> (64 - bit % 32 - bits as usize)) & mask) as u16);
                 }
             }
         }
@@ -190,8 +219,29 @@ struct Element<'a> {
     flip_y: bool,
     stride: usize,
     data: &'a [u8],
-    /// Tag of a logarithmic transfer characteristic (header codes 1 and 3), for the media info.
-    log: Option<&'static str>,
+    /// Tags of the transfer characteristic and colorimetry (a logarithmic transfer, header codes 1
+    /// and 3; the ST 268-2 extensions), for the media info.
+    tags: Vec<&'static str>,
+    /// The components are binary16 half-floats (bit depth 253).
+    float: bool,
+    /// How the half-float values are encoded; linear light unless the header says otherwise.
+    float_transfer: Transfer,
+    /// Transfer and primaries named by the ST 268-2 extension codes (`None`: sRGB / BT.709 as before).
+    transfer: Option<Transfer>,
+    primaries: Option<Primaries>,
+}
+
+impl Element<'_> {
+    /// The frame's colour description for integer components.
+    fn color(&self) -> ColorInfo {
+        let base = ColorInfo::SRGB_FULL;
+        ColorInfo { transfer: self.transfer.unwrap_or(base.transfer), primaries: self.primaries.unwrap_or(base.primaries), ..base }
+    }
+
+    /// `label` followed by the transfer / colorimetry tags, for the media info.
+    fn describe(&self, label: String) -> String {
+        self.tags.iter().fold(label, |acc, tag| format!("{acc}, {tag}"))
+    }
 }
 
 impl Element<'_> {
@@ -231,6 +281,18 @@ fn element<'a>(name: &str, bytes: &'a [u8]) -> Result<Element<'a>> {
     let transfer = bytes.get(el + 21).copied().unwrap_or(0);
     let colorimetric = bytes.get(el + 22).copied().unwrap_or(0);
     let bits = bytes.get(el + 23).copied().unwrap_or(0);
+    // ST 268-2 (version V2.0HDR): the datum mapping direction (field 16.2) and the extension codes
+    let hdr = bytes.get(8..15) == Some(b"V2.0HDR".as_slice());
+    let direction = if hdr { bytes.get(668).copied().unwrap_or(0) } else { 1 };
+    if direction > 1 {
+        return Err(unsupported(name, format!("datum mapping direction {direction}")));
+    }
+    let low_first = direction == 0;
+    let float = bits == 253;
+    if float && !hdr {
+        return Err(unsupported(name, "floating-point components".into()));
+    }
+    let bits = if float { 16 } else { bits };
     let packing = order.u16(bytes, el + 24);
     let encoding = order.u16(bytes, el + 26);
     let element_offset = order.u32(bytes, el + 28);
@@ -242,15 +304,28 @@ fn element<'a>(name: &str, bytes: &'a [u8]) -> Result<Element<'a>> {
     if encoding != 0 {
         return Err(unsupported(name, "run-length encoding".into()));
     }
-    let layout = match (bits, packing) {
-        (8, _) => Packing::Bytes,
-        (16, _) => Packing::Words { shift: 0 },
-        (10, 1) => Packing::Ten { pad: 2 },
-        (10, 2) => Packing::Ten { pad: 0 },
-        (12, 1) => Packing::Words { shift: 4 },
-        (12, 2) => Packing::Words { shift: 0 },
-        (10 | 12, 0) => Packing::Packed { bits: u32::from(bits) },
-        (b, p) => return Err(unsupported(name, format!("{b}-bit components with packing {p}"))),
+    let layout = if hdr {
+        // ST 268-2 clause 8: the datum order within each 32-bit word follows the mapping direction
+        match (bits, packing) {
+            (8 | 16, _) | (10 | 12, 0) if low_first => Packing::Packed { bits: u32::from(bits) },
+            (8 | 16, _) | (10 | 12, 0) => Packing::PackedHigh { bits: u32::from(bits) },
+            (10, 1) => Packing::Ten { pad: 2, low_first },
+            (10, 2) => Packing::Ten { pad: 0, low_first },
+            (12, 1) => Packing::Halves { shift: 4, low_first },
+            (12, 2) => Packing::Halves { shift: 0, low_first },
+            (b, p) => return Err(unsupported(name, format!("{b}-bit components with packing {p}"))),
+        }
+    } else {
+        match (bits, packing) {
+            (8, _) => Packing::Bytes,
+            (16, _) => Packing::Words { shift: 0 },
+            (10, 1) => Packing::Ten { pad: 2, low_first: false },
+            (10, 2) => Packing::Ten { pad: 0, low_first: false },
+            (12, 1) => Packing::Words { shift: 4 },
+            (12, 2) => Packing::Words { shift: 0 },
+            (10 | 12, 0) => Packing::Packed { bits: u32::from(bits) },
+            (b, p) => return Err(unsupported(name, format!("{b}-bit components with packing {p}"))),
+        }
     };
     let (flip_x, flip_y) = match orientation {
         0 => (false, false),
@@ -263,6 +338,7 @@ fn element<'a>(name: &str, bytes: &'a [u8]) -> Result<Element<'a>> {
     // video range unless the reference codes span every code value
     let range = if low_code == 0 && high_code == max { Range::Full } else { Range::Limited };
     let matrix = match colorimetric {
+        14 if hdr => Matrix::Bt2020Ncl,
         5 | 6 => Matrix::Bt709,
         7..=10 => Matrix::Bt601,
         _ => cfa4_frame::default_matrix(w as u32, h as u32),
@@ -277,6 +353,13 @@ fn element<'a>(name: &str, bytes: &'a [u8]) -> Result<Element<'a>> {
         101 => ycbcr(3, true, true),
         102 => ycbcr(3, false, false),
         103 => ycbcr(4, false, true),
+        // ST 268-2 table 10: the same RGB(A) data in other component orders
+        53 => Components::Rgb { n: 3, map: [Some(2), Some(1), Some(0), None] },
+        54 => Components::Rgb { n: 4, map: [Some(2), Some(1), Some(0), Some(3)] },
+        55 => Components::Rgb { n: 4, map: [Some(1), Some(2), Some(3), Some(0)] },
+        56 => Components::Rgb { n: 3, map: [Some(0), Some(1), Some(2), None] },
+        57 => Components::Rgb { n: 4, map: [Some(0), Some(1), Some(2), Some(3)] },
+        58 => Components::Rgb { n: 4, map: [Some(3), Some(2), Some(1), Some(0)] },
         d => return Err(unsupported(name, format!("descriptor {d}"))),
     };
     let n = components.per_pixel();
@@ -291,17 +374,83 @@ fn element<'a>(name: &str, bytes: &'a [u8]) -> Result<Element<'a>> {
     let size = stride.checked_mul(h - 1).and_then(|s| s.checked_add(stride - pad)).ok_or_else(|| err(name, "picture too large"))?;
     let data = offset.checked_add(size).and_then(|end| bytes.get(offset..end)).ok_or_else(|| err(name, "truncated image data"))?;
     // printing density (1) and logarithmic (3) transfers hold film-log codes, not display codes
-    let log = match transfer {
-        1 => Some("printing density"),
-        3 => Some("log"),
-        _ => None,
-    };
-    Ok(Element { order, w, h, bits: u32::from(bits), layout, components, flip_x, flip_y, stride, data, log })
+    let mut tags = Vec::new();
+    match transfer {
+        1 => tags.push("printing density"),
+        3 => tags.push("log"),
+        _ => {}
+    }
+    let (mut new_transfer, mut primaries, mut float_transfer) = (None, None, Transfer::Linear);
+    if matches!(transfer, 6..=8) {
+        float_transfer = Transfer::Bt709;
+    }
+    if hdr {
+        // the ST 268-2 extension codes; ICTCP and constant-luminance signals need other maths
+        match transfer {
+            14 => (new_transfer, float_transfer) = (Some(Transfer::Bt709), Transfer::Bt709),
+            15 => return Err(unsupported(name, "BT.2020 constant-luminance signals".into())),
+            16 => tags.push("xvYCC"),
+            17 => {
+                (new_transfer, float_transfer) = (Some(Transfer::Pq), Transfer::Pq);
+                tags.push("PQ");
+            }
+            18 | 20 => return Err(unsupported(name, "ICTCP signals".into())),
+            19 => {
+                (new_transfer, float_transfer) = (Some(Transfer::Hlg), Transfer::Hlg);
+                tags.push("HLG");
+            }
+            21 => tags.push("gamma 2.6"),
+            22 => (new_transfer, float_transfer) = (Some(Transfer::Srgb), Transfer::Srgb),
+            _ => {}
+        }
+        match colorimetric {
+            14 => {
+                primaries = Some(Primaries::Bt2020);
+                tags.push("BT.2020");
+            }
+            15 => {
+                primaries = Some(Primaries::P3D65);
+                tags.push("P3 D65");
+            }
+            16 => tags.push("P3 DCI"),
+            17 => tags.push("P3 D60"),
+            18 => tags.push("ACES"),
+            _ => {}
+        }
+    }
+    Ok(Element {
+        order,
+        w,
+        h,
+        bits: u32::from(bits),
+        layout,
+        components,
+        flip_x,
+        flip_y,
+        stride,
+        data,
+        tags,
+        float,
+        float_transfer,
+        transfer: new_transfer,
+        primaries,
+    })
 }
 
 /// Decode the first image element of a DPX file to straight-alpha RGBA8, top row first.
 pub fn decode(name: &str, bytes: &[u8]) -> Result<Raster> {
     let e = element(name, bytes)?;
+    if e.float {
+        let (px, has_alpha) = float_pixels(name, &e)?;
+        let to8 = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+        let rgba = px
+            .chunks_exact(4)
+            .flat_map(|p| {
+                [to8(linear_to_srgb(p[0].clamp(0.0, 1.0))), to8(linear_to_srgb(p[1].clamp(0.0, 1.0))), to8(linear_to_srgb(p[2].clamp(0.0, 1.0))), to8(p[3])]
+            })
+            .collect();
+        return Ok(Raster { width: e.w as u32, height: e.h as u32, rgba, has_alpha });
+    }
     let mut rgba = vec![0u8; e.w * e.h * 4];
     e.for_each(|x, dx, dy, line| {
         let o = (dy * e.w + dx) * 4;
@@ -330,12 +479,17 @@ pub struct Decoded {
 pub fn decode_deep(name: &str, bytes: &[u8]) -> Result<Decoded> {
     let e = element(name, bytes)?;
     let timing = timing(e.order, bytes);
+    if e.float {
+        let (px, has_alpha) = float_pixels(name, &e)?;
+        let mut frame = VideoFrame::rgba_f32(e.w as u32, e.h as u32, px);
+        frame.color = ColorInfo { transfer: Transfer::Linear, ..e.color() };
+        let alpha = matches!(e.components, Components::Rgb { map, .. } if map[3].is_some());
+        let pixel_format = e.describe(format!("{} half-float", if alpha { "RGBA" } else { "RGB" }));
+        return Ok(Decoded { frame, has_alpha, pixel_format, timing });
+    }
     if e.bits <= 8 {
         let r = decode(name, bytes)?;
-        let mut pixel_format = if r.has_alpha { "RGBA 8-bit" } else { "RGB 8-bit" }.to_string();
-        if let Some(log) = e.log {
-            pixel_format = format!("{pixel_format}, {log}");
-        }
+        let pixel_format = e.describe(if r.has_alpha { "RGBA 8-bit" } else { "RGB 8-bit" }.to_string());
         return Ok(Decoded { frame: VideoFrame::rgba8(r.width, r.height, r.rgba), has_alpha: r.has_alpha, pixel_format, timing });
     }
     let (w, h, n) = (e.w, e.h, e.w * e.h);
@@ -357,7 +511,7 @@ pub fn decode_deep(name: &str, bytes: &[u8]) -> Result<Decoded> {
             let has_alpha = alpha.as_ref().is_some_and(|a| a.iter().any(|&v| v != max));
             let label = if alpha.is_some() { "RGBA" } else { "RGB" };
             let data = PixelData::Rgb16 { planes: planes.map(Arc::new), bits: e.bits, alpha: alpha.map(Arc::new) };
-            (data, has_alpha, label.to_string(), ColorInfo::SRGB_FULL)
+            (data, has_alpha, label.to_string(), e.color())
         }
         Components::YCbCr { n: per, sub, alpha, matrix, range } => {
             let cw = if sub { w.div_ceil(2) } else { w };
@@ -384,16 +538,52 @@ pub fn decode_deep(name: &str, bytes: &[u8]) -> Result<Decoded> {
             let has_alpha = a.as_ref().is_some_and(|a| a.iter().any(|&v| v != max));
             let chroma = if sub { Chroma::C422 } else { Chroma::C444 };
             let label = format!("YUV{} {}", if alpha { "A" } else { "" }, chroma.label());
-            let color = ColorInfo { matrix, range, ..ColorInfo::SRGB_FULL };
+            let color = ColorInfo { matrix, range, ..e.color() };
             (PixelData::Yuv16 { planes: [Arc::new(y), Arc::new(cb), Arc::new(cr)], chroma, bits: e.bits, alpha: a.map(Arc::new) }, has_alpha, label, color)
         }
     };
     let frame = VideoFrame { width: w as u32, height: h as u32, data, color, par: (1, 1), pts: cfa4_time::Tick::ZERO, layout: Default::default() };
-    let mut pixel_format = format!("{label} {}-bit", e.bits);
-    if let Some(log) = e.log {
-        pixel_format = format!("{pixel_format}, {log}");
-    }
+    let pixel_format = e.describe(format!("{label} {}-bit", e.bits));
     Ok(Decoded { frame, has_alpha, pixel_format, timing })
+}
+
+/// A binary16 value as `f32`.
+fn half_to_f32(h: u16) -> f32 {
+    let sign = if h & 0x8000 != 0 { -1.0 } else { 1.0 };
+    let frac = f32::from(h & 0x3FF);
+    match (h >> 10) & 0x1F {
+        0 => sign * frac * 2f32.powi(-24),
+        31 if frac == 0.0 => sign * f32::INFINITY,
+        31 => f32::NAN,
+        e => sign * (1.0 + frac / 1024.0) * 2f32.powi(i32::from(e) - 15),
+    }
+}
+
+/// The half-float picture as linear-light straight-alpha floats (RGBA, 4 per pixel, top row
+/// first) and whether any pixel is not fully opaque. NaN reads as 0, infinities are clamped.
+fn float_pixels(name: &str, e: &Element<'_>) -> Result<(Vec<f32>, bool)> {
+    let Components::Rgb { n, map } = e.components else {
+        return Err(unsupported(name, "half-float Y'CbCr components".into()));
+    };
+    let mut out = vec![1.0f32; e.w * e.h * 4];
+    // every binary16 value, converted once: NaN reads as 0 and infinities are clamped
+    static HALVES: std::sync::OnceLock<Vec<f32>> = std::sync::OnceLock::new();
+    let halves = HALVES.get_or_init(|| (0..=u16::MAX).map(half_to_f32).map(|v| if v.is_nan() { 0.0 } else { v.clamp(-65504.0, 65504.0) }).collect());
+    let value = |line: &[u16], i: usize| halves.get(usize::from(line.get(i).copied().unwrap_or(0))).copied().unwrap_or(0.0);
+    e.for_each(|x, dx, dy, line| {
+        let Some(px) = out.get_mut((dy * e.w + dx) * 4..).and_then(|s| s.get_mut(..4)) else { return };
+        for (c, slot) in px.iter_mut().zip(map) {
+            if let Some(i) = slot {
+                *c = value(line, x * n + i);
+            }
+        }
+        for c in px.iter_mut().take(3) {
+            let l = to_linear(*c, e.float_transfer);
+            *c = if l.is_finite() { l } else { 0.0 };
+        }
+    });
+    let has_alpha = map[3].is_some() && out.chunks_exact(4).any(|p| p[3] != 1.0);
+    Ok((out, has_alpha))
 }
 
 /// The time code (television header) and frame rate (television header, else film header) of a
@@ -690,5 +880,155 @@ mod tests {
         f[ELEMENT + 32..ELEMENT + 36].copy_from_slice(&(u32::MAX - 1).to_be_bytes());
         assert!(decode("a.dpx", &file(true, 1, 2, 50, 8, 0, 0, &[0; 4])).is_err());
         assert!(decode("a.dpx", &f).is_ok());
+    }
+
+    /// A V2.0HDR file (ST 268-2) with the given datum mapping direction.
+    fn hdr_file(big: bool, w: u32, h: u32, descriptor: u8, bits: u8, packing: u16, direction: u8, data: &[u8]) -> Vec<u8> {
+        let mut f = file(big, w, h, descriptor, bits, packing, 0, data);
+        f[8..15].copy_from_slice(b"V2.0HDR");
+        f[668] = direction;
+        f
+    }
+
+    fn words(big: bool, w: &[u32]) -> Vec<u8> {
+        w.iter().flat_map(|v| if big { v.to_be_bytes() } else { v.to_le_bytes() }).collect()
+    }
+
+    fn rgb16(f: &[u8]) -> (Vec<u16>, Vec<u16>, Vec<u16>, Option<Vec<u16>>) {
+        let PixelData::Rgb16 { planes, alpha, .. } = decode_deep("a.dpx", f).unwrap().frame.data else { panic!("not Rgb16") };
+        (planes[0].to_vec(), planes[1].to_vec(), planes[2].to_vec(), alpha.map(|a| a.to_vec()))
+    }
+
+    /// ST 268-2 clause 8: direction 1 puts the first datum of a word in its high bits (as every
+    /// earlier file does), direction 0 in its low bits; files without V2.0HDR keep the old reading.
+    #[test]
+    fn datum_mapping_direction_orders_the_data_of_a_word() {
+        for big in [true, false] {
+            // 10-bit, method A (padding at the bottom) and method B (at the top)
+            for (packing, d1, d0) in
+                [(1u16, (1u32 << 22) | (2 << 12) | (3 << 2), (1u32 << 2) | (2 << 12) | (3 << 22)), (2, (1 << 20) | (2 << 10) | 3, 1 | (2 << 10) | (3 << 20))]
+            {
+                for (direction, word) in [(1u8, d1), (0, d0)] {
+                    let f = hdr_file(big, 1, 1, 50, 10, packing, direction, &words(big, &[word]));
+                    let (r, g, b, _) = rgb16(&f);
+                    assert_eq!((r[0], g[0], b[0]), (1, 2, 3), "10-bit packing {packing} direction {direction} big {big}");
+                }
+                // a plain V2.0 file ignores field 16.2
+                let mut f = hdr_file(big, 1, 1, 50, 10, packing, 0, &words(big, &[d1]));
+                f[8..16].copy_from_slice(b"V2.0\0\0\0\0");
+                assert_eq!(rgb16(&f).0[0], 1);
+            }
+            // 12-bit components in halves of a word: R, G in the first, B in the second
+            let (r, g, b) = (0x123u32, 0x456u32, 0x789u32);
+            for (packing, shift) in [(1u16, 4), (2, 0)] {
+                let high = [(r << shift) << 16 | (g << shift), (b << shift) << 16];
+                let low = [(g << shift) << 16 | (r << shift), b << shift];
+                for (direction, w) in [(1u8, high), (0, low)] {
+                    let f = hdr_file(big, 1, 1, 50, 12, packing, direction, &words(big, &w));
+                    let (pr, pg, pb, _) = rgb16(&f);
+                    assert_eq!((u32::from(pr[0]), u32::from(pg[0]), u32::from(pb[0])), (r, g, b), "12-bit packing {packing} direction {direction} big {big}");
+                }
+            }
+            // packed 10-bit RGBA, no padding: the stream runs from the top (1) or the bottom (0)
+            let a = 0x2A5u32;
+            let high = [(1 << 22) | (2 << 12) | (3 << 2) | (a >> 8), (a & 0xFF) << 24];
+            let low = [1 | (2 << 10) | (3 << 20) | ((a & 3) << 30), a >> 2];
+            for (direction, w) in [(1u8, high), (0, low)] {
+                let f = hdr_file(big, 1, 1, 51, 10, 0, direction, &words(big, &w));
+                let (r, g, b, alpha) = rgb16(&f);
+                assert_eq!((r[0], g[0], b[0], alpha.unwrap()[0]), (1, 2, 3, a as u16), "packed direction {direction} big {big}");
+            }
+        }
+        let f = hdr_file(true, 1, 1, 50, 10, 1, 2, &[0; 4]);
+        assert!(matches!(decode_deep("a.dpx", &f), Err(MediaError::Unsupported(m)) if m.contains("direction 2")));
+    }
+
+    /// Bit depth 253: binary16 values, decoded to linear float frames (NaN reads as 0, infinity is
+    /// clamped), the same in both mapping directions; the 8-bit path shows them as sRGB.
+    #[test]
+    fn half_float_components_decode_to_linear_floats() {
+        let halves = [0x3C00u32, 0x3800, 0x0000, 0xC000, 0x7C00, 0x7E00]; // 1, 0.5, 0, -2, inf, NaN
+        for big in [true, false] {
+            let high: Vec<u32> = halves.chunks(2).map(|p| p[0] << 16 | p[1]).collect();
+            let low: Vec<u32> = halves.chunks(2).map(|p| p[1] << 16 | p[0]).collect();
+            for (direction, w) in [(1u8, high), (0, low)] {
+                let f = hdr_file(big, 2, 1, 50, 253, 0, direction, &words(big, &w));
+                let d = decode_deep("a.dpx", &f).unwrap();
+                let PixelData::RgbaF32(px) = &d.frame.data else { panic!("not RgbaF32") };
+                assert_eq!(px.as_slice(), [1.0, 0.5, 0.0, 1.0, -2.0, 65504.0, 0.0, 1.0], "direction {direction} big {big}");
+                assert_eq!((d.pixel_format.as_str(), d.has_alpha, d.frame.color.transfer), ("RGB half-float", false, Transfer::Linear));
+            }
+        }
+        // 8-bit view: linear 1.0 is white, linear 0.5 is sRGB 188, negative is black
+        let f = hdr_file(true, 2, 1, 50, 253, 0, 1, &words(true, &[0x3C00 << 16 | 0x3800, 0xC000 << 16 | 0x3C00, 0x3C00 << 16 | 0x3C00]));
+        let r = decode("a.dpx", &f).unwrap();
+        assert_eq!((r.rgba[0], r.rgba[2], r.rgba[3]), (255, 0, 255));
+        assert!((i32::from(r.rgba[1]) - 188).abs() <= 1, "{}", r.rgba[1]);
+        assert_eq!(&r.rgba[4..8], [255, 255, 255, 255]);
+        // sRGB-coded (22) half-float values are linearised: 0.5 → 0.214
+        let mut f = hdr_file(true, 1, 1, 50, 253, 0, 1, &words(true, &[0x3800 << 16 | 0x3800, 0x3800 << 16]));
+        f[ELEMENT + 21] = 22;
+        let PixelData::RgbaF32(px) = decode_deep("a.dpx", &f).unwrap().frame.data else { panic!() };
+        assert!((px[0] - 0.214_04).abs() < 1e-4, "{}", px[0]);
+        // RGBA keeps its alpha straight
+        let f = hdr_file(true, 1, 1, 51, 253, 0, 1, &words(true, &[0x3C00 << 16 | 0x3C00, 0x3C00 << 16 | 0x3800]));
+        let d = decode_deep("a.dpx", &f).unwrap();
+        let PixelData::RgbaF32(px) = &d.frame.data else { panic!() };
+        assert_eq!((px[3], d.has_alpha, d.pixel_format.as_str()), (0.5, true, "RGBA half-float"));
+        // half-float needs V2.0HDR, and has no Y'CbCr reading
+        let mut f = hdr_file(true, 1, 1, 50, 253, 0, 1, &[0; 8]);
+        f[8..16].copy_from_slice(b"V2.0\0\0\0\0");
+        assert!(matches!(decode_deep("a.dpx", &f), Err(MediaError::Unsupported(_))));
+        let f = hdr_file(true, 2, 1, 100, 253, 0, 1, &[0; 8]);
+        assert!(matches!(decode_deep("a.dpx", &f), Err(MediaError::Unsupported(m)) if m.contains("Y'CbCr")));
+        // truncated or empty data is an error, not a panic
+        for len in [0usize, 3, 7] {
+            let f = hdr_file(true, 2, 1, 50, 253, 0, 1, &vec![0; len]);
+            let r = std::panic::catch_unwind(|| decode_deep("a.dpx", &f));
+            assert!(matches!(r, Ok(Err(_))), "{len} bytes");
+        }
+    }
+
+    /// The ST 268-2 transfer and colorimetric extensions set the frame's colour description and
+    /// are tagged in the pixel format; ICTCP and constant-luminance signals are refused; a plain
+    /// V2.0 file ignores them.
+    #[test]
+    fn extension_codes_describe_the_colour() {
+        let with = |hdr: bool, transfer: u8, colorimetric: u8| {
+            let mut f = hdr_file(true, 1, 1, 50, 10, 1, 1, &[0; 4]);
+            f[ELEMENT + 21] = transfer;
+            f[ELEMENT + 22] = colorimetric;
+            if !hdr {
+                f[8..16].copy_from_slice(b"V2.0\0\0\0\0");
+            }
+            decode_deep("a.dpx", &f)
+        };
+        let d = with(true, 17, 14).unwrap();
+        assert_eq!((d.frame.color.transfer, d.frame.color.primaries, d.pixel_format.as_str()), (Transfer::Pq, Primaries::Bt2020, "RGB 10-bit, PQ, BT.2020"));
+        let d = with(true, 19, 15).unwrap();
+        assert_eq!((d.frame.color.transfer, d.frame.color.primaries, d.pixel_format.as_str()), (Transfer::Hlg, Primaries::P3D65, "RGB 10-bit, HLG, P3 D65"));
+        let d = with(true, 22, 18).unwrap();
+        assert_eq!((d.frame.color.transfer, d.pixel_format.as_str()), (Transfer::Srgb, "RGB 10-bit, ACES"));
+        assert_eq!(with(true, 21, 16).unwrap().pixel_format, "RGB 10-bit, gamma 2.6, P3 DCI");
+        for code in [15, 18, 20] {
+            assert!(matches!(with(true, code, 0), Err(MediaError::Unsupported(_))), "transfer {code}");
+        }
+        let d = with(false, 17, 14).unwrap();
+        assert_eq!((d.frame.color.transfer, d.frame.color.primaries, d.pixel_format.as_str()), (Transfer::Srgb, Primaries::Bt709, "RGB 10-bit"));
+    }
+
+    /// ST 268-2 table 10: the RGB component orders 53 to 58 (the A of 55 and 58 comes first).
+    #[test]
+    fn rgb_component_orders_of_the_hdr_extension() {
+        let px = |descriptor: u8, data: [u8; 4]| {
+            let f = file(true, 1, 1, descriptor, 8, 0, 0, &data);
+            decode("a.dpx", &f).unwrap().rgba
+        };
+        assert_eq!(px(53, [10, 20, 30, 0]), [30, 20, 10, 255]);
+        assert_eq!(px(54, [10, 20, 30, 40]), [30, 20, 10, 40]);
+        assert_eq!(px(55, [200, 1, 2, 3]), [1, 2, 3, 200]);
+        assert_eq!(px(56, [1, 2, 3, 0]), [1, 2, 3, 255]);
+        assert_eq!(px(57, [1, 2, 3, 4]), [1, 2, 3, 4]);
+        assert_eq!(px(58, [4, 3, 2, 1]), [1, 2, 3, 4]);
     }
 }

@@ -1,5 +1,7 @@
 # CFA4-VIDEO-EXTERNAL-SOURCES-001 – F2–F6 megvalósítási terv
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-editor/docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-F2-F6-1.0.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-F2-F6-1.0.md); ez a másolat nem érvényes** (a CFA4-Plans a legfrissebben elfogadott; István, 2026-12-25, a Plans #406 átvitel után; CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
 > **Állapot:** JÓVÁHAGYVA – végleges (F2–F6-1.0). Horváth István 2026-12-07-én 04:45-kor (Europe/Budapest) jóváhagyta: „F2–F6 megvalósítási terv jóváhagyom és véglegesítsd azután mehet a fejlesztés”. A tervezet 0.1 tartalma változatlan; csak ez az állapotsor, a 9. fejezet és a fájlnév változott.
 > **A jóváhagyás hatálya:** a tervre és a 2. fejezet sorrendjére szól. Az F2 szolgáltatóválasztása (K-1) **nincs eldöntve**, ezért az F2 csak az István által megnevezett szolgáltatókkal indul; az F6 a PG-4 kapujáig blokkolt.
 > **Miért van rá szükség:** István 2026-12-07-én az F2–F6 fázisokat engedélyezte („f2-f5 mehet”, „f6 is”). Az engedély a fázisok indítására szól. Az F1 mintájára (F1 terv, E-1–E-3) minden fázis kódja előtt van egy jóváhagyott, a valós tárolóállapotra írt terv, és a fő terv E-2 pontja kifejezetten előírja az F3 újraírását. Ez a fájl ezt a tervet adja; **amíg nem hagyod jóvá, kódot nem írok** (R1.2a).
