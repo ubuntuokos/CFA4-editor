@@ -1,6 +1,6 @@
 # cfa4-account-client
 
-The engine's side of the account sign-in ([CFA4-ACCOUNT-001](../../docs/plans/CFA4-ACCOUNT-001-1.0.md),
+The engine's side of the account sign-in ([CFA4-ACCOUNT-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-ACCOUNT-001-1.0.md),
 phase A2.1). The user signs in to their own provider account by the official way (OAuth 2.0
 authorization code with PKCE, or the device code flow) in the `cfa4-account` program, which keeps
 the token in the secret store; this crate holds what the engine and that program share. It has no

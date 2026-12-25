@@ -40,7 +40,7 @@ fájlok listája bővül.
 | `CFA4-ACCEL-G5-IV1-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-ACCEL-G5-IV1-001.md) | kanonikus-plans | – |
 | `CFA4-ACCEL-G5-PATCH-REVIEW-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-ACCEL-G5-PATCH-REVIEW-001.md) | kanonikus-plans | – |
 | `CFA4-ACCEL-G5-REMAINING-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-ACCEL-G5-REMAINING-001.md) | kanonikus-plans | 2026-12-11 |
-| `CFA4-ACCOUNT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-ACCOUNT-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-ACCOUNT-001-1.0.md) | kanonikus-plans | – |
 | `CFA4-ADAPTIVE-CAPABILITY-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-ADAPTIVE-CAPABILITY-001.md) | kanonikus-plans | 2026-11-14 |
 | `CFA4-AGENT-RULES-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-AGENT-RULES-001.md) | kanonikus-plans | – |
 | `CFA4-AI-MATTING-ENGINE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -240,7 +240,6 @@ egy fájlba, fejezetekbe vonja őket, a régi fájlokat törli, és a soraikat i
 változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda kerül át. A lista csak csökkenhet.
 
 - [`backlothub/`](backlothub/) → `backlothub`
-- [`CFA4-ACCOUNT-001-1.0.md`](CFA4-ACCOUNT-001-1.0.md) → `CFA4-ACCOUNT-001`
 - [`CFA4-BRANCH-OWNERSHIP-001-data/`](CFA4-BRANCH-OWNERSHIP-001-data/) → `CFA4-BRANCH-OWNERSHIP-001`
 - [`CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA.json`](CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA.json) → `CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA`
 - [`CFA4-CONTROL-SURFACE-PROFILE-SCHEMA.json`](CFA4-CONTROL-SURFACE-PROFILE-SCHEMA.json) → `CFA4-CONTROL-SURFACE-PROFILE-SCHEMA`
