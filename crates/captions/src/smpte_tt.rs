@@ -570,6 +570,7 @@ pub fn write(doc: &Document, rate: Option<FrameRate>, lang: &str, ext: &SmpteTt)
 mod tests {
     use super::*;
     use crate::Cue;
+    use crate::Format;
 
     fn tick(s: i64) -> Tick {
         Tick::from_units(s, 1)
@@ -819,5 +820,55 @@ mod tests {
         };
         assert!(cea608_cues(&ext, FrameRate::FPS_30).is_empty());
         assert!(cea608_cues(&SmpteTt::default(), FrameRate::FPS_30).is_empty());
+    }
+
+    #[test]
+    fn the_smpte_tt_format_reads_text_and_the_608_tunnel() {
+        // text cues: written and read back, and found by content
+        let bytes = crate::write(&doc(), Format::SmpteTt, crate::WriteOptions::default());
+        assert_eq!(crate::detect(&bytes, Some("xml")), Some(Format::SmpteTt));
+        assert_eq!(crate::detect(&bytes, Some("smptett")), Some(Format::SmpteTt));
+        let back = crate::parse(&bytes, Format::SmpteTt).unwrap();
+        assert_eq!(back.cues.len(), 1);
+        assert_eq!(back.cues[0].text, "Hello");
+        // a document of only the CEA-608 tunnel gives the cues of the tunnel, at the given rate
+        let (p1, p2) = crate::cea608::encode_pac(14, 0);
+        let stream = field1_stream(&[[0x14, 0x20], [0x14, 0x20], [p1, p2], [0x48, 0x49], [0x14, 0x2f], [0x14, 0x2f], [0, 0], [0x14, 0x2c], [0x14, 0x2c]]);
+        let ext = SmpteTt { information: Some(info608()), data: vec![cea608_tunnel(&stream)], ..SmpteTt::default() };
+        let xml = write(&Document::default(), Some(FrameRate::FPS_30), "en", &ext).unwrap();
+        assert_eq!(crate::detect(xml.as_bytes(), Some("xml")), Some(Format::SmpteTt));
+        let at30 = crate::parse_with_rate(xml.as_bytes(), Format::SmpteTt, Some(FrameRate::FPS_30)).unwrap();
+        assert_eq!(at30.cues.len(), 1);
+        assert!(at30.cues[0].text.contains("HI"));
+        let at25 = crate::parse_with_rate(xml.as_bytes(), Format::SmpteTt, Some(FrameRate::FPS_25)).unwrap();
+        assert!(at25.cues[0].end > at30.cues[0].end, "the same frames last longer at a lower rate");
+        // a plain TTML file is not SMPTE-TT
+        let ttml = crate::write(&doc(), Format::Ttml, crate::WriteOptions::default());
+        assert_eq!(crate::detect(&ttml, Some("ttml")), Some(Format::Ttml));
+        assert_eq!(Format::from_name("smpte-tt"), Some(Format::SmpteTt));
+        assert_eq!(Format::from_name("st2052"), Some(Format::SmpteTt));
+        assert!(Format::ALL.contains(&Format::SmpteTt));
+        assert_eq!(Format::SmpteTt.extension(), "smptett");
+    }
+
+    #[test]
+    fn the_smpte_tt_format_survives_hostile_input() {
+        let ok = write(&doc(), None, "en", &SmpteTt::default()).unwrap().into_bytes();
+        for cut in [0, 1, 7, 40, ok.len() / 2, ok.len() - 1] {
+            let r = std::panic::catch_unwind(|| {
+                let _ = crate::parse(&ok[..cut], Format::SmpteTt);
+                let _ = crate::detect(&ok[..cut], Some("xml"));
+            });
+            assert!(r.is_ok(), "cut at {cut}");
+        }
+        let mut flipped = ok.clone();
+        for i in (0..flipped.len()).step_by(7) {
+            flipped[i] ^= 0x55;
+        }
+        let r = std::panic::catch_unwind(|| {
+            let _ = crate::parse(&flipped, Format::SmpteTt);
+            let _ = crate::detect(&flipped, None);
+        });
+        assert!(r.is_ok());
     }
 }

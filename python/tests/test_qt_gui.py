@@ -679,7 +679,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
     # Cancel in either dialog cancels
     monkeypatch.setattr(CaptionExportDialog, "exec", lambda _self: QtWidgets.QDialog.DialogCode.Rejected)
     assert path_params(cmd, win, None, {}) == {"__cancel__": True}
-    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("bogus") is None
+    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("SMPTE-TT") == "smptett" and dialogs.caption_format("bogus") is None
 
 
 def test_save_as_asks_before_the_added_suffix_replaces_a_project(app, tmp_path: Path, monkeypatch):
