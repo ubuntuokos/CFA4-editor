@@ -66,6 +66,7 @@ pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_merge;
+mod mxf_labels;
 pub mod particle_emitter;
 pub use graphic_merge::manual_of as graphic_manual_of;
 pub mod grade_exchange;

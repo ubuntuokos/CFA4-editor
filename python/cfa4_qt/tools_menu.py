@@ -24,6 +24,7 @@ from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMenu
 
 from .adm_swap import open_adm_swap
+from .mxf_labels import open_mxf_labels
 from .atrac_converter import open_atrac_converter
 from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
@@ -122,6 +123,10 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         adm = audio.addAction(tr("Swap ADM Tracks…"))
         adm.setObjectName("tools.audio.admSwap")
         adm.triggered.connect(lambda _c=False: open_adm_swap(win))
+    if "mxf.audioLabels" in getattr(win.registry, "commands", {"mxf.audioLabels": None}):
+        labels = audio.addAction(tr("MCA / MGA Labels…"))
+        labels.setObjectName("tools.audio.mcaLabels")
+        labels.triggered.connect(lambda _c=False: open_mxf_labels(win))
     if "clip.removeSilence" in getattr(win.registry, "commands", {"clip.removeSilence": None}):
         silence = audio.addAction(tr("Remove Silence…"))
         silence.setObjectName("tools.audio.removeSilence")
