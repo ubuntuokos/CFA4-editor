@@ -1,9 +1,10 @@
-//! Starting the speech worker process and connecting to it.
+//! Starting a worker process and connecting to it, and the speech transcriber on top.
 
+use std::ffi::OsString;
 use std::io::{BufReader, BufWriter};
 use std::os::unix::fs::DirBuilderExt;
-use std::os::unix::net::UnixListener;
-use std::path::PathBuf;
+use std::os::unix::net::{UnixListener, UnixStream};
+use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
@@ -46,12 +47,23 @@ impl WorkerTranscriber {
     }
 }
 
-struct Guard {
+/// A started worker and its private socket directory; dropping it kills the process.
+pub(crate) struct WorkerProcess {
     child: Child,
     dir: PathBuf,
 }
 
-impl Drop for Guard {
+impl WorkerProcess {
+    /// Waits for the worker to exit by itself, then kills what is left.
+    pub(crate) fn wait_then_kill(mut self, grace: Duration) {
+        let started = Instant::now();
+        while started.elapsed() < grace && matches!(self.child.try_wait(), Ok(None)) {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+    }
+}
+
+impl Drop for WorkerProcess {
     fn drop(&mut self) {
         let _ = self.child.kill();
         let _ = self.child.wait();
@@ -70,6 +82,42 @@ fn private_dir() -> std::io::Result<PathBuf> {
     Ok(dir)
 }
 
+/// Starts the worker `exe` with the extra variables `envs` and waits until it connects.
+pub(crate) fn spawn_worker(exe: &Path, envs: &[(&str, OsString)]) -> Result<(WorkerProcess, UnixStream), String> {
+    let dir = private_dir().map_err(|e| e.to_string())?;
+    let socket = dir.join("worker.sock");
+    let listener = UnixListener::bind(&socket).map_err(|e| e.to_string())?;
+    listener.set_nonblocking(true).map_err(|e| e.to_string())?;
+    let child = Command::new(exe)
+        .env(SOCKET_ENV, &socket)
+        .envs(envs.iter().map(|(k, v)| (k, v)))
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|e| format!("cannot start the worker {}: {e}", exe.display()))?;
+    let mut process = WorkerProcess { child, dir };
+    let started = Instant::now();
+    loop {
+        match listener.accept() {
+            Ok((stream, _)) => {
+                stream.set_nonblocking(false).map_err(|e| e.to_string())?;
+                return Ok((process, stream));
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                if let Ok(Some(status)) = process.child.try_wait() {
+                    return Err(format!("the worker exited at start ({status})"));
+                }
+                if started.elapsed() > CONNECT_TIMEOUT {
+                    return Err("the worker did not connect in time".into());
+                }
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            Err(e) => return Err(e.to_string()),
+        }
+    }
+}
+
 fn io(e: impl std::fmt::Display) -> SpeechError {
     SpeechError::Io(e.to_string())
 }
@@ -80,35 +128,7 @@ impl Transcriber for WorkerTranscriber {
     }
 
     fn transcribe(&self, audio: &[f32], opts: &Options, progress: ProgressFn<'_>) -> Result<Transcript, SpeechError> {
-        let dir = private_dir().map_err(io)?;
-        let socket = dir.join("worker.sock");
-        let listener = UnixListener::bind(&socket).map_err(io)?;
-        listener.set_nonblocking(true).map_err(io)?;
-        let child = Command::new(&self.exe)
-            .env(SOCKET_ENV, &socket)
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn()
-            .map_err(|e| SpeechError::Unavailable(format!("cannot start the speech worker {}: {e}", self.exe.display())))?;
-        let mut guard = Guard { child, dir };
-        let started = Instant::now();
-        let stream = loop {
-            match listener.accept() {
-                Ok((s, _)) => break s,
-                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                    if let Ok(Some(status)) = guard.child.try_wait() {
-                        return Err(SpeechError::Unavailable(format!("the speech worker exited at start ({status})")));
-                    }
-                    if started.elapsed() > CONNECT_TIMEOUT {
-                        return Err(SpeechError::Unavailable("the speech worker did not connect in time".into()));
-                    }
-                    std::thread::sleep(Duration::from_millis(20));
-                }
-                Err(e) => return Err(io(e)),
-            }
-        };
-        stream.set_nonblocking(false).map_err(io)?;
+        let (_process, stream) = spawn_worker(&self.exe, &[]).map_err(SpeechError::Unavailable)?;
         let reader = BufReader::new(stream.try_clone().map_err(io)?);
         let result = run_job(reader, BufWriter::new(stream), &self.shm_dir, &self.model, &self.models_dir, audio, opts, progress);
         match result {

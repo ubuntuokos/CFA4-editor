@@ -54,6 +54,7 @@ fn fake_worker(stream: UnixStream, shm: &Path, mode: Mode) {
                     code: ErrorCode::ModelMissing,
                     message: "whisper-base".into(),
                     retryable: None,
+                    subcode: None,
                 }),
                 &mut w,
             ),
@@ -84,6 +85,7 @@ fn fake_worker(stream: UnixStream, shm: &Path, mode: Mode) {
                         outputs: [("transcript".to_string(), out)].into(),
                         metrics: None,
                         watermarked: None,
+                        state: None,
                     }),
                     &mut w,
                 );
