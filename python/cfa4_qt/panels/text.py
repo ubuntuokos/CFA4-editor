@@ -16,7 +16,7 @@ The engine reads it out (``transcript.inspect``, ``transcript.search``, ``captio
 from __future__ import annotations
 
 import html
-from typing import Any
+from typing import Any, cast
 
 from PySide6.QtCore import QEvent, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QColor, QFont, QKeyEvent
@@ -215,14 +215,14 @@ class TranscriptTab(QWidget):
         cur = self.data.get("current")
         self.current = cur if isinstance(cur, int) else None
         if (old.get("words"), old.get("current")) != (self.data.get("words"), self.data.get("current")):
-            self.render()
+            self.render_words()
         self._enable()
 
     def set_current(self, index: Any) -> None:
         cur = index if isinstance(index, int) else None
         if cur != self.current:
             self.current = cur
-            self.render()
+            self.render_words()
 
     def set_source_view(self, on: bool) -> None:
         self.source_view = on
@@ -242,7 +242,7 @@ class TranscriptTab(QWidget):
         for b in (self.insert, self.overwrite):
             b.setEnabled(self.sel is not None and not self.data.get("subclip"))
 
-    def render(self) -> None:
+    def render_words(self) -> None:
         t = theme.current()
         words = self.words
         lo, hi = (min(self.sel), max(self.sel)) if self.sel else (-1, -2)
@@ -290,7 +290,7 @@ class TranscriptTab(QWidget):
                 self.panel.send("markers.markIn", {"target": "source", "time": words[0].get("markIn")})
                 self.panel.send("markers.markOut", {"target": "source", "time": words[-1].get("markOut")})
         self._enable()
-        self.render()
+        self.render_words()
 
     def _range_cmd(self, cmd: str) -> None:
         if self.sel is None:
@@ -303,7 +303,7 @@ class TranscriptTab(QWidget):
     def _search(self, text: str) -> None:
         if not text.strip():
             self.hits = set()
-            self.render()
+            self.render_words()
             return
         engine = self.panel.engine
 
@@ -314,7 +314,7 @@ class TranscriptTab(QWidget):
             for m in (result or {}).get("matches") or []:
                 hits.update(range(int(m.get("from") or 0), int(m.get("to") or 0) + 1))
             self.hits = hits
-            self.render()
+            self.render_words()
 
         if engine is not None and getattr(engine, "running", False):
             params: dict[str, Any] = {"query": text}
@@ -405,13 +405,13 @@ class CaptionsTab(QWidget):
         self.font_box.setMinimumContentsLength(4)
         self.font_box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.font_box.activated.connect(lambda _i: self._style({"font": self.font_box.currentText()}))
-        self.size = QDoubleSpinBox(self.body)
-        self.size.setObjectName("text.captions.style.size")
-        self.size.setRange(8, 200)
-        self.size.setSingleStep(0.5)
-        self.size.setSuffix(" px")
-        self.size.setKeyboardTracking(False)
-        self.size.valueChanged.connect(lambda v: self._filling or self._style({"size": float(v)}))
+        self.size_box = QDoubleSpinBox(self.body)
+        self.size_box.setObjectName("text.captions.style.size")
+        self.size_box.setRange(8, 200)
+        self.size_box.setSingleStep(0.5)
+        self.size_box.setSuffix(" px")
+        self.size_box.setKeyboardTracking(False)
+        self.size_box.valueChanged.connect(self._size_changed)
         self.color = QPushButton(self.body)
         self.color.setObjectName("text.captions.style.color")
         self.color.setFixedWidth(scale.px(40))
@@ -419,9 +419,9 @@ class CaptionsTab(QWidget):
         self.color.clicked.connect(self._pick_color)
         self.box = QCheckBox(tr("Box"), self.body)
         self.box.setObjectName("text.captions.style.background")
-        self.box.toggled.connect(lambda on: self._filling or self._style({"background": on}))
+        self.box.toggled.connect(self._background_toggled)
         style.addWidget(self.font_box)
-        style.addWidget(self.size)
+        style.addWidget(self.size_box)
         style.addWidget(self.color)
         style.addWidget(self.box)
         self.align: dict[str, QToolButton] = {}
@@ -491,10 +491,18 @@ class CaptionsTab(QWidget):
         self.fonts = fonts
         self._fill_style()
 
+    def _size_changed(self, v: float) -> None:
+        if not self._filling:
+            self._style({"size": float(v)})
+
+    def _background_toggled(self, on: bool) -> None:
+        if not self._filling:
+            self._style({"background": on})
+
     def _caption_at(self, ph: int) -> dict[str, Any] | None:
         for c in self.track().get("captions") or []:
             if int(c.get("start") or 0) <= ph < int(c.get("end") or 0):
-                return c
+                return cast(dict[str, Any], c)
         return None
 
     def _fill(self) -> None:
@@ -550,7 +558,8 @@ class CaptionsTab(QWidget):
                         if under is not None and c.get("id") == under.get("id"):
                             item.setFont(bold)
                         self.table.setItem(r, col, item)
-                    self.table.item(r, 0).setToolTip(tr("Go to caption"))
+                    if (first := self.table.item(r, 0)) is not None:
+                        first.setToolTip(tr("Go to caption"))
                 self.table.resizeRowsToContents()
                 # selecting rows must not scroll the list: _follow() alone decides that
                 scroll = self.table.verticalScrollBar().value()
@@ -600,8 +609,8 @@ class CaptionsTab(QWidget):
                 self.font_box.clear()
                 self.font_box.addItems(names)
             self.font_box.setCurrentText(font)
-            if not self.size.hasFocus():
-                self.size.setValue(float(st.get("size") or 40))
+            if not self.size_box.hasFocus():
+                self.size_box.setValue(float(st.get("size") or 40))
             color = rgba_color(st.get("color"))
             self.color.setStyleSheet(f"background: {color.name()};")
             self.color.setProperty("cfa4_color", color.name())
@@ -847,7 +856,11 @@ class TextPanel(QWidget):
         self.no_sequence.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.no_sequence.setEnabled(False)
         self.stack.addWidget(self.no_sequence)
-        self.tabs.currentChanged.connect(lambda _i: (self._show_tab(), self.refresh()))
+        def tab_changed(_i: int) -> None:
+            self._show_tab()
+            self.refresh()
+
+        self.tabs.currentChanged.connect(tab_changed)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(scale.px(6), scale.px(4), scale.px(6), 0)
         tabs = QHBoxLayout()
