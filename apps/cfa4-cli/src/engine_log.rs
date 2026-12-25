@@ -148,6 +148,12 @@ impl EngineLog {
     }
 }
 
+/// Escapes control characters, so message text (a project's `format` field, say) stays in its own
+/// record and cannot start a fake one.
+fn one_line(message: &str) -> String {
+    message.chars().flat_map(|c| if c.is_control() { c.escape_default().collect::<Vec<_>>() } else { vec![c] }).collect()
+}
+
 impl Log for EngineLog {
     fn enabled(&self, metadata: &Metadata<'_>) -> bool {
         let level = self.level();
@@ -159,7 +165,8 @@ impl Log for EngineLog {
             return;
         }
         let now = now_utc();
-        let line = format!("{} {:5} {} {}\n", now.format("%Y-%m-%dT%H:%M:%S%.3fZ"), record.level(), record.target(), record.args());
+        let message = one_line(&record.args().to_string());
+        let line = format!("{} {:5} {} {}\n", now.format("%Y-%m-%dT%H:%M:%S%.3fZ"), record.level(), record.target(), message);
         self.write_line(&now.format("%Y-%m-%d").to_string(), &line);
     }
 
@@ -188,6 +195,12 @@ pub fn install(data_dir: &Path) -> Option<&'static EngineLog> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn control_characters_cannot_start_a_fake_record() {
+        assert_eq!(one_line("a\r\n2026 INFO fake"), "a\\r\\n2026 INFO fake");
+        assert_eq!(one_line("plain ü"), "plain ü");
+    }
     use std::sync::atomic::{AtomicUsize, Ordering};
 
     fn temp_dir(tag: &str) -> PathBuf {

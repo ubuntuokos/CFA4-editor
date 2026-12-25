@@ -668,3 +668,16 @@ fn automate_to_sequence_places_clips_on_beat_markers() {
         assert!(s.active_sequence().unwrap().video_tracks[0].items.is_empty(), "{method}");
     }
 }
+
+#[test]
+fn project_subset_drops_source_graphics_of_items_left_behind() {
+    let mut p = cfa4_project::Project::new("P");
+    let kept = p.new_sequence("kept", cfa4_project::SequenceSettings::default(), 1, 0, None);
+    let dropped = p.new_sequence("dropped", cfa4_project::SequenceSettings::default(), 1, 0, None);
+    for id in [kept, dropped] {
+        p.source_graphics.insert(id, cfa4_project::SourceGraphic::default());
+    }
+    let sub = crate::project_tools::project_subset(&p, &[kept].into_iter().collect());
+    assert!(sub.source_graphics.contains_key(&kept));
+    assert!(!sub.source_graphics.contains_key(&dropped));
+}
