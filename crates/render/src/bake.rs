@@ -101,6 +101,7 @@ pub fn bake_grade(project: &Project, sequence: &Sequence, clip: &TrackItem, t: T
     let cx = FxCtx {
         t,
         px_scale: 1.0,
+        mask_scale: 1.0,
         seconds: (t - clip.start).seconds(),
         timecode: "",
         clip_name: &clip.name,
@@ -183,6 +184,7 @@ mod tests {
         let cx = FxCtx {
             t: Tick(0),
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "",
             clip_name: "",
