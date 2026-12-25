@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..design import content
-from ..hot_number import HotSpin
+from ..hot_number import HotSpin, select_all_on_focus
 from ..i18n import N_, fmt, tr
 from .effect_controls import GESTURE_GAP_MS, SEND_DELAY_MS, eyedropper_icon
 
@@ -813,6 +813,7 @@ class LumetriColorPanel(QWidget):
         text.setEnabled(False)
         self.reference = QLineEdit("00:00:00:00")
         self.reference.setObjectName("lumetri.match.reference")
+        select_all_on_focus(self.reference)
         self.reference.setFixedWidth(scale.px(96))
         ref_row.addWidget(text)
         ref_row.addWidget(self.reference)

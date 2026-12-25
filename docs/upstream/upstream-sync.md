@@ -435,7 +435,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #5174 | export: use shared craft-png writer for 16-bit PNG stills | C | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.21.0 | #5192 | 778: use the shared writer for 16-bit RGBA TIFF stills | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #5319 | Move craft-fcproj-format to [upstream]-libs 33fb95c7 and use its shared schema v19 | C | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #1311 | Double-click the value graph to add a keyframe | C+D | tulajdonosi döntés | tisztán | – | – | tervezett |
+| 0.21.0 | #1311 | Double-click the value graph to add a keyframe | C+D | átvesz (Qt6) | tisztán | – | – | folyamatban |
 | 0.21.0 | #2351 | Slip Monitor: a live four-up in the Program monitor while slipping | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #2726 | Script: organize takes against screenplay lines | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #3215 | gpu: 10-bit video uploads as its codes, with no half-float conversion | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
@@ -447,12 +447,12 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #5090 | Adopt the shared AGENTS.md (RFC-0072) | C+D | kihagy: upstream szervezeti AGENTS.md | kézi port | – | – | lezárva |
 | 0.21.0 | #5214 | [upstream]: move to [upstream]-libs next (minimal port) | C+D | kihagy: átállás a külső könyvtárra (D8) | kézi port | – | – | lezárva |
 | 0.21.0 | #5350 | ui: rename the Graphics and Titles menu to Graphics | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #1854 | #1540: engine.execute over the control channel never opens a parameter dialog | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #1854 | #1540: engine.execute over the control channel never opens a parameter dialog | D | már megvan (Qt6): a vezérlőcsatorna engine.execute úgy futtatja a parancsot, ahogy kapta, ablak nélkül | kézi port | – | – | lezárva |
 | 0.21.0 | #2359 | Add a hex field to colour parameters in Effect Controls | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #2425 | #2421: the layout in use when the app closes comes back at the next launch, saved workspace or not | D | már megvan (Qt6): a Qt6 bezáráskor menti, induláskor visszaállítja az elrendezést | kézi port | – | – | lezárva |
 | 0.21.0 | #3077 | Export: play and scrub the selected range before exporting | D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #3218 | ui: playback on a slow source - short queue, newest picture | D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.21.0 | #4578 | #2960: target narrow gaps in context menus | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #4578 | #2960: target narrow gaps in context menus | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #4655 | playhead: stepping or an edit-point jump stops playback | D | már megvan (Qt6): a lejátszófej-parancsok a Qt6-ban leállítják a lejátszást | kézi port | – | – | lezárva |
 | 0.21.0 | #4760 | Project panel: Reveal in Project brings back a list scrolled sideways | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #4774 | tests: a ruler press while stopped is not counted across the scrub linger | D | kihagy: csak upstream egui-teszt | a fájl nincs a CFA4-ben | – | – | lezárva |
@@ -737,10 +737,10 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #3372 | Properties: the arrow keys move the caret in a number field | D | már megvan (Qt6): a Qt6 szövegmezőjében a nyilak a kurzort mozgatják | kézi port | – | – | lezárva |
 | 0.16.0 | #3374 | ui: Thai fallback font for file and clip names | D | kihagy: a Qt6 a rendszer betűtípus-tartalékát használja | kézi port | – | – | lezárva |
 | 0.16.0 | #3431 | ui(lumetri): a plain click places a point on the curve | D | már megvan (Qt6): a Qt6 görbén az egyszerű kattintás pontot tesz le | kézi port | – | – | lezárva |
-| 0.16.0 | #3563 | timeline: a box selection follows the audio scroll and the scroll its rows were laid out at | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.16.0 | #3563 | timeline: a box selection follows the audio scroll and the scroll its rows were laid out at | D | kihagy: a Qt6 idővonalán nincs dobozkijelölés (paritáshiány) | kézi port | – | – | lezárva |
 | 0.16.0 | #3573 | effects: add Set as Default Transition to the Effects panel context menu | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.16.0 | #3633 | ui: draw a floating panel's menu in its own window | D | kihagy: a Qt6 menüi natív ablakok | kézi port | – | – | lezárva |
-| 0.16.0 | #3655 | Select the whole value when a single-line text field gains focus | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.16.0 | #3655 | Select the whole value when a single-line text field gains focus | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.16.0 | #3671 | Source monitor: no Move range hand until both In and Out are set | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.16.0 | #1953 | fix(macos): Edit menu copy and paste go to the graphic text being edited | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.16.0 | #2116 | docs: record the PSD import in the parity doc and gaps | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |

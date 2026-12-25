@@ -6,9 +6,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import QEvent, QObject, QSize, Qt, Signal
-from PySide6.QtGui import QMouseEvent, QValidator
-from PySide6.QtWidgets import QDoubleSpinBox, QWidget
+from PySide6.QtCore import QEvent, QObject, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QFocusEvent, QMouseEvent, QValidator
+from PySide6.QtWidgets import QDoubleSpinBox, QLineEdit, QWidget
 
 from . import theme
 from .calc import evaluate
@@ -145,3 +145,28 @@ class HotSpin(QDoubleSpinBox):
                 self.lineEdit().selectAll()
             return True
         return super().eventFilter(watched, e)
+
+
+class _SelectAllOnClick(QObject):
+    """Selects a line edit's whole value when a click focuses it (Tab does already); a drag that
+    focuses it keeps the dragged selection (upstream #3655)."""
+
+    def __init__(self, line: QLineEdit) -> None:
+        super().__init__(line)
+        self.line = line
+        self.pending = False
+
+    def eventFilter(self, obj: QObject, event: QEvent) -> bool:
+        if isinstance(event, QFocusEvent) and event.type() == QEvent.Type.FocusIn:
+            self.pending = event.reason() == Qt.FocusReason.MouseFocusReason
+        elif self.pending and event.type() == QEvent.Type.MouseButtonRelease:
+            self.pending = False
+            if not self.line.hasSelectedText():
+                # after the line edit's own release handling, which would move the cursor
+                QTimer.singleShot(0, self.line, self.line.selectAll)
+        return False
+
+
+def select_all_on_focus(line: QLineEdit) -> None:
+    """Typing into a clicked value field replaces the value."""
+    line.installEventFilter(_SelectAllOnClick(line))

@@ -59,7 +59,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import recent_effects, theme
-from ..hot_number import HotSpin
+from ..hot_number import HotSpin, select_all_on_focus
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
@@ -635,6 +635,7 @@ class ParamRow(LinedRow):
             self.editor = MaskTracking(self, name)
         elif self.kind == "text" and not self.id.endswith("_lut"):
             line = QLineEdit(self)
+            select_all_on_focus(line)
             line.editingFinished.connect(lambda: self.panel.set_param(self, line.text(), immediate=True))
             self.editor = line
         else:
@@ -667,6 +668,7 @@ class ParamRow(LinedRow):
             self.hex_field.setPlaceholderText("#RRGGBB")
             self.hex_field.setMaxLength(7)
             self.hex_field.setFixedWidth(scale.px(64))
+            select_all_on_focus(self.hex_field)
             self.hex_field.editingFinished.connect(self._hex_typed)
             h.addWidget(self.hex_field)
             # arm it, then click a pixel in the Program monitor (Esc cancels), as in egui
@@ -1526,6 +1528,41 @@ class KeyLane(QWidget):
         return out
 
     # ----- gestures -----
+    def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
+        if e.button() == Qt.MouseButton.LeftButton and self.add_graph_key(e.position()):
+            return
+        self.mousePressEvent(e)
+
+    def add_graph_key(self, pos: QPointF) -> bool:
+        """A double-click on a value graph writes a keyframe at the pointer (upstream #1311). It
+        never removes one; on a point the curve nearer the pointer takes the pointer's value."""
+        clip = self.panel.clip
+        if clip is None or self._graph_hit(pos) is not None:
+            return False
+        for g in self.graphs():
+            areas = self.graph_areas(g)
+            if areas is None or g.range is None or not g.values or not g.row.isEnabled() or not areas[0].contains(pos):
+                continue
+            area, row = areas[0], g.row
+            start, end = span(clip)
+            f = max(0.0, min(1.0, (pos.x() - area.left()) / max(1.0, area.width())))
+            sample = g.values[round(f * (len(g.values) - 1))]
+            value = self.y_value(area, g.range, pos.y())
+            if row.kind == "float":
+                value = max(finite(row.info.get("min"), value), min(finite(row.info.get("max"), value), value))
+            comps: list[float] = [v for v in sample if v is not None]
+            if not comps or len(comps) != len(sample):
+                return False  # an automatic coordinate has no value to keep
+            if len(comps) > 1:
+                near = min(range(len(comps)), key=lambda c: abs(self.value_y(area, g.range, comps[c]) - pos.y()))  # type: ignore[arg-type]
+                comps[near] = value
+            self.panel.send("effects.setParam", {
+                **row.target(), "time": min(end - 1, start + int(f * (end - start))), "keyframe": True,
+                "value": comps if len(comps) > 1 else value,
+            })
+            return True
+        return False
+
     def mousePressEvent(self, e: QMouseEvent) -> None:
         pos = e.position()
         key = self.key_at(pos)

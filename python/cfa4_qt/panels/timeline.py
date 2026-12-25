@@ -920,6 +920,12 @@ class TimelineCanvas(QWidget):
                 return row, clip, ""
         return row, None, ""
 
+    def in_gap(self, row: Row, x: int) -> bool:
+        """Whether ``x`` is between two clips of ``row`` and on neither."""
+        t = self.time_at(x)
+        spans = [(as_int(c.get("start")), as_int(c.get("end"))) for c in row.track.get("items") or []]
+        return not any(a <= t < b for a, b in spans) and any(a > t for a, _ in spans)
+
     @property
     def transition_selection(self) -> list[Any]:
         return list(self.sequence.get("transitionSelection") or []) if self.sequence else []
@@ -2680,6 +2686,8 @@ class TimelineCanvas(QWidget):
         row, clip, edge = self.hit(pos)
         if row is None:
             return
+        if clip is not None and self.in_gap(row, pos.x()):
+            clip, edge = None, ""  # a gap narrower than the clips' hit slack (upstream #4578)
         if clip is not None and edge:
             self._edit_point_menu(row, clip, edge, pos, global_pos)
             return

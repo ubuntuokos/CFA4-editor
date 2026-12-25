@@ -77,6 +77,23 @@ def test_real_engine_u1d_effect_controls_and_saving(app: Any, tmp_path: Path) ->
         # only fixed effects left: the key is consumed and nothing is removed
         assert ec.clear_selected("edit.rippleDelete")
 
+        # a double-click on the value graph adds a keyframe at the pointer (upstream #1311)
+        win.execute("effects.toggleAnimation", {"clip": clip["clip"], "effect": motion, "param": "rotation"})
+        assert wait_until(app, lambda: ec.rows[(motion, "rotation")].animated, 30_000)
+        ec.toggle_graph(ec.rows[(motion, "rotation")])
+        rotation = ec.rows[(motion, "rotation")]
+        assert rotation.graph is not None
+        graph = rotation.graph
+        assert wait_until(app, lambda: bool(graph.values) and ec.lane.graph_areas(graph) is not None
+                          and graph.isVisibleTo(ec), 30_000)
+        before = len(rotation.keyframes)
+        areas = ec.lane.graph_areas(graph)
+        assert areas is not None
+        area = areas[0]
+        at = QtCore.QPointF(area.left() + area.width() * 0.75, area.top() + 4)
+        QtTest.QTest.mouseDClick(ec.lane, QtCore.Qt.MouseButton.LeftButton, pos=at.toPoint())
+        assert wait_until(app, lambda: len(ec.rows[(motion, "rotation")].keyframes) == before + 1, 30_000)
+
         # saving says where the project went (upstream #3744)
         saved = tmp_path / "p.cfa4proj"
         text = result_status("file.saveAs", {"path": str(saved)})
@@ -146,3 +163,35 @@ def test_real_engine_u1d_new_item_lands_in_the_shown_bin(app: Any, tmp_path: Pat
         win._quit_confirmed = True
         win.close()
         engine.stop()
+
+
+def test_a_click_into_a_value_field_selects_the_whole_value(app: Any) -> None:  # noqa: F811
+    from PySide6 import QtCore, QtTest
+
+    from cfa4_qt.hot_number import select_all_on_focus
+
+    host = QtWidgets.QWidget()
+    other, line = QtWidgets.QLineEdit(host), QtWidgets.QLineEdit("hello", host)
+    other.setGeometry(0, 0, 100, 24)
+    line.setGeometry(0, 30, 100, 24)
+    select_all_on_focus(line)
+    host.show()
+    other.setFocus()
+    app.processEvents()
+    QtTest.QTest.mouseClick(line, QtCore.Qt.MouseButton.LeftButton, pos=QtCore.QPoint(10, 12))
+    app.processEvents()
+    assert line.selectedText() == "hello"
+    host.close()
+
+
+def test_a_point_between_two_clips_is_a_gap_however_narrow(app: Any) -> None:  # noqa: F811
+    from types import SimpleNamespace
+
+    from cfa4_qt.panels import timeline
+
+    canvas = next(c for c in vars(timeline).values() if isinstance(c, type) and "in_gap" in vars(c))
+    row = SimpleNamespace(track={"items": [{"start": 0, "end": 10}, {"start": 11, "end": 20}]})
+    view = SimpleNamespace(time_at=lambda x: x)
+    assert canvas.in_gap(view, row, 10)
+    assert not canvas.in_gap(view, row, 9) and not canvas.in_gap(view, row, 11)
+    assert not canvas.in_gap(view, row, 25)  # past the last clip there is no gap to close
