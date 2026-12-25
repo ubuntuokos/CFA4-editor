@@ -2642,6 +2642,8 @@ class MainWindow(QMainWindow):
             # an interchange document (Shotcut / Kdenlive .mlt, EDL, XML…) tells what did not come
             # through exactly (SC-5.5)
             open_import_report(self, result)
+        if command == "mediaBrowser.import":
+            self._show_import_errors(result)
         if command == "lumetri.exportCube" and (text := result_status(command, result)):
             self.events.log(text, source=command)
             self.statusBar().showMessage(text, 10000)
@@ -2670,6 +2672,15 @@ class MainWindow(QMainWindow):
         they are keyed by item id, which can now mean other media."""
         for media in (self.timeline.canvas.media, self.project_panel.media, self.source_monitor.media):
             media.clear()
+
+    def _show_import_errors(self, result: Any) -> None:
+        """Say why a drop did not fully import: a folder without media or one that cannot be read
+        (upstream #2632)."""
+        errors = (result or {}).get("errors") if isinstance(result, dict) else None
+        if isinstance(errors, list) and errors:
+            text = "; ".join(str(e) for e in errors[:8])
+            self.events.log(text, error=True, source="mediaBrowser.import")
+            self.statusBar().showMessage(text, 6000)
 
     def _command_failed(self, command: str, message: str, params: dict[str, Any] | None = None) -> None:
         text = f"{command}: {message}"
@@ -3460,6 +3471,7 @@ class MainWindow(QMainWindow):
             if items:
                 self.execute("file.newSequence", {"fromItems": items})
             self.schedule_refresh()
+            self._show_import_errors(result)
 
         self.engine.execute("mediaBrowser.import", {"paths": paths}, on_reply=imported,
                             on_error=lambda m: self._command_failed("mediaBrowser.import", m))
@@ -3473,6 +3485,7 @@ class MainWindow(QMainWindow):
             if items:  # one request: the engine places them one after another, as one undo step
                 self.execute("timeline.place", {"items": items, "time": time, "track": track})
             self.schedule_refresh()
+            self._show_import_errors(result)
 
         self.engine.execute("mediaBrowser.import", {"paths": paths}, on_reply=imported,
                             on_error=lambda m: self._command_failed("mediaBrowser.import", m))
