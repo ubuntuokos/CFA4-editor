@@ -6972,3 +6972,7 @@
 	Kernel driver	カーネルドライバー
 	Reported by the hardware, not measured.	ハードウェアの申告値であり、実測ではありません。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	暗号化された Interop コンポジションの字幕は平文です。Interop の字幕は暗号化できないためです（ISDCF Doc 14）
+	HFR Timecode	HFRタイムコード
+	HFR Timecode…	HFRタイムコード…
+	Frame count:	フレーム数:
+	Codeword:	コードワード:

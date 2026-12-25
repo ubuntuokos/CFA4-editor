@@ -6965,3 +6965,7 @@ export.summary	Low	nizak
 	Kernel driver	Drajver jezgra
 	Reported by the hardware, not measured.	Prijavio hardver, nije izmereno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrovana Interop kompozicija ima titlove nešifrovane jer se Interop titlovi ne mogu šifrovati (ISDCF Doc 14)
+	HFR Timecode	HFR vremenski kod
+	HFR Timecode…	HFR vremenski kod…
+	Frame count:	Broj kadrova:
+	Codeword:	Kodna reč:

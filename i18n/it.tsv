@@ -6963,3 +6963,7 @@
 	Kernel driver	Driver del kernel
 	Reported by the hardware, not measured.	Dichiarato dall'hardware, non misurato.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Una composizione Interop cifrata ha i sottotitoli in chiaro, perché i sottotitoli Interop non possono essere cifrati (ISDCF Doc 14)
+	HFR Timecode	Timecode HFR
+	HFR Timecode…	Timecode HFR…
+	Frame count:	Numero di fotogrammi:
+	Codeword:	Parola di codice:

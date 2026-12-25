@@ -6957,3 +6957,7 @@
 	Kernel driver	커널 드라이버
 	Reported by the hardware, not measured.	하드웨어가 보고한 값이며 측정값이 아닙니다.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	암호화된 Interop 컴포지션의 자막은 암호화되지 않습니다. Interop 자막은 암호화할 수 없기 때문입니다(ISDCF Doc 14)
+	HFR Timecode	HFR 타임코드
+	HFR Timecode…	HFR 타임코드…
+	Frame count:	프레임 수:
+	Codeword:	코드워드:
