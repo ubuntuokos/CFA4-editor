@@ -5308,6 +5308,8 @@
 	Chapter menu	Menu des chapitres
 	DVD subtitles	Sous-titres DVD
 	Subtitle language (en)	Langue des sous-titres (en)
+	Blu-ray subtitles	Sous-titres Blu-ray
+	Subtitle language (eng)	Langue des sous-titres (eng)
 	System	Système
 	Locations	Emplacements
 	External Programs	Programmes externes
@@ -6996,3 +6998,30 @@
 	Not verifiable	Non vérifiable
 	Check error	Erreur de vérification
 	The report was saved.	Le rapport a été enregistré.
+	Bank {bank} of {banks}	Banque {bank} sur {banks}
+	This codec cannot go into the chosen container.	Ce codec ne peut pas aller dans le conteneur choisi.
+	This container is not supported for copying.	Ce conteneur n'est pas pris en charge pour la copie.
+	This cut point cannot be copied without re-encoding.	Ce point de coupe ne peut pas être copié sans réencodage.
+	The settings do not match the source.	Les réglages ne correspondent pas à la source.
+	The source has invalid timestamps.	La source contient des horodatages non valides.
+	This stream format cannot be copied unchanged.	Ce format de flux ne peut pas être copié sans modification.
+	A bit-exact copy would need a change to the stream data.	Une copie à l'identique exigerait de modifier les données du flux.
+	This change is not allowed in this copy mode.	Cette modification n'est pas autorisée dans ce mode de copie.
+	The bit-exact copy failed its check.	La copie à l'identique a échoué à sa vérification.
+	The compatible copy failed its check.	La copie compatible a échoué à sa vérification.
+	The source file changed during the copy.	Le fichier source a changé pendant la copie.
+	Reading or writing the file failed.	La lecture ou l'écriture du fichier a échoué.
+	Copy cancelled.	Copie annulée.
+	The output file could not be written safely.	Le fichier de sortie n'a pas pu être écrit en toute sécurité.
+	HFR Timecode	Timecode HFR
+	HFR Timecode…	Timecode HFR…
+	Frame count:	Nombre d'images :
+	Codeword:	Mot de code :
+	TLX Inspector	Inspecteur TLX
+	TLX Inspector…	Inspecteur TLX…
+	Inspect	Inspecter
+	Items:	Éléments :
+	Profiles:	Profils :
+	MCA / MGA Labels	MCA / MGA Étiquettes
+	MCA / MGA Labels…	MCA / MGA Étiquettes…
+	Labels:	Étiquettes :

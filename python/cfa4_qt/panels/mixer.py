@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import itertools
 import math
-from typing import Any
+from typing import Any, cast
 
-from PySide6.QtCore import QPointF, QRectF, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, QPointF, QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QMouseEvent, QPainter, QPaintEvent, QPen, QPixmap, QWheelEvent
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
@@ -320,12 +320,12 @@ class Strip(QWidget):
             if f"fx.{k}" in r:
                 e = inserts.get(k)
                 text = ("▸ " if e and e.get("postFader") else "") + str((e or {}).get("name") or (e or {}).get("effect") or "") if e else ""
-                box(r[f"fx.{k}"], text, e is not None, bool(e) and not e.get("enabled", True))
+                box(r[f"fx.{k}"], text, e is not None, e is not None and bool(e) and not e.get("enabled", True))
         for k in range(MAX_SENDS):
             if f"send.{k}" in r:
                 s = sends.get(k)
                 text = f"{tr('pre ') if s.get('preFader') else ''}{s.get('target')} {db_text(float(s.get('levelDb') or 0))}" if s else ""
-                box(r[f"send.{k}"], text, s is not None, bool(s) and bool(s.get("muted")))
+                box(r[f"send.{k}"], text, s is not None, s is not None and bool(s) and bool(s.get("muted")))
         if "input" in r:
             box(r["input"], tr(str(self.data.get("inputMap") or "Stereo")))
             out = str(self.data.get("output") or "Mix")
@@ -538,9 +538,9 @@ class Strip(QWidget):
         key = self.region_at(e.position())
         if key is not None and key.startswith("fx."):
             k = int(key.split(".")[1])
-            inserts = {int(e.get("slot", i)): e for i, e in enumerate(self.data.get("inserts") or [])}
-            e = inserts.get(k)
-            if e is not None and str(e.get("effect") or "") in HAS_EDITOR:
+            inserts = {int(ins.get("slot", i)): ins for i, ins in enumerate(self.data.get("inserts") or [])}
+            entry = inserts.get(k)
+            if entry is not None and str(entry.get("effect") or "") in HAS_EDITOR:
                 self.panel.fx_editor.emit({"strip": self.sid(), "slot": k})
         elif key == "cap":
             self.command.emit("mixer.setValue", {"strip": self.sid(), "lane": "volume", "value": 0.0, "time": self.panel.now})
@@ -620,11 +620,11 @@ class Strip(QWidget):
                 menu.addAction(tr("Fill the slots above first")).setEnabled(False)
         elif key.startswith("send."):
             k = int(key.split(".")[1])
-            sends = {int(s.get("send", i)): s for i, s in enumerate(self.data.get("sends") or [])}
-            s = sends.get(k)
-            if s is not None:
-                item(tr("Pre-Fader"), "mixer.setSend", {"strip": sid, "send": k, "preFader": not s.get("preFader")}, bool(s.get("preFader")), "preFader")
-                item(tr("Mute Send"), "mixer.setSend", {"strip": sid, "send": k, "muted": not s.get("muted")}, bool(s.get("muted")), "mute")
+            sends = {int(snd.get("send", i)): snd for i, snd in enumerate(self.data.get("sends") or [])}
+            send = sends.get(k)
+            if send is not None:
+                item(tr("Pre-Fader"), "mixer.setSend", {"strip": sid, "send": k, "preFader": not send.get("preFader")}, bool(send.get("preFader")), "preFader")
+                item(tr("Mute Send"), "mixer.setSend", {"strip": sid, "send": k, "muted": not send.get("muted")}, bool(send.get("muted")), "mute")
                 menu.addSeparator()
                 item(tr("Remove Send"), "mixer.removeSend", {"strip": sid, "send": k}, None, "remove")
             elif k == len(sends):
@@ -634,7 +634,11 @@ class Strip(QWidget):
                     a = menu.addAction(tr("New Submix"))
                     a.setObjectName(f"mixer.{self.ref}.send.{k}.newSubmix")
                     n = sum(1 for x in self.panel.strips_data if x.get("kind") == "submix")
-                    a.triggered.connect(lambda: (self.command.emit("mixer.addSubmix", {}), self.command.emit("mixer.addSend", {"strip": sid, "target": f"S{n + 1}"})))
+                    def add_submix(_c: bool = False, n: int = n) -> None:
+                        self.command.emit("mixer.addSubmix", {})
+                        self.command.emit("mixer.addSend", {"strip": sid, "target": f"S{n + 1}"})
+
+                    a.triggered.connect(add_submix)
             else:
                 menu.addAction(tr("Fill the slots above first")).setEnabled(False)
         else:
@@ -688,10 +692,10 @@ class TrackMixerPanel(QWidget):
         self.strips_layout.setContentsMargins(0, scale.px(2), 0, scale.px(2))
         self.strips_layout.setSpacing(scale.px(2))
         self.strips_layout.addStretch(1)
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setWidget(self.strips_box)
-        self.scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setWidget(self.strips_box)
+        self.scroll_area.setFrameShape(QScrollArea.Shape.NoFrame)
         self.strips: list[Strip] = []
         # control surface faders and knobs being moved: (strip id, lane) → the timer that releases them
         self._surface_touch: dict[tuple[Any, str], QTimer] = {}
@@ -700,7 +704,7 @@ class TrackMixerPanel(QWidget):
         body.setContentsMargins(0, 0, 0, 0)
         body.setSpacing(0)
         body.addWidget(self.side)
-        body.addWidget(self.scroll, 1)
+        body.addWidget(self.scroll_area, 1)
         # footer: time, transport, duration
         self.time_label = QLabel("00:00:00:00", self)
         self.time_label.setObjectName("mixer.time")
@@ -721,7 +725,7 @@ class TrackMixerPanel(QWidget):
             b = QToolButton(self)
             b.setObjectName(f"mixer.transport.{command}")  # egui's ids: the button's command
             b.setIcon(transport_icon(icon))
-            b.setIconSize(QSize(14, 14))
+            b.setIconSize(QSize(scale.px(14), scale.px(14)))
             b.setAutoRaise(True)
             b.setToolTip(tr(tip))
             b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -731,12 +735,16 @@ class TrackMixerPanel(QWidget):
         rec = QToolButton(self)
         rec.setObjectName("mixer.transport.voiceover.recordToggle")
         rec.setIcon(record_icon(False))
-        rec.setIconSize(QSize(14, 14))
+        rec.setIconSize(QSize(scale.px(14), scale.px(14)))
         rec.setAutoRaise(True)
         rec.setCheckable(True)
         rec.setToolTip(tr("Record (voice-over on the record-enabled track)"))
         rec.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        rec.clicked.connect(lambda _c=False: (rec.setChecked(not rec.isChecked()), self.transport.emit("voiceover.recordToggle")))
+        def record_clicked(_c: bool = False) -> None:
+            rec.setChecked(not rec.isChecked())
+            self.transport.emit("voiceover.recordToggle")
+
+        rec.clicked.connect(record_clicked)
         footer.addWidget(rec)
         self.buttons["voiceover.recordToggle"] = rec
         footer.addStretch(1)
@@ -753,7 +761,7 @@ class TrackMixerPanel(QWidget):
         self.time_label.setStyleSheet(f"color: {T.timecode}; font-family: monospace; font-size: {scale.font_px(13)}px;")
         self.duration_label.setStyleSheet(f"color: {T.text_dim}; font-family: monospace; font-size: {scale.font_px(12)}px;")
 
-    def changeEvent(self, e) -> None:
+    def changeEvent(self, e: QEvent) -> None:
         super().changeEvent(e)
         if e.type() == e.Type.PaletteChange and hasattr(self, "duration_label"):
             self._restyle()
@@ -1228,17 +1236,17 @@ class ClipMixerPanel(QWidget):
         self.row.setContentsMargins(scale.px(6), scale.px(4), scale.px(2), scale.px(4))
         self.row.setSpacing(scale.px(2))
         self.row.addStretch(1)
-        self.scroll = QScrollArea(self)
-        self.scroll.setObjectName("clipMixer.scroll")
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setFrameShape(QScrollArea.Shape.NoFrame)
-        self.scroll.setWidget(self.box)
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setObjectName("clipMixer.scroll")
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setFrameShape(QScrollArea.Shape.NoFrame)
+        self.scroll_area.setWidget(self.box)
         self.empty = QLabel(tr("(no sequence)"), self)
         self.empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.empty)
-        layout.addWidget(self.scroll, 1)
+        layout.addWidget(self.scroll_area, 1)
         self.strips: list[ClipStrip] = []
         self.box.setMinimumHeight(scale.px(260))
 
@@ -1261,4 +1269,5 @@ class ClipMixerPanel(QWidget):
                 st.hide()
 
     def set_levels(self, peaks: dict[Any, list[float]], dt: float, live: bool = True) -> None:
-        TrackMixerPanel.set_levels(self, peaks, dt, live)  # same ballistics, keyed by track id
+        # same ballistics, keyed by track id: TrackMixerPanel.set_levels uses only what both panels have
+        TrackMixerPanel.set_levels(cast(TrackMixerPanel, self), peaks, dt, live)

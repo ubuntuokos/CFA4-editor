@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-texture-nntc"
+description = "The NNTC backend of the Texture Compression Fabric (layer L1, plan CFA4-TECH-INTEL-TSNC-001, P4-2): encodes a PBR material set into two latent DDS textures and a JSON descriptor through the confined, CPU-only `nntc_encode` worker, checks every file the worker wrote, and assembles the version 3 manifest, never over an existing file and never trusting the worker's output"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-texture-model = { workspace = true }
+cfa4-texture-backend = { workspace = true }
+cfa4-texture-host = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

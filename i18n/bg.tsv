@@ -5306,6 +5306,8 @@ export.summary	Low	ниско
 	Chapter menu	Меню на глави
 	DVD subtitles	DVD субтитри
 	Subtitle language (en)	Език на субтитрите (en)
+	Blu-ray subtitles	Blu-ray субтитри
+	Subtitle language (eng)	Език на субтитрите (eng)
 	System	Система
 	Locations	Местоположения
 	External Programs	Външни програми
@@ -6994,3 +6996,30 @@ export.summary	Low	ниско
 	Not verifiable	Не може да се провери
 	Check error	Грешка при проверката
 	The report was saved.	Отчетът е запазен.
+	Bank {bank} of {banks}	Банк {bank} от {banks}
+	This codec cannot go into the chosen container.	Този кодек не може да бъде поставен в избрания контейнер.
+	This container is not supported for copying.	Този контейнер не се поддържа за копиране.
+	This cut point cannot be copied without re-encoding.	Тази точка на рязане не може да се копира без прекодиране.
+	The settings do not match the source.	Настройките не съответстват на източника.
+	The source has invalid timestamps.	Източникът има невалидни времеви печати.
+	This stream format cannot be copied unchanged.	Този формат на потока не може да се копира непроменен.
+	A bit-exact copy would need a change to the stream data.	Побитово точно копие би изисквало промяна на данните на потока.
+	This change is not allowed in this copy mode.	Тази промяна не е позволена в този режим на копиране.
+	The bit-exact copy failed its check.	Побитово точното копие не мина проверката.
+	The compatible copy failed its check.	Съвместимото копие не мина проверката.
+	The source file changed during the copy.	Изходният файл се промени по време на копирането.
+	Reading or writing the file failed.	Четенето или записът на файла не успя.
+	Copy cancelled.	Копирането е отменено.
+	The output file could not be written safely.	Изходният файл не можа да бъде записан безопасно.
+	HFR Timecode	HFR времеви код
+	HFR Timecode…	HFR времеви код…
+	Frame count:	Брой кадри:
+	Codeword:	Кодова дума:
+	TLX Inspector	TLX инспектор
+	TLX Inspector…	TLX инспектор…
+	Inspect	Проверка
+	Items:	Елементи:
+	Profiles:	Профили:
+	MCA / MGA Labels	MCA / MGA Етикети
+	MCA / MGA Labels…	MCA / MGA Етикети…
+	Labels:	Етикети:

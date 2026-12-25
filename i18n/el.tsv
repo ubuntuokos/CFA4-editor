@@ -5305,6 +5305,8 @@ export.summary	Low	χαμηλή
 	Chapter menu	Μενού κεφαλαίων
 	DVD subtitles	Υπότιτλοι DVD
 	Subtitle language (en)	Γλώσσα υποτίτλων (en)
+	Blu-ray subtitles	Υπότιτλοι Blu-ray
+	Subtitle language (eng)	Γλώσσα υποτίτλων (eng)
 	System	Σύστημα
 	Locations	Τοποθεσίες
 	External Programs	Εξωτερικά προγράμματα
@@ -6993,3 +6995,30 @@ export.summary	Low	χαμηλή
 	Not verifiable	Δεν μπορεί να επαληθευτεί
 	Check error	Σφάλμα ελέγχου
 	The report was saved.	Η αναφορά αποθηκεύτηκε.
+	Bank {bank} of {banks}	Τράπεζα {bank} από {banks}
+	This codec cannot go into the chosen container.	Αυτός ο κωδικοποιητής δεν μπορεί να μπει στο επιλεγμένο κοντέινερ.
+	This container is not supported for copying.	Αυτό το κοντέινερ δεν υποστηρίζεται για αντιγραφή.
+	This cut point cannot be copied without re-encoding.	Αυτό το σημείο κοπής δεν μπορεί να αντιγραφεί χωρίς επανακωδικοποίηση.
+	The settings do not match the source.	Οι ρυθμίσεις δεν ταιριάζουν με την πηγή.
+	The source has invalid timestamps.	Η πηγή έχει μη έγκυρες χρονοσφραγίδες.
+	This stream format cannot be copied unchanged.	Αυτή η μορφή ροής δεν μπορεί να αντιγραφεί αναλλοίωτη.
+	A bit-exact copy would need a change to the stream data.	Ένα ακριβές κατά bit αντίγραφο θα απαιτούσε αλλαγή των δεδομένων της ροής.
+	This change is not allowed in this copy mode.	Αυτή η αλλαγή δεν επιτρέπεται σε αυτή τη λειτουργία αντιγραφής.
+	The bit-exact copy failed its check.	Το ακριβές κατά bit αντίγραφο απέτυχε στον έλεγχο.
+	The compatible copy failed its check.	Το συμβατό αντίγραφο απέτυχε στον έλεγχο.
+	The source file changed during the copy.	Το αρχείο προέλευσης άλλαξε κατά την αντιγραφή.
+	Reading or writing the file failed.	Η ανάγνωση ή η εγγραφή του αρχείου απέτυχε.
+	Copy cancelled.	Η αντιγραφή ακυρώθηκε.
+	The output file could not be written safely.	Το αρχείο εξόδου δεν μπόρεσε να γραφτεί με ασφάλεια.
+	HFR Timecode	Χρονοκώδικας HFR
+	HFR Timecode…	Χρονοκώδικας HFR…
+	Frame count:	Πλήθος καρέ:
+	Codeword:	Κωδική λέξη:
+	TLX Inspector	Επιθεωρητής TLX
+	TLX Inspector…	Επιθεωρητής TLX…
+	Inspect	Έλεγχος
+	Items:	Στοιχεία:
+	Profiles:	Προφίλ:
+	MCA / MGA Labels	MCA / MGA Ετικέτες
+	MCA / MGA Labels…	MCA / MGA Ετικέτες…
+	Labels:	Ετικέτες:

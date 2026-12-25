@@ -25,6 +25,7 @@ pub mod background;
 pub mod beat_markers;
 pub mod calibration_noise;
 pub mod camera_hw;
+pub mod camera_profiles;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
@@ -39,6 +40,7 @@ pub mod control_surfaces;
 mod copy_commands;
 pub mod creative_workflow;
 pub mod credits;
+pub mod dcp_drive;
 pub mod dcp_export;
 pub mod dcp_import;
 pub mod dcp_package;
@@ -66,7 +68,10 @@ pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_merge;
+mod hfr_timecode;
+mod mxf_labels;
 pub mod particle_emitter;
+mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
 pub mod grade_exchange;
 mod graphic_frames;
@@ -821,6 +826,10 @@ pub struct Session {
     pub transcriber: Option<Arc<dyn cfa4_speech::Transcriber>>,
     /// Camera hardware backend for `devices.camera.*` (None: the commands say it is not available).
     pub camera_host: Option<Arc<dyn camera_hw::CameraHost>>,
+    /// The camera profile file (`devices.camera.profile.*`; None: profiles are not available).
+    pub camera_profiles_path: Option<std::path::PathBuf>,
+    /// Cameras `devices.camera.profile.restore` has already seen (memory only).
+    pub camera_seen: std::collections::BTreeSet<String>,
     /// The Events panel log: failed commands, job results, auto-save errors, messages.
     pub log: panels::EventLog,
     /// Media Browser navigation (directory, back / forward history, selected files).
@@ -954,6 +963,8 @@ impl Session {
             stepped: Vec::new(),
             transcriber: None,
             camera_host: None,
+            camera_profiles_path: None,
+            camera_seen: Default::default(),
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,

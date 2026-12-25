@@ -5304,6 +5304,8 @@ export.summary	Low	düşük
 	Chapter menu	Bölüm menüsü
 	DVD subtitles	DVD altyazıları
 	Subtitle language (en)	Altyazı dili (en)
+	Blu-ray subtitles	Blu-ray altyazıları
+	Subtitle language (eng)	Altyazı dili (eng)
 	System	Sistem
 	Locations	Konumlar
 	External Programs	Harici Programlar
@@ -6992,3 +6994,30 @@ export.summary	Low	düşük
 	Not verifiable	Doğrulanamıyor
 	Check error	Denetim hatası
 	The report was saved.	Rapor kaydedildi.
+	Bank {bank} of {banks}	Banka {bank} / {banks}
+	This codec cannot go into the chosen container.	Bu kodek seçilen kapsayıcıya konamaz.
+	This container is not supported for copying.	Bu kapsayıcı kopyalama için desteklenmiyor.
+	This cut point cannot be copied without re-encoding.	Bu kesim noktası yeniden kodlama olmadan kopyalanamaz.
+	The settings do not match the source.	Ayarlar kaynakla eşleşmiyor.
+	The source has invalid timestamps.	Kaynağın zaman damgaları geçersiz.
+	This stream format cannot be copied unchanged.	Bu akış biçimi değiştirilmeden kopyalanamaz.
+	A bit-exact copy would need a change to the stream data.	Bit düzeyinde aynı bir kopya, akış verilerinde değişiklik gerektirirdi.
+	This change is not allowed in this copy mode.	Bu değişikliğe bu kopyalama modunda izin verilmiyor.
+	The bit-exact copy failed its check.	Bit düzeyinde aynı kopya denetimi geçemedi.
+	The compatible copy failed its check.	Uyumlu kopya denetimi geçemedi.
+	The source file changed during the copy.	Kaynak dosya kopyalama sırasında değişti.
+	Reading or writing the file failed.	Dosya okunamadı veya yazılamadı.
+	Copy cancelled.	Kopyalama iptal edildi.
+	The output file could not be written safely.	Çıktı dosyası güvenli biçimde yazılamadı.
+	HFR Timecode	HFR Zaman Kodu
+	HFR Timecode…	HFR Zaman Kodu…
+	Frame count:	Kare sayısı:
+	Codeword:	Kod sözcüğü:
+	TLX Inspector	TLX Denetleyicisi
+	TLX Inspector…	TLX Denetleyicisi…
+	Inspect	Denetle
+	Items:	Öğeler:
+	Profiles:	Profiller:
+	MCA / MGA Labels	MCA / MGA Etiketler
+	MCA / MGA Labels…	MCA / MGA Etiketler…
+	Labels:	Etiketler:

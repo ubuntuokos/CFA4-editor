@@ -1,4 +1,4 @@
-//! The camera backend behind `devices.camera.*` (CFA4-PRO-CAMERA-SYSTEM-001 P1): the camera list
+//! The camera backend behind `devices.camera.*` (CFA4-PRO-CAMERA-SYSTEM-001 P1, P2): the camera list
 //! of the live studio (stable ids) with what `cfa4_platform::v4l2` reads from each node.
 
 use std::io;
@@ -56,5 +56,14 @@ impl CameraHost for V4l2Cameras {
     fn controls(&self, device: &str) -> Result<Value, String> {
         let controls = v4l2::controls(&open(device)?).map_err(explain)?;
         serde_json::to_value(controls).map_err(|e| e.to_string())
+    }
+
+    fn set(&self, device: &str, control: u32, value: &Value) -> Result<(), String> {
+        let value = match value {
+            Value::String(s) => v4l2::RawValue::Bytes(s.clone().into_bytes()),
+            v => v4l2::RawValue::Number(v.as_i64().ok_or("the value is not a whole number")?),
+        };
+        use v4l2::Ioctl as _;
+        open(device)?.set(control, &value).map_err(explain)
     }
 }

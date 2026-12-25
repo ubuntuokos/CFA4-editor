@@ -5311,6 +5311,8 @@
 	Chapter menu	Menu bab
 	DVD subtitles	Subtitel DVD
 	Subtitle language (en)	Bahasa subtitel (en)
+	Blu-ray subtitles	Subtitel Blu-ray
+	Subtitle language (eng)	Bahasa subtitel (eng)
 	System	Sistem
 	Locations	Lokasi
 	External Programs	Program Eksternal
@@ -6999,3 +7001,30 @@
 	Not verifiable	Tidak dapat diverifikasi
 	Check error	Kesalahan pemeriksaan
 	The report was saved.	Laporan telah disimpan.
+	Bank {bank} of {banks}	Bank {bank} dari {banks}
+	This codec cannot go into the chosen container.	Kodek ini tidak dapat dimasukkan ke wadah yang dipilih.
+	This container is not supported for copying.	Wadah ini tidak didukung untuk penyalinan.
+	This cut point cannot be copied without re-encoding.	Titik potong ini tidak dapat disalin tanpa pengodean ulang.
+	The settings do not match the source.	Pengaturan tidak cocok dengan sumber.
+	The source has invalid timestamps.	Sumber memiliki stempel waktu yang tidak valid.
+	This stream format cannot be copied unchanged.	Format aliran ini tidak dapat disalin tanpa perubahan.
+	A bit-exact copy would need a change to the stream data.	Salinan identik bit demi bit memerlukan perubahan pada data aliran.
+	This change is not allowed in this copy mode.	Perubahan ini tidak diizinkan dalam mode penyalinan ini.
+	The bit-exact copy failed its check.	Salinan identik bit demi bit gagal dalam pemeriksaan.
+	The compatible copy failed its check.	Salinan kompatibel gagal dalam pemeriksaan.
+	The source file changed during the copy.	Berkas sumber berubah selama penyalinan.
+	Reading or writing the file failed.	Gagal membaca atau menulis berkas.
+	Copy cancelled.	Penyalinan dibatalkan.
+	The output file could not be written safely.	Berkas keluaran tidak dapat ditulis dengan aman.
+	HFR Timecode	Kode Waktu HFR
+	HFR Timecode…	Kode Waktu HFR…
+	Frame count:	Jumlah bingkai:
+	Codeword:	Kata kode:
+	TLX Inspector	Inspektur TLX
+	TLX Inspector…	Inspektur TLX…
+	Inspect	Periksa
+	Items:	Butir:
+	Profiles:	Profil:
+	MCA / MGA Labels	MCA / MGA Label
+	MCA / MGA Labels…	MCA / MGA Label…
+	Labels:	Label:

@@ -16,7 +16,7 @@ from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import QRectF, QSettings, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QContextMenuEvent, QFont, QPainter, QPaintEvent, QPen
+from PySide6.QtGui import QAction, QContextMenuEvent, QFont, QPainter, QPaintEvent, QPen, QResizeEvent
 from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QMenu, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
@@ -179,7 +179,7 @@ class TimecodePanel(QWidget):
                 p.setPen(T.c("text_dim"))
                 p.drawText(QRectF(r.left(), r.top() + size * 1.25 + 2, r.width(), 14), Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop, self.caption(v))
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.add.setGeometry(self.width() - 28, self.height() - 26, 22, 22)
 
@@ -278,7 +278,7 @@ class JobRow(QWidget):
         n = f"{int(j.get('done') or 0)} / {int(j.get('total') or 0)}"
         return f"{frac * 100:.0f} %  {s}{left}" if s else f"{frac * 100:.0f} %  ({n}){left}"
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.stop.setGeometry(self.width() - 28, 14, 20, 20)
         self.hold.setGeometry(self.width() - 52, 14, 20, 20)

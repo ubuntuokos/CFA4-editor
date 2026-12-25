@@ -47,12 +47,49 @@ GUARANTEES = (
     ("bit-exact", N_("Bit-exact")),
     ("compatible", N_("Compatible")),
 )
-CONTAINERS = (("mp4", "MP4"), ("mov", "QuickTime (MOV)"), ("mkv", "Matroska (MKV)"), ("webm", "WebM"), ("ts", "MPEG-TS"), ("m2ts", "M2TS (BDAV)"))
+CONTAINERS = (
+    ("mp4", "MP4"),
+    ("mov", "QuickTime (MOV)"),
+    ("mkv", "Matroska (MKV)"),
+    ("webm", "WebM"),
+    ("ts", "MPEG-TS"),
+    ("m2ts", "M2TS (BDAV)"),
+)
 TS_CONTAINERS = ("ts", "m2ts")
 # acronyms and format names are not translated
 MUX_MODES = (("vbr", "VBR"), ("cbr", "CBR"))
 SYSTEMS = (("systemA", "DVB"), ("systemB", "ATSC"))
 TIMESTAMPS = (("shift", N_("Shift")), ("preserve", N_("Preserve")))
+# the stable error codes of the engine (`CopyErrorCode`), each with a short translated text;
+# an unknown code still shows the engine's own reason
+COPY_ERROR_TEXTS = {
+    "COPY_CODEC_UNSUPPORTED": N_("This codec cannot go into the chosen container."),
+    "COPY_CONTAINER_UNSUPPORTED": N_("This container is not supported for copying."),
+    "COPY_BOUNDARY_UNSAFE": N_("This cut point cannot be copied without re-encoding."),
+    "COPY_PARAMS_MISMATCH": N_("The settings do not match the source."),
+    "COPY_TIMESTAMP_INVALID": N_("The source has invalid timestamps."),
+    "COPY_BITSTREAM_UNSUPPORTED": N_("This stream format cannot be copied unchanged."),
+    "COPY_PAYLOAD_MODIFICATION_REQUIRED": N_("A bit-exact copy would need a change to the stream data."),
+    "COPY_TRANSFORMATION_NOT_ALLOWED": N_("This change is not allowed in this copy mode."),
+    "COPY_STRICT_VALIDATION_FAILED": N_("The bit-exact copy failed its check."),
+    "COPY_COMPATIBLE_VALIDATION_FAILED": N_("The compatible copy failed its check."),
+    "COPY_SOURCE_CHANGED": N_("The source file changed during the copy."),
+    "COPY_IO_FAILED": N_("Reading or writing the file failed."),
+    "COPY_CANCELLED": N_("Copy cancelled."),
+    "EXPORT_ATOMIC_COMMIT_FAILED": N_("The output file could not be written safely."),
+}
+
+
+def copy_error_text(code: object, reason: object = "") -> str:
+    """The translated text of an engine error code, with the code kept for support; an unknown
+    code shows ``code: reason`` as the engine sent it."""
+    key = str(code or "")
+    text = COPY_ERROR_TEXTS.get(key)
+    if text is None:
+        return f"{key}: {reason}" if reason else key
+    return f"{tr(text)} ({key})"
+
+
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
 POLL_MS = 150
 # the CBR rate range of the engine's profile check, Mbit/s
@@ -60,7 +97,9 @@ CBR_MBIT = (1, 200)
 
 
 def extension(container: str) -> str:
-    return {"mp4": ".mp4", "mov": ".mov", "mkv": ".mkv", "webm": ".webm", "ts": ".ts", "m2ts": ".m2ts"}.get(container, "")
+    return {"mp4": ".mp4", "mov": ".mov", "mkv": ".mkv", "webm": ".webm", "ts": ".ts", "m2ts": ".m2ts"}.get(
+        container, ""
+    )
 
 
 def default_output(source: str, container: str) -> str:
@@ -331,7 +370,9 @@ class StreamCopyDialog(QDialog):
 
     # ----- the form -----
     def browse_source(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, tr("Source"), self.source.text(), "(*.mp4 *.m4v *.mov *.mkv *.webm *.mka)")
+        path, _ = QFileDialog.getOpenFileName(
+            self, tr("Source"), self.source.text(), "(*.mp4 *.m4v *.mov *.mkv *.webm *.mka)"
+        )
         if path:
             self.source.setText(path)
 
@@ -422,7 +463,7 @@ class StreamCopyDialog(QDialog):
                     break
             row = targets.get((g, self.container_id()))
         refused = [
-            f"{label}: {r.get('code', '')}"
+            f"{label}: {copy_error_text(r.get('code', ''), r.get('reason', ''))}"
             for i, (key, label) in enumerate(CONTAINERS)
             if (r := targets.get((g, key))) is not None and r.get("allowed") is not True
         ]
@@ -506,7 +547,7 @@ class StreamCopyDialog(QDialog):
                 lines.append(f"{tr('Track')} {tr_.get('track')}: {tr_.get('adapter')}")
         for b in plan.get("blockers", []) if isinstance(plan.get("blockers"), list) else []:
             if isinstance(b, dict):
-                lines.append(f"{b.get('code', '')}: {b.get('reason', '')}")
+                lines.append(copy_error_text(b.get("code", ""), b.get("reason", "")))
         profile = plan.get("tsProfile")
         if isinstance(profile, dict) and profile.get("valid") is False:
             lines.append(f"{tr('MPEG-TS profile')}: {profile.get('problem', '')}")
@@ -548,7 +589,11 @@ class StreamCopyDialog(QDialog):
         def got(result: Any, _blob: bytes | None) -> None:
             if self._job != job:
                 return
-            row = next((j for j in result if isinstance(j, dict) and j.get("id") == job), None) if isinstance(result, list) else None
+            row = (
+                next((j for j in result if isinstance(j, dict) and j.get("id") == job), None)
+                if isinstance(result, list)
+                else None
+            )
             if row is None:
                 return
             progress = row.get("progress")
@@ -567,7 +612,9 @@ class StreamCopyDialog(QDialog):
         if isinstance(result, dict) and "error" in result:
             self.status.setText(str(result["error"]))
         elif isinstance(result, dict):
-            self.status.setText(f"{tr('Done')}: {result.get('path', '')} ({result.get('bytes', 0)} B). {row.get('status', '')}")
+            self.status.setText(
+                f"{tr('Done')}: {result.get('path', '')} ({result.get('bytes', 0)} B). {row.get('status', '')}"
+            )
         else:
             self.status.setText(tr("Done"))
         self._refresh_buttons()
@@ -583,7 +630,7 @@ class StreamCopyDialog(QDialog):
                 v = result.get("validation")
                 self.status.setText(f"{tr('Verified')}: {v.get('result', '') if isinstance(v, dict) else ''}")
             else:
-                self.status.setText(f"{result.get('code', '')}: {result.get('reason', '')}")
+                self.status.setText(copy_error_text(result.get("code", ""), result.get("reason", "")))
 
         self.engine.execute("export.validate", self.params(), on_reply=got, on_error=self._failed)
 

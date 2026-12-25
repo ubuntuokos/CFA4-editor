@@ -179,7 +179,7 @@ Timing and layout rules on a parsed caption document (`cfa4-captions`), rule-bas
 `integrity.frameCount` and `integrity.duration` are the difference from the render plan
 (0 = as planned).
 
-## Profiles (`cfa4-qc-profile/1`)
+## Profiles (`cfa4-qc-profile/1` and `/2`)
 
 A profile is a TOML file that lists the checks to run, whether each is `mandatory` (default) or
 `optional`, and for value checks the bounds:
@@ -206,6 +206,23 @@ EBU R 128. Programme loudness −23 LUFS ±0.5 (warn to ±1), true peak ≤ −1
 no clipped samples, loudness range reported (optional), frame count exact, duration and A/V end
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
 for a broadcaster's own spec.
+
+**Archive and mezzanine profiles** (`cfa4-qc-profile/2`, owner decision 2026-12-19, plan `MEDIA-QC-2026-10-27` chapter 9): there is no fixed
+"archive" threshold, because how to archive is the user's choice. Four starting points ship in the library, each a starting point, not a standard:
+
+| Id | What it asks for |
+|---|---|
+| `archive-ffv1-mkv` | FFV1 in Matroska, 10 bit or more with 4:2:2 or 4:4:4 (8 bit and 4:2:0 warn), PCM audio of 24 bit or more at 48 or 96 kHz (16 bit and 44.1 kHz warn), clean full decode, exact frame count, human review mandatory |
+| `archive-prores-mov` | ProRes 422 HQ or 4444 in QuickTime, 10 bit or more, PCM audio of 24 bit or more at 48 kHz, clean full decode, exact frame count, human review mandatory |
+| `mezzanine` | ProRes 422 or DNxHR in QuickTime or Matroska, 10 bit or more (8 bit warns), PCM audio of 16 bit or more, clean full decode, exact frame count, human review optional |
+| `custom-blank` | the file opens, decodes cleanly and has the planned frame count; the template for your own profile |
+
+A `/2` profile may carry `[target.container]`, `[target.video]`, `[target.audio]`, `[target.loudness]` and `[tolerance]` sections; the engine turns them into
+check rows when the profile loads (`probe.container`, `probe.videoFormat`, `probe.colorTarget`, `probe.audioFormat`, and the loudness, frame count, duration and A/V
+offset bounds). A row written by hand next to a target that sets the same thing is an error. Bit depth and chroma subsampling come from the
+stream's pixel format; a label the probe cannot read gives `NOT_RUN`, never PASS. `decode_errors` accepts only `0`. In the Qt6 GUI you pick a
+profile in the Quality Check window and in the Export panel, and **Profile…** opens the editor ([qt-gui.md](qt-gui.md)); a built-in profile opens as a copy
+under `my-<id>`.
 
 **UWA parameter profiles** (`cfa4-qc-profile/2`, owner-approved 2026-12-23, plan `CODEC-BACKLOG-PLAN`, chapter "UWA-szabványok hasznosítása", item U2):
 `uwa-012-1-programme-4k` / `uwa-012-1-programme-8k` (T/UWA 012.1-2023: MXF OP1a, 4:2:2 or 4:4:4, 10 or 12 bit, BT.2020 HLG or PQ, audio 48 kHz
@@ -299,6 +316,13 @@ disk, checks them and saves reviews, and follows each export's QC state in
   profile, without a PASS verdict, because nobody has reviewed the file;
 - FAIL the same file against a render plan with one more frame (`integrity.frameCount`);
 - FAIL a truncated copy (`integrity.decode`).
+
+The audit's `qc_profiles` part covers the archive profiles the same way in all four formats: `qc profiles list` shows the four built-in sets as `builtin`; a ProRes 422 HQ
+QuickTime file with 24 bit PCM (made with FFmpeg on the spot, never packaged or downloaded) meets `archive-prores-mov` (`probe.container`, `probe.videoFormat` and
+`probe.audioFormat` PASS); the MPEG-2 MP4 fixture FAILs it at `probe.container`; and a profile written to the isolated user folder (`$XDG_CONFIG_HOME/cfa4/qc-profiles/`) is
+listed as `user` and runs, then is removed. The profiles are compiled into the library, so no format gets a new file; the user's own profiles are never part of a
+package and a (re)install or removal does not touch them. The translation catalogs for the picker and editor (all 32 full catalogs) are checked for presence in every
+package by `verify_cfa4_packages.py`, and for content by `python/tests/test_i18n_complete.py`; the editor itself is not started in the package audit.
 
 The packaged FFmpeg must make the second opinion run: `tools.ffmpeg` names the pinned FFmpeg
 major version and `crosscheck.duration`, `crosscheck.frameCount` and `crosscheck.loudness` are PASS or

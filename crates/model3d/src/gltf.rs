@@ -72,7 +72,7 @@ fn vec3(v: Option<&Value>) -> Option<[f64; 3]> {
     Some([g(0)?, g(1)?, g(2)?])
 }
 
-fn mat_mul(a: &[f64; 16], b: &[f64; 16]) -> [f64; 16] {
+pub(crate) fn mat_mul(a: &[f64; 16], b: &[f64; 16]) -> [f64; 16] {
     let mut o = [0.0; 16];
     for c in 0..4 {
         for r in 0..4 {
@@ -89,7 +89,7 @@ fn mat_mul(a: &[f64; 16], b: &[f64; 16]) -> [f64; 16] {
 }
 
 /// Local matrix of a node: `matrix`, or translation × rotation × scale (glTF order).
-fn local_matrix(n: &Value) -> [f64; 16] {
+pub(crate) fn local_matrix(n: &Value) -> [f64; 16] {
     if let Some(a) = n.get("matrix").and_then(Value::as_array) {
         let mut m = IDENTITY;
         let ok = a.len() == 16 && a.iter().all(|x| x.as_f64().is_some_and(f64::is_finite));

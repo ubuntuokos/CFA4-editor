@@ -5303,6 +5303,8 @@ export.summary	Low	niska
 	Chapter menu	Menu rozdziałów
 	DVD subtitles	Napisy DVD
 	Subtitle language (en)	Język napisów (en)
+	Blu-ray subtitles	Napisy Blu-ray
+	Subtitle language (eng)	Język napisów (eng)
 	System	System
 	Locations	Lokalizacje
 	External Programs	Programy zewnętrzne
@@ -6991,3 +6993,30 @@ export.summary	Low	niska
 	Not verifiable	Nie można zweryfikować
 	Check error	Błąd kontroli
 	The report was saved.	Raport został zapisany.
+	Bank {bank} of {banks}	Bank {bank} z {banks}
+	This codec cannot go into the chosen container.	Ten kodek nie może trafić do wybranego kontenera.
+	This container is not supported for copying.	Ten kontener nie jest obsługiwany przy kopiowaniu.
+	This cut point cannot be copied without re-encoding.	Tego punktu cięcia nie można skopiować bez ponownego kodowania.
+	The settings do not match the source.	Ustawienia nie pasują do źródła.
+	The source has invalid timestamps.	Źródło ma nieprawidłowe znaczniki czasu.
+	This stream format cannot be copied unchanged.	Tego formatu strumienia nie można skopiować bez zmian.
+	A bit-exact copy would need a change to the stream data.	Kopia bit w bit wymagałaby zmiany danych strumienia.
+	This change is not allowed in this copy mode.	Ta zmiana nie jest dozwolona w tym trybie kopiowania.
+	The bit-exact copy failed its check.	Kopia bit w bit nie przeszła kontroli.
+	The compatible copy failed its check.	Kopia zgodna nie przeszła kontroli.
+	The source file changed during the copy.	Plik źródłowy zmienił się podczas kopiowania.
+	Reading or writing the file failed.	Odczyt lub zapis pliku nie powiódł się.
+	Copy cancelled.	Kopiowanie anulowane.
+	The output file could not be written safely.	Nie udało się bezpiecznie zapisać pliku wyjściowego.
+	HFR Timecode	Kod czasowy HFR
+	HFR Timecode…	Kod czasowy HFR…
+	Frame count:	Liczba klatek:
+	Codeword:	Słowo kodowe:
+	TLX Inspector	Inspektor TLX
+	TLX Inspector…	Inspektor TLX…
+	Inspect	Sprawdź
+	Items:	Elementy:
+	Profiles:	Profile:
+	MCA / MGA Labels	MCA / MGA Etykiety
+	MCA / MGA Labels…	MCA / MGA Etykiety…
+	Labels:	Etykiety:
