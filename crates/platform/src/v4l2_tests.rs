@@ -86,6 +86,10 @@ impl Ioctl for Fake {
             _ => Ok(RawValue::Number(2)),
         }
     }
+
+    fn set(&self, _: u32, _: &RawValue) -> io::Result<()> {
+        Ok(())
+    }
 }
 
 fn fake() -> Fake {
@@ -145,6 +149,9 @@ fn a_disconnected_camera_is_an_error() {
         fn value(&self, _: u32, _: Option<usize>) -> io::Result<RawValue> {
             Err(io::Error::from_raw_os_error(libc::ENODEV))
         }
+        fn set(&self, _: u32, _: &RawValue) -> io::Result<()> {
+            Err(io::Error::from_raw_os_error(libc::ENODEV))
+        }
     }
     assert!(controls(&Gone).is_err() && formats(&Gone).is_err());
 }
@@ -168,6 +175,7 @@ fn structures_match_the_kernel_headers() {
         (req::QUERY_EXT_CTRL, 232),
         (req::QUERYMENU, 44),
         (req::G_EXT_CTRLS, 32),
+        (req::S_EXT_CTRLS, 32),
     ] {
         assert_eq!((request >> 16) & 0x3fff, size);
     }

@@ -17,6 +17,9 @@ impl CameraHost for Fake {
     fn controls(&self, _: &str) -> Result<Value, String> {
         Ok(json!([{ "name": "Brightness" }]))
     }
+    fn set(&self, _: &str, _: u32, _: &Value) -> Result<(), String> {
+        Ok(())
+    }
 }
 
 #[test]

@@ -32,6 +32,8 @@ pub struct CommandMeta {
 pub const DESTRUCTIVE: &[&str] = &[
     "captions.delete",
     "captions.deleteTrack",
+    "devices.camera.profile.remove",
+    "devices.camera.profile.save",
     "edit.clear",
     "edit.deleteShortClips",
     "effects.remove",
