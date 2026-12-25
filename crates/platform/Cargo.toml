@@ -52,6 +52,7 @@ pollster = "1.0"
 cfa4-gpu = { workspace = true }
 
 [dev-dependencies]
+tempfile = "3.27"
 cfa4-testkit = { workspace = true }
 cfa4-h264enc = { workspace = true }
 cfa4-media = { workspace = true }
