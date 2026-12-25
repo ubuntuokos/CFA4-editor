@@ -3145,6 +3145,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-texture-nntc"
+version = "0.10.0"
+dependencies = [
+ "cfa4-texture-backend",
+ "cfa4-texture-host",
+ "cfa4-texture-model",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "cfa4-texture-orch"
 version = "0.10.0"
 dependencies = [

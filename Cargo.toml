@@ -219,6 +219,7 @@ cfa4-texture-model = { path = "crates/texture-model" }
 cfa4-texture-backend = { path = "crates/texture-backend" }
 cfa4-texture-host = { path = "crates/texture-host" }
 cfa4-texture-ktx = { path = "crates/texture-ktx" }
+cfa4-texture-nntc = { path = "crates/texture-nntc" }
 cfa4-texture-orch = { path = "crates/texture-orch" }
 cfa4-tsnc = { path = "crates/tsnc" }
 cfa4-cfx = { path = "crates/cfx" }
