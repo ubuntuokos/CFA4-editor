@@ -5319,6 +5319,8 @@ export.summary	Low	alacsony
 	Chapter menu	Fejezetmenü
 	DVD subtitles	DVD-feliratok
 	Subtitle language (en)	Feliratok nyelve (en)
+	Blu-ray subtitles	Blu-ray-feliratok
+	Subtitle language (eng)	Feliratnyelv (eng)
 	System	Rendszer
 	Locations	Helyek
 	External Programs	Külső programok
@@ -7242,3 +7244,30 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Not verifiable	Nem ellenőrizhető
 	Check error	Ellenőrzési hiba
 	The report was saved.	A jelentés elmentve.
+	Bank {bank} of {banks}	{bank}. bank, összesen {banks}
+	This codec cannot go into the chosen container.	Ez a kodek nem tehető a kiválasztott konténerbe.
+	This container is not supported for copying.	Ez a konténer nem támogatott másoláshoz.
+	This cut point cannot be copied without re-encoding.	Ez a vágási pont újrakódolás nélkül nem másolható.
+	The settings do not match the source.	A beállítások nem egyeznek a forrással.
+	The source has invalid timestamps.	A forrás időbélyegei érvénytelenek.
+	This stream format cannot be copied unchanged.	Ez az adatfolyam-formátum nem másolható változtatás nélkül.
+	A bit-exact copy would need a change to the stream data.	A bitazonos másoláshoz módosítani kellene az adatfolyam adatait.
+	This change is not allowed in this copy mode.	Ez a változtatás ebben a másolási módban nem engedélyezett.
+	The bit-exact copy failed its check.	A bitazonos másolás nem ment át az ellenőrzésen.
+	The compatible copy failed its check.	A kompatibilis másolás nem ment át az ellenőrzésen.
+	The source file changed during the copy.	A forrásfájl megváltozott a másolás közben.
+	Reading or writing the file failed.	A fájl olvasása vagy írása nem sikerült.
+	Copy cancelled.	A másolás megszakítva.
+	The output file could not be written safely.	A kimeneti fájlt nem sikerült biztonságosan kiírni.
+	HFR Timecode	HFR időkód
+	HFR Timecode…	HFR időkód…
+	Frame count:	Képkockák száma:
+	Codeword:	Kódszó:
+	TLX Inspector	TLX-vizsgáló
+	TLX Inspector…	TLX-vizsgáló…
+	Inspect	Vizsgálat
+	Items:	Elemek:
+	Profiles:	Profilok:
+	MCA / MGA Labels	MCA / MGA Címkék
+	MCA / MGA Labels…	MCA / MGA Címkék…
+	Labels:	Címkék:

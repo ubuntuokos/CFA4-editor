@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import QMimeData, QModelIndex, QPoint, QRect, QSettings, QSize, Qt, Signal
+from PySide6.QtCore import QMimeData, QModelIndex, QPersistentModelIndex, QPoint, QRect, QSettings, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QDrag, QFont, QIcon, QImage, QPainter, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -84,7 +84,7 @@ def _icon(kind: str, accent: bool = False) -> QIcon:
 class BadgeDelegate(QStyledItemDelegate):
     """Paints an effect row's badges (accelerated / 32-bit / YUV) at the right, as egui's."""
 
-    def paint(self, p: QPainter, opt: QStyleOptionViewItem, index: QModelIndex) -> None:
+    def paint(self, p: QPainter, opt: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         super().paint(p, opt, index)
         badges = index.data(ROLE_BADGES)
         if not badges:
@@ -149,7 +149,7 @@ class PresetGrid(QListWidget):
         super().__init__(parent)
         self.setObjectName("effects.presetGrid")
         self.setViewMode(QListWidget.ViewMode.IconMode)
-        self.setIconSize(QSize(150, 84))
+        self.setIconSize(QSize(scale.px(150), scale.px(84)))
         self.setGridSize(QSize(158, 112))
         self.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.setMovement(QListWidget.Movement.Static)
@@ -189,7 +189,7 @@ class EffectsPanel(QWidget):
         self.tree = EffectTree(self)
         self.tree.setObjectName("effects.tree")
         self.tree.setHeaderHidden(True)
-        self.tree.setIconSize(QSize(32, 18))  # a Lumetri preset's thumbnail; the 14 px icons stay 14 px
+        self.tree.setIconSize(QSize(scale.px(32), scale.px(18)))  # a Lumetri preset's thumbnail; the 14 px icons stay 14 px
         self.tree.setItemDelegate(BadgeDelegate(self.tree))
         self.tree.setDragEnabled(True)
         self.tree.setIndentation(16)
@@ -280,10 +280,12 @@ class EffectsPanel(QWidget):
                 if icon is not None:
                     it.setIcon(0, icon)
             for i in range(it.childCount()):
-                walk(it.child(i))
+                if (child := it.child(i)) is not None:
+                    walk(child)
 
         for i in range(self.tree.topLevelItemCount()):
-            walk(self.tree.topLevelItem(i))
+            if (top := self.tree.topLevelItem(i)) is not None:
+                walk(top)
         for i in range(self.grid.count()):
             it = self.grid.item(i)
             icon = self.thumbs.get((str(it.data(ROLE_ID))[len("lumetri:"):], 160))
@@ -313,7 +315,10 @@ class EffectsPanel(QWidget):
 
     def _rebuild(self) -> None:
         q = self.search.text().strip().lower()
-        match = lambda name: not q or q in str(name).lower() or q in tr(str(name)).lower()
+
+        def match(name: object) -> bool:
+            return not q or q in str(name).lower() or q in tr(str(name)).lower()
+
         self._building = True
         self.tree.setUpdatesEnabled(False)
         self.tree.clear()
@@ -341,11 +346,11 @@ class EffectsPanel(QWidget):
                     items = [p for p in presets if p.get("folder") == sub]
                     if not items:
                         continue
-                    s = self._folder(f, f"{top}/{sub}", str(sub))
-                    folders.append(s)
+                    sub_folder = self._folder(f, f"{top}/{sub}", str(sub))
+                    folders.append(sub_folder)
                     for p in items:
                         name = str(p.get("name"))
-                        it = self._leaf(s, f"lumetri:{name}", "lumetri", name, str(p.get("description") or ""))
+                        it = self._leaf(sub_folder, f"lumetri:{name}", "lumetri", name, str(p.get("description") or ""))
                         icon = self.thumb(name, 64)
                         if icon is not None:
                             it.setIcon(0, icon)
@@ -426,7 +431,7 @@ class EffectsPanel(QWidget):
             it = view.currentItem() if view is not None else None
             if it is None:
                 continue
-            if view is self.tree:
+            if isinstance(it, QTreeWidgetItem):
                 if it.data(0, ROLE_KIND) in ("folder", None):
                     continue
                 eid, kind = str(it.data(0, ROLE_ID)), it.data(0, ROLE_KIND)

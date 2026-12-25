@@ -158,7 +158,7 @@ class ToolsPanel(QWidget):
             # named by the tool it shows, as egui's (``tools.<Tool>``; ``_refresh`` keeps it current)
             b.setCheckable(True)
             b.setAutoRaise(True)
-            b.setIconSize(QSize(22, 22))
+            b.setIconSize(QSize(scale.px(22), scale.px(22)))
             b.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
             if len(group) > 1:
                 menu = QMenu(b)

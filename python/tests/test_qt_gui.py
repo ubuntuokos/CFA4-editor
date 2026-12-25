@@ -679,7 +679,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
     # Cancel in either dialog cancels
     monkeypatch.setattr(CaptionExportDialog, "exec", lambda _self: QtWidgets.QDialog.DialogCode.Rejected)
     assert path_params(cmd, win, None, {}) == {"__cancel__": True}
-    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("bogus") is None
+    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("SMPTE-TT") == "smptett" and dialogs.caption_format("bogus") is None
 
 
 def test_save_as_asks_before_the_added_suffix_replaces_a_project(app, tmp_path: Path, monkeypatch):
@@ -3215,7 +3215,16 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
         assert dlg.params()["mpeg2Container"] == "bdmv"
+        # Blu-ray subtitles (CFA4-BLURAY-001 B3): only for a BDMV folder, off until ticked
+        assert not dlg.dvd_subtitles.isEnabled() and dlg.bd_subtitles.isEnabled() and not dlg.bd_subtitle_language.isEnabled()
+        assert dlg.params()["bdSubtitles"] is False and "bdSubtitleLanguage" not in dlg.params()
+        dlg.bd_subtitles.setChecked(True)
+        dlg.bd_subtitle_language.setText("HUN")
+        assert dlg.bd_subtitle_language.isEnabled() and dlg.params()["bdSubtitles"] is True
+        assert dlg.params()["bdSubtitleLanguage"] == "hun"
+        dlg.bd_subtitles.setChecked(False)
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
+        assert not dlg.bd_subtitles.isEnabled() and "bdSubtitles" not in dlg.params()
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
         assert not dlg.dvd_subtitles.isEnabled() and "dvdSubtitles" not in dlg.params()

@@ -5303,6 +5303,8 @@ export.summary	Low	низак
 	Chapter menu	Мени поглавља
 	DVD subtitles	DVD титлови
 	Subtitle language (en)	Језик титлова (en)
+	Blu-ray subtitles	Blu-ray титлови
+	Subtitle language (eng)	Језик титлова (eng)
 	System	Систем
 	Locations	Локације
 	External Programs	Спољни програми
@@ -6991,3 +6993,30 @@ export.summary	Low	низак
 	Not verifiable	Није могуће проверити
 	Check error	Грешка при провери
 	The report was saved.	Извештај је сачуван.
+	Bank {bank} of {banks}	Банка {bank} од {banks}
+	This codec cannot go into the chosen container.	Овај кодек не може у изабрани контејнер.
+	This container is not supported for copying.	Овај контејнер није подржан за копирање.
+	This cut point cannot be copied without re-encoding.	Ова тачка реза не може се копирати без поновног кодирања.
+	The settings do not match the source.	Подешавања се не поклапају са извором.
+	The source has invalid timestamps.	Извор има неважеће временске ознаке.
+	This stream format cannot be copied unchanged.	Овај формат тока не може се копирати непромењен.
+	A bit-exact copy would need a change to the stream data.	Копија бит по бит захтевала би промену података тока.
+	This change is not allowed in this copy mode.	Ова промена није дозвољена у овом режиму копирања.
+	The bit-exact copy failed its check.	Копија бит по бит није прошла проверу.
+	The compatible copy failed its check.	Компатибилна копија није прошла проверу.
+	The source file changed during the copy.	Изворна датотека се променила током копирања.
+	Reading or writing the file failed.	Читање или писање датотеке није успело.
+	Copy cancelled.	Копирање је отказано.
+	The output file could not be written safely.	Излазна датотека није могла бити безбедно записана.
+	HFR Timecode	HFR временски код
+	HFR Timecode…	HFR временски код…
+	Frame count:	Број кадрова:
+	Codeword:	Кодна реч:
+	TLX Inspector	TLX инспектор
+	TLX Inspector…	TLX инспектор…
+	Inspect	Прегледај
+	Items:	Ставке:
+	Profiles:	Профили:
+	MCA / MGA Labels	MCA / MGA Ознаке
+	MCA / MGA Labels…	MCA / MGA Ознаке…
+	Labels:	Ознаке:

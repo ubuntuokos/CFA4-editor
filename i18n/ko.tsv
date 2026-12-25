@@ -5297,6 +5297,8 @@
 	Chapter menu	챕터 메뉴
 	DVD subtitles	DVD 자막
 	Subtitle language (en)	자막 언어 (en)
+	Blu-ray subtitles	Blu-ray 자막
+	Subtitle language (eng)	자막 언어 (eng)
 	System	시스템
 	Locations	위치
 	External Programs	외부 프로그램
@@ -6985,3 +6987,30 @@
 	Not verifiable	확인할 수 없음
 	Check error	검사 오류
 	The report was saved.	보고서를 저장했습니다.
+	Bank {bank} of {banks}	뱅크 {bank} / {banks}
+	This codec cannot go into the chosen container.	이 코덱은 선택한 컨테이너에 넣을 수 없습니다.
+	This container is not supported for copying.	이 컨테이너는 복사를 지원하지 않습니다.
+	This cut point cannot be copied without re-encoding.	이 컷 지점은 다시 인코딩하지 않고는 복사할 수 없습니다.
+	The settings do not match the source.	설정이 원본과 일치하지 않습니다.
+	The source has invalid timestamps.	원본의 타임스탬프가 올바르지 않습니다.
+	This stream format cannot be copied unchanged.	이 스트림 형식은 변경 없이 복사할 수 없습니다.
+	A bit-exact copy would need a change to the stream data.	비트 단위로 동일한 복사본을 만들려면 스트림 데이터를 변경해야 합니다.
+	This change is not allowed in this copy mode.	이 변경은 이 복사 모드에서 허용되지 않습니다.
+	The bit-exact copy failed its check.	비트 단위 동일 복사본이 검사를 통과하지 못했습니다.
+	The compatible copy failed its check.	호환 복사본이 검사를 통과하지 못했습니다.
+	The source file changed during the copy.	복사하는 동안 원본 파일이 변경되었습니다.
+	Reading or writing the file failed.	파일을 읽거나 쓰지 못했습니다.
+	Copy cancelled.	복사가 취소되었습니다.
+	The output file could not be written safely.	출력 파일을 안전하게 쓰지 못했습니다.
+	HFR Timecode	HFR 타임코드
+	HFR Timecode…	HFR 타임코드…
+	Frame count:	프레임 수:
+	Codeword:	코드워드:
+	TLX Inspector	TLX 검사기
+	TLX Inspector…	TLX 검사기…
+	Inspect	검사
+	Items:	항목:
+	Profiles:	프로파일:
+	MCA / MGA Labels	MCA / MGA 레이블
+	MCA / MGA Labels…	MCA / MGA 레이블…
+	Labels:	레이블:

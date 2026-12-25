@@ -26,6 +26,7 @@ UI commands ``multicam.toggleView`` (Shift+0), ``multicam.recordToggle`` (0) and
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable
 from typing import Any
 
@@ -223,7 +224,7 @@ class MulticamGrid(QWidget):
         self.engine.call(
             "multicam.frame",
             {"time": t, "maxWidth": min(8192, width), "maxHeight": min(8192, height), "scale": scale, "playing": playing},
-            on_reply=lambda r, b, k=key: self._on_frame(k, r, b),
+            on_reply=functools.partial(self._on_frame, key),
             on_error=self._on_error,
         )
 
@@ -370,7 +371,8 @@ class MulticamController(QObject):
 
     @property
     def grid(self) -> MulticamGrid:
-        return self.monitor.grid
+        grid: MulticamGrid = self.monitor.grid
+        return grid
 
     def toggle_record(self, on: bool | None = None) -> None:
         self.grid.set_record(not self.grid.record_on if on is None else bool(on))
@@ -751,7 +753,7 @@ class EditCamerasDialog(QDialog):
                 engine.call(
                     "multicam.angleFrame",
                     {"sequence": self.sequence, "angle": a, "time": source_time, "maxWidth": self.THUMB_W * 2},
-                    on_reply=lambda r, b, lab=thumb: self._thumb(lab, r, b),
+                    on_reply=functools.partial(self._thumb, thumb),
                 )
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)

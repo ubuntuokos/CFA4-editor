@@ -5305,6 +5305,8 @@ export.summary	Low	төмен
 	Chapter menu	Тараулар мәзірі
 	DVD subtitles	DVD субтитрлері
 	Subtitle language (en)	Субтитр тілі (en)
+	Blu-ray subtitles	Blu-ray субтитрлері
+	Subtitle language (eng)	Субтитр тілі (eng)
 	System	Жүйе
 	Locations	Орындар
 	External Programs	Сыртқы бағдарламалар
@@ -6993,3 +6995,30 @@ export.summary	Low	төмен
 	Not verifiable	Тексеру мүмкін емес
 	Check error	Тексеру қатесі
 	The report was saved.	Есеп сақталды.
+	Bank {bank} of {banks}	Банк {bank} / {banks}
+	This codec cannot go into the chosen container.	Бұл кодекті таңдалған контейнерге салу мүмкін емес.
+	This container is not supported for copying.	Бұл контейнер көшіру үшін қолдау таппайды.
+	This cut point cannot be copied without re-encoding.	Бұл қию нүктесін қайта кодтаусыз көшіру мүмкін емес.
+	The settings do not match the source.	Параметрлер көзге сәйкес келмейді.
+	The source has invalid timestamps.	Көздің уақыт белгілері жарамсыз.
+	This stream format cannot be copied unchanged.	Бұл ағын пішімін өзгертпей көшіру мүмкін емес.
+	A bit-exact copy would need a change to the stream data.	Биттік дәл көшірме үшін ағын деректерін өзгерту қажет болар еді.
+	This change is not allowed in this copy mode.	Бұл өзгеріске осы көшіру режимінде рұқсат жоқ.
+	The bit-exact copy failed its check.	Биттік дәл көшірме тексеруден өтпеді.
+	The compatible copy failed its check.	Үйлесімді көшірме тексеруден өтпеді.
+	The source file changed during the copy.	Көз файлы көшіру кезінде өзгерді.
+	Reading or writing the file failed.	Файлды оқу немесе жазу сәтсіз аяқталды.
+	Copy cancelled.	Көшіру тоқтатылды.
+	The output file could not be written safely.	Шығыс файлын қауіпсіз жазу мүмкін болмады.
+	HFR Timecode	HFR уақыт коды
+	HFR Timecode…	HFR уақыт коды…
+	Frame count:	Кадр саны:
+	Codeword:	Код сөзі:
+	TLX Inspector	TLX инспекторы
+	TLX Inspector…	TLX инспекторы…
+	Inspect	Тексеру
+	Items:	Элементтер:
+	Profiles:	Профильдер:
+	MCA / MGA Labels	MCA / MGA Жапсырмалар
+	MCA / MGA Labels…	MCA / MGA Жапсырмалар…
+	Labels:	Жапсырмалар:

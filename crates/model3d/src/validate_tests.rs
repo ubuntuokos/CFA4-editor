@@ -3,7 +3,7 @@
 use crate::{Limits, Status, Validation, validate_file};
 use serde_json::{Value, json};
 
-fn b64(data: &[u8]) -> String {
+pub(crate) fn b64(data: &[u8]) -> String {
     const T: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut out = String::new();
     for c in data.chunks(3) {
@@ -83,7 +83,7 @@ impl Sample {
     }
 }
 
-struct Dir(std::path::PathBuf);
+pub(crate) struct Dir(std::path::PathBuf);
 
 impl Drop for Dir {
     fn drop(&mut self) {
@@ -91,7 +91,7 @@ impl Drop for Dir {
     }
 }
 
-fn file(name: &str, bytes: &[u8]) -> (Dir, std::path::PathBuf) {
+pub(crate) fn file(name: &str, bytes: &[u8]) -> (Dir, std::path::PathBuf) {
     static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let dir = std::env::temp_dir().join(format!("cfa4-an1-{}-{n}", std::process::id()));

@@ -111,6 +111,7 @@ cfa4-j2k = { path = "crates/j2k" }
 cfa4-iab = { path = "crates/iab" }
 cfa4-hrtf = { path = "crates/hrtf" }
 cfa4-dcp = { path = "crates/dcp" }
+cfa4-cinema-pkg = { path = "crates/cinema-pkg" }
 cfa4-dcp-validate = { path = "crates/dcp-validate" }
 cfa4-dcp-inspect = { path = "crates/dcp-inspect" }
 cfa4-dcpomatic = { path = "crates/dcpomatic" }
@@ -219,6 +220,7 @@ cfa4-texture-model = { path = "crates/texture-model" }
 cfa4-texture-backend = { path = "crates/texture-backend" }
 cfa4-texture-host = { path = "crates/texture-host" }
 cfa4-texture-ktx = { path = "crates/texture-ktx" }
+cfa4-texture-nntc = { path = "crates/texture-nntc" }
 cfa4-texture-orch = { path = "crates/texture-orch" }
 cfa4-tsnc = { path = "crates/tsnc" }
 cfa4-cfx = { path = "crates/cfx" }

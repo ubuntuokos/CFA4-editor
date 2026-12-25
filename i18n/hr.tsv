@@ -5305,6 +5305,8 @@ export.summary	Low	niska
 	Chapter menu	Izbornik poglavlja
 	DVD subtitles	DVD titlovi
 	Subtitle language (en)	Jezik titlova (en)
+	Blu-ray subtitles	Blu-ray titlovi
+	Subtitle language (eng)	Jezik titlova (eng)
 	System	Sustav
 	Locations	Lokacije
 	External Programs	Vanjski programi
@@ -6993,3 +6995,30 @@ export.summary	Low	niska
 	Not verifiable	Nije provjerljivo
 	Check error	Pogreška provjere
 	The report was saved.	Izvješće je spremljeno.
+	Bank {bank} of {banks}	Banka {bank} od {banks}
+	This codec cannot go into the chosen container.	Ovaj kodek ne može u odabrani spremnik.
+	This container is not supported for copying.	Ovaj spremnik nije podržan za kopiranje.
+	This cut point cannot be copied without re-encoding.	Ova točka rezanja ne može se kopirati bez ponovnog kodiranja.
+	The settings do not match the source.	Postavke se ne podudaraju s izvorom.
+	The source has invalid timestamps.	Izvor ima nevažeće vremenske oznake.
+	This stream format cannot be copied unchanged.	Ovaj format toka ne može se kopirati nepromijenjen.
+	A bit-exact copy would need a change to the stream data.	Kopija bit po bit zahtijevala bi promjenu podataka toka.
+	This change is not allowed in this copy mode.	Ova promjena nije dopuštena u ovom načinu kopiranja.
+	The bit-exact copy failed its check.	Kopija bit po bit nije prošla provjeru.
+	The compatible copy failed its check.	Kompatibilna kopija nije prošla provjeru.
+	The source file changed during the copy.	Izvorna se datoteka promijenila tijekom kopiranja.
+	Reading or writing the file failed.	Čitanje ili pisanje datoteke nije uspjelo.
+	Copy cancelled.	Kopiranje je otkazano.
+	The output file could not be written safely.	Izlaznu datoteku nije bilo moguće sigurno zapisati.
+	HFR Timecode	HFR vremenski kod
+	HFR Timecode…	HFR vremenski kod…
+	Frame count:	Broj kadrova:
+	Codeword:	Kodna riječ:
+	TLX Inspector	TLX inspektor
+	TLX Inspector…	TLX inspektor…
+	Inspect	Pregledaj
+	Items:	Stavke:
+	Profiles:	Profili:
+	MCA / MGA Labels	MCA / MGA Etikete
+	MCA / MGA Labels…	MCA / MGA Etikete…
+	Labels:	Etikete:

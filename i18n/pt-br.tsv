@@ -5313,6 +5313,8 @@
 	Chapter menu	Menu de capítulos
 	DVD subtitles	Legendas do DVD
 	Subtitle language (en)	Idioma das legendas (en)
+	Blu-ray subtitles	Legendas do Blu-ray
+	Subtitle language (eng)	Idioma das legendas (eng)
 	System	Sistema
 	Locations	Locais
 	External Programs	Programas externos
@@ -7001,3 +7003,30 @@
 	Not verifiable	Não verificável
 	Check error	Erro de verificação
 	The report was saved.	O relatório foi salvo.
+	Bank {bank} of {banks}	Banco {bank} de {banks}
+	This codec cannot go into the chosen container.	Este codec não pode ir para o contêiner escolhido.
+	This container is not supported for copying.	Este contêiner não é compatível com cópia.
+	This cut point cannot be copied without re-encoding.	Este ponto de corte não pode ser copiado sem recodificar.
+	The settings do not match the source.	As configurações não correspondem à origem.
+	The source has invalid timestamps.	A origem tem carimbos de tempo inválidos.
+	This stream format cannot be copied unchanged.	Este formato de fluxo não pode ser copiado sem alterações.
+	A bit-exact copy would need a change to the stream data.	Uma cópia idêntica bit a bit exigiria alterar os dados do fluxo.
+	This change is not allowed in this copy mode.	Esta alteração não é permitida neste modo de cópia.
+	The bit-exact copy failed its check.	A cópia idêntica bit a bit falhou na verificação.
+	The compatible copy failed its check.	A cópia compatível falhou na verificação.
+	The source file changed during the copy.	O arquivo de origem mudou durante a cópia.
+	Reading or writing the file failed.	Falha ao ler ou gravar o arquivo.
+	Copy cancelled.	Cópia cancelada.
+	The output file could not be written safely.	Não foi possível gravar o arquivo de saída com segurança.
+	HFR Timecode	Timecode HFR
+	HFR Timecode…	Timecode HFR…
+	Frame count:	Número de quadros:
+	Codeword:	Palavra de código:
+	TLX Inspector	Inspetor de TLX
+	TLX Inspector…	Inspetor de TLX…
+	Inspect	Inspecionar
+	Items:	Itens:
+	Profiles:	Perfis:
+	MCA / MGA Labels	MCA / MGA Rótulos
+	MCA / MGA Labels…	MCA / MGA Rótulos…
+	Labels:	Rótulos:

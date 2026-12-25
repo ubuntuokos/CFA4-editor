@@ -5281,6 +5281,8 @@
 	Chapter menu	Меню розділів
 	DVD subtitles	Субтитри DVD
 	Subtitle language (en)	Мова субтитрів (en)
+	Blu-ray subtitles	Субтитри Blu-ray
+	Subtitle language (eng)	Мова субтитрів (eng)
 	System	Система
 	Locations	Розташування
 	External Programs	Зовнішні програми
@@ -6974,3 +6976,30 @@
 	Not verifiable	Неможливо перевірити
 	Check error	Помилка перевірки
 	The report was saved.	Звіт збережено.
+	Bank {bank} of {banks}	Банк {bank} з {banks}
+	This codec cannot go into the chosen container.	Цей кодек не можна помістити у вибраний контейнер.
+	This container is not supported for copying.	Цей контейнер не підтримується для копіювання.
+	This cut point cannot be copied without re-encoding.	Цю точку розрізу не можна скопіювати без перекодування.
+	The settings do not match the source.	Параметри не збігаються з джерелом.
+	The source has invalid timestamps.	У джерелі недійсні мітки часу.
+	This stream format cannot be copied unchanged.	Цей формат потоку не можна скопіювати без змін.
+	A bit-exact copy would need a change to the stream data.	Для побітно точної копії довелося б змінити дані потоку.
+	This change is not allowed in this copy mode.	Ця зміна не дозволена в цьому режимі копіювання.
+	The bit-exact copy failed its check.	Побітно точна копія не пройшла перевірку.
+	The compatible copy failed its check.	Сумісна копія не пройшла перевірку.
+	The source file changed during the copy.	Вихідний файл змінився під час копіювання.
+	Reading or writing the file failed.	Не вдалося прочитати або записати файл.
+	Copy cancelled.	Копіювання скасовано.
+	The output file could not be written safely.	Не вдалося безпечно записати вихідний файл.
+	HFR Timecode	Таймкод HFR
+	HFR Timecode…	Таймкод HFR…
+	Frame count:	Кількість кадрів:
+	Codeword:	Кодове слово:
+	TLX Inspector	Інспектор TLX
+	TLX Inspector…	Інспектор TLX…
+	Inspect	Перевірити
+	Items:	Елементи:
+	Profiles:	Профілі:
+	MCA / MGA Labels	MCA / MGA Мітки
+	MCA / MGA Labels…	MCA / MGA Мітки…
+	Labels:	Мітки:
