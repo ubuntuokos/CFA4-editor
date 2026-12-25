@@ -358,16 +358,16 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #4927 | Stills: bound YCbCr TIFF metadata before typed array allocation | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.21.0 | #5194 | test: keep the pin-chain time bound out of coverage runs | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.21.0 | #2119 | export: GPU-rendered SDR exports read back the finished sRGB RGBA8 frame (1.6x faster NVENC export) | B | halaszt: a CFA4 GPU-kódja nagyon eltér; GPU nélkül nem próbálható ki | kézi port | – | – | tervezett |
-| 0.21.0 | #2218 | fix(fcpxml): import and export adjust-conform (fit by default) | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.21.0 | #2255 | fix(interchange): FCPXML connected clip with an unusable lane is reported, not silently dropped | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.21.0 | #2218 | fix(fcpxml): import and export adjust-conform (fit by default) | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.21.0 | #2255 | fix(interchange): FCPXML connected clip with an unusable lane is reported, not silently dropped | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.21.0 | #2366 | perf(ui): Trim Monitor pictures at a cut inside one take stop cancelling each other | B | kihagy: a Qt6 vágómonitor nem vonja vissza egymás képkéréseit | kézi port | – | – | lezárva |
-| 0.21.0 | #2838 | Fix clippy expect_used under --all-features and the no-threads build (#2813) | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.21.0 | #2838 | Fix clippy expect_used under --all-features and the no-threads build (#2813) | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.21.0 | #3820 | fix(ui): underline the active dock tab | B | kihagy: a Qt6 téma már kiemeli az aktív fület | kézi port | – | – | lezárva |
 | 0.21.0 | #3834 | fix(ui): make active panel tabs visually distinct | B | kihagy: a Qt6 téma már kiemeli az aktív fület | kézi port | – | – | lezárva |
 | 0.21.0 | #4075 | platform tests: take NVENC_SERIAL in every NVENC test, fixes hangs under plain cargo test | B | kihagy: nem alkalmazható a CFA4-re | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.21.0 | #4083 | platform tests: take NVENC_SERIAL in every NVENC test, fixes hangs under plain cargo test | B | kihagy: nem alkalmazható a CFA4-re | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.21.0 | #4276 | test(ui): align performance harness clock with worker yields | B | kihagy: egui teljesítményteszt | a fájl nincs a CFA4-ben | – | – | lezárva |
-| 0.21.0 | #4712 | media: stabilize odd-sized YCbCr TIFF oracle fixtures | B | átvesz | a fájl nincs a CFA4-ben | U1-B | – | PR nyitva |
+| 0.21.0 | #4712 | media: stabilize odd-sized YCbCr TIFF oracle fixtures | B | átvesz | a fájl nincs a CFA4-ben | U1-B | #1931 | PR nyitva |
 | 0.21.0 | #5029 | fix(interchange): report unusable FCPXML lanes on the live import path | B | kihagy: a #2255 átvétele lefedi | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.21.0 | #5074 | Fix PSD merged row decoding and memory use (#778) | B | kihagy: nem alkalmazható a CFA4-re | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.21.0 | #3067 | 媒体路径相对项目文件存储 | C | tulajdonosi döntés | kézi port | – | – | tervezett |
@@ -510,8 +510,8 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.20.0 | #4238 | audio-dsp, aac, dng: bound the remix joint loop, the encoder's batch copying, pack depth and tag merging | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.20.0 | #4263 | codecs, dng: refuse a LATM payload longer than its frame and a raw sample vector shorter than its image before | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
 | 0.20.0 | #3000 | #2633: the scrub playhead no longer waits for the audio device | B | kihagy: az egui hangkimenetét érinti, Windows-mérés | kézi port | – | – | lezárva |
-| 0.20.0 | #4208 | hevc: a failed decode call keeps only the newest queued pictures | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.20.0 | #4233 | engine: stream Render Audio previews to disk instead of sizing buffers from the segment length | B | átvesz | tisztán | U1-B | – | PR nyitva |
+| 0.20.0 | #4208 | hevc: a failed decode call keeps only the newest queued pictures | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.20.0 | #4233 | engine: stream Render Audio previews to disk instead of sizing buffers from the segment length | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
 | 0.20.0 | #2558 | #2553: fall back to the integrated GPU when the chosen one can't draw to the window | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.20.0 | #4107 | cfb: look children up through a sorted per-storage name index | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.20.0 | #4184 | engine: size proxy and scene-detect work from the media, not stored durations | C | tulajdonosi döntés | kézi port | – | – | tervezett |
@@ -533,20 +533,20 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.19.0 | #4065 | ogg: keep demuxing past many damaged pages, warn when recovery gives up | A | már megvan: tartalma a #4047 sorában (U1-A2) | kézi port | – | – | lezárva |
 | 0.19.0 | #4067 | ogg: Opus timing no longer overflows on extreme granule positions | A | már megvan: tartalma a #4049 sorában (U1-A2) | kézi port | – | – | lezárva |
 | 0.19.0 | #1077 | #1065: DNG raw settings, faster decode, opcode lists, lossy JPEG DNG | B | halaszt: DNG kodek, külön vizsgálatot igényel | kézi port | – | – | tervezett |
-| 0.19.0 | #1354 | fix(ui): Effect Controls consumes Clear and Ripple Delete even with no target | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.19.0 | #1354 | fix(ui): Effect Controls consumes Clear and Ripple Delete even with no target | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.19.0 | #3110 | perf(av1): CDEF on padded rows per 64x64 filter block | B | halaszt: kézi átírást igényel | kézi port | – | – | tervezett |
 | 0.19.0 | #3114 | perf(av1): full-pel copy path for motion compensation | B | halaszt: kézi átírást igényel | kézi port | – | – | tervezett |
 | 0.19.0 | #3116 | perf(av1): loop restoration per stripe with row buffers and box sums | B | halaszt: kézi átírást igényel | kézi port | – | – | tervezett |
 | 0.19.0 | #3184 | perf(h264): dequantise and place residual coefficients while decoding them | B | halaszt: kézi átírást igényel | kézi port | – | – | tervezett |
 | 0.19.0 | #3207 | perf(h264enc): diamond sub-pel refinement and ordered P partition search | B | halaszt: kézi átírást igényel | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.19.0 | #3283 | codecs: read 2 KiB instead of 16 KiB of each picture for AVC reordering at open | B | halaszt: kézi átírást igényel | kézi port | – | – | tervezett |
-| 0.19.0 | #4046 | ogg: CRC-32 slice-by-16, open() 3-5x faster | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.19.0 | #4050 | mpa: faster synthesis filterbank, Layer I/II decode about 2.5x faster, output bit-identical | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.19.0 | #4052 | ac3: read bits through the shared BitReader instead of one bit at a time | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.19.0 | #4059 | ogg: CRC-32 slice-by-16, open() 3-5x faster | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.19.0 | #4062 | flac: per-order predictor kernels and merged partition sums, encoding ~1.6x faster, output byte-identical (#40 | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.19.0 | #4063 | mpa: faster synthesis filterbank, Layer I/II decode ~2.5x faster, output bit-identical | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.19.0 | #4068 | ac3: read bits through the shared BitReader instead of one bit at a time | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.19.0 | #4046 | ogg: CRC-32 slice-by-16, open() 3-5x faster | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.19.0 | #4050 | mpa: faster synthesis filterbank, Layer I/II decode about 2.5x faster, output bit-identical | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.19.0 | #4052 | ac3: read bits through the shared BitReader instead of one bit at a time | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.19.0 | #4059 | ogg: CRC-32 slice-by-16, open() 3-5x faster | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.19.0 | #4062 | flac: per-order predictor kernels and merged partition sums, encoding ~1.6x faster, output byte-identical (#40 | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.19.0 | #4063 | mpa: faster synthesis filterbank, Layer I/II decode ~2.5x faster, output bit-identical | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.19.0 | #4068 | ac3: read bits through the shared BitReader instead of one bit at a time | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.19.0 | #4539 | Fix #4538: remove unused AV1 row-band setter | B | kihagy: a CFA4 használja ezt a beállítót | tisztán | – | – | lezárva |
 | 0.19.0 | #1413 | #65: CommandSpec carries which target keys a command takes by name | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #3108 | chore(av1): remove dead code, the unused bitstream dependency and hand-copied spec tables | C | tulajdonosi döntés | kézi port | – | – | tervezett |
@@ -592,22 +592,22 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #4214 | media: bound still pixel count and YCbCr TIFF strips before allocating | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
 | 0.18.0 | #4216 | interchange: refuse repeated AAF storage ownership and bound weak paths, Bento names and FCP7 link lists | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.18.0 | #4228 | codecs: bound AVI window copying, packet reads, H.264 head collection and decoded-packet caches | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
-| 0.18.0 | #1684 | Speed/Duration ▸ Maintain Audio Pitch time-stretches a clip's audio instead of resampling it | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.18.0 | #2845 | interchange: AAF/OMF audio tracks keep their names | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.18.0 | #3938 | M10.7: fix per-character Stroke and Stroke 2 controls | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.18.0 | #1684 | Speed/Duration ▸ Maintain Audio Pitch time-stretches a clip's audio instead of resampling it | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.18.0 | #2845 | interchange: AAF/OMF audio tracks keep their names | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.18.0 | #3938 | M10.7: fix per-character Stroke and Stroke 2 controls | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.18.0 | #3954 | fix(timeline): the Mix row's level sets the Mix fader (#3765) | B | kihagy: a Qt6-ban a Mix sor csak olvasható | kézi port | – | – | lezárva |
 | 0.18.0 | #3994 | codecs: an MP4 edit rounded to the movie timescale keeps the last frame | B | halaszt: kézi átírást igényel | kézi port | – | – | tervezett |
-| 0.18.0 | #4003 | fix(ui): Remove Attributes says that ticked attributes are removed (#3789) | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.18.0 | #4003 | fix(ui): Remove Attributes says that ticked attributes are removed (#3789) | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.18.0 | #4012 | fix(#3653): Timeline clicking it brings the Program monitor to the front of its group | B | kihagy: a Qt6-ban a Program monitor középen van, nem takarható füllel | kézi port | – | – | lezárva |
 | 0.18.0 | #4016 | fix(ui): shortcuts need exactly their modifiers | B | kihagy: a QShortcut pontos módosítókat vár | kézi port | – | – | lezárva |
-| 0.18.0 | #4030 | lumetri.presetThumbnails: write through the host and keep the grid to the presets | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.18.0 | #4038 | captions: TTML export writes the track language, import keeps it (#4025) | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.18.0 | #4070 | fix(render): an opaque 8-bit still becomes the canvas, not a region over a zero-filled one | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.18.0 | #4112 | interchange: an OTIO item at a sample rate no longer sets the sequence rate (#4111) | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.18.0 | #4030 | lumetri.presetThumbnails: write through the host and keep the grid to the presets | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.18.0 | #4038 | captions: TTML export writes the track language, import keeps it (#4025) | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.18.0 | #4070 | fix(render): an opaque 8-bit still becomes the canvas, not a region over a zero-filled one | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.18.0 | #4112 | interchange: an OTIO item at a sample rate no longer sets the sequence rate (#4111) | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.18.0 | #4118 | fix(timeline): a marquee takes only the track rows its own pane shows (#2978) | B | kihagy: a Qt6 idővonalon nincs kijelölőkeret | kézi port | – | – | lezárva |
-| 0.18.0 | #4190 | flac: consume encoder batches by offset instead of draining per frame | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.18.0 | #4198 | engine: do not keep opened sources in relink search results | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.18.0 | #4201 | engine: keep a shortcut preset named "active" from replacing the active set | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.18.0 | #4190 | flac: consume encoder batches by offset instead of draining per frame | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.18.0 | #4198 | engine: do not keep opened sources in relink search results | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.18.0 | #4201 | engine: keep a shortcut preset named "active" from replacing the active set | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.18.0 | #3341 | feat(web): a host bridge for embedding pages, ?host=parent and data-host="page" | C | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.18.0 | #3343 | feat(web): a host bridge for embedding pages, ?host=parent and data-host="page" | C | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.18.0 | #3844 | Preserve same-second autosave snapshots | C | tulajdonosi döntés | tisztán | – | – | tervezett |
@@ -672,12 +672,12 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #4303 | Pass the Linux signing key to the release workflow | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.18.0 | #4370 | Copy the shared house rules into AGENTS.md | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.17.0 | #3680 | dng: bound lossless-JPEG decoding by the data it has and reject shared tile bytes | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
-| 0.17.0 | #3673 | fix(graphics): Style buttons show and toggle the Type-tool selection | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.17.0 | #3768 | Bokeh Blur: gather through a kernel of whole-pixel weights, 5x faster on the GPU | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.17.0 | #3673 | fix(graphics): Style buttons show and toggle the Type-tool selection | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.17.0 | #3768 | Bokeh Blur: gather through a kernel of whole-pixel weights, 5x faster on the GPU | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.17.0 | #3806 | Timeline: the playhead glides during playback instead of jumping a frame at a time | B | halaszt: a Qt6 idővonal teljes újrarajzolása kellene 10 ms-onként; külön lejátszófej-réteg nélkül nem éri meg | kézi port | – | – | tervezett |
-| 0.17.0 | #3854 | fix(ui): a project file dropped on the window opens it (#3843) | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.17.0 | #3871 | fix(ui): the Project panel's Zoom sizes List thumbnails and the Freeform canvas (#3774) | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.17.0 | #3900 | fix(ui): Save Arrangement refuses an unknown bin (#3774 follow-up) | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.17.0 | #3854 | fix(ui): a project file dropped on the window opens it (#3843) | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.17.0 | #3871 | fix(ui): the Project panel's Zoom sizes List thumbnails and the Freeform canvas (#3774) | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.17.0 | #3900 | fix(ui): Save Arrangement refuses an unknown bin (#3774 follow-up) | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.17.0 | #3303 | Apply background mask tracking in headless sessions | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.17.0 | #3603 | Parse AVI stream numbers as decimal | C | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.17.0 | #3688 | render: Luma Key can key out brights (#2648) | C | tulajdonosi döntés | kézi port | – | – | tervezett |
@@ -706,23 +706,23 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #1716 | cfb: reject NUL in entry names, checked sector arithmetic, allocation-free name compare | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
 | 0.16.0 | #1996 | Properties: the Style row's buttons show the selected characters' bold, italic, caps and underline | A | átvesz (Qt6) | kézi port | – | – | tervezett |
 | 0.16.0 | #2024 | fix(shortcuts): dialog commands the engine defaults can be bound to a key | A | átvesz (Qt6) | kézi port | – | – | tervezett |
-| 0.16.0 | #936 | fix(export): a failed encoder factory does not stop the next one | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.16.0 | #936 | fix(export): a failed encoder factory does not stop the next one | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.16.0 | #1424 | ui: keep the waveform anchored while a remix drag previews | B | kihagy: a Qt6-ban nincs remix-húzás előnézet | tisztán | – | – | lezárva |
 | 0.16.0 | #1644 | fix(linux): add an "All files" filter to the Open Project dialog | B | kihagy: a Qt6 megnyitóablakban már van All files | kézi port | – | – | lezárva |
-| 0.16.0 | #1700 | fix(codecs): read the frame rate phone clips average to | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.16.0 | #1700 | fix(codecs): read the frame rate phone clips average to | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.16.0 | #1701 | fix(codecs): read AC-3/E-AC-3 MP4 layout from dac3/dec3 | B | kihagy: a CFA4 7.1-es olvasása már helyes; az átvétel 6 csatornára rontaná | kézi port | – | – | lezárva |
-| 0.16.0 | #1887 | fix(timeline): preview every track a Project drop fills | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.16.0 | #2036 | fix(interchange): an imported document lands in the current bin | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.16.0 | #2066 | fix(captions): VTT parse decodes the writer's cue-text arrow escape | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.16.0 | #2103 | fix(engine): enable Reveal Nested and Join Through Edits only when they can act | B | átvesz | tisztán | U1-B | – | PR nyitva |
-| 0.16.0 | #2106 | fix(ui): disable the Project panel's Clear and Automate buttons with nothing selected | B | átvesz | kézi port | U1-B | – | PR nyitva |
-| 0.16.0 | #2223 | fix(timeline): Track Select tools skip locked tracks | B | átvesz | tisztán | U1-B | – | PR nyitva |
+| 0.16.0 | #1887 | fix(timeline): preview every track a Project drop fills | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.16.0 | #2036 | fix(interchange): an imported document lands in the current bin | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.16.0 | #2066 | fix(captions): VTT parse decodes the writer's cue-text arrow escape | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.16.0 | #2103 | fix(engine): enable Reveal Nested and Join Through Edits only when they can act | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
+| 0.16.0 | #2106 | fix(ui): disable the Project panel's Clear and Automate buttons with nothing selected | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
+| 0.16.0 | #2223 | fix(timeline): Track Select tools skip locked tracks | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
 | 0.16.0 | #2659 | fix(ui): submit clip dialogs on Enter key | B | kihagy: a QDialog kezeli az Entert | tisztán | – | – | lezárva |
 | 0.16.0 | #2670 | fix(export): lock export settings and cancel active job on button click | B | kihagy: a Qt6 export sorba kerül, nincs zárolandó ablak | kézi port | – | – | lezárva |
 | 0.16.0 | #2780 | h264/hevc: reject huge ue(v) fields instead of wrapping past range checks | B | halaszt: kézi átírást igényel | kézi port | – | – | tervezett |
-| 0.16.0 | #2801 | test: track tile coverage in the AV1 regression fixture | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.16.0 | #2801 | test: track tile coverage in the AV1 regression fixture | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.16.0 | #3023 | timeline: Edit Marker keeps a duration the user did not change | B | kihagy: a Qt6-ban nincs markerszerkesztő ablak | a fájl nincs a CFA4-ben | – | – | lezárva |
-| 0.16.0 | #3465 | render: add a Three-Way Color Corrector effect | B | átvesz | kézi port | U1-B | – | PR nyitva |
+| 0.16.0 | #3465 | render: add a Three-Way Color Corrector effect | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.16.0 | #2873 | edit: ripple sync-locked captions with deleted items | C | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.16.0 | #3030 | platform: VideoToolbox export takes the RGBA pictures and converts them itself | C | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.16.0 | #3171 | hevc: SAO border lines through the vectorised edge run | C | tulajdonosi döntés | kézi port | – | – | tervezett |
