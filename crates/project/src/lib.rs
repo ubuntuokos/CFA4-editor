@@ -1015,6 +1015,10 @@ pub struct SequenceSettings {
     pub par: (u32, u32),
     pub sample_rate: u32,
     pub drop_frame: bool,
+    /// Video Display Format: how the monitors, timeline and ruler show time (Timecode, Feet +
+    /// Frames 35mm / 16mm, Frames). Files from before this setting load as Timecode.
+    #[serde(default)]
+    pub display: cfa4_time::TimeDisplay,
     /// Editing mode / preset name shown in the settings dialog.
     pub preset: String,
     pub audio_master: AudioChannels,
@@ -1043,6 +1047,7 @@ impl Default for SequenceSettings {
             par: (1, 1),
             sample_rate: 48_000,
             drop_frame: false,
+            display: cfa4_time::TimeDisplay::Timecode,
             preset: "HD 1080p 23.976".into(),
             audio_master: AudioChannels::Stereo,
             preview_codec: "ProRes 422".into(),
@@ -2528,5 +2533,20 @@ mod tests {
         assert_eq!(p.source_par(adj), None);
         assert_eq!(p.conformed_source_size(adj, (4, 3)), Some((1440.0, 1080.0)));
         assert_eq!(p.source_par(ItemId(987_654_321)), None);
+    }
+
+    #[test]
+    fn sequence_display_format_round_trips_and_old_files_load_as_timecode() {
+        use cfa4_time::TimeDisplay;
+        for d in [TimeDisplay::Timecode, TimeDisplay::Feet35, TimeDisplay::Feet16, TimeDisplay::Frames] {
+            let st = SequenceSettings { display: d, ..Default::default() };
+            let back: SequenceSettings = serde_json::from_str(&serde_json::to_string(&st).unwrap()).unwrap();
+            assert_eq!(back.display, d);
+        }
+        // a file saved before the setting existed has no `display` key
+        let mut v = serde_json::to_value(SequenceSettings::default()).unwrap();
+        assert!(v.as_object_mut().unwrap().remove("display").is_some());
+        let old: SequenceSettings = serde_json::from_value(v).unwrap();
+        assert_eq!(old.display, TimeDisplay::Timecode);
     }
 }

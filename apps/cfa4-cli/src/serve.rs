@@ -628,6 +628,8 @@ fn meter(target: &'static str, sr: u32, start: i64, channels: &[Vec<f32>], frame
 /// rate. Returns the time (ticks) of that frame.
 fn parse_time(s: &Session, p: &Value) -> Result<Value, String> {
     let text = p.get("text").and_then(Value::as_str).ok_or("`text` must be a string")?;
+    // both monitors show (and read) time in the active sequence's Display Format (upstream #3547)
+    let display = s.active_sequence().map(|q| q.settings.display).unwrap_or_default();
     let (rate, drop_frame, now) = if wants_source(p)? {
         let item = source_item(s, p)?;
         let view = cfa4_engine::clip_ops::source_view(s, item).ok_or("the Source clip is unavailable")?;
@@ -641,7 +643,7 @@ fn parse_time(s: &Session, p: &Value) -> Result<Value, String> {
         None | Some(Value::Null) => now,
         Some(v) => cfa4_time::Tick(v.as_i64().ok_or("`time` must be integer ticks")?.max(0)),
     };
-    let frame = cfa4_time::parse_timecode(text, rate, drop_frame, rate.frame_at(now)).map_err(|e| e.to_string())?;
+    let frame = cfa4_time::parse_time_display(text, rate, drop_frame, display, rate.frame_at(now)).map_err(|e| e.to_string())?;
     Ok(json!({"time": rate.tick_of(frame).0, "frame": frame}))
 }
 

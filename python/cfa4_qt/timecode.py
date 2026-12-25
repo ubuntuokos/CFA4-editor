@@ -42,6 +42,26 @@ def drop_frame(settings: Any) -> bool:
     return den == 1001 and round(num / den) % 30 == 0
 
 
+FEET_FRAMES = {"Feet35": 16, "Feet16": 40}  # frames per foot (cfa4_time's TimeDisplay)
+
+
+def time_display(settings: Any) -> str:
+    """A sequence's Video Display Format as the engine serialises it (``Timecode`` when unknown)."""
+    value = settings.get("display") if isinstance(settings, dict) else None
+    return value if value == "Frames" or value in FEET_FRAMES else "Timecode"
+
+
+def format_time(ticks: int, frame: int, drop: bool = False, display: str = "Timecode") -> str:
+    """``ticks`` in a Display Format: timecode, a frame count or film feet + frames (``2+08``)."""
+    if display != "Frames" and display not in FEET_FRAMES:
+        return format_timecode(ticks, frame, drop)
+    count = max(0, int(ticks)) // max(1, int(frame))
+    if display == "Frames":
+        return str(count)
+    per_foot = FEET_FRAMES[display]
+    return f"{count // per_foot}+{count % per_foot:02d}"
+
+
 def format_timecode(ticks: int, frame: int, drop: bool = False) -> str:
     """HH:MM:SS:FF for ``ticks`` at a frame length of ``frame`` ticks; ``drop``: drop-frame
     HH;MM;SS;FF, counted as the engine does (so a shown value parses back to the same frame)."""

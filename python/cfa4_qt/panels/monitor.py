@@ -70,7 +70,7 @@ from ..design import scale
 from ..audio_mapping import layout, spread
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
-from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks
+from ..timecode import TICKS_PER_SECOND, drop_frame, format_time, frame_ticks
 from .guides import AddGuideDialog, GuideLayer, ManageGuidesDialog, SaveGuidesDialog
 from .monitor_view import (
     CHANNELS,
@@ -759,6 +759,7 @@ class Monitor(QWidget):
 
     def __init__(self, engine: EngineClient, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        self.display = "Timecode"
         self.setObjectName(f"panel.{self.target.capitalize()}")
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.engine = engine
@@ -1133,6 +1134,12 @@ class Monitor(QWidget):
         hi = mark_out + self.frame() if mark_out is not None else end
         return lo, max(lo, hi)
 
+    def set_time_display(self, display: str) -> None:
+        """The active sequence's Display Format: both monitors show time in it (upstream #3547)."""
+        if display != self.display:
+            self.display = display
+            self._content_changed()
+
     def _content_changed(self) -> None:
         if not self.has_content():
             self.stop()
@@ -1143,7 +1150,7 @@ class Monitor(QWidget):
         start, end = self.range()
         mark_in, mark_out = self.marks()
         lo, hi = self._range_marks()
-        self.duration_label.setText(format_timecode(max(0, hi - lo), self.frame(), self.drop_frame()))
+        self.duration_label.setText(format_time(max(0, hi - lo), self.frame(), self.drop_frame(), self.display))
         self.scrub.set_range(start, end, mark_in, mark_out, self.frame())
         self.scrub.set_markers(self.bar_markers())
         self.scrub.range_editable = self.range_editable()
@@ -1188,7 +1195,8 @@ class Monitor(QWidget):
 
     def _update_timecode(self) -> None:
         content = self.has_content()
-        self.timecode.show_time(format_timecode(self.playhead, self.frame() if content else 1, content and self.drop_frame()))
+        frame = self.frame() if content else 1
+        self.timecode.show_time(format_time(self.playhead, frame, content and self.drop_frame(), self.display if content else "Timecode"))
 
     def _typed_time(self, text: str) -> None:
         if not self.has_content() or not self.engine.running:
@@ -1886,7 +1894,7 @@ class ProgramMonitor(Monitor):
     def _show_reference(self) -> None:
         if not self.comparing():
             return
-        tc = format_timecode(self.reference(), self.frame(), self.drop_frame())
+        tc = format_time(self.reference(), self.frame(), self.drop_frame(), self.display)
         self.compare_label.setText(fmt("Reference  {tc}", tc=tc))
         self._ref_wanted = True
         self._pump_reference()

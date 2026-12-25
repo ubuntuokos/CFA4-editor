@@ -120,7 +120,7 @@ from .panels.tts import TextToSpeechPanel
 from .panels.voiceover import VoiceOverRecorder, VoiceOverSettingsDialog
 from .status_bar import JobStatus, tool_hint
 from .timecode_sync import TimecodeSyncLink
-from .timecode import TICKS_PER_SECOND
+from .timecode import TICKS_PER_SECOND, time_display
 from .dcpomatic_menu import add_export_items as add_dcpomatic_export_items
 from .tools_menu import build_tools_menu
 from .window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE, Workspaces, bind_free, build_window_menu, window_commands
@@ -2565,6 +2565,9 @@ class MainWindow(QMainWindow):
         self.timeline.set_sequence(self.sequence)
         self.review_notes.set_sequence(self.sequence)
         self.monitor.set_sequence(self.sequence, self.revision)
+        display = time_display((self.sequence or {}).get("settings"))
+        self.monitor.set_time_display(display)
+        self.source_monitor.set_time_display(display)
         self.reference.set_sequence(self.sequence, self.revision)
         self.update_scopes()
         self.inspector.set_sequence(self.sequence)

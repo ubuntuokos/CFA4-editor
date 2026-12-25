@@ -24,7 +24,6 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QStandardItemModel
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
@@ -45,6 +44,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from ..timecode import time_display
 from ..design import scale
 
 NOT_YET = N_("Not supported in CFA4 yet")
@@ -119,6 +119,7 @@ class Draft:
     height: int = 1080
     scale_motion: bool = True
     drop_frame: bool = False
+    display: str = "timecode"  # ``videoDisplay``: timecode, feet35, feet16 or frames
     mix: str = "Stereo"
     sample_rate: int = 48_000
     max_render_quality: bool = False
@@ -145,6 +146,7 @@ def draft_from(settings: Any, name: str = "") -> Draft:
         width=_int(st.get("width"), 1920, 1, MAX_FRAME_SIDE),
         height=_int(st.get("height"), 1080, 1, MAX_FRAME_SIDE),
         drop_frame=_bool(st.get("drop_frame")) and supports_drop_frame(*fps),
+        display=time_display(st).lower(),
         mix=MIX_NAMES.get(str(st.get("audio_master")), "Stereo"),
         sample_rate=_int(st.get("sample_rate"), 48_000, 1, 10**7),
         max_render_quality=_bool(st.get("max_render_quality")),
@@ -171,6 +173,8 @@ def changes(d: Draft, cur: Draft, cur_name: str) -> dict[str, Any]:
     df = d.drop_frame and supports_drop_frame(*d.fps)
     if df != (cur.drop_frame and supports_drop_frame(*cur.fps)):
         p["dropFrame"] = df
+    if d.display != cur.display:
+        p["videoDisplay"] = d.display
     if d.mix != cur.mix:
         p["mix"] = d.mix
     if d.sample_rate != cur.sample_rate:
@@ -203,7 +207,7 @@ def new_sequence_params(d: Draft) -> tuple[dict[str, Any], dict[str, Any]]:
         audio=min(d.audio_tracks, MAX_TRACKS),
     )
     after = replace(Draft(), fps=d.fps, width=d.width, height=d.height, sample_rate=d.sample_rate)
-    rest = {k: v for k, v in changes(d, after, name).items() if k in ("dropFrame", "maxRenderQuality")}
+    rest = {k: v for k, v in changes(d, after, name).items() if k in ("dropFrame", "videoDisplay", "maxRenderQuality")}
     return p, rest
 
 
@@ -527,6 +531,9 @@ class SequenceSettingsDialog(QDialog):
         key = self.video_display.itemData(i)
         if key in ("df", "ndf", "tc"):
             self.d.drop_frame = key == "df"
+            self.d.display = "timecode"
+        elif key in ("feet16", "feet35", "frames"):
+            self.d.display = key
         self._sync()
 
     def _pick_rate(self, i: int) -> None:
@@ -559,13 +566,10 @@ class SequenceSettingsDialog(QDialog):
         self.video_display.clear()
         for key, text in formats:
             self.video_display.addItem(text, key)
-        for text in (N_("Feet + Frames 16mm"), N_("Feet + Frames 35mm"), N_("Frames")):
-            self.video_display.addItem(tr(text), None)
-            model = self.video_display.model()
-            item = model.item(self.video_display.count() - 1) if isinstance(model, QStandardItemModel) else None
-            if item is not None:
-                item.setEnabled(False)
-                item.setToolTip(tr(NOT_YET))
+        for key, text in (("feet16", N_("Feet + Frames 16mm")), ("feet35", N_("Feet + Frames 35mm")), ("frames", N_("Frames"))):
+            self.video_display.addItem(tr(text), key)
+            formats.append((key, text))
+        chosen = chosen if d.display == "timecode" else d.display
         self.video_display.setCurrentIndex(next((i for i, (k, _t) in enumerate(formats) if k == chosen), 0))
         self.video_display.blockSignals(False)
         self.aspect.setText(aspect(display_width(d.width, d.height, d.par), d.height))

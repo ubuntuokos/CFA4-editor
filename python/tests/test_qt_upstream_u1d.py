@@ -276,3 +276,36 @@ def test_a_dragged_transition_snaps_like_a_clip(app: Any) -> None:  # noqa: F811
     # a move snaps with whichever end is near; far from any target it moves as dragged
     assert canvas.snap_transition(5 * second, second, "", 4 * second - near) == 4 * second
     assert canvas.snap_transition(5 * second, second, "", 2 * second) == 2 * second
+
+
+def test_display_formats_show_feet_and_frames() -> None:
+    from cfa4_qt.timecode import TICKS_PER_SECOND, format_time, time_display
+
+    frame = TICKS_PER_SECOND // 24
+    assert format_time(40 * frame, frame, display="Feet35") == "2+08"
+    assert format_time(40 * frame, frame, display="Feet16") == "1+00"
+    assert format_time(40 * frame, frame, display="Frames") == "40"
+    assert format_time(40 * frame, frame) == "00:00:01:16"
+    assert time_display({"display": "Feet16"}) == "Feet16"
+    assert time_display({"display": "bogus"}) == time_display(None) == "Timecode"
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_u1d_monitors_follow_the_display_format(app: Any, tmp_path: Path) -> None:  # noqa: F811
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        win.execute("sequence.settings", {"videoDisplay": "frames"})
+        assert wait_until(app, lambda: win.monitor.display == "Frames", 30_000)
+        assert win.monitor.timecode.text().isdigit()
+        assert win.timeline.canvas.show_time(0, 1) == "0"
+    finally:
+        win.close()
+        engine.stop()

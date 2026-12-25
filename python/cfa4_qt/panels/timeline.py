@@ -55,7 +55,7 @@ from ..design import scale
 from ..design import content
 from ..calc import evaluate
 from ..i18n import N_, fmt, tr
-from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks, parse_timecode
+from ..timecode import TICKS_PER_SECOND, drop_frame, format_time, format_timecode, frame_ticks, parse_timecode, time_display
 from . import timeline_menus
 from .effects import EFFECT_MIME, dropped_effect
 from .essential_graphics import TEMPLATE_MIME, dropped_template
@@ -981,6 +981,11 @@ class TimelineCanvas(QWidget):
                 for c in track.get("captions") or []
                 if ((int(c.get("end") or 0) > t) if forward else (int(c.get("start") or 0) < t))]
 
+    def show_time(self, ticks: int, frame: int) -> str:
+        """``ticks`` in the sequence's Display Format (upstream #3547)."""
+        settings = (self.sequence or {}).get("settings")
+        return format_time(ticks, frame, drop_frame(settings), time_display(settings))
+
     def snap(self, ticks: int, exclude: set[Any]) -> int:
         """Snap to the playhead and clip edges within SNAP_PX."""
         best, best_px = ticks, SNAP_PX + 1.0
@@ -1266,7 +1271,7 @@ class TimelineCanvas(QWidget):
             p.setPen(T.c("tl_ruler_tick"))
             p.drawLine(int(x), z(RULER_H) - 8, int(x), z(RULER_H))
             p.setPen(T.c("tl_ruler_text"))
-            p.drawText(int(x) + 3, z(RULER_H) - 10, format_timecode(t, ft))
+            p.drawText(int(x) + 3, z(RULER_H) - 10, self.show_time(t, ft))
         # markers in their colours (egui's), a marker with a duration with its range band
         for marker in self.sequence.get("markers") or [] if self.sequence else []:
             if not isinstance(marker, dict):
@@ -1511,7 +1516,7 @@ class TimelineCanvas(QWidget):
         p.drawText(
             QRect(6, 0, z(HEADER_W) - 6, z(RULER_H)),
             Qt.AlignmentFlag.AlignVCenter,
-            format_timecode(self.playhead, self.frame_ticks()),
+            self.show_time(self.playhead, self.frame_ticks()),
         )
 
     def automation_parts(self) -> list[tuple[str, QRectF, str]]:
@@ -1529,7 +1534,7 @@ class TimelineCanvas(QWidget):
         column = QRectF(0, top, z(HEADER_W), bottom - top)
         ruler = QRectF(z(HEADER_W), 0, max(0.0, w - z(HEADER_W)), z(RULER_H))
         out: list[tuple[str, QRectF, str]] = [
-            ("timeline.timecode", QRectF(0, 0, z(HEADER_W), z(RULER_H)), format_timecode(self.playhead, self.frame_ticks())),
+            ("timeline.timecode", QRectF(0, 0, z(HEADER_W), z(RULER_H)), self.show_time(self.playhead, self.frame_ticks())),
             ("timeline.ruler", ruler, "time ruler"),
             ("timeline.tracks", content, "tracks"),
             ("timeline.divider", QRectF(self.divider_rect()), "Drag to share the tracks between video and audio"),
@@ -2832,8 +2837,8 @@ class TimelineCanvas(QWidget):
                 self.setCursor(Qt.CursorShape.SizeHorCursor if part else Qt.CursorShape.OpenHandCursor)
                 area = self.work_area() or (0, 0)
                 ft = self.frame_ticks()
-                self.setToolTip("\n".join((fmt("Start: {tc}", tc=format_timecode(area[0], ft)), fmt("End: {tc}", tc=format_timecode(area[1], ft)),
-                                            fmt("Duration: {tc}", tc=format_timecode(area[1] - area[0], ft)))))
+                self.setToolTip("\n".join((fmt("Start: {tc}", tc=self.show_time(area[0], ft)), fmt("End: {tc}", tc=self.show_time(area[1], ft)),
+                                            fmt("Duration: {tc}", tc=self.show_time(area[1] - area[0], ft)))))
             elif pos.x() >= z(HEADER_W):
                 state = self.render_bar_at(pos)
                 self.setToolTip(tr(RENDER_BAR[state][1]) if state is not None else "")
