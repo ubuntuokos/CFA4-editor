@@ -6881,3 +6881,5 @@ export.summary	Low	žema
 	Copy of the project saved to {path}	Projekto kopija įrašyta į {path}
 	Set as Default Transition	Nustatyti kaip numatytąjį perėjimą
 	Caption Track	Antraščių takelis
+	Export .cube…	Eksportuoti .cube…
+	Exported {path}; not in the LUT: {effects}	Eksportuota {path}; neįtraukta į LUT: {effects}

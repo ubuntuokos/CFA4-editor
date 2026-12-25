@@ -6887,3 +6887,5 @@
 	Copy of the project saved to {path}	プロジェクトのコピーを {path} に保存しました
 	Set as Default Transition	デフォルトのトランジションに設定
 	Caption Track	キャプショントラック
+	Export .cube…	.cube を書き出し…
+	Exported {path}; not in the LUT: {effects}	{path} を書き出しました。LUT に含まれないもの: {effects}

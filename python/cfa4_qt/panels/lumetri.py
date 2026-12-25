@@ -1046,6 +1046,20 @@ class LumetriColorPanel(QWidget):
             path = f"{path}.{fmt}"
         self.send("lut.export", {"lut": ref, "path": path, "format": fmt})
 
+    def export_cube(self) -> None:
+        """``lumetri.exportCube``: the shown clip's grade as a 3D LUT."""
+        clip = self.clip_id
+        if clip is None or self.effect is None:
+            return
+        name = str(self.data.get("name") or "").strip()
+        stem = "".join("-" if c in "/\\" or not c.isprintable() else c for c in name) or "Lumetri"
+        path, _ = QFileDialog.getSaveFileName(self, tr("Export .cube…"), f"{stem}.cube", f"{tr('Cube LUT')} (*.cube)")
+        if not path:
+            return
+        if not path.lower().endswith(".cube"):
+            path += ".cube"
+        self.send("lumetri.exportCube", {"clip": clip, "path": path})
+
     def _check_clf_profile(self) -> None:
         """``lut.checkProfile``: asks for a CLF file and a profile (or the one the file declares); the
         main window reports the findings."""

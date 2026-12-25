@@ -6877,3 +6877,5 @@ export.summary	Low	低
 	Copy of the project saved to {path}	專案副本已儲存至 {path}
 	Set as Default Transition	設為預設轉場
 	Caption Track	字幕軌
+	Export .cube…	匯出 .cube…
+	Exported {path}; not in the LUT: {effects}	已匯出 {path}；LUT 中不包含：{effects}

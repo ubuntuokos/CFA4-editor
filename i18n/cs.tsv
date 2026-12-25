@@ -6878,3 +6878,5 @@ export.summary	Low	nízká
 	Copy of the project saved to {path}	Kopie projektu uložena do {path}
 	Set as Default Transition	Nastavit jako výchozí přechod
 	Caption Track	Stopa titulků
+	Export .cube…	Exportovat .cube…
+	Exported {path}; not in the LUT: {effects}	Exportováno: {path}; v LUT chybí: {effects}

@@ -6861,3 +6861,5 @@
 	Copy of the project saved to {path}	Копия проекта сохранена в {path}
 	Set as Default Transition	Сделать переходом по умолчанию
 	Caption Track	Дорожка субтитров
+	Export .cube…	Экспорт .cube…
+	Exported {path}; not in the LUT: {effects}	Экспортировано: {path}; не вошло в LUT: {effects}

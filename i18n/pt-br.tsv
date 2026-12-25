@@ -6888,3 +6888,5 @@
 	Copy of the project saved to {path}	Cópia do projeto salva em {path}
 	Set as Default Transition	Definir como transição padrão
 	Caption Track	Faixa de legendas
+	Export .cube…	Exportar .cube…
+	Exported {path}; not in the LUT: {effects}	{path} exportado; fora da LUT: {effects}

@@ -6878,3 +6878,5 @@ export.summary	Low	niska
 	Copy of the project saved to {path}	Kopię projektu zapisano w {path}
 	Set as Default Transition	Ustaw jako domyślne przejście
 	Caption Track	Ścieżka napisów
+	Export .cube…	Eksportuj .cube…
+	Exported {path}; not in the LUT: {effects}	Wyeksportowano {path}; poza LUT: {effects}

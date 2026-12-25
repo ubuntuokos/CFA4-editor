@@ -6878,3 +6878,5 @@ export.summary	Low	laag
 	Copy of the project saved to {path}	Kopie van het project opgeslagen in {path}
 	Set as Default Transition	Instellen als standaardovergang
 	Caption Track	Ondertitelingsspoor
+	Export .cube…	.cube exporteren…
+	Exported {path}; not in the LUT: {effects}	{path} geëxporteerd; niet in de LUT: {effects}

@@ -6880,3 +6880,5 @@ export.summary	Low	låg
 	Copy of the project saved to {path}	En kopia av projektet sparades i {path}
 	Set as Default Transition	Ange som standardövergång
 	Caption Track	Undertextspår
+	Export .cube…	Exportera .cube…
+	Exported {path}; not in the LUT: {effects}	Exporterade {path}; finns inte i LUT:en: {effects}

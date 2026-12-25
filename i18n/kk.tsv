@@ -6880,3 +6880,5 @@ export.summary	Low	төмен
 	Copy of the project saved to {path}	Жобаның көшірмесі {path} ішіне сақталды
 	Set as Default Transition	Әдепкі ауысу ретінде орнату
 	Caption Track	Субтитр тректері
+	Export .cube…	.cube экспорттау…
+	Exported {path}; not in the LUT: {effects}	{path} экспортталды; LUT ішінде жоқ: {effects}

@@ -6881,3 +6881,5 @@ export.summary	Low	დაბალი
 	Copy of the project saved to {path}	პროექტის ასლი შენახულია: {path}
 	Set as Default Transition	ნაგულისხმევ გადასვლად დაყენება
 	Caption Track	სუბტიტრების ბილიკი
+	Export .cube…	.cube ექსპორტი…
+	Exported {path}; not in the LUT: {effects}	ექსპორტირებულია {path}; LUT-ში არ შევიდა: {effects}

@@ -6861,3 +6861,5 @@
 	Copy of the project saved to {path}	Копію проєкту збережено в {path}
 	Set as Default Transition	Зробити типовим переходом
 	Caption Track	Доріжка субтитрів
+	Export .cube…	Експортувати .cube…
+	Exported {path}; not in the LUT: {effects}	Експортовано {path}; не ввійшло в LUT: {effects}

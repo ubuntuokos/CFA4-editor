@@ -195,3 +195,41 @@ def test_a_point_between_two_clips_is_a_gap_however_narrow(app: Any) -> None:  #
     assert canvas.in_gap(view, row, 10)
     assert not canvas.in_gap(view, row, 9) and not canvas.in_gap(view, row, 11)
     assert not canvas.in_gap(view, row, 25)  # past the last clip there is no gap to close
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_u1d_lumetri_exports_a_cube(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
+    from cfa4_qt.main_window import MainWindow, result_status
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        assert win.sequence is not None
+        clip = win.sequence["video"][0]["items"][1]["clip"]
+        win.execute("timeline.select", {"clips": [clip]})
+        win.execute("effects.apply", {"effect": "lumetri"})
+        win.resize(1440, 900)
+        dock = win.docks["Lumetri Color"]
+        dock.show()
+        dock.raise_()
+
+        def shown() -> bool:
+            win.update_lumetri()
+            return win.lumetri.clip_id == clip and win.lumetri.effect is not None
+
+        assert wait_until(app, shown, 30_000), (win.lumetri.data, win.lumetri.isVisible())
+        out = tmp_path / "grade.cube"
+        monkeypatch.setattr(QtWidgets.QFileDialog, "getSaveFileName", lambda *_a, **_k: (str(out), ""))
+        win.lumetri.export_cube()
+        assert wait_until(app, lambda: out.exists() and "LUT_3D_SIZE 33" in out.read_text(), 30_000)
+        text = result_status("lumetri.exportCube", {"path": "a.cube", "leftOut": ["Vignette"]})
+        assert text is not None and "a.cube" in text and "Vignette" in text
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()

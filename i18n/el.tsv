@@ -6880,3 +6880,5 @@ export.summary	Low	χαμηλή
 	Copy of the project saved to {path}	Αντίγραφο του έργου αποθηκεύτηκε στο {path}
 	Set as Default Transition	Ορισμός ως προεπιλεγμένη μετάβαση
 	Caption Track	Κομμάτι υποτίτλων
+	Export .cube…	Εξαγωγή .cube…
+	Exported {path}; not in the LUT: {effects}	Εξήχθη το {path}· εκτός LUT: {effects}

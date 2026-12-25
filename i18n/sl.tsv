@@ -6881,3 +6881,5 @@ export.summary	Low	nizka
 	Copy of the project saved to {path}	Kopija projekta shranjena v {path}
 	Set as Default Transition	Nastavi kot privzeti prehod
 	Caption Track	Sled podnapisov
+	Export .cube…	Izvozi .cube…
+	Exported {path}; not in the LUT: {effects}	Izvoženo {path}; ni v LUT: {effects}

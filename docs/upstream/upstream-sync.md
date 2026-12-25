@@ -563,9 +563,9 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.19.0 | #1962 | Timeline: box selection and Select All include captions | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #3547 | Enable Feet + Frames (35mm / 16mm) and Frames display formats | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #4093 | New Item and File > New put the item in the open bin | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
-| 0.19.0 | #4127 | Lumetri: export a clip's grade as a .cube LUT | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.19.0 | #4127 | Lumetri: export a clip's grade as a .cube LUT | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #4307 | New Item and File > New make the item in the open bin | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
-| 0.19.0 | #4309 | Lumetri: export a clip's grade as a .cube LUT | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.19.0 | #4309 | Lumetri: export a clip's grade as a .cube LUT | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #1400 | #1354: Backspace in Effect Controls removes the selected effect, not the clip | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #4060 | captions: the export dialog lets you choose the caption track | D | átvesz (Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
 | 0.19.0 | #4094 | Number fields: no change is applied when a step hits the range limit | D | már megvan (Qt6): a Qt6 számmezője (QDoubleSpinBox) a határon nem jelez változást | kézi port | – | – | lezárva |
@@ -573,7 +573,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.19.0 | #4306 | Number fields: Up/Down step the value while typing in it | D | már megvan (Qt6): a Qt6 számmezője gépelés közben is lép a fel/le nyíllal | kézi port | – | – | lezárva |
 | 0.19.0 | #4381 | Effect Controls: Scale Width is greyed out while Uniform Scale is on | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #4407 | Effect Controls: Scale Width is greyed out while Uniform Scale is on | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
-| 0.19.0 | #4541 | Lumetri LUT export: export the clip the panel shows and name what the LUT leaves out | D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.19.0 | #4541 | Lumetri LUT export: export the clip the panel shows and name what the LUT leaves out | D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.19.0 | #4416 | Release: refresh contributor credits for each release (#4415) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.19.0 | #4420 | [upstream]-web: window.[upstream] takes its request functions from craft-web-api | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.19.0 | #4537 | Updates: the updater reports installing, ready, installed and failed, and installs at exit | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |

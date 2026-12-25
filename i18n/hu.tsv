@@ -7112,3 +7112,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Copy of the project saved to {path}	A projekt másolata mentve ide: {path}
 	Set as Default Transition	Beállítás alapértelmezett átmenetnek
 	Caption Track	Feliratsáv
+	Export .cube…	.cube exportálása…
+	Exported {path}; not in the LUT: {effects}	Exportálva: {path}; a LUT-ból kimaradt: {effects}

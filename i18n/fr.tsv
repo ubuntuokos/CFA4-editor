@@ -6883,3 +6883,5 @@
 	Copy of the project saved to {path}	Copie du projet enregistrée dans {path}
 	Set as Default Transition	Définir comme transition par défaut
 	Caption Track	Piste de sous-titres
+	Export .cube…	Exporter en .cube…
+	Exported {path}; not in the LUT: {effects}	{path} exporté ; absent de la LUT : {effects}

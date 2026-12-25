@@ -335,6 +335,13 @@ def result_status(command: str, result: Any) -> str | None:
         v = result.get(key)
         return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else 0.0
 
+    if command == "lumetri.exportCube":
+        # effects the LUT cannot hold (vignette, sharpen, other effects on the clip) are named
+        left = [str(n) for n in result.get("leftOut") or [] if isinstance(n, str)]
+        if left:
+            return fmt("Exported {path}; not in the LUT: {effects}", path=str(result.get("path") or ""),
+                       effects=", ".join(tr(n) for n in left))
+        return fmt("Exported {path}", path=str(result.get("path") or ""))
     if command == "markers.addBeats":
         return fmt("{n} beat markers added ({bpm} BPM)", n=int(number("count")), bpm=f"{number('bpm'):.1f}")
     if command == "sequence.checkDelivery":
@@ -2635,6 +2642,9 @@ class MainWindow(QMainWindow):
             # an interchange document (Shotcut / Kdenlive .mlt, EDL, XML…) tells what did not come
             # through exactly (SC-5.5)
             open_import_report(self, result)
+        if command == "lumetri.exportCube" and (text := result_status(command, result)):
+            self.events.log(text, source=command)
+            self.statusBar().showMessage(text, 10000)
         if command == "graphics.checkLegibility" and isinstance(result, dict):
             # egui's status line for Graphics and Titles ▸ Check Text Legibility
             count = result.get("count")

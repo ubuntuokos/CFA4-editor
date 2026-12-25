@@ -6823,3 +6823,5 @@ export.summary	Low	తక్కువ
 	Copy of the project saved to {path}	ప్రాజెక్ట్ కాపీ {path}లో సేవ్ చేయబడింది
 	Set as Default Transition	డిఫాల్ట్ ట్రాన్సిషన్‌గా సెట్ చేయండి
 	Caption Track	క్యాప్షన్ ట్రాక్
+	Export .cube…	.cube ఎగుమతి…
+	Exported {path}; not in the LUT: {effects}	{path} ఎగుమతి అయింది; LUTలో లేనివి: {effects}

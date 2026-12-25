@@ -6881,3 +6881,5 @@ export.summary	Low	ниско
 	Copy of the project saved to {path}	Копие на проекта е записано в {path}
 	Set as Default Transition	Задай като преход по подразбиране
 	Caption Track	Пътека със субтитри
+	Export .cube…	Експортиране на .cube…
+	Exported {path}; not in the LUT: {effects}	Експортирано: {path}; извън LUT: {effects}

@@ -6878,3 +6878,5 @@ export.summary	Low	thấp
 	Copy of the project saved to {path}	Đã lưu bản sao dự án vào {path}
 	Set as Default Transition	Đặt làm chuyển cảnh mặc định
 	Caption Track	Rãnh phụ đề
+	Export .cube…	Xuất .cube…
+	Exported {path}; not in the LUT: {effects}	Đã xuất {path}; không có trong LUT: {effects}

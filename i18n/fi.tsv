@@ -6880,3 +6880,5 @@ export.summary	Low	matala
 	Copy of the project saved to {path}	Projektin kopio tallennettu kohteeseen {path}
 	Set as Default Transition	Aseta oletussiirtymäksi
 	Caption Track	Tekstitysraita
+	Export .cube…	Vie .cube…
+	Exported {path}; not in the LUT: {effects}	Viety {path}; ei mukana LUT:ssa: {effects}

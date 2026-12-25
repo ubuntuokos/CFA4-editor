@@ -6886,3 +6886,5 @@
 	Copy of the project saved to {path}	Salinan proyek disimpan ke {path}
 	Set as Default Transition	Tetapkan sebagai transisi default
 	Caption Track	Trek takarir
+	Export .cube…	Ekspor .cube…
+	Exported {path}; not in the LUT: {effects}	{path} diekspor; tidak ada di LUT: {effects}

@@ -6880,3 +6880,5 @@ export.summary	Low	nizak
 	Copy of the project saved to {path}	Kopija projekta je sačuvana u {path}
 	Set as Default Transition	Postavi kao podrazumevani prelaz
 	Caption Track	Traka titlova
+	Export .cube…	Извези .cube…
+	Exported {path}; not in the LUT: {effects}	Извезено {path}; није у LUT-у: {effects}

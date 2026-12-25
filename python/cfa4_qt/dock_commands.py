@@ -357,6 +357,13 @@ def panel_menu(win: MainWindow, title: str, parent: QWidget | None = None) -> QM
         a = menu.addAction(tr(label))
         a.setObjectName(f"panel.menu.{pid}.{name}")
         a.triggered.connect(lambda _c=False, s=slot: s())
+    if pid == "LumetriColor":
+        # Export .cube…: the grade of the clip the panel shows (upstream #4127, #4541)
+        menu.addSeparator()
+        a = menu.addAction(tr("Export .cube…"))
+        a.setObjectName("panel.menu.LumetriColor.exportCube")
+        a.setEnabled(win.lumetri.effect is not None and bool(win.lumetri.data.get("enabled", True)))
+        a.triggered.connect(lambda _c=False: win.lumetri.export_cube())
     if pid == "History":
         # the History panel's own entries (upstream #3075); Delete Redoable Actions asks for OK
         menu.addSeparator()

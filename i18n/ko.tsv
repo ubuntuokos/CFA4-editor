@@ -6872,3 +6872,5 @@
 	Copy of the project saved to {path}	프로젝트 사본을 {path}에 저장했습니다
 	Set as Default Transition	기본 전환으로 설정
 	Caption Track	캡션 트랙
+	Export .cube…	.cube 내보내기…
+	Exported {path}; not in the LUT: {effects}	{path} 내보냄, LUT에 포함되지 않음: {effects}

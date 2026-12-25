@@ -6858,3 +6858,5 @@
 	Copy of the project saved to {path}	项目副本已保存到 {path}
 	Set as Default Transition	设为默认过渡
 	Caption Track	字幕轨道
+	Export .cube…	导出 .cube…
+	Exported {path}; not in the LUT: {effects}	已导出 {path}；LUT 中不包含：{effects}
