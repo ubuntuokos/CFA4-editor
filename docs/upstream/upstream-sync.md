@@ -750,3 +750,15 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #3756 | Updates: shared check-result dialog from craft-update | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.16.0 | #3814 | packaging(flatpak): add OCI image build and GHCR publishing helper | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.16.0 | #3821 | ci(xtask): print the i18n report without recompiling the workspace | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
+
+### U1 külső kodekkönyvtár (D7): A és B átvételek (2026-12-24)
+
+A `v0.21.1`-hez rögzített állapotig (`a4db799`, a könyvtár neve és címe a `NOTICE`-ban), csak javítás és a
+regressziós tesztje; a könyvtár függőségként nem került be. Az egui-kódot nem érinti.
+
+| Terület | Átvéve (A/B) | Nem vettük át (ok) | Állapot |
+| --- | --- | --- | --- |
+| AV1, HEVC, H.264, VP9 dekóder | memória- és képszámkorlát, túlcsordulás, átfedő szelet, pánikvédelem | új funkciók és gyorsítások | PR nyitva |
+| VP8, MPEG-2, APV, DNx, FFV1, H.264 kódoló | szegmenstérkép, elutasított egység, alfa, ismétlődő szkennsor, kontextuskorlát, VBR/CBR túllövés | ProRes dekóder szigorítás (nincs összeomlási út) | PR nyitva |
+| AAC, Opus, PCM, LATM, ADTS, FLAC | csatornakiosztás, sérült folyam, SILK mid-only, korlátos elrejtés | SBR (nincs SBR dekóder), HE-AAC jelzés | PR nyitva |
+| Matroska, ISOBMFF, Ogg, MPEG-TS/PS, MXF, FileReader, TGA/DPX | keretek és költségkeretek, ReferenceBlock, óra, csonka fájl, FIFO, hibatűrő foglalás | TGA 256 MiB összkorlát (elutasítana mai nagy képeket), EXR/TIFF/HDR (saját, már korlátos kód) | PR nyitva |
