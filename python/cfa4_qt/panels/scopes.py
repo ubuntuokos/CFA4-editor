@@ -268,7 +268,7 @@ class ScopesView(QWidget):
         small = QFont(self.font())
         small.setPixelSize(scale.font_px(9))
         if kind in ("waveform", "parade", "histogram"):
-            plot = cell.adjusted(34, 10, -34, -10)
+            plot = cell.adjusted(scale.px(34), scale.px(10), -scale.px(34), -scale.px(10))
             if plot.width() < 8 or plot.height() < 8:
                 return
             lo, hi = (float(meta.get("lo", 0.0)), float(meta.get("hi", 1.0))) if meta else ((0.0, 1.0) if self.st.clamp or kind == "histogram" else (-0.1, 1.1))
@@ -283,16 +283,16 @@ class ScopesView(QWidget):
                     p.drawLine(QPointF(x, plot.top()), QPointF(x, plot.bottom()))
             p.setFont(small)
             p.setPen(TITLE)
-            p.drawText(plot.topLeft() + QPointF(4, 11), kind_title(kind, self.st))
+            p.drawText(plot.topLeft() + QPointF(scale.px(4), scale.px(11)), kind_title(kind, self.st))
         else:
-            side = max(8.0, min(cell.width(), cell.height()) - 16)
+            side = max(8.0, min(cell.width(), cell.height()) - scale.px(16))
             sq = QRectF(cell.center().x() - side / 2, cell.center().y() - side / 2, side, side)
             self._vector_graticule(p, sq, kind == "vectorscopeHls", meta)
             if img_entry:
                 p.drawImage(sq, img_entry[1])
             p.setFont(small)
             p.setPen(TITLE)
-            p.drawText(cell.topLeft() + QPointF(6, 13), kind_title(kind, self.st))
+            p.drawText(cell.topLeft() + QPointF(scale.px(6), scale.px(13)), kind_title(kind, self.st))
 
     def _level_graticule(self, p: QPainter, plot: QRectF, lo: float, hi: float, meta: dict[str, Any]) -> None:
         f = QFont(self.font())

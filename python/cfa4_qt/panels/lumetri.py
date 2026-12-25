@@ -148,7 +148,7 @@ class Slider(QWidget):
         self.spin = HotSpin(self)
         self.spin.setObjectName(f"lumetri.param.{pid}.value")
         self.spin.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.spin.setFixedWidth(VALUE_W - scale.px(4))
+        self.spin.setFixedWidth(scale.px(VALUE_W) - scale.px(4))
         # a typed value applies at once; a scrub is sent like a drag of the track (one undo step)
         self.spin.edited.connect(self._edited)
         row = QHBoxLayout(self)
@@ -186,7 +186,7 @@ class Slider(QWidget):
 
     def track(self) -> QRectF:
         mid = self.height() / 2
-        return QRectF(LABEL_W, mid - 1, max(10.0, self.width() - LABEL_W - VALUE_W), 2)
+        return QRectF(scale.px(LABEL_W), mid - 1, max(10.0, self.width() - scale.px(LABEL_W) - scale.px(VALUE_W)), 2)
 
     def knob_x(self) -> float:
         lo, hi = self.soft()
@@ -198,7 +198,7 @@ class Slider(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setPen(t.c("text_dim"))
-        p.drawText(QRectF(4, 0, LABEL_W - 8, self.height()), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.label)
+        p.drawText(QRectF(scale.px(4), 0, scale.px(LABEL_W) - scale.px(8), self.height()), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.label)
         tr_ = self.track()
         if self.gradient:
             n = 24
@@ -706,7 +706,7 @@ class LumetriColorPanel(QWidget):
         h = QHBoxLayout(row)
         h.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr(label))
-        text.setFixedWidth(LABEL_W - scale.px(4))
+        text.setFixedWidth(scale.px(LABEL_W) - scale.px(4))
         text.setEnabled(False)
         combo = QComboBox(row)
         combo.setObjectName(f"lumetri.{key}")
@@ -729,9 +729,9 @@ class LumetriColorPanel(QWidget):
             check.clicked.connect(lambda _c=False: self._check_clf_profile())
             h.addWidget(check)
             self.profile_buttons[key] = check
-            h.addSpacing(max(0, VALUE_W - 18 - export.sizeHint().width() - check.sizeHint().width()))
+            h.addSpacing(max(0, scale.px(VALUE_W) - scale.px(18) - export.sizeHint().width() - check.sizeHint().width()))
         else:
-            h.addSpacing(VALUE_W - 18)
+            h.addSpacing(scale.px(VALUE_W) - scale.px(18))
         v.addWidget(row)
         self.combos[key] = combo
         if key in LUT_KEYS:
@@ -845,7 +845,7 @@ class LumetriColorPanel(QWidget):
         ref_row = QHBoxLayout()
         ref_row.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr("Reference"))
-        text.setFixedWidth(LABEL_W - scale.px(4))
+        text.setFixedWidth(scale.px(LABEL_W) - scale.px(4))
         text.setEnabled(False)
         self.reference = QLineEdit("00:00:00:00")
         self.reference.setObjectName("lumetri.match.reference")
