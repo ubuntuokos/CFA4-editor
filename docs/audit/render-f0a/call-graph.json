@@ -14611,6 +14611,16 @@
   },
   {
    "from": "cfa4-engine/smart_cut_mkv.rs",
+   "item": "boundary_reencode",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/smart_cut_mkv.rs",
+   "item": "boundary_reencode_mkv",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/smart_cut_mkv.rs",
    "item": "mkv_source",
    "to": "cfa4-export"
   },

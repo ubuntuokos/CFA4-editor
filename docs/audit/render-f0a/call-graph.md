@@ -539,7 +539,7 @@ graph LR
 | `cfa4-engine/smart_cut.rs` | `cfa4-project` | `ItemKind` |
 | `cfa4-engine/smart_cut.rs` | `cfa4-smart-edit` | `av1_index`, `capabilities`, `copy_planner`, `h264_index`, `hevc_index`, `media_index`, `plan`, `timestamp` |
 | `cfa4-engine/smart_cut.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-engine/smart_cut_mkv.rs` | `cfa4-export` | `audio_copy`, `mkv_source`, `smart_cut`, `smart_cut_cross`, `smart_cut_mkv` |
+| `cfa4-engine/smart_cut_mkv.rs` | `cfa4-export` | `audio_copy`, `boundary_reencode`, `boundary_reencode_mkv`, `mkv_source`, `smart_cut`, `smart_cut_cross`, `smart_cut_mkv` |
 | `cfa4-engine/smart_cut_mkv.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-engine/smart_cut_mkv.rs` | `cfa4-smart-edit` | `capabilities`, `copy_planner`, `media_index`, `plan`, `timestamp` |
 | `cfa4-engine/smart_cut_mkv.rs` | `cfa4-time` | `FrameRate` |
