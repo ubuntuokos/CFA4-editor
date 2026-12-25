@@ -44,7 +44,7 @@ pub struct RuleResult {
     pub omitted: u64,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Report {
     pub schema: String,
@@ -54,6 +54,16 @@ pub struct Report {
     pub importer_version: u32,
     pub ruleset_version: u32,
     pub profile: String,
+    /// Humanoid profile only: the bone roles and the facing the rules used.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub roles: Vec<(String, usize)>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub forward: Option<[f64; 3]>,
+    /// Humanoid profile only: allowed left/right length share and the straight-joint angle.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thresholds: Option<(f64, f64)>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub note: String,
     pub rules: Vec<RuleResult>,
 }
 
@@ -66,10 +76,12 @@ pub struct Joint {
     pub parent: Option<usize>,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Validation {
     pub report: Report,
     pub joints: Vec<Joint>,
+    /// Names of all nodes, by node index, for assigning roles.
+    pub nodes: Vec<String>,
 }
 
 const RULES: [&str; 12] = [
@@ -88,13 +100,14 @@ const RULES: [&str; 12] = [
 ];
 
 /// Collects the findings of one rule.
-struct Found {
-    list: Vec<Finding>,
-    omitted: u64,
+#[derive(Default)]
+pub(crate) struct Found {
+    pub list: Vec<Finding>,
+    pub omitted: u64,
 }
 
 impl Found {
-    fn add(&mut self, element: impl Into<String>, reason: impl Into<String>) {
+    pub(crate) fn add(&mut self, element: impl Into<String>, reason: impl Into<String>) {
         if self.list.len() < MAX_FINDINGS {
             self.list.push(Finding { element: element.into(), reason: reason.into() });
         } else {
@@ -424,11 +437,15 @@ pub fn validate_file(path: &Path, limits: &Limits) -> Result<Validation, Error> 
         importer_version: IMPORTER_VERSION,
         ruleset_version: RULESET_VERSION,
         profile: "technical".into(),
+        roles: Vec::new(),
+        forward: None,
+        thresholds: None,
+        note: String::new(),
         rules: Vec::new(),
     };
     if !matches!(format, Format::Gltf | Format::Glb) {
         report.rules = all_not_verifiable("this format carries no skeleton that CFA4 reads");
-        return Ok(Validation { report, joints: Vec::new() });
+        return Ok(Validation { report, joints: Vec::new(), nodes: Vec::new() });
     }
     let (json, bin) = if format == Format::Glb { glb_chunks(&bytes)? } else { (bytes.as_slice(), None) };
     let root: Value = serde_json::from_slice(json).map_err(|e| invalid(format, e.to_string()))?;
@@ -469,5 +486,6 @@ pub fn validate_file(path: &Path, limits: &Limits) -> Result<Validation, Error> 
         r.findings.push(Finding { element: "nodes".into(), reason: "a node names a skin that does not exist".into() });
     }
     let joints = joints_of(&h, &rig);
-    Ok(Validation { report, joints })
+    let nodes = arr(&root, "nodes").iter().enumerate().map(|(i, v)| name_of(v, "Node", i)).collect();
+    Ok(Validation { report, joints, nodes })
 }

@@ -15,12 +15,15 @@ mod deps;
 mod export;
 mod geometry;
 mod gltf;
+mod humanoid;
 mod obj;
 mod pose;
 mod rig;
 mod stl;
 mod validate;
 
+#[cfg(test)]
+mod humanoid_tests;
 #[cfg(test)]
 mod pose_tests;
 #[cfg(test)]
@@ -31,6 +34,7 @@ mod validate_tests;
 pub use deps::{hash_file, resolve_dependencies};
 pub use export::{ExportFormat, ExportOptions, ExportPlan, LossItem, plan_export, write_export};
 pub use geometry::{MeshGeometry, SceneGeometry, parse_geometry, read_geometry_file};
+pub use humanoid::{HUMANOID_BONES, HUMANOID_NOTE, Humanoid, validate_humanoid};
 pub use pose::{Pose, PoseAsset, PosedMesh};
 pub use rig::{MAX_JOINTS, MAX_MORPH_TARGETS};
 pub use validate::{Finding, Joint, RULESET_VERSION, Report, RuleResult, Status, Validation, validate_file};

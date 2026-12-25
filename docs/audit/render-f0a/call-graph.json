@@ -7162,6 +7162,13 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "HumanoidSettings"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "scene3d.rs",
    "name": "Interp"
@@ -14340,6 +14347,11 @@
    "from": "cfa4-engine/scene3d_core.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/scene3d_validate.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/scene_detect.rs",

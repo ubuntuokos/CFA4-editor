@@ -7271,3 +7271,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	MCA / MGA Labels	MCA / MGA Címkék
 	MCA / MGA Labels…	MCA / MGA Címkék…
 	Labels:	Címkék:
+	Humanoid profile	Humanoid profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Technikai animáció-ellenőrzés, nem orvosi vagy biomechanikai minősítés.
+	Facing:	Előre irány:
+	Left/right length difference (%):	Bal–jobb hosszeltérés (%):
+	Ignored bend (degrees):	Figyelmen kívül hagyott hajlás (fok):
+	Bone roles:	Csontszerepek:
