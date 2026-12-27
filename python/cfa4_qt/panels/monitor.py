@@ -48,6 +48,7 @@ from PySide6.QtGui import (
     QPaintEvent,
     QPen,
     QResizeEvent,
+    QTabletEvent,
     QWheelEvent,
 )
 
@@ -100,6 +101,7 @@ from .time_bar import ScrubBar
 from .timeline_media import TimelineMedia
 from .transport import ACCENT, PROGRAM_BUTTONS, SOURCE_BUTTONS, TransportBar, TransportDef, icon_color, transport_icon
 from ..design import content_panels as CP
+from ..tablet_input import PenTracker, TabletSample, is_synthetic_mouse, sample_from_mouse, sample_from_qt_tablet_event
 
 try:  # QtMultimedia is optional: without it playback is silent
     from PySide6.QtMultimedia import QAudio, QAudioFormat, QAudioSink, QMediaDevices
@@ -377,6 +379,10 @@ class _FrameViewBase(_ViewBase):
         self._pan_from: QPointF | None = None
         self._press: QPointF | None = None
         self.overlay: Any = None  # the Program monitor's on-monitor editing (program_overlay)
+        # G5 owner decision 2026-12-27: pen pressure on the Program monitor, via tablet_input
+        self._pen = PenTracker()
+        self._tablet_drive = False
+        self.last_pointer_sample: TabletSample | None = None
         self.guides = GuideLayer(cast("FrameView", self), self.guides_changed.emit)
         self._guide_cursor = False
         self.setMouseTracking(True)
@@ -484,7 +490,74 @@ class _FrameViewBase(_ViewBase):
         self.zoom_about(1.1**steps, e.position())
         e.accept()
 
+    def _note_sample(self, sample: TabletSample | None) -> None:
+        self.last_pointer_sample = sample
+        note = getattr(self.overlay, "note_pointer", None)
+        if callable(note):
+            note(sample)
+
+    def _mouse_from_tablet(self, e: QTabletEvent) -> QMouseEvent:
+        kind = e.type()
+        if kind == QEvent.Type.TabletPress:
+            typ = QEvent.Type.MouseButtonPress
+            button, buttons = Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton
+        elif kind == QEvent.Type.TabletRelease:
+            typ = QEvent.Type.MouseButtonRelease
+            button, buttons = Qt.MouseButton.LeftButton, Qt.MouseButton.NoButton
+        else:
+            typ = QEvent.Type.MouseMove
+            button, buttons = Qt.MouseButton.NoButton, e.buttons()
+        return QMouseEvent(typ, e.position(), e.globalPosition(), button, buttons, e.modifiers())
+
+    def _tablet_event(self, e: QTabletEvent) -> bool:
+        """Take a pen event: keep its pressure, drive the existing mouse path, accept so Qt
+        does not also send a synthesized mouse event (plan 5.1)."""
+        sample = sample_from_qt_tablet_event(e)
+        if sample is None:
+            e.ignore()
+            return False
+        kind = e.type()
+        if kind == QEvent.Type.TabletPress:
+            if not self._pen.press(sample):
+                e.accept()
+                return True
+        elif kind == QEvent.Type.TabletMove:
+            if self._pen.active:
+                self._pen.move(sample)
+        elif kind == QEvent.Type.TabletRelease:
+            self._pen.release(sample)
+        self._note_sample(sample)
+        mouse = self._mouse_from_tablet(e)
+        self._tablet_drive = True
+        try:
+            if kind == QEvent.Type.TabletPress:
+                self.mousePressEvent(mouse)
+            elif kind == QEvent.Type.TabletRelease:
+                self.mouseReleaseEvent(mouse)
+            else:
+                self.mouseMoveEvent(mouse)
+        finally:
+            self._tablet_drive = False
+        e.accept()
+        return True
+
+    def _mouse_blocked(self, e: QMouseEvent) -> bool:
+        """True when this mouse event is a pen's synthesized twin or a second stroke."""
+        if self._tablet_drive:
+            return False
+        if is_synthetic_mouse(e.source()):
+            return True
+        return self._pen.active and self.last_pointer_sample is not None and self.last_pointer_sample.source == "tablet"
+
     def mousePressEvent(self, e: QMouseEvent) -> None:
+        if self._mouse_blocked(e):
+            e.accept()
+            return
+        if not self._tablet_drive:
+            sample = sample_from_mouse(e.position().x(), e.position().y(), e.timestamp())
+            if sample is not None:
+                self._pen.press(sample)
+                self._note_sample(sample)
         pans = e.button() == Qt.MouseButton.MiddleButton or (e.button() == Qt.MouseButton.LeftButton and self.hand)
         if pans and self.mv.zoom is not None:
             self._pan_from = e.position()
@@ -501,6 +574,13 @@ class _FrameViewBase(_ViewBase):
         super().mousePressEvent(e)
 
     def mouseMoveEvent(self, e: QMouseEvent) -> None:
+        if self._mouse_blocked(e):
+            return
+        if not self._tablet_drive and self._pen.active:
+            sample = sample_from_mouse(e.position().x(), e.position().y(), e.timestamp())
+            if sample is not None:
+                self._pen.move(sample)
+                self._note_sample(sample)
         if self._pan_from is not None:
             d = e.position() - self._pan_from
             self._pan_from = e.position()
@@ -526,6 +606,14 @@ class _FrameViewBase(_ViewBase):
         super().mouseMoveEvent(e)
 
     def mouseReleaseEvent(self, e: QMouseEvent) -> None:
+        if self._mouse_blocked(e):
+            e.accept()
+            return
+        if not self._tablet_drive and self._pen.active:
+            sample = sample_from_mouse(e.position().x(), e.position().y(), e.timestamp())
+            self._pen.release(sample)
+            if sample is not None:
+                self._note_sample(sample)
         self._press = None
         if self._pan_from is not None:
             self._pan_from = None
@@ -551,6 +639,12 @@ class _FrameViewBase(_ViewBase):
                 and self.overlay.claims_key(e):
             e.accept()
             return True
+        if isinstance(e, QTabletEvent) and e.type() in (
+            QEvent.Type.TabletPress,
+            QEvent.Type.TabletMove,
+            QEvent.Type.TabletRelease,
+        ):
+            return self._tablet_event(e)
         return super().event(e)
 
     def keyPressEvent(self, e: QKeyEvent) -> None:

@@ -287,6 +287,8 @@ class ProgramOverlay(QObject):
         self.spot_drag: list[QPointF] | None = None
         self.note_spots: list[dict[str, Any]] = []
         self.pending_spot: dict[str, Any] | None = None
+        # G5: the last Program-monitor pointer sample (tablet pressure, or mouse with pressure None)
+        self.last_sample: Any = None
 
     # ----- engine -----
     def refresh(self) -> None:
@@ -660,8 +662,12 @@ class ProgramOverlay(QObject):
             p.drawRect(QRectF(s.x() - 3.5, s.y() - 3.5, 7, 7))
 
     # ----- pen -----
+    def note_pointer(self, sample: Any) -> None:
+        """Keep the sample the Program monitor just collected. Pressure stays None when missing."""
+        self.last_sample = sample
+
     def start_pen(self, clip: int, effect: int) -> None:
-        self.pen = {"clip": clip, "effect": effect, "points": [], "toFrame": None}
+        self.pen = {"clip": clip, "effect": effect, "points": [], "pressures": [], "toFrame": None}
         self.view.setCursor(Qt.CursorShape.CrossCursor)
         self.refresh()
 
@@ -717,6 +723,12 @@ class ProgramOverlay(QObject):
         c = self._pen_clip_point(self._pen_snap(at, bool(e.modifiers() & Qt.KeyboardModifier.ShiftModifier)))
         if c is not None:
             pts.append([c.x(), c.y(), 0.0, 0.0])
+            # The mask path schema has no per-vertex pressure. Keep the collected value (or None)
+            # on the open pen stroke; do not invent 0 or 1, and do not send a made-up mapping.
+            sample = self.last_sample
+            pressure = getattr(sample, "pressure", None) if sample is not None else None
+            pressures = pen.setdefault("pressures", [])
+            pressures.append(pressure if isinstance(pressure, float) else None)
             self.drag = {"kind": "pen"}
         self.view.update()
         return True
