@@ -113,10 +113,8 @@ impl VaultHeader {
         let t_cost = u32::from_le_bytes([b[16], b[17], b[18], b[19]]);
         let p_cost = u32::from_le_bytes([b[20], b[21], b[22], b[23]]);
         let params = KdfParams { m_cost_kib, t_cost, p_cost }.validate()?;
-        let mut salt = [0u8; 16];
-        salt.copy_from_slice(&b[24..40]);
-        let mut nonce = [0u8; 12];
-        nonce.copy_from_slice(&b[40..52]);
+        let salt: [u8; 16] = b[24..40].try_into().map_err(|_| BrokerError::WrongPassphrase)?;
+        let nonce: [u8; 12] = b[40..52].try_into().map_err(|_| BrokerError::WrongPassphrase)?;
         Ok(Self { params, salt, nonce })
     }
 }

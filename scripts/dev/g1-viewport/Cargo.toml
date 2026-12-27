@@ -1,0 +1,29 @@
+[package]
+name = "cfa4-g1-viewport"
+description = "CFA4-THREEJS-PLAN-001 G1 isolated Candidate B PoC: wgpu 30 mesh viewport, model3d geometry, FrameMaps-compatible shm. Not a workspace member; not packaged."
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+rust-version = "1.97"
+
+# Keep this PoC out of the CFA4 workspace so `cargo xtask layers` and default packaging stay unchanged.
+[workspace]
+
+[dependencies]
+cfa4-gpu = { path = "../../../crates/gpu" }
+cfa4-model3d = { path = "../../../crates/model3d" }
+pollster = "0.4"
+serde_json = "1"
+wgpu = { version = "30", default-features = false, features = ["wgsl", "vulkan", "gles"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+deprecated = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"

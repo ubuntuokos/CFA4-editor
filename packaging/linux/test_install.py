@@ -136,8 +136,10 @@ class InstallTests(unittest.TestCase):
         result = self.install("--prefix", prefix)
         self.assertEqual(result.returncode, 0, result.stderr)
         entry = (prefix / "share/applications" / f"{APP_ID}.credits.desktop").read_text()
-        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" %f\n', entry)
+        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" --credits %f\n', entry)
         self.assertIn(f"TryExec={prefix}/bin/cfa4-qt\n", entry)
+        self.assertNotIn("NoDisplay", entry)
+        self.assertIn(f"Icon={APP_ID}.credits\n", entry)
         self.assertIn("MimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;", entry)
         if shutil.which("desktop-file-validate"):
             subprocess.run(["desktop-file-validate", str(prefix / "share/applications" / f"{APP_ID}.credits.desktop")], check=True)
@@ -307,6 +309,34 @@ class InstallTests(unittest.TestCase):
         self.assertTrue((installed / "share/doc/ffmpeg/BUILDINFO").is_file())
         self.assertFalse(stale.exists(), "a library of an older release stays behind")
 
+    def test_live_studio_bundle_installs_next_to_the_binaries_and_replaces_an_older_one(self):
+        obs = self.bundle / "lib/cfa4/libobs-33.0.1"
+        (obs / "lib/obs-modules/core").mkdir(parents=True)
+        (obs / "lib/libobs.so.30").write_text("new\n")
+        (self.bundle / "bin/cfa4-studio-host").write_text("#!/bin/sh\n")
+        prefix = self.root / "destination"
+        older = prefix / "lib/cfa4/libobs-32.0.0/lib/libobs.so.30"
+        older.parent.mkdir(parents=True)
+        older.write_text("old\n")
+        result = self.install("--prefix", prefix)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((prefix / "lib/cfa4/libobs-33.0.1/lib/libobs.so.30").read_text(), "new\n")
+        host = prefix / "bin/cfa4-studio-host"
+        self.assertTrue(host.is_file() and os.access(host, os.X_OK))
+        self.assertFalse(older.exists(), "a libobs of an earlier release stays behind")
+
+    def test_a_live_studio_bundle_without_the_host_is_refused(self):
+        (self.bundle / "lib/cfa4/libobs-33.0.1/lib").mkdir(parents=True)
+        result = self.install("--prefix", self.root / "destination")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("cfa4-studio-host", result.stderr)
+
+    def test_a_tarball_without_the_live_studio_installs_none(self):
+        prefix = self.root / "destination"
+        result = self.install("--prefix", prefix)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((prefix / "bin/cfa4-studio-host").exists())
+
     def test_an_older_bundled_ffmpeg_is_removed_on_upgrade(self):
         ffmpeg = self.bundle / f"lib/cfa4/ffmpeg-{FFMPEG_VERSION}"
         (ffmpeg / "lib").mkdir(parents=True)
@@ -403,7 +433,10 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual(archive.extractfile(qt).read(), (HERE / "cfa4-qt").read_bytes())
             for path in ("lib/cfa4/python/cfa4_qt/__main__.py", "lib/cfa4/python/cfa4_qt/i18n/hu.tsv",
                          "lib/cfa4/python/cfa4_qt/i18n/de.tsv",
-                         "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution"):
+                         "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution",
+                         # the design system (CFA4-DESIGN-SYSTEM-001 DS4): the package must carry it
+                         "lib/cfa4/python/cfa4_qt/design/tokens.py", "lib/cfa4/python/cfa4_qt/design/qss.py",
+                         "lib/cfa4/python/cfa4_qt/design/content.py", "lib/cfa4/python/cfa4_qt/design/contrast.py"):
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)
             # the mpv playback shaders and their README (CFA4-SHADERS-001 Z1)
             shaders = sorted(q.name for q in (HERE.parent / "mpv-shaders").glob("*.glsl"))
@@ -414,6 +447,81 @@ class InstallTests(unittest.TestCase):
             self.assertFalse([n for n in names if "__pycache__" in n])
             self.assertTrue(any(n.endswith("/share/doc/cfa4/THIRD-PARTY-LICENSES.txt") for n in names), names)
             self.assertTrue(any(n.endswith("/share/doc/cfa4/cfa4.cdx.json") for n in names), names)
+
+    def test_system_helper_secret_vault_policy_and_fake_root(self):
+        policy = HERE / "org.cfa4.system-helper.policy"
+        policy_text = policy.read_text(encoding="utf-8")
+        self.assertIn("/usr/libexec/cfa4/cfa4-system-helper", policy_text)
+        self.assertIn("secret vault", policy_text)
+        self.assertIn("titoktár", policy_text)
+
+        # Locate a built cfa4-system-helper binary if available (CARGO_TARGET_DIR or workspace target)
+        candidates = []
+        if os.environ.get("CFA4_SYSTEM_HELPER"):
+            candidates.append(Path(os.environ["CFA4_SYSTEM_HELPER"]))
+        if os.environ.get("CARGO_TARGET_DIR"):
+            td = Path(os.environ["CARGO_TARGET_DIR"])
+            candidates.extend([td / "debug/cfa4-system-helper", td / "release/cfa4-system-helper"])
+        candidates.extend([
+            HERE.parents[1] / "target/debug/cfa4-system-helper",
+            HERE.parents[1] / "target/release/cfa4-system-helper",
+        ])
+        helper_bin = next((p for p in candidates if p.is_file() and os.access(p, os.X_OK)), None)
+        if helper_bin is None:
+            return
+
+        fake_root = self.root / "fake-vault-root"
+        (fake_root / "etc").mkdir(parents=True)
+        uid = os.getuid()
+        (fake_root / "etc/passwd").write_text(
+            f"root:x:0:0::/root:/bin/bash\nuser:x:{uid}:{uid}::/home/user:/bin/bash\n",
+            encoding="utf-8",
+        )
+
+        def call_helper(*args: str) -> dict:
+            r = subprocess.run(
+                [str(helper_bin), *args, "--root", str(fake_root)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            return json.loads(r.stdout)
+
+        chk = call_helper("check", "--component", "secret-vault")
+        self.assertEqual(chk["components"][0]["check"]["state"], "missing")
+
+        planned = call_helper("plan", "--component", "secret-vault")
+        plan_file = self.root / "secret-vault-plan.json"
+        plan_file.write_text(planned["text"], encoding="utf-8")
+
+        applied = call_helper(
+            "apply", "--component", "secret-vault",
+            "--plan", str(plan_file), "--digest", planned["digest"],
+        )
+        self.assertEqual(applied["check"]["state"], "ok")
+        self.assertEqual((fake_root / "var/lib/cfa4/vault").stat().st_mode & 0o777, 0o700)
+        self.assertEqual((fake_root / "var/lib/cfa4/vault/mnt").stat().st_mode & 0o777, 0o700)
+        self.assertEqual((fake_root / "etc/cfa4/vault-cred").stat().st_mode & 0o777, 0o700)
+        self.assertEqual((fake_root / "etc/cfa4/vault-cred/vault.conf").stat().st_mode & 0o777, 0o600)
+        self.assertEqual((fake_root / "etc/systemd/system/cfa4-secret-vault.service").stat().st_mode & 0o777, 0o644)
+        self.assertEqual((fake_root / "etc/systemd/system/cfa4-secret-vault.target").stat().st_mode & 0o777, 0o644)
+
+        # Idempotent plan after install
+        planned2 = call_helper("plan", "--component", "secret-vault")
+        self.assertEqual(planned2["plan"]["actions"], [])
+
+        # Undo via uninstall
+        undo_planned = call_helper("plan", "--component", "secret-vault", "--undo")
+        undo_file = self.root / "secret-vault-undo.json"
+        undo_file.write_text(undo_planned["text"], encoding="utf-8")
+        removed = call_helper(
+            "uninstall", "--component", "secret-vault",
+            "--plan", str(undo_file), "--digest", undo_planned["digest"],
+        )
+        self.assertEqual(removed["check"]["state"], "missing")
+        self.assertFalse((fake_root / "etc/cfa4/vault-cred/vault.conf").exists())
+        self.assertFalse((fake_root / "etc/systemd/system/cfa4-secret-vault.service").exists())
 
 
 if __name__ == "__main__":

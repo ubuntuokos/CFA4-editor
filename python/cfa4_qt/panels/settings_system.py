@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 SYSTEM_PAGE = "systemComponents"
 SYSTEM_TITLE = N_("System Settings (root)")
@@ -42,11 +43,13 @@ COMPONENT_TITLES = {
     "gpu-access": N_("GPU access"),
     "vaapi-drivers": N_("VA-API drivers"),
     "npu-check": N_("NPU driver"),
+    "deck-udev-rule": N_("Deck access (udev rule)"),
 }
 COMPONENT_TEXTS = {
     "gpu-access": N_("Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards."),
     "vaapi-drivers": N_("The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC."),
     "npu-check": N_("Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install."),
+    "deck-udev-rule": N_("The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file."),
 }
 STATE_TITLES = {
     "not_needed": N_("Not needed"),
@@ -56,7 +59,7 @@ STATE_TITLES = {
     "not_checked": N_("Not checked"),
 }
 # the undo verb of each component (ADR-0018 §5)
-UNDO_VERBS = {"gpu-access": "disable", "vaapi-drivers": "uninstall"}
+UNDO_VERBS = {"gpu-access": "disable", "vaapi-drivers": "uninstall", "deck-udev-rule": "disable"}
 
 
 def _strs(v: Any) -> tuple[str, ...]:
@@ -253,7 +256,7 @@ class SystemPage:
         box.setObjectName("settings.system.components")
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("The actions here ask for an administrator password and change the system outside CFA4."), bold=True))
         refresh = QPushButton(tr("Check All"), box)
         refresh.setObjectName("settings.system.refresh")
@@ -273,7 +276,7 @@ class SystemPage:
         tabs.setObjectName("settings.system.tabs")
         comp_tab = QWidget(tabs)
         comp_col = QVBoxLayout(comp_tab)
-        comp_col.setContentsMargins(0, 6, 0, 0)
+        comp_col.setContentsMargins(0, scale.px(6), 0, 0)
         for c in rep.components:
             comp_col.addWidget(self._component(comp_tab, c, rep.can_apply, label))
         comp_col.addStretch(1)
@@ -325,7 +328,7 @@ class SystemPage:
             text.setObjectName(f"settings.system.{c.id}.planText")
             text.setReadOnly(True)
             text.setPlainText(f"{title}:\n" + ("\n".join(shown.lines) or tr("Nothing to do.")))
-            text.setFixedHeight(110)
+            text.setFixedHeight(scale.px(110))
             v.addWidget(text)
         msg = self.messages.get(c.id)
         if msg:

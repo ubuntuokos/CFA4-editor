@@ -28,11 +28,31 @@ pub struct WriterOptions {
     /// [`MAX_CHAPTERS`] are written (the later ones are dropped) and titles are cut to
     /// [`MAX_CHAPTER_TITLE_BYTES`] at a character boundary.
     pub chapters: Vec<Chapter>,
+    /// Cover picture written as the iTunes `covr` item (`moov/udta/meta/ilst`), which players show as
+    /// the file's artwork. Bytes past [`MAX_COVER_BYTES`] are not written.
+    pub cover: Option<Cover>,
 }
+
+/// Picture format of a [`Cover`]; it is the type code of the `data` atom (13 JPEG, 14 PNG).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CoverFormat {
+    Jpeg,
+    Png,
+}
+
+/// A cover picture: the encoded JPEG or PNG file as it is.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Cover {
+    pub format: CoverFormat,
+    pub data: Vec<u8>,
+}
+
+/// Largest cover picture written, in bytes.
+pub const MAX_COVER_BYTES: usize = 16 * 1024 * 1024;
 
 impl WriterOptions {
     pub fn new(brand: Brand) -> Self {
-        WriterOptions { brand, movie_timescale: 1000, metadata: Vec::new(), chapters: Vec::new() }
+        WriterOptions { brand, movie_timescale: 1000, metadata: Vec::new(), chapters: Vec::new(), cover: None }
     }
 }
 
@@ -171,6 +191,49 @@ impl Tables {
             return;
         }
         runs.push((count, v));
+    }
+
+    /// Records `count` samples written at `offset`, `sample_bytes` each, extending the last chunk
+    /// when the write follows it. A chunk holds at most `max` samples.
+    fn push_chunks(&mut self, mut offset: u64, mut count: u32, sample_bytes: u64, contiguous: bool, max: u32) {
+        if contiguous && let Some(c) = self.chunks.last_mut() {
+            let n = count.min(max.saturating_sub(c.1));
+            c.1 += n;
+            count -= n;
+            offset = offset.saturating_add(u64::from(n) * sample_bytes);
+        }
+        while count > 0 {
+            let n = count.min(max.max(1));
+            self.chunks.push((offset, n));
+            count -= n;
+            offset = offset.saturating_add(u64::from(n) * sample_bytes);
+        }
+    }
+}
+
+/// `stsz` counts samples (PCM: frames) in 32 bits.
+fn too_many_samples() -> Error {
+    Error::Mux("more than 2^32 - 1 samples in one track".into())
+}
+
+/// PCM chunk size limit, as FFmpeg's: readers that take each PCM chunk as one sample get samples
+/// of bounded size.
+const PCM_CHUNK_BYTES: u64 = 1 << 20;
+
+/// Frames per PCM chunk: at most [`PCM_CHUNK_BYTES`], at least one frame.
+fn pcm_chunk_frames(frame_bytes: u32) -> u32 {
+    u32::try_from(PCM_CHUNK_BYTES / u64::from(frame_bytes.max(1))).unwrap_or(u32::MAX).max(1)
+}
+
+/// The `CodecConfig` variant, and the fourcc of variants that cover several codecs.
+fn same_codec(a: &CodecConfig, b: &CodecConfig) -> bool {
+    use CodecConfig::*;
+    match (a, b) {
+        (ProRes { fourcc: x }, ProRes { fourcc: y })
+        | (Jpeg { fourcc: x }, Jpeg { fourcc: y })
+        | (Dnx { fourcc: x }, Dnx { fourcc: y })
+        | (Unknown { fourcc: x, .. }, Unknown { fourcc: y, .. }) => x == y,
+        _ => std::mem::discriminant(a) == std::mem::discriminant(b),
     }
 }
 
@@ -657,7 +720,8 @@ fn write_udta(b: &mut BoxBuf, opts: &WriterOptions) {
             Some(([0xA9, a, b, c], cut_utf8(v, usize::from(u16::MAX))))
         })
         .collect();
-    if items.is_empty() && opts.chapters.is_empty() {
+    let cover = opts.cover.as_ref().filter(|c| !c.data.is_empty() && c.data.len() <= MAX_COVER_BYTES);
+    if items.is_empty() && opts.chapters.is_empty() && cover.is_none() {
         return;
     }
     let u = b.start(b"udta");
@@ -669,7 +733,36 @@ fn write_udta(b: &mut BoxBuf, opts: &WriterOptions) {
         b.end(m);
     }
     write_chpl(b, &opts.chapters);
+    if let Some(c) = cover {
+        write_cover(b, c);
+    }
     b.end(u);
+}
+
+/// iTunes-style artwork: `meta` (a full box) with an `mdir` handler and an `ilst` holding `covr`, whose
+/// `data` atom has the picture type code as its flags and a zero locale.
+fn write_cover(b: &mut BoxBuf, c: &Cover) {
+    let meta = b.start_full(b"meta", 0, 0);
+    let hdlr = b.start_full(b"hdlr", 0, 0);
+    b.u32(0); // pre_defined
+    b.bytes(b"mdir");
+    b.bytes(b"appl");
+    b.zeros(8); // reserved
+    b.u8(0); // empty name
+    b.end(hdlr);
+    let ilst = b.start(b"ilst");
+    let covr = b.start(b"covr");
+    let code = match c.format {
+        CoverFormat::Jpeg => 13,
+        CoverFormat::Png => 14,
+    };
+    let data = b.start_full(b"data", 0, code);
+    b.u32(0); // locale
+    b.bytes(&c.data);
+    b.end(data);
+    b.end(covr);
+    b.end(ilst);
+    b.end(meta);
 }
 
 /// Nero `chpl`: version 1, flags 0, 4 reserved bytes, a one-byte count, then per chapter the start
@@ -855,6 +948,13 @@ impl<W: Write + Seek> Mp4Writer<W> {
     /// codecs whose configuration is only complete at the end, like the FLAC STREAMINFO in `dfLa`.
     pub fn set_sample_entry(&mut self, track: usize, entry: SampleEntry) -> Result<()> {
         let t = self.tracks.get_mut(track).ok_or_else(|| Error::Invalid(format!("no track {track}")))?;
+        let pcm = match &entry.codec {
+            CodecConfig::Pcm(p) => Some(p.bytes_per_frame()),
+            _ => None,
+        };
+        if handler_of(&entry) != t.handler || !same_codec(&entry.codec, &t.cfg.entry.codec) || pcm != t.pcm_frame_bytes {
+            return Err(Error::Mux("replacement sample entry changes the track's codec or PCM layout".into()));
+        }
         t.cfg.entry = entry;
         Ok(())
     }
@@ -936,7 +1036,7 @@ impl<W: Write + Seek> Mp4Writer<W> {
                 if !s.data.len().is_multiple_of(fb as usize) {
                     return Err(Error::Mux("PCM data is not a whole number of frames".into()));
                 }
-                ((s.data.len() / fb as usize) as u32, 1u32)
+                (u32::try_from(s.data.len() / fb.max(1) as usize).map_err(|_| too_many_samples())?, 1u32)
             }
             None => {
                 if s.data.len() > u32::MAX as usize {
@@ -947,6 +1047,9 @@ impl<W: Write + Seek> Mp4Writer<W> {
         };
         if count == 0 {
             return Ok(());
+        }
+        if tr.t.sample_count.saturating_add(u64::from(count)) > u64::from(u32::MAX) {
+            return Err(too_many_samples());
         }
         let sealed = match self.tracks.get_mut(track).and_then(|t| t.enc.as_mut()) {
             Some(e) => Some(e.encrypt(s.data)?),
@@ -974,9 +1077,9 @@ impl<W: Write + Seek> Mp4Writer<W> {
         let ct = if tr.pcm_frame_bytes.is_some() { 0 } else { s.composition_offset as i64 };
         t.comp_end = t.comp_end.max((t.media_duration as i64 + ct + count as i64 * dur as i64).max(0) as u64);
         t.media_duration += count as u64 * dur as u64;
-        match t.chunks.last_mut() {
-            Some(c) if contiguous => c.1 += count,
-            _ => t.chunks.push((offset, count)),
+        match tr.pcm_frame_bytes {
+            Some(fb) => t.push_chunks(offset, count, u64::from(fb), contiguous, pcm_chunk_frames(fb)),
+            None => t.push_chunks(offset, count, s.data.len() as u64, contiguous, u32::MAX),
         }
         Ok(())
     }
@@ -1382,6 +1485,38 @@ mod tests {
     /// Regression: the length of a value over 65 535 bytes was written `as u16`, so the length
     /// field disagreed with the atom size and the value read back was a wrapped-around prefix.
     #[test]
+    fn cover_is_written_as_the_itunes_covr_item() {
+        let picture = vec![0x89, b'P', b'N', b'G', 1, 2, 3, 4, 5];
+        let mut opts = WriterOptions::new(Brand::Mp4);
+        opts.cover = Some(Cover { format: CoverFormat::Png, data: picture.clone() });
+        let udta = udta_of(&opts);
+        // udta > meta (full box) > hdlr + ilst > covr > data (flags 14 = PNG, locale 0, the bytes)
+        let at = |hay: &[u8], needle: &[u8]| hay.windows(needle.len()).position(|w| w == needle);
+        let meta = at(&udta, b"meta").expect("meta");
+        assert_eq!(&udta[meta + 4..meta + 8], &[0, 0, 0, 0], "meta is a full box");
+        let hdlr = at(&udta, b"hdlr").expect("hdlr");
+        assert_eq!(&udta[hdlr + 12..hdlr + 16], b"mdir");
+        let data = at(&udta, b"data").expect("data");
+        assert!(at(&udta[..data], b"covr").is_some() && at(&udta[..data], b"ilst").is_some());
+        assert_eq!(&udta[data + 4..data + 8], &[0, 0, 0, 14], "flags carry the PNG type code");
+        assert_eq!(&udta[data + 8..data + 12], &[0, 0, 0, 0], "locale");
+        assert_eq!(&udta[data + 12..], &picture[..]);
+        // the sizes of udta, meta, ilst, covr and data all end at the picture's last byte
+        let size = |from: usize| u32::from_be_bytes([udta[from - 4], udta[from - 3], udta[from - 2], udta[from - 1]]) as usize;
+        assert_eq!(size(meta) + meta - 4, udta.len());
+        assert_eq!(size(data) + data - 4, udta.len());
+    }
+
+    #[test]
+    fn an_empty_or_oversized_cover_writes_nothing() {
+        let mut opts = WriterOptions::new(Brand::Mp4);
+        opts.cover = Some(Cover { format: CoverFormat::Jpeg, data: Vec::new() });
+        assert!(udta_of(&opts).is_empty());
+        opts.cover = Some(Cover { format: CoverFormat::Jpeg, data: vec![0; MAX_COVER_BYTES + 1] });
+        assert!(udta_of(&opts).is_empty());
+    }
+
+    #[test]
     fn long_udta_value_is_cut_not_wrapped() {
         let mut opts = WriterOptions::new(Brand::Mp4);
         opts.metadata = vec![("©cmt".into(), "é".repeat(40_000)), ("©nam".into(), "ok".into()), ("©\u{100}ab".into(), "dropped".into())];
@@ -1546,5 +1681,25 @@ mod tests {
         let f = crate::open(whole.as_slice()).unwrap();
         assert_eq!((f.fragment_count, f.tracks[0].samples.len()), (2, 4));
         assert_eq!(f.tracks[0].samples[3].dts, 120);
+    }
+    #[test]
+    fn a_replacement_sample_entry_cannot_change_the_codec() {
+        let mut w = Mp4Writer::new(Cursor::new(Vec::new()), WriterOptions::new(Brand::Mp4)).unwrap();
+        let v = w.add_track(TrackConfig::new(avc_entry(), 90_000)).unwrap();
+        assert!(w.set_sample_entry(v, avc_entry()).is_ok());
+        assert!(w.set_sample_entry(v, SampleEntry::jpeg(64, 64)).is_err());
+    }
+
+    #[test]
+    fn pcm_chunks_stay_within_one_mebibyte() {
+        let pcm = crate::PcmConfig { bits: 8, float: false, big_endian: false, signed: false, channels: 1, sample_rate: 48000.0 };
+        let mut w = Mp4Writer::new(Cursor::new(Vec::new()), WriterOptions::new(Brand::Mov)).unwrap();
+        let t = w.add_track(TrackConfig::new(SampleEntry::pcm(pcm), 48000)).unwrap();
+        let data = vec![0u8; (5 << 20) / 2];
+        w.write_sample(t, WriteSample { data: &data, duration: 0, composition_offset: 0, is_sync: true }).unwrap();
+        let out = w.finish().unwrap().into_inner();
+        let f = crate::open(out.as_slice()).unwrap();
+        let sizes: Vec<u32> = f.tracks[0].samples.iter().map(|s| s.size).collect();
+        assert_eq!(sizes, [1 << 20, 1 << 20, 1 << 19]);
     }
 }

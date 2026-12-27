@@ -246,6 +246,15 @@ pub struct DcpRequest {
     /// refused, since `dcpomatic2_create` places each one after the end of the previous one.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub subtitles: Vec<PathBuf>,
+    /// The spoken language of the sound, an RFC 5646 tag (`hu-HU`): required, since without it
+    /// DCP-o-matic marks the sound track file `en-US` (plan CFA4-DCPOMATIC-002 K3, D5). Written
+    /// into the film's `metadata.xml`, as `dcpomatic2_create` has no option for it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_language: Option<String>,
+    /// The language of the subtitles (RFC 5646). Unset: [`DcpRequest::audio_language`], as in
+    /// CFA4's own DCP export.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subtitle_language: Option<String>,
     /// `false`: the folder is named exactly `name`.
     #[serde(default = "yes")]
     pub isdcf_name: bool,
@@ -279,6 +288,8 @@ impl DcpRequest {
             three_d: false,
             encrypt: false,
             subtitles: Vec::new(),
+            audio_language: None,
+            subtitle_language: None,
             isdcf_name: true,
             threads: None,
             config_dir: None,
@@ -318,6 +329,16 @@ impl DcpRequest {
         }
         if self.threads == Some(0) {
             return bad("threads must be at least 1".into());
+        }
+        let tag = |t: &Option<String>| t.as_deref().map(str::trim).filter(|t| !t.is_empty()).map(str::to_string);
+        let Some(audio_language) = tag(&self.audio_language) else {
+            return bad("the sound language (audioLanguage, e.g. hu-HU) is required: without it DCP-o-matic marks the sound as en-US".into());
+        };
+        let subtitle_language = tag(&self.subtitle_language).unwrap_or_else(|| audio_language.clone());
+        for (what, t) in [("audioLanguage", &audio_language), ("subtitleLanguage", &subtitle_language)] {
+            if !crate::metadata::language_tag_ok(t) {
+                return bad(format!("{what}: {t:?} is not an RFC 5646 language tag such as hu-HU"));
+            }
         }
         let needed = self.content.iter().filter_map(|c| c.channel).map(|c| c.index() + 1).max().unwrap_or(0);
         if let Some(a) = self.audio_channels {
@@ -434,7 +455,8 @@ impl DcpRequest {
         cli.push("make-dcp".into());
         cli.push(text(&film_dir)?);
 
-        Ok(Plan { film_dir, config_dir, create_args: create, cli_args: cli, encrypt: self.encrypt })
+        let subtitle_language = (!self.subtitles.is_empty()).then_some(subtitle_language);
+        Ok(Plan { film_dir, config_dir, create_args: create, cli_args: cli, encrypt: self.encrypt, audio_language, subtitle_language })
     }
 }
 
@@ -446,6 +468,10 @@ pub(crate) struct Plan {
     pub create_args: Vec<String>,
     pub cli_args: Vec<String>,
     pub encrypt: bool,
+    /// Written into the film's `metadata.xml` after `dcpomatic2_create` (K3).
+    pub audio_language: String,
+    /// Only with a subtitle file.
+    pub subtitle_language: Option<String>,
 }
 
 /// Puts `value` after `flag` in `args` (the flag is there: the request built it).

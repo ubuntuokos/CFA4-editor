@@ -265,3 +265,20 @@ fn approved_one_for(l: &mut ApprovalLedger) {
     go(l, "clip.a", 1, ApprovalStatus::PendingReview, agent()).expect("pending");
     go(l, "clip.a", 1, ApprovalStatus::Approved, user()).expect("approve");
 }
+
+#[test]
+fn a_plan_revision_mismatch_is_plan_revision_conflict() {
+    let err = cfa4_approval::plan::check_revision(3, 4).unwrap_err();
+    assert_eq!(err.code, cfa4_approval::PLAN_REVISION_CONFLICT);
+    assert!(cfa4_approval::plan::check_revision(4, 4).is_ok());
+}
+
+#[test]
+fn plan_tokens_are_deterministic_and_nested_plan_steps_are_refused() {
+    assert_eq!(cfa4_approval::plan::token_for(1), "e1-1");
+    assert!(cfa4_approval::plan::valid_token("e1-1"));
+    assert!(!cfa4_approval::plan::valid_token(""));
+    let nested = [cfa4_approval::PlanStep { id: "plan.commit".into(), params: serde_json::json!({}) }];
+    let err = cfa4_approval::plan::check_steps(&nested).unwrap_err();
+    assert_eq!(err.code, "PLAN_NESTED");
+}

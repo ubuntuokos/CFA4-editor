@@ -114,6 +114,8 @@
 	Clear Out	Végpont törlése
 	Clear Selected Marker	Kijelölt jelölő törlése
 	Clip	Klip
+	Cloner…	Klónozó…
+	Particle Emitter…	Részecske-kibocsátó…
 	Close	Bezárás
 	Close All Other Projects	Minden más projekt bezárása
 	Close All Projects	Minden projekt bezárása
@@ -131,6 +133,7 @@
 	Copy	Másolás
 	Copy Paste Includes Sequence Markers	Másolás-beillesztés a szekvenciajelölőkkel
 	Create Captions from Transcript…	Feliratok készítése az átiratból…
+	Create Captions from Narration	Feliratok készítése a narrációból
 	Create Multi-Camera Source Sequence…	Többkamerás forrásszekvencia létrehozása…
 	Create Proxies…	Proxyk létrehozása…
 	Crossfade	Áttűnés
@@ -498,6 +501,22 @@
 	Subclip	Alklip
 	Subtract	Kivonás
 	Synchronize…	Szinkronizálás…
+	Artistic	Művészi
+	Shadow/Reflection Catcher	Árnyék-/tükröződésfogó
+	Unshadowed Brightness (0 = brightest surface)	Árnyékolatlan fényerő (0 = a legfényesebb felület)
+	Shadow Threshold	Árnyékküszöb
+	Shadow Density	Árnyéksűrűség
+	Reflectivity	Tükrözőképesség
+	Add Reflection To Plate	Tükröződés hozzáadása a felvételhez
+	Unshadowed Level From	Árnyékolatlan szint forrása
+	Stored First-Frame Brightness (0 = measure)	Tárolt első képkocka fényereje (0 = mérés)
+	Brightest Surface Per Frame	Legfényesebb felület képkockánként
+	Measured From First Frame	Mért az első képkockából
+	Fixed Value	Rögzített érték
+	Holdout Layer	Kitakaró réteg
+	Holdout From	Kitakarás forrása
+	Holdout Feather	Kitakarás lágyítása
+	Reflection	Tükröződés
 	Synthetic	Szintetikus
 	Tan	Homok
 	Target Bitrate	Célbitráta
@@ -1260,6 +1279,8 @@
 	Color Management · {n} item	Színkezelés · {n} elem
 	Color Management · {n} items	Színkezelés · {n} elem
 	Media colour space (from file metadata): {detected}	Média színtere (a fájl metaadataiból): {detected}
+	Camera metadata ({source}) suggests: {space}	A kamera metaadata ({source}) szerint: {space}
+	Use suggested colour space	A javasolt színtér használata
 	Override media colour space:	Média színterének felülírása:
 	Decode Auro-3D height channels	Auro-3D magassági csatornák dekódolása
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Kikapcsolva a fájl saját csatornái szólnak, mint Auro-3D dekóder nélkül.
@@ -1926,6 +1947,7 @@
 	Apply Default Video Transition	Alapértelmezett videóáttűnés alkalmazása
 	Apply a cut at each detected cut point	Vágás minden észlelt vágáspontnál
 	At Unnumbered Markers	A számozatlan jelölőknél
+	At Beat Markers	Az ütemjelölőknél
 	Audio Only	Csak hang
 	Audio Previews:	Hang-előnézetek:
 	Audio analysis:	Hangelemzés:
@@ -2914,6 +2936,7 @@ export.summary	Low	alacsony
 	Detail Amplitude	Részletek amplitúdója
 	Detail Level	Részletesség
 	Detailed Analysis	Részletes elemzés
+	Rolling Shutter Repair	Rolling shutter javítása
 	Diamond	Rombusz
 	Dimensions	Méretek
 	Dip to Black	Átúszás feketén át
@@ -4250,6 +4273,11 @@ export.summary	Low	alacsony
 	Velocity Random	Sebesség véletlenszerűsége
 	Gravity	Gravitáció
 	Particle Size	Részecskeméret
+	Wind	Szél
+	Size at End of Life	Méret az élettartam végén
+	Change Color Over Life	Szín változtatása az élettartam alatt
+	Sprite	Sprite
+	Point	Pont
 	Keyhole	Kulcslyuk
 	Burn Away	Kiégés
 	Burn Size	Égés mérete
@@ -4373,6 +4401,8 @@ export.summary	Low	alacsony
 	No preview	Nincs előnézet
 	Placing…	Elhelyezés…
 	Placed {n} pages on the timeline.	{n} oldal került az idővonalra.
+	Select Entire Credits	A teljes stáblista kijelölése
+	Showing the credits selected on the timeline.	Az idővonalon kijelölt stáblista látható.
 	Credits Page Picture	Stáblista-oldal képe
 	Preview Credits	Stáblista előnézete
 	Credits Styles	Stáblista-stílusok
@@ -4918,6 +4948,7 @@ export.summary	Low	alacsony
 	Filter messages	Üzenetek szűrése
 	Idle	Tétlen
 	Kernel dropped: {count}	Kernel eldobott: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Kimenő visszajelzés: {sent} elküldve, {dropped} eldobva, {offline} eszköz nélkül, {errors} hiba, {unsupported} nem támogatott
 	Learn Assignments…	Tanulás és hozzárendelések…
 	Load profile	Profil betöltése
 	MIDI Monitor…	MIDI-figyelő…
@@ -5288,6 +5319,8 @@ export.summary	Low	alacsony
 	Chapter menu	Fejezetmenü
 	DVD subtitles	DVD-feliratok
 	Subtitle language (en)	Feliratok nyelve (en)
+	Blu-ray subtitles	Blu-ray-feliratok
+	Subtitle language (eng)	Feliratnyelv (eng)
 	System	Rendszer
 	Locations	Helyek
 	External Programs	Külső programok
@@ -6127,6 +6160,15 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No quick clip yet	Még nincs gyors klip
 	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
+	Routes in use	Használt útvonalak
+	Runs on	Ezen fut
+	Then	Utána
+	No job has chosen a route yet.	Még egyetlen feladat sem választott útvonalat.
+	Compositing (preview and export)	Kompozitálás (előnézet és exportálás)
+	H.264 export encoding	H.264 exportkódolás
+	H.265 export encoding	H.265 exportkódolás
+	not enough free memory	nincs elég szabad memória
+	the backend does not take this job here	a háttér itt nem vállalja ezt a feladatot
 # CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
 	Adjust speaking pace (0.85–1.15×)	Beszédtempó igazítása (0,85–1,15×)
 	Suggest a shorter text	Rövidebb szöveg javaslata
@@ -6581,6 +6623,659 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Export this LUT as a CLF, cube or 3DL file	A LUT exportálása CLF-, cube- vagy 3DL-fájlba
+	Common LUT Format	Common LUT Format (CLF)
+	Cube LUT	Cube LUT
+	3DL LUT	3DL LUT
+	Export LUT	LUT exportálása
+	A note stays inside one section.	A jegyzet egy szakaszon belül marad.
+	Acceptance change	Átvételi feltétel módosítása
+	Accepted	Elfogadva
+	Add note on selection	Jegyzet a kijelölésre
+	Annotations	Jegyzetek
+	Blocking issue	Blokkoló probléma
+	Comment {n}: {body}	{n}. megjegyzés: {body}
+	Compare versions	Verziók összehasonlítása
+	Compare with this version	Összehasonlítás ezzel a verzióval
+	Decision	Döntés
+	Deferred	Elhalasztva
+	Dependency	Függőség
+	Missing requirement	Hiányzó követelmény
+	New version: {place}	Új verzió: {place}
+	Place on selection	Elhelyezés a kijelölésen
+	Question	Kérdés
+	Resolve	Lezárás
+	Risk	Kockázat
+	Save comment	Megjegyzés mentése
+	Scope violation	Hatókör megsértése
+	Select some text first.	Előbb jelölj ki szöveget.
+	The scope changed: {fields}	A hatókör megváltozott: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	A kijelölés nem olyan szövegben van, amely jegyzetet hordozhat (táblázat és idézet nem lehet).
+	The selection is too long for a note.	A kijelölés túl hosszú egy jegyzethez.
+	The two versions have the same content.	A két verzió tartalma azonos.
+	Version {n}: {title}	{n}. verzió: {title}
+	Withdraw	Visszavonás
+	Write a comment first.	Előbb írj megjegyzést.
+	You	Te
+	Your comment on the selected text	Megjegyzésed a kijelölt szöveghez
+	added	hozzáadva
+	answered by the agent	az ügynök válaszolt
+	carried here	ide átvéve
+	changed	módosítva
+	here	itt
+	moved	áthelyezve
+	needs a new place	új helyet kér
+	no longer provided	már nincs megadva
+	now provided	most meg van adva
+	open	nyitott
+	placed by you	általad elhelyezve
+	removed	eltávolítva
+	resolved	lezárva
+	text not found	a szöveg nem található
+	too large for a word comparison	túl nagy a szó szintű összehasonlításhoz
+	withdrawn	visszavonva
+	Create Calibration Noise…	Kalibrációs zaj létrehozása…
+	Create Calibration Noise	Kalibrációs zaj létrehozása
+	Calibration Noise	Kalibrációs zaj
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
+	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.
+	Spectrogram	Spektrogram
+	No audio to show	Nincs megjeleníthető hang
+	Sequence mix	Szekvencia keverék
+	Create project	Projekt létrehozása
+	Creative Projects	Kreatív projektek
+	Creative Skill Library	Kreatív skillkönyvtár
+	Intelligent Canvas	Intelligens vászon
+	Approve project	Projekt jóváhagyása
+	Cancel execution	Futtatás megszakítása
+	Kill Switch	Vészleállító
+	No creative project yet.	Még nincs kreatív projekt.
+	Project id	Projektazonosító
+	Project id and title are required.	A projektazonosító és a cím kötelező.
+	Waiting for approval	Jóváhagyásra vár
+	Waiting for approval: {ids}	Jóváhagyásra vár: {ids}
+	Active step: {id}	Aktív lépés: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · futtatókörnyezet {runtime}
+	Manual	Kézi
+	Hybrid	Hibrid
+	Proposal	Javaslat
+	No canvas yet.	Még nincs vászon.
+	New payload	Új tartalom
+	Preview impact	Hatás előnézete
+	Apply to selected object	Alkalmazás a kijelölt objektumra
+	Restore version	Verzió visszaállítása
+	Impact preview	Hatás-előnézet
+	Impact: {n} objects	Hatás: {n} objektum
+	{n} canvas objects	{n} vászonobjektum
+	No skills yet.	Még nincsenek skillek.
+	Skill id	Skillazonosító
+	Skill name	Skillnév
+	Import skill	Skill importálása
+	Review selected	Kijelölt ellenőrzése
+	Make available	Elérhetővé tétel
+	Skill id and name are required.	A skillazonosító és a név kötelező.
+	{n} skill versions, {blocked} blocked	{n} skillverzió, {blocked} tiltott
+	Model recommendation	Modellellenőrzés
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	A CFA4 nem terjeszt modelleket. A letöltést Ön indítja. A modelllicenc elfogadásáról kizárólag Ön dönt. A kézi szerkesztés modell nélkül is folytatható.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkció: {function}. Hardver: {hardware}. Forrás: {source}. Licenc: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	MI
+	Kind	Fajta
+	Object	Objektum
+	Pause	Szünet
+	Resume	Folytatás
+	This job cannot be paused.	Ez a feladat nem szüneteltethető.
+	Skill	Készség
+	Step	Lépés
+	Apply this edit plan?	Alkalmazza ezt a szerkesztési tervet?
+	Plan token	Tervtoken
+	Base revision	Alaprevízió
+	Changes	Változások
+	No changes	Nincs változás
+	The project changed; this plan was not applied.	A projekt megváltozott; ez a terv nem lett alkalmazva.
+	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	3D fény hozzáadása
+	Add 3D Scene Node	3D jelenetcsomópont hozzáadása
+	Add Virtual Camera	Virtuális kamera hozzáadása
+	Scene3d	3D jelenet
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 stáblista
+	Credits Editor	Stáblista-szerkesztő
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 stáblista-fájl vagy -sablon megnyitása a CFA4 Qt szerkesztő stáblista-munkaterületén
+	CFA4 credits file	CFA4 stáblista-fájl
+	CFA4 credits template	CFA4 stáblista-sablon
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	A DCP-o-maticnak kell a csomag nyelve: nélküle a hangot angolnak (en-US) jelölné.
+	Required (RFC 5646 tag, e.g. hu-HU)	Kötelező (RFC 5646 címke, pl. hu-HU)
+	As the sound (RFC 5646 tag, e.g. en-US)	Mint a hangé (RFC 5646 címke, pl. hu-HU)
+	Sound language	Hang nyelve
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Válassza ki a hang nyelvét: nélküle a DCP-o-matic angolnak (en-US) jelölné a hangot.
+	Smart Cut cancelled; nothing was written.	A Smart Cut megszakítva; semmi nem íródott ki.
+	The engine did not start the Smart Cut.	A motor nem indította el a Smart Cutot.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic állapota
+	Make DCP with DCP-o-matic…	DCP készítése DCP-o-matic-kal…
+	Make KDM with DCP-o-matic…	KDM készítése DCP-o-matic-kal…
+	Brown-Conrady	Brown–Conrady
+	Undistort	Torzítás megszüntetése
+	Radial K1	Radiális K1
+	Radial K2	Radiális K2
+	Radial K3	Radiális K3
+	Tangential P1	Tangenciális P1
+	Tangential P2	Tangenciális P2
+	Focal Length (px, 0 = frame width)	Fókusztávolság (px, 0 = képszélesség)
+	Principal Point	Főpont
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	A DCP-o-matic csak a CFA4 .deb csomagjában érhető el.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Csatlakoztatott eszközök
+	What to do	Teendő
+	Device access	Eszközhozzáférés
+	Deck access (udev rule)	Deck-hozzáférés (udev-szabály)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Az eszközök, amelyeket a CFA4 most olvas. A nem működő eszköz megmutatja, mi történt, és mi a teendő.
+	The device list could not be read: {error}	Az eszközlistát nem sikerült beolvasni: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Az udev-szabály, amely rootjog nélkül megnyithatóvá teszi az AJAZZ / MiraBox deckeket. A .deb csomag már telepíti; AppImage vagy tarball esetén itt telepítheti. A Plan… megmutatja a pontos fájlt.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	A szabály ebből a változatból nem telepíthető. Másolja a 71-cfa4-deck-adapters.rules fájlt a CFA4 archívumából (packaging/linux) a gép /etc/udev/rules.d/ könyvtárába, töltse újra az udevet, és csatlakoztassa újra az eszközt.
+	{pct} %  Paused	{pct} %  Szüneteltetve
+	CLF profile…	CLF-profil…
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF-fájl ellenőrzése az SMPTE ST 2136-10 közvetítési profiljai szerint
+	Check CLF profile	CLF-profil ellenőrzése
+	The profile the file declares	A fájl által megadott profil
+	Broadcast profile	Közvetítési profil
+	{path}: conforms to {profile}	{path}: megfelel a(z) {profile} profilnak
+	{path}: does not conform to {profile}	{path}: nem felel meg a(z) {profile} profilnak
+	{path}: names no broadcast profile and does not conform	{path}: nem nevez meg közvetítési profilt, és nem felel meg
+	Batch Shots from Markers…	Shotok kötegelt exportja markerekből…
+	Light Wrap	Fényburkolás
+	Wrap Width	Burkolás szélessége
+	Wrap Intensity	Burkolás erőssége
+	Encrypt for players (CENC)	Titkosítás lejátszókhoz (CENC)
+	Key file (created if missing)	Kulcsfájl (hiányában létrejön)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	A kulcsfájl birtokában bárki lejátszhatja a videót; őrizze biztonságban. Nincs licencszerver, nincs DRM.
+	Choose a key file.	Válasszon kulcsfájlt.
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Gyors szinkron
+	Lower the original voice	Eredeti hang halkítása
+	Mute the original voice	Eredeti hang némítása
+	Keep the original voice	Eredeti hang megtartása
+	The transcript's language	Az átirat nyelve
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	A fordításhoz fordítómodell kell; nincs telepítve, ezért a szinkron az átirat nyelvén marad
+	Dubbing…	Szinkronizálás…
+	Dubbed: {count} sentences ({language})	Szinkronizálva: {count} mondat ({language})
+	{count} sentences dubbed	{count} mondat szinkronizálva
+	{count} too long: shorten them with Fit to Clip	{count} túl hosszú: rövidítsd a(z) Illesztés a kliphez funkcióval
+	Transcribe the clip first: Captions ▸ Make Captions	Előbb írasd át a klipet: Feliratok ▸ Feliratok készítése
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	A csomagnak egy olvasható eszköztérképe van (ASSETMAP.xml vagy ASSETMAP)
+	The asset map is well-formed and complete	Az eszköztérkép szabályos és teljes
+	Asset map ids are unique	Az eszköztérkép azonosítói egyediek
+	Every chunk path is relative and stays inside the package	Minden darabút (chunk) relatív, és a csomagon belül marad
+	Every chunk file exists and is a regular file	Minden darabfájl létezik, és rendes fájl
+	The asset map declares at least one packing list	Az eszköztérkép legalább egy csomaglistát jelöl
+	Every packing list and composition playlist in the package folder is in the asset map	A csomagmappában lévő minden csomaglista és kompozíciólista szerepel az eszköztérképen
+	Every packing list is well-formed and complete	Minden csomaglista szabályos és teljes
+	Every packing list asset is in the asset map	Minden csomaglistabeli eszköz szerepel az eszköztérképen
+	Every file has the size its packing list declares	Minden fájl akkora, amekkorát a csomaglistája megad
+	Every file has the SHA-1 its packing list declares	Minden fájl SHA-1 értéke egyezik a csomaglistáéval
+	Every composition playlist is well-formed and complete	Minden kompozíciólista szabályos és teljes
+	Every composition playlist is in a packing list	Minden kompozíciólista szerepel egy csomaglistában
+	Every reel asset is in a packing list (or the package is a VF)	Minden tekercs-eszköz szerepel egy csomaglistában (vagy a csomag VF)
+	EntryPoint + Duration fit in IntrinsicDuration	Az EntryPoint + Duration belefér az IntrinsicDuration értékébe
+	The assets of a reel have the same duration and edit rate	Egy tekercs eszközeinek időtartama és szerkesztési rátája azonos
+	Every document is of the profile's standard (SMPTE or Interop)	Minden dokumentum a profil szabványát követi (SMPTE vagy Interop)
+	Track files are valid MXF of the declared kind	A sávfájlok a jelzett fajtájú érvényes MXF-fájlok
+	Picture codestreams follow the DCI JPEG 2000 profiles	A képi kódfolyamok megfelelnek a DCI JPEG 2000 profiljainak
+	Picture size, aspect ratio and frame rate are of a cinema format	A kép mérete, képaránya és képkockasebessége moziformátum
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	A hangsáv-fájlok 24 bites, 48/96 kHz-es PCM-ek, érvényes csatornakiosztással
+	Loudness and peaks are measured and within the profile	A hangosság és a csúcsok mérve vannak, és a profil határain belül vannak
+	Immersive audio track files are valid IAB	A térhatású hangsáv-fájlok érvényes IAB-k
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	A kiegészítő adatsáv-fájlok (ST 429-14) a tekercs-eszköz ütemének és hosszának megfelelő MXF-fájlok; az ismeretlen adattípusokat jelzi, de nem bukik rajtuk
+	Subtitle and caption documents and their fonts are valid	A felirat- és szöveges dokumentumok, valamint betűtípusaik érvényesek
+	The content title follows the ISDCF naming convention	A tartalom címe követi az ISDCF-elnevezési szabályt
+	Signatures of CPL and PKL verify	A CPL és a PKL aláírásai érvényesek
+	The signer certificate chain is valid	Az aláíró tanúsítványlánca érvényes
+	Composition markers are present and in range	A kompozíció jelölői megvannak, és a tartományon belül vannak
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	A kép mérete, képkockasebessége és 2D/3D jellege az RDD 52 1. táblázatának egyik formátuma (Full konténer nélkül)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Minden képkockának van TLM-jelölője (RDD 52, 10.2. szakasz)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	A hangsáv-fájlok mintavételezése 48 kHz (RDD 52, 10.3. szakasz)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	A kompozíció megfelel az RDD 52 8.1–8.5. és 8.7. szakaszának (megjegyzés, szöveges sáv belépési pontja, hash-ek, jelölők, aláírás)
+	The packing list follows RDD 52 section 9 (annotation, signature)	A csomaglista megfelel az RDD 52 9. szakaszának (megjegyzés, aláírás)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Ha egy kompozíció bármelyik sávfájlja titkosított, mind az (RDD 52, 10.1. szakasz)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	A kompozíciónak van CompositionMetadataAsset eleme (RDD 52, 8.6.1. szakasz)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	A titkosított sávfájlok HMAC-SHA1 üzenetintegritási kódot tartalmaznak (RDD 52, 10.1. szakasz)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	A kompozícióban nincs MainCaption vagy ClosedSubtitle; a felirat- és a hallássérülteknek szóló feliratsávok minden tekercsen egyformán vannak (RDD 52, 8.3. szakasz)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	A szöveges sáv megfelel az RDD 52 7.2. és 10.4. szakaszának, a zárt feliratoknál pedig az ISDCF Doc 9-nek (nyelv, kezdési idő, felirathosszak, nincs kép, áttűnés vagy átfedés)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	A hangsáv-fájlok Channel Configuration 4 beállításúak, MCA-címkéik nem tartalmaznak hangtér-csoportok csoportját, a 9., 10. és 16. csatornán nincs címke, és az elrendezés minden tekercsen azonos (RDD 52, 10.3. szakasz)
+	Reference engine messages outside the catalogue rules	A katalógusszabályokon kívüli referenciamotor-üzenetek
+	Quick Scan	Gyors átvizsgálás
+	Full Integrity	Teljes integritás
+	SMPTE Cinema	SMPTE mozi
+	Interop Cinema	Interop mozi
+	Subtitle & Accessibility	Feliratok és akadálymentesség
+	Audio Quality	Hangminőség
+	Delivery Preflight	Átadás előtti ellenőrzés
+	The details of a finding are shown in English.	A megállapítások részletei angolul jelennek meg.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Minden Language érték szabályosan felépített nyelvi címke (RFC 5646)
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Meghajtó-kutatási katalógus
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Kutatási lista, nem támogatási lista. A CFA4 nem telepít meghajtót: tartsa meg azt, amelyet a rendszere már használ.
+	The driver catalog could not be read.	A meghajtókatalógust nem sikerült beolvasni.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	A CompositionMetadataAsset megnevezi a DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 értéket, és érvényes MainSoundConfiguration-t ad meg (RDD 52, 8.6. szakasz, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ÁTIRAT
+	GENERATING	GENERÁL
+	ERROR	HIBA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	A CompositionMetadataAsset megadja a képsávfájl tárolt és aktív képterületét, valamint pontosan egy MCASubDescriptors elemet (RDD 52, 8.6. szakasz, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Változatok
+	Hook	Horog
+	Call to action	Cselekvésre ösztönzés
+	Narrator	Narrátor
+	Add Variant	Változat hozzáadása
+	Remove Variant	Változat eltávolítása
+	Queue for export	Exportsorba állítás
+	Make Variants	Változatok készítése
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Minden sorból saját szekvencia lesz ebből a klipből: a média közös, csak a különbségek újak
+	The quick clip's sound	A gyors klip hangja
+	Same aspect	Azonos képarány
+	Making variants…	Változatok készítése…
+	{count} variants made	{count} változat elkészült
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Tölts ki legalább egy sort: horog, cselekvésre ösztönzés, narrátor, nyelv vagy képarány
+	Quick Clip Variants	Gyors klip változatai
+	UI Font Size	Felület betűmérete
+	Not recommended on this machine.	Ezen a gépen nem ajánlott.
+	Preparation needed.	Előkészítés szükséges.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	A VRAMShare modul be van töltve, de a kártyák közti másolás nincs ellenőrizve: futtasd az útmutató másolási tesztjét.
+	Cannot be determined: some data cannot be read.	Nem állapítható meg: néhány adat nem olvasható.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	A két kártya két külön processzoron van, ezért a közvetlen másolás lassabb lehet, mint a rendszermemórián át. Kikapcsolt gépen tedd mindkét kártyát ugyanahhoz a processzorhoz tartozó foglalatba.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Mindkét kártya a lapkakészlet mögött van, ahol a másolat hibaüzenet nélkül elveszhet. Legalább az egyik kártyát tedd a processzorhoz kötött foglalatba.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	A memóriaablak (BAR1) kicsi, ezért csak kis pufferek oszthatók meg. Kapcsold be a BIOS-ban az Above 4G Decoding és a Resizable BAR beállítást, vagy nézd meg az útmutatót.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	A Secure Boot be van kapcsolva, ezért a helyben fordított modul csak saját kulcsos aláírással tölthető be.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	Az IOMMU címfordítást végez: az útmutatóhoz az iommu=pt kernelparaméter szükséges.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ez az NVIDIA meghajtóág nem támogatott (támogatott: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	A VRAMShare modul nincs betöltve.
+	Processor of each card	Az egyes kártyák processzora
+	Slot wiring	Foglalat bekötése
+	Memory window (BAR1)	Memóriaablak (BAR1)
+	NVIDIA driver version	NVIDIA meghajtó verziója
+	VRAMShare module	VRAMShare modul
+	Not readable: {items}	Nem olvasható: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Nem kell tenned semmit: az adat a rendszermemórián át megy a kártyák között.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	A CFA4 még egyetlen funkciójában sem használja a VRAMShare-t. A telepítése csak a saját programjaidnak segít (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Ha a kártyáid tudnak CUDA P2P-t (ellenőrzés: nvidia-smi topo -p2p r), azt használd a VRAMShare helyett.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Figyelmeztetés: a VRAMShare kísérleti. Egy NVIDIA kernelmodult újrafordítottra cserél. A csere alatt a grafikus munkamenet leáll, egy meghajtó- vagy kernelhiba megállíthatja a gépet és adatvesztést okozhat, és a kártyapárod támogatása nem garantált.
+	Setup guide of the VRAMShare project ({version})	A VRAMShare projekt telepítési útmutatója ({version})
+	Memory sharing between graphics cards (VRAMShare)	Memóriamegosztás a grafikus kártyák között (VRAMShare)
+	Apply Anyway	Alkalmazás mégis
+	Correct clock drift (changes clip speed)	Órajel-sodródás javítása (módosítja a klip sebességét)
+	{name}: offset {seconds} s, reliable match	{name}: eltolás {seconds} s, megbízható egyezés
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: eltolás {seconds} s, megbízhatatlan egyezés. Ellenőrizze, vagy használjon jelölőt vagy In pontot.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
+	Analyzing audio…	Hang elemzése…
+	Insert the selected words at the playhead	A kijelölt szavak beillesztése a lejátszófejnél
+	Overwrite with the selected words at the playhead	Felülírás a kijelölt szavakkal a lejátszófejnél
+	Show Source Transcript (Shift+Z)	Forrásátirat megjelenítése (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Az alklip egészben kerül be. A szavak kiválasztásához nyissa meg a fő klipet.
+	Transcribe clip	Klip átírása
+	Open a clip in the Source monitor to see its transcript.	Nyisson meg egy klipet a Forrás monitorban az átirata megtekintéséhez.
+	Copy Keyframes	Kulcskockák másolása
+	Paste Keyframes	Kulcskockák beillesztése
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importálva: {imported}, kihagyva: {skipped} (már megvan), elutasítva: {failed}
+	Changed by hand	Kézzel módosítva
+	Back to Template Value	Vissza a sablon értékére
+	Changed by hand: {count}	Kézzel módosítva: {count}
+	Update From Template	Frissítés a sablonból
+	Reset to Template Value	Visszaállítás a sablon értékére
+	Apply New Version	Új változat alkalmazása
+	Hand-changed values kept: {count}	Megtartott, kézzel módosított értékek: {count}
+	Track Plane	Sík követése
+	Track plane backward and apply	Sík követése visszafelé és alkalmazás
+	Track plane forward and apply	Sík követése előre és alkalmazás
+	Tracking {done}/{total}	Követés {done}/{total}
+	Plane applied	Sík alkalmazva
+	External source: {summary}	Külső forrás: {summary}
+	{provider}, revision {revision}, {file}	{provider}, {revision}. revízió, {file}
+	{provider}, revision {revision}	{provider}, {revision}. revízió
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Szavanként
+	Pop	Felugrás
+	No reveal	Nincs felfedés
+	Yellow badge	Sárga címke
+	White bubble	Fehér buborék
+	Outlined text	Körvonalas szöveg
+	In the center	Középen
+	Near the top	Felül
+	Near the bottom	Alul
+	Reveals and Stickers	Felfedések és matricák
+	Start on the beat	Indulás ütemre
+	Reveal Texts	Szövegek felfedése
+	Sticker text, e.g. NEW!	Matrica szövege, pl. ÚJ!
+	Add Sticker	Matrica hozzáadása
+	{count} texts revealed	{count} szöveg felfedve
+	Quick Clip Reveal	Gyors klip felfedése
+	Quick Clip Sticker	Gyors klip matricája
+	Render previews automatically when idle	Előnézetek automatikus renderelése tétlenségkor
+	Idle time before automatic rendering	Tétlenségi idő az automatikus renderelés előtt
+	Disk limit for automatic previews	Az automatikus előnézetek lemezkorlátja
+	live data	élő adat
+	Data Source…	Adatforrás…
+	Fill the selected graphic cue's properties from a CSV or JSON file	A kijelölt grafikus cue tulajdonságainak kitöltése CSV vagy JSON fájlból
+	Data row	Adatsor
+	Data files (*.csv *.json)	Adatfájlok (*.csv *.json)
+	Data Source	Adatforrás
+	A change of the file also changes the picture on air	A fájl változása az adásban lévő képet is megváltoztatja
+	Data file	Adatfájl
+	Only a graphic made from a template can take data.	Csak sablonból készült grafika fogadhat adatot.
+	Bind Graphic Data	Grafika adatkötése
+	Read Graphic Data	Grafika adatainak olvasása
+	Review Notes	Ellenőrzési megjegyzések
+	Add Review Note	Ellenőrzési megjegyzés hozzáadása
+	List Review Notes	Ellenőrzési megjegyzések listázása
+	Remove Review Note	Ellenőrzési megjegyzés eltávolítása
+	Write a note for this range…	Írj megjegyzést ehhez a tartományhoz…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nincs ellenőrzési megjegyzés. A megjegyzés a be- és kilépési pont közti tartományhoz, vagy a lejátszófejnél lévő képkockához tartozik.
+	Review notes are not saved with the project.	Az ellenőrzési megjegyzések nem mentődnek a projekttel.
+	{note} (changed since the note was made)	{note} (a megjegyzés óta megváltozott)
+	A file name cannot be used. Rename the file and try again.	A fájlnév nem használható. Nevezze át a fájlt, és próbálja újra.
+	A file or folder was not accepted. See the details.	Egy fájl vagy mappa nem fogadható el. Lásd a részleteket.
+	A limit was exceeded or something required is missing. See the details.	Egy korlát túllépve, vagy hiányzik valami szükséges. Lásd a részleteket.
+	A source file changed during the run. Nothing was written.	Egy forrásfájl megváltozott a futás közben. Semmi nem lett kiírva.
+	Add at least one input file.	Adjon hozzá legalább egy bemeneti fájlt.
+	Audio peaks	Hangcsúcsok
+	Black level limit	Feketeszint-határ
+	CFA4's own FFmpeg	A CFA4 saját FFmpeg-je
+	Canceled	Megszakítva
+	Check Installation	Telepítés ellenőrzése
+	Check the content	Tartalom ellenőrzése
+	Choose a work folder.	Válasszon munkamappát.
+	Choose an output file name.	Adja meg a kimeneti fájl nevét.
+	Contact sheet file name	Kontaktlap fájlja
+	Cut sensitivity	Vágási érzékenység
+	Cut tolerance (s)	Vágási tűrés (mp)
+	Deep analysis	Kiegészítő mérések
+	Delivery Check	Átadási ellenőrzés
+	Detect Black Borders	Fekete szegély keresése
+	EDL file name	EDL-fájl
+	Elapsed	Eltelt idő
+	Export ProRes	Exportálás ProRes formátumba
+	FFmpeg license	FFmpeg-licenc
+	FFmpeg or ffprobe was not found.	Az FFmpeg vagy az ffprobe nem található.
+	FFmpeg version	FFmpeg-verzió
+	Find Scenes	Jelenetkeresés
+	Find beats	Ütemek felismerése
+	Follow the center of motion	Mozgás követése
+	Frame-accurate cut	Képkockapontos vágás
+	Highlight ratio	Kiemelési arány
+	Ink-saving colors	Tintatakarékos színek
+	Input files:	Bemeneti fájlok:
+	Job Monitor	Feladatfigyelő
+	Keep the edit list	Szerkesztési lista megtartása
+	Largest file (MB)	Legnagyobb méret (MB)
+	List only	Csak listázás
+	Longest duration (s)	Leghosszabb időtartam (mp)
+	Longest scene (s)	Leghosszabb jelenet (mp)
+	Loudness range (LU)	Hangerőtartomány (LU)
+	Margin (s)	Ráhagyás (mp)
+	Measure only	Csak mérés
+	Media Operations	Médiaműveletek
+	Media inspection tool (ffprobe)	Médiavizsgáló eszköz (ffprobe)
+	Minimum confidence	Legkisebb megbízhatóság
+	Most cuts	Legtöbb vágás
+	Normalize Loudness	Hangerő-kiegyenlítés
+	Operation	Művelet
+	Operation:	Művelet:
+	Output file name:	Kimeneti fájl neve:
+	Platform	Közzétételi platform
+	Probe	Médiainformáció
+	Python version	Python-verzió
+	Quarterly review of the skill version	A médiaeszköz-verzió negyedéves felülvizsgálata
+	Rank by	Rangsorolás szempontja
+	Refused	Elutasítva
+	Round to (pixels)	Kerekítés (képpont)
+	Run	Futtatás
+	Sample rate (Hz)	Mintavételi frekvencia (Hz)
+	Sampled	Mintavételezett
+	Samples	Minták
+	Seconds to examine	Beolvasandó másodpercek
+	Segments (START-END, …)	Szakaszok (KEZDET-VÉG, …)
+	Sheet width (pixels)	Szélesség (px)
+	Shortest piece to keep (s)	Megtartandó legrövidebb darab (mp)
+	Shortest scene (s)	Legrövidebb jelenet (mp)
+	Shortest silence (s)	Legrövidebb csend (mp)
+	Shots	Snittek
+	Silence threshold (dB)	Csendküszöb (dB)
+	Skill folder	Médiaeszközök mappája
+	Skill scripts	Médiaeszközök szkriptjei
+	Skill version	Médiaeszközök verziója
+	Skip the loudness check	Hangerő-ellenőrzés kihagyása
+	Speech	Beszéd
+	Speech aware	Beszédérzékeny
+	Target duration (s)	Célhossz (mp)
+	Target loudness (LUFS)	Célhangerő (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Az eszköz válasza nem olvasható, vagy hiányzik a kimeneti fájl.
+	The installation has a problem.	A telepítésben hiba van.
+	The installation is ready.	A telepítés kész.
+	The list of operations is not available yet.	A műveletek listája még nem érhető el.
+	The operation did not complete.	A művelet nem fejeződött be.
+	The operation failed. The source files are unchanged.	A művelet nem sikerült. A forrásfájlok változatlanok.
+	The operation took too long and was stopped.	A művelet túl sokáig tartott, ezért leállt.
+	The operation used too much memory and was stopped.	A művelet túl sok memóriát használt, ezért leállt.
+	The operation was canceled. No output file was written.	A művelet megszakadt. Kimeneti fájl nem készült.
+	The operation “{op}” has no setting “{key}”.	A(z) „{op}” műveletnek nincs „{key}” beállítása.
+	The operation “{op}” is not available.	A(z) „{op}” művelet nem érhető el.
+	The request could not be read.	A kérést nem sikerült beolvasni.
+	The result did not pass the check. See the details.	Az eredmény nem felelt meg az ellenőrzésnek. Lásd a részleteket.
+	The setting “{key}” of “{op}” has an invalid value.	A(z) „{op}” művelet „{key}” beállításának értéke érvénytelen.
+	Tiles (columns x rows)	Csempék (oszlop x sor)
+	Time map file name	Időtérkép fájlja
+	True peak limit (dBTP)	Valódi csúcs határa (dBTP)
+	Variable frame rate guard	Változó képkockasebesség védelme
+	Waiting	Várakozik
+	Work folder:	Munkamappa:
+	“{value}” is not a valid number for “{name}”.	A(z) „{value}” nem érvényes szám a következőhöz: „{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: a gombot mozdulatlanul tartva nyomva tartás nélkül húzhat
+	Click Lock: click to drop, Esc to cancel	Click Lock: kattintson a lerakáshoz, Esc a megszakításhoz
+# CFA4-UNREAL PS-2 shot reference
+	Shot Reference…	Shot-hivatkozás…
+	Shot Reference	Shot-hivatkozás
+	Shot UUID (empty removes the reference):	A shot UUID-ja (üresen hagyva törli a hivatkozást):
+	Touch screen: detected	Érintőképernyő: észlelve
+	Touch screen: not detected	Érintőképernyő: nem észlelhető
+	Touchpad gestures: detected	Érintőpad-gesztusok: észlelve
+	Touchpad gestures: not detected	Érintőpad-gesztusok: nem észlelhetők
+	Analyze the motion of this clip now; click again to stop	A klip mozgásának elemzése most; újabb kattintás leállítja
+	Analyzing {done}/{total}	Elemzés {done}/{total}
+	Analysis stopped	Az elemzés leállítva
+	Cached analyses: {files} ({size})	Tárolt elemzések: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: csak a kép eltolódását követi. A leggyorsabb, a legkevesebb műtermékkel.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: a dőlést és a nagyítás elcsúszását is javítja.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: a kamera egészének fordulását javítja. A legtöbb kézi felvételhez jó.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: a képet meghajlítva a parallaxis-remegést is kiszedi. A leglassabb; hosszú, követhető felvétel kell hozzá.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Web delivery	Webes közzététel
+	Broadcast (EBU R 128)	Műsorszórás (EBU R 128)
+	Archive: FFV1 in Matroska	Archívum: FFV1 Matroskában
+	Archive: ProRes in QuickTime	Archívum: ProRes QuickTime-ban
+	Mezzanine	Köztes (mezzanine)
+	Blank (basic checks only)	Üres (csak alapellenőrzések)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Streamelésre és letöltésre szánt fájlok: hangerő, csúcsok, kép és hibátlan dekódolás.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Műsorszórási átadás az EBU R 128 szerint: -23 LUFS, valódi csúcs, képkocka-pontos hossz.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Veszteségmentes archívum: FFV1 Matroskában, legalább 10 bit, legalább 24 bites PCM hang.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archívum vagy master: ProRes 422 HQ vagy 4444 QuickTime-ban, PCM hang.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Munkamásolat a lépések között: ProRes vagy DNxHR, PCM hang, az emberi átnézés nem kötelező.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Csak megnyit, dekódol és képkockát számol: kiindulópont a saját határértékeidhez.
+	Not a valid value	Érvénytelen érték
+	from	-tól
+	to	-ig
+	Passes	Megfelel
+	Warns	Figyelmeztet
+	Needed when a warning band is set	Kötelező, ha figyelmeztető sáv van megadva
+	Needed when a warning list is set	Kötelező, ha figyelmeztető lista van megadva
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Nézd meg, másold le vagy módosítsd a profil határértékeit
+	Built-in	Beépített
+	Quality Check Profile	Minőségellenőrzési profil
+	Mandatory	Kötelező
+	Optional	Nem kötelező
+	Ignore	Mellőz
+	Forbid	Tilt
+	Require	Megkövetel
+	Warn	Figyelmeztet
+	Name (id)	Név (azonosító)
+	Human review	Emberi átnézés
+	Containers allowed	Megengedett konténerek
+	Video codecs	Videókodekek
+	Bit depth	Bitmélység
+	Chroma subsampling	Színfelbontás (chroma)
+	Alpha channel	Alfa-csatorna
+	Audio codecs	Hangkodekek
+	True peak at most (dBTP)	Valódi csúcs legfeljebb (dBTP)
+	Programme loudness (LUFS)	Műsor hangereje (LUFS)
+	A file with decode errors always fails.	A dekódolási hibás fájl mindig megbukik.
+	Frame count may differ by	A képkockaszám eltérhet legfeljebb
+	Duration may differ by (ms)	A hossz eltérhet legfeljebb (ms)
+	Audio and picture end apart by (ms)	A hang és a kép vége eltérhet legfeljebb (ms)
+	Streams the plan does not expect	A tervben nem szereplő adatfolyamok
+	Requirement	Követelmény
+	Passes from	Megfelel ettől
+	Passes to	Megfelel eddig
+	Warns outside	Figyelmeztet ezen kívül
+	Container and video	Konténer és videó
+	Checks	Ellenőrzések
+	Discard Changes	Változtatások elvetése
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Ez egy beépített profil. Adj neki saját nevet és mentsd el: a másolatot szabadon módosíthatod.
+	Your own profile. Saving it raises its version.	Saját profil. A mentés megemeli a verzióját.
+	Save as My Profile	Mentés saját profilként
+	Needed	Kötelező kitölteni
+	Some values are not valid; they are marked next to the field.	Néhány érték érvénytelen; a mező mellett jelöltük.
+	Saved.	Mentve.
+	Unknown	Ismeretlen
+	LUT Information	LUT adatai
+	Input Color Space	Bemeneti színtér
+	Output Color Space	Kimeneti színtér
+	LUT Type	LUT típusa
+	The LUT expects {lut}, but the clip signal is {signal}.	A LUT {lut} jelet vár, de a klip jele {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Kettős log-átalakítás: a klip már {space} logból van dekódolva.
+	Halation	Haláció (fényudvar)
+	Dither 8-bit output	Dithering a 8 bites kimeneten
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Csökkenti a sávosodást a sima átmenetekben; a 10 bites és HDR kimenetre nem hat
+	Media Index Status	A médiaindex állapota
+	Index Media	Média indexelése
+	Search Media	Média keresése
+	Monitor Assist	Monitorsegédek
+	Monitoring LUT	Monitorozó LUT
+	False Color	Hamis színek
+	Zebra Stripes	Zebracsíkok
+	Gamut and Clipping Warning	Gamut- és vágásjelzés
+	Assist Levels…	Segédnézetek küszöbei…
+	SDR levels (IRE)	SDR-küszöbök (IRE)
+	HDR levels (cd/m²)	HDR-küszöbök (cd/m²)
+	False color level {n}	Hamisszín-küszöb {n}
+	Zebra low	Alsó zebra
+	Zebra high	Felső zebra
+	The levels must ascend.	A küszöböknek növekvő sorrendben kell lenniük.
+	The monitoring LUT is no longer in the project.	A monitorozó LUT már nincs a projektben.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	A kernel észlelte
+	Kernel driver	Kernelmeghajtó
+	Reported by the hardware, not measured.	A hardver jelzi, nincs megmérve.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	A titkosított Interop kompozíció feliratai titkosítatlanok, mert az Interop feliratok nem titkosíthatók (ISDCF Doc 14)
+	Note on Picture	Megjegyzés a képre
+	Click or drag on the Program monitor	Kattints vagy húzz a Program monitoron
+	Write a note for this spot…	Írj megjegyzést ehhez a helyhez…
+	Save Grade as LUT…	Színkorrekció mentése LUT-ként…
+	Identity HaldCLUT…	Semleges HaldCLUT…
+	Import CDL…	CDL importálása…
+	Export CDL…	CDL exportálása…
+	Save the clip's color effects as a .cube or .clf LUT	A klip színeffektjeinek mentése .cube vagy .clf LUT-ként
+	LUT size	LUT mérete
+	not a per-pixel color effect	nem képpontonkénti színeffekt
+	masked effect	maszkolt effekt
+	keyframed: current frame value used	kulcskockás: az aktuális képkocka értéke került be
+	HSL Denoise	HSL zajszűrés
+	HSL Blur	HSL elmosás
+	HSL Show Mask	HSL maszk megjelenítése
+	{path}: grade saved as LUT	{path}: a színkorrekció LUT-ként mentve
+	Not in the LUT: {effect} ({reason})	Nincs benne a LUT-ban: {effect} ({reason})
+	ASC CDL correction	ASC CDL korrekció
+	LUT Library	LUT-könyvtár
+	User LUT folder	Saját LUT-mappa
+	Validate…	Ellenőrzés…
+	3D Asset Check	3D-eszköz ellenőrzése
+	Skeleton:	Csontváz:
+	Check results:	Az ellenőrzés eredménye:
+	Save Report…	Jelentés mentése…
+	Not verifiable	Nem ellenőrizhető
+	Check error	Ellenőrzési hiba
+	The report was saved.	A jelentés elmentve.
+	Bank {bank} of {banks}	{bank}. bank, összesen {banks}
+	This codec cannot go into the chosen container.	Ez a kodek nem tehető a kiválasztott konténerbe.
+	This container is not supported for copying.	Ez a konténer nem támogatott másoláshoz.
+	This cut point cannot be copied without re-encoding.	Ez a vágási pont újrakódolás nélkül nem másolható.
+	The settings do not match the source.	A beállítások nem egyeznek a forrással.
+	The source has invalid timestamps.	A forrás időbélyegei érvénytelenek.
+	This stream format cannot be copied unchanged.	Ez az adatfolyam-formátum nem másolható változtatás nélkül.
+	A bit-exact copy would need a change to the stream data.	A bitazonos másoláshoz módosítani kellene az adatfolyam adatait.
+	This change is not allowed in this copy mode.	Ez a változtatás ebben a másolási módban nem engedélyezett.
+	The bit-exact copy failed its check.	A bitazonos másolás nem ment át az ellenőrzésen.
+	The compatible copy failed its check.	A kompatibilis másolás nem ment át az ellenőrzésen.
+	The source file changed during the copy.	A forrásfájl megváltozott a másolás közben.
+	Reading or writing the file failed.	A fájl olvasása vagy írása nem sikerült.
+	Copy cancelled.	A másolás megszakítva.
+	The output file could not be written safely.	A kimeneti fájlt nem sikerült biztonságosan kiírni.
+	HFR Timecode	HFR időkód
+	HFR Timecode…	HFR időkód…
+	Frame count:	Képkockák száma:
+	Codeword:	Kódszó:
+	TLX Inspector	TLX-vizsgáló
+	TLX Inspector…	TLX-vizsgáló…
+	Inspect	Vizsgálat
+	Items:	Elemek:
+	Profiles:	Profilok:
+	MCA / MGA Labels	MCA / MGA Címkék
+	MCA / MGA Labels…	MCA / MGA Címkék…
+	Labels:	Címkék:
+	ST 2046-1 Safe Areas	ST 2046-1 Biztonsági területek
+	Safe Area Preset:	Biztonsági terület előbeállítása:
+	3-D Camera	3D kamera
+	Field of View	Látómező
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: a kamera valódi 3D-s útját követi, így a mélységet tartalmazó, mozgó kamerás felvételek természetesek maradnak. Olyan kamera kell hozzá, amely tényleg mozog; különben a Subspace Warp dolgozik.
 	Account ID	Fiókazonosító
 	Accounts and tokens	Fiókok és tokenek
 	Accounts and tokens…	Fiókok és tokenek…
@@ -6599,7 +7294,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No audit events recorded.	Nincs rögzített audit-esemény.
 	No stored account metadata.	Nincs tárolt fiók-metaadat.
 	Not installed	Nincs telepítve
-	Operation	Művelet
 	Outcome	Eredmény
 	Root hardening (secret-vault)	Root-keményítés (secret-vault)
 	Scopes	Hatókörök

@@ -12,10 +12,11 @@ through ``QMainWindow.resizeDocks``.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer
+from PySide6.QtCore import QChildEvent, QEvent, QObject, QPoint, QRect, Qt, QTimer
 from PySide6.QtGui import QColor, QKeyEvent, QMouseEvent, QPainter, QPaintEvent
 from PySide6.QtWidgets import QDockWidget, QTabBar, QWidget
 
@@ -100,6 +101,11 @@ def _union(leaves: list[Leaf]) -> QRect:
     return r
 
 
+def _rect_key(r: QRect) -> tuple[int, int, int, int]:
+    """``QRect.getRect()`` as a typed tuple (x, y, width, height)."""
+    return (r.x(), r.y(), r.width(), r.height())
+
+
 def layout_leaves(win: QMainWindow) -> list[Leaf]:
     """The visible docked panels (one per tab group, with the group's tab bar above it) and the
     central widget, in window coordinates."""
@@ -109,7 +115,7 @@ def layout_leaves(win: QMainWindow) -> list[Leaf]:
     central = win.centralWidget()
     if central is not None and central.isVisible() and central.width() > 0 and central.height() > 0:
         out.append(Leaf(QRect(central.mapTo(win, QPoint(0, 0)), central.size()), None))
-        seen.add(out[-1].rect.getRect())
+        seen.add(_rect_key(out[-1].rect))
     for dock in win.findChildren(QDockWidget):
         if (
             dock.parentWidget() is not win
@@ -120,9 +126,9 @@ def layout_leaves(win: QMainWindow) -> list[Leaf]:
         ):
             continue
         r = QRect(dock.mapTo(win, QPoint(0, 0)), dock.size())
-        if r.getRect() in seen or not inside.contains(r):
+        if _rect_key(r) in seen or not inside.contains(r):
             continue  # a tab of a group already in, or a tab Qt parked outside the window
-        seen.add(r.getRect())
+        seen.add(_rect_key(r))
         out.append(Leaf(r, dock))
     # a tab group's bar sits above its panel: it belongs to that panel's side of every split
     for bar in win.findChildren(QTabBar):
@@ -264,7 +270,7 @@ class DockGutters(QObject):
             QEvent.Type.Hide,
             QEvent.Type.ChildAdded,
         ):
-            if e.type() == QEvent.Type.ChildAdded and obj is self.win:
+            if e.type() == QEvent.Type.ChildAdded and obj is self.win and isinstance(e, QChildEvent):
                 child = e.child()
                 if isinstance(child, QDockWidget):
                     self.watch(child)
@@ -293,6 +299,9 @@ class DockGutters(QObject):
         if s is None or delta == 0:
             return
         ua, ub = _union(s.a), _union(s.b)
+        size: Callable[[QRect], int]
+        touches_a: Callable[[QRect], bool]
+        touches_b: Callable[[QRect], bool]
         if s.vertical:
             delta = max(-(ua.height() - MIN_SIDE), min(delta, ub.height() - MIN_SIDE))
             edge_a, edge_b = ua.bottom(), ub.top()
@@ -320,5 +329,7 @@ class DockGutters(QObject):
             want = delta
         if pick is not None and pick.dock is not None:
             self.win.resizeDocks([pick.dock], [size(pick.rect) + want], orient)
-            self.win.layout().activate()  # now, so the next step of a drag starts from it
+            layout = self.win.layout()
+            if layout is not None:
+                layout.activate()  # now, so the next step of a drag starts from it
         self.relayout()

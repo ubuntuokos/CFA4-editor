@@ -131,7 +131,7 @@ fn parse_video_name(name: &str) -> Option<(&str, i64, i64)> {
 }
 
 /// The parts of `[a, b)` not covered by the sorted, merged intervals `cov`.
-fn gaps(cov: &[(i64, i64)], a: i64, b: i64) -> Vec<(i64, i64)> {
+pub(crate) fn gaps(cov: &[(i64, i64)], a: i64, b: i64) -> Vec<(i64, i64)> {
     let mut out = Vec::new();
     let mut pos = a;
     for &(x, y) in cov {
@@ -238,6 +238,11 @@ impl PreviewStore {
                     let _ = std::fs::copy(&a, &b).map(|_| std::fs::remove_file(&a));
                 }
             }
+        }
+        if let Some(old) = &old
+            && !files.is_empty()
+        {
+            crate::auto_previews::move_manifest(old, &dir);
         }
         self.set_dir(Some(dir));
     }
@@ -608,10 +613,17 @@ fn in_out(s: &Session) -> Result<(ItemId, TimeRange)> {
 }
 
 /// One preview file to render: frames `off..off + len` of segment `seg` (from its start).
-struct Todo {
-    seg: Segment,
-    off: i64,
-    len: i64,
+pub(crate) struct Todo {
+    pub(crate) seg: Segment,
+    pub(crate) off: i64,
+    pub(crate) len: i64,
+}
+
+impl Todo {
+    /// The preview file this renders.
+    pub(crate) fn file_name(&self) -> String {
+        part_name(&self.seg.hash, self.off, self.len, self.seg.frames)
+    }
 }
 
 /// Start rendering previews as a background job. `{"wait": true}` renders synchronously.
@@ -641,15 +653,22 @@ pub fn render(s: &mut Session, mode: RenderMode, p: &Value) -> Result<Value> {
         s.toast("Nothing to render: previews are up to date");
         return Ok(json!({"job": null, "segments": 0}));
     }
+    let label = format!("Rendering {} preview segment{}", todo.len(), if todo.len() == 1 { "" } else { "s" });
+    let wait = p.get("wait").and_then(Value::as_bool).unwrap_or(false);
+    let nseg = todo.len();
+    let (id, frames) = launch(s, seq, rate, dir, todo, label, wait, false)?;
+    Ok(json!({"job": id, "segments": nseg, "frames": frames}))
+}
+
+/// Render `todo` as one preview job; `low`: behind everything else in the task queue. Returns the
+/// job id and the number of frames.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn launch(s: &mut Session, seq: ItemId, rate: FrameRate, dir: PathBuf, todo: Vec<Todo>, label: String, wait: bool, low: bool) -> Result<(u64, i64)> {
+    let store = s.previews.clone();
     std::fs::create_dir_all(&dir).map_err(|e| EngineError::Other(format!("preview folder {}: {e}", dir.display())))?;
     let frames: i64 = todo.iter().map(|t| t.len).fold(0, i64::saturating_add);
     let id = s.jobs.len() as u64 + 1;
-    let job = crate::Job {
-        id,
-        label: format!("Rendering {} preview segment{}", todo.len(), if todo.len() == 1 { "" } else { "s" }),
-        progress: Default::default(),
-        result: Default::default(),
-    };
+    let job = crate::Job { id, label, progress: Default::default(), result: Default::default() };
     job.progress.total.store(frames.max(1) as u64, Ordering::Relaxed);
     let project = s.project.clone();
     // Previews are cached by content and reused with proxies on or off: always full resolution.
@@ -722,13 +741,13 @@ pub fn render(s: &mut Session, mode: RenderMode, p: &Value) -> Result<Value> {
     };
     let run = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), run);
     s.jobs.push(job);
-    let wait = p.get("wait").and_then(Value::as_bool).unwrap_or(false);
     if wait || cfg!(target_arch = "wasm32") {
         run();
     } else {
-        crate::background::start(s, id, crate::background::Need::background(1024, 2), "cfa4-render-previews", run)?;
+        let need = crate::background::Need { low, ..crate::background::Need::background(1024, 2) };
+        crate::background::start(s, id, need, "cfa4-render-previews", run)?;
     }
-    Ok(json!({"job": id, "segments": nseg, "frames": frames}))
+    Ok((id, frames))
 }
 
 /// Render Audio: mix the audio segments in In/Out (or the whole sequence) to float WAV previews.

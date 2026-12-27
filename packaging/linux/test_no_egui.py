@@ -58,7 +58,7 @@ class NoEguiInPackagesTests(unittest.TestCase):
             self.assertNotRegex(manifest, r"build [^\n]*-p cfa4(\s|$)", name)
         source = (HERE / "flatpak" / f"{APP_ID}.yml").read_text()
         self.assertIn("install -Dm755 packaging/linux/cfa4-qt /app/bin/cfa4\n", source)
-        self.assertIn("cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper,cfa4-cli/face\n", source)
+        self.assertIn("cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero\n", source)
 
 
 if __name__ == "__main__":
