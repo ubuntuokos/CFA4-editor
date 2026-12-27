@@ -484,6 +484,19 @@ pub fn frame() -> Result<(Value, Vec<u8>), String> {
 mod tests {
     use super::*;
 
+    fn wait_status(what: &str, mut pred: impl FnMut(&Value) -> bool) -> Value {
+        let until = std::time::Instant::now() + std::time::Duration::from_secs(10);
+        loop {
+            let st = status();
+            if pred(&st) {
+                return st;
+            }
+            assert_ne!(st["state"], "failed", "host failed while waiting for {what}: {st}");
+            assert!(std::time::Instant::now() < until, "timed out waiting for {what}: {st}");
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+    }
+
     #[test]
     fn hostile_parameters_are_errors() {
         for p in [
@@ -524,7 +537,7 @@ mod tests {
         assert_eq!((meta["w"].as_u64(), meta["h"].as_u64(), meta["format"].as_str()), (Some(64), Some(36), Some("rgba8")));
         assert_eq!(bytes.len(), 64 * 36 * 4);
         assert!(bytes.chunks_exact(4).all(|p| p == [0, 0, 0, 255]));
-        assert_eq!(status()["state"], "running");
+        wait_status("host state running", |st| st["state"] == "running");
         assert_eq!(stop()["state"], "stopped");
         assert!(frame().is_err());
     }
@@ -560,8 +573,7 @@ mod tests {
         };
         upkeep(&mut s);
         wait_rgba([255, 0, 0, 255], 60, 30);
-        let st = status();
-        assert_eq!(st["sceneLayers"], 2, "{st}");
+        let st = wait_status("sceneLayers == 2", |st| st["sceneLayers"] == 2);
         assert_eq!(st["sceneProblems"][0]["error"].as_str().map(|e| e.contains("cfa4.png")), Some(true), "{st}");
         let dir = SYNC.with(|y| y.borrow().dir.clone()).expect("layer directory");
         assert_eq!(std::fs::read_dir(&dir).expect("dir").count(), 1, "one picture file: the text");

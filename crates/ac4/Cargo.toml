@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-ac4"
+description = "Pure-Rust AC-4 (ETSI TS 103 190) decoder: table of contents, audio spectral frontend, stereo processing, IMDCT"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-bitstream = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+cfa4-testkit = { workspace = true }

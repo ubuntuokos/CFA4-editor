@@ -153,6 +153,8 @@ pub struct Pipeline {
     /// An SDR export to a coder deeper than 8 bits ([`Pipeline::with_deep_sdr`]): each frame
     /// also comes as R'G'B' floats, so 10 / 12-bit sources are not cut to 8 bits on the way.
     pub deep_sdr: bool,
+    /// Dither the RGBA8 picture ([`ExportSettings::dither`], 8-bit SDR output only).
+    dither: bool,
     /// Keep straight alpha in the RGBA8 output instead of flattening over black.
     alpha: bool,
     out_tf: Option<cfa4_color::OutputTransform>,
@@ -265,6 +267,7 @@ impl Pipeline {
             opts,
             hdr_out,
             deep_sdr: false,
+            dither: settings.dither && !hdr_out && settings.codes_8_bit(),
             alpha: settings.keeps_alpha(),
             out_tf,
             effects,
@@ -281,7 +284,8 @@ impl Pipeline {
     /// With `on` (and not HDR), [`Pipeline::frame`] also gives each SDR frame as R'G'B' floats
     /// (CFA4-PROCODEC-002 1b): for coders deeper than 8 bits.
     pub fn with_deep_sdr(mut self, on: bool) -> Self {
-        self.deep_sdr = on && !self.hdr_out;
+        // a dithered export is 8-bit: its coder takes the dithered RGBA8, not the floats
+        self.deep_sdr = on && !self.hdr_out && !self.dither;
         self
     }
 
@@ -374,7 +378,13 @@ impl Pipeline {
             cfa4_frame::pool::recycle_f32(img.px);
             return (Vec::new(), out);
         }
-        let mut rgba = if self.alpha { img.to_rgba8() } else { img.over_black_rgba8() };
+        let mut rgba = if self.dither {
+            dithered_rgba8(&img, self.alpha)
+        } else if self.alpha {
+            img.to_rgba8()
+        } else {
+            img.over_black_rgba8()
+        };
         let mut float = if self.deep_sdr { sdr_float(&img, self.alpha) } else { Vec::new() };
         // the float image is not needed any more: its buffer serves the next frame's layers
         cfa4_frame::pool::recycle_f32(img.px);
@@ -657,6 +667,49 @@ pub(crate) fn sdr_float(img: &Image, straight: bool) -> Vec<f32> {
             for c in 0..3 {
                 o[c] = cfa4_color::linear_to_srgb((p[c] * k).clamp(0.0, 1.0));
             }
+        }
+    });
+    out
+}
+
+/// Thresholds of the 8 × 8 ordered (Bayer) dither matrix.
+const BAYER8: [[u8; 8]; 8] = [
+    [0, 32, 8, 40, 2, 34, 10, 42],
+    [48, 16, 56, 24, 50, 18, 58, 26],
+    [12, 44, 4, 36, 14, 46, 6, 38],
+    [60, 28, 52, 20, 62, 30, 54, 22],
+    [3, 35, 11, 43, 1, 33, 9, 41],
+    [51, 19, 59, 27, 49, 17, 57, 25],
+    [15, 47, 7, 39, 13, 45, 5, 37],
+    [63, 31, 55, 23, 61, 29, 53, 21],
+];
+
+/// [`Image::to_rgba8`] (`straight`) or [`Image::over_black_rgba8`] with ordered dithering: the
+/// encoded value is moved by less than half a code before it is rounded, so a value between two
+/// codes becomes a mix of them in proportion, while an exact code (black, white, an untouched
+/// 8-bit source) stays as it is. The pattern depends only on the pixel's position, so it is the
+/// same in every frame and every run; one threshold for R, G and B keeps grey neutral. Alpha is
+/// not dithered.
+pub(crate) fn dithered_rgba8(img: &Image, straight: bool) -> Vec<u8> {
+    let mut out = vec![0u8; img.w * img.h * 4];
+    if img.w == 0 {
+        return out;
+    }
+    out.par_chunks_mut(img.w * 4).zip(img.px.par_chunks(img.w * 4)).enumerate().for_each(|(y, (o, s))| {
+        let row = &BAYER8[y % 8];
+        for ((o, p), m) in o.as_chunks_mut::<4>().0.iter_mut().zip(s.as_chunks::<4>().0).zip(row.iter().cycle()) {
+            let a = p[3].clamp(0.0, 1.0);
+            if straight && a <= 0.0 {
+                continue;
+            }
+            let k = if straight { 1.0 / a } else { 1.0 };
+            let t = (f32::from(*m) + 0.5) / 64.0;
+            for c in 0..3 {
+                // t is in (0, 1): truncating v + t rounds v up for the share of pixels its
+                // fraction asks for (NaN becomes 0)
+                o[c] = (cfa4_color::linear_to_srgb((p[c] * k).clamp(0.0, 1.0)) * 255.0 + t).min(255.0) as u8;
+            }
+            o[3] = if straight { (a * 255.0 + 0.5) as u8 } else { 255 };
         }
     });
     out

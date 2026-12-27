@@ -19,6 +19,9 @@ pub struct FxCtx<'a> {
     pub t: Tick,
     /// Working-image pixels per full-resolution clip pixel.
     pub px_scale: f32,
+    /// [`px_scale`](Self::px_scale) without the cap on effect sizes: mask outlines are placed in the
+    /// working image by the true ratio, however far the stored width is off the decoded one.
+    pub mask_scale: f32,
     /// Seconds since the clip start (for animated generators such as Noise/Strobe).
     pub seconds: f64,
     /// Formatted sequence timecode (for the Timecode effect).
@@ -259,6 +262,33 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                 let off = hgt * (along / wid * std::f64::consts::TAU - phase).sin();
                 (x - uy * off, y + ux * off)
             });
+        }
+        "lens_distortion" if choice(e, "model") == 1 => {
+            // calibration-based Brown-Conrady model (D-4); the default "Artistic" model below is untouched
+            let m = crate::vfx::brown_conrady::BrownConrady::new(
+                f(e, "k1", cx) as f64,
+                f(e, "k2", cx) as f64,
+                f(e, "k3", cx) as f64,
+                f(e, "p1", cx) as f64,
+                f(e, "p2", cx) as f64,
+            );
+            if !m.is_identity() {
+                let mut c = point(e, "principal_point", cx, img);
+                if !(c.x.is_finite() && c.y.is_finite()) {
+                    c = Vec2::new(img.w as f64 / 2.0, img.h as f64 / 2.0);
+                }
+                let focal = f(e, "focal", cx) as f64 * cx.px_scale as f64;
+                // 0 (or hostile) = the frame width, a normal-lens default
+                let focal = if focal.is_finite() && focal >= 1.0 { focal } else { img.w as f64 };
+                let distort = choice(e, "direction") == 1;
+                warp_opt(img, |x, y| {
+                    let (nx, ny) = ((x - c.x) / focal, (y - c.y) / focal);
+                    // Undistort: the output is straight, so read the plate where the lens put the point.
+                    // Distort: the output is the lens image, so find the straight point behind it.
+                    let (sx, sy) = if distort { m.undistort(nx, ny)? } else { m.distort(nx, ny) };
+                    Some((c.x + sx * focal, c.y + sy * focal))
+                });
+            }
         }
         "lens_distortion" => {
             let k = f(e, "curvature", cx) as f64 / 100.0;
@@ -1848,6 +1878,7 @@ mod tests {
         FxCtx {
             t: Tick::ZERO,
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "00:00:01:00",
             clip_name: "x",
@@ -2444,6 +2475,7 @@ mod lumetri_cpu_parity_tests {
         let cx = FxCtx {
             t: Tick::ZERO,
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "",
             clip_name: "",
@@ -2484,6 +2516,7 @@ mod lumetri_cpu_parity_tests {
         let cx = FxCtx {
             t: Tick::ZERO,
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "",
             clip_name: "",

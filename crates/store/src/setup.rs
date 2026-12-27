@@ -24,10 +24,10 @@ pub const MAP_NAME: &str = "cfa4map";
 const SOCKET_DIR: &str = "/var/run/postgresql";
 
 /// Schemas from the plan's map (§4.2). PG-1 creates the roles only; other phases own the DDL.
-const SCHEMAS: &[&str] = &["backlot", "cfa4_audit", "cfa4_files", "tasks", "ai", "cache", "mi", "registry", "train", "cfa4_store", "plan"];
+const SCHEMAS: &[&str] = &["backlot", "cfa4_audit", "cfa4_files", "tasks", "ai", "cache", "mi", "registry", "train", "cfa4_store", "plan", "story"];
 
 /// Owners that create objects from this crate's migrations, so they need CREATE on the database.
-const MIGRATE_SCHEMAS: &[&str] = &["tasks", "ai", "cache", "mi", "cfa4_store", "plan"];
+const MIGRATE_SCHEMAS: &[&str] = &["tasks", "ai", "cache", "mi", "cfa4_store", "plan", "story"];
 
 pub struct SetupOptions {
     /// Config home. The file is `<config_dir>/cfa4/db.toml`.
@@ -293,23 +293,27 @@ fn ensure_roles(port: u16) -> Result<bool, SetupError> {
             changed = true;
         }
     }
-    if ensure_vector_extension(port)? {
-        changed = true;
+    // pgvector for the embeddings; unaccent for the accent-insensitive word search (`mi.hu`)
+    for extension in ["vector", "unaccent"] {
+        if ensure_extension(port, extension)? {
+            changed = true;
+        }
     }
     Ok(changed)
 }
 
-/// `CREATE EXTENSION vector` when the system package is there and the extension is not yet.
-fn ensure_vector_extension(port: u16) -> Result<bool, SetupError> {
-    let available = psql(port, "SELECT count(*) FROM pg_available_extensions WHERE name = 'vector'")?;
+/// `CREATE EXTENSION <name>` when the system package is there and the extension is not yet.
+fn ensure_extension(port: u16, name: &str) -> Result<bool, SetupError> {
+    let name = checked_ident(name)?;
+    let available = psql(port, &format!("SELECT count(*) FROM pg_available_extensions WHERE name = '{name}'"))?;
     if available != "1" {
         return Ok(false);
     }
-    let have = psql_in(port, DATABASE, "SELECT count(*) FROM pg_extension WHERE extname = 'vector'")?;
+    let have = psql_in(port, DATABASE, &format!("SELECT count(*) FROM pg_extension WHERE extname = '{name}'"))?;
     if have == "1" {
         return Ok(false);
     }
-    psql_in(port, DATABASE, "CREATE EXTENSION IF NOT EXISTS vector SCHEMA public")?;
+    psql_in(port, DATABASE, &format!("CREATE EXTENSION IF NOT EXISTS {name} SCHEMA public"))?;
     Ok(true)
 }
 

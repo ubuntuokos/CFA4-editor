@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# OpenVDB worker. Host crate is GPL-3.0-or-later; the worker README records Apache-2.0 for OpenVDB.
+
+schema_version = "cfa4.adapter/v1"
+adapter_id = "worker.vdb"
+display_name = "OpenVDB worker"
+kind = "IsolatedWorker"
+version = "0.10.0"
+worker_protocol = 3
+sandbox_profile = "pluginHost"
+fallback_priority = 52
+network = "none"
+notes = "OpenVDB stays in the worker process. Host: crates/vdb."
+
+[[capabilities]]
+id = "volume.inspect.vdb"
+version = 1
+
+[license]
+spdx = "GPL-3.0-or-later"
+gpl3_compat = "Compatible"
+
+[entrypoint]
+binary = "cfa4-vdb-worker"
+host_crate = "cfa4-vdb"
+env_override = "CFA4_VDB_WORKER"
+
+[resource_profile]
+cpu_threads_max = 8
+ram_mib_max = 4096
+gpu = "none"
+vram_mib_min = 0
+npu = "none"
+
+[provenance]
+source = "workers/vdb"
+source_revision = "workspace"
+build = "optional-cmake"
+sha256 = ""
+
+[platform]
+os = "ubuntu-26.04"
+arch = "x86_64"

@@ -90,7 +90,7 @@ pub(crate) struct VideoRange<'a> {
 
 /// The output container must carry the codec: WebM only takes AV1 video (of the codecs Smart Cut
 /// copies), and Opus / Vorbis audio.
-fn output_doc_type(codec: Codec, output: Container) -> Option<&'static str> {
+pub(crate) fn output_doc_type(codec: Codec, output: Container) -> Option<&'static str> {
     match (output, codec) {
         (Container::Matroska, Codec::H264 | Codec::Hevc | Codec::Av1 | Codec::Mpeg2Video) => Some("matroska"),
         (Container::WebM, Codec::Av1) => Some("webm"),
@@ -278,7 +278,7 @@ fn check_bitstream(codec: AudioCodec, track_id: u32, packets: &[Vec<u8>]) -> Res
 }
 
 /// The output track description of a source track: its codec, `CodecPrivate` and properties.
-fn spec(t: &Track) -> TrackSpec {
+pub(crate) fn spec(t: &Track) -> TrackSpec {
     let mut s = TrackSpec::new(t.kind, t.codec_id.clone());
     s.codec_private = t.codec_private.clone();
     s.default_duration_ns = t.default_duration_ns;

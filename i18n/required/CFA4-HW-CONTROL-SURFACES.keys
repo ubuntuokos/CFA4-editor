@@ -1,0 +1,13 @@
+# Required interface strings of CFA4-HW-CONTROL-SURFACES-001 (Controller Devices page, Qt side; plan 8.2).
+# One American-English source string per line (\n, \t and \\ escapes as in the catalogs). Every key listed
+# here must have an entry in ALL 32 full catalogs (i18n/<code>.tsv) - no partial translation
+# (owner decision 2026-12-19). Each PR adds its own lines, in the PR that introduces the text;
+# do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
+Connected devices
+What to do
+Device access
+Deck access (udev rule)
+The devices CFA4 reads now. A device that does not work shows what happened and what to do.
+The device list could not be read: {error}
+The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.
+The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.

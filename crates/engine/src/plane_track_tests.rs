@@ -39,8 +39,8 @@ fn a_plane_inside_the_moving_disc_is_followed_through_its_motion() {
 fn hostile_plane_parameters_are_errors_not_panics() {
     let (mut s, _) = tracking_session();
     let good = square_at(10.0, 40.0);
+    // (no `corners` at all is valid: the middle of the picture, see the test below)
     let bad: Vec<Value> = vec![
-        json!({}),
         json!({"corners": 5}),
         json!({"corners": [[0, 0], [10, 0], [10, 10]]}),
         json!({"corners": [[0, 0], [10, 0], [10, 10], [0, "x"]]}),
@@ -74,5 +74,21 @@ fn a_plane_on_the_still_background_stays_where_it_is() {
         for (g, w) in f["corners"].as_array().unwrap().iter().zip([[240.0, 20.0], [300.0, 20.0], [300.0, 70.0], [240.0, 70.0]]) {
             assert!((g[0].as_f64().unwrap() - w[0]).abs() < 0.5 && (g[1].as_f64().unwrap() - w[1]).abs() < 0.5, "{g} vs {w:?}");
         }
+    }
+}
+
+/// Without `corners` the middle half of the picture is followed (the Qt buttons of the Motion
+/// effect have no outline to give); a bad `corners` value is still an error, not the default.
+#[test]
+fn without_corners_the_middle_of_the_picture_is_followed() {
+    let (mut s, _) = tracking_session();
+    let r = s.execute("tracking.plane", json!({"frame": 0, "frames": 2, "wait": true})).unwrap();
+    let job = r["job"].as_u64().unwrap();
+    let got = s.execute("tracking.planeResult", json!({"job": job})).unwrap();
+    let first = got["frames"][0]["corners"].as_array().unwrap().clone();
+    assert_eq!(first, vec![json!([80.0, 60.0]), json!([240.0, 60.0]), json!([240.0, 180.0]), json!([80.0, 180.0])]);
+    // an explicit but wrong value is refused, never replaced by the default
+    for bad in [json!(5), json!([[0, 0], [10, 0], [10, 10]]), json!("x")] {
+        assert!(s.execute("tracking.plane", json!({"corners": bad, "frame": 0, "frames": 2, "wait": true})).is_err());
     }
 }

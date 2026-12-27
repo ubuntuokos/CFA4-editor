@@ -30,9 +30,9 @@ import warnings
 from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Protocol
 
-from PySide6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, QObject, QPoint, QPointF, QRect, Qt
+from PySide6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, QObject, QPoint, QPointF, QRect, QSettings, Qt
 from PySide6.QtGui import QKeyEvent, QKeySequence, QWheelEvent
 from PySide6.QtNetwork import QHostAddress, QTcpServer, QTcpSocket
 from PySide6.QtTest import QTest
@@ -40,6 +40,7 @@ from PySide6.QtWidgets import (
     QAbstractButton,
     QApplication,
     QComboBox,
+    QDialog,
     QDialogButtonBox,
     QDockWidget,
     QDoubleSpinBox,
@@ -56,11 +57,11 @@ from .panels.monitor_view import RESOLUTIONS, MonitorView
 from .panels.preset_manager import PresetManager
 from .panels.quick_export import quick_presets
 from .panels.template_dialogs import ExportTemplateDialog, ReplaceFontsDialog
-from .panels.timeline import HEADER_W, RULER_H, THUMBNAIL_MODES
+from .panels.timeline import HEADER_W, RULER_H, THUMBNAIL_MODES, z
 from .panels.tools import TOOLS
 
 # egui's ThemeKind::from_name → the appearance.colorTheme preference it sets
-THEME_NAMES = {"dark": "darkest", "darkest": "darkest", "medium": "dark", "grey": "dark", "gray": "dark", "light": "light"}
+THEME_NAMES = {"dark": "darkest", "darkest": "darkest", "medium": "dark", "grey": "dark", "gray": "dark", "light": "light", "cfa4": "cfa4"}
 
 
 def tool_by_name(name: Any) -> str | None:
@@ -68,12 +69,24 @@ def tool_by_name(name: Any) -> str | None:
     or the word "tool" (``razor``, ``Razor Tool``, ``track_select_forward``)."""
     if not isinstance(name, str):
         return None
-    fold = lambda s: s.lower().replace(" ", "").replace("_", "").replace("-", "").replace("tool", "")
+
+    def fold(s: str) -> str:
+        return s.lower().replace(" ", "").replace("_", "").replace("-", "").replace("tool", "")
+
     key = fold(name)
     return next((t.id for t in TOOLS.values() if fold(t.id) == key or fold(t.label) == key), None)
 
 if TYPE_CHECKING:
     from .main_window import MainWindow
+    from .panels.export import ExportDialog
+
+
+
+class _SettingsPanel(Protocol):
+    """A panel that reads its saved state from the window's QSettings."""
+
+    def attach_settings(self, settings: QSettings) -> None: ...
+
 
 MAX_LINE = 4 << 20
 MAX_CONNECTIONS = 16
@@ -249,7 +262,10 @@ def set_dialog_field(dialog: Any, name: str, value: Any) -> None:
     elif isinstance(w, (QSpinBox, QDoubleSpinBox)):
         if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value):
             raise ControlError(f"{name} takes a number")
-        w.setValue(int(value) if isinstance(w, QSpinBox) else float(value))
+        if isinstance(w, QSpinBox):
+            w.setValue(int(value))
+        else:
+            w.setValue(float(value))
     else:
         raise ControlError(f"{name} cannot be set")
 
@@ -779,9 +795,10 @@ class ControlServer(QObject):
         if not isinstance(name, str) or not name or len(name) > 64:
             raise ControlError("key must be a key name such as Ctrl+K or Space")
         seq = QKeySequence(name.replace("Cmd+", "Ctrl+"))
-        if seq.count() != 1 or not seq.toString() or seq[0].key() == Qt.Key.Key_unknown:
+        # QKeySequence[i] is a QKeyCombination at run time; PySide6's stubs lack ``__getitem__``
+        if seq.count() != 1 or not seq.toString() or seq[0].key() == Qt.Key.Key_unknown:  # type: ignore[index]
             raise ControlError(f"unknown key {name!r}")
-        combo = seq[0]
+        combo = seq[0]  # type: ignore[index]
         target = self._keyboard_target()
         if QApplication.activeWindow() is not target.window():
             # as egui's, the channel's keys reach the window without the native keyboard focus (a
@@ -806,7 +823,7 @@ class ControlServer(QObject):
         if theme_name is not None:
             pref = THEME_NAMES.get(theme_name.lower()) if isinstance(theme_name, str) else None
             if pref is None:
-                raise ControlError("unknown theme (dark, medium, light)")
+                raise ControlError("unknown theme (dark, medium, light, cfa4)")
             win.set_theme(pref)
         res = p.get("playbackRes")
         if res is not None:
@@ -822,6 +839,9 @@ class ControlServer(QObject):
         safe = p.get("safeMargins")
         if isinstance(safe, bool):
             win.monitor.set_view(safe_margins=safe)
+        st2046 = p.get("st2046SafeAreas")
+        if isinstance(st2046, bool):
+            win.monitor.set_view(st2046_safe=st2046)
         mode = p.get("mode")
         if mode is not None:
             if not isinstance(mode, str):
@@ -863,7 +883,7 @@ class ControlServer(QObject):
                 shown = dialog is not None and dialog.isVisible() and dialog.ready
             except RuntimeError:  # closed and deleted
                 shown = False
-            if not shown:
+            if not shown or dialog is None:
                 raise ControlError("the Settings dialog is not open")
             try:
                 dialog.patch(p["settings"])
@@ -902,7 +922,8 @@ class ControlServer(QObject):
                 canvas.zoom_to_fit()
             heights = {k: _number(tl, f"{k}TrackHeight", 1, 10_000) for k in ("video", "audio") if f"{k}TrackHeight" in tl}
             if heights:
-                canvas.set_track_heights(heights.get("video"), heights.get("audio"))
+                video_h, audio_h = heights.get("video"), heights.get("audio")
+                canvas.set_track_heights(None if video_h is None else int(video_h), None if audio_h is None else int(audio_h))
             if "split" in tl:
                 canvas.set_split(_number(tl, "split", 0.1, 0.9))
             if "vScroll" in tl or "aScroll" in tl:
@@ -939,7 +960,7 @@ class ControlServer(QObject):
             "export": self.export_state(),
         }
 
-    def _template_dialog(self, cls: type) -> Any:
+    def _template_dialog(self, cls: type[QDialog]) -> Any:
         dialog = self.window.template_dialog
         try:
             return dialog if isinstance(dialog, cls) and dialog.isVisible() else None
@@ -989,7 +1010,7 @@ class ControlServer(QObject):
         return {
             "scopes": {_camel(k): v for k, v in asdict(win.scopes.view.st).items()},
             "timecode": {"rows": [dict(r) for r in tc.rows], "showName": tc.show_name},
-            "reference": {"ganged": ref.ganged, "time": ref.time, "display": ref.display.currentData(), "scopes": list(ref.scope_kinds)},
+            "reference": {"ganged": ref.ganged, "time": ref.time, "display": ref.display.currentData(), "scopes": list(ref.scope_kinds), "assist": ref.assist},
             "progress": {"showFinished": win.progress.finished.isChecked()},
             "events": win.events.state(),
             "inspectorSource": win.inspector_source,
@@ -1031,7 +1052,7 @@ class ControlServer(QObject):
         # the panels load their saved settings with validation: write the merged state, reload, and
         # put the old one back when a value did not stick
         stored = {"scopes": "panels/scopes", "timecode": "panels/timecode", "reference": "panels/reference"}
-        panels = {"scopes": win.scopes, "timecode": win.timecode_panel, "reference": win.reference}
+        panels: dict[str, _SettingsPanel] = {"scopes": win.scopes, "timecode": win.timecode_panel, "reference": win.reference}
         settings = win.settings
         for k, key in stored.items():
             if k not in patch:
@@ -1154,6 +1175,8 @@ class ControlServer(QObject):
         if unknown:
             raise ControlError(f"export: no field {unknown[0]!r} (known: {', '.join(cur)})")
         d = self.window.export_dialog
+        if d is None:
+            raise ControlError("export: the Export window is not open")
         combos = {"preset": d.preset, "format": d.format, "range": d.range}
         for f, box in combos.items():
             if f in patch and box.findData(patch[f]) < 0:
@@ -1200,11 +1223,10 @@ class ControlServer(QObject):
         if isinstance(settings, dict) and settings:
             d.set_agent_settings(settings)
         if "manager" in patch:
-            self._set_manager(manager)
+            self._set_manager(d, manager)
 
-    def _set_manager(self, fields: dict[str, Any] | None) -> None:
+    def _set_manager(self, d: ExportDialog, fields: dict[str, Any] | None) -> None:
         """The Preset Manager: null closes it, fields open it (on the current preset) and fill it."""
-        d = self.window.export_dialog
         m = d.preset_manager
         try:
             shown = m is not None and m.isVisible()
@@ -1217,7 +1239,10 @@ class ControlServer(QObject):
         if not shown:
             d.open_preset_manager()
         names = [str(p.get("name")) for p in d.presets if isinstance(p, dict)]
-        d.preset_manager.set_state(fields, names)
+        m = d.preset_manager
+        if m is None:
+            raise ControlError("export.manager: the Preset Manager did not open")
+        m.set_state(fields, names)
 
     # ----- timeline hit-testing (egui's ``timeline::hit_json`` / ``locate``) -----
     def _canvas_point(self, p: dict[str, Any]) -> QPoint:
@@ -1235,18 +1260,18 @@ class ControlServer(QObject):
         if not canvas.sequence or not canvas.rect().contains(pos):
             return {"hit": "none"}
         t = canvas.time_at(pos.x())
-        if pos.y() < RULER_H and pos.x() >= HEADER_W:
+        if pos.y() < z(RULER_H) and pos.x() >= z(HEADER_W):
             return {"hit": "ruler", "time": t}
         tool = canvas.tool
         if tool in ("selection", "pen"):
             line = canvas.volume_line_at(pos)
             if line is not None:
-                row, clip, _r = line
-                return {"hit": "clip", "track": row.track_id, "clip": clip.get("clip"), "edge": None, "kind": "volume", "time": t}
+                line_row, line_clip, _r = line
+                return {"hit": "clip", "track": line_row.track_id, "clip": line_clip.get("clip"), "edge": None, "kind": "volume", "time": t}
         th = canvas.transition_hit(pos)
         if th is not None:
-            row, x, edge = th
-            return {"hit": "transition", "track": row.track_id, "transition": x.get("id"), "edge": EDGE_NAMES.get(edge)}
+            th_row, x, th_edge = th
+            return {"hit": "transition", "track": th_row.track_id, "transition": x.get("id"), "edge": EDGE_NAMES.get(th_edge)}
         row, clip, edge = canvas.hit(pos)
         if row is None:
             return {"hit": "none"}
@@ -1336,6 +1361,8 @@ def name_standard_buttons(dialog: QWidget) -> None:
             if role == QDialogButtonBox.StandardButton.NoButton:
                 continue
             key = role.name  # Ok, Cancel, RestoreDefaults, …
+            if not key:
+                continue
             button.setObjectName(f"{prefix}.{key[0].lower()}{key[1:]}")
 
 

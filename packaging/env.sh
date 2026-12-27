@@ -60,6 +60,8 @@ copy_docs() {
   for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE NOTICE COPYRIGHT ATTRIBUTION.md; do
     if [ -f "$ROOT/$f" ]; then cp "$ROOT/$f" "$dest/"; fi
   done
+  # MIT licence text of the ported line-art maths (crates/lineart; NOTICE).
+  if [ -f "$ROOT/crates/lineart/LICENSE-line-art-animation" ]; then cp "$ROOT/crates/lineart/LICENSE-line-art-animation" "$dest/LICENSE-line-art-animation"; fi
   # Licence texts of the fonts bundled from assets/fonts (OFL-1.1, see ATTRIBUTION.md).
   for f in "$ROOT"/assets/fonts/OFL-*.txt; do
     if [ -f "$f" ]; then cp "$f" "$dest/"; fi
@@ -67,7 +69,7 @@ copy_docs() {
   # The CFA4 logo and icons ship with their own (non-GPL) terms.
   if [ -f "$ROOT/assets/cfa4/LICENSE-logo.txt" ]; then cp "$ROOT/assets/cfa4/LICENSE-logo.txt" "$dest/LICENSE-logo.txt"; fi
   copy_font_licences "$dest"
-  # Every third-party Rust crate in cfa4 and cfa4-cli with the licence files it ships, and the
+  # Every third-party Rust crate in cfa4-cli with the licence files it ships, and the
   # CycloneDX SBOM of every crate compiled in (#220).
   # check-package-docs.sh sets CFA4_SKIP_THIRD_PARTY_LICENSES=1 for its build-free source check.
   # CFA4_THIRD_PARTY_LICENSES_FILE and CFA4_SBOM_FILE ship already written files instead (tests
@@ -85,7 +87,7 @@ copy_docs() {
 # the packaged features. Offline: the crate sources come from the build. The SBOM carries a
 # timestamp only when SOURCE_DATE_EPOCH is set.
 write_crate_notices() {
-  local dest="$1" meta status=0 features="${CFA4_PACKAGE_FEATURES:-cfa4/gstreamer,cfa4-cli/gstreamer,cfa4/ffmpeg,cfa4-cli/ffmpeg}"
+  local dest="$1" meta status=0 features="${CFA4_PACKAGE_FEATURES:-cfa4-cli/gstreamer,cfa4-cli/ffmpeg}"
   meta="$(mktemp)"
   if ! (cd "$ROOT" && cargo metadata --format-version 1 --locked --offline \
       --filter-platform x86_64-unknown-linux-gnu --features "$features") >"$meta"; then
