@@ -43,19 +43,19 @@ fn a_person_approves_a_pending_step_and_the_version_is_checked() {
     pending(&mut s, JOB, 1);
     // a wrong or absent version is refused and changes nothing
     for version in [2u32, 99] {
-        let err = s.execute_human("ai.job.approve", json!({"id": JOB, "version": version, "action": "approve"})).unwrap_err();
+        let err = s.execute_human_from_gui("ai.job.approve", json!({"id": JOB, "version": version, "action": "approve"})).unwrap_err();
         assert!(matches!(err, EngineError::StaleVersion { .. }), "version {version}: {err}");
         assert!(err.to_string().starts_with("CONFLICT_STALE_VERSION"), "{err}");
     }
     // version 0 is no step number at all
-    assert!(s.execute_human("ai.job.approve", json!({"id": JOB, "version": 0, "action": "approve"})).is_err());
+    assert!(s.execute_human_from_gui("ai.job.approve", json!({"id": JOB, "version": 0, "action": "approve"})).is_err());
     assert_eq!(status(&s, JOB, 1), Some(ApprovalStatus::PendingReview));
-    let err = s.execute_human("ai.job.approve", json!({"id": "no-such-job", "version": 1, "action": "approve"})).unwrap_err();
+    let err = s.execute_human_from_gui("ai.job.approve", json!({"id": "no-such-job", "version": 1, "action": "approve"})).unwrap_err();
     assert!(err.to_string().starts_with("CONFLICT_STALE_VERSION"), "{err}");
     assert!(!approved(&s, JOB, 1));
     assert!(s.ai_job_audit.events().is_empty(), "no refused decision is audited");
 
-    let r = s.execute_human("ai.job.approve", json!({"id": JOB, "version": 1, "action": "approve", "note": "checked the clips"})).unwrap();
+    let r = s.execute_human_from_gui("ai.job.approve", json!({"id": JOB, "version": 1, "action": "approve", "note": "checked the clips"})).unwrap();
     assert_eq!(r["status"], "APPROVED");
     assert_eq!(r["note"], "checked the clips");
     assert_eq!(r["audit"]["seq"], json!(1));
@@ -67,11 +67,11 @@ fn a_person_approves_a_pending_step_and_the_version_is_checked() {
     assert!(matches!(last.actor, Actor::User(_)), "only a person approved it: {:?}", last.actor);
 
     // a decided version cannot be approved again
-    let err = s.execute_human("ai.job.approve", json!({"id": JOB, "version": 1, "action": "approve"})).unwrap_err();
+    let err = s.execute_human_from_gui("ai.job.approve", json!({"id": JOB, "version": 1, "action": "approve"})).unwrap_err();
     assert!(err.to_string().starts_with("CONFLICT_STALE_VERSION"), "{err}");
     // unknown actions are refused before anything changes
     pending(&mut s, "ai-job-other-1", 1);
-    let err = s.execute_human("ai.job.approve", json!({"id": "ai-job-other-1", "version": 1, "action": "later"})).unwrap_err();
+    let err = s.execute_human_from_gui("ai.job.approve", json!({"id": "ai-job-other-1", "version": 1, "action": "later"})).unwrap_err();
     assert!(err.to_string().contains("unknown action"), "{err}");
     assert_eq!(status(&s, "ai-job-other-1", 1), Some(ApprovalStatus::PendingReview));
 }
@@ -80,18 +80,18 @@ fn a_person_approves_a_pending_step_and_the_version_is_checked() {
 fn reject_and_expire_close_the_review() {
     let mut s = Session::default();
     pending(&mut s, "job-reject", 1);
-    let r = s.execute_human("ai.job.approve", json!({"id": "job-reject", "version": 1, "action": "reject", "note": "no"})).unwrap();
+    let r = s.execute_human_from_gui("ai.job.approve", json!({"id": "job-reject", "version": 1, "action": "reject", "note": "no"})).unwrap();
     assert_eq!(r["status"], "REJECTED");
     assert_eq!(status(&s, "job-reject", 1), Some(ApprovalStatus::Rejected));
     assert!(!approved(&s, "job-reject", 1));
 
     // an expired review is closed with an expired note and cannot be approved afterwards
     pending(&mut s, "job-expire", 2);
-    let r = s.execute_human("ai.job.approve", json!({"id": "job-expire", "version": 2, "action": "expire"})).unwrap();
+    let r = s.execute_human_from_gui("ai.job.approve", json!({"id": "job-expire", "version": 2, "action": "expire"})).unwrap();
     assert_eq!(r["status"], "REJECTED");
     assert_eq!(r["note"], "expired");
     assert_eq!(status(&s, "job-expire", 2), Some(ApprovalStatus::Rejected));
-    let err = s.execute_human("ai.job.approve", json!({"id": "job-expire", "version": 2, "action": "approve"})).unwrap_err();
+    let err = s.execute_human_from_gui("ai.job.approve", json!({"id": "job-expire", "version": 2, "action": "approve"})).unwrap_err();
     assert!(err.to_string().starts_with("CONFLICT_STALE_VERSION"), "{err}");
 }
 
@@ -99,9 +99,9 @@ fn reject_and_expire_close_the_review() {
 fn each_decision_goes_into_the_audit_chain() {
     let mut s = Session::default();
     pending(&mut s, "job-a", 1);
-    let first = s.execute_human("ai.job.approve", json!({"id": "job-a", "version": 1, "action": "approve", "note": "ok"})).unwrap();
+    let first = s.execute_human_from_gui("ai.job.approve", json!({"id": "job-a", "version": 1, "action": "approve", "note": "ok"})).unwrap();
     pending(&mut s, "job-b", 3);
-    let second = s.execute_human("ai.job.approve", json!({"id": "job-b", "version": 3, "action": "reject", "note": "no"})).unwrap();
+    let second = s.execute_human_from_gui("ai.job.approve", json!({"id": "job-b", "version": 3, "action": "reject", "note": "no"})).unwrap();
     assert_eq!(second["audit"]["seq"], json!(2));
 
     let events = s.ai_job_audit.events().to_vec();

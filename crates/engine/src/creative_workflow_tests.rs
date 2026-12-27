@@ -55,7 +55,7 @@ fn approval_commands_are_human_only() {
     s.execute("creative.project.create", json!({"id": "p1", "title": "Pilot", "goal": "short"})).unwrap();
     let err = s.execute("creative.project.approve", json!({"confirmed": true})).unwrap_err();
     assert!(matches!(err, EngineError::HumanOnlyRefused(_)), "{err}");
-    s.execute_human("creative.project.approve", json!({"user": "istvan", "confirmed": true})).unwrap();
+    s.execute_human_from_gui("creative.project.approve", json!({"user": "istvan", "confirmed": true})).unwrap();
     let state = s.execute("creative.project.state", json!({})).unwrap();
     assert_eq!(state["state"], "APPROVED");
 }

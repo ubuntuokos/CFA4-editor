@@ -154,6 +154,17 @@ impl ExternalLog {
         PathBuf::from(name)
     }
 
+    /// Verifies that the log directory can be created and the log file opened for append,
+    /// without writing any bytes (plan §5.7: unloggable requests must not start).
+    pub fn check_writable(&self) -> Result<(), String> {
+        let _guard = self.lock.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some(dir) = self.path.parent() {
+            create_private_dir(dir)?;
+        }
+        let _file = open_private(&self.path)?;
+        Ok(())
+    }
+
     /// Appends one line, rotating first when it would not fit in [`MAX_LOG_BYTES`].
     pub fn append(&self, entry: &LogEntry) -> Result<(), String> {
         let mut entry = entry.sanitized();

@@ -82,6 +82,14 @@ pub fn is_human_only(id: &str) -> bool {
     HUMAN_ONLY.contains(&id) || (cfg!(test) && id == TEST_HUMAN_ONLY)
 }
 
+/// Commands that reach external network resources (MCP openWorldHint: true, plan §5.3c, §14 row 36).
+pub const OPEN_WORLD: &[&str] = &["external.fetch.run"];
+
+/// Whether `id` interacts with the external network (`openWorldHint`).
+pub fn is_open_world(id: &str) -> bool {
+    OPEN_WORLD.contains(&id)
+}
+
 /// A made-up id that only the unit tests treat as `human_only`.
 #[cfg(test)]
 pub(crate) const TEST_HUMAN_ONLY: &str = "test.human_only";
@@ -4164,7 +4172,7 @@ fn build() -> Vec<CommandSpec> {
                         // bindings that only apply with one panel focused (History ▸ Left = Undo):
                         // a frontend without panel-scoped dispatch must not bind them window-wide
                         let panel: Vec<Value> = bindings.iter().filter_map(|b| b.panel.as_ref().map(|p| json!({"keys": b.keys, "panel": p}))).collect();
-                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "humanOnly": is_human_only(c.id), "readOnly": c.meta().read_only, "destructive": c.meta().destructive, "idempotent": c.meta().idempotent, "capability": c.meta().capability, "params": c.params, "enabled": (c.enabled)(s).is_ok()})
+                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "humanOnly": is_human_only(c.id), "openWorldHint": is_open_world(c.id), "readOnly": c.meta().read_only, "destructive": c.meta().destructive, "idempotent": c.meta().idempotent, "capability": c.meta().capability, "params": c.params, "enabled": (c.enabled)(s).is_ok()})
                     })
                     .collect(),
             ))
@@ -4204,6 +4212,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::vdb::commands());
     v.extend(crate::expr::commands());
     v.extend(crate::external_approval::commands());
+    v.extend(crate::external_fetch::commands());
     v.extend(crate::plan::commands());
     v.extend(crate::tacks::commands());
     v.extend(crate::color::commands());

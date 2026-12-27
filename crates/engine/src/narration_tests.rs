@@ -418,11 +418,11 @@ fn natural_voices_are_listed_and_explain_what_is_missing() {
     let refused = s.execute("tts.downloadVoices", json!({"licenseAccepted": true})).unwrap_err().to_string();
     assert!(refused.starts_with("HUMAN_ONLY_REFUSED"), "{refused}");
     for p in [json!({}), json!({"licenseAccepted": false}), json!({"licenseAccepted": "yes"})] {
-        let e = s.execute_human("tts.downloadVoices", p.clone()).unwrap_err().to_string();
+        let e = s.execute_human_from_gui("tts.downloadVoices", p.clone()).unwrap_err().to_string();
         assert!(e.contains("licenseAccepted"), "{p}: {e}");
     }
     if !cfg!(feature = "neural-voices") && !v["package"]["installed"].as_bool().unwrap() {
-        let e = s.execute_human("tts.downloadVoices", json!({"licenseAccepted": true})).unwrap_err().to_string();
+        let e = s.execute_human_from_gui("tts.downloadVoices", json!({"licenseAccepted": true})).unwrap_err().to_string();
         assert!(e.contains("not available in this build"), "{e}");
     }
 }

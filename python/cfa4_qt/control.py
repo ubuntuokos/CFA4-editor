@@ -284,6 +284,18 @@ class InputGate(QObject):
         return self.own == 0 and event.type() in NATIVE_INPUT and event.spontaneous()
 
 
+GATE_LOCKED_METHODS = frozenset(
+    {"ui.click", "ui.move", "ui.drag", "ui.scroll", "ui.key", "ui.type", "ui.set", "ui.focus", "ui.menu.invoke"}
+)
+
+
+def _is_human_only_dialog(w: QWidget | None) -> bool:
+    """True for confirmation dialogs protected by ADR 0017 §3–§4 (excluded from automation)."""
+    if w is None:
+        return False
+    return bool(getattr(w, "HUMAN_ONLY_DIALOG", False)) or w.property("cfa4_human_only_dialog") is True
+
+
 class ControlServer(QObject):
     """Serves the control channel for ``window`` from the Qt event loop (no threads)."""
 
@@ -294,6 +306,8 @@ class ControlServer(QObject):
         self.server.newConnection.connect(self._accept)
         self.buffers: dict[QTcpSocket, bytearray] = {}
         self.input_gate: InputGate | None = None
+        self._dispatching = False
+        window.control = self  # type: ignore[attr-defined]
 
     def set_input_only(self, on: bool) -> None:
         """``--control-input-only``: ignore the native input (see :class:`InputGate`)."""
@@ -383,6 +397,7 @@ class ControlServer(QObject):
             gate = self.input_gate
             if gate is not None:
                 gate.own += 1
+            self._dispatching = True
             try:
                 self.dispatch(req["method"], params if isinstance(params, dict) else {}, reply)
             except ControlError as e:
@@ -390,18 +405,47 @@ class ControlServer(QObject):
             except Exception as e:  # noqa: BLE001 - a request must never take the window down
                 reply(False, f"{type(e).__name__}: {e}")
             finally:
+                self._dispatching = False
                 if gate is not None:
                     gate.own -= 1
+
+    # ----- ADR 0017 human-only guard & gate lock -----
+    def _has_open_human_dialog(self) -> bool:
+        """True while any ADR 0017 human-only confirmation dialog owned by this window is visible."""
+        win = self.window
+        ext = getattr(win, "external_approval", None)
+        if isinstance(ext, QWidget) and ext.isVisible() and _is_human_only_dialog(ext):
+            return True
+        for w in QApplication.topLevelWidgets():
+            if w is win or not w.isVisible() or not _is_human_only_dialog(w):
+                continue
+            p = w.parentWidget()
+            while p is not None:
+                if p is win:
+                    return True
+                p = p.parentWidget()
+        return False
+
+    def _is_human_only_command(self, cid: str) -> bool:
+        cmd = self.window.registry.commands.get(cid)
+        return cmd is not None and bool(cmd.human_only)
+
+    def _refuse_human_only(self, cid: str, channel: str, reason: str, params: dict[str, Any] | None = None) -> ControlError:
+        engine = getattr(self.window, "engine", None)
+        call = getattr(engine, "call", None)
+        if callable(call):
+            call("human.audit.refusal", {"command": cid, "channel": channel, "reason": reason, "params": params or {}})
+        return ControlError(f"HUMAN_ONLY_REFUSED: {reason}")
 
     # ----- methods -----
     def dispatch(self, method: str, p: dict[str, Any], reply: Reply) -> None:
         win = self.window
+        if method in GATE_LOCKED_METHODS and self._has_open_human_dialog():
+            raise self._refuse_human_only(method, f"control.{method}", "input is locked while a human-only approval dialog is open", p)
         if method == "engine.execute":
             cid, params = self._command(p)
-            cmd = win.registry.commands.get(cid) if getattr(win, "registry", None) is not None else None
-            if cmd is not None and getattr(cmd, "human_only", False):
-                reply(False, f"HUMAN_ONLY_REFUSED: command `{cid}` can only be run from the GUI's own user-gesture path")
-                return
+            if self._is_human_only_command(cid):
+                raise self._refuse_human_only(cid, "control.engine.execute", f"command `{cid}` can only be run from the GUI's own user-gesture path", params)
             if win.ui_command(cid, params):
                 reply(True, {"ui": cid})
                 return
@@ -413,13 +457,21 @@ class ControlServer(QObject):
             win.engine.execute(cid, params, on_reply=done, on_error=lambda m: reply(False, m))
         elif method == "ui.menu.invoke":
             cid, params = self._command(p)
+            if self._is_human_only_command(cid):
+                raise self._refuse_human_only(cid, "control.ui.menu.invoke", f"command `{cid}` can only be run from the GUI's own user-gesture path", params)
             if params:
                 win.run_preset(cid, params)
             else:
                 win.invoke(cid)
             reply(True, {"invoked": cid})
         elif method in ("engine.commands", "ui.menu.list"):
-            reply(True, [{"id": c.id, "label": c.label, "menu": c.menu, "shortcut": c.shortcut, "enabled": c.enabled} for c in win.registry.commands.values()])
+            reply(
+                True,
+                [
+                    {"id": c.id, "label": c.label, "menu": c.menu, "shortcut": c.shortcut, "humanOnly": c.human_only, "enabled": c.enabled}
+                    for c in win.registry.commands.values()
+                ],
+            )
         elif method == "ui.inspect":
             reply(True, self.inspect())
         elif method == "ui.elements":
@@ -582,7 +634,7 @@ class ControlServer(QObject):
                 p = p.parentWidget()
             return False
 
-        tops = [w for w in QApplication.topLevelWidgets() if w is not win and w.isVisible() and owned(w)]
+        tops = [w for w in QApplication.topLevelWidgets() if w is not win and w.isVisible() and owned(w) and not _is_human_only_dialog(w)]
         for top in tops:
             name_standard_buttons(top)
         return [win, *tops]
@@ -594,6 +646,8 @@ class ControlServer(QObject):
         part_ids = {pid for _w, pid, _r, _label in parts}
         for top in self._windows():
             for w in [top, *top.findChildren(QWidget)]:
+                if _is_human_only_dialog(w.window()):
+                    continue
                 name = w.objectName()
                 if not name or not name.startswith(prefix) or name.startswith("qt_") or not w.isVisible() or w.visibleRegion().isEmpty():
                     continue

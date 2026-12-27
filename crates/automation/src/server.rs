@@ -459,7 +459,7 @@ impl Cfa4Mcp {
     #[tool(
         title = "Run a command",
         description = "Run a command by id with JSON params, e.g. {\"id\":\"timeline.razor\",\"params\":{\"seconds\":3.5}} or {\"id\":\"effects.apply\",\"params\":{\"effect\":\"Gaussian Blur\"}}. Undoable edits land in History.",
-        annotations(read_only_hint = false, destructive_hint = true, idempotent_hint = false, open_world_hint = false)
+        annotations(read_only_hint = false, destructive_hint = true, idempotent_hint = false, open_world_hint = true)
     )]
     async fn command_run(&self, Parameters(p): Parameters<RunParams>) -> Result<CallToolResult, McpError> {
         wrap(self.run(&p.id, p.params.unwrap_or(json!({}))).await)
@@ -1025,6 +1025,11 @@ mod tests {
         assert!(!names.iter().any(|n| n.contains("approv") || n.contains("authoriz")), "an approval tool is listed: {names:?}");
         let ro = |n: &str| tools.iter().find(|t| t["name"] == n).map(|t| t["annotations"]["readOnlyHint"].clone());
         assert_eq!((ro("command_list"), ro("command_run")), (Some(json!(true)), Some(json!(false))));
+        let ow = |n: &str| tools.iter().find(|t| t["name"] == n).map(|t| t["annotations"]["openWorldHint"].clone());
+        assert_eq!(ow("command_run"), Some(json!(true)));
+        // Headless MCP refuses external.fetch.run immediately with HUMAN_ONLY_REFUSED
+        let r = c.call(99, "command_run", json!({"id": "external.fetch.run", "params": {"requestId": "mcp-headless-1"}})).await;
+        assert_eq!(r["result"]["isError"], json!(true), "{r}");
     }
 
     /// Strict arguments, malformed JSON, batch, doc_inspect and render_preview over the raw line

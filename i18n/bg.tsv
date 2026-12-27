@@ -7028,3 +7028,4 @@ export.summary	Low	ниско
 	3-D Camera	3D камера
 	Field of View	Зрително поле
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D камера: следва реалния 3D път на камерата, така че кадри с дълбочина и движеща се камера остават естествени. Изисква камера, която наистина се движи; иначе ползва Subspace Warp.
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Обхват на защитата: блокира извиквания от агенти и управляващия канал, но не и друг процес, работещ под същия потребител на ОС.

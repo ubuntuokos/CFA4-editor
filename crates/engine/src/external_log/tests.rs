@@ -100,5 +100,7 @@ fn reading_the_log_is_the_guis_alone() {
     assert!(err.to_string().starts_with("HUMAN_ONLY_REFUSED"), "{err}");
     assert!(crate::commands::is_human_only("external.log"));
     // the GUI's own path still reads it
-    assert!(s.execute_human("external.log", serde_json::json!({"limit": 5})).is_ok());
+    let p = serde_json::json!({"limit": 5});
+    let ch = s.issue_human_challenge("external.log", &p).unwrap();
+    assert!(s.execute_human("external.log", p, &ch.challenge).is_ok());
 }

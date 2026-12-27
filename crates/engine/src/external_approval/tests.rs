@@ -19,6 +19,11 @@ fn info(id: &str) -> ApprovalInfo {
     }
 }
 
+fn decide_human(s: &mut Session, p: Value) -> Result<Value> {
+    let ch = s.issue_human_challenge("external.approval.decide", &p)?;
+    s.execute_human("external.approval.decide", p, &ch.challenge)
+}
+
 fn session(name: &str) -> (Session, std::path::PathBuf) {
     let path = std::env::temp_dir().join(format!("cfa4-approval-{name}-{}", std::process::id())).join("log").join("external-requests.log");
     let _ = std::fs::remove_dir_all(path.parent().unwrap().parent().unwrap());
@@ -43,7 +48,7 @@ fn the_shared_entry_point_refuses_the_decision_and_the_gui_path_runs_it() {
 fn an_approval_is_logged_and_single_use() {
     let (mut s, path) = session("approve");
     s.enqueue_approval(info("r1")).unwrap();
-    let r = s.execute_human("external.approval.decide", json!({"requestId": "r1", "decision": "approve"})).unwrap();
+    let r = decide_human(&mut s, json!({"requestId": "r1", "decision": "approve"})).unwrap();
     assert_eq!(r["logged"], true);
     assert!(s.external_approvals.pending().is_empty());
     assert!(s.take_approval("r1"));
@@ -57,7 +62,7 @@ fn an_approval_is_logged_and_single_use() {
 fn a_cancel_is_logged_and_grants_nothing() {
     let (mut s, path) = session("cancel");
     s.enqueue_approval(info("r2")).unwrap();
-    s.execute_human("external.approval.decide", json!({"requestId": "r2", "decision": "cancel"})).unwrap();
+    decide_human(&mut s, json!({"requestId": "r2", "decision": "cancel"})).unwrap();
     assert!(!s.take_approval("r2"));
     assert_eq!(ExternalLog::new(path).read_last(10)[0].decision, Decision::Cancelled);
 }
@@ -69,7 +74,7 @@ fn an_approval_that_cannot_be_logged_does_not_stand() {
     std::fs::write(&file, b"x").unwrap();
     let mut s = Session { external_log_path: Some(file.join("sub").join("external-requests.log")), ..Session::default() };
     s.enqueue_approval(info("r3")).unwrap();
-    assert!(s.execute_human("external.approval.decide", json!({"requestId": "r3", "decision": "approve"})).is_err());
+    assert!(decide_human(&mut s, json!({"requestId": "r3", "decision": "approve"})).is_err());
     assert_eq!(s.external_approvals.pending().len(), 1, "it stays waiting");
     assert!(!s.take_approval("r3"));
 }
@@ -85,7 +90,7 @@ fn bad_decisions_are_errors() {
         json!({"requestId": "nope", "decision": "approve"}),
         json!({"decision": "approve"}),
     ] {
-        assert!(s.execute_human("external.approval.decide", p.clone()).is_err(), "{p}");
+        assert!(decide_human(&mut s, p.clone()).is_err(), "{p}");
     }
     assert_eq!(s.external_approvals.pending().len(), 1);
 }
@@ -98,7 +103,7 @@ fn the_queue_is_bounded_and_ids_are_unique() {
     }
     assert!(s.enqueue_approval(info("extra")).is_err());
     assert!(s.enqueue_approval(info("r0")).is_err());
-    s.execute_human("external.approval.decide", json!({"requestId": "r0", "decision": "approve"})).unwrap();
+    decide_human(&mut s, json!({"requestId": "r0", "decision": "approve"})).unwrap();
     assert!(s.enqueue_approval(info("r0")).is_err(), "a granted id is not reused");
     s.enqueue_approval(info("extra")).unwrap();
 }

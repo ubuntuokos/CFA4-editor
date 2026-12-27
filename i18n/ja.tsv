@@ -7034,3 +7034,4 @@
 	3-D Camera	3Dカメラ
 	Field of View	視野
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3Dカメラ: カメラの実際の3D経路に従うので、奥行きのあるカメラ移動ショットも自然に保たれます。実際に動くカメラが必要で、そうでない場合はSubspace Warpを使います。
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	保護範囲：エージェントおよび制御チャネルからの呼び出しを遮断しますが、同じOSユーザーとして実行される別プロセスは防ぎません。
