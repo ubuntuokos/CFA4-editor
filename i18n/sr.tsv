@@ -7025,6 +7025,10 @@ export.summary	Low	низак
 	3-D Camera	3D камера
 	Field of View	Видно поље
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D камера: прати стварну 3D путању камере па кадрови са дубином и покретном камером остају природни. Потребна је камера која се заиста помера; иначе се користи Subspace Warp.
+	List Cameras	Списак камера
+	Get Camera	Преузми камеру
+	Set Camera	Постави камеру
+	Delete Camera	Обриши камеру
 	Tablet: detected	Табла: откривена
 	Tablet: not detected	Табла: није откривена
 	Tablet pressure: reported	Притисак оловке: пријављен

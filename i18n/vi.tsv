@@ -7025,6 +7025,10 @@ export.summary	Low	thấp
 	3-D Camera	Camera 3D
 	Field of View	Trường nhìn
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Camera 3D: bám theo đường đi 3D thực của camera, nên cảnh có chiều sâu và camera di chuyển vẫn tự nhiên. Cần camera thực sự di chuyển; nếu không sẽ dùng Subspace Warp.
+	List Cameras	Liệt kê máy ảnh
+	Get Camera	Lấy máy ảnh
+	Set Camera	Đặt máy ảnh
+	Delete Camera	Xóa máy ảnh
 	Tablet: detected	Bảng vẽ: đã phát hiện
 	Tablet: not detected	Bảng vẽ: không phát hiện
 	Tablet pressure: reported	Lực nhấn bút: đã báo
