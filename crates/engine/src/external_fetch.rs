@@ -23,7 +23,8 @@ use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use web_time::Instant;
 
 use cfa4_external::{DescriptorProvider, FetchKind, FetchPlan, PlanRequest, PlannedFile, validate_descriptor};
 use cfa4_fetch_client::{Kind as FetchClientKind, Reply as FetchClientReply, Request as FetchRequest};
@@ -50,7 +51,7 @@ pub trait MonotonicClock: Send + Sync {
     fn now(&self) -> Duration;
 }
 
-/// Default monotonic clock backed by `std::time::Instant`.
+/// Default monotonic clock backed by `web_time::Instant`.
 pub struct SystemMonotonicClock {
     origin: Instant,
 }
