@@ -1,6 +1,6 @@
-name: Retarget removed plan links (temporary, self-deleting)
+name: Retarget removed plan links (temporary)
 
-# One-off: applies scripts/ci/oneoff_link_fix.py on this branch, then removes both files.
+# One-off: applies scripts/ci/oneoff_link_fix.py on this branch. Both files are removed in a later commit.
 on:
   push:
     paths:
@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   apply:
@@ -19,26 +18,23 @@ jobs:
         with:
           ref: docs/remove-centralized-plans-measurements
           fetch-depth: 0
-      - name: Apply, commit and delete the one-off files
+      - name: Apply and commit the retargeting
         run: |
           set -uo pipefail
           git config user.name "Freebuff"
           git config user.email "noreply@freebuff.com"
           {
             grep -qx 'import re' scripts/ci/oneoff_link_fix.py || sed -i '3i import re' scripts/ci/oneoff_link_fix.py
-            grep -qx 'import re' scripts/ci/oneoff_link_fix.py
             python3 scripts/ci/oneoff_link_fix.py
             PYTHONPATH=python python3 -m cfa4_devtools.spec_graph --write
-            git rm -q scripts/ci/oneoff_link_fix.py .github/workflows/cfa4-link-fix.yml
             git add -A
             git commit -q -m "Retarget references to plans and measurements moved to CFA4-Plans" -m "The deleted plans and measurement records live only in CFA4-Plans (AGENTS.md R1.14d); point the plan index consumers, tests, ADRs and docs at the canonical copies, and read render fixtures from the surviving AC meter map." -m "Session: Freebuff – István"
             git push origin HEAD:docs/remove-centralized-plans-measurements
           } > /tmp/step.log 2>&1
           status=$?
-          git checkout -q scripts/ci/oneoff_link_fix.py .github/workflows/cfa4-link-fix.yml 2>/dev/null || true
-          git reset -q --hard HEAD 2>/dev/null || true
           cat /tmp/step.log
           if [ "$status" -ne 0 ]; then
+            git reset -q --hard HEAD
             cp /tmp/step.log scripts/ci/oneoff_error.txt
             git add -f scripts/ci/oneoff_error.txt
             git commit -q -m "Capture the one-off link retarget error" -m "Session: Freebuff – István"
