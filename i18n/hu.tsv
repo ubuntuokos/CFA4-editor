@@ -7276,6 +7276,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	3-D Camera	3D kamera
 	Field of View	Látómező
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: a kamera valódi 3D-s útját követi, így a mélységet tartalmazó, mozgó kamerás felvételek természetesek maradnak. Olyan kamera kell hozzá, amely tényleg mozog; különben a Subspace Warp dolgozik.
+	List Cameras	Kamerák listázása
+	Get Camera	Kamera lekérése
+	Set Camera	Kamera beállítása
+	Delete Camera	Kamera törlése
 
 # CFA4-THREEJS-PLAN-001 G2: scene3d command labels
 	3D Scene Snapshot	3D jelenet pillanatképe
