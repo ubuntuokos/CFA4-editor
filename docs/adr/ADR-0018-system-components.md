@@ -1,7 +1,7 @@
 # ADR 0018 – Rendszerszintű komponensek (root-segéd)
 
 **Dátum:** 2026-11-28 (a tárolóba írva 2026-12-06) · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`,
-2026-11-28, a [CFA4-SETTINGS-HW-003](../plans/CFA4-SETTINGS-HW-003.md) D1 döntése) ·
+2026-11-28, a [CFA4-SETTINGS-HW-003](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SETTINGS-HW-003.md) D1 döntése) ·
 **Érintett rész:** új `apps/cfa4-system-helper`, `apps/cfa4-cli` (serve `system.*`), a Qt6 Beállítások
 „Rendszerszintű beállítások (root)” oldala, `packaging/linux/org.cfa4.system-helper.policy`.
 
@@ -37,6 +37,16 @@ terv 3. pontjával azonos.
    (`udev-rule install|remove`) és két `udevadm` parancs tartozik hozzá. Idegen fájlhoz és szimbolikus
    hivatkozáshoz nem nyúl. A Beállítások gyökéroldalán nem szerepel, a Vezérlők oldal használja
    ([`docs/control-surfaces-access.md`](../control-surfaces-access.md)).
+
+9. A `secret-vault` komponens (D-SB2, 2026-12-22, a tulajdonos jóváhagyásával) opcionális LUKS2 +
+   `systemd-creds` keményítés a Secret Brokerhez; a `cfa4-secret-broker` e nélkül is működik tiszta Rust
+   `Argon2id` + `AES-256-GCM` vaulttal. Zárt, fordításkor rögzített útvonalakat és tartalmakat kezel
+   (`/var/lib/cfa4/vault`, `/var/lib/cfa4/vault/mnt`, `/etc/cfa4/vault-cred` `0700`;
+   `/etc/cfa4/vault-cred/vault.conf` `0600`; `/etc/systemd/system/cfa4-secret-vault.service` és
+   `cfa4-secret-vault.target` `0644`), zárt lépésekkel (`secret-vault install|remove`,
+   `systemctl daemon-reload`) és `uninstall` visszavonással. Idegen fájlhoz és szimbolikus hivatkozáshoz
+   nem nyúl; eltávolításkor a meglévő titkosított képfájlt (`container.img`) és kulcsot (`vault.key.cred`)
+   megőrzi.
 
 ## Következmények
 

@@ -13,7 +13,7 @@ Automation ids (egui's, ``<p>`` from :data:`MENU_DIALOGS`): ``<p>.ok``, ``<p>.ca
 ``find.row.<n>.column|operator|text`` and ``find.match.<all|any>``; Project Settings tabs
 ``projectSettings.tab.<general|scratchDisks|ingest>``, scratch rows ``projectSettings.scratch.<key>``
 with ``.browse`` / ``.same``, ``projectSettings.ingest.<enabled|action|destination>``,
-``projectSettings.<titleSafe|actionSafe>.<horizontal|vertical>``.
+``projectSettings.<titleSafe|actionSafe>.<horizontal|vertical>``, the safe area preset ``projectSettings.safePreset``.
 """
 
 from __future__ import annotations
@@ -45,7 +45,10 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from ..safe_areas import ST2046_ACTION_SAFE, ST2046_TITLE_SAFE, is_st2046
 from .clip_dialogs import ClipDialog, _num
+from ..design import content_panels as CP
+from ..design import scale
 
 # command -> (title, automation prefix, OK text)
 MENU_DIALOGS: dict[str, tuple[str, str, str]] = {
@@ -120,9 +123,9 @@ class MenuDialog(ClipDialog):
     def __init__(self, parent: QWidget | None, state: dict[str, Any], run: Any, status: Any = None) -> None:
         self.info_only = str(state.get("command") or "") in INFO_ONLY
         self.status = status  # where a finished command says what it did (the status bar)
-        self.result: QLabel | None = None
+        self.result_label: QLabel | None = None
         super().__init__(parent, state, run)
-        self.setMinimumWidth(420)
+        self.setMinimumWidth(scale.px(420))
 
     def meta(self) -> tuple[str, str, str]:
         return MENU_DIALOGS.get(self.command, (self.command, "menuDialog", N_("OK")))
@@ -171,7 +174,12 @@ class MenuDialog(ClipDialog):
             r.setObjectName(f"{self.pre}.{key}.{k}")
             r.setChecked(p.get(key) == k)
             group.addButton(r)
-            r.toggled.connect(lambda on, kk=k: on and self._set_in(p, key, kk))
+
+            def picked(on: bool, kk: Any = k, key: str = key) -> None:
+                if on:
+                    self._set_in(p, key, kk)
+
+            r.toggled.connect(picked)
             row.addWidget(r)
             out[k] = r
         row.addStretch(1)
@@ -207,17 +215,17 @@ class MenuDialog(ClipDialog):
         row = self._row(label)
         b = QPushButton(self)
         b.setObjectName(f"{self.pre}.{key}")
-        b.setFixedSize(48, 22)
+        b.setFixedSize(scale.px(48), scale.px(22))
         hex_label = QLabel(self)
 
         def show() -> None:
             c = QColor(_str(self.params.get(key)))
-            c = c if c.isValid() else QColor("#000000")
-            b.setStyleSheet(f"background: {c.name()}; border: 1px solid #888;")
+            c = c if c.isValid() else QColor(CP.BLACK)
+            b.setStyleSheet(f"background: {c.name()}; border: 1px solid {CP.GREY_SWATCH_FALLBACK};")
             hex_label.setText(c.name())
 
         def pick() -> None:
-            c = QColorDialog.getColor(QColor(_str(self.params.get(key)) or "#000000"), self, tr(label))
+            c = QColorDialog.getColor(QColor(_str(self.params.get(key)) or CP.BLACK), self, tr(label))
             if c.isValid():
                 self.params[key] = c.name()
                 show()
@@ -279,7 +287,12 @@ class MenuDialog(ClipDialog):
             rb.setObjectName(f"find.match.{key}")
             rb.setChecked(p.get("matchAll") is value)
             group.addButton(rb)
-            rb.toggled.connect(lambda on, v=value: on and p.__setitem__("matchAll", v))
+
+            def match_all(on: bool, v: Any = value) -> None:
+                if on:
+                    p["matchAll"] = v
+
+            rb.toggled.connect(match_all)
             match.addWidget(rb)
         self.body_lay = pl
         self.check("caseSensitive", N_("Case Sensitive"), into=match)
@@ -287,9 +300,9 @@ class MenuDialog(ClipDialog):
         pl.addLayout(match)
         self.body_lay = outer
         self.body_lay.addWidget(self.project_box)
-        self.result = self._label("", dim=True)
-        self.result.setObjectName("find.result")
-        self.result.hide()
+        self.result_label = self._label("", dim=True)
+        self.result_label.setObjectName("find.result")
+        self.result_label.hide()
         self._changed("scope")
 
     def _find_text(self, t: str) -> None:
@@ -367,12 +380,31 @@ class MenuDialog(ClipDialog):
         self._heading(N_("Capture"))
         self.combo("projectSettings.captureFormat", N_("Capture Format:"), p.get("captureFormat"), [("DV", "DV"), ("HDV", "HDV")], lambda v: p.__setitem__("captureFormat", v))
         self._heading(N_("Action and Title Safe Areas"))
-        for key, label in (("titleSafe", N_("Title Safe Area")), ("actionSafe", N_("Action Safe Area"))):
+        spins: dict[tuple[str, int], QDoubleSpinBox] = {}
+        for key in ("titleSafe", "actionSafe"):
             pair = p.get(key)
             p[key] = [_num(pair[i], 0.0) if isinstance(pair, list) and i < len(pair) else 0.0 for i in range(2)]
+
+        def apply_preset(preset: Any) -> None:
+            # ST 2046-1 sets the title and action margins; "Custom" keeps what is typed
+            if preset == "st2046":
+                for key, values in (("titleSafe", ST2046_TITLE_SAFE), ("actionSafe", ST2046_ACTION_SAFE)):
+                    for i, v in enumerate(values):
+                        spins[(key, i)].setValue(v)
+
+        now = is_st2046((p["titleSafe"][0], p["titleSafe"][1]), (p["actionSafe"][0], p["actionSafe"][1]))
+        self.combo(
+            "projectSettings.safePreset",
+            N_("Safe Area Preset:"),
+            "st2046" if now else "custom",
+            [("custom", N_("Custom")), ("st2046", N_("ST 2046-1 Safe Areas"))],
+            apply_preset,
+        )
+        for key, label in (("titleSafe", N_("Title Safe Area")), ("actionSafe", N_("Action Safe Area"))):
             row = self._row(label)
             for i, axis in enumerate(("horizontal", "vertical")):
                 s = QDoubleSpinBox(self)
+                spins[(key, i)] = s
                 s.setObjectName(f"projectSettings.{key}.{axis}")
                 s.setRange(0.0, 50.0)
                 s.setDecimals(1)
@@ -385,7 +417,7 @@ class MenuDialog(ClipDialog):
 
     def _ps_scratch(self) -> None:
         p = self.params
-        scratch = self.info.get("scratch") if isinstance(self.info.get("scratch"), dict) else {}
+        scratch = _v if isinstance(_v := self.info.get("scratch"), dict) else {}
         for key, label in SCRATCH:
             self._heading(label)
             row = QHBoxLayout()
@@ -402,7 +434,7 @@ class MenuDialog(ClipDialog):
             for w in (e, browse, same):
                 row.addWidget(w)
             self.body_lay.addLayout(row)
-            entry = scratch.get(key) if isinstance(scratch.get(key), dict) else {}
+            entry = _v if isinstance(_v := scratch.get(key), dict) else {}
             self._label(fmt("Path: {path}", path=_str(entry.get("path"))), dim=True)
 
     def _browse(self, edit: QLineEdit) -> None:
@@ -445,7 +477,7 @@ class MenuDialog(ClipDialog):
             line(N_("Type"), f"{_str(v.get('type'))} ({_str(v.get('container'))})")
             size = v.get("fileSize")
             line(N_("File Size"), f"{size / 1e6:.2f} MB" if isinstance(size, int) and not isinstance(size, bool) else "")
-            dur = v.get("duration") if isinstance(v.get("duration"), dict) else {}
+            dur = _v if isinstance(_v := v.get("duration"), dict) else {}
             line(N_("Total Duration"), _str(dur.get("timecode")))
             rate = v.get("dataRateKbps")
             line(N_("Average Data Rate"), f"{rate} kbit/s" if isinstance(rate, (int, float)) and not isinstance(rate, bool) and math.isfinite(rate) else "")
@@ -468,7 +500,12 @@ class MenuDialog(ClipDialog):
             r.setObjectName(f"colorDialog.working.{wid}")
             r.setChecked(p.get("workingSpace") == wid)
             group.addButton(r)
-            r.toggled.connect(lambda on, w=wid: on and p.__setitem__("workingSpace", w))
+
+            def working(on: bool, w: Any = wid) -> None:
+                if on:
+                    p["workingSpace"] = w
+
+            r.toggled.connect(working)
             self.body_lay.addWidget(r)
         self.check("wideGamut", N_("Wide gamut color (composite in BT.2020)"))
         self.check("autoToneMap", N_("Auto tone map media (HDR and log into SDR)"))
@@ -479,7 +516,7 @@ class MenuDialog(ClipDialog):
         font = title.font()
         font.setBold(True)
         title.setFont(font)
-        for c in r.get("checks") if isinstance(r.get("checks"), list) else []:
+        for c in _v if isinstance(_v := r.get("checks"), list) else []:
             if isinstance(c, dict):
                 mark = "✔" if c.get("ok") is True else "⚠"
                 self._label(f"{mark} {tr(_str(c.get('name')))}: {_str(c.get('detail'))}").setObjectName(f"systemReport.check.{_str(c.get('name'))}")
@@ -493,7 +530,7 @@ class MenuDialog(ClipDialog):
             return _str(x)
 
         for key, label in (("decoders", N_("Decoders")), ("containers", N_("Containers")), ("exportFormats", N_("Export formats"))):
-            items = r.get(key) if isinstance(r.get(key), list) else []
+            items = _v if isinstance(_v := r.get(key), list) else []
             self._label(f"{tr(label)}: {', '.join(entry(x) for x in items)}").setObjectName(f"systemReport.{key}")
 
     def _edit_offline(self) -> None:
@@ -518,7 +555,7 @@ class MenuDialog(ClipDialog):
     def _automate(self) -> None:
         self._label(fmt("To {name}", name=_str(self.info.get("sequence"))))
         self.radio_row("ordering", N_("Ordering:"), [("sort", N_("Sort Order")), ("selection", N_("Selection Order"))])
-        self.radio_row("placement", N_("Placement:"), [("sequentially", N_("Sequentially")), ("unnumberedMarkers", N_("At Unnumbered Markers"))])
+        self.radio_row("placement", N_("Placement:"), [("sequentially", N_("Sequentially")), ("unnumberedMarkers", N_("At Unnumbered Markers")), ("beatMarkers", N_("At Beat Markers"))])
         self.radio_row("method", N_("Method:"), [("insert", N_("Insert Edit")), ("overwrite", N_("Overwrite Edit"))])
         self.number("overlapFrames", N_("Clip Overlap:"), 0, 600, " " + tr("frames"), 0)
         self.number("stillFrames", N_("Frames per Still:"), 1, 100_000, " " + tr("frames"), 0)
@@ -599,12 +636,12 @@ class MenuDialog(ClipDialog):
             if error is not None:
                 self.fail(error)
                 return
-            if self.command == "edit.find" and self.result is not None:
+            if self.command == "edit.find" and self.result_label is not None:
                 r = result if isinstance(result, dict) else {}
-                index = r.get("index") if isinstance(r.get("index"), int) else 0
-                total = r.get("matches") if isinstance(r.get("matches"), int) else 0
-                self.result.setText(fmt("Match {n} of {total}", n=index + 1, total=total))
-                self.result.show()
+                index = _v if isinstance(_v := r.get("index"), int) else 0
+                total = _v if isinstance(_v := r.get("matches"), int) else 0
+                self.result_label.setText(fmt("Match {n} of {total}", n=index + 1, total=total))
+                self.result_label.show()
                 return
             if self.status is not None:
                 if self.command == "file.saveAsTemplate":
@@ -632,7 +669,7 @@ class MenuDialog(ClipDialog):
             ("file.projectSettings.scratchDisks", {k: p.get(k) for k, _l in SCRATCH}),
         ]
         if p.get("ingest") != self.info.get("ingest"):
-            steps.append(("project.ingestSettings", p.get("ingest") if isinstance(p.get("ingest"), dict) else {}))
+            steps.append(("project.ingestSettings", _v if isinstance(_v := p.get("ingest"), dict) else {}))
         self.ok.setEnabled(False)
 
         def next_step(error: str | None = None, _result: Any = None) -> None:

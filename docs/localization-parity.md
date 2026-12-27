@@ -34,9 +34,9 @@ blocks, the Text panel list when not being edited) are laid out in reading order
 itself is never mirrored right to left. The title engine (`crates/text`, harfrust + bidi) lays out
 right to left, but Arabic titles are reported broken (#395).
 
-## New strings: complete catalog rule (owner decision 2026-12-19)
+## New strings: complete catalog rule (owner decision 2026-12-19; unified 2026-12-21)
 
-Nobody wants an application that mixes languages, so a **new** interface string is not done until the whole catalog has it: all **32 full** catalogs (`i18n/<code>.tsv` except `en-gb`/`en-au`; the US-English source is in the code, and `en-gb`/`en-au` list only the spellings that differ). There is no "translated into three languages" state. `python/tests/test_i18n_complete.py` enforces it for every key in `i18n/required/*.keys` (100%, not the 98% of `test_qt_translations.py`), rejects a translation that is a copy of the English source, checks placeholders and British spellings, and keeps the number of Qt strings a catalog lacks from growing (`i18n/required/baseline-missing.json`, shrink-only). Strings added by AI translation without native review are marked in the project's plan (CFA4-ACCEL-G5-REMAINING-001, D12). The old gap (Hungarian has 296 keys the other 30 catalogs lack, Telugu 325) is not covered by this rule.
+Nobody wants an application that mixes languages, so a **new** interface string is not done until the whole catalog has it: all **32 full** catalogs (`i18n/<code>.tsv` except `en-gb`/`en-au`; the US-English source is in the code, and `en-gb`/`en-au` list only the spellings that differ) at **100%**. Owner decision 2026-12-21 unifies this across all CFA4 plans: every full catalog must be at **100%** under `python/tests/test_i18n_complete.py`, superseding earlier 98% or `hu`/`es`-only wording. There is no "translated into two or three languages" state. `python/tests/test_i18n_complete.py` enforces 100% coverage for every key in `i18n/required/*.keys` and every Qt literal added since `origin/main`, rejects a translation that is a copy of the English source, checks placeholders and British spellings (`en-gb.tsv`), and keeps the number of Qt strings a catalog lacks from growing (`i18n/required/baseline-missing.json`, shrink-only ratchet). Strings added by AI translation without native review are marked in the project's plan (CFA4-ACCEL-G5-REMAINING-001, D12). Pre-existing historical gaps are tracked and steadily reduced via `i18n/required/baseline-missing.json`.
 
 ## Status
 
@@ -99,10 +99,30 @@ Vietnamese); against Premiere's 10 languages we cover all 10. **~35%, 150–230 
 work (RTL and complex shaping in the egui interface) is the largest and least parallel part.
 Every language needs native-speaker review (human).
 
+**Not supported languages (owner decision 2026-12-20, `CFA4-FINAL-PLAN` L-22).** Hindi (`hi`) and Arabic (`ar`) are **not supported
+languages**: they are not in `LANGUAGES` (`python/cfa4_qt/i18n.py`) and have no catalog. The rows above stay for the record. Adding one
+needs a new owner decision and its own plan (RTL interface layout, Devanagari shaping, fonts; #395 for Arabic titles).
+
+**Updates (L-26).** There is no apt repository or Flathub entry; an update is the replacement of the released package, checked
+against `SHA256SUMS.txt`, and the interface makes no network update check.
+
+## DeckLink (CFA4-DECKLINK-001 §10.1)
+
+State of the DeckLink texts (F1a.11; updated in F7.8, F8.2 and the Qt6 panels). The host and the engine give machine codes and English text; the interface translates what the user sees.
+
+| Surface | Status |
+|---|---|
+| `io.*` methods of `cfa4-cli serve` (F1a.9) | no interface text yet: control channel, errors and MCP stay English; no `tl!` string and no menu entry exist, so no catalog row is due |
+| `RecordReport.lost` (F1a.8) | machine codes (`dropped_frames`, `format_change`, `markers`) with English detail; the interface text for them comes with the recording status in the Qt6 panels |
+| "Desktop Video not installed" guidance, busy card, tally, signal state | not written yet (F1b, F7.8); each needs a `tl!`/`tlf!` string and the complete catalog rule above |
+
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-24 | minor | DS5 (CFA4-DESIGN-SYSTEM-001): the new CFA4 theme's name is the product name "CFA4", which every catalog already has (en-gb and en-au spell it the same); the design package's labels are checked against `es.tsv` and `hu.tsv` by `test_design_contrast.py` |
+| 2026-12-24 | minor | CFA4-FFMPEG-SKILL F4: 97 new interface strings of the Media Operations / Job Monitor panel (`i18n/required/CFA4-FFMPEG-SKILL-F4.keys`) in all 32 full catalogs and 6 British spellings in `en-gb`. AI translation, no native review (plan CFA4-FFMPEG-SKILL-PLAN-001 "Nyelvi támogatás" L11; fixes come as targeted issues, CFA4-ACCEL-G5-REMAINING-001 D12) |
+| 2026-12-20 | minor | Hindi and Arabic recorded as not supported languages (FINAL-PLAN L-22); no update repository, update by package replacement (L-26) |
 | 2026-11-10 | minor | Polish (pl) added, complete: 4,072 entries (570 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |
 | 2026-11-10 | minor | Turkish (tr) added, complete: 4,072 entries (500 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |
 | 2026-11-10 | minor | Dutch (nl) added, complete: 4,072 entries (503 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |

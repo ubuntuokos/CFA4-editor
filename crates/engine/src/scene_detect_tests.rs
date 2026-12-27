@@ -35,6 +35,7 @@ pub(crate) fn make_cut_movie(path: &Path, shots: &[(DemoScene, i64)], w: u32, h:
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         };
         let item = p.add_item(&format!("shot{k}"), Label::Iris, ItemKind::Media(clip), None);

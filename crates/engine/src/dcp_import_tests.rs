@@ -271,3 +271,40 @@ fn not_a_dcp_is_left_to_the_other_importers() {
     assert!(e.contains("no composition playlist"), "{e}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// ISDCF Doc 12 (ingest behaviour): a damaged composition playlist does not stop the others, and is
+/// reported; a damaged track file costs only its own reel.
+#[test]
+fn a_damaged_file_does_not_stop_the_rest_of_the_package() {
+    let dir = scratch("damaged");
+    let pkg = export_dcp(&dir);
+    // a second playlist that is not well-formed XML, listed in the asset map
+    std::fs::write(pkg.join("cpl_broken.xml"), "<CompositionPlaylist xmlns=\"http://www.smpte-ra.org/schemas/429-7/2006/CPL\"><Id>").unwrap();
+    let map = std::fs::read_to_string(pkg.join("ASSETMAP.xml")).unwrap();
+    let extra =
+        "<Asset><Id>urn:uuid:99999999-0000-4000-8000-000000000009</Id><ChunkList><Chunk><Path>cpl_broken.xml</Path></Chunk></ChunkList></Asset></AssetList>";
+    std::fs::write(pkg.join("ASSETMAP.xml"), map.replacen("</AssetList>", extra, 1)).unwrap();
+    let mut s = demo();
+    let r = s.execute("file.import", json!({"paths": [pkg.to_string_lossy()]})).unwrap();
+    let doc = &r["documents"][0];
+    assert_eq!(doc["compositions"].as_array().unwrap().len(), 1, "the good playlist is imported: {r}");
+    assert_eq!(doc["compositions"][0]["placed"], 2, "{r}");
+    let warnings: Vec<String> = doc["warnings"].as_array().unwrap().iter().map(|w| w.as_str().unwrap().to_string()).collect();
+    assert!(warnings.iter().any(|w| w.contains("cpl_broken.xml")), "{warnings:?}");
+    // a damaged picture track file: the reel keeps its sound, the damage is reported
+    std::fs::remove_file(pkg.join("cpl_broken.xml")).unwrap();
+    let mxf = std::fs::read_dir(&pkg)
+        .unwrap()
+        .flatten()
+        .map(|e| e.path())
+        .find(|p| p.extension().is_some_and(|e| e == "mxf") && p.to_string_lossy().contains("j2c"))
+        .or_else(|| std::fs::read_dir(&pkg).unwrap().flatten().map(|e| e.path()).find(|p| p.extension().is_some_and(|e| e == "mxf")));
+    let mxf = mxf.expect("a track file");
+    std::fs::write(&mxf, b"not an mxf file").unwrap();
+    let mut s = demo();
+    let r = s.execute("file.import", json!({"paths": [pkg.to_string_lossy()]})).unwrap();
+    let doc = &r["documents"][0];
+    assert!(!doc["warnings"].as_array().unwrap().is_empty(), "the damage is reported: {r}");
+    assert_eq!(doc["compositions"].as_array().unwrap().len(), 1, "{r}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

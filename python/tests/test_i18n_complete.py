@@ -17,6 +17,7 @@ No Qt import and no GPU: this runs in the plain Python CI job.
 
 from __future__ import annotations
 
+import ast
 import functools
 import json
 import re
@@ -135,7 +136,13 @@ def qt_literals(source: str) -> set[str]:
 def all_qt_literals() -> set[str]:
     found: set[str] = set()
     for path in QT.rglob("*.py"):
-        found |= qt_literals(path.read_text(encoding="utf-8"))
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and node.args:
+                fn = node.func
+                name = fn.id if isinstance(fn, ast.Name) else (fn.attr if isinstance(fn, ast.Attribute) else None)
+                if name in ("tr", "fmt", "N_") and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                    found.add(node.args[0].value)
     return found
 
 

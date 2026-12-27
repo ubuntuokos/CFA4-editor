@@ -23,7 +23,10 @@ User-facing names say **CFA4**. Files, binaries and ids stay lowercase
 3. **Wait for the draft.** When every job is done, the
    Releases page has a draft `CFA4 v0.3.0`, targeting the pushed commit, with every artifact
    and `SHA256SUMS.txt`. The notes are generated from the merged pull requests.
-4. **Check it.** Download a package or two and read the job summaries.
+4. **Check it.** Download a package or two and read the job summaries. The pinned DCP-o-matic of the `.deb`
+   is the one meant to ship: `packaging/linux/dcpomatic-version.sh` prints it (2.18.51), the installed
+   `/usr/lib/cfa4/dcpomatic/dcpomatic2_cli --version` answers the same, and its source archive
+   `cfa4-<v>-dcpomatic-<dcp version>-source.tar.gz` lies next to the packages (GPL).
 5. **Publish** the draft in the GitHub UI. Publishing creates the `v0.3.0` tag. A version with a
    pre-release suffix (`-rc.1`) is marked as a pre-release.
 
@@ -42,10 +45,8 @@ their artifacts to the run, and the draft-release job is skipped.
 | Platform | Artifacts | Built on |
 |---|---|---|
 | Linux x86_64 | `cfa4-<v>-linux-x86_64.{AppImage,deb,tar.gz}` | `ubuntu-22.04` |
-| Linux aarch64 | `cfa4-<v>-linux-aarch64.{AppImage,deb,tar.gz}` | `ubuntu-22.04-arm` |
-| Linux riscv64 | `cfa4-<v>-linux-riscv64.tar.gz` | `ubuntu-24.04`, cross-compiled (glibc 2.39+; CLI smoke-tested under QEMU) |
-| AppImage updates | `cfa4-<v>-linux-{x86_64,aarch64}.AppImage.zsync` | with the AppImage |
-| Flatpak | `cfa4-<v>-linux-x86_64.flatpak`, `cfa4-<v>-linux-aarch64.flatpak` | `ubuntu-24.04`, `ubuntu-24.04-arm` (repackaged Linux tarball) |
+| AppImage updates | `cfa4-<v>-linux-x86_64.AppImage.zsync` | with the AppImage |
+| Flatpak | `cfa4-<v>-linux-x86_64.flatpak` | `ubuntu-24.04` (repackaged Linux tarball) |
 
 `cfa4 --version` and `cfa4-cli --version` print the version from `Cargo.toml`.
 
@@ -77,7 +78,9 @@ other binary, including upstream's own release download. Bump all four values in
 ELF, without running it) and requires in each the programs, the Qt GUI, the FFmpeg libraries
 with their licences and every licence/attribution file of `scripts/ci/check-package-docs.sh`
 (including `THIRD-PARTY-LICENSES.txt` and the `cfa4.cdx.json` SBOM); the AppImage also needs its
-PySide6 / Qt licences. The self-hosted four-formats job applies it to the real packages. On every
+PySide6 / Qt licences. It also rejects a package that carries `melt`, an MLT library or the Shotcut test
+fixtures, and a MIME, `.desktop` or `nfpm.yaml` source that claims `.mlt`/`.kdenlive` or depends on `melt`
+(plan CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001 §13.5). The self-hosted four-formats job applies it to the real packages. On every
 packaging pull request the hosted `package-contents` job of `cfa4-release-candidate.yml` builds the
 pinned nfpm, builds a real `.deb` from `nfpm.yaml` with the repository's real licence, desktop
 and Qt GUI files (`scripts/release/deb-contents-check.sh`; only the binaries, FFmpeg and the crate
@@ -124,24 +127,41 @@ raises the floor, so re-run the measurement and update `nfpm.yaml` with it.
 After packaging, the job prints the `.deb`'s metadata and contents, runs `ldd` on the binary and
 runs each AppImage with `--version`.
 
+**`cfa4-cli ff` in the packages (CFA4-FF-CLI-001 §8, FF-5).** `ff` is a subcommand of `cfa4-cli`: no
+new binary, and no `ffmpeg` or `ffprobe` command in any package. Entry points: the `.deb` puts
+`cfa4-cli` on the `PATH` (`/usr/bin`); the tarball installs it into `<prefix>/bin` (`~/.local/bin` by
+default, which the user adds to `PATH`); the Flatpak runs it as
+`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 ff ...` and sees only `home`, `/media`,
+`/run/media` and `/mnt`; the AppImage's `AppRun` starts only the GUI, so `ff` there needs
+`./cfa4-<v>-linux-x86_64.AppImage --appimage-extract` and `squashfs-root/usr/bin/cfa4-cli`. The
+packaged FFmpeg libraries do the work; the base build has no x264/x265, so `-c:v libx264` is a usage
+error there. The `docs/` folder is not packaged: the reference is `cfa4-cli help`, in English. The
+packaging audit (`scripts/release/f5_staged_runtime.py`, `ff_smoke`) checks in every format that
+`help` lists `ff`, that the `--dry-run` JSON has `schema_version` 1, that an unsupported option exits 2
+and is named first, and that a real transcode runs and opens again. The state of each option goes
+into the release notes; it can only widen between releases (N, then S, then T).
+
 **AppImage updates.** Each AppImage embeds update information,
-`gh-releases-zsync|ubuntuokos|CinemaFundArchitecture4|latest|cfa4-*-linux-<arch>.AppImage.zsync`, and
+`gh-releases-zsync|ubuntuokos|CFA4-editor|latest|cfa4-*-linux-<arch>.AppImage.zsync`, and
 `appimagetool` writes the matching `.zsync` beside it (the job installs `zsync` for
 `zsyncmake`). [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) and
 AppImageLauncher then fetch only the changed blocks from the newest published (non-pre-release)
 release. The job checks both with `--appimage-updateinformation` and `test -s`.
 
-**Flatpak.** The `flatpak` jobs (x86_64 on `ubuntu-24.04`, aarch64 on `ubuntu-24.04-arm`) run
+**Flatpak.** The `flatpak` job (x86_64 on `ubuntu-24.04`) runs
 `packaging/linux/flatpak-bundle.sh` on the Linux job's tarball: it installs the binaries with
 `packaging/linux/flatpak/io.github.ubuntuokos.cfa4.bundle.yml` into a single-file bundle,
 `cfa4-<v>-linux-<arch>.flatpak` (no Rust build, so it takes a minute), then installs it and
 runs `cfa4-cli --version` in the sandbox. Users install it with
 `flatpak install --user <file>`; the freedesktop runtime comes from Flathub.
 `packaging/linux/flatpak/io.github.ubuntuokos.cfa4.yml` is the from-source manifest for a Flathub
-submission (its header says how to build it). Both manifests must keep the same runtime and
+submission (its header says how to build it). What the Flatpak promises about AMD AMF and the NVIDIA paths is in [`ffmpeg.md`](ffmpeg.md#ffmpeg-a-flatpak-csomagban-r16-d14). Both manifests must keep the same runtime and
 `finish-args`, and install the app and `cfa4-cli`, which runs the
 headless commands and the MCP server in the sandbox
-(`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 mcp`). packaging-lint checks this.
+(`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 mcp`). Both also grant the live studio's portal access (`--talk-name=org.freedesktop.portal.Desktop`,
+`--filesystem=xdg-run/pipewire-0`; the camera and the screen come through the portals, no `--device=all`;
+CFA4-LIVE-STUDIO-001 D17); the bundle installs libobs and `cfa4-studio-host` from a tarball made with
+`package.sh --formats "tar live-studio"`. packaging-lint checks this.
 Both also carry the Qt 6 GUI and start it (`command: cfa4-qt`, owner decision 2026-11-12; `cfa4` is the
 Qt GUI's launcher too, no egui editor, owner decision 2026-11-14, Q4.3): the bundle from the tarball, the from-source manifest staging it as
 `package.sh` does, with PySide6 / Qt 6 from the wheels pinned in `requirements/linux-amd64.txt`

@@ -18,6 +18,7 @@ from PySide6.QtWidgets import QComboBox, QFormLayout, QGroupBox, QLabel, QSizePo
 from .. import export_summary
 from ..design import content
 from ..i18n import N_, decimal, fmt, tr
+from ..design import scale
 
 SCALINGS = (("scaleToFit", N_("Scale To Fit")), ("scaleToFill", N_("Scale To Fill")), ("stretchToFill", N_("Stretch To Fill")))
 
@@ -47,7 +48,7 @@ class PreviewView(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("export.preview")
-        self.setMinimumHeight(160)
+        self.setMinimumHeight(scale.px(160))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.image: QImage | None = None
         self.source = (0, 0)  # the sequence frame's size
@@ -131,18 +132,18 @@ class PreviewColumn(QWidget):
     def show_resolved(self, r: dict[str, Any], path: str, range_label: str, keep_scaling: bool) -> None:
         """Fill the Summary from an ``export.resolve`` answer; the Scaling shown follows it unless
         ``keep_scaling`` (the user chose one here)."""
-        out = r.get("output") if isinstance(r.get("output"), dict) else {}
+        out = _v if isinstance(_v := r.get("output"), dict) else {}
         w, h = out.get("width"), out.get("height")
         if isinstance(w, int) and isinstance(h, int):
             self.view.output = (w, h)
             self.view.update()
-        s = r.get("summary") if isinstance(r.get("summary"), dict) else {}
+        s = _v if isinstance(_v := r.get("summary"), dict) else {}
         self.lines["output"].setText(path)
         self.lines["format"].setText(export_summary.format_line(str(s.get("format") or "")))
         for key in ("video", "audio"):
             self.lines[key].setText(export_summary.line(str(s.get(key) or "")))
         self.lines["source"].setText(str(r.get("source") or ""))
-        rng = r.get("range") if isinstance(r.get("range"), dict) else {}
+        rng = _v if isinstance(_v := r.get("range"), dict) else {}
         secs = rng.get("seconds")
         seconds = fmt("{seconds} s", seconds=decimal(f"{float(secs):.2f}")) if isinstance(secs, (int, float)) else ""
         self.lines["range"].setText(f"{range_label} ({seconds})" if seconds else range_label)

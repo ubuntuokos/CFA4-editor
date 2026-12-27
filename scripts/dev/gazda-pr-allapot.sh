@@ -4,7 +4,8 @@
 # Csak olvas: a nyitott PR-ok aktuális állapotát kéri le a GitHubtól (nem másolatból),
 # és egy táblázatban kiírja a gazda §3.1 szerinti szempontjait:
 # alapág, utolsó commit ideje, beolvaszthatóság a mostani main-re,
-# a full-validation-gate állapota a mostani fejen, és egy javasolt kategória.
+# a full-validation-gate állapota a mostani fejen, a PR-leírás kötelező mezői (F3 / GAP-C1:
+# `Munkamenet:` és `Projekt:` sor) és egy javasolt kategória.
 #
 # Csak a REST API-t használja (a felhős Claude Code munkamenetekből a GraphQL tiltott),
 # a PR-onkénti lekérdezések párhuzamosan futnak.
@@ -31,7 +32,10 @@ pr_info() {
     --jq '[.check_runs[] | (.conclusion // .status)] | first // "NINCS"')"
   jq -c --arg date "$date" --arg gate "$gate_state" '{
       number, title, draft, base: .base.ref,
-      mergeable, mergeable_state, date: $date, gate: ($gate | ascii_upcase)
+      mergeable, mergeable_state, date: $date, gate: ($gate | ascii_upcase),
+      fields: ([ (if (.body // "") | test("(^|\\n)Munkamenet: ") then empty else "Munkamenet" end),
+                 (if (.body // "") | test("(^|\\n)Projekt: ") then empty else "Projekt" end) ]
+               | if length == 0 then "ok" else "hiányzik: " + join(", ") end)
     }' <<<"$pr"
 }
 export -f pr_info
@@ -51,10 +55,10 @@ gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" --jq '.[].number' 
       elif .gate == "NINCS" or .gate == "QUEUED" or .gate == "IN_PROGRESS"
            or .gate == "PENDING" or .gate == "WAITING" then "c) kapu fut / hiányzik"
       else "c) kapu piros" end;
-    (["PR", "kategória", "alapág", "utolsó commit (óra)", "merge-állapot", "kapu", "cím"] | @tsv),
+    (["PR", "kategória", "alapág", "utolsó commit (óra)", "merge-állapot", "kapu", "leírás-mezők", "cím"] | @tsv),
     (sort_by(.number)[]
      | [ "#\(.number)", category, .base, (age_h | floor | tostring),
-         .mergeable_state, .gate, .title ] | @tsv)
+         .mergeable_state, .gate, .fields, .title ] | @tsv)
 ' | if command -v column >/dev/null; then column -t -s $'\t'; else cat; fi
 
 echo

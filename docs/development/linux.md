@@ -54,6 +54,14 @@ Python checks, as in CI (`cfa4-gate`):
 .venv/bin/python -m pytest -q python/tests --ignore=python/tests/test_qt_gui.py
 ~~~
 
+A cloud session container (Claude Code, [AGENTS.md](../../AGENTS.md) R6.6) starts **without a `.venv`**. Create it
+as above before you run a gate that you will report as evidence. Only the dev-tool tests need no Qt and no
+installed package; they run with `PYTHONPATH=python python3 -m pytest -q python/tests/test_agent_rules_parity.py
+python/tests/test_spec_graph_parity.py python/tests/test_merge_guard.py python/tests/test_branch_owner_guard.py
+python/tests/test_pr_overlap.py` (without `PYTHONPATH=python`, `test_spec_graph_parity` fails with
+`ModuleNotFoundError: cfa4_devtools`). Such a run is a quick check, not the R6.1 gate. The first `cargo` call
+also downloads the toolchain pinned in `rust-toolchain.toml`, so it needs network access and its time is not constant.
+
 ## Developer tools / commands
 
 ~~~bash
@@ -211,7 +219,7 @@ export CFA4_FLATPAK_SOURCES=/path/to/flatpak-sources
 ```
 
 No package carries or starts the egui editor (owner decisions 2026-11-12 and 2026-11-14,
-[`docs/plans/CFA4-QT6-FINISH-001.md`](../plans/CFA4-QT6-FINISH-001.md) Q4.3). The AppImage starts the
+[`docs/plans/CFA4-QT6-FINISH-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-QT6-FINISH-001.md) Q4.3). The AppImage starts the
 Qt GUI with the host's `python3` (without it, a message naming `python3`; `--egui` is refused, `CFA4_GUI`
 is not read). The Flatpak (the release bundle and the from-source manifest) starts the Qt GUI too
 (`flatpak run io.github.ubuntuokos.cfa4`), and the application-menu entry of the .deb, the tar.gz and the

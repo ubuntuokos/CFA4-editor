@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# FFmpeg 9 supplementary backend (ADR 0005). CFA4 ships a GPL-3.0-or-later build.
+
+schema_version = "cfa4.adapter/v1"
+adapter_id = "fallback.ffmpeg"
+display_name = "FFmpeg fallback"
+kind = "FallbackMedia"
+version = "9.1.0"
+sandbox_profile = "mediaHost"
+fallback_priority = 80
+route_backend_id = "ffmpeg"
+network = "none"
+notes = "Supplementary decoder; CFA4 own engine first (ADR 0005). Min version: packaging/ffmpeg-version.env."
+
+[[capabilities]]
+id = "video.decode.fallback"
+version = 1
+
+[[capabilities]]
+id = "media.fallback"
+version = 1
+
+[license]
+spdx = "GPL-3.0-or-later"
+gpl3_compat = "Compatible"
+
+[entrypoint]
+library = "ffmpeg"
+
+[resource_profile]
+cpu_threads_max = 16
+ram_mib_max = 2048
+gpu = "optional"
+vram_mib_min = 0
+npu = "none"
+
+[provenance]
+source = "packaging/ffmpeg-version.env"
+source_revision = "packaging/ffmpeg-version.env"
+build = "cfa4-prebuilt-or-system"
+sha256 = ""
+
+[platform]
+os = "ubuntu-26.04"
+arch = "x86_64"

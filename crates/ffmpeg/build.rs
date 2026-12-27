@@ -1,6 +1,6 @@
 //! With the `ffmpeg` feature on Linux, the FFmpeg run-time search path of this crate's own test
-//! binaries: the restricted build first, the base build second, as `apps/cfa4/build.rs`
-//! (`ffmpeg_runpath`) sets it for the apps. `rustc-link-arg` reaches every linked target of the
+//! binaries: the restricted build first, the base build second, as `apps/cfa4-cli/build.rs`
+//! (`ffmpeg_runpath`) sets it for the CLI. `rustc-link-arg` reaches every linked target of the
 //! package (tests, examples), not the library itself.
 //!
 //! Always: `MIN_VERSION` (`src/lib.rs`) from `CFA4_FFMPEG_MIN_VERSION` of

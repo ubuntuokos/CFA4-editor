@@ -33,7 +33,7 @@ PARITY_STYLE_SHEET = {
 }
 
 HEX = re.compile(r"^#[0-9a-f]{6}$")
-NAME = re.compile(r"^(GREY|SLATE|BLUE|VIOLET|RED)_(\d{1,4})$")
+NAME = re.compile(r"^(GREY|SLATE|BLUE|VIOLET|RED|STEEL|AMBER)_(\d{1,4})$")
 
 
 def _colours() -> dict[str, str]:
@@ -77,7 +77,7 @@ def test_primitive_colour_names_follow_lightness_and_family() -> None:
         grey = max(r, g, b) - min(r, g, b) < 0.02
         assert (family == "GREY") == grey, name
         if not grey:
-            assert (family == "SLATE") == (sat < 0.2), name
+            assert (family in ("SLATE", "STEEL")) == (sat < 0.2), name  # STEEL: the CFA4 theme's cool grey (DS5)
 
 
 @pytest.mark.parametrize("scale", [P.TYPE_SCALE, P.SPACE_SCALE, P.RADIUS_SCALE])
@@ -97,8 +97,8 @@ def test_style_sheet_source_has_no_literal_colours_or_scaled_values() -> None:
     sheet = src[src.index("def style_sheet") :]
     assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", sheet), "a literal colour in the style sheet"
     assert not re.findall(r"border-radius:\s*\d", sheet)
-    assert not re.findall(r"padding(?:-\w+)?:\s*\d+px", sheet.replace("padding: 3px 6px", "")), "a literal padding"
-    assert "min-height: {P.CONTROL_HEIGHT}px" in sheet
+    assert not re.findall(r"padding(?:-\w+)?:\s*\d+px", sheet), "a literal padding"
+    assert "min-height: {z(P.CONTROL_HEIGHT)}px" in sheet  # DS6: every size goes through the interface-size scaling
 
 
 def test_style_sheet_needs_no_qt() -> None:

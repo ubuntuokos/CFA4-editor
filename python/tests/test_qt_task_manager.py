@@ -166,3 +166,58 @@ def test_a_missed_start_offers_the_users_decisions(app: Any) -> None:
     run.click()
     assert sent == [("tasks.decide", {"id": "queue-start-3", "action": "runNow"})]
     panel.close()
+
+
+def test_a_job_the_engine_can_hold_gets_a_pause_and_a_resume_button(app: Any) -> None:
+    """D-1b (CFA4-UNREAL-CAPABILITY-ADAPTATION-001): ``pausable`` jobs of ``jobs.list`` show
+    Pause (``render.pause``) and, once ``paused``, Resume (``render.resume``) before Cancel; a job
+    the engine cannot hold, or an engine without the fields, gets Cancel only."""
+    rows = tm.job_rows([
+        {"id": 1, "label": "Export", "progress": 0.4, "pausable": True},
+        {"id": 2, "label": "Export", "progress": 0.4, "pausable": True, "paused": True},
+        {"id": 3, "label": "Proxy", "progress": 0.1},
+        {"id": 4, "label": "Export", "pausable": "yes", "paused": 1},
+        {"id": 5, "label": "Export", "pausable": True, "paused": True, "finished": True},
+    ])
+    assert [r["state"] for r in rows] == ["running", "paused", "running", "running", "succeeded"]
+    assert [[a[3:] for a in r["actions"]] for r in rows] == [
+        [("render.pause", {"job": 1}), ("jobs.cancel", {"job": 1})],
+        [("render.resume", {"job": 2}), ("jobs.cancel", {"job": 2})],
+        [("jobs.cancel", {"job": 3})],
+        [("jobs.cancel", {"job": 4})],
+        [],
+    ]
+    assert rows[1]["detail"].startswith("40 %") and tm.state_label("paused") == "Paused"
+
+    panel = tm.TaskManagerPanel(FakeEngine())
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.set_source("jobs", rows)
+    panel.redraw()
+    for name in ("taskManager.job.1.pause", "taskManager.job.2.resume"):
+        button = panel.findChild(QtWidgets.QToolButton, name)
+        assert button is not None, name
+        button.click()
+    assert sent == [("render.pause", {"job": 1}), ("render.resume", {"job": 2})]
+
+
+def test_the_task_manager_shows_a_disabled_pause_with_the_reason_for_a_job_that_cannot_hold(app: Any) -> None:
+    """N-4: ``pausable: false`` gives a Pause action without a command; the button is disabled and its
+    tooltip carries the reason, and clicking it sends nothing. A job without the field gets Cancel only."""
+    rows = tm.job_rows([{"id": 1, "label": "Export", "progress": 0.2, "pausable": False}, {"id": 2, "label": "Proxy", "progress": 0.2}])
+    assert [a[0] for a in rows[0]["actions"]] == ["pause", "cancel"]
+    assert rows[0]["actions"][0][3] == "" and rows[0]["actions"][0][4]["disabled"]
+    assert [a[0] for a in rows[1]["actions"]] == ["cancel"]
+
+    panel = tm.TaskManagerPanel(FakeEngine())
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.set_source("jobs", rows)
+    panel.redraw()
+    pause = panel.findChild(QtWidgets.QToolButton, "taskManager.job.1.pause")
+    assert pause is not None and not pause.isEnabled()
+    assert rows[0]["actions"][0][4]["disabled"] in pause.toolTip()
+    pause.click()
+    assert sent == []
+    cancel = panel.findChild(QtWidgets.QToolButton, "taskManager.job.1.cancel")
+    assert cancel is not None and cancel.isEnabled()

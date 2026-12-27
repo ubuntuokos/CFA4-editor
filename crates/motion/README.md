@@ -27,7 +27,15 @@ is missing is built. Pure Rust (layer L2), no UI, no file or clock access; all t
 2. **Stagger timing** (`stagger`): `unit_rank` (forward, reverse, from the centre, to the centre) and
    `unit_progress` in exact ticks. Drawing per-character motion is the typography phase (F6b); this is only the
    timing it will need.
-3. **Golden tests** of the existing easing curves (`tests/golden/easing_curves.txt`) and of a baked path
+3. **Repeater (Cloner)** (`repeater`): `count` copies by a layout (line, grid, circle/arc) with compounding scale and
+   opacity steps, additive rotation, and a per-copy start delay in exact ticks (`Repeater::progress`, reusing the
+   stagger ranks). Output is a list of `Instance` values; drawing them is the caller's job.
+4. **Effector** (`effector`): a field (linear, radial, copy index, repeatable random from a seed) shaped by a falloff
+   (linear, smooth, sharp, step) gives a weight `0..=1`; `weight * strength * delta` changes position, rotation, scale
+   and opacity of each copy. `phase_at` sweeps the field in exact ticks.
+5. **Trim path** (`trim`): start, end and offset (fractions of the length) over a `MotionPath`; on a closed path the
+   window wraps into two spans. `TrimPath::blend` animates between two settings; `sample` gives the visible polylines.
+6. **Golden tests** of the existing easing curves (`tests/golden/easing_curves.txt`) and of a baked path
    (`tests/golden/motion_path_s_curve.txt`). Re-bless with `CFA4_BLESS=1 cargo test -p cfa4-motion` and review
    the diff.
 
@@ -68,6 +76,15 @@ The mapping rule is documented here and checked on the native side by the easing
 adapter that applies a recipe to a clip is an F4/F5 step (it needs the Timeline Adapter and the approval core
 from F4, and `cfa4-recipe` itself, which F1 delivers in its own pull request).
 
+## Cloner and Effector in the editor (`motion.cloner`)
+
+`crates/engine/src/cloner.rs` calls the repeater and the effector: `motion.cloner` (Clip ▸ Motion ▸ Cloner…)
+turns one video clip into `count` ordinary clips, each on a new video track above the others, with the Motion
+position, rotation, scale and the Opacity the repeater (and the optional effector) gives it. Copy 0 is the
+original. A value the clip already animates stays animated (every keyframe gets the change). The copies are plain
+clips, so the render, the export and the undo stack need no change. The trim path is not wired: the editor has no
+path or shape layer to draw it on (it waits for the VFX-001 shape layer).
+
 ## Not built here, and why (registered, not forgotten)
 
 | Primitive | Status | Reason |
@@ -78,3 +95,15 @@ from F4, and `cfa4-recipe` itself, which F1 delivers in its own pull request).
 | layer parenting (a null object that moves its children) | not found in the editor | to be confirmed against the project model before a decision |
 
 No donor code or runtime is used (F2 acceptance).
+
+## Basic particle emitter (`particles`, N-7)
+
+`ParticleEmitter::particles_at(tick, limit)` returns the particles alive at one instant: particle `i` is born at
+`i / rate` seconds and its place, size and colour are closed-form functions of the emitter's numbers, a seed and
+its age, so a frame needs no earlier frame and every machine draws the same one. It has a speed with a random
+share, a direction cone, gravity and wind (a vector), a size curve and a colour curve (start → end, optional
+fade) and two shapes (soft sprite, one-pixel point). At most `MAX_PARTICLES` (20 000) particles per frame, the
+newest ones; every number is validated and a bad one is an error, never a panic. There is no module graph and no
+event system. `cfa4_render` draws it as the `particles` effect (new parameters: Wind, Size at End of Life, Shape,
+Change Color Over Life, End Color; the defaults keep old projects as they were), and `motion.particles`
+(Clip ▸ Motion ▸ Particle Emitter…) puts the effect on a clip with the given numbers in one undo step.

@@ -108,6 +108,7 @@
 	Clear Out	清除出點
 	Clear Selected Marker	清除所選標記
 	Clip	剪輯
+	Cloner…	複製器…
 	Close All Other Projects	關閉其他所有專案
 	Close All Projects	關閉所有專案
 	Close Gap	閉合間隙
@@ -120,6 +121,7 @@
 	Continuous Bezier	連續貝茲
 	Copy Paste Includes Sequence Markers	複製貼上包含序列標記
 	Create Captions from Transcript…	根據轉錄文稿建立字幕…
+	Create Captions from Narration	從旁白建立字幕
 	Create Multi-Camera Source Sequence…	建立多機位來源序列…
 	Create Proxies…	建立代理檔案…
 	Crossfade	交叉淡化
@@ -698,6 +700,23 @@
 	New {format} track	新增 {format} 軌道
 	No captions on this track. Press + to add one at the playhead.	此軌道暫無字幕。按 + 鍵在播放指示器處新增。
 	No matching captions.	無匹配字幕。
+	Artistic	藝術風格
+	Undistort	移除變形
+	Brown-Conrady	Brown-Conrady
+	Radial K1	徑向 K1
+	Radial K2	徑向 K2
+	Radial K3	徑向 K3
+	Tangential P1	切向 P1
+	Tangential P2	切向 P2
+	Focal Length (px, 0 = frame width)	焦距（px，0 = 影格寬度）
+	Principal Point	主點
+	Shadow/Reflection Catcher	陰影／反射擷取器
+	Unshadowed Brightness (0 = brightest surface)	無陰影亮度（0 = 最亮的表面）
+	Shadow Threshold	陰影臨界值
+	Shadow Density	陰影密度
+	Reflectivity	反射率
+	Add Reflection To Plate	將反射加到素材
+	Reflection	反射
 	No matching text.	沒有匹配的文字。
 	No text graphics in this sequence. Add text with the Type tool.	此序列中沒有文字圖形。請使用文字工具新增文字。
 	Open a sequence to search its graphics	開啟序列以搜尋其圖形
@@ -997,6 +1016,8 @@
 	Color Management · {n} item	色彩管理 · {n} 項
 	Color Management · {n} items	色彩管理 · {n} 項
 	Media colour space (from file metadata): {detected}	媒體色彩空間（來自檔案後設資料）：{detected}
+	Camera metadata ({source}) suggests: {space}	攝影機中繼資料（{source}）建議：{space}
+	Use suggested colour space	使用建議的色彩空間
 	Override media colour space:	覆蓋媒體色彩空間：
 	Decode Auro-3D height channels	解碼 Auro-3D 高度聲道
 	Off: the file plays its own channels, as without an Auro-3D decoder.	關：檔案播放自身的聲道，與沒有 Auro-3D 解碼器時相同。
@@ -1586,6 +1607,7 @@
 	Apply Default Video Transition	套用預設影片轉場
 	Apply a cut at each detected cut point	在每個檢測到的切點套用剪下
 	At Unnumbered Markers	在未編號標記處
+	At Beat Markers	在節拍標記處
 	Audio Only	僅音訊
 	Audio Previews:	音訊預覽：
 	Audio analysis:	音訊分析：
@@ -4331,6 +4353,8 @@ export.summary	Low	低
 	No preview	無預覽
 	Placing…	放置中…
 	Placed {n} pages on the timeline.	已在時間軸上放置 {n} 頁。
+	Select Entire Credits	選取整個演職員表
+	Showing the credits selected on the timeline.	正在顯示時間軸上所選的演職員表。
 	Credits Page Picture	演職員表頁面圖片
 	Preview Credits	預覽演職員表
 	Credits Styles	演職員表樣式
@@ -4811,6 +4835,7 @@ export.summary	Low	低
 	Filter messages	篩選訊息
 	Idle	閒置
 	Kernel dropped: {count}	核心捨棄：{count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	輸出回饋：已傳送 {sent}，已捨棄 {dropped}，無裝置 {offline}，錯誤 {errors}，不支援 {unsupported}
 	Learn Assignments…	學習指派…
 	Load profile	載入設定檔
 	MIDI Monitor…	MIDI 監視器…
@@ -5278,6 +5303,8 @@ export.summary	Low	低
 	Chapter menu	章節選單
 	DVD subtitles	DVD 字幕
 	Subtitle language (en)	字幕語言 (en)
+	Blu-ray subtitles	Blu-ray 字幕
+	Subtitle language (eng)	字幕語言 (eng)
 	System	系統
 	Locations	位置
 	External Programs	外部程式
@@ -6277,3 +6304,727 @@ export.summary	Low	低
 	Swap ADM Tracks…	交換 ADM 音軌…
 	Swapped ({n} objects moved): {file}	已交換（移動了 {n} 個物件）：{file}
 	{n} tracks, {m} objects	{n} 條音軌，{m} 個物件
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	字幕將加入目前使用中的序列。逐字稿或 oEmbed 檔案需要關聯一個項目。
+	Imported ({provider}).	已匯入（{provider}）。
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name}（項目 {item}）：{provider}，修訂版 {revision}，{file}
+	Add to selection	加入選取範圍
+	Area selection	區域選取
+	Combination	組合
+	Deselect	取消選取
+	Multi-button gesture	多鍵手勢
+	On release	放開時
+	Rocker	搖桿手勢
+	Wheel	滾輪
+	Wheel down	滾輪向下
+	Wheel left	滾輪向左
+	Wheel right	滾輪向右
+	Wheel up	滾輪向上
+	after {gesture}	在 {gesture} 之後
+	area	區域
+	gesture	手勢
+	rocker	搖桿
+	selection	選取
+	Goal	目標
+	(start of the plan)	（計畫開頭）
+	3D (ST 429-10)	立體 3D (ST 429-10)
+	Acceptance criteria	驗收標準
+	Add to favourites	加入收藏
+	Agent	代理程式
+	All motion	所有動態
+	All origins	所有來源
+	All recipes	所有配方
+	Anchor X	錨點 X
+	Anchor Y	錨點 Y
+	Apply Effect	套用效果
+	Caution	注意
+	Certificates	憑證
+	Changes requested	已要求變更
+	Completed	已完成
+	Content hash: {hash}	內容雜湊：{hash}
+	Dependencies	相依項目
+	Exclusions	排除項目
+	Executing	執行中
+	Execution authorized	已授權執行
+	Expected output	預期輸出
+	Favourites	收藏
+	HTML (shown as text, not run):	HTML（以文字顯示，不執行）：
+	Import Report	匯入報告
+	Important	重要
+	Imported	已匯入
+	Mine	我的
+	Motion blur	動態模糊
+	Motion blur angle	動態模糊角度
+	No plans yet.	尚無計畫。
+	Not carried into the exported file:	未帶入匯出檔案：
+	Nothing was changed: the clip keeps its keyframes.	未作變更：片段保留原有關鍵影格。
+	Own	自有
+	Plan Review	計畫審查
+	Plan scope	計畫範圍
+	Plans are not available: {why}	計畫無法使用：{why}
+	Recently used	最近使用
+	Remove from favourites	從收藏移除
+	Replace keyframes	取代關鍵影格
+	Risks	風險
+	Session	工作階段
+	Show report	顯示報告
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	此片段在該配方動畫的位置已有關鍵影格。要改用配方的關鍵影格嗎？一次復原即可還原。
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	結果與來源程式的輸出不完全相同：{unsupported} 個項目未匯入，{converted} 個項目為近似轉換。
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	此專案沒有 3D 資產。請匯入 glTF、GLB、OBJ 或 STL 檔案。
+	Tip	提示
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
+	{n} plans	{n} 個計畫
+	Routes in use	使用中的路徑
+	Runs on	執行於
+	Then	然後
+	No job has chosen a route yet.	尚無任務選擇路徑。
+	Compositing (preview and export)	合成（預覽與匯出）
+	H.264 export encoding	H.264 匯出編碼
+	H.265 export encoding	H.265 匯出編碼
+	not enough free memory	可用記憶體不足
+	the backend does not take this job here	此後端在這裡不接受該工作
+	A note stays inside one section.	註解只能留在同一個章節內。
+	Acceptance change	驗收標準變更
+	Accepted	已接受
+	Add note on selection	為所選內容新增註解
+	Annotations	註解
+	Blocking issue	阻擋問題
+	Comment {n}: {body}	留言 {n}:{body}
+	Compare versions	比較版本
+	Compare with this version	與此版本比較
+	Decision	決定
+	Deferred	已延後
+	Dependency	相依性
+	Missing requirement	缺少的需求
+	New version: {place}	新版本:{place}
+	Place on selection	放到所選內容上
+	Question	問題
+	Resolve	解決
+	Risk	風險
+	Save comment	儲存留言
+	Scope violation	範圍越界
+	Select some text first.	請先選取文字。
+	The scope changed: {fields}	範圍已變更:{fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	所選內容不在可加註解的文字中(表格與引用不行)。
+	The selection is too long for a note.	所選內容太長,無法作為註解。
+	The two versions have the same content.	兩個版本的內容相同。
+	Version {n}: {title}	版本 {n}:{title}
+	Withdraw	撤回
+	Write a comment first.	請先寫留言。
+	You	你
+	Your comment on the selected text	你對所選文字的留言
+	added	已新增
+	answered by the agent	代理已回覆
+	carried here	已帶到此處
+	changed	已變更
+	here	此處
+	moved	已移動
+	needs a new place	需要新位置
+	no longer provided	不再提供
+	now provided	現已提供
+	open	未解決
+	placed by you	由你放置
+	removed	已移除
+	resolved	已解決
+	text not found	找不到文字
+	too large for a word comparison	太大,無法逐詞比較
+	withdrawn	已撤回
+	3DL LUT	3DL LUT
+	Calibration Noise	校準雜訊
+	Calibration noise written to {path}.	校準雜訊已寫入 {path}。
+	Common LUT Format	通用 LUT 格式
+	Create Calibration Noise	建立校準雜訊
+	Create Calibration Noise…	建立校準雜訊…
+	Cube LUT	Cube LUT
+	Export LUT	匯出 LUT
+	Export this LUT as a CLF, cube or 3DL file	將此 LUT 匯出為 CLF、cube 或 3DL 檔案
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	依 SMPTE ST 2095-1 產生的帶限粉紅雜訊，約 −21.5 dBFS RMS，寫入為 24 位元 WAV 檔案。
+	Spectrogram	頻譜圖
+	No audio to show	沒有可顯示的音訊
+	Sequence mix	序列混音
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	人工智慧
+	Kind	種類
+	Object	物件
+	Pause	暫停
+	Resume	繼續
+	This job cannot be paused.	此工作無法暫停。
+	Skill	技能
+	Step	步驟
+	Apply this edit plan?	要套用此剪輯計畫嗎？
+	Plan token	計畫權杖
+	Base revision	基準修訂號
+	Changes	變更
+	No changes	無變更
+	The project changed; this plan was not applied.	專案已變更；此計畫未套用。
+	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	新增 3D 燈光
+	Add 3D Scene Node	新增 3D 場景節點
+	Add Virtual Camera	新增虛擬攝影機
+	Scene3d	3D 場景
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 演職員表
+	Credits Editor	演職員表編輯器
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	在 CFA4 Qt 編輯器的演職員表工作區中開啟 CFA4 演職員表檔案或範本
+	CFA4 credits file	CFA4 演職員表檔案
+	CFA4 credits template	CFA4 演職員表範本
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic 需要套件語言：否則聲音會被標示為英語 (en-US)。
+	Required (RFC 5646 tag, e.g. hu-HU)	必填（RFC 5646 標籤，例如 zh-Hant-TW）
+	As the sound (RFC 5646 tag, e.g. en-US)	與聲音相同（RFC 5646 標籤，例如 zh-Hant-TW）
+	Sound language	聲音語言
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	請選擇聲音語言：否則 DCP-o-matic 會把聲音標示為英語 (en-US)。
+	Smart Cut cancelled; nothing was written.	智慧剪下已取消；未寫入任何內容。
+	The engine did not start the Smart Cut.	引擎未啟動智慧剪下。
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 狀態
+	Make DCP with DCP-o-matic…	使用 DCP-o-matic 製作 DCP…
+	Make KDM with DCP-o-matic…	使用 DCP-o-matic 製作 KDM…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic 僅包含在 CFA4 的 .deb 套件中。
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	已連接的裝置
+	What to do	處理方式
+	Device access	裝置存取
+	Deck access (udev rule)	Deck 存取（udev 規則）
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4 目前讀取的裝置。無法運作的裝置會顯示發生了什麼事以及該怎麼做。
+	The device list could not be read: {error}	無法讀取裝置清單：{error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	無需 root 即可開啟 AJAZZ / MiraBox Deck 的 udev 規則。.deb 套件已安裝此規則；AppImage 或 tarball 請在此安裝。Plan… 會顯示確切的檔案。
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	無法從此版本安裝該規則。請將 CFA4 壓縮檔（packaging/linux）中的 71-cfa4-deck-adapters.rules 複製到主機的 /etc/udev/rules.d/，重新載入 udev，並重新插入裝置。
+	{pct} %  Paused	{pct} %  已暫停
+	Batch Shots from Markers…	依標記批次匯出鏡頭…
+	CLF profile…	CLF 設定檔…
+	Check CLF profile	檢查 CLF 設定檔
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	依 SMPTE ST 2136-10 廣播設定檔檢查 CLF 檔案
+	Broadcast profile	廣播設定檔
+	The profile the file declares	檔案宣告的設定檔
+	{path}: conforms to {profile}	{path}：符合 {profile}
+	{path}: does not conform to {profile}	{path}：不符合 {profile}
+	{path}: names no broadcast profile and does not conform	{path}：未指定廣播設定檔，且不符合
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	快速配音
+	Lower the original voice	降低原聲
+	Mute the original voice	靜音原聲
+	Keep the original voice	保留原聲
+	The transcript's language	逐字稿的語言
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	翻譯需要翻譯模型；尚未安裝，因此配音維持逐字稿的語言
+	Dubbing…	正在配音…
+	Dubbed: {count} sentences ({language})	已配音：{count} 句（{language}）
+	{count} sentences dubbed	已配音 {count} 句
+	{count} too long: shorten them with Fit to Clip	{count} 句過長：請用「配合剪輯」縮短
+	Transcribe the clip first: Captions ▸ Make Captions	請先轉錄剪輯：字幕 ▸ 建立字幕
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	套件有一個可讀取的資產對應表（ASSETMAP.xml 或 ASSETMAP）
+	The asset map is well-formed and complete	資產對應表格式正確且完整
+	Asset map ids are unique	資產對應表中的 ID 唯一
+	Every chunk path is relative and stays inside the package	每個 chunk 路徑都是相對路徑，且位於套件內
+	Every chunk file exists and is a regular file	每個 chunk 檔案都存在且為一般檔案
+	The asset map declares at least one packing list	資產對應表至少宣告一個裝箱清單
+	Every packing list and composition playlist in the package folder is in the asset map	套件資料夾中的每個裝箱清單和合成播放清單都在資產對應表中
+	Every packing list is well-formed and complete	每個裝箱清單格式正確且完整
+	Every packing list asset is in the asset map	裝箱清單中的每個資產都在資產對應表中
+	Every file has the size its packing list declares	每個檔案的大小與其裝箱清單宣告的相符
+	Every file has the SHA-1 its packing list declares	每個檔案的 SHA-1 與其裝箱清單宣告的相符
+	Every composition playlist is well-formed and complete	每個合成播放清單格式正確且完整
+	Every composition playlist is in a packing list	每個合成播放清單都在某個裝箱清單中
+	Every reel asset is in a packing list (or the package is a VF)	每個捲資產都在某個裝箱清單中（或套件是 VF）
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration 位於 IntrinsicDuration 之內
+	The assets of a reel have the same duration and edit rate	同一捲的資產時間長度和編輯速率相同
+	Every document is of the profile's standard (SMPTE or Interop)	每份文件都符合設定檔的標準（SMPTE 或 Interop）
+	Track files are valid MXF of the declared kind	軌道檔案是所宣告類型的有效 MXF
+	Picture codestreams follow the DCI JPEG 2000 profiles	影像碼流符合 DCI JPEG 2000 設定檔
+	Picture size, aspect ratio and frame rate are of a cinema format	影像尺寸、長寬比和影格率屬於戲院格式
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	聲音軌道檔案為 24 位元 48/96 kHz PCM，聲道配置有效
+	Loudness and peaks are measured and within the profile	響度和峰值已量測，且在設定檔範圍內
+	Immersive audio track files are valid IAB	沉浸式音訊軌道檔案是有效的 IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	輔助資料軌道檔案（ST 429-14）是速率和長度與捲資產相符的 MXF；未知的資料類型會被回報，但不判定為失敗
+	Subtitle and caption documents and their fonts are valid	字幕和說明文字文件及其字型有效
+	The content title follows the ISDCF naming convention	內容標題符合 ISDCF 命名規範
+	Signatures of CPL and PKL verify	CPL 和 PKL 的簽章驗證通過
+	The signer certificate chain is valid	簽署者的憑證鏈有效
+	Composition markers are present and in range	合成標記存在且在範圍內
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	影像尺寸、影格率和 2D/3D 屬於 RDD 52 表 1 中的格式之一（無 Full 容器）
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	每個影像影格都有 TLM 標記（RDD 52，第 10.2 節）
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	聲音軌道檔案以 48 kHz 取樣（RDD 52，第 10.3 節）
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	合成符合 RDD 52 第 8.1 至 8.5 節和第 8.7 節（註解、定時文字進入點、雜湊、標記、簽章）
+	The packing list follows RDD 52 section 9 (annotation, signature)	裝箱清單符合 RDD 52 第 9 節（註解、簽章）
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	合成中只要有一個軌道檔案已加密，則全部加密（RDD 52，第 10.1 節）
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	合成有一個 CompositionMetadataAsset（RDD 52，第 8.6.1 節）
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	加密的軌道檔案帶有 HMAC-SHA1 訊息完整性碼（RDD 52，第 10.1 節）
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	合成沒有 MainCaption 或 ClosedSubtitle；字幕和隱藏式字幕軌道在每一捲上相同（RDD 52，第 8.3 節）
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	定時文字符合 RDD 52 第 7.2 節和第 10.4 節，隱藏式字幕還須符合 ISDCF Doc 9（語言、開始時間、顯示長度，無影像、淡變或重疊）
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	聲音軌道檔案的 Channel Configuration 為 4，MCA 標籤沒有音場群組的群組，聲道 9、10 和 16 無標籤，且每一捲配置相同（RDD 52，第 10.3 節）
+	Reference engine messages outside the catalogue rules	目錄規則之外的參考引擎訊息
+	Quick Scan	快速掃描
+	Full Integrity	完整性
+	SMPTE Cinema	SMPTE 戲院
+	Interop Cinema	Interop 戲院
+	Subtitle & Accessibility	字幕與無障礙
+	Audio Quality	音訊品質
+	Delivery Preflight	交付前檢查
+	The details of a finding are shown in English.	檢查結果的詳細資訊以英文顯示。
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	每個 Language 值都是格式正確的語言標記 (RFC 5646)
+	Rolling Shutter Repair	捲簾快門修復
+	Light Wrap	光包裹
+	Wrap Width	包裹寬度
+	Wrap Intensity	包裹強度
+	Encrypt for players (CENC)	為播放器加密（CENC）
+	Key file (created if missing)	金鑰檔案（不存在則建立）
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	任何擁有金鑰檔案的人都能播放這部影片，請妥善保管。沒有授權伺服器，沒有 DRM。
+	Choose a key file.	請選擇金鑰檔案。
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	驅動程式調查目錄
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	這是調查清單，不是支援清單。CFA4 不會安裝任何驅動程式：請繼續使用系統已在使用的驅動程式。
+	The driver catalog could not be read.	無法讀取驅動程式目錄。
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 指明 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1，並提供有效的 MainSoundConfiguration（RDD 52 第 8.6 節，ST 429-16）
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	轉錄
+	GENERATING	產生中
+	ERROR	錯誤
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 給出影像軌道檔案的儲存區域和作用區域，以及恰好一個 MCASubDescriptors 元素（RDD 52 第 8.6 節，ST 429-16）
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	變體
+	Hook	開場鉤子
+	Call to action	行動呼籲
+	Narrator	旁白
+	Add Variant	新增變體
+	Remove Variant	移除變體
+	Queue for export	加入輸出佇列
+	Make Variants	製作變體
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	每一列都會從此剪輯產生獨立的序列：媒體共用，只有差異是新的
+	The quick clip's sound	快速剪輯的聲音
+	Same aspect	相同長寬比
+	Making variants…	正在製作變體…
+	{count} variants made	已製作 {count} 個變體
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	請至少填寫一列：開場鉤子、行動呼籲、旁白、語言或長寬比
+	Quick Clip Variants	快速剪輯變體
+	UI Font Size	介面字型大小
+	Not recommended on this machine.	不建議在此電腦上使用。
+	Preparation needed.	需要先做準備。
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare 模組已載入，但顯示卡之間的複製尚未驗證：請執行指南中的複製測試。
+	Cannot be determined: some data cannot be read.	無法判斷：部分資料無法讀取。
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	兩張顯示卡分別連接在兩個不同的處理器上，因此直接複製可能比經由系統記憶體更慢。請關機後將兩張顯示卡都移到同一處理器的插槽。
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	兩張顯示卡都在晶片組之後，複製的資料可能在沒有任何錯誤訊息下遺失。請至少將一張顯示卡插入直連處理器的插槽。
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	記憶體視窗（BAR1）較小，因此只能共用小型緩衝區。請在 BIOS 中開啟 Above 4G Decoding 與 Resizable BAR，或參閱指南。
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot 已開啟，本機編譯的模組須以您自己的金鑰簽署後才能載入。
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU 正在轉換位址：指南要求使用核心參數 iommu=pt。
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	不支援此 NVIDIA 驅動程式分支（支援：580、590、595、615、620）。
+	The VRAMShare module is not loaded.	VRAMShare 模組未載入。
+	Processor of each card	每張顯示卡所屬的處理器
+	Slot wiring	插槽連接方式
+	Memory window (BAR1)	記憶體視窗（BAR1）
+	NVIDIA driver version	NVIDIA 驅動程式版本
+	VRAMShare module	VRAMShare 模組
+	Not readable: {items}	無法讀取：{items}
+	You do not have to do anything: data moves between the cards through system memory.	您無需做任何事：資料經由系統記憶體在顯示卡之間傳輸。
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	CFA4 目前尚無任何功能使用 VRAMShare。安裝它只對您自己的程式（llama.cpp、PyTorch、vLLM）有幫助。
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	如果您的顯示卡支援 CUDA P2P（以 nvidia-smi topo -p2p r 檢查），請使用它而非 VRAMShare。
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	警告：VRAMShare 仍屬實驗性質。它會以重新編譯的模組取代 NVIDIA 核心模組。更換期間圖形工作階段會停止，驅動程式或核心錯誤可能導致電腦停擺並遺失資料，且不保證支援您的顯示卡組合。
+	Setup guide of the VRAMShare project ({version})	VRAMShare 專案安裝指南（{version}）
+	Memory sharing between graphics cards (VRAMShare)	顯示卡之間的記憶體共享（VRAMShare）
+	Apply Anyway	仍然套用
+	Correct clock drift (changes clip speed)	校正時脈漂移（會改變剪輯速度）
+	{name}: offset {seconds} s, reliable match	{name}：偏移 {seconds} 秒，比對可靠
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}：偏移 {seconds} 秒，比對不可靠。請檢查，或改用標記或入點。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
+	Analyzing audio…	正在分析音訊…
+	Insert the selected words at the playhead	在播放指示器插入所選文字
+	Overwrite with the selected words at the playhead	在播放指示器以所選文字覆寫
+	Show Source Transcript (Shift+Z)	顯示來源文字稿（Shift+Z）
+	A subclip is inserted whole. Open its master clip to pick words.	子剪輯會整段插入。要挑選文字，請開啟其主剪輯。
+	Transcribe clip	轉錄剪輯
+	Open a clip in the Source monitor to see its transcript.	在來源監看器開啟剪輯即可查看其文字稿。
+	Copy Keyframes	複製關鍵影格
+	Paste Keyframes	貼上關鍵影格
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	已匯入：{imported}，已略過：{skipped}（已存在），已拒絕：{failed}
+	Changed by hand	已手動修改
+	Back to Template Value	還原為範本值
+	Changed by hand: {count}	手動修改項目：{count}
+	Update From Template	從範本更新
+	Hand-changed values kept: {count}	保留的手動修改值：{count}
+	Reset to Template Value	重設為範本值
+	Apply New Version	套用新版本
+	Track Plane	追蹤平面
+	Track plane backward and apply	向後追蹤平面並套用
+	Track plane forward and apply	向前追蹤平面並套用
+	Tracking {done}/{total}	正在追蹤 {done}/{total}
+	Plane applied	已套用平面
+	External source: {summary}	外部來源：{summary}
+	{provider}, revision {revision}, {file}	{provider}，修訂版 {revision}，{file}
+	{provider}, revision {revision}	{provider}，修訂版 {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	逐字
+	Pop	彈出
+	No reveal	無出現效果
+	Yellow badge	黃色徽章
+	White bubble	白色氣泡
+	Outlined text	描邊文字
+	In the center	置中
+	Near the top	靠近頂部
+	Near the bottom	靠近底部
+	Reveals and Stickers	出現效果與貼紙
+	Start on the beat	依節拍開始
+	Reveal Texts	顯示文字
+	Sticker text, e.g. NEW!	貼紙文字，例如 NEW!
+	Add Sticker	新增貼紙
+	{count} texts revealed	已顯示 {count} 段文字
+	Quick Clip Reveal	快速剪輯出現效果
+	Quick Clip Sticker	快速剪輯貼紙
+	Render previews automatically when idle	閒置時自動算繪預覽
+	Idle time before automatic rendering	自動算繪前的閒置時間
+	Disk limit for automatic previews	自動預覽的磁碟上限
+	live data	即時資料
+	Data Source…	資料來源…
+	Fill the selected graphic cue's properties from a CSV or JSON file	從 CSV 或 JSON 檔案填入所選圖形提示項的屬性
+	Data row	資料列
+	Data files (*.csv *.json)	資料檔案 (*.csv *.json)
+	Data Source	資料來源
+	A change of the file also changes the picture on air	檔案變更時播出畫面也隨之變更
+	Data file	資料檔案
+	Only a graphic made from a template can take data.	只有由範本製作的圖形才能接收資料。
+	Bind Graphic Data	為圖形綁定資料
+	Read Graphic Data	讀取圖形資料
+	Review Notes	審閱備註
+	Add Review Note	新增審閱備註
+	List Review Notes	列出審閱備註
+	Remove Review Note	移除審閱備註
+	Write a note for this range…	為此範圍寫一則備註…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	沒有審閱備註。備註屬於入點與出點之間的範圍，或播放指示器處的影格。
+	Review notes are not saved with the project.	審閱備註不會隨專案儲存。
+	{note} (changed since the note was made)	{note}（新增備註後內容已變更）
+	A file name cannot be used. Rename the file and try again.	無法使用該檔名。請重新命名檔案後再試一次。
+	A file or folder was not accepted. See the details.	檔案或資料夾未被接受。請查看詳細資料。
+	A limit was exceeded or something required is missing. See the details.	已超出限制，或缺少必要的內容。請查看詳細資料。
+	A source file changed during the run. Nothing was written.	執行期間來源檔案發生了變化。未寫入任何內容。
+	Add at least one input file.	請至少新增一個輸入檔案。
+	Audio peaks	音訊峰值
+	Black level limit	黑位準上限
+	CFA4's own FFmpeg	CFA4 內建的 FFmpeg
+	Canceled	已取消
+	Check Installation	檢查安裝
+	Check the content	內容檢查
+	Choose a work folder.	請選擇工作資料夾。
+	Choose an output file name.	請選擇輸出檔名。
+	Contact sheet file name	接觸表檔案
+	Cut sensitivity	剪切靈敏度
+	Cut tolerance (s)	剪切容差（秒）
+	Deep analysis	額外測量
+	Delivery Check	交付檢查
+	Detect Black Borders	黑邊偵測
+	EDL file name	EDL 檔案
+	Elapsed	已經過時間
+	Export ProRes	匯出為 ProRes
+	FFmpeg license	FFmpeg 授權
+	FFmpeg or ffprobe was not found.	找不到 FFmpeg 或 ffprobe。
+	FFmpeg version	FFmpeg 版本
+	Find Scenes	場景偵測
+	Find beats	偵測節拍
+	Follow the center of motion	跟隨運動
+	Frame-accurate cut	逐格精確剪切
+	Highlight ratio	精彩片段比例
+	Ink-saving colors	節省墨水的顏色
+	Input files:	輸入檔案：
+	Job Monitor	工作監視器
+	Keep the edit list	保留編輯清單
+	Largest file (MB)	最大大小（MB）
+	List only	僅列出
+	Longest duration (s)	最長時間長度（秒）
+	Longest scene (s)	最長場景（秒）
+	Loudness range (LU)	響度範圍（LU）
+	Margin (s)	餘裕（秒）
+	Measure only	僅測量
+	Media Operations	媒體操作
+	Media inspection tool (ffprobe)	媒體檢查工具（ffprobe）
+	Minimum confidence	最低信賴度
+	Most cuts	最多剪切次數
+	Normalize Loudness	響度校正
+	Operation	操作
+	Operation:	操作：
+	Output file name:	輸出檔名：
+	Platform	平台
+	Probe	媒體資訊
+	Python version	Python 版本
+	Quarterly review of the skill version	媒體工具版本的季度審查
+	Rank by	排序依據
+	Refused	已拒絕
+	Round to (pixels)	四捨五入到（像素）
+	Run	執行
+	Sample rate (Hz)	取樣率（Hz）
+	Sampled	已抽樣
+	Samples	取樣數
+	Seconds to examine	檢查的秒數
+	Segments (START-END, …)	片段（開始-結束，…）
+	Sheet width (pixels)	寬度（px）
+	Shortest piece to keep (s)	保留的最短片段（秒）
+	Shortest scene (s)	最短場景（秒）
+	Shortest silence (s)	最短靜音（秒）
+	Shots	鏡頭
+	Silence threshold (dB)	靜音門檻（dB）
+	Skill folder	媒體工具資料夾
+	Skill scripts	媒體工具指令碼
+	Skill version	媒體工具版本
+	Skip the loudness check	略過響度檢查
+	Speech	語音
+	Speech aware	辨識語音
+	Target duration (s)	目標長度（秒）
+	Target loudness (LUFS)	目標響度（LUFS）
+	The answer of the tool could not be read, or the output file is missing.	無法讀取工具的回應，或輸出檔案遺失。
+	The installation has a problem.	安裝有問題。
+	The installation is ready.	安裝已就緒。
+	The list of operations is not available yet.	操作清單目前無法使用。
+	The operation did not complete.	操作未完成。
+	The operation failed. The source files are unchanged.	操作失敗。來源檔案未變更。
+	The operation took too long and was stopped.	操作耗時過長，已停止。
+	The operation used too much memory and was stopped.	操作使用的記憶體過多，已停止。
+	The operation was canceled. No output file was written.	操作已取消。未寫入輸出檔案。
+	The operation “{op}” has no setting “{key}”.	操作「{op}」沒有設定「{key}」。
+	The operation “{op}” is not available.	操作「{op}」無法使用。
+	The request could not be read.	無法讀取該要求。
+	The result did not pass the check. See the details.	結果未通過檢查。請查看詳細資料。
+	The setting “{key}” of “{op}” has an invalid value.	「{op}」的設定「{key}」值無效。
+	Tiles (columns x rows)	圖塊（欄 x 列）
+	Time map file name	時間對應檔案
+	True peak limit (dBTP)	真峰值上限（dBTP）
+	Variable frame rate guard	可變影格率保護
+	Waiting	等待中
+	Work folder:	工作資料夾：
+	“{value}” is not a valid number for “{name}”.	「{value}」不是「{name}」的有效數字。
+	Click Lock: hold the button still to drag without holding it	Click Lock：按住按鈕不動，即可放開按鈕拖曳
+	Click Lock: click to drop, Esc to cancel	Click Lock：按一下放下，按 Esc 取消
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	鏡頭參照…
+	Shot Reference	鏡頭參照
+	Shot UUID (empty removes the reference):	鏡頭 UUID（留空則移除參照）：
+	Touch screen: detected	觸控螢幕：已偵測到
+	Touch screen: not detected	觸控螢幕：未偵測到
+	Touchpad gestures: detected	觸控板手勢：已偵測到
+	Touchpad gestures: not detected	觸控板手勢：未偵測到
+	Analyze the motion of this clip now; click again to stop	立即分析此剪輯的運動；再按一下可停止
+	Analyzing {done}/{total}	正在分析 {done}/{total}
+	Analysis stopped	分析已停止
+	Cached analyses: {files} ({size})	已快取的分析：{files}（{size}）
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position：只跟隨畫面的位移。最快，偽影最少。
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation：同時校正傾斜和縮放漂移。
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective：校正攝影機整體的轉動。適合大多數手持鏡頭。
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp：扭曲畫面以同時消除視差抖動。最慢，需要較長且可追蹤的鏡頭。
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	符合
+	Warns	警告
+	Profile…	設定檔…
+	Look at, copy or change the limits of this profile	檢視、複製或變更此設定檔的限值
+	Quality Check Profile	品質檢查設定檔
+	Mandatory	必要
+	Optional	選用
+	Ignore	忽略
+	Forbid	禁止
+	Require	要求
+	Warn	警告
+	Name (id)	名稱（ID）
+	Human review	人工複核
+	Containers allowed	允許的容器
+	Video codecs	視訊編解碼器
+	Bit depth	位元深度
+	Chroma subsampling	色度子取樣（chroma）
+	Alpha channel	Alpha 色板
+	Audio codecs	音訊編解碼器
+	True peak at most (dBTP)	真峰值上限（dBTP）
+	Programme loudness (LUFS)	節目響度（LUFS）
+	A file with decode errors always fails.	有解碼錯誤的檔案一律不合格。
+	Frame count may differ by	畫格數允許相差
+	Duration may differ by (ms)	長度允許相差（ms）
+	Audio and picture end apart by (ms)	聲音與畫面結尾允許相差（ms）
+	Streams the plan does not expect	計畫中沒有的串流
+	Discard Changes	捨棄變更
+	Saved.	已儲存。
+	Web delivery	網路交付
+	Broadcast (EBU R 128)	廣播（EBU R 128）
+	Archive: FFV1 in Matroska	封存：Matroska 中的 FFV1
+	Archive: ProRes in QuickTime	封存：QuickTime 中的 ProRes
+	Mezzanine	中間格式（mezzanine）
+	Blank (basic checks only)	空白（僅基本檢查）
+	Streaming and download files: loudness, peaks, picture and a clean decode.	用於串流與下載的檔案：響度、峰值、畫面與乾淨的解碼。
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	依 EBU R 128 的廣播交付：-23 LUFS、真峰值、精確到畫格的長度。
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	無損封存：Matroska 中的 FFV1，至少 10 位元，至少 24 位元的 PCM 音訊。
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	封存或母帶：QuickTime 中的 ProRes 422 HQ 或 4444，PCM 音訊。
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	步驟之間的工作副本：ProRes 或 DNxHR，PCM 音訊，人工複核為選用。
+	Only opens, decodes and counts frames: a starting point for your own limits.	只開啟、解碼並計算畫格：設定您自己限值的起點。
+	from	從
+	to	到
+	Built-in	內建
+	Requirement	要求
+	Passes from	符合下限
+	Passes to	符合上限
+	Warns outside	超出範圍時警告
+	Container and video	容器與視訊
+	Checks	檢查項目
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	這是內建設定檔。請為它取個自己的名稱並儲存：副本可以隨意修改。
+	Your own profile. Saving it raises its version.	您自己的設定檔。儲存會提高其版本號。
+	Save as My Profile	另存為我的設定檔
+	Needed	必須填寫
+	Not a valid value	值無效
+	Needed when a warning band is set	設定警告區間時必填
+	Needed when a warning list is set	設定警告清單時必填
+	Some values are not valid; they are marked next to the field.	有些值無效；已在欄位旁標出。
+	Unknown	未知
+	LUT Information	LUT 資訊
+	Input Color Space	輸入色彩空間
+	Output Color Space	輸出色彩空間
+	LUT Type	LUT 類型
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT 需要 {lut}，但剪輯訊號為 {signal}。
+	Double log conversion: the clip is already decoded from {space}.	重複的 Log 轉換：剪輯已依 {space} 解碼。
+	Halation	光暈
+	Dither 8-bit output	對 8 位元輸出進行遞色
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	減少平滑漸層中的色帶；不影響 10 位元與 HDR 輸出
+	Monitor Assist	監視器輔助
+	Monitoring LUT	監看 LUT
+	False Color	偽色
+	Zebra Stripes	斑馬紋
+	Gamut and Clipping Warning	色域與削波警告
+	Assist Levels…	輔助準位…
+	SDR levels (IRE)	SDR 準位 (IRE)
+	HDR levels (cd/m²)	HDR 準位 (cd/m²)
+	False color level {n}	偽色準位 {n}
+	Zebra low	斑馬紋下限
+	Zebra high	斑馬紋上限
+	The levels must ascend.	準位必須遞增。
+	The monitoring LUT is no longer in the project.	監看 LUT 已不在專案中。
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	核心偵測到
+	Kernel driver	核心驅動程式
+	Reported by the hardware, not measured.	由硬體回報，未經實測。
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕為明文，因為 Interop 字幕無法加密（ISDCF Doc 14）
+	Note on Picture	在畫面上加註記
+	Click or drag on the Program monitor	在節目監視器上按一下或拖曳
+	Write a note for this spot…	為此位置撰寫註記…
+	Save Grade as LUT…	將調色另存為 LUT…
+	Identity HaldCLUT…	中性 HaldCLUT…
+	Import CDL…	匯入 CDL…
+	Export CDL…	匯出 CDL…
+	Save the clip's color effects as a .cube or .clf LUT	將剪輯的色彩效果儲存為 .cube 或 .clf LUT
+	LUT size	LUT 尺寸
+	not a per-pixel color effect	不是逐像素色彩效果
+	masked effect	含遮罩的效果
+	keyframed: current frame value used	含關鍵影格：使用目前影格的值
+	HSL Denoise	HSL 降噪
+	HSL Blur	HSL 模糊
+	HSL Show Mask	HSL 遮罩顯示
+	{path}: grade saved as LUT	{path}：調色已儲存為 LUT
+	Not in the LUT: {effect} ({reason})	未包含於 LUT：{effect}（{reason}）
+	ASC CDL correction	ASC CDL 校正
+	LUT Library	LUT 資料庫
+	User LUT folder	使用者 LUT 資料夾
+	Validate…	驗證…
+	3D Asset Check	3D 資產檢查
+	Skeleton:	骨架：
+	Check results:	檢查結果：
+	Save Report…	儲存報告…
+	Not verifiable	無法驗證
+	Check error	檢查錯誤
+	The report was saved.	報告已儲存。
+	Bank {bank} of {banks}	第 {bank} 組，共 {banks} 組
+	This codec cannot go into the chosen container.	此編解碼器無法放入所選容器。
+	This container is not supported for copying.	此容器不支援複製。
+	This cut point cannot be copied without re-encoding.	此剪輯點無法在不重新編碼的情況下複製。
+	The settings do not match the source.	設定與來源不相符。
+	The source has invalid timestamps.	來源的時間戳記無效。
+	This stream format cannot be copied unchanged.	此串流格式無法原樣複製。
+	A bit-exact copy would need a change to the stream data.	位元完全一致的複製需要變更串流資料。
+	This change is not allowed in this copy mode.	此變更在目前的複製模式下不被允許。
+	The bit-exact copy failed its check.	位元完全一致的複製未通過檢查。
+	The compatible copy failed its check.	相容複製未通過檢查。
+	The source file changed during the copy.	複製期間來源檔案已變更。
+	Reading or writing the file failed.	讀取或寫入檔案失敗。
+	Copy cancelled.	複製已取消。
+	The output file could not be written safely.	無法安全寫入輸出檔案。
+	HFR Timecode	HFR 時間碼
+	HFR Timecode…	HFR 時間碼…
+	Frame count:	影格數：
+	Codeword:	碼字：
+	TLX Inspector	TLX 檢查器
+	TLX Inspector…	TLX 檢查器…
+	Inspect	檢查
+	Items:	項目：
+	Profiles:	設定檔：
+	MCA / MGA Labels	MCA / MGA 標籤
+	MCA / MGA Labels…	MCA / MGA 標籤…
+	Labels:	標籤：
+	ST 2046-1 Safe Areas	ST 2046-1 安全區域
+	Safe Area Preset:	安全區域預設：
+	3-D Camera	3D 攝影機
+	Field of View	視野
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 攝影機：跟隨攝影機真實的 3D 路徑，讓有景深且攝影機移動的鏡頭保持自然。需要真正移動的攝影機；否則使用 Subspace Warp。
+	List Cameras	列出相機
+	Get Camera	取得相機
+	Set Camera	設定相機
+	Delete Camera	刪除相機

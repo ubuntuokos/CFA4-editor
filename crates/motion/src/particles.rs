@@ -1,0 +1,319 @@
+//! Basic particle emitter (N-7, CFA4-UNREAL-CAPABILITY-ADAPTATION-001 §31).
+//!
+//! One emitter makes particles at a steady rate. Every particle is a closed-form function of the
+//! emitter's numbers, its seed, its index and the time, so any frame is computed without simulating the
+//! frames before it, and every machine gets the same frame (determinism rule G-8). There is no module
+//! graph and no event system: speed, lifetime, gravity, a size curve and a colour curve, drawn as a
+//! point or as a round sprite.
+//!
+//! Particle `i` is born at `i / rate` seconds, lives `life` seconds, leaves the origin at an angle drawn
+//! from `direction ± spread / 2` with a speed of `speed * (1 ± speed_random)` (a seeded hash gives both)
+//! and then falls under `gravity`. Directions: 0° is up, positive turns clockwise (screen y grows down).
+//!
+//! Every number is checked first ([`Emitter::validate`]): non-finite or out-of-range values are an error,
+//! never a panic, and one frame returns at most [`MAX_PARTICLES`] particles (the newest ones).
+
+use cfa4_geom::Vec2;
+use cfa4_time::Tick;
+
+use crate::error::MotionError;
+use crate::limits::{MAX_COORD, MAX_LIFE, MAX_PARTICLES, MAX_RATE};
+
+/// How one particle is drawn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
+pub enum Shape {
+    /// A dot one pixel wide whatever the size curve says.
+    Point,
+    /// A soft round sprite whose diameter follows the size curve.
+    #[default]
+    Sprite,
+}
+
+/// The emitter: all numbers are in pixels, seconds and degrees.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Emitter {
+    pub origin: Vec2,
+    /// Particles born per second.
+    pub rate: f64,
+    /// Seconds a particle lives.
+    pub life: f64,
+    /// Centre of the cone, degrees; 0 is up, positive is clockwise.
+    pub direction_deg: f64,
+    /// Width of the cone, degrees (0..=360).
+    pub spread_deg: f64,
+    /// Start speed, pixels per second.
+    pub speed: f64,
+    /// Random share of the speed, 0..=1.
+    pub speed_random: f64,
+    /// Acceleration, pixels per second squared (y grows down, so a positive y falls).
+    pub gravity: Vec2,
+    /// Sprite diameter at birth and at death, pixels.
+    pub size_start: f64,
+    pub size_end: f64,
+    /// Straight (non-premultiplied) RGBA at birth and at death, each 0..=1; alpha is the opacity.
+    pub color_start: [f32; 4],
+    pub color_end: [f32; 4],
+    /// Also fade the opacity linearly to zero over the lifetime.
+    pub fade: bool,
+    pub shape: Shape,
+    pub seed: u64,
+}
+
+/// One live particle at one instant.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Particle {
+    /// Birth number (0 is the first particle).
+    pub index: u64,
+    /// Seconds since birth, `0 <= age < life`.
+    pub age: f64,
+    pub pos: Vec2,
+    /// Dot radius in pixels (at least 0.5; a [`Shape::Point`] is always 0.5).
+    pub radius: f64,
+    /// Straight RGBA after the colour curve; alpha includes the fade.
+    pub color: [f32; 4],
+}
+
+impl Default for Emitter {
+    fn default() -> Self {
+        Self {
+            origin: Vec2::ZERO,
+            rate: 40.0,
+            life: 2.0,
+            direction_deg: 0.0,
+            spread_deg: 60.0,
+            speed: 300.0,
+            speed_random: 0.3,
+            gravity: Vec2::new(0.0, 200.0),
+            size_start: 6.0,
+            size_end: 6.0,
+            color_start: [1.0, 0.85, 0.4, 1.0],
+            color_end: [1.0, 0.85, 0.4, 1.0],
+            fade: true,
+            shape: Shape::Sprite,
+            seed: 0,
+        }
+    }
+}
+
+struct Rng(u64);
+impl Rng {
+    /// splitmix64 step, 24 bits of it as a float in `[0, 1)`.
+    fn next(&mut self) -> f64 {
+        self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        (((z ^ (z >> 31)) >> 40) as f32 / (1u64 << 24) as f32) as f64
+    }
+    fn signed(&mut self) -> f64 {
+        self.next() * 2.0 - 1.0
+    }
+}
+
+fn err(code: &'static str, msg: String) -> MotionError {
+    MotionError::new(code, msg)
+}
+
+fn lerp(a: f64, b: f64, t: f64) -> f64 {
+    a + (b - a) * t
+}
+
+impl Emitter {
+    /// Checks every number; the sampling functions call it first.
+    pub fn validate(&self) -> Result<(), MotionError> {
+        let in_range = |v: f64, lo: f64, hi: f64| v.is_finite() && (lo..=hi).contains(&v);
+        let ok = |name: &str, v: f64, lo: f64, hi: f64| {
+            if in_range(v, lo, hi) { Ok(()) } else { Err(err("MOTION_PARTICLE_RANGE", format!("`{name}` must be a number in {lo}..={hi}, got {v}"))) }
+        };
+        ok("origin.x", self.origin.x, -MAX_COORD, MAX_COORD)?;
+        ok("origin.y", self.origin.y, -MAX_COORD, MAX_COORD)?;
+        ok("rate", self.rate, 0.0, MAX_RATE)?;
+        ok("life", self.life, 0.01, MAX_LIFE)?;
+        ok("direction", self.direction_deg, -1.0e6, 1.0e6)?;
+        ok("spread", self.spread_deg, 0.0, 360.0)?;
+        ok("speed", self.speed, 0.0, 1.0e5)?;
+        ok("speed_random", self.speed_random, 0.0, 1.0)?;
+        ok("gravity.x", self.gravity.x, -1.0e5, 1.0e5)?;
+        ok("gravity.y", self.gravity.y, -1.0e5, 1.0e5)?;
+        ok("size_start", self.size_start, 0.0, MAX_COORD)?;
+        ok("size_end", self.size_end, 0.0, MAX_COORD)?;
+        for (name, c) in [("color_start", self.color_start), ("color_end", self.color_end)] {
+            if c.iter().any(|v| !v.is_finite() || !(0.0..=1.0).contains(v)) {
+                return Err(err("MOTION_PARTICLE_COLOR", format!("`{name}` must be four numbers in 0..=1, got {c:?}")));
+            }
+        }
+        Ok(())
+    }
+
+    /// Radius a particle of normalised age `u` (0..1) is drawn with.
+    fn radius_at(&self, u: f64) -> f64 {
+        match self.shape {
+            Shape::Point => 0.5,
+            Shape::Sprite => (lerp(self.size_start, self.size_end, u) / 2.0).max(0.5),
+        }
+    }
+
+    /// The particles alive at `now`, oldest first, at most `limit` of them (the newest ones; `limit` is
+    /// itself capped at [`MAX_PARTICLES`]). Before time 0, or with a rate of 0, there are none.
+    pub fn particles_at(&self, now: Tick, limit: usize) -> Result<Vec<Particle>, MotionError> {
+        self.validate()?;
+        let t = now.seconds();
+        if !t.is_finite() || t < 0.0 || self.rate <= 0.0 {
+            return Ok(Vec::new());
+        }
+        let limit = limit.min(MAX_PARTICLES) as f64;
+        let last = (t * self.rate).floor();
+        let first = ((t - self.life) * self.rate).ceil().max(0.0);
+        let count = (last - first + 1.0).clamp(0.0, limit);
+        let first = last - count + 1.0;
+        let (dir, spread) = (self.direction_deg.to_radians(), self.spread_deg.to_radians());
+        let mut out = Vec::with_capacity(count as usize);
+        for n in 0..count as u64 {
+            let i = first + n as f64;
+            let age = t - i / self.rate;
+            if !(0.0..self.life).contains(&age) {
+                continue;
+            }
+            let mut rng = Rng(self.seed.wrapping_mul(0x2545_F491_4F6C_DD1D) ^ (i as u64).wrapping_mul(0x9E37_79B9));
+            let a = dir + spread * (rng.next() - 0.5);
+            let v = self.speed * (1.0 + self.speed_random * rng.signed()).max(0.0);
+            let pos = Vec2::new(
+                self.origin.x + a.sin() * v * age + 0.5 * self.gravity.x * age * age,
+                self.origin.y - a.cos() * v * age + 0.5 * self.gravity.y * age * age,
+            );
+            let u = age / self.life;
+            let mut color = [0.0f32; 4];
+            for (k, c) in color.iter_mut().enumerate() {
+                *c = lerp(self.color_start[k] as f64, self.color_end[k] as f64, u) as f32;
+            }
+            if self.fade {
+                color[3] *= (1.0 - u) as f32;
+            }
+            if !pos.x.is_finite() || !pos.y.is_finite() || color[3] <= 0.0 {
+                continue;
+            }
+            out.push(Particle { index: i as u64, age, pos, radius: self.radius_at(u), color });
+        }
+        Ok(out)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn secs(s: f64) -> Tick {
+        Tick::from_seconds_f64(s)
+    }
+
+    fn base() -> Emitter {
+        Emitter {
+            origin: Vec2::new(100.0, 100.0),
+            rate: 10.0,
+            life: 1.0,
+            spread_deg: 0.0,
+            speed_random: 0.0,
+            speed: 50.0,
+            gravity: Vec2::ZERO,
+            fade: false,
+            ..Emitter::default()
+        }
+    }
+
+    #[test]
+    fn none_before_the_start_and_with_no_rate() {
+        let e = base();
+        assert!(e.particles_at(secs(-1.0), 100).unwrap().is_empty());
+        assert!(Emitter { rate: 0.0, ..e }.particles_at(secs(3.0), 100).unwrap().is_empty());
+    }
+
+    #[test]
+    fn flight_follows_the_formula_up_with_gravity() {
+        let e = Emitter { gravity: Vec2::new(0.0, 100.0), ..base() };
+        let ps = e.particles_at(secs(0.5), 100).unwrap();
+        // births at 0.0, 0.1 ... 0.5 -> six live particles, the oldest is 0.5 s old
+        assert_eq!(ps.len(), 6);
+        let p = ps[0];
+        assert_eq!(p.index, 0);
+        assert!((p.age - 0.5).abs() < 1e-9);
+        // straight up at 50 px/s, then 0.5 * 100 * 0.25 down
+        assert!((p.pos.x - 100.0).abs() < 1e-9);
+        assert!((p.pos.y - (100.0 - 25.0 + 12.5)).abs() < 1e-9, "{:?}", p.pos);
+    }
+
+    #[test]
+    fn direction_turns_clockwise_and_wind_pushes_sideways() {
+        let right = Emitter { direction_deg: 90.0, ..base() }.particles_at(secs(0.5), 100).unwrap();
+        assert!((right[0].pos.x - 125.0).abs() < 1e-6 && (right[0].pos.y - 100.0).abs() < 1e-6, "{:?}", right[0].pos);
+        let wind = Emitter { speed: 0.0, gravity: Vec2::new(-40.0, 0.0), ..base() }.particles_at(secs(0.5), 100).unwrap();
+        assert!((wind[0].pos.x - (100.0 - 5.0)).abs() < 1e-9);
+    }
+
+    #[test]
+    fn is_a_pure_function_of_time_and_seed() {
+        let e = Emitter { spread_deg: 120.0, speed_random: 0.5, seed: 7, ..base() };
+        let a = e.particles_at(secs(0.95), 100).unwrap();
+        // the same frame without sampling any frame before it
+        assert_eq!(a, e.particles_at(secs(0.95), 100).unwrap());
+        let other = Emitter { seed: 8, ..e }.particles_at(secs(0.95), 100).unwrap();
+        assert_ne!(a, other);
+        // the spread keeps every start direction inside the cone
+        for p in e.particles_at(secs(0.05), 100).unwrap() {
+            let (dx, dy) = (p.pos.x - 100.0, 100.0 - p.pos.y);
+            let ang = dx.atan2(dy).to_degrees();
+            assert!(ang.abs() <= 60.0 + 1e-6, "{ang}");
+        }
+    }
+
+    #[test]
+    fn size_and_colour_curves_and_fade() {
+        let e = Emitter { size_start: 20.0, size_end: 4.0, color_start: [1.0, 0.0, 0.0, 1.0], color_end: [0.0, 0.0, 1.0, 1.0], fade: true, ..base() };
+        let ps = e.particles_at(secs(0.5), 100).unwrap();
+        let oldest = ps[0]; // half way through its life
+        assert!((oldest.radius - 6.0).abs() < 1e-9, "{}", oldest.radius);
+        assert!((oldest.color[0] - 0.5).abs() < 1e-6 && (oldest.color[2] - 0.5).abs() < 1e-6);
+        assert!((oldest.color[3] - 0.5).abs() < 1e-6, "fade");
+        let newest = ps[ps.len() - 1];
+        assert!((newest.radius - 10.0).abs() < 1e-9 && (newest.color[3] - 1.0).abs() < 1e-6);
+        // a point stays one pixel wide, a tiny sprite never vanishes
+        assert_eq!(Emitter { shape: Shape::Point, ..e }.particles_at(secs(0.5), 100).unwrap()[0].radius, 0.5);
+        assert_eq!(Emitter { size_start: 0.0, size_end: 0.0, ..e }.particles_at(secs(0.5), 100).unwrap()[0].radius, 0.5);
+    }
+
+    #[test]
+    fn the_newest_particles_win_when_the_limit_is_low() {
+        let e = Emitter { rate: 1000.0, life: 3600.0, ..base() };
+        let ps = e.particles_at(secs(5.0), 10).unwrap();
+        assert_eq!(ps.len(), 10);
+        assert_eq!(ps.last().map(|p| p.index), Some(5000));
+        // never more than MAX_PARTICLES, however large the request or the backlog
+        assert_eq!(e.particles_at(secs(30.0), usize::MAX).unwrap().len(), MAX_PARTICLES);
+    }
+
+    #[test]
+    fn hostile_numbers_are_errors_not_panics() {
+        for bad in [f64::NAN, f64::INFINITY, -1.0e300, 1.0e300] {
+            for f in [
+                |e: &mut Emitter, v| e.rate = v,
+                |e: &mut Emitter, v| e.life = v,
+                |e: &mut Emitter, v| e.speed = v,
+                |e: &mut Emitter, v| e.spread_deg = v,
+                |e: &mut Emitter, v| e.gravity.y = v,
+                |e: &mut Emitter, v| e.origin.x = v,
+                |e: &mut Emitter, v| e.size_end = v,
+                |e: &mut Emitter, v| e.speed_random = v,
+            ] {
+                let mut e = base();
+                f(&mut e, bad);
+                assert!(e.particles_at(secs(1.0), 10).is_err(), "{bad}");
+            }
+        }
+        let e = Emitter { color_end: [f32::NAN, 0.0, 0.0, 1.0], ..base() };
+        assert_eq!(e.particles_at(secs(1.0), 10).unwrap_err().code, "MOTION_PARTICLE_COLOR");
+        let e = Emitter { color_start: [2.0, 0.0, 0.0, 1.0], ..base() };
+        assert!(e.validate().is_err());
+        // the largest time and the largest rate are still fine
+        assert!(Emitter { rate: MAX_RATE, ..base() }.particles_at(Tick::MAX, 10).is_ok());
+        assert!(base().particles_at(Tick::MIN, 10).unwrap().is_empty());
+    }
+}

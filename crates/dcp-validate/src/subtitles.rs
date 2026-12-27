@@ -182,6 +182,8 @@ fn resource(root: &Path, res: &Resources, name: &str) -> Option<bool> {
 pub(crate) struct Checked {
     pub sub: (Vec<Finding>, String),
     pub rdd52: (Vec<Finding>, String),
+    /// The `Language` of every subtitle document read, for `DCP.LANG.001`.
+    pub languages: Vec<crate::language::Value>,
 }
 
 /// `DCP.SUB.001` and, with `rdd52`, `DCP.RDD52.010`; `None` when cancelled.
@@ -197,6 +199,7 @@ pub(crate) fn check(
     let mut text_out = Vec::new();
     let mut cache: BTreeMap<Uuid, Read> = BTreeMap::new();
     let mut documents = BTreeSet::new();
+    let mut languages = Vec::new();
     let mut subtitles = 0usize;
     for (cpl, c) in cpls {
         for (r, reel) in c.reels.iter().enumerate() {
@@ -228,6 +231,9 @@ pub(crate) fn check(
                 let mut t = Tally::new(SUB_DOCUMENTS);
                 let first = documents.insert(id);
                 if first {
+                    if let Some(language) = &doc.language {
+                        languages.push(crate::language::Value { location: here.clone(), value: language.clone() });
+                    }
                     subtitles += doc.subtitles.len();
                     document(root, path, id, doc, resources, &mut t);
                     if rdd52 {
@@ -244,7 +250,7 @@ pub(crate) fn check(
     }
     let note = format!("{} subtitle documents with {subtitles} subtitles", documents.len());
     let text_note = format!("{} subtitle documents follow the RDD 52 timed text rules", documents.len());
-    Some(Checked { sub: (out, note), rdd52: (text_out, text_note) })
+    Some(Checked { sub: (out, note), rdd52: (text_out, text_note), languages })
 }
 
 /// Whether `units` time code units last at least `frames` frames at the document's edit rate (the
