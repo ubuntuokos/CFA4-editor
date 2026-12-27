@@ -26,6 +26,10 @@
 //!   protection, four [`StartMode`]s, leases that never restart a task from the beginning, version
 //!   checks and missed starts. The PostgreSQL store (`tasks` schema, PG-2) applies the same
 //!   operations in transactions and must pass the same tests.
+//! - **AI-job display mapping (§5.4):** [`JobDisplayState`] names are display names for AI jobs.
+//!   The authoritative AI-job state stays the AI-JOBS 1.6 machine (`queue::State`, run stages,
+//!   `cfa4-approval`). [`display_ai_job`] maps those names; it is not a second state machine.
+//!   Non-AI tasks keep the §5.4 lifecycle on the same queue states.
 //!
 //! GPU discovery is `cfa4-route`'s probe; the VRAM and display reading from sysfs is [`gpumem`]; this crate adds the system
 //! side (`/proc`, cgroup v2, PSI) and the policy. Unknown numbers stay `None` everywhere: unknown
@@ -39,6 +43,7 @@ pub mod class;
 pub mod gpumem;
 pub mod index;
 pub mod journal;
+pub mod lifecycle;
 pub mod manager;
 pub mod monitor;
 pub mod plan;
@@ -53,6 +58,10 @@ pub use budget::{Budget, BudgetSettings, GpuBudget, GpuExcluded};
 pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, ram_profile};
 pub use index::{IndexJob, IndexStage};
 pub use journal::TaskJournal;
+pub use lifecycle::{
+    AiApproval, AiJobObservation, AiJobsName, AiRunStage, JobDisplayState, LicenseSubject, MAX_ATTEMPTS, NEEDS_ACCEPTANCE, ResourceSituation, ai_jobs_name,
+    display_ai_job, display_non_ai, is_sdk_capability_id, is_transitional_capability_alias, outer_layer_may_retry,
+};
 pub use manager::{Class, Denied, GpuRequest, Grant, Manager, Request, ReservationId, Resource, WaitReason};
 pub use monitor::{Event, Level, Monitor, MonitorConfig, NominalChange, Signal};
 pub use plan::{Assessment, Confidence, Decision, Estimate, ExecutionPath, Fit, Job, Metric, Plan, Provider, Tolerance, plan};
