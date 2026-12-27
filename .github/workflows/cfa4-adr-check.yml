@@ -33,9 +33,9 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          files=$(git diff --name-only --diff-filter=ACMR "$BASE_SHA" HEAD -- 'docs/architecture/decisions/*.md' 'docs/architecture/decisions/**/*.md')
-          if [ -z "$files" ]; then
+          mapfile -t files < <(git diff --name-only --diff-filter=ACMR "$BASE_SHA" HEAD -- 'docs/architecture/decisions/*.md' 'docs/architecture/decisions/**/*.md')
+          if [ "${#files[@]}" -eq 0 ]; then
             echo "No ADR changes."
             exit 0
           fi
-          scripts/adr-check.sh $files
+          scripts/adr-check.sh "${files[@]}"
