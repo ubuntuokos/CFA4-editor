@@ -7027,3 +7027,18 @@ export.summary	Low	nizak
 	3-D Camera	3D kamera
 	Field of View	Vidno polje
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: prati stvarnu 3D putanju kamere pa kadrovi sa dubinom i pokretnom kamerom ostaju prirodni. Potrebna je kamera koja se zaista pomera; inače se koristi Subspace Warp.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Snimak 3D scene
+	Evaluate 3D Scene	Proceni 3D scenu
+	Set Virtual Camera	Podesi virtuelnu kameru
+	Remove Virtual Camera	Ukloni virtuelnu kameru
+	Set 3D Light	Podesi 3D svetlo
+	Remove 3D Light	Ukloni 3D svetlo
+	Set 3D Scene Node	Podesi čvor 3D scene
+	Remove 3D Scene Node	Ukloni čvor 3D scene
+	Add 3D Animation Track	Dodaj 3D animacionu traku
+	Set 3D Keyframe	Podesi 3D ključni kadar
+	Remove 3D Keyframe	Ukloni 3D ključni kadar
+	Set 3D Viewport State	Podesi stanje 3D prikaza
+	Set 3D Selection	Podesi 3D izbor

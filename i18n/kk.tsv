@@ -7027,3 +7027,18 @@ export.summary	Low	төмен
 	3-D Camera	3D камера
 	Field of View	Көру өрісі
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D камера: камераның нақты 3D траекториясын ұстанады, сондықтан тереңдігі бар және камера қозғалатын кадрлар табиғи күйінде қалады. Шынымен қозғалатын камера қажет; әйтпесе Subspace Warp қолданылады.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D сахна лездік суреті
+	Evaluate 3D Scene	3D сахнаны есептеу
+	Set Virtual Camera	Виртуалды камераны орнату
+	Remove Virtual Camera	Виртуалды камераны жою
+	Set 3D Light	3D жарықты орнату
+	Remove 3D Light	3D жарықты жою
+	Set 3D Scene Node	3D сахна түйінін орнату
+	Remove 3D Scene Node	3D сахна түйінін жою
+	Add 3D Animation Track	3D анимация жолын қосу
+	Set 3D Keyframe	3D негізгі кадрды орнату
+	Remove 3D Keyframe	3D негізгі кадрды жою
+	Set 3D Viewport State	3D көрініс күйін орнату
+	Set 3D Selection	3D таңдауды орнату

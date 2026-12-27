@@ -7008,3 +7008,18 @@
 	3-D Camera	3D-камера
 	Field of View	Поле зору
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-камера: слідує за реальною 3D-траєкторією камери, тож кадри з глибиною та рухомою камерою лишаються природними. Потрібна камера, яка справді рухається; інакше використовується Subspace Warp.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Знімок 3D-сцени
+	Evaluate 3D Scene	Обчислити 3D-сцену
+	Set Virtual Camera	Задати віртуальну камеру
+	Remove Virtual Camera	Вилучити віртуальну камеру
+	Set 3D Light	Задати 3D-світло
+	Remove 3D Light	Вилучити 3D-світло
+	Set 3D Scene Node	Задати вузол 3D-сцени
+	Remove 3D Scene Node	Вилучити вузол 3D-сцени
+	Add 3D Animation Track	Додати доріжку 3D-анімації
+	Set 3D Keyframe	Задати 3D-ключовий кадр
+	Remove 3D Keyframe	Вилучити 3D-ключовий кадр
+	Set 3D Viewport State	Задати стан 3D-перегляду
+	Set 3D Selection	Задати 3D-виділення

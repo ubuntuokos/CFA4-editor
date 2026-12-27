@@ -7046,3 +7046,18 @@
 	3-D Camera	3D-Kamera
 	Field of View	Sichtfeld
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-Kamera: folgt dem echten 3D-Kamerapfad, sodass Aufnahmen mit Tiefe und bewegter Kamera natürlich bleiben. Braucht eine Kamera, die sich wirklich bewegt; sonst wird Subspace Warp verwendet.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-Szenen-Schnappschuss
+	Evaluate 3D Scene	3D-Szene auswerten
+	Set Virtual Camera	Virtuelle Kamera festlegen
+	Remove Virtual Camera	Virtuelle Kamera entfernen
+	Set 3D Light	3D-Licht festlegen
+	Remove 3D Light	3D-Licht entfernen
+	Set 3D Scene Node	3D-Szenenknoten festlegen
+	Remove 3D Scene Node	3D-Szenenknoten entfernen
+	Add 3D Animation Track	3D-Animationsspur hinzufügen
+	Set 3D Keyframe	3D-Keyframe festlegen
+	Remove 3D Keyframe	3D-Keyframe entfernen
+	Set 3D Viewport State	3D-Ansichtsfensterzustand festlegen
+	Set 3D Selection	3D-Auswahl festlegen

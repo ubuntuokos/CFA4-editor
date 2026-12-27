@@ -7025,3 +7025,18 @@ export.summary	Low	laag
 	3-D Camera	3D-camera
 	Field of View	Gezichtsveld
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-camera: volgt het echte 3D-pad van de camera, zodat opnamen met diepte en een bewegende camera natuurlijk blijven. Vereist een camera die echt beweegt; anders wordt Subspace Warp gebruikt.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-scènemomentopname
+	Evaluate 3D Scene	3D-scène evalueren
+	Set Virtual Camera	Virtuele camera instellen
+	Remove Virtual Camera	Virtuele camera verwijderen
+	Set 3D Light	3D-licht instellen
+	Remove 3D Light	3D-licht verwijderen
+	Set 3D Scene Node	3D-scenenode instellen
+	Remove 3D Scene Node	3D-scenenode verwijderen
+	Add 3D Animation Track	3D-animatiespoor toevoegen
+	Set 3D Keyframe	3D-keyframe instellen
+	Remove 3D Keyframe	3D-keyframe verwijderen
+	Set 3D Viewport State	Status van 3D-viewport instellen
+	Set 3D Selection	3D-selectie instellen

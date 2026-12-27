@@ -7027,3 +7027,18 @@ export.summary	Low	matala
 	3-D Camera	3D-kamera
 	Field of View	Näkökenttä
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: seuraa kameran todellista 3D-reittiä, joten syvyyttä sisältävät ja kameran liikkuessa kuvatut otokset pysyvät luonnollisina. Vaatii kameran, joka oikeasti liikkuu; muuten käytetään Subspace Warpia.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-näkymän tilannekuva
+	Evaluate 3D Scene	Arvioi 3D-näkymä
+	Set Virtual Camera	Aseta virtuaalikamera
+	Remove Virtual Camera	Poista virtuaalikamera
+	Set 3D Light	Aseta 3D-valo
+	Remove 3D Light	Poista 3D-valo
+	Set 3D Scene Node	Aseta 3D-kohtauksen solmu
+	Remove 3D Scene Node	Poista 3D-kohtauksen solmu
+	Add 3D Animation Track	Lisää 3D-animaatioraita
+	Set 3D Keyframe	Aseta 3D-avainruutu
+	Remove 3D Keyframe	Poista 3D-avainruutu
+	Set 3D Viewport State	Aseta 3D-näkymän tila
+	Set 3D Selection	Aseta 3D-valinta

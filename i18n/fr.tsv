@@ -7030,3 +7030,18 @@
 	3-D Camera	Caméra 3D
 	Field of View	Champ de vision
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Caméra 3D : suit la trajectoire 3D réelle de la caméra, pour que les plans avec de la profondeur et une caméra mobile restent naturels. Nécessite une caméra qui bouge vraiment ; sinon, Subspace Warp est utilisé.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Instantané de scène 3D
+	Evaluate 3D Scene	Évaluer la scène 3D
+	Set Virtual Camera	Définir la caméra virtuelle
+	Remove Virtual Camera	Supprimer la caméra virtuelle
+	Set 3D Light	Définir la lumière 3D
+	Remove 3D Light	Supprimer la lumière 3D
+	Set 3D Scene Node	Définir le nœud de scène 3D
+	Remove 3D Scene Node	Supprimer le nœud de scène 3D
+	Add 3D Animation Track	Ajouter une piste d'animation 3D
+	Set 3D Keyframe	Définir l'image clé 3D
+	Remove 3D Keyframe	Supprimer l'image clé 3D
+	Set 3D Viewport State	Définir l'état de la vue 3D
+	Set 3D Selection	Définir la sélection 3D

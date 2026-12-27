@@ -7027,3 +7027,18 @@ export.summary	Low	låg
 	3-D Camera	3D-kamera
 	Field of View	Synfält
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: följer kamerans verkliga 3D-bana, så att bilder med djup och rörlig kamera förblir naturliga. Kräver en kamera som verkligen rör sig; annars används Subspace Warp.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Ögonblicksbild av 3D-scen
+	Evaluate 3D Scene	Utvärdera 3D-scen
+	Set Virtual Camera	Ange virtuell kamera
+	Remove Virtual Camera	Ta bort virtuell kamera
+	Set 3D Light	Ange 3D-ljus
+	Remove 3D Light	Ta bort 3D-ljus
+	Set 3D Scene Node	Ange 3D-scennod
+	Remove 3D Scene Node	Ta bort 3D-scennod
+	Add 3D Animation Track	Lägg till 3D-animationsspår
+	Set 3D Keyframe	Ange 3D-nyckelruta
+	Remove 3D Keyframe	Ta bort 3D-nyckelruta
+	Set 3D Viewport State	Ange 3D-vyports tillstånd
+	Set 3D Selection	Ange 3D-markering

@@ -7025,3 +7025,18 @@ export.summary	Low	thấp
 	3-D Camera	Camera 3D
 	Field of View	Trường nhìn
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Camera 3D: bám theo đường đi 3D thực của camera, nên cảnh có chiều sâu và camera di chuyển vẫn tự nhiên. Cần camera thực sự di chuyển; nếu không sẽ dùng Subspace Warp.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Ảnh chụp cảnh 3D
+	Evaluate 3D Scene	Đánh giá cảnh 3D
+	Set Virtual Camera	Đặt camera ảo
+	Remove Virtual Camera	Gỡ camera ảo
+	Set 3D Light	Đặt đèn 3D
+	Remove 3D Light	Gỡ đèn 3D
+	Set 3D Scene Node	Đặt nút cảnh 3D
+	Remove 3D Scene Node	Gỡ nút cảnh 3D
+	Add 3D Animation Track	Thêm rãnh hoạt họa 3D
+	Set 3D Keyframe	Đặt khung hình khóa 3D
+	Remove 3D Keyframe	Gỡ khung hình khóa 3D
+	Set 3D Viewport State	Đặt trạng thái khung nhìn 3D
+	Set 3D Selection	Đặt vùng chọn 3D

@@ -7019,3 +7019,18 @@
 	3-D Camera	3D 카메라
 	Field of View	시야각
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 카메라: 카메라의 실제 3D 경로를 따라가므로 깊이가 있고 카메라가 움직이는 장면도 자연스럽게 유지됩니다. 실제로 움직이는 카메라가 필요하며, 그렇지 않으면 Subspace Warp를 사용합니다.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 장면 스냅샷
+	Evaluate 3D Scene	3D 장면 평가
+	Set Virtual Camera	가상 카메라 설정
+	Remove Virtual Camera	가상 카메라 제거
+	Set 3D Light	3D 조명 설정
+	Remove 3D Light	3D 조명 제거
+	Set 3D Scene Node	3D 장면 노드 설정
+	Remove 3D Scene Node	3D 장면 노드 제거
+	Add 3D Animation Track	3D 애니메이션 트랙 추가
+	Set 3D Keyframe	3D 키프레임 설정
+	Remove 3D Keyframe	3D 키프레임 제거
+	Set 3D Viewport State	3D 뷰포트 상태 설정
+	Set 3D Selection	3D 선택 설정

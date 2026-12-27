@@ -7034,3 +7034,18 @@
 	3-D Camera	3Dカメラ
 	Field of View	視野
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3Dカメラ: カメラの実際の3D経路に従うので、奥行きのあるカメラ移動ショットも自然に保たれます。実際に動くカメラが必要で、そうでない場合はSubspace Warpを使います。
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3Dシーンのスナップショット
+	Evaluate 3D Scene	3Dシーンを評価
+	Set Virtual Camera	仮想カメラを設定
+	Remove Virtual Camera	仮想カメラを削除
+	Set 3D Light	3Dライトを設定
+	Remove 3D Light	3Dライトを削除
+	Set 3D Scene Node	3Dシーンノードを設定
+	Remove 3D Scene Node	3Dシーンノードを削除
+	Add 3D Animation Track	3Dアニメーショントラックを追加
+	Set 3D Keyframe	3Dキーフレームを設定
+	Remove 3D Keyframe	3Dキーフレームを削除
+	Set 3D Viewport State	3Dビューポート状態を設定
+	Set 3D Selection	3D選択を設定

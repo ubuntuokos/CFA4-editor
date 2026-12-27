@@ -7024,3 +7024,18 @@ export.summary	Low	低
 	3-D Camera	3D 攝影機
 	Field of View	視野
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 攝影機：跟隨攝影機真實的 3D 路徑，讓有景深且攝影機移動的鏡頭保持自然。需要真正移動的攝影機；否則使用 Subspace Warp。
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 場景快照
+	Evaluate 3D Scene	評估 3D 場景
+	Set Virtual Camera	設定虛擬攝影機
+	Remove Virtual Camera	移除虛擬攝影機
+	Set 3D Light	設定 3D 燈光
+	Remove 3D Light	移除 3D 燈光
+	Set 3D Scene Node	設定 3D 場景節點
+	Remove 3D Scene Node	移除 3D 場景節點
+	Add 3D Animation Track	新增 3D 動畫軌道
+	Set 3D Keyframe	設定 3D 關鍵影格
+	Remove 3D Keyframe	移除 3D 關鍵影格
+	Set 3D Viewport State	設定 3D 視埠狀態
+	Set 3D Selection	設定 3D 選取

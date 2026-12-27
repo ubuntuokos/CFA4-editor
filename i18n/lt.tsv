@@ -7028,3 +7028,18 @@ export.summary	Low	žema
 	3-D Camera	3D kamera
 	Field of View	Matymo laukas
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: seka tikrąją 3D kameros trajektoriją, todėl kadrai su gyliu ir judančia kamera išlieka natūralūs. Reikia kameros, kuri tikrai juda; kitaip naudojamas Subspace Warp.
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D scenos momentinė kopija
+	Evaluate 3D Scene	Įvertinti 3D sceną
+	Set Virtual Camera	Nustatyti virtualią kamerą
+	Remove Virtual Camera	Pašalinti virtualią kamerą
+	Set 3D Light	Nustatyti 3D šviesą
+	Remove 3D Light	Pašalinti 3D šviesą
+	Set 3D Scene Node	Nustatyti 3D scenos mazgą
+	Remove 3D Scene Node	Pašalinti 3D scenos mazgą
+	Add 3D Animation Track	Pridėti 3D animacijos takelį
+	Set 3D Keyframe	Nustatyti 3D rakto kadrą
+	Remove 3D Keyframe	Pašalinti 3D rakto kadrą
+	Set 3D Viewport State	Nustatyti 3D rodinio būseną
+	Set 3D Selection	Nustatyti 3D žymėjimą
