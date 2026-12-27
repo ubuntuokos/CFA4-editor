@@ -1,0 +1,5 @@
+# F1 Camera Core engine command labels shown in the Qt command list via tr(cmd.label).
+List Cameras
+Get Camera
+Set Camera
+Delete Camera
