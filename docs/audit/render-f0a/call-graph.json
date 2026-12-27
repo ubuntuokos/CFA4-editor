@@ -9037,6 +9037,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "camera_f2.rs",
+   "name": "RenderPointTracker"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "clip_ops.rs",
    "name": "SourceView"
   },
@@ -10603,6 +10610,26 @@
    "from": "cfa4-engine/calibration_noise.rs",
    "item": "pink2095",
    "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/camera_f2.rs",
+   "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/camera_f2.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/camera_f2.rs",
+   "item": "cftrack",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/camera_f2.rs",
+   "item": "track",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-engine/caption_revision.rs",
