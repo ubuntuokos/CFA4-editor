@@ -2,7 +2,9 @@
 //! a shuffled order, against the pictures the decoder gives when it runs through the stream
 //! directly. The streams are encoded by xavs2 (`scripts/ci/install-avs2-oracle.sh`; the test
 //! skips without it; `CFA4_AVS2_ORACLE_DIR` as in `crates/avs2/tests/davs2_oracle.rs`) into
-//! `target/fixtures/avs2/`. AVS1 streams, which share AVS2's start codes and profile number,
+//! `target/fixtures/avs2/`. One more stream comes from the PKU-VCL xRD1.0 encoder `xrdenc` and is
+//! checked against the pictures of `xrddec` (`scripts/ci/install-xrd-oracle.sh`; skips without it;
+//! `CFA4_XRD_ORACLE_DIR` as in `crates/avs2/tests/xrd_oracle.rs`). AVS1 streams, which share AVS2's start codes and profile number,
 //! must stay with the AVS1 decoder.
 
 use std::path::{Path, PathBuf};
@@ -82,6 +84,15 @@ fn encode(name: &str, w: usize, h: usize, frames: usize, args: &[&str]) -> Optio
     Some(std::fs::read(&out).unwrap())
 }
 
+/// An xRD1.0 tool: `CFA4_XRD_ORACLE_DIR`, else the install script's build directory, else `PATH`.
+fn xrd(name: &str) -> PathBuf {
+    if let Some(dir) = std::env::var_os("CFA4_XRD_ORACLE_DIR") {
+        return Path::new(&dir).join(name);
+    }
+    let built = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/xrd-oracle/bin").join(name);
+    if built.is_file() { built } else { PathBuf::from(name) }
+}
+
 /// Every frame, last to first with the middle one first, then in order.
 fn check(name: &str, src: &SharedSource, want: &[Vec<u16>]) {
     let v = src.info().video.clone().unwrap();
@@ -116,6 +127,51 @@ fn encoded_streams_through_the_media_layer() {
         assert_eq!((v.width, v.height), (w as u32, h as u32), "{name}");
         check(name, &src, &want);
     }
+}
+
+/// A stream of xrdenc through the media layer, against the pictures xrddec writes for it.
+#[test]
+fn xrd_encoded_stream_through_the_media_layer() {
+    let (w, h, frames) = (176usize, 144usize, 9usize);
+    let ready = |name: &str| Command::new(xrd(name)).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status().is_ok();
+    if !ready("xrdenc") || !ready("xrddec") {
+        eprintln!("SKIPPED (AVS2 media, xRD): xrdenc or xrddec is not installed (scripts/ci/install-xrd-oracle.sh, CFA4_XRD_SRC)");
+        return;
+    }
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/fixtures/avs2");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("media_xrd.src.yuv"), source(w, h, frames)).unwrap();
+    // Bare file names inside the fixtures directory: the encoder copies its options into fixed buffers.
+    let status = Command::new(xrd("xrdenc"))
+        .current_dir(&dir)
+        .args(["-p", "InputFile=media_xrd.src.yuv", "-p", &format!("SourceWidth={w}"), "-p", &format!("SourceHeight={h}")])
+        .args(["-p", &format!("FramesToBeEncoded={frames}"), "-p", "FrameRate=3", "-p", "thread_frames=1", "-p", "thread_rows=1"])
+        .args(["-p", "OutputFile=media_xrd.avs2"])
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .unwrap();
+    assert!(status.success(), "media_xrd: xrdenc failed");
+    let data = std::fs::read(dir.join("media_xrd.avs2")).unwrap();
+    let status = Command::new(xrd("xrddec"))
+        .current_dir(&dir)
+        .args(["-i", "media_xrd.avs2", "-o", "media_xrd.xrddec.yuv"])
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .unwrap();
+    assert!(status.success(), "media_xrd: xrddec failed");
+    let yuv = std::fs::read(dir.join("media_xrd.xrddec.yuv")).unwrap();
+    let size = w * h * 3 / 2;
+    assert_eq!(yuv.len(), size * frames, "media_xrd: xrddec pictures");
+    let want: Vec<Vec<u16>> = yuv.chunks(size).map(|c| c.iter().map(|&v| u16::from(v)).collect()).collect();
+    assert_eq!(reference(&data), want, "media_xrd: the decoder directly against xrddec");
+    let src = open("media_xrd", data);
+    let v = src.info().video.clone().unwrap();
+    assert_eq!((v.width, v.height), (w as u32, h as u32), "media_xrd");
+    check("media_xrd", &src, &want);
 }
 
 #[test]

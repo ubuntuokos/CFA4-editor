@@ -42,6 +42,7 @@ fn scene(demo: DemoScene) -> (Arc<Project>, ItemId, SourceMap) {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,

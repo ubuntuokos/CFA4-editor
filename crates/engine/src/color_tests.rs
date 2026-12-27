@@ -93,7 +93,7 @@ fn import_lut_set_input_and_look_then_undo() {
 #[test]
 fn export_builtin_and_library_luts() {
     let mut s = demo();
-    for (fmt, ext) in [("cube", "cube"), ("3dl", "3dl")] {
+    for (fmt, ext) in [("cube", "cube"), ("3dl", "3dl"), ("clf", "clf")] {
         let path = tmp(&format!("slog3.{ext}"));
         s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": path, "format": fmt})).unwrap();
         let text = std::fs::read_to_string(&path).unwrap();
@@ -108,10 +108,10 @@ fn export_builtin_and_library_luts() {
         assert!(r["ref"].as_str().unwrap().starts_with("lib:"));
         let _ = std::fs::remove_file(&path);
     }
-    assert_eq!(s.project.luts.len(), 2);
+    assert_eq!(s.project.luts.len(), 3);
     let id = s.project.luts[0].id.clone();
     s.execute("lut.remove", json!({"id": id})).unwrap();
-    assert_eq!(s.project.luts.len(), 1);
+    assert_eq!(s.project.luts.len(), 2);
     assert!(s.execute("lut.import", json!({"path": "/nonexistent.cube"})).is_err());
 }
 
@@ -193,6 +193,38 @@ fn interpret_footage_and_sequence_colour_settings() {
     let spaces = s.execute("color.spaces", json!({})).unwrap();
     assert_eq!(spaces["colorSpaces"].as_array().unwrap().len(), cfa4_color::ColorSpace::ALL.len());
     assert!(s.execute("sequence.colorSettings", json!({"workingSpace": "xyz"})).is_err());
+}
+
+/// Camera metadata (Sony NonRealTimeMeta) is offered by `media.colorInfo`, changes nothing by
+/// itself, and accepting it is one Interpret Footage undo step.
+#[test]
+fn camera_log_metadata_is_suggested_and_not_applied() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    let item = s.active_sequence().unwrap().find_item(clip).unwrap().1.item;
+    let xml = br#"<NonRealTimeMeta><AcquisitionRecord><Group name="CameraUnitMetadata"><Item name="CaptureGammaEquation" value="s-log3-cine"/><Item name="CaptureColorPrimaries" value="s-gamut3-cine"/></Group></AcquisitionRecord></NonRealTimeMeta>"#;
+    let boxed = |kind: &[u8; 4], payload: &[u8]| [&((payload.len() + 8) as u32).to_be_bytes()[..], kind, payload].concat();
+    let hdlr = boxed(b"hdlr", &[&[0u8; 8][..], b"nrtm", &[0u8; 13]].concat());
+    let meta = [&[0u8; 4][..], &hdlr, &boxed(b"xml ", &[&[0u8; 4][..], xml].concat())].concat();
+    let path = tmp("camera-log.mp4");
+    std::fs::write(&path, [boxed(b"ftyp", b"XAVC\0\0\0\0mp42"), boxed(b"meta", &meta)].concat()).unwrap();
+    // nothing to suggest for the demo's own footage
+    assert!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["suggestion"].is_null());
+    s.edit("test media", |pr, _| {
+        if let Some(cfa4_project::ItemKind::Media(m)) = pr.item_mut(item).map(|i| &mut i.kind) {
+            m.media = cfa4_project::MediaRef::File { path: path.clone() };
+        }
+        Ok(())
+    })
+    .unwrap();
+    let info = s.execute("media.colorInfo", json!({"item": item.0})).unwrap();
+    assert_eq!(info["suggestion"]["colorSpace"], "slog3-sgamut3cine", "{info}");
+    assert_eq!(info["suggestion"]["source"], "Sony NonRealTimeMeta");
+    assert!(info["override"].is_null() && info["effective"] == info["detected"], "not applied: {info}");
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": info["suggestion"]["colorSpace"]})).unwrap();
+    assert_eq!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["effective"], "slog3-sgamut3cine");
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["override"].is_null());
 }
 
 /// RED Log3G10 / REDWideGamutRGB (REDCINE-X exports, #252): offered in the colour space list,
@@ -277,4 +309,173 @@ fn hdr_lumetri_and_mastering_metadata_through_commands() {
     let item = it.item;
     let r = s.execute("media.colorInfo", json!({"item": item.0})).unwrap();
     assert!(r["hdrMetadata"].is_null() && r["toneMapPeakNits"].is_null(), "{r}");
+}
+
+#[test]
+fn export_format_must_match_the_file_extension() {
+    let mut s = demo();
+    let path = tmp("mismatch.clf");
+    let r = s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": path, "format": "cube"}));
+    assert!(r.is_err(), "a cube body in a .clf file must be refused");
+    assert!(!std::path::Path::new(&path).exists());
+    assert!(s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": path, "format": "bogus"})).is_err());
+    // without `format` the extension decides
+    let ok = tmp("by-extension.clf");
+    s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": ok})).unwrap();
+    let text = std::fs::read_to_string(&ok).unwrap();
+    assert!(text.contains("ProcessList"), "{text}");
+    let _ = std::fs::remove_file(&ok);
+}
+
+#[test]
+fn cube_to_clf_to_cube_is_stable() {
+    let mut s = demo();
+    let (a, b, c) = (tmp("rt-a.cube"), tmp("rt-b.clf"), tmp("rt-c.cube"));
+    s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": a})).unwrap();
+    let r = s.execute("lut.import", json!({"path": a})).unwrap();
+    let lib = r["ref"].as_str().unwrap().to_string();
+    s.execute("lut.export", json!({"lut": lib, "path": b})).unwrap();
+    let r = s.execute("lut.import", json!({"path": b})).unwrap();
+    let lib = r["ref"].as_str().unwrap().to_string();
+    s.execute("lut.export", json!({"lut": lib, "path": c})).unwrap();
+    assert_eq!(std::fs::read_to_string(&a).unwrap(), std::fs::read_to_string(&c).unwrap());
+    for p in [a, b, c] {
+        let _ = std::fs::remove_file(p);
+    }
+}
+
+/// A LUT33-profile CLF built the way `cfa4-color`'s own test builds it (narrow-range Range nodes, a 33^3 LUT3D).
+fn broadcast_lut33_clf() -> String {
+    const NS: &str = "http://www.smpte-ra.org/ns/2136-1/2024";
+    const PNS: &str = "http://www.smpte-ra.org/ns/2136-10/2026";
+    const ID: &str = "urn:uuid:11111111-2222-4333-8444-555555555555";
+    let range = |a: &str, b: &str, c: &str, d: &str| {
+        format!(
+            r#"<Range inBitDepth="32f" outBitDepth="32f" style="noClamp"><minInValue>{a}</minInValue><maxInValue>{b}</maxInValue><minOutValue>{c}</minOutValue><maxOutValue>{d}</maxOutValue></Range>"#
+        )
+    };
+    let mut cube = String::from(r#"<LUT3D interpolation="tetrahedral" inBitDepth="32f" outBitDepth="32f"><Array dim="33 33 33 3">"#);
+    for r in 0..33 {
+        for g in 0..33 {
+            for b in 0..33 {
+                cube.push_str(&format!("{:.6} {:.6} {:.6}\n", r as f64 / 32.0, g as f64 / 32.0, b as f64 / 32.0));
+            }
+        }
+    }
+    cube.push_str("</Array></LUT3D>");
+    let info = format!(
+        r#"<Info><Profile>{PNS}#Live_Broadcast_LUT33</Profile><clfbp:InputCharacteristics><clfbp:ColorPrimaries>ColorPrimaries_ITU709</clfbp:ColorPrimaries><clfbp:TransferCharacteristic>TransferCharacteristic_ITU709</clfbp:TransferCharacteristic><clfbp:CodingEquations>CodingEquations_ITU709</clfbp:CodingEquations></clfbp:InputCharacteristics><clfbp:OutputCharacteristics><clfbp:ColorPrimaries>ColorPrimaries_ITU2020</clfbp:ColorPrimaries><clfbp:TransferCharacteristic>TransferCharacteristic_ITU709</clfbp:TransferCharacteristic><clfbp:CodingEquations>CodingEquations_ITU2020</clfbp:CodingEquations></clfbp:OutputCharacteristics><clfbp:OutputVideoSignalClipping>sdiClip</clfbp:OutputVideoSignalClipping></Info>"#
+    );
+    format!(
+        r#"<ProcessList xmlns="{NS}" xmlns:clfbp="{PNS}" id="{ID}"><Id>{ID}</Id><Description>test</Description>{info}{}{cube}{}</ProcessList>"#,
+        range("0.0", "1.0", "0.06256109481915934", "0.91886608015640270"),
+        range("0.06256109481915934", "0.91886608015640270", "0.0", "1.0"),
+    )
+}
+
+#[test]
+fn check_profile_reports_conformance_and_findings_without_touching_the_project() {
+    let mut s = demo();
+    let before = s.project.clone();
+    let good = tmp("good33.clf");
+    std::fs::write(&good, broadcast_lut33_clf()).unwrap();
+    let r = s.execute("lut.checkProfile", json!({"path": good})).unwrap();
+    assert_eq!(r["profile"], json!("Live_Broadcast_LUT33"), "{r}");
+    assert_eq!(r["conforms"], json!(true), "{r}");
+    assert_eq!(r["findings"].as_array().unwrap().len(), 0, "{r}");
+    // the same file forced to the 65-point profile: the cube size does not fit
+    let r = s.execute("lut.checkProfile", json!({"path": good, "profile": "Live_Broadcast_LUT65"})).unwrap();
+    assert_eq!(r["conforms"], json!(false), "{r}");
+    assert!(r["findings"].as_array().unwrap().iter().any(|f| f["severity"] == json!("error")), "{r}");
+    // an ordinary exported CLF names no profile
+    let plain = tmp("plain.clf");
+    s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": plain})).unwrap();
+    let r = s.execute("lut.checkProfile", json!({"path": plain})).unwrap();
+    assert_eq!(r["conforms"], json!(false), "{r}");
+    assert!(r["findings"].as_array().unwrap().iter().any(|f| f["message"].as_str().unwrap_or("").contains("Info")), "{r}");
+    assert!(std::sync::Arc::ptr_eq(&before, &s.project), "the project is untouched");
+    for p in [good, plain] {
+        let _ = std::fs::remove_file(p);
+    }
+}
+
+#[test]
+fn check_profile_refuses_bad_input() {
+    let mut s = demo();
+    let bad = |s: &mut Session, v: serde_json::Value| s.execute("lut.checkProfile", v).is_err();
+    assert!(bad(&mut s, json!({})), "no path");
+    assert!(bad(&mut s, json!({"path": "/nonexistent.clf"})));
+    assert!(bad(&mut s, json!({"path": tmp("x.cube")})), "not a .clf");
+    let garbage = tmp("garbage.clf");
+    std::fs::write(&garbage, "not xml at all").unwrap();
+    assert!(bad(&mut s, json!({"path": garbage})), "unreadable XML is an error, not a panic");
+    assert!(bad(&mut s, json!({"path": garbage, "profile": "Nope"})));
+    assert!(bad(&mut s, json!({"path": garbage, "profile": 3})));
+    let _ = std::fs::remove_file(garbage);
+}
+
+/// The warnings of `clip` as (slot, code).
+fn lut_warnings(s: &Session, clip: ClipId) -> Vec<(&'static str, &'static str)> {
+    let q = s.active_sequence().unwrap();
+    let (_, it) = q.find_item(clip).unwrap();
+    cfa4_render::luts::check_clip(&s.project, q, it).iter().map(|w| (w.slot, w.code.id())).collect()
+}
+
+/// An identity LUT file imported with `params` and set as the Input LUT.
+fn input_lut(s: &mut Session, name: &str, mut params: serde_json::Value) -> String {
+    let path = tmp(name);
+    std::fs::write(&path, Lut::from_cube(Lut3d::identity(9)).to_cube()).unwrap();
+    params["path"] = json!(path);
+    s.execute("lumetri.setInputLut", params).unwrap()["lut"].as_str().unwrap().to_string()
+}
+
+#[test]
+fn a_rec709_lut_on_an_hdr_signal_warns_and_leaves_the_picture_alone() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    input_lut(&mut s, "meta.cube", json!({}));
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec2100-pq"})).unwrap();
+    // unknown metadata: no claim, no warning
+    assert_eq!(lut_warnings(&s, clip), []);
+    let unknown = s.render_program(0.125).unwrap().px;
+    // the same file again, now with its spaces: the entry is updated, not duplicated
+    input_lut(&mut s, "meta.cube", json!({"inputSpace": "rec709", "outputSpace": "rec709", "kind": "technical"}));
+    assert_eq!(s.project.luts.len(), 1);
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    assert_eq!(s.render_program(0.125).unwrap().px, unknown, "a warning must not change the picture");
+    let lib = s.execute("lut.list", json!({})).unwrap();
+    assert_eq!((lib["library"][0]["inputSpace"].as_str(), lib["library"][0]["kind"].as_str()), (Some("rec709"), Some("technical")));
+    // no warning while the section that applies the LUT is off, or once the signal fits
+    s.execute("lumetri.setSection", json!({"section": "basic", "on": false})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
+    s.execute("lumetri.setSection", json!({"section": "basic", "on": true})).unwrap();
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec709"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
+    // the metadata is an undoable edit
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec2100-hlg"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(s.project.luts[0].input_space.is_some(), "the undone edits are the working space changes");
+    assert!(s.execute("lut.import", json!({"path": tmp("meta.cube"), "inputSpace": "nope"})).is_err());
+    assert!(s.execute("lut.import", json!({"path": tmp("meta.cube"), "kind": 3})).is_err());
+}
+
+#[test]
+fn a_log_to_rec709_lut_on_a_clip_already_decoded_from_log_warns() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    s.execute("lumetri.setInputLut", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709"})).unwrap();
+    // log footage is often tagged as plain Rec. 709: that is how these LUTs are normally used
+    assert_eq!(lut_warnings(&s, clip), []);
+    let item = s.active_sequence().unwrap().find_item(clip).unwrap().1.item;
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": "slog3-sgamut3cine"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "double_log")]);
+    // told that the clip is Rec. 709, the log LUT does not fit it
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": "rec709"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    // a Rec. 709 look on it is fine
+    s.execute("lumetri.setInputLut", json!({"lut": ""})).unwrap();
+    s.execute("lumetri.setLook", json!({"lut": "builtin:cc0-cinematic"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
 }

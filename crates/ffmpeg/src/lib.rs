@@ -44,10 +44,12 @@ mod rw2;
 #[cfg(feature = "ffmpeg")]
 mod source;
 #[cfg(feature = "ffmpeg")]
+pub mod vvc_export;
+#[cfg(feature = "ffmpeg")]
 pub mod vvenc;
 
 pub use crosscheck::{FfmpegCrossCheck, TASK_ID as CROSSCHECK_TASK_ID, analyse_path};
-pub use route::{ROUTE_ID, amf_route_backend, route_backend};
+pub use route::{ROUTE_ID, amf_route_backend, libvvenc_route_backend, route_backend, vvc_routed_in};
 
 /// Errors of the FFmpeg backend. Every failure is reported, never a panic.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -324,6 +326,9 @@ pub fn register() -> Result<Status, Error> {
         open: fallback_open,
     });
     REGISTERED.store(true, Ordering::Relaxed);
+    // H.266 export, when this FFmpeg has libvvenc (cfa4-restricted-extras)
+    #[cfg(feature = "ffmpeg")]
+    vvc_export::register();
     // the same FFmpeg is Media QC's second opinion (`qc.crosscheck`, plan MEDIA-QC-FFMPEG X2)
     cfa4_qc::crosscheck::register(std::sync::Arc::new(FfmpegCrossCheck));
     log::info!("FFmpeg {} ({}) registered as a fallback media backend", status.version, status.license);

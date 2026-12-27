@@ -79,6 +79,7 @@ impl Rig {
                     markers: vec![],
                     offline: false,
                     proxy: None,
+                    proxy_source: None,
                     identity: None,
                 }),
                 None,

@@ -32,7 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-ROOT_PACKAGES = ("cfa4", "cfa4-cli")
+ROOT_PACKAGES = ("cfa4-cli",)
 # Files a crate ships for its licence, copyright or attribution (LICENSE, LICENSE-MIT,
 # LICENCE.txt, COPYING, NOTICE, COPYRIGHT, UNLICENSE, AUTHORS is not a licence and stays out).
 LICENSE_FILE = re.compile(r"^(licen[cs]e|copying|notice|copyright|unlicense)([._-].*)?$", re.IGNORECASE)

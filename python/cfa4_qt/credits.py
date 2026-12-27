@@ -179,7 +179,7 @@ def _value(c: Contributor, mode: str, key: str) -> Any:
 
 
 def _cmp(a: Any, b: Any) -> int:
-    return (a > b) - (a < b)
+    return int(a > b) - int(a < b)
 
 
 def sorted_contributors(contributors: tuple[Contributor, ...] | list[Contributor], mode: str, key: str, ascending: bool) -> list[Contributor]:

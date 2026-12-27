@@ -63,6 +63,7 @@ while let Some(p) = d.next_packet()? {        // file order, all tracks
 |---|---|---|
 | `V_MPEG4/ISO/AVC` | `Avc` | avcC (CodecPrivate) |
 | `V_MPEGH/ISO/HEVC` | `Hevc` | hvcC |
+| `V_MPEGI/ISO/VVC` | `Vvc` | VvcDecoderConfigurationRecord (the `vvcC` box without version and flags) |
 | `V_VP8`, `V_VP9` | `Vp8`, `Vp9` | VP9 CodecPrivate features |
 | `V_AV1` | `Av1` | av1C |
 | `V_PRORES` | `ProRes` | FourCC; frames get the 8-byte `size`+`icpf` header re-added |

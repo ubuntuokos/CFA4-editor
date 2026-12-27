@@ -130,7 +130,7 @@ fn secs(t: Tick) -> f64 {
     t.0 as f64 / TICKS_PER_SECOND as f64
 }
 
-fn ends_sentence(text: &str) -> bool {
+pub(crate) fn ends_sentence(text: &str) -> bool {
     let t = text.trim_end_matches(['"', '\'', ')', ']', '»', '”', '’']);
     t.ends_with(['.', '!', '?', '…', '。', '！', '？'])
 }

@@ -24,12 +24,15 @@
 //! count at the stream's frame rate.
 
 use std::io::Cursor;
+use std::sync::Arc;
+use std::sync::atomic::Ordering;
 
 use cfa4_export::audio_copy::{AudioPlan, CutInterval, mux_with_audio, plan_audio_copy, verify_audio_copy};
 use cfa4_export::boundary_reencode::{
     BoundaryEncoding, check_mp4_boundary_reencode, execute_mp4_boundary_reencode, h264_stream_format, hevc_stream_format, verify_mp4_boundary_reencode,
 };
 use cfa4_export::smart_cut::{Mp4CopySource, SmartCutError, av1_stream_format, execute_mp4_copy, verify_mp4_copy};
+use cfa4_export::{Progress, Report};
 use cfa4_isobmff::{Brand, ByteSource, CodecConfig, Mp4File, TrackKind};
 use cfa4_project::{ItemKind, MediaRef};
 use cfa4_smart_edit::av1_index::index_av1;
@@ -67,7 +70,7 @@ impl ByteSource for Reader {
 /// An opened source: its bytes, container, video track and index.
 pub(crate) struct Source {
     pub(crate) path: String,
-    pub(crate) bytes: Box<dyn ByteSource>,
+    pub(crate) bytes: Box<dyn ByteSource + Send>,
     pub(crate) file: Mp4File,
     pub(crate) container: Container,
     pub(crate) track: usize,
@@ -142,7 +145,7 @@ fn container_of(path: &str, quicktime: bool) -> Container {
 /// Open `path`, find its first video track (H.264, HEVC or AV1) and index it.
 pub(crate) fn open_source(s: &Session, path: &str, cmd: &str) -> Result<Source> {
     let fail = |e: String| EngineError::Other(format!("{path}: {e}"));
-    let bytes: Box<dyn ByteSource> = match s.services.reader(path) {
+    let bytes: Box<dyn ByteSource + Send> = match s.services.reader(path) {
         Some(r) => Box::new(Reader(r.map_err(|e| fail(e.to_string()))?)),
         None => Box::new(s.services.read_file(path).map_err(|e| fail(e.to_string()))?),
     };
@@ -150,7 +153,7 @@ pub(crate) fn open_source(s: &Session, path: &str, cmd: &str) -> Result<Source> 
 }
 
 /// [`open_source`] of an MP4 / MOV already in `bytes` (`path` names it in messages and the index).
-pub(crate) fn open_source_bytes(path: &str, bytes: Box<dyn ByteSource>, cmd: &str) -> Result<Source> {
+pub(crate) fn open_source_bytes(path: &str, bytes: Box<dyn ByteSource + Send>, cmd: &str) -> Result<Source> {
     let fail = |e: String| EngineError::Other(format!("{path}: {e}"));
     let file = cfa4_isobmff::open(&*bytes).map_err(|e| fail(format!("not an MP4 / MOV file Smart Cut can read ({e})")))?;
     let track = file.tracks.iter().position(|t| t.kind == TrackKind::Video).ok_or_else(|| bad(cmd, format!("{path} has no video track")))?;
@@ -462,6 +465,48 @@ fn start_single(s: &mut Session, p: &Value) -> Result<Value> {
     if crate::smart_cut_mkv::is_mkv(s, &path) {
         return crate::smart_cut_mkv::start(s, p);
     }
+    let run = prepare_single(s, p)?;
+    if !bool_p(p, "background").unwrap_or(false) {
+        return run.execute(&NoCancel);
+    }
+    let progress: Arc<Progress> = Arc::default();
+    let id = s.jobs.iter().map(|j| j.id).max().unwrap_or(0) + 1;
+    let label = format!("Smart Cut → {}", run.output);
+    let job = crate::Job { id, label, progress: progress.clone(), result: Default::default() };
+    let result = job.result.clone();
+    let body = move || {
+        let r = run.execute(&JobCancel(&progress));
+        match r {
+            Ok(v) => {
+                let bytes = v.get("bytes").and_then(Value::as_u64).unwrap_or(0);
+                let path = v.get("output").and_then(Value::as_str).unwrap_or_default().to_string();
+                let frames = v.pointer("/summary/copiedFrames").and_then(Value::as_u64).unwrap_or(0)
+                    + v.pointer("/summary/reencodedFrames").and_then(Value::as_u64).unwrap_or(0);
+                *progress.status.lock().unwrap_or_else(|x| x.into_inner()) = "done".into();
+                progress.done.store(1, Ordering::Relaxed);
+                progress.finished.store(true, Ordering::Relaxed);
+                *result.lock().unwrap_or_else(|x| x.into_inner()) =
+                    Some(Ok(Report { path, frames, seconds: 0.0, bytes, render_fps: 0.0, extra_files: Vec::new() }));
+            }
+            Err(e) => {
+                let msg = e.to_string();
+                let cancelled = progress.cancel.load(Ordering::Relaxed) && msg == CANCELLED;
+                *progress.status.lock().unwrap_or_else(|x| x.into_inner()) = if cancelled { "cancelled".into() } else { "failed".into() };
+                *progress.error.lock().unwrap_or_else(|x| x.into_inner()) = Some(msg.clone());
+                progress.finished.store(true, Ordering::Relaxed);
+                *result.lock().unwrap_or_else(|x| x.into_inner()) = Some(Err(msg));
+            }
+        }
+    };
+    let body = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), body);
+    s.jobs.push(job);
+    std::thread::Builder::new().name("cfa4-smart-cut".into()).spawn(body).map_err(|e| EngineError::Other(e.to_string()))?;
+    Ok(json!({"scope": "source", "job": id, "poll": "jobs.list", "cancel": "export.cancel"}))
+}
+
+/// Everything an `export.start` of one source range checks before it runs, and the run itself.
+pub(crate) fn prepare_single(s: &mut Session, p: &Value) -> Result<SingleRun> {
+    let cmd = "export.start";
     let output = str_p(p, "output").filter(|o| !o.is_empty()).map(str::to_string).ok_or_else(|| bad(cmd, "`output` (the file to write) is required"))?;
     let encoding = encoding_p(p, cmd)?;
     let (src, plan) = plan_of(s, p, cmd)?;
@@ -482,51 +527,121 @@ fn start_single(s: &mut Session, p: &Value) -> Result<Value> {
     if !plan.executable {
         return Err(EngineError::Other(format!("Smart Cut cannot run: {}", plan.blockers.join("; "))));
     }
-    let stream = src.stream().ok_or_else(|| EngineError::Other(format!("{}: no stream was indexed", src.path)))?;
-    let source = copy_source(&src);
-    let other = |e: SmartCutError| EngineError::Other(e.to_string());
-    let (bytes, report) = if reencodes {
-        let (out, report) = execute_mp4_boundary_reencode(&plan.plan, stream, &source, &encoding, Cursor::new(Vec::new())).map_err(other)?;
-        let bytes = out.into_inner();
-        let verified = verify_mp4_boundary_reencode(&plan.plan, stream, &source, &encoding, bytes.as_slice()).map_err(other)?;
-        if (verified.samples, verified.copied, verified.reencoded) != (report.samples, report.copied, report.reencoded) {
-            return Err(EngineError::Other("Smart Cut verification read back another file than was written".into()));
-        }
-        // the verified report carries the measured quality of the re-encoded pictures
-        (bytes, serde_json::to_value(&verified).map_err(|e| EngineError::Other(e.to_string()))?)
-    } else {
-        let (out, report) = execute_mp4_copy(&plan.plan, stream, &source, Cursor::new(Vec::new())).map_err(other)?;
-        let bytes = out.into_inner();
-        let verified = verify_mp4_copy(&plan.plan, stream, &source, bytes.as_slice()).map_err(other)?;
-        if verified != report {
-            return Err(EngineError::Other("Smart Cut verification read back another file than was written".into()));
-        }
-        (bytes, serde_json::to_value(&report).map_err(|e| EngineError::Other(e.to_string()))?)
-    };
-    // the audio tracks, copied next to the verified video and verified in their turn
+    // what the run needs, owned, so it can also run on a job thread (`"background": true`, K8)
     let audio = audio_of(&src, &plan, p);
-    let mut audio_reports = Vec::new();
-    let bytes = match &audio {
-        Some((interval, a)) if !a.tracks.is_empty() => {
-            let brand = if plan.plan.output_container == Container::Mov { Brand::Mov } else { Brand::Mp4 };
-            let with_audio = mux_with_audio(&bytes, &src.file, &*src.bytes, a, *interval, brand).map_err(other)?;
-            audio_reports = verify_audio_copy(&with_audio, &bytes, &src.file, &*src.bytes, a, *interval).map_err(other)?;
-            with_audio
-        }
-        _ => bytes,
-    };
-    // the source's chapters inside the cut, shifted, in the output's `chpl` box
     let chapters = cut_chapters(s, &src.path, &src, &plan);
-    let bytes = if chapters.is_empty() {
-        bytes
-    } else {
-        cfa4_isobmff::replace_chapters(&bytes, &chapters).map_err(|e| EngineError::Other(format!("chapters: {e}")))?
-    };
-    s.services.write_file(&output, &bytes).map_err(|e| EngineError::Other(format!("{output}: {e}")))?;
-    let summary = summary(&plan);
-    let mut audio = audio_json(&audio);
-    audio["verified"] = json!(audio_reports);
-    Ok(json!({"output": output, "bytes": bytes.len(), "report": report, "verified": true, "summary": summary, "audio": audio, "chapters": chapters.len()}))
+    Ok(SingleRun { src, plan, encoding, reencodes, audio, chapters, output, services: s.services.clone() })
+}
+
+/// The message of a Smart Cut the user cancelled.
+const CANCELLED: &str = "cancelled";
+
+/// Where a run checks whether the user cancelled it (between its stages: the encoder itself has no
+/// cancel point, so a stage that began finishes first; nothing is written until the last stage).
+pub(crate) trait CancelCheck {
+    fn cancelled(&self) -> bool;
+}
+
+struct NoCancel;
+
+impl CancelCheck for NoCancel {
+    fn cancelled(&self) -> bool {
+        false
+    }
+}
+
+struct JobCancel<'a>(&'a Progress);
+
+impl CancelCheck for JobCancel<'_> {
+    fn cancelled(&self) -> bool {
+        self.0.cancel.load(Ordering::Relaxed)
+    }
+}
+
+/// One source-range Smart Cut ready to run: everything the stages read, owned.
+pub(crate) struct SingleRun {
+    src: Source,
+    plan: SmartCutPlan,
+    encoding: BoundaryEncoding,
+    reencodes: bool,
+    audio: Option<(CutInterval, AudioPlan)>,
+    chapters: Vec<cfa4_isobmff::Chapter>,
+    output: String,
+    services: Arc<dyn crate::Services>,
+}
+
+impl SingleRun {
+    /// The stages in order: video, its read-back, audio, chapters, the write. The operation log
+    /// (`operations`) names each stage that ran and how long it took.
+    pub(crate) fn execute(self, cancel: &dyn CancelCheck) -> Result<Value> {
+        let SingleRun { src, plan, encoding, reencodes, audio, chapters, output, services } = self;
+        let stream = src.stream().ok_or_else(|| EngineError::Other(format!("{}: no stream was indexed", src.path)))?;
+        let source = copy_source(&src);
+        let other = |e: SmartCutError| EngineError::Other(e.to_string());
+        let mut log: Vec<Value> = Vec::new();
+        let mut stage = |name: &str, started: web_time::Instant| log.push(json!({"stage": name, "ms": started.elapsed().as_millis() as u64}));
+        let check = || if cancel.cancelled() { Err(EngineError::Other(CANCELLED.into())) } else { Ok(()) };
+        check()?;
+        let t = web_time::Instant::now();
+        let (bytes, report) = if reencodes {
+            let (out, report) = execute_mp4_boundary_reencode(&plan.plan, stream, &source, &encoding, Cursor::new(Vec::new())).map_err(other)?;
+            let bytes = out.into_inner();
+            stage("video", t);
+            check()?;
+            let t = web_time::Instant::now();
+            let verified = verify_mp4_boundary_reencode(&plan.plan, stream, &source, &encoding, bytes.as_slice()).map_err(other)?;
+            if (verified.samples, verified.copied, verified.reencoded) != (report.samples, report.copied, report.reencoded) {
+                return Err(EngineError::Other("Smart Cut verification read back another file than was written".into()));
+            }
+            stage("verify video", t);
+            // the verified report carries the measured quality of the re-encoded pictures
+            (bytes, serde_json::to_value(&verified).map_err(|e| EngineError::Other(e.to_string()))?)
+        } else {
+            let (out, report) = execute_mp4_copy(&plan.plan, stream, &source, Cursor::new(Vec::new())).map_err(other)?;
+            let bytes = out.into_inner();
+            stage("video", t);
+            check()?;
+            let t = web_time::Instant::now();
+            let verified = verify_mp4_copy(&plan.plan, stream, &source, bytes.as_slice()).map_err(other)?;
+            if verified != report {
+                return Err(EngineError::Other("Smart Cut verification read back another file than was written".into()));
+            }
+            stage("verify video", t);
+            (bytes, serde_json::to_value(&report).map_err(|e| EngineError::Other(e.to_string()))?)
+        };
+        check()?;
+        // the audio tracks, copied next to the verified video and verified in their turn
+        let mut audio_reports = Vec::new();
+        let bytes = match &audio {
+            Some((interval, a)) if !a.tracks.is_empty() => {
+                let t = web_time::Instant::now();
+                let brand = if plan.plan.output_container == Container::Mov { Brand::Mov } else { Brand::Mp4 };
+                let with_audio = mux_with_audio(&bytes, &src.file, &*src.bytes, a, *interval, brand).map_err(other)?;
+                audio_reports = verify_audio_copy(&with_audio, &bytes, &src.file, &*src.bytes, a, *interval).map_err(other)?;
+                stage("audio", t);
+                with_audio
+            }
+            _ => bytes,
+        };
+        check()?;
+        // the source's chapters inside the cut, shifted, in the output's `chpl` box
+        let bytes = if chapters.is_empty() {
+            bytes
+        } else {
+            cfa4_isobmff::replace_chapters(&bytes, &chapters).map_err(|e| EngineError::Other(format!("chapters: {e}")))?
+        };
+        // the last check: after the write the file is there, so a cancel later than this is too late
+        check()?;
+        let t = web_time::Instant::now();
+        services.write_file(&output, &bytes).map_err(|e| EngineError::Other(format!("{output}: {e}")))?;
+        stage("write", t);
+        let summary = summary(&plan);
+        let mut audio = audio_json(&audio);
+        audio["verified"] = json!(audio_reports);
+        Ok(
+            json!({"output": output, "bytes": bytes.len(), "report": report, "verified": true, "summary": summary, "audio": audio, "chapters": chapters.len(), "operations": log}),
+        )
+    }
 }
 
 fn spec(id: &'static str, label: &'static str, params: &'static str, run: Run, journal: bool) -> CommandSpec {
@@ -552,7 +667,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "export.start",
             "Run Smart Cut",
-            r#"{"path":str,"in":time,"out":time}|{"item":id,"in":media time?,"out":media time?},"output":str,"mode":…,"guarantee":…,"confirm":bool (required when the plan re-encodes),"crf":number=16,"audio":bool=true}; several ranges: {…,"ranges":[{"in","out","output"?,"name"?}],"output":"pattern with {n}"?,"confirm":bool (once for the batch)} → {ranges:[result…], summary, verified}: every range is planned before anything is written; timeline: {"scope":"timeline","sequence":id?,"output":str,"confirm":bool,…} → {output, bytes, report, verified, chapters (the source chapters that start inside the cut, shifted to its start, in the output's `chpl`), audio?:{tracks,dropped,verified:[{trackId,codec,samples,payloadBytes,syncErrorNs}]}}"#,
+            r#"{"path":str,"in":time,"out":time}|{"item":id,"in":media time?,"out":media time?},"output":str,"mode":…,"guarantee":…,"confirm":bool (required when the plan re-encodes),"crf":number=16,"audio":bool=true,"background":bool=false (true: a job → {scope,job,poll,cancel}; `export.cancel` stops it between stages, nothing is written then; the result carries `operations`:[{stage,ms}])}; several ranges: {…,"ranges":[{"in","out","output"?,"name"?}],"output":"pattern with {n}"?,"confirm":bool (once for the batch)} → {ranges:[result…], summary, verified}: every range is planned before anything is written; timeline: {"scope":"timeline","sequence":id?,"output":str,"confirm":bool,…} → {output, bytes, report, verified, chapters (the source chapters that start inside the cut, shifted to its start, in the output's `chpl`), audio?:{tracks,dropped,verified:[{trackId,codec,samples,payloadBytes,syncErrorNs}]}}"#,
             start,
             true,
         ),

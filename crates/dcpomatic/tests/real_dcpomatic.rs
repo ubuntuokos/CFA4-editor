@@ -1,6 +1,12 @@
 //! The pinned DCP-o-matic itself (plan CFA4-DCPOMATIC-001, phase 2 acceptance, with phase 3's
 //! subtitle track): a short master and an SRT file → `Dcpomatic::make_dcp` → CFA4's native
-//! validator, `full-integrity` profile, SMPTE and Interop.
+//! validator, `full-integrity` and the cinema profile of the standard (`smpte-cinema`,
+//! `interop-cinema`), and libdcp's `dcpverify` without an error (plan CFA4-DCPVAL-LIBDCP-001 D5),
+//! SMPTE and Interop.
+//!
+//! `dcpverify` is built with DCP-o-matic and lies next to its tools, but CFA4 does not ship it: the
+//! run against the installed package folder (`packaging/linux/test-dcpomatic-install.sh`) does
+//! without it.
 //!
 //! Runs only when [`ENV_BIN_DIR`] names a DCP-o-matic build (the CI job `dcpomatic.yml`, or a
 //! development build: `docs/development/dcpomatic.md`) and `ffmpeg` can make the master;
@@ -10,7 +16,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use cfa4_dcp_validate::{DcpValidator as _, NativeValidator, Profile, Status, ValidationControl, ValidationRequest, Verdict};
-use cfa4_dcpomatic::{Container, Content, ContentKind, Control, DcpRequest, Dcpomatic, ENV_BIN_DIR, MIN_VERSION, Resolution, Standard};
+use cfa4_dcpomatic::{Container, Content, ContentKind, Control, DcpRequest, Dcpomatic, ENV_BIN_DIR, MIN_VERSION, PRIVATE_DIR, Resolution, Standard};
 
 /// Two seconds of 2K Flat ProRes 4444 with 24-bit PCM, as CFA4's `file.exportMedia` would hand over.
 fn master() -> Option<PathBuf> {
@@ -26,6 +32,24 @@ fn master() -> Option<PathBuf> {
     })
 }
 
+/// libdcp's own check of the DCP. Its report names every note's kind at the start of a line:
+/// `Error`, `Bv2.1 error` or `Warning`. An Interop DCP always gets the Bv2.1 note that it is not
+/// SMPTE; nothing else but warnings is accepted.
+fn dcpverify(dcp: &Path, tag: &str) {
+    let bin_dir = PathBuf::from(std::env::var_os(ENV_BIN_DIR).expect("checked by the test"));
+    if bin_dir == Path::new(PRIVATE_DIR) {
+        println!("{tag}: no dcpverify in the installed package, not run");
+        return;
+    }
+    let out = Command::new(bin_dir.join("dcpverify")).arg("--quiet").arg(dcp).output().expect("dcpverify of the DCP-o-matic build runs");
+    let report = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
+    let notes: Vec<&str> = report.lines().filter(|l| l.contains("rror:") || l.starts_with("Warning:")).collect();
+    println!("{tag}: dcpverify {}: {notes:?}", out.status);
+    assert!(out.status.success(), "{tag}: dcpverify {}: {report}", out.status);
+    let errors: Vec<&&str> = notes.iter().filter(|l| l.contains("rror:") && !(tag == "interop" && l.contains("does not use the SMPTE standard"))).collect();
+    assert!(errors.is_empty(), "{tag}: dcpverify: {errors:?}");
+}
+
 fn make_and_validate(d: &Dcpomatic, master: &Path, subtitles: &Path, work: &Path, standard: Standard) {
     let tag = format!("{standard:?}").to_lowercase();
     let mut r = DcpRequest::new(vec![Content::new(master)], work.join(&tag), format!("CFA4 DCPOM2 {tag}"));
@@ -36,6 +60,7 @@ fn make_and_validate(d: &Dcpomatic, master: &Path, subtitles: &Path, work: &Path
     r.frame_rate = Some(24);
     r.config_dir = Some(work.join("config"));
     r.subtitles = vec![subtitles.to_path_buf()];
+    r.audio_language = Some("hu-HU".into());
     let out = d.make_dcp(&r, &Control::new()).unwrap_or_else(|e| panic!("{tag}: {e}"));
     assert_eq!(out.version, MIN_VERSION, "the pinned build");
     let files: Vec<String> =
@@ -44,18 +69,28 @@ fn make_and_validate(d: &Dcpomatic, master: &Path, subtitles: &Path, work: &Path
     let cpl = files.iter().find(|f| f.starts_with("cpl_")).unwrap_or_else(|| panic!("{tag}: a CPL in {files:?}"));
     let cpl = std::fs::read_to_string(out.dcp.join(cpl)).expect("CPL");
     assert!(cpl.contains("MainSubtitle"), "{tag}: the subtitle track is in the CPL");
-    let profile = Profile::builtin("full-integrity").expect("full-integrity profile");
-    let report = NativeValidator.validate(&ValidationRequest::new(&out.dcp, profile), &ValidationControl::new()).expect("validation runs");
-    // Only the rule ids and messages of what failed: the full report carries the package's
-    // document ids, which need not end up in CI logs.
-    let failed: Vec<String> =
-        report.findings.iter().filter(|f| f.status != Status::Pass).map(|f| format!("{} {:?}: {}", f.rule, f.status, f.message)).collect();
-    println!("{tag}: {:?}, {} findings, not passed: {failed:?}", report.verdict, report.findings.len());
-    assert_eq!(report.verdict, Verdict::Pass, "{tag}: {failed:?}");
+    // plan CFA4-DCPOMATIC-002 K3: the sound and the subtitles carry the requested language, not
+    // DCP-o-matic's en-US default
+    assert!(cpl.matches("<Language>hu-HU</Language>").count() >= 2, "{tag}: the sound and subtitle languages are hu-HU in the CPL");
+    // what `KdmRequest` reads the standard from (K8: no DCI-form KDM for an Interop DCP)
+    let metadata = std::fs::read_to_string(out.film_dir.join("metadata.xml")).expect("the film's metadata.xml");
+    assert!(metadata.contains(&format!("<Interop>{}</Interop>", u8::from(standard == Standard::Interop))), "{tag}: the standard in metadata.xml");
+    let cinema = if standard == Standard::Interop { "interop-cinema" } else { "smpte-cinema" };
+    for name in ["full-integrity", cinema] {
+        let profile = Profile::builtin(name).expect("a built-in profile");
+        let report = NativeValidator.validate(&ValidationRequest::new(&out.dcp, profile), &ValidationControl::new()).expect("validation runs");
+        // Only the rule ids and messages of what failed: the full report carries the package's
+        // document ids, which need not end up in CI logs.
+        let failed: Vec<String> =
+            report.findings.iter().filter(|f| f.status != Status::Pass).map(|f| format!("{} {:?}: {}", f.rule, f.status, f.message)).collect();
+        println!("{tag}, {name}: {:?}, {} findings, not passed: {failed:?}", report.verdict, report.findings.len());
+        assert_eq!(report.verdict, Verdict::Pass, "{tag}, {name}: {failed:?}");
+    }
+    dcpverify(&out.dcp, &tag);
 }
 
 #[test]
-fn a_real_dcp_passes_full_integrity() {
+fn a_real_dcp_passes_full_integrity_the_cinema_profile_and_dcpverify() {
     if std::env::var_os(ENV_BIN_DIR).is_none_or(|v| v.is_empty()) {
         eprintln!("skipped: {ENV_BIN_DIR} is not set (no DCP-o-matic build)");
         return;

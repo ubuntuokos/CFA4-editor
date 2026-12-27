@@ -61,6 +61,10 @@ pub struct Sps {
     pub poc_msb_cycle_len: Option<u8>,
     /// Number of `ph_extra_bit` flags a picture header carries.
     pub num_extra_ph_bits: u8,
+    /// `sps_max_num_reorder_pics` of the highest sublayer: how many pictures may precede one in
+    /// decoding order and follow it in output order. `None` when the SPS has no DPB parameters or
+    /// they cannot be read.
+    pub max_num_reorder_pics: Option<u8>,
 }
 
 impl Sps {
@@ -137,6 +141,7 @@ impl Sps {
         for _ in 0..extra_ph_bytes * 8 {
             num_extra_ph_bits += u8::from(r.read_flag()?);
         }
+        let max_num_reorder_pics = dpb_reorder(&mut r, ptl_present, max_sublayers_minus1);
         Ok(Sps {
             id,
             vps_id,
@@ -153,6 +158,7 @@ impl Sps {
             poc_lsb_bits,
             poc_msb_cycle_len,
             num_extra_ph_bits,
+            max_num_reorder_pics,
         })
     }
 
@@ -166,6 +172,28 @@ impl Sps {
         let (w, h) = (self.width.checked_sub(cw)?, self.height.checked_sub(ch)?);
         (w > 0 && h > 0).then_some((w, h))
     }
+}
+
+/// `sps_max_num_reorder_pics` of the highest sublayer (§ 7.3.2.3, `dpb_parameters()` § 7.3.4): after
+/// the `sps_num_extra_sh_bytes` and its flags. `None` when the SPS carries no DPB parameters or the
+/// bits are not there.
+fn dpb_reorder(r: &mut BitReader<'_>, dpb_present: bool, max_sublayers_minus1: u32) -> Option<u8> {
+    let extra_sh_bytes = r.read_bits(2).ok()?;
+    for _ in 0..extra_sh_bytes * 8 {
+        r.read_flag().ok()?;
+    }
+    if !dpb_present {
+        return None;
+    }
+    let sublayer_info = if max_sublayers_minus1 > 0 { r.read_flag().ok()? } else { false };
+    let first = if sublayer_info { 0 } else { max_sublayers_minus1 };
+    let mut reorder = None;
+    for _ in first..=max_sublayers_minus1 {
+        let _max_dec_pic_buffering_minus1 = r.read_ue().ok()?;
+        reorder = Some(u8::try_from(r.read_ue().ok()?).ok()?);
+        let _max_latency_increase_plus1 = r.read_ue().ok()?;
+    }
+    reorder
 }
 
 /// `profile_tier_level()` (§ 7.3.3.1) with `general_constraints_info()` (§ 7.3.3.2). Returns
