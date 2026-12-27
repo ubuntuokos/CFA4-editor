@@ -678,7 +678,7 @@ def tablet_capabilities() -> tuple[bool, bool]:
             has_pressure = device.hasCapability(QInputDevice.Capability.Pressure)
         except Exception:
             continue
-        if kind in _TABLET_KINDS or has_pressure:
+        if kind in _TABLET_KINDS:
             present = True
             if has_pressure:
                 pressure = True

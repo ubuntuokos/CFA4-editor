@@ -187,3 +187,18 @@ def test_g5_listed_pen_with_pressure_is_reported(app: QtWidgets.QApplication, mo
     pen = _pen(pressure=True)
     monkeypatch.setattr(QtGui.QInputDevice, "devices", staticmethod(lambda: [pen]))
     assert tablet_capabilities() == (True, True)
+
+
+def test_g5_pressure_touchscreen_is_not_a_tablet(app: QtWidgets.QApplication, monkeypatch: pytest.MonkeyPatch) -> None:
+    caps = QtGui.QInputDevice.Capability.Position | QtGui.QInputDevice.Capability.Pressure
+    screen = QtGui.QPointingDevice(
+        "g5-touch",
+        8,
+        QtGui.QInputDevice.DeviceType.TouchScreen,
+        QtGui.QPointingDevice.PointerType.Finger,
+        caps,
+        10,
+        0,
+    )
+    monkeypatch.setattr(QtGui.QInputDevice, "devices", staticmethod(lambda: [screen]))
+    assert tablet_capabilities() == (False, False)
