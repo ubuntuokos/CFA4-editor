@@ -6,13 +6,15 @@
 //! (the engine) owns the reading and maps a validated [`FetchPlan`] to `cfa4-fetch-client`
 //! requests and approval dialogs.
 //!
-//! The v1.0 package ships **no** provider descriptor: one can only be added by an F2 legal decision.
+//! The v1.0 package ships **no** video provider descriptor: one can only be added by an F2 legal
+//! decision. The one built-in descriptor is the speech-model download (plan DP-10, [`speech`]).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod ban;
 pub mod descriptor;
 pub mod plan;
+pub mod speech;
 
 pub use ban::{BannedCategory, banned_category, banned_host};
 pub use descriptor::{DescriptorError, ProviderDescriptor, TosStatus, validate_descriptor};

@@ -130,14 +130,53 @@ pub fn download(
     files: impl IntoIterator<Item = (String, String, String, u64)>,
     progress: &mut dyn FnMut(u64, u64, &str) -> bool,
 ) -> std::result::Result<(), String> {
+    download_with_hosts(dir, files, None, progress)
+}
+
+/// The hosts a Whisper model download may reach: the `allowed_hosts` of the validated
+/// `download:hf-openai-whisper` descriptor (plan DP-10), never a second list.
+pub fn whisper_allowed_hosts() -> std::result::Result<Vec<String>, String> {
+    cfa4_external::speech::hf_openai_whisper().map(|d| d.allowed_hosts).map_err(|e| {
+        let reasons: Vec<String> = e.iter().map(ToString::to_string).collect();
+        format!("{}: {}", cfa4_external::speech::HF_OPENAI_WHISPER_ID, reasons.join("; "))
+    })
+}
+
+/// [`download`] for the Whisper speech models, limited to [`whisper_allowed_hosts`] (every URL and
+/// redirect is checked by `cfa4-fetch`).
+pub fn download_whisper(
+    dir: &std::path::Path,
+    files: impl IntoIterator<Item = (String, String, String, u64)>,
+    progress: &mut dyn FnMut(u64, u64, &str) -> bool,
+) -> std::result::Result<(), String> {
+    download_with_hosts(dir, files, Some(whisper_allowed_hosts()?), progress)
+}
+
+fn download_with_hosts(
+    dir: &std::path::Path,
+    files: impl IntoIterator<Item = (String, String, String, u64)>,
+    allowed_hosts: Option<Vec<String>>,
+    progress: &mut dyn FnMut(u64, u64, &str) -> bool,
+) -> std::result::Result<(), String> {
+    let req = request(dir, files, allowed_hosts)?;
+    let program = cfa4_fetch_client::locate().ok_or_else(|| cfa4_fetch_client::FetchError::NotFound.to_string())?;
+    cfa4_fetch_client::run(&program, &[], &req, progress).map_err(|e| e.to_string())
+}
+
+/// The download request, checked before any process starts.
+fn request(
+    dir: &std::path::Path,
+    files: impl IntoIterator<Item = (String, String, String, u64)>,
+    allowed_hosts: Option<Vec<String>>,
+) -> std::result::Result<cfa4_fetch_client::Request, String> {
     use cfa4_fetch_client::{FileSpec, Request};
     let files = files.into_iter().map(|(name, url, sha256, size)| FileSpec { name, url, sha256, size }).collect();
     // a relative data directory (CFA4_DATA_DIR=./data) is taken from the working directory; the
     // downloader wants an absolute target and still refuses one with `..`
     let dir = std::path::absolute(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-    let req = Request { kind: cfa4_fetch_client::Kind::Download, url: None, dir, files, allowed_hosts: None };
-    let program = cfa4_fetch_client::locate().ok_or_else(|| cfa4_fetch_client::FetchError::NotFound.to_string())?;
-    cfa4_fetch_client::run(&program, &[], &req, progress).map_err(|e| e.to_string())
+    let req = Request { kind: cfa4_fetch_client::Kind::Download, url: None, dir, files, allowed_hosts };
+    req.validate()?;
+    Ok(req)
 }
 
 #[cfg(test)]
@@ -239,5 +278,17 @@ mod tests {
         let st = super::status(&s);
         assert_eq!(st["self"]["kind"], "engine", "{st}");
         println!("CHILD-OK");
+    }
+
+    #[test]
+    fn whisper_downloads_are_limited_to_the_descriptor_hosts() {
+        let hosts = super::whisper_allowed_hosts().unwrap();
+        assert_eq!(hosts, cfa4_external::speech::hf_openai_whisper().unwrap().allowed_hosts);
+        assert!(hosts.contains(&"huggingface.co".to_string()));
+        let file = |url: &str| vec![("model.safetensors".to_string(), url.to_string(), "a".repeat(64), 1)];
+        let dir = std::env::temp_dir();
+        let ok = super::request(&dir, file("https://huggingface.co/openai/whisper-tiny/resolve/x/model.safetensors"), Some(hosts.clone())).unwrap();
+        assert_eq!(ok.allowed_hosts, Some(hosts.clone()));
+        assert!(super::request(&dir, file("https://example.org/model.safetensors"), Some(hosts)).is_err(), "a foreign host is refused");
     }
 }
