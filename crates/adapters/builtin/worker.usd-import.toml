@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# OpenUSD import worker. Host crate is GPL-3.0-or-later; OpenUSD TOST-1.0 stays in the worker (AR-0).
+
+schema_version = "cfa4.adapter/v1"
+adapter_id = "worker.usd-import"
+display_name = "OpenUSD import worker"
+kind = "IsolatedWorker"
+version = "0.10.0"
+worker_protocol = 3
+sandbox_profile = "pluginHost"
+fallback_priority = 50
+network = "none"
+notes = "OpenUSD TOST-1.0 stays in the worker process (R5.4). Host: crates/usd-import."
+
+[[capabilities]]
+id = "scene3d.import.usd"
+version = 1
+
+[license]
+spdx = "GPL-3.0-or-later"
+gpl3_compat = "Compatible"
+
+[entrypoint]
+binary = "cfa4-usd-import"
+host_crate = "cfa4-usd-import"
+env_override = "CFA4_USD_IMPORT"
+
+[resource_profile]
+cpu_threads_max = 8
+ram_mib_max = 4096
+gpu = "none"
+vram_mib_min = 0
+npu = "none"
+
+[provenance]
+source = "workers/usd-import"
+source_revision = "workspace"
+build = "optional-cmake"
+sha256 = ""
+
+[platform]
+os = "ubuntu-26.04"
+arch = "x86_64"

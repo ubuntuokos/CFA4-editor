@@ -1,0 +1,16 @@
+# cfa4-midi
+
+Musical score, Piano Roll data, Standard MIDI File / MusicXML interchange, and the first-round
+SF2/SFZ sampler contracts for CFA4 (`CFA4-AUDIO-LAYER-MASTER-PLAN-001` FINAL 1.1, M4, D9, U8).
+
+Layer L1. Depends on `cfa4-time` (L0). Hardware control-surface MIDI stays in `crates/surface*`
+(`CONTROL-SURFACE-001`); this crate is the musical sequencer / score path only.
+
+Every musical, timeline and hit-point timestamp is a [`cfa4_time::Tick`]. Audio output is 32-bit
+float planar; the default rate is 48 kHz, with 44.1 / 88.2 / 96 / 176.4 kHz also accepted.
+
+The crate never downloads a soundfont or a model (R4.7). A bank is loaded only from a local path
+after an optional SHA-256 check. CLAP/LV2 hosting is a process-isolated contract for the second
+step; this crate does not link a plugin binary.
+
+No `unsafe`, no panics on hostile input.

@@ -10,7 +10,7 @@ use cfa4_smart_edit::plan::{ExportExecutionPlan, SegmentMode, SegmentReason};
 
 use crate::boundary_reencode::{BoundaryEncoding, BoundaryReport, check_mp4_boundary_reencode, execute_mp4_boundary_reencode, verify_mp4_boundary_reencode};
 use crate::smart_cut::SmartCutError;
-use crate::smart_cut_hevc_tests::{Source, cfa4_hevc_mp4, cfa4_hevc_mp4_with, framemd5, x265_mp4};
+use crate::smart_cut_hevc_tests::{Source, cfa4_hevc_mp4, cfa4_hevc_mp4_vivid, cfa4_hevc_mp4_with, framemd5, vivid_payload, x265_mp4};
 
 fn encoding() -> BoundaryEncoding {
     BoundaryEncoding { threads: 1, ..BoundaryEncoding::default() }
@@ -126,4 +126,24 @@ fn in_band_parameter_sets_are_refused() {
     let plan = src.plan(5, 33);
     let e = check_mp4_boundary_reencode(&plan, &src.index, &src.source(), &encoding()).unwrap_err();
     assert!(matches!(&e, SmartCutError::Incompatible { detail } if detail.contains("in-band")), "{e}");
+}
+
+/// HDR Vivid dynamic metadata is per picture: the re-encoded head keeps the SEI of its source
+/// pictures, and the copied part keeps its own.
+#[test]
+fn hdr_vivid_sei_survives_a_boundary_re_encode() {
+    use cfa4_hdrvivid::embed::{SeiCodec, dynamic_from_sei_nal};
+    let src = frame_accurate(cfa4_hevc_mp4_vivid());
+    let plan = src.plan(5, 33);
+    let (out, report) = run(&src, &plan);
+    assert_eq!((report.copied, report.reencoded), (23, 5));
+    let back = cfa4_isobmff::open(out.as_slice()).unwrap();
+    for k in 0..back.tracks[0].samples.len() {
+        let data = back.read_sample(out.as_slice(), 0, k).unwrap();
+        let mut found = Vec::new();
+        for nal in cfa4_bitstream::length_prefixed_nals(&data, 4).unwrap() {
+            found.extend(dynamic_from_sei_nal(SeiCodec::Hevc, nal).unwrap());
+        }
+        assert_eq!(found, vec![vivid_payload(5 + k)], "output picture {k}");
+    }
 }

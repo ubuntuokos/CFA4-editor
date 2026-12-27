@@ -127,6 +127,8 @@ impl Column {
             "pageruntime" | "runtime" | "játékidő" | "oldalhossz" => Column::Runtime,
             "pagegap" | "oldalköz" => Column::PageGap,
             v if VOICE_HEADERS.contains(&v) => Column::Voice,
+            // F10-C25b: the other finished CFA4 languages
+            v if crate::lexicon::column(v).is_some() => return crate::lexicon::column(v),
             // Cinecred's names in its other languages
             _ => return crate::cinecred::column(cell),
         })

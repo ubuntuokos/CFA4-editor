@@ -21,6 +21,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLay
 
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 OVERVIEW_PAGE = "hardwareOverview"
 OVERVIEW_TITLE = N_("Overview")
@@ -143,7 +144,7 @@ def overview(parent: QWidget, d: Any, label: Callable[..., QLabel]) -> QWidget:
     box.setObjectName("settings.overview")
     col = QVBoxLayout(box)
     col.setContentsMargins(0, 0, 0, 0)
-    col.setSpacing(8)
+    col.setSpacing(scale.px(8))
     col.addWidget(label(box, tr("Read-only: the state of this machine's hardware at a glance. Each row opens its own page."), dim=True))
     accent = theme.current().accent
     for r in rows(d):

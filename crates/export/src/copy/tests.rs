@@ -165,8 +165,10 @@ fn a_transport_stream_target_needs_a_payload_change_and_is_refused() {
         assert!(e.to_string().starts_with("COPY_PAYLOAD_MODIFICATION_REQUIRED: "), "{e}");
         assert!(!out.exists());
     }
-    let e = stream_copy_strict(&StrictCopyRequest::new(&src, d.join("out.mkv"), CopyContainer::Matroska), &Progress::default()).unwrap_err();
-    assert_eq!(e.code, CopyErrorCode::ContainerUnsupported);
+    // Matroska carries the payloads as they are (SCE-001 P6.1), so the same source is not refused there
+    let r = stream_copy_strict(&StrictCopyRequest::new(&src, d.join("out.mkv"), CopyContainer::Matroska), &Progress::default()).unwrap();
+    assert_eq!(r.validation.result, "PAYLOAD_BIT_EXACT: PASS");
+    assert!(r.validation.not_run.iter().any(|n| n.starts_with("EDIT_LIST_NOT_APPLIED")), "{:?}", r.validation.not_run);
 }
 
 #[test]

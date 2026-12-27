@@ -44,3 +44,15 @@ root page; the Controllers page uses it. The same path as for the other componen
 - `disable` removes the file and reloads udev. Only CFA4's own file is removed.
 - If the approval dialog or the password prompt is refused, the helper never runs, so no file appears in
   `/etc/udev/rules.d` (AC-09).
+
+## The Controllers page (Qt, plan §6.1 tab 2, AC-12, AC-13)
+
+Settings ▸ Hardware & Devices ▸ Controller Devices ▸ **Connected devices** lists what `surface.devices`
+reports (name, state) and, for a device or an adapter family that reports a problem, the sentence and the
+action of its error code in the user's language (`HINTS` in `python/cfa4_qt/panels/settings_surfaces_access.py`
+equals `ErrorCode::hint`; `test_qt_surface_i18n.py` keeps them equal and translated). Under the list,
+**Device access** is the `deck-udev-rule` component: Check, Plan… (shows the exact file), Apply… (only the
+plan on screen, then the `pkexec` password), Undo… (`disable`). Without the installer (no `pkexec`, helper or
+polkit action: a Flatpak, a developer build) the page says so and names the file to copy by hand. The engine
+reaches this component with `system.components {component: "deck-udev-rule"}`, `system.plan`, `system.apply`
+and `system.disable`; the Settings root page does not list it.

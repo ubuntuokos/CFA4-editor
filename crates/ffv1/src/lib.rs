@@ -38,6 +38,33 @@ pub enum Format {
     Rgb,
 }
 
+/// What a version 3 configuration record says about the stream, without decoding a frame.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct StreamInfo {
+    pub format: Format,
+    /// Significant bits per sample.
+    pub bits: u32,
+    /// The stream has a transparency plane.
+    pub alpha: bool,
+}
+
+/// Reads the configuration record of a version 3 stream (`None` for versions 0 and 1, which carry
+/// none, and for a record that does not parse).
+pub fn stream_info(record: &[u8]) -> Option<StreamInfo> {
+    if record.len() <= 4 {
+        return None;
+    }
+    let p = header::read_configuration_record(record).ok()?;
+    let format = if p.colorspace_type == 1 {
+        Format::Rgb
+    } else if p.chroma_planes {
+        Format::Yuv { log2_h: p.log2_h_chroma_subsample, log2_v: p.log2_v_chroma_subsample }
+    } else {
+        Format::Gray
+    };
+    Some(StreamInfo { format, bits: p.bits_per_raw_sample, alpha: p.extra_plane })
+}
+
 /// A decoded frame: planes tight (stride = plane width), samples in the low `bits` bits.
 #[derive(Clone, Debug)]
 pub struct Picture {

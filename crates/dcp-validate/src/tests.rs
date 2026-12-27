@@ -1115,6 +1115,85 @@ fn rdd52_tracks_rule_arrived_with_profile_version_3() {
     assert_eq!(rules::find(RDD52_TRACKS).map(|r| r.task), Some("ISDCF-02"));
 }
 
+/// A `CompositionMetadataAsset` with the `Application` property `props` and `config`.
+fn meta_asset(n: u32, props: &[(&str, &str)], config: Option<&str>) -> String {
+    let list: String = props.iter().map(|(k, v)| format!("<m:Property><m:Name>{k}</m:Name><m:Value>{v}</m:Value></m:Property>")).collect();
+    let config = config.map(|c| format!("<m:MainSoundConfiguration>{c}</m:MainSoundConfiguration>")).unwrap_or_default();
+    format!(
+        "<m:CompositionMetadataAsset xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>{config}\
+         <m:ExtensionMetadataList><m:ExtensionMetadata scope=\"http://isdcf.com/ns/cplmd/app\"><m:Name>Application</m:Name><m:PropertyList>{list}</m:PropertyList></m:ExtensionMetadata></m:ExtensionMetadataList></m:CompositionMetadataAsset>",
+        uuid(n)
+    )
+}
+
+#[test]
+fn rdd52_composition_metadata_names_the_profile_and_a_valid_sound_configuration() {
+    let end = "</AssetList></Reel></ReelList>";
+    let run = |name: &str, asset: String| {
+        let r = rdd52_docs(name, vec![(end, format!("{asset}{end}"))], vec![]);
+        (messages(&r, RDD52_METADATA_FIELDS, Status::Fail), messages(&r, RDD52_METADATA_FIELDS, Status::Warning))
+    };
+    let good = [("DCP Constraints Profile", "SMPTE-RDD-52:2020-Bv2.1")];
+    let (f, w) = run("rdd52-meta-good", meta_asset(50, &good, Some("51/L,R,C,LFE,Ls,Rs")));
+    assert!(f.is_empty() && w.is_empty(), "{f:?} {w:?}");
+    let (f, _) = run("rdd52-meta-wrong-profile", meta_asset(51, &[("DCP Constraints Profile", "SMPTE-RDD-52:2020-Bv1")], None));
+    assert!(f.iter().any(|m| m.contains("is 'SMPTE-RDD-52:2020-Bv1'")), "{f:?}");
+    let (f, _) = run("rdd52-meta-no-profile", meta_asset(52, &[], None));
+    assert!(f.iter().any(|m| m.contains("has no DCP Constraints Profile")), "{f:?}");
+    let (f, w) = run("rdd52-meta-iab", meta_asset(53, &[("IAB Profile", "SMPTE-ST-2098-2:2019-P1")], None));
+    assert!(f.is_empty() && w.iter().any(|m| m.contains("IAB Profile")), "{f:?} {w:?}");
+    let (f, w) = run("rdd52-meta-bad-config", meta_asset(54, &good, Some("61/L,R,C,LFE")));
+    assert!(f.is_empty() && w.iter().any(|m| m.contains("soundfield '61'")), "{f:?} {w:?}");
+    let (f, _) = run("rdd52-meta-twice", meta_asset(55, &good, Some("51/L,R,C,L")));
+    assert!(f.iter().any(|m| m.contains("'L' twice")), "{f:?}");
+}
+
+#[test]
+fn rdd52_picture_areas_and_mca_sub_descriptors_of_the_composition_metadata() {
+    let end = "</AssetList></Reel></ReelList>";
+    let m = "xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"";
+    let asset = |n: u32, body: &str| {
+        format!(
+            "<m:CompositionMetadataAsset {m}><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>{body}</m:CompositionMetadataAsset>{end}",
+            uuid(n)
+        )
+    };
+    let area = |name: &str, w: u32, h: u32| format!("<m:{name}><m:Width>{w}</m:Width><m:Height>{h}</m:Height></m:{name}>");
+    let run = |name: &str, body: String| {
+        let r = rdd52_docs(name, vec![(end, body)], vec![]);
+        (messages(&r, RDD52_AREAS, Status::Fail), messages(&r, RDD52_AREAS, Status::Warning))
+    };
+    // nothing given: the stored area is required, the active area and the MCA list are not
+    let (f, w) = run("rdd52-areas-none", asset(60, ""));
+    assert!(f.iter().any(|m| m.contains("no MainPictureStoredArea")), "{f:?}");
+    assert!(w.iter().any(|m| m.contains("no MainPictureActiveArea")), "{w:?}");
+    // an active area larger than the stored one
+    let body = format!("{}{}", area("MainPictureStoredArea", 1998, 1080), area("MainPictureActiveArea", 2048, 1080));
+    let (f, _) = run("rdd52-areas-active-larger", asset(61, &body));
+    assert!(f.iter().any(|m| m.contains("is larger than the MainPictureStoredArea 1998×1080")), "{f:?}");
+    // two MCASubDescriptors elements, and none
+    let mca = "<mca:MCASubDescriptors xmlns:mca=\"http://isdcf.com/ns/cplmd/mca\"/>";
+    let sound = format!("<MainSound><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration><Duration>1</Duration></MainSound>", uuid(63));
+    let r = rdd52_docs("rdd52-areas-two-mca", vec![(end, format!("{sound}{}", asset(62, &format!("{mca}{mca}"))))], vec![]);
+    assert!(messages(&r, RDD52_AREAS, Status::Fail).iter().any(|m| m.contains("has 2 MCASubDescriptors elements")), "{:?}", outcome(&r));
+    let r = rdd52_docs("rdd52-areas-no-mca", vec![(end, format!("{sound}{}", asset(64, "")))], vec![]);
+    assert!(messages(&r, RDD52_AREAS, Status::Warning).iter().any(|m| m.contains("no MCASubDescriptors element")), "{:?}", outcome(&r));
+}
+
+#[test]
+fn rdd52_areas_rule_arrived_with_profile_version_7() {
+    assert!(Profile::builtin("rdd52-bv21").unwrap().contains(RDD52_AREAS));
+    assert!(!Profile::builtin_version("rdd52-bv21", 6).unwrap().contains(RDD52_AREAS));
+    assert_eq!(rules::find(RDD52_AREAS).map(|r| r.task), Some("ISDCF-04"));
+}
+
+#[test]
+fn rdd52_metadata_fields_rule_arrived_with_profile_version_6() {
+    assert!(Profile::builtin("rdd52-bv21").unwrap().contains(RDD52_METADATA_FIELDS));
+    assert!(!Profile::builtin_version("rdd52-bv21", 5).unwrap().contains(RDD52_METADATA_FIELDS));
+    assert_eq!(rules::find(RDD52_METADATA_FIELDS).map(|r| r.task), Some("ISDCF-04"));
+}
+
 /// A 16-channel sound track file with `assignment` and the MCA `labels` (symbol, channel).
 fn mca_sound(assignment: Option<[u8; 16]>, labels: &[(&str, Option<u32>)]) -> Vec<u8> {
     const GROUP: [u8; 16] = [0x51; 16];
@@ -1257,4 +1336,33 @@ fn rdd52_profile_has_the_metadata_and_mic_rules() {
     // an unencrypted package has nothing to complain about
     let r = rdd52("rdd52-nomic", good_track_file(), vec![]);
     assert_eq!(statuses(&r, RDD52_MIC), [Status::Pass], "{:?}", outcome(&r));
+}
+
+/// The interface catalogues translate the English rule titles and profile names (DCP-28): every one
+/// must be a key of `i18n/required/CFA4-DCP-VALIDATION-001.keys`, (with the other `CFA4-DCP-VALIDATION-001*.keys` files), which the Python completeness gate
+/// then demands in all 32 full catalogues. A new or reworded rule title fails here until it is listed.
+#[test]
+fn every_rule_title_and_profile_name_is_a_required_translation_key() {
+    // every `CFA4-DCP-VALIDATION-001*.keys` file: a later work package of the project (DCP-29) lists
+    // the title of its own rule in a file of its own, so that the packages do not touch one file
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../i18n/required");
+    let mut text = String::new();
+    for entry in std::fs::read_dir(&dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())).flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.starts_with("CFA4-DCP-VALIDATION-001") && name.ends_with(".keys") {
+            text.push_str(&std::fs::read_to_string(entry.path()).unwrap_or_default());
+            text.push('\n');
+        }
+    }
+    assert!(!text.trim().is_empty(), "no CFA4-DCP-VALIDATION-001*.keys file in {}", dir.display());
+    let keys: std::collections::HashSet<&str> = text.lines().filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+    for rule in rules::RULES {
+        assert!(keys.contains(rule.title), "{}: the title {:?} is not in the required keys", rule.id, rule.title);
+    }
+    // `Security` is an existing interface word; the RDD 52 name is a standard's name that no language changes
+    let kept = ["Security", "SMPTE RDD 52 (Bv2.1)"];
+    for id in profile::BUILTIN {
+        let p = Profile::builtin(id).expect("a built-in profile");
+        assert!(kept.contains(&p.title.as_str()) || keys.contains(p.title.as_str()), "{id}: the name {:?} is not in the required keys", p.title);
+    }
 }

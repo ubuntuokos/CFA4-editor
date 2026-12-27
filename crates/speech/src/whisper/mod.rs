@@ -279,7 +279,10 @@ impl Transcriber for Whisper {
         if trace {
             eprintln!("mel {:.3}s", clock.elapsed().as_secs_f64());
         }
-        let mut language = opts.language.clone().filter(|l| !l.is_empty() && l != "auto");
+        // a fixed language holds for the whole media; otherwise every 30 s window is detected on its
+        // own (MI-N2): the first window's language is not inherited by the rest of a mixed film
+        let fixed = opts.language.clone().filter(|l| !l.is_empty() && l != "auto");
+        let mut language = fixed.clone();
         if language.as_deref().is_some_and(|l| self.tok.multilingual() && self.tok.language_token(l).is_none()) {
             return Err(SpeechError::Model(format!("the model does not know the language `{}`", language.unwrap_or_default())));
         }
@@ -336,7 +339,11 @@ impl Transcriber for Whisper {
                     let (s, e) = (times[r.start].0, times[r.end - 1].1);
                     let a = (offset + s * SAMPLES_PER_FRAME).min(limit);
                     let b = (offset + e * SAMPLES_PER_FRAME).min(limit).max(a);
-                    words.push(Word::new(wtext, sample_tick(a as i64), sample_tick(b as i64)));
+                    let mut word = Word::new(wtext, sample_tick(a as i64), sample_tick(b as i64));
+                    if self.tok.multilingual() {
+                        word.language = language.clone();
+                    }
+                    words.push(word);
                 }
             }
             if trace {
@@ -344,7 +351,9 @@ impl Transcriber for Whisper {
             }
             seek += advance;
         }
-        let mut t = Transcript { language: language.unwrap_or_else(|| "en".into()), source: self.id.clone(), speakers: Vec::new(), words };
+        let fallback = language.unwrap_or_else(|| "en".into());
+        let dominant = crate::dominant_language(&words, &fallback).unwrap_or(fallback);
+        let mut t = Transcript { language: dominant, source: self.id.clone(), speakers: Vec::new(), words };
         t.normalize();
         crate::vad::tighten_words(audio, &mut t.words);
         if opts.diarize && !t.words.is_empty() {

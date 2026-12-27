@@ -72,6 +72,47 @@ pub const AUDIO_CODES: &[(&str, &str)] = &[
     ("DBOX", "D-BOX motion control"),
 ];
 
+mod languages;
+
+/// The registry row of a DCNC language code (current or obsolete), case-insensitive.
+fn language_row(dcnc: &str) -> Option<&'static (&'static str, &'static str, &'static str, &'static str)> {
+    let up = dcnc.to_ascii_uppercase();
+    languages::LANGUAGES.iter().find(|(_, c, _, _)| *c == up).or_else(|| languages::LANGUAGES.iter().find(|(_, _, o, _)| o.split(',').any(|x| x == up)))
+}
+
+/// The RFC 5646 tag a DCNC language code stands for in a CPL (`GSFR` → `gsw-FR`); an obsolete code
+/// maps to its current code's tag. `None` for a code that is not in the ISDCF registry.
+pub fn language_bcp47(dcnc: &str) -> Option<&'static str> {
+    language_row(dcnc).map(|r| r.0)
+}
+
+/// The DCNC code of an RFC 5646 tag (exact match, case-insensitive); `None` when the registry has no
+/// code for it, or only `n/a` (sign languages).
+pub fn language_dcnc(bcp47: &str) -> Option<&'static str> {
+    languages::LANGUAGES.iter().find(|(t, c, _, _)| t.eq_ignore_ascii_case(bcp47) && *c != "n/a").map(|r| r.1)
+}
+
+/// `true` when the code is in the registry but only as an obsolete code.
+pub fn language_obsolete(dcnc: &str) -> bool {
+    let up = dcnc.to_ascii_uppercase();
+    language_row(dcnc).is_some_and(|r| r.1 != up)
+}
+
+/// Whether a CPL's language tag stands for the DCNC code of the name: the registry tag of the code is
+/// the tag itself or its range (RFC 4647 basic filtering: `en` matches `en-US`). A code the registry
+/// does not know is compared by its primary language subtag.
+pub fn language_matches(dcnc: &str, bcp47: &str) -> bool {
+    let tag = bcp47.replace('_', "-").to_ascii_lowercase();
+    let covers = |range: &str| {
+        let r = range.to_ascii_lowercase();
+        tag == r || tag.strip_prefix(&r).is_some_and(|rest| rest.starts_with('-'))
+    };
+    match language_bcp47(dcnc) {
+        Some(range) => covers(range),
+        None => tag.split('-').next().is_some_and(|p| p.eq_ignore_ascii_case(dcnc)),
+    }
+}
+
 /// Frame rates a content type modifier may give (ISDCF: given only when not 24).
 const FRAME_RATES: &[u32] = &[24, 25, 30, 48, 50, 60, 96, 100, 120];
 
@@ -236,7 +277,7 @@ impl Slot {
                     Some((m, rest)) if CAPTION_MARKERS.contains(m) => (rest, true),
                     _ => (&parts[..], false),
                 };
-                (1..=2).contains(&langs.len()) && langs.iter().all(|l| alpha(l, 2..=3)) && (langs.len() == 2 || ccap || langs[0] == "XX")
+                (1..=2).contains(&langs.len()) && langs.iter().all(|l| alpha(l, 2..=4)) && (langs.len() == 2 || ccap || langs[0] == "XX")
             }
             Slot::Territory => alpha(parts[0], 2..=2) && parts[0].bytes().all(|b| b.is_ascii_uppercase()),
             Slot::Audio => {

@@ -164,11 +164,17 @@ impl Routes {
     }
 }
 
-/// Routes the hardware decoder and encoders on `inventory` with `table`.
+/// Routes the hardware decoder and encoders on `inventory` with `table`, every family on Automatic.
 pub fn route(table: Table, inventory: Inventory, probes: Probes) -> Result<Routes, Error> {
-    // Registration routes with every family on Automatic: the per-stream Hardware decoding setting
-    // and the per-export Hardware encoding setting still decide at run time, as before.
-    let mut prefs = Preferences::default();
+    route_with(table, inventory, probes, Preferences::default())
+}
+
+/// [`route`] with the user's device choices (`route-preferences.json`, Settings ▸ Accelerators).
+/// The encode family always routes on Automatic here: the per-export Hardware encoding setting
+/// decides whether an export encodes in hardware, as before the router.
+pub fn route_with(table: Table, inventory: Inventory, probes: Probes, mut prefs: Preferences) -> Result<Routes, Error> {
+    // The per-stream Hardware decoding setting and the per-export Hardware encoding setting still
+    // decide at run time, as before.
     prefs.set(Family::CodecEncode, Preference::Automatic);
     let mut router = Router::new(table, inventory, prefs);
     let decoder = |name: &str, select: fn(&Device) -> bool, probe: Probe| -> Result<Arc<dyn Backend>, Error> {
@@ -208,6 +214,28 @@ fn table() -> Result<Table, Error> {
     Ok(table)
 }
 
+/// The user's device choices, from their preferences file (the defaults, with a warning in the log,
+/// when it is bad). Applies at start-up: the decoder and the compositor's adapter are bound once.
+fn user_preferences() -> Preferences {
+    let Some(path) = Preferences::user_file_path() else { return Preferences::default() };
+    let (prefs, warning) = Preferences::load_user_file(&path);
+    if let Some(w) = warning {
+        log::warn!("route preferences: {w}; using the defaults");
+    }
+    unsupported_choices_to_automatic(prefs)
+}
+
+/// The decoder opens the first device of its vendor whatever the router records, so a device saved
+/// for `codec_decode` (a hand-edited file; the command refuses it) would report a route the decoder
+/// does not take: it runs as Automatic, with a warning, and that is what is published.
+fn unsupported_choices_to_automatic(mut prefs: Preferences) -> Preferences {
+    if matches!(prefs.get(Family::CodecDecode), Preference::Device(_)) {
+        log::warn!("route preferences: a device for codec_decode is not supported yet; using Automatic");
+        prefs.set(Family::CodecDecode, Preference::Automatic);
+    }
+    prefs
+}
+
 fn real_probes() -> Probes {
     static NVDEC: OnceLock<Result<String, String>> = OnceLock::new();
     Probes {
@@ -230,6 +258,12 @@ fn real_probes() -> Probes {
     }
 }
 
+/// Whether the user chose one GPU for the `display` family (not Automatic, not CPU only): the
+/// compositor then opens that GPU even where NVDEC decodes on another one.
+pub fn display_device_chosen() -> bool {
+    cfa4_route::report::snapshot().preferences.is_some_and(|p| matches!(p.get(Family::Display), Preference::Device(_)))
+}
+
 /// This process's routes, made on first use and published to `cfa4_route::report`. `None` only
 /// when the shipped table itself cannot be read (a build error the router tests catch): then no
 /// hardware decoder is registered (CFA4's decoders run) and NVENC decides alone, as before the
@@ -246,8 +280,13 @@ pub fn current() -> Option<&'static Routes> {
                 log::info!("compute device probe: {n}");
             }
             cfa4_route::report::publish_inventory(inventory.clone());
+            let user = user_preferences();
+            // what is published is what the routes are made with: encoding stays on Automatic
+            let mut applied = user.clone();
+            applied.set(Family::CodecEncode, Preference::Automatic);
+            cfa4_route::report::publish_preferences(applied);
             cfa4_route::report::publish_rocm(cfa4_route::rocm::probe(std::path::Path::new("/")));
-            let routes = table().and_then(|t| route(t, inventory, real_probes()));
+            let routes = table().and_then(|t| route_with(t, inventory, real_probes(), user));
             match routes {
                 Ok(r) => {
                     for t in [&r.decode, &r.encode, &r.encode_hevc, &r.display] {
@@ -459,6 +498,48 @@ mod tests {
         let (r, _) = routes(Inventory::default(), Ok("NVDEC"), Ok("VA-API"));
         assert_eq!((r.compositor(), r.display.device()), ("cpu-compositor", "cpu"));
         assert_eq!(r.display.why_not("wgpu"), format!("{:?}", Reason::NoDevice));
+    }
+
+    #[test]
+    fn a_saved_decoder_device_runs_as_automatic() {
+        let mut prefs = Preferences::default();
+        prefs.set(Family::CodecDecode, Preference::Device(DeviceId::new("gpu:renderd129").unwrap()));
+        prefs.set(Family::Display, Preference::Device(DeviceId::new("gpu:renderd129").unwrap()));
+        let applied = unsupported_choices_to_automatic(prefs);
+        assert_eq!(*applied.get(Family::CodecDecode), Preference::Automatic);
+        assert!(matches!(applied.get(Family::Display), Preference::Device(_)));
+    }
+
+    #[test]
+    fn the_users_device_choice_moves_the_compositor_and_the_decoder() {
+        let hybrid = || Inventory::new([gpu("renderd128", Vendor::Intel, "i915"), gpu("renderd129", Vendor::Nvidia, "nvidia")]);
+        let with = |prefs: Preferences| {
+            route_with(Table::builtin().unwrap(), hybrid(), probes(Ok("NVDEC"), Ok("VA-API"), Arc::new(AtomicUsize::new(0))), prefs).unwrap()
+        };
+        // the second GPU for the compositor, the first one still decodes (its own family)
+        let mut prefs = Preferences::default();
+        prefs.set(Family::Display, Preference::Device(DeviceId::new("gpu:renderd129").unwrap()));
+        let r = with(prefs);
+        assert_eq!((r.compositor(), r.display.device()), ("wgpu", "gpu:renderd129"));
+        assert_eq!(r.decoder(), "nvdec");
+        // CPU only for the compositor and for decoding
+        let mut prefs = Preferences::default();
+        prefs.set(Family::Display, Preference::CpuOnly);
+        prefs.set(Family::CodecDecode, Preference::CpuOnly);
+        let r = with(prefs);
+        assert_eq!((r.compositor(), r.decoder()), ("cpu-compositor", "software"));
+        assert_eq!(r.decode.chain.declined[0].reason, Reason::NotPreferred);
+        // a device that is not on this machine leaves the CPU as the last resort, never a failure
+        let mut prefs = Preferences::default();
+        prefs.set(Family::Display, Preference::Device(DeviceId::new("gpu:renderd140").unwrap()));
+        assert_eq!(with(prefs).compositor(), "cpu-compositor");
+        // vendor-locked backends off: the decoder is VA-API, whatever else is chosen
+        let prefs = Preferences { allow_vendor_locked: false, ..Preferences::default() };
+        assert_eq!(with(prefs).decoder(), "vaapi");
+        // the encode family is not the user's here: a saved choice does not stop hardware encoding
+        let mut prefs = Preferences::default();
+        prefs.set(Family::CodecEncode, Preference::CpuOnly);
+        assert_eq!(with(prefs).encoder(), "nvenc");
     }
 
     #[test]

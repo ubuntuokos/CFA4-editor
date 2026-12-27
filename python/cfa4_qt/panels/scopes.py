@@ -13,10 +13,11 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from PySide6.QtCore import QPointF, QRectF, QSettings, Qt, Signal
-from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QPaintEvent, QPen
+from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QPaintEvent, QPen, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QMenu, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import scale
 from ..design import content
 from ..i18n import N_, fmt, tr
 from .transport import icon_color, transport_icon
@@ -167,7 +168,7 @@ class ScopesView(QWidget):
         self._served: dict[str, int] = {}  # scope kind -> when it was last asked for
         self._serial = 0
         self.message = ""
-        self.setMinimumSize(120, 90)
+        self.setMinimumSize(scale.px(120), scale.px(90))
 
     def set_frame(self, time: int | None, revision: Any) -> None:
         self.time, self.revision = time, revision
@@ -230,11 +231,11 @@ class ScopesView(QWidget):
         self.update()
         self._pump()
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.request()
 
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self.request()
 
@@ -265,9 +266,9 @@ class ScopesView(QWidget):
         img_entry = self.images.get(kind)
         meta = img_entry[2] if img_entry else {}
         small = QFont(self.font())
-        small.setPixelSize(9)
+        small.setPixelSize(scale.font_px(9))
         if kind in ("waveform", "parade", "histogram"):
-            plot = cell.adjusted(34, 10, -34, -10)
+            plot = cell.adjusted(scale.px(34), scale.px(10), -scale.px(34), -scale.px(10))
             if plot.width() < 8 or plot.height() < 8:
                 return
             lo, hi = (float(meta.get("lo", 0.0)), float(meta.get("hi", 1.0))) if meta else ((0.0, 1.0) if self.st.clamp or kind == "histogram" else (-0.1, 1.1))
@@ -282,20 +283,20 @@ class ScopesView(QWidget):
                     p.drawLine(QPointF(x, plot.top()), QPointF(x, plot.bottom()))
             p.setFont(small)
             p.setPen(TITLE)
-            p.drawText(plot.topLeft() + QPointF(4, 11), kind_title(kind, self.st))
+            p.drawText(plot.topLeft() + QPointF(scale.px(4), scale.px(11)), kind_title(kind, self.st))
         else:
-            side = max(8.0, min(cell.width(), cell.height()) - 16)
+            side = max(8.0, min(cell.width(), cell.height()) - scale.px(16))
             sq = QRectF(cell.center().x() - side / 2, cell.center().y() - side / 2, side, side)
             self._vector_graticule(p, sq, kind == "vectorscopeHls", meta)
             if img_entry:
                 p.drawImage(sq, img_entry[1])
             p.setFont(small)
             p.setPen(TITLE)
-            p.drawText(cell.topLeft() + QPointF(6, 13), kind_title(kind, self.st))
+            p.drawText(cell.topLeft() + QPointF(scale.px(6), scale.px(13)), kind_title(kind, self.st))
 
     def _level_graticule(self, p: QPainter, plot: QRectF, lo: float, hi: float, meta: dict[str, Any]) -> None:
         f = QFont(self.font())
-        f.setPixelSize(10)
+        f.setPixelSize(scale.font_px(10))
         p.setFont(f)
 
         def y_of(v: float) -> float:
@@ -309,7 +310,7 @@ class ScopesView(QWidget):
                 p.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y))
                 p.setPen(LABEL)
                 p.drawText(QRectF(plot.left() - 34, y - 7, 30, 14), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, str(int(nits)))
-            f.setPixelSize(9)
+            f.setPixelSize(scale.font_px(9))
             p.setFont(f)
             p.drawText(QRectF(plot.right() + 4, plot.top(), 34, 12), Qt.AlignmentFlag.AlignLeft, "cd/m²")
             return
@@ -326,12 +327,12 @@ class ScopesView(QWidget):
     def _vector_graticule(self, p: QPainter, sq: QRectF, hls: bool, meta: dict[str, Any]) -> None:
         c = sq.center()
         extent = float(meta.get("extent") or 0.6)
-        scale = sq.width() / 2 / extent
+        unit = sq.width() / 2 / extent
 
         def at(cb: float, cr: float) -> QPointF:
-            return QPointF(c.x() + cb * scale, c.y() - cr * scale)
+            return QPointF(c.x() + cb * unit, c.y() - cr * unit)
 
-        ring = 0.5 * scale
+        ring = 0.5 * unit
         p.setBrush(Qt.BrushStyle.NoBrush)
         p.setPen(QPen(QColor(content.SCOPE_GRID_STRONG), 1))
         p.drawEllipse(c, ring, ring)
@@ -346,7 +347,7 @@ class ScopesView(QWidget):
             length = 0.94 if d % 30 == 0 else 0.97
             p.drawLine(QPointF(c.x() + ix * ring * length, c.y() - iy * ring * length), QPointF(c.x() + ix * ring, c.y() - iy * ring))
         f = QFont(self.font())
-        f.setPixelSize(10)
+        f.setPixelSize(scale.font_px(10))
         p.setFont(f)
         if hls:
             p.setPen(LABEL)
@@ -403,7 +404,7 @@ class ScopesPanel(QWidget):
             self.scale.addItem(tr(label), k)
         self.scale.activated.connect(lambda _i: self._change(scale=str(self.scale.currentData()), preset=""))
         footer = QHBoxLayout()
-        footer.setContentsMargins(8, 2, 6, 2)
+        footer.setContentsMargins(scale.px(8), scale.px(2), scale.px(6), scale.px(2))
         footer.addWidget(self.space)
         footer.addStretch(1)
         footer.addWidget(self.wrench)
@@ -456,7 +457,13 @@ class ScopesPanel(QWidget):
             a.setObjectName(oid)
             a.setCheckable(True)
             a.setChecked(on)
-            a.triggered.connect(lambda _c=False: (apply(), self.st.save(self.settings, "panels/scopes"), self._sync(), self.view.request()))
+            def triggered(_c: bool = False) -> None:
+                apply()
+                self.st.save(self.settings, "panels/scopes")
+                self._sync()
+                self.view.request()
+
+            a.triggered.connect(triggered)
 
         presets = m.addMenu(tr("Presets"))
         presets.setObjectName("scopes.menu.presets")

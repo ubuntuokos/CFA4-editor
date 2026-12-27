@@ -39,8 +39,12 @@ pub mod interop;
 pub mod nvdec;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
 pub mod nvenc;
+// read-only `/sys` checks for card-to-card memory sharing (CFA4-VRAMSHARE-001 WP-07a)
+pub mod peer_sharing;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
 pub mod routes;
+// camera identity, modes and controls (CFA4-PRO-CAMERA-SYSTEM-001)
+pub mod v4l2;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub mod vaapi;
 
@@ -229,7 +233,9 @@ pub fn nvdec_gpu_adapter(adapters: &[wgpu::Adapter]) -> Option<usize> {
 /// rasterisers are never chosen.
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
 pub fn routed_gpu_adapter(adapters: &[wgpu::Adapter]) -> Option<usize> {
+    // a GPU the user chose for the compositor comes before following NVDEC (Automatic follows it)
     if routes::current().is_some_and(|r| r.decoder() == "nvdec")
+        && !routes::display_device_chosen()
         && let Some(i) = nvdec_gpu_adapter(adapters)
     {
         return Some(i);
@@ -279,6 +285,7 @@ pub fn nvdec_factory(entry: &cfa4_isobmff::SampleEntry) -> Option<cfa4_codecs::R
         Ok(nv) => Some(Ok(Box::new(HybridDecoder::new(Box::new(nv), entry.clone(), info)))),
         Err(why) => {
             log::info!("NVDEC declined {} video: {why}", entry.codec.name());
+            cfa4_codecs::hw::note_nvdec_declined();
             // with VA-API behind this factory, that one counts the decline (or takes the stream)
             if !cfa4_codecs::video_decoder_registered(vaapi_factory) {
                 cfa4_codecs::hw::note_hw_declined();

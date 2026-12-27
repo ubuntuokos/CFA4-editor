@@ -54,8 +54,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 ALL = "all"
 CATEGORIES = {
@@ -117,7 +119,7 @@ SHOW_ALL, SHOW_FAVOURITES, SHOW_RECENT = "all", "favourites", "recent"
 SAMPLES = 120
 REPLACE_HINT = "give `replace: true`"  # the engine's refusal text when keyframes would be overwritten (J-1)
 # one colour per curve, from the theme's chart-safe accents (cycled)
-PALETTE = ("#4aa3ff", "#ff8a4a", "#58c47a", "#d86ad8", "#e0c341", "#4ad8d0", "#e05a6a")
+PALETTE = CP.CURVE_PALETTE
 
 
 def _list(value: Any) -> list[Any]:
@@ -177,7 +179,7 @@ class CurvePreview(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("recipes.preview")
-        self.setMinimumHeight(140)
+        self.setMinimumHeight(scale.px(140))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.tracks: list[dict[str, Any]] = []
         self.duration = 1.0
@@ -264,7 +266,7 @@ class RecipeBrowserPanel(QWidget):
         self.pick_archive: Callable[[str, str], str] = lambda title, start: QFileDialog.getOpenFileName(self, title, start, "Zip (*.zip)")[0]
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(6, 6, 6, 6)
+        root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         top = QHBoxLayout()
         self.folder_label = QLabel(tr("No recipe folder"), self)
         self.folder_label.setObjectName("recipes.folder")
@@ -380,7 +382,7 @@ class RecipeBrowserPanel(QWidget):
         self.tabs.setObjectName("recipes.tabs")
         preview = QWidget(self.tabs)
         pl = QVBoxLayout(preview)
-        pl.setContentsMargins(0, 4, 0, 0)
+        pl.setContentsMargins(0, scale.px(4), 0, 0)
         self.preview = CurvePreview(preview)
         pl.addWidget(self.preview, 1)
         self.scrub = QSlider(Qt.Orientation.Horizontal, preview)

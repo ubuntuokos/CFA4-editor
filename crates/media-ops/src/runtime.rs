@@ -92,6 +92,11 @@ pub enum Status {
 pub struct Check {
     pub id: &'static str,
     pub status: Status,
+    /// A stable machine code for a warning or failure (`None` when the check is `ok`). The Qt6 panel maps
+    /// it to one translated text; `detail` is free English text that is only shown as "Details" (plan
+    /// "Nyelvi támogatás: i18n/l10n", L3/L4).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub code: Option<&'static str>,
     pub detail: String,
 }
 
@@ -125,9 +130,25 @@ fn run(program: &Path, args: &[&str]) -> Result<String, String> {
     Ok(format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
 }
 
-fn check(id: &'static str, ok: bool, detail: impl Into<String>) -> Check {
-    Check { id, status: if ok { Status::Ok } else { Status::Fail }, detail: detail.into() }
+/// `code` is the stable code reported when the check does not pass.
+fn check(id: &'static str, ok: bool, code: &'static str, detail: impl Into<String>) -> Check {
+    Check { id, status: if ok { Status::Ok } else { Status::Fail }, code: (!ok).then_some(code), detail: detail.into() }
 }
+
+/// Every code a [`Check`] can carry: the list the Qt6 panel and the `i18n/required` key file are tested against.
+pub const CHECK_CODES: &[&str] = &[
+    "skill_dir_missing",
+    "skill_pin_mismatch",
+    "skill_scripts_missing",
+    "ffmpeg_is_system",
+    "ffprobe_missing",
+    "ffmpeg_too_old",
+    "ffmpeg_unreadable",
+    "ffmpeg_license_invalid",
+    "python_too_old",
+    "python_unreadable",
+    "pin_review_due",
+];
 
 /// Inspect the installation. Starts only `ffmpeg -version` and `python3 --version` (clean environment);
 /// the skill itself is not started (that is phase F2).
@@ -135,14 +156,15 @@ pub fn doctor(rt: &Runtime) -> Doctor {
     let mut checks = Vec::new();
 
     // skill: directory, pin file, scripts
-    checks.push(check("skill.dir", rt.skill_dir.is_dir(), rt.skill_dir.display().to_string()));
+    checks.push(check("skill.dir", rt.skill_dir.is_dir(), "skill_dir_missing", rt.skill_dir.display().to_string()));
     let pin = std::fs::read_to_string(rt.skill_dir.join("CFA4-PIN")).unwrap_or_default();
     let pin_ok = pin.lines().any(|l| l.trim() == format!("version={PINNED_VERSION}")) && pin.lines().any(|l| l.trim() == format!("commit={PINNED_COMMIT}"));
-    checks.push(check("skill.pin", pin_ok, format!("CFA4-PIN must name ffmpeg-skill {PINNED_VERSION} at {PINNED_COMMIT}")));
+    checks.push(check("skill.pin", pin_ok, "skill_pin_mismatch", format!("CFA4-PIN must name ffmpeg-skill {PINNED_VERSION} at {PINNED_COMMIT}")));
     let missing: Vec<&str> = OPERATIONS.iter().filter(|o| !rt.script(o.script).is_file()).map(|o| o.script).collect();
     checks.push(check(
         "skill.scripts",
         missing.is_empty(),
+        "skill_scripts_missing",
         if missing.is_empty() { "all allowed scripts present".into() } else { format!("missing: {}", missing.join(", ")) },
     ));
 
@@ -151,34 +173,39 @@ pub fn doctor(rt: &Runtime) -> Doctor {
     checks.push(check(
         "ffmpeg.own",
         !SYSTEM_BIN_DIRS.iter().any(|d| Path::new(d) == rt.ffmpeg_bin),
+        "ffmpeg_is_system",
         format!("{} must not be a system directory", rt.ffmpeg_bin.display()),
     ));
-    checks.push(check("ffprobe.present", rt.ffmpeg_bin.join("ffprobe").is_file(), "ffprobe next to ffmpeg"));
+    checks.push(check("ffprobe.present", rt.ffmpeg_bin.join("ffprobe").is_file(), "ffprobe_missing", "ffprobe next to ffmpeg"));
     match run(&ffmpeg, &["-version"]) {
         Ok(text) => match parse_version(&text, "ffmpeg version") {
             Some(v) => {
                 checks.push(check(
                     "ffmpeg.version",
                     v >= rt.min_ffmpeg,
+                    "ffmpeg_too_old",
                     format!("found {}.{}.{}, at least {}.{}.{} needed", v.0, v.1, v.2, rt.min_ffmpeg.0, rt.min_ffmpeg.1, rt.min_ffmpeg.2),
                 ));
                 let gpl = text.contains("--enable-gpl") && !text.contains("--enable-nonfree");
-                checks.push(check("ffmpeg.license", gpl, "a GPL build without --enable-nonfree"));
+                checks.push(check("ffmpeg.license", gpl, "ffmpeg_license_invalid", "a GPL build without --enable-nonfree"));
             }
-            None => checks.push(check("ffmpeg.version", false, "could not read the version")),
+            None => checks.push(check("ffmpeg.version", false, "ffmpeg_unreadable", "could not read the version")),
         },
-        Err(e) => checks.push(check("ffmpeg.version", false, e)),
+        Err(e) => checks.push(check("ffmpeg.version", false, "ffmpeg_unreadable", e)),
     }
 
     // python
     match run(&rt.python, &["--version"]) {
         Ok(text) => match parse_version(&text, "Python") {
-            Some((a, b, _)) => {
-                checks.push(check("python.version", (a, b) >= MIN_PYTHON, format!("found {a}.{b}, at least {}.{} needed", MIN_PYTHON.0, MIN_PYTHON.1)))
-            }
-            None => checks.push(check("python.version", false, "could not read the version")),
+            Some((a, b, _)) => checks.push(check(
+                "python.version",
+                (a, b) >= MIN_PYTHON,
+                "python_too_old",
+                format!("found {a}.{b}, at least {}.{} needed", MIN_PYTHON.0, MIN_PYTHON.1),
+            )),
+            None => checks.push(check("python.version", false, "python_unreadable", "could not read the version")),
         },
-        Err(e) => checks.push(check("python.version", false, e)),
+        Err(e) => checks.push(check("python.version", false, "python_unreadable", e)),
     }
 
     let (y, m, d) = PIN_REVIEW_DUE;
@@ -186,7 +213,12 @@ pub fn doctor(rt: &Runtime) -> Doctor {
     let today = now.and_then(|secs| chrono::DateTime::from_timestamp(secs, 0)).map(|t| t.date_naive());
     let due = matches!((today, chrono::NaiveDate::from_ymd_opt(y, m, d)), (Some(today), Some(due)) if today >= due);
     if due {
-        checks.push(Check { id: "skill.review", status: Status::Warn, detail: "the quarterly review of the pinned skill version is overdue".into() });
+        checks.push(Check {
+            id: "skill.review",
+            status: Status::Warn,
+            code: Some("pin_review_due"),
+            detail: "the quarterly review of the pinned skill version is overdue".into(),
+        });
     }
     Doctor {
         ok: checks.iter().all(|c| c.status != Status::Fail),

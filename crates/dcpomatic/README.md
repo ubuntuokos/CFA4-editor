@@ -2,7 +2,7 @@
 
 DCP mastering backend that runs [DCP-o-matic](https://dcpomatic.com)'s command-line tools
 (GPL-2.0-or-later, C++) as separate processes (plan
-[CFA4-DCPOMATIC-001](../../docs/plans/CFA4-DCPOMATIC-001-FINAL-1.0.md), [ADR 0011](../../docs/adr/ADR-0011-dcpomatic-external-mastering.md)).
+[CFA4-DCPOMATIC-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DCPOMATIC-001-FINAL-1.0.md), [ADR 0011](../../docs/adr/ADR-0011-dcpomatic-external-mastering.md)).
 DCP-o-matic is never linked or vendored. CFA4 ships its own pinned, command-line-only build (2.18.51) in
 `/usr/lib/cfa4/dcpomatic/` (`PRIVATE_DIR`), off `PATH`; a DCP-o-matic the user installed is never used. Without
 the build the backend is unavailable and the rest of CFA4 is unaffected. CFA4's own DCP export
@@ -16,6 +16,7 @@ use cfa4_dcpomatic::{Container, Content, ContentKind, Control, DcpRequest, Dcpom
 if let Ok(d) = Dcpomatic::locate() {
     let mut req = DcpRequest::new(vec![Content::new("/media/master.mov")], "/out/MyFilm", "My Film");
     req.content_kind = ContentKind::Feature;
+    req.audio_language = Some("hu-HU".into()); // required (RFC 5646)
     req.container = Some(Container::Flat);
     let out = d.make_dcp(&req, &Control::new().with_progress(|phase, f| println!("{phase:?} {f}")))?;
     println!("DCP in {}", out.dcp.display());
@@ -26,6 +27,10 @@ Engine commands: `dcpomatic.status`, `dcpomatic.makeDcp` and `dcpomatic.makeKdm`
 (`crates/engine/src/dcpomatic.rs`). `DcpRequest::encrypt` makes an encrypted DCP, `DcpRequest::subtitles` adds
 a subtitle file as an open subtitle track, and `Dcpomatic::make_kdm` (`KdmRequest`) makes KDMs from the film
 directory for a projector certificate.
+
+`DcpRequest::audio_language` is required: DCP-o-matic has no language option on its command line and would mark
+the sound `en-US`, so the backend writes it (and `subtitle_language`, which defaults to it) into the film's
+`metadata.xml` before the DCP is made (plan CFA4-DCPOMATIC-002 K3).
 
 `Dcpomatic::locate` takes `dcpomatic2_create`, `dcpomatic2_cli` and the patched OpenSSL
 `dcpomatic2_openssl` (which makes the signing chain), and `dcpomatic2_kdm_cli` if it is there, from `PRIVATE_DIR`, or, for development, from
@@ -70,5 +75,5 @@ last message, missing tools, cancel (a background child in the group stops too),
 search (private folder or the development override, never `PATH`; the OpenSSL is required) and the container
 ids DCP-o-matic accepts, KDM arguments and subtitle files. The CI job `.github/workflows/dcpomatic.yml` builds
 the pinned DCP-o-matic, checks a real DCP with a subtitle track (SMPTE and Interop) with `cfa4-dcp-validate`'s
-`full-integrity` profile, and runs the engine's encrypted DCP → KDM → playback test
+`full-integrity` and cinema profiles and `dcpverify`, and runs the engine's encrypted DCP → KDM → playback test
 (`cfa4-engine`, `dcpomatic::real_tests`).

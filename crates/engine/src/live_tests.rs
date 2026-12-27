@@ -246,3 +246,81 @@ fn hostile_parameters_are_errors() {
     s.execute("live.cue.remove", json!({"id": id})).unwrap();
     assert!(s.execute("live.status", json!({})).unwrap()["preview"].is_null());
 }
+
+/// A template lower third on the demo sequence, bound to `csv` in `dir`.
+fn bound(dir: &str, auto: bool) -> (Session, u64, std::path::PathBuf, String) {
+    let mut s = demo(dir);
+    let list = s.execute("graphics.template.list", json!({})).unwrap();
+    let template = list.as_array().unwrap().iter().find(|t| t["controls"].as_array().unwrap().iter().any(|c| c["kind"] == "text")).unwrap().clone();
+    let control = template["controls"].as_array().unwrap().iter().find(|c| c["kind"] == "text").unwrap()["id"].as_str().unwrap().to_string();
+    let applied = s.execute("graphics.template.apply", json!({"template": template["id"]})).unwrap();
+    let clip = applied["clip"].as_u64().unwrap();
+    let file = tmp_dir(dir).join("data.csv");
+    std::fs::write(&file, "name\nAnn Smith\nBo Lee\n").unwrap();
+    s.execute("live.data.bind", json!({"clip": clip, "path": file.to_string_lossy(), "fields": {control.clone(): "name"}, "auto": auto})).unwrap();
+    (s, clip, file, control)
+}
+
+fn program_png(s: &mut Session) -> String {
+    s.execute("live.frame", json!({"which": "program", "width": 320, "at": 1.0})).unwrap()["pngBase64"].as_str().unwrap().to_string()
+}
+
+#[test]
+fn a_data_file_fills_the_cue_and_waits_for_update_on_air() {
+    let (mut s, clip, file, control) = bound("live-data", false);
+    let original = s.execute("graphics.template.controls", json!({"clip": clip})).unwrap();
+    let id = add(&mut s, json!({"clip": clip}));
+    s.execute("live.take", json!({})).unwrap();
+    let first = program_png(&mut s);
+    // the clip itself does not change
+    assert_eq!(s.execute("graphics.template.controls", json!({"clip": clip})).unwrap(), original);
+
+    std::fs::write(&file, "name\nSomebody Else Entirely\n").unwrap();
+    s.execute("live.tick", json!({"at": 1.0})).unwrap();
+    assert_eq!(program_png(&mut s), first, "the program waits for UPDATE");
+    let preview = s.execute("live.frame", json!({"which": "preview", "width": 320, "at": 1.0})).unwrap();
+    assert_ne!(preview["pngBase64"].as_str().unwrap(), first, "the preview follows the file");
+    s.execute("live.update", json!({"id": id})).unwrap();
+    let updated = program_png(&mut s);
+    assert_ne!(updated, first);
+
+    // broken, missing and oversized files: the picture stays and a warning says why
+    for bad in [Some("name\n\"half".to_string()), Some("x".repeat(2 << 20)), None] {
+        match &bad {
+            Some(text) => std::fs::write(&file, text).unwrap(),
+            None => std::fs::remove_file(&file).unwrap(),
+        }
+        s.execute("live.update", json!({"id": id})).unwrap();
+        assert_eq!(program_png(&mut s), updated);
+        let st = s.execute("live.status", json!({})).unwrap();
+        assert!(st["cues"][0]["data"]["warning"].is_string(), "{st}");
+    }
+    assert!(!control.is_empty());
+}
+
+#[test]
+fn auto_update_row_and_reopen() {
+    let (mut s, clip, file, _) = bound("live-data-auto", true);
+    let id = add(&mut s, json!({"clip": clip}));
+    s.execute("live.take", json!({})).unwrap();
+    let first = program_png(&mut s);
+    std::fs::write(&file, "name\nA much longer name than before\n").unwrap();
+    s.execute("live.tick", json!({"at": 1.0})).unwrap();
+    assert_ne!(program_png(&mut s), first, "auto follows the file on air");
+    std::fs::write(&file, "name\nAnn Smith\nBo Lee\n").unwrap();
+    s.execute("live.tick", json!({"at": 1.0})).unwrap();
+    assert_eq!(program_png(&mut s), first);
+    s.execute("live.update", json!({"id": id, "row": 1})).unwrap();
+    assert_ne!(program_png(&mut s), first);
+
+    let project = tmp_dir("live-data-auto").join("p.fcproj");
+    s.execute("file.saveAs", json!({"path": project.to_string_lossy()})).unwrap();
+    let mut again = Session::default();
+    again.execute("file.open", json!({"path": project.to_string_lossy()})).unwrap();
+    let r = again.execute("live.data.read", json!({"clip": clip})).unwrap();
+    assert_eq!(r["binding"]["auto"], true);
+    assert_eq!(r["rows"], 2);
+    assert!(s.execute("live.data.bind", json!({"clip": clip, "path": "relative.csv", "fields": {}})).is_err());
+    s.execute("live.data.bind", json!({"clip": clip, "path": ""})).unwrap();
+    assert!(s.execute("live.data.read", json!({"clip": clip})).unwrap()["binding"].is_null());
+}

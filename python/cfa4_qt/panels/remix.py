@@ -28,6 +28,8 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
+from ..design import scale
 
 
 def number(value: Any, default: float) -> float:
@@ -68,7 +70,7 @@ class RemixPropertiesDialog(QDialog):
         self.info.setEnabled(False)
         lay.addWidget(self.info)
         self.error = QLabel("", self)
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.setWordWrap(True)
         self.error.hide()
         lay.addWidget(self.error)
@@ -84,7 +86,7 @@ class RemixPropertiesDialog(QDialog):
         ok.clicked.connect(self.apply)
         row.addWidget(ok)
         lay.addLayout(row)
-        self.setMinimumWidth(320)
+        self.setMinimumWidth(scale.px(320))
 
     def _slider(self, name: str, value: float) -> QSlider:
         s = QSlider(Qt.Orientation.Horizontal, self)

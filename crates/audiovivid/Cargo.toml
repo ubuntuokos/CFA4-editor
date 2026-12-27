@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-audiovivid"
+description = "Pure-Rust Audio Vivid (GY/T 363-2023, T/UWA 009.1) decoder: AASF / AATF container headers, configuration tables"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-bitstream = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+cfa4-testkit = { workspace = true }
