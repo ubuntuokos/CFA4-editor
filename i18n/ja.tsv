@@ -7045,7 +7045,6 @@
 	External Request Log	外部リクエストログ
 	Time (UTC)	時刻 (UTC)
 	Target / URL	対象 / URL
-	Decision	決定
 	Bytes / Error	バイト数 / エラー
 	No external requests logged.	記録された外部リクエストはありません。
 	Refresh Log	ログを更新

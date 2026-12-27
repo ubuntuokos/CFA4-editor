@@ -7036,7 +7036,6 @@ export.summary	Low	nízká
 	External Request Log	Protokol externích požadavků
 	Time (UTC)	Čas (UTC)
 	Target / URL	Cíl / URL
-	Decision	Rozhodnutí
 	Bytes / Error	Bajty / Chyba
 	No external requests logged.	Nebyly zaznamenány žádné externí požadavky.
 	Refresh Log	Obnovit protokol

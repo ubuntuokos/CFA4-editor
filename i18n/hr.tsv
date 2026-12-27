@@ -7038,7 +7038,6 @@ export.summary	Low	niska
 	External Request Log	Zapisnik vanjskih zahtjeva
 	Time (UTC)	Vrijeme (UTC)
 	Target / URL	Odredište / URL
-	Decision	Odluka
 	Bytes / Error	Bajtovi / Greška
 	No external requests logged.	Nema zabilježenih vanjskih zahtjeva.
 	Refresh Log	Osvježi zapisnik

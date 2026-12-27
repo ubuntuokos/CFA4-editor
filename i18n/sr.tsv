@@ -7036,7 +7036,6 @@ export.summary	Low	низак
 	External Request Log	Дневник спољних захтева
 	Time (UTC)	Време (UTC)
 	Target / URL	Циљ / URL
-	Decision	Одлука
 	Bytes / Error	Бајтови / Грешка
 	No external requests logged.	Нема забележених спољних захтева.
 	Refresh Log	Освежи дневник

@@ -7038,7 +7038,6 @@ export.summary	Low	χαμηλή
 	External Request Log	Αρχείο καταγραφής εξωτερικών αιτημάτων
 	Time (UTC)	Ώρα (UTC)
 	Target / URL	Προορισμός / URL
-	Decision	Απόφαση
 	Bytes / Error	Byte / Σφάλμα
 	No external requests logged.	Δεν έχουν καταγραφεί εξωτερικά αιτήματα.
 	Refresh Log	Ανανέωση αρχείου καταγραφής

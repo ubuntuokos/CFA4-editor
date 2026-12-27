@@ -7035,7 +7035,6 @@ export.summary	Low	低
 	External Request Log	外部請求記錄
 	Time (UTC)	時間 (UTC)
 	Target / URL	目標 / URL
-	Decision	決定
 	Bytes / Error	位元組 / 錯誤
 	No external requests logged.	尚無外部請求記錄。
 	Refresh Log	重新整理記錄

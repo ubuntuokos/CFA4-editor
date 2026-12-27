@@ -7019,7 +7019,6 @@
 	External Request Log	Журнал внешних запросов
 	Time (UTC)	Время (UTC)
 	Target / URL	Цель / URL
-	Decision	Решение
 	Bytes / Error	Байты / Ошибка
 	No external requests logged.	Внешние запросы не записаны.
 	Refresh Log	Обновить журнал

@@ -7038,7 +7038,6 @@ export.summary	Low	lav
 	External Request Log	Log over eksterne anmodninger
 	Time (UTC)	Tid (UTC)
 	Target / URL	Mål / URL
-	Decision	Beslutning
 	Bytes / Error	Bytes / Fejl
 	No external requests logged.	Ingen eksterne anmodninger logført.
 	Refresh Log	Opdater log
