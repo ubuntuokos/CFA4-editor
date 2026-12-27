@@ -1,0 +1,41 @@
+name: CFA4 ADR Governance check (sample)
+
+# F5 sample CI gate: validates changed ADR files with the offline cfa4-adr
+# validator. The canonical registry lives in CFA4-Plans
+# (docs/architecture/decisions/), so enable this sample there or in a repo that
+# checks the registry out. No UI, no DB access, no approval action.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/architecture/decisions/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cfa4-adr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  adr-check:
+    name: adr-check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Validate changed ADRs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          files=$(git diff --name-only --diff-filter=ACMR "$BASE_SHA" HEAD -- 'docs/architecture/decisions/*.md' 'docs/architecture/decisions/**/*.md')
+          if [ -z "$files" ]; then
+            echo "No ADR changes."
+            exit 0
+          fi
+          scripts/adr-check.sh $files
