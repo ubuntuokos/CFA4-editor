@@ -31,8 +31,8 @@ Design principles:
  L4  engine
  L3  render · render-contracts (cfa4-render-contracts) · gpu · export · smart-edit · qc · golden (test-only)
      DCP validation: dcp-validate · dcp-inspect · DCP mastering: dcpomatic · downloads: fetch-client · account sign-in: account-client · media host: media-host-client
- L2  tasks (cfa4-tasks) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · face · tts · tts-text · hte · creative-workflow (cfa4-creative-workflow)
- L1  frame · io-core · capture · media · project · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · adapters (cfa4-adapters) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog
+ L2  tasks (cfa4-tasks) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · face · tts · tts-text · hte · creative-workflow (cfa4-creative-workflow) · sfx
+ L1  frame · io-core · capture · media · project · audio-dsp · midi · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · adapters (cfa4-adapters) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog
  L0  foundation: time · geom · color · bitstream · testkit (dev-dependency only)
      codecs/containers: isobmff · matroska · mxf · cfb · mpegts · st2110 · ogg · h264 · h264enc · hevc · vp9 · av1 · mpeg2v · dv · lcevc · prores · dnx · apv · dng · aac · ac3 · dts · mpa · opus
      documents: dcp
@@ -143,6 +143,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `media` | L1 | `MediaSource` trait, probing/openers, frame cache, generators, stills, image sequences, WAV / Broadcast WAV (PCM, G.711, G.722, ADPCM) |
 | `project` | L1 | document model, effect definitions, keyframes |
 | `audio-dsp` | L1 | loudness metering (BS.1770 / R128), audio effects, channel layouts (BS.775 up/downmix, 5.1 panner), music remix analysis; no dependencies |
+| `midi` | L1 | `cfa4-midi`: musical score, Piano Roll data, Standard MIDI File / MusicXML interchange, and SF2/SFZ sampler contracts; depends on `cfa4-time` only, which matches the L1 entry in `cargo xtask layers`. Hardware control-surface MIDI stays in `surface*` ([README](../crates/midi/README.md)) |
 | `hrtf` | L1 | HRTF sets (`.maudhrtf`, built-in SADIE II KU100) and binaural rendering for the headphone monitor: moving sources with near field, virtual loudspeakers 2.0…7.1.4 (port of Maul Audio, MIT; `CFA4-BINAURAL-MONITOR-001`); the spatial scene renderer with TrueHD Atmos and IAB adapters (depends on truehd, iab and, same layer, audio-dsp for its room) |
 | `tcsync` | L1 | external timecode sync: SMPTE LTC frame, biphase-mark encoder and decoder (either direction, varying speed); MIDI Timecode quarter-frame / full-frame generation and parsing; chase state machine (locate, lock, drift re-seek, freewheel, scrub) ([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/TIMECODE-SYNC-LTC-MTC-2026-11-11.md)); depends only on `time` |
 | `tlx` | L1 | `cfa4-tlx`: SMPTE Extensible Time Label (ST 2120-1/-2, RP 2120-3): the six items with strict limits and JSON read/write, the ten RP 2120-3 profile checks, ST 12 and media count to and from `Tick` (drop-frame, 24 h), PTP time span conversions (CFA4-SMPTE-GAP-002 SG-03, [README](../crates/tlx/README.md)); depends on `time` only |
@@ -177,6 +178,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `motion` | L2 | `cfa4-motion`: the motion primitives the editor lacks (F2 of `CFA4-FINAL-PLAN`): curved motion path at constant speed baked into ordinary position keyframes, text stagger timing in exact ticks, golden tests of the existing easing curves, and the mapping of recipe motion onto the native parameters; pure logic, no UI ([README](../crates/motion/README.md)) |
 | `credits` | L2 | credits sequences from a spreadsheet: CSV/TSV reader, page / content / letter styles, layout into graphic clips (rolls and cards) ([README](../crates/credits/README.md), [credits.md](credits.md)) |
 | `speech` | L2 | speech-to-text: `Transcriber` trait, Whisper model catalogue (downloads run in `cfa4-fetch`), pure-Rust Whisper inference on candle with word timestamps (feature `whisper`), speaker labelling ([transcripts.md](transcripts.md)) |
+| `sfx` | L2 | `cfa4-sfx`: sound-effect catalogue (`sfx.json`, licence, source, SHA-256, search) and deterministic procedural Foley / nature / machine synthesis; no sound is shipped ([README](../crates/sfx/README.md)) |
 | `tts` | L2 | text to speech: `Voice` trait, voice catalogue, pause markers, built-in formant voices; Kokoro-82M natural voices on candle and their pinned package catalogue (feature `kokoro`). Same-layer edge to `tts-text` |
 | `tts-text` | L2 | text front end for narration: normalizer (numbers, money, dates, acronyms, pauses) and English pronunciation (CMUdict + letter-to-sound) to Kokoro phonemes |
 | `hte` | L2 | Hungarian Translation Engine core (HTE-001 P1): model-independent translation interface, validated requests, orchestrator engine choice; no model, no I/O. Commands `translate.text` (a `cfa4-tasks` background job), `translate.result`, `translate.cancel`, `hte.models.list` (in `cfa4-engine`) |

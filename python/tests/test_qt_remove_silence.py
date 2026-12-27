@@ -36,6 +36,7 @@ class FakeEngine:
 
     def __init__(self) -> None:
         self.calls: list[tuple[str, dict[str, Any]]] = []
+        self.human_calls: list[tuple[str, dict[str, Any]]] = []
         self.polls = 0
         self.fail: str | None = None
         self.model: dict[str, Any] = {
@@ -68,15 +69,33 @@ class FakeEngine:
         elif command == "speech.vadModel":
             reply = dict(self.model)
         elif command == "speech.downloadVadModel":
-            if not (params or {}).get("licenseAccepted"):
-                if on_error:
-                    on_error("the model's licence must be shown and accepted first")
-                return 0
-            self.model["installed"] = True
+            if on_error:
+                on_error("HUMAN_ONLY_REFUSED")
+            return 0
         elif command == "silence.mark":
             reply = {"regions": self.regions, "ticks": 1.5 * TICKS_PER_SECOND}
         elif command == "clip.removeSilence":
             reply = {"removed": len((params or {}).get("regions", []))}
+        if on_reply:
+            on_reply(reply, None)
+        return 0
+
+    def execute_human(
+        self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None
+    ) -> int:
+        params = params or {}
+        self.human_calls.append((command, params))
+        self.calls.append((command, params))
+        reply: Any = {}
+        if command == "speech.downloadVadModel":
+            if not params.get("licenseAccepted"):
+                if on_error:
+                    on_error("the model's licence must be shown and accepted first")
+                return 0
+            self.model["installed"] = True
+        elif on_error:
+            on_error(f"unexpected human command {command}")
+            return 0
         if on_reply:
             on_reply(reply, None)
         return 0
@@ -218,6 +237,7 @@ def test_the_speech_model_is_offered_but_downloaded_only_after_the_licence_is_ac
     d.accept_licence.setChecked(True)
     assert d.download.isEnabled()
     d.download.click()
+    assert win.engine.human_calls == [("speech.downloadVadModel", {"licenseAccepted": True})]
     assert win.engine.calls[-2] == ("speech.downloadVadModel", {"licenseAccepted": True})
     assert d.model_installed() and not d.download.isVisibleTo(d) and not d.accept_licence.isVisibleTo(d)
     assert d.ui_state()["modelInstalled"] is True and d.ui_state()["detector"] == "silero"

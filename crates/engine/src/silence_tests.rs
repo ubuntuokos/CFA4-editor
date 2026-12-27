@@ -540,9 +540,11 @@ fn silero_model_is_shown_first_and_downloaded_only_after_acceptance() {
     assert!(info["license"].as_str().unwrap().starts_with("MIT"));
     assert!(info["size"].as_u64().unwrap() > 1_000_000);
     assert!(info["source"].as_str().unwrap().starts_with("https://github.com/snakers4/silero-vad"));
+    let refused = s.execute("speech.downloadVadModel", json!({"licenseAccepted": true})).unwrap_err().to_string();
+    assert!(refused.starts_with("HUMAN_ONLY_REFUSED"), "{refused}");
     // the licence is not accepted: no download, whatever the build, and nothing else downloads
     for p in [json!({}), json!({"licenseAccepted": false}), json!({"licenseAccepted": "yes"})] {
-        let e = s.execute("speech.downloadVadModel", p.clone()).unwrap_err().to_string();
+        let e = s.execute_human("speech.downloadVadModel", p.clone()).unwrap_err().to_string();
         assert!(e.contains("licence") || e.contains("not available"), "{p}: {e}");
     }
 }
