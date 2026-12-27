@@ -237,7 +237,7 @@ fn av1_mp4() -> Vec<u8> {
 }
 
 #[test]
-fn av1_sources_are_analyzed_and_copied_but_not_re_encoded() {
+fn av1_sources_are_analyzed_and_copied_on_key_frames() {
     let (mut s, files) = session();
     files.0.lock().unwrap().insert("av1.mp4".into(), av1_mp4());
     let r = s.execute("export.analyze", json!({"path": "av1.mp4"})).unwrap();
@@ -256,14 +256,60 @@ fn av1_sources_are_analyzed_and_copied_but_not_re_encoded() {
         assert!(out.is_quicktime);
         assert!(matches!(out.tracks[0].codec(), Some(cfa4_isobmff::CodecConfig::Av1(_))));
     }
-    // CFA4 has no AV1 encoder: a frame-accurate cut off the key frames is not offered
+    // the synthetic units cannot be decoded: the frame-accurate plan is offered but not ready,
+    // and nothing is written
     let r = s.execute("export.plan", json!({"path": "av1.mp4", "in": frame(5), "out": frame(30), "mode": "frame-accurate"}));
     let text = match r {
-        Ok(v) => v.to_string(),
+        Ok(v) => {
+            assert_eq!(v["boundaryReencode"]["ready"], false, "{v}");
+            v.to_string()
+        }
         Err(e) => e.to_string(),
     };
-    assert!(text.contains("AV1"), "{text}");
+    assert!(!text.is_empty());
     assert!(!files.0.lock().unwrap().contains_key("cut.mp4"));
+}
+
+/// K12: 40 AV1 pictures (64×48, 25 fps, a key frame every 10) coded by the CFA4 AV1 encoder.
+fn real_av1_mp4() -> Vec<u8> {
+    use cfa4_av1::encode::{Encoder, EncoderConfig, RateControl, YuvFrame};
+    let (w, h) = (64usize, 48usize);
+    let mut cfg = EncoderConfig::new(w as u32, h as u32, 25, 1);
+    cfg.rate = RateControl::Crf(20.0);
+    cfg.keyint = 10;
+    cfg.tiles = 1;
+    cfg.threads = 1;
+    let mut enc = Encoder::new(cfg).unwrap();
+    let av1c = cfa4_isobmff::Av1Config::parse(&enc.av1c()).unwrap();
+    let mut mux = Mp4Writer::new(Cursor::new(Vec::new()), WriterOptions::new(Brand::Mp4)).unwrap();
+    let t = mux.add_track(TrackConfig::new(SampleEntry::av1(av1c, w as u16, h as u16), 25)).unwrap();
+    for i in 0..40usize {
+        let y: Vec<u16> = (0..w * h).map(|k| (((k % w) * 3 + (k / w) * 2 + i * 4) % 200) as u16 + 16).collect();
+        let c: Vec<u16> = (0..w * h / 4).map(|k| (((k % (w / 2)) * 2 + k / (w / 2) + i) % 100) as u16 + 80).collect();
+        for p in enc.encode(&YuvFrame::U16 { y: &y, u: &c, v: &c, y_stride: w, uv_stride: w / 2 }, i as i64).unwrap() {
+            let body = p.data.strip_prefix(&[0x12, 0x00]).unwrap();
+            mux.write_sample(t, WriteSample { data: body, duration: 1, composition_offset: 0, is_sync: p.keyframe }).unwrap();
+        }
+    }
+    mux.finish().unwrap().into_inner()
+}
+
+/// K12: the same commands cut AV1 sources frame-accurately: the head is re-encoded with the CFA4
+/// AV1 encoder, the rest is copied, and the result is read back and verified.
+#[test]
+fn av1_sources_are_re_encoded_at_the_boundaries() {
+    let (mut s, files) = session();
+    files.0.lock().unwrap().insert("av1.mp4".into(), real_av1_mp4());
+    let r = s.execute("export.plan", json!({"path": "av1.mp4", "in": frame(5), "out": frame(30), "mode": "frame-accurate"})).unwrap();
+    assert_eq!(r["boundaryReencode"], json!({"ready": true, "problem": null}), "{r}");
+    let p = json!({"path": "av1.mp4", "in": frame(5), "out": frame(30), "output": "cut.mp4", "mode": "frame-accurate", "confirm": true});
+    let r = s.execute("export.start", p).unwrap();
+    let counts = (r["report"]["samples"].as_u64(), r["report"]["copied"].as_u64(), r["report"]["reencoded"].as_u64());
+    assert_eq!(counts, (Some(25), Some(20), Some(5)), "{}", r["report"]);
+    assert_eq!(r["verified"], true, "{r}");
+    let files = files.0.lock().unwrap();
+    let out = cfa4_isobmff::open(files["cut.mp4"].as_slice()).unwrap();
+    assert!(matches!(out.tracks[0].codec(), Some(cfa4_isobmff::CodecConfig::Av1(_))));
 }
 
 /// The Source monitor's clip as the source: a project media item, its marked range by default and
@@ -421,4 +467,44 @@ fn the_cut_carries_the_chapters_that_start_inside_it_shifted() {
         assert_eq!(v["chapters"][0]["start_time"], "0.000000");
         let _ = std::fs::remove_dir_all(&dir);
     }
+}
+
+/// K8: a Smart Cut that runs as a job is the same cut as the synchronous one, and says what it did.
+#[test]
+fn a_background_smart_cut_is_a_job_with_the_same_result_and_an_operation_log() {
+    let (mut s, files) = session();
+    let sync = s.execute("export.start", json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "sync.mp4"})).unwrap();
+    assert!(sync["operations"].as_array().unwrap().iter().any(|o| o["stage"] == "write"));
+    let r = s.execute("export.start", json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "job.mp4", "background": true})).unwrap();
+    let job = r["job"].as_u64().unwrap();
+    for _ in 0..4000 {
+        let list = s.execute("jobs.list", json!({})).unwrap();
+        let j = list.as_array().unwrap().iter().find(|j| j["id"] == job).cloned().unwrap();
+        if j["finished"] == true {
+            assert!(j["result"].get("error").is_none(), "{j}");
+            let f = files.0.lock().unwrap();
+            assert_eq!(f["job.mp4"], f["sync.mp4"], "the job writes the very file the synchronous run wrote");
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    panic!("the Smart Cut job did not settle");
+}
+
+struct Cancelled;
+
+impl crate::smart_cut::CancelCheck for Cancelled {
+    fn cancelled(&self) -> bool {
+        true
+    }
+}
+
+/// K8: cancelling stops the cut before anything is written; a source and an output stay as they were.
+#[test]
+fn a_cancelled_smart_cut_writes_nothing() {
+    let (mut s, files) = session();
+    let run = crate::smart_cut::prepare_single(&mut s, &json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "cut.mp4"})).unwrap();
+    let e = run.execute(&Cancelled).unwrap_err().to_string();
+    assert!(e.contains("cancelled"), "{e}");
+    assert!(!files.0.lock().unwrap().contains_key("cut.mp4"));
 }

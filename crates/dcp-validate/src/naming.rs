@@ -20,7 +20,7 @@
 //! The picture size, sound channels and immersive audio come from the track files' MXF headers
 //! (`cfa4-mxf`); the rest from the composition.
 
-use cfa4_dcp::isdcf::{self, IsdcfName, PackageType, Subtitles};
+use cfa4_dcp::isdcf::{self, IsdcfName, PackageType, Subtitles, language_bcp47, language_matches, language_obsolete};
 use cfa4_dcp::{AssetKind, Composition, Rational, Standard};
 use cfa4_mxf::{Codec, TrackKind};
 
@@ -95,10 +95,13 @@ fn container(size: (u32, u32)) -> Option<char> {
     }
 }
 
-/// The primary language subtag, lower case, when it is a two-letter code.
-fn two_letters(tag: &str) -> Option<String> {
-    let p = tag.split(['-', '_']).next()?;
-    (p.len() == 2 && p.bytes().all(|b| b.is_ascii_alphabetic())).then(|| p.to_ascii_lowercase())
+/// The subtitle language code of the name, when the subtitles are in their own track file or burned in.
+fn sep_subtitle(n: &IsdcfName) -> impl Iterator<Item = &String> {
+    match &n.subtitles {
+        Some(Subtitles::Separate(s) | Subtitles::BurnedIn(s)) => Some(s),
+        _ => None,
+    }
+    .into_iter()
 }
 
 fn standard_name(s: Standard) -> &'static str {
@@ -189,17 +192,27 @@ fn audio(n: &IsdcfName, f: &Facts, out: &mut Vec<String>) {
 }
 
 fn languages(n: &IsdcfName, f: &Facts, out: &mut Vec<String>) {
-    if let (Some(name), Some(cpl)) = (n.audio_language.as_deref().and_then(two_letters), f.sound_language.as_deref().and_then(two_letters))
-        && name != cpl
+    for (what, code) in n.audio_language.iter().map(|c| ("audio", c)).chain(sep_subtitle(n).map(|c| ("subtitle", c))) {
+        if code.eq_ignore_ascii_case("UND") {
+            continue;
+        }
+        if language_bcp47(code).is_none() {
+            out.push(format!("the {what} language code {code} is not in the ISDCF language registry"));
+        } else if language_obsolete(code) {
+            out.push(format!("the {what} language code {code} is obsolete in the ISDCF language registry"));
+        }
+    }
+    if let (Some(name), Some(cpl)) = (n.audio_language.as_deref(), f.sound_language.as_deref())
+        && !language_matches(name, cpl)
     {
-        out.push(format!("the audio language {} is not the sound's Language {cpl}", name.to_ascii_uppercase()));
+        out.push(format!("the audio language {name} is not the sound's Language {cpl}"));
     }
     match (&n.subtitles, f.subtitles) {
         (Some(Subtitles::Separate(s)), false) => out.push(format!("the name claims {s} subtitles in their own track file, the composition has none")),
         (Some(Subtitles::None), true) => out.push("the composition has subtitles, the name says XX".into()),
         (Some(Subtitles::Separate(s)), true) => {
-            if let (Some(name), Some(cpl)) = (two_letters(s), f.subtitle_language.as_deref().and_then(two_letters))
-                && name != cpl
+            if let Some(cpl) = f.subtitle_language.as_deref()
+                && !language_matches(s, cpl)
             {
                 out.push(format!("the subtitle language {s} is not the subtitles' Language {cpl}"));
             }
@@ -249,7 +262,5 @@ mod tests {
         assert_eq!(container((4096, 1716)), Some('S'));
         assert_eq!(container((2048, 1080)), Some('C'));
         assert_eq!(container((1920, 1080)), None);
-        assert_eq!(two_letters("en-US").as_deref(), Some("en"));
-        assert_eq!(two_letters("QBP"), None);
     }
 }

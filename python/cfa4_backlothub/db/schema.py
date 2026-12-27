@@ -6,6 +6,7 @@ from typing import Any
 
 from sqlalchemy import (
     CHAR,
+    BigInteger,
     TIMESTAMP,
     Boolean,
     Column,
@@ -412,5 +413,88 @@ saved_search = Table(
     Column("name", Text, nullable=False),
     Column("query", JSONB, nullable=False),
     Column("shared", Boolean, nullable=False),
+    *_common(),
+)
+
+story = Table(
+    "story",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("code", Text, nullable=False),
+    Column("title", Text, nullable=False),
+    Column("summary", Text),
+    Column("owner_person_id", Uuid),
+    Column("status_id", Uuid, nullable=False),
+    Column("planned_duration_tick", BigInteger),
+    Column("script_ref", JSONB(none_as_null=True)),
+    Column("archived_at", TIMESTAMP(timezone=True)),
+    Column("current_version", Integer, nullable=False),
+    *_common(),
+)
+
+story_version = Table(
+    "story_version",
+    metadata,
+    Column("story_id", Uuid, primary_key=True),
+    Column("version", Integer, primary_key=True),
+    Column("snapshot", JSONB, nullable=False),
+    Column("note", Text),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_by", Text, nullable=False),
+)
+
+rundown = Table(
+    "rundown",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("code", Text, nullable=False),
+    Column("title", Text, nullable=False),
+    Column("air_ref", Text),
+    Column("planned_start", TIMESTAMP(timezone=True)),
+    Column("status_id", Uuid, nullable=False),
+    Column("archived_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+rundown_block = Table(
+    "rundown_block",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("rundown_id", Uuid, nullable=False),
+    Column("position", Integer),
+    Column("title", Text, nullable=False),
+    Column("deleted_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+rundown_item = Table(
+    "rundown_item",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("rundown_id", Uuid, nullable=False),
+    Column("block_id", Uuid, nullable=False),
+    Column("story_id", Uuid, nullable=False),
+    Column("position", Integer),
+    Column("planned_duration_tick", BigInteger, nullable=False),
+    Column("actual_duration_tick", BigInteger),
+    Column("note", Text),
+    Column("deleted_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+story_link = Table(
+    "story_link",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("story_id", Uuid, nullable=False),
+    Column("kind", Text, nullable=False),
+    Column("ref_id", Text, nullable=False),
+    Column("ref_sha256", LargeBinary),
+    Column("deleted_at", TIMESTAMP(timezone=True)),
     *_common(),
 )

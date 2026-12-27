@@ -15,6 +15,7 @@ const RATE: FrameRate = FrameRate { num: 25, den: 1 };
 
 fn marker(id: u64, from: i64, frames: i64, name: &str) -> Marker {
     Marker {
+        shot_ref: None,
         id: MarkerId(id),
         start: RATE.tick_of(from),
         duration: RATE.tick_of(frames),

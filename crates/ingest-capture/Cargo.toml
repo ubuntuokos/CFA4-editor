@@ -1,0 +1,20 @@
+[package]
+name = "cfa4-ingest-capture"
+description = "Capture recorder backend for the CFA4 ingest core (layer L3, CFA4-DECKLINK-001 F1a.7): records a cfa4-capture stream (v210 pictures, PCM, time code, ANC) into an MXF OP1a file through the ingest Recorder trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-anc = { workspace = true }
+cfa4-capture = { workspace = true }
+cfa4-frame = { workspace = true }
+cfa4-ingest = { workspace = true }
+cfa4-mxf = { workspace = true }
+cfa4-time = { workspace = true }
+
+[dev-dependencies]

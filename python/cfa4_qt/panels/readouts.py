@@ -12,13 +12,15 @@ cancel button (``jobs.cancel``); finished jobs on request.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import QRectF, QSettings, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QContextMenuEvent, QFont, QPainter, QPaintEvent, QPen
+from PySide6.QtGui import QAction, QContextMenuEvent, QFont, QPainter, QPaintEvent, QPen, QResizeEvent
 from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QMenu, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .export import format_eta
 
@@ -49,6 +51,8 @@ class TimecodePanel(QWidget):
         self.setObjectName("panel.Timecode")
         self.settings: QSettings | None = None
         self.rows: list[dict[str, str]] = [dict(DEFAULT_ROW)]
+        # the window's "ask the engine again" callback (``changed``); None: none
+        self.on_change: Callable[[], None] | None = None
         self.show_name = True
         self.values: list[dict[str, Any]] = []  # the engine's readout of each row
         self.active = "program"  # which monitor "Active Monitor" means now
@@ -59,7 +63,7 @@ class TimecodePanel(QWidget):
         self.add.setToolTip(tr("Add a timecode row"))
         self.add.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.add.clicked.connect(self.add_row)
-        self.setMinimumHeight(60)
+        self.setMinimumHeight(scale.px(60))
 
     # ----- rows -----
     def attach_settings(self, settings: QSettings | None) -> None:
@@ -170,12 +174,12 @@ class TimecodePanel(QWidget):
             p.drawText(QRectF(r.left(), r.top(), r.width(), size * 1.25), Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop, str(v.get("value")))
             if self.show_name and "mode" in v:
                 f = QFont(self.font())
-                f.setPixelSize(11)
+                f.setPixelSize(scale.font_px(11))
                 p.setFont(f)
                 p.setPen(T.c("text_dim"))
                 p.drawText(QRectF(r.left(), r.top() + size * 1.25 + 2, r.width(), 14), Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop, self.caption(v))
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.add.setGeometry(self.width() - 28, self.height() - 26, 22, 22)
 
@@ -217,10 +221,11 @@ class TimecodePanel(QWidget):
 
 class JobRow(QWidget):
     cancel = Signal(object)
+    pause_toggled = Signal(object, bool)  # job id, True = pause / False = resume
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setFixedHeight(48)
+        self.setFixedHeight(scale.px(48))
         self.job: dict[str, Any] = {}
         self.stop = QToolButton(self)
         self.stop.setText("✕")
@@ -228,12 +233,29 @@ class JobRow(QWidget):
         self.stop.setToolTip(tr("Cancel"))
         self.stop.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.stop.clicked.connect(lambda: self.cancel.emit(self.job.get("id")))
+        # ``render.pause`` / ``render.resume``: enabled for a job the engine can hold, greyed out with
+        # the reason for one it says it cannot (``pausable`` false), absent when it does not say
+        self.hold = QToolButton(self)
+        self.hold.setAutoRaise(True)
+        self.hold.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.hold.clicked.connect(lambda: self.pause_toggled.emit(self.job.get("id"), self.job.get("paused") is not True))
 
     def set_job(self, job: dict[str, Any]) -> None:
         self.job = job
         self.setObjectName(f"progress.job.{job.get('id')}")
         self.stop.setObjectName(f"progress.cancel.{job.get('id')}")
         self.stop.setVisible(job.get("finished") is not True)
+        paused = job.get("paused") is True
+        self.hold.setObjectName(f"progress.{'resume' if paused else 'pause'}.{job.get('id')}")
+        self.hold.setText("▶" if paused else "⏸")
+        pausable = job.get("pausable")
+        name = tr("Resume") if paused else tr("Pause")
+        reason = tr("This job cannot be paused.") if pausable is False else ""
+        self.hold.setEnabled(pausable is not False)
+        self.hold.setToolTip(f"{name}: {reason}" if reason else name)
+        self.hold.setAccessibleName(name)
+        self.hold.setAccessibleDescription(reason)
+        self.hold.setVisible(job.get("finished") is not True and isinstance(pausable, bool))
         self.setAccessibleName(f"{tr(str(job.get('label') or 'Job'))}: {self.status()}")
         self.update()
 
@@ -246,6 +268,8 @@ class JobRow(QWidget):
         if done:
             return tr("Done")
         frac = min(1.0, max(0.0, float(j.get("progress") or 0.0)))
+        if j.get("paused") is True:
+            return fmt("{pct} %  Paused", pct=f"{frac * 100:.0f}")
         eta = j.get("etaSeconds")
         left = ""
         if isinstance(eta, (int, float)) and eta >= 0:
@@ -254,9 +278,10 @@ class JobRow(QWidget):
         n = f"{int(j.get('done') or 0)} / {int(j.get('total') or 0)}"
         return f"{frac * 100:.0f} %  {s}{left}" if s else f"{frac * 100:.0f} %  ({n}){left}"
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.stop.setGeometry(self.width() - 28, 14, 20, 20)
+        self.hold.setGeometry(self.width() - 52, 14, 20, 20)
 
     def paintEvent(self, _e: QPaintEvent) -> None:
         p = QPainter(self)
@@ -268,14 +293,14 @@ class JobRow(QWidget):
         p.setBrush(T.c("row_alt"))
         p.drawRoundedRect(r, 3, 3)
         f = QFont(self.font())
-        f.setPixelSize(12)
+        f.setPixelSize(scale.font_px(12))
         f.setBold(True)
         p.setFont(f)
         p.setPen(T.c("text"))
-        p.drawText(QRectF(8, 4, self.width() - 44, 16), Qt.AlignmentFlag.AlignVCenter, tr(str(j.get("label") or "Job")))
+        p.drawText(QRectF(8, 4, self.width() - 60, 16), Qt.AlignmentFlag.AlignVCenter, tr(str(j.get("label") or "Job")))
         done = j.get("finished") is True
         err = isinstance((j.get("result") or {}).get("error") if isinstance(j.get("result"), dict) else None, str)
-        bar = QRectF(8, 24, self.width() - 44, 6)
+        bar = QRectF(8, 24, self.width() - 60, 6)
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(T.c("field_bg"))
         p.drawRoundedRect(bar, 3, 3)
@@ -283,7 +308,7 @@ class JobRow(QWidget):
         p.setBrush(T.c("danger") if err and done else T.c("accent"))
         p.drawRoundedRect(QRectF(bar.left(), bar.top(), bar.width() * frac, bar.height()), 3, 3)
         f.setBold(False)
-        f.setPixelSize(11)
+        f.setPixelSize(scale.font_px(11))
         p.setFont(f)
         p.setPen(QPen(T.c("danger") if err else T.c("text_dim")))
         p.drawText(QRectF(8, 32, self.width() - 16, 14), Qt.AlignmentFlag.AlignVCenter, self.status())
@@ -304,7 +329,7 @@ class ProgressPanel(QWidget):
         self.list = QWidget(self)
         self.lay = QVBoxLayout(self.list)
         self.lay.setContentsMargins(0, 0, 0, 0)
-        self.lay.setSpacing(4)
+        self.lay.setSpacing(scale.px(4))
         self.empty_text = QLabel(tr("No background jobs."), self.list)
         self.empty_text.setObjectName("progress.empty")
         self.lay.addWidget(self.empty_text)
@@ -314,7 +339,7 @@ class ProgressPanel(QWidget):
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setWidget(self.list)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         layout.addWidget(self.finished)
         layout.addWidget(scroll, 1)
         self.rows: list[JobRow] = []
@@ -337,6 +362,7 @@ class ProgressPanel(QWidget):
         while len(self.rows) < len(shown):
             row = JobRow(self.list)
             row.cancel.connect(lambda jid: self.command.emit("jobs.cancel", {"job": jid}))
+            row.pause_toggled.connect(lambda jid, hold: self.command.emit("render.pause" if hold else "render.resume", {"job": jid}))
             self.lay.insertWidget(len(self.rows), row)
             self.rows.append(row)
         for i, row in enumerate(self.rows):

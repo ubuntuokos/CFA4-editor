@@ -100,7 +100,12 @@ int main(void)
     }
     LCEVC_ConfigureDecoderBool(dec, "disable_simd", true);
     LCEVC_ConfigureDecoderInt(dec, "threads", 1);
-    LCEVC_ConfigureDecoderBool(dec, "allow_dithering", false);
+    /* Dithering stays off unless CFA4_LCEVC_DITHER_SEED (a positive int32) is set. */
+    const char* ditherSeed = getenv("CFA4_LCEVC_DITHER_SEED");
+    LCEVC_ConfigureDecoderBool(dec, "allow_dithering", ditherSeed != NULL);
+    if (ditherSeed != NULL) {
+        LCEVC_ConfigureDecoderInt(dec, "dither_seed", atoi(ditherSeed));
+    }
     LCEVC_ConfigureDecoderInt(dec, "log_level", 1);
     if (LCEVC_InitializeDecoder(dec) != LCEVC_Success) {
         fprintf(stderr, "lcevc_oracle: InitializeDecoder failed\n");

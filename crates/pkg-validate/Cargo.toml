@@ -11,6 +11,10 @@ workspace = true
 
 [dependencies]
 blake3 = { workspace = true }
+cfa4-captions = { workspace = true }
+cfa4-media = { workspace = true }
+cfa4-qc = { workspace = true }
+cfa4-time = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
@@ -19,3 +23,7 @@ thiserror = { workspace = true }
 [dev-dependencies]
 # Conformance: the result states and their JSON form must stay identical to the DCP validator's (TV-F2 PV-0, option C).
 cfa4-dcp-validate = { workspace = true }
+# PV-3 fixtures: a small MP4 written in memory with CFA4's own encoders (no ffmpeg, no committed media).
+cfa4-aac = { workspace = true }
+cfa4-h264enc = { workspace = true }
+cfa4-isobmff = { workspace = true }

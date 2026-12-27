@@ -7,6 +7,9 @@
 //!   what is in use now. Published by `amdgpu`; the other drivers leave the fields empty, see
 //!   below.
 //! - `device/gpu_busy_percent` (0–100): the engine load, `amdgpu` only.
+//! - `device/hwmon/hwmon*/temp1_input` (millidegrees Celsius): the edge temperature, `amdgpu` only
+//!   (GPUOPEN-TECHNOLOGY-ADAPTATION-001 F3, read only; it informs the Hardware panel and never
+//!   the scheduling).
 //! - whether the GPU drives a display: a `cardN-<connector>` entry of the same PCI device whose
 //!   `status` is `connected`.
 //!
@@ -27,6 +30,10 @@ use serde::{Deserialize, Serialize};
 const MAX_ATTR_BYTES: u64 = 64;
 /// At most this many `/sys/class/drm` entries are looked at for connectors.
 const MAX_DRM_ENTRIES: usize = 512;
+/// At most this many `hwmon*` entries of one device are looked at.
+const MAX_HWMON_ENTRIES: usize = 16;
+/// Readings outside this range (whole degrees Celsius) are treated as unknown.
+const TEMP_RANGE_C: std::ops::RangeInclusive<i32> = -50..=200;
 
 /// The memory and display state of one GPU. `None` means unknown, never zero.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -40,6 +47,9 @@ pub struct GpuMemory {
     pub vram_used_bytes: Option<u64>,
     /// Engine load now, 0–100 (current).
     pub busy_percent: Option<u8>,
+    /// Edge temperature now in whole degrees Celsius (current); `None` when the driver publishes
+    /// no hwmon sensor (NVIDIA proprietary, Intel) or the value is implausible.
+    pub temperature_celsius: Option<i32>,
     /// Whether a connected display hangs on this GPU. `None` when the driver publishes no
     /// connectors for it (NVIDIA without `nvidia-drm.modeset=1`).
     pub drives_display: Option<bool>,
@@ -166,6 +176,7 @@ pub fn gpu_memory_root(root: &Path, nodes: &[String]) -> (Vec<GpuMemory>, Vec<St
             vram_total_bytes: read_u64(&device_dir.join("mem_info_vram_total")),
             vram_used_bytes: read_u64(&device_dir.join("mem_info_vram_used")),
             busy_percent: read_u64(&device_dir.join("gpu_busy_percent")).and_then(|v| u8::try_from(v).ok()).filter(|v| *v <= 100),
+            temperature_celsius: read_temperature(&device_dir),
             drives_display,
         });
     }
@@ -219,6 +230,23 @@ fn read_text(path: &Path) -> Option<String> {
     let mut text = String::new();
     file.take(MAX_ATTR_BYTES).read_to_string(&mut text).ok()?;
     Some(text)
+}
+
+/// The first plausible `hwmon*/temp1_input` of a device, in whole degrees Celsius.
+fn read_temperature(device_dir: &Path) -> Option<i32> {
+    let mut names: Vec<_> = fs::read_dir(device_dir.join("hwmon"))
+        .ok()?
+        .flatten()
+        .take(MAX_HWMON_ENTRIES)
+        .filter_map(|e| e.file_name().into_string().ok())
+        .filter(|n| n.starts_with("hwmon"))
+        .collect();
+    names.sort();
+    names.iter().find_map(|n| {
+        let milli: i64 = read_text(&device_dir.join("hwmon").join(n).join("temp1_input"))?.trim().parse().ok()?;
+        let celsius = i32::try_from(milli / 1000).ok()?;
+        TEMP_RANGE_C.contains(&celsius).then_some(celsius)
+    })
 }
 
 fn read_u64(path: &Path) -> Option<u64> {
@@ -325,6 +353,25 @@ mod tests {
         let nv = mem.get(1).unwrap();
         assert_eq!((nv.vram_total_bytes, nv.vram_used_bytes, nv.drives_display), (None, None, None), "unknown, not zero");
         assert_eq!(nv.vram_free_bytes(), None);
+    }
+
+    #[test]
+    fn amd_temperature_comes_from_hwmon_and_hostile_values_stay_unknown() {
+        let sys = FakeSys::new("hwmon").unwrap();
+        sys.gpu("0000:03:00.0", "renderD128", "card0", &[]).unwrap();
+        sys.gpu("0000:04:00.0", "renderD129", "card1", &[]).unwrap();
+        sys.gpu("0000:05:00.0", "renderD130", "card2", &[]).unwrap();
+        sys.gpu("0000:06:00.0", "renderD131", "card3", &[]).unwrap();
+        for (slot, value) in [("0000:03:00.0", "57000\n"), ("0000:04:00.0", "9999999000"), ("0000:05:00.0", "-300000"), ("0000:06:00.0", "warm")] {
+            let dir = sys.root.join("sys/devices/pci0000:00").join(slot).join("hwmon/hwmon3");
+            fs::create_dir_all(&dir).unwrap();
+            fs::write(dir.join("temp1_input"), value).unwrap();
+        }
+        let inv: Vec<String> = ["renderD128", "renderD129", "renderD130", "renderD131"].iter().map(|n: &&str| (*n).to_string()).collect();
+        let (mem, _) = gpu_memory_root(&sys.root, &inv);
+        let t: Vec<_> = mem.iter().map(|m| m.temperature_celsius).collect();
+        assert_eq!(t, vec![Some(57), None, None, None]);
+        assert_eq!(GpuMemory::default().temperature_celsius, None, "no sensor is unknown, not zero");
     }
 
     #[test]

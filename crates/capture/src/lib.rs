@@ -97,6 +97,32 @@ pub struct VideoMode {
     pub interlaced: bool,
 }
 
+/// The largest picture edge the contract accepts (16K).
+pub const MAX_EDGE: u32 = 16384;
+/// The most audio channels of a block (a DeckLink card has up to 64).
+pub const MAX_AUDIO_CHANNELS: u16 = 64;
+
+impl VideoMode {
+    /// A mode from a device or a command is hostile input: no empty or huge picture, no zero in
+    /// the frame rate. Frames per second are `rate_num / rate_den`.
+    pub fn validate(&self) -> Result<()> {
+        let bad = |what: &str| Err(CaptureError::Unsupported(format!("video mode: {what}")));
+        if self.width == 0 || self.height == 0 || self.width > MAX_EDGE || self.height > MAX_EDGE {
+            return bad("picture size");
+        }
+        if self.rate_num == 0 || self.rate_den == 0 {
+            return bad("frame rate");
+        }
+        Ok(())
+    }
+
+    /// The duration of one frame on the `Tick` time scale (a field pair counts as one frame).
+    pub fn frame_ticks(&self) -> Result<Tick> {
+        self.validate()?;
+        Ok(Tick::from_units(i64::from(self.rate_den), i64::from(self.rate_num)))
+    }
+}
+
 /// Direction of a mode or connector.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -179,6 +205,19 @@ pub struct Capabilities {
     pub duplex: DuplexCaps,
 }
 
+impl Capabilities {
+    /// The modes the hardware, the vendor API and the CFA4 path all support in one direction
+    /// (spec 5.4: nothing else is offered).
+    pub fn usable_modes(&self, direction: Direction) -> impl Iterator<Item = &ModeSupport> {
+        self.modes.iter().filter(move |m| m.direction == direction && m.support.usable())
+    }
+
+    /// True when `mode` in `format` is usable in `direction`.
+    pub fn supports(&self, direction: Direction, mode: &VideoMode, format: PixelFormat) -> bool {
+        self.usable_modes(direction).any(|m| m.mode == *mode && m.format == format)
+    }
+}
+
 /// A listed device.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -204,6 +243,13 @@ pub enum Availability {
     },
 }
 
+impl Availability {
+    /// True when the provider can open devices.
+    pub fn is_ready(&self) -> bool {
+        matches!(self, Availability::Ready { .. })
+    }
+}
+
 /// Integer PCM, bit-transparent (also for non-PCM data in AES3, ST 337).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PcmBlock {
@@ -211,6 +257,32 @@ pub struct PcmBlock {
     pub channels: u16,
     pub bits: u8,
     pub interleaved: Vec<i32>,
+}
+
+impl PcmBlock {
+    /// Checks a block from a provider: 16, 24 or 32 significant bits, 1 to [`MAX_AUDIO_CHANNELS`]
+    /// channels, a whole number of sample frames.
+    pub fn validate(&self) -> Result<()> {
+        let bad = |what: &str| Err(CaptureError::Provider(format!("audio block: {what}")));
+        if !matches!(self.bits, 16 | 24 | 32) {
+            return bad("bit depth");
+        }
+        if self.channels == 0 || self.channels > MAX_AUDIO_CHANNELS {
+            return bad("channel count");
+        }
+        if self.sample_rate == 0 {
+            return bad("sample rate");
+        }
+        if !self.interleaved.len().is_multiple_of(usize::from(self.channels)) {
+            return bad("not a whole number of sample frames");
+        }
+        Ok(())
+    }
+
+    /// Sample frames (one sample per channel).
+    pub fn sample_frames(&self) -> usize {
+        self.interleaved.len().checked_div(usize::from(self.channels)).unwrap_or(0)
+    }
 }
 
 /// Where a timecode value came from.
@@ -400,6 +472,78 @@ mod tests {
             ..Capabilities::default()
         };
         assert_eq!(serde_json::from_str::<Capabilities>(&serde_json::to_string(&c).unwrap()).unwrap(), c);
+    }
+
+    fn mode(w: u32, h: u32, n: u32, d: u32) -> VideoMode {
+        VideoMode { width: w, height: h, rate_num: n, rate_den: d, interlaced: false }
+    }
+
+    #[test]
+    fn a_hostile_mode_is_refused() {
+        assert!(mode(1920, 1080, 25, 1).validate().is_ok());
+        for m in [
+            mode(0, 1080, 25, 1),
+            mode(1920, 0, 25, 1),
+            mode(MAX_EDGE + 1, 1080, 25, 1),
+            mode(1920, 1080, 0, 1),
+            mode(1920, 1080, 25, 0),
+            mode(u32::MAX, u32::MAX, u32::MAX, u32::MAX),
+        ] {
+            assert!(m.validate().is_err(), "{m:?}");
+            assert!(m.frame_ticks().is_err(), "{m:?}");
+        }
+    }
+
+    #[test]
+    fn a_frame_lasts_the_exact_fraction_of_a_second() {
+        let t = |m: VideoMode| m.frame_ticks().unwrap();
+        assert_eq!(t(mode(1920, 1080, 25, 1)), Tick::from_units(1, 25));
+        assert_eq!(t(mode(1920, 1080, 30000, 1001)), Tick::from_units(1001, 30000));
+        assert!(t(mode(1920, 1080, 30000, 1001)) > t(mode(1920, 1080, 30, 1)));
+    }
+
+    #[test]
+    fn only_a_mode_all_three_support_is_offered() {
+        let m = mode(1920, 1080, 25, 1);
+        let yes = Support { hardware: true, api: true, pipeline: true };
+        let no_pipeline = Support { pipeline: false, ..yes };
+        let c = Capabilities {
+            modes: vec![
+                ModeSupport { mode: m, direction: Direction::Input, format: PixelFormat::Yuv10V210, support: yes },
+                ModeSupport { mode: m, direction: Direction::Input, format: PixelFormat::Rgb12R12l, support: no_pipeline },
+                ModeSupport { mode: m, direction: Direction::Output, format: PixelFormat::Yuv10V210, support: no_pipeline },
+            ],
+            ..Capabilities::default()
+        };
+        assert_eq!(c.usable_modes(Direction::Input).count(), 1);
+        assert!(c.supports(Direction::Input, &m, PixelFormat::Yuv10V210));
+        assert!(!c.supports(Direction::Input, &m, PixelFormat::Rgb12R12l));
+        assert!(!c.supports(Direction::Output, &m, PixelFormat::Yuv10V210));
+        assert!(!c.supports(Direction::Input, &mode(1280, 720, 25, 1), PixelFormat::Yuv10V210));
+    }
+
+    #[test]
+    fn availability_tells_whether_devices_can_open() {
+        assert!(Availability::Ready { api_version: "1".into() }.is_ready());
+        assert!(!Availability::NotInstalled { hint: String::new() }.is_ready());
+        assert!(!Availability::Failed { reason: String::new() }.is_ready());
+    }
+
+    #[test]
+    fn a_pcm_block_is_checked() {
+        let ok = PcmBlock { sample_rate: 48_000, channels: 2, bits: 24, interleaved: vec![0; 8] };
+        assert!(ok.validate().is_ok());
+        assert_eq!(ok.sample_frames(), 4);
+        for b in [
+            PcmBlock { bits: 8, ..ok.clone() },
+            PcmBlock { channels: 0, ..ok.clone() },
+            PcmBlock { channels: MAX_AUDIO_CHANNELS + 1, ..ok.clone() },
+            PcmBlock { sample_rate: 0, ..ok.clone() },
+            PcmBlock { interleaved: vec![0; 7], ..ok.clone() },
+        ] {
+            assert!(b.validate().is_err(), "{b:?}");
+        }
+        assert_eq!(PcmBlock { channels: 0, ..ok }.sample_frames(), 0);
     }
 
     #[test]

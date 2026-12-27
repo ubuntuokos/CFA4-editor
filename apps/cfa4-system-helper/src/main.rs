@@ -4,7 +4,7 @@
 
 use std::process::ExitCode;
 
-use cfa4_system_helper::{NoRunner, Runner, SystemRunner, parse_args, real_root, run};
+use cfa4_system_helper::{FakeRootRunner, NoRunner, Runner, SystemRunner, parse_args, real_root, run};
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -21,10 +21,17 @@ fn main() -> ExitCode {
     };
     let pkexec_uid = std::env::var("PKEXEC_UID").ok();
     let euid = cfa4_system_helper::sys::effective_uid();
-    // a fake root never touches the real system: nothing is started
+    // a fake root never touches the real system: no external command is started
     let mut system = SystemRunner;
+    let mut fake = FakeRootRunner::new(&options.root);
     let mut none = NoRunner;
-    let runner: &mut dyn Runner = if real_root(&options.root) && !options.dry_run { &mut system } else { &mut none };
+    let runner: &mut dyn Runner = if options.dry_run {
+        &mut none
+    } else if real_root(&options.root) {
+        &mut system
+    } else {
+        &mut fake
+    };
     let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(&options, pkexec_uid.as_deref(), euid, runner)));
     let (code, value) = outcome.unwrap_or_else(|_| (1, serde_json::json!({"ok": false, "error": "internal error"})));
     println!("{value}");

@@ -19,10 +19,9 @@ pub const MAX_CHANNELS: usize = 64;
 /// RMS level of the ST 2095-1 noise on a true digital full-scale scale (sine peak = 0 dBFS
 /// would read 3.01 dB higher: the standard's -18.5 dB AES FS), dB FS.
 pub const ST2095_RMS_DBFS: f64 = -21.5;
-/// The reference level of the calibration chain, dB FS RMS, for RP 200 style monitor
-/// alignment (a pink noise at this level is the 85 dB SPL reference per screen channel).
-/// The level itself must be checked against the RP 200 text before a release claim.
-pub const RP200_REFERENCE_DBFS: f64 = -20.0;
+/// A reference level for monitor alignment with this noise, dB FS RMS. It is not a claim of
+/// conformance to any standard's level: no standard text for it is in the repository.
+pub const CALIBRATION_REFERENCE_DBFS: f64 = -20.0;
 
 struct Biquad {
     b0: f64,

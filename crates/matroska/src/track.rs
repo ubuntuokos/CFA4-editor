@@ -66,6 +66,9 @@ pub struct Colour {
     /// Maximum frame-average light level (cd/m²).
     pub max_fall: Option<u64>,
     pub mastering: Option<MasteringMetadata>,
+    /// The parser could not read this element completely: a damaged child header, or partial
+    /// mastering metadata (absent fields read as 0.0). A lossless copy refuses such a source.
+    pub lossy: bool,
 }
 
 impl Colour {
@@ -169,6 +172,7 @@ pub enum ContentEncoding {
     /// `ContentCompAlgo` 3: the given bytes were stripped from the start of every frame.
     HeaderStripping { bytes: Vec<u8>, scope: u64 },
     /// Other compression (0 zlib, 1 bzlib, 2 lzo1x): not supported for reading frame data.
+    /// `algo` is `u64::MAX` for a chain of more encodings than a reader checks.
     Compression { algo: u64, settings: Vec<u8>, scope: u64 },
     /// Encryption (not supported for reading frame data).
     Encryption { scope: u64 },
@@ -196,6 +200,9 @@ pub struct Sample {
     /// is not laced. In WebM this is the alpha layer of a VP8/VP9 track with `AlphaMode` 1: a
     /// second, independently coded stream whose luma plane is the frame's alpha.
     pub addition: Option<(u64, u32)>,
+    /// The block has a `BlockAdditions` element of any ID (also when laced), which `addition`
+    /// does not keep: a copy that drops it loses data.
+    pub has_additions: bool,
 }
 
 /// A Matroska track (`TrackEntry`) plus, once indexed, its sample table.
@@ -265,10 +272,16 @@ impl Track {
         p
     }
 
+    /// Length of [`frame_prefix`](Self::frame_prefix), without building it.
+    pub fn frame_prefix_len(&self) -> u64 {
+        let stripped = self.stripped_header().map_or(0, <[u8]>::len) as u64;
+        if matches!(self.codec, Codec::ProRes { .. }) { stripped.saturating_add(8) } else { stripped }
+    }
+
     /// Frame size of sample `i` as returned by `read_sample` / packets (stored size plus prefix).
     pub fn sample_size(&self, i: usize) -> Option<u64> {
         let s = self.samples.get(i)?;
-        Some(s.size as u64 + self.frame_prefix(s.size as u64).len() as u64)
+        Some(u64::from(s.size).saturating_add(self.frame_prefix_len()))
     }
 
     /// Indices of keyframe samples, ascending by file order.

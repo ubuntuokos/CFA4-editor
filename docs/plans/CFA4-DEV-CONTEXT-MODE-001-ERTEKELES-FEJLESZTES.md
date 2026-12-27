@@ -292,7 +292,7 @@ Minden fázis **külön jóváhagyást** igényel (§2.10). Terv-módosítás ut
 
 ## 12. Kapcsolódó dokumentumok
 
-[`VISION.md`](../../VISION.md) · [`AGENTS.md`](../../AGENTS.md) · [`docs/coordination.md`](../../docs/coordination.md) · [`docs/licensing.md`](../../docs/licensing.md) · [`FINAL 1.0`](../../docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md) · [`FINAL 1.2 felhős`](../../docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md) · [`CFA4-SUPERPOWERS-COST-001`](../../docs/plans/CFA4-SUPERPOWERS-COST-001.md) · [`CFA4-TASKSTORE-PG-001`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-TASKSTORE-PG-001.md) · [`CFA4-DATA-PG-001`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-DATA-PG-001-1.0.md)
+[`VISION.md`](../../VISION.md) · [`AGENTS.md`](../../AGENTS.md) · [`docs/coordination.md`](../../docs/coordination.md) · [`docs/licensing.md`](../../docs/licensing.md) · [`FINAL 1.0`](../../docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md) · [`FINAL 1.2 felhős`](../../docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md) · [`CFA4-SUPERPOWERS-COST-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SUPERPOWERS-COST-001.md) · [`CFA4-TASKSTORE-PG-001`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-TASKSTORE-PG-001.md) · [`CFA4-DATA-PG-001`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-DATA-PG-001-1.0.md)
 Donor: https://github.com/mksglu/context-mode (2.2.4, `80bbddd`, ELv2)
 
 ---

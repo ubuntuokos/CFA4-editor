@@ -18,9 +18,11 @@ from PySide6.QtCore import QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QPainter, QPaintEvent
 from PySide6.QtWidgets import QComboBox, QFormLayout, QGroupBox, QLabel, QMessageBox, QSizePolicy, QWidget
 
+from ..design import content_panels as CP
 from ..design import content
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 MODES = (
     ("full", N_("Full Render")),
@@ -111,7 +113,7 @@ class PlanBar(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("export.smart.bar")
-        self.setMinimumHeight(14)
+        self.setMinimumHeight(scale.px(14))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.segments: list[tuple[str, int, list[str]]] = []
 
@@ -175,7 +177,7 @@ class SmartExportBox(QGroupBox):
         self.error = QLabel("", self)
         self.error.setObjectName("export.smart.problem")
         self.error.setWordWrap(True)
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         form.addRow(self.error)
         self._timer = QTimer(self, singleShot=True, interval=200)
         self._timer.timeout.connect(self._plan)

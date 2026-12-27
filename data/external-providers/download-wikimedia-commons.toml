@@ -1,0 +1,13 @@
+schema = 1
+id = "download:wikimedia-commons"
+name = "Wikimedia Commons"
+kinds = ["download"]
+allowed_hosts = ["commons.wikimedia.org", "upload.wikimedia.org"]
+url_schemes = ["https://commons.wikimedia.org/wiki/File:*"]
+endpoint = "https://commons.wikimedia.org/w/api.php"
+tos_source = "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
+tos_date = "2026-12-22"
+tos_permits = ["download"]
+tos_quote = "7. Licensing of Content, 7. Re-use: Reuse of content that we host is welcome, though exceptions exist for content contributed under \"fair use\" or similar exemptions under applicable copyright law. Any reuse must comply with the underlying license(s)."
+legal_gate = "F2-wikimedia-commons-2026-12-22"
+licence_note = "Non-text media on the Projects are available under a variety of different licenses that support the general goal of allowing unrestricted reuse and redistribution. Licence and attribution are checked per file (extmetadata); ShareAlike licences are kept."

@@ -30,5 +30,8 @@ pub use concat::{MAX_PARTS, concat};
 pub use demux::{Chapter, Edit, Metadata, Mp4File, Sample, SampleGroup, Track, TrackKind, open};
 pub use dts_uhd::DtsUhdConfig;
 pub use error::{Error, Result};
-pub use mux::{Brand, FragmentedWriter, MAX_CHAPTER_TITLE_BYTES, MAX_CHAPTERS, Mp4Writer, TrackConfig, WriteSample, WriterOptions, replace_chapters};
+pub use mux::{
+    Brand, Cover, CoverFormat, FragmentedWriter, MAX_CHAPTER_TITLE_BYTES, MAX_CHAPTERS, MAX_COVER_BYTES, Mp4Writer, TrackConfig, WriteSample, WriterOptions,
+    replace_chapters,
+};
 pub use source::ByteSource;

@@ -118,3 +118,14 @@ offline Python source-integrity gate. No direct `git+` Cargo source is left
 in the root workspace lockfile. A standalone UI test job validates the vendor
 crate separately from the main workspace. Neither registry-dependency
 download nor GPL/LGPL/Qt/trademark compliance is solved by this change.
+
+## F1-02/3: cfa4-ai-jobs local source (CFA4-AI-JOBS-001 WP5)
+
+The WP5 `ApprovalPort` adapter in `crates/engine/src/ai_jobs_approval.rs` needs the
+`cfa4-ai-jobs` crate from `CFA4-AI_modules`. The editor does not take it as a Cargo Git
+dependency: `scripts/dev/vendor_ai_jobs.py` copies `cfa4-ai-jobs` and its
+`cfa4-ai-runtime-api` dependency byte-for-byte from a pinned commit
+(`e9484245725a759fb1ba5c6e889e05d599e3230d`) into `vendor/cfa4-ai/`, with
+`SOURCE_MANIFEST.json` ledgers that the F1-02 audit verifies. The adapted manifests use local
+paths; `cfa4-audit` stays the editor's own crate (`crates/audit`, the same source except a doc
+link), so `Cargo.lock` keeps one `cfa4-audit`. No Cargo Git source remains in the lockfile.
