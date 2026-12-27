@@ -388,7 +388,7 @@ fn effect_mut<'a>(it: &'a mut cfa4_project::TrackItem, id: &str) -> Option<&'a m
 
 /// Makes sure the clip has the effect: intrinsic ones are normally there, Gaussian Blur is added
 /// before the intrinsic effects, as `effects.apply` places it.
-fn ensure_effect(it: &mut cfa4_project::TrackItem, id: &str) -> bool {
+pub(crate) fn ensure_effect(it: &mut cfa4_project::TrackItem, id: &str) -> bool {
     if it.effects.iter().any(|e| e.effect == id) {
         return true;
     }

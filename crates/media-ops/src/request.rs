@@ -39,7 +39,15 @@ impl Request {
         if json.len() > MAX_REQUEST_BYTES {
             return Err(Reject::Limit(format!("the request is {} bytes, the limit is {MAX_REQUEST_BYTES}", json.len())));
         }
-        let req: Request = serde_json::from_str(json).map_err(|e| Reject::Malformed(e.to_string()))?;
+        let req: Request = serde_json::from_str(json).map_err(|e| {
+            // A lone surrogate escape (`\udce9`) is how a file name that is not Unicode arrives from a UI that
+            // escapes it (plan I18N-5, L8): the name is refused as a path, not as a broken request.
+            if e.is_syntax() && e.to_string().contains("surrogate") {
+                Reject::Path { what: "path", reason: "a file name that is not valid UTF-8 cannot be used; rename the file".into() }
+            } else {
+                Reject::Malformed(e.to_string())
+            }
+        })?;
         if req.read_roots.len() > MAX_READ_ROOTS {
             return Err(Reject::Limit(format!("{} readRoots, the limit is {MAX_READ_ROOTS}", req.read_roots.len())));
         }

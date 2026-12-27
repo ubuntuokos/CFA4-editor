@@ -10,6 +10,8 @@ TICKS_PER_SECOND = 254_016_000_000
 def frame_rate(settings: Any) -> tuple[int, int]:
     """(numerator, denominator) of a sequence's ``frame_rate`` as the engine serialises it."""
     rate = settings.get("frame_rate") if isinstance(settings, dict) else None
+    num: Any
+    den: Any
     if isinstance(rate, dict):
         num = rate.get("num", rate.get("numerator"))
         den = rate.get("den", rate.get("denominator"))

@@ -2,7 +2,7 @@
 
 Pure-Rust (no `unsafe`) decoder for PGS, the bitmap subtitles of Blu-ray (`.sup` files, Matroska
 `S_HDMV/PGS`, MPEG-TS stream type 0x90). L0 crate, depends only on `thiserror`. Codec backlog item
-CB-M.5 ([plan](../../docs/plans/CODEC-BACKLOG-2026-10-27.md)).
+CB-M.5 ([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CODEC-BACKLOG-2026-10-27.md)).
 
 ## Sources
 

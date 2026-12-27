@@ -74,6 +74,8 @@ fn the_request_follows_the_export_rows() {
     let mut st = dcp("scope");
     st.dcp_resolution = "4k".into();
     st.dcp_content_kind = "trailer".into();
+    st.dcp_language = "hu-HU".into();
+    st.dcp_subtitle_language = "en-GB".into();
     let o = QueueDcpomatic { standard: Standard::Interop, encrypt: true, audio_channels: Some(8), video_bit_rate_mbps: Some(200) };
     let r = request(&st, &o, Path::new("/w/master.mov"), Some(PathBuf::from("/w/subtitles.srt")));
     assert_eq!(r.film_dir, PathBuf::from("/out/My Film"));
@@ -85,6 +87,8 @@ fn the_request_follows_the_export_rows() {
     );
     assert_eq!((r.audio_channels, r.video_bit_rate_mbps, r.encrypt, r.three_d), (Some(8), Some(200), true, false));
     assert_eq!(r.subtitles, [PathBuf::from("/w/subtitles.srt")]);
+    // CFA4-DCPOMATIC-002 K3: the package and subtitle languages of the DCP rows
+    assert_eq!((r.audio_language.as_deref(), r.subtitle_language.as_deref()), (Some("hu-HU"), Some("en-GB")));
     // CFA4's default content kind (`feature`) and 2K
     let r = request(
         &dcp("flat"),
@@ -94,6 +98,13 @@ fn the_request_follows_the_export_rows() {
     );
     assert_eq!((r.content_kind, r.resolution, r.container), (ContentKind::Feature, Some(Resolution::TwoK), Some(Container::Flat)));
     assert!(r.subtitles.is_empty());
+    assert_eq!((r.audio_language, r.subtitle_language), (None, None), "no package language: the request is refused when it runs");
+    // the subtitle language falls back to the package language, as in CFA4's own DCP export
+    let mut st = dcp("flat");
+    st.dcp_language = "hu-HU".into();
+    let r =
+        request(&st, &QueueDcpomatic { standard: Standard::Smpte, encrypt: false, audio_channels: None, video_bit_rate_mbps: None }, Path::new("/m.mov"), None);
+    assert_eq!((r.audio_language.as_deref(), r.subtitle_language.as_deref()), (Some("hu-HU"), Some("hu-HU")));
 }
 
 #[test]
@@ -140,6 +151,12 @@ fn resolve_reports_availability_and_disk_space() {
         s.execute("export.resolve", json!({"format": "dcp", "path": dir.join("Film").display().to_string(), "dcpEngine": "dcpomatic", "fps": 120})).unwrap();
     let fr = &r["dcpomatic"]["frameRate"];
     assert_eq!((fr["source"].as_f64(), fr["dcp"].as_u64()), (Some(120.0), Some(60)), "{fr}");
+    // CFA4-DCPOMATIC-002 K3: a DCP-o-matic export needs the package language
+    assert_eq!(r["dcpomatic"]["languageMissing"], true, "{r}");
+    let r = s
+        .execute("export.resolve", json!({"format": "dcp", "path": dir.join("Film").display().to_string(), "dcpEngine": "dcpomatic", "dcpLanguage": "hu-HU"}))
+        .unwrap();
+    assert_eq!(r["dcpomatic"]["languageMissing"], false, "{r}");
     // CFA4's own DCP export says nothing about DCP-o-matic
     let r = s.execute("export.resolve", json!({"format": "dcp", "path": dir.join("Film").display().to_string()})).unwrap();
     assert!(r["dcpomatic"].is_null(), "{r}");
@@ -158,6 +175,13 @@ fn queueing_refuses_an_existing_folder_and_a_missing_dcpomatic() {
     let project = s.project.clone();
     let e = check("export.queue.add", &s, &project, seq, &st, &o).unwrap_err().to_string();
     assert!(e.contains("exists already"), "{e}");
+    // CFA4-DCPOMATIC-002 K3, D5: no package language, no DCP-o-matic export
+    let mut st = st;
+    st.path = dir.join("New").display().to_string();
+    let e = check("export.queue.add", &s, &project, seq, &st, &o).unwrap_err().to_string();
+    assert!(e.contains("dcpLanguage") && e.contains("en-US"), "{e}");
+    st.dcp_language = "hu-HU".into();
+    check("export.queue.add", &s, &project, seq, &st, &o).unwrap();
     // nothing is queued when DCP-o-matic is not there (the cloud test machine has none)
     if Dcpomatic::locate().is_err() {
         let before = s.export_queue.items.len();

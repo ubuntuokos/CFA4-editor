@@ -1,5 +1,6 @@
 """The timeline's context menus, as egui's (``crates/ui-egui/src/panels/timeline.rs``): the clip
-menu (``CLIP_MENU``, with the Label and Multi-Camera submenus), the edit point menu of a
+menu (``CLIP_MENU``, with the Label and Multi-Camera submenus, and Select Entire Credits on a page
+of placed credits), the edit point menu of a
 right-clicked cut, the marker menu on the ruler and the menu of a right-clicked gap (Ripple
 Delete). Object names are egui's automation ids: ``timeline.clipMenu.<command>``,
 ``timeline.clipMenu.label.<Label>``, ``timeline.clipMenu.multicam.camera.<angle>`` and
@@ -85,16 +86,23 @@ def clip_menu(
     picked: list[dict[str, Any]],
     labels: dict[str, str],
     on_unlinked: Any = None,
+    clicked: Any = None,
 ) -> QMenu:
     """egui's clip menu for the selected clips ``picked`` (sequence.inspect items).
     ``labels``: label name -> colour. ``on_unlinked``: called after Unlink (egui keeps only the
-    right-clicked clip selected, so it can be dragged away from the others)."""
+    right-clicked clip selected, so it can be dragged away from the others). ``clicked``: the id of
+    the right-clicked clip; on a page of placed credits the menu starts with Select Entire Credits."""
     menu = QMenu(parent)
     menu.setObjectName("timeline.clipMenu")
     some = bool(picked)
     all_enabled = some and all(bool(c.get("enabled", True)) for c in picked)
     # the engine's clip.link unlinks only when every selected clip is linked, else it links them
     linked = some and all(c.get("link") is not None for c in picked)
+    if clicked is not None and any(c.get("clip") == clicked and c.get("credits") is not None for c in picked):
+        a = menu.addAction(tr("Select Entire Credits"))
+        a.setObjectName("timeline.clipMenu.graphics.credits.select")
+        a.triggered.connect(lambda _c=False: host.run_menu_command("graphics.credits.select", {"clip": clicked}))
+        menu.addSeparator()
     for i, group in enumerate(CLIP_MENU):
         if i:
             menu.addSeparator()
@@ -153,7 +161,7 @@ def multicam_menu(menu: QMenu, host: MenuHost, picked: list[dict[str, Any]]) -> 
     cameras = [c for c in first.get("cameras") or [] if isinstance(c, dict) and isinstance(c.get("angle"), int)]
     if enabled and cameras:
         sub.addSeparator()
-        mc = first.get("multicam") if isinstance(first.get("multicam"), dict) else {}
+        mc = _v if isinstance(_v := first.get("multicam"), dict) else {}
         clips = [c.get("clip") for c in nests]
         for cam in cameras:
             angle = cam["angle"]

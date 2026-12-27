@@ -192,7 +192,7 @@ mod tests {
                 return Err(SpeechError::Cancelled);
             }
             let first = audio.first().copied().unwrap_or(0.0);
-            let w = Word { text: format!("w{first}"), start: seconds_tick(0.1), end: seconds_tick(0.2), speaker: None, confidence: 1.0 };
+            let w = Word { text: format!("w{first}"), start: seconds_tick(0.1), end: seconds_tick(0.2), speaker: None, confidence: 1.0, language: None };
             Ok(Transcript { language: opts.language.clone().unwrap_or_else(|| "hu".into()), source: "echo".into(), speakers: vec![], words: vec![w] })
         }
     }

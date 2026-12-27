@@ -39,6 +39,9 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
+from ..design import content
+from ..design import scale
 
 try:  # Qt Multimedia is optional: without it there is no microphone, the rest still works
     from PySide6.QtMultimedia import QAudioFormat, QAudioSource, QMediaDevices
@@ -51,7 +54,7 @@ TICKS_PER_SECOND = 254_016_000_000
 FEED_MS = 50
 # a block sent to the engine at most (one second at 192 kHz)
 MAX_BLOCK = 192_000
-RED = "#d8503f"
+RED = content.VOICEOVER_RED
 
 
 class Capture(Protocol):
@@ -59,7 +62,7 @@ class Capture(Protocol):
     float32 frames from ``read``."""
 
     def open(self) -> tuple[int, int]: ...
-    def read(self) -> array: ...
+    def read(self) -> array[float]: ...
     def discard(self) -> None: ...
     def stop(self) -> None: ...
 
@@ -110,7 +113,7 @@ class QtCapture:
             raise RuntimeError(tr("The audio input could not be started"))
         return max(1, fmt_.sampleRate()), self.channels
 
-    def read(self) -> array:
+    def read(self) -> array[float]:
         out = array("f")
         if self.io is None:
             return out
@@ -141,13 +144,13 @@ class CountdownOverlay(QLabel):
         self.setObjectName("voiceover.countdown.overlay")
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        self.setFixedSize(220, 64)
+        self.setFixedSize(scale.px(220), scale.px(64))
         self.hide()
 
     def show_text(self, text: str) -> None:
         size = 36 if len(text) <= 2 else 20
         self.setStyleSheet(
-            f"background: rgba(0,0,0,180); color: white; border: 2px solid {RED}; border-radius: 8px; font-size: {size}px; font-weight: 600;"
+            f"background: {CP.HUD_SCRIM_QSS}; color: {CP.WHITE}; border: 2px solid {RED}; border-radius: 8px; font-size: {size}px; font-weight: 600;"
         )
         self.setText(text)
         parent = self.parentWidget()
@@ -433,7 +436,7 @@ class VoiceOverSettingsDialog(QDialog):
         form = QFormLayout()
         self.name = QLineEdit(self)
         self.name.setObjectName("voiceover.name")
-        self.name.setMinimumWidth(220)
+        self.name.setMinimumWidth(scale.px(220))
         form.addRow(tr("Name:"), self.name)
         self.source = QComboBox(self)
         self.source.setObjectName("voiceover.source")

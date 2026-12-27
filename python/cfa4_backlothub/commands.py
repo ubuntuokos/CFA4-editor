@@ -28,6 +28,7 @@ from .structure import entities as ent
 from .structure import operations as ops
 from .dashboard import handlers as dh
 from .search import handlers as sh
+from .rundown import handlers as rh
 from .task import handlers as th
 from .workflow import generated as wf_generated
 from .workflow import service as wf
@@ -342,6 +343,12 @@ _TASK_FIELDS = (
 )
 # `title` is required on create and optional on update, so each command lists it itself.
 _TASK_FIELDS_UPDATE = (Param("title", "str"), *_TASK_FIELDS)
+
+_STORY_FIELDS = (
+    Param("summary", "str"), Param("owner_person_id", "uuid"), Param("planned_duration_tick", "int", help="ticks, 254016000000 per second"),
+    Param("script_ref", "json", help="a Script Breakdown reference"),
+)
+_RUNDOWN_FIELDS = (Param("air_ref", "str"), Param("planned_start", "str", help="ISO date-time with a time zone"))
 
 COMMANDS: dict[str, Command] = {
     c.id: c
@@ -661,6 +668,59 @@ COMMANDS: dict[str, Command] = {
                 (Param("id", "uuid", True),), sh.saved_delete),
         Command("backlot.search.saved.run", "command.backlot.search.saved.run", ("Search", "Saved", "Run"),
                 (Param("id", "uuid", True), Param("limit", "int"), Param("after", "str"), Param("facets", "bool")), sh.saved_run, modifies=False),
+        # ---- Rundown & Story (step 27, RS-G2 section 7)
+        Command("backlot.story.create", "command.backlot.story.create", ("Story", "New"),
+                (Param("production_id", "uuid", True), Param("code", "str", True), Param("title", "str", True), *_STORY_FIELDS), rh.story_create),
+        Command("backlot.story.update", "command.backlot.story.update", ("Story", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("title", "str"), *_STORY_FIELDS), rh.story_update),
+        Command("backlot.story.get", "command.backlot.story.get", ("Story", "Open"), (Param("id", "uuid", True),), rh.story_get, modifies=False),
+        Command("backlot.story.list", "command.backlot.story.list", ("Story", "List"),
+                (Param("production_id", "uuid", True), Param("status", "str"), Param("include_archived", "bool"), Param("limit", "int"), Param("offset", "int")),
+                rh.story_list, modifies=False),
+        Command("backlot.story.archive", "command.backlot.story.archive", ("Story", "Archive"), (Param("id", "uuid", True),), rh.story_archive),
+        Command("backlot.story.unarchive", "command.backlot.story.unarchive", ("Story", "Unarchive"), (Param("id", "uuid", True),), rh.story_unarchive),
+        Command("backlot.story.version.list", "command.backlot.story.version.list", ("Story", "Versions", "List"), (Param("id", "uuid", True),), rh.version_list, modifies=False),
+        Command("backlot.story.version.get", "command.backlot.story.version.get", ("Story", "Versions", "Open"),
+                (Param("id", "uuid", True), Param("version", "int", True)), rh.version_get, modifies=False),
+        Command("backlot.story.version.restore", "command.backlot.story.version.restore", ("Story", "Versions", "Restore"),
+                (Param("id", "uuid", True), Param("version", "int", True), Param("row_version", "int", True)), rh.version_restore),
+        Command("backlot.story.link.add", "command.backlot.story.link.add", ("Story", "Links", "Add"),
+                (Param("id", "uuid", True), Param("kind", "str", True), Param("ref_id", "str", True), Param("ref_sha256", "str", help="a QC report: 64 hexadecimal characters")), rh.link_add),
+        Command("backlot.story.link.remove", "command.backlot.story.link.remove", ("Story", "Links", "Remove"),
+                (Param("id", "uuid", True), Param("link_id", "uuid"), Param("kind", "str"), Param("ref_id", "str")), rh.link_remove),
+        Command("backlot.story.link.list", "command.backlot.story.link.list", ("Story", "Links", "List"), (Param("id", "uuid", True),), rh.link_list, modifies=False),
+        Command("backlot.story.trace", "command.backlot.story.trace", ("Story", "Trace"), (Param("id", "uuid", True),), rh.story_trace, modifies=False),
+        Command("backlot.trace.by_ref", "command.backlot.trace.by_ref", ("Story", "Trace back"),
+                (Param("production_id", "uuid", True), Param("kind", "str", True), Param("ref_id", "str", True)), rh.trace_by_ref, modifies=False),
+        Command("backlot.rundown.create", "command.backlot.rundown.create", ("Rundown", "New"),
+                (Param("production_id", "uuid", True), Param("code", "str", True), Param("title", "str", True), *_RUNDOWN_FIELDS), rh.rundown_create),
+        Command("backlot.rundown.update", "command.backlot.rundown.update", ("Rundown", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("title", "str"), *_RUNDOWN_FIELDS), rh.rundown_update),
+        Command("backlot.rundown.get", "command.backlot.rundown.get", ("Rundown", "Open"), (Param("id", "uuid", True),), rh.rundown_get, modifies=False),
+        Command("backlot.rundown.list", "command.backlot.rundown.list", ("Rundown", "List"),
+                (Param("production_id", "uuid", True), Param("status", "str"), Param("include_archived", "bool"), Param("limit", "int"), Param("offset", "int")),
+                rh.rundown_list, modifies=False),
+        Command("backlot.rundown.archive", "command.backlot.rundown.archive", ("Rundown", "Archive"), (Param("id", "uuid", True),), rh.rundown_archive),
+        Command("backlot.rundown.unarchive", "command.backlot.rundown.unarchive", ("Rundown", "Unarchive"), (Param("id", "uuid", True),), rh.rundown_unarchive),
+        Command("backlot.rundown.status.set", "command.backlot.rundown.status.set", ("Rundown", "Status"),
+                (Param("id", "uuid", True), Param("status", "str", True), Param("row_version", "int")), rh.rundown_status_set),
+        Command("backlot.rundown.timing", "command.backlot.rundown.timing", ("Rundown", "Timing"), (Param("id", "uuid", True),), rh.rundown_timing, modifies=False),
+        Command("backlot.rundown.block.add", "command.backlot.rundown.block.add", ("Rundown", "Blocks", "Add"),
+                (Param("rundown_id", "uuid", True), Param("title", "str", True), Param("position", "int")), rh.block_add),
+        Command("backlot.rundown.block.update", "command.backlot.rundown.block.update", ("Rundown", "Blocks", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("title", "str", True)), rh.block_update),
+        Command("backlot.rundown.block.remove", "command.backlot.rundown.block.remove", ("Rundown", "Blocks", "Remove"), (Param("id", "uuid", True),), rh.block_remove),
+        Command("backlot.rundown.block.move", "command.backlot.rundown.block.move", ("Rundown", "Blocks", "Move"),
+                (Param("id", "uuid", True), Param("position", "int", True)), rh.block_move),
+        Command("backlot.rundown.item.add", "command.backlot.rundown.item.add", ("Rundown", "Items", "Add"),
+                (Param("rundown_id", "uuid", True), Param("block_id", "uuid", True), Param("story_id", "uuid", True), Param("position", "int"),
+                 Param("planned_duration_tick", "int", help="ticks (254016000000 per second); default the story's own"), Param("note", "str")), rh.item_add),
+        Command("backlot.rundown.item.update", "command.backlot.rundown.item.update", ("Rundown", "Items", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("planned_duration_tick", "int"),
+                 Param("actual_duration_tick", "int", help="ticks; null clears the fact"), Param("note", "str")), rh.item_update),
+        Command("backlot.rundown.item.remove", "command.backlot.rundown.item.remove", ("Rundown", "Items", "Remove"), (Param("id", "uuid", True),), rh.item_remove),
+        Command("backlot.rundown.item.move", "command.backlot.rundown.item.move", ("Rundown", "Items", "Move"),
+                (Param("id", "uuid", True), Param("position", "int"), Param("block_id", "uuid", help="another block of the same rundown")), rh.item_move),
         Command("backlot.open", "command.backlot.open", ("View", "BacklotHub"),
                 (Param("production_id", "uuid"), Param("task_id", "uuid")), _open_ui, modifies=False),
         Command("backlot.comment.list", "command.backlot.comment.list", ("Comment", "List"),

@@ -84,7 +84,34 @@ pub struct Narration {
     /// Length of the speech in the generated file. The file can be longer: when an edit made the
     /// speech shorter than its clip, the file is padded with silence to the clip's length.
     pub speech_duration: Tick,
+    /// When each script word is heard, from the start of the generated file. Empty when the voice
+    /// does not give word times.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub words: Vec<NarrationWord>,
+    /// The `[cue name]` markers of the script, placed in the generated file.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cues: Vec<NarrationCue>,
 }
+
+/// A spoken word of a narration, in media time (the same shape as a transcript word).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NarrationWord {
+    /// The word as written in the script, with its punctuation.
+    pub text: String,
+    pub start: Tick,
+    /// Just after the word (exclusive).
+    pub end: Tick,
+}
+
+/// A named moment of a narration, in media time.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NarrationCue {
+    pub name: String,
+    pub at: Tick,
+}
+
+/// Most words kept (a [`MAX_TEXT_BYTES`] script cannot hold more).
+pub const MAX_WORDS: usize = MAX_TEXT_BYTES / 2 + 1;
 
 impl Narration {
     /// Check values read from a project file or a command.
@@ -97,6 +124,12 @@ impl Narration {
         }
         if self.speech_duration < Tick::ZERO {
             return Err("negative speech duration".into());
+        }
+        if self.words.len() > MAX_WORDS || self.cues.len() > MAX_WORDS {
+            return Err("too many word times".into());
+        }
+        if self.words.iter().any(|w| w.start < Tick::ZERO || w.end < w.start) || self.cues.iter().any(|c| c.at < Tick::ZERO) {
+            return Err("invalid word time".into());
         }
         Ok(())
     }
@@ -114,6 +147,8 @@ mod tests {
             pitch: VocalPitch::High,
             pace: 1.25,
             speech_duration: Tick::from_seconds_f64(2.5),
+            words: vec![NarrationWord { text: "Hello".into(), start: Tick::ZERO, end: Tick(10) }],
+            cues: vec![NarrationCue { name: "intro".into(), at: Tick(10) }],
         }
     }
 
@@ -123,6 +158,13 @@ mod tests {
         let s = serde_json::to_string(&n).unwrap();
         assert!(s.contains("\"pitch\":\"high\""), "{s}");
         assert_eq!(serde_json::from_str::<Narration>(&s).unwrap(), n);
+        // a project saved before word times loads, and a narration without them is written as before
+        let mut old = n;
+        old.words.clear();
+        old.cues.clear();
+        let s = serde_json::to_string(&old).unwrap();
+        assert!(!s.contains("words") && !s.contains("cues"), "{s}");
+        assert_eq!(serde_json::from_str::<Narration>(&s).unwrap(), old);
     }
 
     #[test]

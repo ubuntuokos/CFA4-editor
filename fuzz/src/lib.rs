@@ -430,6 +430,20 @@ pub fn hap(data: &[u8]) {
     }
 }
 
+/// Intel TSNC `.tsnc` bundles (plan CFA4-TECH-INTEL-TSNC-001, P5): whatever parses must be consistent.
+pub fn tsnc(data: &[u8]) {
+    if let Ok(b) = cfa4_tsnc::Bundle::parse(data) {
+        for l in &b.network.layers {
+            assert_eq!(l.weights.len(), l.weight_count as usize);
+            assert_eq!(l.bias.len(), l.bias_count as usize);
+            let _ = l.weight(l.width.saturating_sub(1), l.height.saturating_sub(1));
+        }
+        for l in &b.latents {
+            assert_eq!(l.mip_range(l.mip_count.saturating_sub(1)).map(|r| r.end), Some(l.data.len()));
+        }
+    }
+}
+
 pub fn utvideo(data: &[u8]) {
     let mut i = Input::new(data);
     let fourcc = i.fourcc(&[*b"ULRG", *b"ULRA", *b"ULY0", *b"ULY2", *b"ULY4", *b"ULH0", *b"ULH2", *b"ULH4", *b"UQY2", *b"UQRG", *b"UQRA"]);
@@ -737,6 +751,29 @@ pub fn sstp(data: &[u8]) {
     for p in ps {
         let _ = d.decode(p);
     }
+}
+
+/// Audio Vivid: the AASF header and the AATF frame header.
+pub fn audiovivid(data: &[u8]) {
+    let _ = cfa4_audiovivid::parse_aasf_header(data);
+    let _ = cfa4_audiovivid::parse_aatf_header(data);
+}
+
+/// AC-4: the table of contents, the sync-frame splitter and the decoder over a few frames of the input.
+pub fn ac4(data: &[u8]) {
+    let _ = cfa4_ac4::parse_toc(data);
+    let mut dec = cfa4_ac4::Decoder::new();
+    let mut rest = data;
+    for _ in 0..4 {
+        match dec.decode_syncframe(rest) {
+            Ok((frame, used)) if used > 0 && used <= rest.len() => {
+                drop(frame.samples.len());
+                rest = &rest[used..];
+            }
+            _ => break,
+        }
+    }
+    let _ = dec.decode_frame(data);
 }
 
 /// EVC: the probe, the picture scanner and the decoder over the input's NAL units (at most 64).
@@ -1242,6 +1279,49 @@ pub fn captions(data: &[u8]) {
     let _ = cfa4_captions::parse(i.rest(), format);
 }
 
+/// Plan Review (PLR-F2): two plan texts (split at the first NUL; invalid UTF-8 becomes U+FFFD, as it does
+/// in the JSON that reaches the store), an anchor on every section of the first plan with hostile
+/// offsets, re-anchoring in the second, and the diff of the two. None of it may panic.
+pub fn plan_review(data: &[u8]) {
+    let mut i = Input::new(data);
+    let (start, end) = (usize::from(i.u16()), usize::from(i.u16()));
+    let rest = i.rest();
+    let split = rest.iter().position(|b| *b == 0).unwrap_or(rest.len());
+    let (a, b) = rest.split_at(split);
+    let sub = |bytes: &[u8]| cfa4_plan_review::PlanSubmission { content: String::from_utf8_lossy(bytes).into_owned(), fields: Default::default() };
+    let b = b.get(1..).unwrap_or(&[]);
+    let (Ok(old), Ok(new)) = (cfa4_plan_review::validate_submission(&sub(a)), cfa4_plan_review::validate_submission(&sub(b))) else { return };
+    for section in &old.model.sections {
+        for (s, e) in [(start, end), (start % 7, start % 7 + end), (usize::MAX, usize::MAX), (0, usize::MAX)] {
+            if let Ok(anchor) = cfa4_plan_review::make_anchor(section, s, e) {
+                let _ = cfa4_plan_review::reanchor(&anchor, &new.model);
+            }
+        }
+    }
+    let _ = cfa4_plan_review::diff_plans(&old, &new);
+}
+
+/// USF subtitles (CB-M.10): a whole file, a Matroska header and a Matroska block.
+pub fn usf(data: &[u8]) {
+    let mut i = Input::new(data);
+    let pick = i.byte();
+    let rest = i.rest();
+    match pick % 3 {
+        0 => {
+            let _ = cfa4_captions::usf::parse_bytes(rest);
+        }
+        1 => {
+            let _ = cfa4_captions::usf::Header::parse(rest);
+        }
+        _ => {
+            let h = cfa4_captions::usf::Header::default();
+            if let (Some(start), Some(len)) = (cfa4_captions::parse_clock("0:01"), cfa4_captions::parse_clock("0:02")) {
+                let _ = h.decode_block(rest, start, Some(len));
+            }
+        }
+    }
+}
+
 /// Recipe parser and registry (F1, layer A): every input goes through the full import path, and a
 /// rejected one must leave the registry as it was.
 pub fn recipe(data: &[u8]) {
@@ -1308,6 +1388,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("jxl", "cfa4-jxl", jxl),
     ("dng", "cfa4-dng", dng),
     ("hap", "cfa4-hap", hap),
+    ("tsnc", "cfa4-tsnc", tsnc),
     ("utvideo", "cfa4-utvideo", utvideo),
     ("huffyuv", "cfa4-huffyuv", huffyuv),
     ("ffv1", "cfa4-ffv1", ffv1),
@@ -1328,6 +1409,8 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("realvideo", "cfa4-realvideo", realvideo),
     ("sstp", "cfa4-sstp", sstp),
     ("evc", "cfa4-evc", evc),
+    ("ac4", "cfa4-ac4", ac4),
+    ("audiovivid", "cfa4-audiovivid", audiovivid),
     ("cavs", "cfa4-cavs", cavs),
     ("lagarith", "cfa4-lagarith", lagarith),
     ("svq3", "cfa4-svq3", svq3),
@@ -1370,8 +1453,10 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("project", "cfa4-project", project),
     ("interchange", "cfa4-interchange", interchange),
     ("captions", "cfa4-captions", captions),
+    ("usf", "cfa4-captions", usf),
     ("credits", "cfa4-credits", credits),
     ("recipe", "cfa4-recipe", recipe),
+    ("plan_review", "cfa4-plan-review", plan_review),
     ("graphics_template", "cfa4-project", graphics_template),
 ];
 
