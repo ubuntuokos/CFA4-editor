@@ -7009,3 +7009,7 @@
 	Get Camera	获取相机
 	Set Camera	设置相机
 	Delete Camera	删除相机
+	Tablet: detected	数位板：已检测到
+	Tablet: not detected	数位板：未检测到
+	Tablet pressure: reported	笔压：已报告
+	Tablet pressure: not reported	笔压：未报告

@@ -7031,3 +7031,7 @@ export.summary	Low	lav
 	Get Camera	Hent kamera
 	Set Camera	Angiv kamera
 	Delete Camera	Slet kamera
+	Tablet: detected	Tegneplade: fundet
+	Tablet: not detected	Tegneplade: ikke fundet
+	Tablet pressure: reported	Pentryk: rapporteret
+	Tablet pressure: not reported	Pentryk: ikke rapporteret

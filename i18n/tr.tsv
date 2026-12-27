@@ -7030,3 +7030,7 @@ export.summary	Low	düşük
 	Get Camera	Kamerayı al
 	Set Camera	Kamerayı ayarla
 	Delete Camera	Kamerayı sil
+	Tablet: detected	Tablet: algılandı
+	Tablet: not detected	Tablet: algılanmadı
+	Tablet pressure: reported	Kalem basıncı: bildirildi
+	Tablet pressure: not reported	Kalem basıncı: bildirilmedi

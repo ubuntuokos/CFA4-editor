@@ -7280,3 +7280,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Get Camera	Kamera lekérése
 	Set Camera	Kamera beállítása
 	Delete Camera	Kamera törlése
+	Tablet: detected	Rajztábla: észlelve
+	Tablet: not detected	Rajztábla: nem észlelhető
+	Tablet pressure: reported	Tollnyomás: jelentett
+	Tablet pressure: not reported	Tollnyomás: nem jelentett

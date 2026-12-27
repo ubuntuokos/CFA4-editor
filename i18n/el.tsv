@@ -7031,3 +7031,7 @@ export.summary	Low	χαμηλή
 	Get Camera	Λήψη κάμερας
 	Set Camera	Ορισμός κάμερας
 	Delete Camera	Διαγραφή κάμερας
+	Tablet: detected	Πινακίδα: εντοπίστηκε
+	Tablet: not detected	Πινακίδα: δεν εντοπίστηκε
+	Tablet pressure: reported	Πίεση πένας: αναφέρθηκε
+	Tablet pressure: not reported	Πίεση πένας: δεν αναφέρθηκε

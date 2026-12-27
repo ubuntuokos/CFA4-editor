@@ -7032,3 +7032,7 @@ export.summary	Low	დაბალი
 	Get Camera	კამერის მიღება
 	Set Camera	კამერის დაყენება
 	Delete Camera	კამერის წაშლა
+	Tablet: detected	ტაბლეტი: აღმოჩენილია
+	Tablet: not detected	ტაბლეტი: არ არის აღმოჩენილი
+	Tablet pressure: reported	კალმის წნევა: მოხსენებულია
+	Tablet pressure: not reported	კალმის წნევა: არ არის მოხსენებული

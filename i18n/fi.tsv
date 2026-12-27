@@ -7031,3 +7031,7 @@ export.summary	Low	matala
 	Get Camera	Hae kamera
 	Set Camera	Aseta kamera
 	Delete Camera	Poista kamera
+	Tablet: detected	Piirtopöytä: havaittu
+	Tablet: not detected	Piirtopöytä: ei havaittu
+	Tablet pressure: reported	Kynän paine: ilmoitettu
+	Tablet pressure: not reported	Kynän paine: ei ilmoitettu

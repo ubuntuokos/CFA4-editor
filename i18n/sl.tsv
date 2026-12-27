@@ -7032,3 +7032,7 @@ export.summary	Low	nizka
 	Get Camera	Pridobi kamero
 	Set Camera	Nastavi kamero
 	Delete Camera	Izbriši kamero
+	Tablet: detected	Tablica: zaznana
+	Tablet: not detected	Tablica: ni zaznana
+	Tablet pressure: reported	Pritisk pisala: sporočen
+	Tablet pressure: not reported	Pritisk pisala: ni sporočen

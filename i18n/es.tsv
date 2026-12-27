@@ -7039,3 +7039,7 @@
 	Get Camera	Obtener cámara
 	Set Camera	Establecer cámara
 	Delete Camera	Eliminar cámara
+	Tablet: detected	Tableta: detectada
+	Tablet: not detected	Tableta: no detectada
+	Tablet pressure: reported	Presión del lápiz: informada
+	Tablet pressure: not reported	Presión del lápiz: no informada

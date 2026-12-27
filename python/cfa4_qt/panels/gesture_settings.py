@@ -35,6 +35,7 @@ from ..gesture_hud import (
     button_label,
     engine_modifiers,
     gesture_capabilities,
+    tablet_capabilities,
     gesture_word,
     warning_text,
 )
@@ -435,6 +436,15 @@ class GesturePage(QGroupBox):
         for name, text in (
             ("touchScreen", tr("Touch screen: detected") if screen else tr("Touch screen: not detected")),
             ("touchpad", tr("Touchpad gestures: detected") if touchpad else tr("Touchpad gestures: not detected")),
+        ):
+            report = QLabel(text, box)
+            report.setObjectName(f"settings.controlSurfaces.gesture.input.{name}")
+            layout.addWidget(report)
+        # G5: tablet pressure is optional; a missing capability is said, not simulated
+        tablet, pressure = tablet_capabilities()
+        for name, text in (
+            ("tablet", tr("Tablet: detected") if tablet else tr("Tablet: not detected")),
+            ("tabletPressure", tr("Tablet pressure: reported") if pressure else tr("Tablet pressure: not reported")),
         ):
             report = QLabel(text, box)
             report.setObjectName(f"settings.controlSurfaces.gesture.input.{name}")

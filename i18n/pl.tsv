@@ -7029,3 +7029,7 @@ export.summary	Low	niska
 	Get Camera	Pobierz kamerę
 	Set Camera	Ustaw kamerę
 	Delete Camera	Usuń kamerę
+	Tablet: detected	Tablet: wykryto
+	Tablet: not detected	Tablet: nie wykryto
+	Tablet pressure: reported	Nacisk pióra: zgłoszony
+	Tablet pressure: not reported	Nacisk pióra: niezgłoszony

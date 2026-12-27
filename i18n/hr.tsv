@@ -7031,3 +7031,7 @@ export.summary	Low	niska
 	Get Camera	Dohvati kameru
 	Set Camera	Postavi kameru
 	Delete Camera	Izbriši kameru
+	Tablet: detected	Tablet: otkriven
+	Tablet: not detected	Tablet: nije otkriven
+	Tablet pressure: reported	Pritisak olovke: prijavljen
+	Tablet pressure: not reported	Pritisak olovke: nije prijavljen

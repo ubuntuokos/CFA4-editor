@@ -7039,3 +7039,7 @@
 	Get Camera	Obter câmera
 	Set Camera	Definir câmera
 	Delete Camera	Excluir câmera
+	Tablet: detected	Mesa digitalizadora: detectada
+	Tablet: not detected	Mesa digitalizadora: não detectada
+	Tablet pressure: reported	Pressão da caneta: informada
+	Tablet pressure: not reported	Pressão da caneta: não informada

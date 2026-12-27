@@ -7032,3 +7032,7 @@ export.summary	Low	ниско
 	Get Camera	Вземи камера
 	Set Camera	Задай камера
 	Delete Camera	Изтрий камера
+	Tablet: detected	Таблет: открит
+	Tablet: not detected	Таблет: не е открит
+	Tablet pressure: reported	Натиск на писалката: докладван
+	Tablet pressure: not reported	Натиск на писалката: не е докладван

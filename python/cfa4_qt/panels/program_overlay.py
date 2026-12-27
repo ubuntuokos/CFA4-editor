@@ -58,6 +58,26 @@ TRANSFORM_MERGE = "programTransform"
 CROP_MERGE = "programCrop"
 # the smallest part of the picture a crop keeps, per axis (percent of its size)
 MIN_CROP = 1.0
+# Mask::new default feather (px). Higher feather = wider falloff = more softening.
+DEFAULT_MASK_FEATHER = 10.0
+
+
+def feather_from_pressures(pressures: Any) -> float | None:
+    """One mask feather from the pressures recorded on a mask-pen stroke.
+
+    Only reported values are used. Missing pressure stays missing: the caller omits
+    ``feather`` and the engine keeps the default 10 px. Higher pressure means less
+    feather, because the existing scale is falloff width (0 = hard edge, higher =
+    more softening): a firmer press makes a sharper edge.
+    """
+    if not isinstance(pressures, list):
+        return None
+    vals = [float(p) for p in pressures if isinstance(p, float) and math.isfinite(p)]
+    if not vals:
+        return None
+    mean = sum(vals) / len(vals)
+    mean = min(max(mean, 0.0), 1.0)
+    return max(0.0, DEFAULT_MASK_FEATHER * (1.0 - mean))
 
 
 def finite(v: Any, fallback: float = 0.0) -> float:
@@ -287,6 +307,8 @@ class ProgramOverlay(QObject):
         self.spot_drag: list[QPointF] | None = None
         self.note_spots: list[dict[str, Any]] = []
         self.pending_spot: dict[str, Any] | None = None
+        # G5: the last Program-monitor pointer sample (tablet pressure, or mouse with pressure None)
+        self.last_sample: Any = None
 
     # ----- engine -----
     def refresh(self) -> None:
@@ -660,8 +682,12 @@ class ProgramOverlay(QObject):
             p.drawRect(QRectF(s.x() - 3.5, s.y() - 3.5, 7, 7))
 
     # ----- pen -----
+    def note_pointer(self, sample: Any) -> None:
+        """Keep the sample the Program monitor just collected. Pressure stays None when missing."""
+        self.last_sample = sample
+
     def start_pen(self, clip: int, effect: int) -> None:
-        self.pen = {"clip": clip, "effect": effect, "points": [], "toFrame": None}
+        self.pen = {"clip": clip, "effect": effect, "points": [], "pressures": [], "toFrame": None}
         self.view.setCursor(Qt.CursorShape.CrossCursor)
         self.refresh()
 
@@ -700,8 +726,12 @@ class ProgramOverlay(QObject):
         if pen is None or len(pen["points"]) < 3:
             return
         vertices = [{"p": [q[0], q[1]], "in": [-q[2], -q[3]], "out": [q[2], q[3]]} for q in pen["points"]]
-        self.send("masks.add", {"clip": pen["clip"], "effect": pen["effect"], "shape": "bezier",
-                                "path": {"closed": True, "vertices": vertices}})
+        params: dict[str, Any] = {"clip": pen["clip"], "effect": pen["effect"], "shape": "bezier",
+                                  "path": {"closed": True, "vertices": vertices}}
+        feather = feather_from_pressures(pen.get("pressures"))
+        if feather is not None:
+            params["feather"] = feather
+        self.send("masks.add", params)
         self.stop_pen()
 
     def _pen_press(self, e: QMouseEvent) -> bool:
@@ -717,6 +747,12 @@ class ProgramOverlay(QObject):
         c = self._pen_clip_point(self._pen_snap(at, bool(e.modifiers() & Qt.KeyboardModifier.ShiftModifier)))
         if c is not None:
             pts.append([c.x(), c.y(), 0.0, 0.0])
+            # Keep the collected pressure (or None). commit_pen maps reported values onto
+            # the existing mask feather; missing pressure is not turned into 0 or 1.
+            sample = self.last_sample
+            pressure = getattr(sample, "pressure", None) if sample is not None else None
+            pressures = pen.setdefault("pressures", [])
+            pressures.append(pressure if isinstance(pressure, float) else None)
             self.drag = {"kind": "pen"}
         self.view.update()
         return True

@@ -6974,3 +6974,7 @@ export.summary	Low	తక్కువ
 	Get Camera	కెమెరాను పొందు
 	Set Camera	కెమెరాను అమర్చు
 	Delete Camera	కెమెరాను తొలగించు
+	Tablet: detected	టాబ్లెట్: గుర్తించబడింది
+	Tablet: not detected	టాబ్లెట్: గుర్తించబడలేదు
+	Tablet pressure: reported	పెన్ ఒత్తిడి: నివేదించబడింది
+	Tablet pressure: not reported	పెన్ ఒత్తిడి: నివేదించబడలేదు

@@ -7038,3 +7038,7 @@
 	Get Camera	カメラを取得
 	Set Camera	カメラを設定
 	Delete Camera	カメラを削除
+	Tablet: detected	タブレット: 検出されました
+	Tablet: not detected	タブレット: 検出されません
+	Tablet pressure: reported	筆圧: 報告あり
+	Tablet pressure: not reported	筆圧: 報告なし

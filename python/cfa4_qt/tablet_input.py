@@ -161,6 +161,10 @@ def sample_from_qt_tablet_event(event: Any, scale: tuple[float, float] = (1.0, 1
         pos = event.position()
         sx, sy = scale
         eraser = getattr(getattr(event, "pointerType", lambda: None)(), "name", "") == "Eraser"
+        device = event.pointingDevice()
+        if device is None:
+            return None
+        # Copy every field while the event and its device are alive (R2.4).
         return sample_from_tablet(
             pos.x() * sx,
             pos.y() * sy,
@@ -168,7 +172,7 @@ def sample_from_qt_tablet_event(event: Any, scale: tuple[float, float] = (1.0, 1
             event.xTilt(),
             event.yTilt(),
             event.rotation(),
-            caps=device_caps(event.pointingDevice()),
+            caps=device_caps(device),
             eraser=eraser,
             t_ms=event.timestamp(),
         )

@@ -7023,3 +7023,7 @@
 	Get Camera	카메라 가져오기
 	Set Camera	카메라 설정
 	Delete Camera	카메라 삭제
+	Tablet: detected	태블릿: 감지됨
+	Tablet: not detected	태블릿: 감지되지 않음
+	Tablet pressure: reported	펜 압력: 보고됨
+	Tablet pressure: not reported	펜 압력: 보고되지 않음

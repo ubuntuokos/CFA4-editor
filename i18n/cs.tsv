@@ -7029,3 +7029,7 @@ export.summary	Low	nízká
 	Get Camera	Získat kameru
 	Set Camera	Nastavit kameru
 	Delete Camera	Smazat kameru
+	Tablet: detected	Tablet: zjištěn
+	Tablet: not detected	Tablet: nezjištěn
+	Tablet pressure: reported	Přítlak pera: hlášen
+	Tablet pressure: not reported	Přítlak pera: nehlášen

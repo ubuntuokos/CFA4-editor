@@ -7029,3 +7029,7 @@ export.summary	Low	laag
 	Get Camera	Camera ophalen
 	Set Camera	Camera instellen
 	Delete Camera	Camera verwijderen
+	Tablet: detected	Tablet: gedetecteerd
+	Tablet: not detected	Tablet: niet gedetecteerd
+	Tablet pressure: reported	Pendruk: gemeld
+	Tablet pressure: not reported	Pendruk: niet gemeld

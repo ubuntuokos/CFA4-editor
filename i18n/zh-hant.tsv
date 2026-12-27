@@ -7028,3 +7028,7 @@ export.summary	Low	低
 	Get Camera	取得相機
 	Set Camera	設定相機
 	Delete Camera	刪除相機
+	Tablet: detected	數位板：已偵測到
+	Tablet: not detected	數位板：未偵測到
+	Tablet pressure: reported	筆壓：已回報
+	Tablet pressure: not reported	筆壓：未回報

@@ -7037,3 +7037,7 @@
 	Get Camera	Ambil kamera
 	Set Camera	Atur kamera
 	Delete Camera	Hapus kamera
+	Tablet: detected	Tablet: terdeteksi
+	Tablet: not detected	Tablet: tidak terdeteksi
+	Tablet pressure: reported	Tekanan pena: dilaporkan
+	Tablet pressure: not reported	Tekanan pena: tidak dilaporkan

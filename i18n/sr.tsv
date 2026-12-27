@@ -7029,3 +7029,7 @@ export.summary	Low	низак
 	Get Camera	Преузми камеру
 	Set Camera	Постави камеру
 	Delete Camera	Обриши камеру
+	Tablet: detected	Табла: откривена
+	Tablet: not detected	Табла: није откривена
+	Tablet pressure: reported	Притисак оловке: пријављен
+	Tablet pressure: not reported	Притисак оловке: није пријављен

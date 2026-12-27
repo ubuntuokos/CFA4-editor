@@ -7031,3 +7031,7 @@ export.summary	Low	madal
 	Get Camera	Hangi kaamera
 	Set Camera	Sea kaamera
 	Delete Camera	Kustuta kaamera
+	Tablet: detected	Tahvel: tuvastatud
+	Tablet: not detected	Tahvel: tuvastamata
+	Tablet pressure: reported	Pliiatsi surve: teatatud
+	Tablet pressure: not reported	Pliiatsi surve: teatamata

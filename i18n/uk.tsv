@@ -7012,3 +7012,7 @@
 	Get Camera	Отримати камеру
 	Set Camera	Задати камеру
 	Delete Camera	Видалити камеру
+	Tablet: detected	Планшет: виявлено
+	Tablet: not detected	Планшет: не виявлено
+	Tablet pressure: reported	Натиск пера: повідомляється
+	Tablet pressure: not reported	Натиск пера: не повідомляється

@@ -7032,3 +7032,7 @@ export.summary	Low	žema
 	Get Camera	Gauti kamerą
 	Set Camera	Nustatyti kamerą
 	Delete Camera	Ištrinti kamerą
+	Tablet: detected	Planšetė: aptikta
+	Tablet: not detected	Planšetė: neaptikta
+	Tablet pressure: reported	Rašiklio slėgis: praneštas
+	Tablet pressure: not reported	Rašiklio slėgis: nepraneštas

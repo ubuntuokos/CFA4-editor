@@ -7029,3 +7029,7 @@ export.summary	Low	thấp
 	Get Camera	Lấy máy ảnh
 	Set Camera	Đặt máy ảnh
 	Delete Camera	Xóa máy ảnh
+	Tablet: detected	Bảng vẽ: đã phát hiện
+	Tablet: not detected	Bảng vẽ: không phát hiện
+	Tablet pressure: reported	Lực nhấn bút: đã báo
+	Tablet pressure: not reported	Lực nhấn bút: không báo

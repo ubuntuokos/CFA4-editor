@@ -7034,3 +7034,7 @@
 	Get Camera	Obtenir la caméra
 	Set Camera	Définir la caméra
 	Delete Camera	Supprimer la caméra
+	Tablet: detected	Tablette : détectée
+	Tablet: not detected	Tablette : non détectée
+	Tablet pressure: reported	Pression du stylet : indiquée
+	Tablet pressure: not reported	Pression du stylet : non indiquée

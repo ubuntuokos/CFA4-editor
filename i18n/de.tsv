@@ -7050,3 +7050,7 @@
 	Get Camera	Kamera abrufen
 	Set Camera	Kamera festlegen
 	Delete Camera	Kamera löschen
+	Tablet: detected	Tablett: erkannt
+	Tablet: not detected	Tablett: nicht erkannt
+	Tablet pressure: reported	Stiftdruck: gemeldet
+	Tablet pressure: not reported	Stiftdruck: nicht gemeldet
