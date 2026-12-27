@@ -50,6 +50,7 @@ fn project(width: u32, height: u32) -> (Arc<cfa4_project::Project>, cfa4_project
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,

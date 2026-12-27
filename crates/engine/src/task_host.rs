@@ -303,17 +303,14 @@ impl TaskHost {
 
     /// Submit `id` once (with `request`), run a scheduler step, and say whether it may start.
     pub fn admit(&mut self, id: &str, request: impl FnOnce(&mut Self) -> Request) -> Admission {
+        self.admit_with(id, Priority::Normal, request)
+    }
+
+    /// [`TaskHost::admit`] at another priority than normal.
+    pub fn admit_with(&mut self, id: &str, priority: Priority, request: impl FnOnce(&mut Self) -> Request) -> Admission {
         if self.get(id).is_none() {
             let request = request(self);
-            let new = NewTask {
-                id: id.to_owned(),
-                request,
-                priority: Priority::Normal,
-                start: StartMode::Now,
-                missed: MissedStart::RunLate,
-                resumable: false,
-                time_zone: None,
-            };
+            let new = NewTask { id: id.to_owned(), request, priority, start: StartMode::Now, missed: MissedStart::RunLate, resumable: false, time_zone: None };
             if let Err(e) = self.queue.submit(new, now_ms()) {
                 return Admission::Refused(format!("{e:?}"));
             }

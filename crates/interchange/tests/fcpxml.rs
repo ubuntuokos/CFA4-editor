@@ -225,6 +225,7 @@ fn project() -> (Project, cfa4_project::ItemId) {
         u.enabled = false;
         u.effect_mut("opacity").unwrap().params.insert("opacity".into(), Param::new(ParamValue::Float(40.0)));
         u.markers.push(Marker {
+            shot_ref: None,
             id: MarkerId(77),
             start: r.tick_of(10),
             duration: cfa4_time::Tick::ZERO,
@@ -234,6 +235,7 @@ fn project() -> (Project, cfa4_project::ItemId) {
             color: Label::Blue,
         });
         q.markers.push(Marker {
+            shot_ref: None,
             id: MarkerId(78),
             start: r.tick_of(100),
             duration: r.tick_of(5),

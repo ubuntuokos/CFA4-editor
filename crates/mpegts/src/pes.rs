@@ -8,6 +8,8 @@ pub(crate) struct PesHeader {
     /// Raw 33-bit timestamps.
     pub pts: Option<i64>,
     pub dts: Option<i64>,
+    /// The 16 PES private data bytes (`PES_private_data_flag`), if present.
+    pub private_data: Option<[u8; 16]>,
 }
 
 /// Stream ids whose packets have no optional header (§2.4.3.7).
@@ -19,6 +21,27 @@ pub(crate) fn timestamp(b: &[u8]) -> i64 {
     (((b[0] >> 1) & 7) as i64) << 30 | (b[1] as i64) << 22 | ((b[2] >> 1) as i64) << 15 | (b[3] as i64) << 7 | (b[4] >> 1) as i64
 }
 
+/// The PES private data of an ISO/IEC 13818-1 optional header (`opt` starts after the header
+/// length byte): skip the fields that precede the extension, then read it when flagged.
+fn private_data(opt: &[u8], flags: u8) -> Option<[u8; 16]> {
+    let mut p = 0usize;
+    if flags & 0x80 != 0 {
+        p += 5;
+    }
+    if flags & 0x40 != 0 {
+        p += 5;
+    }
+    for (bit, n) in [(0x20, 6), (0x10, 3), (0x08, 1), (0x04, 1), (0x02, 2)] {
+        if flags & bit != 0 {
+            p += n;
+        }
+    }
+    if flags & 0x01 == 0 || *opt.get(p)? & 0x80 == 0 {
+        return None;
+    }
+    opt.get(p + 1..p + 17)?.try_into().ok()
+}
+
 /// Parse a PES header at the start of `b` (which begins with `00 00 01 stream_id`). `None` when
 /// `b` is too short to hold the whole header or it is malformed.
 pub(crate) fn parse(b: &[u8]) -> Option<PesHeader> {
@@ -26,7 +49,7 @@ pub(crate) fn parse(b: &[u8]) -> Option<PesHeader> {
         return None;
     }
     if plain_stream(b[3]) {
-        return Some(PesHeader { header_len: 6, pts: None, dts: None });
+        return Some(PesHeader { header_len: 6, pts: None, dts: None, private_data: None });
     }
     if b.len() >= 9 && b[6] & 0xC0 == 0x80 {
         // ISO/IEC 13818-1 syntax
@@ -42,7 +65,8 @@ pub(crate) fn parse(b: &[u8]) -> Option<PesHeader> {
                 dts = Some(timestamp(&b[14..19]));
             }
         }
-        return Some(PesHeader { header_len, pts, dts });
+        let private_data = private_data(&b[9..header_len], flags);
+        return Some(PesHeader { header_len, pts, dts, private_data });
     }
     // ISO/IEC 11172-1 syntax: stuffing, STD buffer, timestamps
     let mut p = 6;
@@ -73,7 +97,7 @@ pub(crate) fn parse(b: &[u8]) -> Option<PesHeader> {
         0 if c == 0x0F => p += 1,
         _ => return None,
     }
-    Some(PesHeader { header_len: p, pts, dts })
+    Some(PesHeader { header_len: p, pts, dts, private_data: None })
 }
 
 #[cfg(test)]
@@ -82,6 +106,22 @@ mod tests {
 
     fn ts_bytes(prefix: u8, v: i64) -> [u8; 5] {
         [(prefix << 4) | (((v >> 30) & 7) as u8) << 1 | 1, (v >> 22) as u8, (((v >> 15) & 0x7F) as u8) << 1 | 1, (v >> 7) as u8, ((v & 0x7F) as u8) << 1 | 1]
+    }
+
+    #[test]
+    fn private_data_after_pts() {
+        let mut b = vec![0, 0, 1, 0xFD, 0, 0, 0x80, 0x81, 5 + 17];
+        b.extend(ts_bytes(2, 1000));
+        b.push(0x80);
+        b.extend(0..16u8);
+        b.push(0xAA);
+        let h = parse(&b).unwrap();
+        assert_eq!(h.pts, Some(1000));
+        assert_eq!(h.private_data.map(|d| (d[0], d[15])), Some((0, 15)));
+        // flagged but cut short: no panic, no data
+        let mut c = b[..b.len() - 6].to_vec();
+        c[8] = 5 + 11;
+        assert_eq!(parse(&c).and_then(|h| h.private_data), None);
     }
 
     #[test]

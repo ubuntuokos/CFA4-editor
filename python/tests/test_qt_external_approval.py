@@ -15,7 +15,15 @@ pytest.importorskip("PySide6")
 
 from PySide6 import QtWidgets  # noqa: E402
 
-from cfa4_qt.external_approval_dialog import ExternalApprovalDialog, open_pending_approval, rows, size_text  # noqa: E402
+from cfa4_qt.external_approval_dialog import (  # noqa: E402
+    ExternalApprovalDialog,
+    PlanApprovalDialog,
+    open_pending_approval,
+    open_plan_approval,
+    plan_diff_text,
+    rows,
+    size_text,
+)
 
 INFO: dict[str, Any] = {
     "request_id": "r1",
@@ -155,3 +163,83 @@ def test_open_pending_approval_shows_the_first_waiting_request(app: Any) -> None
     assert dlg is not None and dlg.request_id == "r1"
     assert win.engine.calls == [("external.approval.list", {})]
     assert open_pending_approval(Win(pending=[])) is None
+
+
+PREPARED: dict[str, Any] = {
+    "token": "e1-1",
+    "baseRevision": 4,
+    "diff": {"steps": ["markers.add"], "projectChanged": True},
+}
+
+
+class PlanEngine:
+    def __init__(self, prepared: dict[str, Any] | None = None, fail: str | None = None) -> None:
+        self.prepared = prepared if prepared is not None else PREPARED
+        self.fail = fail
+        self.calls: list[tuple[str, dict[str, Any]]] = []
+
+    def execute(
+        self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None
+    ) -> int:
+        self.calls.append((command, params or {}))
+        if self.fail and command in ("plan.commit", "plan.discard", "plan.prepare"):
+            if on_error:
+                on_error(self.fail)
+            return 0
+        if on_reply:
+            if command == "plan.prepare":
+                on_reply(self.prepared, None)
+            else:
+                on_reply({"token": (params or {}).get("token"), "revision": 5}, None)
+        return 0
+
+
+class PlanWin(QtWidgets.QMainWindow):
+    def __init__(self, engine: PlanEngine | None = None) -> None:
+        super().__init__()
+        self.engine = engine if engine is not None else PlanEngine()
+
+
+def test_plan_diff_text() -> None:
+    assert "markers.add" in plan_diff_text(PREPARED["diff"])
+    assert plan_diff_text({"steps": [], "projectChanged": False})
+    assert plan_diff_text(None)
+
+
+def test_plan_dialog_discard_is_the_default(app: Any) -> None:
+    dlg = PlanApprovalDialog(PlanWin(), PREPARED)
+    assert dlg.discard_btn.isDefault() and not dlg.apply_btn.isDefault()
+    assert dlg.token == "e1-1"
+
+
+def test_plan_dialog_apply_commits_and_discard_discards(app: Any) -> None:
+    win = PlanWin()
+    dlg = PlanApprovalDialog(win, PREPARED)
+    dlg.apply_btn.click()
+    assert dlg.decision == "commit"
+    assert win.engine.calls == [("plan.commit", {"token": "e1-1"})]
+
+    win2 = PlanWin()
+    dlg2 = PlanApprovalDialog(win2, PREPARED)
+    dlg2.discard_btn.click()
+    assert dlg2.decision == "discard"
+    assert win2.engine.calls == [("plan.discard", {"token": "e1-1"})]
+
+
+def test_plan_dialog_revision_conflict_keeps_the_window(app: Any) -> None:
+    win = PlanWin(PlanEngine(fail="PLAN_REVISION_CONFLICT: plan expected revision 4, project is at 5; nothing was changed"))
+    dlg = PlanApprovalDialog(win, PREPARED)
+    dlg.apply_btn.click()
+    assert dlg.decision is None
+    assert "PLAN_REVISION_CONFLICT" not in dlg.note.text() or dlg.note.text()
+    assert dlg.note.text()
+    assert dlg.discard_btn.isEnabled()
+    assert not dlg.apply_btn.isEnabled()
+
+
+def test_open_plan_approval_prepares_then_shows(app: Any) -> None:
+    win = PlanWin()
+    dlg = open_plan_approval(win, [{"id": "markers.add", "params": {"seconds": 1.0}}], 4)
+    assert dlg is not None and dlg.token == "e1-1"
+    assert win.engine.calls[0][0] == "plan.prepare"
+    assert win.engine.calls[0][1]["baseRevision"] == 4

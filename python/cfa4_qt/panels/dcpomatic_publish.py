@@ -5,7 +5,8 @@ DCP-o-matic's own window).
 The window starts with a file chooser, then shows the DCP rows of the Export window in the same
 form layout: the video file (and, for 3D, the right-eye file: DCP-o-matic takes the two eyes as
 two files), the folder the DCP-o-matic film folder is made in and its name, resolution, container,
-content kind, frame rate, an optional subtitle file, and the DCP-o-matic rows
+content kind, frame rate, the sound language (required: without it DCP-o-matic marks the sound
+en-US, plan CFA4-DCPOMATIC-002 K3), an optional subtitle file and its language, and the DCP-o-matic rows
 (:class:`~.dcpomatic_rows.DcpomaticRows`). Make DCP runs the engine's ``dcpomatic.makeDcp`` as a
 background job; its progress and status show here (``jobs.list``), Cancel stops it
 (``jobs.cancel``). The window holds no logic: the engine checks the request and answers.
@@ -13,7 +14,8 @@ background job; its progress and status show here (``jobs.list``), Cancel stops 
 Automation ids: ``publish.dcpomatic`` (the window), ``publish.content``, ``publish.contentBrowse``,
 ``publish.threeD``, ``publish.rightEye``, ``publish.rightEyeBrowse``, ``publish.folder``,
 ``publish.folderBrowse``, ``publish.name``, ``publish.resolution``, ``publish.container``,
-``publish.contentKind``, ``publish.fps``, ``publish.subtitles``, ``publish.subtitlesBrowse``,
+``publish.contentKind``, ``publish.fps``, ``publish.audioLanguage``, ``publish.subtitles``,
+``publish.subtitlesBrowse``, ``publish.subtitleLanguage``,
 ``publish.dcpomatic.*`` (the shared rows), ``publish.progress``, ``publish.status``,
 ``publish.make``, ``publish.cancel``, ``publish.close``.
 """
@@ -43,6 +45,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from .dcpomatic_rows import DcpomaticRows, unavailable_reason
+from .export import DCP_LANGUAGES
 
 RESOLUTIONS = (("2k", N_("2K")), ("4k", N_("4K")))
 # DCP-o-matic 2.18.51's containers (`Container` in crates/dcpomatic): id, label
@@ -115,6 +118,8 @@ class PublishDcpDialog(QDialog):
         self.container = self._combo("publish.container", CONTAINERS)
         self.kind = self._combo("publish.contentKind", KINDS)
         self.fps = self._combo("publish.fps", FPS)
+        self.audio_language = self._language("publish.audioLanguage", tr("Required (RFC 5646 tag, e.g. hu-HU)"))
+        self.subtitle_language = self._language("publish.subtitleLanguage", tr("As the sound (RFC 5646 tag, e.g. en-US)"))
         self.subtitles = QLineEdit(self)
         self.subtitles.setObjectName("publish.subtitles")
         self.subtitles.setPlaceholderText(tr("Optional: .srt, .ssa, .ass or DCP subtitle .xml"))
@@ -134,7 +139,9 @@ class PublishDcpDialog(QDialog):
         form.addRow(tr("DCP container"), self.container)
         form.addRow(tr("Content kind"), self.kind)
         form.addRow(tr("Frame rate"), self.fps)
+        form.addRow(tr("Sound language"), self.audio_language)
         form.addRow(tr("Subtitles"), _row(self.subtitles, subtitles_browse))
+        form.addRow(tr("Subtitle language"), self.subtitle_language)
         self.rows.add_to(form)
         self.form = form
 
@@ -176,6 +183,16 @@ class PublishDcpDialog(QDialog):
         c.setObjectName(name)
         for key, label in choices:
             c.addItem(tr(label), key)
+        return c
+
+    def _language(self, name: str, hint: str) -> QComboBox:
+        c = QComboBox(self)
+        c.setObjectName(name)
+        c.setEditable(True)
+        c.addItems(DCP_LANGUAGES)
+        line = c.lineEdit()
+        if line is not None:
+            line.setPlaceholderText(hint)
         return c
 
     # ----- opening -----
@@ -252,6 +269,9 @@ class PublishDcpDialog(QDialog):
         }
         if self.fps.currentData() is not None:
             p["fps"] = self.fps.currentData()
+        p["audioLanguage"] = self.audio_language.currentText().strip()
+        if self.subtitle_language.currentText().strip():
+            p["subtitleLanguage"] = self.subtitle_language.currentText().strip()
         subtitles = self.subtitles.text().strip()
         if subtitles:
             p["subtitles"] = [os.path.expanduser(subtitles)]
@@ -267,6 +287,9 @@ class PublishDcpDialog(QDialog):
             return
         if self.three_d.isChecked() and not self.right_eye.text().strip():
             self.status.setText(tr("Choose the right-eye file."))
+            return
+        if not p["audioLanguage"]:
+            self.status.setText(tr("Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US)."))
             return
         self.make_button.setEnabled(False)
         self.status.setText(tr("Starting DCP-o-matic…"))

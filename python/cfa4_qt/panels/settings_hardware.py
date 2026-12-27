@@ -32,9 +32,11 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
-from ..hardware_report import WORKLOAD_TITLES, Codecs, Hardware, ReportError, pci_name
+from ..design import scale
+from ..hardware_report import TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, pci_name
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
+from .settings_peer_sharing import peer_sharing_section
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
 from .settings_surfaces import SURFACES_PAGE, SURFACES_TITLE
@@ -184,12 +186,18 @@ def _label(parent: QWidget, text: str, name: str = "", dim: bool = False, bold: 
         label.setObjectName(name)
     style = []
     if dim:
-        style.append(f"color: {theme.current().text_dim}; font-size: 11.5px;")
+        style.append(f"color: {theme.current().text_dim}; font-size: {scale.font_px(11.5)}px;")
     if bold:
         style.append("font-weight: bold;")
     if style:
         label.setStyleSheet(" ".join(style))
     return label
+
+
+def tr_reason(text: str) -> str:
+    """``backend@device: why`` with the reason translated."""
+    head, sep, why = text.partition(": ")
+    return f"{head}: {tr(why)}" if sep else text
 
 
 def _fit(table: QTableWidget) -> None:
@@ -210,6 +218,8 @@ class HardwarePages:
         self.hardware_error = ""
         self.codecs: Codecs | None = None
         self.codecs_error = ""
+        # the routes the running engine chose (perf.stats), None until they arrive
+        self.live: tuple[LiveRoute, ...] | None = None
         self._asked: set[str] = set()
         # the device chosen on each device page, kept across rebuilds
         self.selected: dict[str, str] = {}
@@ -224,6 +234,8 @@ class HardwarePages:
         if page not in (ACCELERATORS_PAGE, DECODING_PAGE) or (page in self._asked and not refresh):
             return
         self._asked.add(page)
+        if page == ACCELERATORS_PAGE:
+            self._load_live()
         method = "hardware.inventory" if page == ACCELERATORS_PAGE else "codecs.capabilities"
         if refresh:
             if page == ACCELERATORS_PAGE:
@@ -237,6 +249,22 @@ class HardwarePages:
             return
         call(method, {"refresh": True} if refresh else {},
              lambda r, _b=None, p=page: self._loaded(p, r), lambda m, p=page: self._failed(p, str(m)))
+
+    def _load_live(self) -> None:
+        """Ask for the routes in use (``perf.stats`` ``route``); an engine without them leaves the table empty."""
+        call = getattr(self.engine, "call", None)
+        if call is None:
+            return
+
+        def got(result: Any, _b: Any = None) -> None:
+            self.live = LiveRoute.parse_all(result)
+            self.changed(ACCELERATORS_PAGE)
+
+        def failed(_m: Any) -> None:
+            self.live = ()
+            self.changed(ACCELERATORS_PAGE)
+
+        call("perf.stats", {}, got, failed)
 
     def _loaded(self, page: str, result: Any) -> None:
         try:
@@ -278,7 +306,7 @@ class HardwarePages:
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(_label(box, tr("Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it."), dim=True))
         col.addWidget(self._refresh_button(box, "settings.accelerators.refresh", ACCELERATORS_PAGE), 0, Qt.AlignmentFlag.AlignLeft)
         if self.system_attention():
@@ -299,6 +327,9 @@ class HardwarePages:
         col.addWidget(DevicePage(box, "settings.accelerators.page", entries, lambda key, dev, parent: self._accelerator_tab(key, dev, parent, hw),
                                  (DETAILS, CAPABILITIES, DRIVERS, DIAGNOSTICS), self.selected.get(ACCELERATORS_PAGE, ""),
                                  lambda i: self.selected.__setitem__(ACCELERATORS_PAGE, i)))
+        sharing = peer_sharing_section(box, hw.peer_sharing)  # CFA4-VRAMSHARE-001 WP-07a
+        if sharing is not None:
+            col.addWidget(sharing)
         return box
 
     def _accelerator_tab(self, key: str, dev: DeviceEntry, parent: QWidget, hw: Hardware) -> QWidget:
@@ -344,6 +375,7 @@ class HardwarePages:
             _read_only(plans)
             _fit(plans)
             col.addWidget(plans)
+            col.addWidget(self._live_routes(box))
             return box
         if key == "drivers":
             box = QWidget(parent)
@@ -356,6 +388,32 @@ class HardwarePages:
             return box
         notes = "\n".join(hw.notes) or tr("Nothing to report.")
         return _label(parent, notes, "settings.accelerators.notes")
+
+    def _live_routes(self, box: QWidget) -> QWidget:
+        """The routes the engine runs now: job, the route that runs first, its fallbacks, what was passed over."""
+        wrap = QWidget(box)
+        col = QVBoxLayout(wrap)
+        col.setContentsMargins(0, scale.px(8), 0, 0)
+        col.addWidget(_label(wrap, tr("Routes in use"), bold=True))
+        live = self.live or ()
+        if not live:
+            col.addWidget(_label(wrap, tr("No job has chosen a route yet.") if self.live is not None else tr("Detecting…"),
+                                 "settings.accelerators.routes.status", dim=True))
+            return wrap
+        table = QTableWidget(len(live), 4, wrap)
+        table.setObjectName("settings.accelerators.routes")
+        table.setHorizontalHeaderLabels([tr("Job"), tr("Runs on"), tr("Then"), tr("Not used")])
+        for row, r in enumerate(live):
+            table.setItem(row, 0, QTableWidgetItem(tr(TASK_TITLES[r.task]) if r.task in TASK_TITLES else r.task))
+            table.setItem(row, 1, QTableWidgetItem(f"{r.backend}@{r.device}" if r.device else r.backend))
+            table.setItem(row, 2, QTableWidgetItem(" → ".join(r.fallbacks) or "—"))
+            skipped = QTableWidgetItem(str(len(r.declined)) if r.declined else "—")
+            skipped.setToolTip("\n".join(tr_reason(d) for d in r.declined))
+            table.setItem(row, 3, skipped)
+        _read_only(table)
+        _fit(table)
+        col.addWidget(table)
+        return wrap
 
     @staticmethod
     def _amd_line(parent: QWidget, d: Any, hw: Hardware) -> QLabel | None:
@@ -388,8 +446,8 @@ class HardwarePages:
     def codecs_section(self, parent: QWidget) -> QWidget:
         box = QWidget(parent)
         col = QVBoxLayout(box)
-        col.setContentsMargins(0, 8, 0, 0)
-        col.setSpacing(8)
+        col.setContentsMargins(0, scale.px(8), 0, 0)
+        col.setSpacing(scale.px(8))
         col.addWidget(_label(box, tr("On this machine"), bold=True))
         col.addWidget(_label(box, tr("Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error."), dim=True))
         col.addWidget(self._refresh_button(box, "settings.codecs.refresh", DECODING_PAGE), 0, Qt.AlignmentFlag.AlignLeft)

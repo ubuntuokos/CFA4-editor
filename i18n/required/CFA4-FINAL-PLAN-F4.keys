@@ -1,0 +1,10 @@
+# Required interface strings of the Review Notes (Tack) panel and its commands (CFA4-FINAL-PLAN F4, W-1).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Review Notes
+Add Review Note
+List Review Notes
+Remove Review Note
+Write a note for this range…
+No review notes. A note belongs to the In/Out range, or to the frame at the playhead.
+Review notes are not saved with the project.
+{note} (changed since the note was made)

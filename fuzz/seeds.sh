@@ -228,9 +228,11 @@ for pf in gbrp yuv420p yuv422p10le; do
 done
 
 # text formats
-mkdir -p "$C/captions" "$C/interchange" "$C/project"
+mkdir -p "$C/captions" "$C/interchange" "$C/project" "$C/usf"
 printf '\x00%s' $'1\n00:00:01,000 --> 00:00:02,500\nHello <i>world</i>\n\n2\n00:00:03,000 --> 00:00:04,000\nSecond\n' >"$C/captions/srt"
 printf '\x01%s' $'WEBVTT\n\nNOTE x\n\n00:01.000 --> 00:02.000 line:0 position:50%\nHi\n' >"$C/captions/vtt"
 printf '\x02%s' $'Scenarist_SCC V1.0\n\n00:00:00:00\t9420 9420 94ae 94ae 9452 9452 97a2 97a2 c8e5 ecec ef80 942c 942c 942f 942f\n' >"$C/captions/scc"
+printf '\x00%s' '<USFSubtitles version="1.0"><styles><style name="S"><fontstyle italic="yes"/></style></styles><subtitles><subtitle start="00:00:01.000" stop="00:00:02.500" style="S"><text>Hello<br/><b>world</b></text></subtitle></subtitles></USFSubtitles>' >"$C/usf/file"
+printf '\x02%s' '<subtitle><text>Hi <i>there</i></text></subtitle>' >"$C/usf/block"
 printf '\x00%s' $'TITLE: seed\nFCM: NON-DROP FRAME\n\n001  AX       V     C        00:00:00:00 00:00:01:00 01:00:00:00 01:00:01:00\n* FROM CLIP NAME: a.mov\n' >"$C/interchange/edl"
 echo "corpus: $(find "$C" -type f | wc -l) files in $C"

@@ -7,6 +7,8 @@ plan/
 .claude/worktrees/
 __pycache__/
 .venv/
+scripts/dev/g1-viewport/target/
+scripts/dev/g1-viewport/html/vendor/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/

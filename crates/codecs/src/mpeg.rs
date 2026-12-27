@@ -46,6 +46,7 @@ enum VKind {
     Mpeg2,
     H264,
     Hevc,
+    Vvc,
 }
 
 /// The presented video: samples in decode order from the first random-access unit.
@@ -134,6 +135,7 @@ fn vkind(c: &Codec) -> Option<VKind> {
         Codec::Mpeg1Video | Codec::Mpeg2Video => Some(VKind::Mpeg2),
         Codec::H264 => Some(VKind::H264),
         Codec::Hevc => Some(VKind::Hevc),
+        Codec::Vvc => Some(VKind::Vvc),
         _ => None,
     }
 }
@@ -200,7 +202,14 @@ fn display_keys(units: &[&Unit], mpeg: bool) -> Vec<i64> {
 /// Presentation order of `keys` (decode order) from sample 0 (a random-access unit): samples
 /// shown before it (leading pictures without their references) are not presented.
 fn presentation(keys: &[i64]) -> (Vec<i64>, Vec<usize>) {
-    let mut idx: Vec<usize> = (0..keys.len()).filter(|&i| keys[i] >= keys[0]).collect();
+    presentation_except(keys, |_| false)
+}
+
+/// [`presentation`], except that a sample shown before the first one is still presented when
+/// `decodable` says it is (a RADL picture of H.266, which needs nothing before the random access
+/// point).
+fn presentation_except(keys: &[i64], decodable: impl Fn(usize) -> bool) -> (Vec<i64>, Vec<usize>) {
+    let mut idx: Vec<usize> = (0..keys.len()).filter(|&i| keys[i] >= keys[0] || decodable(i)).collect();
     idx.sort_by_key(|&i| (keys[i], i));
     let mut pts = vec![0i64; keys.len()];
     for (i, p) in pts.iter_mut().enumerate() {
@@ -270,7 +279,21 @@ impl MpegSource {
                         st.units.iter().position(|u| u.key).ok_or_else(|| CodecError::Decode("no random-access picture in the video stream".into()))?;
                     let sel: Vec<&Unit> = st.units[first_key..].iter().collect();
                     let keys = display_keys(&sel, kind == VKind::Mpeg2);
-                    let (pts, order) = presentation(&keys);
+                    let (pts, order) = if kind == VKind::Vvc {
+                        // leading pictures that are not RASL (RADL) are decodable from the first random access point
+                        let rasl = |i: usize| {
+                            file.read_unit(&src.bytes, vi, first_key + i)
+                                .map(|u| {
+                                    cfa4_bitstream::annexb_nals(&u)
+                                        .iter()
+                                        .any(|n| cfa4_vvc::NalHeader::parse(n).is_ok_and(|h| h.nal_type == cfa4_vvc::NalType::Rasl))
+                                })
+                                .unwrap_or(true)
+                        };
+                        presentation_except(&keys, |i| !rasl(i))
+                    } else {
+                        presentation(&keys)
+                    };
                     // timeline origin: the PTS of the first presented picture
                     origin = order.first().and_then(|&i| sel[i].pts).or_else(|| sel.iter().filter_map(|u| u.pts).min());
                     let rate_from_pts = {
@@ -448,6 +471,29 @@ impl MpegSource {
                 pixel_format = crate::video::mpeg2_pixel_format(&info, fo);
                 rate = info.frame_rate.map(|(n, d)| FrameRate::new(n as i64, d as i64));
                 seq_header = Some(header);
+            }
+            VKind::Vvc => {
+                // decode up to the first frame for size, colour and pixel format
+                let mut dec = crate::vvc::annexb_decoder()?;
+                let mut frame = None;
+                for i in 0..v.units.len().min(32) {
+                    if let Some(f) = dec.decode(&self.read_unit(v, i)?, i as i64)?.into_iter().next() {
+                        frame = Some(f.frame);
+                        break;
+                    }
+                }
+                let frame = frame.or_else(|| dec.flush().into_iter().next().map(|f| f.frame)).ok_or_else(|| CodecError::Decode("no picture decoded".into()))?;
+                width = frame.width;
+                height = frame.height;
+                par = frame.par;
+                color = frame.color;
+                codec = "H.266/VVC (external decoder)".into();
+                rate = None;
+                pixel_format = match &frame.data {
+                    cfa4_frame::PixelData::Yuv8 { chroma, .. } => format!("YUV {} 8-bit", chroma_name(*chroma)),
+                    cfa4_frame::PixelData::Yuv16 { chroma, bits, .. } => format!("YUV {} {bits}-bit", chroma_name(*chroma)),
+                    _ => String::new(),
+                };
             }
             VKind::H264 | VKind::Hevc => {
                 // LCEVC: its own elementary stream (stream_type 0x36, not decoded), or T.35 SEI in
@@ -927,6 +973,7 @@ impl VideoSamples for MpegVideo<'_> {
             VKind::Mpeg2 => Box::new(Mpeg2Decoder::new(self.v.header.clone())),
             VKind::H264 => crate::lcevc::LcevcDecoder::wrap(Box::new(H264Decoder::annexb()), self.src.lcevc),
             VKind::Hevc => crate::lcevc::LcevcDecoder::wrap(Box::new(HevcDecoder::annexb()), self.src.lcevc),
+            VKind::Vvc => crate::vvc::annexb_decoder()?,
         })
     }
 }
