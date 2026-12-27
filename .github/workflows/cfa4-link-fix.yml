@@ -12,7 +12,7 @@ permissions:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,6 +21,8 @@ jobs:
       - name: Apply, commit and delete the one-off files
         run: |
           set -euo pipefail
+          grep -qx 'import re' scripts/ci/oneoff_link_fix.py || sed -i '3i import re' scripts/ci/oneoff_link_fix.py
+          grep -qx 'import re' scripts/ci/oneoff_link_fix.py
           python3 scripts/ci/oneoff_link_fix.py
           PYTHONPATH=python python3 -m cfa4_devtools.spec_graph --write
           git rm -q scripts/ci/oneoff_link_fix.py .github/workflows/cfa4-link-fix.yml
