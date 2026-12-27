@@ -69,8 +69,11 @@ def rows(info: dict[str, Any]) -> list[tuple[str, str]]:
 
 
 class ExternalApprovalDialog(QDialog):
+    HUMAN_ONLY_DIALOG = True
+
     def __init__(self, win: Any, info: dict[str, Any], parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        self.setProperty("cfa4_human_only_dialog", True)
         self.win = win
         self.info = info
         self.request_id = str(info.get("request_id") or "")
@@ -86,6 +89,12 @@ class ExternalApprovalDialog(QDialog):
             text.setWordWrap(True)
             form.addRow(label + ":", text)
         root.addLayout(form)
+
+        self.scope_note = QLabel(
+            tr("Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.")
+        )
+        self.scope_note.setWordWrap(True)
+        root.addWidget(self.scope_note)
 
         self.note = QLabel("")
         self.note.setWordWrap(True)

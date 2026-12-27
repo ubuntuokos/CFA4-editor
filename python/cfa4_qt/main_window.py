@@ -411,6 +411,7 @@ class MainWindow(QMainWindow):
         self.live_studio: StudioWorkspace | None = None
         self.credits_refresh: CreditsRefreshDialog | None = None
         self.credits_fit: CreditsFitDialog | None = None
+        self.external_approval: Any = None
         # the monitor that keyboard commands with a `target` act on (the focused panel, as egui)
         self.active_monitor = "program"
         self._closing = False
@@ -2606,19 +2607,6 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(f"{name}{dirty} — CFA4")
 
     # ----- commands -----
-    def human_execute(self, command: str, params: dict[str, Any] | None = None) -> None:
-        """GUI user-gesture path for ``human_only`` commands (ADR 0017)."""
-        execute_human = getattr(self.engine, "execute_human", None)
-        if not callable(execute_human):
-            self._command_failed(command, "HUMAN_ONLY_REFUSED: the engine has no GUI gesture path", params or {})
-            return
-        execute_human(
-            command,
-            params or {},
-            on_reply=lambda r, _b, c=command: self._command_done(c, r),
-            on_error=lambda m, c=command, p=params or {}: self._command_failed(c, m, p),
-        )
-
     def execute(self, command: str, params: dict[str, Any] | None = None) -> None:
         """Run an engine command; errors go to the status bar and the Events panel."""
         if command == "playhead.set" and self.monitor.playing:
@@ -2888,6 +2876,39 @@ class MainWindow(QMainWindow):
             mon.open_manage_guides()
             return {"dialog": "manageGuides"}
         raise ValueError(f"unknown guide command `{cid}`")
+
+    def human_execute(
+        self,
+        command: str,
+        params: dict[str, Any],
+        on_reply: Any = None,
+        on_error: Any = None,
+    ) -> None:
+        """ADR 0017 GUI-only path for ``human_only`` commands: only callable from a real user
+        gesture of a confirmation dialog (never while the control channel is dispatching)."""
+        ctrl = getattr(self, "control", None)
+        if ctrl is not None and (getattr(ctrl, "_dispatching", False) or (ctrl.input_gate is not None and ctrl.input_gate.own > 0)):
+            msg = f"HUMAN_ONLY_REFUSED: `{command}` cannot run from the control channel"
+            if callable(on_error):
+                on_error(msg)
+            return
+
+        def done(result: Any, blob: bytes | None = None) -> None:
+            self.schedule_refresh()
+            if callable(on_reply):
+                on_reply(result, blob)
+
+        self.engine.human_execute(command, params, on_reply=done, on_error=on_error)
+
+    def open_pending_external_approval(self) -> Any:
+        """Opens the first waiting external request in ExternalApprovalDialog (one window at a time)."""
+        if self.external_approval is not None and self.external_approval.isVisible():
+            self.external_approval.raise_()
+            self.external_approval.activateWindow()
+            return self.external_approval
+        from .external_approval_dialog import open_pending_approval
+
+        return open_pending_approval(self)
 
     def invoke(self, cid: str) -> None:
         if self.ui_command(cid):

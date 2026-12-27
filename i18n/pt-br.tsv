@@ -7035,3 +7035,4 @@
 	3-D Camera	Câmera 3D
 	Field of View	Campo de visão
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Câmera 3D: segue o caminho 3D real da câmera, para que cenas com profundidade e câmera em movimento fiquem naturais. Precisa de uma câmera que realmente se mova; caso contrário, usa o Subspace Warp.
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Escopo da proteção: bloqueia chamadas de agentes e do canal de controle, mas não outro processo em execução como o mesmo usuário do sistema operacional.

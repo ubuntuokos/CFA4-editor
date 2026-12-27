@@ -1,0 +1,2 @@
+# ADR 0017 §7 protection-scope notice shown in human-only approval dialogs
+Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.

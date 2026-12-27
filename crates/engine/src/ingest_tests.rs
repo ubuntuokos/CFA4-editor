@@ -169,8 +169,8 @@ fn recover_quarantine_and_release_keep_the_reasons() {
     let r = result(s.execute("ingest.quarantine", json!({"id": id, "reason": "suspect tail"})).unwrap());
     assert_eq!(r["state"], "Quarantined");
     assert!(s.execute("ingest.recover", json!({"id": id})).is_err(), "a quarantined recording is not recovered directly");
-    assert!(s.execute_human("ingest.release", json!({"id": id})).is_err(), "release needs a reason too");
-    let r = result(s.execute_human("ingest.release", json!({"id": id, "reason": "checked by the editor"})).unwrap());
+    assert!(s.execute_human_from_gui("ingest.release", json!({"id": id})).is_err(), "release needs a reason too");
+    let r = result(s.execute_human_from_gui("ingest.release", json!({"id": id, "reason": "checked by the editor"})).unwrap());
     assert_eq!(r["state"], "Recoverable");
     assert_eq!(
         r["notes"],
@@ -236,7 +236,7 @@ fn release_is_human_only_and_the_shared_entry_point_changes_nothing() {
     let list = s.execute("command.list", json!({})).unwrap();
     assert!(list.as_array().unwrap().iter().any(|c| c["id"] == "ingest.release" && c["humanOnly"] == true));
 
-    let r = result(s.execute_human("ingest.release", json!({"id": id, "reason": "checked by the editor"})).unwrap());
+    let r = result(s.execute_human_from_gui("ingest.release", json!({"id": id, "reason": "checked by the editor"})).unwrap());
     assert_eq!(r["state"], "Recoverable");
 }
 
