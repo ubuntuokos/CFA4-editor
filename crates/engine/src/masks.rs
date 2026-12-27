@@ -97,7 +97,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "masks.add",
             "Create Mask",
-            r#"{"clip":id?,"effect":index|id?="opacity","transition":id?,"shape":"ellipse"|"polygon"|"rectangle"|"bezier","path":[[x,y]…]|{vertices}?,"center":[x,y]?,"size":[w,h]?,"cornerRadius":px?}"#,
+            r#"{"clip":id?,"effect":index|id?="opacity","transition":id?,"shape":"ellipse"|"polygon"|"rectangle"|"bezier","path":[[x,y]…]|{vertices}?,"center":[x,y]?,"size":[w,h]?,"cornerRadius":px?,"feather":px?}"#,
             add,
         ),
         spec("masks.setSource", "Set Mask Source", r#"{"clip":id?,"effect":index|id?,"mask":n?,"source":"path"|{"object":id}}"#, set_source),
@@ -293,11 +293,12 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(id) = target_transition(s, p)? {
         let (w, h) = s.active_sequence().map_or((1920.0, 1080.0), |q| (f64::from(q.settings.width), f64::from(q.settings.height)));
         let path = new_path(p, w, h)?;
-        return add_to_transition(s, id, path);
+        return add_to_transition(s, id, path, p);
     }
     let clip = target_clip(s, p)?;
     let (w, h) = source_size(s, clip);
     let path = new_path(p, w, h)?;
+    let feather = f64_p(p, "feather");
     let eff = p.get("effect").cloned();
     let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
     let (ei, mi, name) = s.edit("Create Mask", move |pr, st| {
@@ -313,6 +314,7 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
         }
         let name = next_mask_name(&e.masks);
         e.masks.push(Mask::new(name.clone(), path));
+        apply_optional_feather(e.masks.last_mut(), feather);
         let mi = e.masks.len() - 1;
         st.selected_mask = Some(MaskSel { clip, effect: ei, mask: mi });
         st.selected_transition_mask = None;
@@ -322,6 +324,15 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"clip": clip.0, "effect": ei, "mask": mi, "name": name}))
 }
 
+/// Optional `feather` on `masks.add`: omitted keeps the default 10 px softening.
+fn apply_optional_feather(mask: Option<&mut Mask>, feather: Option<f64>) {
+    let Some(m) = mask else { return };
+    let Some(v) = feather else { return };
+    if let Some(prm) = m.param_mut("feather") {
+        prm.set_at(Tick::ZERO, ParamValue::Float(v.max(0.0)));
+    }
+}
+
 /// `Mask (n)` after the highest numbered mask of the effect.
 fn next_mask_name(masks: &[Mask]) -> String {
     let n = masks.iter().filter_map(|m| m.name.strip_prefix("Mask (")?.strip_suffix(')')?.parse::<usize>().ok()).max().unwrap_or(0) + 1;
@@ -329,8 +340,9 @@ fn next_mask_name(masks: &[Mask]) -> String {
 }
 
 /// `masks.add` on a transition (F10-C20a): only a video transition takes masks.
-fn add_to_transition(s: &mut Session, id: TransitionId, path: MaskPath) -> Result<Value> {
+fn add_to_transition(s: &mut Session, id: TransitionId, path: MaskPath, p: &Value) -> Result<Value> {
     let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
+    let feather = f64_p(p, "feather");
     let (mi, name) = s.edit("Create Mask", move |pr, st| {
         let q = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
         let x = transition_mut(q, id).ok_or_else(|| bad("masks.add", format!("no transition {}", id.0)))?;
@@ -339,6 +351,7 @@ fn add_to_transition(s: &mut Session, id: TransitionId, path: MaskPath) -> Resul
         }
         let name = next_mask_name(&x.effect.masks);
         x.effect.masks.push(Mask::new(name.clone(), path));
+        apply_optional_feather(x.effect.masks.last_mut(), feather);
         let mi = x.effect.masks.len() - 1;
         st.selected_transition_mask = Some(TransitionMaskSel { transition: id, mask: mi });
         st.selected_mask = None;

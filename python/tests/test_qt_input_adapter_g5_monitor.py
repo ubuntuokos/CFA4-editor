@@ -146,18 +146,54 @@ def test_g5_synthesized_mouse_does_not_place_a_second_mask_point(app: QtWidgets.
     view.deleteLater()
 
 
-def test_g5_mask_commit_does_not_invent_pressure_in_the_engine_path(app: QtWidgets.QApplication) -> None:
+def test_g5_reported_pressure_changes_committed_feather(app: QtWidgets.QApplication) -> None:
     view, overlay, sent = _view(app)
     device = _pen(pressure=True)
     for x, y in ((40, 50), (80, 50), (80, 90)):
-        QtWidgets.QApplication.sendEvent(view, _tablet(device, QtCore.QEvent.Type.TabletPress, x, y, 0.6))
+        QtWidgets.QApplication.sendEvent(view, _tablet(device, QtCore.QEvent.Type.TabletPress, x, y, 0.5))
         QtWidgets.QApplication.sendEvent(view, _tablet(device, QtCore.QEvent.Type.TabletRelease, x, y, 0.0))
     overlay.commit_pen()
     assert sent and sent[0][0] == "masks.add"
+    assert sent[0][1]["feather"] == pytest.approx(5.0)  # 10 px default × (1 − 0.5)
     vertices = sent[0][1]["path"]["vertices"]
     assert all("pressure" not in v for v in vertices)
     view.close()
     view.deleteLater()
+
+
+def test_g5_missing_pressure_leaves_default_feather(app: QtWidgets.QApplication) -> None:
+    view, overlay, sent = _view(app)
+    device = _pen(pressure=False)
+    for x, y in ((40, 50), (80, 50), (80, 90)):
+        QtWidgets.QApplication.sendEvent(view, _tablet(device, QtCore.QEvent.Type.TabletPress, x, y, 0.9))
+        QtWidgets.QApplication.sendEvent(view, _tablet(device, QtCore.QEvent.Type.TabletRelease, x, y, 0.0))
+    overlay.commit_pen()
+    assert sent and sent[0][0] == "masks.add"
+    assert "feather" not in sent[0][1]
+    view.close()
+    view.deleteLater()
+
+
+def test_g5_mouse_mask_pen_leaves_default_feather(app: QtWidgets.QApplication) -> None:
+    view, overlay, sent = _view(app)
+    for x, y in ((40, 50), (80, 50), (80, 90)):
+        QTest.mousePress(view, QtCore.Qt.MouseButton.LeftButton, pos=QtCore.QPoint(x, y))
+        QTest.mouseRelease(view, QtCore.Qt.MouseButton.LeftButton, pos=QtCore.QPoint(x, y))
+    overlay.commit_pen()
+    assert sent and sent[0][0] == "masks.add"
+    assert "feather" not in sent[0][1]
+    view.close()
+    view.deleteLater()
+
+
+def test_g5_feather_from_pressures_rule() -> None:
+    from cfa4_qt.panels.program_overlay import feather_from_pressures
+
+    assert feather_from_pressures([None, None]) is None
+    assert feather_from_pressures([]) is None
+    assert feather_from_pressures([1.0]) == pytest.approx(0.0)
+    assert feather_from_pressures([0.0]) == pytest.approx(10.0)
+    assert feather_from_pressures([0.25, 0.75]) == pytest.approx(5.0)
 
 
 def test_synthetic_mouse_helper_still_detects_qt_names() -> None:

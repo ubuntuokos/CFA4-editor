@@ -52,6 +52,22 @@ fn masked_effect_applies_only_inside_the_mask() {
 }
 
 #[test]
+fn masks_add_without_feather_keeps_the_default_softening() {
+    let (mut s, clip) = demo();
+    s.execute("masks.add", json!({"clip": clip.0, "shape": "ellipse"})).unwrap();
+    let list = s.execute("masks.list", json!({})).unwrap();
+    assert_eq!(list["masks"][0]["feather"], 10.0);
+}
+
+#[test]
+fn masks_add_optional_feather_sets_the_existing_field() {
+    let (mut s, clip) = demo();
+    s.execute("masks.add", json!({"clip": clip.0, "shape": "ellipse", "feather": 4.0})).unwrap();
+    let list = s.execute("masks.list", json!({})).unwrap();
+    assert_eq!(list["masks"][0]["feather"], 4.0);
+}
+
+#[test]
 fn opacity_mask_cuts_out_the_clip() {
     let (mut s, clip) = demo();
     // V1 only: an opacity mask leaves black outside
