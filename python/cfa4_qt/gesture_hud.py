@@ -9,6 +9,10 @@ selection the engine hands back to the Media Browser's own selection model.
 
 MG8: the object under the pointer can be a keyframe (Effect Controls lane, a track automation
 key, a clip's Volume key); the engine works out its time.
+
+G5 (CFA4-INPUT-ADAPTER-001): the layer observes ``QTabletEvent`` through the existing
+``tablet_input`` sample path. Pen strokes are not gestures: the event is left for the widget,
+and Qt's mouse fallback stays available. Missing pressure is reported, never invented.
 """
 
 from __future__ import annotations
@@ -39,6 +43,7 @@ from PySide6.QtGui import (
     QNativeGestureEvent,
     QPainter,
     QPen,
+    QTabletEvent,
     QTouchEvent,
     QWheelEvent,
     QWindow,
@@ -66,6 +71,7 @@ from PySide6.QtWidgets import (
 
 from .i18n import N_, TR, tr
 from .design import content_panels as CP
+from .tablet_input import TabletSample, is_synthetic_mouse, sample_from_mouse, sample_from_qt_tablet_event
 
 # Errors the engine names in the HUD frame (English source; shown translated).
 # MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
@@ -632,6 +638,18 @@ NATIVE_GESTURE_IDS = ("native.pinch.in", "native.pinch.out", "native.rotate.left
 # G3: a touchpad is not always listed as a device; a gesture that arrived proves it
 seen_native_gesture = False
 
+# G5: a tablet may appear only after the pen first touches it (Wayland); an event proves it
+seen_tablet = False
+seen_tablet_pressure = False
+
+_TABLET_KINDS = frozenset(
+    {
+        QInputDevice.DeviceType.Stylus,
+        QInputDevice.DeviceType.Airbrush,
+        QInputDevice.DeviceType.Puck,
+    }
+)
+
 
 def gesture_capabilities() -> tuple[bool, bool]:
     """(touch screen, touchpad gestures) as Qt reports them; nothing is assumed."""
@@ -640,6 +658,33 @@ def gesture_capabilities() -> tuple[bool, bool]:
         QInputDevice.DeviceType.TouchScreen in kinds,
         seen_native_gesture or QInputDevice.DeviceType.TouchPad in kinds,
     )
+
+
+def tablet_capabilities() -> tuple[bool, bool]:
+    """(tablet present, pressure reported) as Qt reports them.
+
+    A missing tablet or a tablet that does not report pressure stays false. Pressure is
+    never filled in from a mouse or from a default of 0 or 1 (G5, plan 8.2).
+    """
+    present = seen_tablet
+    pressure = seen_tablet_pressure
+    try:
+        devices = list(QInputDevice.devices())
+    except Exception:  # a failing Qt list must not crash the settings page (R2.1)
+        devices = []
+    for device in devices:
+        try:
+            kind = device.type()
+            has_pressure = device.hasCapability(QInputDevice.Capability.Pressure)
+        except Exception:
+            continue
+        if kind in _TABLET_KINDS or has_pressure:
+            present = True
+            if has_pressure:
+                pressure = True
+    if not present:
+        return False, False
+    return True, pressure
 
 
 def _permille(value: float) -> int:
@@ -728,6 +773,8 @@ class GestureLayer(QObject):
         self._last_chain: list[QWidget] = []
         self._gesture: TouchSum | None = None  # G3: the running touchpad gesture
         self._fingers: TouchFingers | None = None  # G3: the running touch screen sequence
+        self._last_tablet: TabletSample | None = None  # G5: last validated pen sample
+        self._last_mouse: TabletSample | None = None  # G5: mouse fallback, never measured pressure
         window.installEventFilter(self)
         app = QApplication.instance()
         if app is not None:
@@ -829,6 +876,32 @@ class GestureLayer(QObject):
             }
         )
 
+    def last_tablet_sample(self) -> TabletSample | None:
+        return self._last_tablet
+
+    def last_mouse_sample(self) -> TabletSample | None:
+        return self._last_mouse
+
+    def _tablet(self, event: QTabletEvent) -> None:
+        """Collect a pen sample. The event stays unaccepted so the widget and Qt's mouse fallback keep it."""
+        global seen_tablet, seen_tablet_pressure
+        sample = sample_from_qt_tablet_event(event)
+        if sample is None:
+            return
+        seen_tablet = True
+        if sample.pressure is not None:
+            seen_tablet_pressure = True
+        self._last_tablet = sample
+
+    def _mouse_fallback(self, event: QMouseEvent) -> None:
+        """A real mouse never carries measured pressure; a synthesized pen-mouse is ignored."""
+        if is_synthetic_mouse(event.source()):
+            return
+        pos = event.position()
+        sample = sample_from_mouse(pos.x(), pos.y(), event.timestamp())
+        if sample is not None:
+            self._last_mouse = sample
+
     def _cancel_timeline_drag(self, reason: str) -> None:
         """IA-04 / IA-05: the Timeline owns drag cancel; this layer only forwards the gesture."""
         window = getattr(self, "_window", None)
@@ -847,6 +920,16 @@ class GestureLayer(QObject):
         if watched is window and event.type() == QEvent.Type.Resize:
             hud.setGeometry(window.rect())
             return False
+        # G5: observe tablet pressure even when gestures are off; never take the event
+        if isinstance(event, QTabletEvent):
+            self._tablet(event)
+            return False
+        if isinstance(event, QMouseEvent) and event.type() in (
+            QEvent.Type.MouseButtonPress,
+            QEvent.Type.MouseMove,
+            QEvent.Type.MouseButtonRelease,
+        ):
+            self._mouse_fallback(event)
         if watched is window and event.type() == QEvent.Type.WindowActivate:
             # MG6: arming and new combinations made while the window was inactive (Preferences)
             # reach the layer when it is active again, not only at start

@@ -7026,3 +7026,7 @@ export.summary	Low	düşük
 	3-D Camera	3D Kamera
 	Field of View	Görüş alanı
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D Kamera: kameranın gerçek 3D yolunu izler; böylece derinlikli ve hareketli kamerayla çekilmiş sahneler doğal kalır. Gerçekten hareket eden bir kamera gerekir; aksi halde Subspace Warp kullanılır.
+	Tablet: detected	Tablet: algılandı
+	Tablet: not detected	Tablet: algılanmadı
+	Tablet pressure: reported	Kalem basıncı: bildirildi
+	Tablet pressure: not reported	Kalem basıncı: bildirilmedi
