@@ -24,12 +24,13 @@ Without an audio device the sound is still fetched at the playing pace, for the 
 
 from __future__ import annotations
 
+import functools
 import json
 import math
 import os
 from collections import deque
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 from PySide6.QtCore import QElapsedTimer, QEvent, QMimeData, QPointF, QRect, QRectF, QSettings, Qt, QTimer, Signal
 from PySide6.QtGui import (
@@ -37,13 +38,16 @@ from PySide6.QtGui import (
     QActionGroup,
     QColor,
     QDrag,
+    QFocusEvent,
     QGuiApplication,
     QImage,
+    QInputMethodEvent,
     QKeyEvent,
     QMouseEvent,
     QPainter,
     QPaintEvent,
     QPen,
+    QResizeEvent,
     QWheelEvent,
 )
 
@@ -53,6 +57,7 @@ except ImportError:  # pragma: no cover - a PySide6 without the OpenGL widgets k
     QOpenGLWidget = None  # type: ignore[assignment, misc]
 from PySide6.QtWidgets import (
     QApplication,
+    QBoxLayout,
     QDialog,
     QHBoxLayout,
     QLabel,
@@ -66,10 +71,13 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..audio_mapping import layout, spread
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..safe_areas import ST2046_ACTION_AREA, ST2046_TITLE_AREA, area_rect
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks
+from . import assist
 from .guides import AddGuideDialog, GuideLayer, ManageGuidesDialog, SaveGuidesDialog
 from .monitor_view import (
     CHANNELS,
@@ -91,6 +99,7 @@ from .smart_cut import SmartCutDialog
 from .time_bar import ScrubBar
 from .timeline_media import TimelineMedia
 from .transport import ACCENT, PROGRAM_BUTTONS, SOURCE_BUTTONS, TransportBar, TransportDef, icon_color, transport_icon
+from ..design import content_panels as CP
 
 try:  # QtMultimedia is optional: without it playback is silent
     from PySide6.QtMultimedia import QAudio, QAudioFormat, QAudioSink, QMediaDevices
@@ -153,8 +162,8 @@ def shuttle_sounds(speed: float) -> bool:
     return SHUTTLE_SOUND[0] <= speed <= SHUTTLE_SOUND[1]
 
 
-GREEN = QColor(0x4C, 0xC0, 0x5A)
-YELLOW = QColor(0xF0, 0xC8, 0x40)
+GREEN = QColor(CP.MONITOR_GREEN)
+YELLOW = QColor(CP.MONITOR_YELLOW)
 
 
 def ticks_per_frame_from_fps(fps: Any) -> int:
@@ -169,7 +178,7 @@ def ticks_per_frame_from_fps(fps: Any) -> int:
 
 
 GRID_CELL = 8.0  # the Transparency Grid's squares (px) and its two grays (upstream #3233)
-GRID_LIGHT, GRID_DARK = QColor(0xFF, 0xFF, 0xFF), QColor(0xCC, 0xCC, 0xCC)
+GRID_LIGHT, GRID_DARK = QColor(CP.GRID_LIGHT), QColor(CP.GRID_DARK)
 MAX_GRID_SQUARES = 4096
 
 
@@ -268,6 +277,14 @@ class PlaybackMeter:
         return self.shown, self.dropped
 
 
+def insert_action(menu: QMenu, before: QAction | None, action: QAction) -> None:
+    """``QWidget.insertAction``; no ``before``: at the end (Qt's own null-pointer case)."""
+    if before is None:
+        menu.addAction(action)
+    else:
+        menu.insertAction(before, action)
+
+
 def monitor_gl_wanted() -> bool:
     """``CFA4_QT_MONITOR_GL=1``: the monitors draw through OpenGL (qt-parity 5.5, step 1 of
     docs/plans/CFA4-QT6-FINISH-001.md Q3), each frame uploaded as a texture straight from the
@@ -325,13 +342,23 @@ class PresentStats:
         return {"path": path, "frames": self.count, "meanMs": round(mean, 3), "maxMs": round(self.max_ms, 3)}
 
 
-class _FrameViewBase:
+if TYPE_CHECKING:
+    _ViewBase = QWidget  # what the mixin is mixed into, for the type checker only
+else:
+    _ViewBase = object
+
+
+class _FrameViewBase(_ViewBase):
     """The picture: fitted or magnified and panned, with the display mode, safe margins and the
     dropped-frame light drawn over it. Shared by :class:`FrameView` (raster) and
     :class:`GLFrameView` (OpenGL); a plain mixin, as PySide6 cannot derive one class from two Qt
     widget classes."""
 
     present_path = "raster"
+    if TYPE_CHECKING:  # each concrete view declares its own signals
+        view_changed: Signal
+        guides_changed: Signal
+        drag_out: Signal
 
     def __init__(self, name: str = "program", mv: MonitorView | None = None, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -340,6 +367,7 @@ class _FrameViewBase:
         self.view_name = name
         self.mv = mv or MonitorView()
         self.image: QImage | None = None  # as the engine rendered it
+        self.assist_info: dict[str, Any] | None = None  # the frame's assist views (false-color legend)
         self.shown: QImage | None = None  # in the display mode
         self.full = (0, 0)  # the frame's own size (pixels)
         self.par = 1.0
@@ -349,11 +377,11 @@ class _FrameViewBase:
         self._pan_from: QPointF | None = None
         self._press: QPointF | None = None
         self.overlay: Any = None  # the Program monitor's on-monitor editing (program_overlay)
-        self.guides = GuideLayer(self, self.guides_changed.emit)
+        self.guides = GuideLayer(cast("FrameView", self), self.guides_changed.emit)
         self._guide_cursor = False
         self.setMouseTracking(True)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        self.setMinimumSize(160, 90)
+        self.setMinimumSize(scale.px(160), scale.px(90))
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
 
     def set_image(self, image: QImage | None, message: str = "", full: tuple[int, int] | None = None, par: float | None = None) -> None:
@@ -537,7 +565,7 @@ class _FrameViewBase:
             self.overlay.modifiers_changed(e.modifiers())
         super().keyReleaseEvent(e)
 
-    def inputMethodEvent(self, e) -> None:
+    def inputMethodEvent(self, e: QInputMethodEvent) -> None:
         """An input method's finished text (Chinese, Japanese, Korean) goes into the text being
         edited on the monitor."""
         if self.overlay is not None and self.overlay.graphics.edit is not None:
@@ -569,7 +597,7 @@ class _FrameViewBase:
             if self.mv.transparency_grid and self.mv.display == "composite" and img.hasAlphaChannel():
                 paint_transparency_grid(p, pic, QRectF(self.rect()))
             else:
-                p.fillRect(pic, QColor("#000000"))
+                p.fillRect(pic, QColor(CP.BLACK))
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             p.drawImage(pic, img)
             self.present.add(clock.nsecsElapsed() / 1e6)
@@ -577,19 +605,26 @@ class _FrameViewBase:
                 for f, alpha in ((0.9, 120), (0.8, 90)):
                     r = QRectF(0, 0, pic.width() * f, pic.height() * f)
                     r.moveCenter(pic.center())
-                    p.setPen(QPen(QColor(255, 255, 255, alpha), 1.0))
+                    p.setPen(QPen(QColor(*CP.WHITE_RGB, alpha), 1.0))
                     p.drawRect(r)
                 c = pic.center()
-                p.setPen(QPen(QColor(255, 255, 255, 120), 1.0))
+                p.setPen(QPen(QColor(*CP.SAFE_MARGIN_CENTRE), 1.0))
                 p.drawLine(QPointF(c.x() - 8, c.y()), QPointF(c.x() + 8, c.y()))
                 p.drawLine(QPointF(c.x(), c.y() - 8), QPointF(c.x(), c.y() + 8))
+            if self.mv.st2046_safe:
+                for f, alpha in ((ST2046_ACTION_AREA, 120), (ST2046_TITLE_AREA, 90)):
+                    x0, y0, x1, y1 = area_rect(pic.width(), pic.height(), f)
+                    p.setPen(QPen(QColor(*CP.WHITE_RGB, alpha), 1.0))
+                    p.drawRect(QRectF(pic.left() + x0, pic.top() + y0, x1 - x0, y1 - y0))
             self._paint_social_zone(p, pic)
+            if self.assist_info is not None:
+                assist.paint_legend(p, QRectF(self.rect()), self.assist_info)
             if self.mv.display != "composite":
                 label = tr(dict(DISPLAYS).get(self.mv.display, ""))
-                p.setPen(QColor(0x8C, 0x8C, 0x8C))
-                f = p.font()
-                f.setPixelSize(11)
-                p.setFont(f)
+                p.setPen(QColor(CP.DIM_GREY))
+                font = p.font()
+                font.setPixelSize(scale.font_px(11))
+                p.setFont(font)
                 p.drawText(QRectF(0, 6, self.width() - 8, 16), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop, label)
         if self.overlay is not None and img is not None and not img.isNull():
             self.overlay.paint(p)
@@ -621,7 +656,7 @@ class _FrameViewBase:
         safe = self.social_zone_rect()
         if safe is None:
             return
-        shade = QColor(0, 0, 0, 110)
+        shade = QColor(*CP.PICTURE_SHADE)
         for r in (
             QRectF(QPointF(pic.left(), pic.top()), QPointF(pic.right(), safe.top())),
             QRectF(QPointF(pic.left(), safe.bottom()), QPointF(pic.right(), pic.bottom())),
@@ -629,13 +664,13 @@ class _FrameViewBase:
             QRectF(QPointF(safe.right(), safe.top()), QPointF(pic.right(), safe.bottom())),
         ):
             p.fillRect(r, shade)
-        p.setPen(QPen(QColor(255, 255, 255, 150), 1.0))
+        p.setPen(QPen(QColor(*CP.SOCIAL_OUTLINE), 1.0))
         p.drawRect(safe)
         label = next((lab for k, lab, _i in SOCIAL_ZONES if k == self.mv.social_zone), "")
         f = p.font()
-        f.setPixelSize(10)
+        f.setPixelSize(scale.font_px(10))
         p.setFont(f)
-        p.setPen(QColor(255, 255, 255, 170))
+        p.setPen(QColor(*CP.SOCIAL_LABEL))
         p.drawText(safe.adjusted(4, 4, -4, -4), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, label)
 
 
@@ -654,7 +689,7 @@ class FrameView(_FrameViewBase, QWidget):
 
 if QOpenGLWidget is not None:
 
-    class GLFrameView(_FrameViewBase, QOpenGLWidget):  # type: ignore[misc, valid-type]
+    class GLFrameView(_FrameViewBase, QOpenGLWidget):
         """The monitor's picture drawn through OpenGL: the frame (a QImage over the engine's
         shared-memory slot) goes up as a texture and is scaled on the GPU; the overlays are the
         same QPainter drawing as the raster view's."""
@@ -691,7 +726,7 @@ class TimecodeField(QLineEdit):
     def __init__(self, name: str, parent: QWidget | None = None) -> None:
         super().__init__("00:00:00:00", parent)
         self.setObjectName(f"{name}.timecode")
-        self.setFixedWidth(110)
+        self.setFixedWidth(scale.px(110))
         self.setFrame(False)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)  # never the window's first focus
         self._restyle()
@@ -700,7 +735,7 @@ class TimecodeField(QLineEdit):
 
     def _restyle(self) -> None:
         c = theme.current().timecode
-        sheet = f"QLineEdit {{ color: {c}; background: transparent; border: none; font-family: monospace; font-size: 14px; }}"
+        sheet = f"QLineEdit {{ color: {c}; background: transparent; border: none; font-family: monospace; font-size: {scale.font_px(14)}px; }}"
         if self.styleSheet() != sheet:  # setting it changes the palette again
             self.setStyleSheet(sheet)
 
@@ -730,11 +765,11 @@ class TimecodeField(QLineEdit):
             return
         super().keyPressEvent(e)
 
-    def focusInEvent(self, e) -> None:
+    def focusInEvent(self, e: QFocusEvent) -> None:
         super().focusInEvent(e)
         QTimer.singleShot(0, self.selectAll)
 
-    def focusOutEvent(self, e) -> None:
+    def focusOutEvent(self, e: QFocusEvent) -> None:
         super().focusOutEvent(e)
         self.setText(self.shown_text)
 
@@ -767,12 +802,15 @@ class Monitor(QWidget):
         self._frame_busy = False
         self._frame_wanted: int | None = None
         self._shown: tuple[Any, ...] | None = None
+        self._lut_lost = False  # the missing monitoring LUT was reported
         # Settings ▸ Playback ▸ Draft decoding, read when playback starts
         self.draft_decode = False
         # Preferences ▸ Audio Hardware ▸ Headphone monitor: the `audio.render` monitor field, or None for speakers
         self.headphone_monitor: dict[str, Any] | None = None
         # the Object View's solo / mute (monitor.objects), heard on the headphones only (B-08)
         self.object_mix: dict[str, Any] | None = None
+        # a control surface's shuttle ring asked for silent shuttling (spec §4)
+        self.surface_shuttle_mute = False
         self.view = new_frame_view(self.target, self.mv, self)
         self.view.view_changed.connect(self._view_changed)
         self.view.guides_changed.connect(self._guides_changed)
@@ -781,7 +819,7 @@ class Monitor(QWidget):
         self.scrub = ScrubBar(self.target, self)
         self.scrub.seek.connect(self.seek)
         self.scrub.set_marks.connect(self._drag_marks)
-        self.scrub.range_drag_started.connect(lambda: self.playing and self.stop())
+        self.scrub.range_drag_started.connect(self._stop_if_playing)
         self.scrub.edges_need_marks = self.target == "program"  # egui: Program handles only where marked
         self.timecode = TimecodeField(self.target, self)
         self.timecode.submitted.connect(self._typed_time)
@@ -809,8 +847,8 @@ class Monitor(QWidget):
 
         controls = QHBoxLayout()
         self.controls = controls
-        controls.setContentsMargins(10, 2, 10, 0)
-        controls.setSpacing(6)
+        controls.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), 0)
+        controls.setSpacing(scale.px(6))
         controls.addWidget(self.timecode)
         controls.addWidget(self.zoom_button)
         controls.addStretch(1)
@@ -826,7 +864,7 @@ class Monitor(QWidget):
         self.buttons = self.transport.buttons
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(2)
+        layout.setSpacing(scale.px(2))
         layout.addWidget(self.view, 1)
         layout.addLayout(controls)
         layout.addWidget(self.scrub)
@@ -886,7 +924,7 @@ class Monitor(QWidget):
         self._restyle()
 
     def _restyle(self) -> None:
-        sheet = f"QLabel {{ color: {theme.current().text_dim}; font-family: monospace; font-size: 14px; }}"
+        sheet = f"QLabel {{ color: {theme.current().text_dim}; font-family: monospace; font-size: {scale.font_px(14)}px; }}"
         if self.duration_label.styleSheet() != sheet:
             self.duration_label.setStyleSheet(sheet)
         self.wrench.setIcon(transport_icon("wrench", icon_color(self)))
@@ -970,6 +1008,12 @@ class Monitor(QWidget):
         self.view.refresh_display()
         if request:
             self.request_frame()
+
+    def _display_toggler(self, key: str) -> Callable[[bool], None]:
+        def triggered(on: bool) -> None:
+            self.set_view(display=key if on else "composite")
+
+        return triggered
 
     def set_view(self, **changes: Any) -> None:
         for name, value in changes.items():
@@ -1085,6 +1129,15 @@ class Monitor(QWidget):
             a.setChecked(self.mv.display == key)
             a.triggered.connect(lambda _c=False, k=key: self.set_view(display=k))
 
+        if self.target == "program":
+            assist.build_menu(
+                m.addMenu(tr("Monitor Assist")),
+                f"{self.target}.settings.assist",
+                self.engine,
+                lambda: self.mv.assist,
+                lambda a: self.set_view(assist=a),
+            )
+            m.addSeparator()
         display("composite", "Composite Video", m)
         channels = m.addMenu(tr("RGBA Channels"))
         for key, label in DISPLAYS[1:]:
@@ -1116,6 +1169,7 @@ class Monitor(QWidget):
             toggle("snapInProgramMonitor", N_("Snap in Program Monitor"), "snap")
         m.addSeparator()
         toggle("safeMargins", N_("Safe Margins"), "safe_margins")
+        toggle("st2046SafeAreas", N_("ST 2046-1 Safe Areas"), "st2046_safe")
         toggle("transparencyGrid", N_("Transparency Grid"), "transparency_grid")
         toggle("showTransport", N_("Show Transport Controls"), "show_transport")
         toggle("loop", N_("Loop") if self.target == "program" else N_("Loop marked range"), "looping")
@@ -1250,7 +1304,9 @@ class Monitor(QWidget):
         width, height = self.view.wanted_size()
         scale = self.mv.scale(self.playing)
         draft = self.draft_frames(scale)
-        key = (t, self.revision, width, height, scale, self.mv.display, self.content_key(), draft, self.grid_on())
+        assist_on = self.target == "program" and self.mv.display == "composite" and assist.is_active(self.mv.assist)
+        views = json.dumps(self.mv.assist, sort_keys=True) if assist_on else ""
+        key = (t, self.revision, width, height, scale, self.mv.display, self.content_key(), draft, views, self.grid_on())
         self._frame_wanted = None
         if key == self._shown:
             return
@@ -1262,13 +1318,15 @@ class Monitor(QWidget):
             params["alpha"] = True  # the frame's own alpha, not the opaque monitor picture
         if draft:
             params["draft"] = True
+        if assist_on:
+            params["assist"] = self.mv.assist
         if self.engine.frames.enabled:
             # through shared memory, one ring per monitor: no copy per frame (qt-parity 5.5)
             params["shm"] = self.target
         self.engine.call(
             "frame.render",
             params,
-            on_reply=lambda r, b, k=key: self._on_frame(k, r, b),
+            on_reply=functools.partial(self._on_frame, key),
             on_error=self._on_frame_error,
         )
 
@@ -1298,7 +1356,13 @@ class Monitor(QWidget):
             self.headphone_monitor = headphone_monitor_params(got)
 
         for key in keys:
-            self.engine.execute("prefs.get", {"key": f"audioHardware.{key}"}, on_reply=lambda r, _b, k=key: one(k, r), on_error=lambda _m, k=key: one(k, None))
+            def reply(r: Any, _b: Any, k: str = key) -> None:
+                one(k, r)
+
+            def failed(_m: str, k: str = key) -> None:
+                one(k, None)
+
+            self.engine.execute("prefs.get", {"key": f"audioHardware.{key}"}, on_reply=reply, on_error=failed)
 
     def grid_on(self) -> bool:
         """Transparency Grid on the composite picture: the frame comes with its alpha."""
@@ -1331,6 +1395,12 @@ class Monitor(QWidget):
             offline = result.get("offline") or []
             full = (int(result.get("fullW") or 0), int(result.get("fullH") or 0))
             par = result.get("pixelAspect")
+            info = result.get("assist")
+            self.view.assist_info = info if isinstance(info, dict) else None
+            lost = self.view.assist_info is not None and self.view.assist_info.get("lutMissing") is True
+            if lost and not self._lut_lost:
+                self.message.emit(tr("The monitoring LUT is no longer in the project."))
+            self._lut_lost = lost
             self.view.set_image(image, tr("Media offline") if offline else "", full, float(par) if isinstance(par, (int, float)) else None)
             self._shown = key
             if self.playing and self._shows(self.playhead):
@@ -1342,7 +1412,7 @@ class Monitor(QWidget):
         self.view.set_image(None, message)
         self._pump_frame()
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.request_frame()
 
@@ -1463,6 +1533,10 @@ class Monitor(QWidget):
         if self._automation_pass:  # writes the pass's fader moves (also on a loop or a speed change)
             self._automation_pass = False
             self.command.emit("mixer.recordStop", {"time": int(self.playhead)})
+
+    def _stop_if_playing(self) -> None:
+        if self.playing:
+            self.stop()
 
     def stop(self, notify: bool = True) -> None:
         if not self.playing:
@@ -1800,10 +1874,12 @@ class ProgramMonitor(Monitor):
         # the Multi-Camera view: the angle grid left of the program (egui's monitor.rs)
         self.grid = MulticamGrid(engine, self)
         lay = self.layout()
+        if not isinstance(lay, QBoxLayout):  # a programming error: Monitor lays itself out in a QVBoxLayout
+            raise TypeError("ProgramMonitor: the monitor has no box layout")
         lay.removeWidget(self.view)
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(4)
+        row.setSpacing(scale.px(4))
         row.addWidget(self.grid, 1)
         # Comparison View: the reference frame left of the current one, with its bar (egui's
         # compare_bar: the reference timecode, previous / next frame, Set to the playhead)
@@ -1811,12 +1887,12 @@ class ProgramMonitor(Monitor):
         self.compare_box.setObjectName("program.compare")
         cb = QVBoxLayout(self.compare_box)
         cb.setContentsMargins(0, 0, 0, 0)
-        cb.setSpacing(2)
+        cb.setSpacing(scale.px(2))
         self.ref_view = FrameView("program.compare", MonitorView(), self.compare_box)
         self.ref_view.setObjectName("program.compare.reference")
         cb.addWidget(self.ref_view, 1)
         bar = QHBoxLayout()
-        bar.setContentsMargins(4, 0, 4, 0)
+        bar.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.compare_label = QLabel("", self.compare_box)
         self.compare_label.setObjectName("program.compare.label")
         bar.addWidget(self.compare_label)
@@ -1962,14 +2038,14 @@ class ProgramMonitor(Monitor):
         mc.setCheckable(True)
         mc.setChecked(bool(self.mv.multicam))
         mc.triggered.connect(lambda on: self.set_view(multicam=bool(on)))
-        m.insertAction(first, mc)
+        insert_action(m, first, mc)
         for key, label in PROGRAM_DISPLAYS:
             a = QAction(tr(label), m)
             a.setObjectName(f"program.settings.display.{key}")
             a.setCheckable(True)
             a.setChecked(self.comparing())
-            a.triggered.connect(lambda on, k=key: self.set_view(display=k if on else "composite"))
-            m.insertAction(first, a)
+            a.triggered.connect(self._display_toggler(key))
+            insert_action(m, first, a)
         for a in m.actions():
             if a.objectName() == "program.settings.display.composite" and self.mv.multicam:
                 a.setChecked(False)
@@ -2016,7 +2092,7 @@ class ProgramMonitor(Monitor):
         self._content_changed()
         self.trim.set_sequence(seq, revision)
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.trim.setGeometry(self.rect())
 
@@ -2104,7 +2180,7 @@ class SourceMonitor(Monitor):
         self.kdm_button = QPushButton(tr("KDM required"), self)
         self.kdm_button.setObjectName("source.kdmRequired")
         self.kdm_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.kdm_button.setStyleSheet("QPushButton { background: #5C1016; color: white; padding: 3px 10px; }")
+        self.kdm_button.setStyleSheet(f"QPushButton {{ background: {CP.KDM_BUTTON_BG}; color: {CP.WHITE}; padding: 3px 10px; }}")
         self.kdm_button.clicked.connect(lambda: self.run.emit("dcp.loadKdm", {}))
         if isinstance(layout, QVBoxLayout):
             layout.insertWidget(0, self.kdm_button)
@@ -2187,8 +2263,9 @@ class SourceMonitor(Monitor):
         if not isinstance(sel, dict):
             return None
         start, dur = sel.get("start"), sel.get("duration")
-        ok = all(isinstance(v, int) and not isinstance(v, bool) for v in (start, dur))
-        return (int(start), int(dur)) if ok and int(dur) > 0 and int(start) >= 0 else None
+        if not (isinstance(start, int) and not isinstance(start, bool) and isinstance(dur, int) and not isinstance(dur, bool)):
+            return None
+        return (start, dur) if dur > 0 and start >= 0 else None
 
     def source_payload(self, video: bool, audio: bool) -> dict[str, Any] | None:
         src = self.source or {}
@@ -2294,7 +2371,7 @@ class SourceDragButton(QToolButton):
         self.setAutoRaise(True)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setCursor(Qt.CursorShape.OpenHandCursor)
-        self.setFixedSize(30 if video and audio else 22, 22)
+        self.setFixedSize(scale.px(30) if video and audio else scale.px(22), scale.px(22))
         self._press: QPointF | None = None
 
     def paintEvent(self, e: QPaintEvent) -> None:
@@ -2332,13 +2409,13 @@ class WaveformView(QWidget):
     """The Source clip's audio waveform (egui's ``monitor_view::waveform``): In / Out shading,
     the playhead; a click or a sideways drag scrubs, a downward drag lifts the marked audio."""
 
-    COLOR = QColor(0x4F, 0xC3, 0x7A)
+    COLOR = QColor(CP.WAVEFORM_GREEN)
 
     def __init__(self, monitor: SourceMonitor) -> None:
         super().__init__(monitor)
         self.monitor = monitor
         self.setObjectName("source.waveform")
-        self.setMinimumHeight(40)
+        self.setMinimumHeight(scale.px(40))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self._press: QPointF | None = None
 
@@ -2372,9 +2449,9 @@ class WaveformView(QWidget):
         start, end = self.span()
         if mark_in is not None or mark_out is not None:
             a, b = self.x_of(mark_in if mark_in is not None else start), self.x_of(mark_out if mark_out is not None else end)
-            p.fillRect(QRectF(a, 0, max(0.0, b - a), h), QColor(255, 255, 255, 14))
+            p.fillRect(QRectF(a, 0, max(0.0, b - a), h), QColor(*CP.WAVEFORM_RANGE_SHADE))
         mid = h / 2
-        p.setPen(QPen(QColor(255, 255, 255, 30), 1))
+        p.setPen(QPen(QColor(*CP.WAVEFORM_MID_LINE), 1))
         p.drawLine(QPointF(0, mid), QPointF(w, mid))
         self.monitor.media.begin_paint()
         peaks = self.peaks()
@@ -2391,9 +2468,9 @@ class WaveformView(QWidget):
         else:
             p.setPen(T.c("text_dim"))
             p.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, tr("(no audio)") if peaks is not None else tr("Generating waveform…"))
-        x = self.x_of(self.monitor.playhead)
+        head_x = self.x_of(self.monitor.playhead)
         p.setPen(QPen(T.c("playhead"), 1))
-        p.drawLine(QPointF(x, 0), QPointF(x, h))
+        p.drawLine(QPointF(head_x, 0), QPointF(head_x, h))
         p.end()
 
     def mousePressEvent(self, e: QMouseEvent) -> None:

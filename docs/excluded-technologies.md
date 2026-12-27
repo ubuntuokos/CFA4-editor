@@ -1,6 +1,6 @@
 # A CFA4-ben kizárt technológiák nyilvántartása
 
-Terv: [CFA4-EXCLUSION-REGISTER-001](plans/CFA4-EXCLUSION-REGISTER-001.md) (FINAL 1.2, a tulajdonos
+Terv: [CFA4-EXCLUSION-REGISTER-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-EXCLUSION-REGISTER-001.md) (FINAL 1.2, a tulajdonos
 jóváhagyta 2026-11-29-én). Szabály: [`AGENTS.md`](../AGENTS.md) R5.5 és R5.6, részletesen a
 [`docs/rules/platform.md`](rules/platform.md) „Conditionally excluded technologies: the performance gate”
 pontja (CFA4-RULE-PERF-GATE-001).
@@ -107,8 +107,8 @@ A „Kapu” oszlop értéke: `igen`, `nem` vagy `tulajdonosi döntés kell`. Ha
 
 ## Tulajdonosi döntések a besorolásokról
 
-A besorolásokról szóló tulajdonosi döntések: [CFA4-EXCLUSION-REGISTER-001, „Döntések a 7 nyitott besorolásról”](plans/CFA4-EXCLUSION-REGISTER-001.md)
-(EX-042, EX-049, EX-050, EX-057, EX-058) és [„Döntések a 8 bites Python-videókönyvtárakról”](plans/CFA4-EXCLUSION-REGISTER-001.md)
+A besorolásokról szóló tulajdonosi döntések: [CFA4-EXCLUSION-REGISTER-001, „Döntések a 7 nyitott besorolásról”](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-EXCLUSION-REGISTER-001.md)
+(EX-042, EX-049, EX-050, EX-057, EX-058) és [„Döntések a 8 bites Python-videókönyvtárakról”](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-EXCLUSION-REGISTER-001.md)
 (EX-045, EX-046, EX-059), mindkettő 2026-11-29.
 
 Tulajdonosi döntéshez kötött:

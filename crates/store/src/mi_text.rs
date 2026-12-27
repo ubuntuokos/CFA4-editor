@@ -6,8 +6,9 @@
 //!   recogniser `AI_GENERATED`: the class travels with every hit and a machine line is never
 //!   shown as verified. An active or retired generation is never written (AC-09).
 //! * [`MiText::search`] finds the lines of the **active** generations that contain every word
-//!   (`simple` text-search configuration: no stemming, because one film mixes languages). The
-//!   Hungarian lexical layer (`unaccent`, `pg_trgm`) comes after the F0.7 measurement.
+//!   (`mi.hu` text-search configuration: `simple` behind `unaccent`, so accents do not matter; no
+//!   stemming, because one film mixes languages; `simple` when the extension is missing). Trigram
+//!   and dictionary variants (V1–V3) come only with the F0.7 measurement.
 //!
 //! Every value from a caller is checked before it reaches SQL.
 
@@ -161,7 +162,7 @@ impl MiText {
                  JOIN mi.segment s ON s.id = t.segment_id \
                  JOIN mi.index_generation g ON g.asset_id = s.asset_id AND g.generation = s.generation AND g.state = 'active' \
                  JOIN mi.asset a ON a.id = s.asset_id \
-                 WHERE t.tsv @@ plainto_tsquery('simple', $1) AND ($2::text IS NULL OR a.last_path = $2) \
+                 WHERE t.tsv @@ plainto_tsquery(COALESCE((SELECT c.oid::regconfig FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu'), 'simple'::regconfig), $1) AND ($2::text IS NULL OR a.last_path = $2) \
                  ORDER BY a.last_path NULLS LAST, s.start_tick, s.id LIMIT $3",
                 &[&text, &path, &limit],
             )

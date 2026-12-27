@@ -383,6 +383,60 @@ struct Index {
     /// Presentation index of each decoding index (`usize::MAX`: never shown).
     rank_of: Vec<usize>,
     sps: cfa4_vvc::Sps,
+    /// Some picture header may carry `ph_pic_output_flag` ([`cfa4_vvc::poc::PictureOrder::output_uncertain`]):
+    /// which pictures are output is only known from decoding.
+    output_uncertain: bool,
+}
+
+/// The largest file decoded once at open to learn which pictures are output (see
+/// [`Index::apply_decoder_output`]); a larger one is taken as showing every picture.
+const MAX_PROBE_BYTES: u64 = 512 << 20;
+
+impl Index {
+    fn set_order(&mut self, by_rank: Vec<usize>) {
+        let mut rank_of = vec![usize::MAX; self.units.len()];
+        for (rank, &i) in by_rank.iter().enumerate() {
+            if let Some(r) = rank_of.get_mut(i) {
+                *r = rank;
+            }
+        }
+        self.by_rank = by_rank;
+        self.rank_of = rank_of;
+    }
+
+    /// A picture whose picture header says `ph_pic_output_flag` = 0 is decoded but not output, and
+    /// the flag sits behind the tool-dependent fields of the picture header, which are not parsed
+    /// here. A stream that may use it (its PPS sets `pps_output_flag_present_flag`) is therefore
+    /// decoded once, in decoding order, and the pictures the decoder outputs are the ones shown.
+    /// Gives up, leaving the order as it was, when the file is large or the decoder fails.
+    fn apply_decoder_output(&mut self, reader: &dyn cfa4_media::reader::ByteReader, helper: &Path) {
+        if !self.output_uncertain || reader.len() > MAX_PROBE_BYTES {
+            return;
+        }
+        let Ok(mut dec) = ExternalDecoder::new(PROTOCOL, helper, 0) else { return };
+        let mut shown = vec![false; self.units.len()];
+        let mut mark = |frames: Vec<DecodedFrame>| {
+            for f in frames {
+                if let Some(s) = usize::try_from(f.pts).ok().and_then(|i| shown.get_mut(i)) {
+                    *s = true;
+                }
+            }
+        };
+        for (i, u) in self.units.iter().enumerate() {
+            let Some(len) = usize::try_from(u.end - u.start).ok() else { return };
+            let Ok(bytes) = cfa4_media::reader::read_range(reader, u.start, len) else { return };
+            match dec.decode(&bytes, i as i64) {
+                Ok(frames) => mark(frames),
+                Err(_) => return,
+            }
+        }
+        mark(dec.flush());
+        let by_rank: Vec<usize> = self.by_rank.iter().copied().filter(|&i| shown.get(i).copied().unwrap_or(false)).collect();
+        // a decoder that shows nothing is not believed
+        if !by_rank.is_empty() {
+            self.set_order(by_rank);
+        }
+    }
 }
 
 fn build_index(reader: &dyn cfa4_media::reader::ByteReader) -> Result<Index> {
@@ -422,13 +476,10 @@ fn build_index(reader: &dyn cfa4_media::reader::ByteReader) -> Result<Index> {
     let sps = sps.ok_or_else(|| CodecError::Container("VVC: no sequence parameter set".into()))?;
     let aus: Vec<cfa4_vvc::AccessUnit<'_>> = ranges.iter().map(|&(a, b)| cfa4_vvc::AccessUnit { nals: head_refs.get(a..b).unwrap_or(&[]).to_vec() }).collect();
     let by_rank = cfa4_vvc::poc::presentation_order(&aus).unwrap_or_else(|| (0..units.len()).collect());
-    let mut rank_of = vec![usize::MAX; units.len()];
-    for (rank, &i) in by_rank.iter().enumerate() {
-        if let Some(r) = rank_of.get_mut(i) {
-            *r = rank;
-        }
-    }
-    Ok(Index { units, by_rank, rank_of, sps })
+    let output_uncertain = cfa4_vvc::poc::picture_orders(&aus).iter().flatten().any(|o| o.output_uncertain);
+    let mut index = Index { units, by_rank: Vec::new(), rank_of: Vec::new(), sps, output_uncertain };
+    index.set_order(by_rank);
+    Ok(index)
 }
 
 /// A raw VVC Annex B file (`.266`, `.vvc`, `.bit`) decoded through the helper. Annex B carries no
@@ -459,7 +510,8 @@ fn profile_name(idc: u8) -> String {
 
 impl VvcAnnexBSource {
     pub fn open(name: &str, reader: SharedReader, helper: PathBuf) -> Result<Self> {
-        let index = build_index(&*reader)?;
+        let mut index = build_index(&*reader)?;
+        index.apply_decoder_output(&*reader, &helper);
         let sps = index.sps.clone();
         let (width, height) = sps.cropped_size().ok_or_else(|| CodecError::Container("VVC: conformance window larger than the picture".into()))?;
         let rate = cfa4_time::FrameRate::FPS_24;

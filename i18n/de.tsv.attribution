@@ -1,0 +1,8 @@
+asset:        de.tsv
+title:        German interface translation catalog
+author:       CFA4 contributors
+source:       original work (owner statement, 2026-12-23: written by the project itself)
+license:      GPL-3.0-or-later
+license-file: LICENSE
+added:        2026-12-23 by ubuntuokos (sidecar; the catalog predates it)
+notes:        Clean-room German interface translations (6277 entries), written from the plain meaning of the English labels; no proprietary localisation resource was consulted or copied.

@@ -5,7 +5,7 @@
 //! `PLAYLIST/00000.mpls`: one play item over the clip, chapter marks.
 
 use crate::bits::W;
-use crate::{AudioSpec, BdSpec};
+use crate::{AudioSpec, BdSpec, SubtitleSpec};
 
 /// All 64 user operation mask bits clear: nothing is prohibited.
 fn uo_mask(w: &mut W) {
@@ -35,6 +35,13 @@ fn audio_attributes(w: &mut W, a: &AudioSpec) {
     w.u8(0x81);
     w.u8((a.layout as u8) << 4 | a.rate as u8);
     w.bytes(&a.language);
+    w.end8(at);
+}
+
+fn subtitle_attributes(w: &mut W, g: &SubtitleSpec) {
+    let at = w.begin8();
+    w.u8(0x90);
+    w.bytes(&g.language);
     w.end8(at);
 }
 
@@ -75,7 +82,7 @@ pub(crate) fn playlist(spec: &BdSpec, start: i64, end: i64, marks: &[i64]) -> Ve
     // STN table
     let stn = w.begin16();
     w.u16(0);
-    for n in [1u8, spec.audio.len() as u8, 0, 0, 0, 0, 0] {
+    for n in [1u8, spec.audio.len() as u8, spec.subtitles.len() as u8, 0, 0, 0, 0] {
         w.u8(n);
     }
     w.zeros(5);
@@ -84,6 +91,10 @@ pub(crate) fn playlist(spec: &BdSpec, start: i64, end: i64, marks: &[i64]) -> Ve
     for (k, a) in spec.audio.iter().enumerate() {
         entry(&mut w, crate::AUDIO_PID + k as u16);
         audio_attributes(&mut w, a);
+    }
+    for (k, g) in spec.subtitles.iter().enumerate() {
+        entry(&mut w, crate::GRAPHICS_PID + k as u16);
+        subtitle_attributes(&mut w, g);
     }
     w.end16(stn);
     w.end16(item);

@@ -132,6 +132,101 @@ class ExternalApprovalDialog(QDialog):
         self.human("external.approval.decide", {"requestId": self.request_id, "decision": decision}, done, failed)
 
 
+def plan_diff_text(diff: Any) -> str:
+    """The prepared plan's diff as plain lines for the window (a pure function of the engine answer)."""
+    if not isinstance(diff, dict):
+        return tr("No changes")
+    steps = diff.get("steps")
+    changed = bool(diff.get("projectChanged"))
+    lines: list[str] = []
+    if isinstance(steps, list):
+        lines.extend(str(s) for s in steps if isinstance(s, str) and s)
+    if not changed:
+        lines.append(tr("No changes"))
+    return "\n".join(lines) if lines else tr("No changes")
+
+
+class PlanApprovalDialog(QDialog):
+    """Shows a prepared E1 plan (`plan.prepare`) and lets the person Apply (`plan.commit`) or Discard."""
+
+    def __init__(self, win: Any, prepared: dict[str, Any], parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.win = win
+        self.prepared = prepared
+        self.token = str(prepared.get("token") or "")
+        self.setWindowTitle(tr("Apply this edit plan?"))
+        self.setModal(True)
+        self.resize(520, 320)
+        self.decision: str | None = None
+
+        root = QVBoxLayout(self)
+        form = QFormLayout()
+        form.addRow(tr("Plan token") + ":", QLabel(self.token))
+        form.addRow(tr("Base revision") + ":", QLabel(str(prepared.get("baseRevision") or prepared.get("base_revision") or "")))
+        diff = QLabel(plan_diff_text(prepared.get("diff")))
+        diff.setWordWrap(True)
+        form.addRow(tr("Changes") + ":", diff)
+        root.addLayout(form)
+
+        self.note = QLabel("")
+        self.note.setWordWrap(True)
+        root.addWidget(self.note)
+
+        box = QDialogButtonBox()
+        self.apply_btn = QPushButton(tr("Apply"))
+        self.discard_btn = QPushButton(tr("Discard"))
+        box.addButton(self.apply_btn, QDialogButtonBox.ButtonRole.AcceptRole)
+        box.addButton(self.discard_btn, QDialogButtonBox.ButtonRole.RejectRole)
+        root.addWidget(box)
+        self.apply_btn.setAutoDefault(False)
+        self.apply_btn.setDefault(False)
+        self.discard_btn.setAutoDefault(True)
+        self.discard_btn.setDefault(True)
+        self.discard_btn.setFocus()
+        self.apply_btn.clicked.connect(lambda _c=False: self._decide("commit"))
+        self.discard_btn.clicked.connect(lambda _c=False: self._decide("discard"))
+
+    def _decide(self, decision: str) -> None:
+        self.apply_btn.setEnabled(False)
+        self.discard_btn.setEnabled(False)
+        command = "plan.commit" if decision == "commit" else "plan.discard"
+
+        def done(_result: Any, _blob: bytes | None = None) -> None:
+            self.decision = decision
+            self.accept() if decision == "commit" else self.reject()
+
+        def failed(message: str) -> None:
+            self.discard_btn.setEnabled(True)
+            if "PLAN_REVISION_CONFLICT" in message:
+                self.note.setText(tr("The project changed; this plan was not applied."))
+                self.apply_btn.setEnabled(False)
+            else:
+                self.apply_btn.setEnabled(True)
+                self.note.setText(message)
+
+        self.win.engine.execute(command, {"token": self.token}, on_reply=done, on_error=failed)
+
+
+def open_plan_approval(win: Any, plan: list[Any], base_revision: int) -> PlanApprovalDialog | None:
+    """Runs ``plan.prepare`` and shows the Apply / Discard window. Discard is the default."""
+    shown: list[PlanApprovalDialog] = []
+
+    def done(result: Any, _blob: bytes | None) -> None:
+        if isinstance(result, dict) and result.get("token"):
+            dlg = PlanApprovalDialog(win, result, win)
+            win.plan_approval = dlg
+            shown.append(dlg)
+            dlg.open()
+
+    win.engine.execute(
+        "plan.prepare",
+        {"plan": plan, "baseRevision": base_revision},
+        on_reply=done,
+        on_error=lambda _m: None,
+    )
+    return shown[0] if shown else None
+
+
 def open_pending_approval(win: Any) -> ExternalApprovalDialog | None:
     """Reads ``external.approval.list`` and shows the first waiting request (one window at a time)."""
     shown: list[ExternalApprovalDialog] = []

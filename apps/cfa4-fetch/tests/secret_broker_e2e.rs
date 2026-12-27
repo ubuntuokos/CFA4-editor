@@ -181,7 +181,7 @@ fn run_cfa4_fetch(req: &Request, socket_path: &Path) -> (i32, String, String) {
     let bin = env!("CARGO_BIN_EXE_cfa4-fetch");
     let body = serde_json::to_vec(req).expect("serialize req");
     let mut child = Command::new(bin)
-        .args(["--unprotected", "--tag", "sb-e2e"])
+        .args(["--tag", "sb-e2e"])
         .env("CFA4_SECRET_BROKER_SOCKET", socket_path)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -240,10 +240,12 @@ fn cfa4_fetch_binary_enforces_d5_no_secret_store_locked_and_zero_leakage() {
     let ev: Event = serde_json::from_str(stdout.trim()).expect("parse not_found event");
     assert!(matches!(ev, Event::Error { code: Some(ref c), .. } if c == "not_found"), "ev={ev:?}");
 
-    // Case 4: Real lease succeeds via SCM_RIGHTS memfd, network fails on example.invalid,
-    // and stdout/stderr NEVER leak the canary secret!
+    // Case 4: Real lease succeeds via SCM_RIGHTS memfd, then strict Landlock confinement runs
+    // (no --unprotected bypass; DP-5 forbids --unprotected on external requests). Network fails on
+    // example.invalid (exit 1), or on kernels without Landlock confinement fails closed (exit 3);
+    // in either case stdout/stderr NEVER leak the canary secret!
     let (code, stdout, stderr) = run_cfa4_fetch(&base_req("provider/demo/token"), &broker.socket_path);
-    assert_eq!(code, 1, "expected network failure after lease, got {code}: stdout={stdout} stderr={stderr}");
+    assert!(code == 1 || code == 3, "expected network failure (1) or fail-closed confinement (3) after lease, got {code}: stdout={stdout} stderr={stderr}");
     assert!(!stdout.contains(canary), "stdout leaked secret: {stdout}");
     assert!(!stderr.contains(canary), "stderr leaked secret: {stderr}");
 }

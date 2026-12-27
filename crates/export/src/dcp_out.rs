@@ -330,6 +330,18 @@ pub(crate) fn validate(s: &ExportSettings) -> Result<()> {
     if s.dcp_subtitles && dcp_subtitle_language(s).is_none_or(str::is_empty) {
         return Err(ExportError::Unsupported("DCP subtitles need a language: set the subtitle or the package language".into()));
     }
+    match dcp_extra_subtitle_languages(s) {
+        None => {
+            return Err(ExportError::Unsupported(format!(
+                "DCP extra subtitle languages {:?}: each is an RFC 5646 tag such as en-US or hu-HU, different from the others and from the subtitle language, at most {MAX_DCP_EXTRA_SUBTITLES}",
+                s.dcp_extra_subtitle_languages
+            )));
+        }
+        Some(extra) if !extra.is_empty() && !s.dcp_subtitles => {
+            return Err(ExportError::Unsupported("DCP extra subtitle languages need the DCP subtitles to be on".into()));
+        }
+        Some(_) => {}
+    }
     crate::dcp_iab::validate(s)
 }
 
@@ -347,6 +359,29 @@ pub fn dcp_subtitle_language(s: &ExportSettings) -> Option<&str> {
         "" => dcp_language(s),
         tag => Some(tag),
     }
+}
+
+/// The most extra subtitle languages ([`ExportSettings::dcp_extra_subtitle_languages`]) of a DCP.
+pub const MAX_DCP_EXTRA_SUBTITLES: usize = 15;
+
+/// The extra subtitle languages of a DCP (ISDCF-13): the trimmed RFC 5646 tags of
+/// [`ExportSettings::dcp_extra_subtitle_languages`], empty entries left out; `None` when one is
+/// malformed, repeats another (case-insensitive) or the primary subtitle language, or there are
+/// more than [`MAX_DCP_EXTRA_SUBTITLES`].
+pub fn dcp_extra_subtitle_languages(s: &ExportSettings) -> Option<Vec<&str>> {
+    let primary = dcp_subtitle_language(s).unwrap_or_default();
+    let mut out: Vec<&str> = Vec::new();
+    for tag in &s.dcp_extra_subtitle_languages {
+        let tag = rfc5646(tag)?;
+        if tag.is_empty() {
+            continue;
+        }
+        if tag.eq_ignore_ascii_case(primary) || out.iter().any(|t| t.eq_ignore_ascii_case(tag)) {
+            return None;
+        }
+        out.push(tag);
+    }
+    (out.len() <= MAX_DCP_EXTRA_SUBTITLES).then_some(out)
 }
 
 /// `Some("")` for an empty `tag`, the trimmed tag when it has the RFC 5646 shape, else `None`.
@@ -742,6 +777,9 @@ pub(crate) struct DcpSetup<'a> {
     pub active: (u32, u32),
     /// The subtitles (#938), timed from the first exported frame.
     pub subtitles: Option<cfa4_captions::Document>,
+    /// The language versions (ISDCF-13): the language tag and the cues of each extra subtitle track,
+    /// in the order of [`ExportSettings::dcp_extra_subtitle_languages`].
+    pub extra_subtitles: Vec<(String, cfa4_captions::Document)>,
 }
 
 /// The subtitle font of an export: the file of [`ExportSettings::dcp_subtitle_font`], else the
@@ -797,6 +835,8 @@ pub(crate) struct DcpMux {
     /// The main sound's MCA labels and their sub-descriptor instance ids (the CPL repeats them).
     mca: Vec<(cfa4_mxf::McaLabel, [u8; 16])>,
     subtitles: Option<Subtitles>,
+    /// The extra language versions' subtitles (ISDCF-13), each in a track file of its own.
+    extra_subtitles: Vec<Subtitles>,
     /// The closed text (ST 428-10 / ST 429-12): its kind, the cues and the language.
     closed: Option<(DcpClosedText, cfa4_captions::Document, String)>,
     /// Write the legacy `VOLINDEX.xml` ([`ExportSettings::dcp_volindex`]).
@@ -895,6 +935,12 @@ impl DcpMux {
             }),
             None => None,
         };
+        let extra_subtitles = if subtitles.is_some() {
+            let font = subtitle_font(settings)?;
+            s.extra_subtitles.into_iter().map(|(language, doc)| Subtitles { doc, language, font: font.clone(), depth: settings.dcp_subtitle_depth }).collect()
+        } else {
+            Vec::new()
+        };
         let immersive = match (&sound, immersive) {
             (Some((sound_id, _, _)), true) => {
                 let id = uuid(&format!("{seed}|iab"));
@@ -924,6 +970,7 @@ impl DcpMux {
             fallback,
             mca,
             subtitles,
+            extra_subtitles,
             closed,
             volindex: settings.dcp_volindex,
             stereo,
@@ -1001,25 +1048,23 @@ impl DcpMux {
             files.push(path);
             Ok(Asset { id, name, size, hash, mime, units: None })
         };
-        let subtitle = match self.subtitle_track_file()? {
-            Some((id, data)) => Some(write_file(format!("sub_{}.mxf", uuid_text(&id)), data, id, "application/mxf")?),
-            None => None,
-        };
+        let mut subtitle: Vec<Asset> = Vec::new();
+        for (n, sub) in self.subtitle_list().enumerate() {
+            let (id, data) = self.subtitle_track_file(sub, n)?;
+            subtitle.push(write_file(format!("sub_{}.mxf", uuid_text(&id)), data, id, "application/mxf")?);
+        }
         let closed = match self.closed_track_file()? {
             Some((id, data)) => Some(write_file(format!("cc_{}.mxf", uuid_text(&id)), data, id, "application/mxf")?),
             None => None,
         };
         let mut write = |name: String, xml: String, id: [u8; 16]| write_file(name, xml.into_bytes(), id, "text/xml");
         let cpl_id = uuid(&format!("{}|cpl", self.seed));
-        let cpl = write(
-            format!("cpl_{}.xml", uuid_text(&cpl_id)),
-            self.cpl(cpl_id, &picture, sound.as_ref(), subtitle.as_ref(), closed.as_ref(), aux.as_ref()),
-            cpl_id,
-        )?;
+        let cpl =
+            write(format!("cpl_{}.xml", uuid_text(&cpl_id)), self.cpl(cpl_id, &picture, sound.as_ref(), &subtitle, closed.as_ref(), aux.as_ref()), cpl_id)?;
         let pkl_id = uuid(&format!("{}|pkl", self.seed));
         let mut assets = vec![&cpl, &picture];
         assets.extend(sound.as_ref());
-        assets.extend(subtitle.as_ref());
+        assets.extend(subtitle.iter());
         assets.extend(closed.as_ref());
         assets.extend(aux.as_ref());
         let pkl = write(format!("pkl_{}.xml", uuid_text(&pkl_id)), self.pkl(pkl_id, &assets), pkl_id)?;
@@ -1034,13 +1079,19 @@ impl DcpMux {
         Ok((total, files))
     }
 
+    /// The subtitles of the package, the primary first, then the language versions (ISDCF-13).
+    fn subtitle_list(&self) -> impl Iterator<Item = &Subtitles> {
+        self.subtitles.iter().chain(self.extra_subtitles.iter())
+    }
+
     /// The subtitle track file (ST 429-5): the ST 428-7 reel of the cues inside the composition
-    /// with the font as its one ancillary resource; (asset id, file bytes).
-    fn subtitle_track_file(&self) -> Result<Option<([u8; 16], Vec<u8>)>> {
-        let Some(sub) = &self.subtitles else { return Ok(None) };
-        let id = uuid(&format!("{}|subtitle", self.seed));
-        let xml_id = uuid(&format!("{}|subtitle-reel", self.seed));
-        let font_id = uuid(&format!("{}|subtitle-font", self.seed));
+    /// with the font as its one ancillary resource; (asset id, file bytes). `n` is the position in
+    /// [`Self::subtitle_list`]: the primary (0) keeps its ids, a language version has its own.
+    fn subtitle_track_file(&self, sub: &Subtitles, n: usize) -> Result<([u8; 16], Vec<u8>)> {
+        let tag = if n == 0 { String::new() } else { format!("-{n}") };
+        let id = uuid(&format!("{}|subtitle{tag}", self.seed));
+        let xml_id = uuid(&format!("{}|subtitle{tag}-reel", self.seed));
+        let font_id = uuid(&format!("{}|subtitle{tag}-font", self.seed));
         // cues past the last frame are cut there
         let rate = self.rate;
         let end = rate.tick_of(i64::try_from(self.frames).unwrap_or(i64::MAX));
@@ -1066,16 +1117,16 @@ impl DcpMux {
         let xml = cfa4_captions::dcst::write_reel(&doc, &opts);
         let er = Rational::new(i32::try_from(rate.num).unwrap_or(24), i32::try_from(rate.den).unwrap_or(1));
         let ids = PackageIds {
-            material: Umid::dcinema(uuid(&format!("{}|material", self.seed))),
+            material: Umid::dcinema(uuid(&format!("{}|material{tag}", self.seed))),
             file: Umid::dcinema(id),
             material_name: self.title.clone(),
-            file_name: format!("{} subtitles", self.title),
+            file_name: format!("{} subtitles{}", self.title, if n == 0 { String::new() } else { format!(" {}", sub.language) }),
         };
         let mut cfg = cfa4_mxf::TimedTextConfig::new(er, i64::try_from(self.frames).unwrap_or(i64::MAX), xml_id, opts.edition.namespace(), ids);
         cfg.modified = self.modified;
         let font = cfa4_mxf::TimedTextResource { id: font_id, mime: cfa4_mxf::write::MIME_OPENTYPE.into(), data: sub.font.clone() };
         let data = cfa4_mxf::write_timed_text(&cfg, xml.as_bytes(), &[font]).map_err(io)?;
-        Ok(Some((id, data)))
+        Ok((id, data))
     }
 
     /// The closed text track file (ST 429-5 carrying an ST 428-10 reel, no font: closed-type
@@ -1128,7 +1179,7 @@ impl DcpMux {
 
     /// Composition playlist (ST 429-7): one reel, main picture, main sound and the immersive
     /// audio `AuxData` of ST 429-18 clause 14.
-    fn cpl(&self, id: [u8; 16], picture: &Asset, sound: Option<&Asset>, subtitle: Option<&Asset>, closed: Option<&Asset>, aux: Option<&Asset>) -> String {
+    fn cpl(&self, id: [u8; 16], picture: &Asset, sound: Option<&Asset>, subtitle: &[Asset], closed: Option<&Asset>, aux: Option<&Asset>) -> String {
         let rate = format!("{} {}", self.rate.num, self.rate.den);
         let mut x =
             String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CompositionPlaylist xmlns=\"http://www.smpte-ra.org/schemas/429-7/2006/CPL\">\n");
@@ -1182,7 +1233,7 @@ impl DcpMux {
             track(&mut x, a);
             x.push_str("        </MainSound>\n");
         }
-        if let (Some(a), Some(sub)) = (subtitle, &self.subtitles) {
+        for (a, sub) in subtitle.iter().zip(self.subtitle_list()) {
             x.push_str("        <MainSubtitle>\n");
             track(&mut x, a);
             x.push_str(&format!("          <Language>{}</Language>\n", xml_text(&sub.language)));
@@ -1240,8 +1291,9 @@ impl DcpMux {
                 "          <meta:{area}>\n            <meta:Width>{w}</meta:Width>\n            <meta:Height>{h}</meta:Height>\n          </meta:{area}>\n"
             ));
         }
-        if let Some(sub) = &self.subtitles {
-            x.push_str(&format!("          <meta:MainSubtitleLanguageList>{}</meta:MainSubtitleLanguageList>\n", xml_text(&sub.language)));
+        if self.subtitles.is_some() {
+            let langs: Vec<String> = self.subtitle_list().map(|s| xml_text(&s.language)).collect();
+            x.push_str(&format!("          <meta:MainSubtitleLanguageList>{}</meta:MainSubtitleLanguageList>\n", langs.join(" ")));
         }
         // the ISDCF application: IAB Profile 1 (Doc 15 4.2) or the RDD 52 DCP constraints profile
         let (name, value) =
