@@ -27,4 +27,3 @@ if [ "$rc" -ne 0 ]; then
     echo "ADR validation returned BLOCKER/WARNING (exit $rc)." >&2
 fi
 exit "$rc"
-EOF
