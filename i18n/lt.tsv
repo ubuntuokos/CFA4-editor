@@ -7039,7 +7039,6 @@ export.summary	Low	žema
 	External Request Log	Išorinių užklausų žurnalas
 	Time (UTC)	Laikas (UTC)
 	Target / URL	Tikslas / URL
-	Decision	Sprendimas
 	Bytes / Error	Baitai / Klaida
 	No external requests logged.	Nėra užregistruotų išorinių užklausų.
 	Refresh Log	Atnaujinti žurnalą

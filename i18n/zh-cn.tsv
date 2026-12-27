@@ -7016,7 +7016,6 @@
 	External Request Log	外部请求日志
 	Time (UTC)	时间 (UTC)
 	Target / URL	目标 / URL
-	Decision	决定
 	Bytes / Error	字节 / 错误
 	No external requests logged.	暂无外部请求记录。
 	Refresh Log	刷新日志

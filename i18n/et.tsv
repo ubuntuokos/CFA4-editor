@@ -7038,7 +7038,6 @@ export.summary	Low	madal
 	External Request Log	Väliste päringute logi
 	Time (UTC)	Aeg (UTC)
 	Target / URL	Sihtkoht / URL
-	Decision	Otsus
 	Bytes / Error	Baidid / Viga
 	No external requests logged.	Ühtegi välist päringut pole logitud.
 	Refresh Log	Värskenda logi

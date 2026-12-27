@@ -7030,7 +7030,6 @@
 	External Request Log	외부 요청 로그
 	Time (UTC)	시간 (UTC)
 	Target / URL	대상 / URL
-	Decision	결정
 	Bytes / Error	바이트 / 오류
 	No external requests logged.	기록된 외부 요청이 없습니다.
 	Refresh Log	로그 새로고침

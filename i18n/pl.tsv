@@ -7036,7 +7036,6 @@ export.summary	Low	niska
 	External Request Log	Dziennik żądań zewnętrznych
 	Time (UTC)	Czas (UTC)
 	Target / URL	Cel / URL
-	Decision	Decyzja
 	Bytes / Error	Bajty / Błąd
 	No external requests logged.	Brak zarejestrowanych żądań zewnętrznych.
 	Refresh Log	Odśwież dziennik

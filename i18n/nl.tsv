@@ -7036,7 +7036,6 @@ export.summary	Low	laag
 	External Request Log	Logboek externe verzoeken
 	Time (UTC)	Tijd (UTC)
 	Target / URL	Doel / URL
-	Decision	Beslissing
 	Bytes / Error	Bytes / Fout
 	No external requests logged.	Geen externe verzoeken vastgelegd.
 	Refresh Log	Logboek vernieuwen

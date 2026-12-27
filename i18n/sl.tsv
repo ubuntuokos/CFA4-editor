@@ -7039,7 +7039,6 @@ export.summary	Low	nizka
 	External Request Log	Dnevnik zunanjih zahtevkov
 	Time (UTC)	Čas (UTC)
 	Target / URL	Cilj / URL
-	Decision	Odločitev
 	Bytes / Error	Bajti / Napaka
 	No external requests logged.	Zabeležen ni noben zunanji zahtevek.
 	Refresh Log	Osveži dnevnik

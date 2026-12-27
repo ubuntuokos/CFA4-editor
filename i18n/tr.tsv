@@ -7037,7 +7037,6 @@ export.summary	Low	düşük
 	External Request Log	Harici İstek Günlüğü
 	Time (UTC)	Zaman (UTC)
 	Target / URL	Hedef / URL
-	Decision	Karar
 	Bytes / Error	Bayt / Hata
 	No external requests logged.	Kayıtlı harici istek yok.
 	Refresh Log	Günlüğü Yenile

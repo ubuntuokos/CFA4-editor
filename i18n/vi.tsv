@@ -7036,7 +7036,6 @@ export.summary	Low	thấp
 	External Request Log	Nhật ký yêu cầu bên ngoài
 	Time (UTC)	Thời gian (UTC)
 	Target / URL	Đích / URL
-	Decision	Quyết định
 	Bytes / Error	Byte / Lỗi
 	No external requests logged.	Chưa có yêu cầu bên ngoài nào được ghi lại.
 	Refresh Log	Làm mới nhật ký

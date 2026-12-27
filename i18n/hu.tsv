@@ -7287,7 +7287,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	External Request Log	Külső kérések naplója
 	Time (UTC)	Időpont (UTC)
 	Target / URL	Cél / URL
-	Decision	Döntés
 	Bytes / Error	Bájtok / Hiba
 	No external requests logged.	Nincs naplózott külső kérés.
 	Refresh Log	Napló frissítése

@@ -7038,7 +7038,6 @@ export.summary	Low	matala
 	External Request Log	Ulkoisten pyyntöjen loki
 	Time (UTC)	Aika (UTC)
 	Target / URL	Kohde / URL
-	Decision	Päätös
 	Bytes / Error	Tavut / Virhe
 	No external requests logged.	Ulkoisia pyyntöjä ei ole kirjattu.
 	Refresh Log	Päivitä loki

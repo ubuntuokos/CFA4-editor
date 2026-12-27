@@ -7038,7 +7038,6 @@ export.summary	Low	nizak
 	External Request Log	Dnevnik spoljnih zahteva
 	Time (UTC)	Vreme (UTC)
 	Target / URL	Cilj / URL
-	Decision	Odluka
 	Bytes / Error	Bajtovi / Greška
 	No external requests logged.	Nema zabeleženih spoljnih zahteva.
 	Refresh Log	Osveži dnevnik
