@@ -6971,3 +6971,23 @@ export.summary	Low	తక్కువ
 	Field of View	వీక్షణ క్షేత్రం
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D కెమెరా: కెమెరా నిజమైన 3D మార్గాన్ని అనుసరిస్తుంది, కాబట్టి లోతు ఉన్న, కెమెరా కదిలే షాట్లు సహజంగా ఉంటాయి. నిజంగా కదిలే కెమెరా అవసరం; లేకపోతే Subspace Warp వాడబడుతుంది.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	రక్షణ పరిధి: ఏజెంట్ మరియు నియంత్రణ ఛానెల్ కాల్‌లను నిరోధిస్తుంది, కానీ అదే OS వినియోగదారుగా నడుస్తున్న మరో ప్రక్రియను కాదు.
+	External Sources	బాహ్య మూలాలు
+	External Switches	బాహ్య స్విచ్‌లు
+	Allow external network access	బాహ్య నెట్‌వర్క్ ప్రాప్యతను అనుమతించు
+	Allow external downloads	బాహ్య డౌన్‌లోడ్‌లను అనుమతించు
+	Downloads require external network access to be enabled.	డౌన్‌లోడ్‌లకు బాహ్య నెట్‌వర్క్ ప్రాప్యత ప్రారంభించబడి ఉండాలి.
+	External Providers	బాహ్య ప్రదాతలు
+	No external providers are configured.	బాహ్య ప్రదాతలు ఏవీ కాన్ఫిగర్ చేయబడలేదు.
+	External Request Log	బాహ్య అభ్యర్థన లాగ్
+	Time (UTC)	సమయం (UTC)
+	Target / URL	లక్ష్యం / URL
+	Bytes / Error	బైట్లు / లోపం
+	No external requests logged.	బాహ్య అభ్యర్థనలు ఏవీ నమోదు కాలేదు.
+	Refresh Log	లాగ్‌ను రిఫ్రెష్ చేయి
+	Clear Log	లాగ్‌ను క్లియర్ చేయి
+	Clear External Request Log	బాహ్య అభ్యర్థన లాగ్‌ను క్లియర్ చేయి
+	Delete the external request log and its rotated copies?	బాహ్య అభ్యర్థన లాగ్ మరియు దాని రొటేట్ చేసిన కాపీలను తొలగించాలా?
+	External request log cleared.	బాహ్య అభ్యర్థన లాగ్ క్లియర్ చేయబడింది.
+	Fetch helper: available ({path})	ఫెచ్ సహాయకం: అందుబాటులో ఉంది ({path})
+	Fetch helper: not installed	ఫెచ్ సహాయకం: ఇన్‌స్టాల్ చేయబడలేదు
+	Fetch helper: status unavailable	ఫెచ్ సహాయకం: స్థితి అందుబాటులో లేదు

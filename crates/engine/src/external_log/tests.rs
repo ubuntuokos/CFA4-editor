@@ -104,3 +104,45 @@ fn reading_the_log_is_the_guis_alone() {
     let ch = s.issue_human_challenge("external.log", &p).unwrap();
     assert!(s.execute_human("external.log", p, &ch.challenge).is_ok());
 }
+
+#[test]
+fn clearing_the_log_is_the_guis_alone_and_removes_rotated_files() {
+    let path = tmp("clear");
+    let log = ExternalLog::new(path.clone());
+    log.append(&entry("first")).unwrap();
+    for round in 0..3 {
+        let f = std::fs::OpenOptions::new().append(true).open(&path).unwrap();
+        f.set_len(MAX_LOG_BYTES).unwrap();
+        log.append(&entry(&format!("round{round}"))).unwrap();
+    }
+    assert!(path.exists());
+    assert!(log.generation(1).exists());
+    assert!(log.generation(2).exists());
+
+    let mut s = crate::Session { external_log_path: Some(path.clone()), ..Default::default() };
+
+    // shared entry point MUST refuse with HUMAN_ONLY_REFUSED and leave files intact
+    let err = s.execute("external.log.clear", serde_json::json!({})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::HumanOnlyRefused(ref id) if id == "external.log.clear"), "{err}");
+    assert!(err.to_string().starts_with("HUMAN_ONLY_REFUSED"), "{err}");
+    assert!(crate::commands::is_human_only("external.log.clear"));
+    assert!(path.exists());
+
+    // GUI human_only path clears active and rotated files
+    let p = serde_json::json!({});
+    let ch = s.issue_human_challenge("external.log.clear", &p).unwrap();
+    let res = s.execute_human("external.log.clear", p, &ch.challenge).unwrap();
+    assert_eq!(res["cleared"], true);
+    assert_eq!(res["removedFiles"], 3);
+    assert!(!path.exists());
+    assert!(!log.generation(1).exists());
+    assert!(!log.generation(2).exists());
+    assert!(log.read_last(10).is_empty());
+
+    // clearing an already empty log succeeds cleanly with 0 removed files
+    let p2 = serde_json::json!({});
+    let ch2 = s.issue_human_challenge("external.log.clear", &p2).unwrap();
+    let res2 = s.execute_human("external.log.clear", p2, &ch2.challenge).unwrap();
+    assert_eq!(res2["cleared"], true);
+    assert_eq!(res2["removedFiles"], 0);
+}

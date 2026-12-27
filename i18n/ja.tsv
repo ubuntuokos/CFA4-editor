@@ -7035,3 +7035,23 @@
 	Field of View	視野
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3Dカメラ: カメラの実際の3D経路に従うので、奥行きのあるカメラ移動ショットも自然に保たれます。実際に動くカメラが必要で、そうでない場合はSubspace Warpを使います。
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	保護範囲：エージェントおよび制御チャネルからの呼び出しを遮断しますが、同じOSユーザーとして実行される別プロセスは防ぎません。
+	External Sources	外部ソース
+	External Switches	外部スイッチ
+	Allow external network access	外部ネットワークアクセスを許可
+	Allow external downloads	外部ダウンロードを許可
+	Downloads require external network access to be enabled.	ダウンロードには外部ネットワークアクセスの有効化が必要です。
+	External Providers	外部プロバイダー
+	No external providers are configured.	設定されている外部プロバイダーはありません。
+	External Request Log	外部リクエストログ
+	Time (UTC)	時刻 (UTC)
+	Target / URL	対象 / URL
+	Bytes / Error	バイト数 / エラー
+	No external requests logged.	記録された外部リクエストはありません。
+	Refresh Log	ログを更新
+	Clear Log	ログを消去
+	Clear External Request Log	外部リクエストログを消去
+	Delete the external request log and its rotated copies?	外部リクエストログとローテーションされたコピーを削除しますか？
+	External request log cleared.	外部リクエストログを消去しました。
+	Fetch helper: available ({path})	取得ヘルパー: 利用可能 ({path})
+	Fetch helper: not installed	取得ヘルパー: 未インストール
+	Fetch helper: status unavailable	取得ヘルパー: 状態を取得できません

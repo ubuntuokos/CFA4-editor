@@ -222,6 +222,22 @@ impl ExternalLog {
         newest_first.reverse();
         newest_first
     }
+
+    /// Removes the active log file and all rotated generations if they exist, returning how many
+    /// files were removed.
+    pub fn clear(&self) -> Result<usize, String> {
+        let _guard = self.lock.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let mut removed = 0usize;
+        for n in 0..KEPT_FILES {
+            let p = self.generation(n);
+            match std::fs::remove_file(&p) {
+                Ok(()) => removed += 1,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                Err(e) => return Err(format!("{}: {e}", p.display())),
+            }
+        }
+        Ok(removed)
+    }
 }
 
 #[cfg(unix)]
@@ -245,6 +261,26 @@ pub fn read(s: &Session, params: &Value) -> Value {
     };
     let log = ExternalLog::new(path.clone());
     json!({"path": path.display().to_string(), "entries": log.read_last(limit)})
+}
+
+/// `external.log.clear {}`: removes the active request log and its rotated files (`human_only`).
+pub fn clear(s: &Session) -> crate::Result<Value> {
+    let path = s.external_log_path.clone().or_else(ExternalLog::default_path);
+    let Some(path) = path else {
+        return Ok(json!({
+            "path": null,
+            "cleared": false,
+            "removedFiles": 0,
+            "note": "no state directory (neither XDG_STATE_HOME nor HOME is set)",
+        }));
+    };
+    let log = ExternalLog::new(path.clone());
+    let removed = log.clear().map_err(crate::EngineError::Other)?;
+    Ok(json!({
+        "path": path.display().to_string(),
+        "cleared": true,
+        "removedFiles": removed,
+    }))
 }
 
 #[cfg(test)]

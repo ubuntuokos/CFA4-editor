@@ -7028,3 +7028,23 @@ export.summary	Low	madal
 	Field of View	Vaatevälja
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kaamera: järgib kaamera tegelikku 3D-trajektoori, nii et sügavusega ja liikuva kaameraga kaadrid jäävad loomulikuks. Vajab kaamerat, mis tõesti liigub; muidu kasutatakse Subspace Warpi.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Kaitse ulatus: blokeerib agendi ja juhtkanali kutsed, kuid mitte sama opsüsteemi kasutajana töötavat teist protsessi.
+	External Sources	Välised allikad
+	External Switches	Välised lülitid
+	Allow external network access	Luba väline võrgupääs
+	Allow external downloads	Luba välised allalaadimised
+	Downloads require external network access to be enabled.	Allalaadimised nõuavad, et väline võrgupääs oleks lubatud.
+	External Providers	Välised teenusepakkujad
+	No external providers are configured.	Ühtegi välist teenusepakkujat pole seadistatud.
+	External Request Log	Väliste päringute logi
+	Time (UTC)	Aeg (UTC)
+	Target / URL	Sihtkoht / URL
+	Bytes / Error	Baidid / Viga
+	No external requests logged.	Ühtegi välist päringut pole logitud.
+	Refresh Log	Värskenda logi
+	Clear Log	Tühjenda logi
+	Clear External Request Log	Tühjenda väliste päringute logi
+	Delete the external request log and its rotated copies?	Kas kustutada väliste päringute logi ja selle roteeritud koopiad?
+	External request log cleared.	Väliste päringute logi tühjendati.
+	Fetch helper: available ({path})	Allalaadimise abiprogramm: saadaval ({path})
+	Fetch helper: not installed	Allalaadimise abiprogramm: pole paigaldatud
+	Fetch helper: status unavailable	Allalaadimise abiprogramm: olek pole saadaval

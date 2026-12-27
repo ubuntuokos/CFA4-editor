@@ -7029,3 +7029,23 @@ export.summary	Low	დაბალი
 	Field of View	ხედვის ველი
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D კამერა: მიჰყვება კამერის რეალურ 3D ტრაექტორიას, ამიტომ სიღრმიანი და მოძრავი კამერით გადაღებული კადრები ბუნებრივი რჩება. საჭიროა კამერა, რომელიც ნამდვილად მოძრაობს; სხვა შემთხვევაში გამოიყენება Subspace Warp.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	დაცვის არეალი: ბლოკავს აგენტისა და მართვის არხის გამოძახებებს, მაგრამ არა იმავე OS მომხმარებლით გაშვებულ სხვა პროცესს.
+	External Sources	გარე წყაროები
+	External Switches	გარე გადამრთველები
+	Allow external network access	გარე ქსელზე წვდომის დაშვება
+	Allow external downloads	გარე ჩამოტვირთვების დაშვება
+	Downloads require external network access to be enabled.	ჩამოტვირთვებისთვის საჭიროა გარე ქსელზე წვდომის ჩართვა.
+	External Providers	გარე პროვაიდერები
+	No external providers are configured.	გარე პროვაიდერები არ არის კონფიგურირებული.
+	External Request Log	გარე მოთხოვნების ჟურნალი
+	Time (UTC)	დრო (UTC)
+	Target / URL	მიზანი / URL
+	Bytes / Error	ბაიტები / შეცდომა
+	No external requests logged.	გარე მოთხოვნები არ არის ჩაწერილი.
+	Refresh Log	ჟურნალის განახლება
+	Clear Log	ჟურნალის გასუფთავება
+	Clear External Request Log	გარე მოთხოვნების ჟურნალის გასუფთავება
+	Delete the external request log and its rotated copies?	წაიშალოს გარე მოთხოვნების ჟურნალი და მისი როტირებული ასლები?
+	External request log cleared.	გარე მოთხოვნების ჟურნალი გასუფთავდა.
+	Fetch helper: available ({path})	ჩამოტვირთვის დამხმარე: ხელმისაწვდომია ({path})
+	Fetch helper: not installed	ჩამოტვირთვის დამხმარე: არ არის დაყენებული
+	Fetch helper: status unavailable	ჩამოტვირთვის დამხმარე: სტატუსი მიუწვდომელია

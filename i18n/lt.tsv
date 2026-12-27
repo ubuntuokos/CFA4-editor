@@ -7029,3 +7029,23 @@ export.summary	Low	žema
 	Field of View	Matymo laukas
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: seka tikrąją 3D kameros trajektoriją, todėl kadrai su gyliu ir judančia kamera išlieka natūralūs. Reikia kameros, kuri tikrai juda; kitaip naudojamas Subspace Warp.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Apsaugos sritis: blokuoja agentų ir valdymo kanalo iškvietimus, bet ne kitą procesą, veikiantį tuo pačiu OS naudotoju.
+	External Sources	Išoriniai šaltiniai
+	External Switches	Išoriniai jungikliai
+	Allow external network access	Leisti išorinę tinklo prieigą
+	Allow external downloads	Leisti išorinius atsisiuntimus
+	Downloads require external network access to be enabled.	Atsisiuntimams būtina įjungta išorinė tinklo prieiga.
+	External Providers	Išoriniai teikėjai
+	No external providers are configured.	Nesukonfigūruotas nė vienas išorinis teikėjas.
+	External Request Log	Išorinių užklausų žurnalas
+	Time (UTC)	Laikas (UTC)
+	Target / URL	Tikslas / URL
+	Bytes / Error	Baitai / Klaida
+	No external requests logged.	Nėra užregistruotų išorinių užklausų.
+	Refresh Log	Atnaujinti žurnalą
+	Clear Log	Išvalyti žurnalą
+	Clear External Request Log	Išvalyti išorinių užklausų žurnalą
+	Delete the external request log and its rotated copies?	Ištrinti išorinių užklausų žurnalą ir jo rotuotas kopijas?
+	External request log cleared.	Išorinių užklausų žurnalas išvalytas.
+	Fetch helper: available ({path})	Atsisiuntimo pagalbininkas: pasiekiamas ({path})
+	Fetch helper: not installed	Atsisiuntimo pagalbininkas: neįdiegtas
+	Fetch helper: status unavailable	Atsisiuntimo pagalbininkas: būsena nepasiekiama

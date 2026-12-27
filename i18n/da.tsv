@@ -7028,3 +7028,23 @@ export.summary	Low	lav
 	Field of View	Synsfelt
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: følger kameraets reelle 3D-bane, så optagelser med dybde og et bevægeligt kamera forbliver naturlige. Kræver et kamera, der virkelig bevæger sig; ellers bruges Subspace Warp.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Beskyttelsesområde: blokerer kald fra agenter og kontrolkanalen, men ikke en anden proces, der kører som samme OS-bruger.
+	External Sources	Eksterne kilder
+	External Switches	Eksterne kontakter
+	Allow external network access	Tillad ekstern netværksadgang
+	Allow external downloads	Tillad eksterne downloads
+	Downloads require external network access to be enabled.	Downloads kræver, at ekstern netværksadgang er aktiveret.
+	External Providers	Eksterne udbydere
+	No external providers are configured.	Ingen eksterne udbydere er konfigureret.
+	External Request Log	Log over eksterne anmodninger
+	Time (UTC)	Tid (UTC)
+	Target / URL	Mål / URL
+	Bytes / Error	Bytes / Fejl
+	No external requests logged.	Ingen eksterne anmodninger logført.
+	Refresh Log	Opdater log
+	Clear Log	Ryd log
+	Clear External Request Log	Ryd log over eksterne anmodninger
+	Delete the external request log and its rotated copies?	Slet loggen over eksterne anmodninger og dens roterede kopier?
+	External request log cleared.	Loggen over eksterne anmodninger blev ryddet.
+	Fetch helper: available ({path})	Hentehjælper: tilgængelig ({path})
+	Fetch helper: not installed	Hentehjælper: ikke installeret
+	Fetch helper: status unavailable	Hentehjælper: status utilgængelig

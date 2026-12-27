@@ -66,6 +66,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "gate.notApplicable",
     "external.approval.decide",
     "external.log",
+    "external.log.clear",
     "tts.downloadVoices",
     "creative.project.approve",
     "creative.proposal.approve",
@@ -2075,6 +2076,16 @@ fn build() -> Vec<CommandSpec> {
         query!("perf.stats", "Performance Statistics", "{}", |s, _| Ok(crate::perf::stats(s))),
         query!("external.status", "External Sources Status", "{}", |s, _| Ok(crate::external_prefs::status(s))),
         query!("external.log", "External Request Log", r#"{"limit":int?}"#, |s, p| Ok(crate::external_log::read(s, p))),
+        CommandSpec {
+            id: "external.log.clear",
+            label: "Clear External Request Log",
+            menu: &[],
+            shortcut: None,
+            params: "{}",
+            enabled: always,
+            run: |s, _| crate::external_log::clear(s),
+            journal: false,
+        },
         query!("security.status", "Security Status", "{}", |s, _| Ok(crate::security::status(s))),
         cmd!("jobs.cancel", "Cancel Job", [], None, r#"{"job":id}"#, always, |s, p| {
             let id = u64_p(p, "job").ok_or_else(|| bad("jobs.cancel", "need `job`"))?;

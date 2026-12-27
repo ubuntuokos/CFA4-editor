@@ -7006,3 +7006,23 @@
 	Field of View	视野
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 摄像机：跟随摄像机真实的 3D 路径，使有景深且摄像机移动的镜头保持自然。需要真正移动的摄像机；否则使用 Subspace Warp。
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	保护范围：拦截代理和控制通道的调用，但无法防范以同一操作系统用户运行的另一个进程。
+	External Sources	外部来源
+	External Switches	外部开关
+	Allow external network access	允许外部网络访问
+	Allow external downloads	允许外部下载
+	Downloads require external network access to be enabled.	下载需要启用外部网络访问。
+	External Providers	外部提供方
+	No external providers are configured.	未配置任何外部提供方。
+	External Request Log	外部请求日志
+	Time (UTC)	时间 (UTC)
+	Target / URL	目标 / URL
+	Bytes / Error	字节 / 错误
+	No external requests logged.	暂无外部请求记录。
+	Refresh Log	刷新日志
+	Clear Log	清除日志
+	Clear External Request Log	清除外部请求日志
+	Delete the external request log and its rotated copies?	要删除外部请求日志及其轮转副本吗？
+	External request log cleared.	外部请求日志已清除。
+	Fetch helper: available ({path})	获取助手：可用 ({path})
+	Fetch helper: not installed	获取助手：未安装
+	Fetch helper: status unavailable	获取助手：状态不可用

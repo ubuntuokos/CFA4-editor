@@ -7029,3 +7029,23 @@ export.summary	Low	ниско
 	Field of View	Зрително поле
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D камера: следва реалния 3D път на камерата, така че кадри с дълбочина и движеща се камера остават естествени. Изисква камера, която наистина се движи; иначе ползва Subspace Warp.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Обхват на защитата: блокира извиквания от агенти и управляващия канал, но не и друг процес, работещ под същия потребител на ОС.
+	External Sources	Външни източници
+	External Switches	Външни превключватели
+	Allow external network access	Разрешаване на външен мрежов достъп
+	Allow external downloads	Разрешаване на външни изтегляния
+	Downloads require external network access to be enabled.	Изтеглянията изискват външният мрежов достъп да бъде разрешен.
+	External Providers	Външни доставчици
+	No external providers are configured.	Няма конфигурирани външни доставчици.
+	External Request Log	Дневник на външните заявки
+	Time (UTC)	Време (UTC)
+	Target / URL	Цел / URL
+	Bytes / Error	Байтове / Грешка
+	No external requests logged.	Няма записани външни заявки.
+	Refresh Log	Обнови дневника
+	Clear Log	Изчисти дневника
+	Clear External Request Log	Изчистване на дневника на външните заявки
+	Delete the external request log and its rotated copies?	Да се изтрие ли дневникът на външните заявки и ротираните му копия?
+	External request log cleared.	Дневникът на външните заявки е изчистен.
+	Fetch helper: available ({path})	Помощник за изтегляне: наличен ({path})
+	Fetch helper: not installed	Помощник за изтегляне: не е инсталиран
+	Fetch helper: status unavailable	Помощник за изтегляне: състоянието е недостъпно

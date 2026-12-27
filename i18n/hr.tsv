@@ -7028,3 +7028,23 @@ export.summary	Low	niska
 	Field of View	Vidno polje
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: prati stvarnu 3D putanju kamere pa kadrovi s dubinom i pokretnom kamerom ostaju prirodni. Treba kameru koja se stvarno pomiče; inače se koristi Subspace Warp.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Opseg zaštite: blokira pozive agenata i upravljačkog kanala, ali ne i drugi proces koji se izvodi kao isti korisnik operacijskog sustava.
+	External Sources	Vanjski izvori
+	External Switches	Vanjski prekidači
+	Allow external network access	Dopusti vanjski mrežni pristup
+	Allow external downloads	Dopusti vanjska preuzimanja
+	Downloads require external network access to be enabled.	Preuzimanja zahtijevaju omogućen vanjski mrežni pristup.
+	External Providers	Vanjski pružatelji
+	No external providers are configured.	Nijedan vanjski pružatelj nije konfiguriran.
+	External Request Log	Zapisnik vanjskih zahtjeva
+	Time (UTC)	Vrijeme (UTC)
+	Target / URL	Odredište / URL
+	Bytes / Error	Bajtovi / Greška
+	No external requests logged.	Nema zabilježenih vanjskih zahtjeva.
+	Refresh Log	Osvježi zapisnik
+	Clear Log	Očisti zapisnik
+	Clear External Request Log	Očisti zapisnik vanjskih zahtjeva
+	Delete the external request log and its rotated copies?	Izbrisati zapisnik vanjskih zahtjeva i njegove rotirane kopije?
+	External request log cleared.	Zapisnik vanjskih zahtjeva je očišćen.
+	Fetch helper: available ({path})	Pomoćnik za dohvat: dostupan ({path})
+	Fetch helper: not installed	Pomoćnik za dohvat: nije instaliran
+	Fetch helper: status unavailable	Pomoćnik za dohvat: status nije dostupan

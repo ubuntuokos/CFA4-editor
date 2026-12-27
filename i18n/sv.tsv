@@ -7028,3 +7028,23 @@ export.summary	Low	låg
 	Field of View	Synfält
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: följer kamerans verkliga 3D-bana, så att bilder med djup och rörlig kamera förblir naturliga. Kräver en kamera som verkligen rör sig; annars används Subspace Warp.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Skyddsomfattning: blockerar anrop från agenter och styrkanalen, men inte en annan process som körs som samma operativsystemsanvändare.
+	External Sources	Externa källor
+	External Switches	Externa reglage
+	Allow external network access	Tillåt extern nätverksåtkomst
+	Allow external downloads	Tillåt externa nedladdningar
+	Downloads require external network access to be enabled.	Nedladdningar kräver att extern nätverksåtkomst är aktiverad.
+	External Providers	Externa leverantörer
+	No external providers are configured.	Inga externa leverantörer är konfigurerade.
+	External Request Log	Logg över externa förfrågningar
+	Time (UTC)	Tid (UTC)
+	Target / URL	Mål / URL
+	Bytes / Error	Byte / Fel
+	No external requests logged.	Inga externa förfrågningar loggade.
+	Refresh Log	Uppdatera logg
+	Clear Log	Rensa logg
+	Clear External Request Log	Rensa logg över externa förfrågningar
+	Delete the external request log and its rotated copies?	Ta bort loggen över externa förfrågningar och dess roterade kopior?
+	External request log cleared.	Loggen över externa förfrågningar rensades.
+	Fetch helper: available ({path})	Hämtningshjälp: tillgänglig ({path})
+	Fetch helper: not installed	Hämtningshjälp: inte installerad
+	Fetch helper: status unavailable	Hämtningshjälp: status otillgänglig

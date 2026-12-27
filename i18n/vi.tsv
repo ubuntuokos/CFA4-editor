@@ -7026,3 +7026,23 @@ export.summary	Low	thấp
 	Field of View	Trường nhìn
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Camera 3D: bám theo đường đi 3D thực của camera, nên cảnh có chiều sâu và camera di chuyển vẫn tự nhiên. Cần camera thực sự di chuyển; nếu không sẽ dùng Subspace Warp.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Phạm vi bảo vệ: chặn các lệnh gọi từ tác nhân và kênh điều khiển, không chặn tiến trình khác chạy cùng người dùng hệ điều hành.
+	External Sources	Nguồn bên ngoài
+	External Switches	Công tắc bên ngoài
+	Allow external network access	Cho phép truy cập mạng bên ngoài
+	Allow external downloads	Cho phép tải xuống bên ngoài
+	Downloads require external network access to be enabled.	Việc tải xuống yêu cầu bật quyền truy cập mạng bên ngoài.
+	External Providers	Nhà cung cấp bên ngoài
+	No external providers are configured.	Chưa cấu hình nhà cung cấp bên ngoài nào.
+	External Request Log	Nhật ký yêu cầu bên ngoài
+	Time (UTC)	Thời gian (UTC)
+	Target / URL	Đích / URL
+	Bytes / Error	Byte / Lỗi
+	No external requests logged.	Chưa có yêu cầu bên ngoài nào được ghi lại.
+	Refresh Log	Làm mới nhật ký
+	Clear Log	Xóa nhật ký
+	Clear External Request Log	Xóa nhật ký yêu cầu bên ngoài
+	Delete the external request log and its rotated copies?	Xóa nhật ký yêu cầu bên ngoài và các bản sao xoay vòng của nó?
+	External request log cleared.	Đã xóa nhật ký yêu cầu bên ngoài.
+	Fetch helper: available ({path})	Trình trợ giúp tải: khả dụng ({path})
+	Fetch helper: not installed	Trình trợ giúp tải: chưa cài đặt
+	Fetch helper: status unavailable	Trình trợ giúp tải: không có trạng thái

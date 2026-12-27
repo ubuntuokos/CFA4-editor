@@ -7036,3 +7036,23 @@
 	Field of View	Campo de visión
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Cámara 3D: sigue la trayectoria 3D real de la cámara, de modo que las tomas con profundidad y cámara en movimiento se vean naturales. Necesita una cámara que se mueva de verdad; si no, usa Subspace Warp.
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Alcance de protección: bloquea llamadas de agentes y del canal de control, pero no a otro proceso del mismo usuario del sistema operativo.
+	External Sources	Fuentes externas
+	External Switches	Interruptores externos
+	Allow external network access	Permitir acceso a redes externas
+	Allow external downloads	Permitir descargas externas
+	Downloads require external network access to be enabled.	Las descargas requieren que el acceso a redes externas esté habilitado.
+	External Providers	Proveedores externos
+	No external providers are configured.	No hay proveedores externos configurados.
+	External Request Log	Registro de solicitudes externas
+	Time (UTC)	Hora (UTC)
+	Target / URL	Destino / URL
+	Bytes / Error	Tamaño / Error
+	No external requests logged.	No hay solicitudes externas registradas.
+	Refresh Log	Actualizar registro
+	Clear Log	Limpiar registro
+	Clear External Request Log	Limpiar registro de solicitudes externas
+	Delete the external request log and its rotated copies?	¿Eliminar el registro de solicitudes externas y sus copias rotadas?
+	External request log cleared.	Registro de solicitudes externas limpiado.
+	Fetch helper: available ({path})	Asistente de descarga: disponible ({path})
+	Fetch helper: not installed	Asistente de descarga: no instalado
+	Fetch helper: status unavailable	Asistente de descarga: estado no disponible
