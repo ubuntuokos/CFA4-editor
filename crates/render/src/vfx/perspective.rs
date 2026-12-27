@@ -20,6 +20,15 @@
 //!    zoom about the centre that hides every border the corrections expose, within Maximum
 //!    Scale), Synthesize Edges (uncovered pixels from the clamped source).
 //!
+//! **Rolling Shutter Repair** (off by default; CFA4-STABILIZER-001 S6): a rolling-shutter sensor reads
+//! the rows one after another, so a shaking camera bends the picture within one frame and a single
+//! homography per frame cannot undo it. The analysis also measures, for every frame step and for
+//! each of [`BANDS`] horizontal bands, how far the band's own motion differs from the global step
+//! (the median of the tracked points' residuals). The residuals add up over the clip into each
+//! band's offset from the global pose; the repair first resamples the frame so that every row
+//! sits where the global pose puts it (offsets interpolated between band centres), then applies
+//! the usual correction. With the switch off nothing of this runs and the output is unchanged.
+//!
 //! Preserve Scale has no meaning for a projective path and is ignored here. The analysis is kept
 //! in memory only for now (the other methods' analysis is stored in the media cache).
 
@@ -40,11 +49,20 @@ pub struct PerspectivePath {
     pub h: usize,
     pub steps: Vec<Homography>,
     pub fps: f64,
+    /// Per frame step: how far each horizontal band moved beyond the global step (analysis px).
+    /// Empty when not measured.
+    pub band_residuals: Vec<[Vec2; BANDS]>,
 }
+
+/// Horizontal bands of the rolling-shutter model.
+pub const BANDS: usize = 8;
 
 /// The corrections of one setting of the effect and what framing needs from them.
 struct Plan {
     corr: Vec<Homography>,
+    /// Rolling Shutter Repair: per frame, each band's offset from the global pose (analysis px).
+    /// Empty when the repair is off.
+    band_offsets: Vec<[Vec2; BANDS]>,
     /// Zoom that hides every border (cap 4×): Stabilize, Crop.
     cover_crop: f64,
     /// The same, capped at Maximum Scale: Stabilize, Crop, Auto-scale.
@@ -91,7 +109,7 @@ fn corner_shift(h: &Homography, w: f64, hh: f64) -> Option<f64> {
 }
 
 /// One frame step from matched points: a homography when enough agree, else a similarity.
-fn fit_step(src: &[Vec2], dst: &[Vec2], w: f64, h: f64) -> Homography {
+pub(super) fn fit_step(src: &[Vec2], dst: &[Vec2], w: f64, h: f64) -> Homography {
     if let Some((hom, _)) = homography::fit_robust(src, dst)
         && corner_shift(&hom, w, h).is_some_and(|s| s <= 0.25 * w.min(h))
     {
@@ -110,13 +128,20 @@ fn perspective_path(env: &dyn FxEnv, now: f64, detailed: bool) -> Option<Arc<Per
     let src_w = env.source_size().0.max(1) as f32;
     let target_w = if detailed { 960.0 } else { 480.0 };
     let scale = (target_w / src_w).min(1.0);
+    super::temporal::analysis_begin(n);
+    // the pool threads carry the job's cancel flag and hints, so a stop is seen between frames
+    let ctx = cfa4_media::cancel::Context::current();
     let frames: Vec<Option<Prepared>> = (0..n)
         .into_par_iter()
         .map(|k| {
-            if cfa4_media::cancel::cancelled() {
-                return None;
-            }
-            env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)))
+            ctx.clone().run(|| {
+                if cfa4_media::cancel::cancelled() {
+                    return None;
+                }
+                let f = env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)));
+                super::temporal::analysis_tick();
+                f
+            })
         })
         .collect();
     if cfa4_media::cancel::cancelled() {
@@ -125,16 +150,21 @@ fn perspective_path(env: &dyn FxEnv, now: f64, detailed: bool) -> Option<Arc<Per
     let (w, h) = frames.iter().flatten().next().map(|p| (p.base().w, p.base().h))?;
     let m = 8.0;
     let region = [Vec2::new(m, m), Vec2::new(w as f64 - m, m), Vec2::new(w as f64 - m, h as f64 - m), Vec2::new(m, h as f64 - m)];
-    let steps: Vec<Homography> = (0..n.saturating_sub(1))
+    let measured: Vec<(Homography, [Vec2; BANDS])> = (0..n.saturating_sub(1))
         .into_par_iter()
         .map(|k| match (&frames[k], &frames[k + 1]) {
             (Some(a), Some(b)) if a.base().w == b.base().w => {
-                track_pairs(a, b, &region).map_or(Homography::IDENTITY, |(src, dst, _)| fit_step(&src, &dst, w as f64, h as f64))
+                track_pairs(a, b, &region).map_or((Homography::IDENTITY, [Vec2::ZERO; BANDS]), |(src, dst, _)| {
+                    let step = fit_step(&src, &dst, w as f64, h as f64);
+                    let residuals = band_residuals(&step, &src, &dst, h as f64);
+                    (step, residuals)
+                })
             }
-            _ => Homography::IDENTITY,
+            _ => (Homography::IDENTITY, [Vec2::ZERO; BANDS]),
         })
         .collect();
-    let path = Arc::new(PerspectivePath { w, h, steps, fps });
+    let (steps, band_residuals): (Vec<Homography>, Vec<[Vec2; BANDS]>) = measured.into_iter().unzip();
+    let path = Arc::new(PerspectivePath { w, h, steps, fps, band_residuals });
     if let Ok(mut c) = path_cache().lock() {
         if c.len() > 64 {
             c.clear();
@@ -142,6 +172,82 @@ fn perspective_path(env: &dyn FxEnv, now: f64, detailed: bool) -> Option<Arc<Per
         c.insert(key, path.clone());
     }
     Some(path)
+}
+
+/// For each band, the median of how far the tracked points ended up from where the global `step`
+/// puts them (zero for a band with too few points, and for points the step does not explain at
+/// all: more than a tenth of the frame height off).
+pub(super) fn band_residuals(step: &Homography, src: &[Vec2], dst: &[Vec2], h: f64) -> [Vec2; BANDS] {
+    const MIN_POINTS: usize = 5;
+    let limit = (h * 0.1).max(2.0);
+    let mut xs: [Vec<f64>; BANDS] = Default::default();
+    let mut ys: [Vec<f64>; BANDS] = Default::default();
+    for (s, d) in src.iter().zip(dst) {
+        let Some(p) = step.apply(*s) else { continue };
+        let r = *d - p;
+        if !(r.x.is_finite() && r.y.is_finite()) || r.length() > limit || !(0.0..h).contains(&s.y) {
+            continue;
+        }
+        let b = ((s.y / h * BANDS as f64) as usize).min(BANDS - 1);
+        xs[b].push(r.x);
+        ys[b].push(r.y);
+    }
+    let median = |v: &mut Vec<f64>| -> f64 {
+        if v.len() < MIN_POINTS {
+            return 0.0;
+        }
+        v.sort_by(|a, b| a.total_cmp(b));
+        v[v.len() / 2]
+    };
+    let mut out = [Vec2::ZERO; BANDS];
+    for b in 0..BANDS {
+        out[b] = Vec2::new(median(&mut xs[b]), median(&mut ys[b]));
+    }
+    out
+}
+
+/// Each band's offset from the global pose at every frame: the residuals added up (frame 0 = 0).
+fn band_offsets(path: &PerspectivePath) -> Vec<[Vec2; BANDS]> {
+    let n = path.steps.len() + 1;
+    let mut out = vec![[Vec2::ZERO; BANDS]; n];
+    for k in 1..n {
+        let r = path.band_residuals.get(k - 1).copied().unwrap_or([Vec2::ZERO; BANDS]);
+        for b in 0..BANDS {
+            out[k][b] = out[k - 1][b] + r[b];
+        }
+    }
+    out
+}
+
+/// A band offset at height `frac` (0 = top, 1 = bottom of the frame): linear between band centres.
+pub(super) fn offset_at(offsets: &[Vec2; BANDS], frac: f64) -> Vec2 {
+    let t = (frac * BANDS as f64 - 0.5).clamp(0.0, (BANDS - 1) as f64);
+    let (i, f) = (t.floor() as usize, t.fract());
+    let (a, b) = (offsets[i], offsets[(i + 1).min(BANDS - 1)]);
+    Vec2::new(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f)
+}
+
+/// Resample `img` so that every row sits where the global pose puts it: row `y` takes its pixels
+/// from `offset(y)` away (offsets in analysis pixels, `s` scales them to layer pixels, linear
+/// between band centres).
+pub(super) fn undo_row_offsets(img: &Image, offsets: &[Vec2; BANDS], s: f64) -> Image {
+    let (w, h) = (img.w, img.h);
+    let mut out = Image::new(w, h);
+    if w == 0 || h == 0 {
+        return out;
+    }
+    let at = |y: f64| -> Vec2 {
+        let o = offset_at(offsets, y / h as f64);
+        Vec2::new(o.x * s, o.y * s)
+    };
+    out.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        let o = at(y as f64 + 0.5);
+        for x in 0..w {
+            let p = img.sample_bilinear_clamped((x as f64 + 0.5 + o.x) as f32, (y as f64 + 0.5 + o.y) as f32);
+            row[x * 4..x * 4 + 4].copy_from_slice(&p);
+        }
+    });
+    out
 }
 
 /// Per-frame correction homographies (current frame px → stabilised px, analysis pixels).
@@ -234,8 +340,8 @@ pub(crate) fn cover_scale(corr: &Homography, w: f64, h: f64, max: f64) -> f64 {
     hi
 }
 
-fn plan(env: &dyn FxEnv, path: &PerspectivePath, detailed: bool, smooth_frames: f64, no_motion: bool, max_scale: f64) -> Arc<Plan> {
-    let key = [0x504C_414Eu64, env.clip_key(), detailed as u64, smooth_frames.to_bits(), no_motion as u64, max_scale.to_bits()]
+fn plan(env: &dyn FxEnv, path: &PerspectivePath, detailed: bool, smooth_frames: f64, no_motion: bool, max_scale: f64, rolling: bool) -> Arc<Plan> {
+    let key = [0x504C_414Eu64, env.clip_key(), detailed as u64, smooth_frames.to_bits(), no_motion as u64, max_scale.to_bits(), rolling as u64]
         .into_iter()
         .fold(0xcbf2_9ce4_8422_2325, mix);
     if let Some(p) = plan_cache().lock().ok().and_then(|c| c.get(&key).cloned()) {
@@ -244,7 +350,7 @@ fn plan(env: &dyn FxEnv, path: &PerspectivePath, detailed: bool, smooth_frames: 
     let corr = corrections(path, smooth_frames, no_motion);
     let (aw, ah) = (path.w as f64, path.h as f64);
     let worst = |max: f64| corr.iter().map(|c| cover_scale(c, aw, ah, max)).fold(1.0, f64::max);
-    let p = Arc::new(Plan { cover_crop: worst(4.0), cover_auto: worst(max_scale), corr });
+    let p = Arc::new(Plan { cover_crop: worst(4.0), cover_auto: worst(max_scale), corr, band_offsets: if rolling { band_offsets(path) } else { Vec::new() } });
     if let Ok(mut c) = plan_cache().lock() {
         if c.len() > 64 {
             c.clear();
@@ -265,7 +371,7 @@ pub fn warp_stabilizer(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let smooth = fv(e, "smoothness", cx) as f64 / 100.0 * path.fps;
     let crop_less = fv(e, "crop_less", cx) as f64 / 100.0;
     let max_scale = (fv(e, "max_scale", cx) as f64 / 100.0).max(1.0);
-    let plan = plan(env, &path, detailed, smooth * (0.5 + crop_less), chv(e, "result") == 1, max_scale);
+    let plan = plan(env, &path, detailed, smooth * (0.5 + crop_less), chv(e, "result") == 1, max_scale, bv(e, "rolling_shutter"));
     let framing = chv(e, "framing");
     let safe = 1.0 + fv(e, "action_safe", cx) as f64 / 100.0;
     let extra = fv(e, "additional_scale", cx) as f64 / 100.0;
@@ -278,7 +384,11 @@ pub fn warp_stabilizer(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let (lw, lh) = (img.w as f64, img.h as f64);
     let z = Affine::translate(lw / 2.0, lh / 2.0).then_apply(&Affine::scale(zoom, zoom)).then_apply(&Affine::translate(-lw / 2.0, -lh / 2.0));
     let m = Homography::from_affine(&z).then(&plan.corr[k].conjugated_by_scale(s));
-    let src = img.clone();
+    // Rolling Shutter Repair: every row back to where the global pose puts it, then the usual correction
+    let src = match plan.band_offsets.get(k) {
+        Some(offsets) => undo_row_offsets(img, offsets, s),
+        None => img.clone(),
+    };
     *img = homography::warp(&src, &m);
     match framing {
         1 => {

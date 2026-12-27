@@ -616,7 +616,8 @@ pub fn builtin_page_styles() -> Vec<PageStyle> {
     ]
 }
 
-/// The built-in page style a Hungarian or spaced name stands for (`Alsó sáv`, `Lower Third`).
+/// The built-in page style a Hungarian, other-language or spaced name stands for (`Alsó sáv`,
+/// `Lower Third`, `Bauchbinde`).
 fn builtin_page_alias(n: &str) -> Option<&'static str> {
     let k: String = n.chars().filter(|c| !matches!(c, ' ' | '-' | '_')).collect();
     Some(match k.as_str() {
@@ -624,7 +625,8 @@ fn builtin_page_alias(n: &str) -> Option<&'static str> {
         "nyitó" | "nyitóképsor" | "openingcredits" | "openingtitles" => "Opening",
         "fejezet" | "fejezetcím" | "chaptertitle" => "Chapter",
         "lowerthird" | "alsósáv" | "alsóharmad" => "LowerThird",
-        _ => return None,
+        // F10-C25b: the built-in page styles in every finished CFA4 language
+        _ => return crate::lexicon::page(&k),
     })
 }
 
@@ -648,7 +650,12 @@ pub fn transition_id(name: &str) -> Option<String> {
         "kameramozgás" | "camera" | "camera move" => "motion_camera",
         "mask" | "maszk" | "maszkos feltárás" => "mask_reveal",
         "text" | "typography" | "szöveg" | "szöveges feltárás" | "tipográfia" | "tipográfiai" => "text_reveal",
-        _ => n.as_str(),
+        // F10-C25b: the transitions in every finished CFA4 language
+        _ => match crate::lexicon::transition(&crate::lexicon::compact(&n)) {
+            Some(None) => return None,
+            Some(Some(id)) => id,
+            None => n.as_str(),
+        },
     };
     Some(id.to_string())
 }

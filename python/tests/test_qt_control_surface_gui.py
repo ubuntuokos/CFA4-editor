@@ -119,7 +119,7 @@ def test_learn_panel_shows_state_hint_and_timers(app: Any) -> None:
     command.activated.emit(command.currentIndex())
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()
     assert find(d, QtWidgets.QLabel, "settings.controlSurfaces.assign.state").text() == "Learning"
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
                        "captured": {"device": NANO, "control": CC41, "mode": "cc"}})
     assert find(d, QtWidgets.QLabel, "settings.controlSurfaces.assign.state").text() == "Pending"
     assert "cc" in find(d, QtWidgets.QLabel, "settings.controlSurfaces.assign.hint").text()
@@ -178,7 +178,7 @@ def test_midi_monitor_filters(app: Any) -> None:
     device.setCurrentIndex(device.findData(NANO))
     device.activated.emit(device.currentIndex())
     assert [p for m, p in engine.sent if m == "surface.monitor"][-1]["device"] == NANO
-    engine.event.emit({"event": "surfaceMonitor", "messages": [
+    engine.engine_event.emit({"event": "surfaceMonitor", "messages": [
         {"device": NANO, "at": 1_000_000_000, "raw": "B0 10 40", "decoded": "Ch 1 CC 16 = 64"},
         {"device": NANO, "at": 1_100_000_000, "raw": "90 3C 64", "decoded": "Ch 1 Note On 60"},
     ]})

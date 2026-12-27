@@ -29,6 +29,10 @@ pub const POLKIT_ACTION: &str = "/usr/share/polkit-1/actions/org.cfa4.system-hel
 const MAX_ANSWER: usize = 1024 * 1024;
 /// Component ids the helper knows (its own list decides; this only keeps junk out of the argv).
 const COMPONENTS: &[&str] = &["gpu-access", "vaapi-drivers", "npu-check"];
+/// Components that are not on the Settings root page: a client asks for one by id (`system.components`
+/// with `component`, `system.plan`, `system.apply`, `system.disable`). The deck udev rule (AC-12,
+/// AC-09) belongs to the Controller Devices page.
+const ON_DEMAND: &[&str] = &["deck-udev-rule"];
 
 /// The plans shown to the user, by `component` + `undo`: (text, digest).
 static PLANS: Mutex<Option<HashMap<String, (String, String)>>> = Mutex::new(None);
@@ -49,7 +53,7 @@ pub fn helper_path() -> Option<PathBuf> {
 
 fn component(params: &Value) -> Result<String, String> {
     let c = params.get("component").and_then(Value::as_str).ok_or("component is missing")?;
-    if COMPONENTS.contains(&c) { Ok(c.to_string()) } else { Err(format!("unknown component: {c}")) }
+    if COMPONENTS.contains(&c) || ON_DEMAND.contains(&c) { Ok(c.to_string()) } else { Err(format!("unknown component: {c}")) }
 }
 
 fn key(component: &str, undo: bool) -> String {
@@ -67,13 +71,17 @@ fn parse_answer(stdout: &[u8]) -> Result<Value, String> {
     serde_json::from_slice::<Value>(bytes).map_err(|e| format!("the helper's answer is not JSON: {e}"))
 }
 
-/// `system.components`.
+/// `system.components`. With `component` (an on-demand id) only that component is checked.
 pub fn components(params: &Value) -> Value {
-    let _ = params;
+    let wanted = params.get("component").and_then(Value::as_str).filter(|c| ON_DEMAND.contains(c));
     let Some(h) = helper_path() else {
-        return not_found();
+        return wanted.map_or_else(not_found, not_found_one);
     };
-    match helper(&h, &["status"]) {
+    let args: Vec<&str> = match wanted {
+        Some(c) => vec!["status", "--component", c],
+        None => vec!["status"],
+    };
+    match helper(&h, &args) {
         Ok(v) => with_install(v),
         Err(e) => json!({"ok": false, "error": e, "components": [], "install": install_state()}),
     }
@@ -85,6 +93,11 @@ fn not_found() -> Value {
         .map(|c| json!({"check": {"component": c, "state": "not_checked", "details": ["cfa4-system-helper is not installed"], "guidance": [], "can_apply": false}}))
         .collect();
     json!({"ok": false, "error": "cfa4-system-helper is not installed", "components": components, "install": install_state()})
+}
+
+fn not_found_one(component: &str) -> Value {
+    let check = json!({"component": component, "state": "not_checked", "details": ["cfa4-system-helper is not installed"], "guidance": [], "can_apply": false});
+    json!({"ok": false, "error": "cfa4-system-helper is not installed", "components": [{"check": check}], "install": install_state()})
 }
 
 /// Whether changes can run here: pkexec, the installed helper and its polkit action.
@@ -218,6 +231,19 @@ mod tests {
         let ids: Vec<&str> = v["components"].as_array().unwrap().iter().filter_map(|c| c["check"]["component"].as_str()).collect();
         assert_eq!(ids, COMPONENTS);
         assert!(v["install"]["canApply"].is_boolean());
+    }
+
+    #[test]
+    fn the_deck_rule_is_known_but_not_on_the_root_page() {
+        assert_eq!(component(&json!({"component": "deck-udev-rule"})).unwrap(), "deck-udev-rule");
+        assert!(component(&json!({"component": "deck-udev-rule; rm"})).is_err());
+        let one = components(&json!({"component": "deck-udev-rule"}));
+        let ids: Vec<&str> = one["components"].as_array().unwrap().iter().filter_map(|c| c["check"]["component"].as_str()).collect();
+        assert_eq!(ids, ["deck-udev-rule"]);
+        // a component that is not on demand is not selectable: the root page's list stays whole
+        let all = components(&json!({"component": "gpu-access"}));
+        assert_eq!(all["components"].as_array().unwrap().len(), COMPONENTS.len());
+        assert!(start("apply", &json!({"component": "deck-udev-rule"})).unwrap_err().contains("digest"));
     }
 
     #[test]

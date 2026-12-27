@@ -7,7 +7,8 @@
 //! - **FCPXML** 1.9–1.11 ([`fcpxml`]);
 //! - **OpenTimelineIO** JSON (`.otio`) ([`otio`]);
 //! - **AAF** (`.aaf`, Edit Protocol, structured storage) ([`aaf`]);
-//! - **OMF Interchange 2.0** (`.omf`, Bento) for audio post ([`omf`]).
+//! - **OMF Interchange 2.0** (`.omf`, Bento) for audio post ([`omf`]);
+//! - **Premiere Pro projects** (`.prproj`, gzip XML), import only ([`prproj`], reader only so far).
 //!
 //! AAF and OMF can embed or consolidate audio: [`essence::audio_needs`] lists what the caller
 //! (the engine) has to render, and [`essence::MediaOptions`] passes the result back in.
@@ -33,6 +34,7 @@ pub mod fcp7;
 pub mod fcpxml;
 pub mod omf;
 pub mod otio;
+pub mod prproj;
 
 mod common;
 mod comp;
@@ -68,14 +70,16 @@ pub enum Format {
     Omf,
     /// MLT XML: Kdenlive (`.kdenlive`) and Shotcut (`.mlt`) projects. Import only.
     Mlt,
+    /// Adobe Premiere Pro project (`.prproj`, gzip XML). Import only.
+    Prproj,
 }
 
 impl Format {
-    pub const ALL: [Format; 7] = [Format::Edl, Format::Fcp7Xml, Format::Fcpxml, Format::Otio, Format::Aaf, Format::Omf, Format::Mlt];
+    pub const ALL: [Format; 8] = [Format::Edl, Format::Fcp7Xml, Format::Fcpxml, Format::Otio, Format::Aaf, Format::Omf, Format::Mlt, Format::Prproj];
 
-    /// Whether CFA4 can write this format (MLT/Kdenlive/Shotcut projects are import only).
+    /// Whether CFA4 can write this format (MLT/Kdenlive/Shotcut and Premiere projects are import only).
     pub fn can_export(self) -> bool {
-        !matches!(self, Format::Mlt)
+        !matches!(self, Format::Mlt | Format::Prproj)
     }
 
     pub fn name(self) -> &'static str {
@@ -87,6 +91,7 @@ impl Format {
             Format::Aaf => "AAF",
             Format::Omf => "OMF",
             Format::Mlt => "MLT XML (Kdenlive, Shotcut)",
+            Format::Prproj => "Premiere Pro project",
         }
     }
 
@@ -100,6 +105,7 @@ impl Format {
             Format::Aaf => "aaf",
             Format::Omf => "omf",
             Format::Mlt => "kdenlive",
+            Format::Prproj => "prproj",
         }
     }
 
@@ -114,6 +120,7 @@ impl Format {
             "aaf" => Some(Format::Aaf),
             "omf" | "omfi" => Some(Format::Omf),
             "kdenlive" | "mlt" => Some(Format::Mlt),
+            "prproj" => Some(Format::Prproj),
             _ => None,
         }
     }
@@ -126,6 +133,9 @@ pub fn detect(bytes: &[u8], extension: Option<&str>) -> Option<Format> {
     }
     if omf::sniff(bytes) && extension.is_none_or(|e| matches!(Format::from_extension(e), None | Some(Format::Omf))) {
         return Some(Format::Omf);
+    }
+    if prproj::sniff(bytes) {
+        return Some(Format::Prproj);
     }
     let head = String::from_utf8_lossy(&bytes[..bytes.len().min(4096)]);
     let head = head.trim_start_matches('\u{feff}').trim_start();
@@ -383,6 +393,9 @@ pub fn import_with(bytes: &[u8], format: Format, opts: &ImportOptions) -> Result
         }
         return Ok((imported, report));
     }
+    if format == Format::Prproj {
+        return prproj::import(bytes, opts).map(|imported| (imported, Report::default()));
+    }
     let text = decode_text(bytes);
     let mut report = Report::default();
     let imported = match format {
@@ -391,7 +404,7 @@ pub fn import_with(bytes: &[u8], format: Format, opts: &ImportOptions) -> Result
         Format::Fcpxml => fcpxml::import(&text, opts, &mut report)?,
         Format::Otio => otio::import(&text, opts, &mut report)?,
         Format::Mlt => mlt::import(&text, opts, &mut report)?,
-        Format::Aaf | Format::Omf => return Err(Error::Other("AAF / OMF are binary documents".into())),
+        Format::Aaf | Format::Omf | Format::Prproj => return Err(Error::Other("AAF / OMF / Premiere projects are binary documents".into())),
     };
     Ok((imported, report))
 }
@@ -510,6 +523,7 @@ pub fn export(project: &Project, sequence: ItemId, format: Format, opts: &Export
         Format::Otio => otio::export(project, sequence, opts, &mut report)?,
         Format::Mlt => return Err(Error::Other("MLT / Kdenlive / Shotcut projects can be imported but not exported".into())),
         Format::Aaf | Format::Omf => return Err(Error::Other("AAF / OMF are binary documents".into())),
+        Format::Prproj => return Err(Error::Other("Premiere Pro projects can be imported but not exported".into())),
     };
     Ok((text.into_bytes(), report))
 }

@@ -23,6 +23,8 @@ fn params_map_onto_the_request() {
         "isdcfName": false,
         "threads": 4,
         "configDir": "/cfg",
+        "audioLanguage": " hu-HU ",
+        "subtitleLanguage": "en-GB",
     });
     let r = request_from_params("dcpomatic.makeDcp", &p).unwrap();
     assert_eq!(r.name, "My Film", "the name defaults to the output folder's");
@@ -35,14 +37,15 @@ fn params_map_onto_the_request() {
     assert_eq!(r.standard, Standard::Interop);
     assert_eq!(r.resolution, Some(Resolution::FourK));
     assert_eq!(r.container, Some(Container::Scope));
-    let c = request_from_params("dcpomatic.makeDcp", &json!({"content": "/a.mov", "output": "/o/f", "container": "1.78"})).unwrap();
+    let c = request_from_params("dcpomatic.makeDcp", &json!({"content": "/a.mov", "output": "/o/f", "container": "1.78", "audioLanguage": "hu"})).unwrap();
     assert_eq!(c.container.map(Container::ratio_id), Some("178"));
     assert_eq!((r.frame_rate, r.audio_channels, r.video_bit_rate_mbps, r.threads), (Some(24), Some(8), Some(200), Some(4)));
     assert!(r.three_d && r.encrypt && !r.isdcf_name);
     assert_eq!(r.subtitles, [PathBuf::from("/m/en.srt"), PathBuf::from("/m/hu.srt")]);
     assert_eq!(r.config_dir, Some(PathBuf::from("/cfg")));
+    assert_eq!((r.audio_language.as_deref(), r.subtitle_language.as_deref()), (Some("hu-HU"), Some("en-GB")));
 
-    let min = request_from_params("dcpomatic.makeDcp", &json!({"content": "/m/a.mov", "output": "/o/f", "name": "Short"})).unwrap();
+    let min = request_from_params("dcpomatic.makeDcp", &json!({"content": "/m/a.mov", "output": "/o/f", "name": "Short", "audioLanguage": "hu-HU"})).unwrap();
     assert_eq!((min.name.as_str(), min.content_kind, min.standard, min.isdcf_name), ("Short", ContentKind::Test, Standard::Smpte, true));
 }
 
@@ -65,6 +68,11 @@ fn bad_params_are_refused() {
         (json!({"content": "/a.mov", "output": 7}), "output"),
         (json!({"content": "/a.mov", "output": "/o/f", "threeD": 1}), "threeD"),
         (json!({"content": [{"path": "/a.mov", "channel": "Q"}], "output": "/o/f"}), "content"),
+        // CFA4-DCPOMATIC-002 K3, D5: the sound language is required
+        (json!({"content": "/a.mov", "output": "/o/f"}), "audioLanguage"),
+        (json!({"content": "/a.mov", "output": "/o/f", "audioLanguage": " "}), "audioLanguage"),
+        (json!({"content": "/a.mov", "output": "/o/f", "audioLanguage": 36}), "audioLanguage"),
+        (json!({"content": "/a.mov", "output": "/o/f", "audioLanguage": "hu", "subtitleLanguage": []}), "subtitleLanguage"),
     ] {
         let e = request_from_params(cmd, &p).unwrap_err().to_string();
         assert!(e.contains(want), "{p}: {e}");
@@ -78,6 +86,7 @@ fn commands_are_registered() {
     let mut s = crate::Session::default();
     let st = status(&mut s, &json!({})).unwrap();
     assert!(st["available"].is_boolean() && st["minimumVersion"] == "2.18.51", "{st}");
+    assert!(st["available"] == true || st["notInThisPackage"].is_boolean(), "{st}");
 }
 
 #[test]

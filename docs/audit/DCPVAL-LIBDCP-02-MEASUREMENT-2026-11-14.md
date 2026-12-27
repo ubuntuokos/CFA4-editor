@@ -1,6 +1,6 @@
 # DCPVAL-LIBDCP-02 – A CFA4 DCP-exportja a libdcp `dcpverify`-án, a javítások után (ellenőrző mérés)
 
-**Terv:** [CFA4-DCPVAL-LIBDCP-001](../plans/CFA4-DCPVAL-LIBDCP-001-FINAL-1.0.md) és [1.1-es kiegészítése](../plans/CFA4-DCPVAL-LIBDCP-001-FINAL-1.1-KIEGESZITES.md), 7. fázis · **Dátum:** 2026-11-14 · **Kód nem változott.**
+**Terv:** [CFA4-DCPVAL-LIBDCP-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DCPVAL-LIBDCP-001-FINAL-1.0.md) és [1.1-es kiegészítése](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DCPVAL-LIBDCP-001-FINAL-1.1-KIEGESZITES.md), 7. fázis · **Dátum:** 2026-11-14 · **Kód nem változott.**
 
 Előzmény: [DCPVAL-LIBDCP-01](DCPVAL-LIBDCP-01-MEASUREMENT-2026-11-14.md). Ott a `dcpverify` minden képkockán MCT-hibát jelzett, `MainMarkers`-hibát, 2K-ban pedig guard bit-hibát. A rövid, 10 képkockás és `feature` jelölésű tesztminta több mellékhatást is hozott.
 

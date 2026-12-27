@@ -11,6 +11,9 @@ pub enum Codec {
     Avc { avcc: Vec<u8> },
     /// `V_MPEGH/ISO/HEVC`; payload is an `HEVCDecoderConfigurationRecord` (hvcC).
     Hevc { hvcc: Vec<u8> },
+    /// `V_MPEGI/ISO/VVC`; payload is a `VvcDecoderConfigurationRecord` (the `vvcC` box without its
+    /// version and flags); blocks hold length-prefixed NAL units as in ISO/IEC 14496-15.
+    Vvc { vvcc: Vec<u8> },
     /// `V_VP8`.
     Vp8,
     /// `V_VP9`; `CodecPrivate` (optional) holds VP9 codec feature metadata.
@@ -79,6 +82,7 @@ impl Codec {
         match self {
             Codec::Avc { .. } => "h264".into(),
             Codec::Hevc { .. } => "hevc".into(),
+            Codec::Vvc { .. } => "vvc".into(),
             Codec::Vp8 => "vp8".into(),
             Codec::Vp9 { .. } => "vp9".into(),
             Codec::Av1 { .. } => "av1".into(),
@@ -197,6 +201,7 @@ pub(crate) fn map_codec(id: &str, private: &[u8], audio: Option<&crate::AudioInf
     match id {
         "V_MPEG4/ISO/AVC" => Codec::Avc { avcc: p },
         "V_MPEGH/ISO/HEVC" => Codec::Hevc { hvcc: p },
+        "V_MPEGI/ISO/VVC" => Codec::Vvc { vvcc: p },
         "V_VP8" => Codec::Vp8,
         "V_VP9" => Codec::Vp9 { private: p },
         "V_AV1" => Codec::Av1 { av1c: p },
@@ -266,6 +271,8 @@ mod tests {
     #[test]
     fn mapping() {
         assert_eq!(map_codec("V_MPEG4/ISO/AVC", &[1, 2], None), Codec::Avc { avcc: vec![1, 2] });
+        assert_eq!(map_codec("V_MPEGI/ISO/VVC", &[0xFF, 0], None), Codec::Vvc { vvcc: vec![0xFF, 0] });
+        assert_eq!(map_codec("V_MPEGI/ISO/VVC", &[], None).name(), "vvc");
         assert_eq!(map_codec("V_APV", &[1, 2, 3], None), Codec::Apv { apvc: vec![1, 2, 3] });
         assert_eq!(map_codec("V_APV", &[], None).name(), "apv");
         assert_eq!(map_codec("V_PRORES", b"apcn", None), Codec::ProRes { fourcc: Some(*b"apcn") });

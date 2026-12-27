@@ -397,6 +397,7 @@ fn finish(s: &mut Session, analysed: &[Analysed], preview: bool, skipped: usize)
         for (k, (a, b)) in regions.iter().enumerate() {
             let id = MarkerId(ctx.alloc());
             q.markers.push(Marker {
+                shot_ref: None,
                 id,
                 start: *a,
                 duration: *b - *a,
