@@ -12,7 +12,8 @@ fn session() -> Session {
 fn every_camera_apps_command_is_registered() {
     let mut s = session();
     for id in all_command_ids() {
-        assert!(crate::commands::find(id).is_some(), "{id} is not registered");
+        let spec = crate::commands::find(id).unwrap_or_else(|| panic!("{id} is not registered"));
+        assert_ne!(spec.label, id, "{id} still uses the command id as its label");
         let result = s.execute(id, json!({}));
         if cfa4_camera_apps::commands::is_query(id) {
             assert!(result.is_ok(), "{id} query failed: {result:?}");

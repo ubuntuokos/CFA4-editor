@@ -10,16 +10,16 @@ use crate::commands::{CommandSpec, always, bad};
 use crate::{Result, Session};
 
 macro_rules! query {
-    ($id:literal, $run:expr) => {
-        CommandSpec { id: $id, label: $id, menu: &[], shortcut: None, params: "{}", enabled: always, run: $run, journal: false }
+    ($id:literal, $label:literal, $run:expr) => {
+        CommandSpec { id: $id, label: $label, menu: &[], shortcut: None, params: "{}", enabled: always, run: $run, journal: false }
     };
 }
 
 macro_rules! later {
-    ($id:literal) => {
+    ($id:literal, $label:literal) => {
         CommandSpec {
             id: $id,
-            label: $id,
+            label: $label,
             menu: &[],
             shortcut: None,
             params: "{}",
@@ -32,37 +32,37 @@ macro_rules! later {
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
-        later!("camera.ctrl.track.start"),
-        later!("camera.ctrl.track.stop"),
-        query!("camera.ctrl.track.list", ctrl_track_list),
-        later!("camera.ctrl.track.clear"),
-        later!("camera.ctrl.script.run"),
-        later!("camera.ctrl.script.stop"),
-        later!("camera.ctrl.binding.set"),
-        query!("camera.ctrl.binding.list", ctrl_binding_list),
-        later!("camera.track.solve.start"),
-        query!("camera.track.solve.status", track_status),
-        later!("camera.track.solve.stop"),
-        query!("camera.track.result.get", track_result_get),
-        query!("camera.track.result.list", track_result_list),
-        later!("camera.track.export"),
-        later!("camera.mark.plan.add"),
-        later!("camera.mark.element.add"),
-        later!("camera.mark.element.set"),
-        later!("camera.mark.element.remove"),
-        later!("camera.mark.camera.add"),
-        later!("camera.mark.camera.set"),
-        query!("camera.mark.viewfinder.preview", mark_viewfinder_preview),
-        query!("camera.mark.shot.list", mark_shot_list),
-        later!("camera.mark.shot.add"),
-        later!("camera.mark.shot.set"),
-        later!("camera.mark.shot.remove"),
-        later!("camera.mark.checks.run"),
-        later!("camera.mark.storyboard.add"),
-        later!("camera.mark.export.pdf"),
-        later!("camera.mark.export.csv"),
-        later!("camera.mark.export.video"),
-        later!("camera.mark.import.json"),
+        later!("camera.ctrl.track.start", "Start Object Tracking"),
+        later!("camera.ctrl.track.stop", "Stop Object Tracking"),
+        query!("camera.ctrl.track.list", "List Object Tracks", ctrl_track_list),
+        later!("camera.ctrl.track.clear", "Clear Object Tracks"),
+        later!("camera.ctrl.script.run", "Run Object Tracking Script"),
+        later!("camera.ctrl.script.stop", "Stop Object Tracking Script"),
+        later!("camera.ctrl.binding.set", "Set Object Tracking Binding"),
+        query!("camera.ctrl.binding.list", "List Object Tracking Bindings", ctrl_binding_list),
+        later!("camera.track.solve.start", "Start Camera Track Solve"),
+        query!("camera.track.solve.status", "Camera Track Solve Status", track_status),
+        later!("camera.track.solve.stop", "Stop Camera Track Solve"),
+        query!("camera.track.result.get", "Get Camera Track Result", track_result_get),
+        query!("camera.track.result.list", "List Camera Track Results", track_result_list),
+        later!("camera.track.export", "Export Camera Track"),
+        later!("camera.mark.plan.add", "Add Camera Mark Plan"),
+        later!("camera.mark.element.add", "Add Camera Mark Element"),
+        later!("camera.mark.element.set", "Set Camera Mark Element"),
+        later!("camera.mark.element.remove", "Remove Camera Mark Element"),
+        later!("camera.mark.camera.add", "Add Camera Mark Camera"),
+        later!("camera.mark.camera.set", "Set Camera Mark Camera"),
+        query!("camera.mark.viewfinder.preview", "Preview Camera Mark Viewfinder", mark_viewfinder_preview),
+        query!("camera.mark.shot.list", "List Camera Mark Shots", mark_shot_list),
+        later!("camera.mark.shot.add", "Add Camera Mark Shot"),
+        later!("camera.mark.shot.set", "Set Camera Mark Shot"),
+        later!("camera.mark.shot.remove", "Remove Camera Mark Shot"),
+        later!("camera.mark.checks.run", "Run Camera Mark Checks"),
+        later!("camera.mark.storyboard.add", "Add Camera Mark Storyboard"),
+        later!("camera.mark.export.pdf", "Export Camera Marks PDF"),
+        later!("camera.mark.export.csv", "Export Camera Marks CSV"),
+        later!("camera.mark.export.video", "Export Camera Marks Video"),
+        later!("camera.mark.import.json", "Import Camera Marks JSON"),
     ]
 }
 

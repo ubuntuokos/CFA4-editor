@@ -265,7 +265,7 @@ pub fn reframe_sequence(s: &mut Session, seq: ItemId, (name, aw, ah): (&str, u32
 /// Metadata of a reframed copy: the source sequence's id…
 pub(crate) const REFRAMED_FROM: &str = "Reframed From";
 /// …and the aspect it was reframed to.
-const REFRAMED_ASPECT: &str = "Reframed Aspect";
+pub(crate) const REFRAMED_ASPECT: &str = "Reframed Aspect";
 
 /// The reframed copy of `seq` at aspect `name` an earlier run made, if it still exists.
 pub(crate) fn reframed_copy(s: &Session, seq: ItemId, name: &str) -> Option<ItemId> {

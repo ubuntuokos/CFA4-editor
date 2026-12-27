@@ -15,12 +15,14 @@ from __future__ import annotations
 
 import re
 import time
+from dataclasses import dataclass, field
 from typing import Any
 
 from PySide6.QtCore import (
     QEvent,
     QItemSelection,
     QItemSelectionModel,
+    QLineF,
     QModelIndex,
     QObject,
     QPoint,
@@ -29,7 +31,18 @@ from PySide6.QtCore import (
     QRectF,
     Qt,
 )
-from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPen, QWheelEvent
+from PySide6.QtGui import (
+    QColor,
+    QEventPoint,
+    QInputDevice,
+    QMouseEvent,
+    QNativeGestureEvent,
+    QPainter,
+    QPen,
+    QTouchEvent,
+    QWheelEvent,
+    QWindow,
+)
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QAbstractSpinBox,
@@ -52,6 +65,7 @@ from PySide6.QtWidgets import (
 )
 
 from .i18n import N_, TR, tr
+from .design import content_panels as CP
 
 # Errors the engine names in the HUD frame (English source; shown translated).
 # MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
@@ -210,7 +224,7 @@ class GestureHud(QWidget):
             return
         painter = QPainter(self)
         contrast = bool(frame.get("contrast"))
-        ink = QColor(255, 255, 255) if contrast else QColor(80, 160, 255)
+        ink = QColor(CP.WHITE) if contrast else QColor(CP.GESTURE_INK)
         painter.setPen(QPen(ink, 2))
         raw_trail = frame.get("trail")
         trail = raw_trail if isinstance(raw_trail, list) else []
@@ -229,7 +243,7 @@ class GestureHud(QWidget):
         if not lines:
             painter.end()
             return
-        painter.fillRect(12, 12, 280, 18 * len(lines) + 12, QColor(0, 0, 0, 180 if contrast else 120))
+        painter.fillRect(12, 12, 280, 18 * len(lines) + 12, QColor(*CP.BLACK_RGB, 180 if contrast else 120))
         painter.setPen(ink)
         for index, line in enumerate(lines):
             painter.drawText(20, 30 + index * 18, line)
@@ -612,6 +626,73 @@ def _lines(frame: dict[str, Any]) -> list[str]:
     return lines
 
 
+# G3: the gestures only a touchpad or touch screen makes (no mouse stroke has these ids)
+NATIVE_GESTURE_IDS = ("native.pinch.in", "native.pinch.out", "native.rotate.left", "native.rotate.right")
+
+# G3: a touchpad is not always listed as a device; a gesture that arrived proves it
+seen_native_gesture = False
+
+
+def gesture_capabilities() -> tuple[bool, bool]:
+    """(touch screen, touchpad gestures) as Qt reports them; nothing is assumed."""
+    kinds = {device.type() for device in QInputDevice.devices()}
+    return (
+        QInputDevice.DeviceType.TouchScreen in kinds,
+        seen_native_gesture or QInputDevice.DeviceType.TouchPad in kinds,
+    )
+
+
+def _permille(value: float) -> int:
+    return round(max(-1_000_000.0, min(1_000_000.0, value)) * 1000) if value == value else 0
+
+
+@dataclass
+class TouchSum:
+    """What a gesture moved: scale change (1.0 = doubled), degrees clockwise, pixels."""
+
+    fingers: int = 0
+    zoom: float = 0.0
+    rotate: float = 0.0
+    pan: QPointF = field(default_factory=QPointF)
+
+
+@dataclass
+class TouchFingers:
+    total: TouchSum = field(default_factory=TouchSum)
+    base: dict[int, QPointF] = field(default_factory=dict)
+    at: QPointF = field(default_factory=QPointF)
+
+    def add(self, points: dict[int, QPointF]) -> bool:
+        """Measure the fingers against where they started; True when the second one arrives."""
+        if len(points) < 2:
+            return False
+        if len(points) > self.total.fingers:  # one more finger: measure from here
+            second = self.total.fingers < 2
+            self.total = TouchSum(fingers=len(points))
+            self.base = dict(points)
+            self.at = _centre(points)
+            return second
+        if points.keys() != self.base.keys():
+            return False  # fingers are lifting: keep the last measure
+        start, now = _centre(self.base), _centre(points)
+        self.total.pan = now - start
+        first, second_id = sorted(self.base)[:2]
+        before = QLineF(self.base[first], self.base[second_id])
+        after = QLineF(points[first], points[second_id])
+        if before.length() > 1:
+            self.total.zoom = after.length() / before.length() - 1
+            # QLineF angles run counter-clockwise on screen
+            self.total.rotate = (before.angle() - after.angle() + 180) % 360 - 180
+        return False
+
+
+def _centre(points: dict[int, QPointF]) -> QPointF:
+    total = QPointF()
+    for p in points.values():
+        total += p
+    return total / len(points)
+
+
 class GestureLayer(QObject):
     """Follows the window size, and feeds the engine only while gestures are armed.
 
@@ -645,6 +726,8 @@ class GestureLayer(QObject):
         # a parent (propagation) or to the window's own filter is not reported again
         self._last_key: tuple[object, ...] | None = None
         self._last_chain: list[QWidget] = []
+        self._gesture: TouchSum | None = None  # G3: the running touchpad gesture
+        self._fingers: TouchFingers | None = None  # G3: the running touch screen sequence
         window.installEventFilter(self)
         app = QApplication.instance()
         if app is not None:
@@ -684,6 +767,77 @@ class GestureLayer(QObject):
         label = self._command_labels().get(hint)
         return {**frame, "hint": label} if label else frame
 
+    # ----- G3: touchpad and touch screen gestures (recognised by the engine) -----
+    def _native(self, event: QNativeGestureEvent) -> None:
+        global seen_native_gesture
+        seen_native_gesture = True
+        kind = event.gestureType()
+        if kind == Qt.NativeGestureType.BeginNativeGesture:
+            self._gesture = TouchSum(fingers=event.fingerCount())
+            return
+        total = self._gesture
+        if total is None:
+            return
+        total.fingers = max(total.fingers, event.fingerCount())
+        if kind == Qt.NativeGestureType.ZoomNativeGesture:
+            total.zoom += event.value()
+        elif kind == Qt.NativeGestureType.RotateNativeGesture:
+            total.rotate += event.value()
+        elif kind == Qt.NativeGestureType.PanNativeGesture:
+            total.pan += event.delta()
+        elif kind == Qt.NativeGestureType.EndNativeGesture:
+            self._gesture = None
+            self._send_gesture(total, event.globalPosition().toPoint())
+
+    def _touch(self, event: QTouchEvent) -> None:
+        """Two or more fingers on a touch screen; one finger stays Qt's synthesized mouse."""
+        if event.device().type() != QInputDevice.DeviceType.TouchScreen:
+            return
+        kind = event.type()
+        if kind == QEvent.Type.TouchBegin:
+            self._fingers = TouchFingers()
+        fingers = self._fingers
+        if fingers is None:
+            return
+        if kind == QEvent.Type.TouchCancel:
+            self._fingers = None
+            return
+        points = {p.id(): p.globalPosition() for p in event.points() if p.state() != QEventPoint.State.Released}
+        if fingers.add(points):
+            self._cancel_timeline_drag("touch")  # the first finger may have started one
+        if kind == QEvent.Type.TouchEnd:
+            self._fingers = None
+            if fingers.total.fingers >= 2:
+                self._send_gesture(fingers.total, fingers.at.toPoint())
+
+    def _send_gesture(self, total: TouchSum, at: QPoint) -> None:
+        app = QApplication.instance()
+        if isinstance(app, QApplication) and (app.activeModalWidget() is not None or app.activePopupWidget() is not None):
+            return
+        widget = QApplication.widgetAt(at)
+        self._send(
+            {
+                "op": "native",
+                "fingers": total.fingers,
+                "zoom": _permille(total.zoom),
+                "rotate": _permille(total.rotate),
+                "panX": round(total.pan.x()),
+                "panY": round(total.pan.y()),
+                "tNs": time.monotonic_ns(),
+                "from": "window",
+                "widget": _widget_name(widget) if widget is not None else "",
+            }
+        )
+
+    def _cancel_timeline_drag(self, reason: str) -> None:
+        """IA-04 / IA-05: the Timeline owns drag cancel; this layer only forwards the gesture."""
+        window = getattr(self, "_window", None)
+        timeline = getattr(window, "timeline", None)
+        canvas = getattr(timeline, "canvas", None)
+        cancel = getattr(canvas, "cancel_drag", None)
+        if callable(cancel):
+            cancel(reason)
+
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         # Qt can deliver this while the object is being constructed or destroyed.
         window = getattr(self, "_window", None)
@@ -704,6 +858,17 @@ class GestureLayer(QObject):
         if watched is window and event.type() == QEvent.Type.WindowDeactivate and not self._armed:
             # MG7 E7: the armed path below sends ``focus`` as before; unarmed only the signal
             self._window_state("focus")
+            self._cancel_timeline_drag("window")
+            return False
+        if event.type() == QEvent.Type.KeyPress and watched is window:
+            key = getattr(event, "key", lambda: None)()
+            if key == Qt.Key.Key_Escape:
+                # IA-04: Timeline drag cancel does not depend on an armed gesture or ``_down``.
+                self._cancel_timeline_drag("escape")
+                if self._armed and not self._synthetic and self._down:
+                    self._send({"op": "cancel", "from": "window", "tNs": time.monotonic_ns()})
+                    self._down.clear()
+                    self._claims.clear()
             return False
         if not self._armed or self._synthetic:
             return False
@@ -711,14 +876,15 @@ class GestureLayer(QObject):
             self._send({"op": "focus", "from": "window", "tNs": time.monotonic_ns()})
             self._down.clear()
             self._reset()
+            self._cancel_timeline_drag("window")
             return False
-        if event.type() == QEvent.Type.KeyPress and watched is window and self._down:
-            key = getattr(event, "key", lambda: None)()
-            if key == Qt.Key.Key_Escape:
-                self._send({"op": "cancel", "from": "window", "tNs": time.monotonic_ns()})
-                self._down.clear()
-                self._claims.clear()
-            return False
+        if isinstance(watched, QWindow):  # once per event, whichever widget is under the fingers
+            if isinstance(event, QNativeGestureEvent):
+                self._native(event)
+                return False
+            if isinstance(event, QTouchEvent):
+                self._touch(event)
+                return False
         if isinstance(event, QWheelEvent):
             return self._wheel(watched, event)
         if not isinstance(event, QMouseEvent):

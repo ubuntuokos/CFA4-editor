@@ -8,7 +8,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-use cfa4_dv::{Aspect, Decoder, Encoder, EncoderConfig, EncoderInput, Format, System, Timecode};
+use cfa4_dv::{Aspect, Decoder, Encoder, EncoderConfig, EncoderInput, Format, HdLayout, System, Timecode};
 
 struct Spec {
     name: &'static str,
@@ -17,8 +17,10 @@ struct Spec {
     cfg: EncoderConfig,
     /// ffmpeg's `dvvideo` options for the same format (reference quality).
     ff_enc: &'static [&'static str],
-    /// Whether the encoder writes the sound (DVCPRO 50 frames carry silence for now).
+    /// Whether the encoder writes the sound (DVCPRO 50 / HD frames carry silence for now).
     audio: bool,
+    /// Frame rate of the raw pictures handed to ffmpeg's encoder.
+    rate: &'static str,
 }
 
 const FRAMES: usize = 5;
@@ -28,40 +30,81 @@ const SPECS: &[Spec] = &[
         name: "enc_dv25_525_411",
         lavfi: "testsrc2=size=720x480:rate=30000/1001",
         pix_fmt: "yuv411p",
-        cfg: EncoderConfig { system: System::Lines525, format: Format::Dv25, aspect: Aspect::Ratio4x3 },
+        cfg: EncoderConfig { system: System::Lines525, format: Format::Dv25, aspect: Aspect::Ratio4x3, hd: HdLayout::Interlaced1080 },
         ff_enc: &[],
+        rate: "30000/1001",
         audio: true,
     },
     Spec {
         name: "enc_dv25_625_420_wide_interlaced",
         lavfi: "mandelbrot=size=720x576:rate=50,tinterlace=mode=interleave_top",
         pix_fmt: "yuv420p",
-        cfg: EncoderConfig { system: System::Lines625, format: Format::Dv25, aspect: Aspect::Ratio16x9 },
+        cfg: EncoderConfig { system: System::Lines625, format: Format::Dv25, aspect: Aspect::Ratio16x9, hd: HdLayout::Interlaced1080 },
         ff_enc: &["-flags", "+ildct", "-aspect", "16:9"],
+        rate: "25",
         audio: true,
     },
     Spec {
         name: "enc_dvcpro25_625_411",
         lavfi: "testsrc2=size=720x576:rate=25",
         pix_fmt: "yuv411p",
-        cfg: EncoderConfig { system: System::Lines625, format: Format::Dvcpro25, aspect: Aspect::Ratio4x3 },
+        cfg: EncoderConfig { system: System::Lines625, format: Format::Dvcpro25, aspect: Aspect::Ratio4x3, hd: HdLayout::Interlaced1080 },
         ff_enc: &[],
+        rate: "25",
         audio: true,
     },
     Spec {
         name: "enc_dvcpro50_525_422",
         lavfi: "testsrc2=size=720x480:rate=30000/1001",
         pix_fmt: "yuv422p",
-        cfg: EncoderConfig { system: System::Lines525, format: Format::Dvcpro50, aspect: Aspect::Ratio4x3 },
+        cfg: EncoderConfig { system: System::Lines525, format: Format::Dvcpro50, aspect: Aspect::Ratio4x3, hd: HdLayout::Interlaced1080 },
         ff_enc: &["-b:v", "50M"],
+        rate: "30000/1001",
         audio: false,
     },
     Spec {
         name: "enc_dvcpro50_625_422_wide_interlaced",
         lavfi: "mandelbrot=size=720x576:rate=25,tinterlace=mode=interleave_top",
         pix_fmt: "yuv422p",
-        cfg: EncoderConfig { system: System::Lines625, format: Format::Dvcpro50, aspect: Aspect::Ratio16x9 },
+        cfg: EncoderConfig { system: System::Lines625, format: Format::Dvcpro50, aspect: Aspect::Ratio16x9, hd: HdLayout::Interlaced1080 },
         ff_enc: &["-b:v", "50M", "-flags", "+ildct", "-aspect", "16:9"],
+        rate: "25",
+        audio: false,
+    },
+    Spec {
+        name: "enc_dvcprohd_1080i60",
+        lavfi: "testsrc2=size=1280x1080:rate=30000/1001",
+        pix_fmt: "yuv422p",
+        cfg: EncoderConfig { system: System::Lines525, format: Format::DvcproHd, aspect: Aspect::Ratio16x9, hd: HdLayout::Interlaced1080 },
+        ff_enc: &[],
+        rate: "30000/1001",
+        audio: false,
+    },
+    Spec {
+        name: "enc_dvcprohd_1080i50_interlaced",
+        lavfi: "mandelbrot=size=1440x1080:rate=50,tinterlace=mode=interleave_top",
+        pix_fmt: "yuv422p",
+        cfg: EncoderConfig { system: System::Lines625, format: Format::DvcproHd, aspect: Aspect::Ratio16x9, hd: HdLayout::Interlaced1080 },
+        ff_enc: &["-flags", "+ildct"],
+        rate: "25",
+        audio: false,
+    },
+    Spec {
+        name: "enc_dvcprohd_720p50",
+        lavfi: "testsrc2=size=960x720:rate=50",
+        pix_fmt: "yuv422p",
+        cfg: EncoderConfig { system: System::Lines625, format: Format::DvcproHd, aspect: Aspect::Ratio16x9, hd: HdLayout::Progressive720 },
+        ff_enc: &[],
+        rate: "50",
+        audio: false,
+    },
+    Spec {
+        name: "enc_dvcprohd_720p60",
+        lavfi: "mandelbrot=size=960x720:rate=60000/1001",
+        pix_fmt: "yuv422p",
+        cfg: EncoderConfig { system: System::Lines525, format: Format::DvcproHd, aspect: Aspect::Ratio16x9, hd: HdLayout::Progressive720 },
+        ff_enc: &[],
+        rate: "60000/1001",
         audio: false,
     },
 ];
@@ -142,7 +185,7 @@ fn check(spec: &Spec) {
     let ref_file = dir().join(format!("{}_ffmpeg.dv", spec.name));
     let ref_s = ref_file.to_str().unwrap();
     let size = format!("{w}x{h}");
-    let rate = if ntsc { "30000/1001" } else { "25" };
+    let rate = spec.rate;
     let mut args = vec!["-f", "rawvideo", "-pix_fmt", spec.pix_fmt, "-s", &size, "-r", rate, "-i", "-", "-c:v", "dvvideo"];
     args.extend_from_slice(spec.ff_enc);
     args.extend_from_slice(&["-f", "dv", ref_s]);
@@ -196,4 +239,24 @@ fn enc_dvcpro50_525_422() {
 #[test]
 fn enc_dvcpro50_625_422_wide_interlaced() {
     check(&SPECS[4]);
+}
+
+#[test]
+fn enc_dvcprohd_1080i60() {
+    check(&SPECS[5]);
+}
+
+#[test]
+fn enc_dvcprohd_1080i50_interlaced() {
+    check(&SPECS[6]);
+}
+
+#[test]
+fn enc_dvcprohd_720p50() {
+    check(&SPECS[7]);
+}
+
+#[test]
+fn enc_dvcprohd_720p60() {
+    check(&SPECS[8]);
 }

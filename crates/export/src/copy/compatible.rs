@@ -230,7 +230,9 @@ pub fn stream_copy_compatible(req: &StrictCopyRequest, progress: &Progress) -> R
             r.mode = "stream_copy_compatible".into();
             return Ok(r);
         }
-        CopyContainer::Matroska => return Err(CopyError::new(Code::ContainerUnsupported, "Matroska output is not implemented for Stream Copy yet")),
+        CopyContainer::Matroska | CopyContainer::WebM => {
+            return Err(CopyError::new(Code::ContainerUnsupported, "Matroska output is not implemented for Stream Copy yet"));
+        }
     };
     if let (Ok(a), Ok(b)) = (req.source.canonicalize(), req.output.canonicalize())
         && a == b
@@ -361,6 +363,9 @@ pub fn validate_copy(req: &StrictCopyRequest, progress: &Progress) -> Result<Str
     {
         return Err(CopyError::new(Code::ContainerUnsupported, format!("{}: the copy to check is the source itself", req.output.display())));
     }
+    if super::matroska::is_matroska(&req.source) {
+        return super::matroska::validate_matroska_output(req, progress);
+    }
     let src = File::open(&req.source).map_err(|e| io(format!("{}: {e}", req.source.display())))?;
     let f = cfa4_isobmff::open(&src)
         .map_err(|e| CopyError::new(Code::ContainerUnsupported, format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
@@ -375,7 +380,7 @@ pub fn validate_copy(req: &StrictCopyRequest, progress: &Progress) -> Result<Str
         }
         CopyContainer::MpegTs => MuxFormat::Ts,
         CopyContainer::M2ts => MuxFormat::M2ts,
-        CopyContainer::Matroska => return Err(CopyError::new(Code::ContainerUnsupported, "Matroska output is not implemented for Stream Copy yet")),
+        CopyContainer::Matroska | CopyContainer::WebM => return super::mp4_matroska::validate_mp4_matroska_output(req, progress),
     };
     let tracks = select_tracks(&f, req.tracks.as_deref(), &mut skipped, false)?;
     let mut adapters = Vec::with_capacity(tracks.len());

@@ -26,6 +26,12 @@ fn ffv1_in_avi_and_matroska_matches_ffmpeg() {
         let src = cfa4_codecs::open_bytes(name, bytes(&path)).unwrap_or_else(|e| panic!("{name}: {e}"));
         let v = src.info().video.clone().unwrap();
         assert_eq!((v.width, v.height), (w, h), "{name}: reported size");
+        // Matroska reports the pixel format from the version 3 configuration record (QC format checks read it)
+        match name {
+            "ffv1_v3.mkv" => assert_eq!(v.pixel_format, "YUV 4:2:0 8-bit", "{name}"),
+            "ffv1_v1_gop.mkv" => assert_eq!(v.pixel_format, "", "{name}: version 1 has no record"),
+            _ => {}
+        }
         let (cw, ch) = (w.div_ceil(2) as usize, h.div_ceil(2) as usize);
         let raw = ffmpeg_frames(&ff, &path, "yuv420p");
         let frame_bytes = (w * h) as usize + 2 * cw * ch;

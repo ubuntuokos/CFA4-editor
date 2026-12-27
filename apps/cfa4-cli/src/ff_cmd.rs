@@ -7,6 +7,10 @@ use crate::ff_args::FfJob;
 use cfa4_time::Tick;
 use serde_json::{Value, json};
 
+/// Version of the `--dry-run` JSON, for scripts that read it (CFA4-FF-CLI-001 §8, NY-7): a change to its
+/// shape is a new number and a new golden test.
+pub const SCHEMA_VERSION: u32 = 1;
+
 /// The engine command sequence for `job`. `"$import.items"` stands for the item ids `file.import` returns.
 pub fn plan(job: &FfJob) -> Value {
     let mut export = json!({"path": job.output, "wait": true});
@@ -55,6 +59,7 @@ pub fn plan(job: &FfJob) -> Value {
         notes.push("stream copy runs only where smart render / re-wrap can do it (FF-2)".to_string());
     }
     json!({
+        "schema_version": SCHEMA_VERSION,
         "input": job.input,
         "output": job.output,
         "overwrite": match job.overwrite { Some(true) => "allow", Some(false) => "never", None => "error-if-exists" },
@@ -125,6 +130,7 @@ mod tests {
         assert_eq!(
             v,
             json!({
+                "schema_version": 1,
                 "input": "in.mov", "output": "out.mp4", "overwrite": "allow",
                 "calls": [
                     {"command": "file.import", "params": {"paths": ["in.mov"]}},

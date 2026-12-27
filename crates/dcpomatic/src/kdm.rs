@@ -34,6 +34,11 @@ impl Formulation {
             Formulation::DciSpecific => "dci-specific",
         }
     }
+
+    /// One of the DCI forms, which carry a `ContentAuthenticator`.
+    fn is_dci(self) -> bool {
+        matches!(self, Formulation::DciAny | Formulation::DciSpecific)
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -116,7 +121,7 @@ const METADATA_MAX: u64 = 16 << 20;
 /// The film directory's `metadata.xml`: a regular file of at most [`METADATA_MAX`] bytes. It is
 /// opened with `O_NONBLOCK`, so a FIFO put there (even between the check and the open) cannot
 /// block, and the opened file must be a regular file.
-fn read_metadata(film: &Path) -> Result<String, DcpomaticError> {
+pub(crate) fn read_metadata(film: &Path) -> Result<String, DcpomaticError> {
     use std::io::Read as _;
     use std::os::unix::fs::OpenOptionsExt as _;
     let path = film.join("metadata.xml");
@@ -152,6 +157,14 @@ impl KdmRequest {
         let metadata = read_metadata(&film)?;
         if !metadata.contains("<Encrypted>1</Encrypted>") {
             return bad(format!("the DCP in {} is not encrypted; KDMs are only for encrypted DCPs", film.display()));
+        }
+        // ISDCF-08 (plan CFA4-DCPOMATIC-002 K8): an Interop composition takes only the
+        // transitional forms; DCP-o-matic itself would make the KDM without a word.
+        if self.formulation.is_dci() && metadata.contains("<Interop>1</Interop>") {
+            return bad(format!(
+                "the DCP in {} is Interop; a KDM in the DCI form is only for SMPTE DCPs, use Modified Transitional 1 (or Multiple Modified Transitional 1)",
+                film.display()
+            ));
         }
         let cert = absolute(&self.projector_certificate)?;
         if !cert.is_file() {

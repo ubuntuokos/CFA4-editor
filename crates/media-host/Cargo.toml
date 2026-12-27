@@ -1,0 +1,23 @@
+[package]
+name = "cfa4-media-host-client"
+description = "CFA4 media host client: versioned IPC and shared-memory frames to the confined cfa4-media-host process (CFA4-SECURITY-001 B4)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-frame = { workspace = true }
+cfa4-io-core = { workspace = true }
+cfa4-media = { workspace = true }
+cfa4-sandbox = { workspace = true }
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.27"

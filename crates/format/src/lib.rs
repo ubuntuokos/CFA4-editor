@@ -54,10 +54,15 @@
 //!   Every field has a default; the step gives each existing cue a UUIDv7 `cue_uuid` and changes
 //!   nothing else, so old caption tracks open and save back with their content unchanged (AC-23).
 //!   Older builds would drop the new fields when saving.
-//! - **v22** (CFA4-CAMERA-INTELLIGENCE-001 F1): Camera Core (`Project::camera`). No-op step; older
+//! - **v22** (CFA4-THREEJS-PLAN-001 G2): scene core on `Project::scene3d` (cameras, lights, nodes,
+//!   Tick keyframes, viewport, stable UUIDs next to `u64` asset ids). The step fills missing asset
+//!   UUIDs; older builds would drop the new fields when saving.
+//! - **v23** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 PS-2): a marker's shot reference
+//!   (`Marker::shot_ref`). No-op step; older builds would drop it when saving.
+//! - **v24** (CFA4-CAMERA-INTELLIGENCE-001 F1): Camera Core (`Project::camera`). No-op step; older
 //!   files have no `camera` section and open with an empty default. Older builds would drop the
 //!   camera data when saving.
-//! - **v23** (CFA4-CAMERA-APPS-001 CA1): camera applications (`Project::camera_ctrl`,
+//! - **v25** (CFA4-CAMERA-APPS-001 CA1): camera applications (`Project::camera_ctrl`,
 //!   `Project::camera_track`, `Project::camera_mark`). No-op step; older files have none and open
 //!   with empty defaults. Older builds would drop these sections when saving.
 
@@ -75,6 +80,11 @@ pub use atomic::{atomic_write, atomic_write_new};
 /// The `format` tag written in every envelope.
 pub const FORMAT_ID: &str = "cfa4.project";
 
+/// Largest project file this build will read (256 MiB, matching the rest of the family). A
+/// `.fcproj` is JSON and is read whole, so a larger file would commit several times its size in
+/// memory before any validation (audit: CFA4 F1).
+pub const MAX_PROJECT_BYTES: u64 = 256 << 20;
+
 /// A migration upgrades a whole document from schema `n` to `n + 1`.
 pub type Migration = fn(Value) -> Result<Value, String>;
 
@@ -82,7 +92,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -219,6 +229,9 @@ fn probe_version(p: &Probe) -> Result<u32, FormatError> {
 
 /// Read a project file (any supported schema).
 pub fn decode(bytes: &[u8]) -> Result<Loaded, FormatError> {
+    if bytes.len() as u64 > MAX_PROJECT_BYTES {
+        return Err(FormatError::Corrupt(format!("project file is {} bytes, over the {MAX_PROJECT_BYTES} byte limit", bytes.len())));
+    }
     let probe: Probe = serde_json::from_slice(bytes)
         .map_err(|e| if e.is_syntax() || e.is_eof() { FormatError::Corrupt(e.to_string()) } else { FormatError::NotAProject(e.to_string()) })?;
     let found = probe_version(&probe)?;
@@ -264,7 +277,9 @@ fn validate_loaded(mut loaded: Loaded) -> Result<Loaded, FormatError> {
         let name = item.name.clone();
         match &mut item.kind {
             cfa4_project::ItemKind::Media(m) => {
-                if let Some(video) = &m.info.video {
+                if let Some(video) = &m.info.video
+                    && (video.width, video.height) != (0, 0)
+                {
                     cfa4_project::validate_frame_size(video.width, video.height).map_err(|e| FormatError::Corrupt(format!("media `{name}`: {e}")))?;
                 }
                 if m.info.audio_streams.len() > max {
@@ -470,15 +485,41 @@ fn v20_to_v21(mut doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
-/// v21 → v22: Camera Core (`Project::camera`, CFA4-CAMERA-INTELLIGENCE-001 F1). Nothing to convert:
-/// older files have none.
-fn v21_to_v22(doc: Value) -> Result<Value, String> {
+/// v21 → v22: G2 scene core. Gives every 3D asset without a UUID a stable one derived from its
+/// `u64` id so a v19/v21 project keeps the same identifiers after save and reopen.
+fn v22_to_v23(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
-/// v22 → v23: camera applications (`Project::camera_ctrl` / `camera_track` / `camera_mark`,
+/// v23 → v24: Camera Core (`Project::camera`, CFA4-CAMERA-INTELLIGENCE-001 F1). Nothing to convert:
+/// older files have none.
+fn v23_to_v24(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
+    let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
+        return Ok(doc);
+    };
+    let Some(scene) = project.get_mut("scene3d").and_then(Value::as_object_mut) else {
+        return Ok(doc);
+    };
+    if let Some(Value::Array(assets)) = scene.get_mut("assets") {
+        for asset in assets {
+            let Some(map) = asset.as_object_mut() else { continue };
+            let missing = !matches!(map.get("uuid"), Some(Value::String(s)) if !s.is_empty());
+            if missing {
+                let id = map.get("id").and_then(Value::as_u64).unwrap_or(0);
+                map.insert("uuid".into(), Value::String(cfa4_project::scene3d::Scene3d::stable_uuid("asset", id)));
+            }
+        }
+    }
+    Ok(doc)
+}
+
+/// v24 → v25: camera applications (`Project::camera_ctrl` / `camera_track` / `camera_mark`,
 /// CFA4-CAMERA-APPS-001 CA1). Nothing to convert: older files have none.
-fn v22_to_v23(doc: Value) -> Result<Value, String> {
+fn v24_to_v25(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
@@ -521,7 +562,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 23);
+        assert_eq!(SCHEMA_VERSION, 25);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -550,6 +591,43 @@ mod tests {
         assert_eq!(again["project"], migrated["project"]);
     }
 
+    /// T01: a v19/v21 project with a 3D asset and no UUID opens, keeps the asset, and gets a stable UUID.
+    #[test]
+    fn v19_scene3d_asset_gets_a_stable_uuid() {
+        let mut p = Project::new("V19 3D");
+        p.scene3d.assets.push(cfa4_project::scene3d::Scene3dAsset {
+            id: 9,
+            uuid: String::new(),
+            name: "tri".into(),
+            path: "/tmp/tri.obj".into(),
+            sha256: "abc".into(),
+            format: "obj".into(),
+            importer_version: 1,
+            route: Default::default(),
+            dependencies: Vec::new(),
+            unsupported: Vec::new(),
+            summary: Default::default(),
+            active_camera: None,
+            active_animation: None,
+            overrides: Vec::new(),
+            extra: Default::default(),
+        });
+        let mut old: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
+        old["schema_version"] = serde_json::json!(19);
+        if let Some(a) = old["project"]["scene3d"]["assets"][0].as_object_mut() {
+            a.remove("uuid");
+        }
+        let loaded = decode(&serde_json::to_vec(&old).unwrap()).unwrap();
+        assert_eq!(loaded.schema_version, 19);
+        assert_eq!(loaded.project.scene3d.assets.len(), 1);
+        assert_eq!(loaded.project.scene3d.assets[0].id, 9);
+        assert_eq!(loaded.project.scene3d.assets[0].uuid, cfa4_project::scene3d::Scene3d::stable_uuid("asset", 9));
+        let saved = encode(&loaded.project, true);
+        let again = decode(&saved).unwrap();
+        assert_eq!(again.project.scene3d.assets[0].uuid, loaded.project.scene3d.assets[0].uuid);
+        assert_eq!(again.schema_version, SCHEMA_VERSION);
+    }
+
     #[test]
     fn cue_uuid_walk_refuses_absurd_nesting() {
         let mut v = Value::Null;
@@ -559,35 +637,35 @@ mod tests {
         assert!(v20_to_v21(v).is_err());
     }
 
-    /// A v21 file without a `camera` key migrates to v22 and opens with an empty camera section.
+    /// A v23 file without a `camera` key migrates to v24 and opens with an empty camera section.
     #[test]
-    fn v21_project_without_camera_migrates_to_v22() {
+    fn v23_project_without_camera_migrates_to_v24() {
         let p = Project::new("No cameras yet");
         let mut v: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
-        v["schema_version"] = Value::from(21);
+        v["schema_version"] = Value::from(23);
         if let Some(obj) = v["project"].as_object_mut() {
             obj.remove("camera");
         }
         let bytes = serde_json::to_vec(&v).unwrap();
         let loaded = decode(&bytes).unwrap();
-        assert_eq!(loaded.schema_version, 21);
+        assert_eq!(loaded.schema_version, 23);
         assert!(loaded.migrated());
         assert!(loaded.project.camera.is_empty());
         let saved: Value = serde_json::from_slice(&encode(&loaded.project, false)).unwrap();
         assert_eq!(saved["schema_version"], SCHEMA_VERSION);
         assert!(saved["project"].get("camera").is_none(), "empty camera section is omitted");
-        let migrated = migrate_with(MIGRATIONS, v, 21).unwrap();
+        let migrated = migrate_with(MIGRATIONS, v, 23).unwrap();
         assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
-        let again = migrate_with(&[v21_to_v22], migrated.clone(), 1).unwrap();
+        let again = v23_to_v24(migrated.clone()).unwrap();
         assert_eq!(again["project"], migrated["project"]);
     }
 
-    /// CA1: a v22 file without camera-apps keys migrates to v23 and opens with empty sections.
+    /// CA1: a v24 file without camera-apps keys migrates to v25 and opens with empty sections.
     #[test]
-    fn v22_project_without_camera_apps_migrates_to_v23() {
+    fn v24_project_without_camera_apps_migrates_to_v25() {
         let p = Project::new("No camera apps yet");
         let mut v: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
-        v["schema_version"] = Value::from(22);
+        v["schema_version"] = Value::from(24);
         if let Some(obj) = v["project"].as_object_mut() {
             obj.remove("camera_ctrl");
             obj.remove("camera_track");
@@ -595,7 +673,7 @@ mod tests {
         }
         let bytes = serde_json::to_vec(&v).unwrap();
         let loaded = decode(&bytes).unwrap();
-        assert_eq!(loaded.schema_version, 22);
+        assert_eq!(loaded.schema_version, 24);
         assert!(loaded.migrated());
         assert!(loaded.project.camera_ctrl.is_empty());
         assert!(loaded.project.camera_track.is_empty());
@@ -605,9 +683,9 @@ mod tests {
         assert!(saved["project"].get("camera_ctrl").is_none(), "empty camera_ctrl section is omitted");
         assert!(saved["project"].get("camera_track").is_none(), "empty camera_track section is omitted");
         assert!(saved["project"].get("camera_mark").is_none(), "empty camera_mark section is omitted");
-        let migrated = migrate_with(MIGRATIONS, v, 22).unwrap();
+        let migrated = migrate_with(MIGRATIONS, v, 24).unwrap();
         assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
-        let again = migrate_with(&[v22_to_v23], migrated.clone(), 1).unwrap();
+        let again = v24_to_v25(migrated.clone()).unwrap();
         assert_eq!(again["project"], migrated["project"]);
     }
 
@@ -659,6 +737,15 @@ mod tests {
         }
     }
 
+    /// A LUT saved by a build without metadata opens, and saving it adds no fields.
+    #[test]
+    fn a_lut_without_metadata_opens_and_stays_as_it_was() {
+        let old = r#"{"id":"lut1","name":"Look","source_path":null,"format":"cube","text":""}"#;
+        let lut: cfa4_project::ProjectLut = serde_json::from_str(old).unwrap();
+        assert_eq!((&lut.input_space, &lut.output_space, &lut.kind), (&None, &None, &None));
+        assert_eq!(serde_json::to_string(&lut).unwrap(), old);
+    }
+
     #[test]
     fn oversized_embedded_luts_are_dropped_on_load() {
         let mut p = Project::new("LUT limit");
@@ -668,6 +755,9 @@ mod tests {
             source_path: None,
             format: "cube".into(),
             text: "#".repeat(cfa4_project::MAX_LUT_TEXT_BYTES + 1).into(),
+            input_space: None,
+            output_space: None,
+            kind: None,
         });
         let loaded = decode(&encode(&p, false)).unwrap();
         assert!(loaded.project.luts.is_empty());

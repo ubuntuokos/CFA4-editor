@@ -1,0 +1,10 @@
+# Required interface strings of the CFA4-FFMPEG-9.1-001 project (docs/plans: CFA4-FFMPEG-9.1-001, IX/b, R13).
+# One American-English source string per line (\n, \t and \\ escapes as in the catalogs). Every key listed
+# here must have an entry in ALL 32 full catalogs (i18n/<code>.tsv) - no partial translation
+# (owner decision 2026-12-19). Each phase's PR adds its own lines, in the PR that introduces the text;
+# do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
+Use FFmpeg for files the CFA4 engine cannot open (FFmpeg 9.1 or later, GPL-3 build)
+NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)
+NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.
+Keep decoded pictures on the GPU (NVIDIA, GPU rendering)
+Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.

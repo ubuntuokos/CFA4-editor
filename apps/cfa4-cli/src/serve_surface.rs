@@ -376,6 +376,8 @@ struct State {
     adapters: HashMap<String, Running>,
     adapter_retry: HashMap<String, Instant>,
     reader: Option<MidiReader>,
+    /// F1b-E: feedback toward the controllers (planning, rate limit, writer).
+    feedback: crate::serve_feedback::Host,
     seen_lost: u64,
     router: Router,
     hid: HashMap<String, HidReader>,
@@ -383,6 +385,9 @@ struct State {
     watch: Option<DevWatch>,
     /// Present at the last scan, so a dead reader is an unplug rather than a fault.
     hid_present: Vec<String>,
+    /// G4: devices that went away in this pass; their held state is dropped after their last
+    /// inputs were mapped.
+    gone: Vec<String>,
     last_error: Option<(String, Instant)>,
     disabled_reported: bool,
     /// Button to action time of the adapter devices (AC-05), by device id.
@@ -449,6 +454,7 @@ impl State {
         for id in dead {
             if let Some(reader) = self.hid.remove(&id) {
                 leftover.extend(reader.drain(cfa4_surface::lane::TRIGGER_CAPACITY));
+                self.gone.push(id.clone());
             }
             if present.iter().any(|p| p == &id) {
                 surface_runtime::with(|rt| {
@@ -456,7 +462,14 @@ impl State {
                 });
             }
         }
-        self.hid.retain(|id, r| r.running() && prefs.enabled && prefs.device(id).enabled && !surface_runtime::with(|rt| rt.disabled(id)));
+        let gone = &mut self.gone;
+        self.hid.retain(|id, r| {
+            let keep = r.running() && prefs.enabled && prefs.device(id).enabled && !surface_runtime::with(|rt| rt.disabled(id));
+            if !keep {
+                gone.push(id.clone());
+            }
+            keep
+        });
         if self.watch.is_none() {
             self.watch = DevWatch::open(Path::new("/dev")).ok();
         }
@@ -493,6 +506,7 @@ impl State {
         for id in gone {
             if let Some((reader, _)) = self.pointers.remove(&id) {
                 drop_reader(reader, &mut out);
+                self.gone.push(id);
             }
         }
         if wanted.is_empty() {
@@ -555,6 +569,13 @@ impl State {
                     self.pointer_errors.remove(&id);
                 }
             }
+        }
+    }
+
+    /// Stops the MIDI reader; the devices it read count as gone.
+    fn drop_midi(&mut self) {
+        if let Some(reader) = self.reader.take() {
+            self.gone.extend(reader.take_gone().into_iter().chain(reader.devices()).map(|d| d.0));
         }
     }
 
@@ -654,6 +675,9 @@ pub fn state(s: &Session) -> Value {
     let latency: serde_json::Map<String, Value> = STATE.with(|st| st.borrow().latency.iter().map(|(d, l)| (d.clone(), l.json())).collect());
     if let Some(o) = v.as_object_mut() {
         o.insert("latency".into(), Value::Object(latency));
+        if let Some(w) = STATE.with(|st| st.borrow().feedback.stats()) {
+            o.insert("midiOut".into(), json!({"sent": w.sent, "dropped": w.dropped, "offline": w.offline, "errors": w.errors}));
+        }
     }
     v
 }
@@ -685,7 +709,9 @@ fn publish_counters() {
 pub fn upkeep(s: &Session) -> Vec<Value> {
     // MG7 E6: the stored per-device switches (`evdevDevices`) count from the first scan
     gesture_ui::evdev_load(s);
-    let prefs = &s.prefs.control_surfaces;
+    // the assignments of an embedded profile (X-Touch Mini, nanoKONTROL2) lie under the user's own
+    let effective = cfa4_engine::surface_builtin::effective(&s.prefs.control_surfaces);
+    let prefs = &*effective;
     STATE.with(|st| {
         let mut st = st.borrow_mut();
         let now = Instant::now();
@@ -697,6 +723,7 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         inputs.extend(adapter_inputs);
         inputs.extend(std::mem::take(&mut st.virtual_inbox));
         out.extend(map_inputs(&mut st.router, prefs, inputs, now));
+        forget_gone(&mut st);
         let issued = cfa4_surface_adapters::wire::monotonic_ns();
         for (device, started) in stamps {
             st.latency.entry(device).or_default().record(started, issued);
@@ -707,6 +734,14 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         out.extend(surface_runtime::take_pending());
         out
     })
+}
+
+/// G4: releases what the devices that went away in this pass still held.
+fn forget_gone(st: &mut State) {
+    let gone = std::mem::take(&mut st.gone);
+    if !gone.is_empty() {
+        surface_runtime::with(|rt| gone.iter().for_each(|id| rt.disconnect_device(id)));
+    }
 }
 
 /// Starts the adapter families when allowed, stops them when not, and reads what they report.
@@ -728,6 +763,8 @@ fn adapter_upkeep_with(
 ) -> Vec<Queued> {
     let mut inputs = Vec::new();
     if !(prefs.enabled && prefs.adapters) {
+        let dropped = st.adapters.values().flat_map(|r| r.bridge.devices().map(|d| d.id.0.clone()));
+        st.gone.extend(dropped);
         st.adapters.clear();
         return inputs;
     }
@@ -761,6 +798,7 @@ fn adapter_upkeep_with(
         for p in problems {
             out.push(json!({"event": "surfaceError", "code": "adapter", "error": format!("{family}: {p}")}));
         }
+        st.gone.extend(run.bridge.take_gone().into_iter().map(|d| d.0));
         if run.bridge.ended() {
             st.adapters.remove(&key);
         }
@@ -823,7 +861,7 @@ fn midi_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant) -> Vec
     let mut out = Vec::new();
     let wanted = st.router.wants_reader(prefs);
     if surface_runtime::with(|rt| rt.disabled("alsa")) {
-        st.reader = None;
+        st.drop_midi();
         if wanted && !st.disabled_reported {
             st.disabled_reported = true;
             st.note_error("overload", "MIDI: stopped after repeated sequencer failures; turn the device back on to try again", now, &mut out);
@@ -833,7 +871,7 @@ fn midi_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant) -> Vec
     }
     st.disabled_reported = false;
     if !wanted {
-        st.reader = None;
+        st.drop_midi();
         out.extend(surface_runtime::tick_with(prefs, now));
         return out;
     }
@@ -867,6 +905,9 @@ fn midi_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant) -> Vec
         let dropped = reader.dropped();
         (lost, inputs, messages, running, counters, dropped)
     });
+    if let Some(reader) = &st.reader {
+        st.gone.extend(reader.take_gone().into_iter().map(|d| d.0));
+    }
     let Some((lost, inputs, messages, running, counters, dropped)) = snapshot else {
         out.extend(surface_runtime::tick_with(prefs, now));
         return out;
@@ -874,12 +915,18 @@ fn midi_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant) -> Vec
     let new_lost = lost.saturating_sub(st.seen_lost);
     st.seen_lost = lost;
     surface_runtime::with(|rt| rt.set_counters(counters, dropped));
+    // a controller repeating what we just sent it (a motor fader) is not a hand
+    let at = cfa4_surface_model::MonoNs(cfa4_surface_adapters::wire::monotonic_ns());
+    let messages: Vec<MidiMessage> = messages.into_iter().filter(|m| !st.feedback.is_echo(&m.device.0, &m.raw, at)).collect();
     out.extend(st.router.route(prefs, messages, inputs, new_lost, now));
+    if let Some(e) = st.feedback.pump(prefs, now, at) {
+        st.note_error("alsa_unavailable", &format!("MIDI out: {e}"), now, &mut out);
+    }
     if let Some(e) = st.router.monitor.as_mut().and_then(|b| b.flush(now)) {
         out.push(e);
     }
     if !running {
-        st.reader = None;
+        st.drop_midi();
         let disabled = surface_runtime::with(|rt| {
             let _ = rt.note_fault("alsa", now);
             rt.disabled("alsa")

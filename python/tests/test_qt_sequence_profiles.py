@@ -237,3 +237,58 @@ def test_real_engine_sequence_profiles(app: Any, tmp_path: Path) -> None:
         dlg.deleteLater()
     finally:
         engine.stop()
+
+
+def _new_sequence_dialog(profiles: list[dict[str, Any]]) -> tuple[Any, list[tuple[str, dict[str, Any]]]]:
+    from dataclasses import replace
+
+    from cfa4_qt.panels.sequence_settings import Draft, SequenceSettingsDialog
+
+    sent: list[tuple[str, dict[str, Any]]] = []
+
+    def run(command: str, params: dict[str, Any], then: Callable[[bool], None]) -> None:
+        sent.append((command, params))
+        then(True)
+
+    dialog = SequenceSettingsDialog(None, replace(Draft(), new_sequence=True, name="Sequence 01"), run, "", True, profiles)
+    return dialog, sent
+
+
+def test_new_sequence_profile_picker_creates_the_sequence_from_the_profile(app: Any) -> None:
+    ntsc = {**BUILTIN, "description": "NTSC DV", "width": 720, "height": 480, "pixelAspect": [10, 11], "fps": [30_000, 1001], "displayAspect": [4, 3]}
+    dialog, sent = _new_sequence_dialog([BUILTIN, USER, ntsc, "junk", {"description": "Bad", "width": -5, "fps": "x"}])  # type: ignore[list-item]
+    try:
+        combo = dialog.preset
+        assert combo.itemText(0) == "Custom" and combo.count() == 5  # Custom + 4 dicts; the non-dict entry is dropped
+        combo.setCurrentIndex(3)
+        combo.activated.emit(3)
+        assert (dialog.d.width, dialog.d.height, dialog.d.fps, dialog.d.par) == (720, 480, (30_000, 1001), (10, 11))
+        assert dialog.par.currentText().startswith("Custom (0.9091")  # the pixel aspect follows the profile
+        assert dialog.width_box.value() == 720
+        dialog.ok.click()
+        assert [c for c, _ in sent] == ["file.newSequence", "sequenceProfiles.apply", "sequence.settings"]
+        assert sent[0][1]["width"] == 720 and sent[0][1]["height"] == 480
+        assert sent[1][1] == {"description": "NTSC DV"}
+        assert sent[2][1] == {"dropFrame": True}  # 29.97 starts on drop-frame timecode
+    finally:
+        dialog.deleteLater()
+
+
+def test_new_sequence_editing_the_size_leaves_the_profile(app: Any) -> None:
+    dialog, sent = _new_sequence_dialog([BUILTIN, USER])
+    try:
+        dialog.preset.setCurrentIndex(1)
+        dialog.preset.activated.emit(1)
+        assert dialog.profile == "HD 1080p 25 fps"
+        dialog.width_box.setValue(1280)  # by hand: Custom, so the profile must not overwrite it
+        assert dialog.profile is None and dialog.preset.currentIndex() == 0
+        dialog.ok.click()
+        assert [c for c, _ in sent] == ["file.newSequence"]
+        assert sent[0][1]["width"] == 1280
+        dialog2, sent2 = _new_sequence_dialog([])  # no profiles listed: no picker, still works
+        assert not hasattr(dialog2, "preset")
+        dialog2.ok.click()
+        assert [c for c, _ in sent2] == ["file.newSequence"]
+        dialog2.deleteLater()
+    finally:
+        dialog.deleteLater()

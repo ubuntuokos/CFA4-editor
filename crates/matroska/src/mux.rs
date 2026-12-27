@@ -8,7 +8,7 @@ use crate::ebml::{write_id, write_size, write_unknown_size};
 use crate::error::{Error, Result};
 use crate::ids::*;
 use crate::meta::Chapter;
-use crate::track::TrackKind;
+use crate::track::{Colour, TrackKind};
 
 /// Lacing used for audio tracks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -35,6 +35,18 @@ pub struct TrackSpec {
     pub audio: Option<(f64, u64, Option<u64>)>,
     pub codec_delay_ns: u64,
     pub seek_pre_roll_ns: u64,
+    /// `FlagEnabled` (default true): written only when false.
+    pub enabled: bool,
+    /// `FlagDefault` (default true): written only when false.
+    pub default: bool,
+    /// `FlagForced` (default false): written only when true.
+    pub forced: bool,
+    /// Video `FlagInterlaced` (0 undetermined, 1 interlaced, 2 progressive): written when not 0.
+    pub flag_interlaced: u64,
+    /// Video `FieldOrder`, when known.
+    pub field_order: Option<u64>,
+    /// Video `Colour` (range, primaries, transfer, HDR light levels, mastering display), when known.
+    pub colour: Option<Colour>,
 }
 
 impl TrackSpec {
@@ -50,6 +62,12 @@ impl TrackSpec {
             audio: None,
             codec_delay_ns: 0,
             seek_pre_roll_ns: 0,
+            enabled: true,
+            default: true,
+            forced: false,
+            flag_interlaced: 0,
+            field_order: None,
+            colour: None,
         }
     }
 }
@@ -101,6 +119,64 @@ pub(crate) fn el_uint(out: &mut Vec<u8>, id: u32, v: u64) {
     el(out, id, &v.to_be_bytes()[8 - n..]);
 }
 
+/// The children of a `Colour` element, in the order the demuxer reads them.
+fn colour_body(c: &Colour) -> Vec<u8> {
+    let mut b = Vec::new();
+    for (id, v) in [
+        (MATRIX_COEFFICIENTS, c.matrix_coefficients),
+        (BITS_PER_CHANNEL, c.bits_per_channel),
+        (CHROMA_SUBSAMPLING_HORZ, c.chroma_subsampling_horz),
+        (CHROMA_SUBSAMPLING_VERT, c.chroma_subsampling_vert),
+        (CB_SUBSAMPLING_HORZ, c.cb_subsampling_horz),
+        (CB_SUBSAMPLING_VERT, c.cb_subsampling_vert),
+        (CHROMA_SITING_HORZ, c.chroma_siting_horz),
+        (CHROMA_SITING_VERT, c.chroma_siting_vert),
+        (RANGE, c.range),
+        (TRANSFER_CHARACTERISTICS, c.transfer_characteristics),
+        (PRIMARIES, c.primaries),
+        (MAX_CLL, c.max_cll),
+        (MAX_FALL, c.max_fall),
+    ] {
+        if let Some(v) = v {
+            el_uint(&mut b, id, v);
+        }
+    }
+    if let Some(m) = &c.mastering {
+        let mut d = Vec::new();
+        let [r, g, bl] = m.primaries;
+        for (id, v) in [
+            (PRIMARY_R_X, r.0),
+            (PRIMARY_R_Y, r.1),
+            (PRIMARY_G_X, g.0),
+            (PRIMARY_G_Y, g.1),
+            (PRIMARY_B_X, bl.0),
+            (PRIMARY_B_Y, bl.1),
+            (WHITE_POINT_X, m.white_point.0),
+            (WHITE_POINT_Y, m.white_point.1),
+            (LUMINANCE_MAX, m.luminance_max),
+            (LUMINANCE_MIN, m.luminance_min),
+        ] {
+            el_float(&mut d, id, v);
+        }
+        el(&mut b, MASTERING_METADATA, &d);
+    }
+    b
+}
+
+/// A signed integer element in its shortest form.
+pub(crate) fn el_sint(out: &mut Vec<u8>, id: u32, v: i64) {
+    let bytes = v.to_be_bytes();
+    let mut start = 0;
+    while let (Some(&a), Some(&b)) = (bytes.get(start), bytes.get(start + 1)) {
+        if (a == 0x00 && b & 0x80 == 0) || (a == 0xFF && b & 0x80 != 0) {
+            start += 1;
+        } else {
+            break;
+        }
+    }
+    el(out, id, bytes.get(start..).unwrap_or_default());
+}
+
 pub(crate) fn el_float(out: &mut Vec<u8>, id: u32, v: f64) {
     el(out, id, &v.to_be_bytes());
 }
@@ -143,12 +219,16 @@ pub struct MkvWriter<W: Write + Seek> {
     pending: Option<Pending>,
     cues: Vec<(u64, u64, u64)>, // (time ticks, track number, cluster position)
     cued_tracks_in_cluster: Vec<bool>,
+    /// Timestamp of each track's previous block, for `ReferenceBlock`.
+    last_ts: Vec<Option<i64>>,
     end_ns: i64,
     has_video: bool,
 }
 
 impl<W: Write + Seek> MkvWriter<W> {
-    pub fn new(mut w: W, tracks: Vec<TrackSpec>, opts: MuxOptions) -> Result<Self> {
+    pub fn new(mut w: W, tracks: Vec<TrackSpec>, mut opts: MuxOptions) -> Result<Self> {
+        // a block stores its frame count minus one in a byte
+        opts.max_lace_frames = opts.max_lace_frames.clamp(1, 256);
         if tracks.is_empty() || opts.timestamp_scale == 0 {
             return Err(Error::Invalid("muxer needs at least one track and a non-zero timestamp scale".into()));
         }
@@ -203,6 +283,15 @@ impl<W: Write + Seek> MkvWriter<W> {
                 TrackKind::Other(n) => n as u64,
             };
             el_uint(&mut e, TRACK_TYPE, ty);
+            if !t.enabled {
+                el_uint(&mut e, FLAG_ENABLED, 0);
+            }
+            if !t.default {
+                el_uint(&mut e, FLAG_DEFAULT, 0);
+            }
+            if t.forced {
+                el_uint(&mut e, FLAG_FORCED, 1);
+            }
             el_uint(&mut e, FLAG_LACING, (t.kind == TrackKind::Audio && opts.lacing != LacingMode::None) as u64);
             if let Some(l) = &t.language {
                 el_str(&mut e, LANGUAGE, l);
@@ -225,8 +314,17 @@ impl<W: Write + Seek> MkvWriter<W> {
             }
             if let Some((pw, ph)) = t.video_size {
                 let mut v = Vec::new();
+                if t.flag_interlaced != 0 {
+                    el_uint(&mut v, FLAG_INTERLACED, t.flag_interlaced);
+                }
+                if let Some(o) = t.field_order {
+                    el_uint(&mut v, FIELD_ORDER, o);
+                }
                 el_uint(&mut v, PIXEL_WIDTH, pw as u64);
                 el_uint(&mut v, PIXEL_HEIGHT, ph as u64);
+                if let Some(c) = &t.colour {
+                    el(&mut v, COLOUR, &colour_body(c));
+                }
                 el(&mut e, VIDEO, &v);
             }
             if let Some((rate, ch, bits)) = t.audio {
@@ -260,6 +358,7 @@ impl<W: Write + Seek> MkvWriter<W> {
             pending: None,
             cues: Vec::new(),
             cued_tracks_in_cluster: vec![false; n],
+            last_ts: vec![None; n],
             end_ns: 0,
             has_video,
         })
@@ -276,6 +375,12 @@ impl<W: Write + Seek> MkvWriter<W> {
     /// (a BlockGroup with `DiscardPadding`, as WebM Opus trims its last frame).
     pub fn write_frame_discarding(&mut self, track: usize, pts_ns: i64, data: &[u8], discard_ns: u64) -> Result<()> {
         self.write_block(track, pts_ns, true, data, None, discard_ns)
+    }
+
+    /// [`write_frame_discarding`](Self::write_frame_discarding) with an explicit `BlockDuration`
+    /// kept in the same BlockGroup.
+    pub fn write_frame_discarding_for(&mut self, track: usize, pts_ns: i64, data: &[u8], duration_ns: Option<u64>, discard_ns: u64) -> Result<()> {
+        self.write_block(track, pts_ns, true, data, duration_ns, discard_ns)
     }
 
     fn write_block(&mut self, track: usize, pts_ns: i64, keyframe: bool, data: &[u8], duration_ns: Option<u64>, discard_ns: u64) -> Result<()> {
@@ -325,6 +430,9 @@ impl<W: Write + Seek> MkvWriter<W> {
                 Some(p) => p.frames.push(data.to_vec()),
                 None => self.pending = Some(Pending { track, ts: ts - cts, frames: vec![data.to_vec()] }),
             }
+            if let Some(last) = self.last_ts.get_mut(track) {
+                *last = Some(ts);
+            }
             return Ok(());
         }
         self.flush_pending();
@@ -337,7 +445,9 @@ impl<W: Write + Seek> MkvWriter<W> {
             let mut g = Vec::new();
             el(&mut g, BLOCK, &block);
             if let Some(d) = explicit_dur {
-                el_uint(&mut g, BLOCK_DURATION, (d as i64 / scale) as u64);
+                // nearest tick, not truncated
+                let scale = u128::from(self.opts.timestamp_scale);
+                el_uint(&mut g, BLOCK_DURATION, u64::try_from((u128::from(d) + scale / 2) / scale.max(1)).unwrap_or(u64::MAX));
             }
             if discard_ns > 0 {
                 // a signed integer: one more byte when the top bit of the shortest form is set
@@ -346,13 +456,18 @@ impl<W: Write + Seek> MkvWriter<W> {
                 el(&mut g, DISCARD_PADDING, &v.to_be_bytes()[8 - n..]);
             }
             if !keyframe {
-                el(&mut g, REFERENCE_BLOCK, &[0xFF]);
+                // the referenced block's timestamp relative to this one: the track's previous block
+                let previous = self.last_ts.get(track).copied().flatten();
+                el_sint(&mut g, REFERENCE_BLOCK, previous.map_or(0, |p| p.saturating_sub(ts)));
             }
             el(&mut self.cluster, BLOCK_GROUP, &g);
         } else {
             block.push(if keyframe { 0x80 } else { 0 });
             block.extend_from_slice(data);
             el(&mut self.cluster, SIMPLE_BLOCK, &block);
+        }
+        if let Some(last) = self.last_ts.get_mut(track) {
+            *last = Some(ts);
         }
         Ok(())
     }
@@ -718,6 +833,42 @@ mod tests {
         while let Some(mut n) = stack.pop() {
             stack.append(&mut n.children);
         }
+    }
+
+    #[test]
+    fn lace_size_is_clamped_to_256_frames() {
+        let mut a = TrackSpec::new(TrackKind::Audio, "A_PCM/INT/LIT");
+        a.audio = Some((48000.0, 1, Some(16)));
+        a.default_duration_ns = Some(1_000_000);
+        for lacing in [LacingMode::Xiph, LacingMode::Ebml, LacingMode::FixedOrEbml] {
+            let opts = MuxOptions { lacing, max_lace_frames: 300, ..Default::default() };
+            let mut m = MkvWriter::new(Cursor::new(Vec::new()), vec![a.clone()], opts).unwrap();
+            for i in 0..300i64 {
+                m.write_frame(0, i * 1_000_000, true, &[i as u8; 4], None).unwrap();
+            }
+            let bytes = m.finish().unwrap().into_inner();
+            let d = Demuxer::from_slice(&bytes).unwrap();
+            assert!(d.file().warnings.is_empty(), "{:?}", d.file().warnings);
+            let got: Vec<_> = d.map(|p| p.unwrap()).map(|p| (p.pts, p.lace, p.data)).collect();
+            let want: Vec<_> = (0..300i64).map(|i| (i, (i % 256) as u16, vec![i as u8; 4])).collect();
+            assert_eq!(got, want);
+        }
+    }
+
+    #[test]
+    fn block_group_rounds_the_duration_and_references_the_previous_block() {
+        let mut v = TrackSpec::new(TrackKind::Video, "V_AV1");
+        v.video_size = Some((16, 16));
+        v.default_duration_ns = Some(33_000_000);
+        let mut m = MkvWriter::new(Cursor::new(Vec::new()), vec![v], MuxOptions::default()).unwrap();
+        m.write_frame(0, 0, true, &[1; 4], None).unwrap();
+        m.write_frame(0, 33_000_000, true, &[2; 4], None).unwrap();
+        m.write_frame(0, 66_000_000, false, &[3; 4], Some(41_700_000)).unwrap();
+        let bytes = m.finish().unwrap().into_inner();
+        // ReferenceBlock (0xFB), one byte, -33
+        assert!(bytes.windows(3).any(|w| w == [0xFB, 0x81, (-33i8) as u8]));
+        let durations: Vec<_> = Demuxer::from_slice(&bytes).unwrap().map(|p| p.unwrap().duration).collect();
+        assert_eq!(durations.last(), Some(&42));
     }
 
     #[test]

@@ -27,6 +27,10 @@ pub struct Word {
     /// Recogniser confidence 0..1 (1 for hand-made or corrected words).
     #[serde(default = "one", skip_serializing_if = "is_one")]
     pub confidence: f32,
+    /// ISO 639-1 code of the language this word was recognised in (MI-N2: one film can mix
+    /// languages; the recogniser decides per 30 s window). `None` = the transcript's language.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
 }
 
 fn one() -> f32 {
@@ -38,7 +42,11 @@ fn is_one(v: &f32) -> bool {
 
 impl Word {
     pub fn new(text: impl Into<String>, start: Tick, end: Tick) -> Self {
-        Self { text: text.into(), start, end, speaker: None, confidence: 1.0 }
+        Self { text: text.into(), start, end, speaker: None, confidence: 1.0, language: None }
+    }
+    /// The language of the word: its own, or the transcript's `fallback`.
+    pub fn language_or<'a>(&'a self, fallback: &'a str) -> &'a str {
+        self.language.as_deref().unwrap_or(fallback)
     }
     pub fn range(&self) -> TimeRange {
         TimeRange::from_bounds(self.start, self.end.max(self.start))
@@ -61,6 +69,9 @@ pub fn normalize_word(s: &str) -> String {
 pub struct Speaker {
     pub name: String,
 }
+
+/// Distinct speakers one transcript can label; [`Transcript::normalize`] drops larger indices.
+pub const MAX_SPEAKERS: u32 = 1024;
 
 /// The transcript of one media item.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -114,6 +125,13 @@ impl Transcript {
                 self.words[i - 1].end = s.max(self.words[i - 1].start);
             }
         }
+        // The largest index sizes the label table, so a single hostile word must not make it
+        // allocate billions of labels: indices past the ceiling lose their speaker.
+        for w in &mut self.words {
+            if w.speaker.is_some_and(|s| s >= MAX_SPEAKERS) {
+                w.speaker = None;
+            }
+        }
         let max = self.words.iter().filter_map(|w| w.speaker).max();
         if let Some(m) = max {
             while self.speakers.len() <= m as usize {
@@ -144,6 +162,20 @@ impl Transcript {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_word_keeps_its_own_language_and_old_files_still_load() {
+        let mut w = Word::new("szia", Tick(0), Tick(10));
+        assert_eq!(w.language_or("en"), "en");
+        assert!(!serde_json::to_string(&w).expect("json").contains("language"), "no language: the file does not change");
+        w.language = Some("hu".into());
+        let json = serde_json::to_string(&w).expect("json");
+        assert!(json.contains("\"language\":\"hu\""));
+        let back: Word = serde_json::from_str(&json).expect("back");
+        assert_eq!(back.language_or("en"), "hu");
+        let old: Word = serde_json::from_str(r#"{"text":"x","start":0,"end":1}"#).expect("old file");
+        assert_eq!(old.language, None);
+    }
+
     use super::*;
 
     fn w(t: &str, a: i64, b: i64) -> Word {
@@ -160,6 +192,17 @@ mod tests {
         assert_eq!(t.words[2].end, Tick(35));
         assert_eq!(t.speakers.len(), 2);
         assert_eq!(t.speaker_name(&t.words[1]).as_deref(), Some("Speaker 2"));
+        t.check().unwrap();
+    }
+
+    #[test]
+    fn hostile_speaker_index_does_not_size_the_label_table() {
+        let mut t = Transcript { words: vec![w("a", 0, 10), w("b", 10, 20)], ..Default::default() };
+        t.words[0].speaker = Some(u32::MAX);
+        t.words[1].speaker = Some(MAX_SPEAKERS - 1);
+        t.normalize();
+        assert_eq!(t.words[0].speaker, None);
+        assert_eq!(t.speakers.len(), MAX_SPEAKERS as usize);
         t.check().unwrap();
     }
 
