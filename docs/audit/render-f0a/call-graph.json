@@ -15336,6 +15336,21 @@
    "to": "cfa4-smart-edit"
   },
   {
+   "from": "cfa4-export/mp3_out.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/mp3_out.rs",
+   "item": "SourceProvider",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/mp3_out.rs",
+   "item": "TimeRange",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-export/mpeg_out.rs",
    "item": "FrameRate",
    "to": "cfa4-time"

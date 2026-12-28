@@ -2146,6 +2146,7 @@ dependencies = [
  "cfa4-j2k",
  "cfa4-matroska",
  "cfa4-media",
+ "cfa4-mp3enc",
  "cfa4-mpa",
  "cfa4-mpeg2v",
  "cfa4-mpegts",
@@ -2802,6 +2803,15 @@ dependencies = [
  "cfa4-geom",
  "cfa4-project",
  "cfa4-time",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-mp3enc"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
+ "cfa4-testkit",
  "thiserror 2.0.21",
 ]
 

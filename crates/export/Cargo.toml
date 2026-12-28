@@ -43,6 +43,7 @@ cfa4-mpeg2v = { workspace = true }
 cfa4-j2k = { workspace = true, features = ["threads"] }
 cfa4-aac = { workspace = true }
 cfa4-ac3 = { workspace = true }
+cfa4-mp3enc = { workspace = true }
 cfa4-flac = { workspace = true }
 cfa4-opus = { workspace = true }
 cfa4-dsd = { workspace = true }

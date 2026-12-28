@@ -122,6 +122,7 @@ AUDIO_CODECS = (
     ("auto", N_("Automatic")), ("aac", N_("AAC")), ("pcm", N_("PCM (uncompressed)")), ("flac", N_("FLAC")), ("opus", N_("Opus")),
     ("ac3", N_("Dolby Digital (AC-3)")),  # MPEG-2 program and transport streams only
     ("mp2", N_("MP2 (MPEG-1 Layer II)")),  # likewise
+    ("mp3", "MP3"),  # MP3 files only
 )
 # per-format choices (egui's export_mode per-format rows): the engine's flat parameter (and
 # camelCase setting), the row label, the automation id and the choices (id, label)

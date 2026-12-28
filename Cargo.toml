@@ -154,6 +154,7 @@ cfa4-av1 = { path = "crates/av1" }
 cfa4-av2 = { path = "crates/av2" }
 cfa4-vvc = { path = "crates/vvc" }
 cfa4-aac = { path = "crates/aac" }
+cfa4-mp3enc = { path = "crates/mp3enc" }
 cfa4-flac = { path = "crates/flac" }
 cfa4-opus = { path = "crates/opus" }
 cfa4-h264enc = { path = "crates/h264enc" }
@@ -455,6 +456,9 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.cfa4-aac]
+opt-level = 3
+
+[profile.dev.package.cfa4-mp3enc]
 opt-level = 3
 
 [profile.dev.package.cfa4-flac]

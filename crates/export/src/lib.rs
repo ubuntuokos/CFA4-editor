@@ -51,6 +51,7 @@ mod hls_vtt;
 mod imf_out;
 mod job;
 pub mod mkv_source;
+mod mp3_out;
 mod mpeg_out;
 pub mod mpegts_profile;
 mod mxf_out;
@@ -201,6 +202,10 @@ pub enum Format {
     #[serde(rename = "aac", alias = "Aac")]
     Aac,
     /// FLAC (RFC 9639): lossless compressed audio.
+    /// MP3: the mix alone, MPEG-1 (or, at 16-24 kHz, MPEG-2) Audio Layer III at a constant bit
+    /// rate in a plain `.mp3` stream, from our own encoder (`cfa4-mp3enc`).
+    #[serde(rename = "mp3", alias = "Mp3")]
+    Mp3,
     #[serde(rename = "flac", alias = "Flac")]
     Flac,
     /// Opus Audio (RFC 6716 in Ogg, RFC 7845): lossy compressed audio at 48 kHz, mono or stereo.
@@ -262,6 +267,7 @@ impl Format {
             "wav" | "waveform" | "waveformaudio" => Format::Wav,
             "aif" | "aiff" | "aifc" => Format::Aiff,
             "aac" | "aacaudio" | "m4a" | "adts" => Format::Aac,
+            "mp3" | "mp3audio" | "mpeg3" | "mpeglayer3" => Format::Mp3,
             "flac" | "fla" => Format::Flac,
             "opus" | "opusaudio" | "ogg" | "oggopus" => Format::Opus,
             "dsf" | "dsd" | "dsddsf" | "dsd(dsf)" | "directstreamdigital" => Format::Dsf,
@@ -297,6 +303,7 @@ impl Format {
             Format::Wav => "wav",
             Format::Aiff => "aiff",
             Format::Aac => "aac",
+            Format::Mp3 => "mp3",
             Format::Flac => "flac",
             Format::Opus => "opus",
             Format::Dsf => "dsf",
@@ -325,6 +332,7 @@ impl Format {
             Format::Wav => "wav",
             Format::Aiff => "aif",
             Format::Aac => "m4a",
+            Format::Mp3 => "mp3",
             Format::Flac => "flac",
             Format::Opus => "opus",
             Format::Dsf => "dsf",
@@ -359,6 +367,7 @@ impl Format {
             Format::Wav => "Waveform Audio",
             Format::Aiff => "AIFF",
             Format::Aac => "AAC Audio",
+            Format::Mp3 => "MP3",
             Format::Flac => "FLAC",
             Format::Opus => "Opus Audio",
             Format::Dsf => "DSD (DSF)",
@@ -399,7 +408,7 @@ impl Format {
     }
     /// Sound without picture: Waveform Audio, AIFF, AAC Audio, FLAC, Opus Audio and DSD (DSF).
     pub fn is_audio_only(self) -> bool {
-        matches!(self, Format::Wav | Format::Aiff | Format::Aac | Format::Flac | Format::Opus | Format::Dsf)
+        matches!(self, Format::Wav | Format::Aiff | Format::Aac | Format::Mp3 | Format::Flac | Format::Opus | Format::Dsf)
     }
     /// H.264 or H.265: MPEG-4 (or QuickTime) with AAC audio, set up with the same bitrate controls.
     pub fn is_h26x(self) -> bool {
@@ -413,7 +422,7 @@ impl Format {
     pub fn is_mp4_with(self, mux: Multiplexer) -> bool {
         self == Format::Av1 || self == Format::Vvc || (self.is_h26x() && mux == Multiplexer::Mp4)
     }
-    pub const ALL: [Format; 31] = [
+    pub const ALL: [Format; 32] = [
         Format::H264,
         Format::Hevc,
         Format::Vvc,
@@ -437,6 +446,7 @@ impl Format {
         Format::Wav,
         Format::Aiff,
         Format::Aac,
+        Format::Mp3,
         Format::Flac,
         Format::Opus,
         Format::Dsf,
@@ -1309,7 +1319,7 @@ impl ExportSettings {
         }
         let sample_format = self.audio.sample_format();
         if (self.has_audio() || self.format.is_audio_only())
-            && !matches!(self.audio_codec(), AudioCodec::Aac | AudioCodec::Opus | AudioCodec::Ac3 | AudioCodec::Mp2 | AudioCodec::Dsd)
+            && !matches!(self.audio_codec(), AudioCodec::Aac | AudioCodec::Mp3 | AudioCodec::Opus | AudioCodec::Ac3 | AudioCodec::Mp2 | AudioCodec::Dsd)
             && !self.supports_sample_format(sample_format)
         {
             if self.format == Format::Mpeg2 {
@@ -3954,6 +3964,7 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
     let batch = rayon::current_num_threads().clamp(2, 16) as i64;
     let (bytes, nframes) = match settings.format {
         Format::Aac => aac_out::export(project, seq, settings, range, sources, progress)?,
+        Format::Mp3 => mp3_out::export(project, seq, settings, range, sources, progress)?,
         Format::Opus => opus_out::export(project, seq, settings, range, sources, progress)?,
         Format::Dsf => dsd_out::export(project, seq, settings, range, sources, progress)?,
         Format::Wav | Format::Aiff | Format::Flac => {

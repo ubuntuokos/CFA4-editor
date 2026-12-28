@@ -116,7 +116,7 @@ szabadalommal védett formátumot.
 | IAB – Immersive Audio Bitstream (SMPTE ST 2098-2) | dekódolás, renderelés, írás; IAB MXF-ben | `crates/iab`; `crates/mxf` | alap | függőben | | |
 | MPEG-1/2 Audio Layer I / II | dekódolás | `crates/mpa`; FFmpeg-háttér | alap | függőben | | |
 | MP3 (MPEG Audio Layer III) | dekódolás | FFmpeg-háttér | alap | függőben | | |
-| MP3 (MPEG Audio Layer III) | kódolás | FFmpeg-háttér (LAME) | alap | függőben | | |
+| MP3 (MPEG Audio Layer III) | kódolás | `crates/mp3enc` (saját implementáció); FFmpeg-háttér (LAME) | alap | függőben | | |
 | Opus | dekódolás | `crates/opus`; FFmpeg-háttér | alap | függőben | | |
 | FLAC | kódolás | `crates/flac` | alap | függőben | | |
 | Vorbis | dekódolás | FFmpeg-háttér; GStreamer | alap | függőben | | |

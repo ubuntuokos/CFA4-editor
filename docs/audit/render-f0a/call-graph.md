@@ -628,6 +628,9 @@ graph LR
 | `cfa4-export/lib.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider` |
 | `cfa4-export/lib.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND` |
 | `cfa4-export/mkv_source.rs` | `cfa4-smart-edit` | `av1_index`, `capabilities`, `h264_index`, `hevc_index`, `media_index`, `mpeg2_index`, `timestamp` |
+| `cfa4-export/mp3_out.rs` | `cfa4-project` | `ItemId` |
+| `cfa4-export/mp3_out.rs` | `cfa4-render` | `SourceProvider` |
+| `cfa4-export/mp3_out.rs` | `cfa4-time` | `TimeRange` |
 | `cfa4-export/mpeg_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/mxf_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/opus_out.rs` | `cfa4-project` | `ItemId` |
