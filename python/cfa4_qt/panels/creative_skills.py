@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QPushButton, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
 
 from ..i18n import fmt, tr
+from ..design import scale
 
 MAX_ROWS = 500
 def skill_rows(state: dict[str, Any] | None) -> list[tuple[str, int, str, str, bool]]:
@@ -66,7 +67,7 @@ class CreativeSkillsPanel(QWidget):
         for w in (self.id_edit, self.name_edit, self.import_btn, self.review_btn, self.available_btn):
             form.addWidget(w)
         root = QVBoxLayout(self)
-        root.setContentsMargins(8, 6, 8, 6)
+        root.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         root.addWidget(self.status)
         root.addLayout(form)
         root.addWidget(self.tree)

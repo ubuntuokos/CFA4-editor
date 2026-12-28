@@ -106,15 +106,36 @@ fn a_matroska_source_is_analyzed_planned_and_cut_into_matroska_and_mp4() {
 }
 
 #[test]
-fn a_frame_accurate_cut_of_a_matroska_source_is_refused() {
+fn a_frame_accurate_cut_of_a_matroska_source_is_re_encoded_at_its_boundaries_into_matroska() {
     let Some(bytes) = fixture() else { return };
-    let (mut s, _) = session(bytes);
+    let (mut s, files) = session(bytes);
     let p = json!({"path": "clip.mkv", "in": json!({"frame": 5}), "out": json!({"frame": 30}), "mode": "frame-accurate", "output": "cut.mkv"});
     let plan = s.execute("export.plan", p.clone()).unwrap();
-    if plan["boundaryReencode"].is_object() {
-        assert_eq!(plan["boundaryReencode"]["ready"], false, "{plan}");
-        assert!(s.execute("export.start", p).is_err());
-    }
+    assert_eq!(plan["boundaryReencode"]["ready"], true, "{plan}");
+    assert_eq!(plan["audio"]["tracks"].as_array().unwrap().len(), 1, "{plan}");
+    // nothing is re-encoded silently
+    assert!(s.execute("export.start", p.clone()).is_err());
+    let mut run = p;
+    run["confirm"] = json!(true);
+    let r = s.execute("export.start", run).unwrap();
+    assert_eq!(r["verified"], true, "{r}");
+    assert_eq!(r["summary"]["lossless"], false, "{r}");
+    assert!(r["report"]["video"]["reencoded"].as_u64().unwrap() > 0, "{r}");
+    assert_eq!(r["audio"]["tracks"][0]["codec"], "ac3", "{r}");
+    let mkv = files.0.lock().unwrap().get("cut.mkv").cloned().unwrap();
+    assert_eq!(&mkv[..4], &[0x1A, 0x45, 0xDF, 0xA3]);
+}
+
+#[test]
+fn a_frame_accurate_cut_of_a_matroska_source_into_mp4_is_refused() {
+    let Some(bytes) = fixture() else { return };
+    let (mut s, files) = session(bytes);
+    let mut p = json!({"path": "clip.mkv", "in": json!({"frame": 5}), "out": json!({"frame": 30}), "mode": "frame-accurate", "output": "cut.mp4"});
+    let plan = s.execute("export.plan", p.clone()).unwrap();
+    assert_eq!(plan["boundaryReencode"]["ready"], false, "{plan}");
+    p["confirm"] = json!(true);
+    assert!(s.execute("export.start", p).is_err());
+    assert!(files.0.lock().unwrap().get("cut.mp4").is_none());
 }
 
 #[test]

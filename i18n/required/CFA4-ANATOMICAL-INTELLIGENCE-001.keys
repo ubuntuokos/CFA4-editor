@@ -1,0 +1,10 @@
+# Required interface strings of CFA4-ANATOMICAL-INTELLIGENCE-001 (AN-1, the 3D asset check window).
+# One American-English source string per line; every key needs an entry in all 32 full catalogs.
+Validate…
+3D Asset Check
+Skeleton:
+Check results:
+Save Report…
+Not verifiable
+Check error
+The report was saved.

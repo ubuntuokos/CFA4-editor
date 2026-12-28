@@ -46,6 +46,37 @@ pub enum Rate {
     Kbps(u32),
 }
 
+/// The HDR signal of the stream: VVenC's HDR mode (BT.2020 only) writes the colour description
+/// into the VUI and tunes the quantisation for PQ or HLG, plus the static metadata SEI for PQ.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Hdr {
+    /// H.273 transfer characteristics: 16 (PQ) or 18 (HLG).
+    pub transfer: u8,
+    /// Mastering display colour volume as VVenC takes it (`G(x,y)B(x,y)R(x,y)WP(x,y)L(max,min)`, chromaticities in
+    /// 1/50000, luminance in 1/10000 cd/m²); PQ only.
+    pub mastering: Option<[u32; 10]>,
+}
+
+impl Hdr {
+    /// The `vvenc-params` string of the signal.
+    fn params(&self) -> Result<String, Error> {
+        // HLG: VVenC would write BT.2020-10 (14) into the VUI and carry 18 only in an SEI message; the
+        // VUI says 18 itself, as the `colr` box does
+        let mode = match self.transfer {
+            16 => "hdr10_2020",
+            18 => "hlg_2020:TransferCharacteristics=arib-std-b67",
+            t => return Err(Error::InvalidInput(format!("VVC export: transfer characteristics {t} (only PQ, 16, and HLG, 18, are HDR)"))),
+        };
+        let mut p = format!("hdr={mode}");
+        if let (16, Some(m)) = (self.transfer, self.mastering) {
+            let v: Vec<String> = m.iter().map(u32::to_string).collect();
+            p.push_str(":MasteringDisplayColourVolume=");
+            p.push_str(&v.join(","));
+        }
+        Ok(p)
+    }
+}
+
 /// What to encode.
 #[derive(Clone, Debug)]
 pub struct Config {
@@ -59,6 +90,8 @@ pub struct Config {
     pub gop: Option<u32>,
     /// Encoder threads, 0 for the encoder's choice.
     pub threads: usize,
+    /// HDR signalling; `None` for SDR (BT.709, nothing written beyond the defaults).
+    pub hdr: Option<Hdr>,
 }
 
 /// A running encoder: pictures in, Annex B bytes out.
@@ -91,6 +124,9 @@ impl VvcEncoder {
         opts.insert("preset", cfg.preset.name());
         if cfg.threads > 0 {
             opts.insert("threads", cfg.threads.to_string());
+        }
+        if let Some(h) = cfg.hdr {
+            opts.insert("vvenc-params", h.params()?);
         }
         let mut b = EncoderBuilder::new_video(width, height)
             .with_codec_name(Some(ENCODER.to_string()))
@@ -147,5 +183,20 @@ impl VvcEncoder {
         }
         self.finished = true;
         Ok(self.muxer.finish().map_err(media)?.unwrap_or_default())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_hdr_signal_becomes_vvenc_parameters() {
+        let pq = Hdr { transfer: 16, mastering: Some([1, 2, 3, 4, 5, 6, 7, 8, 10_000_000, 1]) };
+        assert_eq!(pq.params().unwrap(), "hdr=hdr10_2020:MasteringDisplayColourVolume=1,2,3,4,5,6,7,8,10000000,1");
+        // HLG has no static metadata, and the mastering display of a PQ stream is optional
+        assert_eq!(Hdr { transfer: 18, mastering: Some([1; 10]) }.params().unwrap(), "hdr=hlg_2020:TransferCharacteristics=arib-std-b67");
+        assert_eq!(Hdr { transfer: 16, mastering: None }.params().unwrap(), "hdr=hdr10_2020");
+        assert!(Hdr { transfer: 1, mastering: None }.params().is_err());
     }
 }

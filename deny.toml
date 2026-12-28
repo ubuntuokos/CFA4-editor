@@ -45,11 +45,8 @@ allow = [
     "LGPL-3.0-or-later",
 ]
 
-# Licences that cover bundled data rather than code.
-exceptions = [
-    # Default UI fonts embedded by egui.
-    { allow = ["OFL-1.1", "Ubuntu-font-1.0"], crate = "epaint_default_fonts" },
-]
+# Licences that cover bundled data rather than code (none: the egui default fonts left with egui).
+exceptions = []
 
 [licenses.private]
 # Workspace crates are checked through the workspace licence field, not as dependencies.
@@ -63,11 +60,6 @@ multiple-versions = "allow"
 # inventory and reachability notes: docs/audit/F1-01-SBOM-2026-10-25.md §3. Dependabot still
 # opens update PRs. Remove an entry as soon as the dependency moves.
 ignore = [
-    # Default build: zbus/accesskit (egui, frozen until the Qt6 GUI reaches parity) pull these.
-    # Unmaintained only, no known vulnerability; they leave with the egui frontend.
-    { id = "RUSTSEC-2026-0370", reason = "zvariant unmaintained; via zbus/accesskit, leaves with egui" },
-    { id = "RUSTSEC-2026-0371", reason = "zbus_names unmaintained; via zbus/accesskit, leaves with egui" },
-    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive unmaintained; via zbus/accesskit, leaves with egui" },
     # Optional `whisper` / `neural-voices` only. CFA4 opens archives read-only (ZipArchive::new)
     # and never calls extract(); the fix is in zip 9.x, which candle-core has not adopted yet.
     { id = "RUSTSEC-2026-0367", reason = "zip extract() SUID bits; extract() is never called" },

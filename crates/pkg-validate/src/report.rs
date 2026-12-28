@@ -123,6 +123,11 @@ pub struct ValidationReport {
     /// The package root as given.
     pub root: String,
     pub files: usize,
+    /// SHA-256 of the manifest file: the manifest lists the hash of every file, so this one value
+    /// identifies the content of the package (owner decision 2026-12-24). `None`: the profile has no
+    /// manifest, the manifest is missing, too large or could not be read.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub manifest_sha256: Option<String>,
     pub counts: Counts,
     pub findings: Vec<Finding>,
 }

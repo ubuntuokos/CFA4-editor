@@ -82,6 +82,9 @@ impl Voice for FormantVoice {
 
     fn synthesize(&self, text: &str, params: &Params) -> Result<Audio, TtsError> {
         check_text(text)?;
+        // cue markers are silent (check_text has validated them)
+        let (text, _) = script::strip_cues(text).map_err(TtsError::Invalid)?;
+        let text = text.as_str();
         params.check()?;
         let segments = script::parse(text);
         // phones per speech segment, and the length check before anything is rendered
@@ -130,7 +133,7 @@ impl Voice for FormantVoice {
         } else if !peak.is_finite() {
             return Err(TtsError::Invalid("synthesis produced invalid samples".into()));
         }
-        Ok(Audio { samples: out, sample_rate: SAMPLE_RATE })
+        Ok(Audio { samples: out, sample_rate: SAMPLE_RATE, ..Audio::default() })
     }
 }
 

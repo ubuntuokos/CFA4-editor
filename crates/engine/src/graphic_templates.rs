@@ -118,7 +118,7 @@ pub fn find_template(s: &Session, key: &str) -> Result<LibraryEntry> {
 }
 
 /// Register the fonts a template embeds (once per font file).
-fn register_fonts(t: &GraphicsTemplate) -> usize {
+pub(crate) fn register_fonts(t: &GraphicsTemplate) -> usize {
     static SEEN: OnceLock<Mutex<HashSet<u64>>> = OnceLock::new();
     let mut n = 0;
     for f in &t.resources.fonts {
@@ -330,9 +330,11 @@ fn apply_template(s: &mut Session, p: &Value) -> Result<Value> {
         let src = crate::graphics::graphic_source(pr, w, h, rate);
         (src, rate.snap_nearest(dur))
     })?;
-    let meta2 = meta.clone();
+    let mut meta2 = meta.clone();
     s.edit_sequence("Apply Graphics Template", move |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+        // before `values`, which are the user's own choices and survive a template update
+        meta2.baseline = crate::graphic_merge::baseline_of(&it.effects);
         it.graphic = Some(Box::new(meta2));
         Ok(())
     })?;
@@ -460,6 +462,7 @@ fn export_template(s: &mut Session, p: &Value) -> Result<Value> {
     let controls = export_controls(&it, &layers, p)?;
     let mut meta = it.graphic.as_deref().cloned().unwrap_or_default();
     meta.template = None;
+    meta.baseline.clear();
     if meta.has_responsive_time() {
         meta.design_in -= it.source_in;
     }

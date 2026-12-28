@@ -59,6 +59,7 @@ fn matte_secs(color: [f32; 4], w: u32, h: u32, tone_db: Option<f32>, secs: i64) 
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,
@@ -2078,6 +2079,7 @@ fn with_markers(p: Arc<Project>, seq: ItemId, marks: &[(i64, &str, &str, cfa4_pr
     let q = p.sequence_mut(seq).unwrap();
     for (i, (ms, name, comment, kind)) in marks.iter().enumerate() {
         q.markers.push(cfa4_project::Marker {
+            shot_ref: None,
             id: cfa4_project::MarkerId(i as u64 + 1),
             start: Tick(ms * (TICKS_PER_SECOND / 1000)),
             duration: Tick::ZERO,
