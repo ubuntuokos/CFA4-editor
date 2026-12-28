@@ -1,6 +1,6 @@
 # CFA4-RENDER-INTEGRATION-PLAN-001 – F0a: gépi tényfeltárás (render baseline)
 
-**Dátum:** 2026-11-14 · **Terv:** [`CFA4-RENDER-INTEGRATION-PLAN-001`](../plans/CFA4-RENDER-INTEGRATION-PLAN-001.md) v1.1, 6. fejezet, F0a ·
+**Dátum:** 2026-11-14 · **Terv:** [`CFA4-RENDER-INTEGRATION-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md) v1.1, 6. fejezet, F0a ·
 **Forrás:** `main` @ `b76870906438ffc3503c36f2210528dd9ab7fab0` (2026-11-14 17:55 UTC, a #1258 köteg-beolvasztás) ·
 **Jelleg:** csak olvasó művelet; nem épít, nem telepít, nem módosít terméket.
 

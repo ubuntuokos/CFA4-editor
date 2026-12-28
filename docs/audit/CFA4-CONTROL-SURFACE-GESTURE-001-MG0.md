@@ -199,7 +199,7 @@ Helyi menü a `python/cfa4_qt` alatt (2026-11-23, `contextMenuEvent` vagy `custo
 
 A `python/cfa4_qt` alatt `RightToLeft`, `setLayoutDirection` és `isRightToLeft` találat nincs. A szövegtördelő külön, a `crates/text` `Direction::RightToLeft` kapcsolója (`crates/text/src/layout.rs` 338. sor); ez nem a Qt-ablak iránya.
 
-A Kdenlive-terv K53 pontja középső gombos görgetést ír az idővonalra (`docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md` 150. és 595. sor). Az a terv másik projekt. Ütközésként feljegyezve, kódja ehhez az audithoz nem készül.
+A Kdenlive-terv K53 pontja középső gombos görgetést ír az idővonalra ([`CFA4-KDENLIVE-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) 150. és 595. sor). Az a terv másik projekt. Ütközésként feljegyezve, kódja ehhez az audithoz nem készül.
 
 ## 6. Evdev jogosultság és biztonság
 

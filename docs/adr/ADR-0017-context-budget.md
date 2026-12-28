@@ -47,7 +47,7 @@ alatt áll (`LICENSE`, `package.json`: `Elastic-2.0`), amely nem GPL-3.0-or-late
 
 - A C1 PostgreSQL, motor- és Qt-módosítás nélkül mehet, és bármely külső agentnek segít, amely a `cfa4-cli mcp`-t használja.
 - A donor 99,4 %-os megtakarítása nálunk nem várható (az a kódfuttatásból és a hook-átirányításból jön). A saját
-  mérés a mérce: [`docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md`](../audit/CTX-C0-MEASUREMENTS-2026-11-28.md).
+  mérés a mérce: [`docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md).
 - Ha a felhasználó agentjében már fut a donor pluginja (a felhasználó saját telepítése), a két réteg nem kapcsolható
   egyszerre; ezt a dokumentáció jelzi (a CFA4 a pluginra nem épít és nem szállítja).
 
