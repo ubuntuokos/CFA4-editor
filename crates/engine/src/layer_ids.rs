@@ -12,9 +12,23 @@ use cfa4_project::{EffectInstance, ItemKind, Project, graphic};
 
 use cfa4_project::gtemplate::layer_uid;
 
+/// An id not in `used` and not 0: the one above the largest, or, when a project file already
+/// carries the largest possible id, the smallest free one.
+pub(crate) fn free_uid(used: &BTreeSet<u64>) -> u64 {
+    match used.last() {
+        None => 1,
+        // `used` cannot hold every id, so the search ends
+        Some(m) => m.checked_add(1).unwrap_or_else(|| (1..*m).find(|n| !used.contains(n)).unwrap_or(0)),
+    }
+}
+
+fn used_ids(effects: &[EffectInstance]) -> BTreeSet<u64> {
+    effects.iter().filter(|e| graphic::is_layer(e)).map(layer_uid).collect()
+}
+
 /// The id a new layer of a clip with `effects` gets.
 pub(crate) fn next_uid(effects: &[EffectInstance]) -> u64 {
-    effects.iter().filter(|e| graphic::is_layer(e)).map(layer_uid).max().unwrap_or(0).saturating_add(1)
+    free_uid(&used_ids(effects))
 }
 
 /// Whether a layer of `effects` has no id, or one that an earlier layer already has.
@@ -29,14 +43,15 @@ fn needs_ids(effects: &[EffectInstance]) -> bool {
 /// Give the layers of `effects` that need one a new id, back to front; the first holder of a
 /// repeated id keeps it.
 fn assign(effects: &mut [EffectInstance]) {
-    let mut next = next_uid(effects);
+    let mut used = used_ids(effects);
     let mut seen = BTreeSet::new();
     for e in effects.iter_mut().filter(|e| graphic::is_layer(e)) {
         let id = layer_uid(e);
         if id == 0 || !seen.insert(id) {
+            let next = free_uid(&used);
             e.layer.get_or_insert_with(Default::default).uid = next;
+            used.insert(next);
             seen.insert(next);
-            next = next.saturating_add(1);
         }
     }
 }
