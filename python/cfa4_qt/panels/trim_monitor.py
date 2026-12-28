@@ -17,10 +17,11 @@ itself is ``trimMonitor``.
 
 from __future__ import annotations
 
+import functools
 from typing import Any
 
 from PySide6.QtCore import QElapsedTimer, QPointF, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QImage, QKeyEvent, QKeySequence, QMouseEvent, QPainter, QPaintEvent, QPen, QShortcut
+from PySide6.QtGui import QColor, QImage, QKeyEvent, QKeySequence, QMouseEvent, QPainter, QPaintEvent, QPen, QResizeEvent, QShortcut
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
@@ -38,7 +39,7 @@ PX_PER_FRAME = 6.0  # a drag in the Trim Monitor: 6 px a frame (egui's)
 TICK_MS = 16
 
 # transport command → (trim command, its params); egui's ``route_transport``
-_SHUTTLE = {
+_SHUTTLE: dict[str, tuple[str, dict[str, Any]]] = {
     "playback.forward": ("trim.shuttle", {"direction": "forward"}),
     "playback.reverse": ("trim.shuttle", {"direction": "reverse"}),
     "playback.slowForward": ("trim.shuttle", {"direction": "forward", "slow": True}),
@@ -401,8 +402,8 @@ class TrimMonitor(QWidget):
             self.engine.call(
                 "frame.render",
                 params,
-                on_reply=lambda res, data, wh=which: self._on_frame(wh, res, data),
-                on_error=lambda m, wh=which: self._on_frame_error(wh, m),
+                on_reply=functools.partial(self._on_frame, which),
+                on_error=functools.partial(self._on_frame_error, which),
             )
 
     def _on_frame(self, which: str, result: Any, data: bytes | None) -> None:
@@ -425,7 +426,7 @@ class TrimMonitor(QWidget):
         pic.image = None
         pic.update()
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self._request_frames()
 

@@ -935,6 +935,51 @@ fn dvd_subtitles_are_off_by_default_and_need_the_dvd_container_and_a_caption_tra
     assert!(bad.validate().unwrap_err().to_string().contains("ISO 639-1"));
 }
 
+/// CFA4-BLURAY-001 B3: the caption track becomes a switchable Blu-ray PGS stream.
+#[test]
+fn a_blu_ray_with_subtitles_carries_a_pgs_stream_the_tables_name_and_ffprobe_reads() {
+    let (p, seq, m) = project_with_cues();
+    let dir = tmp("bd-subs");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings { bd_subtitles: true, bd_subtitle_language: "hun".into(), ..bd_settings(&dir) };
+    s.validate().unwrap();
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let bdmv = Path::new(&dir).join("BDMV");
+    let clpi = std::fs::read(bdmv.join("CLIPINF/00000.clpi")).unwrap();
+    assert!(clpi.windows(4).any(|w| w == [0x90, b'h', b'u', b'n']), "the clip info names the subtitle stream");
+    let mpls = std::fs::read(bdmv.join("PLAYLIST/00000.mpls")).unwrap();
+    assert!(mpls.windows(4).any(|w| w == [0x90, b'h', b'u', b'n']), "the playlist names the subtitle stream");
+    // the segments read back: two cues, each shown and cleared
+    let clip = std::fs::read(bdmv.join("STREAM/00000.m2ts")).unwrap();
+    let pg: Vec<&[u8]> = clip.chunks_exact(192).filter(|sp| (u16::from(sp[5] & 0x1F) << 8 | u16::from(sp[6])) == 0x1200).collect();
+    assert!(!pg.is_empty(), "packets on PID 0x1200");
+    let Ok(out) = Command::new("ffprobe")
+        .args(["-v", "error", "-select_streams", "s", "-show_entries", "stream=index,codec_name", "-of", "csv=p=0"])
+        .arg(bdmv.join("STREAM/00000.m2ts"))
+        .output()
+    else {
+        return;
+    };
+    let text = String::from_utf8_lossy(&out.stdout).to_string();
+    assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+    assert!(text.contains("hdmv_pgs_subtitle"), "{text}");
+}
+
+#[test]
+fn blu_ray_subtitles_are_off_by_default_and_need_the_bdmv_container_and_a_caption_track() {
+    let (p, seq, m) = project();
+    let dir = tmp("bd-nosubs");
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(!bd_settings(&dir).bd_subtitles);
+    let s = ExportSettings { bd_subtitles: true, ..bd_settings(&dir) };
+    s.validate().unwrap();
+    assert!(matches!(export(&p, seq, &s, &m, &Progress::default()), Err(e) if e.to_string().contains("no caption track")));
+    let other = ExportSettings { bd_subtitles: true, mpeg2_container: "ps".into(), ..bd_settings(&dir) };
+    assert!(other.validate().unwrap_err().to_string().contains("Blu-ray container"));
+    let bad = ExportSettings { bd_subtitles: true, bd_subtitle_language: "en".into(), ..bd_settings(&dir) };
+    assert!(bad.validate().unwrap_err().to_string().contains("ISO 639-2"));
+}
+
 /// CFA4-NYILT-TITKOSITAS-001 E1b: with a password the export is a `.cfa4enc` file that decrypts to
 /// the very file an unencrypted export writes; the plain file is gone; a wrong password fails.
 #[test]

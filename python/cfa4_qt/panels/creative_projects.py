@@ -92,6 +92,8 @@ class CreativeProjectsPanel(QWidget):
         self.proposals = QTreeWidget(self)
         self.proposals.setObjectName("creativeProjects.proposals")
         self.proposals.setHeaderLabels([tr("Proposal"), tr("Target"), tr("Summary")])
+        for _t in (self.tree, self.proposals):
+            _t.header().setDefaultSectionSize(scale.px(100))
 
         self.model_card = ModelRecommendCard(engine, self)
 

@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from PySide6.QtCore import QPointF, QRectF, QSettings, Qt, Signal
-from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QPaintEvent, QPen
+from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QPaintEvent, QPen, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QMenu, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
@@ -231,11 +231,11 @@ class ScopesView(QWidget):
         self.update()
         self._pump()
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self.request()
 
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self.request()
 
@@ -268,7 +268,7 @@ class ScopesView(QWidget):
         small = QFont(self.font())
         small.setPixelSize(scale.font_px(9))
         if kind in ("waveform", "parade", "histogram"):
-            plot = cell.adjusted(34, 10, -34, -10)
+            plot = cell.adjusted(scale.px(34), scale.px(10), -scale.px(34), -scale.px(10))
             if plot.width() < 8 or plot.height() < 8:
                 return
             lo, hi = (float(meta.get("lo", 0.0)), float(meta.get("hi", 1.0))) if meta else ((0.0, 1.0) if self.st.clamp or kind == "histogram" else (-0.1, 1.1))
@@ -283,16 +283,16 @@ class ScopesView(QWidget):
                     p.drawLine(QPointF(x, plot.top()), QPointF(x, plot.bottom()))
             p.setFont(small)
             p.setPen(TITLE)
-            p.drawText(plot.topLeft() + QPointF(4, 11), kind_title(kind, self.st))
+            p.drawText(plot.topLeft() + QPointF(scale.px(4), scale.px(11)), kind_title(kind, self.st))
         else:
-            side = max(8.0, min(cell.width(), cell.height()) - 16)
+            side = max(8.0, min(cell.width(), cell.height()) - scale.px(16))
             sq = QRectF(cell.center().x() - side / 2, cell.center().y() - side / 2, side, side)
             self._vector_graticule(p, sq, kind == "vectorscopeHls", meta)
             if img_entry:
                 p.drawImage(sq, img_entry[1])
             p.setFont(small)
             p.setPen(TITLE)
-            p.drawText(cell.topLeft() + QPointF(6, 13), kind_title(kind, self.st))
+            p.drawText(cell.topLeft() + QPointF(scale.px(6), scale.px(13)), kind_title(kind, self.st))
 
     def _level_graticule(self, p: QPainter, plot: QRectF, lo: float, hi: float, meta: dict[str, Any]) -> None:
         f = QFont(self.font())
@@ -327,12 +327,12 @@ class ScopesView(QWidget):
     def _vector_graticule(self, p: QPainter, sq: QRectF, hls: bool, meta: dict[str, Any]) -> None:
         c = sq.center()
         extent = float(meta.get("extent") or 0.6)
-        scale = sq.width() / 2 / extent
+        unit = sq.width() / 2 / extent
 
         def at(cb: float, cr: float) -> QPointF:
-            return QPointF(c.x() + cb * scale, c.y() - cr * scale)
+            return QPointF(c.x() + cb * unit, c.y() - cr * unit)
 
-        ring = 0.5 * scale
+        ring = 0.5 * unit
         p.setBrush(Qt.BrushStyle.NoBrush)
         p.setPen(QPen(QColor(content.SCOPE_GRID_STRONG), 1))
         p.drawEllipse(c, ring, ring)
@@ -457,7 +457,13 @@ class ScopesPanel(QWidget):
             a.setObjectName(oid)
             a.setCheckable(True)
             a.setChecked(on)
-            a.triggered.connect(lambda _c=False: (apply(), self.st.save(self.settings, "panels/scopes"), self._sync(), self.view.request()))
+            def triggered(_c: bool = False) -> None:
+                apply()
+                self.st.save(self.settings, "panels/scopes")
+                self._sync()
+                self.view.request()
+
+            a.triggered.connect(triggered)
 
         presets = m.addMenu(tr("Presets"))
         presets.setObjectName("scopes.menu.presets")

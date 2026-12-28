@@ -72,3 +72,15 @@ test vectors when available):
   (the standard copies its mode to interval 2);
 * a second spline of mode 0, or more than two splines, give no curve (`None`);
 * a spline that lies below the end of interval 1 is skipped.
+
+## H3c: pixel application (`apply`)
+
+`tone_map_pixel` applies a `ToneCurve` to a PQ-coded RGB pixel (9.4 formulas 79-81, 9.5 formulas
+82-90, 9.6 identity) and returns linear light. Reading choices, to confirm against the standard's
+test vectors:
+
+* formula 86 prints the matrix on `f[i]`, but the text above it converts `f_TM_PQ`; the tone mapped
+  pixel is used (otherwise the correction could not act on the mapped signal);
+* `C1` is the upper six bits of `color_saturation_gain[1]` over 128 and `M = 2^(gain[1] & 3)`;
+* `B` is clamped to 0.8..1.0 as the text states for its range, `S_ca` to 0.0..1.0;
+* the SDR branch (section 10) and the HLG branch (section 11) are not implemented yet.

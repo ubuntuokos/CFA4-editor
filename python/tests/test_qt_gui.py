@@ -679,7 +679,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
     # Cancel in either dialog cancels
     monkeypatch.setattr(CaptionExportDialog, "exec", lambda _self: QtWidgets.QDialog.DialogCode.Rejected)
     assert path_params(cmd, win, None, {}) == {"__cancel__": True}
-    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("bogus") is None
+    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("SMPTE-TT") == "smptett" and dialogs.caption_format("bogus") is None
 
 
 def test_save_as_asks_before_the_added_suffix_replaces_a_project(app, tmp_path: Path, monkeypatch):
@@ -3215,7 +3215,16 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
         assert dlg.params()["mpeg2Container"] == "bdmv"
+        # Blu-ray subtitles (CFA4-BLURAY-001 B3): only for a BDMV folder, off until ticked
+        assert not dlg.dvd_subtitles.isEnabled() and dlg.bd_subtitles.isEnabled() and not dlg.bd_subtitle_language.isEnabled()
+        assert dlg.params()["bdSubtitles"] is False and "bdSubtitleLanguage" not in dlg.params()
+        dlg.bd_subtitles.setChecked(True)
+        dlg.bd_subtitle_language.setText("HUN")
+        assert dlg.bd_subtitle_language.isEnabled() and dlg.params()["bdSubtitles"] is True
+        assert dlg.params()["bdSubtitleLanguage"] == "hun"
+        dlg.bd_subtitles.setChecked(False)
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
+        assert not dlg.bd_subtitles.isEnabled() and "bdSubtitles" not in dlg.params()
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
         assert not dlg.dvd_subtitles.isEnabled() and "dvdSubtitles" not in dlg.params()
@@ -7738,6 +7747,17 @@ def test_menu_dialogs_as_egui(app):
     assert general["titleSafe"] == [15.0, 20.0] and general["audioDisplay"] == "milliseconds" and general["renderer"] == "R1"
     assert scratch["videoPreviews"] is None
     assert wait_until(app, lambda: closed(d), 5000)
+    # the safe area preset: ST 2046-1 sets the title margins 10 % and the action margins 7 % (it starts as Custom)
+    d = MenuDialog(None, state, run)
+    d.show()
+    preset = child(d, "projectSettings.safePreset", QtWidgets.QComboBox)
+    assert preset.currentData() == "custom"
+    preset.setCurrentIndex(preset.findData("st2046"))
+    preset.activated.emit(preset.currentIndex())
+    assert child(d, "projectSettings.actionSafe.vertical", QtWidgets.QDoubleSpinBox).value() == 7.0
+    child(d, "projectSettings.ok", QtWidgets.QPushButton).click()
+    assert sent[-2][1]["titleSafe"] == [10.0, 10.0] and sent[-2][1]["actionSafe"] == [7.0, 7.0]
+    assert wait_until(app, lambda: closed(d), 5000)
     n = len(sent)
     d = MenuDialog(None, state, run)
     d.set_tab("ingest")
@@ -10442,11 +10462,11 @@ def test_program_monitor_controls_as_egui(app, tmp_path: Path, monkeypatch):
         # the wrench menu, as egui's
         mon._fill_wrench_menu()
         names = {a.objectName() for a in mon.wrench.menu().actions()}
-        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.showTransport", "program.settings.loop"} <= names
+        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.st2046SafeAreas", "program.settings.showTransport", "program.settings.loop"} <= names
         # the View menu acts on the focused monitor
         view_menu = next(a.menu() for a in win.menuBar().actions() if a.menu() and a.menu().objectName() == "menu.View")
         titles = [a.text() for a in view_menu.actions()]
-        assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles
+        assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles and "ST 2046-1 Safe Areas" in titles
         # the transport row: egui's buttons, Loop only from the Button Editor
         shown = [d.command for d in mon.transport.shown()]
         assert shown == [d.command for d in PROGRAM_BUTTONS if d.command != "playback.loop"]
@@ -11005,7 +11025,7 @@ def test_lumetri_color(app, tmp_path: Path):
         win.execute("timeline.select", {"clips": [clip["clip"]]})
         assert wait_until(app, lambda: lc.clip_id == clip["clip"] and lc.add_button.isVisible(), 20_000), lc.data
         lc.add_button.click()
-        assert wait_until(app, lambda: lc.effect is not None and lc.scroll.isVisible(), 20_000), lc.data
+        assert wait_until(app, lambda: lc.effect is not None and lc.scroll_area.isVisible(), 20_000), lc.data
         assert lc.bodies["Basic Correction"].isVisible() and not lc.bodies["Curves"].isVisible()
         assert not lc.sliders["hdr_white"].isVisible(), "HDR rows only in an HDR sequence"
 
@@ -11013,7 +11033,7 @@ def test_lumetri_color(app, tmp_path: Path):
         assert wait_until(app, lambda: history()[-1:] == ["Apply Lumetri Color"], 10_000), history()
         steps = len(history())
         s = lc.sliders["exposure"]
-        lc.scroll.ensureWidgetVisible(s)
+        lc.scroll_area.ensureWidgetVisible(s)
         app.processEvents()
         t = s.track()
         y = int(t.center().y())
@@ -11048,7 +11068,7 @@ def test_lumetri_color(app, tmp_path: Path):
         assert wait_until(app, lambda: value("look") == 1, 10_000)
         assert lc.headers["HSL Secondary"].on is False
         head = lc.headers["HSL Secondary"]
-        lc.scroll.ensureWidgetVisible(head)
+        lc.scroll_area.ensureWidgetVisible(head)
         mouse.mouseClick(head, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, head.switch_rect().center().toPoint())
         assert wait_until(app, lambda: value("hsl_on") is True and lc.headers["HSL Secondary"].on, 10_000)
 
@@ -11057,7 +11077,7 @@ def test_lumetri_color(app, tmp_path: Path):
         mouse.mouseClick(curves, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(40, 20))
         assert lc.bodies["Curves"].isVisible()
         ed = lc.rgb_curve
-        lc.scroll.ensureWidgetVisible(ed)
+        lc.scroll_area.ensureWidgetVisible(ed)
         app.processEvents()
         a = ed.area()
         at = QtCore.QPoint(int(a.left() + a.width() * 0.5), int(a.bottom() - a.height() * 0.75))
@@ -11072,7 +11092,7 @@ def test_lumetri_color(app, tmp_path: Path):
         # Color Wheels: drag the midtones puck
         mouse.mouseClick(lc.headers["Color Wheels & Match"], Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(40, 20))
         wheel = next(w for w in lc.wheels if w.pid == "wheel_midtones")
-        lc.scroll.ensureWidgetVisible(wheel)
+        lc.scroll_area.ensureWidgetVisible(wheel)
         app.processEvents()
         c, _ro, r_in, _track = wheel.geometry_()
         mouse.mouseClick(wheel, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(int(c.x() + r_in / 2), int(c.y())))

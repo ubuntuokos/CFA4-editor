@@ -525,7 +525,7 @@ pub(super) fn defs() -> Vec<EffectDef> {
             vec![
                 grp(ch("result", "Result", &["Smooth Motion", "No Motion"], 0), "Stabilization"),
                 grp(fs("smoothness", "Smoothness", 50.0, (0.0, 1000.0), (0.0, 200.0), "%", 0), "Stabilization"),
-                grp(ch("method", "Method", &["Position", "Position, Scale, Rotation", "Perspective", "Subspace Warp"], 1), "Stabilization"),
+                grp(ch("method", "Method", &["Position", "Position, Scale, Rotation", "Perspective", "Subspace Warp", "3-D Camera"], 1), "Stabilization"),
                 grp(b("preserve_scale", "Preserve Scale", false), "Stabilization"),
                 grp(
                     ch("framing", "Framing", &["Stabilize Only", "Stabilize, Crop", "Stabilize, Crop, Auto-scale", "Stabilize, Synthesize Edges"], 2),
@@ -537,6 +537,7 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 grp(b("detailed", "Detailed Analysis", false), "Advanced"),
                 grp(pct("crop_less", "Crop Less <-> Smooth More", 50.0), "Advanced"),
                 grp(b("rolling_shutter", "Rolling Shutter Repair", false), "Advanced"),
+                grp(fs("fov", "Field of View", 50.0, (10.0, 150.0), (10.0, 150.0), "°", 0), "Advanced"),
             ],
         ),
         // ---- Generate ----

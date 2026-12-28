@@ -148,7 +148,7 @@ class Slider(QWidget):
         self.spin = HotSpin(self)
         self.spin.setObjectName(f"lumetri.param.{pid}.value")
         self.spin.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.spin.setFixedWidth(VALUE_W - scale.px(4))
+        self.spin.setFixedWidth(scale.px(VALUE_W) - scale.px(4))
         # a typed value applies at once; a scrub is sent like a drag of the track (one undo step)
         self.spin.edited.connect(self._edited)
         row = QHBoxLayout(self)
@@ -186,7 +186,7 @@ class Slider(QWidget):
 
     def track(self) -> QRectF:
         mid = self.height() / 2
-        return QRectF(LABEL_W, mid - 1, max(10.0, self.width() - LABEL_W - VALUE_W), 2)
+        return QRectF(scale.px(LABEL_W), mid - 1, max(10.0, self.width() - scale.px(LABEL_W) - scale.px(VALUE_W)), 2)
 
     def knob_x(self) -> float:
         lo, hi = self.soft()
@@ -198,7 +198,7 @@ class Slider(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setPen(t.c("text_dim"))
-        p.drawText(QRectF(4, 0, LABEL_W - 8, self.height()), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.label)
+        p.drawText(QRectF(scale.px(4), 0, scale.px(LABEL_W) - scale.px(8), self.height()), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.label)
         tr_ = self.track()
         if self.gradient:
             n = 24
@@ -625,11 +625,11 @@ class LumetriColorPanel(QWidget):
         self.body_layout = QVBoxLayout(self.body)
         self.body_layout.setContentsMargins(scale.px(12), 0, scale.px(12), scale.px(20))
         self.body_layout.setSpacing(scale.px(2))
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setWidget(self.body)
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setWidget(self.body)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.header)
@@ -640,7 +640,7 @@ class LumetriColorPanel(QWidget):
         add_row.addWidget(self.add_button)
         add_row.addStretch(1)
         layout.addLayout(add_row)
-        layout.addWidget(self.scroll, 1)
+        layout.addWidget(self.scroll_area, 1)
         self.sliders: dict[str, Slider] = {}
         self.headers: dict[str, SectionHeader] = {}
         self.bodies: dict[str, QWidget] = {}
@@ -706,7 +706,7 @@ class LumetriColorPanel(QWidget):
         h = QHBoxLayout(row)
         h.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr(label))
-        text.setFixedWidth(LABEL_W - scale.px(4))
+        text.setFixedWidth(scale.px(LABEL_W) - scale.px(4))
         text.setEnabled(False)
         combo = QComboBox(row)
         combo.setObjectName(f"lumetri.{key}")
@@ -729,9 +729,9 @@ class LumetriColorPanel(QWidget):
             check.clicked.connect(lambda _c=False: self._check_clf_profile())
             h.addWidget(check)
             self.profile_buttons[key] = check
-            h.addSpacing(max(0, VALUE_W - 18 - export.sizeHint().width() - check.sizeHint().width()))
+            h.addSpacing(max(0, scale.px(VALUE_W) - scale.px(18) - export.sizeHint().width() - check.sizeHint().width()))
         else:
-            h.addSpacing(VALUE_W - 18)
+            h.addSpacing(scale.px(VALUE_W) - scale.px(18))
         v.addWidget(row)
         self.combos[key] = combo
         if key in LUT_KEYS:
@@ -845,7 +845,7 @@ class LumetriColorPanel(QWidget):
         ref_row = QHBoxLayout()
         ref_row.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr("Reference"))
-        text.setFixedWidth(LABEL_W - scale.px(4))
+        text.setFixedWidth(scale.px(LABEL_W) - scale.px(4))
         text.setEnabled(False)
         self.reference = QLineEdit("00:00:00:00")
         self.reference.setObjectName("lumetri.match.reference")
@@ -925,7 +925,7 @@ class LumetriColorPanel(QWidget):
         self.header.setVisible(has_clip)
         self.grade_row.setVisible(has_clip)
         self.add_button.setVisible(has_clip and not has_fx)
-        self.scroll.setVisible(has_fx)
+        self.scroll_area.setVisible(has_fx)
         self.fx.setVisible(has_fx)
         self.title.setText(fmt("Master · {name}", name=str(data.get("name") or "")) if has_clip else "")
         if not has_fx:
@@ -1246,7 +1246,7 @@ class LumetriColorPanel(QWidget):
         if not (self.params.get(pid) or {}).get("animated"):
             return None
         start, end, ph = self.data.get("start"), self.data.get("end"), self.playhead
-        if not all(isinstance(v, int) for v in (start, end, ph)):
+        if not (isinstance(start, int) and isinstance(end, int) and isinstance(ph, int)):
             return None
         return max(start, min(ph, max(start, end - 1)))
 

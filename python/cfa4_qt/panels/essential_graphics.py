@@ -290,7 +290,7 @@ class TemplateList(QListWidget):
         self.setViewMode(QListWidget.ViewMode.IconMode)
         self.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.setMovement(QListWidget.Movement.Static)
-        self.setIconSize(QSize(150, 84))
+        self.setIconSize(QSize(scale.px(150), scale.px(84)))
         self.setGridSize(QSize(166, 136))
         self.setWordWrap(True)
         self.setSpacing(scale.px(4))

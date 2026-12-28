@@ -232,6 +232,7 @@ CAPTION_FORMATS = (
     ("stl", "EBU STL"),
     ("ttml", "TTML (IMSC1)"),
     ("dfxp", "DFXP (TTML1)"),
+    ("smptett", "SMPTE-TT (ST 2052-1)"),
 )
 CAPTION_FORMAT_KEY = "captionExport/format"  # the format written last, offered next time
 
@@ -239,7 +240,7 @@ CAPTION_FORMAT_KEY = "captionExport/format"  # the format written last, offered 
 def caption_format(name: Any) -> str | None:
     """The extension of the caption format ``name`` names (an extension or the engine's names)."""
     key = str(name or "").strip().lstrip(".").lower()
-    aliases = {"subrip": "srt", "webvtt": "vtt", "ebu": "stl", "ebu stl": "stl", "imsc1": "ttml", "xml": "ttml"}
+    aliases = {"subrip": "srt", "webvtt": "vtt", "ebu": "stl", "ebu stl": "stl", "imsc1": "ttml", "xml": "ttml", "smpte-tt": "smptett", "st2052": "smptett"}
     key = aliases.get(key, key)
     return key if any(key == ext for ext, _ in CAPTION_FORMATS) else None
 

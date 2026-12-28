@@ -1,4 +1,4 @@
-//! Camera hardware queries (CFA4-PRO-CAMERA-SYSTEM-001 P1): `devices.camera.*`.
+//! Camera hardware (CFA4-PRO-CAMERA-SYSTEM-001 P1, P2): `devices.camera.*`.
 //!
 //! The engine does not touch hardware: the host that has a camera backend installs a
 //! [`CameraHost`] in [`crate::Session::camera_host`] (`cfa4-cli`, through `cfa4-platform`).
@@ -14,16 +14,19 @@ pub trait CameraHost: Send + Sync {
     fn list(&self) -> std::result::Result<Value, String>;
     fn modes(&self, device: &str) -> std::result::Result<Value, String>;
     fn controls(&self, device: &str) -> std::result::Result<Value, String>;
+    /// Write one control: a whole number, or a string for a string control. The engine has
+    /// checked it against [`CameraHost::controls`].
+    fn set(&self, device: &str, control: u32, value: &Value) -> std::result::Result<(), String>;
 }
 
 /// Longest device id accepted.
 const MAX_ID_BYTES: usize = 1024;
 
-fn host<'a>(s: &'a Session, cmd: &str) -> Result<&'a dyn CameraHost> {
+pub(crate) fn host<'a>(s: &'a Session, cmd: &str) -> Result<&'a dyn CameraHost> {
     s.camera_host.as_deref().ok_or_else(|| bad(cmd, "camera control is not available in this program"))
 }
 
-fn device<'a>(cmd: &str, p: &'a Value) -> Result<&'a str> {
+pub(crate) fn device<'a>(cmd: &str, p: &'a Value) -> Result<&'a str> {
     p.get("device")
         .and_then(Value::as_str)
         .filter(|d| !d.is_empty() && d.len() <= MAX_ID_BYTES && !d.contains('\0'))
@@ -52,11 +55,13 @@ fn controls(s: &mut Session, p: &Value) -> Result<Value> {
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
     let q = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
-    vec![
+    let mut all = vec![
         q("devices.camera.list", "List Cameras", "{}", list),
         q("devices.camera.modes", "Camera Capture Modes", r#"{"device":"<camera id>"}"#, modes),
         q("devices.camera.controls", "Camera Controls", r#"{"device":"<camera id>"}"#, controls),
-    ]
+    ];
+    all.extend(crate::camera_profiles::commands());
+    all
 }
 
 #[cfg(test)]

@@ -5303,6 +5303,8 @@ export.summary	Low	低
 	Chapter menu	章節選單
 	DVD subtitles	DVD 字幕
 	Subtitle language (en)	字幕語言 (en)
+	Blu-ray subtitles	Blu-ray 字幕
+	Subtitle language (eng)	字幕語言 (eng)
 	System	系統
 	Locations	位置
 	External Programs	外部程式
@@ -6990,3 +6992,39 @@ export.summary	Low	低
 	Not verifiable	無法驗證
 	Check error	檢查錯誤
 	The report was saved.	報告已儲存。
+	Bank {bank} of {banks}	第 {bank} 組，共 {banks} 組
+	This codec cannot go into the chosen container.	此編解碼器無法放入所選容器。
+	This container is not supported for copying.	此容器不支援複製。
+	This cut point cannot be copied without re-encoding.	此剪輯點無法在不重新編碼的情況下複製。
+	The settings do not match the source.	設定與來源不相符。
+	The source has invalid timestamps.	來源的時間戳記無效。
+	This stream format cannot be copied unchanged.	此串流格式無法原樣複製。
+	A bit-exact copy would need a change to the stream data.	位元完全一致的複製需要變更串流資料。
+	This change is not allowed in this copy mode.	此變更在目前的複製模式下不被允許。
+	The bit-exact copy failed its check.	位元完全一致的複製未通過檢查。
+	The compatible copy failed its check.	相容複製未通過檢查。
+	The source file changed during the copy.	複製期間來源檔案已變更。
+	Reading or writing the file failed.	讀取或寫入檔案失敗。
+	Copy cancelled.	複製已取消。
+	The output file could not be written safely.	無法安全寫入輸出檔案。
+	HFR Timecode	HFR 時間碼
+	HFR Timecode…	HFR 時間碼…
+	Frame count:	影格數：
+	Codeword:	碼字：
+	TLX Inspector	TLX 檢查器
+	TLX Inspector…	TLX 檢查器…
+	Inspect	檢查
+	Items:	項目：
+	Profiles:	設定檔：
+	MCA / MGA Labels	MCA / MGA 標籤
+	MCA / MGA Labels…	MCA / MGA 標籤…
+	Labels:	標籤：
+	ST 2046-1 Safe Areas	ST 2046-1 安全區域
+	Safe Area Preset:	安全區域預設：
+	3-D Camera	3D 攝影機
+	Field of View	視野
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 攝影機：跟隨攝影機真實的 3D 路徑，讓有景深且攝影機移動的鏡頭保持自然。需要真正移動的攝影機；否則使用 Subspace Warp。
+	List Cameras	列出相機
+	Get Camera	取得相機
+	Set Camera	設定相機
+	Delete Camera	刪除相機

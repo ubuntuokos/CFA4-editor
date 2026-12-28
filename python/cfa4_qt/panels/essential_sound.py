@@ -610,13 +610,15 @@ class EssentialSoundPanel(QWidget):
     def _clear(self, layout: QVBoxLayout) -> None:
         while layout.count():
             item = layout.takeAt(0)
+            if item is None:
+                break
             w = item.widget()
             if w is not None:
                 w.hide()  # gone now, not only at the next deferred delete
                 w.setParent(None)
                 w.deleteLater()
-            elif item.layout() is not None:
-                self._clear(item.layout())  # type: ignore[arg-type]
+            elif isinstance(sub := item.layout(), QVBoxLayout):
+                self._clear(sub)
 
     def _build_browse(self) -> None:
         lay = self.browse_layout
@@ -633,7 +635,10 @@ class EssentialSoundPanel(QWidget):
             title.setStyleSheet("font-weight: 600;")
             hl.addWidget(title)
             hl.addStretch(1)
-            head.paintEvent = lambda _e, h=head, k=kind: self._paint_head(h, k)  # type: ignore[method-assign]
+            def paint_head(_e: QPaintEvent | None, h: QWidget = head, k: str = kind) -> None:
+                self._paint_head(h, k)
+
+            head.paintEvent = paint_head  # type: ignore[method-assign]
             lay.addWidget(head)
             for p in self.presets(kind):
                 name = str(p.get("name") or "")
@@ -705,7 +710,10 @@ class EssentialSoundPanel(QWidget):
         row = self._row()
         badge = QWidget(body)
         badge.setFixedSize(scale.px(22), scale.px(30))
-        badge.paintEvent = lambda _e, w=badge: self._paint_badge(w, kind)  # type: ignore[method-assign]
+        def paint_badge(_e: QPaintEvent | None, w: QWidget = badge) -> None:
+            self._paint_badge(w, kind)
+
+        badge.paintEvent = paint_badge  # type: ignore[method-assign]
         row.addWidget(badge)
         row.addWidget(QLabel(tr(label), body))
         row.addStretch(1)
@@ -722,11 +730,11 @@ class EssentialSoundPanel(QWidget):
         combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         combo.setMinimumContentsLength(8)
         combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        combo.activated.connect(
-            lambda i: combo.itemData(i)
-            and combo.itemData(i) != self.st.get("preset")
-            and self.send("essentialSound.applyPreset", {"preset": combo.itemData(i)})
-        )
+        def apply_preset(i: int) -> None:
+            if combo.itemData(i) and combo.itemData(i) != self.st.get("preset"):
+                self.send("essentialSound.applyPreset", {"preset": combo.itemData(i)})
+
+        combo.activated.connect(apply_preset)
         row.addWidget(combo, 1)
         save = QToolButton(body)
         save.setObjectName("essentialSound.preset.save")
@@ -817,9 +825,14 @@ class EssentialSoundPanel(QWidget):
         head.twirled.connect(self._twirl)
         key = SECTION_KEYS.get(sec)
         if head.switch is not None and key is not None:
-            head.switch.clicked.connect(lambda k=key: self.set(k, not bool(setting(self.st, k))))
-            sw = head.switch
-            self._updaters.append(lambda st, s=sw, k=key: s.set_on(bool(setting(st, k))))
+            def toggle(k: str = key) -> None:
+                self.set(k, not bool(setting(self.st, k)))
+
+            def update_switch(st: dict[str, Any], s: Switch = head.switch, k: str = key) -> None:
+                s.set_on(bool(setting(st, k)))
+
+            head.switch.clicked.connect(toggle)
+            self._updaters.append(update_switch)
         self.edit_layout.addWidget(head)
         if not head.open:
             return
@@ -924,7 +937,11 @@ class EssentialSoundPanel(QWidget):
         combo.setMinimumContentsLength(8)
         for n in names:
             combo.addItem(tr(n), n)
-        combo.activated.connect(lambda i: combo.itemData(i) != setting(self.st, key) and self.set(key, combo.itemData(i)))
+        def choose(i: int) -> None:
+            if combo.itemData(i) != setting(self.st, key):
+                self.set(key, combo.itemData(i))
+
+        combo.activated.connect(choose)
         self.edit_layout.addWidget(combo)
 
         def update(st: dict[str, Any]) -> None:

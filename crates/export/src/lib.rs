@@ -24,6 +24,7 @@ pub mod as02_share;
 pub mod atomic;
 pub mod audio_copy;
 mod audio_out;
+mod bd_subtitle;
 pub mod boundary_reencode;
 mod boundary_reencode_av1;
 #[cfg(test)]
@@ -668,6 +669,14 @@ pub struct ExportSettings {
     /// ISO 639-1 language of the DVD subtitle stream (two lowercase letters; empty: none named).
     #[serde(default)]
     pub dvd_subtitle_language: String,
+    /// Blu-ray export (`mpeg2_container` `bdmv`): the sequence's first caption track as a
+    /// switchable subtitle stream (presentation graphics, not burned in). Off by default; the
+    /// output is then unchanged.
+    #[serde(default)]
+    pub bd_subtitles: bool,
+    /// ISO 639-2 language of the Blu-ray subtitle stream (three lowercase letters; empty: `und`).
+    #[serde(default)]
+    pub bd_subtitle_language: String,
     /// Password-encrypt the finished file as `<path>.cfa4enc` (CFA4ENC1, `docs/formats/cfa4enc.md`)
     /// and remove the unencrypted file. Never serialised: the password is not part of any project,
     /// preset, log or control-channel state. `None` (the default): the output is unchanged.
@@ -1121,6 +1130,8 @@ impl Default for ExportSettings {
             dvd_menu: None,
             dvd_subtitles: false,
             dvd_subtitle_language: String::new(),
+            bd_subtitles: false,
+            bd_subtitle_language: String::new(),
             encryption: None,
             cenc: None,
             mpeg2_422: false,
@@ -1491,6 +1502,13 @@ impl ExportSettings {
             }
             if self.dvd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd)) {
                 return Err(ExportError::Unsupported("DVD subtitles (dvdSubtitles) need the DVD-Video container (mpeg2Container dvd)".into()));
+            }
+            if self.bd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Bdmv)) {
+                return Err(ExportError::Unsupported("Blu-ray subtitles (bdSubtitles) need the Blu-ray container (mpeg2Container bdmv)".into()));
+            }
+            let bd_lang = self.bd_subtitle_language.trim();
+            if !bd_lang.is_empty() && !(bd_lang.len() == 3 && bd_lang.bytes().all(|b| b.is_ascii_lowercase())) {
+                return Err(ExportError::Unsupported(format!("bdSubtitleLanguage {bd_lang:?}: three lowercase letters (ISO 639-2), for example eng")));
             }
             let lang = self.dvd_subtitle_language.trim();
             if !lang.is_empty() && !(lang.len() == 2 && lang.bytes().all(|b| b.is_ascii_lowercase())) {
