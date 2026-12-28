@@ -7039,3 +7039,11 @@
 	Get Camera	Obtener cámara
 	Set Camera	Establecer cámara
 	Delete Camera	Eliminar cámara
+	Build Explainer Video	Crear vídeo explicativo
+	Update Explainer Video	Actualizar vídeo explicativo
+	Explainer Build	Creación de vídeo explicativo
+	Explainer Update	Actualización de vídeo explicativo
+	Explainer Script	Guion del vídeo explicativo
+	Update	Actualizar
+	Build	Crear
+	Explainer video scenes: {count}	Escenas del vídeo explicativo: {count}

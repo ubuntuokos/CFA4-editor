@@ -7032,3 +7032,11 @@ export.summary	Low	nizka
 	Get Camera	Pridobi kamero
 	Set Camera	Nastavi kamero
 	Delete Camera	Izbriši kamero
+	Build Explainer Video	Izdelaj pojasnjevalni video
+	Update Explainer Video	Posodobi pojasnjevalni video
+	Explainer Build	Izdelava pojasnjevalnega videa
+	Explainer Update	Posodobitev pojasnjevalnega videa
+	Explainer Script	Scenarij pojasnjevalnega videa
+	Update	Posodobi
+	Build	Izdelaj
+	Explainer video scenes: {count}	Prizori pojasnjevalnega videa: {count}

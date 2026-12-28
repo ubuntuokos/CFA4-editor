@@ -7038,3 +7038,11 @@
 	Get Camera	カメラを取得
 	Set Camera	カメラを設定
 	Delete Camera	カメラを削除
+	Build Explainer Video	解説ビデオを作成
+	Update Explainer Video	解説ビデオを更新
+	Explainer Build	解説ビデオの作成
+	Explainer Update	解説ビデオの更新
+	Explainer Script	解説ビデオの台本
+	Update	更新
+	Build	作成
+	Explainer video scenes: {count}	解説ビデオのシーン数: {count}

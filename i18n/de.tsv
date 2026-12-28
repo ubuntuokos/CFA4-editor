@@ -7050,3 +7050,11 @@
 	Get Camera	Kamera abrufen
 	Set Camera	Kamera festlegen
 	Delete Camera	Kamera löschen
+	Build Explainer Video	Erklärvideo erstellen
+	Update Explainer Video	Erklärvideo aktualisieren
+	Explainer Build	Erklärvideo-Erstellung
+	Explainer Update	Erklärvideo-Aktualisierung
+	Explainer Script	Erklärvideo-Skript
+	Update	Aktualisieren
+	Build	Erstellen
+	Explainer video scenes: {count}	Szenen im Erklärvideo: {count}

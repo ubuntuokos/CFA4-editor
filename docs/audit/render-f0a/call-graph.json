@@ -6405,6 +6405,20 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "explainer.rs",
+   "name": "ExplainerBuild"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "explainer.rs",
+   "name": "ExplainerScene"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "expr.rs",
    "name": "Expression"
   },
@@ -11726,6 +11740,31 @@
   },
   {
    "from": "cfa4-engine/essential_sound.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -17141,6 +17180,11 @@
   },
   {
    "from": "cfa4-project/essential.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/explainer.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

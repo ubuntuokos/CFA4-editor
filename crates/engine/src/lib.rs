@@ -74,6 +74,9 @@ mod mxf_labels;
 pub mod particle_emitter;
 mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
+pub mod explainer;
+#[cfg(test)]
+mod explainer_tests;
 pub mod grade_exchange;
 mod graphic_frames;
 pub mod graphic_templates;

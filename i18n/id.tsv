@@ -7037,3 +7037,11 @@
 	Get Camera	Ambil kamera
 	Set Camera	Atur kamera
 	Delete Camera	Hapus kamera
+	Build Explainer Video	Buat video penjelasan
+	Update Explainer Video	Perbarui video penjelasan
+	Explainer Build	Pembuatan video penjelasan
+	Explainer Update	Pembaruan video penjelasan
+	Explainer Script	Naskah video penjelasan
+	Update	Perbarui
+	Build	Buat
+	Explainer video scenes: {count}	Adegan video penjelasan: {count}

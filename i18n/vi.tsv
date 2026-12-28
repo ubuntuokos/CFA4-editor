@@ -7029,3 +7029,11 @@ export.summary	Low	thấp
 	Get Camera	Lấy máy ảnh
 	Set Camera	Đặt máy ảnh
 	Delete Camera	Xóa máy ảnh
+	Build Explainer Video	Dựng video giải thích
+	Update Explainer Video	Cập nhật video giải thích
+	Explainer Build	Dựng video giải thích
+	Explainer Update	Cập nhật video giải thích
+	Explainer Script	Kịch bản video giải thích
+	Update	Cập nhật
+	Build	Dựng
+	Explainer video scenes: {count}	Cảnh trong video giải thích: {count}

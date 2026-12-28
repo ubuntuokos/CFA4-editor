@@ -7012,3 +7012,11 @@
 	Get Camera	Отримати камеру
 	Set Camera	Задати камеру
 	Delete Camera	Видалити камеру
+	Build Explainer Video	Створити пояснювальне відео
+	Update Explainer Video	Оновити пояснювальне відео
+	Explainer Build	Створення пояснювального відео
+	Explainer Update	Оновлення пояснювального відео
+	Explainer Script	Сценарій пояснювального відео
+	Update	Оновити
+	Build	Створити
+	Explainer video scenes: {count}	Сцени пояснювального відео: {count}

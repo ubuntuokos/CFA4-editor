@@ -4291,6 +4291,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::shots::commands());
     v.extend(crate::voiceover::commands());
     v.extend(crate::narration::commands());
+    v.extend(crate::explainer::commands());
     v.extend(crate::spectrogram::commands());
     v.extend(crate::hte::commands());
     v.extend(crate::creative_workflow::commands());

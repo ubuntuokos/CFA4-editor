@@ -102,6 +102,7 @@ from .panels.tasks import TaskManagerPanel
 from .panels.recovery import RecoveryDialog, recovery_lines
 from .panels.reference import ReferenceMonitor
 from .panels.remix import RemixPropertiesDialog
+from .panels.explainer import ExplainerDialog
 from .panels.scopes import ScopesPanel
 from .panels.sequence_profiles import SequenceProfiles
 from .panels.sequence_settings import Draft as SeqDraft
@@ -2071,6 +2072,18 @@ class MainWindow(QMainWindow):
 
         self.engine.execute("clip.remix.properties", {}, on_reply=got, on_error=lambda m: self._command_failed("clip.remix.properties", m))
 
+    def open_explainer(self) -> None:
+        """Build Explainer Video without parameters: the explainer script window."""
+
+        def done(text: str) -> None:
+            self.statusBar().showMessage(text, 6000)
+            self.schedule_refresh()
+
+        dialog = ExplainerDialog(self, self.engine, done)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.last_dialog = dialog
+        dialog.open()
+
     def open_edit_cameras(self) -> None:
         """Edit Cameras for the multi-camera clip at the shown playhead."""
 
@@ -2702,6 +2715,10 @@ class MainWindow(QMainWindow):
         if cid == "settings.audioHardware.test":
             # Settings ▸ Audio Hardware ▸ Test (CFA4-SETTINGS-HW-008 M)
             self.test_audio_device()
+            return True
+        if cid == "explainer.build" and not params:
+            # from the menu or a key, the script window; an agent's parameters build directly
+            self.open_explainer()
             return True
         if cid == "live.window" and not params:
             # Graphics and Titles ▸ Live Graphics…: the Live window

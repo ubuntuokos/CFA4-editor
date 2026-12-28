@@ -7030,3 +7030,11 @@ export.summary	Low	düşük
 	Get Camera	Kamerayı al
 	Set Camera	Kamerayı ayarla
 	Delete Camera	Kamerayı sil
+	Build Explainer Video	Açıklayıcı video oluştur
+	Update Explainer Video	Açıklayıcı videoyu güncelle
+	Explainer Build	Açıklayıcı video oluşturma
+	Explainer Update	Açıklayıcı video güncelleme
+	Explainer Script	Açıklayıcı video senaryosu
+	Update	Güncelle
+	Build	Oluştur
+	Explainer video scenes: {count}	Açıklayıcı video sahneleri: {count}

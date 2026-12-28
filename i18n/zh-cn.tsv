@@ -7009,3 +7009,11 @@
 	Get Camera	获取相机
 	Set Camera	设置相机
 	Delete Camera	删除相机
+	Build Explainer Video	构建讲解视频
+	Update Explainer Video	更新讲解视频
+	Explainer Build	构建讲解视频
+	Explainer Update	更新讲解视频
+	Explainer Script	讲解视频脚本
+	Update	更新
+	Build	构建
+	Explainer video scenes: {count}	讲解视频场景数：{count}

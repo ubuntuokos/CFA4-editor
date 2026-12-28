@@ -13,6 +13,7 @@ pub mod caption;
 pub mod caption_model;
 pub mod effect;
 pub mod essential;
+pub mod explainer;
 pub mod expr;
 pub mod external;
 pub mod find;
@@ -24,7 +25,7 @@ pub mod legacy;
 pub mod mask;
 pub mod mixer;
 pub mod multicam;
-pub mod narration;
+mod narration;
 pub mod object;
 pub mod scene3d;
 pub mod shared;
@@ -50,6 +51,7 @@ pub use caption_model::{
 pub use cfa4_camera_core as camera;
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
+pub use explainer::{ExplainerBuild, ExplainerScene};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
 pub use find::{FindOp, FindQuery, FindRow, SearchBin};
 pub use graphic_design::{CharStyle, CreditsLink, GraphicMeta, LayerExtra, LayerStamp, Pin, PinTarget, Roll, RollMode, SourceGraphic, StyleRun};
@@ -1437,6 +1439,10 @@ pub struct Project {
     /// made from, keyed by that item. Schema v14.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub narrations: BTreeMap<ItemId, Narration>,
+    /// Explainer videos built from a build list (`explainer.build`): which clips each scene made,
+    /// so that `explainer.update` can redo them. Schema v25.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub explainers: Vec<ExplainerBuild>,
     /// Project notes (Window ▸ Project Notes): free plain text kept with the project, for to-dos,
     /// instructions for whoever opens it next, frame numbers and the like. Schema v15.
     #[serde(default, skip_serializing_if = "String::is_empty")]
@@ -1582,6 +1588,7 @@ impl Project {
             search_bins: Vec::new(),
             source_graphics: BTreeMap::new(),
             narrations: BTreeMap::new(),
+            explainers: Vec::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),

@@ -279,6 +279,8 @@ graph LR
 | `cfa4-engine/essential_sound.rs` | `cfa4-project` | `ClipId`, `essential` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-render` | `SourceProvider`, `audio` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/explainer.rs` | `cfa4-project` | `ClipId`, `TrackItem`, `graphic`, `gtemplate` |
+| `cfa4-engine/explainer.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/export_queue_store.rs` | `cfa4-export` | `ExportSettings` |
 | `cfa4-engine/export_queue_store.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/export_tools.rs` | `cfa4-export` | `BitrateMode`, `DCP_CONTENT_KINDS`, `DcpAspect`, `DcpClosedText`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `Encryption`, `Exporter`, `HardwareQualityTuning`, `HlsAudioRendition`, `HlsRung`, `IMF_CONTENT_KINDS`, `IMF_TIMED_TEXT_KINDS`, `IabFallback`, `Mpeg2Container`, `OutputSink`, `Progress`, `Report`, `available`, `builtin_presets`, `dcp_content_kind`, `dcp_isdcf_date`, `dcp_isdcf_name`, `dcp_language`, `dcp_subtitle_language`, `default_hls_ladder`, `export`, `export_range`, `frame_span`, `hardware_caps`, `hls_rung_kbps`, `imf_content_kind`, `presets`, `probe_iab_source`, `stepped`, `unavailable_reason`, `validate_range` |
@@ -790,6 +792,7 @@ graph LR
 | `cfa4-project/effect.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/effect.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/essential.rs` | `cfa4-time` | `Tick` |
+| `cfa4-project/explainer.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/find.rs` | `cfa4-time` | `format_timecode_frames` |
 | `cfa4-project/graphic.rs` | `cfa4-geom` | `Affine`, `Vec2` |
 | `cfa4-project/graphic.rs` | `cfa4-time` | `Tick` |
@@ -1101,7 +1104,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 951 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (41)
 

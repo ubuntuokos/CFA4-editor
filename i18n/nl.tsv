@@ -7029,3 +7029,11 @@ export.summary	Low	laag
 	Get Camera	Camera ophalen
 	Set Camera	Camera instellen
 	Delete Camera	Camera verwijderen
+	Build Explainer Video	Uitlegvideo maken
+	Update Explainer Video	Uitlegvideo bijwerken
+	Explainer Build	Uitlegvideo maken
+	Explainer Update	Uitlegvideo bijwerken
+	Explainer Script	Script van uitlegvideo
+	Update	Bijwerken
+	Build	Maken
+	Explainer video scenes: {count}	Scènes in de uitlegvideo: {count}

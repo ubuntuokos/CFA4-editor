@@ -7028,3 +7028,11 @@ export.summary	Low	低
 	Get Camera	取得相機
 	Set Camera	設定相機
 	Delete Camera	刪除相機
+	Build Explainer Video	建立解說影片
+	Update Explainer Video	更新解說影片
+	Explainer Build	建立解說影片
+	Explainer Update	更新解說影片
+	Explainer Script	解說影片腳本
+	Update	更新
+	Build	建立
+	Explainer video scenes: {count}	解說影片場景數：{count}

@@ -7034,3 +7034,11 @@
 	Get Camera	Obtenir la caméra
 	Set Camera	Définir la caméra
 	Delete Camera	Supprimer la caméra
+	Build Explainer Video	Créer la vidéo explicative
+	Update Explainer Video	Mettre à jour la vidéo explicative
+	Explainer Build	Création de la vidéo explicative
+	Explainer Update	Mise à jour de la vidéo explicative
+	Explainer Script	Script de la vidéo explicative
+	Update	Mettre à jour
+	Build	Créer
+	Explainer video scenes: {count}	Scènes de la vidéo explicative : {count}

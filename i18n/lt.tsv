@@ -7032,3 +7032,11 @@ export.summary	Low	žema
 	Get Camera	Gauti kamerą
 	Set Camera	Nustatyti kamerą
 	Delete Camera	Ištrinti kamerą
+	Build Explainer Video	Sukurti aiškinamąjį vaizdo įrašą
+	Update Explainer Video	Atnaujinti aiškinamąjį vaizdo įrašą
+	Explainer Build	Aiškinamojo vaizdo įrašo kūrimas
+	Explainer Update	Aiškinamojo vaizdo įrašo atnaujinimas
+	Explainer Script	Aiškinamojo vaizdo įrašo scenarijus
+	Update	Atnaujinti
+	Build	Sukurti
+	Explainer video scenes: {count}	Aiškinamojo vaizdo įrašo scenos: {count}

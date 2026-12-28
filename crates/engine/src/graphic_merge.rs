@@ -122,6 +122,14 @@ pub(crate) fn baseline_of(effects: &[EffectInstance]) -> Vec<LayerBaseline> {
     effects.iter().filter(|e| graphic::is_layer(e) && layer_uid(e) != 0).map(|e| layer_baseline(e, layer_uid(e))).collect()
 }
 
+/// Take the current value of `unit` of `e` as the generated one (a generator that writes a
+/// property after the clip was made).
+pub(crate) fn rebaseline(base: &mut [LayerBaseline], e: &EffectInstance, unit: &str) {
+    if let Some(b) = base.iter_mut().find(|b| b.uid == layer_uid(e)) {
+        b.units.insert(unit.to_string(), fingerprint(e, unit));
+    }
+}
+
 /// Whether `unit` of `e` was changed since it was generated.
 pub(crate) fn is_manual(base: &LayerBaseline, e: &EffectInstance, unit: &str) -> bool {
     base.units.get(unit).is_some_and(|f| *f != fingerprint(e, unit))

@@ -7029,3 +7029,11 @@ export.summary	Low	niska
 	Get Camera	Pobierz kamerę
 	Set Camera	Ustaw kamerę
 	Delete Camera	Usuń kamerę
+	Build Explainer Video	Zbuduj film objaśniający
+	Update Explainer Video	Zaktualizuj film objaśniający
+	Explainer Build	Budowanie filmu objaśniającego
+	Explainer Update	Aktualizacja filmu objaśniającego
+	Explainer Script	Scenariusz filmu objaśniającego
+	Update	Aktualizuj
+	Build	Zbuduj
+	Explainer video scenes: {count}	Sceny filmu objaśniającego: {count}

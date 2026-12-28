@@ -7032,3 +7032,11 @@ export.summary	Low	ниско
 	Get Camera	Вземи камера
 	Set Camera	Задай камера
 	Delete Camera	Изтрий камера
+	Build Explainer Video	Създаване на обяснително видео
+	Update Explainer Video	Обновяване на обяснително видео
+	Explainer Build	Създаване на обяснително видео
+	Explainer Update	Обновяване на обяснително видео
+	Explainer Script	Сценарий на обяснително видео
+	Update	Обнови
+	Build	Създай
+	Explainer video scenes: {count}	Сцени на обяснителното видео: {count}

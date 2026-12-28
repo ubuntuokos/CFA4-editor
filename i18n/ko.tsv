@@ -7023,3 +7023,11 @@
 	Get Camera	카메라 가져오기
 	Set Camera	카메라 설정
 	Delete Camera	카메라 삭제
+	Build Explainer Video	설명 영상 만들기
+	Update Explainer Video	설명 영상 업데이트
+	Explainer Build	설명 영상 만들기
+	Explainer Update	설명 영상 업데이트
+	Explainer Script	설명 영상 대본
+	Update	업데이트
+	Build	만들기
+	Explainer video scenes: {count}	설명 영상 장면 수: {count}

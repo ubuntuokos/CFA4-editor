@@ -7031,3 +7031,11 @@ export.summary	Low	χαμηλή
 	Get Camera	Λήψη κάμερας
 	Set Camera	Ορισμός κάμερας
 	Delete Camera	Διαγραφή κάμερας
+	Build Explainer Video	Δημιουργία επεξηγηματικού βίντεο
+	Update Explainer Video	Ενημέρωση επεξηγηματικού βίντεο
+	Explainer Build	Δημιουργία επεξηγηματικού βίντεο
+	Explainer Update	Ενημέρωση επεξηγηματικού βίντεο
+	Explainer Script	Σενάριο επεξηγηματικού βίντεο
+	Update	Ενημέρωση
+	Build	Δημιουργία
+	Explainer video scenes: {count}	Σκηνές επεξηγηματικού βίντεο: {count}

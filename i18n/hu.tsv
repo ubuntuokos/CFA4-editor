@@ -7280,3 +7280,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Get Camera	Kamera lekérése
 	Set Camera	Kamera beállítása
 	Delete Camera	Kamera törlése
+	Build Explainer Video	Magyarázóvideó építése
+	Update Explainer Video	Magyarázóvideó frissítése
+	Explainer Build	Magyarázóvideó építése
+	Explainer Update	Magyarázóvideó frissítése
+	Explainer Script	Magyarázó forgatókönyv
+	Update	Frissítés
+	Build	Építés
+	Explainer video scenes: {count}	A magyarázóvideó jelenetei: {count}

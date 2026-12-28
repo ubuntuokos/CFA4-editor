@@ -7029,3 +7029,11 @@
 	Get Camera	Ottieni fotocamera
 	Set Camera	Imposta fotocamera
 	Delete Camera	Elimina fotocamera
+	Build Explainer Video	Crea video esplicativo
+	Update Explainer Video	Aggiorna video esplicativo
+	Explainer Build	Creazione video esplicativo
+	Explainer Update	Aggiornamento video esplicativo
+	Explainer Script	Copione del video esplicativo
+	Update	Aggiorna
+	Build	Crea
+	Explainer video scenes: {count}	Scene del video esplicativo: {count}
