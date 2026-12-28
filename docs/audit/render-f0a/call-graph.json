@@ -10691,6 +10691,11 @@
   },
   {
    "from": "cfa4-engine/commands.rs",
+   "item": "Shared",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
    "item": "TimeInterpolation",
    "to": "cfa4-project"
   },
@@ -16018,6 +16023,11 @@
    "from": "cfa4-gpu/export_renderer.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
+   "item": "DemoScene",
+   "to": "cfa4-media"
   },
   {
    "from": "cfa4-gpu/export_renderer.rs",
