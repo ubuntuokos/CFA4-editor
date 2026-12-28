@@ -262,6 +262,33 @@ def history_rows(result: Any) -> list[dict[str, Any]]:
     return out or [_note("none", tr("No finished tasks yet."))]
 
 
+def resources_line(result: Any) -> str:
+    """``tasks.resources`` as one line; what cannot be read says "unknown", never 0."""
+    r = result if isinstance(result, dict) else None
+    if r is None:
+        return ""
+
+    def size(value: Any) -> str:
+        n = _number(value)
+        if n is None or n < 0:
+            return tr("unknown")
+        return fmt("{n} GiB", n=f"{n / (1 << 30):.1f}")
+
+    def cpus(value: Any) -> str:
+        n = _number(value)
+        return tr("unknown") if n is None or n < 0 else f"{n / 1000:g}"
+
+    parts = [
+        fmt("Free memory {free}, reserved {reserved}", free=size(r.get("ramFreeBytes")), reserved=size(r.get("ramReservedBytes"))),
+        fmt("Processors reserved {reserved} of {budget}", reserved=cpus(r.get("cpuReservedMilli")), budget=cpus(r.get("cpuBudgetMilli"))),
+    ]
+    gpus = r.get("gpus")
+    for g in (gpus if isinstance(gpus, list) else [])[:8]:
+        if isinstance(g, dict):
+            parts.append(fmt("{gpu}: free VRAM {free}, reserved {reserved}", gpu=str(g.get("node") or "GPU")[:40], free=size(g.get("vramFreeBytes")), reserved=size(g.get("vramReservedBytes"))))
+    return " · ".join(parts)
+
+
 def state_label(state: str) -> str:
     return tr(TASK_STATES.get(state) or EXPORT_STATES.get(state) or state)
 
@@ -323,6 +350,10 @@ class TaskManagerPanel(QWidget):
         self.summary = QLabel(tr("Nothing is running."), self)
         self.summary.setObjectName("taskManager.summary")
         self.summary.setWordWrap(True)
+        self.resources = QLabel(self)
+        self.resources.setObjectName("taskManager.resources")
+        self.resources.setWordWrap(True)
+        self.resources.setVisible(False)
         self.finished = QCheckBox(tr("Show finished"), self)
         self.finished.setObjectName("taskManager.showFinished")
         self.finished.toggled.connect(self._toggled)
@@ -349,6 +380,7 @@ class TaskManagerPanel(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         layout.addLayout(top)
+        layout.addWidget(self.resources)
         layout.addWidget(self.tree, 1)
         self.poll = QTimer(self)
         self.poll.setInterval(POLL_MS)
@@ -387,6 +419,9 @@ class TaskManagerPanel(QWidget):
             return
         for key, cmd, parse in (("jobs", "jobs.list", job_rows), ("exports", "export.queue.list", export_rows), ("queue", "tasks.list", task_rows)):
             self._read(key, cmd, {}, parse)
+        if "resources" not in self.pending:
+            self.pending.add("resources")
+            self.engine.execute("tasks.resources", {}, on_reply=lambda r, _b: self.set_resources(r), on_error=lambda _m: self.set_resources(None))
         if self.polls % HISTORY_EVERY == 0 and self.groups["history"].isExpanded():
             self._read_history()
         self.polls += 1
@@ -411,6 +446,14 @@ class TaskManagerPanel(QWidget):
         self.unavailable.pop(key, None)
         self.sources[key] = rows
         self.redraw()
+
+    def set_resources(self, result: Any) -> None:
+        """The header line; hidden when the engine does not report resources."""
+        self.pending.discard("resources")
+        text = resources_line(result)
+        self.resources.setText(text)
+        self.resources.setAccessibleDescription(text)
+        self.resources.setVisible(bool(text))
 
     def set_unavailable(self, key: str, message: str) -> None:
         self.pending.discard(key)

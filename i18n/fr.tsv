@@ -6707,6 +6707,10 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name} : dérive d’horloge {ppm} ppm, {ms} ms sur {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name} : la dérive n’est pas constante (vers {times} s), elle n’est donc pas corrigée automatiquement
 	Analyzing audio…	Analyse de l’audio…
+	unknown	inconnu
+	Free memory {free}, reserved {reserved}	Mémoire libre {free}, réservée {reserved}
+	Processors reserved {reserved} of {budget}	Processeurs réservés {reserved} sur {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu} : VRAM libre {free}, réservée {reserved}
 	Insert the selected words at the playhead	Insérer les mots sélectionnés à la tête de lecture
 	Overwrite with the selected words at the playhead	Écraser avec les mots sélectionnés à la tête de lecture
 	Show Source Transcript (Shift+Z)	Afficher la transcription de la source (Shift+Z)

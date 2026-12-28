@@ -6950,6 +6950,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	unknown	ismeretlen
+	Free memory {free}, reserved {reserved}	Szabad memória {free}, lefoglalva {reserved}
+	Processors reserved {reserved} of {budget}	Lefoglalt processzorok: {reserved} / {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: szabad VRAM {free}, lefoglalva {reserved}
 	Insert the selected words at the playhead	A kijelölt szavak beillesztése a lejátszófejnél
 	Overwrite with the selected words at the playhead	Felülírás a kijelölt szavakkal a lejátszófejnél
 	Show Source Transcript (Shift+Z)	Forrásátirat megjelenítése (Shift+Z)
