@@ -299,6 +299,28 @@ pub fn cfb(data: &[u8]) {
     }
 }
 
+pub fn psd(data: &[u8]) {
+    if data.starts_with(b"8BPS") {
+        layered(data);
+    }
+}
+
+pub fn ora(data: &[u8]) {
+    if data.starts_with(b"PK") {
+        layered(data);
+    }
+}
+
+/// CFA4-IMAGE-INTELLIGENCE-001 K1: the layer tree, the first layers and the merged picture.
+fn layered(data: &[u8]) {
+    if let Ok(mut doc) = cfa4_media::layered::Document::open(data) {
+        for i in 0..4 {
+            let _ = doc.layer(i);
+        }
+        let _ = doc.merged();
+    }
+}
+
 pub fn heif(data: &[u8]) {
     let _ = cfa4_heif::parse(data);
 }
@@ -1397,6 +1419,8 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("speex", "cfa4-speex", speex),
     ("cfb", "cfa4-cfb", cfb),
     ("heif", "cfa4-heif", heif),
+    ("psd", "cfa4-media", psd),
+    ("ora", "cfa4-media", ora),
     ("dcp", "cfa4-dcp", dcp),
     ("iab", "cfa4-iab", iab),
     ("dv", "cfa4-dv", dv),
