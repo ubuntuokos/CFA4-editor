@@ -38,6 +38,8 @@ from PySide6.QtWidgets import (
 
 from . import __version__, crash, dock_commands, locations, theme
 from .gesture_hud import GestureLayer
+from .caption_conflict import GUARDED as CAPTION_GUARDED
+from .caption_conflict import resolve as resolve_caption_conflict
 from .commands import Command, CommandRegistry, qt_shortcut
 from .dialogs import ErrorDialog, InterpretFootageDialog, ParamDialog, path_params
 from .dock_gutters import DockGutters
@@ -2632,15 +2634,21 @@ class MainWindow(QMainWindow):
             # the engine's playhead is still where Program playback started: stopping sends the
             # shown frame first, so the edit lands where the timeline shows the playhead
             self.monitor.stop()
-        sent = params or {}
+        # F3.4 (AC-16): a caption change names the revision this window last showed
+        sent = self.text_panel.revisions.guard(command, params or {})
         self.engine.execute(
             command,
             sent,
-            on_reply=lambda r, _b: self._command_done(command, r),
+            on_reply=lambda r, _b: self._command_done(command, r, sent),
             on_error=lambda m: self._command_failed(command, m, sent),
         )
 
-    def _command_done(self, command: str, result: Any = None) -> None:
+    def _command_done(self, command: str, result: Any = None, sent: dict[str, Any] | None = None) -> None:
+        if command in CAPTION_GUARDED:
+            self.text_panel.revisions.note_reply(command, sent or {}, result)
+        elif command in ("edit.undo", "edit.redo") or command.startswith(("file.", "history.")):
+            # undo, redo and a new project move revisions the window did not see: ask again
+            self.text_panel.revisions.clear()
         if command == "file.import":
             # an interchange document (Shotcut / Kdenlive .mlt, EDL, XML…) tells what did not come
             # through exactly (SC-5.5)
@@ -2679,9 +2687,26 @@ class MainWindow(QMainWindow):
         text = f"{command}: {message}"
         self.events.log(text, error=True, source=command)
         self.statusBar().showMessage(text, 6000)
+        if command in CAPTION_GUARDED and params is not None:
+            # F3.4: another writer got there first; the engine wrote nothing (AC-16)
+            resolve_caption_conflict(
+                self,
+                self.engine,
+                self.text_panel.revisions,
+                command,
+                params,
+                message,
+                resend=self.execute,
+                reload=self._reload_after_caption_conflict,
+            )
         if command in ("recipe.apply", "recipe.applyTransition"):
             # keyframes the recipe would overwrite: the panel asks, and on yes sends the call again
             self.recipes.apply_refused(command, params or {}, message)
+
+    def _reload_after_caption_conflict(self) -> None:
+        """Discard: show the track as it is now."""
+        self.schedule_refresh()
+        self.text_panel.refresh()
 
     def confirm_delete_redoable(self) -> bool:
         """Delete Redoable Actions' question (Cancel by default); automation id

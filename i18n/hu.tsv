@@ -7280,3 +7280,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Get Camera	Kamera lekérése
 	Set Camera	Kamera beállítása
 	Delete Camera	Kamera törlése
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ezt a feliratsávot valaki más módosította, miután betöltötte. A módosítása nem lett alkalmazva.

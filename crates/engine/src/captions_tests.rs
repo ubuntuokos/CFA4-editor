@@ -746,3 +746,31 @@ fn smpte_tt_imports_and_exports_through_the_caption_commands() {
     assert!(list["tracks"][0]["captions"][0]["text"].as_str().unwrap().contains("HI"), "{list}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// F3.4 (AC-16): the external entries (CLI, control channel, MCP) must name the revision they edit;
+/// `"any"` overwrites knowingly, a read-only command needs nothing.
+#[test]
+fn external_entries_must_name_the_caption_revision() {
+    use crate::caption_revision::{is_guarded, require_expected};
+    let mut s = demo();
+    s.execute("captions.newTrack", json!({})).unwrap();
+    s.execute("playhead.set", json!({"seconds": 1.0})).unwrap();
+    let one = s.execute("captions.add", json!({"text": "One"})).unwrap()["caption"].as_u64().unwrap();
+
+    let err = require_expected("captions.setText", &json!({"caption": one, "text": "x"})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::ExpectedRevisionRequired(_)), "{err}");
+    assert!(err.to_string().starts_with("EXPECTED_REVISION_REQUIRED"), "{err}");
+    assert!(require_expected("captions.setText", &json!({"caption": one, "text": "x", "expectedRevision": 1})).is_ok());
+    assert!(require_expected("captions.setText", &json!({"caption": one, "text": "x", "expectedRevision": "any"})).is_ok());
+    assert!(!is_guarded("captions.list") && !is_guarded("captions.changes") && !is_guarded("captions.select"));
+    assert!(require_expected("captions.list", &json!({})).is_ok());
+    assert!(require_expected("clip.razor", &json!({})).is_ok());
+
+    // "any" runs without a revision check, even when the track moved on
+    s.execute("captions.setText", json!({"caption": one, "text": "A"})).unwrap();
+    s.execute("captions.setText", json!({"caption": one, "text": "B", "expectedRevision": "any"})).unwrap();
+    assert!(matches!(
+        s.execute("captions.setText", json!({"caption": one, "text": "C", "expectedRevision": "x"})).unwrap_err(),
+        crate::EngineError::BadParams { .. }
+    ));
+}

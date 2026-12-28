@@ -41,9 +41,30 @@ const GUARDED: &[&str] = &[
     "captions.delete",
 ];
 
+/// `"any"`: the caller knowingly overwrites whatever the track holds (no revision check).
+fn is_any(v: &Value) -> bool {
+    v.as_str() == Some("any")
+}
+
+/// Whether `id` is a `captions.*` command that changes a track and so takes `expectedRevision`.
+pub fn is_guarded(id: &str) -> bool {
+    GUARDED.contains(&id)
+}
+
+/// F3.4 (AC-16): the rule of the external entries (CLI, control channel, MCP). A guarded command
+/// without `expectedRevision` is refused, so a stale client cannot overwrite a newer edit by
+/// leaving the field out; `"any"` says so explicitly. The Qt GUI, the UI entry, sends its own
+/// revision and shows the conflict dialog, so it is not held to this rule. Nothing is written.
+pub fn require_expected(id: &str, p: &Value) -> Result<()> {
+    if is_guarded(id) && p.get("expectedRevision").is_none() {
+        return Err(EngineError::ExpectedRevisionRequired(id.to_string()));
+    }
+    Ok(())
+}
+
 /// The track a guarded command works on: the one owning its first caption id, else the one named
 /// by `track`, else the first.
-fn target_track(s: &Session, p: &Value) -> Option<TrackId> {
+pub(crate) fn target_track(s: &Session, p: &Value) -> Option<TrackId> {
     let seq = s.active_sequence()?;
     let first_id = p
         .get("captions")
@@ -63,6 +84,9 @@ pub(crate) fn check_expected(s: &Session, id: &str, p: &Value) -> Result<()> {
         return Ok(());
     }
     let Some(expected) = p.get("expectedRevision") else { return Ok(()) };
+    if is_any(expected) {
+        return Ok(());
+    }
     let expected =
         expected.as_u64().ok_or_else(|| EngineError::BadParams { cmd: id.to_string(), msg: "`expectedRevision` must be a non-negative integer".into() })?;
     let Some(tid) = target_track(s, p) else { return Ok(()) };
@@ -326,4 +350,13 @@ fn summary_since(s: &Session, track: u64, expected: u64) -> String {
         out.push_str(if out.is_empty() { "older changes are no longer logged" } else { " (older changes are no longer logged)" });
     }
     out
+}
+
+/// F3.4: tell a top-level caller the revision its command left the track at (`trackRevision`), so a
+/// CLI, MCP or GUI client can send it as the next `expectedRevision` without reading the list again.
+pub(crate) fn add_track_revision(s: &Session, track: Option<TrackId>, reply: &mut Value) {
+    let (Some(tid), Some(obj)) = (track, reply.as_object_mut()) else { return };
+    if let Some(t) = s.active_sequence().and_then(|q| q.caption_track(tid)) {
+        obj.insert("trackRevision".into(), Value::from(t.revision));
+    }
 }
