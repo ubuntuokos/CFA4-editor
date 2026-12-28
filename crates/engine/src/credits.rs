@@ -10,6 +10,8 @@
 //!   placeholder layer for each so its size and roll include them.
 //! - `graphics.credits.preview` does the same without changing the project and reports pages,
 //!   durations and warnings.
+//! - `graphics.credits.select` selects placed credits as one object: every page with its
+//!   backgrounds and pictures.
 //! - `graphics.credits.validate` checks credits (names, fonts and missing letters, title-safe
 //!   area, contrast, text size, scroll speed, card length, pictures); the preview reports the
 //!   same `issues`.
@@ -471,9 +473,21 @@ fn blocks_json(page: Option<&cfa4_credits::Page>, out: &cfa4_credits::PageOut, f
     )
 }
 
+/// The credits a view command shows: what `path` / `csv` name ([`doc_p`]), or placed credits
+/// (`clip`: any page of them) as they were accepted.
+fn shown_doc_p(s: &Session, cmd: &str, p: &Value) -> Result<(CreditsDoc, SheetInfo, Option<std::path::PathBuf>)> {
+    let given = |k: &str| p.get(k).is_some_and(|v| !v.is_null());
+    if given("clip") && !given("path") && !given("csv") {
+        let doc = group_doc(cmd, &group_p(s, cmd, p)?)?;
+        let base = doc_base(&doc);
+        return Ok((doc, SheetInfo::default(), base));
+    }
+    doc_p(s, cmd, p)
+}
+
 fn preview(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "graphics.credits.preview";
-    let (doc, sheet, base) = doc_p(s, CMD, p)?;
+    let (doc, sheet, base) = shown_doc_p(s, CMD, p)?;
     let l = lay_doc(s, CMD, &doc, base.clone())?;
     let credits = doc.credits().map_err(|e| bad(CMD, e.to_string()))?;
     let frame_h = s.active_sequence().map(|q| f64::from(q.settings.height)).unwrap_or(1080.0);
@@ -903,7 +917,7 @@ struct Group {
     pages: Vec<(ClipId, CreditsLink, Tick, usize)>,
 }
 
-fn link_of(it: &cfa4_project::TrackItem) -> Option<&CreditsLink> {
+pub(crate) fn link_of(it: &cfa4_project::TrackItem) -> Option<&CreditsLink> {
     it.graphic.as_ref().and_then(|g| g.credits.as_deref())
 }
 
@@ -936,6 +950,21 @@ fn has_credits_selection(s: &Session) -> std::result::Result<(), String> {
     has_seq(s)?;
     let q = s.active_sequence().ok_or("no sequence is open")?;
     if s.state.selection.iter().any(|c| q.find_item(*c).is_some_and(|(_, it)| link_of(it).is_some())) { Ok(()) } else { Err("select a credits page".into()) }
+}
+
+/// Select placed credits as one object: every page of the group (`clip`, default the selection)
+/// with its backgrounds and pictures, so they move, copy and delete together.
+fn select(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "graphics.credits.select";
+    let group = group_p(s, CMD, p)?;
+    let q = s.active_sequence().ok_or(EngineError::NoSequence)?;
+    // the pages first: the commands on the selection take its first credits page
+    let mut clips: Vec<u64> = group.pages.iter().map(|x| x.0.0).collect();
+    let pages = clips.len();
+    let owned = group.pages.iter().flat_map(|(_, link, _, _)| link.pictures.iter().copied());
+    clips.extend(owned.filter(|c| q.find_item(ClipId(*c)).is_some()));
+    let r = s.execute("timeline.select", json!({"clips": clips}))?;
+    Ok(json!({"group": group.id, "clip": clips.first(), "pages": pages, "selection": r["selection"]}))
 }
 
 /// Write a credits document: of a placed group (`clip` or the selection), or of a spreadsheet
@@ -1388,7 +1417,7 @@ pub(crate) fn render_page(
 
 fn thumbnail(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "graphics.credits.thumbnail";
-    let (doc, _, base) = doc_p(s, CMD, p)?;
+    let (doc, _, base) = shown_doc_p(s, CMD, p)?;
     let l = lay_doc(s, CMD, &doc, base)?;
     let index = u64_p(p, "page").unwrap_or(0) as usize;
     let pages = l.pages.len();
@@ -2275,7 +2304,7 @@ pub fn commands() -> Vec<CommandSpec> {
             label: "Preview Credits",
             menu: &[],
             shortcut: None,
-            params: P,
+            params: r#"as graphics.credits.import, or {"clip":id (a credits page)} for placed credits"#,
             enabled: has_seq,
             run: preview,
             journal: false,
@@ -2318,6 +2347,16 @@ pub fn commands() -> Vec<CommandSpec> {
             params: r#"{"clip":credits page?,"total":ticks?|"seconds":n?|"use":"musicLength|soundEnd|lastBar"="musicLength","audio":clip?,"cardsOnBeat":bool=false,"alignToAudio":bool=false,"off":bool=false}"#,
             enabled: has_credits_selection,
             run: fit_cmd,
+            journal: true,
+        },
+        CommandSpec {
+            id: "graphics.credits.select",
+            label: "Select Entire Credits",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"clip":id? (a credits page; default the selection)} → {group, clip, pages, selection:[id]} (every page with its backgrounds and pictures)"#,
+            enabled: has_credits_selection,
+            run: select,
             journal: true,
         },
         CommandSpec {

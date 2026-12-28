@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -263,6 +264,31 @@ def verify_surface_runtime(sizes: dict[str, int], bindir: str, pythondir: str, p
         raise AuditError(f"{package} lacks translation catalogs in {pythondir}/cfa4_qt/i18n: {missing}")
 
 
+def repo_profiles(root: Path = ROOT) -> dict[str, bytes]:
+    """The built-in control-surface profiles of the checkout (`crates/engine/profiles/<id>.json`)."""
+    return {path.name: path.read_bytes() for path in sorted((root / "crates/engine/profiles").glob("*.json"))}
+
+
+def verify_surface_profiles(sizes: dict[str, int], base: str, package: str,
+                            profiles: dict[str, bytes] | None = None, read=None) -> None:
+    """CFA4-CONTROL-SURFACE-001 F2-B2 (plan 10.4): `<base>` holds exactly the built-in profile files of
+    the checkout, each with the source's size, and (where `read(name)` gives the packaged bytes) its
+    SHA-256. A missing, extra or changed file stops the build."""
+    wanted = repo_profiles() if profiles is None else profiles
+    if not wanted:
+        raise AuditError("the checkout has no crates/engine/profiles/*.json: the package check has nothing to compare")
+    prefix = base + "/"
+    present = {name[len(prefix):] for name in sizes if name.startswith(prefix) and "/" not in name[len(prefix):]}
+    if present != set(wanted):
+        raise AuditError(f"{package} {base}: missing {sorted(set(wanted) - present)}, "
+                         f"unexpected {sorted(present - set(wanted))}")
+    for name, content in wanted.items():
+        if sizes.get(prefix + name, 0) != len(content):
+            raise AuditError(f"{package} {base}/{name}: size {sizes.get(prefix + name, 0)} != source {len(content)}")
+        if read is not None and hashlib.sha256(read(prefix + name)).hexdigest() != hashlib.sha256(content).hexdigest():
+            raise AuditError(f"{package} {base}/{name}: SHA-256 differs from the source file")
+
+
 # What each Flatpak manifest must still do: the bundle copies the tarball's Python tree (with its
 # catalogs) and cfa4-cli; the from-source manifest copies the catalogs itself.
 FLATPAK_MANIFEST_LINES = {
@@ -271,12 +297,14 @@ FLATPAK_MANIFEST_LINES = {
                                              # the credits entry and MIME types, as in every format (C25d)
                                              "/app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop",
                                              "cp -R share/icons/hicolor /app/share/icons/",
-                                             "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml"),
+                                             "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml",
+                                             "cp -R share/cfa4/control-surfaces /app/share/cfa4/"),
     "io.github.ubuntuokos.cfa4.yml": ("install -Dm755 target/release/cfa4-cli /app/bin/cfa4-cli",
                                       "cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/",
                                       "/app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop",
                                       "cp -R assets/credits/hicolor /app/share/icons/",
-                                      "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml"),
+                                      "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml",
+                                      "install -m644 crates/engine/profiles/*.json /app/share/cfa4/control-surfaces/"),
 }
 
 # CFA4-TITLE-CREDITS-001 1.1 §18 (C25d, L-15, L-18): every format carries the credits entry
@@ -412,6 +440,8 @@ def verify_tarball(path: Path, version: str) -> None:
         verify_ffmpeg(set(files), FFMPEG_DIR, "tarball")
         verify_docs({name: member.size for name, member in files.items()}, "share/doc/cfa4", "tarball")
         verify_surface_runtime({name: member.size for name, member in files.items()}, "bin", "lib/cfa4/python", "tarball")
+        verify_surface_profiles({name: member.size for name, member in files.items()}, "share/cfa4/control-surfaces",
+                                "tarball", read=lambda n: (archive.extractfile(files[n]) or io.BytesIO()).read())
         verify_shotcut_scope(set(files), "tarball")
         for name in ("install.sh", "bin/cfa4", "bin/cfa4-cli", "bin/cfa4-qt"):
             if not files[name].mode & 0o111 or files[name].size == 0:
@@ -481,6 +511,7 @@ def verify_deb(path: Path, version: str) -> None:
     verify_dcpomatic(names, ".deb")
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
+    verify_surface_profiles(sizes, "usr/share/cfa4/control-surfaces", ".deb")
     verify_shotcut_scope(names, ".deb")
     # the Ubuntu archive provides PySide6 to the .deb; it never carries its own
     if any(name.startswith(PYSIDE6_DIR + "/") for name in names):
@@ -635,6 +666,7 @@ def verify_appimage(path: Path) -> None:
     verify_ffmpeg(set(sizes), f"usr/{FFMPEG_DIR}", "AppImage")
     verify_docs(sizes, "usr/share/doc/cfa4", "AppImage")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", "AppImage")
+    verify_surface_profiles(sizes, "usr/share/cfa4/control-surfaces", "AppImage")
     verify_shotcut_scope(set(sizes), "AppImage")
     missing = [doc for doc in PYSIDE6_DOCS if sizes.get(f"usr/share/doc/cfa4/pyside6/{doc}", 0) <= 0]
     if missing:

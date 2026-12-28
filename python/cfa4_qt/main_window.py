@@ -68,6 +68,7 @@ from .panels.export import ExportDialog
 from .panels.export_dialogs import EXPORT_DIALOGS, ExportSettingsDialog
 from .panels.fx_editor import FxEditor, target_key
 from .panels.home import HomePage
+from .design import scale
 from .panels.info import InfoPanel, MarkersPanel, MetadataPanel, NotesPanel
 from .panels.dcp_validation import DcpValidationDialog
 from .panels.kdm_dialog import KdmDialog
@@ -320,6 +321,30 @@ def profile_check_lines(result: Any) -> list[str]:
     return lines
 
 
+BAKE_SKIPPED = {
+    "not_color": N_("not a per-pixel color effect"),
+    "mask": N_("masked effect"),
+    "keyframes": N_("keyframed: current frame value used"),
+    "vignette": N_("Vignette"),
+    "sharpen": N_("Sharpen"),
+    "hsl_denoise": N_("HSL Denoise"),
+    "hsl_blur": N_("HSL Blur"),
+    "hsl_show_mask": N_("HSL Show Mask"),
+}
+
+
+def bake_lines(result: dict[str, Any]) -> list[str]:
+    """``lut.bakeGrade``'s answer as event lines: the file, then what it leaves out."""
+    lines = [fmt("{path}: grade saved as LUT", path=str(result.get("path") or ""))]
+    for item in result.get("skipped") or []:
+        if not isinstance(item, dict):
+            continue
+        reason = BAKE_SKIPPED.get(str(item.get("reason")))
+        what = str(item.get("effect") or "")
+        lines.append(fmt("Not in the LUT: {effect} ({reason})", effect=what, reason=tr(reason) if reason else str(item.get("reason"))))
+    return lines
+
+
 def result_status(command: str, result: Any) -> str | None:
     """A status-bar line for commands whose result is not otherwise visible (beat markers,
     Check Before Export, social deliverables, batch variants), as egui says it."""
@@ -479,6 +504,8 @@ class MainWindow(QMainWindow):
         self.lumetri.program = self.monitor
         self.monitor.view_set.connect(self.lumetri.show_comparison)
         self.lumetri.attach_settings(self.settings)
+        self.lumetri.cdl_import.connect(self.import_cdl)
+        self.lumetri.refresh_wanted.connect(self.update_lumetri)
         self._lumetri_busy = False
         self._clip_mixer_busy = False
         self._mixer_busy = False
@@ -562,7 +589,7 @@ class MainWindow(QMainWindow):
         # egui's status bar: the tool's hint on the left, the running job and the engine on the right
         self.status_hint = QLabel(self)
         self.status_hint.setObjectName("status.hint")
-        self.status_hint.setContentsMargins(8, 0, 0, 0)
+        self.status_hint.setContentsMargins(scale.px(8), 0, 0, 0)
         self.statusBar().addWidget(self.status_hint, 1)
         self.job_status = JobStatus(self)
         self.job_status.cancel.connect(lambda jid: self.execute("jobs.cancel", {"job": jid}))
@@ -636,6 +663,10 @@ class MainWindow(QMainWindow):
         self.monitor.multicam_record.connect(self.multicam.toggle_record)
         self.markers.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
         self.review_notes.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
+        self.review_notes.pick_armed.connect(self.monitor.overlay.arm_spot)
+        self.review_notes.spots_changed.connect(self.monitor.overlay.set_spots)
+        self.monitor.overlay.spot_picked.connect(self.review_notes.set_spot)
+        self.monitor.overlay.spot_cancelled.connect(self.review_notes.clear_spot)
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
         self.effect_controls.eyedropper_armed.connect(self.monitor.overlay.arm_eyedropper)
@@ -755,7 +786,10 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Spectrogram"], d["Production Board"])
         win.tabifyDockWidget(d["Production Board"], d["Object View"])
         win.tabifyDockWidget(d["Object View"], d["Review Notes"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Review Notes"], d["Creative Projects"])
+        win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
+        win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -991,7 +1025,7 @@ class MainWindow(QMainWindow):
             else:
                 bar = QWidget(dock)
                 bar.setObjectName(f"dock.{name}.{mode}")
-                bar.setFixedHeight(6 if mode == "grip" else 0)
+                bar.setFixedHeight(scale.px(6) if mode == "grip" else 0)
                 bar.setToolTip(tr(name))
                 dock.setTitleBarWidget(bar)
         dock_commands.add_menu_buttons(self)
@@ -1405,6 +1439,7 @@ class MainWindow(QMainWindow):
         self.engine.call("engine.commands", on_reply=self._on_commands)
         self.engine.execute("effects.list", {}, on_reply=self._on_effects_list)
         self.load_appearance()
+        self.load_timeline_prefs()
         self.load_locations()
         self.refresh_timecode_devices()
         self.timecode_sync.report()  # a restarted engine knows nothing of the player
@@ -1413,6 +1448,16 @@ class MainWindow(QMainWindow):
         recovery = hello.get("recovery")
         if isinstance(recovery, list) and any(isinstance(c, dict) for c in recovery):
             QTimer.singleShot(0, lambda c=list(recovery): self._offer_recovery(c))
+
+    def load_timeline_prefs(self) -> None:
+        """The Timeline's own reading of Settings ▸ Timeline (Click Lock)."""
+
+        def got(result: Any, _data: bytes | None) -> None:
+            if isinstance(result, dict):
+                value = result.get("value", result)
+                self.timeline.canvas.click_lock = value is True
+
+        self.engine.execute("prefs.get", {"key": "timeline.clickLock"}, on_reply=got, on_error=lambda _m: None)
 
     # ----- appearance -----
     def load_appearance(self) -> None:
@@ -1440,8 +1485,8 @@ class MainWindow(QMainWindow):
             corner = QWidget(self.menuBar())
             corner.setObjectName("header")
             row = QHBoxLayout(corner)
-            row.setContentsMargins(0, 0, 4, 0)
-            row.setSpacing(2)
+            row.setContentsMargins(0, 0, scale.px(4), 0)
+            row.setSpacing(scale.px(2))
 
             def tool(name: str, text: str, tip: str, slot: Callable[[], object] | None = None) -> QToolButton:
                 b = QToolButton(corner)
@@ -1481,8 +1526,8 @@ class MainWindow(QMainWindow):
             corner = self.mode_corner = QWidget(self.menuBar())
             corner.setObjectName("header.modes")
             row = QHBoxLayout(corner)
-            row.setContentsMargins(4, 0, 8, 0)
-            row.setSpacing(2)
+            row.setContentsMargins(scale.px(4), 0, scale.px(8), 0)
+            row.setSpacing(scale.px(2))
             home = QToolButton(corner)
             home.setObjectName("header.home")
             home.setAutoRaise(True)
@@ -2218,6 +2263,7 @@ class MainWindow(QMainWindow):
         if isinstance(mode, str):
             self.set_interface_mode(mode)
         self.load_appearance()
+        self.load_timeline_prefs()
         self.load_locations()
         self.load_audio_output()
         lang = changes.get("general.interfaceLanguage")
@@ -2471,6 +2517,11 @@ class MainWindow(QMainWindow):
             self.docks["Project"].raise_()
         elif kind == "surfaceAction":
             self.run_surface_action(ev)
+        elif kind == "surfaceDisconnected":
+            # G4: only a pointer device can be the one holding a Timeline drag (IA-07: a
+            # controller going away leaves the mouse alone)
+            if str(ev.get("device") or "").startswith("evdev:"):
+                self.timeline.canvas.cancel_drag("device")
 
     # ----- state refresh -----
     def schedule_refresh(self) -> None:
@@ -2540,6 +2591,8 @@ class MainWindow(QMainWindow):
         self.media_browser.refresh()
         self.text_panel.set_sequence(self.sequence, self.monitor.playhead)
         self.update_inspectors()
+        if self.credits_dialog is not None:
+            self.credits_dialog.follow_sequence(self.sequence)
         if self.quick_clip_window is not None:
             self.quick_clip_window.schedule_refresh()
 
@@ -2600,6 +2653,10 @@ class MainWindow(QMainWindow):
                     else fmt("Text legibility: {count} problems marked on the timeline (orange markers)", count=count))
             self.events.log(text, source=command)
             self.statusBar().showMessage(text, 6000)
+        if command == "lut.bakeGrade" and isinstance(result, dict):
+            for line in bake_lines(result):
+                self.events.log(line, source=command)
+                self.statusBar().showMessage(line, 10000)
         if command == "lut.checkProfile":
             lines = profile_check_lines(result)
             for line in lines:
@@ -2657,6 +2714,11 @@ class MainWindow(QMainWindow):
         if cid == "graphics.credits.import" and not params:
             # from the menu or a key, the Credits window; an agent's parameters import directly
             self.open_credits()
+            if self.credits_dialog is not None:
+                self.credits_dialog.follow_sequence(self.sequence, opened=True)
+            return True
+        if cid == "graphics.credits.select":
+            self.select_credits(params or {})
             return True
         if cid == "graphics.credits.refresh" and not params:
             # the row-by-row review window; an agent's parameters refresh directly
@@ -3473,6 +3535,23 @@ class MainWindow(QMainWindow):
                     row.eyedropper.setChecked(False)
         self.monitor.overlay.arm_eyedropper(target)
 
+    def import_cdl(self, path: str, clip: Any) -> None:
+        """``cdl.import``; a file with several corrections asks which one."""
+
+        def read(result: Any, _b: bytes | None) -> None:
+            found = result.get("corrections") if isinstance(result, dict) else None
+            found = found if isinstance(found, list) else []
+            index = 0
+            if len(found) > 1:
+                names = [f"{n + 1}: {c.get('id') or ''}" for n, c in enumerate(found) if isinstance(c, dict)]
+                choice, ok = QInputDialog.getItem(self, tr("Import CDL…"), tr("ASC CDL correction"), names, 0, False)
+                if not ok:
+                    return
+                index = names.index(choice)
+            self.execute("cdl.import", {"clip": clip, "path": path, "index": index})
+
+        self.engine.execute("cdl.read", {"path": path}, on_reply=read, on_error=lambda m: self._command_failed("cdl.read", m))
+
     def update_lumetri(self) -> None:
         """The Lumetri Color panel: the selected video clip's Lumetri values at the playhead."""
         if self._lumetri_busy:
@@ -3881,11 +3960,23 @@ class MainWindow(QMainWindow):
         if dlg is None:
             return
         dlg.set_full_view(True)
+        dlg.show_placed(None)
         if path.lower().endswith(".cfa4credtpl"):
             dlg.use_template_file(path)
         else:
-            dlg.path.setText(path)
-            dlg.refresh()
+            dlg.choose_path(path)
+
+    def select_credits(self, params: dict[str, Any]) -> None:
+        """The timeline's clip menu ▸ Select Entire Credits: every page with its backgrounds and
+        pictures; an open Credits window shows them."""
+
+        def selected(result: Any, _b: bytes | None) -> None:
+            self.schedule_refresh()
+            clip = result.get("clip") if isinstance(result, dict) else None
+            if self.credits_dialog is not None and self.credits_dialog.isVisible() and isinstance(clip, int):
+                self.credits_dialog.show_placed(clip)
+
+        self.engine.execute("graphics.credits.select", params, on_reply=selected, on_error=lambda m: self._command_failed("graphics.credits.select", m))
 
     def open_credits_refresh(self, clip: int | None = None) -> None:
         """Graphics and Titles ▸ Refresh Credits from Spreadsheet…: the changes, row by row."""

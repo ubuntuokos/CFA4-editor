@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QLabel, QWidget
 
 from .i18n import N_, tr
 from .design import content_panels as CP
+from .design import scale
 
 STATE_TEXT = {
     "noSignal": N_("No signal"),
@@ -80,7 +81,7 @@ class TimecodeSyncLink(QObject):
         self._sent: dict[str, Any] | None = None
         self.label = QLabel(parent)
         self.label.setObjectName("status.timecodeSync")
-        self.label.setContentsMargins(8, 0, 8, 0)
+        self.label.setContentsMargins(scale.px(8), 0, scale.px(8), 0)
         self.label.hide()
         for name in ("playback_started", "playback_stopped"):
             sig = getattr(monitor, name, None)

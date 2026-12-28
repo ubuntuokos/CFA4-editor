@@ -121,6 +121,7 @@ State of the DeckLink texts (F1a.11; updated in F7.8, F8.2 and the Qt6 panels). 
 | Date | Change | Summary |
 |---|---|---|
 | 2026-12-24 | minor | DS5 (CFA4-DESIGN-SYSTEM-001): the new CFA4 theme's name is the product name "CFA4", which every catalog already has (en-gb and en-au spell it the same); the design package's labels are checked against `es.tsv` and `hu.tsv` by `test_design_contrast.py` |
+| 2026-12-24 | minor | CFA4-FFMPEG-SKILL F4: 97 new interface strings of the Media Operations / Job Monitor panel (`i18n/required/CFA4-FFMPEG-SKILL-F4.keys`) in all 32 full catalogs and 6 British spellings in `en-gb`. AI translation, no native review (plan CFA4-FFMPEG-SKILL-PLAN-001 "Nyelvi támogatás" L11; fixes come as targeted issues, CFA4-ACCEL-G5-REMAINING-001 D12) |
 | 2026-12-20 | minor | Hindi and Arabic recorded as not supported languages (FINAL-PLAN L-22); no update repository, update by package replacement (L-26) |
 | 2026-11-10 | minor | Polish (pl) added, complete: 4,072 entries (570 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |
 | 2026-11-10 | minor | Turkish (tr) added, complete: 4,072 entries (500 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |

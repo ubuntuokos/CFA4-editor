@@ -299,7 +299,7 @@ class HardwarePages:
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(_label(box, tr("Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it."), dim=True))
         col.addWidget(self._refresh_button(box, "settings.accelerators.refresh", ACCELERATORS_PAGE), 0, Qt.AlignmentFlag.AlignLeft)
         if self.system_attention():
@@ -386,7 +386,7 @@ class HardwarePages:
         """The routes the engine runs now: job, the route that runs first, its fallbacks, what was passed over."""
         wrap = QWidget(box)
         col = QVBoxLayout(wrap)
-        col.setContentsMargins(0, 8, 0, 0)
+        col.setContentsMargins(0, scale.px(8), 0, 0)
         col.addWidget(_label(wrap, tr("Routes in use"), bold=True))
         live = self.live or ()
         if not live:
@@ -439,8 +439,8 @@ class HardwarePages:
     def codecs_section(self, parent: QWidget) -> QWidget:
         box = QWidget(parent)
         col = QVBoxLayout(box)
-        col.setContentsMargins(0, 8, 0, 0)
-        col.setSpacing(8)
+        col.setContentsMargins(0, scale.px(8), 0, 0)
+        col.setSpacing(scale.px(8))
         col.addWidget(_label(box, tr("On this machine"), bold=True))
         col.addWidget(_label(box, tr("Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error."), dim=True))
         col.addWidget(self._refresh_button(box, "settings.codecs.refresh", DECODING_PAGE), 0, Qt.AlignmentFlag.AlignLeft)

@@ -19,6 +19,7 @@ from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import QMenu
 
 from ..i18n import N_, tr
+from .assist import normalize as assist_settings
 
 # (id, label, scale): egui's PlaybackRes
 RESOLUTIONS: tuple[tuple[str, str, float], ...] = (
@@ -130,6 +131,7 @@ class MonitorView:
     pan: list[float] = field(default_factory=lambda: [0.0, 0.0])  # from the centre, in pixels
     display: str = "composite"
     safe_margins: bool = False
+    st2046_safe: bool = False  # View ▸ ST 2046-1 Safe Areas: the 93 % action and 90 % title areas
     transparency_grid: bool = False  # a checkerboard behind the picture shows its transparency (upstream #3233)
     social_zone: str = ""  # View ▸ Social Safe Zones: a SOCIAL_ZONES id, "" = off
     show_transport: bool = True
@@ -143,6 +145,8 @@ class MonitorView:
     guides: list[dict[str, Any]] = field(default_factory=list)
     snap: bool = True  # Program monitor: Snap in Program Monitor
     compare_ref: int | None = None  # Comparison View's reference frame (sequence ticks)
+    # monitoring LUT, false color, zebra, gamut warning (assist.py); view only, never exported
+    assist: dict[str, Any] = field(default_factory=lambda: assist_settings(None))
 
     def scale(self, playing: bool) -> float:
         """egui's effective_res: Playback Resolution while playing (or the paused one with High
@@ -190,6 +194,8 @@ class MonitorView:
                     from .guides import guides_of
 
                     v.guides = guides_of(value)
+                elif name == "assist":
+                    v.assist = assist_settings(value)
                 elif name == "social_zone":
                     v.social_zone = value if any(value == k for k, _l, _i in SOCIAL_ZONES) else ""
                 elif name == "hidden":
@@ -270,6 +276,11 @@ def build_view_menu(menu: QMenu, monitor: Callable[[], Any]) -> list[QAction]:
     safe.triggered.connect(lambda on: monitor().set_view(safe_margins=bool(on)))
     menu.addAction(safe)
     added.append(safe)
+    st2046 = QAction(tr("ST 2046-1 Safe Areas"), menu, checkable=True)
+    st2046.setObjectName("view.st2046SafeAreas")
+    st2046.triggered.connect(lambda on: monitor().set_view(st2046_safe=bool(on)))
+    menu.addAction(st2046)
+    added.append(st2046)
     # rulers and guides (egui's View menu); Snap in Program Monitor is the Program monitor's
     toggles: list[tuple[QAction, Callable[[MonitorView], bool]]] = []
     for cid, label, attr in (
@@ -315,6 +326,7 @@ def build_view_menu(menu: QMenu, monitor: Callable[[], Any]) -> list[QAction]:
         v = m.mv
         hq.setChecked(v.high_quality)
         safe.setChecked(v.safe_margins)
+        st2046.setChecked(v.st2046_safe)
         for a, get in toggles:
             a.setChecked(get(v))
         has = bool(v.guides)

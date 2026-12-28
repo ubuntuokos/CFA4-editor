@@ -43,6 +43,7 @@ pub mod export_renderer;
 pub mod fx;
 pub mod lut;
 pub mod mask;
+pub mod multi;
 mod objmask;
 pub mod shared;
 pub mod transfer;
