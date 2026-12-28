@@ -7075,3 +7075,17 @@ export.summary	Low	niska
 	Remove the camera profile {name}?	Usunąć profil kamery {name}?
 	Some values were not applied:	Niektórych wartości nie zastosowano:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery i karty przechwytujące zgłaszane przez system oraz podłączone karty z kamer. CFA4 niczego tu nie nagrywa.
+	Clone stamp	Stempel klonujący
+	Tool	Narzędzie
+	Hardness	Twardość
+	Flow	Przepływ
+	Source scale	Skala źródła
+	Source rotation	Obrót źródła
+	Source frame offset	Przesunięcie klatki źródła
+	Aligned source	Źródło wyrównane
+	Mirror source	Odbij źródło
+	Sample earlier strokes	Próbkuj także wcześniejsze pociągnięcia
+	Paint this frame only	Maluj tylko tę klatkę
+	Remove stroke	Usuń pociągnięcie
+	Clear all strokes	Wyczyść wszystkie pociągnięcia
+	Stroke {n}: {tool}	Pociągnięcie {n}: {tool}

@@ -7077,3 +7077,17 @@ export.summary	Low	төмен
 	Remove the camera profile {name}?	{name} камера профилін жою керек пе?
 	Some values were not applied:	Кейбір мәндер қолданылмады:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.
+	Clone stamp	Клондау мөрі
+	Tool	Құрал
+	Hardness	Қаттылық
+	Flow	Ағын
+	Source scale	Дереккөз масштабы
+	Source rotation	Дереккөзді бұру
+	Source frame offset	Дереккөз кадрының ығысуы
+	Aligned source	Тураланған дереккөз
+	Mirror source	Дереккөзді айналау
+	Sample earlier strokes	Алдыңғы жағындылардан да үлгі алу
+	Paint this frame only	Тек осы кадрға салу
+	Remove stroke	Жағындыны жою
+	Clear all strokes	Барлық жағындыны тазалау
+	Stroke {n}: {tool}	{n}-жағынды: {tool}

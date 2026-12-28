@@ -7069,3 +7069,17 @@
 	Remove the camera profile {name}?	카메라 프로필 {name}을(를) 제거할까요?
 	Some values were not applied:	일부 값이 적용되지 않았습니다:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	시스템이 보고하는 카메라와 캡처 카드, 그리고 연결된 카메라 카드입니다. CFA4는 여기에서 아무것도 녹화하지 않습니다.
+	Clone stamp	복제 도장
+	Tool	도구
+	Hardness	경도
+	Flow	흐름
+	Source scale	소스 크기 조절
+	Source rotation	소스 회전
+	Source frame offset	소스 프레임 오프셋
+	Aligned source	정렬된 소스
+	Mirror source	소스 좌우 반전
+	Sample earlier strokes	이전 획도 샘플링
+	Paint this frame only	이 프레임에만 칠하기
+	Remove stroke	획 제거
+	Clear all strokes	모든 획 지우기
+	Stroke {n}: {tool}	획 {n}: {tool}

@@ -674,6 +674,8 @@ class MainWindow(QMainWindow):
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
         self.effect_controls.eyedropper_armed.connect(self.monitor.overlay.arm_eyedropper)
+        self.monitor.overlay.painting.settings = self.effect_controls.paint_settings
+        self.monitor.overlay.paint_strokes.connect(self.effect_controls.set_paint_strokes)
         self.effect_controls.eyedropper_armed.connect(self.lumetri.release_eyedropper)
         self.lumetri.eyedropper_armed.connect(self.arm_wb_eyedropper)
         self.fx_editors: dict[tuple[Any, ...], FxEditor] = {}

@@ -7076,3 +7076,17 @@ export.summary	Low	düşük
 	Remove the camera profile {name}?	{name} kamera profili kaldırılsın mı?
 	Some values were not applied:	Bazı değerler uygulanmadı:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir şey kaydetmez.
+	Clone stamp	Klonlama damgası
+	Tool	Araç
+	Hardness	Sertlik
+	Flow	Akış
+	Source scale	Kaynak ölçeği
+	Source rotation	Kaynak döndürme
+	Source frame offset	Kaynak kare kaydırması
+	Aligned source	Hizalı kaynak
+	Mirror source	Kaynağı aynala
+	Sample earlier strokes	Önceki darbelerden de örnekle
+	Paint this frame only	Yalnızca bu kareyi boya
+	Remove stroke	Darbeyi kaldır
+	Clear all strokes	Tüm darbeleri temizle
+	Stroke {n}: {tool}	Darbe {n}: {tool}

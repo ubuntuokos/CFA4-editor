@@ -7075,3 +7075,17 @@ export.summary	Low	nízká
 	Remove the camera profile {name}?	Odebrat profil kamery {name}?
 	Some values were not applied:	Některé hodnoty nebyly použity:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery a záznamové karty hlášené systémem a připojené paměťové karty z kamer. CFA4 zde nic nenahrává.
+	Clone stamp	Klonovací razítko
+	Tool	Nástroj
+	Hardness	Tvrdost
+	Flow	Průtok
+	Source scale	Měřítko zdroje
+	Source rotation	Otočení zdroje
+	Source frame offset	Posun snímku zdroje
+	Aligned source	Zarovnaný zdroj
+	Mirror source	Zrcadlit zdroj
+	Sample earlier strokes	Vzorkovat i dřívější tahy
+	Paint this frame only	Malovat jen do tohoto snímku
+	Remove stroke	Odebrat tah
+	Clear all strokes	Smazat všechny tahy
+	Stroke {n}: {tool}	Tah {n}: {tool}

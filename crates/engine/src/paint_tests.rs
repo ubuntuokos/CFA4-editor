@@ -102,3 +102,18 @@ fn a_painted_project_survives_save_and_reopen() {
     let c = stroke.strokes[0].clone.unwrap();
     assert_eq!((c.time, c.mirror), (CloneTime::Offset(-3), true));
 }
+
+#[test]
+fn the_monitor_overlay_reports_the_selected_paint_effect() {
+    let (mut s, clip) = demo();
+    s.execute("paint.addStroke", json!({"clip": clip, "tool": "erase", "points": [[1, 1]]})).unwrap();
+    assert!(s.execute("program.overlay", json!({})).unwrap()["paint"].is_null());
+    let index = effects(&s, clip).iter().position(|e| e == "paint").unwrap();
+    s.execute("timeline.select", json!({"clips": [clip]})).unwrap();
+    s.execute("effects.select", json!({"clip": clip, "effect": index})).unwrap();
+    let v = s.execute("program.overlay", json!({})).unwrap()["paint"].clone();
+    assert_eq!((v["clip"].clone(), v["effect"].clone()), (json!(clip), json!(index)));
+    assert_eq!(v["strokes"], json!([{"id": 1, "tool": "erase", "enabled": true}]));
+    assert_eq!(v["toFrame"].as_array().map(Vec::len), Some(6));
+    assert!(v["size"][0].as_u64() > Some(0));
+}

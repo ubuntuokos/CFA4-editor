@@ -7074,3 +7074,17 @@ export.summary	Low	低
 	Remove the camera profile {name}?	要移除攝影機設定檔 {name} 嗎？
 	Some values were not applied:	部分值未套用：
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。
+	Clone stamp	仿製印章
+	Tool	工具
+	Hardness	硬度
+	Flow	流量
+	Source scale	來源縮放
+	Source rotation	來源旋轉
+	Source frame offset	來源影格偏移
+	Aligned source	對齊來源
+	Mirror source	鏡射來源
+	Sample earlier strokes	同時從先前筆觸取樣
+	Paint this frame only	僅繪製此影格
+	Remove stroke	移除筆觸
+	Clear all strokes	清除所有筆觸
+	Stroke {n}: {tool}	筆觸 {n}：{tool}

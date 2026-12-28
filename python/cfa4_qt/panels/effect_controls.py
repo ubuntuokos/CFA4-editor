@@ -63,6 +63,8 @@ from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
 from .fx_editor import HAS_EDITOR
+from .paint_row import PaintRow
+from .program_paint import PaintSettings
 from ..design import content_panels as CP
 from ..design import scale
 
@@ -1880,6 +1882,9 @@ class EffectControlsPanel(QWidget):
         # (clip, effect, mask) -> (header, its rows, inverted row)
         self.masks: dict[tuple[int, int, int], tuple[MaskHeader, list[ParamRow], MaskInvertedRow]] = {}
         self.mask_tools: dict[tuple[int, int], MaskToolsRow] = {}
+        self.paint_settings = PaintSettings()  # shared with the Program monitor
+        self.paint_row: PaintRow | None = None
+        self._paint_strokes: list[Any] = []
         self.keyframe_selection: list[tuple[Any, ...]] = []
         self.keyframes_copied = False
         self.split = 0  # the list's width
@@ -2044,6 +2049,12 @@ class EffectControlsPanel(QWidget):
 
     def row(self, effect: int, param: str) -> ParamRow:
         return self.rows[(effect, param)]
+
+    def set_paint_strokes(self, strokes: Any) -> None:
+        """The Program monitor's answer for the selected Paint effect."""
+        self._paint_strokes = strokes if isinstance(strokes, list) else []
+        if self.paint_row is not None:
+            self.paint_row.set_strokes(self._paint_strokes)
 
     # ----- loading -----
     def attach(self, engine: Any) -> None:
@@ -2314,6 +2325,7 @@ class EffectControlsPanel(QWidget):
                 w.deleteLater()
         self.rows, self.linked_rows, self.headers, self.effect_rows = {}, {}, {}, {}
         self.custom_rows = {}
+        self.paint_row = None
         self.stabilizer_rows = {}
         self.masks, self.mask_tools = {}, {}
         self._shape = None
@@ -2367,6 +2379,10 @@ class EffectControlsPanel(QWidget):
                             row.graph = GraphRow(self, self.column, row)
                             row.graph.hide()
                             self._add(row.graph)
+                if str(e.get("effect") or "") == "paint":
+                    self.paint_row = PaintRow(self.column, self.paint_settings, self.send, cid, index, f"{prefix}.{index}")
+                    self.paint_row.set_strokes(self._paint_strokes)
+                    self._add(self.paint_row)
                 if e.get("maskable"):
                     tools = MaskToolsRow(self, self.column, cid, index, f"{prefix}.{index}")
                     self.mask_tools[(cid, index)] = tools

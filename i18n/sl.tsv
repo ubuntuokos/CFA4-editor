@@ -7078,3 +7078,17 @@ export.summary	Low	nizka
 	Remove the camera profile {name}?	Ali želite odstraniti profil kamere {name}?
 	Some values were not applied:	Nekatere vrednosti niso bile uporabljene:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere in zajemne kartice, ki jih sporoča sistem, ter priključene pomnilniške kartice iz kamer. CFA4 tukaj ničesar ne snema.
+	Clone stamp	Klonirni žig
+	Tool	Orodje
+	Hardness	Trdota
+	Flow	Pretok
+	Source scale	Merilo vira
+	Source rotation	Zasuk vira
+	Source frame offset	Zamik sličice vira
+	Aligned source	Poravnan vir
+	Mirror source	Prezrcali vir
+	Sample earlier strokes	Vzorči tudi prejšnje poteze
+	Paint this frame only	Slikaj samo na to sličico
+	Remove stroke	Odstrani potezo
+	Clear all strokes	Počisti vse poteze
+	Stroke {n}: {tool}	Poteza {n}: {tool}

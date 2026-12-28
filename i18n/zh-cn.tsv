@@ -7070,3 +7070,17 @@
 	Remove the camera profile {name}?	要删除摄像头配置文件 {name} 吗？
 	Some values were not applied:	部分值未应用：
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系统报告的摄像头和采集卡，以及已连接的摄像机存储卡。CFA4 在此处不录制任何内容。
+	Clone stamp	仿制图章
+	Tool	工具
+	Hardness	硬度
+	Flow	流量
+	Source scale	源缩放
+	Source rotation	源旋转
+	Source frame offset	源帧偏移
+	Aligned source	对齐源
+	Mirror source	镜像源
+	Sample earlier strokes	同时从先前笔触取样
+	Paint this frame only	仅绘制此帧
+	Remove stroke	删除笔触
+	Clear all strokes	清除所有笔触
+	Stroke {n}: {tool}	笔触 {n}：{tool}

@@ -7077,3 +7077,17 @@ export.summary	Low	matala
 	Remove the camera profile {name}?	Poistetaanko kameraprofiili {name}?
 	Some values were not applied:	Joitakin arvoja ei otettu käyttöön:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Järjestelmän ilmoittamat kamerat ja kaappauskortit sekä liitetyt kameran muistikortit. CFA4 ei tallenna täällä mitään.
+	Clone stamp	Kloonausleimasin
+	Tool	Työkalu
+	Hardness	Kovuus
+	Flow	Virtaus
+	Source scale	Lähteen skaalaus
+	Source rotation	Lähteen kierto
+	Source frame offset	Lähteen ruutusiirtymä
+	Aligned source	Kohdistettu lähde
+	Mirror source	Peilaa lähde
+	Sample earlier strokes	Näytteistä myös aiemmat vedot
+	Paint this frame only	Maalaa vain tähän ruutuun
+	Remove stroke	Poista veto
+	Clear all strokes	Tyhjennä kaikki vedot
+	Stroke {n}: {tool}	Veto {n}: {tool}

@@ -7083,3 +7083,17 @@
 	Remove the camera profile {name}?	Hapus profil kamera {name}?
 	Some values were not applied:	Beberapa nilai tidak diterapkan:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak merekam apa pun di sini.
+	Clone stamp	Stempel klona
+	Tool	Alat
+	Hardness	Kekerasan
+	Flow	Aliran
+	Source scale	Skala sumber
+	Source rotation	Rotasi sumber
+	Source frame offset	Geser frame sumber
+	Aligned source	Sumber sejajar
+	Mirror source	Cerminkan sumber
+	Sample earlier strokes	Ambil sampel juga dari goresan sebelumnya
+	Paint this frame only	Lukis frame ini saja
+	Remove stroke	Hapus goresan
+	Clear all strokes	Bersihkan semua goresan
+	Stroke {n}: {tool}	Goresan {n}: {tool}

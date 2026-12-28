@@ -7020,3 +7020,17 @@ export.summary	Low	తక్కువ
 	Remove the camera profile {name}?	కెమెరా ప్రొఫైల్ {name} తొలగించాలా?
 	Some values were not applied:	కొన్ని విలువలు వర్తించలేదు:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	సిస్టమ్ తెలిపే కెమెరాలు, క్యాప్చర్ కార్డులు మరియు కనెక్ట్ చేసిన కెమెరా కార్డులు. CFA4 ఇక్కడ ఏమీ రికార్డ్ చేయదు.
+	Clone stamp	క్లోన్ స్టాంప్
+	Tool	సాధనం
+	Hardness	కాఠిన్యం
+	Flow	ప్రవాహం
+	Source scale	మూలం స్కేల్
+	Source rotation	మూలం భ్రమణం
+	Source frame offset	మూలం ఫ్రేమ్ ఆఫ్‌సెట్
+	Aligned source	సమలేఖనం చేసిన మూలం
+	Mirror source	మూలాన్ని ప్రతిబింబించు
+	Sample earlier strokes	మునుపటి స్ట్రోక్‌ల నుండి కూడా నమూనా తీసుకో
+	Paint this frame only	ఈ ఫ్రేమ్‌పై మాత్రమే పెయింట్ చేయి
+	Remove stroke	స్ట్రోక్‌ను తీసివేయి
+	Clear all strokes	అన్ని స్ట్రోక్‌లను క్లియర్ చేయి
+	Stroke {n}: {tool}	స్ట్రోక్ {n}: {tool}

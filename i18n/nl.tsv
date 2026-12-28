@@ -7075,3 +7075,17 @@ export.summary	Low	laag
 	Remove the camera profile {name}?	Cameraprofiel {name} verwijderen?
 	Some values were not applied:	Sommige waarden zijn niet toegepast:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De camera’s en opnamekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 neemt hier niets op.
+	Clone stamp	Kloonstempel
+	Tool	Gereedschap
+	Hardness	Hardheid
+	Flow	Stroming
+	Source scale	Schaal van de bron
+	Source rotation	Rotatie van de bron
+	Source frame offset	Frameverschuiving van de bron
+	Aligned source	Uitgelijnde bron
+	Mirror source	Bron spiegelen
+	Sample earlier strokes	Ook eerdere streken bemonsteren
+	Paint this frame only	Alleen dit frame schilderen
+	Remove stroke	Streek verwijderen
+	Clear all strokes	Alle streken wissen
+	Stroke {n}: {tool}	Streek {n}: {tool}

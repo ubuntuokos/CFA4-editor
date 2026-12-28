@@ -47,7 +47,7 @@ from PySide6.QtGui import (
     QPainter,
     QPaintEvent,
     QPen,
-    QResizeEvent,
+    QResizeEvent, QTabletEvent,
     QWheelEvent,
 )
 
@@ -377,6 +377,7 @@ class _FrameViewBase(_ViewBase):
         self._pan_from: QPointF | None = None
         self._press: QPointF | None = None
         self.overlay: Any = None  # the Program monitor's on-monitor editing (program_overlay)
+        self.pen_pressure: float | None = None  # a drawing tablet's, while the pen is down
         self.guides = GuideLayer(cast("FrameView", self), self.guides_changed.emit)
         self._guide_cursor = False
         self.setMouseTracking(True)
@@ -536,6 +537,11 @@ class _FrameViewBase(_ViewBase):
         if self.overlay is not None and self.overlay.release(e):
             return
         super().mouseReleaseEvent(e)
+
+    def tabletEvent(self, e: QTabletEvent) -> None:
+        """Keep the pen's pressure for painting; left unaccepted, Qt sends the same as mouse events."""
+        self.pen_pressure = None if e.type() == QEvent.Type.TabletRelease else e.pressure()
+        e.ignore()
 
     def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
         if self.overlay is not None and not self.hand and self.overlay.double_click(e):

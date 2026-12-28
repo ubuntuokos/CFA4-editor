@@ -7075,3 +7075,17 @@
 	Remove the camera profile {name}?	Rimuovere il profilo videocamera {name}?
 	Some values were not applied:	Alcuni valori non sono stati applicati:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Le videocamere e le schede di acquisizione segnalate dal sistema e le schede di memoria delle videocamere collegate. CFA4 qui non registra nulla.
+	Clone stamp	Timbro clone
+	Tool	Strumento
+	Hardness	Durezza
+	Flow	Flusso
+	Source scale	Scala della sorgente
+	Source rotation	Rotazione della sorgente
+	Source frame offset	Scostamento fotogrammi della sorgente
+	Aligned source	Sorgente allineata
+	Mirror source	Specchia sorgente
+	Sample earlier strokes	Campiona anche i tratti precedenti
+	Paint this frame only	Dipingi solo questo fotogramma
+	Remove stroke	Rimuovi tratto
+	Clear all strokes	Cancella tutti i tratti
+	Stroke {n}: {tool}	Tratto {n}: {tool}

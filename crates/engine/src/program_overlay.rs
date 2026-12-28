@@ -15,6 +15,9 @@
 //!   expansion and feather contours, vertices and Bezier handles, the feather / expansion handles
 //!   and the corner-roundness handle, in clip pixels (`toFrame` maps them). Drags send
 //!   `masks.translate` / `masks.moveVertex` / `masks.set` / `masks.roundCorners`.
+//! * `paint`: the selected effect while it is Paint of a selected clip under the playhead
+//!   (`toFrame`: clip pixels → frame; `size`; `strokes`: id, tool, enabled). A drag sends one
+//!   `paint.addStroke`.
 //! * `clipToFrame` for the `clip` asked for (the pen draws a new mask's points on it).
 //! * `graphics`: the graphic layers in the picture at the playhead, front-most first (egui's
 //!   `visible_layers`: `toFrame` layer pixels → frame, `canvasToFrame` graphic canvas → frame,
@@ -101,7 +104,7 @@ fn overlay(s: &mut Session, p: &Value) -> Result<Value> {
     let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
     let frame = (seq.settings.width.max(1), seq.settings.height.max(1));
     let ph = s.playhead();
-    let mut out = json!({"frame": [frame.0, frame.1], "clips": [], "transform": null, "crop": null, "mask": null});
+    let mut out = json!({"frame": [frame.0, frame.1], "clips": [], "transform": null, "crop": null, "mask": null, "paint": null});
     // pictures at the playhead, top-most first
     let mut clips = Vec::new();
     for tr in seq.video_tracks.iter().rev().filter(|t| t.enabled) {
@@ -126,6 +129,9 @@ fn overlay(s: &mut Session, p: &Value) -> Result<Value> {
     }
     if let Some(m) = mask(s, frame, f64_p(p, "roundRadius")) {
         out["mask"] = m;
+    }
+    if let Some(v) = paint(s, frame) {
+        out["paint"] = v;
     }
     out["graphics"] = graphics(s);
     Ok(out)
@@ -371,6 +377,26 @@ fn crop(s: &Session, frame: (u32, u32)) -> Option<Value> {
         "bottom": bottom,
         "zoom": e.param("zoom").and_then(|p| p.value.as_bool()).unwrap_or(false),
     }))
+}
+
+/// The selected effect while it is Paint of a selected clip under the playhead: where the brush
+/// works (clip pixels) and the strokes there are.
+fn paint(s: &Session, frame: (u32, u32)) -> Option<Value> {
+    let sel = s.state.selected_effect.as_ref()?;
+    if !s.state.selection.contains(&sel.clip) {
+        return None;
+    }
+    let seq = s.active_sequence()?;
+    let ph = s.playhead();
+    let (_, it) = seq.find_item(sel.clip)?;
+    if !it.range().contains(ph) {
+        return None;
+    }
+    let index = sel.index(&it.effects)?;
+    let e = it.effects.get(index).filter(|e| e.enabled && e.effect == "paint")?;
+    let (to_frame, size) = clip_to_frame(s, it, it.effect_time_at(ph), frame)?;
+    let strokes: Vec<Value> = e.paint.iter().flat_map(|d| &d.strokes).map(|k| json!({"id": k.id, "tool": k.tool, "enabled": k.enabled})).collect();
+    Some(json!({"clip": sel.clip.0, "effect": index, "size": [size.0, size.1], "toFrame": matrix(&to_frame)?, "strokes": strokes}))
 }
 
 /// A sharp corner `masks.roundCorners` can fillet: its point, the unit bisector pointing to the

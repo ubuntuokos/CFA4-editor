@@ -43,6 +43,7 @@ from PySide6.QtWidgets import QWidget
 from .. import theme
 from .guides import SNAP_COLOR, snap_move
 from .program_graphics import DRAW_TOOLS, GraphicsTools
+from .program_paint import PaintTools
 from ..design import content_panels as CP
 
 MASK_COLOR = QColor(CP.MASK_BLUE)
@@ -257,6 +258,7 @@ class ProgramOverlay(QObject):
     text_selection_changed = Signal()  # the Type tool's caret or selected characters moved
     spot_picked = Signal(dict)  # a review note's place: {"point" | "rect", "start"}
     spot_cancelled = Signal()  # picking was let go with Esc
+    paint_strokes = Signal(object)  # the selected Paint effect's stroke list
 
     def __init__(self, view: QWidget, engine: Any, send: Callable[[str, dict[str, Any]], None]) -> None:
         super().__init__(view)
@@ -282,6 +284,7 @@ class ProgramOverlay(QObject):
         self._busy = False
         self._again = False
         self.graphics = GraphicsTools(self)  # the Selection / shape / pen tools on graphic layers
+        self.painting = PaintTools(self)  # the Paint effect's brush
         # review notes (OF-4): picking a spot, the drag doing it, and the spots to draw
         self.spot_armed = False
         self.spot_drag: list[QPointF] | None = None
@@ -310,6 +313,9 @@ class ProgramOverlay(QObject):
             m = transform(self.data.get("clipToFrame"))
             if m is not None:
                 self.pen["toFrame"] = m
+        paint = (self.data or {}).get("paint")
+        if isinstance(paint, dict):
+            self.paint_strokes.emit(paint.get("strokes") or [])
         self.view.update()
         if self._again:
             self._again = False
@@ -448,6 +454,12 @@ class ProgramOverlay(QObject):
     def hit(self, name: str) -> QPointF | None:
         """Where a named handle is on the view (for tests and agents)."""
         kind, _, rest = name.partition(".")
+        if kind == "paint":
+            pg = self.painting.geometry()
+            if pg is None or rest != "box":
+                return None
+            width, height = finite(pg["size"][0]), finite(pg["size"][1])
+            return _as_point(pg["toScreen"].map(QPointF(width / 2, height / 2)))
         if kind == "transform":
             pl = self.placement()
             if pl is None:
@@ -505,6 +517,7 @@ class ProgramOverlay(QObject):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         if self.pen is None:
             self.graphics.paint(p)
+            self.painting.paint(p)
         self._paint_spots(p)
         if self.pen is not None:
             self._paint_pen(p)
@@ -863,7 +876,7 @@ class ProgramOverlay(QObject):
             return False
         draw = self.graphics.tool in DRAW_TOOLS
         if getattr(self.monitor, "playing", False) and (
-            draw or self.placement() is not None or self.mask_geometry() is not None or self.crop_geometry() is not None
+            draw or self.painting.geometry() is not None or self.placement() is not None or self.mask_geometry() is not None or self.crop_geometry() is not None
             or bool(self.graphics.layers())
         ):
             # the boxes and the engine's playhead are where playback started: stop on the shown frame
@@ -872,6 +885,8 @@ class ProgramOverlay(QObject):
             return True
         if draw:
             return self.graphics.press(e)
+        if self.painting.geometry() is not None:
+            return self.painting.press(e)
         at = e.position()
         self.gesture += 1
         mods = e.modifiers()
@@ -974,6 +989,8 @@ class ProgramOverlay(QObject):
             return True
         if self.graphics.drag is not None:
             return self.graphics.move(e)
+        if self.painting.geometry() is not None:
+            return self.painting.move(e)
         d = self.drag
         if d is None:
             self._hover_cursor(e.position())
@@ -1044,6 +1061,8 @@ class ProgramOverlay(QObject):
             return True
         if self.graphics.drag is not None:
             return self.graphics.release(e)
+        if self.painting.geometry() is not None:
+            return self.painting.release(e)
         d, self.drag = self.drag, None
         self.snap_lines = []
         if d is None:
@@ -1077,6 +1096,8 @@ class ProgramOverlay(QObject):
             return True
         if self.pen is not None or not self.enabled or e.button() != Qt.MouseButton.LeftButton:
             return self.pen is not None
+        if self.painting.geometry() is not None:  # a quick second stroke, not "select the clip"
+            return self.painting.press(e)
         if self.graphics.double_click(e):
             return True
         frame = self.frame_to_view()
@@ -1101,7 +1122,7 @@ class ProgramOverlay(QObject):
             return k == Qt.Key.Key_Escape
         if self.eyedropper is not None:
             return k == Qt.Key.Key_Escape
-        if self.graphics.claims_key(e):
+        if self.graphics.claims_key(e) or self.painting.claims_key(e):
             return True
         if self.pen is not None:
             ctrl_z = k == Qt.Key.Key_Z and mods & Qt.KeyboardModifier.ControlModifier and not mods & Qt.KeyboardModifier.ShiftModifier
@@ -1127,7 +1148,7 @@ class ProgramOverlay(QObject):
             self.arm_spot(False)
             self.spot_cancelled.emit()
             return True
-        if self.pen is None and self.graphics.key(e):
+        if self.pen is None and (self.graphics.key(e) or self.painting.key(e)):
             return True
         if self.eyedropper is not None and e.key() == Qt.Key.Key_Escape:
             self.eyedropper = None

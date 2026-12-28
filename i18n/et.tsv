@@ -7077,3 +7077,17 @@ export.summary	Low	madal
 	Remove the camera profile {name}?	Kas eemaldada kaameraprofiil {name}?
 	Some values were not applied:	Mõnda väärtust ei rakendatud:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamera mälukaardid. CFA4 ei salvesta siin midagi.
+	Clone stamp	Kloonimistempel
+	Tool	Tööriist
+	Hardness	Kõvadus
+	Flow	Vool
+	Source scale	Allika mastaap
+	Source rotation	Allika pööre
+	Source frame offset	Allika kaadrinihe
+	Aligned source	Joondatud allikas
+	Mirror source	Peegelda allikat
+	Sample earlier strokes	Võta proov ka varasematest tõmmetest
+	Paint this frame only	Maali ainult seda kaadrit
+	Remove stroke	Eemalda tõmme
+	Clear all strokes	Tühjenda kõik tõmbed
+	Stroke {n}: {tool}	Tõmme {n}: {tool}

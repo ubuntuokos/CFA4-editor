@@ -7084,3 +7084,17 @@
 	Remove the camera profile {name}?	カメラプロファイル {name} を削除しますか？
 	Some values were not applied:	一部の値は適用されませんでした:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	システムが報告するカメラとキャプチャカード、および接続されたカメラのメモリカード。CFA4 はここでは何も録画しません。
+	Clone stamp	コピースタンプ
+	Tool	ツール
+	Hardness	硬さ
+	Flow	流量
+	Source scale	ソースの拡大・縮小
+	Source rotation	ソースの回転
+	Source frame offset	ソースのフレームオフセット
+	Aligned source	ソースを位置合わせ
+	Mirror source	ソースを左右反転
+	Sample earlier strokes	以前のストロークもサンプリング
+	Paint this frame only	このフレームのみに描画
+	Remove stroke	ストロークを削除
+	Clear all strokes	すべてのストロークを消去
+	Stroke {n}: {tool}	ストローク {n}：{tool}

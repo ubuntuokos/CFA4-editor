@@ -7058,3 +7058,17 @@
 	Remove the camera profile {name}?	Удалить профиль камеры {name}?
 	Some values were not applied:	Некоторые значения не применены:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камеры и платы захвата, о которых сообщает система, и подключённые карты из камер. CFA4 здесь ничего не записывает.
+	Clone stamp	Штамп клонирования
+	Tool	Инструмент
+	Hardness	Жёсткость
+	Flow	Поток
+	Source scale	Масштаб источника
+	Source rotation	Поворот источника
+	Source frame offset	Смещение кадра источника
+	Aligned source	Выровненный источник
+	Mirror source	Отразить источник
+	Sample earlier strokes	Брать образец и из прошлых мазков
+	Paint this frame only	Рисовать только в этом кадре
+	Remove stroke	Удалить мазок
+	Clear all strokes	Очистить все мазки
+	Stroke {n}: {tool}	Мазок {n}: {tool}

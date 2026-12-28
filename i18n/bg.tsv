@@ -7078,3 +7078,17 @@ export.summary	Low	ниско
 	Remove the camera profile {name}?	Да се премахне ли профилът на камерата {name}?
 	Some values were not applied:	Някои стойности не бяха приложени:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камерите и платките за прихващане, отчетени от системата, и свързаните карти от камери. CFA4 не записва нищо тук.
+	Clone stamp	Клониращ печат
+	Tool	Инструмент
+	Hardness	Твърдост
+	Flow	Поток
+	Source scale	Мащаб на източника
+	Source rotation	Въртене на източника
+	Source frame offset	Отместване на кадъра на източника
+	Aligned source	Подравнен източник
+	Mirror source	Огледален източник
+	Sample earlier strokes	Вземане и от по-ранните щрихи
+	Paint this frame only	Рисуване само в този кадър
+	Remove stroke	Премахване на щриха
+	Clear all strokes	Изчистване на всички щрихи
+	Stroke {n}: {tool}	Щрих {n}: {tool}
