@@ -1,6 +1,6 @@
 # cfa4-sandbox
 
-CFA4's run-time security layer ([CFA4-SECURITY-001](../../docs/plans/CFA4-SECURITY-001.md), phase B1).
+CFA4's run-time security layer ([CFA4-SECURITY-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SECURITY-001.md), phase B1).
 This crate is the sandbox API and the profile of every CFA4 process kind, so that a process can
 confine itself at start-up and a bug in a parser, decoder, plug-in or browser stays inside that one
 process. Phase B3: `cfa4-cli serve` applies the engine profile at start-up. Phase B4: `cfa4-media-host`

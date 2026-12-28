@@ -36,6 +36,7 @@ impl State {
                 | (Interrupted, Recoverable)
                 | (Recoverable, Recovered)
                 | (Recoverable, Quarantined)
+                | (Quarantined, Recoverable)
         )
     }
 }
@@ -144,5 +145,11 @@ impl<R: Recorder> Session<R> {
 
     pub fn quarantine(&mut self) -> Result<(), SessionError> {
         self.go(State::Quarantined, Event::MediaQuarantined)
+    }
+
+    /// Take the media out of quarantine. It becomes [`State::Recoverable`] again (not usable yet):
+    /// the caller decides what to do next. The command that calls this requires a reason.
+    pub fn release(&mut self) -> Result<(), SessionError> {
+        self.go(State::Recoverable, Event::MediaReleased)
     }
 }

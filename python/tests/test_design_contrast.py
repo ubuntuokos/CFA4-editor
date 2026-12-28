@@ -15,7 +15,7 @@ import pytest
 
 from cfa4_qt.design import primitives as P
 from cfa4_qt.design.contrast import ensure_contrast, ratio
-from cfa4_qt.design.tokens import DARK, DARKEST, LIGHT, Tokens
+from cfa4_qt.design.tokens import CFA4, DARK, DARKEST, LIGHT, Tokens
 
 ROOT = Path(__file__).resolve().parents[2]
 # (foreground token, background token, minimum): text 4.5:1, icons 3:1
@@ -31,8 +31,9 @@ KNOWN_WEAK: dict[str, set[tuple[str, str]]] = {
     "darkest": {("text_faint", "panel_bg")},
     "dark": {("text_faint", "panel_bg"), ("hot_text", "panel_bg"), ("timecode", "panel_bg")},
     "light": {("text_faint", "panel_bg"), ("hot_text", "panel_bg"), ("timecode", "panel_bg")},
+    "cfa4": set(),  # DS5: the new theme is held to every pair
 }
-THEMES = {"darkest": DARKEST, "dark": DARK, "light": LIGHT}
+THEMES = {"darkest": DARKEST, "dark": DARK, "light": LIGHT, "cfa4": CFA4}
 
 
 def weak(t: Tokens) -> set[tuple[str, str]]:
@@ -90,7 +91,7 @@ def test_design_labels_are_in_the_es_and_hu_catalogs() -> None:
     labels: set[str] = set()
     for path in [*(ROOT / "python/cfa4_qt/design").glob("*.py"), ROOT / "python/cfa4_qt/theme.py"]:
         labels |= _n_literals(path)
-    assert {"Darkest", "Dark", "Light"} <= labels
+    assert {"Darkest", "Dark", "Light", "CFA4"} <= labels
     for catalog in ("es", "hu"):
         missing = sorted(labels - _sources(catalog))
         assert not missing, f"{catalog}.tsv lacks {missing}"

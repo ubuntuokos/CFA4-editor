@@ -50,13 +50,13 @@ fn unsupported(t: usize, what: &str) -> CopyError {
 fn codec_allowed(t: usize, tr: &Track, webm: bool) -> Result<(), CopyError> {
     let (ok, in_webm) = match &tr.codec {
         MkvCodec::Avc { .. } | MkvCodec::Hevc { .. } | MkvCodec::Aac { .. } | MkvCodec::Flac { .. } => (true, false),
-        MkvCodec::Av1 { .. } | MkvCodec::Opus { .. } => (true, true),
+        MkvCodec::Av1 { .. } | MkvCodec::Vp9 { .. } | MkvCodec::Opus { .. } => (true, true),
         _ => (false, false),
     };
     if !ok {
         return Err(CopyError::new(
             Code::CodecUnsupported,
-            format!("track {t} is {}: Matroska Stream Copy carries H.264, HEVC, AV1, AAC, Opus and FLAC in this release", codec_label(tr)),
+            format!("track {t} is {}: Matroska Stream Copy carries H.264, HEVC, AV1, VP9, AAC, Opus and FLAC in this release", codec_label(tr)),
         ));
     }
     if webm && !in_webm {

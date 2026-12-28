@@ -13,6 +13,7 @@ mod layers;
 mod model;
 mod weights;
 
+use std::ops::Range;
 use std::path::Path;
 
 use crate::TtsError;
@@ -27,6 +28,13 @@ pub const MAX_PHONEMES: usize = 510;
 pub struct Kokoro {
     model: model::Model,
     vocab: std::collections::HashMap<char, u32>,
+}
+
+/// One pass of speech.
+pub struct Speech {
+    pub samples: Vec<f32>,
+    /// First sample of each phoneme id, then of the closing boundary token.
+    bounds: Vec<usize>,
 }
 
 /// A loaded voice pack.
@@ -53,6 +61,11 @@ impl Kokoro {
 
     /// Speak `phonemes` with `voice` at `speed` (0.5–2). Deterministic for a given `seed`.
     pub fn speak(&self, phonemes: &str, voice: &VoicePack, speed: f64, seed: u64) -> Result<Vec<f32>, TtsError> {
+        Ok(self.speak_timed(phonemes, voice, speed, seed)?.samples)
+    }
+
+    /// [`Kokoro::speak`], with where each phoneme starts.
+    pub fn speak_timed(&self, phonemes: &str, voice: &VoicePack, speed: f64, seed: u64) -> Result<Speech, TtsError> {
         if !(0.5..=2.0).contains(&speed) {
             return Err(TtsError::Invalid("speed must be between 0.5 and 2".into()));
         }
@@ -64,11 +77,29 @@ impl Kokoro {
             return Err(TtsError::Invalid(format!("at most {MAX_PHONEMES} phonemes per pass")));
         }
         let style = weights::style_for(&voice.0, ids.len(), self.model.device())?;
-        let out = self.model.forward(&ids, &style, speed, seed)?;
+        let (out, frames) = self.model.forward(&ids, &style, speed, seed)?;
         if out.iter().any(|s| !s.is_finite()) {
             return Err(TtsError::Model("the model produced invalid samples".into()));
         }
-        Ok(out)
+        // frames → samples by proportion, whatever one frame holds
+        let total: usize = frames.iter().sum();
+        let mut at = 0usize;
+        let mut bounds = Vec::with_capacity(frames.len());
+        for n in &frames {
+            bounds.push((at as u128 * out.len() as u128 / total.max(1) as u128) as usize);
+            at += n;
+        }
+        // drop the leading boundary token: entry `i` is where phoneme `i` starts
+        let bounds = bounds.into_iter().skip(1).collect();
+        Ok(Speech { samples: out, bounds })
+    }
+
+    /// The samples in which chars `chars` of `phonemes` are spoken, in a `speech` of it.
+    pub fn span(&self, phonemes: &str, speech: &Speech, chars: Range<usize>) -> Range<usize> {
+        // symbols outside the vocabulary have no token
+        let known = |n: usize| phonemes.chars().take(n).filter(|c| self.vocab.contains_key(c)).count();
+        let at = |i: usize| speech.bounds.get(i).copied().unwrap_or(speech.samples.len());
+        at(known(chars.start))..at(known(chars.end))
     }
 }
 

@@ -238,6 +238,7 @@ impl KtxBackend {
             textures.push(TexturePayload {
                 source_index: u32::try_from(i).ok(),
                 covers_all_sources: false,
+                role: None,
                 format: format.to_owned(),
                 payload_uri: format!("{set_dir}/{name}"),
                 payload_hash: artifact.sha256,

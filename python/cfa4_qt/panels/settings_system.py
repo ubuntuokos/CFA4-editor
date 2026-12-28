@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 SYSTEM_PAGE = "systemComponents"
 SYSTEM_TITLE = N_("System Settings (root)")
@@ -255,7 +256,7 @@ class SystemPage:
         box.setObjectName("settings.system.components")
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("The actions here ask for an administrator password and change the system outside CFA4."), bold=True))
         refresh = QPushButton(tr("Check All"), box)
         refresh.setObjectName("settings.system.refresh")
@@ -275,7 +276,7 @@ class SystemPage:
         tabs.setObjectName("settings.system.tabs")
         comp_tab = QWidget(tabs)
         comp_col = QVBoxLayout(comp_tab)
-        comp_col.setContentsMargins(0, 6, 0, 0)
+        comp_col.setContentsMargins(0, scale.px(6), 0, 0)
         for c in rep.components:
             comp_col.addWidget(self._component(comp_tab, c, rep.can_apply, label))
         comp_col.addStretch(1)
@@ -327,7 +328,7 @@ class SystemPage:
             text.setObjectName(f"settings.system.{c.id}.planText")
             text.setReadOnly(True)
             text.setPlainText(f"{title}:\n" + ("\n".join(shown.lines) or tr("Nothing to do.")))
-            text.setFixedHeight(110)
+            text.setFixedHeight(scale.px(110))
             v.addWidget(text)
         msg = self.messages.get(c.id)
         if msg:

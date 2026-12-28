@@ -12,6 +12,7 @@ fn cx() -> FxCtx<'static> {
     FxCtx {
         t: Tick::ZERO,
         px_scale: 1.0,
+        mask_scale: 1.0,
         seconds: 0.0,
         timecode: "01:00:00:00",
         clip_name: "clip",
@@ -1378,12 +1379,65 @@ fn particles_are_a_pure_function_of_time() {
     assert!(alone.px.chunks(4).any(|p| p[3] > 0.5), "the particles stay opaque");
 }
 
+/// N-7: the new controls. The defaults keep the old look (constant size and colour, no wind).
+#[test]
+fn particles_basic_emitter_controls() {
+    let img = solid(96, 64, [0.0, 0.0, 0.0]);
+    let mut e = inst("particles");
+    set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(48.0, 32.0)));
+    set(&mut e, "composite", ParamValue::Bool(false));
+    setf(&mut e, "gravity", 0.0);
+    setf(&mut e, "speed", 0.0);
+    setf(&mut e, "spread", 0.0);
+    setf(&mut e, "rate", 2.0);
+    setf(&mut e, "life", 4.0);
+    setf(&mut e, "size", 20.0);
+    let at = |e: &EffectInstance| run("particles", e, &img, &FxCtx { seconds: 1.25, ..cx() });
+    let lit = |o: &Image| o.px.chunks(4).filter(|p| p[3] > 0.0).count();
+    // standing still: births at 0, 0.5 and 1 s, so stacked sprites of 20 px
+    let steady = lit(&at(&e));
+    assert!(steady > 250, "{steady}");
+    // the same emitter, but the sprite shrinks to nothing: smaller at 1 s of a 4 s life
+    setf(&mut e, "size_end", 0.0);
+    assert!(lit(&at(&e)) < steady);
+    setf(&mut e, "size_end", 100.0);
+    // a point is one dot, wherever the size is set
+    set(&mut e, "shape", ParamValue::Choice(1));
+    let dots = lit(&at(&e));
+    assert!((1..=9).contains(&dots), "{dots}");
+    set(&mut e, "shape", ParamValue::Choice(0));
+    // colour over life: the end colour only counts when it is switched on
+    let before = at(&e);
+    set(&mut e, "color_end", ParamValue::Color([0.0, 0.0, 1.0, 1.0]));
+    assert_eq!(max_diff(&before, &at(&e)), 0.0);
+    set(&mut e, "use_end_color", ParamValue::Bool(true));
+    let after = at(&e);
+    assert!(max_diff(&before, &after) > 0.01);
+    let c = after.get(48, 32);
+    assert!(c[2] > before.get(48, 32)[2], "bluer than before: {c:?}");
+    // wind pushes sideways: the centre of mass moves right
+    let centre = |o: &Image| -> f32 {
+        let (mut sum, mut n) = (0.0f32, 0.0f32);
+        for y in 0..o.h {
+            for x in 0..o.w {
+                let a = o.get(x, y)[3];
+                sum += a * x as f32;
+                n += a;
+            }
+        }
+        sum / n.max(1e-6)
+    };
+    let still = centre(&at(&e));
+    setf(&mut e, "wind", 100.0);
+    assert!(centre(&at(&e)) > still + 5.0);
+}
+
 #[test]
 fn particles_survive_hostile_values() {
     let img = picture(16, 12);
     let mut e = inst("particles");
     for v in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -1e9, 1e9] {
-        for k in ["rate", "life", "direction", "spread", "speed", "speed_random", "gravity", "size", "seed"] {
+        for k in ["rate", "life", "direction", "spread", "speed", "speed_random", "gravity", "wind", "size", "size_end", "seed"] {
             setf(&mut e, k, v);
         }
         set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(v, v)));
@@ -1453,6 +1507,96 @@ fn film_gate_survives_hostile_values() {
             let o = run("film_gate", &e, &img, &FxCtx { seconds: s, ..cx() });
             assert!(o.px.iter().all(|c| c.is_finite()), "weave/flicker {v} at {s}s");
         }
+    }
+}
+
+/// Hostile project values must finish in bounded time (each case is a few seconds of CPU at worst).
+mod hostile_work {
+    use super::super::temporal::{StabilizerPath, corrections};
+    use super::*;
+    use cfa4_geom::Affine;
+    use std::time::{Duration, Instant};
+
+    fn finishes_quickly(id: &str, e: &EffectInstance, c: &FxCtx<'_>) {
+        let img = solid(64, 48, [0.1, 0.1, 0.1]);
+        let t = Instant::now();
+        let o = run(id, e, &img, c);
+        assert!(t.elapsed() < Duration::from_secs(20), "{id} took {:?}", t.elapsed());
+        assert!(o.px.iter().all(|v| v.is_finite()), "{id}");
+    }
+
+    #[test]
+    fn lightning_with_huge_width_and_branching() {
+        let mut e = inst("lightning");
+        setf(&mut e, "width", 1e9);
+        setf(&mut e, "branching", 1e9);
+        setf(&mut e, "segments", 100.0);
+        setf(&mut e, "detail", 6.0);
+        finishes_quickly("lightning", &e, &cx());
+    }
+
+    #[test]
+    fn write_on_with_a_stationary_brush_and_a_long_history() {
+        let mut e = inst("write_on");
+        setf(&mut e, "spacing", 0.001);
+        setf(&mut e, "size", 4000.0);
+        let c = FxCtx { t: Tick::from_seconds_f64(600.0), seconds: 600.0, ..cx() };
+        finishes_quickly("write_on", &e, &c);
+    }
+
+    #[test]
+    fn simple_text_with_an_enormous_size_is_skipped_not_allocated() {
+        let mut e = inst("simple_text");
+        set(&mut e, "text", ParamValue::Text("Wide text".into()));
+        setf(&mut e, "size", 1e7);
+        let img = solid(64, 48, [0.1, 0.1, 0.1]);
+        assert_eq!(run("simple_text", &e, &img, &cx()), img);
+    }
+
+    #[test]
+    fn write_on_with_a_long_off_canvas_path_is_bounded() {
+        use cfa4_project::{Interpolation, Keyframe};
+        let mut e = inst("write_on");
+        setf(&mut e, "spacing", 0.001);
+        setf(&mut e, "size", 2.0);
+        let key = |t: f64, x: f64| Keyframe {
+            time: Tick::from_seconds_f64(t),
+            value: ParamValue::Vec2(Vec2::new(x, -1e7)),
+            interp: Interpolation::Linear,
+            out_influence: 1.0 / 3.0,
+            in_influence: 1.0 / 3.0,
+        };
+        e.params.get_mut("brush").unwrap().keyframes = vec![key(0.0, -1e7), key(20.0, 1e7)];
+        let c = FxCtx { t: Tick::from_seconds_f64(20.0), seconds: 20.0, ..cx() };
+        finishes_quickly("write_on", &e, &c);
+    }
+
+    #[test]
+    fn simple_text_at_a_huge_position_is_skipped_not_overflowed() {
+        let img = solid(64, 48, [0.1, 0.1, 0.1]);
+        for pos in [1e10, -1e10, 3e9] {
+            let mut e = inst("simple_text");
+            set(&mut e, "text", ParamValue::Text("Hi".into()));
+            set(&mut e, "position", ParamValue::Vec2(Vec2::new(pos, pos)));
+            assert_eq!(run("simple_text", &e, &img, &cx()), img, "position {pos}");
+        }
+    }
+
+    #[test]
+    fn stabilizer_with_a_nan_smoothness_stays_finite() {
+        let path = StabilizerPath { w: 8, h: 8, steps: vec![Affine::translate(1.0, 0.5); 5], fps: 24.0 };
+        for a in corrections(&path, f64::NAN, false, false) {
+            assert!([a.a, a.b, a.c, a.d, a.e, a.f].iter().all(|v| v.is_finite()), "{a:?}");
+        }
+    }
+
+    #[test]
+    fn stabilizer_smoothing_radius_is_bounded() {
+        let path = StabilizerPath { w: 8, h: 8, steps: vec![Affine::IDENTITY; 3], fps: 24.0 };
+        let t = Instant::now();
+        let c = corrections(&path, 1e12, false, false);
+        assert_eq!(c.len(), 4);
+        assert!(t.elapsed() < Duration::from_secs(5), "{:?}", t.elapsed());
     }
 }
 
@@ -1975,6 +2119,7 @@ mod pipeline {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,
@@ -2585,4 +2730,234 @@ fn rolling_shutter_repair_off_changes_nothing() {
     assert_eq!(a.px, b.px);
     let on = smooth_frame(2, 192, 128, 0xA51, |e| set(e, "rolling_shutter", ParamValue::Bool(true)));
     assert!(on.px.iter().all(|v| v.is_finite()));
+}
+
+static COUNTED_FRAMES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// A picture that counts the frames drawn (one per frame: its first pixel).
+fn counted(x: f64, y: f64, _: f64) -> [f32; 3] {
+    if x == 0.5 && y == 0.5 {
+        COUNTED_FRAMES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+    [0.5, 0.5, 0.5]
+}
+
+/// The analysis pool threads see the job's cancel flag (CFA4-STABILIZER-001, S8): a stopped
+/// analysis decodes no more frames. Before,
+/// only the calling thread knew the flag, so every frame was decoded before the stop was noticed.
+#[test]
+fn a_cancelled_stabilizer_analysis_decodes_no_more_frames() {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let env = ClipEnv { w: 32, h: 24, fps: 24.0, secs: 2.0, now: 0.0, key: 8801, seq: (32, 24), pic: counted };
+    clear_stabilizer_cache();
+    COUNTED_FRAMES.store(0, Ordering::Relaxed);
+    let stop = std::sync::Arc::new(AtomicBool::new(true));
+    let path = cfa4_media::cancel::with_cancel(&stop, || temporal::stabilizer_path(&env, 0.0, cfa4_project::TrackMethod::Position, false));
+    assert!(path.is_none(), "a cancelled analysis gives no path");
+    assert_eq!(COUNTED_FRAMES.load(Ordering::Relaxed), 0, "no frame is decoded after the stop");
+
+    // not cancelled: every frame is decoded once and the progress reaches the total
+    COUNTED_FRAMES.store(0, Ordering::Relaxed);
+    let running = std::sync::Arc::new(AtomicBool::new(false));
+    let path = cfa4_media::cancel::with_cancel(&running, || temporal::stabilizer_path(&env, 0.0, cfa4_project::TrackMethod::Position, false));
+    assert!(path.is_some());
+    assert_eq!(COUNTED_FRAMES.load(Ordering::Relaxed), 48);
+    // (the progress counter is one per process, so other analyses running beside this test may
+    // move it: only that it counts something is checked here; the engine test pins the numbers)
+    assert!(crate::vfx::analysis_progress().1 > 0);
+}
+
+#[test]
+fn extreme_long_shadow_and_glint_lengths_finish() {
+    let mut img = Image::new(16, 16);
+    img.px[(8 * 16 + 8) * 4..(8 * 16 + 8) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+    // an infinite Long Shadow length used to keep its doubling loop running forever
+    for len in [f64::INFINITY, f64::MAX, 1e30] {
+        for id in ["long_shadow", "glint"] {
+            let mut e = inst(id);
+            setf(&mut e, "length", len);
+            let o = run(id, &e, &img, &cx());
+            assert!(o.px.iter().all(|v| !v.is_nan()), "{id} at {len}");
+        }
+    }
+}
+
+/// A length beyond the picture's extent still sets the weighting: only the work is capped.
+#[test]
+fn lengths_past_the_picture_keep_their_fade_and_weighting() {
+    let mut img = Image::new(16, 16);
+    img.px[(8 * 16 + 8) * 4..(8 * 16 + 8) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+    let render = |id: &str, len: f64| {
+        let mut e = inst(id);
+        setf(&mut e, "length", len);
+        run(id, &e, &img, &cx())
+    };
+    let total = |o: &Image| o.px.iter().map(|&v| v as f64).sum::<f64>();
+    // 32 is the extent of this 16 x 16 picture
+    let (shadow_320, shadow_far) = (total(&render("long_shadow", 320.0)), total(&render("long_shadow", 1e9)));
+    assert!(shadow_320 > 0.9 * shadow_far, "fade over the requested 320 px ({shadow_320}) must stay near the unfaded shadow ({shadow_far})");
+    assert!(shadow_320 < shadow_far, "the fade still follows the requested length: {shadow_320} vs {shadow_far}");
+    let (glint_32, glint_320) = (total(&render("glint", 32.0)), total(&render("glint", 320.0)));
+    assert!((glint_32 - glint_320).abs() > 0.01 * glint_32.abs(), "glint weighting follows the requested length: {glint_32} vs {glint_320}");
+}
+
+#[test]
+fn camera_3d_method_stabilises_or_falls_back_and_never_breaks_the_other_methods() {
+    let (raw, sub) = stabilise_frames(3, parallax_shaky, 0x5B10);
+    let (_, cam) = stabilise_frames(4, parallax_shaky, 0x5B10);
+    eprintln!("3-D camera test: raw {raw}, subspace {sub}, 3-D camera {cam}, fallback {:?}", camera_fallback());
+    assert!(cam.is_finite() && cam < raw * 0.5, "3-D camera {cam} vs raw {raw}");
+    // the Field of View is read by the 3-D method only: the others render the same for any value
+    let (w, h) = (96, 64);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now: 0.5, key: 0x5B11, seq: (w as u32, h as u32), pic: parallax_shaky };
+    for method in [1u32, 2, 3] {
+        let mut e = inst("warp_stabilizer");
+        set(&mut e, "method", ParamValue::Choice(method));
+        let render = |e: &EffectInstance| {
+            clear_stabilizer_cache();
+            let mut st = env.render(0.5, 1.0);
+            crate::effects::apply(&mut st, e, &FxCtx { seconds: 0.5, env: Some(&env), ..cx() });
+            st
+        };
+        let a = render(&e);
+        setf(&mut e, "fov", 120.0);
+        assert_eq!(a.px, render(&e).px, "method {method} ignores Field of View");
+    }
+}
+
+#[test]
+fn camera_3d_method_falls_back_on_a_steady_clip_and_keeps_it_still() {
+    fn steady(x: f64, y: f64, _t: f64) -> [f32; 3] {
+        texture(x, y)
+    }
+    let (w, h) = (192, 128);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now: 0.5, key: 0x5B12, seq: (w as u32, h as u32), pic: steady };
+    let mut e = inst("warp_stabilizer");
+    set(&mut e, "method", ParamValue::Choice(4));
+    set(&mut e, "framing", ParamValue::Choice(0));
+    clear_stabilizer_cache();
+    let raw = env.render(0.5, 1.0);
+    let mut st = raw.clone();
+    crate::effects::apply(&mut st, &e, &FxCtx { seconds: 0.5, env: Some(&env), ..cx() });
+    let worst = (8..h - 8).flat_map(|y| (8..w - 8).map(move |x| (x, y))).map(|(x, y)| (raw.get(x, y)[0] - st.get(x, y)[0]).abs()).fold(0.0f32, f32::max);
+    assert!(worst < 0.02, "a steady shot moved by {worst}");
+    assert!(camera_fallback().is_some(), "no parallax: the Subspace Warp's smoothing is used");
+    assert!(st.px.iter().all(|v| v.is_finite()));
+}
+
+#[test]
+fn camera_path_file_round_trips_and_refuses_anything_else() {
+    use crate::camera_path::{CameraPath, Step};
+    let id = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+    let p = CameraPath {
+        rotations: vec![id; 3],
+        centers: vec![[0.0; 3], [0.1, 0.0, 0.2], [0.2, 0.1, 0.4]],
+        steps: vec![Step { ok: true, low_parallax: false, inliers: 40, scale: 1.0 }, Step { ok: false, low_parallax: true, inliers: 3, scale: 0.5 }],
+    };
+    let key = 0xABCDu64;
+    let b = subspace_warp::encode_camera(key, &p);
+    let back = subspace_warp::decode_camera(key, &b).expect("round trip");
+    assert_eq!((back.rotations, back.centers, back.steps), (p.rotations.clone(), p.centers.clone(), p.steps.clone()));
+    assert!(subspace_warp::decode_camera(key + 1, &b).is_none(), "another key");
+    for cut in [0, 7, 8, 15, 20, b.len() - 1] {
+        assert!(subspace_warp::decode_camera(key, &b[..cut]).is_none(), "truncated at {cut}");
+    }
+    let mut long = b.clone();
+    long.push(0);
+    assert!(subspace_warp::decode_camera(key, &long).is_none(), "trailing bytes");
+    let mut nan = b.clone();
+    nan[20..28].copy_from_slice(&f64::NAN.to_le_bytes());
+    assert!(subspace_warp::decode_camera(key, &nan).is_none(), "non-finite number");
+    let mut huge = b.clone();
+    huge[16..20].copy_from_slice(&u32::MAX.to_le_bytes());
+    assert!(subspace_warp::decode_camera(key, &huge).is_none(), "absurd frame count");
+    let mut flag = b;
+    let last_flags = flag.len() - 14;
+    flag[last_flags] = 7;
+    assert!(subspace_warp::decode_camera(key, &flag).is_none(), "bad flag byte");
+}
+
+/// A camera that shakes sideways in front of two walls at different depths (the near one moves
+/// three times as far as the far one): a scene a single homography cannot follow, with a real
+/// translation parallax for the 3-D path.
+fn two_walls_shaky(x: f64, y: f64, t: f64) -> [f32; 3] {
+    let f = (t * 24.0).round() as i64;
+    let r = |i: i64| hash01(f, i, 0, 9) as f64 - 0.5;
+    if x < 96.0 { texture(x + r(0) * 18.0, y + r(1) * 18.0) } else { texture(x + r(0) * 6.0 + 400.0, y + r(1) * 6.0 + 400.0) }
+}
+
+#[test]
+fn camera_3d_method_uses_the_3d_path_on_a_clip_with_translation_parallax() {
+    let (raw, sub) = stabilise_frames(3, two_walls_shaky, 0x5B20);
+    let (_, cam) = stabilise_frames(4, two_walls_shaky, 0x5B20);
+    // measured: raw 0.147, subspace 0.067, 3-D camera 0.109. On this rendered clip the 3-D path is
+    // used (no fallback) and still stabilises, but does not beat the Subspace Warp: the seam between
+    // the walls is fixed on screen, which no camera model explains. The pair-level gain is in
+    // `camera_warp`'s tests; real footage is an R1.15 row.
+    assert!(camera_fallback().is_none(), "the 3-D path is used");
+    assert!(cam < raw * 0.85, "3-D camera {cam} vs raw {raw} (subspace {sub})");
+}
+
+#[test]
+fn camera_path_is_stored_once_reused_and_healed_when_the_file_is_damaged() {
+    let (w, h) = (192, 128);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now: 0.25, key: 0x5B30, seq: (w as u32, h as u32), pic: two_walls_shaky };
+    let dir = Scratch::new("camera");
+    clear_stabilizer_cache();
+    let (tr, _) = subspace_warp::trajectories_in(&env, 0.25, false, Some(&dir.0)).expect("trajectories");
+    let cam = |d: Option<&std::path::Path>| subspace_warp::camera_path_in(&env, &tr, 50.0, false, false, d).expect("camera path");
+    let first = cam(Some(&dir.0));
+    let camera_files =
+        || dir.files().into_iter().filter(|f| f.file_name().is_some_and(|n| n.to_string_lossy().starts_with("stabilizer-camera-"))).collect::<Vec<_>>();
+    assert_eq!(camera_files().len(), 1, "one camera file: {:?}", dir.files());
+    // a fresh run reads the stored path back exactly; another field of view is another file
+    clear_stabilizer_cache();
+    let again = cam(Some(&dir.0));
+    assert_eq!((&again.rotations, &again.centers, &again.steps), (&first.rotations, &first.centers, &first.steps));
+    let other = subspace_warp::camera_path_in(&env, &tr, 70.0, false, false, Some(&dir.0)).expect("another field of view");
+    assert_eq!(other.rotations.len(), first.rotations.len());
+    assert_eq!(camera_files().len(), 2);
+    // a damaged file is re-estimated and healed
+    let file = camera_files().remove(0);
+    let good = std::fs::read(&file).unwrap();
+    std::fs::write(&file, &good[..good.len() - 3]).unwrap();
+    clear_stabilizer_cache();
+    let healed = cam(Some(&dir.0)).clone();
+    assert_eq!(healed.rotations.len(), first.rotations.len());
+    assert!(std::fs::read(&file).unwrap().len() >= good.len() - 3);
+    // without a folder nothing is written
+    clear_stabilizer_cache();
+    let none = Scratch::new("camera-none");
+    let _ = cam(None);
+    assert!(none.files().is_empty());
+}
+
+#[test]
+fn camera_3d_plan_time_is_measured_on_a_300_frame_clip() {
+    let (w, h) = (192, 128);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 12.0, now: 6.0, key: 0x5B40, seq: (w as u32, h as u32), pic: two_walls_shaky };
+    let mut e = inst("warp_stabilizer");
+    let mut time = |method: u32| {
+        set(&mut e, "method", ParamValue::Choice(method));
+        clear_stabilizer_cache();
+        let mut st = env.render(6.0, 1.0);
+        crate::effects::apply(&mut st, &e, &FxCtx { seconds: 6.0, env: Some(&env), ..cx() }); // warms the analysis
+        let t = std::time::Instant::now();
+        // the plan (smoothing, meshes) is what a method adds on top of the shared analysis
+        subspace_warp::drop_plans();
+        let mut st = env.render(6.0, 1.0);
+        crate::effects::apply(&mut st, &e, &FxCtx { seconds: 6.0, env: Some(&env), ..cx() });
+        t.elapsed().as_secs_f64()
+    };
+    let (sub, cam) = (time(3), time(4));
+    // the camera path is estimated once per clip and setting, then kept (memory and disk)
+    let (tr, _) = subspace_warp::trajectories_in(&env, 6.0, false, None).expect("trajectories");
+    let t = std::time::Instant::now();
+    let path = crate::camera_path::estimate(&tr, 50.0, &|| false).expect("path");
+    let est = t.elapsed().as_secs_f64();
+    eprintln!(
+        "S7e: 288 frames at 192x128: first plan+frame subspace {sub:.3} s, 3-D camera {cam:.3} s (path already estimated); camera path estimate {est:.3} s for {} frames",
+        path.rotations.len()
+    );
+    assert!(sub.is_finite() && cam.is_finite() && est.is_finite());
 }

@@ -50,8 +50,12 @@ from .model import (
     DUB_ORIGINAL,
     DEFAULT_ZONE,
     FIT_MODES,
+    MAX_STICKER_TEXT,
     MAX_VARIANTS,
+    REVEAL_PRESETS,
     SPLIT_LAYOUTS,
+    STICKER_PLACES,
+    STICKER_STYLES,
     STEP_LABELS,
     SUGGEST_LENGTHS,
     SUGGEST_REASONS,
@@ -65,6 +69,8 @@ from .model import (
     apply_suggestion_request,
     caption_text_request,
     captions_request,
+    reveal_request,
+    sticker_request,
     clip_at,
     dub_request,
     face_model_plan,
@@ -360,7 +366,55 @@ class QuickClipWindow(QWidget):
         v.addWidget(self.caption_list, 1)
         v.addWidget(self.caption_text)
         v.addWidget(self.caption_apply_button)
+        v.addWidget(self._reveal_box(page))
         return page
+
+    def _reveal_box(self, page: QWidget) -> QWidget:
+        """Reveals and stickers (F2): the texts appear on the beat; a sticker is a short text on a
+        badge at the playhead. Both stay ordinary, editable text layers."""
+        box = QWidget(page)
+        box.setObjectName("quickClip.revealBox")
+        self.reveal_preset = QComboBox(box)
+        self.reveal_preset.setObjectName("quickClip.revealPreset")
+        for preset, label in REVEAL_PRESETS.items():
+            self.reveal_preset.addItem(tr(label), preset)
+        self.reveal_on_beat = QCheckBox(tr("Start on the beat"), box)
+        self.reveal_on_beat.setObjectName("quickClip.revealOnBeat")
+        self.reveal_on_beat.setChecked(True)
+        self.reveal_button = self._button("quickClip.reveal", tr("Reveal Texts"), self.reveal_texts)
+        self.sticker_text = QLineEdit(box)
+        self.sticker_text.setObjectName("quickClip.stickerText")
+        self.sticker_text.setMaxLength(MAX_STICKER_TEXT)
+        self.sticker_text.setPlaceholderText(tr("Sticker text, e.g. NEW!"))
+        self.sticker_text.textChanged.connect(lambda _t: self._update_buttons())
+        self.sticker_style = QComboBox(box)
+        self.sticker_style.setObjectName("quickClip.stickerStyle")
+        for style, label in STICKER_STYLES.items():
+            self.sticker_style.addItem(tr(label), style)
+        self.sticker_place = QComboBox(box)
+        self.sticker_place.setObjectName("quickClip.stickerPlace")
+        for place, label in STICKER_PLACES.items():
+            self.sticker_place.addItem(tr(label), place)
+        self.sticker_button = self._button("quickClip.sticker", tr("Add Sticker"), self.add_sticker)
+        self.reveal_status = QLabel(box)
+        self.reveal_status.setObjectName("quickClip.revealStatus")
+        self.reveal_status.setWordWrap(True)
+        v = QVBoxLayout(box)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.addWidget(QLabel(tr("Reveals and Stickers"), box))
+        row = QHBoxLayout()
+        row.addWidget(self.reveal_preset, 1)
+        row.addWidget(self.reveal_on_beat)
+        v.addLayout(row)
+        v.addWidget(self.reveal_button)
+        row = QHBoxLayout()
+        row.addWidget(self.sticker_text, 1)
+        row.addWidget(self.sticker_style)
+        row.addWidget(self.sticker_place)
+        v.addLayout(row)
+        v.addWidget(self.sticker_button)
+        v.addWidget(self.reveal_status)
+        return box
 
     def _audio_page(self) -> QWidget:
         """Narration and Fit-to-Clip (F4): add a narration, pick one, fit it to the clip under it."""
@@ -677,6 +731,8 @@ class QuickClipWindow(QWidget):
         self.make_captions_button.setEnabled(self.state.sequence is not None and not self._transcribing)
         self.caption_apply_button.setEnabled(self.chosen_caption() is not None and not self._transcribing)
         self.suggest_button.setEnabled(self.state.sequence is not None and not self._transcribing)
+        self.reveal_button.setEnabled(self.state.sequence is not None)
+        self.sticker_button.setEnabled(self.state.sequence is not None and bool(self.sticker_text.text().strip()))
         self.variant_add_button.setEnabled(
             self.state.sequence is not None and self.variant_table.rowCount() < MAX_VARIANTS
         )
@@ -1067,6 +1123,38 @@ class QuickClipWindow(QWidget):
         request = caption_text_request(c, self.caption_text.toPlainText()) if c is not None else None
         if request is not None:
             self.run(*request)
+
+    # ----- reveals and stickers (F2) -----
+    def reveal_texts(self) -> None:
+        command, params = reveal_request(str(self.reveal_preset.currentData() or ""), self.reveal_on_beat.isChecked())
+
+        def done(result: Any, _b: bytes | None) -> None:
+            revealed = result.get("revealed") if isinstance(result, dict) else None
+            clips = revealed.get("clips") if isinstance(revealed, dict) else None
+            count = len(clips) if isinstance(clips, list) else 0
+            text = fmt("{count} texts revealed", count=count)
+            note = revealed.get("beatsNote") if isinstance(revealed, dict) else None
+            if isinstance(note, str) and note:
+                text += "\n" + note
+            self.reveal_status.setText(text)
+            self._done(command, result)
+
+        def failed(message: str) -> None:
+            self.reveal_status.setText(str(message))
+            self._failed(message)
+
+        self.engine.execute(command, params, on_reply=done, on_error=failed)
+
+    def add_sticker(self) -> None:
+        request = sticker_request(
+            self.sticker_text.text(),
+            str(self.sticker_style.currentData() or ""),
+            str(self.sticker_place.currentData() or ""),
+        )
+        if request is None:
+            return
+        self.reveal_status.setText("")
+        self.run(*request)
 
     # ----- clip suggestions (F3) -----
     def chosen_suggestion(self) -> Suggestion | None:

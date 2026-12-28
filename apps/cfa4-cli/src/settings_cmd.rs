@@ -105,6 +105,11 @@ pub fn usb_cameras() -> Value {
     serde_json::to_value(cfa4_route::usb::usb_cameras(Path::new("/"))).unwrap_or_else(|e| json!({"devices": [], "notes": [e.to_string()]}))
 }
 
+/// The pen tablets and pen displays (`devices.tablets`, CFA4-DIGITAL-DRAWING-001 D2).
+pub fn tablets() -> Value {
+    serde_json::to_value(cfa4_route::tablets::tablets(Path::new("/"))).unwrap_or_else(|e| json!({"devices": [], "notes": [e.to_string()]}))
+}
+
 /// The machine's memory, swap, zram and cgroup limit (`hardware.memory`, CFA4-SETTINGS-HW-008 N).
 pub fn memory() -> Value {
     serde_json::to_value(cfa4_route::memory::memory(Path::new("/"))).unwrap_or_else(|e| json!({"zram": [], "notes": [e.to_string()]}))

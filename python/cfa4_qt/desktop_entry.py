@@ -23,6 +23,7 @@ import os
 import shutil
 import sys
 from pathlib import Path
+from typing import TextIO
 
 from .branding import ASSETS, ICON_NAME, ICON_SIZES, icon_file
 
@@ -92,7 +93,7 @@ def entry_text(exec_value: str) -> str:
     )
 
 
-def install(out=sys.stdout) -> bool:
+def install(out: TextIO = sys.stdout) -> bool:
     """Install the user-level entry and icons. Returns whether the shell now has an entry."""
     if os.environ.get("APPIMAGE") or os.environ.get("FLATPAK_ID"):
         print("cfa4-qt: packaged run (AppImage/Flatpak): its own desktop entry is used", file=out)

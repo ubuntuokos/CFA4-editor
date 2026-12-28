@@ -1,6 +1,6 @@
 # DeckLink I/O: licenc, telepítés, tesztkörnyezet
 
-**Terv:** [CFA4-DECKLINK-001 FINAL 1.0](plans/CFA4-DECKLINK-001-FINAL-1.0.md), F0.2 és F0.7. **Állapot:** F0.2 és F0.7 kész.
+**Terv:** [CFA4-DECKLINK-001 FINAL 1.0](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DECKLINK-001-FINAL-1.0.md), F0.2 és F0.7. **Állapot:** F0.2 és F0.7 kész.
 **Jelölés:** *Ellenőrizve* = nyilvános forrásból megnéztem; *Ellenőrizendő* = a referenciagépen vagy a Blackmagic hivatalos anyagából kell megerősíteni, addig nem épül rá döntés.
 
 ## 1. Licenc és telepítés (F0.2)

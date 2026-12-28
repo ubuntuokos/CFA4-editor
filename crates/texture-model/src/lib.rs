@@ -12,8 +12,9 @@
 //! validates every rule in [`validate`]. Nothing here panics on hostile input, allocates by an
 //! input-derived number or recurses without a bound (never-crash rules, R2.4).
 //!
-//! Version 1 manifests (one payload for the whole set) are migrated to version 2. The JSON Schema of version 2 is
-//! `schema/texture-manifest-2.schema.json` (version 1: `texture-manifest-1.schema.json`, kept); the Rust validation is
+//! Version 1 manifests (one payload for the whole set) are migrated to version 2, version 2 to version 3 (P4-M1: a
+//! fallback per source, payload roles; no data changes). The JSON Schema of version 3 is
+//! `schema/texture-manifest-3.schema.json` (versions 1 and 2 are kept); the Rust validation is
 //! the normative check and `tests/examples/` holds one valid and one invalid sample per rule.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
@@ -30,12 +31,12 @@ pub use error::{Error, Violation, ViolationCode};
 pub use migrate::migrate_to_current;
 pub use types::{
     AlphaMode, BackendKind, ChannelBinding, ChannelMetrics, ChannelSemantic, ColorSpace, DecodeMode, Dimensions, FallbackFormat, FallbackVariant, Manifest,
-    MipMode, MipPolicy, NormalConvention, ParamValue, Provenance, QualityMetrics, RuntimeRequirements, SourceAsset, TexturePayload,
+    MipMode, MipPolicy, NormalConvention, ParamValue, PayloadRole, Provenance, QualityMetrics, RuntimeRequirements, SourceAsset, TexturePayload,
 };
 pub use validate::{is_safe_relative_uri, is_sha256_hex, validate};
 
 /// Schema version this crate writes and fully understands.
-pub const SCHEMA_VERSION: u32 = 2;
+pub const SCHEMA_VERSION: u32 = 3;
 /// Largest manifest accepted from the outside, in bytes.
 pub const MAX_MANIFEST_BYTES: usize = 1024 * 1024;
 /// Largest width or height of a material set.

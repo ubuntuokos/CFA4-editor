@@ -14,7 +14,8 @@ use cfa4_tts_text::{Chunk, Lang, Lexicon, Overrides};
 
 use crate::catalog;
 use crate::kokoro::{KOKORO_RATE, Kokoro, VoicePack};
-use crate::{Audio, MAX_SECONDS, Params, TtsError, Voice, VoiceInfo, check_text};
+use crate::timing::{self, Spoken};
+use crate::{Audio, MAX_SECONDS, Params, TtsError, Voice, VoiceInfo, check_text, script};
 
 /// Silence between sentences, ms.
 const SENTENCE_GAP_MS: u32 = 120;
@@ -73,12 +74,16 @@ impl Voice for NeuralVoice {
     fn synthesize(&self, text: &str, params: &Params) -> Result<Audio, TtsError> {
         check_text(text)?;
         params.check()?;
-        let chunks = cfa4_tts_text::phonemize(text, Lang::EnUs, &self.lexicon, &Overrides::default()).map_err(|e| TtsError::Invalid(e.to_string()))?;
+        // cue markers are silent (check_text has validated them)
+        let (text, cue_marks) = script::strip_cues(text).map_err(TtsError::Invalid)?;
+        let text = text.as_str();
+        let chunks = cfa4_tts_text::phonemize_spans(text, Lang::EnUs, &self.lexicon, &Overrides::default()).map_err(|e| TtsError::Invalid(e.to_string()))?;
         let rate = KOKORO_RATE;
         let max = (MAX_SECONDS * f64::from(rate)) as usize;
         let mut out: Vec<f32> = Vec::new();
         let mut spoke = false;
-        for (i, c) in chunks.iter().enumerate() {
+        let mut spoken = Vec::new();
+        for (i, (c, words)) in chunks.iter().enumerate() {
             match c {
                 Chunk::Pause { millis } => {
                     let n = (u64::from(*millis) * u64::from(rate) / 1000) as usize;
@@ -91,8 +96,13 @@ impl Voice for NeuralVoice {
                     if spoke {
                         out.resize(out.len().saturating_add((SENTENCE_GAP_MS * rate / 1000) as usize), 0.0);
                     }
-                    let s = self.model.speak(p, &self.pack, params.pace, i as u64 + 1)?;
-                    out.extend_from_slice(&s);
+                    let s = self.model.speak_timed(p, &self.pack, params.pace, i as u64 + 1)?;
+                    let base = out.len();
+                    spoken.extend(words.iter().map(|w| {
+                        let r = self.model.span(p, &s, w.chars.clone());
+                        Spoken { source: w.source.clone(), samples: base + r.start..base + r.end }
+                    }));
+                    out.extend_from_slice(&s.samples);
                     spoke = true;
                 }
             }
@@ -112,7 +122,10 @@ impl Voice for NeuralVoice {
             let g = 0.98 / peak;
             out.iter_mut().for_each(|x| *x *= g);
         }
-        Ok(Audio { samples: out, sample_rate: rate })
+        let mut words = timing::align(text, &spoken);
+        timing::snap_to_sound(&mut words, &out, rate);
+        let cues = timing::place_cues(text, &cue_marks, &words, out.len());
+        Ok(Audio { samples: out, sample_rate: rate, words, cues })
     }
 }
 
