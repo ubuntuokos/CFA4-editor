@@ -746,3 +746,57 @@ fn smpte_tt_imports_and_exports_through_the_caption_commands() {
     assert!(list["tracks"][0]["captions"][0]["text"].as_str().unwrap().contains("HI"), "{list}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// F3.3: named styles are listed with their values and edited through commands only: add, edit
+/// and rename (cues follow), delete (cues fall back); each is revision-guarded and undoable.
+#[test]
+fn named_styles_are_added_edited_renamed_and_deleted() {
+    let dir = std::env::temp_dir().join(format!("fc-nstyle-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src = dir.join("ns.ass");
+    let text = "[Script Info]\nPlayResX: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,40,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,10,10,30,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:02.50,Default,,0,0,0,,Hello\n";
+    std::fs::write(&src, text).unwrap();
+    let mut s = demo();
+    s.execute("file.import", json!({"paths": [src.to_string_lossy()]})).unwrap();
+    let list = s.execute("captions.list", json!({})).unwrap();
+    let cue = list["tracks"][0]["captions"][0]["id"].as_u64().unwrap();
+    assert_eq!(list["tracks"][0]["namedStyles"][0]["name"], "Default");
+    assert_eq!(list["tracks"][0]["namedStyles"][0]["font"], "Arial");
+    let rev = list["tracks"][0]["revision"].as_u64().unwrap();
+
+    s.execute(
+        "captions.addStyle",
+        json!({"name": "Sign", "from": "Default", "size": 30, "color": "#ff0000", "align": "left", "anchor": "top", "expectedRevision": rev}),
+    )
+    .unwrap();
+    let ns = s.execute("captions.list", json!({})).unwrap()["tracks"][0]["namedStyles"].clone();
+    assert_eq!(
+        (ns[1]["name"].as_str(), ns[1]["size"].as_f64(), ns[1]["color"].as_str(), ns[1]["align"].as_str()),
+        (Some("Sign"), Some(30.0), Some("#ff0000ff"), Some("left"))
+    );
+    assert_eq!(ns[1]["font"], "Arial", "copied from Default");
+    assert!(s.execute("captions.addStyle", json!({"name": "Sign"})).is_err(), "duplicate");
+    assert!(s.execute("captions.addStyle", json!({"name": "a,b"})).is_err(), "comma");
+    assert!(s.execute("captions.addStyle", json!({"name": "X", "from": "Nope"})).is_err());
+    assert!(s.execute("captions.addStyle", json!({"name": "Y", "align": "sideways"})).is_err());
+    // a stale revision is refused
+    let err = s.execute("captions.addStyle", json!({"name": "Z", "expectedRevision": rev})).unwrap_err();
+    assert!(err.to_string().starts_with("CONFLICT_STALE_REVISION"));
+
+    s.execute("captions.setCue", json!({"caption": cue, "style": "Sign"})).unwrap();
+    s.execute("captions.setNamedStyle", json!({"name": "Sign", "rename": "Top", "size": 22, "outline": 3})).unwrap();
+    let l = s.execute("captions.list", json!({})).unwrap();
+    assert_eq!(l["tracks"][0]["captions"][0]["style"], "Top", "the cue follows the rename");
+    assert_eq!((l["tracks"][0]["namedStyles"][1]["size"].as_f64(), l["tracks"][0]["namedStyles"][1]["outline"].as_f64()), (Some(22.0), Some(3.0)));
+    assert!(s.execute("captions.setNamedStyle", json!({"name": "Nope", "size": 10})).is_err());
+    assert!(s.execute("captions.setNamedStyle", json!({"name": "Top", "rename": "Default"})).is_err());
+
+    let r = s.execute("captions.deleteStyle", json!({"name": "Top"})).unwrap();
+    assert_eq!(r["reassigned"], 1);
+    let l = s.execute("captions.list", json!({})).unwrap();
+    assert!(l["tracks"][0]["captions"][0]["style"].is_null());
+    assert_eq!(l["tracks"][0]["styles"], json!(["Default"]));
+    s.execute("edit.undo", json!({})).unwrap();
+    let l = s.execute("captions.list", json!({})).unwrap();
+    assert_eq!(l["tracks"][0]["captions"][0]["style"], "Top", "undo restores the style and the cue's reference");
+}

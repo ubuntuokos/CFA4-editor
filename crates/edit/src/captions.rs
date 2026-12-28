@@ -5,7 +5,7 @@
 //! whole edit. Locked caption tracks refuse edits. Sync-locked caption tracks follow insert and
 //! extract edits on the media tracks (see [`crate::insert`] / [`crate::extract`]).
 
-use cfa4_project::{Caption, CaptionTrack, ClipId, Sequence, TrackId};
+use cfa4_project::{Caption, CaptionStyle, CaptionTrack, ClipId, MAX_NAMED_STYLES, NamedStyle, Sequence, TrackId};
 use cfa4_time::{Tick, TimeRange};
 
 use crate::{Edge, EditCtx, EditError, Result};
@@ -201,6 +201,75 @@ pub fn set_caption_meta(seq: &mut Sequence, id: ClipId, meta: &CueMeta) -> Resul
         c.ext.edit_lock = e;
     }
     Ok(())
+}
+
+/// Longest accepted named-style name, in characters.
+pub const MAX_STYLE_NAME: usize = 128;
+
+/// A style name ASS can carry: not empty, bounded, no control characters and no comma (ASS lines
+/// are comma separated).
+fn check_style_name(name: &str) -> Result<()> {
+    if name.trim().is_empty() || name.trim() != name {
+        return Err(EditError::Other("style name must not be empty or padded with spaces".into()));
+    }
+    if name.chars().count() > MAX_STYLE_NAME || name.chars().any(|c| c.is_control() || c == ',') {
+        return Err(EditError::Other("style name is too long or has a comma or control character".into()));
+    }
+    Ok(())
+}
+
+/// Add a named style to a track. The name must be new.
+pub fn add_named_style(seq: &mut Sequence, track: TrackId, name: &str, style: CaptionStyle) -> Result<()> {
+    check_style_name(name)?;
+    let tr = track_mut(seq, track)?;
+    if tr.styles.iter().any(|s| s.name == name) {
+        return Err(EditError::Other(format!("a style named `{name}` already exists")));
+    }
+    if tr.styles.len() >= MAX_NAMED_STYLES {
+        return Err(EditError::Other("too many named styles".into()));
+    }
+    tr.styles.push(NamedStyle { name: name.to_string(), style });
+    Ok(())
+}
+
+/// Replace a named style's values and optionally rename it; cues that use it follow the new name
+/// (an edit-locked cue keeps its content, only the reference moves with the name).
+pub fn replace_named_style(seq: &mut Sequence, track: TrackId, name: &str, new_name: Option<&str>, style: CaptionStyle) -> Result<()> {
+    let tr = track_mut(seq, track)?;
+    let i = tr.styles.iter().position(|s| s.name == name).ok_or_else(|| EditError::Other(format!("no style named `{name}` on this track")))?;
+    if let Some(n) = new_name.filter(|n| *n != name) {
+        check_style_name(n)?;
+        if tr.styles.iter().any(|s| s.name == n) {
+            return Err(EditError::Other(format!("a style named `{n}` already exists")));
+        }
+        for c in &mut tr.captions {
+            if c.ext.style_name.as_deref() == Some(name) {
+                c.ext.style_name = Some(n.to_string());
+            }
+        }
+        tr.styles[i].name = n.to_string();
+    }
+    tr.styles[i].style = style;
+    Ok(())
+}
+
+/// Delete a named style. Cues that used it fall back to the track style; the call is refused when
+/// an edit-locked cue uses it. Returns how many cues were reassigned.
+pub fn delete_named_style(seq: &mut Sequence, track: TrackId, name: &str) -> Result<usize> {
+    let tr = track_mut(seq, track)?;
+    let i = tr.styles.iter().position(|s| s.name == name).ok_or_else(|| EditError::Other(format!("no style named `{name}` on this track")))?;
+    if tr.captions.iter().any(|c| c.ext.edit_lock && c.ext.style_name.as_deref() == Some(name)) {
+        return Err(EditError::Other("an edit-locked caption uses this style".into()));
+    }
+    let mut n = 0;
+    for c in &mut tr.captions {
+        if c.ext.style_name.as_deref() == Some(name) {
+            c.ext.style_name = None;
+            n += 1;
+        }
+    }
+    tr.styles.remove(i);
+    Ok(n)
 }
 
 /// Set a caption's in and out points directly (Captions panel timecode fields).
@@ -492,6 +561,37 @@ mod tests {
         // not adjacent
         let (mut seq, _) = seq_with(&[(0, 10, "a"), (20, 10, "b"), (40, 10, "c")]);
         assert!(merge_captions(&mut seq, &[ClipId(1000), ClipId(1002)]).is_err());
+    }
+
+    /// F3.3: named styles are added, renamed (cues follow), replaced and deleted (cues fall back).
+    #[test]
+    fn named_styles_add_rename_delete() {
+        let (mut seq, tid) = seq_with(&[(0, 10, "a"), (20, 10, "b")]);
+        let top = CaptionStyle { size: 30.0, ..Default::default() };
+        add_named_style(&mut seq, tid, "Top", top.clone()).unwrap();
+        assert!(add_named_style(&mut seq, tid, "Top", top.clone()).is_err(), "duplicate");
+        for bad in ["", " x", "a,b", "a\nb"] {
+            assert!(add_named_style(&mut seq, tid, bad, top.clone()).is_err(), "{bad:?}");
+        }
+        set_caption_meta(&mut seq, ClipId(1000), &CueMeta { style: Some(Some("Top".into())), ..Default::default() }).unwrap();
+        set_caption_meta(&mut seq, ClipId(1001), &CueMeta { style: Some(Some("Top".into())), edit_lock: Some(true), ..Default::default() }).unwrap();
+        add_named_style(&mut seq, tid, "Sign", top.clone()).unwrap();
+        assert!(replace_named_style(&mut seq, tid, "Top", Some("Sign"), top.clone()).is_err(), "rename onto an existing name");
+        replace_named_style(&mut seq, tid, "Top", Some("Up"), CaptionStyle { size: 44.0, ..Default::default() }).unwrap();
+        let t = seq.caption_track(tid).unwrap();
+        assert_eq!(t.styles[0].name, "Up");
+        assert_eq!(t.styles[0].style.size, 44.0);
+        assert!(t.captions.iter().all(|c| c.ext.style_name.as_deref() == Some("Up")), "locked cue follows the rename too");
+        assert!(t.check_model().is_ok());
+        assert!(replace_named_style(&mut seq, tid, "Nope", None, top.clone()).is_err());
+        assert!(delete_named_style(&mut seq, tid, "Up").is_err(), "a locked cue uses it");
+        set_caption_meta(&mut seq, ClipId(1001), &CueMeta { edit_lock: Some(false), ..Default::default() }).unwrap();
+        assert_eq!(delete_named_style(&mut seq, tid, "Up").unwrap(), 2);
+        let t = seq.caption_track(tid).unwrap();
+        assert!(t.captions.iter().all(|c| c.ext.style_name.is_none()) && t.styles.len() == 1);
+        assert!(t.check_model().is_ok());
+        seq.caption_track_mut(tid).unwrap().locked = true;
+        assert!(add_named_style(&mut seq, tid, "X", top).is_err(), "locked track");
     }
 
     #[test]

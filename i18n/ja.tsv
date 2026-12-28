@@ -7038,3 +7038,7 @@
 	Get Camera	カメラを取得
 	Set Camera	カメラを設定
 	Delete Camera	カメラを削除
+	Caption styles	字幕スタイル
+	Line spacing	行間
+	Margin	マージン
+	Outline	輪郭

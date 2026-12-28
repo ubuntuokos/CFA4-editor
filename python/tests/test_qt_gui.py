@@ -11273,6 +11273,37 @@ def test_text_panel(app, tmp_path: Path):
         assert wait_until(app, lambda: captions()[0].get("editLock") is True, 10_000), captions()
         table.item(0, 8).setCheckState(QtCore.Qt.CheckState.Unchecked)
         assert wait_until(app, lambda: captions()[0].get("editLock") is False, 10_000), captions()
+        # F3.3: the style editor window adds, edits, renames, applies and deletes named styles
+        def styles() -> list[dict]:
+            return tp.captions.track().get("namedStyles") or []
+
+        tp.captions.styles.click()
+        sd = tp.captions.styles_dialog
+        assert sd is not None and sd.isVisible()
+        sd.add.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Style"], 10_000), styles()
+        assert wait_until(app, lambda: sd.listing.count() == 1 and sd.size_box.isEnabled(), 10_000)
+        sd.size_box.setValue(31.5)
+        assert wait_until(app, lambda: styles()[0].get("size") == 31.5, 10_000), styles()
+        sd.margin.setValue(12)
+        assert wait_until(app, lambda: abs(styles()[0].get("margin") - 0.12) < 1e-6, 10_000), styles()
+        sd.align.setCurrentIndex(0)
+        sd.align.activated.emit(0)
+        assert wait_until(app, lambda: styles()[0].get("align") == "left", 10_000), styles()
+        sd.name.setText("Sign")
+        sd.name.editingFinished.emit()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign"], 10_000), styles()
+        table.selectRow(0)
+        assert wait_until(app, lambda: sd.assign.isEnabled(), 10_000)
+        sd.assign.click()
+        assert wait_until(app, lambda: captions()[0].get("style") == "Sign" and table.item(0, 5).text() == "Sign", 10_000), captions()
+        sd.duplicate.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign", "Sign 2"], 10_000), styles()
+        assert styles()[1].get("size") == 31.5, "a copy keeps the values"
+        sd.listing.setCurrentRow(0)
+        sd.delete.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign 2"] and captions()[0].get("style") is None, 10_000), styles()
+        sd.close()
         tp.captions.search.setText("nothing like it")
         assert tp.captions.table.rowCount() == 0 and tp.captions.note.text() == "No matching captions."
         tp.captions.search.clear()

@@ -1,0 +1,6 @@
+# Required interface strings of SUBTITLE-STUDIO-PLAN-001 F3.3 (caption style editor).
+# One American-English source string per line; every key needs an entry in all 32 full catalogs.
+Caption styles
+Line spacing
+Margin
+Outline
