@@ -4,9 +4,12 @@
 export PATH := /usr/lib/rust-1.97/bin:$(PATH)
 export CARGO_HOME := $(CURDIR)/debian/cargo-home
 export CARGO_TARGET_DIR := $(CURDIR)/target
+# CFA4's own FFmpeg (package cfa4-ffmpeg): Ubuntu 26.04's is older than CFA4_FFMPEG_MIN_VERSION.
+include packaging/ffmpeg-version.env
+FFMPEG_LIB := /opt/cfa4/ffmpeg-$(CFA4_FFMPEG_VERSION)/lib
+export PKG_CONFIG_PATH := $(FFMPEG_LIB)/pkgconfig
 
-# No cfa4-cli/ffmpeg: Ubuntu 26.04 has an older FFmpeg than CFA4_FFMPEG_MIN_VERSION (T2).
-FEATURES := cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
+FEATURES := cfa4-cli/ffmpeg,cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
 
 %:
 	dh $@
@@ -29,6 +32,9 @@ override_dh_auto_build:
 	cargo build --release --offline --locked -p cfa4-system-helper
 
 override_dh_auto_test:
+
+override_dh_shlibdeps:
+	dh_shlibdeps -l$(FFMPEG_LIB)
 
 override_dh_auto_install:
 	CFA4_PACKAGE_FEATURES="$(FEATURES)" bash debian/stage.sh $(CURDIR) $(CURDIR)/debian/cfa4

@@ -1,0 +1,26 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: FFmpeg
+Source: https://ffmpeg.org/releases/
+
+Files: *
+Copyright: the FFmpeg developers
+License: GPL-3+
+Comment: FFmpeg's LGPL, BSD and MIT parts keep their file headers; built as GPL-3
+ (--enable-gpl --enable-version3). See LICENSE.md in the source.
+
+Files: amf/*
+Copyright: Advanced Micro Devices, Inc.
+License: Expat
+Comment: headers only; the full text is amf/LICENSE.txt, shipped as AMF-LICENSE.txt.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify it under
+ the terms of the GNU General Public License as published by the Free Software
+ Foundation, either version 3 of the License, or (at your option) any later
+ version.
+ .
+ On Debian and Ubuntu systems the full text is in
+ /usr/share/common-licenses/GPL-3.
+
+License: Expat
+ See amf/LICENSE.txt.
