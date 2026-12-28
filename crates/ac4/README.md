@@ -2,7 +2,7 @@
 
 Pure-Rust (no `unsafe`) decoder for **Dolby AC-4** (ETSI TS 103 190), first stage. An L0 crate: it
 depends only on `cfa4-bitstream` and `thiserror`. Codec backlog item CB-30.1
-([plan](../../docs/plans/CODEC-BACKLOG-PLAN-2026-10-27.md)). Library only: the media source does not
+([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CODEC-BACKLOG-PLAN-2026-10-27.md)). Library only: the media source does not
 open AC-4 streams yet.
 
 ## Source

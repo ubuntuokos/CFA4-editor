@@ -22,7 +22,7 @@ def test_check_reports_defects() -> None:
     graph = sg.load()
     base = dict(sg.requirements(graph)[0])
     broken = {
-        "scope_plans": ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"],
+        "scope_plans": ["docs/plans/README.md"],
         "requirement": [
             {**base, "anchor": "no such anchor text"},
             {**base, "modules": ["crates/nope"], "rules": ["CFA4-RULE-999"], "issues": [0]},

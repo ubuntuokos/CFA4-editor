@@ -786,7 +786,10 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Spectrogram"], d["Production Board"])
         win.tabifyDockWidget(d["Production Board"], d["Object View"])
         win.tabifyDockWidget(d["Object View"], d["Review Notes"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Review Notes"], d["Creative Projects"])
+        win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
+        win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -3532,7 +3535,7 @@ class MainWindow(QMainWindow):
                     row.eyedropper.setChecked(False)
         self.monitor.overlay.arm_eyedropper(target)
 
-    def import_cdl(self, path: str, clip: int) -> None:
+    def import_cdl(self, path: str, clip: Any) -> None:
         """``cdl.import``; a file with several corrections asks which one."""
 
         def read(result: Any, _b: bytes | None) -> None:

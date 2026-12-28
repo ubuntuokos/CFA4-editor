@@ -1,7 +1,7 @@
 # cfa4-afd
 
 SMPTE ST 2016-1 Active Format Description (AFD) and Bar Data, CFA4-SMPTE-GAP-002 SZ-D
-([plan](../../docs/plans/CFA4-SMPTE-GAP-002.md), chapter B). Pure Rust, no I/O, no dependencies
+([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SMPTE-GAP-002.md), chapter B). Pure Rust, no I/O, no dependencies
 beyond `thiserror`.
 
 - `Afd`, `AfdCode`: the 4-bit code with the coded frame's aspect bit, the information byte

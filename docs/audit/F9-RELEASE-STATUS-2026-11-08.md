@@ -101,7 +101,7 @@ kipróbálta.
   orákulummal).
 
 ### `runtime_abi_dependencies`: OPEN
-- A 2026-10-25-i mérés ([F2-01](F2-01-RUNTIME-DEPS-2026-10-25.md)) óta nincs újabb.
+- A 2026-10-25-i mérés ([F2-01](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md)) óta nincs újabb.
 - Azóta új futásidejű függőségek jöttek: a Qt GUI a csomagban az Ubuntu PySide6-jával (#493),
   a PipeWire-őr (#505). Ezért a mérést a négy csomagon újra kell futtatni:
   `bash scripts/dev/audit-runtime-deps.sh --build`, a Flatpak-homokozóval együtt.

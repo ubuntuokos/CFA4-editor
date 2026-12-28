@@ -76,6 +76,13 @@ def test_a_missing_plan_file_fails_unless_the_project_is_still_to_be_merged(tmp_
     assert CHECK.check(root) == []
 
 
+
+def test_a_canonical_in_plans_project_needs_no_local_plan_file(tmp_path: Path) -> None:
+    """AGENTS.md R1.14d: a plan that lives only in CFA4-Plans may be missing here."""
+    row = "| `CFA4-C-001` | [CFA4-Plans](https://example.invalid/CFA4-C-001.md) | kanonikus-plans | – |\n"
+    assert CHECK.check(_repo(tmp_path, row)) == []
+    assert CHECK.check(_repo(tmp_path / "x", row.replace("kanonikus-plans", "fut"))) != []
+
 def test_unknown_state_and_unknown_project_fail(tmp_path: Path) -> None:
     row = "| `CFA4-A-001` | [CFA4-A-001.md](CFA4-A-001.md) | kész | – |\n"
     root = _repo(tmp_path, row, _pending("x.md", pid="CFA4-Z-001"), {"CFA4-A-001.md": "x", "x.md": "x"})
