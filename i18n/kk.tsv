@@ -6445,77 +6445,75 @@ export.summary	Low	төмен
 	Spectrogram	Спектрограмма
 	No audio to show	Көрсетілетін дыбыс жоқ
 	Sequence mix	Секвенция миксі
-	Create project	Create project
+	Create project	Жоба жасау
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Жобаны мақұлдау
+	Cancel execution	Орындаудан бас тарту
+	Kill Switch	Апаттық тоқтату
+	No creative project yet.	Әзірге шығармашылық жоба жоқ.
+	Project id	Жоба ID-і
+	Project id and title are required.	Жоба ID-і мен атауы қажет.
+	Waiting for approval	Мақұлдау күтілуде
+	Waiting for approval: {ids}	Мақұлдау күтілуде: {ids}
+	Active step: {id}	Белсенді қадам: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · орындау ортасы {runtime}
+	Manual	Қолмен
+	Hybrid	Гибридті
+	Proposal	Ұсыныс
+	No canvas yet.	Әзірге кенеп жоқ.
+	New payload	Жаңа мазмұн
+	Preview impact	Әсерді қарау
+	Apply to selected object	Таңдалған нысанға қолдану
+	Restore version	Нұсқаны қалпына келтіру
+	Impact preview	Әсерді алдын ала қарау
+	Impact: {n} objects	Әсер: {n} нысан
+	{n} canvas objects	Кенеп нысандары: {n}
+	No skills yet.	Әзірге дағдылар жоқ.
+	Skill id	Дағды ID-і
+	Skill name	Дағды атауы
+	Import skill	Дағдыны импорттау
+	Review selected	Таңдалғанды тексеру
+	Make available	Қолжетімді ету
+	Skill id and name are required.	Дағды ID-і мен атауы қажет.
+	{n} skill versions, {blocked} blocked	Дағды нұсқалары: {n}, бұғатталған: {blocked}
+	Model recommendation	Модель ұсынысы
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 модельдерді таратпайды. Әр жүктеуді өзіңіз бастайсыз. Модель лицензиясын қабылдау-қабылдамауды тек өзіңіз шешесіз. Қолмен монтаждау модельсіз де жалғасады.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Функция: {function}. Жабдық: {hardware}. Көзі: {source}. Лицензия: {license}.
+	Create Creative Project	Шығармашылық жоба жасау
+	List Creative Projects	Шығармашылық жобалар тізімі
+	Load Creative Project	Шығармашылық жобаны жүктеу
+	Creative Project State	Шығармашылық жоба күйі
+	Change Creative Project State	Шығармашылық жоба күйін өзгерту
+	Approve Creative Project	Шығармашылық жобаны мақұлдау
+	Creative Project Snapshot	Шығармашылық жоба көшірмесі
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Шығармашылық жұмыс барысының күйі
+	Start Creative Execution	Шығармашылық орындауды бастау
+	Pause Creative Execution	Шығармашылық орындауды кідірту
+	Resume Creative Execution	Шығармашылық орындауды жалғастыру
+	Cancel Creative Execution	Шығармашылық орындаудан бас тарту
+	Start Creative Step	Шығармашылық қадамды бастау
+	Complete Creative Step	Шығармашылық қадамды аяқтау
+	Creative Kill Switch	Шығармашылық апаттық тоқтату
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Шығармашылық ұсыныстар тізімі
+	Approve Creative Proposal	Шығармашылық ұсынысты мақұлдау
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Шығармашылық дағдыны тексеру
+	Make Creative Skill Available	Шығармашылық дағдыны қолжетімді ету
+	Run Creative Skill	Шығармашылық дағдыны іске қосу
+	List Creative Skills	Шығармашылық дағдылар тізімі
+	Creative Canvas State	Шығармашылық кенеп күйі
+	Insert Canvas Object	Кенепке нысан кірістіру
+	Link Canvas Objects	Кенеп нысандарын байланыстыру
+	Preview Canvas Impact	Кенепке әсерді алдын ала қарау
+	Apply Canvas Change	Кенеп өзгерісін қолдану
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Кенеп өзгерісін болдырмау
+	Restore Canvas Version	Кенеп нұсқасын қалпына келтіру
+	Recommend Creative Model	Шығармашылық модель ұсыну
 	AI	ЖИ
 	Kind	Түрі
 	Object	Нысан

@@ -6448,77 +6448,75 @@
 	Spectrogram	Spectrogramme
 	No audio to show	Aucun audio à afficher
 	Sequence mix	Mixage de la séquence
-	Create project	Create project
+	Create project	Créer le projet
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Approuver le projet
+	Cancel execution	Annuler l’exécution
+	Kill Switch	Arrêt d’urgence
+	No creative project yet.	Aucun projet créatif pour l’instant.
+	Project id	ID du projet
+	Project id and title are required.	L’ID et le titre du projet sont obligatoires.
+	Waiting for approval	En attente d’approbation
+	Waiting for approval: {ids}	En attente d’approbation : {ids}
+	Active step: {id}	Étape active : {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · environnement {runtime}
+	Manual	Manuel
+	Hybrid	Hybride
+	Proposal	Proposition
+	No canvas yet.	Aucun canevas pour l’instant.
+	New payload	Nouvelle charge utile
+	Preview impact	Prévisualiser l’impact
+	Apply to selected object	Appliquer à l’objet sélectionné
+	Restore version	Restaurer la version
+	Impact preview	Aperçu de l’impact
+	Impact: {n} objects	Impact : {n} objets
+	{n} canvas objects	{n} objets de canevas
+	No skills yet.	Aucune compétence pour l’instant.
+	Skill id	ID de la compétence
+	Skill name	Nom de la compétence
+	Import skill	Importer une compétence
+	Review selected	Examiner la sélection
+	Make available	Rendre disponible
+	Skill id and name are required.	L’ID et le nom de la compétence sont obligatoires.
+	{n} skill versions, {blocked} blocked	{n} versions de compétences, {blocked} bloquées
+	Model recommendation	Recommandation de modèle
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 ne distribue pas de modèles. Vous lancez vous-même chaque téléchargement. Vous seul décidez d’accepter ou non la licence d’un modèle. Le montage manuel reste possible sans modèle.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Fonction : {function}. Matériel : {hardware}. Source : {source}. Licence : {license}.
+	Create Creative Project	Créer un projet créatif
+	List Creative Projects	Lister les projets créatifs
+	Load Creative Project	Charger un projet créatif
+	Creative Project State	État du projet créatif
+	Change Creative Project State	Modifier l’état du projet créatif
+	Approve Creative Project	Approuver le projet créatif
+	Creative Project Snapshot	Instantané du projet créatif
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	État du flux de travail créatif
+	Start Creative Execution	Démarrer l’exécution créative
+	Pause Creative Execution	Suspendre l’exécution créative
+	Resume Creative Execution	Reprendre l’exécution créative
+	Cancel Creative Execution	Annuler l’exécution créative
+	Start Creative Step	Démarrer l’étape créative
+	Complete Creative Step	Terminer l’étape créative
+	Creative Kill Switch	Arrêt d’urgence créatif
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Lister les propositions créatives
+	Approve Creative Proposal	Approuver la proposition créative
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Examiner la compétence créative
+	Make Creative Skill Available	Rendre la compétence créative disponible
+	Run Creative Skill	Exécuter la compétence créative
+	List Creative Skills	Lister les compétences créatives
+	Creative Canvas State	État du canevas créatif
+	Insert Canvas Object	Insérer un objet de canevas
+	Link Canvas Objects	Lier des objets du canevas
+	Preview Canvas Impact	Prévisualiser l’impact sur le canevas
+	Apply Canvas Change	Appliquer la modification du canevas
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Annuler la modification du canevas
+	Restore Canvas Version	Restaurer la version du canevas
+	Recommend Creative Model	Recommander un modèle créatif
 	AI	IA
 	Kind	Type
 	Object	Objet

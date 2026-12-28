@@ -72,7 +72,6 @@ pub const HUMAN_ONLY: &[&str] = &[
     "creative.proposal.approve",
     "creative.skill.makeAvailable",
     "creative.canvas.applyCritical",
-    "creative.model.acceptLicense",
     "aiRuntime.acceptLicense",
     "ai.job.approve",
     "ingest.release",
