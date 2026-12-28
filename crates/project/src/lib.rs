@@ -1472,7 +1472,7 @@ pub struct Project {
     #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
     pub camera: camera::CameraProject,
     /// VFX node graphs (editing data only, no evaluator); absent when the project has none.
-    /// Schema v23 (CFA4-VFX-001, VFX-2).
+    /// Schema v25 (CFA4-VFX-001, VFX-2).
     #[serde(default, skip_serializing_if = "vfx_graph::VfxGraphs::is_empty")]
     pub vfx_graphs: vfx_graph::VfxGraphs,
 }
