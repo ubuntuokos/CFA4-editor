@@ -5746,6 +5746,13 @@
   {
    "class": "other",
    "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "assist.rs",
+   "name": "GpuAssist"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
    "kind": "enum",
    "module": "compressed.rs",
    "name": "UploadError"
@@ -10015,6 +10022,11 @@
   },
   {
    "from": "cfa4-cli/serve.rs",
+   "item": "Lut",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve.rs",
    "item": "clip_ops",
    "to": "cfa4-engine"
   },
@@ -12722,6 +12734,11 @@
    "from": "cfa4-engine/legibility.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
+   "item": "Lut",
+   "to": "cfa4-color"
   },
   {
    "from": "cfa4-engine/lib.rs",
@@ -16619,6 +16636,21 @@
    "to": "cfa4-metrics"
   },
   {
+   "from": "cfa4-gpu/assist.rs",
+   "item": "Lut",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-gpu/assist.rs",
+   "item": "assist",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
+   "item": "Lut",
+   "to": "cfa4-color"
+  },
+  {
    "from": "cfa4-gpu/export_renderer.rs",
    "item": "FrameRenderer",
    "to": "cfa4-export"
@@ -16661,6 +16693,11 @@
   {
    "from": "cfa4-gpu/export_renderer.rs",
    "item": "SourceMap",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
+   "item": "assist",
    "to": "cfa4-render"
   },
   {
