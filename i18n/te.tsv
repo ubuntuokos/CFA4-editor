@@ -7021,3 +7021,12 @@ export.summary	Low	తక్కువ
 	Change Paint Stroke	పెయింట్ స్ట్రోక్ మార్చు
 	Clear Paint Strokes	పెయింట్ స్ట్రోక్‌లను తుడిచివేయి
 	List Paint Strokes	పెయింట్ స్ట్రోక్‌ల జాబితా
+	Camera controls…	కెమెరా నియంత్రణలు…
+	Camera controls	కెమెరా నియంత్రణలు
+	Reset to Defaults	డిఫాల్ట్‌లకు రీసెట్ చేయి
+	Restore when the camera is reconnected	కెమెరాను మళ్లీ కనెక్ట్ చేసినప్పుడు పునరుద్ధరించు
+	This camera has no controls.	ఈ కెమెరాకు నియంత్రణలు లేవు.
+	No camera found.	కెమెరా కనబడలేదు.
+	Remove the camera profile {name}?	కెమెరా ప్రొఫైల్ {name} తొలగించాలా?
+	Some values were not applied:	కొన్ని విలువలు వర్తించలేదు:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	సిస్టమ్ తెలిపే కెమెరాలు, క్యాప్చర్ కార్డులు మరియు కనెక్ట్ చేసిన కెమెరా కార్డులు. CFA4 ఇక్కడ ఏమీ రికార్డ్ చేయదు.

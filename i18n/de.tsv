@@ -7096,3 +7096,12 @@
 	Change Paint Stroke	Malstrich ändern
 	Clear Paint Strokes	Malstriche löschen
 	List Paint Strokes	Malstriche auflisten
+	Camera controls…	Kameraeinstellungen…
+	Camera controls	Kameraeinstellungen
+	Reset to Defaults	Auf Standardwerte zurücksetzen
+	Restore when the camera is reconnected	Beim erneuten Anschließen der Kamera wiederherstellen
+	This camera has no controls.	Diese Kamera hat keine Einstellungen.
+	No camera found.	Keine Kamera gefunden.
+	Remove the camera profile {name}?	Kameraprofil {name} entfernen?
+	Some values were not applied:	Einige Werte wurden nicht übernommen:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Die vom System gemeldeten Kameras und Capture-Karten sowie die angeschlossenen Kamera-Speicherkarten. CFA4 nimmt hier nichts auf.

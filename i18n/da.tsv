@@ -7077,3 +7077,12 @@ export.summary	Low	lav
 	Change Paint Stroke	Ret penselstrøg
 	Clear Paint Strokes	Ryd penselstrøg
 	List Paint Strokes	Vis liste over penselstrøg
+	Camera controls…	Kamerakontroller…
+	Camera controls	Kamerakontroller
+	Reset to Defaults	Nulstil til standardværdier
+	Restore when the camera is reconnected	Gendan, når kameraet tilsluttes igen
+	This camera has no controls.	Dette kamera har ingen kontroller.
+	No camera found.	Intet kamera fundet.
+	Remove the camera profile {name}?	Fjern kameraprofilen {name}?
+	Some values were not applied:	Nogle værdier blev ikke anvendt:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.

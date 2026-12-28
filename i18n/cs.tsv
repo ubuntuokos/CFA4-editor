@@ -7075,3 +7075,12 @@ export.summary	Low	nízká
 	Change Paint Stroke	Změnit tah štětcem
 	Clear Paint Strokes	Vymazat tahy štětcem
 	List Paint Strokes	Vypsat tahy štětcem
+	Camera controls…	Ovládání kamery…
+	Camera controls	Ovládání kamery
+	Reset to Defaults	Obnovit výchozí hodnoty
+	Restore when the camera is reconnected	Obnovit po opětovném připojení kamery
+	This camera has no controls.	Tato kamera nemá žádné ovládací prvky.
+	No camera found.	Nenalezena žádná kamera.
+	Remove the camera profile {name}?	Odebrat profil kamery {name}?
+	Some values were not applied:	Některé hodnoty nebyly použity:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery a záznamové karty hlášené systémem a připojené paměťové karty z kamer. CFA4 zde nic nenahrává.

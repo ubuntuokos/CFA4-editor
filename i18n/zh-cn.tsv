@@ -7071,3 +7071,12 @@
 	Change Paint Stroke	更改笔画
 	Clear Paint Strokes	清除所有笔画
 	List Paint Strokes	列出笔画
+	Camera controls…	摄像头控制…
+	Camera controls	摄像头控制
+	Reset to Defaults	恢复默认值
+	Restore when the camera is reconnected	摄像头重新连接时还原
+	This camera has no controls.	此摄像头没有可控制项。
+	No camera found.	未找到摄像头。
+	Remove the camera profile {name}?	要删除摄像头配置文件 {name} 吗？
+	Some values were not applied:	部分值未应用：
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系统报告的摄像头和采集卡，以及已连接的摄像机存储卡。CFA4 在此处不录制任何内容。

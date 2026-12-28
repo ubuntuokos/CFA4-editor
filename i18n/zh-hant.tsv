@@ -7074,3 +7074,12 @@ export.summary	Low	低
 	Change Paint Stroke	變更筆畫
 	Clear Paint Strokes	清除所有筆畫
 	List Paint Strokes	列出筆畫
+	Camera controls…	攝影機控制…
+	Camera controls	攝影機控制
+	Reset to Defaults	還原預設值
+	Restore when the camera is reconnected	攝影機重新連接時還原
+	This camera has no controls.	此攝影機沒有可控制項目。
+	No camera found.	找不到攝影機。
+	Remove the camera profile {name}?	要移除攝影機設定檔 {name} 嗎？
+	Some values were not applied:	部分值未套用：
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。

@@ -7069,3 +7069,12 @@
 	Change Paint Stroke	페인트 획 변경
 	Clear Paint Strokes	페인트 획 모두 지우기
 	List Paint Strokes	페인트 획 목록
+	Camera controls…	카메라 컨트롤…
+	Camera controls	카메라 컨트롤
+	Reset to Defaults	기본값으로 재설정
+	Restore when the camera is reconnected	카메라를 다시 연결하면 복원
+	This camera has no controls.	이 카메라에는 컨트롤이 없습니다.
+	No camera found.	카메라를 찾을 수 없습니다.
+	Remove the camera profile {name}?	카메라 프로필 {name}을(를) 제거할까요?
+	Some values were not applied:	일부 값이 적용되지 않았습니다:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	시스템이 보고하는 카메라와 캡처 카드, 그리고 연결된 카메라 카드입니다. CFA4는 여기에서 아무것도 녹화하지 않습니다.

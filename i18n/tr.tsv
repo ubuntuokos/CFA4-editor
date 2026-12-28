@@ -7076,3 +7076,12 @@ export.summary	Low	düşük
 	Change Paint Stroke	Boya darbesini değiştir
 	Clear Paint Strokes	Boya darbelerini temizle
 	List Paint Strokes	Boya darbelerini listele
+	Camera controls…	Kamera denetimleri…
+	Camera controls	Kamera denetimleri
+	Reset to Defaults	Varsayılanlara sıfırla
+	Restore when the camera is reconnected	Kamera yeniden bağlandığında geri yükle
+	This camera has no controls.	Bu kameranın denetimi yok.
+	No camera found.	Kamera bulunamadı.
+	Remove the camera profile {name}?	{name} kamera profili kaldırılsın mı?
+	Some values were not applied:	Bazı değerler uygulanmadı:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir şey kaydetmez.

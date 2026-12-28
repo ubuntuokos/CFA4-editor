@@ -7077,3 +7077,12 @@ export.summary	Low	nizak
 	Change Paint Stroke	Izmeni potez četkom
 	Clear Paint Strokes	Obriši poteze četkom
 	List Paint Strokes	Spisak poteza četkom
+	Camera controls…	Kontrole kamere…
+	Camera controls	Kontrole kamere
+	Reset to Defaults	Vrati podrazumevane vrednosti
+	Restore when the camera is reconnected	Vrati kada se kamera ponovo poveže
+	This camera has no controls.	Ova kamera nema kontrole.
+	No camera found.	Kamera nije pronađena.
+	Remove the camera profile {name}?	Ukloniti profil kamere {name}?
+	Some values were not applied:	Neke vrednosti nisu primenjene:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere i kartice za snimanje koje sistem prijavljuje i povezane kartice iz kamera. CFA4 ovde ništa ne snima.

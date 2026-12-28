@@ -7341,3 +7341,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Change Paint Stroke	Ecsetvonás módosítása
 	Clear Paint Strokes	Ecsetvonások törlése
 	List Paint Strokes	Ecsetvonások listája
+	Camera controls…	Kameravezérlők…
+	Camera controls	Kameravezérlők
+	Reset to Defaults	Alapértékek visszaállítása
+	Restore when the camera is reconnected	Visszaállítás a kamera újracsatlakoztatásakor
+	This camera has no controls.	Ennek a kamerának nincsenek vezérlői.
+	No camera found.	Nem található kamera.
+	Remove the camera profile {name}?	Eltávolítja a(z) {name} kameraprofilt?
+	Some values were not applied:	Néhány értéket nem sikerült alkalmazni:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	A rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerás memóriakártyák. A CFA4 itt semmit sem rögzít.

@@ -7058,3 +7058,12 @@
 	Change Paint Stroke	Изменить мазок
 	Clear Paint Strokes	Очистить мазки
 	List Paint Strokes	Список мазков
+	Camera controls…	Управление камерой…
+	Camera controls	Управление камерой
+	Reset to Defaults	Сбросить на значения по умолчанию
+	Restore when the camera is reconnected	Восстанавливать при повторном подключении камеры
+	This camera has no controls.	У этой камеры нет настроек.
+	No camera found.	Камера не найдена.
+	Remove the camera profile {name}?	Удалить профиль камеры {name}?
+	Some values were not applied:	Некоторые значения не применены:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камеры и платы захвата, о которых сообщает система, и подключённые карты из камер. CFA4 здесь ничего не записывает.

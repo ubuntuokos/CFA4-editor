@@ -7075,3 +7075,12 @@
 	Change Paint Stroke	Modifica pennellata
 	Clear Paint Strokes	Cancella pennellate
 	List Paint Strokes	Elenca pennellate
+	Camera controls…	Controlli videocamera…
+	Camera controls	Controlli videocamera
+	Reset to Defaults	Ripristina valori predefiniti
+	Restore when the camera is reconnected	Ripristina quando la videocamera viene ricollegata
+	This camera has no controls.	Questa videocamera non ha controlli.
+	No camera found.	Nessuna videocamera trovata.
+	Remove the camera profile {name}?	Rimuovere il profilo videocamera {name}?
+	Some values were not applied:	Alcuni valori non sono stati applicati:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Le videocamere e le schede di acquisizione segnalate dal sistema e le schede di memoria delle videocamere collegate. CFA4 qui non registra nulla.

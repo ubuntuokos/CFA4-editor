@@ -7078,3 +7078,12 @@ export.summary	Low	დაბალი
 	Change Paint Stroke	ფუნჯის მონასმის შეცვლა
 	Clear Paint Strokes	ფუნჯის მონასმების გასუფთავება
 	List Paint Strokes	ფუნჯის მონასმების სია
+	Camera controls…	კამერის მართვა…
+	Camera controls	კამერის მართვა
+	Reset to Defaults	ნაგულისხმევზე დაბრუნება
+	Restore when the camera is reconnected	აღდგენა კამერის ხელახლა შეერთებისას
+	This camera has no controls.	ამ კამერას სამართავი ელემენტები არ აქვს.
+	No camera found.	კამერა ვერ მოიძებნა.
+	Remove the camera profile {name}?	წაიშალოს კამერის პროფილი {name}?
+	Some values were not applied:	ზოგიერთი მნიშვნელობა ვერ გამოყენდა:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	სისტემის მიერ ნაჩვენები კამერები და ჩაწერის ბარათები, ასევე მიერთებული კამერის ბარათები. CFA4 აქ არაფერს იწერს.
