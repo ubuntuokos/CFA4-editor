@@ -484,7 +484,7 @@ fn captions_from_narration(s: &mut Session, p: &Value) -> Result<Value> {
     let track = s.edit_sequence("Create Captions from Narration", |q, ctx, st| {
         let id = TrackId(ctx.alloc());
         let mut t = CaptionTrack::new(id, name, format);
-        t.captions = blocks_to_captions(&blocks, ctx);
+        t.captions = blocks_to_captions(&blocks, &words, ctx);
         q.caption_tracks.insert(0, t);
         st.caption_selection.clear();
         Ok(id)
