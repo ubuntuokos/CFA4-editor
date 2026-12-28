@@ -7031,3 +7031,12 @@ export.summary	Low	төмен
 	Get Camera	Камераны алу
 	Set Camera	Камераны орнату
 	Delete Camera	Камераны жою
+	Camera controls…	Камераны басқару…
+	Camera controls	Камераны басқару
+	Reset to Defaults	Әдепкі мәндерге қайтару
+	Restore when the camera is reconnected	Камера қайта қосылғанда қалпына келтіру
+	This camera has no controls.	Бұл камерада басқару элементтері жоқ.
+	No camera found.	Камера табылмады.
+	Remove the camera profile {name}?	{name} камера профилін жою керек пе?
+	Some values were not applied:	Кейбір мәндер қолданылмады:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.

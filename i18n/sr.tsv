@@ -7029,3 +7029,12 @@ export.summary	Low	низак
 	Get Camera	Преузми камеру
 	Set Camera	Постави камеру
 	Delete Camera	Обриши камеру
+	Camera controls…	Контроле камере…
+	Camera controls	Контроле камере
+	Reset to Defaults	Врати подразумеване вредности
+	Restore when the camera is reconnected	Врати када се камера поново повеже
+	This camera has no controls.	Ова камера нема контроле.
+	No camera found.	Камера није пронађена.
+	Remove the camera profile {name}?	Уклонити профил камере {name}?
+	Some values were not applied:	Неке вредности нису примењене:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камере и картице за снимање које систем пријављује и повезане картице из камера. CFA4 овде ништа не снима.

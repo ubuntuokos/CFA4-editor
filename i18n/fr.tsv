@@ -7034,3 +7034,12 @@
 	Get Camera	Obtenir la caméra
 	Set Camera	Définir la caméra
 	Delete Camera	Supprimer la caméra
+	Camera controls…	Réglages de la caméra…
+	Camera controls	Réglages de la caméra
+	Reset to Defaults	Rétablir les valeurs par défaut
+	Restore when the camera is reconnected	Restaurer quand la caméra est reconnectée
+	This camera has no controls.	Cette caméra n’a aucun réglage.
+	No camera found.	Aucune caméra trouvée.
+	Remove the camera profile {name}?	Supprimer le profil de caméra {name} ?
+	Some values were not applied:	Certaines valeurs n’ont pas été appliquées :
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Les caméras et cartes d’acquisition signalées par le système, et les cartes de caméra connectées. CFA4 n’enregistre rien ici.

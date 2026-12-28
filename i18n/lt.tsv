@@ -7032,3 +7032,12 @@ export.summary	Low	žema
 	Get Camera	Gauti kamerą
 	Set Camera	Nustatyti kamerą
 	Delete Camera	Ištrinti kamerą
+	Camera controls…	Kameros valdikliai…
+	Camera controls	Kameros valdikliai
+	Reset to Defaults	Atkurti numatytąsias reikšmes
+	Restore when the camera is reconnected	Atkurti, kai kamera vėl prijungiama
+	This camera has no controls.	Ši kamera neturi valdiklių.
+	No camera found.	Kamera nerasta.
+	Remove the camera profile {name}?	Pašalinti kameros profilį {name}?
+	Some values were not applied:	Kai kurios reikšmės nebuvo pritaikytos:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemos nurodytos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia nieko neįrašo.

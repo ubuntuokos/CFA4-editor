@@ -7029,3 +7029,12 @@ export.summary	Low	laag
 	Get Camera	Camera ophalen
 	Set Camera	Camera instellen
 	Delete Camera	Camera verwijderen
+	Camera controls…	Camera-instellingen…
+	Camera controls	Camera-instellingen
+	Reset to Defaults	Standaardwaarden herstellen
+	Restore when the camera is reconnected	Herstellen wanneer de camera opnieuw wordt aangesloten
+	This camera has no controls.	Deze camera heeft geen instellingen.
+	No camera found.	Geen camera gevonden.
+	Remove the camera profile {name}?	Cameraprofiel {name} verwijderen?
+	Some values were not applied:	Sommige waarden zijn niet toegepast:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De camera’s en opnamekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 neemt hier niets op.

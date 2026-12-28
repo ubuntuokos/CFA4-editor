@@ -7029,3 +7029,12 @@ export.summary	Low	niska
 	Get Camera	Pobierz kamerę
 	Set Camera	Ustaw kamerę
 	Delete Camera	Usuń kamerę
+	Camera controls…	Ustawienia kamery…
+	Camera controls	Ustawienia kamery
+	Reset to Defaults	Przywróć wartości domyślne
+	Restore when the camera is reconnected	Przywróć po ponownym podłączeniu kamery
+	This camera has no controls.	Ta kamera nie ma elementów sterujących.
+	No camera found.	Nie znaleziono kamery.
+	Remove the camera profile {name}?	Usunąć profil kamery {name}?
+	Some values were not applied:	Niektórych wartości nie zastosowano:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery i karty przechwytujące zgłaszane przez system oraz podłączone karty z kamer. CFA4 niczego tu nie nagrywa.

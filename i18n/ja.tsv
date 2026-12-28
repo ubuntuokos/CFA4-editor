@@ -7038,3 +7038,12 @@
 	Get Camera	カメラを取得
 	Set Camera	カメラを設定
 	Delete Camera	カメラを削除
+	Camera controls…	カメラコントロール…
+	Camera controls	カメラコントロール
+	Reset to Defaults	既定値に戻す
+	Restore when the camera is reconnected	カメラを再接続したときに復元する
+	This camera has no controls.	このカメラにはコントロールがありません。
+	No camera found.	カメラが見つかりません。
+	Remove the camera profile {name}?	カメラプロファイル {name} を削除しますか？
+	Some values were not applied:	一部の値は適用されませんでした:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	システムが報告するカメラとキャプチャカード、および接続されたカメラのメモリカード。CFA4 はここでは何も録画しません。

@@ -7012,3 +7012,12 @@
 	Get Camera	Отримати камеру
 	Set Camera	Задати камеру
 	Delete Camera	Видалити камеру
+	Camera controls…	Керування камерою…
+	Camera controls	Керування камерою
+	Reset to Defaults	Скинути до типових значень
+	Restore when the camera is reconnected	Відновлювати після повторного підключення камери
+	This camera has no controls.	Ця камера не має налаштувань.
+	No camera found.	Камеру не знайдено.
+	Remove the camera profile {name}?	Вилучити профіль камери {name}?
+	Some values were not applied:	Деякі значення не застосовано:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камери та плати захоплення, про які повідомляє система, і підключені картки з камер. CFA4 тут нічого не записує.

@@ -7032,3 +7032,12 @@ export.summary	Low	nizka
 	Get Camera	Pridobi kamero
 	Set Camera	Nastavi kamero
 	Delete Camera	Izbriši kamero
+	Camera controls…	Nadzor kamere…
+	Camera controls	Nadzor kamere
+	Reset to Defaults	Ponastavi na privzete vrednosti
+	Restore when the camera is reconnected	Obnovi, ko je kamera znova priključena
+	This camera has no controls.	Ta kamera nima kontrolnikov.
+	No camera found.	Kamera ni bila najdena.
+	Remove the camera profile {name}?	Ali želite odstraniti profil kamere {name}?
+	Some values were not applied:	Nekatere vrednosti niso bile uporabljene:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere in zajemne kartice, ki jih sporoča sistem, ter priključene pomnilniške kartice iz kamer. CFA4 tukaj ničesar ne snema.

@@ -601,6 +601,7 @@ class MainWindow(QMainWindow):
         self.audio_session_log: list[str] = []  # Settings ▸ Audio Hardware ▸ Diagnostics
         self.statusBar().addPermanentWidget(self.status_engine)
         self._card_watch()
+        self._camera_restore()
         self._show_tool_hint("selection")
         self.tools.tool_selected.connect(self._show_tool_hint)
         self.job_watch = QTimer(self, interval=250)  # while a job runs, as egui repaints
@@ -2187,6 +2188,13 @@ class MainWindow(QMainWindow):
         self.card_watcher = CardWatcher(self)
         self.card_watcher.inserted.connect(self.card_inserted)
         self.card_watcher.start()
+
+    def _camera_restore(self) -> None:
+        """Camera profiles marked "restore on reconnect" (CFA4-PRO-CAMERA-SYSTEM-001 P3)."""
+        from .panels.camera_controls import CameraRestorer
+
+        self.camera_restorer = CameraRestorer(self, self.engine, lambda text: self.statusBar().showMessage(text, 15000))
+        self.camera_restorer.start()
 
     def card_inserted(self, root: str, title: str) -> None:
         from .panels.settings_cameras import card_action

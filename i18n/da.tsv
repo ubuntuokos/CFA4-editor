@@ -7031,3 +7031,12 @@ export.summary	Low	lav
 	Get Camera	Hent kamera
 	Set Camera	Angiv kamera
 	Delete Camera	Slet kamera
+	Camera controls…	Kamerakontroller…
+	Camera controls	Kamerakontroller
+	Reset to Defaults	Nulstil til standardværdier
+	Restore when the camera is reconnected	Gendan, når kameraet tilsluttes igen
+	This camera has no controls.	Dette kamera har ingen kontroller.
+	No camera found.	Intet kamera fundet.
+	Remove the camera profile {name}?	Fjern kameraprofilen {name}?
+	Some values were not applied:	Nogle værdier blev ikke anvendt:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.

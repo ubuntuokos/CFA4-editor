@@ -7031,3 +7031,12 @@ export.summary	Low	matala
 	Get Camera	Hae kamera
 	Set Camera	Aseta kamera
 	Delete Camera	Poista kamera
+	Camera controls…	Kameran säätimet…
+	Camera controls	Kameran säätimet
+	Reset to Defaults	Palauta oletusarvot
+	Restore when the camera is reconnected	Palauta, kun kamera yhdistetään uudelleen
+	This camera has no controls.	Tässä kamerassa ei ole säätimiä.
+	No camera found.	Kameraa ei löytynyt.
+	Remove the camera profile {name}?	Poistetaanko kameraprofiili {name}?
+	Some values were not applied:	Joitakin arvoja ei otettu käyttöön:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Järjestelmän ilmoittamat kamerat ja kaappauskortit sekä liitetyt kameran muistikortit. CFA4 ei tallenna täällä mitään.
