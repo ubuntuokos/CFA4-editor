@@ -139,9 +139,11 @@ fn the_imported_model_reaches_the_render() {
         }
     }
     let before = img.clone();
+    let px_scale = 64.0 / s.active_sequence().unwrap().settings.width as f32;
     let cx = FxCtx {
         t: cfa4_time::Tick::ZERO,
-        px_scale: 64.0 / s.active_sequence().unwrap().settings.width as f32,
+        px_scale,
+        mask_scale: px_scale,
         seconds: 0.0,
         timecode: "",
         clip_name: "",
