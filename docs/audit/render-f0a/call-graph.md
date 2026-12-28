@@ -142,7 +142,7 @@ graph LR
 | `cfa4-cli/probe.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-cli/qc.rs` | `cfa4-qc` | `Checkpoint`, `Expectation`, `check_file_resumable`, `profile`, `report`, `userdir` |
 | `cfa4-cli/serve.rs` | `cfa4-audio-dsp` | `LoudnessMeter`, `channels` |
-| `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `Event`, `clip_ops`, `mixer`, `voiceover` |
+| `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `Event`, `Lut`, `clip_ops`, `mixer`, `voiceover` |
 | `cfa4-cli/serve.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-cli/serve.rs` | `cfa4-gpu` | `ExportRenderer` |
 | `cfa4-cli/serve.rs` | `cfa4-media` | `cancel`, `wav` |
@@ -342,6 +342,7 @@ graph LR
 | `cfa4-engine/legibility.rs` | `cfa4-project` | `ItemKind`, `graphic`, `validate_frame_size` |
 | `cfa4-engine/legibility.rs` | `cfa4-render` | `RenderOptions`, `graphic_clip`, `output_size`, `render_sequence` |
 | `cfa4-engine/legibility.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/lib.rs` | `cfa4-color` | `Lut` |
 | `cfa4-engine/lib.rs` | `cfa4-export` | `Exporter`, `Progress`, `Report`, `Step` |
 | `cfa4-engine/lib.rs` | `cfa4-media` | `MediaError`, `MediaKind`, `SharedReader`, `SharedSource`, `reader`, `sequence` |
 | `cfa4-engine/lib.rs` | `cfa4-project` | `AutomationMode`, `Caption`, `ClipId`, `EffectInstance`, `ItemKind`, `Label`, `Marker`, `MediaIdentity`, `ProjectView`, `SequenceView`, `TrackItem`, `TransitionId`, `validate_frame_size` |
@@ -709,11 +710,14 @@ graph LR
 | `cfa4-frame/side.rs` | `cfa4-color` | `ColorInfo`, `HdrMetadata` |
 | `cfa4-frame/side.rs` | `cfa4-time` | `Tick` |
 | `cfa4-golden/validation.rs` | `cfa4-metrics` | `MetricError` |
+| `cfa4-gpu/assist.rs` | `cfa4-color` | `Lut` |
+| `cfa4-gpu/assist.rs` | `cfa4-render` | `assist` |
+| `cfa4-gpu/export_renderer.rs` | `cfa4-color` | `Lut` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-export` | `FrameRenderer` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-media` | `Generator`, `generators` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-project` | `ItemId`, `ItemKind`, `ParamValue` |
-| `cfa4-gpu/export_renderer.rs` | `cfa4-render` | `Image`, `SourceMap`, `plan`, `render_sequence` |
+| `cfa4-gpu/export_renderer.rs` | `cfa4-render` | `Image`, `SourceMap`, `assist`, `plan`, `render_sequence` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-gpu/fx.rs` | `cfa4-render` | `gpufx`, `plan` |
 | `cfa4-gpu/lib.rs` | `cfa4-color` | `ColorInfo`, `GpuCurve`, `GpuInputParams`, `Matrix`, `REFERENCE_WHITE_NITS` |
@@ -1101,7 +1105,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 950 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (41)
 

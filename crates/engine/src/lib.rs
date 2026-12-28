@@ -200,6 +200,7 @@ use cfa4_time::{FrameRate, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub use cfa4_color::Lut;
 pub use cfa4_export as export;
 pub use cfa4_project as project;
 pub use cfa4_render as render;
@@ -220,6 +221,12 @@ pub trait DisplayRenderer {
         opts: cfa4_render::RenderOptions,
         sources: &dyn cfa4_render::SourceProvider,
     ) -> Option<(usize, usize, Vec<u8>, bool)>;
+
+    /// Draw the assist views of an SDR monitor frame (`w` pixels wide) in place. `false` leaves
+    /// `px` untouched for the CPU pass.
+    fn assist_rgba8(&mut self, _assist: &cfa4_render::assist::Assist, _lut: Option<&cfa4_color::Lut>, _w: usize, _px: &mut [u8]) -> bool {
+        false
+    }
 }
 
 /// [`Session::try_render_program_assist`]'s frame.
@@ -1786,7 +1793,7 @@ impl Session {
         t: Tick,
         assist: &cfa4_render::assist::Assist,
         keep_alpha: bool,
-        display: Option<&mut dyn DisplayRenderer>,
+        mut display: Option<&mut dyn DisplayRenderer>,
     ) -> Result<AssistFrame> {
         assist.check().map_err(EngineError::Other)?;
         let seq = self.renderable_sequence(scale)?;
@@ -1795,9 +1802,12 @@ impl Session {
         let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
         let lut_missing = !assist.lut.is_empty() && lut.is_none();
         let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
-            // the ordinary monitor frame (GPU or CPU), marked afterwards
-            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, display)?;
-            cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            // the ordinary monitor frame (GPU or CPU), marked afterwards, on the GPU if it can
+            let renderer = display.as_mut().map(|d| &mut **d as &mut dyn DisplayRenderer);
+            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, renderer)?;
+            if !display.is_some_and(|d| d.assist_rgba8(assist, lut.as_deref(), w, &mut px)) {
+                cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            }
             (w, h, px, offline, on_gpu)
         } else {
             let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();

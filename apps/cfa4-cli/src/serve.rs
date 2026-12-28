@@ -274,6 +274,10 @@ impl cfa4_engine::DisplayRenderer for DisplayGpu {
     ) -> Option<(usize, usize, Vec<u8>, bool)> {
         self.0.render_display_rgba8(project, seq, t, opts, sources)
     }
+
+    fn assist_rgba8(&mut self, assist: &cfa4_render::assist::Assist, lut: Option<&cfa4_engine::Lut>, w: usize, px: &mut [u8]) -> bool {
+        self.0.assist_rgba8(assist, lut, w, px)
+    }
 }
 
 fn display_renderer() -> Option<&'static (std::sync::Mutex<DisplayGpu>, bool)> {
