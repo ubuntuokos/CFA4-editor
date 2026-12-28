@@ -80,6 +80,7 @@ cfa4-tasks = { workspace = true }
 cfa4-approval = { workspace = true }
 cfa4-audit = { workspace = true }
 cfa4-ai-jobs = { workspace = true }
+cfa4-spatial-model = { workspace = true }
 cfa4-mi = { workspace = true }
 cfa4-external = { workspace = true }
 cfa4-fetch-client = { workspace = true }
@@ -107,6 +108,7 @@ tokio-util = { version = "0.7.19", default-features = false }
 web-time = "1"
 
 [dev-dependencies]
+proptest = { workspace = true }
 zip = { version = "9", default-features = false, features = ["deflate"] }
 base64 = { workspace = true }
 cfa4-testkit = { workspace = true }
