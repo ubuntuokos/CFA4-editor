@@ -7299,6 +7299,34 @@
   },
   {
    "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxEdge"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxGraph"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxGraphs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxNode"
+  },
+  {
+   "class": "other",
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "captions.rs",
@@ -15307,6 +15335,11 @@
   {
    "from": "cfa4-engine/vdb.rs",
    "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/vfx_graph.rs",
+   "item": "vfx_graph",
    "to": "cfa4-project"
   },
   {
