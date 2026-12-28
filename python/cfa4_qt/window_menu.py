@@ -77,6 +77,7 @@ PANELS = (
     PanelEntry(N_("Spectrogram")),
     PanelEntry(N_("Production Board")),
     PanelEntry(N_("Object View")),
+    PanelEntry(N_("Review Notes")),
     PanelEntry(N_("Reference Monitor")),
     PanelEntry(N_("Timecode")),
     PanelEntry(N_("Project Notes")),

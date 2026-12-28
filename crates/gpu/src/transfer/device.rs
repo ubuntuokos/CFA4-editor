@@ -85,23 +85,23 @@ impl TransferDevice {
         &self.ident
     }
 
-    pub(super) fn hold(&self) -> MutexGuard<'_, ()> {
+    pub(crate) fn hold(&self) -> MutexGuard<'_, ()> {
         lock(&self.busy)
     }
 
     /// `Err` when the device is excluded or has recorded a fault (which this clears).
-    pub(super) fn check(&self) -> Result<(), TransferError> {
+    pub(crate) fn check(&self) -> Result<(), TransferError> {
         if let Some(why) = lock(&self.state.dead).clone() {
             return Err(TransferError::DeviceLost(why));
         }
         self.take_fault().map_or(Ok(()), Err)
     }
 
-    pub(super) fn take_fault(&self) -> Option<TransferError> {
+    pub(crate) fn take_fault(&self) -> Option<TransferError> {
         lock(&self.state.fault).take()
     }
 
-    pub(super) fn exclude(&self, why: &str) {
+    pub(crate) fn exclude(&self, why: &str) {
         self.state.kill(why.to_owned());
     }
 }

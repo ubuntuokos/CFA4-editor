@@ -42,6 +42,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 # command -> (title, automation prefix)
 DIALOGS: dict[str, tuple[str, str]] = {
@@ -130,7 +131,7 @@ class ClipDialog(QDialog):
         title, self.pre, ok_text = self.meta()
         self.setObjectName(self.pre)
         self.setWindowTitle(tr(title))
-        self.setMinimumWidth(360)
+        self.setMinimumWidth(scale.px(360))
         params = state.get("params")
         info = state.get("info")
         self.params: dict[str, Any] = copy.deepcopy(params) if isinstance(params, dict) else {}
@@ -265,7 +266,12 @@ class ClipDialog(QDialog):
             r = QRadioButton(tr(label), self)
             r.setObjectName(f"{self.pre}.{key}.{k}")
             r.setChecked(self.params.get(key) == k)
-            r.toggled.connect(lambda on, kk=k, key=key: on and self._set(key, kk))
+
+            def picked(on: bool, kk: Any = k, key: str = key) -> None:
+                if on:
+                    self._set(key, kk)
+
+            r.toggled.connect(picked)
             (into or self.body_lay).addWidget(r)
             out[k] = r
         return out
@@ -281,8 +287,8 @@ class ClipDialog(QDialog):
                 w.setEnabled(self.params.get("video") is not False)
         elif self.command == "clip.frameHoldOptions":
             on = self.params.get("enabled") is not False
-            for w in self._hold_widgets:
-                w.setEnabled(on)
+            for hold in self._hold_widgets:
+                hold.setEnabled(on)
             self._hold_tc.setVisible(self.params.get("holdOn") in ("sourceTimecode", "sequenceTime"))
             self._hold_tc_label.setVisible(self._hold_tc.isVisible())
         elif self.command == "clip.speedDuration":
@@ -367,7 +373,12 @@ class ClipDialog(QDialog):
         if self.info.get("items") is True:
             row = self._row(N_("Clip Channel Format:"))
             for k, r in self.radios("format", FORMATS, row).items():
-                r.toggled.connect(lambda on, kk=k: on and self._format(kk))
+
+                def formatted(on: bool, kk: Any = k) -> None:
+                    if on:
+                        self._format(kk)
+
+                r.toggled.connect(formatted)
             row.addStretch(1)
             row = self._row(N_("Number of Audio Clips:"))
             self.count = QSpinBox(self)

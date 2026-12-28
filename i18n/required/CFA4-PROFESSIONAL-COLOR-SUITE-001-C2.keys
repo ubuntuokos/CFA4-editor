@@ -1,0 +1,18 @@
+# Required interface strings of CFA4-PROFESSIONAL-COLOR-SUITE-001 C2 (LUT library, HaldCLUT, ASC CDL, baked grade).
+Save Grade as LUT…
+Identity HaldCLUT…
+Import CDL…
+Export CDL…
+Save the clip's color effects as a .cube or .clf LUT
+LUT size
+not a per-pixel color effect
+masked effect
+keyframed: current frame value used
+HSL Denoise
+HSL Blur
+HSL Show Mask
+{path}: grade saved as LUT
+Not in the LUT: {effect} ({reason})
+ASC CDL correction
+LUT Library
+User LUT folder

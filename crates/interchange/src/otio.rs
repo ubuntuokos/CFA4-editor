@@ -1143,6 +1143,7 @@ impl Imp<'_, '_> {
                 .and_then(|l| serde_json::from_value::<Label>(l.clone()).ok())
                 .unwrap_or_else(|| color_label(m.get("color").and_then(Value::as_str).unwrap_or("")));
             out.push(Marker {
+                shot_ref: None,
                 id: MarkerId(self.b.alloc()),
                 start,
                 duration,
