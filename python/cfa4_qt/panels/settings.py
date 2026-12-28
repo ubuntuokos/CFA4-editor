@@ -333,18 +333,33 @@ def field_label(text: str, parent: QWidget, width: int = LABEL_W) -> QLabel:
 
 # the Audio Track Mixer strips a fader or knob can follow (engine VALUE_COMMANDS)
 VALUE_STRIPS = ("Mix", *(f"A{n}" for n in range(1, 17)))
+# the camera controls a fader or knob can follow: (name, V4L2 control id)
+CAMERA_CONTROL = "devices.camera.control.set"
+CAMERA_TARGETS = (
+    ("Brightness", 0x00980900), ("Contrast", 0x00980901), ("Saturation", 0x00980902), ("Hue", 0x00980903),
+    ("Gamma", 0x00980910), ("Gain", 0x00980913), ("Sharpness", 0x0098091B), ("Exposure", 0x009A0902),
+    ("Pan", 0x009A0908), ("Tilt", 0x009A0909), ("Focus", 0x009A090A), ("Zoom", 0x009A090D),
+)
 
 
 def value_targets() -> list[tuple[str, str]]:
     """(key, label) of the value targets; the key is ``command|strip``."""
     out = [(f"mixer.stripVolume|{s}", fmt("{strip} Volume (fader)", strip=s)) for s in VALUE_STRIPS]
-    return out + [(f"mixer.stripPan|{s}", fmt("{strip} Pan (knob)", strip=s)) for s in VALUE_STRIPS]
+    out += [(f"mixer.stripPan|{s}", fmt("{strip} Pan (knob)", strip=s)) for s in VALUE_STRIPS]
+    return out + [(f"{CAMERA_CONTROL}|{cid}", f"{tr('Camera')}: {tr(name)}") for name, cid in CAMERA_TARGETS]
+
+
+def value_params(command: str, what: str) -> dict[str, Any]:
+    """The params of a value target from the part after ``|`` in its key."""
+    if command == CAMERA_CONTROL:
+        return {"control": int(what)}
+    return {"strip": what}
 
 
 def binding_key(b: dict[str, Any]) -> str:
     """The command combo's key of an assignment (``command|strip`` for a value target)."""
     params = b.get("params") if isinstance(b.get("params"), dict) else {}
-    strip = params.get("strip")
+    strip = params.get("control") if b.get("command") == CAMERA_CONTROL else params.get("strip")
     return f"{b.get('command')}|{strip}" if strip else str(b.get("command") or "")
 
 
@@ -1647,7 +1662,7 @@ class PreferencesDialog(QDialog):
         command, _, strip = self.assign_command.partition("|")
         target: dict[str, Any] = {"command": command}
         if strip:
-            target["params"] = {"strip": strip}
+            target["params"] = value_params(command, strip)
         self.engine.call("surface.learn", {
             "device": self.assign_device,
             "target": target,
@@ -1699,7 +1714,8 @@ class PreferencesDialog(QDialog):
         binding: dict[str, Any] = {"control": control, "command": command}
         if strip:
             # an endless encoder keeps its encoding: it then moves the strip step by step
-            binding["params"] = {"strip": strip, "encoding": encoding} if encoding else {"strip": strip}
+            params = value_params(command, strip)
+            binding["params"] = {**params, "encoding": encoding} if encoding else params
         self._set_bindings(self.assign_device, [*kept, binding])
         labels = {**dict(self.commands()), **dict(value_targets())}
         self.learn_message = fmt("{control} runs {command}.", control=control_label(control),

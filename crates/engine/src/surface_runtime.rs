@@ -349,7 +349,7 @@ impl Runtime {
             let Some(preview) = value_of(input) else { return Vec::new() };
             let mut params = if target.params.is_object() { target.params.clone() } else { json!({}) };
             if let Some(obj) = params.as_object_mut() {
-                obj.insert("value".into(), json!(preview));
+                obj.insert(crate::control_surfaces::position_key(&target.command).into(), json!(preview));
             }
             return vec![action_event(device, &control, Action { command: target.command.clone(), params }, seq)];
         }

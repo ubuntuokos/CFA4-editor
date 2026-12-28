@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 else:
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
-from cfa4_qt.panels.camera_controls import CameraControlsPanel, CameraRestorer, snap  # noqa: E402
+from cfa4_qt.panels.camera_controls import CameraControlsPanel, CameraRestorer, CameraSurfaceFeed, snap  # noqa: E402
 
 CONTROLS: list[dict[str, Any]] = [
     {"id": 1, "name": "Brightness", "kind": "integer", "min": 0, "max": 100, "step": 10, "value": 50},
@@ -131,3 +131,33 @@ def test_the_restorer_reports_what_failed(app: Any) -> None:
     engine, said = Engine(), list[str]()
     CameraRestorer(None, engine, said.append).restore()
     assert said == ["stage: gone"]
+
+
+def test_a_surface_keeps_one_write_under_way(app: Any) -> None:
+    waiting: list[Any] = []
+    sent: list[dict[str, Any]] = []
+
+    class Slow:
+        def execute(self, _c: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> int:
+            sent.append(params)
+            waiting.append(on_reply)
+            return len(sent)
+
+    feed = CameraSurfaceFeed(None, Slow(), lambda _t: None)
+    for position in (0.1, 0.2, 0.3):
+        feed.push({"control": 1, "position": position})
+    for _ in range(3):
+        feed.push({"control": 2, "delta": 0.01})
+    while waiting:
+        waiting.pop()({})
+    assert [p.get("position") for p in sent] == [0.1, 0.3, None]
+    assert round(sent[-1]["delta"], 6) == 0.03
+
+
+def test_camera_targets_round_trip() -> None:
+    from cfa4_qt.panels.settings import binding_key, value_params, value_targets
+
+    key = "devices.camera.control.set|10094861"
+    assert key in dict(value_targets())
+    command, _, what = key.partition("|")
+    assert binding_key({"command": command, "params": value_params(command, what)}) == key

@@ -358,6 +358,43 @@ def controls_dialog(parent: QWidget | None, engine: Any, device: str) -> QDialog
     return d
 
 
+class CameraSurfaceFeed(QObject):
+    """A fader or knob on a camera control (CFA4-PRO-CAMERA-SYSTEM-001 P4). A control surface
+    reports faster than a camera takes values: one write is under way at a time, and meanwhile only
+    the newest position (or the sum of the encoder steps) of each control is kept."""
+
+    def __init__(self, parent: QObject | None, engine: Any, report: Callable[[str], None]) -> None:
+        super().__init__(parent)
+        self.engine = engine
+        self.report = report
+        self.pending: dict[tuple[str, str], dict[str, Any]] = {}
+        self.busy = False
+
+    def push(self, params: dict[str, Any]) -> None:
+        key = (str(params.get("device") or ""), str(params.get("control")))
+        waiting = self.pending.get(key)
+        if waiting is not None and "delta" in params and "delta" in waiting:
+            params = {**params, "delta": params["delta"] + waiting["delta"]}
+        self.pending[key] = dict(params)
+        self._send()
+
+    def _send(self) -> None:
+        if self.busy or not self.pending:
+            return
+        self.busy = True
+        params = self.pending.pop(next(iter(self.pending)))
+
+        def done(_r: Any = None, _b: Any = None) -> None:
+            self.busy = False
+            self._send()
+
+        def failed(message: Any) -> None:
+            self.report(str(message))
+            done()
+
+        self.engine.execute("devices.camera.control.set", params, on_reply=done, on_error=failed)
+
+
 class CameraRestorer(QObject):
     """Applies the profiles marked for it when a camera appears."""
 
