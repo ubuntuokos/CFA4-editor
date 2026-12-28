@@ -71,7 +71,7 @@ override_dh_auto_install:
 # Only upstream's example sources are left out.
 override_dh_missing:
 	cd $(DEST) && find . ! -type d ! -path '*/share/ffmpeg/examples/*' | while read -r f; do \
-	  test -e "$(PKG)/$$f" || test -e "$(DEV)/$$f" || { echo "not packaged: $$f" >&2; exit 1; }; \
+	  test -e "$(PKG)/$$f" || test -e "$(DEV)/$$f" || test -L "$(DEV)/$$f" || { echo "not packaged: $$f" >&2; exit 1; }; \
 	done
 
 # The libraries are outside the linker's path, so dh_makeshlibs does not see them: write the
