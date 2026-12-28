@@ -103,3 +103,63 @@ fn av1_and_mpeg2_sources_are_refused_before_writing() {
     let src = MkvCopySource { file: &file, bytes: bytes.as_slice(), video: &video };
     assert!(matches!(check_mkv_boundary_reencode(&p.plan, &video.index, &src, &encoding()), Err(crate::smart_cut::SmartCutError::Unsupported { .. })));
 }
+
+/// A length-prefixed sample (`length_size` bytes) of `nals`.
+fn prefixed(nals: &[&[u8]], length_size: u8) -> Vec<u8> {
+    let mut out = Vec::new();
+    for n in nals {
+        out.extend_from_slice(&(n.len() as u32).to_be_bytes()[4 - usize::from(length_size)..]);
+        out.extend_from_slice(n);
+    }
+    out
+}
+
+/// R2-08d: a remux repeats the parameter sets of `CodecPrivate` in its key pictures. They are
+/// taken out of the bridge's packets when identical, and refused when they differ.
+fn in_band_sets(video_args: &[&str], name: &str) {
+    use cfa4_isobmff::CodecConfig;
+    let audio = [Audio { encoder: "ac3", layout: "5.1(side)" }];
+    let Some(path) = source(name, video_args, &audio, "mkv") else { return };
+    let bytes = std::fs::read(&path).unwrap();
+    let file = cfa4_matroska::open(bytes.as_slice()).unwrap();
+    let video = index_mkv_video(&file, bytes.as_slice()).unwrap();
+    let (length_size, sets): (u8, Vec<Vec<u8>>) = match &video.config {
+        CodecConfig::Avc(a) => (a.length_size, a.sps.iter().chain(&a.pps).cloned().collect()),
+        // the VPS, SPS and PPS arrays only (x265 also puts an SEI into `hvcC`)
+        CodecConfig::Hevc(h) => {
+            (h.length_size, h.arrays.iter().flat_map(|x| x.nalus.iter().cloned()).filter(|n| matches!((n[0] >> 1) & 0x3f, 32..=34)).collect())
+        }
+        _ => panic!("not H.264 or HEVC"),
+    };
+    assert!(!sets.is_empty());
+    let sample = file.read_sample(bytes.as_slice(), video.track, 0).unwrap();
+    let refs: Vec<&[u8]> = sets.iter().map(Vec::as_slice).collect();
+    // identical sets in front of the picture: taken out, the picture itself untouched
+    let mut with = refs.clone();
+    let pic = crate::boundary_reencode::nals(&sample, length_size).unwrap();
+    with.extend(pic.iter().copied());
+    let stripped = crate::boundary_reencode_mkv::strip_redundant_sets(&prefixed(&with, length_size), &video.config).unwrap();
+    assert_eq!(stripped, prefixed(&pic, length_size));
+    // a sample without sets is returned as it is
+    assert_eq!(crate::boundary_reencode_mkv::strip_redundant_sets(&sample, &video.config).unwrap(), sample);
+    // a set that differs from the configuration: refused
+    let mut other = sets[0].clone();
+    *other.last_mut().unwrap() ^= 0x55;
+    let bad = prefixed(&[other.as_slice()], length_size);
+    assert!(matches!(crate::boundary_reencode_mkv::strip_redundant_sets(&bad, &video.config), Err(crate::smart_cut::SmartCutError::Incompatible { .. })));
+    // a truncated NAL unit: an error, not a panic
+    let mut cut = prefixed(&refs, length_size);
+    cut.truncate(cut.len() - 1);
+    assert!(crate::boundary_reencode_mkv::strip_redundant_sets(&cut, &video.config).is_err());
+}
+
+#[test]
+fn identical_in_band_parameter_sets_of_h264_are_taken_out_and_different_ones_refused() {
+    in_band_sets(&H264, "in-band-h264");
+}
+
+#[test]
+fn identical_in_band_parameter_sets_of_hevc_are_taken_out_and_different_ones_refused() {
+    let video = ["libx265", "-pix_fmt", "yuv420p", "-x265-params", "keyint=12:min-keyint=12:scenecut=0:open-gop=0:bframes=3:log-level=error"];
+    in_band_sets(&video, "in-band-hevc");
+}
