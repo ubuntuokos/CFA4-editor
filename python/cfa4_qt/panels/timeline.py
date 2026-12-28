@@ -3207,7 +3207,7 @@ class TimelineCanvas(QWidget):
         if not m.hasFormat(ITEM_MIME):
             return
         try:
-            item = int(bytes(m.data(ITEM_MIME)).decode().split(",")[0])
+            item = int(bytes(m.data(ITEM_MIME).data()).decode().split(",")[0])
         except ValueError:
             return
         engine = getattr(self.window(), "engine", None)
