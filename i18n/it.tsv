@@ -7075,3 +7075,12 @@
 	Remove the camera profile {name}?	Rimuovere il profilo videocamera {name}?
 	Some values were not applied:	Alcuni valori non sono stati applicati:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Le videocamere e le schede di acquisizione segnalate dal sistema e le schede di memoria delle videocamere collegate. CFA4 qui non registra nulla.
+	Database setup	Configurazione del database
+	Don't ask again	Non chiedere più
+	Install and set up	Installa e configura
+	Not now	Non ora
+	Set up	Configura
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	La coda delle attività e le funzioni IA richiedono un database PostgreSQL, che non è installato su questo computer. Montaggio, riproduzione e salvataggio funzionano anche senza.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	La coda delle attività e le funzioni IA richiedono il cluster di database di CFA4, che non è ancora configurato per te. Montaggio, riproduzione e salvataggio funzionano anche senza.
+	These commands run as administrator, only after you approve this plan and enter your password:	Questi comandi vengono eseguiti come amministratore, solo dopo che hai approvato questo piano e inserito la password:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	È installato un PostgreSQL precedente alla versione 18. CFA4 non lo modifica né lo aggiorna, quindi la coda delle attività e le funzioni IA restano disattivate. Il montaggio non è interessato.

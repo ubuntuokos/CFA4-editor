@@ -7077,3 +7077,12 @@ export.summary	Low	lav
 	Remove the camera profile {name}?	Fjern kameraprofilen {name}?
 	Some values were not applied:	Nogle værdier blev ikke anvendt:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.
+	Database setup	Opsætning af database
+	Don't ask again	Spørg ikke igen
+	Install and set up	Installér og opsæt
+	Not now	Ikke nu
+	Set up	Opsæt
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Opgavekøen og AI-funktionerne har brug for en PostgreSQL-database, som ikke er installeret på denne computer. Redigering, afspilning og lagring fungerer uden den.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Opgavekøen og AI-funktionerne har brug for CFA4's databaseklynge, som endnu ikke er sat op til dig. Redigering, afspilning og lagring fungerer uden den.
+	These commands run as administrator, only after you approve this plan and enter your password:	Disse kommandoer kører som administrator, først når du har godkendt denne plan og indtastet din adgangskode:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	En PostgreSQL ældre end 18 er installeret. CFA4 ændrer eller opgraderer den ikke, så opgavekøen og AI-funktionerne forbliver slået fra. Redigering påvirkes ikke.

@@ -7069,3 +7069,12 @@
 	Remove the camera profile {name}?	카메라 프로필 {name}을(를) 제거할까요?
 	Some values were not applied:	일부 값이 적용되지 않았습니다:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	시스템이 보고하는 카메라와 캡처 카드, 그리고 연결된 카메라 카드입니다. CFA4는 여기에서 아무것도 녹화하지 않습니다.
+	Database setup	데이터베이스 설정
+	Don't ask again	다시 묻지 않기
+	Install and set up	설치 및 설정
+	Not now	나중에
+	Set up	설정
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	작업 대기열과 AI 기능에는 PostgreSQL 데이터베이스가 필요하지만 이 컴퓨터에는 설치되어 있지 않습니다. 편집, 재생, 저장은 없어도 작동합니다.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	작업 대기열과 AI 기능에는 CFA4 데이터베이스 클러스터가 필요하지만 아직 사용자용으로 설정되지 않았습니다. 편집, 재생, 저장은 없어도 작동합니다.
+	These commands run as administrator, only after you approve this plan and enter your password:	이 명령은 관리자 권한으로 실행되며, 이 계획을 승인하고 암호를 입력한 뒤에만 실행됩니다:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18보다 낮은 버전의 PostgreSQL이 설치되어 있습니다. CFA4는 이를 변경하거나 업그레이드하지 않으므로 작업 대기열과 AI 기능은 꺼진 상태로 유지됩니다. 편집에는 영향이 없습니다.

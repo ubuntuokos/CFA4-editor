@@ -7078,3 +7078,12 @@ export.summary	Low	ниско
 	Remove the camera profile {name}?	Да се премахне ли профилът на камерата {name}?
 	Some values were not applied:	Някои стойности не бяха приложени:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камерите и платките за прихващане, отчетени от системата, и свързаните карти от камери. CFA4 не записва нищо тук.
+	Database setup	Настройване на база данни
+	Don't ask again	Не питай отново
+	Install and set up	Инсталирай и настрой
+	Not now	Не сега
+	Set up	Настрой
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Опашката със задачи и функциите с ИИ се нуждаят от база данни PostgreSQL, която не е инсталирана на този компютър. Монтажът, възпроизвеждането и запазването работят и без нея.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Опашката със задачи и функциите с ИИ се нуждаят от клъстера на базата данни на CFA4, който още не е настроен за вас. Монтажът, възпроизвеждането и запазването работят и без него.
+	These commands run as administrator, only after you approve this plan and enter your password:	Тези команди се изпълняват като администратор, едва след като одобрите този план и въведете паролата си:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Инсталиран е PostgreSQL, по-стар от версия 18. CFA4 не го променя и не го надгражда, затова опашката със задачи и функциите с ИИ остават изключени. Монтажът не е засегнат.

@@ -7020,3 +7020,12 @@ export.summary	Low	తక్కువ
 	Remove the camera profile {name}?	కెమెరా ప్రొఫైల్ {name} తొలగించాలా?
 	Some values were not applied:	కొన్ని విలువలు వర్తించలేదు:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	సిస్టమ్ తెలిపే కెమెరాలు, క్యాప్చర్ కార్డులు మరియు కనెక్ట్ చేసిన కెమెరా కార్డులు. CFA4 ఇక్కడ ఏమీ రికార్డ్ చేయదు.
+	Database setup	డేటాబేస్ సెటప్
+	Don't ask again	మళ్లీ అడగవద్దు
+	Install and set up	ఇన్‌స్టాల్ చేసి సెటప్ చేయండి
+	Not now	ఇప్పుడు కాదు
+	Set up	సెటప్
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	టాస్క్ క్యూ మరియు AI ఫీచర్లకు PostgreSQL డేటాబేస్ అవసరం, అది ఈ కంప్యూటర్‌లో ఇన్‌స్టాల్ చేయబడలేదు. ఎడిటింగ్, ప్లేబ్యాక్ మరియు సేవ్ చేయడం అది లేకుండానే పనిచేస్తాయి.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	టాస్క్ క్యూ మరియు AI ఫీచర్లకు CFA4 డేటాబేస్ క్లస్టర్ అవసరం, అది ఇంకా మీ కోసం సెటప్ చేయబడలేదు. ఎడిటింగ్, ప్లేబ్యాక్ మరియు సేవ్ చేయడం అది లేకుండానే పనిచేస్తాయి.
+	These commands run as administrator, only after you approve this plan and enter your password:	ఈ ఆదేశాలు అడ్మినిస్ట్రేటర్‌గా నడుస్తాయి, మీరు ఈ ప్లాన్‌ను ఆమోదించి పాస్‌వర్డ్ ఇచ్చిన తర్వాత మాత్రమే:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18 కంటే పాత PostgreSQL ఇన్‌స్టాల్ చేయబడింది. CFA4 దానిని మార్చదు లేదా అప్‌గ్రేడ్ చేయదు, కాబట్టి టాస్క్ క్యూ మరియు AI ఫీచర్లు ఆఫ్‌లోనే ఉంటాయి. ఎడిటింగ్‌పై ప్రభావం ఉండదు.

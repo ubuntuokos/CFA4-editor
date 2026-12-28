@@ -7096,3 +7096,12 @@
 	Remove the camera profile {name}?	Kameraprofil {name} entfernen?
 	Some values were not applied:	Einige Werte wurden nicht übernommen:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Die vom System gemeldeten Kameras und Capture-Karten sowie die angeschlossenen Kamera-Speicherkarten. CFA4 nimmt hier nichts auf.
+	Database setup	Datenbank einrichten
+	Don't ask again	Nicht mehr fragen
+	Install and set up	Installieren und einrichten
+	Not now	Jetzt nicht
+	Set up	Einrichten
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Die Aufgabenwarteschlange und die KI-Funktionen brauchen eine PostgreSQL-Datenbank, die auf diesem Computer nicht installiert ist. Schneiden, Wiedergabe und Speichern funktionieren auch ohne sie.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Die Aufgabenwarteschlange und die KI-Funktionen brauchen den CFA4-Datenbank-Cluster, der für Sie noch nicht eingerichtet ist. Schneiden, Wiedergabe und Speichern funktionieren auch ohne ihn.
+	These commands run as administrator, only after you approve this plan and enter your password:	Diese Befehle laufen als Administrator, erst nachdem Sie diesen Plan bestätigt und Ihr Passwort eingegeben haben:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Es ist ein PostgreSQL älter als 18 installiert. CFA4 ändert oder aktualisiert es nicht, daher bleiben die Aufgabenwarteschlange und die KI-Funktionen ausgeschaltet. Das Bearbeiten ist nicht betroffen.
