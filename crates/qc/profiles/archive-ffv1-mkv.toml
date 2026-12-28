@@ -1,0 +1,61 @@
+# CFA4 QC profile: lossless archive, FFV1 in Matroska
+#
+# A starting point, not a standard (owner decision 2026-12-19: the user chooses how to archive).
+# Copy the file under a new id, change the bounds, and raise `version` whenever a bound changes:
+# reports record id, version and the file's SHA-256. The numbers come from the public format
+# limits (FFV1: RFC 9043, Matroska: RFC 9559, the published ProRes and DNxHR descriptions) and a
+# warning band (`accept`) beside each limit; the bound `pass` is PASS, only `accept` is WARN.
+schema = "cfa4-qc-profile/2"
+id = "archive-ffv1-mkv"
+version = 1
+title = "Archive: FFV1 in Matroska"
+description = "Lossless archive: FFV1 in Matroska, 10 bit or more with 4:2:2 or 4:4:4 (8 bit and 4:2:0 warn), PCM audio of 24 bit or more at 48 or 96 kHz (16 bit and 44.1 kHz warn), clean full decode, frame count exact, and a human review."
+human_review = "mandatory"
+
+[target.container]
+allow = ["Matroska"]
+
+[target.video]
+codec = ["FFV1"]
+bit_depth = { pass = { min = 10 }, accept = { min = 8 } }
+chroma = { pass = ["4:2:2", "4:4:4"], accept = ["4:2:0"] }
+alpha = "ignore"
+
+[target.audio]
+codec = ["PCM"]
+sample_rate = { pass = [48000, 96000], accept = [44100] }
+bit_depth = { pass = { min = 24 }, accept = { min = 16 } }
+
+[tolerance]
+decode_errors = 0
+frame_count = 0
+# one frame at 24 fps is 42 ms; change the numbers for another frame rate
+duration_ms = { pass = 42, accept = 84 }
+av_offset_ms = { pass = 42, accept = 100 }
+unexpected_streams = "warn"
+
+# Baseline checks. The format requirements above and the tolerances become check rows when the
+# profile loads; nothing here repeats them.
+[checks."probe.open"]
+[checks."probe.video"]
+[checks."probe.audio"]
+[checks."probe.consistency"]
+[checks."integrity.frames"]
+[checks."audio.clipping"]
+pass = { max = 0.0 }
+[checks."audio.truePeak"]
+requirement = "optional"
+pass = { max = -1.0 }
+accept = { max = 0.0 }
+
+# Second opinion by a second engine (NOT_RUN when the build has none): optional, so a failing
+# cross-check is a WARN and a build without the engine stays complete.
+[checks."crosscheck.streams"]
+requirement = "optional"
+[checks."crosscheck.duration"]
+requirement = "optional"
+pass = { min = -42.0, max = 42.0 }
+accept = { min = -84.0, max = 84.0 }
+[checks."crosscheck.frameCount"]
+requirement = "optional"
+pass = { min = 0.0, max = 0.0 }

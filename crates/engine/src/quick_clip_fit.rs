@@ -116,7 +116,7 @@ fn pace_range(p: &Value) -> Result<(f64, f64)> {
 }
 
 fn at_pace(n: &Narration, text: &str, pace: f64) -> Narration {
-    Narration { text: text.to_string(), pace, speech_duration: Tick::ZERO, ..n.clone() }
+    Narration { text: text.to_string(), pace, speech_duration: Tick::ZERO, words: Vec::new(), cues: Vec::new(), ..n.clone() }
 }
 
 /// A pace rounded to thousandths (the narration settings keep a readable value).
@@ -128,12 +128,25 @@ fn round_pace(p: f64) -> f64 {
 /// tried pace whose speech is not longer than `target`, or `Err((maxPace speech))` when even
 /// `hi` is too slow.
 fn fit_pace(s: &Session, base: &Narration, text: &str, target: Tick, lo: f64, hi: f64) -> Result<std::result::Result<(f64, Tick), Tick>> {
-    let natural = narration::speech_length(s, CMD, &at_pace(base, text, 1.0))?;
+    fit_pace_for(s, CMD, base, text, target, lo, hi)
+}
+
+/// [`fit_pace`] reporting a synthesis error as `cmd`'s (Quick Dub uses it too).
+pub(crate) fn fit_pace_for(
+    s: &Session,
+    cmd: &str,
+    base: &Narration,
+    text: &str,
+    target: Tick,
+    lo: f64,
+    hi: f64,
+) -> Result<std::result::Result<(f64, Tick), Tick>> {
+    let natural = narration::speech_length(s, cmd, &at_pace(base, text, 1.0))?;
     // the speech is about inversely proportional to the pace: start there, then correct
     let mut pace = round_pace((natural.0 as f64 / target.0.max(1) as f64).clamp(lo, hi));
     let mut best: Option<(f64, Tick)> = None;
     for _ in 0..PACE_STEPS {
-        let speech = narration::speech_length(s, CMD, &at_pace(base, text, pace))?;
+        let speech = narration::speech_length(s, cmd, &at_pace(base, text, pace))?;
         if speech <= target {
             if best.is_none_or(|(b, _)| pace < b) {
                 best = Some((pace, speech));
@@ -163,7 +176,7 @@ fn fit_pace(s: &Session, base: &Narration, text: &str, target: Tick, lo: f64, hi
     match best {
         Some(b) => Ok(Ok(b)),
         None => {
-            let speech = narration::speech_length(s, CMD, &at_pace(base, text, hi))?;
+            let speech = narration::speech_length(s, cmd, &at_pace(base, text, hi))?;
             Ok(if speech <= target { Ok((hi, speech)) } else { Err(speech) })
         }
     }

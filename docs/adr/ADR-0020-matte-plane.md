@@ -1,16 +1,16 @@
 # ADR-0020 – Matte-sík a C0 szerződésben (CFA4-GREENSCREEN-MATTING-INTEGRATION-001, Z1b)
 
 **Dátum:** 2026-11-24 (javaslat) · 2026-12-11 (elfogadva) · **Állapot:** ELFOGADVA (István, 2026-12-11, „jóváhagyom, véglegesítsd”); a megvalósítás (Z1b/C2) a render F3 után indul ·
-**Terv:** [`CFA4-GREENSCREEN-MATTING-INTEGRATION-001-0.1`](../plans/CFA4-GREENSCREEN-MATTING-INTEGRATION-001-0.1.md) 7. pont (Z1b), S3–S6 ·
+**Terv:** [`CFA4-GREENSCREEN-MATTING-INTEGRATION-001-0.1`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-GREENSCREEN-MATTING-INTEGRATION-001-0.1.md) 7. pont (Z1b), S3–S6 ·
 **Igazítva:** a C0 v0.1 szerződés- és job API specifikáció javaslat 4. pontjához (jóváhagyásra vár; a szöveg a tulajdonos projektfájljai között van, a jóváhagyás után kerül a repóba); eltérés esetén a jóváhagyott C0-spec az érvényes ·
-**Címzett:** a `cfa4-render-contracts` (C0) gazdája, [`CFA4-RENDER-INTEGRATION-PLAN-001`](../plans/CFA4-RENDER-INTEGRATION-PLAN-001.md) A2 és C0 ·
+**Címzett:** a `cfa4-render-contracts` (C0) gazdája, [`CFA4-RENDER-INTEGRATION-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md) A2 és C0 ·
 **Érintett rész:** a C0 Frame ABI v0 mezőkészlete; ez a javaslat kódot nem változtat, crate-et nem hoz létre.
 
 ## 1. Miért kell
 
 A kulcsolók (Ultra Key, Color Key, Luma Key) és az AI-matte (BMV2, RVM, `ai.matting.*`) ugyanazt állítják elő: **folytonos, egycsatornás alfát**.
 Ma a matte nem önálló érték: csak a kulcsoló effekt kimenete (terv H6), az Object Mask `MaskRef` tárolója pedig bináris (0/1 futáshossz), finom hajszálakra nem alkalmas.
-A Z0 mérés ([`GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md`](../audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md)) szerint a két kulcsoló ellentétesen téved, ezért a módszerek közti váltás (S17) csak közös matte-szerződéssel lehet nem romboló.
+A Z0 mérés ([`GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md)) szerint a két kulcsoló ellentétesen téved, ezért a módszerek közti váltás (S17) csak közös matte-szerződéssel lehet nem romboló.
 
 ## 2. Javaslat
 

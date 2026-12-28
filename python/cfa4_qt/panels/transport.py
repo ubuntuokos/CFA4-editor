@@ -8,15 +8,17 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF
+from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QMenu, QToolButton, QWidget
 
 from ..i18n import N_, tr
+from ..design import content_panels as CP
+from ..design import scale
 
 BUTTON = 28  # egui's TRANSPORT_BUTTON
 ICON = 18
-ICON_COLOR = QColor(0xC8, 0xC8, 0xC8)
-ACCENT = QColor(0x40, 0x96, 0xF3)
+ICON_COLOR = QColor(CP.TRANSPORT_ICON)
+ACCENT = QColor(CP.TRANSPORT_ACCENT)
 
 
 @dataclass(frozen=True)
@@ -69,9 +71,9 @@ def _icon_path(name: str) -> tuple[QPainterPath, QPainterPath]:
             target.addPolygon(q)
             target.closeSubpath()
         else:
-            target.moveTo(q[0])
-            for p in list(q)[1:]:
-                target.lineTo(p)
+            target.moveTo(QPointF(*pts[0]))
+            for x, y in pts[1:]:
+                target.lineTo(QPointF(x, y))
 
     def bracket(x: float, right: bool) -> None:
         d = -4.0 if right else 4.0
@@ -189,7 +191,7 @@ class TransportBar(QWidget):
     def __init__(self, prefix: str, defs: tuple[TransportDef, ...], hidden: list[str], parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName(f"{prefix}.transport")
-        self.setFixedHeight(BUTTON + 6)
+        self.setFixedHeight(scale.px(BUTTON) + scale.px(6))
         self.prefix = prefix
         self.defs = defs
         self.hidden = list(hidden)
@@ -202,8 +204,9 @@ class TransportBar(QWidget):
             b.setToolTip(tr(d.label))
             b.setAccessibleName(tr(d.label))
             b.setIcon(transport_icon(d.icon, icon_color(self)))
-            b.setIconSize(QSize(20 if d.key == "toggle" else ICON, 20 if d.key == "toggle" else ICON))
-            b.setFixedSize(BUTTON, BUTTON)
+            _ic = scale.px(20 if d.key == "toggle" else ICON)
+            b.setIconSize(QSize(_ic, _ic))
+            b.setFixedSize(scale.px(BUTTON), scale.px(BUTTON))
             b.setAutoRaise(True)
             b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             b.clicked.connect(lambda _c=False, c=d.command: self.triggered.emit(c))
@@ -212,7 +215,7 @@ class TransportBar(QWidget):
         self.more.setObjectName(f"{prefix}.transport.more")
         self.more.setText("⋯")
         self.more.setToolTip(tr("More transport controls"))
-        self.more.setFixedSize(BUTTON, BUTTON)
+        self.more.setFixedSize(scale.px(BUTTON), scale.px(BUTTON))
         self.more.setAutoRaise(True)
         self.more.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.more.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -220,9 +223,9 @@ class TransportBar(QWidget):
         self.more.setMenu(self.more_menu)
         self.editor = QToolButton(self)
         self.editor.setObjectName(f"{prefix}.transport.editor")
-        self.editor.setIcon(transport_icon("plus", QColor(0x8C, 0x8C, 0x8C)))
+        self.editor.setIcon(transport_icon("plus", QColor(CP.DIM_GREY)))
         self.editor.setToolTip(tr("Button Editor"))
-        self.editor.setFixedSize(22, 22)
+        self.editor.setFixedSize(scale.px(22), scale.px(22))
         self.editor.setAutoRaise(True)
         self.editor.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.editor.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -236,7 +239,7 @@ class TransportBar(QWidget):
             self.icons[key] = (icon, color)
             self.buttons[key].setIcon(transport_icon(icon, color or icon_color(self)))
 
-    def changeEvent(self, e) -> None:
+    def changeEvent(self, e: QEvent) -> None:
         super().changeEvent(e)
         if e.type() == QEvent.Type.PaletteChange and hasattr(self, "editor"):
             for d in self.defs:
@@ -268,11 +271,11 @@ class TransportBar(QWidget):
 
         reset.triggered.connect(lambda: self.set_hidden(list(DEFAULT_HIDDEN)))
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self._layout()
 
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self._layout()
 
@@ -283,9 +286,9 @@ class TransportBar(QWidget):
         self.editor.setVisible(width >= 30)
         available = max(0.0, width - 46.0)
         n = len(shown)
-        gap = 6 if n * BUTTON + max(0, n - 1) * 6 <= available else 2
+        gap = 6 if n * scale.px(BUTTON) + max(0, n - 1) * 6 <= available else 2
         fits = n
-        while fits > 0 and fits * BUTTON + (fits - 1) * gap + (0 if fits == n else BUTTON + gap) > available:
+        while fits > 0 and fits * scale.px(BUTTON) + (fits - 1) * gap + (0 if fits == n else scale.px(BUTTON) + gap) > available:
             fits -= 1
         visible, self.overflow = shown[:fits], shown[fits:]
         total = len(visible) * (BUTTON + gap) - gap + ((BUTTON + gap) if self.overflow else 0)

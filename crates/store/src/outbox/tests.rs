@@ -16,6 +16,30 @@ fn internal_states_map_onto_the_six_event_fabric_subjects() {
     }
 }
 
+#[test]
+fn local_audit_outbox_keeps_events_across_reopen_and_ignores_a_torn_line() {
+    use cfa4_audit::{ActorKind, AuditEvent, Outcome};
+    use chrono::{TimeZone, Utc};
+
+    let n = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
+    let dir = std::env::temp_dir().join(format!("cfa4-audit-q-{}-{n}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let queue = crate::outbox::AuditOutbox::open(&dir).expect("open");
+    let at = Utc.with_ymd_and_hms(2026, 12, 22, 9, 0, 0).single().expect("time");
+    let event = AuditEvent::new("cfa4", "worker.started", ActorKind::System, "cfa4", "job", "00000000-0000-7000-8000-000000000001", Outcome::Success, at, None)
+        .expect("event");
+    queue.enqueue(&event).expect("enqueue");
+    assert_eq!(queue.pending_count().expect("count"), 1);
+    let again = crate::outbox::AuditOutbox::open(&dir).expect("reopen");
+    assert_eq!(again.pending_count().expect("count"), 1);
+    let path = dir.join("audit-outbox.jsonl");
+    let mut text = std::fs::read_to_string(&path).expect("read");
+    text.push_str("{\"torn\":");
+    std::fs::write(&path, text).expect("torn");
+    assert_eq!(again.pending_count().expect("torn ignored"), 1);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 fn new_task(id: &str) -> cfa4_tasks::NewTask {
     cfa4_tasks::NewTask {
         id: id.into(),

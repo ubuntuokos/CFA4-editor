@@ -27,7 +27,7 @@ schema_version = 1
 
 # Plans in the introduced scope: each must be named by at least one requirement's `plans`.
 scope_plans = [
-  "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md",
+  "https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md",
   "docs/plans/CFA4-AI-ORCHESTRATION-F2-WP0-leltar.md",
 ]
 
@@ -176,18 +176,18 @@ status = "active"
 [[requirement]]
 id = "CFA4-REQ-015"
 title = "TC-01: one agent rule register, checked in CI"
-source = "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
+source = "https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
 anchor = "WP2 – Szabályjegyzék + paritásteszt (TC-01)"
 kind = "plan"
 modules = ["docs/development/ai-orchestration/rules.toml", "python/tests/test_agent_rules_parity.py"]
-plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md", "docs/plans/CFA4-AI-ORCHESTRATION-F2-WP0-leltar.md"]
+plans = ["https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md", "docs/plans/CFA4-AI-ORCHESTRATION-F2-WP0-leltar.md"]
 issues = [1925, 1926]
 status = "active"
 
 [[requirement]]
 id = "CFA4-REQ-016"
 title = "TC-03: requirement and SPEC graph without dangling references"
-source = "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
+source = "https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
 anchor = "WP3 – Követelmény- és SPEC-gráf (TC-03)"
 kind = "plan"
 modules = [
@@ -196,16 +196,16 @@ modules = [
   "python/cfa4_devtools/spec_graph.py",
   "python/tests/test_spec_graph_parity.py",
 ]
-plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
+plans = ["https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
 status = "active"
 
 [[requirement]]
 id = "CFA4-REQ-017"
 title = "TC-02: one session, one container, one branch, at most one open PR"
-source = "docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md"
+source = "https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md"
 anchor = "### D-C3 – TC-02 Workspace Coordinator"
 kind = "plan"
-plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
+plans = ["https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
 rules = ["CFA4-RULE-032", "CFA4-RULE-031"]
 issues = [336]
 status = "active"
@@ -213,19 +213,19 @@ status = "active"
 [[requirement]]
 id = "CFA4-REQ-018"
 title = "AIQT 1.0.6 application profile (taken / skipped, with reasons)"
-source = "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
+source = "https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
 anchor = "WP1 – CFA4-AIQT-PROFILE-001"
 kind = "plan"
 modules = ["docs/development/ai-orchestration/CFA4-AIQT-PROFILE-001.md"]
-plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
+plans = ["https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
 status = "active"
 
 [[requirement]]
 id = "CFA4-REQ-019"
 title = "Execution-level enforcement of the prohibitions (hooks, permissions)"
-source = "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
+source = "https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
 anchor = "WP4 – Végrehajtási szintű érvényesítés"
 kind = "plan"
-plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
+plans = ["https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
 status = "planned"
 note = "Needs a separate owner approval (D-F2-3) to change .claude/settings.json; until then the prohibitions stay at text/ci level."

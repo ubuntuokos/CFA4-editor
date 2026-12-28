@@ -45,6 +45,9 @@ pub use caption_model::{
     CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
     is_valid_language_tag,
 };
+/// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
+/// type lives in one place.
+pub use cfa4_camera_core as camera;
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
@@ -54,7 +57,7 @@ pub use keyframe::{Interpolation, Keyframe, Param, ParamValue};
 pub use mask::{Mask, MaskMode, MaskPath, MaskSource, MaskVertex, TrackMethod, Tracker};
 pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
-pub use narration::{Narration, VocalPitch};
+pub use narration::{Narration, NarrationCue, NarrationWord, VocalPitch};
 pub use shared::Shared;
 pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
@@ -272,10 +275,34 @@ pub struct MediaClip {
     pub offline: bool,
     /// Proxy media, if attached.
     pub proxy: Option<MediaRef>,
+    /// What the full-resolution file looked like when the proxy was made from (or attached to) it.
+    /// None: nothing recorded (older projects), the proxy counts as current.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub proxy_source: Option<MediaIdentity>,
     /// Size and content fingerprint of the file when it was imported (or last linked); relinking
     /// checks a candidate against it. None for generators and projects from older builds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub identity: Option<MediaIdentity>,
+}
+
+impl MediaClip {
+    /// The attached proxy was made from other content than the file now linked.
+    pub fn proxy_is_stale(&self) -> bool {
+        self.proxy.is_some() && matches!((self.proxy_source, self.identity), (Some(made_from), Some(now)) if made_from != now)
+    }
+
+    /// The proxy to play in place of the media: the attached one unless it is stale.
+    pub fn current_proxy(&self) -> Option<&MediaRef> {
+        if self.proxy_is_stale() { None } else { self.proxy.as_ref() }
+    }
+
+    /// Call before the content behind `media` changes: the attached proxy still shows the old one.
+    pub fn keep_proxy_source(&mut self) {
+        if self.proxy.is_some() && self.proxy_source.is_none() {
+            // no recorded identity: a value no real file has
+            self.proxy_source = Some(self.identity.unwrap_or(MediaIdentity { size: 0, fingerprint: 0 }));
+        }
+    }
 }
 
 /// What a media file looked like when it was linked: its size plus a fast content fingerprint
@@ -581,6 +608,10 @@ pub struct Marker {
     pub comment: String,
     pub kind: MarkerKind,
     pub color: Label,
+    /// The production shot the marker stands for: the UUID of a BacklotHub shot, only a reference
+    /// (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 PS-2). The engine checks the format. Schema v23.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shot_ref: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -1426,14 +1457,19 @@ pub struct Project {
     /// the project item it belongs to. Schema v18.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub external: BTreeMap<ItemId, Vec<external::ExternalRecord>>,
-    /// 3D assets (glTF, OBJ, STL references with their import report and node overrides); absent
-    /// when the project has none. Schema v19 (CFA4-OPENUSD-3D-001, U1).
+    /// 3D assets (glTF, OBJ, STL references with their import report and node overrides) and the
+    /// G2 scene core (cameras, lights, Tick animation, viewport); absent when the project has none.
+    /// Schema v19 (CFA4-OPENUSD-3D-001, U1), extended in v22 (CFA4-THREEJS-PLAN-001 G2).
     #[serde(default, skip_serializing_if = "scene3d::Scene3d::is_empty")]
     pub scene3d: scene3d::Scene3d,
     /// CFX expressions (source, hash, parameters); never the approval. Absent when the project has
     /// none. Schema v20 (CFA4-AX-INTERPRETER-001, X3).
     #[serde(default, skip_serializing_if = "expr::Expressions::is_empty")]
     pub expressions: expr::Expressions,
+    /// Cameras (CFA4-CAMERA-INTELLIGENCE-001 F1; Camera Entity, pose, calibration, ...).
+    /// Schema v24. Additive: missing in old projects, defaults to empty.
+    #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
+    pub camera: camera::CameraProject,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1511,6 +1547,15 @@ pub struct ProjectLut {
     pub format: String,
     /// The file's text.
     pub text: std::sync::Arc<str>,
+    /// Colour space the LUT expects (a `cfa4_color::ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub input_space: Option<String>,
+    /// Colour space the LUT produces (a `ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub output_space: Option<String>,
+    /// `technical` or `creative`, when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
 }
 
 impl Default for Project {
@@ -1544,6 +1589,7 @@ impl Project {
             external: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
+            camera: camera::CameraProject::default(),
         }
     }
 
@@ -1583,6 +1629,7 @@ impl Project {
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
+        self.camera.cameras.keys().for_each(|id| see(id.0));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {
@@ -2120,6 +2167,7 @@ mod tests {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,
@@ -2498,5 +2546,32 @@ mod tests {
         assert_eq!(p.source_par(adj), None);
         assert_eq!(p.conformed_source_size(adj, (4, 3)), Some((1440.0, 1080.0)));
         assert_eq!(p.source_par(ItemId(987_654_321)), None);
+    }
+
+    /// F1 §11: a project JSON without a `camera` key opens with an empty default section.
+    #[test]
+    fn project_json_without_camera_key_loads_empty_camera_section() {
+        let p = Project::new("Legacy cameras");
+        let mut v = serde_json::to_value(&p).unwrap();
+        v.as_object_mut().unwrap().remove("camera");
+        let back: Project = serde_json::from_value(v).unwrap();
+        assert!(back.camera.is_empty());
+        assert_eq!(back.name, "Legacy cameras");
+    }
+
+    /// F1 §11: a newer file that carries `camera` is still readable by a reader that ignores unknown fields.
+    #[test]
+    fn project_json_with_camera_key_is_ignored_by_old_reader() {
+        #[derive(serde::Deserialize)]
+        struct OldProject {
+            name: String,
+        }
+        let mut p = Project::new("With cameras");
+        let id = camera::CameraId(p.alloc_id());
+        p.camera.cameras.insert(id, camera::CameraEntity::new(id));
+        let v = serde_json::to_value(&p).unwrap();
+        assert!(v.get("camera").is_some());
+        let old: OldProject = serde_json::from_value(v).unwrap();
+        assert_eq!(old.name, "With cameras");
     }
 }

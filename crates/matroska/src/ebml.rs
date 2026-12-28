@@ -259,15 +259,22 @@ impl Lacing {
 /// Split laced block payload. `data` starts right after the block's flags byte and runs to the end
 /// of the block. Returns `(offset, len)` of each frame relative to `data`.
 pub fn parse_lacing(lacing: Lacing, data: &[u8]) -> Result<Vec<(usize, usize)>> {
+    parse_lacing_prefix(lacing, data, data.len())
+}
+
+/// [`parse_lacing`] from the first bytes of the block only: `data` is a prefix of the payload
+/// that holds the whole lace header, `total` the payload's full length. A lace header is small,
+/// so an index of a file never has to hold a whole (possibly huge) laced block in memory.
+pub fn parse_lacing_prefix(lacing: Lacing, data: &[u8], total: usize) -> Result<Vec<(usize, usize)>> {
     if lacing == Lacing::None {
-        return Ok(vec![(0, data.len())]);
+        return Ok(vec![(0, total)]);
     }
     let Some(&n1) = data.first() else { return invalid("laced block without frame count") };
     let count = n1 as usize + 1;
     let mut pos = 1usize;
     let mut sizes = Vec::with_capacity(count);
     match lacing {
-        Lacing::None => return Ok(vec![(0, data.len())]),
+        Lacing::None => return Ok(vec![(0, total)]),
         Lacing::Xiph => {
             for _ in 0..count - 1 {
                 let mut s = 0usize;
@@ -300,7 +307,7 @@ pub fn parse_lacing(lacing: Lacing, data: &[u8]) -> Result<Vec<(usize, usize)>> 
             }
         }
         Lacing::FixedSize => {
-            let rest = data.len() - pos;
+            let Some(rest) = total.checked_sub(pos) else { return invalid("laced block without frame count") };
             if !rest.is_multiple_of(count) {
                 return invalid("fixed-size lacing does not divide block");
             }
@@ -308,10 +315,10 @@ pub fn parse_lacing(lacing: Lacing, data: &[u8]) -> Result<Vec<(usize, usize)>> 
         }
     }
     let used: usize = sizes.iter().try_fold(0usize, |a, &s| a.checked_add(s)).unwrap_or(usize::MAX);
-    if pos > data.len() || used > data.len() - pos {
+    if pos > total || used > total - pos {
         return invalid("lace sizes exceed block");
     }
-    sizes.push(data.len() - pos - used);
+    sizes.push(total - pos - used);
     let mut out = Vec::with_capacity(count);
     for s in sizes {
         out.push((pos, s));
@@ -322,6 +329,22 @@ pub fn parse_lacing(lacing: Lacing, data: &[u8]) -> Result<Vec<(usize, usize)>> 
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_lace_header_prefix_gives_the_same_frames_as_the_whole_block() {
+        // Xiph lacing, 3 frames of 4, 5 and 6 bytes
+        let mut whole = vec![2u8, 4, 5];
+        whole.extend(std::iter::repeat_n(7u8, 15));
+        let full = super::parse_lacing(super::Lacing::Xiph, &whole).unwrap();
+        let prefix = super::parse_lacing_prefix(super::Lacing::Xiph, &whole[..3], whole.len()).unwrap();
+        assert_eq!(full, prefix);
+        assert_eq!(full, vec![(3, 4), (7, 5), (12, 6)]);
+        // a huge payload is described without holding it: the sizes come from the header and the total
+        let huge = super::parse_lacing_prefix(super::Lacing::FixedSize, &[1u8], (1 << 31) + 1).unwrap();
+        assert_eq!(huge.len(), 2);
+        // a header that runs past the prefix is damage, not a panic
+        assert!(super::parse_lacing_prefix(super::Lacing::Xiph, &[2u8, 4], 100).is_err());
+    }
+
     use super::*;
 
     #[test]

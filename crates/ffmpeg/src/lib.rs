@@ -49,7 +49,7 @@ pub mod vvc_export;
 pub mod vvenc;
 
 pub use crosscheck::{FfmpegCrossCheck, TASK_ID as CROSSCHECK_TASK_ID, analyse_path};
-pub use route::{ROUTE_ID, amf_route_backend, route_backend};
+pub use route::{ROUTE_ID, amf_route_backend, libvvenc_route_backend, route_backend, vvc_routed_in};
 
 /// Errors of the FFmpeg backend. Every failure is reported, never a panic.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

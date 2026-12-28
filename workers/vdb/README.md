@@ -1,6 +1,6 @@
 # cfa4-vdb-worker (N1, CFA4-DNEG-TECHNOLOGY-ADAPTATION-001)
 
-Separate-process OpenVDB reader (C++, Apache-2.0 library; owner approval Q3, 2026-11-21). The Rust side is `crates/vdb`
+Separate-process OpenVDB reader (C++ library, MPL-2.0 in the Ubuntu 26.04 package 10.0.1 (MPL-2.0 up to 11.x, Apache-2.0 only from 12.0.0), dynamically linked, no OpenVDB code copied; owner approval Q3, 2026-11-21). The Rust side is `crates/vdb`
 (`cfa4-vdb`): it runs one command per process, bounds time and output, and turns every worker failure into an `Err`.
 
 Build (optional, never part of `cargo` or CI; the user installs the packages, nothing is downloaded):

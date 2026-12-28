@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# System GStreamer fallback (ADR 0002). Libraries are LGPL-2.1-or-later, dynamically linked.
+
+schema_version = "cfa4.adapter/v1"
+adapter_id = "fallback.gstreamer"
+display_name = "GStreamer fallback"
+kind = "FallbackMedia"
+version = "1.0.0"
+sandbox_profile = "mediaHost"
+fallback_priority = 90
+route_backend_id = "gstreamer"
+network = "none"
+notes = "Last media fallback after the own engine and FFmpeg (ADR 0002, ADR 0005)."
+
+[[capabilities]]
+id = "video.decode.fallback"
+version = 1
+
+[[capabilities]]
+id = "media.fallback"
+version = 1
+
+[license]
+spdx = "LGPL-2.1-or-later"
+gpl3_compat = "Compatible"
+
+[entrypoint]
+library = "gstreamer"
+
+[resource_profile]
+cpu_threads_max = 16
+ram_mib_max = 2048
+gpu = "optional"
+vram_mib_min = 0
+npu = "none"
+
+[provenance]
+source = "crates/gstreamer"
+source_revision = "system"
+build = "ubuntu-package"
+sha256 = ""
+
+[platform]
+os = "ubuntu-26.04"
+arch = "x86_64"

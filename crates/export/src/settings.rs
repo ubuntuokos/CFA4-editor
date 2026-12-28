@@ -647,6 +647,9 @@ pub struct ExportMetadata {
     pub copyright: String,
     pub description: String,
     pub comment: String,
+    /// Path of a JPEG or PNG picture written as the file's cover art (MP4, MOV and M4A; Kdenlive plan
+    /// KDN-15). Empty: none.
+    pub cover: String,
 }
 
 impl ExportMetadata {

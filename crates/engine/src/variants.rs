@@ -96,7 +96,7 @@ fn fill_runs(text: &str, row: &[(String, String)], runs: &[StyleRun]) -> Vec<Sty
     runs
 }
 
-fn file_safe(s: &str) -> String {
+pub(crate) fn file_safe(s: &str) -> String {
     let t: String = s.chars().map(|c| if c.is_alphanumeric() || " -_.()".contains(c) { c } else { '_' }).collect();
     let t = t.trim().trim_matches('.').to_string();
     if t.is_empty() { "Variant".into() } else { t.chars().take(80).collect() }
@@ -190,7 +190,7 @@ fn apply_row(
 
 /// `label`, or `label (2)`, `label (3)`… when an earlier variant already took it (compared as
 /// file names, case-insensitively), so no two variants export to the same file.
-fn unique(label: String, taken: &mut std::collections::HashSet<String>) -> String {
+pub(crate) fn unique(label: String, taken: &mut std::collections::HashSet<String>) -> String {
     let mut out = label.clone();
     let mut k = 2u32;
     while !taken.insert(out.to_lowercase()) {

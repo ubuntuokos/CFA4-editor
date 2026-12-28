@@ -221,4 +221,4 @@ echo "Hardware acceleration methods: $("$ffmpeg" -hide_banner -hwaccels | tail -
 echo
 echo "Build CFA4 against it:"
 echo "  export PKG_CONFIG_PATH=${base}/lib/pkgconfig"
-echo "  cargo build --release -p cfa4 -p cfa4-cli --features cfa4/ffmpeg,cfa4-cli/ffmpeg"
+echo "  cargo build --release -p cfa4-cli --features cfa4-cli/ffmpeg"
