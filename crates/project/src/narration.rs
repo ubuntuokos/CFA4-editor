@@ -10,9 +10,6 @@ use serde::{Deserialize, Serialize};
 
 /// Longest script accepted, in bytes.
 pub const MAX_TEXT_BYTES: usize = 64 * 1024;
-/// Most cue points of one narration, and the longest name (as `cfa4_tts::script`).
-pub const MAX_CUES: usize = 256;
-pub const MAX_CUE_NAME: usize = 64;
 /// Pace limits (speaking rate multiplier).
 pub const MIN_PACE: f64 = 0.5;
 pub const MAX_PACE: f64 = 2.0;
@@ -87,30 +84,34 @@ pub struct Narration {
     /// Length of the speech in the generated file. The file can be longer: when an edit made the
     /// speech shorter than its clip, the file is padded with silence to the clip's length.
     pub speech_duration: Tick,
-    /// The words of the script and when the voice says them; empty when the voice cannot tell
-    /// (the built-in voices) or the narration was made before word times.
+    /// When each script word is heard, from the start of the generated file. Empty when the voice
+    /// does not give word times.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub words: Vec<NarrationWord>,
-    /// The script's `[cue name]` points; empty without word times.
+    /// The `[cue name]` markers of the script, placed in the generated file.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub cues: Vec<NarrationCue>,
 }
 
-/// A spoken word as written, with its punctuation. Times are from the start of the generated
-/// file; `end` is exclusive.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+/// A spoken word of a narration, in media time (the same shape as a transcript word).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NarrationWord {
+    /// The word as written in the script, with its punctuation.
     pub text: String,
     pub start: Tick,
+    /// Just after the word (exclusive).
     pub end: Tick,
 }
 
-/// A named point of the narration.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+/// A named moment of a narration, in media time.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NarrationCue {
     pub name: String,
-    pub time: Tick,
+    pub at: Tick,
 }
+
+/// Most words kept (a [`MAX_TEXT_BYTES`] script cannot hold more).
+pub const MAX_WORDS: usize = MAX_TEXT_BYTES / 2 + 1;
 
 impl Narration {
     /// Check values read from a project file or a command.
@@ -124,21 +125,11 @@ impl Narration {
         if self.speech_duration < Tick::ZERO {
             return Err("negative speech duration".into());
         }
-        let mut at = Tick::ZERO;
-        let mut bytes = 0usize;
-        for w in &self.words {
-            if w.start < at || w.end < w.start {
-                return Err("the word times are out of order".into());
-            }
-            at = w.end;
-            bytes = bytes.saturating_add(w.text.len()).saturating_add(1);
+        if self.words.len() > MAX_WORDS || self.cues.len() > MAX_WORDS {
+            return Err("too many word times".into());
         }
-        // every word is a part of the script
-        if bytes > self.text.len().saturating_mul(2).saturating_add(1) {
-            return Err("the words are longer than the script".into());
-        }
-        if self.cues.len() > MAX_CUES || self.cues.iter().any(|c| c.time < Tick::ZERO || c.name.chars().count() > MAX_CUE_NAME) {
-            return Err("invalid cue points".into());
+        if self.words.iter().any(|w| w.start < Tick::ZERO || w.end < w.start) || self.cues.iter().any(|c| c.at < Tick::ZERO) {
+            return Err("invalid word time".into());
         }
         Ok(())
     }
@@ -157,7 +148,7 @@ mod tests {
             pace: 1.25,
             speech_duration: Tick::from_seconds_f64(2.5),
             words: vec![NarrationWord { text: "Hello".into(), start: Tick::ZERO, end: Tick(10) }],
-            cues: vec![NarrationCue { name: "in".into(), time: Tick(10) }],
+            cues: vec![NarrationCue { name: "intro".into(), at: Tick(10) }],
         }
     }
 
@@ -167,6 +158,13 @@ mod tests {
         let s = serde_json::to_string(&n).unwrap();
         assert!(s.contains("\"pitch\":\"high\""), "{s}");
         assert_eq!(serde_json::from_str::<Narration>(&s).unwrap(), n);
+        // a project saved before word times loads, and a narration without them is written as before
+        let mut old = n;
+        old.words.clear();
+        old.cues.clear();
+        let s = serde_json::to_string(&old).unwrap();
+        assert!(!s.contains("words") && !s.contains("cues"), "{s}");
+        assert_eq!(serde_json::from_str::<Narration>(&s).unwrap(), old);
     }
 
     #[test]

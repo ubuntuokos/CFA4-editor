@@ -82,10 +82,11 @@ impl Voice for FormantVoice {
 
     fn synthesize(&self, text: &str, params: &Params) -> Result<Audio, TtsError> {
         check_text(text)?;
-        params.check()?;
-        // cue points are not spoken; these voices report no word times
+        // cue markers are silent (check_text has validated them)
         let (text, _) = script::strip_cues(text).map_err(TtsError::Invalid)?;
-        let segments = script::parse(&text);
+        let text = text.as_str();
+        params.check()?;
+        let segments = script::parse(text);
         // phones per speech segment, and the length check before anything is rendered
         let mut plan: Vec<Piece> = Vec::with_capacity(segments.len());
         let mut total_ms = 0.0f64;
@@ -132,7 +133,7 @@ impl Voice for FormantVoice {
         } else if !peak.is_finite() {
             return Err(TtsError::Invalid("synthesis produced invalid samples".into()));
         }
-        Ok(Audio { samples: out, sample_rate: SAMPLE_RATE, words: Vec::new(), cues: Vec::new() })
+        Ok(Audio { samples: out, sample_rate: SAMPLE_RATE, ..Audio::default() })
     }
 }
 

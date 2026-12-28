@@ -1,7 +1,5 @@
 //! Text normalization: script → spoken words (see the crate docs).
 
-use std::ops::Range;
-
 /// Language a script is normalized for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Lang {
@@ -11,6 +9,7 @@ pub enum Lang {
     EnGb,
 }
 
+use std::ops::Range;
 /// A piece of a normalized script.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Token {
@@ -58,8 +57,8 @@ pub fn normalize(text: &str, lang: Lang) -> Result<Vec<Token>, NormalizeError> {
     Ok(normalize_spans(text, lang)?.into_iter().map(|(t, _)| t).collect())
 }
 
-/// [`normalize`], with the byte range of `text` each token came from. A written form that is
-/// spoken as several words (`$5.50`) gives several tokens with the same range.
+/// [`normalize`], with the byte range of `text` each token was read from. Tokens made from one
+/// stretch of the script (`$5` → "five", "dollars") share a range.
 pub fn normalize_spans(text: &str, lang: Lang) -> Result<Vec<(Token, Range<usize>)>, NormalizeError> {
     if text.len() > MAX_INPUT {
         return Err(NormalizeError::TooLong);
@@ -192,7 +191,7 @@ pub fn normalize_spans(text: &str, lang: Lang) -> Result<Vec<(Token, Range<usize
                 out.push(Token::Punct(c));
             }
         }
-        spans.resize(out.len(), start..pos);
+        spans.resize(out.len(), start..pos.min(text.len()));
     }
     Ok(out.into_iter().zip(spans).collect())
 }

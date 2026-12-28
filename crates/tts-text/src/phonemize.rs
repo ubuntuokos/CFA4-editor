@@ -228,37 +228,27 @@ pub enum Chunk {
     },
 }
 
+/// Where one script word went in a phoneme chunk.
+#[derive(Clone, Debug, PartialEq)]
+pub struct WordSpan {
+    /// Byte range of the script it was read from (see [`crate::normalize::normalize_spans`]).
+    pub source: Range<usize>,
+    /// Char range of its phonemes in the chunk.
+    pub chars: Range<usize>,
+}
+
 /// Script → chunks: normalize, then phonemize each sentence (one
 /// [`Chunk::Phonemes`] per sentence, split when over [`MAX_CHUNK_CHARS`]).
 /// Never crashes; hostile input degrades (docs/rules/never-crash.md §0).
 pub fn phonemize(text: &str, lang: Lang, lex: &Lexicon, overrides: &Overrides) -> Result<Vec<Chunk>, NormalizeError> {
-    Ok(phonemize_timed(text, lang, lex, overrides)?.into_iter().map(|c| c.chunk).collect())
+    Ok(phonemize_spans(text, lang, lex, overrides)?.into_iter().map(|(c, _)| c).collect())
 }
 
-/// Where one spoken word sits in a chunk's phonemes and in the script.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct WordSpan {
-    /// Character (not byte) range in the [`Chunk::Phonemes`] string.
-    pub phonemes: Range<usize>,
-    /// Byte range in the script the word was read from.
-    pub source: Range<usize>,
-}
-
-/// A [`Chunk`] with the positions word timing needs.
-#[derive(Clone, Debug, PartialEq)]
-pub struct TimedChunk {
-    pub chunk: Chunk,
-    /// The words of a [`Chunk::Phonemes`], in order; empty for a pause.
-    pub words: Vec<WordSpan>,
-    /// For a [`Chunk::Pause`], the marker's byte range in the script.
-    pub marker: Option<Range<usize>>,
-}
-
-/// [`phonemize`], keeping where every word came from.
-pub fn phonemize_timed(text: &str, lang: Lang, lex: &Lexicon, overrides: &Overrides) -> Result<Vec<TimedChunk>, NormalizeError> {
+/// [`phonemize`], with the script words of each chunk (empty for pauses).
+pub fn phonemize_spans(text: &str, lang: Lang, lex: &Lexicon, overrides: &Overrides) -> Result<Vec<(Chunk, Vec<WordSpan>)>, NormalizeError> {
     let tokens = normalize::normalize_spans(text, lang)?;
     let overrides = bounded_overrides(overrides);
-    let mut chunks: Vec<TimedChunk> = Vec::new();
+    let mut chunks = Vec::new();
     let mut sentence: Vec<(Token, Range<usize>)> = Vec::new();
     for (token, span) in tokens {
         match token {
@@ -274,7 +264,7 @@ pub fn phonemize_timed(text: &str, lang: Lang, lex: &Lexicon, overrides: &Overri
             }
             Token::Pause { millis } => {
                 flush_sentence(&mut sentence, &mut chunks, lex, &overrides, lang);
-                chunks.push(TimedChunk { chunk: Chunk::Pause { millis }, words: Vec::new(), marker: Some(span) });
+                chunks.push((Chunk::Pause { millis }, Vec::new()));
             }
             other => sentence.push((other, span)),
         }
@@ -301,49 +291,52 @@ fn bounded_overrides(overrides: &Overrides) -> BTreeMap<String, String> {
 }
 
 /// Phonemize one buffered sentence into zero or more `Phonemes` chunks.
-fn flush_sentence(sentence: &mut Vec<(Token, Range<usize>)>, chunks: &mut Vec<TimedChunk>, lex: &Lexicon, overrides: &BTreeMap<String, String>, lang: Lang) {
+fn flush_sentence(
+    sentence: &mut Vec<(Token, Range<usize>)>,
+    chunks: &mut Vec<(Chunk, Vec<WordSpan>)>,
+    lex: &Lexicon,
+    overrides: &BTreeMap<String, String>,
+    lang: Lang,
+) {
     let tokens = std::mem::take(sentence);
     let mut out = String::new();
-    let mut len = 0usize; // characters in `out`
-    let mut words: Vec<WordSpan> = Vec::new();
-    for (token, source) in &tokens {
+    // script range → byte range in `out`
+    let mut words: Vec<(Range<usize>, Range<usize>)> = Vec::new();
+    for (token, span) in &tokens {
         match token {
             Token::Word(w) => {
                 let Some(p) = word_phonemes(w, lex, Some(overrides), lang) else { continue };
                 if !out.is_empty() {
                     out.push(' ');
-                    len += 1;
                 }
-                let n = p.chars().count();
-                words.push(WordSpan { phonemes: len..len + n, source: source.clone() });
+                let at = out.len();
                 out.push_str(&p);
-                len += n;
+                words.push((span.clone(), at..out.len()));
             }
             Token::Punct(c) => {
                 if KEPT_PUNCT.contains(c) {
                     out.push(*c);
-                    len += 1;
                 }
             }
             Token::Pause { .. } | Token::SentenceEnd | Token::SentenceEndWith(_) => {}
         }
     }
-    // the pieces are substrings of `out`, in order
-    let mut byte = 0usize;
+    let mut from = 0;
     for piece in split_long_chunk(out.clone()) {
         if piece.is_empty() {
             continue;
         }
-        let at = out.get(byte..).and_then(|rest| rest.find(&piece)).map_or(byte, |i| byte + i);
-        byte = at + piece.len();
-        let first = out.get(..at).map_or(0, |head| head.chars().count());
-        let end = first + piece.chars().count();
+        // pieces are substrings of `out`, in order
+        let at = out.get(from..).and_then(|rest| rest.find(&piece)).map_or(from, |i| from + i);
+        let end = at + piece.len();
+        from = end;
+        let chars = |b: usize| out.get(at..b).map_or(0, |s| s.chars().count());
         let inside = words
             .iter()
-            .filter(|w| w.phonemes.start < end && first < w.phonemes.end)
-            .map(|w| WordSpan { phonemes: w.phonemes.start.max(first) - first..w.phonemes.end.min(end) - first, source: w.source.clone() })
+            .filter(|(_, r)| r.start < end && r.end > at)
+            .map(|(source, r)| WordSpan { source: source.clone(), chars: chars(r.start.max(at))..chars(r.end.min(end)) })
             .collect();
-        chunks.push(TimedChunk { chunk: Chunk::Phonemes(piece), words: inside, marker: None });
+        chunks.push((Chunk::Phonemes(piece), inside));
     }
 }
 

@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -151,6 +152,26 @@ class OfflinePackagingTests(unittest.TestCase):
         # CFA4-DCPOMATIC-002 E2: a failed build must not leave the job green
         jobs = DCPOMATIC.read_text().split("\njobs:", 1)[1]
         self.assertNotIn("continue-on-error", jobs)
+
+    def test_dcpomatic_build_step_ends_before_the_job(self):
+        # a job that times out is cancelled and its cache is not saved; a step that does is not
+        for path, steps in ((HOSTED, ["package_build"]), (DCPOMATIC, ["dev_build", "package_build"])):
+            text = path.read_text()
+            job = int(re.search(r"^    timeout-minutes: (\d+)$", text, re.M).group(1))
+            limits = []
+            for step in steps:
+                body = text.split(f"        id: {step}\n", 1)[1].split("      - name:", 1)[0]
+                limits.append(int(re.search(r"^        timeout-minutes: (\d+)$", body, re.M).group(1)))
+            self.assertLessEqual(sum(limits), job - 45, path.name)
+
+    def test_dcpomatic_copies_get_their_name_last(self):
+        # the cache keeps unfinished builds too: a half copy must not pass for a finished one
+        script = DCPOMATIC_BUILD.read_text()
+        for final in ("$P/bin/dcpomatic2_openssl", "$P/include/fast_float"):
+            copies = [line for line in script.splitlines() if line.strip().startswith("cp ") and final in line]
+            self.assertEqual(len(copies), 1, final)
+            self.assertTrue(copies[0].endswith(f'"{final}.part"'), copies[0])
+            self.assertIn(f'mv "{final}.part" "{final}"', script)
 
     def _fetch_with_failing_git(self, tmp, failures, tries):
         """Run the build script against a `git` whose first `failures` clones fail."""

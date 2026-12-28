@@ -1,164 +1,205 @@
-//! Word times of a spoken script: the voice reports when the text it read was said, and this
-//! gives those times to the words as they are written.
+//! Word times and named cue points of a synthesized narration (CFA4-EXPLAINER-VIDEO-001 EX-2).
+//!
+//! Times are sample positions in the [`crate::Audio`]. A word's text is the script's own
+//! whitespace-separated word (`$5`, `Dr.`), never the normalized spoken form, so captions made
+//! from it equal the script.
 
 use std::ops::Range;
 
-use crate::script::Cue;
+use crate::script::{self, Segment};
 
-/// A word of the script as written (punctuation included) and when it is spoken, in samples from
-/// the start of the audio; `end` is exclusive.
+/// A script word and when it is heard.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct SpokenWord {
+pub struct WordTime {
     pub text: String,
-    pub start: u64,
-    pub end: u64,
+    /// First sample.
+    pub start: usize,
+    /// One past the last sample.
+    pub end: usize,
 }
 
-/// A cue point and its sample.
+/// A `[cue name]` marker and the sample it points at.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct SpokenCue {
+pub struct CueTime {
     pub name: String,
-    pub sample: u64,
+    pub at: usize,
 }
 
-/// A stretch of audio and the bytes of the script it reads.
+/// Samples in which the script bytes `source` are spoken.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Piece {
+pub struct Spoken {
     pub source: Range<usize>,
-    pub start: u64,
-    pub end: u64,
+    pub samples: Range<usize>,
 }
 
-struct Group {
-    runs: Range<usize>,
-    start: u64,
-    end: u64,
-}
-
-/// The words of `text`, timed by `pieces` (in script order). `markers` are the parts of `text`
-/// that are not words (pause markers). Written words read as one stretch (`3 %`) become one word;
-/// one that is not spoken (a lone dash) joins its neighbour, so the words say the whole script.
-pub fn words(text: &str, markers: &[Range<usize>], pieces: &[Piece]) -> Vec<SpokenWord> {
-    let runs = runs(text, markers);
-    let mut groups: Vec<Group> = Vec::new();
-    for p in pieces {
-        let first = runs.partition_point(|r| r.end <= p.source.start);
-        let last = runs.partition_point(|r| r.start < p.source.end);
-        if first >= last {
-            continue;
-        }
-        match groups.last_mut() {
-            Some(g) if first < g.runs.end => {
-                g.runs.end = g.runs.end.max(last);
-                g.end = g.end.max(p.end);
-            }
-            _ => groups.push(Group { runs: first..last, start: p.start, end: p.end.max(p.start) }),
-        }
-    }
-    // unspoken runs: to the word before, the leading ones to the first word
-    let mut next = runs.len();
-    for (i, g) in groups.iter_mut().enumerate().rev() {
-        g.runs.end = next;
-        next = g.runs.start;
-        if i == 0 {
-            g.runs.start = 0;
-        }
-    }
-    let mut at = 0;
-    groups
-        .into_iter()
-        .map(|g| {
-            let text = runs.get(g.runs).unwrap_or_default().iter().filter_map(|r| text.get(r.clone())).collect::<Vec<_>>().join(" ");
-            let start = g.start.max(at);
-            let end = g.end.max(start);
-            at = end;
-            SpokenWord { text, start, end }
-        })
-        .collect()
-}
-
-/// When each cue happens: the start of the first word written after it, else `end`.
-pub fn cues(text: &str, markers: &[Range<usize>], pieces: &[Piece], cues: Vec<Cue>, end: u64) -> Vec<SpokenCue> {
-    let runs = runs(text, markers);
-    cues.into_iter()
-        .map(|c| {
-            let word = runs.get(runs.partition_point(|r| r.start < c.at));
-            let sample = word.and_then(|w| pieces.iter().find(|p| p.source.end > w.start)).map_or(end, |p| p.start);
-            SpokenCue { name: c.name, sample }
-        })
-        .collect()
-}
-
-/// The byte ranges of the written words: separated by white space or a marker.
-fn runs(text: &str, markers: &[Range<usize>]) -> Vec<Range<usize>> {
+/// The script's words (byte ranges), pause markers left out.
+fn script_words(text: &str) -> Vec<Range<usize>> {
     let mut out = Vec::new();
-    let mut open: Option<usize> = None;
-    let mut marker = 0;
-    for (i, c) in text.char_indices() {
-        while markers.get(marker).is_some_and(|m| m.end <= i) {
-            marker += 1;
+    let mut cursor = 0;
+    for segment in script::parse(text) {
+        let Segment::Speech(speech) = segment else { continue };
+        let Some(base) = text.get(cursor..).and_then(|rest| rest.find(speech.as_str())).map(|i| cursor + i) else { continue };
+        cursor = base + speech.len();
+        for word in speech.split_whitespace() {
+            // `split_whitespace` yields subslices of `speech`
+            let at = base + (word.as_ptr() as usize).saturating_sub(speech.as_ptr() as usize);
+            out.push(at..at + word.len());
         }
-        if c.is_whitespace() || markers.get(marker).is_some_and(|m| m.contains(&i)) {
-            if let Some(start) = open.take() {
-                out.push(start..i);
-            }
-        } else if open.is_none() {
-            open = Some(i);
-        }
-    }
-    if let Some(start) = open {
-        out.push(start..text.len());
     }
     out
+}
+
+/// Give every script word the time of what was spoken for it. Spoken text covering several words
+/// is shared between them by length. A word with nothing to say (a lone dash) is joined to the
+/// word before it (or after it, at the start), so no script text is lost.
+pub fn align(text: &str, spoken: &[Spoken]) -> Vec<WordTime> {
+    let words = script_words(text);
+    let mut times: Vec<Option<Range<usize>>> = vec![None; words.len()];
+    for s in spoken {
+        let first = words.partition_point(|w| w.end <= s.source.start);
+        let hit: Vec<usize> = (first..words.len()).take_while(|&i| words.get(i).is_some_and(|w| w.start < s.source.end)).collect();
+        let total: usize = hit.iter().filter_map(|&i| words.get(i)).map(Range::len).sum();
+        let span = s.samples.end.saturating_sub(s.samples.start);
+        let mut done = 0usize;
+        for i in hit {
+            let len = words.get(i).map_or(0, Range::len);
+            let at = |n: usize| s.samples.start + (span as u128 * n as u128 / total.max(1) as u128) as usize;
+            let part = at(done)..at(done + len);
+            done += len;
+            if let Some(t) = times.get_mut(i) {
+                *t = Some(match t.take() {
+                    Some(old) => old.start.min(part.start)..old.end.max(part.end),
+                    None => part,
+                });
+            }
+        }
+    }
+    let mut out: Vec<WordTime> = Vec::new();
+    let mut leading = String::new();
+    for (word, time) in words.into_iter().zip(times) {
+        let piece = text.get(word).unwrap_or_default();
+        match (time, out.last_mut()) {
+            (Some(t), _) => {
+                let joined = std::mem::take(&mut leading) + piece;
+                out.push(WordTime { text: joined, start: t.start, end: t.end });
+            }
+            (None, Some(last)) => {
+                last.text.push(' ');
+                last.text.push_str(piece);
+            }
+            (None, None) => {
+                leading.push_str(piece);
+                leading.push(' ');
+            }
+        }
+    }
+    out
+}
+
+/// Quieter than this is silence (peak of a 5 ms window).
+const SILENCE: f32 = 0.02;
+/// How far before its predicted start a word may be found to begin, ms.
+const LEAD_MS: u32 = 150;
+
+/// Pull word times onto the sound. The voice's durations give a word's trailing silence to its
+/// last phoneme, and the sound can start a little before the predicted time: so a word ends where
+/// its sound ends, and one that follows silence starts where its sound starts.
+pub fn snap_to_sound(words: &mut [WordTime], samples: &[f32], rate: u32) {
+    let window = (rate as usize / 200).max(1);
+    let lead = (u64::from(rate) * u64::from(LEAD_MS) / 1000) as usize;
+    let loud = |at: usize| samples.get(at..at.saturating_add(window).min(samples.len())).is_some_and(|w| w.iter().any(|x| x.abs() > SILENCE));
+    let mut floor = 0;
+    for w in words {
+        let (start, end) = (w.start.min(samples.len()), w.end.min(samples.len()));
+        // the first sound of the predicted span; a span without any sound is left alone
+        let Some(mut first) = (start..end).step_by(window).find(|&at| loud(at)) else {
+            floor = w.end;
+            continue;
+        };
+        if first == start {
+            // still sounding before the start: walk back to the silence, if one is near
+            let limit = start.saturating_sub(lead).max(floor);
+            let mut at = start;
+            while at >= limit.saturating_add(window) && loud(at - window) {
+                at -= window;
+            }
+            if at >= limit.saturating_add(window) {
+                first = at;
+            }
+        }
+        let mut last = end;
+        while last > first.saturating_add(window) && !loud(last.saturating_sub(window)) {
+            last -= window;
+        }
+        (w.start, w.end) = (first, last);
+        floor = last;
+    }
+}
+
+/// Place cues (byte positions in `text`) on the next word after them; a cue after the last word
+/// goes to `end`.
+pub fn place_cues(text: &str, cues: &[script::Cue], words: &[WordTime], end: usize) -> Vec<CueTime> {
+    let ranges = script_words(text);
+    // the script words each timed word holds (more than one when a silent word was joined)
+    let mut starts = Vec::with_capacity(ranges.len());
+    for w in words {
+        starts.extend(w.text.split_whitespace().map(|_| w.start));
+    }
+    cues.iter().map(|c| CueTime { name: c.name.clone(), at: starts.get(ranges.partition_point(|r| r.start < c.at)).copied().unwrap_or(end) }).collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn piece(text: &str, part: &str, start: u64, end: u64) -> Piece {
-        let at = text.find(part).unwrap_or(0);
-        Piece { source: at..at + part.len(), start, end }
-    }
-
-    fn texts(w: &[SpokenWord]) -> Vec<&str> {
-        w.iter().map(|w| w.text.as_str()).collect()
+    fn spoken(text: &str, part: &str, samples: Range<usize>) -> Spoken {
+        let at = text.find(part).unwrap();
+        Spoken { source: at..at + part.len(), samples }
     }
 
     #[test]
-    fn written_words_keep_their_text() {
-        let t = "— It costs $5.50, about 3 % — really.";
-        let p = [
-            piece(t, "It", 10, 20),
-            piece(t, "costs", 20, 30),
-            piece(t, "$5.50", 30, 40),
-            piece(t, "$5.50", 40, 70),
-            piece(t, "about", 70, 80),
-            piece(t, "3 %", 80, 90),
-            piece(t, "3 %", 90, 99),
-            piece(t, "really", 120, 140),
-        ];
-        let w = words(t, &[], &p);
-        assert_eq!(texts(&w), ["— It", "costs", "$5.50,", "about", "3 % —", "really."]);
-        assert_eq!((w[2].start, w[2].end), (30, 70));
-        assert_eq!((w[4].start, w[4].end), (80, 99));
+    fn words_keep_the_script_text() {
+        let t = "It costs $5 [pause 1s] — today.";
+        let w = align(t, &[spoken(t, "It", 0..10), spoken(t, "costs", 10..20), spoken(t, "$5", 20..30), spoken(t, "$5", 30..40), spoken(t, "today", 50..60)]);
+        assert_eq!(w.iter().map(|w| w.text.as_str()).collect::<Vec<_>>(), ["It", "costs", "$5 —", "today."]);
+        assert_eq!((w[2].start, w[2].end), (20, 40));
     }
 
     #[test]
-    fn pause_markers_are_not_words_and_cues_take_the_next_word() {
-        let t = "One[pause 1s]two  end";
-        let marker = 3..13;
-        let p = [piece(t, "One", 0, 5), piece(t, "two", 29, 35), piece(t, "end", 35, 40)];
-        assert_eq!(texts(&words(t, std::slice::from_ref(&marker), &p)), ["One", "two", "end"]);
-        let c = vec![Cue { name: "a".into(), at: 3 }, Cue { name: "b".into(), at: 18 }, Cue { name: "c".into(), at: t.len() }];
-        let c = cues(t, std::slice::from_ref(&marker), &p, c, 50);
-        assert_eq!(c.iter().map(|c| c.sample).collect::<Vec<_>>(), [29, 35, 50]);
+    fn one_spoken_stretch_is_shared_between_words() {
+        let t = "New York";
+        let w = align(t, &[spoken(t, "New York", 0..700)]);
+        assert_eq!(w.iter().map(|w| (w.start, w.end)).collect::<Vec<_>>(), [(0, 300), (300, 700)]);
     }
 
     #[test]
-    fn hostile_pieces_never_panic() {
-        let p = [Piece { source: 50..90, start: 9, end: 1 }, Piece { source: 0..0, start: 0, end: 0 }];
-        assert_eq!(words("é", &[], &p), Vec::new());
-        assert_eq!(words("", &[], &p), Vec::new());
+    fn a_silent_first_word_joins_the_next_one() {
+        let t = "— Go";
+        assert_eq!(align(t, &[spoken(t, "Go", 5..9)]), [WordTime { text: "— Go".into(), start: 5, end: 9 }]);
+    }
+
+    #[test]
+    fn words_are_pulled_onto_the_sound() {
+        // 1 kHz rate: windows of 5 samples; sound at 100..200 and 400..500
+        let mut samples = vec![0.0f32; 600];
+        for i in (100..200).chain(400..500) {
+            samples[i] = 0.5;
+        }
+        let w = |start, end| WordTime { text: "w".into(), start, end };
+        // late start and trailing silence; a predicted start inside silence; a silent span
+        let mut words = vec![w(125, 300), w(350, 500), w(520, 600)];
+        snap_to_sound(&mut words, &samples, 1000);
+        assert_eq!(words.iter().map(|w| (w.start, w.end)).collect::<Vec<_>>(), [(100, 200), (400, 500), (520, 600)]);
+        // hostile ranges never panic
+        snap_to_sound(&mut [w(usize::MAX, usize::MAX), w(10, 0)], &samples, u32::MAX);
+        snap_to_sound(&mut [w(0, 10)], &[], 0);
+    }
+
+    #[test]
+    fn cues_point_at_the_next_word() {
+        let (clean, cues) = script::strip_cues("[cue a]One two [cue b] three [cue c]").unwrap();
+        let w = align(&clean, &[spoken(&clean, "One", 0..5), spoken(&clean, "two", 5..9), spoken(&clean, "three", 20..30)]);
+        let at: Vec<_> = place_cues(&clean, &cues, &w, 40).into_iter().map(|c| (c.name, c.at)).collect();
+        assert_eq!(at, [("a".to_string(), 0), ("b".to_string(), 20), ("c".to_string(), 40)]);
     }
 }

@@ -1,8 +1,8 @@
 use crate::{
-    AlphaMode, BackendKind, ChannelSemantic, ColorSpace, Error, MAX_DIMENSION, MAX_ITEMS, MAX_URI_BYTES, Manifest, MipMode, NormalConvention, ParamValue,
-    SCHEMA_VERSION, Violation, ViolationCode,
+    AlphaMode, BackendKind, ChannelSemantic, ColorSpace, Error, FallbackFormat, MAX_DIMENSION, MAX_ITEMS, MAX_URI_BYTES, Manifest, MipMode, NormalConvention,
+    ParamValue, SCHEMA_VERSION, Violation, ViolationCode,
 };
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Most violations reported; a hostile manifest cannot make the report itself large.
 const MAX_VIOLATIONS: usize = 64;
@@ -211,11 +211,33 @@ pub fn validate(m: &Manifest) -> Result<(), Error> {
             out.add(ViolationCode::BadHash, format!("/textures/{i}/payload_hash"), "expected 64 lowercase hex digits");
         }
     }
-    if whole_set > 0 && m.textures.len() > 1 {
+    let neural = m.backend_kind == BackendKind::Neural;
+    if whole_set > 0 && whole_set != m.textures.len() {
         out.add(ViolationCode::Inconsistent, "/textures", "a payload covering the whole set cannot be mixed with per-source payloads");
     }
-    if m.backend_kind == BackendKind::Neural && whole_set != 1 {
-        out.add(ViolationCode::Inconsistent, "/textures", "a neural backend writes exactly one payload covering the whole set");
+    if whole_set > 1 && !neural {
+        out.add(ViolationCode::Inconsistent, "/textures", "only a neural backend writes several files for the whole set");
+    }
+    if neural && whole_set == 0 {
+        out.add(ViolationCode::Inconsistent, "/textures", "a neural backend writes payloads covering the whole set");
+    }
+    // Roles (schema version 3): only on whole-set payloads, required and distinct when there are several.
+    let mut roles = BTreeSet::new();
+    for (i, t) in m.textures.iter().enumerate().take(MAX_ITEMS) {
+        match t.role {
+            Some(_) if !t.covers_all_sources => {
+                out.add(ViolationCode::Inconsistent, format!("/textures/{i}/role"), "a role belongs to a whole-set payload");
+            }
+            Some(r) => {
+                if !roles.insert(r) {
+                    out.add(ViolationCode::Duplicate, format!("/textures/{i}/role"), "two payloads cannot share a role");
+                }
+            }
+            None if t.covers_all_sources && whole_set > 1 => {
+                out.add(ViolationCode::Inconsistent, format!("/textures/{i}/role"), "several whole-set payloads need a role each");
+            }
+            None => {}
+        }
     }
     if whole_set == 0 {
         for (i, c) in m.channel_semantics.iter().enumerate().take(MAX_ITEMS) {
@@ -244,8 +266,45 @@ pub fn validate(m: &Manifest) -> Result<(), Error> {
     if m.fallback_variants.len() > MAX_ITEMS {
         out.add(ViolationCode::Count, "/fallback_variants", "too many fallback variants");
     }
-    if m.backend_kind == BackendKind::Neural && m.fallback_variants.is_empty() {
+    if neural && m.fallback_variants.is_empty() {
         out.add(ViolationCode::MissingFallback, "/fallback_variants", "a neural payload needs at least one validated conventional fallback");
+    }
+    // Per format: either one whole-set variant or one per source, never both, no source twice (schema version 3).
+    let mut by_format: BTreeMap<FallbackFormat, (bool, BTreeSet<u32>)> = BTreeMap::new();
+    let mut fb_ok = true;
+    for (i, f) in m.fallback_variants.iter().enumerate().take(MAX_ITEMS) {
+        let entry = by_format.entry(f.format).or_default();
+        match f.source_index {
+            None => {
+                if entry.0 || !entry.1.is_empty() {
+                    fb_ok = false;
+                    out.add(
+                        ViolationCode::Duplicate,
+                        format!("/fallback_variants/{i}"),
+                        "this format already has a variant for the whole set or for some sources",
+                    );
+                }
+                entry.0 = true;
+            }
+            Some(ix) if usize::try_from(ix).is_ok_and(|ix| ix < m.source_assets.len()) => {
+                if entry.0 || !entry.1.insert(ix) {
+                    fb_ok = false;
+                    out.add(ViolationCode::Duplicate, format!("/fallback_variants/{i}/source_index"), "this source already has a variant of this format");
+                }
+            }
+            Some(_) => {
+                fb_ok = false;
+                out.add(ViolationCode::OutOfRange, format!("/fallback_variants/{i}/source_index"), "no such source asset");
+            }
+        }
+    }
+    // A neural payload covers every source, so some fallback format must cover every source too.
+    if neural && fb_ok && !m.fallback_variants.is_empty() {
+        let n = m.source_assets.len();
+        let complete = by_format.values().any(|(whole, per)| *whole || (n > 0 && per.len() == n));
+        if !complete {
+            out.add(ViolationCode::MissingFallback, "/fallback_variants", "no fallback format covers every source asset");
+        }
     }
     for (i, f) in m.fallback_variants.iter().enumerate().take(MAX_ITEMS) {
         if !is_safe_relative_uri(&f.payload_uri) {

@@ -1,5 +1,7 @@
 # Contributing
 
+> **2026-12-24: the egui frontend (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`) was removed.** Mentions of egui, `cfa4-ui-egui`, `cargo xtask bench` / `bench-playback` and the egui UI tests below are historical; the Qt 6 GUI (`python/cfa4_qt/`, [qt-gui.md](qt-gui.md)) is the frontend. See [qt-parity.md](qt-parity.md).
+
 Read [AGENTS.md](../AGENTS.md) first. Its rules on assets, clean-room code and licences are
 absolute and override everything here. Then read [architecture.md](architecture.md) and the README
 of the crate you will change.
@@ -114,10 +116,9 @@ Every commit must pass all of these:
 | Assets | `cargo xtask assets` |
 | All of the above except tests | `cargo xtask ci` (run the tests separately) |
 
-These are the commands CI runs. The vendored `cfa4-ui` has its own test job
-(`scripts/dev/test-vendored-ui.sh`).
+These are the commands CI runs.
 
-`cargo xtask wasm` (checks every L0–L4 crate and `cfa4-ui-egui` for `wasm32-unknown-unknown`) is opt-in legacy, not a gate: WASM is not a CFA4 target.
+`cargo xtask wasm` (checks every L0–L4 crate for `wasm32-unknown-unknown`) is opt-in legacy, not a gate: WASM is not a CFA4 target.
 
 Run them with `CFA4_FONTS_DIR` set too when you change font code ([extra-fonts](#building-with-extra-fonts)).
 
@@ -138,10 +139,10 @@ comes with a regression test; parsers, decoders and commands get fuzz / hostile-
 
 - One task per commit. The subject starts with the task id: `M3.2: trim mode engine — …`,
   `M9.9: Matroska/WebM import`. Milestones (`M0`–`M16`) are listed in
-  [roadmap.md](roadmap.md) (summary in [ROADMAP.md](../ROADMAP.md)). If your change has no task id, use the area: `docs: …`,
+  [target-app-parity.md](target-app-parity.md). If your change has no task id, use the area: `docs: …`,
   `README: …`, `ROADMAP: …`.
 - Commit only green states (all gates pass).
-- When a milestone lands, update its row in [roadmap.md](roadmap.md) (status, what's done, estimates), the summary in `ROADMAP.md`, and the parity doc and [gaps.md](gaps.md) entry it moves, with their "Last updated" lines and revision history.
+- When a milestone lands, update [target-app-parity.md](target-app-parity.md) (status, what's done, estimates), and the parity doc and [gaps.md](gaps.md) entry it moves, with their "Last updated" lines and revision history.
 - AI agents end commit messages with the attribution line their environment requires.
 
 ## 5. Parallel work (several agents or worktrees)

@@ -96,7 +96,7 @@ fn migration_refuses_future_missing_and_zero_versions() {
     for v in [serde_json::json!({}), serde_json::json!({"schema_version": 0}), serde_json::json!({"schema_version": "1"}), serde_json::json!(5)] {
         assert!(matches!(migrate_to_current(v), Err(Error::MissingVersion)));
     }
-    assert!(matches!(migrate_to_current(serde_json::json!({"schema_version": 99})), Err(Error::UnsupportedVersion { found: 99, supported: 2 })));
+    assert!(matches!(migrate_to_current(serde_json::json!({"schema_version": 99})), Err(Error::UnsupportedVersion { found: 99, supported: 3 })));
     assert!(migrate_to_current(serde_json::json!({"schema_version": 2})).is_ok());
 }
 
@@ -154,7 +154,7 @@ proptest! {
 #[test]
 fn the_json_schema_names_exactly_the_manifest_fields_and_enums() {
     let schema: serde_json::Value =
-        serde_json::from_slice(&std::fs::read(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("schema/texture-manifest-2.schema.json")).expect("schema"))
+        serde_json::from_slice(&std::fs::read(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("schema/texture-manifest-3.schema.json")).expect("schema"))
             .expect("json");
     let sample: serde_json::Value = serde_json::from_str(&valid().to_json().expect("json")).expect("json");
     let props = schema["properties"].as_object().expect("properties");
@@ -192,13 +192,13 @@ fn the_json_schema_names_exactly_the_manifest_fields_and_enums() {
 fn a_version_1_manifest_is_migrated_to_one_whole_set_payload() {
     let v1 = std::fs::read(dir("v1").join("conventional-ktx2.json")).expect("v1 sample");
     let m = Manifest::from_json(&v1).expect("migrated");
-    assert_eq!(m.schema_version, 2);
+    assert_eq!(m.schema_version, 3);
     assert_eq!(m.textures.len(), 1);
     assert!(m.textures[0].covers_all_sources && m.textures[0].source_index.is_none());
     assert_eq!((m.textures[0].payload_uri.as_str(), m.textures[0].payload_hash.as_str()), (m.payload_uri.as_str(), m.payload_hash.as_str()));
-    // Written again it is a version 2 manifest that parses without migration.
+    // Written again it is a version 3 manifest that parses without migration.
     let json = m.to_json().expect("write");
-    assert!(json.contains("\"schema_version\": 2"));
+    assert!(json.contains("\"schema_version\": 3"));
     assert_eq!(Manifest::from_json(json.as_bytes()).expect("reparse"), m);
     // A version 1 manifest without payload fields is refused by the strict parse, not guessed.
     let bad = br#"{"schema_version":1}"#;
@@ -248,4 +248,24 @@ fn a_neural_manifest_needs_exactly_one_whole_set_payload() {
     m.textures[0].covers_all_sources = false;
     m.textures[0].source_index = Some(0);
     assert!(m.validate().expect_err("neural per source").has(ViolationCode::Inconsistent));
+}
+
+#[test]
+fn a_version_2_manifest_migrates_unchanged_and_its_fallbacks_cover_the_whole_set() {
+    let v2 = std::fs::read(dir("v2").join("neural-nntc.json")).expect("v2 sample");
+    let m = Manifest::from_json(&v2).expect("migrated");
+    assert_eq!(m.schema_version, 3);
+    assert!(m.fallback_variants.iter().all(|f| f.source_index.is_none()));
+    assert!(m.textures.iter().all(|t| t.role.is_none()));
+}
+
+#[test]
+fn a_neural_manifest_may_write_roled_files_and_one_fallback_per_source() {
+    let m = Manifest::from_json(&std::fs::read(dir("valid").join("neural-nntc-v3.json")).expect("sample")).expect("valid");
+    assert_eq!(m.textures.len(), 3);
+    assert_eq!(m.fallback_variants.iter().filter_map(|f| f.source_index).collect::<Vec<_>>(), vec![0, 1, 2]);
+    // A whole-set variant of one format cannot sit beside per-source variants of the same format.
+    let mut bad = m.clone();
+    bad.fallback_variants.push(FallbackVariant { source_index: None, ..bad.fallback_variants[0].clone() });
+    assert!(bad.validate().expect_err("mixed").has(ViolationCode::Duplicate));
 }

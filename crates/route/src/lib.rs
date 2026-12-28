@@ -46,6 +46,7 @@ pub mod report;
 pub mod rocm;
 mod router;
 mod table;
+pub mod tablets;
 pub mod usb;
 
 pub use catalog::{Coverage, Maturity, coverage};

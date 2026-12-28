@@ -349,8 +349,8 @@ impl Model {
         &self.dev
     }
 
-    /// Phoneme ids (without the boundary tokens; at most 510) and a 256-value style → samples.
-    /// Also returns the frames each token lasts, the two boundary tokens included.
+    /// Phoneme ids (without the boundary tokens; at most 510) and a 256-value style → samples,
+    /// and the frames each token took (the boundary tokens included).
     pub(crate) fn forward(&self, ids: &[u32], style: &Tensor, speed: f64, seed: u64) -> R<(Vec<f32>, Vec<usize>)> {
         let mut padded = Vec::with_capacity(ids.len() + 2);
         padded.push(0u32);

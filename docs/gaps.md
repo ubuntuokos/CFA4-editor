@@ -143,7 +143,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   `cfa4-project`) against a reference of folder paths or bare names (default the local
   `plan/premiere/effects.json` / `transitions.json`), placement by folder, Presets and the other
   area out of scope.
-- **Also done (CFA4-PARITY-G7, [plan](plans/CFA4-PARITY-G7-2026-11-20.md)):** the menu measurement
+- **Also done (CFA4-PARITY-G7, [plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-PARITY-G7-2026-11-20.md)):** the menu measurement
   reads the live Qt 6 GUI (`--area menus`; `menus-egui` keeps the frozen egui bar), plus
   `--area commands` (the engine registry), `--area panels` (Qt docks) and `--area all` (one report,
   summary table first, every failure listed). Fidelity tiers (exact, approximate, stub, unrated; an
@@ -383,7 +383,7 @@ distributions are not targets.
   resumes instead of playback going silent (at most 3 restarts in 10 s); a panicking mixer plays
   silence (#840).
 - **Estimate:** 20–40 h.
-- **Plan (Object Mask):** [OBJECT-MASK-PLAN-001](plans/OBJECT-MASK-PLAN-001-2026-11-03.md) (approved and saved 2026-11-03; execution awaits an owner decision).
+- **Plan (Object Mask):** [OBJECT-MASK-PLAN-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/OBJECT-MASK-PLAN-001-2026-11-03.md) (approved and saved 2026-11-03; execution awaits an owner decision).
 
 ## G18. Effects depth: approximations and missing behaviour
 

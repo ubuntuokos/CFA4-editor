@@ -1,6 +1,7 @@
 //! T/UWA 012.2-2023 (UHD World Association) system-layer additions to GB/T 17975.1 (= ISO/IEC
 //! 13818-1): the AVS3 video descriptor (tag 62, §5.4), the AVS2 video descriptor (tag 64, §5.5)
-//! and the UTC time stamp carried in the PES private data (§5.6). Written from the standard's
+//! and the UTC time stamp carried in the PES private data (§5.6), plus the HDR Vivid PMT
+//! descriptors of T/UWA 005.2-1-2026 §7.5.2 (registration descriptor and `CUVV_video_stream_descriptor`). Written from the standard's
 //! syntax tables only; no reference code was used.
 
 /// `descriptor_tag` of the AVS3 video descriptor.
@@ -140,8 +141,70 @@ pub fn parse_timestamp(private: &[u8; 16]) -> Option<UtcTimeStamp> {
     Some(UtcTimeStamp { version: private[1] >> 2 & 3, valid: private[1] >> 1 & 1 != 0, utc_ms: ms })
 }
 
+/// `descriptor_tag` of the user-defined `CUVV_video_stream_descriptor` (T/UWA 005.2-1 §7.5.2.3).
+pub const CUVV_TAG: u8 = 0xF3;
+
+/// HDR Vivid signalling of a video stream's PMT descriptors.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CuvvDescriptor {
+    /// The registration descriptor `'cuvv'` (§7.5.2.2) is present.
+    pub registered: bool,
+    /// `CUVA_Version_map`: bit n set = version n+1 is in the stream (lowest bit = version 1).
+    pub version_map: u16,
+    pub terminal_provide_code: u16,
+    pub terminal_provide_oriented_code: u16,
+}
+
+impl CuvvDescriptor {
+    /// Highest HDR Vivid version present (1..=16), `None` when the map is empty.
+    pub fn highest_version(&self) -> Option<u8> {
+        (self.version_map != 0).then(|| 16 - self.version_map.leading_zeros() as u8)
+    }
+}
+
+/// Find the HDR Vivid descriptors in a PMT ES descriptor loop. Returns `Some` when the
+/// `CUVV_video_stream_descriptor` (tag 0xF3 whose body starts with `'cuvv'`, since the tag is
+/// user-defined) is found; a registration descriptor alone is not enough for the fields, but
+/// sets `registered` when both are present.
+pub fn find_cuvv_descriptor(desc: &[u8]) -> Option<CuvvDescriptor> {
+    let mut registered = false;
+    let mut found = None;
+    let mut i = 0;
+    while i + 2 <= desc.len() {
+        let len = desc[i + 1] as usize;
+        let Some(b) = desc.get(i + 2..i + 2 + len) else { break };
+        if desc[i] == 0x05 && b.starts_with(b"cuvv") {
+            registered = true;
+        } else if desc[i] == CUVV_TAG && b.len() >= 10 && b.starts_with(b"cuvv") && found.is_none() {
+            found = Some((u16::from_be_bytes([b[4], b[5]]), u16::from_be_bytes([b[6], b[7]]), u16::from_be_bytes([b[8], b[9]])));
+        }
+        i += 2 + len;
+    }
+    found.map(|(version_map, terminal_provide_code, terminal_provide_oriented_code)| CuvvDescriptor {
+        registered,
+        version_map,
+        terminal_provide_code,
+        terminal_provide_oriented_code,
+    })
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn cuvv_descriptors() {
+        use super::*;
+        let d = [0x05, 4, b'c', b'u', b'v', b'v', 0xF3, 10, b'c', b'u', b'v', b'v', 0, 5, 0, 4, 0, 7];
+        let c = find_cuvv_descriptor(&d).unwrap();
+        assert_eq!((c.registered, c.version_map, c.terminal_provide_code, c.terminal_provide_oriented_code), (true, 5, 4, 7));
+        assert_eq!(c.highest_version(), Some(3));
+        // tag 0xF3 with another content is somebody else's descriptor; short or cut bodies too
+        assert!(find_cuvv_descriptor(&[0xF3, 10, 1, 2, 3, 4, 0, 5, 0, 4, 0, 7]).is_none());
+        assert!(find_cuvv_descriptor(&[0xF3, 9, b'c', b'u', b'v', b'v', 0, 5, 0, 4, 0]).is_none());
+        assert!(find_cuvv_descriptor(&[0xF3, 200, b'c']).is_none());
+        let no_reg = find_cuvv_descriptor(&d[6..]).unwrap();
+        assert!(!no_reg.registered);
+    }
+
     use super::*;
 
     #[test]

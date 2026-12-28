@@ -2,9 +2,9 @@
 //!
 //! - [`Voice`]: the trait every voice implements: a script in, mono samples out.
 //! - [`voices`] / [`voice`]: the voice catalogue (id, name, language, gender, engine, licence).
-//! - [`script`]: splits a script into speech and pause markers (`[pause 1s]`, `[pause 500ms]`) and
-//!   takes out its cue points (`[cue name]`).
-//! - [`timing`]: when each written word is spoken (neural voices).
+//! - [`script`]: splits a script into speech and pause markers (`[pause 1s]`, `[pause 500ms]`),
+//!   and takes out the silent `[cue name]` markers.
+//! - [`timing`]: word times and cue positions, from voices that know them (the neural ones).
 //! - [`formant`]: the built-in voices, an original source–filter formant synthesizer. They need
 //!   no download and work everywhere (also in the web build); they sound robotic. The neural voices
 //!   (Kokoro-82M, downloaded on first use) are added behind a feature in a later milestone.
@@ -86,10 +86,10 @@ impl Params {
 pub struct Audio {
     pub samples: Vec<f32>,
     pub sample_rate: u32,
-    /// The words of the script and when they are spoken; empty for a voice that cannot tell.
-    pub words: Vec<timing::SpokenWord>,
-    /// The script's `[cue name]` points; empty for a voice without word times.
-    pub cues: Vec<timing::SpokenCue>,
+    /// When each script word is heard; empty when the voice does not know (the built-in voices).
+    pub words: Vec<timing::WordTime>,
+    /// Where the `[cue name]` markers are; empty when `words` is.
+    pub cues: Vec<timing::CueTime>,
 }
 
 impl Audio {
@@ -125,7 +125,7 @@ pub struct VoiceInfo {
 /// A voice that turns a script into audio.
 pub trait Voice: Send + Sync {
     fn info(&self) -> VoiceInfo;
-    /// Speak `text` (pause markers allowed). Fails on an empty or over-long script, or bad params.
+    /// Speak `text` (pause and cue markers allowed). Fails on an empty or over-long script, or bad params.
     fn synthesize(&self, text: &str, params: &Params) -> Result<Audio, TtsError>;
 }
 
@@ -183,8 +183,8 @@ pub fn check_text(text: &str) -> Result<(), TtsError> {
     if text.len() > MAX_TEXT_BYTES {
         return Err(TtsError::TextTooLong);
     }
-    let (text, _) = script::strip_cues(text).map_err(TtsError::Invalid)?;
-    let says_something = script::parse(&text).iter().any(|s| matches!(s, script::Segment::Speech(t) if t.chars().any(char::is_alphanumeric)));
+    let (spoken, _) = script::strip_cues(text).map_err(TtsError::Invalid)?;
+    let says_something = script::parse(&spoken).iter().any(|s| matches!(s, script::Segment::Speech(t) if t.chars().any(char::is_alphanumeric)));
     if !says_something {
         return Err(TtsError::Empty);
     }
