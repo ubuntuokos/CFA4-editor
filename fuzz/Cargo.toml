@@ -48,6 +48,7 @@ cfa4-model3d = { path = "../crates/model3d" }
 cfa4-j2k = { path = "../crates/j2k" }
 cfa4-jxl = { path = "../crates/jxl" }
 cfa4-lcevc = { path = "../crates/lcevc" }
+cfa4-media = { path = "../crates/media" }
 cfa4-matroska = { path = "../crates/matroska" }
 cfa4-mpa = { path = "../crates/mpa" }
 cfa4-mpeg2v = { path = "../crates/mpeg2v" }
@@ -931,6 +932,20 @@ bench = false
 [[bin]]
 name = "tsnc"
 path = "fuzz_targets/tsnc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "psd"
+path = "fuzz_targets/psd.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ora"
+path = "fuzz_targets/ora.rs"
 test = false
 doc = false
 bench = false
