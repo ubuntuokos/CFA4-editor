@@ -962,6 +962,11 @@
   },
   {
    "crate": "cfa4-render",
+   "fn": "encode",
+   "module": "checkpoint.rs"
+  },
+  {
+   "crate": "cfa4-render",
    "fn": "composite_raster",
    "module": "graphic_clip.rs"
   },
@@ -7914,6 +7919,34 @@
    "kind": "enum",
    "module": "cftrack.rs",
    "name": "Seeker"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "checkpoint.rs",
+   "name": "Checkpoint"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "checkpoint.rs",
+   "name": "CheckpointError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "checkpoint.rs",
+   "name": "RestartReason"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "checkpoint.rs",
+   "name": "Resume"
   },
   {
    "class": "other",

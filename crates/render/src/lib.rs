@@ -18,6 +18,7 @@ pub mod camera_path;
 pub mod camera_smooth;
 pub mod camera_warp;
 pub mod cftrack;
+pub mod checkpoint;
 pub mod color_match;
 pub mod colorman;
 pub mod effects;

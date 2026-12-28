@@ -39,7 +39,7 @@ alatt áll (`LICENSE`, `package.json`: `Elastic-2.0`), amely nem GPL-3.0-or-late
    adhat át; a redaktor fail-closed, a méretkorlát fail-open (hiba esetén az eredeti válasz megy). Felhős modell
    felé a `ctx` nem küld semmit (D5).
 9. **Átfedések (D9, `docs/coordination.md` §2.8):** a `ctx` nem módosítja a `CFA4-DATA-PG-001` és a
-   `CFA4-MEDIA-INTELLIGENCE-001` szövegét. A [javaslatot](../plans/CFA4-APP-CONTEXT-MODE-001-DATA-PG-JAVASLAT.md) a tulajdonos `.md` fájlban jóváhagyta (2026-11-29), azért került a repóba; az átvezetésről
+   `CFA4-MEDIA-INTELLIGENCE-001` szövegét. A [javaslatot](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-APP-CONTEXT-MODE-001-DATA-PG-JAVASLAT.md) a tulajdonos `.md` fájlban jóváhagyta (2026-11-29), azért került a repóba; az átvezetésről
    a tulajdonos és a gazda dönt; a döntés a `docs/coordination-log.md`-be kerül, és a C2 addig nem indul.
    A magyar keresési minőséget a MI magyar benchmarkja (DEV-17) dönti el; a `ctx` addig `simple` + `pg_trgm`.
 
@@ -47,7 +47,7 @@ alatt áll (`LICENSE`, `package.json`: `Elastic-2.0`), amely nem GPL-3.0-or-late
 
 - A C1 PostgreSQL, motor- és Qt-módosítás nélkül mehet, és bármely külső agentnek segít, amely a `cfa4-cli mcp`-t használja.
 - A donor 99,4 %-os megtakarítása nálunk nem várható (az a kódfuttatásból és a hook-átirányításból jön). A saját
-  mérés a mérce: [`docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md`](../audit/CTX-C0-MEASUREMENTS-2026-11-28.md).
+  mérés a mérce: [`docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md).
 - Ha a felhasználó agentjében már fut a donor pluginja (a felhasználó saját telepítése), a két réteg nem kapcsolható
   egyszerre; ezt a dokumentáció jelzi (a CFA4 a pluginra nem épít és nem szállítja).
 

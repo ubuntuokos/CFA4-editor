@@ -748,6 +748,9 @@ pub fn warp_stabilizer(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     if chv(e, "method") == 3 {
         return super::subspace_warp::warp_stabilizer(img, e, cx);
     }
+    if chv(e, "method") == 4 {
+        return super::subspace_warp::warp_stabilizer_3d(img, e, cx);
+    }
     let method = if chv(e, "method") == 0 { TrackMethod::Position } else { TrackMethod::PositionScaleRotation };
     let Some(path) = stabilizer_path(env, cx.seconds, method, bv(e, "detailed")) else { return };
     let n = path.steps.len() + 1;

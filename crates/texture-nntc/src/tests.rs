@@ -23,6 +23,7 @@ fn dds(w: u32, h: u32, dxgi: u32, mips: u32) -> Vec<u8> {
         let bytes = match dxgi {
             83 => lw.div_ceil(4) * lh.div_ceil(4) * 16,
             80 => lw.div_ceil(4) * lh.div_ceil(4) * 8,
+            61 => lw * lh,
             _ => lw * lh * 4,
         };
         b.extend(std::iter::repeat_n(0xa5u8, usize::try_from(bytes).unwrap()));
@@ -34,11 +35,17 @@ fn dds(w: u32, h: u32, dxgi: u32, mips: u32) -> Vec<u8> {
 
 fn descriptor(w: u32, h: u32, out: u32, extra: &str) -> String {
     let (w1, h1) = ((w / 4).max(1), (h / 4).max(1));
+    let rows = 3 * out;
+    let zeros = vec!["0"; (rows * 14) as usize].join(",");
+    let bias = vec!["0.5"; rows as usize].join(",");
     format!(
         r#"{{"format":"nntc-dds-1","decode":{{"width":{w},"height":{h},"textures_out":{out}}},"block":4,"lod_bias_level1":2,
-"textures":[{{"file":"nntc_lat0.dds","level":0,"width":{w},"height":{h},"dxgi_format_id":83,"mip_count":3}},
-{{"file":"nntc_lat1.dds","level":1,"width":{w1},"height":{h1},"dxgi_format_id":28,"mip_count":3}}],
-"decoder":{{"type":"bilinear","output":"identity","hidden":[]}}{extra}}}"#
+"textures":[{{"file":"nntc_lat0.dds","level":0,"width":{w},"height":{h},"dxgi_format_id":83,"mip_count":3,"channels_used":2,
+"dequantise":{{"kind":"range","lo":[0,0],"hi":[1,1],"levels":255}}}},
+{{"file":"nntc_lat1.dds","level":1,"width":{w1},"height":{h1},"dxgi_format_id":28,"mip_count":3,"channels_used":4,
+"dequantise":{{"kind":"range","lo":[0,0,0,0],"hi":[1,1,1,1],"levels":255}}}}],
+"decoder":{{"type":"bilinear","terms":"a b sc","C0":2,"C1":4,"nin":14,"nout":{rows},"output":"identity","hidden":[],
+"layers":[{{"rows":{rows},"cols":14,"weights":[{zeros}],"bias":[{bias}]}}]}}{extra}}}"#
     )
 }
 
@@ -228,12 +235,12 @@ fn a_failing_or_lying_worker_is_an_error_value_and_leaves_nothing_behind() {
 }
 
 #[test]
-fn a_missing_worker_is_runtime_blocked_and_decode_is_not_offered_yet() {
+fn a_missing_worker_is_runtime_blocked_and_decode_of_nothing_is_an_error() {
     let (f, _) = good("missing");
     let backend = NntcBackend::new(Worker::at(f.root.join("no-such-tool")));
     assert_eq!(backend.encode(&request(&f)).unwrap_err().code, BackendErrorCode::RuntimeBlocked);
     let d = backend.decode(&DecodeRequest { manifest: f.manifest.clone(), payload: f.staging.join(LAT0), staging_dir: f.staging.clone() });
-    assert_eq!(d.unwrap_err().code, BackendErrorCode::Unsupported);
+    assert_eq!(d.unwrap_err().code, BackendErrorCode::InvalidInput);
     let _ = fs::remove_dir_all(&f.root);
 }
 
@@ -248,4 +255,86 @@ fn the_descriptor_reader_never_panics_on_hostile_input() {
         let d = dds(8, 8, 83, 2);
         let _ = layout::check_dds(&d[..d.len().min(cut * 8)], &serde_json::json!({}), 8, 8);
     }
+}
+
+/// A 4x4, one-channel-per-level payload whose decode is worked out by hand: level 0 is the BC4 block r0=255, all selectors 0
+/// (every texel 255, so s = 1), level 1 is one R8 texel of 0 (c = 0); phi = [c, s, s*c] = [0, 1, 0] and the layer is
+/// out0 = 0.5 s, out1 = s + 1 (clamped), out2 = -s: (128, 255, 0) at every texel.
+fn tiny_payload() -> (String, Vec<u8>, Vec<u8>) {
+    let desc = r#"{"format":"nntc-dds-1","decode":{"width":4,"height":4,"textures_out":1},"block":4,"lod_bias_level1":2,
+"textures":[{"file":"nntc_lat0.dds","level":0,"width":4,"height":4,"dxgi_format_id":80,"mip_count":1,"channels_used":1,
+"dequantise":{"kind":"range","lo":[0],"hi":[1],"levels":255}},
+{"file":"nntc_lat1.dds","level":1,"width":1,"height":1,"dxgi_format_id":61,"mip_count":1,"channels_used":1,
+"dequantise":{"kind":"range","lo":[0],"hi":[1],"levels":255}}],
+"decoder":{"type":"bilinear","terms":"a b sc","C0":1,"C1":1,"nin":3,"nout":3,"output":"identity","hidden":[],
+"layers":[{"rows":3,"cols":3,"weights":[0,0.5,0, 0,1,0, 0,-1,0],"bias":[0,1,0]}]}}"#;
+    let mut l0 = dds(4, 4, 80, 1);
+    l0[148..].copy_from_slice(&[255, 0, 0, 0, 0, 0, 0, 0]);
+    let mut l1 = dds(1, 1, 61, 1);
+    l1[148] = 0;
+    (desc.to_owned(), l0, l1)
+}
+
+#[test]
+fn the_reference_decoder_matches_a_hand_computed_payload() {
+    let (desc, l0, l1) = tiny_payload();
+    let d = decode::decode_mip0(desc.as_bytes(), &l0, &l1).unwrap();
+    assert_eq!((d.width, d.height, d.textures.len()), (4, 4, 1));
+    assert!(d.textures[0].chunks(3).all(|px| px == [128, 255, 0]));
+}
+
+#[test]
+fn the_bc4_palette_is_evaluated_in_float_in_both_modes() {
+    // r0 > r1: eight values; selector 2 is (6 r0 + r1) / 7, never rounded to a byte first.
+    let block = [200u8, 100, 0b0000_0010, 0, 0, 0, 0, 0];
+    let v = decode::bc4_value_for_tests(&block, 0).unwrap();
+    assert!((v - (6.0 * 200.0 + 100.0) / 7.0).abs() < 1e-12);
+    // r0 <= r1: six values, then 0 and 255 at selectors 6 and 7.
+    let narrow = [10u8, 20, 0b0011_1110, 0, 0, 0, 0, 0];
+    assert_eq!(decode::bc4_value_for_tests(&narrow, 0), Some(0.0));
+    assert_eq!(decode::bc4_value_for_tests(&narrow, 1), Some(255.0));
+    assert_eq!(decode::bc4_value_for_tests(&narrow, 16), None);
+}
+
+#[test]
+fn the_reference_decoder_refuses_a_damaged_payload_without_panicking() {
+    let (desc, l0, l1) = tiny_payload();
+    for cut in [0, 100, 148, l0.len() - 1] {
+        assert!(decode::decode_mip0(desc.as_bytes(), &l0[..cut], &l1).is_err(), "level 0 cut at {cut}");
+    }
+    assert!(decode::decode_mip0(desc.as_bytes(), &l0, &l1[..149 - 1]).is_err());
+    for (from, to) in [
+        ("\"a b sc\"", "\"b a sc\""),
+        ("\"nin\":3", "\"nin\":4"),
+        ("\"levels\":255", "\"levels\":7"),
+        ("[0,0.5,0,", "[0,0.5,"),
+        ("\"bias\":[0,1,0]", "\"bias\":[0,1,1e999]"),
+    ] {
+        assert!(decode::decode_mip0(desc.replace(from, to).as_bytes(), &l0, &l1).is_err(), "{from} -> {to}");
+    }
+    // A decoded extent beyond the bound is refused before anything is allocated.
+    let huge = desc.replace("\"width\":4,\"height\":4,\"textures_out\"", "\"width\":65536,\"height\":65536,\"textures_out\"");
+    assert!(decode::decode_mip0(huge.as_bytes(), &l0, &l1).is_err());
+}
+
+#[test]
+fn the_backend_decode_writes_one_ppm_per_texture_and_never_overwrites() {
+    let (desc, l0, l1) = tiny_payload();
+    let root = std::env::temp_dir().join(format!("cfa4-texture-nntc-{}-decode", std::process::id()));
+    let _ = fs::remove_dir_all(&root);
+    let (pay, out) = (root.join("payload"), root.join("out"));
+    fs::create_dir_all(&pay).unwrap();
+    fs::create_dir_all(&out).unwrap();
+    fs::write(pay.join(LAT0), &l0).unwrap();
+    fs::write(pay.join(LAT1), &l1).unwrap();
+    fs::write(pay.join(DESCRIPTOR), desc).unwrap();
+    let (_, backend) = good("decode-unused");
+    let manifest = good("decode-m").0.manifest;
+    let req = DecodeRequest { manifest, payload: pay.join(LAT0), staging_dir: out.clone() };
+    backend.decode(&req).unwrap();
+    let ppm = fs::read(out.join("nntc_decoded_t0.ppm")).unwrap();
+    assert!(ppm.starts_with(b"P6\n4 4\n255\n") && ppm.len() == 11 + 48);
+    assert!(backend.decode(&req).is_err(), "a second decode must not overwrite the first");
+    assert_eq!(fs::read(out.join("nntc_decoded_t0.ppm")).unwrap(), ppm);
+    let _ = fs::remove_dir_all(&root);
 }

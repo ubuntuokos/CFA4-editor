@@ -7045,3 +7045,12 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 en MP4 para dispositivos Apple, VBR de 1 pasada, objetivo de 10 Mbps, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 24), AAC 320 kbps
+	ST 2046-1 Safe Areas	ST 2046-1 Áreas seguras
+	Safe Area Preset:	Ajuste preestablecido de área segura:
+	3-D Camera	Cámara 3D
+	Field of View	Campo de visión
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Cámara 3D: sigue la trayectoria 3D real de la cámara, de modo que las tomas con profundidad y cámara en movimiento se vean naturales. Necesita una cámara que se mueva de verdad; si no, usa Subspace Warp.
+	List Cameras	Listar cámaras
+	Get Camera	Obtener cámara
+	Set Camera	Establecer cámara
+	Delete Camera	Eliminar cámara

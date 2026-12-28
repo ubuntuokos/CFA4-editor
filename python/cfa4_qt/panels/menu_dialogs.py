@@ -13,7 +13,7 @@ Automation ids (egui's, ``<p>`` from :data:`MENU_DIALOGS`): ``<p>.ok``, ``<p>.ca
 ``find.row.<n>.column|operator|text`` and ``find.match.<all|any>``; Project Settings tabs
 ``projectSettings.tab.<general|scratchDisks|ingest>``, scratch rows ``projectSettings.scratch.<key>``
 with ``.browse`` / ``.same``, ``projectSettings.ingest.<enabled|action|destination>``,
-``projectSettings.<titleSafe|actionSafe>.<horizontal|vertical>``.
+``projectSettings.<titleSafe|actionSafe>.<horizontal|vertical>``, the safe area preset ``projectSettings.safePreset``.
 """
 
 from __future__ import annotations
@@ -45,6 +45,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from ..safe_areas import ST2046_ACTION_SAFE, ST2046_TITLE_SAFE, is_st2046
 from .clip_dialogs import ClipDialog, _num
 from ..design import content_panels as CP
 from ..design import scale
@@ -379,12 +380,31 @@ class MenuDialog(ClipDialog):
         self._heading(N_("Capture"))
         self.combo("projectSettings.captureFormat", N_("Capture Format:"), p.get("captureFormat"), [("DV", "DV"), ("HDV", "HDV")], lambda v: p.__setitem__("captureFormat", v))
         self._heading(N_("Action and Title Safe Areas"))
-        for key, label in (("titleSafe", N_("Title Safe Area")), ("actionSafe", N_("Action Safe Area"))):
+        spins: dict[tuple[str, int], QDoubleSpinBox] = {}
+        for key in ("titleSafe", "actionSafe"):
             pair = p.get(key)
             p[key] = [_num(pair[i], 0.0) if isinstance(pair, list) and i < len(pair) else 0.0 for i in range(2)]
+
+        def apply_preset(preset: Any) -> None:
+            # ST 2046-1 sets the title and action margins; "Custom" keeps what is typed
+            if preset == "st2046":
+                for key, values in (("titleSafe", ST2046_TITLE_SAFE), ("actionSafe", ST2046_ACTION_SAFE)):
+                    for i, v in enumerate(values):
+                        spins[(key, i)].setValue(v)
+
+        now = is_st2046((p["titleSafe"][0], p["titleSafe"][1]), (p["actionSafe"][0], p["actionSafe"][1]))
+        self.combo(
+            "projectSettings.safePreset",
+            N_("Safe Area Preset:"),
+            "st2046" if now else "custom",
+            [("custom", N_("Custom")), ("st2046", N_("ST 2046-1 Safe Areas"))],
+            apply_preset,
+        )
+        for key, label in (("titleSafe", N_("Title Safe Area")), ("actionSafe", N_("Action Safe Area"))):
             row = self._row(label)
             for i, axis in enumerate(("horizontal", "vertical")):
                 s = QDoubleSpinBox(self)
+                spins[(key, i)] = s
                 s.setObjectName(f"projectSettings.{key}.{axis}")
                 s.setRange(0.0, 50.0)
                 s.setDecimals(1)

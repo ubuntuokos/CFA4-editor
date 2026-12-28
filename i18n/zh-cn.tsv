@@ -7015,3 +7015,12 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080（MP4，适用于 Apple 设备），VBR 1 遍，目标 10 Mbps，AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC)，沿用序列的帧尺寸和帧率，恒定质量 (CRF 18)，AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1，沿用序列的帧尺寸和帧率，恒定质量 (CRF 24)，AAC 320 kbps
+	ST 2046-1 Safe Areas	ST 2046-1 安全区域
+	Safe Area Preset:	安全区域预设：
+	3-D Camera	3D 摄像机
+	Field of View	视野
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 摄像机：跟随摄像机真实的 3D 路径，使有景深且摄像机移动的镜头保持自然。需要真正移动的摄像机；否则使用 Subspace Warp。
+	List Cameras	列出相机
+	Get Camera	获取相机
+	Set Camera	设置相机
+	Delete Camera	删除相机
