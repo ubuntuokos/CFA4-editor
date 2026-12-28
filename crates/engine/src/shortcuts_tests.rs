@@ -454,3 +454,40 @@ fn mg11_toggle_effect_key_is_free_in_every_preset() {
         assert!(!sc.conflicts().iter().any(|(_, _, ids)| ids.iter().any(|i| i == "effects.toggleSelected")), "{preset}: {:?}", sc.conflicts());
     }
 }
+#[test]
+fn commands_that_open_dialogs_can_be_bound() {
+    let s = crate::Session::default();
+    let commands = s.shortcuts.commands();
+    let ids: std::collections::HashSet<&str> = commands.iter().map(|c| c.id.as_str()).collect();
+    let missing: Vec<&str> = [
+        "edit.pasteAttributes",
+        "edit.removeAttributes",
+        "file.newOfflineFile",
+        "clip.nest",
+        "clip.makeSubclip",
+        "clip.editSubclip",
+        "clip.audioChannels",
+        "clip.modifyTimecode",
+        "clip.frameHoldOptions",
+        "clip.fieldOptions",
+        "clip.speedDuration",
+        "file.closeProject",
+        "edit.find",
+        "file.newSearchBin",
+        "clip.editOffline",
+        "clip.updateMetadata",
+        "clip.automateToSequence",
+        "clip.sceneEditDetection",
+        "sequence.normalizeMixTrack",
+        "sequence.simplify",
+        "sequence.transcribe",
+        "file.saveAsTemplate",
+        "markers.addFlashCue",
+        "media.makeOffline",
+        "media.createProxies",
+    ]
+    .into_iter()
+    .filter(|id| !ids.contains(id))
+    .collect();
+    assert!(missing.is_empty(), "not bindable: {missing:?}");
+}

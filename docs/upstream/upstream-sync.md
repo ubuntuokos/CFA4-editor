@@ -342,7 +342,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | Upstream kiadás | Upstream PR | Cím (upstream) | Kat. | Döntés | Alkalmazhatóság | Köteg | CFA4 PR | Állapot |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.21.1 | #5604 | Release: [upstream] v0.21.1 (hotfix for #5568) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
-| 0.21.0 | #1388 | M6.5: bound null-monitor transport and throttle preview polling | A | átvesz (Qt6) | kézi port | – | – | tervezett |
+| 0.21.0 | #1388 | M6.5: bound null-monitor transport and throttle preview polling | A | nem veszi át | a Qt6 export ablak előnézete eseményvezérelt, nincs saját lejátszás-átvitele | U1-A5 | – | lezárva |
 | 0.21.0 | #2474 | fix(media): bound decoded animated GIF and APNG frames in shared cache | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.21.0 | #2708 | fix(media): bound decoded animated GIF and APNG frames in shared cache | A | már megvan: ugyanaz a változás, mint a #2474 (U1-A4) | kézi port | – | – | lezárva |
 | 0.21.0 | #2954 | fix(format): reject oversized persisted media dimensions | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
@@ -704,8 +704,8 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.17.0 | #3784 | i18n(sv): translate 49 new strings | E | tulajdonosi döntés | – | – | – | tervezett |
 | 0.16.0 | #512 | fix(gpu): the export device avoids Intel's crashing Vulkan driver too | A | kihagy: nem Linux x86_64 cél | kézi port | – | – | lezárva |
 | 0.16.0 | #1716 | cfb: reject NUL in entry names, checked sector arithmetic, allocation-free name compare | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
-| 0.16.0 | #1996 | Properties: the Style row's buttons show the selected characters' bold, italic, caps and underline | A | átvesz (Qt6) | kézi port | – | – | tervezett |
-| 0.16.0 | #2024 | fix(shortcuts): dialog commands the engine defaults can be bound to a key | A | átvesz (Qt6) | kézi port | – | – | tervezett |
+| 0.16.0 | #1996 | Properties: the Style row's buttons show the selected characters' bold, italic, caps and underline | A | átvesz (Qt6) | kézi port | U1-A5 | – | tervezett |
+| 0.16.0 | #2024 | fix(shortcuts): dialog commands the engine defaults can be bound to a key | A | átvesz (Qt6) | kézi port | U1-A5 | – | tervezett |
 | 0.16.0 | #936 | fix(export): a failed encoder factory does not stop the next one | B | átvesz | kézi port | – | – | tervezett |
 | 0.16.0 | #1424 | ui: keep the waveform anchored while a remix drag previews | B | átvesz | tisztán | – | – | tervezett |
 | 0.16.0 | #1644 | fix(linux): add an "All files" filter to the Open Project dialog | B | átvesz | kézi port | – | – | tervezett |
