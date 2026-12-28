@@ -14,11 +14,11 @@ nélkül is működnie kell (FINAL 1.0, 8.16).
 
 | Fájl | Tartalom | SHA-256 |
 |---|---|---|
-| [`CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md`](CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md) | FINAL 1.0 részletes terv: TC-01–TC-10, F0–F9, E0–E6, AC-01–AC-07, szabályok, állapotgép | `4db2e755…66a3b3f7` |
+| [`CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md) | FINAL 1.0 részletes terv: TC-01–TC-10, F0–F9, E0–E6, AC-01–AC-07, szabályok, állapotgép | `4db2e755…66a3b3f7` |
 | [`CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.1-record.txt`](CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.1-record.txt) | A jóváhagyási beszélgetés szövege: FINAL 1.0 jóváhagyási feljegyzés (1–90. sor), FINAL 1.1 AIQT-kiegészítés: TC-11–TC-15, AC-08–AC-14, negatív tesztek (96–839. sor), FINAL 1.1 végleges jóváhagyás (841–982. sor) | `e34aecb6…f9978308` |
 | [`../../reference/aiqt/1.0.6/`](../../reference/aiqt/1.0.6/README.md) | AIQT 1.0.6 teljes szabvány, bájtra változatlanul | `fa4076e7…a3131516` |
 | [`../../audit/AI-ORCHESTRATION-F0-2026-10-30.md`](../../audit/AI-ORCHESTRATION-F0-2026-10-30.md) | F0-audit: baseline, VERIFIED/PENDING/BLOCKED mátrix, gap-elemzés | – |
-| [`CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md`](CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md) | FINAL 1.2 kiegészítés: felhős fejlesztési környezet (R1/R2/R3 rétegek, D-C1–D-C5 tulajdonosi döntések, 2026-11-06): a ThinkRail és a Pi szünetel, új TC-02 szabály, AC-01/04/06 felosztása, 8.15a | – |
+| [`CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md) | FINAL 1.2 kiegészítés: felhős fejlesztési környezet (R1/R2/R3 rétegek, D-C1–D-C5 tulajdonosi döntések, 2026-11-06): a ThinkRail és a Pi szünetel, új TC-02 szabály, AC-01/04/06 felosztása, 8.15a | – |
 | [`../../audit/AI-ORCHESTRATION-F0-v3-2026-11-06.md`](../../audit/AI-ORCHESTRATION-F0-v3-2026-11-06.md) | F0-audit v3: a terv helyi célgép-feltevései a felhős fejlesztési környezetben, felhős TC-02, tulajdonosi döntési pontok | – |
 | [`../../audit/AI-ORCHESTRATION-F1-felho-2026-11-06.md`](../../audit/AI-ORCHESTRATION-F1-felho-2026-11-06.md) | F1 felhős felmérés (AC-01a, TC-14): működés PASS, jogosultságok FAIL, javasolt ruleset- és hálózati szűkítés | – |
 

@@ -561,7 +561,7 @@ class SectionHeader(QWidget):
 
 class LumetriColorPanel(QWidget):
     command = Signal(str, dict)
-    cdl_import = Signal(str, int)  # file, clip: the main window asks which correction when needed
+    cdl_import = Signal(str, object)  # file, clip (64-bit safe): the main window asks which correction when needed
     refresh_wanted = Signal()  # the user LUT folder is still being read
     eyedropper_armed = Signal(object)  # the White Balance Selector's target (effects.eyedropper) or None
 

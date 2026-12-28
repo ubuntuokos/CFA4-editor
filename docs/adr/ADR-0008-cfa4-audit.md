@@ -64,4 +64,4 @@ auditnaplót kell megtervezni és megvalósítani.
 
 - [`docs/plans/CFA4-AUDIT-001-1.0.md`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-AUDIT-001-1.0.md) – a részletes terv
 - ADR 0006 (BacklotHub: PostgreSQL), ADR 0007 (Media Services)
-- [`docs/plans/CFA4-EVENT-FABRIC-001-1.0.md`](../plans/CFA4-EVENT-FABRIC-001-1.0.md) 12.4 és a CFA4-melléklet
+- [`docs/plans/CFA4-EVENT-FABRIC-001-1.0.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-EVENT-FABRIC-001-1.0.md) 12.4 és a CFA4-melléklet
