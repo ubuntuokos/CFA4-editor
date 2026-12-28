@@ -577,6 +577,7 @@ graph LR
 | `cfa4-engine/tacks.rs` | `cfa4-project` | `ClipId`, `Shared`, `graphic` |
 | `cfa4-engine/tacks.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix`, `source_par`, `source_size` |
 | `cfa4-engine/tacks.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/task_host.rs` | `cfa4-route` | `Vendor` |
 | `cfa4-engine/timecode_sync.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/timeline_adapter.rs` | `cfa4-time` | `Tick`, `TimeRange` |
 | `cfa4-engine/tlx_inspect.rs` | `cfa4-time` | `FrameRate` |
