@@ -58,6 +58,7 @@ pub const RDD52_MIC: &str = "DCP.RDD52.008";
 pub const RDD52_TRACKS: &str = "DCP.RDD52.009";
 pub const RDD52_TIMED_TEXT: &str = "DCP.RDD52.010";
 pub const RDD52_MCA: &str = "DCP.RDD52.011";
+pub const DELIVERY_INTEROP_SUBTITLES: &str = "DCP.DELIV.001";
 pub const RDD52_METADATA_FIELDS: &str = "DCP.RDD52.012";
 pub const RDD52_AREAS: &str = "DCP.RDD52.013";
 /// A message of a reference engine (dcp_inspect) that no catalogue rule covers. It is in no
@@ -130,6 +131,11 @@ pub const RULES: &[Rule] = &[
         RDD52_AREAS,
         "The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)",
         "ISDCF-04",
+    ),
+    r(
+        DELIVERY_INTEROP_SUBTITLES,
+        "An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)",
+        "ISDCF-07",
     ),
     r(
         RDD52_MCA,

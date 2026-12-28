@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import fmt, tr
+from ..design import scale
 
 SETTINGS_KEY = "sfx/folder"
 MAX_ROWS = 500  # what an engine sends is untrusted
@@ -70,7 +71,7 @@ class SfxPanel(QWidget):
         self.pick_folder: Callable[[str, str], str] = lambda title, start: QFileDialog.getExistingDirectory(self, title, start)
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(6, 6, 6, 6)
+        root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         top = QHBoxLayout()
         self.folder_label = QLabel(tr("No sound folder"), self)
         self.folder_label.setObjectName("sfx.folder")

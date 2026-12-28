@@ -252,11 +252,13 @@ pub struct ColorPrefs {
     pub extended_dynamic_range: bool,
     /// HDR Graphics White (nits): `100` | `203` | `300`.
     pub hdr_graphics_white: String,
+    /// Folder whose LUTs every project offers (C2); empty = none.
+    pub lut_folder: String,
 }
 
 impl Default for ColorPrefs {
     fn default() -> Self {
-        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into() }
+        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into(), lut_folder: String::new() }
     }
 }
 
@@ -1075,6 +1077,9 @@ pub struct TimelinePrefs {
     pub multichannel_mono_media_tracks: String,
     pub focus_timeline_on_edit: bool,
     pub snap_playhead: bool,
+    /// Click Lock (CFA4-INPUT-ADAPTER-001 G2): holding still on a Timeline drag keeps it going
+    /// after the button is released, until the next click.
+    pub click_lock: bool,
     pub return_to_beginning: bool,
     pub out_of_sync_unlinked: bool,
     pub play_after_rendering: bool,
@@ -1108,6 +1113,7 @@ impl Default for TimelinePrefs {
             multichannel_mono_media_tracks: "useFile".into(),
             focus_timeline_on_edit: false,
             snap_playhead: true,
+            click_lock: false,
             return_to_beginning: true,
             out_of_sync_unlinked: false,
             play_after_rendering: true,
@@ -1662,6 +1668,7 @@ static CATEGORIES: &[Category] = &[
                     f("color.hdrGraphicsWhite", "HDR Graphics White (Nits)", Kind::Choice(HDR_WHITE), false),
                 ],
             ),
+            Row::Group("LUT Library", &[f("color.lutFolder", "User LUT folder", Kind::Path, true)]),
             Row::Note("For color management parameters, go to the Settings tab in the Lumetri Color panel."),
         ],
     },
@@ -1981,6 +1988,7 @@ static CATEGORIES: &[Category] = &[
             ),
             b("timeline.focusTimelineOnEdit", "Set focus on the Timeline when performing Insert/Overwrite edits", false),
             b("timeline.snapPlayhead", "Snap playhead in Timeline when Snap is enabled", true),
+            b("timeline.clickLock", "Click Lock: hold the button still to drag without holding it", true),
             b("timeline.returnToBeginning", "At playback end, return to beginning when restarting playback", true),
             b("timeline.outOfSyncUnlinked", "Display out of sync indicators for unlinked clips", false),
             b("timeline.playAfterRendering", "Play after rendering previews", true),

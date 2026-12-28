@@ -166,7 +166,7 @@ cp -R "$ROOT/python/cfa4_qt" "$QT_PY/"
 find "$QT_PY" -name __pycache__ -type d -prune -exec rm -rf {} +
 mkdir -p "$QT_PY/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"
-# the About window's credits, as egui bakes them in (crates/ui-egui/build.rs)
+# the About window's credits (python/cfa4_qt/credits.py reads them from here)
 mkdir -p "$QT_PY/cfa4_qt/credits"
 cp "$ROOT/contributors/contributors.json" "$ROOT/contributors/people.toml" "$QT_PY/cfa4_qt/credits/"
 # CFA4's FFmpeg (ADR 0005 step 4). Relocatable formats: the libraries with the third-party ones they
@@ -205,6 +205,9 @@ sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
 # shipped for mpv --glsl-shader / libplacebo, with their README
 install -d "$STAGE/usr/share/cfa4/mpv-shaders"
 install -m644 "$ROOT"/packaging/mpv-shaders/*.glsl "$ROOT/packaging/mpv-shaders/README.md" "$STAGE/usr/share/cfa4/mpv-shaders/"
+# the built-in control-surface profiles, one file each, the same files the engine embeds (F2-B2, D-9)
+install -d "$STAGE/usr/share/cfa4/control-surfaces"
+install -m644 "$ROOT"/crates/engine/profiles/*.json "$STAGE/usr/share/cfa4/control-surfaces/"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/cfa4/hicolor" "$STAGE/usr/share/icons/"
 # the credits entry's own icon (F10-C23a), GPL, not part of the logo

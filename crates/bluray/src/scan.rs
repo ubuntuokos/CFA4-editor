@@ -106,7 +106,8 @@ impl Scanner {
             self.pcr_pid = u16::from(s.get(8).copied().unwrap_or(0) & 0x1F) << 8 | u16::from(s.get(9).copied().unwrap_or(0));
             let info = usize::from(s.get(10).copied().unwrap_or(0) & 0x0F) << 8 | usize::from(s.get(11).copied().unwrap_or(0));
             let mut at = 12 + info;
-            let end = (12 + len.saturating_sub(info)).min(s.len());
+            // `len` is the program info and the stream entries together
+            let end = (12 + len).min(s.len());
             while at + 5 <= end {
                 let (Some(&st), Some(&h), Some(&l), Some(&d1), Some(&d2)) = (s.get(at), s.get(at + 1), s.get(at + 2), s.get(at + 3), s.get(at + 4)) else {
                     break;
@@ -139,9 +140,13 @@ impl Scanner {
         if self.eps.is_empty() {
             return Err(bad("the video has no random access points (adaptation field random_access_indicator)"));
         }
-        let audio = self.streams.iter().filter(|(_, t)| !matches!(t, 0x02 | 0x1B | 0xEA)).count();
+        let audio = self.streams.iter().filter(|(_, t)| !matches!(t, 0x02 | 0x1B | 0xEA | 0x90)).count();
         if audio != spec.audio.len() {
             return Err(Error::Spec(format!("the clip has {audio} audio streams, the spec lists {}", spec.audio.len())));
+        }
+        let graphics = self.streams.iter().filter(|(_, t)| *t == 0x90).count();
+        if graphics != spec.subtitles.len() {
+            return Err(Error::Spec(format!("the clip has {graphics} subtitle streams, the spec lists {}", spec.subtitles.len())));
         }
         Ok(Scan { packets, pmt_pid, pcr_pid: self.pcr_pid, video_pid, streams: self.streams, min_pts, max_pts: self.max_pts, entry_points: self.eps })
     }

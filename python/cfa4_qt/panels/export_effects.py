@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, tr
+from ..design import scale
 
 CAPTION_MODES = (("none", N_("None")), ("burn", N_("Burn Captions Into Video")), ("sidecar", N_("Create Sidecar File")))
 CAPTION_FORMATS = (("srt", N_("SubRip Subtitle (.srt)")), ("vtt", N_("WebVTT (.vtt)")))
@@ -115,8 +116,8 @@ class Section(QGroupBox):
         self.head.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.body = QWidget(self)
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(6, 2, 6, 6)
-        outer.setSpacing(2)
+        outer.setContentsMargins(scale.px(6), scale.px(2), scale.px(6), scale.px(6))
+        outer.setSpacing(scale.px(2))
         outer.addWidget(self.head)
         outer.addWidget(self.body)
         self.head.toggled.connect(self._toggled)
@@ -246,7 +247,7 @@ class EffectsSection(Section):
         on.setObjectName(f"export.effects.{auto}")
         body = QWidget(self)
         f = QFormLayout(body)
-        f.setContentsMargins(18, 0, 0, 4)
+        f.setContentsMargins(scale.px(18), 0, 0, scale.px(4))
         on.toggled.connect(self._sync_and_tell)
         lay.addWidget(on)
         lay.addWidget(body)

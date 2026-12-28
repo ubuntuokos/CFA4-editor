@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..i18n import tr
 from ..design import content_panels as CP
+from ..design import scale
 
 STAR = QColor(CP.PRESET_STAR)
 
@@ -90,7 +91,7 @@ class PresetManager(QDialog):
         self.list = QWidget(self)
         self.list_lay = QVBoxLayout(self.list)
         self.list_lay.setContentsMargins(0, 0, 0, 0)
-        self.list_lay.setSpacing(1)
+        self.list_lay.setSpacing(scale.px(1))
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -179,7 +180,7 @@ class PresetManager(QDialog):
             line = QWidget(self.list)
             h = QHBoxLayout(line)
             h.setContentsMargins(0, 0, 0, 0)
-            h.setSpacing(4)
+            h.setSpacing(scale.px(4))
             fav = p.get("favorite") is True
             star = QToolButton(line)
             star.setObjectName(f"presetManager.favorite.{name}")
@@ -207,7 +208,7 @@ class PresetManager(QDialog):
             h.addWidget(row, 1)
             fmt_label = QLabel(str(p.get("formatLabel") or ""), line)
             fmt_label.setEnabled(False)
-            fmt_label.setFixedWidth(150)  # a column, as egui's rows of one width
+            fmt_label.setFixedWidth(scale.px(150))  # a column, as egui's rows of one width
             h.addWidget(fmt_label)
             if p.get("builtin") is not True:
                 user = QLabel(tr("User"), line)

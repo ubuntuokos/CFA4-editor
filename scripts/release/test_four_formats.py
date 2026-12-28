@@ -46,6 +46,11 @@ def catalog_entries(python_dir: str, size=b"tsv") -> dict:
     return {f"{python_dir}/cfa4_qt/i18n/{name}": size for name in audit.repo_catalogs()}
 
 
+def profile_entries(base: str, sizes: bool = False) -> dict:
+    """The built-in control-surface profiles of the checkout under `<base>` (their real bytes, or sizes)."""
+    return {f"{base}/{name}": (len(data) if sizes else data) for name, data in audit.repo_profiles().items()}
+
+
 def dcpomatic_entries() -> dict[str, int]:
     """The .deb's DCP-o-matic folder (D9), one file for each required entry."""
     files = {}
@@ -126,6 +131,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             f"{audit.FFMPEG_DIR}/share/doc/ffmpeg/AMF-LICENSE.txt": b"MIT",
             **doc_entries(DOC),
             **catalog_entries("lib/cfa4/python"),
+            **profile_entries("share/cfa4/control-surfaces"),
             **{name: b"fixture" for name in extra},
         }
         with tarfile.open(path, "w:gz") as archive:
@@ -172,6 +178,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             **doc_entries(f"usr/{DOC}"),
             **{f"usr/{DOC}/pyside6/{doc}": b"LGPL" for doc in audit.PYSIDE6_DOCS},
             **catalog_entries("usr/lib/cfa4/python"),
+            **profile_entries("usr/share/cfa4/control-surfaces"),
             **{name: b"fixture" for name in extra},
         }
         for name, content in entries.items():
@@ -227,6 +234,7 @@ class FourFormatArtifactTests(unittest.TestCase):
                 **{f"{audit.FFMPEG_DEB_DIR}/{doc}": 9 for doc in audit.FFMPEG_DOCS},
                 **{f"usr/{DOC}/{doc}": 9 for doc in audit.package_docs()},
                 **catalog_entries("usr/lib/cfa4/python", 9),
+                **profile_entries("usr/share/cfa4/control-surfaces", sizes=True),
                 **dcpomatic_entries(),
             }
             lines = ["drwxr-xr-x root/root 0 2026-11-10 12:00 ./usr/"]
@@ -352,6 +360,33 @@ class FourFormatArtifactTests(unittest.TestCase):
             audit.verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
         with self.assertRaisesRegex(audit.AuditError, "lacks usr/bin/cfa4-cli"):
             audit.verify_surface_runtime({}, "usr/bin", "usr/lib/cfa4/python", ".deb")
+
+    def test_builtin_surface_profiles_must_match_the_checkout_exactly(self):
+        """CFA4-CONTROL-SURFACE-001 F2-B2: no profile file missing, extra, resized or changed."""
+        base = "usr/share/cfa4/control-surfaces"
+        good = profile_entries(base, sizes=True)
+        self.assertGreaterEqual(len(good), 2)
+        audit.verify_surface_profiles(good, base, ".deb")
+        name = sorted(good)[0]
+        with self.assertRaisesRegex(audit.AuditError, "missing"):
+            audit.verify_surface_profiles({k: v for k, v in good.items() if k != name}, base, ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "unexpected"):
+            audit.verify_surface_profiles({**good, f"{base}/extra.json": 5}, base, ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "size"):
+            audit.verify_surface_profiles({**good, name: good[name] + 1}, base, ".deb")
+        # the same size with other bytes: only the SHA-256 reads it
+        data = profile_entries(base)
+        data[name] = bytes(len(data[name]))
+        with self.assertRaisesRegex(audit.AuditError, "SHA-256"):
+            audit.verify_surface_profiles(good, base, "tarball", read=data.__getitem__)
+        audit.verify_surface_profiles(good, base, "tarball", read=profile_entries(base).__getitem__)
+
+    def test_tarball_without_a_builtin_profile_is_refused(self):
+        path = self.dist / self.names[3]
+        victim = sorted(profile_entries("share/cfa4/control-surfaces"))[0]
+        self.make_tar(path, remove={victim})
+        with self.assertRaisesRegex(audit.AuditError, "control-surfaces: missing"):
+            audit.verify_tarball(path, VERSION)
 
     @unittest.skipUnless(HAVE_SQUASHFS, "squashfs-tools (mksquashfs, unsquashfs) not installed")
     def test_appimage_without_a_catalog_is_refused(self):

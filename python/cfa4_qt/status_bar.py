@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QProgressBar, QToolButton, QW
 
 from .i18n import N_, fmt, tr
 from .panels.export import format_eta
+from .design import scale
 
 # egui's ``hint_text`` (the Linux wording: Alt and Ctrl), by the Tools panel's tool ids
 TOOL_HINTS: dict[str, str] = {
@@ -79,8 +80,8 @@ class JobStatus(QWidget):
         self.stop.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.stop.clicked.connect(self._cancel)
         row = QHBoxLayout(self)
-        row.setContentsMargins(0, 0, 4, 0)
-        row.setSpacing(8)
+        row.setContentsMargins(0, 0, scale.px(4), 0)
+        row.setSpacing(scale.px(8))
         row.addWidget(self.text)
         row.addWidget(self.bar, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addWidget(self.stop)

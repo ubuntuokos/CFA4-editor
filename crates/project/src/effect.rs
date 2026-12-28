@@ -945,6 +945,17 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("seed", "Random Seed", 1.0, (1.0, 9999.0), (1.0, 100.0), "", 0),
             ],
         ),
+        video(
+            "halation",
+            "Halation",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 80.0, (0.0, 400.0), (0.0, 150.0), "%", 0),
+                fs("radius", "Radius", 20.0, (0.0, 500.0), (0.0, 100.0), "px", 1),
+                fs("strength", "Strength", 50.0, (0.0, 500.0), (0.0, 200.0), "%", 0),
+                col("color", "Color", [1.0, 0.27, 0.08, 1.0]),
+            ],
+        ),
         video("edge_feather", "Edge Feather", vfx::LEGACY, vec![fs("amount", "Amount", 0.0, (0.0, 100.0), (0.0, 100.0), "", 0)]),
         video(
             "transform",

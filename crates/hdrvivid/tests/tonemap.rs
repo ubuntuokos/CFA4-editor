@@ -304,3 +304,74 @@ proptest! {
         }
     }
 }
+
+fn sample_body(splines: Option<Vec<Spline>>) -> (Body, ToneParams) {
+    let body = Body { average_maxrgb_pq: 1200, maximum_maxrgb_pq: 3500, variance_maxrgb_pq: 400, tone_mapping: Some(vec![]), ..Body::default() };
+    let base = BaseParams { m_p: 9000, m_m: 24, m_a: 800, m_b: 0, m_n: 10, k1: 1, k2: 1, k3: 1, delta_mode: 3, delta: 64 };
+    let tp = ToneParams { targeted_system_display_maximum_luminance_pq: 3079, base: Some(base), splines };
+    (body, tp)
+}
+
+fn spline_at(mode: u8, th: u16) -> Spline {
+    Spline { th_mode: mode, th_mb: Some(20), th, th_delta1: 100, th_delta2: 200, strength: 100 }
+}
+
+fn spline(mode: u8) -> Spline {
+    spline_at(mode, 2800)
+}
+
+#[test]
+fn default_curve_is_total_and_continuous() {
+    let p = Presets::default();
+    let c = ctx(0.5081);
+    let (body, tp) = sample_body(None);
+    let tc = build_tone_curve(&body, &tp, &c, &p).expect("curve");
+    assert_eq!(tc.intervals.len(), 1);
+    let mut prev = tc.eval(0.0);
+    for i in 1..=2000 {
+        let v = tc.eval(f64::from(i) / 2000.0);
+        assert!(v.is_finite());
+        assert!((v - prev).abs() < 0.02, "jump at {i}: {prev} -> {v}");
+        prev = v;
+    }
+}
+
+#[test]
+fn spline_sets_pick_their_intervals() {
+    let p = Presets::default();
+    let c = ctx(0.5081);
+    let (body, tp) = sample_body(Some(vec![spline(0)]));
+    let tc = build_tone_curve(&body, &tp, &c, &p).expect("mode 0");
+    assert_eq!(tc.intervals.len(), 1);
+    let (body, tp) = sample_body(Some(vec![spline(1)]));
+    let tc = build_tone_curve(&body, &tp, &c, &p).expect("mode 1");
+    assert_eq!(tc.intervals.len(), 2);
+    let (body, tp) = sample_body(Some(vec![spline_at(0, 1500), spline_at(2, 3200)]));
+    let tc = build_tone_curve(&body, &tp, &c, &p).expect("0 + 2");
+    assert_eq!(tc.intervals.len(), 2);
+    // A second spline of mode 0 and more than two splines are not defined.
+    let (body, tp) = sample_body(Some(vec![spline(0), spline(0)]));
+    assert!(build_tone_curve(&body, &tp, &c, &p).is_none());
+    let (body, tp) = sample_body(Some(vec![spline(0), spline(1), spline(2)]));
+    assert!(build_tone_curve(&body, &tp, &c, &p).is_none());
+}
+
+proptest! {
+    #[test]
+    fn hostile_metadata_never_gives_nan(
+        mode in 0u8..4, mode2 in 0u8..4, n in 0usize..3, th in 0u16..4096, d1 in 0u16..1024, d2 in 0u16..1024,
+        avg in 0u16..4096, mx in 0u16..4096, delta_mode in 0u8..8, md in 0.1f64..1.0, l in -1.0f64..2.0,
+    ) {
+        let p = Presets::default();
+        let c = ctx(md);
+        let mk = |m: u8| Spline { th_mode: m, th_mb: Some(7), th, th_delta1: d1, th_delta2: d2, strength: 50 };
+        let sp = [mk(mode), mk(mode2)];
+        let (mut body, mut tp) = sample_body(Some(sp[..n].to_vec()));
+        body.average_maxrgb_pq = avg;
+        body.maximum_maxrgb_pq = mx;
+        if let Some(b) = tp.base.as_mut() { b.delta_mode = delta_mode; }
+        if let Some(tc) = build_tone_curve(&body, &tp, &c, &p) {
+            prop_assert!(tc.eval(l).is_finite());
+        }
+    }
+}

@@ -7,7 +7,7 @@ which shares Cook's bit reader, prefix codes and IMDCT; **ATRAC3plus** (Sony's A
 OpenMG `.oma` / `.aa3` and WAV `.at3`); **ATRAC9** (PlayStation Vita and 4, WAV `.at9`); and **RealAudio Lossless** (RALF, RealMedia `LSD:` and Matroska `A_REAL/RALF`). It
 is an L0 crate: it depends only on `thiserror`. Codec backlog items CB-14.1, CB-14.2, CB-15.1,
 CB-15.2, CB-16.1 and CB-M.7
-([plan](../../docs/plans/CODEC-BACKLOG-PLAN-2026-10-27.md)); the RealMedia container and its
+([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CODEC-BACKLOG-PLAN-2026-10-27.md)); the RealMedia container and its
 packet deinterleaving are in [`cfa4-realmedia`](../realmedia/README.md), the WAV and OpenMG
 readers in `cfa4-media`.
 

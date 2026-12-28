@@ -75,7 +75,21 @@ fn a_refused_request_changes_nothing() {
     let bad: Vec<Value> = vec![
         json!({"clip": id, "count": 0}),
         json!({"clip": id, "count": 65}),
-        json!({"clip": id, "layout": "spiral"}),
+        json!({"clip": id, "layout": "helix"}),
+        json!({"clip": id, "layout": "spiral", "turns": 1e9}),
+        json!({"clip": id, "layout": "spiral", "radius": 1e300}),
+        json!({"clip": id, "layout": "scatter", "extent": [-5, 5]}),
+        json!({"clip": id, "layout": "scatter", "seed": -1}),
+        json!({"clip": id, "layout": "scatter", "seed": "x"}),
+        json!({"clip": id, "order": "sideways"}),
+        json!({"clip": id, "effector": {"keys": []}}),
+        json!({"clip": id, "effector": {"keys": "x"}}),
+        json!({"clip": id, "effector": {"keys": [{"strength": 1}]}}),
+        json!({"clip": id, "effector": {"keys": [{"time": -1}]}}),
+        json!({"clip": id, "effector": {"keys": [{"time": 1}, {"time": 1}]}}),
+        json!({"clip": id, "effector": {"keys": [{"time": 2}, {"time": 1}]}}),
+        json!({"clip": id, "effector": {"keys": [{"time": 1, "falloffMix": 2}]}}),
+        json!({"clip": id, "effector": {"keys": [{"time": 1, "strength": "x"}]}}),
         json!({"clip": id, "step": [1e300, 0], "count": 2}),
         json!({"clip": id, "step": "x"}),
         json!({"clip": id, "opacityStep": -1, "count": 2}),
@@ -90,4 +104,108 @@ fn a_refused_request_changes_nothing() {
         assert!(s.execute("motion.cloner", p.clone()).is_err(), "{p}");
     }
     assert_eq!(s.active_sequence().unwrap().video_tracks.len(), before);
+}
+
+fn positions(s: &Session, clips: &[u64]) -> Vec<(f64, f64)> {
+    clips
+        .iter()
+        .map(|c| {
+            let v = param(s, *c, "motion", "position").as_vec2().unwrap();
+            (v.x, v.y)
+        })
+        .collect()
+}
+
+fn clip_ids(r: &Value) -> Vec<u64> {
+    r["clips"].as_array().unwrap().iter().map(|v| v["clip"].as_u64().unwrap()).collect()
+}
+
+#[test]
+fn a_spiral_winds_outwards_round_the_frame_centre() {
+    let (mut s, id) = demo();
+    let r = s.execute("motion.cloner", json!({"clip": id, "count": 5, "layout": "spiral", "innerRadius": 10, "radius": 50, "turns": 1})).unwrap();
+    let c = clip_ids(&r);
+    let (w, h) = {
+        let q = s.active_sequence().unwrap();
+        (q.settings.width as f64, q.settings.height as f64)
+    };
+    let p = positions(&s, &c);
+    assert!((p[0].0 - (w / 2.0 + 10.0)).abs() < 1e-9 && (p[0].1 - h / 2.0).abs() < 1e-9);
+    assert!((p[4].0 - (w / 2.0 + 50.0)).abs() < 1e-9 && (p[4].1 - h / 2.0).abs() < 1e-6);
+    let rad = |i: usize| ((p[i].0 - w / 2.0).powi(2) + (p[i].1 - h / 2.0).powi(2)).sqrt();
+    assert!(rad(1) > rad(0) && rad(2) > rad(1) && rad(3) > rad(2));
+}
+
+#[test]
+fn a_scatter_repeats_with_its_seed_and_differs_with_another() {
+    let run = |seed: u64| {
+        let (mut s, id) = demo();
+        let r = s.execute("motion.cloner", json!({"clip": id, "count": 6, "layout": "scatter", "extent": [200, 100], "seed": seed})).unwrap();
+        let c = clip_ids(&r);
+        let (w, h) = {
+            let q = s.active_sequence().unwrap();
+            (q.settings.width as f64, q.settings.height as f64)
+        };
+        let p = positions(&s, &c);
+        for (x, y) in &p {
+            assert!((x - w / 2.0).abs() <= 200.0 + 1e-9 && (y - h / 2.0).abs() <= 100.0 + 1e-9);
+        }
+        p
+    };
+    assert_eq!(run(5), run(5));
+    assert_ne!(run(5), run(6));
+}
+
+#[test]
+fn the_stagger_order_decides_which_copy_starts_late() {
+    let start_of = |order: &str| -> Vec<i64> {
+        let (mut s, id) = demo();
+        let t0 = s.active_sequence().unwrap().find_item(ClipId(id)).unwrap().1.start;
+        let r = s.execute("motion.cloner", json!({"clip": id, "count": 4, "delay": 1.0, "order": order})).unwrap();
+        clip_ids(&r).iter().map(|c| s.active_sequence().unwrap().find_item(ClipId(*c)).unwrap().1.start.0 - t0.0).collect()
+    };
+    let sec = cfa4_time::TICKS_PER_SECOND;
+    assert_eq!(start_of("forward"), vec![0, sec, 2 * sec, 3 * sec]);
+    // reversed: the original has the last rank, so no copy starts before it (and they all start with it)
+    assert_eq!(start_of("reverse"), vec![0, 0, 0, 0]);
+    // from the centre: ranks 1, 0, 0, 1; the copies in the middle are not earlier than the original
+    assert_eq!(start_of("fromCenter"), vec![0, 0, 0, 0]);
+    // to the centre: ranks 0, 1, 1, 0
+    assert_eq!(start_of("toCenter"), vec![0, sec, sec, 0]);
+}
+
+#[test]
+fn a_keyed_effector_writes_native_keyframes_on_the_copies() {
+    let (mut s, id) = demo();
+    let r = s
+        .execute(
+            "motion.cloner",
+            json!({"clip": id, "count": 3, "step": [0, 0], "effector": {"field": "index", "falloff": "linear", "rotation": 40,
+                   "keys": [{"time": 0, "strength": 0}, {"time": 2, "strength": 1}]}}),
+        )
+        .unwrap();
+    let c = clip_ids(&r);
+    let (_, it) = s.active_sequence().unwrap().find_item(ClipId(c[2])).unwrap();
+    let rot = &it.effects.iter().find(|e| e.effect == "motion").unwrap().params["rotation"];
+    assert_eq!(rot.keyframes.len(), 2);
+    assert_eq!(rot.keyframes[0].time.0, 0);
+    assert_eq!(rot.keyframes[1].time.0, 2 * cfa4_time::TICKS_PER_SECOND);
+    assert_eq!(rot.keyframes[0].value.as_f64().unwrap(), 0.0);
+    assert_eq!(rot.keyframes[1].value.as_f64().unwrap(), 40.0);
+    // the copy with weight 0 (the original) is untouched; no position keys where nothing moved
+    let (_, orig) = s.active_sequence().unwrap().find_item(ClipId(c[0])).unwrap();
+    assert!(orig.effects.iter().find(|e| e.effect == "motion").is_none_or(|e| e.params["rotation"].keyframes.iter().all(|k| k.value.as_f64() == Some(0.0))));
+    s.undo();
+    assert!(s.active_sequence().unwrap().find_item(ClipId(c[2])).is_none());
+}
+
+#[test]
+fn a_keyed_effector_refuses_an_already_animated_clip_and_changes_nothing() {
+    let (mut s, id) = demo();
+    s.execute("motion.cloner", json!({"clip": id, "count": 2, "effector": {"invert": true, "rotation": 10, "keys": [{"time": 0}, {"time": 1}]}})).unwrap();
+    let tracks = s.active_sequence().unwrap().video_tracks.len();
+    // the original now has rotation keyframes: a second keyed run on it must be refused whole
+    let r = s.execute("motion.cloner", json!({"clip": id, "count": 3, "effector": {"invert": true, "rotation": 10, "keys": [{"time": 0}, {"time": 1}]}}));
+    assert!(r.is_err());
+    assert_eq!(s.active_sequence().unwrap().video_tracks.len(), tracks);
 }

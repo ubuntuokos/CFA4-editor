@@ -20,6 +20,7 @@ fn nest_project(clip_has_marker: bool) -> (cfa4_project::Project, cfa4_project::
     {
         let q = p.sequence_mut(nest).unwrap();
         q.markers.push(Marker {
+            shot_ref: None,
             id: MarkerId(1),
             start: r.tick_of(12),
             duration: Tick::ZERO,
@@ -35,6 +36,7 @@ fn nest_project(clip_has_marker: bool) -> (cfa4_project::Project, cfa4_project::
         let q = p.sequence_mut(s).unwrap();
         let (_, it) = q.find_item_mut(nest_clip).unwrap();
         it.markers.push(Marker {
+            shot_ref: None,
             id: MarkerId(2),
             start: r.tick_of(6),
             duration: Tick::ZERO,

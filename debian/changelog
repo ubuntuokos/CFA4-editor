@@ -1,0 +1,5 @@
+cfa4 (0.10.0-0ubuntu1~ppa1) resolute; urgency=medium
+
+  * First source package for the Ubuntu 26.04 PPA (CFA4-TERJESZTES-001 T1).
+
+ -- CFA4 contributors <contributors@cfa4.invalid>  Thu, 24 Dec 2026 19:00:00 +0000
