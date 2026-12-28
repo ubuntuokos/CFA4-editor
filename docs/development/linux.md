@@ -250,7 +250,7 @@ version per namespace (`objdump -T`), and the `dlopen` library names that `ldd` 
 installs nothing. A report from any other host is marked as not valid F9 evidence.
 
 Latest measurement (2026-11-08, GitHub-hosted Ubuntu 26.04.1 runner, valid F9 evidence): glibc ≥ 2.43
-(unchanged); see `docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md` (previous: `F2-01-RUNTIME-DEPS-2026-10-25.md`).
+(unchanged); see `https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md` (previous: `F2-01-RUNTIME-DEPS-2026-10-25.md`).
 
 ## Remaining tasks (intentionally not claimed as implemented)
 

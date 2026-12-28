@@ -306,8 +306,8 @@ media, sidecar and `ATTRIBUTION.md` entry.
 
 1. [AGENTS.md](../AGENTS.md): absolute rules (assets, clean-room, licences).
 2. [CLAUDE.md](../CLAUDE.md): working instructions and non-negotiables.
-3. [ROADMAP.md](../ROADMAP.md) for the summary, then [gaps.md](gaps.md) (the ranked shortfalls) first,
-   [target-app-parity.md](target-app-parity.md) and [roadmap.md](roadmap.md) (milestones, current focus).
+3. [target-app-parity.md](target-app-parity.md) for the summary (stage, readiness numbers), then
+   [gaps.md](gaps.md) (the ranked shortfalls) and the other parity docs.
 4. [architecture.md](architecture.md), then the README and tests of the crate you'll touch.
 5. [contributing.md](contributing.md) (how to add things, gates) and [testing.md](testing.md).
 
@@ -346,13 +346,12 @@ everything you need to contribute is in the public docs above. Ask a maintainer 
 4. **Verify.** Run all gates (`cargo xtask ci`, then the tests: `cargo test --workspace --exclude cfa4-ui --release`; [contributing.md §3](contributing.md#3-quality-gates)). For UI work, run the app with `--control`, drive it
    and look at the screenshots (§3).
 5. **Record.** Update the crate README (behaviour decisions, test results, limitations) and
-   the progress docs when a milestone moves (ROADMAP.md, docs/roadmap.md, the relevant parity doc
-   and gaps.md, with their timestamps). Commit as `M<n>.<k>: …`, then move on to the next task of the same project. When your project
+   the progress docs when a milestone moves (the relevant parity doc and gaps.md, with their timestamps). Commit as `M<n>.<k>: …`, then move on to the next task of the same project. When your project
    has no open task left, stop and report; do not start another project.
 
 **Cloud sessions: push and one-branch rules** (FINAL 1.2 of CFA4-DEV-AI-ORCHESTRATION-001, rule 8.15a and
 D-C3 / TC-02, owner decision 2026-11-06; details in
-[the FINAL 1.2 supplement](development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)).
+[the FINAL 1.2 supplement](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)).
 * **Push after every green step (8.15a).** A cloud container can disappear at any time. After each green
   step, commit and push the branch. A session does not end with unpushed work.
 * **One session = one container = one branch = at most one open PR (TC-02).** A session never pushes to
@@ -393,12 +392,12 @@ A feature is done when:
 - [ ] every new interactive widget has an automation id;
 - [ ] you have driven it through the control channel and reviewed a screenshot;
 - [ ] all gates pass (`cargo xtask ci` and the tests, [contributing.md §3](contributing.md#3-quality-gates)), and new assets have sidecars;
-- [ ] the crate README and the progress docs (ROADMAP.md, docs/gaps.md, the parity docs) are updated where relevant;
+- [ ] the crate README and the progress docs (docs/gaps.md, the parity docs) are updated where relevant;
 - [ ] it is committed with its task id.
 
 ### Reporting progress honestly
 
-ROADMAP.md and [target-app-parity.md](target-app-parity.md) keep two numbers: **feature breadth**
+[target-app-parity.md](target-app-parity.md) keeps two numbers: **feature breadth**
 (does it exist?) and **ready for real work** (does it hold up?). When you update either:
 
 - say how a number was obtained: *measured* (a test, a diff, a benchmark you ran) or *estimated*;

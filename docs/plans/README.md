@@ -6,8 +6,8 @@ tervmódosítás ennek a fájlnak egy fejezete; a változások a fájl végi „
 (mérés, JSON-séma) a `docs/plans/<PROJEKT-ID>/` mappába kerül, szöveges terv nélkül.
 
 Az új tervek a `ubuntuokos/CFA4-Plans` tárolóban készülnek, és onnan kell olvasni őket (AGENTS.md
-R1.14); ez a jegyzék és a `docs/plans/` mappa a másolat. A `CFA4-Plans` megfelelő példánya:
-`CFA4-editor/docs/plans/README.md`.
+R1.14). Ez a jegyzék a projektek központi terveire mutat. A `kanonikus-plans` állapotú
+tervek helyi másolatát nem tároljuk.
 
 Új projektsor csak a tulajdonos jóváhagyásával kerülhet ide; a PR leírásában a jóváhagyás idézete kötelező.
 A `cfa4-plan-index` ellenőrzés (`scripts/ci/check_plan_index.py`, a `cargo-check` kapu része) elbuktatja a PR-t, ha
@@ -46,7 +46,7 @@ fájlok listája bővül.
 | `CFA4-AI-MATTING-ENGINE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-AI-MODULES-HIANYLISTA` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-AI-MODULES-POTLASI-TERV` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CFA4-AI-ORCHESTRATION-F2-001` | [CFA4-AI-ORCHESTRATION-F2-001.md](CFA4-AI-ORCHESTRATION-F2-001.md) | nincs megadva | – |
+| `CFA4-AI-ORCHESTRATION-F2-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md) | kanonikus-plans | – |
 | `CFA4-AI-ORCHESTRATION-F2-WP0-leltar` | [CFA4-AI-ORCHESTRATION-F2-WP0-leltar.md](CFA4-AI-ORCHESTRATION-F2-WP0-leltar.md) | nincs megadva | – |
 | `CFA4-AI-ORCHESTRATION-OPFILES-felmeres` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-AI-ORCHESTRATION-OPFILES-felmeres.md) | kanonikus-plans | – |
 | `CFA4-ALLAPOTFELMERES-ES-SORREND` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -81,7 +81,7 @@ fájlok listája bővül.
 | `CFA4-DECKLINK-READY-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DESIGN-SYSTEM-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DESIGN-SYSTEM-001.md) | kanonikus-plans | 2026-12-12 |
 | `CFA4-DEV-AGENT-VIDEO-SKILLS-SHOTCRAFT-PLAN` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DEV-AGENT-VIDEO-SKILLS-SHOTCRAFT-PLAN.md) | kanonikus-plans | – |
-| `CFA4-DEV-CONTEXT-MODE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-DEV-CONTEXT-MODE-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-DEV-CONTEXT-MODE-001-ERTEKELES-FEJLESZTES.md) | kanonikus-plans | – |
 | `CFA4-DEV-NVIDIA-SKILLEVALUATOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-OPENSET-LLM-002` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DEV-OPENSET-LLM-002.md) | kanonikus-plans | – |
 | `CFA4-DEV-PLANNOTATOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -126,11 +126,11 @@ fájlok listája bővül.
 | `CFA4-HUNGARIAN-TRANSLATION-ENGINE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-HW-CONTROL-SURFACES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ISDCF-DOCS-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CFA4-KDENLIVE-EXECUTION-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-KDENLIVE-EXECUTION-PLAN-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md) | kanonikus-plans | – |
 | `CFA4-KDENLIVE-K37-COMPARISON-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-KDENLIVE-KDN20-EFFECT-MAP-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md) | kanonikus-plans | – |
-| `CFA4-KDENLIVE-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-KDENLIVE-PLAN-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) | kanonikus-plans | – |
 | `CFA4-KODEK-UTOLAGOS-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-KODEK-UTOLAGOS-001.md) | kanonikus-plans | 2026-12-12 |
 | `CFA4-LCEVC-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LCEVC-001.md) | kanonikus-plans | 2026-12-12 |
 | `CFA4-LINEART-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LINEART-001.md) | kanonikus-plans | – |
@@ -158,7 +158,7 @@ fájlok listája bővül.
 | `CFA4-PY-TYPING-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-PY-TYPING-001.md) | kanonikus-plans | – |
 | `CFA4-QT6-FINISH-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-QT6-FINISH-001.md) | kanonikus-plans | – |
 | `CFA4-QT6-UI-ELEMZES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CFA4-RENDER-INTEGRATION-PLAN-001` | [CFA4-RENDER-INTEGRATION-PLAN-001.md](CFA4-RENDER-INTEGRATION-PLAN-001.md) | nincs megadva | – |
+| `CFA4-RENDER-INTEGRATION-PLAN-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md) | kanonikus-plans | – |
 | `CFA4-ROCM-TECHNOLOGY-ADAPTATION-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-ROCM-TECHNOLOGY-ADAPTATION-001.md) | kanonikus-plans | 2026-12-12 |
 | `CFA4-RULE-PERF-GATE-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-RULE-PERF-GATE-001.md) | kanonikus-plans | – |
 | `CFA4-RULES-REFS-CLEANUP-001` | [CFA4-Plans](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-RULES-REFS-CLEANUP-001.md) | kanonikus-plans | – |
@@ -243,8 +243,5 @@ változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda k
 - [`CFA4-BRANCH-OWNERSHIP-001-data/`](CFA4-BRANCH-OWNERSHIP-001-data/) → `CFA4-BRANCH-OWNERSHIP-001`
 - [`CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA.json`](CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA.json) → `CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA`
 - [`CFA4-CONTROL-SURFACE-PROFILE-SCHEMA.json`](CFA4-CONTROL-SURFACE-PROFILE-SCHEMA.json) → `CFA4-CONTROL-SURFACE-PROFILE-SCHEMA`
-- [`CFA4-DEV-CONTEXT-MODE-001-ERTEKELES-FEJLESZTES.md`](CFA4-DEV-CONTEXT-MODE-001-ERTEKELES-FEJLESZTES.md) → `CFA4-DEV-CONTEXT-MODE-001`
-- [`CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md`](CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md) → `CFA4-KDENLIVE-EXECUTION-PLAN-001`
-- [`CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md`](CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) → `CFA4-KDENLIVE-PLAN-001`
 - [`CFA4-VVC-00-data/`](CFA4-VVC-00-data/) → `CFA4-VVC-00-data`
 - [`settings-menu/`](settings-menu/) → `settings-menu`
