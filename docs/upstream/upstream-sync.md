@@ -437,7 +437,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #5319 | Move craft-fcproj-format to [upstream]-libs 33fb95c7 and use its shared schema v19 | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #1311 | Double-click the value graph to add a keyframe | C+D | átvesz (Qt6) | tisztán | – | – | folyamatban |
 | 0.21.0 | #2351 | Slip Monitor: a live four-up in the Program monitor while slipping | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
-| 0.21.0 | #2726 | Script: organize takes against screenplay lines | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #2726 | Script: organize takes against screenplay lines | C+D | István 2026-12-28: átvenni; U1-D25/D26 (motor, Qt6 panel) | kézi port | – | – | lezárva |
 | 0.21.0 | #3215 | gpu: 10-bit video uploads as its codes, with no half-float conversion | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #3232 | ui: Lumetri Scopes computed off the UI thread | C+D | már megvan (Qt6): a scope-képeket a motor számolja (scopes.image), a Qt aszinkron válaszra vár, egyszerre egy kéréssel, így a felületet nem állítja meg | tisztán | – | – | lezárva |
 | 0.21.0 | #3318 | Move the example control port off 9876 and report collisions clearly | C+D | nem alkalmazható: az egui alkalmazás vezérlőportjáról és hídjáról szól; a Qt6 felület a motorral stdio-n beszél (cfa4-cli serve) | kézi port | – | – | lezárva |
