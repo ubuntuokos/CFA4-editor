@@ -184,6 +184,11 @@ struct ClipLive {
 /// one way attenuates the other side along the −3 dB constant-power curve (normalised so the
 /// centre is 0 dB); hard left/right silences the opposite side.
 pub fn pan_gains(pan: f32) -> (f32, f32) {
+    // Exactly 0 dB at the centre: cos(π/4)·√2 comes out one f32 step short of 1.0, which would cost a
+    // 24-bit sample near full scale one LSB (MQ-7).
+    if pan == 0.0 {
+        return (1.0, 1.0);
+    }
     let a = (pan + 1.0) * std::f32::consts::FRAC_PI_4;
     let k = std::f32::consts::SQRT_2;
     ((a.cos() * k).min(1.0), (a.sin() * k).min(1.0))

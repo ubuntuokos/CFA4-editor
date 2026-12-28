@@ -34,3 +34,9 @@ def test_the_description_names_the_secret_vault() -> None:
     # the helper's secret-vault component (ADR-0018 §9, D-SB2): both languages say so
     found = texts("description")
     assert "vault" in found["en"] and "titoktár" in found["hu"], found
+
+
+def test_the_description_names_postgresql() -> None:
+    # the helper's postgresql component (CFA4-DATA-PG-001 PG-V3): both languages say so
+    found = texts("description")
+    assert "PostgreSQL" in found["en"] and "PostgreSQL" in found["hu"], found

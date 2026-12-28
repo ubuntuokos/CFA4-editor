@@ -129,6 +129,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   fi
   # the root helper of the Settings root page (ADR-0018)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-system-helper)
+  # the idempotent PostgreSQL cluster setup the helper's postgresql component and the postinst run (CFA4-DATA-PG-001 PG-V3)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-store --bin cfa4-db-setup)
   # the sandboxed downloader of the speech models and voices (docs/transcripts.md; gaps.md G19)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-fetch)
 fi
@@ -222,6 +224,8 @@ install -Dm644 "$HERE/71-cfa4-deck-adapters.rules" "$STAGE/usr/lib/udev/rules.d/
 # the root helper and its polkit action (ADR-0018): pkexec runs only this program, with a password
 install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
 strip "$STAGE/usr/libexec/cfa4/cfa4-system-helper" 2>/dev/null || true
+install -Dm755 "$BIN/cfa4-db-setup" "$STAGE/usr/libexec/cfa4/cfa4-db-setup"
+strip "$STAGE/usr/libexec/cfa4/cfa4-db-setup" 2>/dev/null || true
 install -Dm644 "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
 bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 
