@@ -7038,3 +7038,59 @@
 	Get Camera	カメラを取得
 	Set Camera	カメラを設定
 	Delete Camera	カメラを削除
+	Object Tracking and Control	オブジェクト追跡と制御
+	Camera Tracking	カメラトラッキング
+	Camera Marks	カメラマーク
+	Camera Tools	カメラツール
+	Object Tracking and Control…	オブジェクト追跡と制御…
+	Camera Tracking…	カメラトラッキング…
+	Camera Marks…	カメラマーク…
+	Tracking boxes	追跡ボックス
+	Track list	トラック一覧
+	Script	スクリプト
+	Output log	出力ログ
+	Clip or image sequence	クリップまたは画像シーケンス
+	Motion type	動きの種類
+	Calibration pattern	キャリブレーションパターン
+	Metrics	指標
+	Plan View	平面図
+	Inventory	インベントリ
+	Viewfinder	ビューファインダー
+	Shot list	ショットリスト
+	Units	単位
+	Metres	メートル
+	Feet	フィート
+	This panel is a skeleton. Tracking starts in a later phase.	このパネルは骨組みです。追跡は後の段階で始まります。
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	このパネルは骨組みです。求解は追跡と再構成を待ちます。
+	This panel is a skeleton. Plan tools start in a later phase.	このパネルは骨組みです。平面ツールは後の段階で始まります。
+	Start Object Tracking	オブジェクト追跡を開始
+	Stop Object Tracking	オブジェクト追跡を停止
+	List Object Tracks	オブジェクトトラックを一覧
+	Clear Object Tracks	オブジェクトトラックを消去
+	Run Object Tracking Script	オブジェクト追跡スクリプトを実行
+	Stop Object Tracking Script	オブジェクト追跡スクリプトを停止
+	Set Object Tracking Binding	オブジェクト追跡の割り当てを設定
+	List Object Tracking Bindings	オブジェクト追跡の割り当てを一覧
+	Start Camera Track Solve	カメラトラック解決を開始
+	Camera Track Solve Status	カメラトラック解決の状態
+	Stop Camera Track Solve	カメラトラック解決を停止
+	Get Camera Track Result	カメラトラック結果を取得
+	List Camera Track Results	カメラトラック結果を一覧
+	Export Camera Track	カメラトラックを書き出し
+	Add Camera Mark Plan	カメラマークの平面図を追加
+	Add Camera Mark Element	カメラマーク要素を追加
+	Set Camera Mark Element	カメラマーク要素を設定
+	Remove Camera Mark Element	カメラマーク要素を削除
+	Add Camera Mark Camera	カメラマークにカメラを追加
+	Set Camera Mark Camera	カメラマークのカメラを設定
+	Preview Camera Mark Viewfinder	カメラマークのビューファインダーをプレビュー
+	List Camera Mark Shots	カメラマークのショットを一覧
+	Add Camera Mark Shot	カメラマークのショットを追加
+	Set Camera Mark Shot	カメラマークのショットを設定
+	Remove Camera Mark Shot	カメラマークのショットを削除
+	Run Camera Mark Checks	カメラマークのチェックを実行
+	Add Camera Mark Storyboard	カメラマークの絵コンテを追加
+	Export Camera Marks PDF	カメラマークをPDFで書き出し
+	Export Camera Marks CSV	カメラマークをCSVで書き出し
+	Export Camera Marks Video	カメラマークを動画で書き出し
+	Import Camera Marks JSON	カメラマークをJSONから読み込み

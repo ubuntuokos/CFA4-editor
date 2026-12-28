@@ -7012,3 +7012,59 @@
 	Get Camera	Отримати камеру
 	Set Camera	Задати камеру
 	Delete Camera	Видалити камеру
+	Object Tracking and Control	Відстеження та керування об'єктами
+	Camera Tracking	Трекінг камери
+	Camera Marks	Позначки камери
+	Camera Tools	Інструменти камери
+	Object Tracking and Control…	Відстеження та керування об'єктами…
+	Camera Tracking…	Трекінг камери…
+	Camera Marks…	Позначки камери…
+	Tracking boxes	Рамки стеження
+	Track list	Список треків
+	Script	Скрипт
+	Output log	Журнал виводу
+	Clip or image sequence	Кліп або послідовність зображень
+	Motion type	Тип руху
+	Calibration pattern	Калібрувальний шаблон
+	Metrics	Показники
+	Plan View	Вигляд зверху
+	Inventory	Інвентар
+	Viewfinder	Видошукач
+	Shot list	Список кадрів
+	Units	Одиниці
+	Metres	Метри
+	Feet	Фути
+	This panel is a skeleton. Tracking starts in a later phase.	Ця панель — каркас. Стеження почнеться на наступному етапі.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ця панель — каркас. Розв'язання чекає на стеження та реконструкцію.
+	This panel is a skeleton. Plan tools start in a later phase.	Ця панель — каркас. Інструменти плану почнуться на наступному етапі.
+	Start Object Tracking	Запустити відстеження об'єктів
+	Stop Object Tracking	Зупинити відстеження об'єктів
+	List Object Tracks	Список треків об'єктів
+	Clear Object Tracks	Очистити треки об'єктів
+	Run Object Tracking Script	Запустити скрипт відстеження об'єктів
+	Stop Object Tracking Script	Зупинити скрипт відстеження об'єктів
+	Set Object Tracking Binding	Задати прив'язку відстеження об'єктів
+	List Object Tracking Bindings	Список прив'язок відстеження об'єктів
+	Start Camera Track Solve	Запустити розв'язання трекінгу камери
+	Camera Track Solve Status	Стан розв'язання трекінгу камери
+	Stop Camera Track Solve	Зупинити розв'язання трекінгу камери
+	Get Camera Track Result	Отримати результат трекінгу камери
+	List Camera Track Results	Список результатів трекінгу камери
+	Export Camera Track	Експортувати трекінг камери
+	Add Camera Mark Plan	Додати план міток камери
+	Add Camera Mark Element	Додати елемент мітки камери
+	Set Camera Mark Element	Задати елемент мітки камери
+	Remove Camera Mark Element	Видалити елемент мітки камери
+	Add Camera Mark Camera	Додати камеру до міток камери
+	Set Camera Mark Camera	Задати камеру міток камери
+	Preview Camera Mark Viewfinder	Перегляд видошукача міток камери
+	List Camera Mark Shots	Список кадрів міток камери
+	Add Camera Mark Shot	Додати кадр мітки камери
+	Set Camera Mark Shot	Задати кадр мітки камери
+	Remove Camera Mark Shot	Видалити кадр мітки камери
+	Run Camera Mark Checks	Запустити перевірки міток камери
+	Add Camera Mark Storyboard	Додати розкадровку міток камери
+	Export Camera Marks PDF	Експортувати мітки камери в PDF
+	Export Camera Marks CSV	Експортувати мітки камери в CSV
+	Export Camera Marks Video	Експортувати мітки камери у відео
+	Import Camera Marks JSON	Імпортувати мітки камери з JSON

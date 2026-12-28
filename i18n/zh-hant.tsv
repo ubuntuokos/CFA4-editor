@@ -7028,3 +7028,59 @@ export.summary	Low	低
 	Get Camera	取得相機
 	Set Camera	設定相機
 	Delete Camera	刪除相機
+	Object Tracking and Control	物件追蹤與控制
+	Camera Tracking	攝影機追蹤
+	Camera Marks	攝影機標記
+	Camera Tools	攝影機工具
+	Object Tracking and Control…	物件追蹤與控制…
+	Camera Tracking…	攝影機追蹤…
+	Camera Marks…	攝影機標記…
+	Tracking boxes	追蹤框
+	Track list	追蹤清單
+	Script	指令碼
+	Output log	輸出日誌
+	Clip or image sequence	剪輯或影像序列
+	Motion type	運動類型
+	Calibration pattern	校準圖案
+	Metrics	指標
+	Plan View	平面視圖
+	Inventory	清單
+	Viewfinder	觀景窗
+	Shot list	鏡頭清單
+	Units	單位
+	Metres	公尺
+	Feet	英尺
+	This panel is a skeleton. Tracking starts in a later phase.	此面板為骨架。追蹤將在後續階段開始。
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	此面板為骨架。求解等待追蹤與重建。
+	This panel is a skeleton. Plan tools start in a later phase.	此面板為骨架。平面工具將在後續階段開始。
+	Start Object Tracking	開始物件追蹤
+	Stop Object Tracking	停止物件追蹤
+	List Object Tracks	列出物件軌跡
+	Clear Object Tracks	清除物件軌跡
+	Run Object Tracking Script	執行物件追蹤指令碼
+	Stop Object Tracking Script	停止物件追蹤指令碼
+	Set Object Tracking Binding	設定物件追蹤繫結
+	List Object Tracking Bindings	列出物件追蹤繫結
+	Start Camera Track Solve	開始攝影機追蹤求解
+	Camera Track Solve Status	攝影機追蹤求解狀態
+	Stop Camera Track Solve	停止攝影機追蹤求解
+	Get Camera Track Result	取得攝影機追蹤結果
+	List Camera Track Results	列出攝影機追蹤結果
+	Export Camera Track	匯出攝影機追蹤
+	Add Camera Mark Plan	新增攝影機標記平面圖
+	Add Camera Mark Element	新增攝影機標記元素
+	Set Camera Mark Element	設定攝影機標記元素
+	Remove Camera Mark Element	移除攝影機標記元素
+	Add Camera Mark Camera	將攝影機加入攝影機標記
+	Set Camera Mark Camera	設定攝影機標記的攝影機
+	Preview Camera Mark Viewfinder	預覽攝影機標記觀景窗
+	List Camera Mark Shots	列出攝影機標記鏡頭
+	Add Camera Mark Shot	新增攝影機標記鏡頭
+	Set Camera Mark Shot	設定攝影機標記鏡頭
+	Remove Camera Mark Shot	移除攝影機標記鏡頭
+	Run Camera Mark Checks	執行攝影機標記檢查
+	Add Camera Mark Storyboard	新增攝影機標記分鏡
+	Export Camera Marks PDF	將攝影機標記匯出為 PDF
+	Export Camera Marks CSV	將攝影機標記匯出為 CSV
+	Export Camera Marks Video	將攝影機標記匯出為影片
+	Import Camera Marks JSON	從 JSON 匯入攝影機標記

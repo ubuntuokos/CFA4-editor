@@ -7031,3 +7031,59 @@ export.summary	Low	låg
 	Get Camera	Hämta kamera
 	Set Camera	Ange kamera
 	Delete Camera	Ta bort kamera
+	Object Tracking and Control	Objektspårning och styrning
+	Camera Tracking	Kameraspårning
+	Camera Marks	Kameramarkeringar
+	Camera Tools	Kameraverktyg
+	Object Tracking and Control…	Objektspårning och styrning…
+	Camera Tracking…	Kameraspårning…
+	Camera Marks…	Kameramarkeringar…
+	Tracking boxes	Spårningsrutor
+	Track list	Spårlista
+	Script	Skript
+	Output log	Utdatalogg
+	Clip or image sequence	Klipp eller bildsekvens
+	Motion type	Rörelsetyp
+	Calibration pattern	Kalibreringsmönster
+	Metrics	Mätvärden
+	Plan View	Planvy
+	Inventory	Inventarie
+	Viewfinder	Sökare
+	Shot list	Tagningslista
+	Units	Enheter
+	Metres	Meter
+	Feet	Fot
+	This panel is a skeleton. Tracking starts in a later phase.	Den här panelen är ett skelett. Spårningen börjar i en senare fas.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Den här panelen är ett skelett. Lösningen väntar på spårning och rekonstruktion.
+	This panel is a skeleton. Plan tools start in a later phase.	Den här panelen är ett skelett. Planverktygen börjar i en senare fas.
+	Start Object Tracking	Starta objektspårning
+	Stop Object Tracking	Stoppa objektspårning
+	List Object Tracks	Lista objektspår
+	Clear Object Tracks	Rensa objektspår
+	Run Object Tracking Script	Kör objektspårningsskript
+	Stop Object Tracking Script	Stoppa objektspårningsskript
+	Set Object Tracking Binding	Ange objektspårningsbindning
+	List Object Tracking Bindings	Lista objektspårningsbindningar
+	Start Camera Track Solve	Starta lösning av kameraspårning
+	Camera Track Solve Status	Status för lösning av kameraspårning
+	Stop Camera Track Solve	Stoppa lösning av kameraspårning
+	Get Camera Track Result	Hämta kameraspårningsresultat
+	List Camera Track Results	Lista kameraspårningsresultat
+	Export Camera Track	Exportera kameraspårning
+	Add Camera Mark Plan	Lägg till kameramärkesplan
+	Add Camera Mark Element	Lägg till kameramärkeselement
+	Set Camera Mark Element	Ange kameramärkeselement
+	Remove Camera Mark Element	Ta bort kameramärkeselement
+	Add Camera Mark Camera	Lägg till kamera till kameramärken
+	Set Camera Mark Camera	Ange kamera för kameramärken
+	Preview Camera Mark Viewfinder	Förhandsvisa kameramärkessökare
+	List Camera Mark Shots	Lista kameramärkstagningar
+	Add Camera Mark Shot	Lägg till kameramärkstagning
+	Set Camera Mark Shot	Ange kameramärkstagning
+	Remove Camera Mark Shot	Ta bort kameramärkstagning
+	Run Camera Mark Checks	Kör kameramärkeskontroller
+	Add Camera Mark Storyboard	Lägg till kameramärkesstoryboard
+	Export Camera Marks PDF	Exportera kameramärken som PDF
+	Export Camera Marks CSV	Exportera kameramärken som CSV
+	Export Camera Marks Video	Exportera kameramärken som video
+	Import Camera Marks JSON	Importera kameramärken från JSON

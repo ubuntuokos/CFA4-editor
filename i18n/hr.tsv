@@ -7031,3 +7031,59 @@ export.summary	Low	niska
 	Get Camera	Dohvati kameru
 	Set Camera	Postavi kameru
 	Delete Camera	Izbriši kameru
+	Object Tracking and Control	Praćenje i upravljanje objektima
+	Camera Tracking	Praćenje kamere
+	Camera Marks	Oznake kamere
+	Camera Tools	Alati kamere
+	Object Tracking and Control…	Praćenje i upravljanje objektima…
+	Camera Tracking…	Praćenje kamere…
+	Camera Marks…	Oznake kamere…
+	Tracking boxes	Okviri praćenja
+	Track list	Popis praćenja
+	Script	Skripta
+	Output log	Izlazni dnevnik
+	Clip or image sequence	Isječak ili niz slika
+	Motion type	Vrsta kretanja
+	Calibration pattern	Kalibracijski uzorak
+	Metrics	Mjere
+	Plan View	Tlocrt
+	Inventory	Inventar
+	Viewfinder	Tražilo
+	Shot list	Popis kadrova
+	Units	Jedinice
+	Metres	Metri
+	Feet	Stope
+	This panel is a skeleton. Tracking starts in a later phase.	Ova ploča je kostur. Praćenje počinje u kasnijoj fazi.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ova ploča je kostur. Rješavanje čeka praćenje i rekonstrukciju.
+	This panel is a skeleton. Plan tools start in a later phase.	Ova ploča je kostur. Alati plana počinju u kasnijoj fazi.
+	Start Object Tracking	Pokreni praćenje objekata
+	Stop Object Tracking	Zaustavi praćenje objekata
+	List Object Tracks	Ispiši tragove objekata
+	Clear Object Tracks	Očisti tragove objekata
+	Run Object Tracking Script	Pokreni skriptu praćenja objekata
+	Stop Object Tracking Script	Zaustavi skriptu praćenja objekata
+	Set Object Tracking Binding	Postavi vezu praćenja objekata
+	List Object Tracking Bindings	Ispiši veze praćenja objekata
+	Start Camera Track Solve	Pokreni rješavanje praćenja kamere
+	Camera Track Solve Status	Stanje rješavanja praćenja kamere
+	Stop Camera Track Solve	Zaustavi rješavanje praćenja kamere
+	Get Camera Track Result	Dohvati rezultat praćenja kamere
+	List Camera Track Results	Ispiši rezultate praćenja kamere
+	Export Camera Track	Izvezi praćenje kamere
+	Add Camera Mark Plan	Dodaj plan oznaka kamere
+	Add Camera Mark Element	Dodaj element oznake kamere
+	Set Camera Mark Element	Postavi element oznake kamere
+	Remove Camera Mark Element	Ukloni element oznake kamere
+	Add Camera Mark Camera	Dodaj kameru oznakama kamere
+	Set Camera Mark Camera	Postavi kameru oznaka kamere
+	Preview Camera Mark Viewfinder	Pregled tražila oznaka kamere
+	List Camera Mark Shots	Ispiši kadrove oznaka kamere
+	Add Camera Mark Shot	Dodaj kadar oznake kamere
+	Set Camera Mark Shot	Postavi kadar oznake kamere
+	Remove Camera Mark Shot	Ukloni kadar oznake kamere
+	Run Camera Mark Checks	Pokreni provjere oznaka kamere
+	Add Camera Mark Storyboard	Dodaj knjigu snimanja oznaka kamere
+	Export Camera Marks PDF	Izvezi oznake kamere kao PDF
+	Export Camera Marks CSV	Izvezi oznake kamere kao CSV
+	Export Camera Marks Video	Izvezi oznake kamere kao video
+	Import Camera Marks JSON	Uvezi oznake kamere iz JSON-a

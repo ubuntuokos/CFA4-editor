@@ -7029,3 +7029,59 @@ export.summary	Low	nízká
 	Get Camera	Získat kameru
 	Set Camera	Nastavit kameru
 	Delete Camera	Smazat kameru
+	Object Tracking and Control	Sledování a ovládání objektů
+	Camera Tracking	Sledování kamery
+	Camera Marks	Značky kamery
+	Camera Tools	Nástroje kamery
+	Object Tracking and Control…	Sledování a ovládání objektů…
+	Camera Tracking…	Sledování kamery…
+	Camera Marks…	Značky kamery…
+	Tracking boxes	Sledovací rámečky
+	Track list	Seznam stop
+	Script	Skript
+	Output log	Výstupní protokol
+	Clip or image sequence	Klip nebo sekvence snímků
+	Motion type	Typ pohybu
+	Calibration pattern	Kalibrační vzor
+	Metrics	Metriky
+	Plan View	Půdorys
+	Inventory	Inventář
+	Viewfinder	Hledáček
+	Shot list	Seznam záběrů
+	Units	Jednotky
+	Metres	Metry
+	Feet	Stopy
+	This panel is a skeleton. Tracking starts in a later phase.	Tento panel je kostra. Sledování začne v pozdější fázi.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tento panel je kostra. Řešení čeká na sledování a rekonstrukci.
+	This panel is a skeleton. Plan tools start in a later phase.	Tento panel je kostra. Nástroje plánu začnou v pozdější fázi.
+	Start Object Tracking	Spustit sledování objektů
+	Stop Object Tracking	Zastavit sledování objektů
+	List Object Tracks	Vypsat stopy objektů
+	Clear Object Tracks	Vymazat stopy objektů
+	Run Object Tracking Script	Spustit skript sledování objektů
+	Stop Object Tracking Script	Zastavit skript sledování objektů
+	Set Object Tracking Binding	Nastavit vazbu sledování objektů
+	List Object Tracking Bindings	Vypsat vazby sledování objektů
+	Start Camera Track Solve	Spustit řešení kamerového sledování
+	Camera Track Solve Status	Stav řešení kamerového sledování
+	Stop Camera Track Solve	Zastavit řešení kamerového sledování
+	Get Camera Track Result	Získat výsledek kamerového sledování
+	List Camera Track Results	Vypsat výsledky kamerového sledování
+	Export Camera Track	Exportovat kamerové sledování
+	Add Camera Mark Plan	Přidat plán kamerových značek
+	Add Camera Mark Element	Přidat prvek kamerové značky
+	Set Camera Mark Element	Nastavit prvek kamerové značky
+	Remove Camera Mark Element	Odebrat prvek kamerové značky
+	Add Camera Mark Camera	Přidat kameru ke kamerovým značkám
+	Set Camera Mark Camera	Nastavit kameru ke kamerovým značkám
+	Preview Camera Mark Viewfinder	Náhled hledáčku kamerových značek
+	List Camera Mark Shots	Vypsat záběry kamerových značek
+	Add Camera Mark Shot	Přidat záběr kamerové značky
+	Set Camera Mark Shot	Nastavit záběr kamerové značky
+	Remove Camera Mark Shot	Odebrat záběr kamerové značky
+	Run Camera Mark Checks	Spustit kontroly kamerových značek
+	Add Camera Mark Storyboard	Přidat scénář kamerových značek
+	Export Camera Marks PDF	Exportovat kamerové značky jako PDF
+	Export Camera Marks CSV	Exportovat kamerové značky jako CSV
+	Export Camera Marks Video	Exportovat kamerové značky jako video
+	Import Camera Marks JSON	Importovat kamerové značky z JSON

@@ -7050,3 +7050,59 @@
 	Get Camera	Kamera abrufen
 	Set Camera	Kamera festlegen
 	Delete Camera	Kamera löschen
+	Object Tracking and Control	Objektverfolgung und Steuerung
+	Camera Tracking	Kameraverfolgung
+	Camera Marks	Kameramarken
+	Camera Tools	Kamerawerkzeuge
+	Object Tracking and Control…	Objektverfolgung und Steuerung…
+	Camera Tracking…	Kameraverfolgung…
+	Camera Marks…	Kameramarken…
+	Tracking boxes	Verfolgungsrahmen
+	Track list	Verfolgungsliste
+	Script	Skript
+	Output log	Ausgabeprotokoll
+	Clip or image sequence	Clip oder Bildsequenz
+	Motion type	Bewegungsart
+	Calibration pattern	Kalibriermuster
+	Metrics	Kennzahlen
+	Plan View	Grundrissansicht
+	Inventory	Inventar
+	Viewfinder	Sucher
+	Shot list	Einstellungsliste
+	Units	Einheiten
+	Metres	Meter
+	Feet	Fuß
+	This panel is a skeleton. Tracking starts in a later phase.	Dieses Bedienfeld ist ein Gerüst. Die Verfolgung beginnt in einer späteren Phase.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dieses Bedienfeld ist ein Gerüst. Die Lösung wartet auf Verfolgung und Rekonstruktion.
+	This panel is a skeleton. Plan tools start in a later phase.	Dieses Bedienfeld ist ein Gerüst. Die Planwerkzeuge beginnen in einer späteren Phase.
+	Start Object Tracking	Objektverfolgung starten
+	Stop Object Tracking	Objektverfolgung stoppen
+	List Object Tracks	Objektspuren auflisten
+	Clear Object Tracks	Objektspuren löschen
+	Run Object Tracking Script	Objektverfolgungsskript ausführen
+	Stop Object Tracking Script	Objektverfolgungsskript stoppen
+	Set Object Tracking Binding	Objektverfolgungsbindung setzen
+	List Object Tracking Bindings	Objektverfolgungsbindungen auflisten
+	Start Camera Track Solve	Kameratracking-Lösung starten
+	Camera Track Solve Status	Status der Kameratracking-Lösung
+	Stop Camera Track Solve	Kameratracking-Lösung stoppen
+	Get Camera Track Result	Kameratracking-Ergebnis abrufen
+	List Camera Track Results	Kameratracking-Ergebnisse auflisten
+	Export Camera Track	Kameratracking exportieren
+	Add Camera Mark Plan	Kameramarken-Plan hinzufügen
+	Add Camera Mark Element	Kameramarken-Element hinzufügen
+	Set Camera Mark Element	Kameramarken-Element setzen
+	Remove Camera Mark Element	Kameramarken-Element entfernen
+	Add Camera Mark Camera	Kamera zu Kameramarken hinzufügen
+	Set Camera Mark Camera	Kamera der Kameramarken setzen
+	Preview Camera Mark Viewfinder	Kameramarken-Sucher vorschauen
+	List Camera Mark Shots	Kameramarken-Einstellungen auflisten
+	Add Camera Mark Shot	Kameramarken-Einstellung hinzufügen
+	Set Camera Mark Shot	Kameramarken-Einstellung setzen
+	Remove Camera Mark Shot	Kameramarken-Einstellung entfernen
+	Run Camera Mark Checks	Kameramarken-Prüfungen ausführen
+	Add Camera Mark Storyboard	Kameramarken-Storyboard hinzufügen
+	Export Camera Marks PDF	Kameramarken als PDF exportieren
+	Export Camera Marks CSV	Kameramarken als CSV exportieren
+	Export Camera Marks Video	Kameramarken als Video exportieren
+	Import Camera Marks JSON	Kameramarken aus JSON importieren

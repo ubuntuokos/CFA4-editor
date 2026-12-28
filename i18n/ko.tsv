@@ -7023,3 +7023,59 @@
 	Get Camera	카메라 가져오기
 	Set Camera	카메라 설정
 	Delete Camera	카메라 삭제
+	Object Tracking and Control	객체 추적 및 제어
+	Camera Tracking	카메라 추적
+	Camera Marks	카메라 마크
+	Camera Tools	카메라 도구
+	Object Tracking and Control…	객체 추적 및 제어…
+	Camera Tracking…	카메라 추적…
+	Camera Marks…	카메라 마크…
+	Tracking boxes	추적 상자
+	Track list	트랙 목록
+	Script	스크립트
+	Output log	출력 로그
+	Clip or image sequence	클립 또는 이미지 시퀀스
+	Motion type	움직임 유형
+	Calibration pattern	보정 패턴
+	Metrics	지표
+	Plan View	평면도
+	Inventory	인벤토리
+	Viewfinder	뷰파인더
+	Shot list	샷 목록
+	Units	단위
+	Metres	미터
+	Feet	피트
+	This panel is a skeleton. Tracking starts in a later phase.	이 패널은 골격입니다. 추적은 이후 단계에서 시작됩니다.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	이 패널은 골격입니다. 해석은 추적과 재구성을 기다립니다.
+	This panel is a skeleton. Plan tools start in a later phase.	이 패널은 골격입니다. 평면 도구는 이후 단계에서 시작됩니다.
+	Start Object Tracking	객체 추적 시작
+	Stop Object Tracking	객체 추적 중지
+	List Object Tracks	객체 트랙 나열
+	Clear Object Tracks	객체 트랙 지우기
+	Run Object Tracking Script	객체 추적 스크립트 실행
+	Stop Object Tracking Script	객체 추적 스크립트 중지
+	Set Object Tracking Binding	객체 추적 바인딩 설정
+	List Object Tracking Bindings	객체 추적 바인딩 나열
+	Start Camera Track Solve	카메라 트랙 해석 시작
+	Camera Track Solve Status	카메라 트랙 해석 상태
+	Stop Camera Track Solve	카메라 트랙 해석 중지
+	Get Camera Track Result	카메라 트랙 결과 가져오기
+	List Camera Track Results	카메라 트랙 결과 나열
+	Export Camera Track	카메라 트랙 내보내기
+	Add Camera Mark Plan	카메라 마크 평면도 추가
+	Add Camera Mark Element	카메라 마크 요소 추가
+	Set Camera Mark Element	카메라 마크 요소 설정
+	Remove Camera Mark Element	카메라 마크 요소 제거
+	Add Camera Mark Camera	카메라 마크에 카메라 추가
+	Set Camera Mark Camera	카메라 마크 카메라 설정
+	Preview Camera Mark Viewfinder	카메라 마크 뷰파인더 미리보기
+	List Camera Mark Shots	카메라 마크 샷 나열
+	Add Camera Mark Shot	카메라 마크 샷 추가
+	Set Camera Mark Shot	카메라 마크 샷 설정
+	Remove Camera Mark Shot	카메라 마크 샷 제거
+	Run Camera Mark Checks	카메라 마크 검사 실행
+	Add Camera Mark Storyboard	카메라 마크 스토리보드 추가
+	Export Camera Marks PDF	카메라 마크를 PDF로 내보내기
+	Export Camera Marks CSV	카메라 마크를 CSV로 내보내기
+	Export Camera Marks Video	카메라 마크를 비디오로 내보내기
+	Import Camera Marks JSON	카메라 마크를 JSON에서 가져오기

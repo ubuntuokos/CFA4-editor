@@ -6974,3 +6974,59 @@ export.summary	Low	తక్కువ
 	Get Camera	కెమెరాను పొందు
 	Set Camera	కెమెరాను అమర్చు
 	Delete Camera	కెమెరాను తొలగించు
+	Object Tracking and Control	వస్తు ట్రాకింగ్ మరియు నియంత్రణ
+	Camera Tracking	కెమెరా ట్రాకింగ్
+	Camera Marks	కెమెరా గుర్తులు
+	Camera Tools	కెమెరా సాధనాలు
+	Object Tracking and Control…	వస్తు ట్రాకింగ్ మరియు నియంత్రణ…
+	Camera Tracking…	కెమెరా ట్రాకింగ్…
+	Camera Marks…	కెమెరా గుర్తులు…
+	Tracking boxes	ట్రాకింగ్ పెట్టెలు
+	Track list	ట్రాక్ జాబితా
+	Script	స్క్రిప్ట్
+	Output log	అవుట్‌పుట్ లాగ్
+	Clip or image sequence	క్లిప్ లేదా చిత్ర క్రమం
+	Motion type	కదలిక రకం
+	Calibration pattern	కాలిబ్రేషన్ నమూనా
+	Metrics	కొలమానాలు
+	Plan View	ప్లాన్ వీక్షణ
+	Inventory	ఇన్వెంటరీ
+	Viewfinder	వ్యూఫైండర్
+	Shot list	షాట్ జాబితా
+	Units	యూనిట్లు
+	Metres	మీటర్లు
+	Feet	అడుగులు
+	This panel is a skeleton. Tracking starts in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ట్రాకింగ్ తర్వాతి దశలో ప్రారంభమవుతుంది.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	ఈ ప్యానెల్ అస్థిపంజరం. పరిష్కారం ట్రాకింగ్ మరియు పునర్నిర్మాణం కోసం వేచి ఉంటుంది.
+	This panel is a skeleton. Plan tools start in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ప్లాన్ సాధనాలు తర్వాతి దశలో ప్రారంభమవుతాయి.
+	Start Object Tracking	వస్తు ట్రాకింగ్ ప్రారంభించు
+	Stop Object Tracking	వస్తు ట్రాకింగ్ ఆపు
+	List Object Tracks	వస్తు ట్రాక్‌లను జాబితా చేయి
+	Clear Object Tracks	వస్తు ట్రాక్‌లను తుడిచివేయి
+	Run Object Tracking Script	వస్తు ట్రాకింగ్ స్క్రిప్ట్‌ను అమలు చేయి
+	Stop Object Tracking Script	వస్తు ట్రాకింగ్ స్క్రిప్ట్‌ను ఆపు
+	Set Object Tracking Binding	వస్తు ట్రాకింగ్ బైండింగ్‌ను సెట్ చేయి
+	List Object Tracking Bindings	వస్తు ట్రాకింగ్ బైండింగ్‌లను జాబితా చేయి
+	Start Camera Track Solve	కెమెరా ట్రాక్ పరిష్కారాన్ని ప్రారంభించు
+	Camera Track Solve Status	కెమెరా ట్రాక్ పరిష్కార స్థితి
+	Stop Camera Track Solve	కెమెరా ట్రాక్ పరిష్కారాన్ని ఆపు
+	Get Camera Track Result	కెమెరా ట్రాక్ ఫలితాన్ని పొందు
+	List Camera Track Results	కెమెరా ట్రాక్ ఫలితాలను జాబితా చేయి
+	Export Camera Track	కెమెరా ట్రాక్‌ను ఎగుమతి చేయి
+	Add Camera Mark Plan	కెమెరా మార్క్ ప్లాన్‌ను జోడించు
+	Add Camera Mark Element	కెమెరా మార్క్ మూలకాన్ని జోడించు
+	Set Camera Mark Element	కెమెరా మార్క్ మూలకాన్ని సెట్ చేయి
+	Remove Camera Mark Element	కెమెరా మార్క్ మూలకాన్ని తీసివేయి
+	Add Camera Mark Camera	కెమెరా మార్క్‌లకు కెమెరాను జోడించు
+	Set Camera Mark Camera	కెమెరా మార్క్‌ల కెమెరాను సెట్ చేయి
+	Preview Camera Mark Viewfinder	కెమెరా మార్క్ వ్యూఫైండర్‌ను మునుజూపు
+	List Camera Mark Shots	కెమెరా మార్క్ షాట్‌లను జాబితా చేయి
+	Add Camera Mark Shot	కెమెరా మార్క్ షాట్‌ను జోడించు
+	Set Camera Mark Shot	కెమెరా మార్క్ షాట్‌ను సెట్ చేయి
+	Remove Camera Mark Shot	కెమెరా మార్క్ షాట్‌ను తీసివేయి
+	Run Camera Mark Checks	కెమెరా మార్క్ తనిఖీలను అమలు చేయి
+	Add Camera Mark Storyboard	కెమెరా మార్క్ స్టోరీబోర్డ్‌ను జోడించు
+	Export Camera Marks PDF	కెమెరా మార్క్‌లను PDFగా ఎగుమతి చేయి
+	Export Camera Marks CSV	కెమెరా మార్క్‌లను CSVగా ఎగుమతి చేయి
+	Export Camera Marks Video	కెమెరా మార్క్‌లను వీడియోగా ఎగుమతి చేయి
+	Import Camera Marks JSON	కెమెరా మార్క్‌లను JSON నుండి దిగుమతి చేయి

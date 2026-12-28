@@ -7029,3 +7029,59 @@ export.summary	Low	niska
 	Get Camera	Pobierz kamerę
 	Set Camera	Ustaw kamerę
 	Delete Camera	Usuń kamerę
+	Object Tracking and Control	Śledzenie i sterowanie obiektami
+	Camera Tracking	Śledzenie kamery
+	Camera Marks	Znaczniki kamery
+	Camera Tools	Narzędzia kamery
+	Object Tracking and Control…	Śledzenie i sterowanie obiektami…
+	Camera Tracking…	Śledzenie kamery…
+	Camera Marks…	Znaczniki kamery…
+	Tracking boxes	Ramki śledzenia
+	Track list	Lista śledzeń
+	Script	Skrypt
+	Output log	Dziennik wyjścia
+	Clip or image sequence	Klip lub sekwencja obrazów
+	Motion type	Rodzaj ruchu
+	Calibration pattern	Wzór kalibracji
+	Metrics	Wskaźniki
+	Plan View	Widok planu
+	Inventory	Inwentarz
+	Viewfinder	Wizjer
+	Shot list	Lista ujęć
+	Units	Jednostki
+	Metres	Metry
+	Feet	Stopy
+	This panel is a skeleton. Tracking starts in a later phase.	Ten panel jest szkieletem. Śledzenie zacznie się w późniejszej fazie.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ten panel jest szkieletem. Rozwiązanie czeka na śledzenie i rekonstrukcję.
+	This panel is a skeleton. Plan tools start in a later phase.	Ten panel jest szkieletem. Narzędzia planu zaczną się w późniejszej fazie.
+	Start Object Tracking	Uruchom śledzenie obiektów
+	Stop Object Tracking	Zatrzymaj śledzenie obiektów
+	List Object Tracks	Wypisz ślady obiektów
+	Clear Object Tracks	Wyczyść ślady obiektów
+	Run Object Tracking Script	Uruchom skrypt śledzenia obiektów
+	Stop Object Tracking Script	Zatrzymaj skrypt śledzenia obiektów
+	Set Object Tracking Binding	Ustaw powiązanie śledzenia obiektów
+	List Object Tracking Bindings	Wypisz powiązania śledzenia obiektów
+	Start Camera Track Solve	Uruchom rozwiązanie śledzenia kamery
+	Camera Track Solve Status	Stan rozwiązania śledzenia kamery
+	Stop Camera Track Solve	Zatrzymaj rozwiązanie śledzenia kamery
+	Get Camera Track Result	Pobierz wynik śledzenia kamery
+	List Camera Track Results	Wypisz wyniki śledzenia kamery
+	Export Camera Track	Eksportuj śledzenie kamery
+	Add Camera Mark Plan	Dodaj plan znaczników kamery
+	Add Camera Mark Element	Dodaj element znacznika kamery
+	Set Camera Mark Element	Ustaw element znacznika kamery
+	Remove Camera Mark Element	Usuń element znacznika kamery
+	Add Camera Mark Camera	Dodaj kamerę do znaczników kamery
+	Set Camera Mark Camera	Ustaw kamerę znaczników kamery
+	Preview Camera Mark Viewfinder	Podgląd wizjera znaczników kamery
+	List Camera Mark Shots	Wypisz ujęcia znaczników kamery
+	Add Camera Mark Shot	Dodaj ujęcie znacznika kamery
+	Set Camera Mark Shot	Ustaw ujęcie znacznika kamery
+	Remove Camera Mark Shot	Usuń ujęcie znacznika kamery
+	Run Camera Mark Checks	Uruchom kontrole znaczników kamery
+	Add Camera Mark Storyboard	Dodaj scenopis znaczników kamery
+	Export Camera Marks PDF	Eksportuj znaczniki kamery jako PDF
+	Export Camera Marks CSV	Eksportuj znaczniki kamery jako CSV
+	Export Camera Marks Video	Eksportuj znaczniki kamery jako wideo
+	Import Camera Marks JSON	Importuj znaczniki kamery z JSON

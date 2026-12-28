@@ -7031,3 +7031,59 @@ export.summary	Low	χαμηλή
 	Get Camera	Λήψη κάμερας
 	Set Camera	Ορισμός κάμερας
 	Delete Camera	Διαγραφή κάμερας
+	Object Tracking and Control	Παρακολούθηση και έλεγχος αντικειμένων
+	Camera Tracking	Παρακολούθηση κάμερας
+	Camera Marks	Σημάνσεις κάμερας
+	Camera Tools	Εργαλεία κάμερας
+	Object Tracking and Control…	Παρακολούθηση και έλεγχος αντικειμένων…
+	Camera Tracking…	Παρακολούθηση κάμερας…
+	Camera Marks…	Σημάνσεις κάμερας…
+	Tracking boxes	Πλαίσια παρακολούθησης
+	Track list	Λίστα ιχνών
+	Script	Σενάριο
+	Output log	Αρχείο εξόδου
+	Clip or image sequence	Κλιπ ή ακολουθία εικόνων
+	Motion type	Τύπος κίνησης
+	Calibration pattern	Μοτίβο βαθμονόμησης
+	Metrics	Μετρήσεις
+	Plan View	Κάτοψη
+	Inventory	Απόθεμα
+	Viewfinder	Σκόπευτρο
+	Shot list	Λίστα λήψεων
+	Units	Μονάδες
+	Metres	Μέτρα
+	Feet	Πόδια
+	This panel is a skeleton. Tracking starts in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Η παρακολούθηση ξεκινά σε επόμενη φάση.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Αυτό το πλαίσιο είναι σκελετός. Η επίλυση περιμένει παρακολούθηση και ανακατασκευή.
+	This panel is a skeleton. Plan tools start in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Τα εργαλεία κάτοψης ξεκινούν σε επόμενη φάση.
+	Start Object Tracking	Έναρξη παρακολούθησης αντικειμένων
+	Stop Object Tracking	Διακοπή παρακολούθησης αντικειμένων
+	List Object Tracks	Λίστα ιχνών αντικειμένων
+	Clear Object Tracks	Εκκαθάριση ιχνών αντικειμένων
+	Run Object Tracking Script	Εκτέλεση σεναρίου παρακολούθησης αντικειμένων
+	Stop Object Tracking Script	Διακοπή σεναρίου παρακολούθησης αντικειμένων
+	Set Object Tracking Binding	Ορισμός σύνδεσης παρακολούθησης αντικειμένων
+	List Object Tracking Bindings	Λίστα συνδέσεων παρακολούθησης αντικειμένων
+	Start Camera Track Solve	Έναρξη επίλυσης παρακολούθησης κάμερας
+	Camera Track Solve Status	Κατάσταση επίλυσης παρακολούθησης κάμερας
+	Stop Camera Track Solve	Διακοπή επίλυσης παρακολούθησης κάμερας
+	Get Camera Track Result	Λήψη αποτελέσματος παρακολούθησης κάμερας
+	List Camera Track Results	Λίστα αποτελεσμάτων παρακολούθησης κάμερας
+	Export Camera Track	Εξαγωγή παρακολούθησης κάμερας
+	Add Camera Mark Plan	Προσθήκη σχεδίου σημάνσεων κάμερας
+	Add Camera Mark Element	Προσθήκη στοιχείου σήμανσης κάμερας
+	Set Camera Mark Element	Ορισμός στοιχείου σήμανσης κάμερας
+	Remove Camera Mark Element	Αφαίρεση στοιχείου σήμανσης κάμερας
+	Add Camera Mark Camera	Προσθήκη κάμερας στις σημάνσεις κάμερας
+	Set Camera Mark Camera	Ορισμός κάμερας στις σημάνσεις κάμερας
+	Preview Camera Mark Viewfinder	Προεπισκόπηση σκοπεύτρου σημάνσεων κάμερας
+	List Camera Mark Shots	Λίστα λήψεων σημάνσεων κάμερας
+	Add Camera Mark Shot	Προσθήκη λήψης σήμανσης κάμερας
+	Set Camera Mark Shot	Ορισμός λήψης σήμανσης κάμερας
+	Remove Camera Mark Shot	Αφαίρεση λήψης σήμανσης κάμερας
+	Run Camera Mark Checks	Εκτέλεση ελέγχων σημάνσεων κάμερας
+	Add Camera Mark Storyboard	Προσθήκη εικονογραφημένου σεναρίου σημάνσεων κάμερας
+	Export Camera Marks PDF	Εξαγωγή σημάνσεων κάμερας ως PDF
+	Export Camera Marks CSV	Εξαγωγή σημάνσεων κάμερας ως CSV
+	Export Camera Marks Video	Εξαγωγή σημάνσεων κάμερας ως βίντεο
+	Import Camera Marks JSON	Εισαγωγή σημάνσεων κάμερας από JSON

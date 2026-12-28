@@ -62,6 +62,9 @@
 //! - **v24** (CFA4-CAMERA-INTELLIGENCE-001 F1): Camera Core (`Project::camera`). No-op step; older
 //!   files have no `camera` section and open with an empty default. Older builds would drop the
 //!   camera data when saving.
+//! - **v25** (CFA4-CAMERA-APPS-001 CA1): camera applications (`Project::camera_ctrl`,
+//!   `Project::camera_track`, `Project::camera_mark`). No-op step; older files have none and open
+//!   with empty defaults. Older builds would drop these sections when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -89,7 +92,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -514,6 +517,12 @@ fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v24 → v25: camera applications (`Project::camera_ctrl` / `camera_track` / `camera_mark`,
+/// CFA4-CAMERA-APPS-001 CA1). Nothing to convert: older files have none.
+fn v24_to_v25(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 fn assign_cue_uuids(v: &mut Value, depth: usize) -> Result<(), String> {
     if depth > CUE_WALK_DEPTH {
         return Err("project JSON is nested too deeply".into());
@@ -553,7 +562,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 24);
+        assert_eq!(SCHEMA_VERSION, 25);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -646,8 +655,37 @@ mod tests {
         assert_eq!(saved["schema_version"], SCHEMA_VERSION);
         assert!(saved["project"].get("camera").is_none(), "empty camera section is omitted");
         let migrated = migrate_with(MIGRATIONS, v, 23).unwrap();
-        assert_eq!(migrated["schema_version"], 24);
+        assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
         let again = v23_to_v24(migrated.clone()).unwrap();
+        assert_eq!(again["project"], migrated["project"]);
+    }
+
+    /// CA1: a v24 file without camera-apps keys migrates to v25 and opens with empty sections.
+    #[test]
+    fn v24_project_without_camera_apps_migrates_to_v25() {
+        let p = Project::new("No camera apps yet");
+        let mut v: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
+        v["schema_version"] = Value::from(24);
+        if let Some(obj) = v["project"].as_object_mut() {
+            obj.remove("camera_ctrl");
+            obj.remove("camera_track");
+            obj.remove("camera_mark");
+        }
+        let bytes = serde_json::to_vec(&v).unwrap();
+        let loaded = decode(&bytes).unwrap();
+        assert_eq!(loaded.schema_version, 24);
+        assert!(loaded.migrated());
+        assert!(loaded.project.camera_ctrl.is_empty());
+        assert!(loaded.project.camera_track.is_empty());
+        assert!(loaded.project.camera_mark.is_empty());
+        let saved: Value = serde_json::from_slice(&encode(&loaded.project, false)).unwrap();
+        assert_eq!(saved["schema_version"], SCHEMA_VERSION);
+        assert!(saved["project"].get("camera_ctrl").is_none(), "empty camera_ctrl section is omitted");
+        assert!(saved["project"].get("camera_track").is_none(), "empty camera_track section is omitted");
+        assert!(saved["project"].get("camera_mark").is_none(), "empty camera_mark section is omitted");
+        let migrated = migrate_with(MIGRATIONS, v, 24).unwrap();
+        assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
+        let again = v24_to_v25(migrated.clone()).unwrap();
         assert_eq!(again["project"], migrated["project"]);
     }
 

@@ -7031,3 +7031,59 @@ export.summary	Low	matala
 	Get Camera	Hae kamera
 	Set Camera	Aseta kamera
 	Delete Camera	Poista kamera
+	Object Tracking and Control	Kohteen seuranta ja ohjaus
+	Camera Tracking	Kameran seuranta
+	Camera Marks	Kameramerkinnät
+	Camera Tools	Kameratyökalut
+	Object Tracking and Control…	Kohteen seuranta ja ohjaus…
+	Camera Tracking…	Kameran seuranta…
+	Camera Marks…	Kameramerkinnät…
+	Tracking boxes	Seurantalaatikot
+	Track list	Seurantalista
+	Script	Skripti
+	Output log	Tulosteloki
+	Clip or image sequence	Leike tai kuvasarja
+	Motion type	Liikkeen tyyppi
+	Calibration pattern	Kalibrointikuvio
+	Metrics	Mittarit
+	Plan View	Pohjanäkymä
+	Inventory	Inventaario
+	Viewfinder	Etsin
+	Shot list	Otosluettelo
+	Units	Yksiköt
+	Metres	Metrit
+	Feet	Jalat
+	This panel is a skeleton. Tracking starts in a later phase.	Tämä paneeli on runko. Seuranta alkaa myöhemmässä vaiheessa.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tämä paneeli on runko. Ratkaisu odottaa seurantaa ja rekonstruktiota.
+	This panel is a skeleton. Plan tools start in a later phase.	Tämä paneeli on runko. Pohjatyökalut alkavat myöhemmässä vaiheessa.
+	Start Object Tracking	Aloita kohteiden seuranta
+	Stop Object Tracking	Pysäytä kohteiden seuranta
+	List Object Tracks	Luettele kohteiden jäljet
+	Clear Object Tracks	Tyhjennä kohteiden jäljet
+	Run Object Tracking Script	Suorita kohteiden seurantaskripti
+	Stop Object Tracking Script	Pysäytä kohteiden seurantaskripti
+	Set Object Tracking Binding	Aseta kohteiden seurantasidonta
+	List Object Tracking Bindings	Luettele kohteiden seurantasidonnaisuudet
+	Start Camera Track Solve	Aloita kameraseurannan ratkaisu
+	Camera Track Solve Status	Kameraseurannan ratkaisun tila
+	Stop Camera Track Solve	Pysäytä kameraseurannan ratkaisu
+	Get Camera Track Result	Hae kameraseurannan tulos
+	List Camera Track Results	Luettele kameraseurannan tulokset
+	Export Camera Track	Vie kameraseuranta
+	Add Camera Mark Plan	Lisää kameramerkkien suunnitelma
+	Add Camera Mark Element	Lisää kameramerkin elementti
+	Set Camera Mark Element	Aseta kameramerkin elementti
+	Remove Camera Mark Element	Poista kameramerkin elementti
+	Add Camera Mark Camera	Lisää kamera kameramerkkeihin
+	Set Camera Mark Camera	Aseta kameramerkkien kamera
+	Preview Camera Mark Viewfinder	Esikatsele kameramerkkien etsin
+	List Camera Mark Shots	Luettele kameramerkkien otot
+	Add Camera Mark Shot	Lisää kameramerkin otto
+	Set Camera Mark Shot	Aseta kameramerkin otto
+	Remove Camera Mark Shot	Poista kameramerkin otto
+	Run Camera Mark Checks	Suorita kameramerkkien tarkistukset
+	Add Camera Mark Storyboard	Lisää kameramerkkien kuvakäsikirjoitus
+	Export Camera Marks PDF	Vie kameramerkit PDF-tiedostona
+	Export Camera Marks CSV	Vie kameramerkit CSV-tiedostona
+	Export Camera Marks Video	Vie kameramerkit videona
+	Import Camera Marks JSON	Tuo kameramerkit JSON-tiedostosta

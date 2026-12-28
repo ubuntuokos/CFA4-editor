@@ -25,6 +25,7 @@ pub mod background;
 pub mod beat_markers;
 pub mod calibration_noise;
 pub mod camera;
+pub mod camera_apps;
 pub mod camera_hw;
 pub mod camera_profiles;
 pub mod camera_proxies;
@@ -1940,6 +1941,8 @@ mod avi_import_tests;
 mod beat_markers_tests;
 #[cfg(test)]
 mod calibration_noise_tests;
+#[cfg(test)]
+mod camera_apps_tests;
 #[cfg(test)]
 mod camera_proxies_tests;
 #[cfg(test)]

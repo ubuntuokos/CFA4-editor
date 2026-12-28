@@ -7030,3 +7030,59 @@ export.summary	Low	düşük
 	Get Camera	Kamerayı al
 	Set Camera	Kamerayı ayarla
 	Delete Camera	Kamerayı sil
+	Object Tracking and Control	Nesne izleme ve denetim
+	Camera Tracking	Kamera izleme
+	Camera Marks	Kamera işaretleri
+	Camera Tools	Kamera araçları
+	Object Tracking and Control…	Nesne izleme ve denetim…
+	Camera Tracking…	Kamera izleme…
+	Camera Marks…	Kamera işaretleri…
+	Tracking boxes	İzleme kutuları
+	Track list	İz listesi
+	Script	Betik
+	Output log	Çıkış günlüğü
+	Clip or image sequence	Klip veya görüntü dizisi
+	Motion type	Hareket türü
+	Calibration pattern	Kalibrasyon deseni
+	Metrics	Ölçütler
+	Plan View	Plan görünümü
+	Inventory	Envanter
+	Viewfinder	Vizör
+	Shot list	Çekim listesi
+	Units	Birimler
+	Metres	Metre
+	Feet	Fit
+	This panel is a skeleton. Tracking starts in a later phase.	Bu panel bir iskelettir. İzleme sonraki aşamada başlar.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bu panel bir iskelettir. Çözüm, izleme ve yeniden oluşturmayı bekler.
+	This panel is a skeleton. Plan tools start in a later phase.	Bu panel bir iskelettir. Plan araçları sonraki aşamada başlar.
+	Start Object Tracking	Nesne izlemeyi başlat
+	Stop Object Tracking	Nesne izlemeyi durdur
+	List Object Tracks	Nesne izlerini listele
+	Clear Object Tracks	Nesne izlerini temizle
+	Run Object Tracking Script	Nesne izleme betiğini çalıştır
+	Stop Object Tracking Script	Nesne izleme betiğini durdur
+	Set Object Tracking Binding	Nesne izleme bağını ayarla
+	List Object Tracking Bindings	Nesne izleme bağlarını listele
+	Start Camera Track Solve	Kamera izleme çözümünü başlat
+	Camera Track Solve Status	Kamera izleme çözümü durumu
+	Stop Camera Track Solve	Kamera izleme çözümünü durdur
+	Get Camera Track Result	Kamera izleme sonucunu al
+	List Camera Track Results	Kamera izleme sonuçlarını listele
+	Export Camera Track	Kamera izlemeyi dışa aktar
+	Add Camera Mark Plan	Kamera işareti planı ekle
+	Add Camera Mark Element	Kamera işareti öğesi ekle
+	Set Camera Mark Element	Kamera işareti öğesini ayarla
+	Remove Camera Mark Element	Kamera işareti öğesini kaldır
+	Add Camera Mark Camera	Kamera işaretlerine kamera ekle
+	Set Camera Mark Camera	Kamera işaretleri kamerasını ayarla
+	Preview Camera Mark Viewfinder	Kamera işaretleri vizörünü önizle
+	List Camera Mark Shots	Kamera işareti çekimlerini listele
+	Add Camera Mark Shot	Kamera işareti çekimi ekle
+	Set Camera Mark Shot	Kamera işareti çekimini ayarla
+	Remove Camera Mark Shot	Kamera işareti çekimini kaldır
+	Run Camera Mark Checks	Kamera işareti denetimlerini çalıştır
+	Add Camera Mark Storyboard	Kamera işareti film şeridi ekle
+	Export Camera Marks PDF	Kamera işaretlerini PDF olarak dışa aktar
+	Export Camera Marks CSV	Kamera işaretlerini CSV olarak dışa aktar
+	Export Camera Marks Video	Kamera işaretlerini video olarak dışa aktar
+	Import Camera Marks JSON	Kamera işaretlerini JSON'dan içe aktar

@@ -7032,3 +7032,59 @@ export.summary	Low	žema
 	Get Camera	Gauti kamerą
 	Set Camera	Nustatyti kamerą
 	Delete Camera	Ištrinti kamerą
+	Object Tracking and Control	Objektų sekimas ir valdymas
+	Camera Tracking	Kameros sekimas
+	Camera Marks	Kameros žymės
+	Camera Tools	Kameros įrankiai
+	Object Tracking and Control…	Objektų sekimas ir valdymas…
+	Camera Tracking…	Kameros sekimas…
+	Camera Marks…	Kameros žymės…
+	Tracking boxes	Sekimo langeliai
+	Track list	Sekimo sąrašas
+	Script	Skriptas
+	Output log	Išvesties žurnalas
+	Clip or image sequence	Klipas arba vaizdų seka
+	Motion type	Judėjimo tipas
+	Calibration pattern	Kalibravimo šablonas
+	Metrics	Rodikliai
+	Plan View	Plano vaizdas
+	Inventory	Inventorius
+	Viewfinder	Vaizdo ieškiklis
+	Shot list	Kadrų sąrašas
+	Units	Vienetai
+	Metres	Metrai
+	Feet	Pėdos
+	This panel is a skeleton. Tracking starts in a later phase.	Šis skydelis yra karkasas. Sekimas prasideda vėlesniame etape.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Šis skydelis yra karkasas. Sprendimas laukia sekimo ir rekonstrukcijos.
+	This panel is a skeleton. Plan tools start in a later phase.	Šis skydelis yra karkasas. Plano įrankiai prasideda vėlesniame etape.
+	Start Object Tracking	Pradėti objektų sekimą
+	Stop Object Tracking	Stabdyti objektų sekimą
+	List Object Tracks	Išvardyti objektų pėdsakus
+	Clear Object Tracks	Išvalyti objektų pėdsakus
+	Run Object Tracking Script	Paleisti objektų sekimo scenarijų
+	Stop Object Tracking Script	Stabdyti objektų sekimo scenarijų
+	Set Object Tracking Binding	Nustatyti objektų sekimo susiejimą
+	List Object Tracking Bindings	Išvardyti objektų sekimo susiejimus
+	Start Camera Track Solve	Pradėti kameros sekimo sprendimą
+	Camera Track Solve Status	Kameros sekimo sprendimo būsena
+	Stop Camera Track Solve	Stabdyti kameros sekimo sprendimą
+	Get Camera Track Result	Gauti kameros sekimo rezultatą
+	List Camera Track Results	Išvardyti kameros sekimo rezultatus
+	Export Camera Track	Eksportuoti kameros sekimą
+	Add Camera Mark Plan	Pridėti kameros žymų planą
+	Add Camera Mark Element	Pridėti kameros žymos elementą
+	Set Camera Mark Element	Nustatyti kameros žymos elementą
+	Remove Camera Mark Element	Pašalinti kameros žymos elementą
+	Add Camera Mark Camera	Pridėti kamerą prie kameros žymų
+	Set Camera Mark Camera	Nustatyti kameros žymų kamerą
+	Preview Camera Mark Viewfinder	Peržiūrėti kameros žymų vaizdo ieškiklį
+	List Camera Mark Shots	Išvardyti kameros žymų kadrus
+	Add Camera Mark Shot	Pridėti kameros žymos kadrą
+	Set Camera Mark Shot	Nustatyti kameros žymos kadrą
+	Remove Camera Mark Shot	Pašalinti kameros žymos kadrą
+	Run Camera Mark Checks	Paleisti kameros žymų patikras
+	Add Camera Mark Storyboard	Pridėti kameros žymų kadrų planą
+	Export Camera Marks PDF	Eksportuoti kameros žymas kaip PDF
+	Export Camera Marks CSV	Eksportuoti kameros žymas kaip CSV
+	Export Camera Marks Video	Eksportuoti kameros žymas kaip vaizdo įrašą
+	Import Camera Marks JSON	Importuoti kameros žymas iš JSON

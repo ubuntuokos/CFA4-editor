@@ -7037,3 +7037,59 @@
 	Get Camera	Ambil kamera
 	Set Camera	Atur kamera
 	Delete Camera	Hapus kamera
+	Object Tracking and Control	Pelacakan dan kontrol objek
+	Camera Tracking	Pelacakan kamera
+	Camera Marks	Tanda kamera
+	Camera Tools	Alat kamera
+	Object Tracking and Control…	Pelacakan dan kontrol objek…
+	Camera Tracking…	Pelacakan kamera…
+	Camera Marks…	Tanda kamera…
+	Tracking boxes	Kotak pelacakan
+	Track list	Daftar jejak
+	Script	Skrip
+	Output log	Log keluaran
+	Clip or image sequence	Klip atau urutan gambar
+	Motion type	Jenis gerakan
+	Calibration pattern	Pola kalibrasi
+	Metrics	Metrik
+	Plan View	Tampak denah
+	Inventory	Inventaris
+	Viewfinder	Jendela bidik
+	Shot list	Daftar shot
+	Units	Satuan
+	Metres	Meter
+	Feet	Kaki
+	This panel is a skeleton. Tracking starts in a later phase.	Panel ini masih kerangka. Pelacakan dimulai pada fase berikutnya.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Panel ini masih kerangka. Penyelesaian menunggu pelacakan dan rekonstruksi.
+	This panel is a skeleton. Plan tools start in a later phase.	Panel ini masih kerangka. Alat denah dimulai pada fase berikutnya.
+	Start Object Tracking	Mulai pelacakan objek
+	Stop Object Tracking	Hentikan pelacakan objek
+	List Object Tracks	Daftar jejak objek
+	Clear Object Tracks	Hapus jejak objek
+	Run Object Tracking Script	Jalankan skrip pelacakan objek
+	Stop Object Tracking Script	Hentikan skrip pelacakan objek
+	Set Object Tracking Binding	Atur ikatan pelacakan objek
+	List Object Tracking Bindings	Daftar ikatan pelacakan objek
+	Start Camera Track Solve	Mulai penyelesaian pelacakan kamera
+	Camera Track Solve Status	Status penyelesaian pelacakan kamera
+	Stop Camera Track Solve	Hentikan penyelesaian pelacakan kamera
+	Get Camera Track Result	Ambil hasil pelacakan kamera
+	List Camera Track Results	Daftar hasil pelacakan kamera
+	Export Camera Track	Ekspor pelacakan kamera
+	Add Camera Mark Plan	Tambah denah tanda kamera
+	Add Camera Mark Element	Tambah elemen tanda kamera
+	Set Camera Mark Element	Atur elemen tanda kamera
+	Remove Camera Mark Element	Hapus elemen tanda kamera
+	Add Camera Mark Camera	Tambah kamera ke tanda kamera
+	Set Camera Mark Camera	Atur kamera tanda kamera
+	Preview Camera Mark Viewfinder	Pratinjau jendela bidik tanda kamera
+	List Camera Mark Shots	Daftar shot tanda kamera
+	Add Camera Mark Shot	Tambah shot tanda kamera
+	Set Camera Mark Shot	Atur shot tanda kamera
+	Remove Camera Mark Shot	Hapus shot tanda kamera
+	Run Camera Mark Checks	Jalankan pemeriksaan tanda kamera
+	Add Camera Mark Storyboard	Tambah papan cerita tanda kamera
+	Export Camera Marks PDF	Ekspor tanda kamera sebagai PDF
+	Export Camera Marks CSV	Ekspor tanda kamera sebagai CSV
+	Export Camera Marks Video	Ekspor tanda kamera sebagai video
+	Import Camera Marks JSON	Impor tanda kamera dari JSON

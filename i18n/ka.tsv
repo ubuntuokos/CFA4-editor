@@ -7032,3 +7032,59 @@ export.summary	Low	დაბალი
 	Get Camera	კამერის მიღება
 	Set Camera	კამერის დაყენება
 	Delete Camera	კამერის წაშლა
+	Object Tracking and Control	ობიექტის თვალყურის დევნება და მართვა
+	Camera Tracking	კამერის თვალყურის დევნება
+	Camera Marks	კამერის ნიშნულები
+	Camera Tools	კამერის ხელსაწყოები
+	Object Tracking and Control…	ობიექტის თვალყურის დევნება და მართვა…
+	Camera Tracking…	კამერის თვალყურის დევნება…
+	Camera Marks…	კამერის ნიშნულები…
+	Tracking boxes	თვალყურის დევნების ჩარჩოები
+	Track list	თვალყურის დევნების სია
+	Script	სკრიპტი
+	Output log	გამოტანის ჟურნალი
+	Clip or image sequence	კლიპი ან სურათების მიმდევრობა
+	Motion type	მოძრაობის ტიპი
+	Calibration pattern	კალიბრაციის ნიმუში
+	Metrics	მაჩვენებლები
+	Plan View	გეგმის ხედი
+	Inventory	ინვენტარი
+	Viewfinder	ვიზირი
+	Shot list	კადრების სია
+	Units	ერთეულები
+	Metres	მეტრები
+	Feet	ფუტები
+	This panel is a skeleton. Tracking starts in a later phase.	ეს პანელი ჩონჩხია. თვალყურის დევნება მოგვიანებით ფაზაში იწყება.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	ეს პანელი ჩონჩხია. ამოხსნა თვალყურის დევნებას და რეკონსტრუქციას ელოდება.
+	This panel is a skeleton. Plan tools start in a later phase.	ეს პანელი ჩონჩხია. გეგმის ხელსაწყოები მოგვიანებით ფაზაში იწყება.
+	Start Object Tracking	ობიექტების თვალყურის დევნების დაწყება
+	Stop Object Tracking	ობიექტების თვალყურის დევნების შეჩერება
+	List Object Tracks	ობიექტების კვალის სია
+	Clear Object Tracks	ობიექტების კვალის გასუფთავება
+	Run Object Tracking Script	ობიექტების თვალყურის დევნების სკრიპტის გაშვება
+	Stop Object Tracking Script	ობიექტების თვალყურის დევნების სკრიპტის შეჩერება
+	Set Object Tracking Binding	ობიექტების თვალყურის დევნების მიბმის დაყენება
+	List Object Tracking Bindings	ობიექტების თვალყურის დევნების მიბმების სია
+	Start Camera Track Solve	კამერის თვალყურის დევნების ამოხსნის დაწყება
+	Camera Track Solve Status	კამერის თვალყურის დევნების ამოხსნის მდგომარეობა
+	Stop Camera Track Solve	კამერის თვალყურის დევნების ამოხსნის შეჩერება
+	Get Camera Track Result	კამერის თვალყურის დევნების შედეგის მიღება
+	List Camera Track Results	კამერის თვალყურის დევნების შედეგების სია
+	Export Camera Track	კამერის თვალყურის დევნების ექსპორტი
+	Add Camera Mark Plan	კამერის ნიშნების გეგმის დამატება
+	Add Camera Mark Element	კამერის ნიშნის ელემენტის დამატება
+	Set Camera Mark Element	კამერის ნიშნის ელემენტის დაყენება
+	Remove Camera Mark Element	კამერის ნიშნის ელემენტის წაშლა
+	Add Camera Mark Camera	კამერის დამატება კამერის ნიშნებზე
+	Set Camera Mark Camera	კამერის ნიშნების კამერის დაყენება
+	Preview Camera Mark Viewfinder	კამერის ნიშნების ვიზირის გადახედვა
+	List Camera Mark Shots	კამერის ნიშნების კადრების სია
+	Add Camera Mark Shot	კამერის ნიშნის კადრის დამატება
+	Set Camera Mark Shot	კამერის ნიშნის კადრის დაყენება
+	Remove Camera Mark Shot	კამერის ნიშნის კადრის წაშლა
+	Run Camera Mark Checks	კამერის ნიშნების შემოწმებების გაშვება
+	Add Camera Mark Storyboard	კამერის ნიშნების კადრირების დამატება
+	Export Camera Marks PDF	კამერის ნიშნების PDF ექსპორტი
+	Export Camera Marks CSV	კამერის ნიშნების CSV ექსპორტი
+	Export Camera Marks Video	კამერის ნიშნების ვიდეო ექსპორტი
+	Import Camera Marks JSON	კამერის ნიშნების JSON იმპორტი

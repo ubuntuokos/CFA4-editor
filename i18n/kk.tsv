@@ -7031,3 +7031,59 @@ export.summary	Low	төмен
 	Get Camera	Камераны алу
 	Set Camera	Камераны орнату
 	Delete Camera	Камераны жою
+	Object Tracking and Control	Нысанды бақылау және басқару
+	Camera Tracking	Камераны бақылау
+	Camera Marks	Камера белгілері
+	Camera Tools	Камера құралдары
+	Object Tracking and Control…	Нысанды бақылау және басқару…
+	Camera Tracking…	Камераны бақылау…
+	Camera Marks…	Камера белгілері…
+	Tracking boxes	Бақылау жақтаулары
+	Track list	Бақылау тізімі
+	Script	Скрипт
+	Output log	Шығыс журналы
+	Clip or image sequence	Клип немесе сурет тізбегі
+	Motion type	Қозғалыс түрі
+	Calibration pattern	Калибрлеу үлгісі
+	Metrics	Көрсеткіштер
+	Plan View	Жоспар көрінісі
+	Inventory	Түгендеу
+	Viewfinder	Көздеуіш
+	Shot list	Кадрлар тізімі
+	Units	Бірліктер
+	Metres	Метр
+	Feet	Фут
+	This panel is a skeleton. Tracking starts in a later phase.	Бұл панель — қаңқа. Бақылау кейінгі кезеңде басталады.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Бұл панель — қаңқа. Шешу бақылау мен қайта құруды күтеді.
+	This panel is a skeleton. Plan tools start in a later phase.	Бұл панель — қаңқа. Жоспар құралдары кейінгі кезеңде басталады.
+	Start Object Tracking	Нысандарды бақылауды бастау
+	Stop Object Tracking	Нысандарды бақылауды тоқтату
+	List Object Tracks	Нысан іздерін тізімдеу
+	Clear Object Tracks	Нысан іздерін тазалау
+	Run Object Tracking Script	Нысандарды бақылау скриптін іске қосу
+	Stop Object Tracking Script	Нысандарды бақылау скриптін тоқтату
+	Set Object Tracking Binding	Нысандарды бақылау байланысын орнату
+	List Object Tracking Bindings	Нысандарды бақылау байланыстарын тізімдеу
+	Start Camera Track Solve	Камера бақылауын шешуді бастау
+	Camera Track Solve Status	Камера бақылауын шешу күйі
+	Stop Camera Track Solve	Камера бақылауын шешуді тоқтату
+	Get Camera Track Result	Камера бақылау нәтижесін алу
+	List Camera Track Results	Камера бақылау нәтижелерін тізімдеу
+	Export Camera Track	Камера бақылауын экспорттау
+	Add Camera Mark Plan	Камера белгілері жоспарын қосу
+	Add Camera Mark Element	Камера белгісі элементін қосу
+	Set Camera Mark Element	Камера белгісі элементін орнату
+	Remove Camera Mark Element	Камера белгісі элементін жою
+	Add Camera Mark Camera	Камера белгілеріне камера қосу
+	Set Camera Mark Camera	Камера белгілері камерасын орнату
+	Preview Camera Mark Viewfinder	Камера белгілері көріністапқышын алдын ала қарау
+	List Camera Mark Shots	Камера белгілері кадрларын тізімдеу
+	Add Camera Mark Shot	Камера белгісі кадрын қосу
+	Set Camera Mark Shot	Камера белгісі кадрын орнату
+	Remove Camera Mark Shot	Камера белгісі кадрын жою
+	Run Camera Mark Checks	Камера белгілері тексерулерін іске қосу
+	Add Camera Mark Storyboard	Камера белгілері кадр жоспарын қосу
+	Export Camera Marks PDF	Камера белгілерін PDF етіп экспорттау
+	Export Camera Marks CSV	Камера белгілерін CSV етіп экспорттау
+	Export Camera Marks Video	Камера белгілерін бейне етіп экспорттау
+	Import Camera Marks JSON	Камера белгілерін JSON-нан импорттау

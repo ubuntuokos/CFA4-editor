@@ -7029,3 +7029,59 @@ export.summary	Low	thấp
 	Get Camera	Lấy máy ảnh
 	Set Camera	Đặt máy ảnh
 	Delete Camera	Xóa máy ảnh
+	Object Tracking and Control	Theo dõi và điều khiển đối tượng
+	Camera Tracking	Theo dõi máy quay
+	Camera Marks	Đánh dấu máy quay
+	Camera Tools	Công cụ máy quay
+	Object Tracking and Control…	Theo dõi và điều khiển đối tượng…
+	Camera Tracking…	Theo dõi máy quay…
+	Camera Marks…	Đánh dấu máy quay…
+	Tracking boxes	Hộp theo dõi
+	Track list	Danh sách theo dõi
+	Script	Tập lệnh
+	Output log	Nhật ký đầu ra
+	Clip or image sequence	Clip hoặc chuỗi ảnh
+	Motion type	Loại chuyển động
+	Calibration pattern	Mẫu hiệu chuẩn
+	Metrics	Số đo
+	Plan View	Mặt bằng
+	Inventory	Danh mục
+	Viewfinder	Ống ngắm
+	Shot list	Danh sách cảnh
+	Units	Đơn vị
+	Metres	Mét
+	Feet	Bộ
+	This panel is a skeleton. Tracking starts in a later phase.	Bảng này mới là khung. Việc theo dõi bắt đầu ở giai đoạn sau.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bảng này mới là khung. Việc giải chờ theo dõi và tái tạo.
+	This panel is a skeleton. Plan tools start in a later phase.	Bảng này mới là khung. Công cụ mặt bằng bắt đầu ở giai đoạn sau.
+	Start Object Tracking	Bắt đầu theo dõi đối tượng
+	Stop Object Tracking	Dừng theo dõi đối tượng
+	List Object Tracks	Liệt kê vết đối tượng
+	Clear Object Tracks	Xóa vết đối tượng
+	Run Object Tracking Script	Chạy tập lệnh theo dõi đối tượng
+	Stop Object Tracking Script	Dừng tập lệnh theo dõi đối tượng
+	Set Object Tracking Binding	Đặt liên kết theo dõi đối tượng
+	List Object Tracking Bindings	Liệt kê liên kết theo dõi đối tượng
+	Start Camera Track Solve	Bắt đầu giải theo dõi máy quay
+	Camera Track Solve Status	Trạng thái giải theo dõi máy quay
+	Stop Camera Track Solve	Dừng giải theo dõi máy quay
+	Get Camera Track Result	Lấy kết quả theo dõi máy quay
+	List Camera Track Results	Liệt kê kết quả theo dõi máy quay
+	Export Camera Track	Xuất theo dõi máy quay
+	Add Camera Mark Plan	Thêm mặt bằng dấu máy quay
+	Add Camera Mark Element	Thêm phần tử dấu máy quay
+	Set Camera Mark Element	Đặt phần tử dấu máy quay
+	Remove Camera Mark Element	Gỡ phần tử dấu máy quay
+	Add Camera Mark Camera	Thêm máy quay vào dấu máy quay
+	Set Camera Mark Camera	Đặt máy quay của dấu máy quay
+	Preview Camera Mark Viewfinder	Xem trước kính ngắm dấu máy quay
+	List Camera Mark Shots	Liệt kê cảnh dấu máy quay
+	Add Camera Mark Shot	Thêm cảnh dấu máy quay
+	Set Camera Mark Shot	Đặt cảnh dấu máy quay
+	Remove Camera Mark Shot	Gỡ cảnh dấu máy quay
+	Run Camera Mark Checks	Chạy kiểm tra dấu máy quay
+	Add Camera Mark Storyboard	Thêm bảng phân cảnh dấu máy quay
+	Export Camera Marks PDF	Xuất dấu máy quay dạng PDF
+	Export Camera Marks CSV	Xuất dấu máy quay dạng CSV
+	Export Camera Marks Video	Xuất dấu máy quay dạng video
+	Import Camera Marks JSON	Nhập dấu máy quay từ JSON

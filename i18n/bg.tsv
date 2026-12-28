@@ -7032,3 +7032,59 @@ export.summary	Low	ниско
 	Get Camera	Вземи камера
 	Set Camera	Задай камера
 	Delete Camera	Изтрий камера
+	Object Tracking and Control	Проследяване и управление на обекти
+	Camera Tracking	Проследяване на камера
+	Camera Marks	Маркировки на камера
+	Camera Tools	Инструменти за камера
+	Object Tracking and Control…	Проследяване и управление на обекти…
+	Camera Tracking…	Проследяване на камера…
+	Camera Marks…	Маркировки на камера…
+	Tracking boxes	Рамки за проследяване
+	Track list	Списък с проследявания
+	Script	Скрипт
+	Output log	Изходен дневник
+	Clip or image sequence	Клип или поредица от изображения
+	Motion type	Тип движение
+	Calibration pattern	Калибрационен шаблон
+	Metrics	Показатели
+	Plan View	Изглед отгоре
+	Inventory	Инвентар
+	Viewfinder	Визьор
+	Shot list	Списък с кадри
+	Units	Единици
+	Metres	Метри
+	Feet	Футове
+	This panel is a skeleton. Tracking starts in a later phase.	Този панел е скелет. Проследяването започва в по-късна фаза.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Този панел е скелет. Решението чака проследяване и реконструкция.
+	This panel is a skeleton. Plan tools start in a later phase.	Този панел е скелет. Инструментите за план започват в по-късна фаза.
+	Start Object Tracking	Стартиране на проследяване на обекти
+	Stop Object Tracking	Спиране на проследяване на обекти
+	List Object Tracks	Списък на следите на обекти
+	Clear Object Tracks	Изчистване на следите на обекти
+	Run Object Tracking Script	Изпълнение на скрипт за проследяване на обекти
+	Stop Object Tracking Script	Спиране на скрипт за проследяване на обекти
+	Set Object Tracking Binding	Задаване на връзка за проследяване на обекти
+	List Object Tracking Bindings	Списък на връзките за проследяване на обекти
+	Start Camera Track Solve	Стартиране на решаване на камерно проследяване
+	Camera Track Solve Status	Състояние на решаването на камерно проследяване
+	Stop Camera Track Solve	Спиране на решаване на камерно проследяване
+	Get Camera Track Result	Получаване на резултат от камерно проследяване
+	List Camera Track Results	Списък на резултатите от камерно проследяване
+	Export Camera Track	Експорт на камерно проследяване
+	Add Camera Mark Plan	Добавяне на план за камерни марки
+	Add Camera Mark Element	Добавяне на елемент за камерна марка
+	Set Camera Mark Element	Задаване на елемент за камерна марка
+	Remove Camera Mark Element	Премахване на елемент за камерна марка
+	Add Camera Mark Camera	Добавяне на камера към камерните марки
+	Set Camera Mark Camera	Задаване на камера към камерните марки
+	Preview Camera Mark Viewfinder	Преглед на визьора за камерни марки
+	List Camera Mark Shots	Списък на кадрите с камерни марки
+	Add Camera Mark Shot	Добавяне на кадър с камерна марка
+	Set Camera Mark Shot	Задаване на кадър с камерна марка
+	Remove Camera Mark Shot	Премахване на кадър с камерна марка
+	Run Camera Mark Checks	Изпълнение на проверки за камерни марки
+	Add Camera Mark Storyboard	Добавяне на сториборд за камерни марки
+	Export Camera Marks PDF	Експорт на камерни марки като PDF
+	Export Camera Marks CSV	Експорт на камерни марки като CSV
+	Export Camera Marks Video	Експорт на камерни марки като видео
+	Import Camera Marks JSON	Импорт на камерни марки от JSON

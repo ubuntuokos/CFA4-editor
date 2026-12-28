@@ -7039,3 +7039,59 @@
 	Get Camera	Obter câmera
 	Set Camera	Definir câmera
 	Delete Camera	Excluir câmera
+	Object Tracking and Control	Rastreamento e controle de objetos
+	Camera Tracking	Rastreamento de câmera
+	Camera Marks	Marcas de câmera
+	Camera Tools	Ferramentas de câmera
+	Object Tracking and Control…	Rastreamento e controle de objetos…
+	Camera Tracking…	Rastreamento de câmera…
+	Camera Marks…	Marcas de câmera…
+	Tracking boxes	Caixas de rastreamento
+	Track list	Lista de rastreamentos
+	Script	Roteiro
+	Output log	Log de saída
+	Clip or image sequence	Clipe ou sequência de imagens
+	Motion type	Tipo de movimento
+	Calibration pattern	Padrão de calibração
+	Metrics	Métricas
+	Plan View	Vista de planta
+	Inventory	Inventário
+	Viewfinder	Visor
+	Shot list	Lista de tomadas
+	Units	Unidades
+	Metres	Metros
+	Feet	Pés
+	This panel is a skeleton. Tracking starts in a later phase.	Este painel é um esqueleto. O rastreamento começa numa fase posterior.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Este painel é um esqueleto. A solução espera o rastreamento e a reconstrução.
+	This panel is a skeleton. Plan tools start in a later phase.	Este painel é um esqueleto. As ferramentas de planta começam numa fase posterior.
+	Start Object Tracking	Iniciar rastreamento de objetos
+	Stop Object Tracking	Parar rastreamento de objetos
+	List Object Tracks	Listar rastros de objetos
+	Clear Object Tracks	Limpar rastros de objetos
+	Run Object Tracking Script	Executar script de rastreamento de objetos
+	Stop Object Tracking Script	Parar script de rastreamento de objetos
+	Set Object Tracking Binding	Definir vínculo de rastreamento de objetos
+	List Object Tracking Bindings	Listar vínculos de rastreamento de objetos
+	Start Camera Track Solve	Iniciar solução de rastreamento de câmera
+	Camera Track Solve Status	Status da solução de rastreamento de câmera
+	Stop Camera Track Solve	Parar solução de rastreamento de câmera
+	Get Camera Track Result	Obter resultado de rastreamento de câmera
+	List Camera Track Results	Listar resultados de rastreamento de câmera
+	Export Camera Track	Exportar rastreamento de câmera
+	Add Camera Mark Plan	Adicionar planta de marcas de câmera
+	Add Camera Mark Element	Adicionar elemento de marca de câmera
+	Set Camera Mark Element	Definir elemento de marca de câmera
+	Remove Camera Mark Element	Remover elemento de marca de câmera
+	Add Camera Mark Camera	Adicionar câmera às marcas de câmera
+	Set Camera Mark Camera	Definir câmera das marcas de câmera
+	Preview Camera Mark Viewfinder	Pré-visualizar visor das marcas de câmera
+	List Camera Mark Shots	Listar tomadas das marcas de câmera
+	Add Camera Mark Shot	Adicionar tomada de marca de câmera
+	Set Camera Mark Shot	Definir tomada de marca de câmera
+	Remove Camera Mark Shot	Remover tomada de marca de câmera
+	Run Camera Mark Checks	Executar verificações das marcas de câmera
+	Add Camera Mark Storyboard	Adicionar storyboard das marcas de câmera
+	Export Camera Marks PDF	Exportar marcas de câmera como PDF
+	Export Camera Marks CSV	Exportar marcas de câmera como CSV
+	Export Camera Marks Video	Exportar marcas de câmera como vídeo
+	Import Camera Marks JSON	Importar marcas de câmera de JSON

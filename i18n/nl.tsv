@@ -7029,3 +7029,59 @@ export.summary	Low	laag
 	Get Camera	Camera ophalen
 	Set Camera	Camera instellen
 	Delete Camera	Camera verwijderen
+	Object Tracking and Control	Object volgen en besturen
+	Camera Tracking	Cameratracking
+	Camera Marks	Cameramarkeringen
+	Camera Tools	Cameragereedschap
+	Object Tracking and Control…	Object volgen en besturen…
+	Camera Tracking…	Cameratracking…
+	Camera Marks…	Cameramarkeringen…
+	Tracking boxes	Volgkaders
+	Track list	Volglijst
+	Script	Draaiboek
+	Output log	Uitvoerlog
+	Clip or image sequence	Clip of beeldreeks
+	Motion type	Bewegingstype
+	Calibration pattern	Kalibratiepatroon
+	Metrics	Meetwaarden
+	Plan View	Plattegrond
+	Inventory	Inventaris
+	Viewfinder	Zoeker
+	Shot list	Shotlijst
+	Units	Eenheden
+	Metres	Meter
+	Feet	Voet
+	This panel is a skeleton. Tracking starts in a later phase.	Dit paneel is een skelet. Volgen begint in een latere fase.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dit paneel is een skelet. Oplossen wacht op volgen en reconstructie.
+	This panel is a skeleton. Plan tools start in a later phase.	Dit paneel is een skelet. Plangereedschap begint in een latere fase.
+	Start Object Tracking	Objecttracking starten
+	Stop Object Tracking	Objecttracking stoppen
+	List Object Tracks	Objectsporen weergeven
+	Clear Object Tracks	Objectsporen wissen
+	Run Object Tracking Script	Objecttrackingscript uitvoeren
+	Stop Object Tracking Script	Objecttrackingscript stoppen
+	Set Object Tracking Binding	Objecttrackingkoppeling instellen
+	List Object Tracking Bindings	Objecttrackingkoppelingen weergeven
+	Start Camera Track Solve	Cameratracking-oplossing starten
+	Camera Track Solve Status	Status van cameratracking-oplossing
+	Stop Camera Track Solve	Cameratracking-oplossing stoppen
+	Get Camera Track Result	Cameratrackingresultaat ophalen
+	List Camera Track Results	Cameratrackingresultaten weergeven
+	Export Camera Track	Cameratracking exporteren
+	Add Camera Mark Plan	Cameramarkeringenplan toevoegen
+	Add Camera Mark Element	Cameramarkeringselement toevoegen
+	Set Camera Mark Element	Cameramarkeringselement instellen
+	Remove Camera Mark Element	Cameramarkeringselement verwijderen
+	Add Camera Mark Camera	Camera toevoegen aan cameramarkeringen
+	Set Camera Mark Camera	Camera van cameramarkeringen instellen
+	Preview Camera Mark Viewfinder	Zoeker van cameramarkeringen voorvertonen
+	List Camera Mark Shots	Shots van cameramarkeringen weergeven
+	Add Camera Mark Shot	Shot van cameramarkering toevoegen
+	Set Camera Mark Shot	Shot van cameramarkering instellen
+	Remove Camera Mark Shot	Shot van cameramarkering verwijderen
+	Run Camera Mark Checks	Controles van cameramarkeringen uitvoeren
+	Add Camera Mark Storyboard	Storyboard van cameramarkeringen toevoegen
+	Export Camera Marks PDF	Cameramarkeringen exporteren als PDF
+	Export Camera Marks CSV	Cameramarkeringen exporteren als CSV
+	Export Camera Marks Video	Cameramarkeringen exporteren als video
+	Import Camera Marks JSON	Cameramarkeringen importeren uit JSON

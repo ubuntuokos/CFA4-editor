@@ -7280,3 +7280,59 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Get Camera	Kamera lekérése
 	Set Camera	Kamera beállítása
 	Delete Camera	Kamera törlése
+	Object Tracking and Control	Objektumkövetés és vezérlés
+	Camera Tracking	Kamerakövetés
+	Camera Marks	Kamerajelölések
+	Camera Tools	Kameraeszközök
+	Object Tracking and Control…	Objektumkövetés és vezérlés…
+	Camera Tracking…	Kamerakövetés…
+	Camera Marks…	Kamerajelölések…
+	Tracking boxes	Követődobozok
+	Track list	Követési lista
+	Script	Szkript
+	Output log	Kimeneti napló
+	Clip or image sequence	Klip vagy képsorozat
+	Motion type	Mozgás típusa
+	Calibration pattern	Kalibrációs minta
+	Metrics	Mérőszámok
+	Plan View	Alaprajz nézet
+	Inventory	Készlet
+	Viewfinder	Kereső
+	Shot list	Beállításlista
+	Units	Mértékegység
+	Metres	Méter
+	Feet	Láb
+	This panel is a skeleton. Tracking starts in a later phase.	Ez a panel váz. A követés egy későbbi fázisban indul.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ez a panel váz. A megoldás a követésre és a rekonstrukcióra vár.
+	This panel is a skeleton. Plan tools start in a later phase.	Ez a panel váz. A terv eszközei egy későbbi fázisban indulnak.
+	Start Object Tracking	Objektumkövetés indítása
+	Stop Object Tracking	Objektumkövetés leállítása
+	List Object Tracks	Objektumkövetési nyomok listázása
+	Clear Object Tracks	Objektumkövetési nyomok törlése
+	Run Object Tracking Script	Objektumkövetési szkript futtatása
+	Stop Object Tracking Script	Objektumkövetési szkript leállítása
+	Set Object Tracking Binding	Objektumkövetési kötés beállítása
+	List Object Tracking Bindings	Objektumkövetési kötések listázása
+	Start Camera Track Solve	Kamerakövetés megoldásának indítása
+	Camera Track Solve Status	Kamerakövetés megoldásának állapota
+	Stop Camera Track Solve	Kamerakövetés megoldásának leállítása
+	Get Camera Track Result	Kamerakövetési eredmény lekérése
+	List Camera Track Results	Kamerakövetési eredmények listázása
+	Export Camera Track	Kamerakövetés exportálása
+	Add Camera Mark Plan	Kamerajelölési alaprajz hozzáadása
+	Add Camera Mark Element	Kamerajelölési elem hozzáadása
+	Set Camera Mark Element	Kamerajelölési elem beállítása
+	Remove Camera Mark Element	Kamerajelölési elem eltávolítása
+	Add Camera Mark Camera	Kamera hozzáadása a kamerajelölésekhez
+	Set Camera Mark Camera	Kamerajelölési kamera beállítása
+	Preview Camera Mark Viewfinder	Kamerajelölési kereső előnézete
+	List Camera Mark Shots	Kamerajelölési beállítások listázása
+	Add Camera Mark Shot	Kamerajelölési beállítás hozzáadása
+	Set Camera Mark Shot	Kamerajelölési beállítás megadása
+	Remove Camera Mark Shot	Kamerajelölési beállítás eltávolítása
+	Run Camera Mark Checks	Kamerajelölési ellenőrzések futtatása
+	Add Camera Mark Storyboard	Kamerajelölési képes forgatókönyv hozzáadása
+	Export Camera Marks PDF	Kamerajelölések exportálása PDF-be
+	Export Camera Marks CSV	Kamerajelölések exportálása CSV-be
+	Export Camera Marks Video	Kamerajelölések exportálása videóba
+	Import Camera Marks JSON	Kamerajelölések importálása JSON-ból
