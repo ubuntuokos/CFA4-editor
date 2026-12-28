@@ -64,9 +64,10 @@ if find "$prefix" \( -iname '*jpegxs*' -o -iname '*jpeg-xs*' -o -iname '*libjxs*
   fail "a JPEG XS file is installed (plan D10)"
 fi
 
+# the host creates the ring file itself (--test-create-ring: it only opens an existing ring, the engine makes it)
 # the host starts with libobs (no libobs-dir argument: the bundle next to the program is found) and says so
 events="$work/events.jsonl"
-if ! printf '{"cmd":"quit"}\n' | timeout 90 xvfb-run -a "$host" --frames "$work/ring" --backend libobs >"$events" 2>"$work/host.err"; then
+if ! printf '{"cmd":"quit"}\n' | timeout 90 xvfb-run -a "$host" --frames "$work/ring" --test-create-ring --backend libobs >"$events" 2>"$work/host.err"; then
   cat "$work/host.err" >&2
   fail "cfa4-studio-host exited with an error"
 fi

@@ -108,7 +108,7 @@ anything is "fixed" to match) and add asserts for anything new.
 
 AV2 has no ffmpeg oracle (FFmpeg 9.0.x has no AV2). The reference is the AOM reference decoder
 `avmdec`, pinned to AVM v1.0.0 (`966a7d7`), with the AVM `av2-normative` branch (`14f43e4`) as a
-cross-check ([AV2 plan](plans/AV2-CODEC-PLAN-2026-10-29.md) II.3, X/3).
+cross-check ([AV2 plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/AV2-CODEC-PLAN-2026-10-29.md) II.3, X/3).
 
 - `crates/testkit/data/av2-corpus.json` is the committed manifest: pinned commits, synthetic
   sources, avmenc arguments, and per vector the bitstream SHA-256 and the per-frame, per-plane
@@ -423,7 +423,7 @@ mode.
 
 The perf tests check bit-exactness before they time anything. Results go in the crate README's
 performance table, with machine and thread count. Headline numbers go in
-[ROADMAP.md](../ROADMAP.md). Measure on an idle machine: parallel agent builds distort timings.
+[target-app-parity.md](target-app-parity.md). Measure on an idle machine: parallel agent builds distort timings.
 
 ### Playback benchmark
 
