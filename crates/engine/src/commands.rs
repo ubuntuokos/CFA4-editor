@@ -58,6 +58,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
+/// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
     "expr.revoke",
@@ -75,6 +76,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "aiRuntime.acceptLicense",
     "ai.job.approve",
     "ingest.release",
+    "export.postCommand.set",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -4286,6 +4288,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::segment_io::commands());
     v.extend(crate::qc::commands());
     v.extend(crate::ingest::commands());
+    v.extend(crate::post_export::commands());
     v.extend(crate::pkg::commands());
     v.extend(crate::dcp_validation::commands());
     v.extend(crate::dcp_package::commands());
