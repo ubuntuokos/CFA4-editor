@@ -83,3 +83,8 @@ pub(crate) fn add(s: &mut Session, p: &Value) -> Result<Value> {
     })?;
     Ok(json!({"color":color}))
 }
+
+/// The saved swatches as the frontends list them: `[{color, name}]`.
+pub fn saved_colors(project: &cfa4_project::Project) -> Value {
+    Value::Array(project.custom_colors.iter().map(|c| json!({"color": c, "name": project.custom_color_names.get(c).map_or("", String::as_str)})).collect())
+}

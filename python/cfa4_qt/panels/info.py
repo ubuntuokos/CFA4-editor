@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..design import content
+from .marker_dialog import KINDS, add_custom_color_actions, color_of, edit_marker
 from ..i18n import N_, fmt, tr
 from ..timecode import format_timecode, frame_ticks
 
@@ -39,8 +40,6 @@ LABELS = (
     "Violet", "Iris", "Caribbean", "Lavender", "Cerulean", "Forest", "Rose", "Mango",
     "Purple", "Blue", "Teal", "Magenta", "Tan", "Green", "Brown", "Yellow",
 )  # fmt: skip
-MARKER_RGB = content.MARKER_RGB
-DEFAULT_MARKER_RGB = content.DEFAULT_MARKER_RGB
 # the Markers panel's colour filter (egui's MARKER_FILTER), one chip per marker colour
 MARKER_FILTER = ("Green", "Rose", "Purple", "Mango", "Yellow", "Blue", "Teal")
 # label colours of items (cfa4_project::Label::rgb), for the Metadata label menu swatches
@@ -48,7 +47,8 @@ LABEL_RGB = content.LABEL_RGB
 
 
 def marker_rgb(label: Any) -> QColor:
-    return QColor(MARKER_RGB.get(str(label), DEFAULT_MARKER_RGB))
+    """A marker's colour from its preset name or exact ``#RRGGBB``."""
+    return color_of(label)
 
 
 def swatch(color: str | QColor, size: int = 12) -> QIcon:
@@ -58,12 +58,7 @@ def swatch(color: str | QColor, size: int = 12) -> QIcon:
 
 
 # ----- Markers -----
-# (markers.edit `kind`, the engine's MarkerKind name, menu text)
-MARKER_KINDS = (
-    ("comment", "Comment", N_("Comment")),
-    ("chapter", "Chapter", N_("Chapter")),
-    ("segmentation", "Segmentation", N_("Segmentation (AS-11 programme part)")),
-)
+MARKER_KINDS = KINDS[:3]  # the menu offers the types a marker is commonly switched between
 
 
 class MarkerList(QWidget):
@@ -73,6 +68,8 @@ class MarkerList(QWidget):
     recolor = Signal(object, str)  # marker id, label
     retype = Signal(object, str)  # marker id, kind (markers.edit `kind`)
     reshot = Signal(object, str)  # marker id, shot UUID or "" (markers.edit `shotRef`)
+    edit = Signal(object)  # the marker to open in the Edit Marker dialog
+    palette_command = Signal(str, dict)  # colors.removeCustom
 
     ROW = 38
 
@@ -81,6 +78,7 @@ class MarkerList(QWidget):
         self.setObjectName("markers.list")
         self.setMouseTracking(True)
         self.markers: list[dict[str, Any]] = []
+        self.sequence: dict[str, Any] | None = None
         self.frame = 1
         self.empty = ""
         self._hover = -1
@@ -157,6 +155,11 @@ class MarkerList(QWidget):
         self._hover = -1
         self.update()
 
+    def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
+        i = self.row_at(e.position().y())
+        if i >= 0 and e.button() == Qt.MouseButton.LeftButton:
+            self.edit.emit(self.markers[i])
+
     def mousePressEvent(self, e: QMouseEvent) -> None:
         i = self.row_at(e.position().y())
         if i < 0:
@@ -172,6 +175,9 @@ class MarkerList(QWidget):
         m = self.markers[i]
         marker_id = m.get("id")
         menu = QMenu(self)
+        a = menu.addAction(tr("Edit Marker…"))
+        a.setObjectName("markers.menu.edit")
+        a.triggered.connect(lambda _c=False, marker=m: self.edit.emit(marker))
         sub = menu.addMenu(tr("Label"))
         sub.setObjectName("markers.menu.label")
         for name in LABELS:
@@ -180,6 +186,9 @@ class MarkerList(QWidget):
             a.setCheckable(True)
             a.setChecked(m.get("color") == name)
             a.triggered.connect(lambda _c=False, mid=marker_id, n=name: self.recolor.emit(mid, n))
+        add_custom_color_actions(
+            sub, "markers.menu.color", self.sequence, m.get("color"), lambda v, mid=marker_id: self.recolor.emit(mid, v), self.palette_command.emit
+        )
         # the marker type: segmentation markers with a duration are the AS-11 programme parts of an MXF export
         kinds = menu.addMenu(tr("Marker Type"))
         kinds.setObjectName("markers.menu.kind")
@@ -228,11 +237,15 @@ class MarkersPanel(QWidget):
             chips.addWidget(b)
             self.chips[name] = b
         chips.addStretch(1)
+        self._chip_row = chips
+        self.extra: dict[str, QToolButton] = {}
         self.list = MarkerList(self)
         self.list.go.connect(lambda t: self.command.emit("playhead.set", {"time": t}))
         self.list.recolor.connect(lambda mid, n: self.command.emit("markers.edit", {"target": "program", "marker": mid, "color": n}))
         self.list.retype.connect(lambda mid, k: self.command.emit("markers.edit", {"target": "program", "marker": mid, "kind": k}))
         self.list.reshot.connect(lambda mid, r: self.command.emit("markers.edit", {"target": "program", "marker": mid, "shotRef": r}))
+        self.list.edit.connect(lambda m: edit_marker(self, self.sequence, m, self.command.emit))
+        self.list.palette_command.connect(self.command.emit)
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -245,7 +258,7 @@ class MarkersPanel(QWidget):
         self._paint_chips()
 
     def _paint_chips(self) -> None:
-        for name, b in self.chips.items():
+        for name, b in [*self.chips.items(), *self.extra.items()]:
             c = marker_rgb(name).name()
             on = name not in self.hidden
             b.setChecked(on)
@@ -253,17 +266,38 @@ class MarkersPanel(QWidget):
                 f"QToolButton {{ background: {c if on else 'transparent'}; border: 1px solid {c}; border-radius: 3px; margin: 2px; }}"
             )
 
+    def _chip(self, value: str) -> QToolButton:
+        b = QToolButton(self)
+        b.setObjectName(f"markers.filter.{value}")
+        b.setFixedSize(scale.px(18), scale.px(18))
+        b.setCheckable(True)
+        b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        b.setToolTip(fmt("Show or hide {color} markers", color=tr(value)))
+        b.clicked.connect(lambda on, v=value: self.command.emit("markers.filterColors", {"color": v, "visible": bool(on)}))
+        return b
+
+    def _extra_chips(self, markers: list[Any]) -> None:
+        """A chip for every other colour in use or hidden, so no marker is left without one."""
+        used = [str(m.get("color")) for m in markers if isinstance(m, dict) and m.get("color")]
+        wanted = [v for v in dict.fromkeys([*used, *sorted(self.hidden)]) if v not in self.chips][:64]
+        for value in [v for v in self.extra if v not in wanted]:
+            self.extra.pop(value).deleteLater()
+        for value in wanted:
+            if value not in self.extra:
+                self.extra[value] = self._chip(value)
+                self._chip_row.insertWidget(self._chip_row.count() - 1, self.extra[value])
+
     def set_state(self, sequence: dict[str, Any] | None, hidden: list[Any] | None) -> None:
         self.sequence = sequence
+        self.list.sequence = sequence
         self.hidden = {str(h) for h in hidden or []}
-        # a hidden colour hides every label drawn in it, as egui compares the marker colours
-        hidden_rgb = {MARKER_RGB.get(h, DEFAULT_MARKER_RGB) for h in self.hidden}
+        self._extra_chips((sequence or {}).get("markers") or [])
         self._paint_chips()
         if sequence is None:
             self.list.set_markers([], 1, tr("(no sequence)"))
             return
         markers = [m for m in sequence.get("markers") or [] if isinstance(m, dict)]
-        shown = [m for m in markers if MARKER_RGB.get(str(m.get("color")), DEFAULT_MARKER_RGB) not in hidden_rgb]
+        shown = [m for m in markers if str(m.get("color")) not in self.hidden]
         empty = tr("No markers. Press M to add one.") if not markers else tr("All markers are hidden by the colour filter.")
         self.list.set_markers(shown, frame_ticks(sequence.get("settings")), empty)
 

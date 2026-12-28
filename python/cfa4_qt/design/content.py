@@ -96,15 +96,6 @@ PROXY_BADGE: Final = "#464646"  # the "P" proxy badge
 BADGE_SCRIM: Final[RGBA] = (0, 0, 0, 160)  # behind a kind badge
 OFFLINE_BAND: Final[RGBA] = (0x5C, 0x10, 0x16, 230)  # the offline band along a card's thumbnail
 
-# Marker colours (the egui Markers panel's) and item label colours (cfa4_project::Label::rgb)
-MARKER_RGB: Final[dict[str, str]] = {
-    **dict.fromkeys(("Rose", "Magenta"), "#c13c3d"),
-    **dict.fromkeys(("Purple", "Violet", "Lavender"), "#a98caf"),
-    **dict.fromkeys(("Mango", "Brown", "Tan"), "#da7639"),
-    "Yellow": "#c9a344",
-    **dict.fromkeys(("Blue", "Iris", "Cerulean"), "#568bf4"),
-    **dict.fromkeys(("Teal", "Caribbean"), "#72f0d7"),
-}
 DEFAULT_MARKER_RGB: Final = "#758542"
 LABEL_RGB: Final[dict[str, str]] = {
     "Violet": "#380ea7", "Iris": "#1d4a64", "Caribbean": "#355418", "Lavender": "#6b1c82",

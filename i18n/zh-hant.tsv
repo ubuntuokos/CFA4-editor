@@ -6883,3 +6883,17 @@ export.summary	Low	低
 	Slip: {offset} frames	滑移：{offset} 影格
 	at the media limit	已達媒體邊界
 	Full Screen Program Monitor	全螢幕節目監視器
+	Edit Marker…	編輯標記…
+	Edit Marker	編輯標記
+	Edit Markers	編輯標記
+	Delete Markers	刪除標記
+	Add Custom Color	新增自訂顏色
+	Edit Custom Color	編輯自訂顏色
+	Remove Custom Color	移除自訂顏色
+	Web Link	網頁連結
+	Flash Cue Point	Flash 提示點
+	Custom Color…	自訂顏色…
+	Remove Saved Color	移除已儲存的顏色
+	Save color to project	將顏色儲存到專案
+	Author	作者
+	Duration (frames)	長度（影格）

@@ -439,8 +439,9 @@ class PropertiesPanel(QWidget):
         if not has or graphic is not None or (self.clip is None and self.audio_clip is None):
             return
         self.title.setText(str((self.clip or self.audio_clip or {}).get("name") or ""))
-        label = next((c.get("label") for c, _k in self.selected() if c.get("clip") == (self.clip or {}).get("clip")), None)
-        color = QColor(LABEL_COLORS.get(str(label or "").lower(), content.CLIP_VIDEO if self.video else content.CLIP_AUDIO))
+        clip = next((c for c, _k in self.selected() if c.get("clip") == (self.clip or {}).get("clip")), {})
+        label = str(clip.get("label") or "").lower()
+        color = QColor(clip.get("customLabelColor") or LABEL_COLORS.get(label, content.CLIP_VIDEO if self.video else content.CLIP_AUDIO))
         self.swatch.setStyleSheet(f"background: {color.name()}; border-radius: 2px;")
         for title, (header, rows, kind, reset) in self.sections.items():
             shown = self.video if kind == "video" else self.audio_clip is not None

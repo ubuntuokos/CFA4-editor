@@ -698,6 +698,11 @@
   },
   {
    "crate": "cfa4-engine",
+   "fn": "preview",
+   "module": "slip.rs"
+  },
+  {
+   "crate": "cfa4-engine",
    "fn": "render_source",
    "module": "studio.rs"
   },
@@ -1476,6 +1481,13 @@
    "class": "audio",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "lumetri_cube.rs",
+   "name": "CubeSample"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "preview.rs",
    "name": "AudioSegment"
   },
@@ -1695,6 +1707,13 @@
    "kind": "struct",
    "module": "lib.rs",
    "name": "ProjectLut"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "marker_color.rs",
+   "name": "HexColor"
   },
   {
    "class": "colour",
@@ -9627,7 +9646,7 @@
   },
   {
    "from": "cfa4-cli/serve.rs",
-   "item": "parse_timecode",
+   "item": "parse_time_display",
    "to": "cfa4-time"
   },
   {
@@ -9658,6 +9677,11 @@
   {
    "from": "cfa4-cli/serve_graphics.rs",
    "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-cli/serve_graphics.rs",
+   "item": "TrackItem",
    "to": "cfa4-project"
   },
   {
@@ -9823,6 +9847,11 @@
   {
    "from": "cfa4-cli/serve_project.rs",
    "item": "project_panel",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_project.rs",
+   "item": "saved_colors",
    "to": "cfa4-engine"
   },
   {
@@ -10307,6 +10336,11 @@
   },
   {
    "from": "cfa4-engine/clip_ops.rs",
+   "item": "HexColor",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/clip_ops.rs",
    "item": "Marker",
    "to": "cfa4-project"
   },
@@ -10402,6 +10436,11 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "MAX_LUT_TEXT_BYTES",
    "to": "cfa4-project"
   },
@@ -10443,6 +10482,11 @@
   {
    "from": "cfa4-engine/color.rs",
    "item": "colorman",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
+   "item": "lumetri_cube",
    "to": "cfa4-render"
   },
   {
@@ -10578,6 +10622,11 @@
   {
    "from": "cfa4-engine/commands.rs",
    "item": "EffectKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
+   "item": "HexColor",
    "to": "cfa4-project"
   },
   {
@@ -10748,6 +10797,11 @@
   {
    "from": "cfa4-engine/commands.rs",
    "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
+   "item": "TimeDisplay",
    "to": "cfa4-time"
   },
   {
@@ -12222,6 +12276,11 @@
   },
   {
    "from": "cfa4-engine/lib.rs",
+   "item": "HexColor",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
    "item": "ItemKind",
    "to": "cfa4-project"
   },
@@ -12391,6 +12450,31 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/marker_edit.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/marker_edit.rs",
+   "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/marker_edit.rs",
+   "item": "marker_web_url",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/marker_edit.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/marker_export.rs",
+   "item": "HexColor",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/marker_export.rs",
    "item": "ItemId",
    "to": "cfa4-project"
@@ -12398,6 +12482,11 @@
   {
    "from": "cfa4-engine/marker_export.rs",
    "item": "Label",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/marker_export.rs",
+   "item": "Marker",
    "to": "cfa4-project"
   },
   {
@@ -12961,6 +13050,16 @@
    "to": "cfa4-media"
   },
   {
+   "from": "cfa4-engine/palette.rs",
+   "item": "HexColor",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/palette.rs",
+   "item": "Project",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/panels.rs",
    "item": "ColorSpace",
    "to": "cfa4-color"
@@ -12968,6 +13067,11 @@
   {
    "from": "cfa4-engine/panels.rs",
    "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/panels.rs",
+   "item": "HexColor",
    "to": "cfa4-project"
   },
   {
@@ -14012,6 +14116,11 @@
   },
   {
    "from": "cfa4-engine/sequence_tools.rs",
+   "item": "HexColor",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/sequence_tools.rs",
    "item": "ItemKind",
    "to": "cfa4-project"
   },
@@ -14163,6 +14272,16 @@
   {
    "from": "cfa4-engine/silence.rs",
    "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/slip.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/slip.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
@@ -14493,6 +14612,11 @@
   {
    "from": "cfa4-engine/source_monitor.rs",
    "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/source_monitor.rs",
+   "item": "HexColor",
    "to": "cfa4-project"
   },
   {
@@ -17336,9 +17460,34 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-render/lib.rs",
+   "item": "format_time",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-render/lumas.rs",
    "item": "vtransition",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/lumetri_cube.rs",
+   "item": "ColorPipeline",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/lumetri_cube.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/lumetri_cube.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/lumetri_cube.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-render/lumetri_presets.rs",
@@ -17994,6 +18143,11 @@
    "from": "cfa4-render/vfx/text.rs",
    "item": "EffectInstance",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/vfx/text.rs",
+   "item": "TimeDisplay",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-render/vfx/tone_map.rs",

@@ -3750,7 +3750,7 @@ class MainWindow(QMainWindow):
 
     def _on_state_inspect(self, result: Any, _b: bytes | None) -> None:
         state = result if isinstance(result, dict) else {}
-        self.hidden_markers = list(state.get("hidden_marker_colors") or [])
+        self.hidden_markers = [*(state.get("hidden_marker_colors") or []), *(state.get("hidden_custom_marker_colors") or [])]
         self.markers.set_state(self.sequence, self.hidden_markers)
 
     # ----- playhead -----

@@ -6880,7 +6880,21 @@ export.summary	Low	laag
 	Caption Track	Ondertitelingsspoor
 	Export .cube…	.cube exporteren…
 	Exported {path}; not in the LUT: {effects}	{path} geëxporteerd; niet in de LUT: {effects}
-	Slip: {offset} frame	Slip: {offset} frame
-	Slip: {offset} frames	Slip: {offset} frames
+	Slip: {offset} frame	Slippen: {offset} frame
+	Slip: {offset} frames	Slippen: {offset} frames
 	at the media limit	aan de grens van de media
 	Full Screen Program Monitor	Programmamonitor op volledig scherm
+	Edit Marker…	Markering bewerken…
+	Edit Marker	Markering bewerken
+	Edit Markers	Markeringen bewerken
+	Delete Markers	Markeringen verwijderen
+	Add Custom Color	Aangepaste kleur toevoegen
+	Edit Custom Color	Aangepaste kleur bewerken
+	Remove Custom Color	Aangepaste kleur verwijderen
+	Web Link	Weblink
+	Flash Cue Point	Flash-cuepunt
+	Custom Color…	Aangepaste kleur…
+	Remove Saved Color	Opgeslagen kleur verwijderen
+	Save color to project	Kleur in project opslaan
+	Author	Auteur
+	Duration (frames)	Duur (frames)

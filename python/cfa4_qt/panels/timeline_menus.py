@@ -19,6 +19,7 @@ from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import QMenu, QWidget
 
 from ..i18n import N_, tr
+from .marker_dialog import add_custom_color_actions, edit_marker
 
 # egui's CLIP_MENU: groups of (label, command), a separator between groups
 CLIP_MENU: tuple[tuple[tuple[str, str], ...], ...] = (
@@ -61,6 +62,8 @@ CLIP_MENU: tuple[tuple[tuple[str, str], ...], ...] = (
 
 class MenuHost(Protocol):
     def command_enabled(self, cid: str) -> bool: ...
+
+    sequence: dict[str, Any] | None
 
     def run_menu_command(self, cid: str, params: dict[str, Any]) -> None: ...
 
@@ -116,6 +119,14 @@ def clip_menu(
                     a = sub.addAction(swatch(color), tr(title))
                     a.setObjectName(f"timeline.clipMenu.label.{title}")
                     a.triggered.connect(lambda _c=False, t=title: host.run_menu_command("edit.label", {"label": t}))
+                add_custom_color_actions(
+                    sub,
+                    "timeline.clipMenu.label",
+                    host.sequence,
+                    None,
+                    lambda v: host.run_menu_command("edit.label", {"label": v}),
+                    host.run_menu_command,
+                )
                 continue
             if cid == "clip.multicam":
                 multicam_menu(menu, host, picked)
@@ -226,6 +237,9 @@ def marker_menu(parent: QWidget, host: MenuHost, marker: dict[str, Any]) -> QMen
 
     menu = QMenu(parent)
     menu.setObjectName("timeline.markerMenu")
+    a = menu.addAction(tr("Edit Marker…"))
+    a.setObjectName("timeline.markerMenu.edit")
+    a.triggered.connect(lambda _c=False: edit_marker(parent, host.sequence, marker, host.run_menu_command))
     sub = menu.addMenu(tr("Label"))
     sub.setObjectName("timeline.markerMenu.label")
     for name in LABELS:
@@ -236,6 +250,14 @@ def marker_menu(parent: QWidget, host: MenuHost, marker: dict[str, Any]) -> QMen
         a.triggered.connect(
             lambda _c=False, n=name: host.run_menu_command("markers.edit", {"target": "program", "marker": marker.get("id"), "color": n})
         )
+    add_custom_color_actions(
+        sub,
+        "timeline.markerMenu.color",
+        host.sequence,
+        marker.get("color"),
+        lambda v: host.run_menu_command("markers.edit", {"target": "program", "marker": marker.get("id"), "color": v}),
+        host.run_menu_command,
+    )
     menu.addSeparator()
     for label, cid in ((N_("Clear Selected Marker"), "markers.clearCurrent"), (N_("Clear Markers"), "markers.clearAll")):
         a = menu.addAction(tr(label))

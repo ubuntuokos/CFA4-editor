@@ -100,6 +100,7 @@ pub mod objects_track;
 mod opatom;
 mod pack;
 mod palette;
+pub use palette::saved_colors;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;

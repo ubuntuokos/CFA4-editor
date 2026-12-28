@@ -1071,7 +1071,8 @@ class TimelineCanvas(QWidget):
                         if r.right() < z(HEADER_W) or r.left() > self.width():
                             continue
                         base = QColor(
-                            LABEL_COLORS.get(
+                            clip.get("customLabelColor")
+                            or LABEL_COLORS.get(
                                 str(clip.get("label") or "").lower(), content.CLIP_VIDEO if row.kind == "video" else content.CLIP_AUDIO
                             )
                         )

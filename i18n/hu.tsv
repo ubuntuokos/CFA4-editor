@@ -7118,3 +7118,17 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Slip: {offset} frames	Belső csúsztatás: {offset} képkocka
 	at the media limit	a média határán
 	Full Screen Program Monitor	Programmonitor teljes képernyőn
+	Edit Marker…	Jelölő szerkesztése…
+	Edit Marker	Jelölő szerkesztése
+	Edit Markers	Jelölők szerkesztése
+	Delete Markers	Jelölők törlése
+	Add Custom Color	Egyéni szín hozzáadása
+	Edit Custom Color	Egyéni szín szerkesztése
+	Remove Custom Color	Egyéni szín eltávolítása
+	Web Link	Webhivatkozás
+	Flash Cue Point	Flash jelzőpont
+	Custom Color…	Egyéni szín…
+	Remove Saved Color	Mentett szín eltávolítása
+	Save color to project	Szín mentése a projektbe
+	Author	Szerző
+	Duration (frames)	Időtartam (képkocka)

@@ -9996,10 +9996,10 @@ def test_real_engine_timeline_marker_menu_as_egui(app, tmp_path: Path):
         assert menu.objectName() == "timeline.markerMenu"
         assert canvas.playhead == t
         names = [a.objectName() or (a.menu().objectName() if a.menu() else "") for a in menu.actions() if not a.isSeparator()]
-        assert names == ["timeline.markerMenu.label", "timeline.markerMenu.markers.clearCurrent", "timeline.markerMenu.markers.clearAll"], names
+        assert names == ["timeline.markerMenu.edit", "timeline.markerMenu.label", "timeline.markerMenu.markers.clearCurrent", "timeline.markerMenu.markers.clearAll"], names
         sub = next(a.menu() for a in menu.actions() if a.menu())
         colors = {a.objectName(): a for a in sub.actions()}
-        assert list(colors) == [f"timeline.markerMenu.color.{n}" for n in LABELS]
+        assert [k for k in colors if k] == [f"timeline.markerMenu.color.{n}" for n in LABELS] + ["timeline.markerMenu.color.custom"]
         assert colors["timeline.markerMenu.color.Blue"].isChecked()
         colors["timeline.markerMenu.color.Mango"].trigger()
         menu.close()

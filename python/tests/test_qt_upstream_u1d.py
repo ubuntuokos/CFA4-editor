@@ -423,3 +423,67 @@ def test_export_preview_transport_plays_and_scrubs_the_range(app: Any) -> None: 
     assert t.position() == 0
     t.set_range(0, 0, frame, False, 0)
     assert t.position() is None and not t.isEnabled()
+
+
+def test_marker_dialog_reports_only_what_changed(app: Any) -> None:  # noqa: F811
+    from cfa4_qt.panels.marker_dialog import MarkerDialog, color_of, commands_for, web_url
+
+    second = 254_016_000_000
+    sequence = {"settings": {"frame_rate": {"num": 25, "den": 1}}, "customColors": [{"color": "#112233", "name": "Deep"}]}
+    marker = {"id": 7, "name": "A", "comment": "", "kind": "Comment", "color": "#ABCDEF", "duration": second, "author": "", "url": ""}
+    d = MarkerDialog(marker, sequence)
+    try:
+        assert commands_for(d, 1) == []
+        assert d.color.currentData() == "#ABCDEF" and d.color.findData("#112233") >= 0
+        d.name.setText("B")
+        d.url.setText(" https://example.org/x ")
+        d.set_color("#112233")
+        d.save_color.setChecked(True)
+        owner = {"target": "program", "marker": 7}
+        assert commands_for(d, 1) == [
+            ("markers.edit", {**owner, "name": "B", "url": "https://example.org/x", "color": "#112233"}),
+            ("colors.addCustom", {"color": "#112233"}),
+        ]
+        assert commands_for(d, 0) == [] and commands_for(d, MarkerDialog.DELETE) == [("markers.delete", owner)]
+    finally:
+        d.close()
+    for bad in ("", "file:///etc/passwd", "javascript:alert(1)", "https://u:p@example.org", "http://", "https://a b", "https://[x"):
+        assert web_url(bad) is None, bad
+    assert color_of("#010203").name() == "#010203" and color_of("Teal").name() != color_of("Rose").name()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_custom_marker_and_clip_colors(app: Any, tmp_path: Path) -> None:  # noqa: F811
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+
+    def seq() -> dict[str, Any]:
+        return win.sequence or {}
+
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        win.execute("markers.add", {"target": "program", "name": "Mine", "color": "#336699", "author": "Ann"})
+        assert wait_until(app, lambda: any(m.get("color") == "#336699" for m in seq().get("markers") or []), 30_000)
+        marker = next(m for m in seq()["markers"] if m["color"] == "#336699")
+        # a chip for the exact colour, which hides that marker only
+        assert wait_until(app, lambda: "#336699" in win.markers.extra, 10_000)
+        win.markers.extra["#336699"].click()
+        assert wait_until(app, lambda: all(m["id"] != marker["id"] for m in win.markers.list.markers), 30_000)
+        assert "#336699" in win.markers.extra
+        clip = seq()["video"][0]["items"][0]["clip"]
+        win.execute("edit.label", {"label": "#AA1100", "clips": [clip], "saveColor": True})
+        assert wait_until(app, lambda: seq()["video"][0]["items"][0].get("customLabelColor") == "#AA1100", 30_000)
+        assert seq()["customColors"] == [{"color": "#AA1100", "name": ""}]
+        win.execute("colors.removeCustom", {"color": "#AA1100"})
+        assert wait_until(app, lambda: seq()["customColors"] == [], 30_000)
+        assert seq()["video"][0]["items"][0]["customLabelColor"] == "#AA1100"  # the clip keeps its colour
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()

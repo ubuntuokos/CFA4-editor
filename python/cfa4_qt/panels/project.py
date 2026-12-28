@@ -83,6 +83,7 @@ from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from .media_browser import FILES_MIME, dropped_files
 from .monitor_view import SOURCE_MIME
+from .marker_dialog import add_custom_color_actions
 from .timeline import ITEM_MIME, LABEL_COLORS
 from .timeline_media import TimelineMedia
 
@@ -2731,6 +2732,14 @@ class ProjectPanel(QWidget):
             a = labels.addAction(kind_icon("bin", QColor(color), 12), tr(title))
             a.setObjectName(f"project.itemMenu.label.{title}")
             a.triggered.connect(select_then("edit.label", {"label": title}))
+        add_custom_color_actions(
+            labels,
+            "project.itemMenu.label",
+            view.data,
+            row.get("label"),
+            lambda v: select_then("edit.label", {"label": v})(),
+            lambda cid, params: self.command.emit(cid, params),
+        )
         add("file.reveal", N_("Reveal in Finder"), lambda: self.command.emit("file.reveal", {"items": [item]}), bool(row.get("file")))
         if row.get("file") and row.get("media"):
             m.addSeparator()
