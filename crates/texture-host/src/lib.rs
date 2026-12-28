@@ -267,6 +267,17 @@ struct Run {
     stderr: String,
 }
 
+/// What a worker command printed and how it ended (for workers other than `ktx`, see [`Worker::run_tool`]).
+#[derive(Debug, Clone)]
+pub struct ToolRun {
+    /// Exit code (a worker killed by a signal is an [`Error::WorkerDied`] instead).
+    pub code: i32,
+    /// At most [`MAX_STREAM`] bytes of standard output.
+    pub stdout: String,
+    /// At most [`MAX_STREAM`] bytes of standard error.
+    pub stderr: String,
+}
+
 impl Worker {
     /// A worker at an explicit path, **not confined** (tests and trusted input only).
     #[must_use]
@@ -281,7 +292,16 @@ impl Worker {
     /// # Errors
     /// [`Error::Unavailable`] when the worker or the launcher is missing.
     pub fn discover() -> Result<Self, Error> {
-        let exe = std::env::var_os(WORKER_ENV).map_or_else(|| PathBuf::from(INSTALLED_WORKER), PathBuf::from);
+        Self::discover_named(WORKER_ENV, INSTALLED_WORKER)
+    }
+
+    /// Like [`Self::discover`] for another worker program: its path comes from the environment variable `env`, else
+    /// from `installed` (the NNTC encoder uses `CFA4_NNTC`). The confining launcher is the same.
+    ///
+    /// # Errors
+    /// [`Error::Unavailable`] when the worker or the launcher is missing.
+    pub fn discover_named(env: &str, installed: &str) -> Result<Self, Error> {
+        let exe = std::env::var_os(env).map_or_else(|| PathBuf::from(installed), PathBuf::from);
         if !exe.is_file() {
             return Err(Error::Unavailable);
         }
@@ -387,6 +407,17 @@ impl Worker {
         }
         let text = format!("{}{}", run.stdout, run.stderr);
         text.lines().map(str::trim).find(|l| !l.is_empty()).map(cut).ok_or_else(|| Error::BadAnswer("no version line".into()))
+    }
+
+    /// Runs the worker with `args` in the staging directory under the same confinement, time, output and memory limits as
+    /// every `ktx` command: it reads `reads` (and its own directory) and writes only into `staging`. The caller checks the
+    /// exit code and every file the worker left; nothing is trusted.
+    ///
+    /// # Errors
+    /// Any [`Error`] except a non-zero exit code, which is reported in [`ToolRun::code`].
+    pub fn run_tool(&self, args: &[OsString], reads: &[&Path], staging: &Staging) -> Result<ToolRun, Error> {
+        let run = self.run(args, reads, staging)?;
+        Ok(ToolRun { code: run.code, stdout: run.stdout, stderr: run.stderr })
     }
 
     fn produce(&self, input: &Path, staging: &Staging, out_name: &str, mut args: Vec<OsString>) -> Result<Artifact, Error> {

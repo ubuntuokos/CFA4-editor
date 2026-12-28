@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap, QPolygonF
+from PySide6.QtGui import QColor, QHideEvent, QIcon, QPainter, QPixmap, QPolygonF, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import (
     QComboBox,
     QHBoxLayout,
@@ -139,7 +139,7 @@ class EventsPanel(QWidget):
         self.filter.setObjectName("events.filter")
         for lv in LEVELS:
             self.filter.addItem(tr(FILTER_LABELS[lv]), lv)
-        self.filter.setMinimumWidth(150)
+        self.filter.setMinimumWidth(scale.px(150))
         self.filter.activated.connect(lambda i: self.set_level(self.filter.itemData(i)))
         bar.addWidget(self.filter)
         self.counts: dict[str, QLabel] = {}
@@ -174,14 +174,14 @@ class EventsPanel(QWidget):
         self.details.setObjectName("events.details")
         self.details.setWordWrap(True)
         self.details.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.details.setMinimumHeight(60)
+        self.details.setMinimumHeight(scale.px(60))
         self.details.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         self.details.setStyleSheet("padding: 4px 6px;")
         self.details.hide()
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
-        layout.setSpacing(4)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
+        layout.setSpacing(scale.px(4))
         layout.addLayout(bar)
         layout.addWidget(self.list, 1)
         layout.addWidget(self.empty)
@@ -247,7 +247,7 @@ class EventsPanel(QWidget):
         are). An entry the engine's log matched is retired for good: the engine's entry counts it
         from then on, also after a repeat moves that entry's time on."""
         seen = {(e.source, e.message): e.time_ms for e in self.engine_entries}
-        said = {}  # a toast is matched on its text (the engine logs it under its own source)
+        said: dict[str, int] = {}  # a toast is matched on its text (the engine logs it under its own source)
         for e in self.engine_entries:
             said[e.message] = max(said.get(e.message, 0), e.time_ms)
         out, matched = [], set()
@@ -316,13 +316,13 @@ class EventsPanel(QWidget):
             self.engine.execute("events.clear", {}, on_reply=lambda _r, _b: self.refresh(), on_error=lambda _m: self.refresh())
 
     # ----- view -----
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self._ago.start()
         self._rebuild()
         self.refresh()
 
-    def hideEvent(self, e) -> None:
+    def hideEvent(self, e: QHideEvent) -> None:
         super().hideEvent(e)
         self._ago.stop()
 
@@ -364,7 +364,7 @@ class EventsPanel(QWidget):
             self.details.clear()
             self.details.hide()
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         w = self.list.viewport().width() - self.list.columnWidth(1)
         self.list.setColumnWidth(0, max(80, w))

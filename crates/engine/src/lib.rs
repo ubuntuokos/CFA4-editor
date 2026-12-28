@@ -24,6 +24,9 @@ pub mod autosave;
 pub mod background;
 pub mod beat_markers;
 pub mod calibration_noise;
+pub mod camera;
+pub mod camera_hw;
+pub mod camera_profiles;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
@@ -38,6 +41,7 @@ pub mod control_surfaces;
 mod copy_commands;
 pub mod creative_workflow;
 pub mod credits;
+pub mod dcp_drive;
 pub mod dcp_export;
 pub mod dcp_import;
 pub mod dcp_package;
@@ -65,7 +69,12 @@ pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_merge;
+mod hfr_timecode;
+mod mxf_labels;
+pub mod particle_emitter;
+mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
+pub mod grade_exchange;
 mod graphic_frames;
 pub mod graphic_templates;
 pub mod graphics;
@@ -132,6 +141,7 @@ pub mod render_job;
 mod route_cmd;
 pub mod scene3d;
 pub mod scene3d_core;
+mod scene3d_validate;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
@@ -169,11 +179,13 @@ pub mod surface_runtime;
 pub mod sync;
 pub mod tacks;
 pub mod task_host;
+pub mod text_extrude;
 pub mod timecode_sync;
 pub mod timeline_adapter;
 pub mod track_apply;
 pub mod transcript;
 pub mod trim;
+mod user_luts;
 pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
@@ -208,6 +220,21 @@ pub trait DisplayRenderer {
         opts: cfa4_render::RenderOptions,
         sources: &dyn cfa4_render::SourceProvider,
     ) -> Option<(usize, usize, Vec<u8>, bool)>;
+}
+
+/// [`Session::try_render_program_assist`]'s frame.
+pub struct AssistFrame {
+    pub w: usize,
+    pub h: usize,
+    pub px: Vec<u8>,
+    pub offline: Vec<media_pool::OfflineMedia>,
+    pub on_gpu: bool,
+    /// The unit the thresholds were read in: "ire" or "nits".
+    pub unit: &'static str,
+    /// The false-colour scale, when false colour is on.
+    pub legend: Vec<cfa4_render::assist::Zone>,
+    /// A monitoring LUT was asked for and is not there (removed from the project).
+    pub lut_missing: bool,
 }
 
 /// The OS temp folder; `/tmp` on wasm32, where `std::env::temp_dir()` panics ("no filesystem on
@@ -316,6 +343,15 @@ pub type Result<T> = std::result::Result<T, EngineError>;
 /// Host services (file access, clipboard…) injected by the frontend.
 pub trait Services: Send + Sync {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>>;
+    /// Read a whole file, refusing one over `max` bytes. Hosts that can read natively override
+    /// this so an oversize file is refused before its bytes fill memory.
+    fn read_file_bounded(&self, path: &str, max: u64) -> std::io::Result<Vec<u8>> {
+        let bytes = self.read_file(path)?;
+        if bytes.len() as u64 > max {
+            return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, format!("{path}: {} bytes is over the {max} byte limit", bytes.len())));
+        }
+        Ok(bytes)
+    }
     fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()>;
     /// Publish a complete new file only when the final path is unoccupied. Publication must
     /// reject a concurrent collision; a prior existence check alone is insufficient.
@@ -377,6 +413,9 @@ pub struct FsServices;
 impl Services for FsServices {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>> {
         std::fs::read(path)
+    }
+    fn read_file_bounded(&self, path: &str, max: u64) -> std::io::Result<Vec<u8>> {
+        cfa4_media::reader::read_regular_file_bounded(std::path::Path::new(path), max)
     }
     fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()> {
         // Atomic + durable: temp file in the same directory, fsync, rename, fsync the directory.
@@ -786,6 +825,12 @@ pub struct Session {
     /// Speech recogniser for `transcript.generate` (None = the Whisper model named by the command,
     /// feature `whisper`). Hosts and tests install one here.
     pub transcriber: Option<Arc<dyn cfa4_speech::Transcriber>>,
+    /// Camera hardware backend for `devices.camera.*` (None: the commands say it is not available).
+    pub camera_host: Option<Arc<dyn camera_hw::CameraHost>>,
+    /// The camera profile file (`devices.camera.profile.*`; None: profiles are not available).
+    pub camera_profiles_path: Option<std::path::PathBuf>,
+    /// Cameras `devices.camera.profile.restore` has already seen (memory only).
+    pub camera_seen: std::collections::BTreeSet<String>,
     /// The Events panel log: failed commands, job results, auto-save errors, messages.
     pub log: panels::EventLog,
     /// Media Browser navigation (directory, back / forward history, selected files).
@@ -918,6 +963,9 @@ impl Session {
             dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
+            camera_host: None,
+            camera_profiles_path: None,
+            camera_seen: Default::default(),
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
@@ -1728,6 +1776,51 @@ impl Session {
         Ok((w, h, px, provider.offline_used(), false))
     }
 
+    /// The monitor's frame with its assist views (monitoring LUT, false colour, zebra, gamut
+    /// warning; [`cfa4_render::assist`]). These are view parameters of this frame only: nothing is
+    /// stored, and export, previews and scopes never see them. `keep_alpha` leaves the picture's
+    /// alpha in the fourth byte.
+    pub fn try_render_program_assist(
+        &self,
+        scale: f32,
+        t: Tick,
+        assist: &cfa4_render::assist::Assist,
+        keep_alpha: bool,
+        display: Option<&mut dyn DisplayRenderer>,
+    ) -> Result<AssistFrame> {
+        assist.check().map_err(EngineError::Other)?;
+        let seq = self.renderable_sequence(scale)?;
+        let sequence = self.project.sequence(seq).ok_or(EngineError::NoSequence)?;
+        let pipe = sequence.settings.color;
+        let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
+        let lut_missing = !assist.lut.is_empty() && lut.is_none();
+        let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
+            // the ordinary monitor frame (GPU or CPU), marked afterwards
+            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, display)?;
+            cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            (w, h, px, offline, on_gpu)
+        } else {
+            let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
+            let t = self.sequence_rate().snap(t.max(Tick::ZERO));
+            let opts = cfa4_render::RenderOptions { scale, captions: true, working_output: true, ..Default::default() };
+            let img = cfa4_render::render_sequence(&self.project, seq, t, opts, &provider);
+            let px = cfa4_render::assist::apply_linear(assist, lut.as_deref(), &pipe, &img, keep_alpha);
+            (img.w, img.h, px, provider.offline_used(), false)
+        };
+        let (w, h, px, offline, on_gpu) = frame;
+        let levels = assist.levels(&pipe);
+        Ok(AssistFrame {
+            w,
+            h,
+            px,
+            offline,
+            on_gpu,
+            unit: if pipe.working.is_hdr() { "nits" } else { "ire" },
+            legend: if assist.false_color { cfa4_render::assist::legend(&levels) } else { Vec::new() },
+            lut_missing,
+        })
+    }
+
     fn render_program_with(&self, scale: f32, t: Tick, provider: &dyn cfa4_render::SourceProvider) -> Result<cfa4_render::Image> {
         let seq = self.renderable_sequence(scale)?;
         let t = self.sequence_rate().snap(t.max(Tick::ZERO));
@@ -1850,6 +1943,8 @@ mod calibration_noise_tests;
 #[cfg(test)]
 mod camera_proxies_tests;
 #[cfg(test)]
+mod camera_tests;
+#[cfg(test)]
 mod captions_titles_tests;
 #[cfg(test)]
 mod clip_ops_tests;
@@ -1953,6 +2048,8 @@ mod otio_size_tests;
 mod panels_tests;
 #[cfg(test)]
 mod par_tests;
+#[cfg(test)]
+mod particle_emitter_tests;
 #[cfg(test)]
 mod paste_media_tests;
 #[cfg(test)]

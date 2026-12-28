@@ -43,6 +43,8 @@ pub mod nvenc;
 pub mod peer_sharing;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
 pub mod routes;
+// camera identity, modes and controls (CFA4-PRO-CAMERA-SYSTEM-001)
+pub mod v4l2;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub mod vaapi;
 

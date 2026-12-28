@@ -44,7 +44,7 @@ impl Camera {
         ok.then_some(Camera { focal, cx: width / 2.0, cy: height / 2.0 })
     }
 
-    fn ray(&self, p: Vec2) -> [f64; 3] {
+    pub(crate) fn ray(&self, p: Vec2) -> [f64; 3] {
         [(p.x - self.cx) / self.focal, (p.y - self.cy) / self.focal, 1.0]
     }
 
@@ -85,7 +85,7 @@ const MAX_ITERS: usize = 400;
 /// Fewest inliers a pose may rest on.
 const MIN_INLIERS: usize = 8;
 
-type M3 = [[f64; 3]; 3];
+pub(crate) type M3 = [[f64; 3]; 3];
 
 // ------------------------------------------------------------------ polynomials in x, y, z
 
@@ -416,7 +416,7 @@ fn null_vector(a: &[[f64; 10]; 10], lambda: f64) -> Option<[f64; 10]> {
 
 // ------------------------------------------------------------------ geometry helpers
 
-fn mat_vec(e: &M3, v: [f64; 3]) -> [f64; 3] {
+pub(crate) fn mat_vec(e: &M3, v: [f64; 3]) -> [f64; 3] {
     [0, 1, 2].map(|r| e[r][0] * v[0] + e[r][1] * v[1] + e[r][2] * v[2])
 }
 
@@ -424,7 +424,7 @@ fn mat_t_vec(e: &M3, v: [f64; 3]) -> [f64; 3] {
     [0, 1, 2].map(|c| e[0][c] * v[0] + e[1][c] * v[1] + e[2][c] * v[2])
 }
 
-fn mat_mul(a: &M3, b: &M3) -> M3 {
+pub(crate) fn mat_mul(a: &M3, b: &M3) -> M3 {
     let mut r = [[0.0; 3]; 3];
     for (i, row) in r.iter_mut().enumerate() {
         for (j, v) in row.iter_mut().enumerate() {
@@ -434,19 +434,19 @@ fn mat_mul(a: &M3, b: &M3) -> M3 {
     r
 }
 
-fn transpose(a: &M3) -> M3 {
+pub(crate) fn transpose(a: &M3) -> M3 {
     [[a[0][0], a[1][0], a[2][0]], [a[0][1], a[1][1], a[2][1]], [a[0][2], a[1][2], a[2][2]]]
 }
 
-fn cross(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
+pub(crate) fn cross(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
     [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 }
 
-fn dot(a: [f64; 3], b: [f64; 3]) -> f64 {
+pub(crate) fn dot(a: [f64; 3], b: [f64; 3]) -> f64 {
     a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 }
 
-fn unit3(v: [f64; 3]) -> Option<[f64; 3]> {
+pub(crate) fn unit3(v: [f64; 3]) -> Option<[f64; 3]> {
     let n = dot(v, v).sqrt();
     (n.is_finite() && n > 1e-12).then(|| [v[0] / n, v[1] / n, v[2] / n])
 }
@@ -489,7 +489,7 @@ fn decompose(e: &M3) -> Vec<(M3, [f64; 3])> {
 }
 
 /// Depths of a point along both cameras' rays for the pose `(R, t)`; `None` if the rays are parallel.
-fn depths(r: &M3, t: [f64; 3], p1: [f64; 3], p2: [f64; 3]) -> Option<(f64, f64)> {
+pub(crate) fn depths(r: &M3, t: [f64; 3], p1: [f64; 3], p2: [f64; 3]) -> Option<(f64, f64)> {
     // λ1·R·p1 + t = λ2·p2 → least squares in (λ1, λ2)
     let a = mat_vec(r, p1);
     let (aa, ab, bb) = (dot(a, a), dot(a, p2), dot(p2, p2));
@@ -504,7 +504,7 @@ fn depths(r: &M3, t: [f64; 3], p1: [f64; 3], p2: [f64; 3]) -> Option<(f64, f64)>
     Some((l1, l2))
 }
 
-fn det3(m: &M3) -> f64 {
+pub(crate) fn det3(m: &M3) -> f64 {
     dot(m[0], cross(m[1], m[2]))
 }
 

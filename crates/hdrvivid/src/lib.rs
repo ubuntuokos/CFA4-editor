@@ -616,5 +616,6 @@ fn version_of(oriented: u16) -> Option<u8> {
     }
 }
 
+pub mod apply;
 pub mod embed;
 pub mod tonemap;

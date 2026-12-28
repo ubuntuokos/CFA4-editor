@@ -18,6 +18,7 @@ from PySide6.QtWidgets import QComboBox, QFormLayout, QGroupBox, QLabel, QSizePo
 from .. import export_summary
 from ..design import content
 from ..i18n import N_, decimal, fmt, tr
+from ..design import scale
 
 SCALINGS = (("scaleToFit", N_("Scale To Fit")), ("scaleToFill", N_("Scale To Fill")), ("stretchToFill", N_("Stretch To Fill")))
 
@@ -47,7 +48,7 @@ class PreviewView(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("export.preview")
-        self.setMinimumHeight(160)
+        self.setMinimumHeight(scale.px(160))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.image: QImage | None = None
         self.source = (0, 0)  # the sequence frame's size

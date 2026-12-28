@@ -106,6 +106,8 @@ modules:
       - mkdir -p /app/share/icons /app/share/doc && cp -R share/icons/hicolor /app/share/icons/ && cp -R share/doc/cfa4 /app/share/doc/
       # the mpv playback shaders with their README (CFA4-SHADERS-001 Z1)
       - mkdir -p /app/share/cfa4 && cp -R share/cfa4/mpv-shaders /app/share/cfa4/
+      # the built-in control-surface profiles, as in package.sh (CFA4-CONTROL-SURFACE-001 F2-B2)
+      - cp -R share/cfa4/control-surfaces /app/share/cfa4/
       # CFA4's FFmpeg (ADR 0005 step 4) with the libraries it loads that the runtime lacks and
       # their licences: the binaries find it in ../lib/cfa4/ffmpeg-VERSION ($ORIGIN RUNPATH; the
       # tarball carries exactly one, the version of packaging/ffmpeg-version.env: flatpak-bundle.sh

@@ -215,6 +215,31 @@ fn export_captions(project: &Project, seq: ItemId, settings: &ExportSettings, ra
     Some(doc)
 }
 
+/// The language versions of a DCP's subtitles (ISDCF-13): for each of
+/// `ExportSettings::dcp_extra_subtitle_languages` the cues of the enabled caption track of `seq`
+/// with that language (RFC 5646, compared without case), apart from the first track, which is the
+/// primary subtitles, timed from the first exported frame. A language no track has is an error.
+fn dcp_language_versions(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Result<Vec<(String, cfa4_captions::Document)>> {
+    if settings.format != Format::Dcp || !settings.dcp_subtitles {
+        return Ok(Vec::new());
+    }
+    let languages = crate::dcp_extra_subtitle_languages(settings).unwrap_or_default();
+    let Some(q) = project.sequence(seq) else { return Ok(Vec::new()) };
+    let mut out = Vec::with_capacity(languages.len());
+    for language in languages {
+        let track = q.caption_tracks.iter().skip(1).find(|t| t.enabled && t.language.trim().eq_ignore_ascii_case(language)).ok_or_else(|| {
+            ExportError::Unsupported(format!("DCP subtitle language {language}: the sequence has no further enabled caption track with that language"))
+        })?;
+        let mut doc = cfa4_captions::document_from_track(track, range.start);
+        doc.cues.retain_mut(|cue| {
+            cue.end = cue.end.min(range.duration);
+            cue.start < cue.end
+        });
+        out.push((language.to_string(), doc));
+    }
+    Ok(out)
+}
+
 /// The enabled caption tracks of `seq` that have cues inside `range`, timed from the first exported
 /// frame, as the subtitle renditions of an HLS export (`ExportSettings::hls_subtitles`). The text of
 /// CEA-608/708 and Teletext tracks goes over without its styling.
@@ -299,8 +324,12 @@ pub struct Exporter {
     chapters: Vec<cfa4_isobmff::Chapter>,
     /// MXF OP1a closed captions (ANC data) or DCP subtitles, timed from the first exported frame.
     captions: Option<cfa4_captions::Document>,
+    /// The DCP language versions' subtitles ([`dcp_language_versions`]).
+    extra_captions: Vec<(String, cfa4_captions::Document)>,
     /// DVD-Video subtitles ([`ExportSettings::dvd_subtitles`]), coded.
     dvd_subtitles: Vec<crate::dvd_subtitle::SubtitleUnit>,
+    /// Blu-ray subtitles ([`ExportSettings::bd_subtitles`]), the presentation graphics segments.
+    bd_subtitles: Vec<cfa4_bluray::pgs::Segment>,
     /// AS-11 programme parts of an MXF OP1a export from the sequence's segmentation markers
     /// ([`crate::export_as11_parts`]).
     as11_parts: Vec<(i64, i64)>,
@@ -483,11 +512,19 @@ impl Exporter {
             }
         }
         let captions = export_captions(&project, seq, &settings, range);
+        let extra_captions = dcp_language_versions(&project, seq, &settings, range)?;
         let as11_parts = crate::export_as11_parts(&project, seq, &settings, range, pipe.rate);
         // the DVD-Video subtitle units (the cue times are known up front)
         let dvd_subtitles = if settings.dvd_subtitles && settings.format == Format::Mpeg2 {
             let timing = crate::mpeg_out::dvd_picture(pipe.w, pipe.h, pipe.rate, settings.dvd_soft_pulldown())?;
             crate::dvd_subtitle::units(&project, seq, range, timing)?
+        } else {
+            Vec::new()
+        };
+        // the Blu-ray subtitle segments
+        let bd_subtitles = if settings.bd_subtitles && settings.format == Format::Mpeg2 {
+            let (format, rate) = crate::mpeg_out::bd_picture(pipe.w, pipe.h, pipe.rate, settings.field_order != crate::FieldOrder::Progressive)?;
+            crate::bd_subtitle::segments(&project, seq, range, pipe.w, pipe.h, format, rate)?
         } else {
             Vec::new()
         };
@@ -528,7 +565,9 @@ impl Exporter {
             project: project.clone(),
             chapters: export_chapters(&project, seq, &settings, range),
             captions,
+            extra_captions,
             dvd_subtitles,
+            bd_subtitles,
             as11_parts,
             vt: 0,
             at: None,
@@ -758,6 +797,7 @@ impl Exporter {
                 audio: self.audio.is_some(),
                 active: self.pipe.content_size(),
                 subtitles: self.captions.clone(),
+                extra_subtitles: self.extra_captions.clone(),
             })?);
             return Ok(());
         }
@@ -859,6 +899,7 @@ impl Exporter {
             let mux_rate = if bd.is_some() { (u64::from(peak) * 1000 + audio_bps) * 11 / 10 } else { crate::mpeg_out::mux_rate(peak, audio_bps) };
             let mut mpeg = MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?;
             mpeg.write_subtitles(&self.dvd_subtitles)?;
+            mpeg.write_bd_subtitles(&self.bd_subtitles)?;
             self.mpeg = Some(mpeg);
             return Ok(());
         }
