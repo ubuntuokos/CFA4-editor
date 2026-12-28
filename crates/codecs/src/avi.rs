@@ -313,13 +313,16 @@ impl AviSource {
     pub fn open_reader(name: &str, reader: cfa4_media::SharedReader) -> crate::Result<Self> {
         let bytes = crate::Src(reader);
         let file = cfa4_avi::open(&bytes).map_err(|e| CodecError::Container(e.to_string()))?;
+        // A video stream that declares frames but whose chunks a damaged file lost is still the
+        // file's video: its frames say so, rather than the file passing for audio only.
         // type-1 DV ('iavs'): one interleaved stream of whole DIF frames, video and audio together
         let is_iavs = |s: &cfa4_avi::Stream| s.kind == StreamKind::Other(*b"iavs") && !s.chunks.is_empty();
         let vstream = file
             .streams
             .iter()
-            .position(|s| s.kind == StreamKind::Video && s.video.is_some() && !s.chunks.is_empty())
+            .position(|s| s.kind == StreamKind::Video && s.video.is_some() && (!s.chunks.is_empty() || s.length > 0))
             .or_else(|| file.streams.iter().position(is_iavs));
+        let pictures = vstream.and_then(|i| file.streams.get(i)).is_some_and(|s| !s.chunks.is_empty());
         let astreams: Vec<usize> = file
             .streams
             .iter()
@@ -328,7 +331,7 @@ impl AviSource {
             .map(|(i, _)| i)
             .take(cfa4_media::MAX_AUDIO_STREAMS)
             .collect();
-        if vstream.is_none() && astreams.is_empty() {
+        if !pictures && astreams.is_empty() {
             return Err(CodecError::Unsupported("no playable streams".into()));
         }
         // video: frame slots, pictures and key frames
@@ -743,6 +746,9 @@ impl MediaSource for AviSource {
 
     fn video_frame(&self, req: FrameRequest) -> Result<Arc<VideoFrame>, MediaError> {
         let s = self.vstream.ok_or(MediaError::NoStream("video"))?;
+        if self.vframes.is_empty() {
+            return Err(MediaError::Decode("the video stream's frames are missing (a damaged file)".into()));
+        }
         let t = req.time.max(Tick::ZERO);
         let slot = |t: Tick| self.rate.frame_at(t);
         let late = cfa4_media::cancel::catch_up().map(|m| slot(t - m));

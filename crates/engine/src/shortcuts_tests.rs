@@ -266,6 +266,29 @@ fn custom_presets_persist_export_and_import() {
     s.execute("shortcuts.deletePreset", json!({"name": "My Keys"})).unwrap();
     assert!(s.execute("shortcuts.deletePreset", json!({"name": "CFA4 Default"})).is_err());
     assert_eq!(s.execute("shortcuts.presets", json!({})).unwrap()["custom"], json!(["Older File"]));
+    // #2489: a built-in set exported and imported again is listed, under a name of its own
+    s.execute("shortcuts.loadPreset", json!({"name": "CFA4 Default"})).unwrap();
+    let again = dir.join("CFA4 Default.json");
+    s.execute("shortcuts.export", json!({"path": again.to_string_lossy()})).unwrap();
+    let r = s.execute("shortcuts.import", json!({"path": again.to_string_lossy()})).unwrap();
+    assert_eq!(r["name"], json!("CFA4 Default (Imported)"));
+    let presets = s.execute("shortcuts.presets", json!({})).unwrap();
+    assert_eq!(presets["active"], json!("CFA4 Default (Imported)"));
+    assert!(presets["custom"].as_array().unwrap().contains(&json!("CFA4 Default (Imported)")), "{presets}");
+    // under another file name it keeps the set's name, not the file's (#2705 review)
+    s.execute("shortcuts.loadPreset", json!({"name": "CFA4 Default"})).unwrap();
+    let renamed = dir.join("export.json");
+    s.execute("shortcuts.export", json!({"path": renamed.to_string_lossy()})).unwrap();
+    assert_eq!(s.execute("shortcuts.import", json!({"path": renamed.to_string_lossy()})).unwrap()["name"], json!("CFA4 Default (Imported)"));
+    // a file past the size limit is refused, not read whole
+    let big = dir.join("big.json");
+    std::fs::write(&big, vec![b' '; (8 << 20) + 16]).unwrap();
+    assert!(s.execute("shortcuts.import", json!({"path": big.to_string_lossy()})).unwrap_err().to_string().contains("too large"));
+    // Premiere's own files say why they can't be read
+    let kys = dir.join("Mine.kys");
+    std::fs::write(&kys, b"<?xml version=\"1.0\"?><shortcuts/>").unwrap();
+    let e = s.execute("shortcuts.import", json!({"path": kys.to_string_lossy()})).unwrap_err().to_string();
+    assert!(e.contains(".kys") && e.contains("Premiere Pro Compatible"), "{e}");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
