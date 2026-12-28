@@ -108,6 +108,7 @@ pub mod objects;
 pub mod objects_track;
 mod opatom;
 mod pack;
+pub mod paint;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;

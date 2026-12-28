@@ -7071,3 +7071,9 @@ export.summary	Low	төмен
 	Ignored bend (degrees):	Ескерілмейтін бүгілу (градус):
 	Bone roles:	Сүйек рөлдері:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Қорғалған көрініс арақатынастары
+	Paint	Бояу
+	Add Paint Stroke	Қылқалам жағысын қосу
+	Remove Paint Stroke	Қылқалам жағысын жою
+	Change Paint Stroke	Қылқалам жағысын өзгерту
+	Clear Paint Strokes	Қылқалам жағыстарын тазалау
+	List Paint Strokes	Қылқалам жағыстарының тізімі

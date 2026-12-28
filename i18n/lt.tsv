@@ -7072,3 +7072,9 @@ export.summary	Low	žema
 	Ignored bend (degrees):	Nepaisomas sulenkimas (laipsniais):
 	Bone roles:	Kaulų vaidmenys:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Apsaugoti vaizdo formatai
+	Paint	Piešimas
+	Add Paint Stroke	Pridėti teptuko potėpį
+	Remove Paint Stroke	Pašalinti teptuko potėpį
+	Change Paint Stroke	Keisti teptuko potėpį
+	Clear Paint Strokes	Išvalyti teptuko potėpius
+	List Paint Strokes	Išvardyti teptuko potėpius

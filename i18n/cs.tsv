@@ -7069,3 +7069,9 @@ export.summary	Low	nízká
 	Ignored bend (degrees):	Přehlížené ohnutí (stupně):
 	Bone roles:	Role kostí:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Chráněné poměry stran
+	Paint	Malování
+	Add Paint Stroke	Přidat tah štětcem
+	Remove Paint Stroke	Odebrat tah štětcem
+	Change Paint Stroke	Změnit tah štětcem
+	Clear Paint Strokes	Vymazat tahy štětcem
+	List Paint Strokes	Vypsat tahy štětcem

@@ -7070,3 +7070,9 @@ export.summary	Low	düşük
 	Ignored bend (degrees):	Yok sayılan bükülme (derece):
 	Bone roles:	Kemik rolleri:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Korunan En Boy Oranları
+	Paint	Boyama
+	Add Paint Stroke	Boya darbesi ekle
+	Remove Paint Stroke	Boya darbesini kaldır
+	Change Paint Stroke	Boya darbesini değiştir
+	Clear Paint Strokes	Boya darbelerini temizle
+	List Paint Strokes	Boya darbelerini listele

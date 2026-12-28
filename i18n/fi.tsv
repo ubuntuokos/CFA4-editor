@@ -7071,3 +7071,9 @@ export.summary	Low	matala
 	Ignored bend (degrees):	Ohitettava taivutus (astetta):
 	Bone roles:	Luiden roolit:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Suojatut kuvasuhteet
+	Paint	Maalaus
+	Add Paint Stroke	Lisää siveltimenveto
+	Remove Paint Stroke	Poista siveltimenveto
+	Change Paint Stroke	Muuta siveltimenvetoa
+	Clear Paint Strokes	Tyhjennä siveltimenvedot
+	List Paint Strokes	Luettele siveltimenvedot

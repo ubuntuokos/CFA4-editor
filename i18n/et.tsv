@@ -7071,3 +7071,9 @@ export.summary	Low	madal
 	Ignored bend (degrees):	Eiratav painutus (kraadid):
 	Bone roles:	Luude rollid:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Kaitstud kuvasuhted
+	Paint	Maalimine
+	Add Paint Stroke	Lisa pintslitõmme
+	Remove Paint Stroke	Eemalda pintslitõmme
+	Change Paint Stroke	Muuda pintslitõmmet
+	Clear Paint Strokes	Kustuta pintslitõmbed
+	List Paint Strokes	Loetle pintslitõmbed

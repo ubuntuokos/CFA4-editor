@@ -7072,3 +7072,9 @@ export.summary	Low	დაბალი
 	Ignored bend (degrees):	უგულებელყოფილი მოხრა (გრადუსი):
 	Bone roles:	ძვლების როლები:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 დაცული ფარდობები
+	Paint	ხატვა
+	Add Paint Stroke	ფუნჯის მონასმის დამატება
+	Remove Paint Stroke	ფუნჯის მონასმის წაშლა
+	Change Paint Stroke	ფუნჯის მონასმის შეცვლა
+	Clear Paint Strokes	ფუნჯის მონასმების გასუფთავება
+	List Paint Strokes	ფუნჯის მონასმების სია

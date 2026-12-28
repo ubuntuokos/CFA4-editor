@@ -7335,3 +7335,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Ignored bend (degrees):	Figyelmen kívül hagyott hajlás (fok):
 	Bone roles:	Csontszerepek:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Védett képarányok
+	Paint	Festés
+	Add Paint Stroke	Ecsetvonás hozzáadása
+	Remove Paint Stroke	Ecsetvonás eltávolítása
+	Change Paint Stroke	Ecsetvonás módosítása
+	Clear Paint Strokes	Ecsetvonások törlése
+	List Paint Strokes	Ecsetvonások listája

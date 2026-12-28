@@ -7071,3 +7071,9 @@ export.summary	Low	χαμηλή
 	Ignored bend (degrees):	Κάμψη που αγνοείται (μοίρες):
 	Bone roles:	Ρόλοι οστών:
 	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Προστατευμένοι λόγοι διαστάσεων
+	Paint	Ζωγραφική
+	Add Paint Stroke	Προσθήκη πινελιάς
+	Remove Paint Stroke	Αφαίρεση πινελιάς
+	Change Paint Stroke	Αλλαγή πινελιάς
+	Clear Paint Strokes	Εκκαθάριση πινελιών
+	List Paint Strokes	Λίστα πινελιών
