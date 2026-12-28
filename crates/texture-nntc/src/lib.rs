@@ -17,12 +17,13 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod decode;
 pub mod layout;
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs::{self, File};
-use std::io::Read;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 use cfa4_texture_backend::{
@@ -209,6 +210,14 @@ fn check_files(dir: &Path) -> Result<Checked, BackendError> {
     Ok(Checked { layout: found, files })
 }
 
+/// Reads the three files in `dir` and decodes mip 0 on the CPU. The structure is checked first ([`check_files`]).
+fn decode_dir(dir: &Path) -> Result<decode::Decoded, BackendError> {
+    check_files(dir)?;
+    let desc = read_file(&dir.join(DESCRIPTOR), layout::MAX_DESCRIPTOR_BYTES)?;
+    let (l0, l1) = (read_file(&dir.join(LAT0), 1 << 30)?, read_file(&dir.join(LAT1), 1 << 30)?);
+    decode::decode_mip0(&desc, &l0, &l1).map_err(|m| if m.starts_with("unsupported") { unsupported(m) } else { tool_failed(m) })
+}
+
 fn remove_outputs(dir: &Path) {
     for name in [LAT0, LAT1, DESCRIPTOR] {
         let _ = fs::remove_file(dir.join(name));
@@ -320,13 +329,30 @@ impl CompressionBackend for NntcBackend {
         }
     }
 
-    /// The CPU reference decoder is P4-3; until then the payload is checked structurally only.
-    fn decode(&self, _request: &DecodeRequest) -> Result<(), BackendError> {
-        Err(unsupported("the CPU reference decoder is not implemented yet (plan 16.3, P4-3)"))
+    /// The CPU reference decoder (P4-3): decodes mip 0 of the payload beside `request.payload` and writes one binary PPM
+    /// (`nntc_decoded_t<N>.ppm`, 8-bit RGB) per output texture into the staging directory, never over an existing file.
+    fn decode(&self, request: &DecodeRequest) -> Result<(), BackendError> {
+        let dir = request.payload.parent().ok_or_else(|| invalid("the payload has no directory"))?;
+        let decoded = decode_dir(dir)?;
+        let staging = Staging::new(&request.staging_dir).map_err(host_error)?;
+        let mut written = Vec::new();
+        for (n, rgb) in decoded.textures.iter().enumerate() {
+            let path = staging.dir().join(format!("nntc_decoded_t{n}.ppm"));
+            let mut body = format!("P6\n{} {}\n255\n", decoded.width, decoded.height).into_bytes();
+            body.extend_from_slice(rgb);
+            if let Err(e) = File::create_new(&path).and_then(|mut f| f.write_all(&body)) {
+                for p in &written {
+                    let _ = fs::remove_file(p);
+                }
+                return Err(internal(format!("{}: {e}", path.display())));
+            }
+            written.push(path);
+        }
+        Ok(())
     }
 
     /// Checks the three payload files beside `payload` against the manifest (hashes) and re-reads the descriptor and both DDS
-    /// headers. `decodes` means the structure is sound; the pixel decode is P4-3.
+    /// headers, then decodes mip 0 (`decodes` is true only if the reference decoder accepts it).
     fn validate(&self, manifest: &Manifest, payload: &Path) -> Result<ValidationReport, BackendError> {
         let dir = payload.parent().ok_or_else(|| invalid("the payload has no directory"))?;
         let mut hash_ok = true;
@@ -341,8 +367,13 @@ impl CompressionBackend for NntcBackend {
                     notes.push("the decoded extent differs from the manifest".to_owned());
                     false
                 } else {
-                    notes.push("structure checked; pixel decoding is not implemented yet".to_owned());
-                    true
+                    match decode_dir(dir) {
+                        Ok(_) => true,
+                        Err(e) => {
+                            notes.push(e.message);
+                            false
+                        }
+                    }
                 }
             }
             Err(e) => {

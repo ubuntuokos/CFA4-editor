@@ -210,6 +210,7 @@ STABILIZER_HELP = {
     "Position, Scale, Rotation": N_("Position, Scale, Rotation: also corrects tilt and zoom drift."),
     "Perspective": N_("Perspective: corrects the turn of the camera as a whole. Good for most handheld shots."),
     "Subspace Warp": N_("Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots."),
+    "3-D Camera": N_("3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp."),
 }
 
 

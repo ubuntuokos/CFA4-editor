@@ -42,6 +42,39 @@ impl GraphHash {
     pub fn to_hex(&self) -> String {
         self.0.iter().map(|b| format!("{b:02x}")).collect()
     }
+
+    /// The inverse of [`to_hex`](Self::to_hex): exactly 64 lower-case hex digits.
+    pub fn from_hex(s: &str) -> Option<GraphHash> {
+        let b = s.as_bytes();
+        if b.len() != 64 {
+            return None;
+        }
+        let digit = |c: u8| match c {
+            b'0'..=b'9' => Some(c - b'0'),
+            b'a'..=b'f' => Some(c - b'a' + 10),
+            _ => None,
+        };
+        let mut out = [0u8; 32];
+        for (i, pair) in b.chunks_exact(2).enumerate() {
+            let hi = digit(*pair.first()?)?;
+            let lo = digit(*pair.get(1)?)?;
+            *out.get_mut(i)? = hi << 4 | lo;
+        }
+        Some(GraphHash(out))
+    }
+}
+
+impl serde::Serialize for GraphHash {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(&self.to_hex())
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for GraphHash {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let s = String::deserialize(d)?;
+        GraphHash::from_hex(&s).ok_or_else(|| serde::de::Error::custom("a graph hash is 64 lower-case hex digits"))
+    }
 }
 
 impl fmt::Debug for GraphHash {

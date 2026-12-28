@@ -14,7 +14,7 @@ Thanks for helping. Before you start:
    transitions, codecs, panels and assets.
 
 More reading: [docs/architecture.md](docs/architecture.md), [docs/testing.md](docs/testing.md),
-[docs/agents.md](docs/agents.md), [ROADMAP.md](ROADMAP.md).
+[docs/agents.md](docs/agents.md), [docs/target-app-parity.md](docs/target-app-parity.md).
 
 Contributions are licensed under GPL-3.0-or-later, the project licence (see [LICENSE](LICENSE) and
 [docs/licensing.md](docs/licensing.md)). Code inherited from the upstream project (see NOTICE) keeps its MIT OR Apache-2.0 notices.
