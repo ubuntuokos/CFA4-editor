@@ -7036,3 +7036,7 @@ export.summary	Low	žema
 	Stopped with the engine	Sustabdyta kartu su varikliu
 	No finished tasks yet.	Baigtų užduočių dar nėra.
 	{n} unreadable records left out	Praleista neįskaitomų įrašų: {n}
+	Low priority	Žemas prioritetas
+	High priority	Aukštas prioritetas
+	Move earlier in the queue	Perkelti eilėje į priekį
+	Move later in the queue	Perkelti eilėje atgal

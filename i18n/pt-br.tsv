@@ -7043,3 +7043,7 @@
 	Stopped with the engine	Interrompida junto com o mecanismo
 	No finished tasks yet.	Ainda não há tarefas encerradas.
 	{n} unreadable records left out	{n} registros ilegíveis omitidos
+	Low priority	Prioridade baixa
+	High priority	Prioridade alta
+	Move earlier in the queue	Adiantar na fila
+	Move later in the queue	Atrasar na fila

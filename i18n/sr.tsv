@@ -7033,3 +7033,7 @@ export.summary	Low	низак
 	Stopped with the engine	Заустављено заједно са механизмом
 	No finished tasks yet.	Још нема завршених задатака.
 	{n} unreadable records left out	Изостављени нечитљиви записи: {n}
+	Low priority	Низак приоритет
+	High priority	Висок приоритет
+	Move earlier in the queue	Помери напред у реду
+	Move later in the queue	Помери назад у реду

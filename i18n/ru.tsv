@@ -7016,3 +7016,7 @@
 	Stopped with the engine	Остановлена вместе с движком
 	No finished tasks yet.	Завершённых задач пока нет.
 	{n} unreadable records left out	Пропущено нечитаемых записей: {n}
+	Low priority	Низкий приоритет
+	High priority	Высокий приоритет
+	Move earlier in the queue	Передвинуть раньше в очереди
+	Move later in the queue	Передвинуть позже в очереди

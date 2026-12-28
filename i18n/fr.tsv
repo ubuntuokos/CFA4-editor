@@ -7038,3 +7038,7 @@
 	Stopped with the engine	Arrêtée avec le moteur
 	No finished tasks yet.	Aucune tâche terminée pour l’instant.
 	{n} unreadable records left out	{n} enregistrements illisibles ignorés
+	Low priority	Priorité basse
+	High priority	Priorité haute
+	Move earlier in the queue	Avancer dans la file
+	Move later in the queue	Reculer dans la file

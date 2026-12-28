@@ -7036,3 +7036,7 @@ export.summary	Low	დაბალი
 	Stopped with the engine	შეჩერდა ძრავასთან ერთად
 	No finished tasks yet.	დასრულებული ამოცანები ჯერ არ არის.
 	{n} unreadable records left out	გამოტოვებულია წაუკითხავი ჩანაწერები: {n}
+	Low priority	დაბალი პრიორიტეტი
+	High priority	მაღალი პრიორიტეტი
+	Move earlier in the queue	რიგში წინ გადატანა
+	Move later in the queue	რიგში უკან გადატანა

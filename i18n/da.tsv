@@ -7035,3 +7035,7 @@ export.summary	Low	lav
 	Stopped with the engine	Stoppet sammen med motoren
 	No finished tasks yet.	Ingen afsluttede opgaver endnu.
 	{n} unreadable records left out	{n} ulæselige poster udeladt
+	Low priority	Lav prioritet
+	High priority	Høj prioritet
+	Move earlier in the queue	Flyt frem i køen
+	Move later in the queue	Flyt tilbage i køen

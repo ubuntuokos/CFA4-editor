@@ -7036,3 +7036,7 @@ export.summary	Low	nizka
 	Stopped with the engine	Ustavljeno skupaj s pogonom
 	No finished tasks yet.	Zaključenih opravil še ni.
 	{n} unreadable records left out	Izpuščeni neberljivi zapisi: {n}
+	Low priority	Nizka prednost
+	High priority	Visoka prednost
+	Move earlier in the queue	Premakni naprej v čakalni vrsti
+	Move later in the queue	Premakni nazaj v čakalni vrsti

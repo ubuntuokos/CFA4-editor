@@ -7054,3 +7054,7 @@
 	Stopped with the engine	Mit der Engine beendet
 	No finished tasks yet.	Noch keine beendeten Aufgaben.
 	{n} unreadable records left out	{n} unlesbare Einträge ausgelassen
+	Low priority	Niedrige Priorität
+	High priority	Hohe Priorität
+	Move earlier in the queue	In der Warteschlange vorziehen
+	Move later in the queue	In der Warteschlange zurückstellen

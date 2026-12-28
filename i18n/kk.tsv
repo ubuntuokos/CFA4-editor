@@ -7035,3 +7035,7 @@ export.summary	Low	төмен
 	Stopped with the engine	Қозғалтқышпен бірге тоқтады
 	No finished tasks yet.	Әзірге аяқталған тапсырмалар жоқ.
 	{n} unreadable records left out	Оқылмайтын {n} жазба өткізіп жіберілді
+	Low priority	Төмен басымдық
+	High priority	Жоғары басымдық
+	Move earlier in the queue	Кезекте алға жылжыту
+	Move later in the queue	Кезекте артқа жылжыту

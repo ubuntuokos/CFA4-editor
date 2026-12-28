@@ -7035,3 +7035,7 @@ export.summary	Low	χαμηλή
 	Stopped with the engine	Διακόπηκε μαζί με τη μηχανή
 	No finished tasks yet.	Δεν υπάρχουν ακόμη ολοκληρωμένες εργασίες.
 	{n} unreadable records left out	Παραλείφθηκαν {n} μη αναγνώσιμες εγγραφές
+	Low priority	Χαμηλή προτεραιότητα
+	High priority	Υψηλή προτεραιότητα
+	Move earlier in the queue	Μετακίνηση νωρίτερα στην ουρά
+	Move later in the queue	Μετακίνηση αργότερα στην ουρά

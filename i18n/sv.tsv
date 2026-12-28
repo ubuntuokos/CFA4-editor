@@ -7035,3 +7035,7 @@ export.summary	Low	låg
 	Stopped with the engine	Stoppad tillsammans med motorn
 	No finished tasks yet.	Inga avslutade uppgifter ännu.
 	{n} unreadable records left out	{n} oläsbara poster utelämnade
+	Low priority	Låg prioritet
+	High priority	Hög prioritet
+	Move earlier in the queue	Flytta fram i kön
+	Move later in the queue	Flytta bak i kön

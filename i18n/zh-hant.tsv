@@ -7032,3 +7032,7 @@ export.summary	Low	低
 	Stopped with the engine	已隨引擎一起停止
 	No finished tasks yet.	尚無已結束的工作。
 	{n} unreadable records left out	已略過 {n} 筆無法讀取的紀錄
+	Low priority	低優先順序
+	High priority	高優先順序
+	Move earlier in the queue	在佇列中前移
+	Move later in the queue	在佇列中後移

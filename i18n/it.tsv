@@ -7033,3 +7033,7 @@
 	Stopped with the engine	Interrotta insieme al motore
 	No finished tasks yet.	Ancora nessuna attività conclusa.
 	{n} unreadable records left out	{n} record illeggibili omessi
+	Low priority	Priorità bassa
+	High priority	Priorità alta
+	Move earlier in the queue	Sposta avanti nella coda
+	Move later in the queue	Sposta indietro nella coda

@@ -7043,3 +7043,7 @@
 	Stopped with the engine	Detenida junto con el motor
 	No finished tasks yet.	Aún no hay tareas finalizadas.
 	{n} unreadable records left out	{n} registros ilegibles omitidos
+	Low priority	Prioridad baja
+	High priority	Prioridad alta
+	Move earlier in the queue	Adelantar en la cola
+	Move later in the queue	Retrasar en la cola

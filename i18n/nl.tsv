@@ -7033,3 +7033,7 @@ export.summary	Low	laag
 	Stopped with the engine	Samen met de engine gestopt
 	No finished tasks yet.	Nog geen beëindigde taken.
 	{n} unreadable records left out	{n} onleesbare records weggelaten
+	Low priority	Lage prioriteit
+	High priority	Hoge prioriteit
+	Move earlier in the queue	Eerder in de wachtrij zetten
+	Move later in the queue	Later in de wachtrij zetten

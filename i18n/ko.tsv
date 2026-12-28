@@ -7027,3 +7027,7 @@
 	Stopped with the engine	엔진과 함께 중지됨
 	No finished tasks yet.	아직 끝난 작업이 없습니다.
 	{n} unreadable records left out	읽을 수 없는 기록 {n}개 제외됨
+	Low priority	낮은 우선순위
+	High priority	높은 우선순위
+	Move earlier in the queue	대기열에서 앞으로 이동
+	Move later in the queue	대기열에서 뒤로 이동

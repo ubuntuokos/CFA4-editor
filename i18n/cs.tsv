@@ -7033,3 +7033,7 @@ export.summary	Low	nízká
 	Stopped with the engine	Zastaveno spolu s jádrem
 	No finished tasks yet.	Zatím žádné dokončené úlohy.
 	{n} unreadable records left out	Vynechané nečitelné záznamy: {n}
+	Low priority	Nízká priorita
+	High priority	Vysoká priorita
+	Move earlier in the queue	Posunout ve frontě dopředu
+	Move later in the queue	Posunout ve frontě dozadu

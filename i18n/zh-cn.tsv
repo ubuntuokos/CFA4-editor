@@ -7013,3 +7013,7 @@
 	Stopped with the engine	已随引擎一起停止
 	No finished tasks yet.	还没有已结束的任务。
 	{n} unreadable records left out	已略过 {n} 条无法读取的记录
+	Low priority	低优先级
+	High priority	高优先级
+	Move earlier in the queue	在队列中前移
+	Move later in the queue	在队列中后移

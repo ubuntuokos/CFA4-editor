@@ -7042,3 +7042,7 @@
 	Stopped with the engine	エンジンと一緒に停止しました
 	No finished tasks yet.	終了したタスクはまだありません。
 	{n} unreadable records left out	読み取れない記録 {n} 件を除外しました
+	Low priority	優先度：低
+	High priority	優先度：高
+	Move earlier in the queue	キュー内で前に移動
+	Move later in the queue	キュー内で後ろに移動

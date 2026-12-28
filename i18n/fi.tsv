@@ -7035,3 +7035,7 @@ export.summary	Low	matala
 	Stopped with the engine	Pysäytetty moottorin mukana
 	No finished tasks yet.	Valmiita tehtäviä ei vielä ole.
 	{n} unreadable records left out	{n} lukukelvotonta tietuetta jätetty pois
+	Low priority	Matala prioriteetti
+	High priority	Korkea prioriteetti
+	Move earlier in the queue	Siirrä jonossa aiemmaksi
+	Move later in the queue	Siirrä jonossa myöhemmäksi

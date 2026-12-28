@@ -7033,3 +7033,7 @@ export.summary	Low	thấp
 	Stopped with the engine	Đã dừng cùng bộ máy
 	No finished tasks yet.	Chưa có tác vụ nào kết thúc.
 	{n} unreadable records left out	Đã bỏ qua {n} bản ghi không đọc được
+	Low priority	Ưu tiên thấp
+	High priority	Ưu tiên cao
+	Move earlier in the queue	Chuyển lên trước trong hàng đợi
+	Move later in the queue	Chuyển ra sau trong hàng đợi

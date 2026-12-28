@@ -7016,3 +7016,7 @@
 	Stopped with the engine	Зупинено разом із рушієм
 	No finished tasks yet.	Завершених завдань ще немає.
 	{n} unreadable records left out	Пропущено нечитабельних записів: {n}
+	Low priority	Низький пріоритет
+	High priority	Високий пріоритет
+	Move earlier in the queue	Пересунути раніше в черзі
+	Move later in the queue	Пересунути пізніше в черзі
