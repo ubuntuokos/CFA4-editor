@@ -108,7 +108,7 @@ class ObjectMix:
 class RoomView(QWidget):
     """One view of the room: ``plan`` (from above, ahead is up) or ``side`` (from the left)."""
 
-    picked = Signal(int, bool)  # object index (-1: empty space), mute
+    picked = Signal(object, bool)  # object index (-1: empty space), mute (64-bit safe)
 
     def __init__(self, kind: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
