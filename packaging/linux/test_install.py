@@ -400,6 +400,10 @@ class InstallTests(unittest.TestCase):
         helper = binaries / "cfa4-system-helper"
         helper.write_text("#!/bin/sh\necho 'CFA4 helper fixture'\n")
         helper.chmod(0o755)
+        # the PostgreSQL cluster setup the helper and the postinst run (CFA4-DATA-PG-001 PG-V3)
+        db_setup = binaries / "cfa4-db-setup"
+        db_setup.write_text("#!/bin/sh\necho 'CFA4 db-setup fixture'\n")
+        db_setup.chmod(0o755)
         # the model downloader ships next to cfa4-cli (gaps.md G19)
         fetch = binaries / "cfa4-fetch"
         fetch.write_text("#!/bin/sh\necho 'CFA4 fetch fixture'\n")

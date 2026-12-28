@@ -1009,6 +1009,7 @@
 	Pinned Edges	Бекітілген жиектер
 	Point Text	Нүктелік мәтін
 	Polygon Sides	Көпбұрыш қабырғалары
+	Trim Path	Жолды қию
 	Postroll	Жазудан кейін
 	Preroll	Жазудан бұрын
 	Responsive Design - Position	Бейімделгіш дизайн – орны
@@ -1478,6 +1479,7 @@
 	Show Event Indicator	Оқиға көрсеткішін көрсету
 	Show Home	Басты бетті көрсету
 	Show Mask Tracker Preview	Маска бақылауын алдын ала қарауды көрсету
+	Desktop notifications for long work and decisions	Ұзақ жұмыстар мен шешімдер туралы жұмыс үстелі хабарландырулары
 	Show Open Dialog	Ашу диалогын көрсету
 	Show Project Load Error Dialog	Жобаны жүктеу қатесі диалогын көрсету
 	Show Rich Tool Tips	Толық кеңестерді көрсету
@@ -6702,6 +6704,12 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	unknown	белгісіз
+	Free memory {free}, reserved {reserved}	Бос жад {free}, резервтелгені {reserved}
+	Processors reserved {reserved} of {budget}	Резервтелген процессорлар: {budget} ішінен {reserved}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: бос VRAM {free}, резервтелгені {reserved}
+	Waiting for your decision	Шешіміңізді күтуде
+	External request: {who}	Сыртқы сұраныс: {who}
 	Insert the selected words at the playhead	Таңдалған сөздерді ойнату басына кірістіру
 	Overwrite with the selected words at the playhead	Ойнату басында таңдалған сөздермен үстінен жазу
 	Show Source Transcript (Shift+Z)	Дереккөз транскриптін көрсету (Shift+Z)
@@ -6723,6 +6731,10 @@ export.summary	Low	төмен
 	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
 	Tracking {done}/{total}	Бақылау {done}/{total}
 	Plane applied	Жазықтық қолданылды
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Ядро анықтаған
+	Kernel driver	Ядро драйвері
+	Reported by the hardware, not measured.	Жабдық хабарлаған, өлшенбеген.
 	External source: {summary}	Сыртқы дереккөз: {summary}
 	{provider}, revision {revision}, {file}	{provider}, нұсқа {revision}, {file}
 	{provider}, revision {revision}	{provider}, нұсқа {revision}
@@ -6963,9 +6975,6 @@ export.summary	Low	төмен
 	The levels must ascend.	Деңгейлер өсу ретімен болуы керек.
 	The monitoring LUT is no longer in the project.	Бақылау LUT енді жобада жоқ.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Ядро анықтаған
-	Kernel driver	Ядро драйвері
-	Reported by the hardware, not measured.	Жабдық хабарлаған, өлшенбеген.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрланған Interop композициясының субтитрлері шифрланбаған, себебі Interop субтитрлерін шифрлау мүмкін емес (ISDCF Doc 14)
 	Note on Picture	Кескінге жазба
 	Click or drag on the Program monitor	Бағдарлама мониторында басыңыз немесе сүйреңіз
@@ -7031,3 +7040,40 @@ export.summary	Low	төмен
 	Get Camera	Камераны алу
 	Set Camera	Камераны орнату
 	Delete Camera	Камераны жою
+	Stopped with the engine	Қозғалтқышпен бірге тоқтады
+	No finished tasks yet.	Әзірге аяқталған тапсырмалар жоқ.
+	{n} unreadable records left out	Оқылмайтын {n} жазба өткізіп жіберілді
+	Low priority	Төмен басымдық
+	High priority	Жоғары басымдық
+	Move earlier in the queue	Кезекте алға жылжыту
+	Move later in the queue	Кезекте артқа жылжыту
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Тексеру үшін мұнда қаламмен сызыңыз.
+	Copy the report	Есепті көшіру
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Қолмен орнату. CFA4 бұл пәрмендердің ешқайсысын орындамайды.
+	Install preview (not run)	Орнатуды алдын ала қарау (орындалмайды)
+	Undo preview (not run)	Болдырмауды алдын ала қарау (орындалмайды)
+	Humanoid profile	Гуманоид профилі
+	Profile:	Профиль:
+	Technical animation check, not a medical or biomechanical assessment.	Бұл анимацияны техникалық тексеру, медициналық немесе биомеханикалық бағалау емес.
+	Facing:	Алдыңғы бағыт:
+	Left/right length difference (%):	Сол/оң ұзындық айырмасы (%):
+	Ignored bend (degrees):	Ескерілмейтін бүгілу (градус):
+	Bone roles:	Сүйек рөлдері:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Қорғалған көрініс арақатынастары
+	Paint	Бояу
+	Add Paint Stroke	Қылқалам жағысын қосу
+	Remove Paint Stroke	Қылқалам жағысын жою
+	Change Paint Stroke	Қылқалам жағысын өзгерту
+	Clear Paint Strokes	Қылқалам жағыстарын тазалау
+	List Paint Strokes	Қылқалам жағыстарының тізімі
+	Camera controls…	Камераны басқару…
+	Camera controls	Камераны басқару
+	Reset to Defaults	Әдепкі мәндерге қайтару
+	Restore when the camera is reconnected	Камера қайта қосылғанда қалпына келтіру
+	This camera has no controls.	Бұл камерада басқару элементтері жоқ.
+	No camera found.	Камера табылмады.
+	Remove the camera profile {name}?	{name} камера профилін жою керек пе?
+	Some values were not applied:	Кейбір мәндер қолданылмады:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.

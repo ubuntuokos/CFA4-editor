@@ -905,6 +905,7 @@
 	Pinned Edges	მიმაგრებული კიდეები
 	Point Text	წერტილოვანი ტექსტი
 	Polygon Sides	მრავალკუთხედის გვერდები
+	Trim Path	ბილიკის მოკვეთა
 	Postroll	შემდგომი გადახვევა
 	Preroll	წინასწარი გადახვევა
 	Responsive Design - Position	ადაპტური დიზაინი - პოზიცია
@@ -1346,6 +1347,7 @@
 	Show Event Indicator	მოვლენების ინდიკატორის ჩვენება
 	Show Home	საწყისი ეკრანის ჩვენება
 	Show Mask Tracker Preview	ნიღბის თვალყურის დევნების წინასწარი ნახვის ჩვენება
+	Desktop notifications for long work and decisions	სამუშაო მაგიდის შეტყობინებები ხანგრძლივი სამუშაოებისა და გადაწყვეტილებების შესახებ
 	Show Open Dialog	გახსნის დიალოგის ჩვენება
 	Show Project Load Error Dialog	პროექტის ჩატვირთვის შეცდომის დიალოგის ჩვენება
 	Show Rich Tool Tips	გაფართოებული მინიშნებების ჩვენება
@@ -6703,6 +6705,12 @@ export.summary	Low	დაბალი
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
 	Analyzing audio…	აუდიოს ანალიზი…
+	unknown	უცნობია
+	Free memory {free}, reserved {reserved}	თავისუფალი მეხსიერება {free}, დაჯავშნილი {reserved}
+	Processors reserved {reserved} of {budget}	დაჯავშნილი პროცესორები {reserved} / {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: თავისუფალი VRAM {free}, დაჯავშნილი {reserved}
+	Waiting for your decision	ელოდება თქვენს გადაწყვეტილებას
+	External request: {who}	გარე მოთხოვნა: {who}
 	Insert the selected words at the playhead	არჩეული სიტყვების ჩასმა დაკვრის თავთან
 	Overwrite with the selected words at the playhead	დაკვრის თავთან არჩეული სიტყვებით გადაწერა
 	Show Source Transcript (Shift+Z)	წყაროს ტრანსკრიპტის ჩვენება (Shift+Z)
@@ -6724,6 +6732,10 @@ export.summary	Low	დაბალი
 	Track plane forward and apply	სიბრტყის წინ თვალყურდევნება და გამოყენება
 	Tracking {done}/{total}	თვალყურდევნება {done}/{total}
 	Plane applied	სიბრტყე გამოყენებულია
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	ბირთვის მიერ აღმოჩენილი
+	Kernel driver	ბირთვის დრაივერი
+	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
 	External source: {summary}	გარე წყარო: {summary}
 	{provider}, revision {revision}, {file}	{provider}, რევიზია {revision}, {file}
 	{provider}, revision {revision}	{provider}, რევიზია {revision}
@@ -6964,9 +6976,6 @@ export.summary	Low	დაბალი
 	The levels must ascend.	დონეები ზრდადი უნდა იყოს.
 	The monitoring LUT is no longer in the project.	მონიტორინგის LUT აღარ არის პროექტში.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	ბირთვის მიერ აღმოჩენილი
-	Kernel driver	ბირთვის დრაივერი
-	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	დაშიფრულ Interop კომპოზიციას სუბტიტრები დაუშიფრავი აქვს, რადგან Interop სუბტიტრების დაშიფვრა შეუძლებელია (ISDCF Doc 14)
 	Note on Picture	შენიშვნა გამოსახულებაზე
 	Click or drag on the Program monitor	დააწკაპუნეთ ან გადაათრიეთ პროგრამის მონიტორზე
@@ -7032,3 +7041,40 @@ export.summary	Low	დაბალი
 	Get Camera	კამერის მიღება
 	Set Camera	კამერის დაყენება
 	Delete Camera	კამერის წაშლა
+	Stopped with the engine	შეჩერდა ძრავასთან ერთად
+	No finished tasks yet.	დასრულებული ამოცანები ჯერ არ არის.
+	{n} unreadable records left out	გამოტოვებულია წაუკითხავი ჩანაწერები: {n}
+	Low priority	დაბალი პრიორიტეტი
+	High priority	მაღალი პრიორიტეტი
+	Move earlier in the queue	რიგში წინ გადატანა
+	Move later in the queue	რიგში უკან გადატანა
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	გასატესტად აქ ხატეთ კალმით.
+	Copy the report	ანგარიშის კოპირება
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	ხელით დაყენება. CFA4 ამ ბრძანებებიდან არცერთს არ ასრულებს.
+	Install preview (not run)	ინსტალაციის გადახედვა (არ სრულდება)
+	Undo preview (not run)	გაუქმების გადახედვა (არ სრულდება)
+	Humanoid profile	ჰუმანოიდის პროფილი
+	Profile:	პროფილი:
+	Technical animation check, not a medical or biomechanical assessment.	ანიმაციის ტექნიკური შემოწმება და არა სამედიცინო ან ბიომექანიკური შეფასება.
+	Facing:	წინა მიმართულება:
+	Left/right length difference (%):	მარცხენა/მარჯვენა სიგრძის სხვაობა (%):
+	Ignored bend (degrees):	უგულებელყოფილი მოხრა (გრადუსი):
+	Bone roles:	ძვლების როლები:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 დაცული ფარდობები
+	Paint	ხატვა
+	Add Paint Stroke	ფუნჯის მონასმის დამატება
+	Remove Paint Stroke	ფუნჯის მონასმის წაშლა
+	Change Paint Stroke	ფუნჯის მონასმის შეცვლა
+	Clear Paint Strokes	ფუნჯის მონასმების გასუფთავება
+	List Paint Strokes	ფუნჯის მონასმების სია
+	Camera controls…	კამერის მართვა…
+	Camera controls	კამერის მართვა
+	Reset to Defaults	ნაგულისხმევზე დაბრუნება
+	Restore when the camera is reconnected	აღდგენა კამერის ხელახლა შეერთებისას
+	This camera has no controls.	ამ კამერას სამართავი ელემენტები არ აქვს.
+	No camera found.	კამერა ვერ მოიძებნა.
+	Remove the camera profile {name}?	წაიშალოს კამერის პროფილი {name}?
+	Some values were not applied:	ზოგიერთი მნიშვნელობა ვერ გამოყენდა:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	სისტემის მიერ ნაჩვენები კამერები და ჩაწერის ბარათები, ასევე მიერთებული კამერის ბარათები. CFA4 აქ არაფერს იწერს.

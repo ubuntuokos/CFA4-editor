@@ -683,6 +683,21 @@ impl Queue {
         Ok(())
     }
 
+    /// The user moves a task that has not started earlier or later. Priority only orders tasks of
+    /// the same class; it grants no resources and skips no check.
+    pub fn set_priority(&mut self, id: &str, expected_version: u64, priority: Priority) -> Result<(), QueueError> {
+        let t = self.get_mut(id)?;
+        t.check_version(expected_version)?;
+        if !matches!(t.state, State::Scheduled | State::Queued | State::Waiting | State::Paused | State::Blocked) {
+            return Err(QueueError::Invalid { reason: format!("task `{id}` has already started or ended ({:?})", t.state) });
+        }
+        if t.priority != priority {
+            t.priority = priority;
+            t.version = t.version.saturating_add(1);
+        }
+        Ok(())
+    }
+
     /// Drop finished tasks older than `before` (their history lives in the store).
     pub fn prune(&mut self, before: UtcMs) -> usize {
         let len = self.tasks.len();
@@ -795,6 +810,31 @@ mod tests {
         let e = q.tick(10 * MIN, "sup", &mut m, &s, &mon).unwrap();
         assert!(e.contains(&QueueEvent::LeaseLost { id: "b".into(), resumed: false }), "{e:?}");
         assert_eq!((state(&q, "b"), m.held_count()), (Some(State::Cancelled), 0));
+    }
+
+    #[test]
+    fn a_raised_waiting_task_starts_first_but_never_leaves_its_class() {
+        let mut q = Queue::new(QueueConfig::default());
+        let (s, mon) = (snap(), Monitor::default());
+        let mut m = manager(&s);
+        // one task holds the whole GPU; two of the same class and one of a more urgent class wait
+        q.submit(task("holder", Class::Background, Priority::Normal, 11, StartMode::Now), 0).unwrap();
+        q.tick(0, "w", &mut m, &s, &mon).unwrap();
+        q.submit(task("first", Class::Background, Priority::Normal, 11, StartMode::Now), 1).unwrap();
+        q.submit(task("second", Class::Background, Priority::Normal, 11, StartMode::Now), 2).unwrap();
+        q.submit(task("urgent", Class::Interactive, Priority::Normal, 11, StartMode::Now), 3).unwrap();
+        q.tick(4, "w", &mut m, &s, &mon).unwrap();
+        let v = q.get("second").unwrap().version;
+        assert!(matches!(q.set_priority("second", v + 1, Priority::High), Err(QueueError::Stale { .. })));
+        q.set_priority("second", v, Priority::High).unwrap();
+        assert!(q.set_priority("holder", q.get("holder").unwrap().version, Priority::High).is_err(), "running");
+        q.finish("holder", "w", State::Succeeded, 5, "done", &mut m).unwrap();
+        q.tick(6, "w", &mut m, &s, &mon).unwrap();
+        assert_eq!(q.get("urgent").unwrap().state, State::Running, "class comes first");
+        q.finish("urgent", "w", State::Succeeded, 7, "done", &mut m).unwrap();
+        q.tick(8, "w", &mut m, &s, &mon).unwrap();
+        assert_eq!(q.get("second").unwrap().state, State::Running);
+        assert_eq!(q.get("first").unwrap().state, State::Waiting);
     }
 
     #[test]

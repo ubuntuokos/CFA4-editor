@@ -1065,6 +1065,7 @@
 	Size	Taille
 	Corner Radius	Rayon des angles
 	Polygon Sides	Côtés du polygone
+	Trim Path	Réduire les tracés
 	Fill	Remplissage
 	Stroke	Contour
 	Stroke 2	Contour 2
@@ -2405,6 +2406,7 @@
 	Rack	Bascule
 	Show Home	Afficher l'accueil
 	Show Mask Tracker Preview	Afficher l'aperçu du suivi de masque
+	Desktop notifications for long work and decisions	Notifications de bureau pour les tâches longues et les décisions
 	Show Only Noise	Afficher uniquement le bruit
 	Show Open Dialog	Afficher la boîte de dialogue Ouvrir
 	Show Project Load Error Dialog	Afficher la boîte de dialogue d'erreur de chargement du projet
@@ -6705,6 +6707,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name} : dérive d’horloge {ppm} ppm, {ms} ms sur {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name} : la dérive n’est pas constante (vers {times} s), elle n’est donc pas corrigée automatiquement
 	Analyzing audio…	Analyse de l’audio…
+	unknown	inconnu
+	Free memory {free}, reserved {reserved}	Mémoire libre {free}, réservée {reserved}
+	Processors reserved {reserved} of {budget}	Processeurs réservés {reserved} sur {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu} : VRAM libre {free}, réservée {reserved}
+	Waiting for your decision	En attente de votre décision
+	External request: {who}	Demande externe : {who}
 	Insert the selected words at the playhead	Insérer les mots sélectionnés à la tête de lecture
 	Overwrite with the selected words at the playhead	Écraser avec les mots sélectionnés à la tête de lecture
 	Show Source Transcript (Shift+Z)	Afficher la transcription de la source (Shift+Z)
@@ -6726,6 +6734,10 @@
 	Track plane forward and apply	Suivre le plan en avant et appliquer
 	Tracking {done}/{total}	Suivi {done}/{total}
 	Plane applied	Plan appliqué
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Détecté par le noyau
+	Kernel driver	Pilote du noyau
+	Reported by the hardware, not measured.	Indiqué par le matériel, non mesuré.
 	External source: {summary}	Source externe : {summary}
 	{provider}, revision {revision}, {file}	{provider}, révision {revision}, {file}
 	{provider}, revision {revision}	{provider}, révision {revision}
@@ -6966,9 +6978,6 @@
 	The levels must ascend.	Les niveaux doivent être croissants.
 	The monitoring LUT is no longer in the project.	La LUT de monitoring n'est plus dans le projet.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Détecté par le noyau
-	Kernel driver	Pilote du noyau
-	Reported by the hardware, not measured.	Indiqué par le matériel, non mesuré.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Une composition Interop chiffrée a ses sous-titres en clair, car les sous-titres Interop ne peuvent pas être chiffrés (ISDCF Doc 14)
 	Note on Picture	Note sur l’image
 	Click or drag on the Program monitor	Cliquez ou faites glisser sur le moniteur du programme
@@ -7034,3 +7043,40 @@
 	Get Camera	Obtenir la caméra
 	Set Camera	Définir la caméra
 	Delete Camera	Supprimer la caméra
+	Stopped with the engine	Arrêtée avec le moteur
+	No finished tasks yet.	Aucune tâche terminée pour l’instant.
+	{n} unreadable records left out	{n} enregistrements illisibles ignorés
+	Low priority	Priorité basse
+	High priority	Priorité haute
+	Move earlier in the queue	Avancer dans la file
+	Move later in the queue	Reculer dans la file
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Dessinez ici avec le stylet pour le tester.
+	Copy the report	Copier le rapport
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Configuration manuelle. CFA4 n'exécute aucune de ces commandes.
+	Install preview (not run)	Aperçu de l'installation (non exécuté)
+	Undo preview (not run)	Aperçu de l'annulation (non exécuté)
+	Humanoid profile	Profil humanoïde
+	Profile:	Profil :
+	Technical animation check, not a medical or biomechanical assessment.	Contrôle technique de l’animation, et non une évaluation médicale ou biomécanique.
+	Facing:	Orientation :
+	Left/right length difference (%):	Écart de longueur gauche/droite (%) :
+	Ignored bend (degrees):	Flexion ignorée (degrés) :
+	Bone roles:	Rôles des os :
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Rapports d'image protégés
+	Paint	Peinture
+	Add Paint Stroke	Ajouter un coup de pinceau
+	Remove Paint Stroke	Supprimer un coup de pinceau
+	Change Paint Stroke	Modifier un coup de pinceau
+	Clear Paint Strokes	Effacer les coups de pinceau
+	List Paint Strokes	Lister les coups de pinceau
+	Camera controls…	Réglages de la caméra…
+	Camera controls	Réglages de la caméra
+	Reset to Defaults	Rétablir les valeurs par défaut
+	Restore when the camera is reconnected	Restaurer quand la caméra est reconnectée
+	This camera has no controls.	Cette caméra n’a aucun réglage.
+	No camera found.	Aucune caméra trouvée.
+	Remove the camera profile {name}?	Supprimer le profil de caméra {name} ?
+	Some values were not applied:	Certaines valeurs n’ont pas été appliquées :
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Les caméras et cartes d’acquisition signalées par le système, et les cartes de caméra connectées. CFA4 n’enregistre rien ici.

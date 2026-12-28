@@ -1,0 +1,256 @@
+use super::*;
+use cfa4_project::paint::{PAINT_VERSION, PaintBrush, PaintData, PaintRange};
+use cfa4_time::Tick;
+use std::sync::Arc;
+
+use crate::vfx::FxEnv;
+
+const W: usize = 64;
+const H: usize = 32;
+
+/// Every pixel distinct: red rises with x, green with y.
+fn ramp(blue: f32) -> Image {
+    let mut img = Image::new(W, H);
+    for (i, p) in img.px.chunks_exact_mut(4).enumerate() {
+        p.copy_from_slice(&[(i % W) as f32 / 64.0, (i / W) as f32 / 32.0, blue, 1.0]);
+    }
+    img
+}
+
+/// A hard brush, fully opaque.
+fn brush(size: f32) -> PaintBrush {
+    PaintBrush { size, hardness: 1.0, spacing: 0.1, ..PaintBrush::default() }
+}
+
+fn point(x: f32, y: f32) -> PaintPoint {
+    PaintPoint { x, y, pressure: 1.0, time: Tick::ZERO }
+}
+
+fn clone_from(anchor: [f32; 2], source: [f32; 2]) -> CloneSource {
+    CloneSource { anchor, source, scale: 1.0, rotation: 0.0, mirror: false, time: CloneTime::Same, include_strokes: false }
+}
+
+fn stroke(tool: PaintTool, at: (f32, f32), clone: Option<CloneSource>) -> PaintStroke {
+    PaintStroke { id: 1, tool, brush: brush(8.0), points: vec![point(at.0, at.1)], range: None, clone, enabled: true }
+}
+
+fn effect(strokes: Vec<PaintStroke>) -> EffectInstance {
+    let mut e = cfa4_project::find_effect("paint").map(|d| d.instance()).expect("paint is registered");
+    e.paint = Some(Arc::new(PaintData { version: PAINT_VERSION, next_id: 2, strokes: strokes.into_iter().map(Arc::new).collect() }));
+    e
+}
+
+fn run(e: &EffectInstance, img: &Image, t: Tick, scale: f32, env: Option<&dyn FxEnv>) -> Image {
+    let mut out = img.clone();
+    let cx = FxCtx {
+        t,
+        px_scale: scale,
+        mask_scale: scale,
+        seconds: 0.0,
+        timecode: "",
+        clip_name: "clip",
+        project: None,
+        env,
+        frame_rate: 25.0,
+        working: cfa4_color::WorkingSpace::Rec709,
+    };
+    crate::effects::apply(&mut out, e, &cx);
+    out
+}
+
+fn draw(strokes: Vec<PaintStroke>, img: &Image) -> Image {
+    run(&effect(strokes), img, Tick::ZERO, 1.0, None)
+}
+
+#[test]
+fn an_empty_paint_effect_changes_nothing() {
+    let img = ramp(0.25);
+    assert_eq!(draw(vec![], &img), img);
+    let e = cfa4_project::find_effect("paint").map(|d| d.instance()).expect("registered");
+    assert_eq!(run(&e, &img, Tick::ZERO, 1.0, None), img);
+}
+
+#[test]
+fn a_clone_copies_the_source_pixel_for_pixel() {
+    let img = ramp(0.25);
+    let out = draw(vec![stroke(PaintTool::Clone, (48.0, 16.0), Some(clone_from([48.0, 16.0], [16.0, 16.0])))], &img);
+    // the dab's core
+    for (x, y) in [(46, 14), (48, 16), (49, 17)] {
+        assert_eq!(out.get(x, y), img.get(x - 32, y));
+    }
+    // far from the stroke
+    assert_eq!(out.get(5, 5), img.get(5, 5));
+    assert_eq!(out.get(60, 30), img.get(60, 30));
+}
+
+#[test]
+fn strokes_that_share_the_anchor_stay_aligned() {
+    let img = ramp(0.25);
+    let map = clone_from([40.0, 16.0], [10.0, 16.0]);
+    let out = draw(vec![stroke(PaintTool::Clone, (40.0, 16.0), Some(map)), stroke(PaintTool::Clone, (52.0, 16.0), Some(map))], &img);
+    assert_eq!(out.get(52, 16), img.get(22, 16));
+}
+
+#[test]
+fn mirror_scale_and_rotation_move_the_read_position() {
+    let img = ramp(0.25);
+    let at = (48.0, 16.0);
+    let mirrored = CloneSource { mirror: true, ..clone_from([48.0, 16.0], [16.0, 16.0]) };
+    let out = draw(vec![stroke(PaintTool::Clone, at, Some(mirrored))], &img);
+    // the pixel right of the anchor reads the one left of the source
+    assert_eq!(out.get(49, 16), img.get(14, 16));
+    let zoomed = CloneSource { scale: 2.0, ..clone_from([48.0, 16.0], [16.0, 16.0]) };
+    let out = draw(vec![stroke(PaintTool::Clone, at, Some(zoomed))], &img);
+    assert!(out.get(50, 16)[0] < img.get(18, 16)[0], "a source shown twice as large is read half as fast");
+    let turned = CloneSource { rotation: 180.0, ..clone_from([48.0, 16.0], [16.0, 16.0]) };
+    let out = draw(vec![stroke(PaintTool::Clone, at, Some(turned))], &img);
+    assert!(out.get(49, 17)[0] < img.get(16, 16)[0] && out.get(49, 17)[1] < img.get(16, 16)[1]);
+}
+
+#[test]
+fn a_source_outside_the_picture_paints_nothing() {
+    let img = ramp(0.25);
+    let out = draw(vec![stroke(PaintTool::Clone, (32.0, 16.0), Some(clone_from([32.0, 16.0], [-100.0, 16.0])))], &img);
+    assert_eq!(out, img);
+}
+
+#[test]
+fn erase_brings_back_the_effect_input() {
+    let img = ramp(0.25);
+    let painted = stroke(PaintTool::Clone, (48.0, 16.0), Some(clone_from([48.0, 16.0], [16.0, 16.0])));
+    let mut erase = stroke(PaintTool::Erase, (48.0, 16.0), None);
+    erase.brush = brush(20.0);
+    assert_eq!(draw(vec![painted.clone(), erase], &img), img);
+    assert_ne!(draw(vec![painted], &img), img);
+}
+
+#[test]
+fn a_later_stroke_reads_earlier_ones_only_when_asked() {
+    let img = ramp(0.25);
+    let first = stroke(PaintTool::Clone, (32.0, 16.0), Some(clone_from([32.0, 16.0], [8.0, 16.0])));
+    let again = |include_strokes| {
+        let c = CloneSource { include_strokes, ..clone_from([52.0, 16.0], [32.0, 16.0]) };
+        stroke(PaintTool::Clone, (52.0, 16.0), Some(c))
+    };
+    assert_eq!(draw(vec![first.clone(), again(false)], &img).get(52, 16), img.get(32, 16));
+    assert_eq!(draw(vec![first, again(true)], &img).get(52, 16), img.get(8, 16));
+}
+
+#[test]
+fn a_stroke_shows_only_in_its_source_time_range_and_when_enabled() {
+    let img = ramp(0.25);
+    let mut s = stroke(PaintTool::Clone, (48.0, 16.0), Some(clone_from([48.0, 16.0], [16.0, 16.0])));
+    s.range = Some(PaintRange { start: Tick(100), end: Tick(200) });
+    let e = effect(vec![s.clone()]);
+    for (t, shown) in [(99, false), (100, true), (199, true), (200, false)] {
+        assert_eq!(run(&e, &img, Tick(t), 1.0, None) != img, shown, "t = {t}");
+    }
+    s.range = None;
+    s.enabled = false;
+    assert_eq!(draw(vec![s], &img), img);
+}
+
+#[test]
+fn coordinates_follow_the_working_scale() {
+    // the same picture at half size: source pixel coordinates are halved with it
+    let img = ramp(0.25);
+    let mut s = stroke(PaintTool::Clone, (96.0, 32.0), Some(clone_from([96.0, 32.0], [32.0, 32.0])));
+    s.brush = brush(16.0);
+    let out = run(&effect(vec![s]), &img, Tick::ZERO, 0.5, None);
+    assert_eq!(out.get(48, 16), img.get(16, 16));
+}
+
+#[test]
+fn a_long_stroke_has_no_gaps_and_soft_edges_fade() {
+    let img = ramp(0.0);
+    let mut s = stroke(PaintTool::Clone, (10.0, 8.0), Some(clone_from([10.0, 8.0], [10.0, 24.0])));
+    s.points.push(point(54.0, 8.0));
+    let out = draw(vec![s.clone()], &img);
+    for x in 10..54 {
+        assert_eq!(out.get(x, 8), img.get(x, 24), "x = {x}");
+    }
+    s.brush = PaintBrush { hardness: 0.0, flow: 0.3, ..brush(12.0) };
+    let soft = draw(vec![s], &img);
+    let change = |y: usize| soft.get(32, y)[1] - img.get(32, y)[1];
+    assert!(change(8) > change(12) && change(12) > 0.0, "{} {}", change(8), change(12));
+}
+
+struct OtherFrame;
+impl FxEnv for OtherFrame {
+    fn frame(&self, dt: f64, _upto: &EffectInstance) -> Option<Image> {
+        // two frames at 25 fps
+        ((dt - 0.08).abs() < 1e-9).then(|| ramp(0.75))
+    }
+    fn frame_at_source(&self, source: Tick, _upto: &EffectInstance) -> Option<Image> {
+        (source == Tick(5)).then(|| ramp(0.5))
+    }
+    fn source_frame(&self, _dt: f64, _scale: f32) -> Option<Image> {
+        None
+    }
+    fn track(&self, _index: usize) -> Option<Image> {
+        None
+    }
+    fn layer_to_output(&self) -> cfa4_geom::Affine {
+        cfa4_geom::Affine::IDENTITY
+    }
+    fn clip_seconds(&self) -> f64 {
+        10.0
+    }
+    fn clip_offset(&self) -> f64 {
+        0.0
+    }
+    fn frame_rate(&self) -> f64 {
+        25.0
+    }
+    fn media_timecode(&self) -> String {
+        String::new()
+    }
+    fn file_name(&self) -> String {
+        String::new()
+    }
+    fn sequence_name(&self) -> String {
+        String::new()
+    }
+    fn sequence_size(&self) -> (u32, u32) {
+        (W as u32, H as u32)
+    }
+    fn source_size(&self) -> (u32, u32) {
+        (W as u32, H as u32)
+    }
+    fn clip_key(&self) -> u64 {
+        1
+    }
+}
+
+#[test]
+fn a_clone_can_read_another_frame() {
+    let img = ramp(0.25);
+    let at = |time| {
+        let c = CloneSource { time, ..clone_from([48.0, 16.0], [48.0, 16.0]) };
+        effect(vec![stroke(PaintTool::Clone, (48.0, 16.0), Some(c))])
+    };
+    let blue = |e: &EffectInstance, env: Option<&dyn FxEnv>| run(e, &img, Tick::ZERO, 1.0, env).get(48, 16)[2];
+    assert_eq!(blue(&at(CloneTime::Offset(2)), Some(&OtherFrame)), 0.75);
+    assert_eq!(blue(&at(CloneTime::Frame(Tick(5))), Some(&OtherFrame)), 0.5);
+    // a frame that is not there, or no clip at all: nothing is painted
+    assert_eq!(blue(&at(CloneTime::Offset(9)), Some(&OtherFrame)), 0.25);
+    assert_eq!(blue(&at(CloneTime::Offset(2)), None), 0.25);
+}
+
+#[test]
+fn hostile_numbers_neither_panic_nor_run_away() {
+    let img = ramp(0.25);
+    let mut s = stroke(PaintTool::Clone, (f32::NAN, f32::INFINITY), Some(clone_from([f32::NAN, 0.0], [f32::MAX, f32::MIN])));
+    s.points.extend([point(-1.0e6, -1.0e6), point(1.0e6, 1.0e6), point(1.0e30, 0.0), point(32.0, 16.0)]);
+    s.brush = PaintBrush { size: f32::MAX, hardness: f32::NAN, opacity: 9.0, flow: -1.0, spacing: 0.0, pressure_size: true, pressure_opacity: true };
+    draw(vec![s.clone()], &img);
+    s.brush = PaintBrush { size: 1.0e9, spacing: f32::NAN, ..brush(8.0) };
+    let c = CloneSource { scale: 0.0, rotation: f32::INFINITY, time: CloneTime::Offset(i32::MIN), ..clone_from([0.0, 0.0], [0.0, 0.0]) };
+    s.clone = Some(c);
+    draw(vec![s.clone()], &img);
+    // a tiny brush over an enormous path
+    s.points = (0..MAX_POINTS_PER_STROKE).map(|i| point(if i % 2 == 0 { -1.0e6 } else { 1.0e6 }, 16.0)).collect();
+    s.brush = brush(0.1);
+    s.clone = Some(clone_from([0.0, 0.0], [1.0, 0.0]));
+    draw(vec![s], &img);
+}

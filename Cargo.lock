@@ -1777,6 +1777,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-expr-host"
+version = "0.10.0"
+dependencies = [
+ "cfa4-expr",
+ "cfa4-sandbox",
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-external"
 version = "0.10.0"
 dependencies = [
@@ -3163,8 +3175,10 @@ dependencies = [
  "cfa4-texture-backend",
  "cfa4-texture-host",
  "cfa4-texture-model",
+ "pollster",
  "serde_json",
  "sha2",
+ "wgpu",
 ]
 
 [[package]]
@@ -3175,6 +3189,7 @@ dependencies = [
  "cfa4-texture-host",
  "cfa4-texture-ktx",
  "cfa4-texture-model",
+ "cfa4-texture-nntc",
  "miniz_oxide 0.9.1",
  "serde",
  "serde_json",
