@@ -41,7 +41,7 @@ class CreativeSkillsPanel(QWidget):
     def __init__(self, engine: Any, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
-        self.setObjectName("panel.CreativeSkills")
+        self.setObjectName("panel.CreativeSkillLibrary")
         self.status = QLabel(tr("No skills yet."), self)
         self.status.setObjectName("creativeSkills.status")
         self.id_edit = QLineEdit(self)
