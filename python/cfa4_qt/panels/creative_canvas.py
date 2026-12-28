@@ -58,7 +58,7 @@ class CreativeCanvasPanel(QWidget):
     def __init__(self, engine: Any, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
-        self.setObjectName("panel.CreativeCanvas")
+        self.setObjectName("panel.IntelligentCanvas")
         self.status = QLabel(tr("No canvas yet."), self)
         self.status.setObjectName("creativeCanvas.status")
         self.tree = QTreeWidget(self)

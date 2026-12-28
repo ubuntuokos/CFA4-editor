@@ -343,6 +343,8 @@ impl LibObsBackend {
         };
         me.api.startup()?;
         me.started = true;
+        // before the video: its graphics module reads libobs's shaders (`opaque.effect`) from the data path
+        me.api.add_data_path(dir)?;
         me.api.register_picture_source();
         me.api.reset_video(&module, &video)?;
         me.api.reset_audio()?;
