@@ -7048,3 +7048,18 @@ export.summary	Low	χαμηλή
 	Manual setup. CFA4 runs none of these commands.	Μη αυτόματη ρύθμιση. Το CFA4 δεν εκτελεί καμία από αυτές τις εντολές.
 	Install preview (not run)	Προεπισκόπηση εγκατάστασης (δεν εκτελείται)
 	Undo preview (not run)	Προεπισκόπηση αναίρεσης (δεν εκτελείται)
+	Ticked attributes are removed.	Τα επιλεγμένα χαρακτηριστικά αφαιρούνται.
+	Three-Way Color Corrector	Διορθωτής χρώματος τριών κατευθύνσεων
+	Tonal Range	Τονικό εύρος
+	Shadow Hue	Σκιές: Απόχρωση
+	Shadow Balance	Σκιές: Ισορροπία
+	Shadow Level	Σκιές: Στάθμη
+	Shadow Softness	Σκιές: Απαλότητα
+	Midtone Hue	Μεσαίοι τόνοι: Απόχρωση
+	Midtone Balance	Μεσαίοι τόνοι: Ισορροπία
+	Midtone Level	Μεσαίοι τόνοι: Στάθμη
+	Highlight Hue	Φωτεινές περιοχές: Απόχρωση
+	Highlight Balance	Φωτεινές περιοχές: Ισορροπία
+	Highlight Level	Φωτεινές περιοχές: Στάθμη
+	Highlight Softness	Φωτεινές περιοχές: Απαλότητα
+	Maintain Audio Pitch	Διατήρηση τονικού ύψους ήχου

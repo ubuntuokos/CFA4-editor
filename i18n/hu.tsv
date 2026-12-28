@@ -7297,3 +7297,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Manual setup. CFA4 runs none of these commands.	Kézi beállítás. A CFA4 ezen parancsok egyikét sem futtatja.
 	Install preview (not run)	Telepítési előnézet (nem fut le)
 	Undo preview (not run)	Visszavonási előnézet (nem fut le)
+	Ticked attributes are removed.	A bejelölt attribútumok törlődnek.
+	Three-Way Color Corrector	Háromutas színkorrektor
+	Tonal Range	Tónustartomány
+	Shadow Hue	Árnyékok: Színárnyalat
+	Shadow Balance	Árnyékok: Egyensúly
+	Shadow Level	Árnyékok: Szint
+	Shadow Softness	Árnyékok: Lágyság
+	Midtone Hue	Középtónusok: Színárnyalat
+	Midtone Balance	Középtónusok: Egyensúly
+	Midtone Level	Középtónusok: Szint
+	Highlight Hue	Csúcsfények: Színárnyalat
+	Highlight Balance	Csúcsfények: Egyensúly
+	Highlight Level	Csúcsfények: Szint
+	Highlight Softness	Csúcsfények: Lágyság
+	Maintain Audio Pitch	Hangmagasság megtartása

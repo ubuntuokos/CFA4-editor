@@ -7049,3 +7049,18 @@ export.summary	Low	დაბალი
 	Manual setup. CFA4 runs none of these commands.	ხელით დაყენება. CFA4 ამ ბრძანებებიდან არცერთს არ ასრულებს.
 	Install preview (not run)	ინსტალაციის გადახედვა (არ სრულდება)
 	Undo preview (not run)	გაუქმების გადახედვა (არ სრულდება)
+	Ticked attributes are removed.	მონიშნული ატრიბუტები წაიშლება.
+	Three-Way Color Corrector	სამმხრივი ფერის კორექტორი
+	Tonal Range	ტონალური დიაპაზონი
+	Shadow Hue	ჩრდილები: ფერის ტონი
+	Shadow Balance	ჩრდილები: ბალანსი
+	Shadow Level	ჩრდილები: დონე
+	Shadow Softness	ჩრდილები: სირბილე
+	Midtone Hue	შუა ტონები: ფერის ტონი
+	Midtone Balance	შუა ტონები: ბალანსი
+	Midtone Level	შუა ტონები: დონე
+	Highlight Hue	ნათელი ტონები: ფერის ტონი
+	Highlight Balance	ნათელი ტონები: ბალანსი
+	Highlight Level	ნათელი ტონები: დონე
+	Highlight Softness	ნათელი ტონები: სირბილე
+	Maintain Audio Pitch	აუდიოს ტონის შენარჩუნება

@@ -7048,3 +7048,18 @@ export.summary	Low	төмен
 	Manual setup. CFA4 runs none of these commands.	Қолмен орнату. CFA4 бұл пәрмендердің ешқайсысын орындамайды.
 	Install preview (not run)	Орнатуды алдын ала қарау (орындалмайды)
 	Undo preview (not run)	Болдырмауды алдын ала қарау (орындалмайды)
+	Ticked attributes are removed.	Белгіленген атрибуттар жойылады.
+	Three-Way Color Corrector	Үш бағытты түс түзеткіш
+	Tonal Range	Тондық ауқым
+	Shadow Hue	Көлеңкелер: Реңк
+	Shadow Balance	Көлеңкелер: Баланс
+	Shadow Level	Көлеңкелер: Деңгей
+	Shadow Softness	Көлеңкелер: Жұмсақтық
+	Midtone Hue	Орта реңктер: Реңк
+	Midtone Balance	Орта реңктер: Баланс
+	Midtone Level	Орта реңктер: Деңгей
+	Highlight Hue	Ашық аймақтар: Реңк
+	Highlight Balance	Ашық аймақтар: Баланс
+	Highlight Level	Ашық аймақтар: Деңгей
+	Highlight Softness	Ашық аймақтар: Жұмсақтық
+	Maintain Audio Pitch	Дыбыс биіктігін сақтау

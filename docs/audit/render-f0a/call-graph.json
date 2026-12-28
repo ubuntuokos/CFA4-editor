@@ -2849,6 +2849,13 @@
    "class": "other",
    "crate": "cfa4-audio-dsp",
    "kind": "struct",
+   "module": "stretch.rs",
+   "name": "Wsola"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-audio-dsp",
+   "kind": "struct",
    "module": "sync.rs",
    "name": "DriftFit"
   },
@@ -6567,7 +6574,28 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic.rs",
+   "name": "Stroke"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "StrokeStyle"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
    "name": "TextProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "TrimProps"
   },
   {
    "class": "other",
@@ -10496,6 +10524,11 @@
   },
   {
    "from": "cfa4-engine/aaf_omf.rs",
+   "item": "BinId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/aaf_omf.rs",
    "item": "ClipId",
    "to": "cfa4-project"
   },
@@ -11077,6 +11110,11 @@
   {
    "from": "cfa4-engine/commands.rs",
    "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
+   "item": "Shared",
    "to": "cfa4-project"
   },
   {
@@ -11667,11 +11705,6 @@
   {
    "from": "cfa4-engine/dialog_defaults.rs",
    "item": "find",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/dialog_defaults.rs",
-   "item": "graphic",
    "to": "cfa4-project"
   },
   {
@@ -12481,7 +12514,7 @@
   },
   {
    "from": "cfa4-engine/interchange.rs",
-   "item": "ItemId",
+   "item": "BinId",
    "to": "cfa4-project"
   },
   {
@@ -18321,6 +18354,31 @@
   },
   {
    "from": "cfa4-render/scheduler.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/shape_trim.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/stretch.rs",
+   "item": "stretch",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-render/stretch.rs",
+   "item": "AudioBuffer",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-render/stretch.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/stretch.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

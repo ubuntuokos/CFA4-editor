@@ -7056,3 +7056,18 @@
 	Manual setup. CFA4 runs none of these commands.	Configuración manual. CFA4 no ejecuta ninguno de estos comandos.
 	Install preview (not run)	Vista previa de la instalación (no se ejecuta)
 	Undo preview (not run)	Vista previa de la reversión (no se ejecuta)
+	Ticked attributes are removed.	Los atributos marcados se eliminan.
+	Three-Way Color Corrector	Corrector de color de tres vías
+	Tonal Range	Rango tonal
+	Shadow Hue	Sombras: Tono
+	Shadow Balance	Sombras: Balance
+	Shadow Level	Sombras: Nivel
+	Shadow Softness	Sombras: Suavidad
+	Midtone Hue	Medios tonos: Tono
+	Midtone Balance	Medios tonos: Balance
+	Midtone Level	Medios tonos: Nivel
+	Highlight Hue	Iluminaciones: Tono
+	Highlight Balance	Iluminaciones: Balance
+	Highlight Level	Iluminaciones: Nivel
+	Highlight Softness	Iluminaciones: Suavidad
+	Maintain Audio Pitch	Mantener el tono del audio

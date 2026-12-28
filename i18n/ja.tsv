@@ -7055,3 +7055,18 @@
 	Manual setup. CFA4 runs none of these commands.	手動設定です。CFA4 はこれらのコマンドを一切実行しません。
 	Install preview (not run)	インストールのプレビュー（実行されません）
 	Undo preview (not run)	元に戻す手順のプレビュー（実行されません）
+	Ticked attributes are removed.	チェックした属性は削除されます。
+	Three-Way Color Corrector	3ウェイカラー補正
+	Tonal Range	階調範囲
+	Shadow Hue	シャドウ：色相
+	Shadow Balance	シャドウ：バランス
+	Shadow Level	シャドウ：レベル
+	Shadow Softness	シャドウ：柔らかさ
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：バランス
+	Midtone Level	中間調：レベル
+	Highlight Hue	ハイライト：色相
+	Highlight Balance	ハイライト：バランス
+	Highlight Level	ハイライト：レベル
+	Highlight Softness	ハイライト：柔らかさ
+	Maintain Audio Pitch	オーディオのピッチを維持
