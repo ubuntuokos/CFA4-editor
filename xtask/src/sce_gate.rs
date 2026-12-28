@@ -59,6 +59,8 @@ const CONDITIONS: &[Condition] = &[
         checks: &[
             t("cfa4-export", "mp4_and_mov_copy_bit_exact_into_mp4_and_mov"),
             t("cfa4-export", "h264_and_hevc_with_aac_copy_into_transport_streams"),
+            t("cfa4-export", "av1_opus_webm_copies_bit_exact_and_keeps_the_opus_trim"),
+            t("cfa4-export", "av1_opus_mp4_copies_into_webm_and_matroska"),
             NoRefs { dir: COPY_DIR, patterns: ENCODE_PATHS },
         ],
     },
@@ -69,6 +71,9 @@ const CONDITIONS: &[Condition] = &[
             t("cfa4-export", "mp4_and_mov_copy_bit_exact_into_mp4_and_mov"),
             t("cfa4-export", "selected_tracks_are_copied_in_the_requested_order"),
             t("cfa4-export", "sample_groups_and_dependency_flags_are_carried_bit_exact"),
+            t("cfa4-export", "a_track_selection_copies_only_those_tracks"),
+            t("cfa4-export", "a_track_selection_copies_only_the_chosen_tracks"),
+            t("cfa4-export", "a_copy_is_validated_against_the_requested_container"),
         ],
     },
     Condition {
@@ -133,6 +138,8 @@ const CONDITIONS: &[Condition] = &[
             t("cfa4-export", "ffmpeg_decodes_the_copy_to_the_source_frames"),
             t("cfa4-export", "ffprobe_reads_the_copy"),
             t("cfa4-export", "ffmpeg_decodes_the_copy_to_the_source_pictures"),
+            t("cfa4-export", "av1_opus_mp4_copies_into_webm_and_matroska"),
+            t("cfa4-export", "av1_opus_webm_copies_bit_exact_and_keeps_the_opus_trim"),
         ],
     },
     Condition {
@@ -143,6 +150,10 @@ const CONDITIONS: &[Condition] = &[
             t("cfa4-export", "an_existing_output_is_kept_unless_replacing_is_approved"),
             t("cfa4-export", "a_cancelled_copy_leaves_nothing_behind"),
             t("cfa4-export", "a_cancelled_or_refused_copy_leaves_nothing"),
+            t("cfa4-export", "a_cancelled_copy_publishes_nothing"),
+            t("cfa4-export", "refusals_name_a_code_and_publish_nothing"),
+            t("cfa4-export", "webm_refuses_what_its_subset_does_not_hold"),
+            t("cfa4-export", "a_damaged_source_is_refused_not_copied_with_frames_missing"),
         ],
     },
     Condition {

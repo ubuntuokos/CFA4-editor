@@ -1,7 +1,7 @@
 # cfa4-dcp-validate
 
 This crate is the DCP validation API, task DCP-03 of
-[the DCP validation plan](../../docs/plans/DCP-VALIDATION-2026-10-27.md). It follows the layout and
+[the DCP validation plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/DCP-VALIDATION-2026-10-27.md). It follows the layout and
 API proposed in [DCP-00](../../docs/audit/DCP-00-CAPABILITY-AUDIT-2026-10-27.md) §6.3–6.4. It
 contains:
 
@@ -145,6 +145,8 @@ The native backend implements these rules:
 | `DCP.RDD52.010` | Timed text (RDD 52 7.2, 10.4; ISDCF Doc 9 for `ClosedCaption`): `Language`, `StartTime` 0, first subtitle not before 4 s, spots of at least 15 frames, at least 2 frames between subtitles (warnings); closed captions with no image, no fade, no overlap and at most 3 lines (failures). Line lengths (closed caption 32, subtitle 52 recommended and 79 at most), characters outside ISO 8859-1 plus the note sign and a closed caption document over 256 kB are checked too. Not yet checked: the reel size limits and UUID v4. Profile version 4. Only in `rdd52-bv21`. |
 | `DCP.RDD52.011` | Sound track files (RDD 52 10.3): ST 429-2 Channel Configuration 4, a soundfield group label, no `GroupOfSoundfieldGroupsLabelSubDescriptor`, no label on channels 9, 10 and 16 or twice on one channel, labels inside the channel count, and the same layout in every reel. Not yet checked: that channels 9, 10, 16 and unused channels are silent, and the ST 428-12 label values. Profile version 5. Only in `rdd52-bv21`. |
 | `DCP.RDD52.012` | Composition metadata (RDD 52 8.6, ST 429-16): the first `CompositionMetadataAsset`'s `Application` extension metadata has the `DCP Constraints Profile` `SMPTE-RDD-52:2020-Bv2.1` (warning when only an `IAB Profile` is named), and its `MainSoundConfiguration` has a soundfield of 51, 71, SDS or M, at most 16 channels, none twice. Profile version 6. Only in `rdd52-bv21`. |
+| `DCP.RDD52.013` | Composition metadata (RDD 52 8.6, ST 429-16): the first `CompositionMetadataAsset` has a `MainPictureStoredArea` equal to the stored size of the picture track file (when readable), a `MainPictureActiveArea` that fits inside it (warning when absent), and, with sound, exactly one `MCASubDescriptors` element (warning when none). Profile version 7. Only in `rdd52-bv21`. |
+| `DCP.DELIV.001` | Delivery note (ISDCF Doc 14, optional in `interop-cinema` 5 and `delivery-preflight` 6): an encrypted Interop composition has timed text that is not encrypted, because Interop subtitles cannot be. Always a warning. |
 | `DCP.RDD52.008` | Encrypted picture and sound track files carry the HMAC-SHA1 message integrity code (RDD 52 10.1). Only in `rdd52-bv21`. One key per reel is not an RDD 52 rule and is left to the DCSS comparison. |
 
 `DCP.MARK.001` checks each composition's markers:
@@ -205,7 +207,7 @@ A missing TLM marker, a 4K frame without a POC marker, a frame without the multi
 transform (MCT) and a codestream that does not end with EOC are `WARNING`. The MCT (the ICT on
 X'Y'Z') is allowed: libdcp's `dcpverify` requires it and the DCI DCSS (§4.3.2) has every decoder
 apply the inverse ICT; the ISO/IEC 15444-1 profile table itself was not checked
-([CFA4-DCPVAL-LIBDCP-001](../../docs/plans/CFA4-DCPVAL-LIBDCP-001-FINAL-1.0.md), D2 and D4). The same problem in many frames is one finding with the first frame and a count.
+([CFA4-DCPVAL-LIBDCP-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DCPVAL-LIBDCP-001-FINAL-1.0.md), D2 and D4). The same problem in many frames is one finding with the first frame and a count.
 An encrypted file's codestreams are `UNCHECKED`: they need the content key.
 
 `DCP.PIC.001` (DCI, ST 428-21, ST 429-7, ST 429-10):

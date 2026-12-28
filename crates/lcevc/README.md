@@ -22,8 +22,7 @@ It is a port of V-Nova's LCEVCdec 4.3.1 (<https://github.com/v-novaltd/LCEVCdec>
 `dequant.c`, `transform.c`, `transform_unit.c`, `decode.c`), `src/common/src/ln_fp_scaled.c`,
 `src/pipeline_cpu/src/tasks_cpu.cpp` and the `pixel_processing` upscale and conversion loops.
 
-Supported: every bitstream feature LCEVCdec's CPU pipeline decodes for progressive pictures
-without tiles: 4:0:0 / 4:2:0 / 4:2:2 / 4:4:4, 8 to 14 bits (base and enhancement depths can
+Supported: every bitstream feature LCEVCdec's CPU pipeline decodes: 4:0:0 / 4:2:0 / 4:2:2 / 4:4:4, 8 to 14 bits (base and enhancement depths can
 differ), DD (2×2) and DDS (4×4) transforms, 0D / 1D / 2D scaling per level, all upsample kernels
 including the adaptive cubic, predicted average, prefix-coded and RLE-only chunks, the temporal
 buffer with reduced signalling and refresh, deblocking, quantisation matrices (all modes),
@@ -37,8 +36,23 @@ S-filter (sharpening, additional info type 23): the luma plane of the output is 
 LCEVCdec's integer Laplacian filter. As in LCEVCdec the setting only takes effect when the same
 access unit carries a sequence, global, SEI or HDR block.
 
-Not supported (the picture comes out as the upscaled base): tiled enhancement, dithering,
-and the `lvc1` track / TS `stream_type` 0x36 carriages (detected, the base plays).
+Dithering (dithering control, type and strength in the picture configuration): the same
+integer arithmetic as LCEVCdec's scalar paths (xoshiro128+ table of 16384 values, one random
+start per source row, the dither of every upscale, or of the sharpen pass when the luma plane is
+sharpened or nothing is scaled). `Decoder::set_dither_seed` sets the table's seed (LCEVCdec's
+`dither_seed`; 0 means a fixed default here, not the wall clock), and the dither of a picture
+follows its timestamp: the picture number from 1, or `decode_at`'s argument. LCEVCdec reads past
+the end of its table on about one row in a thousand; `Decoded::dither_exact` is `false` for a
+picture where that happened, because LCEVCdec's own result is undefined there.
+
+Tiles (`tile_dimensions_type` 512x256, 1024x512 or custom, block type 4): the per-layer
+run-length-only flags, the entropy-enabled flags per chunk (bits or run-length coded), the chunk
+sizes (inline, prefix coded or prefix-coded differences) and every tile of every plane at both
+levels of quality, including the temporal chunks per tile; tiles are decoded in block order, as in
+LCEVCdec.
+
+Not supported (the picture comes out as the upscaled base): the `lvc1` track / TS `stream_type`
+0x36 carriages (detected, the base plays).
 
 ## Licence and patents
 

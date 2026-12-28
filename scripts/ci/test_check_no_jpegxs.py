@@ -35,6 +35,11 @@ class CheckNoJpegXsTests(unittest.TestCase):
         dirty = clean + " DEV.L. jpegxs  JPEG XS (ISO/IEC 21122)\n"
         self.assertEqual(len(check.scan_codecs(dirty, "x")), 1)
 
+    def test_a_bare_descriptor_without_decoder_and_encoder_is_not_a_codec(self) -> None:
+        self.assertEqual(check.scan_codecs(" ..VILS jpegxs               JPEG XS\n", "x"), [])
+        self.assertEqual(len(check.scan_codecs(" D.VILS jpegxs               JPEG XS\n", "x")), 1)
+        self.assertEqual(len(check.scan_codecs(" .EVILS jpegxs              JPEG XS\n", "x")), 1)
+
     def test_rtp_encoding_name_counts(self) -> None:
         self.assertEqual(len(check.scan_codecs("a=rtpmap:96 jxsv/90000", "x")), 1)
 
@@ -66,6 +71,28 @@ class CheckNoJpegXsTests(unittest.TestCase):
             self.assertEqual(check.main(["--tree", tmp]), 0)
             (Path(tmp) / "jpegxs.so").write_text("x", encoding="utf-8")
             self.assertEqual(check.main(["--tree", tmp]), 1)
+
+
+class PackageScriptWiringTests(unittest.TestCase):
+    """package.sh runs the checker on every path that makes a package (XII.5), the live-studio one included."""
+
+    SCRIPT = Path(__file__).resolve().parents[2] / "packaging/linux/package.sh"
+
+    def calls(self) -> list[str]:
+        return [ln.strip() for ln in self.SCRIPT.read_text(encoding="utf-8").splitlines() if "check_no_jpegxs.py" in ln]
+
+    def test_the_live_studio_tree_and_every_deb_are_checked(self) -> None:
+        calls = "\n".join(self.calls())
+        self.assertIn('--tree "$LIVE"', calls)
+        for deb in ('"$DIST/$BASENAME.deb"', 'cfa4-restricted-extras-$VERSION-linux-$ARCH.deb', 'cfa4-live-studio-$VERSION-linux-$ARCH.deb'):
+            self.assertTrue(any("--deb" in c and deb in c for c in self.calls()), deb)
+
+    def test_the_ffmpeg_codec_list_is_checked(self) -> None:
+        self.assertTrue(any("--codecs -" in c for c in self.calls()))
+
+    def test_the_live_tree_is_checked_before_it_is_packed(self) -> None:
+        text = self.SCRIPT.read_text(encoding="utf-8")
+        self.assertLess(text.index('--tree "$LIVE"'), text.index('"$HERE/nfpm-live-studio.yaml"'))
 
 
 if __name__ == "__main__":

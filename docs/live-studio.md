@@ -3,7 +3,7 @@
 How a person or an agent puts a camera, a screen or window, and sound into a live studio scene
 (CFA4-LIVE-STUDIO-001, phase S2). The engine commands are the interface (`cfa4-cli serve`, the
 control channel, MCP); the Qt6 surface for them is a later step. Developer detail of the host is in
-[`crates/obs/README.md`](../crates/obs/README.md). Plan: [`plans/CFA4-LIVE-STUDIO-001.md`](plans/CFA4-LIVE-STUDIO-001.md).
+[`crates/obs/README.md`](../crates/obs/README.md). Plan: [`plans/CFA4-LIVE-STUDIO-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md).
 
 ## Sources
 

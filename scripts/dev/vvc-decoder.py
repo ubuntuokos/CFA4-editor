@@ -17,7 +17,12 @@ into target/vvc-decoder-asan; it is for fuzzing only, never shipped.
 default) and fails on a sanitizer report, a crash by signal or a hang; failing inputs are kept in
 target/vvc-fuzz/failures.
 
+`vtm` builds the JVET reference decoder (VTM, DecoderApp) at the pin in packaging/vvc-decode/vtm.json
+into target/vvc-vtm. It is the second decoder of gate G3 (the export test decodes the exported file with it); a
+test tool only, never shipped.
+
 Usage:
+    python3 scripts/dev/vvc-decoder.py vtm [--jobs N]
     python3 scripts/dev/vvc-decoder.py build [--prefix DIR] [--sanitize] [--jobs N]
     python3 scripts/dev/vvc-decoder.py fixtures [--jobs N]
     python3 scripts/dev/vvc-decoder.py fuzz [--helper EXE] [--rounds N] [--seconds N] [--seed N]
@@ -54,7 +59,10 @@ def run(cmd: list[str], **kw) -> None:
 
 def fetch(pin: dict, src: Path) -> None:
     if src.exists():
-        return
+        head = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
+        if head == pin["commit"]:
+            return
+        shutil.rmtree(src)  # a checkout of another (older) pin: start again
     src.parent.mkdir(parents=True, exist_ok=True)
     for cmd in (
         ["git", "init", "-q", str(src)],
@@ -105,6 +113,30 @@ def ffmpeg() -> str:
     for p in sorted(Path("/opt/cfa4").glob("ffmpeg-*/bin/ffmpeg"), reverse=True):
         return str(p)
     return shutil.which("ffmpeg") or die("ffmpeg not found")
+
+
+def cmd_vtm(args: argparse.Namespace) -> int:
+    pin = json.loads((PKG / "vtm.json").read_text(encoding="utf-8"))
+    prefix = ROOT / "target" / "vvc-vtm"
+    exe, stamp = prefix / "bin" / "DecoderApp", prefix / "VTM_COMMIT"
+    if exe.is_file() and stamp.is_file() and stamp.read_text().strip() == pin["commit"]:
+        print(f"DecoderApp already built in {prefix}")
+        return 0
+    work = prefix / "work"
+    src, build = work / "src", work / "build"
+    fetch(pin, src)
+    run(["cmake", "-S", str(src), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"])
+    run(["cmake", "--build", str(build), "--target", "DecoderApp", "-j", str(args.jobs)])
+    found = sorted(src.glob("bin/**/DecoderApp")) or sorted(build.glob("**/DecoderApp"))
+    found = [p for p in found if p.is_file()]
+    if not found:
+        die("DecoderApp was not built")
+    (prefix / "bin").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(found[0], exe)
+    stamp.write_text(pin["commit"] + "\n")
+    shutil.rmtree(work, ignore_errors=True)
+    print(f"built {exe} ({pin['version']})")
+    return 0
 
 
 def cmd_fixtures(args: argparse.Namespace) -> int:
@@ -234,6 +266,9 @@ def main() -> int:
     b.add_argument("--sanitize", action="store_true")
     b.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     b.set_defaults(fn=cmd_build)
+    t = sub.add_parser("vtm")
+    t.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
+    t.set_defaults(fn=cmd_vtm)
     f = sub.add_parser("fixtures")
     f.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     f.set_defaults(fn=cmd_fixtures)

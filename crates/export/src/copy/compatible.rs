@@ -380,9 +380,7 @@ pub fn validate_copy(req: &StrictCopyRequest, progress: &Progress) -> Result<Str
         }
         CopyContainer::MpegTs => MuxFormat::Ts,
         CopyContainer::M2ts => MuxFormat::M2ts,
-        CopyContainer::Matroska | CopyContainer::WebM => {
-            return Err(CopyError::new(Code::ContainerUnsupported, "Matroska output is not implemented for Stream Copy yet"));
-        }
+        CopyContainer::Matroska | CopyContainer::WebM => return super::mp4_matroska::validate_mp4_matroska_output(req, progress),
     };
     let tracks = select_tracks(&f, req.tracks.as_deref(), &mut skipped, false)?;
     let mut adapters = Vec::with_capacity(tracks.len());

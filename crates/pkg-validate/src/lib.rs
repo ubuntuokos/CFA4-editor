@@ -16,6 +16,7 @@
 mod glob;
 mod hashing;
 mod manifest;
+mod meta;
 pub mod profile;
 mod qc;
 pub mod report;
@@ -23,8 +24,8 @@ pub mod rules;
 mod validate;
 mod walk;
 
-pub use profile::{Algorithm, ManifestSpec, PackageProfile, ProfileError, ProfileRule, QcSpec};
-pub use report::{Counts, ValidationReport, Verdict};
+pub use profile::{Algorithm, ManifestSpec, MetaSpec, PackageProfile, ProfileError, ProfileRule, QcSpec};
+pub use report::{Counts, Overall, ValidationReport, Verdict};
 pub use validate::{ValidationControl, ValidationRequest, validate};
 
 use serde::{Deserialize, Serialize};

@@ -287,6 +287,7 @@ fn apply(target: &mut Plane, cmd: Cmd, x: u32, y: u32, size: u32, res: &[i16; 16
     }
 }
 
+/// Clears the 32x32 block at `(x, y)` (clipped to the plane, as LCEVCdec does, not to a tile).
 fn clear_block(target: &mut Plane, x: u32, y: u32) {
     let (x, y) = (x as usize, y as usize);
     let h = 32.min(target.height.saturating_sub(y));
@@ -301,18 +302,42 @@ fn clear_block(target: &mut Plane, x: u32, y: u32) {
 /// Decodes the residuals of `plane` at `loq` (0 or 1) and applies them to `target` (the
 /// temporal buffer for LOQ0 with temporal prediction, otherwise the picture itself).
 pub(crate) fn decode(g: &Global, f: &Frame, data: &[u8], qm: &[[u8; 16]; 2], plane: usize, loq: usize, target: &mut Plane) -> Result<(), Error> {
-    let chunks = f.residual.get(plane).and_then(|p| p.get(loq));
     let qm_loq = qm.get(loq).ok_or(Error::Invalid("quant matrix"))?;
     let dq = dequant(g, f, qm_loq, plane, loq);
+    let layers = g.num_layers();
+    let chunks = f.residual.get(plane).and_then(|p| p.get(loq));
+    let temporal_chunks = if loq == 0 && f.temporal_signalling_present { f.temporal.get(plane) } else { None };
+    for tile in 0..g.num_tiles(plane, loq) {
+        let rect = g.tile_rect(plane, loq, tile);
+        let layer_chunks = chunks.and_then(|c| c.get(tile * layers..(tile + 1) * layers));
+        let temporal_chunk = temporal_chunks.map(|t| t.get(tile).ok_or(Error::Invalid("missing temporal chunk"))).transpose()?;
+        decode_tile(g, f, data, &dq, loq, target, rect, layer_chunks, temporal_chunk)?;
+    }
+    Ok(())
+}
+
+/// One tile of `decode`: `rect` is its start and size in the plane.
+#[allow(clippy::too_many_arguments)]
+fn decode_tile(
+    g: &Global,
+    f: &Frame,
+    data: &[u8],
+    dq: &Dequant,
+    loq: usize,
+    target: &mut Plane,
+    rect: (u32, u32, u32, u32),
+    chunks: Option<&[crate::config::Chunk]>,
+    temporal_chunk: Option<&crate::config::Chunk>,
+) -> Result<(), Error> {
     let temporal_enabled = g.temporal_enabled;
     let temporal_refresh = temporal_enabled && f.temporal_refresh;
     let num_layers = g.num_layers();
     let dds = g.dds;
     let tu_shift = if dds { 2 } else { 1 };
     let tu_size = 1u32 << tu_shift;
-    let raster_order = !temporal_enabled;
+    let raster_order = !temporal_enabled && g.tile_type == 0;
     let one_d = g.scaling.get(loq).copied() == Some(Scaling::Horizontal);
-    let (w, h) = g.plane_size(loq, plane);
+    let (tile_x, tile_y, w, h) = rect;
     let tu = Tu::new(w, h, tu_shift).ok_or(Error::Invalid("plane is not a whole number of transforms"))?;
     if tu.total == 0 {
         return Ok(());
@@ -328,11 +353,9 @@ pub(crate) fn decode(g: &Global, f: &Frame, data: &[u8], qm: &[[u8; 16]; 2], pla
             layers.push(entropy::Residual::new(c.enabled, c.rle_only, chunk_bytes(c))?);
         }
     }
-    let mut temporal_dec = if loq == 0 && f.temporal_signalling_present {
-        let c = f.temporal.get(plane).ok_or(Error::Invalid("missing temporal chunk"))?;
-        Some(entropy::Temporal::new(c.enabled, c.rle_only, chunk_bytes(c))?)
-    } else {
-        None
+    let mut temporal_dec = match temporal_chunk {
+        Some(c) => Some(entropy::Temporal::new(c.enabled, c.rle_only, chunk_bytes(c))?),
+        None => None,
     };
     let has_temporal = temporal_dec.is_some();
 
@@ -437,6 +460,7 @@ pub(crate) fn decode(g: &Global, f: &Frame, data: &[u8], qm: &[[u8; 16]; 2], pla
 
         let block_tu_count = if has_temporal { i32::try_from(tu.block_tu_count(tu_index)).unwrap_or(0) } else { 0 };
         let (x, y) = if raster_order { tu.raster(tu_index) } else { tu.block_raster(tu_index) };
+        let (x, y) = (x + tile_x, y + tile_y);
         let mut cleared = false;
         if block_start && clear_queue > 0 {
             clear_block(target, x, y);

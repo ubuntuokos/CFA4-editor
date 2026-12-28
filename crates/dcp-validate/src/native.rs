@@ -55,6 +55,8 @@ const IMPLEMENTED: &[&str] = &[
     RDD52_TIMED_TEXT,
     RDD52_MCA,
     RDD52_METADATA_FIELDS,
+    RDD52_AREAS,
+    DELIVERY_INTEROP_SUBTITLES,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -210,6 +212,8 @@ impl Run<'_> {
             RDD52_TIMED_TEXT,
             RDD52_MCA,
             RDD52_METADATA_FIELDS,
+            RDD52_AREAS,
+            DELIVERY_INTEROP_SUBTITLES,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -500,6 +504,12 @@ impl Run<'_> {
         }
         if self.request.profile.contains(RDD52_TRACKS) {
             self.rule(RDD52_TRACKS, crate::rdd52::tracks(cpls));
+        }
+        if self.request.profile.contains(DELIVERY_INTEROP_SUBTITLES) {
+            self.rule(DELIVERY_INTEROP_SUBTITLES, crate::delivery::interop_subtitles(cpls));
+        }
+        if self.request.profile.contains(RDD52_AREAS) {
+            self.rule(RDD52_AREAS, crate::rdd52::areas(cpls, files));
         }
         if self.request.profile.contains(RDD52_METADATA_FIELDS) {
             self.rule(RDD52_METADATA_FIELDS, crate::rdd52::metadata_fields(cpls));

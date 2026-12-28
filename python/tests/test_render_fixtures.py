@@ -13,7 +13,8 @@ import pytest
 
 from cfa4_devtools import render_fixtures as rf
 
-PLAN = rf.ROOT / "docs" / "plans" / "CFA4-RENDER-INTEGRATION-PLAN-001.md"
+# The plan lives in CFA4-Plans (AGENTS.md R1.14d); the surviving local AC meter map names every AC.
+PLAN = rf.ROOT / "docs" / "audit" / "render-f0v" / "F0V-ac-meter-map.md"
 
 
 def test_committed_manifest_is_current() -> None:
@@ -27,8 +28,8 @@ def test_names_and_outputs_are_unique() -> None:
 
 
 def test_every_fixture_names_a_defined_acceptance_criterion() -> None:
-    defined = set(re.findall(r"\| (AC-\d\d[abc]?) \|", PLAN.read_text(encoding="utf-8")))
-    assert defined, "plan copy has no AC table"
+    defined = set(re.findall(r"\| (AC-\d\d[abc]?) ", PLAN.read_text(encoding="utf-8")))
+    assert defined, "AC meter map has no AC rows"
     for fx in rf.FIXTURES:
         assert fx.acs, fx.name
         assert set(fx.acs) <= defined, (fx.name, set(fx.acs) - defined)

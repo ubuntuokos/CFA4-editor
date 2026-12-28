@@ -701,6 +701,8 @@ pub(crate) fn check_sei(data: &[u8], length_size: u8, codec: Codec, d: usize, cf
     let droppable = |kind: u32| SEI_DROPPABLE.contains(&kind) || (codec == Codec::Hevc && matches!(kind, 129 | 130 | 132));
     visit_sei(data, length_size, codec, |kind, payload| {
         match kind {
+            // HEVC: HDR Vivid dynamic metadata is per picture and is written back after the re-encode
+            SEI_USER_DATA_REGISTERED if codec == Codec::Hevc && is_vivid_t35(payload) => {}
             SEI_USER_DATA_REGISTERED => {
                 return Err(incompatible(format!("packet {d} carries SEI user data (captions or other per-picture metadata) a re-encode would drop")));
             }
@@ -729,6 +731,26 @@ pub(crate) fn check_sei(data: &[u8], length_size: u8, codec: Codec, d: usize, cf
         }
         Ok(())
     })
+}
+
+/// A `user_data_registered_itu_t_t35` SEI payload that starts like HDR Vivid dynamic metadata
+/// (T/UWA 005.2-1): country code 0x26, terminal provider code 0x0004, oriented code 0x0005..=0x0008.
+pub(crate) fn is_vivid_t35(payload: &[u8]) -> bool {
+    matches!(payload.get(..5), Some([0x26, 0x00, 0x04, 0x00, 0x05..=0x08]))
+}
+
+/// The HDR Vivid dynamic metadata of one HEVC packet as ready SEI NAL units (no length prefix), one
+/// per message, in packet order. Anything that does not parse is an error, not a silent drop.
+pub(crate) fn vivid_sei_nals(data: &[u8], length_size: u8) -> Result<Vec<Vec<u8>>, SmartCutError> {
+    use cfa4_hdrvivid::embed::{SeiCodec, dynamic_from_sei_nal, dynamic_sei_nal};
+    let bad = |e: cfa4_hdrvivid::Error| incompatible(format!("HDR Vivid metadata of a re-encoded picture: {e}"));
+    let mut out = Vec::new();
+    for nal in nals(data, length_size)? {
+        for payload in dynamic_from_sei_nal(SeiCodec::Hevc, nal).map_err(bad)? {
+            out.push(dynamic_sei_nal(SeiCodec::Hevc, &payload).map_err(bad)?);
+        }
+    }
+    Ok(out)
 }
 
 /// UUIDs of the unregistered SEIs in which known encoders only name themselves and their

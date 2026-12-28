@@ -140,3 +140,19 @@ GESTURE_INK: Final = "#50a0ff"
 SURFACE_BACKGROUND: Final = "#202226"
 SURFACE_FOREGROUND: Final = "#ebedf0"
 SURFACE_ACCENT: Final = "#4f9dff"
+
+# --- DS3f: what the DS3a-e batches left (CFA4-DESIGN-SYSTEM-001 1.4), moved here without change --------------------------
+EXPORT_ERROR_RED: Final = "#d04040"  # the export dialog's range warning, problem and summary labels
+CREDITS_PICTURE_BG: Final = "#000000"  # the credits picture (QSS "#000")
+CREDITS_PICTURE_TEXT: Final = "#888888"  # QSS "#888"
+CREDITS_PREVIEW_BG: Final = "#111111"  # the credits template preview (QSS "#111")
+CURVE_PALETTE: Final = ("#4aa3ff", "#ff8a4a", "#58c47a", "#d86ad8", "#e0c341", "#4ad8d0", "#e05a6a")  # recipes: one per curve, cycled
+PLAN_MARK_YELLOW: Final[RGBA] = (255, 220, 0, 90)  # the Plan Review's annotation mark
+DIFF_ADDED_TEXT: Final[RGB] = (0, 128, 0)  # Compare Versions
+DIFF_ADDED_BG: Final[RGBA] = (0, 160, 0, 40)
+DIFF_REMOVED_TEXT: Final[RGB] = (176, 0, 0)
+DIFF_REMOVED_BG: Final[RGBA] = (200, 0, 0, 40)
+DIFF_DIM_TEXT: Final[RGB] = (128, 128, 128)
+PLAN_MONO_BG: Final[RGBA] = (128, 128, 128, 40)  # the monospace spans of the Plan Review
+SPECTROGRAM_BG: Final[RGB] = (12, 14, 18)
+SPECTROGRAM_TEXT: Final[RGB] = (180, 180, 180)

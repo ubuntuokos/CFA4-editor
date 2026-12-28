@@ -172,10 +172,10 @@ impl Recorder for CaptureRecorder {
         }
         let mut lost = Vec::new();
         if a.filled > 0 {
-            lost.push(("dropped frames".to_string(), format!("{} frame(s) filled with the last picture and silence", a.filled)));
+            lost.push(("dropped_frames".to_string(), format!("{} frame(s) filled with the last picture and silence", a.filled)));
         }
         if a.skipped_mode > 0 {
-            lost.push(("format change".to_string(), format!("{} frame(s) in another video mode were not written", a.skipped_mode)));
+            lost.push(("format_change".to_string(), format!("{} frame(s) in another video mode were not written", a.skipped_mode)));
         }
         if a.markers > 0 {
             lost.push(("markers".to_string(), format!("{} marker(s): MXF OP1a has no marker track", a.markers)));

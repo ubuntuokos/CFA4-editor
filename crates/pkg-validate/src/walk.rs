@@ -33,7 +33,12 @@ pub(crate) fn walk(root: &Path, limits: &Limits) -> Walk {
                 continue;
             }
         };
-        let mut items: Vec<_> = rd.filter_map(Result::ok).collect();
+        // never hold more entries of one folder than the file limit allows: a hostile folder with
+        // millions of entries must not decide how much memory the validator takes
+        let mut items: Vec<_> = rd.filter_map(Result::ok).take(limits.max_files.saturating_add(1)).collect();
+        if items.len() > limits.max_files {
+            w.over_files = true;
+        }
         items.sort_by_key(|e| e.file_name());
         for e in items {
             let name = e.file_name().to_string_lossy().into_owned();

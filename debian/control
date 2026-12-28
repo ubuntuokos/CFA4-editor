@@ -1,0 +1,60 @@
+Source: cfa4
+Section: video
+Priority: optional
+Maintainer: CFA4 contributors <contributors@cfa4.invalid>
+Rules-Requires-Root: no
+Standards-Version: 4.7.0
+Homepage: https://github.com/ubuntuokos/CFA4-editor
+Build-Depends:
+ debhelper-compat (= 13),
+ appstream,
+ cargo-1.97,
+ clang,
+ cmake,
+ desktop-file-utils,
+ libasound2-dev,
+ libclang-dev,
+ libgstreamer-plugins-base1.0-dev,
+ libgstreamer1.0-dev,
+ libudev-dev,
+ libwayland-dev,
+ libxkbcommon-dev,
+ pkgconf,
+ python3,
+ rustc-1.97
+
+Package: cfa4
+Architecture: amd64
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ libasound2t64,
+ libvulkan1 | libegl1,
+ libxkbcommon0,
+ python3 (>= 3.12),
+ python3-pyside6.qtcore (>= 6.10),
+ python3-pyside6.qtgui (>= 6.10),
+ python3-pyside6.qtnetwork (>= 6.10),
+ python3-pyside6.qttest (>= 6.10),
+ python3-pyside6.qtwidgets (>= 6.10)
+Recommends:
+ libdbus-1-3,
+ libva-drm2,
+ libva2,
+ libwayland-client0,
+ libwayland-egl1,
+ libx11-6,
+ libx11-xcb1,
+ libxcursor1,
+ libxi6,
+ libxkbcommon-x11-0,
+ libxrandr2,
+ mesa-vulkan-drivers,
+ python3-pyside6.qtmultimedia (>= 6.10)
+Description: open-source native video editor
+ CFA4 edits video, color and sound: timeline editing, color grading and scopes,
+ effects, titles and captions, audio mixing and export. The editor is a Qt 6 GUI
+ driving the Rust engine of cfa4-cli.
+ .
+ This source-built package has no FFmpeg backend, DCP mastering, live studio or
+ patent-restricted encoders yet.

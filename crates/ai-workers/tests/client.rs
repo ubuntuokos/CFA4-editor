@@ -18,7 +18,7 @@ enum Mode {
 
 fn transcript() -> Transcript {
     let mut t = Transcript { language: "en".into(), source: "whisper-base".into(), ..Default::default() };
-    t.words.push(Word { text: "hello".into(), start: cfa4_time::Tick(0), end: cfa4_time::Tick(1_000_000), speaker: None, confidence: 1.0 });
+    t.words.push(Word { text: "hello".into(), start: cfa4_time::Tick(0), end: cfa4_time::Tick(1_000_000), speaker: None, confidence: 1.0, language: None });
     t
 }
 
