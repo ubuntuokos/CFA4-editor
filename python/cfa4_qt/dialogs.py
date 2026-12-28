@@ -137,6 +137,7 @@ def path_params(
     if cid in ("presets.export", "presets.import"):
         filt = tr("Effect presets") + " (*.json)"
         if cid == "presets.import":
+            filt = tr("Effect presets") + " (*.json *.prfpset)"
             path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), "", filt)
             return {"path": path} if path else {"__cancel__": True}
         path, _ = QFileDialog.getSaveFileName(parent, tr(command.label), "", filt)

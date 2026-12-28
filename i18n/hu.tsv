@@ -7133,3 +7133,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Author	Szerző
 	Duration (frames)	Időtartam (képkocka)
 	Time Format	Időformátum
+	Scan Presets Folder	Előbeállítás-mappa beolvasása
+	Open Presets Folder	Előbeállítás-mappa megnyitása

@@ -109,6 +109,7 @@ pub mod plan;
 pub mod plane_track;
 pub mod presets;
 pub mod previews;
+pub mod prfpset;
 pub mod program_overlay;
 pub mod project_archive;
 pub mod project_check;

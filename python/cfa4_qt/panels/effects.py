@@ -14,8 +14,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import QMimeData, QModelIndex, QPoint, QRect, QSettings, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QDrag, QFont, QIcon, QImage, QPainter, QPixmap
+from PySide6.QtCore import QMimeData, QModelIndex, QPoint, QRect, QSettings, QSize, Qt, Signal, QUrl
+from PySide6.QtGui import QColor, QDesktopServices, QDrag, QFont, QIcon, QImage, QPainter, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QHBoxLayout,
@@ -457,7 +457,11 @@ class EffectsPanel(QWidget):
         kind = it.data(0, ROLE_KIND)
         eid = str(it.data(0, ROLE_ID))
         menu = QMenu(self)
-        if kind == "transition":
+        if kind == "folder" and eid == "Presets":
+            menu.addAction(tr("Import Presets…"), lambda: self.run.emit("presets.import", {})).setObjectName("effects.presetsMenu.import")
+            menu.addAction(tr("Scan Presets Folder"), lambda: self.command.emit("presets.scan", {})).setObjectName("effects.presetsMenu.scan")
+            menu.addAction(tr("Open Presets Folder"), self._open_presets_folder).setObjectName("effects.presetsMenu.open")
+        elif kind == "transition":
             # the transition Apply Default Transitions (Ctrl+D) adds from now on (upstream #3573)
             menu.addAction(tr("Set as Default Transition"), lambda: self.command.emit(
                 "effects.setDefaultTransition", {"effect": eid})).setObjectName("effects.itemMenu.setDefaultTransition")
@@ -465,13 +469,23 @@ class EffectsPanel(QWidget):
             menu.addAction(tr("Apply to Selected Clips"), lambda: self._apply(eid, kind)).setObjectName("effects.presetMenu.apply")
         elif kind == "preset":
             name = eid[len("preset:"):]
-            builtin = next((bool(p.get("builtin")) for p in self.presets if p.get("name") == name), True)
-            if not builtin:
+            preset = next((p for p in self.presets if p.get("name") == name), {"builtin": True})
+            # a preset from the Effect Presets folder comes back at the next scan, so it isn't deleted here
+            if not preset.get("builtin") and not preset.get("source"):
                 menu.addAction(tr("Delete Preset"), lambda: self.command.emit("presets.delete", {"name": name}))
             menu.addAction(tr("Export Preset…"), lambda: self.run.emit("presets.export", {"names": [name]}))
             menu.addAction(tr("Import Presets…"), lambda: self.run.emit("presets.import", {}))
         if not menu.isEmpty():
             menu.exec(self.tree.viewport().mapToGlobal(pos))
+
+    def _open_presets_folder(self) -> None:
+        def got(r: Any, _b: bytes | None) -> None:
+            folder = r.get("folder") if isinstance(r, dict) else None
+            if folder:
+                QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
+
+        if self.engine is not None:
+            self.engine.execute("presets.scan", {}, on_reply=got, on_error=lambda _m: None)
 
     def _grid_menu(self, pos: QPoint) -> None:
         it = self.grid.itemAt(pos)

@@ -92,6 +92,7 @@ cfa4-cfx = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
+roxmltree = { workspace = true }
 chrono = { workspace = true }
 log = { workspace = true }
 cfa4-docpath = { workspace = true }

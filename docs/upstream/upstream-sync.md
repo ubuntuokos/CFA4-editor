@@ -651,7 +651,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #4255 | logging: escape control characters in a log message so it stays one record | C | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.18.0 | #1580 | #1221: H.264 High 10 and High 10 Intra export in the built-in encoder | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #2632 | Drag and drop folders in project media | C+D | átvesz (motor + Qt6; a mappák behúzása már ment, a hibaüzenetek jöttek) | kézi port | – | – | folyamatban |
-| 0.18.0 | #2719 | Import Premiere .prfpset files and add Presets folder context menu | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.18.0 | #2719 | Import Premiere .prfpset files and add Presets folder context menu | C+D | átvesz (Qt6+motor): .prfpset import, Effect Presets mappa, a Presets mappa helyi menüje | kézi port | – | – | lezárva |
 | 0.18.0 | #3032 | render, gpu: adjustment layers composited on the GPU | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #3484 | render: turn display-rotated video on the GPU (#3467) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #4010 | Name Apple Intermediate Codec and show why a clip is unreadable (part of #3646) | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |

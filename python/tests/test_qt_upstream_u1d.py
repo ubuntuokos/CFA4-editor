@@ -487,3 +487,32 @@ def test_real_engine_custom_marker_and_clip_colors(app: Any, tmp_path: Path) -> 
         win._quit_confirmed = True
         win.close()
         engine.stop()
+
+
+@pytest.mark.usefixtures("app")
+def test_presets_folder_menu_and_library_presets(monkeypatch: pytest.MonkeyPatch) -> None:
+    from PySide6.QtWidgets import QMenu
+
+    from cfa4_qt.panels import effects
+
+    panel = effects.EffectsPanel(None)
+    panel.presets = [{"name": "Mine", "builtin": False}, {"name": "Filed", "builtin": False, "source": "pack.prfpset"}]
+    panel._rebuild()
+    seen: list[list[str]] = []
+
+    class Recorded(QMenu):
+        def exec(self, *_a: Any) -> None:  # type: ignore[override]  # record instead of opening
+            seen.append([a.text() for a in self.actions()])
+
+    monkeypatch.setattr(effects, "QMenu", Recorded)
+    folder = panel.tree.topLevelItem(0)
+    assert folder is not None
+    folder.setExpanded(True)
+    mine, filed = folder.child(0), folder.child(1)
+    assert mine is not None and filed is not None
+    for row in (folder, mine, filed):
+        panel._menu(panel.tree.visualItemRect(row).center())
+    assert seen[0] == ["Import Presets…", "Scan Presets Folder", "Open Presets Folder"]
+    assert "Delete Preset" in seen[1]
+    assert "Delete Preset" not in seen[2]
+    panel.deleteLater()

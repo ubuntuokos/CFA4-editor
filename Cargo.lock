@@ -2091,6 +2091,7 @@ dependencies = [
  "chrono",
  "image",
  "log",
+ "roxmltree",
  "serde",
  "serde_json",
  "sha2",
