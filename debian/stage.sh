@@ -15,6 +15,7 @@ install -Dm755 "$BIN/cfa4-fetch" "$STAGE/usr/bin/cfa4-fetch"
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4-qt"
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4"
 install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
+install -Dm755 "$BIN/cfa4-db-setup" "$STAGE/usr/libexec/cfa4/cfa4-db-setup"
 
 QT_PY="$STAGE/usr/lib/cfa4/python"
 mkdir -p "$QT_PY"

@@ -30,6 +30,7 @@ override_dh_auto_build:
 	cargo build --release --offline --locked -p cfa4-cli --features "$(FEATURES)"
 	cargo build --release --offline --locked -p cfa4-fetch
 	cargo build --release --offline --locked -p cfa4-system-helper
+	cargo build --release --offline --locked -p cfa4-store --bin cfa4-db-setup
 
 override_dh_auto_test:
 
