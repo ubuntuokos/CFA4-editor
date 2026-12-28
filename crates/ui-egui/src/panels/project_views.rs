@@ -30,6 +30,7 @@ pub fn item_icon(k: &ItemKind) -> Icon {
         ItemKind::Subclip { .. } => Icon::Film,
         ItemKind::AdjustmentLayer { .. } | ItemKind::Graphic { .. } => Icon::Adjust,
         ItemKind::Volume(_) => Icon::Grid,
+        ItemKind::Script(_) => Icon::Adjust,
     }
 }
 

@@ -31,6 +31,7 @@ fn kind_icon(it: &ProjectItem) -> &'static str {
         ItemKind::Subclip { .. } => "film",
         ItemKind::AdjustmentLayer { .. } | ItemKind::Graphic { .. } => "adjust",
         ItemKind::Volume(_) => "grid",
+        ItemKind::Script(_) => "script",
     }
 }
 

@@ -4,7 +4,7 @@ Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
 Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
 Project	Shift+O	source.open	Shift+O	Shift+O
 History	Backspace	history.deleteRedoable	Backspace	Backspace
-### engine / CFA4 Default: 194 bindings
+### engine / CFA4 Default: 196 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
@@ -158,6 +158,8 @@ History	Right	edit.redo	Right	Right
 Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
 Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
 Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Script	Backspace	edit.clear	Backspace	Backspace
+Script	Delete	edit.clear	Delete	Delete
 Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
 Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
 Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
@@ -200,12 +202,13 @@ Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
 Project	Shift+O	source.open	Shift+O	Shift+O
 History	Backspace	history.deleteRedoable	Backspace	Backspace
 ### engine / CFA4 Default: 0 conflicts
-### engine / CFA4 Default: 18 panel overrides
+### engine / CFA4 Default: 19 panel overrides
 Project	Backspace	project.delete	edit.clear
 Timeline	Delete	edit.clear	project.delete
 History	Left	edit.undo	playhead.stepBack
 History	Right	edit.redo	playhead.stepForward
 Timeline	Cmd+W	sequence.close	file.close
+Script	Delete	edit.clear	project.delete
 Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
 Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
 Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
@@ -435,7 +438,7 @@ Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
 Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
 Text	Alt+M	captions.merge	markers.clearCurrent
 Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
-### engine / Final Cut Pro Compatible: 190 bindings
+### engine / Final Cut Pro Compatible: 192 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
@@ -556,6 +559,8 @@ History	Right	edit.redo	Right	Right
 Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
 Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
 Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Script	Backspace	edit.clear	Backspace	Backspace
+Script	Delete	edit.clear	Delete	Delete
 Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
 Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
 Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
@@ -627,12 +632,14 @@ Application	Shift+,	trim.backwardMany	Shift+,	Shift+,
 Application	Shift+.	trim.forwardMany	Shift+.	Shift+.
 Application	Alt+N	file.newBin	Alt+N	Alt+N
 ### engine / Final Cut Pro Compatible: 0 conflicts
-### engine / Final Cut Pro Compatible: 19 panel overrides
+### engine / Final Cut Pro Compatible: 21 panel overrides
 Project	Backspace	project.delete	edit.rippleDelete
 Timeline	Delete	edit.clear	project.delete
 History	Left	edit.undo	playhead.stepBack
 History	Right	edit.redo	playhead.stepForward
 Timeline	Cmd+W	sequence.close	file.close
+Script	Backspace	edit.clear	edit.rippleDelete
+Script	Delete	edit.clear	project.delete
 Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
 Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
 Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
@@ -647,7 +654,7 @@ Properties	Backspace	edit.clear	edit.rippleDelete
 Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
 Project	Shift+O	source.open	markers.goToOut
 History	Backspace	history.deleteRedoable	edit.rippleDelete
-### engine / Avid Media Composer Compatible: 184 bindings
+### engine / Avid Media Composer Compatible: 186 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
@@ -764,6 +771,8 @@ History	Right	edit.redo	Right	Right
 Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
 Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
 Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Script	Backspace	edit.clear	Backspace	Backspace
+Script	Delete	edit.clear	Delete	Delete
 Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
 Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
 Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
@@ -833,10 +842,11 @@ Application	.	trim.forward	.	.
 Application	/	trim.forwardMany	/	/
 Application	F5	markers.add	F5	F5
 ### engine / Avid Media Composer Compatible: 0 conflicts
-### engine / Avid Media Composer Compatible: 14 panel overrides
+### engine / Avid Media Composer Compatible: 15 panel overrides
 Project	Backspace	project.delete	edit.clear
 Timeline	Delete	edit.clear	project.delete
 Timeline	Cmd+W	sequence.close	file.close
+Script	Delete	edit.clear	project.delete
 Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
 Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
 Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
@@ -855,7 +865,7 @@ Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
 Application	Alt+Shift+9	window.workspace.allpanels	Alt+Shift+9	Alt+Shift+9
 Project	Shift+O	source.open	Shift+O	Shift+O
 History	Backspace	history.deleteRedoable	Backspace	Backspace
-### engine+qt / CFA4 Default: 260 bindings
+### engine+qt / CFA4 Default: 262 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
@@ -1063,6 +1073,8 @@ Media Browser	Alt+Left	mediaBrowser.goBack	Alt+Left	Alt+Left
 Media Browser	Alt+Right	mediaBrowser.goForward	Alt+Right	Alt+Right
 Media Browser	Alt+Up	mediaBrowser.goUp	Alt+Up	Alt+Up
 Media Browser	Alt+Shift+F	mediaBrowser.toggleFavorite	Alt+Shift+F	Alt+Shift+F
+Script	Backspace	edit.clear	Backspace	Backspace
+Script	Delete	edit.clear	Delete	Delete
 Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
 Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
 Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
@@ -1117,7 +1129,7 @@ Application	Alt+Shift+9	window.workspace.allpanels	Alt+Shift+9	Alt+Shift+9
 Project	Shift+O	source.open	Shift+O	Shift+O
 History	Backspace	history.deleteRedoable	Backspace	Backspace
 ### engine+qt / CFA4 Default: 0 conflicts
-### engine+qt / CFA4 Default: 24 panel overrides
+### engine+qt / CFA4 Default: 25 panel overrides
 Project	Backspace	project.delete	edit.clear
 Timeline	Delete	edit.clear	project.delete
 History	Left	edit.undo	playhead.stepBack
@@ -1126,6 +1138,7 @@ Timeline	Cmd+W	sequence.close	file.close
 Media Browser	Alt+Left	mediaBrowser.goBack	trim.backward
 Media Browser	Alt+Right	mediaBrowser.goForward	trim.forward
 Media Browser	Alt+Up	mediaBrowser.goUp	graphics.leadingUp
+Script	Delete	edit.clear	project.delete
 Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
 Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
 Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
@@ -1428,7 +1441,7 @@ Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
 Program	Cmd+R	view.showRulers	clip.speedDuration
 Text	Alt+M	captions.merge	markers.clearCurrent
 Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
-### engine+qt / Final Cut Pro Compatible: 251 bindings
+### engine+qt / Final Cut Pro Compatible: 253 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
@@ -1585,6 +1598,8 @@ Media Browser	Alt+Left	mediaBrowser.goBack	Alt+Left	Alt+Left
 Media Browser	Alt+Right	mediaBrowser.goForward	Alt+Right	Alt+Right
 Media Browser	Alt+Up	mediaBrowser.goUp	Alt+Up	Alt+Up
 Media Browser	Alt+Shift+F	mediaBrowser.toggleFavorite	Alt+Shift+F	Alt+Shift+F
+Script	Backspace	edit.clear	Backspace	Backspace
+Script	Delete	edit.clear	Delete	Delete
 Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
 Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
 Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
@@ -1681,13 +1696,15 @@ Application	Shift+.	trim.forwardMany	Shift+.	Shift+.
 Application	Alt+N	file.newBin	Alt+N	Alt+N
 Application	Cmd+E	mode.export	Ctrl+E	Cmd+E
 ### engine+qt / Final Cut Pro Compatible: 0 conflicts
-### engine+qt / Final Cut Pro Compatible: 26 panel overrides
+### engine+qt / Final Cut Pro Compatible: 28 panel overrides
 Project	Backspace	project.delete	edit.rippleDelete
 Timeline	Delete	edit.clear	project.delete
 History	Left	edit.undo	playhead.stepBack
 History	Right	edit.redo	playhead.stepForward
 Timeline	Cmd+W	sequence.close	file.close
 Media Browser	Alt+Up	mediaBrowser.goUp	graphics.leadingUp
+Script	Backspace	edit.clear	edit.rippleDelete
+Script	Delete	edit.clear	project.delete
 Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
 Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
 Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
@@ -1708,7 +1725,7 @@ Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	markers.clearIn
 Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
 Project	Shift+O	source.open	markers.goToOut
 History	Backspace	history.deleteRedoable	edit.rippleDelete
-### engine+qt / Avid Media Composer Compatible: 239 bindings
+### engine+qt / Avid Media Composer Compatible: 241 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
@@ -1863,6 +1880,8 @@ Media Browser	Alt+Left	mediaBrowser.goBack	Alt+Left	Alt+Left
 Media Browser	Alt+Right	mediaBrowser.goForward	Alt+Right	Alt+Right
 Media Browser	Alt+Up	mediaBrowser.goUp	Alt+Up	Alt+Up
 Media Browser	Alt+Shift+F	mediaBrowser.toggleFavorite	Alt+Shift+F	Alt+Shift+F
+Script	Backspace	edit.clear	Backspace	Backspace
+Script	Delete	edit.clear	Delete	Delete
 Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
 Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
 Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
@@ -1949,11 +1968,12 @@ Application	Cmd+]	view.zoomIn	Ctrl+]	Cmd+]
 Application	Cmd+[	view.zoomOut	Ctrl+[	Cmd+[
 Application	F5	markers.add	F5	F5
 ### engine+qt / Avid Media Composer Compatible: 0 conflicts
-### engine+qt / Avid Media Composer Compatible: 17 panel overrides
+### engine+qt / Avid Media Composer Compatible: 18 panel overrides
 Project	Backspace	project.delete	edit.clear
 Timeline	Delete	edit.clear	project.delete
 Timeline	Cmd+W	sequence.close	file.close
 Media Browser	Alt+Up	mediaBrowser.goUp	graphics.leadingUp
+Script	Delete	edit.clear	project.delete
 Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
 Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
 Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown

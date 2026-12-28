@@ -1803,6 +1803,7 @@ impl Cfa4App {
                     }
                     let _ = self.apply_dock(cfa4_ui::docking::Action::Activate { panel: PanelKind::Timeline });
                 }
+                cfa4_engine::Event::CueSource(_) => {}
                 cfa4_engine::Event::OpenSource(_) => {
                     let _ = self.apply_dock(cfa4_ui::docking::Action::Activate { panel: PanelKind::Source });
                 }

@@ -36,6 +36,10 @@ pub const CFA4_PANEL: &[Entry] = &[
     ("mediaBrowser.goForward", "Alt+Right", "Media Browser"),
     ("mediaBrowser.goUp", "Alt+Up", "Media Browser"),
     ("mediaBrowser.toggleFavorite", "Alt+Shift+F", "Media Browser"),
+    ("script.thumbnailBack", "Shift+Left", "Script"),
+    ("script.thumbnailForward", "Shift+Right", "Script"),
+    ("edit.clear", "Backspace", "Script"),
+    ("edit.clear", "Delete", "Script"),
 ];
 
 /// Premiere Pro's default keyboard mapped onto CFA4 commands. CFA4 Default takes

@@ -121,6 +121,7 @@ pub fn event_json(ev: &Event) -> Value {
         Event::Toast { message, error } => json!({"event": "toast", "message": message, "error": error}),
         Event::OpenSequence(i) => json!({"event": "openSequence", "item": i.0}),
         Event::OpenSource(i) => json!({"event": "openSource", "item": i.0}),
+        Event::CueSource(i) => json!({"event": "cueSource", "item": i.0}),
         Event::RevealInProject(i) => json!({"event": "revealInProject", "item": i.0}),
     }
 }

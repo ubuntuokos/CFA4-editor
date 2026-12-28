@@ -106,7 +106,7 @@ static ROWS: &[Row] = &[
         "H.264 / AVC",
         &["h264", "h264enc"],
         Own,
-        Sw("4:2:0 / 4:2:2 / 4:4:4, 8-14 bit, MBAFF / PAFF, lossless; encoder 8-bit 4:2:0"),
+        Sw("4:2:0 / 4:2:2 / 4:4:4, 8-14 bit, MBAFF / PAFF, lossless; encoder 8-bit and 10-bit (High 10) 4:2:0"),
         true,
         Fmt(Format::H264),
     ),
@@ -205,7 +205,7 @@ static ROWS: &[Row] = &[
     audio("DTS, DTS-HD MA", &["dts"], Ported, Sw("core and lossless up to 7.1"), NoEnc),
     audio("Dolby TrueHD", &["truehd"], Ported, Sw("up to 7.1"), NoEnc),
     audio("MPEG-1 Layer I / II (MP1 / MP2)", &["mpa"], Own, Sw(""), AudioTrack("MP2 audio in MPEG-2 program and transport streams")),
-    audio("MP3", &[], Dependency, Sw(""), NoEnc),
+    audio("MP3", &["mp3enc"], Own, Sw("decoding through the Symphonia dependency; own encoder"), Fmt(Format::Mp3)),
     audio("Opus", &["opus"], Ported, Sw(""), Fmt(Format::Opus)),
     audio("FLAC", &["flac"], Own, Sw(""), Fmt(Format::Flac)),
     audio("ALAC, Vorbis", &[], Dependency, Sw(""), NoEnc),
@@ -539,7 +539,7 @@ mod tests {
         assert_eq!((lcevc["decode"].as_str(), lcevc["origin"].as_str()), (Some("software"), Some("ported")));
         assert_eq!(row(&v, "DV / DVCPRO")["crates"], json!(["crates/dv"]));
         assert_eq!(row(&v, "DV / DVCPRO")["origin"], "ported");
-        assert_eq!(row(&v, "MP3")["origin"], "dependency");
+        assert_eq!(row(&v, "MP3")["origin"], "own");
         let uhdr = row(&v, "JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO");
         assert_eq!((uhdr["encode"].as_str(), uhdr["exportStill"].as_str()), (Some("software"), Some("Export Frame, JPEG + gain map (Ultra HDR)")));
         let rhetorex = row(&v, "Rhetorex ADPCM");
