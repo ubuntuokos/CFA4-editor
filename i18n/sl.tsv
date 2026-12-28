@@ -7033,3 +7033,6 @@ export.summary	Low	nizka
 	Get Camera	Pridobi kamero
 	Set Camera	Nastavi kamero
 	Delete Camera	Izbriši kamero
+	Stopped with the engine	Ustavljeno skupaj s pogonom
+	No finished tasks yet.	Zaključenih opravil še ni.
+	{n} unreadable records left out	Izpuščeni neberljivi zapisi: {n}

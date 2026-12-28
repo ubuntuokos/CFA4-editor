@@ -7010,3 +7010,6 @@
 	Get Camera	获取相机
 	Set Camera	设置相机
 	Delete Camera	删除相机
+	Stopped with the engine	已随引擎一起停止
+	No finished tasks yet.	还没有已结束的任务。
+	{n} unreadable records left out	已略过 {n} 条无法读取的记录

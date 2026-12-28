@@ -7039,3 +7039,6 @@
 	Get Camera	カメラを取得
 	Set Camera	カメラを設定
 	Delete Camera	カメラを削除
+	Stopped with the engine	エンジンと一緒に停止しました
+	No finished tasks yet.	終了したタスクはまだありません。
+	{n} unreadable records left out	読み取れない記録 {n} 件を除外しました

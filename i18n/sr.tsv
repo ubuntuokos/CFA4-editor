@@ -7030,3 +7030,6 @@ export.summary	Low	низак
 	Get Camera	Преузми камеру
 	Set Camera	Постави камеру
 	Delete Camera	Обриши камеру
+	Stopped with the engine	Заустављено заједно са механизмом
+	No finished tasks yet.	Још нема завршених задатака.
+	{n} unreadable records left out	Изостављени нечитљиви записи: {n}

@@ -7030,3 +7030,6 @@ export.summary	Low	nízká
 	Get Camera	Získat kameru
 	Set Camera	Nastavit kameru
 	Delete Camera	Smazat kameru
+	Stopped with the engine	Zastaveno spolu s jádrem
+	No finished tasks yet.	Zatím žádné dokončené úlohy.
+	{n} unreadable records left out	Vynechané nečitelné záznamy: {n}

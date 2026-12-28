@@ -7033,3 +7033,6 @@ export.summary	Low	ниско
 	Get Camera	Вземи камера
 	Set Camera	Задай камера
 	Delete Camera	Изтрий камера
+	Stopped with the engine	Спряна заедно с двигателя
+	No finished tasks yet.	Още няма приключени задачи.
+	{n} unreadable records left out	{n} нечетими записа са пропуснати

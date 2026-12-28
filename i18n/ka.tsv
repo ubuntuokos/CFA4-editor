@@ -7033,3 +7033,6 @@ export.summary	Low	დაბალი
 	Get Camera	კამერის მიღება
 	Set Camera	კამერის დაყენება
 	Delete Camera	კამერის წაშლა
+	Stopped with the engine	შეჩერდა ძრავასთან ერთად
+	No finished tasks yet.	დასრულებული ამოცანები ჯერ არ არის.
+	{n} unreadable records left out	გამოტოვებულია წაუკითხავი ჩანაწერები: {n}

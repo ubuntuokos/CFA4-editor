@@ -7030,3 +7030,6 @@ export.summary	Low	thấp
 	Get Camera	Lấy máy ảnh
 	Set Camera	Đặt máy ảnh
 	Delete Camera	Xóa máy ảnh
+	Stopped with the engine	Đã dừng cùng bộ máy
+	No finished tasks yet.	Chưa có tác vụ nào kết thúc.
+	{n} unreadable records left out	Đã bỏ qua {n} bản ghi không đọc được

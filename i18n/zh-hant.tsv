@@ -7029,3 +7029,6 @@ export.summary	Low	低
 	Get Camera	取得相機
 	Set Camera	設定相機
 	Delete Camera	刪除相機
+	Stopped with the engine	已隨引擎一起停止
+	No finished tasks yet.	尚無已結束的工作。
+	{n} unreadable records left out	已略過 {n} 筆無法讀取的紀錄

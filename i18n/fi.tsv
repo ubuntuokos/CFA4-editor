@@ -7032,3 +7032,6 @@ export.summary	Low	matala
 	Get Camera	Hae kamera
 	Set Camera	Aseta kamera
 	Delete Camera	Poista kamera
+	Stopped with the engine	Pysäytetty moottorin mukana
+	No finished tasks yet.	Valmiita tehtäviä ei vielä ole.
+	{n} unreadable records left out	{n} lukukelvotonta tietuetta jätetty pois

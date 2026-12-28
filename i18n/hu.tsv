@@ -7281,3 +7281,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Get Camera	Kamera lekérése
 	Set Camera	Kamera beállítása
 	Delete Camera	Kamera törlése
+	Stopped with the engine	A motorral együtt leállt
+	No finished tasks yet.	Még nincs befejezett feladat.
+	{n} unreadable records left out	{n} olvashatatlan bejegyzés kimaradt

@@ -7030,3 +7030,6 @@ export.summary	Low	niska
 	Get Camera	Pobierz kamerę
 	Set Camera	Ustaw kamerę
 	Delete Camera	Usuń kamerę
+	Stopped with the engine	Zatrzymane razem z silnikiem
+	No finished tasks yet.	Nie ma jeszcze zakończonych zadań.
+	{n} unreadable records left out	Pominięte nieczytelne wpisy: {n}

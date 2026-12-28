@@ -7032,3 +7032,6 @@ export.summary	Low	niska
 	Get Camera	Dohvati kameru
 	Set Camera	Postavi kameru
 	Delete Camera	Izbriši kameru
+	Stopped with the engine	Zaustavljeno zajedno s jezgrom
+	No finished tasks yet.	Još nema završenih zadataka.
+	{n} unreadable records left out	Izostavljeni nečitljivi zapisi: {n}

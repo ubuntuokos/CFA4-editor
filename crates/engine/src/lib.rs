@@ -178,6 +178,7 @@ pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
 pub mod tacks;
+mod task_history;
 pub mod task_host;
 pub mod text_extrude;
 pub mod timecode_sync;

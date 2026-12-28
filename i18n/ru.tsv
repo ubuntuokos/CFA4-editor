@@ -7013,3 +7013,6 @@
 	Get Camera	Получить камеру
 	Set Camera	Задать камеру
 	Delete Camera	Удалить камеру
+	Stopped with the engine	Остановлена вместе с движком
+	No finished tasks yet.	Завершённых задач пока нет.
+	{n} unreadable records left out	Пропущено нечитаемых записей: {n}

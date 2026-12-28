@@ -7032,3 +7032,6 @@ export.summary	Low	төмен
 	Get Camera	Камераны алу
 	Set Camera	Камераны орнату
 	Delete Camera	Камераны жою
+	Stopped with the engine	Қозғалтқышпен бірге тоқтады
+	No finished tasks yet.	Әзірге аяқталған тапсырмалар жоқ.
+	{n} unreadable records left out	Оқылмайтын {n} жазба өткізіп жіберілді

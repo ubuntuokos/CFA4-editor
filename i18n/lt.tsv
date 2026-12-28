@@ -7033,3 +7033,6 @@ export.summary	Low	žema
 	Get Camera	Gauti kamerą
 	Set Camera	Nustatyti kamerą
 	Delete Camera	Ištrinti kamerą
+	Stopped with the engine	Sustabdyta kartu su varikliu
+	No finished tasks yet.	Baigtų užduočių dar nėra.
+	{n} unreadable records left out	Praleista neįskaitomų įrašų: {n}
