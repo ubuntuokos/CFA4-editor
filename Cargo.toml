@@ -15,6 +15,7 @@ exclude = [
     "vendor/cfa4-ai/cfa4-ai-jobs",
     "vendor/cfa4-ai/cfa4-ai-runtime-api",
     "vendor/cfa4-ai/cfa4-spatial-model",
+    "vendor/cfa4-ai/cfa4-spatial",
 ]
 
 [workspace.package]
@@ -269,6 +270,7 @@ cfa4-ai-jobs = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-jobs" }
 cfa4-ai-runtime-api = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-runtime-api" }
 # the spatial data contract (CFA4-SPATIAL-MOTION-INTELLIGENCE-001), vendored the same way
 cfa4-spatial-model = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial-model" }
+cfa4-spatial = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

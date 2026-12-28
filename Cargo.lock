@@ -1673,6 +1673,7 @@ dependencies = [
  "cfa4-scopes",
  "cfa4-sfx",
  "cfa4-smart-edit",
+ "cfa4-spatial",
  "cfa4-spatial-model",
  "cfa4-speech",
  "cfa4-style",
@@ -1900,6 +1901,7 @@ dependencies = [
 name = "cfa4-format"
 version = "0.10.0"
 dependencies = [
+ "cfa4-geom",
  "cfa4-media",
  "cfa4-project",
  "cfa4-time",
@@ -2905,6 +2907,18 @@ dependencies = [
  "cfa4-mpegts",
  "cfa4-route",
  "cfa4-testkit",
+ "cfa4-time",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "cfa4-spatial"
+version = "0.10.0"
+dependencies = [
+ "cfa4-geom",
+ "cfa4-objtrack",
+ "cfa4-spatial-model",
  "cfa4-time",
  "serde",
  "serde_json",

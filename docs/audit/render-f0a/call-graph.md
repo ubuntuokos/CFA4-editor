@@ -568,6 +568,12 @@ graph LR
 | `cfa4-engine/source_monitor.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/spatial.rs` | `cfa4-project` | `object` |
 | `cfa4-engine/spatial.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-engine/spatial_analysis.rs` | `cfa4-geom` | `Affine`, `Rect` |
+| `cfa4-engine/spatial_analysis.rs` | `cfa4-project` | `ClipId`, `object`, `zone` |
+| `cfa4-engine/spatial_analysis.rs` | `cfa4-render` | `motion_matrix`, `source_par`, `source_size` |
+| `cfa4-engine/spatial_analysis.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
+| `cfa4-engine/spatial_zones.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-engine/spatial_zones.rs` | `cfa4-project` | `zone` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-audio-dsp` | `spectrogram` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-render` | `audio` |
 | `cfa4-engine/stabilizer_analyze.rs` | `cfa4-export` | `Report` |
@@ -826,6 +832,7 @@ graph LR
 | `cfa4-project/paint.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/scene3d.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND` |
 | `cfa4-project/transcript.rs` | `cfa4-time` | `Tick` |
+| `cfa4-project/zone.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-qc/audio.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-qc/captions.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-qc/checks.rs` | `cfa4-color` | `ColorInfo`, `Transfer` |
@@ -1119,7 +1126,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 972 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 978 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

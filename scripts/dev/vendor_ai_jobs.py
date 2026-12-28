@@ -32,12 +32,15 @@ URL = "https://github.com/ubuntuokos/CFA4-AI_modules"
 AI_JOBS_REV = "e9484245725a759fb1ba5c6e889e05d599e3230d"
 # CFA4-AI_modules #631 (SMI-1)
 SPATIAL_REV = "bb053605adea84eed527d12ac33f96bb056160f9"
+# CFA4-AI_modules #652 (SMI-3)
+SPATIAL_OPS_REV = "85b22bb01ee4c3a84aff1a634bfad5aa875e2541"
 
 # The pinned commit of each crate; a crate moves to a newer commit without touching the others.
 REVS = {
     "cfa4-ai-runtime-api": AI_JOBS_REV,
     "cfa4-ai-jobs": AI_JOBS_REV,
     "cfa4-spatial-model": SPATIAL_REV,
+    "cfa4-spatial": SPATIAL_OPS_REV,
 }
 
 # name: (upstream crate directory, copied entries, path overrides of workspace dependencies)
@@ -59,6 +62,16 @@ CRATES = {
             "cfa4-geom": {"path": "../../../crates/geom"},
         },
     ),
+    "cfa4-spatial": (
+        "crates/spatial",
+        ["src", "README.md"],
+        {
+            "cfa4-spatial-model": {"path": "../cfa4-spatial-model"},
+            "cfa4-time": {"path": "../../../crates/time"},
+            "cfa4-geom": {"path": "../../../crates/geom"},
+            "cfa4-objtrack": {"path": "../../../crates/objtrack"},
+        },
+    ),
 }
 
 AI_JOBS_USE = "Used only by cfa4-engine for the ApprovalPort adapter (CFA4-AI-JOBS-001 WP5, D-I)."
@@ -69,6 +82,10 @@ NOTES = {
     "cfa4-spatial-model": (
         "cfa4-time and cfa4-geom",
         "Used only by cfa4-engine for the spatial analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2).",
+    ),
+    "cfa4-spatial": (
+        "cfa4-spatial-model, cfa4-time, cfa4-geom and cfa4-objtrack",
+        "Used only by cfa4-engine for the spatial analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4, SMI-7).",
     ),
 }
 

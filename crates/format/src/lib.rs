@@ -71,6 +71,8 @@
 //! - **v28** (CFA4-CONTROL-SURFACE-001 F1b-D): the project's control surface assignments
 //!   (`Project::surface_profile`). No-op step; older files have none and open without a project
 //!   layer. Older builds would drop it when saving.
+//! - **v29** (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4): zones and lines on a sequence's picture
+//!   (`Sequence::zones`). No-op step; older builds would drop them when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -99,6 +101,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
     v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25, v25_to_v26, v26_to_v27, v27_to_v28,
+    v28_to_v29,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -531,6 +534,12 @@ fn v27_to_v28(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v28 → v29: zones on a sequence (`Sequence::zones`, CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4).
+/// Nothing to convert: older files have none.
+fn v28_to_v29(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
         return Ok(doc);
@@ -605,7 +614,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 28);
+        assert_eq!(SCHEMA_VERSION, 29);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -717,7 +726,7 @@ mod tests {
         assert!(loaded.migrated());
         assert!(loaded.project.surface_profile.is_none());
         let migrated = migrate_with(MIGRATIONS, v, 27).unwrap();
-        assert_eq!(migrated["schema_version"], 28);
+        assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
         let again = v27_to_v28(migrated.clone()).unwrap();
         assert_eq!(again["project"], migrated["project"]);
 
@@ -727,6 +736,30 @@ mod tests {
         let back = decode(&encode(&with_layer, false)).unwrap();
         assert_eq!(back.project.surface_profile, Some(layer));
         assert_eq!(back.schema_version, SCHEMA_VERSION);
+    }
+
+    /// A v28 file has no zones and opens; zones are saved, read back unchanged and bounded.
+    #[test]
+    fn v28_project_without_zones_migrates_to_v29_and_zones_round_trip() {
+        use cfa4_project::zone::{Zone, ZoneId, ZoneShape};
+        let mut p = Project::new("Zones");
+        let id = p.new_sequence("Main", cfa4_project::SequenceSettings::default(), 1, 1, None);
+        let mut v: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
+        assert!(!v.to_string().contains("\"zones\""), "an empty list is omitted");
+        v["schema_version"] = Value::from(28);
+        let old = decode(&serde_json::to_vec(&v).unwrap()).unwrap();
+        assert!(old.migrated());
+        assert!(old.project.sequence(id).unwrap().zones.is_empty());
+
+        let zone = ZoneId(p.alloc_id());
+        let line = ZoneShape::Line { from: cfa4_geom::Vec2::new(0.1, 2.0), to: cfa4_geom::Vec2::new(300.0, 2.5) };
+        p.sequence_mut(id).unwrap().zones.push(Zone { id: zone, name: "Gate".into(), shape: line });
+        let again = decode(&encode(&p, false)).unwrap();
+        assert_eq!(again.project.sequence(id).unwrap().zones, p.sequence(id).unwrap().zones);
+        assert!(again.project.max_id() >= zone.0);
+        let twice = p.sequence(id).unwrap().zones[0].clone();
+        p.sequence_mut(id).unwrap().zones.push(twice);
+        assert!(decode(&encode(&p, false)).is_err(), "one id used twice is refused");
     }
 
     #[test]
