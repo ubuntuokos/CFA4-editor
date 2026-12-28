@@ -6444,77 +6444,75 @@ export.summary	Low	žema
 	Spectrogram	Spektrograma
 	No audio to show	Nėra rodytino garso
 	Sequence mix	Sekos miksas
-	Create project	Create project
+	Create project	Sukurti projektą
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Patvirtinti projektą
+	Cancel execution	Atšaukti vykdymą
+	Kill Switch	Avarinis stabdymas
+	No creative project yet.	Kūrybinio projekto dar nėra.
+	Project id	Projekto ID
+	Project id and title are required.	Būtini projekto ID ir pavadinimas.
+	Waiting for approval	Laukiama patvirtinimo
+	Waiting for approval: {ids}	Laukiama patvirtinimo: {ids}
+	Active step: {id}	Aktyvus žingsnis: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · vykdymo aplinka {runtime}
+	Manual	Rankinis
+	Hybrid	Mišrus
+	Proposal	Pasiūlymas
+	No canvas yet.	Drobės dar nėra.
+	New payload	Naujas turinys
+	Preview impact	Peržiūrėti poveikį
+	Apply to selected object	Taikyti pažymėtam objektui
+	Restore version	Atkurti versiją
+	Impact preview	Poveikio peržiūra
+	Impact: {n} objects	Paveikiama objektų: {n}
+	{n} canvas objects	Drobės objektų: {n}
+	No skills yet.	Įgūdžių dar nėra.
+	Skill id	Įgūdžio ID
+	Skill name	Įgūdžio pavadinimas
+	Import skill	Importuoti įgūdį
+	Review selected	Peržiūrėti pažymėtą
+	Make available	Padaryti prieinamą
+	Skill id and name are required.	Būtini įgūdžio ID ir pavadinimas.
+	{n} skill versions, {blocked} blocked	Įgūdžių versijų: {n}, užblokuota: {blocked}
+	Model recommendation	Modelio rekomendacija
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 neplatina modelių. Kiekvieną atsisiuntimą pradedate patys. Tik jūs sprendžiate, ar priimti modelio licenciją. Rankinis montažas veikia ir be modelio.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkcija: {function}. Aparatinė įranga: {hardware}. Šaltinis: {source}. Licencija: {license}.
+	Create Creative Project	Sukurti kūrybinį projektą
+	List Creative Projects	Rodyti kūrybinius projektus
+	Load Creative Project	Įkelti kūrybinį projektą
+	Creative Project State	Kūrybinio projekto būsena
+	Change Creative Project State	Keisti kūrybinio projekto būseną
+	Approve Creative Project	Patvirtinti kūrybinį projektą
+	Creative Project Snapshot	Kūrybinio projekto momentinė kopija
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Kūrybinės darbo eigos būsena
+	Start Creative Execution	Pradėti kūrybinį vykdymą
+	Pause Creative Execution	Pristabdyti kūrybinį vykdymą
+	Resume Creative Execution	Tęsti kūrybinį vykdymą
+	Cancel Creative Execution	Atšaukti kūrybinį vykdymą
+	Start Creative Step	Pradėti kūrybinį žingsnį
+	Complete Creative Step	Užbaigti kūrybinį žingsnį
+	Creative Kill Switch	Kūrybinis avarinis stabdymas
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Rodyti kūrybinius pasiūlymus
+	Approve Creative Proposal	Patvirtinti kūrybinį pasiūlymą
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Peržiūrėti kūrybinį įgūdį
+	Make Creative Skill Available	Padaryti kūrybinį įgūdį prieinamą
+	Run Creative Skill	Vykdyti kūrybinį įgūdį
+	List Creative Skills	Rodyti kūrybinius įgūdžius
+	Creative Canvas State	Kūrybinės drobės būsena
+	Insert Canvas Object	Įterpti objektą į drobę
+	Link Canvas Objects	Susieti drobės objektus
+	Preview Canvas Impact	Peržiūrėti poveikį drobei
+	Apply Canvas Change	Taikyti drobės pakeitimą
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Anuliuoti drobės pakeitimą
+	Restore Canvas Version	Atkurti drobės versiją
+	Recommend Creative Model	Rekomenduoti kūrybinį modelį
 	AI	DI
 	Kind	Rūšis
 	Object	Objektas
