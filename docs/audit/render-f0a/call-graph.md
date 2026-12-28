@@ -833,7 +833,7 @@ graph LR
 | `cfa4-render/colorman.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/effects.rs` | `cfa4-color` | `GradeSpace`, `Matrix`, `WorkingSpace`, `hsl_to_rgb`, `rgb_to_ycbcr`, `srgb_to_linear` |
 | `cfa4-render/effects.rs` | `cfa4-geom` | `Affine` |
-| `cfa4-render/effects.rs` | `cfa4-project` | `EffectInstance`, `EffectKind`, `ParamKind`, `Project`, `effect_defs`, `find_effect` |
+| `cfa4-render/effects.rs` | `cfa4-project` | `EffectInstance`, `EffectKind`, `ParamKind`, `ParamValue`, `Project`, `effect_defs`, `find_effect` |
 | `cfa4-render/effects.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/epipolar.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/gpufx.rs` | `cfa4-color` | `Matrix`, `WorkingSpace`, `hsl_to_rgb`, `linear_to_srgb`, `rgb_to_ycbcr`, `srgb_to_linear` |
