@@ -39,6 +39,7 @@ from PySide6.QtWidgets import (
 
 from ..design import content_panels as CP
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 Reply = Callable[[Any, bytes | None], None]
 Failure = Callable[[str], None]
@@ -416,7 +417,7 @@ class TemplateBrowser(QDialog):
         self.preview = QLabel(self)
         self.preview.setObjectName("credits.templates.preview")
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.preview.setMinimumSize(384, 216)
+        self.preview.setMinimumSize(scale.px(384), scale.px(216))
         self.preview.setStyleSheet(f"background: {CP.CREDITS_PREVIEW_BG};")
         self.details = QLabel(self)
         self.details.setObjectName("credits.templates.details")

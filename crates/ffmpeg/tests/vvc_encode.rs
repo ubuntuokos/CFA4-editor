@@ -18,7 +18,7 @@ fn skip(reason: &str) {
 }
 
 fn config(rate: Rate) -> Config {
-    Config { width: W, height: H, fps: (25, 1), preset: Preset::Faster, rate, gop: Some(8), threads: 2 }
+    Config { width: W, height: H, fps: (25, 1), preset: Preset::Faster, rate, gop: Some(8), threads: 2, hdr: None }
 }
 
 fn plane(w: u32, h: u32, n: u32, scale: u32) -> Vec<u16> {

@@ -354,7 +354,7 @@ fn mp4_timing(track: &cfa4_matroska::Track, first: usize, last: usize, plan: &Ex
 }
 
 /// The MP4 sample entry of the copied Matroska video.
-fn mp4_video_entry(config: &CodecConfig, track: &cfa4_matroska::Track) -> Result<SampleEntry, SmartCutError> {
+pub(crate) fn mp4_video_entry(config: &CodecConfig, track: &cfa4_matroska::Track) -> Result<SampleEntry, SmartCutError> {
     let v = track.video.as_ref();
     let size = |x: Option<u32>| u16::try_from(x.unwrap_or(0)).unwrap_or(0);
     let (w, h) = (size(v.map(|v| v.pixel_width)), size(v.map(|v| v.pixel_height)));
@@ -509,7 +509,7 @@ pub fn verify_mkv_to_mp4<S: cfa4_matroska::ByteSource + ?Sized>(
 // --- MP4 / MOV → Matroska / WebM ------------------------------------------------------------
 
 /// The Matroska codec ID and `CodecPrivate` of an MP4 track the cut copies.
-fn mkv_codec(entry: &SampleEntry) -> Option<(&'static str, Vec<u8>)> {
+pub(crate) fn mkv_codec(entry: &SampleEntry) -> Option<(&'static str, Vec<u8>)> {
     Some(match &entry.codec {
         CodecConfig::Avc(c) => ("V_MPEG4/ISO/AVC", c.to_bytes()),
         CodecConfig::Hevc(c) => ("V_MPEGH/ISO/HEVC", c.to_bytes()),

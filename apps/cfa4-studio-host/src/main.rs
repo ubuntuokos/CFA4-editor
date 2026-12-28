@@ -41,10 +41,11 @@ struct Args {
     generation: u32,
     /// Test hook: abort (as a C crash would) after this many frames.
     abort_after: Option<u64>,
+    /// Install-test hook: create the frame ring at `--frames` first, when no file is there (the engine normally creates it).
+    create_ring: bool,
 }
 
-const USAGE: &str =
-    "usage: cfa4-studio-host --frames RING [--width W] [--height H] [--fps N/D] [--backend auto|libobs|software] [--libobs-dir DIR] [--generation N]";
+const USAGE: &str = "usage: cfa4-studio-host --frames RING [--width W] [--height H] [--fps N/D] [--backend auto|libobs|software] [--libobs-dir DIR] [--generation N] [--test-create-ring]";
 
 fn parse_args(raw: &[String]) -> Result<Args, String> {
     let mut frames = None;
@@ -53,6 +54,7 @@ fn parse_args(raw: &[String]) -> Result<Args, String> {
     let mut libobs_dir = cfa4_obs::libobs::default_dir();
     let mut generation = 1;
     let mut abort_after = None;
+    let mut create_ring = false;
     let mut it = raw.iter();
     while let Some(a) = it.next() {
         let mut value = || it.next().cloned().ok_or_else(|| format!("{a} needs a value\n{USAGE}"));
@@ -71,13 +73,14 @@ fn parse_args(raw: &[String]) -> Result<Args, String> {
             "--libobs-dir" => libobs_dir = PathBuf::from(value()?),
             "--generation" => generation = num(value()?)?,
             "--test-abort-after-frames" => abort_after = Some(u64::from(num(value()?)?)),
+            "--test-create-ring" => create_ring = true,
             "-h" | "--help" => return Err(USAGE.into()),
             other => return Err(format!("unknown argument `{other}`\n{USAGE}")),
         }
     }
     let frames = frames.ok_or_else(|| format!("--frames is required\n{USAGE}"))?;
     video.validate().map_err(|e| e.to_string())?;
-    Ok(Args { frames, video, backend, libobs_dir, generation, abort_after })
+    Ok(Args { frames, video, backend, libobs_dir, generation, abort_after, create_ring })
 }
 
 /// The event channel: the process's original stdout.
@@ -118,7 +121,24 @@ fn send_source_events(events: &mut Events, list: Vec<SourceEvent>) {
     }
 }
 
+/// With `--test-create-ring`, makes the ring file at `args.frames` when none exists (never replaces one).
+fn prepare_ring(args: &Args) -> Result<(), String> {
+    if !args.create_ring || args.frames.exists() {
+        return Ok(());
+    }
+    let dir = match args.frames.parent() {
+        Some(d) if !d.as_os_str().is_empty() => d,
+        _ => std::path::Path::new("."),
+    };
+    let made = cfa4_obs::ring::create(dir, &args.video).map_err(|e| e.to_string())?;
+    std::fs::rename(&made, &args.frames).map_err(|e| {
+        let _ = std::fs::remove_file(&made);
+        format!("placing the frame ring at {}: {e}", args.frames.display())
+    })
+}
+
 fn run(args: Args, events: &mut Events) -> Result<(), String> {
+    prepare_ring(&args)?;
     let mut ring = RingWriter::open(&args.frames, args.generation).map_err(|e| e.to_string())?;
     let opened = cfa4_obs::open_backend(args.backend, args.video, &args.libobs_dir).map_err(|e| e.to_string())?;
     let mut backend: Box<dyn StudioBackend> = opened.backend;
@@ -285,6 +305,28 @@ mod tests {
 
     fn args(s: &str) -> Vec<String> {
         s.split_whitespace().map(str::to_owned).collect()
+    }
+
+    #[test]
+    fn the_ring_is_created_only_on_request_and_never_replaced() {
+        let dir = std::env::temp_dir().join(format!("cfa4-host-ring-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).expect("dir");
+        let ring = dir.join("ring");
+        let line = format!("--frames {} --width 64 --height 36", ring.display());
+        // without the flag, a missing ring stays missing and opening it fails (the pre-fix install-test failure)
+        let plain = parse_args(&args(&line)).expect("ok");
+        prepare_ring(&plain).expect("no-op");
+        assert!(!ring.exists());
+        assert!(RingWriter::open(&ring, 1).is_err());
+        // with the flag, the ring appears and the host can open it
+        let create = parse_args(&args(&format!("{line} --test-create-ring"))).expect("ok");
+        prepare_ring(&create).expect("created");
+        assert!(RingWriter::open(&ring, 1).is_ok());
+        // an existing file is left alone
+        let before = std::fs::read(&ring).expect("read");
+        prepare_ring(&create).expect("kept");
+        assert_eq!(before, std::fs::read(&ring).expect("read"));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

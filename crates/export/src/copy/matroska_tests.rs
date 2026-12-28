@@ -172,11 +172,11 @@ fn refusals_name_a_code_and_publish_nothing() {
     assert!(e.message.contains("Smart Cut"), "{e}");
     assert!(!out.exists());
     // a codec outside the first round
-    let vp9 = d.join("vp9.webm");
-    if !make(&ffmpeg, &vp9, &["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8"], OPUS) {
+    let asp = d.join("asp.mkv");
+    if !make(&ffmpeg, &asp, &["-c:v", "mpeg4", "-g", "25"], AAC) {
         return;
     }
-    let e = copy(&vp9, &d.join("o.webm"), CopyContainer::WebM).unwrap_err();
+    let e = copy(&asp, &d.join("o.mkv"), CopyContainer::Matroska).unwrap_err();
     assert_eq!(e.code, CopyErrorCode::CodecUnsupported, "{e}");
     // a track that does not exist, and the same track twice
     let mut req = StrictCopyRequest::new(&src, d.join("o.mkv"), CopyContainer::Matroska);
@@ -353,4 +353,17 @@ fn a_display_unit_the_writer_cannot_carry_is_refused_up_front() {
     assert!(video_extras(&base).is_empty());
     let unit = VideoInfo { display_unit: 3, ..base };
     assert_eq!(video_extras(&unit), vec!["display unit"]);
+}
+
+/// SCE-001 P6.2: `STREAM_COPY_VP9_E2E`. VP9 + Opus in WebM and Matroska, bit exact, and ffmpeg decodes the copy.
+#[test]
+fn vp9_opus_webm_copies_bit_exact() {
+    let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
+    let d = dir("vp9-opus");
+    let src = d.join("src.webm");
+    if !make(&ffmpeg, &src, &["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-g", "25"], OPUS) {
+        return;
+    }
+    check(&ffmpeg, &src, &d.join("out.webm"), CopyContainer::WebM, 2);
+    check(&ffmpeg, &src, &d.join("out.mkv"), CopyContainer::Matroska, 2);
 }

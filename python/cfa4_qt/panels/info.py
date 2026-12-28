@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QFormLayout,
     QFrame,
     QHBoxLayout,
+    QInputDialog,
     QLabel,
     QLineEdit,
     QMenu,
@@ -71,6 +72,7 @@ class MarkerList(QWidget):
     go = Signal(object)  # marker start, ticks
     recolor = Signal(object, str)  # marker id, label
     retype = Signal(object, str)  # marker id, kind (markers.edit `kind`)
+    reshot = Signal(object, str)  # marker id, shot UUID or "" (markers.edit `shotRef`)
 
     ROW = 38
 
@@ -187,7 +189,17 @@ class MarkerList(QWidget):
             a.setCheckable(True)
             a.setChecked(m.get("kind") == engine_name)
             a.triggered.connect(lambda _c=False, mid=marker_id, k=kind: self.retype.emit(mid, k))
+        # the production shot the marker stands for: it goes with the shot into Batch Shots from Markers
+        shot = menu.addAction(tr("Shot Reference…"))
+        shot.setObjectName("markers.menu.shotRef")
+        ref = str(m.get("shotRef") or "")
+        shot.triggered.connect(lambda _c=False, mid=marker_id, r=ref: self.ask_shot_ref(mid, r))
         return menu
+
+    def ask_shot_ref(self, marker_id: object, current: str) -> None:
+        text, ok = QInputDialog.getText(self, tr("Shot Reference"), tr("Shot UUID (empty removes the reference):"), text=current)
+        if ok and text.strip() != current:
+            self.reshot.emit(marker_id, text.strip())
 
 
 class MarkersPanel(QWidget):
@@ -202,13 +214,13 @@ class MarkersPanel(QWidget):
         self.hidden: set[str] = set()
         self.sequence: dict[str, Any] | None = None
         chips = QHBoxLayout()
-        chips.setContentsMargins(6, 6, 6, 2)
-        chips.setSpacing(2)
+        chips.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(2))
+        chips.setSpacing(scale.px(2))
         self.chips: dict[str, QToolButton] = {}
         for name in MARKER_FILTER:
             b = QToolButton(self)
             b.setObjectName(f"markers.filter.{name}")
-            b.setFixedSize(18, 18)
+            b.setFixedSize(scale.px(18), scale.px(18))
             b.setCheckable(True)
             b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             b.setToolTip(fmt("Show or hide {color} markers", color=tr(name)))
@@ -220,13 +232,14 @@ class MarkersPanel(QWidget):
         self.list.go.connect(lambda t: self.command.emit("playhead.set", {"time": t}))
         self.list.recolor.connect(lambda mid, n: self.command.emit("markers.edit", {"target": "program", "marker": mid, "color": n}))
         self.list.retype.connect(lambda mid, k: self.command.emit("markers.edit", {"target": "program", "marker": mid, "kind": k}))
+        self.list.reshot.connect(lambda mid, r: self.command.emit("markers.edit", {"target": "program", "marker": mid, "shotRef": r}))
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setWidget(self.list)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(2)
+        layout.setSpacing(scale.px(2))
         layout.addLayout(chips)
         layout.addWidget(scroll, 1)
         self._paint_chips()
@@ -289,7 +302,7 @@ class MetadataPanel(QWidget):
         scroll.setWidget(self.body)
         self.scroll = scroll
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(10, 8, 10, 8)
+        layout.setContentsMargins(scale.px(10), scale.px(8), scale.px(10), scale.px(8))
         layout.addWidget(self.header)
         layout.addWidget(self.empty, 1)
         layout.addWidget(scroll, 1)
@@ -374,7 +387,7 @@ class InfoPanel(QWidget):
         body = QWidget()
         col = QVBoxLayout(body)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(2)
+        col.setSpacing(scale.px(2))
         # egui's two headers are their own labels, so the control channel finds them as egui's
         # ``info.item`` and ``info.sequence`` (each labelled with its name); the lines under each
         # header are one rich-text label
@@ -393,7 +406,7 @@ class InfoPanel(QWidget):
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setWidget(body)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 8, 8, 8)
+        layout.setContentsMargins(scale.px(8), scale.px(8), scale.px(8), scale.px(8))
         layout.addWidget(scroll)
         self.lines: list[tuple[str, str]] = []  # (key, value), headers have an empty value
         self._shown = False
@@ -554,7 +567,7 @@ class NotesPanel(QWidget):
         self._timer = QTimer(self, singleShot=True, interval=300)
         self._timer.timeout.connect(self._send)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         layout.addWidget(self.edit)
 
     def set_notes(self, text: str) -> None:

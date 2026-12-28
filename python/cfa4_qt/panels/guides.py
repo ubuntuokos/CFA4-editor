@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, Any
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QKeyEvent, QMouseEvent, QPainter, QPen
 from PySide6.QtWidgets import (
+    QBoxLayout,
     QDialog,
     QDoubleSpinBox,
     QHBoxLayout,
@@ -145,7 +146,7 @@ class GuideLayer:
 
     def coord(self, g: dict[str, Any]) -> float:
         pic, kx, ky = self.scale()
-        return pic.left() + g["position"] * kx if g["vertical"] else pic.top() + g["position"] * ky
+        return float(pic.left() + g["position"] * kx if g["vertical"] else pic.top() + g["position"] * ky)
 
     def guide_rect(self, i: int) -> QRectF | None:
         if not (0 <= i < len(self.mv.guides)) or not self.mv.show_guides:
@@ -331,7 +332,10 @@ def _row_buttons(dialog: QDialog, prefix: str, names: list[tuple[str, str]]) -> 
         b.setAutoDefault(False)
         row.addWidget(b)
         out[key] = b
-    dialog.layout().addLayout(row)
+    lay = dialog.layout()
+    if not isinstance(lay, QBoxLayout):  # a programming error: every guides dialog sets a QVBoxLayout first
+        raise TypeError(f"{prefix}: the dialog has no box layout for its buttons")
+    lay.addLayout(row)
     return out
 
 

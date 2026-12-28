@@ -33,6 +33,7 @@ from .. import export_summary, theme
 from ..i18n import fmt, tr
 from .export import existing_outputs, sidecar_output
 from ..design import content_panels as CP
+from ..design import scale
 
 DEFAULT_PRESET = "Match Source – Adaptive High Bitrate"  # the engine names its default in `export.presets.list`
 QUICK_CATEGORIES = ("Match Source", "Web & Social")
@@ -90,9 +91,9 @@ class QuickExport(QFrame):
         self.pick_save: Callable[[str, str, str], str] = lambda title, filt, start: QFileDialog.getSaveFileName(self, title, start, filt)[0]
         # asks before replacing an existing file (tests replace it): (the first existing file) -> replace?
         self.confirm_replace: Callable[[Path], bool] = self._ask_replace
-        self.setFixedWidth(340)
+        self.setFixedWidth(scale.px(340))
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(10, 8, 10, 10)
+        lay.setContentsMargins(scale.px(10), scale.px(8), scale.px(10), scale.px(10))
         head = QHBoxLayout()
         title = QLabel(tr("Quick Export"), self)
         f = title.font()
@@ -124,23 +125,23 @@ class QuickExport(QFrame):
         self.list = QWidget(self)
         self.list_lay = QVBoxLayout(self.list)
         self.list_lay.setContentsMargins(0, 0, 0, 0)
-        self.list_lay.setSpacing(1)
+        self.list_lay.setSpacing(scale.px(1))
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setWidget(self.list)
-        scroll.setMaximumHeight(220)
-        self.scroll = scroll
+        scroll.setMaximumHeight(scale.px(220))
+        self.scroll_area = scroll
         lay.addWidget(scroll)
-        self.size = self._dim("")
-        self.size.setObjectName("quickExport.size")
-        lay.addWidget(self.size)
+        self.size_label = self._dim("")
+        self.size_label.setObjectName("quickExport.size")
+        lay.addWidget(self.size_label)
         foot = QHBoxLayout()
         foot.addStretch(1)
         self.go = QPushButton(tr("Export"), self)
         self.go.setObjectName("quickExport.go")
         self.go.setDefault(True)
-        self.go.setMinimumSize(90, 26)
+        self.go.setMinimumSize(scale.px(90), scale.px(26))
         self.go.clicked.connect(self.export)
         foot.addWidget(self.go)
         lay.addLayout(foot)
@@ -176,7 +177,8 @@ class QuickExport(QFrame):
             q = result.get("quickPreset")
             self.preset = q if isinstance(q, str) and q else str(result.get("default") or DEFAULT_PRESET)
         while self.list_lay.count():
-            w = self.list_lay.takeAt(0).widget()
+            item = self.list_lay.takeAt(0)
+            w = item.widget() if item is not None else None
             if w is not None:
                 w.deleteLater()
         self.rows = {}
@@ -186,7 +188,7 @@ class QuickExport(QFrame):
                      f"QPushButton:hover {{ background: {t.c('hover').name()}; }}"
                      f"QPushButton:checked {{ background: {t.c('accent').name()}; color: {CP.WHITE}; }}")
         names = quick_presets(self.presets)
-        self.scroll.setMinimumHeight(min(220, 22 * len(names) + 2))
+        self.scroll_area.setMinimumHeight(min(220, 22 * len(names) + 2))
         for name in names:
             b = QPushButton(tr(name), self.list)
             b.setObjectName(f"quickExport.preset.{name}")
@@ -209,7 +211,7 @@ class QuickExport(QFrame):
         if self.engine is None:
             return
         self.engine.execute("export.resolve", {"preset": name, "sequence": self.sequence.get("id")}, on_reply=self._on_resolved,
-                            on_error=lambda _m: self.size.setText(fmt("Estimated file size: {size}", size="–")))
+                            on_error=lambda _m: self.size_label.setText(fmt("Estimated file size: {size}", size="–")))
 
     def _on_resolved(self, result: Any, _b: Any = None) -> None:
         if not isinstance(result, dict):
@@ -217,9 +219,9 @@ class QuickExport(QFrame):
         default = (result.get("settings") or {}).get("path") if isinstance(result.get("settings"), dict) else None
         if isinstance(default, str) and default:
             self.default_dir = os.path.dirname(default)
-        summary = result.get("summary") if isinstance(result.get("summary"), dict) else {}
+        summary = _v if isinstance(_v := result.get("summary"), dict) else {}
         size = summary.get("estimated_size")
-        self.size.setText(fmt("Estimated file size: {size}", size=export_summary.size(size) if isinstance(size, str) and size else "–"))
+        self.size_label.setText(fmt("Estimated file size: {size}", size=export_summary.size(size) if isinstance(size, str) and size else "–"))
         self._fit_path()
 
     def _ext(self) -> str:
@@ -275,7 +277,7 @@ class QuickExport(QFrame):
     def _start(self, params: dict[str, Any], resolved: Any) -> None:
         settings = resolved.get("settings") if isinstance(resolved, dict) else None
         settings = settings if isinstance(settings, dict) else {}
-        target = settings.get("path") if isinstance(settings.get("path"), str) and settings.get("path") else str(params["path"])
+        target = _v if isinstance(_v := settings.get("path"), str) and _v else str(params["path"])
         out = Path(target).expanduser()
         try:
             existing = existing_outputs(out, str(settings.get("format") or ""))

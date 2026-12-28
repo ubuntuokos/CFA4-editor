@@ -1,6 +1,6 @@
 """Window menu: every panel of the egui editor, in its order and with its shortcuts, plus
-Workspaces. A panel the Qt GUI does not have yet is listed disabled ("not yet in the Qt GUI"),
-so the menu shows the parity gap instead of hiding it (docs/qt-parity.md).
+Workspaces. A panel without a dock in this build is listed disabled ("not yet in the Qt GUI"),
+so a missing panel shows as an entry instead of disappearing (docs/qt-parity.md).
 
 Workspaces are saved dock layouts. "Editing" is the default layout; the user can save changes
 to the current workspace, save the layout as a new named one, and reset to the saved layout.
@@ -78,6 +78,7 @@ PANELS = (
     PanelEntry(N_("Spectrogram")),
     PanelEntry(N_("Production Board")),
     PanelEntry(N_("Object View")),
+    PanelEntry(N_("Review Notes")),
     PanelEntry(N_("Reference Monitor")),
     PanelEntry(N_("Timecode")),
     PanelEntry(N_("Project Notes")),

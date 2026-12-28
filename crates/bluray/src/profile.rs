@@ -5,6 +5,8 @@
 
 use crate::{Aspect, AudioLayout, BdSpec, Error, FrameRate, Result, SampleRate, VideoFormat};
 
+/// Most subtitle (presentation graphics) streams one clip may carry.
+pub const MAX_SUBTITLE_STREAMS: usize = 32;
 /// Most audio streams one clip may carry.
 pub const MAX_AUDIO_STREAMS: usize = 32;
 
@@ -34,6 +36,14 @@ pub fn validate(spec: &BdSpec) -> Result<()> {
     if is_hd(v.format) && v.aspect != Aspect::W16x9 {
         return Err(Error::Spec("HD video on a Blu-ray disc must be 16:9".into()));
     }
+    if spec.subtitles.len() > MAX_SUBTITLE_STREAMS {
+        return Err(Error::Spec(format!("at most {MAX_SUBTITLE_STREAMS} subtitle streams")));
+    }
+    for (i, g) in spec.subtitles.iter().enumerate() {
+        if !g.language.iter().all(u8::is_ascii_lowercase) {
+            return Err(Error::Spec(format!("subtitle stream {}: language must be three lower-case letters", i + 1)));
+        }
+    }
     if spec.audio.len() > MAX_AUDIO_STREAMS {
         return Err(Error::Spec(format!("at most {MAX_AUDIO_STREAMS} audio streams")));
     }
@@ -60,6 +70,7 @@ mod tests {
         BdSpec {
             video: VideoSpec { coding: VideoCoding::Mpeg2, format, rate, aspect },
             audio: vec![AudioSpec { layout: AudioLayout::Stereo, rate: SampleRate::Hz48, language: *b"eng" }],
+            subtitles: vec![],
             chapters: vec![],
         }
     }
