@@ -51,6 +51,8 @@ struct Mesh {
     weights: Vec<f64>,
 }
 
+pub(crate) type NodeState = (Vec<[f64; 16]>, Vec<Option<Vec<f64>>>);
+
 /// An asset read once, to be posed at any number of times.
 pub struct PoseAsset {
     nodes: Vec<Node>,
@@ -203,6 +205,19 @@ impl PoseAsset {
     /// # Errors
     /// No such animation, a wrong skin or joint reference, or too many vertices.
     pub fn evaluate(&self, animation: Option<usize>, tick: Tick) -> Result<Pose, Error> {
+        let (world, weights) = self.nodes_at(animation, tick)?;
+        self.deform(world, &weights)
+    }
+
+    /// The key times of one animation, sorted, each once.
+    pub(crate) fn key_times(&self, animation: usize) -> Vec<Tick> {
+        let set: std::collections::BTreeSet<Tick> =
+            self.rig.channels.iter().zip(&self.times).filter(|(c, _)| c.clip == animation).flat_map(|(_, t)| t.iter().copied()).collect();
+        set.into_iter().collect()
+    }
+
+    /// World matrices and animated morph weights of every node.
+    pub(crate) fn nodes_at(&self, animation: Option<usize>, tick: Tick) -> Result<NodeState, Error> {
         let bad = |m: &str| invalid(self.format, m);
         let count = self.nodes.len();
         let mut translation: Vec<[f64; 3]> = self.nodes.iter().map(|n| n.translation).collect();
@@ -261,6 +276,11 @@ impl PoseAsset {
                 *slot = global;
             }
         }
+        Ok((world, weights))
+    }
+
+    fn deform(&self, world: Vec<[f64; 16]>, weights: &[Option<Vec<f64>>]) -> Result<Pose, Error> {
+        let bad = |m: &str| invalid(self.format, m);
         let mut meshes = Vec::new();
         let mut vertices = 0u64;
         for (i, n) in self.nodes.iter().enumerate() {
