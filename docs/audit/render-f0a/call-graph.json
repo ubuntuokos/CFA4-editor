@@ -9036,6 +9036,20 @@
   {
    "class": "other",
    "crate": "cfa4-smart-edit",
+   "kind": "enum",
+   "module": "render_slices.rs",
+   "name": "SliceRefusal"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "render_slices.rs",
+   "name": "SliceRequest"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-smart-edit",
    "kind": "struct",
    "module": "timestamp.rs",
    "name": "MediaTime"
@@ -9648,6 +9662,20 @@
    "kind": "struct",
    "module": "plan.rs",
    "name": "SegmentSource"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "render_slices.rs",
+   "name": "RenderSlice"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "render_slices.rs",
+   "name": "SlicePlan"
   },
   {
    "class": "render",
