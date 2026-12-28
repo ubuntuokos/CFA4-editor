@@ -559,6 +559,8 @@ graph LR
 | `cfa4-engine/social.rs` | `cfa4-render` | `source_par`, `source_size` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-project` | `ClipId`, `ItemKind` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-engine/spatial.rs` | `cfa4-project` | `object` |
+| `cfa4-engine/spatial.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-audio-dsp` | `spectrogram` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-render` | `audio` |
 | `cfa4-engine/stabilizer_analyze.rs` | `cfa4-export` | `Report` |
@@ -1101,7 +1103,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 952 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (41)
 
