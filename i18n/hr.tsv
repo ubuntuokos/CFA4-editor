@@ -6974,9 +6974,6 @@ export.summary	Low	niska
 	The levels must ascend.	Razine moraju biti uzlazne.
 	The monitoring LUT is no longer in the project.	LUT za nadzor više nije u projektu.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Otkrila jezgra
-	Kernel driver	Upravljački program jezgre
-	Reported by the hardware, not measured.	Prijavio hardver, nije izmjereno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana Interop kompozicija ima titlove nešifrirane jer se Interop titlovi ne mogu šifrirati (ISDCF Doc 14)
 	Note on Picture	Bilješka na slici
 	Click or drag on the Program monitor	Kliknite ili povucite na programskom monitoru

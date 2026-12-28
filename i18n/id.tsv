@@ -6980,9 +6980,6 @@
 	The levels must ascend.	Level harus berurutan naik.
 	The monitoring LUT is no longer in the project.	LUT pemantauan sudah tidak ada di proyek.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Terdeteksi oleh kernel
-	Kernel driver	Driver kernel
-	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Komposisi Interop terenkripsi memiliki subtitel tanpa enkripsi, karena subtitel Interop tidak dapat dienkripsi (ISDCF Doc 14)
 	Note on Picture	Catatan pada Gambar
 	Click or drag on the Program monitor	Klik atau seret di monitor Program
