@@ -52,6 +52,8 @@ override_dh_auto_install:
 	cp -a $(DEST)$(PREFIX)/lib/pkgconfig $(DEV)$(PREFIX)/lib/
 	find $(DEST)$(PREFIX)/lib -maxdepth 1 -name '*.so' -exec cp -a -t $(DEV)$(PREFIX)/lib {} +
 	mkdir -p $(PKG)$(PREFIX)/share/doc/ffmpeg
+	cp -a $(DEST)$(PREFIX)/share/ffmpeg $(PKG)$(PREFIX)/share/
+	rm -rf $(PKG)$(PREFIX)/share/ffmpeg/examples
 	cp LICENSE.md COPYING.* $(PKG)$(PREFIX)/share/doc/ffmpeg/
 	cp amf/LICENSE.txt $(PKG)$(PREFIX)/share/doc/ffmpeg/AMF-LICENSE.txt
 	{ echo "FFmpeg $(CFA4_FFMPEG_VERSION), built for CFA4 from the Debian source package cfa4-ffmpeg."; \
@@ -64,6 +66,13 @@ override_dh_auto_install:
 	! $(RUN_BUILT) -buildconf | grep -q -- --enable-nonfree
 	$(RUN_BUILT) -encoders | awk '{print $$2}' | grep -qx apv_vulkan
 	! $(RUN_BUILT) -encoders | awk '{print $$2}' | grep -Eqx 'libx264|libx265|libvvenc'
+
+# The files are split with cp, which dh_missing does not see: check the split here instead.
+# Only upstream's example sources are left out.
+override_dh_missing:
+	cd $(DEST) && find . ! -type d ! -path '*/share/ffmpeg/examples/*' | while read -r f; do \
+	  test -e "$(PKG)/$$f" || test -e "$(DEV)/$$f" || { echo "not packaged: $$f" >&2; exit 1; }; \
+	done
 
 # The libraries are outside the linker's path, so dh_makeshlibs does not see them: write the
 # shlibs file that gives packages linking them (cfa4) their dependency.
