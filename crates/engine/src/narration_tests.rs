@@ -497,6 +497,13 @@ fn captions_from_a_narration_show_the_script_at_the_spoken_times() {
     let t = s.active_sequence().unwrap().caption_track(cfa4_project::TrackId(r["track"].as_u64().unwrap())).unwrap();
     assert_eq!(t.captions[0].text, "It costs $5.");
     assert_eq!(t.captions[0].start, Tick::ZERO);
+    let times: Vec<Tick> = t.captions[0].ext.word_times.iter().map(|w| w.start).collect();
+    assert_eq!(times, [0.0, 0.1, 0.4].map(Tick::from_seconds_f64));
+    // the same track again would overlap; an unknown track is refused
+    let track = r["track"].as_u64().unwrap();
+    assert!(s.execute("captions.fromNarration", json!({"clip": clip, "track": track})).is_err());
+    assert!(s.execute("captions.fromNarration", json!({"clip": clip, "track": 999_999})).is_err());
+    assert!(s.execute("captions.fromNarration", json!({"clip": clip, "maxSeconds": "x"})).is_err());
     assert_eq!(s.history.undo.len(), undo0 + 1);
     s.execute("edit.undo", json!({})).unwrap();
     assert!(s.active_sequence().unwrap().caption_track(cfa4_project::TrackId(r["track"].as_u64().unwrap())).is_none());
