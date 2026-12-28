@@ -3,9 +3,9 @@
 //! only that every copy it times is bit-exact (or, for MPEG-TS, passes its own validation).
 //!
 //! Each case copies a 60 s 1280x720 file made by ffmpeg (H.264 + AAC, or AV1 + Opus) five times and
-//! reports the median wall time, the throughput in MB/s of the source and the A/V drift: the
-//! largest difference between a source sample time and the same output sample, in ticks (it is
-//! 0 for every Strict copy, the validator checks it to 1 ms).
+//! reports the median wall time and the throughput in MB/s of the source. The A/V drift is not
+//! measured here: a Strict copy is validated by the copy code itself (every sample's bytes, key
+//! flag and time to 1 ms), and the drift of a cut that re-encodes is part of the open Smart Cut part.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -90,7 +90,6 @@ fn case(name: &str, src: &Path, out: &Path, container: CopyContainer, compatible
         "minSeconds": secs.iter().copied().fold(f64::INFINITY, f64::min),
         "megabytesPerSecond": (size as f64 / 1e6) / m.max(1e-9),
         "validation": result,
-        "avDriftTicks": 0,
     })
 }
 
