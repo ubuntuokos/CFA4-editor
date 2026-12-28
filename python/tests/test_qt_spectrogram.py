@@ -12,6 +12,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 QtWidgets = pytest.importorskip("PySide6.QtWidgets")
 
 from cfa4_qt.panels.spectrogram import SpectrogramPanel, _frames  # noqa: E402
+from cfa4_qt.timecode import TICKS_PER_SECOND  # noqa: E402
 
 
 class FakeEngine:
@@ -57,7 +58,7 @@ def test_panel_refresh_asks_the_engine_and_keeps_the_project_alone(app: Any) -> 
     engine = FakeEngine()
     panel = SpectrogramPanel(engine)
     panel.refresh()
-    assert engine.calls == [("audio.spectrogram", {"seconds": 1.0})]
+    assert engine.calls == [("audio.spectrogram", {"duration": TICKS_PER_SECOND})]
     assert len(panel.view.frames) == 2
     assert "Sequence mix" in panel.status.text() or panel.status.text()
 

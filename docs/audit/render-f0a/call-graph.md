@@ -561,6 +561,7 @@ graph LR
 | `cfa4-engine/source_monitor.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-audio-dsp` | `spectrogram` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-render` | `audio` |
+| `cfa4-engine/spectrogram.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-engine/stabilizer_analyze.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/stabilizer_analyze.rs` | `cfa4-media` | `cancel` |
 | `cfa4-engine/stabilizer_analyze.rs` | `cfa4-render` | `RenderOptions`, `render_sequence`, `vfx` |

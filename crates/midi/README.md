@@ -1,7 +1,7 @@
 # cfa4-midi
 
 Musical score, Piano Roll data, Standard MIDI File / MusicXML interchange, and the first-round
-SF2/SFZ sampler contracts for CFA4 (`CFA4-AUDIO-LAYER-MASTER-PLAN-001` FINAL 1.1, M4, D9, U8).
+SF2/SFZ sampler contracts for CFA4 (`CFA4-AUDIO-LAYER-MASTER-PLAN-001` FINAL 1.2, M4, D9, U8).
 
 Layer L1. Depends on `cfa4-time` (L0). Hardware control-surface MIDI stays in `crates/surface*`
 (`CONTROL-SURFACE-001`); this crate is the musical sequencer / score path only.

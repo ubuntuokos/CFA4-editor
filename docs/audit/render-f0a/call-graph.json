@@ -15045,6 +15045,11 @@
    "to": "cfa4-render"
   },
   {
+   "from": "cfa4-engine/spectrogram.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/stabilizer_analyze.rs",
    "item": "Report",
    "to": "cfa4-export"

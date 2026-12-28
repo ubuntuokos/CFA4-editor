@@ -17,8 +17,9 @@ from PySide6.QtGui import QColor, QPainter, QPaintEvent
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 from ..design import content_panels as CP
-from ..i18n import tr
 from ..design import scale
+from ..i18n import tr
+from ..timecode import TICKS_PER_SECOND
 
 MAX_FRAMES = 128
 MAX_BINS = 1025
@@ -119,4 +120,4 @@ class SpectrogramPanel(QWidget):
             self.status.setText(message)
             self.view.set_frames([])
 
-        self.engine.execute("audio.spectrogram", {"seconds": 1.0}, on_reply=done, on_error=failed)
+        self.engine.execute("audio.spectrogram", {"duration": TICKS_PER_SECOND}, on_reply=done, on_error=failed)

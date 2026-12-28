@@ -67,6 +67,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "external.approval.decide",
     "external.log",
     "tts.downloadVoices",
+    "speech.downloadVadModel",
     "creative.project.approve",
     "creative.proposal.approve",
     "creative.skill.makeAvailable",

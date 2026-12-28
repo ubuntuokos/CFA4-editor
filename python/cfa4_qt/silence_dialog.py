@@ -280,7 +280,11 @@ class RemoveSilenceDialog(QDialog):
             self.status.setText(message)
             self._refresh_model_buttons()
 
-        self.engine.execute("speech.downloadVadModel", {"licenseAccepted": True}, on_reply=done, on_error=failed)
+        run = getattr(self.engine, "execute_human", None)
+        if not callable(run):
+            failed("HUMAN_ONLY_REFUSED: speech-model download needs the GUI user-gesture path")
+            return
+        run("speech.downloadVadModel", {"licenseAccepted": True}, on_reply=done, on_error=failed)
 
     def _auto_toggled(self, on: bool) -> None:
         self.threshold.setEnabled(not on and not self.uses_model())
