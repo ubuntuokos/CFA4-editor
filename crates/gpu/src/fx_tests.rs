@@ -1068,3 +1068,29 @@ fn effect_source_integer_decimation_preserves_cpu_box_oracle() {
         }
     }
 }
+
+/// Two ops sharing a code would silently run each other's shader branch (seen when two changes
+/// each took the next free number). Needs no adapter.
+#[test]
+fn gpu_op_codes_are_unique_and_match_the_shader() {
+    fn codes(src: &str) -> Vec<(&str, u32)> {
+        src.lines()
+            .filter_map(|l| {
+                let (name, value) = l.trim().strip_prefix("const OP_")?.split_once(": u32 = ")?;
+                Some((name, value.split(';').next()?.trim_end_matches('u').parse().ok()?))
+            })
+            .collect()
+    }
+    let host = codes(include_str!("fx.rs"));
+    let shader = codes(include_str!("fx.wgsl"));
+    assert!(!host.is_empty());
+    for list in [&host, &shader] {
+        let mut seen = std::collections::HashMap::new();
+        for &(name, code) in list.iter() {
+            assert_eq!(seen.insert(code, name), None, "OP_{name} reuses code {code}");
+        }
+    }
+    for (name, code) in host {
+        assert!(shader.iter().all(|&(n, c)| n != name || c == code), "OP_{name} differs between fx.rs and fx.wgsl");
+    }
+}
