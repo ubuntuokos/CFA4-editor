@@ -1379,6 +1379,7 @@ fn build() -> Vec<CommandSpec> {
         cmd!("file.newProject", "Project…", ["File", "New"], Some("Cmd+Alt+N"), r#"{"name":str}"#, always, |s, p| {
             let name = str_p(p, "name").unwrap_or("Untitled").to_string();
             let mut project = cfa4_project::Project::new(&name);
+            project.project_uuid = crate::project_id::new_uuid();
             // Settings ▸ Proxy and Preview: a new project's Ingest Settings
             let px = &s.prefs.proxy;
             if px.new_project_ingest {
@@ -1405,7 +1406,8 @@ fn build() -> Vec<CommandSpec> {
             Ok(json!({"name": name, "revision": s.revision}))
         }),
         cmd!("file.openDemoProject", "Demo Project", ["File", "New"], None, "{}", always, |s, _| {
-            let (p, seq) = crate::demo::demo_project(&s.media);
+            let (mut p, seq) = crate::demo::demo_project(&s.media);
+            p.project_uuid = crate::project_id::new_uuid();
             s.project = std::sync::Arc::new(p);
             s.history = Default::default();
             s.voiceover.abandon();
@@ -5939,9 +5941,20 @@ fn write_project(s: &mut Session, path: &str, adopt: bool) -> Result<Value> {
     {
         name_project(std::sync::Arc::make_mut(&mut s.project), name);
     }
+    // Save As over another file is a new project with its own identity; a project without one
+    // (new, or from before schema v25) gets it now. Not an edit either.
+    let previous_id = s.project.project_uuid.clone();
+    let moved = adopt && s.path.as_deref().is_some_and(|old| !same_file(old, path));
+    if adopt && (moved || previous_id.is_empty()) {
+        std::sync::Arc::make_mut(&mut s.project).project_uuid = crate::project_id::new_uuid();
+    }
     // what is open (sequence tabs, how each is shown) goes into the file beside the project
     let view = s.project_view();
-    let bytes = cfa4_format::encode_with_view(&s.project, Some(&view), false);
+    let bytes = if adopt || s.path.as_deref().is_some_and(|open| same_file(open, path)) {
+        cfa4_format::encode_with_view(&s.project, Some(&view), false)
+    } else {
+        cfa4_format::encode_with_view(&crate::project_id::copy_of(&s.project), Some(&view), false)
+    };
     let mut backup = None;
     if adopt && s.path.as_deref() == Some(path) && s.loaded_schema < cfa4_format::SCHEMA_VERSION {
         let b = schema_backup_path(path, s.loaded_schema);
@@ -5952,7 +5965,11 @@ fn write_project(s: &mut Session, path: &str, adopt: bool) -> Result<Value> {
             backup = Some(b);
         }
     }
-    s.services.write_file(path, &bytes).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    if let Err(e) = s.services.write_file(path, &bytes) {
+        // nothing was saved: the open project keeps the identity it had
+        s.keep_project_identity(&previous_id);
+        return Err(EngineError::Other(format!("{path}: {e}")));
+    }
     if adopt {
         s.path = Some(path.to_string());
         s.previews_follow_path();
@@ -5961,6 +5978,11 @@ fn write_project(s: &mut Session, path: &str, adopt: bool) -> Result<Value> {
         s.loaded_schema = cfa4_format::SCHEMA_VERSION;
     }
     Ok(json!({"path": path, "bytes": bytes.len(), "ms": t0.elapsed().as_secs_f64() * 1000.0, "backup": backup}))
+}
+
+/// Whether two paths name the same file (spelling and symlinks aside when both exist).
+fn same_file(a: &str, b: &str) -> bool {
+    a == b || matches!((std::fs::canonicalize(a), std::fs::canonicalize(b)), (Ok(x), Ok(y)) if x == y)
 }
 
 fn schema_backup_path(path: &str, schema: u32) -> String {
