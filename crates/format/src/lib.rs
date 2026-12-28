@@ -654,7 +654,7 @@ mod tests {
         assert_eq!(saved["schema_version"], SCHEMA_VERSION);
         assert!(saved["project"].get("camera").is_none(), "empty camera section is omitted");
         let migrated = migrate_with(MIGRATIONS, v, 23).unwrap();
-        assert_eq!(migrated["schema_version"], 24);
+        assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
         let again = v23_to_v24(migrated.clone()).unwrap();
         assert_eq!(again["project"], migrated["project"]);
     }
