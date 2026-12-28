@@ -6723,6 +6723,10 @@ export.summary	Low	laag
 	Track plane forward and apply	Vlak vooruit volgen en toepassen
 	Tracking {done}/{total}	Volgen {done}/{total}
 	Plane applied	Vlak toegepast
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Door de kernel gedetecteerd
+	Kernel driver	Kernelstuurprogramma
+	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	External source: {summary}	Externe bron: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisie {revision}
@@ -6963,9 +6967,6 @@ export.summary	Low	laag
 	The levels must ascend.	De niveaus moeten oplopen.
 	The monitoring LUT is no longer in the project.	De monitoring-LUT staat niet meer in het project.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Door de kernel gedetecteerd
-	Kernel driver	Kernelstuurprogramma
-	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Een versleutelde Interop-compositie heeft haar ondertitels onversleuteld, omdat Interop-ondertitels niet kunnen worden versleuteld (ISDCF Doc 14)
 	Note on Picture	Notitie op het beeld
 	Click or drag on the Program monitor	Klik of sleep op de programmamonitor
@@ -7038,3 +7039,10 @@ export.summary	Low	laag
 	High priority	Hoge prioriteit
 	Move earlier in the queue	Eerder in de wachtrij zetten
 	Move later in the queue	Later in de wachtrij zetten
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Teken hier met de pen om hem te testen.
+	Copy the report	Rapport kopiëren
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Handmatige installatie. CFA4 voert geen van deze opdrachten uit.
+	Install preview (not run)	Voorbeeld van de installatie (niet uitgevoerd)
+	Undo preview (not run)	Voorbeeld van het ongedaan maken (niet uitgevoerd)

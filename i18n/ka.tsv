@@ -6726,6 +6726,10 @@ export.summary	Low	დაბალი
 	Track plane forward and apply	სიბრტყის წინ თვალყურდევნება და გამოყენება
 	Tracking {done}/{total}	თვალყურდევნება {done}/{total}
 	Plane applied	სიბრტყე გამოყენებულია
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	ბირთვის მიერ აღმოჩენილი
+	Kernel driver	ბირთვის დრაივერი
+	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
 	External source: {summary}	გარე წყარო: {summary}
 	{provider}, revision {revision}, {file}	{provider}, რევიზია {revision}, {file}
 	{provider}, revision {revision}	{provider}, რევიზია {revision}
@@ -6966,9 +6970,6 @@ export.summary	Low	დაბალი
 	The levels must ascend.	დონეები ზრდადი უნდა იყოს.
 	The monitoring LUT is no longer in the project.	მონიტორინგის LUT აღარ არის პროექტში.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	ბირთვის მიერ აღმოჩენილი
-	Kernel driver	ბირთვის დრაივერი
-	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	დაშიფრულ Interop კომპოზიციას სუბტიტრები დაუშიფრავი აქვს, რადგან Interop სუბტიტრების დაშიფვრა შეუძლებელია (ISDCF Doc 14)
 	Note on Picture	შენიშვნა გამოსახულებაზე
 	Click or drag on the Program monitor	დააწკაპუნეთ ან გადაათრიეთ პროგრამის მონიტორზე
@@ -7041,3 +7042,10 @@ export.summary	Low	დაბალი
 	High priority	მაღალი პრიორიტეტი
 	Move earlier in the queue	რიგში წინ გადატანა
 	Move later in the queue	რიგში უკან გადატანა
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	გასატესტად აქ ხატეთ კალმით.
+	Copy the report	ანგარიშის კოპირება
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	ხელით დაყენება. CFA4 ამ ბრძანებებიდან არცერთს არ ასრულებს.
+	Install preview (not run)	ინსტალაციის გადახედვა (არ სრულდება)
+	Undo preview (not run)	გაუქმების გადახედვა (არ სრულდება)

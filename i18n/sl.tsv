@@ -6726,6 +6726,10 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zaznalo jedro
+	Kernel driver	Gonilnik jedra
+	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	External source: {summary}	Zunanji vir: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
 	{provider}, revision {revision}	{provider}, revizija {revision}
@@ -6966,9 +6970,6 @@ export.summary	Low	nizka
 	The levels must ascend.	Ravni morajo naraščati.
 	The monitoring LUT is no longer in the project.	LUT za nadzor ni več v projektu.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Zaznalo jedro
-	Kernel driver	Gonilnik jedra
-	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana kompozicija Interop ima podnapise nešifrirane, ker podnapisov Interop ni mogoče šifrirati (ISDCF Doc 14)
 	Note on Picture	Opomba na sliki
 	Click or drag on the Program monitor	Kliknite ali povlecite na programskem monitorju
@@ -7041,3 +7042,10 @@ export.summary	Low	nizka
 	High priority	Visoka prednost
 	Move earlier in the queue	Premakni naprej v čakalni vrsti
 	Move later in the queue	Premakni nazaj v čakalni vrsti
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Za preizkus tukaj rišite s peresom.
+	Copy the report	Kopiraj poročilo
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ročna nastavitev. CFA4 ne zažene nobenega od teh ukazov.
+	Install preview (not run)	Predogled namestitve (se ne izvede)
+	Undo preview (not run)	Predogled razveljavitve (se ne izvede)

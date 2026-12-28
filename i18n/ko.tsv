@@ -6717,6 +6717,10 @@
 	Track plane forward and apply	평면을 앞으로 추적하고 적용
 	Tracking {done}/{total}	추적 중 {done}/{total}
 	Plane applied	평면이 적용됨
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	커널에서 감지됨
+	Kernel driver	커널 드라이버
+	Reported by the hardware, not measured.	하드웨어가 보고한 값이며 측정값이 아닙니다.
 	External source: {summary}	외부 소스: {summary}
 	{provider}, revision {revision}, {file}	{provider}, 리비전 {revision}, {file}
 	{provider}, revision {revision}	{provider}, 리비전 {revision}
@@ -6957,9 +6961,6 @@
 	The levels must ascend.	레벨은 오름차순이어야 합니다.
 	The monitoring LUT is no longer in the project.	모니터링 LUT가 더 이상 프로젝트에 없습니다.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	커널에서 감지됨
-	Kernel driver	커널 드라이버
-	Reported by the hardware, not measured.	하드웨어가 보고한 값이며 측정값이 아닙니다.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	암호화된 Interop 컴포지션의 자막은 암호화되지 않습니다. Interop 자막은 암호화할 수 없기 때문입니다(ISDCF Doc 14)
 	Note on Picture	화면에 메모
 	Click or drag on the Program monitor	프로그램 모니터를 클릭하거나 드래그하세요
@@ -7032,3 +7033,10 @@
 	High priority	높은 우선순위
 	Move earlier in the queue	대기열에서 앞으로 이동
 	Move later in the queue	대기열에서 뒤로 이동
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	펜으로 여기에 그려 테스트하세요.
+	Copy the report	보고서 복사
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	수동 설정입니다. CFA4는 이 명령을 하나도 실행하지 않습니다.
+	Install preview (not run)	설치 미리보기(실행되지 않음)
+	Undo preview (not run)	되돌리기 미리보기(실행되지 않음)

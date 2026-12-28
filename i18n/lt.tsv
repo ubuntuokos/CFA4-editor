@@ -6726,6 +6726,10 @@ export.summary	Low	žema
 	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
 	Tracking {done}/{total}	Sekama {done}/{total}
 	Plane applied	Plokštuma pritaikyta
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Aptiko branduolys
+	Kernel driver	Branduolio tvarkyklė
+	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
 	External source: {summary}	Išorinis šaltinis: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
 	{provider}, revision {revision}	{provider}, versija {revision}
@@ -6966,9 +6970,6 @@ export.summary	Low	žema
 	The levels must ascend.	Lygiai turi būti didėjantys.
 	The monitoring LUT is no longer in the project.	Stebėjimo LUT projekte nebėra.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Aptiko branduolys
-	Kernel driver	Branduolio tvarkyklė
-	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Užšifruota Interop kompozicija turi nešifruotus subtitrus, nes Interop subtitrų užšifruoti negalima (ISDCF Doc 14)
 	Note on Picture	Pastaba vaizde
 	Click or drag on the Program monitor	Spustelėkite arba vilkite programos monitoriuje
@@ -7041,3 +7042,10 @@ export.summary	Low	žema
 	High priority	Aukštas prioritetas
 	Move earlier in the queue	Perkelti eilėje į priekį
 	Move later in the queue	Perkelti eilėje atgal
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Išbandykite rašikliu čia nupiešdami.
+	Copy the report	Kopijuoti ataskaitą
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Rankinis nustatymas. CFA4 nevykdo nė vienos iš šių komandų.
+	Install preview (not run)	Diegimo peržiūra (nevykdoma)
+	Undo preview (not run)	Atšaukimo peržiūra (nevykdoma)
