@@ -306,3 +306,71 @@ class SearchTypeUnknown(BacklotError):
 
 class SavedSearchNotFound(BacklotError):
     code = "SAVED_SEARCH_NOT_FOUND"
+
+
+class StoryNotFound(BacklotError):
+    code = "STORY_NOT_FOUND"
+
+
+class StoryCodeTaken(BacklotError):
+    code = "STORY_CODE_TAKEN"
+
+
+class RundownNotFound(BacklotError):
+    code = "RUNDOWN_NOT_FOUND"
+
+
+class RundownCodeTaken(BacklotError):
+    code = "RUNDOWN_CODE_TAKEN"
+
+
+class RundownBlockNotFound(BacklotError):
+    code = "RUNDOWN_BLOCK_NOT_FOUND"
+
+
+class RundownItemNotFound(BacklotError):
+    code = "RUNDOWN_ITEM_NOT_FOUND"
+
+
+class RundownPositionInvalid(BacklotError):
+    code = "RUNDOWN_POSITION_INVALID"
+
+
+class RundownDurationInvalid(BacklotError):
+    code = "RUNDOWN_DURATION_INVALID"
+
+
+class RundownDurationOverflow(BacklotError):
+    code = "RUNDOWN_DURATION_OVERFLOW"
+
+
+class RundownArchived(BacklotError):
+    code = "RUNDOWN_ARCHIVED"
+
+
+class StoryLinkInvalid(BacklotError):
+    code = "STORY_LINK_INVALID"
+
+
+class StoryLinkDuplicate(BacklotError):
+    code = "STORY_LINK_DUPLICATE"
+
+
+class RundownLinkKindUnavailable(BacklotError):
+    code = "RUNDOWN_LINK_KIND_UNAVAILABLE"
+
+
+class StoryVersionNotFound(BacklotError):
+    code = "STORY_VERSION_NOT_FOUND"
+
+
+class RundownCrossProduction(BacklotError):
+    code = "RUNDOWN_CROSS_PRODUCTION"
+
+
+class RundownBlockMismatch(BacklotError):
+    code = "RUNDOWN_BLOCK_MISMATCH"
+
+
+class StoryVersionImmutable(BacklotError):
+    code = "STORY_VERSION_IMMUTABLE"

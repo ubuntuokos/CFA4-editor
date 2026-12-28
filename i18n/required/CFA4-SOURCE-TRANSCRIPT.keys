@@ -1,0 +1,8 @@
+# Source clip transcript in the Text panel (words mark Source In/Out, insert and overwrite).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Insert the selected words at the playhead
+Overwrite with the selected words at the playhead
+Show Source Transcript (Shift+Z)
+A subclip is inserted whole. Open its master clip to pick words.
+Transcribe clip
+Open a clip in the Source monitor to see its transcript.

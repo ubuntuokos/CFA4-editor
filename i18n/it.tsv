@@ -96,6 +96,7 @@
 	Copy	Copia
 	Copy Paste Includes Sequence Markers	Copia e incolla include i marcatori della sequenza
 	Create Captions from Transcript…	Crea sottotitoli dalla trascrizione…
+	Create Captions from Narration	Crea sottotitoli dalla narrazione
 	Create Multi-Camera Source Sequence…	Crea sequenza sorgente multicamera…
 	Create Proxies…	Crea proxy…
 	Cut	Taglia
@@ -380,6 +381,8 @@
 	Color Management · {n} item	Gestione del colore · {n} elemento
 	Color Management · {n} items	Gestione del colore · {n} elementi
 	Media colour space (from file metadata): {detected}	Spazio colore del media (dai metadati del file): {detected}
+	Camera metadata ({source}) suggests: {space}	I metadati della videocamera ({source}) suggeriscono: {space}
+	Use suggested colour space	Usa lo spazio colore suggerito
 	Override media colour space:	Sostituisci spazio colore del media:
 	Use file metadata	Usa i metadati del file
 	Sequence Color Management	Gestione del colore della sequenza
@@ -2815,6 +2818,7 @@
 	Placement:	Posizionamento:
 	Sequentially	In sequenza
 	At Unnumbered Markers	Ai marcatori senza numero
+	At Beat Markers	Ai marcatori di battuta
 	Method:	Metodo:
 	Insert Edit	Modifica con inserimento
 	Overwrite Edit	Modifica con sovrascrittura
@@ -4339,6 +4343,8 @@
 	Pictures	Immagini
 	Place at Playhead	Posiziona sull'indicatore di riproduzione
 	Placed {n} pages on the timeline.	Posizionate {n} pagine sulla sequenza.
+	Select Entire Credits	Seleziona tutti i titoli di coda
+	Showing the credits selected on the timeline.	Sono mostrati i titoli di coda selezionati nella timeline.
 	Placing…	Posizionamento…
 	Reading…	Lettura…
 	Row {row}: {message}	Riga {row}: {message}
@@ -4830,6 +4836,7 @@
 	Filter messages	Filtra messaggi
 	Idle	Inattivo
 	Kernel dropped: {count}	Scartati dal kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Feedback in uscita: {sent} inviati, {dropped} scartati, {offline} senza dispositivo, {errors} errori, {unsupported} non supportati
 	Learn Assignments…	Apprendi assegnazioni…
 	Load profile	Carica profilo
 	MIDI Monitor…	Monitor MIDI…
@@ -5296,6 +5303,8 @@
 	Chapter menu	Menu dei capitoli
 	DVD subtitles	Sottotitoli DVD
 	Subtitle language (en)	Lingua dei sottotitoli (en)
+	Blu-ray subtitles	Sottotitoli Blu-ray
+	Subtitle language (eng)	Lingua dei sottotitoli (eng)
 	System	Sistema
 	Locations	Posizioni
 	External Programs	Programmi esterni
@@ -6508,6 +6517,7 @@
 	Object	Oggetto
 	Pause	Metti in pausa
 	Resume	Riprendi
+	This job cannot be paused.	Questo lavoro non può essere messo in pausa.
 	Skill	Abilità
 	Step	Passo
 	Apply this edit plan?	Applicare questo piano di montaggio?
@@ -6643,6 +6653,382 @@
 	GENERATING	GENERAZIONE
 	ERROR	ERRORE
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Il CompositionMetadataAsset indica l'area d'immagine memorizzata e attiva del file di traccia immagine e esattamente un elemento MCASubDescriptors (RDD 52, sezione 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianti
+	Hook	Gancio
+	Call to action	Invito all’azione
+	Narrator	Narratore
+	Add Variant	Aggiungi variante
+	Remove Variant	Rimuovi variante
+	Queue for export	Metti in coda di esportazione
+	Make Variants	Crea varianti
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Ogni riga diventa una sequenza a sé da questa clip: i media sono condivisi, solo le differenze sono nuove
+	The quick clip's sound	L’audio della clip rapida
+	Same aspect	Stesse proporzioni
+	Making variants…	Creazione delle varianti…
+	{count} variants made	{count} varianti create
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Compila almeno una riga: un gancio, un invito all’azione, un narratore, una lingua o le proporzioni
+	Quick Clip Variants	Varianti della clip rapida
+	UI Font Size	Dimensione carattere interfaccia
+	Not recommended on this machine.	Non consigliato su questo computer.
+	Preparation needed.	È necessaria una preparazione.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Il modulo VRAMShare è caricato, ma la copia tra le schede non è verificata: esegui il test di copia della guida.
+	Cannot be determined: some data cannot be read.	Non determinabile: alcuni dati non sono leggibili.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Le due schede sono su due processori diversi, quindi una copia diretta può essere più lenta che passare dalla memoria di sistema. A computer spento, sposta entrambe le schede in slot dello stesso processore.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Entrambe le schede sono dietro il chipset, dove le copie possono andare perse senza errori. Metti almeno una scheda in uno slot collegato al processore.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	La finestra di memoria (BAR1) è piccola, quindi si possono condividere solo buffer piccoli. Attiva Above 4G Decoding e Resizable BAR nel BIOS, o consulta la guida.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot è attivo, quindi un modulo compilato localmente non può essere caricato se non lo firmi con una tua chiave.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	L’IOMMU sta traducendo gli indirizzi: la guida richiede l’opzione del kernel iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Questo ramo del driver NVIDIA non è supportato (supportati: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Il modulo VRAMShare non è caricato.
+	Processor of each card	Processore di ogni scheda
+	Slot wiring	Collegamento dello slot
+	Memory window (BAR1)	Finestra di memoria (BAR1)
+	NVIDIA driver version	Versione del driver NVIDIA
+	VRAMShare module	Modulo VRAMShare
+	Not readable: {items}	Non leggibile: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Non devi fare nulla: i dati passano tra le schede attraverso la memoria di sistema.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nessuna funzione di CFA4 usa ancora VRAMShare. Installarlo aiuta solo i tuoi programmi (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Se le tue schede supportano CUDA P2P (verifica con nvidia-smi topo -p2p r), usalo al posto di VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Avvertenza: VRAMShare è sperimentale. Sostituisce un modulo del kernel NVIDIA con uno ricompilato. La sessione grafica si interrompe durante il cambio, un errore del driver o del kernel può bloccare il computer e far perdere dati, e il supporto della tua coppia di schede non è garantito.
+	Setup guide of the VRAMShare project ({version})	Guida di installazione del progetto VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Condivisione della memoria tra schede grafiche (VRAMShare)
+	Apply Anyway	Applica comunque
+	Correct clock drift (changes clip speed)	Correggi la deriva dell’orologio (cambia la velocità della clip)
+	{name}: offset {seconds} s, reliable match	{name}: scostamento {seconds} s, corrispondenza affidabile
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: scostamento {seconds} s, corrispondenza inaffidabile. Controllala o usa marcatori o punti di attacco.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva dell’orologio {ppm} ppm, {ms} ms in {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva non è costante (intorno a {times} s), quindi non viene corretta automaticamente
+	Analyzing audio…	Analisi dell’audio…
+	Insert the selected words at the playhead	Inserisci le parole selezionate sulla testina di riproduzione
+	Overwrite with the selected words at the playhead	Sovrascrivi con le parole selezionate sulla testina di riproduzione
+	Show Source Transcript (Shift+Z)	Mostra la trascrizione della sorgente (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Una clip secondaria viene inserita per intero. Apri la clip principale per scegliere le parole.
+	Transcribe clip	Trascrivi clip
+	Open a clip in the Source monitor to see its transcript.	Apri una clip nel monitor sorgente per vederne la trascrizione.
+	Copy Keyframes	Copia fotogrammi chiave
+	Paste Keyframes	Incolla fotogrammi chiave
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importati: {imported}, saltati: {skipped} (già presenti), rifiutati: {failed}
+	Changed by hand	Modificato a mano
+	Back to Template Value	Torna al valore del modello
+	Changed by hand: {count}	Modificati a mano: {count}
+	Update From Template	Aggiorna dal modello
+	Hand-changed values kept: {count}	Valori modificati a mano conservati: {count}
+	Reset to Template Value	Ripristina il valore del modello
+	Apply New Version	Applica nuova versione
+	Track Plane	Traccia piano
+	Track plane backward and apply	Traccia il piano all'indietro e applica
+	Track plane forward and apply	Traccia il piano in avanti e applica
+	Tracking {done}/{total}	Tracciamento {done}/{total}
+	Plane applied	Piano applicato
+	External source: {summary}	Origine esterna: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisione {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisione {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Parola per parola
+	Pop	Comparsa
+	No reveal	Nessuna rivelazione
+	Yellow badge	Etichetta gialla
+	White bubble	Fumetto bianco
+	Outlined text	Testo con contorno
+	In the center	Al centro
+	Near the top	Vicino all’alto
+	Near the bottom	Vicino al basso
+	Reveals and Stickers	Rivelazioni e adesivi
+	Start on the beat	Inizia sul battito
+	Reveal Texts	Rivela testi
+	Sticker text, e.g. NEW!	Testo dell’adesivo, es. NUOVO!
+	Add Sticker	Aggiungi adesivo
+	{count} texts revealed	{count} testi rivelati
+	Quick Clip Reveal	Rivelazione clip rapida
+	Quick Clip Sticker	Adesivo clip rapida
+	Render previews automatically when idle	Renderizza automaticamente le anteprime quando inattivo
+	Idle time before automatic rendering	Tempo di inattività prima del rendering automatico
+	Disk limit for automatic previews	Limite su disco per le anteprime automatiche
+	live data	dati in diretta
+	Data Source…	Sorgente dati…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Compila le proprietà del cue grafico selezionato da un file CSV o JSON
+	Data row	Riga dati
+	Data files (*.csv *.json)	File di dati (*.csv *.json)
+	Data Source	Sorgente dati
+	A change of the file also changes the picture on air	Una modifica del file cambia anche l’immagine in onda
+	Data file	File di dati
+	Only a graphic made from a template can take data.	Solo una grafica creata da un modello può ricevere dati.
+	Bind Graphic Data	Collega dati alla grafica
+	Read Graphic Data	Leggi dati della grafica
+	Review Notes	Note di revisione
+	Add Review Note	Aggiungi nota di revisione
+	List Review Notes	Elenca note di revisione
+	Remove Review Note	Rimuovi nota di revisione
+	Write a note for this range…	Scrivi una nota per questo intervallo…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nessuna nota di revisione. Una nota riguarda l’intervallo di attacco/stacco o il fotogramma alla testina di riproduzione.
+	Review notes are not saved with the project.	Le note di revisione non vengono salvate con il progetto.
+	{note} (changed since the note was made)	{note} (modificato dopo la creazione della nota)
+	A file name cannot be used. Rename the file and try again.	Un nome di file non può essere usato. Rinomina il file e riprova.
+	A file or folder was not accepted. See the details.	Un file o una cartella non è stato accettato. Vedi i dettagli.
+	A limit was exceeded or something required is missing. See the details.	È stato superato un limite o manca qualcosa di necessario. Vedi i dettagli.
+	A source file changed during the run. Nothing was written.	Un file sorgente è cambiato durante l'esecuzione. Non è stato scritto nulla.
+	Add at least one input file.	Aggiungi almeno un file di ingresso.
+	Audio peaks	Picchi audio
+	Black level limit	Limite del livello del nero
+	CFA4's own FFmpeg	L'FFmpeg di CFA4
+	Canceled	Annullato
+	Check Installation	Controlla l'installazione
+	Check the content	Controllo del contenuto
+	Choose a work folder.	Scegli una cartella di lavoro.
+	Choose an output file name.	Scegli un nome per il file di uscita.
+	Contact sheet file name	File del provino a contatto
+	Cut sensitivity	Sensibilità del taglio
+	Cut tolerance (s)	Tolleranza del taglio (s)
+	Deep analysis	Misurazioni aggiuntive
+	Delivery Check	Controllo di consegna
+	Detect Black Borders	Rilevamento dei bordi neri
+	EDL file name	File EDL
+	Elapsed	Trascorso
+	Export ProRes	Esporta come ProRes
+	FFmpeg license	Licenza di FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg o ffprobe non è stato trovato.
+	FFmpeg version	Versione di FFmpeg
+	Find Scenes	Rilevamento delle scene
+	Find beats	Rileva i battiti
+	Follow the center of motion	Segui il movimento
+	Frame-accurate cut	Taglio preciso al fotogramma
+	Highlight ratio	Rapporto dei momenti salienti
+	Ink-saving colors	Colori a risparmio d'inchiostro
+	Input files:	File di ingresso:
+	Job Monitor	Monitor attività
+	Keep the edit list	Mantieni la lista di montaggio
+	Largest file (MB)	Dimensione massima (MB)
+	List only	Solo elenco
+	Longest duration (s)	Durata massima (s)
+	Longest scene (s)	Scena più lunga (s)
+	Loudness range (LU)	Gamma di volume sonoro (LU)
+	Margin (s)	Margine (s)
+	Measure only	Solo misurazione
+	Media Operations	Operazioni multimediali
+	Media inspection tool (ffprobe)	Strumento di ispezione multimediale (ffprobe)
+	Minimum confidence	Affidabilità minima
+	Most cuts	Numero massimo di tagli
+	Normalize Loudness	Correzione del volume sonoro
+	Operation	Operazione
+	Operation:	Operazione:
+	Output file name:	Nome del file di uscita:
+	Platform	Piattaforma
+	Probe	Informazioni sul file multimediale
+	Python version	Versione di Python
+	Quarterly review of the skill version	Revisione trimestrale della versione degli strumenti multimediali
+	Rank by	Ordina per
+	Refused	Rifiutata
+	Round to (pixels)	Arrotonda a (pixel)
+	Run	Esegui
+	Sample rate (Hz)	Frequenza di campionamento (Hz)
+	Sampled	Campionato
+	Samples	Campioni
+	Seconds to examine	Secondi da analizzare
+	Segments (START-END, …)	Segmenti (INIZIO-FINE, …)
+	Sheet width (pixels)	Larghezza (px)
+	Shortest piece to keep (s)	Parte più breve da conservare (s)
+	Shortest scene (s)	Scena più breve (s)
+	Shortest silence (s)	Silenzio più breve (s)
+	Shots	Inquadrature
+	Silence threshold (dB)	Soglia di silenzio (dB)
+	Skill folder	Cartella degli strumenti multimediali
+	Skill scripts	Script degli strumenti multimediali
+	Skill version	Versione degli strumenti multimediali
+	Skip the loudness check	Salta il controllo del volume
+	Speech	Parlato
+	Speech aware	Sensibile al parlato
+	Target duration (s)	Durata di destinazione (s)
+	Target loudness (LUFS)	Volume di destinazione (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	La risposta dello strumento non è leggibile, oppure manca il file di uscita.
+	The installation has a problem.	L'installazione ha un problema.
+	The installation is ready.	L'installazione è pronta.
+	The list of operations is not available yet.	L'elenco delle operazioni non è ancora disponibile.
+	The operation did not complete.	L'operazione non è stata completata.
+	The operation failed. The source files are unchanged.	L'operazione non è riuscita. I file sorgente sono invariati.
+	The operation took too long and was stopped.	L'operazione ha impiegato troppo tempo ed è stata fermata.
+	The operation used too much memory and was stopped.	L'operazione ha usato troppa memoria ed è stata fermata.
+	The operation was canceled. No output file was written.	L'operazione è stata annullata. Nessun file di uscita è stato scritto.
+	The operation “{op}” has no setting “{key}”.	L'operazione «{op}» non ha l'impostazione «{key}».
+	The operation “{op}” is not available.	L'operazione «{op}» non è disponibile.
+	The request could not be read.	Non è stato possibile leggere la richiesta.
+	The result did not pass the check. See the details.	Il risultato non ha superato il controllo. Vedi i dettagli.
+	The setting “{key}” of “{op}” has an invalid value.	L'impostazione «{key}» di «{op}» ha un valore non valido.
+	Tiles (columns x rows)	Riquadri (colonne x righe)
+	Time map file name	File della mappa temporale
+	True peak limit (dBTP)	Limite del picco reale (dBTP)
+	Variable frame rate guard	Protezione frame rate variabile
+	Waiting	In attesa
+	Work folder:	Cartella di lavoro:
+	“{value}” is not a valid number for “{name}”.	«{value}» non è un numero valido per «{name}».
+	Click Lock: hold the button still to drag without holding it	Click Lock: tieni fermo il pulsante per trascinare senza tenerlo premuto
+	Click Lock: click to drop, Esc to cancel	Click Lock: clic per rilasciare, Esc per annullare
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Riferimento inquadratura…
+	Shot Reference	Riferimento inquadratura
+	Shot UUID (empty removes the reference):	UUID dell'inquadratura (vuoto rimuove il riferimento):
+	Touch screen: detected	Schermo tattile: rilevato
+	Touch screen: not detected	Schermo tattile: non rilevato
+	Touchpad gestures: detected	Gesti del touchpad: rilevati
+	Touchpad gestures: not detected	Gesti del touchpad: non rilevati
+	Analyze the motion of this clip now; click again to stop	Analizza ora il movimento di questa clip; clicca di nuovo per fermare
+	Analyzing {done}/{total}	Analisi {done}/{total}
+	Analysis stopped	Analisi interrotta
+	Cached analyses: {files} ({size})	Analisi in cache: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: segue solo lo spostamento dell’immagine. Il più veloce, con meno artefatti.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corregge anche l’inclinazione e la deriva dello zoom.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corregge la rotazione della camera nel suo insieme. Adatto alla maggior parte delle riprese a mano.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: deforma l’immagine per eliminare anche l’oscillazione da parallasse. Il più lento; richiede riprese lunghe e tracciabili.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Rispetta
+	Warns	Avvisa
+	Profile…	Profilo…
+	Look at, copy or change the limits of this profile	Vedi, copia o modifica i limiti di questo profilo
+	Quality Check Profile	Profilo di controllo qualità
+	Mandatory	Obbligatorio
+	Optional	Facoltativo
+	Ignore	Ignora
+	Forbid	Vieta
+	Require	Richiedi
+	Warn	Avvisa
+	Name (id)	Nome (id)
+	Human review	Revisione umana
+	Containers allowed	Contenitori consentiti
+	Video codecs	Codec video
+	Bit depth	Profondità di bit
+	Chroma subsampling	Sottocampionamento del colore (chroma)
+	Alpha channel	Canale alfa
+	Audio codecs	Codec audio
+	True peak at most (dBTP)	Picco reale al massimo (dBTP)
+	Programme loudness (LUFS)	Sonorità del programma (LUFS)
+	A file with decode errors always fails.	Un file con errori di decodifica non passa mai.
+	Frame count may differ by	Il numero di fotogrammi può differire al massimo di
+	Duration may differ by (ms)	La durata può differire al massimo di (ms)
+	Audio and picture end apart by (ms)	La fine di audio e immagine può differire al massimo di (ms)
+	Streams the plan does not expect	Flussi che il piano non prevede
+	Discard Changes	Scarta le modifiche
+	Saved.	Salvato.
+	Web delivery	Consegna web
+	Broadcast (EBU R 128)	Trasmissione (EBU R 128)
+	Archive: FFV1 in Matroska	Archivio: FFV1 in Matroska
+	Archive: ProRes in QuickTime	Archivio: ProRes in QuickTime
+	Mezzanine	Intermedio (mezzanine)
+	Blank (basic checks only)	Vuoto (solo controlli di base)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	File per streaming e download: sonorità, picchi, immagine e decodifica pulita.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Consegna per la trasmissione secondo EBU R 128: -23 LUFS, picco reale, durata esatta al fotogramma.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Archivio senza perdite: FFV1 in Matroska, almeno 10 bit, audio PCM di almeno 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archivio o master: ProRes 422 HQ o 4444 in QuickTime, audio PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Copia di lavoro tra i passaggi: ProRes o DNxHR, audio PCM, revisione umana facoltativa.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Apre, decodifica e conta solo i fotogrammi: un punto di partenza per i tuoi limiti.
+	from	da
+	to	a
+	Built-in	Integrato
+	Requirement	Requisito
+	Passes from	Rispetta da
+	Passes to	Rispetta fino a
+	Warns outside	Avvisa fuori da
+	Container and video	Contenitore e video
+	Checks	Controlli
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Questo è un profilo integrato. Dagli un nome tuo e salvalo: la copia puoi modificarla liberamente.
+	Your own profile. Saving it raises its version.	Profilo personale. Salvarlo ne aumenta la versione.
+	Save as My Profile	Salva come mio profilo
+	Needed	Da compilare obbligatoriamente
+	Not a valid value	Valore non valido
+	Needed when a warning band is set	Obbligatorio quando è impostata una fascia di avviso
+	Needed when a warning list is set	Obbligatorio quando è impostato un elenco di avviso
+	Some values are not valid; they are marked next to the field.	Alcuni valori non sono validi; sono segnati accanto al campo.
+	Unknown	Sconosciuto
+	LUT Information	Informazioni LUT
+	Input Color Space	Spazio colore di ingresso
+	Output Color Space	Spazio colore di uscita
+	LUT Type	Tipo di LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	La LUT si aspetta {lut}, ma il segnale della clip è {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Doppia conversione log: la clip è già decodificata da {space}.
+	Halation	Alonatura
+	Dither 8-bit output	Dithering dell'uscita a 8 bit
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Riduce le bande nelle sfumature uniformi; non ha effetto sulle uscite a 10 bit e HDR
+	Monitor Assist	Ausili del monitor
+	Monitoring LUT	LUT di monitoraggio
+	False Color	Falsi colori
+	Zebra Stripes	Strisce zebrate
+	Gamut and Clipping Warning	Avviso di gamut e clipping
+	Assist Levels…	Livelli degli ausili…
+	SDR levels (IRE)	Livelli SDR (IRE)
+	HDR levels (cd/m²)	Livelli HDR (cd/m²)
+	False color level {n}	Livello falso colore {n}
+	Zebra low	Zebra inferiore
+	Zebra high	Zebra superiore
+	The levels must ascend.	I livelli devono essere crescenti.
+	The monitoring LUT is no longer in the project.	La LUT di monitoraggio non è più nel progetto.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Rilevato dal kernel
+	Kernel driver	Driver del kernel
+	Reported by the hardware, not measured.	Dichiarato dall'hardware, non misurato.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Una composizione Interop cifrata ha i sottotitoli in chiaro, perché i sottotitoli Interop non possono essere cifrati (ISDCF Doc 14)
+	Note on Picture	Nota sull’immagine
+	Click or drag on the Program monitor	Fai clic o trascina sul monitor Programma
+	Write a note for this spot…	Scrivi una nota per questo punto…
+	Save Grade as LUT…	Salva la correzione colore come LUT…
+	Identity HaldCLUT…	HaldCLUT neutro…
+	Import CDL…	Importa CDL…
+	Export CDL…	Esporta CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Salva gli effetti colore della clip come LUT .cube o .clf
+	LUT size	Dimensione LUT
+	not a per-pixel color effect	non è un effetto colore per pixel
+	masked effect	effetto con maschera
+	keyframed: current frame value used	con fotogrammi chiave: usato il valore del fotogramma corrente
+	HSL Denoise	Riduzione rumore HSL
+	HSL Blur	Sfocatura HSL
+	HSL Show Mask	Mostra maschera HSL
+	{path}: grade saved as LUT	{path}: correzione salvata come LUT
+	Not in the LUT: {effect} ({reason})	Non incluso nella LUT: {effect} ({reason})
+	ASC CDL correction	Correzione ASC CDL
+	LUT Library	Libreria LUT
+	User LUT folder	Cartella LUT utente
+	Validate…	Convalida…
+	3D Asset Check	Controllo della risorsa 3D
+	Skeleton:	Scheletro:
+	Check results:	Risultati del controllo:
+	Save Report…	Salva rapporto…
+	Not verifiable	Non verificabile
+	Check error	Errore di controllo
+	The report was saved.	Il rapporto è stato salvato.
+	Bank {bank} of {banks}	Banco {bank} di {banks}
+	This codec cannot go into the chosen container.	Questo codec non può andare nel contenitore scelto.
+	This container is not supported for copying.	Questo contenitore non è supportato per la copia.
+	This cut point cannot be copied without re-encoding.	Questo punto di taglio non può essere copiato senza ricodifica.
+	The settings do not match the source.	Le impostazioni non corrispondono alla sorgente.
+	The source has invalid timestamps.	La sorgente ha timestamp non validi.
+	This stream format cannot be copied unchanged.	Questo formato di flusso non può essere copiato senza modifiche.
+	A bit-exact copy would need a change to the stream data.	Una copia identica bit per bit richiederebbe di modificare i dati del flusso.
+	This change is not allowed in this copy mode.	Questa modifica non è consentita in questa modalità di copia.
+	The bit-exact copy failed its check.	La copia identica bit per bit non ha superato il controllo.
+	The compatible copy failed its check.	La copia compatibile non ha superato il controllo.
+	The source file changed during the copy.	Il file sorgente è cambiato durante la copia.
+	Reading or writing the file failed.	Lettura o scrittura del file non riuscita.
+	Copy cancelled.	Copia annullata.
+	The output file could not be written safely.	Impossibile scrivere il file di output in modo sicuro.
+	HFR Timecode	Timecode HFR
+	HFR Timecode…	Timecode HFR…
+	Frame count:	Numero di fotogrammi:
+	Codeword:	Parola di codice:
+	TLX Inspector	Ispettore TLX
+	TLX Inspector…	Ispettore TLX…
+	Inspect	Ispeziona
+	Items:	Elementi:
+	Profiles:	Profili:
+	MCA / MGA Labels	MCA / MGA Etichette
+	MCA / MGA Labels…	MCA / MGA Etichette…
+	Labels:	Etichette:
+	ST 2046-1 Safe Areas	ST 2046-1 Aree di sicurezza
+	Safe Area Preset:	Preimpostazione area di sicurezza:
+	3-D Camera	Camera 3D
+	Field of View	Campo visivo
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Camera 3D: segue il vero percorso 3D della camera, così le riprese con profondità e camera in movimento restano naturali. Serve una camera che si muova davvero; altrimenti usa Subspace Warp.
+	List Cameras	Elenca le fotocamere
+	Get Camera	Ottieni fotocamera
+	Set Camera	Imposta fotocamera
+	Delete Camera	Elimina fotocamera
 	Automatic Switching…	Commutazione automatica…
 	Automatic Switching	Commutazione automatica
 	Separate microphones	Microfoni separati

@@ -140,7 +140,7 @@ fn language_syntax_rule_is_optional_from_the_next_versions() {
     use cfa4_dcp_validate::rules::LANG_SYNTAX;
     for (id, old, new) in [("smpte-cinema", 4, 5), ("interop-cinema", 3, 4), ("subtitle-accessibility", 1, 2), ("delivery-preflight", 4, 5)] {
         let before = Profile::builtin_version(id, old).unwrap();
-        let after = Profile::builtin(id).unwrap();
+        let after = Profile::builtin_version(id, new).unwrap();
         assert_eq!(after.version, new, "{id}");
         assert!(!before.contains(LANG_SYNTAX) && after.contains(LANG_SYNTAX), "{id}");
         assert!(after.rules.iter().any(|r| r.rule == LANG_SYNTAX && !r.required), "{id}");
@@ -148,5 +148,22 @@ fn language_syntax_rule_is_optional_from_the_next_versions() {
     }
     for id in ["quick-scan", "full-integrity", "audio-quality", "security", "rdd52-bv21"] {
         assert!(!Profile::builtin(id).unwrap().contains(LANG_SYNTAX), "{id}");
+    }
+}
+
+/// ISDCF-07: DCP.DELIV.001 (Doc 14) is an optional rule of the Interop and preflight profiles.
+#[test]
+fn interop_subtitle_delivery_rule_is_optional_from_the_next_versions() {
+    use cfa4_dcp_validate::rules::DELIVERY_INTEROP_SUBTITLES;
+    for (id, old, new) in [("interop-cinema", 4, 5), ("delivery-preflight", 5, 6)] {
+        let before = Profile::builtin_version(id, old).unwrap();
+        let after = Profile::builtin(id).unwrap();
+        assert_eq!(after.version, new, "{id}");
+        assert!(!before.contains(DELIVERY_INTEROP_SUBTITLES) && after.contains(DELIVERY_INTEROP_SUBTITLES), "{id}");
+        assert!(after.rules.iter().any(|r| r.rule == DELIVERY_INTEROP_SUBTITLES && !r.required), "{id}");
+        assert_eq!(before.rules.len() + 1, after.rules.len(), "{id}");
+    }
+    for id in ["quick-scan", "full-integrity", "smpte-cinema", "audio-quality", "security", "subtitle-accessibility", "rdd52-bv21"] {
+        assert!(!Profile::builtin(id).unwrap().contains(DELIVERY_INTEROP_SUBTITLES), "{id}");
     }
 }

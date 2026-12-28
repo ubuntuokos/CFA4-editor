@@ -15,5 +15,10 @@ cfa4-texture-backend = { workspace = true }
 cfa4-texture-host = { workspace = true }
 sha2 = { workspace = true }
 cfa4-metrics = { workspace = true }
+cfa4-route = { workspace = true }
 # zlib inflate for the PNG reader of the quality step (the same crate and features as `vobsub`)
 miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
+
+[dev-dependencies]
+# the clean-room BC decoders are the oracle of tests/bc_oracle.rs
+cfa4-hap = { workspace = true }

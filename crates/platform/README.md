@@ -63,6 +63,9 @@ let availability = cfa4_platform::register(); // Available("NVDEC") or Available
   environment variable), the live decoders by the output they actually use (`decoders.cudaArray`,
   `decoders.pitchLinear`) and that count (`frames`); `cfa4-cli bench-decode`
   prints the decoder counters of its run, and `--hash` the SHA-256 of the decoded samples.
+  `perf.stats` `decode.hardware.nvdec` (CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001 G5/C) counts NVDEC alone, a
+  subset of `decode.hardware`: pictures output (`frames`), decoders created (`sessions`), streams its
+  factory refused (`declined`) and mid-stream fallbacks to software (`fallbacks`); the counters only grow.
   **CUDA ↔ Vulkan interop** (`interop/`, CFA4-GPU-INTEROP-001; M0 so far): `interop::vulkan` finds a
   wgpu adapter's Vulkan device UUID (the same bytes as CUDA's `cuDeviceGetUuid`) and allocates a wgpu
   buffer on memory exported as an opaque file descriptor (wgpu's `VULKAN_EXTERNAL_MEMORY_FD`);

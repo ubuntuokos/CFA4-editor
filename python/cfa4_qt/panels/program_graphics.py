@@ -128,8 +128,8 @@ def text_lines(text: Any) -> list[dict[str, Any]]:
         for c in ln.get("carets") or []:
             if isinstance(c, list) and len(c) == 2 and isinstance(c[0], int) and not isinstance(c[0], bool):
                 stops.append((max(0, min(c[0], MAX_TEXT * 4)), _num(c[1])))
-        start = ln.get("start") if isinstance(ln.get("start"), int) else 0
-        end = ln.get("end") if isinstance(ln.get("end"), int) else start
+        start = _v if isinstance(_v := ln.get("start"), int) else 0
+        end = _v if isinstance(_v := ln.get("end"), int) else start
         out.append({"start": start, "end": max(start, end), "baseline": _num(ln.get("baseline")), "x": _num(ln.get("x")),
                     "width": _num(ln.get("width")), "ascent": _num(ln.get("ascent")), "descent": _num(ln.get("descent")),
                     "carets": stops})
@@ -167,7 +167,7 @@ def caret_hit(lines: list[dict[str, Any]], x: float, y: float, vertical: bool = 
     if not lines:
         return 0
     ln = min(lines, key=dist)
-    return min(ln["carets"], key=lambda c: abs(c[1] - x))[0] if ln["carets"] else ln["start"]
+    return int(min(ln["carets"], key=lambda c: abs(c[1] - x))[0] if ln["carets"] else ln["start"])
 
 
 def selection_rects(lines: list[dict[str, Any]], a: int, b: int) -> list[tuple[float, float, float, float]]:
@@ -217,13 +217,13 @@ class Layer:
         self.layer = d.get("layer")
         self.to_screen = to_screen
         self.canvas_to_screen = canvas_to_screen
-        lb = d.get("local") if isinstance(d.get("local"), list) and len(d["local"]) == 4 else [0, 0, 0, 0]
+        lb = _v if isinstance(_v := d.get("local"), list) and len(_v) == 4 else [0, 0, 0, 0]
         self.local = [_num(x) for x in lb]
-        self.text = d.get("text") if isinstance(d.get("text"), dict) else None
-        self.shape = d.get("shape") if isinstance(d.get("shape"), dict) else None
+        self.text = _v if isinstance(_v := d.get("text"), dict) else None
+        self.shape = _v if isinstance(_v := d.get("shape"), dict) else None
         self.position = _pt(d.get("position"))
         self.anchor = _pt(d.get("anchor"))
-        sc = d.get("scale") if isinstance(d.get("scale"), list) and len(d["scale"]) == 2 else [100, 100]
+        sc = _v if isinstance(_v := d.get("scale"), list) and len(_v) == 2 else [100, 100]
         self.scale = (_num(sc[0], 100.0), _num(sc[1], 100.0))  # width, height in %
 
     def map(self, x: float, y: float) -> QPointF:
@@ -263,7 +263,7 @@ class Layer:
         q = self.quad()
         if _len(q[1] - q[0]) < 4 * CORNER_INSET or _len(q[3] - q[0]) < 4 * CORNER_INSET:
             return None
-        size = self.shape.get("size") if isinstance(self.shape.get("size"), list) and len(self.shape["size"]) == 2 else [0, 0]
+        size = _v if isinstance(_v := self.shape.get("size"), list) and len(_v) == 2 else [0, 0]
         r = max(0.0, min(_num(self.shape.get("cornerRadius")), _num(size[0]) / 2, _num(size[1]) / 2))
         return r, self.corner_points(r)
 
@@ -320,14 +320,14 @@ def handle_drag(v: Layer, n: int, start: QPointF, cur: QPointF, keep_ratio: bool
                 rect[1] = rect[3] - h * f
             else:
                 rect[3] = rect[1] + h * f
-        size = v.shape.get("size") if isinstance(v.shape.get("size"), list) and len(v.shape["size"]) == 2 else [0, 0]
+        size = _v if isinstance(_v := v.shape.get("size"), list) and len(_v) == 2 else [0, 0]
 
         def ratio(x: float, y: float) -> float:
             return x / y if y > 0 else 1.0
 
         kx, ky = ratio(rect[2] - rect[0], frm[2] - frm[0]), ratio(rect[3] - rect[1], frm[3] - frm[1])
         ox, oy = rect[0] - frm[0] * kx, rect[1] - frm[1] * ky
-        props = {"size": [_num(size[0]) * kx, _num(size[1]) * ky], "anchor": [v.anchor.x() - ox, v.anchor.y() - oy]}
+        props: dict[str, Any] = {"size": [_num(size[0]) * kx, _num(size[1]) * ky], "anchor": [v.anchor.x() - ox, v.anchor.y() - oy]}
         return box_quad(rect), props
     if v.text is not None and v.paragraph():
         bw, bh = _num(v.text.get("boxWidth")), _num(v.text.get("boxHeight"))
@@ -343,10 +343,10 @@ def handle_drag(v: Layer, n: int, start: QPointF, cur: QPointF, keep_ratio: bool
         anchor = v.anchor_screen()
         axis = _unit(quad[1] - quad[0]) if n in (5, 7) else _unit(quad[3] - quad[0])
         handle = handle_points(quad)[n]
-        frm = _dot(handle - anchor, axis)
+        travel = _dot(handle - anchor, axis)
         centre = (quad[0] + quad[2]) / 2
-        away = math.copysign(1.0, frm) if abs(frm) > 0.5 else (-1.0 if _dot(centre - handle, axis) < 0 else 1.0)
-        reach = abs(frm) + (NEAR_ANCHOR if abs(frm) < NEAR_ANCHOR else 0.0)
+        away = math.copysign(1.0, travel) if abs(travel) > 0.5 else (-1.0 if _dot(centre - handle, axis) < 0 else 1.0)
+        reach = abs(travel) + (NEAR_ANCHOR if abs(travel) < NEAR_ANCHOR else 0.0)
         f = 1.0 + _dot(cur - start, axis) * away / reach
         f = max(f, 0.01) if math.isfinite(f) else 1.0
         return [anchor + (q - anchor) * f for q in quad], {"scale": v.scale[1] * f, "scale_width": v.scale[0] * f}
@@ -451,7 +451,7 @@ class GraphicsTools:
         t = self.data().get("canvasTarget")
         view = self.overlay.frame_to_view()
         m = _matrix(t.get("toFrame")) if isinstance(t, dict) else None
-        if view is None or m is None:
+        if view is None or m is None or not isinstance(t, dict):
             return None
         return t.get("clip"), m * view
 
@@ -975,15 +975,15 @@ class GraphicsTools:
                     return True
         for v in sel:
             ch = v.corner_handles()
-            for n, c in enumerate(ch[1] if ch is not None else []):
-                if _len(c - at) <= CORNER_GRAB:
+            for n, corner in enumerate(ch[1] if ch is not None else []):
+                if _len(corner - at) <= CORNER_GRAB:
                     self.drag = {"kind": "corner", "n": n, "view": v, "start": at, "cur": None}
                     return True
-        v = next((x for x in self.layers() if x.hit(at)), None)
-        if v is not None:
-            if not any(s.clip == v.clip and s.layer == v.layer for s in sel):
-                self.overlay.send("graphics.selectLayer", {"clip": v.clip, "layers": [v.layer]})
-            self.drag = {"kind": "move", "view": v, "start": at, "cur": None}
+        hit = next((x for x in self.layers() if x.hit(at)), None)
+        if hit is not None:
+            if not any(s.clip == hit.clip and s.layer == hit.layer for s in sel):
+                self.overlay.send("graphics.selectLayer", {"clip": hit.clip, "layers": [hit.layer]})
+            self.drag = {"kind": "move", "view": hit, "start": at, "cur": None}
             return True
         if sel:  # a click beside every layer lets go of them
             self.drag = {"kind": "deselect", "start": at, "cur": None, "clip": sel[0].clip}

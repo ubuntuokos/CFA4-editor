@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
 
@@ -80,7 +81,7 @@ class ExportTemplateDialog(QDialog):
         super().__init__(parent)
         self.setObjectName("exportTemplate")
         self.setWindowTitle(tr("Export As Motion Graphics Template"))
-        self.setMinimumWidth(420)
+        self.setMinimumWidth(scale.px(420))
         self.run = run
         self.clip = int(inspected.get("clip") or 0)
         form = QFormLayout()
@@ -91,7 +92,7 @@ class ExportTemplateDialog(QDialog):
         self.description = QLineEdit(self)
         self.description.setObjectName("exportTemplate.description")
         for label, w in ((tr("Name:"), self.name), (tr("Category:"), self.category), (tr("Description:"), self.description)):
-            w.setMinimumWidth(260)
+            w.setMinimumWidth(scale.px(260))
             form.addRow(label, w)
         line = QFrame(self)
         line.setFrameShape(QFrame.Shape.HLine)
@@ -101,11 +102,11 @@ class ExportTemplateDialog(QDialog):
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
-        scroll.setMaximumHeight(220)
+        scroll.setMaximumHeight(scale.px(220))
         scroll.setWidget(self.controls_box)
         note = QLabel(tr("Saved as a CFA4 graphics template (.fcgt) in your templates folder."), self)
         note.setWordWrap(True)
-        note.setStyleSheet(f"color: {theme.current().text_dim}; font-size: 11px;")
+        note.setStyleSheet(f"color: {theme.current().text_dim}; font-size: {scale.font_px(11)}px;")
         self.error = _error_label(self)
         self.ok = QPushButton(tr("Export"), self)
         self.ok.setObjectName("exportTemplate.ok")
@@ -147,7 +148,7 @@ class ExportTemplateDialog(QDialog):
             on.setAccessibleName(str(c.get("name") or ""))
             name = QLineEdit(str(c.get("name") or ""), row)
             name.setObjectName(f"exportTemplate.control.{n}.name")
-            name.setMinimumWidth(220)
+            name.setMinimumWidth(scale.px(220))
             param = QLabel(str(c.get("param") or "").replace("_", " "), row)
             param.setStyleSheet(f"color: {theme.current().text_dim};")
             h.addWidget(on)
@@ -226,7 +227,7 @@ class ReplaceFontsDialog(QDialog):
         super().__init__(parent)
         self.setObjectName("replaceFonts")
         self.setWindowTitle(tr("Replace Fonts in Projects"))
-        self.setMinimumWidth(440)
+        self.setMinimumWidth(scale.px(440))
         self.run = run
         self.used = QTreeWidget(self)
         self.used.setObjectName("replaceFonts.used")

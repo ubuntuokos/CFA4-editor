@@ -127,7 +127,7 @@ fn qc_run_on_a_path_and_bad_input() {
     assert_eq!(p["profiles"][1]["id"], "broadcast-ebu-r128");
     // the archive and mezzanine sets (plan §9.4), with their format checks
     let ids: Vec<&str> = p["profiles"].as_array().unwrap().iter().filter_map(|x| x["id"].as_str()).collect();
-    assert_eq!(&ids[2..], ["archive-ffv1-mkv", "archive-prores-mov", "mezzanine", "custom-blank"]);
+    assert_eq!(&ids[2..6], ["archive-ffv1-mkv", "archive-prores-mov", "mezzanine", "custom-blank"]);
     let checks: Vec<&str> = p["profiles"][2]["checks"].as_array().unwrap().iter().filter_map(|c| c["id"].as_str()).collect();
     assert!(checks.contains(&"probe.container") && checks.contains(&"probe.videoFormat") && checks.contains(&"probe.audioFormat"));
 }
@@ -201,4 +201,46 @@ fn retrying_an_export_checks_the_new_render() {
     let q = qc(&mut s);
     assert_eq!(q["status"], "failed", "{q}");
     assert_eq!(q["report"], "/work/r.mp4.cfa4qc.json");
+}
+
+fn scratch_dir(tag: &str) -> std::path::PathBuf {
+    let d = std::env::temp_dir().join(format!("cfa4-qc-profiles-{tag}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&d);
+    d
+}
+
+#[test]
+fn user_profiles_are_saved_duplicated_listed_and_deleted() {
+    let (mut s, _) = session();
+    let dir = scratch_dir("engine");
+    s.qc.profiles_dir = Some(dir.clone());
+
+    let d = result(s.execute("qc.profiles.duplicate", json!({"from":"archive-ffv1-mkv","id":"my-ffv1","title":"My FFV1"})).unwrap());
+    assert_eq!((d["id"].as_str(), d["version"].as_u64(), d["source"].as_str()), (Some("my-ffv1"), Some(1), Some("user")));
+    let l = result(s.execute("qc.profiles.list", json!({})).unwrap());
+    let ids: Vec<&str> = l["profiles"].as_array().unwrap().iter().filter_map(|x| x["id"].as_str()).collect();
+    assert_eq!(ids.last(), Some(&"my-ffv1"));
+
+    // edit the text: the version rises, the report would name the new sha256
+    let g = result(s.execute("qc.profiles.get", json!({"id":"my-ffv1"})).unwrap());
+    let edited = g["toml"].as_str().unwrap().replace("My FFV1", "My FFV1 edited");
+    assert_eq!(result(s.execute("qc.profiles.validate", json!({"toml":edited})).unwrap())["valid"], true);
+    let saved = result(s.execute("qc.profiles.save", json!({"toml":edited})).unwrap());
+    assert_eq!(saved["version"], 2);
+    assert_ne!(saved["sha256"], g["sha256"]);
+
+    // a path, a built-in id and broken text are refused, and nothing is written for them
+    let bad_id = edited.replace("id = \"my-ffv1\"", "id = \"../x\"");
+    assert!(s.execute("qc.profiles.save", json!({"toml":bad_id})).is_err());
+    assert!(s.execute("qc.profiles.duplicate", json!({"from":"mezzanine","id":"mezzanine"})).is_err());
+    assert!(s.execute("qc.profiles.duplicate", json!({"from":"mezzanine","id":"../x"})).is_err());
+    assert!(s.execute("qc.profiles.save", json!({"toml":"nope"})).is_err());
+    assert_eq!(result(s.execute("qc.profiles.validate", json!({"toml":"nope"})).unwrap())["valid"], false);
+    assert!(s.execute("qc.profiles.delete", json!({"id":"mezzanine"})).is_err(), "a built-in profile cannot be deleted");
+
+    // a user profile is usable by id, as a built-in one is
+    assert!(crate::qc::load_profile(&s, "qc.run", Some("my-ffv1")).is_ok());
+    s.execute("qc.profiles.delete", json!({"id":"my-ffv1"})).unwrap();
+    assert!(crate::qc::load_profile(&s, "qc.run", Some("my-ffv1")).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
 }

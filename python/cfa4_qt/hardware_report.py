@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .i18n import N_
+from .peer_sharing_report import PeerSharing
 
 PCI_IDS_PATHS = (Path("/usr/share/hwdata/pci.ids"), Path("/usr/share/misc/pci.ids"))
 MAX_PCI_IDS_BYTES = 8 * 1024 * 1024
@@ -230,6 +231,7 @@ class Hardware:
     notes: tuple[str, ...] = field(default_factory=tuple)
     gpu_unlock: UnlockSnapshot | None = None
     amd: Amd | None = None
+    peer_sharing: PeerSharing | None = None
 
     @staticmethod
     def parse(raw: Any) -> Hardware:
@@ -254,7 +256,8 @@ class Hardware:
             )
             plans.append(Plan(p["workload"], chain, skipped))
         notes = tuple(n for n in inv.get("notes") or [] if isinstance(n, str))
-        return Hardware(devices, tuple(plans), notes, UnlockSnapshot.parse(raw.get("gpuUnlock")), Amd.parse(raw.get("amd")))
+        return Hardware(devices, tuple(plans), notes, UnlockSnapshot.parse(raw.get("gpuUnlock")), Amd.parse(raw.get("amd")),
+                        PeerSharing.parse(raw.get("peerSharing")))
 
 
 @dataclass(frozen=True)

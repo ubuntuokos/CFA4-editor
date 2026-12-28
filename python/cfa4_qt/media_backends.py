@@ -86,7 +86,7 @@ class MediaBackendsDialog(QDialog):
 
         self._want_restricted = False
         scroll = QScrollArea(self)
-        self.scroll = scroll
+        self.scroll_area = scroll
         scroll.setWidgetResizable(True)
         self.body = QWidget(scroll)
         self.body_layout = QVBoxLayout(self.body)
@@ -143,7 +143,7 @@ class MediaBackendsDialog(QDialog):
             self.body_layout.insertWidget(len(self.backends), self.restricted_box)
             if self._want_restricted:
                 self._want_restricted = False
-                self.scroll.ensureWidgetVisible(self.restricted_box)
+                self.scroll_area.ensureWidgetVisible(self.restricted_box)
 
     def _backend_box(self, index: int, b: dict[str, Any]) -> QGroupBox:
         bid = str(b.get("id") or "")

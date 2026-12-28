@@ -166,7 +166,7 @@ cp -R "$ROOT/python/cfa4_qt" "$QT_PY/"
 find "$QT_PY" -name __pycache__ -type d -prune -exec rm -rf {} +
 mkdir -p "$QT_PY/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"
-# the About window's credits, as egui bakes them in (crates/ui-egui/build.rs)
+# the About window's credits (python/cfa4_qt/credits.py reads them from here)
 mkdir -p "$QT_PY/cfa4_qt/credits"
 cp "$ROOT/contributors/contributors.json" "$ROOT/contributors/people.toml" "$QT_PY/cfa4_qt/credits/"
 # CFA4's FFmpeg (ADR 0005 step 4). Relocatable formats: the libraries with the third-party ones they
@@ -188,7 +188,8 @@ if has deb; then
     --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-$DCPOMATIC_VERSION-source.tar.gz"
 fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
-# credits files open in the Qt GUI's Credits workspace (cfa4-qt; hidden from the menus)
+# credits files open in the Qt GUI's Credits workspace, which has its own menu entry
+# (cfa4-qt --credits; CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a);
 # its translations come from the i18n/ catalogs (R5.8; CFA4-TITLE-CREDITS-001 1.1 §18 C25c)
 python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
@@ -204,8 +205,13 @@ sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
 # shipped for mpv --glsl-shader / libplacebo, with their README
 install -d "$STAGE/usr/share/cfa4/mpv-shaders"
 install -m644 "$ROOT"/packaging/mpv-shaders/*.glsl "$ROOT/packaging/mpv-shaders/README.md" "$STAGE/usr/share/cfa4/mpv-shaders/"
+# the built-in control-surface profiles, one file each, the same files the engine embeds (F2-B2, D-9)
+install -d "$STAGE/usr/share/cfa4/control-surfaces"
+install -m644 "$ROOT"/crates/engine/profiles/*.json "$STAGE/usr/share/cfa4/control-surfaces/"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/cfa4/hicolor" "$STAGE/usr/share/icons/"
+# the credits entry's own icon (F10-C23a), GPL, not part of the logo
+cp -R "$ROOT/assets/credits/hicolor" "$STAGE/usr/share/icons/"
 mkdir -p "$STAGE/usr/share/doc/cfa4"
 copy_docs "$STAGE/usr/share/doc/cfa4"
 # Debian-style copyright summary (the full texts sit next to it).
@@ -393,7 +399,10 @@ fi
 "$STAGE/usr/bin/cfa4-cli" --version
 # AC-12 (plan CFA4-HW-CONTROL-SURFACES-001, 13.8.1): the adapter child process of the Controllers page
 # starts from this binary; --probe lists HID devices without opening them (an empty list is fine)
-"$STAGE/usr/bin/cfa4-cli" surfaces --adapter mirabox-family --probe >/dev/null
+# (a CI container without the kernel's HID subsystem fails to enumerate: CFA4_PACKAGE_SKIP_HID_PROBE=1 skips only this probe)
+if [[ "${CFA4_PACKAGE_SKIP_HID_PROBE:-0}" != 1 ]]; then
+  "$STAGE/usr/bin/cfa4-cli" surfaces --adapter mirabox-family --probe >/dev/null
+fi
 if [[ "$WITH_FFMPEG" == 1 ]]; then
   # The staged binaries must start on the bundled FFmpeg alone (no /opt/cfa4 needed) and report it.
   # the engine is the packages' only native program (Q4.3)
@@ -418,6 +427,9 @@ fi
 # -P: the staged package, never a checkout's python/ that the caller's directory would put first
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.i18n as i; assert i.CATALOG_DIR == i.PACKAGED_CATALOGS; miss = [c for c in i.LANGUAGES if c != "en" and not ((i.CATALOG_DIR / f"{c}.tsv").is_file() and (i.CATALOG_DIR / f"{c}.tsv.attribution").is_file())]; assert not miss, miss' \
   || { echo "error: the staged Qt GUI lacks a catalog or its attribution for a language code (Q6.3)" >&2; exit 1; }
+# the design system imports without Qt (CFA4-DESIGN-SYSTEM-001 DS4)
+PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.design.tokens, cfa4_qt.design.qss, cfa4_qt.design.content, cfa4_qt.design.contrast as c; assert c.ratio("#000000", "#ffffff") > 20' \
+  || { echo "error: the staged Qt GUI lacks a working cfa4_qt/design/" >&2; exit 1; }
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.credits as c; assert c.CREDITS_DIR.name == "credits" and c.load().contributors' \
   || { echo "error: the staged Qt GUI does not find its credits" >&2; exit 1; }
 echo "==> done"

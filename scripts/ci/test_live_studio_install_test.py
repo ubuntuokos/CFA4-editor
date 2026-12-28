@@ -24,6 +24,14 @@ class InstallTestWiring(unittest.TestCase):
         self.assertIn("JPEG XS", text)
         self.assertIn("DEPENDS.txt", text)
 
+    def test_the_ring_the_host_is_given_exists_or_is_created(self) -> None:
+        # the host only opens an existing ring (RingWriter::open); a missing one was the 12-23 failure of this test
+        text = SCRIPT.read_text(encoding="utf-8")
+        line = next(ln for ln in text.splitlines() if "--frames" in ln and "xvfb-run" in ln)
+        self.assertIn("--test-create-ring", line)
+        host = (ROOT / "apps/cfa4-studio-host/src/main.rs").read_text(encoding="utf-8")
+        self.assertIn('"--test-create-ring"', host)
+
     def test_it_refuses_without_a_tarball(self) -> None:
         done = subprocess.run(["bash", str(SCRIPT)], capture_output=True, text=True, check=False)
         self.assertNotEqual(done.returncode, 0)

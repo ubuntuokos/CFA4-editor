@@ -222,6 +222,15 @@ impl PackageProfile {
         }
     }
 
+    /// A built-in profile id, or the path of a `cfa4-pkg-profile/1` file (`.json`).
+    pub fn resolve(arg: &str) -> Result<PackageProfile, ProfileError> {
+        if arg.to_ascii_lowercase().ends_with(".json") {
+            return PackageProfile::load(Path::new(arg));
+        }
+        PackageProfile::builtin(arg)
+            .ok_or_else(|| ProfileError::Invalid(format!("unknown profile {arg:?} (built-in: {}; or a .json profile file)", BUILTIN.join(", "))))
+    }
+
     /// Reads a `cfa4-pkg-profile/1` file.
     pub fn load(path: &Path) -> Result<PackageProfile, ProfileError> {
         let len = std::fs::metadata(path)?.len();

@@ -28,6 +28,7 @@ from cfa4_qt.quick_clip.model import (
     TICKS_PER_SECOND,
     Activity,
     CaptionLine,
+    VariantRow,
     Clip,
     QuickState,
     apply_suggestion_request,
@@ -44,6 +45,7 @@ from cfa4_qt.quick_clip.model import (
     parse_state,
     parse_suggestions,
     parse_template,
+    parse_variants,
     parse_voices,
     replace_shot_request,
     seconds_label,
@@ -51,6 +53,10 @@ from cfa4_qt.quick_clip.model import (
     suggest_request,
     swap_moves,
     template_request,
+    MAX_STICKER_TEXT,
+    reveal_request,
+    sticker_request,
+    variants_request,
 )
 
 S = TICKS_PER_SECOND
@@ -1026,4 +1032,114 @@ def test_the_status_bar_shows_transcript_generating_and_error(qt: Any) -> None:
     host.engine.replies["quickClip.state"] = reply()
     w.run("quickClip.state", {})
     assert label.property("activity") == "" and label.isHidden()
+    w.close_for_quit()
+
+
+def test_variant_requests_and_state() -> None:
+    assert variants_request([], True) is None
+    assert variants_request([VariantRow()], True) is None, "a blank row asks for nothing"
+    rows = [
+        VariantRow(name=" A ", hook="Did you know?"),
+        VariantRow(),
+        VariantRow(cta="Follow", voice="basic-male", language="en", aspect="1:1"),
+    ]
+    assert variants_request(rows, False) == (
+        "quickClip.variants",
+        {
+            "variants": [
+                {"name": "A", "hook": "Did you know?"},
+                {"cta": "Follow", "voice": "basic-male", "language": "en", "aspect": "1:1"},
+            ],
+            "export": False,
+        },
+    )
+    assert variants_request([VariantRow(hook="x" * 301)], True) is None
+    assert variants_request([VariantRow(aspect="2:3")], True) is None
+    assert variants_request([VariantRow(language="EN!")], True) is None
+    assert variants_request([VariantRow(hook="h")] * 21, True) is None
+    assert (
+        parse_variants([{"sequence": 7, "name": "Q – A"}, {"sequence": "x"}, 3, None])
+        == parse_state(reply(variants=[{"sequence": 7, "name": "Q – A"}])).variants
+    )
+    assert parse_state(reply(variants="hostile")).variants == ()
+
+
+def test_the_export_step_makes_variants_from_the_table(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["tts.voices"] = {
+        "defaultVoice": "basic-female",
+        "voices": [{"id": "basic-male", "name": "Basic Male", "language": "en-US", "installed": True}],
+    }
+    w.enter()
+    w.show_state(parse_state(reply()))
+    assert not w.variant_button.isEnabled(), "an empty table"
+    w.add_variant()
+    w.add_variant()
+    assert w.variant_table.rowCount() == 2 and w.variant_button.isEnabled()
+    language = w.variant_table.cellWidget(0, 4)
+    assert not language.isEnabled() and language.toolTip(), "no translation model: disabled, with the reason"
+    voice = w.variant_table.cellWidget(1, 3)
+    assert voice.count() == 2, "the clip's own sound, then the installed voices"
+    w.variant_table.item(0, 1).setText("Did you know?")
+    voice.setCurrentIndex(1)
+    w.variant_table.cellWidget(1, 5).setCurrentIndex(2)
+    host.engine.replies["quickClip.variants"] = reply(
+        made=[{"sequence": 50}, {"sequence": 51}],
+        variants=[{"sequence": 50, "name": "a"}, {"sequence": 51, "name": "b"}],
+    )
+    w.make_variants()
+    assert (
+        "quickClip.variants",
+        {
+            "variants": [{"hook": "Did you know?"}, {"voice": "basic-male", "aspect": ASPECTS[1]}],
+            "export": True,
+        },
+    ) in host.engine.sent
+    assert "2" in w.variant_status.text()
+    assert w.activity_label.property("activity") == "", "the voice was made"
+    # a removed row is gone; a blank table says what to fill in and sends nothing
+    w.variant_table.setCurrentCell(0, 0)
+    w.remove_variant()
+    w.remove_variant()
+    w.add_variant()
+    n = len(host.engine.sent)
+    w.make_variants()
+    assert len(host.engine.sent) == n and w.variant_status.text()
+    w.close_for_quit()
+
+
+def test_reveal_and_sticker_requests() -> None:
+    assert reveal_request("typewriter", False) == ("quickClip.reveal", {"preset": "typewriter", "onBeat": False})
+    assert reveal_request("spin", True) == ("quickClip.reveal", {"preset": "wordByWord", "onBeat": True})
+    assert sticker_request(" NEW! ", "bubble", "top") == (
+        "quickClip.sticker",
+        {"text": "NEW!", "style": "bubble", "position": "top"},
+    )
+    assert sticker_request("ok", "neon", "left") == (
+        "quickClip.sticker",
+        {"text": "ok", "style": "badge", "position": "center"},
+    )
+    for bad in ["", "   ", "x" * (MAX_STICKER_TEXT + 1), "a\nb", "a\x00b"]:
+        assert sticker_request(bad, "badge", "center") is None, repr(bad)
+
+
+def test_the_captions_step_reveals_texts_and_adds_stickers(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    w.show_state(parse_state(reply()))
+    assert w.reveal_button.isEnabled()
+    assert not w.sticker_button.isEnabled(), "no sticker text yet"
+    w.sticker_text.setText("NEW!")
+    assert w.sticker_button.isEnabled()
+    w.sticker_style.setCurrentIndex(1)
+    host.engine.replies["quickClip.sticker"] = reply()
+    w.add_sticker()
+    assert ("quickClip.sticker", {"text": "NEW!", "style": "bubble", "position": "center"}) in host.engine.sent
+    host.engine.replies["quickClip.reveal"] = reply(
+        revealed={"clips": [{"clip": 1, "delay": 0.5}, {"clip": 2, "delay": 0}], "beatsNote": None}
+    )
+    w.reveal_on_beat.setChecked(False)
+    w.reveal_texts()
+    assert ("quickClip.reveal", {"preset": "wordByWord", "onBeat": False}) in host.engine.sent
+    assert "2" in w.reveal_status.text()
     w.close_for_quit()

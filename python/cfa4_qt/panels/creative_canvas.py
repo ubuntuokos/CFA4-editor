@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import fmt, tr
+from ..design import scale
 
 MAX_ROWS = 500
 
@@ -88,7 +89,7 @@ class CreativeCanvasPanel(QWidget):
         for w in (self.payload, self.preview_btn, self.apply_btn, self.undo_btn, self.versions, self.restore_btn):
             actions.addWidget(w)
         root = QVBoxLayout(self)
-        root.setContentsMargins(8, 6, 8, 6)
+        root.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         root.addWidget(self.status)
         root.addWidget(self.tree)
         root.addLayout(actions)

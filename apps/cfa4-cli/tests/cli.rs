@@ -27,6 +27,23 @@ fn help_and_usage_errors() {
     assert_eq!(cli(&["mcp", "--bridge", "0.0.0.0:9876"]).status.code(), Some(2));
 }
 
+/// CFA4-FF-CLI-001 §8 (NY-5, NY-3, NY-7): `ff` is in the help, a refused option is named with exit 2,
+/// and the dry-run JSON carries its schema version. No ffmpeg needed.
+#[test]
+fn ff_is_in_the_help_and_its_contract_holds() {
+    let h = cli(&["help"]);
+    let text = String::from_utf8_lossy(&h.stdout);
+    assert!(text.contains("ff [-y|-n] -i <input>"), "`cfa4-cli help` has no ff section");
+    assert_eq!(cli(&["ff", "--help"]).stdout, h.stdout);
+    let bad = cli(&["ff", "-i", "a.mov", "-filter_complex", "x", "o.mp4"]);
+    assert_eq!(bad.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&bad.stderr).starts_with("cfa4-cli: ff: -filter_complex:"), "{}", String::from_utf8_lossy(&bad.stderr));
+    let dry = cli(&["ff", "-i", "a.mov", "-an", "-y", "o.mp4", "--dry-run"]);
+    let v = json_out(&dry);
+    assert_eq!(v["schema_version"], json!(1));
+    assert_eq!(v["calls"][2]["command"], json!("file.exportMedia"));
+}
+
 #[test]
 fn version_after_global_options() {
     let want = format!("CFA4 CLI {}\n", env!("CARGO_PKG_VERSION"));
@@ -450,4 +467,36 @@ fn binaural_renders_a_surround_file_to_two_ears_deterministically() {
     assert_eq!(cli(&["binaural"]).status.code(), Some(2));
     assert_eq!(cli(&["binaural", input.to_str().unwrap(), "out.flac"]).status.code(), Some(2));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// CFA4-DCPOMATIC-002 E1 (#1496): `serve` does not confine the engine by default, because the
+/// profile has no per-file permission yet and blocks files outside the project folder and the
+/// DCP-o-matic tools. `--confine` applies it. The Qt GUI starts `serve` without the flag.
+#[test]
+fn serve_confines_the_engine_only_with_confine() {
+    let run = |extra: &[&str]| {
+        let dir = std::env::temp_dir().join(format!("cfa4-serve-confine-{}-{}", std::process::id(), extra.len()));
+        std::fs::create_dir_all(&dir).expect("temp dir");
+        let mut child = Command::new(env!("CARGO_BIN_EXE_cfa4-cli"))
+            .args(["serve", "--no-db", "--data-dir"])
+            .arg(&dir)
+            .args(extra)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("spawn serve");
+        drop(child.stdin.take()); // EOF ends the session
+        let out = child.wait_with_output().expect("serve output");
+        let _ = std::fs::remove_dir_all(&dir);
+        let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
+        assert!(out.status.success(), "serve {extra:?} did not end cleanly on EOF: {stderr}");
+        stderr
+    };
+    let off = run(&[]);
+    assert!(off.contains("engine confinement is off"), "{off}");
+    assert!(!off.contains("engine confined with") && !off.contains("sandbox fallback"), "{off}");
+    let on = run(&["--confine"]);
+    assert!(on.contains("engine confined with") || on.contains("sandbox fallback"), "{on}");
+    assert!(!on.contains("confinement is off"), "{on}");
 }

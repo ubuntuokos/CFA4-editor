@@ -103,6 +103,8 @@ fn prepare(s: &mut Session, p: &Value) -> Result<Value> {
     plan::check_revision(base, s.revision).map_err(|_| conflict(base, s.revision))?;
     let before = s.project.clone();
     let mut dry = sandbox(s);
+    // later steps may name the layers earlier steps make (`ref`)
+    dry.layer_refs = Some(Default::default());
     for step in &steps {
         if crate::commands::is_human_only(&step.id) {
             return Err(EngineError::Other(format!("{C}: step `{}` is human_only and cannot run in a plan", step.id)));
