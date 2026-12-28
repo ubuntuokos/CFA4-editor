@@ -6974,3 +6974,9 @@ export.summary	Low	తక్కువ
 	Get Camera	కెమెరాను పొందు
 	Set Camera	కెమెరాను అమర్చు
 	Delete Camera	కెమెరాను తొలగించు
+	Paint	పెయింట్
+	Add Paint Stroke	పెయింట్ స్ట్రోక్ జోడించు
+	Remove Paint Stroke	పెయింట్ స్ట్రోక్ తీసివేయి
+	Change Paint Stroke	పెయింట్ స్ట్రోక్ మార్చు
+	Clear Paint Strokes	పెయింట్ స్ట్రోక్‌లను తుడిచివేయి
+	List Paint Strokes	పెయింట్ స్ట్రోక్‌ల జాబితా

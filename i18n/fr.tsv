@@ -7034,3 +7034,9 @@
 	Get Camera	Obtenir la caméra
 	Set Camera	Définir la caméra
 	Delete Camera	Supprimer la caméra
+	Paint	Peinture
+	Add Paint Stroke	Ajouter un coup de pinceau
+	Remove Paint Stroke	Supprimer un coup de pinceau
+	Change Paint Stroke	Modifier un coup de pinceau
+	Clear Paint Strokes	Effacer les coups de pinceau
+	List Paint Strokes	Lister les coups de pinceau

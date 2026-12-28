@@ -7031,3 +7031,9 @@ export.summary	Low	madal
 	Get Camera	Hangi kaamera
 	Set Camera	Sea kaamera
 	Delete Camera	Kustuta kaamera
+	Paint	Maalimine
+	Add Paint Stroke	Lisa pintslitõmme
+	Remove Paint Stroke	Eemalda pintslitõmme
+	Change Paint Stroke	Muuda pintslitõmmet
+	Clear Paint Strokes	Kustuta pintslitõmbed
+	List Paint Strokes	Loetle pintslitõmbed

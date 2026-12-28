@@ -7030,3 +7030,9 @@ export.summary	Low	düşük
 	Get Camera	Kamerayı al
 	Set Camera	Kamerayı ayarla
 	Delete Camera	Kamerayı sil
+	Paint	Boyama
+	Add Paint Stroke	Boya darbesi ekle
+	Remove Paint Stroke	Boya darbesini kaldır
+	Change Paint Stroke	Boya darbesini değiştir
+	Clear Paint Strokes	Boya darbelerini temizle
+	List Paint Strokes	Boya darbelerini listele

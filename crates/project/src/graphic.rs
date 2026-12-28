@@ -749,6 +749,7 @@ fn layer_instance(id: &str) -> EffectInstance {
         enabled: true,
         params: Default::default(),
         masks: Vec::new(),
+        paint: None,
         post_fader: false,
         essential: false,
         layer: None,

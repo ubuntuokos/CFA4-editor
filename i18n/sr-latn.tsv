@@ -7031,3 +7031,9 @@ export.summary	Low	nizak
 	Get Camera	Preuzmi kameru
 	Set Camera	Postavi kameru
 	Delete Camera	Obriši kameru
+	Paint	Slikanje
+	Add Paint Stroke	Dodaj potez četkom
+	Remove Paint Stroke	Ukloni potez četkom
+	Change Paint Stroke	Izmeni potez četkom
+	Clear Paint Strokes	Obriši poteze četkom
+	List Paint Strokes	Spisak poteza četkom

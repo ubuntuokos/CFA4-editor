@@ -7050,3 +7050,9 @@
 	Get Camera	Kamera abrufen
 	Set Camera	Kamera festlegen
 	Delete Camera	Kamera löschen
+	Paint	Malen
+	Add Paint Stroke	Malstrich hinzufügen
+	Remove Paint Stroke	Malstrich entfernen
+	Change Paint Stroke	Malstrich ändern
+	Clear Paint Strokes	Malstriche löschen
+	List Paint Strokes	Malstriche auflisten

@@ -7031,3 +7031,9 @@ export.summary	Low	matala
 	Get Camera	Hae kamera
 	Set Camera	Aseta kamera
 	Delete Camera	Poista kamera
+	Paint	Maalaus
+	Add Paint Stroke	Lisää siveltimenveto
+	Remove Paint Stroke	Poista siveltimenveto
+	Change Paint Stroke	Muuta siveltimenvetoa
+	Clear Paint Strokes	Tyhjennä siveltimenvedot
+	List Paint Strokes	Luettele siveltimenvedot

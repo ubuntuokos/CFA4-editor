@@ -7029,3 +7029,9 @@ export.summary	Low	laag
 	Get Camera	Camera ophalen
 	Set Camera	Camera instellen
 	Delete Camera	Camera verwijderen
+	Paint	Schilderen
+	Add Paint Stroke	Penseelstreek toevoegen
+	Remove Paint Stroke	Penseelstreek verwijderen
+	Change Paint Stroke	Penseelstreek wijzigen
+	Clear Paint Strokes	Penseelstreken wissen
+	List Paint Strokes	Penseelstreken weergeven

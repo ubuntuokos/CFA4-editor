@@ -7023,3 +7023,9 @@
 	Get Camera	카메라 가져오기
 	Set Camera	카메라 설정
 	Delete Camera	카메라 삭제
+	Paint	페인트
+	Add Paint Stroke	페인트 획 추가
+	Remove Paint Stroke	페인트 획 제거
+	Change Paint Stroke	페인트 획 변경
+	Clear Paint Strokes	페인트 획 모두 지우기
+	List Paint Strokes	페인트 획 목록

@@ -7031,3 +7031,9 @@ export.summary	Low	төмен
 	Get Camera	Камераны алу
 	Set Camera	Камераны орнату
 	Delete Camera	Камераны жою
+	Paint	Бояу
+	Add Paint Stroke	Қылқалам жағысын қосу
+	Remove Paint Stroke	Қылқалам жағысын жою
+	Change Paint Stroke	Қылқалам жағысын өзгерту
+	Clear Paint Strokes	Қылқалам жағыстарын тазалау
+	List Paint Strokes	Қылқалам жағыстарының тізімі

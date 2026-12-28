@@ -7039,3 +7039,9 @@
 	Get Camera	Obtener cámara
 	Set Camera	Establecer cámara
 	Delete Camera	Eliminar cámara
+	Paint	Pintura
+	Add Paint Stroke	Añadir trazo de pintura
+	Remove Paint Stroke	Quitar trazo de pintura
+	Change Paint Stroke	Cambiar trazo de pintura
+	Clear Paint Strokes	Borrar trazos de pintura
+	List Paint Strokes	Listar trazos de pintura

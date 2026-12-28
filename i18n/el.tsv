@@ -7031,3 +7031,9 @@ export.summary	Low	χαμηλή
 	Get Camera	Λήψη κάμερας
 	Set Camera	Ορισμός κάμερας
 	Delete Camera	Διαγραφή κάμερας
+	Paint	Ζωγραφική
+	Add Paint Stroke	Προσθήκη πινελιάς
+	Remove Paint Stroke	Αφαίρεση πινελιάς
+	Change Paint Stroke	Αλλαγή πινελιάς
+	Clear Paint Strokes	Εκκαθάριση πινελιών
+	List Paint Strokes	Λίστα πινελιών

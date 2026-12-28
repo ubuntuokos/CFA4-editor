@@ -7009,3 +7009,9 @@
 	Get Camera	获取相机
 	Set Camera	设置相机
 	Delete Camera	删除相机
+	Paint	绘画
+	Add Paint Stroke	添加笔画
+	Remove Paint Stroke	移除笔画
+	Change Paint Stroke	更改笔画
+	Clear Paint Strokes	清除所有笔画
+	List Paint Strokes	列出笔画

@@ -7032,3 +7032,9 @@ export.summary	Low	žema
 	Get Camera	Gauti kamerą
 	Set Camera	Nustatyti kamerą
 	Delete Camera	Ištrinti kamerą
+	Paint	Piešimas
+	Add Paint Stroke	Pridėti teptuko potėpį
+	Remove Paint Stroke	Pašalinti teptuko potėpį
+	Change Paint Stroke	Keisti teptuko potėpį
+	Clear Paint Strokes	Išvalyti teptuko potėpius
+	List Paint Strokes	Išvardyti teptuko potėpius

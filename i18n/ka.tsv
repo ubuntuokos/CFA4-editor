@@ -7032,3 +7032,9 @@ export.summary	Low	დაბალი
 	Get Camera	კამერის მიღება
 	Set Camera	კამერის დაყენება
 	Delete Camera	კამერის წაშლა
+	Paint	ხატვა
+	Add Paint Stroke	ფუნჯის მონასმის დამატება
+	Remove Paint Stroke	ფუნჯის მონასმის წაშლა
+	Change Paint Stroke	ფუნჯის მონასმის შეცვლა
+	Clear Paint Strokes	ფუნჯის მონასმების გასუფთავება
+	List Paint Strokes	ფუნჯის მონასმების სია

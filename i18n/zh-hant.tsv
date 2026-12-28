@@ -7028,3 +7028,9 @@ export.summary	Low	低
 	Get Camera	取得相機
 	Set Camera	設定相機
 	Delete Camera	刪除相機
+	Paint	繪畫
+	Add Paint Stroke	新增筆畫
+	Remove Paint Stroke	移除筆畫
+	Change Paint Stroke	變更筆畫
+	Clear Paint Strokes	清除所有筆畫
+	List Paint Strokes	列出筆畫

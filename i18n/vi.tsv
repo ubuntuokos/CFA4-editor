@@ -7029,3 +7029,9 @@ export.summary	Low	thấp
 	Get Camera	Lấy máy ảnh
 	Set Camera	Đặt máy ảnh
 	Delete Camera	Xóa máy ảnh
+	Paint	Vẽ
+	Add Paint Stroke	Thêm nét cọ
+	Remove Paint Stroke	Xóa nét cọ
+	Change Paint Stroke	Thay đổi nét cọ
+	Clear Paint Strokes	Xóa tất cả nét cọ
+	List Paint Strokes	Liệt kê nét cọ

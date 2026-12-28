@@ -7031,3 +7031,9 @@ export.summary	Low	niska
 	Get Camera	Dohvati kameru
 	Set Camera	Postavi kameru
 	Delete Camera	Izbriši kameru
+	Paint	Slikanje
+	Add Paint Stroke	Dodaj potez kistom
+	Remove Paint Stroke	Ukloni potez kistom
+	Change Paint Stroke	Promijeni potez kistom
+	Clear Paint Strokes	Obriši poteze kistom
+	List Paint Strokes	Popis poteza kistom

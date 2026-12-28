@@ -7032,3 +7032,9 @@ export.summary	Low	ниско
 	Get Camera	Вземи камера
 	Set Camera	Задай камера
 	Delete Camera	Изтрий камера
+	Paint	Рисуване
+	Add Paint Stroke	Добавяне на щрих
+	Remove Paint Stroke	Премахване на щрих
+	Change Paint Stroke	Промяна на щрих
+	Clear Paint Strokes	Изчистване на щрихите
+	List Paint Strokes	Списък на щрихите

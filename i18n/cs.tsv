@@ -7029,3 +7029,9 @@ export.summary	Low	nízká
 	Get Camera	Získat kameru
 	Set Camera	Nastavit kameru
 	Delete Camera	Smazat kameru
+	Paint	Malování
+	Add Paint Stroke	Přidat tah štětcem
+	Remove Paint Stroke	Odebrat tah štětcem
+	Change Paint Stroke	Změnit tah štětcem
+	Clear Paint Strokes	Vymazat tahy štětcem
+	List Paint Strokes	Vypsat tahy štětcem

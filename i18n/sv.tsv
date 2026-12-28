@@ -7031,3 +7031,9 @@ export.summary	Low	låg
 	Get Camera	Hämta kamera
 	Set Camera	Ange kamera
 	Delete Camera	Ta bort kamera
+	Paint	Måla
+	Add Paint Stroke	Lägg till penseldrag
+	Remove Paint Stroke	Ta bort penseldrag
+	Change Paint Stroke	Ändra penseldrag
+	Clear Paint Strokes	Rensa penseldrag
+	List Paint Strokes	Lista penseldrag

@@ -7038,3 +7038,9 @@
 	Get Camera	カメラを取得
 	Set Camera	カメラを設定
 	Delete Camera	カメラを削除
+	Paint	ペイント
+	Add Paint Stroke	ストロークを追加
+	Remove Paint Stroke	ストロークを削除
+	Change Paint Stroke	ストロークを変更
+	Clear Paint Strokes	ストロークをすべて消去
+	List Paint Strokes	ストロークを一覧表示

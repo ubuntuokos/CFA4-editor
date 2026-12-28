@@ -7029,3 +7029,9 @@ export.summary	Low	niska
 	Get Camera	Pobierz kamerę
 	Set Camera	Ustaw kamerę
 	Delete Camera	Usuń kamerę
+	Paint	Malowanie
+	Add Paint Stroke	Dodaj pociągnięcie pędzla
+	Remove Paint Stroke	Usuń pociągnięcie pędzla
+	Change Paint Stroke	Zmień pociągnięcie pędzla
+	Clear Paint Strokes	Wyczyść pociągnięcia pędzla
+	List Paint Strokes	Wyświetl pociągnięcia pędzla

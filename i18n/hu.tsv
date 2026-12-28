@@ -7280,3 +7280,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Get Camera	Kamera lekérése
 	Set Camera	Kamera beállítása
 	Delete Camera	Kamera törlése
+	Paint	Festés
+	Add Paint Stroke	Ecsetvonás hozzáadása
+	Remove Paint Stroke	Ecsetvonás eltávolítása
+	Change Paint Stroke	Ecsetvonás módosítása
+	Clear Paint Strokes	Ecsetvonások törlése
+	List Paint Strokes	Ecsetvonások listája

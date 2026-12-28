@@ -7012,3 +7012,9 @@
 	Get Camera	Получить камеру
 	Set Camera	Задать камеру
 	Delete Camera	Удалить камеру
+	Paint	Рисование
+	Add Paint Stroke	Добавить мазок
+	Remove Paint Stroke	Удалить мазок
+	Change Paint Stroke	Изменить мазок
+	Clear Paint Strokes	Очистить мазки
+	List Paint Strokes	Список мазков

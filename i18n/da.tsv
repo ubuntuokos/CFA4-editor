@@ -7031,3 +7031,9 @@ export.summary	Low	lav
 	Get Camera	Hent kamera
 	Set Camera	Angiv kamera
 	Delete Camera	Slet kamera
+	Paint	Mal
+	Add Paint Stroke	Tilføj penselstrøg
+	Remove Paint Stroke	Fjern penselstrøg
+	Change Paint Stroke	Ret penselstrøg
+	Clear Paint Strokes	Ryd penselstrøg
+	List Paint Strokes	Vis liste over penselstrøg

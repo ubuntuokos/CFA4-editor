@@ -7029,3 +7029,9 @@ export.summary	Low	низак
 	Get Camera	Преузми камеру
 	Set Camera	Постави камеру
 	Delete Camera	Обриши камеру
+	Paint	Сликање
+	Add Paint Stroke	Додај потез четком
+	Remove Paint Stroke	Уклони потез четком
+	Change Paint Stroke	Измени потез четком
+	Clear Paint Strokes	Обриши потезе четком
+	List Paint Strokes	Списак потеза четком
