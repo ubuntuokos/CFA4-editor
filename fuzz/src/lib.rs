@@ -1085,6 +1085,30 @@ pub fn cfx(data: &[u8]) {
     }
 }
 
+/// Property expressions (CFA4-VFX-001 VFX-4): the bytes as expression text, syntax-checked and, when it
+/// passes, evaluated at two times with a host that has no properties. The work budgets of `cfa4-expr`
+/// must end every input with a value or an error, never a panic or a hang.
+pub fn expr(data: &[u8]) {
+    use cfa4_expr::{Evaluation, NoHost, Value, check_syntax, evaluate};
+    let text = String::from_utf8_lossy(data);
+    if check_syntax(&text).is_err() {
+        return;
+    }
+    for t in [0.0, 1.25] {
+        let e = Evaluation {
+            text: &text,
+            time: cfa4_time::Tick::from_seconds_f64(t),
+            value: Value::Vec(vec![1.0, 2.0]),
+            property: "layer/position",
+            property_uid: 1,
+            layer_index: 1,
+            frame_duration: 0.04,
+            host: &NoHost,
+        };
+        let _ = evaluate(&e);
+    }
+}
+
 pub fn hca(data: &[u8]) {
     let _ = cfa4_hca::decode_file(data, None);
     let _ = cfa4_hca::decode_file(data, Some(cfa4_hca::Key { key: 0xCF22_2F1F_E074_8978, subkey: 0x3B8E }));
@@ -1432,6 +1456,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("shorten", "cfa4-shorten", shorten),
     ("adx", "cfa4-adx", adx),
     ("cfx", "cfa4-cfx", cfx),
+    ("expr", "cfa4-expr", expr),
     ("acm", "cfa4-acm", acm),
     ("roq", "cfa4-roq", roq),
     ("mve", "cfa4-mve", mve),
