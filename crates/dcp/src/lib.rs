@@ -29,6 +29,7 @@ mod cpl;
 pub mod isdcf;
 pub mod kdb;
 pub mod kdm;
+pub mod kdm_check;
 pub mod kdm_form;
 mod pkl;
 pub mod sha1;
