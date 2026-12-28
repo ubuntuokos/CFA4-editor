@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """One-off: retarget references to the plans and measurements removed by this PR (CFA4-Plans R1.14d)."""
+import re
 import sys
 from pathlib import Path
 
@@ -13,35 +14,35 @@ AI10 = U + "archive/source-documents/CFA4-AI_modules/docs/development/ai-orchest
 AI12 = U + "archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md"
 CTXC0 = U + "archive/source-documents/CFA4-editor/docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md"
 Z0 = U + "archive/source-documents/CFA4-editor/docs/audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md"
-F2A = U + "archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md"
-F2B = U + "archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md"
+F2A = U + "archive/source-documents/CFA4-AI_modules/https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md"
+F2B = U + "archive/source-documents/CFA4-AI_modules/https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md"
 CREDITS = U + "archive/source-documents/CFA4-editor/docs/credits-plan.md"
 WORKTRUNK = U + "archive/source-documents/CFA4-AI_modules/docs/development/worktrunk/CFA4-DEV-WORKTRUNK-001-1.1.md"
 SPECKIT = U + "archive/source-documents/CFA4-AI_modules/docs/development/spec-kit/integration-plan.md"
 
 GLOBAL = [
-    ("(../plans/CFA4-RENDER-INTEGRATION-PLAN-001.md)", f"({RENDER})"),
-    ("(plans/CFA4-RENDER-INTEGRATION-PLAN-001.md)", f"({RENDER})"),
-    ("(../plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md)", f"({KDEN_PLAN})"),
-    ("(plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md)", f"({KDEN_PLAN})"),
-    ("(../audit/CTX-C0-MEASUREMENTS-2026-11-28.md)", f"({CTXC0})"),
-    ("(CTX-C0-MEASUREMENTS-2026-11-28.md)", f"({CTXC0})"),
-    ("(../audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md)", f"({Z0})"),
-    ("(GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md)", f"({Z0})"),
-    ("(F2-01-RUNTIME-DEPS-2026-10-25.md)", f"({F2A})"),
-    ("(../credits-plan.md)", f"({CREDITS})"),
-    ("(CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md)", f"({AI10})"),
-    ("(../development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)", f"({AI12})"),
-    ("(development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)", f"({AI12})"),
-    ("(CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)", f"({AI12})"),
-    ("(../../development/spec-kit/integration-plan.md)", f"({SPECKIT})"),
-    ("(CFA4-DEV-WORKTRUNK-001-1.1.md)", f"({WORKTRUNK})"),
-    ("(CFA4-AI-ORCHESTRATION-F2-001.md)", f"({F2})"),
-    ("`docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md`", f"[`CFA4-RENDER-INTEGRATION-PLAN-001`]({RENDER})"),
-    ("`docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md`", f"[`CFA4-KDENLIVE-PLAN-001`]({KDEN_PLAN})"),
-    ("`docs/plans/CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md`", f"[`CFA4-KDENLIVE-EXECUTION-PLAN-001`]({KDEN_EXEC})"),
-    ("docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md", F2A),
-    ("docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md", F2B),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md)", f"({RENDER})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md)", f"({RENDER})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md)", f"({KDEN_PLAN})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md)", f"({KDEN_PLAN})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md)", f"({CTXC0})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/audit/CTX-C0-MEASUREMENTS-2026-11-28.md)", f"({CTXC0})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md)", f"({Z0})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md)", f"({Z0})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md)", f"({F2A})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/credits-plan.md)", f"({CREDITS})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md)", f"({AI10})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)", f"({AI12})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)", f"({AI12})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)", f"({AI12})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/spec-kit/integration-plan.md)", f"({SPECKIT})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/worktrunk/CFA4-DEV-WORKTRUNK-001-1.1.md)", f"({WORKTRUNK})"),
+    ("(https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md)", f"({F2})"),
+    ("[`CFA4-RENDER-INTEGRATION-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md)", f"[`CFA4-RENDER-INTEGRATION-PLAN-001`]({RENDER})"),
+    ("[`CFA4-KDENLIVE-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md)", f"[`CFA4-KDENLIVE-PLAN-001`]({KDEN_PLAN})"),
+    ("[`CFA4-KDENLIVE-EXECUTION-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md)", f"[`CFA4-KDENLIVE-EXECUTION-PLAN-001`]({KDEN_EXEC})"),
+    ("https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md", F2A),
+    ("https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md", F2B),
 ]
 
 EDITS = {
@@ -79,7 +80,7 @@ EDITS = {
         "- [ROADMAP.md](../../ROADMAP.md), [docs/target-app-parity.md](../../docs/target-app-parity.md), [docs/gaps.md](../../docs/gaps.md):",
         "- [docs/target-app-parity.md](../../docs/target-app-parity.md), [docs/gaps.md](../../docs/gaps.md):")],
     "docs/adr/ADR-0003-aswf-and-conversion-sources.md": [(
-        "- A render-terv (`docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md`) Natron-sorait",
+        "- A render-terv ([`CFA4-RENDER-INTEGRATION-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md)) Natron-sorait",
         f"- A render-terv ([`CFA4-RENDER-INTEGRATION-PLAN-001`]({RENDER})) Natron-sorait")],
     "docs/adr/ADR-0012-control-surface.md": [(
         "`CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md`", f"[`CFA4-KDENLIVE-PLAN-001`]({KDEN_PLAN})")],

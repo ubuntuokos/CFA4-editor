@@ -195,7 +195,7 @@ Never commit large binary fixtures to this repo; fetch them pinned by commit and
 - [docs/agents.md](../../docs/agents.md): driving CFA4 over MCP / the control channel, and the agent work loop
 - [docs/control-protocol.md](../../docs/control-protocol.md): control-channel method reference
 - [ATTRIBUTION.md](../../ATTRIBUTION.md): asset index
-- [ROADMAP.md](../../ROADMAP.md), [docs/target-app-parity.md](../../docs/target-app-parity.md), [docs/gaps.md](../../docs/gaps.md): stage, parity with Premiere Pro and the ranked work list
+- [docs/target-app-parity.md](../../docs/target-app-parity.md), [docs/gaps.md](../../docs/gaps.md): stage, parity with Premiere Pro and the ranked work list
 
 ## Contributor credits (About window)
 
