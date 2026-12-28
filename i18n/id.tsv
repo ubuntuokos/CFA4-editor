@@ -1070,6 +1070,7 @@
 	Size	Ukuran
 	Corner Radius	Radius Sudut
 	Polygon Sides	Sisi Poligon
+	Trim Path	Pangkas jalur
 	Fill	Isian
 	Stroke	Garis Tepi
 	Stroke 2	Garis Tepi 2
@@ -2410,6 +2411,7 @@
 	Rack	Pergeseran
 	Show Home	Tampilkan Beranda
 	Show Mask Tracker Preview	Tampilkan Pratinjau Pelacak Masker
+	Desktop notifications for long work and decisions	Notifikasi desktop untuk pekerjaan lama dan keputusan
 	Show Only Noise	Tampilkan Hanya Derau
 	Show Open Dialog	Tampilkan Dialog Buka
 	Show Project Load Error Dialog	Tampilkan Dialog Galat Memuat Proyek
@@ -6708,6 +6710,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+	unknown	tidak diketahui
+	Free memory {free}, reserved {reserved}	Memori bebas {free}, dicadangkan {reserved}
+	Processors reserved {reserved} of {budget}	Prosesor dicadangkan {reserved} dari {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM bebas {free}, dicadangkan {reserved}
+	Waiting for your decision	Menunggu keputusan Anda
+	External request: {who}	Permintaan eksternal: {who}
 	Insert the selected words at the playhead	Sisipkan kata terpilih di playhead
 	Overwrite with the selected words at the playhead	Timpa dengan kata terpilih di playhead
 	Show Source Transcript (Shift+Z)	Tampilkan transkrip sumber (Shift+Z)
@@ -6729,6 +6737,10 @@
 	Track plane forward and apply	Lacak bidang maju dan terapkan
 	Tracking {done}/{total}	Melacak {done}/{total}
 	Plane applied	Bidang diterapkan
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Terdeteksi oleh kernel
+	Kernel driver	Driver kernel
+	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.
 	External source: {summary}	Sumber eksternal: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisi {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisi {revision}
@@ -6969,9 +6981,6 @@
 	The levels must ascend.	Level harus berurutan naik.
 	The monitoring LUT is no longer in the project.	LUT pemantauan sudah tidak ada di proyek.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Terdeteksi oleh kernel
-	Kernel driver	Driver kernel
-	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Komposisi Interop terenkripsi memiliki subtitel tanpa enkripsi, karena subtitel Interop tidak dapat dienkripsi (ISDCF Doc 14)
 	Note on Picture	Catatan pada Gambar
 	Click or drag on the Program monitor	Klik atau seret di monitor Program
@@ -7037,6 +7046,43 @@
 	Get Camera	Ambil kamera
 	Set Camera	Atur kamera
 	Delete Camera	Hapus kamera
+	Stopped with the engine	Berhenti bersama mesin
+	No finished tasks yet.	Belum ada tugas yang selesai.
+	{n} unreadable records left out	{n} catatan tak terbaca dilewati
+	Low priority	Prioritas rendah
+	High priority	Prioritas tinggi
+	Move earlier in the queue	Majukan dalam antrean
+	Move later in the queue	Mundurkan dalam antrean
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Gambar di sini dengan pena untuk mengujinya.
+	Copy the report	Salin laporan
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Penyiapan manual. CFA4 tidak menjalankan perintah apa pun di sini.
+	Install preview (not run)	Pratinjau pemasangan (tidak dijalankan)
+	Undo preview (not run)	Pratinjau pembatalan (tidak dijalankan)
+	Humanoid profile	Profil humanoid
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Pemeriksaan teknis animasi, bukan penilaian medis atau biomekanis.
+	Facing:	Arah hadap:
+	Left/right length difference (%):	Selisih panjang kiri/kanan (%):
+	Ignored bend (degrees):	Tekukan yang diabaikan (derajat):
+	Bone roles:	Peran tulang:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Rasio aspek terlindungi
+	Paint	Cat
+	Add Paint Stroke	Tambah sapuan kuas
+	Remove Paint Stroke	Hapus sapuan kuas
+	Change Paint Stroke	Ubah sapuan kuas
+	Clear Paint Strokes	Bersihkan sapuan kuas
+	List Paint Strokes	Daftar sapuan kuas
+	Camera controls…	Kontrol kamera…
+	Camera controls	Kontrol kamera
+	Reset to Defaults	Kembalikan ke bawaan
+	Restore when the camera is reconnected	Pulihkan saat kamera tersambung kembali
+	This camera has no controls.	Kamera ini tidak memiliki kontrol.
+	No camera found.	Kamera tidak ditemukan.
+	Remove the camera profile {name}?	Hapus profil kamera {name}?
+	Some values were not applied:	Beberapa nilai tidak diterapkan:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak merekam apa pun di sini.
 	Arrow	Panah
 	Straight	Lurus
 	Elbow	Siku

@@ -75,7 +75,7 @@ from ..design import scale
 from ..audio_mapping import layout, spread
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
-from ..safe_areas import ST2046_ACTION_AREA, ST2046_TITLE_AREA, area_rect
+from ..safe_areas import ST2046_ACTION_AREA, ST2046_TITLE_AREA, area_rect, protected_rects
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks
 from . import assist
 from .guides import AddGuideDialog, GuideLayer, ManageGuidesDialog, SaveGuidesDialog
@@ -614,6 +614,10 @@ class _FrameViewBase(_ViewBase):
             if self.mv.st2046_safe:
                 for f, alpha in ((ST2046_ACTION_AREA, 120), (ST2046_TITLE_AREA, 90)):
                     x0, y0, x1, y1 = area_rect(pic.width(), pic.height(), f)
+                    p.setPen(QPen(QColor(*CP.WHITE_RGB, alpha), 1.0))
+                    p.drawRect(QRectF(pic.left() + x0, pic.top() + y0, x1 - x0, y1 - y0))
+            if self.mv.rp2046_2:
+                for (x0, y0, x1, y1), alpha in zip(protected_rects(pic.width(), pic.height()), (120, 90), strict=True):
                     p.setPen(QPen(QColor(*CP.WHITE_RGB, alpha), 1.0))
                     p.drawRect(QRectF(pic.left() + x0, pic.top() + y0, x1 - x0, y1 - y0))
             self._paint_social_zone(p, pic)
@@ -1170,6 +1174,7 @@ class Monitor(QWidget):
         m.addSeparator()
         toggle("safeMargins", N_("Safe Margins"), "safe_margins")
         toggle("st2046SafeAreas", N_("ST 2046-1 Safe Areas"), "st2046_safe")
+        toggle("rp20462ProtectedAspect", N_("RP 2046-2 Protected Aspect Ratios"), "rp2046_2")
         toggle("transparencyGrid", N_("Transparency Grid"), "transparency_grid")
         toggle("showTransport", N_("Show Transport Controls"), "show_transport")
         toggle("loop", N_("Loop") if self.target == "program" else N_("Loop marked range"), "looping")

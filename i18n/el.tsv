@@ -857,6 +857,7 @@
 	Pinned Edges	Καρφιτσωμένες άκρες
 	Point Text	Κείμενο σημείου
 	Polygon Sides	Πλευρές πολυγώνου
+	Trim Path	Περικοπή διαδρομής
 	Postroll	Μετά την αναπαραγωγή
 	Preroll	Πριν από την αναπαραγωγή
 	Responsive Design - Position	Προσαρμοστική σχεδίαση - Θέση
@@ -1286,6 +1287,7 @@
 	Show Event Indicator	Εμφάνιση ένδειξης συμβάντων
 	Show Home	Εμφάνιση αρχικής οθόνης
 	Show Mask Tracker Preview	Εμφάνιση προεπισκόπησης παρακολούθησης μάσκας
+	Desktop notifications for long work and decisions	Ειδοποιήσεις επιφάνειας εργασίας για μακρές εργασίες και αποφάσεις
 	Show Open Dialog	Εμφάνιση παραθύρου Άνοιγμα
 	Show Project Load Error Dialog	Εμφάνιση παραθύρου σφάλματος φόρτωσης έργου
 	Show Rich Tool Tips	Εμφάνιση αναλυτικών συμβουλών εργαλείων
@@ -6702,6 +6704,12 @@ export.summary	Low	χαμηλή
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
 	Analyzing audio…	Ανάλυση ήχου…
+	unknown	άγνωστο
+	Free memory {free}, reserved {reserved}	Ελεύθερη μνήμη {free}, δεσμευμένη {reserved}
+	Processors reserved {reserved} of {budget}	Δεσμευμένοι επεξεργαστές {reserved} από {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ελεύθερη VRAM {free}, δεσμευμένη {reserved}
+	Waiting for your decision	Αναμένει την απόφασή σας
+	External request: {who}	Εξωτερικό αίτημα: {who}
 	Insert the selected words at the playhead	Εισαγωγή των επιλεγμένων λέξεων στην κεφαλή αναπαραγωγής
 	Overwrite with the selected words at the playhead	Αντικατάσταση με τις επιλεγμένες λέξεις στην κεφαλή αναπαραγωγής
 	Show Source Transcript (Shift+Z)	Εμφάνιση μεταγραφής πηγής (Shift+Z)
@@ -6723,6 +6731,10 @@ export.summary	Low	χαμηλή
 	Track plane forward and apply	Παρακολούθηση επιπέδου προς τα εμπρός και εφαρμογή
 	Tracking {done}/{total}	Παρακολούθηση {done}/{total}
 	Plane applied	Το επίπεδο εφαρμόστηκε
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Εντοπίστηκε από τον πυρήνα
+	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
+	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
 	External source: {summary}	Εξωτερική πηγή: {summary}
 	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
 	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}
@@ -6963,9 +6975,6 @@ export.summary	Low	χαμηλή
 	The levels must ascend.	Οι στάθμες πρέπει να είναι αύξουσες.
 	The monitoring LUT is no longer in the project.	Το LUT παρακολούθησης δεν υπάρχει πια στο έργο.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Εντοπίστηκε από τον πυρήνα
-	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
-	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Μια κρυπτογραφημένη σύνθεση Interop έχει τους υπότιτλους σε καθαρό κείμενο, επειδή οι υπότιτλοι Interop δεν μπορούν να κρυπτογραφηθούν (ISDCF Doc 14)
 	Note on Picture	Σημείωση στην εικόνα
 	Click or drag on the Program monitor	Κάντε κλικ ή σύρετε στην οθόνη προγράμματος
@@ -7031,6 +7040,43 @@ export.summary	Low	χαμηλή
 	Get Camera	Λήψη κάμερας
 	Set Camera	Ορισμός κάμερας
 	Delete Camera	Διαγραφή κάμερας
+	Stopped with the engine	Διακόπηκε μαζί με τη μηχανή
+	No finished tasks yet.	Δεν υπάρχουν ακόμη ολοκληρωμένες εργασίες.
+	{n} unreadable records left out	Παραλείφθηκαν {n} μη αναγνώσιμες εγγραφές
+	Low priority	Χαμηλή προτεραιότητα
+	High priority	Υψηλή προτεραιότητα
+	Move earlier in the queue	Μετακίνηση νωρίτερα στην ουρά
+	Move later in the queue	Μετακίνηση αργότερα στην ουρά
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Σχεδιάστε εδώ με τη γραφίδα για δοκιμή.
+	Copy the report	Αντιγραφή της αναφοράς
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Μη αυτόματη ρύθμιση. Το CFA4 δεν εκτελεί καμία από αυτές τις εντολές.
+	Install preview (not run)	Προεπισκόπηση εγκατάστασης (δεν εκτελείται)
+	Undo preview (not run)	Προεπισκόπηση αναίρεσης (δεν εκτελείται)
+	Humanoid profile	Ανθρωποειδές προφίλ
+	Profile:	Προφίλ:
+	Technical animation check, not a medical or biomechanical assessment.	Τεχνικός έλεγχος κίνησης, όχι ιατρική ή εμβιομηχανική αξιολόγηση.
+	Facing:	Κατεύθυνση προς τα εμπρός:
+	Left/right length difference (%):	Διαφορά μήκους αριστερά/δεξιά (%):
+	Ignored bend (degrees):	Κάμψη που αγνοείται (μοίρες):
+	Bone roles:	Ρόλοι οστών:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Προστατευμένοι λόγοι διαστάσεων
+	Paint	Ζωγραφική
+	Add Paint Stroke	Προσθήκη πινελιάς
+	Remove Paint Stroke	Αφαίρεση πινελιάς
+	Change Paint Stroke	Αλλαγή πινελιάς
+	Clear Paint Strokes	Εκκαθάριση πινελιών
+	List Paint Strokes	Λίστα πινελιών
+	Camera controls…	Χειριστήρια κάμερας…
+	Camera controls	Χειριστήρια κάμερας
+	Reset to Defaults	Επαναφορά προεπιλογών
+	Restore when the camera is reconnected	Επαναφορά όταν η κάμερα συνδεθεί ξανά
+	This camera has no controls.	Αυτή η κάμερα δεν έχει χειριστήρια.
+	No camera found.	Δεν βρέθηκε κάμερα.
+	Remove the camera profile {name}?	Να αφαιρεθεί το προφίλ κάμερας {name};
+	Some values were not applied:	Ορισμένες τιμές δεν εφαρμόστηκαν:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Οι κάμερες και οι κάρτες σύλληψης που αναφέρει το σύστημα, και οι συνδεδεμένες κάρτες καμερών. Το CFA4 δεν εγγράφει τίποτα εδώ.
 	Arrow	Βέλος
 	Straight	Ευθεία
 	Elbow	Γωνιακή

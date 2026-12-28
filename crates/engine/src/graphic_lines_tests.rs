@@ -171,6 +171,7 @@ fn hostile_input_is_refused_or_drawn_as_nothing() {
         sides: 3,
         corner_radius: 0.0,
         points: vec![[f32::NAN, 0.0], [f32::INFINITY, 1.0]],
+        trim: None,
         line: cfa4_project::graphic::LineProps { width: f32::NAN, start_cap: 1, end_cap: 2, ..Default::default() },
     };
     assert!(cfa4_render::line::line_path(&shape).is_empty());

@@ -1,0 +1,6 @@
+# Task Control Center T5: queue priority.
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Low priority
+High priority
+Move earlier in the queue
+Move later in the queue

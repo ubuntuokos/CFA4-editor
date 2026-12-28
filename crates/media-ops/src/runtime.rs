@@ -126,7 +126,20 @@ pub fn parse_version(text: &str, marker: &str) -> Option<(u32, u32, u32)> {
 }
 
 fn run(program: &Path, args: &[&str]) -> Result<String, String> {
-    let out = Command::new(program).args(args).env_clear().env("LC_ALL", "C").output().map_err(|e| format!("{}: {e}", program.display()))?;
+    // A program that was written a moment ago can still be open for writing in a forked child of
+    // another thread, and starting it then fails with ETXTBSY ("Text file busy"); that clears within
+    // milliseconds, so try a few times before reporting it.
+    let mut attempt = 0;
+    let out = loop {
+        match Command::new(program).args(args).env_clear().env("LC_ALL", "C").output() {
+            Ok(out) => break out,
+            Err(e) if e.kind() == std::io::ErrorKind::ExecutableFileBusy && attempt < 20 => {
+                attempt += 1;
+                std::thread::sleep(std::time::Duration::from_millis(50));
+            }
+            Err(e) => return Err(format!("{}: {e}", program.display())),
+        }
+    };
     Ok(format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
 }
 
