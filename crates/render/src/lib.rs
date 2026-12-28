@@ -44,6 +44,7 @@ pub mod preview;
 pub mod remix;
 pub mod scene;
 pub mod scheduler;
+pub mod shape_trim;
 pub mod subspace;
 pub mod template;
 pub mod track;
