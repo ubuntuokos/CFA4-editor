@@ -6925,3 +6925,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bits), nível automático
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bits) L{lvl}
 	every frame a keyframe	todo quadro é quadro-chave
+	Script	Roteiro
+	Script {number}	Roteiro {number}
+	New Script	Novo roteiro
+	Import Text…	Importar texto…
+	Find in Script	Localizar no roteiro
+	Sc. {scene}	Cena {scene}
+	p. {page}	pág. {page}
+	Missing source	Origem ausente
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Crie um roteiro, importe um arquivo de texto ou cole texto simples com Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Arraste um clipe do painel Projeto para as linhas que ele cobre: uma linha vertical marca a cobertura.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Clique duas vezes em uma linha para reproduzir essa parte do clipe no monitor de origem; clique com o botão direito para adicionar marcas.
+	Text files	Arquivos de texto
+	The text is larger than the 4 MiB limit.	O texto ultrapassa o limite de 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Não parece ser o mesmo material. Vincular novamente e remover as marcas antigas?
+	Rebind to Selected Project Clip	Vincular ao clipe selecionado do projeto
+	Delete Setup	Excluir enquadramento
+	Delete Take	Excluir tomada
+	Delete Mark	Excluir marca
+	Move Mark to Source Playhead	Mover marca para o cursor da origem
+	Add Mark at Source Playhead	Adicionar marca no cursor da origem
+	Set Thumbnail to Source Playhead	Definir miniatura no cursor da origem
+	On Screen	Em cena
+	Off Screen	Fora de cena
+	Color of Selected Lines	Cor das linhas selecionadas
+	Move Left	Mover para a esquerda
+	Move Right	Mover para a direita
+	Edit Line	Editar linha
+	Insert Line Above	Inserir linha acima
+	Insert Line Below	Inserir linha abaixo
+	Delete Line	Excluir linha
+	Set Scene…	Definir cena…
+	Set Page…	Definir página…
+	Paste Section	Colar seção
+	Gray	Cinza

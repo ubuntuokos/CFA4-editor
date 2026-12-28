@@ -6914,3 +6914,37 @@ export.summary	Low	低
 	{profile} ({bits}-bit) auto level	{profile} ({bits} 位) 自動級別
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} 位) L{lvl}
 	every frame a keyframe	每個影格都是關鍵影格
+	Script	劇本
+	Script {number}	劇本 {number}
+	New Script	新增劇本
+	Import Text…	匯入文字…
+	Find in Script	在劇本中尋找
+	Sc. {scene}	場 {scene}
+	p. {page}	第 {page} 頁
+	Missing source	缺少來源
+	Create a script, import a text file, or paste plain text with Ctrl+V.	建立劇本、匯入文字檔，或按 Ctrl+V 貼上純文字。
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	將剪輯從專案面板拖到它涵蓋的列上：直線標示涵蓋範圍。
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	按兩下線條可在來源監視器播放剪輯的該部分；按右鍵可新增標記。
+	Text files	文字檔
+	The text is larger than the 4 MiB limit.	文字超過 4 MiB 上限。
+	This does not look like the same footage. Rebind it and remove the old marks?	這似乎不是同一段素材。要重新連結並移除舊標記嗎？
+	Rebind to Selected Project Clip	重新連結至所選專案剪輯
+	Delete Setup	刪除機位設定
+	Delete Take	刪除鏡次
+	Delete Mark	刪除標記
+	Move Mark to Source Playhead	將標記移至來源播放點
+	Add Mark at Source Playhead	在來源播放點新增標記
+	Set Thumbnail to Source Playhead	以來源播放點設定縮圖
+	On Screen	畫內
+	Off Screen	畫外
+	Color of Selected Lines	所選列的顏色
+	Move Left	向左移
+	Move Right	向右移
+	Edit Line	編輯列
+	Insert Line Above	在上方插入列
+	Insert Line Below	在下方插入列
+	Delete Line	刪除列
+	Set Scene…	設定場次…
+	Set Page…	設定頁碼…
+	Paste Section	貼上段落
+	Gray	灰色

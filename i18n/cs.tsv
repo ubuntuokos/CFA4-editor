@@ -6915,3 +6915,37 @@ export.summary	Low	nízká
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bitů) automatická úroveň
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bitů) L{lvl}
 	every frame a keyframe	každý snímek klíčový
+	Script	Scénář
+	Script {number}	Scénář {number}
+	New Script	Nový scénář
+	Import Text…	Importovat text…
+	Find in Script	Najít ve scénáři
+	Sc. {scene}	Obr. {scene}
+	p. {page}	s. {page}
+	Missing source	Chybějící zdroj
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Vytvořte scénář, importujte textový soubor nebo vložte prostý text pomocí Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Přetáhněte klip z panelu Projekt na řádky, které pokrývá: svislá čára vyznačí jeho pokrytí.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Dvojklikem na čáru přehrajete tuto část klipu ve zdrojovém monitoru; pravým tlačítkem přidáte značky.
+	Text files	Textové soubory
+	The text is larger than the 4 MiB limit.	Text překračuje limit 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Toto nevypadá jako stejný materiál. Přesto znovu propojit a odstranit staré značky?
+	Rebind to Selected Project Clip	Propojit s vybraným klipem projektu
+	Delete Setup	Smazat záběr
+	Delete Take	Smazat klapku
+	Delete Mark	Smazat značku
+	Move Mark to Source Playhead	Přesunout značku na pozici zdroje
+	Add Mark at Source Playhead	Přidat značku na pozici zdroje
+	Set Thumbnail to Source Playhead	Nastavit miniaturu z pozice zdroje
+	On Screen	V obraze
+	Off Screen	Mimo obraz
+	Color of Selected Lines	Barva vybraných řádků
+	Move Left	Přesunout vlevo
+	Move Right	Přesunout vpravo
+	Edit Line	Upravit řádek
+	Insert Line Above	Vložit řádek nad
+	Insert Line Below	Vložit řádek pod
+	Delete Line	Smazat řádek
+	Set Scene…	Nastavit scénu…
+	Set Page…	Nastavit stranu…
+	Paste Section	Vložit úsek
+	Gray	Šedá

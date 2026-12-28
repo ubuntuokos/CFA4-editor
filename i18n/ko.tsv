@@ -6909,3 +6909,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits}비트) 자동 레벨
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}비트) L{lvl}
 	every frame a keyframe	모든 프레임이 키프레임
+	Script	스크립트
+	Script {number}	스크립트 {number}
+	New Script	새 스크립트
+	Import Text…	텍스트 가져오기…
+	Find in Script	스크립트에서 찾기
+	Sc. {scene}	장면 {scene}
+	p. {page}	{page}쪽
+	Missing source	소스 없음
+	Create a script, import a text file, or paste plain text with Ctrl+V.	스크립트를 만들거나 텍스트 파일을 가져오거나 Ctrl+V로 일반 텍스트를 붙여넣으세요.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	프로젝트 패널에서 클립을 해당 행으로 끌어다 놓으면 세로선이 범위를 표시합니다.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	선을 두 번 클릭하면 클립의 해당 부분이 소스 모니터에서 재생되고, 마우스 오른쪽 버튼으로 표시를 추가합니다.
+	Text files	텍스트 파일
+	The text is larger than the 4 MiB limit.	텍스트가 4 MiB 한도를 초과합니다.
+	This does not look like the same footage. Rebind it and remove the old marks?	같은 촬영본이 아닌 것 같습니다. 다시 연결하고 기존 표시를 삭제할까요?
+	Rebind to Selected Project Clip	선택한 프로젝트 클립에 다시 연결
+	Delete Setup	셋업 삭제
+	Delete Take	테이크 삭제
+	Delete Mark	표시 삭제
+	Move Mark to Source Playhead	표시를 소스 재생 헤드로 이동
+	Add Mark at Source Playhead	소스 재생 헤드에 표시 추가
+	Set Thumbnail to Source Playhead	소스 재생 헤드를 섬네일로 설정
+	On Screen	화면 안
+	Off Screen	화면 밖
+	Color of Selected Lines	선택한 행의 색상
+	Move Left	왼쪽으로 이동
+	Move Right	오른쪽으로 이동
+	Edit Line	행 편집
+	Insert Line Above	위에 행 삽입
+	Insert Line Below	아래에 행 삽입
+	Delete Line	행 삭제
+	Set Scene…	장면 설정…
+	Set Page…	페이지 설정…
+	Paste Section	섹션 붙여넣기
+	Gray	회색

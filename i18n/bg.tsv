@@ -6918,3 +6918,37 @@ export.summary	Low	ниско
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-битов) автоматично ниво
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-битов) L{lvl}
 	every frame a keyframe	всеки кадър е ключов
+	Script	Сценарий
+	Script {number}	Сценарий {number}
+	New Script	Нов сценарий
+	Import Text…	Импортиране на текст…
+	Find in Script	Търсене в сценария
+	Sc. {scene}	Сц. {scene}
+	p. {page}	стр. {page}
+	Missing source	Липсващ източник
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Създайте сценарий, импортирайте текстов файл или поставете обикновен текст с Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Плъзнете клип от панела „Проект“ върху редовете, които покрива: вертикална линия отбелязва покритието.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Щракнете двукратно върху линия, за да пуснете тази част от клипа в монитора „Източник“; с десен бутон добавяте маркери.
+	Text files	Текстови файлове
+	The text is larger than the 4 MiB limit.	Текстът надхвърля ограничението от 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Това не изглежда като същия материал. Да се свърже ли отново и да се премахнат старите маркери?
+	Rebind to Selected Project Clip	Свързване към избрания клип от проекта
+	Delete Setup	Изтриване на постановката
+	Delete Take	Изтриване на дубъла
+	Delete Mark	Изтриване на маркера
+	Move Mark to Source Playhead	Преместване на маркера до позицията в „Източник“
+	Add Mark at Source Playhead	Добавяне на маркер на позицията в „Източник“
+	Set Thumbnail to Source Playhead	Миниатюра от позицията в „Източник“
+	On Screen	В кадър
+	Off Screen	Извън кадър
+	Color of Selected Lines	Цвят на избраните редове
+	Move Left	Преместване наляво
+	Move Right	Преместване надясно
+	Edit Line	Редактиране на реда
+	Insert Line Above	Вмъкване на ред отгоре
+	Insert Line Below	Вмъкване на ред отдолу
+	Delete Line	Изтриване на реда
+	Set Scene…	Задаване на сцена…
+	Set Page…	Задаване на страница…
+	Paste Section	Поставяне на секция
+	Gray	Сиво

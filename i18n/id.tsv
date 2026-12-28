@@ -6923,3 +6923,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-bit), level otomatis
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bit) level {lvl}
 	every frame a keyframe	setiap frame adalah keyframe
+	Script	Naskah
+	Script {number}	Naskah {number}
+	New Script	Naskah baru
+	Import Text…	Impor teks…
+	Find in Script	Cari dalam naskah
+	Sc. {scene}	Adg. {scene}
+	p. {page}	hlm. {page}
+	Missing source	Sumber hilang
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Buat naskah, impor berkas teks, atau tempel teks biasa dengan Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Seret klip dari panel Proyek ke baris yang dicakupnya: garis vertikal menandai cakupannya.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Klik dua kali garis untuk memutar bagian klip itu di monitor Sumber; klik kanan untuk menambah tanda.
+	Text files	Berkas teks
+	The text is larger than the 4 MiB limit.	Teks melebihi batas 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Ini tampaknya bukan rekaman yang sama. Tautkan ulang dan hapus tanda lama?
+	Rebind to Selected Project Clip	Tautkan ke klip proyek terpilih
+	Delete Setup	Hapus pengaturan adegan
+	Delete Take	Hapus take
+	Delete Mark	Hapus tanda
+	Move Mark to Source Playhead	Pindahkan tanda ke playhead sumber
+	Add Mark at Source Playhead	Tambah tanda di playhead sumber
+	Set Thumbnail to Source Playhead	Atur gambar kecil dari playhead sumber
+	On Screen	Di layar
+	Off Screen	Di luar layar
+	Color of Selected Lines	Warna baris terpilih
+	Move Left	Pindah ke kiri
+	Move Right	Pindah ke kanan
+	Edit Line	Edit baris
+	Insert Line Above	Sisipkan baris di atas
+	Insert Line Below	Sisipkan baris di bawah
+	Delete Line	Hapus baris
+	Set Scene…	Atur adegan…
+	Set Page…	Atur halaman…
+	Paste Section	Tempel bagian
+	Gray	Abu-abu

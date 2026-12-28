@@ -6916,3 +6916,37 @@ export.summary	Low	düşük
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bit) otomatik düzey
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bit) L{lvl}
 	every frame a keyframe	her kare anahtar kare
+	Script	Senaryo
+	Script {number}	Senaryo {number}
+	New Script	Yeni senaryo
+	Import Text…	Metin içe aktar…
+	Find in Script	Senaryoda bul
+	Sc. {scene}	Sahne {scene}
+	p. {page}	s. {page}
+	Missing source	Kaynak eksik
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Bir senaryo oluşturun, metin dosyası içe aktarın veya Ctrl+V ile düz metin yapıştırın.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Proje panelinden bir klibi kapsadığı satırlara sürükleyin: dikey bir çizgi kapsamı gösterir.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Klibin o bölümünü Kaynak monitöründe oynatmak için bir çizgiye çift tıklayın; işaret eklemek için sağ tıklayın.
+	Text files	Metin dosyaları
+	The text is larger than the 4 MiB limit.	Metin 4 MiB sınırından büyük.
+	This does not look like the same footage. Rebind it and remove the old marks?	Bu aynı görüntü gibi görünmüyor. Yeniden bağlanıp eski işaretler kaldırılsın mı?
+	Rebind to Selected Project Clip	Seçili proje klibine yeniden bağla
+	Delete Setup	Kurulumu sil
+	Delete Take	Çekimi sil
+	Delete Mark	İşareti sil
+	Move Mark to Source Playhead	İşareti kaynak oynatma kafasına taşı
+	Add Mark at Source Playhead	Kaynak oynatma kafasına işaret ekle
+	Set Thumbnail to Source Playhead	Küçük resmi kaynak oynatma kafasından al
+	On Screen	Ekranda
+	Off Screen	Ekran dışı
+	Color of Selected Lines	Seçili satırların rengi
+	Move Left	Sola taşı
+	Move Right	Sağa taşı
+	Edit Line	Satırı düzenle
+	Insert Line Above	Üste satır ekle
+	Insert Line Below	Alta satır ekle
+	Delete Line	Satırı sil
+	Set Scene…	Sahneyi ayarla…
+	Set Page…	Sayfayı ayarla…
+	Paste Section	Bölümü yapıştır
+	Gray	Gri

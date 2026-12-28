@@ -6898,3 +6898,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits} бит), автоуровень
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} бит) L{lvl}
 	every frame a keyframe	каждый кадр ключевой
+	Script	Сценарий
+	Script {number}	Сценарий {number}
+	New Script	Новый сценарий
+	Import Text…	Импортировать текст…
+	Find in Script	Найти в сценарии
+	Sc. {scene}	Сц. {scene}
+	p. {page}	стр. {page}
+	Missing source	Источник отсутствует
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Создайте сценарий, импортируйте текстовый файл или вставьте обычный текст клавишами Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Перетащите клип с панели «Проект» на строки, которые он покрывает: вертикальная линия отметит охват.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Дважды щёлкните линию, чтобы воспроизвести эту часть клипа в мониторе источника; правой кнопкой добавьте метки.
+	Text files	Текстовые файлы
+	The text is larger than the 4 MiB limit.	Текст превышает ограничение в 4 МиБ.
+	This does not look like the same footage. Rebind it and remove the old marks?	Похоже, это другой материал. Перепривязать и удалить старые метки?
+	Rebind to Selected Project Clip	Привязать к выбранному клипу проекта
+	Delete Setup	Удалить постановку
+	Delete Take	Удалить дубль
+	Delete Mark	Удалить метку
+	Move Mark to Source Playhead	Переместить метку к индикатору источника
+	Add Mark at Source Playhead	Добавить метку у индикатора источника
+	Set Thumbnail to Source Playhead	Миниатюра по индикатору источника
+	On Screen	В кадре
+	Off Screen	За кадром
+	Color of Selected Lines	Цвет выбранных строк
+	Move Left	Сместить влево
+	Move Right	Сместить вправо
+	Edit Line	Изменить строку
+	Insert Line Above	Вставить строку выше
+	Insert Line Below	Вставить строку ниже
+	Delete Line	Удалить строку
+	Set Scene…	Задать сцену…
+	Set Page…	Задать страницу…
+	Paste Section	Вставить раздел
+	Gray	Серый

@@ -1717,6 +1717,20 @@
   },
   {
    "class": "colour",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "script.rs",
+   "name": "ScriptColor"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "script.rs",
+   "name": "ScriptLineColor"
+  },
+  {
+   "class": "colour",
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "target.rs",
@@ -7097,6 +7111,41 @@
    "kind": "struct",
    "module": "scene3d.rs",
    "name": "ViewportState"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "script.rs",
+   "name": "ScriptDocument"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "script.rs",
+   "name": "ScriptLine"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "script.rs",
+   "name": "ScriptMark"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "script.rs",
+   "name": "ScriptSlate"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "script.rs",
+   "name": "ScriptTake"
   },
   {
    "class": "other",
@@ -14071,6 +14120,41 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/script_commands.rs",
+   "item": "Generator",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/script_commands.rs",
+   "item": "generators",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/script_commands.rs",
+   "item": "MediaClip",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/script_commands.rs",
+   "item": "ProjectItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/script_commands.rs",
+   "item": "ScriptLineId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/script_commands.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/script_commands.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/security.rs",
    "item": "MediaRef",
    "to": "cfa4-project"
@@ -16858,6 +16942,11 @@
   {
    "from": "cfa4-project/scene3d.rs",
    "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/script.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {

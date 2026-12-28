@@ -6918,3 +6918,37 @@ export.summary	Low	žema
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bitų) automatinis lygis
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bitų) L{lvl}
 	every frame a keyframe	kiekvienas kadras raktinis
+	Script	Scenarijus
+	Script {number}	Scenarijus {number}
+	New Script	Naujas scenarijus
+	Import Text…	Importuoti tekstą…
+	Find in Script	Rasti scenarijuje
+	Sc. {scene}	Sc {scene}
+	p. {page}	psl. {page}
+	Missing source	Trūksta šaltinio
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Sukurkite scenarijų, importuokite tekstinį failą arba įklijuokite paprastą tekstą klavišais Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Nutempkite klipą iš projekto skydelio ant eilučių, kurias jis apima: vertikali linija žymi aprėptį.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Dukart spustelėkite liniją, kad ta klipo dalis būtų paleista šaltinio monitoriuje; dešiniuoju spustelėjimu pridėkite žymes.
+	Text files	Tekstiniai failai
+	The text is larger than the 4 MiB limit.	Tekstas viršija 4 MiB ribą.
+	This does not look like the same footage. Rebind it and remove the old marks?	Panašu, kad tai ne ta pati medžiaga. Susieti iš naujo ir pašalinti senas žymes?
+	Rebind to Selected Project Clip	Susieti su pasirinktu projekto klipu
+	Delete Setup	Ištrinti kadruotę
+	Delete Take	Ištrinti dublį
+	Delete Mark	Ištrinti žymę
+	Move Mark to Source Playhead	Perkelti žymę į šaltinio atkūrimo galvutę
+	Add Mark at Source Playhead	Pridėti žymę ties šaltinio atkūrimo galvute
+	Set Thumbnail to Source Playhead	Nustatyti miniatiūrą iš šaltinio atkūrimo galvutės
+	On Screen	Kadre
+	Off Screen	Už kadro
+	Color of Selected Lines	Pažymėtų eilučių spalva
+	Move Left	Perkelti kairėn
+	Move Right	Perkelti dešinėn
+	Edit Line	Redaguoti eilutę
+	Insert Line Above	Įterpti eilutę aukščiau
+	Insert Line Below	Įterpti eilutę žemiau
+	Delete Line	Ištrinti eilutę
+	Set Scene…	Nustatyti sceną…
+	Set Page…	Nustatyti puslapį…
+	Paste Section	Įklijuoti skyrių
+	Gray	Pilka

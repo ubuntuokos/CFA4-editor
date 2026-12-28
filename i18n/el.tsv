@@ -6917,3 +6917,37 @@ export.summary	Low	χαμηλή
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bit) αυτόματο επίπεδο
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bit) L{lvl}
 	every frame a keyframe	κάθε καρέ καρέ-κλειδί
+	Script	Σενάριο
+	Script {number}	Σενάριο {number}
+	New Script	Νέο σενάριο
+	Import Text…	Εισαγωγή κειμένου…
+	Find in Script	Εύρεση στο σενάριο
+	Sc. {scene}	Σκ. {scene}
+	p. {page}	σελ. {page}
+	Missing source	Λείπει η πηγή
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Δημιουργήστε σενάριο, εισαγάγετε αρχείο κειμένου ή επικολλήστε απλό κείμενο με Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Σύρετε ένα κλιπ από τον πίνακα Έργο στις γραμμές που καλύπτει: μια κάθετη γραμμή δείχνει την κάλυψη.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Κάντε διπλό κλικ σε γραμμή για αναπαραγωγή αυτού του τμήματος στην οθόνη Προέλευσης· με δεξί κλικ προσθέτετε σημάδια.
+	Text files	Αρχεία κειμένου
+	The text is larger than the 4 MiB limit.	Το κείμενο υπερβαίνει το όριο των 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Αυτό δεν φαίνεται να είναι το ίδιο υλικό. Να συνδεθεί ξανά και να αφαιρεθούν τα παλιά σημάδια;
+	Rebind to Selected Project Clip	Σύνδεση με το επιλεγμένο κλιπ του έργου
+	Delete Setup	Διαγραφή στησίματος
+	Delete Take	Διαγραφή λήψης
+	Delete Mark	Διαγραφή σημαδιού
+	Move Mark to Source Playhead	Μετακίνηση σημαδιού στην κεφαλή της προέλευσης
+	Add Mark at Source Playhead	Προσθήκη σημαδιού στην κεφαλή της προέλευσης
+	Set Thumbnail to Source Playhead	Μικρογραφία από την κεφαλή της προέλευσης
+	On Screen	Εντός κάδρου
+	Off Screen	Εκτός κάδρου
+	Color of Selected Lines	Χρώμα επιλεγμένων γραμμών
+	Move Left	Μετακίνηση αριστερά
+	Move Right	Μετακίνηση δεξιά
+	Edit Line	Επεξεργασία γραμμής
+	Insert Line Above	Εισαγωγή γραμμής επάνω
+	Insert Line Below	Εισαγωγή γραμμής κάτω
+	Delete Line	Διαγραφή γραμμής
+	Set Scene…	Ορισμός σκηνής…
+	Set Page…	Ορισμός σελίδας…
+	Paste Section	Επικόλληση ενότητας
+	Gray	Γκρι

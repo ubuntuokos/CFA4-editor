@@ -6895,3 +6895,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits} 位) 自动级别
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} 位) L{lvl}
 	every frame a keyframe	每帧都是关键帧
+	Script	剧本
+	Script {number}	剧本 {number}
+	New Script	新建剧本
+	Import Text…	导入文本…
+	Find in Script	在剧本中查找
+	Sc. {scene}	场 {scene}
+	p. {page}	第 {page} 页
+	Missing source	缺少源素材
+	Create a script, import a text file, or paste plain text with Ctrl+V.	新建剧本、导入文本文件，或按 Ctrl+V 粘贴纯文本。
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	将剪辑从项目面板拖到它覆盖的行上：竖线标示覆盖范围。
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	双击线条可在源监视器中播放剪辑的相应部分；右键单击可添加标记。
+	Text files	文本文件
+	The text is larger than the 4 MiB limit.	文本超过 4 MiB 上限。
+	This does not look like the same footage. Rebind it and remove the old marks?	这似乎不是同一素材。要重新链接并删除旧标记吗？
+	Rebind to Selected Project Clip	重新链接到所选项目剪辑
+	Delete Setup	删除机位设置
+	Delete Take	删除镜次
+	Delete Mark	删除标记
+	Move Mark to Source Playhead	将标记移到源播放头
+	Add Mark at Source Playhead	在源播放头处添加标记
+	Set Thumbnail to Source Playhead	以源播放头设置缩略图
+	On Screen	画内
+	Off Screen	画外
+	Color of Selected Lines	所选行的颜色
+	Move Left	左移
+	Move Right	右移
+	Edit Line	编辑行
+	Insert Line Above	在上方插入行
+	Insert Line Below	在下方插入行
+	Delete Line	删除行
+	Set Scene…	设置场次…
+	Set Page…	设置页码…
+	Paste Section	粘贴段落
+	Gray	灰色

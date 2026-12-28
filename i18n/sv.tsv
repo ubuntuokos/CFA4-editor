@@ -6917,3 +6917,37 @@ export.summary	Low	låg
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bitar) automatisk nivå
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bitar) L{lvl}
 	every frame a keyframe	varje bildruta är en nyckelruta
+	Script	Manus
+	Script {number}	Manus {number}
+	New Script	Nytt manus
+	Import Text…	Importera text…
+	Find in Script	Sök i manuset
+	Sc. {scene}	Scen {scene}
+	p. {page}	s. {page}
+	Missing source	Källa saknas
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Skapa ett manus, importera en textfil eller klistra in oformaterad text med Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Dra ett klipp från projektpanelen till raderna det täcker: ett lodrätt streck visar täckningen.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Dubbelklicka på ett streck för att spela den delen av klippet i källmonitorn; högerklicka för att lägga till markeringar.
+	Text files	Textfiler
+	The text is larger than the 4 MiB limit.	Texten är större än gränsen på 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Det ser inte ut att vara samma material. Länka om och ta bort de gamla markeringarna?
+	Rebind to Selected Project Clip	Länka om till valt projektklipp
+	Delete Setup	Ta bort uppställning
+	Delete Take	Ta bort tagning
+	Delete Mark	Ta bort markering
+	Move Mark to Source Playhead	Flytta markering till källans spelhuvud
+	Add Mark at Source Playhead	Lägg till markering vid källans spelhuvud
+	Set Thumbnail to Source Playhead	Ange miniatyr från källans spelhuvud
+	On Screen	I bild
+	Off Screen	Utanför bild
+	Color of Selected Lines	Färg på markerade rader
+	Move Left	Flytta åt vänster
+	Move Right	Flytta åt höger
+	Edit Line	Redigera rad
+	Insert Line Above	Infoga rad ovanför
+	Insert Line Below	Infoga rad nedanför
+	Delete Line	Ta bort rad
+	Set Scene…	Ange scen…
+	Set Page…	Ange sida…
+	Paste Section	Klistra in avsnitt
+	Gray	Grå

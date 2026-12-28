@@ -6860,3 +6860,37 @@ export.summary	Low	తక్కువ
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-బిట్) ఆటో స్థాయి
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-బిట్) L{lvl}
 	every frame a keyframe	ప్రతి ఫ్రేమ్ కీఫ్రేమ్
+	Script	స్క్రిప్ట్
+	Script {number}	స్క్రిప్ట్ {number}
+	New Script	కొత్త స్క్రిప్ట్
+	Import Text…	టెక్స్ట్ దిగుమతి…
+	Find in Script	స్క్రిప్ట్‌లో వెతుకు
+	Sc. {scene}	దృశ్యం {scene}
+	p. {page}	పేజీ {page}
+	Missing source	మూలం లేదు
+	Create a script, import a text file, or paste plain text with Ctrl+V.	స్క్రిప్ట్ సృష్టించండి, టెక్స్ట్ ఫైల్ దిగుమతి చేయండి లేదా Ctrl+Vతో సాదా టెక్స్ట్ అతికించండి.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	ప్రాజెక్ట్ ప్యానెల్ నుండి క్లిప్‌ను అది కవర్ చేసే వరుసలపైకి లాగండి: నిలువు గీత కవరేజీని చూపుతుంది.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	క్లిప్‌లోని ఆ భాగాన్ని సోర్స్ మానిటర్‌లో ప్లే చేయడానికి గీతపై డబుల్ క్లిక్ చేయండి; గుర్తులు జోడించడానికి కుడి క్లిక్ చేయండి.
+	Text files	టెక్స్ట్ ఫైళ్లు
+	The text is larger than the 4 MiB limit.	టెక్స్ట్ 4 MiB పరిమితిని మించింది.
+	This does not look like the same footage. Rebind it and remove the old marks?	ఇది అదే ఫుటేజ్‌లా లేదు. మళ్లీ లింక్ చేసి పాత గుర్తులను తొలగించాలా?
+	Rebind to Selected Project Clip	ఎంచుకున్న ప్రాజెక్ట్ క్లిప్‌కు లింక్ చేయండి
+	Delete Setup	సెటప్ తొలగించండి
+	Delete Take	టేక్ తొలగించండి
+	Delete Mark	గుర్తు తొలగించండి
+	Move Mark to Source Playhead	గుర్తును సోర్స్ ప్లేహెడ్‌కు తరలించండి
+	Add Mark at Source Playhead	సోర్స్ ప్లేహెడ్ వద్ద గుర్తు జోడించండి
+	Set Thumbnail to Source Playhead	సోర్స్ ప్లేహెడ్ నుండి థంబ్‌నెయిల్ సెట్ చేయండి
+	On Screen	తెరపై
+	Off Screen	తెర వెలుపల
+	Color of Selected Lines	ఎంచుకున్న వరుసల రంగు
+	Move Left	ఎడమకు తరలించండి
+	Move Right	కుడికి తరలించండి
+	Edit Line	వరుసను సవరించండి
+	Insert Line Above	పైన వరుస చొప్పించండి
+	Insert Line Below	కింద వరుస చొప్పించండి
+	Delete Line	వరుసను తొలగించండి
+	Set Scene…	దృశ్యం సెట్ చేయండి…
+	Set Page…	పేజీ సెట్ చేయండి…
+	Paste Section	విభాగాన్ని అతికించండి
+	Gray	బూడిద

@@ -6915,3 +6915,37 @@ export.summary	Low	niska
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-bit), poziom automatyczny
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bit) poziom {lvl}
 	every frame a keyframe	każda klatka kluczowa
+	Script	Scenariusz
+	Script {number}	Scenariusz {number}
+	New Script	Nowy scenariusz
+	Import Text…	Importuj tekst…
+	Find in Script	Znajdź w scenariuszu
+	Sc. {scene}	Sc {scene}
+	p. {page}	str. {page}
+	Missing source	Brak źródła
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Utwórz scenariusz, zaimportuj plik tekstowy lub wklej zwykły tekst skrótem Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Przeciągnij klip z panelu Projekt na wiersze, które obejmuje: pionowa linia pokazuje zasięg.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Kliknij dwukrotnie linię, aby odtworzyć tę część klipu w monitorze źródłowym; prawym przyciskiem dodaj znaczniki.
+	Text files	Pliki tekstowe
+	The text is larger than the 4 MiB limit.	Tekst przekracza limit 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	To nie wygląda na ten sam materiał. Powiązać ponownie i usunąć stare znaczniki?
+	Rebind to Selected Project Clip	Powiąż z zaznaczonym klipem projektu
+	Delete Setup	Usuń ustawienie
+	Delete Take	Usuń dubel
+	Delete Mark	Usuń znacznik
+	Move Mark to Source Playhead	Przenieś znacznik do głowicy źródła
+	Add Mark at Source Playhead	Dodaj znacznik przy głowicy źródła
+	Set Thumbnail to Source Playhead	Ustaw miniaturę z głowicy źródła
+	On Screen	W kadrze
+	Off Screen	Poza kadrem
+	Color of Selected Lines	Kolor zaznaczonych wierszy
+	Move Left	Przesuń w lewo
+	Move Right	Przesuń w prawo
+	Edit Line	Edytuj wiersz
+	Insert Line Above	Wstaw wiersz powyżej
+	Insert Line Below	Wstaw wiersz poniżej
+	Delete Line	Usuń wiersz
+	Set Scene…	Ustaw scenę…
+	Set Page…	Ustaw stronę…
+	Paste Section	Wklej sekcję
+	Gray	Szary

@@ -6917,3 +6917,37 @@ export.summary	Low	төмен
 	{profile} ({bits}-bit) auto level	{profile} ({bits} бит) автоматты деңгей
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} бит) L{lvl}
 	every frame a keyframe	әр кадр кілттік
+	Script	Сценарий
+	Script {number}	Сценарий {number}
+	New Script	Жаңа сценарий
+	Import Text…	Мәтінді импорттау…
+	Find in Script	Сценарийден табу
+	Sc. {scene}	Көр. {scene}
+	p. {page}	{page}-бет
+	Missing source	Дереккөз жоқ
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Сценарий жасаңыз, мәтіндік файлды импорттаңыз немесе Ctrl+V арқылы жай мәтін қойыңыз.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Клипті «Жоба» панелінен ол қамтитын жолдарға сүйреңіз: тік сызық қамтуды көрсетеді.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Клиптің сол бөлігін бастапқы мониторда ойнату үшін сызықты екі рет басыңыз; белгі қосу үшін оң жақпен басыңыз.
+	Text files	Мәтіндік файлдар
+	The text is larger than the 4 MiB limit.	Мәтін 4 MiB шегінен үлкен.
+	This does not look like the same footage. Rebind it and remove the old marks?	Бұл сол материалға ұқсамайды. Қайта байланыстырып, ескі белгілерді жою керек пе?
+	Rebind to Selected Project Clip	Таңдалған жоба клипіне қайта байланыстыру
+	Delete Setup	Қондырғыны жою
+	Delete Take	Дубльді жою
+	Delete Mark	Белгіні жою
+	Move Mark to Source Playhead	Белгіні дереккөз жүгірткісіне жылжыту
+	Add Mark at Source Playhead	Дереккөз жүгірткісіне белгі қосу
+	Set Thumbnail to Source Playhead	Нобайды дереккөз жүгірткісінен орнату
+	On Screen	Кадрда
+	Off Screen	Кадрдан тыс
+	Color of Selected Lines	Таңдалған жолдардың түсі
+	Move Left	Солға жылжыту
+	Move Right	Оңға жылжыту
+	Edit Line	Жолды өңдеу
+	Insert Line Above	Жоғарыдан жол қою
+	Insert Line Below	Төменнен жол қою
+	Delete Line	Жолды жою
+	Set Scene…	Көріністі орнату…
+	Set Page…	Бетті орнату…
+	Paste Section	Бөлімді қою
+	Gray	Сұр

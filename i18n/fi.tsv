@@ -6917,3 +6917,37 @@ export.summary	Low	matala
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-bittinen) automaattinen taso
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bittinen) L{lvl}
 	every frame a keyframe	jokainen ruutu avainruutu
+	Script	Käsikirjoitus
+	Script {number}	Käsikirjoitus {number}
+	New Script	Uusi käsikirjoitus
+	Import Text…	Tuo teksti…
+	Find in Script	Etsi käsikirjoituksesta
+	Sc. {scene}	Koht. {scene}
+	p. {page}	s. {page}
+	Missing source	Lähde puuttuu
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Luo käsikirjoitus, tuo tekstitiedosto tai liitä pelkkää tekstiä painamalla Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Vedä leike Projekti-paneelista riveille, jotka se kattaa: pystyviiva näyttää kattavuuden.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Kaksoisnapsauta viivaa toistaaksesi leikkeen kyseisen kohdan lähdemonitorissa; lisää merkit hiiren oikealla.
+	Text files	Tekstitiedostot
+	The text is larger than the 4 MiB limit.	Teksti ylittää 4 MiB:n rajan.
+	This does not look like the same footage. Rebind it and remove the old marks?	Tämä ei näytä samalta materiaalilta. Linkitetäänkö uudelleen ja poistetaanko vanhat merkit?
+	Rebind to Selected Project Clip	Linkitä valittuun projektin leikkeeseen
+	Delete Setup	Poista kuvausasetelma
+	Delete Take	Poista otto
+	Delete Mark	Poista merkki
+	Move Mark to Source Playhead	Siirrä merkki lähteen toistokohtaan
+	Add Mark at Source Playhead	Lisää merkki lähteen toistokohtaan
+	Set Thumbnail to Source Playhead	Aseta pikkukuva lähteen toistokohdasta
+	On Screen	Kuvassa
+	Off Screen	Kuvan ulkopuolella
+	Color of Selected Lines	Valittujen rivien väri
+	Move Left	Siirrä vasemmalle
+	Move Right	Siirrä oikealle
+	Edit Line	Muokkaa riviä
+	Insert Line Above	Lisää rivi yläpuolelle
+	Insert Line Below	Lisää rivi alapuolelle
+	Delete Line	Poista rivi
+	Set Scene…	Aseta kohtaus…
+	Set Page…	Aseta sivu…
+	Paste Section	Liitä jakso
+	Gray	Harmaa

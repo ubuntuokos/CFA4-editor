@@ -500,6 +500,9 @@ graph LR
 | `cfa4-engine/scene_detect.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scopes.rs` | `cfa4-render` | `RenderOptions`, `render_sequence` |
 | `cfa4-engine/scopes.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/script_commands.rs` | `cfa4-media` | `Generator`, `generators` |
+| `cfa4-engine/script_commands.rs` | `cfa4-project` | `MediaClip`, `ProjectItem`, `ScriptLineId` |
+| `cfa4-engine/script_commands.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/security.rs` | `cfa4-project` | `MediaRef` |
 | `cfa4-engine/segment_detect.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/segment_detect.rs` | `cfa4-media` | `FrameRequest`, `SharedSource` |
@@ -800,6 +803,7 @@ graph LR
 | `cfa4-project/object.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-project/object.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/scene3d.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND` |
+| `cfa4-project/script.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/transcript.rs` | `cfa4-time` | `Tick` |
 | `cfa4-qc/audio.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-qc/captions.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
@@ -1082,7 +1086,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 916 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 921 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 
@@ -1253,7 +1257,7 @@ A többi 916 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (28)
+### Szín (30)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1283,6 +1287,8 @@ A többi 916 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-gpu` | `transfer/mod.rs` | struct | `TransferRequest` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 | `cfa4-project` | `marker_color.rs` | struct | `HexColor` |
+| `cfa4-project` | `script.rs` | enum | `ScriptColor` |
+| `cfa4-project` | `script.rs` | struct | `ScriptLineColor` |
 | `cfa4-qc` | `target.rs` | struct | `ColorTarget` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 

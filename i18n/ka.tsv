@@ -6918,3 +6918,37 @@ export.summary	Low	დაბალი
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-ბიტიანი) ავტომატური დონე
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-ბიტიანი) L{lvl}
 	every frame a keyframe	ყოველი კადრი საკვანძო
+	Script	სცენარი
+	Script {number}	სცენარი {number}
+	New Script	ახალი სცენარი
+	Import Text…	ტექსტის იმპორტი…
+	Find in Script	სცენარში ძებნა
+	Sc. {scene}	სც. {scene}
+	p. {page}	გვ. {page}
+	Missing source	წყარო აკლია
+	Create a script, import a text file, or paste plain text with Ctrl+V.	შექმენით სცენარი, შემოიტანეთ ტექსტური ფაილი ან ჩასვით ტექსტი Ctrl+V-ით.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	გადმოიტანეთ კლიპი პროექტის პანელიდან შესაბამის სტრიქონებზე: ვერტიკალური ხაზი აჩვენებს დაფარვას.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	ორჯერ დააწკაპუნეთ ხაზზე კლიპის ამ ნაწილის საწყის მონიტორზე დასაკრავად; მარჯვენა წკაპით დაამატეთ ნიშნები.
+	Text files	ტექსტური ფაილები
+	The text is larger than the 4 MiB limit.	ტექსტი აღემატება 4 MiB ზღვარს.
+	This does not look like the same footage. Rebind it and remove the old marks?	ეს იგივე მასალა არ ჩანს. გადავაბათ და ძველი ნიშნები წავშალოთ?
+	Rebind to Selected Project Clip	არჩეულ პროექტის კლიპზე გადაბმა
+	Delete Setup	დადგმის წაშლა
+	Delete Take	დუბლის წაშლა
+	Delete Mark	ნიშნის წაშლა
+	Move Mark to Source Playhead	ნიშნის გადატანა წყაროს დამკვრელზე
+	Add Mark at Source Playhead	ნიშნის დამატება წყაროს დამკვრელზე
+	Set Thumbnail to Source Playhead	ესკიზის დაყენება წყაროს დამკვრელიდან
+	On Screen	კადრში
+	Off Screen	კადრს მიღმა
+	Color of Selected Lines	არჩეული სტრიქონების ფერი
+	Move Left	მარცხნივ გადატანა
+	Move Right	მარჯვნივ გადატანა
+	Edit Line	სტრიქონის რედაქტირება
+	Insert Line Above	სტრიქონის ჩასმა ზემოთ
+	Insert Line Below	სტრიქონის ჩასმა ქვემოთ
+	Delete Line	სტრიქონის წაშლა
+	Set Scene…	სცენის მითითება…
+	Set Page…	გვერდის მითითება…
+	Paste Section	სექციის ჩასმა
+	Gray	ნაცრისფერი

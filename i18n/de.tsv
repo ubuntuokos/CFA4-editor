@@ -6922,3 +6922,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits} Bit), Level automatisch
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} Bit) L{lvl}
 	every frame a keyframe	jedes Bild ein Keyframe
+	Script	Skript
+	Script {number}	Skript {number}
+	New Script	Neues Skript
+	Import Text…	Text importieren…
+	Find in Script	Im Skript suchen
+	Sc. {scene}	Sz. {scene}
+	p. {page}	S. {page}
+	Missing source	Quelle fehlt
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Erstellen Sie ein Skript, importieren Sie eine Textdatei oder fügen Sie mit Strg+V reinen Text ein.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Ziehen Sie einen Clip aus dem Projektfenster auf die abgedeckten Zeilen: Eine senkrechte Linie markiert die Abdeckung.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Doppelklicken Sie auf eine Linie, um diesen Teil des Clips im Quellmonitor abzuspielen; per Rechtsklick setzen Sie Marken.
+	Text files	Textdateien
+	The text is larger than the 4 MiB limit.	Der Text überschreitet die Grenze von 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Das scheint nicht dasselbe Material zu sein. Neu verknüpfen und die alten Marken entfernen?
+	Rebind to Selected Project Clip	Mit ausgewähltem Projektclip neu verknüpfen
+	Delete Setup	Einstellung löschen
+	Delete Take	Take löschen
+	Delete Mark	Marke löschen
+	Move Mark to Source Playhead	Marke an Quell-Abspielkopf verschieben
+	Add Mark at Source Playhead	Marke am Quell-Abspielkopf setzen
+	Set Thumbnail to Source Playhead	Miniatur vom Quell-Abspielkopf setzen
+	On Screen	Im Bild
+	Off Screen	Off
+	Color of Selected Lines	Farbe der ausgewählten Zeilen
+	Move Left	Nach links verschieben
+	Move Right	Nach rechts verschieben
+	Edit Line	Zeile bearbeiten
+	Insert Line Above	Zeile darüber einfügen
+	Insert Line Below	Zeile darunter einfügen
+	Delete Line	Zeile löschen
+	Set Scene…	Szene festlegen…
+	Set Page…	Seite festlegen…
+	Paste Section	Abschnitt einfügen
+	Gray	Grau

@@ -6922,3 +6922,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bits), nivel automático
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bits) L{lvl}
 	every frame a keyframe	todos los fotogramas clave
+	Script	Guion
+	Script {number}	Guion {number}
+	New Script	Nuevo guion
+	Import Text…	Importar texto…
+	Find in Script	Buscar en el guion
+	Sc. {scene}	Esc. {scene}
+	p. {page}	pág. {page}
+	Missing source	Falta el origen
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Cree un guion, importe un archivo de texto o pegue texto sin formato con Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Arrastre un clip desde el panel Proyecto a las líneas que cubre: una línea vertical marca su cobertura.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Haga doble clic en una línea para reproducir esa parte del clip en el monitor de origen; clic derecho para añadir marcas.
+	Text files	Archivos de texto
+	The text is larger than the 4 MiB limit.	El texto supera el límite de 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	No parece el mismo material. ¿Volver a vincular y quitar las marcas antiguas?
+	Rebind to Selected Project Clip	Volver a vincular al clip seleccionado del proyecto
+	Delete Setup	Eliminar emplazamiento
+	Delete Take	Eliminar toma
+	Delete Mark	Eliminar marca
+	Move Mark to Source Playhead	Mover marca al cabezal de origen
+	Add Mark at Source Playhead	Añadir marca en el cabezal de origen
+	Set Thumbnail to Source Playhead	Usar el cabezal de origen como miniatura
+	On Screen	En pantalla
+	Off Screen	Fuera de pantalla
+	Color of Selected Lines	Color de las líneas seleccionadas
+	Move Left	Mover a la izquierda
+	Move Right	Mover a la derecha
+	Edit Line	Editar línea
+	Insert Line Above	Insertar línea encima
+	Insert Line Below	Insertar línea debajo
+	Delete Line	Eliminar línea
+	Set Scene…	Definir escena…
+	Set Page…	Definir página…
+	Paste Section	Pegar sección
+	Gray	Gris

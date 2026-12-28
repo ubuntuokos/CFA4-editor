@@ -6915,3 +6915,37 @@ export.summary	Low	laag
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-bit) automatisch niveau
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bit) niveau {lvl}
 	every frame a keyframe	elk frame een keyframe
+	Script	Scenario
+	Script {number}	Scenario {number}
+	New Script	Nieuw scenario
+	Import Text…	Tekst importeren…
+	Find in Script	Zoeken in scenario
+	Sc. {scene}	Sc {scene}
+	p. {page}	blz. {page}
+	Missing source	Bron ontbreekt
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Maak een scenario, importeer een tekstbestand of plak platte tekst met Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Sleep een clip uit het projectpaneel naar de regels die hij dekt: een verticale lijn geeft de dekking aan.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Dubbelklik op een lijn om dat deel van de clip in de bronmonitor af te spelen; klik rechts om markeringen toe te voegen.
+	Text files	Tekstbestanden
+	The text is larger than the 4 MiB limit.	De tekst is groter dan de limiet van 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Dit lijkt niet hetzelfde materiaal. Opnieuw koppelen en de oude markeringen verwijderen?
+	Rebind to Selected Project Clip	Koppelen aan geselecteerde projectclip
+	Delete Setup	Camera-opstelling verwijderen
+	Delete Take	Take verwijderen
+	Delete Mark	Markering verwijderen
+	Move Mark to Source Playhead	Markering naar bronafspeelkop verplaatsen
+	Add Mark at Source Playhead	Markering bij bronafspeelkop toevoegen
+	Set Thumbnail to Source Playhead	Miniatuur instellen op bronafspeelkop
+	On Screen	In beeld
+	Off Screen	Buiten beeld
+	Color of Selected Lines	Kleur van geselecteerde regels
+	Move Left	Naar links verplaatsen
+	Move Right	Naar rechts verplaatsen
+	Edit Line	Regel bewerken
+	Insert Line Above	Regel erboven invoegen
+	Insert Line Below	Regel eronder invoegen
+	Delete Line	Regel verwijderen
+	Set Scene…	Scène instellen…
+	Set Page…	Pagina instellen…
+	Paste Section	Sectie plakken
+	Gray	Grijs

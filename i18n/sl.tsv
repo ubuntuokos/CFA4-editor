@@ -6918,3 +6918,37 @@ export.summary	Low	nizka
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-bitno) samodejna raven
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bitno) L{lvl}
 	every frame a keyframe	vsaka sličica ključna
+	Script	Scenarij
+	Script {number}	Scenarij {number}
+	New Script	Nov scenarij
+	Import Text…	Uvozi besedilo…
+	Find in Script	Najdi v scenariju
+	Sc. {scene}	Pr. {scene}
+	p. {page}	str. {page}
+	Missing source	Manjka vir
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Ustvarite scenarij, uvozite besedilno datoteko ali prilepite navadno besedilo s Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Povlecite posnetek s plošče Projekt na vrstice, ki jih pokriva: navpična črta označi pokritost.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Dvokliknite črto za predvajanje tega dela posnetka v izvornem monitorju; z desnim klikom dodajte oznake.
+	Text files	Besedilne datoteke
+	The text is larger than the 4 MiB limit.	Besedilo presega omejitev 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	To ni videti isti material. Ponovno povežem in odstranim stare oznake?
+	Rebind to Selected Project Clip	Poveži z izbranim posnetkom projekta
+	Delete Setup	Izbriši postavitev
+	Delete Take	Izbriši posnetek
+	Delete Mark	Izbriši oznako
+	Move Mark to Source Playhead	Premakni oznako na izvorno predvajalno glavo
+	Add Mark at Source Playhead	Dodaj oznako na izvorni predvajalni glavi
+	Set Thumbnail to Source Playhead	Nastavi sličico na izvorno predvajalno glavo
+	On Screen	V kadru
+	Off Screen	Zunaj kadra
+	Color of Selected Lines	Barva izbranih vrstic
+	Move Left	Premakni levo
+	Move Right	Premakni desno
+	Edit Line	Uredi vrstico
+	Insert Line Above	Vstavi vrstico nad
+	Insert Line Below	Vstavi vrstico pod
+	Delete Line	Izbriši vrstico
+	Set Scene…	Nastavi prizor…
+	Set Page…	Nastavi stran…
+	Paste Section	Prilepi odsek
+	Gray	Siva

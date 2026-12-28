@@ -6920,3 +6920,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bits), niveau automatique
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bits) L{lvl}
 	every frame a keyframe	chaque image est une image clé
+	Script	Scénario
+	Script {number}	Scénario {number}
+	New Script	Nouveau scénario
+	Import Text…	Importer du texte…
+	Find in Script	Rechercher dans le scénario
+	Sc. {scene}	Séq. {scene}
+	p. {page}	page {page}
+	Missing source	Source manquante
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Créez un scénario, importez un fichier texte ou collez du texte brut avec Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Faites glisser un plan du panneau Projet sur les lignes qu’il couvre : un trait vertical indique sa couverture.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Double-cliquez sur un trait pour lire cette partie du plan dans le moniteur source ; clic droit pour ajouter des repères.
+	Text files	Fichiers texte
+	The text is larger than the 4 MiB limit.	Le texte dépasse la limite de 4 Mio.
+	This does not look like the same footage. Rebind it and remove the old marks?	Il ne semble pas s’agir des mêmes rushes. Relier et supprimer les anciens repères ?
+	Rebind to Selected Project Clip	Relier au plan sélectionné du projet
+	Delete Setup	Supprimer le plan de tournage
+	Delete Take	Supprimer la prise
+	Delete Mark	Supprimer le repère
+	Move Mark to Source Playhead	Déplacer le repère à la tête de lecture source
+	Add Mark at Source Playhead	Ajouter un repère à la tête de lecture source
+	Set Thumbnail to Source Playhead	Définir la vignette à la tête de lecture source
+	On Screen	À l’image
+	Off Screen	Hors champ
+	Color of Selected Lines	Couleur des lignes sélectionnées
+	Move Left	Déplacer vers la gauche
+	Move Right	Déplacer vers la droite
+	Edit Line	Modifier la ligne
+	Insert Line Above	Insérer une ligne au-dessus
+	Insert Line Below	Insérer une ligne en dessous
+	Delete Line	Supprimer la ligne
+	Set Scene…	Définir la séquence…
+	Set Page…	Définir la page…
+	Paste Section	Coller la section
+	Gray	Gris

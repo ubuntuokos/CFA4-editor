@@ -6898,3 +6898,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits} біт), автоматичний рівень
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} біт) L{lvl}
 	every frame a keyframe	кожен кадр ключовий
+	Script	Сценарій
+	Script {number}	Сценарій {number}
+	New Script	Новий сценарій
+	Import Text…	Імпортувати текст…
+	Find in Script	Знайти в сценарії
+	Sc. {scene}	Сц. {scene}
+	p. {page}	с. {page}
+	Missing source	Джерело відсутнє
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Створіть сценарій, імпортуйте текстовий файл або вставте простий текст клавішами Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Перетягніть кліп із панелі «Проєкт» на рядки, які він охоплює: вертикальна лінія позначить охоплення.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Двічі клацніть лінію, щоб відтворити цю частину кліпу в моніторі джерела; правою кнопкою додайте позначки.
+	Text files	Текстові файли
+	The text is larger than the 4 MiB limit.	Текст перевищує обмеження 4 МіБ.
+	This does not look like the same footage. Rebind it and remove the old marks?	Це не схоже на той самий матеріал. Перепривʼязати й видалити старі позначки?
+	Rebind to Selected Project Clip	Привʼязати до вибраного кліпу проєкту
+	Delete Setup	Видалити постановку
+	Delete Take	Видалити дубль
+	Delete Mark	Видалити позначку
+	Move Mark to Source Playhead	Перемістити позначку до курсора джерела
+	Add Mark at Source Playhead	Додати позначку біля курсора джерела
+	Set Thumbnail to Source Playhead	Мініатюра з позиції джерела
+	On Screen	У кадрі
+	Off Screen	За кадром
+	Color of Selected Lines	Колір вибраних рядків
+	Move Left	Перемістити ліворуч
+	Move Right	Перемістити праворуч
+	Edit Line	Редагувати рядок
+	Insert Line Above	Вставити рядок вище
+	Insert Line Below	Вставити рядок нижче
+	Delete Line	Видалити рядок
+	Set Scene…	Задати сцену…
+	Set Page…	Задати сторінку…
+	Paste Section	Вставити розділ
+	Gray	Сірий

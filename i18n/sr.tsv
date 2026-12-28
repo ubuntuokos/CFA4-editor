@@ -6915,3 +6915,37 @@ export.summary	Low	низак
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-битни) аутоматски ниво
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-битни) L{lvl}
 	every frame a keyframe	сваки кадар кључни
+	Script	Сценарио
+	Script {number}	Сценарио {number}
+	New Script	Нови сценарио
+	Import Text…	Увези текст…
+	Find in Script	Пронађи у сценарију
+	Sc. {scene}	Сц. {scene}
+	p. {page}	стр. {page}
+	Missing source	Недостаје извор
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Направите сценарио, увезите текстуалну датотеку или налепите обичан текст са Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Превуците клип са панела Пројекат на редове које покрива: усправна линија означава покривеност.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Двапут кликните на линију да пустите тај део клипа у изворном монитору; десним кликом додајте ознаке.
+	Text files	Текстуалне датотеке
+	The text is larger than the 4 MiB limit.	Текст је већи од ограничења од 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Ово не изгледа као исти материјал. Поново повезати и уклонити старе ознаке?
+	Rebind to Selected Project Clip	Повежи са изабраним клипом пројекта
+	Delete Setup	Обриши поставку
+	Delete Take	Обриши дубл
+	Delete Mark	Обриши ознаку
+	Move Mark to Source Playhead	Помери ознаку на главу извора
+	Add Mark at Source Playhead	Додај ознаку на глави извора
+	Set Thumbnail to Source Playhead	Постави сличицу на главу извора
+	On Screen	У кадру
+	Off Screen	Ван кадра
+	Color of Selected Lines	Боја изабраних редова
+	Move Left	Помери улево
+	Move Right	Помери удесно
+	Edit Line	Уреди ред
+	Insert Line Above	Уметни ред изнад
+	Insert Line Below	Уметни ред испод
+	Delete Line	Обриши ред
+	Set Scene…	Постави сцену…
+	Set Page…	Постави страницу…
+	Paste Section	Налепи одељак
+	Gray	Сива

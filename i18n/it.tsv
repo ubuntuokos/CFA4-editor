@@ -6915,3 +6915,37 @@
 	{profile} ({bits}-bit) auto level	{profile} (a {bits} bit), livello automatico
 	{profile} ({bits}-bit) L{lvl}	{profile} (a {bits} bit) L{lvl}
 	every frame a keyframe	ogni fotogramma è un fotogramma chiave
+	Script	Copione
+	Script {number}	Copione {number}
+	New Script	Nuovo copione
+	Import Text…	Importa testo…
+	Find in Script	Trova nel copione
+	Sc. {scene}	Scena {scene}
+	p. {page}	pag. {page}
+	Missing source	Sorgente mancante
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Crea un copione, importa un file di testo o incolla testo semplice con Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Trascina una clip dal pannello Progetto sulle righe che copre: una linea verticale ne indica la copertura.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Fai doppio clic su una linea per riprodurre quella parte della clip nel monitor sorgente; clic destro per aggiungere marcatori.
+	Text files	File di testo
+	The text is larger than the 4 MiB limit.	Il testo supera il limite di 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Non sembra lo stesso girato. Ricollegare e rimuovere i vecchi marcatori?
+	Rebind to Selected Project Clip	Ricollega alla clip di progetto selezionata
+	Delete Setup	Elimina inquadratura
+	Delete Take	Elimina ripresa
+	Delete Mark	Elimina marcatore
+	Move Mark to Source Playhead	Sposta marcatore alla testina sorgente
+	Add Mark at Source Playhead	Aggiungi marcatore alla testina sorgente
+	Set Thumbnail to Source Playhead	Imposta miniatura dalla testina sorgente
+	On Screen	In campo
+	Off Screen	Fuori campo
+	Color of Selected Lines	Colore delle righe selezionate
+	Move Left	Sposta a sinistra
+	Move Right	Sposta a destra
+	Edit Line	Modifica riga
+	Insert Line Above	Inserisci riga sopra
+	Insert Line Below	Inserisci riga sotto
+	Delete Line	Elimina riga
+	Set Scene…	Imposta scena…
+	Set Page…	Imposta pagina…
+	Paste Section	Incolla sezione
+	Gray	Grigio

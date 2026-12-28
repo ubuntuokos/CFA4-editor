@@ -6915,3 +6915,37 @@ export.summary	Low	thấp
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bit) mức tự động
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bit) L{lvl}
 	every frame a keyframe	mọi khung hình là khung khóa
+	Script	Kịch bản
+	Script {number}	Kịch bản {number}
+	New Script	Kịch bản mới
+	Import Text…	Nhập văn bản…
+	Find in Script	Tìm trong kịch bản
+	Sc. {scene}	Cảnh {scene}
+	p. {page}	tr. {page}
+	Missing source	Thiếu nguồn
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Tạo kịch bản, nhập tệp văn bản hoặc dán văn bản thuần bằng Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Kéo một clip từ bảng Dự án vào các dòng nó bao quát: một đường dọc đánh dấu phạm vi.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Nhấp đúp vào một đường để phát phần đó của clip trên màn hình Nguồn; nhấp chuột phải để thêm dấu.
+	Text files	Tệp văn bản
+	The text is larger than the 4 MiB limit.	Văn bản vượt quá giới hạn 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Đây có vẻ không phải cùng một đoạn phim. Liên kết lại và xóa các dấu cũ?
+	Rebind to Selected Project Clip	Liên kết lại với clip dự án đã chọn
+	Delete Setup	Xóa bố trí quay
+	Delete Take	Xóa lần quay
+	Delete Mark	Xóa dấu
+	Move Mark to Source Playhead	Chuyển dấu đến đầu phát Nguồn
+	Add Mark at Source Playhead	Thêm dấu tại đầu phát Nguồn
+	Set Thumbnail to Source Playhead	Đặt ảnh thu nhỏ tại đầu phát Nguồn
+	On Screen	Trong hình
+	Off Screen	Ngoài hình
+	Color of Selected Lines	Màu các dòng đã chọn
+	Move Left	Chuyển sang trái
+	Move Right	Chuyển sang phải
+	Edit Line	Sửa dòng
+	Insert Line Above	Chèn dòng phía trên
+	Insert Line Below	Chèn dòng phía dưới
+	Delete Line	Xóa dòng
+	Set Scene…	Đặt cảnh…
+	Set Page…	Đặt trang…
+	Paste Section	Dán phần
+	Gray	Xám

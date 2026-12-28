@@ -41,3 +41,37 @@ H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps
 {profile} ({bits}-bit) auto level
 {profile} ({bits}-bit) L{lvl}
 every frame a keyframe
+Script
+Script {number}
+New Script
+Import Text…
+Find in Script
+Sc. {scene}
+p. {page}
+Missing source
+Create a script, import a text file, or paste plain text with Ctrl+V.
+Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.
+Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.
+Text files
+The text is larger than the 4 MiB limit.
+This does not look like the same footage. Rebind it and remove the old marks?
+Rebind to Selected Project Clip
+Delete Setup
+Delete Take
+Delete Mark
+Move Mark to Source Playhead
+Add Mark at Source Playhead
+Set Thumbnail to Source Playhead
+On Screen
+Off Screen
+Color of Selected Lines
+Move Left
+Move Right
+Edit Line
+Insert Line Above
+Insert Line Below
+Delete Line
+Set Scene…
+Set Page…
+Paste Section
+Gray

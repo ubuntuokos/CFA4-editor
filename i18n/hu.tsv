@@ -7149,3 +7149,62 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{profile} ({bits}-bit) auto level	{profile} ({bits} bites), automatikus szint
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bites) L{lvl}
 	every frame a keyframe	minden képkocka kulcskocka
+	Script	Forgatókönyv
+	Script {number}	Forgatókönyv {number}
+	New Script	Új forgatókönyv
+	Import Text…	Szöveg importálása…
+	Find in Script	Keresés a forgatókönyvben
+	Sc. {scene}	{scene}. jel.
+	p. {page}	{page}. o.
+	Missing source	Hiányzó forrás
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Hozzon létre forgatókönyvet, importáljon szövegfájlt, vagy illesszen be sima szöveget a Ctrl+V billentyűkkel.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Húzzon egy klipet a Projekt panelről azokra a sorokra, amelyeket lefed: függőleges vonal jelöli a lefedettséget.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Kattintson duplán egy vonalra a klip adott részének lejátszásához a Forrás monitoron; jobb kattintással jelöléseket adhat hozzá.
+	Text files	Szövegfájlok
+	The text is larger than the 4 MiB limit.	A szöveg nagyobb a 4 MiB-os korlátnál.
+	This does not look like the same footage. Rebind it and remove the old marks?	Ez nem tűnik ugyanannak a felvételnek. Újrakapcsolja, és törli a régi jelöléseket?
+	Rebind to Selected Project Clip	Újrakapcsolás a kijelölt projektkliphez
+	Delete Setup	Beállítás törlése
+	Delete Take	Felvétel törlése
+	Delete Mark	Jelölés törlése
+	Move Mark to Source Playhead	Jelölés áthelyezése a forrás lejátszófejéhez
+	Add Mark at Source Playhead	Jelölés hozzáadása a forrás lejátszófejénél
+	Set Thumbnail to Source Playhead	Bélyegkép a forrás lejátszófejénél
+	On Screen	Képben
+	Off Screen	Képen kívül
+	Color of Selected Lines	A kijelölt sorok színe
+	Move Left	Mozgatás balra
+	Move Right	Mozgatás jobbra
+	Edit Line	Sor szerkesztése
+	Insert Line Above	Sor beszúrása fölé
+	Insert Line Below	Sor beszúrása alá
+	Delete Line	Sor törlése
+	Set Scene…	Jelenet megadása…
+	Set Page…	Oldal megadása…
+	Paste Section	Szakasz beillesztése
+	Gray	Szürke
+	Import Script Text	Forgatókönyv-szöveg importálása
+	Paste Script Text	Forgatókönyv-szöveg beillesztése
+	Paste Script Section	Forgatókönyv-szakasz beillesztése
+	Edit Script Line	Forgatókönyvsor szerkesztése
+	Split Script Line	Forgatókönyvsor kettéosztása
+	Join Script Lines	Forgatókönyvsorok összevonása
+	Move Script Setup	Beállítás áthelyezése
+	Move Script Thumbnail	Bélyegkép áthelyezése
+	Insert Script Line	Forgatókönyvsor beszúrása
+	Delete Script Line	Forgatókönyvsor törlése
+	Set Script Scene/Page	Jelenet/oldal megadása
+	Add Script Slate	Csapó hozzáadása
+	Delete Script Setup	Beállítás törlése
+	Add Script Take	Felvétel hozzáadása
+	Delete Script Take	Felvétel törlése
+	Reorder Script Take	Felvételek átrendezése
+	Reorder Script Candle	Felvételek átrendezése
+	Set Script Thumbnail Frame	Bélyegkép képkockájának megadása
+	Rebind Script Take	Felvétel újrakapcsolása
+	Set Script Take Coverage	Felvétel lefedettségének megadása
+	Set Script Take Style	Felvétel megjelenésének megadása
+	Add Script Mark	Forgatókönyv-jelölés hozzáadása
+	Set Script Mark Time	Jelölés időpontjának megadása
+	Move Script Mark	Jelölés áthelyezése
+	Delete Script Mark	Jelölés törlése

@@ -6917,3 +6917,37 @@ export.summary	Low	lav
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-bit) automatisk niveau
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bit) niveau {lvl}
 	every frame a keyframe	hvert billede et nøglebillede
+	Script	Manuskript
+	Script {number}	Manuskript {number}
+	New Script	Nyt manuskript
+	Import Text…	Importér tekst…
+	Find in Script	Find i manuskriptet
+	Sc. {scene}	Scene {scene}
+	p. {page}	s. {page}
+	Missing source	Manglende kilde
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Opret et manuskript, importér en tekstfil, eller indsæt almindelig tekst med Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Træk et klip fra projektpanelet over på de rækker, det dækker: en lodret streg viser dækningen.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Dobbeltklik på en streg for at afspille den del af klippet i kildemonitoren; højreklik for at tilføje mærker.
+	Text files	Tekstfiler
+	The text is larger than the 4 MiB limit.	Teksten er større end grænsen på 4 MiB.
+	This does not look like the same footage. Rebind it and remove the old marks?	Det ligner ikke det samme materiale. Skal det tilknyttes igen og de gamle mærker fjernes?
+	Rebind to Selected Project Clip	Tilknyt til valgt projektklip
+	Delete Setup	Slet opstilling
+	Delete Take	Slet optagelse
+	Delete Mark	Slet mærke
+	Move Mark to Source Playhead	Flyt mærke til kildens afspilningshoved
+	Add Mark at Source Playhead	Tilføj mærke ved kildens afspilningshoved
+	Set Thumbnail to Source Playhead	Brug kildens afspilningshoved som miniature
+	On Screen	I billedet
+	Off Screen	Uden for billedet
+	Color of Selected Lines	Farve på valgte rækker
+	Move Left	Flyt til venstre
+	Move Right	Flyt til højre
+	Edit Line	Rediger række
+	Insert Line Above	Indsæt række over
+	Insert Line Below	Indsæt række under
+	Delete Line	Slet række
+	Set Scene…	Angiv scene…
+	Set Page…	Angiv side…
+	Paste Section	Indsæt afsnit
+	Gray	Grå

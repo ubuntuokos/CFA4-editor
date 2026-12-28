@@ -111,6 +111,7 @@ from .panels.sequence_settings import draft_from as seq_draft_from
 from .panels.settings import MENU as SETTINGS_MENU
 from .panels.settings import PreferencesDialog
 from .panels.shortcuts import ShortcutsDialog
+from .panels.script import ScriptPanel
 from .panels.side import HistoryPanel, LibrariesPanel
 from .panels.guides import SaveGuidesDialog
 from .panels.template_dialogs import ExportTemplateDialog, ReplaceFontsDialog
@@ -183,7 +184,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 29  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes
+LAYOUT_VERSION = 30  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Script
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -228,6 +229,7 @@ DOCK_PLAN = (
     ("Essential Sound", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Text to Speech", Qt.DockWidgetArea.RightDockWidgetArea),
     ("History", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Script", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Tools", Qt.DockWidgetArea.BottomDockWidgetArea),
     ("Timeline", Qt.DockWidgetArea.BottomDockWidgetArea),
     ("Events", Qt.DockWidgetArea.BottomDockWidgetArea),
@@ -482,6 +484,9 @@ class MainWindow(QMainWindow):
         self.reference.scope_settings = lambda: self.scopes.st
         self.media_browser = MediaBrowserPanel(engine, self)
         self.libraries = LibrariesPanel(self)
+        self.script_panel = ScriptPanel(self)
+        self.script_panel.attach(engine)
+        self.script_panel.project_selection = self.project_panel.selected_items
         self.text_panel = TextPanel(engine, self)
         self.essential_sound = EssentialSoundPanel(self)
         self.essential_sound.attach_settings(self.settings)
@@ -535,6 +540,7 @@ class MainWindow(QMainWindow):
             "Effects": self.effects,
             "Properties": self.inspector,
             "History": self.history,
+            "Script": self.script_panel,
             "Timeline": self.timeline,
             "Events": self.events,
             "Audio Meters": self.meters,
@@ -606,6 +612,7 @@ class MainWindow(QMainWindow):
             self.source_monitor,
             self.timeline.canvas,
             self.history,
+            self.script_panel,
             self.project_panel,
             self.effects,
             self.inspector,
@@ -2504,6 +2511,10 @@ class MainWindow(QMainWindow):
             # the keys (Space: play) act on the opened clip, not on the panel it came from (upstream #3749)
             self.source_monitor.setFocus(Qt.FocusReason.OtherFocusReason)
             self.schedule_refresh()
+        elif kind == "cueSource":  # Script: show the clip, the keys stay with the script
+            self.docks["Source"].show()
+            self.active_monitor = "source"
+            self.schedule_refresh()
         elif kind == "revealInProject":
             self.docks["Project"].raise_()
             self.project_panel.reveal_pending = True
@@ -2552,6 +2563,7 @@ class MainWindow(QMainWindow):
             self.clear_media_caches()
             self._project_generation += 1
         self.project_panel.set_project(self.project)
+        self.script_panel.set_project(self.project, self.revision)
         has = project_has_sequence(self.project)
         if has != self.timeline.canvas.project_has_sequence:
             self.timeline.canvas.project_has_sequence = has
@@ -2596,6 +2608,7 @@ class MainWindow(QMainWindow):
         self.source_state = result if isinstance(result, dict) else None
         self.source_monitor.set_source(self.source_state, self.revision)
         self.text_panel.set_source(self.source_state)
+        self.script_panel.set_source(self.source_state)
         if self.source_monitor.source is None and self.active_monitor == "source":
             self.active_monitor = "program"
 
@@ -2679,6 +2692,7 @@ class MainWindow(QMainWindow):
         they are keyed by item id, which can now mean other media."""
         for media in (self.timeline.canvas.media, self.project_panel.media, self.source_monitor.media):
             media.clear()
+        self.script_panel.clear()
 
     def _show_import_errors(self, result: Any) -> None:
         """Say why a drop did not fully import: a folder without media or one that cannot be read
@@ -3152,6 +3166,14 @@ class MainWindow(QMainWindow):
         if cmd.id in ("markers.markIn", "markers.markOut") and self.project_panel.hover_mark(cmd.id == "markers.markIn"):
             return
         if cmd.id == "edit.selectAll" and self.effect_controls.select_all_keyframes():
+            return
+        if cmd.id in ("edit.clear", "edit.rippleDelete") and self.script_panel.clear_selected():
+            return
+        if cmd.id == "edit.paste" and self.script_panel.has_focus():
+            self.script_panel.paste_text()
+            return
+        if cmd.id == "edit.copy" and self.script_panel.has_focus():
+            self.script_panel.copy_section()
             return
         if cmd.id in ("edit.clear", "edit.rippleDelete") and self.effect_controls.clear_selected(cmd.id):
             return

@@ -6917,3 +6917,37 @@ export.summary	Low	madal
 	{profile} ({bits}-bit) auto level	{profile} ({bits}-bitine) automaatne tase
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bitine) L{lvl}
 	every frame a keyframe	iga kaader võtmekaader
+	Script	Stsenaarium
+	Script {number}	Stsenaarium {number}
+	New Script	Uus stsenaarium
+	Import Text…	Impordi tekst…
+	Find in Script	Otsi stsenaariumist
+	Sc. {scene}	St. {scene}
+	p. {page}	lk {page}
+	Missing source	Allikas puudub
+	Create a script, import a text file, or paste plain text with Ctrl+V.	Looge stsenaarium, importige tekstifail või kleepige lihttekst klahvidega Ctrl+V.
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	Lohistage klipp projektipaneelilt ridadele, mida see katab: püstjoon näitab katvust.
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	Topeltklõpsake joonel, et esitada see klipi osa allikamonitoris; märkide lisamiseks paremklõpsake.
+	Text files	Tekstifailid
+	The text is larger than the 4 MiB limit.	Tekst ületab 4 MiB piirangu.
+	This does not look like the same footage. Rebind it and remove the old marks?	See ei näi olevat sama materjal. Kas siduda uuesti ja eemaldada vanad märgid?
+	Rebind to Selected Project Clip	Seo valitud projektiklipiga
+	Delete Setup	Kustuta seade
+	Delete Take	Kustuta duubel
+	Delete Mark	Kustuta märk
+	Move Mark to Source Playhead	Vii märk allika taasesituspeale
+	Add Mark at Source Playhead	Lisa märk allika taasesituspeale
+	Set Thumbnail to Source Playhead	Määra pisipilt allika taasesituspeast
+	On Screen	Kaadris
+	Off Screen	Kaadri taga
+	Color of Selected Lines	Valitud ridade värv
+	Move Left	Nihuta vasakule
+	Move Right	Nihuta paremale
+	Edit Line	Muuda rida
+	Insert Line Above	Lisa rida üles
+	Insert Line Below	Lisa rida alla
+	Delete Line	Kustuta rida
+	Set Scene…	Määra stseen…
+	Set Page…	Määra lehekülg…
+	Paste Section	Kleebi lõik
+	Gray	Hall

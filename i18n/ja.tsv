@@ -6924,3 +6924,37 @@
 	{profile} ({bits}-bit) auto level	{profile} ({bits} ビット) レベル自動
 	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} ビット) L{lvl}
 	every frame a keyframe	全フレームがキーフレーム
+	Script	スクリプト
+	Script {number}	スクリプト {number}
+	New Script	新規スクリプト
+	Import Text…	テキストを読み込む…
+	Find in Script	スクリプト内を検索
+	Sc. {scene}	シーン {scene}
+	p. {page}	{page} ページ
+	Missing source	ソースがありません
+	Create a script, import a text file, or paste plain text with Ctrl+V.	スクリプトを作成するか、テキストファイルを読み込むか、Ctrl+V で書式なしテキストを貼り付けます。
+	Drag a clip from the Project panel onto the rows it covers: a vertical line marks its coverage.	プロジェクトパネルからクリップを対象の行へドラッグします。縦線がカバー範囲を示します。
+	Double-click the vertical line to play that part of the clip in the Source monitor; right-click it to add marks.	線をダブルクリックするとクリップのその部分をソースモニターで再生します。右クリックでマークを追加します。
+	Text files	テキストファイル
+	The text is larger than the 4 MiB limit.	テキストが上限の 4 MiB を超えています。
+	This does not look like the same footage. Rebind it and remove the old marks?	同じ素材ではないようです。再リンクして古いマークを削除しますか？
+	Rebind to Selected Project Clip	選択中のプロジェクトクリップに再リンク
+	Delete Setup	セットアップを削除
+	Delete Take	テイクを削除
+	Delete Mark	マークを削除
+	Move Mark to Source Playhead	マークをソースの再生ヘッドへ移動
+	Add Mark at Source Playhead	ソースの再生ヘッド位置にマークを追加
+	Set Thumbnail to Source Playhead	ソースの再生ヘッド位置をサムネールに設定
+	On Screen	画面内
+	Off Screen	画面外
+	Color of Selected Lines	選択した行の色
+	Move Left	左へ移動
+	Move Right	右へ移動
+	Edit Line	行を編集
+	Insert Line Above	上に行を挿入
+	Insert Line Below	下に行を挿入
+	Delete Line	行を削除
+	Set Scene…	シーンを設定…
+	Set Page…	ページを設定…
+	Paste Section	セクションを貼り付け
+	Gray	グレー
