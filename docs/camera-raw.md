@@ -1,6 +1,6 @@
 # Camera RAW in CFA4: format survey
 
-Work package 11.0 of the professional codec plan ([`plans/CFA4-PROCODEC-002-2026-11-11.md`](plans/CFA4-PROCODEC-002-2026-11-11.md)
+Work package 11.0 of the professional codec plan ([`plans/CFA4-PROCODEC-002-2026-11-11.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-PROCODEC-002-2026-11-11.md)
 §11). This page states, per camera RAW format, what exists publicly, what route CFA4 can take under its licence
 policy ([`licensing.md`](licensing.md) §4), and the status that the capability catalog (`cfa4-cli codecs`) should
 show. It is not legal advice. Vendor SDKs, tools and their documents stay in the owner's private storage and are
@@ -22,7 +22,7 @@ supported**.
 | ARRIRAW, ARRIRAW HDE, ARRICORE (ALEXA 35, Mini LF, LF, 65) | no | ARRI Reference Tool CMD (`art-cmd`), minimum 1.1.1 | `art-cmd` as an external process: linear EXR, WAV and JSON metadata; real-time playback would need an ARRI Image SDK partner licence | not supported | external tool (11.2) |
 | Sony X-OCN (XT / ST / LT), Sony RAW (VENICE, VENICE 2, BURANO, FX5) | no (decoding algorithm not published) | none for Linux; SDK only through Sony's licence programme | read the MXF and the NonRealTimeMeta XML for timecode, camera and lens metadata; show the camera proxy or a transcode | not supported | metadata / proxy only (11.2), SDK adapter only if Sony offers a Linux SDK |
 | Canon Cinema RAW Light (`.crm`) | no | Canon SDK not obtainable (developer registration not working, 2026-11-11) | metadata and the camera's proxy | not supported | metadata / proxy only until the SDK can be evaluated |
-| Panasonic RW2 stills (Lumix; RawFormat 7 and 8 bodies such as DC-GH6, DC-S5M2, DC-G9M2) | no Panasonic specification; FFmpeg's `rw2` decoder | — | the optional FFmpeg backend gives the Bayer mosaic, its black and white points and the as-shot white balance; `crates/dng` develops it like a DNG, with the user's DNG camera profile (`.dcp`) for the camera when one is installed (`crates/ffmpeg/src/rw2.rs`). FFmpeg does not decode the RawFormat 4 of older bodies (GH2, GF2, GX9, LX7…): CFA4 says so | native through FFmpeg (stills, F2d of [`plans/CFA4-FFMPEG-9.1-001.md`](plans/CFA4-FFMPEG-9.1-001.md)) | own decoder later (D3 of that plan) |
+| Panasonic RW2 stills (Lumix; RawFormat 7 and 8 bodies such as DC-GH6, DC-S5M2, DC-G9M2) | no Panasonic specification; FFmpeg's `rw2` decoder | — | the optional FFmpeg backend gives the Bayer mosaic, its black and white points and the as-shot white balance; `crates/dng` develops it like a DNG, with the user's DNG camera profile (`.dcp`) for the camera when one is installed (`crates/ffmpeg/src/rw2.rs`). FFmpeg does not decode the RawFormat 4 of older bodies (GH2, GF2, GX9, LX7…): CFA4 says so | native through FFmpeg (stills, F2d of [`plans/CFA4-FFMPEG-9.1-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-FFMPEG-9.1-001.md)) | own decoder later (D3 of that plan) |
 | Nikon N-RAW (`.nev`, Z8 / Z9) | no public specification found | no Linux SDK found | none yet; the same cameras can record ProRes RAW | not supported | not supported (revisit if Nikon publishes an SDK) |
 
 ## Panasonic RW2: camera profiles

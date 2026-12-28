@@ -4,3 +4,4 @@
 # (owner decision 2026-12-19). Each PR adds its own lines, in the PR that introduces the text;
 # do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
 Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported
+Bank {bank} of {banks}

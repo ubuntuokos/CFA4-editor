@@ -16,6 +16,7 @@ from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPen, 
 from PySide6.QtWidgets import QMenu, QSizePolicy, QToolButton, QVBoxLayout, QWidget
 
 from ..i18n import N_, tr
+from ..design import scale
 
 
 @dataclass(frozen=True)
@@ -147,17 +148,17 @@ class ToolsPanel(QWidget):
         self.current = "selection"
         self.group_tool = [g[0].id for g in GROUPS]  # the tool each group button shows
         self.buttons: list[QToolButton] = []
-        self.actions: dict[str, QAction] = {}
+        self.tool_actions: dict[str, QAction] = {}
         color = self.palette().buttonText().color()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 4, 2, 4)
-        layout.setSpacing(2)
+        layout.setContentsMargins(scale.px(2), scale.px(4), scale.px(2), scale.px(4))
+        layout.setSpacing(scale.px(2))
         for gi, group in enumerate(GROUPS):
             b = QToolButton(self)
             # named by the tool it shows, as egui's (``tools.<Tool>``; ``_refresh`` keeps it current)
             b.setCheckable(True)
             b.setAutoRaise(True)
-            b.setIconSize(QSize(22, 22))
+            b.setIconSize(QSize(scale.px(22), scale.px(22)))
             b.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
             if len(group) > 1:
                 menu = QMenu(b)
@@ -174,7 +175,7 @@ class ToolsPanel(QWidget):
             layout.addWidget(b, 0, Qt.AlignmentFlag.AlignHCenter)
             self.buttons.append(b)
         layout.addStretch(1)
-        self.setMinimumWidth(36)
+        self.setMinimumWidth(scale.px(36))
         self._refresh()
 
     def _action(self, t: ToolDef, color: QColor) -> QAction:
@@ -187,13 +188,13 @@ class ToolsPanel(QWidget):
         else:
             a.setEnabled(False)
             a.setToolTip(tr(NOT_YET))
-        self.actions[t.id] = a
+        self.tool_actions[t.id] = a
         return a
 
     def shortcut_pairs(self) -> list[tuple[QAction, str, str]]:
         """(action, command id, default key) for the window to bind where no engine command uses
         the key (the keys come from the engine's shortcut set: Keyboard Shortcuts edits them)."""
-        return [(self.actions[t.id], f"tool.{t.id}", t.key) for g in GROUPS for t in g if t.available]
+        return [(self.tool_actions[t.id], f"tool.{t.id}", t.key) for g in GROUPS for t in g if t.available]
 
 
     def automation_parts(self) -> list[tuple[str, QRect, str]]:
@@ -219,14 +220,14 @@ class ToolsPanel(QWidget):
         self._refresh()
         self.tool_selected.emit(tool)
 
-    def changeEvent(self, e) -> None:
+    def changeEvent(self, e: QEvent) -> None:
         super().changeEvent(e)
         if e.type() == QEvent.Type.PaletteChange and self.buttons:
             self._refresh()
 
     def _refresh(self) -> None:
         color = self.palette().buttonText().color()
-        for tid, a in self.actions.items():
+        for tid, a in self.tool_actions.items():
             a.setIcon(tool_icon(tid, color))
         for gi, b in enumerate(self.buttons):
             t = TOOLS[self.group_tool[gi]]
@@ -235,7 +236,7 @@ class ToolsPanel(QWidget):
             b.setChecked(t.id == self.current)
             b.setObjectName(f"tools.{egui_tool(t.id)}")
             b.setEnabled(any(x.available for x in GROUPS[gi]))
-        for tid, a in self.actions.items():
+        for tid, a in self.tool_actions.items():
             a.setChecked(tid == self.current)
 
 

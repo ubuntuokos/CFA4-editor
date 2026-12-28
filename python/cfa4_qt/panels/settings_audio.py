@@ -40,6 +40,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 from ..audio_mapping import layout, spread
 from ..i18n import fmt, tr
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
+from ..design import scale
 
 AUDIO_PAGE = "audioHardware"
 # the Qt GUI does not use these (D2): they stay in the schema for egui
@@ -226,7 +227,7 @@ class AudioPages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         head = QHBoxLayout()
         refresh = QPushButton(tr("Detect Again"), box)
         refresh.setObjectName("settings.audio.refresh")

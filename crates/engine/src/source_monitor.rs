@@ -197,6 +197,7 @@ pub(crate) fn route(s: &mut Session, id: &str, p: &Value) -> Result<Option<Value
             let name = text(p, "name", id)?.unwrap_or_default().to_string();
             let comment = text(p, "comment", id)?.unwrap_or_default().to_string();
             let color = color(p, id)?.unwrap_or(Label::Green);
+            let shot_ref = crate::shots::shot_ref_param(p, id)?.flatten();
             let root = view.media;
             let marker = s.edit("Add Source Marker", |pr, _| {
                 if pr.next_id == u64::MAX {
@@ -204,7 +205,7 @@ pub(crate) fn route(s: &mut Session, id: &str, p: &Value) -> Result<Option<Value
                 }
                 let marker = MarkerId(pr.alloc_id());
                 let list = marker_list(pr, root)?;
-                list.push(Marker { id: marker, start: time, duration, name, comment, color, kind: MarkerKind::Comment });
+                list.push(Marker { id: marker, start: time, duration, name, comment, color, kind: MarkerKind::Comment, shot_ref });
                 list.sort_by_key(|m| m.start);
                 Ok(marker)
             })?;
@@ -227,6 +228,7 @@ pub(crate) fn route(s: &mut Session, id: &str, p: &Value) -> Result<Option<Value
             let comment = text(p, "comment", id)?.map(str::to_string);
             let color = color(p, id)?;
             let duration = if p.get("durationFrames").is_some() { Some(duration(p, &view, id)?) } else { None };
+            let shot_ref = crate::shots::shot_ref_param(p, id)?;
             s.edit("Edit Source Marker", |pr, _| {
                 let m = marker_list(pr, view.media)?.iter_mut().find(|m| m.id == marker).ok_or_else(|| bad(id, "no such Source marker"))?;
                 if let Some(name) = name {
@@ -240,6 +242,9 @@ pub(crate) fn route(s: &mut Session, id: &str, p: &Value) -> Result<Option<Value
                 }
                 if let Some(d) = duration {
                     m.duration = d.min(Tick(view.end.0.saturating_sub(m.start.0)));
+                }
+                if let Some(r) = shot_ref {
+                    m.shot_ref = r;
                 }
                 Ok(())
             })?;

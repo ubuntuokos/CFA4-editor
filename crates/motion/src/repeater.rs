@@ -8,9 +8,13 @@
 use cfa4_geom::Vec2;
 use cfa4_time::Tick;
 
+use crate::effector::hash01;
 use crate::error::MotionError;
-use crate::limits::{MAX_COORD, MAX_COPIES};
+use crate::limits::{MAX_COORD, MAX_COPIES, MAX_SPIRAL_TURNS};
 use crate::stagger::{StaggerOrder, unit_progress, unit_rank};
+
+/// Keeps the layout stream apart from an effector's `Random` field with the same seed.
+const SCATTER_SALT: u64 = 0xA5A5_5A5A_C3C3_3C3C;
 
 /// Where the copies are placed before the per-copy step is applied.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -22,6 +26,13 @@ pub enum Layout {
     /// Copies on a circle of `radius` around the origin, starting at `start_deg` (0 = +x, clockwise
     /// on screen) and spread over `sweep_deg`; a sweep of 360 spaces them evenly round the full circle.
     Circle { radius: f64, start_deg: f64, sweep_deg: f64 },
+    /// An Archimedean spiral: copy `i` of `n` sits at `t = i / (n - 1)` along `turns` full turns
+    /// (negative turns wind the other way), its radius running linearly from `start_radius` to
+    /// `end_radius`, starting at `start_deg`.
+    Spiral { start_radius: f64, end_radius: f64, turns: f64, start_deg: f64 },
+    /// Repeatable random scatter inside the box `[-half.x, half.x] x [-half.y, half.y]` around the
+    /// origin. The positions come from `splitmix64(seed, index)`, so a render repeats exactly.
+    Scatter { half: Vec2, seed: u64 },
 }
 
 /// A repeater. `scale_step` and `opacity_step` compound per copy (copy `i` is multiplied `i` times);
@@ -73,6 +84,10 @@ impl Repeater {
             Layout::Linear { step } => ok_vec(step),
             Layout::Grid { columns, spacing } => (1..=MAX_COPIES).contains(&columns) && ok_vec(spacing),
             Layout::Circle { radius, start_deg, sweep_deg } => ok_num(radius) && ok_num(start_deg) && ok_num(sweep_deg),
+            Layout::Spiral { start_radius, end_radius, turns, start_deg } => {
+                ok_num(start_radius) && ok_num(end_radius) && ok_num(start_deg) && turns.is_finite() && turns.abs() <= MAX_SPIRAL_TURNS
+            }
+            Layout::Scatter { half, .. } => ok_vec(half) && half.x >= 0.0 && half.y >= 0.0,
         };
         if !layout_ok {
             return Err(MotionError::new("MOTION_REPEATER_LAYOUT", "the layout has a non-finite, out-of-range or empty value"));
@@ -104,6 +119,17 @@ impl Repeater {
                     let divisor = if (sweep_deg.abs() - 360.0).abs() < 1e-9 || n == 1 { n as f64 } else { (n - 1) as f64 };
                     let a = (start_deg + sweep_deg * (i as f64 / divisor)).to_radians();
                     Vec2::new(radius * a.cos(), radius * a.sin())
+                }
+                Layout::Spiral { start_radius, end_radius, turns, start_deg } => {
+                    let t = if n == 1 { 0.0 } else { i as f64 / (n - 1) as f64 };
+                    let r = start_radius + (end_radius - start_radius) * t;
+                    let a = (start_deg + 360.0 * turns * t).to_radians();
+                    Vec2::new(r * a.cos(), r * a.sin())
+                }
+                Layout::Scatter { half, seed } => {
+                    // two independent hash streams per copy: x from the even, y from the odd index
+                    let h = |k: u64| hash01(seed ^ SCATTER_SALT, 2 * i as u64 + k) * 2.0 - 1.0;
+                    Vec2::new(half.x * h(0), half.y * h(1))
                 }
             };
             out.push(Instance { index: i, position, rotation_deg: self.rotation_step_deg * i as f64, scale, opacity: opacity.clamp(0.0, 1.0) });

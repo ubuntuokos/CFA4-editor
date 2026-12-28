@@ -15,7 +15,7 @@
 use std::fs::File;
 use std::sync::atomic::Ordering;
 
-use cfa4_isobmff::{AvcConfig, CodecConfig, ColorInfo, FieldInfo, Mp4File, Track, TrackKind};
+use cfa4_isobmff::{AvcConfig, CodecConfig, ColorInfo, FieldInfo, Mp4File, Track, TrackKind, VpcConfig};
 use cfa4_matroska::{Colour, Demuxer, LacingMode, MkvWriter, MuxOptions, ReadSeekSource, TrackKind as MkvKind, TrackSpec};
 
 use super::strict::{CANCEL_EVERY, MAX_SAMPLE_BYTES, interleave, io, kind_name, select_tracks, stamp};
@@ -37,6 +37,13 @@ struct Mapping {
 
 fn unsupported(t: usize, what: impl std::fmt::Display) -> CopyError {
     CopyError::new(Code::ContainerUnsupported, format!("track {t} has {what} that the Matroska writer cannot carry yet"))
+}
+
+/// The `CodecPrivate` of a `V_VP9` track: the optional VP9 codec feature metadata of the WebM
+/// project (profile, level, bit depth, chroma subsampling as `ID, length, value` triples), the
+/// same fields the `vpcC` box carries.
+fn vp9_feature_metadata(c: &VpcConfig) -> Vec<u8> {
+    vec![1, 1, c.profile, 2, 1, c.level, 3, 1, c.bit_depth, 4, 1, c.chroma_subsampling]
 }
 
 /// The `OpusHead` of a `dOps` (the Ogg / Matroska identification header, little endian).
@@ -62,6 +69,7 @@ fn mapping(t: usize, tr: &Track) -> Result<Mapping, CopyError> {
         CodecConfig::Avc(c) => Ok(m("V_MPEG4/ISO/AVC", AvcConfig::to_bytes(c), false)),
         CodecConfig::Hevc(c) => Ok(m("V_MPEGH/ISO/HEVC", c.to_bytes(), false)),
         CodecConfig::Av1(c) => Ok(m("V_AV1", c.to_bytes(), true)),
+        CodecConfig::Vp9(c) => Ok(m("V_VP9", vp9_feature_metadata(c), true)),
         CodecConfig::Aac(c) if !c.asc.is_empty() => Ok(m("A_AAC", c.asc.clone(), false)),
         CodecConfig::Flac(c) if !c.metadata_blocks.is_empty() => {
             let mut p = b"fLaC".to_vec();
@@ -194,7 +202,7 @@ fn spec(tr: &Track, map: &Mapping) -> TrackSpec {
     s.enabled = tr.enabled;
     if let Some(v) = tr.video() {
         s.video_size = Some((u32::from(v.width), u32::from(v.height)));
-        s.colour = v.color.as_ref().and_then(colour);
+        s.colour = video_colour(tr);
         if let Some((flag, order)) = v.field_info.and_then(field) {
             s.flag_interlaced = flag;
             s.field_order = order;
@@ -211,6 +219,26 @@ fn spec(tr: &Track, map: &Mapping) -> TrackSpec {
 }
 
 /// The Matroska `Colour` of an ISO `nclx` box (H.273 code points, `Range` 2 = full, 1 = limited).
+/// The Matroska `Colour` of a video entry: its `nclx` box, else (VP9) the colour fields of `vpcC`
+/// when they say anything (all three code points `2`, unspecified, and limited range say nothing).
+fn video_colour(tr: &Track) -> Option<Colour> {
+    if let Some(c) = tr.video()?.color.as_ref() {
+        return colour(c);
+    }
+    let Some(CodecConfig::Vp9(c)) = tr.codec() else { return None };
+    let unspecified = c.colour_primaries == 2 && c.transfer_characteristics == 2 && c.matrix_coefficients == 2;
+    if unspecified && !c.full_range {
+        return None;
+    }
+    Some(Colour {
+        primaries: Some(u64::from(c.colour_primaries)),
+        transfer_characteristics: Some(u64::from(c.transfer_characteristics)),
+        matrix_coefficients: Some(u64::from(c.matrix_coefficients)),
+        range: Some(if c.full_range { 2 } else { 1 }),
+        ..Colour::default()
+    })
+}
+
 fn colour(c: &ColorInfo) -> Option<Colour> {
     let ColorInfo::Nclx { primaries, transfer, matrix, full_range } = c else { return None };
     Some(Colour {
@@ -378,7 +406,7 @@ fn validate(f: &Mp4File, src: &File, tracks: &[usize], maps: &[Mapping], out: &F
         if o.codec_id != map.codec_id || o.codec_private != map.private {
             return Err(mismatch(format!("track {t}: the codec id or configuration of the output differs ({})", o.codec_id)));
         }
-        let expected = tr.video().and_then(|v| v.color.as_ref()).and_then(colour);
+        let expected = video_colour(tr);
         if o.video.as_ref().and_then(|v| v.colour.clone()) != expected {
             return Err(mismatch(format!("track {t}: the colour description of the output differs from the source")));
         }
@@ -441,4 +469,9 @@ fn validate(f: &Mp4File, src: &File, tracks: &[usize], maps: &[Mapping], out: &F
 #[cfg(test)]
 pub(super) fn opus_head_for_test(c: &cfa4_isobmff::OpusConfig) -> Vec<u8> {
     opus_head(c)
+}
+
+#[cfg(test)]
+pub(super) fn vp9_feature_metadata_for_test(c: &VpcConfig) -> Vec<u8> {
+    vp9_feature_metadata(c)
 }

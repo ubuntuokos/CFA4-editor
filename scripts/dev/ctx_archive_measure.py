@@ -116,10 +116,10 @@ def fixtures(work: Path) -> list[Task]:
         tasks.append(Task(f"T{len(tasks)+1:02d}", "gh JSON", "gh api", out, " ".join(query), facts))
 
     # -- 5. long plan / ADR reading (Hungarian) ----------------------------------------------------------------
-    plan = (ROOT / "docs/plans/CFA4-DEV-CONTEXT-MODE-001-ERTEKELES-FEJLESZTES.md").read_text()
+    plan = (ROOT / "docs/development/context-archive.md").read_text()
     docs = [
-        ("docs/plans/CFA4-DEV-CONTEXT-MODE-001-ERTEKELES-FEJLESZTES.md", "G11 Magyar nyelvű keresés trigram", ["unicode61 remove_diacritics 2"]),
-        ("docs/plans/CFA4-DEV-CONTEXT-MODE-001-ERTEKELES-FEJLESZTES.md", "CM-L5 Gateway fiók előfizetés hosztolt hívás", ["Nincs Gateway, fiók, előfizetés"]),
+        ("docs/development/context-archive.md", "G11 Magyar nyelvű keresés trigram", ["SQLite FTS5"]),
+        ("docs/development/context-archive.md", "CM-L5 Gateway fiók előfizetés hosztolt hívás", ["No network, no command execution"]),
         ("docs/coordination.md", "gazda beolvasztás jóváhagyás tulajdonos", ["beolvasztási gazda"]),
         ("AGENTS.md", "R1.14b egy projektnek egy tervfájlja", ["docs/plans/<PROJEKT-ID>.md"]),
     ]
@@ -134,8 +134,7 @@ def fixtures(work: Path) -> list[Task]:
 
 
 # G11: Hungarian queries; each key fact must be in the top 3 hits (snippet as the agent sees it).
-HU_SOURCES = ["docs/plans/CFA4-DEV-CONTEXT-MODE-001-ERTEKELES-FEJLESZTES.md", "docs/coordination.md", "AGENTS.md",
-              "docs/plans/CFA4-DEV-CONTEXT-MODE-001-CM1-JEGYZOKONYV.md"]
+HU_SOURCES = ["docs/development/context-archive.md", "docs/coordination.md", "AGENTS.md"]
 HU_QUERIES: list[tuple[str, str]] = [
     ("ellenőrzés", "Ellenőrzés"),
     ("jóváhagyás", "jóváhagy"),

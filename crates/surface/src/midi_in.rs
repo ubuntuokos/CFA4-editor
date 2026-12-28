@@ -17,10 +17,10 @@ use alsa::seq::{Addr, MidiEvent, PortCap, PortSubscribe, PortType, Seq};
 use cfa4_alsa_announce::Announce;
 use cfa4_surface_model::midi::is_timing;
 use cfa4_surface_model::{DeviceCounters, DeviceId, MAX_RAW, MonoNs};
-use std::collections::HashMap;
-use std::sync::Arc;
+use std::collections::{BTreeSet, HashMap};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{Receiver, SyncSender, TrySendError, sync_channel};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread::JoinHandle;
 use std::time::Instant;
 
@@ -53,6 +53,27 @@ pub struct MidiReader {
     monitor_dropped: Arc<AtomicU64>,
     stop: Arc<AtomicBool>,
     thread: Option<JoinHandle<()>>,
+    presence: Arc<Mutex<Presence>>,
+}
+
+/// Which MIDI devices are read now, and which went away since the last [`MidiReader::take_gone`].
+#[derive(Debug, Default)]
+struct Presence {
+    now: BTreeSet<DeviceId>,
+    gone: Vec<DeviceId>,
+}
+
+impl Presence {
+    /// Records the devices of the subscribed ports; a device with no port left is gone.
+    fn set(&mut self, ports: &HashMap<(i32, i32), DeviceId>) {
+        let now: BTreeSet<DeviceId> = ports.values().cloned().collect();
+        self.gone.extend(self.now.difference(&now).cloned());
+        self.now = now;
+    }
+}
+
+fn presence_lock(p: &Mutex<Presence>) -> MutexGuard<'_, Presence> {
+    p.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 impl MidiReader {
@@ -63,13 +84,14 @@ impl MidiReader {
         let (ready_tx, ready_rx) = sync_channel(1);
         let stop = Arc::new(AtomicBool::new(false));
         let monitor_dropped = Arc::new(AtomicU64::new(0));
-        let (s, d) = (stop.clone(), monitor_dropped.clone());
+        let presence = Arc::new(Mutex::new(Presence::default()));
+        let (s, d, p) = (stop.clone(), monitor_dropped.clone(), presence.clone());
         let thread = std::thread::Builder::new()
             .name("cfa4-surface-midi".into())
-            .spawn(move || run(lane_in, &monitor_tx, &s, &d, &ready_tx))
+            .spawn(move || run(lane_in, &monitor_tx, &s, &d, &ready_tx, &p))
             .map_err(|e| format!("MIDI: cannot start the reading thread ({e})"))?;
         match ready_rx.recv() {
-            Ok(Ok(())) => Ok(Self { lane, monitor_rx, monitor_dropped, stop, thread: Some(thread) }),
+            Ok(Ok(())) => Ok(Self { lane, monitor_rx, monitor_dropped, stop, thread: Some(thread), presence }),
             Ok(Err(e)) => {
                 let _ = thread.join();
                 Err(e)
@@ -89,6 +111,16 @@ impl MidiReader {
     /// Mapping inputs since the last call (triggers and the latest continuous values).
     pub fn inputs(&self) -> Vec<Queued> {
         self.lane.drain()
+    }
+
+    /// The devices read now.
+    pub fn devices(&self) -> Vec<DeviceId> {
+        presence_lock(&self.presence).now.iter().cloned().collect()
+    }
+
+    /// The devices unplugged since the last call.
+    pub fn take_gone(&self) -> Vec<DeviceId> {
+        std::mem::take(&mut presence_lock(&self.presence).gone)
     }
 
     /// Which controls are endless encoders (see [`LaneOut::set_relative`]).
@@ -145,7 +177,14 @@ fn subscribe(seq: &Seq, sender: Addr, dest: Addr) -> bool {
     seq.subscribe_port(&sub).is_ok()
 }
 
-fn run(lane: LaneIn, monitor: &SyncSender<MidiMessage>, stop: &AtomicBool, monitor_dropped: &AtomicU64, ready: &SyncSender<Result<(), String>>) {
+fn run(
+    lane: LaneIn,
+    monitor: &SyncSender<MidiMessage>,
+    stop: &AtomicBool,
+    monitor_dropped: &AtomicU64,
+    ready: &SyncSender<Result<(), String>>,
+    presence: &Mutex<Presence>,
+) {
     let opened = (|| {
         let seq = Seq::open(None, Some(Direction::Capture), true).map_err(|e| format!("MIDI: no ALSA sequencer ({e})"))?;
         let _ = seq.set_client_name(c"CFA4 Surfaces");
@@ -173,6 +212,7 @@ fn run(lane: LaneIn, monitor: &SyncSender<MidiMessage>, stop: &AtomicBool, monit
             devices.insert((p.client, p.port), midi::info(&p).device);
         }
     }
+    presence_lock(presence).set(&devices);
     let _ = ready.send(Ok(()));
     let started = Instant::now();
     let mut input = seq.input();
@@ -213,6 +253,7 @@ fn run(lane: LaneIn, monitor: &SyncSender<MidiMessage>, stop: &AtomicBool, monit
                     }
                     Announce::ClientStart(_) => {} // its ports follow as PortStart
                 }
+                presence_lock(presence).set(&devices);
                 continue;
             }
             let Some(device) = devices.get(&(source.client, source.port)).cloned() else { continue };
@@ -243,6 +284,21 @@ mod tests {
     use super::*;
 
     /// In a container without `/dev/snd/seq` starting is an error; on a desktop the reader runs
+    #[test]
+    fn a_device_is_gone_only_when_its_last_port_left() {
+        let mut p = Presence::default();
+        let id = |s: &str| DeviceId(s.to_string());
+        let mut ports: HashMap<(i32, i32), DeviceId> = [((20, 0), id("midi:a")), ((20, 1), id("midi:a")), ((24, 0), id("midi:b"))].into();
+        p.set(&ports);
+        ports.remove(&(20, 0));
+        p.set(&ports);
+        assert!(p.gone.is_empty());
+        ports.remove(&(20, 1));
+        p.set(&ports);
+        assert_eq!(p.gone, vec![id("midi:a")]);
+        assert_eq!(p.now.len(), 1);
+    }
+
     /// and stops when dropped. Never a panic, never a hang.
     #[test]
     fn start_and_stop() {

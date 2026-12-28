@@ -20,6 +20,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from PySide6.QtGui import QStandardItemModel
 from PySide6.QtWidgets import (
     QButtonGroup,
     QComboBox,
@@ -36,6 +37,7 @@ from PySide6.QtWidgets import (
 from .. import locations
 from ..i18n import N_, fmt, tr
 from .clip_dialogs import ClipDialog, _int
+from ..design import scale
 
 EXPORT_DIALOGS = {
     "file.exportFrame": (N_("Export Frame"), "exportFrame"),
@@ -115,7 +117,7 @@ class ExportSettingsDialog(ClipDialog):
         row = self._row(N_("Path:"))
         self.folder_edit = QLineEdit(str(p.get("folder") or ""), self)
         self.folder_edit.setObjectName("exportFrame.path")
-        self.folder_edit.setMinimumWidth(300)
+        self.folder_edit.setMinimumWidth(scale.px(300))
         self.folder_edit.textChanged.connect(self._folder_changed)
         row.addWidget(self.folder_edit, 1)
         row = QHBoxLayout()
@@ -160,7 +162,8 @@ class ExportSettingsDialog(ClipDialog):
         ext = self.format_box.currentData()
         self.params["format"] = ext
         deep = self.formats.get(ext, ("", False))[1]
-        item = self.depth_box.model().item(1)
+        model = self.depth_box.model()
+        item = model.item(1) if isinstance(model, QStandardItemModel) else None
         if item is not None:
             item.setEnabled(deep)
         if not deep:
@@ -253,7 +256,12 @@ class ExportSettingsDialog(ClipDialog):
             r = QRadioButton(tr(text), self)
             r.setObjectName(f"{self.pre}.{key}.{value}")
             r.setChecked(self.params.get(key) == value)
-            r.toggled.connect(lambda on, v=value, k=key: on and self._set(k, v))
+
+            def picked(on: bool, v: Any = value, k: str = key) -> None:
+                if on:
+                    self._set(k, v)
+
+            r.toggled.connect(picked)
             group.addButton(r)
             row.addWidget(r)
             out[value] = r

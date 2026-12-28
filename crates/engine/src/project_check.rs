@@ -55,6 +55,7 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
         let message = match m.status {
             "offline" => format!("{} was made offline", m.name),
             "proxyMissing" => format!("the proxy of {} is missing", m.name),
+            "proxyStale" => format!("the proxy of {} was made from other media", m.name),
             _ => format!("{} is missing ({})", m.name, m.path),
         };
         found.push(Finding {
@@ -62,6 +63,7 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
             kind: match m.status {
                 "offline" => "offline",
                 "proxyMissing" => "proxyMissing",
+                "proxyStale" => "proxyStale",
                 _ => "missing",
             },
             item: Some(m.item),
@@ -133,7 +135,7 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
                         });
                     }
                     let big = m.info.video.as_ref().is_some_and(|v| v.width >= UHD_WIDTH || v.height >= UHD_HEIGHT);
-                    if big && m.proxy.is_none() && matches!(m.media, MediaRef::File { .. }) {
+                    if big && m.current_proxy().is_none() && matches!(m.media, MediaRef::File { .. }) {
                         let dup = found.iter().any(|f| f.kind == "noProxy" && f.item == Some(root.0));
                         if !dup {
                             found.push(Finding {
