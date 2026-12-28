@@ -336,6 +336,11 @@ pub struct Triggers {
 }
 
 impl Triggers {
+    /// Forgets what `device` holds down (it was disconnected, its release will not come).
+    pub fn forget(&mut self, device: &str) {
+        self.down.retain(|(d, _)| d != device);
+    }
+
     /// The control `input` presses on `device`, if it is a press.
     pub fn press(&mut self, device: &str, input: &SurfaceInput) -> Option<ControlId> {
         let (control, high) = match input {
@@ -628,7 +633,12 @@ pub const PROFILES: &[BuiltinProfile] = &[
 ];
 
 fn profiles(_: &mut Session, _: &Value) -> Result<Value> {
-    let list: Vec<Value> = PROFILES.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true})).collect();
+    let embedded = crate::surface_builtin::all();
+    let list: Vec<Value> = PROFILES
+        .iter()
+        .map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true}))
+        .chain(embedded.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": false, "builtin": true})))
+        .collect();
     Ok(json!({"profiles": list}))
 }
 

@@ -136,8 +136,10 @@ class InstallTests(unittest.TestCase):
         result = self.install("--prefix", prefix)
         self.assertEqual(result.returncode, 0, result.stderr)
         entry = (prefix / "share/applications" / f"{APP_ID}.credits.desktop").read_text()
-        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" %f\n', entry)
+        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" --credits %f\n', entry)
         self.assertIn(f"TryExec={prefix}/bin/cfa4-qt\n", entry)
+        self.assertNotIn("NoDisplay", entry)
+        self.assertIn(f"Icon={APP_ID}.credits\n", entry)
         self.assertIn("MimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;", entry)
         if shutil.which("desktop-file-validate"):
             subprocess.run(["desktop-file-validate", str(prefix / "share/applications" / f"{APP_ID}.credits.desktop")], check=True)

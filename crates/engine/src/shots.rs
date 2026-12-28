@@ -11,7 +11,9 @@
 //! a marker with a duration is its own shot; a marker without one runs to the next selected
 //! marker, or to the end of the sequence. Shots are named after their marker (`Shot N` when it has
 //! no name); repeated names get ` (2)`, ` (3)`…. Nothing is changed in the sequence (no copy is
-//! made), so a batch is no undo step. At most [`MAX_SHOTS`] shots per run. The queue settings
+//! made), so a batch is no undo step. A marker's `shotRef` (`markers.add` / `markers.edit`, PS-2) goes
+//! with its shot into the result and into the queued item, so the rendered file can be traced back
+//! to the planned shot. At most [`MAX_SHOTS`] shots per run. The queue settings
 //! (`preset`, `settings`, `start`, `wait`, `loudnessLufs`) are those of `export.queue.add`;
 //! `exportPath` is the folder of the files.
 
@@ -30,6 +32,29 @@ pub const MAX_SHOTS: usize = 500;
 pub struct Shot {
     pub name: String,
     pub range: TimeRange,
+    /// The marker's shot reference, only when it is a well-formed UUID.
+    pub shot_ref: Option<String>,
+}
+
+/// `text` as a shot reference: a UUID in the 36-character hyphenated form, lower-cased.
+pub(crate) fn shot_ref_of(text: &str) -> Option<String> {
+    if text.len() != 36 {
+        return None;
+    }
+    uuid::Uuid::try_parse(text).ok().map(|u| u.hyphenated().to_string())
+}
+
+/// The `shotRef` of `p`: `None` when absent (leave as it is), `Some(None)` for `""` or `null`
+/// (clear it), an error when it is not a UUID.
+pub(crate) fn shot_ref_param(p: &Value, cmd: &str) -> Result<Option<Option<String>>> {
+    match p.get("shotRef") {
+        None => Ok(None),
+        Some(Value::Null) => Ok(Some(None)),
+        Some(Value::String(t)) if t.trim().is_empty() => Ok(Some(None)),
+        Some(v) => {
+            v.as_str().and_then(|t| shot_ref_of(t.trim())).map(|r| Some(Some(r))).ok_or_else(|| bad(cmd, "`shotRef` must be a UUID (8-4-4-4-12 hex digits)"))
+        }
+    }
 }
 
 /// The marker kind named by `kind` (case-insensitive); `None` for "all".
@@ -45,10 +70,10 @@ fn kind_of(cmd: &str, name: &str) -> Result<Option<MarkerKind>> {
     })
 }
 
-/// The shots of a list of markers `(start, duration, name)` in a sequence of length `end`. Pure and
+/// The shots of a list of markers `(start, duration, name, shot_ref)` in a sequence of length `end`. Pure and
 /// total: a marker outside `0..end` or an empty range is skipped, never an error or a panic.
-pub fn shots_from_markers(markers: &[(Tick, Tick, String)], end: Tick) -> Vec<Shot> {
-    let mut sorted: Vec<&(Tick, Tick, String)> = markers.iter().collect();
+pub fn shots_from_markers(markers: &[(Tick, Tick, String, Option<String>)], end: Tick) -> Vec<Shot> {
+    let mut sorted: Vec<&(Tick, Tick, String, Option<String>)> = markers.iter().collect();
     sorted.sort_by_key(|m| m.0);
     let mut out = Vec::new();
     for (i, m) in sorted.iter().enumerate() {
@@ -64,7 +89,8 @@ pub fn shots_from_markers(markers: &[(Tick, Tick, String)], end: Tick) -> Vec<Sh
             continue;
         }
         let name = if m.2.trim().is_empty() { format!("Shot {}", out.len() + 1) } else { m.2.trim().to_string() };
-        out.push(Shot { name, range: TimeRange::from_bounds(start, stop) });
+        let shot_ref = m.3.as_deref().and_then(shot_ref_of);
+        out.push(Shot { name, range: TimeRange::from_bounds(start, stop), shot_ref });
     }
     out
 }
@@ -78,7 +104,7 @@ fn explicit_shots(s: &Session, cmd: &str, list: &[Value], end: Tick) -> Result<V
             return Err(bad(cmd, format!("shots[{i}]: the range must lie inside the sequence and end after it starts")));
         }
         let name = str_p(v, "name").map(str::trim).filter(|n| !n.is_empty()).map(str::to_string).unwrap_or_else(|| format!("Shot {}", i + 1));
-        out.push(Shot { name, range: TimeRange::from_bounds(a, b) });
+        out.push(Shot { name, range: TimeRange::from_bounds(a, b), shot_ref: None });
     }
     Ok(out)
 }
@@ -92,8 +118,8 @@ fn batch(s: &mut Session, p: &Value) -> Result<Value> {
         Some(Value::Array(list)) => explicit_shots(s, CMD, list, end)?,
         Some(Value::Null) | None => {
             let kind = kind_of(CMD, str_p(p, "kind").unwrap_or("all"))?;
-            let markers: Vec<(Tick, Tick, String)> =
-                q.markers.iter().filter(|m| kind.is_none_or(|k| m.kind == k)).map(|m| (m.start, m.duration, m.name.clone())).collect();
+            let markers: Vec<_> =
+                q.markers.iter().filter(|m| kind.is_none_or(|k| m.kind == k)).map(|m| (m.start, m.duration, m.name.clone(), m.shot_ref.clone())).collect();
             shots_from_markers(&markers, end)
         }
         Some(_) => return Err(bad(CMD, "`shots` must be a list")),
@@ -128,6 +154,9 @@ fn batch(s: &mut Session, p: &Value) -> Result<Value> {
                 q[k] = v.clone();
             }
         }
+        if let Some(r) = &shot.shot_ref {
+            q["shotRef"] = json!(r);
+        }
         // the queue starts once, after the last shot is in it
         if start_now && i == last {
             q["start"] = json!(true);
@@ -137,7 +166,7 @@ fn batch(s: &mut Session, p: &Value) -> Result<Value> {
         }
         let r = s.execute("export.queue.add", q)?;
         let ids = r["added"].as_array().cloned().unwrap_or_default();
-        out_shots.push(json!({"name": label, "startTime": shot.range.start.0, "endTime": shot.range.end().0, "queued": ids}));
+        out_shots.push(json!({"name": label, "startTime": shot.range.start.0, "endTime": shot.range.end().0, "shotRef": shot.shot_ref, "queued": ids}));
         added.extend(ids);
     }
     Ok(json!({"shots": out_shots, "queued": added}))
@@ -164,8 +193,8 @@ mod tests {
         Tick::from_seconds_f64(x)
     }
 
-    fn m(start: f64, dur: f64, name: &str) -> (Tick, Tick, String) {
-        (s(start), s(dur), name.to_string())
+    fn m(start: f64, dur: f64, name: &str) -> (Tick, Tick, String, Option<String>) {
+        (s(start), s(dur), name.to_string(), None)
     }
 
     #[test]
@@ -183,7 +212,7 @@ mod tests {
         // "before" starts at -3 (clamped to 0) and ends at -2: empty, skipped; the one after the end is empty too
         assert_eq!(got, vec![("x", 1.0, 3.0), ("same", 5.0, 10.0), ("dup", 5.0, 10.0)]);
         assert!(shots_from_markers(&[], s(10.0)).is_empty());
-        assert!(shots_from_markers(&[(Tick(i64::MAX), Tick(i64::MAX), "x".into())], s(10.0)).is_empty());
+        assert!(shots_from_markers(&[(Tick(i64::MAX), Tick(i64::MAX), "x".into(), None)], s(10.0)).is_empty());
     }
 }
 
@@ -239,5 +268,48 @@ mod command_tests {
             s.execute("export.batchShots", p(json!([{"name": "a", "startSeconds": 0, "endSeconds": 0.5}, {"startSeconds": 0.5, "endSeconds": 1}]))).unwrap();
         assert_eq!(r["queued"].as_array().unwrap().len(), 2);
         assert_eq!(r["shots"][1]["name"], "Shot 2");
+    }
+
+    /// PS-2: the marker's `shotRef` survives undo / redo and a save, and travels with the batch
+    /// into the result and the queued item; a bad one is refused and changes nothing.
+    #[test]
+    fn a_shot_reference_goes_from_the_marker_to_the_queued_export() {
+        const REF: &str = "0198c2a4-7b1e-7c3a-9f10-1a2b3c4d5e6f";
+        let dir = std::env::temp_dir().join(format!("cfa4-shots-ref-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut s = Session::default();
+        s.execute("file.openDemoProject", json!({})).unwrap();
+        for bad in [json!("shot-7"), json!(REF.replace('-', "")), json!(7), json!(format!("{{{REF}}}"))] {
+            let before = s.project.clone();
+            assert!(s.execute("markers.add", json!({"time": 0, "shotRef": bad.clone()})).is_err(), "{bad}");
+            assert!(std::sync::Arc::ptr_eq(&before, &s.project), "{bad}");
+        }
+        let id = s.execute("markers.add", json!({"time": 0, "name": "A", "kind": "segmentation"})).unwrap()["marker"].as_u64().unwrap();
+        let of = |s: &Session| s.active_sequence().unwrap().markers.iter().find(|m| m.id.0 == id).unwrap().shot_ref.clone();
+        assert_eq!(of(&s), None);
+        s.execute("markers.edit", json!({"marker": id, "shotRef": REF.to_uppercase()})).unwrap();
+        assert_eq!(of(&s).as_deref(), Some(REF));
+        assert!(s.execute("markers.edit", json!({"marker": id, "shotRef": "nope"})).is_err());
+        // another edit leaves it, undo takes it away, redo brings it back
+        s.execute("markers.edit", json!({"marker": id, "name": "B"})).unwrap();
+        assert_eq!(of(&s).as_deref(), Some(REF));
+        s.execute("edit.undo", json!({})).unwrap();
+        s.execute("edit.undo", json!({})).unwrap();
+        assert_eq!(of(&s), None);
+        s.execute("edit.redo", json!({})).unwrap();
+        s.execute("edit.redo", json!({})).unwrap();
+        assert_eq!(of(&s).as_deref(), Some(REF));
+        let saved = serde_json::to_string(s.active_sequence().unwrap()).unwrap();
+        let loaded: cfa4_project::Sequence = serde_json::from_str(&saved).unwrap();
+        assert!(loaded.markers.iter().any(|m| m.shot_ref.as_deref() == Some(REF)));
+        let r = s.execute("export.batchShots", json!({"kind": "segmentation", "exportPath": dir.to_string_lossy(), "format": "wav"})).unwrap();
+        let shot = r["shots"].as_array().unwrap().iter().find(|x| x["name"] == "B").unwrap();
+        assert_eq!(shot["shotRef"], REF);
+        let items = queue(&mut s);
+        let item = items.iter().find(|i| i["id"] == shot["queued"][0]).unwrap();
+        assert_eq!(item["shotRef"], REF);
+        s.execute("markers.edit", json!({"marker": id, "shotRef": ""})).unwrap();
+        assert_eq!(of(&s), None);
+        assert!(s.execute("export.queue.add", json!({"shotRef": "nope", "format": "wav", "path": dir.to_string_lossy()})).is_err());
     }
 }

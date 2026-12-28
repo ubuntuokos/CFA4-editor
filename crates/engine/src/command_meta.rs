@@ -32,6 +32,8 @@ pub struct CommandMeta {
 pub const DESTRUCTIVE: &[&str] = &[
     "captions.delete",
     "captions.deleteTrack",
+    "devices.camera.profile.remove",
+    "devices.camera.profile.save",
     "edit.clear",
     "edit.deleteShortClips",
     "effects.remove",
@@ -47,6 +49,7 @@ pub const DESTRUCTIVE: &[&str] = &[
     "mixer.deleteSubmix",
     "presets.delete",
     "project.delete",
+    "tack.remove",
 ];
 
 /// State-changing commands that are safe to run twice (setting a value, not toggling or appending).

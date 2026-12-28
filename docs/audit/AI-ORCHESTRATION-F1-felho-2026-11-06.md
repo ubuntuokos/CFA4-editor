@@ -1,7 +1,7 @@
 # CFA4-DEV-AI-ORCHESTRATION-001 – F1 felhős kompatibilitási felmérés (AC-01a)
 
 **Dátum:** 2026-11-06. **Issue:** [#336](https://github.com/ubuntuokos/CinemaFundArchitecture4/issues/336).
-**Alap:** [FINAL 1.2](../development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)
+**Alap:** [FINAL 1.2](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)
 (D-C1–D-C5), [F0 v3](AI-ORCHESTRATION-F0-v3-2026-11-06.md).
 **Engedély:** a tulajdonos 2026-11-06-án a „folytasd” utasítással indította; a munkamenet ezt az F1
 felhős részének engedélyeként értelmezte. Hatókör: **csak olvasás és mérés** az R1 rétegben.

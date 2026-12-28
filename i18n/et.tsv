@@ -129,6 +129,7 @@
 	Continuous Bezier	Pidev Bezier
 	Copy Paste Includes Sequence Markers	Kopeerimine ja kleepimine hõlmab jada markereid
 	Create Captions from Transcript…	Loo pealdised transkriptsioonist…
+	Create Captions from Narration	Loo subtiitrid jutustusest
 	Create Multi-Camera Source Sequence…	Loo mitme kaameraga lähtejada…
 	Create Proxies…	Loo asendusfailid…
 	Crossfade	Ristsulandus
@@ -1181,6 +1182,8 @@
 	Color Management · {n} item	Värvihaldus · {n} üksus
 	Color Management · {n} items	Värvihaldus · {n} üksust
 	Media colour space (from file metadata): {detected}	Meedia värviruum (faili metaandmetest): {detected}
+	Camera metadata ({source}) suggests: {space}	Kaamera metaandmed ({source}) soovitavad: {space}
+	Use suggested colour space	Kasuta soovitatud värviruumi
 	Override media colour space:	Alista meedia värviruum:
 	Decode Auro-3D height channels	Dekodeeri Auro-3D kõrguskanalid
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Väljas: fail esitab oma kanalid nagu ilma Auro-3D dekoodrita.
@@ -4352,6 +4355,8 @@ export.summary	Low	madal
 	No preview	Eelvaade puudub
 	Placing…	Paigutamine…
 	Placed {n} pages on the timeline.	Ajaskaalale paigutati lehti: {n}.
+	Select Entire Credits	Vali kõik tiitrid
+	Showing the credits selected on the timeline.	Kuvatakse ajaskaalal valitud tiitrid.
 	Credits Page Picture	Tiitrilehe pilt
 	Preview Credits	Tiitrite eelvaade
 	Credits Styles	Tiitrite stiilid
@@ -5300,6 +5305,8 @@ export.summary	Low	madal
 	Chapter menu	Peatükkide menüü
 	DVD subtitles	DVD subtiitrid
 	Subtitle language (en)	Subtiitrite keel (en)
+	Blu-ray subtitles	Blu-ray subtiitrid
+	Subtitle language (eng)	Subtiitrite keel (eng)
 	System	Süsteem
 	Locations	Asukohad
 	External Programs	Välised programmid
@@ -6512,6 +6519,7 @@ export.summary	Low	madal
 	Object	Objekt
 	Pause	Peata
 	Resume	Jätka
+	This job cannot be paused.	Seda tööd ei saa peatada.
 	Skill	Oskus
 	Step	Samm
 	Apply this edit plan?	Kas rakendada see montaažiplaan?
@@ -6663,6 +6671,7 @@ export.summary	Low	madal
 	{count} variants made	Loodud {count} varianti
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täida vähemalt üks rida: konks, tegevusele kutse, jutustaja, keel või kuvasuhe
 	Quick Clip Variants	Kiirklipi variandid
+	UI Font Size	Kasutajaliidese fondi suurus
 	Not recommended on this machine.	Selles arvutis ei soovitata.
 	Preparation needed.	Vajalik on ettevalmistus.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare’i moodul on laaditud, kuid kaartidevaheline kopeerimine pole kontrollitud: käivita juhendi kopeerimistest.
@@ -6699,7 +6708,6 @@ export.summary	Low	madal
 	A subclip is inserted whole. Open its master clip to pick words.	Alamklipp lisatakse tervikuna. Sõnade valimiseks avage selle põhiklipp.
 	Transcribe clip	Transkribeeri klipp
 	Open a clip in the Source monitor to see its transcript.	Transkriptsiooni nägemiseks avage klipp allikamonitoris.
-	UI Font Size	Kasutajaliidese fondi suurus
 	Copy Keyframes	Kopeeri võtmekaadrid
 	Paste Keyframes	Kleebi võtmekaadrid
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Imporditud: {imported}, vahele jäetud: {skipped} (juba olemas), tagasi lükatud: {failed}
@@ -6715,6 +6723,314 @@ export.summary	Low	madal
 	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
 	Tracking {done}/{total}	Jälgimine {done}/{total}
 	Plane applied	Tasapind rakendatud
+	External source: {summary}	Väline allikas: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versioon {revision}, {file}
+	{provider}, revision {revision}	{provider}, versioon {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Sõna-sõnalt
+	Pop	Hüpe
+	No reveal	Ilma avaldamiseta
+	Yellow badge	Kollane silt
+	White bubble	Valge mull
+	Outlined text	Kontuuriga tekst
+	In the center	Keskel
+	Near the top	Ülaosas
+	Near the bottom	Allosas
+	Reveals and Stickers	Avaldused ja kleebised
+	Start on the beat	Alusta löögil
+	Reveal Texts	Ava tekstid
+	Sticker text, e.g. NEW!	Kleebise tekst, nt UUS!
+	Add Sticker	Lisa kleebis
+	{count} texts revealed	Avatud tekste: {count}
+	Quick Clip Reveal	Kiirklipi avaldus
+	Quick Clip Sticker	Kiirklipi kleebis
+	Render previews automatically when idle	Renderda eelvaated automaatselt jõudeolekus
+	Idle time before automatic rendering	Jõudeoleku aeg enne automaatset renderdamist
+	Disk limit for automatic previews	Automaatsete eelvaadete kettapiirang
+	live data	reaalajas andmed
+	Data Source…	Andmeallikas…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täida valitud graafikakirje omadused CSV- või JSON-failist
+	Data row	Andmerida
+	Data files (*.csv *.json)	Andmefailid (*.csv *.json)
+	Data Source	Andmeallikas
+	A change of the file also changes the picture on air	Faili muutmine muudab ka eetris olevat pilti
+	Data file	Andmefail
+	Only a graphic made from a template can take data.	Andmeid saab vastu võtta ainult mallist tehtud graafika.
+	Bind Graphic Data	Seo andmed graafikaga
+	Read Graphic Data	Loe graafika andmeid
+	Review Notes	Ülevaatuse märkmed
+	Add Review Note	Lisa ülevaatuse märge
+	List Review Notes	Loetle ülevaatuse märkmed
+	Remove Review Note	Eemalda ülevaatuse märge
+	Write a note for this range…	Kirjuta märge selle vahemiku kohta…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ülevaatuse märkmeid pole. Märge kuulub sisse-/väljapunkti vahemiku või taasesituspea juures oleva kaadri juurde.
+	Review notes are not saved with the project.	Ülevaatuse märkmeid ei salvestata koos projektiga.
+	{note} (changed since the note was made)	{note} (muudetud pärast märkme loomist)
+	A file name cannot be used. Rename the file and try again.	Failinime ei saa kasutada. Nimeta fail ümber ja proovi uuesti.
+	A file or folder was not accepted. See the details.	Faili või kausta ei aktsepteeritud. Vaata üksikasju.
+	A limit was exceeded or something required is missing. See the details.	Piir ületati või midagi vajalikku puudub. Vaata üksikasju.
+	A source file changed during the run. Nothing was written.	Lähtefail muutus käitamise ajal. Midagi ei kirjutatud.
+	Add at least one input file.	Lisa vähemalt üks sisendfail.
+	Audio peaks	Helitipud
+	Black level limit	Musta taseme piir
+	CFA4's own FFmpeg	CFA4 oma FFmpeg
+	Canceled	Tühistatud
+	Check Installation	Kontrolli paigaldust
+	Check the content	Sisu kontroll
+	Choose a work folder.	Vali töökaust.
+	Choose an output file name.	Vali väljundfaili nimi.
+	Contact sheet file name	Kontaktilehe fail
+	Cut sensitivity	Lõikamise tundlikkus
+	Cut tolerance (s)	Lõikamise tolerants (s)
+	Deep analysis	Lisamõõtmised
+	Delivery Check	Üleandmiskontroll
+	Detect Black Borders	Mustade servade tuvastamine
+	EDL file name	EDL-fail
+	Elapsed	Möödunud aeg
+	Export ProRes	Ekspordi ProRes-vormingus
+	FFmpeg license	FFmpegi litsents
+	FFmpeg or ffprobe was not found.	FFmpegi või ffprobe'i ei leitud.
+	FFmpeg version	FFmpegi versioon
+	Find Scenes	Stseenide tuvastamine
+	Find beats	Tuvasta taktilöögid
+	Follow the center of motion	Jälgi liikumist
+	Frame-accurate cut	Kaadritäpne lõikus
+	Highlight ratio	Esiletõstetud kohtade osakaal
+	Ink-saving colors	Tinti säästvad värvid
+	Input files:	Sisendfailid:
+	Job Monitor	Tööde jälgija
+	Keep the edit list	Säilita lõikeloend
+	Largest file (MB)	Suurim maht (MB)
+	List only	Ainult loend
+	Longest duration (s)	Pikim kestus (s)
+	Longest scene (s)	Pikim stseen (s)
+	Loudness range (LU)	Valjuse vahemik (LU)
+	Margin (s)	Varu (s)
+	Measure only	Ainult mõõtmine
+	Media Operations	Meediatoimingud
+	Media inspection tool (ffprobe)	Meedia kontrollimise tööriist (ffprobe)
+	Minimum confidence	Vähim kindlus
+	Most cuts	Lõigete suurim arv
+	Normalize Loudness	Valjuse korrigeerimine
+	Operation	Toiming
+	Operation:	Toiming:
+	Output file name:	Väljundfaili nimi:
+	Platform	Platvorm
+	Probe	Meedia teave
+	Python version	Pythoni versioon
+	Quarterly review of the skill version	Meediatööriistade versiooni kvartaalne ülevaatus
+	Rank by	Järjesta
+	Refused	Tagasi lükatud
+	Round to (pixels)	Ümarda (pikslitele)
+	Run	Käivita
+	Sample rate (Hz)	Diskreetimissagedus (Hz)
+	Sampled	Valimina
+	Samples	Valimid
+	Seconds to examine	Skannitavad sekundid
+	Segments (START-END, …)	Lõigud (ALGUS-LÕPP, …)
+	Sheet width (pixels)	Laius (px)
+	Shortest piece to keep (s)	Lühim säilitatav lõik (s)
+	Shortest scene (s)	Lühim stseen (s)
+	Shortest silence (s)	Lühim vaikus (s)
+	Shots	Võtted
+	Silence threshold (dB)	Vaikuse lävi (dB)
+	Skill folder	Meediatööriistade kaust
+	Skill scripts	Meediatööriistade skriptid
+	Skill version	Meediatööriistade versioon
+	Skip the loudness check	Jäta valjuse kontroll vahele
+	Speech	Kõne
+	Speech aware	Kõnet arvestav
+	Target duration (s)	Siht pikkus (s)
+	Target loudness (LUFS)	Sihtvaljus (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Tööriista vastust ei saanud lugeda või väljundfail puudub.
+	The installation has a problem.	Paigaldusel on probleem.
+	The installation is ready.	Paigaldus on valmis.
+	The list of operations is not available yet.	Toimingute loend ei ole veel saadaval.
+	The operation did not complete.	Toiming ei lõppenud.
+	The operation failed. The source files are unchanged.	Toiming ebaõnnestus. Lähtefailid on muutmata.
+	The operation took too long and was stopped.	Toiming kestis liiga kaua ja peatati.
+	The operation used too much memory and was stopped.	Toiming kasutas liiga palju mälu ja peatati.
+	The operation was canceled. No output file was written.	Toiming tühistati. Väljundfaili ei kirjutatud.
+	The operation “{op}” has no setting “{key}”.	Toimingul „{op}” ei ole sätet „{key}”.
+	The operation “{op}” is not available.	Toiming „{op}” ei ole saadaval.
+	The request could not be read.	Päringut ei saanud lugeda.
+	The result did not pass the check. See the details.	Tulemus ei läbinud kontrolli. Vaata üksikasju.
+	The setting “{key}” of “{op}” has an invalid value.	Toimingu „{op}” sättel „{key}” on kehtetu väärtus.
+	Tiles (columns x rows)	Ruudud (veerud x read)
+	Time map file name	Ajakaardi fail
+	True peak limit (dBTP)	Tegeliku tipu piir (dBTP)
+	Variable frame rate guard	Muutuva kaadrisageduse kaitse
+	Waiting	Ootab
+	Work folder:	Töökaust:
+	“{value}” is not a valid number for “{name}”.	„{value}” ei ole sätte „{name}” jaoks kehtiv arv.
+	Click Lock: hold the button still to drag without holding it	Click Lock: hoidke nuppu paigal, et lohistada seda all hoidmata
+	Click Lock: click to drop, Esc to cancel	Click Lock: paigutamiseks klõpsake, tühistamiseks Esc
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Kaadri viide…
+	Shot Reference	Kaadri viide
+	Shot UUID (empty removes the reference):	Kaadri UUID (tühi väli eemaldab viite):
+	Touch screen: detected	Puuteekraan: tuvastatud
+	Touch screen: not detected	Puuteekraan: ei tuvastatud
+	Touchpad gestures: detected	Puuteplaadi liigutused: tuvastatud
+	Touchpad gestures: not detected	Puuteplaadi liigutused: ei tuvastatud
+	Analyze the motion of this clip now; click again to stop	Analüüsi selle klipi liikumist nüüd; peatamiseks klõpsa uuesti
+	Analyzing {done}/{total}	Analüüsimine {done}/{total}
+	Analysis stopped	Analüüs peatatud
+	Cached analyses: {files} ({size})	Vahemälus olevad analüüsid: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: jälgib ainult pildi nihet. Kiireim, vähim artefakte.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: parandab ka kallet ja suumi triivi.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: parandab kaamera pööret tervikuna. Sobib enamikule käsitsi võtetest.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: painutab pilti, et eemaldada ka parallaksi värin. Aeglaseim; vajab pikki, jälgitavaid kaadreid.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Vastab
+	Warns	Hoiatab
+	Profile…	Profiil…
+	Look at, copy or change the limits of this profile	Vaata, kopeeri või muuda selle profiili piirväärtusi
+	Quality Check Profile	Kvaliteedikontrolli profiil
+	Mandatory	Kohustuslik
+	Optional	Valikuline
+	Ignore	Eira
+	Forbid	Keela
+	Require	Nõua
+	Warn	Hoiata
+	Name (id)	Nimi (id)
+	Human review	Inimese ülevaatus
+	Containers allowed	Lubatud konteinerid
+	Video codecs	Videokoodekid
+	Bit depth	Bitisügavus
+	Chroma subsampling	Värvi alamdiskreetimine (chroma)
+	Alpha channel	Alfakanal
+	Audio codecs	Helikoodekid
+	True peak at most (dBTP)	Tegelik tipp kõige rohkem (dBTP)
+	Programme loudness (LUFS)	Programmi valjus (LUFS)
+	A file with decode errors always fails.	Dekodeerimisvigadega fail kukub alati läbi.
+	Frame count may differ by	Kaadrite arv võib erineda kõige rohkem
+	Duration may differ by (ms)	Kestus võib erineda kõige rohkem (ms)
+	Audio and picture end apart by (ms)	Heli ja pildi lõpp võivad erineda kõige rohkem (ms)
+	Streams the plan does not expect	Vood, mida plaan ei oota
+	Discard Changes	Loobu muudatustest
+	Saved.	Salvestatud.
+	Web delivery	Veebis edastamine
+	Broadcast (EBU R 128)	Ringhääling (EBU R 128)
+	Archive: FFV1 in Matroska	Arhiiv: FFV1 Matroskas
+	Archive: ProRes in QuickTime	Arhiiv: ProRes QuickTime'is
+	Mezzanine	Vaheformaat (mezzanine)
+	Blank (basic checks only)	Tühi (ainult põhikontrollid)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Voogedastuse ja allalaadimise failid: valjus, tipud, pilt ja puhas dekodeerimine.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Ringhäälingu üleandmine EBU R 128 järgi: -23 LUFS, tegelik tipp, kaadritäpne pikkus.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Kadudeta arhiiv: FFV1 Matroskas, vähemalt 10 bitti, PCM-heli vähemalt 24 bitti.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arhiiv või master: ProRes 422 HQ või 4444 QuickTime'is, PCM-heli.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Töökoopia sammude vahel: ProRes või DNxHR, PCM-heli, inimese ülevaatus pole kohustuslik.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Ainult avab, dekodeerib ja loendab kaadreid: lähtepunkt oma piirväärtustele.
+	from	alates
+	to	kuni
+	Built-in	Sisseehitatud
+	Requirement	Nõue
+	Passes from	Vastab alates
+	Passes to	Vastab kuni
+	Warns outside	Hoiatab väljaspool
+	Container and video	Konteiner ja video
+	Checks	Kontrollid
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	See on sisseehitatud profiil. Anna sellele oma nimi ja salvesta see: koopiat võid vabalt muuta.
+	Your own profile. Saving it raises its version.	Oma profiil. Salvestamine tõstab selle versiooni.
+	Save as My Profile	Salvesta minu profiilina
+	Needed	Kohustuslik täita
+	Not a valid value	Kehtetu väärtus
+	Needed when a warning band is set	Kohustuslik, kui hoiatusvahemik on määratud
+	Needed when a warning list is set	Kohustuslik, kui hoiatusloend on määratud
+	Some values are not valid; they are marked next to the field.	Mõned väärtused on kehtetud; need on välja kõrval märgitud.
+	Unknown	Teadmata
+	LUT Information	LUT-i teave
+	Input Color Space	Sisendi värviruum
+	Output Color Space	Väljundi värviruum
+	LUT Type	LUT-i tüüp
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT eeldab {lut}, kuid klipi signaal on {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Topelt log-teisendus: klipp on juba dekodeeritud vormingust {space}.
+	Halation	Halatsioon
+	Dither 8-bit output	8-bitise väljundi ditherdamine
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Vähendab triibutust sujuvates üleminekutes; 10-bitist ja HDR-väljundit ei mõjuta
+	Monitor Assist	Monitori abivaated
+	Monitoring LUT	Jälgimise LUT
+	False Color	Valevärvid
+	Zebra Stripes	Sebratriibud
+	Gamut and Clipping Warning	Värviulatuse ja kärpimise hoiatus
+	Assist Levels…	Abivaadete tasemed…
+	SDR levels (IRE)	SDR-tasemed (IRE)
+	HDR levels (cd/m²)	HDR-tasemed (cd/m²)
+	False color level {n}	Valevärvi tase {n}
+	Zebra low	Alumine sebra
+	Zebra high	Ülemine sebra
+	The levels must ascend.	Tasemed peavad olema kasvavas järjekorras.
+	The monitoring LUT is no longer in the project.	Jälgimise LUT pole enam projektis.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Tuuma tuvastatud
+	Kernel driver	Tuuma draiver
+	Reported by the hardware, not measured.	Riistvara teatatud, mõõtmata.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Krüpteeritud Interop-kompositsioonil on subtiitrid krüpteerimata, sest Interopi subtiitreid ei saa krüpteerida (ISDCF Doc 14)
+	Note on Picture	Märkus pildile
+	Click or drag on the Program monitor	Klõpsake või lohistage programmimonitoril
+	Write a note for this spot…	Kirjutage märkus selle koha kohta…
+	Save Grade as LUT…	Salvesta värvikorrektsioon LUT-ina…
+	Identity HaldCLUT…	Neutraalne HaldCLUT…
+	Import CDL…	Impordi CDL…
+	Export CDL…	Ekspordi CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Salvesta klipi värviefektid .cube- või .clf-LUT-ina
+	LUT size	LUT-i suurus
+	not a per-pixel color effect	ei ole pikslipõhine värviefekt
+	masked effect	maskiga efekt
+	keyframed: current frame value used	võtmekaadritega: kasutati praeguse kaadri väärtust
+	HSL Denoise	HSL-i müraeemaldus
+	HSL Blur	HSL-i hägustus
+	HSL Show Mask	HSL-i maski kuvamine
+	{path}: grade saved as LUT	{path}: korrektsioon salvestati LUT-ina
+	Not in the LUT: {effect} ({reason})	Pole LUT-is: {effect} ({reason})
+	ASC CDL correction	ASC CDL korrektsioon
+	LUT Library	LUT-ide kogu
+	User LUT folder	Kasutaja LUT-ide kaust
+	Validate…	Valideeri…
+	3D Asset Check	3D-vara kontroll
+	Skeleton:	Skelett:
+	Check results:	Kontrolli tulemused:
+	Save Report…	Salvesta aruanne…
+	Not verifiable	Ei saa kontrollida
+	Check error	Kontrolli viga
+	The report was saved.	Aruanne salvestati.
+	Bank {bank} of {banks}	Pank {bank} / {banks}
+	This codec cannot go into the chosen container.	Seda koodekit ei saa valitud konteinerisse panna.
+	This container is not supported for copying.	Seda konteinerit ei toetata kopeerimiseks.
+	This cut point cannot be copied without re-encoding.	Seda lõikepunkti ei saa ilma ümberkodeerimiseta kopeerida.
+	The settings do not match the source.	Seaded ei vasta allikale.
+	The source has invalid timestamps.	Allika ajatemplid on kehtetud.
+	This stream format cannot be copied unchanged.	Seda voovormingut ei saa muutmata kujul kopeerida.
+	A bit-exact copy would need a change to the stream data.	Bititäpne koopia nõuaks voo andmete muutmist.
+	This change is not allowed in this copy mode.	See muudatus pole selles kopeerimisrežiimis lubatud.
+	The bit-exact copy failed its check.	Bititäpne koopia ei läbinud kontrolli.
+	The compatible copy failed its check.	Ühilduv koopia ei läbinud kontrolli.
+	The source file changed during the copy.	Lähtefail muutus kopeerimise ajal.
+	Reading or writing the file failed.	Faili lugemine või kirjutamine ebaõnnestus.
+	Copy cancelled.	Kopeerimine tühistati.
+	The output file could not be written safely.	Väljundfaili ei õnnestunud turvaliselt kirjutada.
+	HFR Timecode	HFR-ajakood
+	HFR Timecode…	HFR-ajakood…
+	Frame count:	Kaadrite arv:
+	Codeword:	Koodisõna:
+	TLX Inspector	TLX-inspektor
+	TLX Inspector…	TLX-inspektor…
+	Inspect	Kontrolli
+	Items:	Üksused:
+	Profiles:	Profiilid:
+	MCA / MGA Labels	MCA / MGA Sildid
+	MCA / MGA Labels…	MCA / MGA Sildid…
+	Labels:	Sildid:
+	ST 2046-1 Safe Areas	ST 2046-1 Ohutud alad
+	Safe Area Preset:	Ohutu ala eelseadistus:
+	3-D Camera	3D-kaamera
+	Field of View	Vaatevälja
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kaamera: järgib kaamera tegelikku 3D-trajektoori, nii et sügavusega ja liikuva kaameraga kaadrid jäävad loomulikuks. Vajab kaamerat, mis tõesti liigub; muidu kasutatakse Subspace Warpi.
+	List Cameras	Kuva kaamerad
+	Get Camera	Hangi kaamera
+	Set Camera	Sea kaamera
+	Delete Camera	Kustuta kaamera
 	Use embedded ICC color profiles in still images	Kasuta fotodes manustatud ICC värviprofiile
 	ICC profile: {profile}	ICC-profiil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiil: rikutud või toetamata, kuvatakse sRGB-na

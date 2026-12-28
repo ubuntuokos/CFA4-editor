@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import TR, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
 CHECK_DELAY_MS = 300
@@ -191,11 +192,11 @@ class ExprPanel(QDialog):
         self.diagnostics = QListWidget()
         self.diagnostics.setObjectName("expr.diagnostics")
         self.diagnostics.itemActivated.connect(self._goto_diagnostic)
-        self.diagnostics.setMaximumHeight(70)
+        self.diagnostics.setMaximumHeight(scale.px(70))
         right.addWidget(self.diagnostics)
         self.info = QListWidget()
         self.info.setObjectName("expr.info")
-        self.info.setMaximumHeight(90)
+        self.info.setMaximumHeight(scale.px(90))
         right.addWidget(self.info)
         self.approval = QLabel("")
         self.approval.setObjectName("expr.approval")

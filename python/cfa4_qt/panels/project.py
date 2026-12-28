@@ -16,12 +16,14 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Any, ClassVar
+from collections.abc import Callable, Sequence
+from typing import Any, ClassVar, cast
 
 from PySide6.QtCore import (
     QEvent,
     QMimeData,
     QModelIndex,
+    QPersistentModelIndex,
     QPoint,
     QPointF,
     QRect,
@@ -78,6 +80,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..design import content
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from .media_browser import FILES_MIME, dropped_files
@@ -309,7 +312,7 @@ class _Drops:
 
     def _ours(self, e: Any) -> bool:
         m = e.mimeData()
-        return m.hasFormat(ITEM_MIME) or m.hasFormat(BIN_MIME)
+        return bool(m.hasFormat(ITEM_MIME) or m.hasFormat(BIN_MIME))
 
     def _target_bin(self, e: Any) -> int | None:
         raise NotImplementedError
@@ -397,7 +400,7 @@ class NewItemButton(QToolButton):
             p.end()
 
 
-def project_row_parts(view: QAbstractItemView, prefix: str, rows: list[tuple[Any, Any, Any, int]]) -> list[tuple[str, QRectF, str]]:
+def project_row_parts(view: QTreeWidget | QListWidget, prefix: str, rows: list[tuple[Any, Any, Any, int]]) -> list[tuple[str, QRectF, str]]:
     """egui's ids for a Project view's rows in view: ``<prefix>.bin.<id>`` (with ``.toggle``, its
     expand arrow, in the List view) and ``<prefix>.item.<id>``. ``rows``: (model item, bin id, item
     id, depth) of each row."""
@@ -446,6 +449,8 @@ def empty_part(view: QAbstractItemView, prefix: str) -> list[tuple[str, QRectF, 
 class ProjectTree(QTreeWidget, _Drops):
     """The List view."""
 
+    part_prefix = "project"  # the bin view sets its own (egui's ids for its rows)
+    column_keys: Sequence[str] = ()  # the shown metadata columns, set by the bin view
     files_dropped = Signal(list)  # paths dragged from the Media Browser or a file manager
     moved = Signal(list, object)  # (item and bin ids, target bin or None for the shown bin)
     empty_double_clicked = Signal()
@@ -483,7 +488,7 @@ class ProjectTree(QTreeWidget, _Drops):
                     out.append((f"{prefix}.list.header.{key}", QRectF(r), key))
         return out
 
-    def mimeData(self, items: list[QTreeWidgetItem]) -> QMimeData:
+    def mimeData(self, items: Sequence[QTreeWidgetItem]) -> QMimeData:
         return drag_mime(
             [i.data(0, ITEM_ROLE) for i in items if i.data(0, ITEM_ROLE) is not None],
             [i.data(0, BIN_ROLE) for i in items if i.data(0, BIN_ROLE) is not None],
@@ -514,6 +519,7 @@ class ProjectTree(QTreeWidget, _Drops):
 class IconList(QListWidget, _Drops):
     """The Icon view: cards in a wrapping grid."""
 
+    part_prefix = "project"  # the bin view sets its own (egui's ids for its rows)
     files_dropped = Signal(list)
     moved = Signal(list, object)
     empty_double_clicked = Signal()
@@ -539,7 +545,7 @@ class IconList(QListWidget, _Drops):
         super().__init__(parent)
         self.setMouseTracking(True)
 
-    def mimeData(self, items: list[QListWidgetItem]) -> QMimeData:
+    def mimeData(self, items: Sequence[QListWidgetItem]) -> QMimeData:
         return drag_mime(
             [i.data(ITEM_ROLE) for i in items if i.data(ITEM_ROLE) is not None],
             [i.data(BIN_ROLE) for i in items if i.data(BIN_ROLE) is not None],
@@ -569,7 +575,7 @@ class IconList(QListWidget, _Drops):
         pos = e.position().toPoint()
         it = self.itemAt(pos)
         row = it.data(ROW_ROLE) if it is not None else None
-        if not isinstance(row, dict) or row.get("item") is None:
+        if it is None or not isinstance(row, dict) or row.get("item") is None:
             self.hovered.emit(None, 0)
             return
         rect = self.visualItemRect(it)
@@ -657,7 +663,7 @@ class CardDelegate(QStyledItemDelegate):
         super().__init__(view)
         self.view = view
 
-    def sizeHint(self, _option: QStyleOptionViewItem, _index: QModelIndex) -> QSize:
+    def sizeHint(self, _option: QStyleOptionViewItem, _index: QModelIndex | QPersistentModelIndex) -> QSize:
         s = self.view.icon_size
         return QSize(s + 20, round(s * 9 / 16) + 34)
 
@@ -665,11 +671,11 @@ class CardDelegate(QStyledItemDelegate):
         s = self.view.icon_size
         return QRectF(r.left() + 10, r.top() + 6, s, s * 9 / 16)
 
-    def updateEditorGeometry(self, editor: QWidget, option: QStyleOptionViewItem, _index: QModelIndex) -> None:
+    def updateEditorGeometry(self, editor: QWidget, option: QStyleOptionViewItem, _index: QModelIndex | QPersistentModelIndex) -> None:
         th = self._thumb_rect(option.rect)
         editor.setGeometry(QRect(int(th.left()), int(th.bottom()) + 2, int(th.width()), 20))
 
-    def paint(self, p: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
+    def paint(self, p: QPainter, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         row = index.data(ROW_ROLE)
         if not isinstance(row, dict):
             return
@@ -746,7 +752,7 @@ class FreeformCanvas(QWidget):
             v = c.get(k)
             if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) or abs(v) > 100_000:
                 return False
-        return c["size"] > 0
+        return bool(c["size"] > 0)
 
     def _opt(self, key: str, default: Any) -> Any:
         v = self.opts.get(key)
@@ -789,7 +795,7 @@ class FreeformCanvas(QWidget):
     def card_at(self, pos: QPointF) -> dict[str, Any] | None:
         for c in reversed(self._order()):
             if self.card_rect(c, self._off(c)).contains(pos):
-                return c
+                return cast(dict[str, Any], c)
         return None
 
     def _off(self, c: dict[str, Any]) -> QPointF:
@@ -1042,6 +1048,41 @@ class FreeformCanvas(QWidget):
         self.update()
 
 
+def _parse_external_list(result: Any) -> dict[int, tuple[str, list[dict[str, Any]]]]:
+    """Parse external.list reply into {item_id: (item_name, [record, ...])}."""
+    out: dict[int, tuple[str, list[dict[str, Any]]]] = {}
+    items = result.get("items") if isinstance(result, dict) else None
+    for entry in items if isinstance(items, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        item_id = entry.get("item")
+        if not isinstance(item_id, int) or isinstance(item_id, bool):
+            continue
+        recs: list[dict[str, Any]] = []
+        for r in entry.get("records") or []:
+            rec = r.get("record") if isinstance(r, dict) else None
+            if isinstance(rec, dict):
+                recs.append(rec)
+        if recs:
+            out[item_id] = (str(entry.get("name") or ""), recs)
+    return out
+
+
+def _format_external_record(rec: dict[str, Any]) -> str:
+    """Format one ExternalRecord (provider, revision, file name) for the Project panel."""
+    provider = str(rec.get("provider") or "")
+    revision = str(rec.get("revision") or 1)
+    raw = rec.get("retrieval")
+    retrieval: dict[str, Any] = raw if isinstance(raw, dict) else {}
+    fields_raw = rec.get("fields")
+    fields: dict[str, Any] = fields_raw if isinstance(fields_raw, dict) else {}
+    file_raw = str(retrieval.get("file_name") or fields.get("file_name") or "")
+    file_name = Path(file_raw).name if file_raw else ""
+    if file_name:
+        return fmt("{provider}, revision {revision}, {file}", provider=provider, revision=revision, file=file_name)
+    return fmt("{provider}, revision {revision}", provider=provider, revision=revision)
+
+
 class PreviewArea(QWidget):
     """The selected item's poster frame and its properties (egui's ``preview_area``)."""
 
@@ -1049,7 +1090,7 @@ class PreviewArea(QWidget):
         super().__init__(view)
         self.view = view
         self.row: dict[str, Any] | None = None
-        self.setFixedHeight(92)
+        self.setFixedHeight(scale.px(92))
 
     def paintEvent(self, _e: Any) -> None:
         p = QPainter(self)
@@ -1068,13 +1109,19 @@ class PreviewArea(QWidget):
             scale = min(th.width() / max(1, img.width()), th.height() / max(1, img.height()))
             w, h = img.width() * scale, img.height() * scale
             p.drawImage(QRectF(th.center().x() - w / 2, th.center().y() - h / 2, w, h), img)
-        cells = row.get("cells") if isinstance(row.get("cells"), dict) else {}
+        cells: dict[str, Any] = v if isinstance(v := row.get("cells"), dict) else {}
         video = f", {cells.get('Video Info')}" if row.get("hasVideo") and cells.get("Video Info") else ""
+        item_id = row.get("item")
+        ext_summary = (
+            self.view.panel.external_summary_for(item_id)
+            if isinstance(item_id, int) and not isinstance(item_id, bool)
+            else ""
+        )
         lines = [
             str(row.get("name") or ""),
             f"{tr(str(row.get('type') or ''))}{video}",
             ", ".join(str(x) for x in (cells.get("Media Duration"), cells.get("Frame Rate")) if x),
-            str(cells.get("Audio Info") or ""),
+            fmt("External source: {summary}", summary=ext_summary) if ext_summary else str(cells.get("Audio Info") or ""),
             fmt("Video Usage: {vu}  Audio Usage: {au}", vu=row.get("videoUsage", 0), au=row.get("audioUsage", 0)),
         ]
         y = 6.0
@@ -1114,7 +1161,7 @@ class BinView(QWidget):
         self.setObjectName(f"{prefix}.view")
 
         head = QHBoxLayout()
-        head.setContentsMargins(4, 0, 4, 0)
+        head.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.up = QToolButton(self)
         self.up.setObjectName(f"{prefix}.up")
         self.up.setText("⤴")
@@ -1136,12 +1183,12 @@ class BinView(QWidget):
         head.addWidget(self.menu_button)
 
         search = QHBoxLayout()
-        search.setContentsMargins(4, 0, 4, 0)
+        search.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.filter = QLineEdit(self)
         self.filter.setObjectName(f"{prefix}.search")
         self.filter.setPlaceholderText(tr("Search"))
         self.filter.setClearButtonEnabled(True)
-        self.filter.textChanged.connect(lambda _t: self._search_timer.start())
+        self.filter.textChanged.connect(self._search_soon)
         self._search_timer = QTimer(self)
         self._search_timer.setSingleShot(True)
         self._search_timer.setInterval(150)
@@ -1173,7 +1220,7 @@ class BinView(QWidget):
         self.tree.viewport().setAcceptDrops(True)
         self.tree.setEditTriggers(QAbstractItemView.EditTrigger.EditKeyPressed | QAbstractItemView.EditTrigger.SelectedClicked)
         self.tree.setAlternatingRowColors(True)
-        self.tree.setIconSize(QSize(36, 16))
+        self.tree.setIconSize(QSize(scale.px(36), scale.px(16)))
         self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tree.customContextMenuRequested.connect(lambda pos: self._context_menu(self.tree, pos))
         header = self.tree.header()
@@ -1200,7 +1247,7 @@ class BinView(QWidget):
         self.icons.setMovement(QListWidget.Movement.Static)
         self.icons.setUniformItemSizes(True)
         self.icons.setWrapping(True)
-        self.icons.setSpacing(4)
+        self.icons.setSpacing(scale.px(4))
         self.icons.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.icons.setDragEnabled(True)
         self.icons.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
@@ -1221,7 +1268,7 @@ class BinView(QWidget):
         self.icons.empty_double_clicked.connect(lambda: self.panel.invoke.emit("file.import"))
         self.tree.itemSelectionChanged.connect(self._selection_changed)
         self.icons.itemSelectionChanged.connect(self._selection_changed)
-        self.tree.itemChanged.connect(lambda it, col: col == 0 and self._renamed(it.data(0, ITEM_ROLE), it.data(0, BIN_ROLE), it.text(0)))
+        self.tree.itemChanged.connect(self._tree_item_changed)
         self.icons.itemChanged.connect(lambda it: self._renamed(it.data(ITEM_ROLE), it.data(BIN_ROLE), it.text()))
 
         self.canvas = FreeformCanvas(self)
@@ -1242,7 +1289,7 @@ class BinView(QWidget):
         self.stack.addWidget(self.free_scroll)
 
         foot = QHBoxLayout()
-        foot.setContentsMargins(4, 0, 4, 0)
+        foot.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.view_buttons: dict[str, QToolButton] = {}
         for key, text, tip in (("list", "☰", N_("List View")), ("icon", "▦", N_("Icon View")), ("freeform", "⧉", N_("Freeform View"))):
             b = QToolButton(self)
@@ -1258,7 +1305,7 @@ class BinView(QWidget):
         self.size_slider.setObjectName(f"{prefix}.iconSize")
         self.size_slider.setRange(MIN_ICON, MAX_ICON)
         self.size_slider.setToolTip(tr("Zoom"))
-        self.size_slider.setMaximumWidth(120)
+        self.size_slider.setMaximumWidth(scale.px(120))
         self.size_slider.valueChanged.connect(self._size_changed)
         self.size_slider.sliderReleased.connect(self._size_released)
         foot.addWidget(self.size_slider)
@@ -1290,18 +1337,25 @@ class BinView(QWidget):
                 b.setMenu(menu)
                 menu.aboutToShow.connect(lambda m=menu: self._fill_new_item(m))
                 # a clip dropped here makes a sequence that matches it (upstream #2940)
-                b.dropped.connect(lambda items: self.panel.command.emit("file.newSequenceFromClip", {"items": items}))
+                if isinstance(b, NewItemButton):
+                    b.dropped.connect(lambda items: self.panel.command.emit("file.newSequenceFromClip", {"items": items}))
             else:
                 b.clicked.connect(lambda _c=False, k=key: self._footer(k))
             foot.addWidget(b)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 2, 2, 2)
-        layout.setSpacing(3)
+        layout.setContentsMargins(scale.px(2), scale.px(2), scale.px(2), scale.px(2))
+        layout.setSpacing(scale.px(3))
         layout.addLayout(head)
         layout.addLayout(search)
+        self.external_meta = QLabel(self)
+        self.external_meta.setObjectName(f"{prefix}.externalMetadata")
+        self.external_meta.setWordWrap(True)
+        self.external_meta.hide()
+
         layout.addWidget(self.preview)
         layout.addWidget(self.stack, 1)
+        layout.addWidget(self.external_meta)
         layout.addLayout(foot)
         self._apply_mode()
 
@@ -1336,7 +1390,7 @@ class BinView(QWidget):
     def hover_scrub(self) -> bool:
         return bool(self.panel.view.get("hoverScrub"))
 
-    def editing(self, index: QModelIndex) -> bool:
+    def editing(self, index: QModelIndex | QPersistentModelIndex) -> bool:
         return self.icons.state() == QAbstractItemView.State.EditingState and self.icons.currentIndex() == index
 
     def thumbnail(self, row: dict[str, Any], at: int | None, height: int) -> QImage | None:
@@ -1355,6 +1409,13 @@ class BinView(QWidget):
         return [it.data(0, ITEM_ROLE) for it in self.tree.selectedItems() if it.data(0, ITEM_ROLE) is not None]
 
     # ----- data -----
+    def _search_soon(self, _text: str) -> None:
+        self._search_timer.start()
+
+    def _tree_item_changed(self, it: QTreeWidgetItem, col: int) -> None:
+        if col == 0:
+            self._renamed(it.data(0, ITEM_ROLE), it.data(0, BIN_ROLE), it.text(0))
+
     def refresh(self) -> None:
         engine = self.panel.engine
         params: dict[str, Any] = {"mode": self.mode, "expanded": sorted(self.expanded), "filter": self.filter.text()}
@@ -1453,6 +1514,7 @@ class BinView(QWidget):
             pv = d.get("preview")
             self.preview.row = pv if isinstance(pv, dict) else None
             self.preview.update()
+        self.update_external_metadata()
 
     def _apply_mode(self) -> None:
         mode = self.mode
@@ -1492,7 +1554,7 @@ class BinView(QWidget):
                 if isinstance(w, (int, float)) and not isinstance(w, bool):
                     header.resizeSection(i, int(min(800, max(30, w))))
             header.blockSignals(False)
-        sort = self.data.get("sort") if isinstance(self.data.get("sort"), dict) else {}
+        sort: dict[str, Any] = v if isinstance(v := self.data.get("sort"), dict) else {}
         header = tree.header()
         if sort.get("column") in names:
             header.setSortIndicator(names.index(sort["column"]), Qt.SortOrder.DescendingOrder if sort.get("descending") else Qt.SortOrder.AscendingOrder)
@@ -1517,7 +1579,7 @@ class BinView(QWidget):
                 if row.get("bin") == self.selected_bin:
                     reselect.append(it)
             else:
-                cells = row.get("cells") if isinstance(row.get("cells"), dict) else {}
+                cells: dict[str, Any] = v if isinstance(v := row.get("cells"), dict) else {}
                 texts = []
                 for n in names:
                     if n == "Name":
@@ -1600,12 +1662,64 @@ class BinView(QWidget):
             bins = [it.data(0, BIN_ROLE) for it in self.tree.selectedItems() if it.data(0, BIN_ROLE) is not None]
         self.selected_bin = bins[-1] if bins and not items else None
         del view
+        self.update_external_metadata()
         self.panel.command.emit("project.select", {"items": items})
+
+    def update_external_metadata(self) -> None:
+        """Show external.list origin metadata for the selected item(s), or all items with
+        external sources when nothing is selected (CFA4-VIDEO-EXTERNAL-SOURCES-001 DP-11)."""
+        sources = self.panel.external_sources
+        parts: list[str] = []
+        sel = self.selected_items()
+        if sel:
+            matched = [item_id for item_id in sel if item_id in sources]
+            for item_id in matched:
+                name, recs = sources[item_id]
+                summary = "; ".join(_format_external_record(r) for r in recs)
+                parts.append(f"{name}: {summary}" if len(matched) > 1 and name else summary)
+        elif sources:
+            for item_id in sorted(sources):
+                name, recs = sources[item_id]
+                summary = "; ".join(_format_external_record(r) for r in recs)
+                parts.append(f"{name}: {summary}" if name else summary)
+        if parts:
+            self.external_meta.setText(fmt("External source: {summary}", summary=" | ".join(parts)))
+            self.external_meta.show()
+        else:
+            self.external_meta.clear()
+            self.external_meta.hide()
+        self._apply_external_tooltips()
+
+    def _apply_external_tooltips(self) -> None:
+        sources = self.panel.external_sources
+        def walk_tree(it: QTreeWidgetItem) -> None:
+            item_id = it.data(0, ITEM_ROLE)
+            if isinstance(item_id, int) and not isinstance(item_id, bool) and item_id in sources:
+                summary = self.panel.external_summary_for(item_id)
+                if summary and not it.toolTip(0):
+                    it.setToolTip(0, fmt("External source: {summary}", summary=summary))
+            for i in range(it.childCount()):
+                child = it.child(i)
+                if child is not None:
+                    walk_tree(child)
+        for i in range(self.tree.topLevelItemCount()):
+            top = self.tree.topLevelItem(i)
+            if top is not None:
+                walk_tree(top)
+        for i in range(self.icons.count()):
+            lit = self.icons.item(i)
+            if lit is None:
+                continue
+            item_id = lit.data(ITEM_ROLE)
+            if isinstance(item_id, int) and not isinstance(item_id, bool) and item_id in sources:
+                summary = self.panel.external_summary_for(item_id)
+                if summary and not lit.toolTip():
+                    lit.setToolTip(fmt("External source: {summary}", summary=summary))
 
     def _open(self, item: Any, bin_id: Any, row: Any) -> None:
         if isinstance(bin_id, int):
             mods = QApplication.keyboardModifiers()
-            prefs = self.data.get("open") if isinstance(self.data.get("open"), dict) else {}
+            prefs: dict[str, Any] = v if isinstance(v := self.data.get("open"), dict) else {}
             key = "ctrl" if mods & Qt.KeyboardModifier.ControlModifier else "alt" if mods & Qt.KeyboardModifier.AltModifier else "plain"
             how = HOW.get(str(prefs.get(key) or ""), {"ctrl": "newTab", "alt": "newWindow"}.get(key, "inPlace"))
             self.panel.open_bin(self, bin_id, how)
@@ -1649,10 +1763,10 @@ class BinView(QWidget):
                     self.icons.editItem(it)
                     return True
             return False
-        for it in all_items(self.tree):
-            if (item is not None and it.data(0, ITEM_ROLE) == item) or (bin_id is not None and it.data(0, BIN_ROLE) == bin_id):
-                self.tree.setCurrentItem(it)
-                self.tree.editItem(it, 0)
+        for tree_it in all_items(self.tree):
+            if (item is not None and tree_it.data(0, ITEM_ROLE) == item) or (bin_id is not None and tree_it.data(0, BIN_ROLE) == bin_id):
+                self.tree.setCurrentItem(tree_it)
+                self.tree.editItem(tree_it, 0)
                 return True
         return False
 
@@ -1757,8 +1871,9 @@ class BinView(QWidget):
 
     def _column_resized(self, index: int, _old: int, new: int) -> None:
         names = [c.get("name") for c in self.data.get("columns") or [] if isinstance(c, dict)]
-        if 0 <= index < len(names) and isinstance(names[index], str) and not self.data.get("fallback"):
-            self._resized[names[index]] = new
+        name = names[index] if 0 <= index < len(names) else None
+        if isinstance(name, str) and not self.data.get("fallback"):
+            self._resized[name] = new
             self._resize_timer.start()
 
     def _send_resizes(self) -> None:
@@ -1774,7 +1889,7 @@ class BinView(QWidget):
 
     def _fill_sort_menu(self, m: QMenu) -> None:
         m.clear()
-        cur = self.view.get("iconSort") if isinstance(self.view.get("iconSort"), dict) else {}
+        cur: dict[str, Any] = v if isinstance(v := self.view.get("iconSort"), dict) else {}
         for col, label in (("", N_("User Order")), *((c, c) for c in SORT_ICONS)):
             a = m.addAction(tr(label))
             a.setObjectName(f"{self.prefix}.sortIcons.{col or 'userOrder'}")
@@ -2184,6 +2299,7 @@ class ProjectPanel(QWidget):
         self.engine = engine
         self.project: dict[str, Any] | None = None
         self.view: dict[str, Any] = {}  # project.view.get
+        self.external_sources: dict[int, tuple[str, list[dict[str, Any]]]] = {}  # external.list
         self.presets: list[dict[str, Any]] = []
         self.dialog: QDialog | None = None  # the open dialog (egui's ``project_panel.dialog``)
         self.media = TimelineMedia(self)
@@ -2197,7 +2313,7 @@ class ProjectPanel(QWidget):
         self.tabs.addTab(tr("Project"))
         self.tabs.setTabButton(0, QTabBar.ButtonPosition.RightSide, None)
         self.tabs.setTabButton(0, QTabBar.ButtonPosition.LeftSide, None)
-        self.tabs.currentChanged.connect(lambda i: self.stack.setCurrentIndex(max(0, i)))
+        self.tabs.currentChanged.connect(self._tab_changed)
         self.tabs.tabCloseRequested.connect(self.close_tab)
         self.tabs.hide()
         self.main = BinView(self, "project")
@@ -2261,8 +2377,24 @@ class ProjectPanel(QWidget):
         engine = self.engine
         if engine is not None and getattr(engine, "running", False):
             engine.execute("project.view.get", {}, on_reply=lambda r, _b: self._got_view(r), on_error=lambda _m: self._got_view(None))
+            engine.execute("external.list", {}, on_reply=lambda r, _b: self._got_external_sources(r), on_error=lambda _m: self._got_external_sources(None))
         else:
             self._got_view(None)
+            self._got_external_sources(None)
+
+    def _got_external_sources(self, result: Any) -> None:
+        self.external_sources = _parse_external_list(result)
+        for v in self.views():
+            v.update_external_metadata()
+            if v.preview.isVisible():
+                v.preview.update()
+
+    def external_summary_for(self, item_id: int) -> str:
+        entry = self.external_sources.get(item_id)
+        if entry is None:
+            return ""
+        _name, recs = entry
+        return "; ".join(_format_external_record(r) for r in recs)
 
     def _got_view(self, result: Any) -> None:
         self.view = result if isinstance(result, dict) else {}
@@ -2297,7 +2429,7 @@ class ProjectPanel(QWidget):
         engine.execute(
             cid,
             params,
-            on_reply=lambda _r, _b: refresh and self.refresh_all(),
+            on_reply=lambda _r, _b: self.refresh_all() if refresh else None,
             on_error=lambda m: self.message.emit(f"{cid}: {m}"),
         )
 
@@ -2469,10 +2601,15 @@ class ProjectPanel(QWidget):
         if "rename" in patch:
             self.set_rename(patch["rename"])
 
+    def _tab_changed(self, i: int) -> None:
+        self.stack.setCurrentIndex(max(0, i))
+
     def close_tab(self, index: int) -> None:
         if index <= 0 or index >= self.stack.count():
             return
         w = self.stack.widget(index)
+        if w is None:  # the index is checked above: a programming error
+            raise RuntimeError(f"close_tab: no bin view at {index}")
         self.stack.removeWidget(w)
         w.deleteLater()
         self.tabs.removeTab(index)
@@ -2544,7 +2681,7 @@ class ProjectPanel(QWidget):
 
     def metadata_display(self) -> None:
         available = [a for a in self.view.get("available") or [] if isinstance(a, str)]
-        shown = [c.get("name") for c in (self.view.get("view") or {}).get("columns") or [] if isinstance(c, dict) and isinstance(c.get("name"), str)]
+        shown = [str(c.get("name")) for c in (self.view.get("view") or {}).get("columns") or [] if isinstance(c, dict) and isinstance(c.get("name"), str)]
         dlg = MetadataDisplayDialog(available or shown, shown, self)
         self._open_dialog(dlg, lambda: self.set_view_cmd("project.columns.set", {"columns": dlg.columns()}))
 
@@ -2638,7 +2775,10 @@ class ProjectPanel(QWidget):
 
         add("stack", N_("Stack"), "project.freeform.stack", {"items": items}, len(items) > 1)
         add("unstack", N_("Unstack"), "project.freeform.unstack", {"items": items}, view.canvas.stack_of(item) is not None)
-        m.insertActions(first, entries)
+        if first is None:
+            m.addActions(entries)
+        else:
+            m.insertActions(first, entries)
         size = QMenu(tr("Clip Size"), m)
         size.setObjectName(f"{view.prefix}.cardMenu.clipSize")
         add("larger", N_("Larger"), "project.freeform.resize", {"items": items, "step": 1}, menu=size)
@@ -2646,8 +2786,12 @@ class ProjectPanel(QWidget):
         card = (self.view.get("freeform") or {}).get("cardSize") if isinstance(self.view.get("freeform"), dict) else None
         default = card if isinstance(card, (int, float)) and not isinstance(card, bool) else 128
         add("default", N_("Default"), "project.freeform.resize", {"items": items, "size": default}, menu=size)
-        m.insertMenu(first, size)
-        m.insertSeparator(first)
+        if first is None:
+            m.addMenu(size)
+            m.addSeparator()
+        else:
+            m.insertMenu(first, size)
+            m.insertSeparator(first)
         return m
 
     def canvas_menu(self, view: BinView) -> QMenu:
@@ -2680,7 +2824,10 @@ class ProjectPanel(QWidget):
         top.addSeparator()
         add(top, "options", N_("Freeform View Options…"), self.freeform_options)
         top.addSeparator()
-        m.insertActions(first, top.actions())
+        if first is None:
+            m.addActions(top.actions())
+        else:
+            m.insertActions(first, top.actions())
         return m
 
     def save_arrangement(self, view: BinView) -> None:
@@ -2695,7 +2842,7 @@ class ProjectPanel(QWidget):
         self._open_dialog(dlg, ok)
 
     def freeform_options(self) -> None:
-        opts = self.view.get("freeform") if isinstance(self.view.get("freeform"), dict) else {}
+        opts: dict[str, Any] = v if isinstance(v := self.view.get("freeform"), dict) else {}
         dlg = FreeformOptionsDialog(opts, self)
         self._open_dialog(dlg, lambda: self.set_view_cmd("project.freeform.options", dlg.values()))
 
@@ -2882,7 +3029,7 @@ class ProjectPanel(QWidget):
         if value is None:
             self.close_dialog()
             return
-        openers = {
+        openers: dict[str, Callable[[], None]] = {
             "metadataDisplay": self.metadata_display,
             "savePresetAs": self.save_preset_as,
             "managePresets": self.manage_presets,

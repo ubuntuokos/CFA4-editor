@@ -39,6 +39,11 @@ def requirements(graph: dict[str, Any]) -> list[dict[str, Any]]:
     return found if isinstance(found, list) else []
 
 
+def external(path: object) -> bool:
+    """A reference may point outside the repository: plans and measurements live in CFA4-Plans (R1.14d)."""
+    return str(path).startswith(("https://", "http://"))
+
+
 def norm(text: str) -> str:
     """Collapse whitespace so an anchor still matches where the source wraps the line."""
     return " ".join(text.split())
@@ -73,12 +78,14 @@ def check(graph: dict[str, Any]) -> list[str]:
             if not isinstance(req.get(field, []), list):
                 problems.append(f"{rid}: {field} must be a list")
         source = ROOT / str(req.get("source", ""))
-        if not source.is_file():
+        if external(req.get("source")):
+            pass  # external source: the anchor cannot be checked offline, the link is the reference
+        elif not source.is_file():
             problems.append(f"{rid}: source {req.get('source')} does not exist")
         elif norm(str(req.get("anchor", ""))) not in norm(source.read_text(encoding="utf-8")):
             problems.append(f"{rid}: anchor not found in {req.get('source')}")
         for path in list(req.get("modules", [])) + list(req.get("plans", [])):
-            if not (ROOT / str(path)).exists():
+            if not external(path) and not (ROOT / str(path)).exists():
                 problems.append(f"{rid}: dangling path {path}")
         for plan in req.get("plans", []):
             if str(plan).startswith("docs/plans/") and str(plan) != "docs/plans/README.md":
@@ -111,7 +118,7 @@ def _scope(graph: dict[str, Any], reqs: list[dict[str, Any]]) -> list[str]:
     named = {str(plan) for req in reqs for plan in req.get("plans", [])}
     problems: list[str] = []
     for plan in graph.get("scope_plans", []):
-        if not (ROOT / str(plan)).is_file():
+        if not external(plan) and not (ROOT / str(plan)).is_file():
             problems.append(f"scope plan {plan} does not exist")
         elif plan not in named:
             problems.append(f"scope plan {plan} has no requirement")

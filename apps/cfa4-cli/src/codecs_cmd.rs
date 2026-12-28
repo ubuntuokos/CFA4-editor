@@ -276,12 +276,14 @@ static ROWS: &[Row] = &[
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
     "adapters",
+    "camera-core",
     "hdrvivid",
     "pkg-validate",
     "tsnc",
     "texture-backend",
     "texture-model",
     "texture-host",
+    "texture-nntc",
     "texture-ktx",
     "texture-orch",
     "pack",
@@ -312,6 +314,7 @@ const NOT_CODECS: &[&str] = &[
     "midi",
     "hrtf",
     "account-client",
+    "secret-broker",
     "audit",
     "automation",
     "avi",
@@ -389,7 +392,6 @@ const NOT_CODECS: &[&str] = &[
     "tlx",
     "tts",
     "tts-text",
-    "ui-egui",
     "sfx",
     "face",
 ];

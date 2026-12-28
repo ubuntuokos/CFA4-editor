@@ -138,6 +138,7 @@
 	Continuous Bezier	Zvezni Bézier
 	Copy Paste Includes Sequence Markers	Kopiranje in lepljenje vključuje oznake sekvence
 	Create Captions from Transcript…	Ustvari podnapise iz prepisa …
+	Create Captions from Narration	Ustvari podnapise iz pripovedi
 	Create Multi-Camera Source Sequence…	Ustvari izvorno sekvenco z več kamerami …
 	Create Proxies…	Ustvari posredniške datoteke …
 	Crossfade	Navzkrižno pojemanje
@@ -1202,6 +1203,8 @@
 	Color Management · {n} item	Upravljanje barv · {n} element
 	Color Management · {n} items	Upravljanje barv · elementov: {n}
 	Media colour space (from file metadata): {detected}	Barvni prostor predstavnosti (iz metapodatkov datoteke): {detected}
+	Camera metadata ({source}) suggests: {space}	Metapodatki kamere ({source}) predlagajo: {space}
+	Use suggested colour space	Uporabi predlagani barvni prostor
 	Override media colour space:	Preglasi barvni prostor predstavnosti:
 	Decode Auro-3D height channels	Dekodiraj višinske kanale Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Izklopljeno: datoteka predvaja svoje kanale, kot brez dekodirnika Auro-3D.
@@ -4353,6 +4356,8 @@ export.summary	Low	nizka
 	No preview	Ni predogleda
 	Placing…	Postavljanje…
 	Placed {n} pages on the timeline.	Na časovnico postavljenih strani: {n}.
+	Select Entire Credits	Izberi celotno odjavno špico
+	Showing the credits selected on the timeline.	Prikazana je odjavna špica, izbrana na časovnici.
 	Credits Page Picture	Slika strani odjavne špice
 	Preview Credits	Predogled odjavne špice
 	Credits Styles	Slogi odjavne špice
@@ -5301,6 +5306,8 @@ export.summary	Low	nizka
 	Chapter menu	Meni poglavij
 	DVD subtitles	Podnapisi DVD
 	Subtitle language (en)	Jezik podnapisov (en)
+	Blu-ray subtitles	Podnapisi Blu-ray
+	Subtitle language (eng)	Jezik podnapisov (eng)
 	System	Sistem
 	Locations	Lokacije
 	External Programs	Zunanji programi
@@ -6513,6 +6520,7 @@ export.summary	Low	nizka
 	Object	Predmet
 	Pause	Začasno ustavi
 	Resume	Nadaljuj
+	This job cannot be paused.	Tega opravila ni mogoče začasno ustaviti.
 	Skill	Veščina
 	Step	Korak
 	Apply this edit plan?	Uveljavim ta načrt montaže?
@@ -6664,6 +6672,7 @@ export.summary	Low	nizka
 	{count} variants made	Ustvarjenih različic: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Izpolnite vsaj eno vrstico: kavelj, poziv k dejanju, pripovedovalca, jezik ali razmerje stranic
 	Quick Clip Variants	Različice hitrega posnetka
+	UI Font Size	Velikost pisave vmesnika
 	Not recommended on this machine.	V tem računalniku ni priporočljivo.
 	Preparation needed.	Potrebna je priprava.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je naložen, vendar kopiranje med karticama ni preverjeno: zaženite preizkus kopiranja iz vodnika.
@@ -6700,7 +6709,6 @@ export.summary	Low	nizka
 	A subclip is inserted whole. Open its master clip to pick words.	Podposnetek se vstavi v celoti. Za izbiro besed odprite glavni posnetek.
 	Transcribe clip	Prepiši posnetek
 	Open a clip in the Source monitor to see its transcript.	Za prikaz prepisa odprite posnetek v izvornem monitorju.
-	UI Font Size	Velikost pisave vmesnika
 	Copy Keyframes	Kopiraj ključne sličice
 	Paste Keyframes	Prilepi ključne sličice
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvoženo: {imported}, preskočeno: {skipped} (že obstajajo), zavrnjeno: {failed}
@@ -6716,6 +6724,314 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+	External source: {summary}	Zunanji vir: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
+	{provider}, revision {revision}	{provider}, revizija {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Beseda za besedo
+	Pop	Pojavitev
+	No reveal	Brez razkritja
+	Yellow badge	Rumena značka
+	White bubble	Bel oblaček
+	Outlined text	Obrobljeno besedilo
+	In the center	Na sredini
+	Near the top	Blizu vrha
+	Near the bottom	Blizu dna
+	Reveals and Stickers	Razkritja in nalepke
+	Start on the beat	Začni na utrip
+	Reveal Texts	Razkrij besedila
+	Sticker text, e.g. NEW!	Besedilo nalepke, npr. NOVO!
+	Add Sticker	Dodaj nalepko
+	{count} texts revealed	Razkrita besedila: {count}
+	Quick Clip Reveal	Razkritje hitrega posnetka
+	Quick Clip Sticker	Nalepka hitrega posnetka
+	Render previews automatically when idle	Samodejno upodobi predoglede v mirovanju
+	Idle time before automatic rendering	Čas mirovanja pred samodejnim upodabljanjem
+	Disk limit for automatic previews	Omejitev diska za samodejne predoglede
+	live data	podatki v živo
+	Data Source…	Vir podatkov…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Izpolni lastnosti izbrane grafične postavke iz datoteke CSV ali JSON
+	Data row	Vrstica podatkov
+	Data files (*.csv *.json)	Podatkovne datoteke (*.csv *.json)
+	Data Source	Vir podatkov
+	A change of the file also changes the picture on air	Sprememba datoteke spremeni tudi sliko v etru
+	Data file	Podatkovna datoteka
+	Only a graphic made from a template can take data.	Podatke lahko sprejme le grafika, izdelana iz predloge.
+	Bind Graphic Data	Poveži podatke z grafiko
+	Read Graphic Data	Preberi podatke grafike
+	Review Notes	Opombe pregleda
+	Add Review Note	Dodaj opombo pregleda
+	List Review Notes	Seznam opomb pregleda
+	Remove Review Note	Odstrani opombo pregleda
+	Write a note for this range…	Napišite opombo za ta obseg…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ni opomb pregleda. Opomba se nanaša na obseg med vhodno in izhodno točko ali na sličico pri predvajalni glavi.
+	Review notes are not saved with the project.	Opombe pregleda se ne shranijo s projektom.
+	{note} (changed since the note was made)	{note} (spremenjeno od nastanka opombe)
+	A file name cannot be used. Rename the file and try again.	Imena datoteke ni mogoče uporabiti. Preimenujte datoteko in poskusite znova.
+	A file or folder was not accepted. See the details.	Datoteka ali mapa ni bila sprejeta. Glejte podrobnosti.
+	A limit was exceeded or something required is missing. See the details.	Presežena je omejitev ali manjka nekaj potrebnega. Glejte podrobnosti.
+	A source file changed during the run. Nothing was written.	Izvorna datoteka se je med izvajanjem spremenila. Nič ni bilo zapisano.
+	Add at least one input file.	Dodajte vsaj eno vhodno datoteko.
+	Audio peaks	Zvočni vrhovi
+	Black level limit	Meja ravni črne
+	CFA4's own FFmpeg	CFA4-jev lastni FFmpeg
+	Canceled	Preklicano
+	Check Installation	Preveri namestitev
+	Check the content	Preverjanje vsebine
+	Choose a work folder.	Izberite delovno mapo.
+	Choose an output file name.	Izberite ime izhodne datoteke.
+	Contact sheet file name	Datoteka kontaktne pole
+	Cut sensitivity	Občutljivost rezanja
+	Cut tolerance (s)	Toleranca rezanja (s)
+	Deep analysis	Dodatne meritve
+	Delivery Check	Preverjanje pred oddajo
+	Detect Black Borders	Zaznavanje črnih robov
+	EDL file name	Datoteka EDL
+	Elapsed	Pretečeno
+	Export ProRes	Izvozi kot ProRes
+	FFmpeg license	Licenca FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg ali ffprobe ni bil najden.
+	FFmpeg version	Različica FFmpeg
+	Find Scenes	Zaznavanje prizorov
+	Find beats	Zaznaj udarce ritma
+	Follow the center of motion	Sledi gibanju
+	Frame-accurate cut	Rezanje na sličico natančno
+	Highlight ratio	Delež poudarkov
+	Ink-saving colors	Barve, ki varčujejo s črnilom
+	Input files:	Vhodne datoteke:
+	Job Monitor	Nadzor opravil
+	Keep the edit list	Ohrani seznam montaže
+	Largest file (MB)	Največja velikost (MB)
+	List only	Samo seznam
+	Longest duration (s)	Najdaljše trajanje (s)
+	Longest scene (s)	Najdaljši prizor (s)
+	Loudness range (LU)	Obseg glasnosti (LU)
+	Margin (s)	Rezerva (s)
+	Measure only	Samo merjenje
+	Media Operations	Medijske operacije
+	Media inspection tool (ffprobe)	Orodje za pregled medijev (ffprobe)
+	Minimum confidence	Najmanjša zanesljivost
+	Most cuts	Največ rezov
+	Normalize Loudness	Popravek glasnosti
+	Operation	Operacija
+	Operation:	Operacija:
+	Output file name:	Ime izhodne datoteke:
+	Platform	Platforma
+	Probe	Podatki o mediju
+	Python version	Različica Pythona
+	Quarterly review of the skill version	Četrtletni pregled različice medijskih orodij
+	Rank by	Razvrsti po
+	Refused	Zavrnjeno
+	Round to (pixels)	Zaokroži na (slikovnih pik)
+	Run	Zaženi
+	Sample rate (Hz)	Frekvenca vzorčenja (Hz)
+	Sampled	Vzorčeno
+	Samples	Vzorci
+	Seconds to examine	Sekunde za pregled
+	Segments (START-END, …)	Odseki (ZAČETEK-KONEC, …)
+	Sheet width (pixels)	Širina (px)
+	Shortest piece to keep (s)	Najkrajši del, ki se ohrani (s)
+	Shortest scene (s)	Najkrajši prizor (s)
+	Shortest silence (s)	Najkrajša tišina (s)
+	Shots	Posnetki
+	Silence threshold (dB)	Prag tišine (dB)
+	Skill folder	Mapa medijskih orodij
+	Skill scripts	Skripte medijskih orodij
+	Skill version	Različica medijskih orodij
+	Skip the loudness check	Preskoči preverjanje glasnosti
+	Speech	Govor
+	Speech aware	Z upoštevanjem govora
+	Target duration (s)	Ciljna dolžina (s)
+	Target loudness (LUFS)	Ciljna glasnost (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Odgovora orodja ni bilo mogoče prebrati ali pa manjka izhodna datoteka.
+	The installation has a problem.	Namestitev ima težavo.
+	The installation is ready.	Namestitev je pripravljena.
+	The list of operations is not available yet.	Seznam operacij še ni na voljo.
+	The operation did not complete.	Operacija ni bila dokončana.
+	The operation failed. The source files are unchanged.	Operacija ni uspela. Izvorne datoteke so nespremenjene.
+	The operation took too long and was stopped.	Operacija je trajala predolgo in je bila ustavljena.
+	The operation used too much memory and was stopped.	Operacija je porabila preveč pomnilnika in je bila ustavljena.
+	The operation was canceled. No output file was written.	Operacija je bila preklicana. Izhodna datoteka ni bila zapisana.
+	The operation “{op}” has no setting “{key}”.	Operacija »{op}« nima nastavitve »{key}«.
+	The operation “{op}” is not available.	Operacija »{op}« ni na voljo.
+	The request could not be read.	Zahteve ni bilo mogoče prebrati.
+	The result did not pass the check. See the details.	Rezultat ni prestal preverjanja. Glejte podrobnosti.
+	The setting “{key}” of “{op}” has an invalid value.	Nastavitev »{key}« operacije »{op}« ima neveljavno vrednost.
+	Tiles (columns x rows)	Ploščice (stolpci x vrstice)
+	Time map file name	Datoteka časovnega zemljevida
+	True peak limit (dBTP)	Meja pravega vrha (dBTP)
+	Variable frame rate guard	Zaščita spremenljive hitrosti sličic
+	Waiting	Čaka
+	Work folder:	Delovna mapa:
+	“{value}” is not a valid number for “{name}”.	»{value}« ni veljavno število za »{name}«.
+	Click Lock: hold the button still to drag without holding it	Click Lock: gumb držite pri miru, da vlečete brez držanja
+	Click Lock: click to drop, Esc to cancel	Click Lock: kliknite za spust, Esc za preklic
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Sklic na posnetek…
+	Shot Reference	Sklic na posnetek
+	Shot UUID (empty removes the reference):	UUID posnetka (prazno polje odstrani sklic):
+	Touch screen: detected	Zaslon na dotik: zaznan
+	Touch screen: not detected	Zaslon na dotik: ni zaznan
+	Touchpad gestures: detected	Poteze na sledilni ploščici: zaznane
+	Touchpad gestures: not detected	Poteze na sledilni ploščici: niso zaznane
+	Analyze the motion of this clip now; click again to stop	Analiziraj gibanje tega posnetka zdaj; ponoven klik ustavi
+	Analyzing {done}/{total}	Analiziranje {done}/{total}
+	Analysis stopped	Analiza ustavljena
+	Cached analyses: {files} ({size})	Analize v predpomnilniku: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: sledi samo premiku slike. Najhitrejše, z najmanj artefakti.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: popravi tudi nagib in zdrs povečave.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: popravi vrtenje kamere kot celote. Dobro za večino posnetkov iz roke.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: upogne sliko, da odstrani tudi tresenje zaradi paralakse. Najpočasnejše; potrebuje dolge posnetke, ki jim je mogoče slediti.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Ustreza
+	Warns	Opozarja
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Oglejte si, kopirajte ali spremenite meje tega profila
+	Quality Check Profile	Profil preverjanja kakovosti
+	Mandatory	Obvezno
+	Optional	Neobvezno
+	Ignore	Prezri
+	Forbid	Prepovej
+	Require	Zahtevaj
+	Warn	Opozori
+	Name (id)	Ime (id)
+	Human review	Človeški pregled
+	Containers allowed	Dovoljeni vsebniki
+	Video codecs	Video kodeki
+	Bit depth	Bitna globina
+	Chroma subsampling	Podvzorčenje barve (chroma)
+	Alpha channel	Kanal alfa
+	Audio codecs	Avdio kodeki
+	True peak at most (dBTP)	Dejanski vrh največ (dBTP)
+	Programme loudness (LUFS)	Glasnost programa (LUFS)
+	A file with decode errors always fails.	Datoteka z napakami dekodiranja vedno pade.
+	Frame count may differ by	Število sličic se sme razlikovati največ za
+	Duration may differ by (ms)	Trajanje se sme razlikovati največ za (ms)
+	Audio and picture end apart by (ms)	Konec zvoka in slike se sme razlikovati največ za (ms)
+	Streams the plan does not expect	Tokovi, ki jih načrt ne pričakuje
+	Discard Changes	Zavrzi spremembe
+	Saved.	Shranjeno.
+	Web delivery	Spletna dostava
+	Broadcast (EBU R 128)	Oddajanje (EBU R 128)
+	Archive: FFV1 in Matroska	Arhiv: FFV1 v Matroski
+	Archive: ProRes in QuickTime	Arhiv: ProRes v QuickTimeu
+	Mezzanine	Vmesni (mezzanine)
+	Blank (basic checks only)	Prazen (samo osnovna preverjanja)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Datoteke za pretakanje in prenos: glasnost, vrhovi, slika in čisto dekodiranje.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Dostava za oddajanje po EBU R 128: -23 LUFS, dejanski vrh, dolžina na sličico natančno.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arhiv brez izgub: FFV1 v Matroski, vsaj 10 bitov, zvok PCM z vsaj 24 biti.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arhiv ali master: ProRes 422 HQ ali 4444 v QuickTimeu, zvok PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Delovna kopija med koraki: ProRes ali DNxHR, zvok PCM, človeški pregled ni obvezen.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Samo odpre, dekodira in šteje sličice: izhodišče za lastne meje.
+	from	od
+	to	do
+	Built-in	Vgrajeno
+	Requirement	Zahteva
+	Passes from	Ustreza od
+	Passes to	Ustreza do
+	Warns outside	Opozori zunaj
+	Container and video	Vsebnik in video
+	Checks	Preverjanja
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	To je vgrajen profil. Dajte mu svoje ime in ga shranite: kopijo lahko prosto spreminjate.
+	Your own profile. Saving it raises its version.	Lasten profil. Shranjevanje poveča njegovo različico.
+	Save as My Profile	Shrani kot moj profil
+	Needed	Obvezno izpolniti
+	Not a valid value	Neveljavna vrednost
+	Needed when a warning band is set	Obvezno, kadar je nastavljen pas opozorila
+	Needed when a warning list is set	Obvezno, kadar je nastavljen seznam opozoril
+	Some values are not valid; they are marked next to the field.	Nekatere vrednosti so neveljavne; označene so ob polju.
+	Unknown	Neznano
+	LUT Information	Podatki o LUT
+	Input Color Space	Vhodni barvni prostor
+	Output Color Space	Izhodni barvni prostor
+	LUT Type	Vrsta LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT pričakuje {lut}, signal posnetka pa je {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dvojna log pretvorba: posnetek se že dekodira iz {space}.
+	Halation	Halacija
+	Dither 8-bit output	Stresanje 8-bitnega izhoda
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Zmanjša pasove v gladkih prehodih; na 10-bitni izhod in izhod HDR ne vpliva
+	Monitor Assist	Pomožni prikazi monitorja
+	Monitoring LUT	LUT za nadzor
+	False Color	Lažne barve
+	Zebra Stripes	Zebraste črte
+	Gamut and Clipping Warning	Opozorilo o barvnem obsegu in obrezovanju
+	Assist Levels…	Ravni pomožnih prikazov…
+	SDR levels (IRE)	Ravni SDR (IRE)
+	HDR levels (cd/m²)	Ravni HDR (cd/m²)
+	False color level {n}	Raven lažnih barv {n}
+	Zebra low	Spodnja zebra
+	Zebra high	Zgornja zebra
+	The levels must ascend.	Ravni morajo naraščati.
+	The monitoring LUT is no longer in the project.	LUT za nadzor ni več v projektu.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zaznalo jedro
+	Kernel driver	Gonilnik jedra
+	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana kompozicija Interop ima podnapise nešifrirane, ker podnapisov Interop ni mogoče šifrirati (ISDCF Doc 14)
+	Note on Picture	Opomba na sliki
+	Click or drag on the Program monitor	Kliknite ali povlecite na programskem monitorju
+	Write a note for this spot…	Napišite opombo za to mesto…
+	Save Grade as LUT…	Shrani barvno korekcijo kot LUT…
+	Identity HaldCLUT…	Nevtralni HaldCLUT…
+	Import CDL…	Uvozi CDL…
+	Export CDL…	Izvozi CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Shrani barvne učinke posnetka kot LUT .cube ali .clf
+	LUT size	Velikost LUT
+	not a per-pixel color effect	ni barvni učinek po slikovnih pikah
+	masked effect	učinek z masko
+	keyframed: current frame value used	s ključnimi sličicami: uporabljena je vrednost trenutne sličice
+	HSL Denoise	HSL odstranjevanje šuma
+	HSL Blur	HSL zameglitev
+	HSL Show Mask	HSL prikaz maske
+	{path}: grade saved as LUT	{path}: korekcija shranjena kot LUT
+	Not in the LUT: {effect} ({reason})	Ni v LUT: {effect} ({reason})
+	ASC CDL correction	Korekcija ASC CDL
+	LUT Library	Knjižnica LUT
+	User LUT folder	Mapa uporabniških LUT
+	Validate…	Preveri…
+	3D Asset Check	Preverjanje 3D-vira
+	Skeleton:	Okostje:
+	Check results:	Rezultati preverjanja:
+	Save Report…	Shrani poročilo…
+	Not verifiable	Ni mogoče preveriti
+	Check error	Napaka preverjanja
+	The report was saved.	Poročilo je shranjeno.
+	Bank {bank} of {banks}	Banka {bank} od {banks}
+	This codec cannot go into the chosen container.	Tega kodeka ni mogoče dati v izbrani vsebnik.
+	This container is not supported for copying.	Ta vsebnik ni podprt za kopiranje.
+	This cut point cannot be copied without re-encoding.	Te točke reza ni mogoče kopirati brez ponovnega kodiranja.
+	The settings do not match the source.	Nastavitve se ne ujemajo z virom.
+	The source has invalid timestamps.	Vir ima neveljavne časovne žige.
+	This stream format cannot be copied unchanged.	Te oblike toka ni mogoče kopirati nespremenjene.
+	A bit-exact copy would need a change to the stream data.	Bitno enaka kopija bi zahtevala spremembo podatkov toka.
+	This change is not allowed in this copy mode.	Ta sprememba v tem načinu kopiranja ni dovoljena.
+	The bit-exact copy failed its check.	Bitno enaka kopija ni prestala preverjanja.
+	The compatible copy failed its check.	Združljiva kopija ni prestala preverjanja.
+	The source file changed during the copy.	Izvorna datoteka se je med kopiranjem spremenila.
+	Reading or writing the file failed.	Branje ali pisanje datoteke ni uspelo.
+	Copy cancelled.	Kopiranje preklicano.
+	The output file could not be written safely.	Izhodne datoteke ni bilo mogoče varno zapisati.
+	HFR Timecode	Časovna koda HFR
+	HFR Timecode…	Časovna koda HFR…
+	Frame count:	Število sličic:
+	Codeword:	Kodna beseda:
+	TLX Inspector	Preglednik TLX
+	TLX Inspector…	Preglednik TLX…
+	Inspect	Preglej
+	Items:	Elementi:
+	Profiles:	Profili:
+	MCA / MGA Labels	MCA / MGA Nalepke
+	MCA / MGA Labels…	MCA / MGA Nalepke…
+	Labels:	Nalepke:
+	ST 2046-1 Safe Areas	ST 2046-1 Varna območja
+	Safe Area Preset:	Prednastavitev varnega območja:
+	3-D Camera	3D kamera
+	Field of View	Vidno polje
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: sledi resnični 3D poti kamere, zato posnetki z globino in premikajočo se kamero ostanejo naravni. Potrebuje kamero, ki se res premika; sicer uporabi Subspace Warp.
+	List Cameras	Seznam kamer
+	Get Camera	Pridobi kamero
+	Set Camera	Nastavi kamero
+	Delete Camera	Izbriši kamero
 	Use embedded ICC color profiles in still images	Uporabi vdelane barvne profile ICC v mirujočih slikah
 	ICC profile: {profile}	Profil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: poškodovan ali nepodprt, prikazan kot sRGB

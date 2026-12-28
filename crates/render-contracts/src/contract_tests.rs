@@ -15,7 +15,7 @@ fn video_frame_field_list_is_pinned() {
     let _ = fields;
     let _: Option<ColorInfo> = None;
     let side = FrameSideData::default();
-    let FrameSideData { source: _, rotation: _, hdr: _, dynamic_hdr: _, residency: _ } = side;
+    let FrameSideData { source: _, timecode: _, rotation: _, hdr: _, dynamic_hdr: _, residency: _ } = side;
 }
 
 #[test]
@@ -97,4 +97,22 @@ fn the_progress_total_may_move_while_a_job_runs() {
         let f = e.progress.map(|p| p.fraction()).unwrap_or(-1.0);
         assert!((0.0..=1.0).contains(&f), "{done}/{total}: {f}");
     }
+}
+
+/// The source timecode rides in the side data (plan 2b, Frame ABI): absent by default and then
+/// absent from the JSON, so a peer that does not know the field sees no difference; present, it
+/// survives a JSON round trip unchanged.
+#[test]
+fn the_timecode_is_optional_side_data_and_round_trips() {
+    let none = FrameSideData::default();
+    assert_eq!(none.timecode, None);
+    let json = serde_json::to_string(&none).unwrap_or_default();
+    assert!(!json.contains("timecode"), "{json}");
+
+    let with = FrameSideData { timecode: Some("01:00:00;02".into()), ..FrameSideData::default() };
+    let s = serde_json::to_string(&with).unwrap_or_default();
+    assert!(s.contains("\"timecode\":\"01:00:00;02\""), "{s}");
+    assert_eq!(serde_json::from_str::<FrameSideData>(&s).ok(), Some(with));
+    // an older peer's side data (no field) still reads
+    assert_eq!(serde_json::from_str::<FrameSideData>("{}").ok(), Some(FrameSideData::default()));
 }

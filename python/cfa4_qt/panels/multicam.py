@@ -26,6 +26,7 @@ UI commands ``multicam.toggleView`` (Shift+0), ``multicam.recordToggle`` (0) and
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable
 from typing import Any
 
@@ -129,7 +130,7 @@ class MulticamGrid(QWidget):
     def __init__(self, engine: EngineClient, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("program.multicam.grid")
-        self.setMinimumWidth(120)
+        self.setMinimumWidth(scale.px(120))
         self.engine = engine
         self.info: dict[str, Any] = {}
         self.image: QImage | None = None
@@ -223,7 +224,7 @@ class MulticamGrid(QWidget):
         self.engine.call(
             "multicam.frame",
             {"time": t, "maxWidth": min(8192, width), "maxHeight": min(8192, height), "scale": scale, "playing": playing},
-            on_reply=lambda r, b, k=key: self._on_frame(k, r, b),
+            on_reply=functools.partial(self._on_frame, key),
             on_error=self._on_error,
         )
 
@@ -370,7 +371,8 @@ class MulticamController(QObject):
 
     @property
     def grid(self) -> MulticamGrid:
-        return self.monitor.grid
+        grid: MulticamGrid = self.monitor.grid
+        return grid
 
     def toggle_record(self, on: bool | None = None) -> None:
         self.grid.set_record(not self.grid.record_on if on is None else bool(on))
@@ -452,7 +454,7 @@ class SyncDialog(QDialog):
             row.addWidget(QLabel(tr("Clip Name:") if pre == "merge" else tr("Sequence Name:"), self))
             self.name = QLineEdit(self)
             self.name.setObjectName(f"{pre}.name")
-            self.name.setMinimumWidth(300)
+            self.name.setMinimumWidth(scale.px(300))
             row.addWidget(self.name, 1)
             lay.addLayout(row)
         lay.addWidget(self.summary)
@@ -465,7 +467,7 @@ class SyncDialog(QDialog):
         self.marker = QLineEdit(self)
         self.marker.setObjectName(f"{pre}.marker")
         self.marker.setPlaceholderText(tr("first marker"))
-        self.marker.setMaximumWidth(160)
+        self.marker.setMaximumWidth(scale.px(160))
         for key, label in METHODS:
             row = QHBoxLayout()
             b = QRadioButton(tr(label), self)
@@ -512,7 +514,7 @@ class SyncDialog(QDialog):
             self.track = QLineEdit(self)
             self.track.setObjectName("sync.track")
             self.track.setPlaceholderText(tr("lowest (V1…)"))
-            self.track.setMaximumWidth(110)
+            self.track.setMaximumWidth(scale.px(110))
             row.addWidget(self.track)
             row.addStretch(1)
             lay.addLayout(row)
@@ -734,7 +736,7 @@ class EditCamerasDialog(QDialog):
             row.addWidget(on)
             thumb = QLabel(body)
             thumb.setObjectName(f"editCameras.thumb.{a}")
-            thumb.setFixedSize(self.THUMB_W, self.THUMB_W * 9 // 16)
+            thumb.setFixedSize(self.THUMB_W, self.THUMB_W * scale.px(9) // scale.px(16))
             thumb.setAlignment(Qt.AlignmentFlag.AlignCenter)
             thumb.setStyleSheet(f"background: {theme.current().tl_bg}; color: {theme.current().text_dim}; font-size: {scale.font_px(10)}px;")
             if cam.get("video") is False:
@@ -743,7 +745,7 @@ class EditCamerasDialog(QDialog):
             row.addWidget(QLabel(str(a + 1), body))
             name = QLineEdit(str(cam.get("name") or ""), body)
             name.setObjectName(f"editCameras.name.{a}")
-            name.setMinimumWidth(180)
+            name.setMinimumWidth(scale.px(180))
             row.addWidget(name, 1)
             rows.addLayout(row)
             self.enabled[a], self.names[a], self.thumbs[a] = on, name, thumb
@@ -751,12 +753,12 @@ class EditCamerasDialog(QDialog):
                 engine.call(
                     "multicam.angleFrame",
                     {"sequence": self.sequence, "angle": a, "time": source_time, "maxWidth": self.THUMB_W * 2},
-                    on_reply=lambda r, b, lab=thumb: self._thumb(lab, r, b),
+                    on_reply=functools.partial(self._thumb, thumb),
                 )
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setWidget(body)
-        scroll.setMaximumHeight(420)
+        scroll.setMaximumHeight(scale.px(420))
         lay.addWidget(scroll)
         self.error = QLabel("", self)
         self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")

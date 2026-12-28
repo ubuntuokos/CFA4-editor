@@ -31,6 +31,10 @@ use rayon::prelude::*;
 
 use super::perspective::{self, BANDS};
 use super::*;
+use crate::camera_path::{self, CameraPath, Step};
+use crate::camera_smooth;
+use crate::camera_warp::{self, Outcome, Reason};
+use crate::epipolar::M3;
 use crate::subspace::{self, Params, Smoothed};
 use crate::track::{Gray, Prepared};
 use crate::trajectories::{self, Track, Trajectories};
@@ -232,6 +236,8 @@ struct Plan {
     band_offsets: Vec<[Vec2; BANDS]>,
     cover_crop: f64,
     cover_auto: f64,
+    /// 3-D Camera only: why the Subspace Warp was used instead (`None`: the 3-D path was used).
+    fallback: Option<Reason>,
 }
 
 type TrajCache = Mutex<HashMap<u64, Arc<Trajectories>>>;
@@ -250,6 +256,17 @@ pub(super) fn clear_cache() {
     if let Ok(mut c) = traj_cache().lock() {
         c.clear();
     }
+    if let Ok(mut c) = plan_cache().lock() {
+        c.clear();
+    }
+    if let Ok(mut c) = camera_cache().lock() {
+        c.clear();
+    }
+}
+
+/// Forget the plans only (the analysis and the camera paths stay): for timing what a method adds.
+#[cfg(test)]
+pub(super) fn drop_plans() {
     if let Ok(mut c) = plan_cache().lock() {
         c.clear();
     }
@@ -455,22 +472,62 @@ fn repaired(tr: &Trajectories) -> (Trajectories, Vec<[Vec2; BANDS]>) {
     (Trajectories { w: tr.w, h: tr.h, frames: tr.frames, tracks }, offsets)
 }
 
-fn plan(env: &dyn FxEnv, tr: &Trajectories, detailed: bool, smooth_frames: f64, no_motion: bool, max_scale: f64, rolling: bool) -> Option<Arc<Plan>> {
-    let key = [0x5355_504Cu64, env.clip_key(), detailed as u64, smooth_frames.to_bits(), no_motion as u64, max_scale.to_bits(), rolling as u64]
-        .into_iter()
-        .fold(0xcbf2_9ce4_8422_2325, mix);
+/// The 3-D Camera method's settings (`None`: the Subspace Warp itself).
+#[derive(Clone, Copy)]
+struct Camera3d {
+    fov: f64,
+    detailed: bool,
+}
+
+#[allow(clippy::too_many_arguments)]
+fn plan(
+    env: &dyn FxEnv,
+    tr: &Trajectories,
+    detailed: bool,
+    smooth_frames: f64,
+    no_motion: bool,
+    max_scale: f64,
+    rolling: bool,
+    three_d: Option<Camera3d>,
+) -> Option<Arc<Plan>> {
+    let key = [
+        0x5355_504Cu64,
+        env.clip_key(),
+        detailed as u64,
+        smooth_frames.to_bits(),
+        no_motion as u64,
+        max_scale.to_bits(),
+        rolling as u64,
+        three_d.map_or(0, |c| c.fov.to_bits() ^ 1),
+    ]
+    .into_iter()
+    .fold(0xcbf2_9ce4_8422_2325, mix);
     if let Some(p) = plan_cache().lock().ok().and_then(|c| c.get(&key).cloned()) {
+        record_fallback(p.fallback);
         return Some(p);
     }
     let (repaired_tr, band_offsets) = if rolling { repaired(tr) } else { (Trajectories::default(), Vec::new()) };
     let tr = if rolling { &repaired_tr } else { tr };
     let window = if no_motion { tr.frames.min(90) } else { ((smooth_frames * 6.0).round() as usize).clamp(16, 90) };
     let sigma = if no_motion { window as f64 } else { smooth_frames.clamp(1.0, window as f64 / 3.0) };
-    let smoothed: Smoothed = subspace::smooth(tr, &Params { window, rank: 6, sigma }).unwrap_or_else(|| Smoothed { frames: vec![Vec::new(); tr.frames] });
+    let mut fallback = None;
+    let mut smoothed: Option<Smoothed> = None;
+    if let Some(c) = three_d {
+        let dir = super::temporal::analysis_cache_dir();
+        let path = camera_path_in(env, tr, c.fov, c.detailed, rolling, dir.as_deref())?;
+        let sm = camera_smooth::smooth(&path, sigma, no_motion);
+        match camera_warp::target_pairs(tr, &path, &sm, c.fov) {
+            Outcome::Pairs(p) => smoothed = Some(p),
+            Outcome::Fallback(r) => fallback = Some(r),
+        }
+    }
+    let smoothed: Smoothed = smoothed
+        .unwrap_or_else(|| subspace::smooth(tr, &Params { window, rank: 6, sigma }).unwrap_or_else(|| Smoothed { frames: vec![Vec::new(); tr.frames] }));
     let (aw, ah) = (tr.w as f64, tr.h as f64);
     let meshes: Vec<Mesh> = smoothed.frames.par_iter().map(|pairs| fit_mesh(pairs, aw, ah)).collect();
     let worst = |max: f64| meshes.par_iter().map(|m| cover_scale(m, max)).reduce(|| 1.0, f64::max);
-    let p = Arc::new(Plan { cover_crop: worst(4.0), cover_auto: worst(max_scale), meshes, band_offsets });
+    let p = Arc::new(Plan { cover_crop: worst(4.0), cover_auto: worst(max_scale), meshes, band_offsets, fallback });
+    record_fallback(p.fallback);
     if let Ok(mut c) = plan_cache().lock() {
         if c.len() > 64 {
             c.clear();
@@ -480,9 +537,190 @@ fn plan(env: &dyn FxEnv, tr: &Trajectories, detailed: bool, smooth_frames: f64, 
     Some(p)
 }
 
+// ---- the 3-D camera path on disk ------------------------------------------------------------
+
+/// Bump when the camera-path estimate changes (`camera_path`, `epipolar`): old files stop matching.
+const CAMERA_VERSION: u64 = 1;
+const CAMERA_MAGIC: &[u8; 8] = b"CFA4CAM1";
+
+type CameraCache = Mutex<HashMap<u64, Arc<CameraPath>>>;
+fn camera_cache() -> &'static CameraCache {
+    static C: OnceLock<CameraCache> = OnceLock::new();
+    C.get_or_init(Default::default)
+}
+
+/// Why the last 3-D Camera plan fell back to the Subspace Warp: 0 none, 1 low parallax, 2 no pose.
+static LAST_FALLBACK: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+fn record_fallback(r: Option<Reason>) {
+    let v = match r {
+        None => 0,
+        Some(Reason::LowParallax) => 1,
+        Some(Reason::NoPose) => 2,
+    };
+    LAST_FALLBACK.store(v, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// `Some("lowParallax" | "noPose")` when the latest 3-D Camera plan used the Subspace Warp instead.
+pub fn camera_fallback() -> Option<&'static str> {
+    match LAST_FALLBACK.load(std::sync::atomic::Ordering::Relaxed) {
+        1 => Some("lowParallax"),
+        2 => Some("noPose"),
+        _ => None,
+    }
+}
+
+fn camera_disk_key(media: u64, n: usize, fps: f64, detailed: bool, rolling: bool, fov: f64) -> u64 {
+    [
+        0x5355_4243u64,
+        ANALYSIS_VERSION,
+        CAMERA_VERSION,
+        media,
+        n as u64,
+        fps.to_bits(),
+        detailed as u64,
+        rolling as u64,
+        fov.to_bits(),
+        trajectories::TARGET_POINTS as u64,
+    ]
+    .into_iter()
+    .fold(0xcbf2_9ce4_8422_2325, mix)
+}
+
+fn camera_file_for(dir: &Path, key: u64) -> PathBuf {
+    dir.join(format!("stabilizer-camera-{key:016x}.bin"))
+}
+
+pub(super) fn encode_camera(key: u64, p: &CameraPath) -> Vec<u8> {
+    let n = p.rotations.len();
+    let mut b = Vec::with_capacity(20 + n * (72 + 24) + p.steps.len() * 18);
+    b.extend_from_slice(CAMERA_MAGIC);
+    b.extend_from_slice(&key.to_le_bytes());
+    b.extend_from_slice(&(n as u32).to_le_bytes());
+    for r in &p.rotations {
+        for v in r.iter().flatten() {
+            b.extend_from_slice(&v.to_le_bytes());
+        }
+    }
+    for c in &p.centers {
+        for v in c {
+            b.extend_from_slice(&v.to_le_bytes());
+        }
+    }
+    for s in &p.steps {
+        b.push(s.ok as u8);
+        b.push(s.low_parallax as u8);
+        b.extend_from_slice(&(s.inliers as u32).to_le_bytes());
+        b.extend_from_slice(&s.scale.to_le_bytes());
+    }
+    b
+}
+
+/// A stored camera path, or `None` for anything that is not exactly what [`encode_camera`] wrote
+/// for `key` (wrong magic or key, a size that does not add up, a non-finite number).
+pub(super) fn decode_camera(key: u64, b: &[u8]) -> Option<CameraPath> {
+    let (magic, rest) = b.split_at_checked(8)?;
+    if magic != CAMERA_MAGIC || u64::from_le_bytes(rest.get(0..8)?.try_into().ok()?) != key {
+        return None;
+    }
+    let n = u32::from_le_bytes(rest.get(8..12)?.try_into().ok()?) as usize;
+    if !(2..=MAX_FRAMES).contains(&n) {
+        return None;
+    }
+    let body = rest.get(12..)?;
+    let per_step = 14usize;
+    if body.len() != n.checked_mul(96)?.checked_add((n - 1).checked_mul(per_step)?)? {
+        return None;
+    }
+    let f = |o: usize| -> Option<f64> {
+        let v = f64::from_le_bytes(body.get(o..o.checked_add(8)?)?.try_into().ok()?);
+        v.is_finite().then_some(v)
+    };
+    let mut rotations: Vec<M3> = Vec::with_capacity(n);
+    for i in 0..n {
+        let mut r = [[0.0; 3]; 3];
+        for (j, v) in r.iter_mut().flatten().enumerate() {
+            *v = f(i * 72 + j * 8)?;
+        }
+        rotations.push(r);
+    }
+    let mut centers = Vec::with_capacity(n);
+    for i in 0..n {
+        let mut c = [0.0; 3];
+        for (j, v) in c.iter_mut().enumerate() {
+            *v = f(n * 72 + i * 24 + j * 8)?;
+        }
+        centers.push(c);
+    }
+    let base = n * 96;
+    let mut steps = Vec::with_capacity(n - 1);
+    for i in 0..n - 1 {
+        let o = base + i * per_step;
+        let (ok, low) = (*body.get(o)?, *body.get(o + 1)?);
+        if ok > 1 || low > 1 {
+            return None;
+        }
+        let inliers = u32::from_le_bytes(body.get(o + 2..o + 6)?.try_into().ok()?) as usize;
+        steps.push(Step { ok: ok == 1, low_parallax: low == 1, inliers, scale: f(o + 6)? });
+    }
+    Some(CameraPath { rotations, centers, steps })
+}
+
+fn store_camera(dir: &Path, key: u64, p: &CameraPath) {
+    let tmp = dir.join(format!(".stabilizer-camera-{key:016x}.{}.tmp", std::process::id()));
+    let done =
+        std::fs::create_dir_all(dir).and_then(|_| std::fs::write(&tmp, encode_camera(key, p))).and_then(|_| std::fs::rename(&tmp, camera_file_for(dir, key)));
+    if done.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+}
+
+/// The clip's camera path: from memory, then from the analysis folder `dir`, and only then
+/// estimated from the trajectories `tr` (and stored in both). `None` when the estimate was stopped.
+pub(crate) fn camera_path_in(env: &dyn FxEnv, tr: &Trajectories, fov: f64, detailed: bool, rolling: bool, dir: Option<&Path>) -> Option<Arc<CameraPath>> {
+    let fps = env.frame_rate().max(1.0);
+    let mem_key =
+        [0x5355_4244u64, env.clip_key(), detailed as u64, rolling as u64, fov.to_bits(), tr.frames as u64].into_iter().fold(0xcbf2_9ce4_8422_2325, mix);
+    if let Some(p) = camera_cache().lock().ok().and_then(|c| c.get(&mem_key).cloned()) {
+        return Some(p);
+    }
+    let on_disk = dir.zip(env.media_key()).map(|(d, m)| (d, camera_disk_key(m, tr.frames, fps, detailed, rolling, fov)));
+    let remember = |p: Arc<CameraPath>| {
+        if let Ok(mut c) = camera_cache().lock() {
+            if c.len() > 16 {
+                c.clear();
+            }
+            c.insert(mem_key, p.clone());
+        }
+        p
+    };
+    if let Some((d, k)) = on_disk
+        && let Some(p) = std::fs::read(camera_file_for(d, k)).ok().and_then(|b| decode_camera(k, &b))
+        && p.rotations.len() == tr.frames
+    {
+        return Some(remember(Arc::new(p)));
+    }
+    let p = Arc::new(camera_path::estimate(tr, fov, &|| cfa4_media::cancel::cancelled())?);
+    if let Some((d, k)) = on_disk {
+        store_camera(d, k, &p);
+    }
+    Some(remember(p))
+}
+
 /// Warp Stabilizer with Method = Subspace Warp: see the module docs. Leaves the image unchanged
 /// without an environment or when the clip can't be analysed.
 pub fn warp_stabilizer(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    run(img, e, cx, false);
+}
+
+/// Warp Stabilizer with Method = 3-D Camera: the same mesh warp, with the smoothing done on a 3-D
+/// camera path ([`crate::camera_path`]); the Subspace Warp's own smoothing where the clip has no
+/// usable parallax (see [`camera_fallback`]).
+pub fn warp_stabilizer_3d(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    run(img, e, cx, true);
+}
+
+fn run(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>, three_d: bool) {
     let Some(env) = cx.env else { return };
     let detailed = bv(e, "detailed");
     let Some((tr, fps)) = trajectories_of(env, cx.seconds, detailed) else { return };
@@ -490,7 +728,8 @@ pub fn warp_stabilizer(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let smooth = fv(e, "smoothness", cx) as f64 / 100.0 * fps;
     let crop_less = fv(e, "crop_less", cx) as f64 / 100.0;
     let max_scale = (fv(e, "max_scale", cx) as f64 / 100.0).max(1.0);
-    let Some(plan) = plan(env, &tr, detailed, smooth * (0.5 + crop_less), chv(e, "result") == 1, max_scale, bv(e, "rolling_shutter")) else { return };
+    let camera = three_d.then(|| Camera3d { fov: (fv(e, "fov", cx) as f64).clamp(10.0, 150.0), detailed });
+    let Some(plan) = plan(env, &tr, detailed, smooth * (0.5 + crop_less), chv(e, "result") == 1, max_scale, bv(e, "rolling_shutter"), camera) else { return };
     let framing = chv(e, "framing");
     let safe = 1.0 + fv(e, "action_safe", cx) as f64 / 100.0;
     let extra = fv(e, "additional_scale", cx) as f64 / 100.0;

@@ -16,6 +16,7 @@
 pub mod gesture;
 pub mod midi;
 pub mod midi_out;
+pub mod osc;
 
 use serde::{Deserialize, Serialize};
 use std::fmt;
