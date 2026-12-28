@@ -1412,6 +1412,12 @@ impl Default for ProjectSettings {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Project {
     pub name: String,
+    /// Stable identity of this project (a UUID string), independent of its name and path.
+    /// Project memory and every other per-project store are keyed by it, so it is not an edit:
+    /// undo and redo keep it, and a copy of the project gets a new one. Empty until the engine
+    /// assigns it (new projects at creation, older files at their first save). Schema v25.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub project_uuid: String,
     pub settings: ProjectSettings,
     pub root: Bin,
     pub items: BTreeMap<ItemId, ProjectItem>,
@@ -1572,6 +1578,7 @@ impl Project {
 
     pub fn new(name: &str) -> Self {
         Self {
+            project_uuid: String::new(),
             name: name.into(),
             settings: ProjectSettings::default(),
             root: Bin { id: BinId(0), name: name.into(), children: Vec::new() },

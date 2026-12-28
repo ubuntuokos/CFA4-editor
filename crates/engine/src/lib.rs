@@ -117,6 +117,7 @@ pub mod previews;
 pub mod program_overlay;
 pub mod project_archive;
 pub mod project_check;
+pub(crate) mod project_id;
 pub mod project_manager;
 pub mod project_panel;
 pub mod project_tools;
@@ -896,7 +897,7 @@ impl Default for Session {
 impl Session {
     pub fn new(services: Arc<dyn Services>) -> Self {
         Self {
-            project: Arc::new(Project::new("Untitled")),
+            project: Arc::new(project_id::untitled()),
             history: History { limit: 200, ..Default::default() },
             revision: 1,
             saved_revision: 1,
@@ -1521,7 +1522,9 @@ impl Session {
             n += 1;
         }
         if let Some(prev) = earliest {
+            let id = self.project.project_uuid.clone();
             self.project = prev;
+            self.keep_project_identity(&id);
             self.history.merge_key = None;
             self.fix_state();
             self.bump();
@@ -1561,6 +1564,7 @@ impl Session {
         let (label, prev) = self.history.undo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, prev);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.redo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
@@ -1571,10 +1575,19 @@ impl Session {
         let (label, next) = self.history.redo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, next);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.undo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
         Some(label)
+    }
+
+    /// The project's identity is not an edit: after restoring an older snapshot (undo, redo,
+    /// cancelled drag or group) the current id stays.
+    pub(crate) fn keep_project_identity(&mut self, id: &str) {
+        if self.project.project_uuid != id {
+            Arc::make_mut(&mut self.project).project_uuid = id.to_owned();
+        }
     }
 
     /// Drop dangling references after undo/redo/delete.
@@ -2070,6 +2083,8 @@ mod project_archive_tests;
 mod project_check_tests;
 #[cfg(test)]
 mod project_damage_tests;
+#[cfg(test)]
+mod project_id_tests;
 #[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]

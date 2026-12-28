@@ -124,7 +124,8 @@ pub fn run(s: &mut Session, p: &Value) -> Result<Value> {
     let project_path = dest_dir.join(format!("{name}.fcproj")).to_string_lossy().into_owned();
 
     // ---- the new project
-    let mut proj = (*s.project).clone();
+    // the collected or consolidated project is a copy, with its own identity
+    let mut proj = crate::project_id::copy_of(&s.project);
     if exclude_unused {
         let keep: BTreeSet<ItemId> = proj
             .items
