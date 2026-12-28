@@ -62,7 +62,7 @@ class ReferenceMonitor(QWidget):
         self.display = QComboBox(self)
         self.display.setObjectName("reference.display")
         self.display.addItem(tr("Composite Video"), "composite")
-        self.display.addItem(tr("Lumetri Scopes"), "scopes")
+        self.display.addItem(tr("Video Scopes"), "scopes")
         self.display.activated.connect(lambda _i: self.set_display(str(self.display.currentData())))
         bar = QHBoxLayout()
         bar.setContentsMargins(10, 2, 8, 4)

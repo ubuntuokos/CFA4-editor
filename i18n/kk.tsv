@@ -6903,3 +6903,9 @@ export.summary	Low	төмен
 	Time Format	Уақыт пішімі
 	Scan Presets Folder	Дайындамалар қалтасын сканерлеу
 	Open Presets Folder	Дайындамалар қалтасын ашу
+	Color Grading	Түс грейдингі
+	Video Scopes	Бейне скоптары
+	Color Grading Presets	Түс грейдингі дайындамалары
+	Add Color Grading to clip	Клипке түс грейдингін қосу
+	Enable External Video Output	Сыртқы бейне шығысын қосу
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Түс грейдингі мен маска құралдарында өңделеді (Qt интерфейсінде әзірге жоқ)

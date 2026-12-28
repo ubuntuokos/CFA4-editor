@@ -6904,3 +6904,9 @@ export.summary	Low	ниско
 	Time Format	Формат на времето
 	Scan Presets Folder	Сканиране на папката с настройки
 	Open Presets Folder	Отваряне на папката с настройки
+	Color Grading	Цветова корекция
+	Video Scopes	Видео скопове
+	Color Grading Presets	Настройки за цветова корекция
+	Add Color Grading to clip	Добавяне на цветова корекция към клипа
+	Enable External Video Output	Активиране на външен видеоизход
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Редактира се в инструментите за цветова корекция и маски (все още ги няма в Qt интерфейса)

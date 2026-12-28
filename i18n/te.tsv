@@ -6846,3 +6846,9 @@ export.summary	Low	తక్కువ
 	Time Format	సమయ ఆకృతి
 	Scan Presets Folder	ప్రీసెట్‌ల ఫోల్డర్‌ను స్కాన్ చేయండి
 	Open Presets Folder	ప్రీసెట్‌ల ఫోల్డర్‌ను తెరవండి
+	Color Grading	కలర్ గ్రేడింగ్
+	Video Scopes	వీడియో స్కోప్‌లు
+	Color Grading Presets	కలర్ గ్రేడింగ్ ప్రీసెట్‌లు
+	Add Color Grading to clip	క్లిప్‌కు కలర్ గ్రేడింగ్ జోడించు
+	Enable External Video Output	బాహ్య వీడియో అవుట్‌పుట్‌ను ప్రారంభించు
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	కలర్ గ్రేడింగ్, మాస్క్ సాధనాలలో సవరించబడుతుంది (Qt GUIలో ఇంకా లేవు)

@@ -6884,3 +6884,9 @@
 	Time Format	Формат времени
 	Scan Presets Folder	Сканировать папку пресетов
 	Open Presets Folder	Открыть папку пресетов
+	Color Grading	Цветокоррекция
+	Video Scopes	Видеоосциллографы
+	Color Grading Presets	Пресеты цветокоррекции
+	Add Color Grading to clip	Добавить цветокоррекцию к клипу
+	Enable External Video Output	Включить внешний видеовыход
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Редактируется инструментами цветокоррекции и масок (в интерфейсе Qt их пока нет)

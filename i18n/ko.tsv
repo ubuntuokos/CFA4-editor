@@ -6895,3 +6895,9 @@
 	Time Format	시간 형식
 	Scan Presets Folder	프리셋 폴더 검색
 	Open Presets Folder	프리셋 폴더 열기
+	Color Grading	컬러 그레이딩
+	Video Scopes	비디오 스코프
+	Color Grading Presets	컬러 그레이딩 프리셋
+	Add Color Grading to clip	클립에 컬러 그레이딩 추가
+	Enable External Video Output	외부 비디오 출력 사용
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	컬러 그레이딩 및 마스크 도구에서 편집합니다(Qt GUI에는 아직 없음)

@@ -6902,3 +6902,9 @@ export.summary	Low	düşük
 	Time Format	Saat Biçimi
 	Scan Presets Folder	Hazır ayar klasörünü tara
 	Open Presets Folder	Hazır ayar klasörünü aç
+	Color Grading	Renk Derecelendirme
+	Video Scopes	Video Skopları
+	Color Grading Presets	Renk Derecelendirme Hazır Ayarları
+	Add Color Grading to clip	Klibe Renk Derecelendirme Ekle
+	Enable External Video Output	Harici Video Çıkışını Etkinleştir
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Renk derecelendirme ve maske araçlarında düzenlenir (Qt arayüzünde henüz yok)

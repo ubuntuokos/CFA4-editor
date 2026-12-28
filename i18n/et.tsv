@@ -6903,3 +6903,9 @@ export.summary	Low	madal
 	Time Format	Ajavorming
 	Scan Presets Folder	Skanni eelseadistuste kausta
 	Open Presets Folder	Ava eelseadistuste kaust
+	Color Grading	Värvikorrektsioon
+	Video Scopes	Videoskoobid
+	Color Grading Presets	Värvikorrektsiooni eelseaded
+	Add Color Grading to clip	Lisa klipile värvikorrektsioon
+	Enable External Video Output	Luba väline videoväljund
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Muudetakse värvikorrektsiooni ja maskide tööriistades (Qt liideses veel puudu)

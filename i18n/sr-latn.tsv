@@ -6903,3 +6903,9 @@ export.summary	Low	nizak
 	Time Format	Format vremena
 	Scan Presets Folder	Skeniraj fasciklu predefinisanih postavki
 	Open Presets Folder	Otvori fasciklu predefinisanih postavki
+	Color Grading	Gradacija boja
+	Video Scopes	Video skopovi
+	Color Grading Presets	Predefinisane postavke gradacije boja
+	Add Color Grading to clip	Dodaj gradaciju boja na klip
+	Enable External Video Output	Omogući spoljni video izlaz
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Uređuje se u alatima za gradaciju boja i maske (još ih nema u Qt interfejsu)

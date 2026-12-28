@@ -6901,3 +6901,9 @@ export.summary	Low	laag
 	Time Format	Tijdnotatie
 	Scan Presets Folder	Voorinstellingenmap scannen
 	Open Presets Folder	Voorinstellingenmap openen
+	Color Grading	Kleurcorrectie en grading
+	Video Scopes	Videoscopes
+	Color Grading Presets	Voorinstellingen voor grading
+	Add Color Grading to clip	Grading aan clip toevoegen
+	Enable External Video Output	Externe video-uitvoer inschakelen
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Wordt bewerkt met de grading- en maskergereedschappen (nog niet in de Qt-interface)

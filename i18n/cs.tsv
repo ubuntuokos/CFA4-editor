@@ -6901,3 +6901,9 @@ export.summary	Low	nízká
 	Time Format	Formát času
 	Scan Presets Folder	Prohledat složku předvoleb
 	Open Presets Folder	Otevřít složku předvoleb
+	Color Grading	Gradace barev
+	Video Scopes	Video skopy
+	Color Grading Presets	Předvolby gradace barev
+	Add Color Grading to clip	Přidat gradaci barev ke klipu
+	Enable External Video Output	Zapnout externí videovýstup
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Upravuje se v nástrojích gradace barev a masek (v rozhraní Qt zatím nejsou)

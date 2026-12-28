@@ -6906,3 +6906,9 @@
 	Time Format	Format de l’heure
 	Scan Presets Folder	Analyser le dossier des préréglages
 	Open Presets Folder	Ouvrir le dossier des préréglages
+	Color Grading	Étalonnage
+	Video Scopes	Scopes vidéo
+	Color Grading Presets	Préréglages d’étalonnage
+	Add Color Grading to clip	Ajouter un étalonnage au plan
+	Enable External Video Output	Activer la sortie vidéo externe
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Se modifie avec les outils d’étalonnage et de masque (pas encore dans l’interface Qt)

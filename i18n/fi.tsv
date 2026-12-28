@@ -6903,3 +6903,9 @@ export.summary	Low	matala
 	Time Format	Aikamuoto
 	Scan Presets Folder	Skannaa esiasetuskansio
 	Open Presets Folder	Avaa esiasetuskansio
+	Color Grading	Värimäärittely
+	Video Scopes	Videoskoopit
+	Color Grading Presets	Värimäärittelyn esiasetukset
+	Add Color Grading to clip	Lisää värimäärittely leikkeeseen
+	Enable External Video Output	Ota ulkoinen videolähtö käyttöön
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Muokataan värimäärittely- ja maskityökaluissa (ei vielä Qt-käyttöliittymässä)

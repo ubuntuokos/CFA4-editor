@@ -6903,3 +6903,9 @@ export.summary	Low	lav
 	Time Format	Tidsformat
 	Scan Presets Folder	Scan forudindstillingsmappen
 	Open Presets Folder	Åbn forudindstillingsmappen
+	Color Grading	Farvegradering
+	Video Scopes	Videoscopes
+	Color Grading Presets	Forudindstillinger til farvegradering
+	Add Color Grading to clip	Føj farvegradering til klippet
+	Enable External Video Output	Aktivér eksternt videooutput
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Redigeres i værktøjerne til farvegradering og masker (endnu ikke i Qt-grænsefladen)

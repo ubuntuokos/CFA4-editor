@@ -6904,3 +6904,9 @@ export.summary	Low	nizka
 	Time Format	Oblika časa
 	Scan Presets Folder	Preišči mapo prednastavitev
 	Open Presets Folder	Odpri mapo prednastavitev
+	Color Grading	Barvna gradacija
+	Video Scopes	Video merilniki
+	Color Grading Presets	Prednastavitve barvne gradacije
+	Add Color Grading to clip	Dodaj barvno gradacijo na posnetek
+	Enable External Video Output	Omogoči zunanji video izhod
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Ureja se z orodji za barvno gradacijo in maske (v vmesniku Qt jih še ni)

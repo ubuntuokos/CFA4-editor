@@ -49,7 +49,7 @@ pub use caption_model::{
     CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
     is_valid_language_tag,
 };
-pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
+pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect, interchange_name, search_aliases};
 pub use essential::{AudioType, EssentialSound};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
 pub use find::{FindOp, FindQuery, FindRow, SearchBin};
@@ -1440,7 +1440,7 @@ pub struct Project {
     pub items: BTreeMap<ItemId, ProjectItem>,
     /// Monotonic id source for all id types.
     pub next_id: u64,
-    /// The project's LUT library (Lumetri Input LUT / Creative Look "Browse…"). LUT files are
+    /// The project's LUT library (Color Grading Input LUT / Creative Look "Browse…"). LUT files are
     /// embedded, so projects render without the original files.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub luts: Vec<ProjectLut>,

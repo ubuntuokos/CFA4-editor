@@ -6908,3 +6908,9 @@
 	Time Format	Formato de tiempo
 	Scan Presets Folder	Analizar la carpeta de ajustes preestablecidos
 	Open Presets Folder	Abrir la carpeta de ajustes preestablecidos
+	Color Grading	Etalonaje de color
+	Video Scopes	Visores de vídeo
+	Color Grading Presets	Ajustes preestablecidos de etalonaje
+	Add Color Grading to clip	Añadir etalonaje de color al clip
+	Enable External Video Output	Activar salida de vídeo externa
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Se edita en las herramientas de etalonaje y máscaras (aún no en la interfaz Qt)

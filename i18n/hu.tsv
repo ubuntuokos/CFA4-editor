@@ -7135,3 +7135,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Time Format	Időformátum
 	Scan Presets Folder	Előbeállítás-mappa beolvasása
 	Open Presets Folder	Előbeállítás-mappa megnyitása
+	Color Grading	Fényelés
+	Video Scopes	Videoszkópok
+	Color Grading Presets	Fényelési előbeállítások
+	Add Color Grading to clip	Fényelés hozzáadása a kliphez
+	Enable External Video Output	Külső videokimenet engedélyezése
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	A fényelés- és maszkeszközökben szerkeszthető (a Qt felületen még nincs)

@@ -6904,3 +6904,9 @@ export.summary	Low	žema
 	Time Format	Laiko formatas
 	Scan Presets Folder	Nuskaityti išankstinių nuostatų aplanką
 	Open Presets Folder	Atverti išankstinių nuostatų aplanką
+	Color Grading	Spalvų gradavimas
+	Video Scopes	Vaizdo skopai
+	Color Grading Presets	Spalvų gradavimo išankstinės nuostatos
+	Add Color Grading to clip	Pridėti spalvų gradavimą prie klipo
+	Enable External Video Output	Įjungti išorinę vaizdo išvestį
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Redaguojama spalvų gradavimo ir kaukių įrankiuose (Qt sąsajoje dar nėra)

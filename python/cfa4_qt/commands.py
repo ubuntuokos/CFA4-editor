@@ -369,7 +369,7 @@ PANEL_NAMES = {
     "AudioTrackMixer": "Audio Track Mixer",
     "AudioClipMixer": "Audio Clip Mixer",
     "EssentialGraphics": "Essential Graphics",
-    "LumetriColor": "Lumetri Color",
+    "LumetriColor": "Color Grading",
     "Inspector": "Properties",
 }
 

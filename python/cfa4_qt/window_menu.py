@@ -83,6 +83,16 @@ PANELS = (
     PanelEntry(N_("Project Notes")),
 )
 
+# The panels whose shown name differs from their id (dock object names, saved layouts and the
+# control protocol keep the id; upstream #1880 renamed the labels).
+PANEL_TITLES = {"Lumetri Color": N_("Color Grading"), "Lumetri Scopes": N_("Video Scopes")}
+
+
+def panel_title(name: str) -> str:
+    """A panel's shown (untranslated) name for its id."""
+    return PANEL_TITLES.get(name, name)
+
+
 # egui workspaces (crates/ui-egui/src/menus.rs window.workspace.*) and their shortcuts
 DEFAULT_WORKSPACE = "Editing"
 EGUI_WORKSPACES = (
@@ -255,7 +265,7 @@ class EditWorkspacesDialog(QDialog):
 def panel_action(window: QMainWindow, entry: PanelEntry, dock: QDockWidget | None, central: QWidget | None) -> QAction:
     """A Window-menu entry: shows and brings forward the panel, or closes it when it is
     already open in front; disabled when the Qt GUI has no such panel yet."""
-    action = QAction(tr(entry.title), window)
+    action = QAction(tr(panel_title(entry.title)), window)
     action.setObjectName(f"window.panel.{entry.title.replace(' ', '')}")
     if dock is not None:
         action.setCheckable(True)
@@ -312,7 +322,7 @@ def build_window_menu(
     ws.setToolTipsVisible(True)
     group = QActionGroup(window)
     for name, key in (*EGUI_WORKSPACES, (ALL_PANELS, "")):
-        a = QAction(tr(name), window)
+        a = QAction(tr(panel_title(name)), window)
         a.setObjectName(f"window.workspace.{name.replace(' ', '')}")
         a.setCheckable(True)
         a.setChecked(workspaces.current == name)

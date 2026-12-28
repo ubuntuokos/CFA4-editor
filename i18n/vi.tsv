@@ -6901,3 +6901,9 @@ export.summary	Low	thấp
 	Time Format	Định dạng thời gian
 	Scan Presets Folder	Quét thư mục thiết lập sẵn
 	Open Presets Folder	Mở thư mục thiết lập sẵn
+	Color Grading	Chỉnh màu
+	Video Scopes	Phạm vi video
+	Color Grading Presets	Thiết lập chỉnh màu sẵn
+	Add Color Grading to clip	Thêm chỉnh màu vào clip
+	Enable External Video Output	Bật đầu ra video ngoài
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Chỉnh sửa trong công cụ chỉnh màu và mặt nạ (chưa có trong giao diện Qt)

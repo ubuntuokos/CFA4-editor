@@ -124,7 +124,7 @@ from .timecode_sync import TimecodeSyncLink
 from .timecode import TICKS_PER_SECOND, time_display
 from .dcpomatic_menu import add_export_items as add_dcpomatic_export_items
 from .tools_menu import build_tools_menu
-from .window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE, Workspaces, bind_free, build_window_menu, window_commands
+from .window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE, Workspaces, bind_free, build_window_menu, panel_title, window_commands
 
 # egui's EXPORT_SAVE_DIALOGS: exports that ask where to save (filter label, extension)
 EXPORT_SAVES = {
@@ -957,7 +957,7 @@ class MainWindow(QMainWindow):
                 bar.hide()
 
     def _dock(self, name: str, widget: QWidget, area: Qt.DockWidgetArea) -> QDockWidget:
-        dock = QDockWidget(tr(name), self)
+        dock = QDockWidget(tr(panel_title(name)), self)
         dock.setObjectName(f"dock.{name}")
         dock.setWidget(widget)
         self.addDockWidget(area, dock)
@@ -1013,7 +1013,7 @@ class MainWindow(QMainWindow):
                 bar = QWidget(dock)
                 bar.setObjectName(f"dock.{name}.{mode}")
                 bar.setFixedHeight(scale.px(6) if mode == "grip" else 0)
-                bar.setToolTip(tr(name))
+                bar.setToolTip(tr(panel_title(name)))
                 dock.setTitleBarWidget(bar)
         dock_commands.add_menu_buttons(self)
 
@@ -1415,7 +1415,7 @@ class MainWindow(QMainWindow):
         TR.set_language(code)
         self.settings.setValue("language", code)
         for name, dock in self.docks.items():
-            dock.setWindowTitle(tr(name))
+            dock.setWindowTitle(tr(panel_title(name)))
         for cid, action in self.registry.actions.items():
             action.setText(tr(self.registry.commands[cid].label))
         self._build_menus()
@@ -1619,7 +1619,7 @@ class MainWindow(QMainWindow):
         menu.setObjectName("header.workspaces.menu")
         current = self.workspaces.current
         for name in self.workspaces.all_names():
-            a = menu.addAction(tr(name))
+            a = menu.addAction(tr(panel_title(name)))
             a.setObjectName(f"header.workspaces.{name.replace(' ', '')}")
             a.setCheckable(True)
             a.setChecked(name == current)

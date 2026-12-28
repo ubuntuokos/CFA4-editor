@@ -6910,3 +6910,9 @@
 	Time Format	時間形式
 	Scan Presets Folder	プリセットフォルダーをスキャン
 	Open Presets Folder	プリセットフォルダーを開く
+	Color Grading	カラーグレーディング
+	Video Scopes	ビデオスコープ
+	Color Grading Presets	カラーグレーディングプリセット
+	Add Color Grading to clip	クリップにカラーグレーディングを追加
+	Enable External Video Output	外部ビデオ出力を有効にする
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	カラーグレーディングとマスクのツールで編集します（Qt GUI にはまだありません）

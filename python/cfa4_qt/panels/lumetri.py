@@ -594,7 +594,7 @@ class LumetriColorPanel(QWidget):
         self.placeholder = QLabel(tr("(no clip selected)"), self)
         self.placeholder.setObjectName("lumetri.placeholder")
         self.placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.add_button = QPushButton(tr("Add Lumetri Color to clip"), self)
+        self.add_button = QPushButton(tr("Add Color Grading to clip"), self)
         self.add_button.setObjectName("lumetri.add")
         self.add_button.clicked.connect(self._add)
         self.body = QWidget(self)

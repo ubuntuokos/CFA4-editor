@@ -6904,3 +6904,9 @@ export.summary	Low	დაბალი
 	Time Format	დროის ფორმატი
 	Scan Presets Folder	პრესეტების საქაღალდის სკანირება
 	Open Presets Folder	პრესეტების საქაღალდის გახსნა
+	Color Grading	ფერის გრეიდინგი
+	Video Scopes	ვიდეო სკოპები
+	Color Grading Presets	ფერის გრეიდინგის პრესეტები
+	Add Color Grading to clip	კლიპზე ფერის გრეიდინგის დამატება
+	Enable External Video Output	გარე ვიდეო გამოსვლის ჩართვა
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	რედაქტირდება ფერის გრეიდინგისა და ნიღბის ხელსაწყოებში (Qt ინტერფეისში ჯერ არ არის)

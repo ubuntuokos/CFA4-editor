@@ -6881,3 +6881,9 @@
 	Time Format	时间格式
 	Scan Presets Folder	扫描预设文件夹
 	Open Presets Folder	打开预设文件夹
+	Color Grading	调色
+	Video Scopes	视频示波器
+	Color Grading Presets	调色预设
+	Add Color Grading to clip	为剪辑添加调色
+	Enable External Video Output	启用外部视频输出
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	在调色和蒙版工具中编辑（Qt 界面中尚未提供）

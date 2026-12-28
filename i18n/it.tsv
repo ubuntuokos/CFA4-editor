@@ -6901,3 +6901,9 @@
 	Time Format	Formato ora
 	Scan Presets Folder	Scansiona la cartella dei preset
 	Open Presets Folder	Apri la cartella dei preset
+	Color Grading	Color grading
+	Video Scopes	Strumenti di analisi video
+	Color Grading Presets	Preset di color grading
+	Add Color Grading to clip	Aggiungi color grading alla clip
+	Enable External Video Output	Abilita uscita video esterna
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Si modifica negli strumenti di color grading e maschera (non ancora nell’interfaccia Qt)

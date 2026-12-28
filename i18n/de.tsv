@@ -6908,3 +6908,9 @@
 	Time Format	Zeitformat
 	Scan Presets Folder	Vorgabenordner neu einlesen
 	Open Presets Folder	Vorgabenordner öffnen
+	Color Grading	Farbgrading
+	Video Scopes	Videoskope
+	Color Grading Presets	Farbgrading-Vorgaben
+	Add Color Grading to clip	Farbgrading zum Clip hinzufügen
+	Enable External Video Output	Externe Videoausgabe aktivieren
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Wird in den Farbgrading- und Maskenwerkzeugen bearbeitet (noch nicht in der Qt-Oberfläche)

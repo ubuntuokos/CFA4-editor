@@ -335,7 +335,7 @@ class EffectsPanel(QWidget):
                 presets = [p for p in self.lumetri.get("presets") or [] if isinstance(p, dict) and match(p.get("name"))]
                 if not presets:
                     continue
-                f = self._folder(None, top, top)
+                f = self._folder(None, top, N_("Color Grading Presets"))  # the key stays
                 folders.append(f)
                 for sub in self.lumetri.get("folders") or []:
                     items = [p for p in presets if p.get("folder") == sub]

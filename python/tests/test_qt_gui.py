@@ -5812,7 +5812,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
     28 panels with Shift+1..9; the Qt GUI had a "Panels" menu with 8. Same entries, same order,
     same keys now; panels the Qt GUI lacks are listed disabled."""
     from cfa4_qt.main_window import MainWindow
-    from cfa4_qt.window_menu import PANELS
+    from cfa4_qt.window_menu import PANELS, panel_title
 
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
     engine = EngineClient(fake_engine)
@@ -5830,7 +5830,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
         assert entries[0].menu() is not None and entries[0].menu().objectName() == "menu.Window.Workspaces"
         assert entries[1].text() == "New Project Panel" and not entries[1].isEnabled()
         panels = entries[2 : 2 + len(PANELS)]
-        assert [a.text() for a in panels] == [p.title for p in PANELS]
+        assert [a.text() for a in panels] == [panel_title(p.title) for p in PANELS]
         surfaces = entries[2 + len(PANELS) :]
         assert [a.objectName() for a in surfaces] == [
             "window.controlSurfaces",

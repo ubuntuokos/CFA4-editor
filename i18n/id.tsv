@@ -6909,3 +6909,9 @@
 	Time Format	Format waktu
 	Scan Presets Folder	Pindai folder preset
 	Open Presets Folder	Buka folder preset
+	Color Grading	Grading warna
+	Video Scopes	Scope video
+	Color Grading Presets	Preset grading warna
+	Add Color Grading to clip	Tambahkan grading warna ke klip
+	Enable External Video Output	Aktifkan keluaran video eksternal
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Disunting di alat grading warna dan masker (belum ada di antarmuka Qt)

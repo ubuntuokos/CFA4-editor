@@ -177,7 +177,7 @@ def param_text(info: dict[str, Any], value: Any) -> str:
         return fmt("Custom ({n} points)", n=len(value))
     if isinstance(value, str):
         return value or tr("None")
-    return tr("Edited in the Lumetri and mask tools (not yet in the Qt GUI)")
+    return tr("Edited in the Color Grading and mask tools (not yet in the Qt GUI)")
 
 
 def ruler_steps(base: int) -> list[int]:

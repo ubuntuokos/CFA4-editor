@@ -6903,3 +6903,9 @@ export.summary	Low	χαμηλή
 	Time Format	Μορφή ώρας
 	Scan Presets Folder	Σάρωση φακέλου προρυθμίσεων
 	Open Presets Folder	Άνοιγμα φακέλου προρυθμίσεων
+	Color Grading	Χρωματική διόρθωση
+	Video Scopes	Παλμογράφοι βίντεο
+	Color Grading Presets	Προρυθμίσεις χρωματικής διόρθωσης
+	Add Color Grading to clip	Προσθήκη χρωματικής διόρθωσης στο κλιπ
+	Enable External Video Output	Ενεργοποίηση εξωτερικής εξόδου βίντεο
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Επεξεργάζεται στα εργαλεία χρωματικής διόρθωσης και μάσκας (δεν υπάρχουν ακόμη στο περιβάλλον Qt)

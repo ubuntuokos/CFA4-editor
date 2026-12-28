@@ -6901,3 +6901,9 @@ export.summary	Low	niska
 	Time Format	Format czasu
 	Scan Presets Folder	Skanuj folder ustawień
 	Open Presets Folder	Otwórz folder ustawień
+	Color Grading	Gradacja barwna
+	Video Scopes	Skopy wideo
+	Color Grading Presets	Ustawienia gradacji barwnej
+	Add Color Grading to clip	Dodaj gradację barwną do klipu
+	Enable External Video Output	Włącz zewnętrzne wyjście wideo
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Edytowane w narzędziach gradacji barwnej i masek (jeszcze niedostępne w interfejsie Qt)

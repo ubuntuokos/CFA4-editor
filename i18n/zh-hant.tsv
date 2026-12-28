@@ -6900,3 +6900,9 @@ export.summary	Low	低
 	Time Format	時間格式
 	Scan Presets Folder	掃描預設集資料夾
 	Open Presets Folder	開啟預設集資料夾
+	Color Grading	調色
+	Video Scopes	視訊示波器
+	Color Grading Presets	調色預設集
+	Add Color Grading to clip	將調色加入剪輯
+	Enable External Video Output	啟用外部視訊輸出
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	在調色與遮色片工具中編輯（Qt 介面尚未提供）

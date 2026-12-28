@@ -6911,3 +6911,9 @@
 	Time Format	Formato de hora
 	Scan Presets Folder	Verificar pasta de predefinições
 	Open Presets Folder	Abrir pasta de predefinições
+	Color Grading	Gradação de cor
+	Video Scopes	Escopos de vídeo
+	Color Grading Presets	Predefinições de gradação de cor
+	Add Color Grading to clip	Adicionar gradação de cor ao clipe
+	Enable External Video Output	Ativar saída de vídeo externa
+	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Editado nas ferramentas de gradação de cor e máscara (ainda não na interface Qt)
