@@ -3,12 +3,14 @@
 //! `cfa4-ai-service` process (CFA4-AI_modules) and ask it for its status over loopback; the GUI
 //! never speaks HTTP itself. Nothing is downloaded and nothing leaves this computer.
 //!
-//! The service is found only through two environment variables, `CFA4_AI_SERVICE` (the
-//! `cfa4-ai-service` binary) and `CFA4_MAGNITUDE_INSTALLATION` (its `installation.json`); without
-//! both the status is `notInstalled` and `aiRuntime.start` refuses. Starting needs
-//! `confirmExpert: true`, the user's yes to the expert-use warning. Experimental, not Verified.
+//! The service is found only through `CFA4_AI_SERVICE` (the `cfa4-ai-service` binary); without it
+//! the status is `notInstalled` and `aiRuntime.start` refuses. With `CFA4_MAGNITUDE_INSTALLATION`
+//! (its `installation.json`) the service runs Magnitude; without it, the local language model of the
+//! `cfa4-llm` package (CFA4-DEV-OPENSET-LLM-002, H6). Starting needs `confirmExpert: true`, the
+//! user's yes to the expert-use warning. Experimental, not Verified.
 
 use std::{
+    ffi::OsString,
     io::{BufRead, BufReader, Read, Write},
     net::{SocketAddr, TcpStream},
     path::PathBuf,
@@ -46,13 +48,22 @@ fn other<T: std::fmt::Display>(m: T) -> EngineError {
 
 struct Paths {
     service: PathBuf,
-    installation: PathBuf,
+    /// `None`: the service runs the local language model.
+    installation: Option<PathBuf>,
 }
 
 fn paths() -> Option<Paths> {
     let service = PathBuf::from(std::env::var_os("CFA4_AI_SERVICE")?);
-    let installation = PathBuf::from(std::env::var_os("CFA4_MAGNITUDE_INSTALLATION")?);
-    (service.is_file() && installation.is_file()).then_some(Paths { service, installation })
+    let installation = std::env::var_os("CFA4_MAGNITUDE_INSTALLATION").map(PathBuf::from).filter(|p| p.is_file());
+    service.is_file().then_some(Paths { service, installation })
+}
+
+fn service_args(paths: &Paths, data_dir: &std::path::Path) -> Vec<OsString> {
+    let mut args: Vec<OsString> = vec!["--data-dir".into(), data_dir.into()];
+    if let Some(installation) = &paths.installation {
+        args.extend(["--installation".into(), installation.into(), "--revision".into(), UPSTREAM_REVISION.into()]);
+    }
+    args
 }
 
 fn new_token() -> Result<String> {
@@ -145,9 +156,7 @@ fn start(_: &mut Session, p: &Value) -> Result<Value> {
     if bool_p(p, "confirmExpert") != Some(true) {
         return Err(other("the expert-use warning must be shown and accepted first: pass `confirmExpert: true` after the user accepted it"));
     }
-    let paths = paths().ok_or_else(|| {
-        other("the local inference runtime is not installed (CFA4_AI_SERVICE and CFA4_MAGNITUDE_INSTALLATION are not both set to existing files)")
-    })?;
+    let paths = paths().ok_or_else(|| other("the local inference runtime is not installed (CFA4_AI_SERVICE is not set to an existing file)"))?;
     let data_dir = crate::autosave::default_data_dir().map(|d| d.join("ai-runtime")).ok_or_else(|| other("no data directory for the runtime"))?;
     launch(&paths, &data_dir)
 }
@@ -161,15 +170,13 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
     }
     let token = new_token()?;
     std::fs::create_dir_all(data_dir).map_err(other)?;
-    let mut child = Command::new(&paths.service)
-        .env_clear()
-        .env("CFA4_AI_SERVICE_TOKEN", &token)
-        .arg("--installation")
-        .arg(&paths.installation)
-        .arg("--data-dir")
-        .arg(data_dir)
-        .arg("--revision")
-        .arg(UPSTREAM_REVISION)
+    let mut command = Command::new(&paths.service);
+    command.env_clear().env("CFA4_AI_SERVICE_TOKEN", &token).args(service_args(paths, data_dir));
+    // the local model's sockets go into the user's private runtime directory
+    if let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR") {
+        command.env("XDG_RUNTIME_DIR", dir);
+    }
+    let mut child = command
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -197,7 +204,7 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
     let Some(port) = port else {
         let mut r = Running { child, stdin, addr: SocketAddr::from(([127, 0, 0, 1], 0)), token };
         reap(&mut r);
-        return Err(other("the AI service did not report ready"));
+        return Err(other("the AI service did not report ready (is the runtime it should run installed?)"));
     };
     let addr = SocketAddr::from(([127, 0, 0, 1], port));
     *g = Some(Running { child, stdin, addr, token });
@@ -335,7 +342,7 @@ sys.stdin.read()
         let inst = dir.join("installation.json");
         std::fs::write(&inst, "{}").unwrap();
         let mut s = session();
-        let p = Paths { service: launcher, installation: inst };
+        let p = Paths { service: launcher, installation: Some(inst) };
         let started = launch(&p, &dir.join("data")).unwrap();
         assert_eq!(started["state"], "running");
         assert_eq!(launch(&p, &dir.join("data")).unwrap()["alreadyRunning"], true);
@@ -353,6 +360,15 @@ sys.stdin.read()
         assert_eq!(stop(&mut s, &json!({})).unwrap()["wasRunning"], false);
         assert!(models(&mut s, &json!({})).unwrap_err().to_string().contains("not running"));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn magnitude_is_not_needed_to_start_the_service() {
+        let data = std::path::Path::new("/d");
+        let mut p = Paths { service: "/s".into(), installation: None };
+        assert_eq!(service_args(&p, data), ["--data-dir", "/d"]);
+        p.installation = Some("/i.json".into());
+        assert_eq!(service_args(&p, data), ["--data-dir", "/d", "--installation", "/i.json", "--revision", UPSTREAM_REVISION]);
     }
 
     #[test]
