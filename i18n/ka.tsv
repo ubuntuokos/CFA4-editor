@@ -7078,3 +7078,11 @@ export.summary	Low	დაბალი
 	Remove the camera profile {name}?	წაიშალოს კამერის პროფილი {name}?
 	Some values were not applied:	ზოგიერთი მნიშვნელობა ვერ გამოყენდა:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	სისტემის მიერ ნაჩვენები კამერები და ჩაწერის ბარათები, ასევე მიერთებული კამერის ბარათები. CFA4 აქ არაფერს იწერს.
+	Build Explainer Video	ამხსნელი ვიდეოს შექმნა
+	Update Explainer Video	ამხსნელი ვიდეოს განახლება
+	Explainer Build	ამხსნელი ვიდეოს შექმნა
+	Explainer Update	ამხსნელი ვიდეოს განახლება
+	Explainer Script	ამხსნელი ვიდეოს სცენარი
+	Update	განახლება
+	Build	შექმნა
+	Explainer video scenes: {count}	ამხსნელი ვიდეოს სცენები: {count}

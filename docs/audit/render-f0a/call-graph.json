@@ -1967,6 +1967,13 @@
    "class": "frame",
    "crate": "cfa4-media",
    "kind": "struct",
+   "module": "layered/mod.rs",
+   "name": "Pixels"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-media",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "FrameRequest"
   },
@@ -5977,6 +5984,34 @@
   {
    "class": "other",
    "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "layered/mod.rs",
+   "name": "Document"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "layered/mod.rs",
+   "name": "Kind"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "layered/mod.rs",
+   "name": "Layer"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "layered/mod.rs",
+   "name": "Note"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
    "kind": "enum",
    "module": "lib.rs",
    "name": "MediaError"
@@ -6421,6 +6456,20 @@
    "kind": "struct",
    "module": "essential.rs",
    "name": "Slot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "explainer.rs",
+   "name": "ExplainerBuild"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "explainer.rs",
+   "name": "ExplainerScene"
   },
   {
    "class": "other",
@@ -11822,6 +11871,31 @@
   },
   {
    "from": "cfa4-engine/essential_sound.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -17297,6 +17371,11 @@
   },
   {
    "from": "cfa4-project/essential.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/explainer.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

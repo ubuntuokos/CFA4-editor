@@ -7343,3 +7343,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Remove the camera profile {name}?	Eltávolítja a(z) {name} kameraprofilt?
 	Some values were not applied:	Néhány értéket nem sikerült alkalmazni:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	A rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerás memóriakártyák. A CFA4 itt semmit sem rögzít.
+	Build Explainer Video	Magyarázóvideó építése
+	Update Explainer Video	Magyarázóvideó frissítése
+	Explainer Build	Magyarázóvideó építése
+	Explainer Update	Magyarázóvideó frissítése
+	Explainer Script	Magyarázó forgatókönyv
+	Update	Frissítés
+	Build	Építés
+	Explainer video scenes: {count}	A magyarázóvideó jelenetei: {count}

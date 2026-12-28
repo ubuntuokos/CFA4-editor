@@ -7074,3 +7074,11 @@ export.summary	Low	低
 	Remove the camera profile {name}?	要移除攝影機設定檔 {name} 嗎？
 	Some values were not applied:	部分值未套用：
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。
+	Build Explainer Video	建立解說影片
+	Update Explainer Video	更新解說影片
+	Explainer Build	建立解說影片
+	Explainer Update	更新解說影片
+	Explainer Script	解說影片腳本
+	Update	更新
+	Build	建立
+	Explainer video scenes: {count}	解說影片場景數：{count}

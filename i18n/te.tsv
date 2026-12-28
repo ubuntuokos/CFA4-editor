@@ -7020,3 +7020,11 @@ export.summary	Low	తక్కువ
 	Remove the camera profile {name}?	కెమెరా ప్రొఫైల్ {name} తొలగించాలా?
 	Some values were not applied:	కొన్ని విలువలు వర్తించలేదు:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	సిస్టమ్ తెలిపే కెమెరాలు, క్యాప్చర్ కార్డులు మరియు కనెక్ట్ చేసిన కెమెరా కార్డులు. CFA4 ఇక్కడ ఏమీ రికార్డ్ చేయదు.
+	Build Explainer Video	వివరణ వీడియోను నిర్మించు
+	Update Explainer Video	వివరణ వీడియోను నవీకరించు
+	Explainer Build	వివరణ వీడియో నిర్మాణం
+	Explainer Update	వివరణ వీడియో నవీకరణ
+	Explainer Script	వివరణ వీడియో స్క్రిప్ట్
+	Update	నవీకరించు
+	Build	నిర్మించు
+	Explainer video scenes: {count}	వివరణ వీడియో సన్నివేశాలు: {count}

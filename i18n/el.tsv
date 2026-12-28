@@ -7077,3 +7077,11 @@ export.summary	Low	χαμηλή
 	Remove the camera profile {name}?	Να αφαιρεθεί το προφίλ κάμερας {name};
 	Some values were not applied:	Ορισμένες τιμές δεν εφαρμόστηκαν:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Οι κάμερες και οι κάρτες σύλληψης που αναφέρει το σύστημα, και οι συνδεδεμένες κάρτες καμερών. Το CFA4 δεν εγγράφει τίποτα εδώ.
+	Build Explainer Video	Δημιουργία επεξηγηματικού βίντεο
+	Update Explainer Video	Ενημέρωση επεξηγηματικού βίντεο
+	Explainer Build	Δημιουργία επεξηγηματικού βίντεο
+	Explainer Update	Ενημέρωση επεξηγηματικού βίντεο
+	Explainer Script	Σενάριο επεξηγηματικού βίντεο
+	Update	Ενημέρωση
+	Build	Δημιουργία
+	Explainer video scenes: {count}	Σκηνές επεξηγηματικού βίντεο: {count}

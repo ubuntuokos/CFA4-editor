@@ -7077,3 +7077,11 @@ export.summary	Low	matala
 	Remove the camera profile {name}?	Poistetaanko kameraprofiili {name}?
 	Some values were not applied:	Joitakin arvoja ei otettu käyttöön:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Järjestelmän ilmoittamat kamerat ja kaappauskortit sekä liitetyt kameran muistikortit. CFA4 ei tallenna täällä mitään.
+	Build Explainer Video	Luo selitysvideo
+	Update Explainer Video	Päivitä selitysvideo
+	Explainer Build	Selitysvideon luonti
+	Explainer Update	Selitysvideon päivitys
+	Explainer Script	Selitysvideon käsikirjoitus
+	Update	Päivitä
+	Build	Luo
+	Explainer video scenes: {count}	Selitysvideon kohtauksia: {count}

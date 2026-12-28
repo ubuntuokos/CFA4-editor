@@ -7077,3 +7077,11 @@ export.summary	Low	төмен
 	Remove the camera profile {name}?	{name} камера профилін жою керек пе?
 	Some values were not applied:	Кейбір мәндер қолданылмады:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.
+	Build Explainer Video	Түсіндірме бейне жасау
+	Update Explainer Video	Түсіндірме бейнені жаңарту
+	Explainer Build	Түсіндірме бейне жасау
+	Explainer Update	Түсіндірме бейнені жаңарту
+	Explainer Script	Түсіндірме бейне сценарийі
+	Update	Жаңарту
+	Build	Жасау
+	Explainer video scenes: {count}	Түсіндірме бейне көріністері: {count}

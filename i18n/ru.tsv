@@ -7058,3 +7058,11 @@
 	Remove the camera profile {name}?	Удалить профиль камеры {name}?
 	Some values were not applied:	Некоторые значения не применены:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камеры и платы захвата, о которых сообщает система, и подключённые карты из камер. CFA4 здесь ничего не записывает.
+	Build Explainer Video	Создать объясняющее видео
+	Update Explainer Video	Обновить объясняющее видео
+	Explainer Build	Создание объясняющего видео
+	Explainer Update	Обновление объясняющего видео
+	Explainer Script	Сценарий объясняющего видео
+	Update	Обновить
+	Build	Создать
+	Explainer video scenes: {count}	Сцены объясняющего видео: {count}
