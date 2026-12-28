@@ -59,7 +59,7 @@ impl Fwd {
         let mut probe = |i: usize, j: usize, res: &mut [i32]| {
             deq.fill(0);
             deq[i * 64 + j] = V;
-            inverse_transform_2d(&deq, res, tx_sz, tx_type, false, BD);
+            inverse_transform_2d(&deq, res, tx_sz, tx_type, false, BD, false);
         };
         probe(0, 0, &mut res);
         let r00 = res.clone();
@@ -233,7 +233,7 @@ mod tests {
                     }
                 }
                 let mut out = vec![0i32; w * h];
-                inverse_transform_2d(&deq, &mut out, tx_sz, tx_type, false, 8);
+                inverse_transform_2d(&deq, &mut out, tx_sz, tx_type, false, 8, false);
                 let flip_ud = f.flip_ud;
                 let flip_lr = f.flip_lr;
                 let mut err = 0f64;

@@ -84,6 +84,7 @@ fn style_from_ass(doc: &AssDocument, s: &Style) -> NamedStyle {
     NamedStyle {
         name: g("Name").unwrap_or("Default").to_string(),
         style: CaptionStyle {
+            font_style: Default::default(),
             font: g("Fontname").filter(|f| !f.is_empty()).map(str::to_string).unwrap_or(base.font),
             size: num(g("Fontsize"), base.size, 1.0, 1000.0),
             color: g("PrimaryColour").and_then(parse_colour).unwrap_or(base.color),

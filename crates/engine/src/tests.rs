@@ -275,6 +275,25 @@ fn sequence_settings_timecode_render_quality_and_colour() {
     assert!(empty.execute("sequence.settings", json!({"width":1280})).is_err());
 }
 
+/// With no parameters `sequence.settings` reports the current settings, as `sequence.inspect` does,
+/// and changes nothing: no edit, no undo step (#1540).
+#[test]
+fn sequence_settings_without_params_reports_the_settings() {
+    let mut s = demo();
+    s.execute(
+        "sequence.settings",
+        json!({"fps":29.97,"dropFrame":true,"width":1280,"height":720,"mix":"Mono","sampleRate":44100,"workingSpace":"rec2100-hlg"}),
+    )
+    .unwrap();
+    let before = (*s.project).clone();
+    let history = s.history.undo.len();
+    let r = s.execute("sequence.settings", json!({})).unwrap();
+    assert_eq!(*s.project, before);
+    assert_eq!(s.history.undo.len(), history, "no undo step");
+    assert_eq!(r, json!({"settings": s.execute("sequence.inspect", json!({})).unwrap()["settings"]}), "{r}");
+    assert_eq!((r["settings"]["width"].clone(), r["settings"]["height"].clone()), (json!(1280), json!(720)), "{r}");
+}
+
 #[test]
 fn zero_fps_is_refused() {
     let mut s = demo();
@@ -471,6 +490,45 @@ fn add_keyframe_with_a_time_at_the_out_point_is_not_moved() {
     let it = s.active_sequence().unwrap().find_item(cfa4_project::ClipId(c)).unwrap().1.clone();
     let at: Vec<Tick> = it.effect("motion").unwrap().params["scale"].keyframes.iter().map(|k| k.time).collect();
     assert_eq!(at, vec![it.source_time_at(end)], "the keyframe sits at the out point, not a tick before it");
+}
+
+/// A mask changed at the playhead on a Frame Hold clip with Hold Filters off is keyed there, where
+/// the Program monitor shows it, not on the held frame, where the clip already has a keyframe.
+#[test]
+fn values_changed_on_a_frame_hold_are_keyed_where_the_playhead_is() {
+    use cfa4_project::{Keyframe, Param, TrackItem};
+    #[derive(Debug)]
+    enum At {
+        MaskFeather,
+    }
+    fn param<'a>(it: &'a mut TrackItem, at: &At) -> &'a mut Param {
+        match at {
+            At::MaskFeather => &mut it.effect_mut("opacity").unwrap().masks[0].feather,
+        }
+    }
+    let cases = [(At::MaskFeather, "masks.set", json!({"feather": 30}))];
+    for (at, command, params) in cases {
+        let mut s = demo();
+        let c = s.active_sequence().unwrap().video_tracks[0].items[0].id;
+        s.execute("timeline.select", json!({"clips": [c.0]})).unwrap();
+        s.execute("masks.add", json!({"clip": c.0, "effect": "opacity", "shape": "ellipse"})).unwrap();
+        s.execute("clip.frameHoldOptions", json!({"clips": [c.0], "holdOn": "in", "holdFilters": false})).unwrap();
+        let seq = s.state.active_sequence.unwrap();
+        let it = std::sync::Arc::make_mut(&mut s.project).sequence_mut(seq).unwrap().find_item_mut(c).unwrap().1;
+        // keyed at both ends, so a value keyed at the held frame (the In) adds no keyframe
+        let (a, b) = (it.moving_source_time_at(it.start), it.moving_source_time_at(it.end() - Tick(1)));
+        let p = param(it, &at);
+        p.keyframes = vec![Keyframe::new(a, p.value.clone()), Keyframe::new(b, p.value.clone())];
+        let mid = it.start + Tick(it.duration.0 / 2);
+        s.execute("playhead.set", json!({"time": mid.0})).unwrap();
+        let ph = s.playhead();
+        s.execute(command, params).unwrap();
+        let it = std::sync::Arc::make_mut(&mut s.project).sequence_mut(seq).unwrap().find_item_mut(c).unwrap().1;
+        assert!(it.frame_hold == Some(a) && !it.hold_filters, "{at:?} {command}");
+        let now = it.effect_time_at(ph);
+        let times: Vec<Tick> = param(it, &at).keyframes.iter().map(|k| k.time).collect();
+        assert_eq!(times, vec![a, now, b], "{at:?} {command}: keyed at the playhead");
+    }
 }
 
 /// `effects.setParam` writes a keyframe only on an animated parameter. An agent that sends a value

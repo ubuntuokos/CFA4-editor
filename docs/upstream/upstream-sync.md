@@ -731,7 +731,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #1435 | Add shared custom colors and complete marker editing | C+D | Qt6+motor: jelölő-szerkesztő (szerző, webhivatkozás), egyéni jelölő- és klipszín, mentett színek (átnevezés csak parancsból) | kézi port | – | – | lezárva |
 | 0.16.0 | #3094 | graphics: gradient stops in Properties can carry opacity | C+D | átvesz (motor + Qt6) | a fájl nincs a CFA4-ben | – | – | folyamatban |
 | 0.16.0 | #3388 | timeline: address review of the Track Select caption move | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
-| 0.16.0 | #3746 | Integration: backlog round r1 (244 PRs) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.16.0 | #3746 | Integration: backlog round r1 (244 PRs) | C+D | átvesz részben: 70 motorcommit átvéve; 149 ütköző és a csak egui-t érintő commitok nincsenek átvéve, ezek még válogatandók | kézi port | – | – | folyamatban |
 | 0.16.0 | #1445 | ui: highlight selected items in the project bin | D | már megvan (Qt6): a Qt6 natív listája jelöli a kijelölt elemeket | tisztán | – | – | lezárva |
 | 0.16.0 | #2443 | [upstream]App::toast is gone; engine toasts reach the status bar | D | kihagy: egui-belső átrendezés | kézi port | – | – | lezárva |
 | 0.16.0 | #3372 | Properties: the arrow keys move the caret in a number field | D | már megvan (Qt6): a Qt6 szövegmezőjében a nyilak a kurzort mozgatják | kézi port | – | – | lezárva |

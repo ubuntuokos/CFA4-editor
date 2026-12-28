@@ -41,6 +41,25 @@ fn clip_of(v: &Value) -> ClipId {
 }
 
 #[test]
+fn template_exports_keep_distinct_non_ascii_names() {
+    let mut s = demo("gt-unicode-export");
+    let c = clip_of(&s.execute("graphics.newText", json!({"text": "Headline"})).unwrap());
+    let first = s.execute("graphics.template.export", json!({"clip": c.0, "name": "片头"})).unwrap();
+    let first_path = first["path"].as_str().unwrap();
+    let first_bytes = std::fs::read(first_path).unwrap();
+    let second = s.execute("graphics.template.export", json!({"clip": c.0, "name": "片尾"})).unwrap();
+    assert_ne!(first["path"], second["path"], "distinct names must not overwrite the first export");
+    assert_ne!(first["id"], second["id"], "distinct templates need distinct library identities");
+    assert_eq!(std::fs::read(first_path).unwrap(), first_bytes);
+    let second_file: Value = serde_json::from_slice(&std::fs::read(second["path"].as_str().unwrap()).unwrap()).unwrap();
+    assert_eq!(second_file["name"], "片尾");
+    let installed = s.execute("graphics.template.list", json!({"source": "user"})).unwrap();
+    for exported in [&first, &second] {
+        assert!(installed.as_array().unwrap().iter().any(|entry| entry["id"] == exported["id"] && entry["name"] == exported["name"]));
+    }
+}
+
+#[test]
 fn template_export_install_apply_round_trip() {
     let mut s = demo("gt-export");
     let c = clip_of(&s.execute("graphics.newText", json!({"text": "Headline", "position": [200, 900]})).unwrap());
@@ -366,6 +385,27 @@ fn upgrade_caption_to_graphic() {
     s.execute("edit.undo", json!({})).unwrap();
     assert!(s.active_sequence().unwrap().find_item(c).is_none());
     assert_eq!(s.execute("captions.list", json!({})).unwrap()["tracks"][0]["captions"].as_array().unwrap().len(), before);
+}
+
+#[test]
+fn caption_font_style_is_upgraded_listed_and_replaced() {
+    let mut s = demo("gt-caption-font");
+    s.execute("captions.add", json!({"text": "Styled", "seconds": 600, "durationSeconds": 2})).unwrap();
+    s.execute("captions.setStyle", json!({"font": "Inter", "fontStyle": "Medium"})).unwrap();
+    let used = s.execute("graphics.fonts.used", json!({})).unwrap().to_string();
+    assert!(used.contains("Medium"), "{used}");
+    // a style-specific replacement skips other styles and moves this one
+    s.execute("file.replaceFonts", json!({"from": {"family": "Inter", "style": "Bold"}, "to": "Noto Serif"})).unwrap();
+    assert_eq!(s.active_sequence().unwrap().caption_tracks[0].style.font, "Inter");
+    // upgrading carries the style onto the graphic's text
+    let r = s.execute("graphics.upgradeCaption", json!({})).unwrap();
+    let it = item(&s, ClipId(r["clips"][0].as_u64().unwrap()));
+    let e = it.effects.iter().find(|e| e.effect == "graphic_text").unwrap();
+    assert_eq!(e.param("font_style").unwrap().value, ParamValue::Text("Medium".into()));
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("file.replaceFonts", json!({"from": {"family": "Inter", "style": "Medium"}, "to": {"family": "Noto Serif", "style": "Bold"}})).unwrap();
+    let st = &s.active_sequence().unwrap().caption_tracks[0].style;
+    assert_eq!((st.font.as_str(), st.font_style.as_str()), ("Noto Serif", "Bold"));
 }
 
 #[test]

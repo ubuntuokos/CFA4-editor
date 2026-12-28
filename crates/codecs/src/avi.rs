@@ -272,10 +272,11 @@ fn split_frames(file: &AviFile, bytes: &crate::Src, s: usize, ts: &cfa4_mpegts::
         let Some(here) = win.get(pos - base..) else { break };
         match cfa4_mpegts::frame_bytes(ts, here) {
             Some(n) if pos + n <= total => {
+                let fi = cfa4_mpegts::frame_info(ts, here);
                 if info.is_none() {
-                    info = cfa4_mpegts::frame_info(ts, here);
+                    info = fi;
                 }
-                let k = cfa4_mpegts::frame_info(ts, here).map_or(0, |f| f.samples);
+                let k = fi.map_or(0, |f| f.samples);
                 first.push(pieces.len());
                 let mut p = pos;
                 while p < pos + n {
