@@ -6887,3 +6887,11 @@
 	Add Color Grading to clip	为剪辑添加调色
 	Enable External Video Output	启用外部视频输出
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	在调色和蒙版工具中编辑（Qt 界面中尚未提供）
+	10-bit color	10 位色彩
+	All Intra	全帧内
+	Every frame a keyframe (edit-friendly, larger files)	每一帧都是关键帧（便于剪辑，文件更大）
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10（10 位 4:2:0，采用序列的尺寸），恒定质量 CRF 16，AAC 320 kbps；10 位母版
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra（10 位 4:2:0，每一帧都是关键帧），CRF 12，AAC 320 kbps；便于剪辑的中间文件
+	{profile} ({bits}-bit) auto level	{profile} ({bits} 位) 自动级别
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} 位) L{lvl}
+	every frame a keyframe	每帧都是关键帧

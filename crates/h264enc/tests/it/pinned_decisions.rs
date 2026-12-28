@@ -1,12 +1,12 @@
+//! The VBR and CBR values are CFA4's own: the settings text in the stream names this encoder, and its bytes
+//! count towards the rate control.
+//!
 //! The encoder's decisions are pinned: the coded slices of synthetic clips hash to fixed values,
 //! so a change that alters any decision (a mode, a motion vector, a quantiser), and not only one
 //! that breaks decoding, fails here. Only slice NAL units are hashed: the SEI names the version.
-//! The values are the CFA4 encoder's own (its VBR and CBR rate control differ from the upstream).
 
-mod common;
-
+use crate::common::{annexb_nals, synth};
 use cfa4_h264enc::*;
-use common::{annexb_nals, synth};
 
 /// FNV-1a over the slice NAL units of `n` frames of [`synth`] encoded with `c`.
 fn slices_hash(c: EncoderConfig, n: usize) -> u64 {
@@ -48,9 +48,9 @@ fn cfg(profile: Profile, preset: Preset, rate: RateControl) -> EncoderConfig {
 fn coded_slices_are_pinned() {
     let cases = [
         ("high balanced crf", cfg(Profile::High, Preset::Balanced, RateControl::Crf(23.0)), 0xecd1_35a9_3a46_f7d8u64),
-        ("high quality vbr", cfg(Profile::High, Preset::Quality, RateControl::Vbr { target_kbps: 800, max_kbps: 1200 }), 0xa851_ea62_a3db_3d7a),
+        ("high quality vbr", cfg(Profile::High, Preset::Quality, RateControl::Vbr { target_kbps: 800, max_kbps: 1200 }), 0xc748_0e52_40a5_4dad),
         ("main speed qp", cfg(Profile::Main, Preset::Speed, RateControl::Qp(30)), 0xa123_355d_d580_4e7b),
-        ("baseline balanced cbr", cfg(Profile::Baseline, Preset::Balanced, RateControl::Cbr { kbps: 600 }), 0xa541_8d4a_f95b_9066),
+        ("baseline balanced cbr", cfg(Profile::Baseline, Preset::Balanced, RateControl::Cbr { kbps: 600 }), 0xaa97_3bc4_9274_45b0),
     ];
     let got: Vec<u64> = cases.iter().map(|(_, c, _)| slices_hash(c.clone(), 20)).collect();
     for ((name, _, _), got) in cases.iter().zip(&got) {

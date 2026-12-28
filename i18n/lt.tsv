@@ -6910,3 +6910,11 @@ export.summary	Low	žema
 	Add Color Grading to clip	Pridėti spalvų gradavimą prie klipo
 	Enable External Video Output	Įjungti išorinę vaizdo išvestį
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Redaguojama spalvų gradavimo ir kaukių įrankiuose (Qt sąsajoje dar nėra)
+	10-bit color	10 bitų spalva
+	All Intra	Tik intra
+	Every frame a keyframe (edit-friendly, larger files)	Kiekvienas kadras raktinis (patogu montuoti, didesni failai)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 bitų 4:2:0) sekos dydžiu, pastovi kokybė CRF 16, AAC 320 kbps; 10 bitų originalas
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 bitų 4:2:0, kiekvienas kadras raktinis), CRF 12, AAC 320 kbps; montuoti patogus tarpinis failas
+	{profile} ({bits}-bit) auto level	{profile} ({bits} bitų) automatinis lygis
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bitų) L{lvl}
+	every frame a keyframe	kiekvienas kadras raktinis

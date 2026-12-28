@@ -6909,3 +6909,11 @@ export.summary	Low	matala
 	Add Color Grading to clip	Lisää värimäärittely leikkeeseen
 	Enable External Video Output	Ota ulkoinen videolähtö käyttöön
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Muokataan värimäärittely- ja maskityökaluissa (ei vielä Qt-käyttöliittymässä)
+	10-bit color	10-bittinen väri
+	All Intra	Vain intra
+	Every frame a keyframe (edit-friendly, larger files)	Jokainen ruutu on avainruutu (helppo leikata, suuremmat tiedostot)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-bittinen 4:2:0) jakson koossa, vakiolaatu CRF 16, AAC 320 kbps; 10-bittinen master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-bittinen 4:2:0, jokainen ruutu avainruutu), CRF 12, AAC 320 kbps; helposti leikattava välitiedosto
+	{profile} ({bits}-bit) auto level	{profile} ({bits}-bittinen) automaattinen taso
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bittinen) L{lvl}
+	every frame a keyframe	jokainen ruutu avainruutu

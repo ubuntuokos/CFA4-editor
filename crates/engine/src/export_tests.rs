@@ -628,7 +628,13 @@ fn every_builtin_preset_exports_and_ffprobe_confirms() {
             "h264" => {
                 assert!(fmt_name.contains("mp4"), "{name}: {fmt_name}");
                 assert_eq!(v["codec_name"], "h264", "{name}");
-                assert_eq!(v["profile"], "High", "{name}");
+                let (profile, pix) = match (settings["h264Profile"].as_str(), settings["h264IntraOnly"].as_bool().unwrap_or(false)) {
+                    (Some("high10"), true) => ("High 10 Intra", "yuv420p10le"),
+                    (Some("high10"), false) => ("High 10", "yuv420p10le"),
+                    _ => ("High", "yuv420p"),
+                };
+                assert_eq!(v["profile"], profile, "{name}");
+                assert_eq!(v["pix_fmt"], pix, "{name}");
                 assert_eq!(a["codec_name"], "aac", "{name}");
                 assert!((num(&a["bit_rate"]) / 1000.0 - 320.0).abs() < 80.0, "{name}: AAC {}", a["bit_rate"]);
             }

@@ -6910,3 +6910,11 @@ export.summary	Low	დაბალი
 	Add Color Grading to clip	კლიპზე ფერის გრეიდინგის დამატება
 	Enable External Video Output	გარე ვიდეო გამოსვლის ჩართვა
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	რედაქტირდება ფერის გრეიდინგისა და ნიღბის ხელსაწყოებში (Qt ინტერფეისში ჯერ არ არის)
+	10-bit color	10-ბიტიანი ფერი
+	All Intra	მხოლოდ intra
+	Every frame a keyframe (edit-friendly, larger files)	ყოველი კადრი საკვანძოა (მოსახერხებელი მონტაჟისთვის, უფრო დიდი ფაილები)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-ბიტიანი 4:2:0) სექვენციის ზომით, მუდმივი ხარისხი CRF 16, AAC 320 kbps; 10-ბიტიანი მასტერი
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-ბიტიანი 4:2:0, ყოველი კადრი საკვანძო), CRF 12, AAC 320 kbps; მონტაჟისთვის მოსახერხებელი შუალედური ფაილი
+	{profile} ({bits}-bit) auto level	{profile} ({bits}-ბიტიანი) ავტომატური დონე
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-ბიტიანი) L{lvl}
+	every frame a keyframe	ყოველი კადრი საკვანძო

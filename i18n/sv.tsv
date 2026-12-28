@@ -6909,3 +6909,11 @@ export.summary	Low	låg
 	Add Color Grading to clip	Lägg till färggradering på klippet
 	Enable External Video Output	Aktivera extern videoutgång
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Redigeras i verktygen för färggradering och mask (finns inte i Qt-gränssnittet ännu)
+	10-bit color	10-bitarsfärg
+	All Intra	Endast intra
+	Every frame a keyframe (edit-friendly, larger files)	Varje bildruta en nyckelbildruta (redigeringsvänligt, större filer)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 bitar 4:2:0) i sekvensens storlek, konstant kvalitet CRF 16, AAC 320 kbit/s; en 10-bitars master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 bitar 4:2:0, varje bildruta en nyckelbildruta), CRF 12, AAC 320 kbit/s; ett redigeringsvänligt mellanformat
+	{profile} ({bits}-bit) auto level	{profile} ({bits} bitar) automatisk nivå
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bitar) L{lvl}
+	every frame a keyframe	varje bildruta är en nyckelruta

@@ -6909,3 +6909,11 @@ export.summary	Low	төмен
 	Add Color Grading to clip	Клипке түс грейдингін қосу
 	Enable External Video Output	Сыртқы бейне шығысын қосу
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Түс грейдингі мен маска құралдарында өңделеді (Qt интерфейсінде әзірге жоқ)
+	10-bit color	10 биттік түс
+	All Intra	Тек intra
+	Every frame a keyframe (edit-friendly, larger files)	Әр кадр кілттік (монтажға ыңғайлы, файлдар үлкенірек)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 биттік 4:2:0), тізбек өлшемінде, тұрақты сапа CRF 16, AAC 320 кбит/с; 10 биттік мастер
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 биттік 4:2:0, әр кадр кілттік), CRF 12, AAC 320 кбит/с; монтажға ыңғайлы аралық файл
+	{profile} ({bits}-bit) auto level	{profile} ({bits} бит) автоматты деңгей
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} бит) L{lvl}
+	every frame a keyframe	әр кадр кілттік

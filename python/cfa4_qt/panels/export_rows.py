@@ -35,7 +35,7 @@ PARS: tuple[tuple[str, Any], ...] = (
     (N_("Square Pixels (1.0)"), None), (N_("D1/DV NTSC (0.9091)"), [10, 11]), (N_("D1/DV PAL (1.0940)"), [59, 54]),
     (N_("HD Anamorphic 1080 (1.333)"), [4, 3]), (N_("DVCPRO HD (1.5)"), [3, 2]), (N_("Anamorphic 2:1 (2.0)"), [2, 1]),
 )
-H264_PROFILES = (("Baseline", "baseline"), ("Main", "main"), ("High", "high"))
+H264_PROFILES = (("Baseline", "baseline"), ("Main", "main"), ("High", "high"), ("High 10", "high10"))
 H264_LEVELS: tuple[tuple[str, Any], ...] = ((N_("Auto"), None),) + tuple((f"{lv // 10}.{lv % 10}", lv) for lv in (30, 31, 32, 40, 41, 42, 50, 51, 52, 60, 61, 62))
 SAMPLE_RATES: tuple[tuple[str, Any], ...] = ((N_("Match Source"), None),) + tuple((f"{r} Hz", r) for r in (32_000, 44_100, 48_000, 96_000))
 # DSD (DSF): the DSD rate as a multiple of 44.1 kHz (egui's export.audio.dsdRate)
@@ -131,6 +131,7 @@ class ExportRows(QObject):
         self.allow_interlaced(False)
         self.aspect = _combo(parent, "export.video.aspect", PARS)
         self.profile = _combo(parent, "export.video.profile", H264_PROFILES, translate=False)
+        self.profile.setItemData(self.profile.findData("high10"), tr("10-bit color"), Qt.ItemDataRole.ToolTipRole)
         self.level = _combo(parent, "export.video.level", H264_LEVELS)
         self.crf = QSpinBox(parent)
         self.crf.setObjectName("export.video.crf")
@@ -177,6 +178,8 @@ class ExportRows(QObject):
         self.channels = _combo(parent, "export.audio.channels", CHANNELS)
         self.bits = _combo(parent, "export.audio.bits", SAMPLE_SIZES)
         self.binaural = QCheckBox(tr("Binaural stereo (for headphones)"), parent)
+        self.intra_only = QCheckBox(tr("Every frame a keyframe (edit-friendly, larger files)"), parent)
+        self.intra_only.setObjectName("export.video.intraOnly")
         self.binaural.setObjectName("export.audio.binaural")
         self.flac_level = QSpinBox(parent)
         self.flac_level.setObjectName("export.audio.flacLevel")
@@ -214,6 +217,7 @@ class ExportRows(QObject):
             combo_row("fieldOrder", self.field_order, ("fieldOrder",)),
             combo_row("aspect", self.aspect, ("pixelAspect",)),
             combo_row("h264Profile", self.profile, ("h264Profile",)),
+            check_row("h264IntraOnly", self.intra_only, ("h264IntraOnly",)),
             combo_row("h264Level", self.level, ("h264Level",)),
             spin_row("crf", self.crf, ("crf",)),
             Row("maxBitrate", self.max_bitrate, ("maxBitrateKbps",), lambda: round(self.max_bitrate.value() * 1000) or None,
@@ -246,6 +250,7 @@ class ExportRows(QObject):
         video.addRow(tr("Field Order"), self.field_order)
         video.addRow(tr("Aspect"), self.aspect)
         video.addRow(tr("Profile"), self.profile)
+        video.addRow(tr("All Intra"), self.intra_only)
         video.addRow(tr("Level"), self.level)
         video.addRow(tr("Profile"), self.profile_info)
         video.addRow(tr("Encoder"), self.encoder_info)
@@ -278,6 +283,11 @@ class ExportRows(QObject):
 
         self.keyframe.valueChanged.connect(lambda _v: self.changed.emit("keyframe"))
         self.keyframe_on.toggled.connect(self._keyframe_toggled)
+        self.intra_only.toggled.connect(lambda _on: self.sync_keyframe_enabled())
+
+    def sync_keyframe_enabled(self) -> None:
+        """H.264 All Intra makes every frame a keyframe: the distance does not apply."""
+        self.keyframe_box.setEnabled(not (self.video_format == "h264" and self.intra_only.isChecked()))
 
     def _keyframe_toggled(self, on: bool) -> None:
         self.keyframe.setVisible(on)
@@ -305,11 +315,13 @@ class ExportRows(QObject):
             self.crf.setValue(23)  # the engine's DEFAULT_CRF where the preset has none
             self.crf.blockSignals(False)
         self._sync_rate_shown()
+        self.sync_keyframe_enabled()
 
     def show_resolved(self, resolved: dict[str, Any]) -> None:
         """What ``export.resolve`` says beyond the settings: the H.265 / AV1 profile text (HDR or
         not) and which sample sizes the codec and container can store, with egui's reasons."""
         self.video_format = str(resolved.get("videoFormat") or "")
+        self.sync_keyframe_enabled()
         self.hdr = resolved.get("hdr") is True
         texts = ONE_PROFILE.get(self.video_format)
         if texts is not None:
@@ -360,7 +372,7 @@ class ExportRows(QObject):
         flac = not dsd and (audio_codec == "flac" or fmt == "flac")
         return {
             "fps": has_video, "fieldOrder": has_video, "aspect": has_video,
-            "h264Profile": enc == "h264", "h264Level": enc == "h264",
+            "h264Profile": enc == "h264", "h264IntraOnly": enc == "h264", "h264Level": enc == "h264",
             "profileInfo": has_video and enc in ONE_PROFILE, "encoder": has_video and enc in ONE_PROFILE,
             "crf": mp4_video and bitrate_mode == "crf",
             "maxBitrate": mp4_video and bitrate_mode not in ("cbr", "crf"),

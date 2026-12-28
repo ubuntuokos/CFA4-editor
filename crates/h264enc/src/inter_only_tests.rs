@@ -41,7 +41,8 @@ fn p_kinds(preset: Preset, inter_only: bool) -> Vec<MbKind> {
     }
     types.extend(enc.flush().iter().map(|p| p.frame_type));
     assert_eq!(types, [FrameType::Idr, FrameType::P]);
-    let last = enc.dpb.iter().max_by_key(|r| r.poc).unwrap();
+    let Cores::Eight(core) = &enc.core else { panic!("8-bit encoder") };
+    let last = core.dpb.iter().max_by_key(|r| r.poc).unwrap();
     last.mbs.iter().map(|m| m.kind).collect()
 }
 

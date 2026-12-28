@@ -35,6 +35,7 @@ WHOLE = (
     N_("1 B picture between anchors"),
     N_("AV1 Main (10-bit for HDR)"),
     N_("10-bit RGB"),
+    N_("every frame a keyframe"),
     N_("12-bit X'Y'Z'"),
     N_("10-bit R'G'B' 4:4:4"),
     N_("JPEG 2000 IMF lossy"),
@@ -79,7 +80,8 @@ PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
     for p, t in (
         (rf"(?P<w>\d+)x(?P<h>\d+) \((?P<par>{_NUM})\)", N_("{w}x{h} ({par})")),
         (rf"(?P<fps>{_NUM}) fps", N_("{fps} fps")),
-        (r"(?P<profile>Baseline|Main|High) auto level", N_("{profile} auto level")),
+        (r"(?P<profile>(?:Baseline|Main|High 10|High)(?: Intra)?) \((?P<bits>\d+)-bit\) auto level", N_("{profile} ({bits}-bit) auto level")),
+        (r"(?P<profile>(?:Baseline|Main|High 10|High)(?: Intra)?) \((?P<bits>\d+)-bit\) L(?P<lvl>\d\.\d)", N_("{profile} ({bits}-bit) L{lvl}")),
         (r"(?P<n>[12]) pass", N_("{n} pass")),
         (r"CRF \(constant quality\) (?P<crf>\d+)", N_("CRF (constant quality) {crf}")),
         (rf"(?P<v>{_NUM}) Mbps", N_("{v} Mbps")),
@@ -104,7 +106,7 @@ PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
 )
 
 # placeholders holding a word (translated) rather than a number (decimal separator)
-_WORD_GROUPS = {"word", "profile", "sampling", "aspect"}
+_WORD_GROUPS = {"word", "profile", "sampling", "aspect", "lvl"}  # an H.264 level keeps its dot
 _MAX_LINE = 4096
 
 

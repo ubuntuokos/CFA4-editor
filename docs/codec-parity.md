@@ -32,7 +32,7 @@ fidelity and the remaining work.
 <!-- BEGIN GENERATED: cfa4-cli codecs --markdown -->
 | Codec | Kind | Crates | Origin | Decode (import) | Encode (export) |
 |---|---|---|---|---|---|
-| H.264 / AVC | video | `crates/h264`, `crates/h264enc` | own | yes: 4:2:0 / 4:2:2 / 4:4:4, 8-14 bit, MBAFF / PAFF, lossless; encoder 8-bit 4:2:0 | yes: H.264 |
+| H.264 / AVC | video | `crates/h264`, `crates/h264enc` | own | yes: 4:2:0 / 4:2:2 / 4:4:4, 8-14 bit, MBAFF / PAFF, lossless; encoder 8-bit and 10-bit (High 10, High 10 Intra) 4:2:0 | yes: H.264 |
 | HEVC / H.265 | video | `crates/hevc` | own | yes: up to 16-bit 4:4:4, all range-extension coding tools (inter prediction up to 12 bits; no separate colour planes); encoder Main / Main 10 4:2:0 | yes: H.265 (HEVC) |
 | MPEG-5 EVC | video | `crates/evc` | ported | yes: Baseline profile: raw .evc streams and MP4 evc1; Main profile high-level syntax, RPL / POC, cm_init, adcc, iqt, ats, eipd, htdf, addb, CU-level dquant, alf, btt, suco and CTU 128, admvp with hmvp, amvr, mmvd, dmvr and affine (merge / AMVP / temporal candidates, EIF), also together with btt (mode constraints, chroma-only units), ibc, several tiles and slices, dra (all Main tools) | no |
 | AVS1-P2 | video | `crates/cavs` | ported | yes: Jizhun profile (AVS1, not AVS+): raw .avs / .cavs streams | no |

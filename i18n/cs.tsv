@@ -6907,3 +6907,11 @@ export.summary	Low	nízká
 	Add Color Grading to clip	Přidat gradaci barev ke klipu
 	Enable External Video Output	Zapnout externí videovýstup
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Upravuje se v nástrojích gradace barev a masek (v rozhraní Qt zatím nejsou)
+	10-bit color	10bitová barva
+	All Intra	Pouze intra
+	Every frame a keyframe (edit-friendly, larger files)	Každý snímek klíčový (vhodné pro střih, větší soubory)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10bitové 4:2:0) ve velikosti sekvence, konstantní kvalita CRF 16, AAC 320 kb/s; 10bitový master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10bitové 4:2:0, každý snímek klíčový), CRF 12, AAC 320 kb/s; mezilehlý formát vhodný pro střih
+	{profile} ({bits}-bit) auto level	{profile} ({bits} bitů) automatická úroveň
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bitů) L{lvl}
+	every frame a keyframe	každý snímek klíčový

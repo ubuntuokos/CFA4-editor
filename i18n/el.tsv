@@ -6909,3 +6909,11 @@ export.summary	Low	χαμηλή
 	Add Color Grading to clip	Προσθήκη χρωματικής διόρθωσης στο κλιπ
 	Enable External Video Output	Ενεργοποίηση εξωτερικής εξόδου βίντεο
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Επεξεργάζεται στα εργαλεία χρωματικής διόρθωσης και μάσκας (δεν υπάρχουν ακόμη στο περιβάλλον Qt)
+	10-bit color	Χρώμα 10-bit
+	All Intra	Μόνο intra
+	Every frame a keyframe (edit-friendly, larger files)	Κάθε καρέ είναι καρέ-κλειδί (εύκολο στο μοντάζ, μεγαλύτερα αρχεία)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-bit 4:2:0) στο μέγεθος της ακολουθίας, σταθερή ποιότητα CRF 16, AAC 320 kbps· ένα master 10-bit
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-bit 4:2:0, κάθε καρέ καρέ-κλειδί), CRF 12, AAC 320 kbps· ενδιάμεσο αρχείο εύκολο στο μοντάζ
+	{profile} ({bits}-bit) auto level	{profile} ({bits} bit) αυτόματο επίπεδο
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bit) L{lvl}
+	every frame a keyframe	κάθε καρέ καρέ-κλειδί

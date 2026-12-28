@@ -25,12 +25,12 @@ def hu() -> Iterator[None]:
 # engine text (crates/export/src/settings.rs ExportSettings::summary) -> Hungarian
 VIDEO = [
     (
-        "1920x1080 (1.0), 25 fps, Progressive, High L4.1, CBR, 8.00 Mbps, keyframe every 50 frames",
-        "1920×1080 (1,0), 25 fps, Progresszív, High L4.1, CBR, 8,00 Mbps, kulcskocka 50 képkockánként",
+        "1920x1080 (1.0), 25 fps, Progressive, High (8-bit) L4.1, CBR, 8.00 Mbps, keyframe every 50 frames",
+        "1920×1080 (1,0), 25 fps, Progresszív, magas (8 bites) L4.1, CBR, 8,00 Mbps, kulcskocka 50 képkockánként",
     ),
     (
-        "1280x720 (1.0), 29.97 fps, Upper First, Main auto level, VBR, 2 pass, Target 4.50 Mbps, Max 6.75 Mbps, keyframe every 60 frames",
-        "1280×720 (1,0), 29,97 fps, Felső mező először, Main, automatikus szint, VBR, 2 menet, cél 4,50 Mbps, max. 6,75 Mbps, kulcskocka 60 képkockánként",
+        "1280x720 (1.0), 29.97 fps, Upper First, Main (8-bit) auto level, VBR, 2 pass, Target 4.50 Mbps, Max 6.75 Mbps, keyframe every 60 frames",
+        "1280×720 (1,0), 29,97 fps, Felső mező először, Main (8 bites), automatikus szint, VBR, 2 menet, cél 4,50 Mbps, max. 6,75 Mbps, kulcskocka 60 képkockánként",
     ),
     (
         "3840x2160 (1.0), 50 fps, Progressive, HEVC Main / Main 10 for HDR, CRF (constant quality) 23, keyframe every 100 frames",
@@ -156,7 +156,7 @@ def test_every_template_and_word_is_translated_into_hungarian():
 PASS_THROUGH = {
     "2K", "4K", "AAC", "MP2", "MP3", "Opus", "HQ", "MP4", "QuickTime", "SMPTE", "VP9 Profile 0", "VVC Main 10 (VVenC)", "auto level", "float",
     "ProRes 422", "ProRes 422 HQ", "ProRes 422 LT", "ProRes 422 Proxy", "ProRes 4444", "ProRes 4444 XQ",
-    "Flat 1.85:1", "Scope 2.39:1", "Full 1.90:1", "SMPTE ST 2067-21", "A", "1-bit", "DV", "DVCPRO 25",
+    "Flat 1.85:1", "Scope 2.39:1", "Full 1.90:1", "SMPTE ST 2067-21", "A", "1-bit", "DV", "DVCPRO 25", "Intra",
 }  # fmt: skip
 
 

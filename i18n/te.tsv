@@ -6852,3 +6852,11 @@ export.summary	Low	తక్కువ
 	Add Color Grading to clip	క్లిప్‌కు కలర్ గ్రేడింగ్ జోడించు
 	Enable External Video Output	బాహ్య వీడియో అవుట్‌పుట్‌ను ప్రారంభించు
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	కలర్ గ్రేడింగ్, మాస్క్ సాధనాలలో సవరించబడుతుంది (Qt GUIలో ఇంకా లేవు)
+	10-bit color	10-బిట్ రంగు
+	All Intra	కేవలం intra
+	Every frame a keyframe (edit-friendly, larger files)	ప్రతి ఫ్రేమ్ కీఫ్రేమ్ (ఎడిటింగ్‌కు అనుకూలం, పెద్ద ఫైళ్ళు)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-బిట్ 4:2:0) సీక్వెన్స్ పరిమాణంలో, స్థిర నాణ్యత CRF 16, AAC 320 kbps; 10-బిట్ మాస్టర్
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-బిట్ 4:2:0, ప్రతి ఫ్రేమ్ కీఫ్రేమ్), CRF 12, AAC 320 kbps; ఎడిటింగ్‌కు అనుకూలమైన మధ్యంతర ఫైల్
+	{profile} ({bits}-bit) auto level	{profile} ({bits}-బిట్) ఆటో స్థాయి
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-బిట్) L{lvl}
+	every frame a keyframe	ప్రతి ఫ్రేమ్ కీఫ్రేమ్

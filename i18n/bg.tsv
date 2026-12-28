@@ -6910,3 +6910,11 @@ export.summary	Low	ниско
 	Add Color Grading to clip	Добавяне на цветова корекция към клипа
 	Enable External Video Output	Активиране на външен видеоизход
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Редактира се в инструментите за цветова корекция и маски (все още ги няма в Qt интерфейса)
+	10-bit color	10-битов цвят
+	All Intra	Само intra
+	Every frame a keyframe (edit-friendly, larger files)	Всеки кадър е ключов (удобно за монтаж, по-големи файлове)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 бита 4:2:0) в размера на секвенцията, постоянно качество CRF 16, AAC 320 kbps; 10-битов мастер
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 бита 4:2:0, всеки кадър е ключов), CRF 12, AAC 320 kbps; междинен файл, удобен за монтаж
+	{profile} ({bits}-bit) auto level	{profile} ({bits}-битов) автоматично ниво
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-битов) L{lvl}
+	every frame a keyframe	всеки кадър е ключов

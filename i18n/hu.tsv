@@ -7141,3 +7141,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Add Color Grading to clip	Fényelés hozzáadása a kliphez
 	Enable External Video Output	Külső videokimenet engedélyezése
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	A fényelés- és maszkeszközökben szerkeszthető (a Qt felületen még nincs)
+	10-bit color	10 bites szín
+	All Intra	Csak intra
+	Every frame a keyframe (edit-friendly, larger files)	Minden képkocka kulcskocka (könnyebben vágható, nagyobb fájlok)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 bites 4:2:0) a szekvencia méretében, állandó minőség CRF 16, AAC 320 kbps; 10 bites mester
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 bites 4:2:0, minden képkocka kulcskocka), CRF 12, AAC 320 kbps; könnyen vágható köztes formátum
+	{profile} ({bits}-bit) auto level	{profile} ({bits} bites), automatikus szint
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bites) L{lvl}
+	every frame a keyframe	minden képkocka kulcskocka

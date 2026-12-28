@@ -6909,3 +6909,11 @@ export.summary	Low	niska
 	Add Color Grading to clip	Dodaj gradiranje boja u isječak
 	Enable External Video Output	Omogući vanjski video izlaz
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Uređuje se u alatima za gradiranje boja i maske (još ih nema u Qt sučelju)
+	10-bit color	10-bitna boja
+	All Intra	Samo intra
+	Every frame a keyframe (edit-friendly, larger files)	Svaka sličica je ključna (lakša montaža, veće datoteke)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-bitni 4:2:0) u veličini sekvence, stalna kvaliteta CRF 16, AAC 320 kbps; 10-bitni master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-bitni 4:2:0, svaka sličica ključna), CRF 12, AAC 320 kbps; međudatoteka pogodna za montažu
+	{profile} ({bits}-bit) auto level	{profile} ({bits} bita) automatska razina
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits} bita) L{lvl}
+	every frame a keyframe	svaka sličica ključna

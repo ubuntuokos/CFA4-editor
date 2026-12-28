@@ -1,7 +1,7 @@
 //! Constant quality has no bitrate cap, so the level must allow what low factors spend; and every
 //! stream says which settings made it.
 
-mod common;
+use crate::common;
 
 use cfa4_h264enc::*;
 use common::synth;

@@ -6909,3 +6909,11 @@ export.summary	Low	madal
 	Add Color Grading to clip	Lisa klipile värvikorrektsioon
 	Enable External Video Output	Luba väline videoväljund
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Muudetakse värvikorrektsiooni ja maskide tööriistades (Qt liideses veel puudu)
+	10-bit color	10-bitine värv
+	All Intra	Ainult intra
+	Every frame a keyframe (edit-friendly, larger files)	Iga kaader on võtmekaader (montaažisõbralik, suuremad failid)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-bitine 4:2:0) jada suuruses, püsiv kvaliteet CRF 16, AAC 320 kbps; 10-bitine master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-bitine 4:2:0, iga kaader on võtmekaader), CRF 12, AAC 320 kbps; montaažisõbralik vahefail
+	{profile} ({bits}-bit) auto level	{profile} ({bits}-bitine) automaatne tase
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bitine) L{lvl}
+	every frame a keyframe	iga kaader võtmekaader

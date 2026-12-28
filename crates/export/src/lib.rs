@@ -796,6 +796,10 @@ pub struct ExportSettings {
     pub pixel_aspect: Option<(u32, u32)>,
     pub field_order: FieldOrder,
     pub h264_profile: H264Profile,
+    /// H.264 all-intra: every frame is a keyframe (IDR), for edit-friendly intermediates; High 10
+    /// becomes High 10 Intra. The keyframe distance is ignored.
+    #[serde(default)]
+    pub h264_intra_only: bool,
     /// H.264 level × 10 (41 = 4.1); None = the lowest level that fits. A level below what the
     /// stream needs is raised.
     pub h264_level: Option<u8>,
@@ -1149,6 +1153,7 @@ impl Default for ExportSettings {
             pixel_aspect: None,
             field_order: FieldOrder::Progressive,
             h264_profile: H264Profile::High,
+            h264_intra_only: false,
             h264_level: None,
             bitrate_mode: BitrateMode::default(),
             crf: DEFAULT_CRF,
@@ -3015,6 +3020,10 @@ struct H264Encoder {
     y: Vec<u8>,
     u: Vec<u8>,
     v: Vec<u8>,
+    /// The 10-bit planes of High 10.
+    y16: Vec<u16>,
+    u16: Vec<u16>,
+    v16: Vec<u16>,
     signal: ColorSignal,
     /// 4:2:0 planes the render threads converted ahead ([`VideoEncoder::prepare_ahead`]), by
     /// picture index.
@@ -3034,7 +3043,33 @@ fn h264_input(f: &EncoderFrame<'_>, signal: ColorSignal, y: &mut Vec<u8>, u: &mu
     }
 }
 
+/// The High 10 encoder input of `f`: 10-bit limited-range 4:2:0 in the export's colour signal
+/// (HDR frames from their float pixels).
+fn h264_input10(f: &EncoderFrame<'_>, signal: ColorSignal, y: &mut Vec<u16>, u: &mut Vec<u16>, v: &mut Vec<u16>) -> Result<()> {
+    let (w, h) = (f.width as usize, f.height as usize);
+    match f.hdr {
+        Some(rgb) => {
+            let (kr, kb) = signal.kr_kb();
+            rgbf_to_yuv420_10(rgb, w, h, kr, kb, y, u, v)
+        }
+        None => rgba_to_yuv420_10(f.rgba, w, h, y, u, v),
+    }
+}
+
 impl H264Encoder {
+    fn deep(&self) -> bool {
+        self.enc.config().bit_depth > 8
+    }
+
+    /// Encode `f` at 10 bits (High 10), converting it on the encoder's threads.
+    fn encode10(&mut self, f: &EncoderFrame<'_>) -> Result<Vec<cfa4_h264enc::Packet>> {
+        let (enc, y, u, v, signal) = (&self.enc, &mut self.y16, &mut self.u16, &mut self.v16, self.signal);
+        timed(Stage::Convert, || enc.install(|| h264_input10(f, signal, y, u, v)))?;
+        let cw = (f.width as usize).div_ceil(2);
+        let frame = cfa4_h264enc::YuvFrame16 { y: &self.y16, u: &self.u16, v: &self.v16, y_stride: f.width as usize, uv_stride: cw };
+        self.enc.encode16(&frame, f.index as i64 * self.rate.den).map_err(|e| ExportError::Encode(e.to_string()))
+    }
+
     fn packets(&self, ps: Vec<cfa4_h264enc::Packet>) -> Vec<EncodedPacket> {
         ps.into_iter()
             .map(|p| EncodedPacket { data: p.data, key: p.keyframe, duration: self.rate.den as u32, composition_offset: (p.pts - p.dts) as i32 })
@@ -3056,6 +3091,10 @@ impl VideoEncoder for H264Encoder {
         self.rate.num as u32
     }
     fn encode(&mut self, f: &EncoderFrame<'_>) -> Result<Vec<EncodedPacket>> {
+        if self.deep() {
+            let ps = self.encode10(f)?;
+            return Ok(self.packets(ps));
+        }
         let ready = {
             let mut ready = self.ready.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             let mine = ready.remove(&f.index);
@@ -3090,6 +3129,10 @@ impl VideoEncoder for H264Encoder {
         self.enc.pass_stats()
     }
     fn prepare_ahead(&self) -> Option<PrepareAhead> {
+        // High 10 converts in `encode`: the planes prepared ahead are 8-bit
+        if self.deep() {
+            return None;
+        }
         let (ready, signal) = (self.ready.clone(), self.signal);
         Some(Arc::new(move |f: &EncoderFrame<'_>| {
             let (mut y, mut u, mut v) = (Vec::new(), Vec::new(), Vec::new());
@@ -3240,6 +3283,52 @@ pub fn rgba_to_yuv420_8(rgba: &[u8], w: usize, h: usize, y: &mut Vec<u8>, u: &mu
     );
 }
 
+/// BT.709 limited-range 10-bit 4:2:0 (code values 0..1023) from straight RGBA8, for High 10: the
+/// matrix and the 2×2 chroma average keep their precision instead of rounding to 8 bits (Y = 64 +
+/// 876·Y', C = 512 + 896·C, codes clamped to 4..1019 like [`rgbf_to_yuv420_10`]). The planes are
+/// resized to `w * h` and `ceil(w / 2) * ceil(h / 2)`; an `rgba` slice of the wrong length, a zero
+/// size or a size whose arithmetic overflows is an error.
+pub fn rgba_to_yuv420_10(rgba: &[u8], w: usize, h: usize, y: &mut Vec<u16>, u: &mut Vec<u16>, v: &mut Vec<u16>) -> Result<()> {
+    let bad = || ExportError::Encode(format!("a {w}x{h} picture needs w*h*4 bytes, got {}", rgba.len()));
+    let px = w.checked_mul(h).ok_or_else(bad)?;
+    if w == 0 || h == 0 || px.checked_mul(4) != Some(rgba.len()) {
+        return Err(bad());
+    }
+    let (cw, ch) = (w.div_ceil(2), h.div_ceil(2));
+    y.clear();
+    y.resize(px, 0);
+    u.clear();
+    u.resize(cw * ch, 0);
+    v.clear();
+    v.resize(cw * ch, 0);
+    let code = |x: f32| x.round().clamp(4.0, 1019.0) as u16;
+    y.par_chunks_mut(w * 2).zip(u.par_chunks_mut(cw).zip(v.par_chunks_mut(cw))).enumerate().for_each(|(cy, (yr, (ur, vr)))| {
+        let mut us = vec![0f32; cw];
+        let mut vs = vec![0f32; cw];
+        let mut cnt = vec![0f32; cw];
+        for (dy, yrow) in yr.chunks_exact_mut(w).enumerate() {
+            let row = cy * 2 + dy;
+            let Some(src) = rgba.get(row * w * 4..(row + 1) * w * 4) else { continue };
+            for (x, (&[r, g, b, _], yo)) in src.as_chunks::<4>().0.iter().zip(yrow.iter_mut()).enumerate() {
+                let (r, g, b) = (r as f32 / 255.0, g as f32 / 255.0, b as f32 / 255.0);
+                let yy = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                *yo = code(64.0 + 876.0 * yy);
+                if let (Some(a), Some(c), Some(n)) = (us.get_mut(x / 2), vs.get_mut(x / 2), cnt.get_mut(x / 2)) {
+                    *a += (b - yy) / 1.8556;
+                    *c += (r - yy) / 1.5748;
+                    *n += 1.0;
+                }
+            }
+        }
+        for (cx, (uo, vo)) in ur.iter_mut().zip(vr.iter_mut()).enumerate() {
+            let n = cnt.get(cx).copied().unwrap_or(1.0).max(1.0);
+            *uo = code(512.0 + 896.0 * us.get(cx).copied().unwrap_or(0.0) / n);
+            *vo = code(512.0 + 896.0 * vs.get(cx).copied().unwrap_or(0.0) / n);
+        }
+    });
+    Ok(())
+}
+
 /// Limited-range 8-bit 4:2:0 from encoded R'G'B' floats with matrix (Kr, Kb).
 #[allow(clippy::too_many_arguments)]
 pub fn rgbf_to_yuv420_8(rgb: &[f32], w: usize, h: usize, kr: f32, kb: f32, y: &mut Vec<u8>, u: &mut Vec<u8>, v: &mut Vec<u8>) {
@@ -3362,7 +3451,10 @@ fn h264_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSetti
         H264Profile::Baseline => cfa4_h264enc::Profile::Baseline,
         H264Profile::Main => cfa4_h264enc::Profile::Main,
         H264Profile::High => cfa4_h264enc::Profile::High,
+        H264Profile::High10 => cfa4_h264enc::Profile::High10,
     };
+    cfg.bit_depth = s.h264_profile.bit_depth();
+    cfg.intra_only = s.h264_intra_only;
     cfg.level = s.h264_level;
     if let Some((n, d)) = s.pixel_aspect {
         cfg.sar = (n.clamp(1, 65535) as u16, d.clamp(1, 65535) as u16);
@@ -3379,8 +3471,8 @@ fn h264_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSetti
     Some(
         cfa4_h264enc::Encoder::new(cfg)
             .map(|enc| {
-                Box::new(H264Encoder { enc, w, h, rate, y: Vec::new(), u: Vec::new(), v: Vec::new(), signal: s.signal, ready: Default::default() })
-                    as Box<dyn VideoEncoder>
+                let (y, u, v, y16, u16, v16) = Default::default();
+                Box::new(H264Encoder { enc, w, h, rate, y, u, v, y16, u16, v16, signal: s.signal, ready: Default::default() }) as Box<dyn VideoEncoder>
             })
             .map_err(|e| ExportError::Encode(e.to_string())),
     )

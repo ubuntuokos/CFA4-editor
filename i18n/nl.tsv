@@ -6907,3 +6907,11 @@ export.summary	Low	laag
 	Add Color Grading to clip	Grading aan clip toevoegen
 	Enable External Video Output	Externe video-uitvoer inschakelen
 	Edited in the Color Grading and mask tools (not yet in the Qt GUI)	Wordt bewerkt met de grading- en maskergereedschappen (nog niet in de Qt-interface)
+	10-bit color	10-bits kleur
+	All Intra	Alleen intra
+	Every frame a keyframe (edit-friendly, larger files)	Elk frame een keyframe (montagevriendelijk, grotere bestanden)
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10-bits 4:2:0) op de grootte van de sequentie, constante kwaliteit CRF 16, AAC 320 kbps; een 10-bits master
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10-bits 4:2:0, elk frame een keyframe), CRF 12, AAC 320 kbps; een montagevriendelijk tussenformaat
+	{profile} ({bits}-bit) auto level	{profile} ({bits}-bit) automatisch niveau
+	{profile} ({bits}-bit) L{lvl}	{profile} ({bits}-bit) niveau {lvl}
+	every frame a keyframe	elk frame een keyframe
