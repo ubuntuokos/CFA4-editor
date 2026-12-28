@@ -1,7 +1,7 @@
 # cfa4-dvbsub
 
 Pure-Rust (no `unsafe`) DVB subtitle decoder (ETSI EN 300 743). L0 crate, depends only on
-`thiserror`. Codec backlog item CB-M.6 ([plan](../../docs/plans/CODEC-BACKLOG-2026-10-27.md)).
+`thiserror`. Codec backlog item CB-M.6 ([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CODEC-BACKLOG-2026-10-27.md)).
 
 ## Sources and licences
 

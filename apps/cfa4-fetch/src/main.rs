@@ -70,12 +70,16 @@ fn main() -> ExitCode {
     if let Err(e) = req.validate() {
         return fail(e, 2);
     }
+    if unprotected && req.is_external() {
+        return fail("--unprotected is not allowed for external requests".into(), 2);
+    }
     if let Err(e) = std::fs::create_dir_all(&req.dir) {
         return fail(format!("{}: {e}", req.dir.display()), 1);
     }
-    // the proxy is read from the environment once (ureq's own order: ALL_PROXY, HTTPS_PROXY,
-    // HTTP_PROXY), so the port the sandbox allows is the one the agent connects to
-    let proxy = ureq::Proxy::try_from_env();
+    // External requests (oEmbed, probe, or allowed_hosts-pinned downloads) never use a proxy (DP-2),
+    // so the sandbox only opens port 443 and PublicOnly checks every resolved IP. Model downloads
+    // keep environment proxy support (ALL_PROXY, HTTPS_PROXY, HTTP_PROXY).
+    let proxy = if req.is_external() { None } else { ureq::Proxy::try_from_env() };
     if let Err(e) = confine(&req.dir, proxy.as_ref(), unprotected) {
         return fail(e, 3);
     }
@@ -201,18 +205,14 @@ fn agent(proxy: Option<ureq::Proxy>, restricted: bool) -> ureq::Agent {
         .timeout_connect(Some(std::time::Duration::from_secs(30)))
         .timeout_recv_response(Some(std::time::Duration::from_secs(60)))
         .timeout_recv_body(Some(BODY_TIMEOUT));
-    // with a host allow-list every redirect is followed here, so each target is checked
-    let proxied = proxy.is_some();
+    // with a host allow-list every redirect is followed here, so each target is checked, and no
+    // proxy is ever used (DP-2), so PublicOnly checks every resolved address
+    let proxy = if restricted { None } else { proxy };
     if restricted {
         builder = builder.max_redirects(0).http_status_as_error(false);
     }
     let config = builder.proxy(proxy).build();
-    // through a proxy the proxy resolves the host, so only the URL rules can be applied
-    if restricted && !proxied {
-        ureq::Agent::with_parts(config, ureq::unversioned::transport::DefaultConnector::new(), PublicOnly::default())
-    } else {
-        config.into()
-    }
+    if restricted { ureq::Agent::with_parts(config, ureq::unversioned::transport::DefaultConnector::new(), PublicOnly::default()) } else { config.into() }
 }
 
 /// `GET url`, following at most [`cfa4_fetch_client::policy::MAX_REDIRECTS`] redirects when a host

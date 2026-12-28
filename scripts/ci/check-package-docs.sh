@@ -7,7 +7,7 @@
 #                                     sources), and check that the AppImage path keeps usr/share/doc
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-required=(LICENSE NOTICE ATTRIBUTION.md LICENSE-MIT LICENSE-APACHE LICENSE-logo.txt copyright)
+required=(LICENSE NOTICE ATTRIBUTION.md LICENSE-MIT LICENSE-APACHE LICENSE-logo.txt LICENSE-line-art-animation copyright)
 for f in "$ROOT"/assets/fonts/OFL-*.txt; do required+=("$(basename "$f")"); done
 
 check_dir() {

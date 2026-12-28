@@ -18,11 +18,13 @@ use web_time::Instant;
 
 use cfa4_credits::PageOut;
 use cfa4_live::{AudioMode, FrameStore, LiveServer, ObsClient};
+use cfa4_project::graphic_design::DataBinding;
 use cfa4_project::{ClipId, ItemKind, MediaRef, TrackItem};
 use cfa4_time::Tick;
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, always, bad, has_seq, str_p, u64_p};
+use crate::live_data::{self, CueData};
 use crate::{EngineError, Result, Session};
 
 /// Most cues prepared at once.
@@ -49,6 +51,8 @@ enum Source {
 
 #[derive(Clone)]
 struct Cue {
+    /// A clip cue bound to a data file: what was last read from it.
+    data: Option<CueData>,
     id: u64,
     name: String,
     source: Source,
@@ -95,6 +99,8 @@ impl Cue {
             "seconds": self.duration().0 as f64 / cfa4_time::TICKS_PER_SECOND as f64,
             "audio": self.audio.as_ref().map(|p| p.to_string_lossy().into_owned()),
             "holdCards": self.hold_cards,
+            "clip": match self.source { Source::Clip { clip, .. } => Some(clip.0), Source::Credits { .. } => None },
+            "data": self.data.as_ref().map(CueData::to_json),
         })
     }
 }
@@ -112,6 +118,9 @@ struct OnAir {
     before: Duration,
     /// The last page has run out: nothing more to show until OUT or the next TAKE.
     finished: bool,
+    /// The graphic of a data-bound clip cue as taken (or updated): a change of the data file
+    /// does not reach the program until UPDATE, unless the binding says so.
+    item: Option<Box<TrackItem>>,
 }
 
 /// An obs-websocket link and what it was asked to set up.
@@ -136,6 +145,8 @@ pub struct LiveState {
     obs: Option<ObsLink>,
     /// Width of the program picture (0: the sequence's, at most [`MAX_WIDTH`]).
     width: u32,
+    /// Counts re-reads of data files, so a window knows when to ask for the status again.
+    data_rev: u64,
     /// Decoded pictures (straight RGBA8) by file; None: it could not be read.
     pictures: HashMap<PathBuf, Option<Arc<(u32, u32, Vec<u8>)>>>,
 }
@@ -152,6 +163,7 @@ impl Default for LiveState {
             server: None,
             obs: None,
             width: 0,
+            data_rev: 0,
             pictures: HashMap::new(),
         }
     }
@@ -213,6 +225,78 @@ fn clip_source(s: &Session, cmd: &str, clip: ClipId) -> Result<Source> {
     Ok(Source::Clip { clip, item: Box::new(it.clone()) })
 }
 
+const DATA_BIND: &str = "live.data.bind";
+
+/// Bind a template graphic clip to a data file (an empty or missing path removes the binding).
+fn data_bind(s: &mut Session, p: &Value) -> Result<Value> {
+    let clip = u64_p(p, "clip").map(ClipId).ok_or_else(|| bad(DATA_BIND, "name the graphic clip (`clip`)"))?;
+    let link = s
+        .active_sequence()
+        .and_then(|q| q.find_item(clip))
+        .and_then(|(_, it)| it.graphic.as_ref())
+        .and_then(|g| g.template.clone())
+        .ok_or_else(|| bad(DATA_BIND, "only a graphic made from a template can be bound to data"))?;
+    let path = str_p(p, "path").map(str::trim).unwrap_or_default();
+    let binding = if path.is_empty() {
+        None
+    } else {
+        if path.len() > 4096 || !std::path::Path::new(path).is_absolute() {
+            return Err(bad(DATA_BIND, "the data file needs a full path"));
+        }
+        let map = p.get("fields").and_then(Value::as_object).ok_or_else(|| bad(DATA_BIND, "say which field fills which property (`fields`)"))?;
+        if map.len() > live_data::MAX_FIELDS {
+            return Err(bad(DATA_BIND, "too many fields"));
+        }
+        let mut fields = std::collections::BTreeMap::new();
+        for (control, field) in map {
+            if !link.controls.iter().any(|c| c.id == *control) {
+                return Err(bad(DATA_BIND, format!("the template has no property `{control}`")));
+            }
+            let field = field.as_str().filter(|f| !f.is_empty() && f.len() <= 200).ok_or_else(|| bad(DATA_BIND, "a field is a name"))?;
+            fields.insert(control.clone(), field.to_string());
+        }
+        let row = u32::try_from(u64_p(p, "row").unwrap_or(0)).map_err(|_| bad(DATA_BIND, "no such row"))?;
+        let auto = p.get("auto").and_then(Value::as_bool).unwrap_or(false);
+        Some(Box::new(DataBinding { path: path.to_string(), row, fields, auto }))
+    };
+    let bound = binding.is_some();
+    s.edit_sequence("Bind Graphic Data", move |q, _, _| {
+        let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+        if let Some(g) = it.graphic.as_mut() {
+            g.data = binding.clone();
+        }
+        Ok(())
+    })?;
+    Ok(json!({"clip": clip.0, "bound": bound}))
+}
+
+/// The fields and rows of a data file, and a clip's template properties and binding.
+fn data_read(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "live.data.read";
+    let item = u64_p(p, "clip").and_then(|c| s.active_sequence().and_then(|q| q.find_item(ClipId(c))).map(|(_, it)| it));
+    let meta = item.and_then(|it| it.graphic.as_deref());
+    let binding = meta.and_then(|g| g.data.as_deref()).cloned();
+    let controls: Vec<Value> = meta
+        .and_then(|g| g.template.as_ref())
+        .map(|t| t.controls.iter().map(|c| json!({"id": c.id, "name": c.name, "kind": c.kind.name()})).collect())
+        .unwrap_or_default();
+    let mut out = json!({"controls": controls, "binding": binding, "fields": [], "rows": 0, "error": Value::Null});
+    let path = str_p(p, "path").map(str::to_string).or_else(|| binding.map(|b| b.path)).filter(|x| !x.trim().is_empty());
+    if let Some(path) = path {
+        if !std::path::Path::new(&path).is_absolute() {
+            return Err(bad(CMD, "the data file needs a full path"));
+        }
+        match live_data::read(s, &path) {
+            Ok(table) => {
+                out["fields"] = json!(table.fields);
+                out["rows"] = json!(table.rows.len());
+            }
+            Err(e) => out["error"] = json!(e),
+        }
+    }
+    Ok(out)
+}
+
 /// A clip's media file (for `audioClip`).
 fn clip_file(s: &Session, clip: ClipId) -> Option<PathBuf> {
     let q = s.active_sequence()?;
@@ -270,9 +354,11 @@ fn cue_add(s: &mut Session, p: &Value) -> Result<Value> {
     let id = s.live.next_id;
     s.live.next_id += 1;
     let hold_cards = p.get("holdCards").and_then(Value::as_bool).unwrap_or(true);
-    let cue = Cue { id, name: name.chars().take(200).collect(), source, pages, hold_cards, audio };
-    let out = cue.to_json();
+    let cue = Cue { id, name: name.chars().take(200).collect(), source, pages, hold_cards, audio, data: None };
     s.live.cues.push(cue);
+    let i = s.live.cues.len() - 1;
+    bind_data(s, i, None);
+    let out = s.live.cues.get(i).map_or(Value::Null, Cue::to_json);
     if s.live.preview.is_none() {
         s.live.preview = Some(id);
     }
@@ -324,8 +410,12 @@ fn cue_update(s: &mut Session, p: &Value) -> Result<Value> {
     cue.pages = pages;
     cue.audio = audio;
     let n = cue.page_count().max(1);
+    let row = u64_p(p, "row").map(|r| u32::try_from(r).unwrap_or(u32::MAX));
+    bind_data(s, i, row);
+    let item = bound_item(s, id);
     if let Some(o) = s.live.program.as_mut().filter(|o| o.cue == id) {
         o.page = o.page.min(n - 1);
+        o.item = item;
     }
     let out = s.live.cues[i].to_json();
     tick_program(s, None)?;
@@ -358,7 +448,9 @@ fn take(s: &mut Session, _p: &Value) -> Result<Value> {
     if s.live.cue(id).is_none() {
         return Err(bad(CMD, format!("there is no cue {id}")));
     }
-    s.live.program = Some(OnAir { cue: id, page: 0, page_start: Instant::now(), held: None, before: Duration::ZERO, finished: false });
+    poll_data(s);
+    let item = bound_item(s, id);
+    s.live.program = Some(OnAir { cue: id, page: 0, page_start: Instant::now(), held: None, before: Duration::ZERO, finished: false, item });
     s.live.preview = next_after(s, Some(id)).or(Some(id));
     let audio = s.live.cue(id).and_then(|c| c.audio.clone());
     s.live.store.set_audio(if s.live.audio_mode == AudioMode::Ignore { None } else { audio });
@@ -452,6 +544,82 @@ fn page_moment(s: &Session, cue: &Cue, page: usize, elapsed: Duration) -> (Tick,
     (t.min(last), t >= d)
 }
 
+/// The cue's graphic with its data, when it has a data binding (else None).
+fn bound_item(s: &Session, id: u64) -> Option<Box<TrackItem>> {
+    let cue = s.live.cue(id)?;
+    match (&cue.data, &cue.source) {
+        (Some(_), Source::Clip { item, .. }) => Some(item.clone()),
+        _ => None,
+    }
+}
+
+/// The cue as it is on air: a data-bound one shows the graphic taken, not a newer one.
+fn on_air_cue(s: &Session, o: &OnAir) -> Option<Cue> {
+    let mut cue = s.live.cue(o.cue)?.clone();
+    if let (Some(air), Source::Clip { item, .. }) = (&o.item, &mut cue.source) {
+        item.clone_from(air);
+    }
+    Some(cue)
+}
+
+/// (Re)bind cue `i` from its clip's data binding and read the file; `row` overrides the
+/// binding's row. The values read last stay when the file cannot be read now.
+fn bind_data(s: &mut Session, i: usize, row: Option<u32>) {
+    let Some(cue) = s.live.cues.get_mut(i) else { return };
+    let Source::Clip { item, .. } = &cue.source else { return };
+    let Some(binding) = item.graphic.as_ref().and_then(|g| g.data.as_deref()).filter(|b| !b.path.is_empty()).cloned() else {
+        cue.data = None;
+        return;
+    };
+    let old = cue.data.take().filter(|d| d.binding.path == binding.path);
+    let row = row.or_else(|| old.as_ref().filter(|d| d.binding.row == binding.row).map(|d| d.row)).unwrap_or(binding.row);
+    let values = old.map(|d| d.values).unwrap_or_default();
+    cue.data = Some(CueData { binding, row, values, stamp: None, rows: 0, warning: None });
+    read_data(s, i);
+}
+
+/// Read cue `i`'s data file and put the values on its copy of the graphic.
+fn read_data(s: &mut Session, i: usize) {
+    let playhead = s.playhead();
+    let Some(mut data) = s.live.cues.get(i).and_then(|c| c.data.clone()) else { return };
+    data.stamp = live_data::stamp(&data.binding.path);
+    let mut warnings = Vec::new();
+    match live_data::read(s, &data.binding.path) {
+        Ok(table) => {
+            data.rows = table.rows.len();
+            match table.rows.get(data.row as usize) {
+                Some(row) => warnings = live_data::take_values(&mut data.values, &data.binding.fields, row),
+                None => warnings.push(format!("the data has no row {}", u64::from(data.row) + 1)),
+            }
+        }
+        Err(e) => warnings.push(e),
+    }
+    let Some(cue) = s.live.cues.get_mut(i) else { return };
+    if let Source::Clip { item, .. } = &mut cue.source {
+        warnings.extend(live_data::apply(item, &data.values, playhead));
+    }
+    data.warning = (!warnings.is_empty()).then(|| warnings.join("; "));
+    cue.data = Some(data);
+    s.live.data_rev = s.live.data_rev.wrapping_add(1);
+}
+
+/// Re-read the data files that changed; a binding with `auto` also changes the program.
+fn poll_data(s: &mut Session) {
+    for i in 0..s.live.cues.len() {
+        let Some(d) = s.live.cues.get(i).and_then(|c| c.data.as_ref()) else { continue };
+        if live_data::stamp(&d.binding.path) == d.stamp {
+            continue;
+        }
+        let auto = d.binding.auto;
+        read_data(s, i);
+        let Some(id) = s.live.cues.get(i).map(|c| c.id) else { continue };
+        let item = bound_item(s, id);
+        if let Some(o) = s.live.program.as_mut().filter(|o| auto && o.cue == id) {
+            o.item = item;
+        }
+    }
+}
+
 /// Draw the program now and put it on the page; run out pages advance on their own.
 fn tick_program(s: &mut Session, at: Option<Duration>) -> Result<Option<(Vec<u8>, u32, u32, usize)>> {
     const CMD: &str = "live.tick";
@@ -461,7 +629,7 @@ fn tick_program(s: &mut Session, at: Option<Duration>) -> Result<Option<(Vec<u8>
             publish_status(s);
             return Ok(None);
         };
-        let Some(cue) = s.live.cue(o.cue).cloned() else {
+        let Some(cue) = on_air_cue(s, &o) else {
             s.live.program = None;
             continue;
         };
@@ -509,7 +677,7 @@ pub fn program_picture(s: &mut Session, width: u32) -> Result<Option<(Vec<u8>, u
     const CMD: &str = "live.studio";
     for _ in 0..4 {
         let Some(o) = s.live.program.clone().filter(|o| !o.finished) else { return Ok(None) };
-        let Some(cue) = s.live.cue(o.cue).cloned() else { return Ok(None) };
+        let Some(cue) = on_air_cue(s, &o) else { return Ok(None) };
         let (t, ran_out) = page_moment(s, &cue, o.page, page_elapsed(&o, None));
         if ran_out && o.held.is_none() {
             // the next page (or the end): the same steps as `live.tick`
@@ -685,6 +853,7 @@ fn status(s: &Session) -> Value {
         "server": s.live.server.as_ref().map(|srv| json!({"port": srv.port(), "url": srv.url()})),
         "obs": s.live.obs.as_ref().map(|o| json!({"host": o.host, "port": o.port, "version": o.client.version, "source": o.source, "scene": o.scene, "last": o.last})),
         "seq": s.live.store.seq(),
+        "dataRev": s.live.data_rev,
     })
 }
 
@@ -707,9 +876,10 @@ fn status_cmd(s: &mut Session, _p: &Value) -> Result<Value> {
 }
 
 fn tick_cmd(s: &mut Session, p: &Value) -> Result<Value> {
+    poll_data(s);
     let r = tick_program(s, secs_p(p, "at"))?;
     let o = s.live.program.as_ref();
-    Ok(json!({"seq": s.live.store.seq(), "onAir": o.is_some(), "page": r.map(|x| x.3), "finished": o.is_some_and(|o| o.finished)}))
+    Ok(json!({"seq": s.live.store.seq(), "onAir": o.is_some(), "page": r.map(|x| x.3), "finished": o.is_some_and(|o| o.finished), "dataRev": s.live.data_rev}))
 }
 
 /// A picture of the program (as on air now, or `at` seconds into its page) or of the preview
@@ -719,9 +889,10 @@ fn frame_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     let which = str_p(p, "which").unwrap_or("program");
     let width = u64_p(p, "width").unwrap_or(640).clamp(16, u64::from(MAX_WIDTH)) as u32;
     let at = secs_p(p, "at");
+    poll_data(s);
     let (cue, page, elapsed) = match which {
         "program" => match s.live.program.clone() {
-            Some(o) if !o.finished => (s.live.cue(o.cue).cloned(), o.page, page_elapsed(&o, at)),
+            Some(o) if !o.finished => (on_air_cue(s, &o), o.page, page_elapsed(&o, at)),
             _ => (None, 0, Duration::ZERO),
         },
         "preview" => {
@@ -732,14 +903,14 @@ fn frame_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let Some(cue) = cue else {
         let png = cfa4_live::store::CLEAR_PNG;
-        return Ok(json!({"which": which, "empty": true, "pngBase64": cfa4_project::gtemplate::base64_encode(png)}));
+        return Ok(json!({"which": which, "empty": true, "pngBase64": cfa4_project::gtemplate::base64_encode(png), "dataRev": s.live.data_rev}));
     };
     let page = page.min(cue.page_count().saturating_sub(1));
     let (t, _) = page_moment(s, &cue, page, elapsed);
     let (rgba, w, h) = draw(s, CMD, &cue, page, t, width)?;
     let png = cfa4_export::encode_png(rgba, w, h).map_err(|x| EngineError::Other(x.to_string()))?;
     Ok(
-        json!({"which": which, "empty": false, "cue": cue.id, "page": page, "time": t.0, "width": w, "height": h, "pngBase64": cfa4_project::gtemplate::base64_encode(&png)}),
+        json!({"which": which, "empty": false, "dataRev": s.live.data_rev, "cue": cue.id, "page": page, "time": t.0, "width": w, "height": h, "pngBase64": cfa4_project::gtemplate::base64_encode(&png)}),
     )
 }
 
@@ -898,9 +1069,27 @@ pub fn commands() -> Vec<CommandSpec> {
             "live.update",
             "Update Live Cue",
             &[],
-            r#"{"id":cue? (default: on air, else preview), and new credits parameters?} → reads the spreadsheet (or clip) again; on air it changes at once"#,
+            r#"{"id":cue? (default: on air, else preview), "row":data row? (a data-bound cue), and new credits parameters?} → reads the spreadsheet (or clip) again; on air it changes at once"#,
             has_seq,
             cue_update,
+        ),
+        CommandSpec {
+            id: DATA_BIND,
+            label: "Bind Graphic Data",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"clip":template graphic clip id,"path":CSV or JSON file (empty: remove),"fields":{property id: field name},"row":int=0,"auto":bool=false (a change of the file also changes the picture on air)} → {clip, bound}"#,
+            enabled: has_seq,
+            run: data_bind,
+            journal: true,
+        },
+        spec(
+            "live.data.read",
+            "Read Graphic Data",
+            &[],
+            r#"{"path":file?,"clip":graphic clip id?} → {fields, rows, controls, binding, error}"#,
+            has_seq,
+            data_read,
         ),
         spec("live.out", "Out", &[], "{} → nothing on air (a transparent picture)", always, out),
         spec(

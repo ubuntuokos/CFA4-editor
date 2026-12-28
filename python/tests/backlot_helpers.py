@@ -95,3 +95,28 @@ def add_member(engine: Engine, production_id: uuid.UUID, actor: Actor, role: str
             text("INSERT INTO backlot.production_member (production_id, actor_kind, actor_ref, role, created_by) VALUES (:p, :k, :r, :role, 'x')"),
             {"p": production_id, "k": actor.kind, "r": actor.ref, "role": role},
         )
+
+
+def sql_story(engine: Engine, production_id: uuid.UUID, code: str = "S1", title: str = "Story", **cols: Any) -> uuid.UUID:
+    """Insert a story straight in SQL, in the first status of its list (schema tests: the rules under test are the database's)."""
+    sid = uuid.uuid4()
+    with engine.begin() as conn:
+        conn.execute(
+            text("INSERT INTO backlot.story (id, production_id, code, title, status_id, created_by, updated_by) VALUES (:i, :p, :c, :t, "
+                 "(SELECT s.id FROM backlot.status s JOIN backlot.status_list l ON l.id = s.status_list_id WHERE l.code = 'story_default' AND s.ordinal = 1), 'x', 'x')"),
+            {"i": sid, "p": production_id, "c": code, "t": title},
+        )  # fmt: skip
+        for name, value in cols.items():
+            conn.execute(text(f"UPDATE backlot.story SET {name} = :v WHERE id = :i"), {"v": value, "i": sid})  # noqa: S608
+    return sid
+
+
+def sql_rundown(engine: Engine, production_id: uuid.UUID, code: str = "R1", title: str = "Rundown") -> uuid.UUID:
+    rid = uuid.uuid4()
+    with engine.begin() as conn:
+        conn.execute(
+            text("INSERT INTO backlot.rundown (id, production_id, code, title, status_id, created_by, updated_by) VALUES (:i, :p, :c, :t, "
+                 "(SELECT s.id FROM backlot.status s JOIN backlot.status_list l ON l.id = s.status_list_id WHERE l.code = 'rundown_default' AND s.ordinal = 1), 'x', 'x')"),
+            {"i": rid, "p": production_id, "c": code, "t": title},
+        )  # fmt: skip
+    return rid

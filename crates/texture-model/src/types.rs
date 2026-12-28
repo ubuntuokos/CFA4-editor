@@ -129,7 +129,7 @@ pub struct RuntimeRequirements {
 }
 
 /// GPU-native or container formats a fallback can use.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum FallbackFormat {
     Ktx2Uastc,
@@ -148,8 +148,25 @@ pub enum FallbackFormat {
 #[serde(deny_unknown_fields)]
 pub struct FallbackVariant {
     pub format: FallbackFormat,
+    /// The source asset this variant encodes (schema version 3); absent: the variant covers the whole
+    /// set. A neural payload covers the whole set, a conventional fallback is one file per source.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_index: Option<u32>,
     pub payload_uri: String,
     pub payload_hash: String,
+}
+
+/// What a payload file of a set-wide backend holds (schema version 3). A closed list: a new role is a new
+/// schema version, not free text.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PayloadRole {
+    /// First latent texture (NNTC `lat0`).
+    Latent0,
+    /// Second latent texture (NNTC `lat1`).
+    Latent1,
+    /// Decoder parameters (NNTC `_nntc.json`).
+    Params,
 }
 
 /// One payload file of a manifest (schema version 2): either one conventional texture of the set (a
@@ -163,6 +180,10 @@ pub struct TexturePayload {
     /// The payload encodes the whole material set (neural backends; a migrated version-1 manifest).
     #[serde(default, skip_serializing_if = "is_false")]
     pub covers_all_sources: bool,
+    /// What the file holds (schema version 3); required when a whole-set backend writes more than one file,
+    /// and only allowed on whole-set payloads.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<PayloadRole>,
     /// Short format name chosen by the backend (for example `ktx2-uastc`, `tsnc`).
     pub format: String,
     /// Managed relative path of the payload.

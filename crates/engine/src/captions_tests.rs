@@ -688,3 +688,61 @@ fn set_cue_edits_properties_and_edit_lock_refuses_edits() {
     s.execute("captions.setCue", json!({"caption": cue, "editLock": false})).unwrap();
     s.execute("captions.setText", json!({"caption": cue, "text": "changed"})).unwrap();
 }
+
+#[test]
+fn smpte_tt_imports_and_exports_through_the_caption_commands() {
+    let dir = std::env::temp_dir().join(format!("fc-smptett-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let srt = dir.join("talk.srt");
+    std::fs::write(&srt, "1\n00:00:00,500 --> 00:00:02,000\nHello there\n\n2\n00:00:02,500 --> 00:00:04,000\nSecond line\n").unwrap();
+    let mut s = demo();
+    s.execute("captions.import", json!({"path": srt.to_string_lossy()})).unwrap();
+    // export by extension and by name, in SMPTE-TT
+    for (file, params) in [("out.smptett", json!({})), ("out.xml", json!({"format": "smptett"}))] {
+        let path = dir.join(file).to_string_lossy().to_string();
+        let mut p = params;
+        p["path"] = json!(path);
+        let r = s.execute("captions.export", p).unwrap();
+        assert_eq!(r["captions"], 2, "{r}");
+        assert_eq!(r["format"], "SMPTE-TT (ST 2052-1)", "{r}");
+        let bytes = std::fs::read(&path).unwrap();
+        assert!(String::from_utf8_lossy(&bytes).contains("smpte"), "{file}: the SMPTE namespace is written");
+        assert_eq!(cfa4_captions::detect(&bytes, Some("xml")), Some(cfa4_captions::Format::SmpteTt));
+    }
+    // a SMPTE-TT file imports as a caption track with the same texts
+    let mut t = demo();
+    let path = dir.join("out.smptett").to_string_lossy().to_string();
+    let r = t.execute("captions.import", json!({"path": path})).unwrap();
+    assert_eq!(r["captions"], 2, "{r}");
+    let list = t.execute("captions.list", json!({})).unwrap();
+    assert_eq!(list["tracks"][0]["captions"][0]["text"], "Hello there");
+    // an import of a file that only carries the CEA-608 tunnel gives a caption track too
+    let (p1, p2) = cfa4_captions::cea608::encode_pac(14, 0);
+    let stream: Vec<[u8; 2]> = [[0x14, 0x20], [0x14, 0x20], [p1, p2], [0x48, 0x49], [0x14, 0x2f], [0x14, 0x2f], [0, 0], [0x14, 0x2c], [0x14, 0x2c]]
+        .iter()
+        .flat_map(|p| [*p, [0, 0]])
+        .collect();
+    let ext = cfa4_captions::smpte_tt::SmpteTt {
+        information: Some(cfa4_captions::smpte_tt::SmpteInformation {
+            origin: None,
+            threshold: None,
+            mode: cfa4_captions::smpte_tt::ConversionMode::Preserved,
+            cea608: Some(cfa4_captions::smpte_tt::Cea608Info {
+                channel: Some(cfa4_captions::smpte_tt::Cea608Channel::Cc1),
+                field_start: Some(1),
+                ..Default::default()
+            }),
+        }),
+        data: vec![cfa4_captions::smpte_tt::cea608_tunnel(&stream)],
+        ..Default::default()
+    };
+    let xml = cfa4_captions::smpte_tt::write(&cfa4_captions::Document::default(), None, "en", &ext).unwrap();
+    let tunnel = dir.join("tunnel.smptett");
+    std::fs::write(&tunnel, xml).unwrap();
+    let mut u = demo();
+    let r = u.execute("captions.import", json!({"path": tunnel.to_string_lossy()})).unwrap();
+    assert_eq!(r["captions"], 1, "{r}");
+    let list = u.execute("captions.list", json!({})).unwrap();
+    assert!(list["tracks"][0]["captions"][0]["text"].as_str().unwrap().contains("HI"), "{list}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

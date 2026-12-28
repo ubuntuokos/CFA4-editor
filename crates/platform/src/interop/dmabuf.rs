@@ -126,6 +126,10 @@ fn attempt_inner(from: &wgpu::Adapter, to: &wgpu::Adapter, steps: &mut Vec<Step>
 
     let bits = step(steps, "B fd properties", b.fd_memory_types(&fd).map(|bits| (bits, format!("memory type bits {bits:#x}"))))?;
     let imported = step(steps, "B import", b.imported_buffer(PROBE_BYTES, fd, bits).map(|x| (x, String::new())))?;
+    // Only a `FOREIGN` ownership transfer is defined between two different devices (`EXTERNAL` is
+    // limited to one device group and driver), so without it the content is not judged.
+    let foreign = if a.foreign && b.foreign { Ok(((), String::new())) } else { Err(format!("no {}", ash::ext::queue_family_foreign::NAME.to_string_lossy())) };
+    step(steps, "queue family foreign", foreign)?;
     let readback = step(steps, "B readback buffer", b.host_buffer(PROBE_BYTES).map(|x| (x, String::new())))?;
     step(steps, "B copy", b.copy(imported.buffer, readback.buffer, PROBE_BYTES, Side::Acquire).map(|()| ((), String::new())))?;
     let read = step(steps, "B read", readback.read().map(|r| (r, String::new())))?;
@@ -160,7 +164,7 @@ fn memory_type(types: &[vk::MemoryType], bits: u32, wanted: vk::MemoryPropertyFl
 /// A Vulkan device of our own on an adapter's physical device.
 struct Device<'a> {
     // keeps the instance and physical device alive
-    _adapter: &'a wgpu::Adapter,
+    adapter: &'a wgpu::Adapter,
     instance: ash::Instance,
     physical: vk::PhysicalDevice,
     raw: ash::Device,
@@ -168,6 +172,8 @@ struct Device<'a> {
     family: u32,
     pool: vk::CommandPool,
     fence: vk::Fence,
+    /// `VK_EXT_queue_family_foreign` is enabled.
+    foreign: bool,
     /// Work that did not finish in time: its objects must not be destroyed, so they are leaked.
     stuck: Cell<bool>,
 }
@@ -187,8 +193,9 @@ impl<'a> Device<'a> {
         // SAFETY: the physical device belongs to this instance.
         let available = unsafe { instance.enumerate_device_extension_properties(physical) }.map_err(|e| format!("listing extensions: {e}"))?;
         let wanted = [ash::khr::external_memory_fd::NAME, ash::ext::external_memory_dma_buf::NAME];
+        let has = |name| available.iter().any(|e| e.extension_name_as_c_str() == Ok(name));
         for name in wanted {
-            if !available.iter().any(|e| e.extension_name_as_c_str() == Ok(name)) {
+            if !has(name) {
                 return Err(format!("no {}", name.to_string_lossy()));
             }
         }
@@ -198,24 +205,19 @@ impl<'a> Device<'a> {
         let family = (0u32..).zip(&families).find(|(_, f)| f.queue_flags.intersects(usable)).map(|(i, _)| i).ok_or("no queue can copy")?;
         let priorities = [1.0];
         let queues = [vk::DeviceQueueCreateInfo::default().queue_family_index(family).queue_priorities(&priorities)];
-        let names = wanted.map(|n| n.as_ptr());
+        let foreign = has(ash::ext::queue_family_foreign::NAME);
+        let mut names: Vec<_> = wanted.iter().map(|n| n.as_ptr()).collect();
+        if foreign {
+            names.push(ash::ext::queue_family_foreign::NAME.as_ptr());
+        }
         let info = vk::DeviceCreateInfo::default().queue_create_infos(&queues).enabled_extension_names(&names);
         // SAFETY: the create info and everything it points to live across the call, and the
         // extensions were reported by this physical device.
         let raw = unsafe { instance.create_device(physical, &info, None) }.map_err(|e| format!("vkCreateDevice: {e}"))?;
         // SAFETY: the device was created with one queue of this family.
         let queue = unsafe { raw.get_device_queue(family, 0) };
-        let mut device = Self {
-            _adapter: adapter,
-            instance,
-            physical,
-            raw,
-            queue,
-            family,
-            pool: vk::CommandPool::null(),
-            fence: vk::Fence::null(),
-            stuck: Cell::new(false),
-        };
+        let mut device =
+            Self { adapter, instance, physical, raw, queue, family, pool: vk::CommandPool::null(), fence: vk::Fence::null(), foreign, stuck: Cell::new(false) };
         let pool = vk::CommandPoolCreateInfo::default().queue_family_index(family);
         // SAFETY: live device, valid create info.
         device.pool = unsafe { device.raw.create_command_pool(&pool, None) }.map_err(|e| format!("vkCreateCommandPool: {e}"))?;
@@ -346,13 +348,15 @@ impl<'a> Device<'a> {
                 .src_access_mask(from_access)
                 .dst_access_mask(to_access)
         };
+        // without the extension the run stops before the content is judged (`attempt_inner`)
+        let other = if self.foreign { vk::QUEUE_FAMILY_FOREIGN_EXT } else { vk::QUEUE_FAMILY_EXTERNAL };
         let region = [vk::BufferCopy::default().size(size)];
         // SAFETY: the command buffer is new; `src` and `dst` are live buffers of this device of at
         // least `size` bytes, bound to memory.
         unsafe {
             self.raw.begin_command_buffer(cmd, &vk::CommandBufferBeginInfo::default()).map_err(|e| format!("vkBeginCommandBuffer: {e}"))?;
             if side == Side::Acquire {
-                let take = [barrier(src, vk::QUEUE_FAMILY_EXTERNAL, self.family, vk::AccessFlags::empty(), vk::AccessFlags::TRANSFER_READ)];
+                let take = [barrier(src, other, self.family, vk::AccessFlags::empty(), vk::AccessFlags::TRANSFER_READ)];
                 self.raw.cmd_pipeline_barrier(
                     cmd,
                     vk::PipelineStageFlags::TOP_OF_PIPE,
@@ -365,10 +369,7 @@ impl<'a> Device<'a> {
             }
             self.raw.cmd_copy_buffer(cmd, src, dst, &region);
             let (after, stage) = if side == Side::Release {
-                (
-                    barrier(dst, self.family, vk::QUEUE_FAMILY_EXTERNAL, vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::empty()),
-                    vk::PipelineStageFlags::BOTTOM_OF_PIPE,
-                )
+                (barrier(dst, self.family, other, vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::empty()), vk::PipelineStageFlags::BOTTOM_OF_PIPE)
             } else {
                 (
                     barrier(dst, vk::QUEUE_FAMILY_IGNORED, vk::QUEUE_FAMILY_IGNORED, vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::HOST_READ),
@@ -395,6 +396,8 @@ impl<'a> Device<'a> {
 impl Drop for Device<'_> {
     fn drop(&mut self) {
         if self.stuck.get() {
+            // the leaked device must not outlive its instance: keep the instance alive as well
+            std::mem::forget(self.adapter.clone());
             return;
         }
         // SAFETY: every buffer borrows the device, so they are gone; all submitted work has been
