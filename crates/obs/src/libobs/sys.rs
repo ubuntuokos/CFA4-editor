@@ -45,6 +45,7 @@ pub struct Api {
     set_nix_platform_display: ffi::FnSetNixPlatformDisplay,
     startup: ffi::FnStartup,
     shutdown: ffi::FnShutdown,
+    add_data_path: ffi::FnAddDataPath,
     reset_video: ffi::FnResetVideo,
     reset_audio: ffi::FnResetAudio,
     open_module: ffi::FnOpenModule,
@@ -117,6 +118,7 @@ impl Api {
                 set_nix_platform_display: symbol(&lib, b"obs_set_nix_platform_display\0")?,
                 startup: symbol(&lib, b"obs_startup\0")?,
                 shutdown: symbol(&lib, b"obs_shutdown\0")?,
+                add_data_path: symbol(&lib, b"obs_add_data_path\0")?,
                 reset_video: symbol(&lib, b"obs_reset_video\0")?,
                 reset_audio: symbol(&lib, b"obs_reset_audio\0")?,
                 open_module: symbol(&lib, b"obs_open_module\0")?,
@@ -191,6 +193,17 @@ impl Api {
         // are documented as allowed.
         let ok = unsafe { (self.startup)(c"en-US".as_ptr(), std::ptr::null(), std::ptr::null_mut()) };
         if ok { Ok(()) } else { Err(StudioError::Backend("obs_startup failed".into())) }
+    }
+
+    /// `obs_add_data_path`: where libobs and its graphics module look for their data files (the `*.effect`
+    /// shaders). libobs knows only the paths compiled into it (its build prefix, `../share/obs` of the running
+    /// program), so an installed or relocated bundle has to name its own.
+    pub fn add_data_path(&self, dir: &Path) -> Result<()> {
+        let path =
+            CString::new(libobs_data_dir(dir).to_string_lossy().into_owned()).map_err(|_| StudioError::Invalid("libobs directory contains NUL".into()))?;
+        // SAFETY: a NUL-terminated path, copied by libobs; valid before `obs_startup` and after.
+        unsafe { (self.add_data_path)(path.as_ptr()) };
+        Ok(())
     }
 
     /// `obs_shutdown()`.
@@ -1053,5 +1066,24 @@ impl Drop for Display {
             // SAFETY: as above, for Wayland.
             Closer::Wayland(disconnect) => unsafe { disconnect(self.ptr) },
         }
+    }
+}
+
+/// The directory of libobs's own data files in the build `dir`: `share/obs/libobs/`. The trailing slash is
+/// needed: libobs appends the file name to the path as it is.
+pub fn libobs_data_dir(dir: &Path) -> std::path::PathBuf {
+    let mut p = dir.join("share/obs/libobs").into_os_string();
+    p.push("/");
+    p.into()
+}
+
+#[cfg(test)]
+mod data_dir_tests {
+    use super::*;
+
+    #[test]
+    fn the_libobs_data_dir_is_inside_the_build_and_ends_with_a_slash() {
+        let d = libobs_data_dir(Path::new("/opt/cfa4-install-test/lib/cfa4/libobs-33.0.1"));
+        assert_eq!(d.to_str(), Some("/opt/cfa4-install-test/lib/cfa4/libobs-33.0.1/share/obs/libobs/"));
     }
 }

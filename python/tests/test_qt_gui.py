@@ -1484,7 +1484,7 @@ def test_real_engine_preferences_dialog_and_favourite_themes_as_egui(app, tmp_pa
         assert win.menuBar().findChild(QtGui.QAction, "app.settings.general").shortcut().toString() == "Ctrl+,"
         d = opened("timeline")
         assert d.objectName() == "settings" and d.findChild(QtWidgets.QPushButton, "settings.category.timeline").isChecked()
-        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 35  # the 27 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 8 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward)
+        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 37  # the 28 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 9 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward; Inference Runtime added the ninth)
         scroll = d.findChild(QtWidgets.QComboBox, "settings.timeline.autoScroll")
         scroll.setCurrentIndex(scroll.findData("smoothScroll"))
         d.findChild(QtWidgets.QPushButton, "settings.cancel").click()
@@ -17075,6 +17075,7 @@ def test_export_hardware_options_follow_the_gpu_caps(app):
     dlg.deleteLater()
 
 
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
     """CFA4-FINAL-PLAN F4 (W-1): the panel adds a note through the engine, lists it and removes it."""
     from cfa4_qt.main_window import MainWindow
