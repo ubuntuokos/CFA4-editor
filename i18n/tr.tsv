@@ -123,6 +123,7 @@
 	Continuous Bezier	Sürekli Bezier
 	Copy Paste Includes Sequence Markers	Kopyala-Yapıştır Sekans İşaretçilerini İçerir
 	Create Captions from Transcript…	Transkriptten Altyazı Oluştur…
+	Create Captions from Narration	Anlatımdan Altyazı Oluştur
 	Create Multi-Camera Source Sequence…	Çok Kameralı Kaynak Sekansı Oluştur…
 	Create Proxies…	Proxy Oluştur…
 	Crossfade	Çapraz Geçiş
@@ -1032,6 +1033,8 @@
 	Color Management · {n} item	Renk Yönetimi · {n} öğe
 	Color Management · {n} items	Renk Yönetimi · {n} öğe
 	Media colour space (from file metadata): {detected}	Medya renk alanı (dosya meta verilerinden): {detected}
+	Camera metadata ({source}) suggests: {space}	Kamera üst verisi ({source}) şunu öneriyor: {space}
+	Use suggested colour space	Önerilen renk uzayını kullan
 	Override media colour space:	Medya renk alanını geçersiz kıl:
 	Decode Auro-3D height channels	Auro-3D yükseklik kanallarını çöz
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Kapalı: dosya, Auro-3D kod çözücüsü yokmuş gibi kendi kanallarını çalar.
@@ -4351,6 +4354,8 @@ export.summary	Low	düşük
 	No preview	Önizleme yok
 	Placing…	Yerleştiriliyor…
 	Placed {n} pages on the timeline.	Zaman çizelgesine {n} sayfa yerleştirildi.
+	Select Entire Credits	Jeneriğin Tamamını Seç
+	Showing the credits selected on the timeline.	Zaman çizelgesinde seçili jenerik gösteriliyor.
 	Credits Page Picture	Jenerik sayfası resmi
 	Preview Credits	Jeneriği önizle
 	Credits Styles	Jenerik stilleri
@@ -5299,6 +5304,8 @@ export.summary	Low	düşük
 	Chapter menu	Bölüm menüsü
 	DVD subtitles	DVD altyazıları
 	Subtitle language (en)	Altyazı dili (en)
+	Blu-ray subtitles	Blu-ray altyazıları
+	Subtitle language (eng)	Altyazı dili (eng)
 	System	Sistem
 	Locations	Konumlar
 	External Programs	Harici Programlar
@@ -6511,6 +6518,7 @@ export.summary	Low	düşük
 	Object	Nesne
 	Pause	Duraklat
 	Resume	Sürdür
+	This job cannot be paused.	Bu iş duraklatılamaz.
 	Skill	Beceri
 	Step	Adım
 	Apply this edit plan?	Bu kurgu planı uygulansın mı?
@@ -6662,6 +6670,7 @@ export.summary	Low	düşük
 	{count} variants made	{count} varyant oluşturuldu
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	En az bir satırı doldurun: kanca, eylem çağrısı, anlatıcı, dil veya en boy oranı
 	Quick Clip Variants	Hızlı Klip Varyantları
+	UI Font Size	Arayüz yazı tipi boyutu
 	Not recommended on this machine.	Bu bilgisayarda önerilmez.
 	Preparation needed.	Hazırlık gerekiyor.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare modülü yüklü, ancak kartlar arasındaki kopyalama doğrulanmadı: kılavuzdaki kopyalama testini çalıştırın.
@@ -6696,3 +6705,332 @@ export.summary	Low	düşük
 	High priority	Yüksek öncelik
 	Move earlier in the queue	Sırada öne al
 	Move later in the queue	Sırada geriye al
+	Insert the selected words at the playhead	Seçili sözcükleri oynatma kafasına ekle
+	Overwrite with the selected words at the playhead	Oynatma kafasında seçili sözcüklerle üzerine yaz
+	Show Source Transcript (Shift+Z)	Kaynak dökümünü göster (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alt klip bütün olarak eklenir. Sözcük seçmek için ana klibi açın.
+	Transcribe clip	Klibi yazıya dök
+	Open a clip in the Source monitor to see its transcript.	Dökümünü görmek için Kaynak monitöründe bir klip açın.
+	Copy Keyframes	Anahtar Kareleri Kopyala
+	Paste Keyframes	Anahtar Kareleri Yapıştır
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	İçe aktarılan: {imported}, atlanan: {skipped} (zaten var), reddedilen: {failed}
+	Changed by hand	Elle değiştirildi
+	Back to Template Value	Şablon değerine dön
+	Changed by hand: {count}	Elle değiştirilen: {count}
+	Update From Template	Şablondan güncelle
+	Hand-changed values kept: {count}	Korunan elle değiştirilmiş değerler: {count}
+	Reset to Template Value	Şablon değerine sıfırla
+	Apply New Version	Yeni sürümü uygula
+	Track Plane	Düzlemi izle
+	Track plane backward and apply	Düzlemi geriye izle ve uygula
+	Track plane forward and apply	Düzlemi ileriye izle ve uygula
+	Tracking {done}/{total}	İzleniyor {done}/{total}
+	Plane applied	Düzlem uygulandı
+	External source: {summary}	Harici kaynak: {summary}
+	{provider}, revision {revision}, {file}	{provider}, sürüm {revision}, {file}
+	{provider}, revision {revision}	{provider}, sürüm {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Kelime kelime
+	Pop	Belirme
+	No reveal	Gösterim yok
+	Yellow badge	Sarı rozet
+	White bubble	Beyaz balon
+	Outlined text	Dış çizgili metin
+	In the center	Ortada
+	Near the top	Üste yakın
+	Near the bottom	Alta yakın
+	Reveals and Stickers	Gösterimler ve çıkartmalar
+	Start on the beat	Vuruşta başlat
+	Reveal Texts	Metinleri göster
+	Sticker text, e.g. NEW!	Çıkartma metni, ör. YENİ!
+	Add Sticker	Çıkartma ekle
+	{count} texts revealed	{count} metin gösterildi
+	Quick Clip Reveal	Hızlı klip gösterimi
+	Quick Clip Sticker	Hızlı klip çıkartması
+	Render previews automatically when idle	Boştayken önizlemeleri otomatik işle
+	Idle time before automatic rendering	Otomatik işlemeden önceki boşta kalma süresi
+	Disk limit for automatic previews	Otomatik önizlemeler için disk sınırı
+	live data	canlı veri
+	Data Source…	Veri kaynağı…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Seçili grafik cue özelliklerini bir CSV veya JSON dosyasından doldur
+	Data row	Veri satırı
+	Data files (*.csv *.json)	Veri dosyaları (*.csv *.json)
+	Data Source	Veri kaynağı
+	A change of the file also changes the picture on air	Dosyadaki değişiklik yayındaki görüntüyü de değiştirir
+	Data file	Veri dosyası
+	Only a graphic made from a template can take data.	Yalnızca şablondan yapılmış bir grafik veri alabilir.
+	Bind Graphic Data	Grafiğe veri bağla
+	Read Graphic Data	Grafik verisini oku
+	Review Notes	İnceleme Notları
+	Add Review Note	İnceleme Notu Ekle
+	List Review Notes	İnceleme Notlarını Listele
+	Remove Review Note	İnceleme Notunu Kaldır
+	Write a note for this range…	Bu aralık için bir not yazın…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	İnceleme notu yok. Not, giriş/çıkış aralığına ya da oynatma kafasındaki kareye aittir.
+	Review notes are not saved with the project.	İnceleme notları projeyle birlikte kaydedilmez.
+	{note} (changed since the note was made)	{note} (not oluşturulduktan sonra değişti)
+	A file name cannot be used. Rename the file and try again.	Bir dosya adı kullanılamıyor. Dosyayı yeniden adlandırıp tekrar deneyin.
+	A file or folder was not accepted. See the details.	Bir dosya veya klasör kabul edilmedi. Ayrıntılara bakın.
+	A limit was exceeded or something required is missing. See the details.	Bir sınır aşıldı ya da gerekli bir şey eksik. Ayrıntılara bakın.
+	A source file changed during the run. Nothing was written.	Bir kaynak dosya çalışma sırasında değişti. Hiçbir şey yazılmadı.
+	Add at least one input file.	En az bir girdi dosyası ekleyin.
+	Audio peaks	Ses tepeleri
+	Black level limit	Siyah düzeyi sınırı
+	CFA4's own FFmpeg	CFA4'ün kendi FFmpeg'i
+	Canceled	İptal edildi
+	Check Installation	Kurulumu denetle
+	Check the content	İçerik denetimi
+	Choose a work folder.	Bir çalışma klasörü seçin.
+	Choose an output file name.	Bir çıktı dosyası adı seçin.
+	Contact sheet file name	Temas şeridi dosyası
+	Cut sensitivity	Kesim duyarlılığı
+	Cut tolerance (s)	Kesim toleransı (sn)
+	Deep analysis	Ek ölçümler
+	Delivery Check	Teslim denetimi
+	Detect Black Borders	Siyah kenar algılama
+	EDL file name	EDL dosyası
+	Elapsed	Geçen süre
+	Export ProRes	ProRes olarak dışa aktar
+	FFmpeg license	FFmpeg lisansı
+	FFmpeg or ffprobe was not found.	FFmpeg veya ffprobe bulunamadı.
+	FFmpeg version	FFmpeg sürümü
+	Find Scenes	Sahne algılama
+	Find beats	Vuruşları algıla
+	Follow the center of motion	Hareketi izle
+	Frame-accurate cut	Kare doğruluğunda kesim
+	Highlight ratio	Öne çıkan an oranı
+	Ink-saving colors	Mürekkep tasarruflu renkler
+	Input files:	Girdi dosyaları:
+	Job Monitor	İş İzleyici
+	Keep the edit list	Kurgu listesini koru
+	Largest file (MB)	En büyük boyut (MB)
+	List only	Yalnızca listele
+	Longest duration (s)	En uzun süre (sn)
+	Longest scene (s)	En uzun sahne (sn)
+	Loudness range (LU)	Ses düzeyi aralığı (LU)
+	Margin (s)	Pay (sn)
+	Measure only	Yalnızca ölç
+	Media Operations	Medya İşlemleri
+	Media inspection tool (ffprobe)	Medya inceleme aracı (ffprobe)
+	Minimum confidence	En düşük güven
+	Most cuts	En çok kesim sayısı
+	Normalize Loudness	Ses düzeyi düzeltme
+	Operation	İşlem
+	Operation:	İşlem:
+	Output file name:	Çıktı dosyası adı:
+	Platform	Hedef platform
+	Probe	Medya bilgisi
+	Python version	Python sürümü
+	Quarterly review of the skill version	Medya araçları sürümünün üç aylık incelemesi
+	Rank by	Sıralama ölçütü
+	Refused	Reddedildi
+	Round to (pixels)	Şuna yuvarla (piksel)
+	Run	Çalıştır
+	Sample rate (Hz)	Örnekleme hızı (Hz)
+	Sampled	Örneklenmiş
+	Samples	Örnekler
+	Seconds to examine	Taranacak saniye
+	Segments (START-END, …)	Bölümler (BAŞLANGIÇ-BİTİŞ, …)
+	Sheet width (pixels)	Genişlik (px)
+	Shortest piece to keep (s)	Tutulacak en kısa parça (sn)
+	Shortest scene (s)	En kısa sahne (sn)
+	Shortest silence (s)	En kısa sessizlik (sn)
+	Shots	Çekimler
+	Silence threshold (dB)	Sessizlik eşiği (dB)
+	Skill folder	Medya araçları klasörü
+	Skill scripts	Medya araçları betikleri
+	Skill version	Medya araçları sürümü
+	Skip the loudness check	Ses düzeyi denetimini atla
+	Speech	Konuşma
+	Speech aware	Konuşmaya duyarlı
+	Target duration (s)	Hedef uzunluk (sn)
+	Target loudness (LUFS)	Hedef ses düzeyi (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Aracın yanıtı okunamadı veya çıktı dosyası eksik.
+	The installation has a problem.	Kurulumda bir sorun var.
+	The installation is ready.	Kurulum hazır.
+	The list of operations is not available yet.	İşlem listesi henüz kullanılamıyor.
+	The operation did not complete.	İşlem tamamlanmadı.
+	The operation failed. The source files are unchanged.	İşlem başarısız oldu. Kaynak dosyalar değişmedi.
+	The operation took too long and was stopped.	İşlem çok uzun sürdü ve durduruldu.
+	The operation used too much memory and was stopped.	İşlem çok fazla bellek kullandı ve durduruldu.
+	The operation was canceled. No output file was written.	İşlem iptal edildi. Çıktı dosyası yazılmadı.
+	The operation “{op}” has no setting “{key}”.	“{op}” işleminin “{key}” ayarı yok.
+	The operation “{op}” is not available.	“{op}” işlemi kullanılamıyor.
+	The request could not be read.	İstek okunamadı.
+	The result did not pass the check. See the details.	Sonuç denetimi geçemedi. Ayrıntılara bakın.
+	The setting “{key}” of “{op}” has an invalid value.	“{op}” işleminin “{key}” ayarının değeri geçersiz.
+	Tiles (columns x rows)	Kutucuklar (sütun x satır)
+	Time map file name	Zaman haritası dosyası
+	True peak limit (dBTP)	Gerçek tepe sınırı (dBTP)
+	Variable frame rate guard	Değişken kare hızı koruması
+	Waiting	Bekliyor
+	Work folder:	Çalışma klasörü:
+	“{value}” is not a valid number for “{name}”.	“{value}”, “{name}” için geçerli bir sayı değil.
+	Click Lock: hold the button still to drag without holding it	Click Lock: basılı tutmadan sürüklemek için düğmeyi kıpırdatmadan basılı tutun
+	Click Lock: click to drop, Esc to cancel	Click Lock: bırakmak için tıklayın, iptal için Esc
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Çekim başvurusu…
+	Shot Reference	Çekim başvurusu
+	Shot UUID (empty removes the reference):	Çekim UUID'si (boş bırakılırsa başvuru kaldırılır):
+	Touch screen: detected	Dokunmatik ekran: algılandı
+	Touch screen: not detected	Dokunmatik ekran: algılanmadı
+	Touchpad gestures: detected	Dokunmatik yüzey hareketleri: algılandı
+	Touchpad gestures: not detected	Dokunmatik yüzey hareketleri: algılanmadı
+	Analyze the motion of this clip now; click again to stop	Bu klibin hareketini şimdi çözümle; durdurmak için tekrar tıklayın
+	Analyzing {done}/{total}	Çözümleniyor {done}/{total}
+	Analysis stopped	Çözümleme durduruldu
+	Cached analyses: {files} ({size})	Önbellekteki çözümlemeler: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: yalnızca görüntünün kaymasını izler. En hızlısı, en az artefakt.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: eğimi ve yakınlaştırma kaymasını da düzeltir.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: kameranın bütün olarak dönüşünü düzeltir. Çoğu elde çekime uygundur.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: görüntüyü bükerek paralaks titremesini de giderir. En yavaşıdır; uzun, izlenebilir çekimler gerekir.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Uygun
+	Warns	Uyarır
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Bu profilin sınırlarına bakın, kopyalayın veya değiştirin
+	Quality Check Profile	Kalite denetimi profili
+	Mandatory	Zorunlu
+	Optional	İsteğe bağlı
+	Ignore	Yoksay
+	Forbid	Yasakla
+	Require	Zorunlu tut
+	Warn	Uyar
+	Name (id)	Ad (kimlik)
+	Human review	İnsan incelemesi
+	Containers allowed	İzin verilen kapsayıcılar
+	Video codecs	Video kodekleri
+	Bit depth	Bit derinliği
+	Chroma subsampling	Renk alt örneklemesi (chroma)
+	Alpha channel	Alfa kanalı
+	Audio codecs	Ses kodekleri
+	True peak at most (dBTP)	Gerçek tepe en çok (dBTP)
+	Programme loudness (LUFS)	Programın gürlüğü (LUFS)
+	A file with decode errors always fails.	Kod çözme hatası olan dosya her zaman kalır.
+	Frame count may differ by	Kare sayısı en çok şu kadar farklı olabilir
+	Duration may differ by (ms)	Süre en çok şu kadar farklı olabilir (ms)
+	Audio and picture end apart by (ms)	Sesin ve görüntünün sonu en çok şu kadar farklı olabilir (ms)
+	Streams the plan does not expect	Planın beklemediği akışlar
+	Discard Changes	Değişiklikleri at
+	Saved.	Kaydedildi.
+	Web delivery	Web teslimi
+	Broadcast (EBU R 128)	Yayın (EBU R 128)
+	Archive: FFV1 in Matroska	Arşiv: Matroska içinde FFV1
+	Archive: ProRes in QuickTime	Arşiv: QuickTime içinde ProRes
+	Mezzanine	Ara biçim (mezzanine)
+	Blank (basic checks only)	Boş (yalnızca temel denetimler)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Akış ve indirme dosyaları: gürlük, tepeler, görüntü ve temiz kod çözme.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128'e göre yayın teslimi: -23 LUFS, gerçek tepe, kareye kadar kesin uzunluk.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Kayıpsız arşiv: Matroska içinde FFV1, en az 10 bit, en az 24 bit PCM ses.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arşiv veya ana kopya: QuickTime içinde ProRes 422 HQ veya 4444, PCM ses.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Adımlar arası çalışma kopyası: ProRes veya DNxHR, PCM ses, insan incelemesi isteğe bağlı.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Yalnızca açar, kodunu çözer ve kareleri sayar: kendi sınırlarınız için bir başlangıç noktası.
+	from	başlangıç
+	to	bitiş
+	Built-in	Yerleşik
+	Requirement	Gereksinim
+	Passes from	Şundan itibaren uygun
+	Passes to	Şuna kadar uygun
+	Warns outside	Dışında uyarır
+	Container and video	Kapsayıcı ve video
+	Checks	Denetimler
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Bu yerleşik bir profildir. Ona kendi adınızı verip kaydedin: kopyayı istediğiniz gibi değiştirebilirsiniz.
+	Your own profile. Saving it raises its version.	Kendi profiliniz. Kaydetmek sürümünü artırır.
+	Save as My Profile	Profilim olarak kaydet
+	Needed	Doldurulması zorunlu
+	Not a valid value	Geçersiz değer
+	Needed when a warning band is set	Uyarı aralığı verildiğinde zorunlu
+	Needed when a warning list is set	Uyarı listesi verildiğinde zorunlu
+	Some values are not valid; they are marked next to the field.	Bazı değerler geçersiz; alanın yanında işaretlendi.
+	Unknown	Bilinmiyor
+	LUT Information	LUT bilgileri
+	Input Color Space	Giriş renk uzayı
+	Output Color Space	Çıkış renk uzayı
+	LUT Type	LUT türü
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} bekliyor, ancak klip sinyali {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Çift log dönüşümü: klip zaten {space} biçiminden çözülüyor.
+	Halation	Halasyon
+	Dither 8-bit output	8 bit çıktıya titreme (dithering) uygula
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Yumuşak geçişlerdeki şeritlenmeyi azaltır; 10 bit ve HDR çıktıyı etkilemez
+	Monitor Assist	Monitör Yardımcıları
+	Monitoring LUT	İzleme LUT'u
+	False Color	Sahte Renk
+	Zebra Stripes	Zebra çizgileri
+	Gamut and Clipping Warning	Gamut ve Kırpma Uyarısı
+	Assist Levels…	Yardımcı Düzeyleri…
+	SDR levels (IRE)	SDR düzeyleri (IRE)
+	HDR levels (cd/m²)	HDR düzeyleri (cd/m²)
+	False color level {n}	Sahte renk düzeyi {n}
+	Zebra low	Alt zebra
+	Zebra high	Üst zebra
+	The levels must ascend.	Düzeyler artan sırada olmalıdır.
+	The monitoring LUT is no longer in the project.	İzleme LUT'u artık projede değil.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Çekirdek tarafından algılandı
+	Kernel driver	Çekirdek sürücüsü
+	Reported by the hardware, not measured.	Donanım bildirdi, ölçülmedi.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Şifrelenmiş bir Interop kompozisyonunun altyazıları şifresizdir, çünkü Interop altyazıları şifrelenemez (ISDCF Doc 14)
+	Note on Picture	Görüntüye not
+	Click or drag on the Program monitor	Program monitöründe tıklayın veya sürükleyin
+	Write a note for this spot…	Bu nokta için bir not yazın…
+	Save Grade as LUT…	Renk düzeltmeyi LUT olarak kaydet…
+	Identity HaldCLUT…	Nötr HaldCLUT…
+	Import CDL…	CDL içe aktar…
+	Export CDL…	CDL dışa aktar…
+	Save the clip's color effects as a .cube or .clf LUT	Klibin renk efektlerini .cube veya .clf LUT olarak kaydet
+	LUT size	LUT boyutu
+	not a per-pixel color effect	piksel bazlı bir renk efekti değil
+	masked effect	maskeli efekt
+	keyframed: current frame value used	anahtar kareli: geçerli karenin değeri kullanıldı
+	HSL Denoise	HSL gürültü giderme
+	HSL Blur	HSL bulanıklaştırma
+	HSL Show Mask	HSL maske gösterimi
+	{path}: grade saved as LUT	{path}: renk düzeltme LUT olarak kaydedildi
+	Not in the LUT: {effect} ({reason})	LUT'ta yok: {effect} ({reason})
+	ASC CDL correction	ASC CDL düzeltmesi
+	LUT Library	LUT kitaplığı
+	User LUT folder	Kullanıcı LUT klasörü
+	Validate…	Doğrula…
+	3D Asset Check	3B varlık denetimi
+	Skeleton:	İskelet:
+	Check results:	Denetim sonuçları:
+	Save Report…	Raporu kaydet…
+	Not verifiable	Doğrulanamıyor
+	Check error	Denetim hatası
+	The report was saved.	Rapor kaydedildi.
+	Bank {bank} of {banks}	Banka {bank} / {banks}
+	This codec cannot go into the chosen container.	Bu kodek seçilen kapsayıcıya konamaz.
+	This container is not supported for copying.	Bu kapsayıcı kopyalama için desteklenmiyor.
+	This cut point cannot be copied without re-encoding.	Bu kesim noktası yeniden kodlama olmadan kopyalanamaz.
+	The settings do not match the source.	Ayarlar kaynakla eşleşmiyor.
+	The source has invalid timestamps.	Kaynağın zaman damgaları geçersiz.
+	This stream format cannot be copied unchanged.	Bu akış biçimi değiştirilmeden kopyalanamaz.
+	A bit-exact copy would need a change to the stream data.	Bit düzeyinde aynı bir kopya, akış verilerinde değişiklik gerektirirdi.
+	This change is not allowed in this copy mode.	Bu değişikliğe bu kopyalama modunda izin verilmiyor.
+	The bit-exact copy failed its check.	Bit düzeyinde aynı kopya denetimi geçemedi.
+	The compatible copy failed its check.	Uyumlu kopya denetimi geçemedi.
+	The source file changed during the copy.	Kaynak dosya kopyalama sırasında değişti.
+	Reading or writing the file failed.	Dosya okunamadı veya yazılamadı.
+	Copy cancelled.	Kopyalama iptal edildi.
+	The output file could not be written safely.	Çıktı dosyası güvenli biçimde yazılamadı.
+	HFR Timecode	HFR Zaman Kodu
+	HFR Timecode…	HFR Zaman Kodu…
+	Frame count:	Kare sayısı:
+	Codeword:	Kod sözcüğü:
+	TLX Inspector	TLX Denetleyicisi
+	TLX Inspector…	TLX Denetleyicisi…
+	Inspect	Denetle
+	Items:	Öğeler:
+	Profiles:	Profiller:
+	MCA / MGA Labels	MCA / MGA Etiketler
+	MCA / MGA Labels…	MCA / MGA Etiketler…
+	Labels:	Etiketler:
+	ST 2046-1 Safe Areas	ST 2046-1 Güvenli Alanlar
+	Safe Area Preset:	Güvenli Alan Ön Ayarı:
+	3-D Camera	3D Kamera
+	Field of View	Görüş alanı
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D Kamera: kameranın gerçek 3D yolunu izler; böylece derinlikli ve hareketli kamerayla çekilmiş sahneler doğal kalır. Gerçekten hareket eden bir kamera gerekir; aksi halde Subspace Warp kullanılır.
+	List Cameras	Kameraları listele
+	Get Camera	Kamerayı al
+	Set Camera	Kamerayı ayarla
+	Delete Camera	Kamerayı sil

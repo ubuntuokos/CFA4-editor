@@ -468,3 +468,35 @@ fn binaural_renders_a_surround_file_to_two_ears_deterministically() {
     assert_eq!(cli(&["binaural", input.to_str().unwrap(), "out.flac"]).status.code(), Some(2));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// CFA4-DCPOMATIC-002 E1 (#1496): `serve` does not confine the engine by default, because the
+/// profile has no per-file permission yet and blocks files outside the project folder and the
+/// DCP-o-matic tools. `--confine` applies it. The Qt GUI starts `serve` without the flag.
+#[test]
+fn serve_confines_the_engine_only_with_confine() {
+    let run = |extra: &[&str]| {
+        let dir = std::env::temp_dir().join(format!("cfa4-serve-confine-{}-{}", std::process::id(), extra.len()));
+        std::fs::create_dir_all(&dir).expect("temp dir");
+        let mut child = Command::new(env!("CARGO_BIN_EXE_cfa4-cli"))
+            .args(["serve", "--no-db", "--data-dir"])
+            .arg(&dir)
+            .args(extra)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("spawn serve");
+        drop(child.stdin.take()); // EOF ends the session
+        let out = child.wait_with_output().expect("serve output");
+        let _ = std::fs::remove_dir_all(&dir);
+        let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
+        assert!(out.status.success(), "serve {extra:?} did not end cleanly on EOF: {stderr}");
+        stderr
+    };
+    let off = run(&[]);
+    assert!(off.contains("engine confinement is off"), "{off}");
+    assert!(!off.contains("engine confined with") && !off.contains("sandbox fallback"), "{off}");
+    let on = run(&["--confine"]);
+    assert!(on.contains("engine confined with") || on.contains("sandbox fallback"), "{on}");
+    assert!(!on.contains("confinement is off"), "{on}");
+}

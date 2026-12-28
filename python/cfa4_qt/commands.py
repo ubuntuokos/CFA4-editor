@@ -151,7 +151,8 @@ class Command:
         cid = raw.get("id")
         if not isinstance(cid, str) or not cid:
             return None
-        menu = raw.get("menu") if isinstance(raw.get("menu"), list) else []
+        raw_menu = raw.get("menu")
+        menu = raw_menu if isinstance(raw_menu, list) else []
         shortcuts = [str(s) for s in raw.get("shortcuts") or [] if isinstance(s, str)]
         # panel-only bindings must not take the key window-wide: build_menus dispatches them by focus
         panel_shortcuts: list[tuple[str, str]] = []

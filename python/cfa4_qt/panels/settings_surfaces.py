@@ -45,6 +45,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from .settings_surfaces_access import ConnectedDevices
+from ..design import scale
 
 SURFACES_PAGE = "surfaces"
 SURFACES_TITLE = N_("Controller Devices")
@@ -236,7 +237,7 @@ class SurfacePages(QWidget):
         self.connected = connected
         col = QVBoxLayout(self)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         top = QHBoxLayout()
         self.status = QLabel(self)
         self.status.setObjectName("settings.surfaces.status")
@@ -267,7 +268,7 @@ class SurfacePages(QWidget):
         box = QWidget(self.tabs)
         box.setObjectName("settings.surfaces.all")
         col = QVBoxLayout(box)
-        col.setContentsMargins(4, 6, 4, 4)
+        col.setContentsMargins(scale.px(4), scale.px(6), scale.px(4), scale.px(4))
         bar = QHBoxLayout()
         self.vendor = QComboBox(box)
         self.vendor.setObjectName("settings.surfaces.all.vendor")
@@ -322,7 +323,7 @@ class SurfacePages(QWidget):
         box = QWidget(self.tabs)
         box.setObjectName("settings.surfaces.connected")
         col = QVBoxLayout(box)
-        col.setContentsMargins(4, 6, 4, 4)
+        col.setContentsMargins(scale.px(4), scale.px(6), scale.px(4), scale.px(4))
         self.conn_status = QLabel(box)
         self.conn_status.setObjectName("settings.surfaces.connected.status")
         self.conn_status.setWordWrap(True)
@@ -360,7 +361,7 @@ class SurfacePages(QWidget):
         box.setObjectName("settings.surfaces.compat")
         self.compat_box = box
         col = QVBoxLayout(box)
-        col.setContentsMargins(4, 6, 4, 4)
+        col.setContentsMargins(scale.px(4), scale.px(6), scale.px(4), scale.px(4))
         bar = QHBoxLayout()
         bar.addWidget(QLabel(tr("Device"), box))
         self.chooser = QComboBox(box)

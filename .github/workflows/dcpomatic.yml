@@ -63,6 +63,9 @@ jobs:
             cfa4-dcpomatic-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh') }}-partial-
       - name: Build (or verify cached) DCP-o-matic 2.18.51
         id: dev_build
+        # Shorter than the job's limit: a step that times out still leaves the save below to run,
+        # a job that times out cancels it. A full build takes about 13 minutes.
+        timeout-minutes: 60
         run: bash scripts/dev/build-dcpomatic.sh
       # Saved even when the build failed (a partial one under its own key): the sources already
       # fetched are not downloaded again. An exact hit has nothing new to save.
@@ -104,6 +107,9 @@ jobs:
             cfa4-dcpomatic-package-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh', 'packaging/ffmpeg-version.env') }}-partial-
       - name: Build (or verify cached) DCP-o-matic 2.18.51 for /usr/lib/cfa4/dcpomatic (the .deb)
         id: package_build
+        # Shorter than the job's limit: a step that times out still leaves the save below to run,
+        # a job that times out cancels it. A full build takes about 13 minutes.
+        timeout-minutes: 60
         run: DCPOM_DIR=/opt/cfa4/dcpomatic-build DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic bash scripts/dev/build-dcpomatic.sh
       # Saved even when the build failed (a partial one under its own key): the sources already
       # fetched are not downloaded again. An exact hit has nothing new to save.

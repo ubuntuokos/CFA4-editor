@@ -486,6 +486,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             let Some(pos) = g.get("pos").and_then(serde_json::Value::as_i64).filter(|p| *p >= 0) else { continue };
             let comment = g.get("comment").and_then(serde_json::Value::as_str).unwrap_or("").to_string();
             seq.markers.push(Marker {
+                shot_ref: None,
                 id: MarkerId(self.b.alloc()),
                 start: self.rate.tick_of(pos),
                 duration: Tick::ZERO,
@@ -886,7 +887,8 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             found.push((scale(start), scale(end) - scale(start), get("text").unwrap_or("").to_string(), nearest_label(get("color").unwrap_or(""))));
         }
         for (start, duration, name, color) in found {
-            let marker = Marker { id: MarkerId(self.b.alloc()), start, duration, name, comment: String::new(), kind: MarkerKind::Comment, color };
+            let marker =
+                Marker { shot_ref: None, id: MarkerId(self.b.alloc()), start, duration, name, comment: String::new(), kind: MarkerKind::Comment, color };
             if let Some(ItemKind::Media(m)) = self.b.p.item_mut(item).map(|i| &mut i.kind) {
                 m.markers.push(marker);
             }
@@ -985,6 +987,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 // a marker on the clip shows on the timeline where something is missing (D3)
                 let label = prop(f, "shotcut:filter").unwrap_or(service);
                 ti.markers.push(Marker {
+                    shot_ref: None,
                     id: MarkerId(self.b.alloc()),
                     start: Tick::ZERO,
                     duration: Tick::ZERO,

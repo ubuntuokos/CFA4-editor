@@ -94,6 +94,8 @@ const OP_GLITCH_WAVE: u32 = 57u;
 const OP_GLITCH_LINE_BLOCK: u32 = 58u;
 const OP_GLITCH_NOISE: u32 = 59u;
 const OP_GLITCH_STRIPE: u32 = 60u;
+const OP_HALATION_SOURCE: u32 = 74u;
+const OP_HALATION_APPLY: u32 = 75u;
 
 fn size() -> vec2<i32> {
     return vec2<i32>(i32(u.i0.y), i32(u.i0.z));
@@ -1283,6 +1285,11 @@ fn lumetri_op(c: vec3<f32>, p: vec2<i32>) -> vec3<f32> {
     return dec(v);
 }
 
+// `gpufx::halation_excess`
+fn halation_excess(p: vec4<f32>, thr: f32) -> f32 {
+    return clamp(max(p.r, max(p.g, p.b)) - thr * p.a, 0.0, 1e4);
+}
+
 // One output pixel of every op but the running-sum box blur.
 fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
     let s = size();
@@ -1350,6 +1357,20 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
                 if abs(d) >= th * o.a {
                     o[k] = max(o[k] + d * amount, 0.0);
                 }
+            }
+            return o;
+        }
+        case OP_HALATION_SOURCE: {
+            return vec4(halation_excess(ld(p), u.p0.x));
+        }
+        case OP_HALATION_APPLY: {
+            // src: the blurred excess, aux: the original
+            var o = textureLoad(aux, p, 0);
+            let halo = ld(p).x - halation_excess(o, u.p0.x);
+            if halo > 0.0 {
+                let tint = u.p0.yzw;
+                let cover = min(halo * max(tint.r, max(tint.g, tint.b)), 1.0);
+                o = vec4(o.rgb + tint * halo, o.a + cover * max(1.0 - o.a, 0.0));
             }
             return o;
         }

@@ -40,6 +40,7 @@ python/tests/test_media_backends_settings.py
 # key): changed together with CFA4_FFMPEG_MIN_VERSION in F1 (D5), not read at run time.
 crates/engine/src/settings.rs
 i18n/*.tsv
+i18n/required/CFA4-FFMPEG-9.1.keys           # the required-key list of those same texts (P6, R13)
 
 # Other meanings of a short version number: "9.1" as a 9.1 surround channel layout (Auro-3D, IAB),
 # not an FFmpeg version.

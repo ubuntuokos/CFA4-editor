@@ -202,7 +202,7 @@ class StudioWorkspace(QWidget):
         self._timer.setSingleShot(True)
         self._timer.setInterval(REFRESH_DEBOUNCE_MS)
         self._timer.timeout.connect(self.refresh)
-        engine.event.connect(self._on_event)
+        engine.engine_event.connect(self._on_event)
         self._update_buttons()
         self._show_properties(None)
 
