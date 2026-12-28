@@ -303,7 +303,7 @@ impl SliceHeader {
             ensure!(cabac_init_idc <= 2, "cabac_init_idc out of range");
         }
         let slice_qp_delta = r.read_se()?;
-        let qp = pps.pic_init_qp + slice_qp_delta;
+        let qp = pps.pic_init_qp.saturating_add(slice_qp_delta);
         // SliceQPY in -QpBdOffsetY..=51 (7.4.3)
         let qp_min = -6 * (sps.bit_depth_luma as i32 - 8);
         ensure!((qp_min..=51).contains(&qp), "slice QP {qp} out of range");
