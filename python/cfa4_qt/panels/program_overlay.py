@@ -921,7 +921,7 @@ class ProgramOverlay(QObject):
         return True
 
     def spatial_shapes(self) -> list[tuple[str, list[QPointF], str]]:
-        """What is drawn, on the view: ("area" | "line" | "box", points, label)."""
+        """What is drawn, on the view: ("area" | "line" | "path" | "box", points, label)."""
         view, data = self.frame_to_view(), (self.data or {}).get("spatial")
         if view is None or not isinstance(data, dict):
             return []
@@ -934,6 +934,9 @@ class ProgramOverlay(QObject):
         boxes = [] if getattr(self.monitor, "playing", False) else data.get("boxes")
         for b in boxes if isinstance(boxes, list) else []:
             out.append(("box", points(b.get("quad")), str(b.get("label") or "")))
+        paths = [] if getattr(self.monitor, "playing", False) else data.get("paths")
+        for way in (w for w in paths if isinstance(w, dict)) if isinstance(paths, list) else []:
+            out.append(("path", points(way.get("points")), ""))
         labels = data.get("labels") is True
         return [(kind, [view.map(q) for q in pts], text if labels else "") for kind, pts, text in out if len(pts) >= 2]
 
@@ -941,8 +944,10 @@ class ProgramOverlay(QObject):
         accent = theme.current().c("accent")
         p.setBrush(Qt.BrushStyle.NoBrush)
         for kind, pts, text in self.spatial_shapes():
-            p.setPen(QPen(MASK_COLOR if kind == "box" else accent, 1.5))
-            if kind == "line":
+            p.setPen(QPen(MASK_COLOR if kind in ("box", "path") else accent, 1.5))
+            if kind == "path":
+                p.drawPolyline(QPolygonF(pts))
+            elif kind == "line":
                 p.drawLine(pts[0], pts[1])
                 # the way along the line: left and right of a crossing are seen from it
                 back = normalized(pts[0] - pts[1]) * GRAB

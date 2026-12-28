@@ -7315,15 +7315,37 @@
 	Leaves	나감
 	Stays	머무름
 	Crosses	가로지름
-	Draw a zone or a line, then analyze the tracked objects.	영역이나 선을 그린 다음 추적된 개체를 분석하세요.
 	The sequence changed since this analysis. Analyze again.	이 분석 이후 시퀀스가 변경되었습니다. 다시 분석하세요.
-	No object reached a zone or a line.	영역이나 선에 도달한 개체가 없습니다.
-	{shown} of {total} events	이벤트 {total}개 중 {shown}개
 	Set Zone	영역 설정
 	Remove Zone	영역 제거
 	List Zones	영역 목록
-	Analyze Zones	영역 분석
-	Zone Analysis Results	영역 분석 결과
 	Set Spatial Overlay	공간 오버레이 설정
 	Add Zone	영역 추가
 	Change Zone	영역 변경
+	Relations	관계
+	Trajectories	이동 궤적
+	Appears	나타남
+	Disappears	사라짐
+	Stops	멈춤
+	Gets closer to	가까워지는 대상
+	Stands still	정지 상태
+	Moves steadily	일정하게 이동
+	Speeds up	빨라짐
+	Slows down	느려짐
+	Turns	방향 전환
+	Left of	왼쪽에 있음(기준)
+	Right of	오른쪽에 있음(기준)
+	Overlaps	겹침
+	Moves away from	멀어지는 대상
+	Add Markers	마커 추가하기
+	These may be the same object, hidden for a while:	한동안 가려졌던 같은 개체일 수 있습니다:
+	Join Objects	개체 합치기
+	Motion on the picture: the movement of the camera is included.	화면상의 움직임: 카메라의 움직임이 포함되어 있습니다.
+	Too many objects to compare with each other. Analyze fewer at once.	서로 비교하기에는 개체가 너무 많습니다. 한 번에 더 적게 분석하세요.
+	Analyze the tracked objects to see results here.	추적한 개체를 분석하면 여기에 결과가 표시됩니다.
+	Nothing was found.	찾은 결과가 없습니다.
+	{shown} of {total} results	결과 {total}개 중 {shown}개
+	Analyze Tracked Objects	추적한 개체 분석
+	Spatial Analysis Results	공간 분석 결과
+	Apply Spatial Findings	공간 분석 결과 적용
+	Add Spatial Markers	공간 마커 추가

@@ -7321,15 +7321,37 @@ export.summary	Low	niska
 	Leaves	Wychodzi
 	Stays	Przebywa
 	Crosses	Przekracza
-	Draw a zone or a line, then analyze the tracked objects.	Narysuj strefę lub linię, a potem przeanalizuj śledzone obiekty.
 	The sequence changed since this analysis. Analyze again.	Sekwencja zmieniła się od tej analizy. Przeanalizuj ponownie.
-	No object reached a zone or a line.	Żaden obiekt nie dotarł do strefy ani linii.
-	{shown} of {total} events	{shown} z {total} zdarzeń
 	Set Zone	Ustaw strefę
 	Remove Zone	Usuń strefę
 	List Zones	Wyświetl listę stref
-	Analyze Zones	Analizuj strefy
-	Zone Analysis Results	Wyniki analizy stref
 	Set Spatial Overlay	Ustaw nakładkę przestrzenną
 	Add Zone	Dodaj strefę
 	Change Zone	Zmień strefę
+	Relations	Relacje
+	Trajectories	Trajektorie
+	Appears	Pojawia się
+	Disappears	Znika
+	Stops	Zatrzymuje się
+	Gets closer to	Zbliża się do
+	Stands still	Stoi w miejscu
+	Moves steadily	Porusza się jednostajnie
+	Speeds up	Przyspiesza
+	Slows down	Zwalnia
+	Turns	Skręca
+	Left of	Na lewo od
+	Right of	Na prawo od
+	Overlaps	Nakłada się na
+	Moves away from	Oddala się od
+	Add Markers	Dodaj znaczniki
+	These may be the same object, hidden for a while:	To może być ten sam obiekt, zasłonięty przez pewien czas:
+	Join Objects	Połącz obiekty
+	Motion on the picture: the movement of the camera is included.	Ruch na obrazie: ruch kamery jest wliczony.
+	Too many objects to compare with each other. Analyze fewer at once.	Za dużo obiektów do porównania. Analizuj mniej naraz.
+	Analyze the tracked objects to see results here.	Przeanalizuj śledzone obiekty, aby zobaczyć tu wyniki.
+	Nothing was found.	Nic nie znaleziono.
+	{shown} of {total} results	{shown} z {total} wyników
+	Analyze Tracked Objects	Analizuj śledzone obiekty
+	Spatial Analysis Results	Wyniki analizy przestrzennej
+	Apply Spatial Findings	Zastosuj wyniki przestrzenne
+	Add Spatial Markers	Dodaj znaczniki przestrzenne

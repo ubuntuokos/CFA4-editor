@@ -7330,15 +7330,37 @@
 	Leaves	退出
 	Stays	滞在
 	Crosses	横断
-	Draw a zone or a line, then analyze the tracked objects.	ゾーンまたはラインを描いてから、追跡済みのオブジェクトを解析してください。
 	The sequence changed since this analysis. Analyze again.	この解析の後にシーケンスが変更されました。もう一度解析してください。
-	No object reached a zone or a line.	ゾーンやラインに達したオブジェクトはありません。
-	{shown} of {total} events	{total} 件中 {shown} 件のイベント
 	Set Zone	ゾーンを設定
 	Remove Zone	ゾーンを削除
 	List Zones	ゾーンを一覧表示
-	Analyze Zones	ゾーンを解析
-	Zone Analysis Results	ゾーン解析の結果
 	Set Spatial Overlay	空間オーバーレイを設定
 	Add Zone	ゾーンを追加
 	Change Zone	ゾーンを変更
+	Relations	関係
+	Trajectories	軌跡
+	Appears	出現
+	Disappears	消失
+	Stops	停止
+	Gets closer to	接近中の相手
+	Stands still	静止
+	Moves steadily	一定の動き
+	Speeds up	加速
+	Slows down	減速
+	Turns	方向転換
+	Left of	左側にある(基準)
+	Right of	右側にある(基準)
+	Overlaps	重なり
+	Moves away from	遠ざかる相手
+	Add Markers	マーカーを追加
+	These may be the same object, hidden for a while:	しばらく隠れていた同じオブジェクトの可能性があります:
+	Join Objects	オブジェクトを結合
+	Motion on the picture: the movement of the camera is included.	画面上の動き: カメラの動きも含まれています。
+	Too many objects to compare with each other. Analyze fewer at once.	互いに比較するオブジェクトが多すぎます。一度に分析する数を減らしてください。
+	Analyze the tracked objects to see results here.	追跡したオブジェクトを分析すると、ここに結果が表示されます。
+	Nothing was found.	何も見つかりませんでした。
+	{shown} of {total} results	{total} 件中 {shown} 件の結果
+	Analyze Tracked Objects	追跡したオブジェクトを分析
+	Spatial Analysis Results	空間分析の結果
+	Apply Spatial Findings	空間分析の結果を適用
+	Add Spatial Markers	空間マーカーを追加

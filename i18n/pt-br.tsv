@@ -7331,15 +7331,37 @@
 	Leaves	Sai
 	Stays	Permanece
 	Crosses	Cruza
-	Draw a zone or a line, then analyze the tracked objects.	Desenhe uma zona ou uma linha e depois analise os objetos rastreados.
 	The sequence changed since this analysis. Analyze again.	A sequência mudou desde esta análise. Analise novamente.
-	No object reached a zone or a line.	Nenhum objeto chegou a uma zona ou linha.
-	{shown} of {total} events	{shown} de {total} eventos
 	Set Zone	Definir zona
 	Remove Zone	Remover zona
 	List Zones	Listar zonas
-	Analyze Zones	Analisar zonas
-	Zone Analysis Results	Resultados da análise de zonas
 	Set Spatial Overlay	Definir sobreposição espacial
 	Add Zone	Adicionar zona
 	Change Zone	Alterar zona
+	Relations	Relações
+	Trajectories	Trajetórias
+	Appears	Aparece
+	Disappears	Desaparece
+	Stops	Para
+	Gets closer to	Aproxima-se de
+	Stands still	Fica parado
+	Moves steadily	Move-se de forma constante
+	Speeds up	Acelera
+	Slows down	Desacelera
+	Turns	Faz uma curva
+	Left of	À esquerda de
+	Right of	À direita de
+	Overlaps	Sobrepõe-se a
+	Moves away from	Afasta-se de
+	Add Markers	Adicionar marcadores
+	These may be the same object, hidden for a while:	Pode ser o mesmo objeto, oculto por algum tempo:
+	Join Objects	Unir objetos
+	Motion on the picture: the movement of the camera is included.	Movimento na imagem: o movimento da câmera está incluído.
+	Too many objects to compare with each other. Analyze fewer at once.	Há objetos demais para comparar entre si. Analise menos de cada vez.
+	Analyze the tracked objects to see results here.	Analise os objetos rastreados para ver os resultados aqui.
+	Nothing was found.	Nada foi encontrado.
+	{shown} of {total} results	{shown} de {total} resultados
+	Analyze Tracked Objects	Analisar objetos rastreados
+	Spatial Analysis Results	Resultados da análise espacial
+	Apply Spatial Findings	Aplicar resultados espaciais
+	Add Spatial Markers	Adicionar marcadores espaciais

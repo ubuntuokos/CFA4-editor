@@ -7321,15 +7321,37 @@ export.summary	Low	nízká
 	Leaves	Odejde
 	Stays	Zůstává
 	Crosses	Překročí
-	Draw a zone or a line, then analyze the tracked objects.	Nakreslete zónu nebo čáru a pak analyzujte sledované objekty.
 	The sequence changed since this analysis. Analyze again.	Sekvence se od této analýzy změnila. Analyzujte znovu.
-	No object reached a zone or a line.	Žádný objekt nedosáhl zóny ani čáry.
-	{shown} of {total} events	{shown} z {total} událostí
 	Set Zone	Nastavit zónu
 	Remove Zone	Odebrat zónu
 	List Zones	Vypsat zóny
-	Analyze Zones	Analyzovat zóny
-	Zone Analysis Results	Výsledky analýzy zón
 	Set Spatial Overlay	Nastavit prostorovou vrstvu
 	Add Zone	Přidat zónu
 	Change Zone	Změnit zónu
+	Relations	Vztahy
+	Trajectories	Trajektorie
+	Appears	Objeví se
+	Disappears	Zmizí
+	Stops	Zastaví se
+	Gets closer to	Přibližuje se k
+	Stands still	Stojí na místě
+	Moves steadily	Pohybuje se rovnoměrně
+	Speeds up	Zrychluje
+	Slows down	Zpomaluje
+	Turns	Zatáčí
+	Left of	Vlevo od
+	Right of	Vpravo od
+	Overlaps	Překrývá
+	Moves away from	Vzdaluje se od
+	Add Markers	Přidat značky
+	These may be the same object, hidden for a while:	Může jít o stejný objekt, který byl chvíli skrytý:
+	Join Objects	Spojit objekty
+	Motion on the picture: the movement of the camera is included.	Pohyb v obraze: zahrnuje i pohyb kamery.
+	Too many objects to compare with each other. Analyze fewer at once.	Příliš mnoho objektů k porovnání. Analyzujte jich najednou méně.
+	Analyze the tracked objects to see results here.	Analyzujte sledované objekty a výsledky se zobrazí zde.
+	Nothing was found.	Nic nebylo nalezeno.
+	{shown} of {total} results	{shown} z {total} výsledků
+	Analyze Tracked Objects	Analyzovat sledované objekty
+	Spatial Analysis Results	Výsledky prostorové analýzy
+	Apply Spatial Findings	Použít prostorové výsledky
+	Add Spatial Markers	Přidat prostorové značky

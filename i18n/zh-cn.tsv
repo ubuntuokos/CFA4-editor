@@ -7318,15 +7318,37 @@
 	Leaves	离开
 	Stays	停留
 	Crosses	越过
-	Draw a zone or a line, then analyze the tracked objects.	先绘制区域或线条，然后分析已跟踪的对象。
 	The sequence changed since this analysis. Analyze again.	此次分析后序列已更改。请重新分析。
-	No object reached a zone or a line.	没有对象到达区域或线条。
-	{shown} of {total} events	{total} 个事件中的 {shown} 个
 	Set Zone	设置区域
 	Remove Zone	移除区域
 	List Zones	列出区域
-	Analyze Zones	分析区域
-	Zone Analysis Results	区域分析结果
 	Set Spatial Overlay	设置空间叠加层
 	Add Zone	添加区域
 	Change Zone	更改区域
+	Relations	关系
+	Trajectories	运动轨迹
+	Appears	出现
+	Disappears	消失
+	Stops	停下
+	Gets closer to	靠近
+	Stands still	静止不动
+	Moves steadily	匀速移动
+	Speeds up	加速
+	Slows down	减速
+	Turns	转弯
+	Left of	位于其左侧
+	Right of	位于其右侧
+	Overlaps	重叠
+	Moves away from	远离
+	Add Markers	添加多个标记
+	These may be the same object, hidden for a while:	这些可能是被遮挡了一段时间的同一对象:
+	Join Objects	合并对象
+	Motion on the picture: the movement of the camera is included.	画面中的运动:包含摄像机的运动。
+	Too many objects to compare with each other. Analyze fewer at once.	要相互比较的对象过多。请一次分析较少的对象。
+	Analyze the tracked objects to see results here.	分析跟踪的对象后,结果会显示在这里。
+	Nothing was found.	未找到任何结果。
+	{shown} of {total} results	{total} 个结果中的 {shown} 个
+	Analyze Tracked Objects	分析跟踪的对象
+	Spatial Analysis Results	空间分析结果
+	Apply Spatial Findings	应用空间分析结果
+	Add Spatial Markers	添加空间标记

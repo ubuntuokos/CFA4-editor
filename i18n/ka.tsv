@@ -7324,15 +7324,37 @@ export.summary	Low	დაბალი
 	Leaves	გადის
 	Stays	რჩება
 	Crosses	კვეთს
-	Draw a zone or a line, then analyze the tracked objects.	დახაზეთ ზონა ან ხაზი, შემდეგ გააანალიზეთ თვალყურდევნებული ობიექტები.
 	The sequence changed since this analysis. Analyze again.	ამ ანალიზის შემდეგ მიმდევრობა შეიცვალა. გააანალიზეთ ხელახლა.
-	No object reached a zone or a line.	არცერთმა ობიექტმა არ მიაღწია ზონას ან ხაზს.
-	{shown} of {total} events	{shown} მოვლენა {total}-დან
 	Set Zone	ზონის დაყენება
 	Remove Zone	ზონის წაშლა
 	List Zones	ზონების ჩამონათვალი
-	Analyze Zones	ზონების ანალიზი
-	Zone Analysis Results	ზონების ანალიზის შედეგები
 	Set Spatial Overlay	სივრცითი ფენის დაყენება
 	Add Zone	ზონის დამატება
 	Change Zone	ზონის შეცვლა
+	Relations	კავშირები
+	Trajectories	ტრაექტორიები
+	Appears	ჩნდება
+	Disappears	ქრება
+	Stops	ჩერდება
+	Gets closer to	უახლოვდება
+	Stands still	უძრავად დგას
+	Moves steadily	თანაბრად მოძრაობს
+	Speeds up	აჩქარებს
+	Slows down	ანელებს
+	Turns	უხვევს
+	Left of	მარცხნივ მდებარეობს
+	Right of	მარჯვნივ მდებარეობს
+	Overlaps	ფარავს ნაწილობრივ
+	Moves away from	შორდება
+	Add Markers	მარკერების დამატება
+	These may be the same object, hidden for a while:	ეს შეიძლება იყოს ერთი და იგივე ობიექტი, რომელიც დროებით დაფარული იყო:
+	Join Objects	ობიექტების გაერთიანება
+	Motion on the picture: the movement of the camera is included.	მოძრაობა კადრში: კამერის მოძრაობაც შედის.
+	Too many objects to compare with each other. Analyze fewer at once.	შესადარებლად ძალიან ბევრი ობიექტია. ერთდროულად ნაკლები გააანალიზეთ.
+	Analyze the tracked objects to see results here.	გააანალიზეთ თვალმიდევნებული ობიექტები, რომ შედეგები აქ ნახოთ.
+	Nothing was found.	ვერაფერი მოიძებნა.
+	{shown} of {total} results	{shown} შედეგი {total}-დან
+	Analyze Tracked Objects	თვალმიდევნებული ობიექტების ანალიზი
+	Spatial Analysis Results	სივრცითი ანალიზის შედეგები
+	Apply Spatial Findings	სივრცითი შედეგების გამოყენება
+	Add Spatial Markers	სივრცითი მარკერების დამატება

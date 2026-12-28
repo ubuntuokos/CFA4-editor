@@ -4320,6 +4320,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::program_overlay::commands());
     v.extend(crate::spatial_zones::commands());
     v.extend(crate::spatial_analysis::commands());
+    v.extend(crate::spatial_apply::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::background_fx::commands());
     v.extend(crate::fx_editor::commands());

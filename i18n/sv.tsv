@@ -7323,15 +7323,37 @@ export.summary	Low	låg
 	Leaves	Går ut
 	Stays	Stannar
 	Crosses	Korsar
-	Draw a zone or a line, then analyze the tracked objects.	Rita en zon eller en linje och analysera sedan de spårade objekten.
 	The sequence changed since this analysis. Analyze again.	Sekvensen har ändrats sedan analysen. Analysera igen.
-	No object reached a zone or a line.	Inget objekt nådde en zon eller en linje.
-	{shown} of {total} events	{shown} av {total} händelser
 	Set Zone	Ställ in zon
 	Remove Zone	Ta bort zon
 	List Zones	Lista zoner
-	Analyze Zones	Analysera zoner
-	Zone Analysis Results	Resultat av zonanalys
 	Set Spatial Overlay	Ställ in rumsligt överlägg
 	Add Zone	Lägg till zon
 	Change Zone	Ändra zon
+	Relations	Relationer
+	Trajectories	Rörelsebanor
+	Appears	Dyker upp
+	Disappears	Försvinner
+	Stops	Stannar
+	Gets closer to	Närmar sig
+	Stands still	Står stilla
+	Moves steadily	Rör sig jämnt
+	Speeds up	Ökar farten
+	Slows down	Saktar in
+	Turns	Svänger
+	Left of	Till vänster om
+	Right of	Till höger om
+	Overlaps	Överlappar
+	Moves away from	Avlägsnar sig från
+	Add Markers	Lägg till markörer
+	These may be the same object, hidden for a while:	Det kan vara samma objekt som var dolt en stund:
+	Join Objects	Slå ihop objekt
+	Motion on the picture: the movement of the camera is included.	Rörelse i bilden: kamerans rörelse är inräknad.
+	Too many objects to compare with each other. Analyze fewer at once.	För många objekt att jämföra med varandra. Analysera färre åt gången.
+	Analyze the tracked objects to see results here.	Analysera de spårade objekten för att se resultat här.
+	Nothing was found.	Inget hittades.
+	{shown} of {total} results	{shown} av {total} resultat
+	Analyze Tracked Objects	Analysera spårade objekt
+	Spatial Analysis Results	Resultat av rumslig analys
+	Apply Spatial Findings	Tillämpa rumsliga resultat
+	Add Spatial Markers	Lägg till rumsliga markörer

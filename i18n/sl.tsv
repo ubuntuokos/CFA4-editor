@@ -7324,15 +7324,37 @@ export.summary	Low	nizka
 	Leaves	Izstopi
 	Stays	Se zadržuje
 	Crosses	Prečka
-	Draw a zone or a line, then analyze the tracked objects.	Narišite območje ali črto, nato analizirajte sledene predmete.
 	The sequence changed since this analysis. Analyze again.	Sekvenca se je po tej analizi spremenila. Analizirajte znova.
-	No object reached a zone or a line.	Noben predmet ni dosegel območja ali črte.
-	{shown} of {total} events	{shown} od {total} dogodkov
 	Set Zone	Nastavi območje
 	Remove Zone	Odstrani območje
 	List Zones	Naštej območja
-	Analyze Zones	Analiziraj območja
-	Zone Analysis Results	Rezultati analize območij
 	Set Spatial Overlay	Nastavi prostorsko prekrivanje
 	Add Zone	Dodaj območje
 	Change Zone	Spremeni območje
+	Relations	Odnosi
+	Trajectories	Poti gibanja
+	Appears	Se pojavi
+	Disappears	Izgine
+	Stops	Se ustavi
+	Gets closer to	Se približuje k
+	Stands still	Stoji pri miru
+	Moves steadily	Se giblje enakomerno
+	Speeds up	Pospešuje
+	Slows down	Upočasnjuje
+	Turns	Zavija
+	Left of	Levo od
+	Right of	Desno od
+	Overlaps	Se prekriva z
+	Moves away from	Se oddaljuje od
+	Add Markers	Dodaj oznake
+	These may be the same object, hidden for a while:	To je lahko isti predmet, ki je bil nekaj časa skrit:
+	Join Objects	Združi predmete
+	Motion on the picture: the movement of the camera is included.	Gibanje na sliki: vključeno je tudi gibanje kamere.
+	Too many objects to compare with each other. Analyze fewer at once.	Preveč predmetov za medsebojno primerjavo. Analizirajte jih manj naenkrat.
+	Analyze the tracked objects to see results here.	Analizirajte sledene predmete, da tukaj vidite rezultate.
+	Nothing was found.	Nič ni bilo najdeno.
+	{shown} of {total} results	{shown} od {total} rezultatov
+	Analyze Tracked Objects	Analiziraj sledene predmete
+	Spatial Analysis Results	Rezultati prostorske analize
+	Apply Spatial Findings	Uporabi prostorske rezultate
+	Add Spatial Markers	Dodaj prostorske oznake

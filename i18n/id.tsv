@@ -7329,15 +7329,37 @@
 	Leaves	Keluar
 	Stays	Tinggal
 	Crosses	Melintas
-	Draw a zone or a line, then analyze the tracked objects.	Gambar zona atau garis, lalu analisis objek terlacak.
 	The sequence changed since this analysis. Analyze again.	Sekuens berubah sejak analisis ini. Analisis lagi.
-	No object reached a zone or a line.	Tidak ada objek yang mencapai zona atau garis.
-	{shown} of {total} events	{shown} dari {total} peristiwa
 	Set Zone	Atur Zona
 	Remove Zone	Hapus Zona
 	List Zones	Daftar Zona
-	Analyze Zones	Analisis Zona
-	Zone Analysis Results	Hasil Analisis Zona
 	Set Spatial Overlay	Atur Lapisan Spasial
 	Add Zone	Tambah Zona
 	Change Zone	Ubah Zona
+	Relations	Hubungan
+	Trajectories	Lintasan gerak
+	Appears	Muncul
+	Disappears	Menghilang
+	Stops	Berhenti
+	Gets closer to	Mendekati
+	Stands still	Diam di tempat
+	Moves steadily	Bergerak stabil
+	Speeds up	Makin cepat
+	Slows down	Makin lambat
+	Turns	Berbelok
+	Left of	Di kiri dari
+	Right of	Di kanan dari
+	Overlaps	Bertumpang tindih dengan
+	Moves away from	Menjauh dari
+	Add Markers	Tambahkan penanda
+	These may be the same object, hidden for a while:	Ini mungkin objek yang sama, tersembunyi beberapa saat:
+	Join Objects	Gabungkan objek
+	Motion on the picture: the movement of the camera is included.	Gerakan pada gambar: gerakan kamera ikut terhitung.
+	Too many objects to compare with each other. Analyze fewer at once.	Terlalu banyak objek untuk saling dibandingkan. Analisis lebih sedikit sekaligus.
+	Analyze the tracked objects to see results here.	Analisis objek yang dilacak untuk melihat hasilnya di sini.
+	Nothing was found.	Tidak ada yang ditemukan.
+	{shown} of {total} results	{shown} dari {total} hasil
+	Analyze Tracked Objects	Analisis objek yang dilacak
+	Spatial Analysis Results	Hasil analisis spasial
+	Apply Spatial Findings	Terapkan hasil spasial
+	Add Spatial Markers	Tambahkan penanda spasial

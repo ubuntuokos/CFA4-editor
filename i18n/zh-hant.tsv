@@ -7320,15 +7320,37 @@ export.summary	Low	低
 	Leaves	離開
 	Stays	停留
 	Crosses	越過
-	Draw a zone or a line, then analyze the tracked objects.	先繪製區域或線條，然後分析已追蹤的物件。
 	The sequence changed since this analysis. Analyze again.	此次分析後序列已變更。請重新分析。
-	No object reached a zone or a line.	沒有物件到達區域或線條。
-	{shown} of {total} events	{total} 個事件中的 {shown} 個
 	Set Zone	設定區域
 	Remove Zone	移除區域
 	List Zones	列出區域
-	Analyze Zones	分析區域
-	Zone Analysis Results	區域分析結果
 	Set Spatial Overlay	設定空間疊加層
 	Add Zone	新增區域
 	Change Zone	變更區域
+	Relations	關係
+	Trajectories	運動軌跡
+	Appears	出現
+	Disappears	消失
+	Stops	停下
+	Gets closer to	靠近
+	Stands still	靜止不動
+	Moves steadily	等速移動
+	Speeds up	加速
+	Slows down	減速
+	Turns	轉彎
+	Left of	位於其左側
+	Right of	位於其右側
+	Overlaps	重疊
+	Moves away from	遠離
+	Add Markers	加入多個標記
+	These may be the same object, hidden for a while:	這些可能是被遮住一段時間的同一物件:
+	Join Objects	合併物件
+	Motion on the picture: the movement of the camera is included.	畫面中的運動:包含攝影機的運動。
+	Too many objects to compare with each other. Analyze fewer at once.	要互相比較的物件過多。請一次分析較少的物件。
+	Analyze the tracked objects to see results here.	分析追蹤的物件後,結果會顯示在這裡。
+	Nothing was found.	找不到任何結果。
+	{shown} of {total} results	{total} 個結果中的 {shown} 個
+	Analyze Tracked Objects	分析追蹤的物件
+	Spatial Analysis Results	空間分析結果
+	Apply Spatial Findings	套用空間分析結果
+	Add Spatial Markers	加入空間標記

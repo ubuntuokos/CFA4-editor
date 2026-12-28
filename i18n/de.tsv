@@ -7342,15 +7342,37 @@
 	Leaves	Verlässt
 	Stays	Bleibt
 	Crosses	Überquert
-	Draw a zone or a line, then analyze the tracked objects.	Zeichne eine Zone oder Linie und analysiere dann die verfolgten Objekte.
 	The sequence changed since this analysis. Analyze again.	Die Sequenz hat sich seit dieser Analyse geändert. Analysiere erneut.
-	No object reached a zone or a line.	Kein Objekt hat eine Zone oder Linie erreicht.
-	{shown} of {total} events	{shown} von {total} Ereignissen
 	Set Zone	Zone festlegen
 	Remove Zone	Zone entfernen
 	List Zones	Zonen auflisten
-	Analyze Zones	Zonen analysieren
-	Zone Analysis Results	Ergebnisse der Zonenanalyse
 	Set Spatial Overlay	Räumliche Überlagerung festlegen
 	Add Zone	Zone hinzufügen
 	Change Zone	Zone ändern
+	Relations	Beziehungen
+	Trajectories	Bewegungsbahnen
+	Appears	Erscheint
+	Disappears	Verschwindet
+	Stops	Hält an
+	Gets closer to	Nähert sich
+	Stands still	Steht still
+	Moves steadily	Bewegt sich gleichmäßig
+	Speeds up	Wird schneller
+	Slows down	Wird langsamer
+	Turns	Biegt ab
+	Left of	Links von
+	Right of	Rechts von
+	Overlaps	Überlappt
+	Moves away from	Entfernt sich von
+	Add Markers	Marker hinzufügen
+	These may be the same object, hidden for a while:	Dies könnte dasselbe, zeitweise verdeckte Objekt sein:
+	Join Objects	Objekte verbinden
+	Motion on the picture: the movement of the camera is included.	Bewegung im Bild: Die Bewegung der Kamera ist enthalten.
+	Too many objects to compare with each other. Analyze fewer at once.	Zu viele Objekte für einen Vergleich. Analysieren Sie weniger auf einmal.
+	Analyze the tracked objects to see results here.	Analysieren Sie die verfolgten Objekte, um hier Ergebnisse zu sehen.
+	Nothing was found.	Nichts gefunden.
+	{shown} of {total} results	{shown} von {total} Ergebnissen
+	Analyze Tracked Objects	Verfolgte Objekte analysieren
+	Spatial Analysis Results	Ergebnisse der räumlichen Analyse
+	Apply Spatial Findings	Räumliche Ergebnisse anwenden
+	Add Spatial Markers	Räumliche Marker hinzufügen

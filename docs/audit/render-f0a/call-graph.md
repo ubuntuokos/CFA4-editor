@@ -599,6 +599,8 @@ graph LR
 | `cfa4-engine/spatial_analysis.rs` | `cfa4-project` | `ClipId`, `object`, `zone` |
 | `cfa4-engine/spatial_analysis.rs` | `cfa4-render` | `motion_matrix`, `source_par`, `source_size` |
 | `cfa4-engine/spatial_analysis.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
+| `cfa4-engine/spatial_apply.rs` | `cfa4-project` | `Label`, `mask`, `object` |
+| `cfa4-engine/spatial_apply.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/spatial_zones.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/spatial_zones.rs` | `cfa4-project` | `zone` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-audio-dsp` | `spectrogram` |

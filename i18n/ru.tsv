@@ -7304,15 +7304,37 @@
 	Leaves	Выходит
 	Stays	Находится
 	Crosses	Пересекает
-	Draw a zone or a line, then analyze the tracked objects.	Нарисуйте зону или линию, затем проанализируйте отслеживаемые объекты.
 	The sequence changed since this analysis. Analyze again.	Последовательность изменилась после этого анализа. Проанализируйте снова.
-	No object reached a zone or a line.	Ни один объект не достиг зоны или линии.
-	{shown} of {total} events	{shown} из {total} событий
 	Set Zone	Задать зону
 	Remove Zone	Удалить зону
 	List Zones	Список зон
-	Analyze Zones	Анализировать зоны
-	Zone Analysis Results	Результаты анализа зон
 	Set Spatial Overlay	Настроить пространственный слой
 	Add Zone	Добавить зону
 	Change Zone	Изменить зону
+	Relations	Отношения
+	Trajectories	Траектории
+	Appears	Появляется
+	Disappears	Исчезает
+	Stops	Останавливается
+	Gets closer to	Приближается к
+	Stands still	Стоит на месте
+	Moves steadily	Движется равномерно
+	Speeds up	Ускоряется
+	Slows down	Замедляется
+	Turns	Поворачивает
+	Left of	Слева от
+	Right of	Справа от
+	Overlaps	Перекрывает
+	Moves away from	Удаляется от
+	Add Markers	Добавить маркеры
+	These may be the same object, hidden for a while:	Возможно, это один и тот же объект, который был временно скрыт:
+	Join Objects	Объединить объекты
+	Motion on the picture: the movement of the camera is included.	Движение в кадре: движение камеры учтено вместе с объектом.
+	Too many objects to compare with each other. Analyze fewer at once.	Слишком много объектов для сравнения. Анализируйте меньше за один раз.
+	Analyze the tracked objects to see results here.	Проанализируйте отслеживаемые объекты, чтобы увидеть здесь результаты.
+	Nothing was found.	Ничего не найдено.
+	{shown} of {total} results	{shown} из {total} результатов
+	Analyze Tracked Objects	Анализировать отслеживаемые объекты
+	Spatial Analysis Results	Результаты пространственного анализа
+	Apply Spatial Findings	Применить пространственные результаты
+	Add Spatial Markers	Добавить пространственные маркеры

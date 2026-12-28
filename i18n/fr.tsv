@@ -7326,15 +7326,37 @@
 	Leaves	Sort
 	Stays	Reste
 	Crosses	Traverse
-	Draw a zone or a line, then analyze the tracked objects.	Dessinez une zone ou une ligne, puis analysez les objets suivis.
 	The sequence changed since this analysis. Analyze again.	La séquence a changé depuis cette analyse. Relancez l'analyse.
-	No object reached a zone or a line.	Aucun objet n'a atteint une zone ou une ligne.
-	{shown} of {total} events	{shown} événements sur {total}
 	Set Zone	Définir une zone
 	Remove Zone	Supprimer la zone
 	List Zones	Lister les zones
-	Analyze Zones	Analyser les zones
-	Zone Analysis Results	Résultats de l'analyse des zones
 	Set Spatial Overlay	Régler le calque spatial
 	Add Zone	Ajouter une zone
 	Change Zone	Modifier la zone
+	Relations	Relations entre objets
+	Trajectories	Trajectoires
+	Appears	Apparaît
+	Disappears	Disparaît
+	Stops	S’arrête
+	Gets closer to	Se rapproche de
+	Stands still	Reste immobile
+	Moves steadily	Avance régulièrement
+	Speeds up	Accélère
+	Slows down	Ralentit
+	Turns	Tourne
+	Left of	À gauche de
+	Right of	À droite de
+	Overlaps	Chevauche
+	Moves away from	S’éloigne de
+	Add Markers	Ajouter des marqueurs
+	These may be the same object, hidden for a while:	Il peut s’agir du même objet, masqué un moment :
+	Join Objects	Réunir les objets
+	Motion on the picture: the movement of the camera is included.	Mouvement dans l’image : le mouvement de la caméra est inclus.
+	Too many objects to compare with each other. Analyze fewer at once.	Trop d’objets à comparer entre eux. Analysez-en moins à la fois.
+	Analyze the tracked objects to see results here.	Analysez les objets suivis pour voir les résultats ici.
+	Nothing was found.	Aucun résultat trouvé.
+	{shown} of {total} results	{shown} résultats sur {total}
+	Analyze Tracked Objects	Analyser les objets suivis
+	Spatial Analysis Results	Résultats de l’analyse spatiale
+	Apply Spatial Findings	Appliquer les résultats spatiaux
+	Add Spatial Markers	Ajouter des marqueurs spatiaux

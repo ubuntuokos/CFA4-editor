@@ -7304,15 +7304,37 @@
 	Leaves	Виходить
 	Stays	Перебуває
 	Crosses	Перетинає
-	Draw a zone or a line, then analyze the tracked objects.	Намалюйте зону або лінію, потім проаналізуйте відстежувані об'єкти.
 	The sequence changed since this analysis. Analyze again.	Послідовність змінилася після цього аналізу. Проаналізуйте знову.
-	No object reached a zone or a line.	Жоден об'єкт не досяг зони чи лінії.
-	{shown} of {total} events	{shown} із {total} подій
 	Set Zone	Задати зону
 	Remove Zone	Вилучити зону
 	List Zones	Перелік зон
-	Analyze Zones	Аналізувати зони
-	Zone Analysis Results	Результати аналізу зон
 	Set Spatial Overlay	Налаштувати просторовий шар
 	Add Zone	Додати зону
 	Change Zone	Змінити зону
+	Relations	Відношення
+	Trajectories	Траєкторії
+	Appears	З’являється
+	Disappears	Зникає
+	Stops	Зупиняється
+	Gets closer to	Наближається до
+	Stands still	Стоїть на місці
+	Moves steadily	Рухається рівномірно
+	Speeds up	Прискорюється
+	Slows down	Сповільнюється
+	Turns	Повертає
+	Left of	Ліворуч від
+	Right of	Праворуч від
+	Overlaps	Перекриває
+	Moves away from	Віддаляється від
+	Add Markers	Додати маркери
+	These may be the same object, hidden for a while:	Можливо, це той самий об’єкт, який був тимчасово прихований:
+	Join Objects	Об’єднати об’єкти
+	Motion on the picture: the movement of the camera is included.	Рух у кадрі: рух камери враховано разом з об’єктом.
+	Too many objects to compare with each other. Analyze fewer at once.	Забагато об’єктів для порівняння. Аналізуйте менше за один раз.
+	Analyze the tracked objects to see results here.	Проаналізуйте відстежувані об’єкти, щоб побачити тут результати.
+	Nothing was found.	Нічого не знайдено.
+	{shown} of {total} results	{shown} з {total} результатів
+	Analyze Tracked Objects	Аналізувати відстежувані об’єкти
+	Spatial Analysis Results	Результати просторового аналізу
+	Apply Spatial Findings	Застосувати просторові результати
+	Add Spatial Markers	Додати просторові маркери

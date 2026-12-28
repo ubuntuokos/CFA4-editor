@@ -7588,15 +7588,37 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Leaves	Kilép
 	Stays	Bent van
 	Crosses	Áthalad
-	Draw a zone or a line, then analyze the tracked objects.	Rajzolj egy zónát vagy vonalat, majd elemezd a követett objektumokat.
 	The sequence changed since this analysis. Analyze again.	A szekvencia megváltozott az elemzés óta. Elemezd újra.
-	No object reached a zone or a line.	Egyetlen objektum sem ért el zónát vagy vonalat.
-	{shown} of {total} events	{shown} / {total} esemény
 	Set Zone	Zóna beállítása
 	Remove Zone	Zóna eltávolítása
 	List Zones	Zónák listázása
-	Analyze Zones	Zónák elemzése
-	Zone Analysis Results	Zónaelemzés eredményei
 	Set Spatial Overlay	Térbeli réteg beállítása
 	Add Zone	Zóna hozzáadása
 	Change Zone	Zóna módosítása
+	Relations	Kapcsolatok
+	Trajectories	Mozgáspályák
+	Appears	Megjelenik
+	Disappears	Eltűnik
+	Stops	Megáll
+	Gets closer to	Közeledik ehhez:
+	Stands still	Áll
+	Moves steadily	Egyenletesen mozog
+	Speeds up	Gyorsul
+	Slows down	Lassul
+	Turns	Kanyarodik
+	Left of	Balra ettől:
+	Right of	Jobbra ettől:
+	Overlaps	Átfedi
+	Moves away from	Távolodik ettől:
+	Add Markers	Jelölők hozzáadása
+	These may be the same object, hidden for a while:	Ezek ugyanannak az egy ideig takart objektumnak a részei lehetnek:
+	Join Objects	Objektumok összefűzése
+	Motion on the picture: the movement of the camera is included.	Képsíkbeli mozgás: a kamera mozgása is benne van.
+	Too many objects to compare with each other. Analyze fewer at once.	Túl sok az objektum az összehasonlításhoz. Elemezz egyszerre kevesebbet.
+	Analyze the tracked objects to see results here.	Elemezd a követett objektumokat, és itt megjelennek az eredmények.
+	Nothing was found.	Nincs találat.
+	{shown} of {total} results	{shown} / {total} eredmény
+	Analyze Tracked Objects	Követett objektumok elemzése
+	Spatial Analysis Results	Térbeli elemzés eredményei
+	Apply Spatial Findings	Térbeli eredmények alkalmazása
+	Add Spatial Markers	Térbeli jelölők hozzáadása
