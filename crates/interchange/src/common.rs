@@ -37,7 +37,8 @@ fn percent_decode(s: &str) -> String {
     let mut i = 0;
     while i < b.len() {
         if b[i] == b'%' && i + 2 < b.len() {
-            let h = std::str::from_utf8(&b[i + 1..i + 3]).ok().and_then(|h| u8::from_str_radix(h, 16).ok());
+            let h =
+                std::str::from_utf8(&b[i + 1..i + 3]).ok().filter(|h| h.bytes().all(|c| c.is_ascii_hexdigit())).and_then(|h| u8::from_str_radix(h, 16).ok());
             if let Some(v) = h {
                 out.push(v);
                 i += 3;
@@ -719,6 +720,14 @@ mod tests {
         assert_eq!(file_url_to_path("file://LOCALHOSTX/a"), "//LOCALHOSTX/a");
         assert_eq!(file_url_to_path("file://localhost/a/b"), "/a/b");
         assert_eq!(file_url_to_path("file://LocalHost/a"), "/a");
+    }
+
+    #[test]
+    fn percent_decode_requires_hex_digits() {
+        assert_eq!(file_url_to_path("file:///a/100%+5x.mov"), "/a/100%+5x.mov");
+        assert_eq!(file_url_to_path("file:///a/100%-1x.mov"), "/a/100%-1x.mov");
+        assert_eq!(file_url_to_path("file:///a/100%g0x.mov"), "/a/100%g0x.mov");
+        assert_eq!(file_url_to_path("file:///a/b%20c.mov"), "/a/b c.mov");
     }
 
     #[test]

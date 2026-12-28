@@ -721,6 +721,27 @@ fn ripple_sequence_markers_follow_ripple_edits() {
 }
 
 #[test]
+fn add_marker_rejects_bad_duration_frames() {
+    let mut s = demo();
+    let before = s.project.to_json();
+    for p in [json!({"durationFrames": -1}), json!({"durationFrames": 5.5}), json!({"durationFrames": 10_000_001}), json!({"durationFrames": "10"})] {
+        let err = s.execute("markers.add", p.clone()).unwrap_err().to_string();
+        assert!(err.contains("durationFrames must be a whole number from 0 to 10000000"), "{p} was refused for the wrong reason: {err}");
+        assert_eq!(s.project.to_json(), before, "{p} must leave the project unchanged");
+    }
+    let id = s.execute("markers.add", json!({"frame": 10, "durationFrames": 10})).unwrap()["marker"].as_u64().unwrap();
+    let m = s.active_sequence().unwrap().markers.iter().find(|m| m.id.0 == id).unwrap().clone();
+    assert_eq!(m.duration, s.sequence_rate().tick_of(10));
+    // absent and null stay "no duration"
+    let id = s.execute("markers.add", json!({"frame": 20})).unwrap()["marker"].as_u64().unwrap();
+    let m = s.active_sequence().unwrap().markers.iter().find(|m| m.id.0 == id).unwrap().clone();
+    assert_eq!(m.duration, Tick::ZERO);
+    let id = s.execute("markers.add", json!({"frame": 30, "durationFrames": null})).unwrap()["marker"].as_u64().unwrap();
+    let m = s.active_sequence().unwrap().markers.iter().find(|m| m.id.0 == id).unwrap().clone();
+    assert_eq!(m.duration, Tick::ZERO);
+}
+
+#[test]
 fn copy_paste_includes_sequence_markers() {
     let mut s = demo();
     s.execute("markers.clearAll", json!({})).unwrap();
