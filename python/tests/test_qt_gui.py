@@ -10462,7 +10462,7 @@ def test_program_monitor_controls_as_egui(app, tmp_path: Path, monkeypatch):
         # the wrench menu, as egui's
         mon._fill_wrench_menu()
         names = {a.objectName() for a in mon.wrench.menu().actions()}
-        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.st2046SafeAreas", "program.settings.showTransport", "program.settings.loop"} <= names
+        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.st2046SafeAreas", "program.settings.rp20462ProtectedAspect", "program.settings.showTransport", "program.settings.loop"} <= names
         # the View menu acts on the focused monitor
         view_menu = next(a.menu() for a in win.menuBar().actions() if a.menu() and a.menu().objectName() == "menu.View")
         titles = [a.text() for a in view_menu.actions()]

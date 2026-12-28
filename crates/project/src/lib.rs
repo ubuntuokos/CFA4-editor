@@ -26,6 +26,7 @@ pub mod mixer;
 pub mod multicam;
 pub mod narration;
 pub mod object;
+pub mod paint;
 pub mod scene3d;
 pub mod shared;
 pub mod studio;

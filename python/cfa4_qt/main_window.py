@@ -42,11 +42,13 @@ from .commands import Command, CommandRegistry, qt_shortcut
 from .dialogs import ErrorDialog, InterpretFootageDialog, ParamDialog, path_params
 from .dock_gutters import DockGutters
 from .engine import EngineClient, EngineError
+from .external_approval_dialog import open_pending_approval
 from .i18n import LANGUAGES, N_, TR, fmt, tr
 from .i18n import system_language as i18n_system_language
 from .import_report import open_import_report
 from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
+from .notify import WorkNotifier
 from .panels.about import AboutDialog
 from .panels.clip_dialogs import DIALOGS as CLIP_DIALOGS
 from .panels.clip_dialogs import ClipDialog
@@ -470,6 +472,7 @@ class MainWindow(QMainWindow):
         self.progress.poll.timeout.connect(self.update_jobs)
         self.task_manager = TaskManagerPanel(engine, self)
         self.task_manager.attach_settings(self.settings)
+        self.task_manager.open_approval.connect(lambda rid: open_pending_approval(self, rid or None))
         self.recipes = RecipeBrowserPanel(engine, self)
         self.recipes.attach_settings(self.settings)
         self.sfx = SfxPanel(engine, self)
@@ -606,6 +609,7 @@ class MainWindow(QMainWindow):
         self.audio_session_log: list[str] = []  # Settings ▸ Audio Hardware ▸ Diagnostics
         self.statusBar().addPermanentWidget(self.status_engine)
         self._card_watch()
+        self._camera_restore()
         self._show_tool_hint("selection")
         self.tools.tool_selected.connect(self._show_tool_hint)
         self.job_watch = QTimer(self, interval=250)  # while a job runs, as egui repaints
@@ -744,6 +748,11 @@ class MainWindow(QMainWindow):
         engine.engine_event.connect(self._on_event)
         self.gestures = GestureLayer(self, engine)
         engine.job.connect(self._job_started)
+        # desktop notifications for long work while the window is not active (TCC T4)
+        self.notifier = WorkNotifier(engine, self)
+        engine.job.connect(self.notifier.job_started)
+        engine.started.connect(lambda _hello: self.notifier.start())
+        engine.stopped.connect(lambda _reason: self.notifier.stop())
         engine.failure.connect(lambda m: self.events.log(m, error=True))
         engine.stopped.connect(self._on_engine_stopped)
 
@@ -2202,6 +2211,13 @@ class MainWindow(QMainWindow):
         self.card_watcher = CardWatcher(self)
         self.card_watcher.inserted.connect(self.card_inserted)
         self.card_watcher.start()
+
+    def _camera_restore(self) -> None:
+        """Camera profiles marked "restore on reconnect" (CFA4-PRO-CAMERA-SYSTEM-001 P3)."""
+        from .panels.camera_controls import CameraRestorer
+
+        self.camera_restorer = CameraRestorer(self, self.engine, lambda text: self.statusBar().showMessage(text, 15000))
+        self.camera_restorer.start()
 
     def card_inserted(self, root: str, title: str) -> None:
         from .panels.settings_cameras import card_action
