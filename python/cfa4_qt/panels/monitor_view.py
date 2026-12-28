@@ -132,6 +132,7 @@ class MonitorView:
     display: str = "composite"
     safe_margins: bool = False
     st2046_safe: bool = False  # View ▸ ST 2046-1 Safe Areas: the 93 % action and 90 % title areas
+    rp2046_2: bool = False  # View ▸ RP 2046-2 Protected Aspect Ratios: the 4:3 centre-cut area and its 90 % area
     transparency_grid: bool = False  # a checkerboard behind the picture shows its transparency (upstream #3233)
     social_zone: str = ""  # View ▸ Social Safe Zones: a SOCIAL_ZONES id, "" = off
     show_transport: bool = True
@@ -281,6 +282,11 @@ def build_view_menu(menu: QMenu, monitor: Callable[[], Any]) -> list[QAction]:
     st2046.triggered.connect(lambda on: monitor().set_view(st2046_safe=bool(on)))
     menu.addAction(st2046)
     added.append(st2046)
+    rp20462 = QAction(tr("RP 2046-2 Protected Aspect Ratios"), menu, checkable=True)
+    rp20462.setObjectName("view.rp20462ProtectedAspect")
+    rp20462.triggered.connect(lambda on: monitor().set_view(rp2046_2=bool(on)))
+    menu.addAction(rp20462)
+    added.append(rp20462)
     # rulers and guides (egui's View menu); Snap in Program Monitor is the Program monitor's
     toggles: list[tuple[QAction, Callable[[MonitorView], bool]]] = []
     for cid, label, attr in (
@@ -327,6 +333,7 @@ def build_view_menu(menu: QMenu, monitor: Callable[[], Any]) -> list[QAction]:
         hq.setChecked(v.high_quality)
         safe.setChecked(v.safe_margins)
         st2046.setChecked(v.st2046_safe)
+        rp20462.setChecked(v.rp2046_2)
         for a, get in toggles:
             a.setChecked(get(v))
         has = bool(v.guides)

@@ -58,6 +58,7 @@ fn unused_media_is_advice_and_an_unknown_effect_is_damage() {
         enabled: true,
         params: Default::default(),
         masks: vec![],
+        paint: None,
         post_fader: false,
         essential: false,
         layer: None,

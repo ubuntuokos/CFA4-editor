@@ -909,6 +909,7 @@
 	Pinned Edges	Kiinnitetyt reunat
 	Point Text	Pisteteksti
 	Polygon Sides	Monikulmion sivut
+	Trim Path	Polun rajaus
 	Postroll	Jälkirulla
 	Preroll	Esirulla
 	Responsive Design - Position	Responsiivinen suunnittelu – sijainti
@@ -1359,6 +1360,7 @@
 	Show Event Indicator	Näytä tapahtumailmaisin
 	Show Home	Näytä aloitusnäkymä
 	Show Mask Tracker Preview	Näytä maskin seurannan esikatselu
+	Desktop notifications for long work and decisions	Työpöytäilmoitukset pitkistä töistä ja päätöksistä
 	Show Open Dialog	Näytä Avaa-valintaikkuna
 	Show Project Load Error Dialog	Näytä projektin latausvirheen valintaikkuna
 	Show Rich Tool Tips	Näytä laajat työkaluvihjeet
@@ -6702,6 +6704,12 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+	unknown	tuntematon
+	Free memory {free}, reserved {reserved}	Vapaa muisti {free}, varattu {reserved}
+	Processors reserved {reserved} of {budget}	Varattuja suorittimia {reserved}/{budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vapaa VRAM {free}, varattu {reserved}
+	Waiting for your decision	Odottaa päätöstäsi
+	External request: {who}	Ulkoinen pyyntö: {who}
 	Insert the selected words at the playhead	Lisää valitut sanat toistopään kohdalle
 	Overwrite with the selected words at the playhead	Korvaa toistopään kohdalta valituilla sanoilla
 	Show Source Transcript (Shift+Z)	Näytä lähteen litterointi (Shift+Z)
@@ -6723,6 +6731,10 @@ export.summary	Low	matala
 	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
 	Tracking {done}/{total}	Seurataan {done}/{total}
 	Plane applied	Taso käytetty
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Ytimen havaitsema
+	Kernel driver	Ytimen ajuri
+	Reported by the hardware, not measured.	Laitteiston ilmoittama, ei mitattu.
 	External source: {summary}	Ulkoinen lähde: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versio {revision}, {file}
 	{provider}, revision {revision}	{provider}, versio {revision}
@@ -6963,9 +6975,6 @@ export.summary	Low	matala
 	The levels must ascend.	Tasojen on oltava nousevassa järjestyksessä.
 	The monitoring LUT is no longer in the project.	Monitorointi-LUT ei ole enää projektissa.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Ytimen havaitsema
-	Kernel driver	Ytimen ajuri
-	Reported by the hardware, not measured.	Laitteiston ilmoittama, ei mitattu.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Salatun Interop-kompositio sisältää tekstitykset salaamattomina, koska Interop-tekstityksiä ei voi salata (ISDCF Doc 14)
 	Note on Picture	Huomautus kuvaan
 	Click or drag on the Program monitor	Napsauta tai vedä ohjelmamonitorissa
@@ -7031,3 +7040,40 @@ export.summary	Low	matala
 	Get Camera	Hae kamera
 	Set Camera	Aseta kamera
 	Delete Camera	Poista kamera
+	Stopped with the engine	Pysäytetty moottorin mukana
+	No finished tasks yet.	Valmiita tehtäviä ei vielä ole.
+	{n} unreadable records left out	{n} lukukelvotonta tietuetta jätetty pois
+	Low priority	Matala prioriteetti
+	High priority	Korkea prioriteetti
+	Move earlier in the queue	Siirrä jonossa aiemmaksi
+	Move later in the queue	Siirrä jonossa myöhemmäksi
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Kokeile kynää piirtämällä tähän.
+	Copy the report	Kopioi raportti
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Manuaalinen asennus. CFA4 ei suorita mitään näistä komennoista.
+	Install preview (not run)	Asennuksen esikatselu (ei suoriteta)
+	Undo preview (not run)	Peruutuksen esikatselu (ei suoriteta)
+	Humanoid profile	Humanoidiprofiili
+	Profile:	Profiili:
+	Technical animation check, not a medical or biomechanical assessment.	Animaation tekninen tarkistus, ei lääketieteellinen tai biomekaaninen arvio.
+	Facing:	Suunta eteen:
+	Left/right length difference (%):	Vasemman ja oikean pituusero (%):
+	Ignored bend (degrees):	Ohitettava taivutus (astetta):
+	Bone roles:	Luiden roolit:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Suojatut kuvasuhteet
+	Paint	Maalaus
+	Add Paint Stroke	Lisää siveltimenveto
+	Remove Paint Stroke	Poista siveltimenveto
+	Change Paint Stroke	Muuta siveltimenvetoa
+	Clear Paint Strokes	Tyhjennä siveltimenvedot
+	List Paint Strokes	Luettele siveltimenvedot
+	Camera controls…	Kameran säätimet…
+	Camera controls	Kameran säätimet
+	Reset to Defaults	Palauta oletusarvot
+	Restore when the camera is reconnected	Palauta, kun kamera yhdistetään uudelleen
+	This camera has no controls.	Tässä kamerassa ei ole säätimiä.
+	No camera found.	Kameraa ei löytynyt.
+	Remove the camera profile {name}?	Poistetaanko kameraprofiili {name}?
+	Some values were not applied:	Joitakin arvoja ei otettu käyttöön:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Järjestelmän ilmoittamat kamerat ja kaappauskortit sekä liitetyt kameran muistikortit. CFA4 ei tallenna täällä mitään.

@@ -1067,6 +1067,7 @@
 	Pinned Edges	Rögzített élek
 	Point Text	Pontszöveg
 	Polygon Sides	Sokszög oldalai
+	Trim Path	Útvonal vágása
 	Postroll	Utófutás
 	Preroll	Előfutás
 	Responsive Design - Position	Rugalmas kialakítás – pozíció
@@ -1563,6 +1564,7 @@
 	Show Event Indicator	Eseményjelző megjelenítése
 	Show Home	Kezdőlap megjelenítése
 	Show Mask Tracker Preview	Maszkkövetési előnézet megjelenítése
+	Desktop notifications for long work and decisions	Asztali értesítés a hosszú munkákról és döntésekről
 	Show Open Dialog	Megnyitási párbeszédablak megjelenítése
 	Show Project Load Error Dialog	Projektbetöltési hiba párbeszédablakának megjelenítése
 	Show Rich Tool Tips	Bővített elemleírások megjelenítése
@@ -6948,6 +6950,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	unknown	ismeretlen
+	Free memory {free}, reserved {reserved}	Szabad memória {free}, lefoglalva {reserved}
+	Processors reserved {reserved} of {budget}	Lefoglalt processzorok: {reserved} / {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: szabad VRAM {free}, lefoglalva {reserved}
+	Waiting for your decision	Döntésre vár
+	External request: {who}	Külső kérés: {who}
 	Insert the selected words at the playhead	A kijelölt szavak beillesztése a lejátszófejnél
 	Overwrite with the selected words at the playhead	Felülírás a kijelölt szavakkal a lejátszófejnél
 	Show Source Transcript (Shift+Z)	Forrásátirat megjelenítése (Shift+Z)
@@ -6969,6 +6977,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Track plane forward and apply	Sík követése előre és alkalmazás
 	Tracking {done}/{total}	Követés {done}/{total}
 	Plane applied	Sík alkalmazva
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	A kernel észlelte
+	Kernel driver	Kernelmeghajtó
+	Reported by the hardware, not measured.	A hardver jelzi, nincs megmérve.
 	External source: {summary}	Külső forrás: {summary}
 	{provider}, revision {revision}, {file}	{provider}, {revision}. revízió, {file}
 	{provider}, revision {revision}	{provider}, {revision}. revízió
@@ -7212,9 +7224,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The levels must ascend.	A küszöböknek növekvő sorrendben kell lenniük.
 	The monitoring LUT is no longer in the project.	A monitorozó LUT már nincs a projektben.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	A kernel észlelte
-	Kernel driver	Kernelmeghajtó
-	Reported by the hardware, not measured.	A hardver jelzi, nincs megmérve.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	A titkosított Interop kompozíció feliratai titkosítatlanok, mert az Interop feliratok nem titkosíthatók (ISDCF Doc 14)
 	Note on Picture	Megjegyzés a képre
 	Click or drag on the Program monitor	Kattints vagy húzz a Program monitoron
@@ -7273,6 +7282,21 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Labels:	Címkék:
 	Post-Export Command	Export utáni parancs
 	Set Post-Export Command	Export utáni parancs beállítása
+	HEVC 1080p Full HD	HEVC 1080p Full HD
+	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
+	AV1 1080p Full HD	AV1 1080p Full HD
+	AV1 2160p 4K Ultra HD	AV1 2160p 4K Ultra HD
+	iPhone and iPad 1080p HEVC	iPhone és iPad 1080p HEVC
+	Archive HEVC High Quality	Archív HEVC, magas minőség
+	Archive AV1 High Quality	Archív AV1, magas minőség
+	Archive	Archívum
+	H.265 (HEVC) 1920×1080, VBR 1 pass, 8 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080, VBR, 1 menet, 8 Mbps cél, AAC 320 kbps
+	H.265 (HEVC) 3840×2160, VBR 1 pass, 24 Mbps target, AAC 320 kbps	H.265 (HEVC) 3840×2160, VBR, 1 menet, 24 Mbps cél, AAC 320 kbps
+	AV1 1920×1080, VBR 1 pass, 6 Mbps target, AAC 320 kbps	AV1 1920×1080, VBR, 1 menet, 6 Mbps cél, AAC 320 kbps
+	AV1 3840×2160, VBR 1 pass, 18 Mbps target, AAC 320 kbps	AV1 3840×2160, VBR, 1 menet, 18 Mbps cél, AAC 320 kbps
+	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 MP4-ben Apple-eszközökhöz, VBR, 1 menet, 10 Mbps cél, AAC 320 kbps
+	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) a sorozat képméretén és képsebességén, állandó minőség (CRF 18), AAC 320 kbps
+	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 a sorozat képméretén és képsebességén, állandó minőség (CRF 24), AAC 320 kbps
 	ST 2046-1 Safe Areas	ST 2046-1 Biztonsági területek
 	Safe Area Preset:	Biztonsági terület előbeállítása:
 	3-D Camera	3D kamera
@@ -7282,3 +7306,40 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Get Camera	Kamera lekérése
 	Set Camera	Kamera beállítása
 	Delete Camera	Kamera törlése
+	Stopped with the engine	A motorral együtt leállt
+	No finished tasks yet.	Még nincs befejezett feladat.
+	{n} unreadable records left out	{n} olvashatatlan bejegyzés kimaradt
+	Low priority	Alacsony prioritás
+	High priority	Magas prioritás
+	Move earlier in the queue	Előbbre a sorban
+	Move later in the queue	Hátrébb a sorban
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	A kipróbáláshoz rajzoljon ide a tollal.
+	Copy the report	Jelentés másolása
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Kézi beállítás. A CFA4 ezen parancsok egyikét sem futtatja.
+	Install preview (not run)	Telepítési előnézet (nem fut le)
+	Undo preview (not run)	Visszavonási előnézet (nem fut le)
+	Humanoid profile	Humanoid profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Technikai animáció-ellenőrzés, nem orvosi vagy biomechanikai minősítés.
+	Facing:	Előre irány:
+	Left/right length difference (%):	Bal–jobb hosszeltérés (%):
+	Ignored bend (degrees):	Figyelmen kívül hagyott hajlás (fok):
+	Bone roles:	Csontszerepek:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Védett képarányok
+	Paint	Festés
+	Add Paint Stroke	Ecsetvonás hozzáadása
+	Remove Paint Stroke	Ecsetvonás eltávolítása
+	Change Paint Stroke	Ecsetvonás módosítása
+	Clear Paint Strokes	Ecsetvonások törlése
+	List Paint Strokes	Ecsetvonások listája
+	Camera controls…	Kameravezérlők…
+	Camera controls	Kameravezérlők
+	Reset to Defaults	Alapértékek visszaállítása
+	Restore when the camera is reconnected	Visszaállítás a kamera újracsatlakoztatásakor
+	This camera has no controls.	Ennek a kamerának nincsenek vezérlői.
+	No camera found.	Nem található kamera.
+	Remove the camera profile {name}?	Eltávolítja a(z) {name} kameraprofilt?
+	Some values were not applied:	Néhány értéket nem sikerült alkalmazni:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	A rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerás memóriakártyák. A CFA4 itt semmit sem rögzít.
