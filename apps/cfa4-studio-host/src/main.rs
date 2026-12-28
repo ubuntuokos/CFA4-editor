@@ -45,8 +45,7 @@ struct Args {
     create_ring: bool,
 }
 
-const USAGE: &str =
-    "usage: cfa4-studio-host --frames RING [--width W] [--height H] [--fps N/D] [--backend auto|libobs|software] [--libobs-dir DIR] [--generation N] [--test-create-ring]";
+const USAGE: &str = "usage: cfa4-studio-host --frames RING [--width W] [--height H] [--fps N/D] [--backend auto|libobs|software] [--libobs-dir DIR] [--generation N] [--test-create-ring]";
 
 fn parse_args(raw: &[String]) -> Result<Args, String> {
     let mut frames = None;
@@ -308,7 +307,6 @@ mod tests {
         s.split_whitespace().map(str::to_owned).collect()
     }
 
-    #[test]
     #[test]
     fn the_ring_is_created_only_on_request_and_never_replaced() {
         let dir = std::env::temp_dir().join(format!("cfa4-host-ring-{}", std::process::id()));
