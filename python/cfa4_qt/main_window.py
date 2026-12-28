@@ -76,7 +76,7 @@ from .panels.kdm_dialog import KdmDialog
 from .panels.live import LiveDialog
 from .panels.live_studio_workspace import StudioWorkspace
 from .panels.lumetri import LumetriColorPanel
-from .panels.media_browser import MediaBrowserPanel, dropped_files
+from .panels.media_browser import MediaBrowserPanel
 from .panels.media_dialogs import (
     CreateProxiesDialog,
     LinkMediaDialog,
@@ -290,11 +290,6 @@ SOURCE_STEPS: dict[str, int | str] = {
 # whether it is dirty: the frontend offers Save / Don't Save / Cancel first, as egui does
 REPLACES_PROJECT = frozenset({"file.open", "file.newProject", "file.openDemoProject", "file.recover"})
 STATE_TIMEOUT_MS = 3000
-
-
-def is_project_file(path: str) -> bool:
-    """A CFA4 project (opened, not imported)."""
-    return path.lower().endswith(".fcproj") and Path(path).is_file()
 
 
 def recovery_text(cand: dict[str, Any]) -> str:
@@ -529,7 +524,6 @@ class MainWindow(QMainWindow):
         self.events.attach(engine)
 
         self.setCentralWidget(self.monitor)
-        self.setAcceptDrops(True)
         self.home = HomePage(self)
         self.home.hide()
         self.home.command.connect(self._home_command)
@@ -3156,8 +3150,6 @@ class MainWindow(QMainWindow):
             return
         if cmd.id == "edit.selectAll" and self.effect_controls.select_all_keyframes():
             return
-        if cmd.id in ("edit.clear", "edit.rippleDelete") and not given and self.effect_controls.clear_selected():
-            return
         if cmd.id == "edit.copy" and self.effect_controls.copy_keyframes():
             return
         if cmd.id == "edit.paste":
@@ -3474,29 +3466,9 @@ class MainWindow(QMainWindow):
 
         self.engine.call("clipMixer.inspect", {"time": self.monitor.playhead}, on_reply=done, on_error=failed)
 
-    def open_dropped_project(self, paths: list[str]) -> bool:
-        """A project file among dropped files opens, as File ▸ Open would (unsaved changes asked
-        about first); the rest of the drop is not imported. False when there is none."""
-        project = next((p for p in paths if is_project_file(p)), None)
-        if project is None:
-            return False
-        # after the drop event: the unsaved-changes prompt must not run inside the drag
-        QTimer.singleShot(0, self, lambda: self.open_recent_project(project))
-        return True
-
-    def dragEnterEvent(self, e: Any) -> None:
-        if any(is_project_file(p) for p in dropped_files(e.mimeData())):
-            e.acceptProposedAction()
-
-    def dropEvent(self, e: Any) -> None:
-        if self.open_dropped_project(dropped_files(e.mimeData())):
-            e.acceptProposedAction()
-
     def sequence_from_files(self, paths: list[str]) -> None:
         """Files dropped on an empty Timeline (egui's): import them, then a sequence from the first
         new item with the rest following it back to back."""
-        if self.open_dropped_project(paths):
-            return
 
         def imported(result: Any, _b: bytes | None) -> None:
             items = [i for i in (result or {}).get("items") or [] if isinstance(i, int)]
@@ -3510,8 +3482,6 @@ class MainWindow(QMainWindow):
     def place_files(self, paths: list[str], time: int, track: Any) -> None:
         """Files dropped on the Timeline: import them (``mediaBrowser.import``), then place each
         new item there, one after the other."""
-        if self.open_dropped_project(paths):
-            return
 
         def imported(result: Any, _b: bytes | None) -> None:
             items = [i for i in (result or {}).get("items") or [] if isinstance(i, int)]

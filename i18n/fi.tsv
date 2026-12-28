@@ -7048,21 +7048,6 @@ export.summary	Low	matala
 	Manual setup. CFA4 runs none of these commands.	Manuaalinen asennus. CFA4 ei suorita mitään näistä komennoista.
 	Install preview (not run)	Asennuksen esikatselu (ei suoriteta)
 	Undo preview (not run)	Peruutuksen esikatselu (ei suoriteta)
-	Ticked attributes are removed.	Valitut määritteet poistetaan.
-	Three-Way Color Corrector	Kolmitievärikorjain
-	Tonal Range	Sävyalue
-	Shadow Hue	Varjot: Sävy
-	Shadow Balance	Varjot: Tasapaino
-	Shadow Level	Varjot: Taso
-	Shadow Softness	Varjot: Pehmeys
-	Midtone Hue	Keskisävyt: Sävy
-	Midtone Balance	Keskisävyt: Tasapaino
-	Midtone Level	Keskisävyt: Taso
-	Highlight Hue	Kohokohdat: Sävy
-	Highlight Balance	Kohokohdat: Tasapaino
-	Highlight Level	Kohokohdat: Taso
-	Highlight Softness	Kohokohdat: Pehmeys
-	Maintain Audio Pitch	Säilytä äänenkorkeus
 	Humanoid profile	Humanoidiprofiili
 	Profile:	Profiili:
 	Technical animation check, not a medical or biomechanical assessment.	Animaation tekninen tarkistus, ei lääketieteellinen tai biomekaaninen arvio.

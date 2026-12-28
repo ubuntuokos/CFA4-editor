@@ -7046,21 +7046,6 @@ export.summary	Low	nízká
 	Manual setup. CFA4 runs none of these commands.	Ruční nastavení. CFA4 žádný z těchto příkazů nespouští.
 	Install preview (not run)	Náhled instalace (nespuštěno)
 	Undo preview (not run)	Náhled odinstalace (nespuštěno)
-	Ticked attributes are removed.	Zaškrtnuté atributy se odstraní.
-	Three-Way Color Corrector	Třícestná korekce barev
-	Tonal Range	Tónový rozsah
-	Shadow Hue	Stíny: Odstín
-	Shadow Balance	Stíny: Vyvážení
-	Shadow Level	Stíny: Úroveň
-	Shadow Softness	Stíny: Měkkost
-	Midtone Hue	Střední tóny: Odstín
-	Midtone Balance	Střední tóny: Vyvážení
-	Midtone Level	Střední tóny: Úroveň
-	Highlight Hue	Světla: Odstín
-	Highlight Balance	Světla: Vyvážení
-	Highlight Level	Světla: Úroveň
-	Highlight Softness	Světla: Měkkost
-	Maintain Audio Pitch	Zachovat výšku tónu
 	Humanoid profile	Humanoidní profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Technická kontrola animace, nikoli lékařské ani biomechanické posouzení.
