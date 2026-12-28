@@ -256,7 +256,7 @@ graph LR
 | `cfa4-engine/dcp_export.rs` | `cfa4-export` | `DcpAspect`, `DcpStereo`, `dcp_export_rate`, `export_range` |
 | `cfa4-engine/dcp_export.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/dcp_export.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/dcp_import.rs` | `cfa4-project` | `BinId` |
+| `cfa4-engine/dcp_import.rs` | `cfa4-project` | `BinId`, `MediaRef` |
 | `cfa4-engine/dcp_import.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/dcp_repair.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/dcp_validation.rs` | `cfa4-export` | `Report` |
