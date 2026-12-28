@@ -14,7 +14,7 @@ check the preview, then **Build** (a new video) or **Update** (one the sequence 
   "captions": true,
   "scenes": [
     {"id": "hello", "narration": "Meet CFA4. [cue name] It edits video.",
-     "template": "lower-third-slab", "values": {"name": "CFA4"},
+     "template": "builtin:lower-third-slab", "values": {"name": "CFA4"},
      "reveal": [{"layer": "Name", "cue": "name"}], "tailSeconds": 0.5}
   ]
 }
