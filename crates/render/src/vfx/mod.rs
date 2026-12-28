@@ -47,6 +47,7 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
+pub use subspace_warp::camera_fallback;
 pub use temporal::{
     FaceFinder, StabilizerPath, analysis_progress, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path,
 };
@@ -130,7 +131,8 @@ impl FxEnv for ItemEnv<'_> {
         let src = crate::source_size(self.project, self.item.item).unwrap_or((1, 1));
         let cx = FxCtx {
             t: self.item.effect_time_at(t2),
-            px_scale: img.w as f32 / src.0.max(1) as f32,
+            px_scale: (img.w as f32 / src.0.max(1) as f32).min(crate::MAX_EFFECT_PX_SCALE),
+            mask_scale: img.w as f32 / src.0.max(1) as f32,
             seconds: (t2 - self.item.start).seconds(),
             timecode: self.tc,
             clip_name: &self.item.name,

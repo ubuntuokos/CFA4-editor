@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, tr
+from ..design import scale
 
 GITHUB = "https://github.com/CFA4-video-editor/CinemaFundArchitecture4"
 ISSUES = "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/issues"
@@ -71,25 +72,25 @@ class HomePage(QScrollArea):
         body = QWidget(self)
         body.setObjectName("import.body")
         lay = QVBoxLayout(body)
-        lay.setContentsMargins(24, 16, 24, 24)
-        lay.setSpacing(8)
+        lay.setContentsMargins(scale.px(24), scale.px(16), scale.px(24), scale.px(24))
+        lay.setSpacing(scale.px(8))
         lay.addWidget(_heading(tr("Import"), 18, body))
         sub = QLabel(tr("Add media to your project. Drop files anywhere in the window, or choose a source below."), body)
         sub.setEnabled(False)  # the theme's dim text
         sub.setWordWrap(True)
         lay.addWidget(sub)
         cards = QGridLayout()
-        cards.setSpacing(16)
+        cards.setSpacing(scale.px(16))
         self.cards: dict[str, QToolButton] = {}
         for i, (title, cmd, subtitle, icon) in enumerate(CARDS):
             b = QToolButton(body)
             b.setObjectName(f"import.{cmd}")
             b.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
             b.setIcon(self.style().standardIcon(icon))
-            b.setIconSize(QSize(48, 48))
+            b.setIconSize(QSize(scale.px(48), scale.px(48)))
             b.setText(f"{tr(title)}\n{tr(subtitle)}")
             b.setToolTip(tr(subtitle))
-            b.setMinimumSize(220, 130)
+            b.setMinimumSize(scale.px(220), scale.px(130))
             b.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             # egui's card: a filled rounded box, lighter under the pointer
             b.setStyleSheet("QToolButton { background: palette(button); border: none; border-radius: 8px; padding: 12px; }"
@@ -110,7 +111,7 @@ class HomePage(QScrollArea):
         lay.addSpacing(16)
         lay.addWidget(_heading(tr("CFA4 project links"), 12, body))
         links = QHBoxLayout()
-        links.setSpacing(12)
+        links.setSpacing(scale.px(12))
         self.links: dict[str, QPushButton] = {}
         for i, (lid, label, url) in enumerate(LINKS):
             link = QPushButton(tr(label), body)

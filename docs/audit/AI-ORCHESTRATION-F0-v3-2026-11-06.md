@@ -163,7 +163,7 @@ A döntéseket a FINAL 1.2 kiegészítés rögzíti (7a).
 
 A tulajdonos mind az öt javaslatot elfogadta: D-C1, D-C2, D-C3 és D-C4 a 7. pont szerint, a D-C5-öt
 pedig úgy, hogy az R3-pontok a referenciagépen futnak. A döntéseket a
-[FINAL 1.2 kiegészítés](../development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)
+[FINAL 1.2 kiegészítés](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)
 rögzíti.
 
 ## 8. Biztonság, költség, visszaállítás

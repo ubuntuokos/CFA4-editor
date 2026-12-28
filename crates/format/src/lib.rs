@@ -57,7 +57,12 @@
 //! - **v22** (CFA4-THREEJS-PLAN-001 G2): scene core on `Project::scene3d` (cameras, lights, nodes,
 //!   Tick keyframes, viewport, stable UUIDs next to `u64` asset ids). The step fills missing asset
 //!   UUIDs; older builds would drop the new fields when saving.
-//! - **v23** (CFA4-VFX-001 VFX-2): VFX node graphs (`Project::vfx_graphs`, editing data only, no
+//! - **v23** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 PS-2): a marker's shot reference
+//!   (`Marker::shot_ref`). No-op step; older builds would drop it when saving.
+//! - **v24** (CFA4-CAMERA-INTELLIGENCE-001 F1): Camera Core (`Project::camera`). No-op step; older
+//!   files have no `camera` section and open with an empty default. Older builds would drop the
+//!   camera data when saving.
+//! - **v25** (CFA4-VFX-001 VFX-2): VFX node graphs (`Project::vfx_graphs`, editing data only, no
 //!   evaluator). No-op step; older builds would drop them when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
@@ -74,6 +79,11 @@ pub use atomic::{atomic_write, atomic_write_new};
 /// The `format` tag written in every envelope.
 pub const FORMAT_ID: &str = "cfa4.project";
 
+/// Largest project file this build will read (256 MiB, matching the rest of the family). A
+/// `.fcproj` is JSON and is read whole, so a larger file would commit several times its size in
+/// memory before any validation (audit: CFA4 F1).
+pub const MAX_PROJECT_BYTES: u64 = 256 << 20;
+
 /// A migration upgrades a whole document from schema `n` to `n + 1`.
 pub type Migration = fn(Value) -> Result<Value, String>;
 
@@ -81,7 +91,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -218,6 +228,9 @@ fn probe_version(p: &Probe) -> Result<u32, FormatError> {
 
 /// Read a project file (any supported schema).
 pub fn decode(bytes: &[u8]) -> Result<Loaded, FormatError> {
+    if bytes.len() as u64 > MAX_PROJECT_BYTES {
+        return Err(FormatError::Corrupt(format!("project file is {} bytes, over the {MAX_PROJECT_BYTES} byte limit", bytes.len())));
+    }
     let probe: Probe = serde_json::from_slice(bytes)
         .map_err(|e| if e.is_syntax() || e.is_eof() { FormatError::Corrupt(e.to_string()) } else { FormatError::NotAProject(e.to_string()) })?;
     let found = probe_version(&probe)?;
@@ -475,14 +488,24 @@ fn v20_to_v21(mut doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
-/// v22 → v23: VFX node graphs (`Project::vfx_graphs`, CFA4-VFX-001 VFX-2). Nothing to convert:
+/// v24 → v25: VFX node graphs (`Project::vfx_graphs`, CFA4-VFX-001 VFX-2). Nothing to convert:
 /// older files have none.
-fn v22_to_v23(doc: Value) -> Result<Value, String> {
+fn v24_to_v25(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
 /// v21 → v22: G2 scene core. Gives every 3D asset without a UUID a stable one derived from its
 /// `u64` id so a v19/v21 project keeps the same identifiers after save and reopen.
+fn v22_to_v23(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+/// v23 → v24: Camera Core (`Project::camera`, CFA4-CAMERA-INTELLIGENCE-001 F1). Nothing to convert:
+/// older files have none.
+fn v23_to_v24(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
         return Ok(doc);
@@ -542,7 +565,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 23);
+        assert_eq!(SCHEMA_VERSION, 25);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -555,7 +578,7 @@ mod tests {
             "project": {"caption_tracks": [{"id": 1, "captions": [cue(1, 0, "Hello"), cue(2, 200, "<i>Bye</i>")]}]},
         });
         let migrated = migrate_with(MIGRATIONS, old.clone(), 20).unwrap();
-        assert_eq!(migrated["schema_version"], 23);
+        assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
         let cues = migrated["project"]["caption_tracks"][0]["captions"].as_array().unwrap();
         let mut seen = std::collections::HashSet::new();
         for (c, orig) in cues.iter().zip(old["project"]["caption_tracks"][0]["captions"].as_array().unwrap()) {
@@ -617,6 +640,29 @@ mod tests {
         assert!(v20_to_v21(v).is_err());
     }
 
+    /// A v23 file without a `camera` key migrates to v24 and opens with an empty camera section.
+    #[test]
+    fn v23_project_without_camera_migrates_to_v24() {
+        let p = Project::new("No cameras yet");
+        let mut v: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
+        v["schema_version"] = Value::from(23);
+        if let Some(obj) = v["project"].as_object_mut() {
+            obj.remove("camera");
+        }
+        let bytes = serde_json::to_vec(&v).unwrap();
+        let loaded = decode(&bytes).unwrap();
+        assert_eq!(loaded.schema_version, 23);
+        assert!(loaded.migrated());
+        assert!(loaded.project.camera.is_empty());
+        let saved: Value = serde_json::from_slice(&encode(&loaded.project, false)).unwrap();
+        assert_eq!(saved["schema_version"], SCHEMA_VERSION);
+        assert!(saved["project"].get("camera").is_none(), "empty camera section is omitted");
+        let migrated = migrate_with(MIGRATIONS, v, 23).unwrap();
+        assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
+        let again = v23_to_v24(migrated.clone()).unwrap();
+        assert_eq!(again["project"], migrated["project"]);
+    }
+
     #[test]
     fn damaged_sequence_settings_are_rejected_before_rendering() {
         let mut p = Project::new("Invalid sequence");
@@ -665,6 +711,15 @@ mod tests {
         }
     }
 
+    /// A LUT saved by a build without metadata opens, and saving it adds no fields.
+    #[test]
+    fn a_lut_without_metadata_opens_and_stays_as_it_was() {
+        let old = r#"{"id":"lut1","name":"Look","source_path":null,"format":"cube","text":""}"#;
+        let lut: cfa4_project::ProjectLut = serde_json::from_str(old).unwrap();
+        assert_eq!((&lut.input_space, &lut.output_space, &lut.kind), (&None, &None, &None));
+        assert_eq!(serde_json::to_string(&lut).unwrap(), old);
+    }
+
     #[test]
     fn oversized_embedded_luts_are_dropped_on_load() {
         let mut p = Project::new("LUT limit");
@@ -674,6 +729,9 @@ mod tests {
             source_path: None,
             format: "cube".into(),
             text: "#".repeat(cfa4_project::MAX_LUT_TEXT_BYTES + 1).into(),
+            input_space: None,
+            output_space: None,
+            kind: None,
         });
         let loaded = decode(&encode(&p, false)).unwrap();
         assert!(loaded.project.luts.is_empty());

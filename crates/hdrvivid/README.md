@@ -58,3 +58,29 @@ static metadata), wrong identifiers, truncation, a zero marker bit, values that 
 random in-range metadata in both framings, and hostile random bytes into every parser (no panic). `tests/embed.rs`: SEI NAL round trips in all three codecs, other T.35 providers left alone, AVS scanning, `cuvv`, descriptor strings. `tests/oracle.rs`: an HEVC stream (ffmpeg + libx265) with our SEI NAL; `ffprobe -show_frames` must read the same statistics, flags and counts (skips when ffmpeg / libx265 are missing; CI uses the `CFA--ffmpeg` build). Locally FFmpeg 6.1.1 passed.
 
 `tests/tonemap.rs` (H3b): PQ anchor values, the base curve and its derivative against a numeric derivative, process 0 mapping `max_lum` to the display maximum, the three `max_lum` cases, adjustments 1 (clamp) and 2 (blend), the branch choice, the linear bands, adjustment 0 (skip and apply), the cubic closed form against an independent linear system (points, end slopes, smooth join), degenerate intervals, process 0, 1 and 2 cases, and `proptest` runs with hostile parameters (no panic, no NaN).
+
+## H3c: assembling the curve (`build_tone_curve`)
+
+`build_tone_curve` assembles the base curve, the linear segment and up to two cubic intervals into a
+`ToneCurve` (formulas 76-79). The text of 9.3.1 does not say outright which transmitted spline feeds
+which interval, so the choice is recorded here (open point, to confirm against the standard's
+test vectors when available):
+
+* interval 1: the first transmitted spline when its `3Spline_TH_mode` is 0 (process 1), else the
+  default processes (process 0);
+* interval 2: the spline of mode 1, 2 or 3 (process 2), the second transmitted one or the single one
+  (the standard copies its mode to interval 2);
+* a second spline of mode 0, or more than two splines, give no curve (`None`);
+* a spline that lies below the end of interval 1 is skipped.
+
+## H3c: pixel application (`apply`)
+
+`tone_map_pixel` applies a `ToneCurve` to a PQ-coded RGB pixel (9.4 formulas 79-81, 9.5 formulas
+82-90, 9.6 identity) and returns linear light. Reading choices, to confirm against the standard's
+test vectors:
+
+* formula 86 prints the matrix on `f[i]`, but the text above it converts `f_TM_PQ`; the tone mapped
+  pixel is used (otherwise the correction could not act on the mapped signal);
+* `C1` is the upper six bits of `color_saturation_gain[1]` over 128 and `M = 2^(gain[1] & 3)`;
+* `B` is clamped to 0.8..1.0 as the text states for its range, `S_ca` to 0.0..1.0;
+* the SDR branch (section 10) and the HLG branch (section 11) are not implemented yet.

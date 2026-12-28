@@ -5,21 +5,24 @@
 //! A GOP-boundary cut is lossless: the video frames of whole GOPs and the audio frames of the
 //! span (AC-3, E-AC-3, DTS, TrueHD, AAC, FLAC, PCM, at their source offset) are copied into a new
 //! Matroska / WebM file, or through the cross-container copy into an MP4 / MOV file (the output
-//! name decides). Boundary re-encoding is not available for Matroska sources: a frame-accurate
-//! plan that needs it is reported by `export.plan` (`boundaryReencode.ready` false) and refused by
-//! `export.start`.
+//! name decides). A frame-accurate cut of an H.264 or HEVC source into Matroska re-encodes its
+//! boundary pictures (R2-08): `export.plan` reports `boundaryReencode.ready`, `export.start` needs
+//! `"confirm": true`. Every other frame-accurate plan is reported as not ready and refused.
 //! Media time 0 of a Matroska source is its first presented picture; `in` / `out` count from it
 //! with a file path too, and the access points report both their stream `time` and `mediaTime`.
 
 use std::io::Cursor;
 
 use cfa4_export::audio_copy::AudioDrop;
+use cfa4_export::boundary_reencode::{h264_stream_format, hevc_stream_format};
+use cfa4_export::boundary_reencode_mkv::{check_mkv_boundary_reencode, execute_mkv_boundary_reencode, plan_mkv_reencode_audio};
 use cfa4_export::mkv_source::{MkvVideo, container, index_mkv_video};
 use cfa4_export::smart_cut::SmartCutError;
 use cfa4_export::smart_cut_cross::{execute_mkv_to_mp4, mp4_video_output, verify_mkv_to_mp4};
 use cfa4_export::smart_cut_mkv::{MkvAudio, MkvCopySource, execute_mkv_copy, mkv_cut_interval, plan_mkv_audio, verify_mkv_copy};
+use cfa4_isobmff::CodecConfig;
 use cfa4_matroska::{ByteSource, MkvFile};
-use cfa4_smart_edit::capabilities::{Container, Registry};
+use cfa4_smart_edit::capabilities::{Container, Registry, StreamFormat};
 use cfa4_smart_edit::copy_planner::{SmartCutPlan, SmartCutRequest, plan_smart_cut};
 use cfa4_smart_edit::media_index::{MediaIndex, SourceFingerprint, StreamIndex};
 use cfa4_smart_edit::timestamp::MediaTime;
@@ -28,7 +31,7 @@ use serde_json::{Value, json};
 
 use crate::clip_ops::SourceView;
 use crate::commands::{bad, bool_p, str_p};
-use crate::smart_cut::{CutSource, POLICY, guarantee_p, mode_p, range_p, source_p, summary, ticks};
+use crate::smart_cut::{CutSource, POLICY, encoding_p, guarantee_p, mode_p, range_p, source_p, summary, ticks};
 use crate::{EngineError, Result, Session};
 
 /// The host's random-access reader as a Matroska byte source.
@@ -95,6 +98,14 @@ impl Source {
         }
         let (num, den) = (stream.timebase.den, best.1.saturating_mul(stream.timebase.num));
         if best.1 > 0 && num > 0 && den > 0 { FrameRate { num, den } } else { FrameRate::FPS_25 }
+    }
+    /// Profile, chroma format and bit depth, for the boundary re-encode decision.
+    fn format(&self) -> Option<StreamFormat> {
+        match &self.video.config {
+            CodecConfig::Avc(avc) => h264_stream_format(avc),
+            CodecConfig::Hevc(hvcc) => hevc_stream_format(hvcc),
+            _ => None,
+        }
     }
     fn copy_source(&self) -> MkvCopySource<'_, dyn ByteSource> {
         MkvCopySource { file: &self.file, bytes: &*self.bytes, video: &self.video }
@@ -204,7 +215,7 @@ fn plan_of(s: &Session, p: &Value, cmd: &str) -> Result<(Source, SmartCutPlan, C
         guarantee: guarantee_p(p, cmd)?,
         source_container: src.container(),
         output_container: output,
-        format: None,
+        format: src.format(),
     };
     let plan = plan_smart_cut(&Registry::native(), &src.index, &request, POLICY).map_err(|e| bad(cmd, e.to_string()))?;
     Ok((src, plan, output))
@@ -231,20 +242,38 @@ fn audio_json(a: &MkvAudio) -> Value {
     })
 }
 
-const NO_REENCODE: &str = "boundary pictures of a Matroska source cannot be re-encoded in this release; cut on a GOP boundary (\"mode\": \"gop-boundary\")";
+const NO_REENCODE: &str = "boundary pictures of this source cannot be re-encoded into this output; cut on a GOP boundary (\"mode\": \"gop-boundary\"), or write an .mkv file from an H.264 or HEVC source";
+
+/// Why the boundary pictures of `plan` cannot be re-encoded (none: they can).
+fn reencode_problem(src: &Source, plan: &SmartCutPlan, output: Container, p: &Value, cmd: &str) -> Result<Option<String>> {
+    if output != Container::Matroska {
+        return Ok(Some(NO_REENCODE.into()));
+    }
+    let stream = src.stream().ok_or_else(|| EngineError::Other(format!("{}: no stream was indexed", src.path)))?;
+    let encoding = encoding_p(p, cmd)?;
+    Ok(check_mkv_boundary_reencode(&plan.plan, stream, &src.copy_source(), &encoding).err().map(|e| e.to_string()))
+}
 
 pub(crate) fn plan(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "export.plan";
     let (src, plan, output) = plan_of(s, p, cmd)?;
-    let audio = match audio_of(&src, &plan, output, bool_p(p, "audio").unwrap_or(true)) {
-        Ok(a) => audio_json(&a),
-        Err(e) => json!({"tracks": [], "dropped": [], "problem": e.to_string()}),
+    let reencodes = plan.plan.requires_confirmation();
+    let want = bool_p(p, "audio").unwrap_or(true);
+    let audio = if reencodes {
+        match src.copy_source() {
+            source if want && output == Container::Matroska => plan_mkv_reencode_audio(&plan.plan, &source).map(|a| audio_json(&a)),
+            _ => Ok(audio_json(&MkvAudio::default())),
+        }
+    } else {
+        audio_of(&src, &plan, output, want).map(|a| audio_json(&a))
     };
+    let audio = audio.unwrap_or_else(|e| json!({"tracks": [], "dropped": [], "problem": e.to_string()}));
     let summary = summary(&plan);
-    if !plan.plan.requires_confirmation() {
+    if !reencodes {
         return Ok(json!({"plan": plan, "summary": summary, "audio": audio}));
     }
-    Ok(json!({"plan": plan, "summary": summary, "audio": audio, "boundaryReencode": {"ready": false, "problem": NO_REENCODE}}))
+    let problem = reencode_problem(&src, &plan, output, p, cmd)?;
+    Ok(json!({"plan": plan, "summary": summary, "audio": audio, "boundaryReencode": {"ready": problem.is_none(), "problem": problem}}))
 }
 
 pub(crate) fn start(s: &mut Session, p: &Value) -> Result<Value> {
@@ -256,7 +285,7 @@ pub(crate) fn start(s: &mut Session, p: &Value) -> Result<Value> {
     }
     crate::smart_cut_ranges::check_overwrite(s, &output, p, cmd)?;
     if plan.plan.requires_confirmation() {
-        return Err(bad(cmd, NO_REENCODE));
+        return start_reencode(s, p, &src, &plan, container, &output);
     }
     if !plan.executable {
         return Err(EngineError::Other(format!("Smart Cut cannot run: {}", plan.blockers.join("; "))));
@@ -279,6 +308,37 @@ pub(crate) fn start(s: &mut Session, p: &Value) -> Result<Value> {
     let mut audio = audio_json(&audio);
     audio["verified"] = json!(true);
     Ok(json!({"output": output, "bytes": bytes.len(), "report": report, "verified": true, "summary": summary(&plan), "audio": audio}))
+}
+
+/// `export.start` of a frame-accurate cut: the boundary pictures are re-encoded (R2-08).
+fn start_reencode(s: &mut Session, p: &Value, src: &Source, plan: &SmartCutPlan, container: Container, output: &str) -> Result<Value> {
+    let cmd = "export.start";
+    if !bool_p(p, "confirm").unwrap_or(false) {
+        return Err(bad(
+            cmd,
+            format!(
+                "the plan re-encodes {} frames at its boundaries; run it with \"confirm\": true, or use \"mode\": \"gop-boundary\" to copy without re-encoding",
+                plan.plan.reencoded_frames()
+            ),
+        ));
+    }
+    if let Some(problem) = reencode_problem(src, plan, container, p, cmd)? {
+        return Err(bad(cmd, problem));
+    }
+    if !plan.executable {
+        return Err(EngineError::Other(format!("Smart Cut cannot run: {}", plan.blockers.join("; "))));
+    }
+    let stream = src.stream().ok_or_else(|| EngineError::Other(format!("{}: no stream was indexed", src.path)))?;
+    let source = src.copy_source();
+    let other = |e: SmartCutError| EngineError::Other(e.to_string());
+    let encoding = encoding_p(p, cmd)?;
+    let audio = if bool_p(p, "audio").unwrap_or(true) { plan_mkv_reencode_audio(&plan.plan, &source).map_err(other)? } else { MkvAudio::default() };
+    let (bytes, report) = execute_mkv_boundary_reencode(&plan.plan, stream, &source, &audio, &encoding).map_err(other)?;
+    s.services.write_file(output, &bytes).map_err(|e| EngineError::Other(format!("{output}: {e}")))?;
+    let mut audio = audio_json(&audio);
+    audio["verified"] = json!(true);
+    let report = serde_json::to_value(&report).map_err(|e| EngineError::Other(e.to_string()))?;
+    Ok(json!({"output": output, "bytes": bytes.len(), "report": report, "verified": true, "summary": summary(plan), "audio": audio}))
 }
 
 /// The source of a timeline Smart Render (R2-06b): an MP4 / MOV as it is; a Matroska file's H.264

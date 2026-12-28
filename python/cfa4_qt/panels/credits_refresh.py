@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, tr
+from ..design import scale
 
 KINDS = {"added": N_("Added"), "removed": N_("Removed"), "changed": N_("Changed")}
 MAX_CELL_TEXT = 200
@@ -192,7 +193,7 @@ class CreditsRefreshDialog(QDialog):
             box.setProperty("changeId", c.get("id"))
             holder = QWidget(self.changes)
             hl = QHBoxLayout(holder)
-            hl.setContentsMargins(6, 0, 6, 0)
+            hl.setContentsMargins(scale.px(6), 0, scale.px(6), 0)
             hl.addWidget(box)
             self.changes.setCellWidget(row, 0, holder)
             kind = c.get("kind")

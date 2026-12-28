@@ -16,6 +16,7 @@ pytest.importorskip("PySide6")
 from PySide6 import QtCore, QtWidgets  # noqa: E402
 
 from cfa4_qt.panels.scene3d_panel import Scene3dPanel, open_scene3d  # noqa: E402
+from cfa4_qt.panels.scene3d_validate import Scene3dValidateDialog  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -155,3 +156,30 @@ def test_export_needs_the_report_for_the_same_settings(app: Any, win: FakeWindow
     dlg.run_export()
     assert win.engine.calls[-1][1]["accept"] is True
     assert "/o/ship.stl" in dlg.status.text()
+
+
+def test_validate_shows_skeleton_and_findings_and_saves_the_report_unchanged(app: Any, tmp_path: Any) -> None:
+    text = '{\n  "profile": "technical"\n}\n'
+
+    class Engine(FakeEngine):
+        def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+            self.calls.append((command, params or {}))
+            rules = [
+                {"id": "skin.weight-sum", "status": "FAIL", "findings": [{"element": "Body, vertex 0", "reason": "bad"}]},
+                {"id": "animation.time", "status": "NOT_VERIFIABLE", "findings": []},
+            ]
+            joints = [{"node": 1, "name": "hip", "parent": None}, {"node": 2, "name": "knee", "parent": 1}]
+            on_reply({"report": {"rules": rules}, "reportText": text, "joints": joints, "changed": False}, None)
+            return 1
+
+    engine = Engine()
+    dlg = Scene3dValidateDialog(engine, 5)
+    dlg.run()
+    assert engine.calls == [("scene3d.validate", {"id": 5})]
+    state = dlg.ui_state()
+    assert state["skeleton"] == [["hip"]]
+    assert [r[0] for r in state["rules"]] == ["skin.weight-sum", "animation.time"]
+    target = tmp_path / "report.json"
+    dlg.save(str(target))
+    assert target.read_bytes() == text.encode()
+    dlg.close()

@@ -92,6 +92,16 @@ and `cfa4-cli mcp --bridge 127.0.0.1:9876` (the `cfa4` server in `.mcp.json`) dr
 MCP as it drives egui's: commands, the document, the `ui_*` tools, `ui_screenshot`, `render_preview`
 (the Program monitor) and long exports (`test_real_engine_mcp_bridge_drives_the_qt_window`).
 
+## Monitor assist views
+
+Program and Reference monitor (and so the full-screen Program monitor): the wrench menu's (the
+Reference Monitor's button) **Monitor Assist** offers a monitoring LUT (built-in or the project's),
+**False Color** with its legend, **Zebra Stripes** (upper and lower level), the **Gamut and Clipping
+Warning** and **Assist Levels…**. SDR sequences are measured in IRE of the monitor's signal, HDR
+sequences in cd/m². They are view parameters of `frame.render` (`assist`, `cfa4_render::assist`):
+nothing is stored in the project, and export, render previews, proxies and scopes never see them.
+The gamut warning needs the linear picture, so that frame is composited on the CPU.
+
 ## Architecture
 
 ```text
@@ -152,7 +162,7 @@ line longer than 4 MiB is skipped with an error reply.
 | `scopes.image` | `{kind, time?, waveformType?, paradeType?, colorSpace?, brightness?, scale?, clamp?, rows?}` | `{kind, w, h, format: "rgba8premultiplied", lo, hi, nits, colorSpace, parades, nitsTicks?, extent?, skinToneDeg?, targets?, hls?}` + `w·h·4` bytes: one Lumetri scope's trace image of the active sequence's frame; the GUI draws the graticule |
 | `mediaBrowser.inspect` | `{path?, probe?}` | `{dir, canBack, canForward, canUp, selection, favorite, fileTypes, view, columns, importAsImageSequence, hoverScrub, thumbnailSize, recent, createFolderForImportedProjects, allowDuplicateMedia, ingest, fileTypeChoices, extensions, allColumns, entries: [{name, path, isDir, kind, numbered, inProject, cells}], pending, error?}`: the Media Browser; `cells` are the list columns' texts, probing at most `probe` (8) new files per call (`pending` are left) |
 | `mediaBrowser.thumbnail` | `{path, fraction?, width?}` | `{w, h, format: "rgba8", path, time}` + RGBA8: a file's thumbnail `fraction` (0.3) into it, in the project or not |
-| `lumetri.inspect` | `{clip?, time?}` | `{clip, name, hdr, effect, enabled, mediaTime, start, end, params: {id: {type, value, label, animated, …}}, luts: {input, look}}`: the Lumetri Color panel; `clip: null` without a selected video clip, `effect: null` without a Lumetri effect; floats carry `min`/`max`/`softMin`/`softMax`/`decimals`/`default`, curves their points and the drawn `line` (128 y values) |
+| `lumetri.inspect` | `{clip?, time?}` | `{clip, name, hdr, effect, enabled, mediaTime, start, end, params: {id: {type, value, label, animated, …}}, luts: {input, look, spaces, folder: [{path, name}], scanning}, warnings: [{slot, code, lutSpace, signalSpace}]}`: the Lumetri Color panel; `warnings` (`space_mismatch`, `double_log`) are notes on a LUT whose known input space does not fit the signal it receives, and never change the picture; `clip: null` without a selected video clip, `effect: null` without a Lumetri effect; floats carry `min`/`max`/`softMin`/`softMax`/`decimals`/`default`, curves their points and the drawn `line` (128 y values) |
 | `text.inspect` | `{time?}` | `{sequence, graphics: [{clip, layer, start, timecode, track, name, text, at}], graphicSelection: {clips, layers}, captionFormats, speech}`: the Text panel's Graphics tab (every text layer of the sequence, by start, track, layer; `at` is the time its text is read and set at), the caption formats and whether speech-to-text is available |
 | `graphics.inspect` | `{time?}` | `{clip, name, labelColor, layers: [{layer, effectIndex, kind, name, enabled}], layer, kind, effectIndex, params: {id: {value, animatable, animated}}, pin, time: {intro, outro}, roll, rollModes, shapes, fillKinds, strokes, template}`: Essential Graphics ▸ Edit for the selected graphic clip (`clip: null` without one); the selected layer's properties at the playhead as `graphics.set` takes them (colours `#rrggbb`, points `[x, y]`, choices as indices), durations in sequence frames |
 | `tts.previewAudio` | `{sampleRate?, channels?}` | `{seconds, sampleRate, channels, frames}` + little-endian f32 frames: the last `tts.preview` (Text to Speech ▸ Preview, Hear this voice) resampled for the output device, every channel the same |
@@ -193,6 +203,13 @@ playhead. A click goes to the range. A note follows its clip when the clip moves
 once the range plays differently. Notes are not markers: they are not saved with the project,
 not exported and not undo steps. Agents use the same commands (`tack.add`, `tack.list`,
 `tack.remove`).
+
+*Note on Picture* (CFA4-OPENFILM-CAPABILITY-ADAPTATION-001, OF-4) then a click or a drag on the
+Program monitor gives the note its place: `tack.add` `point` `[x, y]` or `rect`
+`[x, y, width, height]` in sequence frame pixels. The note belongs to the frame at the playhead and
+records the clip and graphic layer (`uid`) under the point, or under the middle of the rectangle.
+`tack.list` returns it as `spot`; the monitor draws it while the playhead is in the note's range.
+The hit test uses a layer's content box and the clip's Motion, not its effects or transparency.
 
 ## Known Qt issues
 
@@ -284,3 +301,12 @@ other check, with their reason when they are `NOT_RUN` (no FFmpeg in the build, 
 Settings ▸ Media Backends); there is no window code for them. Playing the export at
 a flagged time code needs a preview that does not import the file into the project; it is not
 there yet. `test_real_engine_quality_check_through_the_export_window` covers the round trip.
+
+**Quality check profiles** (plan `MEDIA-QC-2026-10-27` chapter 9). The Quality Check window and the Export panel (under "Check quality after export")
+have a profile picker: the built-in profiles first, your own below, with a one-line summary of the one chosen; the Export panel sends the chosen id as `"qc"`.
+**Profile…** opens the editor (`python/cfa4_qt/panels/qc_profiles.py`), which reads the profile with `qc.profiles.get` and saves with `qc.profiles.save`: tabs
+for General, Container and video, Audio, Loudness, Tolerance and Checks, every bound editable, the decimal comma accepted in the Hungarian UI, and all invalid
+fields marked at once with nothing sent. A built-in profile opens as a copy named `my-<id>` ("Save as My Profile"); your own keeps its id, saving raises its version,
+**Delete** removes it, **Discard Changes** reloads it. Your own profiles are the files in `$XDG_CONFIG_HOME/cfa4/qc-profiles/`. The picker and the editor
+only send engine commands (`qc.profiles.list|get|validate|save|delete`), so everything is also available from the CLI (`cfa4-cli qc profiles ...`). Every
+text is translated in all 32 full catalogs (`i18n/required/CFA4-MEDIA-QC.keys`). Tests: `python/tests/test_qt_qc_profiles.py`.

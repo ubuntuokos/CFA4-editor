@@ -22,6 +22,7 @@ from ..design import content_panels as CP
 from ..design import content
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 MODES = (
     ("full", N_("Full Render")),
@@ -112,7 +113,7 @@ class PlanBar(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("export.smart.bar")
-        self.setMinimumHeight(14)
+        self.setMinimumHeight(scale.px(14))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.segments: list[tuple[str, int, list[str]]] = []
 

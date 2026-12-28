@@ -19,8 +19,12 @@ from PySide6.QtGui import QColor, QConicalGradient, QFont, QMouseEvent, QPainter
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QDialog,
+    QDialogButtonBox,
     QFileDialog,
+    QFormLayout,
     QFrame,
+    QGridLayout,
     QHBoxLayout,
     QInputDialog,
     QLabel,
@@ -136,7 +140,7 @@ class Slider(QWidget):
         self.label = label
         self.gradient = gradient
         self.setObjectName(f"lumetri.param.{pid}")
-        self.setFixedHeight(26)
+        self.setFixedHeight(scale.px(26))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.info: dict[str, Any] = {}
         self.value = 0.0
@@ -144,11 +148,11 @@ class Slider(QWidget):
         self.spin = HotSpin(self)
         self.spin.setObjectName(f"lumetri.param.{pid}.value")
         self.spin.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.spin.setFixedWidth(VALUE_W - 4)
+        self.spin.setFixedWidth(scale.px(VALUE_W) - scale.px(4))
         # a typed value applies at once; a scrub is sent like a drag of the track (one undo step)
         self.spin.edited.connect(self._edited)
         row = QHBoxLayout(self)
-        row.setContentsMargins(0, 3, 0, 3)
+        row.setContentsMargins(0, scale.px(3), 0, scale.px(3))
         row.addStretch(1)
         row.addWidget(self.spin)
 
@@ -182,7 +186,7 @@ class Slider(QWidget):
 
     def track(self) -> QRectF:
         mid = self.height() / 2
-        return QRectF(LABEL_W, mid - 1, max(10.0, self.width() - LABEL_W - VALUE_W), 2)
+        return QRectF(scale.px(LABEL_W), mid - 1, max(10.0, self.width() - scale.px(LABEL_W) - scale.px(VALUE_W)), 2)
 
     def knob_x(self) -> float:
         lo, hi = self.soft()
@@ -194,7 +198,7 @@ class Slider(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setPen(t.c("text_dim"))
-        p.drawText(QRectF(4, 0, LABEL_W - 8, self.height()), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.label)
+        p.drawText(QRectF(scale.px(4), 0, scale.px(LABEL_W) - scale.px(8), self.height()), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.label)
         tr_ = self.track()
         if self.gradient:
             n = 24
@@ -257,7 +261,7 @@ class ChannelButton(QToolButton):
         super().__init__(parent)
         self.color = color
         self.setCheckable(True)
-        self.setFixedSize(18, 18)
+        self.setFixedSize(scale.px(18), scale.px(18))
 
     def paintEvent(self, _e: QPaintEvent) -> None:
         p = QPainter(self)
@@ -289,7 +293,7 @@ class CurveEditor(QWidget):
         self.line: list[float] = []
         self.dragging: int | None = None
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.setMinimumWidth(80)
+        self.setMinimumWidth(scale.px(80))
 
     def set_curve(self, pid: str, color: QColor, info: dict[str, Any]) -> None:
         if pid != self.pid:
@@ -411,7 +415,7 @@ class ColorWheel(QWidget):
         self.offset = [0.0, 0.0]
         self.lightness = 0.0
         self.drag: str | None = None
-        self.setMinimumSize(60, 60)
+        self.setMinimumSize(scale.px(60), scale.px(60))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
     def set_values(self, offset: Any, lightness: Any) -> None:
@@ -512,7 +516,7 @@ class SectionHeader(QWidget):
         super().__init__(parent)
         self.title = title
         self.setObjectName(f"lumetri.section.{title}")
-        self.setFixedHeight(40)
+        self.setFixedHeight(scale.px(40))
         self.expanded = False
         self.on = True
 
@@ -557,6 +561,8 @@ class SectionHeader(QWidget):
 
 class LumetriColorPanel(QWidget):
     command = Signal(str, dict)
+    cdl_import = Signal(str, object)  # file, clip (64-bit safe): the main window asks which correction when needed
+    refresh_wanted = Signal()  # the user LUT folder is still being read
     eyedropper_armed = Signal(object)  # the White Balance Selector's target (effects.eyedropper) or None
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -576,10 +582,12 @@ class LumetriColorPanel(QWidget):
         self._send_timer = QTimer(self, singleShot=True, interval=SEND_DELAY_MS)
         self._send_timer.timeout.connect(self.flush)
         self._last_send = QElapsedTimer()
+        self._folder_timer = QTimer(self, singleShot=True, interval=500)
+        self._folder_timer.timeout.connect(self.refresh_wanted)
 
         self.header = QWidget(self)
         hl = QHBoxLayout(self.header)
-        hl.setContentsMargins(12, 6, 12, 2)
+        hl.setContentsMargins(scale.px(12), scale.px(6), scale.px(12), scale.px(2))
         self.title = QLabel(self.header)
         self.title.setObjectName("lumetri.title")
         self.title.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
@@ -591,6 +599,22 @@ class LumetriColorPanel(QWidget):
         self.fx.clicked.connect(self._toggle_fx)
         hl.addWidget(self.title, 1)
         hl.addWidget(self.fx)
+        self.grade_row = QWidget(self)
+        gl = QGridLayout(self.grade_row)
+        gl.setContentsMargins(12, 0, 12, 4)
+        grade_buttons = (
+            ("saveGrade", N_("Save Grade as LUT…"), self._save_grade),
+            ("hald", N_("Identity HaldCLUT…"), self._export_hald),
+            ("cdlImport", N_("Import CDL…"), self._import_cdl),
+            ("cdlExport", N_("Export CDL…"), self._export_cdl),
+        )
+        for n, (name, label, slot) in enumerate(grade_buttons):
+            button = QPushButton(tr(label), self.grade_row)
+            button.setObjectName(f"lumetri.{name}")
+            button.clicked.connect(lambda _c=False, f=slot: f())
+            gl.addWidget(button, n // 2, n % 2)
+            if name == "saveGrade":
+                button.setToolTip(tr("Save the clip's color effects as a .cube or .clf LUT"))
         self.placeholder = QLabel(tr("(no clip selected)"), self)
         self.placeholder.setObjectName("lumetri.placeholder")
         self.placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -599,27 +623,30 @@ class LumetriColorPanel(QWidget):
         self.add_button.clicked.connect(self._add)
         self.body = QWidget(self)
         self.body_layout = QVBoxLayout(self.body)
-        self.body_layout.setContentsMargins(12, 0, 12, 20)
-        self.body_layout.setSpacing(2)
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setWidget(self.body)
+        self.body_layout.setContentsMargins(scale.px(12), 0, scale.px(12), scale.px(20))
+        self.body_layout.setSpacing(scale.px(2))
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setWidget(self.body)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.header)
+        layout.addWidget(self.grade_row)
         layout.addWidget(self.placeholder, 1)
         add_row = QHBoxLayout()
-        add_row.setContentsMargins(12, 8, 12, 8)
+        add_row.setContentsMargins(scale.px(12), scale.px(8), scale.px(12), scale.px(8))
         add_row.addWidget(self.add_button)
         add_row.addStretch(1)
         layout.addLayout(add_row)
-        layout.addWidget(self.scroll, 1)
+        layout.addWidget(self.scroll_area, 1)
         self.sliders: dict[str, Slider] = {}
         self.headers: dict[str, SectionHeader] = {}
         self.bodies: dict[str, QWidget] = {}
         self.combos: dict[str, QComboBox] = {}
+        self.lut_warnings: dict[str, QLabel] = {}
+        self.lut_spaces: list[dict[str, Any]] = []
         self.export_buttons: dict[str, QToolButton] = {}
         self.profile_buttons: dict[str, QToolButton] = {}
         self.curves: list[CurveEditor] = []
@@ -645,7 +672,7 @@ class LumetriColorPanel(QWidget):
         box = QWidget(self.body)
         box.setObjectName(f"lumetri.body.{title}")
         v = QVBoxLayout(box)
-        v.setContentsMargins(0, 0, 0, 6)
+        v.setContentsMargins(0, 0, 0, scale.px(6))
         v.setSpacing(0)
         self.body_layout.addWidget(head)
         self.body_layout.addWidget(box)
@@ -659,7 +686,7 @@ class LumetriColorPanel(QWidget):
         font.setBold(True)
         font.setPixelSize(scale.font_px(12))
         label.setFont(font)
-        label.setContentsMargins(4, 4, 0, 0)
+        label.setContentsMargins(scale.px(4), scale.px(4), 0, 0)
         if name:
             label.setObjectName(name)
         if v is not None:
@@ -677,9 +704,9 @@ class LumetriColorPanel(QWidget):
     def _combo(self, v: QVBoxLayout, key: str, label: str) -> QComboBox:
         row = QWidget()
         h = QHBoxLayout(row)
-        h.setContentsMargins(4, 2, 0, 2)
+        h.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr(label))
-        text.setFixedWidth(LABEL_W - 4)
+        text.setFixedWidth(scale.px(LABEL_W) - scale.px(4))
         text.setEnabled(False)
         combo = QComboBox(row)
         combo.setObjectName(f"lumetri.{key}")
@@ -702,11 +729,20 @@ class LumetriColorPanel(QWidget):
             check.clicked.connect(lambda _c=False: self._check_clf_profile())
             h.addWidget(check)
             self.profile_buttons[key] = check
-            h.addSpacing(max(0, VALUE_W - 18 - export.sizeHint().width() - check.sizeHint().width()))
+            h.addSpacing(max(0, scale.px(VALUE_W) - scale.px(18) - export.sizeHint().width() - check.sizeHint().width()))
         else:
-            h.addSpacing(VALUE_W - 18)
+            h.addSpacing(scale.px(VALUE_W) - scale.px(18))
         v.addWidget(row)
         self.combos[key] = combo
+        if key in LUT_KEYS:
+            warning = QLabel(self.body)
+            warning.setObjectName(f"lumetri.{key}.warning")
+            warning.setWordWrap(True)
+            warning.setTextFormat(Qt.TextFormat.PlainText)
+            warning.setContentsMargins(4, 0, 4, 2)
+            warning.setVisible(False)
+            v.addWidget(warning)
+            self.lut_warnings[key] = warning
         return combo
 
     def _build(self) -> None:
@@ -760,7 +796,7 @@ class LumetriColorPanel(QWidget):
         v = self._section("Curves")
         self._sub(v, N_("RGB Curves"))
         row = QHBoxLayout()
-        row.setContentsMargins(0, 2, 0, 2)
+        row.setContentsMargins(0, scale.px(2), 0, scale.px(2))
         for i, (pid, color) in enumerate(CHANNELS):
             b = ChannelButton(color)
             b.setObjectName(f"lumetri.channel.{pid}")
@@ -786,7 +822,7 @@ class LumetriColorPanel(QWidget):
         # Color Wheels & Match
         v = self._section("Color Wheels & Match")
         row = QHBoxLayout()
-        row.setSpacing(8)
+        row.setSpacing(scale.px(8))
         for pid, lid, label in WHEELS:
             col = QVBoxLayout()
             text = QLabel(tr(label))
@@ -807,13 +843,13 @@ class LumetriColorPanel(QWidget):
         self.compare.clicked.connect(self._toggle_compare)
         v.addWidget(self.compare, 0, Qt.AlignmentFlag.AlignLeft)
         ref_row = QHBoxLayout()
-        ref_row.setContentsMargins(4, 2, 0, 2)
+        ref_row.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr("Reference"))
-        text.setFixedWidth(LABEL_W - 4)
+        text.setFixedWidth(scale.px(LABEL_W) - scale.px(4))
         text.setEnabled(False)
         self.reference = QLineEdit("00:00:00:00")
         self.reference.setObjectName("lumetri.match.reference")
-        self.reference.setFixedWidth(96)
+        self.reference.setFixedWidth(scale.px(96))
         ref_row.addWidget(text)
         ref_row.addWidget(self.reference)
         ref_row.addStretch(1)
@@ -887,8 +923,9 @@ class LumetriColorPanel(QWidget):
         has_fx = has_clip and self.effect is not None
         self.placeholder.setVisible(not has_clip)
         self.header.setVisible(has_clip)
+        self.grade_row.setVisible(has_clip)
         self.add_button.setVisible(has_clip and not has_fx)
-        self.scroll.setVisible(has_fx)
+        self.scroll_area.setVisible(has_fx)
         self.fx.setVisible(has_fx)
         self.title.setText(fmt("Master · {name}", name=str(data.get("name") or "")) if has_clip else "")
         if not has_fx:
@@ -907,8 +944,17 @@ class LumetriColorPanel(QWidget):
             if not combo.view().isVisible():
                 combo.setCurrentIndex(max(0, min(combo.count() - 1, int(finite((self.params.get(key) or {}).get("value"))))))
         luts = data.get("luts") if isinstance(data.get("luts"), dict) else {}
+        folder = [
+            {"ref": f"file:{e.get('path')}", "name": e.get("name")}
+            for e in luts.get("folder") or []
+            if isinstance(e, dict) and e.get("path")
+        ]
         for key, menu in (("input_lut", "input"), ("look_lut", "look")):
-            self._fill_lut(key, [e for e in luts.get(menu) or [] if isinstance(e, dict)])
+            self._fill_lut(key, [e for e in luts.get(menu) or [] if isinstance(e, dict)] + folder)
+        if luts.get("scanning"):
+            self._folder_timer.start()
+        self.lut_spaces = [s for s in luts.get("spaces") or [] if isinstance(s, dict)]
+        self._show_lut_warnings(data.get("warnings"))
         pid, color = CHANNELS[self.channel]
         self.rgb_curve.set_curve(pid, color, self.params.get(pid) or {})
         for c in self.curves[1:]:
@@ -919,6 +965,25 @@ class LumetriColorPanel(QWidget):
             head = self.headers[title]
             head.on = bool((self.params.get(param) or {}).get("value", param != "hsl_on"))
             head.update()
+
+    def _show_lut_warnings(self, warnings: Any) -> None:
+        """The engine's notes on questionable LUT pairings, under the LUT they concern."""
+        texts: dict[str, list[str]] = {}
+        for w in warnings if isinstance(warnings, list) else []:
+            if not isinstance(w, dict):
+                continue
+            lut, signal = str(w.get("lutSpace") or ""), str(w.get("signalSpace") or "")
+            if w.get("code") == "double_log":
+                text = fmt("Double log conversion: the clip is already decoded from {space}.", space=signal)
+            elif w.get("code") == "space_mismatch":
+                text = fmt("The LUT expects {lut}, but the clip signal is {signal}.", lut=lut, signal=signal)
+            else:
+                continue
+            texts.setdefault(str(w.get("slot") or ""), []).append(text)
+        for key, label in self.lut_warnings.items():
+            lines = texts.get(key, [])
+            label.setText("\n".join(f"⚠ {line}" for line in lines))
+            label.setVisible(bool(lines))
 
     def _fill_lut(self, key: str, entries: list[dict[str, Any]]) -> None:
         combo = self.combos[key]
@@ -1003,14 +1068,50 @@ class LumetriColorPanel(QWidget):
         if self.clip_id is None:
             return
         if ref == "__browse__":
-            path, _f = QFileDialog.getOpenFileName(self, tr("LUT"), "", "LUT (*.cube *.3dl *.clf)")
-            if path:
-                self.send(cmd, {"clip": self.clip_id, "path": path})
+            path, _f = QFileDialog.getOpenFileName(self, tr("LUT"), "", "LUT (*.cube *.3dl *.clf *.png)")
+            clip = self.clip_id
+            info = self._ask_lut_info() if path else None
+            if info is not None:
+                self.send(cmd, {"clip": clip, "path": path, **info})
             else:
                 self.set_state(self.data)
             return
+        if isinstance(ref, str) and ref.startswith("file:"):
+            self.send(cmd, {"clip": self.clip_id, "path": ref.removeprefix("file:")})
+            return
         if isinstance(ref, str) and ref != str((self.params.get(key) or {}).get("value") or ""):
             self.send(cmd, {"clip": self.clip_id, "lut": ref})
+
+    def _ask_lut_info(self) -> dict[str, str] | None:
+        """What the user knows about the LUT being imported: the ``lut.import`` metadata, with
+        what stays Unknown left out. None when the import is cancelled."""
+        dialog = QDialog(self)
+        dialog.setObjectName("lumetri.lutInfo")
+        dialog.setWindowTitle(tr("LUT Information"))
+        form = QFormLayout(dialog)
+        spaces = [(str(s.get("label") or s.get("id")), str(s.get("id"))) for s in self.lut_spaces if s.get("id")]
+        rows = (
+            ("inputSpace", tr("Input Color Space"), spaces),
+            ("outputSpace", tr("Output Color Space"), spaces),
+            ("kind", tr("LUT Type"), [(tr("Technical"), "technical"), (tr("Creative"), "creative")]),
+        )
+        combos: dict[str, QComboBox] = {}
+        for key, label, choices in rows:
+            combo = QComboBox(dialog)
+            combo.setObjectName(f"lumetri.lutInfo.{key}")
+            combo.addItem(tr("Unknown"), "")
+            for name, value in choices:
+                combo.addItem(name, value)
+            form.addRow(label, combo)
+            combos[key] = combo
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, dialog)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        form.addRow(buttons)
+        ok = dialog.exec() == QDialog.DialogCode.Accepted
+        info = {k: str(c.currentData()) for k, c in combos.items() if c.currentData()} if ok else None
+        dialog.deleteLater()
+        return info
 
     def _lut_ref(self, key: str) -> str | None:
         """The ``lib:`` / ``builtin:`` reference the LUT combo shows, or None for None/Browse…."""
@@ -1044,6 +1145,60 @@ class LumetriColorPanel(QWidget):
         else:
             path = f"{path}.{fmt}"
         self.send("lut.export", {"lut": ref, "path": path, "format": fmt})
+
+    def _save_path(self, title: str, filters: dict[str, str]) -> str:
+        """Asks for a file to write; a name without one of the extensions gets the chosen filter's."""
+        path, chosen = QFileDialog.getSaveFileName(self, title, "", ";;".join(filters))
+        if not path:
+            return ""
+        ext = path.rsplit(".", 1)[-1].lower() if "." in path.rsplit("/", 1)[-1] else ""
+        return path if ext in filters.values() else f"{path}.{filters.get(chosen) or next(iter(filters.values()))}"
+
+    def _save_grade(self) -> None:
+        """``lut.bakeGrade``: the clip's per-pixel colour effects as a LUT file."""
+        clip = self.clip_id
+        if clip is None:
+            return
+        self.flush()
+        filters = {f"{tr('Cube LUT')} (*.cube)": "cube", f"{tr('Common LUT Format')} (*.clf)": "clf"}
+        path = self._save_path(tr("Save Grade as LUT…"), filters)
+        if not path:
+            return
+        size, ok = QInputDialog.getItem(self, tr("Save Grade as LUT…"), tr("LUT size"), ["33", "65"], 0, False)
+        if not ok:
+            return
+        params: dict[str, Any] = {"clip": clip, "path": path, "size": int(size)}
+        if self.playhead is not None:
+            params["time"] = self.playhead
+        self.send("lut.bakeGrade", params)
+
+    def _export_hald(self) -> None:
+        """``lut.exportHald``: the identity picture to grade in another program."""
+        path = self._save_path(tr("Identity HaldCLUT…"), {"PNG (*.png)": "png"})
+        if path:
+            self.send("lut.exportHald", {"path": path})
+
+    def _import_cdl(self) -> None:
+        clip = self.clip_id
+        if clip is None:
+            return
+        path, _f = QFileDialog.getOpenFileName(self, tr("Import CDL…"), "", "ASC CDL (*.cc *.ccc *.cdl)")
+        if path:
+            self.flush()
+            self.cdl_import.emit(path, clip)
+
+    def _export_cdl(self) -> None:
+        clip = self.clip_id
+        if clip is None:
+            return
+        filters = {"ASC CDL (*.cc)": "cc", "ASC CCC (*.ccc)": "ccc", "ASC CDL list (*.cdl)": "cdl"}
+        path = self._save_path(tr("Export CDL…"), filters)
+        if not path:
+            return
+        params: dict[str, Any] = {"clip": clip, "path": path}
+        if self.playhead is not None:
+            params["time"] = self.playhead
+        self.send("cdl.export", params)
 
     def _check_clf_profile(self) -> None:
         """``lut.checkProfile``: asks for a CLF file and a profile (or the one the file declares); the
@@ -1091,7 +1246,7 @@ class LumetriColorPanel(QWidget):
         if not (self.params.get(pid) or {}).get("animated"):
             return None
         start, end, ph = self.data.get("start"), self.data.get("end"), self.playhead
-        if not all(isinstance(v, int) for v in (start, end, ph)):
+        if not (isinstance(start, int) and isinstance(end, int) and isinstance(ph, int)):
             return None
         return max(start, min(ph, max(start, end - 1)))
 

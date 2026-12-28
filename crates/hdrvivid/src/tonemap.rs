@@ -6,8 +6,8 @@
 //! written from the standard's text and formulas only (clean room); the open points of the
 //! text are listed in this crate's README.
 //!
-//! The orchestration (which parameter set feeds which interval, the pixel application) is not
-//! here; this module holds the building blocks.
+//! `build_tone_curve` assembles them into one `ToneCurve` (which parameter set feeds which interval);
+//! the pixel application is in the module that applies the curve to frames.
 
 use crate::{BaseParams, Body, Spline, ToneParams};
 
@@ -545,4 +545,101 @@ pub fn cubic_process2(base: &BaseCurve, sp: &Spline, inp: &Interval2Input) -> Op
         }
     };
     solve_cubic(th, [va1, va2, va3], gd1, fin(gd3))
+}
+
+/// The complete tone mapping curve of one parameter set (sections 9.2, 9.3 and the model of 9.4):
+/// linear segment, cubic spline interval 1, an optional interval 2 above the base curve, and the base
+/// curve everywhere else. It maps the PQ-coded maxRGB of a sample to its tone-mapped value.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ToneCurve {
+    pub base: BaseCurve,
+    pub linear: LinearSegment,
+    /// `(interval, 3Spline_TH_mode)`: interval 1 (`n = 1`) and, when present, interval 2.
+    pub intervals: Vec<(CubicInterval, u8)>,
+    /// The frame's `max_lum` (PQ domain).
+    pub max_lum: f64,
+}
+
+impl ToneCurve {
+    /// Formula 77 below `TH3[0]`, formula 78 inside an interval, formula 76 above an interval of mode 1
+    /// or 2, formula 79 everywhere else. Total: never a panic or a NaN.
+    pub fn eval(&self, l: f64) -> f64 {
+        let l = fin(l);
+        if l <= self.linear.th3 {
+            return fin(self.linear.eval(l));
+        }
+        for (iv, mode) in &self.intervals {
+            if l > iv.th[0] && l < iv.th[2] {
+                return iv.eval(l);
+            }
+            if matches!(mode, 1 | 2) && l >= iv.th[2] {
+                let (mb, base) = (self.slope_at_end(iv), iv.eval(iv.th[2]));
+                return fin(mb * (l - iv.th[2]) + base);
+            }
+        }
+        fin(self.base.eval(l))
+    }
+
+    /// `MB_H` of formula 76: the slope of the second cubic at `TH3[n]`.
+    fn slope_at_end(&self, iv: &CubicInterval) -> f64 {
+        let h = iv.th[2] - iv.th[1];
+        fin(3.0 * iv.d[1] * h * h + 2.0 * iv.c[1] * h + iv.b[1])
+    }
+}
+
+/// Builds the tone mapping curve of the parameter set `tp` of `body` for the display `ctx` (sections
+/// 9.2 and 9.3.1), or `None` for a reserved value, a degenerate interval or SDR parameters
+/// (`targeted_system_display_maximum_luminance_pq` 2080, section 10).
+///
+/// How the transmitted splines map to the two intervals (section 9.3.1; the standard's text is not
+/// explicit about every case, the choices are in this crate's README):
+/// * interval 1 comes from the first transmitted spline when its mode is 0 (processes 1), from the
+///   default processes (0) when there is none or its mode is not 0;
+/// * interval 2 comes from the spline of mode 1, 2 or 3 (process 2): the second transmitted one, or
+///   the single one when only one is transmitted (the standard copies its mode to interval 2);
+/// * a second spline of mode 0 is not defined by the text, so such a set gives `None`.
+pub fn build_tone_curve(body: &Body, tp: &ToneParams, ctx: &DisplayContext, p: &Presets) -> Option<ToneCurve> {
+    if tp.is_sdr() {
+        return None;
+    }
+    let (base0, max_lum) = derive_base_curve(body, tp, ctx, p)?;
+    let stats = MaxrgbStats::from_body(body);
+    let curve_mode = body.tone_mapping.is_some();
+    let base_flag = curve_mode && tp.base.is_some();
+    let delta_mode = tp.base.as_ref().map_or(0, |b| b.delta_mode);
+    let splines: &[Spline] = match (curve_mode, tp.splines.as_deref()) {
+        (true, Some(s)) if (1..=2).contains(&s.len()) => s,
+        (true, Some(_)) => return None,
+        _ => &[],
+    };
+    let first = splines.first();
+    let stream_first = first.filter(|s| s.th_mode == 0);
+    let seg0 = match stream_first {
+        Some(sp) => linear_process1(sp)?,
+        None => linear_process0(stats.avg, p),
+    };
+    let (linear, base1) = linear_adjust0(&seg0, &base0, base_flag, delta_mode, max_lum, ctx, p);
+    let (cubic1, base2) = match stream_first {
+        Some(sp) => cubic_process1(&linear, &base1, sp, delta_mode)?,
+        None => (cubic_process0(&linear, &base1, p)?, base1),
+    };
+    let mut intervals = vec![(cubic1, stream_first.map_or(0, |s| s.th_mode))];
+    let second = match splines {
+        [only] if only.th_mode != 0 => Some(only),
+        [_, s1] if s1.th_mode != 0 => Some(s1),
+        [_, _] => return None,
+        _ => None,
+    };
+    if let Some(sp) = second {
+        let inp = Interval2Input {
+            th3_below: cubic1.th[2],
+            max_display_pq: ctx.max_display_pq,
+            targeted: Body::pq(tp.targeted_system_display_maximum_luminance_pq),
+            delta_mode,
+        };
+        if let Some(c2) = cubic_process2(&base2, sp, &inp) {
+            intervals.push((c2, sp.th_mode));
+        }
+    }
+    Some(ToneCurve { base: base2, linear, intervals, max_lum })
 }

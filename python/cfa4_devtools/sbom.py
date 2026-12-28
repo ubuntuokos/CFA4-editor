@@ -30,7 +30,7 @@ from typing import Any
 from urllib.parse import quote
 
 SPEC_VERSION = "1.6"
-ROOTS = ("cfa4", "cfa4-cli")
+ROOTS = ("cfa4-cli",)
 CRATES_IO = "registry+https://github.com/rust-lang/crates.io-index"
 # A fixed namespace, so the same content always gets the same serial number.
 SERIAL_NAMESPACE = uuid.UUID("6f6b0f5e-2b8e-4c0e-9a51-3c1f4d7e2a10")

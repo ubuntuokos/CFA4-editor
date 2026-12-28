@@ -18,6 +18,7 @@ Automation ids (egui's):
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import Qt
@@ -45,6 +46,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 MATCH = [
     ("fileName", N_("File Name")),
@@ -188,7 +190,7 @@ class LinkMediaDialog(_Dialog):
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.verticalHeader().hide()
         self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        self.table.setMaximumHeight(200)
+        self.table.setMaximumHeight(scale.px(200))
         self.table.currentCellChanged.connect(lambda r, _c, _pr, _pc: self._pick_row(r))
         self.lay.addWidget(self.table)
         match = QHBoxLayout()
@@ -232,13 +234,13 @@ class LinkMediaDialog(_Dialog):
         left.addWidget(self.none)
         self.list = QListWidget(self)
         self.list.setObjectName("linkMedia.candidates")
-        self.list.setMaximumHeight(108)
+        self.list.setMaximumHeight(scale.px(108))
         self.list.currentRowChanged.connect(lambda _r: self._show_candidate())
         left.addWidget(self.list)
         found.addLayout(left, 1)
         self.preview = QLabel(tr("Preview"), self)
         self.preview.setObjectName("linkMedia.preview")
-        self.preview.setFixedSize(192, 108)
+        self.preview.setFixedSize(scale.px(192), scale.px(108))
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.preview.setStyleSheet(f"background: {CP.PREVIEW_PLACEHOLDER_BG}; color: {CP.GREY_LABEL_FALLBACK};")
         found.addWidget(self.preview)
@@ -394,7 +396,15 @@ class LinkMediaDialog(_Dialog):
         self._set_rows({"missing": self.rows})
 
     def offline_all(self) -> None:
-        self.run("media.offlineAll", {}, lambda _r: (self.changed(), self.accept()), lambda m: (self.say(m), self.reject()))
+        def done(_r: Any) -> None:
+            self.changed()
+            self.accept()
+
+        def failed(m: str) -> None:
+            self.say(m)
+            self.reject()
+
+        self.run("media.offlineAll", {}, done, failed)
 
     def reject(self) -> None:
         # Escape / the title bar's close: the rest stays offline (egui's Cancel)
@@ -428,7 +438,11 @@ class MakeOfflineDialog(_Dialog):
         self.lay.addLayout(row)
 
     def ok(self) -> None:
-        self.run("media.makeOffline", {"deleteFiles": self.delete.isChecked()}, lambda _r: (self.changed(), self.accept()))
+        def done(_r: Any) -> None:
+            self.changed()
+            self.accept()
+
+        self.run("media.makeOffline", {"deleteFiles": self.delete.isChecked()}, done)
 
 
 class CreateProxiesDialog(_Dialog):
@@ -446,7 +460,7 @@ class CreateProxiesDialog(_Dialog):
         self.destination = QLineEdit(self)
         self.destination.setObjectName("proxies.destination")
         self.destination.setPlaceholderText(tr("Next to the original media, in a Proxies folder"))
-        self.destination.setMinimumWidth(320)
+        self.destination.setMinimumWidth(scale.px(320))
         row.addWidget(self.destination, 1)
         row.addWidget(self.button("proxies.browse", N_("Browse…"), lambda: self.browse_folder(self.destination)))
         self.lay.addLayout(row)
@@ -476,9 +490,16 @@ class CreateProxiesDialog(_Dialog):
             b = QRadioButton(_str(p.get("label")) or p["id"], self)
             b.setObjectName(f"proxies.preset.{p['id']}")
             b.setChecked(p["id"] == self.preset)
-            b.toggled.connect(lambda on, pid=p["id"]: on and setattr(self, "preset", pid))
+            b.toggled.connect(self._preset_toggler(p["id"]))
             self.group.addButton(b)
             self.presets.addWidget(b)
+
+    def _preset_toggler(self, pid: str) -> Callable[[bool], None]:
+        def toggled(on: bool) -> None:
+            if on:
+                self.preset = pid
+
+        return toggled
 
     def ok(self) -> None:
         dest = self.destination.text().strip()
@@ -503,12 +524,12 @@ class ProjectManagerDialog(_Dialog):
         self.heading(N_("Sequences"))
         self.seqs: dict[int, QCheckBox] = {}
         for sid, name in sequences:
-            b = QCheckBox(name, self)
-            b.setObjectName(f"pm.seq.{sid}")
-            b.setChecked(sid in chosen)
-            b.toggled.connect(lambda _on: self._changed())
-            self.lay.addWidget(b)
-            self.seqs[sid] = b
+            seq_box = QCheckBox(name, self)
+            seq_box.setObjectName(f"pm.seq.{sid}")
+            seq_box.setChecked(sid in chosen)
+            seq_box.toggled.connect(lambda _on: self._changed())
+            self.lay.addWidget(seq_box)
+            self.seqs[sid] = seq_box
         self.heading(N_("Resulting Project"))
         group = QButtonGroup(self)
         self.modes: dict[str, QRadioButton] = {}
@@ -516,13 +537,13 @@ class ProjectManagerDialog(_Dialog):
             b = QRadioButton(tr(label), self)
             b.setObjectName(f"pm.mode.{key}")
             b.setChecked(key == self.mode)
-            b.toggled.connect(lambda on, k=key: on and self._set_mode(k))
+            b.toggled.connect(self._mode_toggler(key))
             group.addButton(b)
             self.lay.addWidget(b)
             self.modes[key] = b
         self.preset_box = QWidget(self)
         self.preset_lay = QVBoxLayout(self.preset_box)
-        self.preset_lay.setContentsMargins(20, 0, 0, 0)
+        self.preset_lay.setContentsMargins(scale.px(20), 0, 0, 0)
         self.preset_group = QButtonGroup(self)
         self.lay.addWidget(self.preset_box)
         self.heading(N_("Options"))
@@ -554,7 +575,7 @@ class ProjectManagerDialog(_Dialog):
         row = QHBoxLayout()
         self.destination = QLineEdit(destination, self)
         self.destination.setObjectName("pm.destination")
-        self.destination.setMinimumWidth(360)
+        self.destination.setMinimumWidth(scale.px(360))
         self.destination.textChanged.connect(lambda _t: self._update_ok())
         row.addWidget(self.destination, 1)
         row.addWidget(self.button("pm.browse", N_("Browse…"), lambda: self.browse_folder(self.destination)))
@@ -583,13 +604,27 @@ class ProjectManagerDialog(_Dialog):
             b = QRadioButton(_str(p.get("label")) or p["id"], self)
             b.setObjectName(f"pm.preset.{p['id']}")
             b.setChecked(p["id"] == self.preset)
-            b.toggled.connect(lambda on, pid=p["id"]: on and self._set_preset(pid))
+            b.toggled.connect(self._preset_toggler(p["id"]))
             self.preset_group.addButton(b)
             self.preset_lay.addWidget(b)
 
     def _set_preset(self, pid: str) -> None:
         self.preset = pid
         self._changed()
+
+    def _preset_toggler(self, pid: str) -> Callable[[bool], None]:
+        def toggled(on: bool) -> None:
+            if on:
+                self._set_preset(pid)
+
+        return toggled
+
+    def _mode_toggler(self, mode: str) -> Callable[[bool], None]:
+        def toggled(on: bool) -> None:
+            if on:
+                self._set_mode(mode)
+
+        return toggled
 
     def _set_mode(self, mode: str) -> None:
         self.mode = mode
