@@ -6954,6 +6954,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Free memory {free}, reserved {reserved}	Szabad memória {free}, lefoglalva {reserved}
 	Processors reserved {reserved} of {budget}	Lefoglalt processzorok: {reserved} / {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: szabad VRAM {free}, lefoglalva {reserved}
+	Waiting for your decision	Döntésre vár
+	External request: {who}	Külső kérés: {who}
 	Insert the selected words at the playhead	A kijelölt szavak beillesztése a lejátszófejnél
 	Overwrite with the selected words at the playhead	Felülírás a kijelölt szavakkal a lejátszófejnél
 	Show Source Transcript (Shift+Z)	Forrásátirat megjelenítése (Shift+Z)

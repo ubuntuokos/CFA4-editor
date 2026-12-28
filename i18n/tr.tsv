@@ -6707,6 +6707,8 @@ export.summary	Low	düşük
 	Free memory {free}, reserved {reserved}	Boş bellek {free}, ayrılan {reserved}
 	Processors reserved {reserved} of {budget}	Ayrılan işlemci {reserved} / {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: boş VRAM {free}, ayrılan {reserved}
+	Waiting for your decision	Kararınızı bekliyor
+	External request: {who}	Dış istek: {who}
 	Insert the selected words at the playhead	Seçili sözcükleri oynatma kafasına ekle
 	Overwrite with the selected words at the playhead	Oynatma kafasında seçili sözcüklerle üzerine yaz
 	Show Source Transcript (Shift+Z)	Kaynak dökümünü göster (Shift+Z)

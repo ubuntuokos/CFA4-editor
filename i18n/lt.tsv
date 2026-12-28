@@ -6709,6 +6709,8 @@ export.summary	Low	žema
 	Free memory {free}, reserved {reserved}	Laisva atmintis {free}, rezervuota {reserved}
 	Processors reserved {reserved} of {budget}	Rezervuota procesorių {reserved} iš {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: laisva VRAM {free}, rezervuota {reserved}
+	Waiting for your decision	Laukia jūsų sprendimo
+	External request: {who}	Išorinė užklausa: {who}
 	Insert the selected words at the playhead	Įterpti pažymėtus žodžius ties atkūrimo galvute
 	Overwrite with the selected words at the playhead	Perrašyti pažymėtais žodžiais ties atkūrimo galvute
 	Show Source Transcript (Shift+Z)	Rodyti šaltinio transkripciją (Shift+Z)

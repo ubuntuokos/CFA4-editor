@@ -6716,6 +6716,8 @@
 	Free memory {free}, reserved {reserved}	Memória livre {free}, reservada {reserved}
 	Processors reserved {reserved} of {budget}	Processadores reservados {reserved} de {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM livre {free}, reservada {reserved}
+	Waiting for your decision	Aguardando sua decisão
+	External request: {who}	Solicitação externa: {who}
 	Insert the selected words at the playhead	Inserir as palavras selecionadas no indicador de reprodução
 	Overwrite with the selected words at the playhead	Sobrescrever com as palavras selecionadas no indicador de reprodução
 	Show Source Transcript (Shift+Z)	Mostrar a transcrição da fonte (Shift+Z)

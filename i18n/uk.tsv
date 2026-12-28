@@ -6688,6 +6688,8 @@
 	Free memory {free}, reserved {reserved}	Вільна пам’ять {free}, зарезервовано {reserved}
 	Processors reserved {reserved} of {budget}	Зарезервовано процесорів: {reserved} із {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: вільна VRAM {free}, зарезервовано {reserved}
+	Waiting for your decision	Очікує на ваше рішення
+	External request: {who}	Зовнішній запит: {who}
 	Insert the selected words at the playhead	Вставити вибрані слова в позицію вказівника відтворення
 	Overwrite with the selected words at the playhead	Перезаписати вибраними словами в позиції вказівника відтворення
 	Show Source Transcript (Shift+Z)	Показати транскрипт джерела (Shift+Z)

@@ -6709,6 +6709,8 @@ export.summary	Low	ниско
 	Free memory {free}, reserved {reserved}	Свободна памет {free}, запазена {reserved}
 	Processors reserved {reserved} of {budget}	Запазени процесори {reserved} от {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: свободна VRAM {free}, запазена {reserved}
+	Waiting for your decision	Чака вашето решение
+	External request: {who}	Външна заявка: {who}
 	Insert the selected words at the playhead	Вмъкни избраните думи при позицията за възпроизвеждане
 	Overwrite with the selected words at the playhead	Презапиши с избраните думи при позицията за възпроизвеждане
 	Show Source Transcript (Shift+Z)	Покажи транскрипта на източника (Shift+Z)

@@ -6709,6 +6709,8 @@ export.summary	Low	დაბალი
 	Free memory {free}, reserved {reserved}	თავისუფალი მეხსიერება {free}, დაჯავშნილი {reserved}
 	Processors reserved {reserved} of {budget}	დაჯავშნილი პროცესორები {reserved} / {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: თავისუფალი VRAM {free}, დაჯავშნილი {reserved}
+	Waiting for your decision	ელოდება თქვენს გადაწყვეტილებას
+	External request: {who}	გარე მოთხოვნა: {who}
 	Insert the selected words at the playhead	არჩეული სიტყვების ჩასმა დაკვრის თავთან
 	Overwrite with the selected words at the playhead	დაკვრის თავთან არჩეული სიტყვებით გადაწერა
 	Show Source Transcript (Shift+Z)	წყაროს ტრანსკრიპტის ჩვენება (Shift+Z)

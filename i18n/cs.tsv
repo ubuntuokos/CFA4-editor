@@ -6706,6 +6706,8 @@ export.summary	Low	nízká
 	Free memory {free}, reserved {reserved}	Volná paměť {free}, rezervováno {reserved}
 	Processors reserved {reserved} of {budget}	Rezervované procesory {reserved} z {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: volná VRAM {free}, rezervováno {reserved}
+	Waiting for your decision	Čeká na vaše rozhodnutí
+	External request: {who}	Externí požadavek: {who}
 	Insert the selected words at the playhead	Vložit vybraná slova na pozici přehrávací hlavy
 	Overwrite with the selected words at the playhead	Přepsat vybranými slovy na pozici přehrávací hlavy
 	Show Source Transcript (Shift+Z)	Zobrazit přepis zdroje (Shift+Z)

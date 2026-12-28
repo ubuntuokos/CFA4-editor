@@ -6700,6 +6700,8 @@
 	Free memory {free}, reserved {reserved}	여유 메모리 {free}, 예약됨 {reserved}
 	Processors reserved {reserved} of {budget}	예약된 프로세서 {budget}개 중 {reserved}개
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: 여유 VRAM {free}, 예약됨 {reserved}
+	Waiting for your decision	결정 대기 중
+	External request: {who}	외부 요청: {who}
 	Insert the selected words at the playhead	선택한 단어를 재생 헤드에 삽입
 	Overwrite with the selected words at the playhead	재생 헤드에서 선택한 단어로 덮어쓰기
 	Show Source Transcript (Shift+Z)	소스 대본 표시(Shift+Z)

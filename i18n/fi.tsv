@@ -6708,6 +6708,8 @@ export.summary	Low	matala
 	Free memory {free}, reserved {reserved}	Vapaa muisti {free}, varattu {reserved}
 	Processors reserved {reserved} of {budget}	Varattuja suorittimia {reserved}/{budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vapaa VRAM {free}, varattu {reserved}
+	Waiting for your decision	Odottaa päätöstäsi
+	External request: {who}	Ulkoinen pyyntö: {who}
 	Insert the selected words at the playhead	Lisää valitut sanat toistopään kohdalle
 	Overwrite with the selected words at the playhead	Korvaa toistopään kohdalta valituilla sanoilla
 	Show Source Transcript (Shift+Z)	Näytä lähteen litterointi (Shift+Z)

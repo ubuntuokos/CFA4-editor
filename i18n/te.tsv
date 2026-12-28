@@ -6651,6 +6651,8 @@ export.summary	Low	తక్కువ
 	Free memory {free}, reserved {reserved}	ఖాళీ మెమరీ {free}, రిజర్వ్ చేసినది {reserved}
 	Processors reserved {reserved} of {budget}	రిజర్వ్ చేసిన ప్రాసెసర్లు {budget}లో {reserved}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ఖాళీ VRAM {free}, రిజర్వ్ చేసినది {reserved}
+	Waiting for your decision	మీ నిర్ణయం కోసం వేచి ఉంది
+	External request: {who}	బాహ్య అభ్యర్థన: {who}
 	Insert the selected words at the playhead	ఎంచుకున్న పదాలను ప్లేహెడ్ వద్ద చొప్పించు
 	Overwrite with the selected words at the playhead	ప్లేహెడ్ వద్ద ఎంచుకున్న పదాలతో ఓవర్‌రైట్ చేయి
 	Show Source Transcript (Shift+Z)	మూలం ట్రాన్స్‌క్రిప్ట్ చూపు (Shift+Z)

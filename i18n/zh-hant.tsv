@@ -6705,6 +6705,8 @@ export.summary	Low	低
 	Free memory {free}, reserved {reserved}	可用記憶體 {free}，已保留 {reserved}
 	Processors reserved {reserved} of {budget}	已保留處理器 {reserved}/{budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}：可用顯示記憶體 {free}，已保留 {reserved}
+	Waiting for your decision	等待您的決定
+	External request: {who}	外部要求：{who}
 	Insert the selected words at the playhead	在播放指示器插入所選文字
 	Overwrite with the selected words at the playhead	在播放指示器以所選文字覆寫
 	Show Source Transcript (Shift+Z)	顯示來源文字稿（Shift+Z）

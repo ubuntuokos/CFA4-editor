@@ -6708,6 +6708,8 @@ export.summary	Low	χαμηλή
 	Free memory {free}, reserved {reserved}	Ελεύθερη μνήμη {free}, δεσμευμένη {reserved}
 	Processors reserved {reserved} of {budget}	Δεσμευμένοι επεξεργαστές {reserved} από {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ελεύθερη VRAM {free}, δεσμευμένη {reserved}
+	Waiting for your decision	Αναμένει την απόφασή σας
+	External request: {who}	Εξωτερικό αίτημα: {who}
 	Insert the selected words at the playhead	Εισαγωγή των επιλεγμένων λέξεων στην κεφαλή αναπαραγωγής
 	Overwrite with the selected words at the playhead	Αντικατάσταση με τις επιλεγμένες λέξεις στην κεφαλή αναπαραγωγής
 	Show Source Transcript (Shift+Z)	Εμφάνιση μεταγραφής πηγής (Shift+Z)

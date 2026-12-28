@@ -6708,6 +6708,8 @@ export.summary	Low	lav
 	Free memory {free}, reserved {reserved}	Ledig hukommelse {free}, reserveret {reserved}
 	Processors reserved {reserved} of {budget}	Reserverede processorer {reserved} af {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ledig VRAM {free}, reserveret {reserved}
+	Waiting for your decision	Afventer din beslutning
+	External request: {who}	Ekstern anmodning: {who}
 	Insert the selected words at the playhead	Indsæt de valgte ord ved afspilningshovedet
 	Overwrite with the selected words at the playhead	Overskriv med de valgte ord ved afspilningshovedet
 	Show Source Transcript (Shift+Z)	Vis kildens transskription (Shift+Z)

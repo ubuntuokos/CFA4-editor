@@ -6709,6 +6709,8 @@ export.summary	Low	nizka
 	Free memory {free}, reserved {reserved}	Prost pomnilnik {free}, rezervirano {reserved}
 	Processors reserved {reserved} of {budget}	Rezervirani procesorji {reserved} od {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: prost VRAM {free}, rezervirano {reserved}
+	Waiting for your decision	Čaka na vašo odločitev
+	External request: {who}	Zunanja zahteva: {who}
 	Insert the selected words at the playhead	Vstavi izbrane besede na predvajalno glavo
 	Overwrite with the selected words at the playhead	Prepiši z izbranimi besedami na predvajalni glavi
 	Show Source Transcript (Shift+Z)	Pokaži prepis vira (Shift+Z)

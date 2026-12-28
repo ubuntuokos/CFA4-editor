@@ -6708,6 +6708,8 @@ export.summary	Low	төмен
 	Free memory {free}, reserved {reserved}	Бос жад {free}, резервтелгені {reserved}
 	Processors reserved {reserved} of {budget}	Резервтелген процессорлар: {budget} ішінен {reserved}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: бос VRAM {free}, резервтелгені {reserved}
+	Waiting for your decision	Шешіміңізді күтуде
+	External request: {who}	Сыртқы сұраныс: {who}
 	Insert the selected words at the playhead	Таңдалған сөздерді ойнату басына кірістіру
 	Overwrite with the selected words at the playhead	Ойнату басында таңдалған сөздермен үстінен жазу
 	Show Source Transcript (Shift+Z)	Дереккөз транскриптін көрсету (Shift+Z)

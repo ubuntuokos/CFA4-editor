@@ -6706,6 +6706,8 @@ export.summary	Low	thấp
 	Free memory {free}, reserved {reserved}	Bộ nhớ trống {free}, đã giữ chỗ {reserved}
 	Processors reserved {reserved} of {budget}	Bộ xử lý đã giữ chỗ {reserved} trên {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM trống {free}, đã giữ chỗ {reserved}
+	Waiting for your decision	Đang chờ bạn quyết định
+	External request: {who}	Yêu cầu bên ngoài: {who}
 	Insert the selected words at the playhead	Chèn các từ đã chọn tại đầu phát
 	Overwrite with the selected words at the playhead	Ghi đè bằng các từ đã chọn tại đầu phát
 	Show Source Transcript (Shift+Z)	Hiện bản chép lời của nguồn (Shift+Z)

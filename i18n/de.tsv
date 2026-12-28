@@ -6727,6 +6727,8 @@
 	Free memory {free}, reserved {reserved}	Freier Speicher {free}, reserviert {reserved}
 	Processors reserved {reserved} of {budget}	Reservierte Prozessoren {reserved} von {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: freier VRAM {free}, reserviert {reserved}
+	Waiting for your decision	Wartet auf Ihre Entscheidung
+	External request: {who}	Externe Anfrage: {who}
 	Insert the selected words at the playhead	Ausgewählte Wörter am Abspielkopf einfügen
 	Overwrite with the selected words at the playhead	Am Abspielkopf mit den ausgewählten Wörtern überschreiben
 	Show Source Transcript (Shift+Z)	Quelltranskript anzeigen (Shift+Z)

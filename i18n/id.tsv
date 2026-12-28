@@ -6714,6 +6714,8 @@
 	Free memory {free}, reserved {reserved}	Memori bebas {free}, dicadangkan {reserved}
 	Processors reserved {reserved} of {budget}	Prosesor dicadangkan {reserved} dari {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM bebas {free}, dicadangkan {reserved}
+	Waiting for your decision	Menunggu keputusan Anda
+	External request: {who}	Permintaan eksternal: {who}
 	Insert the selected words at the playhead	Sisipkan kata terpilih di playhead
 	Overwrite with the selected words at the playhead	Timpa dengan kata terpilih di playhead
 	Show Source Transcript (Shift+Z)	Tampilkan transkrip sumber (Shift+Z)

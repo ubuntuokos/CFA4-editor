@@ -6688,6 +6688,8 @@
 	Free memory {free}, reserved {reserved}	Свободная память {free}, зарезервировано {reserved}
 	Processors reserved {reserved} of {budget}	Зарезервировано процессоров: {reserved} из {budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: свободная VRAM {free}, зарезервировано {reserved}
+	Waiting for your decision	Ожидает вашего решения
+	External request: {who}	Внешний запрос: {who}
 	Insert the selected words at the playhead	Вставить выбранные слова в позицию указателя воспроизведения
 	Overwrite with the selected words at the playhead	Перезаписать выбранными словами в позиции указателя воспроизведения
 	Show Source Transcript (Shift+Z)	Показать расшифровку источника (Shift+Z)

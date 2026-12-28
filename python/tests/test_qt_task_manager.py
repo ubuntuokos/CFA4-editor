@@ -101,7 +101,7 @@ def test_panel_shows_three_sources_cancels_and_survives_an_engine_without_the_qu
     panel.watch(True)
     assert panel.poll.isActive()
     panel.refresh()  # a second poll while the first is unanswered asks nothing more
-    assert sorted(c for c, *_ in engine.pending) == ["export.queue.list", "jobs.list", "tasks.list", "tasks.resources"]
+    assert sorted(c for c, *_ in engine.pending) == ["export.queue.list", "external.approval.list", "jobs.list", "tasks.list", "tasks.resources"]
     engine.take("jobs.list")[0](JOBS, None)
     engine.take("export.queue.list")[0](EXPORTS, None)
     engine.take("tasks.list")[1]("unknown command `tasks.list`")
@@ -218,6 +218,49 @@ def test_the_header_shows_free_and_reserved_resources_and_says_unknown(app: Any)
     engine.take("tasks.resources")[1]("unknown command `tasks.resources`")
     assert not panel.resources.isVisible()
     panel.close()
+
+
+ASKS = {"id": "queue-start-1", "label": "Start the export queue", "state": "paused", "needsDecision": True, "decisions": ["runNow", "cancel"], "waitingFor": []}
+PENDING = {"pending": [{"request_id": "r-1", "provider_name": "Video site", "host": "example.org"}, {"request_id": None}]}
+
+
+def test_the_decision_group_collects_each_source_and_approves_nothing(app: Any) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    opened: list[str] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.open_approval.connect(opened.append)
+    group = panel.groups["decisions"]
+    assert group.isHidden(), "nothing waits"
+
+    panel.set_source("queue", tm.task_rows([ASKS]))
+    assert not group.isHidden() and group.childCount() == 1
+    panel.set_source("approvals", tm.approval_rows(PENDING))
+    assert [child(group, i).text(0) for i in range(group.childCount())] == ["Start the export queue", "External request: Video site"]
+    assert all(e[0] != "external.approval.decide" for e in engine.pending)
+
+    open_request = panel.findChild(QtWidgets.QToolButton, "taskManager.decision.external.r-1.open")
+    assert open_request is not None
+    open_request.click()
+    show_task = panel.findChild(QtWidgets.QToolButton, "taskManager.decision.task.queue-start-1.open")
+    assert show_task is not None
+    show_task.click()
+    assert opened == ["r-1"] and sent == [], "the group only opens"
+    current = panel.tree.currentItem()
+    assert current is not None and current.data(0, QtCore.Qt.ItemDataRole.UserRole) == "taskManager.task.queue-start-1"
+
+
+def test_a_missing_decision_command_does_not_hide_the_other_source(app: Any) -> None:
+    panel = tm.TaskManagerPanel(FakeEngine())
+    panel.set_unavailable("approvals", "unknown command `external.approval.list`")
+    panel.set_source("queue", tm.task_rows([ASKS]))
+    assert panel.groups["decisions"].childCount() == 1
+    panel.set_unavailable("queue", "unknown command `tasks.list`")
+    panel.set_source("approvals", tm.approval_rows(PENDING))
+    assert panel.groups["decisions"].childCount() == 1
+    for bad in (None, 3, "x", {"pending": "no"}, {"pending": [None, {"request_id": 4}]}):
+        assert tm.approval_rows(bad) == []
 
 
 def test_the_task_manager_shows_a_disabled_pause_with_the_reason_for_a_job_that_cannot_hold(app: Any) -> None:

@@ -6686,6 +6686,8 @@
 	Free memory {free}, reserved {reserved}	可用内存 {free}，已预留 {reserved}
 	Processors reserved {reserved} of {budget}	已预留处理器 {reserved}/{budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}：可用显存 {free}，已预留 {reserved}
+	Waiting for your decision	等待您的决定
+	External request: {who}	外部请求：{who}
 	Insert the selected words at the playhead	在播放指示器处插入所选文字
 	Overwrite with the selected words at the playhead	在播放指示器处用所选文字覆盖
 	Show Source Transcript (Shift+Z)	显示源转录文本（Shift+Z）

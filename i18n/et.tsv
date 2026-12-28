@@ -6708,6 +6708,8 @@ export.summary	Low	madal
 	Free memory {free}, reserved {reserved}	Vaba mälu {free}, reserveeritud {reserved}
 	Processors reserved {reserved} of {budget}	Reserveeritud protsessoreid {reserved}/{budget}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vaba VRAM {free}, reserveeritud {reserved}
+	Waiting for your decision	Ootab teie otsust
+	External request: {who}	Väline päring: {who}
 	Insert the selected words at the playhead	Lisa valitud sõnad taasesituspea juurde
 	Overwrite with the selected words at the playhead	Kirjuta taasesituspea juures valitud sõnadega üle
 	Show Source Transcript (Shift+Z)	Kuva allika transkriptsioon (Shift+Z)

@@ -6715,6 +6715,8 @@
 	Free memory {free}, reserved {reserved}	空きメモリ {free}、予約済み {reserved}
 	Processors reserved {reserved} of {budget}	予約済みプロセッサ {budget} 中 {reserved}
 	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: 空き VRAM {free}、予約済み {reserved}
+	Waiting for your decision	あなたの判断待ち
+	External request: {who}	外部リクエスト: {who}
 	Insert the selected words at the playhead	選択した単語を再生ヘッドに挿入
 	Overwrite with the selected words at the playhead	選択した単語で再生ヘッド位置を上書き
 	Show Source Transcript (Shift+Z)	ソースのトランスクリプトを表示（Shift+Z）
