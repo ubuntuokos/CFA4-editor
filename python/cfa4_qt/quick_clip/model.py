@@ -39,6 +39,27 @@ CAPTION_STYLES: dict[str, str] = {
     "boxed": N_("White on a dark box"),
     "yellow": N_("Yellow, outlined"),
 }
+# the reveal presets (the engine's quick_clip_reveal::REVEALS), the default first
+REVEAL_PRESETS: dict[str, str] = {
+    "wordByWord": N_("Word by word"),
+    "typewriter": N_("Typewriter"),
+    "pop": N_("Pop"),
+    "scramble": N_("Scramble"),
+    "none": N_("No reveal"),
+}
+# the sticker styles and places (quick_clip_reveal::STICKER_STYLES, STICKER_PLACES), the default first
+STICKER_STYLES: dict[str, str] = {
+    "badge": N_("Yellow badge"),
+    "bubble": N_("White bubble"),
+    "outline": N_("Outlined text"),
+}
+STICKER_PLACES: dict[str, str] = {
+    "center": N_("In the center"),
+    "top": N_("Near the top"),
+    "bottom": N_("Near the bottom"),
+}
+# the longest sticker text the engine accepts (quick_clip_reveal::MAX_STICKER_TEXT)
+MAX_STICKER_TEXT = 40
 # the split-screen layouts (the engine's quickClip.splitScreen), the default first
 SPLIT_LAYOUTS: dict[str, str] = {
     "stacked": N_("Top and bottom"),
@@ -321,6 +342,28 @@ def caption_text_request(line: CaptionLine, text: str) -> tuple[str, dict[str, A
     if not text or text == line.text:
         return None
     return "captions.setText", {"caption": line.caption, "text": text}
+
+
+def reveal_request(preset: str, on_beat: bool) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.reveal`` request: every text of the quick clip revealed with ``preset`` (an
+    unknown preset falls back to the default), started on the next beat when ``on_beat``."""
+    return "quickClip.reveal", {
+        "preset": preset if preset in REVEAL_PRESETS else next(iter(REVEAL_PRESETS)),
+        "onBeat": bool(on_beat),
+    }
+
+
+def sticker_request(text: str, style: str, place: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.sticker`` request at the playhead; None for a text the engine would refuse
+    (empty, too long or more than one line). Unknown styles and places fall back to the defaults."""
+    text = text.strip()
+    if not text or len(text) > MAX_STICKER_TEXT or any(not c.isprintable() for c in text):
+        return None
+    return "quickClip.sticker", {
+        "text": text,
+        "style": style if style in STICKER_STYLES else next(iter(STICKER_STYLES)),
+        "position": place if place in STICKER_PLACES else next(iter(STICKER_PLACES)),
+    }
 
 
 def fit_request(narration: Narration, mode: str, text: str | None = None) -> tuple[str, dict[str, Any]] | None:

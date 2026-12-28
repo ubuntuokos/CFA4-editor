@@ -76,6 +76,11 @@ pub struct FrameSideData {
     /// Which source (media item, clip or generator) the frame was made from.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
+    /// The source timecode of the frame (`HH:MM:SS:FF`, or `HH:MM:SS;FF` for drop-frame), kept as the
+    /// text the source carries so that a proxy frame maps back to its original (C0 spec 0.2, an
+    /// optional addition, same shape as `MatteFrame::timecode`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timecode: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotation: Option<Rotation>,
     /// SMPTE ST 2086 / CTA-861.3 static metadata (the existing colour crate type).
@@ -161,6 +166,7 @@ mod tests {
         assert_eq!(serde_json::to_string(&FrameSideData::default()).unwrap(), r#"{"residency":{"kind":"cpu"}}"#);
         let s = FrameSideData {
             source: Some("clip-3".into()),
+            timecode: None,
             rotation: Some(Rotation::Cw90),
             hdr: Some(HdrMetadata { max_cll: Some(1000.0), ..Default::default() }),
             dynamic_hdr: None,

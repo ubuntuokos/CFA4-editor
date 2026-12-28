@@ -8,7 +8,7 @@ use cfa4_geom::Vec2;
 use cfa4_time::Tick;
 
 use crate::error::MotionError;
-use crate::limits::MAX_COORD;
+use crate::limits::{MAX_COORD, MAX_EFFECTOR_KEYS};
 use crate::repeater::Instance;
 use crate::stagger::unit_progress;
 
@@ -38,6 +38,13 @@ pub enum Falloff {
 }
 
 impl Falloff {
+    /// The curve blended with the plain linear one: `mix` 0 = linear, 1 = this curve (keyable).
+    fn apply_mixed(self, v: f64, mix: f64) -> f64 {
+        let mix = mix.clamp(0.0, 1.0);
+        let lin = v.clamp(0.0, 1.0);
+        lin + (self.apply(v) - lin) * mix
+    }
+
     fn apply(self, v: f64) -> f64 {
         let v = v.clamp(0.0, 1.0);
         match self {
@@ -81,7 +88,7 @@ pub struct Effector {
 }
 
 /// splitmix64: a fixed, portable integer hash.
-fn hash01(seed: u64, index: u64) -> f64 {
+pub(crate) fn hash01(seed: u64, index: u64) -> f64 {
     let mut z = seed.wrapping_add(index.wrapping_add(1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
     z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
     z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
@@ -110,7 +117,14 @@ impl Effector {
     /// Weight `0..=1` of `inst` among `count` copies. `phase` slides the field (0 = as set; for
     /// `Index` and `Linear` it moves the edge, see [`phase_at`]); `Random` ignores it.
     pub fn weight(&self, inst: &Instance, count: usize, phase: f64) -> Result<f64, MotionError> {
+        self.weight_mixed(inst, count, phase, 1.0)
+    }
+
+    /// Like [`Effector::weight`], with the falloff curve blended in by `mix` (`0..=1`; 0 = plain
+    /// linear, 1 = the set curve). A non-finite `mix` counts as 1.
+    pub fn weight_mixed(&self, inst: &Instance, count: usize, phase: f64, mix: f64) -> Result<f64, MotionError> {
         self.validate()?;
+        let mix = if mix.is_finite() { mix } else { 1.0 };
         if count == 0 || inst.index >= count {
             return Err(MotionError::new("MOTION_EFFECTOR_INDEX", format!("index {} is not below count {count}", inst.index)));
         }
@@ -140,13 +154,18 @@ impl Effector {
             }
             Field::Random { seed } => hash01(seed, inst.index as u64),
         };
-        let shaped = self.falloff.apply(raw);
+        let shaped = self.falloff.apply_mixed(raw, mix);
         Ok(if self.invert { 1.0 - shaped } else { shaped })
     }
 
     /// `inst` changed by this effector.
     pub fn apply(&self, inst: &Instance, count: usize, phase: f64) -> Result<Instance, MotionError> {
-        let k = self.weight(inst, count, phase)? * self.strength;
+        self.apply_mixed(inst, count, phase, 1.0)
+    }
+
+    /// [`Effector::apply`] with the falloff blended by `mix` (see [`Effector::weight_mixed`]).
+    pub fn apply_mixed(&self, inst: &Instance, count: usize, phase: f64, mix: f64) -> Result<Instance, MotionError> {
+        let k = self.weight_mixed(inst, count, phase, mix)? * self.strength;
         let d = &self.delta;
         Ok(Instance {
             index: inst.index,
@@ -167,4 +186,57 @@ impl Effector {
 pub fn phase_at(now: Tick, start: Tick, duration: Tick, from: f64, to: f64) -> f64 {
     let p = unit_progress(0, now, start, duration, Tick::ZERO);
     from + (to - from) * p
+}
+
+/// One keyframe of an effector: the strength, the field phase and the falloff blend at clip time `at`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct EffectorKey {
+    pub at: Tick,
+    pub strength: f64,
+    pub phase: f64,
+    /// `0..=1`: 0 = plain linear falloff, 1 = the effector's own curve.
+    pub falloff_mix: f64,
+}
+
+/// The keyed `(strength, phase, falloff_mix)` at `now`: linear between neighbouring keys, held before
+/// the first and after the last. The interpolation fraction is exact tick arithmetic (R5.10).
+///
+/// The keys must be 1..=[`MAX_EFFECTOR_KEYS`], finite and in strictly increasing time order.
+pub fn sample_keys(keys: &[EffectorKey], now: Tick) -> Result<(f64, f64, f64), MotionError> {
+    if keys.is_empty() || keys.len() > MAX_EFFECTOR_KEYS {
+        return Err(MotionError::new("MOTION_EFFECTOR_KEYS", format!("an effector needs 1..={MAX_EFFECTOR_KEYS} keys, got {}", keys.len())));
+    }
+    let ok = |v: f64| v.is_finite() && v.abs() <= MAX_COORD;
+    for (i, k) in keys.iter().enumerate() {
+        if !(ok(k.strength) && ok(k.phase) && k.falloff_mix.is_finite() && (0.0..=1.0).contains(&k.falloff_mix)) {
+            return Err(MotionError::new("MOTION_EFFECTOR_KEYS", format!("key {i} has a non-finite or out-of-range value")));
+        }
+        if i > 0 && keys[i - 1].at >= k.at {
+            return Err(MotionError::new("MOTION_EFFECTOR_KEYS", format!("key {i} is not later than the one before it")));
+        }
+    }
+    let first = keys[0];
+    let last = keys[keys.len() - 1];
+    if now <= first.at {
+        return Ok((first.strength, first.phase, first.falloff_mix));
+    }
+    if now >= last.at {
+        return Ok((last.strength, last.phase, last.falloff_mix));
+    }
+    // `now` lies strictly between two keys; `partition_point` finds the first key after it.
+    let hi = keys.partition_point(|k| k.at <= now);
+    let (a, b) = (keys[hi - 1], keys[hi]);
+    let span = (b.at.0 as i128) - (a.at.0 as i128);
+    let t = ((now.0 as i128) - (a.at.0 as i128)) as f64 / span as f64;
+    let lerp = |x: f64, y: f64| x + (y - x) * t;
+    Ok((lerp(a.strength, b.strength), lerp(a.phase, b.phase), lerp(a.falloff_mix, b.falloff_mix)))
+}
+
+impl Effector {
+    /// This effector with the keyed strength, phase and falloff blend at `now` applied to every copy.
+    pub fn apply_all_keyed(&self, copies: &[Instance], keys: &[EffectorKey], now: Tick) -> Result<Vec<Instance>, MotionError> {
+        let (strength, phase, mix) = sample_keys(keys, now)?;
+        let at = Effector { strength, ..*self };
+        copies.iter().map(|c| at.apply_mixed(c, copies.len(), phase, mix)).collect()
+    }
 }

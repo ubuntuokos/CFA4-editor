@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -262,10 +263,37 @@ def verify_surface_runtime(sizes: dict[str, int], bindir: str, pythondir: str, p
         raise AuditError(f"{package} lacks translation catalogs in {pythondir}/cfa4_qt/i18n: {missing}")
 
 
-# CFA4-TITLE-CREDITS-001 1.1 §18 (C25d, L-15, L-18): every format carries the hidden credits entry
-# that opens .cfa4credits / .cfa4credtpl in the Qt GUI; the tarball's is read: it starts cfa4-qt,
-# claims the two credits types and has its name in Hungarian and Spanish (L-18 (1): hu/en/es).
+def repo_profiles(root: Path = ROOT) -> dict[str, bytes]:
+    """The built-in control-surface profiles of the checkout (`crates/engine/profiles/<id>.json`)."""
+    return {path.name: path.read_bytes() for path in sorted((root / "crates/engine/profiles").glob("*.json"))}
+
+
+def verify_surface_profiles(sizes: dict[str, int], base: str, package: str,
+                            profiles: dict[str, bytes] | None = None, read=None) -> None:
+    """CFA4-CONTROL-SURFACE-001 F2-B2 (plan 10.4): `<base>` holds exactly the built-in profile files of
+    the checkout, each with the source's size, and (where `read(name)` gives the packaged bytes) its
+    SHA-256. A missing, extra or changed file stops the build."""
+    wanted = repo_profiles() if profiles is None else profiles
+    if not wanted:
+        raise AuditError("the checkout has no crates/engine/profiles/*.json: the package check has nothing to compare")
+    prefix = base + "/"
+    present = {name[len(prefix):] for name in sizes if name.startswith(prefix) and "/" not in name[len(prefix):]}
+    if present != set(wanted):
+        raise AuditError(f"{package} {base}: missing {sorted(set(wanted) - present)}, "
+                         f"unexpected {sorted(present - set(wanted))}")
+    for name, content in wanted.items():
+        if sizes.get(prefix + name, 0) != len(content):
+            raise AuditError(f"{package} {base}/{name}: size {sizes.get(prefix + name, 0)} != source {len(content)}")
+        if read is not None and hashlib.sha256(read(prefix + name)).hexdigest() != hashlib.sha256(content).hexdigest():
+            raise AuditError(f"{package} {base}/{name}: SHA-256 differs from the source file")
+
+
+# CFA4-TITLE-CREDITS-001 1.1 §18 (C25d, L-15, L-18): every format carries the credits entry
+# that opens .cfa4credits / .cfa4credtpl in the Qt GUI; the tarball's is read: it starts
+# cfa4-qt --credits, is in the menus with its own icon (§19.4 C23a), claims the two credits types
+# and has its name in Hungarian and Spanish (L-18 (1): hu/en/es).
 CREDITS_ENTRY = f"share/applications/{APP_ID}.credits.desktop"
+CREDITS_ICON = f"share/icons/hicolor/scalable/apps/{APP_ID}.credits.svg"
 CREDITS_TYPES = "MimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;"
 CREDITS_LANGUAGES = ("hu", "es")
 
@@ -276,8 +304,10 @@ def verify_credits_entry(text: str, package: str) -> None:
         key, sep, value = line.partition("=")
         if sep:
             keys[key.strip()] = value.strip()
-    if "cfa4-qt" not in keys.get("Exec", "") or CREDITS_TYPES not in text:
+    if not re.search(r"cfa4-qt\"? --credits %f$", keys.get("Exec", "")) or CREDITS_TYPES not in text:
         raise AuditError(f"{package} credits entry does not open the credits types in cfa4-qt")
+    if keys.get("NoDisplay", "false") != "false" or keys.get("Icon") != f"{APP_ID}.credits":
+        raise AuditError(f"{package} credits entry is hidden from the menus or lacks its own icon")
     missing = [lang for lang in ("", *CREDITS_LANGUAGES) if not keys.get(f"Name[{lang}]" if lang else "Name")]
     if missing:
         raise AuditError(f"{package} credits entry lacks its name in: {[lang or 'en' for lang in missing]}")
@@ -354,6 +384,7 @@ def verify_tarball(path: Path, version: str) -> None:
         "bin/cfa4-qt",
         f"share/applications/{APP_ID}.desktop",
         CREDITS_ENTRY,
+        CREDITS_ICON,
         f"share/mime/packages/{APP_ID}.xml",
         f"share/metainfo/{APP_ID}.metainfo.xml",
         f"share/icons/hicolor/scalable/apps/{APP_ID}.svg",
@@ -378,6 +409,8 @@ def verify_tarball(path: Path, version: str) -> None:
         verify_ffmpeg(set(files), FFMPEG_DIR, "tarball")
         verify_docs({name: member.size for name, member in files.items()}, "share/doc/cfa4", "tarball")
         verify_surface_runtime({name: member.size for name, member in files.items()}, "bin", "lib/cfa4/python", "tarball")
+        verify_surface_profiles({name: member.size for name, member in files.items()}, "share/cfa4/control-surfaces",
+                                "tarball", read=lambda n: (archive.extractfile(files[n]) or io.BytesIO()).read())
         verify_shotcut_scope(set(files), "tarball")
         for name in ("install.sh", "bin/cfa4", "bin/cfa4-cli", "bin/cfa4-qt"):
             if not files[name].mode & 0o111 or files[name].size == 0:
@@ -434,6 +467,7 @@ def verify_deb(path: Path, version: str) -> None:
         "usr/lib/cfa4/python/cfa4_qt/__main__.py",
         f"usr/share/applications/{APP_ID}.desktop",
         f"usr/{CREDITS_ENTRY}",
+        f"usr/{CREDITS_ICON}",
         f"usr/share/mime/packages/{APP_ID}.xml",
         f"usr/share/metainfo/{APP_ID}.metainfo.xml",
         f"usr/share/icons/hicolor/scalable/apps/{APP_ID}.svg",
@@ -446,6 +480,7 @@ def verify_deb(path: Path, version: str) -> None:
     verify_dcpomatic(names, ".deb")
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
+    verify_surface_profiles(sizes, "usr/share/cfa4/control-surfaces", ".deb")
     verify_shotcut_scope(names, ".deb")
     # the Ubuntu archive provides PySide6 to the .deb; it never carries its own
     if any(name.startswith(PYSIDE6_DIR + "/") for name in names):

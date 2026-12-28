@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 
 def number(value: Any, default: float) -> float:
@@ -85,7 +86,7 @@ class RemixPropertiesDialog(QDialog):
         ok.clicked.connect(self.apply)
         row.addWidget(ok)
         lay.addLayout(row)
-        self.setMinimumWidth(320)
+        self.setMinimumWidth(scale.px(320))
 
     def _slider(self, name: str, value: float) -> QSlider:
         s = QSlider(Qt.Orientation.Horizontal, self)

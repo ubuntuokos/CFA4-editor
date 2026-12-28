@@ -349,6 +349,7 @@ fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, proxies: Proxy
             let rate = m.info.frame_rate();
             m.media = MediaRef::File { path: p.cand.path.clone() };
             m.offline = false;
+            let was_stale = m.proxy_is_stale();
             let differs = m.identity.is_some() && p.cand.identity.is_some() && m.identity != p.cand.identity;
             if proxies == ProxyRule::Replaced || differs {
                 m.keep_proxy_source();
@@ -356,7 +357,8 @@ fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, proxies: Proxy
             if p.cand.identity.is_some() {
                 m.identity = p.cand.identity;
             }
-            if proxies == ProxyRule::Keep && m.proxy.is_some() {
+            // a proxy that already showed other media is not made current by keeping it
+            if proxies == ProxyRule::Keep && m.proxy.is_some() && !was_stale {
                 m.proxy_source = m.identity;
             }
             let mut shift = Tick::ZERO;

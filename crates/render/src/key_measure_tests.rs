@@ -1,6 +1,7 @@
 //! Z0 measurement (CFA4-GREENSCREEN-MATTING-INTEGRATION-001): how well Ultra Key and Color Key recover a
 //! known matte from synthetic green-screen pictures. Run `cargo test -p cfa4-render key_measure -- --nocapture`
-//! to print the table that `docs/audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md` quotes.
+//! to print the table that the GREENSCREEN Z0 measurement in CFA4-Plans
+//! (`archive/source-documents/CFA4-editor/docs/audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md`) quotes.
 //! The assertions are sanity bounds only (finite, ordered); the numbers are the deliverable.
 
 use cfa4_project::{ParamValue, find_effect};
@@ -14,6 +15,7 @@ fn cx() -> FxCtx<'static> {
     FxCtx {
         t: Tick::ZERO,
         px_scale: 1.0,
+        mask_scale: 1.0,
         seconds: 0.0,
         timecode: "01:00:00:00",
         clip_name: "clip",
@@ -180,5 +182,52 @@ fn motion_and_flicker(scene: Scene, label: &str) {
     for i in 0..4 {
         assert!(mae[i].is_finite() && flicker[i].is_finite());
         println!("{label:<7} | {:<16} | {:.4} | {:.4}", names[i], mae[i], flicker[i]);
+    }
+}
+
+/// K-4 (VFX-5 key-gap list): is the Translucent Screen Key's matte steadier or flickerier than the Color Key's
+/// on the moving scenes? Decides whether an optional temporal smoothing of the matte is justified; it asserts
+/// only that the numbers are finite, the table is the evidence (`--nocapture`).
+#[test]
+fn key_measure_translucent_motion_and_flicker() {
+    const FRAMES: usize = 12;
+    for (scene, label) in [(Scene::Motion, "motion"), (Scene::MotionBlur, "blur")] {
+        let mut mae = [0.0f32; 2];
+        let mut flicker = [0.0f32; 2];
+        let mut prev: Option<[Vec<f32>; 2]> = None;
+        let mut prev_truth: Option<Vec<f32>> = None;
+        let mut truth_change = 0.0f32;
+        for f in 0..FRAMES {
+            let (img, truth) = frame(scene, f);
+            let outs = [
+                run(
+                    "color_key",
+                    |e| {
+                        set(e, "color", ParamValue::Color(KEY));
+                        set(e, "tolerance", ParamValue::Float(40.0));
+                        set(e, "feather", ParamValue::Float(10.0));
+                    },
+                    &img,
+                ),
+                run("translucent_key", |e| set(e, "key_color", ParamValue::Color(KEY)), &img),
+            ];
+            let alphas = outs.clone().map(|o| o.px.chunks(4).map(|p| p[3]).collect::<Vec<f32>>());
+            for (i, o) in outs.iter().enumerate() {
+                mae[i] += score(o, &truth).mae / FRAMES as f32;
+            }
+            if let (Some(pa), Some(pt)) = (&prev, &prev_truth) {
+                for i in 0..2 {
+                    flicker[i] += alphas[i].iter().zip(&pa[i]).map(|(a, b)| (a - b).abs()).sum::<f32>() / (W * H) as f32 / (FRAMES - 1) as f32;
+                }
+                truth_change += truth.iter().zip(pt).map(|(a, b)| (a - b).abs()).sum::<f32>() / (W * H) as f32 / (FRAMES - 1) as f32;
+            }
+            prev = Some(alphas);
+            prev_truth = Some(truth);
+        }
+        println!("{label} ({FRAMES} frames) | keyer           |  MAE  | mean |dAlpha| (truth: {truth_change:.4})");
+        for (i, n) in ["color key", "translucent key"].iter().enumerate() {
+            assert!(mae[i].is_finite() && flicker[i].is_finite());
+            println!("{label:<7} | {n:<15} | {:.4} | {:.4}", mae[i], flicker[i]);
+        }
     }
 }

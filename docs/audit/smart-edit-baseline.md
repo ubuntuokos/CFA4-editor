@@ -1,6 +1,6 @@
 # CFA4 Smart Cut / Smart Render – kiindulási audit (WP-00)
 
-**Specifikáció:** [`CFA4-SMART-CUT-RENDER-R1`](../plans/CFA4-SMART-CUT-RENDER-R1.md) · **Munkacsomag:** WP-00
+**Specifikáció:** [`CFA4-SMART-CUT-RENDER-R1`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SMART-CUT-RENDER-R1.md) · **Munkacsomag:** WP-00
 **Dátum:** 2026-10-27 · **Bázis:** `main` @ `f49a5def4d16d04d217b604d388c8eece834d48a`
 („Merge pull request #205 from ubuntuokos/qt/f8-timeline-port”, 2026-10-27 03:43 +0100)
 **Fejlesztési ág:** `feature/native-smart-cut-render`
@@ -10,7 +10,7 @@ mér; minden állítás mellett ott a forrás, ahol ellenőrizhető.
 ## 0. Összefoglalás
 
 - A CFA4-ben **ma nincs Smart Cut, Smart Render vagy stream-copy export.** Az exportút mindig
-  renderel és újrakódol (`crates/export`). A `docs/roadmap.md` M6-sora és a `docs/gaps.md` a
+  renderel és újrakódol (`crates/export`). A `docs/gaps.md` a
   „smart render”-t kifejezetten hiányzó funkcióként sorolja fel.
 - Az építőkövek nagy része megvan, saját, tiszta Rust-implementációban: demuxerek (MP4/MOV,
   Matroska/WebM, MPEG TS/PS, MXF), dekóderek (MPEG-2, H.264, HEVC, AV1), MP4/MOV és Matroska
@@ -184,7 +184,7 @@ a `target/fixtures/` alá, médiafájl nem kerül commitba. **Hiányzik:** paylo
 
 ## 8. MLT-adatfolyam
 
-A Rust- és Python-kódban nincs MLT-integráció (csak dokumentációs említés: `docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md`,
+A Rust- és Python-kódban nincs MLT-integráció (csak dokumentációs említés: [`CFA4-KDENLIVE-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md),
 ADR 0003, és az OTIO-csere a `crates/interchange`-ben). A terv §3 MLT-kikötése ezért ma nem érint
 kódot; az egységes edit-leírás forrása a CFA4 saját projektmodellje (`project`, `edit`).
 

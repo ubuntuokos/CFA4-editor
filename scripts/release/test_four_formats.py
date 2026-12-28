@@ -23,7 +23,7 @@ ROOT_NAME = f"cfa4-{VERSION}-linux-x86_64"
 DOC = "share/doc/cfa4"
 # the packaged credits entry as package.sh writes it (C25c translations; C25d checks hu/en/es)
 CREDITS_DESKTOP = ("[Desktop Entry]\nName=CFA4 Credits\nName[es]=CFA4 Créditos\nName[hu]=CFA4 stáblista\n"
-                   "Exec=cfa4-qt %f\nMimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;\n").encode()
+                   f"Exec=cfa4-qt --credits %f\nIcon={audit.APP_ID}.credits\nMimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;\n").encode()
 
 
 def doc_entries(base: str) -> dict[str, bytes]:
@@ -33,6 +33,11 @@ def doc_entries(base: str) -> dict[str, bytes]:
 def catalog_entries(python_dir: str, size=b"tsv") -> dict:
     """Every translation catalog of the checkout under `<python_dir>/cfa4_qt/i18n`."""
     return {f"{python_dir}/cfa4_qt/i18n/{name}": size for name in audit.repo_catalogs()}
+
+
+def profile_entries(base: str, sizes: bool = False) -> dict:
+    """The built-in control-surface profiles of the checkout under `<base>` (their real bytes, or sizes)."""
+    return {f"{base}/{name}": (len(data) if sizes else data) for name, data in audit.repo_profiles().items()}
 
 
 def dcpomatic_entries() -> dict[str, int]:
@@ -91,6 +96,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             f"share/applications/{audit.APP_ID}.desktop":
                 f"[Desktop Entry]\nName=CFA4\nIcon={audit.APP_ID}\n".encode(),
             audit.CREDITS_ENTRY: CREDITS_DESKTOP,
+            audit.CREDITS_ICON: b"<svg/>",
             f"share/mime/packages/{audit.APP_ID}.xml": b"<mime-info/>",
             f"share/metainfo/{audit.APP_ID}.metainfo.xml":
                 (f"<component><id>{audit.APP_ID}</id><releases><release "
@@ -107,6 +113,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             f"{audit.FFMPEG_DIR}/share/doc/ffmpeg/AMF-LICENSE.txt": b"MIT",
             **doc_entries(DOC),
             **catalog_entries("lib/cfa4/python"),
+            **profile_entries("share/cfa4/control-surfaces"),
             **{name: b"fixture" for name in extra},
         }
         with tarfile.open(path, "w:gz") as archive:
@@ -159,6 +166,7 @@ class FourFormatArtifactTests(unittest.TestCase):
                 "usr/lib/cfa4/python/cfa4_qt/__main__.py": 9,
                 f"usr/share/applications/{audit.APP_ID}.desktop": 9,
                 f"usr/{audit.CREDITS_ENTRY}": 9,
+                f"usr/{audit.CREDITS_ICON}": 9,
                 f"usr/share/mime/packages/{audit.APP_ID}.xml": 9,
                 f"usr/share/metainfo/{audit.APP_ID}.metainfo.xml": 9,
                 f"usr/share/icons/hicolor/scalable/apps/{audit.APP_ID}.svg": 9,
@@ -168,6 +176,7 @@ class FourFormatArtifactTests(unittest.TestCase):
                 **{f"{audit.FFMPEG_DEB_DIR}/{doc}": 9 for doc in audit.FFMPEG_DOCS},
                 **{f"usr/{DOC}/{doc}": 9 for doc in audit.package_docs()},
                 **catalog_entries("usr/lib/cfa4/python", 9),
+                **profile_entries("usr/share/cfa4/control-surfaces", sizes=True),
                 **dcpomatic_entries(),
             }
             lines = ["drwxr-xr-x root/root 0 2026-11-10 12:00 ./usr/"]
@@ -272,6 +281,33 @@ class FourFormatArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(audit.AuditError, "lacks usr/bin/cfa4-cli"):
             audit.verify_surface_runtime({}, "usr/bin", "usr/lib/cfa4/python", ".deb")
 
+    def test_builtin_surface_profiles_must_match_the_checkout_exactly(self):
+        """CFA4-CONTROL-SURFACE-001 F2-B2: no profile file missing, extra, resized or changed."""
+        base = "usr/share/cfa4/control-surfaces"
+        good = profile_entries(base, sizes=True)
+        self.assertGreaterEqual(len(good), 2)
+        audit.verify_surface_profiles(good, base, ".deb")
+        name = sorted(good)[0]
+        with self.assertRaisesRegex(audit.AuditError, "missing"):
+            audit.verify_surface_profiles({k: v for k, v in good.items() if k != name}, base, ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "unexpected"):
+            audit.verify_surface_profiles({**good, f"{base}/extra.json": 5}, base, ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "size"):
+            audit.verify_surface_profiles({**good, name: good[name] + 1}, base, ".deb")
+        # the same size with other bytes: only the SHA-256 reads it
+        data = profile_entries(base)
+        data[name] = bytes(len(data[name]))
+        with self.assertRaisesRegex(audit.AuditError, "SHA-256"):
+            audit.verify_surface_profiles(good, base, "tarball", read=data.__getitem__)
+        audit.verify_surface_profiles(good, base, "tarball", read=profile_entries(base).__getitem__)
+
+    def test_tarball_without_a_builtin_profile_is_refused(self):
+        path = self.dist / self.names[1]
+        victim = sorted(profile_entries("share/cfa4/control-surfaces"))[0]
+        self.make_tar(path, remove={victim})
+        with self.assertRaisesRegex(audit.AuditError, "control-surfaces: missing"):
+            audit.verify_tarball(path, VERSION)
+
     def test_every_format_carries_the_credits_entry(self):
         """CFA4-TITLE-CREDITS-001 1.1 §18 C25d (L-15, L-18): the credits entry is in every format;
         the tarball's opens the credits types in cfa4-qt and has its hu and es names."""
@@ -285,6 +321,21 @@ class FourFormatArtifactTests(unittest.TestCase):
             audit.verify_credits_entry(no_spanish, "tarball")
         with self.assertRaisesRegex(audit.AuditError, "does not open the credits types"):
             audit.verify_credits_entry(CREDITS_DESKTOP.decode().replace("cfa4-qt", "cfa4"), "tarball")
+
+    def test_the_credits_entry_is_in_the_menus_with_its_own_icon(self):
+        """CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a: every format carries the icon, the entry is not
+        hidden and starts the Credits workspace."""
+        path = self.dist / self.names[1]
+        self.make_tar(path, remove={audit.CREDITS_ICON})
+        with self.assertRaisesRegex(audit.AuditError, "credits.svg"):
+            audit.verify_tarball(path, VERSION)
+        entry = CREDITS_DESKTOP.decode()
+        for broken in (entry + "NoDisplay=true\n", entry.replace(f"{audit.APP_ID}.credits", audit.APP_ID)):
+            with self.assertRaisesRegex(audit.AuditError, "hidden from the menus or lacks its own icon"):
+                audit.verify_credits_entry(broken, "tarball")
+        with self.assertRaisesRegex(audit.AuditError, "does not open the credits types"):
+            audit.verify_credits_entry(entry.replace(" --credits", ""), "tarball")
+
 
     def test_the_real_packaging_sources_claim_no_mlt_project_type(self):
         """CS-3, CS-4: the repository's own MIME, desktop and nfpm files pass; a planted claim fails."""

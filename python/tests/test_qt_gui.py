@@ -642,7 +642,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
 
     dlg = CaptionExportDialog(None, "vtt")
     combo = dlg.findChild(QtWidgets.QComboBox, "captionExport.format")
-    assert combo.count() == 7 and dlg.chosen() == "vtt"
+    assert combo.count() == 8 and dlg.chosen() == "vtt"
     assert dlg.findChild(QtWidgets.QPushButton, "captionExport.ok") is not None
 
     class Window(QtWidgets.QMainWindow):
@@ -679,7 +679,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
     # Cancel in either dialog cancels
     monkeypatch.setattr(CaptionExportDialog, "exec", lambda _self: QtWidgets.QDialog.DialogCode.Rejected)
     assert path_params(cmd, win, None, {}) == {"__cancel__": True}
-    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("bogus") is None
+    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("SMPTE-TT") == "smptett" and dialogs.caption_format("bogus") is None
 
 
 def test_save_as_asks_before_the_added_suffix_replaces_a_project(app, tmp_path: Path, monkeypatch):
@@ -1484,7 +1484,7 @@ def test_real_engine_preferences_dialog_and_favourite_themes_as_egui(app, tmp_pa
         assert win.menuBar().findChild(QtGui.QAction, "app.settings.general").shortcut().toString() == "Ctrl+,"
         d = opened("timeline")
         assert d.objectName() == "settings" and d.findChild(QtWidgets.QPushButton, "settings.category.timeline").isChecked()
-        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 35  # the 27 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 8 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward)
+        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 37  # the 28 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 9 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward; Inference Runtime added the ninth)
         scroll = d.findChild(QtWidgets.QComboBox, "settings.timeline.autoScroll")
         scroll.setCurrentIndex(scroll.findData("smoothScroll"))
         d.findChild(QtWidgets.QPushButton, "settings.cancel").click()
@@ -2083,7 +2083,7 @@ def test_real_engine_keyboard_shortcuts_editor_as_egui(app, tmp_path: Path, monk
     win.show()
     engine.start()
     Qt = QtCore.Qt
-    razor = lambda: [k.toString() for k in win.tools.actions["razor"].shortcuts()]
+    razor = lambda: [k.toString() for k in win.tools.tool_actions["razor"].shortcuts()]
     try:
         assert wait_until(app, lambda: len(win.registry.commands) > 100 and win.local_keys is not None, 60_000)
         assert win.local_keys.get("tool.razor") == ["C"] and razor() == ["C"]
@@ -2449,9 +2449,8 @@ def test_export_sends_binaural_stereo(app):
 
 
 # egui's Export ids the Qt window has no widget for yet, and why
-# Every widget id egui's Export mode registers (crates/ui-egui/src/panels/export_mode.rs), frozen
-# here so the Qt check keeps working once egui is removed (CFA4-QT6-FINISH-001 Q5); while the egui
-# source is there, the test checks this list still matches it.
+# Every widget id egui's Export mode registered (the removed crates/ui-egui/src/panels/export_mode.rs),
+# frozen here as the expected list (CFA4-QT6-FINISH-001 Q5).
 EGUI_EXPORT_IDS: frozenset[str] = frozenset({
     "export.audio.bitrate", "export.audio.bits", "export.audio.channels", "export.audio.codec",
     "export.audio.flacLevel", "export.audio.include", "export.audio.sampleRate", "export.button",
@@ -2480,7 +2479,6 @@ def test_export_widgets_carry_eguis_automation_ids(app):
     """Every widget id egui's Export mode registers (``EGUI_EXPORT_IDS``) names the same control in
     the Qt Export window, once, so an agent drives both frontends by the same
     ids; the few Qt has no widget for are listed with the reason."""
-    import re
 
     from cfa4_qt.panels.export import ExportDialog
 
@@ -2491,12 +2489,6 @@ def test_export_widgets_carry_eguis_automation_ids(app):
             return 0
 
     egui = set(EGUI_EXPORT_IDS)
-    rs = Path(__file__).resolve().parents[2] / "crates/ui-egui/src/panels/export_mode.rs"
-    if rs.exists():  # egui is still in the tree: the frozen list is its current one
-        pattern = r'(?:reg\.add\(|(?:check|combo|combo_why|draft_text|drag|placement_combo|text)\(ui, (?:&mut )?reg,\s*)"(export\.[A-Za-z0-9_.]+)"'
-        source = set(re.findall(pattern, rs.read_text()))
-        assert len(source) > 60 and "export.video.bitrateMode" in source, "the egui source still registers its ids this way"
-        assert source == egui, ("update EGUI_EXPORT_IDS", sorted(source ^ egui))
     dlg = ExportDialog(Engine())  # type: ignore[arg-type]
     names = [w.objectName() for w in dlg.findChildren(QtWidgets.QWidget) if w.objectName().startswith("export.")]
     missing = sorted(i for i in egui - set(names) if i not in EXPORT_IDS_NOT_IN_QT)
@@ -2897,6 +2889,8 @@ def test_qc_window_drops_stale_replies_and_reports_failures(app):
             self.pending = []
 
         def execute(self, command, params=None, on_reply=None, on_error=None):
+            if command == "qc.profiles.list":  # the profile picker asks when the window is shown
+                return 0
             self.pending.append((command, dict(params or {}), on_reply, on_error))
             return 0
 
@@ -2993,6 +2987,8 @@ def test_qc_window_shows_the_frame_at_a_flagged_time_code(app):
             self.sent = []
 
         def execute(self, command, params=None, on_reply=None, on_error=None):
+            if command == "qc.profiles.list":  # the profile picker asks when the window is shown
+                return 0
             self.sent.append(("execute", command, dict(params or {}), on_reply, on_error))
             return 0
 
@@ -3219,7 +3215,16 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
         assert dlg.params()["mpeg2Container"] == "bdmv"
+        # Blu-ray subtitles (CFA4-BLURAY-001 B3): only for a BDMV folder, off until ticked
+        assert not dlg.dvd_subtitles.isEnabled() and dlg.bd_subtitles.isEnabled() and not dlg.bd_subtitle_language.isEnabled()
+        assert dlg.params()["bdSubtitles"] is False and "bdSubtitleLanguage" not in dlg.params()
+        dlg.bd_subtitles.setChecked(True)
+        dlg.bd_subtitle_language.setText("HUN")
+        assert dlg.bd_subtitle_language.isEnabled() and dlg.params()["bdSubtitles"] is True
+        assert dlg.params()["bdSubtitleLanguage"] == "hun"
+        dlg.bd_subtitles.setChecked(False)
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
+        assert not dlg.bd_subtitles.isEnabled() and "bdSubtitles" not in dlg.params()
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
         assert not dlg.dvd_subtitles.isEnabled() and "dvdSubtitles" not in dlg.params()
@@ -4950,6 +4955,44 @@ def test_lumetri_clf_profile_button_sends_lut_check_profile(app, monkeypatch):
     ]
 
 
+def test_lumetri_grade_buttons_and_user_lut_folder(app, monkeypatch):
+    """CFA4-PROFESSIONAL-COLOR-SUITE-001 C2: the grade buttons send ``lut.bakeGrade``,
+    ``lut.exportHald`` and ``cdl.export``, ``Import CDL…`` hands the file to the main window, and a
+    LUT of the user folder is applied by its path."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    imports: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    panel.cdl_import.connect(lambda path, clip: imports.append((path, clip)))
+    luts = {"input": [{"ref": "", "name": "None"}], "look": [], "folder": [{"path": "/luts/a.cube", "name": "a"}]}
+    panel.set_state({"clip": 7, "effect": 0, "params": {"input_lut": {"value": ""}}, "luts": luts})
+    combo = panel.combos["input_lut"]
+    panel._lut("input_lut", combo.findData("file:/luts/a.cube"))
+    saves = iter([("/tmp/g", "Common LUT Format (*.clf)"), ("", ""), ("/tmp/h", ""), ("/tmp/c.ccc", "")])
+    monkeypatch.setattr(lm.QFileDialog, "getSaveFileName", lambda *a, **k: next(saves))
+    monkeypatch.setattr(lm.QFileDialog, "getOpenFileName", lambda *a, **k: ("/tmp/in.cdl", ""))
+    monkeypatch.setattr(lm.QInputDialog, "getItem", lambda *a, **k: ("65", True))
+    for name in ("saveGrade", "saveGrade", "hald", "cdlExport", "cdlImport"):
+        panel.findChild(QtWidgets.QPushButton, f"lumetri.{name}").click()
+    assert sent == [
+        ("lumetri.setInputLut", {"clip": 7, "path": "/luts/a.cube"}),
+        ("lut.bakeGrade", {"clip": 7, "path": "/tmp/g.clf", "size": 65}),
+        ("lut.exportHald", {"path": "/tmp/h.png"}),
+        ("cdl.export", {"clip": 7, "path": "/tmp/c.ccc"}),
+    ]
+    assert imports == [("/tmp/in.cdl", 7)]
+
+
+def test_bake_lines_name_the_file_and_what_is_left_out():
+    from cfa4_qt.main_window import bake_lines
+
+    lines = bake_lines({"path": "a.cube", "skipped": [{"effect": "lumetri", "reason": "vignette"}, 3]})
+    assert lines == ["a.cube: grade saved as LUT", "Not in the LUT: lumetri (Vignette)"]
+    assert bake_lines({"path": "b.clf", "skipped": []}) == ["b.clf: grade saved as LUT"]
+
+
 def test_profile_check_lines_say_the_verdict_and_every_finding():
     from cfa4_qt.main_window import profile_check_lines
 
@@ -5838,7 +5881,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():
@@ -6411,7 +6454,7 @@ def test_tools_panel_and_every_timeline_tool(app, tmp_path: Path):
         wait_until(app, lambda: False, 300)
         # the panel: egui's 8 groups
         assert len(win.tools.buttons) == len(GROUPS) == 8
-        assert all(a.isEnabled() for a in win.tools.actions.values()), "every egui tool works in Qt"
+        assert all(a.isEnabled() for a in win.tools.tool_actions.values()), "every egui tool works in Qt"
         assert "Tools" in win.docks and not win.docks["Tools"].isHidden()
         # egui's keys pick the tools
         for key, tool in (("B", "ripple"), ("N", "rolling"), ("R", "rateStretch"), ("Y", "slip"), ("U", "slide"), ("A", "trackSelectForward"), ("H", "hand"), ("Z", "zoom"), ("C", "razor"), ("V", "selection")):
@@ -6422,7 +6465,7 @@ def test_tools_panel_and_every_timeline_tool(app, tmp_path: Path):
         # flyout rows tools.select.<Tool>
         names = lambda: [b.objectName() for b in win.tools.buttons]
         assert names() == ["tools.Selection", "tools.TrackSelectForward", "tools.RateStretch", "tools.Razor", "tools.Slide", "tools.Pen", "tools.Zoom", "tools.Type"]
-        assert sorted(a.objectName() for a in win.tools.actions.values()) == sorted(f"tools.select.{t[:1].upper()}{t[1:]}" for t in TOOLS)
+        assert sorted(a.objectName() for a in win.tools.tool_actions.values()) == sorted(f"tools.select.{t[:1].upper()}{t[1:]}" for t in TOOLS)
         QtTest.QTest.keyClick(win, Qt.Key.Key_A, Qt.KeyboardModifier.ShiftModifier)
         assert wait_until(app, lambda: "tools.TrackSelectBackward" in names(), 2_000), names()
         QtTest.QTest.keyClick(win, Qt.Key.Key_V)
@@ -6494,7 +6537,7 @@ def test_tools_panel_and_every_timeline_tool(app, tmp_path: Path):
         assert canvas.pps > pps
         QtTest.QTest.mouseClick(canvas, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.AltModifier, QtCore.QPoint(700, 200))
         assert abs(canvas.pps - pps) < 1e-6
-        assert all(TOOLS[t].available for g in GROUPS for t in (x.id for x in g) if win.tools.actions[t].isEnabled())
+        assert all(TOOLS[t].available for g in GROUPS for t in (x.id for x in g) if win.tools.tool_actions[t].isEnabled())
     finally:
         win._quit_confirmed = True
         win.close()
@@ -7207,7 +7250,7 @@ def test_real_engine_properties_caption_as_egui(app, tmp_path: Path):
         assert wait_until(app, lambda: caption() is not None, 10_000)
         win.execute("captions.select", {"captions": [caption()["id"]]})
         assert wait_until(app, cap_panel.isVisible, 10_000)
-        assert not props.empty.isVisible() and not props.scroll.isVisible() and not props.graphic.isVisible()
+        assert not props.empty.isVisible() and not props.scroll_area.isVisible() and not props.graphic.isVisible()
         assert field("header").text().startswith("C1 · ")
         assert field("text").toPlainText() == "Hello there"
         assert field("in").text() == "00:00:00:00"
@@ -7703,6 +7746,17 @@ def test_menu_dialogs_as_egui(app):
     general, scratch = sent[-2][1], sent[-1][1]
     assert general["titleSafe"] == [15.0, 20.0] and general["audioDisplay"] == "milliseconds" and general["renderer"] == "R1"
     assert scratch["videoPreviews"] is None
+    assert wait_until(app, lambda: closed(d), 5000)
+    # the safe area preset: ST 2046-1 sets the title margins 10 % and the action margins 7 % (it starts as Custom)
+    d = MenuDialog(None, state, run)
+    d.show()
+    preset = child(d, "projectSettings.safePreset", QtWidgets.QComboBox)
+    assert preset.currentData() == "custom"
+    preset.setCurrentIndex(preset.findData("st2046"))
+    preset.activated.emit(preset.currentIndex())
+    assert child(d, "projectSettings.actionSafe.vertical", QtWidgets.QDoubleSpinBox).value() == 7.0
+    child(d, "projectSettings.ok", QtWidgets.QPushButton).click()
+    assert sent[-2][1]["titleSafe"] == [10.0, 10.0] and sent[-2][1]["actionSafe"] == [7.0, 7.0]
     assert wait_until(app, lambda: closed(d), 5000)
     n = len(sent)
     d = MenuDialog(None, state, run)
@@ -8609,6 +8663,7 @@ def test_media_dialog_helpers():
 
     assert mb(0) == "0.0 MB" and mb(3 << 30) == "3.00 GB" and mb(-5) == "0.0 MB"
     assert missing_rows({"missing": [{"item": 3, "name": "a"}, {"item": "x"}, 5]}) == [{"item": 3, "name": "a"}]
+    assert missing_rows({"missing": [{"item": 3, "status": "proxyStale"}]}) == []
     assert missing_rows(None) == [] and missing_rows({"missing": 4}) == []
     found = candidates_of({"results": [{"candidates": [{"path": "/a.wav", "ok": True, "identityMatch": True}, {"path": 3}, {"path": "/b.wav", "ok": False, "problems": ["duration", 4]}]}]})
     assert found == [("/a.wav", True, True, ""), ("/b.wav", False, None, "duration")]
@@ -8795,7 +8850,7 @@ def test_real_engine_quick_export_as_egui(app, tmp_path: Path):
         button.click()
         q = win.quick_export
         go = q.findChild(QtWidgets.QPushButton, "quickExport.go")
-        assert wait_until(app, lambda: q.isVisible() and q.rows and q.path and "–" not in q.size.text() and q.size.text(), 20_000), q.size.text()
+        assert wait_until(app, lambda: q.isVisible() and q.rows and q.path and "–" not in q.size_label.text() and q.size_label.text(), 20_000), q.size_label.text()
         seq = str(win.sequence.get("name"))
         assert q.file.text() == f"{seq}.mp4" and q.location.text(), (q.file.text(), q.location.text())
         assert q.rows["Match Source – Adaptive High Bitrate"].isChecked()
@@ -9549,6 +9604,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         rows.gpu.setChecked(not rows.gpu.isChecked())
         rows.max_depth.setChecked(True)
         rows.max_quality.setChecked(True)
+        rows.dither.setChecked(True)
         assert not rows.field_order.model().item(1).isEnabled(), "progressive frames only"
         assert rows.field_order.currentText() == "Progressive" and rows.field_order.currentData() == "progressive"
         pick(dlg.bitrate_mode, "vbr2Pass")
@@ -9558,6 +9614,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         assert s["frameRate"] == {"num": 25, "den": 1} and s["pixelAspect"] == [4, 3]
         assert (s["h264Profile"], s["h264Level"], s["maxBitrateKbps"]) == ("main", 41, 20_000)
         assert s["renderAtMaxDepth"] is True and s["maxRenderQuality"] is True and s["gpuRendering"] in ("auto", "off")
+        assert s["dither"] is True
         pick(dlg.bitrate_mode, "crf")
         assert shown(rows.crf) and not shown(rows.max_bitrate)
         rows.crf.setValue(30)
@@ -10405,11 +10462,11 @@ def test_program_monitor_controls_as_egui(app, tmp_path: Path, monkeypatch):
         # the wrench menu, as egui's
         mon._fill_wrench_menu()
         names = {a.objectName() for a in mon.wrench.menu().actions()}
-        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.showTransport", "program.settings.loop"} <= names
+        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.st2046SafeAreas", "program.settings.showTransport", "program.settings.loop"} <= names
         # the View menu acts on the focused monitor
         view_menu = next(a.menu() for a in win.menuBar().actions() if a.menu() and a.menu().objectName() == "menu.View")
         titles = [a.text() for a in view_menu.actions()]
-        assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles
+        assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles and "ST 2046-1 Safe Areas" in titles
         # the transport row: egui's buttons, Loop only from the Button Editor
         shown = [d.command for d in mon.transport.shown()]
         assert shown == [d.command for d in PROGRAM_BUTTONS if d.command != "playback.loop"]
@@ -10968,7 +11025,7 @@ def test_lumetri_color(app, tmp_path: Path):
         win.execute("timeline.select", {"clips": [clip["clip"]]})
         assert wait_until(app, lambda: lc.clip_id == clip["clip"] and lc.add_button.isVisible(), 20_000), lc.data
         lc.add_button.click()
-        assert wait_until(app, lambda: lc.effect is not None and lc.scroll.isVisible(), 20_000), lc.data
+        assert wait_until(app, lambda: lc.effect is not None and lc.scroll_area.isVisible(), 20_000), lc.data
         assert lc.bodies["Basic Correction"].isVisible() and not lc.bodies["Curves"].isVisible()
         assert not lc.sliders["hdr_white"].isVisible(), "HDR rows only in an HDR sequence"
 
@@ -10976,7 +11033,7 @@ def test_lumetri_color(app, tmp_path: Path):
         assert wait_until(app, lambda: history()[-1:] == ["Apply Lumetri Color"], 10_000), history()
         steps = len(history())
         s = lc.sliders["exposure"]
-        lc.scroll.ensureWidgetVisible(s)
+        lc.scroll_area.ensureWidgetVisible(s)
         app.processEvents()
         t = s.track()
         y = int(t.center().y())
@@ -11011,7 +11068,7 @@ def test_lumetri_color(app, tmp_path: Path):
         assert wait_until(app, lambda: value("look") == 1, 10_000)
         assert lc.headers["HSL Secondary"].on is False
         head = lc.headers["HSL Secondary"]
-        lc.scroll.ensureWidgetVisible(head)
+        lc.scroll_area.ensureWidgetVisible(head)
         mouse.mouseClick(head, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, head.switch_rect().center().toPoint())
         assert wait_until(app, lambda: value("hsl_on") is True and lc.headers["HSL Secondary"].on, 10_000)
 
@@ -11020,7 +11077,7 @@ def test_lumetri_color(app, tmp_path: Path):
         mouse.mouseClick(curves, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(40, 20))
         assert lc.bodies["Curves"].isVisible()
         ed = lc.rgb_curve
-        lc.scroll.ensureWidgetVisible(ed)
+        lc.scroll_area.ensureWidgetVisible(ed)
         app.processEvents()
         a = ed.area()
         at = QtCore.QPoint(int(a.left() + a.width() * 0.5), int(a.bottom() - a.height() * 0.75))
@@ -11035,7 +11092,7 @@ def test_lumetri_color(app, tmp_path: Path):
         # Color Wheels: drag the midtones puck
         mouse.mouseClick(lc.headers["Color Wheels & Match"], Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(40, 20))
         wheel = next(w for w in lc.wheels if w.pid == "wheel_midtones")
-        lc.scroll.ensureWidgetVisible(wheel)
+        lc.scroll_area.ensureWidgetVisible(wheel)
         app.processEvents()
         c, _ro, r_in, _track = wheel.geometry_()
         mouse.mouseClick(wheel, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(int(c.x() + r_in / 2), int(c.y())))
@@ -11576,7 +11633,7 @@ def test_properties_panel(app, tmp_path: Path):
         video = next(c for t in win.sequence["video"] for c in t.get("items") or [])
         win.execute("timeline.select", {"clips": [video["clip"]]})
         win._seek_program(int(video["start"]) + (int(video["end"]) - int(video["start"])) // 2)
-        assert wait_until(app, lambda: props.clip is not None and props.clip.get("clip") == video["clip"] and props.scroll.isVisibleTo(props), 20_000)
+        assert wait_until(app, lambda: props.clip is not None and props.clip.get("clip") == video["clip"] and props.scroll_area.isVisibleTo(props), 20_000)
         assert props.title.text() == video.get("name")
         assert props.speed.text().startswith(tr("Speed {n}%").split("{")[0])
         for title in ("Transform", "Crop"):
@@ -11584,7 +11641,7 @@ def test_properties_panel(app, tmp_path: Path):
 
         # a Scale scrub (half a percent a pixel) is one undo step
         scale = spin("properties.motion.scale")
-        props.scroll.ensureWidgetVisible(scale)
+        props.scroll_area.ensureWidgetVisible(scale)
         app.processEvents()
         start = scale.value()
         line = scale.lineEdit()
@@ -11653,7 +11710,7 @@ def test_properties_panel(app, tmp_path: Path):
         # a graphic clip shows the graphic editor
         win.execute("graphics.newText", {"text": "Props"})
         assert wait_until(app, lambda: props.graphic.isVisibleTo(props) and props.graphic.editor.param("text") == "Props", 20_000)
-        assert not props.scroll.isVisibleTo(props) and not props.graphic.tabs.isVisibleTo(props)
+        assert not props.scroll_area.isVisibleTo(props) and not props.graphic.tabs.isVisibleTo(props)
     finally:
         win._quit_confirmed = True
         win.close()
@@ -12426,6 +12483,35 @@ def test_marketing_commands_ask_for_their_spreadsheet_and_report_results(app, tm
     assert result_status("export.batchVariants", None) is None
     assert result_status("markers.addBeats", {"count": "x", "bpm": True}) == "0 beat markers added (0.0 BPM)"
     assert result_status("file.save", {}) is None
+
+
+def test_the_marker_menu_sets_and_clears_the_shot_reference(app, monkeypatch):
+    """PS-2: Markers panel ▸ right-click ▸ Shot Reference… sends ``markers.edit {shotRef}``; a
+    cancelled or unchanged dialog sends nothing."""
+    from cfa4_qt.panels import info
+    from PySide6 import QtGui
+
+    panel = info.MarkersPanel()
+    sent = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.list.set_markers([{"id": 7, "start": 0, "name": "A", "shotRef": "old"}], 1, "")
+    answers = iter([("  new  ", True), ("x", False), ("old", True), ("", True)])
+    asked = []
+
+    def get_text(*args, **kwargs):
+        asked.append(kwargs.get("text"))
+        return next(answers)
+
+    monkeypatch.setattr(info.QInputDialog, "getText", get_text)
+    menu = panel.list.menu_for(0)
+    action = next(a for a in menu.findChildren(QtGui.QAction) if a.objectName() == "markers.menu.shotRef")
+    for _ in range(4):
+        action.trigger()
+    assert asked == ["old"] * 4
+    assert sent == [
+        ("markers.edit", {"target": "program", "marker": 7, "shotRef": "new"}),
+        ("markers.edit", {"target": "program", "marker": 7, "shotRef": ""}),
+    ]
 
 
 def test_batch_shots_asks_for_the_marker_kind_and_the_folder(app, tmp_path: Path, monkeypatch):
@@ -13349,7 +13435,7 @@ def _credits_people():
 
 
 def test_credits_sort_and_names_as_egui():
-    """crates/ui-egui/src/credits.rs's tests, on the Qt GUI's credits."""
+    """The former egui credits tests, on the Qt GUI's credits."""
     from cfa4_qt.credits import Contributor, day, group, signed, sorted_contributors
 
     p = Contributor("bob", "Bobby", None)
@@ -13429,7 +13515,7 @@ def test_about_window_as_egui(app, fake_engine: Path, tmp_path: Path):
         assert count.text() == "4 contributors · 4 commits"
 
         def names() -> list[str]:
-            body = dlg.scroll.widget()
+            body = dlg.credits_scroll.widget()
             return [re.sub("<[^>]+>", "", w.text()) for w in body.findChildren(QtWidgets.QLabel) if w.text().startswith("<a ")]
 
         # first commit, oldest first (egui's default); a PR-only contributor last
@@ -15750,6 +15836,100 @@ def test_real_engine_credits_workspace(app, tmp_path: Path):
         engine.stop()
 
 
+def test_selected_credits_are_the_ones_with_every_page_selected():
+    from cfa4_qt.panels.credits import credits_pages, selected_credits
+
+    def sequence(selection: list) -> dict:
+        items = [{"clip": 1, "credits": 1}, {"clip": 2, "credits": 1}, {"clip": 5, "credits": 5}, {"clip": 9, "credits": None}]
+        return {"video": [{"items": items}, {"items": [{"clip": 10}, "x"]}, None], "selection": selection}
+
+    assert credits_pages(sequence([])) == {1: 1, 2: 1, 5: 5}
+    assert selected_credits(sequence([1, 2, 9])) == 1
+    assert selected_credits(sequence([2, 10])) is None  # one page is not the whole credits
+    assert selected_credits(sequence([2, 5])) == 5
+    assert selected_credits(sequence([])) is None and selected_credits(None) is None
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_select_entire_credits(app, tmp_path: Path):
+    """C22b: the clip menu of a credits page selects the whole credits; an open Credits window shows
+    them, follows a refresh, and goes back to a spreadsheet when one is chosen."""
+    from cfa4_qt.i18n import tr
+    from cfa4_qt.main_window import MainWindow
+    from cfa4_qt.panels.credits import credits_pages, selected_credits
+
+    # everything under the engine's data directory, which it may read and write in any setup
+    data = tmp_path / "data"
+    data.mkdir()
+    sheet = data / "credits.csv"
+    sheet.write_text("Body,Page Style,Page Runtime\nFIRST,Card,60s\nSECOND,Card,60s\nTHIRD,Card,60s\n", encoding="utf-8")
+    other = data / "other.csv"
+    other.write_text("Body,Page Style\nALONE,Card\n", encoding="utf-8")
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(data)])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    canvas = win.timeline.canvas
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and "graphics.credits.select" in win.registry.commands, 60_000)
+        canvas.setMinimumHeight(480)
+        win.execute("graphics.credits.import", {"path": str(sheet), "time": 0})
+        assert wait_until(app, lambda: len(credits_pages(win.sequence)) == 3, 30_000)
+        win.execute("timeline.select", {"clips": []})
+        assert wait_until(app, lambda: win.sequence["selection"] == [], 10_000)
+
+        def menu_on(credits: bool):
+            row, clip = next((r, c) for r in canvas.rows for c in r.track.get("items") or [] if (c.get("credits") is not None) is credits)
+            before = canvas.last_menu
+            QtTest.QTest.mouseClick(canvas, QtCore.Qt.MouseButton.RightButton, pos=canvas.clip_rect(row, clip).center().toPoint())
+            assert wait_until(app, lambda: canvas.last_menu is not before and canvas.last_menu.isVisible(), 10_000)
+            return canvas.last_menu
+
+        # the window first: it has no spreadsheet yet
+        win.invoke("graphics.credits.import")
+        dlg = win.credits_dialog
+        assert dlg is not None and dlg.placed is None and dlg.pages.rowCount() == 0
+        name = "timeline.clipMenu.graphics.credits.select"
+        menu = menu_on(True)
+        entry = menu.actions()[0]
+        assert entry.objectName() == name and entry.text() == tr("Select Entire Credits")
+        entry.trigger()
+        menu.close()
+        assert wait_until(app, lambda: selected_credits(win.sequence) is not None, 10_000)
+        assert set(credits_pages(win.sequence)) <= set(win.sequence["selection"])
+        # the open window shows them; they are placed already
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 3, 30_000), dlg.status.text()
+        assert dlg.placed in credits_pages(win.sequence) and dlg.status.text() == tr("Showing the credits selected on the timeline.")
+        assert not dlg.import_button.isEnabled() and dlg.save_button.isEnabled() and not dlg.styling.isEnabled()
+        assert wait_until(app, lambda: dlg.picture.pixmap() is not None and not dlg.picture.pixmap().isNull(), 30_000)
+        saved = data / "placed.cfa4credits"
+        dlg.save_to(str(saved))
+        assert wait_until(app, saved.is_file, 10_000), dlg.status.text()
+        # a refresh makes new clips: the window shows the new pages
+        sheet.write_text("Body,Page Style,Page Runtime\nFIRST,Card,60s\nSECOND,Card,60s\n", encoding="utf-8")
+        win.execute("graphics.credits.refresh", {"clip": dlg.placed})
+        assert wait_until(app, lambda: len(credits_pages(win.sequence)) == 2, 30_000)
+        win.execute("graphics.credits.select", {"clip": next(iter(credits_pages(win.sequence)))})
+        assert wait_until(app, lambda: selected_credits(win.sequence) is not None, 10_000)
+        win.invoke("graphics.credits.import")
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 2, 30_000), dlg.status.text()
+        # a spreadsheet chosen: back to it
+        dlg.choose_path(str(other))
+        assert dlg.placed is None and dlg.styling.isEnabled()
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1, 30_000), dlg.status.text()
+        assert dlg.import_button.isEnabled()
+        dlg.close()
+        # any other clip's menu has no such entry
+        assert name not in [a.objectName() for a in menu_on(False).actions()]
+        canvas.last_menu.close()
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
 def test_credits_files_from_the_command_line(tmp_path: Path):
     from cfa4_qt.__main__ import credits_file
 
@@ -15806,6 +15986,11 @@ def test_real_engine_credits_file_and_template_open_in_the_workspace(app, tmp_pa
         saved = tmp_path / "film.cfa4credits"
         engine.execute("graphics.credits.save", {"to": str(saved), "from": {"path": str(sheet)}})
         assert wait_until(app, saved.is_file, 20_000)
+        # C23a: the CFA4 Credits menu entry starts without a file: the full workspace, empty
+        win.open_credits_workspace()
+        assert win.credits_dialog is not None and win.credits_dialog.isVisible() and win.credits_dialog.full_view
+        assert win.credits_dialog.path.text() == ""
+        win.credits_dialog.close()
         win.open_credits_file(str(saved))
         dlg = win.credits_dialog
         assert dlg is not None and dlg.isVisible() and dlg.full_view
@@ -16203,20 +16388,20 @@ def test_real_engine_load_kdm_dialog(app, tmp_path: Path):
         dlg = win.kdm_dialog
         assert dlg is not None and dlg.isVisible()
         dlg.load()
-        assert dlg.result.toPlainText() == "Choose the KDM file and the private key."
+        assert dlg.result_box.toPlainText() == "Choose the KDM file and the private key."
         dlg.kdm_path.setText(str(tmp_path / "kdm.xml"))
         dlg.key_path.setText(str(tmp_path / "other.pem"))
         dlg.load()
-        assert wait_until(app, lambda: "not made for this private key" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
+        assert wait_until(app, lambda: "not made for this private key" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
         dlg.key_path.setText(str(tmp_path / "key.pem"))
         # #1028: an unsigned KDM is refused, also with the box ticked
         assert not dlg.allow_unverified.isChecked()
         for tick in (False, True):
             dlg.allow_unverified.setChecked(tick)
-            dlg.result.clear()
+            dlg.result_box.clear()
             dlg.load()
-            assert wait_until(app, lambda: "not signed" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
-            assert "not loaded" in dlg.result.toPlainText()
+            assert wait_until(app, lambda: "not signed" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
+            assert "not loaded" in dlg.result_box.toPlainText()
         if not (tmp_path / "plain.xml").exists():
             assert not os.environ.get("CFA4_REQUIRE_ORACLES"), "xmlsec1 not found"
             pytest.skip("xmlsec1 not found")
@@ -16224,18 +16409,18 @@ def test_real_engine_load_kdm_dialog(app, tmp_path: Path):
         dlg.kdm_path.setText(str(tmp_path / "plain.xml"))
         dlg.allow_unverified.setChecked(False)
         dlg.load()
-        assert wait_until(app, lambda: "certificate chain does not check out" in dlg.result.toPlainText(), 20_000), dlg.result.toPlainText()
+        assert wait_until(app, lambda: "certificate chain does not check out" in dlg.result_box.toPlainText(), 20_000), dlg.result_box.toPlainText()
         dlg.allow_unverified.setChecked(True)
         dlg.load()
-        assert wait_until(app, lambda: dlg.result.toPlainText().startswith("Encrypted Test: 1 keys loaded"), 20_000), dlg.result.toPlainText()
-        assert "MDAK" in dlg.result.toPlainText() and "5a5a5a5a-5a5a" in dlg.result.toPlainText()
-        last = dlg.result.toPlainText().splitlines()[-1]
+        assert wait_until(app, lambda: dlg.result_box.toPlainText().startswith("Encrypted Test: 1 keys loaded"), 20_000), dlg.result_box.toPlainText()
+        assert "MDAK" in dlg.result_box.toPlainText() and "5a5a5a5a-5a5a" in dlg.result_box.toPlainText()
+        last = dlg.result_box.toPlainText().splitlines()[-1]
         assert last.startswith("Signature not verified: certificate CS.signer") and "ST 430-2" in last, last
         got: list = []
         engine.execute("dcp.keys", {}, on_reply=lambda r, _b: got.append(r))
         assert wait_until(app, lambda: got, 10_000) and got[0]["keyIds"] == ["5a5a5a5a-5a5a-5a5a-5a5a-5a5a5a5a5a5a"]
         dlg.forget()
-        assert wait_until(app, lambda: dlg.result.toPlainText() == "DCP keys forgotten", 10_000)
+        assert wait_until(app, lambda: dlg.result_box.toPlainText() == "DCP keys forgotten", 10_000)
         got.clear()
         engine.execute("dcp.keys", {}, on_reply=lambda r, _b: got.append(r))
         assert wait_until(app, lambda: got, 10_000) and got[0]["keyIds"] == []
@@ -16888,3 +17073,60 @@ def test_export_hardware_options_follow_the_gpu_caps(app):
     patch = rows.patch({"hwBFrameRefs", "hwTemporalFilter"}, {"hwBFrameRefs": True, "hwTemporalFilter": True})
     assert patch == {"hardwareTuning": {"hierarchicalB": True, "temporalFilter": True}}
     dlg.deleteLater()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
+    """CFA4-FINAL-PLAN F4 (W-1): the panel adds a note through the engine, lists it and removes it."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None, 60_000)
+        panel = win.review_notes
+        win.docks["Review Notes"].show()
+        win.docks["Review Notes"].raise_()
+        assert wait_until(app, panel.isVisible)
+        panel.text.setText("too dark?")
+        panel.add_button.click()
+        assert wait_until(app, lambda: panel.list.count() == 1)
+        assert panel.list.item(0).text().endswith("Note: too dark?")
+        panel.list.setCurrentRow(0)
+        panel.remove_button.click()
+        assert wait_until(app, lambda: panel.list.count() == 0)
+    finally:
+        engine.stop()
+        win.close()
+
+
+def test_lumetri_shows_lut_warnings_and_asks_about_an_imported_lut(app, monkeypatch):
+    """A questionable LUT pairing is named under its row, and Browse… sends what the user said
+    about the file (CFA4-PROFESSIONAL-COLOR-SUITE-001 C0)."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    state = {"clip": 7, "effect": 0, "params": {"input_lut": {"value": ""}}, "luts": {"input": [{"ref": "", "name": "None"}], "look": [], "spaces": [{"id": "rec709", "label": "Rec. 709"}]}}
+    panel.set_state({**state, "warnings": [{"slot": "input_lut", "code": "space_mismatch", "lutSpace": "Rec. 709", "signalSpace": "Rec. 2100 PQ"}]})
+    note = panel.lut_warnings["input_lut"]
+    assert not note.isHidden() and "Rec. 2100 PQ" in note.text() and panel.lut_warnings["look_lut"].isHidden()
+    panel.set_state(state)
+    assert note.isHidden()
+
+    def answer(dialog: QtWidgets.QDialog) -> int:
+        combo = dialog.findChild(QtWidgets.QComboBox, "lumetri.lutInfo.inputSpace")
+        combo.setCurrentIndex(combo.findData("rec709"))
+        return QtWidgets.QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(lm.QDialog, "exec", answer)
+    monkeypatch.setattr(lm.QFileDialog, "getOpenFileName", lambda *a, **k: ("/tmp/a.cube", ""))
+    combo = panel.combos["input_lut"]
+    panel._lut("input_lut", combo.findData("__browse__"))
+    monkeypatch.setattr(lm.QDialog, "exec", lambda _d: QtWidgets.QDialog.DialogCode.Rejected)
+    panel._lut("input_lut", combo.findData("__browse__"))  # cancelled: nothing is sent
+    assert sent == [("lumetri.setInputLut", {"clip": 7, "path": "/tmp/a.cube", "inputSpace": "rec709"})]

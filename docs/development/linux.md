@@ -190,7 +190,7 @@ distribution/licence compliance review. The .deb and the tarball use Ubuntu's
 `python3-pyside6.*` and bundle nothing (`python/tests/test_qt_not_bundled.py`).
 
 No package carries or starts the egui editor (owner decisions 2026-11-12 and 2026-11-14,
-[`docs/plans/CFA4-QT6-FINISH-001.md`](../plans/CFA4-QT6-FINISH-001.md) Q4.3). The application-menu entry of the .deb and the tar.gz starts `cfa4-qt` (owner decision 2026-11-12): files opened with it are handled as egui handles them
+[`docs/plans/CFA4-QT6-FINISH-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-QT6-FINISH-001.md) Q4.3). The application-menu entry of the .deb and the tar.gz starts `cfa4-qt` (owner decision 2026-11-12): files opened with it are handled as egui handles them
 (the first `.fcproj` opens, every other file is imported, credits files open in the Credits workspace). The
 `cfa4` command is a copy of the Qt GUI's launcher in every package; only the engine (`cfa4-cli`) is
 compiled. In a checkout the egui editor still runs with `cargo run -p cfa4` until its removal (Q5).
@@ -217,7 +217,7 @@ version per namespace (`objdump -T`), and the `dlopen` library names that `ldd` 
 installs nothing. A report from any other host is marked as not valid F9 evidence.
 
 Latest measurement (2026-11-08, GitHub-hosted Ubuntu 26.04.1 runner, valid F9 evidence): glibc ≥ 2.43
-(unchanged); see `docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md` (previous: `F2-01-RUNTIME-DEPS-2026-10-25.md`).
+(unchanged); see `https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md` (previous: `F2-01-RUNTIME-DEPS-2026-10-25.md`).
 
 ## Remaining tasks (intentionally not claimed as implemented)
 

@@ -120,7 +120,7 @@ default formats. `--without-ffmpeg` exists only for local tarball tests, and
 `scripts/release/verify_cfa4_packages.py` rejects such a package.
 
 The jobs run on `ubuntu-26.04`, so the binaries need glibc 2.43 or newer (measured with
-`scripts/dev/audit-runtime-deps.sh`, see `docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md`). The deb
+`scripts/dev/audit-runtime-deps.sh`, see `https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md`). The deb
 declares `libc6 (>= 2.43)`, so older systems refuse the install. Moving the job to a newer image
 raises the floor, so re-run the measurement and update `nfpm.yaml` with it.
 After packaging, the job prints the `.deb`'s metadata and contents, runs `ldd` on the binary.
