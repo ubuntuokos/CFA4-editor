@@ -1101,7 +1101,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 951 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (41)
 
@@ -1316,7 +1316,7 @@ A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `luts.rs` | enum | `LutWarningCode` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
-### Render, kompozíció, előnézet, proxy (75)
+### Render, kompozíció, előnézet, proxy (77)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1391,6 +1391,8 @@ A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `plan.rs` | struct | `ExportExecutionPlan` |
 | `cfa4-smart-edit` | `plan.rs` | struct | `PlanSegment` |
 | `cfa4-smart-edit` | `plan.rs` | struct | `SegmentSource` |
+| `cfa4-smart-edit` | `render_slices.rs` | struct | `RenderSlice` |
+| `cfa4-smart-edit` | `render_slices.rs` | struct | `SlicePlan` |
 | `cfa4-smart-edit` | `smart_render.rs` | enum | `RenderRefusal` |
 | `cfa4-smart-edit` | `smart_render.rs` | struct | `SmartRenderPlan` |
 | `cfa4-smart-edit` | `smart_render.rs` | struct | `SmartRenderRequest` |
