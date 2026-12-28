@@ -6653,6 +6653,30 @@ export.summary	Low	დაბალი
 	The driver catalog could not be read.	დრაივერების კატალოგის წაკითხვა ვერ მოხერხდა.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset მიუთითებს DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1-ს და შეიცავს ვალიდურ MainSoundConfiguration-ს (RDD 52, ნაწილი 8.6, ST 429-16)
 	Cloner…	კლონერი…
+	Aligned	გასწორებული
+	Clear All Strokes	ყველა მონასმის წაშლა
+	Clone source: {x}, {y}	კლონირების წყარო: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	კლონირების წყაროს დასაყენებლად სურათზე Ctrl+დაწკაპეთ.
+	Delete Stroke	მონასმის წაშლა
+	Erase	საშლელი
+	Flow	ნაკადი
+	Hardness	სიმკვრივე
+	Mirror source	წყაროს არეკვლა
+	No clone source: Ctrl+click on the picture.	კლონირების წყარო არ არის: სურათზე Ctrl+დაწკაპეთ.
+	Opacity follows pressure	გაუმჭვირვალობა მიჰყვება წნევას
+	Paint on monitor	დახატვა მონიტორზე
+	Paint this frame only	მხოლოდ ამ კადრზე ხატვა
+	Sample earlier strokes	წინა მონასმებიდანაც აღება
+	Show source under the pointer	წყაროს ჩვენება მაჩვენებლის ქვეშ
+	Size follows pressure	ზომა მიჰყვება წნევას
+	Source frame offset	წყაროს კადრის წანაცვლება
+	Source rotation	წყაროს შებრუნება
+	Source scale	წყაროს მასშტაბი
+	Spacing	ინტერვალი
+	Stroke {n}: {tool}	მონასმი {n}: {tool}
+	Strokes	მონასმები
+	The source is outside the picture: nothing is painted here.	წყარო სურათის გარეთაა: აქ არაფერი იხატება.
+	Tool	ხელსაწყო
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ტრანსკრიფცია
 	GENERATING	გენერირება

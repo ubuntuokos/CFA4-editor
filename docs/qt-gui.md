@@ -102,6 +102,15 @@ sequences in cd/m². They are view parameters of `frame.render` (`assist`, `cfa4
 nothing is stored in the project, and export, render previews, proxies and scopes never see them.
 The gamut warning needs the linear picture, so that frame is composited on the CPU.
 
+## Painting on the Program monitor (Paint effect)
+
+Apply the Paint effect to a clip, then turn on **Paint on monitor** in Effect Controls. **Ctrl+click**
+on the picture sets the clone source; a drag paints one stroke (one undo step). A pen's pressure is
+sent with the points and its eraser end erases. **Esc** drops the stroke being drawn, then ends
+painting. A clone from another frame (source frame offset) has no source preview. The settings, the
+stroke list (enable, delete, clear) are in Effect Controls; the strokes live in the project and are
+edited with the `paint.*` commands.
+
 ## Architecture
 
 ```text

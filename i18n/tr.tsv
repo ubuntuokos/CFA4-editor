@@ -6651,6 +6651,30 @@ export.summary	Low	düşük
 	The driver catalog could not be read.	Sürücü kataloğu okunamadı.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset, DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 değerini belirtir ve geçerli bir MainSoundConfiguration verir (RDD 52, bölüm 8.6, ST 429-16)
 	Cloner…	Klonlayıcı…
+	Aligned	Hizalı
+	Clear All Strokes	Tüm vuruşları temizle
+	Clone source: {x}, {y}	Klon kaynağı: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Klon kaynağını belirlemek için resme Ctrl+tıklayın.
+	Delete Stroke	Vuruşu sil
+	Erase	Silgi
+	Flow	Akış
+	Hardness	Sertlik
+	Mirror source	Kaynağı aynala
+	No clone source: Ctrl+click on the picture.	Klon kaynağı yok: resme Ctrl+tıklayın.
+	Opacity follows pressure	Opaklık basınca bağlı
+	Paint on monitor	Monitörde boya
+	Paint this frame only	Yalnızca bu karede boya
+	Sample earlier strokes	Önceki vuruşlardan da örnek al
+	Show source under the pointer	Kaynağı imlecin altında göster
+	Size follows pressure	Boyut basınca bağlı
+	Source frame offset	Kaynak kare ofseti
+	Source rotation	Kaynak döndürme
+	Source scale	Kaynak ölçeği
+	Spacing	Aralık
+	Stroke {n}: {tool}	{n}. vuruş: {tool}
+	Strokes	Vuruşlar
+	The source is outside the picture: nothing is painted here.	Kaynak resmin dışında: buraya hiçbir şey boyanmaz.
+	Tool	Araç
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRİPT
 	GENERATING	OLUŞTURULUYOR

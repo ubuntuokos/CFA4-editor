@@ -6653,6 +6653,30 @@ export.summary	Low	nizka
 	The driver catalog could not be read.	Kataloga gonilnikov ni bilo mogoče prebrati.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset navaja DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 in vsebuje veljavno MainSoundConfiguration (RDD 52, razdelek 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Poravnano
+	Clear All Strokes	Počisti vse poteze
+	Clone source: {x}, {y}	Vir kloniranja: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik na sliko za nastavitev vira kloniranja.
+	Delete Stroke	Izbriši potezo
+	Erase	Radirka
+	Flow	Pretok
+	Hardness	Trdota
+	Mirror source	Zrcali vir
+	No clone source: Ctrl+click on the picture.	Ni vira kloniranja: Ctrl+klik na sliko.
+	Opacity follows pressure	Neprosojnost sledi pritisku
+	Paint on monitor	Riši na monitorju
+	Paint this frame only	Riši samo na tej sličici
+	Sample earlier strokes	Vzorči tudi prejšnje poteze
+	Show source under the pointer	Pokaži vir pod kazalcem
+	Size follows pressure	Velikost sledi pritisku
+	Source frame offset	Zamik izvorne sličice
+	Source rotation	Zasuk vira
+	Source scale	Merilo vira
+	Spacing	Razmik
+	Stroke {n}: {tool}	Poteza {n}: {tool}
+	Strokes	Poteze
+	The source is outside the picture: nothing is painted here.	Vir je zunaj slike: tu se nič ne nariše.
+	Tool	Orodje
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	PREPIS
 	GENERATING	USTVARJANJE

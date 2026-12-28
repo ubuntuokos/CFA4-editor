@@ -93,6 +93,30 @@
 	Clear Selected Marker	Ausgewählten Marker entfernen
 	Clip	Clip
 	Cloner…	Klonierer…
+	Aligned	Ausgerichtet
+	Clear All Strokes	Alle Striche löschen
+	Clone source: {x}, {y}	Klonquelle: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Strg+Klick auf das Bild, um die Klonquelle festzulegen.
+	Delete Stroke	Strich löschen
+	Erase	Radieren
+	Flow	Fluss
+	Hardness	Härte
+	Mirror source	Quelle spiegeln
+	No clone source: Ctrl+click on the picture.	Keine Klonquelle: Strg+Klick auf das Bild.
+	Opacity follows pressure	Deckkraft folgt dem Druck
+	Paint on monitor	Auf dem Monitor malen
+	Paint this frame only	Nur auf diesem Frame malen
+	Sample earlier strokes	Frühere Striche mit aufnehmen
+	Show source under the pointer	Quelle unter dem Zeiger zeigen
+	Size follows pressure	Größe folgt dem Druck
+	Source frame offset	Frameversatz der Quelle
+	Source rotation	Drehung der Quelle
+	Source scale	Skalierung der Quelle
+	Spacing	Abstand
+	Stroke {n}: {tool}	Strich {n}: {tool}
+	Strokes	Striche
+	The source is outside the picture: nothing is painted here.	Die Quelle liegt außerhalb des Bildes: Hier wird nichts gemalt.
+	Tool	Werkzeug
 	Particle Emitter…	Partikelemitter…
 	Close	Schließen
 	Close All Other Projects	Alle anderen Projekte schließen

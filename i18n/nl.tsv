@@ -6650,6 +6650,30 @@ export.summary	Low	laag
 	The driver catalog could not be read.	De stuurprogrammacatalogus kon niet worden gelezen.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Het CompositionMetadataAsset noemt het DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 en geeft een geldige MainSoundConfiguration (RDD 52, sectie 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Uitgelijnd
+	Clear All Strokes	Alle streken wissen
+	Clone source: {x}, {y}	Kloonbron: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik op het beeld om de kloonbron in te stellen.
+	Delete Stroke	Streek verwijderen
+	Erase	Gum
+	Flow	Stroom
+	Hardness	Hardheid
+	Mirror source	Bron spiegelen
+	No clone source: Ctrl+click on the picture.	Geen kloonbron: Ctrl+klik op het beeld.
+	Opacity follows pressure	Dekking volgt de druk
+	Paint on monitor	Schilderen op de monitor
+	Paint this frame only	Alleen op dit frame schilderen
+	Sample earlier strokes	Ook eerdere streken bemonsteren
+	Show source under the pointer	Bron onder de aanwijzer tonen
+	Size follows pressure	Grootte volgt de druk
+	Source frame offset	Frameverschuiving van de bron
+	Source rotation	Rotatie van de bron
+	Source scale	Schaal van de bron
+	Spacing	Tussenruimte
+	Stroke {n}: {tool}	Streek {n}: {tool}
+	Strokes	Streken
+	The source is outside the picture: nothing is painted here.	De bron ligt buiten het beeld: hier wordt niets geschilderd.
+	Tool	Gereedschap
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSCRIPTIE
 	GENERATING	GENEREREN

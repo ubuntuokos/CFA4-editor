@@ -6653,6 +6653,30 @@ export.summary	Low	ниско
 	The driver catalog could not be read.	Каталогът с драйвери не може да бъде прочетен.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset посочва DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и дава валидна MainSoundConfiguration (RDD 52, раздел 8.6, ST 429-16)
 	Cloner…	Клонер…
+	Aligned	Подравнено
+	Clear All Strokes	Изчистване на всички щрихи
+	Clone source: {x}, {y}	Източник за клониране: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Щракнете с Ctrl върху картината, за да зададете източника за клониране.
+	Delete Stroke	Изтриване на щриха
+	Erase	Изтриване
+	Flow	Поток
+	Hardness	Твърдост
+	Mirror source	Огледален източник
+	No clone source: Ctrl+click on the picture.	Няма източник за клониране: щракнете с Ctrl върху картината.
+	Opacity follows pressure	Непрозрачността следва натиска
+	Paint on monitor	Рисуване на монитора
+	Paint this frame only	Рисуване само на този кадър
+	Sample earlier strokes	Вземане и от предишните щрихи
+	Show source under the pointer	Показване на източника под показалеца
+	Size follows pressure	Размерът следва натиска
+	Source frame offset	Отместване на изходния кадър
+	Source rotation	Завъртане на източника
+	Source scale	Мащаб на източника
+	Spacing	Разстояние
+	Stroke {n}: {tool}	Щрих {n}: {tool}
+	Strokes	Щрихи
+	The source is outside the picture: nothing is painted here.	Източникът е извън картината: тук нищо не се рисува.
+	Tool	Инструмент
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРИРАНЕ

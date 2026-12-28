@@ -1476,6 +1476,30 @@
 	Client	客户端
 	Clip	剪辑
 	Cloner…	克隆器…
+	Aligned	对齐
+	Clear All Strokes	清除所有笔触
+	Clone source: {x}, {y}	仿制源：{x}, {y}
+	Ctrl+click on the picture to set the clone source.	按住 Ctrl 单击画面以设置仿制源。
+	Delete Stroke	删除笔触
+	Erase	橡皮擦
+	Flow	流量
+	Hardness	硬度
+	Mirror source	镜像源
+	No clone source: Ctrl+click on the picture.	没有仿制源：请按住 Ctrl 单击画面。
+	Opacity follows pressure	不透明度随压力变化
+	Paint on monitor	在监视器上绘制
+	Paint this frame only	仅在此帧上绘制
+	Sample earlier strokes	同时采样之前的笔触
+	Show source under the pointer	在指针下显示源
+	Size follows pressure	大小随压力变化
+	Source frame offset	源帧偏移
+	Source rotation	源旋转
+	Source scale	源缩放
+	Spacing	间距
+	Stroke {n}: {tool}	笔触 {n}：{tool}
+	Strokes	笔触
+	The source is outside the picture: nothing is painted here.	源位于画面之外：此处不会绘制任何内容。
+	Tool	工具
 	Clip Level	剪辑电平
 	Clipping	削波
 	Clock Wipe	时钟擦除

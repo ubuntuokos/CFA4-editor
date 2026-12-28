@@ -6644,6 +6644,30 @@
 	The driver catalog could not be read.	드라이버 카탈로그를 읽을 수 없습니다.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1을 명시하고 유효한 MainSoundConfiguration을 제공합니다(RDD 52 8.6절, ST 429-16)
 	Cloner…	복제기…
+	Aligned	정렬됨
+	Clear All Strokes	모든 획 지우기
+	Clone source: {x}, {y}	복제 원본: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	화면을 Ctrl+클릭하여 복제 원본을 지정하세요.
+	Delete Stroke	획 삭제
+	Erase	지우개
+	Flow	흐름
+	Hardness	경도
+	Mirror source	원본 반전
+	No clone source: Ctrl+click on the picture.	복제 원본 없음: 화면을 Ctrl+클릭하세요.
+	Opacity follows pressure	필압에 따라 불투명도 조절
+	Paint on monitor	모니터에서 칠하기
+	Paint this frame only	이 프레임에만 칠하기
+	Sample earlier strokes	이전 획도 샘플링
+	Show source under the pointer	포인터 아래에 원본 표시
+	Size follows pressure	필압에 따라 크기 조절
+	Source frame offset	원본 프레임 오프셋
+	Source rotation	원본 회전
+	Source scale	원본 비율
+	Spacing	간격
+	Stroke {n}: {tool}	획 {n}: {tool}
+	Strokes	획
+	The source is outside the picture: nothing is painted here.	원본이 화면 밖에 있습니다: 여기에는 아무것도 칠해지지 않습니다.
+	Tool	도구
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	전사
 	GENERATING	생성 중

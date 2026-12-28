@@ -6650,6 +6650,30 @@ export.summary	Low	thấp
 	The driver catalog could not be read.	Không thể đọc danh mục trình điều khiển.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nêu DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 và cung cấp MainSoundConfiguration hợp lệ (RDD 52, mục 8.6, ST 429-16)
 	Cloner…	Bộ nhân bản…
+	Aligned	Căn chỉnh
+	Clear All Strokes	Xóa tất cả nét vẽ
+	Clone source: {x}, {y}	Nguồn nhân bản: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+bấm vào hình để đặt nguồn nhân bản.
+	Delete Stroke	Xóa nét vẽ
+	Erase	Tẩy
+	Flow	Dòng chảy
+	Hardness	Độ cứng
+	Mirror source	Lật nguồn
+	No clone source: Ctrl+click on the picture.	Chưa có nguồn nhân bản: Ctrl+bấm vào hình.
+	Opacity follows pressure	Độ mờ theo lực nhấn
+	Paint on monitor	Vẽ trên màn hình xem
+	Paint this frame only	Chỉ vẽ trên khung hình này
+	Sample earlier strokes	Lấy mẫu cả các nét trước đó
+	Show source under the pointer	Hiện nguồn dưới con trỏ
+	Size follows pressure	Kích thước theo lực nhấn
+	Source frame offset	Độ lệch khung hình nguồn
+	Source rotation	Xoay nguồn
+	Source scale	Tỷ lệ nguồn
+	Spacing	Khoảng cách
+	Stroke {n}: {tool}	Nét {n}: {tool}
+	Strokes	Các nét
+	The source is outside the picture: nothing is painted here.	Nguồn nằm ngoài hình: không có gì được vẽ ở đây.
+	Tool	Công cụ
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	BẢN GHI
 	GENERATING	ĐANG TẠO
