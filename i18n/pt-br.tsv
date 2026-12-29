@@ -7091,3 +7091,12 @@
 	Update	Atualizar
 	Build	Criar
 	Explainer video scenes: {count}	Cenas do vídeo explicativo: {count}
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	O KDM está bem formado e indica uma composição, um período de validade e chaves (ST 430-1 seção 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	A assinatura do KDM é verificada e cobre as duas partes autenticadas (ST 430-1 seção 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	O período de validade do KDM inclui o momento da verificação (ST 430-1 seções 6.3.7 e 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	O KDM é para uma composição do pacote (ST 430-1 seção 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	O KDM tem uma chave para cada arquivo de faixa criptografado de sua composição (ST 430-1 seção 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	O destinatário do KDM é o certificado do dispositivo de destino informado (ST 430-1 seção 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	O KDM não tem nenhuma chave que sua composição não use (ST 430-1 seção 6.3.9)
+	KDM Delivery	Entrega de KDM

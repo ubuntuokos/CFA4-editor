@@ -7090,3 +7090,12 @@
 	Update	更新
 	Build	作成
 	Explainer video scenes: {count}	解説ビデオのシーン数: {count}
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM は正しい形式で、コンポジション、有効期間、キーを指定している (ST 430-1 節 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM の署名は検証でき、認証された両方の部分を対象としている (ST 430-1 節 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM の有効期間に確認時刻が含まれている (ST 430-1 節 6.3.7 および 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM はパッケージ内のコンポジション向けである (ST 430-1 節 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM にはコンポジションの暗号化された各トラックファイルのキーがある (ST 430-1 節 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM の受信者は指定されたターゲット機器の証明書である (ST 430-1 節 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM にはコンポジションが使用しないキーがない (ST 430-1 節 6.3.9)
+	KDM Delivery	KDM の配信

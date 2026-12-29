@@ -7084,3 +7084,12 @@ export.summary	Low	žema
 	Update	Atnaujinti
 	Build	Sukurti
 	Explainer video scenes: {count}	Aiškinamojo vaizdo įrašo scenos: {count}
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM tinkamai sudarytas ir nurodo kompoziciją, galiojimo laikotarpį ir raktus (ST 430-1 skyrius 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM parašas patikrinamas ir apima abi autentifikuotas dalis (ST 430-1 skyrius 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM galiojimo laikotarpis apima patikros momentą (ST 430-1 skyriai 6.3.7 ir 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM skirtas paketo kompozicijai (ST 430-1 skyrius 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM turi raktą kiekvienam savo kompozicijos užšifruotam takelio failui (ST 430-1 skyrius 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM gavėjas yra nurodytas tikslinio įrenginio sertifikatas (ST 430-1 skyrius 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM neturi rakto, kurio jo kompozicija nenaudoja (ST 430-1 skyrius 6.3.9)
+	KDM Delivery	KDM pristatymas

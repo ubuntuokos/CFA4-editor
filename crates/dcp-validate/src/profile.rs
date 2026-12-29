@@ -39,6 +39,7 @@ pub const BUILTIN: &[&str] = &[
     "security",
     "delivery-preflight",
     "rdd52-bv21",
+    "kdm-delivery",
 ];
 
 const QUICK: &[&str] = &[AM_PRESENT, AM_DOCUMENT, AM_PATH_SAFE, AM_FILE_EXISTS, PKL_DOCUMENT, CPL_DOCUMENT];
@@ -67,6 +68,7 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("subtitle-accessibility", 2, "offers DCP.LANG.001, the syntax of the Language values (optional)"),
     ("audio-quality", 1, "first version (DCP-03)"),
     ("security", 1, "first version (DCP-03)"),
+    ("kdm-delivery", 1, "first version (DCP-32): the KDM rules DCP.KDM.001 to 007"),
     ("delivery-preflight", 1, "first version (DCP-03)"),
     ("delivery-preflight", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("delivery-preflight", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
@@ -193,6 +195,12 @@ impl Profile {
             }
             "subtitle-accessibility" => ("Subtitle & Accessibility", None, [QUICK, &[SUB_DOCUMENTS]].concat(), lang(vec![])),
             "audio-quality" => ("Audio Quality", None, [QUICK, &[AUD_PCM, AUD_LOUDNESS]].concat(), vec![IAB_TRACK]),
+            "kdm-delivery" => (
+                "KDM Delivery",
+                None,
+                [QUICK, &[KDM_DOCUMENT, KDM_SIGNATURE, KDM_WINDOW, KDM_COMPOSITION, KDM_KEYS]].concat(),
+                vec![KDM_RECIPIENT, KDM_UNUSED_KEYS],
+            ),
             "security" => ("Security", None, [QUICK, &[SIG_SIGNATURE, SIG_CERTIFICATES]].concat(), vec![]),
             "delivery-preflight" => (
                 "Delivery Preflight",

@@ -43,6 +43,13 @@ const IMPLEMENTED: &[&str] = &[
     SUB_DOCUMENTS,
     LANG_SYNTAX,
     NAME_ISDCF,
+    KDM_DOCUMENT,
+    KDM_SIGNATURE,
+    KDM_WINDOW,
+    KDM_COMPOSITION,
+    KDM_KEYS,
+    KDM_RECIPIENT,
+    KDM_UNUSED_KEYS,
     RDD52_PICTURE,
     RDD52_TLM,
     RDD52_SOUND,
@@ -200,6 +207,13 @@ impl Run<'_> {
             SUB_DOCUMENTS,
             NAME_ISDCF,
             LANG_SYNTAX,
+            KDM_DOCUMENT,
+            KDM_SIGNATURE,
+            KDM_WINDOW,
+            KDM_COMPOSITION,
+            KDM_KEYS,
+            KDM_RECIPIENT,
+            KDM_UNUSED_KEYS,
             RDD52_PICTURE,
             RDD52_TLM,
             RDD52_SOUND,
@@ -285,6 +299,7 @@ impl Run<'_> {
             return;
         }
         self.signatures(&files, &pkls, &cpls);
+        self.kdms(&cpls);
         if self.control.is_cancelled() {
             return;
         }
@@ -437,6 +452,24 @@ impl Run<'_> {
         self.findings.extend(findings);
         self.passed.insert(rule, passed);
         self.done.insert(rule);
+    }
+
+    /// DCP-32: the KDMs of the request against the compositions.
+    fn kdms(&mut self, cpls: &[(String, Composition)]) {
+        let profile = &self.request.profile;
+        if ![KDM_DOCUMENT, KDM_SIGNATURE, KDM_WINDOW, KDM_COMPOSITION, KDM_KEYS, KDM_RECIPIENT, KDM_UNUSED_KEYS].iter().any(|r| profile.contains(r)) {
+            return;
+        }
+        let at = self.request.at.unwrap_or_else(|| chrono::DateTime::from(std::time::SystemTime::now()));
+        let request = self.request;
+        let Some(results) = crate::kdm::check(cpls, &request.kdms, request.recipient_certificate.as_deref(), request.limits.document, at, self.control) else {
+            return;
+        };
+        for (rule, r) in results {
+            if self.request.profile.contains(rule) {
+                self.rule(rule, r);
+            }
+        }
     }
 
     /// DCP-10: the signatures of the CPLs and PKLs and their certificate chains.

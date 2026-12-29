@@ -7075,3 +7075,12 @@
 	Update	업데이트
 	Build	만들기
 	Explainer video scenes: {count}	설명 영상 장면 수: {count}
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM이 올바르게 구성되어 있으며 컴포지션, 유효 기간, 키를 지정한다 (ST 430-1 절 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM 서명이 검증되며 인증된 두 부분을 모두 포함한다 (ST 430-1 절 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM 유효 기간에 검사 시각이 포함된다 (ST 430-1 절 6.3.7 및 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM은 패키지의 컴포지션용이다 (ST 430-1 절 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM에 컴포지션의 암호화된 각 트랙 파일용 키가 있다 (ST 430-1 절 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM 수신자는 지정된 대상 장치 인증서이다 (ST 430-1 절 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM에 컴포지션이 사용하지 않는 키가 없다 (ST 430-1 절 6.3.9)
+	KDM Delivery	KDM 전달

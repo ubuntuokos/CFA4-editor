@@ -7081,3 +7081,12 @@ export.summary	Low	laag
 	Update	Bijwerken
 	Build	Maken
 	Explainer video scenes: {count}	Scènes in de uitlegvideo: {count}
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	De KDM is correct opgebouwd en noemt een compositie, een geldigheidsperiode en sleutels (ST 430-1 sectie 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	De handtekening van de KDM wordt geverifieerd en dekt beide geauthenticeerde delen (ST 430-1 sectie 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	De geldigheidsperiode van de KDM omvat het tijdstip van de controle (ST 430-1 secties 6.3.7 en 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	De KDM is bedoeld voor een compositie van het pakket (ST 430-1 sectie 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	De KDM heeft een sleutel voor elk versleuteld sporenbestand van zijn compositie (ST 430-1 sectie 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	De ontvanger van de KDM is het opgegeven certificaat van het doelapparaat (ST 430-1 sectie 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	De KDM heeft geen sleutel die zijn compositie niet gebruikt (ST 430-1 sectie 6.3.9)
+	KDM Delivery	KDM-levering

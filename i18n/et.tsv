@@ -7083,3 +7083,12 @@ export.summary	Low	madal
 	Update	Uuenda
 	Build	Loo
 	Explainer video scenes: {count}	Selgitava video stseene: {count}
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM on korrektselt vormistatud ning nimetab kompositsiooni, kehtivusaja ja võtmed (ST 430-1 jaotis 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM-i allkiri kontrollitakse ja see katab mõlemat autenditud osa (ST 430-1 jaotis 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM-i kehtivusaeg hõlmab kontrolli ajahetke (ST 430-1 jaotised 6.3.7 ja 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM on mõeldud paketi kompositsioonile (ST 430-1 jaotis 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM-il on võti iga selle kompositsiooni krüptitud rajafaili jaoks (ST 430-1 jaotis 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM-i saaja on antud sihtseadme sertifikaat (ST 430-1 jaotis 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-il pole võtit, mida selle kompositsioon ei kasuta (ST 430-1 jaotis 6.3.9)
+	KDM Delivery	KDM-i kohaletoimetamine

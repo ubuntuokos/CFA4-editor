@@ -7081,3 +7081,12 @@ export.summary	Low	nízká
 	Update	Aktualizovat
 	Build	Vytvořit
 	Explainer video scenes: {count}	Scény vysvětlujícího videa: {count}
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM je správně utvořená a uvádí kompozici, dobu platnosti a klíče (ST 430-1 oddíl 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Podpis KDM je ověřen a kryje obě ověřované části (ST 430-1 oddíl 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Doba platnosti KDM zahrnuje okamžik kontroly (ST 430-1 oddíly 6.3.7 a 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM je určena pro kompozici z balíčku (ST 430-1 oddíl 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM má klíč pro každý šifrovaný soubor stopy své kompozice (ST 430-1 oddíl 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Příjemcem KDM je zadaný certifikát cílového zařízení (ST 430-1 oddíl 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM nemá klíč, který její kompozice nepoužívá (ST 430-1 oddíl 6.3.9)
+	KDM Delivery	Doručení KDM

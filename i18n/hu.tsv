@@ -7349,3 +7349,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Update	Frissítés
 	Build	Építés
 	Explainer video scenes: {count}	A magyarázóvideó jelenetei: {count}
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	A KDM szabályosan felépített, és megnevez egy kompozíciót, egy érvényességi időszakot és kulcsokat (ST 430-1 szakasz 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	A KDM aláírása ellenőrizhető, és mindkét hitelesített részt lefedi (ST 430-1 szakasz 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	A KDM érvényességi időszaka tartalmazza az ellenőrzés időpontját (ST 430-1 szakaszok 6.3.7 és 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	A KDM a csomag egyik kompozíciójához tartozik (ST 430-1 szakasz 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	A KDM-ben van kulcs a kompozíció minden titkosított sávfájljához (ST 430-1 szakasz 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	A KDM címzettje a megadott célkészülék-tanúsítvány (ST 430-1 szakasz 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	A KDM-ben nincs olyan kulcs, amelyet a kompozíciója nem használ (ST 430-1 szakasz 6.3.9)
+	KDM Delivery	KDM-kézbesítés
