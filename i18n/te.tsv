@@ -23,7 +23,7 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see te.tsv.attribution.
 
-	Shows the 3-D Camera effect that was rendered last.	చివరిగా రెండర్ చేయబడిన 3D కెమెరా ప్రభావాన్ని చూపుతుంది.
+	Do not change	మార్చవద్దు
 export.summary	Low	తక్కువ
 
 

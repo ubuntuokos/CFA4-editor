@@ -7,7 +7,7 @@
 # copied; add entries the same way. Product and format names (CFA4, AAF, EDL…) keep
 # their spelling.
 
-	Shows the 3-D Camera effect that was rendered last.	Az utoljára renderelt 3D kamera hatást mutatja.
+	Do not change	Ne változtassa
 # Multi-camera (panels/multicam.py)
 # Remix (panels/remix.py)
 # Settings ▸ Media Backends and Help ▸ Restricted Codecs (ADR 0005, docs/licensing.md §7)

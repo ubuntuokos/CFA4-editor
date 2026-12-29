@@ -486,9 +486,19 @@ description is taken are left out of the list. Commands: `sequenceProfiles.list`
 pixel aspect and frame rate in one undo step and lists in `notApplied` what CFA4 sequences can't
 take yet (`interlaced`, `spherical`).
 
+Two optional fields, `"sampleRate"` (whole Hz, 8000 to 384000) and `"workingSpace"` (`rec709`,
+`rec2100-pq` or `rec2100-hlg`), make a profile also set the audio sample rate and the working colour
+space; a profile without them leaves the sequence's own values alone, as do all built-in profiles.
+A profile that has either field is written as `"version": 2`; one that has neither stays
+`"version": 1`, so older builds keep reading it. A version 1 file or bundle never has the fields: if
+one is present anyway it is ignored. A value outside the range, a colour space CFA4 does not know,
+or a wrong type makes the profile invalid and it is skipped like any other bad profile. The New
+Sequence dialog fills in the rate and colour space of the picked profile, and what the dialog shows
+when OK is pressed is what the new sequence gets.
+
 Sharing: `sequenceProfiles.export {path, descriptions?, overwrite?}` writes the user's own profiles
 (or the named ones, built-in included) as one bundle,
-`{"format": "cfa4.sequence-profiles", "version": 1, "profiles": [{…}, …]}` (each entry as in the
+`{"format": "cfa4.sequence-profiles", "version": 1 or 2, "profiles": [{…}, …]}` (the version is 2 when any entry uses the two optional fields; each entry as in the
 file above, without `format` and `version`), and refuses to replace an existing file unless
 `overwrite` is true. `sequenceProfiles.import {path, onConflict?}` reads a bundle or a single
 `cfa4.sequence-profile` file (at most 2 MiB, at most 2048 profiles) and never overwrites: a profile

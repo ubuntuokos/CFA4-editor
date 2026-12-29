@@ -16,7 +16,7 @@
 #     (not 効果), ぼかし, 音量, ビデオ, 再生ヘッド, イン点/アウト点.
 #   - "Horizontal"/"Vertical" are 水平/垂直 (guides, blur, axes); vertical text is "Vertical Text".
 
-	Shows the 3-D Camera effect that was rendered last.	最後にレンダリングされた3Dカメラエフェクトの状態を示します。
+	Do not change	変更しない
 
 # System appearance modes and theme cards.
 
