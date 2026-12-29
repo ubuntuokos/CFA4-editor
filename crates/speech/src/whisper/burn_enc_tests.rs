@@ -149,16 +149,6 @@ fn wrong_input_shape_is_invalid_input() {
     assert!(matches!(enc.run(&Tensors::new()), Err(AiError::InvalidInput(_))));
 }
 
-/// The reference machine: Vulkan lists the A1000 (display) first and the A4000 second.
-#[test]
-fn the_router_choice_maps_to_the_matching_adapter_not_the_first() {
-    let adapters = [(0x10de, 0x25b0, wgpu::DeviceType::DiscreteGpu), (0x10de, 0x24b0, wgpu::DeviceType::DiscreteGpu), (0x10005, 0x0, wgpu::DeviceType::Cpu)];
-    assert!(matches!(pick(&adapters, 0x10de, Some(0x24b0)), Ok(DeviceKind::DiscreteGpu(1))));
-    assert!(matches!(pick(&adapters, 0x10de, Some(0x25b0)), Ok(DeviceKind::DiscreteGpu(0))));
-    assert!(pick(&adapters, 0x1002, None).is_err());
-    assert!(pick(&adapters, 0x10de, Some(0x1234)).is_err());
-}
-
 #[test]
 fn an_unknown_maker_has_no_adapter() {
     let d = RouteDevice {

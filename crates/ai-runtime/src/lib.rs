@@ -303,5 +303,8 @@ pub fn run_routed<T>(router: &Router, task: &Task, mut work: impl FnMut(&Decisio
     }
 }
 
+#[cfg(feature = "vulkan")]
+pub mod vulkan;
+
 #[cfg(test)]
 mod tests;
