@@ -868,16 +868,18 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     let doc: Document = cfa4_captions::document_from_track(track, Tick::ZERO);
     let df = bool_p(p, "dropFrame").unwrap_or(true);
     let mut losses: Vec<String> = Vec::new();
+    let opts = WriteOptions { drop_frame: df, rate: Some(seq.settings.frame_rate) };
     let bytes = if format == Format::Ass {
         let rep = cfa4_captions::ass::write(&cfa4_captions::ass_track::ass_from_track(track, Tick::ZERO));
         losses = rep.losses;
         rep.text.into_bytes()
     } else {
-        cfa4_captions::write(&doc, format, WriteOptions { drop_frame: df, rate: Some(seq.settings.frame_rate) })
+        cfa4_captions::write(&doc, format, opts)
     };
+    let warnings = cfa4_captions::charset_warnings(&doc, format, opts);
     let n = doc.cues.len();
     s.services.write_file(&path, &bytes).map_err(|e| EngineError::Other(e.to_string()))?;
-    Ok(json!({"path": path, "format": format.name(), "captions": n, "bytes": bytes.len(), "losses": losses}))
+    Ok(json!({"path": path, "format": format.name(), "captions": n, "bytes": bytes.len(), "losses": losses, "warnings": warnings}))
 }
 
 fn delta_p(s: &Session, p: &Value) -> Option<Tick> {
