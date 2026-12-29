@@ -14,3 +14,8 @@ after an optional SHA-256 check. CLAP/LV2 hosting is a process-isolated contract
 step; this crate does not link a plugin binary.
 
 No `unsafe`, no panics on hostile input.
+
+`bank` renders a score offline on a local SF2 preset or SFZ file (`open_instrument`, `BankSampler`,
+`write_wav`). It plays key and velocity ranges, root key, tuning, attenuation, pan, loops and the
+envelope's attack and release; filters, LFOs, modulators and the other envelope stages are not
+applied. SFZ samples must be WAV files below the SFZ file's folder.
