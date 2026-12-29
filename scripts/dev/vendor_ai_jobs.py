@@ -33,11 +33,15 @@ AI_JOBS_REV = "e9484245725a759fb1ba5c6e889e05d599e3230d"
 # CFA4-AI_modules #631 (SMI-1)
 SPATIAL_REV = "bb053605adea84eed527d12ac33f96bb056160f9"
 
+# CFA4-AI_modules #679 (AGENTIC-E2)
+PMEM_REV = "6f6abd51a7498bceb9bfb3f168b4c2e2dce892f2"
+
 # The pinned commit of each crate; a crate moves to a newer commit without touching the others.
 REVS = {
     "cfa4-ai-runtime-api": AI_JOBS_REV,
     "cfa4-ai-jobs": AI_JOBS_REV,
     "cfa4-spatial-model": SPATIAL_REV,
+    "cfa4-pmem": PMEM_REV,
 }
 
 # name: (upstream crate directory, copied entries, path overrides of workspace dependencies)
@@ -59,6 +63,7 @@ CRATES = {
             "cfa4-geom": {"path": "../../../crates/geom"},
         },
     ),
+    "cfa4-pmem": ("crates/pmem", ["src", "README.md"], {}),
 }
 
 AI_JOBS_USE = "Used only by cfa4-engine for the ApprovalPort adapter (CFA4-AI-JOBS-001 WP5, D-I)."
@@ -69,6 +74,10 @@ NOTES = {
     "cfa4-spatial-model": (
         "cfa4-time and cfa4-geom",
         "Used only by cfa4-engine for the spatial analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2).",
+    ),
+    "cfa4-pmem": (
+        "",
+        "Used only by cfa4-store for the project memory (CFA4-AGENTIC-INTELLIGENCE-001 E2).",
     ),
 }
 
@@ -103,7 +112,7 @@ def manifest(name: str, original: dict, workspace: dict) -> str:
     pkg["repository"] = URL
     pkg["publish"] = False
     lines = [f"# Vendored by scripts/dev/vendor_ai_jobs.py from {URL} @ {rev}.",
-             f"# Adapted: workspace fields resolved, {local} are local paths,",
+             f"# Adapted: workspace fields resolved, {local} are local paths," if local else "# Adapted: workspace fields resolved,",
              "# test targets and workspace lints dropped.", "[package]"]
     lines += [f"{k} = {toml_value(v)}" for k, v in pkg.items()]
     dep_ws = workspace["dependencies"]
@@ -156,7 +165,7 @@ def vendor(name: str, checkout: Path) -> None:
         "original_crate_manifest_blob_sha1": blob(original_bytes),
         "note": "Sources and README copied byte-for-byte from the pinned upstream commit by "
                 "scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, "
-                f"{local} as local paths, no test targets). {use}",
+                + (f"{local} as local paths, " if local else "") + f"no test targets). {use}",
         "files": dict(sorted(files.items())),
     }
     (out / "SOURCE_MANIFEST.json").write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")

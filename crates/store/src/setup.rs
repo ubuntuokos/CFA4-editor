@@ -28,10 +28,10 @@ pub const MAP_NAME: &str = "cfa4map";
 const SOCKET_DIR: &str = "/var/run/postgresql";
 
 /// Schemas from the plan's map (§4.2). PG-1 creates the roles only; other phases own the DDL.
-const SCHEMAS: &[&str] = &["backlot", "cfa4_audit", "cfa4_files", "tasks", "ai", "cache", "mi", "registry", "train", "cfa4_store", "plan", "story"];
+const SCHEMAS: &[&str] = &["backlot", "cfa4_audit", "cfa4_files", "tasks", "ai", "cache", "mi", "registry", "train", "cfa4_store", "plan", "story", "pmem"];
 
 /// Owners that create objects from this crate's migrations, so they need CREATE on the database.
-const MIGRATE_SCHEMAS: &[&str] = &["tasks", "ai", "cache", "mi", "cfa4_store", "plan", "story"];
+const MIGRATE_SCHEMAS: &[&str] = &["tasks", "ai", "cache", "mi", "cfa4_store", "plan", "story", "pmem"];
 
 pub struct SetupOptions {
     /// Config home. The file is `<config_dir>/cfa4/db.toml`.
@@ -342,8 +342,9 @@ fn ensure_roles(port: u16) -> Result<bool, SetupError> {
             changed = true;
         }
     }
-    // pgvector for the embeddings; unaccent for the accent-insensitive word search (`mi.hu`)
-    for extension in ["vector", "unaccent"] {
+    // pgvector for the embeddings; unaccent for the accent-insensitive word search (`mi.hu`, and with
+    // pg_trgm `pmem.fold`)
+    for extension in ["vector", "unaccent", "pg_trgm"] {
         if ensure_extension(port, extension)? {
             changed = true;
         }
