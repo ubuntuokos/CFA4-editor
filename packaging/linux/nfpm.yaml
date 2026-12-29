@@ -132,6 +132,10 @@ contents:
   - src: ${STAGE}/usr/libexec/cfa4/cfa4-system-helper
     dst: /usr/libexec/cfa4/cfa4-system-helper
     file_info: { mode: 0755 }
+  # the PostgreSQL cluster setup (CFA4-DATA-PG-001 PG-V3): run by the helper's postgresql component and by the postinst
+  - src: ${STAGE}/usr/libexec/cfa4/cfa4-db-setup
+    dst: /usr/libexec/cfa4/cfa4-db-setup
+    file_info: { mode: 0755 }
 
 scripts:
   postinstall: packaging/linux/postinst.sh

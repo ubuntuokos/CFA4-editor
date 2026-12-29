@@ -858,6 +858,7 @@
 	Pinned Edges	Vastgemaakte randen
 	Point Text	Punttekst
 	Polygon Sides	Zijden veelhoek
+	Trim Path	Pad bijsnijden
 	Postroll	Naloop
 	Preroll	Voorloop
 	Responsive Design - Position	Responsief ontwerp - positie
@@ -1287,6 +1288,7 @@
 	Show Event Indicator	Gebeurtenisindicator tonen
 	Show Home	Startscherm tonen
 	Show Mask Tracker Preview	Voorbeeld van maskervolger tonen
+	Desktop notifications for long work and decisions	Bureaubladmeldingen voor lange taken en beslissingen
 	Show Open Dialog	Dialoogvenster Openen tonen
 	Show Project Load Error Dialog	Dialoogvenster voor laadfouten van project tonen
 	Show Rich Tool Tips	Uitgebreide tooltips tonen
@@ -6700,6 +6702,12 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	unknown	onbekend
+	Free memory {free}, reserved {reserved}	Vrij geheugen {free}, gereserveerd {reserved}
+	Processors reserved {reserved} of {budget}	Gereserveerde processors {reserved} van {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vrij VRAM {free}, gereserveerd {reserved}
+	Waiting for your decision	Wacht op uw beslissing
+	External request: {who}	Extern verzoek: {who}
 	Insert the selected words at the playhead	Geselecteerde woorden invoegen bij de afspeelkop
 	Overwrite with the selected words at the playhead	Bij de afspeelkop overschrijven met de geselecteerde woorden
 	Show Source Transcript (Shift+Z)	Brontranscriptie tonen (Shift+Z)
@@ -6721,6 +6729,10 @@ export.summary	Low	laag
 	Track plane forward and apply	Vlak vooruit volgen en toepassen
 	Tracking {done}/{total}	Volgen {done}/{total}
 	Plane applied	Vlak toegepast
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Door de kernel gedetecteerd
+	Kernel driver	Kernelstuurprogramma
+	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	External source: {summary}	Externe bron: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisie {revision}
@@ -6961,9 +6973,6 @@ export.summary	Low	laag
 	The levels must ascend.	De niveaus moeten oplopen.
 	The monitoring LUT is no longer in the project.	De monitoring-LUT staat niet meer in het project.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Door de kernel gedetecteerd
-	Kernel driver	Kernelstuurprogramma
-	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Een versleutelde Interop-compositie heeft haar ondertitels onversleuteld, omdat Interop-ondertitels niet kunnen worden versleuteld (ISDCF Doc 14)
 	Note on Picture	Notitie op het beeld
 	Click or drag on the Program monitor	Klik of sleep op de programmamonitor
@@ -7029,6 +7038,43 @@ export.summary	Low	laag
 	Get Camera	Camera ophalen
 	Set Camera	Camera instellen
 	Delete Camera	Camera verwijderen
+	Stopped with the engine	Samen met de engine gestopt
+	No finished tasks yet.	Nog geen beëindigde taken.
+	{n} unreadable records left out	{n} onleesbare records weggelaten
+	Low priority	Lage prioriteit
+	High priority	Hoge prioriteit
+	Move earlier in the queue	Eerder in de wachtrij zetten
+	Move later in the queue	Later in de wachtrij zetten
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Teken hier met de pen om hem te testen.
+	Copy the report	Rapport kopiëren
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Handmatige installatie. CFA4 voert geen van deze opdrachten uit.
+	Install preview (not run)	Voorbeeld van de installatie (niet uitgevoerd)
+	Undo preview (not run)	Voorbeeld van het ongedaan maken (niet uitgevoerd)
+	Humanoid profile	Mensachtig profiel
+	Profile:	Profiel:
+	Technical animation check, not a medical or biomechanical assessment.	Technische controle van de animatie, geen medische of biomechanische beoordeling.
+	Facing:	Kijkrichting:
+	Left/right length difference (%):	Lengteverschil links/rechts (%):
+	Ignored bend (degrees):	Genegeerde buiging (graden):
+	Bone roles:	Botrollen:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Beschermde beeldverhoudingen
+	Paint	Schilderen
+	Add Paint Stroke	Penseelstreek toevoegen
+	Remove Paint Stroke	Penseelstreek verwijderen
+	Change Paint Stroke	Penseelstreek wijzigen
+	Clear Paint Strokes	Penseelstreken wissen
+	List Paint Strokes	Penseelstreken weergeven
+	Camera controls…	Camera-instellingen…
+	Camera controls	Camera-instellingen
+	Reset to Defaults	Standaardwaarden herstellen
+	Restore when the camera is reconnected	Herstellen wanneer de camera opnieuw wordt aangesloten
+	This camera has no controls.	Deze camera heeft geen instellingen.
+	No camera found.	Geen camera gevonden.
+	Remove the camera profile {name}?	Cameraprofiel {name} verwijderen?
+	Some values were not applied:	Sommige waarden zijn niet toegepast:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De camera’s en opnamekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 neemt hier niets op.
 	Build Explainer Video	Uitlegvideo maken
 	Update Explainer Video	Uitlegvideo bijwerken
 	Explainer Build	Uitlegvideo maken

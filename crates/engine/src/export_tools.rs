@@ -1164,7 +1164,10 @@ fn advance_queue(s: &mut Session, wait: bool) {
                 }
             };
             if let Some(task) = it.task.take() {
-                s.tasks.end(&task, outcome);
+                match (outcome, &it.error) {
+                    (Outcome::Failed, Some(e)) => s.tasks.fail(&task, e),
+                    _ => s.tasks.end(&task, outcome),
+                }
             }
             finished_any = true;
         }
@@ -1241,7 +1244,7 @@ fn advance_queue(s: &mut Session, wait: bool) {
                 x.error = Some(e.to_string());
                 x.task = None;
                 if let Some(task) = task {
-                    s.tasks.end(&task, Outcome::Failed);
+                    s.tasks.fail(&task, &e.to_string());
                 }
             }
         }

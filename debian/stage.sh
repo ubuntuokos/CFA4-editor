@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stage the built tree into the package directory. Same file list as packaging/linux/package.sh,
-# without FFmpeg and DCP-o-matic (CFA4-TERJESZTES-001 D4).
+# without FFmpeg (package cfa4-ffmpeg) and DCP-o-matic (CFA4-TERJESZTES-001 D4).
 set -euo pipefail
 ROOT="$1"
 STAGE="$2"
@@ -15,6 +15,7 @@ install -Dm755 "$BIN/cfa4-fetch" "$STAGE/usr/bin/cfa4-fetch"
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4-qt"
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4"
 install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
+install -Dm755 "$BIN/cfa4-db-setup" "$STAGE/usr/libexec/cfa4/cfa4-db-setup"
 
 QT_PY="$STAGE/usr/lib/cfa4/python"
 mkdir -p "$QT_PY"

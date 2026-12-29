@@ -1065,6 +1065,7 @@
 	Size	Tamaño
 	Corner Radius	Radio de esquina
 	Polygon Sides	Lados del polígono
+	Trim Path	Recortar trazados
 	Fill	Relleno
 	Stroke	Trazo
 	Stroke 2	Trazo 2
@@ -2406,6 +2407,7 @@
 	Rack	Cambio
 	Show Home	Mostrar Inicio
 	Show Mask Tracker Preview	Mostrar la previsualización del seguimiento de máscara
+	Desktop notifications for long work and decisions	Notificaciones de escritorio para tareas largas y decisiones
 	Show Only Noise	Mostrar solo el ruido
 	Show Open Dialog	Mostrar el diálogo Abrir
 	Show Project Load Error Dialog	Mostrar el diálogo de error al cargar proyectos
@@ -6707,6 +6709,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+	unknown	desconocido
+	Free memory {free}, reserved {reserved}	Memoria libre {free}, reservada {reserved}
+	Processors reserved {reserved} of {budget}	Procesadores reservados {reserved} de {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM libre {free}, reservada {reserved}
+	Waiting for your decision	Esperando su decisión
+	External request: {who}	Solicitud externa: {who}
 	Insert the selected words at the playhead	Insertar las palabras seleccionadas en el cabezal de reproducción
 	Overwrite with the selected words at the playhead	Sobrescribir con las palabras seleccionadas en el cabezal de reproducción
 	Show Source Transcript (Shift+Z)	Mostrar la transcripción de origen (Shift+Z)
@@ -6728,6 +6736,10 @@
 	Track plane forward and apply	Seguir el plano hacia delante y aplicar
 	Tracking {done}/{total}	Siguiendo {done}/{total}
 	Plane applied	Plano aplicado
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Detectado por el kernel
+	Kernel driver	Controlador del kernel
+	Reported by the hardware, not measured.	Informado por el hardware, no medido.
 	External source: {summary}	Fuente externa: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisión {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisión {revision}
@@ -6971,9 +6983,6 @@
 	The levels must ascend.	Los niveles deben ser ascendentes.
 	The monitoring LUT is no longer in the project.	La LUT de monitorización ya no está en el proyecto.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Detectado por el kernel
-	Kernel driver	Controlador del kernel
-	Reported by the hardware, not measured.	Informado por el hardware, no medido.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Una composición Interop cifrada tiene sus subtítulos sin cifrar, porque los subtítulos Interop no se pueden cifrar (ISDCF Doc 14)
 	Note on Picture	Nota en la imagen
 	Click or drag on the Program monitor	Haz clic o arrastra en el monitor de programa
@@ -7030,6 +7039,21 @@
 	MCA / MGA Labels	MCA / MGA Etiquetas
 	MCA / MGA Labels…	MCA / MGA Etiquetas…
 	Labels:	Etiquetas:
+	HEVC 1080p Full HD	HEVC 1080p Full HD
+	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
+	AV1 1080p Full HD	AV1 1080p Full HD
+	AV1 2160p 4K Ultra HD	AV1 2160p 4K Ultra HD
+	iPhone and iPad 1080p HEVC	iPhone y iPad 1080p HEVC
+	Archive HEVC High Quality	Archivo HEVC de alta calidad
+	Archive AV1 High Quality	Archivo AV1 de alta calidad
+	Archive	Archivo
+	H.265 (HEVC) 1920×1080, VBR 1 pass, 8 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080, VBR de 1 pasada, objetivo de 8 Mbps, AAC 320 kbps
+	H.265 (HEVC) 3840×2160, VBR 1 pass, 24 Mbps target, AAC 320 kbps	H.265 (HEVC) 3840×2160, VBR de 1 pasada, objetivo de 24 Mbps, AAC 320 kbps
+	AV1 1920×1080, VBR 1 pass, 6 Mbps target, AAC 320 kbps	AV1 1920×1080, VBR de 1 pasada, objetivo de 6 Mbps, AAC 320 kbps
+	AV1 3840×2160, VBR 1 pass, 18 Mbps target, AAC 320 kbps	AV1 3840×2160, VBR de 1 pasada, objetivo de 18 Mbps, AAC 320 kbps
+	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 en MP4 para dispositivos Apple, VBR de 1 pasada, objetivo de 10 Mbps, AAC 320 kbps
+	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 18), AAC 320 kbps
+	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 24), AAC 320 kbps
 	ST 2046-1 Safe Areas	ST 2046-1 Áreas seguras
 	Safe Area Preset:	Ajuste preestablecido de área segura:
 	3-D Camera	Cámara 3D
@@ -7039,6 +7063,43 @@
 	Get Camera	Obtener cámara
 	Set Camera	Establecer cámara
 	Delete Camera	Eliminar cámara
+	Stopped with the engine	Detenida junto con el motor
+	No finished tasks yet.	Aún no hay tareas finalizadas.
+	{n} unreadable records left out	{n} registros ilegibles omitidos
+	Low priority	Prioridad baja
+	High priority	Prioridad alta
+	Move earlier in the queue	Adelantar en la cola
+	Move later in the queue	Retrasar en la cola
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Dibuje aquí con el lápiz para probarlo.
+	Copy the report	Copiar el informe
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Configuración manual. CFA4 no ejecuta ninguno de estos comandos.
+	Install preview (not run)	Vista previa de la instalación (no se ejecuta)
+	Undo preview (not run)	Vista previa de la reversión (no se ejecuta)
+	Humanoid profile	Perfil humanoide
+	Profile:	Perfil:
+	Technical animation check, not a medical or biomechanical assessment.	Comprobación técnica de la animación, no una evaluación médica ni biomecánica.
+	Facing:	Orientación:
+	Left/right length difference (%):	Diferencia de longitud izquierda/derecha (%):
+	Ignored bend (degrees):	Flexión ignorada (grados):
+	Bone roles:	Funciones de los huesos:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Relaciones de aspecto protegidas
+	Paint	Pintura
+	Add Paint Stroke	Añadir trazo de pintura
+	Remove Paint Stroke	Quitar trazo de pintura
+	Change Paint Stroke	Cambiar trazo de pintura
+	Clear Paint Strokes	Borrar trazos de pintura
+	List Paint Strokes	Listar trazos de pintura
+	Camera controls…	Controles de cámara…
+	Camera controls	Controles de cámara
+	Reset to Defaults	Restablecer valores predeterminados
+	Restore when the camera is reconnected	Restaurar al volver a conectar la cámara
+	This camera has no controls.	Esta cámara no tiene controles.
+	No camera found.	No se ha encontrado ninguna cámara.
+	Remove the camera profile {name}?	¿Eliminar el perfil de cámara {name}?
+	Some values were not applied:	Algunos valores no se aplicaron:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Las cámaras y tarjetas de captura que informa el sistema, y las tarjetas de cámara conectadas. CFA4 no graba nada aquí.
 	Build Explainer Video	Crear vídeo explicativo
 	Update Explainer Video	Actualizar vídeo explicativo
 	Explainer Build	Creación de vídeo explicativo

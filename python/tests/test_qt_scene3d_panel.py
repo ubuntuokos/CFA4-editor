@@ -183,3 +183,26 @@ def test_validate_shows_skeleton_and_findings_and_saves_the_report_unchanged(app
     dlg.save(str(target))
     assert target.read_bytes() == text.encode()
     dlg.close()
+
+
+def test_humanoid_profile_assigns_roles_and_stores_them_before_checking_again(app: Any) -> None:
+    class Engine(FakeEngine):
+        def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+            self.calls.append((command, params or {}))
+            data = {"report": {"rules": []}, "reportText": "{}", "nodes": ["hips", "neck"], "bones": ["hips", "head"]}
+            data["humanoid"] = {"roles": {"head": 1}, "bend_degrees": 20.0}
+            on_reply(data, None)
+            return 1
+
+    engine = Engine()
+    dlg = Scene3dValidateDialog(engine, 5)
+    dlg.profile.setCurrentIndex(1)
+    assert engine.calls == [("scene3d.validate", {"id": 5, "profile": "humanoid"})]
+    state = dlg.ui_state()
+    assert state["roles"] == {"hips": None, "head": 1} and state["bendDegrees"] == 20.0
+    dlg.apply_button.click()
+    command, params = engine.calls[1]
+    assert command == "scene3d.setHumanoid"
+    assert params["roles"] == {"hips": None, "head": 1} and params["forward"] == [0.0, 0.0, 1.0]
+    assert engine.calls[2][0] == "scene3d.validate"
+    dlg.close()

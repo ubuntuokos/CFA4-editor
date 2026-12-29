@@ -839,6 +839,7 @@
 	Pinned Edges	Cạnh được ghim
 	Point Text	Văn bản điểm
 	Polygon Sides	Số cạnh đa giác
+	Trim Path	Cắt đường dẫn
 	Postroll	Phần sau
 	Preroll	Phần trước
 	Responsive Design - Position	Thiết kế đáp ứng - Vị trí
@@ -1265,6 +1266,7 @@
 	Show Event Indicator	Hiện chỉ báo sự kiện
 	Show Home	Hiện màn hình chính
 	Show Mask Tracker Preview	Hiện bản xem trước theo dõi mặt nạ
+	Desktop notifications for long work and decisions	Thông báo trên màn hình nền cho tác vụ dài và quyết định
 	Show Open Dialog	Hiện hộp thoại Mở
 	Show Project Load Error Dialog	Hiện hộp thoại lỗi tải dự án
 	Show Rich Tool Tips	Hiện chú giải công cụ chi tiết
@@ -6700,6 +6702,12 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+	unknown	không rõ
+	Free memory {free}, reserved {reserved}	Bộ nhớ trống {free}, đã giữ chỗ {reserved}
+	Processors reserved {reserved} of {budget}	Bộ xử lý đã giữ chỗ {reserved} trên {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM trống {free}, đã giữ chỗ {reserved}
+	Waiting for your decision	Đang chờ bạn quyết định
+	External request: {who}	Yêu cầu bên ngoài: {who}
 	Insert the selected words at the playhead	Chèn các từ đã chọn tại đầu phát
 	Overwrite with the selected words at the playhead	Ghi đè bằng các từ đã chọn tại đầu phát
 	Show Source Transcript (Shift+Z)	Hiện bản chép lời của nguồn (Shift+Z)
@@ -6721,6 +6729,10 @@ export.summary	Low	thấp
 	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
 	Tracking {done}/{total}	Đang theo dõi {done}/{total}
 	Plane applied	Đã áp dụng mặt phẳng
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Nhân hệ thống phát hiện
+	Kernel driver	Trình điều khiển nhân
+	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
 	External source: {summary}	Nguồn ngoài: {summary}
 	{provider}, revision {revision}, {file}	{provider}, phiên bản {revision}, {file}
 	{provider}, revision {revision}	{provider}, phiên bản {revision}
@@ -6961,9 +6973,6 @@ export.summary	Low	thấp
 	The levels must ascend.	Các mức phải tăng dần.
 	The monitoring LUT is no longer in the project.	LUT giám sát không còn trong dự án.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Nhân hệ thống phát hiện
-	Kernel driver	Trình điều khiển nhân
-	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Một composition Interop được mã hóa có phụ đề không mã hóa, vì phụ đề Interop không thể mã hóa (ISDCF Doc 14)
 	Note on Picture	Ghi chú trên hình
 	Click or drag on the Program monitor	Nhấp hoặc kéo trên màn hình chương trình
@@ -7029,6 +7038,43 @@ export.summary	Low	thấp
 	Get Camera	Lấy máy ảnh
 	Set Camera	Đặt máy ảnh
 	Delete Camera	Xóa máy ảnh
+	Stopped with the engine	Đã dừng cùng bộ máy
+	No finished tasks yet.	Chưa có tác vụ nào kết thúc.
+	{n} unreadable records left out	Đã bỏ qua {n} bản ghi không đọc được
+	Low priority	Ưu tiên thấp
+	High priority	Ưu tiên cao
+	Move earlier in the queue	Chuyển lên trước trong hàng đợi
+	Move later in the queue	Chuyển ra sau trong hàng đợi
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Hãy vẽ ở đây bằng bút để thử.
+	Copy the report	Sao chép báo cáo
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Thiết lập thủ công. CFA4 không chạy bất kỳ lệnh nào trong số này.
+	Install preview (not run)	Xem trước cài đặt (không chạy)
+	Undo preview (not run)	Xem trước hoàn tác (không chạy)
+	Humanoid profile	Hồ sơ dạng người
+	Profile:	Hồ sơ:
+	Technical animation check, not a medical or biomechanical assessment.	Đây là kiểm tra kỹ thuật hoạt ảnh, không phải đánh giá y khoa hay cơ sinh học.
+	Facing:	Hướng mặt:
+	Left/right length difference (%):	Chênh lệch chiều dài trái/phải (%):
+	Ignored bend (degrees):	Độ gập được bỏ qua (độ):
+	Bone roles:	Vai trò xương:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Tỷ lệ khung hình được bảo vệ
+	Paint	Vẽ
+	Add Paint Stroke	Thêm nét cọ
+	Remove Paint Stroke	Xóa nét cọ
+	Change Paint Stroke	Thay đổi nét cọ
+	Clear Paint Strokes	Xóa tất cả nét cọ
+	List Paint Strokes	Liệt kê nét cọ
+	Camera controls…	Điều khiển máy quay…
+	Camera controls	Điều khiển máy quay
+	Reset to Defaults	Đặt lại về mặc định
+	Restore when the camera is reconnected	Khôi phục khi máy quay được kết nối lại
+	This camera has no controls.	Máy quay này không có điều khiển nào.
+	No camera found.	Không tìm thấy máy quay.
+	Remove the camera profile {name}?	Xóa cấu hình máy quay {name}?
+	Some values were not applied:	Một số giá trị chưa được áp dụng:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Các máy quay và card ghi hình mà hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không ghi gì ở đây.
 	Build Explainer Video	Dựng video giải thích
 	Update Explainer Video	Cập nhật video giải thích
 	Explainer Build	Dựng video giải thích

@@ -27,6 +27,7 @@ pub mod mixer;
 pub mod multicam;
 mod narration;
 pub mod object;
+pub mod paint;
 pub mod scene3d;
 pub mod shared;
 pub mod studio;
@@ -1440,7 +1441,7 @@ pub struct Project {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub narrations: BTreeMap<ItemId, Narration>,
     /// Explainer videos built from a build list (`explainer.build`): which clips each scene made,
-    /// so that `explainer.update` can redo them. Schema v25.
+    /// so that `explainer.update` can redo them. Schema v26.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub explainers: Vec<ExplainerBuild>,
     /// Project notes (Window ▸ Project Notes): free plain text kept with the project, for to-dos,

@@ -1087,6 +1087,7 @@
 	Size	Размер
 	Corner Radius	Радиус углов
 	Polygon Sides	Сторон многоугольника
+	Trim Path	Обрезка контура
 	Fill	Заливка
 	Stroke	Обводка
 	Stroke 2	Обводка 2
@@ -2420,6 +2421,7 @@
 	Rack	Перевод
 	Show Home	Показывать главную страницу
 	Show Mask Tracker Preview	Показывать предпросмотр трекинга маски
+	Desktop notifications for long work and decisions	Уведомления на рабочем столе о долгих задачах и решениях
 	Show Only Noise	Показывать только шум
 	Show Open Dialog	Показывать диалог открытия
 	Show Project Load Error Dialog	Показывать диалог ошибки загрузки проекта
@@ -6682,6 +6684,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	unknown	неизвестно
+	Free memory {free}, reserved {reserved}	Свободная память {free}, зарезервировано {reserved}
+	Processors reserved {reserved} of {budget}	Зарезервировано процессоров: {reserved} из {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: свободная VRAM {free}, зарезервировано {reserved}
+	Waiting for your decision	Ожидает вашего решения
+	External request: {who}	Внешний запрос: {who}
 	Insert the selected words at the playhead	Вставить выбранные слова в позицию указателя воспроизведения
 	Overwrite with the selected words at the playhead	Перезаписать выбранными словами в позиции указателя воспроизведения
 	Show Source Transcript (Shift+Z)	Показать расшифровку источника (Shift+Z)
@@ -6703,6 +6711,10 @@
 	Track plane forward and apply	Отследить плоскость вперёд и применить
 	Tracking {done}/{total}	Отслеживание {done}/{total}
 	Plane applied	Плоскость применена
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Обнаружено ядром
+	Kernel driver	Драйвер ядра
+	Reported by the hardware, not measured.	Сообщено оборудованием, не измерено.
 	External source: {summary}	Внешний источник: {summary}
 	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизия {revision}
@@ -6944,9 +6956,6 @@
 	The levels must ascend.	Уровни должны идти по возрастанию.
 	The monitoring LUT is no longer in the project.	LUT мониторинга больше нет в проекте.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Обнаружено ядром
-	Kernel driver	Драйвер ядра
-	Reported by the hardware, not measured.	Сообщено оборудованием, не измерено.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	У зашифрованной композиции Interop субтитры не зашифрованы, потому что субтитры Interop нельзя шифровать (ISDCF Doc 14)
 	Note on Picture	Заметка на изображении
 	Click or drag on the Program monitor	Щёлкните или проведите по программному монитору
@@ -7012,6 +7021,43 @@
 	Get Camera	Получить камеру
 	Set Camera	Задать камеру
 	Delete Camera	Удалить камеру
+	Stopped with the engine	Остановлена вместе с движком
+	No finished tasks yet.	Завершённых задач пока нет.
+	{n} unreadable records left out	Пропущено нечитаемых записей: {n}
+	Low priority	Низкий приоритет
+	High priority	Высокий приоритет
+	Move earlier in the queue	Передвинуть раньше в очереди
+	Move later in the queue	Передвинуть позже в очереди
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Рисуйте здесь пером, чтобы проверить его.
+	Copy the report	Копировать отчёт
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ручная настройка. CFA4 не выполняет ни одну из этих команд.
+	Install preview (not run)	Предпросмотр установки (не выполняется)
+	Undo preview (not run)	Предпросмотр отмены (не выполняется)
+	Humanoid profile	Профиль гуманоида
+	Profile:	Профиль:
+	Technical animation check, not a medical or biomechanical assessment.	Техническая проверка анимации, а не медицинская или биомеханическая оценка.
+	Facing:	Направление вперёд:
+	Left/right length difference (%):	Разница длины слева/справа (%):
+	Ignored bend (degrees):	Игнорируемый сгиб (градусы):
+	Bone roles:	Роли костей:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Защищаемые форматы кадра
+	Paint	Рисование
+	Add Paint Stroke	Добавить мазок
+	Remove Paint Stroke	Удалить мазок
+	Change Paint Stroke	Изменить мазок
+	Clear Paint Strokes	Очистить мазки
+	List Paint Strokes	Список мазков
+	Camera controls…	Управление камерой…
+	Camera controls	Управление камерой
+	Reset to Defaults	Сбросить на значения по умолчанию
+	Restore when the camera is reconnected	Восстанавливать при повторном подключении камеры
+	This camera has no controls.	У этой камеры нет настроек.
+	No camera found.	Камера не найдена.
+	Remove the camera profile {name}?	Удалить профиль камеры {name}?
+	Some values were not applied:	Некоторые значения не применены:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камеры и платы захвата, о которых сообщает система, и подключённые карты из камер. CFA4 здесь ничего не записывает.
 	Build Explainer Video	Создать объясняющее видео
 	Update Explainer Video	Обновить объясняющее видео
 	Explainer Build	Создание объясняющего видео

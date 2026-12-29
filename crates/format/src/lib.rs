@@ -62,7 +62,9 @@
 //! - **v24** (CFA4-CAMERA-INTELLIGENCE-001 F1): Camera Core (`Project::camera`). No-op step; older
 //!   files have no `camera` section and open with an empty default. Older builds would drop the
 //!   camera data when saving.
-//! - **v25** (CFA4-EXPLAINER-VIDEO-001 EX3): which clips an explainer build made
+//! - **v25** (CFA4-IMAGE-INTELLIGENCE-001 K2): the strokes of the Paint effect
+//!   (`EffectInstance::paint`). No-op step; older builds would drop them when saving.
+//! - **v26** (CFA4-EXPLAINER-VIDEO-001 EX3): which clips an explainer build made
 //!   (`Project::explainers`). No-op step; older builds would drop the records when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
@@ -91,7 +93,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25, v25_to_v26,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -496,8 +498,13 @@ fn v23_to_v24(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
-/// v24 → v25: explainer builds. Existing data needs no change.
-fn v24_to_v25(v: Value) -> Result<Value, String> {
+/// v24 → v25: the Paint effect's strokes. Nothing to change in an older project.
+fn v24_to_v25(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+/// v25 → v26: explainer builds. Existing data needs no change.
+fn v25_to_v26(v: Value) -> Result<Value, String> {
     Ok(v)
 }
 
@@ -560,7 +567,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 25);
+        assert_eq!(SCHEMA_VERSION, 26);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -608,6 +615,7 @@ mod tests {
             active_camera: None,
             active_animation: None,
             overrides: Vec::new(),
+            humanoid: None,
             extra: Default::default(),
         });
         let mut old: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
