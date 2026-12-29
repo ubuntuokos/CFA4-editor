@@ -7415,3 +7415,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The blend mode is not supported and was imported as Normal.	A keverési mód nem támogatott, Normal módként került be.
 	A pass-through group with less than full opacity can look different.	Az áteresztő csoport 100%-nál kisebb átlátszósággal másképp nézhet ki.
 	An empty layer was left out.	Egy üres réteg kimaradt.
+	Music Score	Zenei partitúra
+	New Score	Új partitúra
+	Add Track	Sáv hozzáadása
+	Remove Track	Sáv eltávolítása
+	Piano Roll	Zongoratekercs
+	Sheet Music	Kotta
+	Quantize	Kvantálás
+	Transpose Up	Transzponálás felfelé
+	Transpose Down	Transzponálás lefelé
+	This sequence has no score.	Ennek a szekvenciának nincs partitúrája.
+	MIDI and MusicXML files	MIDI- és MusicXML-fájlok

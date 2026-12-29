@@ -7148,3 +7148,14 @@ export.summary	Low	niska
 	The blend mode is not supported and was imported as Normal.	Tryb mieszania nie jest obsługiwany i zaimportowano go jako Normal.
 	A pass-through group with less than full opacity can look different.	Grupa przenikająca z kryciem mniejszym niż pełne może wyglądać inaczej.
 	An empty layer was left out.	Pominięto pustą warstwę.
+	Music Score	Partytura muzyczna
+	New Score	Nowa partytura
+	Add Track	Dodaj ścieżkę
+	Remove Track	Usuń ścieżkę
+	Piano Roll	Rolka fortepianowa
+	Sheet Music	Zapis nutowy
+	Quantize	Kwantyzuj
+	Transpose Up	Transponuj w górę
+	Transpose Down	Transponuj w dół
+	This sequence has no score.	Ta sekwencja nie ma partytury.
+	MIDI and MusicXML files	Pliki MIDI i MusicXML

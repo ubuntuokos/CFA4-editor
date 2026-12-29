@@ -7142,3 +7142,14 @@
 	The blend mode is not supported and was imported as Normal.	지원하지 않는 혼합 모드여서 Normal로 가져왔습니다.
 	A pass-through group with less than full opacity can look different.	불투명도가 100% 미만인 통과 그룹은 다르게 보일 수 있습니다.
 	An empty layer was left out.	빈 레이어는 생략했습니다.
+	Music Score	음악 악보
+	New Score	새 악보
+	Add Track	트랙 추가
+	Remove Track	트랙 제거
+	Piano Roll	피아노 롤
+	Sheet Music	오선보
+	Quantize	퀀타이즈
+	Transpose Up	위로 조옮김
+	Transpose Down	아래로 조옮김
+	This sequence has no score.	이 시퀀스에는 악보가 없습니다.
+	MIDI and MusicXML files	MIDI 및 MusicXML 파일

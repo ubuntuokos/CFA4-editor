@@ -7157,3 +7157,14 @@
 	The blend mode is not supported and was imported as Normal.	この描画モードには対応していないため、Normal として読み込みました。
 	A pass-through group with less than full opacity can look different.	不透明度が 100% 未満の通過グループは、見え方が異なる場合があります。
 	An empty layer was left out.	空のレイヤーは省略されました。
+	Music Score	楽譜エディター
+	New Score	新規楽譜
+	Add Track	トラックを追加
+	Remove Track	トラックを削除
+	Piano Roll	ピアノロール
+	Sheet Music	五線譜
+	Quantize	クオンタイズ
+	Transpose Up	上に移調
+	Transpose Down	下に移調
+	This sequence has no score.	このシーケンスには楽譜がありません。
+	MIDI and MusicXML files	MIDI・MusicXML ファイル

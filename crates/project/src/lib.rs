@@ -1505,6 +1505,10 @@ pub struct Project {
     /// none. Schema v25. Additive: missing in old projects.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub surface_profile: Option<serde_json::Value>,
+    /// Musical scores (AUDIO-LAYER M4; `score.*`), keyed by the sequence they are written for.
+    /// Shared (`Arc`) so undo snapshots don't copy them. Schema v29.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1619,6 +1623,7 @@ impl Project {
             source_graphics: BTreeMap::new(),
             narrations: BTreeMap::new(),
             explainers: Vec::new(),
+            scores: BTreeMap::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),

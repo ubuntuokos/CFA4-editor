@@ -7148,3 +7148,14 @@ export.summary	Low	низак
 	The blend mode is not supported and was imported as Normal.	Режим стапања није подржан и увезен је као Normal.
 	A pass-through group with less than full opacity can look different.	Пропусна група са непрозирношћу мањом од пуне може изгледати другачије.
 	An empty layer was left out.	Празан слој је изостављен.
+	Music Score	Музичка партитура
+	New Score	Нова партитура
+	Add Track	Додај траку
+	Remove Track	Уклони траку
+	Piano Roll	Клавирска ролна
+	Sheet Music	Нотни запис
+	Quantize	Квантизуј
+	Transpose Up	Транспонуј нагоре
+	Transpose Down	Транспонуј надоле
+	This sequence has no score.	Ова секвенца нема партитуру.
+	MIDI and MusicXML files	MIDI и MusicXML датотеке

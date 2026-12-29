@@ -7169,3 +7169,14 @@
 	The blend mode is not supported and was imported as Normal.	Der Mischmodus wird nicht unterstützt und wurde als Normal importiert.
 	A pass-through group with less than full opacity can look different.	Eine hindurchwirkende Gruppe mit weniger als voller Deckkraft kann anders aussehen.
 	An empty layer was left out.	Eine leere Ebene wurde ausgelassen.
+	Music Score	Partitur
+	New Score	Neue Partitur
+	Add Track	Spur hinzufügen
+	Remove Track	Spur entfernen
+	Piano Roll	Klavierrolle
+	Sheet Music	Notenblatt
+	Quantize	Quantisieren
+	Transpose Up	Aufwärts transponieren
+	Transpose Down	Abwärts transponieren
+	This sequence has no score.	Diese Sequenz hat keine Partitur.
+	MIDI and MusicXML files	MIDI- und MusicXML-Dateien

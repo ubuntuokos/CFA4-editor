@@ -7151,3 +7151,14 @@ export.summary	Low	ниско
 	The blend mode is not supported and was imported as Normal.	Режимът на смесване не се поддържа и е импортиран като Normal.
 	A pass-through group with less than full opacity can look different.	Преминаваща група с непълна непрозрачност може да изглежда различно.
 	An empty layer was left out.	Празен слой е пропуснат.
+	Music Score	Партитура
+	New Score	Нова партитура
+	Add Track	Добавяне на писта
+	Remove Track	Премахване на писта
+	Piano Roll	Пиано ролка
+	Sheet Music	Нотен текст
+	Quantize	Квантуване
+	Transpose Up	Транспониране нагоре
+	Transpose Down	Транспониране надолу
+	This sequence has no score.	Тази секвенция няма партитура.
+	MIDI and MusicXML files	Файлове MIDI и MusicXML

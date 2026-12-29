@@ -7150,3 +7150,14 @@ export.summary	Low	χαμηλή
 	The blend mode is not supported and was imported as Normal.	Η λειτουργία ανάμειξης δεν υποστηρίζεται και εισήχθη ως Normal.
 	A pass-through group with less than full opacity can look different.	Μια διαπερατή ομάδα με λιγότερο από πλήρη αδιαφάνεια μπορεί να φαίνεται διαφορετική.
 	An empty layer was left out.	Ένα κενό επίπεδο παραλείφθηκε.
+	Music Score	Μουσική παρτιτούρα
+	New Score	Νέα παρτιτούρα
+	Add Track	Προσθήκη κομματιού
+	Remove Track	Αφαίρεση κομματιού
+	Piano Roll	Ρολό πιάνου
+	Sheet Music	Πεντάγραμμο
+	Quantize	Κβαντισμός
+	Transpose Up	Μεταφορά προς τα πάνω
+	Transpose Down	Μεταφορά προς τα κάτω
+	This sequence has no score.	Αυτή η ακολουθία δεν έχει παρτιτούρα.
+	MIDI and MusicXML files	Αρχεία MIDI και MusicXML

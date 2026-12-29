@@ -7151,3 +7151,14 @@ export.summary	Low	დაბალი
 	The blend mode is not supported and was imported as Normal.	შერევის რეჟიმი არ არის მხარდაჭერილი და Normal-ად შემოვიდა.
 	A pass-through group with less than full opacity can look different.	გამტარი ჯგუფი არასრული გაუმჭვირვალობით შეიძლება სხვაგვარად გამოიყურებოდეს.
 	An empty layer was left out.	ცარიელი ფენა გამოტოვებულია.
+	Music Score	მუსიკალური პარტიტურა
+	New Score	ახალი პარტიტურა
+	Add Track	ბილიკის დამატება
+	Remove Track	ბილიკის წაშლა
+	Piano Roll	საფორტეპიანო რულონი
+	Sheet Music	ნოტები
+	Quantize	კვანტიზაცია
+	Transpose Up	ტრანსპონირება ზემოთ
+	Transpose Down	ტრანსპონირება ქვემოთ
+	This sequence has no score.	ამ თანმიმდევრობას პარტიტურა არ აქვს.
+	MIDI and MusicXML files	MIDI და MusicXML ფაილები

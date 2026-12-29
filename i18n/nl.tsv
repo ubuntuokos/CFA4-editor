@@ -7148,3 +7148,14 @@ export.summary	Low	laag
 	The blend mode is not supported and was imported as Normal.	De overvloeimodus wordt niet ondersteund en is als Normal geïmporteerd.
 	A pass-through group with less than full opacity can look different.	Een doorlaatgroep met minder dan volledige dekking kan er anders uitzien.
 	An empty layer was left out.	Een lege laag is weggelaten.
+	Music Score	Muziekpartituur
+	New Score	Nieuwe partituur
+	Add Track	Spoor toevoegen
+	Remove Track	Spoor verwijderen
+	Piano Roll	Pianorol
+	Sheet Music	Bladmuziek
+	Quantize	Kwantiseren
+	Transpose Up	Omhoog transponeren
+	Transpose Down	Omlaag transponeren
+	This sequence has no score.	Deze reeks heeft geen partituur.
+	MIDI and MusicXML files	MIDI- en MusicXML-bestanden

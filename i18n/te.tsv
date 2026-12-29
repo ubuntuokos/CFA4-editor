@@ -7093,3 +7093,14 @@ export.summary	Low	తక్కువ
 	The blend mode is not supported and was imported as Normal.	బ్లెండ్ మోడ్‌కు మద్దతు లేదు, Normalగా దిగుమతి అయింది.
 	A pass-through group with less than full opacity can look different.	పూర్తి అపారదర్శకత కంటే తక్కువ ఉన్న పాస్-త్రూ గ్రూప్ భిన్నంగా కనిపించవచ్చు.
 	An empty layer was left out.	ఖాళీ లేయర్ వదిలివేయబడింది.
+	Music Score	సంగీత స్కోర్
+	New Score	కొత్త స్కోర్
+	Add Track	ట్రాక్ జోడించు
+	Remove Track	ట్రాక్ తొలగించు
+	Piano Roll	పియానో రోల్
+	Sheet Music	స్వరలిపి
+	Quantize	క్వాంటైజ్ చేయి
+	Transpose Up	పైకి ట్రాన్స్‌పోజ్ చేయి
+	Transpose Down	కిందికి ట్రాన్స్‌పోజ్ చేయి
+	This sequence has no score.	ఈ సీక్వెన్స్‌కు స్కోర్ లేదు.
+	MIDI and MusicXML files	MIDI మరియు MusicXML ఫైళ్లు

@@ -7150,3 +7150,14 @@ export.summary	Low	төмен
 	The blend mode is not supported and was imported as Normal.	Араластыру режимі қолдау таппайды және Normal ретінде импортталды.
 	A pass-through group with less than full opacity can look different.	Толық емес мөлдірсіздігі бар өткізгіш топ басқаша көрінуі мүмкін.
 	An empty layer was left out.	Бос қабат қалдырылды.
+	Music Score	Музыкалық партитура
+	New Score	Жаңа партитура
+	Add Track	Жол қосу
+	Remove Track	Жолды өшіру
+	Piano Roll	Фортепиано орамы
+	Sheet Music	Нота жазбасы
+	Quantize	Кванттау
+	Transpose Up	Жоғары транспозициялау
+	Transpose Down	Төмен транспозициялау
+	This sequence has no score.	Бұл тізбекте партитура жоқ.
+	MIDI and MusicXML files	MIDI және MusicXML файлдары

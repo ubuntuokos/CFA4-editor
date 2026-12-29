@@ -7150,3 +7150,14 @@ export.summary	Low	matala
 	The blend mode is not supported and was imported as Normal.	Sekoitustilaa ei tueta, ja se tuotiin Normal-tilana.
 	A pass-through group with less than full opacity can look different.	Läpäisevä ryhmä, jonka peittävyys on alle täyden, voi näyttää erilaiselta.
 	An empty layer was left out.	Tyhjä taso jätettiin pois.
+	Music Score	Musiikkipartituuri
+	New Score	Uusi partituuri
+	Add Track	Lisää raita
+	Remove Track	Poista raita
+	Piano Roll	Pianorulla
+	Sheet Music	Nuottikuva
+	Quantize	Kvantisoi
+	Transpose Up	Transponoi ylös
+	Transpose Down	Transponoi alas
+	This sequence has no score.	Tällä jaksolla ei ole partituuria.
+	MIDI and MusicXML files	MIDI- ja MusicXML-tiedostot

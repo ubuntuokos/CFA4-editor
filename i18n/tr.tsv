@@ -7149,3 +7149,14 @@ export.summary	Low	düşük
 	The blend mode is not supported and was imported as Normal.	Karışım modu desteklenmiyor, Normal olarak içe aktarıldı.
 	A pass-through group with less than full opacity can look different.	Tam opaklıktan az olan geçirgen bir grup farklı görünebilir.
 	An empty layer was left out.	Boş bir katman atlandı.
+	Music Score	Müzik partisyonu
+	New Score	Yeni partisyon
+	Add Track	Parça ekle
+	Remove Track	Parçayı kaldır
+	Piano Roll	Piyano rulosu
+	Sheet Music	Nota kâğıdı
+	Quantize	Nicemle
+	Transpose Up	Yukarı transpoze et
+	Transpose Down	Aşağı transpoze et
+	This sequence has no score.	Bu sekansta partisyon yok.
+	MIDI and MusicXML files	MIDI ve MusicXML dosyaları

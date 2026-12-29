@@ -7156,3 +7156,14 @@
 	The blend mode is not supported and was imported as Normal.	Mode pencampuran tidak didukung dan diimpor sebagai Normal.
 	A pass-through group with less than full opacity can look different.	Grup tembus dengan opasitas kurang dari penuh bisa terlihat berbeda.
 	An empty layer was left out.	Lapisan kosong dilewati.
+	Music Score	Partitur musik
+	New Score	Partitur baru
+	Add Track	Tambah trek
+	Remove Track	Hapus trek
+	Piano Roll	Gulungan piano
+	Sheet Music	Notasi balok
+	Quantize	Kuantisasi
+	Transpose Up	Transposisi naik
+	Transpose Down	Transposisi turun
+	This sequence has no score.	Sekuens ini belum memiliki partitur.
+	MIDI and MusicXML files	Berkas MIDI dan MusicXML

@@ -7153,3 +7153,14 @@
 	The blend mode is not supported and was imported as Normal.	Le mode de fusion n'est pas pris en charge et a été importé comme Normal.
 	A pass-through group with less than full opacity can look different.	Un groupe transparent avec une opacité inférieure à 100 % peut paraître différent.
 	An empty layer was left out.	Un calque vide a été omis.
+	Music Score	Partition musicale
+	New Score	Nouvelle partition
+	Add Track	Ajouter une piste
+	Remove Track	Supprimer la piste
+	Piano Roll	Rouleau de piano
+	Sheet Music	Partition notée
+	Quantize	Quantifier
+	Transpose Up	Transposer vers le haut
+	Transpose Down	Transposer vers le bas
+	This sequence has no score.	Cette séquence n’a pas de partition.
+	MIDI and MusicXML files	Fichiers MIDI et MusicXML

@@ -7151,3 +7151,14 @@ export.summary	Low	žema
 	The blend mode is not supported and was imported as Normal.	Maišymo režimas nepalaikomas ir importuotas kaip Normal.
 	A pass-through group with less than full opacity can look different.	Praleidžianti grupė su mažesniu nei visu nepermatomumu gali atrodyti kitaip.
 	An empty layer was left out.	Tuščias sluoksnis praleistas.
+	Music Score	Muzikos partitūra
+	New Score	Nauja partitūra
+	Add Track	Pridėti takelį
+	Remove Track	Šalinti takelį
+	Piano Roll	Pianino ritinys
+	Sheet Music	Natų lapas
+	Quantize	Kvantuoti
+	Transpose Up	Transponuoti aukštyn
+	Transpose Down	Transponuoti žemyn
+	This sequence has no score.	Ši seka neturi partitūros.
+	MIDI and MusicXML files	MIDI ir MusicXML failai

@@ -7150,3 +7150,14 @@ export.summary	Low	lav
 	The blend mode is not supported and was imported as Normal.	Blandingstilstanden understøttes ikke og blev importeret som Normal.
 	A pass-through group with less than full opacity can look different.	En gennemgående gruppe med mindre end fuld opacitet kan se anderledes ud.
 	An empty layer was left out.	Et tomt lag blev udeladt.
+	Music Score	Musikpartitur
+	New Score	Nyt partitur
+	Add Track	Tilføj spor
+	Remove Track	Fjern spor
+	Piano Roll	Klaverrulle
+	Sheet Music	Noder
+	Quantize	Kvantisér
+	Transpose Up	Transponér op
+	Transpose Down	Transponér ned
+	This sequence has no score.	Denne sekvens har intet partitur.
+	MIDI and MusicXML files	MIDI- og MusicXML-filer

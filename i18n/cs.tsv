@@ -7148,3 +7148,14 @@ export.summary	Low	nízká
 	The blend mode is not supported and was imported as Normal.	Režim prolnutí není podporován a byl importován jako Normal.
 	A pass-through group with less than full opacity can look different.	Průchozí skupina s menší než plnou neprůhledností může vypadat jinak.
 	An empty layer was left out.	Prázdná vrstva byla vynechána.
+	Music Score	Hudební partitura
+	New Score	Nová partitura
+	Add Track	Přidat stopu
+	Remove Track	Odebrat stopu
+	Piano Roll	Klavírní role
+	Sheet Music	Notový zápis
+	Quantize	Kvantizovat
+	Transpose Up	Transponovat nahoru
+	Transpose Down	Transponovat dolů
+	This sequence has no score.	Tato sekvence nemá partituru.
+	MIDI and MusicXML files	Soubory MIDI a MusicXML

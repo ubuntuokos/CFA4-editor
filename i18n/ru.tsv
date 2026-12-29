@@ -7131,3 +7131,14 @@
 	The blend mode is not supported and was imported as Normal.	Режим наложения не поддерживается и импортирован как Normal.
 	A pass-through group with less than full opacity can look different.	Сквозная группа с неполной непрозрачностью может выглядеть иначе.
 	An empty layer was left out.	Пустой слой пропущен.
+	Music Score	Музыкальная партитура
+	New Score	Новая партитура
+	Add Track	Добавить дорожку
+	Remove Track	Удалить дорожку
+	Piano Roll	Клавишный редактор
+	Sheet Music	Нотный стан
+	Quantize	Квантовать
+	Transpose Up	Транспонировать вверх
+	Transpose Down	Транспонировать вниз
+	This sequence has no score.	У этой последовательности нет партитуры.
+	MIDI and MusicXML files	Файлы MIDI и MusicXML

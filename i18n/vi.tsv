@@ -7148,3 +7148,14 @@ export.summary	Low	thấp
 	The blend mode is not supported and was imported as Normal.	Chế độ hòa trộn không được hỗ trợ và được nhập thành Normal.
 	A pass-through group with less than full opacity can look different.	Nhóm xuyên qua có độ mờ dưới 100% có thể trông khác.
 	An empty layer was left out.	Một lớp trống đã bị bỏ qua.
+	Music Score	Bản tổng phổ
+	New Score	Tổng phổ mới
+	Add Track	Thêm rãnh
+	Remove Track	Xóa rãnh
+	Piano Roll	Cuộn piano
+	Sheet Music	Khuông nhạc
+	Quantize	Lượng tử hóa
+	Transpose Up	Dịch giọng lên
+	Transpose Down	Dịch giọng xuống
+	This sequence has no score.	Trình tự này chưa có tổng phổ.
+	MIDI and MusicXML files	Tệp MIDI và MusicXML

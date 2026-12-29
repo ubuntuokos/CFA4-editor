@@ -7151,3 +7151,14 @@ export.summary	Low	nizka
 	The blend mode is not supported and was imported as Normal.	Način mešanja ni podprt in je bil uvožen kot Normal.
 	A pass-through group with less than full opacity can look different.	Prepustna skupina z manj kot polno neprosojnostjo je lahko videti drugače.
 	An empty layer was left out.	Prazna plast je bila izpuščena.
+	Music Score	Glasbena partitura
+	New Score	Nova partitura
+	Add Track	Dodaj stezo
+	Remove Track	Odstrani stezo
+	Piano Roll	Klavirski zvitek
+	Sheet Music	Notni zapis
+	Quantize	Kvantiziraj
+	Transpose Up	Transponiraj navzgor
+	Transpose Down	Transponiraj navzdol
+	This sequence has no score.	To zaporedje nima partiture.
+	MIDI and MusicXML files	Datoteke MIDI in MusicXML

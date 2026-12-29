@@ -7150,3 +7150,14 @@ export.summary	Low	låg
 	The blend mode is not supported and was imported as Normal.	Blandningsläget stöds inte och importerades som Normal.
 	A pass-through group with less than full opacity can look different.	En genomsläppande grupp med lägre än full opacitet kan se annorlunda ut.
 	An empty layer was left out.	Ett tomt lager utelämnades.
+	Music Score	Musikpartitur
+	New Score	Nytt partitur
+	Add Track	Lägg till spår
+	Remove Track	Ta bort spår
+	Piano Roll	Pianorulle
+	Sheet Music	Noter
+	Quantize	Kvantisera
+	Transpose Up	Transponera uppåt
+	Transpose Down	Transponera nedåt
+	This sequence has no score.	Den här sekvensen har inget partitur.
+	MIDI and MusicXML files	MIDI- och MusicXML-filer

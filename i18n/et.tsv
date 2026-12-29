@@ -7150,3 +7150,14 @@ export.summary	Low	madal
 	The blend mode is not supported and was imported as Normal.	Segamisrežiimi ei toetata ja see imporditi kui Normal.
 	A pass-through group with less than full opacity can look different.	Läbilaskev grupp, mille läbipaistmatus pole täielik, võib teistsugune välja näha.
 	An empty layer was left out.	Tühi kiht jäeti välja.
+	Music Score	Muusikapartituur
+	New Score	Uus partituur
+	Add Track	Lisa rada
+	Remove Track	Eemalda rada
+	Piano Roll	Klaverirull
+	Sheet Music	Noodistik
+	Quantize	Kvanti
+	Transpose Up	Transponeeri üles
+	Transpose Down	Transponeeri alla
+	This sequence has no score.	Sellel jadal pole partituuri.
+	MIDI and MusicXML files	MIDI ja MusicXML failid

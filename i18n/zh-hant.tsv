@@ -7147,3 +7147,14 @@ export.summary	Low	低
 	The blend mode is not supported and was imported as Normal.	不支援此混合模式，已按 Normal 匯入。
 	A pass-through group with less than full opacity can look different.	不透明度低於 100% 的穿透群組外觀可能不同。
 	An empty layer was left out.	空白圖層已略過。
+	Music Score	音樂總譜
+	New Score	新增總譜
+	Add Track	加入軌道
+	Remove Track	移除軌道
+	Piano Roll	鋼琴捲簾
+	Sheet Music	五線譜
+	Quantize	量化
+	Transpose Up	向上移調
+	Transpose Down	向下移調
+	This sequence has no score.	此序列沒有總譜。
+	MIDI and MusicXML files	MIDI 和 MusicXML 檔案
