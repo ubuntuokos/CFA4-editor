@@ -7213,3 +7213,6 @@
 	Text to Speech script	Сценарий озвучивания текста
 	Tidy up	Привести в порядок
 	{count} sentences start with “{word}”	Предложений, начинающихся с «{word}»: {count}
+	Import layered image	Импорт изображения со слоями
+	{name} has several layers. How should it be imported?	В файле {name} несколько слоёв. Как его импортировать?
+	As layers	Слоями

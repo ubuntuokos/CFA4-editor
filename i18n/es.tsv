@@ -7257,3 +7257,6 @@
 	Text to Speech script	Guion de texto a voz
 	Tidy up	Ordenar
 	{count} sentences start with “{word}”	{count} frases empiezan por «{word}»
+	Import layered image	Importar imagen con capas
+	{name} has several layers. How should it be imported?	{name} tiene varias capas. ¿Cómo se debe importar?
+	As layers	Como capas

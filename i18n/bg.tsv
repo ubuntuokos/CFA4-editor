@@ -7233,3 +7233,6 @@ export.summary	Low	ниско
 	Text to Speech script	Сценарий за синтез на реч
 	Tidy up	Подреждане
 	{count} sentences start with “{word}”	{count} изречения започват с „{word}“
+	Import layered image	Импортиране на изображение със слоеве
+	{name} has several layers. How should it be imported?	{name} има няколко слоя. Как да бъде импортирано?
+	As layers	Като слоеве

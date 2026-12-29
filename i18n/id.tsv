@@ -7238,3 +7238,6 @@
 	Text to Speech script	Naskah teks ke ucapan
 	Tidy up	Rapikan
 	{count} sentences start with “{word}”	{count} kalimat diawali dengan “{word}”
+	Import layered image	Impor gambar berlapis
+	{name} has several layers. How should it be imported?	{name} memiliki beberapa lapisan. Bagaimana cara mengimpornya?
+	As layers	Sebagai lapisan

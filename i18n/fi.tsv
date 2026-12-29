@@ -7232,3 +7232,6 @@ export.summary	Low	matala
 	Text to Speech script	Puhesynteesin käsikirjoitus
 	Tidy up	Siisti
 	{count} sentences start with “{word}”	{count} virkettä alkaa sanalla ”{word}”
+	Import layered image	Tuo tasollinen kuva
+	{name} has several layers. How should it be imported?	Tiedostossa {name} on useita tasoja. Miten se tuodaan?
+	As layers	Tasoina

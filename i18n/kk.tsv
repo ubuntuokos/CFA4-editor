@@ -7232,3 +7232,6 @@ export.summary	Low	төмен
 	Text to Speech script	Мәтінді дыбыстау сценарийі
 	Tidy up	Ретке келтіру
 	{count} sentences start with “{word}”	{count} сөйлем «{word}» сөзінен басталады
+	Import layered image	Қабатты кескінді импорттау
+	{name} has several layers. How should it be imported?	{name} файлында бірнеше қабат бар. Қалай импортталсын?
+	As layers	Қабаттар ретінде

@@ -7231,3 +7231,6 @@ export.summary	Low	düşük
 	Text to Speech script	Metinden konuşmaya metni
 	Tidy up	Derle toparla
 	{count} sentences start with “{word}”	{count} cümle “{word}” ile başlıyor
+	Import layered image	Katmanlı görüntüyü içe aktar
+	{name} has several layers. How should it be imported?	{name} birkaç katman içeriyor. Nasıl içe aktarılsın?
+	As layers	Katman olarak

@@ -7233,3 +7233,6 @@ export.summary	Low	žema
 	Text to Speech script	Teksto įgarsinimo scenarijus
 	Tidy up	Sutvarkyti
 	{count} sentences start with “{word}”	Sakinių, prasidedančių žodžiu „{word}“: {count}
+	Import layered image	Importuoti sluoksniuotą vaizdą
+	{name} has several layers. How should it be imported?	{name} turi kelis sluoksnius. Kaip jį importuoti?
+	As layers	Kaip sluoksnius

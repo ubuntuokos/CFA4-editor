@@ -7227,3 +7227,6 @@
 	Text to Speech script	文本转语音脚本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 个句子以“{word}”开头
+	Import layered image	导入分层图像
+	{name} has several layers. How should it be imported?	{name} 有多个图层。要如何导入？
+	As layers	作为图层

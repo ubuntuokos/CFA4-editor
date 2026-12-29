@@ -7251,3 +7251,6 @@
 	Text to Speech script	Sprechtext der Sprachausgabe
 	Tidy up	Aufräumen
 	{count} sentences start with “{word}”	{count} Sätze beginnen mit „{word}“
+	Import layered image	Ebenenbild importieren
+	{name} has several layers. How should it be imported?	{name} hat mehrere Ebenen. Wie soll importiert werden?
+	As layers	Als Ebenen

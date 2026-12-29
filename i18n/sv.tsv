@@ -7232,3 +7232,6 @@ export.summary	Low	låg
 	Text to Speech script	Manus för text till tal
 	Tidy up	Snygga till
 	{count} sentences start with “{word}”	{count} meningar börjar med ”{word}”
+	Import layered image	Importera bild med lager
+	{name} has several layers. How should it be imported?	{name} har flera lager. Hur ska den importeras?
+	As layers	Som lager

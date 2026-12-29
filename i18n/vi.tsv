@@ -7230,3 +7230,6 @@ export.summary	Low	thấp
 	Text to Speech script	Kịch bản chuyển văn bản thành giọng nói
 	Tidy up	Dọn gọn
 	{count} sentences start with “{word}”	{count} câu bắt đầu bằng “{word}”
+	Import layered image	Nhập ảnh nhiều lớp
+	{name} has several layers. How should it be imported?	{name} có nhiều lớp. Nhập như thế nào?
+	As layers	Thành các lớp

@@ -7232,3 +7232,6 @@ export.summary	Low	madal
 	Text to Speech script	Kõnesünteesi tekst
 	Tidy up	Korrasta
 	{count} sentences start with “{word}”	{count} lauset algab sõnaga „{word}“
+	Import layered image	Kihilise pildi importimine
+	{name} has several layers. How should it be imported?	Failis {name} on mitu kihti. Kuidas see importida?
+	As layers	Kihtidena

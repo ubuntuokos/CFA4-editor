@@ -7233,3 +7233,6 @@ export.summary	Low	დაბალი
 	Text to Speech script	ტექსტის გახმოვანების სცენარი
 	Tidy up	მოწესრიგება
 	{count} sentences start with “{word}”	{count} წინადადება იწყება სიტყვით „{word}“
+	Import layered image	შრეებიანი სურათის იმპორტი
+	{name} has several layers. How should it be imported?	{name} რამდენიმე შრეს შეიცავს. როგორ შემოვიტანოთ?
+	As layers	შრეებად

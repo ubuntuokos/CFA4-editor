@@ -7497,3 +7497,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Text to Speech script	A szövegfelolvasó szövege
 	Tidy up	Rendezés
 	{count} sentences start with “{word}”	{count} mondat kezdődik ezzel: „{word}”
+	Import layered image	Réteges kép importálása
+	{name} has several layers. How should it be imported?	A(z) {name} több réteget tartalmaz. Hogyan importáljuk?
+	As layers	Rétegekként

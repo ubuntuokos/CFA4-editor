@@ -7232,3 +7232,6 @@ export.summary	Low	lav
 	Text to Speech script	Manuskript til tekst til tale
 	Tidy up	Ryd op
 	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”
+	Import layered image	Importér billede med lag
+	{name} has several layers. How should it be imported?	{name} har flere lag. Hvordan skal den importeres?
+	As layers	Som lag

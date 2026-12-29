@@ -7230,3 +7230,6 @@
 	Text to Speech script	Copione della sintesi vocale
 	Tidy up	Riordina
 	{count} sentences start with “{word}”	{count} frasi iniziano con «{word}»
+	Import layered image	Importa immagine a livelli
+	{name} has several layers. How should it be imported?	{name} contiene più livelli. Come va importata?
+	As layers	Come livelli

@@ -7224,3 +7224,6 @@
 	Text to Speech script	텍스트 음성 변환 원고
 	Tidy up	정돈
 	{count} sentences start with “{word}”	{count}개 문장이 “{word}”(으)로 시작합니다
+	Import layered image	레이어 이미지 가져오기
+	{name} has several layers. How should it be imported?	{name}에 레이어가 여러 개 있습니다. 어떻게 가져올까요?
+	As layers	레이어로

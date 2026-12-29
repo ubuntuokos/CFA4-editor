@@ -7230,3 +7230,6 @@ export.summary	Low	laag
 	Text to Speech script	Script voor tekst-naar-spraak
 	Tidy up	Opschonen
 	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’
+	Import layered image	Afbeelding met lagen importeren
+	{name} has several layers. How should it be imported?	{name} heeft meerdere lagen. Hoe moet het worden geïmporteerd?
+	As layers	Als lagen

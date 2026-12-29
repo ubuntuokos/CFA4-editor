@@ -44,6 +44,21 @@ pub(crate) fn is_layered(path: &str) -> bool {
     ext.eq_ignore_ascii_case("psd") || ext.eq_ignore_ascii_case("ora")
 }
 
+/// `file.layeredInfo`: the layer count of each PSD / OpenRaster path, so a front end can ask how
+/// to import it. Other paths are left out; a file that cannot be read counts as 0, and the import
+/// then says why.
+pub(crate) fn info(s: &mut Session, paths: &[&str]) -> Value {
+    let files: Vec<Value> = paths
+        .iter()
+        .filter(|p| is_layered(p))
+        .map(|p| {
+            let layers = s.services.read_file(p).ok().and_then(|b| Document::open(&b).ok().map(|d| rasters(&d.layers).len())).unwrap_or(0);
+            json!({"path": p, "layers": layers})
+        })
+        .collect();
+    json!({ "files": files })
+}
+
 /// The media source of `layer` of the file `bytes`, or of its merged picture.
 pub(crate) fn open(name: &str, bytes: &[u8], layer: Option<&LayerRef>) -> std::result::Result<SharedSource, MediaError> {
     let mut doc = Document::open(bytes)?;

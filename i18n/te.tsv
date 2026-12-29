@@ -7175,3 +7175,6 @@ export.summary	Low	తక్కువ
 	Text to Speech script	టెక్స్ట్ టు స్పీచ్ స్క్రిప్ట్
 	Tidy up	చక్కదిద్దు
 	{count} sentences start with “{word}”	{count} వాక్యాలు “{word}”తో మొదలవుతున్నాయి
+	Import layered image	లేయర్ల చిత్రాన్ని దిగుమతి చేయండి
+	{name} has several layers. How should it be imported?	{name}లో పలు లేయర్‌లు ఉన్నాయి. దాన్ని ఎలా దిగుమతి చేయాలి?
+	As layers	లేయర్‌లుగా

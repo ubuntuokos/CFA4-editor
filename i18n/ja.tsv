@@ -7239,3 +7239,6 @@
 	Text to Speech script	テキスト読み上げの原稿
 	Tidy up	整える
 	{count} sentences start with “{word}”	{count}個の文が「{word}」で始まっています
+	Import layered image	レイヤー画像の読み込み
+	{name} has several layers. How should it be imported?	{name} には複数のレイヤーがあります。どのように読み込みますか？
+	As layers	レイヤーとして

@@ -7232,3 +7232,6 @@ export.summary	Low	χαμηλή
 	Text to Speech script	Σενάριο εκφώνησης από κείμενο
 	Tidy up	Τακτοποίηση
 	{count} sentences start with “{word}”	{count} προτάσεις αρχίζουν με «{word}»
+	Import layered image	Εισαγωγή εικόνας με επίπεδα
+	{name} has several layers. How should it be imported?	Το {name} έχει πολλά επίπεδα. Πώς να εισαχθεί;
+	As layers	Ως επίπεδα

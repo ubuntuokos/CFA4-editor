@@ -7230,3 +7230,6 @@ export.summary	Low	nízká
 	Text to Speech script	Scénář pro převod textu na řeč
 	Tidy up	Upravit
 	{count} sentences start with “{word}”	{count} vět začíná slovem „{word}“
+	Import layered image	Import obrázku s vrstvami
+	{name} has several layers. How should it be imported?	{name} má několik vrstev. Jak se má importovat?
+	As layers	Jako vrstvy

@@ -7232,3 +7232,6 @@ export.summary	Low	niska
 	Text to Speech script	Predložak za pretvaranje teksta u govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	{count} rečenica počinje riječju „{word}”
+	Import layered image	Uvoz slike sa slojevima
+	{name} has several layers. How should it be imported?	{name} ima više slojeva. Kako je uvesti?
+	As layers	Kao slojeve

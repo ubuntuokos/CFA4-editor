@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, crash, dock_commands, locations, studio_host, theme
+from . import __version__, crash, dock_commands, layered_import, locations, studio_host, theme
 from .gesture_hud import GestureLayer
 from .caption_conflict import GUARDED as CAPTION_GUARDED
 from .caption_conflict import resolve as resolve_caption_conflict
@@ -2712,6 +2712,9 @@ class MainWindow(QMainWindow):
             # the engine's playhead is still where Program playback started: stopping sends the
             # shown frame first, so the edit lands where the timeline shows the playhead
             self.monitor.stop()
+        # a PSD / OpenRaster file with several layers: merged or as layers is asked first
+        if command == "file.import" and layered_import.ask(self, params or {}, lambda q: self.execute(command, q)):
+            return
         # F3.4 (AC-16): a caption change names the revision this window last showed
         sent = self.text_panel.revisions.guard(command, params or {})
         self.engine.execute(
@@ -3325,6 +3328,10 @@ class MainWindow(QMainWindow):
         params = given if given is not None else path_params(cmd, self, project_path if isinstance(project_path, str) else None)
         if params is not None:
             if params.get("__cancel__"):
+                return
+            if cmd.id == "file.import":
+                # the layered question and the Import Report live there
+                self.execute(cmd.id, params)
                 return
             self.engine.execute(
                 cmd.id,

@@ -7233,3 +7233,6 @@ export.summary	Low	nizka
 	Text to Speech script	Scenarij za pretvorbo besedila v govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	Stavki, ki se začnejo z „{word}“: {count}
+	Import layered image	Uvoz slike s plastmi
+	{name} has several layers. How should it be imported?	{name} ima več plasti. Kako naj se uvozi?
+	As layers	Kot plasti

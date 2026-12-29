@@ -7235,3 +7235,6 @@
 	Text to Speech script	Script de synthèse vocale
 	Tidy up	Mettre au propre
 	{count} sentences start with “{word}”	{count} phrases commencent par « {word} »
+	Import layered image	Importer une image à calques
+	{name} has several layers. How should it be imported?	{name} contient plusieurs calques. Comment l’importer ?
+	As layers	En calques

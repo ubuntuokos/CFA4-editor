@@ -7240,3 +7240,6 @@
 	Text to Speech script	Roteiro da conversão de texto em fala
 	Tidy up	Arrumar
 	{count} sentences start with “{word}”	{count} frases começam com “{word}”
+	Import layered image	Importar imagem com camadas
+	{name} has several layers. How should it be imported?	{name} tem várias camadas. Como importar?
+	As layers	Como camadas
