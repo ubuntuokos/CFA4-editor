@@ -7333,3 +7333,20 @@ export.summary	Low	низак
 	Set Spatial Overlay	Подеси просторни слој
 	Add Zone	Додај зону
 	Change Zone	Промени зону
+	Narration script	Текст нарације
+	Plan delivery	Испланирај изговор
+	Phrase	Део реченице
+	Length scale	Фактор дужине
+	Pause in milliseconds	Пауза (ms)
+	Pronunciations, one per line: written = spoken	Изговори, по један у реду: написано = изговорено
+	Target length (seconds)	Циљна дужина (секунде)
+	Fit length	Прилагоди дужину
+	Save take	Сачувај снимак
+	Send to Text to Speech	Пошаљи у претварање текста у говор
+	The length fits	Дужина одговара
+	Tempo adjusted to the length	Темпо прилагођен дужини
+	A shorter text is needed	Потребан је краћи текст
+	A longer text is needed	Потребан је дужи текст
+	Length scale and pause must be numbers	Фактор дужине и пауза морају бити бројеви
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Снимак {n}

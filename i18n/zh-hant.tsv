@@ -7332,3 +7332,20 @@ export.summary	Low	低
 	Set Spatial Overlay	設定空間疊加層
 	Add Zone	新增區域
 	Change Zone	變更區域
+	Narration script	旁白稿
+	Plan delivery	規劃朗讀
+	Phrase	片語
+	Length scale	時長係數
+	Pause in milliseconds	停頓（毫秒）
+	Pronunciations, one per line: written = spoken	讀音，每行一條：書寫 = 讀法
+	Target length (seconds)	目標時長（秒）
+	Fit length	配合時長
+	Save take	儲存版本
+	Send to Text to Speech	傳送到文字轉語音
+	The length fits	時長合適
+	Tempo adjusted to the length	已依時長調整語速
+	A shorter text is needed	需要較短的文字
+	A longer text is needed	需要較長的文字
+	Length scale and pause must be numbers	時長係數和停頓必須是數字
+	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
+	Saved take {n}	版本 {n}

@@ -7278,3 +7278,20 @@ export.summary	Low	తక్కువ
 	Set Spatial Overlay	ప్రాదేశిక పొరను సెట్ చేయండి
 	Add Zone	మండలాన్ని జోడించండి
 	Change Zone	మండలాన్ని మార్చండి
+	Narration script	కథన పాఠ్యం
+	Plan delivery	ఉచ్చారణను ప్రణాళిక చేయి
+	Phrase	పదబంధం
+	Length scale	నిడివి గుణకం
+	Pause in milliseconds	విరామం (ms)
+	Pronunciations, one per line: written = spoken	ఉచ్చారణలు, ప్రతి పంక్తికి ఒకటి: రాసినది = పలికేది
+	Target length (seconds)	లక్ష్య నిడివి (సెకన్లు)
+	Fit length	నిడివికి సరిపెట్టు
+	Save take	టేక్‌ను సేవ్ చేయి
+	Send to Text to Speech	టెక్స్ట్ టు స్పీచ్‌కు పంపు
+	The length fits	నిడివి సరిపోయింది
+	Tempo adjusted to the length	వేగం నిడివికి సరిచేయబడింది
+	A shorter text is needed	చిన్న పాఠ్యం అవసరం
+	A longer text is needed	పెద్ద పాఠ్యం అవసరం
+	Length scale and pause must be numbers	నిడివి గుణకం, విరామం సంఖ్యలు కావాలి
+	{verdict}: {seconds} seconds	{verdict}: {seconds} సె
+	Saved take {n}	టేక్ {n}

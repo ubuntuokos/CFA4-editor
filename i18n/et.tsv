@@ -7335,3 +7335,20 @@ export.summary	Low	madal
 	Set Spatial Overlay	Määra ruumiline ülekate
 	Add Zone	Lisa tsoon
 	Change Zone	Muuda tsooni
+	Narration script	Jutustuse tekst
+	Plan delivery	Kavanda esitus
+	Phrase	Fraas
+	Length scale	Pikkustegur
+	Pause in milliseconds	Paus (ms)
+	Pronunciations, one per line: written = spoken	Hääldused, üks rea kohta: kirjutatud = öeldud
+	Target length (seconds)	Sihtpikkus (sekundites)
+	Fit length	Sobita pikkus
+	Save take	Salvesta võte
+	Send to Text to Speech	Saada tekstist kõneks
+	The length fits	Pikkus sobib
+	Tempo adjusted to the length	Tempo sobitatud pikkusega
+	A shorter text is needed	Vaja on lühemat teksti
+	A longer text is needed	Vaja on pikemat teksti
+	Length scale and pause must be numbers	Pikkustegur ja paus peavad olema arvud
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Võte {n}

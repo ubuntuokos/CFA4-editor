@@ -7335,3 +7335,20 @@ export.summary	Low	låg
 	Set Spatial Overlay	Ställ in rumsligt överlägg
 	Add Zone	Lägg till zon
 	Change Zone	Ändra zon
+	Narration script	Berättarmanus
+	Plan delivery	Planera framförandet
+	Phrase	Fras
+	Length scale	Längdfaktor
+	Pause in milliseconds	Paus (ms)
+	Pronunciations, one per line: written = spoken	Uttal, ett per rad: skrivet = uttalat
+	Target length (seconds)	Mållängd (sekunder)
+	Fit length	Anpassa längden
+	Save take	Spara tagning
+	Send to Text to Speech	Skicka till Text till tal
+	The length fits	Längden stämmer
+	Tempo adjusted to the length	Tempot anpassat till längden
+	A shorter text is needed	En kortare text behövs
+	A longer text is needed	En längre text behövs
+	Length scale and pause must be numbers	Längdfaktor och paus måste vara tal
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Tagning {n}

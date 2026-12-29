@@ -1,4 +1,4 @@
-"""CFA4-HUMANIZER-001 H1a: the Humanizer panel's Text tab only calls engine commands, offers
+"""CFA4-HUMANIZER-001 the Humanizer panel only calls engine commands; its Text tab, offers
 Accept only for a rewrite the engine passed, and Reject leaves the project alone."""
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ pytest.importorskip("PySide6")
 from PySide6 import QtWidgets  # noqa: E402
 
 from cfa4_qt.panels.humanizer import HumanizerPanel, diff_html, hint_line  # noqa: E402
+from cfa4_qt.panels.humanizer_voice import VoiceTab, parse_lexicon  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -86,3 +87,27 @@ def test_reject_changes_nothing_and_narration_goes_to_text_to_speech(app: Any) -
 def test_report_texts(app: Any) -> None:
     assert diff_html("a <b> c", "a d c") == "a <s>&lt;b&gt;</s> <u>d</u> c"
     assert "delve" in hint_line({"kind": "phrase", "value": "delve"})
+
+
+def cell(tab: VoiceTab) -> QtWidgets.QTableWidgetItem:
+    item = tab.table.item(0, 1)
+    assert item is not None
+    return item
+
+
+def test_voice_tab_edits_the_plan_and_reads_the_lexicon(app: Any) -> None:
+    assert parse_lexicon("SQL = ess cue ell\nno sign\n = x\n") == [{"written": "SQL", "spoken": "ess cue ell"}]
+    engine = FakeEngine()
+    tab = VoiceTab(engine)
+    tab.source.setPlainText("Hello.")
+    tab.plan()
+    assert engine.calls[-1] == ("humanize.voice.plan", {"text": "Hello."})
+    tab.show_plan({"phrases": [{"text": "Hello.", "lengthScale": 1.0, "pauseMs": 0}], "lexicon": []})
+    cell(tab).setText("1,2")
+    assert tab.current()["phrases"] == [{"text": "Hello.", "lengthScale": 1.2, "pauseMs": 0}]
+    tab.save_take()
+    cell(tab).setText("fast")
+    tab._with_script(lambda _s: None)
+    assert len(engine.calls) == 1, "a value that is not a number is not sent"
+    tab._pick_take(0)
+    assert cell(tab).text() == "1.20"

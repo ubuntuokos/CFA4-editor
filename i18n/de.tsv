@@ -7354,3 +7354,20 @@
 	Set Spatial Overlay	Räumliche Überlagerung festlegen
 	Add Zone	Zone hinzufügen
 	Change Zone	Zone ändern
+	Narration script	Sprechertext
+	Plan delivery	Vortrag planen
+	Phrase	Satzteil
+	Length scale	Längenfaktor
+	Pause in milliseconds	Pause (ms)
+	Pronunciations, one per line: written = spoken	Aussprachen, eine pro Zeile: geschrieben = gesprochen
+	Target length (seconds)	Ziellänge (Sekunden)
+	Fit length	Länge anpassen
+	Save take	Take speichern
+	Send to Text to Speech	An Text-zu-Sprache senden
+	The length fits	Die Länge passt
+	Tempo adjusted to the length	Tempo an die Länge angepasst
+	A shorter text is needed	Ein kürzerer Text ist nötig
+	A longer text is needed	Ein längerer Text ist nötig
+	Length scale and pause must be numbers	Längenfaktor und Pause müssen Zahlen sein
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Take {n}

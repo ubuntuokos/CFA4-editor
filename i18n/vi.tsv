@@ -7333,3 +7333,20 @@ export.summary	Low	thấp
 	Set Spatial Overlay	Đặt lớp phủ không gian
 	Add Zone	Thêm vùng
 	Change Zone	Thay đổi vùng
+	Narration script	Lời thuyết minh
+	Plan delivery	Lập kế hoạch đọc
+	Phrase	Cụm từ
+	Length scale	Hệ số độ dài
+	Pause in milliseconds	Ngắt (ms)
+	Pronunciations, one per line: written = spoken	Cách phát âm, mỗi dòng một mục: viết = đọc
+	Target length (seconds)	Độ dài mục tiêu (giây)
+	Fit length	Khớp độ dài
+	Save take	Lưu bản đọc
+	Send to Text to Speech	Gửi sang Chuyển văn bản thành giọng nói
+	The length fits	Độ dài đã khớp
+	Tempo adjusted to the length	Đã chỉnh tốc độ theo độ dài
+	A shorter text is needed	Cần văn bản ngắn hơn
+	A longer text is needed	Cần văn bản dài hơn
+	Length scale and pause must be numbers	Hệ số độ dài và thời gian ngắt phải là số
+	{verdict}: {seconds} seconds	{verdict}: {seconds} giây
+	Saved take {n}	Bản đọc {n}

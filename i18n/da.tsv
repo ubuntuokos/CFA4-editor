@@ -7335,3 +7335,20 @@ export.summary	Low	lav
 	Set Spatial Overlay	Indstil rumligt overlejringslag
 	Add Zone	Tilføj zone
 	Change Zone	Skift zone
+	Narration script	Speakermanuskript
+	Plan delivery	Planlæg fremførelsen
+	Phrase	Sætningsled
+	Length scale	Længdefaktor
+	Pause in milliseconds	Pause (ms)
+	Pronunciations, one per line: written = spoken	Udtaler, én pr. linje: skrevet = udtalt
+	Target length (seconds)	Mållængde (sekunder)
+	Fit length	Tilpas længden
+	Save take	Gem take
+	Send to Text to Speech	Send til Tekst til tale
+	The length fits	Længden passer
+	Tempo adjusted to the length	Tempoet er tilpasset længden
+	A shorter text is needed	Der kræves en kortere tekst
+	A longer text is needed	Der kræves en længere tekst
+	Length scale and pause must be numbers	Længdefaktor og pause skal være tal
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Take {n}

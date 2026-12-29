@@ -7336,3 +7336,20 @@ export.summary	Low	ниско
 	Set Spatial Overlay	Задай пространствен слой
 	Add Zone	Добави зона
 	Change Zone	Промени зона
+	Narration script	Текст на разказа
+	Plan delivery	Планиране на изговора
+	Phrase	Фраза
+	Length scale	Коефициент на дължина
+	Pause in milliseconds	Пауза (ms)
+	Pronunciations, one per line: written = spoken	Произношения, по едно на ред: написано = изговорено
+	Target length (seconds)	Целева дължина (секунди)
+	Fit length	Напасване на дължината
+	Save take	Запазване на дубъл
+	Send to Text to Speech	Изпращане към „Текст към реч“
+	The length fits	Дължината е подходяща
+	Tempo adjusted to the length	Темпото е напаснато към дължината
+	A shorter text is needed	Нужен е по-кратък текст
+	A longer text is needed	Нужен е по-дълъг текст
+	Length scale and pause must be numbers	Коефициентът на дължина и паузата трябва да са числа
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Дубъл {n}

@@ -7600,3 +7600,20 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Set Spatial Overlay	Térbeli réteg beállítása
 	Add Zone	Zóna hozzáadása
 	Change Zone	Zóna módosítása
+	Narration script	Narrációs szöveg
+	Plan delivery	Előadás megtervezése
+	Phrase	Mondatrész
+	Length scale	Hosszszorzó
+	Pause in milliseconds	Szünet (ms)
+	Pronunciations, one per line: written = spoken	Kiejtések, soronként egy: írott = ejtett
+	Target length (seconds)	Célhossz (másodperc)
+	Fit length	Igazítás a hosszhoz
+	Save take	Változat mentése
+	Send to Text to Speech	Küldés a Szövegfelolvasásba
+	The length fits	A hossz megfelel
+	Tempo adjusted to the length	A tempó a hosszhoz igazítva
+	A shorter text is needed	Rövidebb szöveg kell
+	A longer text is needed	Hosszabb szöveg kell
+	Length scale and pause must be numbers	A hosszszorzó és a szünet szám legyen
+	{verdict}: {seconds} seconds	{verdict}: {seconds} mp
+	Saved take {n}	{n}. változat

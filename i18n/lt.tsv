@@ -7336,3 +7336,20 @@ export.summary	Low	žema
 	Set Spatial Overlay	Nustatyti erdvinę perdangą
 	Add Zone	Pridėti zoną
 	Change Zone	Keisti zoną
+	Narration script	Pasakojimo tekstas
+	Plan delivery	Planuoti skaitymą
+	Phrase	Frazė
+	Length scale	Trukmės daugiklis
+	Pause in milliseconds	Pauzė (ms)
+	Pronunciations, one per line: written = spoken	Tarimas, po vieną eilutėje: parašyta = tariama
+	Target length (seconds)	Siekiama trukmė (sekundėmis)
+	Fit length	Pritaikyti trukmę
+	Save take	Įrašyti variantą
+	Send to Text to Speech	Siųsti į teksto įgarsinimą
+	The length fits	Trukmė tinka
+	Tempo adjusted to the length	Tempas pritaikytas trukmei
+	A shorter text is needed	Reikia trumpesnio teksto
+	A longer text is needed	Reikia ilgesnio teksto
+	Length scale and pause must be numbers	Trukmės daugiklis ir pauzė turi būti skaičiai
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Variantas {n}

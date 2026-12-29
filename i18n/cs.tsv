@@ -7333,3 +7333,20 @@ export.summary	Low	nízká
 	Set Spatial Overlay	Nastavit prostorovou vrstvu
 	Add Zone	Přidat zónu
 	Change Zone	Změnit zónu
+	Narration script	Text komentáře
+	Plan delivery	Naplánovat přednes
+	Phrase	Úsek věty
+	Length scale	Násobek délky
+	Pause in milliseconds	Pauza (ms)
+	Pronunciations, one per line: written = spoken	Výslovnosti, jedna na řádek: psané = vyslovené
+	Target length (seconds)	Cílová délka (sekundy)
+	Fit length	Přizpůsobit délce
+	Save take	Uložit záběr
+	Send to Text to Speech	Poslat do převodu textu na řeč
+	The length fits	Délka vyhovuje
+	Tempo adjusted to the length	Tempo přizpůsobeno délce
+	A shorter text is needed	Je potřeba kratší text
+	A longer text is needed	Je potřeba delší text
+	Length scale and pause must be numbers	Násobek délky a pauza musí být čísla
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Záběr {n}

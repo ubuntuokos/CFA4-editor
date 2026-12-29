@@ -7316,3 +7316,20 @@
 	Set Spatial Overlay	Налаштувати просторовий шар
 	Add Zone	Додати зону
 	Change Zone	Змінити зону
+	Narration script	Текст озвучення
+	Plan delivery	Спланувати подачу
+	Phrase	Фраза
+	Length scale	Коефіцієнт тривалості
+	Pause in milliseconds	Пауза (мс)
+	Pronunciations, one per line: written = spoken	Вимови, по одній у рядку: написано = вимовляється
+	Target length (seconds)	Цільова тривалість (секунди)
+	Fit length	Підігнати тривалість
+	Save take	Зберегти дубль
+	Send to Text to Speech	Надіслати в синтез мовлення
+	The length fits	Тривалість підходить
+	Tempo adjusted to the length	Темп підігнано під тривалість
+	A shorter text is needed	Потрібен коротший текст
+	A longer text is needed	Потрібен довший текст
+	Length scale and pause must be numbers	Коефіцієнт тривалості та пауза мають бути числами
+	{verdict}: {seconds} seconds	{verdict}: {seconds} с
+	Saved take {n}	Дубль {n}

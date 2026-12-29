@@ -7342,3 +7342,20 @@
 	Set Spatial Overlay	空間オーバーレイを設定
 	Add Zone	ゾーンを追加
 	Change Zone	ゾーンを変更
+	Narration script	ナレーション原稿
+	Plan delivery	読み方を計画
+	Phrase	フレーズ
+	Length scale	長さの倍率
+	Pause in milliseconds	間（ミリ秒）
+	Pronunciations, one per line: written = spoken	読み方（1行に1つ）：表記 = 発音
+	Target length (seconds)	目標の長さ（秒）
+	Fit length	長さを合わせる
+	Save take	テイクを保存
+	Send to Text to Speech	テキスト読み上げに送る
+	The length fits	長さは合っています
+	Tempo adjusted to the length	長さに合わせてテンポを調整しました
+	A shorter text is needed	もっと短い文章が必要です
+	A longer text is needed	もっと長い文章が必要です
+	Length scale and pause must be numbers	長さの倍率と間は数値にしてください
+	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
+	Saved take {n}	テイク {n}

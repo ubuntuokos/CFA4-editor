@@ -7338,3 +7338,20 @@
 	Set Spatial Overlay	Régler le calque spatial
 	Add Zone	Ajouter une zone
 	Change Zone	Modifier la zone
+	Narration script	Script de narration
+	Plan delivery	Planifier la diction
+	Phrase	Segment
+	Length scale	Facteur de durée
+	Pause in milliseconds	Pause (ms)
+	Pronunciations, one per line: written = spoken	Prononciations, une par ligne : écrit = prononcé
+	Target length (seconds)	Durée visée (secondes)
+	Fit length	Ajuster la durée
+	Save take	Enregistrer la prise
+	Send to Text to Speech	Envoyer à la synthèse vocale
+	The length fits	La durée convient
+	Tempo adjusted to the length	Tempo ajusté à la durée
+	A shorter text is needed	Un texte plus court est nécessaire
+	A longer text is needed	Un texte plus long est nécessaire
+	Length scale and pause must be numbers	Le facteur de durée et la pause doivent être des nombres
+	{verdict}: {seconds} seconds	{verdict} : {seconds} s
+	Saved take {n}	Prise {n}

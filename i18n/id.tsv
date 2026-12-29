@@ -7341,3 +7341,20 @@
 	Set Spatial Overlay	Atur Lapisan Spasial
 	Add Zone	Tambah Zona
 	Change Zone	Ubah Zona
+	Narration script	Naskah narasi
+	Plan delivery	Rencanakan pengucapan
+	Phrase	Frasa
+	Length scale	Skala durasi
+	Pause in milliseconds	Jeda (md)
+	Pronunciations, one per line: written = spoken	Pelafalan, satu per baris: tertulis = diucapkan
+	Target length (seconds)	Durasi target (detik)
+	Fit length	Sesuaikan durasi
+	Save take	Simpan take
+	Send to Text to Speech	Kirim ke Teks ke Ucapan
+	The length fits	Durasinya pas
+	Tempo adjusted to the length	Tempo disesuaikan dengan durasi
+	A shorter text is needed	Diperlukan teks yang lebih pendek
+	A longer text is needed	Diperlukan teks yang lebih panjang
+	Length scale and pause must be numbers	Skala durasi dan jeda harus berupa angka
+	{verdict}: {seconds} seconds	{verdict}: {seconds} dtk
+	Saved take {n}	Take {n}

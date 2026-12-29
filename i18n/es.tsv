@@ -7360,3 +7360,20 @@
 	Set Spatial Overlay	Definir superposición espacial
 	Add Zone	Añadir zona
 	Change Zone	Cambiar zona
+	Narration script	Guion de narración
+	Plan delivery	Planificar la locución
+	Phrase	Frase
+	Length scale	Factor de duración
+	Pause in milliseconds	Pausa (ms)
+	Pronunciations, one per line: written = spoken	Pronunciaciones, una por línea: escrito = hablado
+	Target length (seconds)	Duración objetivo (segundos)
+	Fit length	Ajustar duración
+	Save take	Guardar toma
+	Send to Text to Speech	Enviar a Texto a voz
+	The length fits	La duración encaja
+	Tempo adjusted to the length	Tempo ajustado a la duración
+	A shorter text is needed	Se necesita un texto más corto
+	A longer text is needed	Se necesita un texto más largo
+	Length scale and pause must be numbers	El factor de duración y la pausa deben ser números
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Toma {n}

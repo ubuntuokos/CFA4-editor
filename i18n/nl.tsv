@@ -7333,3 +7333,20 @@ export.summary	Low	laag
 	Set Spatial Overlay	Ruimtelijke overlay instellen
 	Add Zone	Zone toevoegen
 	Change Zone	Zone wijzigen
+	Narration script	Vertelscript
+	Plan delivery	Voordracht plannen
+	Phrase	Zinsdeel
+	Length scale	Lengtefactor
+	Pause in milliseconds	Pauze (ms)
+	Pronunciations, one per line: written = spoken	Uitspraken, één per regel: geschreven = gesproken
+	Target length (seconds)	Doellengte (seconden)
+	Fit length	Lengte passend maken
+	Save take	Take opslaan
+	Send to Text to Speech	Naar tekst-naar-spraak sturen
+	The length fits	De lengte klopt
+	Tempo adjusted to the length	Tempo aangepast aan de lengte
+	A shorter text is needed	Er is een kortere tekst nodig
+	A longer text is needed	Er is een langere tekst nodig
+	Length scale and pause must be numbers	Lengtefactor en pauze moeten getallen zijn
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Take {n}

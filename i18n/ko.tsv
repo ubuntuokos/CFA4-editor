@@ -7327,3 +7327,20 @@
 	Set Spatial Overlay	공간 오버레이 설정
 	Add Zone	영역 추가
 	Change Zone	영역 변경
+	Narration script	내레이션 대본
+	Plan delivery	읽기 계획
+	Phrase	구절
+	Length scale	길이 배율
+	Pause in milliseconds	쉼 (ms)
+	Pronunciations, one per line: written = spoken	발음, 한 줄에 하나씩: 표기 = 발음
+	Target length (seconds)	목표 길이(초)
+	Fit length	길이 맞추기
+	Save take	테이크 저장
+	Send to Text to Speech	텍스트 음성 변환으로 보내기
+	The length fits	길이가 맞습니다
+	Tempo adjusted to the length	길이에 맞게 속도를 조정했습니다
+	A shorter text is needed	더 짧은 글이 필요합니다
+	A longer text is needed	더 긴 글이 필요합니다
+	Length scale and pause must be numbers	길이 배율과 쉼은 숫자여야 합니다
+	{verdict}: {seconds} seconds	{verdict}: {seconds}초
+	Saved take {n}	테이크 {n}

@@ -7336,3 +7336,20 @@ export.summary	Low	nizka
 	Set Spatial Overlay	Nastavi prostorsko prekrivanje
 	Add Zone	Dodaj območje
 	Change Zone	Spremeni območje
+	Narration script	Besedilo pripovedi
+	Plan delivery	Načrtuj podajanje
+	Phrase	Del stavka
+	Length scale	Faktor dolžine
+	Pause in milliseconds	Premor (ms)
+	Pronunciations, one per line: written = spoken	Izgovarjave, ena na vrstico: zapisano = izgovorjeno
+	Target length (seconds)	Ciljna dolžina (sekunde)
+	Fit length	Prilagodi dolžino
+	Save take	Shrani posnetek
+	Send to Text to Speech	Pošlji v besedilo v govor
+	The length fits	Dolžina ustreza
+	Tempo adjusted to the length	Tempo prilagojen dolžini
+	A shorter text is needed	Potrebno je krajše besedilo
+	A longer text is needed	Potrebno je daljše besedilo
+	Length scale and pause must be numbers	Faktor dolžine in premor morata biti števili
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Posnetek {n}

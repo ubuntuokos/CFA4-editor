@@ -7335,3 +7335,20 @@ export.summary	Low	matala
 	Set Spatial Overlay	Aseta tilallinen peitekerros
 	Add Zone	Lisää alue
 	Change Zone	Muuta aluetta
+	Narration script	Selostuskäsikirjoitus
+	Plan delivery	Suunnittele luenta
+	Phrase	Lauseen osa
+	Length scale	Pituuskerroin
+	Pause in milliseconds	Tauko (ms)
+	Pronunciations, one per line: written = spoken	Ääntämykset, yksi riviä kohden: kirjoitettu = puhuttu
+	Target length (seconds)	Tavoitepituus (sekunteina)
+	Fit length	Sovita pituus
+	Save take	Tallenna otto
+	Send to Text to Speech	Lähetä puhesynteesiin
+	The length fits	Pituus sopii
+	Tempo adjusted to the length	Tempo sovitettu pituuteen
+	A shorter text is needed	Tarvitaan lyhyempi teksti
+	A longer text is needed	Tarvitaan pidempi teksti
+	Length scale and pause must be numbers	Pituuskertoimen ja tauon on oltava lukuja
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Otto {n}

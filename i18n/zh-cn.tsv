@@ -7330,3 +7330,20 @@
 	Set Spatial Overlay	设置空间叠加层
 	Add Zone	添加区域
 	Change Zone	更改区域
+	Narration script	旁白稿
+	Plan delivery	规划朗读
+	Phrase	短语
+	Length scale	时长系数
+	Pause in milliseconds	停顿（毫秒）
+	Pronunciations, one per line: written = spoken	读音，每行一条：书写 = 读法
+	Target length (seconds)	目标时长（秒）
+	Fit length	匹配时长
+	Save take	保存版本
+	Send to Text to Speech	发送到文本转语音
+	The length fits	时长合适
+	Tempo adjusted to the length	已按时长调整语速
+	A shorter text is needed	需要更短的文本
+	A longer text is needed	需要更长的文本
+	Length scale and pause must be numbers	时长系数和停顿必须是数字
+	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
+	Saved take {n}	版本 {n}

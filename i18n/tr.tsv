@@ -7334,3 +7334,20 @@ export.summary	Low	düşük
 	Set Spatial Overlay	Uzamsal Katmanı Ayarla
 	Add Zone	Bölge Ekle
 	Change Zone	Bölgeyi Değiştir
+	Narration script	Anlatım metni
+	Plan delivery	Seslendirmeyi planla
+	Phrase	Cümle parçası
+	Length scale	Süre çarpanı
+	Pause in milliseconds	Duraklama (ms)
+	Pronunciations, one per line: written = spoken	Telaffuzlar, her satıra bir tane: yazılan = söylenen
+	Target length (seconds)	Hedef süre (saniye)
+	Fit length	Süreye uydur
+	Save take	Çekimi kaydet
+	Send to Text to Speech	Metinden Konuşmaya gönder
+	The length fits	Süre uygun
+	Tempo adjusted to the length	Tempo süreye göre ayarlandı
+	A shorter text is needed	Daha kısa bir metin gerekiyor
+	A longer text is needed	Daha uzun bir metin gerekiyor
+	Length scale and pause must be numbers	Süre çarpanı ve duraklama sayı olmalıdır
+	{verdict}: {seconds} seconds	{verdict}: {seconds} sn
+	Saved take {n}	Çekim {n}
