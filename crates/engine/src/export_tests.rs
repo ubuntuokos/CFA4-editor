@@ -1871,6 +1871,19 @@ fn the_dvd_subtitle_parameters_are_checked() {
     assert!(run(json!("English")).unwrap_err().to_string().contains("dvdSubtitleLanguage"));
 }
 
+/// CFA4-DVD-MENU-001 chapter 8 (D3a): `dvdTitles` is a list of existing sequence ids.
+#[test]
+fn the_dvd_titles_parameter_is_checked() {
+    let s = demo();
+    let seq = s.state.active_sequence.unwrap();
+    let run =
+        |v: Value| crate::export_tools::settings_from_params(&s, &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdTitles": v}), "file.exportMedia");
+    let (_, set) = run(json!([seq.0])).unwrap();
+    assert_eq!(set.dvd_titles, vec![seq.0]);
+    assert!(run(json!([999_999])).unwrap_err().to_string().contains("dvdTitles: no sequence 999999"));
+    assert!(run(json!("x")).unwrap_err().to_string().contains("dvdTitles: an array"));
+}
+
 /// CFA4-BLURAY-001 B3: `bdSubtitles` and `bdSubtitleLanguage` reach the settings; a language that
 /// is not three lowercase letters is refused by name.
 #[test]

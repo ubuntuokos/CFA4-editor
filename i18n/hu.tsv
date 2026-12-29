@@ -7600,3 +7600,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Set Spatial Overlay	Térbeli réteg beállítása
 	Add Zone	Zóna hozzáadása
 	Change Zone	Zóna módosítása
+	DVD titles	DVD-címek
+	Tick the sequences to write as further titles of the DVD	Jelölje be azokat a szekvenciákat, amelyek további címként kerülnek a DVD-re
