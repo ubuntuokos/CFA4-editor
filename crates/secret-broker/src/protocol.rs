@@ -23,7 +23,7 @@ pub enum Request {
     },
     /// Helper-only: unlock the vault using a passphrase passed via 1 SCM_RIGHTS FD.
     Unlock,
-    /// Helper-only: lock the vault immediately and zeroize decrypted memory.
+    /// Metadata or Helper: lock the vault immediately and zeroize decrypted memory.
     Lock,
     /// Helper-only: lease a single secret via 1 SCM_RIGHTS sealed memfd in the response.
     Lease { key: SecretKey },

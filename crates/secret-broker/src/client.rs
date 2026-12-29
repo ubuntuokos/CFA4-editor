@@ -12,6 +12,22 @@ use crate::fd_lease::{create_sealed_memfd, read_secret_value_fd, recv_frame, sen
 use crate::protocol::{BrokerStatus, Request, Response, ResponseData};
 use crate::types::{AuditEntry, MAX_RESPONSE_BYTES, SecretBytes, SecretKey, SecretMeta};
 
+/// Environment variable overriding the Secret Broker Unix-domain socket path.
+pub const SOCKET_ENV: &str = "CFA4_SECRET_BROKER_SOCKET";
+
+/// Resolve the default Secret Broker Unix-domain socket path on Linux.
+///
+/// Uses `CFA4_SECRET_BROKER_SOCKET` when set and non-empty; otherwise
+/// `$XDG_RUNTIME_DIR/cfa4/secret-broker.sock`. Returns `None` when neither is set.
+#[must_use]
+pub fn default_socket_path() -> Option<PathBuf> {
+    if let Some(p) = std::env::var_os(SOCKET_ENV).filter(|v| !v.is_empty()) {
+        return Some(PathBuf::from(p));
+    }
+    let runtime_dir = std::env::var_os("XDG_RUNTIME_DIR").filter(|v| !v.is_empty())?;
+    Some(PathBuf::from(runtime_dir).join("cfa4").join("secret-broker.sock"))
+}
+
 /// Client communicating with a running cfa4-secret-broker over its Unix domain socket.
 #[derive(Clone, Debug)]
 pub struct BrokerClient {
@@ -23,6 +39,14 @@ impl BrokerClient {
     #[must_use]
     pub fn new(socket_path: PathBuf) -> Self {
         Self { socket_path, timeout: Duration::from_secs(5) }
+    }
+
+    /// Construct a client using [`default_socket_path`], returning [`BrokerError::NoSecretStore`]
+    /// if no socket path is configured (D-5: no fallback secret store).
+    pub fn from_env() -> Result<Self> {
+        let path = default_socket_path()
+            .ok_or_else(|| BrokerError::NoSecretStore("secret broker socket path unavailable (set CFA4_SECRET_BROKER_SOCKET or XDG_RUNTIME_DIR)".into()))?;
+        Ok(Self::new(path))
     }
 
     #[must_use]
@@ -104,7 +128,7 @@ impl BrokerClient {
         }
     }
 
-    /// Helper-only: immediately lock the vault.
+    /// Metadata or Helper: immediately lock the vault and zeroize decrypted memory.
     pub fn lock(&self) -> Result<()> {
         let (data, _) = self.call(&Request::Lock, &[])?;
         match data {

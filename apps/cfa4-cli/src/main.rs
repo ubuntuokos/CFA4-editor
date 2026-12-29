@@ -45,6 +45,7 @@ mod mi_bench;
 mod probe;
 mod qc;
 mod serve;
+mod serve_account;
 mod serve_feedback;
 mod serve_graphics;
 mod serve_io;

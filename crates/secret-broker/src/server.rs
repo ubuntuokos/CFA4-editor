@@ -216,7 +216,7 @@ impl BrokerServer {
         let op = request_audit_op(&req);
         let key_opt = request_key(&req).map(|k| k.as_str().to_string());
 
-        if role == ClientRole::Metadata && !matches!(req, Request::Status | Request::ListMeta | Request::AuditLog { .. }) {
+        if role == ClientRole::Metadata && !matches!(req, Request::Status | Request::ListMeta | Request::AuditLog { .. } | Request::Lock) {
             self.record_peer_audit(op, key_opt, peer, AuditOutcome::Denied, Some("metadata_role_only"));
             return (Response::Err { code: ErrorCode::PermissionDenied, message: "caller executable is not allowlisted for secret operations".into() }, None);
         }

@@ -300,7 +300,11 @@ fn unknown_exe_hash_is_metadata_only_and_denied_secret_ops() {
     assert_eq!(client.put(key.clone(), &s, None, None, None).unwrap_err().code(), ErrorCode::PermissionDenied);
     assert_eq!(client.rotate(key.clone(), &s, None).unwrap_err().code(), ErrorCode::PermissionDenied);
     assert_eq!(client.delete(key, None).unwrap_err().code(), ErrorCode::PermissionDenied);
-    assert_eq!(client.lock().unwrap_err().code(), ErrorCode::PermissionDenied);
+    let pass = SecretBytes::new_passphrase(b"role-pass".to_vec()).expect("pass");
+    assert_eq!(client.unlock(&pass).unwrap_err().code(), ErrorCode::PermissionDenied);
+    // Locking reduces privilege (zeroizes memory) and is permitted for Metadata clients (account.lock).
+    client.lock().expect("metadata role may lock");
+    assert!(client.status().expect("status after lock").locked);
 
     let audit = client.audit_log(None).expect("audit");
     assert!(audit.iter().any(|e| e.op == AuditOp::Lease && e.outcome == AuditOutcome::Denied));
@@ -426,4 +430,32 @@ fn client_returns_no_secret_store_when_socket_missing() {
     let err = client.status().unwrap_err();
     assert!(matches!(err, BrokerError::NoSecretStore(_)));
     assert_eq!(err.code(), ErrorCode::NoSecretStore);
+}
+
+#[test]
+fn metadata_role_can_lock_but_cannot_unlock_lease_or_write() {
+    let dir = TempDir::new().expect("tempdir");
+    let vault_path = make_vault(&dir, b"meta-lock-pass");
+    let sock_path = dir.path().join("broker.sock");
+
+    // Empty helper allowlist => current process connects as ClientRole::Metadata.
+    let _srv = TestServer::start(sock_path.clone(), vault_path, Duration::from_secs(60), None, Vec::new(), Arc::new(AlwaysDenyAuthorizer));
+
+    let client = BrokerClient::new(sock_path);
+    let st = client.status().expect("status");
+    assert_eq!(st.role, ClientRole::Metadata);
+    assert!(st.locked);
+
+    // Metadata client MAY lock (privilege-reducing operation).
+    client.lock().expect("metadata role can lock");
+
+    // Metadata client MUST still be denied unlock, lease, put, rotate, delete.
+    let pass = SecretBytes::new_passphrase(b"meta-lock-pass".to_vec()).expect("pass");
+    assert_eq!(client.unlock(&pass).unwrap_err().code(), ErrorCode::PermissionDenied);
+    let key = SecretKey::new("provider/test/key").expect("key");
+    assert_eq!(client.lease(key.clone()).unwrap_err().code(), ErrorCode::PermissionDenied);
+    let val = SecretBytes::new(b"secret".to_vec()).expect("val");
+    assert_eq!(client.put(key.clone(), &val, None, None, None).unwrap_err().code(), ErrorCode::PermissionDenied);
+    assert_eq!(client.rotate(key.clone(), &val, None).unwrap_err().code(), ErrorCode::PermissionDenied);
+    assert_eq!(client.delete(key, None).unwrap_err().code(), ErrorCode::PermissionDenied);
 }

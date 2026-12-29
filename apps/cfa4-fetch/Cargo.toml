@@ -16,6 +16,8 @@ path = "src/main.rs"
 [dependencies]
 cfa4-fetch-client = { workspace = true }
 cfa4-sandbox = { workspace = true }
+cfa4-secret-broker = { workspace = true }
+zeroize = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
 # HTTPS in pure Rust: rustls with the ring provider and the operating system's certificate verifier
