@@ -17215,3 +17215,32 @@ def test_program_monitor_shift_click_selects_and_drags_several_layers(app, tmp_p
         assert chosen() == [0, 1]
     finally:
         engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_double_click_on_a_ruler_marker_edits_it(app, tmp_path: Path, monkeypatch):
+    from cfa4_qt.main_window import MainWindow
+    from cfa4_qt.panels import timeline as tl
+
+    opened: list = []
+    monkeypatch.setattr(tl, "edit_marker", lambda _parent, _seq, marker, _run: opened.append(marker.get("id")))
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None)
+        win.execute("markers.add", {"time": 0})
+        assert wait_until(app, lambda: bool(win.sequence.get("markers")))
+        view = win.timeline.canvas
+        marker = win.sequence["markers"][0]
+        assert wait_until(app, lambda: view.sequence is not None and bool(view.sequence.get("markers")))
+        at = view.marker_rect(marker).center()
+        ev = QtGui.QMouseEvent(QtCore.QEvent.Type.MouseButtonDblClick, at, at, view.mapToGlobal(at),
+                               QtCore.Qt.MouseButton.LeftButton, QtCore.Qt.MouseButton.LeftButton, QtCore.Qt.KeyboardModifier.NoModifier)
+        QtWidgets.QApplication.sendEvent(view, ev)
+        assert opened == [marker["id"]]
+    finally:
+        engine.stop()

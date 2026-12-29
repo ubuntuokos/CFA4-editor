@@ -62,6 +62,7 @@ from .essential_graphics import TEMPLATE_MIME, dropped_template
 from .info import marker_rgb
 from .media_browser import FILES_MIME, dropped_files
 from .mixer import FADER_MAX_DB, FADER_MIN_DB, db_to_pos, pos_to_db
+from .marker_dialog import edit_marker
 from .monitor_view import SOURCE_MIME, source_payload
 from .timeline_media import TimelineMedia
 from .timeline_zoom import TimelineZoomBar
@@ -3171,6 +3172,10 @@ class TimelineCanvas(QWidget):
                 self._drop_locked(e)
             return
         pos = e.position().toPoint()
+        marker, host = self.marker_at(pos), self.menu_host
+        if marker is not None and host is not None and e.button() == Qt.MouseButton.LeftButton:
+            edit_marker(self, self.sequence, marker, host.run_menu_command)
+            return
         if self.work_area_at(pos) is not None:
             # the bar spans the part of the sequence the ruler shows (upstream #3087)
             ft = max(1, self.frame_ticks())
