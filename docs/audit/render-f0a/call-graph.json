@@ -6691,6 +6691,13 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "InkProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "graphic.rs",
    "name": "LayerContent"
@@ -6869,6 +6876,34 @@
    "kind": "struct",
    "module": "graphic_design.rs",
    "name": "StyleRun"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "graphic_ink.rs",
+   "name": "InkBrush"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "graphic_ink.rs",
+   "name": "InkError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_ink.rs",
+   "name": "InkPoint"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_ink.rs",
+   "name": "InkStroke"
   },
   {
    "class": "other",
@@ -12895,6 +12930,11 @@
   },
   {
    "from": "cfa4-engine/graphics.rs",
+   "item": "graphic_ink",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphics.rs",
    "item": "gtemplate",
    "to": "cfa4-project"
   },
@@ -17985,6 +18025,11 @@
   },
   {
    "from": "cfa4-project/graphic_design.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/graphic_ink.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
