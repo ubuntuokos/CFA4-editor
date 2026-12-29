@@ -7069,3 +7069,4 @@
 	Remove the camera profile {name}?	카메라 프로필 {name}을(를) 제거할까요?
 	Some values were not applied:	일부 값이 적용되지 않았습니다:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	시스템이 보고하는 카메라와 캡처 카드, 그리고 연결된 카메라 카드입니다. CFA4는 여기에서 아무것도 녹화하지 않습니다.
+	Camera control is not available in this package.	이 패키지에서는 카메라 제어를 사용할 수 없습니다.

@@ -2960,6 +2960,9 @@ class MainWindow(QMainWindow):
         if cid == "devices.camera.control.set" and ("position" in params or "delta" in params):
             self.camera_feed.push(params)
             return
+        if cid == "devices.camera.profile.apply" and params.get("name"):
+            self.camera_feed.apply_profile(params)
+            return
         if cid in ("playback.shuttleSpeed", "playhead.stepForward", "playhead.stepBack") and self.surface_trim(cid, params):
             return
         if cid == "playback.shuttleSpeed":

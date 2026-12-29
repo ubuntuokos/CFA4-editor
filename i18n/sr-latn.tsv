@@ -7077,3 +7077,4 @@ export.summary	Low	nizak
 	Remove the camera profile {name}?	Ukloniti profil kamere {name}?
 	Some values were not applied:	Neke vrednosti nisu primenjene:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere i kartice za snimanje koje sistem prijavljuje i povezane kartice iz kamera. CFA4 ovde ništa ne snima.
+	Camera control is not available in this package.	Upravljanje kamerom nije dostupno u ovom paketu.

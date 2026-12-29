@@ -155,3 +155,18 @@ fn a_fader_and_an_encoder_move_a_control_over_its_range() {
     assert!(set(&mut s, json!({ "control": 1, "value": 10 })).is_err(), "a raw value still names its camera");
     assert_eq!(fake.0.lock().unwrap().exposure, 90);
 }
+
+#[test]
+fn a_button_bound_to_a_profile_sends_its_name() {
+    use crate::control_surfaces::{Binding, ControlSurfacePrefs, DeviceSetting};
+    let control: cfa4_surface_model::ControlId = serde_json::from_value(json!({ "midi": { "channel": 0, "kind": "note", "number": 3 } })).unwrap();
+    let binding =
+        Binding { control: control.clone(), command: "devices.camera.profile.apply".into(), params: json!({ "name": "stage" }), context: String::new() };
+    let prefs = ControlSurfacePrefs {
+        enabled: true,
+        devices: vec![DeviceSetting { device: "d".into(), enabled: true, bindings: vec![binding], ..Default::default() }],
+        ..Default::default()
+    };
+    let action = prefs.action("d", &control).unwrap();
+    assert_eq!((action.command.as_str(), action.params), ("devices.camera.profile.apply", json!({ "name": "stage" })));
+}

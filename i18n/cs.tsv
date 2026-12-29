@@ -7075,3 +7075,4 @@ export.summary	Low	nízká
 	Remove the camera profile {name}?	Odebrat profil kamery {name}?
 	Some values were not applied:	Některé hodnoty nebyly použity:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery a záznamové karty hlášené systémem a připojené paměťové karty z kamer. CFA4 zde nic nenahrává.
+	Camera control is not available in this package.	Ovládání kamery není v tomto balíčku dostupné.

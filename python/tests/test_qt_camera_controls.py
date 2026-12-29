@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 else:
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
-from cfa4_qt.panels.camera_controls import CameraControlsPanel, CameraRestorer, CameraSurfaceFeed, snap  # noqa: E402
+from cfa4_qt.panels.camera_controls import CameraControlsPanel, CameraRestorer, CameraSurfaceFeed, sandbox_without_cameras, snap  # noqa: E402
 
 CONTROLS: list[dict[str, Any]] = [
     {"id": 1, "name": "Brightness", "kind": "integer", "min": 0, "max": 100, "step": 10, "value": 50},
@@ -161,3 +161,26 @@ def test_camera_targets_round_trip() -> None:
     assert key in dict(value_targets())
     command, _, what = key.partition("|")
     assert binding_key({"command": command, "params": value_params(command, what)}) == key
+
+
+def test_a_button_applies_a_profile_and_reports_what_failed(app: Any) -> None:
+    from cfa4_qt.panels.settings import binding_key, profile_targets, value_params
+
+    key = profile_targets(["stage"])[0][0]
+    command, _, what = key.partition("|")
+    params = value_params(command, what)
+    assert params == {"name": "stage"}
+    assert binding_key({"command": command, "params": params}) == key
+    engine, said = Engine(), list[str]()
+    CameraSurfaceFeed(app, engine, said.append).apply_profile(params)
+    assert engine.last("devices.camera.profile.apply") == {"name": "stage"}
+    assert said == ["Exposure: set automatically"]
+
+
+def test_a_sandbox_without_video_nodes_is_named(tmp_path: Any) -> None:
+    (tmp_path / "dev").mkdir()
+    assert not sandbox_without_cameras(str(tmp_path))
+    (tmp_path / ".flatpak-info").write_text("[Application]\n")
+    assert sandbox_without_cameras(str(tmp_path))
+    (tmp_path / "dev" / "video0").touch()
+    assert not sandbox_without_cameras(str(tmp_path))

@@ -7078,3 +7078,4 @@ export.summary	Low	žema
 	Remove the camera profile {name}?	Pašalinti kameros profilį {name}?
 	Some values were not applied:	Kai kurios reikšmės nebuvo pritaikytos:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemos nurodytos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia nieko neįrašo.
+	Camera control is not available in this package.	Kameros valdymas šiame pakete neprieinamas.

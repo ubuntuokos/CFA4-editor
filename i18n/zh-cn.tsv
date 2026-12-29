@@ -7070,3 +7070,4 @@
 	Remove the camera profile {name}?	要删除摄像头配置文件 {name} 吗？
 	Some values were not applied:	部分值未应用：
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系统报告的摄像头和采集卡，以及已连接的摄像机存储卡。CFA4 在此处不录制任何内容。
+	Camera control is not available in this package.	此软件包中无法使用摄像机控制。

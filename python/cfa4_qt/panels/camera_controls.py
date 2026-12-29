@@ -14,6 +14,7 @@ editor starts and when the system's camera list changes.
 
 from __future__ import annotations
 
+from pathlib import Path
 from collections.abc import Callable
 from typing import Any
 
@@ -60,6 +61,12 @@ def snap(value: int, low: int, high: int, step: int) -> int:
     step = max(1, step)
     steps = (min(max(value, low), high) - low + step // 2) // step
     return low + min(steps, (high - low) // step) * step
+
+
+def sandbox_without_cameras(root: str = "/") -> bool:
+    """A Flatpak with no video device node: the package grants no camera access."""
+    base = Path(root)
+    return (base / ".flatpak-info").exists() and not any((base / "dev").glob("video*"))
 
 
 def failures(reply: Any) -> list[str]:
@@ -162,7 +169,9 @@ class CameraControlsPanel(QWidget):
                 self.device.setCurrentIndex(at)
                 break
         self.device.blockSignals(False)
-        if not cameras:
+        if sandbox_without_cameras():
+            self.message.setText(tr("Camera control is not available in this package."))
+        elif not cameras:
             self.message.setText(tr("No camera found."))
         self.load_controls()
 
@@ -377,6 +386,16 @@ class CameraSurfaceFeed(QObject):
             params = {**params, "delta": params["delta"] + waiting["delta"]}
         self.pending[key] = dict(params)
         self._send()
+
+    def apply_profile(self, params: dict[str, Any]) -> None:
+        """A button applies a saved profile; what could not be applied is reported."""
+
+        def done(reply: Any, _b: Any = None) -> None:
+            lines = failures(reply)
+            if lines:
+                self.report("; ".join(lines))
+
+        self.engine.execute("devices.camera.profile.apply", dict(params), on_reply=done, on_error=lambda m: self.report(str(m)))
 
     def _send(self) -> None:
         if self.busy or not self.pending:

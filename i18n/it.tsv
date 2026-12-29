@@ -7075,3 +7075,4 @@
 	Remove the camera profile {name}?	Rimuovere il profilo videocamera {name}?
 	Some values were not applied:	Alcuni valori non sono stati applicati:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Le videocamere e le schede di acquisizione segnalate dal sistema e le schede di memoria delle videocamere collegate. CFA4 qui non registra nulla.
+	Camera control is not available in this package.	Il controllo della videocamera non è disponibile in questo pacchetto.

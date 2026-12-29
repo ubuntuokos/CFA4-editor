@@ -7058,3 +7058,4 @@
 	Remove the camera profile {name}?	Вилучити профіль камери {name}?
 	Some values were not applied:	Деякі значення не застосовано:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камери та плати захоплення, про які повідомляє система, і підключені картки з камер. CFA4 тут нічого не записує.
+	Camera control is not available in this package.	Керування камерою недоступне в цьому пакунку.

@@ -7077,3 +7077,4 @@ export.summary	Low	låg
 	Remove the camera profile {name}?	Ta bort kameraprofilen {name}?
 	Some values were not applied:	Vissa värden tillämpades inte:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameror och capturekort som systemet rapporterar och anslutna kamerakort. CFA4 spelar inte in något här.
+	Camera control is not available in this package.	Kamerastyrning är inte tillgänglig i det här paketet.

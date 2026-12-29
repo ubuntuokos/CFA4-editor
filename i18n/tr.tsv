@@ -7076,3 +7076,4 @@ export.summary	Low	düşük
 	Remove the camera profile {name}?	{name} kamera profili kaldırılsın mı?
 	Some values were not applied:	Bazı değerler uygulanmadı:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir şey kaydetmez.
+	Camera control is not available in this package.	Kamera denetimi bu pakette kullanılamıyor.
