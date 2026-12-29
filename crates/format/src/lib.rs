@@ -62,6 +62,9 @@
 //! - **v24** (CFA4-CAMERA-INTELLIGENCE-001 F1): Camera Core (`Project::camera`). No-op step; older
 //!   files have no `camera` section and open with an empty default. Older builds would drop the
 //!   camera data when saving.
+//! - **v25** (CFA4-CONTROL-SURFACE-001 F1b-D): the project's control surface assignments
+//!   (`Project::surface_profile`). No-op step; older files have none and open without a project
+//!   layer. Older builds would drop it when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -89,7 +92,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -494,6 +497,12 @@ fn v23_to_v24(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v24 → v25: the project's control surface assignments (`Project::surface_profile`). Nothing to
+/// convert: older files have none.
+fn v24_to_v25(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
         return Ok(doc);
@@ -553,7 +562,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 24);
+        assert_eq!(SCHEMA_VERSION, 25);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -646,9 +655,34 @@ mod tests {
         assert_eq!(saved["schema_version"], SCHEMA_VERSION);
         assert!(saved["project"].get("camera").is_none(), "empty camera section is omitted");
         let migrated = migrate_with(MIGRATIONS, v, 23).unwrap();
-        assert_eq!(migrated["schema_version"], 24);
+        assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
         let again = v23_to_v24(migrated.clone()).unwrap();
         assert_eq!(again["project"], migrated["project"]);
+    }
+
+    /// F1b-D: a v24 file without `surface_profile` migrates to v25 and opens with no project layer;
+    /// a project layer survives save and open unchanged, and an empty one is not written.
+    #[test]
+    fn v24_project_without_surface_profile_migrates_to_v25_and_the_layer_round_trips() {
+        let p = Project::new("No surface layer");
+        let mut v: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
+        v["schema_version"] = Value::from(24);
+        assert!(v["project"].get("surface_profile").is_none());
+        let loaded = decode(&serde_json::to_vec(&v).unwrap()).unwrap();
+        assert_eq!(loaded.schema_version, 24);
+        assert!(loaded.migrated());
+        assert!(loaded.project.surface_profile.is_none());
+        let migrated = migrate_with(MIGRATIONS, v, 24).unwrap();
+        assert_eq!(migrated["schema_version"], 25);
+        let again = v24_to_v25(migrated.clone()).unwrap();
+        assert_eq!(again["project"], migrated["project"]);
+
+        let mut with_layer = Project::new("Surface layer");
+        let layer = serde_json::json!({"devices": [{"device": "midi:k:p", "bindings": [{"control": {"kind": "midi", "channel": 0, "midiKind": "cc", "number": 1}, "command": "playback.toggle"}]}]});
+        with_layer.surface_profile = Some(layer.clone());
+        let back = decode(&encode(&with_layer, false)).unwrap();
+        assert_eq!(back.project.surface_profile, Some(layer));
+        assert_eq!(back.schema_version, SCHEMA_VERSION);
     }
 
     #[test]
