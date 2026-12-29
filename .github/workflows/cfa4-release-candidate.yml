@@ -81,6 +81,10 @@ jobs:
         env:
           NFPM: ${{ runner.temp }}/nfpm/nfpm
         run: bash scripts/release/deb-contents-check.sh
+      - name: cfa4-restricted-extras .deb installs and removes completely (VVC-TEST-019)
+        env:
+          NFPM: ${{ runner.temp }}/nfpm/nfpm
+        run: python3 scripts/release/test_restricted_deb.py -v
   four-formats:
     # This job never runs automatically, never uploads a public GitHub Release,
     # and never provisions tools or system packages. Configure a trusted local
