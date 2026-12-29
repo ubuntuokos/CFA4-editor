@@ -15,7 +15,7 @@ use crate::boundary_reencode::BoundaryEncoding;
 use crate::boundary_reencode_mkv::{check_mkv_boundary_reencode, execute_mkv_boundary_reencode, plan_mkv_reencode_audio};
 use crate::mkv_source::{MkvVideo, index_mkv_video};
 use crate::smart_cut_mkv::MkvCopySource;
-use crate::smart_cut_mkv_copy_tests::{Audio, H264, framemd5, source};
+use crate::smart_cut_mkv_copy_tests::{Audio, H264, framemd5, source, source_at};
 
 fn encoding() -> BoundaryEncoding {
     BoundaryEncoding { threads: 1, ..BoundaryEncoding::default() }
@@ -60,6 +60,10 @@ fn a_frame_accurate_cut_of_hevc_in_matroska_re_encodes_only_the_boundaries() {
 /// Cut presentation positions `from..to` of the Matroska source at `path` frame-accurately and
 /// check the output.
 fn frame_accurate_cut(path: &std::path::Path, from: u64, to: u64) {
+    frame_accurate_cut_with(path, from, to);
+}
+
+fn frame_accurate_cut_with(path: &std::path::Path, from: u64, to: u64) {
     let Some(ff) = ffmpeg_or_skip("frame-accurate Matroska cut") else { return };
     let bytes = std::fs::read(path).unwrap();
     let file = cfa4_matroska::open(bytes.as_slice()).unwrap();
@@ -162,4 +166,46 @@ fn identical_in_band_parameter_sets_of_h264_are_taken_out_and_different_ones_ref
 fn identical_in_band_parameter_sets_of_hevc_are_taken_out_and_different_ones_refused() {
     let video = ["libx265", "-pix_fmt", "yuv420p", "-x265-params", "keyint=12:min-keyint=12:scenecut=0:open-gop=0:bframes=3:log-level=error"];
     in_band_sets(&video, "in-band-hevc");
+}
+
+/// R2-08e: 24000/1001 fps in Matroska has millisecond timestamps that alternate 41 and 42 ms; the
+/// cut still runs, on the nominal rate's grid.
+#[test]
+fn a_frame_accurate_cut_of_23_976_fps_h264_in_matroska_runs() {
+    let audio = [Audio { encoder: "ac3", layout: "5.1(side)" }];
+    let Some(path) = source_at("24000/1001", "ntsc-h264-ac3", &H264, &audio, "mkv") else { return };
+    let bytes = std::fs::read(&path).unwrap();
+    let file = cfa4_matroska::open(bytes.as_slice()).unwrap();
+    let video = index_mkv_video(&file, bytes.as_slice()).unwrap();
+    let mut pts: Vec<i64> = video.index.frames.iter().filter_map(|f| f.pts).collect();
+    pts.sort_unstable();
+    let gaps: std::collections::BTreeSet<i64> = pts.windows(2).map(|w| w[1] - w[0]).collect();
+    assert!(gaps.len() > 1, "the fixture must have uneven millisecond gaps: {gaps:?}");
+    frame_accurate_cut(&path, 5, 40);
+}
+
+#[test]
+fn a_frame_accurate_cut_of_23_976_fps_hevc_in_matroska_runs() {
+    let video = ["libx265", "-pix_fmt", "yuv420p", "-x265-params", "keyint=12:min-keyint=12:scenecut=0:open-gop=0:bframes=3:log-level=error"];
+    let audio = [Audio { encoder: "ac3", layout: "5.1(side)" }];
+    let Some(path) = source_at("24000/1001", "ntsc-hevc-ac3", &video, &audio, "mkv") else { return };
+    frame_accurate_cut(&path, 7, 41);
+}
+
+#[test]
+fn the_nominal_grid_takes_millisecond_jitter_and_refuses_a_real_variable_rate() {
+    use crate::boundary_reencode_mkv::nominal_grid;
+    // 24000/1001 fps at 1 ms: 41.708 ms per picture
+    let ntsc: Vec<i64> = (0..60).map(|r| (f64::from(r) * 41.708_333).round() as i64).collect();
+    assert_eq!(nominal_grid(&ntsc, 1000, None), Some((24000, 1001)));
+    assert_eq!(nominal_grid(&ntsc, 1000, Some(41_708_333)), Some((24000, 1001)));
+    // already even: nothing to do
+    let pal: Vec<i64> = (0..60).map(|r| r * 40).collect();
+    assert_eq!(nominal_grid(&pal, 1000, None), None);
+    // one picture 3 ms off the grid: a real variable frame rate
+    let mut bad = ntsc.clone();
+    bad[30] += 3;
+    assert_eq!(nominal_grid(&bad, 1000, None), None);
+    // hostile input: too few pictures
+    assert_eq!(nominal_grid(&[0, 42], 1000, None), None);
 }
