@@ -832,6 +832,7 @@ graph LR
 | `cfa4-project/graphic_design.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-project/gtemplate.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/gtemplate.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
+| `cfa4-project/gtemplate/explainer.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/keyframe.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/keyframe.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/lib.rs` | `cfa4-color` | `ColorPipeline`, `ColorSpace` |
