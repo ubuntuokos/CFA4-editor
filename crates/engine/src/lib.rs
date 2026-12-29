@@ -13,9 +13,11 @@
 
 pub mod aaf_omf;
 mod adm_swap;
+pub mod agent_host;
 pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
 pub mod ai_runtime;
+pub mod ai_tools;
 pub mod as02_import;
 mod atrac_convert;
 pub mod auto_previews;
@@ -2000,6 +2002,8 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 
 #[cfg(test)]
 mod aaf_omf_tests;
+#[cfg(test)]
+mod agent_host_tests;
 #[cfg(test)]
 mod ai_jobs_approval_tests;
 #[cfg(test)]

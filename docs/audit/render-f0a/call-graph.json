@@ -3240,6 +3240,20 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "agent_host.rs",
+   "name": "Reply"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "agent_host.rs",
+   "name": "Request"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "struct",
    "module": "ai_jobs_approval.rs",
    "name": "LedgerApprovalPort"
@@ -10056,6 +10070,11 @@
   },
   {
    "from": "cfa4-cli/main.rs",
+   "item": "agent_host",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
    "item": "autosave",
    "to": "cfa4-engine"
   },
@@ -15183,6 +15202,11 @@
    "from": "cfa4-engine/sequence_extras.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/sequence_profiles.rs",
+   "item": "WorkingSpace",
+   "to": "cfa4-color"
   },
   {
    "from": "cfa4-engine/sequence_profiles.rs",
