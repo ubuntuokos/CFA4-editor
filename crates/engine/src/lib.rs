@@ -74,6 +74,7 @@ pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_lines;
 mod graphic_merge;
+pub mod hdr_vivid_analyze;
 mod hfr_timecode;
 mod mxf_labels;
 pub mod particle_emitter;
@@ -2060,6 +2061,8 @@ mod gap_selection_tests;
 mod gate_tests;
 #[cfg(test)]
 mod group_in_place_tests;
+#[cfg(test)]
+mod hdr_vivid_analyze_tests;
 #[cfg(test)]
 mod history_tests;
 #[cfg(test)]

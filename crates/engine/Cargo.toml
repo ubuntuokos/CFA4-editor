@@ -37,6 +37,7 @@ cfa4-texture-nntc = { workspace = true }
 cfa4-texture-orch = { workspace = true }
 cfa4-geom = { workspace = true }
 cfa4-color = { workspace = true }
+cfa4-hdrvivid = { workspace = true }
 # HaldCLUT pictures: PNG only (CFA4-PROFESSIONAL-COLOR-SUITE-001 C2)
 image = { version = "0.25", default-features = false, features = ["png"] }
 cfa4-frame = { workspace = true }

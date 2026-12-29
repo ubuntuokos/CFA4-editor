@@ -8,9 +8,9 @@
 
 use std::collections::VecDeque;
 
-use crate::Body;
 use crate::apply::pq_oetf;
 use crate::tonemap::pq_eotf;
+use crate::{Body, Dynamic};
 
 /// The four 12-bit statistics of a frame or a scene (`minimum_maxrgb_pq` and its three siblings).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -29,6 +29,14 @@ impl FrameStats {
         body.variance_maxrgb_pq = self.variance;
         body.maximum_maxrgb_pq = self.maximum;
     }
+}
+
+/// The statistical-mode dynamic metadata of a frame: the four statistics and no curve parameters
+/// (`tone_mapping_enable_mode_flag` 0), `system_start_code` 1.
+pub fn statistical_dynamic(stats: &FrameStats) -> Dynamic {
+    let mut body = Body::default();
+    stats.apply(&mut body);
+    Dynamic { system_start_code: 1, body: Some(body) }
 }
 
 const CODES: usize = 4096;
