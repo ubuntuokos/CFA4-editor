@@ -1106,6 +1106,7 @@
 	Size	Größe
 	Corner Radius	Eckenradius
 	Polygon Sides	Polygonseiten
+	Trim Path	Pfade zuschneiden
 	Fill	Füllung
 	Stroke	Kontur
 	Stroke 2	Kontur 2
@@ -2439,6 +2440,7 @@
 	Rack	Verlagerung
 	Show Home	Startseite anzeigen
 	Show Mask Tracker Preview	Vorschau der Maskenverfolgung anzeigen
+	Desktop notifications for long work and decisions	Desktop-Benachrichtigungen bei langen Aufgaben und Entscheidungen
 	Show Only Noise	Nur Rauschen anzeigen
 	Show Open Dialog	Öffnen-Dialog anzeigen
 	Show Project Load Error Dialog	Fehlerdialog beim Laden von Projekten anzeigen
@@ -6721,6 +6723,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	unknown	unbekannt
+	Free memory {free}, reserved {reserved}	Freier Speicher {free}, reserviert {reserved}
+	Processors reserved {reserved} of {budget}	Reservierte Prozessoren {reserved} von {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: freier VRAM {free}, reserviert {reserved}
+	Waiting for your decision	Wartet auf Ihre Entscheidung
+	External request: {who}	Externe Anfrage: {who}
 	Insert the selected words at the playhead	Ausgewählte Wörter am Abspielkopf einfügen
 	Overwrite with the selected words at the playhead	Am Abspielkopf mit den ausgewählten Wörtern überschreiben
 	Show Source Transcript (Shift+Z)	Quelltranskript anzeigen (Shift+Z)
@@ -6742,6 +6750,10 @@
 	Track plane forward and apply	Ebene vorwärts verfolgen und anwenden
 	Tracking {done}/{total}	Verfolgung {done}/{total}
 	Plane applied	Ebene angewendet
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Vom Kernel erkannt
+	Kernel driver	Kerneltreiber
+	Reported by the hardware, not measured.	Von der Hardware gemeldet, nicht gemessen.
 	External source: {summary}	Externe Quelle: {summary}
 	{provider}, revision {revision}, {file}	{provider}, Revision {revision}, {file}
 	{provider}, revision {revision}	{provider}, Revision {revision}
@@ -6982,9 +6994,6 @@
 	The levels must ascend.	Die Schwellen müssen aufsteigend sein.
 	The monitoring LUT is no longer in the project.	Die Monitoring-LUT ist nicht mehr im Projekt.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Vom Kernel erkannt
-	Kernel driver	Kerneltreiber
-	Reported by the hardware, not measured.	Von der Hardware gemeldet, nicht gemessen.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Eine verschlüsselte Interop-Composition hat ihre Untertitel im Klartext, weil Interop-Untertitel nicht verschlüsselt werden können (ISDCF Doc 14)
 	Note on Picture	Notiz im Bild
 	Click or drag on the Program monitor	In den Programmmonitor klicken oder darin ziehen
@@ -7050,6 +7059,20 @@
 	Get Camera	Kamera abrufen
 	Set Camera	Kamera festlegen
 	Delete Camera	Kamera löschen
+	Stopped with the engine	Mit der Engine beendet
+	No finished tasks yet.	Noch keine beendeten Aufgaben.
+	{n} unreadable records left out	{n} unlesbare Einträge ausgelassen
+	Low priority	Niedrige Priorität
+	High priority	Hohe Priorität
+	Move earlier in the queue	In der Warteschlange vorziehen
+	Move later in the queue	In der Warteschlange zurückstellen
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Zum Testen hier mit dem Stift zeichnen.
+	Copy the report	Bericht kopieren
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Manuelle Einrichtung. CFA4 führt keinen dieser Befehle aus.
+	Install preview (not run)	Vorschau der Installation (nicht ausgeführt)
+	Undo preview (not run)	Vorschau der Rücknahme (nicht ausgeführt)
 	Ticked attributes are removed.	Angehakte Attribute werden entfernt.
 	Three-Way Color Corrector	Dreiwege-Farbkorrektur
 	Tonal Range	Tonwertbereich
@@ -7065,3 +7088,26 @@
 	Highlight Level	Lichter: Pegel
 	Highlight Softness	Lichter: Weichheit
 	Maintain Audio Pitch	Tonhöhe beibehalten
+	Humanoid profile	Humanoides Profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Technische Animationsprüfung, keine medizinische oder biomechanische Bewertung.
+	Facing:	Blickrichtung:
+	Left/right length difference (%):	Längenunterschied links/rechts (%):
+	Ignored bend (degrees):	Ignorierte Beugung (Grad):
+	Bone roles:	Knochenrollen:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Geschützte Seitenverhältnisse
+	Paint	Malen
+	Add Paint Stroke	Malstrich hinzufügen
+	Remove Paint Stroke	Malstrich entfernen
+	Change Paint Stroke	Malstrich ändern
+	Clear Paint Strokes	Malstriche löschen
+	List Paint Strokes	Malstriche auflisten
+	Camera controls…	Kameraeinstellungen…
+	Camera controls	Kameraeinstellungen
+	Reset to Defaults	Auf Standardwerte zurücksetzen
+	Restore when the camera is reconnected	Beim erneuten Anschließen der Kamera wiederherstellen
+	This camera has no controls.	Diese Kamera hat keine Einstellungen.
+	No camera found.	Keine Kamera gefunden.
+	Remove the camera profile {name}?	Kameraprofil {name} entfernen?
+	Some values were not applied:	Einige Werte wurden nicht übernommen:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Die vom System gemeldeten Kameras und Capture-Karten sowie die angeschlossenen Kamera-Speicherkarten. CFA4 nimmt hier nichts auf.

@@ -665,6 +665,7 @@ pub(crate) fn transition_effect(name: &str, audio: bool, report: &mut Report) ->
         enabled: true,
         params: Default::default(),
         masks: vec![],
+        paint: None,
         post_fader: false,
         essential: false,
         layer: None,

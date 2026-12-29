@@ -840,6 +840,7 @@
 	Pinned Edges	Připnuté okraje
 	Point Text	Bodový text
 	Polygon Sides	Strany mnohoúhelníku
+	Trim Path	Oříznutí křivky
 	Postroll	Dojezd
 	Preroll	Předjezd
 	Responsive Design - Position	Responzivní design - pozice
@@ -1268,6 +1269,7 @@
 	Show Event Indicator	Zobrazit ukazatel událostí
 	Show Home	Zobrazit domovskou obrazovku
 	Show Mask Tracker Preview	Zobrazit náhled sledování masky
+	Desktop notifications for long work and decisions	Oznámení na ploše o dlouhých úlohách a rozhodnutích
 	Show Open Dialog	Zobrazit dialog Otevřít
 	Show Project Load Error Dialog	Zobrazit dialog chyby načtení projektu
 	Show Rich Tool Tips	Zobrazovat rozšířené popisky
@@ -6700,6 +6702,12 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+	unknown	neznámé
+	Free memory {free}, reserved {reserved}	Volná paměť {free}, rezervováno {reserved}
+	Processors reserved {reserved} of {budget}	Rezervované procesory {reserved} z {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: volná VRAM {free}, rezervováno {reserved}
+	Waiting for your decision	Čeká na vaše rozhodnutí
+	External request: {who}	Externí požadavek: {who}
 	Insert the selected words at the playhead	Vložit vybraná slova na pozici přehrávací hlavy
 	Overwrite with the selected words at the playhead	Přepsat vybranými slovy na pozici přehrávací hlavy
 	Show Source Transcript (Shift+Z)	Zobrazit přepis zdroje (Shift+Z)
@@ -6721,6 +6729,10 @@ export.summary	Low	nízká
 	Track plane forward and apply	Sledovat rovinu vpřed a použít
 	Tracking {done}/{total}	Sledování {done}/{total}
 	Plane applied	Rovina použita
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zjištěno jádrem
+	Kernel driver	Ovladač jádra
+	Reported by the hardware, not measured.	Hlásí hardware, neměřeno.
 	External source: {summary}	Externí zdroj: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
 	{provider}, revision {revision}	{provider}, revize {revision}
@@ -6961,9 +6973,6 @@ export.summary	Low	nízká
 	The levels must ascend.	Úrovně musí být vzestupné.
 	The monitoring LUT is no longer in the project.	Náhledová LUT už v projektu není.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Zjištěno jádrem
-	Kernel driver	Ovladač jádra
-	Reported by the hardware, not measured.	Hlásí hardware, neměřeno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrovaná kompozice Interop má titulky nešifrované, protože titulky Interop nelze šifrovat (ISDCF Doc 14)
 	Note on Picture	Poznámka do obrazu
 	Click or drag on the Program monitor	Klikněte nebo táhněte v programovém monitoru
@@ -7029,6 +7038,20 @@ export.summary	Low	nízká
 	Get Camera	Získat kameru
 	Set Camera	Nastavit kameru
 	Delete Camera	Smazat kameru
+	Stopped with the engine	Zastaveno spolu s jádrem
+	No finished tasks yet.	Zatím žádné dokončené úlohy.
+	{n} unreadable records left out	Vynechané nečitelné záznamy: {n}
+	Low priority	Nízká priorita
+	High priority	Vysoká priorita
+	Move earlier in the queue	Posunout ve frontě dopředu
+	Move later in the queue	Posunout ve frontě dozadu
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Pro vyzkoušení tu kreslete perem.
+	Copy the report	Zkopírovat zprávu
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ruční nastavení. CFA4 žádný z těchto příkazů nespouští.
+	Install preview (not run)	Náhled instalace (nespuštěno)
+	Undo preview (not run)	Náhled odinstalace (nespuštěno)
 	Ticked attributes are removed.	Zaškrtnuté atributy se odstraní.
 	Three-Way Color Corrector	Třícestná korekce barev
 	Tonal Range	Tónový rozsah
@@ -7044,3 +7067,26 @@ export.summary	Low	nízká
 	Highlight Level	Světla: Úroveň
 	Highlight Softness	Světla: Měkkost
 	Maintain Audio Pitch	Zachovat výšku tónu
+	Humanoid profile	Humanoidní profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Technická kontrola animace, nikoli lékařské ani biomechanické posouzení.
+	Facing:	Směr dopředu:
+	Left/right length difference (%):	Rozdíl délek vlevo/vpravo (%):
+	Ignored bend (degrees):	Přehlížené ohnutí (stupně):
+	Bone roles:	Role kostí:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Chráněné poměry stran
+	Paint	Malování
+	Add Paint Stroke	Přidat tah štětcem
+	Remove Paint Stroke	Odebrat tah štětcem
+	Change Paint Stroke	Změnit tah štětcem
+	Clear Paint Strokes	Vymazat tahy štětcem
+	List Paint Strokes	Vypsat tahy štětcem
+	Camera controls…	Ovládání kamery…
+	Camera controls	Ovládání kamery
+	Reset to Defaults	Obnovit výchozí hodnoty
+	Restore when the camera is reconnected	Obnovit po opětovném připojení kamery
+	This camera has no controls.	Tato kamera nemá žádné ovládací prvky.
+	No camera found.	Nenalezena žádná kamera.
+	Remove the camera profile {name}?	Odebrat profil kamery {name}?
+	Some values were not applied:	Některé hodnoty nebyly použity:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery a záznamové karty hlášené systémem a připojené paměťové karty z kamer. CFA4 zde nic nenahrává.

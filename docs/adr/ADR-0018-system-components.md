@@ -48,6 +48,17 @@ terv 3. pontjával azonos.
    nem nyúl; eltávolításkor a meglévő titkosított képfájlt (`container.img`) és kulcsot (`vault.key.cred`)
    megőrzi.
 
+10. A `postgresql` komponens (CFA4-DATA-PG-001 2.8 PG-V3, 2026-12-28, a tulajdonos jóváhagyásával) a feladatsor és
+    az AI PostgreSQL-kiszolgálóját adja. Ha a gépen nincs PostgreSQL, a terv a terjesztett (Ubuntu `postgresql`
+    csomag által megkívánt) főverziót és a `postgresql-<N>-pgvector` csomagot telepíti, majd lefuttatja a
+    `cfa4-db-setup`-ot a jóváhagyó felhasználóra; ha van 18-as vagy újabb főverziójú kiszolgáló, semmit nem
+    telepít (legfeljebb a `cfa4-db-setup` fut, ha a felhasználónak még nincs `db.toml`-ja); ha csak 18-nál
+    régebbi van, nem nyúl hozzá (`DB_SERVER_TOO_OLD`). Zárt parancsok: `apt-get install` kizárólag
+    `postgresql` és `postgresql-<N>-pgvector` (N ≥ 18) csomaggal, és `cfa4-db-setup --os-user <felhasználó>`
+    (nem `root`, nem `postgres`). Adatbázis-kiszolgálót a segédprogram **soha nem távolít el és nem frissít**:
+    nincs visszavonó igéje (`uninstall`/`disable` elutasítva). A Beállítások gyökéroldalán nem szerepel, azonosító
+    alapján kérhető (`system.plan`/`system.apply`), mint a `deck-udev-rule`.
+
 ## Következmények
 
 - Új bináris: `/usr/libexec/cfa4/cfa4-system-helper` (L6, `cfa4-route`-ot csak a sysfs-leltárhoz használja).

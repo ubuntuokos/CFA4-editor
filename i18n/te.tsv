@@ -975,6 +975,7 @@
 	Pinned Edges	పిన్ చేసిన అంచులు
 	Point Text	పాయింట్ టెక్స్ట్
 	Polygon Sides	బహుభుజి భుజాలు
+	Trim Path	మార్గాన్ని కత్తిరించు
 	Postroll	పోస్ట్‌రోల్
 	Preroll	ప్రీరోల్
 	Responsive Design - Position	రెస్పాన్సివ్ డిజైన్ - స్థానం
@@ -1435,6 +1436,7 @@
 	Show Event Indicator	ఈవెంట్ సూచికను చూపు
 	Show Home	హోమ్ చూపు
 	Show Mask Tracker Preview	మాస్క్ ట్రాకర్ ప్రివ్యూను చూపు
+	Desktop notifications for long work and decisions	ఎక్కువ సమయం పట్టే పనులు, నిర్ణయాల కోసం డెస్క్‌టాప్ నోటిఫికేషన్‌లు
 	Show Open Dialog	తెరువు డైలాగ్‌ను చూపు
 	Show Project Load Error Dialog	ప్రాజెక్ట్ లోడ్ లోపం డైలాగ్‌ను చూపు
 	Show Rich Tool Tips	వివరణాత్మక టూల్ టిప్‌లను చూపు
@@ -6645,6 +6647,12 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+	unknown	తెలియదు
+	Free memory {free}, reserved {reserved}	ఖాళీ మెమరీ {free}, రిజర్వ్ చేసినది {reserved}
+	Processors reserved {reserved} of {budget}	రిజర్వ్ చేసిన ప్రాసెసర్లు {budget}లో {reserved}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ఖాళీ VRAM {free}, రిజర్వ్ చేసినది {reserved}
+	Waiting for your decision	మీ నిర్ణయం కోసం వేచి ఉంది
+	External request: {who}	బాహ్య అభ్యర్థన: {who}
 	Insert the selected words at the playhead	ఎంచుకున్న పదాలను ప్లేహెడ్ వద్ద చొప్పించు
 	Overwrite with the selected words at the playhead	ప్లేహెడ్ వద్ద ఎంచుకున్న పదాలతో ఓవర్‌రైట్ చేయి
 	Show Source Transcript (Shift+Z)	మూలం ట్రాన్స్‌క్రిప్ట్ చూపు (Shift+Z)
@@ -6666,6 +6674,10 @@ export.summary	Low	తక్కువ
 	Track plane forward and apply	సమతలాన్ని ముందుకు ట్రాక్ చేసి వర్తింపజేయండి
 	Tracking {done}/{total}	ట్రాకింగ్ {done}/{total}
 	Plane applied	సమతలం వర్తింపజేయబడింది
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	కెర్నెల్ గుర్తించింది
+	Kernel driver	కెర్నెల్ డ్రైవర్
+	Reported by the hardware, not measured.	హార్డ్‌వేర్ తెలిపినది, కొలవబడలేదు.
 	External source: {summary}	బాహ్య మూలం: {summary}
 	{provider}, revision {revision}, {file}	{provider}, సవరణ {revision}, {file}
 	{provider}, revision {revision}	{provider}, సవరణ {revision}
@@ -6906,9 +6918,6 @@ export.summary	Low	తక్కువ
 	The levels must ascend.	స్థాయిలు ఆరోహణ క్రమంలో ఉండాలి.
 	The monitoring LUT is no longer in the project.	పర్యవేక్షణ LUT ఇప్పుడు ప్రాజెక్ట్‌లో లేదు.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	కెర్నెల్ గుర్తించింది
-	Kernel driver	కెర్నెల్ డ్రైవర్
-	Reported by the hardware, not measured.	హార్డ్‌వేర్ తెలిపినది, కొలవబడలేదు.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	గుప్తీకరించిన Interop కంపోజిషన్‌లో ఉపశీర్షికలు గుప్తీకరించబడవు, ఎందుకంటే Interop ఉపశీర్షికలను గుప్తీకరించలేరు (ISDCF Doc 14)
 	Note on Picture	చిత్రంపై గమనిక
 	Click or drag on the Program monitor	ప్రోగ్రామ్ మానిటర్‌పై క్లిక్ చేయండి లేదా లాగండి
@@ -6974,6 +6983,20 @@ export.summary	Low	తక్కువ
 	Get Camera	కెమెరాను పొందు
 	Set Camera	కెమెరాను అమర్చు
 	Delete Camera	కెమెరాను తొలగించు
+	Stopped with the engine	ఇంజిన్‌తో పాటు ఆగిపోయింది
+	No finished tasks yet.	ఇంకా ముగిసిన పనులు లేవు.
+	{n} unreadable records left out	చదవలేని {n} రికార్డులు వదిలివేయబడ్డాయి
+	Low priority	తక్కువ ప్రాధాన్యత
+	High priority	అధిక ప్రాధాన్యత
+	Move earlier in the queue	క్యూలో ముందుకు జరపండి
+	Move later in the queue	క్యూలో వెనక్కి జరపండి
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	పరీక్షించడానికి ఇక్కడ పెన్‌తో గీయండి.
+	Copy the report	నివేదికను కాపీ చేయండి
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	మాన్యువల్ సెటప్. CFA4 ఈ ఆదేశాలలో ఏదీ అమలు చేయదు.
+	Install preview (not run)	ఇన్‌స్టాలేషన్ ప్రివ్యూ (అమలు చేయబడదు)
+	Undo preview (not run)	రద్దు ప్రివ్యూ (అమలు చేయబడదు)
 	Ticked attributes are removed.	టిక్ చేసిన లక్షణాలు తీసివేయబడతాయి.
 	Three-Way Color Corrector	మూడు-మార్గాల రంగు సవరణ
 	Tonal Range	టోనల్ పరిధి
@@ -6990,3 +7013,26 @@ export.summary	Low	తక్కువ
 	Highlight Level	హైలైట్స్: స్థాయి
 	Highlight Softness	హైలైట్స్: మెత్తదనం
 	Maintain Audio Pitch	ఆడియో పిచ్‌ను నిలిపి ఉంచు
+	Humanoid profile	మానవాకృతి ప్రొఫైల్
+	Profile:	ప్రొఫైల్:
+	Technical animation check, not a medical or biomechanical assessment.	ఇది యానిమేషన్ సాంకేతిక తనిఖీ మాత్రమే, వైద్య లేదా జీవయాంత్రిక మూల్యాంకనం కాదు.
+	Facing:	ముందు దిశ:
+	Left/right length difference (%):	ఎడమ/కుడి పొడవు తేడా (%):
+	Ignored bend (degrees):	విస్మరించే వంపు (డిగ్రీలు):
+	Bone roles:	ఎముక పాత్రలు:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 రక్షిత కారక నిష్పత్తులు
+	Paint	పెయింట్
+	Add Paint Stroke	పెయింట్ స్ట్రోక్ జోడించు
+	Remove Paint Stroke	పెయింట్ స్ట్రోక్ తీసివేయి
+	Change Paint Stroke	పెయింట్ స్ట్రోక్ మార్చు
+	Clear Paint Strokes	పెయింట్ స్ట్రోక్‌లను తుడిచివేయి
+	List Paint Strokes	పెయింట్ స్ట్రోక్‌ల జాబితా
+	Camera controls…	కెమెరా నియంత్రణలు…
+	Camera controls	కెమెరా నియంత్రణలు
+	Reset to Defaults	డిఫాల్ట్‌లకు రీసెట్ చేయి
+	Restore when the camera is reconnected	కెమెరాను మళ్లీ కనెక్ట్ చేసినప్పుడు పునరుద్ధరించు
+	This camera has no controls.	ఈ కెమెరాకు నియంత్రణలు లేవు.
+	No camera found.	కెమెరా కనబడలేదు.
+	Remove the camera profile {name}?	కెమెరా ప్రొఫైల్ {name} తొలగించాలా?
+	Some values were not applied:	కొన్ని విలువలు వర్తించలేదు:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	సిస్టమ్ తెలిపే కెమెరాలు, క్యాప్చర్ కార్డులు మరియు కనెక్ట్ చేసిన కెమెరా కార్డులు. CFA4 ఇక్కడ ఏమీ రికార్డ్ చేయదు.

@@ -421,6 +421,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "warp_stabilizer"
         | "auto_reframe"
         | "echo"
+        | "paint"
         | "slit_scan"
         | "time_displacement"
         | "temporal_denoise"

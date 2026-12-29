@@ -254,3 +254,18 @@ def test_tablets_pages_survive_an_engine_error(app: Any) -> None:
     pages.load(TABLETS_PAGE)
     assert pages.sysfs == [] and any("engine gone" in line for line in pages.log)
     TabletPages(None, lambda _p: None, lambda: [], engine=None).load(TABLETS_PAGE)  # no engine: nothing asked
+
+
+def test_manual_rows_show_sources_and_commands_only_when_known() -> None:
+    from cfa4_qt.panels.settings_inputs import manual_rows
+
+    rows = dict(manual_rows([
+        {"name": "libwacom", "sources": [{"url": "https://a"}, {"nourl": 1}], "ubuntuPackage": {"name": "libwacom-bin"}},
+        {"name": "XPPen", "sources": [], "ubuntuPackage": None},
+        {"name": "Odd", "ubuntuPackage": {"name": "x; rm -rf /"}},
+    ]))
+    assert rows["libwacom · Source"] == "https://a"
+    assert rows["libwacom · Install preview (not run)"] == "sudo apt install libwacom-bin"
+    assert rows["libwacom · Undo preview (not run)"] == "sudo apt remove libwacom-bin"
+    assert not any(k.startswith(("XPPen", "Odd")) for k in rows)  # nothing invented, nothing unsafe
+    assert manual_rows([]) == []

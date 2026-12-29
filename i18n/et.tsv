@@ -993,6 +993,7 @@
 	Pinned Edges	Kinnitatud servad
 	Point Text	Punkttekst
 	Polygon Sides	Hulknurga küljed
+	Trim Path	Tee kärpimine
 	Postroll	Järelkerimine
 	Preroll	Eelkerimine
 	Responsive Design - Position	Kohanduv kujundus – asukoht
@@ -1457,6 +1458,7 @@
 	Show Event Indicator	Näita sündmuste näidikut
 	Show Home	Näita avalehte
 	Show Mask Tracker Preview	Näita maskijälitaja eelvaadet
+	Desktop notifications for long work and decisions	Töölauateavitused pikkade tööde ja otsuste kohta
 	Show Open Dialog	Näita avamisdialoogi
 	Show Project Load Error Dialog	Näita projekti laadimise vea dialoogi
 	Show Rich Tool Tips	Näita rikkalikke kohtspikreid
@@ -6702,6 +6704,12 @@ export.summary	Low	madal
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
+	unknown	teadmata
+	Free memory {free}, reserved {reserved}	Vaba mälu {free}, reserveeritud {reserved}
+	Processors reserved {reserved} of {budget}	Reserveeritud protsessoreid {reserved}/{budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vaba VRAM {free}, reserveeritud {reserved}
+	Waiting for your decision	Ootab teie otsust
+	External request: {who}	Väline päring: {who}
 	Insert the selected words at the playhead	Lisa valitud sõnad taasesituspea juurde
 	Overwrite with the selected words at the playhead	Kirjuta taasesituspea juures valitud sõnadega üle
 	Show Source Transcript (Shift+Z)	Kuva allika transkriptsioon (Shift+Z)
@@ -6723,6 +6731,10 @@ export.summary	Low	madal
 	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
 	Tracking {done}/{total}	Jälgimine {done}/{total}
 	Plane applied	Tasapind rakendatud
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Tuuma tuvastatud
+	Kernel driver	Tuuma draiver
+	Reported by the hardware, not measured.	Riistvara teatatud, mõõtmata.
 	External source: {summary}	Väline allikas: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versioon {revision}, {file}
 	{provider}, revision {revision}	{provider}, versioon {revision}
@@ -6963,9 +6975,6 @@ export.summary	Low	madal
 	The levels must ascend.	Tasemed peavad olema kasvavas järjekorras.
 	The monitoring LUT is no longer in the project.	Jälgimise LUT pole enam projektis.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Tuuma tuvastatud
-	Kernel driver	Tuuma draiver
-	Reported by the hardware, not measured.	Riistvara teatatud, mõõtmata.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Krüpteeritud Interop-kompositsioonil on subtiitrid krüpteerimata, sest Interopi subtiitreid ei saa krüpteerida (ISDCF Doc 14)
 	Note on Picture	Märkus pildile
 	Click or drag on the Program monitor	Klõpsake või lohistage programmimonitoril
@@ -7031,6 +7040,20 @@ export.summary	Low	madal
 	Get Camera	Hangi kaamera
 	Set Camera	Sea kaamera
 	Delete Camera	Kustuta kaamera
+	Stopped with the engine	Peatus koos mootoriga
+	No finished tasks yet.	Lõpetatud ülesandeid veel pole.
+	{n} unreadable records left out	{n} loetamatut kirjet välja jäetud
+	Low priority	Madal prioriteet
+	High priority	Kõrge prioriteet
+	Move earlier in the queue	Liiguta järjekorras ettepoole
+	Move later in the queue	Liiguta järjekorras tahapoole
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Katsetamiseks joonistage siia pliiatsiga.
+	Copy the report	Kopeeri aruanne
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Käsitsi seadistamine. CFA4 ei käivita ühtegi neist käskudest.
+	Install preview (not run)	Paigaldamise eelvaade (ei käivitata)
+	Undo preview (not run)	Tagasivõtmise eelvaade (ei käivitata)
 	Ticked attributes are removed.	Märgitud atribuudid eemaldatakse.
 	Three-Way Color Corrector	Kolmesuunaline värvikorrektor
 	Tonal Range	Toonivahemik
@@ -7046,3 +7069,26 @@ export.summary	Low	madal
 	Highlight Level	Heledad alad: Tase
 	Highlight Softness	Heledad alad: Pehmus
 	Maintain Audio Pitch	Säilita heli helikõrgus
+	Humanoid profile	Humanoidi profiil
+	Profile:	Profiil:
+	Technical animation check, not a medical or biomechanical assessment.	Animatsiooni tehniline kontroll, mitte meditsiiniline ega biomehaaniline hinnang.
+	Facing:	Suund ette:
+	Left/right length difference (%):	Vasaku ja parema pikkuse erinevus (%):
+	Ignored bend (degrees):	Eiratav painutus (kraadid):
+	Bone roles:	Luude rollid:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Kaitstud kuvasuhted
+	Paint	Maalimine
+	Add Paint Stroke	Lisa pintslitõmme
+	Remove Paint Stroke	Eemalda pintslitõmme
+	Change Paint Stroke	Muuda pintslitõmmet
+	Clear Paint Strokes	Kustuta pintslitõmbed
+	List Paint Strokes	Loetle pintslitõmbed
+	Camera controls…	Kaamera juhtimine…
+	Camera controls	Kaamera juhtimine
+	Reset to Defaults	Taasta vaikeväärtused
+	Restore when the camera is reconnected	Taasta, kui kaamera uuesti ühendatakse
+	This camera has no controls.	Sellel kaameral pole juhtelemente.
+	No camera found.	Kaamerat ei leitud.
+	Remove the camera profile {name}?	Kas eemaldada kaameraprofiil {name}?
+	Some values were not applied:	Mõnda väärtust ei rakendatud:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamera mälukaardid. CFA4 ei salvesta siin midagi.

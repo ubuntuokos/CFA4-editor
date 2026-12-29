@@ -832,6 +832,7 @@
 	Pinned Edges	Przypięte krawędzie
 	Point Text	Tekst punktowy
 	Polygon Sides	Boki wielokąta
+	Trim Path	Przycinanie ścieżki
 	Postroll	Po odtworzeniu
 	Preroll	Przed odtworzeniem
 	Responsive Design - Position	Projekt elastyczny – położenie
@@ -1255,6 +1256,7 @@
 	Show Event Indicator	Pokazuj wskaźnik zdarzeń
 	Show Home	Pokazuj ekran główny
 	Show Mask Tracker Preview	Pokazuj podgląd śledzenia maski
+	Desktop notifications for long work and decisions	Powiadomienia na pulpicie o długich zadaniach i decyzjach
 	Show Open Dialog	Pokazuj okno otwierania
 	Show Project Load Error Dialog	Pokazuj okno błędu wczytywania projektu
 	Show Rich Tool Tips	Pokazuj rozbudowane podpowiedzi
@@ -6700,6 +6702,12 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
 	Analyzing audio…	Analizowanie dźwięku…
+	unknown	nieznane
+	Free memory {free}, reserved {reserved}	Wolna pamięć {free}, zarezerwowane {reserved}
+	Processors reserved {reserved} of {budget}	Zarezerwowane procesory: {reserved} z {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: wolna pamięć VRAM {free}, zarezerwowane {reserved}
+	Waiting for your decision	Czeka na Twoją decyzję
+	External request: {who}	Żądanie zewnętrzne: {who}
 	Insert the selected words at the playhead	Wstaw zaznaczone słowa w miejscu głowicy odtwarzania
 	Overwrite with the selected words at the playhead	Nadpisz zaznaczonymi słowami w miejscu głowicy odtwarzania
 	Show Source Transcript (Shift+Z)	Pokaż transkrypcję źródła (Shift+Z)
@@ -6721,6 +6729,10 @@ export.summary	Low	niska
 	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
 	Tracking {done}/{total}	Śledzenie {done}/{total}
 	Plane applied	Płaszczyzna zastosowana
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Wykryte przez jądro
+	Kernel driver	Sterownik jądra
+	Reported by the hardware, not measured.	Zgłoszone przez sprzęt, niemierzone.
 	External source: {summary}	Źródło zewnętrzne: {summary}
 	{provider}, revision {revision}, {file}	{provider}, wersja {revision}, {file}
 	{provider}, revision {revision}	{provider}, wersja {revision}
@@ -6961,9 +6973,6 @@ export.summary	Low	niska
 	The levels must ascend.	Progi muszą być rosnące.
 	The monitoring LUT is no longer in the project.	LUT podglądowego nie ma już w projekcie.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Wykryte przez jądro
-	Kernel driver	Sterownik jądra
-	Reported by the hardware, not measured.	Zgłoszone przez sprzęt, niemierzone.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Zaszyfrowana kompozycja Interop ma napisy niezaszyfrowane, ponieważ napisów Interop nie można szyfrować (ISDCF Doc 14)
 	Note on Picture	Notatka na obrazie
 	Click or drag on the Program monitor	Kliknij lub przeciągnij na monitorze programu
@@ -7029,6 +7038,20 @@ export.summary	Low	niska
 	Get Camera	Pobierz kamerę
 	Set Camera	Ustaw kamerę
 	Delete Camera	Usuń kamerę
+	Stopped with the engine	Zatrzymane razem z silnikiem
+	No finished tasks yet.	Nie ma jeszcze zakończonych zadań.
+	{n} unreadable records left out	Pominięte nieczytelne wpisy: {n}
+	Low priority	Niski priorytet
+	High priority	Wysoki priorytet
+	Move earlier in the queue	Przesuń wcześniej w kolejce
+	Move later in the queue	Przesuń później w kolejce
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Narysuj tutaj piórkiem, aby je przetestować.
+	Copy the report	Kopiuj raport
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Konfiguracja ręczna. CFA4 nie uruchamia żadnego z tych poleceń.
+	Install preview (not run)	Podgląd instalacji (nie jest uruchamiany)
+	Undo preview (not run)	Podgląd cofnięcia (nie jest uruchamiany)
 	Ticked attributes are removed.	Zaznaczone atrybuty zostaną usunięte.
 	Three-Way Color Corrector	Trójdrożna korekcja kolorów
 	Tonal Range	Zakres tonalny
@@ -7044,3 +7067,26 @@ export.summary	Low	niska
 	Highlight Level	Światła: Poziom
 	Highlight Softness	Światła: Miękkość
 	Maintain Audio Pitch	Zachowaj wysokość dźwięku
+	Humanoid profile	Profil humanoidalny
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Techniczna kontrola animacji, nie ocena medyczna ani biomechaniczna.
+	Facing:	Kierunek przodu:
+	Left/right length difference (%):	Różnica długości lewo/prawo (%):
+	Ignored bend (degrees):	Pomijane zgięcie (stopnie):
+	Bone roles:	Role kości:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Chronione proporcje obrazu
+	Paint	Malowanie
+	Add Paint Stroke	Dodaj pociągnięcie pędzla
+	Remove Paint Stroke	Usuń pociągnięcie pędzla
+	Change Paint Stroke	Zmień pociągnięcie pędzla
+	Clear Paint Strokes	Wyczyść pociągnięcia pędzla
+	List Paint Strokes	Wyświetl pociągnięcia pędzla
+	Camera controls…	Ustawienia kamery…
+	Camera controls	Ustawienia kamery
+	Reset to Defaults	Przywróć wartości domyślne
+	Restore when the camera is reconnected	Przywróć po ponownym podłączeniu kamery
+	This camera has no controls.	Ta kamera nie ma elementów sterujących.
+	No camera found.	Nie znaleziono kamery.
+	Remove the camera profile {name}?	Usunąć profil kamery {name}?
+	Some values were not applied:	Niektórych wartości nie zastosowano:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery i karty przechwytujące zgłaszane przez system oraz podłączone karty z kamer. CFA4 niczego tu nie nagrywa.
