@@ -425,6 +425,10 @@
    "to": "cfa4-testkit"
   },
   {
+   "from": "cfa4-cli",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine",
    "to": "cfa4-testkit"
   },
