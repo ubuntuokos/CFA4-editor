@@ -6527,6 +6527,14 @@ export.summary	Low	nízká
 	No changes	Žádné změny
 	The project changed; this plan was not applied.	Projekt se změnil; tento plán nebyl použit.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Volba zařízení
+	Preview and compositing	Náhled a kompozice
+	CPU only	Pouze CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Povolit backendy specifické pro výrobce (například dekodér NVIDIA)
+	Reset to Automatic	Obnovit na Automaticky
+	A change applies after CFA4 restarts.	Změna se projeví po restartu CFA4.
+	The saved choices cannot be used: {warning}	Uložené volby nelze použít: {warning}
+	The choice was not saved: {error}	Volba nebyla uložena: {error}
 	Add 3D Light	Přidat 3D světlo
 	Add 3D Scene Node	Přidat uzel 3D scény
 	Add Virtual Camera	Přidat virtuální kameru
@@ -7124,3 +7132,101 @@ export.summary	Low	nízká
 	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
 	Audio Input	Zvukový vstup
 	Audio Output	Zvukový výstup
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM je správně utvořená a uvádí kompozici, dobu platnosti a klíče (ST 430-1 oddíl 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Podpis KDM je ověřen a kryje obě ověřované části (ST 430-1 oddíl 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Doba platnosti KDM zahrnuje okamžik kontroly (ST 430-1 oddíly 6.3.7 a 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM je určena pro kompozici z balíčku (ST 430-1 oddíl 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM má klíč pro každý šifrovaný soubor stopy své kompozice (ST 430-1 oddíl 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Příjemcem KDM je zadaný certifikát cílového zařízení (ST 430-1 oddíl 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM nemá klíč, který její kompozice nepoužívá (ST 430-1 oddíl 6.3.9)
+	KDM Delivery	Doručení KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Vrstvy se míchají v lineárním světle, takže měkké okraje a poloprůhledné vrstvy se mohou lišit od kreslicího programu. Pro přesnou shodu se souborem importujte sloučeně.
+	The file stores no merged picture: it was built from the layers.	Soubor neobsahuje sloučený obraz: byl sestaven z vrstev.
+	16 bits per channel were reduced to 8.	16 bitů na kanál bylo sníženo na 8.
+	Text came in as pixels and cannot be edited.	Text byl převzat jako pixely a nelze jej upravovat.
+	A smart object came in as its stored pixels.	Inteligentní objekt byl převzat s uloženými pixely.
+	Layer effects were left out.	Efekty vrstvy byly vynechány.
+	A vector mask was left out.	Vektorová maska byla vynechána.
+	An adjustment or fill layer was left out.	Vrstva úprav nebo výplně byla vynechána.
+	Layer data that is not understood was skipped.	Nerozpoznaná data vrstvy byla přeskočena.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Ořezová maska byla použita na průhlednost vrstvy; posunutím se vrstva vzdálí od svého základu.
+	Clipping to a group is not supported: the layer was imported unclipped.	Ořez na skupinu není podporován: vrstva byla importována bez ořezu.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Režim svg:plus byl importován jako Linear Dodge (Add), což je jen přibližné.
+	The blend mode is not supported and was imported as Normal.	Režim prolnutí není podporován a byl importován jako Normal.
+	A pass-through group with less than full opacity can look different.	Průchozí skupina s menší než plnou neprůhledností může vypadat jinak.
+	An empty layer was left out.	Prázdná vrstva byla vynechána.
+	Music Score	Hudební partitura
+	New Score	Nová partitura
+	Add Track	Přidat stopu
+	Remove Track	Odebrat stopu
+	Piano Roll	Klavírní role
+	Sheet Music	Notový zápis
+	Quantize	Kvantizovat
+	Transpose Up	Transponovat nahoru
+	Transpose Down	Transponovat dolů
+	This sequence has no score.	Tato sekvence nemá partituru.
+	MIDI and MusicXML files	Soubory MIDI a MusicXML
+	Use for AI tasks	Používat pro úlohy AI
+	This card drives the display, so a large AI task can make it stutter.	Tato karta obsluhuje obrazovku, takže velká úloha AI může způsobit zasekávání obrazu.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 nedokáže zjistit, zda tato karta obsluhuje obrazovku, proto s ní zachází, jako by ji obsluhovala.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 nedokáže přečíst velikost paměti nebo adresu této karty, proto ji nelze nastavit pro úlohy AI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 vypisuje GPU a NPU, které systém hlásí, a v systému nic nemění; „Používat pro úlohy AI“ je pouze nastavení CFA4. Každá úloha běží také na CPU, když ji žádný akcelerátor nepřevezme.
+	Automatic Switching…	Automatické přepínání…
+	Automatic Switching	Automatické přepínání
+	Separate microphones	Samostatné mikrofony
+	Transcript speakers (less accurate)	Mluvčí z přepisu (méně přesné)
+	Wide camera:	Celková kamera:
+	Shortest shot (s):	Nejkratší záběr (s):
+	Cut before speech (s):	Střih před řečí (s):
+	Not a microphone	Není mikrofon
+	No camera	Žádná kamera
+	None (keep the shot)	Žádná (ponechat záběr)
+	The multi-camera source has no transcript with speakers.	Zdroj z více kamer nemá přepis s mluvčími.
+	Starts on {camera}	Začíná na {camera}
+	No cuts: nobody speaks long enough to switch.	Žádné střihy: nikdo nemluví dost dlouho na přepnutí.
+	{n} cut(s)	{n} střih(ů)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Místní inferenční běhové prostředí není nainstalováno.
+	The local inference runtime is not running. Turn it on first.	Místní inferenční běhové prostředí neběží. Nejdřív ho zapněte.
+	Confirm the expert-use warning first.	Nejdřív potvrďte upozornění pro zkušené uživatele.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Inferenční modul neodpověděl nebo se zastavil. Běhové prostředí vypněte a znovu zapněte.
+	The runtime does not support this model or this engine version.	Běhové prostředí tento model ani tuto verzi modulu nepodporuje.
+	The model files are missing or have changed. Check the model in the Model Manager.	Soubory modelu chybí nebo se změnily. Zkontrolujte model ve Správci modelů.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licence tohoto modelu ještě nebyla přijata. Přijměte ji ve Správci modelů.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Není dost paměti, nebo je zařízení zaneprázdněné či nedostupné. Zkuste to později nebo zvolte menší model.
+	The security policy refused the request.	Bezpečnostní zásady požadavek odmítly.
+	The runtime could not complete the request. The details are in the diagnostics export.	Běhové prostředí požadavek nedokázalo dokončit. Podrobnosti jsou v diagnostickém exportu.
+	Arrow	Šipka
+	Straight	Přímá
+	Elbow	Lomená
+	Line Width	Tloušťka čáry
+	Start Cap	Zakončení na začátku
+	End Cap	Zakončení na konci
+	Route	Trasa
+	New Arrow	Nová šipka
+	Connect Line	Připojit čáru
+	Disconnect Line	Odpojit čáru
+# CFA4-HUMANIZER-001
+	Accept	Přijmout
+	Added: {kind} “{value}”	Přidáno: {kind} „{value}“
+	Check rewrite	Zkontrolovat přepis
+	Formal and informal address are mixed	Míchá se tykání a vykání
+	Humanizer	Polidšťovač textu
+	Long sentences: {words} words on average	Dlouhé věty: v průměru {words} slov
+	Missing or changed: {kind} “{value}”	Chybí nebo se změnilo: {kind} „{value}“
+	No style hints	Žádné stylistické tipy
+	Nothing protected changed	Nic chráněného se nezměnilo
+	Number	Číslo
+	Original	Původní text
+	Pasted text	Vložený text
+	Protected content	Chráněný obsah
+	Quotation	Citace
+	Rewrite	Přepis
+	Rewrite applied	Přepis použit
+	Stock phrase: “{phrase}”	Otřepaná fráze: „{phrase}“
+	Style hints	Stylistické tipy
+	Term	Termín
+	Text to Speech script	Scénář pro převod textu na řeč
+	Tidy up	Upravit
+	{count} sentences start with “{word}”	{count} vět začíná slovem „{word}“

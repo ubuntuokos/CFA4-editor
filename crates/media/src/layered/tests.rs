@@ -257,3 +257,14 @@ fn bad_openraster_files_are_errors() {
     assert!(Document::open(&ora(&[mime, ("stack.xml", missing.into())])).is_err());
     assert!(Document::open(b"PK garbage").is_err());
 }
+
+#[test]
+fn psd_group_mask_reaches_every_member() {
+    let member = solid("m", [0, 0, 1, 2], [1, 2, 3]);
+    let divider = L { name: "</Layer group>", blocks: vec![section(3, b"norm")], ..L::default() };
+    // the group's mask hides the right-hand pixel
+    let folder = L { name: "group", blocks: vec![section(1, b"norm")], mask: Some(([0, 0, 1, 1], 0)), channels: vec![(-2, raw(&[255]))], ..L::default() };
+    let data = psd(2, 1, 8, &[divider, member, folder], 3, &[]);
+    let mut doc = Document::open(&data).unwrap();
+    assert_eq!(doc.layer(0).unwrap().data, [1, 2, 3, 255, 1, 2, 3, 0]);
+}

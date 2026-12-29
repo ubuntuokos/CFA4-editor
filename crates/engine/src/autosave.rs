@@ -181,6 +181,8 @@ pub struct Preferences {
     pub diagnostics: settings::DiagnosticsPrefs,
     /// Kill switches of the external video sources (CFA4-VIDEO-EXTERNAL-SOURCES-001 §5.4).
     pub external: crate::external_prefs::ExternalPrefs,
+    /// The per-card AI switch (CFA4-ADAPTIVE-CAPABILITY-001 §8).
+    pub hardware: crate::hardware_prefs::HardwarePrefs,
     pub media: MediaPrefs,
     pub media_backends: settings::MediaBackendPrefs,
     pub media_analysis: settings::MediaAnalysisPrefs,
@@ -231,6 +233,7 @@ impl Default for Preferences {
             external_programs: Default::default(),
             diagnostics: Default::default(),
             external: Default::default(),
+            hardware: Default::default(),
             media: Default::default(),
             media_backends: Default::default(),
             media_analysis: Default::default(),
@@ -455,6 +458,7 @@ impl Preferences {
         self.cameras.clamp();
         self.labels.sanitize_labels();
         self.external.clamp();
+        self.hardware.clamp();
         self.appearance.sync_color_theme();
         self.version = settings::PREFS_VERSION;
     }
@@ -493,12 +497,19 @@ impl Preferences {
         if let Some(id) = crate::external_prefs::ExternalPrefs::provider_key(key) {
             return self.external.providers.get(id).map(|s| Value::Bool(s.enabled));
         }
+        if let Some(card) = crate::hardware_prefs::card_of(key) {
+            return self.hardware.ai_gpus.get(card).map(|on| Value::Bool(*on));
+        }
         let v = self.to_value();
         key.split('.').try_fold(&v, |v, k| v.get(k)).cloned()
     }
 
     /// Set one key (type-checked against the schema, values clamped to their ranges).
     pub fn set(&mut self, key: &str, value: Value) -> Result<(), String> {
+        // `hardware.aiGpus.<card>`: the card key holds dots; `null` removes the entry
+        if let Some(card) = crate::hardware_prefs::card_of(key) {
+            return self.hardware.set(card, &value);
+        }
         let mut v = self.to_value();
         let parts: Vec<&str> = key.split('.').filter(|k| !k.is_empty()).collect();
         if parts.is_empty() {

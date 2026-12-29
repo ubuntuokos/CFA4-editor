@@ -918,6 +918,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-ai-runtime"
+version = "0.10.0"
+dependencies = [
+ "cfa4-route",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-ai-runtime-api"
 version = "0.10.0"
 dependencies = [
@@ -938,6 +946,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-speech",
  "cfa4-time",
+ "serde",
  "serde_json",
  "tempfile",
 ]
@@ -1490,6 +1499,7 @@ dependencies = [
 name = "cfa4-dcp-validate"
 version = "0.10.0"
 dependencies = [
+ "base64 0.23.1",
  "cfa4-audio-dsp",
  "cfa4-dcp",
  "cfa4-export",
@@ -1647,6 +1657,7 @@ dependencies = [
  "cfa4-h264enc",
  "cfa4-hevc",
  "cfa4-hte",
+ "cfa4-humanize",
  "cfa4-iab",
  "cfa4-ingest",
  "cfa4-interchange",
@@ -1655,6 +1666,7 @@ dependencies = [
  "cfa4-matroska",
  "cfa4-media",
  "cfa4-mi",
+ "cfa4-midi",
  "cfa4-model3d",
  "cfa4-motion",
  "cfa4-mpeg2v",
@@ -2101,6 +2113,13 @@ name = "cfa4-huffyuv"
 version = "0.10.0"
 dependencies = [
  "cfa4-avi",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-humanize"
+version = "0.10.0"
+dependencies = [
  "thiserror 2.0.21",
 ]
 
@@ -2604,6 +2623,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-render",
  "cfa4-route",
+ "cfa4-tasks",
  "cfa4-testkit",
  "cfa4-time",
  "libc",
@@ -2631,6 +2651,7 @@ dependencies = [
  "cfa4-color",
  "cfa4-geom",
  "cfa4-media",
+ "cfa4-midi",
  "cfa4-time",
  "log",
  "proptest",

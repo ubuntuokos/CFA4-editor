@@ -6530,6 +6530,14 @@ export.summary	Low	žema
 	No changes	Pakeitimų nėra
 	The project changed; this plan was not applied.	Projektas pasikeitė; šis planas nebuvo pritaikytas.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Įrenginio pasirinkimas
+	Preview and compositing	Peržiūra ir kompozicija
+	CPU only	Tik CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Leisti gamintojui būdingus užnugarius (pvz., NVIDIA dekoderį)
+	Reset to Automatic	Atkurti į Automatinis
+	A change applies after CFA4 restarts.	Pakeitimas įsigalioja iš naujo paleidus CFA4.
+	The saved choices cannot be used: {warning}	Išsaugotų pasirinkimų naudoti negalima: {warning}
+	The choice was not saved: {error}	Pasirinkimas neišsaugotas: {error}
 	Add 3D Light	Pridėti 3D šviesą
 	Add 3D Scene Node	Pridėti 3D scenos mazgą
 	Add Virtual Camera	Pridėti virtualią kamerą
@@ -7127,3 +7135,101 @@ export.summary	Low	žema
 	The studio {name} could not be loaded: {error}	Nepavyko įkelti studijos {name}: {error}
 	Audio Input	Garso įvestis
 	Audio Output	Garso išvestis
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM tinkamai sudarytas ir nurodo kompoziciją, galiojimo laikotarpį ir raktus (ST 430-1 skyrius 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM parašas patikrinamas ir apima abi autentifikuotas dalis (ST 430-1 skyrius 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM galiojimo laikotarpis apima patikros momentą (ST 430-1 skyriai 6.3.7 ir 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM skirtas paketo kompozicijai (ST 430-1 skyrius 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM turi raktą kiekvienam savo kompozicijos užšifruotam takelio failui (ST 430-1 skyrius 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM gavėjas yra nurodytas tikslinio įrenginio sertifikatas (ST 430-1 skyrius 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM neturi rakto, kurio jo kompozicija nenaudoja (ST 430-1 skyrius 6.3.9)
+	KDM Delivery	KDM pristatymas
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Sluoksniai maišomi tiesinėje šviesoje, todėl minkšti kraštai ir pusiau skaidrūs sluoksniai gali skirtis nuo piešimo programos. Kad tiksliai atitiktų failą, importuokite sujungtą.
+	The file stores no merged picture: it was built from the layers.	Faile nėra sujungto vaizdo: jis sukurtas iš sluoksnių.
+	16 bits per channel were reduced to 8.	16 bitų kanalui sumažinta iki 8.
+	Text came in as pixels and cannot be edited.	Tekstas perkeltas kaip pikseliai ir jo redaguoti negalima.
+	A smart object came in as its stored pixels.	Išmanusis objektas perkeltas su išsaugotais pikseliais.
+	Layer effects were left out.	Sluoksnio efektai praleisti.
+	A vector mask was left out.	Vektorinė kaukė praleista.
+	An adjustment or fill layer was left out.	Koregavimo arba užpildo sluoksnis praleistas.
+	Layer data that is not understood was skipped.	Nesuprantami sluoksnio duomenys praleisti.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Apkarpymo kaukė pritaikyta sluoksnio skaidrumui; perkeliant sluoksnį jis atsiskiria nuo pagrindo.
+	Clipping to a group is not supported: the layer was imported unclipped.	Apkarpymas pagal grupę nepalaikomas: sluoksnis importuotas neapkarpytas.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Režimas svg:plus importuotas kaip Linear Dodge (Add), kuris jį tik apytiksliai atitinka.
+	The blend mode is not supported and was imported as Normal.	Maišymo režimas nepalaikomas ir importuotas kaip Normal.
+	A pass-through group with less than full opacity can look different.	Praleidžianti grupė su mažesniu nei visu nepermatomumu gali atrodyti kitaip.
+	An empty layer was left out.	Tuščias sluoksnis praleistas.
+	Music Score	Muzikos partitūra
+	New Score	Nauja partitūra
+	Add Track	Pridėti takelį
+	Remove Track	Šalinti takelį
+	Piano Roll	Pianino ritinys
+	Sheet Music	Natų lapas
+	Quantize	Kvantuoti
+	Transpose Up	Transponuoti aukštyn
+	Transpose Down	Transponuoti žemyn
+	This sequence has no score.	Ši seka neturi partitūros.
+	MIDI and MusicXML files	MIDI ir MusicXML failai
+	Use for AI tasks	Naudoti DI užduotims
+	This card drives the display, so a large AI task can make it stutter.	Ši plokštė valdo ekraną, todėl didelė DI užduotis gali sukelti trūkčiojimą.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 negali nustatyti, ar ši plokštė valdo ekraną, todėl su ja elgiamasi taip, lyg valdytų.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 negali nuskaityti šios plokštės atminties dydžio ar adreso, todėl jos negalima nustatyti DI užduotims.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 išvardija sistemos pranešamus GPU ir NPU ir nieko nekeičia sistemoje; „Naudoti DI užduotims“ yra tik CFA4 nustatymas. Kiekvienas darbas vykdomas ir procesoriuje, kai jo negali perimti joks spartintuvas.
+	Automatic Switching…	Automatinis perjungimas…
+	Automatic Switching	Automatinis perjungimas
+	Separate microphones	Atskiri mikrofonai
+	Transcript speakers (less accurate)	Kalbėtojai iš transkripcijos (mažiau tikslu)
+	Wide camera:	Bendro plano kamera:
+	Shortest shot (s):	Trumpiausias kadras (s):
+	Cut before speech (s):	Pjūvis prieš kalbą (s):
+	Not a microphone	Ne mikrofonas
+	No camera	Be kameros
+	None (keep the shot)	Nėra (palikti kadrą)
+	The multi-camera source has no transcript with speakers.	Kelių kamerų šaltinis neturi transkripcijos su kalbėtojais.
+	Starts on {camera}	Pradedama nuo {camera}
+	No cuts: nobody speaks long enough to switch.	Pjūvių nėra: niekas nekalba pakankamai ilgai, kad būtų perjungta.
+	{n} cut(s)	{n} pjūvis(-iai)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Vietinė išvadų vykdymo aplinka neįdiegta.
+	The local inference runtime is not running. Turn it on first.	Vietinė išvadų vykdymo aplinka neveikia. Pirmiausia ją įjunkite.
+	Confirm the expert-use warning first.	Pirmiausia patvirtinkite įspėjimą apie naudojimą ekspertams.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Išvadų variklis neatsakė arba sustojo. Išjunkite vykdymo aplinką ir vėl ją įjunkite.
+	The runtime does not support this model or this engine version.	Vykdymo aplinka nepalaiko šio modelio ar šios variklio versijos.
+	The model files are missing or have changed. Check the model in the Model Manager.	Modelio failų nėra arba jie pasikeitė. Patikrinkite modelį Modelių tvarkytuvėje.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Šio modelio licencija dar nepriimta. Priimkite ją Modelių tvarkytuvėje.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Nepakanka atminties arba įrenginys užimtas ar nepasiekiamas. Pabandykite vėliau arba pasirinkite mažesnį modelį.
+	The security policy refused the request.	Saugumo politika atmetė užklausą.
+	The runtime could not complete the request. The details are in the diagnostics export.	Vykdymo aplinka negalėjo užbaigti užklausos. Išsami informacija pateikta diagnostikos eksporte.
+	Arrow	Rodyklė
+	Straight	Tiesi
+	Elbow	Kampinė
+	Line Width	Linijos storis
+	Start Cap	Pradžios antgalis
+	End Cap	Pabaigos antgalis
+	Route	Maršrutas
+	New Arrow	Nauja rodyklė
+	Connect Line	Prijungti liniją
+	Disconnect Line	Atjungti liniją
+# CFA4-HUMANIZER-001
+	Accept	Priimti
+	Added: {kind} “{value}”	Pridėta: {kind} „{value}“
+	Check rewrite	Tikrinti perrašytą tekstą
+	Formal and informal address are mixed	Sumaišyti kreipiniai „tu“ ir „jūs“
+	Humanizer	Teksto sužmogintojas
+	Long sentences: {words} words on average	Ilgi sakiniai: vidutiniškai {words} žodž.
+	Missing or changed: {kind} “{value}”	Trūksta arba pakeista: {kind} „{value}“
+	No style hints	Stiliaus pastabų nėra
+	Nothing protected changed	Niekas, kas apsaugota, nepakeista
+	Number	Skaičius
+	Original	Originalas
+	Pasted text	Įklijuotas tekstas
+	Protected content	Apsaugotas turinys
+	Quotation	Citata
+	Rewrite	Perrašytas tekstas
+	Rewrite applied	Perrašytas tekstas pritaikytas
+	Stock phrase: “{phrase}”	Nuvalkiota frazė: „{phrase}“
+	Style hints	Stiliaus pastabos
+	Term	Terminas
+	Text to Speech script	Teksto įgarsinimo scenarijus
+	Tidy up	Sutvarkyti
+	{count} sentences start with “{word}”	Sakinių, prasidedančių žodžiu „{word}“: {count}

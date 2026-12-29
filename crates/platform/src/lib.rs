@@ -39,6 +39,7 @@ pub mod interop;
 pub mod nvdec;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
 pub mod nvenc;
+pub mod nvml;
 // read-only `/sys` checks for card-to-card memory sharing (CFA4-VRAMSHARE-001 WP-07a)
 pub mod peer_sharing;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]

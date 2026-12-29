@@ -198,6 +198,10 @@ pub(crate) fn voiced_frames(audio: &[f32], detector: &str) -> Result<(Vec<bool>,
                 let v = v.voiced(audio).map_err(|e| EngineError::Other(e.to_string()))?;
                 Ok((v, cfa4_speech::vad::silero::WINDOW))
             }
+            Detector::Worker(w) => {
+                let r = w.detect(audio, &|| false).map_err(worker_error)?;
+                Ok((r.voiced, r.window_samples))
+            }
             Detector::Energy => Err(EngineError::Other("the Silero detector was expected".into())),
         },
         other => Err(bad("transcript.generate", format!("`vadFilter` must be \"off\", \"energy\" or \"silero\", not `{other}`"))),
@@ -209,29 +213,47 @@ pub(crate) fn voiced_frames(audio: &[f32], detector: &str) -> Result<(Vec<bool>,
 enum Detector {
     /// Level against a threshold (no model).
     Energy,
+    /// The Silero VAD model in the speech worker process (AI-MOVE 3b, `CFA4_SPEECH_WORKER`).
+    Worker(std::sync::Arc<cfa4_ai_workers::WorkerVad>),
     /// The Silero VAD model (feature `silero`).
     #[cfg(feature = "silero")]
     Silero(std::sync::Arc<cfa4_speech::vad::silero::SileroVad>),
 }
 
-/// The Silero detector from the model store. Never falls back to another detector: a missing,
-/// modified or unsupported model is an error that tells the user what to do.
+/// The Silero detector. With the speech worker configured (`CFA4_SPEECH_WORKER`) the model runs in
+/// that process; otherwise the built-in model (feature `silero`) is used until AI-MOVE phase 4
+/// removes it. Never falls back to another detector: a missing, modified or unsupported model is
+/// an error that tells the user what to do.
 fn silero_detector() -> Result<Detector> {
+    if let Some(w) = crate::transcript::models_dir().and_then(cfa4_ai_workers::WorkerVad::from_env) {
+        return Ok(Detector::Worker(std::sync::Arc::new(w)));
+    }
     #[cfg(feature = "silero")]
     {
         let dir = crate::transcript::models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
         match cfa4_speech::vad::silero::SileroVad::load(&dir) {
             Ok(v) => Ok(Detector::Silero(std::sync::Arc::new(v))),
-            Err(cfa4_speech::SpeechError::NotInstalled(_)) => Err(bad(
-                CMD_DETECT,
-                "the Silero VAD model is not downloaded: see `speech.vadModel`, accept its licence and run `speech.downloadVadModel`, or use detector `energy`",
-            )),
-            Err(e) => Err(EngineError::Other(e.to_string())),
+            Err(e) => Err(worker_error(e)),
         }
     }
     #[cfg(not(feature = "silero"))]
     {
-        Err(bad(CMD_DETECT, "this build has no speech-model detector (built without the `silero` feature); use `energy`"))
+        Err(bad(
+            CMD_DETECT,
+            "this build has no speech-model detector (no speech worker: set `CFA4_SPEECH_WORKER`; built without the `silero` feature); use `energy`",
+        ))
+    }
+}
+
+/// A speech-model error as the user should read it (a missing model says what to do).
+fn worker_error(e: cfa4_speech::SpeechError) -> EngineError {
+    match e {
+        cfa4_speech::SpeechError::NotInstalled(_) => bad(
+            CMD_DETECT,
+            "the Silero VAD model is not downloaded: see `speech.vadModel`, accept its licence and run `speech.downloadVadModel`, or use detector `energy`",
+        ),
+        cfa4_speech::SpeechError::Cancelled => EngineError::Other("cancelled".into()),
+        other => EngineError::Other(other.to_string()),
     }
 }
 
@@ -278,13 +300,13 @@ fn analyse(
     let src = provider.source(r.item).ok_or_else(|| EngineError::Other("the clip's media is offline".into()))?;
     let chunk = CHUNK_SECONDS * sr as usize / FRAME_SAMPLES * FRAME_SAMPLES;
     let mut db = Vec::with_capacity(r.total / FRAME_SAMPLES + 1);
+    // The worker takes the whole clip in one job, so its audio is collected here.
+    let mut whole: Option<Vec<f32>> = matches!(detector, Detector::Worker(_)).then(|| Vec::with_capacity(r.total));
     #[cfg(feature = "silero")]
     let mut stream = match detector {
         Detector::Silero(v) => Some((v.stream(), Vec::<f32>::new())),
-        Detector::Energy => None,
+        _ => None,
     };
-    #[cfg(not(feature = "silero"))]
-    let _ = detector;
     let mut at = 0usize;
     while at < r.total {
         if cancel.load(Ordering::Relaxed) {
@@ -300,6 +322,12 @@ fn analyse(
                 *m += *v / chans;
             }
         }
+        if let Some(all) = whole.as_mut() {
+            all.extend_from_slice(&mono);
+            at += n;
+            done.fetch_add(n as u64, Ordering::Relaxed);
+            continue;
+        }
         #[cfg(feature = "silero")]
         if let Some((st, probs)) = stream.as_mut() {
             probs.extend(st.push(&mono).map_err(|e| EngineError::Other(e.to_string()))?);
@@ -310,6 +338,12 @@ fn analyse(
         db.extend(vad::frame_db(&mono));
         at += n;
         done.fetch_add(n as u64, Ordering::Relaxed);
+    }
+    if let (Detector::Worker(w), Some(all)) = (detector, whole.as_ref()) {
+        let v = w.detect(all, &|| cancel.load(Ordering::Relaxed)).map_err(worker_error)?;
+        let regions = vad::silence_regions_from_voiced(&v.voiced, v.window_samples, r.total, sp);
+        let silent = regions.iter().map(|(a, d)| (r.start + *a, r.start + *a + *d)).collect();
+        return Ok(Analysed { id: r.id, span: (r.start, r.start + r.duration), silent });
     }
     #[cfg(feature = "silero")]
     let regions = match stream.as_mut() {

@@ -326,7 +326,7 @@ fn qc_mapping() {
 #[test]
 fn builtin_profiles() {
     let all = Profile::all();
-    assert_eq!(all.len(), 9);
+    assert_eq!(all.len(), 10);
     for p in &all {
         let mut ids: Vec<&str> = p.rules.iter().map(|r| r.rule.as_str()).collect();
         for id in &ids {
@@ -1364,5 +1364,176 @@ fn every_rule_title_and_profile_name_is_a_required_translation_key() {
     for id in profile::BUILTIN {
         let p = Profile::builtin(id).expect("a built-in profile");
         assert!(kept.contains(&p.title.as_str()) || keys.contains(p.title.as_str()), "{id}: the name {:?} is not in the required keys", p.title);
+    }
+}
+
+// ---- DCP-32: DCP.KDM.001 to 007 (plan 20) ----
+
+const KDM_KEY: &str = "00000011-2222-4333-8444-555555555555";
+/// Stands for key material in a KDM's private part: it must never come out in a report.
+const KDM_SECRET: &str = "U0VDUkVULUtFWS1NQVRFUklBTC1ET05PVC1MRUFL";
+
+/// A KDM (unsigned) for composition `cpl` carrying `keys` in its key list.
+fn kdm_text(cpl: &str, keys: &[&str], from: &str, to: &str) -> String {
+    let typed: String = keys.iter().map(|k| format!("<TypedKeyId><KeyType>MDIK</KeyType><KeyId>urn:uuid:{k}</KeyId></TypedKeyId>")).collect();
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<DCinemaSecurityMessage xmlns="http://www.smpte-ra.org/schemas/430-3/2006/ETM" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#">
+<AuthenticatedPublic Id="ID_AuthenticatedPublic"><MessageId>urn:uuid:22222222-2222-2222-2222-222222222222</MessageId><RequiredExtensions>
+<KDMRequiredExtensions xmlns="http://www.smpte-ra.org/schemas/430-1/2006/KDM">
+<Recipient><X509IssuerSerial><dsig:X509IssuerName>O=test,CN=SM.server</dsig:X509IssuerName><dsig:X509SerialNumber>7</dsig:X509SerialNumber></X509IssuerSerial><X509SubjectName>CN=SM.server,O=test</X509SubjectName></Recipient>
+<CompositionPlaylistId>{cpl}</CompositionPlaylistId><ContentTitleText>T</ContentTitleText>
+<ContentKeysNotValidBefore>{from}</ContentKeysNotValidBefore><ContentKeysNotValidAfter>{to}</ContentKeysNotValidAfter>
+<KeyIdList>{typed}</KeyIdList></KDMRequiredExtensions></RequiredExtensions></AuthenticatedPublic>
+<AuthenticatedPrivate Id="ID_AuthenticatedPrivate"><enc:EncryptedKey xmlns:enc="http://www.w3.org/2001/04/xmlenc#"><enc:CipherData><enc:CipherValue>{KDM_SECRET}</enc:CipherValue></enc:CipherData></enc:EncryptedKey></AuthenticatedPrivate>
+</DCinemaSecurityMessage>"#
+    )
+}
+
+fn kdm_at() -> chrono::DateTime<chrono::Utc> {
+    chrono::DateTime::parse_from_rfc3339("2026-11-12T08:00:00Z").unwrap().with_timezone(&chrono::Utc)
+}
+
+/// A package whose picture is encrypted with `KDM_KEY`, validated with `kdm-delivery` against `kdms`.
+fn kdm_run(name: &str, kdms: &[String], recipient: Option<&Path>) -> ValidationReport {
+    let d = dir(name);
+    let key = format!("<Duration>1</Duration><KeyId>urn:uuid:{KDM_KEY}</KeyId><FrameRate>");
+    package_with(&d, GOOD, Edit { cpl: vec![("<Duration>1</Duration><FrameRate>", key)], ..Edit::default() });
+    let paths: Vec<PathBuf> = kdms
+        .iter()
+        .enumerate()
+        .map(|(i, text)| {
+            let p = d.join(format!("../kdm-{name}-{i}.xml"));
+            std::fs::write(&p, text).unwrap();
+            p
+        })
+        .collect();
+    let mut req = ValidationRequest::new(&d, Profile::builtin("kdm-delivery").unwrap());
+    req.kdms = paths;
+    req.recipient_certificate = recipient.map(Path::to_path_buf);
+    req.at = Some(kdm_at());
+    NativeValidator.validate(&req, &ValidationControl::new()).unwrap()
+}
+
+fn good_kdm() -> String {
+    kdm_text(&uuid(2), &[KDM_KEY], "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z")
+}
+
+#[test]
+fn kdm_rules_are_skipped_without_a_kdm() {
+    let r = kdm_run("kdm-none", &[], None);
+    for rule in [KDM_DOCUMENT, KDM_SIGNATURE, KDM_WINDOW, KDM_COMPOSITION, KDM_KEYS, KDM_RECIPIENT, KDM_UNUSED_KEYS] {
+        assert_eq!(statuses(&r, rule), [Status::Skipped], "{rule}");
+    }
+    assert_eq!(r.verdict, Verdict::Incomplete, "{:?}", outcome(&r));
+}
+
+#[test]
+fn a_matching_unsigned_kdm_fails_only_on_the_signature() {
+    let r = kdm_run("kdm-good", &[good_kdm()], None);
+    assert_eq!(statuses(&r, KDM_DOCUMENT), [Status::Pass], "{:?}", outcome(&r));
+    assert_eq!(statuses(&r, KDM_SIGNATURE), [Status::Fail]);
+    assert_eq!(statuses(&r, KDM_WINDOW), [Status::Pass]);
+    assert_eq!(statuses(&r, KDM_COMPOSITION), [Status::Pass]);
+    assert_eq!(statuses(&r, KDM_KEYS), [Status::Pass]);
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Skipped]);
+    assert_eq!(statuses(&r, KDM_UNUSED_KEYS), [Status::Pass]);
+    assert!(messages(&r, KDM_SIGNATURE, Status::Fail)[0].contains("not signed"));
+    assert_eq!(r.verdict, Verdict::Fail);
+    // the report names the KDM by file name, SHA-256 and the time of the check, never a key
+    let json = serde_json::to_string(&r).unwrap();
+    assert!(json.contains("SHA-256") && json.contains("2026-11-12T08:00:00Z"));
+    assert!(!json.contains(KDM_SECRET), "key material in the report");
+}
+
+#[test]
+fn a_kdm_for_another_composition_or_without_the_key_fails() {
+    let other = kdm_text(&uuid(77), &[KDM_KEY], "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z");
+    let r = kdm_run("kdm-other-cpl", &[other], None);
+    assert_eq!(statuses(&r, KDM_COMPOSITION), [Status::Fail]);
+    assert_eq!(statuses(&r, KDM_KEYS), [Status::Unchecked]);
+    assert_eq!(statuses(&r, KDM_UNUSED_KEYS), [Status::Unchecked]);
+    let nokey = kdm_text(&uuid(2), &["00000099-2222-4333-8444-555555555555"], "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z");
+    let r = kdm_run("kdm-no-key", &[nokey], None);
+    assert_eq!(statuses(&r, KDM_KEYS), [Status::Fail], "{:?}", outcome(&r));
+    assert!(messages(&r, KDM_KEYS, Status::Fail)[0].contains(KDM_KEY), "the missing key is named");
+    // a key the composition does not use is reported, informationally
+    assert!(messages(&r, KDM_UNUSED_KEYS, Status::Pass)[0].contains("00000099"));
+}
+
+#[test]
+fn the_validity_window_is_checked_at_the_given_time() {
+    let expired = kdm_text(&uuid(2), &[KDM_KEY], "2026-10-01T00:00:00Z", "2026-11-01T00:00:00Z");
+    assert_eq!(statuses(&kdm_run("kdm-expired", &[expired], None), KDM_WINDOW), [Status::Warning]);
+    let early = kdm_text(&uuid(2), &[KDM_KEY], "2026-12-01T00:00:00Z", "2026-12-31T00:00:00Z");
+    let r = kdm_run("kdm-early", &[early], None);
+    assert_eq!(statuses(&r, KDM_WINDOW), [Status::Warning]);
+    assert!(messages(&r, KDM_WINDOW, Status::Warning)[0].contains("not valid yet"));
+    let unreadable = good_kdm().replace("2026-11-01T00:00:00Z", "yesterday");
+    let r = kdm_run("kdm-bad-date", &[unreadable], None);
+    assert_eq!(statuses(&r, KDM_DOCUMENT), [Status::Fail]);
+    assert_eq!(statuses(&r, KDM_WINDOW), [Status::Unchecked]);
+}
+
+#[test]
+fn an_unreadable_kdm_fails_001_and_leaves_the_rest_unchecked() {
+    for (name, text) in [("kdm-junk", "this is not a KDM".to_string()), ("kdm-empty", String::new()), ("kdm-wrong-root", "<a/>".to_string())] {
+        let r = kdm_run(name, &[text], None);
+        assert_eq!(statuses(&r, KDM_DOCUMENT), [Status::Fail], "{name}: {:?}", outcome(&r));
+        for rule in [KDM_SIGNATURE, KDM_WINDOW, KDM_COMPOSITION, KDM_KEYS, KDM_UNUSED_KEYS] {
+            assert_eq!(statuses(&r, rule), [Status::Unchecked], "{name} {rule}");
+        }
+    }
+    // a missing file
+    let d = dir("kdm-missing");
+    package(&d, GOOD);
+    let mut req = ValidationRequest::new(&d, Profile::builtin("kdm-delivery").unwrap());
+    req.kdms = vec![d.join("nope.xml")];
+    let r = NativeValidator.validate(&req, &ValidationControl::new()).unwrap();
+    assert_eq!(statuses(&r, KDM_DOCUMENT), [Status::Fail]);
+}
+
+#[test]
+fn the_recipient_is_compared_by_issuer_and_serial() {
+    let dir_ = dir("kdm-cert");
+    let (key, pem) = (dir_.join("k.pem"), dir_.join("c.pem"));
+    let made = std::process::Command::new("openssl")
+        .args(["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", "/O=test/CN=SM.server", "-set_serial", "7", "-days", "30", "-keyout"])
+        .arg(&key)
+        .arg("-out")
+        .arg(&pem)
+        .output();
+    let Ok(made) = made else { return };
+    if !made.status.success() {
+        return;
+    }
+    let r = kdm_run("kdm-recipient-ok", &[good_kdm()], Some(&pem));
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Pass], "{:?}", outcome(&r));
+    let r = kdm_run("kdm-recipient-serial", &[good_kdm().replace(">7<", ">8<")], Some(&pem));
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Warning]);
+    assert!(messages(&r, KDM_RECIPIENT, Status::Warning)[0].contains("serial"));
+    let r = kdm_run("kdm-recipient-issuer", &[good_kdm().replace("O=test,CN=SM.server", "O=other,CN=SM.server")], Some(&pem));
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Warning]);
+    // a certificate that is no certificate leaves the rule unchecked
+    std::fs::write(dir_.join("bad.pem"), "nonsense").unwrap();
+    let r = kdm_run("kdm-recipient-bad", &[good_kdm()], Some(&dir_.join("bad.pem")));
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Unchecked]);
+}
+
+#[test]
+fn distinguished_names_compare_without_regard_to_attribute_order() {
+    assert_eq!(crate::kdm::name_values("CN=a,O=b"), crate::kdm::name_values("O=B , CN=A"));
+    assert_eq!(crate::kdm::name_values(r"CN=a\,b,O=c"), ["a,b", "c"]);
+    assert_ne!(crate::kdm::name_values("CN=a"), crate::kdm::name_values("CN=b"));
+}
+
+#[test]
+fn only_the_kdm_profile_has_the_kdm_rules() {
+    let p = Profile::builtin("kdm-delivery").unwrap();
+    assert!(p.rules.iter().filter(|r| r.rule.starts_with("DCP.KDM.")).count() == 7);
+    assert!(p.rules.iter().any(|r| r.rule == KDM_SIGNATURE && r.required));
+    assert!(p.rules.iter().any(|r| r.rule == KDM_RECIPIENT && !r.required));
+    for id in profile::BUILTIN.iter().filter(|i| **i != "kdm-delivery") {
+        assert!(!Profile::builtin(id).unwrap().contains(KDM_DOCUMENT), "{id}");
     }
 }

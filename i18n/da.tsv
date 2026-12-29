@@ -6529,6 +6529,14 @@ export.summary	Low	lav
 	No changes	Ingen ændringer
 	The project changed; this plan was not applied.	Projektet blev ændret; denne plan blev ikke anvendt.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Valg af enhed
+	Preview and compositing	Forhåndsvisning og sammensætning
+	CPU only	Kun CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Tillad producentspecifikke backends (som NVIDIA's dekoder)
+	Reset to Automatic	Nulstil til Automatisk
+	A change applies after CFA4 restarts.	En ændring træder i kraft, når CFA4 genstartes.
+	The saved choices cannot be used: {warning}	De gemte valg kan ikke bruges: {warning}
+	The choice was not saved: {error}	Valget blev ikke gemt: {error}
 	Add 3D Light	Tilføj 3D-lys
 	Add 3D Scene Node	Tilføj 3D-scenenode
 	Add Virtual Camera	Tilføj virtuelt kamera
@@ -7126,3 +7134,101 @@ export.summary	Low	lav
 	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
 	Audio Input	Lydindgang
 	Audio Output	Lydudgang
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM'en er velformet og angiver en komposition, en gyldighedsperiode og nøgler (ST 430-1 afsnit 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM'ens signatur kan verificeres og dækker begge godkendte dele (ST 430-1 afsnit 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM'ens gyldighedsperiode omfatter tidspunktet for kontrollen (ST 430-1 afsnit 6.3.7 og 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM'en er til en komposition i pakken (ST 430-1 afsnit 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM'en har en nøgle til hver krypteret sporfil i sin komposition (ST 430-1 afsnit 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM'ens modtager er det angivne certifikat for målenheden (ST 430-1 afsnit 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM'en har ingen nøgle, som dens komposition ikke bruger (ST 430-1 afsnit 6.3.9)
+	KDM Delivery	KDM-levering
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lag blandes i lineært lys, så bløde kanter og halvgennemsigtige lag kan afvige fra tegneprogrammet. Importér flettet for at matche filen præcist.
+	The file stores no merged picture: it was built from the layers.	Filen gemmer intet flettet billede: det blev dannet af lagene.
+	16 bits per channel were reduced to 8.	16 bit pr. kanal blev reduceret til 8.
+	Text came in as pixels and cannot be edited.	Tekst kom ind som pixels og kan ikke redigeres.
+	A smart object came in as its stored pixels.	Et intelligent objekt kom ind med sine gemte pixels.
+	Layer effects were left out.	Lageffekter blev udeladt.
+	A vector mask was left out.	En vektormaske blev udeladt.
+	An adjustment or fill layer was left out.	Et justerings- eller udfyldningslag blev udeladt.
+	Layer data that is not understood was skipped.	Lagdata, der ikke forstås, blev sprunget over.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	En beskæringsmaske blev anvendt på lagets gennemsigtighed; flyttes laget, fjernes det fra sin basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Beskæring til en gruppe understøttes ikke: laget blev importeret uden beskæring.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Tilstanden svg:plus blev importeret som Linear Dodge (Add), som kun tilnærmer den.
+	The blend mode is not supported and was imported as Normal.	Blandingstilstanden understøttes ikke og blev importeret som Normal.
+	A pass-through group with less than full opacity can look different.	En gennemgående gruppe med mindre end fuld opacitet kan se anderledes ud.
+	An empty layer was left out.	Et tomt lag blev udeladt.
+	Music Score	Musikpartitur
+	New Score	Nyt partitur
+	Add Track	Tilføj spor
+	Remove Track	Fjern spor
+	Piano Roll	Klaverrulle
+	Sheet Music	Noder
+	Quantize	Kvantisér
+	Transpose Up	Transponér op
+	Transpose Down	Transponér ned
+	This sequence has no score.	Denne sekvens har intet partitur.
+	MIDI and MusicXML files	MIDI- og MusicXML-filer
+	Use for AI tasks	Brug til AI-opgaver
+	This card drives the display, so a large AI task can make it stutter.	Dette kort styrer skærmen, så en stor AI-opgave kan få den til at hakke.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan ikke afgøre, om dette kort styrer en skærm, så det behandles, som om det gør.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan ikke læse kortets hukommelsesstørrelse eller adresse, så det kan ikke indstilles til AI-opgaver.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 viser de GPU'er og NPU'er, systemet rapporterer, og ændrer intet på systemet; „Brug til AI-opgaver“ er kun en indstilling i CFA4. Hvert job kører også på CPU'en, når ingen accelerator kan tage det.
+	Automatic Switching…	Automatisk skift…
+	Automatic Switching	Automatisk skift
+	Separate microphones	Separate mikrofoner
+	Transcript speakers (less accurate)	Talere fra udskriften (mindre nøjagtigt)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Korteste indstilling (s):
+	Cut before speech (s):	Klip før tale (s):
+	Not a microphone	Ikke en mikrofon
+	No camera	Intet kamera
+	None (keep the shot)	Ingen (behold indstillingen)
+	The multi-camera source has no transcript with speakers.	Multikamerakilden har ingen udskrift med talere.
+	Starts on {camera}	Starter på {camera}
+	No cuts: nobody speaks long enough to switch.	Ingen klip: ingen taler længe nok til at skifte.
+	{n} cut(s)	{n} klip
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Den lokale inferenskørsel er ikke installeret.
+	The local inference runtime is not running. Turn it on first.	Den lokale inferenskørsel kører ikke. Slå den til først.
+	Confirm the expert-use warning first.	Bekræft først advarslen om ekspertbrug.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Inferensmotoren svarede ikke eller er stoppet. Slå kørslen fra og til igen.
+	The runtime does not support this model or this engine version.	Kørslen understøtter ikke denne model eller denne motorversion.
+	The model files are missing or have changed. Check the model in the Model Manager.	Modelfilerne mangler eller er ændret. Tjek modellen i Modelstyringen.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licensen til denne model er endnu ikke accepteret. Accepter den i Modelstyringen.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Der er ikke nok hukommelse, eller enheden er optaget eller utilgængelig. Prøv igen senere, eller vælg en mindre model.
+	The security policy refused the request.	Sikkerhedspolitikken afviste anmodningen.
+	The runtime could not complete the request. The details are in the diagnostics export.	Kørslen kunne ikke gennemføre anmodningen. Detaljerne står i diagnoseeksporten.
+	Arrow	Pil
+	Straight	Lige
+	Elbow	Vinklet
+	Line Width	Stregtykkelse
+	Start Cap	Startende
+	End Cap	Slutende
+	Route	Forløb
+	New Arrow	Ny pil
+	Connect Line	Forbind linje
+	Disconnect Line	Afbryd linje
+# CFA4-HUMANIZER-001
+	Accept	Accepter
+	Added: {kind} “{value}”	Tilføjet: {kind} “{value}”
+	Check rewrite	Kontrollér omskrivningen
+	Formal and informal address are mixed	Formel og uformel tiltale er blandet
+	Humanizer	Tekstmenneskeliggører
+	Long sentences: {words} words on average	Lange sætninger: {words} ord i gennemsnit
+	Missing or changed: {kind} “{value}”	Mangler eller er ændret: {kind} “{value}”
+	No style hints	Ingen stilforslag
+	Nothing protected changed	Intet beskyttet er ændret
+	Number	Tal
+	Original	Originaltekst
+	Pasted text	Indsat tekst
+	Protected content	Beskyttet indhold
+	Quotation	Citat
+	Rewrite	Omskrivning
+	Rewrite applied	Omskrivningen er anvendt
+	Stock phrase: “{phrase}”	Fortærsket vending: “{phrase}”
+	Style hints	Stilforslag
+	Term	Fagterm
+	Text to Speech script	Manuskript til tekst til tale
+	Tidy up	Ryd op
+	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”

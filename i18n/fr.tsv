@@ -6532,6 +6532,14 @@
 	No changes	Aucune modification
 	The project changed; this plan was not applied.	Le projet a changé ; ce plan n’a pas été appliqué.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Choix du périphérique
+	Preview and compositing	Aperçu et composition
+	CPU only	Processeur seul
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Autoriser les backends propres à un fabricant (comme le décodeur NVIDIA)
+	Reset to Automatic	Rétablir Automatique
+	A change applies after CFA4 restarts.	Une modification s'applique après le redémarrage de CFA4.
+	The saved choices cannot be used: {warning}	Les choix enregistrés sont inutilisables : {warning}
+	The choice was not saved: {error}	Le choix n'a pas été enregistré : {error}
 	Add 3D Light	Ajouter une lumière 3D
 	Add 3D Scene Node	Ajouter un nœud de scène 3D
 	Add Virtual Camera	Ajouter une caméra virtuelle
@@ -7129,3 +7137,101 @@
 	The studio {name} could not be loaded: {error}	Impossible de charger le studio {name} : {error}
 	Audio Input	Entrée audio
 	Audio Output	Sortie audio
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	Le KDM est bien formé et désigne une composition, une période de validité et des clés (ST 430-1 section 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	La signature du KDM est vérifiée et couvre les deux parties authentifiées (ST 430-1 section 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	La période de validité du KDM contient l'instant du contrôle (ST 430-1 sections 6.3.7 et 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	Le KDM est destiné à une composition du paquet (ST 430-1 section 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	Le KDM contient une clé pour chaque fichier de piste chiffré de sa composition (ST 430-1 section 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Le destinataire du KDM est le certificat de l'appareil cible indiqué (ST 430-1 section 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	Le KDM ne contient aucune clé que sa composition n'utilise pas (ST 430-1 section 6.3.9)
+	KDM Delivery	Livraison de KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Les calques sont mélangés en lumière linéaire : les bords doux et les calques semi-transparents peuvent différer du logiciel de dessin. Importez en image fusionnée pour correspondre exactement au fichier.
+	The file stores no merged picture: it was built from the layers.	Le fichier ne contient pas d'image fusionnée : elle a été construite à partir des calques.
+	16 bits per channel were reduced to 8.	Les 16 bits par canal ont été réduits à 8.
+	Text came in as pixels and cannot be edited.	Le texte a été importé en pixels et ne peut pas être modifié.
+	A smart object came in as its stored pixels.	Un objet dynamique a été importé avec ses pixels enregistrés.
+	Layer effects were left out.	Les effets de calque ont été omis.
+	A vector mask was left out.	Un masque vectoriel a été omis.
+	An adjustment or fill layer was left out.	Un calque de réglage ou de remplissage a été omis.
+	Layer data that is not understood was skipped.	Des données de calque non reconnues ont été ignorées.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Un masque d'écrêtage a été appliqué à la transparence du calque ; déplacer le calque l'éloigne de sa base.
+	Clipping to a group is not supported: the layer was imported unclipped.	L'écrêtage sur un groupe n'est pas pris en charge : le calque a été importé sans écrêtage.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Le mode svg:plus a été importé comme Linear Dodge (Add), qui ne fait que l'approcher.
+	The blend mode is not supported and was imported as Normal.	Le mode de fusion n'est pas pris en charge et a été importé comme Normal.
+	A pass-through group with less than full opacity can look different.	Un groupe transparent avec une opacité inférieure à 100 % peut paraître différent.
+	An empty layer was left out.	Un calque vide a été omis.
+	Music Score	Partition musicale
+	New Score	Nouvelle partition
+	Add Track	Ajouter une piste
+	Remove Track	Supprimer la piste
+	Piano Roll	Rouleau de piano
+	Sheet Music	Partition notée
+	Quantize	Quantifier
+	Transpose Up	Transposer vers le haut
+	Transpose Down	Transposer vers le bas
+	This sequence has no score.	Cette séquence n’a pas de partition.
+	MIDI and MusicXML files	Fichiers MIDI et MusicXML
+	Use for AI tasks	Utiliser pour les tâches d’IA
+	This card drives the display, so a large AI task can make it stutter.	Cette carte pilote l’écran : une tâche d’IA lourde peut le faire saccader.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ne peut pas savoir si cette carte pilote un écran ; elle est donc traitée comme si c’était le cas.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ne peut pas lire la taille mémoire ou l’adresse de cette carte ; elle ne peut donc pas être réglée pour les tâches d’IA.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 liste les GPU et NPU signalés par le système et ne change rien au système ; « Utiliser pour les tâches d’IA » est un réglage propre à CFA4. Chaque tâche s’exécute aussi sur le CPU lorsqu’aucun accélérateur ne peut la prendre.
+	Automatic Switching…	Commutation automatique…
+	Automatic Switching	Commutation automatique
+	Separate microphones	Micros séparés
+	Transcript speakers (less accurate)	Intervenants de la transcription (moins précis)
+	Wide camera:	Caméra plan large :
+	Shortest shot (s):	Plan le plus court (s) :
+	Cut before speech (s):	Coupe avant la parole (s) :
+	Not a microphone	Pas un micro
+	No camera	Aucune caméra
+	None (keep the shot)	Aucune (garder le plan)
+	The multi-camera source has no transcript with speakers.	La source multicaméra n’a pas de transcription avec des intervenants.
+	Starts on {camera}	Commence sur {camera}
+	No cuts: nobody speaks long enough to switch.	Aucune coupe : personne ne parle assez longtemps pour commuter.
+	{n} cut(s)	{n} coupe(s)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	L’environnement d’inférence local n’est pas installé.
+	The local inference runtime is not running. Turn it on first.	L’environnement d’inférence local n’est pas en marche. Activez-le d’abord.
+	Confirm the expert-use warning first.	Confirmez d’abord l’avertissement d’usage expert.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Le moteur d’inférence n’a pas répondu ou s’est arrêté. Désactivez puis réactivez l’environnement.
+	The runtime does not support this model or this engine version.	L’environnement ne prend pas en charge ce modèle ni cette version du moteur.
+	The model files are missing or have changed. Check the model in the Model Manager.	Les fichiers du modèle sont absents ou ont changé. Vérifiez le modèle dans le gestionnaire de modèles.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	La licence de ce modèle n’a pas encore été acceptée. Acceptez-la dans le gestionnaire de modèles.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	La mémoire est insuffisante, ou le périphérique est occupé ou indisponible. Réessayez plus tard ou choisissez un modèle plus petit.
+	The security policy refused the request.	La politique de sécurité a refusé la requête.
+	The runtime could not complete the request. The details are in the diagnostics export.	L’environnement n’a pas pu traiter la requête. Les détails figurent dans l’export de diagnostic.
+	Arrow	Flèche
+	Straight	Droit
+	Elbow	Coudé
+	Line Width	Épaisseur du trait
+	Start Cap	Extrémité de début
+	End Cap	Extrémité de fin
+	Route	Tracé
+	New Arrow	Nouvelle flèche
+	Connect Line	Relier la ligne
+	Disconnect Line	Détacher la ligne
+# CFA4-HUMANIZER-001
+	Accept	Accepter
+	Added: {kind} “{value}”	Ajouté : {kind} « {value} »
+	Check rewrite	Vérifier la réécriture
+	Formal and informal address are mixed	Tutoiement et vouvoiement mélangés
+	Humanizer	Humaniseur de texte
+	Long sentences: {words} words on average	Phrases longues : {words} mots en moyenne
+	Missing or changed: {kind} “{value}”	Manquant ou modifié : {kind} « {value} »
+	No style hints	Aucune remarque de style
+	Nothing protected changed	Aucun contenu protégé n’a changé
+	Number	Nombre
+	Original	Texte d’origine
+	Pasted text	Texte collé
+	Protected content	Contenu protégé
+	Quotation	Citation textuelle
+	Rewrite	Réécriture
+	Rewrite applied	Réécriture appliquée
+	Stock phrase: “{phrase}”	Formule toute faite : « {phrase} »
+	Style hints	Remarques de style
+	Term	Terme
+	Text to Speech script	Script de synthèse vocale
+	Tidy up	Mettre au propre
+	{count} sentences start with “{word}”	{count} phrases commencent par « {word} »

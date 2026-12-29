@@ -6529,6 +6529,14 @@ export.summary	Low	niska
 	No changes	Nema izmjena
 	The project changed; this plan was not applied.	Projekt se promijenio; ovaj plan nije primijenjen.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Odabir uređaja
+	Preview and compositing	Pregled i kompozicija
+	CPU only	Samo CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Dopusti pozadinske module određenog proizvođača (poput NVIDIA dekodera)
+	Reset to Automatic	Vrati na Automatski
+	A change applies after CFA4 restarts.	Promjena vrijedi nakon ponovnog pokretanja CFA4.
+	The saved choices cannot be used: {warning}	Spremljeni odabiri nisu upotrebljivi: {warning}
+	The choice was not saved: {error}	Odabir nije spremljen: {error}
 	Add 3D Light	Dodaj 3D svjetlo
 	Add 3D Scene Node	Dodaj čvor 3D scene
 	Add Virtual Camera	Dodaj virtualnu kameru
@@ -7126,3 +7134,101 @@ export.summary	Low	niska
 	The studio {name} could not be loaded: {error}	Studio {name} nije moguće učitati: {error}
 	Audio Input	Audioulaz
 	Audio Output	Audioizlaz
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM je ispravno oblikovan i navodi kompoziciju, razdoblje valjanosti i ključeve (ST 430-1 odjeljak 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Potpis KDM-a je provjeren i obuhvaća oba ovjerena dijela (ST 430-1 odjeljak 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Razdoblje valjanosti KDM-a obuhvaća trenutak provjere (ST 430-1 odjeljci 6.3.7 i 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM je namijenjen kompoziciji iz paketa (ST 430-1 odjeljak 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM ima ključ za svaku šifriranu datoteku zapisa svoje kompozicije (ST 430-1 odjeljak 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Primatelj KDM-a je zadani certifikat ciljnog uređaja (ST 430-1 odjeljak 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM nema ključ koji njegova kompozicija ne koristi (ST 430-1 odjeljak 6.3.9)
+	KDM Delivery	Isporuka KDM-a
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Slojevi se miješaju u linearnom svjetlu, pa se meki rubovi i poluprozirni slojevi mogu razlikovati od programa za crtanje. Za točno podudaranje s datotekom uvezite spojeno.
+	The file stores no merged picture: it was built from the layers.	Datoteka ne sadrži spojenu sliku: izgrađena je iz slojeva.
+	16 bits per channel were reduced to 8.	16 bita po kanalu smanjeno je na 8.
+	Text came in as pixels and cannot be edited.	Tekst je uvezen kao pikseli i ne može se uređivati.
+	A smart object came in as its stored pixels.	Pametni objekt uvezen je sa spremljenim pikselima.
+	Layer effects were left out.	Efekti sloja su izostavljeni.
+	A vector mask was left out.	Vektorska maska je izostavljena.
+	An adjustment or fill layer was left out.	Sloj prilagodbe ili ispune je izostavljen.
+	Layer data that is not understood was skipped.	Nepoznati podaci sloja su preskočeni.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Maska izrezivanja primijenjena je na prozirnost sloja; pomicanje sloja odmiče ga od podloge.
+	Clipping to a group is not supported: the layer was imported unclipped.	Izrezivanje na grupu nije podržano: sloj je uvezen bez izrezivanja.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Način svg:plus uvezen je kao Linear Dodge (Add), što ga samo približava.
+	The blend mode is not supported and was imported as Normal.	Način stapanja nije podržan i uvezen je kao Normal.
+	A pass-through group with less than full opacity can look different.	Propusna grupa s neprozirnošću manjom od pune može izgledati drukčije.
+	An empty layer was left out.	Prazan sloj je izostavljen.
+	Music Score	Glazbena partitura
+	New Score	Nova partitura
+	Add Track	Dodaj zapis
+	Remove Track	Ukloni zapis
+	Piano Roll	Klavirska rola
+	Sheet Music	Notni zapis
+	Quantize	Kvantiziraj
+	Transpose Up	Transponiraj gore
+	Transpose Down	Transponiraj dolje
+	This sequence has no score.	Ova sekvenca nema partituru.
+	MIDI and MusicXML files	Datoteke MIDI i MusicXML
+	Use for AI tasks	Koristi za AI zadatke
+	This card drives the display, so a large AI task can make it stutter.	Ova kartica pogoni zaslon pa veliki AI zadatak može uzrokovati trzanje slike.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ne može utvrditi pogoni li ova kartica zaslon pa se prema njoj postupa kao da ga pogoni.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ne može pročitati veličinu memorije ili adresu ove kartice pa se ne može postaviti za AI zadatke.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 popisuje GPU-ove i NPU-ove koje sustav prijavljuje i ništa ne mijenja u sustavu; „Koristi za AI zadatke” postavka je samo CFA4-a. Svaki se posao izvodi i na CPU-u kada ga nijedan akcelerator ne može preuzeti.
+	Automatic Switching…	Automatsko prebacivanje…
+	Automatic Switching	Automatsko prebacivanje
+	Separate microphones	Odvojeni mikrofoni
+	Transcript speakers (less accurate)	Govornici iz transkripta (manje točno)
+	Wide camera:	Široka kamera:
+	Shortest shot (s):	Najkraći kadar (s):
+	Cut before speech (s):	Rez prije govora (s):
+	Not a microphone	Nije mikrofon
+	No camera	Bez kamere
+	None (keep the shot)	Nijedna (zadrži kadar)
+	The multi-camera source has no transcript with speakers.	Višekamerni izvor nema transkript s govornicima.
+	Starts on {camera}	Počinje s {camera}
+	No cuts: nobody speaks long enough to switch.	Nema rezova: nitko ne govori dovoljno dugo za prebacivanje.
+	{n} cut(s)	{n} rez(ova)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Lokalno okruženje za zaključivanje nije instalirano.
+	The local inference runtime is not running. Turn it on first.	Lokalno okruženje za zaključivanje ne radi. Prvo ga uključite.
+	Confirm the expert-use warning first.	Prvo potvrdite upozorenje o stručnoj uporabi.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Mehanizam za zaključivanje nije odgovorio ili je zaustavljen. Isključite okruženje i ponovno ga uključite.
+	The runtime does not support this model or this engine version.	Okruženje ne podržava ovaj model ni ovu inačicu mehanizma.
+	The model files are missing or have changed. Check the model in the Model Manager.	Datoteke modela nedostaju ili su promijenjene. Provjerite model u Upravitelju modela.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licenca ovog modela još nije prihvaćena. Prihvatite je u Upravitelju modela.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Nema dovoljno memorije ili je uređaj zauzet ili nedostupan. Pokušajte kasnije ili odaberite manji model.
+	The security policy refused the request.	Sigurnosna pravila odbila su zahtjev.
+	The runtime could not complete the request. The details are in the diagnostics export.	Okruženje nije moglo dovršiti zahtjev. Pojedinosti su u izvozu dijagnostike.
+	Arrow	Strelica
+	Straight	Ravna
+	Elbow	Kutna
+	Line Width	Debljina linije
+	Start Cap	Početni završetak
+	End Cap	Krajnji završetak
+	Route	Putanja
+	New Arrow	Nova strelica
+	Connect Line	Poveži liniju
+	Disconnect Line	Odvoji liniju
+# CFA4-HUMANIZER-001
+	Accept	Prihvati
+	Added: {kind} “{value}”	Dodano: {kind} „{value}”
+	Check rewrite	Provjeri preradu
+	Formal and informal address are mixed	Miješaju se „ti” i „vi”
+	Humanizer	Humanizator teksta
+	Long sentences: {words} words on average	Duge rečenice: prosječno {words} riječi
+	Missing or changed: {kind} “{value}”	Nedostaje ili je promijenjeno: {kind} „{value}”
+	No style hints	Nema stilskih savjeta
+	Nothing protected changed	Ništa zaštićeno nije promijenjeno
+	Number	Broj
+	Original	Izvornik
+	Pasted text	Zalijepljeni tekst
+	Protected content	Zaštićeni sadržaj
+	Quotation	Citat
+	Rewrite	Prerada
+	Rewrite applied	Prerada je primijenjena
+	Stock phrase: “{phrase}”	Otrcana fraza: „{phrase}”
+	Style hints	Stilski savjeti
+	Term	Pojam
+	Text to Speech script	Predložak za pretvaranje teksta u govor
+	Tidy up	Uredi
+	{count} sentences start with “{word}”	{count} rečenica počinje riječju „{word}”
