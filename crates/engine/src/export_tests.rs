@@ -1933,3 +1933,32 @@ fn the_cenc_key_file_is_read_created_and_not_shown() {
     assert!(run(&bad).unwrap_err().to_string().contains("cencKeyFile"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// KDN-15 (c), D-18: only the GUI path stores the post-export command; it is off by default, runs
+/// once after a successful export and a project cannot bring one.
+#[test]
+fn post_export_command_is_human_only_off_by_default_and_runs_after_a_successful_export() {
+    let dir = Scratch::new("post-export");
+    let mut s = demo();
+    s.export_presets.set_dir(&dir.0);
+    let marker = dir.0.join("marker.txt");
+    let set = json!({"enabled": true, "program": "/bin/sh", "args": ["-c", format!("echo \"$1\" > {}", marker.display()), "sh", "{output}"]});
+    let refused = s.execute("export.postCommand.set", set.clone()).unwrap_err().to_string();
+    assert!(refused.contains("HUMAN_ONLY_REFUSED") || refused.to_lowercase().contains("human"), "{refused}");
+    assert_eq!(s.execute("export.postCommand.get", json!({})).unwrap()["enabled"], false);
+    assert!(s.execute_human("export.postCommand.set", json!({"enabled": true, "program": "sh", "args": []})).is_err(), "a relative program");
+    let params = |name: &str| json!({"preset": "YouTube 1080p Full HD", "path": dir.0.join(name).to_string_lossy(), "range": "custom", "startSeconds": 1.0, "endSeconds": 1.25, "wait": true});
+    // not set: nothing runs
+    s.execute("file.exportMedia", params("first")).unwrap();
+    assert!(!marker.exists());
+    // set by the GUI path: it runs after the export, with the finished file as one argument
+    assert_eq!(s.execute_human("export.postCommand.set", set).unwrap()["enabled"], true);
+    let out = s.execute("file.exportMedia", params("second")).unwrap()["path"].as_str().unwrap().to_string();
+    assert_eq!(std::fs::read_to_string(&marker).unwrap().trim(), out);
+    // the command survives a new session on the same folder, and a failing command does not fail the export
+    let mut s2 = demo();
+    s2.export_presets.set_dir(&dir.0);
+    assert_eq!(s2.execute("export.postCommand.get", json!({})).unwrap()["program"], "/bin/sh");
+    s2.execute_human("export.postCommand.set", json!({"enabled": true, "program": "/bin/false", "args": []})).unwrap();
+    assert!(s2.execute("file.exportMedia", params("third")).is_ok());
+}

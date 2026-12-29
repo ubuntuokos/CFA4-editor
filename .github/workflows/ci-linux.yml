@@ -379,7 +379,7 @@ jobs:
           if-no-files-found: warn
 
   # P15 (docs/plans/CFA4-DATA-PG-001-1.0.md §10, PG-1/PG-2): the store's tests need a real
-  # PostgreSQL 18, the reference machine's major version (P11). Until this job existed every
+  # PostgreSQL 18, the reference machine's major version (P11); 18 or newer is accepted (CFA4-DATA-PG-001 2.3). Until this job existed every
   # `cfa4-store` test skipped for want of a server, so the migrations (both ways), the queue's
   # start and lease rules, the outbox relay, LISTEN/NOTIFY and the engine's write-behind mirror
   # were never run in CI. `CFA4_PG_REQUIRE=1` turns a skip into a failure, and `CFA4_PG_BIN` pins

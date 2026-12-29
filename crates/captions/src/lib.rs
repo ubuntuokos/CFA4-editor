@@ -384,7 +384,7 @@ pub fn track_from_document(doc: &Document, id: TrackId, name: &str, format: Capt
             speaker: c.speaker.clone(),
             cue_id: c.id.clone(),
             settings: c.settings.clone(),
-            ext: Default::default(),
+            ext: cfa4_project::CueExt { cue_uuid: cfa4_project::new_cue_uuid(), ..Default::default() },
         })
         .collect();
     t.sort();

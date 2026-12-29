@@ -45,6 +45,9 @@ pub struct VideoParams {
     pub mastering_display: Option<MasteringDisplay>,
     /// `clli`: content light level (MaxCLL, MaxFALL in cd/m²; 0 = unknown).
     pub content_light: Option<(u16, u16)>,
+    /// `cuvv`: the HDR Vivid configuration box payload (T/UWA 005.2-1), kept verbatim so a copy or a
+    /// smart cut of the file does not lose it.
+    pub hdr_vivid: Option<Vec<u8>>,
 }
 
 /// SMPTE ST 2086 mastering display metadata, in the units of the `mdcv` box and the H.264/HEVC
@@ -1014,6 +1017,7 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
                 b"colr" => v.color = parse_colr(p).ok(),
                 b"mdcv" => v.mastering_display = MasteringDisplay::parse(p),
                 b"clli" if p.len() >= 4 => v.content_light = Some((u16::from_be_bytes([p[0], p[1]]), u16::from_be_bytes([p[2], p[3]]))),
+                b"cuvv" => v.hdr_vivid = Some(p.to_vec()),
                 b"pasp" => {
                     let mut c = Cur::new(p, "pasp");
                     v.pixel_aspect = Some((c.u32()?, c.u32()?));
@@ -1544,6 +1548,9 @@ impl SampleEntry {
                 d.extend_from_slice(&fall.to_be_bytes());
                 b.leaf(b"clli", &d);
             }
+            if let Some(cuvv) = &v.hdr_vivid {
+                b.leaf(b"cuvv", cuvv);
+            }
             if let Some((h, vv)) = v.pixel_aspect {
                 let m = b.start(b"pasp");
                 b.u32(h);
@@ -1756,6 +1763,7 @@ mod tests {
         e.video.as_mut().unwrap().clean_aperture = Some(CleanAperture { width: (1920, 1), height: (1080, 1), horiz_offset: (-2, 1), vert_offset: (0, 1) });
         e.video.as_mut().unwrap().mastering_display = Some(MasteringDisplay::bt2020(1000.0, 0.0001));
         e.video.as_mut().unwrap().content_light = Some((1000, 400));
+        e.video.as_mut().unwrap().hdr_vivid = Some(vec![1, 0x24, 0x80, 0]);
         e.bitrate = Some(BitRate { buffer_size: 1, max_bitrate: 2, avg_bitrate: 3 });
         assert_eq!(roundtrip(&e, false, b"vide"), e);
         assert_eq!(MasteringDisplay::bt2020(1000.0, 0.0001).max_nits(), 1000.0);

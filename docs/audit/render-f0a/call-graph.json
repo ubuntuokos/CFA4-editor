@@ -1482,6 +1482,13 @@
   },
   {
    "class": "audio",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "studio.rs",
+   "name": "AudioMix"
+  },
+  {
+   "class": "audio",
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "audio.rs",
@@ -1832,6 +1839,20 @@
   },
   {
    "class": "frame",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "texture_cmds.rs",
+   "name": "PendingTexture"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "texture_cmds.rs",
+   "name": "TextureSession"
+  },
+  {
+   "class": "frame",
    "crate": "cfa4-export",
    "kind": "struct",
    "module": "lib.rs",
@@ -1962,6 +1983,13 @@
    "kind": "struct",
    "module": "cache.rs",
    "name": "FrameCache"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "layered/mod.rs",
+   "name": "Pixels"
   },
   {
    "class": "frame",
@@ -4045,6 +4073,20 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "post_export.rs",
+   "name": "PostCommand"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "post_export.rs",
+   "name": "RunOutcome"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "presets.rs",
    "name": "KeyframeMode"
@@ -4566,6 +4608,27 @@
    "kind": "enum",
    "module": "source_monitor.rs",
    "name": "RangeEdge"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "spatial.rs",
+   "name": "BridgeError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "spatial.rs",
+   "name": "Picture"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "spatial.rs",
+   "name": "Snapshot"
   },
   {
    "class": "other",
@@ -5739,6 +5802,13 @@
   {
    "class": "other",
    "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "assist.rs",
+   "name": "GpuAssist"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
    "kind": "enum",
    "module": "compressed.rs",
    "name": "UploadError"
@@ -5959,6 +6029,34 @@
    "kind": "enum",
    "module": "generators.rs",
    "name": "Generator"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "layered/mod.rs",
+   "name": "Document"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "layered/mod.rs",
+   "name": "Kind"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "layered/mod.rs",
+   "name": "Layer"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "layered/mod.rs",
+   "name": "Note"
   },
   {
    "class": "other",
@@ -6407,6 +6505,20 @@
    "kind": "struct",
    "module": "essential.rs",
    "name": "Slot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "explainer.rs",
+   "name": "ExplainerBuild"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "explainer.rs",
+   "name": "ExplainerScene"
   },
   {
    "class": "other",
@@ -8987,6 +9099,20 @@
   {
    "class": "other",
    "crate": "cfa4-smart-edit",
+   "kind": "enum",
+   "module": "render_slices.rs",
+   "name": "SliceRefusal"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "render_slices.rs",
+   "name": "SliceRequest"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-smart-edit",
    "kind": "struct",
    "module": "timestamp.rs",
    "name": "MediaTime"
@@ -9603,6 +9729,20 @@
   {
    "class": "render",
    "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "render_slices.rs",
+   "name": "RenderSlice"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "render_slices.rs",
+   "name": "SlicePlan"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-smart-edit",
    "kind": "enum",
    "module": "smart_render.rs",
    "name": "RenderRefusal"
@@ -9798,6 +9938,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "autosave",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "caption_revision",
    "to": "cfa4-engine"
   },
   {
@@ -10018,6 +10163,11 @@
   {
    "from": "cfa4-cli/serve.rs",
    "item": "Event",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve.rs",
+   "item": "Lut",
    "to": "cfa4-engine"
   },
   {
@@ -10397,7 +10547,7 @@
   },
   {
    "from": "cfa4-cli/serve_surface.rs",
-   "item": "surface_builtin",
+   "item": "surface_project",
    "to": "cfa4-engine"
   },
   {
@@ -11557,6 +11707,11 @@
   },
   {
    "from": "cfa4-engine/dcp_import.rs",
+   "item": "MediaRef",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/dcp_import.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -11822,6 +11977,31 @@
   },
   {
    "from": "cfa4-engine/essential_sound.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/explainer.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -12734,6 +12914,11 @@
    "from": "cfa4-engine/legibility.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
+   "item": "Lut",
+   "to": "cfa4-color"
   },
   {
    "from": "cfa4-engine/lib.rs",
@@ -13883,6 +14068,11 @@
   {
    "from": "cfa4-engine/project_check.rs",
    "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/project_id.rs",
+   "item": "Project",
    "to": "cfa4-project"
   },
   {
@@ -15156,6 +15346,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/spatial.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/spectrogram.rs",
    "item": "spectrogram",
    "to": "cfa4-audio-dsp"
@@ -15319,6 +15519,11 @@
    "from": "cfa4-engine/task_host.rs",
    "item": "Vendor",
    "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-engine/texture_cmds.rs",
+   "item": "Report",
+   "to": "cfa4-export"
   },
   {
    "from": "cfa4-engine/timecode_sync.rs",
@@ -16631,6 +16836,21 @@
    "to": "cfa4-metrics"
   },
   {
+   "from": "cfa4-gpu/assist.rs",
+   "item": "Lut",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-gpu/assist.rs",
+   "item": "assist",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
+   "item": "Lut",
+   "to": "cfa4-color"
+  },
+  {
    "from": "cfa4-gpu/export_renderer.rs",
    "item": "FrameRenderer",
    "to": "cfa4-export"
@@ -16673,6 +16893,11 @@
   {
    "from": "cfa4-gpu/export_renderer.rs",
    "item": "SourceMap",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
+   "item": "assist",
    "to": "cfa4-render"
   },
   {
@@ -17267,6 +17492,11 @@
   },
   {
    "from": "cfa4-project/essential.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/explainer.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

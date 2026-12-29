@@ -772,7 +772,7 @@ fn refuse_incompatible(cmd: &str, r: &Recipe) -> Result<()> {
     }
 }
 
-fn find_recipe<'a>(s: &'a Session, cmd: &str, p: &Value) -> Result<&'a cfa4_recipe::registry::Entry> {
+pub(crate) fn find_recipe<'a>(s: &'a Session, cmd: &str, p: &Value) -> Result<&'a cfa4_recipe::registry::Entry> {
     let id = str_p(p, "recipe").or_else(|| str_p(p, "id")).ok_or_else(|| bad(cmd, "need `recipe` (the recipe id)"))?;
     let e = s.recipes.latest(id).ok_or_else(|| bad(cmd, format!("no recipe `{id}` (load a folder with recipe.loadDir)")))?;
     if !e.meta.approval.usable() {

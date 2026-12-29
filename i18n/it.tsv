@@ -6443,77 +6443,75 @@
 	Spectrogram	Spettrogramma
 	No audio to show	Nessun audio da mostrare
 	Sequence mix	Mix della sequenza
-	Create project	Create project
+	Create project	Crea progetto
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Approva progetto
+	Cancel execution	Annulla esecuzione
+	Kill Switch	Arresto di emergenza
+	No creative project yet.	Nessun progetto creativo per ora.
+	Project id	ID progetto
+	Project id and title are required.	ID e titolo del progetto sono obbligatori.
+	Waiting for approval	In attesa di approvazione
+	Waiting for approval: {ids}	In attesa di approvazione: {ids}
+	Active step: {id}	Passaggio attivo: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · ambiente {runtime}
+	Manual	Manuale
+	Hybrid	Ibrido
+	Proposal	Proposta
+	No canvas yet.	Nessuna tela per ora.
+	New payload	Nuovo contenuto
+	Preview impact	Anteprima impatto
+	Apply to selected object	Applica all’oggetto selezionato
+	Restore version	Ripristina versione
+	Impact preview	Anteprima dell’impatto
+	Impact: {n} objects	Impatto: {n} oggetti
+	{n} canvas objects	{n} oggetti nella tela
+	No skills yet.	Nessuna abilità per ora.
+	Skill id	ID abilità
+	Skill name	Nome abilità
+	Import skill	Importa abilità
+	Review selected	Esamina selezione
+	Make available	Rendi disponibile
+	Skill id and name are required.	ID e nome dell’abilità sono obbligatori.
+	{n} skill versions, {blocked} blocked	{n} versioni di abilità, {blocked} bloccate
+	Model recommendation	Modello consigliato
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 non distribuisce modelli. Ogni download lo avvii tu. Solo tu decidi se accettare la licenza di un modello. Il montaggio manuale continua anche senza modello.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funzione: {function}. Hardware: {hardware}. Origine: {source}. Licenza: {license}.
+	Create Creative Project	Crea progetto creativo
+	List Creative Projects	Elenca progetti creativi
+	Load Creative Project	Carica progetto creativo
+	Creative Project State	Stato del progetto creativo
+	Change Creative Project State	Cambia stato del progetto creativo
+	Approve Creative Project	Approva progetto creativo
+	Creative Project Snapshot	Istantanea del progetto creativo
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Stato del flusso di lavoro creativo
+	Start Creative Execution	Avvia esecuzione creativa
+	Pause Creative Execution	Sospendi esecuzione creativa
+	Resume Creative Execution	Riprendi esecuzione creativa
+	Cancel Creative Execution	Annulla esecuzione creativa
+	Start Creative Step	Avvia passaggio creativo
+	Complete Creative Step	Completa passaggio creativo
+	Creative Kill Switch	Arresto di emergenza creativo
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Elenca proposte creative
+	Approve Creative Proposal	Approva proposta creativa
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Esamina abilità creativa
+	Make Creative Skill Available	Rendi disponibile l’abilità creativa
+	Run Creative Skill	Esegui abilità creativa
+	List Creative Skills	Elenca abilità creative
+	Creative Canvas State	Stato della tela creativa
+	Insert Canvas Object	Inserisci oggetto nella tela
+	Link Canvas Objects	Collega oggetti della tela
+	Preview Canvas Impact	Anteprima impatto sulla tela
+	Apply Canvas Change	Applica modifica alla tela
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Annulla modifica della tela
+	Restore Canvas Version	Ripristina versione della tela
+	Recommend Creative Model	Consiglia modello creativo
 	AI	IA
 	Kind	Tipo
 	Object	Oggetto
@@ -6650,6 +6648,30 @@
 	The driver catalog could not be read.	Impossibile leggere il catalogo dei driver.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Il CompositionMetadataAsset indica il DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 e fornisce una MainSoundConfiguration valida (RDD 52, sezione 8.6, ST 429-16)
 	Cloner…	Clonatore…
+	Aligned	Allineato
+	Clear All Strokes	Cancella tutti i tratti
+	Clone source: {x}, {y}	Origine clone: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+clic sull’immagine per impostare l’origine del clone.
+	Delete Stroke	Elimina tratto
+	Erase	Gomma
+	Flow	Flusso
+	Hardness	Durezza
+	Mirror source	Rifletti origine
+	No clone source: Ctrl+click on the picture.	Nessuna origine clone: Ctrl+clic sull’immagine.
+	Opacity follows pressure	L’opacità segue la pressione
+	Paint on monitor	Dipingi sul monitor
+	Paint this frame only	Dipingi solo su questo fotogramma
+	Sample earlier strokes	Campiona anche i tratti precedenti
+	Show source under the pointer	Mostra l’origine sotto il puntatore
+	Size follows pressure	La dimensione segue la pressione
+	Source frame offset	Scostamento fotogrammi dell’origine
+	Source rotation	Rotazione dell’origine
+	Source scale	Scala dell’origine
+	Spacing	Spaziatura
+	Stroke {n}: {tool}	Tratto {n}: {tool}
+	Strokes	Tratti
+	The source is outside the picture: nothing is painted here.	L’origine è fuori dall’immagine: qui non viene dipinto nulla.
+	Tool	Strumento
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRASCRIZIONE
 	GENERATING	GENERAZIONE
@@ -7090,3 +7112,30 @@
 	Remove the camera profile {name}?	Rimuovere il profilo videocamera {name}?
 	Some values were not applied:	Alcuni valori non sono stati applicati:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Le videocamere e le schede di acquisizione segnalate dal sistema e le schede di memoria delle videocamere collegate. CFA4 qui non registra nulla.
+	Build Explainer Video	Crea video esplicativo
+	Update Explainer Video	Aggiorna video esplicativo
+	Explainer Build	Creazione video esplicativo
+	Explainer Update	Aggiornamento video esplicativo
+	Explainer Script	Copione del video esplicativo
+	Update	Aggiorna
+	Build	Crea
+	Explainer video scenes: {count}	Scene del video esplicativo: {count}
+	Caption styles	Stili dei sottotitoli
+	Line spacing	Interlinea
+	Margin	Margine
+	Outline	Contorno
+	Database setup	Configurazione del database
+	Don't ask again	Non chiedere più
+	Install and set up	Installa e configura
+	Not now	Non ora
+	Set up	Configura
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	La coda delle attività e le funzioni IA richiedono un database PostgreSQL, che non è installato su questo computer. Montaggio, riproduzione e salvataggio funzionano anche senza.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	La coda delle attività e le funzioni IA richiedono il cluster di database di CFA4, che non è ancora configurato per te. Montaggio, riproduzione e salvataggio funzionano anche senza.
+	These commands run as administrator, only after you approve this plan and enter your password:	Questi comandi vengono eseguiti come amministratore, solo dopo che hai approvato questo piano e inserito la password:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	È installato un PostgreSQL precedente alla versione 18. CFA4 non lo modifica né lo aggiorna, quindi la coda delle attività e le funzioni IA restano disattivate. Il montaggio non è interessato.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Questa traccia di sottotitoli è stata modificata da qualcun altro dopo che l'hai caricata. La tua modifica non è stata applicata.
+	Camera control is not available in this package.	Il controllo della videocamera non è disponibile in questo pacchetto.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Impossibile caricare lo studio {name}: {error}
+	Audio Input	Ingresso audio
+	Audio Output	Uscita audio

@@ -244,3 +244,6 @@
 	Save the clip's color effects as a .cube or .clf LUT	Save the clip's colour effects as a .cube or .clf LUT
 	not a per-pixel color effect	not a per-pixel colour effect
 	Three-Way Color Corrector	Three-Way Colour Corrector
+	Camera control is not available in this package.	Camera control is not available in this package.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	The studio {name} could not be loaded: {error}

@@ -70,6 +70,32 @@ fn hald_and_cdl_errors_are_messages() {
 }
 
 #[test]
+fn mutated_hald_pictures_are_errors_not_panics() {
+    let (mut s, _) = demo();
+    let d = dir("mutated-hald");
+    let good = path(&d, "id.png");
+    s.execute("lut.exportHald", json!({"path": good, "level": 2, "bitDepth": 8})).unwrap();
+    let good = std::fs::read(&good).unwrap();
+    assert!(!good.is_empty());
+    let bad = path(&d, "m.png");
+    let mut seed = 0x9E37_79B9u64;
+    for _ in 0..1000 {
+        let mut m = good.clone();
+        for _ in 0..4 {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            let at = (seed as usize) % m.len();
+            m[at] = (seed >> 32) as u8;
+        }
+        m.truncate(((seed >> 16) as usize) % (good.len() + 1));
+        std::fs::write(&bad, &m).unwrap();
+        // either a LUT or a message
+        let _ = super::read_hald(&bad);
+    }
+}
+
+#[test]
 fn cdl_import_is_one_undo_step_and_exports_the_same_values() {
     let (mut s, clip) = demo();
     let d = dir("cdl");
