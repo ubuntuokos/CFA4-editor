@@ -3266,8 +3266,10 @@ dependencies = [
 name = "cfa4-tsnc"
 version = "0.10.0"
 dependencies = [
+ "pollster",
  "proptest",
  "thiserror 2.0.21",
+ "wgpu",
 ]
 
 [[package]]
