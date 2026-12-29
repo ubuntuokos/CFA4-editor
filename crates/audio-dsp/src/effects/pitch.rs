@@ -139,6 +139,8 @@ fn shift_frame(spec: &mut Spectral, st: &mut PvState, sc: &mut Scratch, ratio: f
         let delta = target - p as isize;
         let prev_rot = if (0..bins as isize).contains(&target) { st.rot[target as usize] } else { 0.0 };
         let rot = wrap(prev_rot + (ratio - 1.0) * f * expect);
+        // a NaN or inf input sample must not stay in the accumulated phase for good
+        let rot = if rot.is_finite() { rot } else { 0.0 };
         for k in start..end {
             let t = k as isize + delta;
             if t < 0 || t >= bins as isize {
