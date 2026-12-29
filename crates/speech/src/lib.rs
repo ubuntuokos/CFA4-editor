@@ -145,7 +145,11 @@ pub fn load(models_dir: &std::path::Path, id: &str) -> Result<std::sync::Arc<dyn
     }
     #[cfg(feature = "whisper")]
     {
-        Ok(std::sync::Arc::new(whisper::Whisper::load(&models::model_dir(models_dir, m), m.id)?))
+        let dir = models::model_dir(models_dir, m);
+        let w = whisper::Whisper::load(&dir, m.id)?;
+        #[cfg(feature = "whisper-burn")]
+        w.attach_gpu(&dir);
+        Ok(std::sync::Arc::new(w))
     }
     #[cfg(not(feature = "whisper"))]
     {
