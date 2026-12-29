@@ -140,7 +140,7 @@ impl EncodeConfig {
 const LOG2_MAX_FRAME_NUM: u32 = 8;
 const LOG2_MAX_POC_LSB: u32 = 8;
 /// Initial QP; the rate control moves it from there.
-const INIT_QP: u8 = 26;
+pub(super) const INIT_QP: u8 = 26;
 
 /// The planes of one input picture, padded to the macroblock grid (`width × height` luma samples,
 /// half of each for the two chroma planes).
@@ -170,23 +170,45 @@ pub enum Misc {
     Hrd(ffi::VAEncMiscParameterHRD),
 }
 
+/// The three parameter buffers of a codec's encode job (H.264 here, HEVC in `encode_hevc`).
+pub trait VaCodec {
+    type Seq: Copy;
+    type Pic: Copy;
+    type Slice: Copy;
+    /// Point the picture buffer at the coded buffer and at the reconstruction surface being made.
+    fn target(pic: &mut Self::Pic, coded: ffi::VABufferID, recon: VASurfaceID);
+}
+
+/// The H.264 buffers.
+pub struct H264;
+
+impl VaCodec for H264 {
+    type Seq = ffi::VAEncSequenceParameterBufferH264;
+    type Pic = ffi::VAEncPictureParameterBufferH264;
+    type Slice = ffi::VAEncSliceParameterBufferH264;
+    fn target(pic: &mut Self::Pic, coded: ffi::VABufferID, recon: VASurfaceID) {
+        pic.coded_buf = coded;
+        pic.CurrPic.picture_id = recon;
+    }
+}
+
 /// Everything the driver is given for one picture besides the pixels.
-pub struct Job<'a> {
-    pub seq: &'a ffi::VAEncSequenceParameterBufferH264,
-    pub pic: &'a ffi::VAEncPictureParameterBufferH264,
-    pub slice: &'a ffi::VAEncSliceParameterBufferH264,
+pub struct Job<'a, C: VaCodec = H264> {
+    pub seq: &'a C::Seq,
+    pub pic: &'a C::Pic,
+    pub slice: &'a C::Slice,
     pub misc: &'a [Misc],
     pub packed: &'a [Packed],
 }
 
-/// The hardware an [`H264Encoder`] drives.
-pub trait EncAccel: Send {
+/// The hardware an [`H264Encoder`] (or the HEVC one) drives.
+pub trait EncAccel<C: VaCodec = H264>: Send {
     /// The VA ids of the two reconstruction surfaces (the picture being encoded and its reference
     /// swap between them).
     fn recon_ids(&self) -> [VASurfaceID; 2];
     /// Encode `planes` into reconstruction surface `recon` with `job`; the coded bytes of the
     /// picture (Annex B, the packed headers included) come back.
-    fn encode(&mut self, planes: &Planes<'_>, recon: usize, job: &Job<'_>) -> std::result::Result<Vec<u8>, String>;
+    fn encode(&mut self, planes: &Planes<'_>, recon: usize, job: &Job<'_, C>) -> std::result::Result<Vec<u8>, String>;
 }
 
 /// The reference picture the next P picture predicts from.
@@ -217,7 +239,7 @@ pub struct H264Encoder<A: EncAccel> {
     av: Vec<u8>,
 }
 
-fn pic_id(recon_ids: &[VASurfaceID; 2], recon: usize) -> VASurfaceID {
+pub(super) fn pic_id(recon_ids: &[VASurfaceID; 2], recon: usize) -> VASurfaceID {
     recon_ids.get(recon).copied().unwrap_or(ffi::VA_INVALID_SURFACE)
 }
 
@@ -370,7 +392,7 @@ impl<A: EncAccel> H264Encoder<A> {
         }
         packed.push(self.packed_slice(idr, frame_num, u32::try_from(poc).unwrap_or(0)));
         let misc = misc_params(&self.cfg);
-        let job = Job { seq: &self.seq, pic: &pic, slice: &slice, misc: &misc, packed: &packed };
+        let job: Job<'_, H264> = Job { seq: &*self.seq, pic: &pic, slice: &slice, misc: &misc, packed: &packed };
         let planes = Planes { width: aw, height: ah, y: &self.ay, u: &self.au, v: &self.av };
         let coded = self.accel.encode(&planes, recon, &job)?;
         let (data, key) = annexb_to_avcc(&coded)?;
@@ -548,7 +570,7 @@ fn slice_params(
 
 /// The rate-control buffers: bit rate (CBR: the target; VBR: the target and the ceiling), the
 /// frame rate, and the video buffer (one second at the ceiling, half full to start).
-fn misc_params(cfg: &EncodeConfig) -> [Misc; 3] {
+pub(super) fn misc_params(cfg: &EncodeConfig) -> [Misc; 3] {
     let target = cfg.bitrate_kbps.saturating_mul(1000);
     let ceiling = cfg.max_bitrate_kbps.max(cfg.bitrate_kbps).saturating_mul(1000);
     let (bits_per_second, target_percentage) =
@@ -573,6 +595,24 @@ fn misc_params(cfg: &EncodeConfig) -> [Misc; 3] {
 /// lengths (the parameter sets are in the sample entry). `true` when it is an IDR picture. A
 /// stream without a slice, or a NAL unit the length does not fit, is an error.
 pub fn annexb_to_avcc(data: &[u8]) -> std::result::Result<(Vec<u8>, bool), String> {
+    let mut out = Vec::with_capacity(data.len());
+    let mut key = false;
+    for unit in annexb_units(data)? {
+        let ty = unit[0] & 0x1f;
+        if ty != NAL_SLICE && ty != NAL_IDR {
+            continue;
+        }
+        key |= ty == NAL_IDR;
+        push_length_prefixed(&mut out, unit)?;
+    }
+    if out.is_empty() {
+        return Err("the driver returned no slice".into());
+    }
+    Ok((out, key))
+}
+
+/// The NAL units of an Annex B stream (without start codes and trailing zero bytes), none empty.
+pub(super) fn annexb_units(data: &[u8]) -> std::result::Result<Vec<&[u8]>, String> {
     if data.len() > MAX_CODED_BYTES {
         return Err(format!("the driver returned {} bytes for one picture", data.len()));
     }
@@ -587,28 +627,26 @@ pub fn annexb_to_avcc(data: &[u8]) -> std::result::Result<(Vec<u8>, bool), Strin
             i += 1;
         }
     }
-    let mut out = Vec::with_capacity(data.len());
-    let mut key = false;
+    let mut units = Vec::with_capacity(starts.len());
     for (n, &begin) in starts.iter().enumerate() {
         let mut end = starts.get(n + 1).map_or(data.len(), |&next| next - 3);
         // the zero bytes before the next start code (and the trailing ones) are not part of the unit
         while end > begin && data.get(end - 1) == Some(&0) {
             end -= 1;
         }
-        let Some(unit) = data.get(begin..end).filter(|u| !u.is_empty()) else { continue };
-        let ty = unit[0] & 0x1f;
-        if ty != NAL_SLICE && ty != NAL_IDR {
-            continue;
+        if let Some(unit) = data.get(begin..end).filter(|u| !u.is_empty()) {
+            units.push(unit);
         }
-        key |= ty == NAL_IDR;
-        let len = u32::try_from(unit.len()).map_err(|_| "a NAL unit longer than 4 GiB".to_string())?;
-        out.extend_from_slice(&len.to_be_bytes());
-        out.extend_from_slice(unit);
     }
-    if out.is_empty() {
-        return Err("the driver returned no slice".into());
-    }
-    Ok((out, key))
+    Ok(units)
+}
+
+/// `unit` with its 4-byte big-endian length in front, appended to `out`.
+pub(super) fn push_length_prefixed(out: &mut Vec<u8>, unit: &[u8]) -> std::result::Result<(), String> {
+    let len = u32::try_from(unit.len()).map_err(|_| "a NAL unit longer than 4 GiB".to_string())?;
+    out.extend_from_slice(&len.to_be_bytes());
+    out.extend_from_slice(unit);
+    Ok(())
 }
 
 #[cfg(test)]

@@ -141,3 +141,32 @@ def test_the_score_is_written_as_a_pdf(tmp_path: Any) -> None:
     assert data.startswith(b"%PDF") and data.count(b"/Type /Page\n") > 1
     assert not write_pdf(str(tmp_path / "missing" / "score.pdf"), SCORE)
     assert [p.name for p in tmp_path.iterdir()] == ["score.pdf"]
+
+
+def test_hit_points_are_set_at_the_playhead() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    from cfa4_qt.panels.score import ScorePanel
+
+    app = QApplication.instance() or QApplication([])
+    engine = _Engine()
+    hit = {"id": "hit-1", "video": 4 * QUARTER, "bar": 2, "beat": 1}
+    engine.score = {**SCORE, "tempo_map": {**SCORE["tempo_map"], "hit_points": [hit]}}  # type: ignore[dict-item]
+    panel = ScorePanel(engine)  # type: ignore[arg-type]
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.playhead = lambda: 8 * QUARTER
+    panel.show()
+    panel.set_sequence(SEQUENCE)
+    assert panel.hits.currentText() == "Bar 2, beat 1: 2.000 s" and not panel.hit_align.isEnabled()
+    panel.bar.setValue(3)
+    panel.hit_add.click()
+    panel.hit_move.click()
+    panel.hit_remove.click()
+    assert sent == [
+        ("score.hitPoint.add", {"id": "hit-2", "video": 8 * QUARTER, "bar": 3, "beat": 1}),
+        ("score.hitPoint.move", {"id": "hit-1", "video": 8 * QUARTER}),
+        ("score.hitPoint.remove", {"id": "hit-1"}),
+    ]
+    panel.close()
+    app.processEvents()

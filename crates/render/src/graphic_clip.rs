@@ -211,7 +211,7 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
         },
         LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
         // a group has no box of its own: a point at its anchor
-        LayerContent::Group(_) | LayerContent::Camera(_) => [0.0; 4],
+        LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => [0.0; 4],
     }
 }
 
@@ -449,7 +449,7 @@ fn raster_layer_core(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Opt
             }
             Some((pic, r, shown, md.corner_radius))
         }
-        (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) => return None,
+        (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) | (LayerContent::Ink(_), _) => return None,
         _ => None,
     };
     let s = xform_scale(m).max(1e-6);
@@ -463,7 +463,7 @@ fn raster_layer_core(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Opt
             }
             Some(l)
         }
-        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => None,
+        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => None,
     };
     let frame = match (&spec.content, &text) {
         (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),

@@ -19,6 +19,7 @@ pub mod external;
 pub mod find;
 pub mod graphic;
 pub mod graphic_design;
+pub mod graphic_ink;
 pub mod gtemplate;
 pub mod keyframe;
 pub mod legacy;

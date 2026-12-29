@@ -29,6 +29,8 @@ pub const GROUP_LAYER: &str = "graphic_group";
 /// The graphic's 2.5D camera (F10-C19d): layers at a Depth are seen through it in perspective.
 /// It draws nothing itself; the first visible one is used.
 pub const CAMERA_LAYER: &str = "graphic_camera";
+/// A layer of pen strokes (CFA4-DIGITAL-DRAWING-001 D4): non-destructive, kept as plain data in the layer.
+pub const INK_LAYER: &str = "graphic_ink";
 
 pub const ALIGN_OPTS: &[&str] = &["Left", "Center", "Right", "Justify"];
 pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
@@ -52,7 +54,7 @@ pub const REVEAL_OPTS: &[&str] = &["None", "Left to Right", "Right to Left", "To
 
 /// Whether an effect instance is a graphic layer.
 pub fn is_layer_id(id: &str) -> bool {
-    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER || id == GROUP_LAYER || id == CAMERA_LAYER
+    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER || id == GROUP_LAYER || id == CAMERA_LAYER || id == INK_LAYER
 }
 
 /// The uid of the group layer `e` belongs to (0 = none). A group is never in a group.
@@ -293,6 +295,7 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 chc("route", "Route", LINE_ROUTE_OPTS, 0, S),
             ],
         ),
+        layer_def(INK_LAYER, "Ink", vec![tx("name", "Layer Name", "", false, "")]),
         layer_def(
             MEDIA_LAYER,
             "Media",
@@ -509,6 +512,14 @@ pub enum LayerContent {
     Group(GroupProps),
     /// The camera (F10-C19d): nothing to draw.
     Camera(CameraProps),
+    /// Pen strokes (CFA4-DIGITAL-DRAWING-001 D4); drawn from D5.
+    Ink(InkProps),
+}
+
+/// The strokes of an Ink layer (the layer's own data, not a parameter).
+#[derive(Clone, Debug, PartialEq)]
+pub struct InkProps {
+    pub strokes: Vec<crate::graphic_ink::InkStroke>,
 }
 
 /// The graphic's camera (F10-C19d). Its Position (the point it looks at, shown at the frame's
@@ -713,6 +724,7 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
             stagger: Tick::from_seconds_f64(f64::from(ff(e, "stagger", t)).clamp(0.0, 600.0)),
             order: ch(e, "stagger_order", t).min(3),
         }),
+        INK_LAYER => LayerContent::Ink(InkProps { strokes: e.layer.as_ref().map(|x| x.ink.clone()).unwrap_or_default() }),
         CAMERA_LAYER => LayerContent::Camera(CameraProps { z: f64::from(ff(e, "cam_z", t)), distance: f64::from(ff(e, "persp_distance", t)) }),
         _ => return None,
     };
@@ -881,6 +893,11 @@ pub fn new_camera_layer(center: Vec2) -> EffectInstance {
     e
 }
 
+/// A new, empty Ink layer (CFA4-DIGITAL-DRAWING-001 D4): it changes nothing until it holds strokes.
+pub fn new_ink_layer() -> EffectInstance {
+    layer_instance(INK_LAYER)
+}
+
 /// A new media layer showing project `item` in a `size` box at `position` (graphic canvas
 /// pixels) (F10-C19b).
 pub fn new_media_layer(item: crate::ItemId, position: Vec2, size: Vec2) -> EffectInstance {
@@ -907,6 +924,8 @@ pub fn layer_display_name(e: &EffectInstance, index: usize) -> String {
         format!("Group {:02}", index + 1)
     } else if e.effect == CAMERA_LAYER {
         "Camera".into()
+    } else if e.effect == INK_LAYER {
+        format!("Ink {:02}", index + 1)
     } else {
         format!("Shape {:02}", index + 1)
     }

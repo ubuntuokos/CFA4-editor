@@ -7275,6 +7275,13 @@ export.summary	Low	nízká
 	Instrument files	Soubory nástrojů
 	PDF saved: {path}	PDF uloženo: {path}
 	Could not write the PDF file.	Soubor PDF se nepodařilo zapsat.
+	Bar number	Číslo taktu
+	Beat number	Číslo doby
+	Add at Playhead	Přidat na přehrávací hlavě
+	Move to Playhead	Přesunout na přehrávací hlavu
+	Remove Hit Point	Odebrat synchronizační bod
+	Align Tempo	Zarovnat tempo
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, doba {beat}: {seconds} s
 	Explainers	Vysvětlující
 	Explainer – Process	Vysvětlení – postup
 	Explainer – Comparison	Vysvětlení – srovnání
@@ -7333,3 +7340,9 @@ export.summary	Low	nízká
 	Set Spatial Overlay	Nastavit prostorovou vrstvu
 	Add Zone	Přidat zónu
 	Change Zone	Změnit zónu
+	DVD titles	Tituly DVD
+	Tick the sequences to write as further titles of the DVD	Zaškrtněte sekvence, které se mají zapsat jako další tituly DVD
+	HDR Vivid Analysis…	Analýza HDR Vivid…
+	HDR Vivid Analysis	Analýza HDR Vivid
+	Sidecar file:	Doprovodný soubor:
+	Frames to average:	Počet průměrovaných snímků:

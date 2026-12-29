@@ -7278,6 +7278,13 @@ export.summary	Low	žema
 	Instrument files	Instrumentų failai
 	PDF saved: {path}	PDF įrašytas: {path}
 	Could not write the PDF file.	Nepavyko įrašyti PDF failo.
+	Bar number	Takto numeris
+	Beat number	Dūžio numeris
+	Add at Playhead	Pridėti ties atkūrimo žymekliu
+	Move to Playhead	Perkelti ties atkūrimo žymekliu
+	Remove Hit Point	Pašalinti sinchronizacijos tašką
+	Align Tempo	Sulygiuoti tempą
+	Bar {bar}, beat {beat}: {seconds} s	{bar} taktas, {beat} dūžis: {seconds} s
 	Explainers	Aiškinamieji
 	Explainer – Process	Paaiškinimas – procesas
 	Explainer – Comparison	Paaiškinimas – palyginimas
@@ -7336,3 +7343,9 @@ export.summary	Low	žema
 	Set Spatial Overlay	Nustatyti erdvinę perdangą
 	Add Zone	Pridėti zoną
 	Change Zone	Keisti zoną
+	DVD titles	DVD pavadinimai
+	Tick the sequences to write as further titles of the DVD	Pažymėkite sekas, kurios bus įrašytos kaip papildomi DVD pavadinimai
+	HDR Vivid Analysis…	HDR Vivid analizė…
+	HDR Vivid Analysis	HDR Vivid analizė
+	Sidecar file:	Palydimasis failas:
+	Frames to average:	Vidurkinami kadrai:

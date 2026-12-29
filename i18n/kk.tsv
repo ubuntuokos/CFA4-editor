@@ -7277,6 +7277,13 @@ export.summary	Low	төмен
 	Instrument files	Аспап файлдары
 	PDF saved: {path}	PDF сақталды: {path}
 	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.
+	Bar number	Такт нөмірі
+	Beat number	Соғу нөмірі
+	Add at Playhead	Ойнату басы тұсына қосу
+	Move to Playhead	Ойнату басына жылжыту
+	Remove Hit Point	Синхрондау нүктесін жою
+	Align Tempo	Қарқынды туралау
+	Bar {bar}, beat {beat}: {seconds} s	{bar}-такт, {beat}-соғу: {seconds} с
 	Explainers	Түсіндірме
 	Explainer – Process	Түсіндірме – үдеріс
 	Explainer – Comparison	Түсіндірме – салыстыру
@@ -7335,3 +7342,9 @@ export.summary	Low	төмен
 	Set Spatial Overlay	Кеңістіктік қабатты орнату
 	Add Zone	Аймақ қосу
 	Change Zone	Аймақты өзгерту
+	DVD titles	DVD атаулары
+	Tick the sequences to write as further titles of the DVD	DVD-дің қосымша атаулары ретінде жазылатын тізбектерді белгілеңіз
+	HDR Vivid Analysis…	HDR Vivid талдауы…
+	HDR Vivid Analysis	HDR Vivid талдауы
+	Sidecar file:	Қосымша файл:
+	Frames to average:	Орташаланатын кадрлар:

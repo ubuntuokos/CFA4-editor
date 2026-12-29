@@ -7275,6 +7275,13 @@ export.summary	Low	низак
 	Instrument files	Датотеке инструмената
 	PDF saved: {path}	PDF је сачуван: {path}
 	Could not write the PDF file.	PDF датотека није могла да се упише.
+	Bar number	Број такта
+	Beat number	Број добе
+	Add at Playhead	Додај код главе за репродукцију
+	Move to Playhead	Премести до главе за репродукцију
+	Remove Hit Point	Уклони тачку синхронизације
+	Align Tempo	Поравнај темпо
+	Bar {bar}, beat {beat}: {seconds} s	Такт {bar}, доба {beat}: {seconds} s
 	Explainers	Објашњења
 	Explainer – Process	Објашњење – поступак
 	Explainer – Comparison	Објашњење – поређење
@@ -7333,3 +7340,9 @@ export.summary	Low	низак
 	Set Spatial Overlay	Подеси просторни слој
 	Add Zone	Додај зону
 	Change Zone	Промени зону
+	DVD titles	DVD наслови
+	Tick the sequences to write as further titles of the DVD	Означите секвенце које ће се уписати као додатни наслови DVD-а
+	HDR Vivid Analysis…	HDR Vivid анализа…
+	HDR Vivid Analysis	HDR Vivid анализа
+	Sidecar file:	Помоћна датотека:
+	Frames to average:	Број кадрова за усредњавање:

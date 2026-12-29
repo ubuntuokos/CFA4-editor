@@ -7,6 +7,7 @@ from typing import Any
 
 # 254 016 000 000 ticks per second: one quarter note lasts 254 016 x (microseconds per quarter)
 TICKS_PER_MICROSECOND = 254_016
+TICKS_PER_SECOND = TICKS_PER_MICROSECOND * 1_000_000
 DEFAULT_US = 500_000
 
 

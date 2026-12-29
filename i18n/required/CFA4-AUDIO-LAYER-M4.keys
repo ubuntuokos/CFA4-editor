@@ -21,3 +21,10 @@ Export PDF…
 Instrument files
 PDF saved: {path}
 Could not write the PDF file.
+Bar number
+Beat number
+Add at Playhead
+Move to Playhead
+Remove Hit Point
+Align Tempo
+Bar {bar}, beat {beat}: {seconds} s

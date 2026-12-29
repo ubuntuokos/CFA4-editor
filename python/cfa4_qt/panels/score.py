@@ -4,6 +4,7 @@ Piano Roll or as sheet music and imports or exports MIDI and MusicXML files."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +28,7 @@ from ..design import scale
 from ..engine import EngineClient
 from ..i18n import fmt, tr
 from .score_pdf import write_pdf
-from .score_time import DEFAULT_US, tempo_segments, ticks
+from .score_time import DEFAULT_US, TICKS_PER_SECOND, tempo_segments, ticks
 from .score_views import PianoRoll, StaffView
 
 GRIDS = (4, 8, 16, 32)  # note values
@@ -42,6 +43,7 @@ class ScorePanel(QWidget):
         self.engine = engine
         self.sequence: dict[str, Any] | None = None
         self.score: dict[str, Any] | None = None
+        self.playhead: Callable[[], int] = lambda: 0  # the sequence playhead, in ticks
 
         self.empty = QLabel(tr("This sequence has no score."), self)
         self.empty.setObjectName("score.empty")
@@ -86,6 +88,23 @@ class ScorePanel(QWidget):
         self.quantize_button = self._button("score.quantize", tr("Quantize"), self._quantize)
         self.up_button = self._button("score.transposeUp", tr("Transpose Up"), lambda: self._transpose(1))
         self.down_button = self._button("score.transposeDown", tr("Transpose Down"), lambda: self._transpose(-1))
+
+        self.hits = QComboBox(self)
+        self.hits.setObjectName("score.hitPoints")
+        self.bar = QSpinBox(self)
+        self.bar.setObjectName("score.hitPoint.bar")
+        self.bar.setRange(1, 9999)
+        self.bar.setToolTip(tr("Bar number"))
+        self.beat = QSpinBox(self)
+        self.beat.setObjectName("score.hitPoint.beat")
+        self.beat.setRange(1, 32)
+        self.beat.setToolTip(tr("Beat number"))
+        self.hit_add = self._button("score.hitPoint.add", tr("Add at Playhead"), self._add_hit)
+        self.hit_move = self._button("score.hitPoint.move", tr("Move to Playhead"), self._move_hit)
+        self.hit_remove = self._button("score.hitPoint.remove", tr("Remove Hit Point"), self._remove_hit)
+        self.hit_align = self._button(
+            "score.hitPoint.align", tr("Align Tempo"), lambda: self.command.emit("score.hitPoint.align", {})
+        )
 
         self.roll = PianoRoll()
         self.roll.add_note.connect(
@@ -137,6 +156,16 @@ class ScorePanel(QWidget):
         edit_row.addWidget(self.up_button)
         edit_row.addWidget(self.down_button)
         edit_row.addStretch(1)
+        hit_row = QHBoxLayout()
+        hit_row.addWidget(self.hits, 1)
+        hit_row.addWidget(self.hit_move)
+        hit_row.addWidget(self.hit_remove)
+        hit_row.addWidget(self.hit_align)
+        new_hit_row = QHBoxLayout()
+        new_hit_row.addWidget(self.bar)
+        new_hit_row.addWidget(self.beat)
+        new_hit_row.addWidget(self.hit_add)
+        new_hit_row.addStretch(1)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         layout.addLayout(files)
@@ -144,6 +173,8 @@ class ScorePanel(QWidget):
         layout.addLayout(track_row)
         layout.addLayout(edit_row)
         layout.addWidget(self.views, 1)
+        layout.addLayout(hit_row)
+        layout.addLayout(new_hit_row)
         layout.addLayout(output_row)
         layout.addWidget(self.status)
         self.set_score(None)
@@ -201,6 +232,7 @@ class ScorePanel(QWidget):
         self.tempo.setValue(60_000_000 / (segments[0][2] / 254_016 if score else DEFAULT_US))
         self.tempo.blockSignals(False)
         self.empty.setVisible(score is None)
+        self._show_hits()
         self._show_track()
         have = score is not None
         self.new_button.setEnabled(self.sequence is not None and not have)
@@ -209,6 +241,37 @@ class ScorePanel(QWidget):
             widget.setEnabled(have)
         for button in (self.remove_track_button, self.up_button, self.down_button):
             button.setEnabled(bool(tracks))
+
+    def _hit_points(self) -> list[dict[str, Any]]:
+        points = ((self.score or {}).get("tempo_map") or {}).get("hit_points") or []
+        return sorted(points, key=lambda h: int(h.get("video") or 0))
+
+    def _show_hits(self) -> None:
+        current = self.hits.currentData()
+        points = self._hit_points()
+        self.hits.clear()
+        for hit in points:
+            seconds = f"{int(hit.get('video') or 0) / TICKS_PER_SECOND:.3f}"
+            label = fmt("Bar {bar}, beat {beat}: {seconds} s", bar=hit.get("bar"), beat=hit.get("beat"), seconds=seconds)
+            self.hits.addItem(label, hit.get("id"))
+        self.hits.setCurrentIndex(max(self.hits.findData(current), 0 if points else -1))
+        for widget in (self.bar, self.beat, self.hit_add):
+            widget.setEnabled(self.score is not None)
+        self.hit_move.setEnabled(bool(points))
+        self.hit_remove.setEnabled(bool(points))
+        self.hit_align.setEnabled(len(points) > 1)
+
+    def _add_hit(self) -> None:
+        used = {h.get("id") for h in self._hit_points()}
+        number = next(n for n in range(1, len(used) + 2) if f"hit-{n}" not in used)
+        params = {"id": f"hit-{number}", "video": self.playhead(), "bar": self.bar.value(), "beat": self.beat.value()}
+        self.command.emit("score.hitPoint.add", params)
+
+    def _move_hit(self) -> None:
+        self.command.emit("score.hitPoint.move", {"id": self.hits.currentData(), "video": self.playhead()})
+
+    def _remove_hit(self) -> None:
+        self.command.emit("score.hitPoint.remove", {"id": self.hits.currentData()})
 
     def track(self) -> int:
         return self.tracks.currentIndex()

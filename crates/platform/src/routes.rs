@@ -63,6 +63,7 @@ struct Vaapi {
     id: BackendId,
     decode: Probe,
     encode: Probe,
+    encode_hevc: Probe,
 }
 
 impl Backend for Vaapi {
@@ -77,13 +78,10 @@ impl Backend for Vaapi {
     fn accepts(&self, task: &Task, device: &Device) -> Result<(), String> {
         match task.family {
             Family::CodecEncode => {
-                if task.id.as_str() == ENCODE_HEVC_TASK {
-                    return Err("VA-API HEVC encoding is not written yet (H.264 only)".into());
-                }
                 if !device.has_vaapi_driver() {
                     return Err("this GPU has no VA-API driver (NVIDIA's proprietary driver encodes through NVENC)".into());
                 }
-                (self.encode)().map(|_| ())
+                if task.id.as_str() == ENCODE_HEVC_TASK { (self.encode_hevc)().map(|_| ()) } else { (self.encode)().map(|_| ()) }
             }
             _ => (self.decode)().map(|_| ()),
         }
@@ -118,6 +116,8 @@ pub struct Probes {
     /// Whether VA-API encodes H.264 here (the display works and a profile has an encode entry
     /// point with the rate control and packed headers CFA4 uses).
     pub vaapi_encode: Probe,
+    /// The same for HEVC Main (the `video.encode.hevc` route).
+    pub vaapi_encode_hevc: Probe,
 }
 
 /// NVDEC needs NVIDIA's proprietary driver.
@@ -224,7 +224,7 @@ pub fn route_with(table: Table, inventory: Inventory, probes: Probes, mut prefs:
     // VA-API decodes, and encodes H.264 (ADR 0004 phase 3, experimental). One backend id names
     // both, so one backend serves the two families. Whether an export encodes in hardware at all
     // stays the per-export Hardware encoding setting.
-    router.register(Arc::new(Vaapi { id: id("vaapi")?, decode: probes.vaapi, encode: probes.vaapi_encode }));
+    router.register(Arc::new(Vaapi { id: id("vaapi")?, decode: probes.vaapi, encode: probes.vaapi_encode, encode_hevc: probes.vaapi_encode_hevc }));
     // NVENC is asked at export time (a session per export); whether an NVIDIA GPU on the
     // proprietary driver is here is all the route needs
     router.register(Arc::new(Hardware { id: id("nvenc")?, family: Family::CodecEncode, select: nvidia_proprietary, probe: Box::new(|| Ok("NVENC".into())) }));
@@ -301,6 +301,10 @@ fn real_probes() -> Probes {
             (*crate::vaapi::va::probe()).clone()?;
             crate::vaapi::export::probe_encode()
         }),
+        vaapi_encode_hevc: Box::new(|| {
+            (*crate::vaapi::va::probe()).clone()?;
+            crate::vaapi::export::probe_encode_hevc()
+        }),
     }
 }
 
@@ -370,6 +374,15 @@ pub fn vaapi_encode_allowed() -> Result<(), String> {
         None => Ok(()),
         Some(r) if r.encoder() == "vaapi" => Ok(()),
         Some(r) => Err(format!("the compute router chose {} for H.264 encoding (VA-API: {})", r.encoder(), r.encode.why_not("vaapi"))),
+    }
+}
+
+/// Whether the router lets the VA-API HEVC export encoder act (`Err` says why not).
+pub fn vaapi_hevc_allowed() -> Result<(), String> {
+    match current() {
+        None => Ok(()),
+        Some(r) if r.hevc_encoder() == "vaapi" => Ok(()),
+        Some(r) => Err(format!("the compute router chose {} for H.265 encoding (VA-API: {})", r.hevc_encoder(), r.encode_hevc.why_not("vaapi"))),
     }
 }
 
@@ -451,6 +464,7 @@ mod tests {
                 vaapi.map(str::to_string).map_err(str::to_string)
             }),
             vaapi_encode: Box::new(move || vaapi.map(str::to_string).map_err(str::to_string)),
+            vaapi_encode_hevc: Box::new(move || vaapi.map(str::to_string).map_err(str::to_string)),
         }
     }
 
@@ -496,13 +510,14 @@ mod tests {
             assert_eq!((r.encoder(), r.encode.device()), ("vaapi", "gpu:renderd128"), "{driver}: the vendor-neutral hardware encoder");
             assert_eq!(chain(&r.encode.chain), vec!["vaapi", "software"], "{driver}");
             assert_eq!(r.encode.chain.declined[0].reason, Reason::NoDevice, "{driver}: NVENC needs the proprietary driver");
-            assert_eq!(r.hevc_encoder(), "software", "{driver}: VA-API HEVC encoding follows in R2.5");
+            assert_eq!(r.hevc_encoder(), "vaapi", "{driver}: HEVC Main on VA-API too");
         }
         // the driver can decode but not encode: the CPU encodes, and the route says why
         let probes = Probes {
             nvdec: Box::new(|| Err("no libnvcuvid".into())),
             vaapi: Box::new(|| Ok("VA-API".into())),
             vaapi_encode: Box::new(|| Err("no encode entry point".into())),
+            vaapi_encode_hevc: Box::new(|| Err("no HEVC encode entry point".into())),
         };
         let r = route(Table::builtin().unwrap(), Inventory::new([gpu("renderd128", Vendor::Nvidia, "nouveau")]), probes).unwrap();
         assert_eq!((r.decoder(), r.encoder()), ("vaapi", "software"));
@@ -548,7 +563,7 @@ mod tests {
         let r = route(Table::builtin().unwrap().merged(user), inv, probes(Ok("NVDEC"), Ok("VA-API"), Arc::new(AtomicUsize::new(0)))).unwrap();
         assert_eq!((r.encoder(), r.hevc_encoder()), ("software", "nvenc"), "an H.264 override leaves H.265 alone");
         let (r, _) = routes(Inventory::new([gpu("renderd128", Vendor::Amd, "amdgpu")]), Ok("NVDEC"), Ok("VA-API"));
-        assert_eq!(r.hevc_encoder(), "software", "no hardware HEVC encoder on AMD yet: the format is not offered");
+        assert_eq!(r.hevc_encoder(), "vaapi", "AMD and Intel encode H.265 on VA-API");
     }
 
     #[test]

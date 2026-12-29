@@ -1306,7 +1306,9 @@ name = "cfa4-ai-runtime"
 version = "0.10.0"
 dependencies = [
  "cfa4-route",
+ "pollster",
  "thiserror 2.0.21",
+ "wgpu",
 ]
 
 [[package]]
@@ -1661,14 +1663,17 @@ dependencies = [
  "cfa4-project",
  "cfa4-qc",
  "cfa4-render",
+ "cfa4-render-slices",
  "cfa4-route",
  "cfa4-sandbox",
  "cfa4-scopes",
+ "cfa4-st2110",
  "cfa4-store",
  "cfa4-surface",
  "cfa4-surface-adapters",
  "cfa4-surface-catalog",
  "cfa4-surface-model",
+ "cfa4-tasks",
  "cfa4-tcsync",
  "cfa4-tcsync-io",
  "cfa4-testkit",
@@ -2073,6 +2078,7 @@ dependencies = [
  "cfa4-spatial",
  "cfa4-spatial-model",
  "cfa4-speech",
+ "cfa4-st2110",
  "cfa4-style",
  "cfa4-surface-model",
  "cfa4-tasks",
@@ -3366,7 +3372,6 @@ dependencies = [
  "cfa4-route",
  "cfa4-time",
  "cfa4-tts",
- "pollster",
  "rayon",
  "safetensors 0.6.2",
  "serde",
@@ -3375,7 +3380,6 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "tract-onnx",
- "wgpu",
 ]
 
 [[package]]
@@ -3737,12 +3741,10 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-route",
  "cfa4-tts-text",
- "pollster",
  "serde",
  "serde_json",
  "sha2",
  "thiserror 2.0.21",
- "wgpu",
  "zip",
 ]
 

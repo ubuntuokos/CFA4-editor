@@ -44,6 +44,7 @@ mod media_ops;
 mod mi_bench;
 mod probe;
 mod qc;
+mod render_worker;
 mod serve;
 mod serve_feedback;
 mod serve_graphics;
@@ -230,6 +231,9 @@ SUBCOMMANDS
                                 profile (strict: it does not start without it), then answers
                                 JSON-line tool calls on stdin/stdout; queries run, a writing
                                 command comes back as a proposal and never runs here
+  render-worker --project p --format f | --preset name [--settings json]
+                                worker of a sliced render (KDN-14): render-contracts handshake and
+                                slice jobs (time ranges in ticks) as JSON lines on stdin and stdout
   serve [--autosave]            headless engine server for the CFA4 Qt 6 GUI: JSON lines on
                                 stdin/stdout with binary frames (docs/qt-gui.md); --autosave
                                 starts auto-save and the crash-recovery journal in the data dir
@@ -1050,6 +1054,12 @@ async fn cli() {
                 diag(format_args!("cfa4-cli agent-host: {e}"));
                 std::process::exit(1);
             }
+        }
+        "render-worker" => {
+            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--preset", "--format", "--settings"]) {
+                usage(format!("unknown render-worker option `{opt}`"));
+            }
+            std::process::exit(render_worker::run(&a));
         }
         "serve" => {
             if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--autosave", "--no-db", "--confine"]) {
