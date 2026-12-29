@@ -16,7 +16,7 @@ A skill nem telepíti és nem futtatja a célkódot, nem írja át a célkönyvt
 - SkillSpector 2.13.2, rögzített Python-csomagverzió.
 - Claude Code projekt-skill útvonala: `.claude/skills/cfa4-skill-review/SKILL.md`.
 
-A SkillSpector nem CFA4 futásidejű vagy kiadási függőség. Nincs telepítve rendszer-Pythonba, nem kerül a CFA4 .deb/Flatpak/AppImage/tar csomagokba, és nem változtatja meg a CFA4 vagy az upstream szülőprojekt telepítéseit.
+A SkillSpector nem CFA4 futásidejű vagy kiadási függőség. Nincs telepítve rendszer-Pythonba, nem kerül a CFA4 .deb/tar csomagokba, és nem változtatja meg a CFA4 vagy az upstream szülőprojekt telepítéseit.
 
 ## Kifejezett telepítés
 

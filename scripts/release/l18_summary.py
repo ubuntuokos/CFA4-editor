@@ -20,8 +20,6 @@ from pathlib import Path
 
 FORMATS = {
     "deb": ".deb",
-    "AppImage": ".AppImage",
-    "Flatpak": ".flatpak",
     "tar.gz": "-x86_64.tar.gz",
 }
 PROVEN = "PROVEN"
