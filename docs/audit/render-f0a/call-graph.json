@@ -8428,6 +8428,34 @@
    "class": "other",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "open_line.rs",
+   "name": "OpenLines"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "open_line.rs",
+   "name": "OpenStroke"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "open_line.rs",
+   "name": "StrokePoint"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "open_line.rs",
+   "name": "Wobble"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "plan.rs",
    "name": "LayerFx"
   },
