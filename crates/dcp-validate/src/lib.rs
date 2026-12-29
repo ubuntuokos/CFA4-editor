@@ -20,6 +20,7 @@ mod aux;
 mod codestream;
 mod delivery;
 mod integrity;
+mod kdm;
 mod language;
 mod media;
 mod naming;

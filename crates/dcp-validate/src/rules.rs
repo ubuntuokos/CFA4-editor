@@ -61,6 +61,10 @@ pub const RDD52_MCA: &str = "DCP.RDD52.011";
 pub const DELIVERY_INTEROP_SUBTITLES: &str = "DCP.DELIV.001";
 pub const RDD52_METADATA_FIELDS: &str = "DCP.RDD52.012";
 pub const RDD52_AREAS: &str = "DCP.RDD52.013";
+pub const KDM_TYPE: &str = cfa4_dcp::kdm_check::KDM_TYPE;
+pub const KDM_FM: &str = cfa4_dcp::kdm_check::KDM_FM;
+pub const KDM_CA: &str = cfa4_dcp::kdm_check::KDM_CA;
+pub const KDM_PAYLOAD: &str = cfa4_dcp::kdm_check::KDM_PAYLOAD;
 /// A message of a reference engine (dcp_inspect) that no catalogue rule covers. It is in no
 /// profile; a backend that reports it as `Fail` fails the package.
 pub const REF_ENGINE: &str = "DCP.REF.001";
@@ -137,6 +141,10 @@ pub const RULES: &[Rule] = &[
         "An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)",
         "ISDCF-07",
     ),
+    r(KDM_TYPE, "The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)", "ISDCF-08"),
+    r(KDM_FM, "The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)", "ISDCF-08"),
+    r(KDM_CA, "The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)", "ISDCF-08"),
+    r(KDM_PAYLOAD, "A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)", "ISDCF-08"),
     r(
         RDD52_MCA,
         "Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)",

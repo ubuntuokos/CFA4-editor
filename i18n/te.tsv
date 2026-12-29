@@ -7069,3 +7069,7 @@ export.summary	Low	తక్కువ
 	The studio {name} could not be loaded: {error}	{name} స్టూడియోను లోడ్ చేయడం సాధ్యం కాలేదు: {error}
 	Audio Input	ఆడియో ఇన్పుట్
 	Audio Output	ఆడియో అవుట్పుట్
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	ప్యాకేజీలోని KDM యొక్క కీ రకాలు నాలుగు అక్షరాల కోడ్‌లు, మరియు MDMK అది రక్షించే కీని పేర్కొంటుంది (SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	KDM యొక్క ఫోరెన్సిక్ మార్కింగ్ ఫ్లాగ్‌లు ప్రత్యేకమైనవి, తెలిసినవి మరియు KDM లోని కీకి సరిపోతాయి (SMPTE ST 430-1, ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	KDM యొక్క ContentAuthenticator దాని కంపోజిషన్ ప్లేలిస్ట్ సంతకందారు గొలుసులోని ఒక ధృవపత్రాన్ని పేర్కొంటుంది (SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	ప్యాకేజీలోని KDM ప్రతి గుప్తీకరించిన కీకి డైజెస్ట్ పద్ధతిగా SHA-1 ను పేర్కొంటుంది (SMPTE ST 430-3)

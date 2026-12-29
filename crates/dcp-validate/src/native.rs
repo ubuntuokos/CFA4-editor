@@ -57,6 +57,10 @@ const IMPLEMENTED: &[&str] = &[
     RDD52_METADATA_FIELDS,
     RDD52_AREAS,
     DELIVERY_INTEROP_SUBTITLES,
+    KDM_CA,
+    KDM_FM,
+    KDM_PAYLOAD,
+    KDM_TYPE,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -214,6 +218,10 @@ impl Run<'_> {
             RDD52_METADATA_FIELDS,
             RDD52_AREAS,
             DELIVERY_INTEROP_SUBTITLES,
+            KDM_TYPE,
+            KDM_FM,
+            KDM_CA,
+            KDM_PAYLOAD,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -288,6 +296,7 @@ impl Run<'_> {
         if self.control.is_cancelled() {
             return;
         }
+        self.kdms(&files, &cpls);
         self.media(&files, &cpls);
         if self.control.is_cancelled() {
             return;
@@ -437,6 +446,20 @@ impl Run<'_> {
         self.findings.extend(findings);
         self.passed.insert(rule, passed);
         self.done.insert(rule);
+    }
+
+    /// ISDCF-08: the KDMs lying in the package folder.
+    fn kdms(&mut self, files: &Files, cpls: &[(String, Composition)]) {
+        let rules = [KDM_TYPE, KDM_FM, KDM_CA, KDM_PAYLOAD];
+        if !rules.iter().any(|r| self.request.profile.contains(r)) {
+            return;
+        }
+        let out = crate::kdm::check(&self.root, files, cpls, self.request.limits.document);
+        for (rule, r) in out {
+            if self.request.profile.contains(rule) {
+                self.rule(rule, r);
+            }
+        }
     }
 
     /// DCP-10: the signatures of the CPLs and PKLs and their certificate chains.

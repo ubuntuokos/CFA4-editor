@@ -7134,3 +7134,7 @@
 	The studio {name} could not be loaded: {error}	Não foi possível carregar o estúdio {name}: {error}
 	Audio Input	Entrada de áudio
 	Audio Output	Saída de áudio
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	Os tipos de chave de um KDM do pacote são códigos de quatro letras e uma MDMK nomeia a chave que protege (SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	Os sinalizadores de marcação forense de um KDM são únicos, conhecidos e correspondem a uma chave do KDM (SMPTE ST 430-1, ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	O ContentAuthenticator de um KDM nomeia um certificado da cadeia de assinatura de sua lista de reprodução de composição (SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	Um KDM do pacote indica SHA-1 como método de resumo de cada chave cifrada (SMPTE ST 430-3)

@@ -7133,3 +7133,7 @@
 	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}
 	Audio Input	オーディオ入力
 	Audio Output	オーディオ出力
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	パッケージ内のKDMのキー種別は4文字のコードであり、MDMKは保護するキーを指定する(SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	KDMのフォレンジックマーキングのフラグは一意で既知であり、KDMのキーに対応する(SMPTE ST 430-1、ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	KDMのContentAuthenticatorは、そのコンポジションプレイリストの署名者チェーンの証明書を指定する(SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	パッケージ内のKDMは、すべての暗号化キーのダイジェスト方式としてSHA-1を指定する(SMPTE ST 430-3)

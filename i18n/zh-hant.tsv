@@ -7123,3 +7123,7 @@ export.summary	Low	低
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
 	Audio Input	音訊輸入
 	Audio Output	音訊輸出
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	封包中KDM的金鑰類型為四個字母的代碼,MDMK須指明其所保護的金鑰(SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	KDM的鑑識標記旗標唯一、已知,且與KDM的某個金鑰相符(SMPTE ST 430-1、ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	KDM的ContentAuthenticator須指明其合成播放清單簽署者憑證鏈中的某個憑證(SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	封包中的KDM須將SHA-1指定為每個加密金鑰的摘要方法(SMPTE ST 430-3)

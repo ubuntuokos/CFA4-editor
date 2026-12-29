@@ -169,3 +169,75 @@ fn a_signer_without_a_signature_and_a_signature_that_is_not_one_fail() {
     assert!(f.iter().any(|(st, m)| *st == Status::Fail && m.starts_with("packing list 'pkl.xml': the signature does not verify: ")), "{f:?}");
     assert!(findings(&r, SIG_CERTIFICATES).iter().all(|(st, _)| *st == Status::Unchecked));
 }
+
+/// A KDM for the composition of the test package (`uuid(2)`), with a `ContentAuthenticator`.
+fn kdm(authenticator: &str, digest: &str, flags: &str) -> String {
+    format!(
+        r#"<DCinemaSecurityMessage xmlns="http://www.smpte-ra.org/schemas/430-3/2006/ETM"><AuthenticatedPublic Id="a"><MessageId>urn:uuid:22222222-2222-4222-8222-222222222222</MessageId><IssueDate>2026-06-01T00:00:00+00:00</IssueDate>
+<RequiredExtensions><KDMRequiredExtensions xmlns="http://www.smpte-ra.org/schemas/430-1/2006/KDM"><CompositionPlaylistId>urn:uuid:{}</CompositionPlaylistId>
+<AuthorizedDeviceInfo><DeviceList><CertificateThumbprint>2jmj7l5rSw0yVb/vlWAYkK/YBwk=</CertificateThumbprint></DeviceList></AuthorizedDeviceInfo>
+<ContentAuthenticator>{authenticator}</ContentAuthenticator>
+<KeyIdList><TypedKeyId><KeyType scope="http://www.smpte-ra.org/430-1/2006/KDM#kdm-key-type">MDIK</KeyType><KeyId>urn:uuid:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa</KeyId></TypedKeyId></KeyIdList>{flags}
+</KDMRequiredExtensions></RequiredExtensions></AuthenticatedPublic><AuthenticatedPrivate Id="b"><EncryptedKey><EncryptionMethod><DigestMethod Algorithm="{digest}"/></EncryptionMethod></EncryptedKey></AuthenticatedPrivate></DCinemaSecurityMessage>"#,
+        uuid(2)
+    )
+}
+
+/// A signed package whose CPL is issued now: the test certificates are created now, and the chain
+/// is read at the IssueDate of the playlist.
+fn package_issued_now(name: &str, s: &Signed) -> PathBuf {
+    let now = std::process::Command::new("date").args(["-u", "+%Y-%m-%dT%H:%M:%SZ"]).output().unwrap();
+    let now = String::from_utf8(now.stdout).unwrap();
+    let d = dir(name);
+    let c = s.sign(&cpl(true, "Signed").replace("2026-11-15T00:00:00Z", now.trim()));
+    let p = s.sign(&pkl(&c, true));
+    write(&d, &c, &p);
+    d
+}
+
+const SHA1: &str = "http://www.w3.org/2000/09/xmldsig#sha1";
+
+fn kdm_findings(r: &ValidationReport) -> Vec<(String, Status, String)> {
+    use cfa4_dcp_validate::rules::{KDM_CA, KDM_FM, KDM_PAYLOAD, KDM_TYPE};
+    [KDM_TYPE, KDM_FM, KDM_CA, KDM_PAYLOAD].iter().flat_map(|id| findings(r, id).into_iter().map(move |(s, m)| (id.to_string(), s, m))).collect()
+}
+
+/// ISDCF-08: a KDM beside the package is checked; without one the rules do not apply.
+#[test]
+fn a_kdm_in_the_package_folder_is_checked() {
+    let Some(s) = Signed::new("dcp-kdm") else { return };
+    let tp = cfa4_dcp::sha1::base64(&s.signer_thumbprint());
+    // no KDM
+    let d = signed_package("kdm-none", &s, |c| c);
+    let f = kdm_findings(&validate(&d, "security"));
+    assert_eq!(f.len(), 4, "{f:?}");
+    assert!(f.iter().all(|(_, st, _)| *st == Status::NotApplicable), "{f:?}");
+    // a good KDM: the authenticator names the CPL signer
+    let d = package_issued_now("kdm-good", &s);
+    std::fs::write(d.join("kdm.xml"), kdm(&tp, SHA1, "")).unwrap();
+    let f = kdm_findings(&validate(&d, "security"));
+    assert!(f.iter().all(|(_, st, _)| *st == Status::Pass), "{f:?}");
+    // another authenticator, another digest, a duplicated flag
+    let d = package_issued_now("kdm-bad", &s);
+    let flag = "http://www.smpte-ra.org/430-1/2006/KDM#mrkflg-audio-disable";
+    let flags = format!("<ForensicMarkFlagList><ForensicMarkFlag>{flag}</ForensicMarkFlag><ForensicMarkFlag>{flag}</ForensicMarkFlag></ForensicMarkFlagList>");
+    std::fs::write(d.join("kdm.xml"), kdm("AAAAAAAAAAAAAAAAAAAAAAAAAAA=", "http://www.w3.org/2001/04/xmlenc#sha256", &flags)).unwrap();
+    let f = kdm_findings(&validate(&d, "security"));
+    let has = |rule: &str, st: Status| f.iter().any(|(r, s, _)| r == rule && *s == st);
+    assert!(has("DCP.KDM.CA", Status::Warning), "{f:?}");
+    assert!(has("DCP.KDM.PAYLOAD", Status::Fail), "{f:?}");
+    assert!(has("DCP.KDM.FM", Status::Fail), "{f:?}");
+    assert!(has("DCP.KDM.TYPE", Status::Pass), "{f:?}");
+}
+
+#[test]
+fn the_kdm_rules_are_optional_rules_of_security_2() {
+    use cfa4_dcp_validate::rules::{KDM_CA, KDM_FM, KDM_PAYLOAD, KDM_TYPE};
+    let (before, after) = (Profile::builtin_version("security", 1).unwrap(), Profile::builtin("security").unwrap());
+    assert_eq!(after.version, 2);
+    for r in [KDM_TYPE, KDM_FM, KDM_CA, KDM_PAYLOAD] {
+        assert!(!before.contains(r) && after.contains(r), "{r}");
+        assert!(after.rules.iter().any(|x| x.rule == r && !x.required), "{r}");
+    }
+    assert_eq!(before.rules.len() + 4, after.rules.len());
+}

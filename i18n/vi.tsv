@@ -7124,3 +7124,7 @@ export.summary	Low	thấp
 	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
 	Audio Input	Đầu vào âm thanh
 	Audio Output	Đầu ra âm thanh
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	Các loại khóa của KDM trong gói là mã bốn chữ cái, và MDMK nêu tên khóa mà nó bảo vệ (SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	Các cờ đánh dấu pháp y của KDM là duy nhất, đã biết và khớp với một khóa của KDM (SMPTE ST 430-1, ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	ContentAuthenticator của KDM nêu tên một chứng chỉ trong chuỗi người ký của danh sách phát thành phần tương ứng (SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	KDM trong gói nêu SHA-1 làm phương pháp băm của mọi khóa đã mã hóa (SMPTE ST 430-3)

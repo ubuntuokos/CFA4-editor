@@ -7132,3 +7132,7 @@
 	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}
 	Audio Input	Input Audio
 	Audio Output	Output Audio
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	Jenis kunci KDM di dalam paket adalah kode empat huruf, dan MDMK menamai kunci yang dilindunginya (SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	Bendera forensic marking sebuah KDM bersifat unik, dikenal, dan sesuai dengan sebuah kunci KDM (SMPTE ST 430-1, ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	ContentAuthenticator sebuah KDM menamai sertifikat dalam rantai penandatangan daftar putar komposisinya (SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	KDM di dalam paket menyebut SHA-1 sebagai metode digest setiap kunci terenkripsi (SMPTE ST 430-3)
