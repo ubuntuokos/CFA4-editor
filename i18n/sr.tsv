@@ -7075,3 +7075,5 @@ export.summary	Low	низак
 	Remove the camera profile {name}?	Уклонити профил камере {name}?
 	Some values were not applied:	Неке вредности нису примењене:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камере и картице за снимање које систем пријављује и повезане картице из камера. CFA4 овде ништа не снима.
+	Audio Input	Аудио улаз
+	Audio Output	Аудио излаз

@@ -7100,3 +7100,5 @@
 	Remove the camera profile {name}?	¿Eliminar el perfil de cámara {name}?
 	Some values were not applied:	Algunos valores no se aplicaron:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Las cámaras y tarjetas de captura que informa el sistema, y las tarjetas de cámara conectadas. CFA4 no graba nada aquí.
+	Audio Input	Entrada de audio
+	Audio Output	Salida de audio

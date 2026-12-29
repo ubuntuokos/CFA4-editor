@@ -7078,3 +7078,5 @@ export.summary	Low	დაბალი
 	Remove the camera profile {name}?	წაიშალოს კამერის პროფილი {name}?
 	Some values were not applied:	ზოგიერთი მნიშვნელობა ვერ გამოყენდა:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	სისტემის მიერ ნაჩვენები კამერები და ჩაწერის ბარათები, ასევე მიერთებული კამერის ბარათები. CFA4 აქ არაფერს იწერს.
+	Audio Input	აუდიო შეყვანა
+	Audio Output	აუდიო გამოტანა
