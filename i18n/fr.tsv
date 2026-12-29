@@ -7129,3 +7129,20 @@
 	The studio {name} could not be loaded: {error}	Impossible de charger le studio {name} : {error}
 	Audio Input	Entrée audio
 	Audio Output	Sortie audio
+	Blocked: not permitted	Bloqué : non autorisé
+	Blocked: worker missing	Bloqué : processus de travail manquant
+	Compress	Compresser
+	Compression job {job} started	La tâche de compression {job} a démarré
+	GPU features, comma separated	Fonctions GPU, séparées par des virgules
+	Manifest file	Fichier manifeste
+	Missing GPU features: {features}	Fonctions GPU manquantes : {features}
+	Not valid: {count} problems	Non valide : {count} problèmes
+	Other	Autre
+	Scratch directory	Dossier temporaire
+	Source files, comma separated	Fichiers source, séparés par des virgules
+	Store directory	Dossier de stockage
+	Supported	Pris en charge
+	Supported with limitations	Pris en charge avec limitations
+	Template manifest	Manifeste modèle
+	Texture Compression…	Compression de textures…
+	Valid: {files} files checked	Valide : {files} fichiers vérifiés

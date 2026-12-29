@@ -7124,3 +7124,20 @@ export.summary	Low	thấp
 	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
 	Audio Input	Đầu vào âm thanh
 	Audio Output	Đầu ra âm thanh
+	Blocked: not permitted	Bị chặn: không được phép
+	Blocked: worker missing	Bị chặn: thiếu tiến trình xử lý
+	Compress	Nén
+	Compression job {job} started	Đã bắt đầu tác vụ nén {job}
+	GPU features, comma separated	Tính năng GPU, phân tách bằng dấu phẩy
+	Manifest file	Tệp manifest
+	Missing GPU features: {features}	Tính năng GPU còn thiếu: {features}
+	Not valid: {count} problems	Không hợp lệ: {count} vấn đề
+	Other	Khác
+	Scratch directory	Thư mục tạm
+	Source files, comma separated	Tệp nguồn, phân tách bằng dấu phẩy
+	Store directory	Thư mục lưu trữ
+	Supported	Được hỗ trợ
+	Supported with limitations	Được hỗ trợ có giới hạn
+	Template manifest	Manifest mẫu
+	Texture Compression…	Nén kết cấu…
+	Valid: {files} files checked	Hợp lệ: đã kiểm tra {files} tệp

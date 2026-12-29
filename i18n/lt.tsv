@@ -7127,3 +7127,20 @@ export.summary	Low	žema
 	The studio {name} could not be loaded: {error}	Nepavyko įkelti studijos {name}: {error}
 	Audio Input	Garso įvestis
 	Audio Output	Garso išvestis
+	Blocked: not permitted	Užblokuota: neleidžiama
+	Blocked: worker missing	Užblokuota: trūksta darbinio proceso
+	Compress	Suspausti
+	Compression job {job} started	Suspaudimo užduotis {job} pradėta
+	GPU features, comma separated	GPU funkcijos, atskirtos kableliais
+	Manifest file	Manifesto failas
+	Missing GPU features: {features}	Trūkstamos GPU funkcijos: {features}
+	Not valid: {count} problems	Netinkama: {count} problemų
+	Other	Kita
+	Scratch directory	Darbinis aplankas
+	Source files, comma separated	Šaltinio failai, atskirti kableliais
+	Store directory	Saugyklos aplankas
+	Supported	Palaikoma
+	Supported with limitations	Palaikoma su apribojimais
+	Template manifest	Šablono manifestas
+	Texture Compression…	Tekstūrų suspaudimas…
+	Valid: {files} files checked	Tinkama: patikrinta failų: {files}

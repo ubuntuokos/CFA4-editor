@@ -7124,3 +7124,20 @@ export.summary	Low	laag
 	The studio {name} could not be loaded: {error}	De studio {name} kon niet worden geladen: {error}
 	Audio Input	Audio-ingang
 	Audio Output	Audio-uitgang
+	Blocked: not permitted	Geblokkeerd: niet toegestaan
+	Blocked: worker missing	Geblokkeerd: werkproces ontbreekt
+	Compress	Comprimeren
+	Compression job {job} started	Compressietaak {job} gestart
+	GPU features, comma separated	GPU-functies, gescheiden door komma's
+	Manifest file	Manifestbestand
+	Missing GPU features: {features}	Ontbrekende GPU-functies: {features}
+	Not valid: {count} problems	Ongeldig: {count} problemen
+	Other	Overig
+	Scratch directory	Tijdelijke map
+	Source files, comma separated	Bronbestanden, gescheiden door komma's
+	Store directory	Opslagmap
+	Supported	Ondersteund
+	Supported with limitations	Ondersteund met beperkingen
+	Template manifest	Sjabloonmanifest
+	Texture Compression…	Texturecompressie…
+	Valid: {files} files checked	Geldig: {files} bestanden gecontroleerd

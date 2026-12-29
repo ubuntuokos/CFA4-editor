@@ -7107,3 +7107,20 @@
 	The studio {name} could not be loaded: {error}	Не вдалося завантажити студію {name}: {error}
 	Audio Input	Аудіовхід
 	Audio Output	Аудіовихід
+	Blocked: not permitted	Заблоковано: не дозволено
+	Blocked: worker missing	Заблоковано: відсутній робочий процес
+	Compress	Стиснути
+	Compression job {job} started	Завдання стиснення {job} запущено
+	GPU features, comma separated	Функції GPU, через кому
+	Manifest file	Файл маніфесту
+	Missing GPU features: {features}	Відсутні функції GPU: {features}
+	Not valid: {count} problems	Недійсно: проблем: {count}
+	Other	Інше
+	Scratch directory	Робоча папка
+	Source files, comma separated	Вихідні файли, через кому
+	Store directory	Папка сховища
+	Supported	Підтримується
+	Supported with limitations	Підтримується з обмеженнями
+	Template manifest	Маніфест шаблону
+	Texture Compression…	Стиснення текстур…
+	Valid: {files} files checked	Дійсно: перевірено файлів: {files}

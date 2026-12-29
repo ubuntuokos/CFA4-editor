@@ -7123,3 +7123,20 @@ export.summary	Low	低
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
 	Audio Input	音訊輸入
 	Audio Output	音訊輸出
+	Blocked: not permitted	已封鎖：不允許
+	Blocked: worker missing	已封鎖：缺少工作程序
+	Compress	壓縮
+	Compression job {job} started	壓縮工作 {job} 已開始
+	GPU features, comma separated	GPU 功能（以逗號分隔）
+	Manifest file	清單檔案
+	Missing GPU features: {features}	缺少的 GPU 功能：{features}
+	Not valid: {count} problems	無效：{count} 個問題
+	Other	其他
+	Scratch directory	暫存資料夾
+	Source files, comma separated	來源檔案（以逗號分隔）
+	Store directory	儲存資料夾
+	Supported	支援
+	Supported with limitations	有限支援
+	Template manifest	範本清單
+	Texture Compression…	紋理壓縮…
+	Valid: {files} files checked	有效：已檢查 {files} 個檔案

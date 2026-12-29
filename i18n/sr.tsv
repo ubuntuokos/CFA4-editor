@@ -7124,3 +7124,20 @@ export.summary	Low	низак
 	The studio {name} could not be loaded: {error}	Студио {name} није могуће учитати: {error}
 	Audio Input	Аудио улаз
 	Audio Output	Аудио излаз
+	Blocked: not permitted	Блокирано: није дозвољено
+	Blocked: worker missing	Блокирано: недостаје радни процес
+	Compress	Компресуј
+	Compression job {job} started	Задатак компресије {job} је покренут
+	GPU features, comma separated	GPU функције, одвојене зарезом
+	Manifest file	Датотека манифеста
+	Missing GPU features: {features}	Недостајуће GPU функције: {features}
+	Not valid: {count} problems	Неважеће: {count} проблема
+	Other	Остало
+	Scratch directory	Радна фасцикла
+	Source files, comma separated	Изворне датотеке, одвојене зарезом
+	Store directory	Фасцикла за складиштење
+	Supported	Подржано
+	Supported with limitations	Подржано са ограничењима
+	Template manifest	Шаблон манифеста
+	Texture Compression…	Компресија текстура…
+	Valid: {files} files checked	Важеће: проверено датотека: {files}

@@ -7124,3 +7124,20 @@ export.summary	Low	nízká
 	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
 	Audio Input	Zvukový vstup
 	Audio Output	Zvukový výstup
+	Blocked: not permitted	Blokováno: není povoleno
+	Blocked: worker missing	Blokováno: chybí pracovní proces
+	Compress	Komprimovat
+	Compression job {job} started	Úloha komprese {job} byla spuštěna
+	GPU features, comma separated	Funkce GPU, oddělené čárkou
+	Manifest file	Soubor manifestu
+	Missing GPU features: {features}	Chybějící funkce GPU: {features}
+	Not valid: {count} problems	Neplatné: {count} problémů
+	Other	Jiné
+	Scratch directory	Pracovní složka
+	Source files, comma separated	Zdrojové soubory, oddělené čárkou
+	Store directory	Složka úložiště
+	Supported	Podporováno
+	Supported with limitations	Podporováno s omezeními
+	Template manifest	Šablona manifestu
+	Texture Compression…	Komprese textur…
+	Valid: {files} files checked	Platné: zkontrolováno souborů: {files}

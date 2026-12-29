@@ -7127,3 +7127,20 @@ export.summary	Low	nizka
 	The studio {name} could not be loaded: {error}	Studia {name} ni bilo mogoče naložiti: {error}
 	Audio Input	Zvočni vhod
 	Audio Output	Zvočni izhod
+	Blocked: not permitted	Blokirano: ni dovoljeno
+	Blocked: worker missing	Blokirano: manjka delovni proces
+	Compress	Stisni
+	Compression job {job} started	Naloga stiskanja {job} je zagnana
+	GPU features, comma separated	Funkcije GPU, ločene z vejicami
+	Manifest file	Datoteka manifesta
+	Missing GPU features: {features}	Manjkajoče funkcije GPU: {features}
+	Not valid: {count} problems	Neveljavno: {count} težav
+	Other	Drugo
+	Scratch directory	Delovna mapa
+	Source files, comma separated	Izvorne datoteke, ločene z vejicami
+	Store directory	Mapa za shranjevanje
+	Supported	Podprto
+	Supported with limitations	Podprto z omejitvami
+	Template manifest	Predloga manifesta
+	Texture Compression…	Stiskanje tekstur…
+	Valid: {files} files checked	Veljavno: preverjenih datotek: {files}

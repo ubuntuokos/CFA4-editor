@@ -7126,3 +7126,20 @@ export.summary	Low	χαμηλή
 	The studio {name} could not be loaded: {error}	Δεν ήταν δυνατή η φόρτωση του στούντιο {name}: {error}
 	Audio Input	Είσοδος ήχου
 	Audio Output	Έξοδος ήχου
+	Blocked: not permitted	Αποκλεισμένο: δεν επιτρέπεται
+	Blocked: worker missing	Αποκλεισμένο: λείπει η διεργασία εργασίας
+	Compress	Συμπίεση
+	Compression job {job} started	Η εργασία συμπίεσης {job} ξεκίνησε
+	GPU features, comma separated	Λειτουργίες GPU, χωρισμένες με κόμμα
+	Manifest file	Αρχείο μανιφέστου
+	Missing GPU features: {features}	Λείπουν λειτουργίες GPU: {features}
+	Not valid: {count} problems	Μη έγκυρο: {count} προβλήματα
+	Other	Άλλο
+	Scratch directory	Φάκελος εργασίας
+	Source files, comma separated	Αρχεία πηγής, χωρισμένα με κόμμα
+	Store directory	Φάκελος αποθήκευσης
+	Supported	Υποστηρίζεται
+	Supported with limitations	Υποστηρίζεται με περιορισμούς
+	Template manifest	Μανιφέστο προτύπου
+	Texture Compression…	Συμπίεση υφών…
+	Valid: {files} files checked	Έγκυρο: ελέγχθηκαν {files} αρχεία

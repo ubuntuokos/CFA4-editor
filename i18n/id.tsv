@@ -7132,3 +7132,20 @@
 	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}
 	Audio Input	Input Audio
 	Audio Output	Output Audio
+	Blocked: not permitted	Diblokir: tidak diizinkan
+	Blocked: worker missing	Diblokir: proses pekerja tidak ada
+	Compress	Kompres
+	Compression job {job} started	Tugas kompresi {job} dimulai
+	GPU features, comma separated	Fitur GPU, dipisahkan koma
+	Manifest file	Berkas manifes
+	Missing GPU features: {features}	Fitur GPU yang hilang: {features}
+	Not valid: {count} problems	Tidak valid: {count} masalah
+	Other	Lainnya
+	Scratch directory	Folder sementara
+	Source files, comma separated	Berkas sumber, dipisahkan koma
+	Store directory	Folder penyimpanan
+	Supported	Didukung
+	Supported with limitations	Didukung dengan batasan
+	Template manifest	Manifes templat
+	Texture Compression…	Kompresi tekstur…
+	Valid: {files} files checked	Valid: {files} berkas diperiksa
