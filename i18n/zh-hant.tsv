@@ -7398,3 +7398,4 @@ export.summary	Low	低
 	Length scale and pause must be numbers	時長係數和停頓必須是數字
 	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
 	Saved take {n}	版本 {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	手語影片位於第15聲道,帶有SLVS標籤、有效的區塊標頭和合成的Sign Language Video中繼資料(RDD 52第10.3.3節和附錄A,ISDCF Doc 13)

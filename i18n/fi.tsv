@@ -7401,3 +7401,4 @@ export.summary	Low	matala
 	Length scale and pause must be numbers	Pituuskertoimen ja tauon on oltava lukuja
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Otto {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Viittomakielivideo on kanavalla 15 SLVS-tunnisteella, kelvollisella lohkon otsakkeella ja sisältölistan Sign Language Video -metatiedoilla (RDD 52 kohta 10.3.3 ja liite A, ISDCF Doc 13)

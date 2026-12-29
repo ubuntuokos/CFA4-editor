@@ -7402,3 +7402,4 @@ export.summary	Low	žema
 	Length scale and pause must be numbers	Trukmės daugiklis ir pauzė turi būti skaičiai
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Variantas {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Gestų kalbos vaizdas yra 15 kanale su SLVS žyma, tinkama bloko antrašte ir kompozicijos metaduomenimis Sign Language Video (RDD 52 10.3.3 skyrius ir A priedas, ISDCF Doc 13)

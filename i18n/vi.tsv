@@ -7399,3 +7399,4 @@ export.summary	Low	thấp
 	Length scale and pause must be numbers	Hệ số độ dài và thời gian ngắt phải là số
 	{verdict}: {seconds} seconds	{verdict}: {seconds} giây
 	Saved take {n}	Bản đọc {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Video ngôn ngữ ký hiệu nằm trên kênh 15 với nhãn SLVS, tiêu đề khối hợp lệ và siêu dữ liệu Sign Language Video của thành phẩm (RDD 52 mục 10.3.3 và phụ lục A, ISDCF Doc 13)

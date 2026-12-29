@@ -7401,3 +7401,4 @@ export.summary	Low	låg
 	Length scale and pause must be numbers	Längdfaktor och paus måste vara tal
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Tagning {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Teckenspråksvideo ligger på kanal 15 med SLVS-etiketten, ett giltigt blockhuvud och kompositionens metadata Sign Language Video (RDD 52 avsnitt 10.3.3 och bilaga A, ISDCF Doc 13)

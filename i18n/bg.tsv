@@ -7402,3 +7402,4 @@ export.summary	Low	ниско
 	Length scale and pause must be numbers	Коефициентът на дължина и паузата трябва да са числа
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Дубъл {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Видеото на жестомимичен език е на канал 15 с етикет SLVS, валиден заглавен блок и метаданните Sign Language Video на списъка за възпроизвеждане (RDD 52, раздел 10.3.3 и приложение A, ISDCF Doc 13)

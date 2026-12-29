@@ -7344,3 +7344,4 @@ export.summary	Low	తక్కువ
 	Length scale and pause must be numbers	నిడివి గుణకం, విరామం సంఖ్యలు కావాలి
 	{verdict}: {seconds} seconds	{verdict}: {seconds} సె
 	Saved take {n}	టేక్ {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	సంజ్ఞా భాష వీడియో SLVS లేబుల్, చెల్లుబాటు అయ్యే బ్లాక్ హెడర్ మరియు కంపోజిషన్ యొక్క Sign Language Video మెటాడేటాతో ఛానెల్ 15 పై ఉంటుంది (RDD 52 సెక్షన్ 10.3.3 మరియు అనుబంధం A, ISDCF Doc 13)
