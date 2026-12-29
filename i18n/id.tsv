@@ -6535,6 +6535,14 @@
 	No changes	Tidak ada perubahan
 	The project changed; this plan was not applied.	Proyek berubah; rencana ini tidak diterapkan.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Pilihan perangkat
+	Preview and compositing	Pratinjau dan kompositing
+	CPU only	Hanya CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Izinkan backend khusus vendor (seperti dekoder NVIDIA)
+	Reset to Automatic	Setel ulang ke Otomatis
+	A change applies after CFA4 restarts.	Perubahan berlaku setelah CFA4 dimulai ulang.
+	The saved choices cannot be used: {warning}	Pilihan tersimpan tidak dapat digunakan: {warning}
+	The choice was not saved: {error}	Pilihan tidak disimpan: {error}
 	Add 3D Light	Tambah lampu 3D
 	Add 3D Scene Node	Tambah node adegan 3D
 	Add Virtual Camera	Tambah kamera virtual
@@ -7147,3 +7155,204 @@
 	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}
 	Audio Input	Input Audio
 	Audio Output	Output Audio
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM terbentuk dengan benar dan menyebut komposisi, masa berlaku, dan kunci (ST 430-1 bagian 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Tanda tangan KDM terverifikasi dan mencakup kedua bagian yang diautentikasi (ST 430-1 bagian 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Masa berlaku KDM mencakup waktu pemeriksaan (ST 430-1 bagian 6.3.7 dan 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM ditujukan untuk komposisi dalam paket (ST 430-1 bagian 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM memiliki kunci untuk setiap berkas trek terenkripsi dalam komposisinya (ST 430-1 bagian 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Penerima KDM adalah sertifikat perangkat target yang diberikan (ST 430-1 bagian 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM tidak memiliki kunci yang tidak digunakan komposisinya (ST 430-1 bagian 6.3.9)
+	KDM Delivery	Pengiriman KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lapisan dicampur dalam cahaya linear, sehingga tepi lembut dan lapisan semi-transparan bisa berbeda dari program gambar. Impor versi gabungan agar sama persis dengan berkas.
+	The file stores no merged picture: it was built from the layers.	Berkas tidak menyimpan gambar gabungan: gambar dibuat dari lapisan.
+	16 bits per channel were reduced to 8.	16 bit per kanal diturunkan menjadi 8.
+	Text came in as pixels and cannot be edited.	Teks masuk sebagai piksel dan tidak dapat diedit.
+	A smart object came in as its stored pixels.	Objek pintar masuk dengan piksel tersimpannya.
+	Layer effects were left out.	Efek lapisan dilewati.
+	A vector mask was left out.	Masker vektor dilewati.
+	An adjustment or fill layer was left out.	Lapisan penyesuaian atau isian dilewati.
+	Layer data that is not understood was skipped.	Data lapisan yang tidak dipahami dilewati.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Masker potong diterapkan pada transparansi lapisan; memindahkan lapisan menjauhkannya dari dasarnya.
+	Clipping to a group is not supported: the layer was imported unclipped.	Pemotongan ke grup tidak didukung: lapisan diimpor tanpa dipotong.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Mode svg:plus diimpor sebagai Linear Dodge (Add), yang hanya mendekatinya.
+	The blend mode is not supported and was imported as Normal.	Mode pencampuran tidak didukung dan diimpor sebagai Normal.
+	A pass-through group with less than full opacity can look different.	Grup tembus dengan opasitas kurang dari penuh bisa terlihat berbeda.
+	An empty layer was left out.	Lapisan kosong dilewati.
+	Music Score	Partitur musik
+	New Score	Partitur baru
+	Add Track	Tambah trek
+	Remove Track	Hapus trek
+	Piano Roll	Gulungan piano
+	Sheet Music	Notasi balok
+	Quantize	Kuantisasi
+	Transpose Up	Transposisi naik
+	Transpose Down	Transposisi turun
+	This sequence has no score.	Sekuens ini belum memiliki partitur.
+	MIDI and MusicXML files	Berkas MIDI dan MusicXML
+	Use for AI tasks	Gunakan untuk tugas AI
+	This card drives the display, so a large AI task can make it stutter.	Kartu ini menggerakkan layar, sehingga tugas AI yang besar dapat membuatnya tersendat.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 tidak dapat mengetahui apakah kartu ini menggerakkan layar, sehingga diperlakukan seolah-olah demikian.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 tidak dapat membaca ukuran memori atau alamat kartu ini, sehingga tidak dapat diatur untuk tugas AI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 mendaftar GPU dan NPU yang dilaporkan sistem dan tidak mengubah apa pun pada sistem; “Gunakan untuk tugas AI” hanyalah pengaturan CFA4. Setiap pekerjaan juga berjalan di CPU bila tidak ada akselerator yang dapat mengambilnya.
+	Automatic Switching…	Peralihan Otomatis…
+	Automatic Switching	Peralihan Otomatis
+	Separate microphones	Mikrofon terpisah
+	Transcript speakers (less accurate)	Pembicara dari transkrip (kurang akurat)
+	Wide camera:	Kamera lebar:
+	Shortest shot (s):	Shot terpendek (d):
+	Cut before speech (s):	Potong sebelum bicara (d):
+	Not a microphone	Bukan mikrofon
+	No camera	Tanpa kamera
+	None (keep the shot)	Tidak ada (pertahankan shot)
+	The multi-camera source has no transcript with speakers.	Sumber multikamera tidak memiliki transkrip dengan pembicara.
+	Starts on {camera}	Mulai dari {camera}
+	No cuts: nobody speaks long enough to switch.	Tidak ada potongan: tidak ada yang bicara cukup lama untuk beralih.
+	{n} cut(s)	{n} potongan
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Runtime inferensi lokal belum terpasang.
+	The local inference runtime is not running. Turn it on first.	Runtime inferensi lokal tidak berjalan. Nyalakan dulu.
+	Confirm the expert-use warning first.	Konfirmasikan dulu peringatan penggunaan ahli.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Mesin inferensi tidak menjawab atau telah berhenti. Matikan lalu nyalakan lagi runtime.
+	The runtime does not support this model or this engine version.	Runtime tidak mendukung model ini atau versi mesin ini.
+	The model files are missing or have changed. Check the model in the Model Manager.	Berkas model hilang atau berubah. Periksa model di Pengelola Model.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Lisensi model ini belum diterima. Terimalah di Pengelola Model.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Memori tidak cukup, atau perangkat sedang sibuk atau tidak tersedia. Coba lagi nanti atau pilih model yang lebih kecil.
+	The security policy refused the request.	Kebijakan keamanan menolak permintaan.
+	The runtime could not complete the request. The details are in the diagnostics export.	Runtime tidak dapat menyelesaikan permintaan. Rinciannya ada di ekspor diagnostik.
+	Arrow	Panah
+	Straight	Lurus
+	Elbow	Siku
+	Line Width	Lebar Garis
+	Start Cap	Ujung Awal
+	End Cap	Ujung Akhir
+	Route	Rute
+	New Arrow	Panah Baru
+	Connect Line	Hubungkan Garis
+	Disconnect Line	Lepaskan Garis
+# CFA4-HUMANIZER-001
+	Accept	Terima
+	Added: {kind} “{value}”	Ditambahkan: {kind} “{value}”
+	Check rewrite	Periksa penulisan ulang
+	Formal and informal address are mixed	Sapaan resmi dan akrab tercampur
+	Humanizer	Pemanusiawi teks
+	Long sentences: {words} words on average	Kalimat panjang: rata-rata {words} kata
+	Missing or changed: {kind} “{value}”	Hilang atau berubah: {kind} “{value}”
+	No style hints	Tidak ada saran gaya
+	Nothing protected changed	Tidak ada isi terlindung yang berubah
+	Number	Angka
+	Original	Teks asli
+	Pasted text	Teks tempelan
+	Protected content	Isi terlindung
+	Quotation	Kutipan
+	Rewrite	Penulisan ulang
+	Rewrite applied	Penulisan ulang diterapkan
+	Stock phrase: “{phrase}”	Frasa klise: “{phrase}”
+	Style hints	Saran gaya
+	Term	Istilah
+	Text to Speech script	Naskah teks ke ucapan
+	Tidy up	Rapikan
+	{count} sentences start with “{word}”	{count} kalimat diawali dengan “{word}”
+	Blocked: not permitted	Diblokir: tidak diizinkan
+	Blocked: worker missing	Diblokir: proses pekerja tidak ada
+	Compress	Kompres
+	Compression job {job} started	Tugas kompresi {job} dimulai
+	GPU features, comma separated	Fitur GPU, dipisahkan koma
+	Manifest file	Berkas manifes
+	Missing GPU features: {features}	Fitur GPU yang hilang: {features}
+	Not valid: {count} problems	Tidak valid: {count} masalah
+	Other	Lainnya
+	Scratch directory	Folder sementara
+	Source files, comma separated	Berkas sumber, dipisahkan koma
+	Store directory	Folder penyimpanan
+	Supported	Didukung
+	Supported with limitations	Didukung dengan batasan
+	Template manifest	Manifes templat
+	Texture Compression…	Kompresi tekstur…
+	Valid: {files} files checked	Valid: {files} berkas diperiksa
+	H.266/VVC software encoding (VVenC)	Pengodean perangkat lunak H.266/VVC (VVenC)
+	Import notes	Catatan impor
+	Export notes	Catatan ekspor
+	Caption files	Berkas teks terjemahan
+	No camera parallax: using the Subspace Warp	Tidak ada paralaks kamera: Subspace Warp digunakan
+	No camera pose found: using the Subspace Warp	Pose kamera tidak ditemukan: Subspace Warp digunakan
+	Shows the 3-D Camera effect that was rendered last.	Menampilkan efek Kamera 3D yang terakhir dirender.
+	Do not change	Jangan ubah
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Sertifikat target…
+	Choose the KDM files	Pilih berkas KDM
+	KDM files (*.xml);;All files (*)	Berkas KDM (*.xml);;Semua berkas (*)
+	Choose the target device certificate	Pilih sertifikat perangkat target
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikat (*.pem *.crt *.cer *.der);;Semua berkas (*)
+	No KDM selected	Tidak ada KDM dipilih
+	KDM files: {n}	Berkas KDM: {n}
+	Target certificate: {name}	Sertifikat target: {name}
+	KDM checks	Pemeriksaan KDM
+	All KDMs	Semua KDM
+	Choose Instrument…	Instrumen…
+	Built-in synthesizer	Synthesizer bawaan
+	Preset number	Nomor preset
+	Render Audio…	Render audio…
+	Export PDF…	Ekspor PDF…
+	Instrument files	Berkas instrumen
+	PDF saved: {path}	PDF disimpan: {path}
+	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
+	Explainers	Penjelas
+	Explainer – Process	Penjelas – proses
+	Explainer – Comparison	Penjelas – perbandingan
+	Explainer – Timeline	Penjelas – linimasa
+	Explainer – Big Number	Penjelas – angka besar
+	Explainer – List	Penjelas – daftar
+	Explainer – Architecture	Penjelas – arsitektur
+	Three to six steps joined by arrows.	Tiga sampai enam langkah yang dihubungkan panah.
+	Two sides with a heading and three points each.	Dua sisi, masing-masing dengan judul dan tiga poin.
+	Up to five dated events down a line.	Hingga lima peristiwa bertanggal di sepanjang garis.
+	A large figure with a heading and an explanation.	Angka besar dengan judul dan penjelasan.
+	Up to five points that can appear one by one.	Hingga lima poin yang dapat muncul satu per satu.
+	Four boxes joined by connectors that follow them.	Empat kotak yang dihubungkan konektor yang mengikutinya.
+	Step {n}	Langkah {n}
+	Show Step {n}	Tampilkan langkah {n}
+	Event {n}	Peristiwa {n}
+	Show Event {n}	Tampilkan peristiwa {n}
+	Point {n}	Poin {n}
+	Show Point {n}	Tampilkan poin {n}
+	Box {n}	Kotak {n}
+	Show Box {n}	Tampilkan kotak {n}
+	Left Heading	Judul kiri
+	Right Heading	Judul kanan
+	Left Point {n}	Poin kiri {n}
+	Right Point {n}	Poin kanan {n}
+	Number Color	Warna angka
+	Caption	Keterangan
+	Import layered image	Impor gambar berlapis
+	{name} has several layers. How should it be imported?	{name} memiliki beberapa lapisan. Bagaimana cara mengimpornya?
+	As layers	Sebagai lapisan
+	Spatial Analysis	Analisis Spasial
+	Objects	Objek
+	Motion and Events	Gerakan dan Peristiwa
+	Object Boxes	Bingkai Objek
+	There are no tracked objects in this project.	Tidak ada objek terlacak dalam proyek ini.
+	No class	Tanpa kelas
+	Zones	Zona
+	Draw Zone	Gambar Zona
+	Draw Line	Gambar Garis
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik sudut-sudutnya di monitor Program. Enter menutup zona, Esc membatalkan.
+	Click the two ends on the Program monitor. Esc cancels.	Klik kedua ujungnya di monitor Program. Esc membatalkan.
+	Shortest stay that is listed	Durasi tinggal terpendek yang dicantumkan
+	Enters	Masuk
+	Leaves	Keluar
+	Stays	Tinggal
+	Crosses	Melintas
+	Draw a zone or a line, then analyze the tracked objects.	Gambar zona atau garis, lalu analisis objek terlacak.
+	The sequence changed since this analysis. Analyze again.	Sekuens berubah sejak analisis ini. Analisis lagi.
+	No object reached a zone or a line.	Tidak ada objek yang mencapai zona atau garis.
+	{shown} of {total} events	{shown} dari {total} peristiwa
+	Set Zone	Atur Zona
+	Remove Zone	Hapus Zona
+	List Zones	Daftar Zona
+	Analyze Zones	Analisis Zona
+	Zone Analysis Results	Hasil Analisis Zona
+	Set Spatial Overlay	Atur Lapisan Spasial
+	Add Zone	Tambah Zona
+	Change Zone	Ubah Zona

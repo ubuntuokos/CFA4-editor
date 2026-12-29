@@ -727,7 +727,7 @@ pub fn feedback_poll(
         Some(c) => crate::surface_out::Snapshot { playing: c.playing && fresh, time: fresh.then_some(c.time), strips: c.strips.clone() },
         None => crate::surface_out::Snapshot::default(),
     };
-    let cfg = crate::surface_out::Config { enabled: true, timecode: false };
+    let cfg = crate::surface_out::Config { enabled: dev.feedback_enabled, timecode: false };
     let plan = crate::surface_out::plan(&dev, cfg, &snap, rt.planned.get(device), full, at);
     rt.planned.insert(device.to_string(), snap);
     rt.fb_produced = rt.fb_produced.saturating_add(plan.feedback.len() as u64);

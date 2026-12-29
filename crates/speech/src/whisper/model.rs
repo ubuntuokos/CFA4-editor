@@ -156,7 +156,7 @@ pub struct Encoder {
 }
 
 impl Encoder {
-    fn new(cfg: &Config, vb: VarBuilder<'_>) -> Result<Self> {
+    pub(super) fn new(cfg: &Config, vb: VarBuilder<'_>) -> Result<Self> {
         let d = cfg.d_model;
         let c1 = Conv1dConfig { padding: 1, stride: 1, ..Default::default() };
         let c2 = Conv1dConfig { padding: 1, stride: 2, ..Default::default() };

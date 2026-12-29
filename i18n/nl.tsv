@@ -6527,6 +6527,14 @@ export.summary	Low	laag
 	No changes	Geen wijzigingen
 	The project changed; this plan was not applied.	Het project is gewijzigd; dit plan is niet toegepast.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Apparaatkeuze
+	Preview and compositing	Voorbeeld en compositing
+	CPU only	Alleen CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Fabrikantspecifieke backends toestaan (zoals de NVIDIA-decoder)
+	Reset to Automatic	Terugzetten naar Automatisch
+	A change applies after CFA4 restarts.	Een wijziging geldt na het herstarten van CFA4.
+	The saved choices cannot be used: {warning}	De opgeslagen keuzes zijn onbruikbaar: {warning}
+	The choice was not saved: {error}	De keuze is niet opgeslagen: {error}
 	Add 3D Light	3D-licht toevoegen
 	Add 3D Scene Node	3D-scenenode toevoegen
 	Add Virtual Camera	Virtuele camera toevoegen
@@ -7139,3 +7147,204 @@ export.summary	Low	laag
 	The studio {name} could not be loaded: {error}	De studio {name} kon niet worden geladen: {error}
 	Audio Input	Audio-ingang
 	Audio Output	Audio-uitgang
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	De KDM is correct opgebouwd en noemt een compositie, een geldigheidsperiode en sleutels (ST 430-1 sectie 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	De handtekening van de KDM wordt geverifieerd en dekt beide geauthenticeerde delen (ST 430-1 sectie 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	De geldigheidsperiode van de KDM omvat het tijdstip van de controle (ST 430-1 secties 6.3.7 en 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	De KDM is bedoeld voor een compositie van het pakket (ST 430-1 sectie 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	De KDM heeft een sleutel voor elk versleuteld sporenbestand van zijn compositie (ST 430-1 sectie 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	De ontvanger van de KDM is het opgegeven certificaat van het doelapparaat (ST 430-1 sectie 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	De KDM heeft geen sleutel die zijn compositie niet gebruikt (ST 430-1 sectie 6.3.9)
+	KDM Delivery	KDM-levering
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lagen worden in lineair licht gemengd, dus zachte randen en halftransparante lagen kunnen afwijken van het tekenprogramma. Importeer samengevoegd om exact met het bestand overeen te komen.
+	The file stores no merged picture: it was built from the layers.	Het bestand bevat geen samengevoegde afbeelding: die is uit de lagen opgebouwd.
+	16 bits per channel were reduced to 8.	16 bits per kanaal zijn teruggebracht tot 8.
+	Text came in as pixels and cannot be edited.	Tekst is als pixels binnengekomen en kan niet worden bewerkt.
+	A smart object came in as its stored pixels.	Een slim object is met de opgeslagen pixels binnengekomen.
+	Layer effects were left out.	Laageffecten zijn weggelaten.
+	A vector mask was left out.	Een vectormasker is weggelaten.
+	An adjustment or fill layer was left out.	Een aanpassings- of vullaag is weggelaten.
+	Layer data that is not understood was skipped.	Onbegrepen laaggegevens zijn overgeslagen.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Een uitknipmasker is op de transparantie van de laag toegepast; de laag verplaatsen haalt die weg van de basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Uitknippen op een groep wordt niet ondersteund: de laag is zonder uitknippen geïmporteerd.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	De modus svg:plus is geïmporteerd als Linear Dodge (Add), wat slechts een benadering is.
+	The blend mode is not supported and was imported as Normal.	De overvloeimodus wordt niet ondersteund en is als Normal geïmporteerd.
+	A pass-through group with less than full opacity can look different.	Een doorlaatgroep met minder dan volledige dekking kan er anders uitzien.
+	An empty layer was left out.	Een lege laag is weggelaten.
+	Music Score	Muziekpartituur
+	New Score	Nieuwe partituur
+	Add Track	Spoor toevoegen
+	Remove Track	Spoor verwijderen
+	Piano Roll	Pianorol
+	Sheet Music	Bladmuziek
+	Quantize	Kwantiseren
+	Transpose Up	Omhoog transponeren
+	Transpose Down	Omlaag transponeren
+	This sequence has no score.	Deze reeks heeft geen partituur.
+	MIDI and MusicXML files	MIDI- en MusicXML-bestanden
+	Use for AI tasks	Gebruiken voor AI-taken
+	This card drives the display, so a large AI task can make it stutter.	Deze kaart stuurt het beeldscherm aan, dus een grote AI-taak kan haperingen veroorzaken.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan niet vaststellen of deze kaart een beeldscherm aanstuurt en behandelt haar daarom alsof dat zo is.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan de geheugengrootte of het adres van deze kaart niet lezen, dus kan ze niet voor AI-taken worden ingesteld.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 toont de gpu's en npu's die het systeem meldt en wijzigt niets aan het systeem; ‘Gebruiken voor AI-taken’ is alleen een instelling van CFA4. Elke taak draait ook op de cpu als geen enkele versneller hem kan overnemen.
+	Automatic Switching…	Automatisch schakelen…
+	Automatic Switching	Automatisch schakelen
+	Separate microphones	Afzonderlijke microfoons
+	Transcript speakers (less accurate)	Sprekers uit het transcript (minder nauwkeurig)
+	Wide camera:	Totaalcamera:
+	Shortest shot (s):	Kortste shot (s):
+	Cut before speech (s):	Snede vóór spraak (s):
+	Not a microphone	Geen microfoon
+	No camera	Geen camera
+	None (keep the shot)	Geen (shot behouden)
+	The multi-camera source has no transcript with speakers.	De multicamerabron heeft geen transcript met sprekers.
+	Starts on {camera}	Begint op {camera}
+	No cuts: nobody speaks long enough to switch.	Geen sneden: niemand spreekt lang genoeg om te schakelen.
+	{n} cut(s)	{n} snede(n)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	De lokale inferentieruntime is niet geïnstalleerd.
+	The local inference runtime is not running. Turn it on first.	De lokale inferentieruntime draait niet. Zet hem eerst aan.
+	Confirm the expert-use warning first.	Bevestig eerst de waarschuwing voor expertgebruik.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	De inferentie-engine antwoordde niet of is gestopt. Zet de runtime uit en weer aan.
+	The runtime does not support this model or this engine version.	De runtime ondersteunt dit model of deze engineversie niet.
+	The model files are missing or have changed. Check the model in the Model Manager.	De modelbestanden ontbreken of zijn gewijzigd. Controleer het model in de Modelbeheerder.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	De licentie van dit model is nog niet geaccepteerd. Accepteer haar in de Modelbeheerder.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Er is niet genoeg geheugen, of het apparaat is bezet of niet beschikbaar. Probeer het later opnieuw of kies een kleiner model.
+	The security policy refused the request.	Het beveiligingsbeleid heeft het verzoek geweigerd.
+	The runtime could not complete the request. The details are in the diagnostics export.	De runtime kon het verzoek niet voltooien. De details staan in de diagnostische export.
+	Arrow	Pijl
+	Straight	Recht
+	Elbow	Haaks
+	Line Width	Lijndikte
+	Start Cap	Beginuiteinde
+	End Cap	Eindpunt
+	Route	Verloop
+	New Arrow	Nieuwe pijl
+	Connect Line	Lijn verbinden
+	Disconnect Line	Lijn loskoppelen
+# CFA4-HUMANIZER-001
+	Accept	Accepteren
+	Added: {kind} “{value}”	Toegevoegd: {kind} ‘{value}’
+	Check rewrite	Herschrijving controleren
+	Formal and informal address are mixed	Je en u worden door elkaar gebruikt
+	Humanizer	Tekstvermenselijker
+	Long sentences: {words} words on average	Lange zinnen: gemiddeld {words} woorden
+	Missing or changed: {kind} “{value}”	Ontbreekt of gewijzigd: {kind} ‘{value}’
+	No style hints	Geen stijltips
+	Nothing protected changed	Niets beschermds is gewijzigd
+	Number	Getal
+	Original	Origineel
+	Pasted text	Geplakte tekst
+	Protected content	Beschermde inhoud
+	Quotation	Citaat
+	Rewrite	Herschrijving
+	Rewrite applied	Herschrijving toegepast
+	Stock phrase: “{phrase}”	Cliché: ‘{phrase}’
+	Style hints	Stijltips
+	Term	Vakterm
+	Text to Speech script	Script voor tekst-naar-spraak
+	Tidy up	Opschonen
+	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’
+	Blocked: not permitted	Geblokkeerd: niet toegestaan
+	Blocked: worker missing	Geblokkeerd: werkproces ontbreekt
+	Compress	Comprimeren
+	Compression job {job} started	Compressietaak {job} gestart
+	GPU features, comma separated	GPU-functies, gescheiden door komma's
+	Manifest file	Manifestbestand
+	Missing GPU features: {features}	Ontbrekende GPU-functies: {features}
+	Not valid: {count} problems	Ongeldig: {count} problemen
+	Other	Overig
+	Scratch directory	Tijdelijke map
+	Source files, comma separated	Bronbestanden, gescheiden door komma's
+	Store directory	Opslagmap
+	Supported	Ondersteund
+	Supported with limitations	Ondersteund met beperkingen
+	Template manifest	Sjabloonmanifest
+	Texture Compression…	Texturecompressie…
+	Valid: {files} files checked	Geldig: {files} bestanden gecontroleerd
+	H.266/VVC software encoding (VVenC)	H.266/VVC-softwarecodering (VVenC)
+	Import notes	Opmerkingen bij importeren
+	Export notes	Opmerkingen bij exporteren
+	Caption files	Ondertitelbestanden
+	No camera parallax: using the Subspace Warp	Geen cameraparallax: Subspace Warp wordt gebruikt
+	No camera pose found: using the Subspace Warp	Geen camerapositie gevonden: Subspace Warp wordt gebruikt
+	Shows the 3-D Camera effect that was rendered last.	Toont het laatst gerenderde 3D-cameraeffect.
+	Do not change	Niet wijzigen
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Doelcertificaat…
+	Choose the KDM files	Kies de KDM-bestanden
+	KDM files (*.xml);;All files (*)	KDM-bestanden (*.xml);;Alle bestanden (*)
+	Choose the target device certificate	Kies het certificaat van het doelapparaat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificaten (*.pem *.crt *.cer *.der);;Alle bestanden (*)
+	No KDM selected	Geen KDM gekozen
+	KDM files: {n}	KDM-bestanden: {n}
+	Target certificate: {name}	Doelcertificaat: {name}
+	KDM checks	KDM-controles
+	All KDMs	Alle KDM's
+	Choose Instrument…	Instrument kiezen…
+	Built-in synthesizer	Ingebouwde synthesizer
+	Preset number	Presetnummer
+	Render Audio…	Audio renderen…
+	Export PDF…	PDF exporteren…
+	Instrument files	Instrumentbestanden
+	PDF saved: {path}	PDF opgeslagen: {path}
+	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
+	Explainers	Uitleg
+	Explainer – Process	Uitleg – proces
+	Explainer – Comparison	Uitleg – vergelijking
+	Explainer – Timeline	Uitleg – tijdlijn
+	Explainer – Big Number	Uitleg – groot getal
+	Explainer – List	Uitleg – lijst
+	Explainer – Architecture	Uitleg – architectuur
+	Three to six steps joined by arrows.	Drie tot zes stappen, verbonden met pijlen.
+	Two sides with a heading and three points each.	Twee kanten met elk een kop en drie punten.
+	Up to five dated events down a line.	Tot vijf gedateerde gebeurtenissen langs een lijn.
+	A large figure with a heading and an explanation.	Een groot getal met een kop en toelichting.
+	Up to five points that can appear one by one.	Tot vijf punten die één voor één kunnen verschijnen.
+	Four boxes joined by connectors that follow them.	Vier vakken, verbonden door meebewegende verbindingslijnen.
+	Step {n}	Stap {n}
+	Show Step {n}	Stap {n} tonen
+	Event {n}	Gebeurtenis {n}
+	Show Event {n}	Gebeurtenis {n} tonen
+	Point {n}	Punt {n}
+	Show Point {n}	Punt {n} tonen
+	Box {n}	Vak {n}
+	Show Box {n}	Vak {n} tonen
+	Left Heading	Linkerkop
+	Right Heading	Rechterkop
+	Left Point {n}	Linkerpunt {n}
+	Right Point {n}	Rechterpunt {n}
+	Number Color	Kleur van het getal
+	Caption	Bijschrift
+	Import layered image	Afbeelding met lagen importeren
+	{name} has several layers. How should it be imported?	{name} heeft meerdere lagen. Hoe moet het worden geïmporteerd?
+	As layers	Als lagen
+	Spatial Analysis	Ruimtelijke analyse
+	Objects	Objecten
+	Motion and Events	Beweging en gebeurtenissen
+	Object Boxes	Objectkaders
+	There are no tracked objects in this project.	Dit project bevat geen gevolgde objecten.
+	No class	Geen klasse
+	Zones	Zones tonen
+	Draw Zone	Zone tekenen
+	Draw Line	Lijn tekenen
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik op de hoeken in de programmamonitor. Enter sluit de zone, Esc annuleert.
+	Click the two ends on the Program monitor. Esc cancels.	Klik op de twee uiteinden in de programmamonitor. Esc annuleert.
+	Shortest stay that is listed	Kortste verblijf dat wordt vermeld
+	Enters	Komt binnen
+	Leaves	Gaat weg
+	Stays	Blijft
+	Crosses	Kruist
+	Draw a zone or a line, then analyze the tracked objects.	Teken een zone of lijn en analyseer daarna de gevolgde objecten.
+	The sequence changed since this analysis. Analyze again.	De sequentie is sinds deze analyse gewijzigd. Analyseer opnieuw.
+	No object reached a zone or a line.	Geen enkel object bereikte een zone of lijn.
+	{shown} of {total} events	{shown} van {total} gebeurtenissen
+	Set Zone	Zone instellen
+	Remove Zone	Zone verwijderen
+	List Zones	Zones weergeven
+	Analyze Zones	Zones analyseren
+	Zone Analysis Results	Resultaten van zoneanalyse
+	Set Spatial Overlay	Ruimtelijke overlay instellen
+	Add Zone	Zone toevoegen
+	Change Zone	Zone wijzigen

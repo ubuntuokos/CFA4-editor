@@ -61,6 +61,13 @@ pub const RDD52_MCA: &str = "DCP.RDD52.011";
 pub const DELIVERY_INTEROP_SUBTITLES: &str = "DCP.DELIV.001";
 pub const RDD52_METADATA_FIELDS: &str = "DCP.RDD52.012";
 pub const RDD52_AREAS: &str = "DCP.RDD52.013";
+pub const KDM_DOCUMENT: &str = "DCP.KDM.001";
+pub const KDM_SIGNATURE: &str = "DCP.KDM.002";
+pub const KDM_WINDOW: &str = "DCP.KDM.003";
+pub const KDM_COMPOSITION: &str = "DCP.KDM.004";
+pub const KDM_KEYS: &str = "DCP.KDM.005";
+pub const KDM_RECIPIENT: &str = "DCP.KDM.006";
+pub const KDM_UNUSED_KEYS: &str = "DCP.KDM.007";
 /// A message of a reference engine (dcp_inspect) that no catalogue rule covers. It is in no
 /// profile; a backend that reports it as `Fail` fails the package.
 pub const REF_ENGINE: &str = "DCP.REF.001";
@@ -142,6 +149,13 @@ pub const RULES: &[Rule] = &[
         "Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)",
         "ISDCF-05",
     ),
+    r(KDM_DOCUMENT, "The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)", "DCP-32"),
+    r(KDM_SIGNATURE, "The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)", "DCP-32"),
+    r(KDM_WINDOW, "The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)", "DCP-32"),
+    r(KDM_COMPOSITION, "The KDM is for a composition of the package (ST 430-1 section 6.3.3)", "DCP-32"),
+    r(KDM_KEYS, "The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)", "DCP-32"),
+    r(KDM_RECIPIENT, "The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)", "DCP-32"),
+    r(KDM_UNUSED_KEYS, "The KDM has no key its composition does not use (ST 430-1 section 6.3.9)", "DCP-32"),
     r(REF_ENGINE, "Reference engine messages outside the catalogue rules", "DCP-04"),
 ];
 

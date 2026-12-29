@@ -321,7 +321,9 @@ packing list and verifies its enveloped `ds:Signature` with `cfa4_dcp::xmldsig`:
 - `NOT_APPLICABLE`: nothing in the package is signed, where the rule is optional.
 
 `DCP.SIG.002` checks, for each verified signature, the certificate chain in `KeyInfo` against
-ST 430-2 6.2 and that the signer has the content signer role (`CS` in its CommonName). A document
+ST 430-2 6.2, at the document's `IssueDate` (the current time when it has none), and that the signer
+of an SMPTE composition playlist has the content signer role (`CS` in its CommonName); Interop
+playlists and packing lists accept any roles (ISDCF Doc 5 Annex A, rules 8 and 9). A document
 whose signature did not verify is `UNCHECKED` here. Whether the root is trusted is not decided.
 
 Not checked natively: that the `Signer`'s `X509IssuerName` matches the certificate, and that names

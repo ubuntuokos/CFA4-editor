@@ -12,8 +12,8 @@ FFmpeg makes the second-opinion reading (`crosscheck.*`) run and the report name
 with Settings > Media Backends > FFmpeg off every `crosscheck.*` row is NOT_RUN and the file still
 does not pass (docs/plans/MEDIA-QC-FFMPEG-KERESZTELLENORZES-2026-11-28.md, X3).
 
-Does NOT certify actual system .deb install, Flatpak sandbox launch, GPU/GUI,
-AppImage AppRun, legal redistribution, or complete dlopen dependency inventory.
+Does NOT certify actual system .deb install, GPU/GUI,
+legal redistribution, or complete dlopen dependency inventory.
 All extracted files, trial prefix installs and imported bundle data are temporary.
 """
 from __future__ import annotations
@@ -95,6 +95,8 @@ FRAME_ACCURATE_MIN_PSNR = 30.0
 
 
 MKV_FIXTURE_NAME = "smart-cut-source.mkv"
+# R2-08c: the frame-accurate Matroska case needs H.264 or HEVC video (MPEG-2 in Matroska cuts on GOPs only).
+MKV_H264_FIXTURE_NAME = "smart-cut-source-h264.mkv"
 
 
 def fixture_ffmpeg() -> str:
@@ -141,6 +143,58 @@ def make_smart_cut_mkv_fixture(ffmpeg: str, work: Path, env: dict[str, str]) -> 
     if not source.is_file() or source.stat().st_size == 0:
         raise AuditError("ffmpeg wrote no Smart Cut Matroska fixture")
     return source
+
+
+def make_smart_cut_mkv_h264_fixture(ffmpeg: str, work: Path, env: dict[str, str]) -> Path:
+    """H.264 with closed GOPs of 10 and AC-3 audio in Matroska (R2-08c: the frame-accurate Matroska case)."""
+    source = work / MKV_H264_FIXTURE_NAME
+    invoke([
+        ffmpeg, "-v", "error", "-y",
+        "-f", "lavfi", "-i", "testsrc2=size=176x144:rate=25",
+        "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", "4",
+        "-c:v", "libx264", "-x264-params", "keyint=10:min-keyint=10:scenecut=0:open-gop=0:bframes=2",
+        "-pix_fmt", "yuv420p", "-c:a", "ac3", "-b:a", "192k",
+        "-f", "matroska", str(source),
+    ], env=env, timeout=60)
+    if not source.is_file() or source.stat().st_size == 0:
+        raise AuditError("ffmpeg wrote no Smart Cut H.264 Matroska fixture")
+    return source
+
+
+def mkv_h264_companion(source: Path) -> Path | None:
+    """The H.264 Matroska twin of the Smart Cut fixture, when `audit` made one."""
+    twin = source.with_name(MKV_H264_FIXTURE_NAME)
+    return twin if twin.is_file() else None
+
+
+def smart_cut_mkv_frame_accurate_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) -> dict:
+    """Matroska to Matroska frame accurately: the boundary pictures re-encoded, the whole GOPs and the
+    audio copied, verified by the executor and read back (R2-08c)."""
+    work.mkdir(parents=True, exist_ok=True)
+    output = work / "smart-cut-frame-accurate.mkv"
+    first, end = FRAME_ACCURATE_RANGE
+    cut = {"path": str(source), "in": {"frame": first}, "out": {"frame": end},
+           "mode": "frame-accurate", "output": str(output), "confirm": True}
+    steps = [
+        {"id": "export.plan", "params": cut},
+        {"id": "export.start", "params": cut},
+        {"id": "export.analyze", "params": {"path": str(output)}},
+    ]
+    script = work / "smart-cut-mkv-frame-accurate.jsonl"
+    script.write_text("".join(json.dumps(step) + "\n" for step in steps), encoding="utf-8")
+    results = run_results(invoke([str(cli), "run", str(script), "--data-dir", str(work / "data")],
+                                 env=env, timeout=180))
+    if len(results) != len(steps) or not all(r.get("ok") for r in results):
+        raise AuditError(f"Smart Cut Matroska frame-accurate smoke failed: {results}")
+    planned, done, back = (r.get("result") or {} for r in results)
+    tracks = (done.get("audio") or {}).get("tracks") or []
+    if len(tracks) != 1:
+        raise AuditError(f"Smart Cut Matroska frame-accurate smoke: the audio was not copied: {done}")
+    # The Matroska report nests the picture figures under `video` (the audio has its own report).
+    video = (done.get("report") or {}).get("video") or {}
+    result = check_frame_accurate(output, planned, {**done, "report": video}, back, codec="h264")
+    result.update(scope="SMART_CUT_MKV_TO_MKV_FRAME_ACCURATE_IN_PACKAGED_CLI", audio_tracks=len(tracks))
+    return result
 
 
 def mkv_companion(source: Path) -> Path | None:
@@ -260,10 +314,14 @@ def smart_cut_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) ->
     mkv = mkv_companion(source)
     if mkv is not None:
         result["matroska"] = smart_cut_mkv_smoke(cli, mkv, work / "mkv", env)
+    h264 = mkv_h264_companion(source)
+    if h264 is not None:
+        result["matroska_frame_accurate"] = smart_cut_mkv_frame_accurate_smoke(cli, h264, work / "mkv-fa", env)
     return result
 
 
-def check_frame_accurate(output: Path, planned: dict, done: dict, back: dict) -> dict:
+def check_frame_accurate(output: Path, planned: dict, done: dict, back: dict,
+                         codec: str = "mpeg2-video") -> dict:
     """The frame-accurate cut: boundaries re-encoded, whole GOPs copied, verified and readable."""
     ready = (planned.get("boundaryReencode") or {}).get("ready")
     summary = planned.get("summary") or {}
@@ -277,7 +335,7 @@ def check_frame_accurate(output: Path, planned: dict, done: dict, back: dict) ->
         raise AuditError(f"Smart Cut smoke: the frame-accurate cut was not verified: {done}")
     if not output.is_file() or output.stat().st_size != done.get("bytes"):
         raise AuditError("Smart Cut smoke: the frame-accurate output differs from the reported file")
-    if back.get("codec") != "mpeg2-video" or back.get("frames") != FRAME_ACCURATE_FRAMES:
+    if back.get("codec") != codec or back.get("frames") != FRAME_ACCURATE_FRAMES:
         raise AuditError(f"Smart Cut smoke: the frame-accurate output reads back wrong: {back}")
     return {"frames": FRAME_ACCURATE_FRAMES, "copied": report["copied"],
             "reencoded": report["reencoded"], "min_psnr": psnr}
@@ -606,68 +664,6 @@ def stage_deb(package: Path, target: Path, version: str,
     }
 
 
-def stage_appimage(package: Path, target: Path, version: str,
-                   env: dict[str, str], fixture: Path, qc_fixture: Path) -> dict:
-    work = target / "appimage-unpacked"
-    work.mkdir()
-    invoke([str(package), "--appimage-extract"], cwd=work, env=env, timeout=120)
-    appdir = work / "squashfs-root"
-    if not (appdir / "AppRun").exists():
-        raise AuditError("AppImage extract has no AppRun")
-    binaries = [appdir / "usr/bin/cfa4-cli"]
-    assert_cfa4_is_the_qt_launcher(appdir / "usr/bin", "the AppImage")
-    assert_no_gopchop(appdir, "the AppImage")
-    return {
-        "scope": "APPIMAGE_EXTRACT_AND_CLI_SMOKE_NOT_APPRUN",
-        **cli_smoke(binaries[0], version, env),
-        "smart_cut": smart_cut_smoke(binaries[0], fixture, target / "appimage-smart-cut", env),
-        "qc": qc_smoke(binaries[0], qc_fixture, target / "appimage-qc", env),
-        "qc_profiles": qc_profiles_smoke(binaries[0], qc_fixture, target / "appimage-qc-profiles", env),
-        "ff": ff_smoke(binaries[0], qc_fixture, target / "appimage-ff", env),
-        "libraries": [library_inventory(path, env=env) for path in binaries],
-        "cleanup": "temporary AppDir extracted files removed",
-    }
-
-
-def stage_flatpak(package: Path, target: Path, env: dict[str, str]) -> dict:
-    # Import to a private temporary OSTree repo, not ~/.local/share/flatpak or
-    # the system installation. Neither app nor runtime is installed.
-    repo = target / "private-flatpak-repo"
-    invoke(["ostree", "init", f"--repo={repo}", "--mode=archive-z2"], env=env)
-    invoke(["flatpak", "build-import-bundle", str(repo), str(package)], env=env,
-           timeout=120)
-    refs = invoke(["ostree", f"--repo={repo}", "refs"], env=env).splitlines()
-    prefix = f"app/{APP_ID}/x86_64/"
-    found = sorted(ref for ref in refs if ref.startswith(prefix))
-    if len(found) != 1:
-        raise AuditError(f"Flatpak bundle unexpected app refs: {refs}")
-    return {
-        "scope": "PRIVATE_BUNDLE_IMPORT_NOT_FLATPAK_INSTALL_OR_RUNTIME",
-        "ref": found[0],
-        "cleanup": "private temporary OSTree repo removed",
-    }
-
-
-def flatpak_payload(target: Path, ref: str, version: str, env: dict[str, str],
-                    fixture: Path, qc_fixture: Path) -> dict:
-    """The bundle's /app tree, checked out of the private repo: the same CLI and Smart Cut smoke
-    on the host (not inside the Flatpak sandbox or runtime)."""
-    repo = target / "private-flatpak-repo"
-    tree = target / "flatpak-checkout"
-    invoke(["ostree", f"--repo={repo}", "checkout", "--user-mode", ref, str(tree)], env=env,
-           timeout=120)
-    cli = tree / "files/bin/cfa4-cli"
-    assert_no_gopchop(tree, "the Flatpak bundle")
-    return {
-        "scope": "CHECKOUT_AND_CLI_SMOKE_ON_HOST_NOT_FLATPAK_SANDBOX",
-        **cli_smoke(cli, version, env),
-        "smart_cut": smart_cut_smoke(cli, fixture, target / "flatpak-smart-cut", env),
-        "qc": qc_smoke(cli, qc_fixture, target / "flatpak-qc", env),
-        "qc_profiles": qc_profiles_smoke(cli, qc_fixture, target / "flatpak-qc-profiles", env),
-        "ff": ff_smoke(cli, qc_fixture, target / "flatpak-ff", env),
-    }
-
-
 def check_platform() -> None:
     if sys.platform != "linux" or os.uname().machine != "x86_64":
         raise AuditError("F5 requires Ubuntu 26.04 x86_64")
@@ -684,7 +680,7 @@ def check_platform() -> None:
 
 def audit(dist: Path, version: str) -> dict:
     check_platform()
-    # Verify integrity of all four artifacts before executing any CFA4 binary.
+    # Verify integrity of both artifacts before executing any CFA4 binary.
     structure = verify_package_set(dist, version)
     basename = f"cfa4-{version}-linux-x86_64"
     with tempfile.TemporaryDirectory(prefix="cfa4-f5-staging-") as tmp:
@@ -693,23 +689,17 @@ def audit(dist: Path, version: str) -> dict:
         ffmpeg = fixture_ffmpeg()
         fixture = make_smart_cut_fixture(ffmpeg, root, env)
         make_smart_cut_mkv_fixture(ffmpeg, root, env)
+        make_smart_cut_mkv_h264_fixture(ffmpeg, root, env)
         qc_fixture = make_qc_fixture(ffmpeg, root, env)
-        flatpak = stage_flatpak(dist / f"{basename}.flatpak", root, env)
-        flatpak["payload"] = flatpak_payload(root, flatpak["ref"], version, env, fixture, qc_fixture)
         result = {
             "schema": "CFA4_F5_STAGING_V1",
             "build_version": version,
             "structure": structure["status"],
             "tarball": stage_tarball(dist / f"{basename}.tar.gz", root, version, env, fixture, qc_fixture),
             "deb": stage_deb(dist / f"{basename}.deb", root, version, env, fixture, qc_fixture),
-            "appimage": stage_appimage(dist / f"{basename}.AppImage", root, version, env, fixture, qc_fixture),
-            "flatpak": flatpak,
             "status": "PASS_STAGING_ONLY",
             "not_proven": [
                 "clean VM .deb install and removal",
-                "Flatpak runtime install/sandbox launch/removal",
-                "AppImage AppRun GUI launch",
-                "cfa4-cli ff inside the Flatpak sandbox (the smoke runs on the host checkout; paths outside home, /media, /run/media and /mnt are a run error there)",
                 "KDE/GNOME/Cinnamon desktop integration",
                 "GPU, dynamic-loaded libraries, licensing and distribution",
             ],

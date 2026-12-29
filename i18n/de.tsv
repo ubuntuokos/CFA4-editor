@@ -6573,6 +6573,14 @@
 	No changes	Keine Änderungen
 	The project changed; this plan was not applied.	Das Projekt hat sich geändert; dieser Plan wurde nicht angewendet.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Gerätewahl
+	Preview and compositing	Vorschau und Compositing
+	CPU only	Nur CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Herstellerspezifische Backends zulassen (z. B. den NVIDIA-Decoder)
+	Reset to Automatic	Auf Automatisch zurücksetzen
+	A change applies after CFA4 restarts.	Eine Änderung gilt nach einem Neustart von CFA4.
+	The saved choices cannot be used: {warning}	Die gespeicherten Einstellungen sind nicht verwendbar: {warning}
+	The choice was not saved: {error}	Die Auswahl wurde nicht gespeichert: {error}
 	Add 3D Light	3D-Licht hinzufügen
 	Add 3D Scene Node	3D-Szenenknoten hinzufügen
 	Add Virtual Camera	Virtuelle Kamera hinzufügen
@@ -7160,3 +7168,204 @@
 	The studio {name} could not be loaded: {error}	Das Studio {name} konnte nicht geladen werden: {error}
 	Audio Input	Audioeingang
 	Audio Output	Audioausgang
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	Die KDM ist wohlgeformt und nennt eine Komposition, einen Gültigkeitszeitraum und Schlüssel (ST 430-1 Abschnitt 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Die Signatur der KDM wird bestätigt und deckt beide authentifizierten Teile ab (ST 430-1 Abschnitt 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Der Gültigkeitszeitraum der KDM enthält den Zeitpunkt der Prüfung (ST 430-1 Abschnitte 6.3.7 und 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	Die KDM gehört zu einer Komposition des Pakets (ST 430-1 Abschnitt 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	Die KDM hat für jede verschlüsselte Spurdatei ihrer Komposition einen Schlüssel (ST 430-1 Abschnitt 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Der Empfänger der KDM ist das angegebene Zertifikat des Zielgeräts (ST 430-1 Abschnitt 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	Die KDM enthält keinen Schlüssel, den ihre Komposition nicht verwendet (ST 430-1 Abschnitt 6.3.9)
+	KDM Delivery	KDM-Auslieferung
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Die Ebenen werden im linearen Licht gemischt, daher können weiche Kanten und halbtransparente Ebenen vom Zeichenprogramm abweichen. Für eine exakte Übereinstimmung mit der Datei zusammengeführt importieren.
+	The file stores no merged picture: it was built from the layers.	Die Datei enthält kein zusammengeführtes Bild: Es wurde aus den Ebenen erzeugt.
+	16 bits per channel were reduced to 8.	16 Bit pro Kanal wurden auf 8 reduziert.
+	Text came in as pixels and cannot be edited.	Text wurde als Pixel übernommen und kann nicht bearbeitet werden.
+	A smart object came in as its stored pixels.	Ein Smartobjekt wurde mit seinen gespeicherten Pixeln übernommen.
+	Layer effects were left out.	Ebeneneffekte wurden ausgelassen.
+	A vector mask was left out.	Eine Vektormaske wurde ausgelassen.
+	An adjustment or fill layer was left out.	Eine Einstellungs- oder Füllebene wurde ausgelassen.
+	Layer data that is not understood was skipped.	Nicht verstandene Ebenendaten wurden übersprungen.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Eine Schnittmaske wurde auf die Transparenz der Ebene angewendet; Verschieben der Ebene entfernt sie von ihrer Basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Beschneiden auf eine Gruppe wird nicht unterstützt: Die Ebene wurde unbeschnitten importiert.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Der Modus svg:plus wurde als Linear Dodge (Add) importiert, was ihn nur annähert.
+	The blend mode is not supported and was imported as Normal.	Der Mischmodus wird nicht unterstützt und wurde als Normal importiert.
+	A pass-through group with less than full opacity can look different.	Eine hindurchwirkende Gruppe mit weniger als voller Deckkraft kann anders aussehen.
+	An empty layer was left out.	Eine leere Ebene wurde ausgelassen.
+	Music Score	Partitur
+	New Score	Neue Partitur
+	Add Track	Spur hinzufügen
+	Remove Track	Spur entfernen
+	Piano Roll	Klavierrolle
+	Sheet Music	Notenblatt
+	Quantize	Quantisieren
+	Transpose Up	Aufwärts transponieren
+	Transpose Down	Abwärts transponieren
+	This sequence has no score.	Diese Sequenz hat keine Partitur.
+	MIDI and MusicXML files	MIDI- und MusicXML-Dateien
+	Use for AI tasks	Für KI-Aufgaben verwenden
+	This card drives the display, so a large AI task can make it stutter.	Diese Karte steuert den Bildschirm, daher kann eine große KI-Aufgabe ihn ruckeln lassen.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kann nicht feststellen, ob diese Karte einen Bildschirm steuert, daher wird sie so behandelt, als täte sie es.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kann die Speichergröße oder die Adresse dieser Karte nicht lesen, daher kann sie nicht für KI-Aufgaben eingestellt werden.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 listet die vom System gemeldeten GPUs und NPUs auf und ändert nichts am System; „Für KI-Aufgaben verwenden“ ist nur eine Einstellung von CFA4. Jeder Auftrag läuft außerdem auf der CPU, wenn ihn kein Beschleuniger übernehmen kann.
+	Automatic Switching…	Automatisches Umschalten…
+	Automatic Switching	Automatisches Umschalten
+	Separate microphones	Getrennte Mikrofone
+	Transcript speakers (less accurate)	Sprecher aus dem Transkript (ungenauer)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Kürzeste Einstellung (s):
+	Cut before speech (s):	Schnitt vor dem Sprechen (s):
+	Not a microphone	Kein Mikrofon
+	No camera	Keine Kamera
+	None (keep the shot)	Keine (Einstellung behalten)
+	The multi-camera source has no transcript with speakers.	Die Multikameraquelle hat kein Transkript mit Sprechern.
+	Starts on {camera}	Beginnt mit {camera}
+	No cuts: nobody speaks long enough to switch.	Keine Schnitte: Niemand spricht lange genug zum Umschalten.
+	{n} cut(s)	{n} Schnitt(e)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Die lokale Inferenz-Laufzeit ist nicht installiert.
+	The local inference runtime is not running. Turn it on first.	Die lokale Inferenz-Laufzeit läuft nicht. Schalte sie zuerst ein.
+	Confirm the expert-use warning first.	Bestätige zuerst den Hinweis zur Expertennutzung.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Die Inferenz-Engine hat nicht geantwortet oder wurde beendet. Schalte die Laufzeit aus und wieder ein.
+	The runtime does not support this model or this engine version.	Die Laufzeit unterstützt dieses Modell oder diese Engine-Version nicht.
+	The model files are missing or have changed. Check the model in the Model Manager.	Die Modelldateien fehlen oder wurden verändert. Prüfe das Modell im Modellmanager.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Die Lizenz dieses Modells wurde noch nicht akzeptiert. Akzeptiere sie im Modellmanager.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Es ist nicht genug Speicher vorhanden, oder das Gerät ist belegt oder nicht verfügbar. Versuche es später erneut oder wähle ein kleineres Modell.
+	The security policy refused the request.	Die Sicherheitsrichtlinie hat die Anfrage abgelehnt.
+	The runtime could not complete the request. The details are in the diagnostics export.	Die Laufzeit konnte die Anfrage nicht abschließen. Die Einzelheiten stehen im Diagnoseexport.
+	Arrow	Pfeil
+	Straight	Gerade
+	Elbow	Winklig
+	Line Width	Linienstärke
+	Start Cap	Anfangsende
+	End Cap	Endende
+	Route	Verlauf
+	New Arrow	Neuer Pfeil
+	Connect Line	Linie verbinden
+	Disconnect Line	Linie trennen
+# CFA4-HUMANIZER-001
+	Accept	Übernehmen
+	Added: {kind} “{value}”	Hinzugefügt: {kind} „{value}“
+	Check rewrite	Überarbeitung prüfen
+	Formal and informal address are mixed	Du und Sie werden gemischt
+	Humanizer	Textvermenschlicher
+	Long sentences: {words} words on average	Lange Sätze: im Schnitt {words} Wörter
+	Missing or changed: {kind} “{value}”	Fehlt oder geändert: {kind} „{value}“
+	No style hints	Keine Stilhinweise
+	Nothing protected changed	Nichts Geschütztes wurde geändert
+	Number	Zahl
+	Original	Ausgangstext
+	Pasted text	Eingefügter Text
+	Protected content	Geschützte Inhalte
+	Quotation	Zitat
+	Rewrite	Überarbeitung
+	Rewrite applied	Überarbeitung übernommen
+	Stock phrase: “{phrase}”	Floskel: „{phrase}“
+	Style hints	Stilhinweise
+	Term	Begriff
+	Text to Speech script	Sprechtext der Sprachausgabe
+	Tidy up	Aufräumen
+	{count} sentences start with “{word}”	{count} Sätze beginnen mit „{word}“
+	Blocked: not permitted	Gesperrt: nicht erlaubt
+	Blocked: worker missing	Gesperrt: Worker fehlt
+	Compress	Komprimieren
+	Compression job {job} started	Komprimierungsauftrag {job} gestartet
+	GPU features, comma separated	GPU-Funktionen, durch Komma getrennt
+	Manifest file	Manifestdatei
+	Missing GPU features: {features}	Fehlende GPU-Funktionen: {features}
+	Not valid: {count} problems	Ungültig: {count} Probleme
+	Other	Andere
+	Scratch directory	Arbeitsverzeichnis
+	Source files, comma separated	Quelldateien, durch Komma getrennt
+	Store directory	Speicherverzeichnis
+	Supported	Unterstützt
+	Supported with limitations	Eingeschränkt unterstützt
+	Template manifest	Vorlagen-Manifest
+	Texture Compression…	Texturkomprimierung…
+	Valid: {files} files checked	Gültig: {files} Dateien geprüft
+	H.266/VVC software encoding (VVenC)	H.266/VVC-Softwarekodierung (VVenC)
+	Import notes	Hinweise zum Import
+	Export notes	Hinweise zum Export
+	Caption files	Untertiteldateien
+	No camera parallax: using the Subspace Warp	Keine Kameraparallaxe: Subspace Warp wird verwendet
+	No camera pose found: using the Subspace Warp	Keine Kamerapose gefunden: Subspace Warp wird verwendet
+	Shows the 3-D Camera effect that was rendered last.	Zeigt den zuletzt gerenderten 3D-Kamera-Effekt.
+	Do not change	Nicht ändern
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Zielzertifikat…
+	Choose the KDM files	KDM-Dateien auswählen
+	KDM files (*.xml);;All files (*)	KDM-Dateien (*.xml);;Alle Dateien (*)
+	Choose the target device certificate	Zertifikat des Zielgeräts auswählen
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Zertifikate (*.pem *.crt *.cer *.der);;Alle Dateien (*)
+	No KDM selected	Keine KDM ausgewählt
+	KDM files: {n}	KDM-Dateien: {n}
+	Target certificate: {name}	Zielzertifikat: {name}
+	KDM checks	KDM-Prüfungen
+	All KDMs	Alle KDMs
+	Choose Instrument…	Instrument wählen…
+	Built-in synthesizer	Integrierter Synthesizer
+	Preset number	Presetnummer
+	Render Audio…	Audio rendern…
+	Export PDF…	Als PDF exportieren…
+	Instrument files	Instrumentdateien
+	PDF saved: {path}	PDF gespeichert: {path}
+	Could not write the PDF file.	Die PDF-Datei konnte nicht geschrieben werden.
+	Explainers	Erklärvideos
+	Explainer – Process	Erklärung – Ablauf
+	Explainer – Comparison	Erklärung – Vergleich
+	Explainer – Timeline	Erklärung – Zeitleiste
+	Explainer – Big Number	Erklärung – große Zahl
+	Explainer – List	Erklärung – Liste
+	Explainer – Architecture	Erklärung – Architektur
+	Three to six steps joined by arrows.	Drei bis sechs Schritte, durch Pfeile verbunden.
+	Two sides with a heading and three points each.	Zwei Seiten mit je einer Überschrift und drei Punkten.
+	Up to five dated events down a line.	Bis zu fünf datierte Ereignisse entlang einer Linie.
+	A large figure with a heading and an explanation.	Eine große Zahl mit Überschrift und Erläuterung.
+	Up to five points that can appear one by one.	Bis zu fünf Punkte, die nacheinander erscheinen können.
+	Four boxes joined by connectors that follow them.	Vier Kästen, durch mitlaufende Verbinder verbunden.
+	Step {n}	Schritt {n}
+	Show Step {n}	Schritt {n} anzeigen
+	Event {n}	Ereignis {n}
+	Show Event {n}	Ereignis {n} anzeigen
+	Point {n}	Punkt {n}
+	Show Point {n}	Punkt {n} anzeigen
+	Box {n}	Kasten {n}
+	Show Box {n}	Kasten {n} anzeigen
+	Left Heading	Linke Überschrift
+	Right Heading	Rechte Überschrift
+	Left Point {n}	Linker Punkt {n}
+	Right Point {n}	Rechter Punkt {n}
+	Number Color	Farbe der Zahl
+	Caption	Bildunterschrift
+	Import layered image	Ebenenbild importieren
+	{name} has several layers. How should it be imported?	{name} hat mehrere Ebenen. Wie soll importiert werden?
+	As layers	Als Ebenen
+	Spatial Analysis	Räumliche Analyse
+	Objects	Objekte
+	Motion and Events	Bewegung und Ereignisse
+	Object Boxes	Objektrahmen
+	There are no tracked objects in this project.	In diesem Projekt gibt es keine verfolgten Objekte.
+	No class	Keine Klasse
+	Zones	Zonen
+	Draw Zone	Zone zeichnen
+	Draw Line	Linie zeichnen
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klicke auf dem Programmmonitor die Ecken an. Enter schließt die Zone, Esc bricht ab.
+	Click the two ends on the Program monitor. Esc cancels.	Klicke auf dem Programmmonitor die beiden Enden an. Esc bricht ab.
+	Shortest stay that is listed	Kürzester Aufenthalt, der aufgeführt wird
+	Enters	Betritt
+	Leaves	Verlässt
+	Stays	Bleibt
+	Crosses	Überquert
+	Draw a zone or a line, then analyze the tracked objects.	Zeichne eine Zone oder Linie und analysiere dann die verfolgten Objekte.
+	The sequence changed since this analysis. Analyze again.	Die Sequenz hat sich seit dieser Analyse geändert. Analysiere erneut.
+	No object reached a zone or a line.	Kein Objekt hat eine Zone oder Linie erreicht.
+	{shown} of {total} events	{shown} von {total} Ereignissen
+	Set Zone	Zone festlegen
+	Remove Zone	Zone entfernen
+	List Zones	Zonen auflisten
+	Analyze Zones	Zonen analysieren
+	Zone Analysis Results	Ergebnisse der Zonenanalyse
+	Set Spatial Overlay	Räumliche Überlagerung festlegen
+	Add Zone	Zone hinzufügen
+	Change Zone	Zone ändern

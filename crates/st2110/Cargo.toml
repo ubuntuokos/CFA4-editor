@@ -11,6 +11,8 @@ workspace = true
 
 [dependencies]
 thiserror = { workspace = true }
+# UDP sockets with SO_REUSEADDR, a big receive buffer and multicast membership (safe API; already in the lockfile)
+socket2 = { version = "0.6", features = ["all"] }
 
 [dev-dependencies]
 cfa4-testkit = { workspace = true }

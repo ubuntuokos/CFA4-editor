@@ -6521,6 +6521,14 @@
 	No changes	변경 없음
 	The project changed; this plan was not applied.	프로젝트가 변경되어 이 계획은 적용되지 않았습니다.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	장치 선택
+	Preview and compositing	미리보기 및 합성
+	CPU only	CPU만
+	Allow vendor-specific backends (such as NVIDIA's decoder)	벤더 전용 백엔드 허용(예: NVIDIA 디코더)
+	Reset to Automatic	자동으로 되돌리기
+	A change applies after CFA4 restarts.	변경 사항은 CFA4를 다시 시작한 후 적용됩니다.
+	The saved choices cannot be used: {warning}	저장된 선택을 사용할 수 없습니다: {warning}
+	The choice was not saved: {error}	선택을 저장하지 못했습니다: {error}
 	Add 3D Light	3D 조명 추가
 	Add 3D Scene Node	3D 장면 노드 추가
 	Add Virtual Camera	가상 카메라 추가
@@ -7133,3 +7141,204 @@
 	The studio {name} could not be loaded: {error}	{name} 스튜디오를 불러올 수 없습니다: {error}
 	Audio Input	오디오 입력
 	Audio Output	오디오 출력
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM이 올바르게 구성되어 있으며 컴포지션, 유효 기간, 키를 지정한다 (ST 430-1 절 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM 서명이 검증되며 인증된 두 부분을 모두 포함한다 (ST 430-1 절 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM 유효 기간에 검사 시각이 포함된다 (ST 430-1 절 6.3.7 및 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM은 패키지의 컴포지션용이다 (ST 430-1 절 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM에 컴포지션의 암호화된 각 트랙 파일용 키가 있다 (ST 430-1 절 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM 수신자는 지정된 대상 장치 인증서이다 (ST 430-1 절 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM에 컴포지션이 사용하지 않는 키가 없다 (ST 430-1 절 6.3.9)
+	KDM Delivery	KDM 전달
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	레이어는 선형 광에서 혼합되므로 부드러운 가장자리와 반투명 레이어가 그림 프로그램과 다를 수 있습니다. 파일과 정확히 일치시키려면 병합하여 가져오세요.
+	The file stores no merged picture: it was built from the layers.	파일에 병합 이미지가 없어 레이어로 만들었습니다.
+	16 bits per channel were reduced to 8.	채널당 16비트를 8비트로 줄였습니다.
+	Text came in as pixels and cannot be edited.	텍스트는 픽셀로 가져와 편집할 수 없습니다.
+	A smart object came in as its stored pixels.	고급 개체는 저장된 픽셀로 가져왔습니다.
+	Layer effects were left out.	레이어 효과는 생략했습니다.
+	A vector mask was left out.	벡터 마스크는 생략했습니다.
+	An adjustment or fill layer was left out.	조정 또는 칠 레이어는 생략했습니다.
+	Layer data that is not understood was skipped.	알 수 없는 레이어 데이터는 건너뛰었습니다.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	클리핑 마스크를 레이어 투명도에 적용했습니다. 레이어를 옮기면 기준 레이어에서 벗어납니다.
+	Clipping to a group is not supported: the layer was imported unclipped.	그룹에 클리핑하는 기능은 지원하지 않아 클리핑 없이 가져왔습니다.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus 모드는 Linear Dodge (Add)로 가져왔으며 근사값입니다.
+	The blend mode is not supported and was imported as Normal.	지원하지 않는 혼합 모드여서 Normal로 가져왔습니다.
+	A pass-through group with less than full opacity can look different.	불투명도가 100% 미만인 통과 그룹은 다르게 보일 수 있습니다.
+	An empty layer was left out.	빈 레이어는 생략했습니다.
+	Music Score	음악 악보
+	New Score	새 악보
+	Add Track	트랙 추가
+	Remove Track	트랙 제거
+	Piano Roll	피아노 롤
+	Sheet Music	오선보
+	Quantize	퀀타이즈
+	Transpose Up	위로 조옮김
+	Transpose Down	아래로 조옮김
+	This sequence has no score.	이 시퀀스에는 악보가 없습니다.
+	MIDI and MusicXML files	MIDI 및 MusicXML 파일
+	Use for AI tasks	AI 작업에 사용
+	This card drives the display, so a large AI task can make it stutter.	이 카드는 화면을 구동하므로 큰 AI 작업이 화면을 끊기게 할 수 있습니다.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4는 이 카드가 화면을 구동하는지 알 수 없으므로 구동하는 것으로 간주합니다.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4가 이 카드의 메모리 크기나 주소를 읽을 수 없어 AI 작업용으로 설정할 수 없습니다.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4는 시스템이 보고하는 GPU와 NPU를 나열하며 시스템은 아무것도 변경하지 않습니다. “AI 작업에 사용”은 CFA4만의 설정입니다. 가속기가 처리할 수 없는 경우 모든 작업은 CPU에서도 실행됩니다.
+	Automatic Switching…	자동 전환…
+	Automatic Switching	자동 전환
+	Separate microphones	개별 마이크
+	Transcript speakers (less accurate)	자막 기록의 화자(정확도 낮음)
+	Wide camera:	와이드 카메라:
+	Shortest shot (s):	가장 짧은 샷(초):
+	Cut before speech (s):	발화 전 컷(초):
+	Not a microphone	마이크 아님
+	No camera	카메라 없음
+	None (keep the shot)	없음(샷 유지)
+	The multi-camera source has no transcript with speakers.	멀티 카메라 소스에 화자가 있는 자막 기록이 없습니다.
+	Starts on {camera}	{camera}에서 시작
+	No cuts: nobody speaks long enough to switch.	컷 없음: 전환할 만큼 오래 말하는 사람이 없습니다.
+	{n} cut(s)	컷 {n}개
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	로컬 추론 런타임이 설치되어 있지 않습니다.
+	The local inference runtime is not running. Turn it on first.	로컬 추론 런타임이 실행 중이 아닙니다. 먼저 켜세요.
+	Confirm the expert-use warning first.	먼저 전문가용 경고를 확인하세요.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	추론 엔진이 응답하지 않거나 중지되었습니다. 런타임을 껐다가 다시 켜세요.
+	The runtime does not support this model or this engine version.	런타임이 이 모델 또는 이 엔진 버전을 지원하지 않습니다.
+	The model files are missing or have changed. Check the model in the Model Manager.	모델 파일이 없거나 변경되었습니다. 모델 관리자에서 모델을 확인하세요.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	이 모델의 라이선스에 아직 동의하지 않았습니다. 모델 관리자에서 동의하세요.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	메모리가 부족하거나 장치가 사용 중이거나 사용할 수 없습니다. 나중에 다시 시도하거나 더 작은 모델을 선택하세요.
+	The security policy refused the request.	보안 정책이 요청을 거부했습니다.
+	The runtime could not complete the request. The details are in the diagnostics export.	런타임이 요청을 완료하지 못했습니다. 자세한 내용은 진단 내보내기에 있습니다.
+	Arrow	화살표
+	Straight	직선
+	Elbow	꺾은선
+	Line Width	선 두께
+	Start Cap	시작 끝모양
+	End Cap	마지막 끝모양
+	Route	경로
+	New Arrow	새 화살표
+	Connect Line	선 연결
+	Disconnect Line	선 연결 해제
+# CFA4-HUMANIZER-001
+	Accept	수락
+	Added: {kind} “{value}”	추가됨: {kind} “{value}”
+	Check rewrite	다시 쓴 글 검사
+	Formal and informal address are mixed	높임말과 반말이 섞여 있습니다
+	Humanizer	글 자연스럽게 다듬기
+	Long sentences: {words} words on average	긴 문장: 평균 {words}단어
+	Missing or changed: {kind} “{value}”	빠졌거나 바뀜: {kind} “{value}”
+	No style hints	문체 지적 사항 없음
+	Nothing protected changed	보호 대상은 바뀌지 않았습니다
+	Number	숫자
+	Original	원문
+	Pasted text	붙여 넣은 텍스트
+	Protected content	보호 대상
+	Quotation	인용문
+	Rewrite	다시 쓴 글
+	Rewrite applied	다시 쓴 글을 적용했습니다
+	Stock phrase: “{phrase}”	상투적 표현: “{phrase}”
+	Style hints	문체 지적
+	Term	용어
+	Text to Speech script	텍스트 음성 변환 원고
+	Tidy up	정돈
+	{count} sentences start with “{word}”	{count}개 문장이 “{word}”(으)로 시작합니다
+	Blocked: not permitted	차단됨: 허용되지 않음
+	Blocked: worker missing	차단됨: 작업 프로세스 없음
+	Compress	압축
+	Compression job {job} started	압축 작업 {job}을(를) 시작했습니다
+	GPU features, comma separated	GPU 기능(쉼표로 구분)
+	Manifest file	매니페스트 파일
+	Missing GPU features: {features}	누락된 GPU 기능: {features}
+	Not valid: {count} problems	유효하지 않음: 문제 {count}개
+	Other	기타
+	Scratch directory	임시 폴더
+	Source files, comma separated	원본 파일(쉼표로 구분)
+	Store directory	저장 폴더
+	Supported	지원됨
+	Supported with limitations	제한적으로 지원됨
+	Template manifest	템플릿 매니페스트
+	Texture Compression…	텍스처 압축…
+	Valid: {files} files checked	유효함: 파일 {files}개 확인함
+	H.266/VVC software encoding (VVenC)	H.266/VVC 소프트웨어 인코딩(VVenC)
+	Import notes	가져오기 참고 사항
+	Export notes	내보내기 참고 사항
+	Caption files	자막 파일
+	No camera parallax: using the Subspace Warp	카메라 시차가 없습니다: Subspace Warp를 사용합니다
+	No camera pose found: using the Subspace Warp	카메라 자세를 찾지 못했습니다: Subspace Warp를 사용합니다
+	Shows the 3-D Camera effect that was rendered last.	마지막으로 렌더링된 3D 카메라 효과를 표시합니다.
+	Do not change	변경 안 함
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	대상 인증서…
+	Choose the KDM files	KDM 파일 선택
+	KDM files (*.xml);;All files (*)	KDM 파일 (*.xml);;모든 파일 (*)
+	Choose the target device certificate	대상 장치 인증서 선택
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	인증서 (*.pem *.crt *.cer *.der);;모든 파일 (*)
+	No KDM selected	선택한 KDM 없음
+	KDM files: {n}	KDM 파일: {n}
+	Target certificate: {name}	대상 인증서: {name}
+	KDM checks	KDM 검사
+	All KDMs	모든 KDM
+	Choose Instrument…	악기…
+	Built-in synthesizer	내장 신시사이저
+	Preset number	프리셋 번호
+	Render Audio…	오디오 렌더링…
+	Export PDF…	PDF 내보내기…
+	Instrument files	악기 파일
+	PDF saved: {path}	PDF 저장됨: {path}
+	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
+	Explainers	설명 영상
+	Explainer – Process	설명 – 과정
+	Explainer – Comparison	설명 – 비교
+	Explainer – Timeline	설명 – 타임라인
+	Explainer – Big Number	설명 – 큰 숫자
+	Explainer – List	설명 – 목록
+	Explainer – Architecture	설명 – 아키텍처
+	Three to six steps joined by arrows.	화살표로 연결한 3~6단계.
+	Two sides with a heading and three points each.	제목과 항목 세 개가 있는 두 쪽.
+	Up to five dated events down a line.	선을 따라 배치한 날짜별 사건(최대 5개).
+	A large figure with a heading and an explanation.	제목과 설명이 있는 큰 숫자.
+	Up to five points that can appear one by one.	하나씩 나타낼 수 있는 항목(최대 5개).
+	Four boxes joined by connectors that follow them.	따라 움직이는 연결선으로 이은 상자 네 개.
+	Step {n}	{n}단계
+	Show Step {n}	{n}단계 표시
+	Event {n}	사건 {n}
+	Show Event {n}	사건 {n} 표시
+	Point {n}	항목 {n}
+	Show Point {n}	항목 {n} 표시
+	Box {n}	상자 {n}
+	Show Box {n}	상자 {n} 표시
+	Left Heading	왼쪽 제목
+	Right Heading	오른쪽 제목
+	Left Point {n}	왼쪽 항목 {n}
+	Right Point {n}	오른쪽 항목 {n}
+	Number Color	숫자 색상
+	Caption	캡션
+	Import layered image	레이어 이미지 가져오기
+	{name} has several layers. How should it be imported?	{name}에 레이어가 여러 개 있습니다. 어떻게 가져올까요?
+	As layers	레이어로
+	Spatial Analysis	공간 분석
+	Objects	개체
+	Motion and Events	움직임 및 이벤트
+	Object Boxes	개체 테두리
+	There are no tracked objects in this project.	이 프로젝트에는 추적된 개체가 없습니다.
+	No class	클래스 없음
+	Zones	영역
+	Draw Zone	영역 그리기
+	Draw Line	선 그리기
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	프로그램 모니터에서 모서리를 클릭하세요. Enter는 영역을 닫고 Esc는 취소합니다.
+	Click the two ends on the Program monitor. Esc cancels.	프로그램 모니터에서 양 끝을 클릭하세요. Esc는 취소합니다.
+	Shortest stay that is listed	목록에 표시할 가장 짧은 체류
+	Enters	들어옴
+	Leaves	나감
+	Stays	머무름
+	Crosses	가로지름
+	Draw a zone or a line, then analyze the tracked objects.	영역이나 선을 그린 다음 추적된 개체를 분석하세요.
+	The sequence changed since this analysis. Analyze again.	이 분석 이후 시퀀스가 변경되었습니다. 다시 분석하세요.
+	No object reached a zone or a line.	영역이나 선에 도달한 개체가 없습니다.
+	{shown} of {total} events	이벤트 {total}개 중 {shown}개
+	Set Zone	영역 설정
+	Remove Zone	영역 제거
+	List Zones	영역 목록
+	Analyze Zones	영역 분석
+	Zone Analysis Results	영역 분석 결과
+	Set Spatial Overlay	공간 오버레이 설정
+	Add Zone	영역 추가
+	Change Zone	영역 변경

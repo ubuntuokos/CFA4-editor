@@ -6509,6 +6509,14 @@
 	No changes	Нет изменений
 	The project changed; this plan was not applied.	Проект изменился; этот план не был применён.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Выбор устройства
+	Preview and compositing	Просмотр и композитинг
+	CPU only	Только ЦП
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Разрешить бэкенды конкретного производителя (например, декодер NVIDIA)
+	Reset to Automatic	Сбросить на «Авто»
+	A change applies after CFA4 restarts.	Изменение вступит в силу после перезапуска CFA4.
+	The saved choices cannot be used: {warning}	Сохранённые настройки непригодны: {warning}
+	The choice was not saved: {error}	Выбор не сохранён: {error}
 	Add 3D Light	Добавить 3D-свет
 	Add 3D Scene Node	Добавить узел 3D-сцены
 	Add Virtual Camera	Добавить виртуальную камеру
@@ -7122,3 +7130,204 @@
 	The studio {name} could not be loaded: {error}	Не удалось загрузить студию {name}: {error}
 	Audio Input	Аудиовход
 	Audio Output	Аудиовыход
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM правильно сформирован и указывает композицию, срок действия и ключи (ST 430-1 раздел 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Подпись KDM проверяется и охватывает обе аутентифицируемые части (ST 430-1 раздел 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Срок действия KDM включает момент проверки (ST 430-1 разделы 6.3.7 и 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM предназначен для композиции из пакета (ST 430-1 раздел 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	В KDM есть ключ для каждого зашифрованного файла дорожки его композиции (ST 430-1 раздел 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Получатель KDM — указанный сертификат целевого устройства (ST 430-1 раздел 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	В KDM нет ключа, который его композиция не использует (ST 430-1 раздел 6.3.9)
+	KDM Delivery	Доставка KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Слои смешиваются в линейном свете, поэтому мягкие края и полупрозрачные слои могут отличаться от программы рисования. Для точного соответствия файлу импортируйте объединённое изображение.
+	The file stores no merged picture: it was built from the layers.	В файле нет объединённого изображения: оно собрано из слоёв.
+	16 bits per channel were reduced to 8.	16 бит на канал уменьшены до 8.
+	Text came in as pixels and cannot be edited.	Текст импортирован как пиксели и не редактируется.
+	A smart object came in as its stored pixels.	Смарт-объект импортирован с сохранёнными пикселями.
+	Layer effects were left out.	Эффекты слоя пропущены.
+	A vector mask was left out.	Векторная маска пропущена.
+	An adjustment or fill layer was left out.	Корректирующий слой или слой заливки пропущен.
+	Layer data that is not understood was skipped.	Нераспознанные данные слоя пропущены.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Обтравочная маска применена к прозрачности слоя; перемещение слоя отрывает его от основы.
+	Clipping to a group is not supported: the layer was imported unclipped.	Обтравка по группе не поддерживается: слой импортирован без обтравки.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Режим svg:plus импортирован как Linear Dodge (Add), что лишь приближает его.
+	The blend mode is not supported and was imported as Normal.	Режим наложения не поддерживается и импортирован как Normal.
+	A pass-through group with less than full opacity can look different.	Сквозная группа с неполной непрозрачностью может выглядеть иначе.
+	An empty layer was left out.	Пустой слой пропущен.
+	Music Score	Музыкальная партитура
+	New Score	Новая партитура
+	Add Track	Добавить дорожку
+	Remove Track	Удалить дорожку
+	Piano Roll	Клавишный редактор
+	Sheet Music	Нотный стан
+	Quantize	Квантовать
+	Transpose Up	Транспонировать вверх
+	Transpose Down	Транспонировать вниз
+	This sequence has no score.	У этой последовательности нет партитуры.
+	MIDI and MusicXML files	Файлы MIDI и MusicXML
+	Use for AI tasks	Использовать для задач ИИ
+	This card drives the display, so a large AI task can make it stutter.	Эта карта выводит изображение на экран, поэтому крупная задача ИИ может вызывать рывки.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 не может определить, выводит ли эта карта изображение на экран, поэтому считает, что выводит.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 не может прочитать объём памяти или адрес этой карты, поэтому её нельзя настроить для задач ИИ.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 перечисляет GPU и NPU, о которых сообщает система, и ничего не меняет в системе; «Использовать для задач ИИ» — настройка только CFA4. Каждая задача также выполняется на CPU, если её не может взять ни один ускоритель.
+	Automatic Switching…	Автоматическое переключение…
+	Automatic Switching	Автоматическое переключение
+	Separate microphones	Отдельные микрофоны
+	Transcript speakers (less accurate)	Говорящие из расшифровки (менее точно)
+	Wide camera:	Камера общего плана:
+	Shortest shot (s):	Самый короткий план (с):
+	Cut before speech (s):	Склейка до начала речи (с):
+	Not a microphone	Не микрофон
+	No camera	Без камеры
+	None (keep the shot)	Нет (оставить план)
+	The multi-camera source has no transcript with speakers.	В многокамерном источнике нет расшифровки с говорящими.
+	Starts on {camera}	Начинается с {camera}
+	No cuts: nobody speaks long enough to switch.	Склеек нет: никто не говорит достаточно долго для переключения.
+	{n} cut(s)	Склеек: {n}
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Локальная среда выполнения вывода не установлена.
+	The local inference runtime is not running. Turn it on first.	Локальная среда выполнения вывода не запущена. Сначала включите её.
+	Confirm the expert-use warning first.	Сначала подтвердите предупреждение для опытных пользователей.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Движок вывода не ответил или остановился. Выключите среду выполнения и включите её снова.
+	The runtime does not support this model or this engine version.	Среда выполнения не поддерживает эту модель или эту версию движка.
+	The model files are missing or have changed. Check the model in the Model Manager.	Файлы модели отсутствуют или изменены. Проверьте модель в Менеджере моделей.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Лицензия на эту модель ещё не принята. Примите её в Менеджере моделей.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Не хватает памяти, либо устройство занято или недоступно. Повторите позже или выберите модель поменьше.
+	The security policy refused the request.	Политика безопасности отклонила запрос.
+	The runtime could not complete the request. The details are in the diagnostics export.	Среде выполнения не удалось завершить запрос. Подробности есть в экспорте диагностики.
+	Arrow	Стрелка
+	Straight	Прямая
+	Elbow	Ломаная
+	Line Width	Толщина линии
+	Start Cap	Начальный наконечник
+	End Cap	Конечный наконечник
+	Route	Маршрут
+	New Arrow	Новая стрелка
+	Connect Line	Присоединить линию
+	Disconnect Line	Отсоединить линию
+# CFA4-HUMANIZER-001
+	Accept	Принять
+	Added: {kind} “{value}”	Добавлено: {kind} «{value}»
+	Check rewrite	Проверить переработку
+	Formal and informal address are mixed	Смешаны обращения на «ты» и на «вы»
+	Humanizer	Очеловечивание текста
+	Long sentences: {words} words on average	Длинные предложения: в среднем {words} слов
+	Missing or changed: {kind} “{value}”	Отсутствует или изменено: {kind} «{value}»
+	No style hints	Замечаний по стилю нет
+	Nothing protected changed	Защищённое содержимое не изменено
+	Number	Число
+	Original	Оригинал
+	Pasted text	Вставленный текст
+	Protected content	Защищённое содержимое
+	Quotation	Цитата
+	Rewrite	Переработка
+	Rewrite applied	Переработка применена
+	Stock phrase: “{phrase}”	Штамп: «{phrase}»
+	Style hints	Замечания по стилю
+	Term	Термин
+	Text to Speech script	Сценарий озвучивания текста
+	Tidy up	Привести в порядок
+	{count} sentences start with “{word}”	Предложений, начинающихся с «{word}»: {count}
+	Blocked: not permitted	Заблокировано: не разрешено
+	Blocked: worker missing	Заблокировано: отсутствует рабочий процесс
+	Compress	Сжать
+	Compression job {job} started	Задание сжатия {job} запущено
+	GPU features, comma separated	Функции GPU, через запятую
+	Manifest file	Файл манифеста
+	Missing GPU features: {features}	Отсутствующие функции GPU: {features}
+	Not valid: {count} problems	Недопустимо: проблем: {count}
+	Other	Другое
+	Scratch directory	Рабочая папка
+	Source files, comma separated	Исходные файлы, через запятую
+	Store directory	Папка хранилища
+	Supported	Поддерживается
+	Supported with limitations	Поддерживается с ограничениями
+	Template manifest	Манифест шаблона
+	Texture Compression…	Сжатие текстур…
+	Valid: {files} files checked	Допустимо: проверено файлов: {files}
+	H.266/VVC software encoding (VVenC)	Программное кодирование H.266/VVC (VVenC)
+	Import notes	Замечания при импорте
+	Export notes	Замечания при экспорте
+	Caption files	Файлы субтитров
+	No camera parallax: using the Subspace Warp	Нет параллакса камеры: используется Subspace Warp
+	No camera pose found: using the Subspace Warp	Поза камеры не найдена: используется Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Показывает последний отрисованный эффект «3D-камера».
+	Do not change	Не менять
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Сертификат цели…
+	Choose the KDM files	Выберите файлы KDM
+	KDM files (*.xml);;All files (*)	Файлы KDM (*.xml);;Все файлы (*)
+	Choose the target device certificate	Выберите сертификат целевого устройства
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификаты (*.pem *.crt *.cer *.der);;Все файлы (*)
+	No KDM selected	KDM не выбран
+	KDM files: {n}	Файлы KDM: {n}
+	Target certificate: {name}	Сертификат цели: {name}
+	KDM checks	Проверки KDM
+	All KDMs	Все KDM
+	Choose Instrument…	Инструмент…
+	Built-in synthesizer	Встроенный синтезатор
+	Preset number	Номер пресета
+	Render Audio…	Отрендерить аудио…
+	Export PDF…	Экспорт в PDF…
+	Instrument files	Файлы инструментов
+	PDF saved: {path}	PDF сохранён: {path}
+	Could not write the PDF file.	Не удалось записать файл PDF.
+	Explainers	Объясняющие
+	Explainer – Process	Объяснение – процесс
+	Explainer – Comparison	Объяснение – сравнение
+	Explainer – Timeline	Объяснение – хронология
+	Explainer – Big Number	Объяснение – крупное число
+	Explainer – List	Объяснение – список
+	Explainer – Architecture	Объяснение – архитектура
+	Three to six steps joined by arrows.	От трёх до шести шагов, соединённых стрелками.
+	Two sides with a heading and three points each.	Две стороны с заголовком и тремя пунктами.
+	Up to five dated events down a line.	До пяти датированных событий вдоль линии.
+	A large figure with a heading and an explanation.	Крупное число с заголовком и пояснением.
+	Up to five points that can appear one by one.	До пяти пунктов, которые могут появляться по одному.
+	Four boxes joined by connectors that follow them.	Четыре блока, соединённые следующими за ними связями.
+	Step {n}	Шаг {n}
+	Show Step {n}	Показывать шаг {n}
+	Event {n}	Событие {n}
+	Show Event {n}	Показывать событие {n}
+	Point {n}	Пункт {n}
+	Show Point {n}	Показывать пункт {n}
+	Box {n}	Блок {n}
+	Show Box {n}	Показывать блок {n}
+	Left Heading	Левый заголовок
+	Right Heading	Правый заголовок
+	Left Point {n}	Левый пункт {n}
+	Right Point {n}	Правый пункт {n}
+	Number Color	Цвет числа
+	Caption	Подпись
+	Import layered image	Импорт изображения со слоями
+	{name} has several layers. How should it be imported?	В файле {name} несколько слоёв. Как его импортировать?
+	As layers	Слоями
+	Spatial Analysis	Пространственный анализ
+	Objects	Объекты
+	Motion and Events	Движение и события
+	Object Boxes	Рамки объектов
+	There are no tracked objects in this project.	В этом проекте нет отслеживаемых объектов.
+	No class	Без класса
+	Zones	Зоны
+	Draw Zone	Нарисовать зону
+	Draw Line	Нарисовать линию
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Щёлкайте по углам на программном мониторе. Enter замыкает зону, Esc отменяет.
+	Click the two ends on the Program monitor. Esc cancels.	Щёлкните по двум концам на программном мониторе. Esc отменяет.
+	Shortest stay that is listed	Самое короткое пребывание в списке
+	Enters	Входит
+	Leaves	Выходит
+	Stays	Находится
+	Crosses	Пересекает
+	Draw a zone or a line, then analyze the tracked objects.	Нарисуйте зону или линию, затем проанализируйте отслеживаемые объекты.
+	The sequence changed since this analysis. Analyze again.	Последовательность изменилась после этого анализа. Проанализируйте снова.
+	No object reached a zone or a line.	Ни один объект не достиг зоны или линии.
+	{shown} of {total} events	{shown} из {total} событий
+	Set Zone	Задать зону
+	Remove Zone	Удалить зону
+	List Zones	Список зон
+	Analyze Zones	Анализировать зоны
+	Zone Analysis Results	Результаты анализа зон
+	Set Spatial Overlay	Настроить пространственный слой
+	Add Zone	Добавить зону
+	Change Zone	Изменить зону

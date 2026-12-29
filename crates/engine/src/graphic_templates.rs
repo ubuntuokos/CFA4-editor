@@ -1299,3 +1299,7 @@ pub fn commands() -> Vec<CommandSpec> {
 #[cfg(test)]
 #[path = "graphic_templates_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "explainer_template_tests.rs"]
+mod explainer_template_tests;

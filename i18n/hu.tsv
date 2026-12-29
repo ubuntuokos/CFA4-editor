@@ -6791,6 +6791,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No changes	Nincs változás
 	The project changed; this plan was not applied.	A projekt megváltozott; ez a terv nem lett alkalmazva.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Eszközválasztás
+	Preview and compositing	Előnézet és kompozitálás
+	CPU only	Csak CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Gyártóspecifikus háttérmotorok engedélyezése (például az NVIDIA dekódere)
+	Reset to Automatic	Visszaállítás Automatikusra
+	A change applies after CFA4 restarts.	A módosítás a CFA4 újraindítása után lép életbe.
+	The saved choices cannot be used: {warning}	A mentett választások nem használhatók: {warning}
+	The choice was not saved: {error}	A választás nem lett mentve: {error}
 	Add 3D Light	3D fény hozzáadása
 	Add 3D Scene Node	3D jelenetcsomópont hozzáadása
 	Add Virtual Camera	Virtuális kamera hozzáadása
@@ -7406,3 +7414,204 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
 	Audio Input	Hangbemenet
 	Audio Output	Hangkimenet
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	A KDM szabályosan felépített, és megnevez egy kompozíciót, egy érvényességi időszakot és kulcsokat (ST 430-1 szakasz 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	A KDM aláírása ellenőrizhető, és mindkét hitelesített részt lefedi (ST 430-1 szakasz 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	A KDM érvényességi időszaka tartalmazza az ellenőrzés időpontját (ST 430-1 szakaszok 6.3.7 és 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	A KDM a csomag egyik kompozíciójához tartozik (ST 430-1 szakasz 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	A KDM-ben van kulcs a kompozíció minden titkosított sávfájljához (ST 430-1 szakasz 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	A KDM címzettje a megadott célkészülék-tanúsítvány (ST 430-1 szakasz 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	A KDM-ben nincs olyan kulcs, amelyet a kompozíciója nem használ (ST 430-1 szakasz 6.3.9)
+	KDM Delivery	KDM-kézbesítés
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	A rétegek lineáris fényben keverednek, ezért a lágy élek és a félig átlátszó rétegek eltérhetnek a rajzprogramban látottól. A fájllal pontosan egyező eredményhez importáld egyesítve.
+	The file stores no merged picture: it was built from the layers.	A fájl nem tárol egyesített képet: a rétegekből készült el.
+	16 bits per channel were reduced to 8.	A csatornánkénti 16 bit 8 bitre csökkent.
+	Text came in as pixels and cannot be edited.	A szöveg képpontokként került be, nem szerkeszthető.
+	A smart object came in as its stored pixels.	Az intelligens objektum a tárolt képpontjaival került be.
+	Layer effects were left out.	A réteghatások kimaradtak.
+	A vector mask was left out.	Egy vektormaszk kimaradt.
+	An adjustment or fill layer was left out.	Egy korrekciós vagy kitöltőréteg kimaradt.
+	Layer data that is not understood was skipped.	Az ismeretlen rétegadat kimaradt.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	A vágómaszk a réteg átlátszóságába került; a réteg mozgatása elválasztja az alapjától.
+	Clipping to a group is not supported: the layer was imported unclipped.	Csoportra vágás nem támogatott: a réteg vágás nélkül került be.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Az svg:plus mód Linear Dodge (Add) módként került be, ami csak közelítés.
+	The blend mode is not supported and was imported as Normal.	A keverési mód nem támogatott, Normal módként került be.
+	A pass-through group with less than full opacity can look different.	Az áteresztő csoport 100%-nál kisebb átlátszósággal másképp nézhet ki.
+	An empty layer was left out.	Egy üres réteg kimaradt.
+	Music Score	Zenei partitúra
+	New Score	Új partitúra
+	Add Track	Sáv hozzáadása
+	Remove Track	Sáv eltávolítása
+	Piano Roll	Zongoratekercs
+	Sheet Music	Kotta
+	Quantize	Kvantálás
+	Transpose Up	Transzponálás felfelé
+	Transpose Down	Transzponálás lefelé
+	This sequence has no score.	Ennek a szekvenciának nincs partitúrája.
+	MIDI and MusicXML files	MIDI- és MusicXML-fájlok
+	Use for AI tasks	AI-feladatokra használható
+	This card drives the display, so a large AI task can make it stutter.	Ez a kártya hajtja a kijelzőt, a nagy AI-feladat akadozást okozhat.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	A CFA4 nem tudja megállapítani, hogy ez a kártya hajt-e kijelzőt, ezért úgy kezeli, mintha hajtana.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	A CFA4 nem tudja kiolvasni a kártya memóriaméretét vagy címét, ezért nem állítható be AI-feladatokra.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	A CFA4 felsorolja a rendszer által jelentett GPU-kat és NPU-kat, és a rendszeren semmit nem módosít; az „AI-feladatokra használható” csak a CFA4 saját beállítása. Minden feladat a processzoron is fut, ha egyik gyorsító sem veheti át.
+	Automatic Switching…	Automatikus váltás…
+	Automatic Switching	Automatikus váltás
+	Separate microphones	Külön mikrofonok
+	Transcript speakers (less accurate)	Beszélők az átiratból (pontatlanabb)
+	Wide camera:	Totálkamera:
+	Shortest shot (s):	Legrövidebb beállítás (mp):
+	Cut before speech (s):	Vágás a megszólalás előtt (mp):
+	Not a microphone	Nem mikrofon
+	No camera	Nincs kamera
+	None (keep the shot)	Nincs (marad a beállítás)
+	The multi-camera source has no transcript with speakers.	A multikamerás forrásnak nincs beszélőket tartalmazó átirata.
+	Starts on {camera}	Kezdő kamera: {camera}
+	No cuts: nobody speaks long enough to switch.	Nincs vágás: senki sem beszél elég hosszan a váltáshoz.
+	{n} cut(s)	{n} vágás
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	A helyi következtetési futtatókörnyezet nincs telepítve.
+	The local inference runtime is not running. Turn it on first.	A helyi következtetési futtatókörnyezet nem fut. Előbb kapcsold be.
+	Confirm the expert-use warning first.	Előbb erősítsd meg a szakértői használatra vonatkozó figyelmeztetést.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	A következtetési motor nem válaszolt, vagy leállt. Kapcsold ki, majd be újra a futtatókörnyezetet.
+	The runtime does not support this model or this engine version.	A futtatókörnyezet nem támogatja ezt a modellt vagy a motor ezen verzióját.
+	The model files are missing or have changed. Check the model in the Model Manager.	A modell fájljai hiányoznak vagy megváltoztak. Ellenőrizd a modellt a Modellkezelőben.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	A modell licencét még nem fogadtad el. Fogadd el a Modellkezelőben.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Nincs elég memória, vagy az eszköz foglalt, illetve nem érhető el. Próbáld újra később, vagy válassz kisebb modellt.
+	The security policy refused the request.	A biztonsági szabályzat elutasította a kérést.
+	The runtime could not complete the request. The details are in the diagnostics export.	A futtatókörnyezet nem tudta befejezni a kérést. A részletek a diagnosztikai exportban vannak.
+	Arrow	Nyíl
+	Straight	Egyenes
+	Elbow	Derékszögű
+	Line Width	Vonalvastagság
+	Start Cap	Kezdő végződés
+	End Cap	Záró végződés
+	Route	Útvonal
+	New Arrow	Új nyíl
+	Connect Line	Vonal összekötése
+	Disconnect Line	Vonal leválasztása
+# CFA4-HUMANIZER-001
+	Accept	Elfogadás
+	Added: {kind} “{value}”	Hozzáadva: {kind} „{value}”
+	Check rewrite	Átírás ellenőrzése
+	Formal and informal address are mixed	Keveredik a tegezés és a magázás
+	Humanizer	Humanizáló
+	Long sentences: {words} words on average	Hosszú mondatok: átlagosan {words} szó
+	Missing or changed: {kind} “{value}”	Hiányzik vagy megváltozott: {kind} „{value}”
+	No style hints	Nincs stílusjelzés
+	Nothing protected changed	Védett tartalom nem változott
+	Number	Szám
+	Original	Eredeti
+	Pasted text	Beillesztett szöveg
+	Protected content	Védett tartalom
+	Quotation	Idézet
+	Rewrite	Átírás
+	Rewrite applied	Az átírás alkalmazva
+	Stock phrase: “{phrase}”	Sablonos fordulat: „{phrase}”
+	Style hints	Stílusjelzések
+	Term	Szakkifejezés
+	Text to Speech script	A szövegfelolvasó szövege
+	Tidy up	Rendezés
+	{count} sentences start with “{word}”	{count} mondat kezdődik ezzel: „{word}”
+	Blocked: not permitted	Letiltva: nem engedélyezett
+	Blocked: worker missing	Letiltva: hiányzik a munkafolyamat
+	Compress	Tömörítés
+	Compression job {job} started	A(z) {job}. tömörítési feladat elindult
+	GPU features, comma separated	GPU-képességek, vesszővel elválasztva
+	Manifest file	Manifestfájl
+	Missing GPU features: {features}	Hiányzó GPU-képességek: {features}
+	Not valid: {count} problems	Érvénytelen: {count} hiba
+	Other	Egyéb
+	Scratch directory	Ideiglenes mappa
+	Source files, comma separated	Forrásfájlok, vesszővel elválasztva
+	Store directory	Tárolómappa
+	Supported	Támogatott
+	Supported with limitations	Korlátozásokkal támogatott
+	Template manifest	Sablon-manifest
+	Texture Compression…	Textúratömörítés…
+	Valid: {files} files checked	Érvényes: {files} fájl ellenőrizve
+	H.266/VVC software encoding (VVenC)	H.266/VVC szoftveres kódolás (VVenC)
+	Import notes	Importálási megjegyzések
+	Export notes	Exportálási megjegyzések
+	Caption files	Feliratfájlok
+	No camera parallax: using the Subspace Warp	Nincs kameraparallaxis: a Subspace Warp dolgozik
+	No camera pose found: using the Subspace Warp	Nem található kamerapóz: a Subspace Warp dolgozik
+	Shows the 3-D Camera effect that was rendered last.	Az utoljára renderelt 3D kamera hatást mutatja.
+	Do not change	Ne változtassa
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Célcertifikát…
+	Choose the KDM files	KDM-fájlok kiválasztása
+	KDM files (*.xml);;All files (*)	KDM-fájlok (*.xml);;Minden fájl (*)
+	Choose the target device certificate	A célkészülék tanúsítványának kiválasztása
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Tanúsítványok (*.pem *.crt *.cer *.der);;Minden fájl (*)
+	No KDM selected	Nincs KDM kiválasztva
+	KDM files: {n}	KDM-fájlok: {n}
+	Target certificate: {name}	Célcertifikát: {name}
+	KDM checks	KDM-ellenőrzések
+	All KDMs	Minden KDM
+	Choose Instrument…	Hangszer…
+	Built-in synthesizer	Beépített szintetizátor
+	Preset number	Hangszín sorszáma
+	Render Audio…	Hang renderelése…
+	Export PDF…	Exportálás PDF-be…
+	Instrument files	Hangszerfájlok
+	PDF saved: {path}	PDF mentve: {path}
+	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
+	Explainers	Magyarázó sablonok
+	Explainer – Process	Magyarázó – folyamat
+	Explainer – Comparison	Magyarázó – összehasonlítás
+	Explainer – Timeline	Magyarázó – idővonal
+	Explainer – Big Number	Magyarázó – nagy szám
+	Explainer – List	Magyarázó – felsorolás
+	Explainer – Architecture	Magyarázó – architektúra
+	Three to six steps joined by arrows.	Három–hat lépés nyilakkal összekötve.
+	Two sides with a heading and three points each.	Két oldal, mindegyiken cím és három pont.
+	Up to five dated events down a line.	Legfeljebb öt keltezett esemény egy vonal mentén.
+	A large figure with a heading and an explanation.	Nagy szám címmel és magyarázattal.
+	Up to five points that can appear one by one.	Legfeljebb öt pont, amely egyenként is megjelenhet.
+	Four boxes joined by connectors that follow them.	Négy doboz, amelyeket velük mozgó összekötők kapcsolnak össze.
+	Step {n}	{n}. lépés
+	Show Step {n}	{n}. lépés megjelenítése
+	Event {n}	{n}. esemény
+	Show Event {n}	{n}. esemény megjelenítése
+	Point {n}	{n}. pont
+	Show Point {n}	{n}. pont megjelenítése
+	Box {n}	{n}. doboz
+	Show Box {n}	{n}. doboz megjelenítése
+	Left Heading	Bal oldali cím
+	Right Heading	Jobb oldali cím
+	Left Point {n}	Bal oldali {n}. pont
+	Right Point {n}	Jobb oldali {n}. pont
+	Number Color	A szám színe
+	Caption	Képaláírás
+	Import layered image	Réteges kép importálása
+	{name} has several layers. How should it be imported?	A(z) {name} több réteget tartalmaz. Hogyan importáljuk?
+	As layers	Rétegekként
+	Spatial Analysis	Térbeli elemzés
+	Objects	Objektumok
+	Motion and Events	Mozgás és események
+	Object Boxes	Objektumkeretek
+	There are no tracked objects in this project.	Ebben a projektben nincs követett objektum.
+	No class	Nincs osztály
+	Zones	Zónák
+	Draw Zone	Zóna rajzolása
+	Draw Line	Vonal rajzolása
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Kattints a sarkokra a Program monitoron. Az Enter lezárja a zónát, az Esc megszakítja.
+	Click the two ends on the Program monitor. Esc cancels.	Kattints a két végpontra a Program monitoron. Az Esc megszakítja.
+	Shortest stay that is listed	A legrövidebb listázott tartózkodás
+	Enters	Belép
+	Leaves	Kilép
+	Stays	Bent van
+	Crosses	Áthalad
+	Draw a zone or a line, then analyze the tracked objects.	Rajzolj egy zónát vagy vonalat, majd elemezd a követett objektumokat.
+	The sequence changed since this analysis. Analyze again.	A szekvencia megváltozott az elemzés óta. Elemezd újra.
+	No object reached a zone or a line.	Egyetlen objektum sem ért el zónát vagy vonalat.
+	{shown} of {total} events	{shown} / {total} esemény
+	Set Zone	Zóna beállítása
+	Remove Zone	Zóna eltávolítása
+	List Zones	Zónák listázása
+	Analyze Zones	Zónák elemzése
+	Zone Analysis Results	Zónaelemzés eredményei
+	Set Spatial Overlay	Térbeli réteg beállítása
+	Add Zone	Zóna hozzáadása
+	Change Zone	Zóna módosítása

@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 else:
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
-from cfa4_qt.hardware_report import Codecs, Hardware, LiveRoute, ReportError, pci_name  # noqa: E402
+from cfa4_qt.hardware_report import Codecs, Hardware, LiveRoute, ReportError, RouteChoices, pci_name  # noqa: E402
 from cfa4_qt.panels.settings import PreferencesDialog  # noqa: E402
 from cfa4_qt.panels.settings_hardware import arrange  # noqa: E402
 
@@ -96,6 +96,20 @@ CODECS = {
 }
 
 
+CHOICES: dict[str, Any] = {
+    "families": [
+        {"family": "display", "preference": "auto", "applied": "auto"},
+        {"family": "codec_decode", "preference": "cpu", "applied": "auto"},
+        {"family": "ai", "preference": "auto", "applied": None},
+    ],
+    "allowVendorLocked": True,
+    "appliedAllowVendorLocked": True,
+    "devices": [{"id": "gpu:renderd128", "kind": "gpu", "name": "AMD GPU"}, {"id": "npu:accel0", "kind": "npu", "name": "NPU"}],
+    "restartRequired": True,
+    "warning": "",
+}
+
+
 class StubEngine:
     """Answers at once, as the engine would; remembers every request. ``fail`` names methods that
     answer with an error; ``hold`` methods that do not answer until ``release``."""
@@ -105,11 +119,19 @@ class StubEngine:
         self.fail = fail
         self.hold = hold
         self.held: list[tuple[Any, Any]] = []
+        self.choices: dict[str, Any] = {**CHOICES}
         self.values: dict[str, Any] = {"playback": {"prerollSeconds": 2.0, "draftDecode": True, "hardwareDecoding": "auto"}}
 
     def call(self, method: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
         self.sent.append((method, params or {}))
-        answers = {"hardware.inventory": HARDWARE, "codecs.capabilities": CODECS, "perf.stats": PERF}
+        if method == "route.setPreference" and method not in self.fail:
+            p = params or {}
+            if "family" in p:
+                self.choices["families"] = [{**f, "preference": p["preference"]} if f["family"] == p["family"] else f for f in self.choices["families"]]
+            if "allowVendorLocked" in p:
+                self.choices["allowVendorLocked"] = p["allowVendorLocked"]
+        answers = {"hardware.inventory": HARDWARE, "codecs.capabilities": CODECS, "perf.stats": PERF,
+                   "route.preferences": self.choices, "route.setPreference": self.choices}
         if method in self.fail:
             on_error(f"{method} failed")
         elif method in self.hold:
@@ -367,4 +389,47 @@ def test_accelerators_page_without_routes_or_when_perf_stats_fails(app: Any) -> 
     d = PreferencesDialog(None, StubEngine(fail=frozenset({"perf.stats"})), "accelerators")
     assert "No job" in find(d, QtWidgets.QLabel, "settings.accelerators.routes.status").text()
     assert find(d, QtWidgets.QTableWidget, "settings.accelerators.plans").rowCount() == 2  # the rest of the page stays
+    d.close()
+
+
+def test_route_choices_parse_odd_answers() -> None:
+    c = RouteChoices.parse(CHOICES)
+    assert c is not None
+    assert [(f.family, f.preference, f.applied) for f in c.families] == [("display", "auto", "auto"), ("codec_decode", "cpu", "auto")]
+    assert c.devices == (("gpu:renderd128", "AMD GPU"),) and c.restart_required and c.allow_vendor_locked
+    odd_answers: list[Any] = [None, [], {}, {"families": 3}, {"families": [1, {"family": 2}], "devices": "x"}, {"families": [], "devices": [None, {"kind": "gpu"}]}]
+    for odd in odd_answers:
+        RouteChoices.parse(odd)
+    assert RouteChoices.parse({"families": "x"}) is None
+
+
+def test_accelerators_page_saves_the_device_choices(app: Any) -> None:
+    engine = StubEngine()
+    d = PreferencesDialog(None, engine, "accelerators")
+    display = find(d, QtWidgets.QComboBox, "settings.accelerators.choice.display")
+    decode = find(d, QtWidgets.QComboBox, "settings.accelerators.choice.codec_decode")
+    assert [display.itemData(i) for i in range(display.count())] == ["auto", "cpu", "gpu:renderd128"]
+    assert [decode.itemData(i) for i in range(decode.count())] == ["auto", "cpu"]  # the decoder cannot be pointed at a device yet
+    assert decode.currentData() == "cpu"
+    assert "restarts" in find(d, QtWidgets.QLabel, "settings.accelerators.choice.restart").text()
+    display.setCurrentIndex(2)
+    display.activated.emit(2)
+    assert ("route.setPreference", {"family": "display", "preference": "gpu:renderd128"}) in engine.sent
+    assert find(d, QtWidgets.QComboBox, "settings.accelerators.choice.display").currentData() == "gpu:renderd128"
+    find(d, QtWidgets.QCheckBox, "settings.accelerators.choice.vendorLocked").click()
+    assert ("route.setPreference", {"allowVendorLocked": False}) in engine.sent
+    find(d, QtWidgets.QPushButton, "settings.accelerators.choice.reset").click()
+    assert engine.choices["allowVendorLocked"] is True
+    assert all(f["preference"] == "auto" for f in engine.choices["families"])
+    d.close()
+
+
+def test_accelerators_page_shows_a_refused_choice_and_hides_the_box_on_old_engines(app: Any) -> None:
+    d = PreferencesDialog(None, StubEngine(fail=frozenset({"route.setPreference"})), "accelerators")
+    find(d, QtWidgets.QComboBox, "settings.accelerators.choice.display").activated.emit(1)
+    assert "not saved" in find(d, QtWidgets.QLabel, "settings.accelerators.choice.error").text()
+    d.close()
+    d = PreferencesDialog(None, StubEngine(fail=frozenset({"route.preferences"})), "accelerators")
+    assert d.findChild(QtWidgets.QComboBox, "settings.accelerators.choice.display") is None
+    assert find(d, QtWidgets.QTableWidget, "settings.accelerators.plans").rowCount() == 2
     d.close()

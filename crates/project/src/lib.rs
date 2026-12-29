@@ -34,6 +34,7 @@ pub mod studio;
 pub mod text_animator;
 pub mod transcript;
 pub mod vtransition;
+pub mod zone;
 
 use std::collections::BTreeMap;
 
@@ -210,6 +211,21 @@ pub struct Interpretation {
     /// (FFmpeg's conventions for video FFmpeg encoded).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dnx_conventions: Option<DnxConventions>,
+    /// The one layer of a PSD or OpenRaster file this item shows (CFA4-IMAGE-INTELLIGENCE-001
+    /// K1.5). None = the whole picture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer: Option<LayerRef>,
+}
+
+/// Names one raster layer of a layered still image: by the file's own layer id when it has one
+/// (PSD `lyid`), otherwise by the names of its groups and itself and, among equals, its position.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LayerRef {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<u32>,
+    pub path: Vec<String>,
+    #[serde(default)]
+    pub index: u32,
 }
 
 /// How DNx (VC-3) video is decoded: SMPTE ST 2019-1 (inverse quantisation by equation 8.1, the
@@ -1183,6 +1199,9 @@ pub struct Sequence {
     /// Split In/Out points (Markers ▸ Mark Split): per-channel overrides of `mark_in`/`mark_out`.
     #[serde(default, skip_serializing_if = "SplitMarks::is_empty")]
     pub split: SplitMarks,
+    /// Zones and lines on the picture, for the spatial analysis. Schema v25. Never rendered.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub zones: Vec<zone::Zone>,
     /// Metadata other programs stored on this object in an interchange file (the OTIO `metadata`
     /// keys other than CFA4's own), written back unchanged on export. Empty for CFA4's own work.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -1300,6 +1319,7 @@ impl Sequence {
         {
             return Err("sequence marks or work area are outside supported time bounds".into());
         }
+        zone::check_list(&self.zones)?;
         for t in self.all_tracks() {
             t.check_bounds()?;
         }
@@ -1494,6 +1514,10 @@ pub struct Project {
     /// none. Schema v25. Additive: missing in old projects.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub surface_profile: Option<serde_json::Value>,
+    /// Musical scores (AUDIO-LAYER M4; `score.*`), keyed by the sequence they are written for.
+    /// Shared (`Arc`) so undo snapshots don't copy them. Schema v29.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1608,6 +1632,7 @@ impl Project {
             source_graphics: BTreeMap::new(),
             narrations: BTreeMap::new(),
             explainers: Vec::new(),
+            scores: BTreeMap::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),
@@ -1670,6 +1695,7 @@ impl Project {
                 ItemKind::Subclip { parent, .. } => see(parent.0),
                 ItemKind::Sequence(s) => {
                     s.markers.iter().for_each(|mk| see(mk.id.0));
+                    s.zones.iter().for_each(|z| see(z.id.0));
                     mixer(&s.master_mixer).for_each(&mut see);
                     for t in s.all_tracks().chain(s.submix_tracks.iter().map(|t| &**t)) {
                         see(t.id.0);
@@ -1868,6 +1894,7 @@ impl Project {
             multicam: None,
             merged: None,
             split: SplitMarks::default(),
+            zones: Vec::new(),
         };
         for i in 0..v {
             let id = TrackId(self.alloc_id());

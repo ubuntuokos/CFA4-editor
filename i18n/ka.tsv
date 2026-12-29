@@ -6530,6 +6530,14 @@ export.summary	Low	დაბალი
 	No changes	ცვლილება არ არის
 	The project changed; this plan was not applied.	პროექტი შეიცვალა; ეს გეგმა არ გამოყენებულა.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	მოწყობილობის არჩევა
+	Preview and compositing	გადახედვა და კომპოზიცია
+	CPU only	მხოლოდ CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	მწარმოებელზე მორგებული ბექენდების დაშვება (მაგ. NVIDIA-ს დეკოდერი)
+	Reset to Automatic	ავტომატურზე დაბრუნება
+	A change applies after CFA4 restarts.	ცვლილება ძალაში შედის CFA4-ის გადატვირთვის შემდეგ.
+	The saved choices cannot be used: {warning}	შენახული არჩევანი გამოუსადეგარია: {warning}
+	The choice was not saved: {error}	არჩევანი არ შეინახა: {error}
 	Add 3D Light	3D განათების დამატება
 	Add 3D Scene Node	3D სცენის კვანძის დამატება
 	Add Virtual Camera	ვირტუალური კამერის დამატება
@@ -7142,3 +7150,204 @@ export.summary	Low	დაბალი
 	The studio {name} could not be loaded: {error}	სტუდია {name} ვერ ჩაიტვირთა: {error}
 	Audio Input	აუდიო შეყვანა
 	Audio Output	აუდიო გამოტანა
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM სწორადაა აგებული და მიუთითებს კომპოზიციას, მოქმედების ვადასა და გასაღებებს (ST 430-1 ნაწილი 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM-ის ხელმოწერა მოწმდება და ორივე ავთენტიფიცირებულ ნაწილს მოიცავს (ST 430-1 ნაწილი 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM-ის მოქმედების ვადა მოიცავს შემოწმების მომენტს (ST 430-1 ნაწილები 6.3.7 და 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM პაკეტის კომპოზიციისთვისაა განკუთვნილი (ST 430-1 ნაწილი 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM-ს აქვს გასაღები თავისი კომპოზიციის თითოეული დაშიფრული ტრეკის ფაილისთვის (ST 430-1 ნაწილი 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM-ის ადრესატი მითითებული სამიზნე მოწყობილობის სერტიფიკატია (ST 430-1 ნაწილი 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-ში არ არის გასაღები, რომელსაც მისი კომპოზიცია არ იყენებს (ST 430-1 ნაწილი 6.3.9)
+	KDM Delivery	KDM-ის მიწოდება
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	ფენები წრფივ სინათლეში ერევა, ამიტომ რბილი კიდეები და ნახევრად გამჭვირვალე ფენები შეიძლება განსხვავდებოდეს სახატავი პროგრამისგან. ფაილთან ზუსტი დამთხვევისთვის იმპორტი გაერთიანებულად გააკეთეთ.
+	The file stores no merged picture: it was built from the layers.	ფაილი არ შეიცავს გაერთიანებულ გამოსახულებას: ის ფენებიდან აიგო.
+	16 bits per channel were reduced to 8.	არხზე 16 ბიტი 8-მდე შემცირდა.
+	Text came in as pixels and cannot be edited.	ტექსტი პიქსელებად შემოვიდა და ვერ რედაქტირდება.
+	A smart object came in as its stored pixels.	ჭკვიანი ობიექტი შენახული პიქსელებით შემოვიდა.
+	Layer effects were left out.	ფენის ეფექტები გამოტოვებულია.
+	A vector mask was left out.	ვექტორული ნიღაბი გამოტოვებულია.
+	An adjustment or fill layer was left out.	კორექციის ან შევსების ფენა გამოტოვებულია.
+	Layer data that is not understood was skipped.	გაუგებარი ფენის მონაცემები გამოტოვებულია.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	ამოჭრის ნიღაბი ფენის გამჭვირვალობას მიესადაგა; ფენის გადაადგილება მას ფუძეს აშორებს.
+	Clipping to a group is not supported: the layer was imported unclipped.	ჯგუფზე ამოჭრა არ არის მხარდაჭერილი: ფენა ამოჭრის გარეშე შემოვიდა.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	რეჟიმი svg:plus შემოვიდა როგორც Linear Dodge (Add), რაც მხოლოდ მიახლოებაა.
+	The blend mode is not supported and was imported as Normal.	შერევის რეჟიმი არ არის მხარდაჭერილი და Normal-ად შემოვიდა.
+	A pass-through group with less than full opacity can look different.	გამტარი ჯგუფი არასრული გაუმჭვირვალობით შეიძლება სხვაგვარად გამოიყურებოდეს.
+	An empty layer was left out.	ცარიელი ფენა გამოტოვებულია.
+	Music Score	მუსიკალური პარტიტურა
+	New Score	ახალი პარტიტურა
+	Add Track	ბილიკის დამატება
+	Remove Track	ბილიკის წაშლა
+	Piano Roll	საფორტეპიანო რულონი
+	Sheet Music	ნოტები
+	Quantize	კვანტიზაცია
+	Transpose Up	ტრანსპონირება ზემოთ
+	Transpose Down	ტრანსპონირება ქვემოთ
+	This sequence has no score.	ამ თანმიმდევრობას პარტიტურა არ აქვს.
+	MIDI and MusicXML files	MIDI და MusicXML ფაილები
+	Use for AI tasks	AI ამოცანებისთვის გამოყენება
+	This card drives the display, so a large AI task can make it stutter.	ეს ბარათი ეკრანს მართავს, ამიტომ დიდმა AI ამოცანამ შეიძლება შეფერხება გამოიწვიოს.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ვერ ადგენს, მართავს თუ არა ეს ბარათი ეკრანს, ამიტომ მას ისე ეპყრობა, თითქოს მართავს.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ვერ კითხულობს ამ ბარათის მეხსიერების ზომას ან მისამართს, ამიტომ მისი AI ამოცანებისთვის დაყენება შეუძლებელია.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 ჩამოთვლის სისტემის მიერ მოხსენებულ GPU-სა და NPU-ს და სისტემაში არაფერს ცვლის; „AI ამოცანებისთვის გამოყენება“ მხოლოდ CFA4-ის პარამეტრია. ყოველი დავალება CPU-ზეც სრულდება, როცა მას არცერთი აქსელერატორი ვერ აიღებს.
+	Automatic Switching…	ავტომატური გადართვა…
+	Automatic Switching	ავტომატური გადართვა
+	Separate microphones	ცალკე მიკროფონები
+	Transcript speakers (less accurate)	მოსაუბრეები ტრანსკრიპტიდან (ნაკლებად ზუსტი)
+	Wide camera:	ფართო ხედის კამერა:
+	Shortest shot (s):	უმოკლესი კადრი (წმ):
+	Cut before speech (s):	ჭრა საუბრამდე (წმ):
+	Not a microphone	არ არის მიკროფონი
+	No camera	კამერის გარეშე
+	None (keep the shot)	არცერთი (კადრი დარჩეს)
+	The multi-camera source has no transcript with speakers.	მრავალკამერიან წყაროს არ აქვს ტრანსკრიპტი მოსაუბრეებით.
+	Starts on {camera}	იწყება კამერით {camera}
+	No cuts: nobody speaks long enough to switch.	ჭრა არ არის: არავინ საუბრობს გადასართავად საკმარისად დიდხანს.
+	{n} cut(s)	{n} ჭრა
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	ლოკალური დასკვნის გარემო დაყენებული არ არის.
+	The local inference runtime is not running. Turn it on first.	ლოკალური დასკვნის გარემო არ მუშაობს. ჯერ ჩართეთ.
+	Confirm the expert-use warning first.	ჯერ დაადასტურეთ ექსპერტებისთვის განკუთვნილი გაფრთხილება.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	დასკვნის ძრავმა არ უპასუხა ან გაჩერდა. გამორთეთ და ისევ ჩართეთ გარემო.
+	The runtime does not support this model or this engine version.	გარემო ამ მოდელს ან ძრავის ამ ვერსიას არ უჭერს მხარს.
+	The model files are missing or have changed. Check the model in the Model Manager.	მოდელის ფაილები არ არის ან შეიცვალა. შეამოწმეთ მოდელი მოდელების მმართველში.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	ამ მოდელის ლიცენზია ჯერ არ არის მიღებული. მიიღეთ ის მოდელების მმართველში.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	მეხსიერება საკმარისი არ არის, ან მოწყობილობა დაკავებულია ან მიუწვდომელია. სცადეთ მოგვიანებით ან აირჩიეთ უფრო პატარა მოდელი.
+	The security policy refused the request.	უსაფრთხოების პოლიტიკამ მოთხოვნა უარყო.
+	The runtime could not complete the request. The details are in the diagnostics export.	გარემოს მოთხოვნის დასრულება ვერ მოხერხდა. დეტალები დიაგნოსტიკის ექსპორტშია.
+	Arrow	ისარი
+	Straight	სწორი
+	Elbow	კუთხოვანი
+	Line Width	ხაზის სისქე
+	Start Cap	საწყისი ბოლო
+	End Cap	საბოლოო ბოლო
+	Route	მარშრუტი
+	New Arrow	ახალი ისარი
+	Connect Line	ხაზის მიერთება
+	Disconnect Line	ხაზის გამორთვა
+# CFA4-HUMANIZER-001
+	Accept	მიღება
+	Added: {kind} “{value}”	დამატებულია: {kind} „{value}“
+	Check rewrite	გადაწერილის შემოწმება
+	Formal and informal address are mixed	შერეულია „შენ“ და „თქვენ“ მიმართვა
+	Humanizer	ტექსტის გაადამიანურება
+	Long sentences: {words} words on average	გრძელი წინადადებები: საშუალოდ {words} სიტყვა
+	Missing or changed: {kind} “{value}”	აკლია ან შეიცვალა: {kind} „{value}“
+	No style hints	სტილის შენიშვნები არ არის
+	Nothing protected changed	დაცული არაფერი შეცვლილა
+	Number	რიცხვი
+	Original	ორიგინალი
+	Pasted text	ჩასმული ტექსტი
+	Protected content	დაცული შიგთავსი
+	Quotation	ციტატა
+	Rewrite	გადაწერილი
+	Rewrite applied	გადაწერილი გამოყენებულია
+	Stock phrase: “{phrase}”	გაცვეთილი ფრაზა: „{phrase}“
+	Style hints	სტილის შენიშვნები
+	Term	ტერმინი
+	Text to Speech script	ტექსტის გახმოვანების სცენარი
+	Tidy up	მოწესრიგება
+	{count} sentences start with “{word}”	{count} წინადადება იწყება სიტყვით „{word}“
+	Blocked: not permitted	დაბლოკილია: დაუშვებელია
+	Blocked: worker missing	დაბლოკილია: სამუშაო პროცესი აკლია
+	Compress	შეკუმშვა
+	Compression job {job} started	შეკუმშვის დავალება {job} დაიწყო
+	GPU features, comma separated	GPU ფუნქციები, მძიმით გამოყოფილი
+	Manifest file	მანიფესტის ფაილი
+	Missing GPU features: {features}	აკლია GPU ფუნქციები: {features}
+	Not valid: {count} problems	არასწორია: {count} პრობლემა
+	Other	სხვა
+	Scratch directory	დროებითი საქაღალდე
+	Source files, comma separated	წყაროს ფაილები, მძიმით გამოყოფილი
+	Store directory	შენახვის საქაღალდე
+	Supported	მხარდაჭერილია
+	Supported with limitations	მხარდაჭერილია შეზღუდვებით
+	Template manifest	შაბლონის მანიფესტი
+	Texture Compression…	ტექსტურების შეკუმშვა…
+	Valid: {files} files checked	სწორია: შემოწმდა {files} ფაილი
+	H.266/VVC software encoding (VVenC)	H.266/VVC პროგრამული კოდირება (VVenC)
+	Import notes	იმპორტის შენიშვნები
+	Export notes	ექსპორტის შენიშვნები
+	Caption files	სუბტიტრების ფაილები
+	No camera parallax: using the Subspace Warp	კამერის პარალაქსი არ არის: გამოიყენება Subspace Warp
+	No camera pose found: using the Subspace Warp	კამერის პოზა ვერ მოიძებნა: გამოიყენება Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	აჩვენებს ბოლოს დარენდერებულ 3D კამერის ეფექტს.
+	Do not change	არ შეიცვალოს
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	სამიზნე სერტიფიკატი…
+	Choose the KDM files	აირჩიეთ KDM ფაილები
+	KDM files (*.xml);;All files (*)	KDM ფაილები (*.xml);;ყველა ფაილი (*)
+	Choose the target device certificate	აირჩიეთ სამიზნე მოწყობილობის სერტიფიკატი
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	სერტიფიკატები (*.pem *.crt *.cer *.der);;ყველა ფაილი (*)
+	No KDM selected	KDM არ არის არჩეული
+	KDM files: {n}	KDM ფაილები: {n}
+	Target certificate: {name}	სამიზნე სერტიფიკატი: {name}
+	KDM checks	KDM-ის შემოწმებები
+	All KDMs	ყველა KDM
+	Choose Instrument…	ინსტრუმენტი…
+	Built-in synthesizer	ჩაშენებული სინთეზატორი
+	Preset number	პრესეტის ნომერი
+	Render Audio…	აუდიოს რენდერი…
+	Export PDF…	PDF-ის ექსპორტი…
+	Instrument files	ინსტრუმენტის ფაილები
+	PDF saved: {path}	PDF შენახულია: {path}
+	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.
+	Explainers	ამხსნელი
+	Explainer – Process	ახსნა – პროცესი
+	Explainer – Comparison	ახსნა – შედარება
+	Explainer – Timeline	ახსნა – ქრონოლოგია
+	Explainer – Big Number	ახსნა – დიდი რიცხვი
+	Explainer – List	ახსნა – სია
+	Explainer – Architecture	ახსნა – არქიტექტურა
+	Three to six steps joined by arrows.	სამიდან ექვსამდე ნაბიჯი, ისრებით შეერთებული.
+	Two sides with a heading and three points each.	ორი მხარე, თითოეულზე სათაური და სამი პუნქტი.
+	Up to five dated events down a line.	ხუთამდე დათარიღებული მოვლენა ხაზის გასწვრივ.
+	A large figure with a heading and an explanation.	დიდი რიცხვი სათაურითა და განმარტებით.
+	Up to five points that can appear one by one.	ხუთამდე პუნქტი, რომლებიც სათითაოდ შეიძლება გამოჩნდეს.
+	Four boxes joined by connectors that follow them.	ოთხი ყუთი, შეერთებული მათთან ერთად მოძრავი ხაზებით.
+	Step {n}	ნაბიჯი {n}
+	Show Step {n}	ნაბიჯი {n} ჩვენება
+	Event {n}	მოვლენა {n}
+	Show Event {n}	მოვლენა {n} ჩვენება
+	Point {n}	პუნქტი {n}
+	Show Point {n}	პუნქტი {n} ჩვენება
+	Box {n}	ყუთი {n}
+	Show Box {n}	ყუთი {n} ჩვენება
+	Left Heading	მარცხენა სათაური
+	Right Heading	მარჯვენა სათაური
+	Left Point {n}	მარცხენა პუნქტი {n}
+	Right Point {n}	მარჯვენა პუნქტი {n}
+	Number Color	რიცხვის ფერი
+	Caption	წარწერა
+	Import layered image	შრეებიანი სურათის იმპორტი
+	{name} has several layers. How should it be imported?	{name} რამდენიმე შრეს შეიცავს. როგორ შემოვიტანოთ?
+	As layers	შრეებად
+	Spatial Analysis	სივრცითი ანალიზი
+	Objects	ობიექტები
+	Motion and Events	მოძრაობა და მოვლენები
+	Object Boxes	ობიექტების ჩარჩოები
+	There are no tracked objects in this project.	ამ პროექტში თვალყურდევნებული ობიექტები არ არის.
+	No class	კლასის გარეშე
+	Zones	ზონები
+	Draw Zone	ზონის დახაზვა
+	Draw Line	ხაზის დახაზვა
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	დააწკაპუნეთ კუთხეებზე პროგრამის მონიტორზე. Enter კეტავს ზონას, Esc აუქმებს.
+	Click the two ends on the Program monitor. Esc cancels.	დააწკაპუნეთ ორივე ბოლოზე პროგრამის მონიტორზე. Esc აუქმებს.
+	Shortest stay that is listed	სიაში ნაჩვენები უმოკლესი ყოფნა
+	Enters	შედის
+	Leaves	გადის
+	Stays	რჩება
+	Crosses	კვეთს
+	Draw a zone or a line, then analyze the tracked objects.	დახაზეთ ზონა ან ხაზი, შემდეგ გააანალიზეთ თვალყურდევნებული ობიექტები.
+	The sequence changed since this analysis. Analyze again.	ამ ანალიზის შემდეგ მიმდევრობა შეიცვალა. გააანალიზეთ ხელახლა.
+	No object reached a zone or a line.	არცერთმა ობიექტმა არ მიაღწია ზონას ან ხაზს.
+	{shown} of {total} events	{shown} მოვლენა {total}-დან
+	Set Zone	ზონის დაყენება
+	Remove Zone	ზონის წაშლა
+	List Zones	ზონების ჩამონათვალი
+	Analyze Zones	ზონების ანალიზი
+	Zone Analysis Results	ზონების ანალიზის შედეგები
+	Set Spatial Overlay	სივრცითი ფენის დაყენება
+	Add Zone	ზონის დამატება
+	Change Zone	ზონის შეცვლა

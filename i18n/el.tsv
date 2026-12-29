@@ -6529,6 +6529,14 @@ export.summary	Low	χαμηλή
 	No changes	Καμία αλλαγή
 	The project changed; this plan was not applied.	Το έργο άλλαξε· αυτό το σχέδιο δεν εφαρμόστηκε.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Επιλογή συσκευής
+	Preview and compositing	Προεπισκόπηση και σύνθεση
+	CPU only	Μόνο CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Να επιτρέπονται υποστρώματα συγκεκριμένου κατασκευαστή (όπως ο αποκωδικοποιητής NVIDIA)
+	Reset to Automatic	Επαναφορά σε Αυτόματο
+	A change applies after CFA4 restarts.	Η αλλαγή ισχύει μετά την επανεκκίνηση του CFA4.
+	The saved choices cannot be used: {warning}	Οι αποθηκευμένες επιλογές δεν μπορούν να χρησιμοποιηθούν: {warning}
+	The choice was not saved: {error}	Η επιλογή δεν αποθηκεύτηκε: {error}
 	Add 3D Light	Προσθήκη φωτός 3D
 	Add 3D Scene Node	Προσθήκη κόμβου σκηνής 3D
 	Add Virtual Camera	Προσθήκη εικονικής κάμερας
@@ -7141,3 +7149,204 @@ export.summary	Low	χαμηλή
 	The studio {name} could not be loaded: {error}	Δεν ήταν δυνατή η φόρτωση του στούντιο {name}: {error}
 	Audio Input	Είσοδος ήχου
 	Audio Output	Έξοδος ήχου
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	Το KDM είναι σωστά δομημένο και ορίζει σύνθεση, περίοδο ισχύος και κλειδιά (ST 430-1 ενότητα 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Η υπογραφή του KDM επαληθεύεται και καλύπτει και τα δύο πιστοποιημένα μέρη (ST 430-1 ενότητα 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Η περίοδος ισχύος του KDM περιλαμβάνει τη στιγμή του ελέγχου (ST 430-1 ενότητες 6.3.7 και 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	Το KDM προορίζεται για σύνθεση του πακέτου (ST 430-1 ενότητα 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	Το KDM έχει κλειδί για κάθε κρυπτογραφημένο αρχείο track της σύνθεσής του (ST 430-1 ενότητα 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Ο παραλήπτης του KDM είναι το δοθέν πιστοποιητικό της συσκευής-στόχου (ST 430-1 ενότητα 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	Το KDM δεν έχει κλειδί που η σύνθεσή του δεν χρησιμοποιεί (ST 430-1 ενότητα 6.3.9)
+	KDM Delivery	Παράδοση KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Τα επίπεδα αναμειγνύονται σε γραμμικό φως, οπότε οι απαλές άκρες και τα ημιδιαφανή επίπεδα μπορεί να διαφέρουν από το πρόγραμμα σχεδίασης. Εισαγάγετε συγχωνευμένο για ακριβή αντιστοίχιση με το αρχείο.
+	The file stores no merged picture: it was built from the layers.	Το αρχείο δεν περιέχει συγχωνευμένη εικόνα: δημιουργήθηκε από τα επίπεδα.
+	16 bits per channel were reduced to 8.	Τα 16 bit ανά κανάλι μειώθηκαν σε 8.
+	Text came in as pixels and cannot be edited.	Το κείμενο εισήχθη ως εικονοστοιχεία και δεν μπορεί να επεξεργαστεί.
+	A smart object came in as its stored pixels.	Ένα έξυπνο αντικείμενο εισήχθη με τα αποθηκευμένα εικονοστοιχεία του.
+	Layer effects were left out.	Τα εφέ επιπέδου παραλείφθηκαν.
+	A vector mask was left out.	Μια διανυσματική μάσκα παραλείφθηκε.
+	An adjustment or fill layer was left out.	Ένα επίπεδο προσαρμογής ή γεμίσματος παραλείφθηκε.
+	Layer data that is not understood was skipped.	Μη αναγνωρίσιμα δεδομένα επιπέδου παραλείφθηκαν.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Μια μάσκα αποκοπής εφαρμόστηκε στη διαφάνεια του επιπέδου· η μετακίνηση του επιπέδου το απομακρύνει από τη βάση του.
+	Clipping to a group is not supported: the layer was imported unclipped.	Η αποκοπή σε ομάδα δεν υποστηρίζεται: το επίπεδο εισήχθη χωρίς αποκοπή.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Η λειτουργία svg:plus εισήχθη ως Linear Dodge (Add), που απλώς την προσεγγίζει.
+	The blend mode is not supported and was imported as Normal.	Η λειτουργία ανάμειξης δεν υποστηρίζεται και εισήχθη ως Normal.
+	A pass-through group with less than full opacity can look different.	Μια διαπερατή ομάδα με λιγότερο από πλήρη αδιαφάνεια μπορεί να φαίνεται διαφορετική.
+	An empty layer was left out.	Ένα κενό επίπεδο παραλείφθηκε.
+	Music Score	Μουσική παρτιτούρα
+	New Score	Νέα παρτιτούρα
+	Add Track	Προσθήκη κομματιού
+	Remove Track	Αφαίρεση κομματιού
+	Piano Roll	Ρολό πιάνου
+	Sheet Music	Πεντάγραμμο
+	Quantize	Κβαντισμός
+	Transpose Up	Μεταφορά προς τα πάνω
+	Transpose Down	Μεταφορά προς τα κάτω
+	This sequence has no score.	Αυτή η ακολουθία δεν έχει παρτιτούρα.
+	MIDI and MusicXML files	Αρχεία MIDI και MusicXML
+	Use for AI tasks	Χρήση για εργασίες AI
+	This card drives the display, so a large AI task can make it stutter.	Αυτή η κάρτα οδηγεί την οθόνη, επομένως μια μεγάλη εργασία AI μπορεί να προκαλέσει κόμπιασμα.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	Το CFA4 δεν μπορεί να διαπιστώσει αν αυτή η κάρτα οδηγεί οθόνη, επομένως τη χειρίζεται σαν να το κάνει.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	Το CFA4 δεν μπορεί να διαβάσει το μέγεθος μνήμης ή τη διεύθυνση αυτής της κάρτας, επομένως δεν μπορεί να οριστεί για εργασίες AI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	Το CFA4 απαριθμεί τις GPU και τις NPU που αναφέρει το σύστημα και δεν αλλάζει τίποτα στο σύστημα· η «Χρήση για εργασίες AI» είναι ρύθμιση μόνο του CFA4. Κάθε εργασία εκτελείται και στην CPU όταν κανένας επιταχυντής δεν μπορεί να την αναλάβει.
+	Automatic Switching…	Αυτόματη εναλλαγή…
+	Automatic Switching	Αυτόματη εναλλαγή
+	Separate microphones	Ξεχωριστά μικρόφωνα
+	Transcript speakers (less accurate)	Ομιλητές από τη μεταγραφή (λιγότερο ακριβές)
+	Wide camera:	Γενική κάμερα:
+	Shortest shot (s):	Συντομότερο πλάνο (δ):
+	Cut before speech (s):	Κοπή πριν από την ομιλία (δ):
+	Not a microphone	Δεν είναι μικρόφωνο
+	No camera	Χωρίς κάμερα
+	None (keep the shot)	Καμία (διατήρηση πλάνου)
+	The multi-camera source has no transcript with speakers.	Η πηγή πολλαπλών καμερών δεν έχει μεταγραφή με ομιλητές.
+	Starts on {camera}	Ξεκινά με {camera}
+	No cuts: nobody speaks long enough to switch.	Καμία κοπή: κανείς δεν μιλά αρκετή ώρα για εναλλαγή.
+	{n} cut(s)	{n} κοπές
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Το τοπικό περιβάλλον εκτέλεσης συμπερασμάτων δεν είναι εγκατεστημένο.
+	The local inference runtime is not running. Turn it on first.	Το τοπικό περιβάλλον εκτέλεσης συμπερασμάτων δεν εκτελείται. Ενεργοποιήστε το πρώτα.
+	Confirm the expert-use warning first.	Επιβεβαιώστε πρώτα την προειδοποίηση για χρήση από ειδικούς.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Η μηχανή συμπερασμάτων δεν απάντησε ή σταμάτησε. Απενεργοποιήστε και ενεργοποιήστε ξανά το περιβάλλον εκτέλεσης.
+	The runtime does not support this model or this engine version.	Το περιβάλλον εκτέλεσης δεν υποστηρίζει αυτό το μοντέλο ή αυτή την έκδοση της μηχανής.
+	The model files are missing or have changed. Check the model in the Model Manager.	Τα αρχεία του μοντέλου λείπουν ή έχουν αλλάξει. Ελέγξτε το μοντέλο στον Διαχειριστή μοντέλων.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Η άδεια χρήσης αυτού του μοντέλου δεν έχει γίνει ακόμη αποδεκτή. Αποδεχτείτε την στον Διαχειριστή μοντέλων.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Δεν υπάρχει αρκετή μνήμη ή η συσκευή είναι απασχολημένη ή μη διαθέσιμη. Δοκιμάστε αργότερα ή επιλέξτε μικρότερο μοντέλο.
+	The security policy refused the request.	Η πολιτική ασφαλείας απέρριψε το αίτημα.
+	The runtime could not complete the request. The details are in the diagnostics export.	Το περιβάλλον εκτέλεσης δεν μπόρεσε να ολοκληρώσει το αίτημα. Οι λεπτομέρειες βρίσκονται στην εξαγωγή διαγνωστικών.
+	Arrow	Βέλος
+	Straight	Ευθεία
+	Elbow	Γωνιακή
+	Line Width	Πάχος γραμμής
+	Start Cap	Άκρο αρχής
+	End Cap	Άκρο τέλους
+	Route	Διαδρομή
+	New Arrow	Νέο βέλος
+	Connect Line	Σύνδεση γραμμής
+	Disconnect Line	Αποσύνδεση γραμμής
+# CFA4-HUMANIZER-001
+	Accept	Αποδοχή
+	Added: {kind} “{value}”	Προστέθηκε: {kind} «{value}»
+	Check rewrite	Έλεγχος αναδιατύπωσης
+	Formal and informal address are mixed	Αναμειγνύονται ο ενικός και ο πληθυντικός ευγενείας
+	Humanizer	Εξανθρωπισμός κειμένου
+	Long sentences: {words} words on average	Μεγάλες προτάσεις: κατά μέσο όρο {words} λέξεις
+	Missing or changed: {kind} “{value}”	Λείπει ή άλλαξε: {kind} «{value}»
+	No style hints	Δεν υπάρχουν υποδείξεις ύφους
+	Nothing protected changed	Δεν άλλαξε τίποτα προστατευμένο
+	Number	Αριθμός
+	Original	Πρωτότυπο
+	Pasted text	Επικολλημένο κείμενο
+	Protected content	Προστατευμένο περιεχόμενο
+	Quotation	Παράθεμα
+	Rewrite	Αναδιατύπωση
+	Rewrite applied	Η αναδιατύπωση εφαρμόστηκε
+	Stock phrase: “{phrase}”	Τετριμμένη φράση: «{phrase}»
+	Style hints	Υποδείξεις ύφους
+	Term	Όρος
+	Text to Speech script	Σενάριο εκφώνησης από κείμενο
+	Tidy up	Τακτοποίηση
+	{count} sentences start with “{word}”	{count} προτάσεις αρχίζουν με «{word}»
+	Blocked: not permitted	Αποκλεισμένο: δεν επιτρέπεται
+	Blocked: worker missing	Αποκλεισμένο: λείπει η διεργασία εργασίας
+	Compress	Συμπίεση
+	Compression job {job} started	Η εργασία συμπίεσης {job} ξεκίνησε
+	GPU features, comma separated	Λειτουργίες GPU, χωρισμένες με κόμμα
+	Manifest file	Αρχείο μανιφέστου
+	Missing GPU features: {features}	Λείπουν λειτουργίες GPU: {features}
+	Not valid: {count} problems	Μη έγκυρο: {count} προβλήματα
+	Other	Άλλο
+	Scratch directory	Φάκελος εργασίας
+	Source files, comma separated	Αρχεία πηγής, χωρισμένα με κόμμα
+	Store directory	Φάκελος αποθήκευσης
+	Supported	Υποστηρίζεται
+	Supported with limitations	Υποστηρίζεται με περιορισμούς
+	Template manifest	Μανιφέστο προτύπου
+	Texture Compression…	Συμπίεση υφών…
+	Valid: {files} files checked	Έγκυρο: ελέγχθηκαν {files} αρχεία
+	H.266/VVC software encoding (VVenC)	Κωδικοποίηση H.266/VVC με λογισμικό (VVenC)
+	Import notes	Σημειώσεις εισαγωγής
+	Export notes	Σημειώσεις εξαγωγής
+	Caption files	Αρχεία υποτίτλων
+	No camera parallax: using the Subspace Warp	Καμία παράλλαξη κάμερας: χρησιμοποιείται το Subspace Warp
+	No camera pose found: using the Subspace Warp	Δεν βρέθηκε θέση κάμερας: χρησιμοποιείται το Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Εμφανίζει το τελευταίο εφέ κάμερας 3D που αποδόθηκε.
+	Do not change	Χωρίς αλλαγή
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Πιστοποιητικό στόχου…
+	Choose the KDM files	Επιλέξτε τα αρχεία KDM
+	KDM files (*.xml);;All files (*)	Αρχεία KDM (*.xml);;Όλα τα αρχεία (*)
+	Choose the target device certificate	Επιλέξτε το πιστοποιητικό της συσκευής-στόχου
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Πιστοποιητικά (*.pem *.crt *.cer *.der);;Όλα τα αρχεία (*)
+	No KDM selected	Δεν επιλέχθηκε KDM
+	KDM files: {n}	Αρχεία KDM: {n}
+	Target certificate: {name}	Πιστοποιητικό στόχου: {name}
+	KDM checks	Έλεγχοι KDM
+	All KDMs	Όλα τα KDM
+	Choose Instrument…	Όργανο…
+	Built-in synthesizer	Ενσωματωμένος συνθεσάιζερ
+	Preset number	Αριθμός προρύθμισης
+	Render Audio…	Απόδοση ήχου…
+	Export PDF…	Εξαγωγή PDF…
+	Instrument files	Αρχεία οργάνων
+	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
+	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.
+	Explainers	Επεξηγηματικά
+	Explainer – Process	Επεξήγηση – διαδικασία
+	Explainer – Comparison	Επεξήγηση – σύγκριση
+	Explainer – Timeline	Επεξήγηση – χρονολόγιο
+	Explainer – Big Number	Επεξήγηση – μεγάλος αριθμός
+	Explainer – List	Επεξήγηση – λίστα
+	Explainer – Architecture	Επεξήγηση – αρχιτεκτονική
+	Three to six steps joined by arrows.	Τρία έως έξι βήματα που ενώνονται με βέλη.
+	Two sides with a heading and three points each.	Δύο πλευρές με επικεφαλίδα και τρία σημεία η καθεμία.
+	Up to five dated events down a line.	Έως πέντε χρονολογημένα γεγονότα πάνω σε μια γραμμή.
+	A large figure with a heading and an explanation.	Ένας μεγάλος αριθμός με επικεφαλίδα και εξήγηση.
+	Up to five points that can appear one by one.	Έως πέντε σημεία που μπορούν να εμφανίζονται ένα ένα.
+	Four boxes joined by connectors that follow them.	Τέσσερα πλαίσια με συνδέσμους που τα ακολουθούν.
+	Step {n}	Βήμα {n}
+	Show Step {n}	Εμφάνιση βήματος {n}
+	Event {n}	Γεγονός {n}
+	Show Event {n}	Εμφάνιση γεγονότος {n}
+	Point {n}	Σημείο {n}
+	Show Point {n}	Εμφάνιση σημείου {n}
+	Box {n}	Πλαίσιο {n}
+	Show Box {n}	Εμφάνιση πλαισίου {n}
+	Left Heading	Αριστερή επικεφαλίδα
+	Right Heading	Δεξιά επικεφαλίδα
+	Left Point {n}	Αριστερό σημείο {n}
+	Right Point {n}	Δεξί σημείο {n}
+	Number Color	Χρώμα αριθμού
+	Caption	Λεζάντα
+	Import layered image	Εισαγωγή εικόνας με επίπεδα
+	{name} has several layers. How should it be imported?	Το {name} έχει πολλά επίπεδα. Πώς να εισαχθεί;
+	As layers	Ως επίπεδα
+	Spatial Analysis	Χωρική ανάλυση
+	Objects	Αντικείμενα
+	Motion and Events	Κίνηση και συμβάντα
+	Object Boxes	Πλαίσια αντικειμένων
+	There are no tracked objects in this project.	Δεν υπάρχουν παρακολουθούμενα αντικείμενα σε αυτό το έργο.
+	No class	Χωρίς κλάση
+	Zones	Ζώνες
+	Draw Zone	Σχεδίαση ζώνης
+	Draw Line	Σχεδίαση γραμμής
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Κάντε κλικ στις γωνίες στην οθόνη προγράμματος. Το Enter κλείνει τη ζώνη, το Esc ακυρώνει.
+	Click the two ends on the Program monitor. Esc cancels.	Κάντε κλικ στα δύο άκρα στην οθόνη προγράμματος. Το Esc ακυρώνει.
+	Shortest stay that is listed	Η συντομότερη παραμονή που εμφανίζεται
+	Enters	Εισέρχεται
+	Leaves	Εξέρχεται
+	Stays	Παραμένει
+	Crosses	Διασχίζει
+	Draw a zone or a line, then analyze the tracked objects.	Σχεδιάστε μια ζώνη ή γραμμή και μετά αναλύστε τα παρακολουθούμενα αντικείμενα.
+	The sequence changed since this analysis. Analyze again.	Η ακολουθία άλλαξε μετά από αυτή την ανάλυση. Αναλύστε ξανά.
+	No object reached a zone or a line.	Κανένα αντικείμενο δεν έφτασε σε ζώνη ή γραμμή.
+	{shown} of {total} events	{shown} από {total} συμβάντα
+	Set Zone	Ορισμός ζώνης
+	Remove Zone	Αφαίρεση ζώνης
+	List Zones	Λίστα ζωνών
+	Analyze Zones	Ανάλυση ζωνών
+	Zone Analysis Results	Αποτελέσματα ανάλυσης ζωνών
+	Set Spatial Overlay	Ορισμός χωρικής επικάλυψης
+	Add Zone	Προσθήκη ζώνης
+	Change Zone	Αλλαγή ζώνης

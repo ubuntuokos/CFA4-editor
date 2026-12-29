@@ -5,3 +5,24 @@ Remove Paint Stroke
 Change Paint Stroke
 Clear Paint Strokes
 List Paint Strokes
+# CFA4-IMAGE-INTELLIGENCE-001 K1: the report lines of a layered (PSD / OpenRaster) import.
+# Every full catalogue must translate them (plan 7.1).
+Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.
+The file stores no merged picture: it was built from the layers.
+16 bits per channel were reduced to 8.
+Text came in as pixels and cannot be edited.
+A smart object came in as its stored pixels.
+Layer effects were left out.
+A vector mask was left out.
+An adjustment or fill layer was left out.
+Layer data that is not understood was skipped.
+A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.
+Clipping to a group is not supported: the layer was imported unclipped.
+The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.
+The blend mode is not supported and was imported as Normal.
+A pass-through group with less than full opacity can look different.
+An empty layer was left out.
+Import layered image
+{name} has several layers. How should it be imported?
+Merged
+As layers

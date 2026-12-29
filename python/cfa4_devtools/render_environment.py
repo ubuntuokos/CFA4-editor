@@ -10,7 +10,7 @@ installs, no GPU work, no network. A missing tool is reported as ``null``, never
     python3 python/cfa4_devtools/render_environment.py -o env.json
 
 Run it on the reference machine (docs/development/reference-machine.md) to fill the machine
-fields of docs/audit/RENDER-F0a-ENVIRONMENT-*.md.
+fields of `CFA4-Plans docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001/RENDER-F0a-ENVIRONMENT-*.md`.
 """
 
 from __future__ import annotations

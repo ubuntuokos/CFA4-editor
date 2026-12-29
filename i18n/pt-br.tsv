@@ -6537,6 +6537,14 @@
 	No changes	Sem alterações
 	The project changed; this plan was not applied.	O projeto mudou; este plano não foi aplicado.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Escolha do dispositivo
+	Preview and compositing	Pré-visualização e composição
+	CPU only	Somente CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Permitir backends específicos do fabricante (como o decodificador da NVIDIA)
+	Reset to Automatic	Restaurar para Automático
+	A change applies after CFA4 restarts.	A alteração vale após reiniciar o CFA4.
+	The saved choices cannot be used: {warning}	As escolhas salvas não podem ser usadas: {warning}
+	The choice was not saved: {error}	A escolha não foi salva: {error}
 	Add 3D Light	Adicionar luz 3D
 	Add 3D Scene Node	Adicionar nó de cena 3D
 	Add Virtual Camera	Adicionar câmera virtual
@@ -7149,3 +7157,204 @@
 	The studio {name} could not be loaded: {error}	Não foi possível carregar o estúdio {name}: {error}
 	Audio Input	Entrada de áudio
 	Audio Output	Saída de áudio
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	O KDM está bem formado e indica uma composição, um período de validade e chaves (ST 430-1 seção 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	A assinatura do KDM é verificada e cobre as duas partes autenticadas (ST 430-1 seção 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	O período de validade do KDM inclui o momento da verificação (ST 430-1 seções 6.3.7 e 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	O KDM é para uma composição do pacote (ST 430-1 seção 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	O KDM tem uma chave para cada arquivo de faixa criptografado de sua composição (ST 430-1 seção 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	O destinatário do KDM é o certificado do dispositivo de destino informado (ST 430-1 seção 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	O KDM não tem nenhuma chave que sua composição não use (ST 430-1 seção 6.3.9)
+	KDM Delivery	Entrega de KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	As camadas são mescladas em luz linear, por isso bordas suaves e camadas semitransparentes podem diferir do programa de desenho. Importe mesclado para corresponder exatamente ao arquivo.
+	The file stores no merged picture: it was built from the layers.	O arquivo não guarda uma imagem mesclada: ela foi criada a partir das camadas.
+	16 bits per channel were reduced to 8.	Os 16 bits por canal foram reduzidos para 8.
+	Text came in as pixels and cannot be edited.	O texto entrou como pixels e não pode ser editado.
+	A smart object came in as its stored pixels.	Um objeto inteligente entrou com seus pixels armazenados.
+	Layer effects were left out.	Os efeitos de camada foram omitidos.
+	A vector mask was left out.	Uma máscara vetorial foi omitida.
+	An adjustment or fill layer was left out.	Uma camada de ajuste ou de preenchimento foi omitida.
+	Layer data that is not understood was skipped.	Dados de camada não reconhecidos foram ignorados.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Uma máscara de recorte foi aplicada à transparência da camada; mover a camada a afasta da base.
+	Clipping to a group is not supported: the layer was imported unclipped.	O recorte sobre um grupo não é suportado: a camada foi importada sem recorte.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	O modo svg:plus foi importado como Linear Dodge (Add), que apenas o aproxima.
+	The blend mode is not supported and was imported as Normal.	O modo de mesclagem não é suportado e foi importado como Normal.
+	A pass-through group with less than full opacity can look different.	Um grupo de passagem com opacidade inferior a 100% pode parecer diferente.
+	An empty layer was left out.	Uma camada vazia foi omitida.
+	Music Score	Partitura musical
+	New Score	Nova partitura
+	Add Track	Adicionar trilha
+	Remove Track	Remover trilha
+	Piano Roll	Rolo de piano
+	Sheet Music	Notação musical
+	Quantize	Quantizar
+	Transpose Up	Transpor para cima
+	Transpose Down	Transpor para baixo
+	This sequence has no score.	Esta sequência não tem partitura.
+	MIDI and MusicXML files	Arquivos MIDI e MusicXML
+	Use for AI tasks	Usar em tarefas de IA
+	This card drives the display, so a large AI task can make it stutter.	Esta placa controla a tela, então uma tarefa de IA grande pode causar engasgos.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	O CFA4 não consegue saber se esta placa controla uma tela, então a trata como se controlasse.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	O CFA4 não consegue ler o tamanho da memória ou o endereço desta placa, então ela não pode ser configurada para tarefas de IA.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	O CFA4 lista as GPUs e NPUs informadas pelo sistema e não altera nada no sistema; “Usar em tarefas de IA” é uma configuração apenas do CFA4. Todo trabalho também roda na CPU quando nenhum acelerador pode assumi-lo.
+	Automatic Switching…	Alternância automática…
+	Automatic Switching	Alternância automática
+	Separate microphones	Microfones separados
+	Transcript speakers (less accurate)	Falantes da transcrição (menos preciso)
+	Wide camera:	Câmera geral:
+	Shortest shot (s):	Plano mais curto (s):
+	Cut before speech (s):	Corte antes da fala (s):
+	Not a microphone	Não é um microfone
+	No camera	Sem câmera
+	None (keep the shot)	Nenhuma (manter o plano)
+	The multi-camera source has no transcript with speakers.	A fonte multicâmera não tem transcrição com falantes.
+	Starts on {camera}	Começa em {camera}
+	No cuts: nobody speaks long enough to switch.	Sem cortes: ninguém fala por tempo suficiente para alternar.
+	{n} cut(s)	{n} corte(s)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	O ambiente de inferência local não está instalado.
+	The local inference runtime is not running. Turn it on first.	O ambiente de inferência local não está em execução. Ative-o primeiro.
+	Confirm the expert-use warning first.	Confirme primeiro o aviso de uso avançado.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	O mecanismo de inferência não respondeu ou parou. Desative e ative o ambiente novamente.
+	The runtime does not support this model or this engine version.	O ambiente não oferece suporte a este modelo nem a esta versão do mecanismo.
+	The model files are missing or have changed. Check the model in the Model Manager.	Os arquivos do modelo estão ausentes ou foram alterados. Verifique o modelo no Gerenciador de modelos.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	A licença deste modelo ainda não foi aceita. Aceite-a no Gerenciador de modelos.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Não há memória suficiente, ou o dispositivo está ocupado ou indisponível. Tente novamente mais tarde ou escolha um modelo menor.
+	The security policy refused the request.	A política de segurança recusou a solicitação.
+	The runtime could not complete the request. The details are in the diagnostics export.	O ambiente não conseguiu concluir a solicitação. Os detalhes estão na exportação de diagnóstico.
+	Arrow	Seta
+	Straight	Reta
+	Elbow	Em cotovelo
+	Line Width	Espessura da linha
+	Start Cap	Extremidade inicial
+	End Cap	Extremidade final
+	Route	Traçado
+	New Arrow	Nova seta
+	Connect Line	Conectar linha
+	Disconnect Line	Desconectar linha
+# CFA4-HUMANIZER-001
+	Accept	Aceitar
+	Added: {kind} “{value}”	Adicionado: {kind} “{value}”
+	Check rewrite	Verificar a reescrita
+	Formal and informal address are mixed	Tratamento formal e informal misturados
+	Humanizer	Humanizador de texto
+	Long sentences: {words} words on average	Frases longas: média de {words} palavras
+	Missing or changed: {kind} “{value}”	Ausente ou alterado: {kind} “{value}”
+	No style hints	Nenhuma dica de estilo
+	Nothing protected changed	Nada protegido foi alterado
+	Number	Número
+	Original	Texto original
+	Pasted text	Texto colado
+	Protected content	Conteúdo protegido
+	Quotation	Citação
+	Rewrite	Reescrita
+	Rewrite applied	Reescrita aplicada
+	Stock phrase: “{phrase}”	Frase feita: “{phrase}”
+	Style hints	Dicas de estilo
+	Term	Termo
+	Text to Speech script	Roteiro da conversão de texto em fala
+	Tidy up	Arrumar
+	{count} sentences start with “{word}”	{count} frases começam com “{word}”
+	Blocked: not permitted	Bloqueado: não permitido
+	Blocked: worker missing	Bloqueado: processo de trabalho ausente
+	Compress	Comprimir
+	Compression job {job} started	Tarefa de compressão {job} iniciada
+	GPU features, comma separated	Recursos de GPU, separados por vírgula
+	Manifest file	Arquivo de manifesto
+	Missing GPU features: {features}	Recursos de GPU ausentes: {features}
+	Not valid: {count} problems	Inválido: {count} problemas
+	Other	Outro
+	Scratch directory	Pasta temporária
+	Source files, comma separated	Arquivos de origem, separados por vírgula
+	Store directory	Pasta de armazenamento
+	Supported	Suportado
+	Supported with limitations	Suportado com limitações
+	Template manifest	Manifesto de modelo
+	Texture Compression…	Compressão de texturas…
+	Valid: {files} files checked	Válido: {files} arquivos verificados
+	H.266/VVC software encoding (VVenC)	Codificação H.266/VVC por software (VVenC)
+	Import notes	Observações da importação
+	Export notes	Observações da exportação
+	Caption files	Arquivos de legendas
+	No camera parallax: using the Subspace Warp	Sem paralaxe de câmera: o Subspace Warp é usado
+	No camera pose found: using the Subspace Warp	Pose da câmera não encontrada: o Subspace Warp é usado
+	Shows the 3-D Camera effect that was rendered last.	Mostra o último efeito de Câmera 3D renderizado.
+	Do not change	Não alterar
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certificado de destino…
+	Choose the KDM files	Escolha os arquivos KDM
+	KDM files (*.xml);;All files (*)	Arquivos KDM (*.xml);;Todos os arquivos (*)
+	Choose the target device certificate	Escolha o certificado do dispositivo de destino
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificados (*.pem *.crt *.cer *.der);;Todos os arquivos (*)
+	No KDM selected	Nenhum KDM selecionado
+	KDM files: {n}	Arquivos KDM: {n}
+	Target certificate: {name}	Certificado de destino: {name}
+	KDM checks	Verificações de KDM
+	All KDMs	Todos os KDM
+	Choose Instrument…	Instrumento…
+	Built-in synthesizer	Sintetizador integrado
+	Preset number	Número da predefinição
+	Render Audio…	Renderizar áudio…
+	Export PDF…	Exportar PDF…
+	Instrument files	Arquivos de instrumento
+	PDF saved: {path}	PDF salvo: {path}
+	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
+	Explainers	Explicativos
+	Explainer – Process	Explicativo – processo
+	Explainer – Comparison	Explicativo – comparação
+	Explainer – Timeline	Explicativo – linha do tempo
+	Explainer – Big Number	Explicativo – número grande
+	Explainer – List	Explicativo – lista
+	Explainer – Architecture	Explicativo – arquitetura
+	Three to six steps joined by arrows.	De três a seis etapas ligadas por setas.
+	Two sides with a heading and three points each.	Dois lados, cada um com um título e três pontos.
+	Up to five dated events down a line.	Até cinco eventos datados ao longo de uma linha.
+	A large figure with a heading and an explanation.	Um número grande com título e explicação.
+	Up to five points that can appear one by one.	Até cinco pontos que podem aparecer um a um.
+	Four boxes joined by connectors that follow them.	Quatro caixas ligadas por conectores que as acompanham.
+	Step {n}	Etapa {n}
+	Show Step {n}	Mostrar etapa {n}
+	Event {n}	Evento {n}
+	Show Event {n}	Mostrar evento {n}
+	Point {n}	Ponto {n}
+	Show Point {n}	Mostrar ponto {n}
+	Box {n}	Caixa {n}
+	Show Box {n}	Mostrar caixa {n}
+	Left Heading	Título esquerdo
+	Right Heading	Título direito
+	Left Point {n}	Ponto esquerdo {n}
+	Right Point {n}	Ponto direito {n}
+	Number Color	Cor do número
+	Caption	Legenda
+	Import layered image	Importar imagem com camadas
+	{name} has several layers. How should it be imported?	{name} tem várias camadas. Como importar?
+	As layers	Como camadas
+	Spatial Analysis	Análise espacial
+	Objects	Objetos
+	Motion and Events	Movimento e eventos
+	Object Boxes	Quadros dos objetos
+	There are no tracked objects in this project.	Não há objetos rastreados neste projeto.
+	No class	Sem classe
+	Zones	Zonas
+	Draw Zone	Desenhar zona
+	Draw Line	Desenhar linha
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Clique nos cantos no monitor de programa. Enter fecha a zona, Esc cancela.
+	Click the two ends on the Program monitor. Esc cancels.	Clique nas duas pontas no monitor de programa. Esc cancela.
+	Shortest stay that is listed	Menor permanência listada
+	Enters	Entra
+	Leaves	Sai
+	Stays	Permanece
+	Crosses	Cruza
+	Draw a zone or a line, then analyze the tracked objects.	Desenhe uma zona ou uma linha e depois analise os objetos rastreados.
+	The sequence changed since this analysis. Analyze again.	A sequência mudou desde esta análise. Analise novamente.
+	No object reached a zone or a line.	Nenhum objeto chegou a uma zona ou linha.
+	{shown} of {total} events	{shown} de {total} eventos
+	Set Zone	Definir zona
+	Remove Zone	Remover zona
+	List Zones	Listar zonas
+	Analyze Zones	Analisar zonas
+	Zone Analysis Results	Resultados da análise de zonas
+	Set Spatial Overlay	Definir sobreposição espacial
+	Add Zone	Adicionar zona
+	Change Zone	Alterar zona

@@ -4236,6 +4236,8 @@ mod hdr_tests;
 
 #[cfg(test)]
 mod deep_sdr_tests;
+#[cfg(test)]
+mod render_graph_flag_tests;
 
 #[cfg(test)]
 mod convert_tests {

@@ -220,6 +220,18 @@ records the clip and graphic layer (`uid`) under the point, or under the middle 
 `tack.list` returns it as `spot`; the monitor draws it while the playhead is in the note's range.
 The hit test uses a layer's content box and the clip's Motion, not its effects or transparency.
 
+## Spatial Analysis
+
+Window ▸ Spatial Analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001) shows what tracked objects do on
+the picture. *Objects* lists the project's object tracks by class; the check marks choose which
+boxes the Program monitor draws. *Motion and Events* keeps the zones and lines of the active
+sequence: *Draw Zone* takes a click for each corner on the Program monitor (Enter, or a click on the
+first corner, closes it; Backspace takes the last corner back; Esc cancels), *Draw Line* takes two
+clicks, a double click in the list renames. *Analyze* lists where objects enter, leave, stay or
+cross, and a click on a row goes there. The filters only hide rows. The boxes and zones are guides:
+they are never in the rendered picture or an export. Agents use the same commands (`spatial.*`,
+[`control-protocol.md`](control-protocol.md)).
+
 ## Known Qt issues
 
 Checked 2026-10-24 with PySide6 6.10.2, 6.10.3, 6.11.2 and 6.12.0 (offscreen and minimal
@@ -326,3 +338,7 @@ An installed package adds a studio with an entry point in the `cfa4.studios` gro
 function (`python/cfa4_qt/studio_host.py`): `host.add_panel` (closed until opened from the Window menu),
 `host.add_menu_action` (Tools, or File ▸ New with `new_project=True`), `host.engine` and `host.log`. A studio that
 fails to load is logged in the Events panel and removed; without studios nothing changes.
+
+A studio stores its screenplays, entities and dependency edges with the `story.*` methods of `cfa4-cli serve`
+(`host.engine.call("story.revision.save", …)`; the list is at the top of `crates/store/src/story_api.rs`). A save
+names the revision it was made on: a concurrent change answers `STORY_CONFLICT` and nothing is overwritten.

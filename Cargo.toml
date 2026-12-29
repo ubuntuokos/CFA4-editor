@@ -15,6 +15,7 @@ exclude = [
     "vendor/cfa4-ai/cfa4-ai-jobs",
     "vendor/cfa4-ai/cfa4-ai-runtime-api",
     "vendor/cfa4-ai/cfa4-spatial-model",
+    "vendor/cfa4-ai/cfa4-spatial",
 ]
 
 [workspace.package]
@@ -170,6 +171,7 @@ cfa4-preview = { path = "crates/preview" }
 cfa4-edit = { path = "crates/edit" }
 cfa4-interchange = { path = "crates/interchange" }
 cfa4-text = { path = "crates/text" }
+cfa4-lineart = { path = "crates/lineart" }
 cfa4-captions = { path = "crates/captions" }
 cfa4-credits = { path = "crates/credits" }
 cfa4-live = { path = "crates/live" }
@@ -178,7 +180,9 @@ cfa4-face = { path = "crates/face" }
 cfa4-ai-workers = { path = "crates/ai-workers" }
 # CFA4-sdk worker protocol, vendored snapshot (vendor/cfa4-sdk/cfa4-ai-protocol/SOURCE_MANIFEST.json)
 cfa4-ai-protocol = { version = "0.2.0", path = "vendor/cfa4-sdk/cfa4-ai-protocol" }
+cfa4-ai-runtime = { path = "crates/ai-runtime" }
 cfa4-tts = { path = "crates/tts" }
+cfa4-humanize = { path = "crates/humanize" }
 cfa4-tts-text = { path = "crates/tts-text" }
 cfa4-hte = { path = "crates/hte" }
 cfa4-render = { path = "crates/render" }
@@ -269,6 +273,7 @@ cfa4-ai-jobs = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-jobs" }
 cfa4-ai-runtime-api = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-runtime-api" }
 # the spatial data contract (CFA4-SPATIAL-MOTION-INTELLIGENCE-001), vendored the same way
 cfa4-spatial-model = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial-model" }
+cfa4-spatial = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

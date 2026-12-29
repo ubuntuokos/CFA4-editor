@@ -6527,6 +6527,14 @@ export.summary	Low	низак
 	No changes	Нема измена
 	The project changed; this plan was not applied.	Пројекат се променио; овај план није примењен.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Избор уређаја
+	Preview and compositing	Преглед и композиција
+	CPU only	Само CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Дозволи позадинске модуле одређеног произвођача (као NVIDIA декодер)
+	Reset to Automatic	Врати на Аутоматски
+	A change applies after CFA4 restarts.	Промена важи након поновног покретања CFA4.
+	The saved choices cannot be used: {warning}	Сачувани избори се не могу користити: {warning}
+	The choice was not saved: {error}	Избор није сачуван: {error}
 	Add 3D Light	Додај 3D светло
 	Add 3D Scene Node	Додај чвор 3D сцене
 	Add Virtual Camera	Додај виртуелну камеру
@@ -7139,3 +7147,204 @@ export.summary	Low	низак
 	The studio {name} could not be loaded: {error}	Студио {name} није могуће учитати: {error}
 	Audio Input	Аудио улаз
 	Audio Output	Аудио излаз
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM је исправно формиран и наводи композицију, период важења и кључеве (ST 430-1 одељак 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Потпис KDM-а је проверен и обухвата оба оверена дела (ST 430-1 одељак 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Период важења KDM-а обухвата тренутак провере (ST 430-1 одељци 6.3.7 и 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM је намењен композицији из пакета (ST 430-1 одељак 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM има кључ за сваку шифровану датотеку траке своје композиције (ST 430-1 одељак 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Прималац KDM-а је задати сертификат циљног уређаја (ST 430-1 одељак 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM нема кључ који његова композиција не користи (ST 430-1 одељак 6.3.9)
+	KDM Delivery	Испорука KDM-а
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Слојеви се мешају у линеарном светлу, па се меке ивице и полупровидни слојеви могу разликовати од програма за цртање. За тачно поклапање са датотеком увезите спојено.
+	The file stores no merged picture: it was built from the layers.	Датотека не садржи спојену слику: направљена је од слојева.
+	16 bits per channel were reduced to 8.	16 бита по каналу смањено је на 8.
+	Text came in as pixels and cannot be edited.	Текст је увезен као пиксели и не може се уређивати.
+	A smart object came in as its stored pixels.	Паметни објекат увезен је са сачуваним пикселима.
+	Layer effects were left out.	Ефекти слоја су изостављени.
+	A vector mask was left out.	Векторска маска је изостављена.
+	An adjustment or fill layer was left out.	Слој подешавања или испуне је изостављен.
+	Layer data that is not understood was skipped.	Непознати подаци слоја су прескочени.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Маска исецања примењена је на провидност слоја; померање слоја одмиче га од подлоге.
+	Clipping to a group is not supported: the layer was imported unclipped.	Исецање на групу није подржано: слој је увезен без исецања.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Режим svg:plus увезен је као Linear Dodge (Add), што га само приближно представља.
+	The blend mode is not supported and was imported as Normal.	Режим стапања није подржан и увезен је као Normal.
+	A pass-through group with less than full opacity can look different.	Пропусна група са непрозирношћу мањом од пуне може изгледати другачије.
+	An empty layer was left out.	Празан слој је изостављен.
+	Music Score	Музичка партитура
+	New Score	Нова партитура
+	Add Track	Додај траку
+	Remove Track	Уклони траку
+	Piano Roll	Клавирска ролна
+	Sheet Music	Нотни запис
+	Quantize	Квантизуј
+	Transpose Up	Транспонуј нагоре
+	Transpose Down	Транспонуј надоле
+	This sequence has no score.	Ова секвенца нема партитуру.
+	MIDI and MusicXML files	MIDI и MusicXML датотеке
+	Use for AI tasks	Користи за AI задатке
+	This card drives the display, so a large AI task can make it stutter.	Ова картица покреће екран, па велики AI задатак може изазвати сецкање слике.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 не може да утврди да ли ова картица покреће екран, па се према њој поступа као да га покреће.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 не може да прочита величину меморије или адресу ове картице, па се не може подесити за AI задатке.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 исписује ГПУ и НПУ јединице које систем пријављује и ништа не мења у систему; „Користи за AI задатке“ је подешавање само за CFA4. Сваки посао се извршава и на процесору када га ниједан акцелератор не може преузети.
+	Automatic Switching…	Аутоматско пребацивање…
+	Automatic Switching	Аутоматско пребацивање
+	Separate microphones	Одвојени микрофони
+	Transcript speakers (less accurate)	Говорници из транскрипта (мање тачно)
+	Wide camera:	Широка камера:
+	Shortest shot (s):	Најкраћи кадар (с):
+	Cut before speech (s):	Рез пре говора (с):
+	Not a microphone	Није микрофон
+	No camera	Без камере
+	None (keep the shot)	Ниједна (задржи кадар)
+	The multi-camera source has no transcript with speakers.	Вишекамерни извор нема транскрипт са говорницима.
+	Starts on {camera}	Почиње са {camera}
+	No cuts: nobody speaks long enough to switch.	Нема резова: нико не говори довољно дуго за пребацивање.
+	{n} cut(s)	{n} рез(ова)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Локално окружење за закључивање није инсталирано.
+	The local inference runtime is not running. Turn it on first.	Локално окружење за закључивање не ради. Прво га укључите.
+	Confirm the expert-use warning first.	Прво потврдите упозорење о стручној употреби.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Механизам за закључивање није одговорио или се зауставио. Искључите окружење и поново га укључите.
+	The runtime does not support this model or this engine version.	Окружење не подржава овај модел ни ову верзију механизма.
+	The model files are missing or have changed. Check the model in the Model Manager.	Датотеке модела недостају или су промењене. Проверите модел у Управнику модела.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Лиценца овог модела још није прихваћена. Прихватите је у Управнику модела.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Нема довољно меморије или је уређај заузет или недоступан. Покушајте касније или изаберите мањи модел.
+	The security policy refused the request.	Безбедносна политика је одбила захтев.
+	The runtime could not complete the request. The details are in the diagnostics export.	Окружење није могло да заврши захтев. Детаљи су у извозу дијагностике.
+	Arrow	Стрелица
+	Straight	Права
+	Elbow	Под углом
+	Line Width	Дебљина линије
+	Start Cap	Почетни завршетак
+	End Cap	Крајњи завршетак
+	Route	Путања
+	New Arrow	Нова стрелица
+	Connect Line	Повежи линију
+	Disconnect Line	Одвоји линију
+# CFA4-HUMANIZER-001
+	Accept	Прихвати
+	Added: {kind} “{value}”	Додато: {kind} „{value}“
+	Check rewrite	Провери прераду
+	Formal and informal address are mixed	Мешају се „ти“ и „Ви“
+	Humanizer	Хуманизатор текста
+	Long sentences: {words} words on average	Дуге реченице: просечно {words} речи
+	Missing or changed: {kind} “{value}”	Недостаје или је измењено: {kind} „{value}“
+	No style hints	Нема стилских савета
+	Nothing protected changed	Ништа заштићено није измењено
+	Number	Број
+	Original	Изворник
+	Pasted text	Налепљени текст
+	Protected content	Заштићени садржај
+	Quotation	Цитат
+	Rewrite	Прерада
+	Rewrite applied	Прерада је примењена
+	Stock phrase: “{phrase}”	Отрцана фраза: „{phrase}“
+	Style hints	Стилски савети
+	Term	Појам
+	Text to Speech script	Предложак за претварање текста у говор
+	Tidy up	Среди
+	{count} sentences start with “{word}”	Реченице које почињу речју „{word}“: {count}
+	Blocked: not permitted	Блокирано: није дозвољено
+	Blocked: worker missing	Блокирано: недостаје радни процес
+	Compress	Компресуј
+	Compression job {job} started	Задатак компресије {job} је покренут
+	GPU features, comma separated	GPU функције, одвојене зарезом
+	Manifest file	Датотека манифеста
+	Missing GPU features: {features}	Недостајуће GPU функције: {features}
+	Not valid: {count} problems	Неважеће: {count} проблема
+	Other	Остало
+	Scratch directory	Радна фасцикла
+	Source files, comma separated	Изворне датотеке, одвојене зарезом
+	Store directory	Фасцикла за складиштење
+	Supported	Подржано
+	Supported with limitations	Подржано са ограничењима
+	Template manifest	Шаблон манифеста
+	Texture Compression…	Компресија текстура…
+	Valid: {files} files checked	Важеће: проверено датотека: {files}
+	H.266/VVC software encoding (VVenC)	Софтверско H.266/VVC кодирање (VVenC)
+	Import notes	Напомене о увозу
+	Export notes	Напомене о извозу
+	Caption files	Датотеке титлова
+	No camera parallax: using the Subspace Warp	Нема паралаксе камере: користи се Subspace Warp
+	No camera pose found: using the Subspace Warp	Поза камере није пронађена: користи се Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Приказује последњи исцртани ефекат 3D камере.
+	Do not change	Не мењај
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Циљни сертификат…
+	Choose the KDM files	Изаберите KDM датотеке
+	KDM files (*.xml);;All files (*)	KDM датотеке (*.xml);;Све датотеке (*)
+	Choose the target device certificate	Изаберите сертификат циљног уређаја
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификати (*.pem *.crt *.cer *.der);;Све датотеке (*)
+	No KDM selected	Није изабран ниједан KDM
+	KDM files: {n}	KDM датотеке: {n}
+	Target certificate: {name}	Циљни сертификат: {name}
+	KDM checks	Провере KDM-а
+	All KDMs	Сви KDM-ови
+	Choose Instrument…	Инструмент…
+	Built-in synthesizer	Уграђени синтисајзер
+	Preset number	Број претподешавања
+	Render Audio…	Рендеруј звук…
+	Export PDF…	Извези PDF…
+	Instrument files	Датотеке инструмената
+	PDF saved: {path}	PDF је сачуван: {path}
+	Could not write the PDF file.	PDF датотека није могла да се упише.
+	Explainers	Објашњења
+	Explainer – Process	Објашњење – поступак
+	Explainer – Comparison	Објашњење – поређење
+	Explainer – Timeline	Објашњење – временска линија
+	Explainer – Big Number	Објашњење – велики број
+	Explainer – List	Објашњење – списак
+	Explainer – Architecture	Објашњење – архитектура
+	Three to six steps joined by arrows.	Од три до шест корака повезаних стрелицама.
+	Two sides with a heading and three points each.	Две стране са насловом и по три тачке.
+	Up to five dated events down a line.	До пет датираних догађаја дуж линије.
+	A large figure with a heading and an explanation.	Велики број са насловом и објашњењем.
+	Up to five points that can appear one by one.	До пет тачака које могу да се појављују једна по једна.
+	Four boxes joined by connectors that follow them.	Четири оквира повезана спојницама које их прате.
+	Step {n}	Корак {n}
+	Show Step {n}	Прикажи корак {n}
+	Event {n}	Догађај {n}
+	Show Event {n}	Прикажи догађај {n}
+	Point {n}	Тачка {n}
+	Show Point {n}	Прикажи тачку {n}
+	Box {n}	Оквир {n}
+	Show Box {n}	Прикажи оквир {n}
+	Left Heading	Леви наслов
+	Right Heading	Десни наслов
+	Left Point {n}	Лева тачка {n}
+	Right Point {n}	Десна тачка {n}
+	Number Color	Боја броја
+	Caption	Натпис
+	Import layered image	Увоз слике са слојевима
+	{name} has several layers. How should it be imported?	{name} има више слојева. Како је увести?
+	As layers	Као слојеве
+	Spatial Analysis	Просторна анализа
+	Objects	Објекти
+	Motion and Events	Кретање и догађаји
+	Object Boxes	Оквири објеката
+	There are no tracked objects in this project.	У овом пројекту нема праћених објеката.
+	No class	Без класе
+	Zones	Зоне
+	Draw Zone	Нацртај зону
+	Draw Line	Нацртај линију
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Кликните на углове на програмском монитору. Enter затвара зону, Esc одустаје.
+	Click the two ends on the Program monitor. Esc cancels.	Кликните на оба краја на програмском монитору. Esc одустаје.
+	Shortest stay that is listed	Најкраћи наведени боравак
+	Enters	Улази
+	Leaves	Излази
+	Stays	Борави
+	Crosses	Прелази
+	Draw a zone or a line, then analyze the tracked objects.	Нацртајте зону или линију, па анализирајте праћене објекте.
+	The sequence changed since this analysis. Analyze again.	Секвенца је промењена после ове анализе. Анализирајте поново.
+	No object reached a zone or a line.	Ниједан објекат није стигао до зоне ни линије.
+	{shown} of {total} events	{shown} од {total} догађаја
+	Set Zone	Подеси зону
+	Remove Zone	Уклони зону
+	List Zones	Излистај зоне
+	Analyze Zones	Анализирај зоне
+	Zone Analysis Results	Резултати анализе зона
+	Set Spatial Overlay	Подеси просторни слој
+	Add Zone	Додај зону
+	Change Zone	Промени зону

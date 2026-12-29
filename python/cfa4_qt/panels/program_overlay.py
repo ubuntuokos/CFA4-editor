@@ -261,6 +261,8 @@ class ProgramOverlay(QObject):
     paint_finished = Signal()  # the paint mode was let go
     paint_source_changed = Signal()  # a clone source was picked
     paint_message = Signal(str)  # something to tell about painting
+    zone_drawn = Signal(dict)  # a zone of the spatial analysis: {"area": …} or {"line": …}
+    zone_cancelled = Signal()  # drawing it was let go with Esc
 
     def __init__(self, view: QWidget, engine: Any, send: Callable[[str, dict[str, Any]], None]) -> None:
         super().__init__(view)
@@ -292,6 +294,10 @@ class ProgramOverlay(QObject):
         self.spot_drag: list[QPointF] | None = None
         self.note_spots: list[dict[str, Any]] = []
         self.pending_spot: dict[str, Any] | None = None
+        # drawing a zone (SMI-5): "area", "line" or "", its points in frame pixels, the pointer
+        self.zone_tool = ""
+        self.zone_points: list[QPointF] = []
+        self.zone_hover: QPointF | None = None
 
     # ----- engine -----
     def refresh(self) -> None:
@@ -514,6 +520,7 @@ class ProgramOverlay(QObject):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         if self.pen is None and not self.brush.active:
             self.graphics.paint(p)
+        self._paint_spatial(p)
         self._paint_spots(p)
         if self.pen is not None:
             self._paint_pen(p)
@@ -674,12 +681,14 @@ class ProgramOverlay(QObject):
     def start_paint(self, clip: int, effect: int) -> None:
         """Paint with the Paint effect ``effect`` of ``clip`` on the picture."""
         self.stop_pen()
+        self._drop_zone()
         self.drag = None
         self.brush.start(clip, effect)
         self.refresh()
 
     def start_pen(self, clip: int, effect: int) -> None:
         self.brush.stop()
+        self._drop_zone()
         self.pen = {"clip": clip, "effect": effect, "points": [], "toFrame": None}
         self.view.setCursor(Qt.CursorShape.CrossCursor)
         self.refresh()
@@ -759,6 +768,8 @@ class ProgramOverlay(QObject):
     # ----- review note spots -----
     def arm_spot(self, on: bool) -> None:
         """The next click or drag on the picture is a review note's spot."""
+        if on:
+            self._drop_zone()
         self.spot_armed = on
         self.spot_drag = None
         if on:
@@ -844,6 +855,111 @@ class ProgramOverlay(QObject):
             else:
                 p.drawEllipse(r.topLeft(), ANCHOR_RADIUS, ANCHOR_RADIUS)
 
+    # ----- zones and object boxes of the spatial analysis -----
+    def arm_zone(self, shape: str) -> None:
+        """The next clicks on the picture draw an "area" or a "line"; "" lets go of it."""
+        self.zone_tool = shape if shape in ("area", "line") else ""
+        self.zone_points, self.zone_hover = [], None
+        if self.zone_tool:
+            if self.spot_armed:
+                self.arm_spot(False)
+                self.spot_cancelled.emit()
+            self.stop_pen()
+            self.brush.stop()
+            self.drag = None
+            self.view.setCursor(Qt.CursorShape.CrossCursor)
+            self.view.setFocus(Qt.FocusReason.OtherFocusReason)  # Enter and Esc
+        else:
+            self.view.unsetCursor()
+        self.view.update()
+
+    def _drop_zone(self) -> None:
+        """Another tool takes the picture."""
+        if self.zone_tool:
+            self.arm_zone("")
+            self.zone_cancelled.emit()
+
+    def finish_zone(self) -> bool:
+        """Hands over the drawn shape; an area needs three corners, a line two ends."""
+        shape, pts = self.zone_tool, [[q.x(), q.y()] for q in self.zone_points]
+        if len(pts) < (3 if shape == "area" else 2):
+            return False
+        self.arm_zone("")
+        self.zone_drawn.emit({shape: pts})
+        return True
+
+    def _zone_press(self, e: QMouseEvent) -> bool:
+        if e.button() != Qt.MouseButton.LeftButton:
+            return False
+        if getattr(self.monitor, "playing", False):
+            self.monitor.stop()
+            return True
+        view, at = self.frame_to_view(), self._spot_at(e.position())
+        if view is None or at is None or not self._picture_rect().contains(e.position()):
+            return True
+        pts = self.zone_points
+        if self.zone_tool == "area" and len(pts) >= 3 and length(view.map(pts[0]) - e.position()) < GRAB:
+            self.finish_zone()
+            return True
+        if not pts or pts[-1] != at:  # a double click is one corner
+            pts.append(at)
+        if self.zone_tool == "line":
+            self.finish_zone()
+        self.view.update()
+        return True
+
+    def _zone_key(self, k: int) -> bool:
+        if k == Qt.Key.Key_Escape:
+            self._drop_zone()
+        elif k in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self.finish_zone()
+        elif k in (Qt.Key.Key_Backspace, Qt.Key.Key_Delete):
+            del self.zone_points[-1:]
+        else:
+            return False
+        self.view.update()
+        return True
+
+    def spatial_shapes(self) -> list[tuple[str, list[QPointF], str]]:
+        """What is drawn, on the view: ("area" | "line" | "box", points, label)."""
+        view, data = self.frame_to_view(), (self.data or {}).get("spatial")
+        if view is None or not isinstance(data, dict):
+            return []
+        out: list[tuple[str, list[QPointF], str]] = []
+        shapes = data.get("zoneShapes")
+        for z in shapes if isinstance(shapes, list) else []:
+            kind = "line" if "line" in z else "area"
+            out.append((kind, points(z.get(kind)), str(z.get("name") or "")))
+        # the boxes are those of the engine's playhead, which stands while the sequence plays
+        boxes = [] if getattr(self.monitor, "playing", False) else data.get("boxes")
+        for b in boxes if isinstance(boxes, list) else []:
+            out.append(("box", points(b.get("quad")), str(b.get("label") or "")))
+        labels = data.get("labels") is True
+        return [(kind, [view.map(q) for q in pts], text if labels else "") for kind, pts, text in out if len(pts) >= 2]
+
+    def _paint_spatial(self, p: QPainter) -> None:
+        accent = theme.current().c("accent")
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        for kind, pts, text in self.spatial_shapes():
+            p.setPen(QPen(MASK_COLOR if kind == "box" else accent, 1.5))
+            if kind == "line":
+                p.drawLine(pts[0], pts[1])
+                # the way along the line: left and right of a crossing are seen from it
+                back = normalized(pts[0] - pts[1]) * GRAB
+                for turn in (30.0, -30.0):
+                    p.drawLine(pts[1], pts[1] + QTransform().rotate(turn).map(back))
+            else:
+                p.drawPolygon(QPolygonF(pts))
+            if text:
+                p.drawText(pts[0] + QPointF(EDGE, -EDGE), text)
+        view = self.frame_to_view()
+        if self.zone_tool and view is not None and self.zone_points:
+            drawn = [view.map(q) for q in self.zone_points]
+            p.setPen(QPen(accent, 1.5))
+            p.drawPolyline(QPolygonF([*drawn, *([self.zone_hover] if self.zone_hover is not None else [])]))
+            for q in drawn:
+                p.drawEllipse(q, EDGE, EDGE)
+
     # ----- input -----
     def arm_eyedropper(self, target: dict[str, Any] | None) -> None:
         self.eyedropper = target
@@ -875,6 +991,8 @@ class ProgramOverlay(QObject):
             elif self._picture_rect().contains(e.position()):
                 self.spot_drag = [e.position(), e.position()]
             return True
+        if self.zone_tool:
+            return self._zone_press(e)
         if self.eyedropper is not None:
             return self._eyedropper_press(e)
         if self.brush.active:
@@ -987,6 +1105,10 @@ class ProgramOverlay(QObject):
             if self.spot_drag is not None:
                 self.spot_drag[1] = e.position()
                 self.view.update()
+            return True
+        if self.zone_tool:
+            self.zone_hover = e.position()
+            self.view.update()
             return True
         if self.eyedropper is not None:
             self.view.setCursor(Qt.CursorShape.CrossCursor)
@@ -1125,6 +1247,8 @@ class ProgramOverlay(QObject):
         k, mods = e.key(), e.modifiers()
         if self.spot_armed:
             return k == Qt.Key.Key_Escape
+        if self.zone_tool:
+            return k in (Qt.Key.Key_Escape, Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Backspace, Qt.Key.Key_Delete)
         if self.eyedropper is not None:
             return k == Qt.Key.Key_Escape
         if self.brush.claims_key(e):
@@ -1156,6 +1280,8 @@ class ProgramOverlay(QObject):
         if self.spot_armed and e.key() == Qt.Key.Key_Escape:
             self.arm_spot(False)
             self.spot_cancelled.emit()
+            return True
+        if self.zone_tool and self._zone_key(e.key()):
             return True
         if self.pen is None and self.graphics.key(e):
             return True

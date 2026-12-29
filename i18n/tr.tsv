@@ -6528,6 +6528,14 @@ export.summary	Low	düşük
 	No changes	Değişiklik yok
 	The project changed; this plan was not applied.	Proje değişti; bu plan uygulanmadı.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Aygıt seçimi
+	Preview and compositing	Önizleme ve birleştirme
+	CPU only	Yalnızca CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Üreticiye özgü arka uçlara izin ver (NVIDIA kod çözücüsü gibi)
+	Reset to Automatic	Otomatiğe sıfırla
+	A change applies after CFA4 restarts.	Değişiklik CFA4 yeniden başlatıldıktan sonra uygulanır.
+	The saved choices cannot be used: {warning}	Kaydedilen seçimler kullanılamıyor: {warning}
+	The choice was not saved: {error}	Seçim kaydedilemedi: {error}
 	Add 3D Light	3B ışık ekle
 	Add 3D Scene Node	3B sahne düğümü ekle
 	Add Virtual Camera	Sanal kamera ekle
@@ -7140,3 +7148,204 @@ export.summary	Low	düşük
 	The studio {name} could not be loaded: {error}	{name} stüdyosu yüklenemedi: {error}
 	Audio Input	Ses girişi
 	Audio Output	Ses çıkışı
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM doğru biçimlendirilmiştir ve bir kompozisyonu, bir geçerlilik süresini ve anahtarları belirtir (ST 430-1 bölüm 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM imzası doğrulanır ve kimliği doğrulanan her iki bölümü de kapsar (ST 430-1 bölüm 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM geçerlilik süresi kontrol anını içerir (ST 430-1 bölümler 6.3.7 ve 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM paketteki bir kompozisyon içindir (ST 430-1 bölüm 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM, kompozisyonunun şifrelenmiş her iz dosyası için bir anahtar içerir (ST 430-1 bölüm 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM alıcısı verilen hedef cihaz sertifikasıdır (ST 430-1 bölüm 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM, kompozisyonunun kullanmadığı bir anahtar içermez (ST 430-1 bölüm 6.3.9)
+	KDM Delivery	KDM teslimi
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Katmanlar doğrusal ışıkta karıştırılır; bu yüzden yumuşak kenarlar ve yarı saydam katmanlar çizim programından farklı olabilir. Dosyayla tam eşleşmesi için birleştirilmiş olarak içe aktarın.
+	The file stores no merged picture: it was built from the layers.	Dosyada birleştirilmiş resim yok: katmanlardan oluşturuldu.
+	16 bits per channel were reduced to 8.	Kanal başına 16 bit, 8 bite indirildi.
+	Text came in as pixels and cannot be edited.	Metin piksel olarak geldi ve düzenlenemez.
+	A smart object came in as its stored pixels.	Akıllı nesne saklanan pikselleriyle geldi.
+	Layer effects were left out.	Katman efektleri atlandı.
+	A vector mask was left out.	Bir vektör maskesi atlandı.
+	An adjustment or fill layer was left out.	Bir ayarlama veya dolgu katmanı atlandı.
+	Layer data that is not understood was skipped.	Anlaşılmayan katman verisi atlandı.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Kırpma maskesi katmanın saydamlığına uygulandı; katmanı taşımak onu tabanından ayırır.
+	Clipping to a group is not supported: the layer was imported unclipped.	Gruba kırpma desteklenmiyor: katman kırpılmadan içe aktarıldı.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus modu, yalnızca yaklaşık karşılığı olan Linear Dodge (Add) olarak içe aktarıldı.
+	The blend mode is not supported and was imported as Normal.	Karışım modu desteklenmiyor, Normal olarak içe aktarıldı.
+	A pass-through group with less than full opacity can look different.	Tam opaklıktan az olan geçirgen bir grup farklı görünebilir.
+	An empty layer was left out.	Boş bir katman atlandı.
+	Music Score	Müzik partisyonu
+	New Score	Yeni partisyon
+	Add Track	Parça ekle
+	Remove Track	Parçayı kaldır
+	Piano Roll	Piyano rulosu
+	Sheet Music	Nota kâğıdı
+	Quantize	Nicemle
+	Transpose Up	Yukarı transpoze et
+	Transpose Down	Aşağı transpoze et
+	This sequence has no score.	Bu sekansta partisyon yok.
+	MIDI and MusicXML files	MIDI ve MusicXML dosyaları
+	Use for AI tasks	YZ görevlerinde kullan
+	This card drives the display, so a large AI task can make it stutter.	Bu kart ekranı sürüyor; büyük bir YZ görevi takılmaya yol açabilir.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 bu kartın bir ekran sürüp sürmediğini belirleyemiyor, bu yüzden sürüyormuş gibi davranılıyor.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 bu kartın bellek boyutunu veya adresini okuyamıyor, bu yüzden YZ görevleri için ayarlanamaz.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4, sistemin bildirdiği GPU ve NPU'ları listeler ve sistemde hiçbir şeyi değiştirmez; “YZ görevlerinde kullan” yalnızca CFA4'ün bir ayarıdır. Hiçbir hızlandırıcı üstlenemezse her iş CPU'da da çalışır.
+	Automatic Switching…	Otomatik Geçiş…
+	Automatic Switching	Otomatik Geçiş
+	Separate microphones	Ayrı mikrofonlar
+	Transcript speakers (less accurate)	Döküm konuşmacıları (daha az isabetli)
+	Wide camera:	Geniş açı kamerası:
+	Shortest shot (s):	En kısa çekim (sn):
+	Cut before speech (s):	Konuşmadan önce kesme (sn):
+	Not a microphone	Mikrofon değil
+	No camera	Kamera yok
+	None (keep the shot)	Yok (çekim kalsın)
+	The multi-camera source has no transcript with speakers.	Çok kameralı kaynakta konuşmacılı döküm yok.
+	Starts on {camera}	{camera} ile başlar
+	No cuts: nobody speaks long enough to switch.	Kesme yok: geçiş için yeterince uzun konuşan yok.
+	{n} cut(s)	{n} kesme
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Yerel çıkarım çalışma ortamı kurulu değil.
+	The local inference runtime is not running. Turn it on first.	Yerel çıkarım çalışma ortamı çalışmıyor. Önce açın.
+	Confirm the expert-use warning first.	Önce uzman kullanımı uyarısını onaylayın.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Çıkarım motoru yanıt vermedi veya durdu. Çalışma ortamını kapatıp yeniden açın.
+	The runtime does not support this model or this engine version.	Çalışma ortamı bu modeli veya bu motor sürümünü desteklemiyor.
+	The model files are missing or have changed. Check the model in the Model Manager.	Model dosyaları eksik veya değişmiş. Modeli Model Yöneticisi'nde kontrol edin.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Bu modelin lisansı henüz kabul edilmedi. Model Yöneticisi'nde kabul edin.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Yeterli bellek yok, ya da aygıt meşgul veya kullanılamıyor. Daha sonra yeniden deneyin veya daha küçük bir model seçin.
+	The security policy refused the request.	Güvenlik ilkesi isteği reddetti.
+	The runtime could not complete the request. The details are in the diagnostics export.	Çalışma ortamı isteği tamamlayamadı. Ayrıntılar tanılama dışa aktarımında.
+	Arrow	Ok
+	Straight	Düz
+	Elbow	Dirsekli
+	Line Width	Çizgi Kalınlığı
+	Start Cap	Başlangıç Ucu
+	End Cap	Bitiş Ucu
+	Route	Güzergâh
+	New Arrow	Yeni Ok
+	Connect Line	Çizgiyi Bağla
+	Disconnect Line	Çizgi Bağlantısını Kes
+# CFA4-HUMANIZER-001
+	Accept	Kabul et
+	Added: {kind} “{value}”	Eklendi: {kind} “{value}”
+	Check rewrite	Yeniden yazımı denetle
+	Formal and informal address are mixed	Sen ve siz hitabı karışmış
+	Humanizer	Metin insanileştirici
+	Long sentences: {words} words on average	Uzun cümleler: ortalama {words} sözcük
+	Missing or changed: {kind} “{value}”	Eksik veya değişmiş: {kind} “{value}”
+	No style hints	Biçem önerisi yok
+	Nothing protected changed	Korunan hiçbir şey değişmedi
+	Number	Sayı
+	Original	Özgün metin
+	Pasted text	Yapıştırılan metin
+	Protected content	Korunan içerik
+	Quotation	Alıntı
+	Rewrite	Yeniden yazım
+	Rewrite applied	Yeniden yazım uygulandı
+	Stock phrase: “{phrase}”	Kalıp ifade: “{phrase}”
+	Style hints	Biçem önerileri
+	Term	Terim
+	Text to Speech script	Metinden konuşmaya metni
+	Tidy up	Derle toparla
+	{count} sentences start with “{word}”	{count} cümle “{word}” ile başlıyor
+	Blocked: not permitted	Engellendi: izin verilmiyor
+	Blocked: worker missing	Engellendi: çalışan işlem eksik
+	Compress	Sıkıştır
+	Compression job {job} started	{job} sıkıştırma işi başlatıldı
+	GPU features, comma separated	GPU özellikleri, virgülle ayrılmış
+	Manifest file	Manifest dosyası
+	Missing GPU features: {features}	Eksik GPU özellikleri: {features}
+	Not valid: {count} problems	Geçersiz: {count} sorun
+	Other	Diğer
+	Scratch directory	Geçici klasör
+	Source files, comma separated	Kaynak dosyalar, virgülle ayrılmış
+	Store directory	Depolama klasörü
+	Supported	Destekleniyor
+	Supported with limitations	Sınırlamalarla destekleniyor
+	Template manifest	Şablon manifesti
+	Texture Compression…	Doku sıkıştırma…
+	Valid: {files} files checked	Geçerli: {files} dosya denetlendi
+	H.266/VVC software encoding (VVenC)	H.266/VVC yazılımsal kodlama (VVenC)
+	Import notes	İçe aktarma notları
+	Export notes	Dışa aktarma notları
+	Caption files	Altyazı dosyaları
+	No camera parallax: using the Subspace Warp	Kamera paralaksı yok: Subspace Warp kullanılıyor
+	No camera pose found: using the Subspace Warp	Kamera pozu bulunamadı: Subspace Warp kullanılıyor
+	Shows the 3-D Camera effect that was rendered last.	En son oluşturulan 3D Kamera efektini gösterir.
+	Do not change	Değiştirme
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Hedef sertifika…
+	Choose the KDM files	KDM dosyalarını seçin
+	KDM files (*.xml);;All files (*)	KDM dosyaları (*.xml);;Tüm dosyalar (*)
+	Choose the target device certificate	Hedef cihaz sertifikasını seçin
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikalar (*.pem *.crt *.cer *.der);;Tüm dosyalar (*)
+	No KDM selected	KDM seçilmedi
+	KDM files: {n}	KDM dosyaları: {n}
+	Target certificate: {name}	Hedef sertifika: {name}
+	KDM checks	KDM denetimleri
+	All KDMs	Tüm KDM'ler
+	Choose Instrument…	Çalgı…
+	Built-in synthesizer	Yerleşik sentezleyici
+	Preset number	Ön ayar numarası
+	Render Audio…	Sesi işle…
+	Export PDF…	PDF dışa aktar…
+	Instrument files	Çalgı dosyaları
+	PDF saved: {path}	PDF kaydedildi: {path}
+	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Explainers	Anlatımlar
+	Explainer – Process	Anlatım – süreç
+	Explainer – Comparison	Anlatım – karşılaştırma
+	Explainer – Timeline	Anlatım – zaman çizelgesi
+	Explainer – Big Number	Anlatım – büyük sayı
+	Explainer – List	Anlatım – liste
+	Explainer – Architecture	Anlatım – mimari
+	Three to six steps joined by arrows.	Oklarla bağlanan üç ila altı adım.
+	Two sides with a heading and three points each.	Her biri bir başlık ve üç madde içeren iki taraf.
+	Up to five dated events down a line.	Bir çizgi boyunca tarihli en fazla beş olay.
+	A large figure with a heading and an explanation.	Başlık ve açıklamayla büyük bir sayı.
+	Up to five points that can appear one by one.	Tek tek belirebilen en fazla beş madde.
+	Four boxes joined by connectors that follow them.	Onları izleyen bağlayıcılarla birleştirilen dört kutu.
+	Step {n}	Adım {n}
+	Show Step {n}	{n}. adımı göster
+	Event {n}	Olay {n}
+	Show Event {n}	{n}. olayı göster
+	Point {n}	Madde {n}
+	Show Point {n}	{n}. maddeyi göster
+	Box {n}	Kutu {n}
+	Show Box {n}	{n}. kutuyu göster
+	Left Heading	Sol başlık
+	Right Heading	Sağ başlık
+	Left Point {n}	Sol madde {n}
+	Right Point {n}	Sağ madde {n}
+	Number Color	Sayı rengi
+	Caption	Resim yazısı
+	Import layered image	Katmanlı görüntüyü içe aktar
+	{name} has several layers. How should it be imported?	{name} birkaç katman içeriyor. Nasıl içe aktarılsın?
+	As layers	Katman olarak
+	Spatial Analysis	Uzamsal Analiz
+	Objects	Nesneler
+	Motion and Events	Hareket ve Olaylar
+	Object Boxes	Nesne Çerçeveleri
+	There are no tracked objects in this project.	Bu projede izlenen nesne yok.
+	No class	Sınıf yok
+	Zones	Bölgeler
+	Draw Zone	Bölge Çiz
+	Draw Line	Çizgi Çiz
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Program monitöründe köşelere tıklayın. Enter bölgeyi kapatır, Esc iptal eder.
+	Click the two ends on the Program monitor. Esc cancels.	Program monitöründe iki uca tıklayın. Esc iptal eder.
+	Shortest stay that is listed	Listelenen en kısa kalış
+	Enters	Giriyor
+	Leaves	Çıkıyor
+	Stays	Kalıyor
+	Crosses	Geçiyor
+	Draw a zone or a line, then analyze the tracked objects.	Bir bölge veya çizgi çizin, ardından izlenen nesneleri analiz edin.
+	The sequence changed since this analysis. Analyze again.	Sekans bu analizden sonra değişti. Yeniden analiz edin.
+	No object reached a zone or a line.	Hiçbir nesne bir bölgeye veya çizgiye ulaşmadı.
+	{shown} of {total} events	{total} olaydan {shown} tanesi
+	Set Zone	Bölge Ayarla
+	Remove Zone	Bölgeyi Kaldır
+	List Zones	Bölgeleri Listele
+	Analyze Zones	Bölgeleri Analiz Et
+	Zone Analysis Results	Bölge Analizi Sonuçları
+	Set Spatial Overlay	Uzamsal Katmanı Ayarla
+	Add Zone	Bölge Ekle
+	Change Zone	Bölgeyi Değiştir

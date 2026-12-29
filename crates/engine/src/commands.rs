@@ -59,6 +59,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
+/// `surface.osc.lan.set` (opening the OSC socket to the network) is the human decision of plan CFA4-CONTROL-SURFACE-001 D-5 (approved 2026-12-23).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
     "expr.revoke",
@@ -76,6 +77,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "ai.job.approve",
     "ingest.release",
     "export.postCommand.set",
+    "surface.osc.lan.set",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -1615,182 +1617,210 @@ fn build() -> Vec<CommandSpec> {
                 Ok(json!({"items": ids.iter().map(|i| i.0).collect::<Vec<_>>()}))
             }
         ),
-        cmd!("file.import", "Import…", ["File"], Some("Cmd+I"), r#"{"paths":[str],"bin":binId?,"imageSequence":bool?,"replace":bool?}"#, always, |s, p| {
-            let bin = u64_p(p, "bin").map(cfa4_project::BinId);
-            let paths: Vec<String> = match p.get("paths").and_then(Value::as_array) {
-                Some(a) => a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect(),
-                None => str_p(p, "path").map(|x| vec![x.to_string()]).unwrap_or_default(),
-            };
-            if paths.is_empty() {
-                return Err(bad("file.import", "need `paths`"));
-            }
-            if bool_p(p, "replace").unwrap_or(false) {
-                let name = s.project.name.clone();
-                s.execute("file.newProject", json!({ "name": name }))?;
-            }
-            let mut ids = Vec::new();
-            let mut errors = Vec::new();
-            let mut sequences = Vec::new();
-            let mut reports = Vec::new();
-            let mut image_sequences = Vec::new();
-            // Image Sequence: each path is the first frame of a numbered still sequence. With
-            // Settings ▸ Media ▸ Import image sequences on, a single numbered still is detected.
-            let as_sequence = p.get("imageSequence").and_then(Value::as_bool).unwrap_or(false);
-            let detect = !as_sequence && s.prefs.media.import_image_sequences && paths.len() == 1;
-            // OP-Atom files already imported with their clip (Avid / P2: picture and sound files
-            // of one clip are one item)
-            let mut clip_files: std::collections::HashSet<String> = std::collections::HashSet::new();
-            for path in paths {
-                if clip_files.contains(&path) {
-                    continue;
+        cmd!(
+            "file.import",
+            "Import…",
+            ["File"],
+            Some("Cmd+I"),
+            r#"{"paths":[str],"bin":binId?,"imageSequence":bool?,"replace":bool?,"layered":"merged"|"layers"=merged}"#,
+            always,
+            |s, p| {
+                let bin = u64_p(p, "bin").map(cfa4_project::BinId);
+                let paths: Vec<String> = match p.get("paths").and_then(Value::as_array) {
+                    Some(a) => a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect(),
+                    None => str_p(p, "path").map(|x| vec![x.to_string()]).unwrap_or_default(),
+                };
+                if paths.is_empty() {
+                    return Err(bad("file.import", "need `paths`"));
                 }
-                if as_sequence || (detect && detect_image_sequence(s, &path)) {
-                    match import_image_sequence(s, &path, bin) {
-                        Ok((id, frames, missing)) => {
-                            ids.push(id.0);
-                            image_sequences.push(json!({"item": id.0, "frames": frames, "missing": missing}));
-                        }
-                        Err(e) => errors.push(format!("{path}: {e}")),
+                let layers = match str_p(p, "layered") {
+                    None | Some("merged") => false,
+                    Some("layers") => true,
+                    Some(other) => return Err(bad("file.import", format!("unknown `layered` value {other:?}: use merged or layers"))),
+                };
+                if bool_p(p, "replace").unwrap_or(false) {
+                    let name = s.project.name.clone();
+                    s.execute("file.newProject", json!({ "name": name }))?;
+                }
+                let mut ids = Vec::new();
+                let mut errors = Vec::new();
+                let mut sequences = Vec::new();
+                let mut reports = Vec::new();
+                let mut image_sequences = Vec::new();
+                // Image Sequence: each path is the first frame of a numbered still sequence. With
+                // Settings ▸ Media ▸ Import image sequences on, a single numbered still is detected.
+                let as_sequence = p.get("imageSequence").and_then(Value::as_bool).unwrap_or(false);
+                let detect = !as_sequence && s.prefs.media.import_image_sequences && paths.len() == 1;
+                // OP-Atom files already imported with their clip (Avid / P2: picture and sound files
+                // of one clip are one item)
+                let mut clip_files: std::collections::HashSet<String> = std::collections::HashSet::new();
+                for path in paths {
+                    if clip_files.contains(&path) {
+                        continue;
                     }
-                    continue;
-                }
-                // A DCP folder, asset map or composition playlist: one sequence per playlist.
-                if let Some(r) = crate::dcp_import::import_package(s, &path, bin, p.get("importAgain").and_then(Value::as_bool).unwrap_or(false)) {
-                    match r {
-                        Ok(r) => {
-                            sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
-                            reports.push(r);
-                        }
-                        Err(e) => errors.push(format!("{path}: {e}")),
-                    }
-                    continue;
-                }
-                // An AMWA AS-02 bundle: one sequence per version file.
-                if let Some(r) = crate::as02_import::import_package(s, &path, bin) {
-                    match r {
-                        Ok(r) => {
-                            sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
-                            reports.push(r);
-                        }
-                        Err(e) => errors.push(format!("{path}: {e}")),
-                    }
-                    continue;
-                }
-                // DCP / IMF subtitles: timed text track files are caption tracks, not media.
-                if let Some(r) = crate::captions::import_timed_text_mxf(s, &path) {
-                    match r {
-                        Ok(r) => reports.push(r),
-                        Err(e) => errors.push(format!("{path}: {e}")),
-                    }
-                    continue;
-                }
-                // Broadcast MXF: closed captions in the ANC data become a caption track; the
-                // picture and sound still import as media below.
-                if let Some(r) = crate::captions::import_anc_captions(s, &path) {
-                    match r {
-                        Ok(r) => reports.extend(r),
-                        Err(e) => errors.push(format!("{path}: {e}")),
-                    }
-                }
-                // Media files through the host's reader (no whole-file read) when it has one.
-                let streamed = cfa4_media::is_importable(std::path::Path::new(&path)) && s.services.reader(&path).is_some();
-                let read = if streamed { Ok(Vec::new()) } else { s.services.read_file(&path) };
-                match read {
-                    Ok(_) if streamed => match import_streamed(s, &path, bin) {
-                        Ok(id) => {
-                            ids.push(id.0);
-                            clip_files.extend(s.media.op_atom_clip_files(&path, &*s.services).unwrap_or_default());
-                        }
-                        Err(e) => errors.push(format!("{path}: {e}")),
-                    },
-                    Ok(b) => {
-                        if crate::captions::is_dcst(&path, &b) {
-                            match crate::captions::import_dcst(s, &path, &b) {
-                                Ok(r) => reports.push(r),
-                                Err(e) => errors.push(format!("{path}: {e}")),
-                            }
-                        } else if let Some(fmt) = crate::captions::detect(&path, &b) {
-                            match crate::captions::import(s, &path, &b, fmt, None, None) {
-                                Ok(r) => reports.push(r),
-                                Err(e) => errors.push(format!("{path}: {e}")),
-                            }
-                        } else if let Some(fmt) = crate::interchange::detect(&path, &b) {
-                            match crate::interchange::import(s, &path, &b, fmt, bin) {
+                    // PSD / OpenRaster: the merged picture imports like any still below.
+                    if crate::layered_import::is_layered(&path) {
+                        if layers {
+                            match crate::layered_import::import_layers(s, &path, bin) {
                                 Ok(r) => {
                                     sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
                                     reports.push(r);
                                 }
-                                Err(e) => errors.push(format!("{path}: {e}")),
+                                Err(e) => errors.push(e.to_string()),
                             }
-                        } else {
-                            match import_bytes(s, &path, b.into(), bin) {
-                                Ok(id) => ids.push(id.0),
-                                Err(e) => errors.push(format!("{path}: {e}")),
+                            continue;
+                        }
+                        reports.extend(s.services.read_file(&path).ok().and_then(|b| crate::layered_import::merged_report(&b)));
+                    }
+                    if as_sequence || (detect && !crate::layered_import::is_layered(&path) && detect_image_sequence(s, &path)) {
+                        match import_image_sequence(s, &path, bin) {
+                            Ok((id, frames, missing)) => {
+                                ids.push(id.0);
+                                image_sequences.push(json!({"item": id.0, "frames": frames, "missing": missing}));
                             }
+                            Err(e) => errors.push(format!("{path}: {e}")),
+                        }
+                        continue;
+                    }
+                    // A DCP folder, asset map or composition playlist: one sequence per playlist.
+                    if let Some(r) = crate::dcp_import::import_package(s, &path, bin, p.get("importAgain").and_then(Value::as_bool).unwrap_or(false)) {
+                        match r {
+                            Ok(r) => {
+                                sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
+                                reports.push(r);
+                            }
+                            Err(e) => errors.push(format!("{path}: {e}")),
+                        }
+                        continue;
+                    }
+                    // An AMWA AS-02 bundle: one sequence per version file.
+                    if let Some(r) = crate::as02_import::import_package(s, &path, bin) {
+                        match r {
+                            Ok(r) => {
+                                sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
+                                reports.push(r);
+                            }
+                            Err(e) => errors.push(format!("{path}: {e}")),
+                        }
+                        continue;
+                    }
+                    // DCP / IMF subtitles: timed text track files are caption tracks, not media.
+                    if let Some(r) = crate::captions::import_timed_text_mxf(s, &path) {
+                        match r {
+                            Ok(r) => reports.push(r),
+                            Err(e) => errors.push(format!("{path}: {e}")),
+                        }
+                        continue;
+                    }
+                    // Broadcast MXF: closed captions in the ANC data become a caption track; the
+                    // picture and sound still import as media below.
+                    if let Some(r) = crate::captions::import_anc_captions(s, &path) {
+                        match r {
+                            Ok(r) => reports.extend(r),
+                            Err(e) => errors.push(format!("{path}: {e}")),
                         }
                     }
-                    Err(e) => errors.push(format!("{path}: {e}")),
-                }
-            }
-            if ids.is_empty() && sequences.is_empty() && reports.is_empty() && !errors.is_empty() {
-                return Err(EngineError::Other(errors.join("; ")));
-            }
-            // Project Settings ▸ Ingest: copy / transcode / create proxies
-            // (image sequences are many files: ingest copies and transcodes single files only)
-            let item_ids: Vec<ItemId> = ids.iter().filter(|i| !image_sequences.iter().any(|q| q["item"].as_u64() == Some(**i))).map(|i| ItemId(*i)).collect();
-            // Settings ▸ Media Analysis & Transcription ▸ Automatically transcribe clips
-            let ma = &s.prefs.media_analysis;
-            if ma.auto_transcribe && ma.auto_transcribe_scope == "allImported" && !ids.is_empty() {
-                let audio: Vec<u64> = ids.iter().copied().filter(|i| s.project.item(ItemId(*i)).is_some_and(|it| it.has_audio())).collect();
-                if !audio.is_empty() {
-                    // without speech-to-text the setting can't act: say so instead of importing
-                    // silently untranscribed (#89)
-                    let r = crate::transcript::can_transcribe(s)
-                        .map_err(EngineError::Other)
-                        .and_then(|()| s.execute("transcript.generate", json!({"items": audio})));
-                    if let Err(e) = r {
-                        errors.push(format!("transcription: {e}"));
+                    // Media files through the host's reader (no whole-file read) when it has one.
+                    let streamed = cfa4_media::is_importable(std::path::Path::new(&path)) && s.services.reader(&path).is_some();
+                    let read = if streamed { Ok(Vec::new()) } else { s.services.read_file(&path) };
+                    match read {
+                        Ok(_) if streamed => match import_streamed(s, &path, bin) {
+                            Ok(id) => {
+                                ids.push(id.0);
+                                clip_files.extend(s.media.op_atom_clip_files(&path, &*s.services).unwrap_or_default());
+                            }
+                            Err(e) => errors.push(format!("{path}: {e}")),
+                        },
+                        Ok(b) => {
+                            if crate::captions::is_dcst(&path, &b) {
+                                match crate::captions::import_dcst(s, &path, &b) {
+                                    Ok(r) => reports.push(r),
+                                    Err(e) => errors.push(format!("{path}: {e}")),
+                                }
+                            } else if let Some(fmt) = crate::captions::detect(&path, &b) {
+                                match crate::captions::import(s, &path, &b, fmt, None, None) {
+                                    Ok(r) => reports.push(r),
+                                    Err(e) => errors.push(format!("{path}: {e}")),
+                                }
+                            } else if let Some(fmt) = crate::interchange::detect(&path, &b) {
+                                match crate::interchange::import(s, &path, &b, fmt, bin) {
+                                    Ok(r) => {
+                                        sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
+                                        reports.push(r);
+                                    }
+                                    Err(e) => errors.push(format!("{path}: {e}")),
+                                }
+                            } else {
+                                match import_bytes(s, &path, b.into(), bin) {
+                                    Ok(id) => ids.push(id.0),
+                                    Err(e) => errors.push(format!("{path}: {e}")),
+                                }
+                            }
+                        }
+                        Err(e) => errors.push(format!("{path}: {e}")),
                     }
                 }
-            }
-            let ingest = match crate::proxies::ingest(s, &item_ids) {
-                Ok(v) => v,
-                Err(e) => {
-                    errors.push(format!("ingest: {e}"));
-                    Value::Null
+                if ids.is_empty() && sequences.is_empty() && reports.is_empty() && !errors.is_empty() {
+                    return Err(EngineError::Other(errors.join("; ")));
                 }
-            };
-            // Settings ▸ Proxy and Preview ▸ the proxies a camera wrote next to its clips
-            if s.prefs.proxy.find_camera_proxies && !item_ids.is_empty() {
-                let ids: Vec<u64> = item_ids.iter().map(|i| i.0).collect();
-                if let Err(e) = s.execute("media.findCameraProxies", json!({"items": ids, "attach": true})) {
-                    errors.push(format!("camera proxies: {e}"));
+                // Project Settings ▸ Ingest: copy / transcode / create proxies
+                // (image sequences are many files: ingest copies and transcodes single files only)
+                let item_ids: Vec<ItemId> =
+                    ids.iter().filter(|i| !image_sequences.iter().any(|q| q["item"].as_u64() == Some(**i))).map(|i| ItemId(*i)).collect();
+                // Settings ▸ Media Analysis & Transcription ▸ Automatically transcribe clips
+                let ma = &s.prefs.media_analysis;
+                if ma.auto_transcribe && ma.auto_transcribe_scope == "allImported" && !ids.is_empty() {
+                    let audio: Vec<u64> = ids.iter().copied().filter(|i| s.project.item(ItemId(*i)).is_some_and(|it| it.has_audio())).collect();
+                    if !audio.is_empty() {
+                        // without speech-to-text the setting can't act: say so instead of importing
+                        // silently untranscribed (#89)
+                        let r = crate::transcript::can_transcribe(s)
+                            .map_err(EngineError::Other)
+                            .and_then(|()| s.execute("transcript.generate", json!({"items": audio})));
+                        if let Err(e) = r {
+                            errors.push(format!("transcription: {e}"));
+                        }
+                    }
                 }
+                let ingest = match crate::proxies::ingest(s, &item_ids) {
+                    Ok(v) => v,
+                    Err(e) => {
+                        errors.push(format!("ingest: {e}"));
+                        Value::Null
+                    }
+                };
+                // Settings ▸ Proxy and Preview ▸ the proxies a camera wrote next to its clips
+                if s.prefs.proxy.find_camera_proxies && !item_ids.is_empty() {
+                    let ids: Vec<u64> = item_ids.iter().map(|i| i.0).collect();
+                    if let Err(e) = s.execute("media.findCameraProxies", json!({"items": ids, "attach": true})) {
+                        errors.push(format!("camera proxies: {e}"));
+                    }
+                }
+                let transcode_offer = crate::proxies::offer_transcodes(s, &item_ids);
+                let mut out = if !ingest.is_null() {
+                    json!({"items": ids, "sequences": sequences, "documents": reports, "errors": errors, "ingest": ingest})
+                } else if reports.is_empty() {
+                    json!({"items": ids, "errors": errors})
+                } else {
+                    json!({"items": ids, "sequences": sequences, "documents": reports, "errors": errors})
+                };
+                if !image_sequences.is_empty() {
+                    out["imageSequences"] = json!(image_sequences);
+                }
+                if !transcode_offer.is_empty() {
+                    out["transcodeOffer"] = json!(transcode_offer);
+                }
+                // Newly imported files may resolve paths the project already listed as offline
+                // (issue #110): rebuild s.offline.missing so the "Media missing" badge clears, and drop
+                // the cached slate of every item that came back so the monitors show the file again.
+                let was_missing = s.offline.missing.clone();
+                crate::relink::refresh(s);
+                for item in was_missing.iter().filter(|i| !s.offline.missing.contains(i)) {
+                    s.media.remove(*item);
+                }
+                Ok(out)
             }
-            let transcode_offer = crate::proxies::offer_transcodes(s, &item_ids);
-            let mut out = if !ingest.is_null() {
-                json!({"items": ids, "sequences": sequences, "documents": reports, "errors": errors, "ingest": ingest})
-            } else if reports.is_empty() {
-                json!({"items": ids, "errors": errors})
-            } else {
-                json!({"items": ids, "sequences": sequences, "documents": reports, "errors": errors})
-            };
-            if !image_sequences.is_empty() {
-                out["imageSequences"] = json!(image_sequences);
-            }
-            if !transcode_offer.is_empty() {
-                out["transcodeOffer"] = json!(transcode_offer);
-            }
-            // Newly imported files may resolve paths the project already listed as offline
-            // (issue #110): rebuild s.offline.missing so the "Media missing" badge clears, and drop
-            // the cached slate of every item that came back so the monitors show the file again.
-            let was_missing = s.offline.missing.clone();
-            crate::relink::refresh(s);
-            for item in was_missing.iter().filter(|i| !s.offline.missing.contains(i)) {
-                s.media.remove(*item);
-            }
-            Ok(out)
-        }),
+        ),
         cmd!(
             "file.exportInterchange",
             "Export Interchange",
@@ -1926,6 +1956,10 @@ fn build() -> Vec<CommandSpec> {
             let files = cfa4_format::autosave::list_auto_saves(&dir, &auto_save_name(s));
             Ok(json!({"dir": dir, "files": files.iter().rev().map(|p| p.to_string_lossy().into_owned()).collect::<Vec<_>>()}))
         }),
+        query!("file.layeredInfo", "Layered Image Info", r#"{"paths":[str]}"#, |s, p| {
+            let paths: Vec<&str> = p.get("paths").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+            Ok(crate::layered_import::info(s, &paths))
+        }),
         query!("media.backends", "Media Backends", "{}", |_s, _p| {
             // the own engine first, then the supplementary backends in the order they are tried
             let mut list = vec![json!({
@@ -1983,7 +2017,8 @@ fn build() -> Vec<CommandSpec> {
                     n.reset_category(c).map_err(|e| bad("prefs.reset", e))?;
                     n
                 }
-                None => Default::default(),
+                // the per-card AI switches are the person's decision: a reset keeps them
+                None => crate::autosave::Preferences { hardware: s.prefs.hardware.clone(), ..Default::default() },
             };
             s.set_prefs(next).map_err(|e| EngineError::Other(format!("saving preferences: {e}")))?;
             Ok(s.prefs.to_value())
@@ -3703,12 +3738,14 @@ fn build() -> Vec<CommandSpec> {
                 }
                 crate::EffectSel::of(c, &rest, if i > idx { i - 1 } else { i })
             });
+            let (size, at) = (crate::graphic_lines::canvas_of(s, c), s.playhead());
             s.edit_sequence("Remove Effect", |q, _, _| {
                 let (_, it) = q.find_item_mut(c).ok_or(cfa4_edit::EditError::NoItem(c))?;
                 if it.effects.get(idx).and_then(|e| e.def()).is_some_and(|d| d.intrinsic) {
                     return Err(EngineError::Other("intrinsic effects cannot be removed".into()));
                 }
                 if idx < it.effects.len() {
+                    crate::graphic_lines::release_ties_to(it, idx, size, at);
                     it.effects.remove(idx);
                 }
                 Ok(())
@@ -4261,7 +4298,9 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::captions::commands());
     v.extend(crate::settings::commands());
     v.extend(crate::timecode_sync::commands());
+    v.extend(crate::multicam_auto::commands());
     v.extend(crate::control_surfaces::commands());
+    v.extend(crate::surface_osc_lan::commands());
     v.extend(crate::gesture_ui::commands());
     v.extend(crate::ltc_read::commands());
     v.extend(crate::mixer::commands());
@@ -4277,6 +4316,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
     v.extend(crate::graphic_merge::commands());
+    v.extend(crate::graphic_lines::commands());
     v.extend(crate::credits::commands());
     v.extend(crate::live::commands());
     v.extend(crate::studio::commands());
@@ -4310,6 +4350,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::particle_emitter::commands());
     v.extend(crate::styles::commands());
     v.extend(crate::sfx::commands());
+    v.extend(crate::humanize::commands());
     v.extend(crate::gate::commands());
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
@@ -4324,7 +4365,10 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::route_cmd::commands());
     v.extend(crate::camera::commands());
     v.extend(crate::program_overlay::commands());
+    v.extend(crate::spatial_zones::commands());
+    v.extend(crate::spatial_analysis::commands());
     v.extend(crate::eyedropper::commands());
+    v.extend(crate::background_fx::commands());
     v.extend(crate::fx_editor::commands());
     v.extend(crate::presets::commands());
     v.extend(crate::sequence_profiles::commands());
@@ -4345,6 +4389,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcp_repair::commands());
     v.extend(crate::dcp_export::commands());
     v.extend(crate::ai_runtime::commands());
+    v.extend(crate::ai_jobs_commands::commands());
     v.extend(crate::transcript::commands());
     v.extend(crate::external_import::commands());
     v.extend(crate::panels::commands());
@@ -4352,6 +4397,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::scopes::commands());
     v.extend(crate::remix::commands());
     v.extend(crate::beat_markers::commands());
+    v.extend(crate::hdr_vivid_analyze::commands());
     v.extend(crate::silence::commands());
     v.extend(crate::social::commands());
     v.extend(crate::delivery_check::commands());
@@ -4362,6 +4408,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::narration::commands());
     v.extend(crate::explainer::commands());
     v.extend(crate::spectrogram::commands());
+    v.extend(crate::score::commands());
     v.extend(crate::hte::commands());
     v.extend(crate::creative_workflow::commands());
     v.extend(crate::keyboard::commands());

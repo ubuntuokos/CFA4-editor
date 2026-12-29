@@ -21,6 +21,9 @@
 //!   `local` box, transform, text (with its `lines` and caret stops, in characters) or shape
 //!   properties), the selected graphic clip and layers and
 //!   `canvasTarget`, where the Type, shape and pen tools put a new layer. Edits send `graphics.*`.
+//! * `spatial`: the settings of `spatial.overlay.set`, `zoneShapes` (as `spatial.zone.list` gives
+//!   them) and `boxes`, the tracked objects at the playhead (`quad` in frame pixels). Guides only:
+//!   nothing of it is in the rendered picture.
 //!
 //! Every number here comes from project data: matrices that are not invertible or not finite
 //! leave their part out instead of drawing garbage.
@@ -128,6 +131,7 @@ fn overlay(s: &mut Session, p: &Value) -> Result<Value> {
         out["mask"] = m;
     }
     out["graphics"] = graphics(s);
+    out["spatial"] = crate::spatial_analysis::overlay(s);
     Ok(out)
 }
 
@@ -179,6 +183,7 @@ fn graphics(s: &Session) -> Value {
                 "clip": it.id.0,
                 "layer": li,
                 "name": layer_display_name(e, li),
+                "uid": spec.uid,
                 "toFrame": to_frame,
                 "canvasToFrame": canvas,
                 "local": local,
@@ -228,6 +233,16 @@ fn graphics(s: &Session) -> Value {
                         "size": [num(f64::from(sh.size.0)), num(f64::from(sh.size.1))],
                         "cornerRadius": num(f64::from(sh.corner_radius)),
                     });
+                    if sh.shape == graphic::SHAPE_LINE {
+                        let pts = cfa4_render::line::line_points(sh);
+                        let end = |p: Option<&[f32; 2]>| p.map_or(Value::Null, |p| json!([num(f64::from(p[0])), num(f64::from(p[1]))]));
+                        let tied = &sh.line.connect;
+                        v["shape"]["line"] = json!({
+                            "ends": [end(pts.first()), end(pts.last())],
+                            "from": tied.from.map(|x| x.uid),
+                            "to": tied.to.map(|x| x.uid),
+                        });
+                    }
                 }
                 LayerContent::Media(md) => {
                     v["media"] = json!({
