@@ -7129,3 +7129,4 @@
 	The studio {name} could not be loaded: {error}	Impossible de charger le studio {name} : {error}
 	Audio Input	Entrée audio
 	Audio Output	Sortie audio
+	H.266/VVC software encoding (VVenC)	Encodage logiciel H.266/VVC (VVenC)

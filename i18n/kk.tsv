@@ -7126,3 +7126,4 @@ export.summary	Low	төмен
 	The studio {name} could not be loaded: {error}	{name} студиясын жүктеу мүмкін болмады: {error}
 	Audio Input	Аудио кіріс
 	Audio Output	Аудио шығыс
+	H.266/VVC software encoding (VVenC)	H.266/VVC бағдарламалық кодтау (VVenC)

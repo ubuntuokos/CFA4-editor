@@ -7127,3 +7127,4 @@ export.summary	Low	ниско
 	The studio {name} could not be loaded: {error}	Студиото {name} не можа да бъде заредено: {error}
 	Audio Input	Аудиовход
 	Audio Output	Аудиоизход
+	H.266/VVC software encoding (VVenC)	Софтуерно кодиране на H.266/VVC (VVenC)

@@ -7124,3 +7124,4 @@ export.summary	Low	niska
 	The studio {name} could not be loaded: {error}	Nie można wczytać studia {name}: {error}
 	Audio Input	Wejście audio
 	Audio Output	Wyjście audio
+	H.266/VVC software encoding (VVenC)	Programowe kodowanie H.266/VVC (VVenC)

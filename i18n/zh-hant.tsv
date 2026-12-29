@@ -7123,3 +7123,4 @@ export.summary	Low	低
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
 	Audio Input	音訊輸入
 	Audio Output	音訊輸出
+	H.266/VVC software encoding (VVenC)	H.266/VVC 軟體編碼 (VVenC)

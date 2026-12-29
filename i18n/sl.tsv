@@ -7127,3 +7127,4 @@ export.summary	Low	nizka
 	The studio {name} could not be loaded: {error}	Studia {name} ni bilo mogoče naložiti: {error}
 	Audio Input	Zvočni vhod
 	Audio Output	Zvočni izhod
+	H.266/VVC software encoding (VVenC)	Programsko kodiranje H.266/VVC (VVenC)
