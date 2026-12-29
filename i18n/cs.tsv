@@ -7247,3 +7247,61 @@ export.summary	Low	nízká
 	Template manifest	Šablona manifestu
 	Texture Compression…	Komprese textur…
 	Valid: {files} files checked	Platné: zkontrolováno souborů: {files}
+	H.266/VVC software encoding (VVenC)	Softwarové kódování H.266/VVC (VVenC)
+	Import notes	Poznámky k importu
+	Export notes	Poznámky k exportu
+	Caption files	Soubory titulků
+	No camera parallax: using the Subspace Warp	Žádná paralaxa kamery: použit Subspace Warp
+	No camera pose found: using the Subspace Warp	Pozice kamery nenalezena: použit Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Ukazuje naposledy vykreslený efekt 3D kamery.
+	Do not change	Neměnit
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certifikát cíle…
+	Choose the KDM files	Vyberte soubory KDM
+	KDM files (*.xml);;All files (*)	Soubory KDM (*.xml);;Všechny soubory (*)
+	Choose the target device certificate	Vyberte certifikát cílového zařízení
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikáty (*.pem *.crt *.cer *.der);;Všechny soubory (*)
+	No KDM selected	Není vybrána žádná KDM
+	KDM files: {n}	Soubory KDM: {n}
+	Target certificate: {name}	Certifikát cíle: {name}
+	KDM checks	Kontroly KDM
+	All KDMs	Všechny KDM
+	Choose Instrument…	Nástroj…
+	Built-in synthesizer	Vestavěný syntezátor
+	Preset number	Číslo předvolby
+	Render Audio…	Vykreslit zvuk…
+	Export PDF…	Exportovat PDF…
+	Instrument files	Soubory nástrojů
+	PDF saved: {path}	PDF uloženo: {path}
+	Could not write the PDF file.	Soubor PDF se nepodařilo zapsat.
+	Explainers	Vysvětlující
+	Explainer – Process	Vysvětlení – postup
+	Explainer – Comparison	Vysvětlení – srovnání
+	Explainer – Timeline	Vysvětlení – časová osa
+	Explainer – Big Number	Vysvětlení – velké číslo
+	Explainer – List	Vysvětlení – seznam
+	Explainer – Architecture	Vysvětlení – architektura
+	Three to six steps joined by arrows.	Tři až šest kroků spojených šipkami.
+	Two sides with a heading and three points each.	Dvě strany s nadpisem a třemi body.
+	Up to five dated events down a line.	Až pět datovaných událostí podél čáry.
+	A large figure with a heading and an explanation.	Velké číslo s nadpisem a vysvětlením.
+	Up to five points that can appear one by one.	Až pět bodů, které se mohou objevovat jeden po druhém.
+	Four boxes joined by connectors that follow them.	Čtyři rámečky spojené spojnicemi, které je sledují.
+	Step {n}	Krok {n}
+	Show Step {n}	Zobrazit krok {n}
+	Event {n}	Událost {n}
+	Show Event {n}	Zobrazit událost {n}
+	Point {n}	Bod {n}
+	Show Point {n}	Zobrazit bod {n}
+	Box {n}	Rámeček {n}
+	Show Box {n}	Zobrazit rámeček {n}
+	Left Heading	Levý nadpis
+	Right Heading	Pravý nadpis
+	Left Point {n}	Levý bod {n}
+	Right Point {n}	Pravý bod {n}
+	Number Color	Barva čísla
+	Caption	Popisek
+	Import layered image	Import obrázku s vrstvami
+	{name} has several layers. How should it be imported?	{name} má několik vrstev. Jak se má importovat?
+	As layers	Jako vrstvy

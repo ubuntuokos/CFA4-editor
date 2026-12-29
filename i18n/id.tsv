@@ -7255,3 +7255,61 @@
 	Template manifest	Manifes templat
 	Texture Compression…	Kompresi tekstur…
 	Valid: {files} files checked	Valid: {files} berkas diperiksa
+	H.266/VVC software encoding (VVenC)	Pengodean perangkat lunak H.266/VVC (VVenC)
+	Import notes	Catatan impor
+	Export notes	Catatan ekspor
+	Caption files	Berkas teks terjemahan
+	No camera parallax: using the Subspace Warp	Tidak ada paralaks kamera: Subspace Warp digunakan
+	No camera pose found: using the Subspace Warp	Pose kamera tidak ditemukan: Subspace Warp digunakan
+	Shows the 3-D Camera effect that was rendered last.	Menampilkan efek Kamera 3D yang terakhir dirender.
+	Do not change	Jangan ubah
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Sertifikat target…
+	Choose the KDM files	Pilih berkas KDM
+	KDM files (*.xml);;All files (*)	Berkas KDM (*.xml);;Semua berkas (*)
+	Choose the target device certificate	Pilih sertifikat perangkat target
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikat (*.pem *.crt *.cer *.der);;Semua berkas (*)
+	No KDM selected	Tidak ada KDM dipilih
+	KDM files: {n}	Berkas KDM: {n}
+	Target certificate: {name}	Sertifikat target: {name}
+	KDM checks	Pemeriksaan KDM
+	All KDMs	Semua KDM
+	Choose Instrument…	Instrumen…
+	Built-in synthesizer	Synthesizer bawaan
+	Preset number	Nomor preset
+	Render Audio…	Render audio…
+	Export PDF…	Ekspor PDF…
+	Instrument files	Berkas instrumen
+	PDF saved: {path}	PDF disimpan: {path}
+	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
+	Explainers	Penjelas
+	Explainer – Process	Penjelas – proses
+	Explainer – Comparison	Penjelas – perbandingan
+	Explainer – Timeline	Penjelas – linimasa
+	Explainer – Big Number	Penjelas – angka besar
+	Explainer – List	Penjelas – daftar
+	Explainer – Architecture	Penjelas – arsitektur
+	Three to six steps joined by arrows.	Tiga sampai enam langkah yang dihubungkan panah.
+	Two sides with a heading and three points each.	Dua sisi, masing-masing dengan judul dan tiga poin.
+	Up to five dated events down a line.	Hingga lima peristiwa bertanggal di sepanjang garis.
+	A large figure with a heading and an explanation.	Angka besar dengan judul dan penjelasan.
+	Up to five points that can appear one by one.	Hingga lima poin yang dapat muncul satu per satu.
+	Four boxes joined by connectors that follow them.	Empat kotak yang dihubungkan konektor yang mengikutinya.
+	Step {n}	Langkah {n}
+	Show Step {n}	Tampilkan langkah {n}
+	Event {n}	Peristiwa {n}
+	Show Event {n}	Tampilkan peristiwa {n}
+	Point {n}	Poin {n}
+	Show Point {n}	Tampilkan poin {n}
+	Box {n}	Kotak {n}
+	Show Box {n}	Tampilkan kotak {n}
+	Left Heading	Judul kiri
+	Right Heading	Judul kanan
+	Left Point {n}	Poin kiri {n}
+	Right Point {n}	Poin kanan {n}
+	Number Color	Warna angka
+	Caption	Keterangan
+	Import layered image	Impor gambar berlapis
+	{name} has several layers. How should it be imported?	{name} memiliki beberapa lapisan. Bagaimana cara mengimpornya?
+	As layers	Sebagai lapisan

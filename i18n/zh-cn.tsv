@@ -7244,3 +7244,61 @@
 	Template manifest	模板清单
 	Texture Compression…	纹理压缩…
 	Valid: {files} files checked	有效：已检查 {files} 个文件
+	H.266/VVC software encoding (VVenC)	H.266/VVC 软件编码 (VVenC)
+	Import notes	导入说明
+	Export notes	导出说明
+	Caption files	字幕文件
+	No camera parallax: using the Subspace Warp	没有摄像机视差：使用 Subspace Warp
+	No camera pose found: using the Subspace Warp	未找到摄像机姿态：使用 Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	显示最近一次渲染的 3D 摄像机效果。
+	Do not change	不更改
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	目标证书…
+	Choose the KDM files	选择 KDM 文件
+	KDM files (*.xml);;All files (*)	KDM 文件 (*.xml);;所有文件 (*)
+	Choose the target device certificate	选择目标设备证书
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	证书 (*.pem *.crt *.cer *.der);;所有文件 (*)
+	No KDM selected	未选择 KDM
+	KDM files: {n}	KDM 文件：{n}
+	Target certificate: {name}	目标证书：{name}
+	KDM checks	KDM 检查
+	All KDMs	所有 KDM
+	Choose Instrument…	乐器…
+	Built-in synthesizer	内置合成器
+	Preset number	预设编号
+	Render Audio…	渲染音频…
+	Export PDF…	导出 PDF…
+	Instrument files	乐器文件
+	PDF saved: {path}	PDF 已保存：{path}
+	Could not write the PDF file.	无法写入 PDF 文件。
+	Explainers	讲解
+	Explainer – Process	讲解 – 流程
+	Explainer – Comparison	讲解 – 对比
+	Explainer – Timeline	讲解 – 时间线
+	Explainer – Big Number	讲解 – 大数字
+	Explainer – List	讲解 – 列表
+	Explainer – Architecture	讲解 – 架构
+	Three to six steps joined by arrows.	用箭头连接的三到六个步骤。
+	Two sides with a heading and three points each.	两侧各有一个标题和三个要点。
+	Up to five dated events down a line.	沿线排列的最多五个带日期事件。
+	A large figure with a heading and an explanation.	带标题和说明的大数字。
+	Up to five points that can appear one by one.	最多五个可逐一出现的要点。
+	Four boxes joined by connectors that follow them.	四个方框，由跟随它们的连接线相连。
+	Step {n}	步骤 {n}
+	Show Step {n}	显示步骤 {n}
+	Event {n}	事件 {n}
+	Show Event {n}	显示事件 {n}
+	Point {n}	要点 {n}
+	Show Point {n}	显示要点 {n}
+	Box {n}	方框 {n}
+	Show Box {n}	显示方框 {n}
+	Left Heading	左侧标题
+	Right Heading	右侧标题
+	Left Point {n}	左侧要点 {n}
+	Right Point {n}	右侧要点 {n}
+	Number Color	数字颜色
+	Caption	说明文字
+	Import layered image	导入分层图像
+	{name} has several layers. How should it be imported?	{name} 有多个图层。要如何导入？
+	As layers	作为图层

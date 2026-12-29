@@ -7230,3 +7230,61 @@
 	Template manifest	Маніфест шаблону
 	Texture Compression…	Стиснення текстур…
 	Valid: {files} files checked	Дійсно: перевірено файлів: {files}
+	H.266/VVC software encoding (VVenC)	Програмне кодування H.266/VVC (VVenC)
+	Import notes	Примітки до імпорту
+	Export notes	Примітки до експорту
+	Caption files	Файли субтитрів
+	No camera parallax: using the Subspace Warp	Немає паралакса камери: використовується Subspace Warp
+	No camera pose found: using the Subspace Warp	Позу камери не знайдено: використовується Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Показує останній відрендерений ефект «3D-камера».
+	Do not change	Не змінювати
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Сертифікат цілі…
+	Choose the KDM files	Виберіть файли KDM
+	KDM files (*.xml);;All files (*)	Файли KDM (*.xml);;Усі файли (*)
+	Choose the target device certificate	Виберіть сертифікат цільового пристрою
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертифікати (*.pem *.crt *.cer *.der);;Усі файли (*)
+	No KDM selected	KDM не вибрано
+	KDM files: {n}	Файли KDM: {n}
+	Target certificate: {name}	Сертифікат цілі: {name}
+	KDM checks	Перевірки KDM
+	All KDMs	Усі KDM
+	Choose Instrument…	Інструмент…
+	Built-in synthesizer	Вбудований синтезатор
+	Preset number	Номер пресету
+	Render Audio…	Відрендерити аудіо…
+	Export PDF…	Експорт у PDF…
+	Instrument files	Файли інструментів
+	PDF saved: {path}	PDF збережено: {path}
+	Could not write the PDF file.	Не вдалося записати файл PDF.
+	Explainers	Пояснювальні
+	Explainer – Process	Пояснення – процес
+	Explainer – Comparison	Пояснення – порівняння
+	Explainer – Timeline	Пояснення – хронологія
+	Explainer – Big Number	Пояснення – велике число
+	Explainer – List	Пояснення – список
+	Explainer – Architecture	Пояснення – архітектура
+	Three to six steps joined by arrows.	Від трьох до шести кроків, з’єднаних стрілками.
+	Two sides with a heading and three points each.	Дві сторони із заголовком і трьома пунктами.
+	Up to five dated events down a line.	До п’яти датованих подій уздовж лінії.
+	A large figure with a heading and an explanation.	Велике число із заголовком і поясненням.
+	Up to five points that can appear one by one.	До п’яти пунктів, які можуть з’являтися по одному.
+	Four boxes joined by connectors that follow them.	Чотири блоки, з’єднані зв’язками, що рухаються за ними.
+	Step {n}	Крок {n}
+	Show Step {n}	Показувати крок {n}
+	Event {n}	Подія {n}
+	Show Event {n}	Показувати подію {n}
+	Point {n}	Пункт {n}
+	Show Point {n}	Показувати пункт {n}
+	Box {n}	Блок {n}
+	Show Box {n}	Показувати блок {n}
+	Left Heading	Лівий заголовок
+	Right Heading	Правий заголовок
+	Left Point {n}	Лівий пункт {n}
+	Right Point {n}	Правий пункт {n}
+	Number Color	Колір числа
+	Caption	Підпис
+	Import layered image	Імпорт зображення з шарами
+	{name} has several layers. How should it be imported?	У файлі {name} кілька шарів. Як його імпортувати?
+	As layers	Шарами

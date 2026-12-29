@@ -1924,6 +1924,10 @@ fn build() -> Vec<CommandSpec> {
             let files = cfa4_format::autosave::list_auto_saves(&dir, &auto_save_name(s));
             Ok(json!({"dir": dir, "files": files.iter().rev().map(|p| p.to_string_lossy().into_owned()).collect::<Vec<_>>()}))
         }),
+        query!("file.layeredInfo", "Layered Image Info", r#"{"paths":[str]}"#, |s, p| {
+            let paths: Vec<&str> = p.get("paths").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+            Ok(crate::layered_import::info(s, &paths))
+        }),
         query!("media.backends", "Media Backends", "{}", |_s, _p| {
             // the own engine first, then the supplementary backends in the order they are tried
             let mut list = vec![json!({
@@ -4346,6 +4350,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::scopes::commands());
     v.extend(crate::remix::commands());
     v.extend(crate::beat_markers::commands());
+    v.extend(crate::hdr_vivid_analyze::commands());
     v.extend(crate::silence::commands());
     v.extend(crate::social::commands());
     v.extend(crate::delivery_check::commands());

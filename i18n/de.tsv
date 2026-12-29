@@ -7268,3 +7268,61 @@
 	Template manifest	Vorlagen-Manifest
 	Texture Compression…	Texturkomprimierung…
 	Valid: {files} files checked	Gültig: {files} Dateien geprüft
+	H.266/VVC software encoding (VVenC)	H.266/VVC-Softwarekodierung (VVenC)
+	Import notes	Hinweise zum Import
+	Export notes	Hinweise zum Export
+	Caption files	Untertiteldateien
+	No camera parallax: using the Subspace Warp	Keine Kameraparallaxe: Subspace Warp wird verwendet
+	No camera pose found: using the Subspace Warp	Keine Kamerapose gefunden: Subspace Warp wird verwendet
+	Shows the 3-D Camera effect that was rendered last.	Zeigt den zuletzt gerenderten 3D-Kamera-Effekt.
+	Do not change	Nicht ändern
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Zielzertifikat…
+	Choose the KDM files	KDM-Dateien auswählen
+	KDM files (*.xml);;All files (*)	KDM-Dateien (*.xml);;Alle Dateien (*)
+	Choose the target device certificate	Zertifikat des Zielgeräts auswählen
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Zertifikate (*.pem *.crt *.cer *.der);;Alle Dateien (*)
+	No KDM selected	Keine KDM ausgewählt
+	KDM files: {n}	KDM-Dateien: {n}
+	Target certificate: {name}	Zielzertifikat: {name}
+	KDM checks	KDM-Prüfungen
+	All KDMs	Alle KDMs
+	Choose Instrument…	Instrument wählen…
+	Built-in synthesizer	Integrierter Synthesizer
+	Preset number	Presetnummer
+	Render Audio…	Audio rendern…
+	Export PDF…	Als PDF exportieren…
+	Instrument files	Instrumentdateien
+	PDF saved: {path}	PDF gespeichert: {path}
+	Could not write the PDF file.	Die PDF-Datei konnte nicht geschrieben werden.
+	Explainers	Erklärvideos
+	Explainer – Process	Erklärung – Ablauf
+	Explainer – Comparison	Erklärung – Vergleich
+	Explainer – Timeline	Erklärung – Zeitleiste
+	Explainer – Big Number	Erklärung – große Zahl
+	Explainer – List	Erklärung – Liste
+	Explainer – Architecture	Erklärung – Architektur
+	Three to six steps joined by arrows.	Drei bis sechs Schritte, durch Pfeile verbunden.
+	Two sides with a heading and three points each.	Zwei Seiten mit je einer Überschrift und drei Punkten.
+	Up to five dated events down a line.	Bis zu fünf datierte Ereignisse entlang einer Linie.
+	A large figure with a heading and an explanation.	Eine große Zahl mit Überschrift und Erläuterung.
+	Up to five points that can appear one by one.	Bis zu fünf Punkte, die nacheinander erscheinen können.
+	Four boxes joined by connectors that follow them.	Vier Kästen, durch mitlaufende Verbinder verbunden.
+	Step {n}	Schritt {n}
+	Show Step {n}	Schritt {n} anzeigen
+	Event {n}	Ereignis {n}
+	Show Event {n}	Ereignis {n} anzeigen
+	Point {n}	Punkt {n}
+	Show Point {n}	Punkt {n} anzeigen
+	Box {n}	Kasten {n}
+	Show Box {n}	Kasten {n} anzeigen
+	Left Heading	Linke Überschrift
+	Right Heading	Rechte Überschrift
+	Left Point {n}	Linker Punkt {n}
+	Right Point {n}	Rechter Punkt {n}
+	Number Color	Farbe der Zahl
+	Caption	Bildunterschrift
+	Import layered image	Ebenenbild importieren
+	{name} has several layers. How should it be imported?	{name} hat mehrere Ebenen. Wie soll importiert werden?
+	As layers	Als Ebenen

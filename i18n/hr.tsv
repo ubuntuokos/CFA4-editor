@@ -7249,3 +7249,61 @@ export.summary	Low	niska
 	Template manifest	Predložak manifesta
 	Texture Compression…	Komprimiranje tekstura…
 	Valid: {files} files checked	Valjano: provjereno datoteka: {files}
+	H.266/VVC software encoding (VVenC)	H.266/VVC softversko kodiranje (VVenC)
+	Import notes	Napomene o uvozu
+	Export notes	Napomene o izvozu
+	Caption files	Datoteke titlova
+	No camera parallax: using the Subspace Warp	Nema paralakse kamere: koristi se Subspace Warp
+	No camera pose found: using the Subspace Warp	Poza kamere nije pronađena: koristi se Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Prikazuje zadnji iscrtani efekt 3D kamere.
+	Do not change	Ne mijenjaj
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Ciljni certifikat…
+	Choose the KDM files	Odaberite KDM datoteke
+	KDM files (*.xml);;All files (*)	KDM datoteke (*.xml);;Sve datoteke (*)
+	Choose the target device certificate	Odaberite certifikat ciljnog uređaja
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikati (*.pem *.crt *.cer *.der);;Sve datoteke (*)
+	No KDM selected	Nije odabran nijedan KDM
+	KDM files: {n}	KDM datoteke: {n}
+	Target certificate: {name}	Ciljni certifikat: {name}
+	KDM checks	Provjere KDM-a
+	All KDMs	Svi KDM-ovi
+	Choose Instrument…	Glazbalo…
+	Built-in synthesizer	Ugrađeni sintesajzer
+	Preset number	Broj predloška
+	Render Audio…	Renderiraj zvuk…
+	Export PDF…	Izvezi PDF…
+	Instrument files	Datoteke glazbala
+	PDF saved: {path}	PDF spremljen: {path}
+	Could not write the PDF file.	PDF datoteku nije moguće zapisati.
+	Explainers	Objašnjenja
+	Explainer – Process	Objašnjenje – postupak
+	Explainer – Comparison	Objašnjenje – usporedba
+	Explainer – Timeline	Objašnjenje – vremenska crta
+	Explainer – Big Number	Objašnjenje – veliki broj
+	Explainer – List	Objašnjenje – popis
+	Explainer – Architecture	Objašnjenje – arhitektura
+	Three to six steps joined by arrows.	Od tri do šest koraka povezanih strelicama.
+	Two sides with a heading and three points each.	Dvije strane s naslovom i po tri točke.
+	Up to five dated events down a line.	Do pet datiranih događaja uz crtu.
+	A large figure with a heading and an explanation.	Veliki broj s naslovom i objašnjenjem.
+	Up to five points that can appear one by one.	Do pet točaka koje se mogu pojavljivati jedna po jedna.
+	Four boxes joined by connectors that follow them.	Četiri okvira povezana spojnicama koje ih prate.
+	Step {n}	Korak {n}
+	Show Step {n}	Prikaži korak {n}
+	Event {n}	Događaj {n}
+	Show Event {n}	Prikaži događaj {n}
+	Point {n}	Točka {n}
+	Show Point {n}	Prikaži točku {n}
+	Box {n}	Okvir {n}
+	Show Box {n}	Prikaži okvir {n}
+	Left Heading	Lijevi naslov
+	Right Heading	Desni naslov
+	Left Point {n}	Lijeva točka {n}
+	Right Point {n}	Desna točka {n}
+	Number Color	Boja broja
+	Caption	Opis
+	Import layered image	Uvoz slike sa slojevima
+	{name} has several layers. How should it be imported?	{name} ima više slojeva. Kako je uvesti?
+	As layers	Kao slojeve

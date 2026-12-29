@@ -240,6 +240,8 @@ class SequenceSettingsDialog(QDialog):
         # New Sequence only: the sequence profiles on offer, and the one picked (None = Custom)
         self.profiles = [p for p in (profiles or []) if isinstance(p, dict)] if draft.new_sequence else []
         self.profile: str | None = None
+        self.profile_sample_rate: int | None = None
+        self.profile_working_space: str | None = None
         self.cur = replace(draft) if not draft.new_sequence else replace(Draft(), new_sequence=True)
         self.cur_name = cur_name
         self.run = run
@@ -512,6 +514,14 @@ class SequenceSettingsDialog(QDialog):
         par = _v if isinstance(_v := prof.get("pixelAspect"), list) and len(_v) == 2 else [1, 1]
         self.d.par = (_int(par[0], 1, 1), _int(par[1], 1, 1))
         self.profile = str(name)
+        # the optional audio rate and colour space of the profile (version 2 profiles)
+        hz, space = prof.get("sampleRate"), prof.get("workingSpace")
+        self.profile_sample_rate = hz if isinstance(hz, int) and not isinstance(hz, bool) and 8_000 <= hz <= 384_000 else None
+        self.profile_working_space = space if isinstance(space, str) and space in {k for k, _l in WORKING_SPACES} else None
+        if self.profile_sample_rate is not None:
+            self.d.sample_rate = self.profile_sample_rate
+        if self.profile_working_space is not None:
+            self.d.working_space = self.profile_working_space
         self._sync()
 
     def _pick_timebase(self, i: int) -> None:
@@ -613,9 +623,15 @@ class SequenceSettingsDialog(QDialog):
                     q = {"description": self.profile}
                     self.sent.append(("sequenceProfiles.apply", q))
                     self.run("sequenceProfiles.apply", q, lambda _ok: None)
-                if rest:
-                    self.sent.append(("sequence.settings", rest))
-                    self.run("sequence.settings", rest, lambda _ok: None)
+                extra = dict(rest)
+                if self.profile is not None:  # the profile set its audio rate and colour space; what the dialog shows wins
+                    if self.profile_sample_rate is not None:
+                        extra["sampleRate"] = d.sample_rate
+                    if self.profile_working_space is not None:
+                        extra["workingSpace"] = d.working_space
+                if extra:
+                    self.sent.append(("sequence.settings", extra))
+                    self.run("sequence.settings", extra, lambda _ok: None)
                 self.accept()
 
             self.sent.append(("file.newSequence", p))

@@ -195,3 +195,18 @@ fn the_overlay_reports_line_ends_and_the_arrow_has_ink_at_its_tip() {
     assert!(alpha(800, 509) < 0.1, "body is thin");
     assert!(alpha(800, 500) > 0.9, "body");
 }
+
+#[test]
+fn a_line_ends_at_the_card_of_a_text_with_a_background() {
+    let mut s = demo("line-card");
+    let r = s.execute("graphics.newShape", json!({"shape": "rectangle", "position": [400, 500], "size": [200, 100]})).unwrap();
+    let clip = ClipId(r["clip"].as_u64().unwrap());
+    let a = r["uid"].as_u64().unwrap();
+    let text = s.execute("graphics.newText", json!({"clip": clip.0, "text": "Target", "position": [1200, 500]})).unwrap();
+    let b = text["uid"].as_u64().unwrap();
+    let line = s.execute("graphics.newLine", json!({"clip": clip.0, "from": a, "to": b, "toSide": "left"})).unwrap()["uid"].as_u64().unwrap();
+    let bare = ends(&s, clip, line, Tick::ZERO)[1];
+    s.execute("graphics.set", json!({"clip": clip.0, "uid": b, "props": {"background": true, "background_size": 30.0}})).unwrap();
+    let carded = ends(&s, clip, line, Tick::ZERO)[1];
+    assert!(close(carded, [bare[0] - 30.0, bare[1]]), "{bare:?} {carded:?}");
+}

@@ -7247,3 +7247,61 @@
 	Template manifest	Manifesto modello
 	Texture Compression…	Compressione texture…
 	Valid: {files} files checked	Valido: {files} file controllati
+	H.266/VVC software encoding (VVenC)	Codifica software H.266/VVC (VVenC)
+	Import notes	Note di importazione
+	Export notes	Note di esportazione
+	Caption files	File di sottotitoli
+	No camera parallax: using the Subspace Warp	Nessuna parallasse della camera: viene usato Subspace Warp
+	No camera pose found: using the Subspace Warp	Posa della camera non trovata: viene usato Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Mostra l'ultimo effetto Camera 3D renderizzato.
+	Do not change	Non modificare
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certificato di destinazione…
+	Choose the KDM files	Scegli i file KDM
+	KDM files (*.xml);;All files (*)	File KDM (*.xml);;Tutti i file (*)
+	Choose the target device certificate	Scegli il certificato del dispositivo di destinazione
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificati (*.pem *.crt *.cer *.der);;Tutti i file (*)
+	No KDM selected	Nessun KDM selezionato
+	KDM files: {n}	File KDM: {n}
+	Target certificate: {name}	Certificato di destinazione: {name}
+	KDM checks	Controlli KDM
+	All KDMs	Tutti i KDM
+	Choose Instrument…	Strumento…
+	Built-in synthesizer	Sintetizzatore integrato
+	Preset number	Numero del preset
+	Render Audio…	Genera audio…
+	Export PDF…	Esporta in PDF…
+	Instrument files	File di strumenti
+	PDF saved: {path}	PDF salvato: {path}
+	Could not write the PDF file.	Impossibile scrivere il file PDF.
+	Explainers	Esplicativi
+	Explainer – Process	Esplicativo: processo
+	Explainer – Comparison	Esplicativo: confronto
+	Explainer – Timeline	Esplicativo: cronologia
+	Explainer – Big Number	Esplicativo: numero grande
+	Explainer – List	Esplicativo: elenco
+	Explainer – Architecture	Esplicativo: architettura
+	Three to six steps joined by arrows.	Da tre a sei passaggi uniti da frecce.
+	Two sides with a heading and three points each.	Due lati, ciascuno con un titolo e tre punti.
+	Up to five dated events down a line.	Fino a cinque eventi datati lungo una linea.
+	A large figure with a heading and an explanation.	Un numero grande con titolo e spiegazione.
+	Up to five points that can appear one by one.	Fino a cinque punti che possono comparire uno alla volta.
+	Four boxes joined by connectors that follow them.	Quattro riquadri uniti da connettori che li seguono.
+	Step {n}	Passaggio {n}
+	Show Step {n}	Mostra passaggio {n}
+	Event {n}	Evento {n}
+	Show Event {n}	Mostra evento {n}
+	Point {n}	Punto {n}
+	Show Point {n}	Mostra punto {n}
+	Box {n}	Riquadro {n}
+	Show Box {n}	Mostra riquadro {n}
+	Left Heading	Titolo sinistro
+	Right Heading	Titolo destro
+	Left Point {n}	Punto sinistro {n}
+	Right Point {n}	Punto destro {n}
+	Number Color	Colore del numero
+	Caption	Didascalia
+	Import layered image	Importa immagine a livelli
+	{name} has several layers. How should it be imported?	{name} contiene più livelli. Come va importata?
+	As layers	Come livelli

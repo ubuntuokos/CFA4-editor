@@ -7249,3 +7249,61 @@ export.summary	Low	lav
 	Template manifest	Skabelonmanifest
 	Texture Compression…	Teksturkomprimering…
 	Valid: {files} files checked	Gyldig: {files} filer kontrolleret
+	H.266/VVC software encoding (VVenC)	H.266/VVC-softwarekodning (VVenC)
+	Import notes	Noter om import
+	Export notes	Noter om eksport
+	Caption files	Undertekstfiler
+	No camera parallax: using the Subspace Warp	Ingen kameraparallakse: Subspace Warp bruges
+	No camera pose found: using the Subspace Warp	Ingen kameraposition fundet: Subspace Warp bruges
+	Shows the 3-D Camera effect that was rendered last.	Viser den 3D-kameraeffekt, der blev gengivet senest.
+	Do not change	Ændr ikke
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Målcertifikat…
+	Choose the KDM files	Vælg KDM-filerne
+	KDM files (*.xml);;All files (*)	KDM-filer (*.xml);;Alle filer (*)
+	Choose the target device certificate	Vælg målenhedens certifikat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikater (*.pem *.crt *.cer *.der);;Alle filer (*)
+	No KDM selected	Ingen KDM valgt
+	KDM files: {n}	KDM-filer: {n}
+	Target certificate: {name}	Målcertifikat: {name}
+	KDM checks	KDM-kontroller
+	All KDMs	Alle KDM'er
+	Choose Instrument…	Vælg instrument…
+	Built-in synthesizer	Indbygget synthesizer
+	Preset number	Forindstillingens nummer
+	Render Audio…	Gengiv lyd…
+	Export PDF…	Eksportér PDF…
+	Instrument files	Instrumentfiler
+	PDF saved: {path}	PDF gemt: {path}
+	Could not write the PDF file.	PDF-filen kunne ikke skrives.
+	Explainers	Forklaringer
+	Explainer – Process	Forklaring – proces
+	Explainer – Comparison	Forklaring – sammenligning
+	Explainer – Timeline	Forklaring – tidslinje
+	Explainer – Big Number	Forklaring – stort tal
+	Explainer – List	Forklaring – liste
+	Explainer – Architecture	Forklaring – arkitektur
+	Three to six steps joined by arrows.	Tre til seks trin forbundet med pile.
+	Two sides with a heading and three points each.	To sider med en overskrift og tre punkter hver.
+	Up to five dated events down a line.	Op til fem daterede begivenheder langs en linje.
+	A large figure with a heading and an explanation.	Et stort tal med en overskrift og en forklaring.
+	Up to five points that can appear one by one.	Op til fem punkter, der kan dukke op et ad gangen.
+	Four boxes joined by connectors that follow them.	Fire bokse forbundet med forbindelseslinjer, der følger dem.
+	Step {n}	Trin {n}
+	Show Step {n}	Vis trin {n}
+	Event {n}	Begivenhed {n}
+	Show Event {n}	Vis begivenhed {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Vis punkt {n}
+	Box {n}	Boks {n}
+	Show Box {n}	Vis boks {n}
+	Left Heading	Venstre overskrift
+	Right Heading	Højre overskrift
+	Left Point {n}	Venstre punkt {n}
+	Right Point {n}	Højre punkt {n}
+	Number Color	Tallets farve
+	Caption	Billedtekst
+	Import layered image	Importér billede med lag
+	{name} has several layers. How should it be imported?	{name} har flere lag. Hvordan skal den importeres?
+	As layers	Som lag

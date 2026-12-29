@@ -13,9 +13,11 @@
 
 pub mod aaf_omf;
 mod adm_swap;
+pub mod agent_host;
 pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
 pub mod ai_runtime;
+pub mod ai_tools;
 pub mod as02_import;
 mod atrac_convert;
 pub mod auto_previews;
@@ -74,6 +76,7 @@ pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_lines;
 mod graphic_merge;
+pub mod hdr_vivid_analyze;
 mod hfr_timecode;
 mod mxf_labels;
 pub mod particle_emitter;
@@ -2000,6 +2003,8 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 #[cfg(test)]
 mod aaf_omf_tests;
 #[cfg(test)]
+mod agent_host_tests;
+#[cfg(test)]
 mod ai_jobs_approval_tests;
 #[cfg(test)]
 mod ai_jobs_approve_tests;
@@ -2069,6 +2074,8 @@ mod gap_selection_tests;
 mod gate_tests;
 #[cfg(test)]
 mod group_in_place_tests;
+#[cfg(test)]
+mod hdr_vivid_analyze_tests;
 #[cfg(test)]
 mod history_tests;
 #[cfg(test)]
