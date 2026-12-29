@@ -213,6 +213,14 @@ STABILIZER_HELP = {
     "Subspace Warp": N_("Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots."),
     "3-D Camera": N_("3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp."),
 }
+# Warp Stabilizer, Method 3-D Camera: why the engine used the Subspace Warp's smoothing instead
+# (``stabilizer.status`` → ``cameraFallback``)
+STABILIZER_FALLBACK = {
+    "lowParallax": N_("No camera parallax: using the Subspace Warp"),
+    "noPose": N_("No camera pose found: using the Subspace Warp"),
+}
+CAMERA_METHOD = "3-D Camera"
+FALLBACK_WATCH_MS = 3000
 
 
 class LinedRow(QWidget):
@@ -461,15 +469,41 @@ class StabilizerRow(LinedRow):
         self.help.setWordWrap(True)
         self.help.setStyleSheet(f"color: {theme.current().text_dim};")
         self.help.setGeometry(42, ROW_H, 420, ROW_H)
-        self.set_method(method)
+        self.fallback = QLabel(self)
+        self.fallback.setObjectName(f"{name}.stabilizer.fallback")
+        self.fallback.setStyleSheet(f"color: {theme.current().text_dim};")
+        self.fallback.setToolTip(tr("Shows the 3-D Camera effect that was rendered last."))
+        self.fallback.setGeometry(42, ROW_H * 2, 420, ROW_H)
         self.timer = QTimer(self, interval=300)
         self.timer.timeout.connect(self.poll)
+        # 3-D Camera only: the fallback is known after a frame was rendered, not when a job ends
+        self.watch = QTimer(self, interval=FALLBACK_WATCH_MS)
+        self.watch.timeout.connect(self.watch_fallback)
+        self.method = ""
+        self.set_method(method)
         self.ask_status()
 
     def set_method(self, method: str) -> None:
         text = STABILIZER_HELP.get(method)
         self.help.setText(tr(text) if text else "")
         self.help.setToolTip(self.help.text())
+        three_d = method == CAMERA_METHOD
+        self.method = method
+        self.setFixedHeight(ROW_H * (3 if three_d else 2))
+        self.show_fallback(None)
+        if three_d:
+            self.watch.start()
+        else:
+            self.watch.stop()
+
+    def watch_fallback(self) -> None:
+        if self.method == CAMERA_METHOD and self.isVisible():
+            self.ask_status()
+
+    def show_fallback(self, reason: Any) -> None:
+        text = STABILIZER_FALLBACK.get(reason) if self.method == CAMERA_METHOD and isinstance(reason, str) else None
+        self.fallback.setText(tr(text) if text else "")
+        self.fallback.setVisible(bool(text))
 
     def toggle(self) -> None:
         if self.job is not None:
@@ -506,6 +540,7 @@ class StabilizerRow(LinedRow):
     def polled(self, reply: Any, _blob: Any = None) -> None:
         if not isinstance(reply, dict):
             return
+        self.show_fallback(reply.get("cameraFallback"))
         if self.job is not None and reply.get("analysing"):
             self.status.setText(fmt("Analyzing {done}/{total}", done=as_int(reply.get("done")), total=as_int(reply.get("total"))))
             return

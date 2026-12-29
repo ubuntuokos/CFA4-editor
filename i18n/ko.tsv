@@ -8,7 +8,7 @@
 # spelling. Hangul is drawn with an installed system font (Noto Sans CJK KR,
 # NanumGothic…, see cjk.rs); native-speaker review welcome.
 
-	Caption files	자막 파일
+	Shows the 3-D Camera effect that was rendered last.	마지막으로 렌더링된 3D 카메라 효과를 표시합니다.
 # View ▸ Reset Interface Zoom (#2253).
 
 # ---------------------------------------------------------------------------------------------
