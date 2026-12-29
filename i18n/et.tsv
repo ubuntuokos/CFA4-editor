@@ -6445,77 +6445,75 @@ export.summary	Low	madal
 	Spectrogram	Spektrogramm
 	No audio to show	Pole heli, mida näidata
 	Sequence mix	Jada miks
-	Create project	Create project
+	Create project	Loo projekt
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Kinnita projekt
+	Cancel execution	Tühista käivitus
+	Kill Switch	Hädaseiskamine
+	No creative project yet.	Loovprojekti veel pole.
+	Project id	Projekti ID
+	Project id and title are required.	Projekti ID ja pealkiri on kohustuslikud.
+	Waiting for approval	Ootab kinnitust
+	Waiting for approval: {ids}	Ootab kinnitust: {ids}
+	Active step: {id}	Aktiivne samm: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · käituskeskkond {runtime}
+	Manual	Käsitsi
+	Hybrid	Hübriid
+	Proposal	Ettepanek
+	No canvas yet.	Lõuendit veel pole.
+	New payload	Uus sisu
+	Preview impact	Vaata mõju
+	Apply to selected object	Rakenda valitud objektile
+	Restore version	Taasta versioon
+	Impact preview	Mõju eelvaade
+	Impact: {n} objects	Mõjutatud objekte: {n}
+	{n} canvas objects	Lõuendi objekte: {n}
+	No skills yet.	Oskusi veel pole.
+	Skill id	Oskuse ID
+	Skill name	Oskuse nimi
+	Import skill	Impordi oskus
+	Review selected	Vaata valitu üle
+	Make available	Tee kättesaadavaks
+	Skill id and name are required.	Oskuse ID ja nimi on kohustuslikud.
+	{n} skill versions, {blocked} blocked	Oskuste versioone: {n}, blokeeritud: {blocked}
+	Model recommendation	Mudeli soovitus
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 ei levita mudeleid. Iga allalaadimise käivitate ise. Ainult teie otsustate, kas nõustuda mudeli litsentsiga. Käsitsi montaaž töötab ka ilma mudelita.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funktsioon: {function}. Riistvara: {hardware}. Allikas: {source}. Litsents: {license}.
+	Create Creative Project	Loo loovprojekt
+	List Creative Projects	Loetle loovprojektid
+	Load Creative Project	Laadi loovprojekt
+	Creative Project State	Loovprojekti olek
+	Change Creative Project State	Muuda loovprojekti olekut
+	Approve Creative Project	Kinnita loovprojekt
+	Creative Project Snapshot	Loovprojekti hetktõmmis
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Loova töövoo olek
+	Start Creative Execution	Alusta loovkäivitust
+	Pause Creative Execution	Peata loovkäivitus ajutiselt
+	Resume Creative Execution	Jätka loovkäivitust
+	Cancel Creative Execution	Tühista loovkäivitus
+	Start Creative Step	Alusta loovsammu
+	Complete Creative Step	Lõpeta loovsamm
+	Creative Kill Switch	Loovprotsesside hädaseiskamine
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Loetle loovettepanekud
+	Approve Creative Proposal	Kinnita loovettepanek
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Vaata loovoskus üle
+	Make Creative Skill Available	Tee loovoskus kättesaadavaks
+	Run Creative Skill	Käivita loovoskus
+	List Creative Skills	Loetle loovoskused
+	Creative Canvas State	Loovlõuendi olek
+	Insert Canvas Object	Lisa objekt lõuendile
+	Link Canvas Objects	Seo lõuendi objektid
+	Preview Canvas Impact	Vaata mõju lõuendile
+	Apply Canvas Change	Rakenda lõuendi muudatus
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Võta lõuendi muudatus tagasi
+	Restore Canvas Version	Taasta lõuendi versioon
+	Recommend Creative Model	Soovita loovmudelit
 	AI	TI
 	Kind	Liik
 	Object	Objekt
@@ -6652,6 +6650,30 @@ export.summary	Low	madal
 	The driver catalog could not be read.	Draiverikataloogi ei õnnestunud lugeda.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nimetab DCP Constraints Profile'i SMPTE-RDD-52:2020-Bv2.1 ja annab kehtiva MainSoundConfiguration'i (RDD 52, jaotis 8.6, ST 429-16)
 	Cloner…	Kloonija…
+	Aligned	Joondatud
+	Clear All Strokes	Kustuta kõik tõmbed
+	Clone source: {x}, {y}	Kloonimise allikas: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Kloonimise allika määramiseks tehke pildil Ctrl+klõps.
+	Delete Stroke	Kustuta tõmme
+	Erase	Kustutaja
+	Flow	Voog
+	Hardness	Kõvadus
+	Mirror source	Peegelda allikas
+	No clone source: Ctrl+click on the picture.	Kloonimise allikas puudub: tehke pildil Ctrl+klõps.
+	Opacity follows pressure	Läbipaistmatus järgib survet
+	Paint on monitor	Maali monitoril
+	Paint this frame only	Maali ainult sellel kaadril
+	Sample earlier strokes	Võta proov ka varasematest tõmmetest
+	Show source under the pointer	Näita allikat kursori all
+	Size follows pressure	Suurus järgib survet
+	Source frame offset	Allika kaadrinihe
+	Source rotation	Allika pööre
+	Source scale	Allika mastaap
+	Spacing	Vahekaugus
+	Stroke {n}: {tool}	Tõmme {n}: {tool}
+	Strokes	Tõmbed
+	The source is outside the picture: nothing is painted here.	Allikas on pildist väljas: siia ei maalita midagi.
+	Tool	Tööriist
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRIPTSIOON
 	GENERATING	GENEREERIMINE
@@ -7077,6 +7099,33 @@ export.summary	Low	madal
 	Remove the camera profile {name}?	Kas eemaldada kaameraprofiil {name}?
 	Some values were not applied:	Mõnda väärtust ei rakendatud:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamera mälukaardid. CFA4 ei salvesta siin midagi.
+	Build Explainer Video	Loo selgitav video
+	Update Explainer Video	Uuenda selgitavat videot
+	Explainer Build	Selgitava video loomine
+	Explainer Update	Selgitava video uuendamine
+	Explainer Script	Selgitava video stsenaarium
+	Update	Uuenda
+	Build	Loo
+	Explainer video scenes: {count}	Selgitava video stseene: {count}
+	Caption styles	Subtiitrite stiilid
+	Line spacing	Reavahe
+	Margin	Äär
+	Outline	Kontuur
+	Database setup	Andmebaasi seadistamine
+	Don't ask again	Ära enam küsi
+	Install and set up	Paigalda ja seadista
+	Not now	Mitte praegu
+	Set up	Seadista
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Ülesannete järjekord ja tehisintellekti funktsioonid vajavad PostgreSQL-i andmebaasi, mis pole sellesse arvutisse paigaldatud. Monteerimine, taasesitus ja salvestamine töötavad ka ilma selleta.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Ülesannete järjekord ja tehisintellekti funktsioonid vajavad CFA4 andmebaasiklastrit, mis pole sinu jaoks veel seadistatud. Monteerimine, taasesitus ja salvestamine töötavad ka ilma selleta.
+	These commands run as administrator, only after you approve this plan and enter your password:	Need käsud käivitatakse administraatorina, alles pärast seda, kui oled selle plaani heaks kiitnud ja sisestanud parooli:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Paigaldatud on versioonist 18 vanem PostgreSQL. CFA4 ei muuda ega uuenda seda, mistõttu ülesannete järjekord ja tehisintellekti funktsioonid jäävad välja lülitatuks. Monteerimist see ei mõjuta.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Seda subtiitrite rada muutis keegi teine pärast selle laadimist. Teie muudatust ei rakendatud.
+	Camera control is not available in this package.	Kaamera juhtimine pole selles paketis saadaval.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Stuudiot {name} ei õnnestunud laadida: {error}
+	Audio Input	Heli sisend
+	Audio Output	Heli väljund
 	Use for AI tasks	Kasuta AI-ülesanneteks
 	This card drives the display, so a large AI task can make it stutter.	See kaart juhib ekraani, seega võib suur AI-ülesanne põhjustada pildi hakkimist.
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ei suuda kindlaks teha, kas see kaart juhib ekraani, seega koheldakse seda nii, nagu juhiks.

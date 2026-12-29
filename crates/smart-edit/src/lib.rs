@@ -20,6 +20,8 @@
 //!   copied, re-encoded at a cut boundary or rendered.
 //! - [`copy_planner`] (WP-03): the Smart Cut planner, the plan for cutting one source range out of
 //!   one stream, without writing a file.
+//! - [`render_slices`] (KDN-14, S1): the cut of a plan into runs of whole segments for parallel and
+//!   network render; a pure function, no file or process.
 //! - [`edit_decision`] and [`smart_render`] (WP-05): the timeline as the planner sees it, and the
 //!   Smart Render planner, the plan of a whole timeline: copied runs, re-encoded boundaries and
 //!   rendered ranges.
@@ -36,6 +38,7 @@ pub mod hevc_index;
 pub mod media_index;
 pub mod mpeg2_index;
 pub mod plan;
+pub mod render_slices;
 pub mod smart_render;
 pub mod timestamp;
 
@@ -51,5 +54,7 @@ mod copy_planner_tests;
 mod hevc_index_tests;
 #[cfg(test)]
 mod index_tests;
+#[cfg(test)]
+mod render_slices_tests;
 #[cfg(test)]
 mod smart_render_tests;

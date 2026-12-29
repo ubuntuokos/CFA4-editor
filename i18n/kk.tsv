@@ -6445,77 +6445,75 @@ export.summary	Low	төмен
 	Spectrogram	Спектрограмма
 	No audio to show	Көрсетілетін дыбыс жоқ
 	Sequence mix	Секвенция миксі
-	Create project	Create project
+	Create project	Жоба жасау
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Жобаны мақұлдау
+	Cancel execution	Орындаудан бас тарту
+	Kill Switch	Апаттық тоқтату
+	No creative project yet.	Әзірге шығармашылық жоба жоқ.
+	Project id	Жоба ID-і
+	Project id and title are required.	Жоба ID-і мен атауы қажет.
+	Waiting for approval	Мақұлдау күтілуде
+	Waiting for approval: {ids}	Мақұлдау күтілуде: {ids}
+	Active step: {id}	Белсенді қадам: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · орындау ортасы {runtime}
+	Manual	Қолмен
+	Hybrid	Гибридті
+	Proposal	Ұсыныс
+	No canvas yet.	Әзірге кенеп жоқ.
+	New payload	Жаңа мазмұн
+	Preview impact	Әсерді қарау
+	Apply to selected object	Таңдалған нысанға қолдану
+	Restore version	Нұсқаны қалпына келтіру
+	Impact preview	Әсерді алдын ала қарау
+	Impact: {n} objects	Әсер: {n} нысан
+	{n} canvas objects	Кенеп нысандары: {n}
+	No skills yet.	Әзірге дағдылар жоқ.
+	Skill id	Дағды ID-і
+	Skill name	Дағды атауы
+	Import skill	Дағдыны импорттау
+	Review selected	Таңдалғанды тексеру
+	Make available	Қолжетімді ету
+	Skill id and name are required.	Дағды ID-і мен атауы қажет.
+	{n} skill versions, {blocked} blocked	Дағды нұсқалары: {n}, бұғатталған: {blocked}
+	Model recommendation	Модель ұсынысы
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 модельдерді таратпайды. Әр жүктеуді өзіңіз бастайсыз. Модель лицензиясын қабылдау-қабылдамауды тек өзіңіз шешесіз. Қолмен монтаждау модельсіз де жалғасады.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Функция: {function}. Жабдық: {hardware}. Көзі: {source}. Лицензия: {license}.
+	Create Creative Project	Шығармашылық жоба жасау
+	List Creative Projects	Шығармашылық жобалар тізімі
+	Load Creative Project	Шығармашылық жобаны жүктеу
+	Creative Project State	Шығармашылық жоба күйі
+	Change Creative Project State	Шығармашылық жоба күйін өзгерту
+	Approve Creative Project	Шығармашылық жобаны мақұлдау
+	Creative Project Snapshot	Шығармашылық жоба көшірмесі
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Шығармашылық жұмыс барысының күйі
+	Start Creative Execution	Шығармашылық орындауды бастау
+	Pause Creative Execution	Шығармашылық орындауды кідірту
+	Resume Creative Execution	Шығармашылық орындауды жалғастыру
+	Cancel Creative Execution	Шығармашылық орындаудан бас тарту
+	Start Creative Step	Шығармашылық қадамды бастау
+	Complete Creative Step	Шығармашылық қадамды аяқтау
+	Creative Kill Switch	Шығармашылық апаттық тоқтату
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Шығармашылық ұсыныстар тізімі
+	Approve Creative Proposal	Шығармашылық ұсынысты мақұлдау
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Шығармашылық дағдыны тексеру
+	Make Creative Skill Available	Шығармашылық дағдыны қолжетімді ету
+	Run Creative Skill	Шығармашылық дағдыны іске қосу
+	List Creative Skills	Шығармашылық дағдылар тізімі
+	Creative Canvas State	Шығармашылық кенеп күйі
+	Insert Canvas Object	Кенепке нысан кірістіру
+	Link Canvas Objects	Кенеп нысандарын байланыстыру
+	Preview Canvas Impact	Кенепке әсерді алдын ала қарау
+	Apply Canvas Change	Кенеп өзгерісін қолдану
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Кенеп өзгерісін болдырмау
+	Restore Canvas Version	Кенеп нұсқасын қалпына келтіру
+	Recommend Creative Model	Шығармашылық модель ұсыну
 	AI	ЖИ
 	Kind	Түрі
 	Object	Нысан
@@ -6652,6 +6650,30 @@ export.summary	Low	төмен
 	The driver catalog could not be read.	Драйверлер каталогын оқу мүмкін болмады.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 мәнін көрсетеді және жарамды MainSoundConfiguration береді (RDD 52, 8.6-бөлім, ST 429-16)
 	Cloner…	Клондаушы…
+	Aligned	Тураланған
+	Clear All Strokes	Барлық жағындыларды өшіру
+	Clone source: {x}, {y}	Клондау көзі: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Клондау көзін орнату үшін суретті Ctrl+шертіңіз.
+	Delete Stroke	Жағындыны жою
+	Erase	Өшіргіш
+	Flow	Ағын
+	Hardness	Қаттылық
+	Mirror source	Көзді айналап шағылдыру
+	No clone source: Ctrl+click on the picture.	Клондау көзі жоқ: суретті Ctrl+шертіңіз.
+	Opacity follows pressure	Мөлдір еместік қысымға сәйкес
+	Paint on monitor	Мониторда сурет салу
+	Paint this frame only	Тек осы кадрда салу
+	Sample earlier strokes	Алдыңғы жағындылардан да үлгі алу
+	Show source under the pointer	Көзді меңзер астында көрсету
+	Size follows pressure	Өлшем қысымға сәйкес
+	Source frame offset	Көз кадрының ығысуы
+	Source rotation	Көзді бұру
+	Source scale	Көз масштабы
+	Spacing	Аралық
+	Stroke {n}: {tool}	{n}-жағынды: {tool}
+	Strokes	Жағындылар
+	The source is outside the picture: nothing is painted here.	Көз суреттен тыс: мұнда ештеңе салынбайды.
+	Tool	Құрал
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ
@@ -7077,6 +7099,33 @@ export.summary	Low	төмен
 	Remove the camera profile {name}?	{name} камера профилін жою керек пе?
 	Some values were not applied:	Кейбір мәндер қолданылмады:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.
+	Build Explainer Video	Түсіндірме бейне жасау
+	Update Explainer Video	Түсіндірме бейнені жаңарту
+	Explainer Build	Түсіндірме бейне жасау
+	Explainer Update	Түсіндірме бейнені жаңарту
+	Explainer Script	Түсіндірме бейне сценарийі
+	Update	Жаңарту
+	Build	Жасау
+	Explainer video scenes: {count}	Түсіндірме бейне көріністері: {count}
+	Caption styles	Субтитр мәнерлері
+	Line spacing	Жол аралығы
+	Margin	Шет
+	Outline	Контур
+	Database setup	Дерекқорды орнату
+	Don't ask again	Қайта сұрамау
+	Install and set up	Орнату және баптау
+	Not now	Қазір емес
+	Set up	Баптау
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Тапсырмалар кезегі мен жасанды интеллект функцияларына PostgreSQL дерекқоры қажет, ол бұл компьютерде орнатылмаған. Монтаждау, ойнату және сақтау онсыз да жұмыс істейді.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Тапсырмалар кезегі мен жасанды интеллект функцияларына CFA4 дерекқор кластері қажет, ол сіз үшін әлі бапталмаған. Монтаждау, ойнату және сақтау онсыз да жұмыс істейді.
+	These commands run as administrator, only after you approve this plan and enter your password:	Бұл пәрмендер әкімші ретінде орындалады, тек осы жоспарды бекітіп, құпиясөзді енгізгеннен кейін ғана:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18-ден ескі PostgreSQL орнатылған. CFA4 оны өзгертпейді және жаңартпайды, сондықтан тапсырмалар кезегі мен жасанды интеллект функциялары өшірулі қалады. Монтаждауға әсер етпейді.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Бұл субтитр жолағын сіз жүктегеннен кейін басқа адам өзгертті. Сіздің өзгерісіңіз қолданылмады.
+	Camera control is not available in this package.	Бұл дестеде камераны басқару қолжетімсіз.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	{name} студиясын жүктеу мүмкін болмады: {error}
+	Audio Input	Аудио кіріс
+	Audio Output	Аудио шығыс
 	Use for AI tasks	AI тапсырмаларына пайдалану
 	This card drives the display, so a large AI task can make it stutter.	Бұл карта экранды басқарады, сондықтан үлкен AI тапсырмасы кескіннің кідіруіне әкелуі мүмкін.
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 бұл картаның экранды басқаратынын анықтай алмайды, сондықтан оны басқарады деп есептейді.

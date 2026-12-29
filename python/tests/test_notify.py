@@ -112,21 +112,21 @@ def test_queued_export_counts_from_its_start_and_its_job_stays_quiet(app: Any) -
 def test_new_decisions_once_and_a_missing_command_leaves_the_others(app: Any) -> None:
     rig = Rig()
     rig.engine.missing = {"tasks.list"}
-    rig.engine.replies["external.approval.list"] = {"pending": [{"requestId": "r1"}]}
+    rig.engine.replies["external.approval.list"] = {"pending": [{"request_id": "r1", "provider_name": "Example", "host": "example.org"}]}
     rig.at(0)
     rig.at(5)
-    assert rig.sent == [("cfa4-request-r1", "CFA4", "Needs your decision")]
+    assert rig.sent == [("cfa4-external.r1", "External request: Example", "Needs your decision")]
     rig.engine.missing = set()
     rig.engine.replies["tasks.list"] = [{"id": "t1", "label": "Night render", "state": "scheduled", "needsDecision": True}]
     rig.at(10)
     rig.at(15)
-    assert rig.sent[1:] == [("cfa4-task-t1", "Night render", "Needs your decision")]
+    assert rig.sent[1:] == [("cfa4-task.t1", "Night render", "Needs your decision")]
 
 
 def test_a_decision_seen_while_active_is_not_repeated(app: Any) -> None:
     rig = Rig()
     rig.active = True
-    rig.engine.replies["external.approval.list"] = {"pending": [{"requestId": "r1"}]}
+    rig.engine.replies["external.approval.list"] = {"pending": [{"request_id": "r1", "provider_name": "Example", "host": "example.org"}]}
     rig.at(0)
     rig.active = False
     rig.at(5)

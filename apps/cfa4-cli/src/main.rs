@@ -328,6 +328,8 @@ impl Backend {
     }
 
     async fn exec(&mut self, id: &str, mut params: Value) -> Result<Value, String> {
+        // F3.4 (AC-16): the CLI must say which caption revision it edits (`"expectedRevision": "any"` overwrites knowingly)
+        cfa4_engine::caption_revision::require_expected(id, &params).map_err(|e| e.to_string())?;
         match self {
             // this process exits after the command, so a background export would never be written:
             // long commands wait unless the caller says otherwise (#2342)

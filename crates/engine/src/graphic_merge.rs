@@ -28,6 +28,7 @@ use serde_json::{Map, Value, json};
 use crate::commands::{CommandSpec, always, bad, has_seq, str_p, u64_p};
 use crate::graphic_templates::{find_template, register_fonts};
 use crate::graphics::{graphic_source, place_video_clip, target_clip, to_param};
+use crate::layer_ids::free_uid;
 use crate::{EngineError, Result, Session};
 
 /// Most layers and keyframes one proposal may carry.
@@ -122,6 +123,14 @@ pub(crate) fn baseline_of(effects: &[EffectInstance]) -> Vec<LayerBaseline> {
     effects.iter().filter(|e| graphic::is_layer(e) && layer_uid(e) != 0).map(|e| layer_baseline(e, layer_uid(e))).collect()
 }
 
+/// Take the current value of `unit` of `e` as the generated one (a generator that writes a
+/// property after the clip was made).
+pub(crate) fn rebaseline(base: &mut [LayerBaseline], e: &EffectInstance, unit: &str) {
+    if let Some(b) = base.iter_mut().find(|b| b.uid == layer_uid(e)) {
+        b.units.insert(unit.to_string(), fingerprint(e, unit));
+    }
+}
+
 /// Whether `unit` of `e` was changed since it was generated.
 pub(crate) fn is_manual(base: &LayerBaseline, e: &EffectInstance, unit: &str) -> bool {
     base.units.get(unit).is_some_and(|f| *f != fingerprint(e, unit))
@@ -198,17 +207,11 @@ fn merge(effects: &[EffectInstance], baseline: &[LayerBaseline], proposed: Vec<P
     // the clip ids of the new content's layers: known ones keep theirs, new ones must be free
     let by_source: BTreeMap<u64, u64> = baseline.iter().map(|b| (b.source, b.uid)).collect();
     let mut used: BTreeSet<u64> = effects.iter().filter(|e| graphic::is_layer(e)).map(layer_uid).chain(baseline.iter().map(|b| b.uid)).collect();
-    let mut next = used.iter().next_back().copied().unwrap_or(0).saturating_add(1);
     for p in &proposed {
         let uid = match by_source.get(&p.source) {
             Some(u) => *u,
             None if p.source != 0 && !used.contains(&p.source) => p.source,
-            None => {
-                while used.contains(&next) {
-                    next = next.saturating_add(1);
-                }
-                next
-            }
+            None => free_uid(&used),
         };
         used.insert(uid);
         out.uids.insert(p.source, uid);
@@ -459,7 +462,7 @@ fn proposal(s: &Session, cmd: &str, p: &Value, baseline: &[LayerBaseline], effec
         return Err(bad(cmd, format!("more than {MAX_LAYERS} layers")));
     }
     let center = Vec2::new(f64::from(frame.0) / 2.0, f64::from(frame.1) / 2.0);
-    let mut fresh = baseline.iter().map(|b| b.source.max(b.uid)).chain(effects.iter().map(layer_uid)).max().unwrap_or(0);
+    let mut taken: BTreeSet<u64> = baseline.iter().flat_map(|b| [b.source, b.uid]).chain(effects.iter().map(layer_uid)).filter(|&id| id != 0).collect();
     let mut seen = BTreeSet::new();
     let mut out = Vec::with_capacity(list.len());
     for l in list {
@@ -520,8 +523,9 @@ fn proposal(s: &Session, cmd: &str, p: &Value, baseline: &[LayerBaseline], effec
         let source = match known {
             Some(b) => b.source,
             None => {
-                fresh = fresh.saturating_add(1);
-                fresh
+                let id = free_uid(&taken);
+                taken.insert(id);
+                id
             }
         };
         out.push(Proposed { source, layer, states: Some(states) });

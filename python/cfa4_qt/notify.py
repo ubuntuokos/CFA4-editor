@@ -20,7 +20,7 @@ from PySide6.QtCore import QObject, QTimer
 from PySide6.QtWidgets import QApplication, QWidget
 
 from .i18n import tr
-from .panels.tasks import WAITING, export_rows, job_rows, task_rows
+from .panels.tasks import WAITING, approval_rows, export_rows, job_rows, missed_rows, task_rows
 
 PREF = "general.desktopNotifications"
 LONG_S = 30.0
@@ -162,20 +162,15 @@ class WorkNotifier(QObject):
                 self.announce(key, row["name"], tr(outcome))
 
     def on_tasks(self, rows: list[dict[str, Any]]) -> None:
-        waiting = {f"task-{r['id']}": r["name"] for r in rows if r["state"] == "decide"}
-        self._decisions("task-", waiting)
+        self._decisions("task.", missed_rows(rows))
 
     def on_requests(self, result: Any) -> None:
-        pending = result.get("pending") if isinstance(result, dict) else None
-        waiting = {
-            f"request-{p['requestId']}": "CFA4"
-            for p in (pending if isinstance(pending, list) else [])
-            if isinstance(p, dict) and isinstance(p.get("requestId"), str)
-        }
-        self._decisions("request-", waiting)
+        self._decisions("external.", approval_rows(result))
 
-    def _decisions(self, prefix: str, waiting: dict[str, str]) -> None:
-        """Announce the decisions of one source that are new; drop the ones no longer waiting."""
+    def _decisions(self, prefix: str, rows: list[dict[str, Any]]) -> None:
+        """Announce the decisions of one source that are new; drop the ones no longer waiting. The
+        rows are the Task Manager's, so both read the engine's replies the same way."""
+        waiting = {r["id"]: r["name"] for r in rows}
         new = [k for k in waiting if k not in self.decisions]
         self.decisions = {k for k in self.decisions if not k.startswith(prefix)} | set(waiting)
         for key in new:

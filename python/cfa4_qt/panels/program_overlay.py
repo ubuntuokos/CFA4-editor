@@ -43,6 +43,7 @@ from PySide6.QtWidgets import QWidget
 from .. import theme
 from .guides import SNAP_COLOR, snap_move
 from .program_graphics import DRAW_TOOLS, GraphicsTools
+from .program_paint import PaintTool
 from ..design import content_panels as CP
 
 MASK_COLOR = QColor(CP.MASK_BLUE)
@@ -257,6 +258,9 @@ class ProgramOverlay(QObject):
     text_selection_changed = Signal()  # the Type tool's caret or selected characters moved
     spot_picked = Signal(dict)  # a review note's place: {"point" | "rect", "start"}
     spot_cancelled = Signal()  # picking was let go with Esc
+    paint_finished = Signal()  # the paint mode was let go
+    paint_source_changed = Signal()  # a clone source was picked
+    paint_message = Signal(str)  # something to tell about painting
 
     def __init__(self, view: QWidget, engine: Any, send: Callable[[str, dict[str, Any]], None]) -> None:
         super().__init__(view)
@@ -282,6 +286,7 @@ class ProgramOverlay(QObject):
         self._busy = False
         self._again = False
         self.graphics = GraphicsTools(self)  # the Selection / shape / pen tools on graphic layers
+        self.brush = PaintTool(self)  # painting with the Paint effect
         # review notes (OF-4): picking a spot, the drag doing it, and the spots to draw
         self.spot_armed = False
         self.spot_drag: list[QPointF] | None = None
@@ -299,6 +304,8 @@ class ProgramOverlay(QObject):
         params: dict[str, Any] = {}
         if self.pen is not None:
             params["clip"] = self.pen["clip"]
+        elif self.brush.target is not None:
+            params["clip"] = self.brush.target[0]
         if self.round_radius:
             params["roundRadius"] = self.round_radius
         self.engine.execute("program.overlay", params, on_reply=self._on_reply, on_error=lambda _m: self._on_reply(None, None))
@@ -494,6 +501,8 @@ class ProgramOverlay(QObject):
     def set_tool(self, tool: str) -> None:
         """The Tools panel picked ``tool``: the shape and pen tools draw graphic layers instead of
         editing the transform box and masks."""
+        if tool != "selection":
+            self.brush.stop()
         self.enabled = tool not in DRAW_TOOLS
         self.graphics.set_tool(tool)
         if not self.enabled:
@@ -503,11 +512,13 @@ class ProgramOverlay(QObject):
     def paint(self, p: QPainter) -> None:
         p.save()
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        if self.pen is None:
+        if self.pen is None and not self.brush.active:
             self.graphics.paint(p)
         self._paint_spots(p)
         if self.pen is not None:
             self._paint_pen(p)
+        elif self.brush.active:
+            self.brush.paint(p)
         else:
             pl = self.placement()
             if pl is not None:
@@ -660,7 +671,15 @@ class ProgramOverlay(QObject):
             p.drawRect(QRectF(s.x() - 3.5, s.y() - 3.5, 7, 7))
 
     # ----- pen -----
+    def start_paint(self, clip: int, effect: int) -> None:
+        """Paint with the Paint effect ``effect`` of ``clip`` on the picture."""
+        self.stop_pen()
+        self.drag = None
+        self.brush.start(clip, effect)
+        self.refresh()
+
     def start_pen(self, clip: int, effect: int) -> None:
+        self.brush.stop()
         self.pen = {"clip": clip, "effect": effect, "points": [], "toFrame": None}
         self.view.setCursor(Qt.CursorShape.CrossCursor)
         self.refresh()
@@ -744,6 +763,7 @@ class ProgramOverlay(QObject):
         self.spot_drag = None
         if on:
             self.stop_pen()
+            self.brush.stop()
             self.drag = None
             self.view.setCursor(Qt.CursorShape.CrossCursor)
         else:
@@ -857,6 +877,8 @@ class ProgramOverlay(QObject):
             return True
         if self.eyedropper is not None:
             return self._eyedropper_press(e)
+        if self.brush.active:
+            return self.brush.press(e)
         if self.pen is not None:
             return self._pen_press(e)
         if e.button() != Qt.MouseButton.LeftButton:
@@ -969,6 +991,8 @@ class ProgramOverlay(QObject):
         if self.eyedropper is not None:
             self.view.setCursor(Qt.CursorShape.CrossCursor)
             return True
+        if self.brush.active:
+            return self.brush.move(e)
         if self.pen is not None:
             self._pen_move(e)
             return True
@@ -1039,6 +1063,8 @@ class ProgramOverlay(QObject):
     def release(self, e: QMouseEvent) -> bool:
         if self.spot_armed:
             return self._spot_release(e)
+        if self.brush.active:
+            return self.brush.release(e)
         if self.pen is not None:
             self.drag = None
             return True
@@ -1073,7 +1099,7 @@ class ProgramOverlay(QObject):
 
     def double_click(self, e: QMouseEvent) -> bool:
         """Double-clicking a clip's picture selects it and its Motion (its box comes up)."""
-        if self.spot_armed:
+        if self.spot_armed or self.brush.active:
             return True
         if self.pen is not None or not self.enabled or e.button() != Qt.MouseButton.LeftButton:
             return self.pen is not None
@@ -1101,6 +1127,8 @@ class ProgramOverlay(QObject):
             return k == Qt.Key.Key_Escape
         if self.eyedropper is not None:
             return k == Qt.Key.Key_Escape
+        if self.brush.claims_key(e):
+            return True
         if self.graphics.claims_key(e):
             return True
         if self.pen is not None:
@@ -1121,6 +1149,8 @@ class ProgramOverlay(QObject):
             self.view.update()
 
     def key(self, e: QKeyEvent) -> bool:
+        if self.brush.key(e):
+            return True
         if e.key() == Qt.Key.Key_Control:
             self.modifiers_changed(e.modifiers())
         if self.spot_armed and e.key() == Qt.Key.Key_Escape:

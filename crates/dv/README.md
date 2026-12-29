@@ -10,7 +10,7 @@ the engine as 4:2:2, and the stream info's aspect, sampling and colour come from
 frame (`cfa4_codecs::video::dv_stream_info`). DVCPRO 50 and DVCPRO HD are DV-3 (`pro.rs`). DV-4
 adds the audio (`decode_audio`): raw `.dv` files and type-1 AVI files (`iavs`, video and the
 sound inside its DIF frames) play it. DV-5a adds the encoder (`encode.rs`, 25 Mbit/s formats), DV-5d
-DVCPRO 50 and DV-5e DVCPRO HD encoding.
+DVCPRO 50, DV-5e DVCPRO HD encoding, DV-5f the sound of DVCPRO 50 and HD.
 
 ## Sources and licence
 
@@ -97,8 +97,13 @@ type-1 and type-2 DV AVI files.
 channels, 16x8 macroblocks whose slots 1 and 3 are unused blocks) and 100 Mbit/s DVCPRO HD
 (DV-5e, 4:2:2, always 16:9; `hd` picks 1080i, 1280x1080 at `System::Lines525` or 1440x1080 at
 `System::Lines625` in four channels, or 720p, 960x720 at either system in two). DVCPRO 50 and HD
-frames carry silence and no AAUX pack yet (DVCPRO HD sound is DV-5f). `encode(&EncoderInput { y, cb, cr, audio,
-timecode })` takes planes in the format's chroma (`EncoderConfig::chroma`) and returns one DIF
+frames carry sound since DV-5f: DIF channel `c` holds the channel pair `c` (`audio` is the first
+pair, `more_audio` the rest: one more for DVCPRO 50, up to three for HD 1080i; ffmpeg reads two
+pairs), the AAUX stream type says 2 (DVCPRO 50) or 3 (HD), `decode_audio` returns 4 (or 8)
+channels. DVCPRO HD 720p keeps silent audio blocks (`EncoderConfig::has_audio`): its sample count
+per frame cannot be settled without SMPTE 370M (ffmpeg writes 1920 / 1600 samples to every 50 /
+59.94 Hz frame, which would play the sound at double speed). `encode(&EncoderInput { y, cb, cr, audio,
+more_audio, timecode })` takes planes in the format's chroma (`EncoderConfig::chroma`) and returns one DIF
 frame of `frame_size()` bytes.
 
 - Blocks: 8-8 DCT, or 2-4-8 when the lines of a field differ much less from each other than

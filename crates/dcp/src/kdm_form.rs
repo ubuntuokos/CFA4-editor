@@ -66,8 +66,20 @@ pub struct KdmInfo {
     pub content_authenticator: Option<String>,
     /// The `ForensicMarkFlag` URIs, in file order.
     pub forensic_flags: Vec<String>,
+    /// The `TypedKeyId` entries of the `KeyIdList`: key type, its `scope` attribute and key id text.
+    pub typed_keys: Vec<TypedKey>,
+    /// The `DigestMethod` `Algorithm` of every `EncryptedKey` (`None` when it has none).
+    pub digest_methods: Vec<Option<String>>,
     /// `TKR`: the KDM names `x-TKR` as the issuer language (ISDCF Doc 8, informative).
     pub theater_key_retrieval: bool,
+}
+
+/// One `TypedKeyId` of the KDM's `KeyIdList` (ST 430-1 6.3.9).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TypedKey {
+    pub key_type: String,
+    pub scope: Option<String>,
+    pub key_id: Option<Uuid>,
 }
 
 /// Why a KDM could not be read.
@@ -126,6 +138,26 @@ pub fn read_kdm_info(xml: &str) -> Result<KdmInfo, KdmFormError> {
     let forensic_flags = child(ext, "ForensicMarkFlagList")
         .map(|l| l.children().filter(|c| c.is_element() && c.tag_name().name() == "ForensicMarkFlag").filter_map(text).collect())
         .unwrap_or_default();
+    let typed_keys = child(ext, "KeyIdList")
+        .map(|l| {
+            l.children()
+                .filter(|c| c.is_element() && c.tag_name().name() == "TypedKeyId")
+                .map(|t| {
+                    let kt = child(t, "KeyType");
+                    TypedKey {
+                        key_type: kt.and_then(text).unwrap_or_default(),
+                        scope: kt.and_then(|k| k.attribute("scope")).map(str::to_string),
+                        key_id: child(t, "KeyId").and_then(text).and_then(|t| Uuid::parse_lenient(&t)),
+                    }
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let digest_methods = root
+        .descendants()
+        .filter(|n| n.is_element() && n.tag_name().name() == "EncryptedKey")
+        .map(|k| k.descendants().find(|n| n.is_element() && n.tag_name().name() == "DigestMethod").and_then(|d| d.attribute("Algorithm")).map(str::to_string))
+        .collect();
     let form = classify(&devices, content_authenticator.is_some())?;
     let theater_key_retrieval = public.descendants().any(|n| n.is_element() && n.tag_name().name() == "Issuer" && n.attribute("language") == Some("x-TKR"));
     Ok(KdmInfo {
@@ -138,6 +170,8 @@ pub fn read_kdm_info(xml: &str) -> Result<KdmInfo, KdmFormError> {
         devices,
         content_authenticator,
         forensic_flags,
+        typed_keys,
+        digest_methods,
         theater_key_retrieval,
     })
 }

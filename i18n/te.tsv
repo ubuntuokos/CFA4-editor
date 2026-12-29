@@ -6389,77 +6389,75 @@ export.summary	Low	తక్కువ
 	Spectrogram	స్పెక్ట్రోగ్రామ్
 	No audio to show	చూపించడానికి ఆడియో లేదు
 	Sequence mix	సీక్వెన్స్ మిక్స్
-	Create project	Create project
+	Create project	ప్రాజెక్ట్‌ను సృష్టించు
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	ప్రాజెక్ట్‌ను ఆమోదించు
+	Cancel execution	అమలును రద్దు చేయి
+	Kill Switch	అత్యవసర నిలుపుదల
+	No creative project yet.	ఇంకా సృజనాత్మక ప్రాజెక్ట్ లేదు.
+	Project id	ప్రాజెక్ట్ ID
+	Project id and title are required.	ప్రాజెక్ట్ ID మరియు శీర్షిక అవసరం.
+	Waiting for approval	ఆమోదం కోసం వేచి ఉంది
+	Waiting for approval: {ids}	ఆమోదం కోసం వేచి ఉంది: {ids}
+	Active step: {id}	క్రియాశీల దశ: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · రన్‌టైమ్ {runtime}
+	Manual	మాన్యువల్
+	Hybrid	హైబ్రిడ్
+	Proposal	ప్రతిపాదన
+	No canvas yet.	ఇంకా కాన్వాస్ లేదు.
+	New payload	కొత్త కంటెంట్
+	Preview impact	ప్రభావాన్ని ప్రివ్యూ చేయి
+	Apply to selected object	ఎంచుకున్న వస్తువుకు వర్తింపజేయి
+	Restore version	వెర్షన్‌ను పునరుద్ధరించు
+	Impact preview	ప్రభావ ప్రివ్యూ
+	Impact: {n} objects	ప్రభావం: {n} వస్తువులు
+	{n} canvas objects	{n} కాన్వాస్ వస్తువులు
+	No skills yet.	ఇంకా నైపుణ్యాలు లేవు.
+	Skill id	నైపుణ్య ID
+	Skill name	నైపుణ్యం పేరు
+	Import skill	నైపుణ్యాన్ని దిగుమతి చేయి
+	Review selected	ఎంచుకున్నదాన్ని సమీక్షించు
+	Make available	అందుబాటులోకి తెచ్చు
+	Skill id and name are required.	నైపుణ్య ID మరియు పేరు అవసరం.
+	{n} skill versions, {blocked} blocked	{n} నైపుణ్య వెర్షన్లు, {blocked} నిరోధించబడ్డాయి
+	Model recommendation	మోడల్ సిఫార్సు
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 మోడళ్లను పంపిణీ చేయదు. ప్రతి డౌన్‌లోడ్‌ను మీరే ప్రారంభిస్తారు. మోడల్ లైసెన్స్‌ను అంగీకరించాలా లేదా అనేది మీరు మాత్రమే నిర్ణయిస్తారు. మోడల్ లేకుండా కూడా మాన్యువల్ ఎడిటింగ్ కొనసాగుతుంది.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	ఫంక్షన్: {function}. హార్డ్‌వేర్: {hardware}. మూలం: {source}. లైసెన్స్: {license}.
+	Create Creative Project	సృజనాత్మక ప్రాజెక్ట్‌ను సృష్టించు
+	List Creative Projects	సృజనాత్మక ప్రాజెక్ట్‌ల జాబితా
+	Load Creative Project	సృజనాత్మక ప్రాజెక్ట్‌ను లోడ్ చేయి
+	Creative Project State	సృజనాత్మక ప్రాజెక్ట్ స్థితి
+	Change Creative Project State	సృజనాత్మక ప్రాజెక్ట్ స్థితిని మార్చు
+	Approve Creative Project	సృజనాత్మక ప్రాజెక్ట్‌ను ఆమోదించు
+	Creative Project Snapshot	సృజనాత్మక ప్రాజెక్ట్ స్నాప్‌షాట్
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	సృజనాత్మక వర్క్‌ఫ్లో స్థితి
+	Start Creative Execution	సృజనాత్మక అమలును ప్రారంభించు
+	Pause Creative Execution	సృజనాత్మక అమలును పాజ్ చేయి
+	Resume Creative Execution	సృజనాత్మక అమలును కొనసాగించు
+	Cancel Creative Execution	సృజనాత్మక అమలును రద్దు చేయి
+	Start Creative Step	సృజనాత్మక దశను ప్రారంభించు
+	Complete Creative Step	సృజనాత్మక దశను పూర్తి చేయి
+	Creative Kill Switch	సృజనాత్మక అత్యవసర నిలుపుదల
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	సృజనాత్మక ప్రతిపాదనల జాబితా
+	Approve Creative Proposal	సృజనాత్మక ప్రతిపాదనను ఆమోదించు
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	సృజనాత్మక నైపుణ్యాన్ని సమీక్షించు
+	Make Creative Skill Available	సృజనాత్మక నైపుణ్యాన్ని అందుబాటులోకి తెచ్చు
+	Run Creative Skill	సృజనాత్మక నైపుణ్యాన్ని అమలు చేయి
+	List Creative Skills	సృజనాత్మక నైపుణ్యాల జాబితా
+	Creative Canvas State	సృజనాత్మక కాన్వాస్ స్థితి
+	Insert Canvas Object	కాన్వాస్ వస్తువును చొప్పించు
+	Link Canvas Objects	కాన్వాస్ వస్తువులను లింక్ చేయి
+	Preview Canvas Impact	కాన్వాస్ ప్రభావాన్ని ప్రివ్యూ చేయి
+	Apply Canvas Change	కాన్వాస్ మార్పును వర్తింపజేయి
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	కాన్వాస్ మార్పును రద్దు చేయి
+	Restore Canvas Version	కాన్వాస్ వెర్షన్‌ను పునరుద్ధరించు
+	Recommend Creative Model	సృజనాత్మక మోడల్‌ను సిఫార్సు చేయి
 	AI	కృత్రిమ మేధస్సు
 	Kind	రకం
 	Object	వస్తువు
@@ -6595,6 +6593,30 @@ export.summary	Low	తక్కువ
 	The driver catalog could not be read.	డ్రైవర్ కేటలాగ్‌ను చదవడం సాధ్యం కాలేదు.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1ను పేర్కొంటుంది మరియు చెల్లుబాటు అయ్యే MainSoundConfigurationను ఇస్తుంది (RDD 52, విభాగం 8.6, ST 429-16)
 	Cloner…	క్లోనర్…
+	Aligned	సమలేఖనం
+	Clear All Strokes	అన్ని స్ట్రోక్‌లను తొలగించు
+	Clone source: {x}, {y}	క్లోన్ మూలం: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	క్లోన్ మూలాన్ని సెట్ చేయడానికి చిత్రంపై Ctrl+క్లిక్ చేయండి.
+	Delete Stroke	స్ట్రోక్‌ను తొలగించు
+	Erase	చెరిపివేత
+	Flow	ప్రవాహం
+	Hardness	గట్టిదనం
+	Mirror source	మూలాన్ని ప్రతిబింబించు
+	No clone source: Ctrl+click on the picture.	క్లోన్ మూలం లేదు: చిత్రంపై Ctrl+క్లిక్ చేయండి.
+	Opacity follows pressure	అపారదర్శకత ఒత్తిడిని అనుసరిస్తుంది
+	Paint on monitor	మానిటర్‌పై పెయింట్ చేయి
+	Paint this frame only	ఈ ఫ్రేమ్‌పై మాత్రమే పెయింట్ చేయి
+	Sample earlier strokes	మునుపటి స్ట్రోక్‌ల నుండి కూడా నమూనా తీయి
+	Show source under the pointer	పాయింటర్ కింద మూలాన్ని చూపు
+	Size follows pressure	పరిమాణం ఒత్తిడిని అనుసరిస్తుంది
+	Source frame offset	మూల ఫ్రేమ్ ఆఫ్‌సెట్
+	Source rotation	మూల భ్రమణం
+	Source scale	మూల స్కేల్
+	Spacing	ఎడం
+	Stroke {n}: {tool}	స్ట్రోక్ {n}: {tool}
+	Strokes	స్ట్రోక్‌లు
+	The source is outside the picture: nothing is painted here.	మూలం చిత్రం వెలుపల ఉంది: ఇక్కడ ఏదీ పెయింట్ కాదు.
+	Tool	సాధనం
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	లిప్యంతరీకరణ
 	GENERATING	సృష్టిస్తోంది
@@ -7020,6 +7042,33 @@ export.summary	Low	తక్కువ
 	Remove the camera profile {name}?	కెమెరా ప్రొఫైల్ {name} తొలగించాలా?
 	Some values were not applied:	కొన్ని విలువలు వర్తించలేదు:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	సిస్టమ్ తెలిపే కెమెరాలు, క్యాప్చర్ కార్డులు మరియు కనెక్ట్ చేసిన కెమెరా కార్డులు. CFA4 ఇక్కడ ఏమీ రికార్డ్ చేయదు.
+	Build Explainer Video	వివరణ వీడియోను నిర్మించు
+	Update Explainer Video	వివరణ వీడియోను నవీకరించు
+	Explainer Build	వివరణ వీడియో నిర్మాణం
+	Explainer Update	వివరణ వీడియో నవీకరణ
+	Explainer Script	వివరణ వీడియో స్క్రిప్ట్
+	Update	నవీకరించు
+	Build	నిర్మించు
+	Explainer video scenes: {count}	వివరణ వీడియో సన్నివేశాలు: {count}
+	Caption styles	ఉపశీర్షిక శైలులు
+	Line spacing	పంక్తి అంతరం
+	Margin	మార్జిన్
+	Outline	రూపురేఖ
+	Database setup	డేటాబేస్ సెటప్
+	Don't ask again	మళ్లీ అడగవద్దు
+	Install and set up	ఇన్‌స్టాల్ చేసి సెటప్ చేయండి
+	Not now	ఇప్పుడు కాదు
+	Set up	సెటప్
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	టాస్క్ క్యూ మరియు AI ఫీచర్లకు PostgreSQL డేటాబేస్ అవసరం, అది ఈ కంప్యూటర్‌లో ఇన్‌స్టాల్ చేయబడలేదు. ఎడిటింగ్, ప్లేబ్యాక్ మరియు సేవ్ చేయడం అది లేకుండానే పనిచేస్తాయి.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	టాస్క్ క్యూ మరియు AI ఫీచర్లకు CFA4 డేటాబేస్ క్లస్టర్ అవసరం, అది ఇంకా మీ కోసం సెటప్ చేయబడలేదు. ఎడిటింగ్, ప్లేబ్యాక్ మరియు సేవ్ చేయడం అది లేకుండానే పనిచేస్తాయి.
+	These commands run as administrator, only after you approve this plan and enter your password:	ఈ ఆదేశాలు అడ్మినిస్ట్రేటర్‌గా నడుస్తాయి, మీరు ఈ ప్లాన్‌ను ఆమోదించి పాస్‌వర్డ్ ఇచ్చిన తర్వాత మాత్రమే:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18 కంటే పాత PostgreSQL ఇన్‌స్టాల్ చేయబడింది. CFA4 దానిని మార్చదు లేదా అప్‌గ్రేడ్ చేయదు, కాబట్టి టాస్క్ క్యూ మరియు AI ఫీచర్లు ఆఫ్‌లోనే ఉంటాయి. ఎడిటింగ్‌పై ప్రభావం ఉండదు.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	మీరు లోడ్ చేసిన తర్వాత ఈ క్యాప్షన్ ట్రాక్‌ను మరొకరు మార్చారు. మీ మార్పు వర్తించలేదు.
+	Camera control is not available in this package.	ఈ ప్యాకేజీలో కెమెరా నియంత్రణ అందుబాటులో లేదు.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	{name} స్టూడియోను లోడ్ చేయడం సాధ్యం కాలేదు: {error}
+	Audio Input	ఆడియో ఇన్పుట్
+	Audio Output	ఆడియో అవుట్పుట్
 	Use for AI tasks	AI పనులకు ఉపయోగించు
 	This card drives the display, so a large AI task can make it stutter.	ఈ కార్డ్ డిస్‌ప్లేను నడుపుతోంది, కాబట్టి పెద్ద AI పని వల్ల అది తడబడవచ్చు.
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	ఈ కార్డ్ డిస్‌ప్లేను నడుపుతోందో లేదో CFA4 తెలుసుకోలేదు, కాబట్టి నడుపుతున్నట్లుగానే పరిగణిస్తుంది.

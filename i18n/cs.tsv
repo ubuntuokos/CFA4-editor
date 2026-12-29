@@ -6443,77 +6443,75 @@ export.summary	Low	nízká
 	Spectrogram	Spektrogram
 	No audio to show	Žádný zvuk k zobrazení
 	Sequence mix	Mix sekvence
-	Create project	Create project
+	Create project	Vytvořit projekt
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Schválit projekt
+	Cancel execution	Zrušit provádění
+	Kill Switch	Nouzové zastavení
+	No creative project yet.	Zatím žádný kreativní projekt.
+	Project id	ID projektu
+	Project id and title are required.	ID a název projektu jsou povinné.
+	Waiting for approval	Čeká na schválení
+	Waiting for approval: {ids}	Čeká na schválení: {ids}
+	Active step: {id}	Aktivní krok: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · běhové prostředí {runtime}
+	Manual	Ruční
+	Hybrid	Hybridní
+	Proposal	Návrh
+	No canvas yet.	Zatím žádné plátno.
+	New payload	Nový obsah
+	Preview impact	Zobrazit náhled dopadu
+	Apply to selected object	Použít na vybraný objekt
+	Restore version	Obnovit verzi
+	Impact preview	Náhled dopadu
+	Impact: {n} objects	Dopad: {n} objektů
+	{n} canvas objects	Objekty na plátně: {n}
+	No skills yet.	Zatím žádné dovednosti.
+	Skill id	ID dovednosti
+	Skill name	Název dovednosti
+	Import skill	Importovat dovednost
+	Review selected	Zkontrolovat vybrané
+	Make available	Zpřístupnit
+	Skill id and name are required.	ID a název dovednosti jsou povinné.
+	{n} skill versions, {blocked} blocked	Verze dovedností: {n}, blokované: {blocked}
+	Model recommendation	Doporučení modelu
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 nedistribuuje modely. Každé stahování spouštíte sami. Jen vy rozhodujete, zda přijmete licenci modelu. Ruční střih funguje i bez modelu.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkce: {function}. Hardware: {hardware}. Zdroj: {source}. Licence: {license}.
+	Create Creative Project	Vytvořit kreativní projekt
+	List Creative Projects	Vypsat kreativní projekty
+	Load Creative Project	Načíst kreativní projekt
+	Creative Project State	Stav kreativního projektu
+	Change Creative Project State	Změnit stav kreativního projektu
+	Approve Creative Project	Schválit kreativní projekt
+	Creative Project Snapshot	Snímek kreativního projektu
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Stav kreativního pracovního postupu
+	Start Creative Execution	Spustit kreativní provádění
+	Pause Creative Execution	Pozastavit kreativní provádění
+	Resume Creative Execution	Pokračovat v kreativním provádění
+	Cancel Creative Execution	Zrušit kreativní provádění
+	Start Creative Step	Zahájit kreativní krok
+	Complete Creative Step	Dokončit kreativní krok
+	Creative Kill Switch	Kreativní nouzové zastavení
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Vypsat kreativní návrhy
+	Approve Creative Proposal	Schválit kreativní návrh
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Zkontrolovat kreativní dovednost
+	Make Creative Skill Available	Zpřístupnit kreativní dovednost
+	Run Creative Skill	Spustit kreativní dovednost
+	List Creative Skills	Vypsat kreativní dovednosti
+	Creative Canvas State	Stav kreativního plátna
+	Insert Canvas Object	Vložit objekt na plátno
+	Link Canvas Objects	Propojit objekty na plátně
+	Preview Canvas Impact	Zobrazit náhled dopadu na plátno
+	Apply Canvas Change	Použít změnu plátna
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Vrátit změnu plátna
+	Restore Canvas Version	Obnovit verzi plátna
+	Recommend Creative Model	Doporučit kreativní model
 	AI	Umělá inteligence
 	Kind	Druh
 	Object	Objekt
@@ -6650,6 +6648,30 @@ export.summary	Low	nízká
 	The driver catalog could not be read.	Katalog ovladačů se nepodařilo přečíst.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 a obsahuje platnou MainSoundConfiguration (RDD 52, oddíl 8.6, ST 429-16)
 	Cloner…	Klonovač…
+	Aligned	Zarovnáno
+	Clear All Strokes	Vymazat všechny tahy
+	Clone source: {x}, {y}	Zdroj klonování: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Kliknutím s Ctrl do obrazu nastavíte zdroj klonování.
+	Delete Stroke	Smazat tah
+	Erase	Mazání
+	Flow	Tok
+	Hardness	Tvrdost
+	Mirror source	Zrcadlit zdroj
+	No clone source: Ctrl+click on the picture.	Chybí zdroj klonování: klikněte do obrazu s Ctrl.
+	Opacity follows pressure	Krytí podle přítlaku
+	Paint on monitor	Malovat na monitoru
+	Paint this frame only	Malovat jen na tomto snímku
+	Sample earlier strokes	Vzorkovat i dřívější tahy
+	Show source under the pointer	Zobrazit zdroj pod ukazatelem
+	Size follows pressure	Velikost podle přítlaku
+	Source frame offset	Posun zdrojového snímku
+	Source rotation	Otočení zdroje
+	Source scale	Měřítko zdroje
+	Spacing	Rozestup
+	Stroke {n}: {tool}	Tah {n}: {tool}
+	Strokes	Tahy
+	The source is outside the picture: nothing is painted here.	Zdroj leží mimo obraz: zde se nic nenamaluje.
+	Tool	Nástroj
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	PŘEPIS
 	GENERATING	GENEROVÁNÍ
@@ -7075,6 +7097,33 @@ export.summary	Low	nízká
 	Remove the camera profile {name}?	Odebrat profil kamery {name}?
 	Some values were not applied:	Některé hodnoty nebyly použity:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery a záznamové karty hlášené systémem a připojené paměťové karty z kamer. CFA4 zde nic nenahrává.
+	Build Explainer Video	Vytvořit vysvětlující video
+	Update Explainer Video	Aktualizovat vysvětlující video
+	Explainer Build	Vytvoření vysvětlujícího videa
+	Explainer Update	Aktualizace vysvětlujícího videa
+	Explainer Script	Scénář vysvětlujícího videa
+	Update	Aktualizovat
+	Build	Vytvořit
+	Explainer video scenes: {count}	Scény vysvětlujícího videa: {count}
+	Caption styles	Styly titulků
+	Line spacing	Řádkování
+	Margin	Okraj
+	Outline	Obrys
+	Database setup	Nastavení databáze
+	Don't ask again	Příště se neptat
+	Install and set up	Nainstalovat a nastavit
+	Not now	Teď ne
+	Set up	Nastavit
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Fronta úloh a funkce AI potřebují databázi PostgreSQL, která na tomto počítači není nainstalována. Střih, přehrávání a ukládání fungují i bez ní.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Fronta úloh a funkce AI potřebují databázový cluster CFA4, který pro vás ještě není nastaven. Střih, přehrávání a ukládání fungují i bez něj.
+	These commands run as administrator, only after you approve this plan and enter your password:	Tyto příkazy se spustí jako správce, až poté, co tento plán schválíte a zadáte heslo:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Je nainstalován PostgreSQL starší než 18. CFA4 jej nemění ani neaktualizuje, proto fronta úloh a funkce AI zůstávají vypnuté. Střih tím není dotčen.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Tuto stopu titulků změnil někdo jiný poté, co jste ji načetli. Vaše změna nebyla použita.
+	Camera control is not available in this package.	Ovládání kamery není v tomto balíčku dostupné.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
+	Audio Input	Zvukový vstup
+	Audio Output	Zvukový výstup
 	Use for AI tasks	Používat pro úlohy AI
 	This card drives the display, so a large AI task can make it stutter.	Tato karta obsluhuje obrazovku, takže velká úloha AI může způsobit zasekávání obrazu.
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 nedokáže zjistit, zda tato karta obsluhuje obrazovku, proto s ní zachází, jako by ji obsluhovala.

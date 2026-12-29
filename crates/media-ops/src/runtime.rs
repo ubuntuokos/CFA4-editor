@@ -36,6 +36,11 @@ fn env_path(name: &str) -> Option<PathBuf> {
 }
 
 impl Runtime {
+    /// `true` when the FFmpeg directory is one of the system's, never CFA4's own (plan AC-12 d).
+    pub fn ffmpeg_is_system(&self) -> bool {
+        SYSTEM_BIN_DIRS.iter().any(|d| Path::new(d) == self.ffmpeg_bin)
+    }
+
     /// Find the parts. Order: an override variable (`CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`,
     /// `CFA4_MEDIA_OPS_PYTHON`), then next to the program (`../share/cfa4/ffmpeg-skill/<version>`,
     /// `../lib/cfa4/ffmpeg/bin`), then the developer install (`scripts/dev/install-ffmpeg-skill.sh`:
@@ -183,12 +188,7 @@ pub fn doctor(rt: &Runtime) -> Doctor {
 
     // ffmpeg: CFA4's own, never the system's
     let ffmpeg = rt.ffmpeg_bin.join("ffmpeg");
-    checks.push(check(
-        "ffmpeg.own",
-        !SYSTEM_BIN_DIRS.iter().any(|d| Path::new(d) == rt.ffmpeg_bin),
-        "ffmpeg_is_system",
-        format!("{} must not be a system directory", rt.ffmpeg_bin.display()),
-    ));
+    checks.push(check("ffmpeg.own", !rt.ffmpeg_is_system(), "ffmpeg_is_system", format!("{} must not be a system directory", rt.ffmpeg_bin.display())));
     checks.push(check("ffprobe.present", rt.ffmpeg_bin.join("ffprobe").is_file(), "ffprobe_missing", "ffprobe next to ffmpeg"));
     match run(&ffmpeg, &["-version"]) {
         Ok(text) => match parse_version(&text, "ffmpeg version") {
