@@ -273,7 +273,7 @@ impl ScalingList {
             while m < 6 {
                 let coef_num = if size == 0 { 16 } else { 64 };
                 if !r.read_flag()? {
-                    let delta = r.read_ue()? as usize * step;
+                    let delta = (r.read_ue()? as usize).saturating_mul(step);
                     ensure!(delta <= m, "scaling_list_pred_matrix_id_delta out of range");
                     if delta == 0 {
                         // default list
@@ -363,7 +363,7 @@ impl StRps {
     pub fn parse(r: &mut BitReader<'_>, idx: usize, sets: &[StRps], num_sets: usize) -> Result<StRps> {
         let inter = if idx != 0 { r.read_flag()? } else { false };
         if inter {
-            let delta_idx = if idx == num_sets { r.read_ue()? as usize + 1 } else { 1 };
+            let delta_idx = if idx == num_sets { (r.read_ue()? as usize).saturating_add(1) } else { 1 };
             ensure!(delta_idx <= idx, "delta_idx_minus1 out of range");
             let rf = &sets[idx - delta_idx];
             let sign = r.read_flag()?;
@@ -418,7 +418,7 @@ impl StRps {
         } else {
             let nneg = r.read_ue()? as usize;
             let npos = r.read_ue()? as usize;
-            ensure!(nneg <= 16 && npos <= 16 && nneg + npos <= 16, "too many pictures in RPS");
+            ensure!(nneg <= 16 && npos <= 16 && nneg.saturating_add(npos) <= 16, "too many pictures in RPS");
             let mut out = StRps::default();
             let mut poc = 0i32;
             for _ in 0..nneg {
@@ -740,10 +740,10 @@ impl Sps {
     pub fn crop_rect(&self) -> (u32, u32, u32, u32) {
         let (l, r, t, b) = self.conf_win;
         let (sw, sh) = (self.sub_width_c(), self.sub_height_c());
-        let x = (l * sw).min(self.width - 1);
-        let y = (t * sh).min(self.height - 1);
-        let w = self.width.saturating_sub(x + r * sw).max(1);
-        let h = self.height.saturating_sub(y + b * sh).max(1);
+        let x = l.saturating_mul(sw).min(self.width.saturating_sub(1));
+        let y = t.saturating_mul(sh).min(self.height.saturating_sub(1));
+        let w = self.width.saturating_sub(x.saturating_add(r.saturating_mul(sw))).max(1);
+        let h = self.height.saturating_sub(y.saturating_add(b.saturating_mul(sh))).max(1);
         (x, y, w, h)
     }
 
@@ -1179,5 +1179,106 @@ mod tests {
         let bad = bad_then_good(u64::from(u32::MAX));
         let mut r = BitReader::new(&bad);
         assert!(parse_sub_layer_ordering(&mut r, true, 1).is_err());
+    }
+
+    #[test]
+    fn pps_huge_ue_fields_are_errors_not_overflow() {
+        let m = u32::MAX;
+        Pps::parse(&pps_bits(0, 0)).unwrap();
+        assert!(Pps::parse(&pps_bits(m, 0)).is_err(), "num_ref_idx_default_active_minus1");
+        assert!(Pps::parse(&pps_bits(0, m)).is_err(), "num_tile_columns_minus1");
+    }
+
+    #[test]
+    fn sps_huge_ue_fields_are_errors_not_overflow() {
+        Sps::parse(&hostile_sps("", 0)).unwrap();
+        for f in ["bit_depth", "poc_lsb", "dpb", "min_cb", "ctb_diff", "min_tb", "tb_diff"] {
+            assert!(Sps::parse(&hostile_sps(f, 0)).is_err(), "{f}");
+        }
+    }
+
+    #[test]
+    fn crop_rect_survives_huge_conformance_window() {
+        let sps = Sps::parse(&hostile_sps("", u32::MAX)).unwrap();
+        let (_, _, w, h) = sps.crop_rect();
+        assert!(w >= 1 && h >= 1);
+    }
+
+    /// 64x64 4:2:0 SPS; `huge` replaces the `ue(v)` field named by the test, `conf` the window.
+    fn hostile_sps(huge: &str, conf: u32) -> Vec<u8> {
+        let m = u32::MAX;
+        let pick = |name: &str, ok: u32| if huge == name { m } else { ok };
+        let mut w = cfa4_bitstream::BitWriter::new();
+        w.write_bits(0, 4);
+        w.write_bits(0, 3);
+        w.write_bits(1, 1);
+        for _ in 0..2 {
+            w.write_bits(0, 32); // general profile / tier / constraint flags
+        }
+        w.write_bits(0, 24);
+        w.write_bits(93, 8); // level
+        w.write_ue(0); // sps id
+        w.write_ue(1); // 4:2:0
+        w.write_ue(64);
+        w.write_ue(64);
+        w.write_bit(conf != 0);
+        if conf != 0 {
+            for _ in 0..4 {
+                w.write_ue(conf);
+            }
+        }
+        w.write_ue(pick("bit_depth", 0));
+        w.write_ue(0);
+        w.write_ue(pick("poc_lsb", 4));
+        w.write_bit(true);
+        w.write_ue(pick("dpb", 4));
+        w.write_ue(0);
+        w.write_ue(0);
+        w.write_ue(pick("min_cb", 0));
+        w.write_ue(pick("ctb_diff", 1));
+        w.write_ue(pick("min_tb", 0));
+        w.write_ue(pick("tb_diff", 2));
+        w.write_ue(0);
+        w.write_ue(0);
+        w.write_bits(0, 3); // scaling list, amp, sao
+        w.write_bit(false); // pcm
+        w.write_ue(0); // num_short_term_ref_pic_sets
+        w.write_bits(0, 5); // long-term refs, tmvp, strong intra, vui, extensions
+        w.rbsp_trailing();
+        w.finish()
+    }
+
+    fn pps_bits(num_ref_idx: u32, tiles: u32) -> Vec<u8> {
+        let mut w = cfa4_bitstream::BitWriter::new();
+        w.write_ue(0); // pps id
+        w.write_ue(0); // sps id
+        w.write_bit(false); // dependent slices
+        w.write_bit(false); // output_flag_present
+        w.write_bits(0, 3);
+        w.write_bit(false); // sign data hiding
+        w.write_bit(false); // cabac_init_present
+        w.write_ue(num_ref_idx);
+        w.write_ue(num_ref_idx);
+        w.write_se(0); // init_qp
+        w.write_bit(false); // constrained intra
+        w.write_bit(false); // transform skip
+        w.write_bit(false); // cu_qp_delta
+        w.write_se(0);
+        w.write_se(0);
+        w.write_bit(false); // slice chroma qp offsets
+        w.write_bit(false); // weighted pred
+        w.write_bit(false); // weighted bipred
+        w.write_bit(false); // transquant bypass
+        w.write_bit(tiles != 0); // tiles_enabled
+        w.write_bit(false); // entropy sync
+        if tiles != 0 {
+            w.write_ue(tiles);
+            w.write_ue(tiles);
+        }
+        w.write_bits(0, 4); // lf across slices, deblocking control, scaling list, lists modification
+        w.write_ue(0); // log2_parallel_merge_level_minus2
+        w.write_bits(0, 2); // slice header extension, pps extension
+        w.rbsp_trailing();
+        w.finish()
     }
 }

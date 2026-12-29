@@ -475,7 +475,12 @@ impl Sps {
             None => (0, 0, self.width(), self.height()),
             Some((l, r, t, b)) => {
                 let (cx, cy) = self.crop_unit();
-                (l * cx, t * cy, self.width() - (l + r) * cx, self.height() - (t + b) * cy)
+                (
+                    l.saturating_mul(cx),
+                    t.saturating_mul(cy),
+                    self.width().saturating_sub(l.saturating_add(r).saturating_mul(cx)).max(1),
+                    self.height().saturating_sub(t.saturating_add(b).saturating_mul(cy)).max(1),
+                )
             }
         }
     }
@@ -736,5 +741,48 @@ mod tests {
         assert_eq!((sps.width(), sps.height()), (176, 144));
         assert_eq!(sps.pic_order_cnt_type, 2);
         assert_eq!(sps.crop_rect(), (0, 0, 176, 144));
+    }
+    /// Baseline SPS with the given `ue(v)` overrides for the fields hostile streams can max out.
+    fn hostile_sps(profile: u32, bit_depth: u32, log2_frame_num: u32, w: u32, h: u32, crop: u32) -> Vec<u8> {
+        let mut bw = BitWriter::new();
+        bw.write_bits(profile, 8);
+        bw.write_bits(0, 8);
+        bw.write_bits(30, 8);
+        bw.write_ue(0); // sps id
+        if profile == 100 {
+            bw.write_ue(1); // chroma_format_idc
+            bw.write_ue(bit_depth);
+            bw.write_ue(bit_depth);
+            bw.write_bit(false); // bypass
+            bw.write_bit(false); // scaling matrix
+        }
+        bw.write_ue(log2_frame_num);
+        bw.write_ue(2); // poc type
+        bw.write_ue(1); // max_num_ref_frames
+        bw.write_bit(false);
+        bw.write_ue(w);
+        bw.write_ue(h);
+        bw.write_bit(true); // frame_mbs_only
+        bw.write_bit(true); // direct_8x8
+        bw.write_bit(crop != 0);
+        if crop != 0 {
+            for _ in 0..4 {
+                bw.write_ue(crop);
+            }
+        }
+        bw.write_bit(false); // vui
+        bw.rbsp_trailing();
+        bw.finish()
+    }
+
+    #[test]
+    fn sps_huge_ue_fields_are_errors_not_overflow() {
+        let m = u32::MAX;
+        assert!(Sps::parse(&hostile_sps(66, 0, 0, 10, 8, 0)).is_ok());
+        assert!(Sps::parse(&hostile_sps(66, 0, m, 10, 8, 0)).is_err(), "log2_max_frame_num_minus4");
+        assert!(Sps::parse(&hostile_sps(66, 0, 0, m, 8, 0)).is_err(), "pic_width_in_mbs_minus1");
+        assert!(Sps::parse(&hostile_sps(66, 0, 0, 10, m, 0)).is_err(), "pic_height_in_map_units_minus1");
+        assert!(Sps::parse(&hostile_sps(100, m, 0, 10, 8, 0)).is_err(), "bit_depth_minus8");
+        assert!(Sps::parse(&hostile_sps(66, 0, 0, 10, 8, m)).is_err(), "frame_crop offsets");
     }
 }
