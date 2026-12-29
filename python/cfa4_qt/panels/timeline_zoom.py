@@ -110,7 +110,7 @@ class TimelineZoomBar(QWidget):
     def _set_view(self, scroll_s: float, pps: float | None = None) -> None:
         c = self.canvas
         if pps is not None:
-            c.pps = min(4000.0, max(0.5, pps))
+            c.pps = min(4000.0, max(c.min_pps(), pps))
         c.scroll_ticks = max(0, round(scroll_s * TICKS_PER_SECOND))
         c.update()
         self.update()

@@ -1007,17 +1007,23 @@ class TimelineCanvas(QWidget):
                 best, best_px = c, px
         return best
 
+    def min_pps(self) -> float:
+        """The least zoom: the whole Timeline extent (ten minutes past the sequence) fits the
+        view, and no farther (upstream #3087's zoom floor)."""
+        width = max(0, self.width() - z(HEADER_W))
+        return min(4000.0, max(0.05, width / (max(0.0, self.duration / TICKS_PER_SECOND) + 600.0)))
+
     def zoom(self, factor: float, anchor_x: float | None = None) -> None:
         anchor_x = z(HEADER_W) + 200 if anchor_x is None else anchor_x
         t = self.time_at(anchor_x)
-        self.pps = min(4000.0, max(0.5, self.pps * factor))
+        self.pps = min(4000.0, max(self.min_pps(), self.pps * factor))
         self.scroll_ticks = max(0, int(t - (anchor_x - z(HEADER_W)) * TICKS_PER_SECOND / self.pps))
         self.update()
 
     def zoom_to_fit(self) -> None:
         width = max(100, self.width() - z(HEADER_W) - 20)
         seconds = max(1.0, self.duration / TICKS_PER_SECOND)
-        self.pps = min(4000.0, max(0.5, width / seconds))
+        self.pps = min(4000.0, max(self.min_pps(), width / seconds))
         self.scroll_ticks = 0
         self.update()
 
