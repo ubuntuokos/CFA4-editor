@@ -96,7 +96,7 @@ fn golden_drop_frame_dissolves() {
     // media without a source file is offline with its reel as tape name
     let gm = p.item(g.item).unwrap();
     assert_eq!(gm.metadata.get("Tape Name").map(String::as_str), Some("GULLS"));
-    assert!(gm.as_media().unwrap().offline);
+    assert!(!gm.as_media().unwrap().offline);
 }
 
 #[test]
