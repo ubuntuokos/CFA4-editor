@@ -7280,6 +7280,8 @@
 	Instrument files	File di strumenti
 	PDF saved: {path}	PDF salvato: {path}
 	Could not write the PDF file.	Impossibile scrivere il file PDF.
+	Record MIDI	Registra MIDI
+	Stop Recording	Interrompi registrazione
 	Bar number	Numero di battuta
 	Beat number	Numero del movimento
 	Add at Playhead	Aggiungi alla testina

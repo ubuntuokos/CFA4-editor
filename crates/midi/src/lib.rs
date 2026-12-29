@@ -21,7 +21,8 @@ pub mod piano_roll;
 pub mod sampler;
 pub mod score;
 pub mod smf;
-pub mod tempo;
+pub mod take;
+mod tempo;
 
 #[cfg(test)]
 mod tests;
@@ -38,4 +39,5 @@ pub use sampler::{
 };
 pub use score::{ControlChange, KeySignature, KeySignatureEvent, MidiNote, MidiTrack, ScoreDocument, TimeSignature};
 pub use smf::{read_smf, write_smf};
+pub use take::{MAX_TAKE_EVENTS, MAX_TAKE_NS, TakeEvent, notes_from_take};
 pub use tempo::{HitPoint, MusicalPosition, TempoEvent, TempoMap, TimeSignatureEvent};

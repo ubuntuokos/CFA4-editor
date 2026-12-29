@@ -7280,6 +7280,8 @@ export.summary	Low	nízká
 	Instrument files	Soubory nástrojů
 	PDF saved: {path}	PDF uloženo: {path}
 	Could not write the PDF file.	Soubor PDF se nepodařilo zapsat.
+	Record MIDI	Nahrát MIDI
+	Stop Recording	Zastavit nahrávání
 	Bar number	Číslo taktu
 	Beat number	Číslo doby
 	Add at Playhead	Přidat na přehrávací hlavě

@@ -80,6 +80,8 @@ class ScorePanel(QWidget):
         self.tempo.setSuffix(" BPM")
         self.tempo.setKeyboardTracking(False)
         self.tempo.valueChanged.connect(lambda v: self.command.emit("score.setTempo", {"bpm": v}))
+        self.record_button = self._button("score.record", tr("Record MIDI"), self._record)
+        self.record_button.setCheckable(True)
         self.grid = QComboBox(self)
         self.grid.setObjectName("score.grid")
         for value in GRIDS:
@@ -155,6 +157,7 @@ class ScorePanel(QWidget):
         edit_row.addWidget(self.quantize_button)
         edit_row.addWidget(self.up_button)
         edit_row.addWidget(self.down_button)
+        edit_row.addWidget(self.record_button)
         edit_row.addStretch(1)
         hit_row = QHBoxLayout()
         hit_row.addWidget(self.hits, 1)
@@ -241,6 +244,8 @@ class ScorePanel(QWidget):
             widget.setEnabled(have)
         for button in (self.remove_track_button, self.up_button, self.down_button):
             button.setEnabled(bool(tracks))
+        # a running take can always be stopped
+        self.record_button.setEnabled(bool(tracks) or self.record_button.isChecked())
 
     def _hit_points(self) -> list[dict[str, Any]]:
         points = ((self.score or {}).get("tempo_map") or {}).get("hit_points") or []
@@ -289,6 +294,25 @@ class ScorePanel(QWidget):
         # channel 10 (index 9) is the drums' channel in General MIDI
         channel = [c for c in range(16) if c != 9][number % 15]
         self.command.emit("score.track.add", {"channel": channel})
+
+    def _record(self) -> None:
+        """Record the MIDI keyboard onto the shown track, from the playhead."""
+        self.status.setText("")
+
+        def failed(message: str) -> None:
+            self._recording(False)
+            self.status.setText(message)
+
+        if self.record_button.isChecked():
+            self._recording(True)
+            params = {"track": self.track(), "at": self.playhead()}
+            self.engine.call("score.record.start", params, on_error=failed)
+        else:
+            self.engine.call("score.record.stop", {}, on_reply=lambda _r, _b: self._recording(False), on_error=failed)
+
+    def _recording(self, on: bool) -> None:
+        self.record_button.setChecked(on)
+        self.record_button.setText(tr("Stop Recording") if on else tr("Record MIDI"))
 
     def _quantize(self) -> None:
         segments = tempo_segments(self.score or {})

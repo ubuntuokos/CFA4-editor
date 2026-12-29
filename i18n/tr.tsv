@@ -7281,6 +7281,8 @@ export.summary	Low	düşük
 	Instrument files	Çalgı dosyaları
 	PDF saved: {path}	PDF kaydedildi: {path}
 	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Record MIDI	MIDI kaydet
+	Stop Recording	Kaydı durdur
 	Bar number	Ölçü numarası
 	Beat number	Vuruş numarası
 	Add at Playhead	Oynatma kafasına ekle

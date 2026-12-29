@@ -7280,6 +7280,8 @@ export.summary	Low	niska
 	Instrument files	Pliki instrumentów
 	PDF saved: {path}	Zapisano PDF: {path}
 	Could not write the PDF file.	Nie udało się zapisać pliku PDF.
+	Record MIDI	Nagraj MIDI
+	Stop Recording	Zatrzymaj nagrywanie
 	Bar number	Numer taktu
 	Beat number	Numer miary
 	Add at Playhead	Dodaj przy głowicy

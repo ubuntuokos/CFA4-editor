@@ -7301,6 +7301,8 @@
 	Instrument files	Instrumentdateien
 	PDF saved: {path}	PDF gespeichert: {path}
 	Could not write the PDF file.	Die PDF-Datei konnte nicht geschrieben werden.
+	Record MIDI	MIDI aufnehmen
+	Stop Recording	Aufnahme stoppen
 	Bar number	Taktnummer
 	Beat number	Zählzeit
 	Add at Playhead	Am Abspielkopf hinzufügen

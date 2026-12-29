@@ -7280,6 +7280,8 @@ export.summary	Low	низак
 	Instrument files	Датотеке инструмената
 	PDF saved: {path}	PDF је сачуван: {path}
 	Could not write the PDF file.	PDF датотека није могла да се упише.
+	Record MIDI	Сними MIDI
+	Stop Recording	Заустави снимање
 	Bar number	Број такта
 	Beat number	Број добе
 	Add at Playhead	Додај код главе за репродукцију

@@ -7277,6 +7277,8 @@
 	Instrument files	乐器文件
 	PDF saved: {path}	PDF 已保存：{path}
 	Could not write the PDF file.	无法写入 PDF 文件。
+	Record MIDI	录制 MIDI
+	Stop Recording	停止录制
 	Bar number	小节号
 	Beat number	拍号位置
 	Add at Playhead	在播放头处添加

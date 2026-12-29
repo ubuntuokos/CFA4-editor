@@ -7280,6 +7280,8 @@ export.summary	Low	laag
 	Instrument files	Instrumentbestanden
 	PDF saved: {path}	PDF opgeslagen: {path}
 	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
+	Record MIDI	MIDI opnemen
+	Stop Recording	Opname stoppen
 	Bar number	Maatnummer
 	Beat number	Telnummer
 	Add at Playhead	Toevoegen bij afspeelkop

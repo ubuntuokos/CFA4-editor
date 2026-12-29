@@ -7282,6 +7282,8 @@ export.summary	Low	matala
 	Instrument files	Soitintiedostot
 	PDF saved: {path}	PDF tallennettu: {path}
 	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.
+	Record MIDI	Äänitä MIDI
+	Stop Recording	Lopeta tallennus
 	Bar number	Tahdin numero
 	Beat number	Iskun numero
 	Add at Playhead	Lisää toistopään kohdalle

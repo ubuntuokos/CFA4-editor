@@ -7282,6 +7282,8 @@ export.summary	Low	төмен
 	Instrument files	Аспап файлдары
 	PDF saved: {path}	PDF сақталды: {path}
 	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.
+	Record MIDI	MIDI жазу
+	Stop Recording	Жазуды тоқтату
 	Bar number	Такт нөмірі
 	Beat number	Соғу нөмірі
 	Add at Playhead	Ойнату басы тұсына қосу

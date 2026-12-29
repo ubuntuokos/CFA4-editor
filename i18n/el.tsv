@@ -7282,6 +7282,8 @@ export.summary	Low	χαμηλή
 	Instrument files	Αρχεία οργάνων
 	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
 	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.
+	Record MIDI	Εγγραφή MIDI
+	Stop Recording	Διακοπή εγγραφής
 	Bar number	Αριθμός μέτρου
 	Beat number	Αριθμός χτύπου
 	Add at Playhead	Προσθήκη στην κεφαλή αναπαραγωγής
