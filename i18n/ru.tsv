@@ -7180,3 +7180,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Не хватает памяти, либо устройство занято или недоступно. Повторите позже или выберите модель поменьше.
 	The security policy refused the request.	Политика безопасности отклонила запрос.
 	The runtime could not complete the request. The details are in the diagnostics export.	Среде выполнения не удалось завершить запрос. Подробности есть в экспорте диагностики.
+	Arrow	Стрелка
+	Straight	Прямая
+	Elbow	Ломаная
+	Line Width	Толщина линии
+	Start Cap	Начальный наконечник
+	End Cap	Конечный наконечник
+	Route	Маршрут
+	New Arrow	Новая стрелка
+	Connect Line	Присоединить линию
+	Disconnect Line	Отсоединить линию

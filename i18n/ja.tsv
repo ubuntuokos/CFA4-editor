@@ -7206,3 +7206,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	メモリが足りないか、デバイスが使用中または利用できません。しばらくしてからやり直すか、より小さいモデルを選んでください。
 	The security policy refused the request.	セキュリティポリシーによりリクエストが拒否されました。
 	The runtime could not complete the request. The details are in the diagnostics export.	ランタイムがリクエストを完了できませんでした。詳細は診断エクスポートにあります。
+	Arrow	矢印
+	Straight	直線
+	Elbow	カギ線
+	Line Width	線の太さ
+	Start Cap	始点の形
+	End Cap	終点の形
+	Route	経路
+	New Arrow	新規矢印
+	Connect Line	線を接続
+	Disconnect Line	線の接続を解除

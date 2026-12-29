@@ -7191,3 +7191,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	메모리가 부족하거나 장치가 사용 중이거나 사용할 수 없습니다. 나중에 다시 시도하거나 더 작은 모델을 선택하세요.
 	The security policy refused the request.	보안 정책이 요청을 거부했습니다.
 	The runtime could not complete the request. The details are in the diagnostics export.	런타임이 요청을 완료하지 못했습니다. 자세한 내용은 진단 내보내기에 있습니다.
+	Arrow	화살표
+	Straight	직선
+	Elbow	꺾은선
+	Line Width	선 두께
+	Start Cap	시작 끝모양
+	End Cap	마지막 끝모양
+	Route	경로
+	New Arrow	새 화살표
+	Connect Line	선 연결
+	Disconnect Line	선 연결 해제

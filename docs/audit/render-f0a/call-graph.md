@@ -315,6 +315,10 @@ graph LR
 | `cfa4-engine/graphic_frames.rs` | `cfa4-qc` | `picture` |
 | `cfa4-engine/graphic_frames.rs` | `cfa4-render` | `RenderOptions`, `graphic_clip`, `output_size`, `render_sequence` |
 | `cfa4-engine/graphic_frames.rs` | `cfa4-time` | `FrameRate`, `format_timecode_frames` |
+| `cfa4-engine/graphic_lines.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-engine/graphic_lines.rs` | `cfa4-project` | `ClipId`, `Param`, `graphic`, `graphic_design`, `gtemplate` |
+| `cfa4-engine/graphic_lines.rs` | `cfa4-render` | `graphic_clip`, `line` |
+| `cfa4-engine/graphic_lines.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/graphic_merge.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/graphic_merge.rs` | `cfa4-project` | `ClipId`, `ItemId`, `graphic`, `graphic_design`, `gtemplate`, `resolve_auto_points` |
 | `cfa4-engine/graphic_merge.rs` | `cfa4-time` | `Tick` |
@@ -456,7 +460,7 @@ graph LR
 | `cfa4-engine/previews.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-project` | `ClipId`, `Mask`, `graphic` |
-| `cfa4-engine/program_overlay.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix`, `source_par`, `source_size` |
+| `cfa4-engine/program_overlay.rs` | `cfa4-render` | `graphic_clip`, `line`, `motion_matrix`, `source_par`, `source_size` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/project_check.rs` | `cfa4-media` | `MediaKind` |
 | `cfa4-engine/project_check.rs` | `cfa4-project` | `ItemId` |
@@ -911,6 +915,8 @@ graph LR
 | `cfa4-render/lib.rs` | `cfa4-media` | `FrameRequest`, `MediaKind`, `MediaSource`, `cancel` |
 | `cfa4-render/lib.rs` | `cfa4-project` | `ClipId`, `ItemId`, `TimeInterpolation`, `graphic`, `par_ratio`, `sane_par` |
 | `cfa4-render/lib.rs` | `cfa4-time` | `FrameRate`, `Tick` |
+| `cfa4-render/line.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-render/line.rs` | `cfa4-project` | `graphic`, `graphic_design` |
 | `cfa4-render/lumas.rs` | `cfa4-project` | `vtransition` |
 | `cfa4-render/lumetri_presets.rs` | `cfa4-color` | `WorkingSpace`, `srgb_to_linear` |
 | `cfa4-render/lumetri_presets.rs` | `cfa4-geom` | `Vec2` |
@@ -1135,7 +1141,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 976 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 979 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

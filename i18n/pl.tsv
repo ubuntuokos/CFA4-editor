@@ -7197,3 +7197,13 @@ export.summary	Low	niska
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Brakuje pamięci albo urządzenie jest zajęte lub niedostępne. Spróbuj później lub wybierz mniejszy model.
 	The security policy refused the request.	Polityka bezpieczeństwa odrzuciła żądanie.
 	The runtime could not complete the request. The details are in the diagnostics export.	Środowisko nie mogło zakończyć żądania. Szczegóły są w eksporcie diagnostyki.
+	Arrow	Strzałka
+	Straight	Prosta
+	Elbow	Łamana
+	Line Width	Grubość linii
+	Start Cap	Zakończenie początkowe
+	End Cap	Zakończenie końcowe
+	Route	Przebieg
+	New Arrow	Nowa strzałka
+	Connect Line	Połącz linię
+	Disconnect Line	Rozłącz linię

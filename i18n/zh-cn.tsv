@@ -7194,3 +7194,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	内存不足，或设备正忙或不可用。请稍后重试，或选择较小的模型。
 	The security policy refused the request.	安全策略拒绝了该请求。
 	The runtime could not complete the request. The details are in the diagnostics export.	运行时无法完成该请求。详细信息见诊断导出。
+	Arrow	箭头
+	Straight	直线
+	Elbow	折线
+	Line Width	线宽
+	Start Cap	起点样式
+	End Cap	终点样式
+	Route	路径走向
+	New Arrow	新建箭头
+	Connect Line	连接线条
+	Disconnect Line	断开线条

@@ -7200,3 +7200,13 @@ export.summary	Low	nizka
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Ni dovolj pomnilnika ali pa je naprava zasedena oziroma nedosegljiva. Poskusite pozneje ali izberite manjši model.
 	The security policy refused the request.	Varnostna pravila so zavrnila zahtevo.
 	The runtime could not complete the request. The details are in the diagnostics export.	Okolje ni moglo dokončati zahteve. Podrobnosti so v izvozu diagnostike.
+	Arrow	Puščica
+	Straight	Ravna
+	Elbow	Pravokotna
+	Line Width	Debelina črte
+	Start Cap	Začetni zaključek
+	End Cap	Končni zaključek
+	Route	Potek
+	New Arrow	Nova puščica
+	Connect Line	Poveži črto
+	Disconnect Line	Odklopi črto

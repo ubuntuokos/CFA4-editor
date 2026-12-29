@@ -7199,3 +7199,13 @@ export.summary	Low	matala
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Muistia ei ole riittävästi tai laite on varattu tai ei käytettävissä. Yritä myöhemmin uudelleen tai valitse pienempi malli.
 	The security policy refused the request.	Tietoturvakäytäntö hylkäsi pyynnön.
 	The runtime could not complete the request. The details are in the diagnostics export.	Ajoympäristö ei voinut suorittaa pyyntöä loppuun. Lisätiedot ovat diagnostiikkaviennissä.
+	Arrow	Nuoli
+	Straight	Suora
+	Elbow	Kulmikas
+	Line Width	Viivan leveys
+	Start Cap	Alkupää
+	End Cap	Loppupää
+	Route	Reitti
+	New Arrow	Uusi nuoli
+	Connect Line	Yhdistä viiva
+	Disconnect Line	Irrota viiva

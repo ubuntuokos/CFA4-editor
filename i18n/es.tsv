@@ -7224,3 +7224,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	No hay memoria suficiente, o el dispositivo está ocupado o no disponible. Inténtalo más tarde o elige un modelo más pequeño.
 	The security policy refused the request.	La política de seguridad ha rechazado la solicitud.
 	The runtime could not complete the request. The details are in the diagnostics export.	El entorno no ha podido completar la solicitud. Los detalles están en la exportación de diagnóstico.
+	Arrow	Flecha
+	Straight	Recta
+	Elbow	En ángulo
+	Line Width	Grosor de línea
+	Start Cap	Remate inicial
+	End Cap	Remate final
+	Route	Recorrido
+	New Arrow	Nueva flecha
+	Connect Line	Conectar línea
+	Disconnect Line	Desconectar línea

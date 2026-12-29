@@ -7464,3 +7464,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Nincs elég memória, vagy az eszköz foglalt, illetve nem érhető el. Próbáld újra később, vagy válassz kisebb modellt.
 	The security policy refused the request.	A biztonsági szabályzat elutasította a kérést.
 	The runtime could not complete the request. The details are in the diagnostics export.	A futtatókörnyezet nem tudta befejezni a kérést. A részletek a diagnosztikai exportban vannak.
+	Arrow	Nyíl
+	Straight	Egyenes
+	Elbow	Derékszögű
+	Line Width	Vonalvastagság
+	Start Cap	Kezdő végződés
+	End Cap	Záró végződés
+	Route	Útvonal
+	New Arrow	Új nyíl
+	Connect Line	Vonal összekötése
+	Disconnect Line	Vonal leválasztása

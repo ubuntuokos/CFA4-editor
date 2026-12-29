@@ -7199,3 +7199,13 @@ export.summary	Low	låg
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Det finns inte tillräckligt med minne, eller så är enheten upptagen eller otillgänglig. Försök igen senare eller välj en mindre modell.
 	The security policy refused the request.	Säkerhetspolicyn avvisade begäran.
 	The runtime could not complete the request. The details are in the diagnostics export.	Körmiljön kunde inte slutföra begäran. Detaljerna finns i diagnostikexporten.
+	Arrow	Pil
+	Straight	Rak
+	Elbow	Vinklad
+	Line Width	Linjebredd
+	Start Cap	Startände
+	End Cap	Slutände
+	Route	Sträckning
+	New Arrow	Ny pil
+	Connect Line	Anslut linje
+	Disconnect Line	Koppla från linje

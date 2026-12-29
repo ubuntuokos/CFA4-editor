@@ -7200,3 +7200,13 @@ export.summary	Low	ниско
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Няма достатъчно памет или устройството е заето или недостъпно. Опитайте по-късно или изберете по-малък модел.
 	The security policy refused the request.	Политиката за сигурност отхвърли заявката.
 	The runtime could not complete the request. The details are in the diagnostics export.	Средата не можа да изпълни заявката. Подробности има в диагностичния експорт.
+	Arrow	Стрелка
+	Straight	Права
+	Elbow	Чупка
+	Line Width	Дебелина на линията
+	Start Cap	Начален накрайник
+	End Cap	Краен накрайник
+	Route	Трасе
+	New Arrow	Нова стрелка
+	Connect Line	Свързване на линия
+	Disconnect Line	Разкачване на линия

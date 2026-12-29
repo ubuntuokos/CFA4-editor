@@ -7202,3 +7202,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	La mémoire est insuffisante, ou le périphérique est occupé ou indisponible. Réessayez plus tard ou choisissez un modèle plus petit.
 	The security policy refused the request.	La politique de sécurité a refusé la requête.
 	The runtime could not complete the request. The details are in the diagnostics export.	L’environnement n’a pas pu traiter la requête. Les détails figurent dans l’export de diagnostic.
+	Arrow	Flèche
+	Straight	Droit
+	Elbow	Coudé
+	Line Width	Épaisseur du trait
+	Start Cap	Extrémité de début
+	End Cap	Extrémité de fin
+	Route	Tracé
+	New Arrow	Nouvelle flèche
+	Connect Line	Relier la ligne
+	Disconnect Line	Détacher la ligne

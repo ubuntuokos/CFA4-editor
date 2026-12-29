@@ -7197,3 +7197,13 @@ export.summary	Low	nízká
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Není dost paměti, nebo je zařízení zaneprázdněné či nedostupné. Zkuste to později nebo zvolte menší model.
 	The security policy refused the request.	Bezpečnostní zásady požadavek odmítly.
 	The runtime could not complete the request. The details are in the diagnostics export.	Běhové prostředí požadavek nedokázalo dokončit. Podrobnosti jsou v diagnostickém exportu.
+	Arrow	Šipka
+	Straight	Přímá
+	Elbow	Lomená
+	Line Width	Tloušťka čáry
+	Start Cap	Zakončení na začátku
+	End Cap	Zakončení na konci
+	Route	Trasa
+	New Arrow	Nová šipka
+	Connect Line	Připojit čáru
+	Disconnect Line	Odpojit čáru

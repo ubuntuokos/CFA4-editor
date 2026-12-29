@@ -7205,3 +7205,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Memori tidak cukup, atau perangkat sedang sibuk atau tidak tersedia. Coba lagi nanti atau pilih model yang lebih kecil.
 	The security policy refused the request.	Kebijakan keamanan menolak permintaan.
 	The runtime could not complete the request. The details are in the diagnostics export.	Runtime tidak dapat menyelesaikan permintaan. Rinciannya ada di ekspor diagnostik.
+	Arrow	Panah
+	Straight	Lurus
+	Elbow	Siku
+	Line Width	Lebar Garis
+	Start Cap	Ujung Awal
+	End Cap	Ujung Akhir
+	Route	Rute
+	New Arrow	Panah Baru
+	Connect Line	Hubungkan Garis
+	Disconnect Line	Lepaskan Garis

@@ -7197,3 +7197,13 @@ export.summary	Low	laag
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Er is niet genoeg geheugen, of het apparaat is bezet of niet beschikbaar. Probeer het later opnieuw of kies een kleiner model.
 	The security policy refused the request.	Het beveiligingsbeleid heeft het verzoek geweigerd.
 	The runtime could not complete the request. The details are in the diagnostics export.	De runtime kon het verzoek niet voltooien. De details staan in de diagnostische export.
+	Arrow	Pijl
+	Straight	Recht
+	Elbow	Haaks
+	Line Width	Lijndikte
+	Start Cap	Beginuiteinde
+	End Cap	Eindpunt
+	Route	Verloop
+	New Arrow	Nieuwe pijl
+	Connect Line	Lijn verbinden
+	Disconnect Line	Lijn loskoppelen

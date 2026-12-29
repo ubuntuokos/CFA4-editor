@@ -7197,3 +7197,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	La memoria non è sufficiente, oppure il dispositivo è occupato o non disponibile. Riprova più tardi o scegli un modello più piccolo.
 	The security policy refused the request.	Il criterio di sicurezza ha rifiutato la richiesta.
 	The runtime could not complete the request. The details are in the diagnostics export.	L’ambiente non ha potuto completare la richiesta. I dettagli sono nell’esportazione diagnostica.
+	Arrow	Freccia
+	Straight	Diritto
+	Elbow	A gomito
+	Line Width	Spessore linea
+	Start Cap	Estremità iniziale
+	End Cap	Estremità finale
+	Route	Percorso
+	New Arrow	Nuova freccia
+	Connect Line	Collega linea
+	Disconnect Line	Scollega linea

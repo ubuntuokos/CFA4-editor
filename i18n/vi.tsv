@@ -7197,3 +7197,13 @@ export.summary	Low	thấp
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Không đủ bộ nhớ, hoặc thiết bị đang bận hay không khả dụng. Hãy thử lại sau hoặc chọn mô hình nhỏ hơn.
 	The security policy refused the request.	Chính sách bảo mật đã từ chối yêu cầu.
 	The runtime could not complete the request. The details are in the diagnostics export.	Môi trường chạy không thể hoàn tất yêu cầu. Chi tiết nằm trong tệp xuất chẩn đoán.
+	Arrow	Mũi tên
+	Straight	Thẳng
+	Elbow	Gấp khúc
+	Line Width	Độ rộng đường
+	Start Cap	Đầu bắt đầu
+	End Cap	Đầu kết thúc
+	Route	Tuyến
+	New Arrow	Mũi tên mới
+	Connect Line	Nối đường
+	Disconnect Line	Ngắt đường

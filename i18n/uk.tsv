@@ -7180,3 +7180,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Не вистачає пам’яті, або пристрій зайнятий чи недоступний. Спробуйте пізніше або виберіть меншу модель.
 	The security policy refused the request.	Політика безпеки відхилила запит.
 	The runtime could not complete the request. The details are in the diagnostics export.	Середовищу виконання не вдалося завершити запит. Подробиці є в експорті діагностики.
+	Arrow	Стрілка
+	Straight	Пряма
+	Elbow	Ламана
+	Line Width	Товщина лінії
+	Start Cap	Початковий наконечник
+	End Cap	Кінцевий наконечник
+	Route	Маршрут
+	New Arrow	Нова стрілка
+	Connect Line	Приєднати лінію
+	Disconnect Line	Від’єднати лінію

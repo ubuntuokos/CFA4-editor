@@ -7218,3 +7218,13 @@
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Es ist nicht genug Speicher vorhanden, oder das Gerät ist belegt oder nicht verfügbar. Versuche es später erneut oder wähle ein kleineres Modell.
 	The security policy refused the request.	Die Sicherheitsrichtlinie hat die Anfrage abgelehnt.
 	The runtime could not complete the request. The details are in the diagnostics export.	Die Laufzeit konnte die Anfrage nicht abschließen. Die Einzelheiten stehen im Diagnoseexport.
+	Arrow	Pfeil
+	Straight	Gerade
+	Elbow	Winklig
+	Line Width	Linienstärke
+	Start Cap	Anfangsende
+	End Cap	Endende
+	Route	Verlauf
+	New Arrow	Neuer Pfeil
+	Connect Line	Linie verbinden
+	Disconnect Line	Linie trennen

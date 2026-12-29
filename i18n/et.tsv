@@ -7199,3 +7199,13 @@ export.summary	Low	madal
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Mälu ei ole piisavalt või seade on hõivatud või kättesaamatu. Proovi hiljem uuesti või vali väiksem mudel.
 	The security policy refused the request.	Turvapoliitika lükkas päringu tagasi.
 	The runtime could not complete the request. The details are in the diagnostics export.	Käituskeskkond ei suutnud päringut lõpule viia. Üksikasjad on diagnostika ekspordis.
+	Arrow	Nool
+	Straight	Sirge
+	Elbow	Nurgaga
+	Line Width	Joone laius
+	Start Cap	Alguse ots
+	End Cap	Lõpu ots
+	Route	Teekond
+	New Arrow	Uus nool
+	Connect Line	Ühenda joon
+	Disconnect Line	Lahuta joon

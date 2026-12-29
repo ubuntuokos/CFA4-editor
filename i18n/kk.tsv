@@ -7199,3 +7199,13 @@ export.summary	Low	төмен
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Жады жеткіліксіз немесе құрылғы бос емес не қолжетімсіз. Кейінірек қайталап көріңіз немесе кішірек модельді таңдаңыз.
 	The security policy refused the request.	Қауіпсіздік саясаты сұрауды қабылдамады.
 	The runtime could not complete the request. The details are in the diagnostics export.	Орындау ортасы сұрауды аяқтай алмады. Мәліметтер диагностика экспортында.
+	Arrow	Көрсеткі
+	Straight	Түзу
+	Elbow	Бұрышты
+	Line Width	Сызық қалыңдығы
+	Start Cap	Бастапқы ұшы
+	End Cap	Соңғы ұшы
+	Route	Бағыт
+	New Arrow	Жаңа көрсеткі
+	Connect Line	Сызықты жалғау
+	Disconnect Line	Сызықты ажырату

@@ -7200,3 +7200,13 @@ export.summary	Low	დაბალი
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	მეხსიერება საკმარისი არ არის, ან მოწყობილობა დაკავებულია ან მიუწვდომელია. სცადეთ მოგვიანებით ან აირჩიეთ უფრო პატარა მოდელი.
 	The security policy refused the request.	უსაფრთხოების პოლიტიკამ მოთხოვნა უარყო.
 	The runtime could not complete the request. The details are in the diagnostics export.	გარემოს მოთხოვნის დასრულება ვერ მოხერხდა. დეტალები დიაგნოსტიკის ექსპორტშია.
+	Arrow	ისარი
+	Straight	სწორი
+	Elbow	კუთხოვანი
+	Line Width	ხაზის სისქე
+	Start Cap	საწყისი ბოლო
+	End Cap	საბოლოო ბოლო
+	Route	მარშრუტი
+	New Arrow	ახალი ისარი
+	Connect Line	ხაზის მიერთება
+	Disconnect Line	ხაზის გამორთვა

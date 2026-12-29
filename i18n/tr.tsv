@@ -7198,3 +7198,13 @@ export.summary	Low	düşük
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Yeterli bellek yok, ya da aygıt meşgul veya kullanılamıyor. Daha sonra yeniden deneyin veya daha küçük bir model seçin.
 	The security policy refused the request.	Güvenlik ilkesi isteği reddetti.
 	The runtime could not complete the request. The details are in the diagnostics export.	Çalışma ortamı isteği tamamlayamadı. Ayrıntılar tanılama dışa aktarımında.
+	Arrow	Ok
+	Straight	Düz
+	Elbow	Dirsekli
+	Line Width	Çizgi Kalınlığı
+	Start Cap	Başlangıç Ucu
+	End Cap	Bitiş Ucu
+	Route	Güzergâh
+	New Arrow	Yeni Ok
+	Connect Line	Çizgiyi Bağla
+	Disconnect Line	Çizgi Bağlantısını Kes

@@ -7196,3 +7196,13 @@ export.summary	Low	低
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	記憶體不足，或裝置忙碌或無法使用。請稍後再試，或選擇較小的模型。
 	The security policy refused the request.	安全性原則拒絕了該要求。
 	The runtime could not complete the request. The details are in the diagnostics export.	執行階段無法完成該要求。詳細資料見診斷匯出。
+	Arrow	箭頭
+	Straight	直線
+	Elbow	折線
+	Line Width	線寬
+	Start Cap	起點樣式
+	End Cap	終點樣式
+	Route	路徑走向
+	New Arrow	新增箭頭
+	Connect Line	連接線條
+	Disconnect Line	中斷線條連接

@@ -7197,3 +7197,13 @@ export.summary	Low	низак
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Нема довољно меморије или је уређај заузет или недоступан. Покушајте касније или изаберите мањи модел.
 	The security policy refused the request.	Безбедносна политика је одбила захтев.
 	The runtime could not complete the request. The details are in the diagnostics export.	Окружење није могло да заврши захтев. Детаљи су у извозу дијагностике.
+	Arrow	Стрелица
+	Straight	Права
+	Elbow	Под углом
+	Line Width	Дебљина линије
+	Start Cap	Почетни завршетак
+	End Cap	Крајњи завршетак
+	Route	Путања
+	New Arrow	Нова стрелица
+	Connect Line	Повежи линију
+	Disconnect Line	Одвоји линију

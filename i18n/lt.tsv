@@ -7200,3 +7200,13 @@ export.summary	Low	žema
 	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Nepakanka atminties arba įrenginys užimtas ar nepasiekiamas. Pabandykite vėliau arba pasirinkite mažesnį modelį.
 	The security policy refused the request.	Saugumo politika atmetė užklausą.
 	The runtime could not complete the request. The details are in the diagnostics export.	Vykdymo aplinka negalėjo užbaigti užklausos. Išsami informacija pateikta diagnostikos eksporte.
+	Arrow	Rodyklė
+	Straight	Tiesi
+	Elbow	Kampinė
+	Line Width	Linijos storis
+	Start Cap	Pradžios antgalis
+	End Cap	Pabaigos antgalis
+	Route	Maršrutas
+	New Arrow	Nauja rodyklė
+	Connect Line	Prijungti liniją
+	Disconnect Line	Atjungti liniją
