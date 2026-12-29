@@ -17352,3 +17352,28 @@ def test_timeline_caption_snapping_follows_the_snap_toggle(app) -> None:  # type
     seq["toggles"]["snapping"] = False
     assert canvas.snap_caption(near, {1}) == near
     assert canvas.snap(s // 10, set()) == s // 10
+
+
+def test_stay_open_menu_toggles_without_closing(app) -> None:  # type: ignore[no-untyped-def]
+    """A settings menu keeps open for its on/off options and closes for the rest."""
+    from PySide6 import QtCore, QtGui
+
+    from cfa4_qt.stay_open_menu import StayOpenMenu, keep_open
+
+    menu = StayOpenMenu()
+    toggle = menu.addAction("toggle")
+    toggle.setCheckable(True)
+    keep_open(toggle)
+    menu.popup(QtCore.QPoint(10, 10))
+    app.processEvents()
+
+    def release(action: QtGui.QAction) -> None:
+        at = QtCore.QPointF(menu.actionGeometry(action).center())
+        left = QtCore.Qt.MouseButton.LeftButton
+        menu.mouseReleaseEvent(QtGui.QMouseEvent(QtCore.QEvent.Type.MouseButtonRelease, at, at, left, left, QtCore.Qt.KeyboardModifier.NoModifier))
+
+    release(toggle)
+    assert toggle.isChecked() and menu.isVisible()
+    release(toggle)
+    assert not toggle.isChecked() and menu.isVisible()
+    menu.close()

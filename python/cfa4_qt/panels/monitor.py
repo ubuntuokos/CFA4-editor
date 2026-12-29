@@ -70,6 +70,7 @@ from ..design import scale
 from ..audio_mapping import layout, spread
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..stay_open_menu import StayOpenMenu, keep_open
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_time, frame_ticks
 from .guides import AddGuideDialog, GuideLayer, ManageGuidesDialog, SaveGuidesDialog
 from .monitor_view import (
@@ -799,7 +800,7 @@ class Monitor(QWidget):
             b.setToolTip(tr(tip))
             b.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
             b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-            b.setMenu(QMenu(b))
+            b.setMenu(StayOpenMenu(b))  # only the wrench menu marks actions keep_open
             return b
 
         self.zoom_button = dropdown("zoom", N_("Select Zoom Level"))
@@ -1106,6 +1107,7 @@ class Monitor(QWidget):
             a.setObjectName(f"{self.target}.settings.{name}")
             a.setCheckable(True)
             a.setChecked(bool(getattr(self.mv, attr)))
+            keep_open(a)
             a.triggered.connect(lambda on: self.set_view(**{attr: bool(on)}))
 
         toggle("highQualityPlayback", N_("High Quality Playback"), "high_quality")
@@ -1998,6 +2000,7 @@ class ProgramMonitor(Monitor):
             a.setObjectName(f"program.settings.{name}")
             a.setCheckable(True)
             a.setChecked(on)
+            keep_open(a)
             a.triggered.connect(lambda checked: run(bool(checked)))
 
         toggle("multicam.audioFollowsVideo", N_("Multi-Camera Audio Follows Video"), info.get("audioFollowsVideo") is True,

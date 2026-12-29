@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..stay_open_menu import StayOpenMenu, keep_open
 from ..design import scale
 from ..design import content
 from ..calc import evaluate
@@ -2480,7 +2481,7 @@ class TimelineCanvas(QWidget):
 
     def display_menu(self) -> QMenu:
         """egui's Timeline Display Settings (the toolbar's wrench)."""
-        menu = QMenu(self)
+        menu = StayOpenMenu(self)
         menu.setObjectName("timeline.settings")
         # the work area bar shown or hidden (upstream #3087: the Timeline panel menu's Work Area Bar)
         a = menu.addAction(tr("Work Area Bar"))
@@ -2488,6 +2489,7 @@ class TimelineCanvas(QWidget):
         a.setCheckable(True)
         a.setChecked(self.work_area() is not None)
         a.setEnabled(self.sequence is not None)
+        keep_open(a)
         a.toggled.connect(lambda on: self.command.emit("sequence.workAreaBar", {"show": bool(on)}))
         menu.addSeparator()
         # media frames used more than once get a colored stripe (upstream #3212)
@@ -2495,12 +2497,15 @@ class TimelineCanvas(QWidget):
         a.setObjectName("timeline.settings.showDuplicateFrameMarkers")
         a.setCheckable(True)
         a.setChecked((self.sequence or {}).get("showDuplicateFrameMarkers") is True)
+        keep_open(a)
         a.toggled.connect(lambda on: self.command.emit("sequence.showDuplicateFrameMarkers", {"on": bool(on)}))
         a = menu.addAction(tr("Show Video Thumbnails"))
         a.setObjectName("timeline.settings.showThumbnails")
         a.setCheckable(True)
         a.setChecked(self.show_thumbnails)
+        keep_open(a)
         a.toggled.connect(lambda on: self._set_display(show_thumbnails=on))
+        thumbs = a
         for mode, label in THUMBNAIL_MODES:
             m = menu.addAction("    " + tr(label))
             m.setObjectName(f"timeline.settings.thumbnails.{mode}")
@@ -2508,11 +2513,14 @@ class TimelineCanvas(QWidget):
             m.setChecked(self.thumbnail_mode == mode)
             m.setEnabled(self.show_thumbnails)
             m.triggered.connect(lambda _c=False, md=mode: self._set_display(thumbnail_mode=md))
+            thumbs.toggled.connect(m.setEnabled)
         a = menu.addAction(tr("Show Audio Waveform"))
         a.setObjectName("timeline.settings.showWaveforms")
         a.setCheckable(True)
         a.setChecked(self.show_waveforms)
+        keep_open(a)
         a.toggled.connect(lambda on: self._set_display(show_waveforms=on))
+        waves = a
         for mode, label in WAVEFORM_CHANNEL_MODES:
             m = menu.addAction("    " + tr(label))
             m.setObjectName(f"timeline.settings.waveform.{mode}")
@@ -2520,6 +2528,7 @@ class TimelineCanvas(QWidget):
             m.setChecked(self.waveform_channels == mode)
             m.setEnabled(self.show_waveforms)
             m.triggered.connect(lambda _c=False, md=mode: self._set_display(waveform_channels=md))
+            waves.toggled.connect(m.setEnabled)
         for z in WAVEFORM_CHANNEL_ZOOMS:
             m = menu.addAction("    " + tr("Channel Zoom") + f" ×{z:g}")
             m.setObjectName(f"timeline.settings.waveform.zoom{z:g}")
@@ -2534,18 +2543,21 @@ class TimelineCanvas(QWidget):
             a.setCheckable(True)
             a.setChecked(shown)
             field = "show_video_names" if key == "showVideoNames" else "show_audio_names"
+            keep_open(a)
             a.toggled.connect(lambda on, f=field: self._set_display(**{f: on}))
         menu.addSeparator()
         a = menu.addAction(tr("Show Through Edits"))
         a.setObjectName("timeline.settings.showThroughEdits")
         a.setCheckable(True)
         a.setChecked(((self.sequence or {}).get("toggles") or {}).get("showThroughEdits") is True)
+        keep_open(a)
         a.toggled.connect(lambda on: self.command.emit("sequence.showThroughEdits", {"on": on}))
         # WP-08: the clips' access points, and whether each clip starts on one (Smart Cut / Render)
         a = menu.addAction(tr("Show GOP Boundaries"))
         a.setObjectName("timeline.settings.showGopMarks")
         a.setCheckable(True)
         a.setChecked(self.show_gop_marks)
+        keep_open(a)
         a.toggled.connect(self.set_show_gop_marks)
         menu.addSeparator()
         # the menu's own Expand / Minimize: fixed heights, as egui's wrench menu
