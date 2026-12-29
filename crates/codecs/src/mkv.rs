@@ -304,9 +304,32 @@ fn audio_info(t: &cfa4_matroska::Track) -> Option<AudioStreamInfo> {
         (_, Some(Ok(c))) => c.name().to_string(),
         _ if truespeech_track(t) => "TrueSpeech".to_string(),
         _ if real.is_some() => real.as_ref().map_or_else(String::new, |r| r.label().to_string()),
-        _ => codec_label(&t.codec),
+        _ if audio_decodable(t) => codec_label(&t.codec),
+        // a codec without a decoder plays silent: say so in the media info (upstream #1422)
+        _ => format!("{} (unsupported)", codec_label(&t.codec)),
     };
     Some(AudioStreamInfo { sample_rate: rate, channels, codec, bits_per_sample: bits.map(|b| b as u32), speakers: Vec::new() })
+}
+
+/// Whether [`MkvSource::audio_decoder`] (or the PCM and RealAudio paths beside it) takes the
+/// track's codec; keep them in step. AMR, TrueSpeech and ADPCM are named by the caller.
+fn audio_decodable(t: &cfa4_matroska::Track) -> bool {
+    match &t.codec {
+        Codec::Pcm { .. }
+        | Codec::Aac { .. }
+        | Codec::Opus { .. }
+        | Codec::Mp3
+        | Codec::Mp2
+        | Codec::Mp1
+        | Codec::Ac3
+        | Codec::Eac3
+        | Codec::Dts
+        | Codec::TrueHd
+        | Codec::Flac { .. } => true,
+        Codec::Vorbis { headers } => headers.len() == 3,
+        Codec::Other(id) => matches!(id.as_str(), "A_TTA1" | "A_REAL/RALF" | "A_WAVPACK4" | "A_ATRAC/AT1" | "A_ALAC"),
+        _ => false,
+    }
 }
 
 /// The fields of an ALAC `CodecPrivate` (the magic cookie, `ALACSpecificConfig` first, big-endian).
@@ -919,7 +942,7 @@ impl MkvSource {
                 extra.extend_from_slice(&headers[2]);
                 PacketDecoder::new(CODEC_ID_VORBIS, rate, Some(extra))
             }
-            other => Err(CodecError::Unsupported(format!("{} audio", codec_label(other)))),
+            other => Err(CodecError::Unsupported(format!("{} audio (CFA4 has no decoder for it)", codec_label(other)))),
         }
     }
 
@@ -1196,6 +1219,28 @@ mod multi_audio_tests {
         assert!((primary.channels[0][20] - 0.25).abs() < 0.001);
         assert!((secondary.channels[0][20] + 0.5).abs() < 0.001);
         assert!(source.audio_stream(2, 0, 50, 48_000).is_err());
+    }
+
+    /// upstream #1422: a track without a decoder looked normal and played silent.
+    #[test]
+    fn audio_without_a_decoder_is_labelled_unsupported() {
+        let tracks: Vec<TrackSpec> = ["A_PCM/INT/LIT", "A_MPC"]
+            .into_iter()
+            .map(|id| {
+                let mut t = TrackSpec::new(TrackKind::Audio, id);
+                t.audio = Some((48_000.0, 2, Some(16)));
+                t
+            })
+            .collect();
+        let mut writer = MkvWriter::new(std::io::Cursor::new(Vec::new()), tracks, MuxOptions::default()).unwrap();
+        for stream in [0, 1] {
+            writer.write_frame(stream, 0, true, &[0u8; 400], Some(4_000_000)).unwrap();
+        }
+        let source = super::MkvSource::open("odd.mkv", writer.finish().unwrap().into_inner().into()).unwrap();
+        let codecs: Vec<_> = source.info().audio_streams.iter().map(|a| a.codec.clone()).collect();
+        assert_eq!(codecs.len(), 2);
+        assert!(!codecs[0].ends_with("(unsupported)"), "{codecs:?}");
+        assert_eq!(codecs[1], "A_MPC (unsupported)");
     }
 }
 
