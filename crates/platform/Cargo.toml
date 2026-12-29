@@ -35,6 +35,7 @@ cfa4-h264enc = { workspace = true }
 cfa4-hevc = { workspace = true }
 cfa4-isobmff = { workspace = true }
 cfa4-route = { workspace = true }
+cfa4-tasks = { workspace = true }
 cfa4-time = { workspace = true }
 log = { workspace = true }
 # V4L2 ioctls (CFA4-PRO-CAMERA-SYSTEM-001); MIT OR Apache-2.0, already in the lockfile.

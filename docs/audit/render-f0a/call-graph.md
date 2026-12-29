@@ -142,7 +142,7 @@ graph LR
 | `cfa4-cli/probe.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-cli/qc.rs` | `cfa4-qc` | `Checkpoint`, `Expectation`, `check_file_resumable`, `profile`, `report`, `userdir` |
 | `cfa4-cli/serve.rs` | `cfa4-audio-dsp` | `LoudnessMeter`, `channels` |
-| `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `Event`, `Lut`, `clip_ops`, `mixer`, `voiceover` |
+| `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `Event`, `Lut`, `clip_ops`, `hardware_prefs`, `mixer`, `voiceover` |
 | `cfa4-cli/serve.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-cli/serve.rs` | `cfa4-gpu` | `ExportRenderer` |
 | `cfa4-cli/serve.rs` | `cfa4-media` | `cancel`, `wav` |
@@ -206,6 +206,7 @@ graph LR
 | `cfa4-engine/auto_previews.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-engine/autosave.rs` | `cfa4-media` | `reader` |
 | `cfa4-engine/autosave.rs` | `cfa4-project` | `AudioType`, `EssentialSound`, `Project` |
+| `cfa4-engine/background_fx.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-audio-dsp` | `remix` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-project` | `ClipId`, `TrackItem` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-render` | `remix` |
@@ -326,6 +327,7 @@ graph LR
 | `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `effect`, `find_effect`, `graphic`, `graphic_design`, `gtemplate`, `resolve_auto_points`, `text_animator` |
 | `cfa4-engine/graphics.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix` |
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
+| `cfa4-engine/hardware_prefs.rs` | `cfa4-route` | `Vendor` |
 | `cfa4-engine/hfr_timecode.rs` | `cfa4-time` | `FrameRate`, `hfr` |
 | `cfa4-engine/hte.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/ingest.rs` | `cfa4-time` | `Tick` |
@@ -1127,7 +1129,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 973 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 974 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 
