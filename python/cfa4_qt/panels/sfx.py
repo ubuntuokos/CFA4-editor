@@ -20,7 +20,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from PySide6.QtCore import QRect, QSettings, Qt, Signal
+from PySide6.QtCore import QRect, QSettings, Qt, QUrl, Signal
 from PySide6.QtGui import QFontMetrics
 from PySide6.QtWidgets import (
     QFileDialog,
@@ -53,6 +53,24 @@ def _text(value: Any) -> str:
     return value if isinstance(value, str) else ""
 
 
+def default_player() -> Any:
+    """A Qt Multimedia player on the default output, or None when the machine has no audio output
+    (or Qt Multimedia cannot load): the Listen button is then switched off, never an error.
+    The backend was chosen at start-up by ``audio_backend.apply`` (PulseAudio when PipeWire is broken)."""
+    try:
+        from PySide6.QtMultimedia import QAudioOutput, QMediaDevices, QMediaPlayer
+
+        if not QMediaDevices.audioOutputs():
+            return None
+        player = QMediaPlayer()
+        out = QAudioOutput()
+        player.setAudioOutput(out)
+        player._cfa4_output = out  # type: ignore[attr-defined]  # keeps the output alive with the player
+        return player
+    except Exception:  # noqa: BLE001 - a missing or broken audio stack must not stop the panel
+        return None
+
+
 class SfxPanel(QWidget):
     """Window ▸ Sound Effects."""
 
@@ -66,9 +84,14 @@ class SfxPanel(QWidget):
         self.settings: QSettings | None = None
         self.folder = ""
         self.current: str | None = None
+        self._file = ""
         self._autoloaded = False
         # a file dialog tests replace: (title, start) -> folder or ""
         self.pick_folder: Callable[[str, str], str] = lambda title, start: QFileDialog.getExistingDirectory(self, title, start)
+        # builds the player on first use; tests replace it
+        self.make_player: Callable[[], Any] = default_player
+        self.player: Any = None
+        self._player_tried = False
 
         root = QVBoxLayout(self)
         root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
@@ -112,6 +135,11 @@ class SfxPanel(QWidget):
         self.credit.setWordWrap(True)
         for w in (self.license, self.source, self.credit):
             root.addWidget(w)
+        self.listen_button = QPushButton(tr("Listen"), self)
+        self.listen_button.setObjectName("sfx.listen")
+        self.listen_button.setEnabled(False)
+        self.listen_button.clicked.connect(self.listen)
+        root.addWidget(self.listen_button)
         self.place_button = QPushButton(tr("Place at playhead"), self)
         self.place_button.setObjectName("sfx.place")
         self.place_button.setEnabled(False)
@@ -222,6 +250,8 @@ class SfxPanel(QWidget):
             for w in (self.name, self.license, self.source, self.credit):
                 w.setText("")
             self.place_button.setEnabled(False)
+            self._stop_listening()
+            self.listen_button.setEnabled(False)
             return
         lic = _dict(d.get("license"))
         self.name.setText(_text(d.get("name")))
@@ -230,6 +260,48 @@ class SfxPanel(QWidget):
         credit = _text(lic.get("attribution"))
         self.credit.setText(fmt("Credit: {credit}", credit=credit) if credit else "")
         self.place_button.setEnabled(True)
+        self._file = _text(d.get("file"))
+        self._stop_listening()
+        self.listen_button.setEnabled(bool(self._file) and self._get_player() is not None)
+
+    # ----- listen before placing -----
+    def _get_player(self) -> Any:
+        if not self._player_tried:
+            self._player_tried = True
+            self.player = self.make_player()
+            if self.player is not None:
+                self.player.playbackStateChanged.connect(self._playback_changed)
+        return self.player
+
+    def listen(self) -> None:
+        """Plays the chosen sound from the catalogue on the default output; a second click stops it.
+        Nothing is imported or placed, and the project is not touched."""
+        player = self._get_player()
+        if player is None or not self._file:
+            return
+        if self.listen_button.text() == tr("Stop"):
+            self._stop_listening()
+            return
+        try:
+            player.setSource(QUrl.fromLocalFile(self._file))
+            player.play()
+        except Exception as e:  # noqa: BLE001 - playback trouble is shown, not raised
+            self._say(str(e))
+            return
+        self.listen_button.setText(tr("Stop"))
+
+    def _stop_listening(self) -> None:
+        if self.player is not None:
+            try:
+                self.player.stop()
+            except Exception:  # noqa: BLE001
+                pass
+        self.listen_button.setText(tr("Listen"))
+
+    def _playback_changed(self, state: Any) -> None:
+        # the sound ended by itself: the button goes back to Listen
+        if getattr(state, "name", "") == "StoppedState" or state == 0:
+            self.listen_button.setText(tr("Listen"))
 
     def place(self) -> None:
         if self.current is not None:

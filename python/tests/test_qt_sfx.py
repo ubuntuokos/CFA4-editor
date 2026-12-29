@@ -43,7 +43,7 @@ class FakeEngine:
             rows = [s for s in SOUNDS if q in str(s["name"]).lower() or q in str(s["id"])]
             reply = {"sounds": rows, "total": len(rows)}
         elif command == "sfx.get":
-            reply = next(dict(s, sha256="0" * 64) for s in SOUNDS if s["id"] == params["sfx"])
+            reply = next(dict(s, sha256="0" * 64, file="/sounds/" + str(s["id"]) + ".wav") for s in SOUNDS if s["id"] == params["sfx"])
         if on_reply:
             on_reply(reply, None)
         return len(self.calls)
@@ -124,3 +124,54 @@ def test_the_folder_is_remembered_and_loaded_on_first_show(app: Any) -> None:
     p.watch(True)
     assert len(e.calls) == n, "loaded once"
     s.remove(sp.SETTINGS_KEY)
+
+
+class FakePlayer(QtCore.QObject):
+    playbackStateChanged = QtCore.Signal(object)
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.log: list[str] = []
+
+    def setSource(self, url: Any) -> None:
+        self.log.append("source " + url.toLocalFile())
+
+    def play(self) -> None:
+        self.log.append("play")
+
+    def stop(self) -> None:
+        self.log.append("stop")
+
+
+def test_listen_plays_the_chosen_sound_and_stops_on_a_second_click(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    player = FakePlayer()
+    p.make_player = lambda: player
+    p.load_folder("/sounds")
+    assert not p.listen_button.isEnabled()
+    p.select("door-slam")
+    assert p.listen_button.isEnabled() and p.listen_button.text() == "Listen"
+    p.listen_button.click()
+    assert player.log[-2:] == ["source /sounds/door-slam.wav", "play"] and p.listen_button.text() == "Stop"
+    p.listen_button.click()
+    assert player.log[-1] == "stop" and p.listen_button.text() == "Listen"
+    # the sound ends by itself
+    p.listen_button.click()
+    player.playbackStateChanged.emit(0)
+    assert p.listen_button.text() == "Listen"
+    # choosing another sound stops the playing one; nothing is placed or sent to the project
+    p.listen_button.click()
+    p.select("whoosh-1")
+    assert player.log[-1] == "stop"
+    assert not any(c == "sfx.place" for c, _ in e.calls)
+
+
+def test_listen_is_off_without_an_audio_output(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.make_player = lambda: None
+    p.load_folder("/sounds")
+    p.select("door-slam")
+    assert p.place_button.isEnabled() and not p.listen_button.isEnabled()
+    p.listen()  # no player: nothing happens
