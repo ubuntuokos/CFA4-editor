@@ -16,7 +16,7 @@
 #     (not 効果), ぼかし, 音量, ビデオ, 再生ヘッド, イン点/アウト点.
 #   - "Horizontal"/"Vertical" are 水平/垂直 (guides, blur, axes); vertical text is "Vertical Text".
 
-	Do not change	変更しない
+	All KDMs	すべての KDM
 
 # System appearance modes and theme cards.
 
@@ -168,3 +168,4 @@
 # DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
 # AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
 # CFA4-HUMANIZER-001
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)

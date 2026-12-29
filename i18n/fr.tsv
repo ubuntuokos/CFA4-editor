@@ -16,7 +16,7 @@
 # décalage, overwrite = écraser, scopes = oscilloscopes, preferences =
 # Préférences, settings = paramètres.
 
-	Do not change	Ne pas modifier
+	All KDMs	Tous les KDM
 
 
 
@@ -164,3 +164,4 @@
 # DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
 # AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
 # CFA4-HUMANIZER-001
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)

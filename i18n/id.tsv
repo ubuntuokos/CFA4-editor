@@ -21,7 +21,7 @@
 # thumbnail = gambar mini, voice-over = sulih suara, default = bawaan, preferences =
 # Preferensi, settings = pengaturan.
 
-	Do not change	Jangan ubah
+	All KDMs	Semua KDM
 
 # View ▸ Reset Interface Zoom (#2253).
 
@@ -167,3 +167,4 @@
 # DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
 # AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
 # CFA4-HUMANIZER-001
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)

@@ -7,7 +7,7 @@
 # copied; add entries the same way. Product and format names (CFA4, AAF, EDL…) keep
 # their spelling.
 
-	Do not change	Ne változtassa
+	All KDMs	Minden KDM
 # Multi-camera (panels/multicam.py)
 # Remix (panels/remix.py)
 # Settings ▸ Media Backends and Help ▸ Restricted Codecs (ADR 0005, docs/licensing.md §7)
@@ -150,3 +150,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 # DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
 # AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
 # CFA4-HUMANIZER-001
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)

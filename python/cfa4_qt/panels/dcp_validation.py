@@ -81,6 +81,8 @@ DETAIL_GROUPS = {
     "MainClosedCaption": ("subtitle", "Subtitle"),
     "ClosedSubtitle": ("subtitle", "Subtitle"),
 }
+# the engine takes at most this many KDM files per validation (dcp.validate)
+KDM_LIMIT = 64
 CERT_ROLES = {"signer": N_("Signer"), "intermediate": N_("Intermediate"), "root": N_("Root")}
 # worst first: the findings table lists what needs attention before what passed
 STATUS_ORDER = ("FAIL", "WARNING", "UNCHECKED", "INTERRUPTED", "SKIPPED", "NOT_APPLICABLE", "PASS")
@@ -160,6 +162,23 @@ class DcpValidationDialog(QDialog):
         self.cancel_button.setObjectName("dcpval.cancel")
         self.cancel_button.setEnabled(False)
         self.cancel_button.clicked.connect(self.cancel_check)
+
+        # DCP-33: Key Delivery Messages and the target device certificate. Only their public part is read
+        # (the engine never takes a private key); nothing is stored beyond these paths.
+        self.kdms: list[str] = []
+        self.recipient_certificate = ""
+        self.kdm_button = QPushButton(tr("KDM…"), self)
+        self.kdm_button.setObjectName("dcpval.kdm")
+        self.kdm_button.clicked.connect(self._choose_kdms)
+        self.certificate_button = QPushButton(tr("Target certificate…"), self)
+        self.certificate_button.setObjectName("dcpval.certificate")
+        self.certificate_button.clicked.connect(self._choose_certificate)
+        self.kdm_clear = QPushButton(tr("Clear"), self)
+        self.kdm_clear.setObjectName("dcpval.kdmClear")
+        self.kdm_clear.clicked.connect(self._clear_kdms)
+        self.kdm_label = QLabel(self)
+        self.kdm_label.setObjectName("dcpval.kdmLabel")
+        self._kdm_items: dict[str, QTreeWidgetItem] = {}
 
         self.verdict = QLabel(self)
         self.verdict.setObjectName("dcpval.verdict")
@@ -257,6 +276,11 @@ class DcpValidationDialog(QDialog):
         top.addWidget(self.profile)
         top.addWidget(self.run_button)
         top.addWidget(self.cancel_button)
+        kdm_row = QHBoxLayout()
+        kdm_row.addWidget(self.kdm_button)
+        kdm_row.addWidget(self.certificate_button)
+        kdm_row.addWidget(self.kdm_clear)
+        kdm_row.addWidget(self.kdm_label, 1)
         bottom = QHBoxLayout()
         bottom.addWidget(self.message, 1)
         bottom.addWidget(self.repair_button)
@@ -266,6 +290,7 @@ class DcpValidationDialog(QDialog):
         bottom.addWidget(close)
         layout = QVBoxLayout(self)
         layout.addLayout(top)
+        layout.addLayout(kdm_row)
         layout.addWidget(self.verdict)
         layout.addWidget(self.summary)
         layout.addWidget(self.detail_note)
@@ -277,6 +302,7 @@ class DcpValidationDialog(QDialog):
         self._poll.timeout.connect(self._poll_job)
         self._profiles_loaded = False
         self._rule_titles: dict[str, str] = {}
+        self._update_kdm_label()
 
     # ----- opening -----
     def open_for(self, root: str | None = None) -> None:
@@ -316,6 +342,39 @@ class DcpValidationDialog(QDialog):
         if path:
             self.folder.setText(path)
 
+    def _choose_kdms(self) -> None:
+        start = os.path.dirname(self.kdms[0]) if self.kdms else (self.folder.text() or os.path.expanduser("~"))
+        paths, _filter = QFileDialog.getOpenFileNames(
+            self, tr("Choose the KDM files"), start, tr("KDM files (*.xml);;All files (*)")
+        )
+        if paths:
+            self.kdms = list(paths)[:KDM_LIMIT]
+            self._update_kdm_label()
+
+    def _choose_certificate(self) -> None:
+        start = os.path.dirname(self.recipient_certificate) if self.recipient_certificate else os.path.expanduser("~")
+        path, _filter = QFileDialog.getOpenFileName(
+            self,
+            tr("Choose the target device certificate"),
+            start,
+            tr("Certificates (*.pem *.crt *.cer *.der);;All files (*)"),
+        )
+        if path:
+            self.recipient_certificate = path
+            self._update_kdm_label()
+
+    def _clear_kdms(self) -> None:
+        self.kdms = []
+        self.recipient_certificate = ""
+        self._update_kdm_label()
+
+    def _update_kdm_label(self) -> None:
+        parts = [fmt("KDM files: {n}", n=len(self.kdms))] if self.kdms else [tr("No KDM selected")]
+        if self.recipient_certificate:
+            parts.append(fmt("Target certificate: {name}", name=os.path.basename(self.recipient_certificate)))
+        self.kdm_label.setText(" · ".join(parts))
+        self.kdm_clear.setEnabled(bool(self.kdms or self.recipient_certificate))
+
     def _show_error(self, message: str) -> None:
         self.message.setText(str(message))
 
@@ -354,6 +413,10 @@ class DcpValidationDialog(QDialog):
         profile = self.profile.currentData()
         if profile:
             params["profile"] = profile
+        if self.kdms:
+            params["kdm"] = list(self.kdms)
+        if self.recipient_certificate:
+            params["recipientCertificate"] = self.recipient_certificate
         self.engine.execute(
             "dcp.validate", params, on_reply=self._current(self._on_started), on_error=self._current(self._run_failed)
         )
@@ -370,6 +433,7 @@ class DcpValidationDialog(QDialog):
         for tree in (self.package, self.composition, self.details, self.security):
             tree.clear()
         self._package_items = {}
+        self._kdm_items = {}
         self._asset_paths = {}
         self.text.clear()
         self.message.setText("")
@@ -528,6 +592,7 @@ class DcpValidationDialog(QDialog):
         for tree in (self.package, self.composition, self.details, self.security):
             tree.clear()
         self._package_items = {}
+        self._kdm_items = {}
         self._asset_paths = {
             str(f["id"]): str(f["path"]) for f in result.get("files") or [] if isinstance(f, dict) and f.get("id") and f.get("path")
         }
@@ -535,6 +600,7 @@ class DcpValidationDialog(QDialog):
         self._show_compositions(result.get("compositions"))
         self._show_details(result.get("compositions"))
         self._show_security(result.get("security"))
+        self._show_kdm(self.report.get("findings"))
 
     def _show_package(self, info: dict[str, Any]) -> None:
         amap = info.get("assetMap") or {}
@@ -634,6 +700,32 @@ class DcpValidationDialog(QDialog):
         encrypted.setExpanded(True)
         self.security.resizeColumnToContents(0)
 
+    def _show_kdm(self, findings: Any) -> None:
+        """The results of ``DCP.KDM.*`` (DCP-33), by KDM file; none when the profile has no KDM rule."""
+        rows = [f for f in sorted_findings(findings) if str(f.get("rule") or "").startswith("DCP.KDM.")]
+        if not rows:
+            return
+        group = _node(self.security, tr("KDM checks"))
+        files: dict[str, QTreeWidgetItem] = {}
+        for f in sorted(rows, key=lambda r: str(r.get("rule"))):
+            loc = f.get("location")
+            name = str(loc.get("file") or "") if isinstance(loc, dict) else ""
+            if name not in files:
+                files[name] = _node(group, name or tr("All KDMs"))
+                if name:
+                    self._kdm_items[name] = files[name]
+            status = str(f.get("status") or "")
+            title = self._rule_title(f.get("rule")) or str(f.get("rule") or "")
+            label = f"{f.get('rule')}  {title}" if title != str(f.get("rule")) else title
+            row = _node(files[name], label, tr(STATUSES.get(status, status)))
+            if status in COLORS:
+                row.setForeground(1, QColor(COLORS[status]))
+            _node(row, f.get("message"))
+        group.setExpanded(True)
+        for item in files.values():
+            item.setExpanded(True)
+        self.security.resizeColumnToContents(0)
+
     def _show_chain(self, parent: QTreeWidgetItem, c: dict[str, Any]) -> None:
         """One signed document: whether its signature verifies, then the certificates signer first."""
         if c.get("error"):
@@ -672,6 +764,13 @@ class DcpValidationDialog(QDialog):
         if item is None:
             return
         path = item.text().split(" › ")[0].split(" (")[0]
+        kdm = self._kdm_items.get(path)
+        if kdm is not None:
+            # a KDM is not part of the package: its results are on the Security tab
+            self.tabs.setCurrentWidget(self.security)
+            self.security.setCurrentItem(kdm)
+            self.security.scrollToItem(kdm)
+            return
         target = self._package_items.get(path)
         if target is None:
             # a finding that names only an asset id (``location.asset``): the asset map knows its file

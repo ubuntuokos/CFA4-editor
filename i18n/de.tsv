@@ -18,7 +18,7 @@
 # Lumetri highlights = Lichter, shadows = Tiefen, midtones = Mitteltöne. Keys: Shift = Umschalt,
 # Option = Wahl, Ctrl = Strg.
 
-	Do not change	Nicht ändern
+	All KDMs	Alle KDMs
 
 
 # Beyond the menus, in the order of the Spanish catalog.
@@ -166,3 +166,4 @@
 # DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
 # AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
 # CFA4-HUMANIZER-001
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)

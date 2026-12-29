@@ -20,7 +20,7 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see bg.tsv.attribution.
 
-	Do not change	Без промяна
+	All KDMs	Всички KDM
 export.summary	Low	ниско
 
 
@@ -160,3 +160,4 @@ export.summary	Low	ниско
 # DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
 # AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
 # CFA4-HUMANIZER-001
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)

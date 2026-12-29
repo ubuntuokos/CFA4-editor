@@ -9,7 +9,7 @@
 # interface was added by CFA4 contributors (PR #827, then the top-level catalog), GPL-3.0-or-later;
 # see uk.tsv.attribution. A native-speaker review is welcome.
 
-	Do not change	Не змінювати
+	All KDMs	Усі KDM
 
 # Language names in the language menu: the English variants keep their English names.
 
@@ -142,3 +142,4 @@
 # DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
 # AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
 # CFA4-HUMANIZER-001
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)

@@ -8,7 +8,7 @@
 # spelling. Hangul is drawn with an installed system font (Noto Sans CJK KR,
 # NanumGothic…, see cjk.rs); native-speaker review welcome.
 
-	Do not change	변경 안 함
+	All KDMs	모든 KDM
 # View ▸ Reset Interface Zoom (#2253).
 
 # ---------------------------------------------------------------------------------------------
@@ -153,3 +153,4 @@
 # DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
 # AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
 # CFA4-HUMANIZER-001
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
