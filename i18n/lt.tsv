@@ -7125,3 +7125,5 @@ export.summary	Low	žema
 	Camera control is not available in this package.	Kameros valdymas šiame pakete neprieinamas.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Nepavyko įkelti studijos {name}: {error}
+	Audio Input	Garso įvestis
+	Audio Output	Garso išvestis

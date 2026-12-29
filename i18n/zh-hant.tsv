@@ -7121,3 +7121,5 @@ export.summary	Low	低
 	Camera control is not available in this package.	此套件無法使用攝影機控制。
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
+	Audio Input	音訊輸入
+	Audio Output	音訊輸出

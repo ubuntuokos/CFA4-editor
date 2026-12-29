@@ -7122,3 +7122,5 @@ export.summary	Low	thấp
 	Camera control is not available in this package.	Không thể điều khiển máy ảnh trong gói này.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
+	Audio Input	Đầu vào âm thanh
+	Audio Output	Đầu ra âm thanh

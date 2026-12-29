@@ -7131,3 +7131,5 @@
 	Camera control is not available in this package.	このパッケージではカメラ制御は利用できません。
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}
+	Audio Input	オーディオ入力
+	Audio Output	オーディオ出力

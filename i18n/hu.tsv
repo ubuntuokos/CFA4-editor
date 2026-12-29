@@ -7389,3 +7389,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Camera control is not available in this package.	A kameravezérlés ebben a csomagban nem érhető el.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
+	Audio Input	Hangbemenet
+	Audio Output	Hangkimenet

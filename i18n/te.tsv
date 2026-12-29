@@ -7067,3 +7067,5 @@ export.summary	Low	తక్కువ
 	Camera control is not available in this package.	ఈ ప్యాకేజీలో కెమెరా నియంత్రణ అందుబాటులో లేదు.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	{name} స్టూడియోను లోడ్ చేయడం సాధ్యం కాలేదు: {error}
+	Audio Input	ఆడియో ఇన్పుట్
+	Audio Output	ఆడియో అవుట్పుట్

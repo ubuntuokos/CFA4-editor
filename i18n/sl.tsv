@@ -7125,3 +7125,5 @@ export.summary	Low	nizka
 	Camera control is not available in this package.	Upravljanje kamere v tem paketu ni na voljo.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studia {name} ni bilo mogoče naložiti: {error}
+	Audio Input	Zvočni vhod
+	Audio Output	Zvočni izhod

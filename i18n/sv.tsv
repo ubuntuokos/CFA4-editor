@@ -7124,3 +7124,5 @@ export.summary	Low	låg
 	Camera control is not available in this package.	Kamerastyrning är inte tillgänglig i det här paketet.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studion {name} kunde inte läsas in: {error}
+	Audio Input	Ljudingång
+	Audio Output	Ljudutgång

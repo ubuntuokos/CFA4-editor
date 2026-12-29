@@ -7143,3 +7143,5 @@
 	Camera control is not available in this package.	Die Kamerasteuerung ist in diesem Paket nicht verfügbar.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Das Studio {name} konnte nicht geladen werden: {error}
+	Audio Input	Audioeingang
+	Audio Output	Audioausgang
