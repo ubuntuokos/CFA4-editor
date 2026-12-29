@@ -7240,3 +7240,30 @@
 	Text to Speech script	Roteiro da conversão de texto em fala
 	Tidy up	Arrumar
 	{count} sentences start with “{word}”	{count} frases começam com “{word}”
+	Explainers	Explicativos
+	Explainer – Process	Explicativo – processo
+	Explainer – Comparison	Explicativo – comparação
+	Explainer – Timeline	Explicativo – linha do tempo
+	Explainer – Big Number	Explicativo – número grande
+	Explainer – List	Explicativo – lista
+	Explainer – Architecture	Explicativo – arquitetura
+	Three to six steps joined by arrows.	De três a seis etapas ligadas por setas.
+	Two sides with a heading and three points each.	Dois lados, cada um com um título e três pontos.
+	Up to five dated events down a line.	Até cinco eventos datados ao longo de uma linha.
+	A large figure with a heading and an explanation.	Um número grande com título e explicação.
+	Up to five points that can appear one by one.	Até cinco pontos que podem aparecer um a um.
+	Four boxes joined by connectors that follow them.	Quatro caixas ligadas por conectores que as acompanham.
+	Step {n}	Etapa {n}
+	Show Step {n}	Mostrar etapa {n}
+	Event {n}	Evento {n}
+	Show Event {n}	Mostrar evento {n}
+	Point {n}	Ponto {n}
+	Show Point {n}	Mostrar ponto {n}
+	Box {n}	Caixa {n}
+	Show Box {n}	Mostrar caixa {n}
+	Left Heading	Título esquerdo
+	Right Heading	Título direito
+	Left Point {n}	Ponto esquerdo {n}
+	Right Point {n}	Ponto direito {n}
+	Number Color	Cor do número
+	Caption	Legenda

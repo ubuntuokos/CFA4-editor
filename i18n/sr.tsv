@@ -7230,3 +7230,30 @@ export.summary	Low	низак
 	Text to Speech script	Предложак за претварање текста у говор
 	Tidy up	Среди
 	{count} sentences start with “{word}”	Реченице које почињу речју „{word}“: {count}
+	Explainers	Објашњења
+	Explainer – Process	Објашњење – поступак
+	Explainer – Comparison	Објашњење – поређење
+	Explainer – Timeline	Објашњење – временска линија
+	Explainer – Big Number	Објашњење – велики број
+	Explainer – List	Објашњење – списак
+	Explainer – Architecture	Објашњење – архитектура
+	Three to six steps joined by arrows.	Од три до шест корака повезаних стрелицама.
+	Two sides with a heading and three points each.	Две стране са насловом и по три тачке.
+	Up to five dated events down a line.	До пет датираних догађаја дуж линије.
+	A large figure with a heading and an explanation.	Велики број са насловом и објашњењем.
+	Up to five points that can appear one by one.	До пет тачака које могу да се појављују једна по једна.
+	Four boxes joined by connectors that follow them.	Четири оквира повезана спојницама које их прате.
+	Step {n}	Корак {n}
+	Show Step {n}	Прикажи корак {n}
+	Event {n}	Догађај {n}
+	Show Event {n}	Прикажи догађај {n}
+	Point {n}	Тачка {n}
+	Show Point {n}	Прикажи тачку {n}
+	Box {n}	Оквир {n}
+	Show Box {n}	Прикажи оквир {n}
+	Left Heading	Леви наслов
+	Right Heading	Десни наслов
+	Left Point {n}	Лева тачка {n}
+	Right Point {n}	Десна тачка {n}
+	Number Color	Боја броја
+	Caption	Натпис

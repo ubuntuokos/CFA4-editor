@@ -7232,3 +7232,30 @@ export.summary	Low	matala
 	Text to Speech script	Puhesynteesin käsikirjoitus
 	Tidy up	Siisti
 	{count} sentences start with “{word}”	{count} virkettä alkaa sanalla ”{word}”
+	Explainers	Selittävät
+	Explainer – Process	Selitys – prosessi
+	Explainer – Comparison	Selitys – vertailu
+	Explainer – Timeline	Selitys – aikajana
+	Explainer – Big Number	Selitys – suuri luku
+	Explainer – List	Selitys – luettelo
+	Explainer – Architecture	Selitys – arkkitehtuuri
+	Three to six steps joined by arrows.	Kolmesta kuuteen nuolin yhdistettyä vaihetta.
+	Two sides with a heading and three points each.	Kaksi puolta, kummallakin otsikko ja kolme kohtaa.
+	Up to five dated events down a line.	Enintään viisi päivättyä tapahtumaa viivan varrella.
+	A large figure with a heading and an explanation.	Suuri luku, otsikko ja selitys.
+	Up to five points that can appear one by one.	Enintään viisi kohtaa, jotka voivat ilmestyä yksi kerrallaan.
+	Four boxes joined by connectors that follow them.	Neljä laatikkoa, joita yhdistävät niitä seuraavat liitinviivat.
+	Step {n}	Vaihe {n}
+	Show Step {n}	Näytä vaihe {n}
+	Event {n}	Tapahtuma {n}
+	Show Event {n}	Näytä tapahtuma {n}
+	Point {n}	Kohta {n}
+	Show Point {n}	Näytä kohta {n}
+	Box {n}	Laatikko {n}
+	Show Box {n}	Näytä laatikko {n}
+	Left Heading	Vasen otsikko
+	Right Heading	Oikea otsikko
+	Left Point {n}	Vasen kohta {n}
+	Right Point {n}	Oikea kohta {n}
+	Number Color	Luvun väri
+	Caption	Kuvateksti

@@ -7175,3 +7175,30 @@ export.summary	Low	తక్కువ
 	Text to Speech script	టెక్స్ట్ టు స్పీచ్ స్క్రిప్ట్
 	Tidy up	చక్కదిద్దు
 	{count} sentences start with “{word}”	{count} వాక్యాలు “{word}”తో మొదలవుతున్నాయి
+	Explainers	వివరణలు
+	Explainer – Process	వివరణ – ప్రక్రియ
+	Explainer – Comparison	వివరణ – పోలిక
+	Explainer – Timeline	వివరణ – కాలరేఖ
+	Explainer – Big Number	వివరణ – పెద్ద సంఖ్య
+	Explainer – List	వివరణ – జాబితా
+	Explainer – Architecture	వివరణ – నిర్మాణం
+	Three to six steps joined by arrows.	బాణాలతో కలిపిన మూడు నుండి ఆరు దశలు.
+	Two sides with a heading and three points each.	శీర్షిక, మూడు అంశాలు ఉన్న రెండు వైపులు.
+	Up to five dated events down a line.	రేఖ వెంట తేదీలతో ఐదు వరకు సంఘటనలు.
+	A large figure with a heading and an explanation.	శీర్షిక, వివరణతో ఒక పెద్ద సంఖ్య.
+	Up to five points that can appear one by one.	ఒక్కొక్కటిగా కనిపించగల ఐదు వరకు అంశాలు.
+	Four boxes joined by connectors that follow them.	వాటిని అనుసరించే గీతలతో కలిపిన నాలుగు పెట్టెలు.
+	Step {n}	దశ {n}
+	Show Step {n}	దశ {n} చూపు
+	Event {n}	సంఘటన {n}
+	Show Event {n}	సంఘటన {n} చూపు
+	Point {n}	అంశం {n}
+	Show Point {n}	అంశం {n} చూపు
+	Box {n}	పెట్టె {n}
+	Show Box {n}	పెట్టె {n} చూపు
+	Left Heading	ఎడమ శీర్షిక
+	Right Heading	కుడి శీర్షిక
+	Left Point {n}	ఎడమ అంశం {n}
+	Right Point {n}	కుడి అంశం {n}
+	Number Color	సంఖ్య రంగు
+	Caption	వ్యాఖ్య

@@ -7232,3 +7232,30 @@ export.summary	Low	madal
 	Text to Speech script	Kõnesünteesi tekst
 	Tidy up	Korrasta
 	{count} sentences start with “{word}”	{count} lauset algab sõnaga „{word}“
+	Explainers	Selgitavad
+	Explainer – Process	Selgitus – protsess
+	Explainer – Comparison	Selgitus – võrdlus
+	Explainer – Timeline	Selgitus – ajatelg
+	Explainer – Big Number	Selgitus – suur arv
+	Explainer – List	Selgitus – loend
+	Explainer – Architecture	Selgitus – arhitektuur
+	Three to six steps joined by arrows.	Kolm kuni kuus sammu, mida ühendavad nooled.
+	Two sides with a heading and three points each.	Kaks poolt, kummalgi pealkiri ja kolm punkti.
+	Up to five dated events down a line.	Kuni viis dateeritud sündmust joone ääres.
+	A large figure with a heading and an explanation.	Suur arv koos pealkirja ja selgitusega.
+	Up to five points that can appear one by one.	Kuni viis punkti, mis võivad ilmuda ükshaaval.
+	Four boxes joined by connectors that follow them.	Neli kasti, mida ühendavad nendega kaasas käivad jooned.
+	Step {n}	Samm {n}
+	Show Step {n}	Näita sammu {n}
+	Event {n}	Sündmus {n}
+	Show Event {n}	Näita sündmust {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Näita punkti {n}
+	Box {n}	Kast {n}
+	Show Box {n}	Näita kasti {n}
+	Left Heading	Vasak pealkiri
+	Right Heading	Parem pealkiri
+	Left Point {n}	Vasak punkt {n}
+	Right Point {n}	Parem punkt {n}
+	Number Color	Arvu värv
+	Caption	Pildiallkiri

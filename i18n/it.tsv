@@ -7230,3 +7230,30 @@
 	Text to Speech script	Copione della sintesi vocale
 	Tidy up	Riordina
 	{count} sentences start with “{word}”	{count} frasi iniziano con «{word}»
+	Explainers	Esplicativi
+	Explainer – Process	Esplicativo: processo
+	Explainer – Comparison	Esplicativo: confronto
+	Explainer – Timeline	Esplicativo: cronologia
+	Explainer – Big Number	Esplicativo: numero grande
+	Explainer – List	Esplicativo: elenco
+	Explainer – Architecture	Esplicativo: architettura
+	Three to six steps joined by arrows.	Da tre a sei passaggi uniti da frecce.
+	Two sides with a heading and three points each.	Due lati, ciascuno con un titolo e tre punti.
+	Up to five dated events down a line.	Fino a cinque eventi datati lungo una linea.
+	A large figure with a heading and an explanation.	Un numero grande con titolo e spiegazione.
+	Up to five points that can appear one by one.	Fino a cinque punti che possono comparire uno alla volta.
+	Four boxes joined by connectors that follow them.	Quattro riquadri uniti da connettori che li seguono.
+	Step {n}	Passaggio {n}
+	Show Step {n}	Mostra passaggio {n}
+	Event {n}	Evento {n}
+	Show Event {n}	Mostra evento {n}
+	Point {n}	Punto {n}
+	Show Point {n}	Mostra punto {n}
+	Box {n}	Riquadro {n}
+	Show Box {n}	Mostra riquadro {n}
+	Left Heading	Titolo sinistro
+	Right Heading	Titolo destro
+	Left Point {n}	Punto sinistro {n}
+	Right Point {n}	Punto destro {n}
+	Number Color	Colore del numero
+	Caption	Didascalia

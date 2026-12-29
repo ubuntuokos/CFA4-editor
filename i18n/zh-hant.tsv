@@ -7229,3 +7229,30 @@ export.summary	Low	低
 	Text to Speech script	文字轉語音腳本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 個句子以「{word}」開頭
+	Explainers	解說
+	Explainer – Process	解說 – 流程
+	Explainer – Comparison	解說 – 比較
+	Explainer – Timeline	解說 – 時間軸
+	Explainer – Big Number	解說 – 大數字
+	Explainer – List	解說 – 清單
+	Explainer – Architecture	解說 – 架構
+	Three to six steps joined by arrows.	以箭頭連接的三到六個步驟。
+	Two sides with a heading and three points each.	兩側各有一個標題和三個重點。
+	Up to five dated events down a line.	沿線排列的最多五個附日期事件。
+	A large figure with a heading and an explanation.	附標題與說明的大數字。
+	Up to five points that can appear one by one.	最多五個可逐一出現的重點。
+	Four boxes joined by connectors that follow them.	四個方框，以跟隨它們的連接線相連。
+	Step {n}	步驟 {n}
+	Show Step {n}	顯示步驟 {n}
+	Event {n}	事件 {n}
+	Show Event {n}	顯示事件 {n}
+	Point {n}	重點 {n}
+	Show Point {n}	顯示重點 {n}
+	Box {n}	方框 {n}
+	Show Box {n}	顯示方框 {n}
+	Left Heading	左側標題
+	Right Heading	右側標題
+	Left Point {n}	左側重點 {n}
+	Right Point {n}	右側重點 {n}
+	Number Color	數字顏色
+	Caption	說明文字

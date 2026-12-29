@@ -7232,3 +7232,30 @@ export.summary	Low	niska
 	Text to Speech script	Predložak za pretvaranje teksta u govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	{count} rečenica počinje riječju „{word}”
+	Explainers	Objašnjenja
+	Explainer – Process	Objašnjenje – postupak
+	Explainer – Comparison	Objašnjenje – usporedba
+	Explainer – Timeline	Objašnjenje – vremenska crta
+	Explainer – Big Number	Objašnjenje – veliki broj
+	Explainer – List	Objašnjenje – popis
+	Explainer – Architecture	Objašnjenje – arhitektura
+	Three to six steps joined by arrows.	Od tri do šest koraka povezanih strelicama.
+	Two sides with a heading and three points each.	Dvije strane s naslovom i po tri točke.
+	Up to five dated events down a line.	Do pet datiranih događaja uz crtu.
+	A large figure with a heading and an explanation.	Veliki broj s naslovom i objašnjenjem.
+	Up to five points that can appear one by one.	Do pet točaka koje se mogu pojavljivati jedna po jedna.
+	Four boxes joined by connectors that follow them.	Četiri okvira povezana spojnicama koje ih prate.
+	Step {n}	Korak {n}
+	Show Step {n}	Prikaži korak {n}
+	Event {n}	Događaj {n}
+	Show Event {n}	Prikaži događaj {n}
+	Point {n}	Točka {n}
+	Show Point {n}	Prikaži točku {n}
+	Box {n}	Okvir {n}
+	Show Box {n}	Prikaži okvir {n}
+	Left Heading	Lijevi naslov
+	Right Heading	Desni naslov
+	Left Point {n}	Lijeva točka {n}
+	Right Point {n}	Desna točka {n}
+	Number Color	Boja broja
+	Caption	Opis

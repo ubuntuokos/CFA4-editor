@@ -7224,3 +7224,30 @@
 	Text to Speech script	텍스트 음성 변환 원고
 	Tidy up	정돈
 	{count} sentences start with “{word}”	{count}개 문장이 “{word}”(으)로 시작합니다
+	Explainers	설명 영상
+	Explainer – Process	설명 – 과정
+	Explainer – Comparison	설명 – 비교
+	Explainer – Timeline	설명 – 타임라인
+	Explainer – Big Number	설명 – 큰 숫자
+	Explainer – List	설명 – 목록
+	Explainer – Architecture	설명 – 아키텍처
+	Three to six steps joined by arrows.	화살표로 연결한 3~6단계.
+	Two sides with a heading and three points each.	제목과 항목 세 개가 있는 두 쪽.
+	Up to five dated events down a line.	선을 따라 배치한 날짜별 사건(최대 5개).
+	A large figure with a heading and an explanation.	제목과 설명이 있는 큰 숫자.
+	Up to five points that can appear one by one.	하나씩 나타낼 수 있는 항목(최대 5개).
+	Four boxes joined by connectors that follow them.	따라 움직이는 연결선으로 이은 상자 네 개.
+	Step {n}	{n}단계
+	Show Step {n}	{n}단계 표시
+	Event {n}	사건 {n}
+	Show Event {n}	사건 {n} 표시
+	Point {n}	항목 {n}
+	Show Point {n}	항목 {n} 표시
+	Box {n}	상자 {n}
+	Show Box {n}	상자 {n} 표시
+	Left Heading	왼쪽 제목
+	Right Heading	오른쪽 제목
+	Left Point {n}	왼쪽 항목 {n}
+	Right Point {n}	오른쪽 항목 {n}
+	Number Color	숫자 색상
+	Caption	캡션

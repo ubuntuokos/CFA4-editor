@@ -7232,3 +7232,30 @@ export.summary	Low	lav
 	Text to Speech script	Manuskript til tekst til tale
 	Tidy up	Ryd op
 	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”
+	Explainers	Forklaringer
+	Explainer – Process	Forklaring – proces
+	Explainer – Comparison	Forklaring – sammenligning
+	Explainer – Timeline	Forklaring – tidslinje
+	Explainer – Big Number	Forklaring – stort tal
+	Explainer – List	Forklaring – liste
+	Explainer – Architecture	Forklaring – arkitektur
+	Three to six steps joined by arrows.	Tre til seks trin forbundet med pile.
+	Two sides with a heading and three points each.	To sider med en overskrift og tre punkter hver.
+	Up to five dated events down a line.	Op til fem daterede begivenheder langs en linje.
+	A large figure with a heading and an explanation.	Et stort tal med en overskrift og en forklaring.
+	Up to five points that can appear one by one.	Op til fem punkter, der kan dukke op et ad gangen.
+	Four boxes joined by connectors that follow them.	Fire bokse forbundet med forbindelseslinjer, der følger dem.
+	Step {n}	Trin {n}
+	Show Step {n}	Vis trin {n}
+	Event {n}	Begivenhed {n}
+	Show Event {n}	Vis begivenhed {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Vis punkt {n}
+	Box {n}	Boks {n}
+	Show Box {n}	Vis boks {n}
+	Left Heading	Venstre overskrift
+	Right Heading	Højre overskrift
+	Left Point {n}	Venstre punkt {n}
+	Right Point {n}	Højre punkt {n}
+	Number Color	Tallets farve
+	Caption	Billedtekst

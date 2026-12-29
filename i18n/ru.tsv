@@ -7213,3 +7213,30 @@
 	Text to Speech script	Сценарий озвучивания текста
 	Tidy up	Привести в порядок
 	{count} sentences start with “{word}”	Предложений, начинающихся с «{word}»: {count}
+	Explainers	Объясняющие
+	Explainer – Process	Объяснение – процесс
+	Explainer – Comparison	Объяснение – сравнение
+	Explainer – Timeline	Объяснение – хронология
+	Explainer – Big Number	Объяснение – крупное число
+	Explainer – List	Объяснение – список
+	Explainer – Architecture	Объяснение – архитектура
+	Three to six steps joined by arrows.	От трёх до шести шагов, соединённых стрелками.
+	Two sides with a heading and three points each.	Две стороны с заголовком и тремя пунктами.
+	Up to five dated events down a line.	До пяти датированных событий вдоль линии.
+	A large figure with a heading and an explanation.	Крупное число с заголовком и пояснением.
+	Up to five points that can appear one by one.	До пяти пунктов, которые могут появляться по одному.
+	Four boxes joined by connectors that follow them.	Четыре блока, соединённые следующими за ними связями.
+	Step {n}	Шаг {n}
+	Show Step {n}	Показывать шаг {n}
+	Event {n}	Событие {n}
+	Show Event {n}	Показывать событие {n}
+	Point {n}	Пункт {n}
+	Show Point {n}	Показывать пункт {n}
+	Box {n}	Блок {n}
+	Show Box {n}	Показывать блок {n}
+	Left Heading	Левый заголовок
+	Right Heading	Правый заголовок
+	Left Point {n}	Левый пункт {n}
+	Right Point {n}	Правый пункт {n}
+	Number Color	Цвет числа
+	Caption	Подпись

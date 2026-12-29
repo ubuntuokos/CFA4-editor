@@ -7238,3 +7238,30 @@
 	Text to Speech script	Naskah teks ke ucapan
 	Tidy up	Rapikan
 	{count} sentences start with “{word}”	{count} kalimat diawali dengan “{word}”
+	Explainers	Penjelas
+	Explainer – Process	Penjelas – proses
+	Explainer – Comparison	Penjelas – perbandingan
+	Explainer – Timeline	Penjelas – linimasa
+	Explainer – Big Number	Penjelas – angka besar
+	Explainer – List	Penjelas – daftar
+	Explainer – Architecture	Penjelas – arsitektur
+	Three to six steps joined by arrows.	Tiga sampai enam langkah yang dihubungkan panah.
+	Two sides with a heading and three points each.	Dua sisi, masing-masing dengan judul dan tiga poin.
+	Up to five dated events down a line.	Hingga lima peristiwa bertanggal di sepanjang garis.
+	A large figure with a heading and an explanation.	Angka besar dengan judul dan penjelasan.
+	Up to five points that can appear one by one.	Hingga lima poin yang dapat muncul satu per satu.
+	Four boxes joined by connectors that follow them.	Empat kotak yang dihubungkan konektor yang mengikutinya.
+	Step {n}	Langkah {n}
+	Show Step {n}	Tampilkan langkah {n}
+	Event {n}	Peristiwa {n}
+	Show Event {n}	Tampilkan peristiwa {n}
+	Point {n}	Poin {n}
+	Show Point {n}	Tampilkan poin {n}
+	Box {n}	Kotak {n}
+	Show Box {n}	Tampilkan kotak {n}
+	Left Heading	Judul kiri
+	Right Heading	Judul kanan
+	Left Point {n}	Poin kiri {n}
+	Right Point {n}	Poin kanan {n}
+	Number Color	Warna angka
+	Caption	Keterangan

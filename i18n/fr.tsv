@@ -7235,3 +7235,30 @@
 	Text to Speech script	Script de synthèse vocale
 	Tidy up	Mettre au propre
 	{count} sentences start with “{word}”	{count} phrases commencent par « {word} »
+	Explainers	Explications
+	Explainer – Process	Explication – processus
+	Explainer – Comparison	Explication – comparaison
+	Explainer – Timeline	Explication – chronologie
+	Explainer – Big Number	Explication – grand chiffre
+	Explainer – List	Explication – liste
+	Explainer – Architecture	Explication – architecture
+	Three to six steps joined by arrows.	De trois à six étapes reliées par des flèches.
+	Two sides with a heading and three points each.	Deux côtés avec chacun un titre et trois points.
+	Up to five dated events down a line.	Jusqu’à cinq événements datés le long d’une ligne.
+	A large figure with a heading and an explanation.	Un grand chiffre avec un titre et une explication.
+	Up to five points that can appear one by one.	Jusqu’à cinq points qui peuvent apparaître un par un.
+	Four boxes joined by connectors that follow them.	Quatre cadres reliés par des connecteurs qui les suivent.
+	Step {n}	Étape {n}
+	Show Step {n}	Afficher l’étape {n}
+	Event {n}	Événement {n}
+	Show Event {n}	Afficher l’événement {n}
+	Point {n}	Point n° {n}
+	Show Point {n}	Afficher le point {n}
+	Box {n}	Cadre {n}
+	Show Box {n}	Afficher le cadre {n}
+	Left Heading	Titre de gauche
+	Right Heading	Titre de droite
+	Left Point {n}	Point de gauche {n}
+	Right Point {n}	Point de droite {n}
+	Number Color	Couleur du chiffre
+	Caption	Légende

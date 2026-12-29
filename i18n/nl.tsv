@@ -7230,3 +7230,30 @@ export.summary	Low	laag
 	Text to Speech script	Script voor tekst-naar-spraak
 	Tidy up	Opschonen
 	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’
+	Explainers	Uitleg
+	Explainer – Process	Uitleg – proces
+	Explainer – Comparison	Uitleg – vergelijking
+	Explainer – Timeline	Uitleg – tijdlijn
+	Explainer – Big Number	Uitleg – groot getal
+	Explainer – List	Uitleg – lijst
+	Explainer – Architecture	Uitleg – architectuur
+	Three to six steps joined by arrows.	Drie tot zes stappen, verbonden met pijlen.
+	Two sides with a heading and three points each.	Twee kanten met elk een kop en drie punten.
+	Up to five dated events down a line.	Tot vijf gedateerde gebeurtenissen langs een lijn.
+	A large figure with a heading and an explanation.	Een groot getal met een kop en toelichting.
+	Up to five points that can appear one by one.	Tot vijf punten die één voor één kunnen verschijnen.
+	Four boxes joined by connectors that follow them.	Vier vakken, verbonden door meebewegende verbindingslijnen.
+	Step {n}	Stap {n}
+	Show Step {n}	Stap {n} tonen
+	Event {n}	Gebeurtenis {n}
+	Show Event {n}	Gebeurtenis {n} tonen
+	Point {n}	Punt {n}
+	Show Point {n}	Punt {n} tonen
+	Box {n}	Vak {n}
+	Show Box {n}	Vak {n} tonen
+	Left Heading	Linkerkop
+	Right Heading	Rechterkop
+	Left Point {n}	Linkerpunt {n}
+	Right Point {n}	Rechterpunt {n}
+	Number Color	Kleur van het getal
+	Caption	Bijschrift

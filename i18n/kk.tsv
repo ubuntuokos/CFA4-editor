@@ -7232,3 +7232,30 @@ export.summary	Low	төмен
 	Text to Speech script	Мәтінді дыбыстау сценарийі
 	Tidy up	Ретке келтіру
 	{count} sentences start with “{word}”	{count} сөйлем «{word}» сөзінен басталады
+	Explainers	Түсіндірме
+	Explainer – Process	Түсіндірме – үдеріс
+	Explainer – Comparison	Түсіндірме – салыстыру
+	Explainer – Timeline	Түсіндірме – уақыт шкаласы
+	Explainer – Big Number	Түсіндірме – үлкен сан
+	Explainer – List	Түсіндірме – тізім
+	Explainer – Architecture	Түсіндірме – архитектура
+	Three to six steps joined by arrows.	Көрсеткілермен жалғанған үштен алтыға дейін қадам.
+	Two sides with a heading and three points each.	Әрқайсысында тақырып пен үш тармағы бар екі жақ.
+	Up to five dated events down a line.	Сызық бойындағы күні көрсетілген бес оқиғаға дейін.
+	A large figure with a heading and an explanation.	Тақырыбы мен түсіндірмесі бар үлкен сан.
+	Up to five points that can appear one by one.	Бір-бірден пайда бола алатын бес тармаққа дейін.
+	Four boxes joined by connectors that follow them.	Соңынан еретін байланыстармен жалғанған төрт жәшік.
+	Step {n}	{n}-қадам
+	Show Step {n}	{n}-қадамды көрсету
+	Event {n}	{n}-оқиға
+	Show Event {n}	{n}-оқиғаны көрсету
+	Point {n}	{n}-тармақ
+	Show Point {n}	{n}-тармақты көрсету
+	Box {n}	{n}-жәшік
+	Show Box {n}	{n}-жәшікті көрсету
+	Left Heading	Сол жақ тақырып
+	Right Heading	Оң жақ тақырып
+	Left Point {n}	Сол жақ {n}-тармақ
+	Right Point {n}	Оң жақ {n}-тармақ
+	Number Color	Сан түсі
+	Caption	Жазба

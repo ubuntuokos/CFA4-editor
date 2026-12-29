@@ -7233,3 +7233,30 @@ export.summary	Low	ниско
 	Text to Speech script	Сценарий за синтез на реч
 	Tidy up	Подреждане
 	{count} sentences start with “{word}”	{count} изречения започват с „{word}“
+	Explainers	Обяснителни
+	Explainer – Process	Обяснение – процес
+	Explainer – Comparison	Обяснение – сравнение
+	Explainer – Timeline	Обяснение – хронология
+	Explainer – Big Number	Обяснение – голямо число
+	Explainer – List	Обяснение – списък
+	Explainer – Architecture	Обяснение – архитектура
+	Three to six steps joined by arrows.	От три до шест стъпки, свързани със стрелки.
+	Two sides with a heading and three points each.	Две страни със заглавие и по три точки.
+	Up to five dated events down a line.	До пет датирани събития по линия.
+	A large figure with a heading and an explanation.	Голямо число със заглавие и пояснение.
+	Up to five points that can appear one by one.	До пет точки, които могат да се появяват една по една.
+	Four boxes joined by connectors that follow them.	Четири кутии, свързани с връзки, които ги следват.
+	Step {n}	Стъпка {n}
+	Show Step {n}	Показване на стъпка {n}
+	Event {n}	Събитие {n}
+	Show Event {n}	Показване на събитие {n}
+	Point {n}	Точка {n}
+	Show Point {n}	Показване на точка {n}
+	Box {n}	Кутия {n}
+	Show Box {n}	Показване на кутия {n}
+	Left Heading	Ляво заглавие
+	Right Heading	Дясно заглавие
+	Left Point {n}	Лява точка {n}
+	Right Point {n}	Дясна точка {n}
+	Number Color	Цвят на числото
+	Caption	Надпис

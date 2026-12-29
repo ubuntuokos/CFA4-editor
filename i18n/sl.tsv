@@ -7233,3 +7233,30 @@ export.summary	Low	nizka
 	Text to Speech script	Scenarij za pretvorbo besedila v govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	Stavki, ki se začnejo z „{word}“: {count}
+	Explainers	Razlagalne
+	Explainer – Process	Razlaga – postopek
+	Explainer – Comparison	Razlaga – primerjava
+	Explainer – Timeline	Razlaga – časovnica
+	Explainer – Big Number	Razlaga – veliko število
+	Explainer – List	Razlaga – seznam
+	Explainer – Architecture	Razlaga – arhitektura
+	Three to six steps joined by arrows.	Od tri do šest korakov, povezanih s puščicami.
+	Two sides with a heading and three points each.	Dve strani z naslovom in po tremi točkami.
+	Up to five dated events down a line.	Do pet datiranih dogodkov ob črti.
+	A large figure with a heading and an explanation.	Veliko število z naslovom in razlago.
+	Up to five points that can appear one by one.	Do pet točk, ki se lahko prikazujejo ena za drugo.
+	Four boxes joined by connectors that follow them.	Štirje okvirji, povezani s povezavami, ki jim sledijo.
+	Step {n}	Korak {n}
+	Show Step {n}	Pokaži korak {n}
+	Event {n}	Dogodek {n}
+	Show Event {n}	Pokaži dogodek {n}
+	Point {n}	Točka {n}
+	Show Point {n}	Pokaži točko {n}
+	Box {n}	Okvir {n}
+	Show Box {n}	Pokaži okvir {n}
+	Left Heading	Levi naslov
+	Right Heading	Desni naslov
+	Left Point {n}	Leva točka {n}
+	Right Point {n}	Desna točka {n}
+	Number Color	Barva števila
+	Caption	Napis

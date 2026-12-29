@@ -7239,3 +7239,30 @@
 	Text to Speech script	テキスト読み上げの原稿
 	Tidy up	整える
 	{count} sentences start with “{word}”	{count}個の文が「{word}」で始まっています
+	Explainers	解説
+	Explainer – Process	解説 – プロセス
+	Explainer – Comparison	解説 – 比較
+	Explainer – Timeline	解説 – タイムライン
+	Explainer – Big Number	解説 – 大きな数字
+	Explainer – List	解説 – リスト
+	Explainer – Architecture	解説 – アーキテクチャ
+	Three to six steps joined by arrows.	矢印でつないだ3～6個のステップ。
+	Two sides with a heading and three points each.	見出しと3項目ずつの2つの面。
+	Up to five dated events down a line.	線に沿った日付付きの出来事（最大5件）。
+	A large figure with a heading and an explanation.	見出しと説明を添えた大きな数字。
+	Up to five points that can appear one by one.	1つずつ表示できる項目（最大5個）。
+	Four boxes joined by connectors that follow them.	追従するコネクタでつないだ4つのボックス。
+	Step {n}	ステップ {n}
+	Show Step {n}	ステップ {n} を表示
+	Event {n}	出来事 {n}
+	Show Event {n}	出来事 {n} を表示
+	Point {n}	項目 {n}
+	Show Point {n}	項目 {n} を表示
+	Box {n}	ボックス {n}
+	Show Box {n}	ボックス {n} を表示
+	Left Heading	左の見出し
+	Right Heading	右の見出し
+	Left Point {n}	左の項目 {n}
+	Right Point {n}	右の項目 {n}
+	Number Color	数字の色
+	Caption	キャプション

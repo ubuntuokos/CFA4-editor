@@ -7233,3 +7233,30 @@ export.summary	Low	დაბალი
 	Text to Speech script	ტექსტის გახმოვანების სცენარი
 	Tidy up	მოწესრიგება
 	{count} sentences start with “{word}”	{count} წინადადება იწყება სიტყვით „{word}“
+	Explainers	ამხსნელი
+	Explainer – Process	ახსნა – პროცესი
+	Explainer – Comparison	ახსნა – შედარება
+	Explainer – Timeline	ახსნა – ქრონოლოგია
+	Explainer – Big Number	ახსნა – დიდი რიცხვი
+	Explainer – List	ახსნა – სია
+	Explainer – Architecture	ახსნა – არქიტექტურა
+	Three to six steps joined by arrows.	სამიდან ექვსამდე ნაბიჯი, ისრებით შეერთებული.
+	Two sides with a heading and three points each.	ორი მხარე, თითოეულზე სათაური და სამი პუნქტი.
+	Up to five dated events down a line.	ხუთამდე დათარიღებული მოვლენა ხაზის გასწვრივ.
+	A large figure with a heading and an explanation.	დიდი რიცხვი სათაურითა და განმარტებით.
+	Up to five points that can appear one by one.	ხუთამდე პუნქტი, რომლებიც სათითაოდ შეიძლება გამოჩნდეს.
+	Four boxes joined by connectors that follow them.	ოთხი ყუთი, შეერთებული მათთან ერთად მოძრავი ხაზებით.
+	Step {n}	ნაბიჯი {n}
+	Show Step {n}	ნაბიჯი {n} ჩვენება
+	Event {n}	მოვლენა {n}
+	Show Event {n}	მოვლენა {n} ჩვენება
+	Point {n}	პუნქტი {n}
+	Show Point {n}	პუნქტი {n} ჩვენება
+	Box {n}	ყუთი {n}
+	Show Box {n}	ყუთი {n} ჩვენება
+	Left Heading	მარცხენა სათაური
+	Right Heading	მარჯვენა სათაური
+	Left Point {n}	მარცხენა პუნქტი {n}
+	Right Point {n}	მარჯვენა პუნქტი {n}
+	Number Color	რიცხვის ფერი
+	Caption	წარწერა

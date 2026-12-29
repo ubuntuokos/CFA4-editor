@@ -7232,3 +7232,30 @@ export.summary	Low	låg
 	Text to Speech script	Manus för text till tal
 	Tidy up	Snygga till
 	{count} sentences start with “{word}”	{count} meningar börjar med ”{word}”
+	Explainers	Förklaringar
+	Explainer – Process	Förklaring – process
+	Explainer – Comparison	Förklaring – jämförelse
+	Explainer – Timeline	Förklaring – tidslinje
+	Explainer – Big Number	Förklaring – stort tal
+	Explainer – List	Förklaring – lista
+	Explainer – Architecture	Förklaring – arkitektur
+	Three to six steps joined by arrows.	Tre till sex steg förbundna med pilar.
+	Two sides with a heading and three points each.	Två sidor med en rubrik och tre punkter var.
+	Up to five dated events down a line.	Upp till fem daterade händelser längs en linje.
+	A large figure with a heading and an explanation.	Ett stort tal med rubrik och förklaring.
+	Up to five points that can appear one by one.	Upp till fem punkter som kan visas en i taget.
+	Four boxes joined by connectors that follow them.	Fyra rutor förbundna med kopplingar som följer dem.
+	Step {n}	Steg {n}
+	Show Step {n}	Visa steg {n}
+	Event {n}	Händelse {n}
+	Show Event {n}	Visa händelse {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Visa punkt {n}
+	Box {n}	Ruta {n}
+	Show Box {n}	Visa ruta {n}
+	Left Heading	Vänster rubrik
+	Right Heading	Höger rubrik
+	Left Point {n}	Vänster punkt {n}
+	Right Point {n}	Höger punkt {n}
+	Number Color	Talets färg
+	Caption	Bildtext

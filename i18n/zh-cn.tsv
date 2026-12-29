@@ -7227,3 +7227,30 @@
 	Text to Speech script	文本转语音脚本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 个句子以“{word}”开头
+	Explainers	讲解
+	Explainer – Process	讲解 – 流程
+	Explainer – Comparison	讲解 – 对比
+	Explainer – Timeline	讲解 – 时间线
+	Explainer – Big Number	讲解 – 大数字
+	Explainer – List	讲解 – 列表
+	Explainer – Architecture	讲解 – 架构
+	Three to six steps joined by arrows.	用箭头连接的三到六个步骤。
+	Two sides with a heading and three points each.	两侧各有一个标题和三个要点。
+	Up to five dated events down a line.	沿线排列的最多五个带日期事件。
+	A large figure with a heading and an explanation.	带标题和说明的大数字。
+	Up to five points that can appear one by one.	最多五个可逐一出现的要点。
+	Four boxes joined by connectors that follow them.	四个方框，由跟随它们的连接线相连。
+	Step {n}	步骤 {n}
+	Show Step {n}	显示步骤 {n}
+	Event {n}	事件 {n}
+	Show Event {n}	显示事件 {n}
+	Point {n}	要点 {n}
+	Show Point {n}	显示要点 {n}
+	Box {n}	方框 {n}
+	Show Box {n}	显示方框 {n}
+	Left Heading	左侧标题
+	Right Heading	右侧标题
+	Left Point {n}	左侧要点 {n}
+	Right Point {n}	右侧要点 {n}
+	Number Color	数字颜色
+	Caption	说明文字

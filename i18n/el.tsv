@@ -7232,3 +7232,30 @@ export.summary	Low	χαμηλή
 	Text to Speech script	Σενάριο εκφώνησης από κείμενο
 	Tidy up	Τακτοποίηση
 	{count} sentences start with “{word}”	{count} προτάσεις αρχίζουν με «{word}»
+	Explainers	Επεξηγηματικά
+	Explainer – Process	Επεξήγηση – διαδικασία
+	Explainer – Comparison	Επεξήγηση – σύγκριση
+	Explainer – Timeline	Επεξήγηση – χρονολόγιο
+	Explainer – Big Number	Επεξήγηση – μεγάλος αριθμός
+	Explainer – List	Επεξήγηση – λίστα
+	Explainer – Architecture	Επεξήγηση – αρχιτεκτονική
+	Three to six steps joined by arrows.	Τρία έως έξι βήματα που ενώνονται με βέλη.
+	Two sides with a heading and three points each.	Δύο πλευρές με επικεφαλίδα και τρία σημεία η καθεμία.
+	Up to five dated events down a line.	Έως πέντε χρονολογημένα γεγονότα πάνω σε μια γραμμή.
+	A large figure with a heading and an explanation.	Ένας μεγάλος αριθμός με επικεφαλίδα και εξήγηση.
+	Up to five points that can appear one by one.	Έως πέντε σημεία που μπορούν να εμφανίζονται ένα ένα.
+	Four boxes joined by connectors that follow them.	Τέσσερα πλαίσια με συνδέσμους που τα ακολουθούν.
+	Step {n}	Βήμα {n}
+	Show Step {n}	Εμφάνιση βήματος {n}
+	Event {n}	Γεγονός {n}
+	Show Event {n}	Εμφάνιση γεγονότος {n}
+	Point {n}	Σημείο {n}
+	Show Point {n}	Εμφάνιση σημείου {n}
+	Box {n}	Πλαίσιο {n}
+	Show Box {n}	Εμφάνιση πλαισίου {n}
+	Left Heading	Αριστερή επικεφαλίδα
+	Right Heading	Δεξιά επικεφαλίδα
+	Left Point {n}	Αριστερό σημείο {n}
+	Right Point {n}	Δεξί σημείο {n}
+	Number Color	Χρώμα αριθμού
+	Caption	Λεζάντα

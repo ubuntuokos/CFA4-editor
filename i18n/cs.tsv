@@ -7230,3 +7230,30 @@ export.summary	Low	nízká
 	Text to Speech script	Scénář pro převod textu na řeč
 	Tidy up	Upravit
 	{count} sentences start with “{word}”	{count} vět začíná slovem „{word}“
+	Explainers	Vysvětlující
+	Explainer – Process	Vysvětlení – postup
+	Explainer – Comparison	Vysvětlení – srovnání
+	Explainer – Timeline	Vysvětlení – časová osa
+	Explainer – Big Number	Vysvětlení – velké číslo
+	Explainer – List	Vysvětlení – seznam
+	Explainer – Architecture	Vysvětlení – architektura
+	Three to six steps joined by arrows.	Tři až šest kroků spojených šipkami.
+	Two sides with a heading and three points each.	Dvě strany s nadpisem a třemi body.
+	Up to five dated events down a line.	Až pět datovaných událostí podél čáry.
+	A large figure with a heading and an explanation.	Velké číslo s nadpisem a vysvětlením.
+	Up to five points that can appear one by one.	Až pět bodů, které se mohou objevovat jeden po druhém.
+	Four boxes joined by connectors that follow them.	Čtyři rámečky spojené spojnicemi, které je sledují.
+	Step {n}	Krok {n}
+	Show Step {n}	Zobrazit krok {n}
+	Event {n}	Událost {n}
+	Show Event {n}	Zobrazit událost {n}
+	Point {n}	Bod {n}
+	Show Point {n}	Zobrazit bod {n}
+	Box {n}	Rámeček {n}
+	Show Box {n}	Zobrazit rámeček {n}
+	Left Heading	Levý nadpis
+	Right Heading	Pravý nadpis
+	Left Point {n}	Levý bod {n}
+	Right Point {n}	Pravý bod {n}
+	Number Color	Barva čísla
+	Caption	Popisek

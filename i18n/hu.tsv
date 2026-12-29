@@ -7497,3 +7497,30 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Text to Speech script	A szövegfelolvasó szövege
 	Tidy up	Rendezés
 	{count} sentences start with “{word}”	{count} mondat kezdődik ezzel: „{word}”
+	Explainers	Magyarázó sablonok
+	Explainer – Process	Magyarázó – folyamat
+	Explainer – Comparison	Magyarázó – összehasonlítás
+	Explainer – Timeline	Magyarázó – idővonal
+	Explainer – Big Number	Magyarázó – nagy szám
+	Explainer – List	Magyarázó – felsorolás
+	Explainer – Architecture	Magyarázó – architektúra
+	Three to six steps joined by arrows.	Három–hat lépés nyilakkal összekötve.
+	Two sides with a heading and three points each.	Két oldal, mindegyiken cím és három pont.
+	Up to five dated events down a line.	Legfeljebb öt keltezett esemény egy vonal mentén.
+	A large figure with a heading and an explanation.	Nagy szám címmel és magyarázattal.
+	Up to five points that can appear one by one.	Legfeljebb öt pont, amely egyenként is megjelenhet.
+	Four boxes joined by connectors that follow them.	Négy doboz, amelyeket velük mozgó összekötők kapcsolnak össze.
+	Step {n}	{n}. lépés
+	Show Step {n}	{n}. lépés megjelenítése
+	Event {n}	{n}. esemény
+	Show Event {n}	{n}. esemény megjelenítése
+	Point {n}	{n}. pont
+	Show Point {n}	{n}. pont megjelenítése
+	Box {n}	{n}. doboz
+	Show Box {n}	{n}. doboz megjelenítése
+	Left Heading	Bal oldali cím
+	Right Heading	Jobb oldali cím
+	Left Point {n}	Bal oldali {n}. pont
+	Right Point {n}	Jobb oldali {n}. pont
+	Number Color	A szám színe
+	Caption	Képaláírás

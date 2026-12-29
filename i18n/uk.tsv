@@ -7213,3 +7213,30 @@
 	Text to Speech script	Сценарій озвучення тексту
 	Tidy up	Упорядкувати
 	{count} sentences start with “{word}”	Речень, що починаються з «{word}»: {count}
+	Explainers	Пояснювальні
+	Explainer – Process	Пояснення – процес
+	Explainer – Comparison	Пояснення – порівняння
+	Explainer – Timeline	Пояснення – хронологія
+	Explainer – Big Number	Пояснення – велике число
+	Explainer – List	Пояснення – список
+	Explainer – Architecture	Пояснення – архітектура
+	Three to six steps joined by arrows.	Від трьох до шести кроків, з’єднаних стрілками.
+	Two sides with a heading and three points each.	Дві сторони із заголовком і трьома пунктами.
+	Up to five dated events down a line.	До п’яти датованих подій уздовж лінії.
+	A large figure with a heading and an explanation.	Велике число із заголовком і поясненням.
+	Up to five points that can appear one by one.	До п’яти пунктів, які можуть з’являтися по одному.
+	Four boxes joined by connectors that follow them.	Чотири блоки, з’єднані зв’язками, що рухаються за ними.
+	Step {n}	Крок {n}
+	Show Step {n}	Показувати крок {n}
+	Event {n}	Подія {n}
+	Show Event {n}	Показувати подію {n}
+	Point {n}	Пункт {n}
+	Show Point {n}	Показувати пункт {n}
+	Box {n}	Блок {n}
+	Show Box {n}	Показувати блок {n}
+	Left Heading	Лівий заголовок
+	Right Heading	Правий заголовок
+	Left Point {n}	Лівий пункт {n}
+	Right Point {n}	Правий пункт {n}
+	Number Color	Колір числа
+	Caption	Підпис

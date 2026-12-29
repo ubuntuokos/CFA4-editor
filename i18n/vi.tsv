@@ -7230,3 +7230,30 @@ export.summary	Low	thấp
 	Text to Speech script	Kịch bản chuyển văn bản thành giọng nói
 	Tidy up	Dọn gọn
 	{count} sentences start with “{word}”	{count} câu bắt đầu bằng “{word}”
+	Explainers	Giải thích
+	Explainer – Process	Giải thích – quy trình
+	Explainer – Comparison	Giải thích – so sánh
+	Explainer – Timeline	Giải thích – dòng thời gian
+	Explainer – Big Number	Giải thích – con số lớn
+	Explainer – List	Giải thích – danh sách
+	Explainer – Architecture	Giải thích – kiến trúc
+	Three to six steps joined by arrows.	Ba đến sáu bước nối bằng mũi tên.
+	Two sides with a heading and three points each.	Hai bên, mỗi bên có tiêu đề và ba ý.
+	Up to five dated events down a line.	Tối đa năm sự kiện có ngày tháng dọc một đường kẻ.
+	A large figure with a heading and an explanation.	Một con số lớn kèm tiêu đề và lời giải thích.
+	Up to five points that can appear one by one.	Tối đa năm ý có thể xuất hiện lần lượt.
+	Four boxes joined by connectors that follow them.	Bốn hộp nối bằng đường nối di chuyển theo chúng.
+	Step {n}	Bước {n}
+	Show Step {n}	Hiện bước {n}
+	Event {n}	Sự kiện {n}
+	Show Event {n}	Hiện sự kiện {n}
+	Point {n}	Ý {n}
+	Show Point {n}	Hiện ý {n}
+	Box {n}	Hộp {n}
+	Show Box {n}	Hiện hộp {n}
+	Left Heading	Tiêu đề trái
+	Right Heading	Tiêu đề phải
+	Left Point {n}	Ý bên trái {n}
+	Right Point {n}	Ý bên phải {n}
+	Number Color	Màu con số
+	Caption	Chú thích

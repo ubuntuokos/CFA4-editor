@@ -7251,3 +7251,30 @@
 	Text to Speech script	Sprechtext der Sprachausgabe
 	Tidy up	Aufräumen
 	{count} sentences start with “{word}”	{count} Sätze beginnen mit „{word}“
+	Explainers	Erklärvideos
+	Explainer – Process	Erklärung – Ablauf
+	Explainer – Comparison	Erklärung – Vergleich
+	Explainer – Timeline	Erklärung – Zeitleiste
+	Explainer – Big Number	Erklärung – große Zahl
+	Explainer – List	Erklärung – Liste
+	Explainer – Architecture	Erklärung – Architektur
+	Three to six steps joined by arrows.	Drei bis sechs Schritte, durch Pfeile verbunden.
+	Two sides with a heading and three points each.	Zwei Seiten mit je einer Überschrift und drei Punkten.
+	Up to five dated events down a line.	Bis zu fünf datierte Ereignisse entlang einer Linie.
+	A large figure with a heading and an explanation.	Eine große Zahl mit Überschrift und Erläuterung.
+	Up to five points that can appear one by one.	Bis zu fünf Punkte, die nacheinander erscheinen können.
+	Four boxes joined by connectors that follow them.	Vier Kästen, durch mitlaufende Verbinder verbunden.
+	Step {n}	Schritt {n}
+	Show Step {n}	Schritt {n} anzeigen
+	Event {n}	Ereignis {n}
+	Show Event {n}	Ereignis {n} anzeigen
+	Point {n}	Punkt {n}
+	Show Point {n}	Punkt {n} anzeigen
+	Box {n}	Kasten {n}
+	Show Box {n}	Kasten {n} anzeigen
+	Left Heading	Linke Überschrift
+	Right Heading	Rechte Überschrift
+	Left Point {n}	Linker Punkt {n}
+	Right Point {n}	Rechter Punkt {n}
+	Number Color	Farbe der Zahl
+	Caption	Bildunterschrift

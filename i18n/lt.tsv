@@ -7233,3 +7233,30 @@ export.summary	Low	žema
 	Text to Speech script	Teksto įgarsinimo scenarijus
 	Tidy up	Sutvarkyti
 	{count} sentences start with “{word}”	Sakinių, prasidedančių žodžiu „{word}“: {count}
+	Explainers	Aiškinamieji
+	Explainer – Process	Paaiškinimas – procesas
+	Explainer – Comparison	Paaiškinimas – palyginimas
+	Explainer – Timeline	Paaiškinimas – laiko juosta
+	Explainer – Big Number	Paaiškinimas – didelis skaičius
+	Explainer – List	Paaiškinimas – sąrašas
+	Explainer – Architecture	Paaiškinimas – architektūra
+	Three to six steps joined by arrows.	Nuo trijų iki šešių rodyklėmis sujungtų žingsnių.
+	Two sides with a heading and three points each.	Dvi pusės su antrašte ir trimis punktais.
+	Up to five dated events down a line.	Iki penkių datuotų įvykių išilgai linijos.
+	A large figure with a heading and an explanation.	Didelis skaičius su antrašte ir paaiškinimu.
+	Up to five points that can appear one by one.	Iki penkių punktų, galinčių pasirodyti po vieną.
+	Four boxes joined by connectors that follow them.	Keturi langeliai, sujungti juos sekančiomis jungtimis.
+	Step {n}	Žingsnis {n}
+	Show Step {n}	Rodyti žingsnį {n}
+	Event {n}	Įvykis {n}
+	Show Event {n}	Rodyti įvykį {n}
+	Point {n}	Punktas {n}
+	Show Point {n}	Rodyti punktą {n}
+	Box {n}	Langelis {n}
+	Show Box {n}	Rodyti langelį {n}
+	Left Heading	Kairioji antraštė
+	Right Heading	Dešinioji antraštė
+	Left Point {n}	Kairysis punktas {n}
+	Right Point {n}	Dešinysis punktas {n}
+	Number Color	Skaičiaus spalva
+	Caption	Antraštė po vaizdu
