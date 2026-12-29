@@ -374,6 +374,15 @@ class RecipeBrowserPanel(QWidget):
         self.slots.setObjectName("recipes.slots")
         self.slots.setWordWrap(True)
         rl.addWidget(self.slots)
+        # which selected clip goes into which slot (``bind`` / ``from`` and ``to``); empty until the
+        # recipe has several slots and the selection has at least that many clips
+        self.selection: list[int] = []
+        self.bind_host = QWidget(right)
+        self.bind_form = QFormLayout(self.bind_host)
+        self.bind_form.setContentsMargins(0, 0, 0, 0)
+        self.bind_boxes: list[tuple[str, QComboBox]] = []
+        self.bind_host.setVisible(False)
+        rl.addWidget(self.bind_host)
         self.form_host = QWidget(right)
         self.form = QFormLayout(self.form_host)
         self.form.setContentsMargins(0, 0, 0, 0)
@@ -684,6 +693,8 @@ class RecipeBrowserPanel(QWidget):
             self.summary.setText("")
             self.meta.setText("")
             self.slots.setText("")
+            self.bind_boxes = []
+            self.bind_host.setVisible(False)
             self.preview.set_curves([], 1.0)
             self.values.setText("")
             self._set_source("")
@@ -702,7 +713,43 @@ class RecipeBrowserPanel(QWidget):
             self.slots.setText("")
         for p in _list(r.get("parameters")):
             self._add_parameter(p)
+        self._rebuild_bind()
         self._set_source(json.dumps(r, indent=2, ensure_ascii=False))
+
+    def set_selection(self, clips: Any) -> None:
+        """The ids of the selected clips, in the engine's order (from the sequence)."""
+        ids = [c for c in _list(clips) if isinstance(c, int) and not isinstance(c, bool)][:64]
+        if ids == self.selection:
+            return
+        self.selection = ids
+        self._rebuild_bind()
+
+    def _rebuild_bind(self) -> None:
+        """One row per slot, each a choice among the selected clips; the first slot starts on the first clip."""
+        while self.bind_form.rowCount():
+            self.bind_form.removeRow(0)
+        self.bind_boxes = []
+        names = [str(s) for s in _list(_dict(self.detail).get("slots"))][:16]
+        if len(names) > 1 and len(self.selection) >= len(names):
+            for i, name in enumerate(names):
+                box = QComboBox(self.bind_host)
+                box.setObjectName(f"recipes.bind.{name}")
+                for clip in self.selection:
+                    box.addItem(f"#{clip}", clip)
+                box.setCurrentIndex(i)
+                self.bind_form.addRow(name, box)
+                self.bind_boxes.append((name, box))
+        self.bind_host.setVisible(bool(self.bind_boxes))
+
+    def bound_clips(self) -> dict[str, int] | None:
+        """The slot-to-clip choice, or None when the panel shows no choice (the engine then takes the selection in order)."""
+        out: dict[str, int] = {}
+        for name, box in self.bind_boxes:
+            clip = box.currentData()
+            if not isinstance(clip, int):
+                return None
+            out[name] = clip
+        return out or None
 
     def _set_source(self, text: str) -> None:
         self._loading = True
@@ -879,6 +926,13 @@ class RecipeBrowserPanel(QWidget):
         style = self.style_reference()
         if style:
             params["style"] = style
+        bound = self.bound_clips()
+        if bound is not None:
+            if transition:
+                if "from" in bound and "to" in bound:
+                    params["from"], params["to"] = bound["from"], bound["to"]
+            else:
+                params["bind"] = bound
         self.command.emit("recipe.applyTransition" if transition else "recipe.apply", params)
 
     def apply_refused(self, command: str, params: dict[str, Any], message: str) -> bool:

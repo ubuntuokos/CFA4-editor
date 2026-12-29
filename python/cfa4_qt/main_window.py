@@ -2596,6 +2596,7 @@ class MainWindow(QMainWindow):
         self.update_scopes()
         self.inspector.set_sequence(self.sequence)
         self.effect_controls.refresh((self.sequence or {}).get("selection"), (self.sequence or {}).get("transitionSelection"))
+        self.recipes.set_selection((self.sequence or {}).get("selection"))
         self.monitor.overlay.refresh()
         self.update_lumetri()
         self.update_essential_sound()
