@@ -22,7 +22,7 @@
 
 mod dts_uhd;
 mod es;
-pub use es::{FrameInfo, frame_bytes, frame_info};
+pub use es::{FrameInfo, frame_bytes, frame_info, sei_has_recovery_point};
 mod mux;
 mod pes;
 pub use mux::{BD_MAX_MUX_RATE, MuxCodec, MuxError, MuxFormat, MuxResult, Muxer, VideoBuffers, lpcm_unit_bytes};
