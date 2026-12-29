@@ -1482,6 +1482,13 @@
   },
   {
    "class": "audio",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "studio.rs",
+   "name": "AudioMix"
+  },
+  {
+   "class": "audio",
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "audio.rs",
@@ -1829,6 +1836,20 @@
    "kind": "struct",
    "module": "sequence_tools.rs",
    "name": "DuplicateFrames"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "texture_cmds.rs",
+   "name": "PendingTexture"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "texture_cmds.rs",
+   "name": "TextureSession"
   },
   {
    "class": "frame",
@@ -10505,7 +10526,7 @@
   },
   {
    "from": "cfa4-cli/serve_surface.rs",
-   "item": "surface_builtin",
+   "item": "surface_project",
    "to": "cfa4-engine"
   },
   {
@@ -15472,6 +15493,11 @@
    "from": "cfa4-engine/task_host.rs",
    "item": "Vendor",
    "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-engine/texture_cmds.rs",
+   "item": "Report",
+   "to": "cfa4-export"
   },
   {
    "from": "cfa4-engine/timecode_sync.rs",
