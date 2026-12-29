@@ -1,6 +1,7 @@
 # cfa4-restricted-extras: the patent-restricted codecs of CFA4, separate from the base package
 # (Ubuntu model, docs/licensing.md §7; ADR 0005 step 4). It installs the same FFmpeg ${CFA4_FFMPEG_VERSION} as the
-# base package, built with x264 and x265 (scripts/dev/build-ffmpeg.sh --restricted), into
+# base package, built with x264, x265 and (VVC-07f) VVenC (scripts/dev/build-ffmpeg.sh --restricted;
+# the VVenC library is staged next to the FFmpeg libraries by stage-ffmpeg.sh), into
 # /opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}-restricted. The CFA4 binaries search that directory first (RUNPATH,
 # apps/*/build.rs), so installing the package switches every FFmpeg library at once and removing
 # it falls back to the base build. Built only on request:
@@ -23,9 +24,9 @@ homepage: https://github.com/CFA4-video-editor/CinemaFundArchitecture4
 license: GPL-3.0-or-later
 description: |-
   Patent-restricted codecs for CFA4 (x264, x265, VVC)
-  The FFmpeg ${CFA4_FFMPEG_VERSION} build of CFA4 with the x264 (H.264) and x265 (HEVC) software encoders, in
-  /opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}-restricted. CFA4 uses it instead of its base FFmpeg build while this
-  package is installed.
+  The FFmpeg ${CFA4_FFMPEG_VERSION} build of CFA4 with the x264 (H.264), x265 (HEVC) and VVenC (H.266/VVC, MP4
+  export only) software encoders, in /opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}-restricted. CFA4 uses it instead of
+  its base FFmpeg build while this package is installed.
   It also brings the H.266/VVC decoder (VVdeC) in /opt/cfa4/vvc.
   These formats may be restricted by software patents in some countries; checking whether their
   use is permitted where you are is up to you.

@@ -288,6 +288,8 @@ fi
 if has restricted; then
   bash "$HERE/check-nfpm.sh" >/dev/null
   RESTRICTED="$WORK/restricted"
+  # A build with --enable-libvvenc (VVC-07f) also needs the pinned VVenC prefix (CFA4_VVENC_BUILD,
+  # default /opt/cfa4/vvenc): its library goes next to the FFmpeg libraries, with licence and commit.
   bash "$HERE/stage-ffmpeg.sh" --restricted --build "$FFMPEG_BUILD-restricted" \
     --dest "$RESTRICTED/opt/cfa4/ffmpeg-$FFMPEG_VERSION-restricted" --depends-out "$WORK/restricted-depends.txt"
   # The H.266/VVC decoder helper (VVdeC; ADR 0013, VVC-07): /opt/cfa4/vvc, found by CFA4 without
