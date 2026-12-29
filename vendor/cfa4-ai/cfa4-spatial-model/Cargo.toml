@@ -1,4 +1,4 @@
-# Vendored by scripts/dev/vendor_ai_jobs.py from https://github.com/ubuntuokos/CFA4-AI_modules @ bb053605adea84eed527d12ac33f96bb056160f9.
+# Vendored by scripts/dev/vendor_ai_jobs.py from https://github.com/ubuntuokos/CFA4-AI_modules @ 49b167b2e2827cad619d144187153e35f5a2d038.
 # Adapted: workspace fields resolved, cfa4-time and cfa4-geom are local paths,
 # test targets and workspace lints dropped.
 [package]
