@@ -7274,6 +7274,13 @@ export.summary	Low	低
 	Instrument files	樂器檔案
 	PDF saved: {path}	PDF 已儲存：{path}
 	Could not write the PDF file.	無法寫入 PDF 檔案。
+	Bar number	小節編號
+	Beat number	拍子編號
+	Add at Playhead	在播放磁頭處新增
+	Move to Playhead	移到播放磁頭處
+	Remove Hit Point	移除同步點
+	Align Tempo	對齊速度
+	Bar {bar}, beat {beat}: {seconds} s	第 {bar} 小節第 {beat} 拍：{seconds} 秒
 	Explainers	解說
 	Explainer – Process	解說 – 流程
 	Explainer – Comparison	解說 – 比較
@@ -7332,6 +7339,12 @@ export.summary	Low	低
 	Set Spatial Overlay	設定空間疊加層
 	Add Zone	新增區域
 	Change Zone	變更區域
+	DVD titles	DVD標題
+	Tick the sequences to write as further titles of the DVD	勾選要作為DVD附加標題寫入的序列
+	HDR Vivid Analysis…	HDR Vivid 分析…
+	HDR Vivid Analysis	HDR Vivid 分析
+	Sidecar file:	附屬檔案:
+	Frames to average:	平均影格數:
 	Use embedded ICC color profiles in still images	使用靜態影像中內嵌的 ICC 色彩描述檔
 	ICC profile: {profile}	ICC 描述檔：{profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC 描述檔：已損毀或不支援，以 sRGB 顯示

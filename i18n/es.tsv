@@ -7302,6 +7302,13 @@
 	Instrument files	Archivos de instrumento
 	PDF saved: {path}	PDF guardado: {path}
 	Could not write the PDF file.	No se pudo escribir el archivo PDF.
+	Bar number	Número de compás
+	Beat number	Número de tiempo
+	Add at Playhead	Añadir en el cabezal
+	Move to Playhead	Mover al cabezal
+	Remove Hit Point	Quitar punto de sincronía
+	Align Tempo	Ajustar el tempo
+	Bar {bar}, beat {beat}: {seconds} s	Compás {bar}, tiempo {beat}: {seconds} s
 	Explainers	Explicativos
 	Explainer – Process	Explicativo: proceso
 	Explainer – Comparison	Explicativo: comparación
@@ -7360,6 +7367,12 @@
 	Set Spatial Overlay	Definir superposición espacial
 	Add Zone	Añadir zona
 	Change Zone	Cambiar zona
+	DVD titles	Títulos del DVD
+	Tick the sequences to write as further titles of the DVD	Marque las secuencias que se escribirán como títulos adicionales del DVD
+	HDR Vivid Analysis…	Análisis de HDR Vivid…
+	HDR Vivid Analysis	Análisis de HDR Vivid
+	Sidecar file:	Archivo auxiliar:
+	Frames to average:	Fotogramas a promediar:
 	Use embedded ICC color profiles in still images	Usar los perfiles de color ICC incrustados en las imágenes fijas
 	ICC profile: {profile}	Perfil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Perfil ICC: dañado o no compatible, se muestra como sRGB

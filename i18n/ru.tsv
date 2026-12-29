@@ -7258,6 +7258,13 @@
 	Instrument files	Файлы инструментов
 	PDF saved: {path}	PDF сохранён: {path}
 	Could not write the PDF file.	Не удалось записать файл PDF.
+	Bar number	Номер такта
+	Beat number	Номер доли
+	Add at Playhead	Добавить в позиции воспроизведения
+	Move to Playhead	Переместить в позицию воспроизведения
+	Remove Hit Point	Удалить точку синхронизации
+	Align Tempo	Выровнять темп
+	Bar {bar}, beat {beat}: {seconds} s	Такт {bar}, доля {beat}: {seconds} с
 	Explainers	Объясняющие
 	Explainer – Process	Объяснение – процесс
 	Explainer – Comparison	Объяснение – сравнение
@@ -7316,6 +7323,12 @@
 	Set Spatial Overlay	Настроить пространственный слой
 	Add Zone	Добавить зону
 	Change Zone	Изменить зону
+	DVD titles	Заголовки DVD
+	Tick the sequences to write as further titles of the DVD	Отметьте последовательности, которые нужно записать как дополнительные заголовки DVD
+	HDR Vivid Analysis…	Анализ HDR Vivid…
+	HDR Vivid Analysis	Анализ HDR Vivid
+	Sidecar file:	Вспомогательный файл:
+	Frames to average:	Кадров для усреднения:
 	Use embedded ICC color profiles in still images	Использовать встроенные цветовые профили ICC в неподвижных изображениях
 	ICC profile: {profile}	Профиль ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Профиль ICC: повреждён или не поддерживается, показано как sRGB

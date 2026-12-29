@@ -7277,6 +7277,13 @@ export.summary	Low	matala
 	Instrument files	Soitintiedostot
 	PDF saved: {path}	PDF tallennettu: {path}
 	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.
+	Bar number	Tahdin numero
+	Beat number	Iskun numero
+	Add at Playhead	Lisää toistopään kohdalle
+	Move to Playhead	Siirrä toistopään kohdalle
+	Remove Hit Point	Poista synkronointipiste
+	Align Tempo	Sovita tempo
+	Bar {bar}, beat {beat}: {seconds} s	Tahti {bar}, isku {beat}: {seconds} s
 	Explainers	Selittävät
 	Explainer – Process	Selitys – prosessi
 	Explainer – Comparison	Selitys – vertailu
@@ -7335,6 +7342,12 @@ export.summary	Low	matala
 	Set Spatial Overlay	Aseta tilallinen peitekerros
 	Add Zone	Lisää alue
 	Change Zone	Muuta aluetta
+	DVD titles	DVD-nimikkeet
+	Tick the sequences to write as further titles of the DVD	Valitse sekvenssit, jotka kirjoitetaan DVD:n lisänimikkeiksi
+	HDR Vivid Analysis…	HDR Vivid -analyysi…
+	HDR Vivid Analysis	HDR Vivid -analyysi
+	Sidecar file:	Oheistiedosto:
+	Frames to average:	Keskiarvoistettavat ruudut:
 	Use embedded ICC color profiles in still images	Käytä still-kuvien upotettuja ICC-väriprofiileja
 	ICC profile: {profile}	ICC-profiili: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiili: vioittunut tai ei tuettu, näytetään sRGB:nä

@@ -7277,6 +7277,13 @@ export.summary	Low	χαμηλή
 	Instrument files	Αρχεία οργάνων
 	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
 	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.
+	Bar number	Αριθμός μέτρου
+	Beat number	Αριθμός χτύπου
+	Add at Playhead	Προσθήκη στην κεφαλή αναπαραγωγής
+	Move to Playhead	Μετακίνηση στην κεφαλή αναπαραγωγής
+	Remove Hit Point	Αφαίρεση σημείου συγχρονισμού
+	Align Tempo	Ευθυγράμμιση ρυθμού
+	Bar {bar}, beat {beat}: {seconds} s	Μέτρο {bar}, χτύπος {beat}: {seconds} s
 	Explainers	Επεξηγηματικά
 	Explainer – Process	Επεξήγηση – διαδικασία
 	Explainer – Comparison	Επεξήγηση – σύγκριση
@@ -7335,6 +7342,12 @@ export.summary	Low	χαμηλή
 	Set Spatial Overlay	Ορισμός χωρικής επικάλυψης
 	Add Zone	Προσθήκη ζώνης
 	Change Zone	Αλλαγή ζώνης
+	DVD titles	Τίτλοι DVD
+	Tick the sequences to write as further titles of the DVD	Επιλέξτε τις ακολουθίες που θα γραφτούν ως επιπλέον τίτλοι του DVD
+	HDR Vivid Analysis…	Ανάλυση HDR Vivid…
+	HDR Vivid Analysis	Ανάλυση HDR Vivid
+	Sidecar file:	Συνοδευτικό αρχείο:
+	Frames to average:	Καρέ για μέσο όρο:
 	Use embedded ICC color profiles in still images	Χρήση των ενσωματωμένων προφίλ χρώματος ICC στις στατικές εικόνες
 	ICC profile: {profile}	Προφίλ ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Προφίλ ICC: κατεστραμμένο ή μη υποστηριζόμενο, εμφανίζεται ως sRGB

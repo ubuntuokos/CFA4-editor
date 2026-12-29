@@ -30,7 +30,7 @@
 //! | `live.studio.source.status` | `{id}` | `{id, state: "ok" \| "waiting" \| "lost" \| "error" \| "idle", message, peakDb?, rmsDb?}` of a capture source (`idle`: the host does not show it) |
 //! | `live.studio.frame` | `{shm?}` | `{w, h, format: "rgba8", seq, ptsNs, backend, shm? \| shmError?}` + `w·h·4` bytes |
 
-use crate::studio_feeds::{LiveFeed, MediaFeed};
+use crate::studio_feeds::{LiveFeed, MediaFeed, St2110Feed};
 use cfa4_engine::Session;
 use cfa4_engine::studio::{self, LayerPicture};
 use cfa4_obs::host::{HostOptions, Supervisor};
@@ -78,6 +78,7 @@ fn with_ptp(mut status: Value) -> Value {
 enum Feed {
     Media(MediaFeed),
     Live(LiveFeed),
+    St2110(St2110Feed),
 }
 
 impl Feed {
@@ -85,6 +86,7 @@ impl Feed {
         let (width, height, ring) = match self {
             Feed::Media(m) => (m.width, m.height, m.ring.clone()),
             Feed::Live(l) => (l.width, l.height, l.ring.clone()),
+            Feed::St2110(r) => (r.width, r.height, r.ring.clone()),
         };
         LayerPicture::Feed { width, height, ring }
     }
@@ -232,6 +234,7 @@ fn feed_for(sync: &mut SceneSync, fresh: &mut HashMap<String, Feed>, s: &Session
             let (w, h) = cfa4_engine::live::program_size(s, sync.video.width);
             Feed::Live(LiveFeed::new(&dir, w, h, sync.video.frame_interval())?)
         }
+        SourceKind::St2110 { sdp, link_offset_us } => Feed::St2110(St2110Feed::start(&dir, sdp, *link_offset_us)?),
         _ => return Err("not a moving source".into()),
     };
     let picture = feed.picture();
@@ -445,6 +448,16 @@ pub fn source_status(s: &Session, p: &Value) -> Result<Value, String> {
     let kind = s.project.studio.scene(scene).and_then(|sc| sc.sources.get(index)).map(|x| x.kind.type_name());
     let known = HOST.with(|h| h.borrow().as_ref().and_then(|sup| sup.status().sources.into_iter().find(|x| x.id == id)));
     let idle = |why: &str| json!({"id": id, "type": kind, "state": "idle", "message": why});
+    // an ST 2110 stream is received here, not by the host: its counters are its status
+    if let Some(src) = s.project.studio.scene(scene).and_then(|sc| sc.sources.get(index))
+        && matches!(src.kind, SourceKind::St2110 { .. })
+    {
+        let st = SYNC.with(|y| y.borrow().feeds.get(&feed_key(src)).and_then(|f| if let Feed::St2110(r) = f { Some(r.stats()) } else { None }));
+        return Ok(match st {
+            Some(st) => st2110_status(id, &st),
+            None => idle("the stream is not received (the host is stopped, or the source is hidden or in another scene)"),
+        });
+    }
     match known {
         Some(x) => {
             let mut v = serde_json::to_value(x).map_err(|e| e.to_string())?;
@@ -456,6 +469,27 @@ pub fn source_status(s: &Session, p: &Value) -> Result<Value, String> {
         None if HOST.with(|h| h.borrow().is_none()) => Ok(idle("the live studio host is not running")),
         None => Ok(idle("the host does not show this source (it is hidden, in another scene, or not a capture source)")),
     }
+}
+
+/// The status of a received ST 2110 stream: `ok` once a complete picture came (damaged ones are counted in the message), `waiting` before,
+/// `error` when a receive thread ended.
+fn st2110_status(id: u64, st: &cfa4_st2110::net::StreamStats) -> Value {
+    let r = &st.receiver;
+    let (state, message) = if st.failed {
+        ("error", "a receive thread ended".to_string())
+    } else if r.complete_images == 0 {
+        ("waiting", "no complete picture has arrived yet".to_string())
+    } else if r.images > r.complete_images {
+        ("ok", format!("{} of {} pictures were damaged and not shown (packets lost: {})", r.images - r.complete_images, r.images, r.lost))
+    } else {
+        ("ok", String::new())
+    };
+    json!({
+        "id": id, "type": "st2110", "state": state, "message": message,
+        "received": r.received, "delivered": r.delivered, "duplicates": r.duplicates, "malformed": r.malformed,
+        "lost": r.lost, "reordered": r.reordered, "restarts": r.restarts, "images": r.images, "completeImages": r.complete_images,
+        "missedByConsumer": st.missed_by_consumer, "socketErrors": st.socket_errors,
+    })
 }
 
 /// `live.studio.host.stop` (also run when the engine ends).
@@ -641,6 +675,7 @@ mod tests {
                 .map(|f| match f {
                     Feed::Media(m) => (m.ring.clone(), false),
                     Feed::Live(l) => (l.ring.clone(), true),
+                    Feed::St2110(r) => (r.ring.clone(), false),
                 })
                 .collect()
         });

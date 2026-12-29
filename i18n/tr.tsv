@@ -7276,6 +7276,13 @@ export.summary	Low	düşük
 	Instrument files	Çalgı dosyaları
 	PDF saved: {path}	PDF kaydedildi: {path}
 	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Bar number	Ölçü numarası
+	Beat number	Vuruş numarası
+	Add at Playhead	Oynatma kafasına ekle
+	Move to Playhead	Oynatma kafasına taşı
+	Remove Hit Point	Eşleme noktasını kaldır
+	Align Tempo	Tempoyu hizala
+	Bar {bar}, beat {beat}: {seconds} s	Ölçü {bar}, vuruş {beat}: {seconds} sn
 	Explainers	Anlatımlar
 	Explainer – Process	Anlatım – süreç
 	Explainer – Comparison	Anlatım – karşılaştırma
@@ -7334,6 +7341,12 @@ export.summary	Low	düşük
 	Set Spatial Overlay	Uzamsal Katmanı Ayarla
 	Add Zone	Bölge Ekle
 	Change Zone	Bölgeyi Değiştir
+	DVD titles	DVD başlıkları
+	Tick the sequences to write as further titles of the DVD	DVD'ye ek başlık olarak yazılacak dizileri işaretleyin
+	HDR Vivid Analysis…	HDR Vivid Analizi…
+	HDR Vivid Analysis	HDR Vivid Analizi
+	Sidecar file:	Yan dosya:
+	Frames to average:	Ortalaması alınacak kare sayısı:
 	Use embedded ICC color profiles in still images	Durağan görüntülerdeki gömülü ICC renk profillerini kullan
 	ICC profile: {profile}	ICC profili: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC profili: bozuk veya desteklenmiyor, sRGB olarak gösteriliyor

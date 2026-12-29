@@ -7275,6 +7275,13 @@ export.summary	Low	laag
 	Instrument files	Instrumentbestanden
 	PDF saved: {path}	PDF opgeslagen: {path}
 	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
+	Bar number	Maatnummer
+	Beat number	Telnummer
+	Add at Playhead	Toevoegen bij afspeelkop
+	Move to Playhead	Naar afspeelkop verplaatsen
+	Remove Hit Point	Synchronisatiepunt verwijderen
+	Align Tempo	Tempo uitlijnen
+	Bar {bar}, beat {beat}: {seconds} s	Maat {bar}, tel {beat}: {seconds} s
 	Explainers	Uitleg
 	Explainer – Process	Uitleg – proces
 	Explainer – Comparison	Uitleg – vergelijking
@@ -7333,6 +7340,12 @@ export.summary	Low	laag
 	Set Spatial Overlay	Ruimtelijke overlay instellen
 	Add Zone	Zone toevoegen
 	Change Zone	Zone wijzigen
+	DVD titles	DVD-titels
+	Tick the sequences to write as further titles of the DVD	Vink de sequenties aan die als extra titels op de dvd worden geschreven
+	HDR Vivid Analysis…	HDR Vivid-analyse…
+	HDR Vivid Analysis	HDR Vivid-analyse
+	Sidecar file:	Bijbehorend bestand:
+	Frames to average:	Te middelen beelden:
 	Use embedded ICC color profiles in still images	Ingesloten ICC-kleurprofielen in stilstaande beelden gebruiken
 	ICC profile: {profile}	ICC-profiel: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiel: beschadigd of niet ondersteund, weergegeven als sRGB

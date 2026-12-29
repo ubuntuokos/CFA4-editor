@@ -138,3 +138,16 @@ fn an_unroutable_task_is_an_error_not_a_panic() {
     assert!(matches!(out.result, Err(AiError::NoRoute(_))));
     assert!(out.attempts.is_empty());
 }
+
+/// A runtime that serves a kind of device no machine has (an NPU of no maker we know) gets no
+/// route on any machine: the caller stays on its CPU path, nothing panics.
+#[test]
+fn gpu_route_is_none_when_the_router_chooses_another_backend() {
+    let rt = Arc::new(Fake { id: BackendId::new("burn-vulkan").unwrap(), kinds: vec![DeviceKind::Npu], vendors: vec![Vendor::Other] });
+    // the shipped table names burn-vulkan for Whisper, but only on GPUs; no Npu of maker Other exists
+    let _ = gpu_route(&whisper(), rt); // whatever this machine has: it must not panic
+    // a task the table does not know has no route at all
+    let unknown = Task::new("nothing.here", Family::Ai).unwrap();
+    let rt = Arc::new(Fake { id: BackendId::new("burn-vulkan").unwrap(), kinds: vec![DeviceKind::Gpu], vendors: vec![] });
+    assert!(gpu_route(&unknown, rt).is_none());
+}

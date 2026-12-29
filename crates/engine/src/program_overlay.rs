@@ -258,6 +258,9 @@ fn graphics(s: &Session) -> Value {
                 LayerContent::Camera(_) => {
                     v["camera"] = json!(true);
                 }
+                LayerContent::Ink(ink) => {
+                    v["ink"] = json!({"strokes": ink.strokes.len()});
+                }
             }
             layers.push(v);
         }

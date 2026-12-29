@@ -7269,6 +7269,13 @@
 	Instrument files	악기 파일
 	PDF saved: {path}	PDF 저장됨: {path}
 	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
+	Bar number	마디 번호
+	Beat number	박 번호
+	Add at Playhead	재생헤드 위치에 추가
+	Move to Playhead	재생헤드 위치로 이동
+	Remove Hit Point	싱크 지점 제거
+	Align Tempo	템포 맞추기
+	Bar {bar}, beat {beat}: {seconds} s	{bar}마디 {beat}박: {seconds}초
 	Explainers	설명 영상
 	Explainer – Process	설명 – 과정
 	Explainer – Comparison	설명 – 비교
@@ -7327,6 +7334,12 @@
 	Set Spatial Overlay	공간 오버레이 설정
 	Add Zone	영역 추가
 	Change Zone	영역 변경
+	DVD titles	DVD 타이틀
+	Tick the sequences to write as further titles of the DVD	DVD의 추가 타이틀로 기록할 시퀀스를 선택하세요
+	HDR Vivid Analysis…	HDR Vivid 분석…
+	HDR Vivid Analysis	HDR Vivid 분석
+	Sidecar file:	사이드카 파일:
+	Frames to average:	평균할 프레임 수:
 	Use embedded ICC color profiles in still images	스틸 이미지에 포함된 ICC 색상 프로파일 사용
 	ICC profile: {profile}	ICC 프로파일: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC 프로파일: 손상되었거나 지원되지 않아 sRGB로 표시

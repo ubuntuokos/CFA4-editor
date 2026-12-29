@@ -49,7 +49,10 @@ pub fn load(id: &str, models_dir: &Path) -> Result<NeuralVoice, TtsError> {
     let dir = catalog::package_dir(models_dir);
     let mut guard = cache().lock().unwrap_or_else(PoisonError::into_inner);
     if guard.as_ref().is_none_or(|l| l.dir != dir) {
-        let model = Arc::new(Kokoro::load(&dir)?);
+        let model = Kokoro::load(&dir)?;
+        #[cfg(feature = "kokoro-burn")]
+        model.attach_gpu(&dir);
+        let model = Arc::new(model);
         let bytes = std::fs::read(dir.join("cmudict.dict")).map_err(|e| TtsError::Model(format!("cmudict.dict: {e}")))?;
         let lexicon = Arc::new(Lexicon::parse_cmudict(&bytes).map_err(|e| TtsError::Model(format!("cmudict.dict: {e}")))?);
         *guard = Some(Loaded { dir: dir.clone(), model, lexicon, packs: HashMap::new() });

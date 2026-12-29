@@ -198,8 +198,10 @@ fn layer_under(seq: &Sequence, it: &TrackItem, canvas: (u32, u32), t: Tick, at: 
     let base = cfa4_render::motion_matrix(seq, it, canvas, None, mt);
     cfa4_render::graphic_clip::item_layer_specs(it, mt, canvas).into_iter().rev().find_map(|(_, spec)| {
         // groups and cameras draw nothing, a mask layer only cuts
-        let drawn =
-            spec.enabled && spec.mask.is_none() && spec.transform.opacity > 0.0 && !matches!(spec.content, LayerContent::Group(_) | LayerContent::Camera(_));
+        let drawn = spec.enabled
+            && spec.mask.is_none()
+            && spec.transform.opacity > 0.0
+            && !matches!(spec.content, LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_));
         let to_frame = base.then_apply(&cfa4_render::graphic_clip::layer_matrix(&spec));
         let local = cfa4_render::graphic_clip::layer_local_bounds(&spec).map(f64::from);
         (drawn && under(&to_frame, local, at)).then_some((spec.uid != 0).then_some(spec.uid))

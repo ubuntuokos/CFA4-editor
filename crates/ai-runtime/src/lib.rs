@@ -274,6 +274,24 @@ pub struct Routed<T> {
     pub attempts: Vec<Attempt>,
 }
 
+/// The route the router chooses on this machine for `task` when `runtime` is the accelerator
+/// offered (the shipped table, the devices of `/sys`, the user's route preferences), and only when
+/// that route is `runtime`'s (the decision and the device it names): `None` means "stay on the CPU path", whether the router chose
+/// another backend, declined every device, or could not be set up. Loading the model and falling
+/// back on errors is the caller's job ([`run_routed`] for restartable work).
+pub fn gpu_route(task: &Task, runtime: Arc<dyn Runtime>) -> Option<(Decision, Device)> {
+    let table = cfa4_route::Table::builtin().ok()?;
+    let prefs = cfa4_route::Preferences::user_file_path().map(|p| cfa4_route::Preferences::load_user_file(&p).0).unwrap_or_default();
+    let mut router = Router::new(table, cfa4_route::probe::probe(std::path::Path::new("/")), prefs);
+    let id = runtime.backend_id().clone();
+    router.register(Arc::new(RuntimeBackend::new(runtime)));
+    // the route view (perf.stats `route`, the Qt Accelerators page) shows this chain, whoever wins
+    cfa4_route::report::publish(router.chain(task));
+    let decision = router.choose(task).ok().filter(|d| d.backend == id)?;
+    let device = router.inventory().devices().iter().find(|d| d.id == decision.device)?.clone();
+    Some((decision, device))
+}
+
 /// Runs `work` on the route the router chooses for `task`, and on the next route while it fails
 /// with an error that [`AiError::falls_back`]. `work` gets the [`Decision`] (backend and device)
 /// and must start from scratch each time (restartable work only).
@@ -302,6 +320,9 @@ pub fn run_routed<T>(router: &Router, task: &Task, mut work: impl FnMut(&Decisio
         }
     }
 }
+
+#[cfg(feature = "vulkan")]
+pub mod vulkan;
 
 #[cfg(test)]
 mod tests;

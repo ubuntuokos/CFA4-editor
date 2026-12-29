@@ -26,7 +26,7 @@ fn auto() -> ExportSettings {
 #[test]
 fn off_and_unsupported_settings_never_open_the_driver() {
     let declined = |format, w, h, s: &ExportSettings| {
-        assert!(factory_with(format, w, h, FrameRate::FPS_24, s, |_| panic!("must not open the driver")).is_none());
+        assert!(factory_with(format, w, h, FrameRate::FPS_24, s, |_, _| panic!("must not open the driver")).is_none());
     };
     // hardware encoding is opt-in (ADR 0004 decision 7)
     declined(Format::H264, 640, 360, &ExportSettings { hardware_encoding: HardwareEncoding::Off, ..Default::default() });
@@ -45,7 +45,7 @@ fn off_and_unsupported_settings_never_open_the_driver() {
 #[test]
 fn a_rejecting_driver_declines_for_the_software_fallback() {
     let mut attempted = false;
-    let taken = factory_with(Format::H264, 640, 360, FrameRate::FPS_24, &auto(), |cfg| {
+    let taken = factory_with(Format::H264, 640, 360, FrameRate::FPS_24, &auto(), |_, cfg| {
         attempted = true;
         assert_eq!((cfg.width, cfg.height, cfg.fps), (640, 360, (24, 1)));
         Err("no VA-API encode entry point".into())
@@ -66,7 +66,7 @@ fn accepted_settings_open_one_encoder_with_the_mapped_configuration() {
         ..auto()
     };
     let mut seen = None;
-    let taken = factory_with(Format::H264, 1280, 720, FrameRate::FPS_24, &s, |cfg| {
+    let taken = factory_with(Format::H264, 1280, 720, FrameRate::FPS_24, &s, |_, cfg| {
         seen = Some(cfg.clone());
         Ok(Box::new(Idle))
     });
@@ -94,4 +94,29 @@ fn defaults_and_hostile_numbers_stay_inside_their_bounds() {
     // 29.97: the timescale is the numerator
     let c = config(Format::H264, 640, 360, FrameRate::FPS_29_97, &auto()).unwrap();
     assert_eq!((c.fps, c.keyint), ((30_000, 1001), 60));
+}
+
+#[test]
+fn h265_is_taken_whatever_the_hardware_encoding_toggle_says_but_never_hdr() {
+    // a hardware-only format: no toggle to wait for (the router decided before the factory runs)
+    let off = ExportSettings { hardware_encoding: HardwareEncoding::Off, ..Default::default() };
+    let mut seen = None;
+    let taken = factory_with(Format::Hevc, 1280, 720, FrameRate::FPS_24, &off, |format, cfg| {
+        seen = Some((format, cfg.clone()));
+        Ok(Box::new(Idle))
+    });
+    assert!(matches!(taken, Some(Ok(_))));
+    let (format, c) = seen.expect("the driver was asked");
+    assert_eq!((format, c.width, c.height, c.fps), (Format::Hevc, 1280, 720, (24, 1)));
+    // an HDR signal is Main 10, which this encoder does not write: declined, nothing opened
+    for signal in [ColorSignal::PQ, ColorSignal::HLG] {
+        let hdr = ExportSettings { signal, ..off.clone() };
+        assert!(factory_with(Format::Hevc, 1280, 720, FrameRate::FPS_24, &hdr, |_, _| panic!("must not open the driver")).is_none());
+    }
+    // two-pass and odd sizes are declined for H.265 too
+    let two = ExportSettings { bitrate_mode: BitrateMode::Vbr2Pass, ..off.clone() };
+    assert!(factory_with(Format::Hevc, 1280, 720, FrameRate::FPS_24, &two, |_, _| panic!("must not open the driver")).is_none());
+    assert!(factory_with(Format::Hevc, 1281, 720, FrameRate::FPS_24, &off, |_, _| panic!("must not open the driver")).is_none());
+    // a driver that fails to open declines for the software path, as for H.264
+    assert!(factory_with(Format::Hevc, 640, 360, FrameRate::FPS_24, &off, |_, _| Err("no HEVC encode entry point".into())).is_none());
 }

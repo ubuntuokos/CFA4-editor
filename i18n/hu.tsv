@@ -7542,6 +7542,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Instrument files	Hangszerfájlok
 	PDF saved: {path}	PDF mentve: {path}
 	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
+	Bar number	Ütem sorszáma
+	Beat number	Ütésszám az ütemben
+	Add at Playhead	Hozzáadás a lejátszófejnél
+	Move to Playhead	Áthelyezés a lejátszófejhez
+	Remove Hit Point	Szinkronpont törlése
+	Align Tempo	Tempó igazítása
+	Bar {bar}, beat {beat}: {seconds} s	{bar}. ütem, {beat}. ütés: {seconds} mp
 	Explainers	Magyarázó sablonok
 	Explainer – Process	Magyarázó – folyamat
 	Explainer – Comparison	Magyarázó – összehasonlítás
@@ -7600,6 +7607,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Set Spatial Overlay	Térbeli réteg beállítása
 	Add Zone	Zóna hozzáadása
 	Change Zone	Zóna módosítása
+	DVD titles	DVD-címek
+	Tick the sequences to write as further titles of the DVD	Jelölje be azokat a szekvenciákat, amelyek további címként kerülnek a DVD-re
+	HDR Vivid Analysis…	HDR Vivid elemzés…
+	HDR Vivid Analysis	HDR Vivid elemzés
+	Sidecar file:	Kísérőfájl:
+	Frames to average:	Átlagolt képkockák:
 	Use embedded ICC color profiles in still images	Az állóképek beágyazott ICC színprofiljainak használata
 	ICC profile: {profile}	ICC-profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: sérült vagy nem támogatott, sRGB-ként jelenik meg

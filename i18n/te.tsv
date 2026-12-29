@@ -7220,6 +7220,13 @@ export.summary	Low	తక్కువ
 	Instrument files	వాద్య ఫైళ్లు
 	PDF saved: {path}	PDF సేవ్ అయింది: {path}
 	Could not write the PDF file.	PDF ఫైల్‌ను వ్రాయలేకపోయాం.
+	Bar number	బార్ సంఖ్య
+	Beat number	బీట్ సంఖ్య
+	Add at Playhead	ప్లేహెడ్ వద్ద జోడించు
+	Move to Playhead	ప్లేహెడ్ వద్దకు తరలించు
+	Remove Hit Point	సింక్ బిందువును తీసివేయి
+	Align Tempo	టెంపోను సరిపోల్చు
+	Bar {bar}, beat {beat}: {seconds} s	బార్ {bar}, బీట్ {beat}: {seconds} సె
 	Explainers	వివరణలు
 	Explainer – Process	వివరణ – ప్రక్రియ
 	Explainer – Comparison	వివరణ – పోలిక
@@ -7278,6 +7285,12 @@ export.summary	Low	తక్కువ
 	Set Spatial Overlay	ప్రాదేశిక పొరను సెట్ చేయండి
 	Add Zone	మండలాన్ని జోడించండి
 	Change Zone	మండలాన్ని మార్చండి
+	DVD titles	DVD శీర్షికలు
+	Tick the sequences to write as further titles of the DVD	DVDలో అదనపు శీర్షికలుగా వ్రాయవలసిన సీక్వెన్స్‌లను టిక్ చేయండి
+	HDR Vivid Analysis…	HDR Vivid విశ్లేషణ…
+	HDR Vivid Analysis	HDR Vivid విశ్లేషణ
+	Sidecar file:	సహాయక ఫైల్:
+	Frames to average:	సగటు చేయాల్సిన ఫ్రేమ్‌లు:
 	Use embedded ICC color profiles in still images	నిశ్చల చిత్రాలలో పొందుపరిచిన ICC రంగు ప్రొఫైల్‌లను ఉపయోగించు
 	ICC profile: {profile}	ICC ప్రొఫైల్: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC ప్రొఫైల్: పాడైంది లేదా మద్దతు లేదు, sRGBగా చూపబడుతోంది

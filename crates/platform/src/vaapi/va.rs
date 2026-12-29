@@ -777,12 +777,11 @@ impl EncodeSession {
     }
 
     /// Make and render the buffers of one picture; the ids made go into `buffers`.
-    fn issue(&self, buffers: &mut Vec<ffi::VABufferID>, job: &super::encode::Job<'_>, recon: usize) -> Result<(), String> {
+    fn issue<C: super::encode::VaCodec>(&self, buffers: &mut Vec<ffi::VABufferID>, job: &super::encode::Job<'_, C>, recon: usize) -> Result<(), String> {
         use super::encode::Misc;
         let mut pic = *job.pic;
-        pic.coded_buf = self.coded;
         let recon_id = *self.surfaces.get(1 + recon).ok_or("reconstruction surface out of range")?;
-        pic.CurrPic.picture_id = recon_id;
+        C::target(&mut pic, self.coded, recon_id);
         let api = self.display.api;
         // SAFETY: the input surface is one of this context's render targets.
         let st = unsafe { (api.begin_picture)(self.display.dpy, self.context, self.surfaces[0]) };
@@ -903,12 +902,12 @@ impl EncodeSession {
     }
 }
 
-impl super::encode::EncAccel for EncodeSession {
+impl<C: super::encode::VaCodec> super::encode::EncAccel<C> for EncodeSession {
     fn recon_ids(&self) -> [VASurfaceID; 2] {
         [self.surfaces[1], self.surfaces[2]]
     }
 
-    fn encode(&mut self, planes: &super::encode::Planes<'_>, recon: usize, job: &super::encode::Job<'_>) -> Result<Vec<u8>, String> {
+    fn encode(&mut self, planes: &super::encode::Planes<'_>, recon: usize, job: &super::encode::Job<'_, C>) -> Result<Vec<u8>, String> {
         self.upload(planes)?;
         let mut buffers = Vec::with_capacity(12);
         let issued = self.issue(&mut buffers, job, recon);

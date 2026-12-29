@@ -23,6 +23,9 @@ yunet = ["cfa4-face/yunet"]
 speech-download = []
 # Natural voices for Text to Speech: Kokoro-82M on candle (CPU) and their download.
 neural-voices = ["cfa4-tts/kokoro", "speech-download"]
+# Whisper's encoder and Kokoro's decoder on the GPU through Burn/Vulkan when the compute router
+# picks it (ACCEL-G5 R3); the CPU paths stay the fallback. Off by default.
+gpu-ai = ["whisper", "neural-voices", "cfa4-speech/whisper-burn", "cfa4-tts/kokoro-burn"]
 # H.266/VVC through the external `cfa4-vvc-decode` helper (ADR 0013): the VVC-04 editing tests.
 vvc-external = ["cfa4-codecs/vvc-external"]
 
@@ -44,6 +47,7 @@ cfa4-frame = { workspace = true }
 cfa4-media = { workspace = true }
 cfa4-codecs = { workspace = true }
 cfa4-project = { workspace = true }
+cfa4-st2110 = { workspace = true }
 cfa4-midi = { workspace = true }
 cfa4-camera-core = { workspace = true }
 cfa4-model3d = { workspace = true }

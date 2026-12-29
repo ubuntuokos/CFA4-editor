@@ -9,6 +9,8 @@
 //! | `score.quantize` / `score.transpose` | whole-score edits |
 //! | `score.setTempo` | the tempo at a position |
 //! | `score.hitPoint.add` | lock a picture position to a bar and beat |
+//! | `score.hitPoint.move` / `remove` | move a hit-point's picture position or drop it |
+//! | `score.hitPoint.align` | retime the tempo map so the hit-points land on their beats |
 //! | `score.import` / `score.export` | Standard MIDI File and MusicXML |
 //! | `score.render` | the score as a WAV file, on an SF2/SFZ instrument or the built-in synth |
 //!
@@ -209,6 +211,41 @@ fn hit_point_add(s: &mut Session, p: &Value) -> Result<Value> {
     store(s, cmd, "Add Hit Point", out)
 }
 
+/// The id of an existing hit-point of `score`.
+fn hit_id<'a>(score: &ScoreDocument, p: &'a Value, cmd: &str) -> Result<&'a str> {
+    let id = str_p(p, "id").ok_or_else(|| bad(cmd, "need `id`"))?;
+    if !score.tempo_map.hit_points.iter().any(|h| h.id == id) {
+        return Err(bad(cmd, "no such hit-point"));
+    }
+    Ok(id)
+}
+
+fn hit_point_move(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.hitPoint.move";
+    let score = current(s, cmd)?;
+    let id = hit_id(&score, p, cmd)?;
+    let out = cfa4_midi::set_hit_point_video(&score, id, Tick(need(p, "video", cmd)?)).map_err(midi(cmd))?;
+    store(s, cmd, "Move Hit Point", out)
+}
+
+fn hit_point_remove(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.hitPoint.remove";
+    let mut score = (*current(s, cmd)?).clone();
+    let id = hit_id(&score, p, cmd)?;
+    score.tempo_map.hit_points.retain(|h| h.id != id);
+    store(s, cmd, "Remove Hit Point", score)
+}
+
+fn hit_point_align(s: &mut Session, _p: &Value) -> Result<Value> {
+    let cmd = "score.hitPoint.align";
+    let score = current(s, cmd)?;
+    if score.tempo_map.hit_points.len() < 2 {
+        return Err(bad(cmd, "need at least two hit-points"));
+    }
+    let out = cfa4_midi::align_hit_points(&score).map_err(midi(cmd))?;
+    store(s, cmd, "Align Tempo to Hit Points", out)
+}
+
 fn is_midi_path(path: &Path, cmd: &str) -> Result<bool> {
     match path.extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase).as_deref() {
         Some("mid" | "midi" | "smf") => Ok(true),
@@ -306,6 +343,9 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("score.transpose", "Transpose Score", r#"{"semitones":n}"#, transpose),
         c("score.setTempo", "Set Tempo", r#"{"bpm":10..1000,"at":ticks?}"#, set_tempo),
         c("score.hitPoint.add", "Add Hit Point", r#"{"id":str,"video":ticks,"bar":n,"beat":n?}"#, hit_point_add),
+        c("score.hitPoint.move", "Move Hit Point", r#"{"id":str,"video":ticks}"#, hit_point_move),
+        c("score.hitPoint.remove", "Remove Hit Point", r#"{"id":str}"#, hit_point_remove),
+        c("score.hitPoint.align", "Align Tempo to Hit Points", "{}", hit_point_align),
         c("score.import", "Import Score", r#"{"path":str}"#, import),
         q("score.export", "Export Score", r#"{"path":str}"#, export),
         q("score.render", "Render Score Audio", r#"{"path":str,"instrument":str?,"bank":n?,"program":n?}"#, render),
