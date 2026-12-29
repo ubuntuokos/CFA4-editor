@@ -171,6 +171,7 @@ mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
+pub mod spatial;
 pub mod spectrogram;
 pub mod stabilizer_analyze;
 pub mod studio;
@@ -2183,6 +2184,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod spatial_tests;
 #[cfg(test)]
 mod spectrogram_tests;
 #[cfg(test)]

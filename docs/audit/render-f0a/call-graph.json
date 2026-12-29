@@ -4585,6 +4585,27 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "enum",
+   "module": "spatial.rs",
+   "name": "BridgeError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "spatial.rs",
+   "name": "Picture"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "spatial.rs",
+   "name": "Snapshot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
    "module": "studio.rs",
    "name": "LayerPicture"
   },
@@ -15269,6 +15290,16 @@
   },
   {
    "from": "cfa4-engine/source_monitor.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/spatial.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
   },
