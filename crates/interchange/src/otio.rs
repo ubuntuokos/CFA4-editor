@@ -25,8 +25,8 @@ use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick};
 use serde_json::{Value, json};
 
 use crate::common::{
-    Builder, MAX_RATE, MediaSpec, base_item, empty_sequence, file_name, generator_of, item_media, path_to_file_url, rate_from_f64, relative_path, resolve_path,
-    settings_for, transition_effect, transition_name,
+    Builder, MAX_RATE, MediaSpec, base_item, empty_sequence, file_name, generator_of, item_media, path_to_file_url, rate_from_f64, relative_path, relative_url,
+    resolve_path, resolve_url, settings_for, transition_effect, transition_name,
 };
 use crate::{Error, ExportOptions, Format, ImportOptions, Imported, Report, Result};
 
@@ -343,7 +343,7 @@ impl Exp<'_, '_> {
             }),
             MediaRef::File { path } => {
                 let url = match &self.opts.relative_to {
-                    Some(base) => relative_path(path, base).unwrap_or_else(|| abs_url(path)),
+                    Some(base) => relative_path(path, base).map(|r| relative_url(&r)).unwrap_or_else(|| abs_url(path)),
                     None => abs_url(path),
                 };
                 match Numbered::parse(path).filter(|_| m.info.kind == MediaKind::ImageSequence) {
@@ -1019,7 +1019,7 @@ impl Imp<'_, '_> {
             // Kdenlive writes an empty `target_url` for media it could not find: that is missing media,
             // not the project folder.
             "ExternalReference" | "ImageSequenceReference" if !url.trim().is_empty() => {
-                let path = resolve_path(url, self.opts.base_dir.as_deref());
+                let path = resolve_url(url, self.opts.base_dir.as_deref());
                 let display = if name.is_empty() { file_name(&path).to_string() } else { name.clone() };
                 let key = format!("file:{path}");
                 let existed = self.b.find_media(&key);
