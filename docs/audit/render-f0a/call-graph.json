@@ -4725,6 +4725,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "surface_osc_lan.rs",
+   "name": "OscLan"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "surface_out.rs",
    "name": "Config"
   },
@@ -16522,6 +16529,11 @@
   {
    "from": "cfa4-export/pipeline.rs",
    "item": "Image",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/pipeline.rs",
+   "item": "graph",
    "to": "cfa4-render"
   },
   {
