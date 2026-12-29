@@ -314,14 +314,12 @@ impl AviSource {
         let bytes = crate::Src(reader);
         let file = cfa4_avi::open(&bytes).map_err(|e| CodecError::Container(e.to_string()))?;
         // A video stream that declares frames but whose chunks a damaged file lost is still the
-        // file's video: its frames say so, rather than the file passing for audio only.
+        // file's video when no other has pictures: its frames say so, rather than the file passing
+        // for audio only.
         // type-1 DV ('iavs'): one interleaved stream of whole DIF frames, video and audio together
         let is_iavs = |s: &cfa4_avi::Stream| s.kind == StreamKind::Other(*b"iavs") && !s.chunks.is_empty();
-        let vstream = file
-            .streams
-            .iter()
-            .position(|s| s.kind == StreamKind::Video && s.video.is_some() && (!s.chunks.is_empty() || s.length > 0))
-            .or_else(|| file.streams.iter().position(is_iavs));
+        let video = |has: fn(&cfa4_avi::Stream) -> bool| file.streams.iter().position(|s| s.kind == StreamKind::Video && s.video.is_some() && has(s));
+        let vstream = video(|s| !s.chunks.is_empty()).or_else(|| video(|s| s.length > 0)).or_else(|| file.streams.iter().position(is_iavs));
         let pictures = vstream.and_then(|i| file.streams.get(i)).is_some_and(|s| !s.chunks.is_empty());
         let astreams: Vec<usize> = file
             .streams
