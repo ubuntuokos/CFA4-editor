@@ -6473,6 +6473,14 @@ export.summary	Low	తక్కువ
 	No changes	మార్పులు లేవు
 	The project changed; this plan was not applied.	ప్రాజెక్ట్ మారింది; ఈ ప్లాన్ వర్తింపజేయబడలేదు.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	పరికరం ఎంపిక
+	Preview and compositing	ప్రివ్యూ మరియు కంపోజిటింగ్
+	CPU only	CPU మాత్రమే
+	Allow vendor-specific backends (such as NVIDIA's decoder)	తయారీదారు-నిర్దిష్ట బ్యాకెండ్‌లను అనుమతించు (NVIDIA డీకోడర్ వంటివి)
+	Reset to Automatic	ఆటోమేటిక్‌కు రీసెట్ చేయి
+	A change applies after CFA4 restarts.	CFA4 పునఃప్రారంభమైన తర్వాత మార్పు అమలవుతుంది.
+	The saved choices cannot be used: {warning}	సేవ్ చేసిన ఎంపికలను ఉపయోగించలేము: {warning}
+	The choice was not saved: {error}	ఎంపిక సేవ్ కాలేదు: {error}
 	Add 3D Light	Add 3D Light
 	Add 3D Scene Node	Add 3D Scene Node
 	Add Virtual Camera	Add Virtual Camera

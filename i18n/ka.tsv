@@ -6530,6 +6530,14 @@ export.summary	Low	დაბალი
 	No changes	ცვლილება არ არის
 	The project changed; this plan was not applied.	პროექტი შეიცვალა; ეს გეგმა არ გამოყენებულა.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	მოწყობილობის არჩევა
+	Preview and compositing	გადახედვა და კომპოზიცია
+	CPU only	მხოლოდ CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	მწარმოებელზე მორგებული ბექენდების დაშვება (მაგ. NVIDIA-ს დეკოდერი)
+	Reset to Automatic	ავტომატურზე დაბრუნება
+	A change applies after CFA4 restarts.	ცვლილება ძალაში შედის CFA4-ის გადატვირთვის შემდეგ.
+	The saved choices cannot be used: {warning}	შენახული არჩევანი გამოუსადეგარია: {warning}
+	The choice was not saved: {error}	არჩევანი არ შეინახა: {error}
 	Add 3D Light	3D განათების დამატება
 	Add 3D Scene Node	3D სცენის კვანძის დამატება
 	Add Virtual Camera	ვირტუალური კამერის დამატება

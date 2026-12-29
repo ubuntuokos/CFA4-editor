@@ -6509,6 +6509,14 @@
 	No changes	Нет изменений
 	The project changed; this plan was not applied.	Проект изменился; этот план не был применён.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Выбор устройства
+	Preview and compositing	Просмотр и композитинг
+	CPU only	Только ЦП
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Разрешить бэкенды конкретного производителя (например, декодер NVIDIA)
+	Reset to Automatic	Сбросить на «Авто»
+	A change applies after CFA4 restarts.	Изменение вступит в силу после перезапуска CFA4.
+	The saved choices cannot be used: {warning}	Сохранённые настройки непригодны: {warning}
+	The choice was not saved: {error}	Выбор не сохранён: {error}
 	Add 3D Light	Добавить 3D-свет
 	Add 3D Scene Node	Добавить узел 3D-сцены
 	Add Virtual Camera	Добавить виртуальную камеру

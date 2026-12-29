@@ -6529,6 +6529,14 @@ export.summary	Low	χαμηλή
 	No changes	Καμία αλλαγή
 	The project changed; this plan was not applied.	Το έργο άλλαξε· αυτό το σχέδιο δεν εφαρμόστηκε.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Επιλογή συσκευής
+	Preview and compositing	Προεπισκόπηση και σύνθεση
+	CPU only	Μόνο CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Να επιτρέπονται υποστρώματα συγκεκριμένου κατασκευαστή (όπως ο αποκωδικοποιητής NVIDIA)
+	Reset to Automatic	Επαναφορά σε Αυτόματο
+	A change applies after CFA4 restarts.	Η αλλαγή ισχύει μετά την επανεκκίνηση του CFA4.
+	The saved choices cannot be used: {warning}	Οι αποθηκευμένες επιλογές δεν μπορούν να χρησιμοποιηθούν: {warning}
+	The choice was not saved: {error}	Η επιλογή δεν αποθηκεύτηκε: {error}
 	Add 3D Light	Προσθήκη φωτός 3D
 	Add 3D Scene Node	Προσθήκη κόμβου σκηνής 3D
 	Add Virtual Camera	Προσθήκη εικονικής κάμερας

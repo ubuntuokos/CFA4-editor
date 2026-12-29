@@ -6551,6 +6551,14 @@ export.summary	Low	低
 	No changes	無變更
 	The project changed; this plan was not applied.	專案已變更；此計畫未套用。
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	裝置選擇
+	Preview and compositing	預覽與合成
+	CPU only	僅 CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	允許特定廠商的後端（如 NVIDIA 解碼器）
+	Reset to Automatic	還原為自動
+	A change applies after CFA4 restarts.	變更將在重新啟動 CFA4 後生效。
+	The saved choices cannot be used: {warning}	已儲存的選擇無法使用：{warning}
+	The choice was not saved: {error}	未能儲存該選擇：{error}
 	Add 3D Light	新增 3D 燈光
 	Add 3D Scene Node	新增 3D 場景節點
 	Add Virtual Camera	新增虛擬攝影機

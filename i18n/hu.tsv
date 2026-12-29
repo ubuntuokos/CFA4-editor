@@ -6791,6 +6791,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No changes	Nincs változás
 	The project changed; this plan was not applied.	A projekt megváltozott; ez a terv nem lett alkalmazva.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Eszközválasztás
+	Preview and compositing	Előnézet és kompozitálás
+	CPU only	Csak CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Gyártóspecifikus háttérmotorok engedélyezése (például az NVIDIA dekódere)
+	Reset to Automatic	Visszaállítás Automatikusra
+	A change applies after CFA4 restarts.	A módosítás a CFA4 újraindítása után lép életbe.
+	The saved choices cannot be used: {warning}	A mentett választások nem használhatók: {warning}
+	The choice was not saved: {error}	A választás nem lett mentve: {error}
 	Add 3D Light	3D fény hozzáadása
 	Add 3D Scene Node	3D jelenetcsomópont hozzáadása
 	Add Virtual Camera	Virtuális kamera hozzáadása

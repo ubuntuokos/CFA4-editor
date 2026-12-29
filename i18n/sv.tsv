@@ -6529,6 +6529,14 @@ export.summary	Low	låg
 	No changes	Inga ändringar
 	The project changed; this plan was not applied.	Projektet ändrades; den här planen tillämpades inte.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Val av enhet
+	Preview and compositing	Förhandsvisning och sammansättning
+	CPU only	Endast CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Tillåt tillverkarspecifika backends (som NVIDIA:s avkodare)
+	Reset to Automatic	Återställ till Automatiskt
+	A change applies after CFA4 restarts.	En ändring gäller efter att CFA4 startats om.
+	The saved choices cannot be used: {warning}	De sparade valen kan inte användas: {warning}
+	The choice was not saved: {error}	Valet sparades inte: {error}
 	Add 3D Light	Lägg till 3D-ljus
 	Add 3D Scene Node	Lägg till 3D-scennod
 	Add Virtual Camera	Lägg till virtuell kamera

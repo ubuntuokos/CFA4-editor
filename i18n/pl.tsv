@@ -6527,6 +6527,14 @@ export.summary	Low	niska
 	No changes	Brak zmian
 	The project changed; this plan was not applied.	Projekt się zmienił; ten plan nie został zastosowany.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Wybór urządzenia
+	Preview and compositing	Podgląd i kompozycja
+	CPU only	Tylko CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Zezwalaj na backendy konkretnego producenta (np. dekoder NVIDIA)
+	Reset to Automatic	Przywróć Automatycznie
+	A change applies after CFA4 restarts.	Zmiana zacznie obowiązywać po ponownym uruchomieniu CFA4.
+	The saved choices cannot be used: {warning}	Zapisanych ustawień nie można użyć: {warning}
+	The choice was not saved: {error}	Nie zapisano wyboru: {error}
 	Add 3D Light	Dodaj światło 3D
 	Add 3D Scene Node	Dodaj węzeł sceny 3D
 	Add Virtual Camera	Dodaj kamerę wirtualną

@@ -6528,6 +6528,14 @@ export.summary	Low	düşük
 	No changes	Değişiklik yok
 	The project changed; this plan was not applied.	Proje değişti; bu plan uygulanmadı.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Aygıt seçimi
+	Preview and compositing	Önizleme ve birleştirme
+	CPU only	Yalnızca CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Üreticiye özgü arka uçlara izin ver (NVIDIA kod çözücüsü gibi)
+	Reset to Automatic	Otomatiğe sıfırla
+	A change applies after CFA4 restarts.	Değişiklik CFA4 yeniden başlatıldıktan sonra uygulanır.
+	The saved choices cannot be used: {warning}	Kaydedilen seçimler kullanılamıyor: {warning}
+	The choice was not saved: {error}	Seçim kaydedilemedi: {error}
 	Add 3D Light	3B ışık ekle
 	Add 3D Scene Node	3B sahne düğümü ekle
 	Add Virtual Camera	Sanal kamera ekle

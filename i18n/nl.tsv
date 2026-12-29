@@ -6527,6 +6527,14 @@ export.summary	Low	laag
 	No changes	Geen wijzigingen
 	The project changed; this plan was not applied.	Het project is gewijzigd; dit plan is niet toegepast.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Apparaatkeuze
+	Preview and compositing	Voorbeeld en compositing
+	CPU only	Alleen CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Fabrikantspecifieke backends toestaan (zoals de NVIDIA-decoder)
+	Reset to Automatic	Terugzetten naar Automatisch
+	A change applies after CFA4 restarts.	Een wijziging geldt na het herstarten van CFA4.
+	The saved choices cannot be used: {warning}	De opgeslagen keuzes zijn onbruikbaar: {warning}
+	The choice was not saved: {error}	De keuze is niet opgeslagen: {error}
 	Add 3D Light	3D-licht toevoegen
 	Add 3D Scene Node	3D-scenenode toevoegen
 	Add Virtual Camera	Virtuele camera toevoegen

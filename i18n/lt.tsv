@@ -6530,6 +6530,14 @@ export.summary	Low	žema
 	No changes	Pakeitimų nėra
 	The project changed; this plan was not applied.	Projektas pasikeitė; šis planas nebuvo pritaikytas.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Įrenginio pasirinkimas
+	Preview and compositing	Peržiūra ir kompozicija
+	CPU only	Tik CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Leisti gamintojui būdingus užnugarius (pvz., NVIDIA dekoderį)
+	Reset to Automatic	Atkurti į Automatinis
+	A change applies after CFA4 restarts.	Pakeitimas įsigalioja iš naujo paleidus CFA4.
+	The saved choices cannot be used: {warning}	Išsaugotų pasirinkimų naudoti negalima: {warning}
+	The choice was not saved: {error}	Pasirinkimas neišsaugotas: {error}
 	Add 3D Light	Pridėti 3D šviesą
 	Add 3D Scene Node	Pridėti 3D scenos mazgą
 	Add Virtual Camera	Pridėti virtualią kamerą

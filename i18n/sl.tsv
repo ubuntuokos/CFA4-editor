@@ -6530,6 +6530,14 @@ export.summary	Low	nizka
 	No changes	Ni sprememb
 	The project changed; this plan was not applied.	Projekt se je spremenil; ta načrt ni bil uveljavljen.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Izbira naprave
+	Preview and compositing	Predogled in kompozicija
+	CPU only	Samo CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Dovoli zaledja določenega proizvajalca (npr. dekoder NVIDIA)
+	Reset to Automatic	Ponastavi na Samodejno
+	A change applies after CFA4 restarts.	Sprememba velja po ponovnem zagonu CFA4.
+	The saved choices cannot be used: {warning}	Shranjenih izbir ni mogoče uporabiti: {warning}
+	The choice was not saved: {error}	Izbira ni bila shranjena: {error}
 	Add 3D Light	Dodaj 3D luč
 	Add 3D Scene Node	Dodaj vozlišče 3D prizora
 	Add Virtual Camera	Dodaj virtualno kamero

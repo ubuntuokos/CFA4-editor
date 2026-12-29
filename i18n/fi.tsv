@@ -6529,6 +6529,14 @@ export.summary	Low	matala
 	No changes	Ei muutoksia
 	The project changed; this plan was not applied.	Projekti muuttui; tätä suunnitelmaa ei otettu käyttöön.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Laitteen valinta
+	Preview and compositing	Esikatselu ja yhdistäminen
+	CPU only	Vain suoritin
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Salli valmistajakohtaiset taustaosat (kuten NVIDIAn dekooderi)
+	Reset to Automatic	Palauta Automaattiseksi
+	A change applies after CFA4 restarts.	Muutos tulee voimaan, kun CFA4 käynnistetään uudelleen.
+	The saved choices cannot be used: {warning}	Tallennettuja valintoja ei voi käyttää: {warning}
+	The choice was not saved: {error}	Valintaa ei tallennettu: {error}
 	Add 3D Light	Lisää 3D-valo
 	Add 3D Scene Node	Lisää 3D-kohtauksen solmu
 	Add Virtual Camera	Lisää virtuaalikamera

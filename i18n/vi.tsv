@@ -6527,6 +6527,14 @@ export.summary	Low	thấp
 	No changes	Không có thay đổi
 	The project changed; this plan was not applied.	Dự án đã thay đổi; kế hoạch này chưa được áp dụng.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Lựa chọn thiết bị
+	Preview and compositing	Xem trước và ghép lớp
+	CPU only	Chỉ CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Cho phép phần phụ trợ riêng của nhà sản xuất (như bộ giải mã NVIDIA)
+	Reset to Automatic	Đặt lại về Tự động
+	A change applies after CFA4 restarts.	Thay đổi có hiệu lực sau khi khởi động lại CFA4.
+	The saved choices cannot be used: {warning}	Không thể dùng các lựa chọn đã lưu: {warning}
+	The choice was not saved: {error}	Chưa lưu được lựa chọn: {error}
 	Add 3D Light	Thêm đèn 3D
 	Add 3D Scene Node	Thêm nút cảnh 3D
 	Add Virtual Camera	Thêm camera ảo

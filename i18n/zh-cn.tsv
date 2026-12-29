@@ -6533,6 +6533,14 @@
 	No changes	无更改
 	The project changed; this plan was not applied.	项目已更改；此计划未应用。
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	设备选择
+	Preview and compositing	预览与合成
+	CPU only	仅 CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	允许特定厂商的后端（如 NVIDIA 解码器）
+	Reset to Automatic	恢复为自动
+	A change applies after CFA4 restarts.	更改将在重启 CFA4 后生效。
+	The saved choices cannot be used: {warning}	已保存的选择无法使用：{warning}
+	The choice was not saved: {error}	未能保存该选择：{error}
 	Add 3D Light	添加 3D 灯光
 	Add 3D Scene Node	添加 3D 场景节点
 	Add Virtual Camera	添加虚拟摄像机
