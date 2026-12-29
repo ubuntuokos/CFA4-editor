@@ -251,6 +251,11 @@ pub(crate) fn named_items(s: &Session, spec: &CommandSpec, p: &Value) -> Option<
 pub(crate) fn bad(cmd: &str, msg: impl Into<String>) -> EngineError {
     EngineError::BadParams { cmd: cmd.into(), msg: msg.into() }
 }
+/// A call that only reports, so it is not journaled although its command edits: `sequence.settings`
+/// with nothing to change (`null` or `{}`) answers the settings, as `sequence.inspect` does (#1540).
+pub(crate) fn reports_only(id: &str, p: &Value) -> bool {
+    id == "sequence.settings" && (p.is_null() || p.as_object().is_some_and(|m| m.is_empty()))
+}
 /// A marker accepts either an unchanged preset label or an exact six-digit sRGB hex color.
 pub(crate) fn marker_color_p(p: &Value, cmd: &str) -> Result<Option<(Label, Option<cfa4_project::HexColor>)>> {
     let v = match p.get("color") {
@@ -2992,9 +2997,12 @@ fn build() -> Vec<CommandSpec> {
                 let id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
                 // nothing to change: report the settings as `sequence.inspect` does, without an empty
                 // undo step (#1540)
-                if p.as_object().is_none_or(|m| m.is_empty()) {
+                if reports_only(CMD, p) {
                     let q = s.project.sequence(id).ok_or(EngineError::NoSequence)?;
                     return Ok(json!({"settings": q.settings}));
+                }
+                if !p.is_object() {
+                    return Err(bad(CMD, "`params` must be an object"));
                 }
                 let fps = fps_p(p, CMD)?;
                 let mix = match str_p(p, "mix") {
@@ -3889,10 +3897,11 @@ fn build() -> Vec<CommandSpec> {
                         // intrinsic effects (Motion) are laid out in the sequence frame, as `reset_params` does
                         let frame = if def.intrinsic { (fw, fh) } else { size };
                         resolve_auto_points(&mut inst, frame, size);
-                        // standard effects go before the intrinsic ones (render order)
-                        let pos = i.effects.iter().position(|e| e.def().is_some_and(|d| d.intrinsic)).unwrap_or(i.effects.len());
-                        let pos = if is_audio { i.effects.len() } else { pos };
-                        i.effects.insert(pos, inst);
+                        // at the end of the stack, so the indices already handed out (graphics.list
+                        // effectIndex…) stay valid; the renderer applies the intrinsic effects after
+                        // the standard ones anyway
+                        let pos = i.effects.len();
+                        i.effects.push(inst);
                         applied.push(json!({"clip": i.id.0, "index": pos, "effect": def.id}));
                     }
                 }

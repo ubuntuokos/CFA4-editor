@@ -74,9 +74,11 @@ pub const ALL_COLUMNS: [&str; 10] =
     ["Name", "Media Type", "Size", "Date Modified", "Frame Rate", "Media Duration", "Video Info", "Audio Info", "Video Codec", "Audio Codec"];
 pub const DEFAULT_COLUMNS: [&str; 5] = ["Name", "Frame Rate", "Media Duration", "Video Info", "Size"];
 
-/// Project and interchange files the browser can import. Avid Log Exchange (`.ale`) is left out:
-/// CFA4 writes it (File ▸ Export) but, like Premiere, does not read it (#1292).
-const PROJECT_EXTENSIONS: [&str; 5] = ["fcproj", "edl", "xml", "fcpxml", "otio"];
+/// Project and interchange files the browser can import: CFA4 projects and every
+/// interchange document `file.import` reads ([`crate::interchange::EXTENSIONS`], AAF and OMF
+/// included). Avid Log Exchange (`.ale`) is left out: CFA4 writes it (File ▸ Export) but,
+/// like Premiere, does not read it (#1292).
+const PROJECT_EXTENSIONS: [&str; 10] = ["fcproj", "edl", "xml", "fcpxml", "otio", "aaf", "omf", "omfi", "kdenlive", "mlt"];
 const CAPTION_EXTENSIONS: [&str; 3] = ["srt", "vtt", "scc"];
 const RECENT_MAX: usize = 10;
 
