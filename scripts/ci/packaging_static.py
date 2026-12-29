@@ -33,7 +33,8 @@ FLATPAK_MANIFESTS = (
     "packaging/linux/flatpak/io.github.ubuntuokos.cfa4.yml",
     "packaging/linux/flatpak/io.github.ubuntuokos.cfa4.bundle.yml",
 )
-ALLOWED_FILESYSTEM = {"home", "/media", "/run/media", "/mnt"}
+# "xdg-run/pipewire-0" is the PipeWire socket of the live studio (CFA4-LIVE-STUDIO-001, documented in the manifest).
+ALLOWED_FILESYSTEM = {"home", "/media", "/run/media", "/mnt", "xdg-run/pipewire-0"}
 FILESYSTEM = re.compile(r"^\s*-\s*--filesystem=(\S+)")
 OTHER_PLATFORM = re.compile(r"\b(aarch64|arm64|riscv64|riscv)\b", re.IGNORECASE)
 
