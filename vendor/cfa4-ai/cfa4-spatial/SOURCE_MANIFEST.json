@@ -1,11 +1,15 @@
 {
   "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
-  "source_commit": "85b22bb01ee4c3a84aff1a634bfad5aa875e2541",
-  "original_crate_manifest_blob_sha1": "29f800368eee81a7219ae41bb844a9506156dd6a",
+  "source_commit": "971b8c6761d76e61a3644dc846fd7163f784dab7",
+  "original_crate_manifest_blob_sha1": "9ccd30a08ec0df48c46922998fbfd8525c13255e",
   "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, cfa4-spatial-model, cfa4-time, cfa4-geom and cfa4-objtrack as local paths, no test targets). Used only by cfa4-engine for the spatial analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4, SMI-7).",
   "files": {
-    "README.md": "7ac2bcd0b1de127300a923dc9e0be56d3a25e560",
-    "src/lib.rs": "8c4d08f520b5397133a17a717930e566ac157778",
+    "README.md": "e3894b51e5c1b2dc94daeddca7e1b427e412d899",
+    "src/events.rs": "b20ec9a4d50301da08e289911f8cde7af827af74",
+    "src/fit.rs": "12dbe5927e18aeb8430e7ffa6b019a6296bb0039",
+    "src/join.rs": "29ebea93b3a8f5b21bb8da3172f8a79af47c788c",
+    "src/lib.rs": "3274dc5d61878d82ec9d85bd8f76a80957b7ea35",
+    "src/motion.rs": "2f95063203e790dec4c00da5c8ecb50f22e384c0",
     "src/ops/coco.rs": "261a45814b449e95b7b54da838c96c082e370139",
     "src/ops/metrics.rs": "30a0264a4300412659a5bac236a7b3a781ec9d4a",
     "src/ops/mod.rs": "ad78f8dc760265137990af5de73d730d77da3c60",
@@ -13,6 +17,24 @@
     "src/ops/shape.rs": "71e20b9cd6332fcb3157eff4b0fb77f59e35f505",
     "src/ops/tile.rs": "8a054e2f34f4d8bd3fc5c0e504e9047848310a40",
     "src/ops/zone.rs": "d37e9d5a2a77bcea2744532615cc61b32f7543ca",
-    "src/path.rs": "704dc96e6530b9fb496ec065978e970ac315a54b"
+    "src/path.rs": "704dc96e6530b9fb496ec065978e970ac315a54b",
+    "src/relations.rs": "ea62526f16dce8693e55a08441fa55edf72cb4f7"
+  },
+  "sha256": {
+    "README.md": "5cfc8c3da1a2233e146b384b5e44d0dc338e529d336fe5f4fcea3e571263c516",
+    "src/events.rs": "c862fd5c64151575873dd137e16835ccad6a5c5e44c793065d02e577bf4c93ed",
+    "src/fit.rs": "d0f1943364bfc66fb2daee1324b399c3aab4fa4f39feba042b6ad6171c4251fd",
+    "src/join.rs": "4313bbae952f7456a61e5905fda149217b3b9c3b73f9c6a79f57e6bce9a4ba68",
+    "src/lib.rs": "b9397a184252ee4c09c03e1348f6b2537b9967cb23c8b28dda527a4de61574dc",
+    "src/motion.rs": "11391e98d948daa0bb88b18270bd0e1dd7831f478f9a92065008491e3e391e60",
+    "src/ops/coco.rs": "976e58da7d8042b33904ba6659ed9f1fd7d4f111738a0273065d857f01118fa4",
+    "src/ops/metrics.rs": "427576dfcdd944009ba759b80ca4638a2b5d1c901b14699f0c404a1f835c1410",
+    "src/ops/mod.rs": "0cf0622dad35f7fc4673dcf79e53f835f06fbeeec322b7e966cd352d28d84cb8",
+    "src/ops/select.rs": "ec959b8c6cfb80ae88f4190b69bcb3b09619cbc6a73ed19e7049fa1907762378",
+    "src/ops/shape.rs": "86154baddd3773ff7dbbf01713d754b90bc0f38b82e8faaf399a12aea78ff0a4",
+    "src/ops/tile.rs": "39fbe3c3b30a8bb80e6e32ac96a47c7c88041ff395007d9c0ddb706f7ab969d2",
+    "src/ops/zone.rs": "551cf00c6a701ae9dfdfb21d8c36af56fa543ac98231c85a7d62ea4156701b6d",
+    "src/path.rs": "497eb3f1db6f1232630a3447768e44c26c6e71f275166af228ed7a9040ae00a4",
+    "src/relations.rs": "eccb52b82c14457d6a499bc027bd664b519ad954a3f41b919f7859427464a802"
   }
 }

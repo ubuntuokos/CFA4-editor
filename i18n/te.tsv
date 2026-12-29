@@ -6978,6 +6978,11 @@ export.summary	Low	తక్కువ
 	Check error	తనిఖీ లోపం
 	The report was saved.	నివేదిక సేవ్ చేయబడింది.
 	Bank {bank} of {banks}	బ్యాంక్ {bank} / {banks}
+	OSC remote control	OSC రిమోట్ నియంత్రణ
+	Allow other computers	ఇతర కంప్యూటర్లను అనుమతించు
+	Allowed senders (one IP address per line)	అనుమతించిన పంపినవారు (ప్రతి వరుసకు ఒక IP చిరునామా)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	ఇతర కంప్యూటర్లు ఇక్కడ జాబితా చేసిన చిరునామాల నుండి మాత్రమే CFA4ని నియంత్రించగలవు. మీ నెట్‌వర్క్‌ను నమ్మకపోతే ఆఫ్‌లో ఉంచండి.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address} వద్ద OSC: {messages} సందేశాలు, {rejected} తిరస్కరించబడ్డాయి, {malformed} పాడైనవి
 	This codec cannot go into the chosen container.	ఈ కోడెక్‌ను ఎంచుకున్న కంటైనర్‌లో ఉంచలేము.
 	This container is not supported for copying.	ఈ కంటైనర్ కాపీ చేయడానికి మద్దతు లేదు.
 	This cut point cannot be copied without re-encoding.	ఈ కట్ పాయింట్‌ను మళ్లీ ఎన్‌కోడ్ చేయకుండా కాపీ చేయలేము.
@@ -7273,15 +7278,10 @@ export.summary	Low	తక్కువ
 	Leaves	వెళ్లిపోతుంది
 	Stays	ఉంటుంది
 	Crosses	దాటుతుంది
-	Draw a zone or a line, then analyze the tracked objects.	మండలం లేదా గీతను గీసి, ఆపై ట్రాక్ చేసిన వస్తువులను విశ్లేషించండి.
 	The sequence changed since this analysis. Analyze again.	ఈ విశ్లేషణ తర్వాత సీక్వెన్స్ మారింది. మళ్లీ విశ్లేషించండి.
-	No object reached a zone or a line.	ఏ వస్తువూ మండలాన్ని లేదా గీతను చేరలేదు.
-	{shown} of {total} events	{total} సంఘటనలలో {shown}
 	Set Zone	మండలాన్ని సెట్ చేయండి
 	Remove Zone	మండలాన్ని తీసివేయండి
 	List Zones	మండలాల జాబితా
-	Analyze Zones	మండలాలను విశ్లేషించండి
-	Zone Analysis Results	మండల విశ్లేషణ ఫలితాలు
 	Set Spatial Overlay	ప్రాదేశిక పొరను సెట్ చేయండి
 	Add Zone	మండలాన్ని జోడించండి
 	Change Zone	మండలాన్ని మార్చండి
@@ -7291,3 +7291,33 @@ export.summary	Low	తక్కువ
 	HDR Vivid Analysis	HDR Vivid విశ్లేషణ
 	Sidecar file:	సహాయక ఫైల్:
 	Frames to average:	సగటు చేయాల్సిన ఫ్రేమ్‌లు:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR పిక్చర్ ట్రాక్ ఫైల్ మరియు దాని కంపోజిషన్ HDR ను ఒకే విధంగా సూచిస్తాయి (DCI HDR Addendum 1.2.2, సెక్షన్ 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR చిత్రం DCI HDR Addendum 1.2.2 లోని ఫ్రేమ్ రేట్లు, పరిమాణం మరియు కోడ్‌స్ట్రీమ్ పరిమాణాలను పాటిస్తుంది (పట్టికలు 2, 3 మరియు 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR పిక్చర్ ట్రాక్ ఫైల్ (ISDCF 2012) గుర్తించబడుతుంది మరియు దాని రేట్లు తనిఖీ చేయబడతాయి; అది వ్రాయబడదు
+	Relations	సంబంధాలు
+	Trajectories	కదలిక మార్గాలు
+	Appears	కనిపిస్తుంది
+	Disappears	మాయమవుతుంది
+	Stops	ఆగుతుంది
+	Gets closer to	దీనికి దగ్గరవుతుంది
+	Stands still	కదలకుండా ఉంది
+	Moves steadily	స్థిరంగా కదులుతుంది
+	Speeds up	వేగం పెరుగుతుంది
+	Slows down	వేగం తగ్గుతుంది
+	Turns	మలుపు తిరుగుతుంది
+	Left of	దీనికి ఎడమవైపు
+	Right of	దీనికి కుడివైపు
+	Overlaps	అతివ్యాప్తి చెందుతుంది
+	Moves away from	దీని నుండి దూరమవుతుంది
+	Add Markers	మార్కర్లను జోడించు
+	These may be the same object, hidden for a while:	ఇవి కొంతసేపు కనిపించని ఒకే వస్తువు కావచ్చు:
+	Join Objects	వస్తువులను కలుపు
+	Motion on the picture: the movement of the camera is included.	చిత్రంలో కదలిక: కెమెరా కదలిక కూడా ఇందులో ఉంది.
+	Too many objects to compare with each other. Analyze fewer at once.	పరస్పరం పోల్చడానికి వస్తువులు చాలా ఎక్కువ. ఒకేసారి తక్కువ విశ్లేషించండి.
+	Analyze the tracked objects to see results here.	ఫలితాలను ఇక్కడ చూడటానికి ట్రాక్ చేసిన వస్తువులను విశ్లేషించండి.
+	Nothing was found.	ఏమీ కనబడలేదు.
+	{shown} of {total} results	{total} లో {shown} ఫలితాలు
+	Analyze Tracked Objects	ట్రాక్ చేసిన వస్తువులను విశ్లేషించు
+	Spatial Analysis Results	ప్రాదేశిక విశ్లేషణ ఫలితాలు
+	Apply Spatial Findings	ప్రాదేశిక ఫలితాలను వర్తింపజేయి
+	Add Spatial Markers	ప్రాదేశిక మార్కర్లను జోడించు

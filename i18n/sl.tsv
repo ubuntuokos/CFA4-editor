@@ -7036,6 +7036,11 @@ export.summary	Low	nizka
 	Check error	Napaka preverjanja
 	The report was saved.	Poročilo je shranjeno.
 	Bank {bank} of {banks}	Banka {bank} od {banks}
+	OSC remote control	Daljinsko upravljanje OSC
+	Allow other computers	Dovoli druge računalnike
+	Allowed senders (one IP address per line)	Dovoljeni pošiljatelji (en naslov IP na vrstico)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Drugi računalniki lahko upravljajo CFA4 samo z naslovov, navedenih tukaj. Pustite izklopljeno, če ne zaupate svojemu omrežju.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} sporočil, {rejected} zavrnjenih, {malformed} poškodovanih
 	This codec cannot go into the chosen container.	Tega kodeka ni mogoče dati v izbrani vsebnik.
 	This container is not supported for copying.	Ta vsebnik ni podprt za kopiranje.
 	This cut point cannot be copied without re-encoding.	Te točke reza ni mogoče kopirati brez ponovnega kodiranja.
@@ -7331,15 +7336,10 @@ export.summary	Low	nizka
 	Leaves	Izstopi
 	Stays	Se zadržuje
 	Crosses	Prečka
-	Draw a zone or a line, then analyze the tracked objects.	Narišite območje ali črto, nato analizirajte sledene predmete.
 	The sequence changed since this analysis. Analyze again.	Sekvenca se je po tej analizi spremenila. Analizirajte znova.
-	No object reached a zone or a line.	Noben predmet ni dosegel območja ali črte.
-	{shown} of {total} events	{shown} od {total} dogodkov
 	Set Zone	Nastavi območje
 	Remove Zone	Odstrani območje
 	List Zones	Naštej območja
-	Analyze Zones	Analiziraj območja
-	Zone Analysis Results	Rezultati analize območij
 	Set Spatial Overlay	Nastavi prostorsko prekrivanje
 	Add Zone	Dodaj območje
 	Change Zone	Spremeni območje
@@ -7349,3 +7349,33 @@ export.summary	Low	nizka
 	HDR Vivid Analysis	Analiza HDR Vivid
 	Sidecar file:	Spremljevalna datoteka:
 	Frames to average:	Sličice za povprečenje:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Datoteka slikovne sledi HDR in njena kompozicija signalizirata HDR na enak način (DCI HDR Addendum 1.2.2, razdelek 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Slika HDR upošteva hitrosti sličic, velikost in velikosti kodnih tokov iz DCI HDR Addendum 1.2.2 (preglednice 2, 3 in 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Datoteka slikovne sledi P-HFR (ISDCF 2012) se prepozna in njene hitrosti se preverijo; ne zapisuje se
+	Relations	Odnosi
+	Trajectories	Poti gibanja
+	Appears	Se pojavi
+	Disappears	Izgine
+	Stops	Se ustavi
+	Gets closer to	Se približuje k
+	Stands still	Stoji pri miru
+	Moves steadily	Se giblje enakomerno
+	Speeds up	Pospešuje
+	Slows down	Upočasnjuje
+	Turns	Zavija
+	Left of	Levo od
+	Right of	Desno od
+	Overlaps	Se prekriva z
+	Moves away from	Se oddaljuje od
+	Add Markers	Dodaj oznake
+	These may be the same object, hidden for a while:	To je lahko isti predmet, ki je bil nekaj časa skrit:
+	Join Objects	Združi predmete
+	Motion on the picture: the movement of the camera is included.	Gibanje na sliki: vključeno je tudi gibanje kamere.
+	Too many objects to compare with each other. Analyze fewer at once.	Preveč predmetov za medsebojno primerjavo. Analizirajte jih manj naenkrat.
+	Analyze the tracked objects to see results here.	Analizirajte sledene predmete, da tukaj vidite rezultate.
+	Nothing was found.	Nič ni bilo najdeno.
+	{shown} of {total} results	{shown} od {total} rezultatov
+	Analyze Tracked Objects	Analiziraj sledene predmete
+	Spatial Analysis Results	Rezultati prostorske analize
+	Apply Spatial Findings	Uporabi prostorske rezultate
+	Add Spatial Markers	Dodaj prostorske oznake

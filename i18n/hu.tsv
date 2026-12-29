@@ -7283,6 +7283,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Check error	Ellenőrzési hiba
 	The report was saved.	A jelentés elmentve.
 	Bank {bank} of {banks}	{bank}. bank, összesen {banks}
+	OSC remote control	OSC távvezérlés
+	Allow other computers	Más számítógépek engedélyezése
+	Allowed senders (one IP address per line)	Engedélyezett feladók (soronként egy IP-cím)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Más számítógépek csak az itt felsorolt címekről vezérelhetik a CFA4-et. Hagyja kikapcsolva, ha nem bízik a hálózatában.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC a(z) {address} címen: {messages} üzenet, {rejected} elutasítva, {malformed} hibás
 	This codec cannot go into the chosen container.	Ez a kodek nem tehető a kiválasztott konténerbe.
 	This container is not supported for copying.	Ez a konténer nem támogatott másoláshoz.
 	This cut point cannot be copied without re-encoding.	Ez a vágási pont újrakódolás nélkül nem másolható.
@@ -7595,15 +7600,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Leaves	Kilép
 	Stays	Bent van
 	Crosses	Áthalad
-	Draw a zone or a line, then analyze the tracked objects.	Rajzolj egy zónát vagy vonalat, majd elemezd a követett objektumokat.
 	The sequence changed since this analysis. Analyze again.	A szekvencia megváltozott az elemzés óta. Elemezd újra.
-	No object reached a zone or a line.	Egyetlen objektum sem ért el zónát vagy vonalat.
-	{shown} of {total} events	{shown} / {total} esemény
 	Set Zone	Zóna beállítása
 	Remove Zone	Zóna eltávolítása
 	List Zones	Zónák listázása
-	Analyze Zones	Zónák elemzése
-	Zone Analysis Results	Zónaelemzés eredményei
 	Set Spatial Overlay	Térbeli réteg beállítása
 	Add Zone	Zóna hozzáadása
 	Change Zone	Zóna módosítása
@@ -7613,3 +7613,56 @@ gesture.error	{key} is required	{key} megadása kötelező
 	HDR Vivid Analysis	HDR Vivid elemzés
 	Sidecar file:	Kísérőfájl:
 	Frames to average:	Átlagolt képkockák:
+# Story & Screenplay studio of CFA4 AI modules (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Screenplay	Forgatókönyv
+	Screenplay…	Forgatókönyv…
+	Commercial	Reklám
+	Continue anyway?	Folytatja mégis?
+	Discard the unsaved changes of the screenplay?	Elveti a forgatókönyv nem mentett módosításait?
+	Empty screenplay	Üres forgatókönyv
+	Feature film	Játékfilm
+	Import file	Importálandó fájl
+	Live broadcast	Élő adás
+	Lossy conversion	Veszteséges átalakítás
+	New branch	Új változat
+	New branch…	Új változat…
+	New screenplay	Új forgatókönyv
+	Revision {number}	{number}. mentett állapot
+	Series episode	Sorozatepizód
+	Some content cannot be carried over completely:	Néhány tartalom nem vihető át teljesen:
+	TV movie	Tévéfilm
+	The file is larger than 5 MiB.	A fájl nagyobb 5 MiB-nál.
+	Unsaved changes	Nem mentett módosítások
+	some formatting is not visible in the text	egyes formázások a szövegben nem látszanak
+	The screenplay program (cfa4-screenplay) is not installed.	A forgatókönyv-program (cfa4-screenplay) nincs telepítve.
+	The screenplay program failed: {error}	A forgatókönyv-program hibázott: {error}
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Egy HDR képsáv-fájl és a kompozíciója ugyanúgy jelzi a HDR-t (DCI HDR Addendum 1.2.2, 7.2. szakasz)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	A HDR kép betartja a DCI HDR Addendum 1.2.2 képfrekvenciáit, méretét és kódfolyam-méreteit (2., 3. és 5. táblázat)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	A P-HFR képsáv-fájlt (ISDCF 2012) felismeri, és ellenőrzi a frekvenciáit; nem írja
+	Relations	Kapcsolatok
+	Trajectories	Mozgáspályák
+	Appears	Megjelenik
+	Disappears	Eltűnik
+	Stops	Megáll
+	Gets closer to	Közeledik ehhez:
+	Stands still	Áll
+	Moves steadily	Egyenletesen mozog
+	Speeds up	Gyorsul
+	Slows down	Lassul
+	Turns	Kanyarodik
+	Left of	Balra ettől:
+	Right of	Jobbra ettől:
+	Overlaps	Átfedi
+	Moves away from	Távolodik ettől:
+	Add Markers	Jelölők hozzáadása
+	These may be the same object, hidden for a while:	Ezek ugyanannak az egy ideig takart objektumnak a részei lehetnek:
+	Join Objects	Objektumok összefűzése
+	Motion on the picture: the movement of the camera is included.	Képsíkbeli mozgás: a kamera mozgása is benne van.
+	Too many objects to compare with each other. Analyze fewer at once.	Túl sok az objektum az összehasonlításhoz. Elemezz egyszerre kevesebbet.
+	Analyze the tracked objects to see results here.	Elemezd a követett objektumokat, és itt megjelennek az eredmények.
+	Nothing was found.	Nincs találat.
+	{shown} of {total} results	{shown} / {total} eredmény
+	Analyze Tracked Objects	Követett objektumok elemzése
+	Spatial Analysis Results	Térbeli elemzés eredményei
+	Apply Spatial Findings	Térbeli eredmények alkalmazása
+	Add Spatial Markers	Térbeli jelölők hozzáadása

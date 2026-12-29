@@ -7036,6 +7036,11 @@ export.summary	Low	დაბალი
 	Check error	შემოწმების შეცდომა
 	The report was saved.	ანგარიში შენახულია.
 	Bank {bank} of {banks}	ბანკი {bank} / {banks}
+	OSC remote control	OSC დისტანციური მართვა
+	Allow other computers	სხვა კომპიუტერების დაშვება
+	Allowed senders (one IP address per line)	დაშვებული გამგზავნები (თითო IP მისამართი ხაზზე)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	სხვა კომპიუტერებს CFA4-ის მართვა მხოლოდ აქ ჩამოთვლილი მისამართებიდან შეუძლიათ. თუ თქვენს ქსელს არ ენდობით, გამორთული დატოვეთ.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC მისამართზე {address}: {messages} შეტყობინება, {rejected} უარყოფილი, {malformed} დაზიანებული
 	This codec cannot go into the chosen container.	ამ კოდეკის არჩეულ კონტეინერში ჩადება შეუძლებელია.
 	This container is not supported for copying.	ეს კონტეინერი კოპირებისთვის მხარდაჭერილი არ არის.
 	This cut point cannot be copied without re-encoding.	ამ ჭრის წერტილის კოპირება ხელახალი კოდირების გარეშე შეუძლებელია.
@@ -7331,15 +7336,10 @@ export.summary	Low	დაბალი
 	Leaves	გადის
 	Stays	რჩება
 	Crosses	კვეთს
-	Draw a zone or a line, then analyze the tracked objects.	დახაზეთ ზონა ან ხაზი, შემდეგ გააანალიზეთ თვალყურდევნებული ობიექტები.
 	The sequence changed since this analysis. Analyze again.	ამ ანალიზის შემდეგ მიმდევრობა შეიცვალა. გააანალიზეთ ხელახლა.
-	No object reached a zone or a line.	არცერთმა ობიექტმა არ მიაღწია ზონას ან ხაზს.
-	{shown} of {total} events	{shown} მოვლენა {total}-დან
 	Set Zone	ზონის დაყენება
 	Remove Zone	ზონის წაშლა
 	List Zones	ზონების ჩამონათვალი
-	Analyze Zones	ზონების ანალიზი
-	Zone Analysis Results	ზონების ანალიზის შედეგები
 	Set Spatial Overlay	სივრცითი ფენის დაყენება
 	Add Zone	ზონის დამატება
 	Change Zone	ზონის შეცვლა
@@ -7349,3 +7349,33 @@ export.summary	Low	დაბალი
 	HDR Vivid Analysis	HDR Vivid ანალიზი
 	Sidecar file:	თანმხლები ფაილი:
 	Frames to average:	საშუალოდ გასაანგარიშებელი კადრები:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR გამოსახულების ტრეკის ფაილი და მისი კომპოზიცია HDR-ს ერთნაირად აღნიშნავს (DCI HDR Addendum 1.2.2, ნაწილი 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR გამოსახულება იცავს DCI HDR Addendum 1.2.2-ის კადრების სიხშირეს, ზომას და კოდური ნაკადის ზომებს (ცხრილები 2, 3 და 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR გამოსახულების ტრეკის ფაილი (ISDCF 2012) ამოიცნობა და მისი სიხშირეები მოწმდება; ის არ იწერება
+	Relations	კავშირები
+	Trajectories	ტრაექტორიები
+	Appears	ჩნდება
+	Disappears	ქრება
+	Stops	ჩერდება
+	Gets closer to	უახლოვდება
+	Stands still	უძრავად დგას
+	Moves steadily	თანაბრად მოძრაობს
+	Speeds up	აჩქარებს
+	Slows down	ანელებს
+	Turns	უხვევს
+	Left of	მარცხნივ მდებარეობს
+	Right of	მარჯვნივ მდებარეობს
+	Overlaps	ფარავს ნაწილობრივ
+	Moves away from	შორდება
+	Add Markers	მარკერების დამატება
+	These may be the same object, hidden for a while:	ეს შეიძლება იყოს ერთი და იგივე ობიექტი, რომელიც დროებით დაფარული იყო:
+	Join Objects	ობიექტების გაერთიანება
+	Motion on the picture: the movement of the camera is included.	მოძრაობა კადრში: კამერის მოძრაობაც შედის.
+	Too many objects to compare with each other. Analyze fewer at once.	შესადარებლად ძალიან ბევრი ობიექტია. ერთდროულად ნაკლები გააანალიზეთ.
+	Analyze the tracked objects to see results here.	გააანალიზეთ თვალმიდევნებული ობიექტები, რომ შედეგები აქ ნახოთ.
+	Nothing was found.	ვერაფერი მოიძებნა.
+	{shown} of {total} results	{shown} შედეგი {total}-დან
+	Analyze Tracked Objects	თვალმიდევნებული ობიექტების ანალიზი
+	Spatial Analysis Results	სივრცითი ანალიზის შედეგები
+	Apply Spatial Findings	სივრცითი შედეგების გამოყენება
+	Add Spatial Markers	სივრცითი მარკერების დამატება

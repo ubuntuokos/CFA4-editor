@@ -7033,6 +7033,11 @@ export.summary	Low	низак
 	Check error	Грешка при провери
 	The report was saved.	Извештај је сачуван.
 	Bank {bank} of {banks}	Банка {bank} од {banks}
+	OSC remote control	OSC daljinsko upravljanje
+	Allow other computers	Dozvoli druge računare
+	Allowed senders (one IP address per line)	Dozvoljeni pošiljaoci (jedna IP adresa po redu)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Drugi računari mogu da upravljaju CFA4 samo sa adresa navedenih ovde. Ostavite isključeno ako ne verujete svojoj mreži.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} poruka, {rejected} odbijeno, {malformed} oštećeno
 	This codec cannot go into the chosen container.	Овај кодек не може у изабрани контејнер.
 	This container is not supported for copying.	Овај контејнер није подржан за копирање.
 	This cut point cannot be copied without re-encoding.	Ова тачка реза не може се копирати без поновног кодирања.
@@ -7328,15 +7333,10 @@ export.summary	Low	низак
 	Leaves	Излази
 	Stays	Борави
 	Crosses	Прелази
-	Draw a zone or a line, then analyze the tracked objects.	Нацртајте зону или линију, па анализирајте праћене објекте.
 	The sequence changed since this analysis. Analyze again.	Секвенца је промењена после ове анализе. Анализирајте поново.
-	No object reached a zone or a line.	Ниједан објекат није стигао до зоне ни линије.
-	{shown} of {total} events	{shown} од {total} догађаја
 	Set Zone	Подеси зону
 	Remove Zone	Уклони зону
 	List Zones	Излистај зоне
-	Analyze Zones	Анализирај зоне
-	Zone Analysis Results	Резултати анализе зона
 	Set Spatial Overlay	Подеси просторни слој
 	Add Zone	Додај зону
 	Change Zone	Промени зону
@@ -7346,3 +7346,33 @@ export.summary	Low	низак
 	HDR Vivid Analysis	HDR Vivid анализа
 	Sidecar file:	Помоћна датотека:
 	Frames to average:	Број кадрова за усредњавање:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Датотека сликовне стазе HDR и њена композиција сигнализирају HDR на исти начин (DCI HDR Addendum 1.2.2, одељак 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR слика поштује брзине сличица, величину и величине кодних токова из DCI HDR Addendum 1.2.2 (табеле 2, 3 и 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Датотека сликовне стазе P-HFR (ISDCF 2012) се препознаје и њене брзине се проверавају; не записује се
+	Relations	Односи
+	Trajectories	Путање
+	Appears	Појављује се
+	Disappears	Нестаје
+	Stops	Зауставља се
+	Gets closer to	Приближава се
+	Stands still	Стоји у месту
+	Moves steadily	Креће се равномерно
+	Speeds up	Убрзава
+	Slows down	Успорава
+	Turns	Скреће
+	Left of	Лево од
+	Right of	Десно од
+	Overlaps	Преклапа се са
+	Moves away from	Удаљава се од
+	Add Markers	Додај маркере
+	These may be the same object, hidden for a while:	Ово може бити исти објекат који је неко време био скривен:
+	Join Objects	Споји објекте
+	Motion on the picture: the movement of the camera is included.	Кретање на слици: укључено је и кретање камере.
+	Too many objects to compare with each other. Analyze fewer at once.	Превише објеката за међусобно поређење. Анализирајте их мање одједном.
+	Analyze the tracked objects to see results here.	Анализирајте праћене објекте да бисте овде видели резултате.
+	Nothing was found.	Ништа није пронађено.
+	{shown} of {total} results	{shown} од {total} резултата
+	Analyze Tracked Objects	Анализирај праћене објекте
+	Spatial Analysis Results	Резултати просторне анализе
+	Apply Spatial Findings	Примени просторне резултате
+	Add Spatial Markers	Додај просторне маркере
