@@ -72,8 +72,12 @@ mod graphic_merge;
 mod hfr_timecode;
 mod mxf_labels;
 pub mod particle_emitter;
+pub mod texture_cmds;
 mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
+pub mod explainer;
+#[cfg(test)]
+mod explainer_tests;
 pub mod grade_exchange;
 mod graphic_frames;
 pub mod graphic_templates;
@@ -113,11 +117,13 @@ pub mod perf;
 pub mod pkg;
 pub mod plan;
 pub mod plane_track;
+pub mod post_export;
 pub mod presets;
 pub mod previews;
 pub mod program_overlay;
 pub mod project_archive;
 pub mod project_check;
+pub(crate) mod project_id;
 pub mod project_manager;
 pub mod project_panel;
 pub mod project_tools;
@@ -166,6 +172,7 @@ mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
+pub mod spatial;
 pub mod spectrogram;
 pub mod stabilizer_analyze;
 pub mod studio;
@@ -202,6 +209,7 @@ use cfa4_time::{FrameRate, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub use cfa4_color::Lut;
 pub use cfa4_export as export;
 pub use cfa4_project as project;
 pub use cfa4_render as render;
@@ -222,6 +230,12 @@ pub trait DisplayRenderer {
         opts: cfa4_render::RenderOptions,
         sources: &dyn cfa4_render::SourceProvider,
     ) -> Option<(usize, usize, Vec<u8>, bool)>;
+
+    /// Draw the assist views of an SDR monitor frame (`w` pixels wide) in place. `false` leaves
+    /// `px` untouched for the CPU pass.
+    fn assist_rgba8(&mut self, _assist: &cfa4_render::assist::Assist, _lut: Option<&cfa4_color::Lut>, _w: usize, _px: &mut [u8]) -> bool {
+        false
+    }
 }
 
 /// [`Session::try_render_program_assist`]'s frame.
@@ -327,6 +341,12 @@ pub enum EngineError {
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
     )]
     StaleRevision { track: u64, expected: u64, current: u64, changes: String },
+    /// F3.4: an external entry (CLI, control channel, MCP) ran a caption-changing command without
+    /// `expectedRevision` (AC-16).
+    #[error(
+        "EXPECTED_REVISION_REQUIRED: `{0}` changes a caption track, so it needs `expectedRevision` (the track's `revision` from `captions.list`), or `\"any\"` to overwrite knowingly; nothing was changed"
+    )]
+    ExpectedRevisionRequired(String),
     /// E1: a prepared plan's `baseRevision` is not the project's current revision.
     #[error("PLAN_REVISION_CONFLICT: plan expected revision {expected}, project is at {current}; nothing was changed")]
     PlanRevisionConflict { expected: u64, current: u64 },
@@ -820,6 +840,7 @@ pub struct Session {
     pub qc: qc::QcSession,
     /// DCP validation jobs and the latest report of each package (`dcp.validate*` commands).
     pub dcp_validation: dcp_validation::DcpValidationSession,
+    pub texture: texture_cmds::TextureSession,
     /// Snapshot and verification jobs of DCP repairs (`dcp.snapshot`, `dcp.manifest.verify`).
     pub dcp_repair: dcp_repair::DcpRepairSession,
     /// Exports run a batch at a time by [`Session::pump_jobs`] (hosts without threads: web).
@@ -898,7 +919,7 @@ impl Default for Session {
 impl Session {
     pub fn new(services: Arc<dyn Services>) -> Self {
         Self {
-            project: Arc::new(Project::new("Untitled")),
+            project: Arc::new(project_id::untitled()),
             history: History { limit: 200, ..Default::default() },
             revision: 1,
             saved_revision: 1,
@@ -962,6 +983,7 @@ impl Session {
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
+            texture: Default::default(),
             dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
@@ -1005,7 +1027,11 @@ impl Session {
                 break;
             }
         }
-        !self.stepped.is_empty() || self.export_queue.is_active() || !self.qc.pending.is_empty() || !self.dcp_validation.pending.is_empty()
+        !self.stepped.is_empty()
+            || self.export_queue.is_active()
+            || !self.qc.pending.is_empty()
+            || !self.dcp_validation.pending.is_empty()
+            || !self.texture.pending.is_empty()
     }
 
     /// Start auto-save and the crash-recovery journal (native frontends). Loads preferences from
@@ -1079,6 +1105,7 @@ impl Session {
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
+        texture_cmds::poll(self);
         auto_previews::poll(self);
         panels::log_jobs(self);
         let Some(p) = self.persistence.as_mut() else { return };
@@ -1207,6 +1234,7 @@ impl Session {
         }
         // the project before a top-level command: caption tracks it changes get a new revision
         let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
+        let revised_track = (self.exec_depth == 0 && caption_revision::is_guarded(id)).then(|| caption_revision::target_track(self, &params)).flatten();
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -1219,6 +1247,10 @@ impl Session {
         }
         if let (Some(before), true) = (&before, r.is_ok()) {
             caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
+        }
+        let mut r = r;
+        if let Ok(reply) = &mut r {
+            caption_revision::add_track_revision(self, revised_track, reply);
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
@@ -1523,7 +1555,9 @@ impl Session {
             n += 1;
         }
         if let Some(prev) = earliest {
+            let id = self.project.project_uuid.clone();
             self.project = prev;
+            self.keep_project_identity(&id);
             self.history.merge_key = None;
             self.fix_state();
             self.bump();
@@ -1563,6 +1597,7 @@ impl Session {
         let (label, prev) = self.history.undo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, prev);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.redo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
@@ -1573,10 +1608,19 @@ impl Session {
         let (label, next) = self.history.redo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, next);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.undo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
         Some(label)
+    }
+
+    /// The project's identity is not an edit: after restoring an older snapshot (undo, redo,
+    /// cancelled drag or group) the current id stays.
+    pub(crate) fn keep_project_identity(&mut self, id: &str) {
+        if self.project.project_uuid != id {
+            Arc::make_mut(&mut self.project).project_uuid = id.to_owned();
+        }
     }
 
     /// Drop dangling references after undo/redo/delete.
@@ -1788,7 +1832,7 @@ impl Session {
         t: Tick,
         assist: &cfa4_render::assist::Assist,
         keep_alpha: bool,
-        display: Option<&mut dyn DisplayRenderer>,
+        mut display: Option<&mut dyn DisplayRenderer>,
     ) -> Result<AssistFrame> {
         assist.check().map_err(EngineError::Other)?;
         let seq = self.renderable_sequence(scale)?;
@@ -1797,9 +1841,12 @@ impl Session {
         let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
         let lut_missing = !assist.lut.is_empty() && lut.is_none();
         let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
-            // the ordinary monitor frame (GPU or CPU), marked afterwards
-            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, display)?;
-            cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            // the ordinary monitor frame (GPU or CPU), marked afterwards, on the GPU if it can
+            let renderer = display.as_mut().map(|d| &mut **d as &mut dyn DisplayRenderer);
+            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, renderer)?;
+            if !display.is_some_and(|d| d.assist_rgba8(assist, lut.as_deref(), w, &mut px)) {
+                cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            }
             (w, h, px, offline, on_gpu)
         } else {
             let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
@@ -2073,6 +2120,8 @@ mod project_check_tests;
 #[cfg(test)]
 mod project_damage_tests;
 #[cfg(test)]
+mod project_id_tests;
+#[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]
 mod project_panel_tests;
@@ -2154,6 +2203,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod spatial_tests;
 #[cfg(test)]
 mod spectrogram_tests;
 #[cfg(test)]

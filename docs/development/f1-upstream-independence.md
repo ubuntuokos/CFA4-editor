@@ -129,3 +129,10 @@ dependency: `scripts/dev/vendor_ai_jobs.py` copies `cfa4-ai-jobs` and its
 `SOURCE_MANIFEST.json` ledgers that the F1-02 audit verifies. The adapted manifests use local
 paths; `cfa4-audit` stays the editor's own crate (`crates/audit`, the same source except a doc
 link), so `Cargo.lock` keeps one `cfa4-audit`. No Cargo Git source remains in the lockfile.
+
+## F1-02/4: cfa4-spatial-model local source (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2)
+
+The same script copies the spatial data contract `cfa4-spatial-model` from its own pinned
+CFA4-AI_modules commit (`REVS` in the script), so it can move without touching the AI job crates.
+`cfa4-time` and `cfa4-geom` stay the editor's own crates. `crates/engine/src/spatial.rs` turns the
+project's object tracks into this contract and back.
