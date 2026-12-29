@@ -22,6 +22,7 @@ use cfa4_surface::hid_in::HidReader;
 use cfa4_surface::hid_watch::DevWatch;
 use cfa4_surface::lane::Queued;
 use cfa4_surface::midi_in::{MidiMessage, MidiReader};
+use cfa4_surface::osc_in::{OscConfig, OscReader};
 use cfa4_surface::pointer_desktop::{DesktopReader, NodeDesktop};
 use cfa4_surface::pointer_reader::{self, AccessState, CodeFilter, PointerButton, PointerReader, StartError};
 use cfa4_surface::pointer_scan::{PointerKind, PointerScan, SavedDevice};
@@ -376,6 +377,9 @@ struct State {
     adapters: HashMap<String, Running>,
     adapter_retry: HashMap<String, Instant>,
     reader: Option<MidiReader>,
+    /// F-OSC: the OSC source with the port it was started for, and when a failed start may be tried again.
+    osc: Option<(OscReader, u16)>,
+    osc_retry: Option<Instant>,
     /// F1b-E: feedback toward the controllers (planning, rate limit, writer).
     feedback: crate::serve_feedback::Host,
     seen_lost: u64,
@@ -675,6 +679,17 @@ pub fn state(s: &Session) -> Value {
     let latency: serde_json::Map<String, Value> = STATE.with(|st| st.borrow().latency.iter().map(|(d, l)| (d.clone(), l.json())).collect());
     if let Some(o) = v.as_object_mut() {
         o.insert("latency".into(), Value::Object(latency));
+        let osc = STATE.with(|st| {
+            st.borrow().osc.as_ref().map(|(r, port)| {
+                let n = |c: &std::sync::atomic::AtomicU64| c.load(std::sync::atomic::Ordering::Relaxed);
+                let s = r.stats();
+                json!({"port": port, "address": r.local_addr().to_string(), "running": r.running(), "packets": n(&s.packets), "messages": n(&s.messages),
+                       "rejected": n(&s.rejected), "malformed": n(&s.malformed), "ignored": n(&s.ignored)})
+            })
+        });
+        if let Some(osc) = osc {
+            o.insert("osc".into(), osc);
+        }
         if let Some(w) = STATE.with(|st| st.borrow().feedback.stats()) {
             o.insert("midiOut".into(), json!({"sent": w.sent, "dropped": w.dropped, "offline": w.offline, "errors": w.errors}));
         }
@@ -719,6 +734,8 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         let mut out = midi_upkeep(&mut st, prefs, now);
         let leftover = st.keep_hid(prefs, now);
         let mut inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
+        let osc_inputs = osc_upkeep(&mut st, prefs, now, &mut out);
+        inputs.extend(osc_inputs);
         let adapter_inputs = adapter_upkeep(&mut st, prefs, now, &mut out);
         let stamps: Vec<(String, u64)> = adapter_inputs.iter().map(|q| (q.device.0.clone(), q.at.0)).collect();
         inputs.extend(adapter_inputs);
@@ -735,6 +752,40 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         out.extend(surface_runtime::take_pending());
         out
     })
+}
+
+/// How long to wait before the OSC socket is bound again after a failure (a port in use).
+const OSC_RETRY: Duration = Duration::from_secs(5);
+
+/// F-OSC: runs the OSC source while it is switched on (and surfaces are), on `127.0.0.1` only, and
+/// reads what it received. A failed bind is reported once per retry, never repeated every tick.
+fn osc_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant, out: &mut Vec<Value>) -> Vec<Queued> {
+    osc_upkeep_with(st, prefs, now, out, &|port| OscReader::start(OscConfig::localhost(port)))
+}
+
+fn osc_upkeep_with(
+    st: &mut State,
+    prefs: &ControlSurfacePrefs,
+    now: Instant,
+    out: &mut Vec<Value>,
+    start: &dyn Fn(u16) -> Result<OscReader, String>,
+) -> Vec<Queued> {
+    if !(prefs.enabled && prefs.osc) {
+        st.osc = None;
+        st.osc_retry = None;
+        return Vec::new();
+    }
+    if st.osc.as_ref().is_some_and(|(r, port)| *port != prefs.osc_port || !r.running()) {
+        st.osc = None; // the port changed, or the thread ended: start again below
+    }
+    if st.osc.is_none() && st.osc_retry.is_none_or(|t| now.saturating_duration_since(t) >= OSC_RETRY) {
+        st.osc_retry = Some(now);
+        match start(prefs.osc_port) {
+            Ok(reader) => st.osc = Some((reader, prefs.osc_port)),
+            Err(e) => st.note_error("osc_start", &e, now, out),
+        }
+    }
+    st.osc.as_ref().map(|(r, _)| r.drain()).unwrap_or_default()
 }
 
 /// G4: releases what the devices that went away in this pass still held.
@@ -1130,6 +1181,51 @@ mod tests {
     use cfa4_engine::control_surfaces::{Binding, DeviceSetting};
     use cfa4_surface::{DeviceInfo, Discovery};
     use cfa4_surface_model::{ControlId, DeviceId, DeviceState, MidiKind, SurfaceInput, SurfaceProtocol};
+
+    fn osc_prefs(on: bool, port: u16) -> ControlSurfacePrefs {
+        ControlSurfacePrefs { osc: on, osc_port: port, ..ControlSurfacePrefs::default() }
+    }
+
+    #[test]
+    fn the_osc_source_runs_only_while_switched_on_and_hands_over_what_it_got() {
+        let start = |_port: u16| OscReader::start(OscConfig::localhost(0));
+        let mut st = State::default();
+        let mut out = Vec::new();
+        let now = Instant::now();
+        assert!(osc_upkeep_with(&mut st, &osc_prefs(false, 0), now, &mut out, &start).is_empty());
+        assert!(st.osc.is_none(), "off by default: nothing listens");
+        osc_upkeep_with(&mut st, &osc_prefs(true, 0), now, &mut out, &start);
+        let addr = st.osc.as_ref().map(|(r, _)| r.local_addr()).expect("started");
+        let m = cfa4_surface_model::osc::OscMessage { address: "/cfa4/x".into(), args: vec![] };
+        std::net::UdpSocket::bind("127.0.0.1:0").unwrap().send_to(&cfa4_surface_model::osc::encode(&m).unwrap(), addr).unwrap();
+        let mut got = Vec::new();
+        for _ in 0..100 {
+            got = osc_upkeep_with(&mut st, &osc_prefs(true, 0), now, &mut out, &start);
+            if !got.is_empty() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert_eq!(got.len(), 2, "a click: press and release");
+        assert_eq!(got[0].device.0, "net:osc:127.0.0.1");
+        osc_upkeep_with(&mut st, &osc_prefs(false, 0), now, &mut out, &start);
+        assert!(st.osc.is_none(), "switching it off closes the socket");
+    }
+
+    #[test]
+    fn a_failed_osc_start_is_reported_and_tried_again_only_after_the_wait() {
+        let failing = |_port: u16| -> Result<OscReader, String> { Err("OSC: cannot bind: in use".into()) };
+        let mut st = State::default();
+        let mut out = Vec::new();
+        let t0 = Instant::now();
+        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), t0, &mut out, &failing);
+        assert_eq!(out.len(), 1);
+        assert_eq!(out[0]["code"], "osc_start");
+        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), t0 + Duration::from_secs(1), &mut out, &failing);
+        assert_eq!(out.len(), 1, "no second attempt inside the wait");
+        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), t0 + OSC_RETRY + Duration::from_secs(1), &mut out, &failing);
+        assert_eq!(out.len(), 2, "tried again after the wait");
+    }
 
     fn dev(id: &str, driver: &str) -> DeviceInfo {
         DeviceInfo {

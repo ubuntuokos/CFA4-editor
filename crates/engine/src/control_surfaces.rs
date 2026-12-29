@@ -405,11 +405,37 @@ pub struct ControlSurfacePrefs {
     /// stay behind the "Experimental features" switch (HW-CONTROL-SURFACES-001 §3.4, §12.2).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub adapters: bool,
+    /// Take OSC messages from control apps on this machine (UDP, `127.0.0.1` only; F-OSC, plan 1.1 D-5).
+    /// Off by default: nothing listens until the user switches it on.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub osc: bool,
+    /// The UDP port of the OSC source.
+    #[serde(default = "default_osc_port", skip_serializing_if = "osc_port_is_default")]
+    pub osc_port: u16,
+}
+
+/// The default OSC port (the one many control apps ship with).
+pub const DEFAULT_OSC_PORT: u16 = 9000;
+
+fn default_osc_port() -> u16 {
+    DEFAULT_OSC_PORT
+}
+
+fn osc_port_is_default(v: &u16) -> bool {
+    *v == DEFAULT_OSC_PORT
 }
 
 impl Default for ControlSurfacePrefs {
     fn default() -> Self {
-        Self { enabled: true, devices: Vec::new(), learn_first_ms: default_learn_first_ms(), learn_silence_ms: default_learn_silence_ms(), adapters: false }
+        Self {
+            enabled: true,
+            devices: Vec::new(),
+            learn_first_ms: default_learn_first_ms(),
+            learn_silence_ms: default_learn_silence_ms(),
+            adapters: false,
+            osc: false,
+            osc_port: DEFAULT_OSC_PORT,
+        }
     }
 }
 
