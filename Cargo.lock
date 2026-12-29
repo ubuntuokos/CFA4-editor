@@ -1136,7 +1136,7 @@ dependencies = [
  "rand 0.9.5",
  "rand_distr 0.5.1",
  "rayon",
- "safetensors 0.8.0",
+ "safetensors",
  "thiserror 2.0.21",
  "tokenizers",
  "yoke",
@@ -1155,7 +1155,7 @@ dependencies = [
  "libc",
  "num-traits",
  "rayon",
- "safetensors 0.8.0",
+ "safetensors",
  "serde",
  "thiserror 2.0.21",
 ]
@@ -3367,22 +3367,14 @@ dependencies = [
 name = "cfa4-speech"
 version = "0.10.0"
 dependencies = [
- "burn",
- "candle-core",
- "candle-nn",
- "cfa4-ai-runtime",
  "cfa4-project",
- "cfa4-route",
  "cfa4-time",
- "cfa4-tts",
  "rayon",
- "safetensors 0.6.2",
  "serde",
  "serde_json",
  "sha2",
  "tempfile",
  "thiserror 2.0.21",
- "tract-onnx",
 ]
 
 [[package]]
@@ -8739,16 +8731,6 @@ name = "ryu-js"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f232fd0249f55adbe7f15bee58bbbd3d40708000b84e6482066d2ba599e08a9"
-
-[[package]]
-name = "safetensors"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "172dd94c5a87b5c79f945c863da53b2ebc7ccef4eca24ac63cca66a41aab2178"
-dependencies = [
- "serde",
- "serde_json",
-]
 
 [[package]]
 name = "safetensors"
