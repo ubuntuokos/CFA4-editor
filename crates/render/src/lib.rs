@@ -39,6 +39,7 @@ pub mod mixer;
 pub mod mosh;
 pub mod multicam;
 pub mod offline;
+pub mod open_line;
 pub mod paint;
 pub mod plan;
 pub mod plane;

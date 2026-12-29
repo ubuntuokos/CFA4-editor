@@ -1,6 +1,6 @@
 //! Trim Path on a shape layer (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-3b, D-U11): the closed
 //! outline of the shape is cut to the part `cfa4_motion::TrimPath` leaves visible and drawn as a
-//! line. Open lines need the line layer of LINEART-001 L2 / DIGITAL-DRAWING D4 and are not here.
+//! line. Stand-alone open lines (pen strokes) are not here: they are `crate::open_line` (LINEART-001 L2b).
 
 use cfa4_motion::TrimPath;
 use cfa4_project::graphic::TrimProps;
