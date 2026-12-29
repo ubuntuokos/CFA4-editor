@@ -629,3 +629,22 @@ fn aces_container_multi_view_must_be_right_then_left() {
     assert!(issues(Some(("int", vec![0; 4]))).contains("multiView"));
     assert!(issues(Some(("stringVector", b"\x04\0\0\0left\x05\0\0\0right".to_vec()))).contains("multiView"));
 }
+
+#[test]
+fn primaries_converted_follows_the_reported_pixel_format() {
+    assert!(primaries_converted("RGBA 16-bit float, ACES AP0"));
+    assert!(primaries_converted("RGB 32-bit float, custom primaries"));
+    assert!(primaries_converted("RGBA 16-bit float, Rec.2020"));
+    assert!(!primaries_converted("RGBA 16-bit float"));
+    assert!(!primaries_converted("RGBA 16-bit float, Rec.709"));
+    assert!(!primaries_converted("yuv420p"));
+}
+
+#[test]
+fn decoded_pixel_format_matches_primaries_converted() {
+    let ap0 = [0.7347, 0.2653, 0.0, 1.0, 0.0001, -0.0770, 0.32168, 0.33767];
+    let conv = exr_file_with(RGBA_HALF, [0, 0, 1, 0], [0, 0, 1, 0], 0, &[chroma_attr(ap0)], pattern);
+    assert!(primaries_converted(&decode("a.exr", &conv).unwrap().pixel_format));
+    let plain = exr_file(RGBA_HALF, [0, 0, 1, 0], [0, 0, 1, 0], 0, pattern);
+    assert!(!primaries_converted(&decode("b.exr", &plain).unwrap().pixel_format));
+}

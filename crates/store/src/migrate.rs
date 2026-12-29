@@ -17,7 +17,7 @@ pub struct Step {
 
 /// Every component and its steps, in the order they are applied.
 pub fn components() -> &'static [(&'static str, &'static [Step])] {
-    &[("tasks", TASKS), ("ai", AI), ("cache", CACHE), ("mi", MI), ("plan", PLAN)]
+    &[("tasks", TASKS), ("ai", AI), ("cache", CACHE), ("mi", MI), ("plan", PLAN), ("story", STORY)]
 }
 
 const TASKS: &[Step] = &[
@@ -575,6 +575,133 @@ CREATE INDEX change_event_asset ON mi.change_event (asset_id, id);
     },
 ];
 
+/// Complementary Creative Workflow schema (CFA4-CREATIVE-AI-WORKFLOW-001 P0). Does not replace
+/// `backlot.production`, `workflow_definition`, `workflow_instance`, `task` or `cfa4_audit.*`.
+/// `production_id` is stored by value (no foreign key leaves this schema).
+const STORY: &[Step] = &[
+    Step {
+        version: 1,
+        up: r#"
+CREATE SCHEMA story;
+CREATE TABLE story.creative_project (
+    id text PRIMARY KEY CHECK (length(id) BETWEEN 1 AND 256),
+    title text NOT NULL CHECK (length(title) BETWEEN 1 AND 512),
+    goal text NOT NULL CHECK (length(goal) <= 4096),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    revision integer NOT NULL CHECK (revision >= 1),
+    production_id text CHECK (production_id IS NULL OR length(production_id) BETWEEN 1 AND 64),
+    snapshot jsonb NOT NULL,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE story.creative_workflow (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    workflow_id text NOT NULL CHECK (length(workflow_id) BETWEEN 1 AND 256),
+    name text NOT NULL CHECK (length(name) BETWEEN 1 AND 512),
+    definition jsonb NOT NULL,
+    PRIMARY KEY (project_id, workflow_id)
+);
+CREATE TABLE story.workflow_execution (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    execution_id text NOT NULL CHECK (length(execution_id) BETWEEN 1 AND 256),
+    cancelled boolean NOT NULL,
+    paused boolean NOT NULL,
+    doc jsonb NOT NULL,
+    PRIMARY KEY (project_id, execution_id)
+);
+CREATE TABLE story.workflow_step (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    step_id text NOT NULL CHECK (length(step_id) BETWEEN 1 AND 256),
+    mode text NOT NULL CHECK (length(mode) BETWEEN 1 AND 32),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (project_id, step_id)
+);
+CREATE TABLE story.skill_version (
+    skill_id text NOT NULL CHECK (length(skill_id) BETWEEN 1 AND 256),
+    version integer NOT NULL CHECK (version >= 1),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (skill_id, version)
+);
+CREATE TABLE story.canvas_object (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    object_id text NOT NULL CHECK (length(object_id) BETWEEN 1 AND 256),
+    kind text NOT NULL CHECK (length(kind) BETWEEN 1 AND 32),
+    current_version integer NOT NULL CHECK (current_version >= 1),
+    PRIMARY KEY (project_id, object_id)
+);
+CREATE TABLE story.canvas_version (
+    project_id text NOT NULL,
+    object_id text NOT NULL,
+    version integer NOT NULL CHECK (version >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    payload text NOT NULL,
+    PRIMARY KEY (project_id, object_id, version),
+    FOREIGN KEY (project_id, object_id) REFERENCES story.canvas_object (project_id, object_id) ON DELETE CASCADE
+);
+"#,
+        down: "DROP SCHEMA story CASCADE;",
+    },
+    // Creative studios (CFA4-CREATIVE-AI-WORKFLOW-001 phase A, ADR 0025): screenplay documents with
+    // branches and immutable revisions, versioned story entities, and the dependency edges between them
+    Step {
+        version: 2,
+        up: r#"
+CREATE TABLE story.screenplay (
+    story_id text PRIMARY KEY CHECK (length(story_id) BETWEEN 1 AND 80),
+    project_id text REFERENCES story.creative_project (id) ON DELETE SET NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE story.screenplay_branch (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    branch_id text NOT NULL CHECK (length(branch_id) BETWEEN 1 AND 80),
+    parent_branch text CHECK (length(parent_branch) BETWEEN 1 AND 80),
+    parent_sha256 text CHECK (parent_sha256 ~ '^[0-9a-f]{64}$'),
+    head_revision bigint NOT NULL CHECK (head_revision >= 1),
+    PRIMARY KEY (story_id, branch_id)
+);
+CREATE TABLE story.screenplay_version (
+    story_id text NOT NULL,
+    branch_id text NOT NULL,
+    revision bigint NOT NULL CHECK (revision >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (story_id, branch_id, revision),
+    FOREIGN KEY (story_id, branch_id) REFERENCES story.screenplay_branch (story_id, branch_id) ON DELETE CASCADE
+);
+CREATE TABLE story.entity (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    entity_id text NOT NULL CHECK (length(entity_id) BETWEEN 1 AND 80),
+    kind text NOT NULL CHECK (kind IN ('CHARACTER', 'LOCATION', 'PROP')),
+    current_version integer NOT NULL CHECK (current_version >= 1),
+    PRIMARY KEY (story_id, entity_id)
+);
+CREATE TABLE story.entity_version (
+    story_id text NOT NULL,
+    entity_id text NOT NULL,
+    version integer NOT NULL CHECK (version >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (story_id, entity_id, version),
+    FOREIGN KEY (story_id, entity_id) REFERENCES story.entity (story_id, entity_id) ON DELETE CASCADE
+);
+CREATE TABLE story.edge (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    from_id text NOT NULL CHECK (length(from_id) BETWEEN 1 AND 80),
+    to_id text NOT NULL CHECK (length(to_id) BETWEEN 1 AND 80),
+    edge_type text NOT NULL CHECK (edge_type IN ('DEPENDS_ON', 'DERIVED_FROM', 'BINDS_MEDIA', 'CONTINUES_FROM',
+        'PROVIDES_CONTEXT', 'EDIT_SOURCE', 'REVISION_IMPACTS')),
+    invalidate_on_revision boolean NOT NULL,
+    PRIMARY KEY (story_id, from_id, to_id, edge_type)
+);
+"#,
+        down: "DROP TABLE story.edge, story.entity_version, story.entity, story.screenplay_version, \
+           story.screenplay_branch, story.screenplay;",
+    },
+];
+
 const LEDGER: &str = "CREATE SCHEMA IF NOT EXISTS cfa4_store;
 CREATE TABLE IF NOT EXISTS cfa4_store.migration (
     component text NOT NULL,
@@ -623,6 +750,7 @@ pub(crate) async fn up(store: &Store) -> Result<Vec<(String, u32)>, StoreError> 
         }
         if *component == "mi" {
             ensure_mi_vectors(&mut client).await?;
+            ensure_mi_lexical(&mut client).await?;
         }
         ensure_app_privileges(&mut client, component).await?;
     }
@@ -661,6 +789,53 @@ BEGIN
 END
 $do$;
 "#;
+
+/// The word search of Hungarian text (CFA4-MEDIA-INTELLIGENCE-001 F0.7, variant V0): the text
+/// search configuration `mi.hu` is `simple` behind the `unaccent` dictionary, so "árvíztűrő" and
+/// "arvizturo" find each other and nothing is stemmed (one film mixes languages). Idempotent;
+/// without the extension the search stays accent-sensitive (`simple`) and everything works.
+const MI_LEXICAL: &str = r#"
+DO $do$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'unaccent')
+       AND EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'unaccent') THEN
+        BEGIN
+            CREATE EXTENSION unaccent SCHEMA public;
+        EXCEPTION WHEN insufficient_privilege THEN
+            NULL;
+        END;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'unaccent') THEN
+        IF NOT EXISTS (SELECT 1 FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu') THEN
+            CREATE TEXT SEARCH CONFIGURATION mi.hu (COPY = pg_catalog.simple);
+            ALTER TEXT SEARCH CONFIGURATION mi.hu
+                ALTER MAPPING FOR asciiword, asciihword, hword_asciipart, word, hword, hword_part
+                WITH public.unaccent, pg_catalog.simple;
+            -- the column is generated from the text: rebuild it with the new configuration
+            DROP INDEX IF EXISTS mi.transcript_tsv;
+            ALTER TABLE mi.transcript DROP COLUMN tsv;
+            ALTER TABLE mi.transcript ADD COLUMN tsv tsvector GENERATED ALWAYS AS (to_tsvector('mi.hu'::regconfig, text)) STORED;
+            CREATE INDEX transcript_tsv ON mi.transcript USING gin (tsv);
+        END IF;
+    END IF;
+END
+$do$;
+"#;
+
+async fn ensure_mi_lexical(client: &mut Object) -> Result<(), StoreError> {
+    let tx = client.transaction().await.map_err(StoreError::postgres)?;
+    let row = tx.query_one("SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'mi')", &[]).await.map_err(StoreError::postgres)?;
+    let ready: bool = row.try_get(0).map_err(StoreError::postgres)?;
+    if !ready {
+        tx.rollback().await.map_err(StoreError::postgres)?;
+        return Ok(());
+    }
+    role::assume(&tx, "cfa4_owner_mi").await?;
+    let fail = |e: tokio_postgres::Error| StoreError::Migration { component: "mi".into(), version: 0, detail: crate::postgres_detail(&e) };
+    tx.batch_execute(MI_LEXICAL).await.map_err(fail)?;
+    tx.commit().await.map_err(StoreError::postgres)?;
+    Ok(())
+}
 
 async fn ensure_mi_vectors(client: &mut Object) -> Result<(), StoreError> {
     let tx = client.transaction().await.map_err(StoreError::postgres)?;

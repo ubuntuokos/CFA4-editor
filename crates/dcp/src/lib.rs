@@ -29,6 +29,9 @@ mod cpl;
 pub mod isdcf;
 pub mod kdb;
 pub mod kdm;
+pub mod kdm_check;
+pub mod kdm_form;
+pub mod kdm_public;
 mod pkl;
 pub mod sha1;
 pub mod subtitle;
@@ -41,7 +44,7 @@ pub mod xmldsig;
 pub mod testing;
 
 pub use assetmap::{AssetMap, AssetMapAsset, Chunk, VolumeIndex};
-pub use cpl::{AssetKind, Composition, ContentVersion, Marker, Rating, Reel, ReelAsset, ScreenAspectRatio};
+pub use cpl::{AssetKind, Composition, ContentVersion, ExtensionProperty, Marker, Rating, Reel, ReelAsset, ScreenAspectRatio};
 pub use pkl::{PackingList, PackingListAsset};
 
 use std::fmt;

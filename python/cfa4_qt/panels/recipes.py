@@ -54,8 +54,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..design import scale
 
 ALL = "all"
 CATEGORIES = {
@@ -117,7 +119,7 @@ SHOW_ALL, SHOW_FAVOURITES, SHOW_RECENT = "all", "favourites", "recent"
 SAMPLES = 120
 REPLACE_HINT = "give `replace: true`"  # the engine's refusal text when keyframes would be overwritten (J-1)
 # one colour per curve, from the theme's chart-safe accents (cycled)
-PALETTE = ("#4aa3ff", "#ff8a4a", "#58c47a", "#d86ad8", "#e0c341", "#4ad8d0", "#e05a6a")
+PALETTE = CP.CURVE_PALETTE
 
 
 def _list(value: Any) -> list[Any]:
@@ -177,7 +179,7 @@ class CurvePreview(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("recipes.preview")
-        self.setMinimumHeight(140)
+        self.setMinimumHeight(scale.px(140))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.tracks: list[dict[str, Any]] = []
         self.duration = 1.0
@@ -264,7 +266,7 @@ class RecipeBrowserPanel(QWidget):
         self.pick_archive: Callable[[str, str], str] = lambda title, start: QFileDialog.getOpenFileName(self, title, start, "Zip (*.zip)")[0]
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(6, 6, 6, 6)
+        root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         top = QHBoxLayout()
         self.folder_label = QLabel(tr("No recipe folder"), self)
         self.folder_label.setObjectName("recipes.folder")
@@ -300,6 +302,13 @@ class RecipeBrowserPanel(QWidget):
         self.style_note.setWordWrap(True)
         self.style_note.setEnabled(False)
         root.addWidget(self.style_note)
+        # the chosen style's tokens and prose (``style.get``), read-only
+        self.style_detail = QPlainTextEdit(self)
+        self.style_detail.setObjectName("recipes.styleDetail")
+        self.style_detail.setReadOnly(True)
+        self.style_detail.setMaximumHeight(scale.px(120))
+        self.style_detail.setVisible(False)
+        root.addWidget(self.style_detail)
 
         split = QSplitter(Qt.Orientation.Horizontal, self)
         root.addWidget(split, 1)
@@ -372,6 +381,15 @@ class RecipeBrowserPanel(QWidget):
         self.slots.setObjectName("recipes.slots")
         self.slots.setWordWrap(True)
         rl.addWidget(self.slots)
+        # which selected clip goes into which slot (``bind`` / ``from`` and ``to``); empty until the
+        # recipe has several slots and the selection has at least that many clips
+        self.selection: list[int] = []
+        self.bind_host = QWidget(right)
+        self.bind_form = QFormLayout(self.bind_host)
+        self.bind_form.setContentsMargins(0, 0, 0, 0)
+        self.bind_boxes: list[tuple[str, QComboBox]] = []
+        self.bind_host.setVisible(False)
+        rl.addWidget(self.bind_host)
         self.form_host = QWidget(right)
         self.form = QFormLayout(self.form_host)
         self.form.setContentsMargins(0, 0, 0, 0)
@@ -380,7 +398,7 @@ class RecipeBrowserPanel(QWidget):
         self.tabs.setObjectName("recipes.tabs")
         preview = QWidget(self.tabs)
         pl = QVBoxLayout(preview)
-        pl.setContentsMargins(0, 4, 0, 0)
+        pl.setContentsMargins(0, scale.px(4), 0, 0)
         self.preview = CurvePreview(preview)
         pl.addWidget(self.preview, 1)
         self.scrub = QSlider(Qt.Orientation.Horizontal, preview)
@@ -489,6 +507,8 @@ class RecipeBrowserPanel(QWidget):
         chosen = next((s for s in self.styles if f"{s['id']}@{s['hash']}" == ref), None)
         if chosen is None:
             self.style_note.setText("")
+            self.style_detail.clear()
+            self.style_detail.setVisible(False)
             return
         roles = ", ".join(str(x) for x in _list(chosen.get("roles")))
         text = str(chosen.get("summary") or "")
@@ -496,6 +516,25 @@ class RecipeBrowserPanel(QWidget):
             text = (text + " " if text else "") + fmt("Roles: {roles}", roles=roles)
         self.style_note.setText(text)
         self.style_note.setToolTip(str(chosen.get("license", "")))
+        if self._ready():
+            self.engine.execute("style.get", {"style": ref}, on_reply=lambda r, _b=None: self._style_got(ref, r), on_error=lambda m: self._say(str(m)))
+
+    def _style_got(self, ref: str, result: Any) -> None:
+        """Tokens (``recipe.parameter = value``), then the prose and any header diagnostics, as plain text."""
+        if ref != self.style_reference() or not isinstance(result, dict):
+            return
+        tokens = result.get("tokens")
+        lines: list[str] = []
+        if isinstance(tokens, dict):
+            lines += [f"{str(k)[:80]} = {str(v)[:80]}" for k, v in list(tokens.items())[:200]]
+        prose = result.get("prose")
+        if isinstance(prose, str) and prose.strip():
+            lines += ["", prose.strip()[:4000]]
+        for d in _list(result.get("diagnostics"))[:20]:
+            d = _dict(d)
+            lines.append(f"{d.get('line', '')}: {str(d.get('message', ''))[:200]}")
+        self.style_detail.setPlainText("\n".join(lines))
+        self.style_detail.setVisible(bool(lines))
 
     def choose_folder(self) -> None:
         path = self.pick_folder(tr("Open folder…"), self.folder)
@@ -682,6 +721,8 @@ class RecipeBrowserPanel(QWidget):
             self.summary.setText("")
             self.meta.setText("")
             self.slots.setText("")
+            self.bind_boxes = []
+            self.bind_host.setVisible(False)
             self.preview.set_curves([], 1.0)
             self.values.setText("")
             self._set_source("")
@@ -700,7 +741,43 @@ class RecipeBrowserPanel(QWidget):
             self.slots.setText("")
         for p in _list(r.get("parameters")):
             self._add_parameter(p)
+        self._rebuild_bind()
         self._set_source(json.dumps(r, indent=2, ensure_ascii=False))
+
+    def set_selection(self, clips: Any) -> None:
+        """The ids of the selected clips, in the engine's order (from the sequence)."""
+        ids = [c for c in _list(clips) if isinstance(c, int) and not isinstance(c, bool)][:64]
+        if ids == self.selection:
+            return
+        self.selection = ids
+        self._rebuild_bind()
+
+    def _rebuild_bind(self) -> None:
+        """One row per slot, each a choice among the selected clips; the first slot starts on the first clip."""
+        while self.bind_form.rowCount():
+            self.bind_form.removeRow(0)
+        self.bind_boxes = []
+        names = [str(s) for s in _list(_dict(self.detail).get("slots"))][:16]
+        if len(names) > 1 and len(self.selection) >= len(names):
+            for i, name in enumerate(names):
+                box = QComboBox(self.bind_host)
+                box.setObjectName(f"recipes.bind.{name}")
+                for clip in self.selection:
+                    box.addItem(f"#{clip}", clip)
+                box.setCurrentIndex(i)
+                self.bind_form.addRow(name, box)
+                self.bind_boxes.append((name, box))
+        self.bind_host.setVisible(bool(self.bind_boxes))
+
+    def bound_clips(self) -> dict[str, int] | None:
+        """The slot-to-clip choice, or None when the panel shows no choice (the engine then takes the selection in order)."""
+        out: dict[str, int] = {}
+        for name, box in self.bind_boxes:
+            clip = box.currentData()
+            if not isinstance(clip, int):
+                return None
+            out[name] = clip
+        return out or None
 
     def _set_source(self, text: str) -> None:
         self._loading = True
@@ -877,6 +954,13 @@ class RecipeBrowserPanel(QWidget):
         style = self.style_reference()
         if style:
             params["style"] = style
+        bound = self.bound_clips()
+        if bound is not None:
+            if transition:
+                if "from" in bound and "to" in bound:
+                    params["from"], params["to"] = bound["from"], bound["to"]
+            else:
+                params["bind"] = bound
         self.command.emit("recipe.applyTransition" if transition else "recipe.apply", params)
 
     def apply_refused(self, command: str, params: dict[str, Any], message: str) -> bool:

@@ -388,7 +388,7 @@ fn effect_mut<'a>(it: &'a mut cfa4_project::TrackItem, id: &str) -> Option<&'a m
 
 /// Makes sure the clip has the effect: intrinsic ones are normally there, Gaussian Blur is added
 /// before the intrinsic effects, as `effects.apply` places it.
-fn ensure_effect(it: &mut cfa4_project::TrackItem, id: &str) -> bool {
+pub(crate) fn ensure_effect(it: &mut cfa4_project::TrackItem, id: &str) -> bool {
     if it.effects.iter().any(|e| e.effect == id) {
         return true;
     }
@@ -772,7 +772,7 @@ fn refuse_incompatible(cmd: &str, r: &Recipe) -> Result<()> {
     }
 }
 
-fn find_recipe<'a>(s: &'a Session, cmd: &str, p: &Value) -> Result<&'a cfa4_recipe::registry::Entry> {
+pub(crate) fn find_recipe<'a>(s: &'a Session, cmd: &str, p: &Value) -> Result<&'a cfa4_recipe::registry::Entry> {
     let id = str_p(p, "recipe").or_else(|| str_p(p, "id")).ok_or_else(|| bad(cmd, "need `recipe` (the recipe id)"))?;
     let e = s.recipes.latest(id).ok_or_else(|| bad(cmd, format!("no recipe `{id}` (load a folder with recipe.loadDir)")))?;
     if !e.meta.approval.usable() {

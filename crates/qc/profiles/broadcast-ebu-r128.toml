@@ -67,6 +67,23 @@ requirement = "optional"
 pass = { max = 1.0 }
 accept = { max = 5.0 }
 
+# Captions (TV-F1d): judged when a caption file is given with the run (`qc.run` `captions`), NOT_RUN
+# without one. Optional, so a run without a caption file stays complete.
+[checks."captions.empty"]
+requirement = "optional"
+[checks."captions.order"]
+requirement = "optional"
+[checks."captions.overlap"]
+requirement = "optional"
+[checks."captions.duration"]
+requirement = "optional"
+[checks."captions.readingSpeed"]
+requirement = "optional"
+[checks."captions.lineLength"]
+requirement = "optional"
+[checks."captions.lineCount"]
+requirement = "optional"
+
 # Second opinion: a second media engine reads the file too (NOT_RUN when the build has none).
 # Optional, so a failing cross-check is a WARN and a build without the engine stays complete.
 [checks."crosscheck.streams"]

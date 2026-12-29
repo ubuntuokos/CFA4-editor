@@ -22,6 +22,8 @@ pub const NPU_CHECK: &str = "npu-check";
 pub const DECK_RULE: &str = "deck-udev-rule";
 /// Optional LUKS2 + systemd-creds hardening for the Secret Broker (ADR-0018 §9, D-SB2).
 pub const SECRET_VAULT: &str = "secret-vault";
+/// The PostgreSQL server and the CFA4 cluster (CFA4-DATA-PG-001 §2.8 PG-V3). Not on the Settings root page: a client asks for it by id.
+pub const POSTGRESQL: &str = crate::postgres::POSTGRESQL;
 /// Every component of the Settings page, in the order it lists them.
 pub const COMPONENTS: &[&str] = &[GPU_ACCESS, VAAPI_DRIVERS, NPU_CHECK];
 
@@ -93,7 +95,7 @@ fn s(x: &str) -> String {
 }
 
 pub fn known(component: &str) -> bool {
-    COMPONENTS.contains(&component) || component == DECK_RULE || component == SECRET_VAULT
+    COMPONENTS.contains(&component) || component == DECK_RULE || component == SECRET_VAULT || component == POSTGRESQL
 }
 
 fn systemd_reload_actions() -> Vec<Action> {
@@ -183,6 +185,7 @@ pub fn check(ctx: &Ctx<'_>, component: &str) -> Result<Check, String> {
         NPU_CHECK => Ok(npu(ctx.root)),
         DECK_RULE => Ok(deck_rule(ctx.root)),
         SECRET_VAULT => Ok(secret_vault_check(ctx.root)),
+        POSTGRESQL => Ok(crate::postgres::check(ctx)),
         _ => Err(format!("unknown component: {component}")),
     }
 }
@@ -253,6 +256,7 @@ pub fn plan(ctx: &Ctx<'_>, component: &str) -> Result<Plan, String> {
                 Status::Installed => {}
             }
         }
+        POSTGRESQL => crate::postgres::plan(ctx, &mut plan)?,
         _ => return Err(format!("unknown component: {component}")),
     }
     if plan.actions.is_empty() {

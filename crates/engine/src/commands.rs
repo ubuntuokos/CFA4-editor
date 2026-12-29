@@ -3,6 +3,7 @@
 
 use std::sync::OnceLock;
 
+use cfa4_approval::{Actor, ApprovalStatus as LedgerStatus};
 use cfa4_edit as edit;
 use cfa4_edit::{Edge, TrimMode};
 use cfa4_media::Generator;
@@ -53,10 +54,29 @@ pub fn command_specs() -> &'static [CommandSpec] {
 
 /// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
-/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
+/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
+/// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
-pub const HUMAN_ONLY: &[&str] =
-    &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "external.approval.decide", "external.log"];
+/// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
+/// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
+pub const HUMAN_ONLY: &[&str] = &[
+    "expr.approve",
+    "expr.revoke",
+    "gate.review",
+    "gate.promote",
+    "gate.notApplicable",
+    "external.approval.decide",
+    "external.log",
+    "tts.downloadVoices",
+    "creative.project.approve",
+    "creative.proposal.approve",
+    "creative.skill.makeAvailable",
+    "creative.canvas.applyCritical",
+    "aiRuntime.acceptLicense",
+    "ai.job.approve",
+    "ingest.release",
+    "export.postCommand.set",
+];
 
 /// Whether `id` is a `human_only` command.
 pub fn is_human_only(id: &str) -> bool {
@@ -902,6 +922,7 @@ fn import_source(
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: Some(identity),
             }),
             bin,
@@ -1357,6 +1378,7 @@ fn build() -> Vec<CommandSpec> {
         cmd!("file.newProject", "Project…", ["File", "New"], Some("Cmd+Alt+N"), r#"{"name":str}"#, always, |s, p| {
             let name = str_p(p, "name").unwrap_or("Untitled").to_string();
             let mut project = cfa4_project::Project::new(&name);
+            project.project_uuid = crate::project_id::new_uuid();
             // Settings ▸ Proxy and Preview: a new project's Ingest Settings
             let px = &s.prefs.proxy;
             if px.new_project_ingest {
@@ -1370,6 +1392,7 @@ fn build() -> Vec<CommandSpec> {
             s.project = std::sync::Arc::new(project);
             s.history = Default::default();
             s.voiceover.abandon();
+            s.tacks = Default::default();
             s.history.limit = 200;
             s.state = crate::Session::default().state;
             if s.path.take().is_some() {
@@ -1382,10 +1405,12 @@ fn build() -> Vec<CommandSpec> {
             Ok(json!({"name": name, "revision": s.revision}))
         }),
         cmd!("file.openDemoProject", "Demo Project", ["File", "New"], None, "{}", always, |s, _| {
-            let (p, seq) = crate::demo::demo_project(&s.media);
+            let (mut p, seq) = crate::demo::demo_project(&s.media);
+            p.project_uuid = crate::project_id::new_uuid();
             s.project = std::sync::Arc::new(p);
             s.history = Default::default();
             s.voiceover.abandon();
+            s.tacks = Default::default();
             s.history.limit = 200;
             s.state = crate::Session::default().state;
             s.state.active_sequence = Some(seq);
@@ -1600,7 +1625,7 @@ fn build() -> Vec<CommandSpec> {
                     continue;
                 }
                 // A DCP folder, asset map or composition playlist: one sequence per playlist.
-                if let Some(r) = crate::dcp_import::import_package(s, &path, bin) {
+                if let Some(r) = crate::dcp_import::import_package(s, &path, bin, p.get("importAgain").and_then(Value::as_bool).unwrap_or(false)) {
                     match r {
                         Ok(r) => {
                             sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
@@ -1936,13 +1961,29 @@ fn build() -> Vec<CommandSpec> {
             "Media…",
             ["File", "Export"],
             None,
-            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","backgroundImage":str?,"language":"en","chapterMenu":bool}|null?,"dvdSubtitles":bool?,"dvdSubtitleLanguage":str?,"encryptionPasswordFile":str?,"cencKeyFile":str?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
+            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dither":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","backgroundImage":str?,"language":"en","chapterMenu":bool}|null?,"dvdSubtitles":bool?,"dvdSubtitleLanguage":str?,"bdSubtitles":bool?,"bdSubtitleLanguage":str?,"encryptionPasswordFile":str?,"cencKeyFile":str?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
             has_seq,
             crate::export_tools::export_media
         ),
         query!("jobs.list", "List Jobs", "{}", |s, _| Ok(Value::Array(s.jobs.iter().map(|j| crate::export_tools::job_json(s, j)).collect()))),
         // ACS-6: the CFA4 task queue the heavy work goes through (state, request, why it waits)
         query!("tasks.list", "List Tasks", "{}", |s, _| Ok(s.tasks.to_json())),
+        // CFA4-TASK-CONTROL-CENTER-001 T2: the ended tasks of this and earlier sessions, read only
+        query!("tasks.history", "Task History", r#"{"limit":u64=100,"before":{updatedUs,session,id}?}"#, crate::task_history::history),
+        // CFA4-TASK-CONTROL-CENTER-001 T5: reorder a task that has not started, within its class
+        cmd!("tasks.setPriority", "Set Task Priority", [], None, r#"{"id":str,"version":u64,"priority":"low|normal|high"}"#, always, |s, p| {
+            const CMD: &str = "tasks.setPriority";
+            let id = str_p(p, "id").ok_or_else(|| bad(CMD, "need `id`"))?;
+            let version = u64_p(p, "version").ok_or_else(|| bad(CMD, "need `version` (from `tasks.list`)"))?;
+            let priority = str_p(p, "priority").ok_or_else(|| bad(CMD, "need `priority`"))?;
+            s.tasks.set_priority(id, version, priority).map_err(|e| bad(CMD, e))?;
+            // the owners collect what the step started
+            crate::background::pump(s);
+            crate::export_tools::pump_queue(s, false);
+            Ok(Value::Null)
+        }),
+        // CFA4-TASK-CONTROL-CENTER-001 T6: free memory, processor and VRAM, and what CFA4 reserved
+        query!("tasks.resources", "Task Resources", "{}", |s, _| Ok(s.tasks.resources())),
         // ACS-5: the user's decision on a task that has not started, e.g. after a missed start
         cmd!("tasks.decide", "Decide on a Task", [], None, r#"{"id":str,"action":"runNow|nextSlot|cancel"}"#, always, |s, p| {
             let id = str_p(p, "id").ok_or_else(|| bad("tasks.decide", "need `id`"))?;
@@ -1951,6 +1992,65 @@ fn build() -> Vec<CommandSpec> {
             crate::export_tools::pump_queue(s, false);
             Ok(serde_json::json!({"id": id, "state": state}))
         }),
+        // CFA4-AI-JOBS-001 WP5: a person's decision on an AI job step's writing tool call. The
+        // shared entry point refuses it (human_only, ADR 0017); only the GUI's gesture path runs
+        // it. This is the only writer of APPROVED on the session's approval ledger (D-G); license
+        // acceptance is a different record and never goes through here. The decision goes into
+        // the `ai.job.approve` audit chain (`Session.ai_job_audit`, `cfa4-audit` rules).
+        cmd!(
+            "ai.job.approve",
+            "Decide on an AI Job Step",
+            [],
+            None,
+            r#"{"id":str,"version":n,"action":"approve|reject|expire","note":str?}"#,
+            always,
+            |s, p| {
+                const C: &str = "ai.job.approve";
+                let id = str_p(p, "id").filter(|v| !v.is_empty()).ok_or_else(|| bad(C, "need `id` (the AI job task id)"))?;
+                let version = u64_p(p, "version")
+                    .and_then(|v| u32::try_from(v).ok())
+                    .filter(|v| *v >= 1)
+                    .ok_or_else(|| bad(C, "need `version` (the step number, 1 or more)"))?;
+                let action = str_p(p, "action").ok_or_else(|| bad(C, "need `action` (approve, reject, expire)"))?;
+                let note = str_p(p, "note").unwrap_or("");
+                let to = match action {
+                    "approve" => LedgerStatus::Approved,
+                    "reject" | "expire" => LedgerStatus::Rejected,
+                    _ => return Err(bad(C, format!("unknown action `{action}`; use approve, reject or expire"))),
+                };
+                let note = if action == "expire" { if note.is_empty() { "expired".to_string() } else { format!("expired: {note}") } } else { note.to_string() };
+                // The status check and the transition are one step: the ledger lock is held across both.
+                let record = {
+                    let mut ledger = s.approvals.lock().unwrap_or_else(|e| e.into_inner());
+                    let current = match ledger.status(id, version) {
+                        Some(status) => status,
+                        None => return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: "ABSENT".into() }),
+                    };
+                    if current != LedgerStatus::PendingReview {
+                        return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: current.name().into() });
+                    }
+                    ledger.transition(id, version, to, Actor::User("person".into()), false, false, &note).map_err(|e| bad(C, e.to_string()))?
+                };
+                let mut fields = serde_json::Map::new();
+                fields.insert("task_id".into(), json!(id));
+                fields.insert("step".into(), json!(version));
+                fields.insert("choice".into(), json!(action));
+                fields.insert("decision".into(), json!(record.to.name()));
+                fields.insert("actor".into(), json!("person"));
+                fields.insert("ledger_seq".into(), json!(record.seq));
+                fields.insert("note".into(), json!(record.note));
+                let event = s.ai_job_audit.next("ai.job.approve", fields).map_err(|e| bad(C, e.to_string()))?;
+                Ok(json!({
+                    "id": id,
+                    "version": version,
+                    "action": action,
+                    "status": record.to.name(),
+                    "seq": record.seq,
+                    "note": record.note,
+                    "audit": { "seq": event["seq"], "hash": event["hash"] },
+                }))
+            }
+        ),
         // ACS-5: would a task asked for now start, wait (and why) or not run here? Nothing is reserved.
         query!(
             "tasks.check",
@@ -2882,7 +2982,7 @@ fn build() -> Vec<CommandSpec> {
             "Add Marker",
             ["Markers"],
             Some("M"),
-            r#"{"target":"program|source","time":ticks?,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?}"#,
+            r#"{"target":"program|source","time":ticks?,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?,"shotRef":uuid?}"#,
             always,
             |s, p| {
                 if let Some(v) = crate::source_monitor::route(s, "markers.add", p)? {
@@ -2895,9 +2995,10 @@ fn build() -> Vec<CommandSpec> {
                 let color = marker_color_p(p, "markers.add")?.unwrap_or(Label::Green);
                 let dur = p.get("durationFrames").and_then(Value::as_i64).map(|f| s.sequence_rate().tick_of(f)).unwrap_or_default();
                 let kind = marker_kind_p(p, "markers.add")?.unwrap_or(MarkerKind::Comment);
+                let shot_ref = crate::shots::shot_ref_param(p, "markers.add")?.flatten();
                 let id = s.edit_sequence("Add Marker", |q, ctx, _| {
                     let id = MarkerId(ctx.alloc());
-                    q.markers.push(Marker { id, start: t, duration: dur, name, comment, kind, color });
+                    q.markers.push(Marker { id, start: t, duration: dur, name, comment, kind, color, shot_ref });
                     q.markers.sort_by_key(|m| m.start);
                     Ok(id)
                 })?;
@@ -2961,7 +3062,7 @@ fn build() -> Vec<CommandSpec> {
             "Edit Marker…",
             [],
             None,
-            r#"{"target":"program|source","marker":id,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?}"#,
+            r#"{"target":"program|source","marker":id,"name":str?,"comment":str?,"color":label?,"durationFrames":i64?,"kind":"comment|chapter|segmentation|webLink|flashCue"?,"shotRef":uuid|""?}"#,
             always,
             |s, p| {
                 if let Some(v) = crate::source_monitor::route(s, "markers.edit", p)? {
@@ -2971,6 +3072,7 @@ fn build() -> Vec<CommandSpec> {
                 let rate = s.sequence_rate();
                 let color = marker_color_p(p, "markers.edit")?;
                 let kind = marker_kind_p(p, "markers.edit")?;
+                let shot_ref = crate::shots::shot_ref_param(p, "markers.edit")?;
                 let p = p.clone();
                 s.edit_sequence("Edit Marker", |q, _, _| {
                     let m = q.markers.iter_mut().find(|m| m.id == id).ok_or_else(|| bad("markers.edit", "no such marker"))?;
@@ -2988,6 +3090,9 @@ fn build() -> Vec<CommandSpec> {
                     }
                     if let Some(f) = p.get("durationFrames").and_then(Value::as_i64) {
                         m.duration = rate.tick_of(f);
+                    }
+                    if let Some(r) = shot_ref {
+                        m.shot_ref = r;
                     }
                     Ok(())
                 })?;
@@ -3875,6 +3980,24 @@ fn build() -> Vec<CommandSpec> {
             crate::keyframe_move::move_many
         ),
         cmd!(
+            "effects.copyKeyframes",
+            "Copy Keyframes",
+            [],
+            None,
+            r#"{"keyframes":[{"clip":id,"effect":index,"param":str,"mask":n?,"time":mediaTicks}]}"#,
+            has_seq,
+            crate::keyframe_clip::copy
+        ),
+        cmd!(
+            "effects.pasteKeyframes",
+            "Paste Keyframes",
+            [],
+            None,
+            r#"{"clips":[id]?,"time":ticks?,"effect":index?,"param":str?}"#,
+            has_seq,
+            crate::keyframe_clip::paste
+        ),
+        cmd!(
             "effects.setInterpolation",
             "Keyframe Interpolation",
             [],
@@ -4060,7 +4183,7 @@ fn build() -> Vec<CommandSpec> {
                         // bindings that only apply with one panel focused (History ▸ Left = Undo):
                         // a frontend without panel-scoped dispatch must not bind them window-wide
                         let panel: Vec<Value> = bindings.iter().filter_map(|b| b.panel.as_ref().map(|p| json!({"keys": b.keys, "panel": p}))).collect();
-                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "humanOnly": is_human_only(c.id), "params": c.params, "enabled": (c.enabled)(s).is_ok()})
+                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "humanOnly": is_human_only(c.id), "readOnly": c.meta().read_only, "destructive": c.meta().destructive, "idempotent": c.meta().idempotent, "capability": c.meta().capability, "params": c.params, "enabled": (c.enabled)(s).is_ok()})
                     })
                     .collect(),
             ))
@@ -4100,19 +4223,28 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::vdb::commands());
     v.extend(crate::expr::commands());
     v.extend(crate::external_approval::commands());
+    v.extend(crate::plan::commands());
+    v.extend(crate::tacks::commands());
     v.extend(crate::color::commands());
+    v.extend(crate::grade_exchange::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
+    v.extend(crate::graphic_merge::commands());
     v.extend(crate::credits::commands());
     v.extend(crate::live::commands());
     v.extend(crate::studio::commands());
+    v.extend(crate::camera_hw::commands());
     v.extend(crate::dialog_defaults::commands());
     v.extend(crate::legibility::commands());
+    v.extend(crate::graphic_frames::commands());
     v.extend(crate::shortcuts::commands());
     v.extend(crate::relink::commands());
     v.extend(crate::kdm::commands());
     v.extend(crate::atrac_convert::commands());
     v.extend(crate::adm_swap::commands());
+    v.extend(crate::hfr_timecode::commands());
+    v.extend(crate::tlx_inspect::commands());
+    v.extend(crate::mxf_labels::commands());
     v.extend(crate::dcpomatic::commands());
     v.extend(crate::proxies::commands());
     v.extend(crate::camera_proxies::commands());
@@ -4121,22 +4253,29 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::short_clips::commands());
     v.extend(crate::quick_clip::commands());
     v.extend(crate::marker_exports::commands());
+    v.extend(crate::youtube_chapters::commands());
     v.extend(crate::captions_titles::commands());
     v.extend(crate::contact_sheet::commands());
     v.extend(crate::calibration_noise::commands());
     v.extend(crate::pack::commands());
     v.extend(crate::recipes::commands());
+    v.extend(crate::cloner::commands());
+    v.extend(crate::particle_emitter::commands());
     v.extend(crate::styles::commands());
     v.extend(crate::sfx::commands());
     v.extend(crate::gate::commands());
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
+    v.extend(crate::paint::commands());
     v.extend(crate::track_apply::commands());
     v.extend(crate::objects::commands());
     v.extend(crate::objects_track::commands());
+    v.extend(crate::stabilizer_analyze::commands());
     v.extend(crate::plane_track::commands());
     v.extend(crate::scene3d::commands());
+    v.extend(crate::text_extrude::commands());
     v.extend(crate::route_cmd::commands());
+    v.extend(crate::camera::commands());
     v.extend(crate::program_overlay::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::fx_editor::commands());
@@ -4150,8 +4289,12 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::segment_io::commands());
     v.extend(crate::qc::commands());
     v.extend(crate::ingest::commands());
+    v.extend(crate::post_export::commands());
+    v.extend(crate::pkg::commands());
     v.extend(crate::dcp_validation::commands());
+    v.extend(crate::texture_cmds::commands());
     v.extend(crate::dcp_package::commands());
+    v.extend(crate::dcp_drive::commands());
     v.extend(crate::dcp_repair::commands());
     v.extend(crate::dcp_export::commands());
     v.extend(crate::ai_runtime::commands());
@@ -4167,9 +4310,13 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::delivery_check::commands());
     v.extend(crate::project_check::commands());
     v.extend(crate::variants::commands());
+    v.extend(crate::shots::commands());
     v.extend(crate::voiceover::commands());
     v.extend(crate::narration::commands());
+    v.extend(crate::explainer::commands());
+    v.extend(crate::spectrogram::commands());
     v.extend(crate::hte::commands());
+    v.extend(crate::creative_workflow::commands());
     v.extend(crate::keyboard::commands());
     v.extend(crate::project_panel::commands());
     v.extend(crate::media_browser::commands());
@@ -4413,7 +4560,7 @@ pub(crate) fn json_to_param(template: &ParamValue, v: &Value) -> Option<ParamVal
 }
 
 /// Encode the accepted parameter value in the JSON shape returned to command callers.
-fn param_value_to_json(value: &ParamValue) -> Value {
+pub(crate) fn param_value_to_json(value: &ParamValue) -> Value {
     match value {
         ParamValue::Float(value) => json!(value),
         ParamValue::Vec2(value) => json!([value.x, value.y]),
@@ -5598,6 +5745,8 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
                 v["volume"] = volume_line(i);
                 // a Text to Speech narration (the Qt GUI asks `tts.inspect` only for those)
                 v["narration"] = json!(s.project.narrations.contains_key(&i.item));
+                // a page of placed credits: its group (the clip menu's Select Entire Credits)
+                v["credits"] = json!(crate::credits::link_of(i).map(|l| l.group));
                 v
             }).collect::<Vec<_>>(),
             "transitions": t.transitions.iter().map(|x| json!({"id": x.id.0, "effect": x.effect.effect, "name": x.effect.def().map_or(x.effect.effect.as_str(), |d| d.name), "start": x.start.0, "duration": x.duration.0, "from": x.from.map(|c| c.0), "to": x.to.map(|c| c.0), "reverse": x.reverse, "align": cfa4_edit::transitions::bounds(t, x).map(|b| cfa4_edit::transitions::alignment(x, b.1, rate.frame_duration()).id()), "params": x.effect.params.iter().map(|(k, v)| (k.clone(), serde_json::to_value(&v.value).unwrap_or_default())).collect::<serde_json::Map<_, _>>()})).collect::<Vec<_>>(),
@@ -5617,7 +5766,7 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         // the work area bar, when shown (Qt GUI; upstream #3087)
         "workArea": q.work_area.map(|w| json!({"start": w.start.0, "end": w.end().0})),
         "split": q.split,
-        "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color.name()})).collect::<Vec<_>>(),
+        "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color.name(), "shotRef": m.shot_ref})).collect::<Vec<_>>(),
         "video": q.video_tracks.iter().map(|t| tr(t)).collect::<Vec<_>>(),
         // an audio track's automation lanes too (the Timeline's track keyframes)
         "audio": q.audio_tracks.iter().map(|t| {
@@ -5793,20 +5942,35 @@ fn write_project(s: &mut Session, path: &str, adopt: bool) -> Result<Value> {
     {
         name_project(std::sync::Arc::make_mut(&mut s.project), name);
     }
+    // Save As over another file is a new project with its own identity; a project without one
+    // (new, or from before schema v25) gets it now. Not an edit either.
+    let previous_id = s.project.project_uuid.clone();
+    let moved = adopt && s.path.as_deref().is_some_and(|old| !same_file(old, path));
+    if adopt && (moved || previous_id.is_empty()) {
+        std::sync::Arc::make_mut(&mut s.project).project_uuid = crate::project_id::new_uuid();
+    }
     // what is open (sequence tabs, how each is shown) goes into the file beside the project
     let view = s.project_view();
-    let bytes = cfa4_format::encode_with_view(&s.project, Some(&view), false);
+    let bytes = if adopt || s.path.as_deref().is_some_and(|open| same_file(open, path)) {
+        cfa4_format::encode_with_view(&s.project, Some(&view), false)
+    } else {
+        cfa4_format::encode_with_view(&crate::project_id::copy_of(&s.project), Some(&view), false)
+    };
     let mut backup = None;
     if adopt && s.path.as_deref() == Some(path) && s.loaded_schema < cfa4_format::SCHEMA_VERSION {
         let b = schema_backup_path(path, s.loaded_schema);
         if s.services.read_file(&b).is_err()
-            && let Ok(old) = s.services.read_file(path)
+            && let Ok(old) = s.services.read_file_bounded(path, cfa4_format::MAX_PROJECT_BYTES)
         {
             s.services.write_file(&b, &old).map_err(|e| EngineError::Other(format!("{b}: {e}")))?;
             backup = Some(b);
         }
     }
-    s.services.write_file(path, &bytes).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    if let Err(e) = s.services.write_file(path, &bytes) {
+        // nothing was saved: the open project keeps the identity it had
+        s.keep_project_identity(&previous_id);
+        return Err(EngineError::Other(format!("{path}: {e}")));
+    }
     if adopt {
         s.path = Some(path.to_string());
         s.previews_follow_path();
@@ -5815,6 +5979,11 @@ fn write_project(s: &mut Session, path: &str, adopt: bool) -> Result<Value> {
         s.loaded_schema = cfa4_format::SCHEMA_VERSION;
     }
     Ok(json!({"path": path, "bytes": bytes.len(), "ms": t0.elapsed().as_secs_f64() * 1000.0, "backup": backup}))
+}
+
+/// Whether two paths name the same file (spelling and symlinks aside when both exist).
+fn same_file(a: &str, b: &str) -> bool {
+    a == b || matches!((std::fs::canonicalize(a), std::fs::canonicalize(b)), (Ok(x), Ok(y)) if x == y)
 }
 
 fn schema_backup_path(path: &str, schema: u32) -> String {
@@ -5833,6 +6002,7 @@ fn install_project(s: &mut Session, proj: cfa4_project::Project, path: Option<St
     s.project = std::sync::Arc::new(proj);
     s.history = Default::default();
     s.voiceover.abandon();
+    s.tacks = Default::default();
     s.history.limit = 200;
     s.state = crate::Session::default().state;
     s.state.active_sequence = first;
@@ -5852,7 +6022,7 @@ fn install_project(s: &mut Session, proj: cfa4_project::Project, path: Option<St
 }
 
 fn open_project(s: &mut Session, path: &str) -> Result<Value> {
-    let bytes = s.services.read_file(path).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    let bytes = s.services.read_file_bounded(path, cfa4_format::MAX_PROJECT_BYTES).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     let loaded = cfa4_format::decode(&bytes).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     let (from, migrated) = (loaded.schema_version, loaded.migrated());
     install_project(s, loaded.project, Some(path.to_string()), true);

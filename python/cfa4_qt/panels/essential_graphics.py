@@ -45,9 +45,11 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..hot_number import HotSpin
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
+from ..design import content_panels as CP
 
 TEMPLATE_MIME = "application/x-cfa4-template"
 LABEL_W = 130  # egui's label column
@@ -166,7 +168,7 @@ class GlyphButton(QToolButton):
         super().__init__(parent)
         self.how = how
         self.setToolTip(tip)
-        self.setFixedSize(24, 22)
+        self.setFixedSize(scale.px(24), scale.px(22))
         self.setAutoRaise(True)
 
     def paintEvent(self, _e: QPaintEvent) -> None:
@@ -175,7 +177,7 @@ class GlyphButton(QToolButton):
         on = self.isChecked()
         hover = self.underMouse()
         if on:
-            p.fillRect(self.rect(), QColor(0x4B, 0x4B, 0x4B))
+            p.fillRect(self.rect(), QColor(CP.GRAPHICS_FILL))
         elif hover:
             p.fillRect(self.rect(), t.c("hover"))
         r = QRectF(self.width() / 2 - 8, self.height() / 2 - 7, 16, 14)
@@ -192,7 +194,7 @@ class SectionHeader(QWidget):
         self.title = title
         self.open = open_
         self.setObjectName(f"graphics.section.{title.replace(' ', '')}")
-        self.setFixedHeight(34)
+        self.setFixedHeight(scale.px(34))
         self.extra: QWidget | None = None
 
     def resizeEvent(self, _e: Any) -> None:
@@ -213,7 +215,7 @@ class SectionHeader(QWidget):
         else:
             p.drawPolygon([QPointF(3, mid - 5), QPointF(9, mid), QPointF(3, mid + 5)])
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(t.c("text"))
@@ -230,12 +232,12 @@ class ColorButton(QPushButton):
     def __init__(self, name: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName(name)
-        self.setFixedSize(34, 20)
-        self.color = "#ffffff"
+        self.setFixedSize(scale.px(34), scale.px(20))
+        self.color = CP.WHITE
         self.clicked.connect(self._pick)
 
     def set_color(self, color: Any) -> None:
-        c = QColor(str(color or "#ffffff"))
+        c = QColor(str(color or CP.WHITE))
         if c.isValid() and c.name() != self.color:
             self.color = c.name()
             self.setStyleSheet(f"QPushButton {{ background: {self.color}; border: 1px solid {theme.current().field_border}; border-radius: 2px; }}")
@@ -288,10 +290,10 @@ class TemplateList(QListWidget):
         self.setViewMode(QListWidget.ViewMode.IconMode)
         self.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.setMovement(QListWidget.Movement.Static)
-        self.setIconSize(QSize(150, 84))
+        self.setIconSize(QSize(scale.px(150), scale.px(84)))
         self.setGridSize(QSize(166, 136))
         self.setWordWrap(True)
-        self.setSpacing(4)
+        self.setSpacing(scale.px(4))
         self.setUniformItemSizes(True)
         self.setDragEnabled(True)
         self.setDragDropMode(QAbstractItemView.DragDropMode.DragOnly)
@@ -330,7 +332,7 @@ class TemplateBrowser(QWidget):
         self.thumbs: dict[str, QIcon] = {}
         self._asked: set[str] = set()
         bar = QHBoxLayout()
-        bar.setContentsMargins(10, 6, 10, 2)
+        bar.setContentsMargins(scale.px(10), scale.px(6), scale.px(10), scale.px(2))
         self.search = QLineEdit(self)
         self.search.setObjectName("gfxTemplates.search")
         self.search.setPlaceholderText(tr("Search templates"))
@@ -352,9 +354,9 @@ class TemplateBrowser(QWidget):
         self.list.itemDoubleClicked.connect(lambda item: self.apply(str(item.data(Qt.ItemDataRole.UserRole))))
         self.note = QLabel(tr("No templates match."), self)
         self.note.setEnabled(False)
-        self.note.setContentsMargins(12, 4, 12, 4)
+        self.note.setContentsMargins(scale.px(12), scale.px(4), scale.px(12), scale.px(4))
         foot = QHBoxLayout()
-        foot.setContentsMargins(10, 2, 10, 8)
+        foot.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), scale.px(8))
         self.apply_button = QPushButton(tr("Apply"), self)
         self.apply_button.setObjectName("gfxTemplates.apply")
         self.apply_button.clicked.connect(lambda: self.selected() and self.apply(str(self.selected().get("id"))))  # type: ignore[union-attr]
@@ -430,7 +432,7 @@ class TemplateBrowser(QWidget):
             img = QImage.fromData(base64.b64decode(data), "PNG")
             # a dark backdrop so white titles read (egui's)
             pm = QPixmap(150, 84)
-            pm.fill(QColor(0x2A, 0x30, 0x3A))
+            pm.fill(QColor(CP.GRAPHICS_THUMB))
             painter = QPainter(pm)
             scaled = img.scaled(150, 84, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
             painter.drawImage((150 - scaled.width()) // 2, (84 - scaled.height()) // 2, scaled)
@@ -488,6 +490,7 @@ class GraphicEditor(QWidget):
         self.panel = panel
         self.data: dict[str, Any] = {}
         self.fonts: list[dict[str, Any]] = []
+        self._note = ""  # what the last "Update From Template" kept
         self.collapsed: set[str] = set()
         self._shape: tuple[Any, ...] | None = None
         self._updaters: list[Callable[[dict[str, Any]], None]] = []
@@ -513,7 +516,7 @@ class GraphicEditor(QWidget):
         pv.addStretch(1)
         self.body = QWidget(self)
         self.lay = QVBoxLayout(self.body)
-        self.lay.setContentsMargins(8, 4, 6, 16)
+        self.lay.setContentsMargins(scale.px(8), scale.px(4), scale.px(6), scale.px(16))
         self.lay.setSpacing(0)
         self.scroll = QScrollArea(self)
         self.scroll.setWidgetResizable(True)
@@ -570,6 +573,8 @@ class GraphicEditor(QWidget):
 
     def set_state(self, data: Any) -> None:
         data = data if isinstance(data, dict) else {}
+        if data.get("clip") != self.data.get("clip"):
+            self._note = ""
         self.data = data
         has = data.get("clip") is not None
         self.placeholder.setVisible(not has)
@@ -591,6 +596,8 @@ class GraphicEditor(QWidget):
             (data.get("roll") or {}).get("mode"),
             data.get("pin") is not None,
             flags,
+            tuple(data.get("manual") or []),
+            self._note,
             (params.get("fill_kind") or {}).get("value"),
             len(self.fonts),
         )
@@ -660,12 +667,12 @@ class GraphicEditor(QWidget):
     def _row(self, label: str, pid: str | None = None) -> QHBoxLayout:
         """egui's property row: a stopwatch for an animatable property, the label, the controls."""
         w = QWidget(self.body)
-        w.setFixedHeight(28)
+        w.setFixedHeight(scale.px(28))
         h = QHBoxLayout(w)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(4)
+        h.setSpacing(scale.px(4))
         sw = QToolButton(w)
-        sw.setFixedSize(16, 16)
+        sw.setFixedSize(scale.px(16), scale.px(16))
         sw.setAutoRaise(True)
         info = ((self.data.get("params") or {}).get(pid) or {}) if pid else {}
         if info.get("animatable"):
@@ -697,11 +704,67 @@ class GraphicEditor(QWidget):
         self._labels.append(text)
         text.setStyleSheet(f"color: {theme.current().text_dim};")
         h.addWidget(text)
+        if pid and pid in (self.data.get("manual") or []):
+            self._manual_mark(h, w, text, pid)
         controls = QHBoxLayout()
-        controls.setSpacing(4)
+        controls.setSpacing(scale.px(4))
         h.addLayout(controls, 1)
         self.lay.addWidget(w)
         return controls
+
+    # ----- hand-made changes of a generated graphic -----
+    def _manual_mark(self, h: QHBoxLayout, w: QWidget, text: QLabel, pid: str) -> None:
+        """Mark a property changed by hand; a template graphic also offers its template value."""
+        text.setStyleSheet(f"color: {theme.current().text_dim}; font-style: italic;")
+        text.setToolTip(tr("Changed by hand"))
+        if not self.data.get("template"):
+            return
+        b = QToolButton(w)
+        b.setObjectName(f"graphics.prop.{pid}.reset")
+        b.setText("↺")
+        b.setAutoRaise(True)
+        b.setFixedSize(scale.px(16), scale.px(16))
+        b.setToolTip(tr("Back to Template Value"))
+        b.clicked.connect(lambda _c=False, p=pid: self._reset_to_template([p]))
+        h.addWidget(b)
+
+    def _reset_to_template(self, params: list[str]) -> None:
+        self.panel.send("graphics.template.resetValue", {"clip": self.clip, "uid": self.data.get("uid"), "params": params})
+
+    def _update_from_template(self) -> None:
+        """Bring the graphic up to its template; say how many hand-made values were kept."""
+        engine = self.panel.engine
+        if engine is None:
+            return
+        clip = self.clip
+
+        def done(r: Any, _b: bytes | None) -> None:
+            kept = len((r or {}).get("conflicts") or []) if isinstance(r, dict) else 0
+            self._note = fmt("Hand-changed values kept: {count}", count=kept) if kept else ""
+            self.panel.send("graphics.template.controls", {"clip": clip})
+
+        def failed(message: str) -> None:
+            self._note = message
+            self.set_state(self.data)
+
+        engine.execute("graphics.template.update", {"clip": clip}, on_reply=done, on_error=failed)
+
+    def _manual_bar(self) -> None:
+        manual = [str(x) for x in self.data.get("manual") or []]
+        if not manual:
+            return
+        row = QHBoxLayout()
+        row.setContentsMargins(scale.px(14), scale.px(2), scale.px(4), scale.px(2))
+        label = QLabel(fmt("Changed by hand: {count}", count=len(manual)), self.body)
+        label.setObjectName("graphics.manual")
+        row.addWidget(label, 1)
+        if self.data.get("template"):
+            b = QToolButton(self.body)
+            b.setObjectName("graphics.manual.reset")
+            b.setText(tr("Back to Template Value"))
+            b.clicked.connect(lambda _c=False, p=manual: self._reset_to_template(p))
+            row.addWidget(b)
+        self.lay.addLayout(row)
 
     def _spin(self, row: QHBoxLayout, pid: str, lo: float, hi: float, decimals: int, speed: float, unit: str, index: int | None = None) -> HotSpin:
         spin = HotSpin(self.body, lo, hi, decimals, speed, unit)
@@ -773,10 +836,10 @@ class GraphicEditor(QWidget):
         d = self.data
         body = self.body
         head = QHBoxLayout()
-        head.setContentsMargins(0, 6, 0, 6)
+        head.setContentsMargins(0, scale.px(6), 0, scale.px(6))
         swatch = QLabel(body)
-        swatch.setFixedSize(12, 12)
-        swatch.setStyleSheet(f"background: {d.get('labelColor') or '#888'}; border-radius: 2px;")
+        swatch.setFixedSize(scale.px(12), scale.px(12))
+        swatch.setStyleSheet(f"background: {d.get('labelColor') or CP.GREY_SWATCH_FALLBACK}; border-radius: 2px;")
         name = QLabel(str(d.get("name") or ""), body)
         name.setObjectName("graphics.name")
         name.setStyleSheet("font-weight: 600;")
@@ -786,16 +849,26 @@ class GraphicEditor(QWidget):
         self.lay.addLayout(head)
         self._layers()
         if d.get("template") and self._section("Template Properties")[0]:
+            update = QPushButton(tr("Update From Template"), body)
+            update.setObjectName("gfxTemplates.update")
+            update.clicked.connect(lambda _c=False: self._update_from_template())
+            self.lay.addWidget(update)
+            if self._note:
+                said = QLabel(self._note, body)
+                said.setObjectName("gfxTemplates.updateNote")
+                said.setWordWrap(True)
+                self.lay.addWidget(said)
             self._template()
         if self.layer is None:
             if self._section("Responsive Design - Time")[0]:
                 self._time()
             note = QLabel(tr("Select a layer to edit its properties."), body)
             note.setEnabled(False)
-            note.setContentsMargins(0, 12, 0, 0)
+            note.setContentsMargins(0, scale.px(12), 0, 0)
             self.lay.addWidget(note)
             self.lay.addStretch(1)
             return
+        self._manual_bar()
         if d.get("kind") == "camera":
             # F10-C19d: the camera only looks; it has no box, look or transform of its own
             if self._section("Camera")[0]:
@@ -822,6 +895,14 @@ class GraphicEditor(QWidget):
             self.point(tr("Size"), "size")
             self.number(tr("Corner Radius"), "corner_radius", 0.5, 0, 10_000, 0, "")
             self.number(tr("Polygon Sides"), "sides", 0.05, 3, 64, 0, "")
+            # D-3b: trim path on the closed outline (drawn as a line of the given width)
+            row = self._row("")
+            self.check(row, "trim", tr("Trim Path"))
+            row.addStretch(1)
+            self.number(tr("Start"), "trim_start", 0.5, 0, 100, 1, " %")
+            self.number(tr("End"), "trim_end", 0.5, 0, 100, 1, " %")
+            self.number(tr("Offset"), "trim_offset", 0.5, -1000, 1000, 1, " %")
+            self.number(tr("Width"), "trim_width", 0.5, 0, 10_000, 1, " px")
         if d.get("kind") == "media" and self._section("Media")[0]:
             self._media()
         if d.get("kind") == "group":
@@ -862,8 +943,8 @@ class GraphicEditor(QWidget):
         if not self._section("Layers")[0]:
             return
         bar = QHBoxLayout()
-        bar.setContentsMargins(14, 2, 0, 2)
-        bar.setSpacing(2)
+        bar.setContentsMargins(scale.px(14), scale.px(2), 0, scale.px(2))
+        bar.setSpacing(scale.px(2))
         clip = self.clip
 
         def tool(name: str, text: str, tip: str, slot: Callable[[], None]) -> QToolButton:
@@ -872,7 +953,7 @@ class GraphicEditor(QWidget):
             b.setText(text)
             b.setToolTip(tip)
             b.setAutoRaise(True)
-            b.setFixedSize(26, 22)
+            b.setFixedSize(scale.px(26), scale.px(22))
             b.clicked.connect(slot)
             bar.addWidget(b)
             return b
@@ -915,17 +996,17 @@ class GraphicEditor(QWidget):
             li = entry.get("layer")
             row = QWidget(self.body)
             row.setObjectName(f"graphics.layers.{li}")
-            row.setFixedHeight(26)
+            row.setFixedHeight(scale.px(26))
             on = li == layer
             row.setAutoFillBackground(False)
             if on:
-                row.setStyleSheet("QWidget#{} {{ background: #2e3d55; border-radius: 2px; }}".format(row.objectName().replace(".", "\\.")))
+                row.setStyleSheet("QWidget#{} {{ background: {}; border-radius: 2px; }}".format(row.objectName().replace(".", "\\."), CP.GRAPHICS_ROW_SELECTED))
             h = QHBoxLayout(row)
             # a group's layers are indented under it
             h.setContentsMargins(30 if entry.get("inGroup") else 14, 0, 4, 0)
             icon = {"text": "T", "group": "▤", "media": "▣", "camera": "◎"}.get(str(entry.get("kind")), "◆")
             kind = QLabel(icon, row)
-            kind.setFixedWidth(16)
+            kind.setFixedWidth(scale.px(16))
             kind.setStyleSheet(f"color: {t.text_dim}; font-weight: 600; background: transparent;")
             name = QLabel(str(entry.get("name") or ""), row)
             name.setStyleSheet("background: transparent;")
@@ -1024,7 +1105,7 @@ class GraphicEditor(QWidget):
             b.setObjectName(f"graphics.pin.{name}")
             b.setText(name[:1].upper())
             b.setCheckable(True)
-            b.setFixedSize(26, 22)
+            b.setFixedSize(scale.px(26), scale.px(22))
             b.clicked.connect(send_edges)
             edges[name] = b
             row.addWidget(b)
@@ -1034,8 +1115,8 @@ class GraphicEditor(QWidget):
     def _transform(self) -> None:
         clip = self.clip
         bar = QHBoxLayout()
-        bar.setContentsMargins(14, 2, 0, 2)
-        bar.setSpacing(2)
+        bar.setContentsMargins(scale.px(14), scale.px(2), 0, scale.px(2))
+        bar.setSpacing(scale.px(2))
         for how, tip in (
             ("left", tr("Align Left")),
             ("hcenter", tr("Align Center Horizontally")),
@@ -1078,15 +1159,15 @@ class GraphicEditor(QWidget):
         wrench.setText("🔧")
         wrench.setAutoRaise(True)
         wrench.setToolTip(tr("Text Properties"))
-        wrench.setFixedSize(22, 22)
+        wrench.setFixedSize(scale.px(22), scale.px(22))
         wrench.clicked.connect(self._text_properties)
         head.extra = wrench
         if not opened:
             return
         source = QPlainTextEdit(self.body)
         source.setObjectName("graphics.sourceText")
-        source.setFixedHeight(52)
-        source.setContentsMargins(14, 0, 0, 0)
+        source.setFixedHeight(scale.px(52))
+        source.setContentsMargins(scale.px(14), 0, 0, 0)
 
         def typed() -> None:
             if source.hasFocus() and source.toPlainText() != self.param("text"):
@@ -1094,7 +1175,7 @@ class GraphicEditor(QWidget):
 
         source.textChanged.connect(typed)
         wrap = QHBoxLayout()
-        wrap.setContentsMargins(14, 2, 0, 4)
+        wrap.setContentsMargins(scale.px(14), scale.px(2), 0, scale.px(4))
         wrap.addWidget(source)
         self.lay.addLayout(wrap)
 
@@ -1110,7 +1191,7 @@ class GraphicEditor(QWidget):
         row = self._row(tr("Font"), "font")
         font = QComboBox(self.body)
         font.setObjectName("graphics.prop.font")
-        font.setMinimumWidth(90)
+        font.setMinimumWidth(scale.px(90))
         font.addItems(families)
         font.activated.connect(lambda _i: font.currentText() != self.param("font") and self.set("font", font.currentText()))
         row.addWidget(font)
@@ -1118,7 +1199,7 @@ class GraphicEditor(QWidget):
         row = self._row(tr("Font Style"), "font_style")
         style = QComboBox(self.body)
         style.setObjectName("graphics.prop.font_style")
-        style.setMinimumWidth(90)
+        style.setMinimumWidth(scale.px(90))
         style.activated.connect(lambda _i: style.currentText() != self.param("font_style") and self.set("font_style", style.currentText()))
         row.addWidget(style)
         row.addStretch(1)
@@ -1179,7 +1260,7 @@ class GraphicEditor(QWidget):
             b.setText(text)
             b.setToolTip(tip)
             b.setCheckable(True)
-            b.setFixedSize(26, 22)
+            b.setFixedSize(scale.px(26), scale.px(22))
             if css:
                 b.setStyleSheet(f"QToolButton {{ {css} }}")
             if pid == "all_caps":
@@ -1340,7 +1421,7 @@ class GraphicEditor(QWidget):
                 edit.setFixedHeight(18 * min(8, max(2, str(c.get("value")).count("\n") + 1)) + 10)
                 edit.textChanged.connect(lambda e=edit, f=set_, i=cid: e.hasFocus() and e.toPlainText() != value_of(self.data, i) and f(e.toPlainText()))
                 wrap = QHBoxLayout()
-                wrap.setContentsMargins(14, 0, 4, 4)
+                wrap.setContentsMargins(scale.px(14), 0, scale.px(4), scale.px(4))
                 wrap.addWidget(edit)
                 self.lay.addLayout(wrap)
 
@@ -1471,7 +1552,7 @@ class EssentialGraphicsPanel(QWidget):
         self.stack.addWidget(self.browser)
         self.stack.addWidget(self.editor)
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(6, 4, 0, 0)
+        lay.setContentsMargins(scale.px(6), scale.px(4), 0, 0)
         row = QHBoxLayout()
         row.addWidget(self.tabs)
         row.addStretch(1)

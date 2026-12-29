@@ -14,7 +14,7 @@
 //!
 //! `offset` (frames) shifts every clip but the reference by that much (a known delay to correct).
 
-use cfa4_audio_dsp::sync::{SyncOptions, SyncResult, find_offset, mixdown};
+use cfa4_audio_dsp::sync::{DriftFit, SyncOptions, SyncResult, find_offset, measure_drift, mixdown};
 use cfa4_project::{ItemId, Project, TrackItem};
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 use serde_json::{Value, json};
@@ -173,16 +173,99 @@ pub fn clip_audio(s: &Session, c: &SyncClip) -> Option<Vec<f32>> {
 pub struct Anchor {
     pub anchor: Tick,
     pub audio: Option<SyncResult>,
+    /// Clock drift against the reference, when it could be measured (audio only).
+    pub drift: Option<Drift>,
+    /// Playback speed against the reference's (not 1 only when drift is corrected).
+    pub speed: f64,
+}
+
+impl Anchor {
+    fn at(anchor: Tick) -> Anchor {
+        Anchor { anchor, audio: None, drift: None, speed: 1.0 }
+    }
+}
+
+/// A measured clock drift and what a half frame of it means for this sequence.
+#[derive(Clone, Debug)]
+pub struct Drift {
+    pub fit: DriftFit,
+    /// The clips run apart by more than half a frame over their common stretch.
+    pub noticeable: bool,
+}
+
+impl Drift {
+    /// One constant speed can put it right, and it is worth doing.
+    pub fn correctable(&self) -> bool {
+        self.noticeable && self.fit.linear()
+    }
+}
+
+/// How audio sync treats clock drift.
+#[derive(Clone, Copy, Debug)]
+pub struct DriftOptions {
+    /// Frame rate the half-frame threshold is judged by.
+    pub rate: FrameRate,
+    /// Give drifting clips the speed that keeps them in step with the reference.
+    pub correct: bool,
+}
+
+/// Head of a clip used to find where it starts when drift smears the whole-length match.
+const HEAD_SECONDS: u64 = 120;
+
+/// Samples of `c`'s media range from `start` (mono, at [`ANALYSIS_RATE`]), for drift windows.
+fn window_reader<'a>(s: &'a Session, c: &SyncClip) -> Option<(impl FnMut(i64, usize) -> Option<Vec<f32>> + 'a, i64)> {
+    let src = s.source(c.item)?;
+    let sr = ANALYSIS_RATE as i64;
+    let first = c.range.start.to_units_floor(sr);
+    let len = c.range.duration.to_units_floor(sr).max(0);
+    let read = move |start: i64, n: usize| {
+        let n = n.min(usize::try_from(len.saturating_sub(start)).unwrap_or(0));
+        if n == 0 {
+            return None;
+        }
+        let buf = src.audio(first.checked_add(start)?, n, ANALYSIS_RATE).ok()?;
+        let chans: Vec<&[f32]> = buf.channels.iter().map(|c| c.as_slice()).collect();
+        Some(mixdown(&chans))
+    };
+    Some((read, len))
+}
+
+/// The match of `c` against the reference and its drift. When the whole-length match is unclear,
+/// the head of the clip is tried, and kept only if windows along the clip confirm it.
+fn match_audio(s: &Session, reference: &SyncClip, c: &SyncClip, a: &[f32], rate: Option<FrameRate>) -> Result<(SyncResult, Option<Drift>)> {
+    let b = clip_audio(s, c).ok_or_else(|| EngineError::Other(format!("{} has no audio to synchronize by", c.name)))?;
+    let whole = find_offset(a, &b, ANALYSIS_RATE, &SyncOptions::default())
+        .ok_or_else(|| EngineError::Other(format!("{} and {} have no common audio", reference.name, c.name)))?;
+    let Some(rate) = rate else { return Ok((whole, None)) };
+    let seed = if whole.reliable() {
+        Some(whole)
+    } else {
+        let head = b.len().min((HEAD_SECONDS * ANALYSIS_RATE as u64) as usize);
+        b.get(..head).and_then(|h| find_offset(a, h, ANALYSIS_RATE, &SyncOptions::default())).filter(SyncResult::reliable)
+    };
+    let half_frame = rate.frame_duration().to_units_floor(ANALYSIS_RATE as i64) as f64 / 2.0;
+    let fit = seed.and_then(|seed| {
+        let (mut read_a, len_a) = window_reader(s, reference)?;
+        let (mut read_b, len_b) = window_reader(s, c)?;
+        measure_drift(&mut read_a, &mut read_b, len_a, len_b, seed.lag, ANALYSIS_RATE, half_frame)
+    });
+    let result = match (&fit, seed) {
+        (Some(_), Some(seed)) => seed,
+        _ => whole,
+    };
+    Ok((result, fit.map(|fit| Drift { noticeable: fit.error().abs() > half_frame, fit })))
 }
 
 /// Compute the anchors of `clips` (index `reference` is the reference for audio and `offset`).
 /// `offset` (ticks) moves every other clip later by that much.
-pub fn anchors(s: &Session, clips: &[SyncClip], reference: usize, method: &Method, offset: Tick) -> Result<Vec<Anchor>> {
+/// `drift`: also measure clock drift (audio only), and correct it when asked.
+pub fn anchors(s: &Session, clips: &[SyncClip], reference: usize, method: &Method, offset: Tick, drift: Option<DriftOptions>) -> Result<Vec<Anchor>> {
     if clips.is_empty() {
         return Err(EngineError::Other("nothing to synchronize".into()));
     }
     let hour = Tick(3600 * TICKS_PER_SECOND);
     let mut out: Vec<Anchor> = Vec::with_capacity(clips.len());
+    let drift_correct = drift.is_some_and(|d| d.correct);
     let ref_audio = if *method == Method::Audio {
         Some(clip_audio(s, &clips[reference]).ok_or_else(|| EngineError::Other(format!("{} has no audio to synchronize by", clips[reference].name)))?)
     } else {
@@ -190,31 +273,37 @@ pub fn anchors(s: &Session, clips: &[SyncClip], reference: usize, method: &Metho
     };
     for (i, c) in clips.iter().enumerate() {
         let a = match method {
-            Method::In => Anchor { anchor: c.in_point, audio: None },
-            Method::Out => Anchor { anchor: c.out_point, audio: None },
+            Method::In => Anchor::at(c.in_point),
+            Method::Out => Anchor::at(c.out_point),
             Method::Timecode { ignore_hours } => {
                 let tc = if *ignore_hours { Tick(c.timecode.0.rem_euclid(hour.0)) } else { c.timecode };
-                Anchor { anchor: Tick::ZERO - tc, audio: None }
+                Anchor::at(Tick::ZERO - tc)
             }
             Method::Marker { name } => {
                 let m =
                     c.markers.iter().filter(|(_, n)| name.as_deref().is_none_or(|w| n.eq_ignore_ascii_case(w))).map(|(t, _)| *t).min().ok_or_else(|| {
                         EngineError::Other(format!("{} has no clip marker{}", c.name, name.as_ref().map(|n| format!(" named “{n}”")).unwrap_or_default()))
                     })?;
-                Anchor { anchor: m, audio: None }
+                Anchor::at(m)
             }
             Method::Audio => {
                 if i == reference {
-                    Anchor { anchor: c.range.start, audio: None }
+                    Anchor::at(c.range.start)
                 } else {
                     let a = ref_audio.as_deref().unwrap_or_default();
-                    let b = clip_audio(s, c).ok_or_else(|| EngineError::Other(format!("{} has no audio to synchronize by", c.name)))?;
-                    let r = find_offset(a, &b, ANALYSIS_RATE, &SyncOptions::default())
-                        .ok_or_else(|| EngineError::Other(format!("{} and {} have no common audio", clips[reference].name, c.name)))?;
+                    let (r, drift) = match_audio(s, &clips[reference], c, a, drift.map(|d| d.rate))?;
                     // b[n] (media r0_i + n) lines up with a[n + L] (media r0_ref + n + L); with the
                     // reference anchored at r0_ref, equal common times give anchor_i = r0_i − L
-                    let lag = Tick::from_units(r.lag, ANALYSIS_RATE as i64);
-                    Anchor { anchor: c.range.start - lag, audio: Some(r) }
+                    let fix = drift.as_ref().filter(|d| d.correctable() && drift_correct).map(|d| &d.fit);
+                    let (anchor, speed) = match fix {
+                        // L(n) = L0 + k·n: media runs 1/(1 + k) as fast as the reference's
+                        Some(f) => {
+                            let at = Tick::from_units((f.lag0 / (1.0 + f.slope)).round() as i64, ANALYSIS_RATE as i64);
+                            (c.range.start - at, 1.0 / (1.0 + f.slope))
+                        }
+                        None => (c.range.start - Tick::from_units(r.lag, ANALYSIS_RATE as i64), 1.0),
+                    };
+                    Anchor { anchor, audio: Some(r), drift, speed }
                 }
             }
         };
@@ -224,7 +313,7 @@ pub fn anchors(s: &Session, clips: &[SyncClip], reference: usize, method: &Metho
         for (i, a) in out.iter_mut().enumerate() {
             if i != reference {
                 // later on the common timeline = smaller anchor
-                a.anchor -= offset;
+                a.anchor -= Tick((offset.0 as f64 * a.speed).round() as i64);
             }
         }
     }
@@ -234,7 +323,8 @@ pub fn anchors(s: &Session, clips: &[SyncClip], reference: usize, method: &Metho
 /// Where each clip's range starts on a common timeline that begins at 0 (the earliest clip), at
 /// the given frame rate (snapped to frames when `snap`).
 pub fn placements(clips: &[SyncClip], anchors: &[Anchor], rate: FrameRate, snap: bool) -> Vec<Tick> {
-    let raw: Vec<Tick> = clips.iter().zip(anchors).map(|(c, a)| c.range.start - a.anchor).collect();
+    // timeline time = media time / speed
+    let raw: Vec<Tick> = clips.iter().zip(anchors).map(|(c, a)| Tick(((c.range.start - a.anchor).0 as f64 / a.speed).round() as i64)).collect();
     let min = raw.iter().copied().min().unwrap_or(Tick::ZERO);
     raw.into_iter().map(|t| if snap { rate.snap_nearest(t - min) } else { t - min }).collect()
 }
@@ -254,6 +344,21 @@ pub fn report(clips: &[SyncClip], anchors: &[Anchor], starts: &[Tick], rate: Fra
                     "startFrame": rate.frame_at(*st),
                     "anchor": a.anchor.0,
                     "audio": a.audio.map(|r| json!({"lagSamples": r.lag, "lagFine": r.lag_fine, "confidence": r.confidence, "distinct": r.distinct, "reliable": r.reliable(), "inverted": r.inverted})),
+                    "drift": a.drift.as_ref().map(|d| {
+                        let sr = ANALYSIS_RATE as f64;
+                        json!({
+                            // positive: this clip's clock runs fast
+                            "ppm": -d.fit.slope * 1e6,
+                            "errorSeconds": -d.fit.error() / sr,
+                            "spanSeconds": d.fit.span as f64 / sr,
+                            "windows": d.fit.windows,
+                            "noticeable": d.noticeable,
+                            "linear": d.fit.linear(),
+                            "correctable": d.correctable(),
+                            "nonLinearSeconds": d.fit.off_line.iter().map(|p| *p as f64 / sr).collect::<Vec<_>>(),
+                            "speed": a.speed,
+                        })
+                    }),
                 })
             })
             .collect(),

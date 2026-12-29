@@ -75,6 +75,14 @@ pub fn groups(root: &Path) -> Vec<Group> {
         .collect()
 }
 
+/// The home directory of a user from `/etc/passwd` (an absolute path), if the user is there.
+pub fn home_dir(root: &Path, name: &str) -> Option<String> {
+    read_text(root, "/etc/passwd")?.lines().find_map(|line| {
+        let f: Vec<&str> = line.split(':').collect();
+        (f.first() == Some(&name)).then(|| f.get(5).filter(|h| h.starts_with('/')).map(|h| (*h).to_string())).flatten()
+    })
+}
+
 pub fn user_by_uid(root: &Path, uid: u32) -> Option<User> {
     users(root).into_iter().find(|u| u.uid == uid)
 }

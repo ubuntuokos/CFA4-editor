@@ -2,17 +2,15 @@
 //!
 //! - `layers`: enforces the dependency layering of `docs/architecture.md` §1 (downward-only edges,
 //!   listed same-layer edges, L0 codec crates depend on `bitstream` only, no UI/OS crates below L5).
-//! - `wasm`: `cargo check --target wasm32-unknown-unknown` for every crate in L0–L4 and the egui
-//!   UI.
+//! - `wasm`: `cargo check --target wasm32-unknown-unknown` for every crate in L0–L4.
 //! - `assets`: every asset file (image, icon, font, LUT, audio, video…) has a complete
 //!   `<file>.attribution` sidecar and an entry in `ATTRIBUTION.md` (docs/rules/assets.md §1).
 //! - `fixtures [crate…]`: pre-generate the ffmpeg fixture matrix of the oracle tests (runs each
 //!   crate's ignored `generate_fixtures` test, i.e. the same generators the tests use; the `qc`
 //!   patterns need no ffmpeg) and print
 //!   what was made, reused or skipped.
-//! - `parity [--area menus|commands|panels|effects|transitions|menus-egui|all] [--reference FILE|--committed] [--out FILE] [--min PERCENT] [--min-exact COUNT]`:
-//!   measured parity of the Qt 6 GUI menu bar or panels (the frozen egui menu bar as
-//!   `menus-egui`), of the engine's commands, or of the effects / transitions the Effects panel lists, against a reference list (default: the local `plan/premiere/<area>.json`), presence and
+//! - `parity [--area menus|commands|panels|effects|transitions|all] [--reference FILE|--committed] [--out FILE] [--min PERCENT] [--min-exact COUNT]`:
+//!   measured parity of the Qt 6 GUI menu bar or panels, of the engine's commands, or of the effects / transitions the Effects panel lists, against a reference list (default: the local `plan/premiere/<area>.json`), presence and
 //!   placement reported separately (`parity/`, docs/gaps.md G7); `parity --check-reference` (part of
 //!   `ci`) checks the committed references in `xtask/parity/reference/` against their source docs;
 //!   `parity --ci` adds the thresholds, `--check-ratchet --base REF` forbids lowering them and `--check-checklist`
@@ -24,6 +22,8 @@
 //!   WASM is no longer a release/CI gate; the legacy `wasm` command stays opt-in.
 
 mod parity;
+mod sce_bench;
+mod sce_gate;
 mod version;
 
 use std::process::{Command, ExitCode};
@@ -66,6 +66,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("speex", 0),
     ("amr", 0),
     ("hap", 0),
+    ("tsnc", 0),
     ("utvideo", 0),
     ("lagarith", 0),
     ("svq3", 0),
@@ -119,7 +120,9 @@ const LAYERS: &[(&str, u8)] = &[
     ("theora", 0),
     ("sstp", 0),
     ("evc", 0),
+    ("hdrvivid", 0),
     ("ac4", 0),
+    ("audiovivid", 0),
     ("cavs", 0),
     ("avs2", 0),
     ("avs3", 0),
@@ -148,11 +151,14 @@ const LAYERS: &[(&str, u8)] = &[
     ("surface-model", 1),
     ("media", 1),
     ("project", 1),
+    ("camera-core", 1),
     ("audio-dsp", 1),
+    ("midi", 1),
     ("hrtf", 1),
     ("text", 1),
     ("route", 1),
     ("audit", 1),
+    ("adapters", 1),
     ("tcsync", 1),
     ("tlx", 1),
     ("afd", 1),
@@ -166,12 +172,17 @@ const LAYERS: &[(&str, u8)] = &[
     ("live", 1),
     ("sandbox", 1),
     ("expr", 1),
+    ("expr-host", 1),
     ("vdb", 1),
     ("usd-probe", 1),
     ("usd-import", 1),
     ("model3d", 1),
     ("texture-model", 1),
     ("texture-backend", 1),
+    ("texture-host", 1),
+    ("texture-ktx", 1),
+    ("texture-nntc", 1),
+    ("texture-orch", 3),
     ("tasks", 2),
     ("preview", 2),
     ("plan-review", 2),
@@ -197,9 +208,11 @@ const LAYERS: &[(&str, u8)] = &[
     ("lineart", 2), // CFA4-LINEART-001: depends on nothing (pure maths); hosted by the renderer (L3) only
     ("speech", 2),
     ("face", 2),
+    ("ai-workers", 3),
     ("tts", 2),
     ("tts-text", 2),
     ("hte", 2),
+    ("creative-workflow", 2),
     ("interchange", 2),
     ("rawadapter", 2),
     ("redline", 2),
@@ -211,6 +224,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("scopes", 3),
     ("qc", 3),
     ("ingest", 3),
+    ("ingest-capture", 3),
     ("playback", 3),
     ("export", 3),
     ("dcp-validate", 3),
@@ -220,6 +234,8 @@ const LAYERS: &[(&str, u8)] = &[
     ("smart-edit", 3),
     ("fetch-client", 3),
     ("account-client", 3),
+    ("media-host-client", 3),
+    ("secret-broker", 3),
     ("format", 3),
     ("engine", 4),
     ("platform", 5),
@@ -227,13 +243,13 @@ const LAYERS: &[(&str, u8)] = &[
     ("ffmpeg", 5),
     ("obs", 5),
     ("media-ops", 5),
-    ("ui-egui", 5),
     ("automation", 5),
-    ("cfa4", 6),
     ("cli", 6),
     ("studio-host", 6),
     ("fetch", 6),
+    ("media-host", 6),
     ("system-helper", 6),
+    ("secret-broker-bin", 6),
 ];
 
 /// L0 crates that are not codecs/containers (no `bitstream`-only restriction).
@@ -241,20 +257,39 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 
 /// Allowed same-layer edges (from, to).
 const SAME_LAYER: &[(&str, &str)] = &[
+    ("texture-ktx", "route"),
     ("hrtf", "audio-dsp"),
     ("recipe", "approval"),
+    ("creative-workflow", "approval"),
+    ("creative-workflow", "gate"),
+    ("creative-workflow", "tasks"),
     ("dcp-inspect", "dcp-validate"),
+    ("pkg-validate", "qc"),
     ("vdb", "sandbox"),
+    ("expr-host", "expr"),
+    ("expr-host", "sandbox"),
     ("account-client", "fetch-client"),
     ("usd-probe", "sandbox"),
     ("usd-import", "usd-probe"),
     ("usd-import", "model3d"),
     ("texture-backend", "texture-model"),
+    ("adapters", "audit"),
+    ("texture-host", "sandbox"),
+    ("texture-host", "texture-backend"),
+    ("texture-ktx", "texture-model"),
+    ("texture-ktx", "texture-backend"),
+    ("texture-ktx", "texture-host"),
+    ("texture-ktx", "metrics"),
+    ("texture-nntc", "texture-model"),
+    ("texture-nntc", "texture-backend"),
+    ("texture-nntc", "texture-host"),
     ("media", "frame"),
     ("io-core", "frame"),
     ("capture", "frame"),
+    ("ingest-capture", "ingest"),
     ("project", "media"),
     ("project", "frame"),
+    ("project", "camera-core"),
     ("effects", "keyframe"),
     ("audio", "keyframe"),
     ("playback", "render"),
@@ -300,9 +335,24 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
         .as_array()
         .into_iter()
         .flatten()
-        // External vendor crates (vendor/cfa4-libs, vendor/ffmpeg-bindings) have their own provenance
-        // checks; they are not CFA4 architecture layers.
-        .filter(|p| !matches!(p["name"].as_str(), Some("xtask" | "cfa4-docpath" | "cfa4-ui" | "rsmedia" | "rsmpeg" | "rusty_ffmpeg")))
+        // External vendor crates (vendor/cfa4-libs, vendor/ffmpeg-bindings, vendor/cfa4-ai) have
+        // their own provenance checks; they are not CFA4 architecture layers.
+        .filter(|p| {
+            !matches!(
+                p["name"].as_str(),
+                Some(
+                    "xtask"
+                        | "cfa4-docpath"
+                        | "rsmedia"
+                        | "rsmpeg"
+                        | "rusty_ffmpeg"
+                        | "cfa4-ai-jobs"
+                        | "cfa4-ai-runtime-api"
+                        | "cfa4-spatial-model"
+                        | "cfa4-ai-protocol"
+                )
+            )
+        })
         .map(|p| {
             let deps = p["dependencies"]
                 .as_array()
@@ -432,16 +482,13 @@ fn run(cmd: &mut Command) -> Result<(), String> {
     if st.success() { Ok(()) } else { Err(format!("failed: {cmd:?}")) }
 }
 
-/// Crates above L4 that must also build for the web.
-const WEB_CRATES: &[&str] = &["cfa4-ui-egui"];
-
 fn wasm() -> Result<(), String> {
     let md = metadata()?;
     let mut cmd = Command::new(env!("CARGO"));
     cmd.args(["check", "--target", "wasm32-unknown-unknown"]);
     let mut n = 0;
     for (name, _) in workspace_crates(&md) {
-        if layer_of(&name).is_some_and(|l| l <= 4) || WEB_CRATES.contains(&name.as_str()) {
+        if layer_of(&name).is_some_and(|l| l <= 4) {
             cmd.args(["-p", &name]);
             n += 1;
         }
@@ -542,29 +589,12 @@ fn ci() -> Result<(), String> {
     }
     let cargo = env!("CARGO");
     fmt_check()?;
-    // cfa4-ui retains upstream visual tests, run with isolated test-only dependencies in vendored-ui CI.
-    // It remains a dependency of the main workspace; exclude only its test targets.
-    run(Command::new(cargo).args(["clippy", "--workspace", "--exclude", "cfa4-ui", "--all-targets", "--release", "--", "-D", "warnings"]))?;
+    run(Command::new(cargo).args(["clippy", "--workspace", "--all-targets", "--release", "--", "-D", "warnings"]))?;
     // Full optimized release tests (including FFmpeg oracles) run in the dedicated CI job.
     layers()?;
     assets()?;
     parity::run(&root(), &["--check-reference"])?;
     parity::run(&root(), &["--check-checklist"])
-}
-
-/// The headless playback benchmark (`crates/ui-egui/examples/bench_playback.rs`); extra
-/// arguments go to the benchmark (`cargo xtask bench-playback --scenario stack3 --res full`).
-fn bench_playback() -> Result<(), String> {
-    let extra: Vec<String> = std::env::args().skip(2).collect();
-    run(Command::new(env!("CARGO")).args(["run", "--release", "-p", "cfa4-ui-egui", "--example", "bench_playback", "--"]).args(&extra))
-}
-
-/// The benchmark suite (`crates/ui-egui/examples/bench/`): decode, playback, scrubbing, timeline
-/// UI, export, project save/open and peak memory, written to `target/bench/bench-<label>.{json,md}`
-/// (`cargo xtask bench --sections decode,scrub --repeat 3 --label after`). See docs/performance.md.
-fn bench() -> Result<(), String> {
-    let extra: Vec<String> = std::env::args().skip(2).collect();
-    run(Command::new(env!("CARGO")).args(["run", "--release", "-p", "cfa4-ui-egui", "--example", "bench", "--"]).args(&extra))
 }
 
 /// The external DCP / IMF test oracles (CINECERT WP01-A): asdcplib, Photon, Clairmeta and the
@@ -637,9 +667,9 @@ fn main() -> ExitCode {
         "fmt-check" => fmt_check(),
         "fuzz-targets" => fuzz_targets(),
         "ci" => ci(),
-        "bench" => bench(),
         "cinema-oracles" => cinema_oracles(),
-        "bench-playback" => bench_playback(),
+        "sce-release-gate" => sce_gate::run(&std::env::args().skip(2).collect::<Vec<_>>()),
+        "sce-bench" => sce_bench::run(&std::env::args().skip(2).collect::<Vec<_>>()),
         "version" => {
             let rest: Vec<String> = std::env::args().skip(2).collect();
             version::run(&root(), &rest.iter().map(String::as_str).collect::<Vec<_>>())
@@ -649,7 +679,7 @@ fn main() -> ExitCode {
             parity::run(&root(), &rest.iter().map(String::as_str).collect::<Vec<_>>())
         }
         _ => Err(
-            "usage: cargo xtask <layers|assets|wasm|fuzz-targets|fixtures [crate…]|parity [--area menus|commands|panels|effects|transitions|menus-egui] [--reference FILE] [--out FILE] [--min PERCENT] [--min-exact COUNT]|parity --area all [--committed]|parity --ci|parity --check-reference|parity --check-ratchet --base REF|parity --check-checklist|parity --write-checklist|version [set X.Y.Z]|ci|bench [args]|bench-playback [args]|cinema-oracles [--check|--install …|--corpus|--print-env]>"
+            "usage: cargo xtask <layers|assets|wasm|fuzz-targets|fixtures [crate…]|parity [--area menus|commands|panels|effects|transitions] [--reference FILE] [--out FILE] [--min PERCENT] [--min-exact COUNT]|parity --area all [--committed]|parity --ci|parity --check-reference|parity --check-ratchet --base REF|parity --check-checklist|parity --write-checklist|version [set X.Y.Z]|ci|cinema-oracles [--check|--install …|--corpus|--print-env]|sce-bench [--out FILE]|sce-release-gate [--list|--only N,M|--json FILE|--strict]>"
                 .into(),
         ),
     };

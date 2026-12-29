@@ -94,6 +94,7 @@ impl EffectDef {
             enabled: true,
             params: self.params.iter().map(|p| (p.id.to_string(), Param::new(p.default.clone()))).collect(),
             masks: Vec::new(),
+            paint: None,
             post_fader: false,
             essential: false,
             layer: None,
@@ -108,6 +109,9 @@ pub struct EffectInstance {
     pub params: BTreeMap<String, Param>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub masks: Vec<Mask>,
+    /// The strokes of a Paint effect. Shared, so undo snapshots do not copy them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paint: Option<std::sync::Arc<crate::paint::PaintData>>,
     /// Track/Mix inserts only: process after the fader instead of before it.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub post_fader: bool,
@@ -285,10 +289,12 @@ pub const TONE_CURVES: &[&str] = &["BT.2390", "ACES Filmic", "Soft Filmic"];
 pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhance", "Glitch"];
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
+    "paint",
     "slit_scan",
     "time_displacement",
     "background_blur",
     "background_replace",
+    "light_wrap",
     "adaptive_sharpen",
     "spill_suppress",
     "hsl_qualifier",
@@ -327,6 +333,7 @@ pub const CFA4_OWN: &[&str] = &[
     "rack_focus",
     "quick_glitch",
     "kaleidoscope_mirror",
+    "catcher",
 ];
 const VIDEO: &[&str] = &["Video Effects", "Video"];
 const A_AMP: &[&str] = &["Audio Effects", "Amplitude and Compression"];
@@ -943,6 +950,17 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("seed", "Random Seed", 1.0, (1.0, 9999.0), (1.0, 100.0), "", 0),
             ],
         ),
+        video(
+            "halation",
+            "Halation",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 80.0, (0.0, 400.0), (0.0, 150.0), "%", 0),
+                fs("radius", "Radius", 20.0, (0.0, 500.0), (0.0, 100.0), "px", 1),
+                fs("strength", "Strength", 50.0, (0.0, 500.0), (0.0, 200.0), "%", 0),
+                col("color", "Color", [1.0, 0.27, 0.08, 1.0]),
+            ],
+        ),
         video("edge_feather", "Edge Feather", vfx::LEGACY, vec![fs("amount", "Amount", 0.0, (0.0, 100.0), (0.0, 100.0), "", 0)]),
         video(
             "transform",
@@ -1008,6 +1026,17 @@ fn build_effects() -> Vec<EffectDef> {
                 f("curvature", "Curvature", 0.0, -100.0, 100.0, ""),
                 f("v_decentering", "Vertical Decentering", 0.0, -100.0, 100.0, ""),
                 f("h_decentering", "Horizontal Decentering", 0.0, -100.0, 100.0, ""),
+                // CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-4: calibration-based model (the
+                // "Artistic" default keeps the three parameters above exactly as before)
+                ch("model", "Model", &["Artistic", "Brown-Conrady"], 0),
+                ch("direction", "Direction", &["Undistort", "Distort"], 0),
+                fs("k1", "Radial K1", 0.0, (-10.0, 10.0), (-1.0, 1.0), "", 4),
+                fs("k2", "Radial K2", 0.0, (-10.0, 10.0), (-1.0, 1.0), "", 4),
+                fs("k3", "Radial K3", 0.0, (-10.0, 10.0), (-1.0, 1.0), "", 4),
+                fs("p1", "Tangential P1", 0.0, (-1.0, 1.0), (-0.1, 0.1), "", 5),
+                fs("p2", "Tangential P2", 0.0, (-1.0, 1.0), (-0.1, 0.1), "", 5),
+                fs("focal", "Focal Length (px, 0 = frame width)", 0.0, (0.0, 100000.0), (0.0, 10000.0), "px", 1),
+                pt("principal_point", "Principal Point", f64::NAN, f64::NAN),
             ],
         ),
         video(

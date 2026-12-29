@@ -299,6 +299,28 @@ pub fn cfb(data: &[u8]) {
     }
 }
 
+pub fn psd(data: &[u8]) {
+    if data.starts_with(b"8BPS") {
+        layered(data);
+    }
+}
+
+pub fn ora(data: &[u8]) {
+    if data.starts_with(b"PK") {
+        layered(data);
+    }
+}
+
+/// CFA4-IMAGE-INTELLIGENCE-001 K1: the layer tree, the first layers and the merged picture.
+fn layered(data: &[u8]) {
+    if let Ok(mut doc) = cfa4_media::layered::Document::open(data) {
+        for i in 0..4 {
+            let _ = doc.layer(i);
+        }
+        let _ = doc.merged();
+    }
+}
+
 pub fn heif(data: &[u8]) {
     let _ = cfa4_heif::parse(data);
 }
@@ -427,6 +449,24 @@ pub fn hap(data: &[u8]) {
     let (w, h) = (i.side(), i.side());
     if let Ok(mut dec) = cfa4_hap::Decoder::new(fourcc, w, h) {
         let _ = dec.decode(i.rest());
+    }
+}
+
+/// Intel TSNC `.tsnc` bundles (plan CFA4-TECH-INTEL-TSNC-001, P5): whatever parses must be consistent.
+pub fn tsnc(data: &[u8]) {
+    if let Ok(b) = cfa4_tsnc::Bundle::parse(data) {
+        for l in &b.network.layers {
+            assert_eq!(l.weights.len(), l.weight_count as usize);
+            assert_eq!(l.bias.len(), l.bias_count as usize);
+            let _ = l.weight(l.width.saturating_sub(1), l.height.saturating_sub(1));
+        }
+        for l in &b.latents {
+            assert_eq!(l.mip_range(l.mip_count.saturating_sub(1)).map(|r| r.end), Some(l.data.len()));
+        }
+        // P6-1: the CPU decoder accepts or refuses, and never panics on what parses.
+        if let Ok(d) = b.decoder() {
+            let _ = d.decode(&[[0.5; 3]; 4]);
+        }
     }
 }
 
@@ -737,6 +777,12 @@ pub fn sstp(data: &[u8]) {
     for p in ps {
         let _ = d.decode(p);
     }
+}
+
+/// Audio Vivid: the AASF header and the AATF frame header.
+pub fn audiovivid(data: &[u8]) {
+    let _ = cfa4_audiovivid::parse_aasf_header(data);
+    let _ = cfa4_audiovivid::parse_aatf_header(data);
 }
 
 /// AC-4: the table of contents, the sync-frame splitter and the decoder over a few frames of the input.
@@ -1065,6 +1111,30 @@ pub fn cfx(data: &[u8]) {
     }
 }
 
+/// Property expressions (CFA4-VFX-001 VFX-4): the bytes as expression text, syntax-checked and, when it
+/// passes, evaluated at two times with a host that has no properties. The work budgets of `cfa4-expr`
+/// must end every input with a value or an error, never a panic or a hang.
+pub fn expr(data: &[u8]) {
+    use cfa4_expr::{Evaluation, NoHost, Value, check_syntax, evaluate};
+    let text = String::from_utf8_lossy(data);
+    if check_syntax(&text).is_err() {
+        return;
+    }
+    for t in [0.0, 1.25] {
+        let e = Evaluation {
+            text: &text,
+            time: cfa4_time::Tick::from_seconds_f64(t),
+            value: Value::Vec(vec![1.0, 2.0]),
+            property: "layer/position",
+            property_uid: 1,
+            layer_index: 1,
+            frame_duration: 0.04,
+            host: &NoHost,
+        };
+        let _ = evaluate(&e);
+    }
+}
+
 pub fn hca(data: &[u8]) {
     let _ = cfa4_hca::decode_file(data, None);
     let _ = cfa4_hca::decode_file(data, Some(cfa4_hca::Key { key: 0xCF22_2F1F_E074_8978, subkey: 0x3B8E }));
@@ -1349,6 +1419,8 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("speex", "cfa4-speex", speex),
     ("cfb", "cfa4-cfb", cfb),
     ("heif", "cfa4-heif", heif),
+    ("psd", "cfa4-media", psd),
+    ("ora", "cfa4-media", ora),
     ("dcp", "cfa4-dcp", dcp),
     ("iab", "cfa4-iab", iab),
     ("dv", "cfa4-dv", dv),
@@ -1368,6 +1440,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("jxl", "cfa4-jxl", jxl),
     ("dng", "cfa4-dng", dng),
     ("hap", "cfa4-hap", hap),
+    ("tsnc", "cfa4-tsnc", tsnc),
     ("utvideo", "cfa4-utvideo", utvideo),
     ("huffyuv", "cfa4-huffyuv", huffyuv),
     ("ffv1", "cfa4-ffv1", ffv1),
@@ -1389,6 +1462,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("sstp", "cfa4-sstp", sstp),
     ("evc", "cfa4-evc", evc),
     ("ac4", "cfa4-ac4", ac4),
+    ("audiovivid", "cfa4-audiovivid", audiovivid),
     ("cavs", "cfa4-cavs", cavs),
     ("lagarith", "cfa4-lagarith", lagarith),
     ("svq3", "cfa4-svq3", svq3),
@@ -1410,6 +1484,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("shorten", "cfa4-shorten", shorten),
     ("adx", "cfa4-adx", adx),
     ("cfx", "cfa4-cfx", cfx),
+    ("expr", "cfa4-expr", expr),
     ("acm", "cfa4-acm", acm),
     ("roq", "cfa4-roq", roq),
     ("mve", "cfa4-mve", mve),

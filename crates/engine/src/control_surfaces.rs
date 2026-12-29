@@ -311,7 +311,16 @@ pub const SHUTTLE_KDENLIVE: [f64; 7] = [1.0, 2.0, 4.0, 5.0, 8.0, 8.0, 8.0];
 /// GUI targets that follow a control's value instead of running on a press: an Audio Track
 /// Mixer strip's volume or pan (`params.strip`: `A1`, `A2`, … or `Mix`). The action carries the
 /// control's position as `value` in 0..=1.
-pub const VALUE_COMMANDS: &[&str] = &["mixer.stripVolume", "mixer.stripPan"];
+pub const VALUE_COMMANDS: &[&str] = &["mixer.stripVolume", "mixer.stripPan", CAMERA_CONTROL];
+
+/// The camera control value target (`params.control`, optional `params.device`). Its command also
+/// takes a raw `value`, so the control's place travels as `position` (CFA4-PRO-CAMERA-SYSTEM-001 P4).
+pub const CAMERA_CONTROL: &str = "devices.camera.control.set";
+
+/// The parameter a value target's command takes a fader's position (0..=1) in.
+pub(crate) fn position_key(command: &str) -> &'static str {
+    if command == CAMERA_CONTROL { "position" } else { "value" }
+}
 
 /// Encoder steps for the whole 0..=1 range (a 7-bit fader's resolution): one detent moves a
 /// strip as far as one step of a fader does.
@@ -336,6 +345,11 @@ pub struct Triggers {
 }
 
 impl Triggers {
+    /// Forgets what `device` holds down (it was disconnected, its release will not come).
+    pub fn forget(&mut self, device: &str) {
+        self.down.retain(|(d, _)| d != device);
+    }
+
     /// The control `input` presses on `device`, if it is a press.
     pub fn press(&mut self, device: &str, input: &SurfaceInput) -> Option<ControlId> {
         let (control, high) = match input {
@@ -457,7 +471,7 @@ impl ControlSurfacePrefs {
             SurfaceInput::Absolute { .. } if relative => return None,
             SurfaceInput::Absolute { value, bits, .. } => {
                 let max = (1u32 << u32::from(*bits).clamp(1, 16)) - 1;
-                o.insert("value".into(), json!(f64::from(*value).min(f64::from(max)) / f64::from(max)));
+                o.insert(position_key(&b.command).into(), json!(f64::from(*value).min(f64::from(max)) / f64::from(max)));
             }
             SurfaceInput::Relative { delta, .. } => {
                 if *delta == 0 {
@@ -628,7 +642,12 @@ pub const PROFILES: &[BuiltinProfile] = &[
 ];
 
 fn profiles(_: &mut Session, _: &Value) -> Result<Value> {
-    let list: Vec<Value> = PROFILES.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true})).collect();
+    let embedded = crate::surface_builtin::all();
+    let list: Vec<Value> = PROFILES
+        .iter()
+        .map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true}))
+        .chain(embedded.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": false, "builtin": true})))
+        .collect();
     Ok(json!({"profiles": list}))
 }
 
@@ -710,7 +729,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("surface.learnCancel", "Cancel Learn", "{}", run_learn_cancel),
         spec("surface.learnConfirm", "Confirm Learn", r#"{"accept":bool}"#, run_learn_confirm),
         spec("surface.inject", "Inject Control Input", r#"{"device":str,"input":object,"raw?":[int]}"#, run_inject),
-        spec("surface.clock", "Control Surface Clock", r#"{"time":int,"playing":bool,"speed":number,"monitor":str}"#, run_clock),
+        spec("surface.clock", "Control Surface Clock", r#"{"time":int,"playing":bool,"speed":number,"monitor":str,"strips?":object}"#, run_clock),
         spec("surface.enable", "Enable Control Surface", r#"{"device":str,"enabled":bool}"#, run_enable),
         spec(
             "surface.feedback.test",
@@ -719,6 +738,16 @@ pub fn commands() -> Vec<CommandSpec> {
             run_feedback_test,
         ),
         spec("surface.state", "Control Surface State", r#"{"device?":str}"#, run_state),
+        spec("surface.saveProfile", "Save Control Surface Profile", r#"{"device":str,"name":str}"#, crate::surface_edit::cmd_save),
+        spec("surface.deleteProfile", "Delete Control Surface Profile", r#"{"name":str}"#, crate::surface_edit::cmd_delete),
+        spec("surface.export", "Export Control Surface Profile", r#"{"name":str,"path":str}"#, crate::surface_edit::cmd_export),
+        spec("surface.import", "Import Control Surface Profile", r#"{"path":str,"name?":str}"#, crate::surface_edit::cmd_import),
+        spec("surface.undo", "Undo Control Surface Edit", r#"{"device":str}"#, crate::surface_edit::cmd_undo),
+        spec("surface.redo", "Redo Control Surface Edit", r#"{"device":str}"#, crate::surface_edit::cmd_redo),
+        spec("surface.begin", "Begin Editing Control Surface", r#"{"device":str}"#, crate::surface_edit::cmd_begin),
+        spec("surface.end", "End Editing Control Surface", r#"{"device":str}"#, crate::surface_edit::cmd_end),
+        spec("surface.cancelEditing", "Cancel Editing Control Surface", r#"{"device":str}"#, crate::surface_edit::cmd_cancel),
+        spec("surface.bank", "Control Surface Bank", r#"{"device":str,"bank?":int,"step?":int}"#, crate::surface_edit::cmd_bank),
         spec("surface.audit", "Audit Control Surface", r#"{"device?":str}"#, run_audit),
         CommandSpec {
             id: "surface.profile.warnings",

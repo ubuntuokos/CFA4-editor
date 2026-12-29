@@ -13,6 +13,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 QtCore = pytest.importorskip("PySide6.QtCore")
 QtWidgets = pytest.importorskip("PySide6.QtWidgets")
 
+from PySide6.QtCore import QObject, Signal  # noqa: E402
+
 from cfa4_qt.panels import sfx as sp  # noqa: E402
 
 SOUNDS = [
@@ -38,12 +40,14 @@ class FakeEngine:
         reply: Any = {}
         if command == "sfx.loadDir":
             reply = {"name": "Mine", "sounds": 2, "rejected": [{"id": "bad", "reason": "the file is missing"}]}
+        elif command == "pack.extract":
+            reply = {"files": ["a.wav", "a.json"]}
         elif command == "sfx.search":
             q = str(params.get("query", "")).lower()
             rows = [s for s in SOUNDS if q in str(s["name"]).lower() or q in str(s["id"])]
             reply = {"sounds": rows, "total": len(rows)}
         elif command == "sfx.get":
-            reply = next(dict(s, sha256="0" * 64) for s in SOUNDS if s["id"] == params["sfx"])
+            reply = next(dict(s, sha256="0" * 64, file="/sounds/" + str(s["id"]) + ".wav") for s in SOUNDS if s["id"] == params["sfx"])
         if on_reply:
             on_reply(reply, None)
         return len(self.calls)
@@ -124,3 +128,93 @@ def test_the_folder_is_remembered_and_loaded_on_first_show(app: Any) -> None:
     p.watch(True)
     assert len(e.calls) == n, "loaded once"
     s.remove(sp.SETTINGS_KEY)
+
+
+def test_a_pack_is_unpacked_into_the_sound_folder_and_it_reloads(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.pick_archive = lambda _t, _s: "/downloads/boom-pack.zip"
+    # no folder open: the person picks one first; cancelling does nothing
+    p.pick_folder = lambda _t, _s: ""
+    p.import_pack()
+    assert not any(c == "pack.extract" for c, _ in e.calls)
+    p.pick_folder = lambda _t, _s: "/sounds"
+    p.import_pack()
+    assert e.last("pack.extract") == {"archive": "/downloads/boom-pack.zip", "dest": "/sounds/boom-pack"}
+    names = [c for c, _ in e.calls]
+    assert names[names.index("pack.extract") + 1] == "sfx.loadDir", names
+    assert "2 files unpacked into /sounds/boom-pack." in p.note.text()
+    # an engine refusal is shown, nothing reloads
+    e.fail["pack.extract"] = "PACK_PATH: bad name"
+    n = len(e.calls)
+    p.import_pack()
+    assert "PACK_PATH" in p.note.text() and [c for c, _ in e.calls[n:]] == ["pack.extract"]
+    # cancelling the archive dialog does nothing
+    p.pick_archive = lambda _t, _s: ""
+    n = len(e.calls)
+    p.import_pack()
+    assert len(e.calls) == n
+
+
+def test_the_tag_filter_lists_the_tags_and_narrows_the_search(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/sounds")
+    assert [p.tag.itemText(i) for i in range(p.tag.count())] == ["All tags", "air", "door"]
+    p.tag.setCurrentIndex(2)
+    assert e.last("sfx.search")["tag"] == "door"
+    # the list of tags stays while one is chosen; back to "All tags" sends no tag
+    assert p.tag.count() == 3
+    p.tag.setCurrentIndex(0)
+    assert "tag" not in e.last("sfx.search")
+
+
+class FakePlayer(QObject):
+    playbackStateChanged = Signal(object)
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.log: list[str] = []
+
+    def setSource(self, url: Any) -> None:
+        self.log.append("source " + url.toLocalFile())
+
+    def play(self) -> None:
+        self.log.append("play")
+
+    def stop(self) -> None:
+        self.log.append("stop")
+
+
+def test_listen_plays_the_chosen_sound_and_stops_on_a_second_click(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    player = FakePlayer()
+    p.make_player = lambda: player
+    p.load_folder("/sounds")
+    assert not p.listen_button.isEnabled()
+    p.select("door-slam")
+    assert p.listen_button.isEnabled() and p.listen_button.text() == "Listen"
+    p.listen_button.click()
+    assert player.log[-2:] == ["source /sounds/door-slam.wav", "play"] and p.listen_button.text() == "Stop"
+    p.listen_button.click()
+    assert player.log[-1] == "stop" and p.listen_button.text() == "Listen"
+    # the sound ends by itself
+    p.listen_button.click()
+    player.playbackStateChanged.emit(0)
+    assert p.listen_button.text() == "Listen"
+    # choosing another sound stops the playing one; nothing is placed or sent to the project
+    p.listen_button.click()
+    p.select("whoosh-1")
+    assert player.log[-1] == "stop"
+    assert not any(c == "sfx.place" for c, _ in e.calls)
+
+
+def test_listen_is_off_without_an_audio_output(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.make_player = lambda: None
+    p.load_folder("/sounds")
+    p.select("door-slam")
+    assert p.place_button.isEnabled() and not p.listen_button.isEnabled()
+    p.listen()  # no player: nothing happens

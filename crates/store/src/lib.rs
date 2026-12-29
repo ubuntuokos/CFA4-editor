@@ -21,11 +21,14 @@
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
+pub mod audit;
 pub mod backend;
 pub mod cache;
 pub mod dbtoml;
+pub mod history;
 pub mod listen;
 pub mod mi;
+pub mod mi_asr;
 pub mod mi_engine;
 pub mod mi_indexer;
 pub mod mi_subtitles;
@@ -38,7 +41,10 @@ pub mod plan_annotations;
 pub mod plan_api;
 pub(crate) mod role;
 pub mod setup;
+pub mod story;
+pub mod story_api;
 pub mod tasks;
+pub mod texture_cache;
 
 use std::time::Duration;
 
@@ -89,19 +95,22 @@ pub const LOGIN_ROLE: &str = "cfa4_login";
 /// English error codes (R4). The text is stable; callers match on it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ErrorCode {
-    /// PostgreSQL 18 is not installed, or nothing is listening on the configured socket.
+    /// PostgreSQL 18 or newer is not installed, or nothing is listening on the configured socket.
     #[serde(rename = "DB_SERVER_MISSING")]
     DbServerMissing,
     /// The server was there and is not accepting connections (stopped, refused, timed out).
     #[serde(rename = "DB_SERVER_STOPPED")]
     DbServerStopped,
     /// The socket answered, and peer or password authentication failed.
+    /// PostgreSQL is installed, but only majors older than 18. It was not touched.
+    #[serde(rename = "DB_SERVER_TOO_OLD")]
+    DbServerTooOld,
     #[serde(rename = "DB_AUTH_FAILED")]
     DbAuthFailed,
     /// `db.toml` or a setup argument is not usable.
     #[serde(rename = "DB_CONFIG_INVALID")]
     DbConfigInvalid,
-    /// A `cfa4` cluster exists on a major version other than 18. It was not modified.
+    /// A `cfa4` cluster exists on a major version older than 18. It was not modified.
     #[serde(rename = "DB_CLUSTER_OLD_MAJOR")]
     DbClusterOldMajor,
     /// `cfa4-db-setup` was not run as root (`postinst` or `pkexec`).
@@ -130,6 +139,7 @@ impl ErrorCode {
         match self {
             ErrorCode::DbServerMissing => "DB_SERVER_MISSING",
             ErrorCode::DbServerStopped => "DB_SERVER_STOPPED",
+            ErrorCode::DbServerTooOld => "DB_SERVER_TOO_OLD",
             ErrorCode::DbAuthFailed => "DB_AUTH_FAILED",
             ErrorCode::DbConfigInvalid => "DB_CONFIG_INVALID",
             ErrorCode::DbClusterOldMajor => "DB_CLUSTER_OLD_MAJOR",
@@ -407,6 +417,11 @@ impl Store {
     /// Plan Review in the `plan` schema.
     pub fn plan(&self) -> plan::PlanStore {
         plan::PlanStore::new(self.clone())
+    }
+
+    /// Creative Workflow persistence in the complementary `story` schema.
+    pub fn story(&self) -> story::StoryStore {
+        story::StoryStore::new(self.clone())
     }
 
     /// The Media Intelligence index in the `mi` schema.

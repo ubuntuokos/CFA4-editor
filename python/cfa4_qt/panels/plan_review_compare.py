@@ -9,6 +9,7 @@ from typing import Any
 
 from PySide6.QtGui import QColor, QFont, QTextCharFormat, QTextCursor, QTextDocument
 
+from ..design import content_panels as CP
 from ..i18n import N_, fmt, tr
 
 MAX_SECTIONS = 5000
@@ -36,16 +37,16 @@ def _text(value: Any) -> str:
 def _fmt(kind: str) -> QTextCharFormat:
     f = QTextCharFormat()
     if kind == "added":
-        f.setForeground(QColor(0, 128, 0))
-        f.setBackground(QColor(0, 160, 0, 40))
+        f.setForeground(QColor(*CP.DIFF_ADDED_TEXT))
+        f.setBackground(QColor(*CP.DIFF_ADDED_BG))
     elif kind == "removed":
-        f.setForeground(QColor(176, 0, 0))
-        f.setBackground(QColor(200, 0, 0, 40))
+        f.setForeground(QColor(*CP.DIFF_REMOVED_TEXT))
+        f.setBackground(QColor(*CP.DIFF_REMOVED_BG))
         f.setFontStrikeOut(True)
     elif kind == "head":
         f.setFontWeight(QFont.Weight.Bold)
     elif kind == "dim":
-        f.setForeground(QColor(128, 128, 128))
+        f.setForeground(QColor(*CP.DIFF_DIM_TEXT))
     return f
 
 

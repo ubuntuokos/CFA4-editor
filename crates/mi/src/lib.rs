@@ -9,10 +9,13 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod anchor;
+pub mod asr;
+pub mod bench;
 pub mod error;
 pub mod hash;
 pub mod index;
 pub mod provenance;
+pub mod shots;
 pub mod stages;
 pub mod state;
 
@@ -21,5 +24,6 @@ pub use error::MiError;
 pub use hash::{ContentHash, HashAlg};
 pub use index::{AssetStatus, IndexPriority, MediaIndex, MemoryIndex, SearchHit, TextQuery};
 pub use provenance::Provenance;
+pub use shots::{ShotDetector, shots_stage};
 pub use stages::{FsSource, MediaFacts, MediaSource, MetadataProbe, ReadSeek};
 pub use state::IndexState;

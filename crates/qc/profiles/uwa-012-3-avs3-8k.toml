@@ -1,0 +1,77 @@
+# CFA4 QC profile: UWA parameter check, AVS3 8K broadcast stream (T/UWA 012.3).
+# T/UWA 012.3-2022 section 5.2. The bitrate window (80-120 Mbps), GOP length 8-96 and CBR fluctuation (97-101 %) are not checked here.
+#
+# Not checked here (no CFA4 QC check measures it yet): bitrate and bitrate window, frame rate,
+# GOP length, signal range, file length. Those stay a human review.
+# This profile checks parameters; it does not say a file is certified by anyone.
+# Raise `version` whenever a bound changes: reports record id, version and the file's SHA-256.
+schema = "cfa4-qc-profile/2"
+id = "uwa-012-3-avs3-8k"
+version = 1
+title = "UWA parameter check: AVS3 8K broadcast stream (T/UWA 012.3)"
+description = "AVS3 8K UHD coded video by the parameters of T/UWA 012.3-2022: 7680x4320, 4:2:0, 10 or 12 bit, BT.2020 with HLG or PQ."
+human_review = "mandatory"
+
+[target.video]
+width = { pass = { min = 7680, max = 7680 } }
+height = { pass = { min = 4320, max = 4320 } }
+bit_depth = { pass = { min = 10, max = 12 } }
+chroma = { pass = ["4:2:0"] }
+color = { primaries = ["bt2020"], transfer = ["hlg", "pq"] }
+
+[tolerance]
+decode_errors = 0
+frame_count = 0
+# one frame at 50 Hz is 20 ms
+duration_ms = { pass = 20, accept = 40 }
+unexpected_streams = "warn"
+
+[checks."probe.open"]
+[checks."probe.video"]
+[checks."probe.color"]
+[checks."probe.audio"]
+requirement = "optional"
+[checks."probe.timecode"]
+requirement = "optional"
+[checks."probe.consistency"]
+
+[checks."integrity.frames"]
+
+[checks."audio.silence"]
+requirement = "optional"
+[checks."audio.clipping"]
+requirement = "optional"
+pass = { max = 0.0 }
+[checks."audio.layout"]
+requirement = "optional"
+
+[checks."video.black"]
+requirement = "optional"
+[checks."video.scan"]
+[checks."video.frozen"]
+requirement = "optional"
+[checks."video.flash"]
+requirement = "optional"
+[checks."video.clipBlack"]
+requirement = "optional"
+pass = { max = 1.0 }
+accept = { max = 5.0 }
+[checks."video.clipWhite"]
+requirement = "optional"
+pass = { max = 1.0 }
+accept = { max = 5.0 }
+
+# Second opinion: a second media engine reads the file too (NOT_RUN when the build has none).
+[checks."crosscheck.streams"]
+requirement = "optional"
+[checks."crosscheck.duration"]
+requirement = "optional"
+pass = { min = -20.0, max = 20.0 }
+accept = { min = -40.0, max = 40.0 }
+[checks."crosscheck.frameCount"]
+requirement = "optional"
+pass = { min = 0.0, max = 0.0 }
+[checks."crosscheck.loudness"]
+requirement = "optional"
+pass = { min = -0.1, max = 0.1 }
+accept = { min = -0.5, max = 0.5 }

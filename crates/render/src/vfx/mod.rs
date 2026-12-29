@@ -14,6 +14,8 @@
 pub(crate) mod adaptive_sharpen;
 mod auto;
 mod blur;
+pub mod brown_conrady;
+mod catcher;
 mod color;
 pub(crate) mod color_looks;
 mod denoise;
@@ -45,13 +47,21 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
-pub use temporal::{FaceFinder, StabilizerPath, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path};
+pub use subspace_warp::camera_fallback;
+pub use temporal::{
+    FaceFinder, StabilizerPath, analysis_progress, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path,
+};
 
 /// What an effect may know about the clip beyond its own pixels.
 pub trait FxEnv: Sync {
     /// The clip's layer `dt` timeline seconds from now, with the effects before `upto` applied,
     /// at the current working size. Temporal effects among those are skipped (no recursion).
     fn frame(&self, dt: f64, upto: &EffectInstance) -> Option<Image>;
+    /// Like [`Self::frame`], but the frame at media time `source` (the Paint effect's clone from a
+    /// fixed frame). `None` when the environment has no clip to read.
+    fn frame_at_source(&self, _source: Tick, _upto: &EffectInstance) -> Option<Image> {
+        None
+    }
     /// The clip's raw picture `dt` seconds from now at `scale` × its source size (analysis).
     fn source_frame(&self, dt: f64, scale: f32) -> Option<Image>;
     /// Video track `index` (0 = V1) rendered alone at this time, output-sized.
@@ -118,18 +128,20 @@ pub fn is_temporal(id: &str) -> bool {
     )
 }
 
-impl FxEnv for ItemEnv<'_> {
-    fn frame(&self, dt: f64, upto: &EffectInstance) -> Option<Image> {
-        let t2 = self.t + Tick::from_seconds_f64(dt);
-        let base = crate::base_layer(self.project, self.seq, self.item, t2, self.opts, self.sources, self.want)?;
+impl ItemEnv<'_> {
+    /// `item`'s layer at sequence time `t2` with the effects before `upto` applied (`upto` is one
+    /// of this clip's effects), at the current working size.
+    fn layer_before(&self, item: &cfa4_project::TrackItem, t2: Tick, upto: &EffectInstance) -> Option<Image> {
+        let base = crate::base_layer(self.project, self.seq, item, t2, self.opts, self.sources, self.want)?;
         let mut img = resize(base, self.layer_size.0, self.layer_size.1);
-        let src = crate::source_size(self.project, self.item.item).unwrap_or((1, 1));
+        let src = crate::source_size(self.project, item.item).unwrap_or((1, 1));
         let cx = FxCtx {
-            t: self.item.effect_time_at(t2),
-            px_scale: img.w as f32 / src.0.max(1) as f32,
-            seconds: (t2 - self.item.start).seconds(),
+            t: item.effect_time_at(t2),
+            px_scale: (img.w as f32 / src.0.max(1) as f32).min(crate::MAX_EFFECT_PX_SCALE),
+            mask_scale: img.w as f32 / src.0.max(1) as f32,
+            seconds: (t2 - item.start).seconds(),
             timecode: self.tc,
-            clip_name: &self.item.name,
+            clip_name: &item.name,
             project: Some(self.project),
             env: None,
             frame_rate: self.seq.settings.frame_rate.as_f64(),
@@ -144,6 +156,19 @@ impl FxEnv for ItemEnv<'_> {
             }
         }
         Some(img)
+    }
+}
+
+impl FxEnv for ItemEnv<'_> {
+    fn frame(&self, dt: f64, upto: &EffectInstance) -> Option<Image> {
+        self.layer_before(self.item, self.t + Tick::from_seconds_f64(dt), upto)
+    }
+    fn frame_at_source(&self, source: Tick, upto: &EffectInstance) -> Option<Image> {
+        // the same clip held on that frame, with its effects evaluated there too
+        let mut held = self.item.clone();
+        held.frame_hold = Some(source);
+        held.hold_filters = true;
+        self.layer_before(&held, self.t, upto)
     }
     fn source_frame(&self, dt: f64, scale: f32) -> Option<Image> {
         let t2 = self.t + Tick::from_seconds_f64(dt);
@@ -212,7 +237,7 @@ impl FxEnv for ItemEnv<'_> {
             match &self.project.item(id)?.kind {
                 cfa4_project::ItemKind::Media(m) => {
                     let ident = m.identity?;
-                    for v in [ident.size, ident.fingerprint, m.proxy.is_some() as u64] {
+                    for v in [ident.size, ident.fingerprint, m.current_proxy().is_some() as u64] {
                         h = mix(h, v);
                     }
                     // frame-rate and other overrides change which frames the analysis sees
@@ -530,6 +555,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "channel_blur" => blur::channel_blur(img, e, cx),
         "background_blur" => blur::background(img, e, cx),
         "background_replace" => blur::background_replace(img, e, cx),
+        "light_wrap" => blur::light_wrap(img, e, cx),
         "compound_blur" => blur::compound(img, e, cx),
         "focus_blur" => blur::focus(img, e, cx),
         "rack_focus" => blur::rack_focus(img, e, cx),
@@ -555,6 +581,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "rounded_crop" => distort::rounded_crop(img, e, cx),
         "mosaic" | "mosaic_legacy" => distort::mosaic(img, e, cx),
         "pixelate" => pixelate::pixelate(img, e, cx),
+        "catcher" => catcher::catcher(img, e, cx),
         "twirl_legacy" => alias(img, "twirl"),
         // Lights & Glows
         "echo_glow" => lights::echo_glow(img, e, cx),
@@ -583,6 +610,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "ellipse" => stylize::ellipse(img, e, cx),
         "paint_bucket" => stylize::paint_bucket(img, e, cx),
         "write_on" => stylize::write_on(img, e, cx),
+        "paint" => crate::paint::apply(img, e, cx),
         "pixel_sort" => stylize::pixel_sort(img, e, cx),
         // Glitch (CFA4's own folder)
         "datamosh_bloom" => mosh::datamosh_bloom(img, e, cx),

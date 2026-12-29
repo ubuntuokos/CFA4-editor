@@ -1,0 +1,10 @@
+# Required interface strings of CFA4-SG-U2 (CLF profile check, lut.checkProfile and the Lumetri CLF profile button).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+CLF profile…
+Check CLF profile
+Check a CLF file against the SMPTE ST 2136-10 broadcast profiles
+Broadcast profile
+The profile the file declares
+{path}: conforms to {profile}
+{path}: does not conform to {profile}
+{path}: names no broadcast profile and does not conform

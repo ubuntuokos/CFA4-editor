@@ -41,4 +41,4 @@ What is left, and what each item waits for:
 - **AC-01…AC-22 mapping**: the detailed acceptance list is not in the repo; the mapping to tests is added when it
   is supplied (AC-14, AC-19, AC-22 first).
 - **Rules beyond the first set**, added one at a time in OBSERVE mode.
-- **F9 onwards** wait by plan (H-15): no AI layer, Event Fabric or PG driver decision (S-7) in the code yet.
+- **F9 onwards** wait by plan (H-15): no AI layer or Event Fabric in the code yet; the PG driver is decided (`tokio-postgres`, FINAL-PLAN ch. 20 X-3); entry also needs AGENTIC-E1/E2 (`project_uuid`) and E5.

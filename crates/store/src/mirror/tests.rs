@@ -1,9 +1,10 @@
 use std::time::Duration;
 
-use cfa4_tasks::{MissedStart, NewTask, Priority, Queue, QueueConfig, Request, StartMode, Task, TaskJournal};
+use cfa4_tasks::{MissedStart, NewTask, Note, Priority, Queue, QueueConfig, Request, StartMode, Task, TaskHistory, TaskJournal};
 use serde_json::json;
 
 use super::*;
+use crate::history::StoreHistory;
 use crate::testdb::{count, setup};
 
 fn task(id: &str) -> Task {
@@ -72,10 +73,10 @@ async fn the_engines_changes_reach_the_database_through_the_writer_thread() {
     let (session, dropped) = tokio::task::spawn_blocking(move || {
         let mut mirror = SessionMirror::start(config, Duration::from_secs(20)).expect("start");
         let mut t = task("m-1");
-        mirror.record(&t);
+        mirror.record(&t, Note::default());
         t.version = 4;
-        mirror.record(&t);
-        mirror.record(&task("m-2"));
+        mirror.record(&t, Note { label: Some("Proxy"), error: Some("disk full") });
+        mirror.record(&task("m-2"), Note::default());
         let out = (mirror.session().to_owned(), mirror.dropped());
         drop(mirror); // writes what is left
         out
@@ -93,4 +94,46 @@ fn without_a_server_there_is_no_mirror_and_it_says_so_quickly() {
     let t = std::time::Instant::now();
     assert!(SessionMirror::start(config, Duration::from_secs(10)).is_err());
     assert!(t.elapsed() < Duration::from_secs(5));
+}
+
+/// T2: run, stop, restart: the ended task and the one that died with its process are both there,
+/// and an unreadable record is left out with a count.
+#[tokio::test]
+async fn the_history_survives_the_session_and_skips_what_it_cannot_read() {
+    let Some((_db, store)) = setup().await else { return };
+    let rows = store.session_tasks();
+    let doc = |id: &str, label: &str| json!({ "id": id, "label": label });
+    let ended = ("done".to_owned(), "succeeded".to_owned(), 3, doc("done", "Export"));
+    let open = ("open".to_owned(), "running".to_owned(), 1, doc("open", "Proxy"));
+    let old = row("old", "failed", 1);
+    let corrupt = ("bad".to_owned(), "failed".to_owned(), 1, json!([1, 2]));
+    // a process id that cannot exist: the next start finds the session dead
+    rows.write("4294967295-1", &[ended, open, old, corrupt]).await.expect("write");
+    rows.write("1-1", &[row("live", "running", 1)]).await.expect("write");
+    let config = store.config.clone();
+    let (all, first, rest) = tokio::task::spawn_blocking(move || {
+        drop(SessionMirror::start(config.clone(), Duration::from_secs(20)).expect("the restart"));
+        let history = StoreHistory::start(config, Duration::from_secs(20)).expect("start");
+        let all = history.history(500, None).expect("all");
+        let first = history.history(2, None).expect("first page");
+        let rest = history.history(500, first.next.as_ref()).expect("rest");
+        (all, first, rest)
+    })
+    .await
+    .expect("thread");
+    let got: std::collections::BTreeMap<_, _> = all.entries.iter().map(|e| (e.id.as_str(), (e.state.as_str(), e.name.as_deref()))).collect();
+    assert_eq!(got.get("done"), Some(&("succeeded", Some("Export"))));
+    assert_eq!(got.get("open"), Some(&("interrupted", Some("Proxy"))));
+    assert_eq!(got.get("old"), Some(&("failed", None)));
+    assert_eq!(got.len(), 3, "the running task of a live session is not history: {got:?}");
+    assert_eq!((all.skipped, all.next), (1, None));
+    let paged: Vec<_> = first.entries.iter().chain(&rest.entries).collect();
+    assert_eq!(paged.len(), 3);
+    assert_eq!(first.skipped + rest.skipped, 1);
+}
+
+#[test]
+fn without_a_server_there_is_no_history() {
+    let config = StoreConfig { host: "/nonexistent/cfa4-socket".into(), connect_timeout_ms: 200, ..StoreConfig::default() };
+    assert!(StoreHistory::start(config, Duration::from_secs(10)).is_err());
 }

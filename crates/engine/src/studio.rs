@@ -30,6 +30,12 @@
 //! their sound and reports a level: `live.studio.source.status`). Media and live graphics are moving pictures: the front end
 //! feeds their frames to the host ([`LayerPicture::Feed`]). A transform is `{x, y, scaleX, scaleY, rotation,
 //! crop: [l, t, r, b]}`; any field may be left out (it keeps its value).
+//!
+//! The mixer strip of a sound source (S3), on `source.add` and `source.set` of an `audioInput` or
+//! `audioOutput` source: `volumeDb` (-100 to 20, default 0), `muted` (default false) and
+//! `syncOffsetMs` (-950 to 20000, default 0: delays the sound against the picture). The source's
+//! JSON carries them as `mix`. A hidden source is off; a muted one is captured and metered but not
+//! heard.
 
 use std::sync::Arc;
 
@@ -61,8 +67,40 @@ fn source_json(src: &StudioSource) -> Value {
     let mut v = serde_json::to_value(src).unwrap_or_else(|_| json!({}));
     if let Some(o) = v.as_object_mut() {
         o.insert("type".into(), json!(src.kind.type_name()));
+        if src.kind.is_audio() {
+            // a mixer strip always shows its three values, even when they are the defaults
+            o.insert("mix".into(), serde_json::to_value(src.mix).unwrap_or(Value::Null));
+        }
     }
     v
+}
+
+/// Applies `p.volumeDb`, `p.muted` and `p.syncOffsetMs` (the mixer strip of a sound source, S3) to
+/// `mix`. Only a sound source has a strip: for any other source the fields are an error.
+fn apply_mix(cmd: &str, audio: bool, mix: &mut model::AudioMix, p: &Value) -> Result<()> {
+    let given = ["volumeDb", "muted", "syncOffsetMs"].iter().any(|k| p.get(*k).is_some_and(|v| !v.is_null()));
+    if !given {
+        return Ok(());
+    }
+    if !audio {
+        return Err(bad(cmd, "`volumeDb`, `muted` and `syncOffsetMs` belong to audioInput and audioOutput sources"));
+    }
+    if let Some(v) = p.get("volumeDb").filter(|v| !v.is_null()) {
+        let db = v.as_f64().filter(|x| x.is_finite() && (f64::from(model::MIN_VOLUME_DB)..=f64::from(model::MAX_VOLUME_DB)).contains(x));
+        // f32 precision is plenty for a fader
+        mix.volume_db = db.ok_or_else(|| bad(cmd, format!("`volumeDb` must be {} to {} dB", model::MIN_VOLUME_DB, model::MAX_VOLUME_DB)))? as f32;
+    }
+    if let Some(v) = p.get("muted").filter(|v| !v.is_null()) {
+        mix.muted = v.as_bool().ok_or_else(|| bad(cmd, "`muted` must be true or false"))?;
+    }
+    if let Some(v) = p.get("syncOffsetMs").filter(|v| !v.is_null()) {
+        mix.sync_offset_ms = v
+            .as_i64()
+            .and_then(|n| i32::try_from(n).ok())
+            .filter(|n| (model::MIN_SYNC_MS..=model::MAX_SYNC_MS).contains(n))
+            .ok_or_else(|| bad(cmd, format!("`syncOffsetMs` must be a whole number from {} to {} ms", model::MIN_SYNC_MS, model::MAX_SYNC_MS)))?;
+    }
+    Ok(())
 }
 
 /// A colour: `"#RRGGBB"`, `"#RRGGBBAA"` or `[r, g, b]` / `[r, g, b, a]` (0–255).
@@ -401,6 +439,8 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
     apply_kind(CMD, &mut kind, p)?;
     let mut transform = SourceTransform::default();
     apply_transform(CMD, &mut transform, p)?;
+    let mut mix = model::AudioMix::default();
+    apply_mix(CMD, kind.is_audio(), &mut mix, p)?;
     let visible = p.get("visible").and_then(Value::as_bool).unwrap_or(true);
     let name = name_p(CMD, p)?.filter(|n| !n.is_empty()).unwrap_or_else(|| match &kind {
         SourceKind::Color { .. } => "Color".into(),
@@ -419,7 +459,7 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
     let id = s.edit("Add Studio Source", |pr, _| {
         let id = pr.alloc_id();
         if let Some(sc) = pr.studio.scene_mut(scene) {
-            sc.sources.push(StudioSource { id, name, kind, transform, visible });
+            sc.sources.push(StudioSource { id, name, kind, transform, visible, mix });
         }
         Ok(id)
     })?;
@@ -448,6 +488,7 @@ fn source_set(s: &mut Session, p: &Value) -> Result<Value> {
     }
     apply_kind(CMD, &mut new.kind, p)?;
     apply_transform(CMD, &mut new.transform, p)?;
+    apply_mix(CMD, new.kind.is_audio(), &mut new.mix, p)?;
     let changed = new != old;
     if changed {
         let body = |pr: &mut cfa4_project::Project, _: &mut crate::EditorState| {
@@ -537,14 +578,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c(
             "live.studio.source.add",
             "Add Studio Source",
-            r##"{"scene":id?,"type":"color"|"image"|"text"|"media"|"liveGraphics"|"audioInput"|"audioOutput","name":string?,"color":"#RRGGBB[AA]"|[r,g,b,a]?,"width":px?,"height":px?,"path":file?,"device":id?,"fps":n?,"text":string?,"font":family?,"size":px?,"transform":{"x","y","scaleX","scaleY","rotation","crop":[l,t,r,b]}?,"visible":bool?}"##,
+            r##"{"scene":id?,"type":"color"|"image"|"text"|"media"|"liveGraphics"|"audioInput"|"audioOutput","name":string?,"color":"#RRGGBB[AA]"|[r,g,b,a]?,"width":px?,"height":px?,"path":file?,"device":id?,"fps":n?,"text":string?,"font":family?,"size":px?,"transform":{"x","y","scaleX","scaleY","rotation","crop":[l,t,r,b]}?,"visible":bool?,"volumeDb":-100..20?,"muted":bool?,"syncOffsetMs":-950..20000?}"##,
             has_scenes,
             source_add,
         ),
         c(
             "live.studio.source.set",
             "Change Studio Source",
-            r#"{"id":source,"name":string?,"visible":bool?,"transform":{…}?,"color"?,"width"?,"height"?,"path"?,"device"?,"fps"?,"text"?,"font"?,"size"?,"merge":key?}"#,
+            r#"{"id":source,"name":string?,"visible":bool?,"transform":{…}?,"volumeDb"?,"muted"?,"syncOffsetMs"?,"color"?,"width"?,"height"?,"path"?,"device"?,"fps"?,"text"?,"font"?,"size"?,"merge":key?}"#,
             has_sources,
             source_set,
         ),
@@ -691,12 +732,14 @@ pub enum AudioDirection {
 }
 
 /// A visible sound source of the current scene (S2b); a hidden one is off.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ProgramAudio {
     pub source: u64,
     pub direction: AudioDirection,
     /// The capture device; empty: the default one.
     pub device: String,
+    /// The mixer strip (S3).
+    pub mix: model::AudioMix,
 }
 
 /// The sound sources of the current scene that are on, in stacking order.
@@ -707,8 +750,8 @@ pub fn program_audio(studio: &LiveStudio) -> Vec<ProgramAudio> {
         .iter()
         .filter(|x| x.visible)
         .filter_map(|x| match &x.kind {
-            SourceKind::AudioInput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Input, device: device.clone() }),
-            SourceKind::AudioOutput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Output, device: device.clone() }),
+            SourceKind::AudioInput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Input, device: device.clone(), mix: x.mix }),
+            SourceKind::AudioOutput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Output, device: device.clone(), mix: x.mix }),
             _ => None,
         })
         .collect()

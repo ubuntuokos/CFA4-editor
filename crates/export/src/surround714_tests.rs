@@ -26,6 +26,7 @@ fn a_714_mix_exports_twelve_wav_channels() {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,

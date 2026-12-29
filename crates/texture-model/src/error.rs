@@ -20,6 +20,7 @@ pub enum ViolationCode {
     MissingFallback,
     UnknownChannel,
     NotFinite,
+    Inconsistent,
 }
 
 impl ViolationCode {
@@ -42,6 +43,7 @@ impl ViolationCode {
             Self::MissingFallback => "missing_fallback",
             Self::UnknownChannel => "unknown_channel",
             Self::NotFinite => "not_finite",
+            Self::Inconsistent => "inconsistent",
         }
     }
 }

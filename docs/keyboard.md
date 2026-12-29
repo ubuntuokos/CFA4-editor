@@ -1,5 +1,7 @@
 # Keyboard parity with Premiere Pro
 
+> **2026-12-24: the egui frontend (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`) was removed.** Mentions of egui, `cfa4-ui-egui`, `cargo xtask bench` / `bench-playback` and the egui UI tests below are historical; the Qt 6 GUI (`python/cfa4_qt/`, [qt-gui.md](qt-gui.md)) is the frontend. See [qt-parity.md](qt-parity.md).
+
 CFA4's **Premiere Pro Compatible** shortcut preset (Edit ▸ Keyboard Shortcuts…) follows
 Premiere's default keyboard, written down in Linux notation: the primary modifier is stored as `Cmd` and is the Ctrl key on Linux (tables below that write `Cmd` mean it; the skipped list shows keys as typed on Linux). The table lives in `crates/engine/src/shortcut_presets.rs`:
 `PREMIERE` (application-wide keys and a few panel keys) and `PREMIERE_PANEL` (panel-scoped keys
@@ -62,4 +64,4 @@ Frame has no default key; the Premiere preset moves Shift+E to Export Frame and 
 | Project panel: Delete Selection with Options (Ctrl+Delete) | Needs the "delete instances in sequences" dialog; plain Clear (Backspace) deletes. |
 | Project panel: Next/Previous Column Field, Next/Previous Row Field (Tab, Shift+Tab, Return, Shift+Return) | The list view has no inline-editable metadata cells. |
 | Text panel: Edit Segment (Return) | No inline transcript text editing (corrections go through `transcript.set`). |
-| Text panel: Follow Active Monitor (Shift+C), Show Source Transcript (Shift+Z) | Only sequence transcripts exist; source clips have no transcript view. |
+| Text panel: Follow Active Monitor (Shift+C) | The panel's Source view (Shift+Z) is chosen by hand; it does not follow the active monitor. |
