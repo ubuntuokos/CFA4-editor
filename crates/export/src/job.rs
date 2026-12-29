@@ -1085,6 +1085,13 @@ impl Exporter {
             progress.finished.store(true, Ordering::Relaxed);
             progress.set_status(format!("Done in {secs:.1}s"));
         }
+        // an image sequence writes numbered stills, never `settings.path` itself: report its first
+        // still, the name `file.import` and `probe --image-sequence` take for the sequence (#4009)
+        let final_path = if self.settings.format.is_image_sequence() && nframes > 0 && self.settings.encryption.is_none() {
+            crate::image_sequence_path(&self.settings.path, 0, nframes)
+        } else {
+            final_path
+        };
         Ok(Step::Done(Report { path: final_path, frames: nframes, seconds: secs, bytes, render_fps: nframes as f64 / secs.max(1e-6), extra_files }))
     }
 

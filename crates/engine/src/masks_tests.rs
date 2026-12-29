@@ -514,9 +514,17 @@ fn replacing_the_project_drops_pending_tracking_jobs() {
     }
     let project = serde_json::to_string(&*s.project).unwrap().to_lowercase();
     assert!(!project.contains("mask"), "stale mask data in new project");
-    let jobs = s.execute("jobs.list", json!({})).unwrap();
-    let j = jobs.as_array().unwrap().iter().find(|j| j["id"] == job).unwrap().clone();
-    assert!(j["cancelled"] == true || j["finished"] == true, "{j}");
+    // the cancelled worker stops at its next frame: on a loaded machine that takes a while
+    let t0 = std::time::Instant::now();
+    loop {
+        let jobs = s.execute("jobs.list", json!({})).unwrap();
+        let j = jobs.as_array().unwrap().iter().find(|j| j["id"] == job).unwrap().clone();
+        if j["cancelled"] == true || j["finished"] == true {
+            break;
+        }
+        assert!(t0.elapsed() < std::time::Duration::from_secs(60), "{j}");
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
 }
 
 #[test]
