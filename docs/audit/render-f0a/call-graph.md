@@ -192,7 +192,7 @@ graph LR
 | `cfa4-cli/studio_feeds.rs` | `cfa4-media` | `FrameRequest`, `MediaSource` |
 | `cfa4-cli/studio_feeds.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-export` | `ExportSettings`, `Format`, `OutputSink`, `export` |
-| `cfa4-engine/aaf_omf.rs` | `cfa4-project` | `ClipId` |
+| `cfa4-engine/aaf_omf.rs` | `cfa4-project` | `BinId`, `ClipId` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/adm_swap.rs` | `cfa4-media` | `adm` |
 | `cfa4-engine/as02_import.rs` | `cfa4-project` | `BinId` |
@@ -319,7 +319,7 @@ graph LR
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/hte.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/ingest.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/interchange.rs` | `cfa4-project` | `ItemId`, `ProjectItem` |
+| `cfa4-engine/interchange.rs` | `cfa4-project` | `BinId`, `ProjectItem` |
 | `cfa4-engine/keyboard.rs` | `cfa4-export` | `still` |
 | `cfa4-engine/keyboard.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/keyboard.rs` | `cfa4-media` | `pending` |
@@ -328,7 +328,7 @@ graph LR
 | `cfa4-engine/keyboard.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-engine/keyframe_clip.rs` | `cfa4-project` | `ClipId`, `find_effect` |
 | `cfa4-engine/keyframe_clip.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/keyframe_move.rs` | `cfa4-project` | `ClipId` |
+| `cfa4-engine/keyframe_move.rs` | `cfa4-project` | `ClipId`, `Interpolation` |
 | `cfa4-engine/keyframe_move.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/layer_ids.rs` | `cfa4-project` | `EffectInstance`, `gtemplate` |
 | `cfa4-engine/legibility.rs` | `cfa4-project` | `ItemKind`, `graphic`, `validate_frame_size` |

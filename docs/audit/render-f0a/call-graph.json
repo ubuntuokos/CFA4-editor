@@ -10176,6 +10176,11 @@
   },
   {
    "from": "cfa4-engine/aaf_omf.rs",
+   "item": "BinId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/aaf_omf.rs",
    "item": "ClipId",
    "to": "cfa4-project"
   },
@@ -12121,7 +12126,7 @@
   },
   {
    "from": "cfa4-engine/interchange.rs",
-   "item": "ItemId",
+   "item": "BinId",
    "to": "cfa4-project"
   },
   {
@@ -12222,6 +12227,11 @@
   {
    "from": "cfa4-engine/keyframe_move.rs",
    "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/keyframe_move.rs",
+   "item": "Interpolation",
    "to": "cfa4-project"
   },
   {
