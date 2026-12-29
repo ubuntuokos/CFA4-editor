@@ -142,7 +142,7 @@ pub fn connectable(spec: &LayerSpec) -> bool {
     match &spec.content {
         LayerContent::Shape(s) => s.shape != SHAPE_LINE,
         LayerContent::Text(_) | LayerContent::Media(_) => true,
-        LayerContent::Group(_) | LayerContent::Camera(_) => false,
+        LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => false,
     }
 }
 

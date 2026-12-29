@@ -545,6 +545,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 LayerContent::Media(_) => ("media", None),
                 LayerContent::Group(_) => ("group", None),
                 LayerContent::Camera(_) => ("camera", None),
+                LayerContent::Ink(_) => ("ink", None),
             };
             // point text has no box; paragraph text wraps in one and hides what does not fit
             let (text_type, text_box, overflow) = match &sp.content {
@@ -552,7 +553,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                     (Some("paragraph"), Some([t.box_width, t.box_height]), Some(text_layout(t).overflow))
                 }
                 LayerContent::Text(_) => (Some("point"), None, None),
-                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => (None, None, None),
+                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => (None, None, None),
             };
             Some(json!({
                 "layer": i,
@@ -1475,6 +1476,59 @@ pub fn commands() -> Vec<CommandSpec> {
             },
         ),
         spec(
+            "graphics.addInkStroke",
+            "Add Ink Stroke",
+            &[],
+            None,
+            r##"{"clip":id?,"uid":uid?|"layer":n? (an Ink layer; default: the front-most Ink layer of the graphic, or a new one),"stroke":{"color":"#rrggbb","width":px,"opacity":0..1,"brush":"pen"|"eraser"?,"start":ticks?,"points":[{"x":px,"y":px,"pressure":0..1?,"tilt":[deg,deg]?}]}} (one pen stroke in image coordinates: one command, one undo step; bad points are dropped, a layer holds at most 5000 strokes and a stroke 20000 points; returns the clip, layer, uid and the stroke's id)"##,
+            has_graphic,
+            |s, p| {
+                let clip = target_clip(s, p).ok_or_else(|| bad("graphics.addInkStroke", "no graphic clip"))?;
+                let stroke: cfa4_project::graphic_ink::InkStroke = serde_json::from_value(p.get("stroke").cloned().unwrap_or(Value::Null))
+                    .map_err(|e| bad("graphics.addInkStroke", format!("`stroke` is not a valid stroke: {e}")))?;
+                // refuse a bad stroke before anything is changed
+                stroke.sanitize().map_err(|e| bad("graphics.addInkStroke", e.to_string()))?;
+                let wanted = if p.get("uid").is_some_and(|v| !v.is_null()) || p.get("layer").is_some_and(|v| !v.is_null()) {
+                    let (_, ei) = layer_effect_index(s, clip, p)?;
+                    Some(ei)
+                } else {
+                    None
+                };
+                let (n, id) = s.edit_sequence("Draw Stroke", |q, _, st| {
+                    let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let ei = match wanted {
+                        Some(ei) => {
+                            if it.effects.get(ei).is_none_or(|e| e.effect != graphic::INK_LAYER) {
+                                return Err(bad("graphics.addInkStroke", "the layer is not an Ink layer"));
+                            }
+                            ei
+                        }
+                        None => match it.effects.iter().rposition(|e| e.effect == graphic::INK_LAYER) {
+                            Some(ei) => ei,
+                            None => {
+                                // the first stroke makes the layer, in front, in the same undo step
+                                let mut layer = graphic::new_ink_layer();
+                                let pos = layer_indices(&it.effects).last().map_or(it.effects.len(), |l| l + 1);
+                                layer.layer.get_or_insert_with(Default::default).uid = crate::layer_ids::next_uid(&it.effects);
+                                it.effects.insert(pos, layer);
+                                pos
+                            }
+                        },
+                    };
+                    let e = it.effects.get_mut(ei).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let strokes = &mut e.layer.get_or_insert_with(Default::default).ink;
+                    let id = cfa4_project::graphic_ink::push_stroke(strokes, &stroke).map_err(|e| bad("graphics.addInkStroke", e.to_string()))?;
+                    let n = layer_indices(&it.effects).iter().position(|&x| x == ei).unwrap_or(0);
+                    st.selection = vec![clip];
+                    st.graphic_layers = vec![n];
+                    Ok((n, id))
+                })?;
+                let mut out = created(s, clip, n, None);
+                out["stroke"] = json!(id);
+                Ok(out)
+            },
+        ),
+        spec(
             "graphics.ungroup",
             "Ungroup",
             &[],
@@ -1568,3 +1622,7 @@ pub fn commands() -> Vec<CommandSpec> {
 #[cfg(test)]
 #[path = "graphics_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "graphic_ink_tests.rs"]
+mod ink_tests;
