@@ -7349,3 +7349,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Update	Frissítés
 	Build	Építés
 	Explainer video scenes: {count}	A magyarázóvideó jelenetei: {count}
+	Caption styles	Feliratstílusok
+	Line spacing	Sortávolság
+	Margin	Margó
+	Outline	Körvonal

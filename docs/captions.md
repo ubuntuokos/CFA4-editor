@@ -62,6 +62,9 @@ Details of each format and the SCC encoder are in [`crates/captions/README.md`](
 | `captions.select`, `captions.goTo` | click / number button | `captions`, `add` / `caption` |
 | `captions.setTrack` | caption track header (eye, lock) | `track`, `name`, `format`, `language`, `enabled`, `locked`, `syncLock` |
 | `captions.setStyle` | Text panel style strip | `track`, `size`, `color`, `background`, `backgroundColor`, `outline`, `outlineColor`, `align`, `anchor`, `margin`, `lineSpacing`, `reset` |
+| `captions.addStyle` | Text panel ▸ Captions ▸ Aa (Caption styles) | `track`, `name`, `from` (copy a named style), the style fields of `captions.setStyle` |
+| `captions.setNamedStyle` | the same window | `track`, `name`, `rename` (cues follow), the style fields, `reset` |
+| `captions.deleteStyle` | the same window | `track`, `name` (cues using it fall back to the track style; refused while an edit-locked cue uses it) |
 | `captions.deleteTrack` | | `track` |
 | `captions.import` / `captions.export` | File ▸ Export ▸ Captions… | `path`, `format`, `track`, `dropFrame` |
 | `captions.list` | (query) | `track` — tracks, styles and captions with timecodes (a `track` that names no caption track is an error) |
@@ -83,7 +86,7 @@ also splits captions.
   edited in logical order while the field has focus), and the track style strip (size, colour, box,
   alignment, position). The list keeps the caption under the playhead in view (centred as the
   playhead reaches it, not while a field is being edited). Automation ids: `text.tab.Captions`, `text.captions.add|split|merge|delete|export|search|track`,
-  `text.captions.<id>.in|out|text|goto|row`, `text.captions.style.*`.
+  `text.captions.<id>.in|out|text|goto|row`, `text.captions.style.*`, `text.captions.styles` (the style editor window; its widgets are `text.captions.styles.*`).
 
 ## Captions and cues from a narration
 

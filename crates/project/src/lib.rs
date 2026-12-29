@@ -44,8 +44,8 @@ use serde::{Deserialize, Serialize};
 
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
 pub use caption_model::{
-    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
-    is_valid_language_tag,
+    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, MAX_NAMED_STYLES, NamedStyle, Origin, ReviewState, TimingState, TrackBinding,
+    TranslationState, WordTime, is_valid_language_tag,
 };
 /// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
 /// type lives in one place.
