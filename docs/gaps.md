@@ -414,8 +414,7 @@ distributions are not targets.
 
 ## G19. Speech to text off in release builds
 
-- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball,
-  AppImage, Flatpak) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
+- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
   downloader `cfa4-fetch` next to it. The model is never bundled: the Qt GUI's Transcribe shows the
   default model's size, licence and source and downloads it only after the user ticks the licence
   acceptance; `transcript.downloadModel` refuses without `licenseAccepted: true`.

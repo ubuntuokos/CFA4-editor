@@ -7,6 +7,8 @@ bármikor pótolható, és senki nem hiszi, hogy lefutott.
 
 A gép adatai és a mérési szabályok: [`reference-machine.md`](reference-machine.md).
 
+**Csomagformátumok (tulajdonosi döntés, 2026-12-29):** csak a `.deb` és a `tar.gz` terjesztett; az AppImage és a Flatpak kikerült. Az alábbi sorok AppImage- és Flatpak-részei megszűntek (nem mérendők), a `.deb`- és tarball-részük érvényes.
+
 | Felvéve | Tétel | Mit kell mérni vagy kipróbálni | Parancs / módszer | Helyettesítő eredmény | Miért maradt el | Állapot |
 |---|---|---|---|---|---|---|
 | 2026-12-28 | PG-V3 – a `postgresql` komponens valódi futása (CFA4-DATA-PG-001 2.7 R8.4, 2.8) | PostgreSQL nélküli Ubuntu 26.04 gépen: `system.plan` + `system.apply` (`pkexec`) a terjesztett `postgresql` és `postgresql-<N>-pgvector` telepítése után a `cfa4-db-setup` kétszer fut, a feladatsor él; meglévő ≥ 18 mellett nem telepít semmit; csak < 18 mellett nem nyúl semmihez; a `.deb` `postinst` a `SUDO_USER`-re lefut | `sudo apt install ./cfa4_*.deb`, majd a vezérlőcsatorna `system.plan {component: postgresql}` / `system.apply`, utána `pg_lsclusters` és `cfa4-db-setup` újrafuttatása | hamis gyökéren: 23 teszt a segédprogramban (zárt parancslista, terv, digest, idempotencia); a `apt-cache` és `apt-get` valódi futása nincs | a felhős konténerben nincs `pkexec`/root-apt és nem a referenciagép; függ az AI_modules #597 átvételétől (≥ 18 a `cfa4-db-setup`-ban) | nyitott |
