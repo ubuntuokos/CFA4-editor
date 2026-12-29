@@ -38,6 +38,8 @@ class FakeEngine:
         reply: Any = {}
         if command == "sfx.loadDir":
             reply = {"name": "Mine", "sounds": 2, "rejected": [{"id": "bad", "reason": "the file is missing"}]}
+        elif command == "pack.extract":
+            reply = {"files": ["a.wav", "a.json"]}
         elif command == "sfx.search":
             q = str(params.get("query", "")).lower()
             rows = [s for s in SOUNDS if q in str(s["name"]).lower() or q in str(s["id"])]
@@ -124,3 +126,29 @@ def test_the_folder_is_remembered_and_loaded_on_first_show(app: Any) -> None:
     p.watch(True)
     assert len(e.calls) == n, "loaded once"
     s.remove(sp.SETTINGS_KEY)
+
+
+def test_a_pack_is_unpacked_into_the_sound_folder_and_it_reloads(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.pick_archive = lambda _t, _s: "/downloads/boom-pack.zip"
+    # no folder open: the person picks one first; cancelling does nothing
+    p.pick_folder = lambda _t, _s: ""
+    p.import_pack()
+    assert not any(c == "pack.extract" for c, _ in e.calls)
+    p.pick_folder = lambda _t, _s: "/sounds"
+    p.import_pack()
+    assert e.last("pack.extract") == {"archive": "/downloads/boom-pack.zip", "dest": "/sounds/boom-pack"}
+    names = [c for c, _ in e.calls]
+    assert names[names.index("pack.extract") + 1] == "sfx.loadDir", names
+    assert "2 files unpacked into /sounds/boom-pack." in p.note.text()
+    # an engine refusal is shown, nothing reloads
+    e.fail["pack.extract"] = "PACK_PATH: bad name"
+    n = len(e.calls)
+    p.import_pack()
+    assert "PACK_PATH" in p.note.text() and [c for c, _ in e.calls[n:]] == ["pack.extract"]
+    # cancelling the archive dialog does nothing
+    p.pick_archive = lambda _t, _s: ""
+    n = len(e.calls)
+    p.import_pack()
+    assert len(e.calls) == n

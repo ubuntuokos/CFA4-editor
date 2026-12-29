@@ -17,6 +17,7 @@ Automation ids: ``sfx.folder``, ``sfx.open``, ``sfx.search``, ``sfx.list`` (rows
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from typing import Any
 
@@ -69,6 +70,8 @@ class SfxPanel(QWidget):
         self._autoloaded = False
         # a file dialog tests replace: (title, start) -> folder or ""
         self.pick_folder: Callable[[str, str], str] = lambda title, start: QFileDialog.getExistingDirectory(self, title, start)
+        # a file dialog tests replace: (title, start) -> a .zip file or ""
+        self.pick_archive: Callable[[str, str], str] = lambda title, start: QFileDialog.getOpenFileName(self, title, start, "Zip (*.zip)")[0]
 
         root = QVBoxLayout(self)
         root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
@@ -81,6 +84,10 @@ class SfxPanel(QWidget):
         self.open_button.setObjectName("sfx.open")
         self.open_button.clicked.connect(self.choose_folder)
         top.addWidget(self.open_button)
+        self.import_button = QPushButton(tr("Import pack…"), self)
+        self.import_button.setObjectName("sfx.importPack")
+        self.import_button.clicked.connect(self.import_pack)
+        top.addWidget(self.import_button)
         root.addLayout(top)
         self.search = QLineEdit(self)
         self.search.setObjectName("sfx.search")
@@ -138,6 +145,33 @@ class SfxPanel(QWidget):
         path = self.pick_folder(tr("Open folder…"), self.folder)
         if path:
             self.load_folder(path)
+
+    def import_pack(self) -> None:
+        """Unpacks a zip of sounds into a new subfolder of the open sound folder (``pack.extract``), then reloads.
+
+        With no folder open the person first picks the folder the pack is unpacked into."""
+        if not self._ready():
+            self._say(tr("The engine is not running."))
+            return
+        library = self.folder or self.pick_folder(tr("Open folder…"), "")
+        if not library:
+            return
+        archive = self.pick_archive(tr("Import pack…"), library)
+        if not archive:
+            return
+        stem = os.path.splitext(os.path.basename(archive))[0] or "pack"
+        dest = os.path.join(library, stem)
+        n = 2
+        while os.path.exists(dest):  # never into an existing folder: the engine refuses it
+            dest = os.path.join(library, f"{stem}-{n}")
+            n += 1
+
+        def unpacked(result: Any, _b: Any = None) -> None:
+            count = len(_list(result.get("files"))) if isinstance(result, dict) else 0
+            self.load_folder(library)
+            self._say(fmt("{n} files unpacked into {dest}.", n=count, dest=dest))
+
+        self.engine.execute("pack.extract", {"archive": archive, "dest": dest}, on_reply=unpacked, on_error=lambda m: self._say(str(m)))
 
     def load_folder(self, path: str) -> None:
         if not self._ready():
