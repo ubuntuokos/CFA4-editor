@@ -133,6 +133,8 @@ link), so `Cargo.lock` keeps one `cfa4-audit`. No Cargo Git source remains in th
 ## F1-02/4: cfa4-spatial-model local source (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2)
 
 The same script copies the spatial data contract `cfa4-spatial-model` from its own pinned
-CFA4-AI_modules commit (`REVS` in the script), so it can move without touching the AI job crates.
+CFA4-AI_modules commit (`49b167b2e2827cad619d144187153e35f5a2d038`, `REVS` in the script), so it can
+move without touching the AI job crates. Its `SOURCE_MANIFEST.json` also carries the SHA-256 of
+every copied file; the F1-02 audit verifies both the Git blob IDs and the SHA-256 list.
 `cfa4-time` and `cfa4-geom` stay the editor's own crates. `crates/engine/src/spatial.rs` turns the
 project's object tracks into this contract and back.
