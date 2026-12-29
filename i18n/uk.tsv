@@ -7016,6 +7016,11 @@
 	Check error	Помилка перевірки
 	The report was saved.	Звіт збережено.
 	Bank {bank} of {banks}	Банк {bank} з {banks}
+	OSC remote control	Дистанційне керування OSC
+	Allow other computers	Дозволити інші комп’ютери
+	Allowed senders (one IP address per line)	Дозволені відправники (одна IP-адреса на рядок)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Інші комп’ютери можуть керувати CFA4 лише з перелічених тут адрес. Залиште вимкненим, якщо не довіряєте своїй мережі.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC на {address}: {messages} повідомлень, {rejected} відхилено, {malformed} пошкоджено
 	This codec cannot go into the chosen container.	Цей кодек не можна помістити у вибраний контейнер.
 	This container is not supported for copying.	Цей контейнер не підтримується для копіювання.
 	This cut point cannot be copied without re-encoding.	Цю точку розрізу не можна скопіювати без перекодування.

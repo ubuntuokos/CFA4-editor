@@ -7035,6 +7035,11 @@ export.summary	Low	niska
 	Check error	Pogreška provjere
 	The report was saved.	Izvješće je spremljeno.
 	Bank {bank} of {banks}	Banka {bank} od {banks}
+	OSC remote control	OSC daljinsko upravljanje
+	Allow other computers	Dopusti druga računala
+	Allowed senders (one IP address per line)	Dopušteni pošiljatelji (jedna IP adresa po retku)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Druga računala mogu upravljati CFA4 samo s adresa navedenih ovdje. Ostavite isključeno ako ne vjerujete svojoj mreži.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} poruka, {rejected} odbijeno, {malformed} oštećeno
 	This codec cannot go into the chosen container.	Ovaj kodek ne može u odabrani spremnik.
 	This container is not supported for copying.	Ovaj spremnik nije podržan za kopiranje.
 	This cut point cannot be copied without re-encoding.	Ova točka rezanja ne može se kopirati bez ponovnog kodiranja.

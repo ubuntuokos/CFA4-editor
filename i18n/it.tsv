@@ -7033,6 +7033,11 @@
 	Check error	Errore di controllo
 	The report was saved.	Il rapporto è stato salvato.
 	Bank {bank} of {banks}	Banco {bank} di {banks}
+	OSC remote control	Controllo remoto OSC
+	Allow other computers	Consenti altri computer
+	Allowed senders (one IP address per line)	Mittenti consentiti (un indirizzo IP per riga)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Altri computer possono controllare CFA4 solo dagli indirizzi elencati qui. Lascialo disattivato se non ti fidi della tua rete.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC su {address}: {messages} messaggi, {rejected} rifiutati, {malformed} danneggiati
 	This codec cannot go into the chosen container.	Questo codec non può andare nel contenitore scelto.
 	This container is not supported for copying.	Questo contenitore non è supportato per la copia.
 	This cut point cannot be copied without re-encoding.	Questo punto di taglio non può essere copiato senza ricodifica.

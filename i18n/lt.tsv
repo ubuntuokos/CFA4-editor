@@ -7036,6 +7036,11 @@ export.summary	Low	žema
 	Check error	Patikros klaida
 	The report was saved.	Ataskaita įrašyta.
 	Bank {bank} of {banks}	Bankas {bank} iš {banks}
+	OSC remote control	OSC nuotolinis valdymas
+	Allow other computers	Leisti kitus kompiuterius
+	Allowed senders (one IP address per line)	Leidžiami siuntėjai (vienas IP adresas eilutėje)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Kiti kompiuteriai gali valdyti CFA4 tik iš čia išvardytų adresų. Palikite išjungtą, jei nepasitikite savo tinklu.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC adresu {address}: {messages} pranešimų, {rejected} atmesta, {malformed} sugadinta
 	This codec cannot go into the chosen container.	Šio kodeko negalima įdėti į pasirinktą konteinerį.
 	This container is not supported for copying.	Šis konteineris kopijuojant nepalaikomas.
 	This cut point cannot be copied without re-encoding.	Šio kirpimo taško negalima nukopijuoti be perkodavimo.

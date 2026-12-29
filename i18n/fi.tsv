@@ -7035,6 +7035,11 @@ export.summary	Low	matala
 	Check error	Tarkistusvirhe
 	The report was saved.	Raportti tallennettiin.
 	Bank {bank} of {banks}	Pankki {bank} / {banks}
+	OSC remote control	OSC-kauko-ohjaus
+	Allow other computers	Salli muut tietokoneet
+	Allowed senders (one IP address per line)	Sallitut lähettäjät (yksi IP-osoite riviä kohti)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Muut tietokoneet voivat ohjata CFA4:ää vain tässä luetelluista osoitteista. Jätä pois päältä, ellet luota verkkoosi.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC osoitteessa {address}: {messages} viestiä, {rejected} hylätty, {malformed} vioittunut
 	This codec cannot go into the chosen container.	Tätä koodekkia ei voi laittaa valittuun säilöön.
 	This container is not supported for copying.	Tätä säiliötä ei tueta kopioinnissa.
 	This cut point cannot be copied without re-encoding.	Tätä leikkauskohtaa ei voi kopioida ilman uudelleenkoodausta.

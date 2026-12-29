@@ -7033,6 +7033,11 @@ export.summary	Low	thấp
 	Check error	Lỗi kiểm tra
 	The report was saved.	Đã lưu báo cáo.
 	Bank {bank} of {banks}	Ngân hàng {bank} / {banks}
+	OSC remote control	Điều khiển từ xa OSC
+	Allow other computers	Cho phép máy tính khác
+	Allowed senders (one IP address per line)	Người gửi được phép (mỗi dòng một địa chỉ IP)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Máy tính khác chỉ có thể điều khiển CFA4 từ các địa chỉ liệt kê ở đây. Hãy để tắt nếu bạn không tin tưởng mạng của mình.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC tại {address}: {messages} thông điệp, {rejected} bị từ chối, {malformed} bị hỏng
 	This codec cannot go into the chosen container.	Bộ mã hóa này không thể đưa vào vùng chứa đã chọn.
 	This container is not supported for copying.	Vùng chứa này không được hỗ trợ để sao chép.
 	This cut point cannot be copied without re-encoding.	Điểm cắt này không thể sao chép mà không mã hóa lại.

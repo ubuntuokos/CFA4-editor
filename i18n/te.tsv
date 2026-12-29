@@ -6978,6 +6978,11 @@ export.summary	Low	తక్కువ
 	Check error	తనిఖీ లోపం
 	The report was saved.	నివేదిక సేవ్ చేయబడింది.
 	Bank {bank} of {banks}	బ్యాంక్ {bank} / {banks}
+	OSC remote control	OSC రిమోట్ నియంత్రణ
+	Allow other computers	ఇతర కంప్యూటర్లను అనుమతించు
+	Allowed senders (one IP address per line)	అనుమతించిన పంపినవారు (ప్రతి వరుసకు ఒక IP చిరునామా)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	ఇతర కంప్యూటర్లు ఇక్కడ జాబితా చేసిన చిరునామాల నుండి మాత్రమే CFA4ని నియంత్రించగలవు. మీ నెట్‌వర్క్‌ను నమ్మకపోతే ఆఫ్‌లో ఉంచండి.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address} వద్ద OSC: {messages} సందేశాలు, {rejected} తిరస్కరించబడ్డాయి, {malformed} పాడైనవి
 	This codec cannot go into the chosen container.	ఈ కోడెక్‌ను ఎంచుకున్న కంటైనర్‌లో ఉంచలేము.
 	This container is not supported for copying.	ఈ కంటైనర్ కాపీ చేయడానికి మద్దతు లేదు.
 	This cut point cannot be copied without re-encoding.	ఈ కట్ పాయింట్‌ను మళ్లీ ఎన్‌కోడ్ చేయకుండా కాపీ చేయలేము.

@@ -7042,6 +7042,11 @@
 	Check error	検証エラー
 	The report was saved.	レポートを保存しました。
 	Bank {bank} of {banks}	バンク {bank} / {banks}
+	OSC remote control	OSCリモート制御
+	Allow other computers	他のコンピューターを許可
+	Allowed senders (one IP address per line)	許可する送信元(1行に1つのIPアドレス)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	他のコンピューターは、ここに挙げたアドレスからのみCFA4を操作できます。ネットワークを信頼できない場合はオフのままにしてください。
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address}でOSC動作中:{messages}件のメッセージ、{rejected}件を拒否、{malformed}件が不正
 	This codec cannot go into the chosen container.	このコーデックは選択したコンテナに入れられません。
 	This container is not supported for copying.	このコンテナはコピーに対応していません。
 	This cut point cannot be copied without re-encoding.	このカット点は再エンコードなしではコピーできません。

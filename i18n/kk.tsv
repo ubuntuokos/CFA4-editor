@@ -7035,6 +7035,11 @@ export.summary	Low	төмен
 	Check error	Тексеру қатесі
 	The report was saved.	Есеп сақталды.
 	Bank {bank} of {banks}	Банк {bank} / {banks}
+	OSC remote control	OSC қашықтан басқару
+	Allow other computers	Басқа компьютерлерге рұқсат беру
+	Allowed senders (one IP address per line)	Рұқсат етілген жіберушілер (әр жолға бір IP мекенжайы)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Басқа компьютерлер CFA4-ті тек осы жерде көрсетілген мекенжайлардан басқара алады. Желіге сенбесеңіз, өшірулі қалдырыңыз.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC {address} мекенжайында: {messages} хабар, {rejected} қабылданбады, {malformed} бүлінген
 	This codec cannot go into the chosen container.	Бұл кодекті таңдалған контейнерге салу мүмкін емес.
 	This container is not supported for copying.	Бұл контейнер көшіру үшін қолдау таппайды.
 	This cut point cannot be copied without re-encoding.	Бұл қию нүктесін қайта кодтаусыз көшіру мүмкін емес.

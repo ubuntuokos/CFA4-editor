@@ -7013,6 +7013,11 @@
 	Check error	检查错误
 	The report was saved.	报告已保存。
 	Bank {bank} of {banks}	第 {bank} 组，共 {banks} 组
+	OSC remote control	OSC 远程控制
+	Allow other computers	允许其他计算机
+	Allowed senders (one IP address per line)	允许的发送方(每行一个 IP 地址)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	其他计算机只能从此处列出的地址控制 CFA4。如果不信任你的网络,请保持关闭。
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address} 上的 OSC:{messages} 条消息,{rejected} 条被拒绝,{malformed} 条已损坏
 	This codec cannot go into the chosen container.	此编解码器无法放入所选容器。
 	This container is not supported for copying.	此容器不支持复制。
 	This cut point cannot be copied without re-encoding.	此剪辑点无法在不重新编码的情况下复制。

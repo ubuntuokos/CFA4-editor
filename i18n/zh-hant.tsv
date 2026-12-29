@@ -7032,6 +7032,11 @@ export.summary	Low	低
 	Check error	檢查錯誤
 	The report was saved.	報告已儲存。
 	Bank {bank} of {banks}	第 {bank} 組，共 {banks} 組
+	OSC remote control	OSC 遠端控制
+	Allow other computers	允許其他電腦
+	Allowed senders (one IP address per line)	允許的傳送方(每行一個 IP 位址)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	其他電腦只能從此處列出的位址控制 CFA4。如果不信任你的網路,請保持關閉。
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address} 上的 OSC:{messages} 則訊息,{rejected} 則被拒絕,{malformed} 則已損毀
 	This codec cannot go into the chosen container.	此編解碼器無法放入所選容器。
 	This container is not supported for copying.	此容器不支援複製。
 	This cut point cannot be copied without re-encoding.	此剪輯點無法在不重新編碼的情況下複製。

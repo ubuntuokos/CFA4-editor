@@ -7034,6 +7034,11 @@ export.summary	Low	düşük
 	Check error	Denetim hatası
 	The report was saved.	Rapor kaydedildi.
 	Bank {bank} of {banks}	Banka {bank} / {banks}
+	OSC remote control	OSC uzaktan kumanda
+	Allow other computers	Diğer bilgisayarlara izin ver
+	Allowed senders (one IP address per line)	İzin verilen göndericiler (satır başına bir IP adresi)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Diğer bilgisayarlar CFA4’ü yalnızca burada listelenen adreslerden denetleyebilir. Ağınıza güvenmiyorsanız kapalı bırakın.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address} üzerinde OSC: {messages} ileti, {rejected} reddedildi, {malformed} bozuk
 	This codec cannot go into the chosen container.	Bu kodek seçilen kapsayıcıya konamaz.
 	This container is not supported for copying.	Bu kapsayıcı kopyalama için desteklenmiyor.
 	This cut point cannot be copied without re-encoding.	Bu kesim noktası yeniden kodlama olmadan kopyalanamaz.

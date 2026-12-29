@@ -7283,6 +7283,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Check error	Ellenőrzési hiba
 	The report was saved.	A jelentés elmentve.
 	Bank {bank} of {banks}	{bank}. bank, összesen {banks}
+	OSC remote control	OSC távvezérlés
+	Allow other computers	Más számítógépek engedélyezése
+	Allowed senders (one IP address per line)	Engedélyezett feladók (soronként egy IP-cím)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Más számítógépek csak az itt felsorolt címekről vezérelhetik a CFA4-et. Hagyja kikapcsolva, ha nem bízik a hálózatában.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC a(z) {address} címen: {messages} üzenet, {rejected} elutasítva, {malformed} hibás
 	This codec cannot go into the chosen container.	Ez a kodek nem tehető a kiválasztott konténerbe.
 	This container is not supported for copying.	Ez a konténer nem támogatott másoláshoz.
 	This cut point cannot be copied without re-encoding.	Ez a vágási pont újrakódolás nélkül nem másolható.

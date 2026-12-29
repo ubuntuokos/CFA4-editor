@@ -7033,6 +7033,11 @@ export.summary	Low	laag
 	Check error	Controlefout
 	The report was saved.	Het rapport is opgeslagen.
 	Bank {bank} of {banks}	Bank {bank} van {banks}
+	OSC remote control	OSC-afstandsbediening
+	Allow other computers	Andere computers toestaan
+	Allowed senders (one IP address per line)	Toegestane afzenders (één IP-adres per regel)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Andere computers kunnen CFA4 alleen bedienen vanaf de hier genoemde adressen. Laat het uit als u uw netwerk niet vertrouwt.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC op {address}: {messages} berichten, {rejected} geweigerd, {malformed} beschadigd
 	This codec cannot go into the chosen container.	Deze codec kan niet in de gekozen container.
 	This container is not supported for copying.	Deze container wordt niet ondersteund voor kopiëren.
 	This cut point cannot be copied without re-encoding.	Dit knippunt kan niet zonder hercoderen worden gekopieerd.

@@ -7033,6 +7033,11 @@ export.summary	Low	niska
 	Check error	Błąd kontroli
 	The report was saved.	Raport został zapisany.
 	Bank {bank} of {banks}	Bank {bank} z {banks}
+	OSC remote control	Zdalne sterowanie OSC
+	Allow other computers	Zezwalaj innym komputerom
+	Allowed senders (one IP address per line)	Dozwoleni nadawcy (jeden adres IP w wierszu)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Inne komputery mogą sterować CFA4 tylko z wymienionych tu adresów. Zostaw wyłączone, jeśli nie ufasz swojej sieci.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} wiadomości, {rejected} odrzuconych, {malformed} uszkodzonych
 	This codec cannot go into the chosen container.	Ten kodek nie może trafić do wybranego kontenera.
 	This container is not supported for copying.	Ten kontener nie jest obsługiwany przy kopiowaniu.
 	This cut point cannot be copied without re-encoding.	Tego punktu cięcia nie można skopiować bez ponownego kodowania.

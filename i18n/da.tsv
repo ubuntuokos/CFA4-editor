@@ -7035,6 +7035,11 @@ export.summary	Low	lav
 	Check error	Fejl i kontrollen
 	The report was saved.	Rapporten blev gemt.
 	Bank {bank} of {banks}	Bank {bank} af {banks}
+	OSC remote control	OSC-fjernstyring
+	Allow other computers	Tillad andre computere
+	Allowed senders (one IP address per line)	Tilladte afsendere (én IP-adresse pr. linje)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Andre computere kan kun styre CFA4 fra adresserne på listen. Lad den være slået fra, medmindre du stoler på dit netværk.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC på {address}: {messages} beskeder, {rejected} afvist, {malformed} ødelagt
 	This codec cannot go into the chosen container.	Denne codec kan ikke lægges i den valgte container.
 	This container is not supported for copying.	Denne container understøttes ikke til kopiering.
 	This cut point cannot be copied without re-encoding.	Dette klippepunkt kan ikke kopieres uden omkodning.

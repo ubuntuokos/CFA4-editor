@@ -7038,6 +7038,11 @@
 	Check error	Erreur de vérification
 	The report was saved.	Le rapport a été enregistré.
 	Bank {bank} of {banks}	Banque {bank} sur {banks}
+	OSC remote control	Télécommande OSC
+	Allow other computers	Autoriser d’autres ordinateurs
+	Allowed senders (one IP address per line)	Expéditeurs autorisés (une adresse IP par ligne)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	D’autres ordinateurs ne peuvent piloter CFA4 que depuis les adresses listées ici. Laissez désactivé si vous ne faites pas confiance à votre réseau.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC sur {address} : {messages} messages, {rejected} rejetés, {malformed} corrompus
 	This codec cannot go into the chosen container.	Ce codec ne peut pas aller dans le conteneur choisi.
 	This container is not supported for copying.	Ce conteneur n'est pas pris en charge pour la copie.
 	This cut point cannot be copied without re-encoding.	Ce point de coupe ne peut pas être copié sans réencodage.

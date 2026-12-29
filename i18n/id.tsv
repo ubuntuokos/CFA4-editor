@@ -7041,6 +7041,11 @@
 	Check error	Kesalahan pemeriksaan
 	The report was saved.	Laporan telah disimpan.
 	Bank {bank} of {banks}	Bank {bank} dari {banks}
+	OSC remote control	Kendali jarak jauh OSC
+	Allow other computers	Izinkan komputer lain
+	Allowed senders (one IP address per line)	Pengirim yang diizinkan (satu alamat IP per baris)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Komputer lain hanya dapat mengendalikan CFA4 dari alamat yang tercantum di sini. Biarkan nonaktif jika Anda tidak memercayai jaringan Anda.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC di {address}: {messages} pesan, {rejected} ditolak, {malformed} rusak
 	This codec cannot go into the chosen container.	Kodek ini tidak dapat dimasukkan ke wadah yang dipilih.
 	This container is not supported for copying.	Wadah ini tidak didukung untuk penyalinan.
 	This cut point cannot be copied without re-encoding.	Titik potong ini tidak dapat disalin tanpa pengodean ulang.
