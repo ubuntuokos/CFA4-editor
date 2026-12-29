@@ -106,6 +106,27 @@ impl Whisper {
         *self.gpu_encoder.lock().unwrap_or_else(|e| e.into_inner()) = Some(session);
     }
 
+    /// Asks the compute router (ADR 0004) for a GPU route for the encoder and, when it names
+    /// `burn-vulkan`, loads the encoder there. Any other answer, or any failure, leaves the candle
+    /// encoder in place: this never fails a model load.
+    #[cfg(feature = "whisper-burn")]
+    pub fn attach_gpu(&self, dir: &Path) {
+        use cfa4_ai_runtime::{ModelRef, Runtime};
+        let cfg = self.model.lock().unwrap_or_else(|e| e.into_inner()).cfg.clone();
+        let Ok(task) = cfa4_route::Task::new("ai.speech.whisper", cfa4_route::Family::Ai) else { return };
+        let Ok(runtime) = burn_enc::BurnVulkanRuntime::new(cfg) else { return };
+        let Some((_, device)) = cfa4_ai_runtime::gpu_route(&task, runtime.clone()) else { return };
+        let model = ModelRef { model: self.id.clone(), graph: "encoder".into(), files: vec![dir.join("model.safetensors")], needs_memory_mb: 0 };
+        match runtime.load(&model, &device) {
+            Ok(session) => self.use_gpu_encoder(session),
+            Err(e) => {
+                if std::env::var_os("CFA4_SPEECH_TRACE").is_some() {
+                    eprintln!("whisper: GPU encoder not used: {e}");
+                }
+            }
+        }
+    }
+
     /// The device the encoder runs on, for the UI and `perf.stats`.
     #[cfg(feature = "whisper-burn")]
     pub fn encoder_device(&self) -> Option<cfa4_ai_runtime::DeviceInfo> {
