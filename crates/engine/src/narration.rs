@@ -63,7 +63,7 @@ fn has_narration_clip(s: &Session) -> std::result::Result<(), String> {
 }
 
 /// Script and settings from params, on top of `base`.
-fn settings(cmd: &str, p: &Value, base: Option<&Narration>) -> Result<Narration> {
+pub(crate) fn settings(cmd: &str, p: &Value, base: Option<&Narration>) -> Result<Narration> {
     // a setting of the wrong type is an error, never silently replaced by a default
     for key in ["text", "voice", "pitch"] {
         if p.get(key).is_some_and(|v| !v.is_string()) {
@@ -96,7 +96,7 @@ fn settings(cmd: &str, p: &Value, base: Option<&Narration>) -> Result<Narration>
 pub type SynthCache = Arc<Mutex<Vec<(String, Arc<tts::Audio>)>>>;
 const CACHE_ENTRIES: usize = 6;
 
-fn cache_key(n: &Narration) -> String {
+pub(crate) fn cache_key(n: &Narration) -> String {
     format!("{}\u{1f}{}\u{1f}{}\u{1f}{}", n.voice, n.pitch.id(), n.pace.to_bits(), n.text)
 }
 
@@ -113,7 +113,7 @@ fn render(n: &Narration, models_dir: Option<&std::path::Path>) -> std::result::R
     voice.synthesize(&n.text, &tts::Params { semitones: n.pitch.semitones(), pace: n.pace })
 }
 
-fn synthesize(s: &Session, cmd: &str, n: &Narration) -> Result<Arc<tts::Audio>> {
+pub(crate) fn synthesize(s: &Session, cmd: &str, n: &Narration) -> Result<Arc<tts::Audio>> {
     let key = cache_key(n);
     if let Some(a) = s.tts_cache.lock().unwrap_or_else(PoisonError::into_inner).iter().find(|(k, _)| *k == key).map(|(_, a)| a.clone()) {
         return Ok(a);
@@ -129,7 +129,7 @@ fn sequence_rate(s: &Session) -> u32 {
 }
 
 /// TTS mono `f32` at the engine rate, resampled to the sequence rate before the mixer (ADR 0022).
-fn to_sequence_audio(s: &Session, audio: &tts::Audio) -> (Vec<f32>, u32) {
+pub(crate) fn to_sequence_audio(s: &Session, audio: &tts::Audio) -> (Vec<f32>, u32) {
     let to = sequence_rate(s);
     let from = audio.sample_rate.max(1);
     if from == to {

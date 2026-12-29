@@ -36,6 +36,8 @@ mod strict;
 mod validate;
 
 #[cfg(test)]
+mod bench_tests;
+#[cfg(test)]
 mod matroska_tests;
 #[cfg(test)]
 mod mp4_matroska_tests;

@@ -6443,77 +6443,75 @@ export.summary	Low	低
 	Spectrogram	頻譜圖
 	No audio to show	沒有可顯示的音訊
 	Sequence mix	序列混音
-	Create project	Create project
+	Create project	建立專案
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	核准專案
+	Cancel execution	取消執行
+	Kill Switch	緊急停止
+	No creative project yet.	尚無創作專案。
+	Project id	專案 ID
+	Project id and title are required.	必須填寫專案 ID 和標題。
+	Waiting for approval	等待核准
+	Waiting for approval: {ids}	等待核准：{ids}
+	Active step: {id}	目前步驟：{id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · 執行環境 {runtime}
+	Manual	手動
+	Hybrid	混合
+	Proposal	提案
+	No canvas yet.	尚無畫布。
+	New payload	新內容
+	Preview impact	預覽影響
+	Apply to selected object	套用至所選物件
+	Restore version	還原版本
+	Impact preview	影響預覽
+	Impact: {n} objects	影響：{n} 個物件
+	{n} canvas objects	{n} 個畫布物件
+	No skills yet.	尚無技能。
+	Skill id	技能 ID
+	Skill name	技能名稱
+	Import skill	匯入技能
+	Review selected	審查所選
+	Make available	啟用
+	Skill id and name are required.	必須填寫技能 ID 和名稱。
+	{n} skill versions, {blocked} blocked	{n} 個技能版本，{blocked} 個已封鎖
+	Model recommendation	模型推薦
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 不散布模型。每次下載都由你自行啟動。是否接受模型授權只由你決定。沒有模型也能繼續手動剪輯。
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	功能：{function}。硬體：{hardware}。來源：{source}。授權：{license}。
+	Create Creative Project	建立創作專案
+	List Creative Projects	列出創作專案
+	Load Creative Project	載入創作專案
+	Creative Project State	創作專案狀態
+	Change Creative Project State	變更創作專案狀態
+	Approve Creative Project	核准創作專案
+	Creative Project Snapshot	創作專案快照
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	創作工作流程狀態
+	Start Creative Execution	開始創作執行
+	Pause Creative Execution	暫停創作執行
+	Resume Creative Execution	繼續創作執行
+	Cancel Creative Execution	取消創作執行
+	Start Creative Step	開始創作步驟
+	Complete Creative Step	完成創作步驟
+	Creative Kill Switch	創作緊急停止
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	列出創作提案
+	Approve Creative Proposal	核准創作提案
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	審查創作技能
+	Make Creative Skill Available	啟用創作技能
+	Run Creative Skill	執行創作技能
+	List Creative Skills	列出創作技能
+	Creative Canvas State	創作畫布狀態
+	Insert Canvas Object	插入畫布物件
+	Link Canvas Objects	連結畫布物件
+	Preview Canvas Impact	預覽畫布影響
+	Apply Canvas Change	套用畫布變更
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	復原畫布變更
+	Restore Canvas Version	還原畫布版本
+	Recommend Creative Model	推薦創作模型
 	AI	人工智慧
 	Kind	種類
 	Object	物件
@@ -7074,3 +7072,11 @@ export.summary	Low	低
 	Remove the camera profile {name}?	要移除攝影機設定檔 {name} 嗎？
 	Some values were not applied:	部分值未套用：
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。
+	Build Explainer Video	建立解說影片
+	Update Explainer Video	更新解說影片
+	Explainer Build	建立解說影片
+	Explainer Update	更新解說影片
+	Explainer Script	解說影片腳本
+	Update	更新
+	Build	建立
+	Explainer video scenes: {count}	解說影片場景數：{count}

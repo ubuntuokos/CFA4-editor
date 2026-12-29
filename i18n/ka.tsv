@@ -6446,77 +6446,75 @@ export.summary	Low	დაბალი
 	Spectrogram	სპექტროგრამა
 	No audio to show	საჩვენებელი აუდიო არ არის
 	Sequence mix	სეკვენციის მიქსი
-	Create project	Create project
+	Create project	პროექტის შექმნა
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	პროექტის დამტკიცება
+	Cancel execution	შესრულების გაუქმება
+	Kill Switch	საავარიო გაჩერება
+	No creative project yet.	შემოქმედებითი პროექტი ჯერ არ არის.
+	Project id	პროექტის ID
+	Project id and title are required.	საჭიროა პროექტის ID და სათაური.
+	Waiting for approval	ელოდება დამტკიცებას
+	Waiting for approval: {ids}	ელოდება დამტკიცებას: {ids}
+	Active step: {id}	აქტიური ნაბიჯი: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · გაშვების გარემო {runtime}
+	Manual	ხელით
+	Hybrid	ჰიბრიდული
+	Proposal	შეთავაზება
+	No canvas yet.	ტილო ჯერ არ არის.
+	New payload	ახალი შიგთავსი
+	Preview impact	ზეგავლენის გადახედვა
+	Apply to selected object	მონიშნულ ობიექტზე გამოყენება
+	Restore version	ვერსიის აღდგენა
+	Impact preview	ზეგავლენის გადახედვა
+	Impact: {n} objects	ზეგავლენა: {n} ობიექტი
+	{n} canvas objects	ტილოს ობიექტები: {n}
+	No skills yet.	უნარები ჯერ არ არის.
+	Skill id	უნარის ID
+	Skill name	უნარის სახელი
+	Import skill	უნარის იმპორტი
+	Review selected	მონიშნულის განხილვა
+	Make available	ხელმისაწვდომად გახდომა
+	Skill id and name are required.	საჭიროა უნარის ID და სახელი.
+	{n} skill versions, {blocked} blocked	უნარის ვერსიები: {n}, დაბლოკილი: {blocked}
+	Model recommendation	მოდელის რეკომენდაცია
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 მოდელებს არ ავრცელებს. ყოველ ჩამოტვირთვას თავად იწყებთ. მხოლოდ თქვენ წყვეტთ, დაეთანხმოთ თუ არა მოდელის ლიცენზიას. ხელით მონტაჟი მოდელის გარეშეც გრძელდება.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	ფუნქცია: {function}. აპარატურა: {hardware}. წყარო: {source}. ლიცენზია: {license}.
+	Create Creative Project	შემოქმედებითი პროექტის შექმნა
+	List Creative Projects	შემოქმედებითი პროექტების სია
+	Load Creative Project	შემოქმედებითი პროექტის ჩატვირთვა
+	Creative Project State	შემოქმედებითი პროექტის მდგომარეობა
+	Change Creative Project State	შემოქმედებითი პროექტის მდგომარეობის შეცვლა
+	Approve Creative Project	შემოქმედებითი პროექტის დამტკიცება
+	Creative Project Snapshot	შემოქმედებითი პროექტის ანაბეჭდი
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	შემოქმედებითი სამუშაო პროცესის მდგომარეობა
+	Start Creative Execution	შემოქმედებითი შესრულების დაწყება
+	Pause Creative Execution	შემოქმედებითი შესრულების შეჩერება
+	Resume Creative Execution	შემოქმედებითი შესრულების გაგრძელება
+	Cancel Creative Execution	შემოქმედებითი შესრულების გაუქმება
+	Start Creative Step	შემოქმედებითი ნაბიჯის დაწყება
+	Complete Creative Step	შემოქმედებითი ნაბიჯის დასრულება
+	Creative Kill Switch	შემოქმედებითი საავარიო გაჩერება
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	შემოქმედებითი შეთავაზებების სია
+	Approve Creative Proposal	შემოქმედებითი შეთავაზების დამტკიცება
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	შემოქმედებითი უნარის განხილვა
+	Make Creative Skill Available	შემოქმედებითი უნარის ხელმისაწვდომად გახდომა
+	Run Creative Skill	შემოქმედებითი უნარის გაშვება
+	List Creative Skills	შემოქმედებითი უნარების სია
+	Creative Canvas State	შემოქმედებითი ტილოს მდგომარეობა
+	Insert Canvas Object	ტილოზე ობიექტის ჩასმა
+	Link Canvas Objects	ტილოს ობიექტების დაკავშირება
+	Preview Canvas Impact	ტილოზე ზეგავლენის გადახედვა
+	Apply Canvas Change	ტილოს ცვლილების გამოყენება
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	ტილოს ცვლილების დაბრუნება
+	Restore Canvas Version	ტილოს ვერსიის აღდგენა
+	Recommend Creative Model	შემოქმედებითი მოდელის რეკომენდაცია
 	AI	ხელოვნური ინტელექტი
 	Kind	სახეობა
 	Object	ობიექტი
@@ -7078,3 +7076,11 @@ export.summary	Low	დაბალი
 	Remove the camera profile {name}?	წაიშალოს კამერის პროფილი {name}?
 	Some values were not applied:	ზოგიერთი მნიშვნელობა ვერ გამოყენდა:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	სისტემის მიერ ნაჩვენები კამერები და ჩაწერის ბარათები, ასევე მიერთებული კამერის ბარათები. CFA4 აქ არაფერს იწერს.
+	Build Explainer Video	ამხსნელი ვიდეოს შექმნა
+	Update Explainer Video	ამხსნელი ვიდეოს განახლება
+	Explainer Build	ამხსნელი ვიდეოს შექმნა
+	Explainer Update	ამხსნელი ვიდეოს განახლება
+	Explainer Script	ამხსნელი ვიდეოს სცენარი
+	Update	განახლება
+	Build	შექმნა
+	Explainer video scenes: {count}	ამხსნელი ვიდეოს სცენები: {count}

@@ -28,7 +28,9 @@ use cfa4_smart_edit::plan::{ExportExecutionPlan, PLAN_VERSION};
 use cfa4_smart_edit::timestamp::Rational;
 use serde::{Deserialize, Serialize};
 
-use crate::boundary_reencode::{BoundaryEncoding, BoundaryReport, check_mp4_boundary_reencode, execute_mp4_boundary_reencode, verify_mp4_boundary_reencode};
+use crate::boundary_reencode::{
+    BoundaryEncoding, BoundaryReport, check_mp4_boundary_reencode, execute_mp4_boundary_reencode, incompatible, nals, verify_mp4_boundary_reencode,
+};
 use crate::smart_cut::{Mp4CopySource, SmartCutError, brand, io};
 use crate::smart_cut_cross::{mkv_codec, mp4_video_entry};
 use crate::smart_cut_mkv::{MkvAudio, MkvCopySource, plan_mkv_audio};
@@ -61,6 +63,43 @@ struct Bridge {
 fn media_ns(value: i64, tb: Rational) -> Option<i64> {
     let ns = i128::from(value) * i128::from(tb.num) * 1_000_000_000 / i128::from(tb.den.max(1));
     i64::try_from(ns).ok()
+}
+
+/// The sample without the parameter sets (H.264 SPS/PPS, HEVC VPS/SPS/PPS) that are byte-identical
+/// to the sets of the codec configuration: a Matroska remux repeats them in the key pictures, the
+/// decoder reads them from `CodecPrivate` all the same. A set that differs (another content, or a
+/// redefinition of an id) is a change of the stream's parameters and is refused (R2-08d).
+pub(crate) fn strip_redundant_sets(data: &[u8], config: &CodecConfig) -> Result<Vec<u8>, SmartCutError> {
+    let (length_size, hevc, sets): (u8, bool, Vec<&[u8]>) = match config {
+        CodecConfig::Avc(avc) => (avc.length_size, false, avc.sps.iter().chain(&avc.pps).map(Vec::as_slice).collect()),
+        CodecConfig::Hevc(hvcc) => (hvcc.length_size, true, hvcc.arrays.iter().flat_map(|a| a.nalus.iter().map(Vec::as_slice)).collect()),
+        _ => return Ok(data.to_vec()),
+    };
+    let is_set = |nal: &[u8]| match nal.first() {
+        Some(b) if hevc => matches!((b >> 1) & 0x3f, 32..=34),
+        Some(b) => matches!(b & 0x1f, 7 | 8),
+        None => false,
+    };
+    let units = nals(data, length_size)?;
+    if !units.iter().any(|n| is_set(n)) {
+        return Ok(data.to_vec());
+    }
+    let mut out = Vec::with_capacity(data.len());
+    for nal in units {
+        if is_set(nal) {
+            if sets.contains(&nal) {
+                continue;
+            }
+            return Err(incompatible(
+                "the boundary re-encode cannot be spliced with the copied stream: an in-band parameter set differs from the configuration".to_string(),
+            ));
+        }
+        let len = u32::try_from(nal.len()).map_err(|_| incompatible("a NAL unit is too long".to_string()))?;
+        let prefix = len.to_be_bytes();
+        out.extend_from_slice(prefix.get(4 - usize::from(length_size)..).ok_or_else(|| incompatible("bad NAL length size".to_string()))?);
+        out.extend_from_slice(nal);
+    }
+    Ok(out)
 }
 
 fn bridge<S: ByteSource + ?Sized>(plan: &ExportExecutionPlan, index: &StreamIndex, source: &MkvCopySource<'_, S>) -> Result<Bridge, SmartCutError> {
@@ -123,6 +162,10 @@ fn bridge<S: ByteSource + ?Sized>(plan: &ExportExecutionPlan, index: &StreamInde
         let t = w.add_track(cfg).map_err(io)?;
         for d in 0..n {
             let data = source.file.read_sample(source.bytes, source.video.track, d).map_err(io)?;
+            let data = strip_redundant_sets(&data, &source.video.config).map_err(|e| match e {
+                SmartCutError::Incompatible { detail } => SmartCutError::Incompatible { detail: format!("packet {d}: {detail}") },
+                other => other,
+            })?;
             let offset = i32::try_from(pts[d] - base - dts[d]).map_err(|_| SmartCutError::Timestamps { decode_index: d as u64 })?;
             w.write_sample(t, WriteSample { data: &data, duration: durations[d], composition_offset: offset, is_sync: track.samples[d].keyframe })
                 .map_err(io)?;

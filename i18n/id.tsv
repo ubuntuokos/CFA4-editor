@@ -6139,7 +6139,7 @@
 	Size limit	Batas ukuran
 	Size reported	Ukuran yang dilaporkan
 	Terms	Ketentuan
-	Target	Target
+	Target	Sasaran
 	Only project metadata	Hanya metadata proyek
 	File: {path}	Berkas: {path}
 	Metadata (oEmbed)	Metadata (oEmbed)
@@ -6451,77 +6451,75 @@
 	Spectrogram	Spektrogram
 	No audio to show	Tidak ada audio untuk ditampilkan
 	Sequence mix	Campuran sekuens
-	Create project	Create project
+	Create project	Buat proyek
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
+	Approve project	Setujui proyek
+	Cancel execution	Batalkan eksekusi
+	Kill Switch	Penghentian darurat
+	No creative project yet.	Belum ada proyek kreatif.
+	Project id	ID proyek
+	Project id and title are required.	ID dan judul proyek wajib diisi.
+	Waiting for approval	Menunggu persetujuan
+	Waiting for approval: {ids}	Menunggu persetujuan: {ids}
+	Active step: {id}	Langkah aktif: {id}
 	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
 	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Hybrid	Hibrida
+	Proposal	Usulan
+	No canvas yet.	Belum ada kanvas.
+	New payload	Muatan baru
+	Preview impact	Pratinjau dampak
+	Apply to selected object	Terapkan ke objek terpilih
+	Restore version	Pulihkan versi
+	Impact preview	Pratinjau dampak
+	Impact: {n} objects	Dampak: {n} objek
+	{n} canvas objects	{n} objek kanvas
+	No skills yet.	Belum ada keterampilan.
+	Skill id	ID keterampilan
+	Skill name	Nama keterampilan
+	Import skill	Impor keterampilan
+	Review selected	Tinjau yang dipilih
+	Make available	Sediakan
+	Skill id and name are required.	ID dan nama keterampilan wajib diisi.
+	{n} skill versions, {blocked} blocked	{n} versi keterampilan, {blocked} diblokir
+	Model recommendation	Rekomendasi model
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 tidak mendistribusikan model. Setiap unduhan Anda mulai sendiri. Hanya Anda yang memutuskan apakah menerima lisensi model. Penyuntingan manual tetap berjalan tanpa model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Fungsi: {function}. Perangkat keras: {hardware}. Sumber: {source}. Lisensi: {license}.
+	Create Creative Project	Buat proyek kreatif
+	List Creative Projects	Daftar proyek kreatif
+	Load Creative Project	Muat proyek kreatif
+	Creative Project State	Status proyek kreatif
+	Change Creative Project State	Ubah status proyek kreatif
+	Approve Creative Project	Setujui proyek kreatif
+	Creative Project Snapshot	Cuplikan proyek kreatif
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Status alur kerja kreatif
+	Start Creative Execution	Mulai eksekusi kreatif
+	Pause Creative Execution	Jeda eksekusi kreatif
+	Resume Creative Execution	Lanjutkan eksekusi kreatif
+	Cancel Creative Execution	Batalkan eksekusi kreatif
+	Start Creative Step	Mulai langkah kreatif
+	Complete Creative Step	Selesaikan langkah kreatif
+	Creative Kill Switch	Penghentian darurat kreatif
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Daftar usulan kreatif
+	Approve Creative Proposal	Setujui usulan kreatif
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Tinjau keterampilan kreatif
+	Make Creative Skill Available	Sediakan keterampilan kreatif
+	Run Creative Skill	Jalankan keterampilan kreatif
+	List Creative Skills	Daftar keterampilan kreatif
+	Creative Canvas State	Status kanvas kreatif
+	Insert Canvas Object	Sisipkan objek kanvas
+	Link Canvas Objects	Tautkan objek kanvas
+	Preview Canvas Impact	Pratinjau dampak kanvas
+	Apply Canvas Change	Terapkan perubahan kanvas
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Urungkan perubahan kanvas
+	Restore Canvas Version	Pulihkan versi kanvas
+	Recommend Creative Model	Rekomendasikan model kreatif
 	AI	Kecerdasan buatan
 	Kind	Jenis
 	Object	Objek
@@ -7083,3 +7081,11 @@
 	Remove the camera profile {name}?	Hapus profil kamera {name}?
 	Some values were not applied:	Beberapa nilai tidak diterapkan:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak merekam apa pun di sini.
+	Build Explainer Video	Buat video penjelasan
+	Update Explainer Video	Perbarui video penjelasan
+	Explainer Build	Pembuatan video penjelasan
+	Explainer Update	Pembaruan video penjelasan
+	Explainer Script	Naskah video penjelasan
+	Update	Perbarui
+	Build	Buat
+	Explainer video scenes: {count}	Adegan video penjelasan: {count}

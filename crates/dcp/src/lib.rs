@@ -30,6 +30,7 @@ pub mod isdcf;
 pub mod kdb;
 pub mod kdm;
 pub mod kdm_form;
+pub mod kdm_public;
 mod pkl;
 pub mod sha1;
 pub mod subtitle;

@@ -22,6 +22,7 @@
 //!   WASM is no longer a release/CI gate; the legacy `wasm` command stays opt-in.
 
 mod parity;
+mod sce_bench;
 mod sce_gate;
 mod version;
 
@@ -658,6 +659,7 @@ fn main() -> ExitCode {
         "ci" => ci(),
         "cinema-oracles" => cinema_oracles(),
         "sce-release-gate" => sce_gate::run(&std::env::args().skip(2).collect::<Vec<_>>()),
+        "sce-bench" => sce_bench::run(&std::env::args().skip(2).collect::<Vec<_>>()),
         "version" => {
             let rest: Vec<String> = std::env::args().skip(2).collect();
             version::run(&root(), &rest.iter().map(String::as_str).collect::<Vec<_>>())
@@ -667,7 +669,7 @@ fn main() -> ExitCode {
             parity::run(&root(), &rest.iter().map(String::as_str).collect::<Vec<_>>())
         }
         _ => Err(
-            "usage: cargo xtask <layers|assets|wasm|fuzz-targets|fixtures [crate…]|parity [--area menus|commands|panels|effects|transitions] [--reference FILE] [--out FILE] [--min PERCENT] [--min-exact COUNT]|parity --area all [--committed]|parity --ci|parity --check-reference|parity --check-ratchet --base REF|parity --check-checklist|parity --write-checklist|version [set X.Y.Z]|ci|cinema-oracles [--check|--install …|--corpus|--print-env]|sce-release-gate [--list|--only N,M|--json FILE|--strict]>"
+            "usage: cargo xtask <layers|assets|wasm|fuzz-targets|fixtures [crate…]|parity [--area menus|commands|panels|effects|transitions] [--reference FILE] [--out FILE] [--min PERCENT] [--min-exact COUNT]|parity --area all [--committed]|parity --ci|parity --check-reference|parity --check-ratchet --base REF|parity --check-checklist|parity --write-checklist|version [set X.Y.Z]|ci|cinema-oracles [--check|--install …|--corpus|--print-env]|sce-bench [--out FILE]|sce-release-gate [--list|--only N,M|--json FILE|--strict]>"
                 .into(),
         ),
     };

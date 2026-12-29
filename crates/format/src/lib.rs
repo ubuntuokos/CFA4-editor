@@ -64,6 +64,10 @@
 //!   camera data when saving.
 //! - **v25** (CFA4-IMAGE-INTELLIGENCE-001 K2): the strokes of the Paint effect
 //!   (`EffectInstance::paint`). No-op step; older builds would drop them when saving.
+//! - **v26** (CFA4-AGENTIC-INTELLIGENCE-001 E1): a stable project identity (`Project::project_uuid`).
+//!   No-op step; an older file gets its id at its first save.
+//! - **v27** (CFA4-EXPLAINER-VIDEO-001 EX3): which clips an explainer build made
+//!   (`Project::explainers`). No-op step; older builds would drop the records when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -91,7 +95,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25, v25_to_v26, v26_to_v27,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -163,7 +167,13 @@ struct EnvelopeIn {
 impl EnvelopeIn {
     fn loaded(self, schema_version: u32) -> Loaded {
         let view = self.view.and_then(|v| serde_json::from_value(v).ok());
-        Loaded { project: self.project, schema_version, generator: self.generator, view }
+        let mut project = self.project;
+        // The id is file input: anything that is not a UUID is dropped, never used as a key.
+        if !project.project_uuid.is_empty() && uuid::Uuid::try_parse(&project.project_uuid).is_err() {
+            log::warn!("project id is not a UUID; dropped, a new one is assigned at the next save");
+            project.project_uuid.clear();
+        }
+        Loaded { project, schema_version, generator: self.generator, view }
     }
 }
 
@@ -501,6 +511,17 @@ fn v24_to_v25(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v25 → v26: stable project identity (`Project::project_uuid`, CFA4-AGENTIC-INTELLIGENCE-001).
+/// Nothing to convert: an older file gets its id at its first save.
+fn v25_to_v26(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+/// v26 → v27: explainer builds. Existing data needs no change.
+fn v26_to_v27(v: Value) -> Result<Value, String> {
+    Ok(v)
+}
+
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
         return Ok(doc);
@@ -559,8 +580,23 @@ mod tests {
     use super::*;
 
     #[test]
+    fn project_id_round_trips_and_a_bad_one_is_dropped() {
+        let mut p = Project::new("id");
+        p.project_uuid = "0190a0a0-0000-7000-8000-000000000001".into();
+        assert_eq!(decode(&encode(&p, false)).unwrap().project.project_uuid, p.project_uuid);
+        for bad in ["not-a-uuid", "../../etc/passwd"] {
+            p.project_uuid = bad.into();
+            assert_eq!(decode(&encode(&p, false)).unwrap().project.project_uuid, "");
+        }
+        // an older file has no id and gets none on load
+        let v24 =
+            serde_json::json!({"format": FORMAT_ID, "schema_version": 25, "generator": "t", "project": serde_json::to_value(Project::new("old")).unwrap()});
+        assert_eq!(decode(&serde_json::to_vec(&v24).unwrap()).unwrap().project.project_uuid, "");
+    }
+
+    #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 25);
+        assert_eq!(SCHEMA_VERSION, 27);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
