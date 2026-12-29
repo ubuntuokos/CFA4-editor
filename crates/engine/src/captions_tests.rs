@@ -828,6 +828,8 @@ fn named_styles_are_added_edited_renamed_and_deleted() {
     s.execute("edit.undo", json!({})).unwrap();
     let l = s.execute("captions.list", json!({})).unwrap();
     assert_eq!(l["tracks"][0]["captions"][0]["style"], "Top", "undo restores the style and the cue's reference");
+}
+
 /// F3.4 (AC-16): the external entries (CLI, control channel, MCP) must name the revision they edit;
 /// `"any"` overwrites knowingly, a read-only command needs nothing.
 #[test]
