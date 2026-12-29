@@ -1092,6 +1092,9 @@ pub struct TimelinePrefs {
     pub auto_render_idle_seconds: u32,
     /// Disk limit of the automatically rendered previews, in GB.
     pub auto_render_cap_gb: u32,
+    /// Sequence ▸ Selection Follows Playhead: moving the playhead selects the clips under it on
+    /// targeted tracks (#3089: persisted, so it survives a restart like the sibling toggles).
+    pub selection_follows_playhead: bool,
 }
 
 impl Default for TimelinePrefs {
@@ -1123,6 +1126,7 @@ impl Default for TimelinePrefs {
             auto_render_previews: false,
             auto_render_idle_seconds: 5,
             auto_render_cap_gb: 20,
+            selection_follows_playhead: false,
         }
     }
 }
@@ -1997,6 +2001,7 @@ static CATEGORIES: &[Category] = &[
             b("timeline.restoreOpenSequences", "Restore open sequences when opening projects", true),
             b("timeline.addTracksAutomatically", "Add tracks automatically when editing source clips onto the Timeline", false),
             b("timeline.dropImportToTimeline", "Place files dropped onto the Timeline directly on the Timeline", true),
+            b("timeline.selectionFollowsPlayhead", "Selection Follows Playhead", true),
         ],
     },
     Category {

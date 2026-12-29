@@ -989,6 +989,8 @@ impl Session {
     pub fn start_autosave(&mut self, cfg: autosave::AutosaveConfig) -> std::io::Result<()> {
         let prefs_path = cfg.data_dir.join("preferences.json");
         self.prefs = autosave::Preferences::load(&prefs_path);
+        // a restart restores the persisted Selection Follows Playhead toggle (#3089)
+        self.state.selection_follows_playhead = self.prefs.timeline.selection_follows_playhead;
         for warning in crate::surface_profile::load_into(&mut self.prefs.control_surfaces, &crate::surface_profile::dir_for(&cfg.data_dir)) {
             self.log.push(crate::panels::Level::Warning, "surface", warning);
         }
@@ -1084,6 +1086,8 @@ impl Session {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
         self.prefs = p;
+        // the session mirrors the persisted Selection Follows Playhead toggle (#3089)
+        self.state.selection_follows_playhead = self.prefs.timeline.selection_follows_playhead;
         self.prefs.apply_hardware_decoding();
         if cache_changed {
             self.apply_media_cache();
