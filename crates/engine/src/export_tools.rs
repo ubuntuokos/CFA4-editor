@@ -454,6 +454,14 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = p.get("dvdMenu") {
         settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
     }
+    if let Some(v) = p.get("dvdTitles") {
+        let ids: Option<Vec<u64>> = v.as_array().and_then(|a| a.iter().map(Value::as_u64).collect());
+        let ids = ids.ok_or_else(|| bad(cmd, "dvdTitles: an array of sequence ids"))?;
+        if let Some(id) = ids.iter().find(|id| s.project.sequence(ItemId(**id)).is_none()) {
+            return Err(bad(cmd, format!("dvdTitles: no sequence {id}")));
+        }
+        settings.dvd_titles = ids;
+    }
     if let Some(v) = bool_p(p, "dvdSubtitles") {
         settings.dvd_subtitles = v;
     }
@@ -1678,6 +1686,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "mpeg2Container": pr.settings.mpeg2_container,
         "dvdPulldown": pr.settings.dvd_pulldown,
         "dvdMenu": pr.settings.dvd_menu,
+        "dvdTitles": pr.settings.dvd_titles,
         "dvdSubtitles": pr.settings.dvd_subtitles,
         "dvdSubtitleLanguage": pr.settings.dvd_subtitle_language,
         "bdSubtitles": pr.settings.bd_subtitles,

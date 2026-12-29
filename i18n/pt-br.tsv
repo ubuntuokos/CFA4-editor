@@ -7300,6 +7300,13 @@
 	Instrument files	Arquivos de instrumento
 	PDF saved: {path}	PDF salvo: {path}
 	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
+	Bar number	Número do compasso
+	Beat number	Número do tempo
+	Add at Playhead	Adicionar no cursor de reprodução
+	Move to Playhead	Mover para o cursor de reprodução
+	Remove Hit Point	Remover ponto de sincronia
+	Align Tempo	Alinhar andamento
+	Bar {bar}, beat {beat}: {seconds} s	Compasso {bar}, tempo {beat}: {seconds} s
 	Explainers	Explicativos
 	Explainer – Process	Explicativo – processo
 	Explainer – Comparison	Explicativo – comparação
@@ -7358,3 +7365,9 @@
 	Set Spatial Overlay	Definir sobreposição espacial
 	Add Zone	Adicionar zona
 	Change Zone	Alterar zona
+	DVD titles	Títulos do DVD
+	Tick the sequences to write as further titles of the DVD	Marque as sequências que serão gravadas como títulos adicionais do DVD
+	HDR Vivid Analysis…	Análise de HDR Vivid…
+	HDR Vivid Analysis	Análise de HDR Vivid
+	Sidecar file:	Arquivo auxiliar:
+	Frames to average:	Quadros para a média:

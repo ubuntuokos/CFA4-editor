@@ -7298,6 +7298,13 @@
 	Instrument files	Berkas instrumen
 	PDF saved: {path}	PDF disimpan: {path}
 	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
+	Bar number	Nomor birama
+	Beat number	Nomor ketukan
+	Add at Playhead	Tambahkan di kepala pemutar
+	Move to Playhead	Pindahkan ke kepala pemutar
+	Remove Hit Point	Hapus titik sinkron
+	Align Tempo	Selaraskan tempo
+	Bar {bar}, beat {beat}: {seconds} s	Birama {bar}, ketukan {beat}: {seconds} s
 	Explainers	Penjelas
 	Explainer – Process	Penjelas – proses
 	Explainer – Comparison	Penjelas – perbandingan
@@ -7356,3 +7363,9 @@
 	Set Spatial Overlay	Atur Lapisan Spasial
 	Add Zone	Tambah Zona
 	Change Zone	Ubah Zona
+	DVD titles	Judul DVD
+	Tick the sequences to write as further titles of the DVD	Centang urutan yang akan ditulis sebagai judul tambahan DVD
+	HDR Vivid Analysis…	Analisis HDR Vivid…
+	HDR Vivid Analysis	Analisis HDR Vivid
+	Sidecar file:	Berkas pendamping:
+	Frames to average:	Jumlah bingkai rata-rata:

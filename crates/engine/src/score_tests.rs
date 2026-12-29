@@ -115,3 +115,21 @@ fn the_score_renders_to_a_wav_file() {
     }
     assert!(!dir.0.join("x.wav").exists());
 }
+
+#[test]
+fn hit_points_move_align_and_go() {
+    let mut s = with_score();
+    s.execute("score.hitPoint.add", json!({"id": "a", "video": 0, "bar": 1})).unwrap();
+    assert!(s.execute("score.hitPoint.align", json!({})).is_err(), "one hit-point gives no tempo");
+    s.execute("score.hitPoint.add", json!({"id": "b", "video": 2 * QUARTER, "bar": 2})).unwrap();
+    s.execute("score.hitPoint.move", json!({"id": "b", "video": 8 * QUARTER})).unwrap();
+    s.execute("score.hitPoint.align", json!({})).unwrap();
+    let map = s.execute("score.get", json!({})).unwrap()["score"]["tempo_map"].clone();
+    // four beats in four seconds: 60 BPM, as the only event at the origin
+    assert_eq!(map["tempos"], json!([{"at": 0, "microseconds_per_quarter": 1_000_000}]));
+    assert!(s.execute("score.hitPoint.move", json!({"id": "x", "video": 0})).is_err());
+    s.execute("score.hitPoint.remove", json!({"id": "a"})).unwrap();
+    assert!(s.execute("score.hitPoint.remove", json!({"id": "a"})).is_err());
+    let left = s.execute("score.get", json!({})).unwrap()["score"]["tempo_map"]["hit_points"].clone();
+    assert_eq!(left.as_array().map(Vec::len), Some(1));
+}

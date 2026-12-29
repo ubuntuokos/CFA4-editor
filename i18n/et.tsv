@@ -7292,6 +7292,13 @@ export.summary	Low	madal
 	Instrument files	Pillifailid
 	PDF saved: {path}	PDF salvestatud: {path}
 	Could not write the PDF file.	PDF-faili ei saanud kirjutada.
+	Bar number	Takti number
+	Beat number	Löögi number
+	Add at Playhead	Lisa esituspea juurde
+	Move to Playhead	Liiguta esituspea juurde
+	Remove Hit Point	Eemalda sünkroonpunkt
+	Align Tempo	Joonda tempo
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, löök {beat}: {seconds} s
 	Explainers	Selgitavad
 	Explainer – Process	Selgitus – protsess
 	Explainer – Comparison	Selgitus – võrdlus
@@ -7350,3 +7357,9 @@ export.summary	Low	madal
 	Set Spatial Overlay	Määra ruumiline ülekate
 	Add Zone	Lisa tsoon
 	Change Zone	Muuda tsooni
+	DVD titles	DVD pealkirjad
+	Tick the sequences to write as further titles of the DVD	Märkige jadad, mis kirjutatakse DVD täiendavate pealkirjadena
+	HDR Vivid Analysis…	HDR Vivid analüüs…
+	HDR Vivid Analysis	HDR Vivid analüüs
+	Sidecar file:	Kaasfail:
+	Frames to average:	Keskmistatavad kaadrid:

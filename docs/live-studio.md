@@ -13,6 +13,7 @@ source types, picks the device from the host's list and shows each source's stat
 |---|---|---|---|
 | `camera` | `live.studio.source.add {"type":"camera"}` | `device` (an id from `live.studio.device.list {"kind":"camera"}`), `width`, `height`, `fps` (0: the camera's own) | V4L2 |
 | `screen` | `{"type":"screen"}` | `target` (`monitor`, `window`, `either`), `cursor` | the desktop portal's own dialog |
+| `st2110` | `{"type":"st2110","sdp":"v=0…"}` | `sdp` (the sender's SDP text), `linkOffsetUs` (the receiver's Link Offset Delay, 0: 2 ms) | an ST 2110-20 stream on the network (SDR, progressive, Y′C′BC′R or RGB); the engine receives it and feeds the host; `source.status` gives the packet counters |
 | `audioInput` | `{"type":"audioInput"}` | `device` (`audioInput` list; empty: the default) | PulseAudio / PipeWire-Pulse |
 | `audioOutput` | `{"type":"audioOutput"}` | `device` (`audioOutput` list; empty: the default output) | the monitor of an output device |
 

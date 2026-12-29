@@ -7311,6 +7311,13 @@
 	Instrument files	Instrumentdateien
 	PDF saved: {path}	PDF gespeichert: {path}
 	Could not write the PDF file.	Die PDF-Datei konnte nicht geschrieben werden.
+	Bar number	Taktnummer
+	Beat number	Zählzeit
+	Add at Playhead	Am Abspielkopf hinzufügen
+	Move to Playhead	Zum Abspielkopf verschieben
+	Remove Hit Point	Synchronpunkt entfernen
+	Align Tempo	Tempo angleichen
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, Zählzeit {beat}: {seconds} s
 	Explainers	Erklärvideos
 	Explainer – Process	Erklärung – Ablauf
 	Explainer – Comparison	Erklärung – Vergleich
@@ -7369,3 +7376,9 @@
 	Set Spatial Overlay	Räumliche Überlagerung festlegen
 	Add Zone	Zone hinzufügen
 	Change Zone	Zone ändern
+	DVD titles	DVD-Titel
+	Tick the sequences to write as further titles of the DVD	Haken Sie die Sequenzen an, die als weitere Titel der DVD geschrieben werden sollen
+	HDR Vivid Analysis…	HDR-Vivid-Analyse…
+	HDR Vivid Analysis	HDR-Vivid-Analyse
+	Sidecar file:	Begleitdatei:
+	Frames to average:	Zu mittelnde Bilder:

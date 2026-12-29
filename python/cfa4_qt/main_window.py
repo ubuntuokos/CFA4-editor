@@ -707,6 +707,7 @@ class MainWindow(QMainWindow):
         self.spatial.draw_armed.connect(self.monitor.overlay.arm_zone)
         self.monitor.overlay.zone_drawn.connect(self.spatial.zone_drawn)
         self.monitor.overlay.zone_cancelled.connect(self.spatial.stop_drawing)
+        self.score_panel.playhead = lambda: int(self.monitor.playhead)
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
         self.monitor.overlay.paint_finished.connect(self.effect_controls.paint_done)

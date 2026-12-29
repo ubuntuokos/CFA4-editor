@@ -27,7 +27,9 @@
 //! the engine never sees its pictures), `screen` `{target?: monitor|window|either, cursor?}` (a screen or window the
 //! person shares through the desktop portal's own dialog; the host captures it), `audioOutput` `{device?}` ("what the computer plays"; `device` is an id from
 //! `live.studio.device.list`, empty: the default device; they show no picture, the host captures
-//! their sound and reports a level: `live.studio.source.status`). Media and live graphics are moving pictures: the front end
+//! their sound and reports a level: `live.studio.source.status`), `st2110` `{sdp, linkOffsetUs?}` (an ST 2110-20 video stream
+//! from the network: the sender's SDP text; the front end receives it and feeds the host; `linkOffsetUs` is the receiver's
+//! Link Offset Delay, 0: 2 ms). Media and live graphics are moving pictures: the front end
 //! feeds their frames to the host ([`LayerPicture::Feed`]). A transform is `{x, y, scaleX, scaleY, rotation,
 //! crop: [l, t, r, b]}`; any field may be left out (it keeps its value).
 //!
@@ -48,7 +50,7 @@ use crate::{Result, Session};
 /// The default canvas of a new colour source (the studio's default video).
 const DEFAULT_COLOR_SIZE: (u32, u32) = (1920, 1080);
 /// The source types, for messages.
-const TYPES: &str = "color, image, text, media, liveGraphics, camera, screen, audioInput or audioOutput";
+const TYPES: &str = "color, image, text, media, liveGraphics, camera, screen, st2110, audioInput or audioOutput";
 /// Largest picture file read for an image source.
 const MAX_PICTURE_BYTES: u64 = 512 << 20;
 
@@ -221,6 +223,24 @@ fn apply_kind(cmd: &str, kind: &mut SourceKind, p: &Value) -> Result<()> {
             }
         }
         SourceKind::AudioInput { device } | SourceKind::AudioOutput { device } => device_p(cmd, p, device)?,
+        SourceKind::St2110 { sdp, link_offset_us } => {
+            if let Some(v) = p.get("sdp").filter(|v| !v.is_null()) {
+                let text = v.as_str().ok_or_else(|| bad(cmd, "`sdp` must be the sender's SDP text"))?;
+                if text.len() > model::MAX_SDP_BYTES || text.contains('\0') {
+                    return Err(bad(cmd, format!("the SDP is longer than {} bytes or not text", model::MAX_SDP_BYTES)));
+                }
+                // the same reading the receiver will do, so a bad SDP is refused here, with its reason
+                cfa4_st2110::net::from_sdp(text, std::net::Ipv4Addr::UNSPECIFIED).map_err(|e| bad(cmd, format!("the SDP cannot be received: {e}")))?;
+                *sdp = text.to_string();
+            }
+            if let Some(v) = p.get("linkOffsetUs").filter(|v| !v.is_null()) {
+                *link_offset_us = v
+                    .as_u64()
+                    .and_then(|n| u32::try_from(n).ok())
+                    .filter(|n| *n <= model::MAX_LINK_OFFSET_US)
+                    .ok_or_else(|| bad(cmd, format!("`linkOffsetUs` must be a whole number of microseconds, 0 to {}", model::MAX_LINK_OFFSET_US)))?;
+            }
+        }
         SourceKind::Camera { device, width, height, fps } => {
             device_p(cmd, p, device)?;
             // 0 is automatic; both sides or none
@@ -433,6 +453,12 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
         Some("screen") => SourceKind::Screen { target: model::ScreenTarget::Either, cursor: false },
         Some("audioInput") => SourceKind::AudioInput { device: String::new() },
         Some("audioOutput") => SourceKind::AudioOutput { device: String::new() },
+        Some("st2110") => {
+            if str_p(p, "sdp").is_none_or(|x| x.trim().is_empty()) {
+                return Err(bad(CMD, "an ST 2110 source needs the sender's SDP text (`sdp`)"));
+            }
+            SourceKind::St2110 { sdp: String::new(), link_offset_us: 0 }
+        }
         Some(other) => return Err(bad(CMD, format!("unknown source type `{other}` ({TYPES})"))),
         None => return Err(bad(CMD, format!("give the source `type`: {TYPES}"))),
     };
@@ -449,6 +475,7 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
         SourceKind::LiveGraphics {} => "Live Graphics".into(),
         SourceKind::Camera { .. } => "Camera".into(),
         SourceKind::Screen { .. } => "Screen".into(),
+        SourceKind::St2110 { .. } => "ST 2110".into(),
         SourceKind::AudioInput { .. } => "Audio Input".into(),
         SourceKind::AudioOutput { .. } => "Audio Output".into(),
         SourceKind::Text { text, .. } => {
@@ -653,7 +680,9 @@ pub fn render_source(kind: &SourceKind) -> std::result::Result<LayerPicture, Str
             Ok(LayerPicture::Pixels { width: r.width, height: r.height, rgba: Arc::new(r.rgba) })
         }
         SourceKind::Text { text, font, size, color } => render_text(text, font, *size, *color),
-        SourceKind::Media { .. } | SourceKind::LiveGraphics {} => Err("a moving source is fed by the front end, not rendered once".into()),
+        SourceKind::Media { .. } | SourceKind::LiveGraphics {} | SourceKind::St2110 { .. } => {
+            Err("a moving source is fed by the front end, not rendered once".into())
+        }
         SourceKind::Camera { device, width, height, fps } => Ok(LayerPicture::Camera { device: device.clone(), width: *width, height: *height, fps: *fps }),
         SourceKind::Screen { target, cursor } => Ok(LayerPicture::Screen { target: *target, cursor: *cursor }),
         SourceKind::AudioInput { .. } | SourceKind::AudioOutput { .. } => Err("a sound source has no picture".into()),

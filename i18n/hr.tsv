@@ -7292,6 +7292,13 @@ export.summary	Low	niska
 	Instrument files	Datoteke glazbala
 	PDF saved: {path}	PDF spremljen: {path}
 	Could not write the PDF file.	PDF datoteku nije moguće zapisati.
+	Bar number	Broj takta
+	Beat number	Broj dobe
+	Add at Playhead	Dodaj na glavi reprodukcije
+	Move to Playhead	Premjesti na glavu reprodukcije
+	Remove Hit Point	Ukloni točku sinkronizacije
+	Align Tempo	Poravnaj tempo
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, doba {beat}: {seconds} s
 	Explainers	Objašnjenja
 	Explainer – Process	Objašnjenje – postupak
 	Explainer – Comparison	Objašnjenje – usporedba
@@ -7350,3 +7357,9 @@ export.summary	Low	niska
 	Set Spatial Overlay	Postavi prostorni sloj
 	Add Zone	Dodaj zonu
 	Change Zone	Promijeni zonu
+	DVD titles	DVD naslovi
+	Tick the sequences to write as further titles of the DVD	Označite sekvence koje će se zapisati kao dodatni naslovi DVD-a
+	HDR Vivid Analysis…	HDR Vivid analiza…
+	HDR Vivid Analysis	HDR Vivid analiza
+	Sidecar file:	Pomoćna datoteka:
+	Frames to average:	Broj sličica za usrednjavanje:

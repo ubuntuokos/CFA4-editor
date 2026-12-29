@@ -7273,6 +7273,13 @@
 	Instrument files	Файли інструментів
 	PDF saved: {path}	PDF збережено: {path}
 	Could not write the PDF file.	Не вдалося записати файл PDF.
+	Bar number	Номер такту
+	Beat number	Номер долі
+	Add at Playhead	Додати в позиції відтворення
+	Move to Playhead	Перемістити в позицію відтворення
+	Remove Hit Point	Видалити точку синхронізації
+	Align Tempo	Вирівняти темп
+	Bar {bar}, beat {beat}: {seconds} s	Такт {bar}, доля {beat}: {seconds} с
 	Explainers	Пояснювальні
 	Explainer – Process	Пояснення – процес
 	Explainer – Comparison	Пояснення – порівняння
@@ -7331,3 +7338,9 @@
 	Set Spatial Overlay	Налаштувати просторовий шар
 	Add Zone	Додати зону
 	Change Zone	Змінити зону
+	DVD titles	Заголовки DVD
+	Tick the sequences to write as further titles of the DVD	Позначте послідовності, які слід записати як додаткові заголовки DVD
+	HDR Vivid Analysis…	Аналіз HDR Vivid…
+	HDR Vivid Analysis	Аналіз HDR Vivid
+	Sidecar file:	Допоміжний файл:
+	Frames to average:	Кадрів для усереднення:

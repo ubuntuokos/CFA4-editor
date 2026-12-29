@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use candle_core::{Device as CDevice, Tensor as CTensor};
-use cfa4_route::{DeviceId, DeviceKind as RouteKind};
+use cfa4_route::{DeviceId, DeviceKind as RouteKind, Vendor};
 
 use super::super::layers::{AdaResBlock as CAdaResBlock, SnakeResBlock as CSnakeResBlock};
 use super::*;
@@ -173,14 +173,6 @@ fn missing_or_misshapen_weights_are_reported_not_panicked() {
     b.add("x.weight", &[2, 2], 1.0, 0.0);
     let w = b.weights();
     assert!(matches!(get::<3>(&w, "x.weight", &Device::flex()), Err(AiError::ModelCorrupt(_))));
-}
-
-#[test]
-fn the_router_choice_maps_to_the_matching_adapter_not_the_first() {
-    let adapters = [(0x10de, 0x25b0, wgpu::DeviceType::DiscreteGpu), (0x10de, 0x24b0, wgpu::DeviceType::DiscreteGpu), (0x10005, 0x0, wgpu::DeviceType::Cpu)];
-    assert!(matches!(pick(&adapters, 0x10de, Some(0x24b0)), Ok(DeviceKind::DiscreteGpu(1))));
-    assert!(matches!(pick(&adapters, 0x10de, Some(0x25b0)), Ok(DeviceKind::DiscreteGpu(0))));
-    assert!(pick(&adapters, 0x1002, None).is_err());
 }
 
 #[test]

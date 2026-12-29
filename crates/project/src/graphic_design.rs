@@ -52,6 +52,9 @@ pub struct LayerExtra {
     /// The layers a line's ends are tied to (CFA4-EXPLAINER-VIDEO-001 EX-1).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub connect: Option<Connector>,
+    /// The pen strokes of an Ink layer (CFA4-DIGITAL-DRAWING-001 D4): plain data, see `graphic_ink`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ink: Vec<crate::graphic_ink::InkStroke>,
 }
 
 /// A line's ties: each end may follow a layer of the same graphic.

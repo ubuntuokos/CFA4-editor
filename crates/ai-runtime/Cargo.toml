@@ -9,6 +9,13 @@ rust-version.workspace = true
 [lints]
 workspace = true
 
+[features]
+default = []
+# Match the router's GPU to the Vulkan adapter (wgpu enumeration only; no GPU work is done here).
+vulkan = ["dep:wgpu", "dep:pollster"]
+
 [dependencies]
 cfa4-route = { workspace = true }
 thiserror = { workspace = true }
+wgpu = { version = "30", default-features = false, features = ["vulkan"], optional = true }
+pollster = { version = "1.0", optional = true }

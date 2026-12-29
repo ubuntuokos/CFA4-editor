@@ -7293,6 +7293,13 @@ export.summary	Low	დაბალი
 	Instrument files	ინსტრუმენტის ფაილები
 	PDF saved: {path}	PDF შენახულია: {path}
 	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.
+	Bar number	ტაქტის ნომერი
+	Beat number	დარტყმის ნომერი
+	Add at Playhead	დამატება საკრავ თავთან
+	Move to Playhead	გადატანა საკრავ თავთან
+	Remove Hit Point	სინქრონიზაციის წერტილის წაშლა
+	Align Tempo	ტემპის გასწორება
+	Bar {bar}, beat {beat}: {seconds} s	ტაქტი {bar}, დარტყმა {beat}: {seconds} წმ
 	Explainers	ამხსნელი
 	Explainer – Process	ახსნა – პროცესი
 	Explainer – Comparison	ახსნა – შედარება
@@ -7351,3 +7358,9 @@ export.summary	Low	დაბალი
 	Set Spatial Overlay	სივრცითი ფენის დაყენება
 	Add Zone	ზონის დამატება
 	Change Zone	ზონის შეცვლა
+	DVD titles	DVD-ს სათაურები
+	Tick the sequences to write as further titles of the DVD	მონიშნეთ მიმდევრობები, რომლებიც DVD-ზე დამატებით სათაურებად ჩაიწერება
+	HDR Vivid Analysis…	HDR Vivid ანალიზი…
+	HDR Vivid Analysis	HDR Vivid ანალიზი
+	Sidecar file:	თანმხლები ფაილი:
+	Frames to average:	საშუალოდ გასაანგარიშებელი კადრები:

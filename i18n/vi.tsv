@@ -7290,6 +7290,13 @@ export.summary	Low	thấp
 	Instrument files	Tệp nhạc cụ
 	PDF saved: {path}	Đã lưu PDF: {path}
 	Could not write the PDF file.	Không thể ghi tệp PDF.
+	Bar number	Số ô nhịp
+	Beat number	Số phách
+	Add at Playhead	Thêm tại đầu phát
+	Move to Playhead	Chuyển đến đầu phát
+	Remove Hit Point	Xóa điểm đồng bộ
+	Align Tempo	Căn nhịp độ
+	Bar {bar}, beat {beat}: {seconds} s	Ô nhịp {bar}, phách {beat}: {seconds} giây
 	Explainers	Giải thích
 	Explainer – Process	Giải thích – quy trình
 	Explainer – Comparison	Giải thích – so sánh
@@ -7348,3 +7355,9 @@ export.summary	Low	thấp
 	Set Spatial Overlay	Đặt lớp phủ không gian
 	Add Zone	Thêm vùng
 	Change Zone	Thay đổi vùng
+	DVD titles	Tiêu đề DVD
+	Tick the sequences to write as further titles of the DVD	Đánh dấu các chuỗi sẽ được ghi thành tiêu đề bổ sung của DVD
+	HDR Vivid Analysis…	Phân tích HDR Vivid…
+	HDR Vivid Analysis	Phân tích HDR Vivid
+	Sidecar file:	Tệp đi kèm:
+	Frames to average:	Số khung hình lấy trung bình:

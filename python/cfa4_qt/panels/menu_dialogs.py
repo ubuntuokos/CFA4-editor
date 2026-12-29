@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QRadioButton,
     QSlider,
+    QSpinBox,
     QStackedWidget,
     QToolButton,
     QVBoxLayout,
@@ -61,6 +62,7 @@ MENU_DIALOGS: dict[str, tuple[str, str, str]] = {
     "clip.updateMetadata": (N_("Update Metadata"), "updateMetadata", N_("OK")),
     "clip.automateToSequence": (N_("Automate To Sequence"), "automate", N_("OK")),
     "clip.sceneEditDetection": (N_("Scene Edit Detection"), "sceneDetect", N_("Analyze")),
+    "clip.hdrVividAnalyze": (N_("HDR Vivid Analysis"), "hdrVivid", N_("Analyze")),
     "sequence.normalizeMixTrack": (N_("Normalize Mix Track"), "normalizeMix", N_("OK")),
     "sequence.simplify": (N_("Simplify Sequence"), "simplify", N_("Simplify")),
     "sequence.transcribe": (N_("Transcribe Sequence"), "transcribe", N_("Transcribe")),
@@ -144,6 +146,7 @@ class MenuDialog(ClipDialog):
             "clip.updateMetadata": self._update_metadata,
             "clip.automateToSequence": self._automate,
             "clip.sceneEditDetection": self._scene_detect,
+            "clip.hdrVividAnalyze": self._hdr_vivid,
             "sequence.normalizeMixTrack": lambda: self.number("db", N_("Normalize Mix Track to:"), -96, 24, " dB"),
             "sequence.simplify": self._simplify,
             "sequence.transcribe": self._transcribe,
@@ -577,6 +580,39 @@ class MenuDialog(ClipDialog):
         s.setValue(round(max(0.0, min(100.0, _num(self.params.get("sensitivity"), 50.0)))))
         s.valueChanged.connect(lambda v: self.params.__setitem__("sensitivity", float(v)))
         row.addWidget(s, 1)
+
+    def _hdr_vivid(self) -> None:
+        """HDR Vivid Analysis: the sidecar file, the averaging length and the scene-change sensitivity."""
+        row = self._row(N_("Sidecar file:"))
+        e = QLineEdit(str(self.params.get("path") or ""), self)
+        e.setObjectName("hdrVivid.path")
+        e.setMinimumWidth(260)
+        e.textChanged.connect(lambda t: self.params.__setitem__("path", t))
+        browse = QPushButton(tr("Browse…"), self)
+        browse.setObjectName("hdrVivid.browse")
+        browse.clicked.connect(lambda _c=False: self._browse_save(e))
+        row.addWidget(e, 1)
+        row.addWidget(browse)
+        row = self._row(N_("Frames to average:"))
+        n = QSpinBox(self)
+        n.setObjectName("hdrVivid.filter")
+        n.setRange(1, 64)
+        n.setValue(max(1, min(64, round(_num(self.params.get("filter"), 8.0)))))
+        n.valueChanged.connect(lambda v: self.params.__setitem__("filter", int(v)))
+        row.addWidget(n)
+        row.addStretch(1)
+        row = self._row(N_("Sensitivity:"))
+        s = QSlider(Qt.Orientation.Horizontal, self)
+        s.setObjectName("hdrVivid.sensitivity")
+        s.setRange(0, 100)
+        s.setValue(round(max(0.0, min(100.0, _num(self.params.get("sensitivity"), 50.0)))))
+        s.valueChanged.connect(lambda v: self.params.__setitem__("sensitivity", float(v)))
+        row.addWidget(s, 1)
+
+    def _browse_save(self, edit: QLineEdit) -> None:
+        path, _filter = QFileDialog.getSaveFileName(self, tr("Browse…"), edit.text(), "JSON (*.json)")
+        if path:
+            edit.setText(path)
 
     def _simplify(self) -> None:
         self.text("name", N_("Sequence Name:"), 240)

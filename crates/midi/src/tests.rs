@@ -116,7 +116,9 @@ fn hit_point_align_rebuilds_tempo() {
     score.tempo_map.hit_points.push(HitPoint { id: "a".into(), video: Tick::ZERO, bar: 1, beat: 1 });
     score.tempo_map.hit_points.push(HitPoint { id: "b".into(), video: bar, bar: 2, beat: 1 });
     let aligned = align_hit_points(&score).expect("align");
-    assert!(aligned.tempo_map.tempos.len() >= 2);
+    // the hit-point at the origin replaces the opening tempo: one event per tick
+    assert_eq!(aligned.tempo_map.tempos.len(), 1);
+    assert_eq!(aligned.tempo_map.tempos.first().map(|t| t.at), Some(Tick::ZERO));
 }
 
 #[test]

@@ -17,7 +17,7 @@ use std::sync::Arc;
 use burn::tensor::ops::ConvOptions;
 use burn::tensor::{Device, DeviceKind, Tensor, TensorData, activation, module};
 use cfa4_ai_runtime::{AiError, DeviceInfo, ModelRef, Runtime, Session, Tensor as AiTensor, Tensors};
-use cfa4_route::{BackendId, Device as RouteDevice, DeviceKind as RouteKind, Task, Vendor};
+use cfa4_route::{BackendId, Device as RouteDevice, DeviceKind as RouteKind, Task};
 use safetensors::SafeTensors;
 
 use super::model::Config;
@@ -290,44 +290,15 @@ impl Runtime for BurnVulkanRuntime {
     }
 }
 
-/// The Burn device kind of the Vulkan adapter that is the router's `device`: the discrete GPU
-/// with the same PCI vendor and device id. Vulkan's adapter order differs from the order of
-/// `nvidia-smi` or sysfs (the reference machine lists the A1000, the display card, first), so
-/// the router's choice must be matched explicitly and never left to the default adapter.
+/// The Burn device kind of the Vulkan adapter that is the router's `device`
+/// (see [`cfa4_ai_runtime::vulkan`]): never the default adapter.
 pub fn adapter_kind(device: &RouteDevice) -> Result<DeviceKind, String> {
-    let want_vendor = match device.vendor {
-        Vendor::Nvidia => 0x10de,
-        Vendor::Amd => 0x1002,
-        Vendor::Intel => 0x8086,
-        _ => return Err("the device's maker is not known to Vulkan".into()),
-    };
-    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor { backends: wgpu::Backends::VULKAN, ..wgpu::InstanceDescriptor::new_without_display_handle() });
-    let adapters = pollster::block_on(instance.enumerate_adapters(wgpu::Backends::VULKAN));
-    let infos: Vec<(u32, u32, wgpu::DeviceType)> = adapters.iter().map(|a| a.get_info()).map(|i| (i.vendor, i.device, i.device_type)).collect();
-    pick(&infos, want_vendor, device.pci_device)
-}
-
-/// `infos`: (PCI vendor id, PCI device id, adapter type) in Vulkan's order.
-fn pick(infos: &[(u32, u32, wgpu::DeviceType)], vendor: u32, pci_device: Option<u16>) -> Result<DeviceKind, String> {
-    let mut discrete = 0u32;
-    let mut integrated = 0u32;
-    for &(v, dev, kind) in infos {
-        let idx = match kind {
-            wgpu::DeviceType::DiscreteGpu => {
-                discrete += 1;
-                discrete - 1
-            }
-            wgpu::DeviceType::IntegratedGpu => {
-                integrated += 1;
-                integrated - 1
-            }
-            _ => continue,
-        };
-        if v == vendor && pci_device.is_none_or(|p| u32::from(p) == dev) {
-            return Ok(if kind == wgpu::DeviceType::DiscreteGpu { DeviceKind::DiscreteGpu(idx as usize) } else { DeviceKind::IntegratedGpu(idx as usize) });
-        }
-    }
-    Err("no Vulkan adapter matches this device".into())
+    use cfa4_ai_runtime::vulkan::{AdapterClass, adapter_for};
+    let a = adapter_for(device)?;
+    Ok(match a.class {
+        AdapterClass::Discrete => DeviceKind::DiscreteGpu(a.index),
+        AdapterClass::Integrated => DeviceKind::IntegratedGpu(a.index),
+    })
 }
 
 #[cfg(test)]

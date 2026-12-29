@@ -7288,6 +7288,13 @@
 	Instrument files	乐器文件
 	PDF saved: {path}	PDF 已保存：{path}
 	Could not write the PDF file.	无法写入 PDF 文件。
+	Bar number	小节号
+	Beat number	拍号位置
+	Add at Playhead	在播放头处添加
+	Move to Playhead	移到播放头处
+	Remove Hit Point	删除同步点
+	Align Tempo	对齐速度
+	Bar {bar}, beat {beat}: {seconds} s	第 {bar} 小节第 {beat} 拍：{seconds} 秒
 	Explainers	讲解
 	Explainer – Process	讲解 – 流程
 	Explainer – Comparison	讲解 – 对比
@@ -7346,3 +7353,9 @@
 	Set Spatial Overlay	设置空间叠加层
 	Add Zone	添加区域
 	Change Zone	更改区域
+	DVD titles	DVD标题
+	Tick the sequences to write as further titles of the DVD	勾选要作为DVD附加标题写入的序列
+	HDR Vivid Analysis…	HDR Vivid 分析…
+	HDR Vivid Analysis	HDR Vivid 分析
+	Sidecar file:	附属文件:
+	Frames to average:	平均帧数:

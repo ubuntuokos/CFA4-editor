@@ -7292,6 +7292,13 @@ export.summary	Low	låg
 	Instrument files	Instrumentfiler
 	PDF saved: {path}	PDF sparad: {path}
 	Could not write the PDF file.	PDF-filen kunde inte skrivas.
+	Bar number	Taktnummer
+	Beat number	Slagnummer
+	Add at Playhead	Lägg till vid spelhuvudet
+	Move to Playhead	Flytta till spelhuvudet
+	Remove Hit Point	Ta bort synkpunkt
+	Align Tempo	Anpassa tempot
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, slag {beat}: {seconds} s
 	Explainers	Förklaringar
 	Explainer – Process	Förklaring – process
 	Explainer – Comparison	Förklaring – jämförelse
@@ -7350,3 +7357,9 @@ export.summary	Low	låg
 	Set Spatial Overlay	Ställ in rumsligt överlägg
 	Add Zone	Lägg till zon
 	Change Zone	Ändra zon
+	DVD titles	DVD-titlar
+	Tick the sequences to write as further titles of the DVD	Kryssa i de sekvenser som ska skrivas som ytterligare titlar på dvd:n
+	HDR Vivid Analysis…	HDR Vivid-analys…
+	HDR Vivid Analysis	HDR Vivid-analys
+	Sidecar file:	Följefil:
+	Frames to average:	Bildrutor att medelvärdesbilda:
