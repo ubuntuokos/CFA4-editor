@@ -752,6 +752,7 @@ pub fn copy(s: &mut Session) -> usize {
     s.state.caption_clipboard = picked.into_iter().map(|(ti, c)| (ti, cfa4_project::Caption { start: c.start - min, ..c })).collect();
     s.state.clipboard.clear();
     s.state.clipboard_markers.clear();
+    s.state.clipboard_transitions.clear();
     s.state.caption_clipboard.len()
 }
 
