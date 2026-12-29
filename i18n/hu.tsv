@@ -7391,3 +7391,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
 	Audio Input	Hangbemenet
 	Audio Output	Hangkimenet
+	Import notes	Importálási megjegyzések
+	Export notes	Exportálási megjegyzések
+	Caption files	Feliratfájlok

@@ -7127,3 +7127,6 @@ export.summary	Low	nizka
 	The studio {name} could not be loaded: {error}	Studia {name} ni bilo mogoče naložiti: {error}
 	Audio Input	Zvočni vhod
 	Audio Output	Zvočni izhod
+	Import notes	Opombe uvoza
+	Export notes	Opombe izvoza
+	Caption files	Datoteke podnapisov

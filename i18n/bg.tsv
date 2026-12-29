@@ -7127,3 +7127,6 @@ export.summary	Low	ниско
 	The studio {name} could not be loaded: {error}	Студиото {name} не можа да бъде заредено: {error}
 	Audio Input	Аудиовход
 	Audio Output	Аудиоизход
+	Import notes	Бележки при импортиране
+	Export notes	Бележки при експортиране
+	Caption files	Файлове с надписи

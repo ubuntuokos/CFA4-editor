@@ -7069,3 +7069,6 @@ export.summary	Low	తక్కువ
 	The studio {name} could not be loaded: {error}	{name} స్టూడియోను లోడ్ చేయడం సాధ్యం కాలేదు: {error}
 	Audio Input	ఆడియో ఇన్పుట్
 	Audio Output	ఆడియో అవుట్పుట్
+	Import notes	దిగుమతి గమనికలు
+	Export notes	ఎగుమతి గమనికలు
+	Caption files	ఉపశీర్షిక ఫైళ్లు

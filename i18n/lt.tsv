@@ -7127,3 +7127,6 @@ export.summary	Low	žema
 	The studio {name} could not be loaded: {error}	Nepavyko įkelti studijos {name}: {error}
 	Audio Input	Garso įvestis
 	Audio Output	Garso išvestis
+	Import notes	Importavimo pastabos
+	Export notes	Eksportavimo pastabos
+	Caption files	Subtitrų failai

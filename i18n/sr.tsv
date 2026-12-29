@@ -7124,3 +7124,6 @@ export.summary	Low	низак
 	The studio {name} could not be loaded: {error}	Студио {name} није могуће учитати: {error}
 	Audio Input	Аудио улаз
 	Audio Output	Аудио излаз
+	Import notes	Напомене о увозу
+	Export notes	Напомене о извозу
+	Caption files	Датотеке титлова

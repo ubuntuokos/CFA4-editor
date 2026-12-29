@@ -7125,3 +7125,6 @@ export.summary	Low	düşük
 	The studio {name} could not be loaded: {error}	{name} stüdyosu yüklenemedi: {error}
 	Audio Input	Ses girişi
 	Audio Output	Ses çıkışı
+	Import notes	İçe aktarma notları
+	Export notes	Dışa aktarma notları
+	Caption files	Altyazı dosyaları

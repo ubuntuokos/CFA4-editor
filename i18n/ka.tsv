@@ -7127,3 +7127,6 @@ export.summary	Low	დაბალი
 	The studio {name} could not be loaded: {error}	სტუდია {name} ვერ ჩაიტვირთა: {error}
 	Audio Input	აუდიო შეყვანა
 	Audio Output	აუდიო გამოტანა
+	Import notes	იმპორტის შენიშვნები
+	Export notes	ექსპორტის შენიშვნები
+	Caption files	სუბტიტრების ფაილები

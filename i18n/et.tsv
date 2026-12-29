@@ -7126,3 +7126,6 @@ export.summary	Low	madal
 	The studio {name} could not be loaded: {error}	Stuudiot {name} ei õnnestunud laadida: {error}
 	Audio Input	Heli sisend
 	Audio Output	Heli väljund
+	Import notes	Impordi märkused
+	Export notes	Ekspordi märkused
+	Caption files	Subtiitrifailid

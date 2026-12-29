@@ -7134,3 +7134,6 @@
 	The studio {name} could not be loaded: {error}	Não foi possível carregar o estúdio {name}: {error}
 	Audio Input	Entrada de áudio
 	Audio Output	Saída de áudio
+	Import notes	Observações da importação
+	Export notes	Observações da exportação
+	Caption files	Arquivos de legendas

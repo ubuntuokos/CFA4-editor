@@ -7124,3 +7124,6 @@
 	The studio {name} could not be loaded: {error}	Impossibile caricare lo studio {name}: {error}
 	Audio Input	Ingresso audio
 	Audio Output	Uscita audio
+	Import notes	Note di importazione
+	Export notes	Note di esportazione
+	Caption files	File di sottotitoli

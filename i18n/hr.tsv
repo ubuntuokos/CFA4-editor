@@ -7126,3 +7126,6 @@ export.summary	Low	niska
 	The studio {name} could not be loaded: {error}	Studio {name} nije moguće učitati: {error}
 	Audio Input	Audioulaz
 	Audio Output	Audioizlaz
+	Import notes	Napomene o uvozu
+	Export notes	Napomene o izvozu
+	Caption files	Datoteke titlova

@@ -7124,3 +7124,6 @@ export.summary	Low	laag
 	The studio {name} could not be loaded: {error}	De studio {name} kon niet worden geladen: {error}
 	Audio Input	Audio-ingang
 	Audio Output	Audio-uitgang
+	Import notes	Opmerkingen bij importeren
+	Export notes	Opmerkingen bij exporteren
+	Caption files	Ondertitelbestanden

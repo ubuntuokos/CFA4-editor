@@ -7107,3 +7107,6 @@
 	The studio {name} could not be loaded: {error}	Не удалось загрузить студию {name}: {error}
 	Audio Input	Аудиовход
 	Audio Output	Аудиовыход
+	Import notes	Замечания при импорте
+	Export notes	Замечания при экспорте
+	Caption files	Файлы субтитров

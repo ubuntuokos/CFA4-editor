@@ -7126,3 +7126,6 @@ export.summary	Low	lav
 	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
 	Audio Input	Lydindgang
 	Audio Output	Lydudgang
+	Import notes	Noter om import
+	Export notes	Noter om eksport
+	Caption files	Undertekstfiler

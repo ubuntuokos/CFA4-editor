@@ -7126,3 +7126,6 @@ export.summary	Low	төмен
 	The studio {name} could not be loaded: {error}	{name} студиясын жүктеу мүмкін болмады: {error}
 	Audio Input	Аудио кіріс
 	Audio Output	Аудио шығыс
+	Import notes	Импорт ескертпелері
+	Export notes	Экспорт ескертпелері
+	Caption files	Субтитр файлдары

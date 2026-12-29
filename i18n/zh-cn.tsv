@@ -7121,3 +7121,6 @@
 	The studio {name} could not be loaded: {error}	无法加载工作室 {name}：{error}
 	Audio Input	音频输入
 	Audio Output	音频输出
+	Import notes	导入说明
+	Export notes	导出说明
+	Caption files	字幕文件

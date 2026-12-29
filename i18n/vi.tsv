@@ -7124,3 +7124,6 @@ export.summary	Low	thấp
 	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
 	Audio Input	Đầu vào âm thanh
 	Audio Output	Đầu ra âm thanh
+	Import notes	Ghi chú nhập
+	Export notes	Ghi chú xuất
+	Caption files	Tệp phụ đề

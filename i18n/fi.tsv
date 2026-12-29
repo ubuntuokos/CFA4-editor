@@ -7126,3 +7126,6 @@ export.summary	Low	matala
 	The studio {name} could not be loaded: {error}	Studiota {name} ei voitu ladata: {error}
 	Audio Input	Äänitulo
 	Audio Output	Äänilähtö
+	Import notes	Tuonnin huomautukset
+	Export notes	Viennin huomautukset
+	Caption files	Tekstitystiedostot

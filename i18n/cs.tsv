@@ -7124,3 +7124,6 @@ export.summary	Low	nízká
 	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
 	Audio Input	Zvukový vstup
 	Audio Output	Zvukový výstup
+	Import notes	Poznámky k importu
+	Export notes	Poznámky k exportu
+	Caption files	Soubory titulků

@@ -7133,3 +7133,6 @@
 	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}
 	Audio Input	オーディオ入力
 	Audio Output	オーディオ出力
+	Import notes	インポートの注意点
+	Export notes	エクスポートの注意点
+	Caption files	字幕ファイル

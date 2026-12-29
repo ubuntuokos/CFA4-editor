@@ -7123,3 +7123,6 @@ export.summary	Low	低
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
 	Audio Input	音訊輸入
 	Audio Output	音訊輸出
+	Import notes	匯入說明
+	Export notes	匯出說明
+	Caption files	字幕檔案
