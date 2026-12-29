@@ -10,9 +10,13 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+cfa4-isobmff = { path = "../isobmff" }
 cfa4-render-contracts = { path = "../render-contracts" }
 cfa4-tasks = { path = "../tasks" }
 cfa4-time = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.27"
