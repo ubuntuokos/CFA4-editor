@@ -26,6 +26,8 @@ def engine_texts() -> set[str]:
     """English texts of the engine that mention VVC and reach the GUI."""
     lib = (ROOT / "crates" / "ffmpeg" / "src" / "lib.rs").read_text(encoding="utf-8")
     texts = {m for m in re.findall(r'purpose: "([^"]+)"', lib) if VVC.search(m)}
+    decoder = (ROOT / "crates" / "codecs" / "src" / "vvc.rs").read_text(encoding="utf-8")
+    texts |= {m for m in re.findall(r'(?:purpose|role): "([^"]+)"', decoder) if VVC.search(m)}
     export = (ROOT / "crates" / "export" / "src" / "lib.rs").read_text(encoding="utf-8")
     texts |= {m for m in re.findall(r'Format::Vvc => "([^"]+)"', export) if VVC.search(m)}  # not the ids
     return texts
@@ -55,6 +57,7 @@ def test_there_are_vvc_texts_to_check() -> None:
     texts = vvc_texts()
     assert "H.266/VVC software encoding (VVenC)" in texts
     assert "H.266 (VVC)" in texts
+    assert "H.266/VVC decoding (VVdeC)" in texts, "the VVdeC row of the restricted codecs"
 
 
 def test_every_vvc_text_has_hu_es_and_zh_cn_lines() -> None:

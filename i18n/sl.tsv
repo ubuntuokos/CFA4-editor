@@ -7379,3 +7379,7 @@ export.summary	Low	nizka
 	Spatial Analysis Results	Rezultati prostorske analize
 	Apply Spatial Findings	Uporabi prostorske rezultate
 	Add Spatial Markers	Dodaj prostorske oznake
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Dekodiranje H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Dekodiranje H.266/VVC (ločen proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Nameščeni paket omejenih kodekov ({extras}) ne ustreza CFA4 ({base}). Posodobite oba skupaj: {command}
