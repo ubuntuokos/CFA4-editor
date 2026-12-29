@@ -88,6 +88,23 @@ also splits captions.
   playhead reaches it, not while a field is being edited). Automation ids: `text.tab.Captions`, `text.captions.add|split|merge|delete|export|search|track`,
   `text.captions.<id>.in|out|text|goto|row`, `text.captions.style.*`, `text.captions.styles` (the style editor window; its widgets are `text.captions.styles.*`).
 
+## Concurrent edits (revisions)
+
+Every caption track has a `revision` (in `captions.list`); each change raises it by one, and undo
+and redo raise it too. A command that changes a track (`captions.setText`, `setCue`, `setTimes`,
+`add`, `delete`, `split`, `merge`, `move`, `trim`, `duplicate`, `setTrack`, `setStyle`,
+`deleteTrack`) takes `expectedRevision`. When the track is at another revision the command is
+refused with `CONFLICT_STALE_REVISION` and writes nothing; the error lists what changed, and
+`captions.changes` (`track`, `sinceRevision`) returns the same as data. A successful command
+answers with `trackRevision`, the revision to send next.
+
+- **CLI, control channel, MCP:** `expectedRevision` is required. Without it the command is refused
+  with `EXPECTED_REVISION_REQUIRED`; `"expectedRevision": "any"` overwrites knowingly.
+- **Qt6 GUI:** sends the revision it last showed. On a conflict a dialog lists the changes and asks:
+  **Discard** (drop my change, show the track as it is now; the default button) or **Overwrite**
+  (apply my change on top of the current revision). Automation ids: `captions.conflict`,
+  `captions.conflict.changes|discard|overwrite`.
+
 ## Captions and cues from a narration
 
 A natural voice says how long every sound takes, so CFA4 knows when each word of a generated

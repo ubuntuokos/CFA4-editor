@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..caption_conflict import CaptionRevisions
 from ..design import scale
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
@@ -487,6 +488,8 @@ class CaptionsTab(QWidget):
 
     def set_data(self, data: Any) -> None:
         self.data = data if isinstance(data, dict) else {}
+        # F3.4: the revisions shown are the base of the next change (AC-16)
+        self.panel.revisions.set_tracks(self.tracks())
         self.stack.setCurrentWidget(self.body if self.tracks() else self.empty)
         self._fill()
         self._refresh_styles()
@@ -853,6 +856,7 @@ class TextPanel(QWidget):
         super().__init__(parent)
         self.setObjectName("panel.Text")
         self.engine = engine
+        self.revisions = CaptionRevisions()  # F3.4: the caption revisions the GUI last showed
         self.sequence: dict[str, Any] | None = None
         self.formats: list[str] = []
         self.speech = False

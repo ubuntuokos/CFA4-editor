@@ -340,6 +340,12 @@ pub enum EngineError {
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
     )]
     StaleRevision { track: u64, expected: u64, current: u64, changes: String },
+    /// F3.4: an external entry (CLI, control channel, MCP) ran a caption-changing command without
+    /// `expectedRevision` (AC-16).
+    #[error(
+        "EXPECTED_REVISION_REQUIRED: `{0}` changes a caption track, so it needs `expectedRevision` (the track's `revision` from `captions.list`), or `\"any\"` to overwrite knowingly; nothing was changed"
+    )]
+    ExpectedRevisionRequired(String),
     /// E1: a prepared plan's `baseRevision` is not the project's current revision.
     #[error("PLAN_REVISION_CONFLICT: plan expected revision {expected}, project is at {current}; nothing was changed")]
     PlanRevisionConflict { expected: u64, current: u64 },
@@ -1220,6 +1226,7 @@ impl Session {
         }
         // the project before a top-level command: caption tracks it changes get a new revision
         let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
+        let revised_track = (self.exec_depth == 0 && caption_revision::is_guarded(id)).then(|| caption_revision::target_track(self, &params)).flatten();
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -1232,6 +1239,10 @@ impl Session {
         }
         if let (Some(before), true) = (&before, r.is_ok()) {
             caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
+        }
+        let mut r = r;
+        if let Ok(reply) = &mut r {
+            caption_revision::add_track_revision(self, revised_track, reply);
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);

@@ -9900,6 +9900,11 @@
   },
   {
    "from": "cfa4-cli/main.rs",
+   "item": "caption_revision",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
    "item": "media_pool",
    "to": "cfa4-engine"
   },
