@@ -7121,3 +7121,12 @@
 	The studio {name} could not be loaded: {error}	无法加载工作室 {name}：{error}
 	Audio Input	音频输入
 	Audio Output	音频输出
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM 格式正确，并指明了合成、有效期和密钥 (ST 430-1 节 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM 签名验证通过，并覆盖两个经过认证的部分 (ST 430-1 节 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM 有效期包含检查时刻 (ST 430-1 节 6.3.7 和 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM 用于软件包中的某个合成 (ST 430-1 节 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM 为其合成中的每个加密轨道文件提供了密钥 (ST 430-1 节 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM 的接收方是给定的目标设备证书 (ST 430-1 节 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM 中没有其合成未使用的密钥 (ST 430-1 节 6.3.9)
+	KDM Delivery	KDM 交付

@@ -7132,3 +7132,12 @@
 	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}
 	Audio Input	Input Audio
 	Audio Output	Output Audio
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM terbentuk dengan benar dan menyebut komposisi, masa berlaku, dan kunci (ST 430-1 bagian 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Tanda tangan KDM terverifikasi dan mencakup kedua bagian yang diautentikasi (ST 430-1 bagian 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Masa berlaku KDM mencakup waktu pemeriksaan (ST 430-1 bagian 6.3.7 dan 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM ditujukan untuk komposisi dalam paket (ST 430-1 bagian 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM memiliki kunci untuk setiap berkas trek terenkripsi dalam komposisinya (ST 430-1 bagian 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Penerima KDM adalah sertifikat perangkat target yang diberikan (ST 430-1 bagian 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM tidak memiliki kunci yang tidak digunakan komposisinya (ST 430-1 bagian 6.3.9)
+	KDM Delivery	Pengiriman KDM

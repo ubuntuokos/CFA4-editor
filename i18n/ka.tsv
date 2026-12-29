@@ -7127,3 +7127,12 @@ export.summary	Low	დაბალი
 	The studio {name} could not be loaded: {error}	სტუდია {name} ვერ ჩაიტვირთა: {error}
 	Audio Input	აუდიო შეყვანა
 	Audio Output	აუდიო გამოტანა
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM სწორადაა აგებული და მიუთითებს კომპოზიციას, მოქმედების ვადასა და გასაღებებს (ST 430-1 ნაწილი 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM-ის ხელმოწერა მოწმდება და ორივე ავთენტიფიცირებულ ნაწილს მოიცავს (ST 430-1 ნაწილი 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM-ის მოქმედების ვადა მოიცავს შემოწმების მომენტს (ST 430-1 ნაწილები 6.3.7 და 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM პაკეტის კომპოზიციისთვისაა განკუთვნილი (ST 430-1 ნაწილი 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM-ს აქვს გასაღები თავისი კომპოზიციის თითოეული დაშიფრული ტრეკის ფაილისთვის (ST 430-1 ნაწილი 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM-ის ადრესატი მითითებული სამიზნე მოწყობილობის სერტიფიკატია (ST 430-1 ნაწილი 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-ში არ არის გასაღები, რომელსაც მისი კომპოზიცია არ იყენებს (ST 430-1 ნაწილი 6.3.9)
+	KDM Delivery	KDM-ის მიწოდება

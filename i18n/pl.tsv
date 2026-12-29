@@ -7124,3 +7124,12 @@ export.summary	Low	niska
 	The studio {name} could not be loaded: {error}	Nie można wczytać studia {name}: {error}
 	Audio Input	Wejście audio
 	Audio Output	Wyjście audio
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM jest poprawnie zbudowany i wskazuje kompozycję, okres ważności oraz klucze (ST 430-1 punkt 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Podpis KDM jest poprawny i obejmuje obie uwierzytelniane części (ST 430-1 punkt 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Okres ważności KDM obejmuje chwilę sprawdzenia (ST 430-1 punkty 6.3.7 i 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM jest przeznaczony dla kompozycji z pakietu (ST 430-1 punkt 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM ma klucz dla każdego zaszyfrowanego pliku ścieżki swojej kompozycji (ST 430-1 punkt 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Odbiorcą KDM jest podany certyfikat urządzenia docelowego (ST 430-1 punkt 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM nie zawiera klucza, którego jego kompozycja nie używa (ST 430-1 punkt 6.3.9)
+	KDM Delivery	Dostarczenie KDM

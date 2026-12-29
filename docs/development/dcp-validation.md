@@ -208,6 +208,32 @@ rules' business (a subtitle document without one is `DCP.RDD52.010`'s). The subt
 language-tag reading (R0.1). It is an optional rule of `smpte-cinema` 5, `interop-cinema` 4,
 `subtitle-accessibility` 2 and `delivery-preflight` 5; older versions are unchanged.
 
+## Key Delivery Messages (DCP-31, DCP-32)
+
+`cfa4_dcp::kdm_public::read_public` reads the **public part** of a KDM and checks its XML signature **without any
+key**: the message id, the composition, the validity window, the `KeyIdList`, the `Recipient` and the number of
+`EncryptedKey` blocks (their content is never read), so no key material can reach a result, a log line or a report.
+`DCP.KDM.001` to `007` use it; they belong to the built-in profile `kdm-delivery` (version 1) and to no other,
+so the other profiles and their reports are unchanged. `dcp.validate` takes `kdm` (a path or a list of paths,
+at most 64), `recipientCertificate` (PEM or DER) and `at` (an RFC 3339 time; the time of the run when absent).
+Without a KDM every KDM rule is `SKIPPED` ("no KDM was given"), never `PASS`.
+
+| Rule | Checks | Result when it does not hold |
+|---|---|---|
+| `DCP.KDM.001` | well-formed, names a composition, a readable validity window, key ids and an encrypted key block | FAIL |
+| `DCP.KDM.002` | the signature verifies and covers both authenticated parts | FAIL; WARNING when only the signer's chain breaks ST 430-2 (trust is not decided here) |
+| `DCP.KDM.003` | the validity window contains `at` | WARNING |
+| `DCP.KDM.004` | the KDM's composition is one of the package | FAIL |
+| `DCP.KDM.005` | the KDM has a key id for every encrypted track file of that composition | FAIL (the key id is named) |
+| `DCP.KDM.006` | the `Recipient` (issuer name and serial number) is the given target certificate | WARNING; `SKIPPED` without a certificate |
+| `DCP.KDM.007` | the KDM has no key id the composition does not use | informational (`PASS` with a message) |
+
+`DCP.KDM.006` compares issuer and serial number, not a thumbprint: the public part of a KDM does not carry one (only
+the encrypted blocks do; plan chapter 20.4, owner decision 2026-12-28). The KDM is named in a finding by its file
+name and SHA-256 and the time of the check. A KDM's own decryption (`dcp.loadKdm`) is another project's and is
+unchanged. The titles of the rules and of the profile (`KDM Delivery`) are in
+`i18n/required/CFA4-DCP-VALIDATION-001-kdm.keys` and in all 32 full catalogues.
+
 ## Linux packages (DCP-18, DCP-30)
 
 The `.deb`, the Flatpak, the AppImage and the tarball all ship `cfa4-cli`, the engine that serves `dcp.validate*`,

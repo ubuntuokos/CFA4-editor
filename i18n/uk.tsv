@@ -7107,3 +7107,12 @@
 	The studio {name} could not be loaded: {error}	Не вдалося завантажити студію {name}: {error}
 	Audio Input	Аудіовхід
 	Audio Output	Аудіовихід
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM правильно сформовано, і він указує композицію, строк дії та ключі (ST 430-1 розділ 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Підпис KDM перевіряється й охоплює обидві автентифіковані частини (ST 430-1 розділ 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Строк дії KDM включає момент перевірки (ST 430-1 розділи 6.3.7 і 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM призначено для композиції з пакета (ST 430-1 розділ 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	У KDM є ключ для кожного зашифрованого файлу доріжки його композиції (ST 430-1 розділ 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Отримувач KDM — указаний сертифікат цільового пристрою (ST 430-1 розділ 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	У KDM немає ключа, який його композиція не використовує (ST 430-1 розділ 6.3.9)
+	KDM Delivery	Доставка KDM

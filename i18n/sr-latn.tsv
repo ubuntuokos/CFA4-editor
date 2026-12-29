@@ -7126,3 +7126,12 @@ export.summary	Low	nizak
 	The studio {name} could not be loaded: {error}	Studio {name} nije moguće učitati: {error}
 	Audio Input	Audio ulaz
 	Audio Output	Audio izlaz
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM je ispravno formiran i navodi kompoziciju, period važenja i ključeve (ST 430-1 odeljak 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Potpis KDM-a je proveren i obuhvata oba overena dela (ST 430-1 odeljak 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Period važenja KDM-a obuhvata trenutak provere (ST 430-1 odeljci 6.3.7 i 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM je namenjen kompoziciji iz paketa (ST 430-1 odeljak 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM ima ključ za svaku šifrovanu datoteku trake svoje kompozicije (ST 430-1 odeljak 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Primalac KDM-a je zadati sertifikat ciljnog uređaja (ST 430-1 odeljak 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM nema ključ koji njegova kompozicija ne koristi (ST 430-1 odeljak 6.3.9)
+	KDM Delivery	Isporuka KDM-a

@@ -7126,3 +7126,12 @@ export.summary	Low	lav
 	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
 	Audio Input	Lydindgang
 	Audio Output	Lydudgang
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM'en er velformet og angiver en komposition, en gyldighedsperiode og nøgler (ST 430-1 afsnit 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM'ens signatur kan verificeres og dækker begge godkendte dele (ST 430-1 afsnit 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM'ens gyldighedsperiode omfatter tidspunktet for kontrollen (ST 430-1 afsnit 6.3.7 og 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM'en er til en komposition i pakken (ST 430-1 afsnit 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM'en har en nøgle til hver krypteret sporfil i sin komposition (ST 430-1 afsnit 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM'ens modtager er det angivne certifikat for målenheden (ST 430-1 afsnit 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM'en har ingen nøgle, som dens komposition ikke bruger (ST 430-1 afsnit 6.3.9)
+	KDM Delivery	KDM-levering
