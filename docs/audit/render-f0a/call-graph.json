@@ -13894,11 +13894,6 @@
   },
   {
    "from": "cfa4-engine/narration.rs",
-   "item": "CaptionFormat",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/narration.rs",
    "item": "TrackItem",
    "to": "cfa4-project"
   },

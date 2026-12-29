@@ -414,7 +414,7 @@ graph LR
 | `cfa4-engine/mxf_labels.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-engine/narration.rs` | `cfa4-audio-dsp` | `resample` |
 | `cfa4-engine/narration.rs` | `cfa4-export` | `Progress`, `Report` |
-| `cfa4-engine/narration.rs` | `cfa4-project` | `CaptionFormat`, `TrackItem` |
+| `cfa4-engine/narration.rs` | `cfa4-project` | `TrackItem` |
 | `cfa4-engine/narration.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/objects.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-engine/objects.rs` | `cfa4-project` | `ClipId`, `ItemId`, `object` |
