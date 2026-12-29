@@ -26,6 +26,8 @@
 //! Optional speaker labelling runs afterwards ([`crate::diarize`]).
 
 mod align;
+#[cfg(feature = "whisper-burn")]
+pub mod burn_enc;
 mod model;
 pub mod tokenizer;
 
@@ -59,6 +61,10 @@ pub struct Whisper {
     alignment_heads: Vec<(usize, usize)>,
     suppress: Vec<u32>,
     begin_suppress: Vec<u32>,
+    /// The encoder on the GPU (R3.2), when the router chose one. Dropped for good on the first
+    /// error another device could survive; the candle encoder then does the work.
+    #[cfg(feature = "whisper-burn")]
+    gpu_encoder: Mutex<Option<Box<dyn cfa4_ai_runtime::Session>>>,
 }
 
 impl Whisper {
@@ -81,7 +87,56 @@ impl Whisper {
             .map(|a| a.iter().filter_map(|x| x.as_u64().map(|v| v as u32)).collect())
             .unwrap_or_else(|| vec![220, tok.eot]);
         let model = Model::load(cfg, weights).map_err(merr)?;
-        Ok(Self { id: id.to_string(), model: Mutex::new(model), tok, alignment_heads, suppress, begin_suppress })
+        Ok(Self {
+            id: id.to_string(),
+            model: Mutex::new(model),
+            tok,
+            alignment_heads,
+            suppress,
+            begin_suppress,
+            #[cfg(feature = "whisper-burn")]
+            gpu_encoder: Mutex::new(None),
+        })
+    }
+
+    /// Runs the encoder of this model on `session` (a GPU graph loaded through the router) from
+    /// now on. Any later failure that another device could survive switches back to candle.
+    #[cfg(feature = "whisper-burn")]
+    pub fn use_gpu_encoder(&self, session: Box<dyn cfa4_ai_runtime::Session>) {
+        *self.gpu_encoder.lock().unwrap_or_else(|e| e.into_inner()) = Some(session);
+    }
+
+    /// The device the encoder runs on, for the UI and `perf.stats`.
+    #[cfg(feature = "whisper-burn")]
+    pub fn encoder_device(&self) -> Option<cfa4_ai_runtime::DeviceInfo> {
+        self.gpu_encoder.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|s| s.device_info())
+    }
+
+    /// Encodes one 30 s window: on the GPU when a session is set, else (or after a GPU failure) with candle.
+    fn encode(&self, m: &mut Model, win: Vec<f32>, n_mels: usize) -> Result<Tensor, SpeechError> {
+        #[cfg(feature = "whisper-burn")]
+        {
+            let mut slot = self.gpu_encoder.lock().unwrap_or_else(|e| e.into_inner());
+            if let Some(session) = slot.as_mut() {
+                let run = cfa4_ai_runtime::Tensor::f32(vec![1, n_mels, N_FRAMES], win.clone()).and_then(|t| {
+                    let mut inputs = cfa4_ai_runtime::Tensors::new();
+                    inputs.insert("mel", t)?;
+                    session.run(&inputs)
+                });
+                let features = run.and_then(|out| {
+                    let t = out.require("audio_features")?;
+                    let data = t.as_f32().ok_or_else(|| cfa4_ai_runtime::AiError::Other("audio_features is not f32".into()))?;
+                    Tensor::from_vec(data.to_vec(), t.shape().to_vec(), &m.device).map_err(|e| cfa4_ai_runtime::AiError::Other(e.to_string()))
+                });
+                match features {
+                    Ok(x) => return Ok(x),
+                    Err(e) if e.falls_back() => *slot = None, // candle takes over, the GPU session is gone
+                    Err(e) => return Err(SpeechError::Model(e.to_string())),
+                }
+            }
+        }
+        let x = Tensor::from_vec(win, (1, n_mels, N_FRAMES), &m.device).map_err(merr)?;
+        m.encoder.forward(&x).map_err(merr)
     }
 
     pub fn languages(&self) -> Vec<String> {
@@ -295,8 +350,7 @@ impl Transcriber for Whisper {
             }
             let seg_frames = N_FRAMES.min(content_frames - seek);
             let win = Self::window(&mel, n_mels, frames, seek);
-            let x = Tensor::from_vec(win, (1, n_mels, N_FRAMES), &m.device).map_err(merr)?;
-            let xa = m.encoder.forward(&x).map_err(merr)?;
+            let xa = self.encode(&mut m, win, n_mels)?;
             if trace {
                 eprintln!("encode {:.3}s", clock.elapsed().as_secs_f64());
             }
