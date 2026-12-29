@@ -243,3 +243,5 @@
 	False color level {n}	False colour level {n}
 	Save the clip's color effects as a .cube or .clf LUT	Save the clip's colour effects as a .cube or .clf LUT
 	not a per-pixel color effect	not a per-pixel colour effect
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	The studio {name} could not be loaded: {error}

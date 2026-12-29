@@ -7058,3 +7058,5 @@
 	Remove the camera profile {name}?	Удалить профиль камеры {name}?
 	Some values were not applied:	Некоторые значения не применены:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камеры и платы захвата, о которых сообщает система, и подключённые карты из камер. CFA4 здесь ничего не записывает.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Не удалось загрузить студию {name}: {error}

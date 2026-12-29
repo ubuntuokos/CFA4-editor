@@ -7074,3 +7074,5 @@ export.summary	Low	低
 	Remove the camera profile {name}?	要移除攝影機設定檔 {name} 嗎？
 	Some values were not applied:	部分值未套用：
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}

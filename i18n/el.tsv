@@ -7077,3 +7077,5 @@ export.summary	Low	χαμηλή
 	Remove the camera profile {name}?	Να αφαιρεθεί το προφίλ κάμερας {name};
 	Some values were not applied:	Ορισμένες τιμές δεν εφαρμόστηκαν:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Οι κάμερες και οι κάρτες σύλληψης που αναφέρει το σύστημα, και οι συνδεδεμένες κάρτες καμερών. Το CFA4 δεν εγγράφει τίποτα εδώ.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Δεν ήταν δυνατή η φόρτωση του στούντιο {name}: {error}

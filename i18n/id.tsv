@@ -7083,3 +7083,5 @@
 	Remove the camera profile {name}?	Hapus profil kamera {name}?
 	Some values were not applied:	Beberapa nilai tidak diterapkan:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak merekam apa pun di sini.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}

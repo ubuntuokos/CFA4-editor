@@ -7077,3 +7077,5 @@ export.summary	Low	lav
 	Remove the camera profile {name}?	Fjern kameraprofilen {name}?
 	Some values were not applied:	Nogle værdier blev ikke anvendt:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}

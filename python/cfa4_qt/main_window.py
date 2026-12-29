@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, crash, dock_commands, locations, theme
+from . import __version__, crash, dock_commands, locations, studio_host, theme
 from .gesture_hud import GestureLayer
 from .commands import Command, CommandRegistry, qt_shortcut
 from .dialogs import ErrorDialog, InterpretFootageDialog, ParamDialog, path_params
@@ -580,6 +580,7 @@ class MainWindow(QMainWindow):
         }
         for name, area in DOCK_PLAN:
             self._dock(name, widgets[name], area)
+        self.studios: list[studio_host.Studio] = []
         # The window itself only ever gets its tab groups through restoreState() (see
         # _default_layout_state and docs/qt-gui.md, "Known Qt issues").
         self._default_state = self._default_layout_state()
@@ -748,6 +749,8 @@ class MainWindow(QMainWindow):
         engine.failure.connect(lambda m: self.events.log(m, error=True))
         engine.stopped.connect(self._on_engine_stopped)
 
+        # installed creative studios (ADR 0025): before the layout is restored, so their docks get theirs back
+        self.studios = studio_host.load_studios(self)
         self._build_local_actions()
         self.menuBar().addMenu(tr("File"))  # placeholder until the registry arrives
         self.resize(1440, 900)
@@ -1332,6 +1335,8 @@ class MainWindow(QMainWindow):
         self._window_actions = bind_free(self, [(a, self._local_keys(cid, k)) for a, cid, k in window_shortcuts], keys) + [
             a for a in window_menu.actions() if a not in {p[0] for p in window_shortcuts}
         ]
+        # after _window_actions: a rebuild deletes those, the studios' actions stay
+        studio_host.add_to_menus(self.studios, self.docks, window_menu, tools_menu, menus.get("menu.File"))
         for a in self._window_actions:
             keys |= {s.toString() for s in a.shortcuts()}
         for a, cid, _k in [*self.local_action_pairs(), *self.tools.shortcut_pairs(), *window_shortcuts]:

@@ -7084,3 +7084,5 @@
 	Remove the camera profile {name}?	カメラプロファイル {name} を削除しますか？
 	Some values were not applied:	一部の値は適用されませんでした:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	システムが報告するカメラとキャプチャカード、および接続されたカメラのメモリカード。CFA4 はここでは何も録画しません。
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}

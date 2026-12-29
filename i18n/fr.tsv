@@ -7080,3 +7080,5 @@
 	Remove the camera profile {name}?	Supprimer le profil de caméra {name} ?
 	Some values were not applied:	Certaines valeurs n’ont pas été appliquées :
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Les caméras et cartes d’acquisition signalées par le système, et les cartes de caméra connectées. CFA4 n’enregistre rien ici.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Impossible de charger le studio {name} : {error}
