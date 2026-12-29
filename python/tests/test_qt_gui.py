@@ -17277,3 +17277,35 @@ def test_export_range_follows_the_in_out_marks(app, tmp_path: Path):
         assert dialog.range.currentData() == "inOut"
     finally:
         engine.stop()
+
+
+def test_timeline_track_header_context_menu(app) -> None:  # type: ignore[no-untyped-def]
+    """A track header's right-click adds or deletes tracks; the empty column has the dialogs."""
+    from PySide6 import QtWidgets
+
+    from cfa4_qt.panels.timeline import Row
+    from cfa4_qt.panels.timeline_menus import track_header_menu
+
+    ran: list[tuple[str, dict[str, object]]] = []
+
+    class Host:
+        sequence = None
+
+        def command_enabled(self, _cid: str) -> bool:
+            return True
+
+        def run_menu_command(self, cid: str, params: dict[str, object]) -> None:
+            ran.append((cid, params))
+
+    parent = QtWidgets.QWidget()
+    row = Row(7, "V1", "video", 0, 30, {"id": 7})
+    menu = track_header_menu(parent, Host(), row)  # type: ignore[arg-type]
+    names = [a.objectName().rsplit(".", 1)[-1] for a in menu.actions() if not a.isSeparator()]
+    assert names == ["addTrack", "addTracks", "deleteTrack", "deleteTracks"]
+    for a in menu.actions():
+        if not a.isSeparator():
+            a.trigger()
+    assert ran[0] == ("sequence.addTracks", {"video": 1, "audio": 0, "videoAfter": row.short})
+    assert ran[2] == ("sequence.deleteTrack", {"track": 7})
+    empty = track_header_menu(parent, Host(), None)  # type: ignore[arg-type]
+    assert [a.objectName().rsplit(".", 1)[-1] for a in empty.actions() if not a.isSeparator()] == ["addTracks", "deleteTracks"]

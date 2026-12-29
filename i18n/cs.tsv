@@ -6957,3 +6957,5 @@ export.summary	Low	nízká
 	Clip settings: {settings}	Nastavení klipu: {settings}
 	Sequence settings: {settings}	Nastavení sekvence: {settings}
 	Select one clip in the Timeline, or one item in the Project panel, to rename	K přejmenování vyberte jeden klip na časové ose nebo jednu položku v panelu Projekt
+	Add Track	Přidat stopu
+	Delete Track	Odstranit stopu

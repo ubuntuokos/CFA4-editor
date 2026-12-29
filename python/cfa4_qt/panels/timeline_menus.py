@@ -77,6 +77,32 @@ class MenuHost(Protocol):
         ...
 
 
+def track_header_menu(parent: QWidget, host: MenuHost, row: Any) -> QMenu:
+    """The menu of a right-clicked track header: add or delete tracks there, or through the Sequence
+    menu's dialogs; on the empty part of the column (``row`` None) only the dialogs
+    (upstream #3746, ``timeline.track.<V1>.menu.<item>``)."""
+    prefix = f"timeline.track.{row.short if row is not None else 'column'}.menu"
+    menu = QMenu(parent)
+    menu.setObjectName(prefix)
+
+    def item(key: str, label: str, cid: str, params: dict[str, Any]) -> None:
+        a = menu.addAction(tr(label))
+        a.setObjectName(f"{prefix}.{key}")
+        a.setEnabled(host.command_enabled(cid))
+        a.triggered.connect(lambda _c=False: host.run_menu_command(cid, params))
+
+    if row is not None:
+        add: dict[str, Any] = {"video": int(row.kind == "video"), "audio": int(row.kind == "audio")}
+        add[f"{row.kind}After"] = row.short
+        item("addTrack", N_("Add Track"), "sequence.addTracks", add)
+    item("addTracks", N_("Add Tracks…"), "sequence.addTracks", {})
+    menu.addSeparator()
+    if row is not None:
+        item("deleteTrack", N_("Delete Track"), "sequence.deleteTrack", {"track": row.track_id})
+    item("deleteTracks", N_("Delete Tracks…"), "sequence.deleteTracks", {})
+    return menu
+
+
 def swatch(color: str) -> QIcon:
     pm = QPixmap(12, 12)
     pm.fill(QColor(color))

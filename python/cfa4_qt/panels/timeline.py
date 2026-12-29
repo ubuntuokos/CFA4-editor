@@ -2697,7 +2697,11 @@ class TimelineCanvas(QWidget):
                 self._popup(self.caption_track_menu(head[1]), global_pos)
             return
         host = self.menu_host
-        if host is None or self.sequence is None or pos.x() < z(HEADER_W):
+        if host is None or self.sequence is None:
+            return
+        if pos.x() < z(HEADER_W):
+            if pos.y() >= z(RULER_H):
+                self._popup(timeline_menus.track_header_menu(self, host, self.row_at(pos.y())), global_pos)
             return
         if pos.y() < z(RULER_H):
             marker = self.marker_at(pos)

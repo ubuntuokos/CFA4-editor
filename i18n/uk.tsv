@@ -6940,3 +6940,5 @@
 	Clip settings: {settings}	Параметри кліпу: {settings}
 	Sequence settings: {settings}	Параметри секвенції: {settings}
 	Select one clip in the Timeline, or one item in the Project panel, to rename	Щоб перейменувати, виберіть один кліп на таймлайні або один елемент на панелі «Проєкт»
+	Add Track	Додати доріжку
+	Delete Track	Видалити доріжку

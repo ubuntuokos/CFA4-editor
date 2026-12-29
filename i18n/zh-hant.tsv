@@ -6956,3 +6956,5 @@ export.summary	Low	低
 	Clip settings: {settings}	剪輯設定：{settings}
 	Sequence settings: {settings}	序列設定：{settings}
 	Select one clip in the Timeline, or one item in the Project panel, to rename	請在時間軸中選取一個剪輯，或在專案面板中選取一個項目，以便重新命名
+	Add Track	新增單一軌道
+	Delete Track	刪除此軌道

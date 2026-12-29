@@ -6960,3 +6960,5 @@ export.summary	Low	nizka
 	Clip settings: {settings}	Nastavitve posnetka: {settings}
 	Sequence settings: {settings}	Nastavitve sekvence: {settings}
 	Select one clip in the Timeline, or one item in the Project panel, to rename	Za preimenovanje izberite en posnetek na časovnici ali en element v plošči Projekt
+	Add Track	Dodaj sled
+	Delete Track	Izbriši sled
