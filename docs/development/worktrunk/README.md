@@ -19,7 +19,7 @@ AI-val automatizált fejlesztői eszköztárhoz tartozik).
 
 | Fájl | Tartalom | SHA-256 |
 |---|---|---|
-| [`CFA4-DEV-WORKTRUNK-001-1.1.md`](CFA4-DEV-WORKTRUNK-001-1.1.md) | 1.1 jóváhagyott terv: F0–F5, WT-AC-01–15, biztonsági szabályok, visszaállítás | `ce9ad723…3c609ecd` |
+| [`CFA4-DEV-WORKTRUNK-001-1.1.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/worktrunk/CFA4-DEV-WORKTRUNK-001-1.1.md) | 1.1 jóváhagyott terv: F0–F5, WT-AC-01–15, biztonsági szabályok, visszaállítás | `ce9ad723…3c609ecd` |
 
 ## Forrás (provenance)
 

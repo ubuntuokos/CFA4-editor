@@ -41,6 +41,9 @@ chmod 755 "$STAGE/usr/bin/cfa4-fetch"
 install -d "$STAGE/usr/libexec/cfa4"
 printf '#!/bin/sh\necho "cfa4-system-helper (deb-contents-check stand-in)"\n' >"$STAGE/usr/libexec/cfa4/cfa4-system-helper"
 chmod 755 "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
+# stand-in for the PostgreSQL cluster setup (CFA4-DATA-PG-001 PG-V3)
+printf '#!/bin/sh\necho "cfa4-db-setup (deb-contents-check stand-in)"\n' >"$STAGE/usr/libexec/cfa4/cfa4-db-setup"
+chmod 755 "$STAGE/usr/libexec/cfa4/cfa4-db-setup"
 # shellcheck source=packaging/ffmpeg-version.env
 . "$ROOT/packaging/ffmpeg-version.env"
 ffmpeg="$FFMPEG_DEB/opt/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION"

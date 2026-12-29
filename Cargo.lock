@@ -1131,6 +1131,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-camera-core"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-canopus"
 version = "0.10.0"
 dependencies = [
@@ -1610,6 +1620,7 @@ dependencies = [
  "cfa4-audit",
  "cfa4-auro",
  "cfa4-av1",
+ "cfa4-camera-core",
  "cfa4-captions",
  "cfa4-cfx",
  "cfa4-cinema-pkg",
@@ -1763,6 +1774,18 @@ version = "0.10.0"
 dependencies = [
  "boa_engine",
  "cfa4-time",
+]
+
+[[package]]
+name = "cfa4-expr-host"
+version = "0.10.0"
+dependencies = [
+ "cfa4-expr",
+ "cfa4-sandbox",
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -2595,6 +2618,7 @@ dependencies = [
 name = "cfa4-project"
 version = "0.10.0"
 dependencies = [
+ "cfa4-camera-core",
  "cfa4-color",
  "cfa4-geom",
  "cfa4-media",
@@ -3151,8 +3175,10 @@ dependencies = [
  "cfa4-texture-backend",
  "cfa4-texture-host",
  "cfa4-texture-model",
+ "pollster",
  "serde_json",
  "sha2",
+ "wgpu",
 ]
 
 [[package]]
@@ -3163,6 +3189,7 @@ dependencies = [
  "cfa4-texture-host",
  "cfa4-texture-ktx",
  "cfa4-texture-model",
+ "cfa4-texture-nntc",
  "miniz_oxide 0.9.1",
  "serde",
  "serde_json",

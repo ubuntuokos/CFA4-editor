@@ -1036,6 +1036,7 @@
 	Size	大小
 	Corner Radius	圆角半径
 	Polygon Sides	多边形边数
+	Trim Path	修剪路径
 	Fill	填充
 	Stroke	描边
 	Stroke 2	描边 2
@@ -2372,6 +2373,7 @@
 	Rack	移焦进度
 	Show Home	显示主页
 	Show Mask Tracker Preview	显示遮罩跟踪器预览
+	Desktop notifications for long work and decisions	长时间任务和待决事项的桌面通知
 	Show Only Noise	仅显示噪点
 	Show Open Dialog	显示打开对话框
 	Show Project Load Error Dialog	显示项目加载错误对话框
@@ -6680,6 +6682,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
 	Analyzing audio…	正在分析音频…
+	unknown	未知
+	Free memory {free}, reserved {reserved}	可用内存 {free}，已预留 {reserved}
+	Processors reserved {reserved} of {budget}	已预留处理器 {reserved}/{budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}：可用显存 {free}，已预留 {reserved}
+	Waiting for your decision	等待您的决定
+	External request: {who}	外部请求：{who}
 	Insert the selected words at the playhead	在播放指示器处插入所选文字
 	Overwrite with the selected words at the playhead	在播放指示器处用所选文字覆盖
 	Show Source Transcript (Shift+Z)	显示源转录文本（Shift+Z）
@@ -6701,6 +6709,10 @@
 	Track plane forward and apply	向前跟踪平面并应用
 	Tracking {done}/{total}	正在跟踪 {done}/{total}
 	Plane applied	已应用平面
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	内核检测到
+	Kernel driver	内核驱动程序
+	Reported by the hardware, not measured.	由硬件报告，未经实测。
 	External source: {summary}	外部来源：{summary}
 	{provider}, revision {revision}, {file}	{provider}，修订版 {revision}，{file}
 	{provider}, revision {revision}	{provider}，修订版 {revision}
@@ -6941,9 +6953,6 @@
 	The levels must ascend.	级别必须递增。
 	The monitoring LUT is no longer in the project.	监看 LUT 已不在项目中。
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	内核检测到
-	Kernel driver	内核驱动程序
-	Reported by the hardware, not measured.	由硬件报告，未经实测。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕为明文，因为 Interop 字幕无法加密（ISDCF Doc 14）
 	Note on Picture	在画面上添加备注
 	Click or drag on the Program monitor	在节目监视器上单击或拖动
@@ -7000,8 +7009,64 @@
 	MCA / MGA Labels	MCA / MGA 标签
 	MCA / MGA Labels…	MCA / MGA 标签…
 	Labels:	标签：
+	HEVC 1080p Full HD	HEVC 1080p Full HD
+	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
+	AV1 1080p Full HD	AV1 1080p Full HD
+	AV1 2160p 4K Ultra HD	AV1 2160p 4K Ultra HD
+	iPhone and iPad 1080p HEVC	iPhone 和 iPad 1080p HEVC
+	Archive HEVC High Quality	归档 HEVC 高质量
+	Archive AV1 High Quality	归档 AV1 高质量
+	Archive	归档
+	H.265 (HEVC) 1920×1080, VBR 1 pass, 8 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080，VBR 1 遍，目标 8 Mbps，AAC 320 kbps
+	H.265 (HEVC) 3840×2160, VBR 1 pass, 24 Mbps target, AAC 320 kbps	H.265 (HEVC) 3840×2160，VBR 1 遍，目标 24 Mbps，AAC 320 kbps
+	AV1 1920×1080, VBR 1 pass, 6 Mbps target, AAC 320 kbps	AV1 1920×1080，VBR 1 遍，目标 6 Mbps，AAC 320 kbps
+	AV1 3840×2160, VBR 1 pass, 18 Mbps target, AAC 320 kbps	AV1 3840×2160，VBR 1 遍，目标 18 Mbps，AAC 320 kbps
+	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080（MP4，适用于 Apple 设备），VBR 1 遍，目标 10 Mbps，AAC 320 kbps
+	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC)，沿用序列的帧尺寸和帧率，恒定质量 (CRF 18)，AAC 320 kbps
+	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1，沿用序列的帧尺寸和帧率，恒定质量 (CRF 24)，AAC 320 kbps
 	ST 2046-1 Safe Areas	ST 2046-1 安全区域
 	Safe Area Preset:	安全区域预设：
 	3-D Camera	3D 摄像机
 	Field of View	视野
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 摄像机：跟随摄像机真实的 3D 路径，使有景深且摄像机移动的镜头保持自然。需要真正移动的摄像机；否则使用 Subspace Warp。
+	List Cameras	列出相机
+	Get Camera	获取相机
+	Set Camera	设置相机
+	Delete Camera	删除相机
+	Stopped with the engine	已随引擎一起停止
+	No finished tasks yet.	还没有已结束的任务。
+	{n} unreadable records left out	已略过 {n} 条无法读取的记录
+	Low priority	低优先级
+	High priority	高优先级
+	Move earlier in the queue	在队列中前移
+	Move later in the queue	在队列中后移
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	请用笔在此处书写以进行测试。
+	Copy the report	复制报告
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	手动设置。CFA4 不会运行其中任何命令。
+	Install preview (not run)	安装预览（不会运行）
+	Undo preview (not run)	撤销预览（不会运行）
+	Humanoid profile	人形配置
+	Profile:	配置：
+	Technical animation check, not a medical or biomechanical assessment.	这是动画技术检查，并非医学或生物力学评估。
+	Facing:	正面朝向：
+	Left/right length difference (%):	左右长度差异（%）：
+	Ignored bend (degrees):	忽略的弯曲（度）：
+	Bone roles:	骨骼角色：
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 受保护的宽高比
+	Paint	绘画
+	Add Paint Stroke	添加笔画
+	Remove Paint Stroke	移除笔画
+	Change Paint Stroke	更改笔画
+	Clear Paint Strokes	清除所有笔画
+	List Paint Strokes	列出笔画
+	Camera controls…	摄像头控制…
+	Camera controls	摄像头控制
+	Reset to Defaults	恢复默认值
+	Restore when the camera is reconnected	摄像头重新连接时还原
+	This camera has no controls.	此摄像头没有可控制项。
+	No camera found.	未找到摄像头。
+	Remove the camera profile {name}?	要删除摄像头配置文件 {name} 吗？
+	Some values were not applied:	部分值未应用：
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系统报告的摄像头和采集卡，以及已连接的摄像机存储卡。CFA4 在此处不录制任何内容。

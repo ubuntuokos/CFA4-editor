@@ -1062,6 +1062,7 @@
 	Size	Dimensione
 	Corner Radius	Raggio angoli
 	Polygon Sides	Lati poligono
+	Trim Path	Taglia tracciati
 	Fill	Riempimento
 	Stroke	Contorno
 	Stroke 2	Contorno 2
@@ -2402,6 +2403,7 @@
 	Rack	Cambio
 	Show Home	Mostra Home
 	Show Mask Tracker Preview	Mostra anteprima del tracciamento maschera
+	Desktop notifications for long work and decisions	Notifiche desktop per lavori lunghi e decisioni
 	Show Only Noise	Mostra solo il rumore
 	Show Open Dialog	Mostra finestra Apri
 	Show Project Load Error Dialog	Mostra la finestra di errore di caricamento del progetto
@@ -6700,6 +6702,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva dell’orologio {ppm} ppm, {ms} ms in {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva non è costante (intorno a {times} s), quindi non viene corretta automaticamente
 	Analyzing audio…	Analisi dell’audio…
+	unknown	sconosciuto
+	Free memory {free}, reserved {reserved}	Memoria libera {free}, riservata {reserved}
+	Processors reserved {reserved} of {budget}	Processori riservati {reserved} di {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM libera {free}, riservata {reserved}
+	Waiting for your decision	In attesa della tua decisione
+	External request: {who}	Richiesta esterna: {who}
 	Insert the selected words at the playhead	Inserisci le parole selezionate sulla testina di riproduzione
 	Overwrite with the selected words at the playhead	Sovrascrivi con le parole selezionate sulla testina di riproduzione
 	Show Source Transcript (Shift+Z)	Mostra la trascrizione della sorgente (Shift+Z)
@@ -6721,6 +6729,10 @@
 	Track plane forward and apply	Traccia il piano in avanti e applica
 	Tracking {done}/{total}	Tracciamento {done}/{total}
 	Plane applied	Piano applicato
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Rilevato dal kernel
+	Kernel driver	Driver del kernel
+	Reported by the hardware, not measured.	Dichiarato dall'hardware, non misurato.
 	External source: {summary}	Origine esterna: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisione {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisione {revision}
@@ -6961,9 +6973,6 @@
 	The levels must ascend.	I livelli devono essere crescenti.
 	The monitoring LUT is no longer in the project.	La LUT di monitoraggio non è più nel progetto.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Rilevato dal kernel
-	Kernel driver	Driver del kernel
-	Reported by the hardware, not measured.	Dichiarato dall'hardware, non misurato.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Una composizione Interop cifrata ha i sottotitoli in chiaro, perché i sottotitoli Interop non possono essere cifrati (ISDCF Doc 14)
 	Note on Picture	Nota sull’immagine
 	Click or drag on the Program monitor	Fai clic o trascina sul monitor Programma
@@ -7025,3 +7034,44 @@
 	3-D Camera	Camera 3D
 	Field of View	Campo visivo
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Camera 3D: segue il vero percorso 3D della camera, così le riprese con profondità e camera in movimento restano naturali. Serve una camera che si muova davvero; altrimenti usa Subspace Warp.
+	List Cameras	Elenca le fotocamere
+	Get Camera	Ottieni fotocamera
+	Set Camera	Imposta fotocamera
+	Delete Camera	Elimina fotocamera
+	Stopped with the engine	Interrotta insieme al motore
+	No finished tasks yet.	Ancora nessuna attività conclusa.
+	{n} unreadable records left out	{n} record illeggibili omessi
+	Low priority	Priorità bassa
+	High priority	Priorità alta
+	Move earlier in the queue	Sposta avanti nella coda
+	Move later in the queue	Sposta indietro nella coda
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Disegni qui con la penna per provarla.
+	Copy the report	Copia il rapporto
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Configurazione manuale. CFA4 non esegue nessuno di questi comandi.
+	Install preview (not run)	Anteprima dell'installazione (non eseguita)
+	Undo preview (not run)	Anteprima dell'annullamento (non eseguita)
+	Humanoid profile	Profilo umanoide
+	Profile:	Profilo:
+	Technical animation check, not a medical or biomechanical assessment.	Controllo tecnico dell’animazione, non una valutazione medica o biomeccanica.
+	Facing:	Direzione frontale:
+	Left/right length difference (%):	Differenza di lunghezza sinistra/destra (%):
+	Ignored bend (degrees):	Flessione ignorata (gradi):
+	Bone roles:	Ruoli delle ossa:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Rapporti d'aspetto protetti
+	Paint	Pittura
+	Add Paint Stroke	Aggiungi pennellata
+	Remove Paint Stroke	Rimuovi pennellata
+	Change Paint Stroke	Modifica pennellata
+	Clear Paint Strokes	Cancella pennellate
+	List Paint Strokes	Elenca pennellate
+	Camera controls…	Controlli videocamera…
+	Camera controls	Controlli videocamera
+	Reset to Defaults	Ripristina valori predefiniti
+	Restore when the camera is reconnected	Ripristina quando la videocamera viene ricollegata
+	This camera has no controls.	Questa videocamera non ha controlli.
+	No camera found.	Nessuna videocamera trovata.
+	Remove the camera profile {name}?	Rimuovere il profilo videocamera {name}?
+	Some values were not applied:	Alcuni valori non sono stati applicati:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Le videocamere e le schede di acquisizione segnalate dal sistema e le schede di memoria delle videocamere collegate. CFA4 qui non registra nulla.

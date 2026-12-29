@@ -20,10 +20,11 @@ class NoEguiInPackagesTests(unittest.TestCase):
         builds = re.findall(r"cargo build [^\n]*", script)
         self.assertTrue(builds)
         # the engine, plus the root helper of the Settings root page (ADR-0018) and the sandboxed
-        # model downloader (gaps.md G19) and the live-studio host (CFA4-LIVE-STUDIO-001 S0p), none of which has a GUI
+        # model downloader (gaps.md G19), the live-studio host (CFA4-LIVE-STUDIO-001 S0p) and the PostgreSQL cluster setup
+        # (cfa4-store's cfa4-db-setup, CFA4-DATA-PG-001 PG-V3), none of which has a GUI
         self.assertTrue(any("-p cfa4-cli" in build for build in builds), builds)
         for build in builds:
-            self.assertRegex(build, r"-p (cfa4-cli|cfa4-system-helper|cfa4-fetch|cfa4-studio-host)(\s|\)|$)", build)
+            self.assertRegex(build, r"-p (cfa4-cli|cfa4-system-helper|cfa4-fetch|cfa4-studio-host|cfa4-store)(\s|\)|$)", build)
             self.assertNotRegex(build, r"-p cfa4(\s|$)", build)
             self.assertNotIn("cfa4/", build.replace("cfa4-cli/", ""), build)
         self.assertNotIn('"$BIN/cfa4"', script)

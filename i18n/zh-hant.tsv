@@ -842,6 +842,7 @@
 	Pinned Edges	固定邊
 	Point Text	點文字
 	Polygon Sides	多邊形邊數
+	Trim Path	修剪路徑
 	Postroll	後滾
 	Preroll	前滾
 	Responsive Design - Position	回應式設計 - 位置
@@ -1265,6 +1266,7 @@
 	Show Event Indicator	顯示事件指示器
 	Show Home	顯示主頁
 	Show Mask Tracker Preview	顯示遮罩跟蹤器預覽
+	Desktop notifications for long work and decisions	長時間工作與待決事項的桌面通知
 	Show Open Dialog	顯示開啟對話方塊
 	Show Project Load Error Dialog	顯示專案載入錯誤對話方塊
 	Show Rich Tool Tips	顯示豐富工具提示
@@ -6699,6 +6701,12 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	unknown	未知
+	Free memory {free}, reserved {reserved}	可用記憶體 {free}，已保留 {reserved}
+	Processors reserved {reserved} of {budget}	已保留處理器 {reserved}/{budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}：可用顯示記憶體 {free}，已保留 {reserved}
+	Waiting for your decision	等待您的決定
+	External request: {who}	外部要求：{who}
 	Insert the selected words at the playhead	在播放指示器插入所選文字
 	Overwrite with the selected words at the playhead	在播放指示器以所選文字覆寫
 	Show Source Transcript (Shift+Z)	顯示來源文字稿（Shift+Z）
@@ -6720,6 +6728,10 @@ export.summary	Low	低
 	Track plane forward and apply	向前追蹤平面並套用
 	Tracking {done}/{total}	正在追蹤 {done}/{total}
 	Plane applied	已套用平面
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	核心偵測到
+	Kernel driver	核心驅動程式
+	Reported by the hardware, not measured.	由硬體回報，未經實測。
 	External source: {summary}	外部來源：{summary}
 	{provider}, revision {revision}, {file}	{provider}，修訂版 {revision}，{file}
 	{provider}, revision {revision}	{provider}，修訂版 {revision}
@@ -6960,9 +6972,6 @@ export.summary	Low	低
 	The levels must ascend.	準位必須遞增。
 	The monitoring LUT is no longer in the project.	監看 LUT 已不在專案中。
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	核心偵測到
-	Kernel driver	核心驅動程式
-	Reported by the hardware, not measured.	由硬體回報，未經實測。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕為明文，因為 Interop 字幕無法加密（ISDCF Doc 14）
 	Note on Picture	在畫面上加註記
 	Click or drag on the Program monitor	在節目監視器上按一下或拖曳
@@ -7024,3 +7033,44 @@ export.summary	Low	低
 	3-D Camera	3D 攝影機
 	Field of View	視野
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D 攝影機：跟隨攝影機真實的 3D 路徑，讓有景深且攝影機移動的鏡頭保持自然。需要真正移動的攝影機；否則使用 Subspace Warp。
+	List Cameras	列出相機
+	Get Camera	取得相機
+	Set Camera	設定相機
+	Delete Camera	刪除相機
+	Stopped with the engine	已隨引擎一起停止
+	No finished tasks yet.	尚無已結束的工作。
+	{n} unreadable records left out	已略過 {n} 筆無法讀取的紀錄
+	Low priority	低優先順序
+	High priority	高優先順序
+	Move earlier in the queue	在佇列中前移
+	Move later in the queue	在佇列中後移
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	請用筆在此處書寫以進行測試。
+	Copy the report	複製報告
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	手動設定。CFA4 不會執行其中任何指令。
+	Install preview (not run)	安裝預覽（不會執行）
+	Undo preview (not run)	還原預覽（不會執行）
+	Humanoid profile	人形設定檔
+	Profile:	設定檔：
+	Technical animation check, not a medical or biomechanical assessment.	這是動畫技術檢查，並非醫學或生物力學評估。
+	Facing:	正面朝向：
+	Left/right length difference (%):	左右長度差異（%）：
+	Ignored bend (degrees):	忽略的彎曲（度）：
+	Bone roles:	骨骼角色：
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 受保護的長寬比
+	Paint	繪畫
+	Add Paint Stroke	新增筆畫
+	Remove Paint Stroke	移除筆畫
+	Change Paint Stroke	變更筆畫
+	Clear Paint Strokes	清除所有筆畫
+	List Paint Strokes	列出筆畫
+	Camera controls…	攝影機控制…
+	Camera controls	攝影機控制
+	Reset to Defaults	還原預設值
+	Restore when the camera is reconnected	攝影機重新連接時還原
+	This camera has no controls.	此攝影機沒有可控制項目。
+	No camera found.	找不到攝影機。
+	Remove the camera profile {name}?	要移除攝影機設定檔 {name} 嗎？
+	Some values were not applied:	部分值未套用：
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。

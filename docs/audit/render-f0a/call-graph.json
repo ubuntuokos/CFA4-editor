@@ -6573,6 +6573,13 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "graphic.rs",
+   "name": "TrimProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "graphic_design.rs",
    "name": "CharStyle"
   },
@@ -7125,6 +7132,55 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "paint.rs",
+   "name": "CloneTime"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "PaintBrush"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "PaintData"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "PaintPoint"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "PaintRange"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "PaintStroke"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "paint.rs",
+   "name": "PaintTool"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "struct",
    "module": "scene3d.rs",
    "name": "AnimationTrack"
@@ -7163,6 +7219,13 @@
    "kind": "struct",
    "module": "scene3d.rs",
    "name": "EvaluatedScene"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "HumanoidSettings"
   },
   {
    "class": "other",
@@ -9368,6 +9431,13 @@
    "kind": "enum",
    "module": "object.rs",
    "name": "ObjectSource"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "CloneSource"
   },
   {
    "class": "render",
@@ -13465,6 +13535,26 @@
    "to": "cfa4-media"
   },
   {
+   "from": "cfa4-engine/paint.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/panels.rs",
    "item": "ColorSpace",
    "to": "cfa4-color"
@@ -14375,6 +14465,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/scene3d_validate.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/scene_detect.rs",
    "item": "Report",
    "to": "cfa4-export"
@@ -15193,6 +15288,11 @@
    "from": "cfa4-engine/tacks.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/task_host.rs",
+   "item": "Vendor",
+   "to": "cfa4-route"
   },
   {
    "from": "cfa4-engine/timecode_sync.rs",
@@ -17270,6 +17370,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-project/paint.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-project/scene3d.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
@@ -18205,6 +18310,16 @@
    "to": "cfa4-geom"
   },
   {
+   "from": "cfa4-render/paint.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-render/plan.rs",
    "item": "InputTransform",
    "to": "cfa4-color"
@@ -18323,6 +18438,11 @@
    "from": "cfa4-render/scheduler.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/shape_trim.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/subspace.rs",
@@ -18567,6 +18687,11 @@
   {
    "from": "cfa4-render/vfx/mod.rs",
    "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/vfx/mod.rs",
+   "item": "TrackItem",
    "to": "cfa4-project"
   },
   {

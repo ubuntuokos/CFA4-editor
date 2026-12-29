@@ -1003,6 +1003,7 @@
 	Pinned Edges	Prisegti kraštai
 	Point Text	Taško tekstas
 	Polygon Sides	Daugiakampio kraštinės
+	Trim Path	Kelio apkirpimas
 	Postroll	Po įrašo
 	Preroll	Prieš įrašą
 	Responsive Design - Position	Prisitaikantis dizainas – padėtis
@@ -1470,6 +1471,7 @@
 	Show Event Indicator	Rodyti įvykių indikatorių
 	Show Home	Rodyti pradžios ekraną
 	Show Mask Tracker Preview	Rodyti kaukės sekimo peržiūrą
+	Desktop notifications for long work and decisions	Darbalaukio pranešimai apie ilgus darbus ir sprendimus
 	Show Open Dialog	Rodyti atidarymo dialogą
 	Show Project Load Error Dialog	Rodyti projekto įkėlimo klaidos dialogą
 	Show Rich Tool Tips	Rodyti išsamius patarimus
@@ -6703,6 +6705,12 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	unknown	nežinoma
+	Free memory {free}, reserved {reserved}	Laisva atmintis {free}, rezervuota {reserved}
+	Processors reserved {reserved} of {budget}	Rezervuota procesorių {reserved} iš {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: laisva VRAM {free}, rezervuota {reserved}
+	Waiting for your decision	Laukia jūsų sprendimo
+	External request: {who}	Išorinė užklausa: {who}
 	Insert the selected words at the playhead	Įterpti pažymėtus žodžius ties atkūrimo galvute
 	Overwrite with the selected words at the playhead	Perrašyti pažymėtais žodžiais ties atkūrimo galvute
 	Show Source Transcript (Shift+Z)	Rodyti šaltinio transkripciją (Shift+Z)
@@ -6724,6 +6732,10 @@ export.summary	Low	žema
 	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
 	Tracking {done}/{total}	Sekama {done}/{total}
 	Plane applied	Plokštuma pritaikyta
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Aptiko branduolys
+	Kernel driver	Branduolio tvarkyklė
+	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
 	External source: {summary}	Išorinis šaltinis: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
 	{provider}, revision {revision}	{provider}, versija {revision}
@@ -6964,9 +6976,6 @@ export.summary	Low	žema
 	The levels must ascend.	Lygiai turi būti didėjantys.
 	The monitoring LUT is no longer in the project.	Stebėjimo LUT projekte nebėra.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Aptiko branduolys
-	Kernel driver	Branduolio tvarkyklė
-	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Užšifruota Interop kompozicija turi nešifruotus subtitrus, nes Interop subtitrų užšifruoti negalima (ISDCF Doc 14)
 	Note on Picture	Pastaba vaizde
 	Click or drag on the Program monitor	Spustelėkite arba vilkite programos monitoriuje
@@ -7028,3 +7037,44 @@ export.summary	Low	žema
 	3-D Camera	3D kamera
 	Field of View	Matymo laukas
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: seka tikrąją 3D kameros trajektoriją, todėl kadrai su gyliu ir judančia kamera išlieka natūralūs. Reikia kameros, kuri tikrai juda; kitaip naudojamas Subspace Warp.
+	List Cameras	Rodyti kameras
+	Get Camera	Gauti kamerą
+	Set Camera	Nustatyti kamerą
+	Delete Camera	Ištrinti kamerą
+	Stopped with the engine	Sustabdyta kartu su varikliu
+	No finished tasks yet.	Baigtų užduočių dar nėra.
+	{n} unreadable records left out	Praleista neįskaitomų įrašų: {n}
+	Low priority	Žemas prioritetas
+	High priority	Aukštas prioritetas
+	Move earlier in the queue	Perkelti eilėje į priekį
+	Move later in the queue	Perkelti eilėje atgal
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Išbandykite rašikliu čia nupiešdami.
+	Copy the report	Kopijuoti ataskaitą
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Rankinis nustatymas. CFA4 nevykdo nė vienos iš šių komandų.
+	Install preview (not run)	Diegimo peržiūra (nevykdoma)
+	Undo preview (not run)	Atšaukimo peržiūra (nevykdoma)
+	Humanoid profile	Humanoido profilis
+	Profile:	Profilis:
+	Technical animation check, not a medical or biomechanical assessment.	Techninis animacijos patikrinimas, o ne medicininis ar biomechaninis įvertinimas.
+	Facing:	Kryptis į priekį:
+	Left/right length difference (%):	Kairės ir dešinės ilgio skirtumas (%):
+	Ignored bend (degrees):	Nepaisomas sulenkimas (laipsniais):
+	Bone roles:	Kaulų vaidmenys:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Apsaugoti vaizdo formatai
+	Paint	Piešimas
+	Add Paint Stroke	Pridėti teptuko potėpį
+	Remove Paint Stroke	Pašalinti teptuko potėpį
+	Change Paint Stroke	Keisti teptuko potėpį
+	Clear Paint Strokes	Išvalyti teptuko potėpius
+	List Paint Strokes	Išvardyti teptuko potėpius
+	Camera controls…	Kameros valdikliai…
+	Camera controls	Kameros valdikliai
+	Reset to Defaults	Atkurti numatytąsias reikšmes
+	Restore when the camera is reconnected	Atkurti, kai kamera vėl prijungiama
+	This camera has no controls.	Ši kamera neturi valdiklių.
+	No camera found.	Kamera nerasta.
+	Remove the camera profile {name}?	Pašalinti kameros profilį {name}?
+	Some values were not applied:	Kai kurios reikšmės nebuvo pritaikytos:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemos nurodytos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia nieko neįrašo.

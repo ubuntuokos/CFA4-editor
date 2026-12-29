@@ -934,6 +934,7 @@
 	Pinned Edges	Fastgjorte kanter
 	Point Text	Punkttekst
 	Polygon Sides	Polygonsider
+	Trim Path	Beskær sti
 	Postroll	Efterløb
 	Preroll	Forløb
 	Responsive Design - Position	Responsivt design – placering
@@ -1382,6 +1383,7 @@
 	Show Event Indicator	Vis hændelsesindikator
 	Show Home	Vis startskærm
 	Show Mask Tracker Preview	Vis eksempel for maskesporing
+	Desktop notifications for long work and decisions	Skrivebordsmeddelelser om lange opgaver og beslutninger
 	Show Open Dialog	Vis dialogen Åbn
 	Show Project Load Error Dialog	Vis dialog om fejl ved indlæsning af projekt
 	Show Rich Tool Tips	Vis udvidede værktøjstip
@@ -6702,6 +6704,12 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+	unknown	ukendt
+	Free memory {free}, reserved {reserved}	Ledig hukommelse {free}, reserveret {reserved}
+	Processors reserved {reserved} of {budget}	Reserverede processorer {reserved} af {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ledig VRAM {free}, reserveret {reserved}
+	Waiting for your decision	Afventer din beslutning
+	External request: {who}	Ekstern anmodning: {who}
 	Insert the selected words at the playhead	Indsæt de valgte ord ved afspilningshovedet
 	Overwrite with the selected words at the playhead	Overskriv med de valgte ord ved afspilningshovedet
 	Show Source Transcript (Shift+Z)	Vis kildens transskription (Shift+Z)
@@ -6723,6 +6731,10 @@ export.summary	Low	lav
 	Track plane forward and apply	Følg planet fremad og anvend
 	Tracking {done}/{total}	Følger {done}/{total}
 	Plane applied	Plan anvendt
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Registreret af kernen
+	Kernel driver	Kernedriver
+	Reported by the hardware, not measured.	Rapporteret af hardwaren, ikke målt.
 	External source: {summary}	Ekstern kilde: {summary}
 	{provider}, revision {revision}, {file}	{provider}, udgave {revision}, {file}
 	{provider}, revision {revision}	{provider}, udgave {revision}
@@ -6963,9 +6975,6 @@ export.summary	Low	lav
 	The levels must ascend.	Niveauerne skal være stigende.
 	The monitoring LUT is no longer in the project.	Visnings-LUT'en er ikke længere i projektet.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Registreret af kernen
-	Kernel driver	Kernedriver
-	Reported by the hardware, not measured.	Rapporteret af hardwaren, ikke målt.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	En krypteret Interop-komposition har sine undertekster i klartekst, fordi Interop-undertekster ikke kan krypteres (ISDCF Doc 14)
 	Note on Picture	Note på billedet
 	Click or drag on the Program monitor	Klik eller træk på programmonitoren
@@ -7027,3 +7036,44 @@ export.summary	Low	lav
 	3-D Camera	3D-kamera
 	Field of View	Synsfelt
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: følger kameraets reelle 3D-bane, så optagelser med dybde og et bevægeligt kamera forbliver naturlige. Kræver et kamera, der virkelig bevæger sig; ellers bruges Subspace Warp.
+	List Cameras	Vis kameraer
+	Get Camera	Hent kamera
+	Set Camera	Angiv kamera
+	Delete Camera	Slet kamera
+	Stopped with the engine	Stoppet sammen med motoren
+	No finished tasks yet.	Ingen afsluttede opgaver endnu.
+	{n} unreadable records left out	{n} ulæselige poster udeladt
+	Low priority	Lav prioritet
+	High priority	Høj prioritet
+	Move earlier in the queue	Flyt frem i køen
+	Move later in the queue	Flyt tilbage i køen
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Tegn her med pennen for at afprøve den.
+	Copy the report	Kopiér rapporten
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Manuel opsætning. CFA4 kører ingen af disse kommandoer.
+	Install preview (not run)	Forhåndsvisning af installation (køres ikke)
+	Undo preview (not run)	Forhåndsvisning af fortrydelse (køres ikke)
+	Humanoid profile	Humanoid profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Teknisk kontrol af animationen, ikke en medicinsk eller biomekanisk vurdering.
+	Facing:	Retning fremad:
+	Left/right length difference (%):	Længdeforskel venstre/højre (%):
+	Ignored bend (degrees):	Ignoreret bøjning (grader):
+	Bone roles:	Knogleroller:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Beskyttede billedformater
+	Paint	Mal
+	Add Paint Stroke	Tilføj penselstrøg
+	Remove Paint Stroke	Fjern penselstrøg
+	Change Paint Stroke	Ret penselstrøg
+	Clear Paint Strokes	Ryd penselstrøg
+	List Paint Strokes	Vis liste over penselstrøg
+	Camera controls…	Kamerakontroller…
+	Camera controls	Kamerakontroller
+	Reset to Defaults	Nulstil til standardværdier
+	Restore when the camera is reconnected	Gendan, når kameraet tilsluttes igen
+	This camera has no controls.	Dette kamera har ingen kontroller.
+	No camera found.	Intet kamera fundet.
+	Remove the camera profile {name}?	Fjern kameraprofilen {name}?
+	Some values were not applied:	Nogle værdier blev ikke anvendt:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.

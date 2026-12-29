@@ -276,6 +276,7 @@ static ROWS: &[Row] = &[
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
     "adapters",
+    "camera-core",
     "hdrvivid",
     "pkg-validate",
     "tsnc",
@@ -308,6 +309,7 @@ const NOT_CODECS: &[&str] = &[
     "rawadapter",
     "vdb",
     "expr",
+    "expr-host",
     "cfx",
     "audio-dsp",
     "midi",

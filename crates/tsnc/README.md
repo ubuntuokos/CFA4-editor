@@ -22,6 +22,16 @@ non-finite weights, inconsistent layer counts, mip counts above what the resolut
 truncated data. Never panics (random-byte, mutation and truncation tests; the `tsnc` fuzz target
 in `fuzz/`).
 
+## CPU reference decoder (P6-1)
+
+`Bundle::decoder()` checks the bundle against the network the donor's FMA shader evaluates
+(3 layers, 12 inputs, hidden widths 16/32/64 that chain, 9 or 12 outputs, 4 latents) and
+`Decoder::decode` evaluates one texel in `f32`: bias, then `weight * input` in input order, the
+activation on the hidden layers only, no clamp. Strict readings are refused as
+`DecodeError::Unsupported` (non-zero UV shift, padded weights or biases, 6 outputs) or
+`InvalidFormat` (layers that do not chain). The facts are in the R8 report
+(`TSNC-R8-donor-tenyek.md`); no donor code is copied.
+
 ## Gaps in the document (not guessed)
 
 The hash algorithm, the meaning of `shiftX` / `shiftY`, the donor's `MAX_LATENTS` / `MAX_LAYERS`

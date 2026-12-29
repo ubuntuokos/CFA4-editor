@@ -1011,6 +1011,7 @@
 	Pinned Edges	Pripeti robovi
 	Point Text	Točkovno besedilo
 	Polygon Sides	Stranice mnogokotnika
+	Trim Path	Obrezovanje poti
 	Postroll	Po predvajanju
 	Preroll	Pred predvajanjem
 	Responsive Design - Position	Odzivni dizajn – položaj
@@ -1479,6 +1480,7 @@
 	Show Event Indicator	Pokaži oznako dogodka
 	Show Home	Pokaži začetni zaslon
 	Show Mask Tracker Preview	Pokaži predogled sledilnika maske
+	Desktop notifications for long work and decisions	Namizna obvestila o dolgih opravilih in odločitvah
 	Show Open Dialog	Pokaži pogovorno okno Odpri
 	Show Project Load Error Dialog	Pokaži pogovorno okno z napako nalaganja projekta
 	Show Rich Tool Tips	Pokaži bogate opise orodij
@@ -6703,6 +6705,12 @@ export.summary	Low	nizka
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
+	unknown	neznano
+	Free memory {free}, reserved {reserved}	Prost pomnilnik {free}, rezervirano {reserved}
+	Processors reserved {reserved} of {budget}	Rezervirani procesorji {reserved} od {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: prost VRAM {free}, rezervirano {reserved}
+	Waiting for your decision	Čaka na vašo odločitev
+	External request: {who}	Zunanja zahteva: {who}
 	Insert the selected words at the playhead	Vstavi izbrane besede na predvajalno glavo
 	Overwrite with the selected words at the playhead	Prepiši z izbranimi besedami na predvajalni glavi
 	Show Source Transcript (Shift+Z)	Pokaži prepis vira (Shift+Z)
@@ -6724,6 +6732,10 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zaznalo jedro
+	Kernel driver	Gonilnik jedra
+	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	External source: {summary}	Zunanji vir: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
 	{provider}, revision {revision}	{provider}, revizija {revision}
@@ -6964,9 +6976,6 @@ export.summary	Low	nizka
 	The levels must ascend.	Ravni morajo naraščati.
 	The monitoring LUT is no longer in the project.	LUT za nadzor ni več v projektu.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Zaznalo jedro
-	Kernel driver	Gonilnik jedra
-	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana kompozicija Interop ima podnapise nešifrirane, ker podnapisov Interop ni mogoče šifrirati (ISDCF Doc 14)
 	Note on Picture	Opomba na sliki
 	Click or drag on the Program monitor	Kliknite ali povlecite na programskem monitorju
@@ -7028,3 +7037,44 @@ export.summary	Low	nizka
 	3-D Camera	3D kamera
 	Field of View	Vidno polje
 	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: sledi resnični 3D poti kamere, zato posnetki z globino in premikajočo se kamero ostanejo naravni. Potrebuje kamero, ki se res premika; sicer uporabi Subspace Warp.
+	List Cameras	Seznam kamer
+	Get Camera	Pridobi kamero
+	Set Camera	Nastavi kamero
+	Delete Camera	Izbriši kamero
+	Stopped with the engine	Ustavljeno skupaj s pogonom
+	No finished tasks yet.	Zaključenih opravil še ni.
+	{n} unreadable records left out	Izpuščeni neberljivi zapisi: {n}
+	Low priority	Nizka prednost
+	High priority	Visoka prednost
+	Move earlier in the queue	Premakni naprej v čakalni vrsti
+	Move later in the queue	Premakni nazaj v čakalni vrsti
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Za preizkus tukaj rišite s peresom.
+	Copy the report	Kopiraj poročilo
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ročna nastavitev. CFA4 ne zažene nobenega od teh ukazov.
+	Install preview (not run)	Predogled namestitve (se ne izvede)
+	Undo preview (not run)	Predogled razveljavitve (se ne izvede)
+	Humanoid profile	Humanoidni profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Tehnično preverjanje animacije, ne medicinska ali biomehanska ocena.
+	Facing:	Smer naprej:
+	Left/right length difference (%):	Razlika dolžine levo/desno (%):
+	Ignored bend (degrees):	Prezrt upogib (stopinje):
+	Bone roles:	Vloge kosti:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Zaščitena razmerja stranic
+	Paint	Slikanje
+	Add Paint Stroke	Dodaj potezo čopiča
+	Remove Paint Stroke	Odstrani potezo čopiča
+	Change Paint Stroke	Spremeni potezo čopiča
+	Clear Paint Strokes	Počisti poteze čopiča
+	List Paint Strokes	Seznam potez čopiča
+	Camera controls…	Nadzor kamere…
+	Camera controls	Nadzor kamere
+	Reset to Defaults	Ponastavi na privzete vrednosti
+	Restore when the camera is reconnected	Obnovi, ko je kamera znova priključena
+	This camera has no controls.	Ta kamera nima kontrolnikov.
+	No camera found.	Kamera ni bila najdena.
+	Remove the camera profile {name}?	Ali želite odstraniti profil kamere {name}?
+	Some values were not applied:	Nekatere vrednosti niso bile uporabljene:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere in zajemne kartice, ki jih sporoča sistem, ter priključene pomnilniške kartice iz kamer. CFA4 tukaj ničesar ne snema.
