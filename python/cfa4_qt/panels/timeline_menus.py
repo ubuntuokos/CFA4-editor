@@ -122,7 +122,7 @@ def clip_menu(
                 add_custom_color_actions(
                     sub,
                     "timeline.clipMenu.label",
-                    host.sequence,
+                    getattr(host, "sequence", None),
                     None,
                     lambda v: host.run_menu_command("edit.label", {"label": v}),
                     host.run_menu_command,
@@ -239,7 +239,7 @@ def marker_menu(parent: QWidget, host: MenuHost, marker: dict[str, Any]) -> QMen
     menu.setObjectName("timeline.markerMenu")
     a = menu.addAction(tr("Edit Marker…"))
     a.setObjectName("timeline.markerMenu.edit")
-    a.triggered.connect(lambda _c=False: edit_marker(parent, host.sequence, marker, host.run_menu_command))
+    a.triggered.connect(lambda _c=False: edit_marker(parent, getattr(host, "sequence", None), marker, host.run_menu_command))
     sub = menu.addMenu(tr("Label"))
     sub.setObjectName("timeline.markerMenu.label")
     for name in LABELS:
@@ -253,7 +253,7 @@ def marker_menu(parent: QWidget, host: MenuHost, marker: dict[str, Any]) -> QMen
     add_custom_color_actions(
         sub,
         "timeline.markerMenu.color",
-        host.sequence,
+        getattr(host, "sequence", None),
         marker.get("color"),
         lambda v: host.run_menu_command("markers.edit", {"target": "program", "marker": marker.get("id"), "color": v}),
         host.run_menu_command,
