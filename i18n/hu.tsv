@@ -7602,3 +7602,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Change Zone	Zóna módosítása
 	DVD titles	DVD-címek
 	Tick the sequences to write as further titles of the DVD	Jelölje be azokat a szekvenciákat, amelyek további címként kerülnek a DVD-re
+	HDR Vivid Analysis…	HDR Vivid elemzés…
+	HDR Vivid Analysis	HDR Vivid elemzés
+	Sidecar file:	Kísérőfájl:
+	Frames to average:	Átlagolt képkockák:
