@@ -7232,3 +7232,20 @@ export.summary	Low	madal
 	Text to Speech script	Kõnesünteesi tekst
 	Tidy up	Korrasta
 	{count} sentences start with “{word}”	{count} lauset algab sõnaga „{word}“
+	Blocked: not permitted	Blokeeritud: pole lubatud
+	Blocked: worker missing	Blokeeritud: tööprotsess puudub
+	Compress	Tihenda
+	Compression job {job} started	Tihendustöö {job} on käivitatud
+	GPU features, comma separated	GPU funktsioonid, komaga eraldatud
+	Manifest file	Manifestifail
+	Missing GPU features: {features}	Puuduvad GPU funktsioonid: {features}
+	Not valid: {count} problems	Kehtetu: {count} probleemi
+	Other	Muu
+	Scratch directory	Ajutine kaust
+	Source files, comma separated	Lähtefailid, komaga eraldatud
+	Store directory	Salvestuskaust
+	Supported	Toetatud
+	Supported with limitations	Toetatud piirangutega
+	Template manifest	Malli manifest
+	Texture Compression…	Tekstuuride tihendus…
+	Valid: {files} files checked	Kehtiv: kontrolliti {files} faili

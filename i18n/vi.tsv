@@ -7230,3 +7230,20 @@ export.summary	Low	thấp
 	Text to Speech script	Kịch bản chuyển văn bản thành giọng nói
 	Tidy up	Dọn gọn
 	{count} sentences start with “{word}”	{count} câu bắt đầu bằng “{word}”
+	Blocked: not permitted	Bị chặn: không được phép
+	Blocked: worker missing	Bị chặn: thiếu tiến trình xử lý
+	Compress	Nén
+	Compression job {job} started	Đã bắt đầu tác vụ nén {job}
+	GPU features, comma separated	Tính năng GPU, phân tách bằng dấu phẩy
+	Manifest file	Tệp manifest
+	Missing GPU features: {features}	Tính năng GPU còn thiếu: {features}
+	Not valid: {count} problems	Không hợp lệ: {count} vấn đề
+	Other	Khác
+	Scratch directory	Thư mục tạm
+	Source files, comma separated	Tệp nguồn, phân tách bằng dấu phẩy
+	Store directory	Thư mục lưu trữ
+	Supported	Được hỗ trợ
+	Supported with limitations	Được hỗ trợ có giới hạn
+	Template manifest	Manifest mẫu
+	Texture Compression…	Nén kết cấu…
+	Valid: {files} files checked	Hợp lệ: đã kiểm tra {files} tệp

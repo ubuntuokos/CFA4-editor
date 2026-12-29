@@ -7230,3 +7230,20 @@
 	Text to Speech script	Copione della sintesi vocale
 	Tidy up	Riordina
 	{count} sentences start with “{word}”	{count} frasi iniziano con «{word}»
+	Blocked: not permitted	Bloccato: non consentito
+	Blocked: worker missing	Bloccato: processo di lavoro mancante
+	Compress	Comprimi
+	Compression job {job} started	Attività di compressione {job} avviata
+	GPU features, comma separated	Funzioni GPU, separate da virgole
+	Manifest file	File manifesto
+	Missing GPU features: {features}	Funzioni GPU mancanti: {features}
+	Not valid: {count} problems	Non valido: {count} problemi
+	Other	Altro
+	Scratch directory	Cartella temporanea
+	Source files, comma separated	File di origine, separati da virgole
+	Store directory	Cartella di archiviazione
+	Supported	Supportato
+	Supported with limitations	Supportato con limitazioni
+	Template manifest	Manifesto modello
+	Texture Compression…	Compressione texture…
+	Valid: {files} files checked	Valido: {files} file controllati

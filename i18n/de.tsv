@@ -7251,3 +7251,20 @@
 	Text to Speech script	Sprechtext der Sprachausgabe
 	Tidy up	Aufräumen
 	{count} sentences start with “{word}”	{count} Sätze beginnen mit „{word}“
+	Blocked: not permitted	Gesperrt: nicht erlaubt
+	Blocked: worker missing	Gesperrt: Worker fehlt
+	Compress	Komprimieren
+	Compression job {job} started	Komprimierungsauftrag {job} gestartet
+	GPU features, comma separated	GPU-Funktionen, durch Komma getrennt
+	Manifest file	Manifestdatei
+	Missing GPU features: {features}	Fehlende GPU-Funktionen: {features}
+	Not valid: {count} problems	Ungültig: {count} Probleme
+	Other	Andere
+	Scratch directory	Arbeitsverzeichnis
+	Source files, comma separated	Quelldateien, durch Komma getrennt
+	Store directory	Speicherverzeichnis
+	Supported	Unterstützt
+	Supported with limitations	Eingeschränkt unterstützt
+	Template manifest	Vorlagen-Manifest
+	Texture Compression…	Texturkomprimierung…
+	Valid: {files} files checked	Gültig: {files} Dateien geprüft

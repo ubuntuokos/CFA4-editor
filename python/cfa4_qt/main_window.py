@@ -50,6 +50,7 @@ from .i18n import system_language as i18n_system_language
 from .import_report import open_import_report
 from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
+from .texture_compression import TextureCompressionDialog
 from .notify import WorkNotifier
 from .panels.about import AboutDialog
 from .panels.clip_dialogs import DIALOGS as CLIP_DIALOGS
@@ -414,6 +415,7 @@ class MainWindow(QMainWindow):
         self.source_state: dict[str, Any] | None = None
         self.export_dialog: ExportDialog | None = None
         self.media_backends_dialog: MediaBackendsDialog | None = None
+        self.texture_compression_dialog: TextureCompressionDialog | None = None
         # the header mode (egui's ``ui.mode``): Import shows the Home page over the panels
         self.mode = "Edit"
         self.credits_dialog: CreditsDialog | None = None
@@ -3931,6 +3933,14 @@ class MainWindow(QMainWindow):
         dialog.show()
         dialog.raise_()
         dialog.refresh()
+
+    def open_texture_compression(self) -> None:
+        """Tools ▸ Texture Compression…: the texture.* commands (plan CFA4-TECH-INTEL-TSNC-001, R13)."""
+        if self.texture_compression_dialog is None:
+            self.texture_compression_dialog = TextureCompressionDialog(self.engine.execute, self)
+        self.texture_compression_dialog.show()
+        self.texture_compression_dialog.raise_()
+        self.texture_compression_dialog.refresh()
 
     def open_restricted_codecs(self) -> None:
         self._media_backends().show_restricted()

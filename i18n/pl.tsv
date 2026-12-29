@@ -7230,3 +7230,20 @@ export.summary	Low	niska
 	Text to Speech script	Scenariusz syntezy mowy
 	Tidy up	Uporządkuj
 	{count} sentences start with “{word}”	Zdania zaczynające się od „{word}”: {count}
+	Blocked: not permitted	Zablokowane: niedozwolone
+	Blocked: worker missing	Zablokowane: brak procesu roboczego
+	Compress	Kompresuj
+	Compression job {job} started	Zadanie kompresji {job} zostało uruchomione
+	GPU features, comma separated	Funkcje GPU, oddzielone przecinkami
+	Manifest file	Plik manifestu
+	Missing GPU features: {features}	Brakujące funkcje GPU: {features}
+	Not valid: {count} problems	Nieprawidłowe: {count} problemów
+	Other	Inne
+	Scratch directory	Folder roboczy
+	Source files, comma separated	Pliki źródłowe, oddzielone przecinkami
+	Store directory	Folder magazynu
+	Supported	Obsługiwane
+	Supported with limitations	Obsługiwane z ograniczeniami
+	Template manifest	Manifest szablonu
+	Texture Compression…	Kompresja tekstur…
+	Valid: {files} files checked	Prawidłowe: sprawdzono plików: {files}

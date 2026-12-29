@@ -7227,3 +7227,20 @@
 	Text to Speech script	文本转语音脚本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 个句子以“{word}”开头
+	Blocked: not permitted	已阻止：不允许
+	Blocked: worker missing	已阻止：缺少工作进程
+	Compress	压缩
+	Compression job {job} started	压缩任务 {job} 已开始
+	GPU features, comma separated	GPU 功能（以逗号分隔）
+	Manifest file	清单文件
+	Missing GPU features: {features}	缺少的 GPU 功能：{features}
+	Not valid: {count} problems	无效：{count} 个问题
+	Other	其他
+	Scratch directory	临时文件夹
+	Source files, comma separated	源文件（以逗号分隔）
+	Store directory	存储文件夹
+	Supported	支持
+	Supported with limitations	有限支持
+	Template manifest	模板清单
+	Texture Compression…	纹理压缩…
+	Valid: {files} files checked	有效：已检查 {files} 个文件

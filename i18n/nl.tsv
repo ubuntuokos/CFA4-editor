@@ -7230,3 +7230,20 @@ export.summary	Low	laag
 	Text to Speech script	Script voor tekst-naar-spraak
 	Tidy up	Opschonen
 	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’
+	Blocked: not permitted	Geblokkeerd: niet toegestaan
+	Blocked: worker missing	Geblokkeerd: werkproces ontbreekt
+	Compress	Comprimeren
+	Compression job {job} started	Compressietaak {job} gestart
+	GPU features, comma separated	GPU-functies, gescheiden door komma's
+	Manifest file	Manifestbestand
+	Missing GPU features: {features}	Ontbrekende GPU-functies: {features}
+	Not valid: {count} problems	Ongeldig: {count} problemen
+	Other	Overig
+	Scratch directory	Tijdelijke map
+	Source files, comma separated	Bronbestanden, gescheiden door komma's
+	Store directory	Opslagmap
+	Supported	Ondersteund
+	Supported with limitations	Ondersteund met beperkingen
+	Template manifest	Sjabloonmanifest
+	Texture Compression…	Texturecompressie…
+	Valid: {files} files checked	Geldig: {files} bestanden gecontroleerd
