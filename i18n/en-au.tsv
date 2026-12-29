@@ -41,3 +41,6 @@
 	{name} has several layers. How should it be imported?	{name} has several layers. How should it be imported?
 	Merged	Merged
 	As layers	As layers
+	Draw a zone or a line, then analyze the tracked objects.	Draw a zone or a line, then analyse the tracked objects.
+	The sequence changed since this analysis. Analyze again.	The sequence changed since this analysis. Analyse again.
+	Analyze Zones	Analyse Zones

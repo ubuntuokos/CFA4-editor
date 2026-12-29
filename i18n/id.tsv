@@ -7313,3 +7313,31 @@
 	Import layered image	Impor gambar berlapis
 	{name} has several layers. How should it be imported?	{name} memiliki beberapa lapisan. Bagaimana cara mengimpornya?
 	As layers	Sebagai lapisan
+	Spatial Analysis	Analisis Spasial
+	Objects	Objek
+	Motion and Events	Gerakan dan Peristiwa
+	Object Boxes	Bingkai Objek
+	There are no tracked objects in this project.	Tidak ada objek terlacak dalam proyek ini.
+	No class	Tanpa kelas
+	Zones	Zona
+	Draw Zone	Gambar Zona
+	Draw Line	Gambar Garis
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik sudut-sudutnya di monitor Program. Enter menutup zona, Esc membatalkan.
+	Click the two ends on the Program monitor. Esc cancels.	Klik kedua ujungnya di monitor Program. Esc membatalkan.
+	Shortest stay that is listed	Durasi tinggal terpendek yang dicantumkan
+	Enters	Masuk
+	Leaves	Keluar
+	Stays	Tinggal
+	Crosses	Melintas
+	Draw a zone or a line, then analyze the tracked objects.	Gambar zona atau garis, lalu analisis objek terlacak.
+	The sequence changed since this analysis. Analyze again.	Sekuens berubah sejak analisis ini. Analisis lagi.
+	No object reached a zone or a line.	Tidak ada objek yang mencapai zona atau garis.
+	{shown} of {total} events	{shown} dari {total} peristiwa
+	Set Zone	Atur Zona
+	Remove Zone	Hapus Zona
+	List Zones	Daftar Zona
+	Analyze Zones	Analisis Zona
+	Zone Analysis Results	Hasil Analisis Zona
+	Set Spatial Overlay	Atur Lapisan Spasial
+	Add Zone	Tambah Zona
+	Change Zone	Ubah Zona

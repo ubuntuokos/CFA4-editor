@@ -10690,6 +10690,11 @@
   },
   {
    "from": "cfa4-cli/serve_surface.rs",
+   "item": "surface_osc_lan",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_surface.rs",
    "item": "surface_project",
    "to": "cfa4-engine"
   },

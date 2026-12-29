@@ -7315,3 +7315,31 @@
 	Import layered image	Importar imagem com camadas
 	{name} has several layers. How should it be imported?	{name} tem várias camadas. Como importar?
 	As layers	Como camadas
+	Spatial Analysis	Análise espacial
+	Objects	Objetos
+	Motion and Events	Movimento e eventos
+	Object Boxes	Quadros dos objetos
+	There are no tracked objects in this project.	Não há objetos rastreados neste projeto.
+	No class	Sem classe
+	Zones	Zonas
+	Draw Zone	Desenhar zona
+	Draw Line	Desenhar linha
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Clique nos cantos no monitor de programa. Enter fecha a zona, Esc cancela.
+	Click the two ends on the Program monitor. Esc cancels.	Clique nas duas pontas no monitor de programa. Esc cancela.
+	Shortest stay that is listed	Menor permanência listada
+	Enters	Entra
+	Leaves	Sai
+	Stays	Permanece
+	Crosses	Cruza
+	Draw a zone or a line, then analyze the tracked objects.	Desenhe uma zona ou uma linha e depois analise os objetos rastreados.
+	The sequence changed since this analysis. Analyze again.	A sequência mudou desde esta análise. Analise novamente.
+	No object reached a zone or a line.	Nenhum objeto chegou a uma zona ou linha.
+	{shown} of {total} events	{shown} de {total} eventos
+	Set Zone	Definir zona
+	Remove Zone	Remover zona
+	List Zones	Listar zonas
+	Analyze Zones	Analisar zonas
+	Zone Analysis Results	Resultados da análise de zonas
+	Set Spatial Overlay	Definir sobreposição espacial
+	Add Zone	Adicionar zona
+	Change Zone	Alterar zona

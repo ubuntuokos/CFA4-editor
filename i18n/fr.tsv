@@ -7310,3 +7310,31 @@
 	Import layered image	Importer une image à calques
 	{name} has several layers. How should it be imported?	{name} contient plusieurs calques. Comment l’importer ?
 	As layers	En calques
+	Spatial Analysis	Analyse spatiale
+	Objects	Objets
+	Motion and Events	Mouvement et événements
+	Object Boxes	Cadres des objets
+	There are no tracked objects in this project.	Ce projet ne contient aucun objet suivi.
+	No class	Aucune classe
+	Zones	Afficher les zones
+	Draw Zone	Dessiner une zone
+	Draw Line	Dessiner une ligne
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Cliquez sur les angles dans le moniteur Programme. Entrée ferme la zone, Échap annule.
+	Click the two ends on the Program monitor. Esc cancels.	Cliquez sur les deux extrémités dans le moniteur Programme. Échap annule.
+	Shortest stay that is listed	Présence la plus courte affichée
+	Enters	Entre
+	Leaves	Sort
+	Stays	Reste
+	Crosses	Traverse
+	Draw a zone or a line, then analyze the tracked objects.	Dessinez une zone ou une ligne, puis analysez les objets suivis.
+	The sequence changed since this analysis. Analyze again.	La séquence a changé depuis cette analyse. Relancez l'analyse.
+	No object reached a zone or a line.	Aucun objet n'a atteint une zone ou une ligne.
+	{shown} of {total} events	{shown} événements sur {total}
+	Set Zone	Définir une zone
+	Remove Zone	Supprimer la zone
+	List Zones	Lister les zones
+	Analyze Zones	Analyser les zones
+	Zone Analysis Results	Résultats de l'analyse des zones
+	Set Spatial Overlay	Régler le calque spatial
+	Add Zone	Ajouter une zone
+	Change Zone	Modifier la zone

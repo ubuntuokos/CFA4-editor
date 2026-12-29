@@ -7332,3 +7332,31 @@
 	Import layered image	Importar imagen con capas
 	{name} has several layers. How should it be imported?	{name} tiene varias capas. ¿Cómo se debe importar?
 	As layers	Como capas
+	Spatial Analysis	Análisis espacial
+	Objects	Objetos
+	Motion and Events	Movimiento y eventos
+	Object Boxes	Marcos de los objetos
+	There are no tracked objects in this project.	No hay objetos con seguimiento en este proyecto.
+	No class	Sin clase
+	Zones	Zonas
+	Draw Zone	Dibujar zona
+	Draw Line	Dibujar línea
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Haz clic en las esquinas en el monitor de programa. Intro cierra la zona, Esc cancela.
+	Click the two ends on the Program monitor. Esc cancels.	Haz clic en los dos extremos en el monitor de programa. Esc cancela.
+	Shortest stay that is listed	Permanencia más corta que se muestra
+	Enters	Entra
+	Leaves	Sale
+	Stays	Permanece
+	Crosses	Cruza
+	Draw a zone or a line, then analyze the tracked objects.	Dibuja una zona o una línea y luego analiza los objetos con seguimiento.
+	The sequence changed since this analysis. Analyze again.	La secuencia cambió desde este análisis. Vuelve a analizar.
+	No object reached a zone or a line.	Ningún objeto llegó a una zona ni a una línea.
+	{shown} of {total} events	{shown} de {total} eventos
+	Set Zone	Definir zona
+	Remove Zone	Eliminar zona
+	List Zones	Listar zonas
+	Analyze Zones	Analizar zonas
+	Zone Analysis Results	Resultados del análisis de zonas
+	Set Spatial Overlay	Definir superposición espacial
+	Add Zone	Añadir zona
+	Change Zone	Cambiar zona
