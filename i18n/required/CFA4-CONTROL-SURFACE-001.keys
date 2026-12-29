@@ -5,3 +5,8 @@
 # do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
 Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported
 Bank {bank} of {banks}
+OSC remote control
+Allow other computers
+Allowed senders (one IP address per line)
+Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.
+OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed

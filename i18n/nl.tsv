@@ -7033,6 +7033,11 @@ export.summary	Low	laag
 	Check error	Controlefout
 	The report was saved.	Het rapport is opgeslagen.
 	Bank {bank} of {banks}	Bank {bank} van {banks}
+	OSC remote control	OSC-afstandsbediening
+	Allow other computers	Andere computers toestaan
+	Allowed senders (one IP address per line)	Toegestane afzenders (één IP-adres per regel)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Andere computers kunnen CFA4 alleen bedienen vanaf de hier genoemde adressen. Laat het uit als u uw netwerk niet vertrouwt.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC op {address}: {messages} berichten, {rejected} geweigerd, {malformed} beschadigd
 	This codec cannot go into the chosen container.	Deze codec kan niet in de gekozen container.
 	This container is not supported for copying.	Deze container wordt niet ondersteund voor kopiëren.
 	This cut point cannot be copied without re-encoding.	Dit knippunt kan niet zonder hercoderen worden gekopieerd.
@@ -7328,15 +7333,10 @@ export.summary	Low	laag
 	Leaves	Gaat weg
 	Stays	Blijft
 	Crosses	Kruist
-	Draw a zone or a line, then analyze the tracked objects.	Teken een zone of lijn en analyseer daarna de gevolgde objecten.
 	The sequence changed since this analysis. Analyze again.	De sequentie is sinds deze analyse gewijzigd. Analyseer opnieuw.
-	No object reached a zone or a line.	Geen enkel object bereikte een zone of lijn.
-	{shown} of {total} events	{shown} van {total} gebeurtenissen
 	Set Zone	Zone instellen
 	Remove Zone	Zone verwijderen
 	List Zones	Zones weergeven
-	Analyze Zones	Zones analyseren
-	Zone Analysis Results	Resultaten van zoneanalyse
 	Set Spatial Overlay	Ruimtelijke overlay instellen
 	Add Zone	Zone toevoegen
 	Change Zone	Zone wijzigen
@@ -7346,3 +7346,33 @@ export.summary	Low	laag
 	HDR Vivid Analysis	HDR Vivid-analyse
 	Sidecar file:	Bijbehorend bestand:
 	Frames to average:	Te middelen beelden:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Een HDR-beeldtrackbestand en zijn composition geven HDR op dezelfde manier aan (DCI HDR Addendum 1.2.2, sectie 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Een HDR-beeld houdt zich aan de beeldsnelheden, de grootte en de codestreamgroottes van het DCI HDR Addendum 1.2.2 (tabellen 2, 3 en 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Een P-HFR-beeldtrackbestand (ISDCF 2012) wordt herkend en de snelheden worden gecontroleerd; het wordt niet geschreven
+	Relations	Relaties
+	Trajectories	Bewegingsbanen
+	Appears	Verschijnt
+	Disappears	Verdwijnt
+	Stops	Stopt
+	Gets closer to	Nadert
+	Stands still	Staat stil
+	Moves steadily	Beweegt gelijkmatig
+	Speeds up	Versnelt
+	Slows down	Vertraagt
+	Turns	Draait af
+	Left of	Links van
+	Right of	Rechts van
+	Overlaps	Overlapt
+	Moves away from	Verwijdert zich van
+	Add Markers	Markeringen toevoegen
+	These may be the same object, hidden for a while:	Dit kan hetzelfde object zijn dat even verborgen was:
+	Join Objects	Objecten samenvoegen
+	Motion on the picture: the movement of the camera is included.	Beweging in het beeld: de beweging van de camera is inbegrepen.
+	Too many objects to compare with each other. Analyze fewer at once.	Te veel objecten om met elkaar te vergelijken. Analyseer er minder tegelijk.
+	Analyze the tracked objects to see results here.	Analyseer de gevolgde objecten om hier resultaten te zien.
+	Nothing was found.	Niets gevonden.
+	{shown} of {total} results	{shown} van {total} resultaten
+	Analyze Tracked Objects	Gevolgde objecten analyseren
+	Spatial Analysis Results	Resultaten van de ruimtelijke analyse
+	Apply Spatial Findings	Ruimtelijke resultaten toepassen
+	Add Spatial Markers	Ruimtelijke markeringen toevoegen

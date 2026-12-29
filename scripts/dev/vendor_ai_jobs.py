@@ -32,12 +32,12 @@ URL = "https://github.com/ubuntuokos/CFA4-AI_modules"
 AI_JOBS_REV = "e9484245725a759fb1ba5c6e889e05d599e3230d"
 # CFA4-AI_modules #631 (SMI-1) merge commit
 SPATIAL_REV = "49b167b2e2827cad619d144187153e35f5a2d038"
-# CFA4-AI_modules #652 (SMI-3)
-SPATIAL_OPS_REV = "85b22bb01ee4c3a84aff1a634bfad5aa875e2541"
+# CFA4-AI_modules #669 (SMI-6) merge commit
+SPATIAL_OPS_REV = "971b8c6761d76e61a3644dc846fd7163f784dab7"
 
 # Crates whose ledger also carries a SHA-256 per copied source file. The older snapshots keep the
 # Git blob SHA-1 ledger until they are re-pinned.
-SHA256_CRATES = {"cfa4-spatial-model"}
+SHA256_CRATES = {"cfa4-spatial", "cfa4-spatial-model"}
 
 # The pinned commit of each crate; a crate moves to a newer commit without touching the others.
 REVS = {

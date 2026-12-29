@@ -7033,6 +7033,11 @@ export.summary	Low	nízká
 	Check error	Chyba kontroly
 	The report was saved.	Zpráva byla uložena.
 	Bank {bank} of {banks}	Banka {bank} z {banks}
+	OSC remote control	Dálkové ovládání OSC
+	Allow other computers	Povolit další počítače
+	Allowed senders (one IP address per line)	Povolení odesílatelé (jedna IP adresa na řádek)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Jiné počítače mohou ovládat CFA4 jen z adres uvedených zde. Nechte vypnuté, pokud nevěříte své síti.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} zpráv, {rejected} odmítnuto, {malformed} poškozeno
 	This codec cannot go into the chosen container.	Tento kodek nelze vložit do zvoleného kontejneru.
 	This container is not supported for copying.	Tento kontejner není pro kopírování podporován.
 	This cut point cannot be copied without re-encoding.	Tento střihový bod nelze zkopírovat bez překódování.
@@ -7328,15 +7333,10 @@ export.summary	Low	nízká
 	Leaves	Odejde
 	Stays	Zůstává
 	Crosses	Překročí
-	Draw a zone or a line, then analyze the tracked objects.	Nakreslete zónu nebo čáru a pak analyzujte sledované objekty.
 	The sequence changed since this analysis. Analyze again.	Sekvence se od této analýzy změnila. Analyzujte znovu.
-	No object reached a zone or a line.	Žádný objekt nedosáhl zóny ani čáry.
-	{shown} of {total} events	{shown} z {total} událostí
 	Set Zone	Nastavit zónu
 	Remove Zone	Odebrat zónu
 	List Zones	Vypsat zóny
-	Analyze Zones	Analyzovat zóny
-	Zone Analysis Results	Výsledky analýzy zón
 	Set Spatial Overlay	Nastavit prostorovou vrstvu
 	Add Zone	Přidat zónu
 	Change Zone	Změnit zónu
@@ -7346,3 +7346,33 @@ export.summary	Low	nízká
 	HDR Vivid Analysis	Analýza HDR Vivid
 	Sidecar file:	Doprovodný soubor:
 	Frames to average:	Počet průměrovaných snímků:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Obrazový soubor HDR a jeho kompozice signalizují HDR stejným způsobem (DCI HDR Addendum 1.2.2, oddíl 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Obraz HDR dodržuje snímkové frekvence, velikost a velikosti kódových toků podle DCI HDR Addendum 1.2.2 (tabulky 2, 3 a 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Obrazový soubor P-HFR (ISDCF 2012) se rozpozná a jeho frekvence se zkontrolují; nezapisuje se
+	Relations	Vztahy
+	Trajectories	Trajektorie
+	Appears	Objeví se
+	Disappears	Zmizí
+	Stops	Zastaví se
+	Gets closer to	Přibližuje se k
+	Stands still	Stojí na místě
+	Moves steadily	Pohybuje se rovnoměrně
+	Speeds up	Zrychluje
+	Slows down	Zpomaluje
+	Turns	Zatáčí
+	Left of	Vlevo od
+	Right of	Vpravo od
+	Overlaps	Překrývá
+	Moves away from	Vzdaluje se od
+	Add Markers	Přidat značky
+	These may be the same object, hidden for a while:	Může jít o stejný objekt, který byl chvíli skrytý:
+	Join Objects	Spojit objekty
+	Motion on the picture: the movement of the camera is included.	Pohyb v obraze: zahrnuje i pohyb kamery.
+	Too many objects to compare with each other. Analyze fewer at once.	Příliš mnoho objektů k porovnání. Analyzujte jich najednou méně.
+	Analyze the tracked objects to see results here.	Analyzujte sledované objekty a výsledky se zobrazí zde.
+	Nothing was found.	Nic nebylo nalezeno.
+	{shown} of {total} results	{shown} z {total} výsledků
+	Analyze Tracked Objects	Analyzovat sledované objekty
+	Spatial Analysis Results	Výsledky prostorové analýzy
+	Apply Spatial Findings	Použít prostorové výsledky
+	Add Spatial Markers	Přidat prostorové značky

@@ -7033,6 +7033,11 @@ export.summary	Low	thấp
 	Check error	Lỗi kiểm tra
 	The report was saved.	Đã lưu báo cáo.
 	Bank {bank} of {banks}	Ngân hàng {bank} / {banks}
+	OSC remote control	Điều khiển từ xa OSC
+	Allow other computers	Cho phép máy tính khác
+	Allowed senders (one IP address per line)	Người gửi được phép (mỗi dòng một địa chỉ IP)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Máy tính khác chỉ có thể điều khiển CFA4 từ các địa chỉ liệt kê ở đây. Hãy để tắt nếu bạn không tin tưởng mạng của mình.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC tại {address}: {messages} thông điệp, {rejected} bị từ chối, {malformed} bị hỏng
 	This codec cannot go into the chosen container.	Bộ mã hóa này không thể đưa vào vùng chứa đã chọn.
 	This container is not supported for copying.	Vùng chứa này không được hỗ trợ để sao chép.
 	This cut point cannot be copied without re-encoding.	Điểm cắt này không thể sao chép mà không mã hóa lại.
@@ -7328,15 +7333,10 @@ export.summary	Low	thấp
 	Leaves	Rời đi
 	Stays	Ở lại
 	Crosses	Băng qua
-	Draw a zone or a line, then analyze the tracked objects.	Vẽ một vùng hoặc đường, rồi phân tích các đối tượng được theo dõi.
 	The sequence changed since this analysis. Analyze again.	Chuỗi đã thay đổi kể từ lần phân tích này. Hãy phân tích lại.
-	No object reached a zone or a line.	Không có đối tượng nào đến vùng hoặc đường.
-	{shown} of {total} events	{shown} trên {total} sự kiện
 	Set Zone	Đặt vùng
 	Remove Zone	Xóa vùng
 	List Zones	Liệt kê vùng
-	Analyze Zones	Phân tích vùng
-	Zone Analysis Results	Kết quả phân tích vùng
 	Set Spatial Overlay	Đặt lớp phủ không gian
 	Add Zone	Thêm vùng
 	Change Zone	Thay đổi vùng
@@ -7346,3 +7346,33 @@ export.summary	Low	thấp
 	HDR Vivid Analysis	Phân tích HDR Vivid
 	Sidecar file:	Tệp đi kèm:
 	Frames to average:	Số khung hình lấy trung bình:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Tệp rãnh hình ảnh HDR và thành phẩm của nó báo hiệu HDR theo cùng một cách (DCI HDR Addendum 1.2.2, mục 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Hình ảnh HDR giữ đúng tốc độ khung, kích thước và kích thước luồng mã của DCI HDR Addendum 1.2.2 (bảng 2, 3 và 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Tệp rãnh hình ảnh P-HFR (ISDCF 2012) được nhận diện và tốc độ của nó được kiểm tra; không ghi ra
+	Relations	Quan hệ
+	Trajectories	Quỹ đạo
+	Appears	Xuất hiện
+	Disappears	Biến mất
+	Stops	Dừng lại
+	Gets closer to	Tiến gần đến
+	Stands still	Đứng yên
+	Moves steadily	Di chuyển đều
+	Speeds up	Tăng tốc
+	Slows down	Giảm tốc
+	Turns	Rẽ hướng
+	Left of	Bên trái của
+	Right of	Bên phải của
+	Overlaps	Chồng lên
+	Moves away from	Rời xa khỏi
+	Add Markers	Thêm các điểm đánh dấu
+	These may be the same object, hidden for a while:	Đây có thể là cùng một đối tượng bị che trong một lúc:
+	Join Objects	Nối các đối tượng
+	Motion on the picture: the movement of the camera is included.	Chuyển động trên hình: bao gồm cả chuyển động của máy quay.
+	Too many objects to compare with each other. Analyze fewer at once.	Quá nhiều đối tượng để so sánh với nhau. Hãy phân tích ít hơn mỗi lần.
+	Analyze the tracked objects to see results here.	Hãy phân tích các đối tượng được theo dõi để xem kết quả tại đây.
+	Nothing was found.	Không tìm thấy gì.
+	{shown} of {total} results	{shown} trên {total} kết quả
+	Analyze Tracked Objects	Phân tích đối tượng được theo dõi
+	Spatial Analysis Results	Kết quả phân tích không gian
+	Apply Spatial Findings	Áp dụng kết quả không gian
+	Add Spatial Markers	Thêm điểm đánh dấu không gian

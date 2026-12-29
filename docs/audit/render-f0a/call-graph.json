@@ -15857,6 +15857,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/spatial_apply.rs",
+   "item": "Label",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_apply.rs",
+   "item": "mask",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_apply.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_apply.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/spatial_zones.rs",
    "item": "Vec2",
    "to": "cfa4-geom"

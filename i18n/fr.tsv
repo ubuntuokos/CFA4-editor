@@ -7038,6 +7038,11 @@
 	Check error	Erreur de vérification
 	The report was saved.	Le rapport a été enregistré.
 	Bank {bank} of {banks}	Banque {bank} sur {banks}
+	OSC remote control	Télécommande OSC
+	Allow other computers	Autoriser d’autres ordinateurs
+	Allowed senders (one IP address per line)	Expéditeurs autorisés (une adresse IP par ligne)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	D’autres ordinateurs ne peuvent piloter CFA4 que depuis les adresses listées ici. Laissez désactivé si vous ne faites pas confiance à votre réseau.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC sur {address} : {messages} messages, {rejected} rejetés, {malformed} corrompus
 	This codec cannot go into the chosen container.	Ce codec ne peut pas aller dans le conteneur choisi.
 	This container is not supported for copying.	Ce conteneur n'est pas pris en charge pour la copie.
 	This cut point cannot be copied without re-encoding.	Ce point de coupe ne peut pas être copié sans réencodage.
@@ -7333,15 +7338,10 @@
 	Leaves	Sort
 	Stays	Reste
 	Crosses	Traverse
-	Draw a zone or a line, then analyze the tracked objects.	Dessinez une zone ou une ligne, puis analysez les objets suivis.
 	The sequence changed since this analysis. Analyze again.	La séquence a changé depuis cette analyse. Relancez l'analyse.
-	No object reached a zone or a line.	Aucun objet n'a atteint une zone ou une ligne.
-	{shown} of {total} events	{shown} événements sur {total}
 	Set Zone	Définir une zone
 	Remove Zone	Supprimer la zone
 	List Zones	Lister les zones
-	Analyze Zones	Analyser les zones
-	Zone Analysis Results	Résultats de l'analyse des zones
 	Set Spatial Overlay	Régler le calque spatial
 	Add Zone	Ajouter une zone
 	Change Zone	Modifier la zone
@@ -7351,3 +7351,33 @@
 	HDR Vivid Analysis	Analyse HDR Vivid
 	Sidecar file:	Fichier annexe :
 	Frames to average:	Images à moyenner :
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Un fichier de piste image HDR et sa composition signalent le HDR de la même manière (DCI HDR Addendum 1.2.2, section 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Une image HDR respecte les cadences, la taille et les tailles de flux de code du DCI HDR Addendum 1.2.2 (tableaux 2, 3 et 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Un fichier de piste image P-HFR (ISDCF 2012) est reconnu et ses cadences sont vérifiées ; il n'est pas écrit
+	Relations	Relations entre objets
+	Trajectories	Trajectoires
+	Appears	Apparaît
+	Disappears	Disparaît
+	Stops	S’arrête
+	Gets closer to	Se rapproche de
+	Stands still	Reste immobile
+	Moves steadily	Avance régulièrement
+	Speeds up	Accélère
+	Slows down	Ralentit
+	Turns	Tourne
+	Left of	À gauche de
+	Right of	À droite de
+	Overlaps	Chevauche
+	Moves away from	S’éloigne de
+	Add Markers	Ajouter des marqueurs
+	These may be the same object, hidden for a while:	Il peut s’agir du même objet, masqué un moment :
+	Join Objects	Réunir les objets
+	Motion on the picture: the movement of the camera is included.	Mouvement dans l’image : le mouvement de la caméra est inclus.
+	Too many objects to compare with each other. Analyze fewer at once.	Trop d’objets à comparer entre eux. Analysez-en moins à la fois.
+	Analyze the tracked objects to see results here.	Analysez les objets suivis pour voir les résultats ici.
+	Nothing was found.	Aucun résultat trouvé.
+	{shown} of {total} results	{shown} résultats sur {total}
+	Analyze Tracked Objects	Analyser les objets suivis
+	Spatial Analysis Results	Résultats de l’analyse spatiale
+	Apply Spatial Findings	Appliquer les résultats spatiaux
+	Add Spatial Markers	Ajouter des marqueurs spatiaux

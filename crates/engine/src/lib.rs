@@ -189,6 +189,7 @@ pub mod social;
 pub mod source_monitor;
 pub mod spatial;
 pub mod spatial_analysis;
+pub mod spatial_apply;
 pub mod spatial_zones;
 pub mod spectrogram;
 pub mod stabilizer_analyze;
@@ -2250,6 +2251,8 @@ mod smart_render_tests;
 mod social_tests;
 #[cfg(test)]
 mod spatial_analysis_tests;
+#[cfg(test)]
+mod spatial_apply_tests;
 #[cfg(test)]
 mod spatial_tests;
 #[cfg(test)]

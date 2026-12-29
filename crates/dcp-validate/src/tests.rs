@@ -1537,3 +1537,98 @@ fn only_the_kdm_profile_has_the_kdm_rules() {
         assert!(!Profile::builtin(id).unwrap().contains(KDM_DOCUMENT), "{id}");
     }
 }
+
+/// ISDCF-11: a picture track file with `label` as the value of the descriptor property `tag`.
+fn with_label(mut bytes: Vec<u8>, tag: u16, label: [u8; 16]) -> Vec<u8> {
+    let key = [(tag >> 8) as u8, (tag & 0xFF) as u8, 0x00, 0x10];
+    let mut n = 0;
+    let mut i = 0;
+    while i + 20 <= bytes.len() {
+        if bytes[i..i + 4] == key {
+            bytes[i + 4..i + 20].copy_from_slice(&label);
+            n += 1;
+            i += 20;
+        } else {
+            i += 1;
+        }
+    }
+    assert!(n > 0, "the descriptor has no property {tag:04x}");
+    bytes
+}
+
+/// A composition metadata asset with the `Image Encoding Parameters` ExtensionMetadata of the DCI HDR Addendum.
+fn hdr_asset(n: u32, eotf: Option<&str>) -> String {
+    // `None`: the metadata has a property, but not the EOTF
+    let (name, value) = eotf.map_or(("Gamut", "P3"), |v| ("EOTF", v));
+    let prop = format!("<m:Property><m:Name>{name}</m:Name><m:Value>{value}</m:Value></m:Property>");
+    format!(
+        "<m:CompositionMetadataAsset xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>\
+         <m:ExtensionMetadataList><m:ExtensionMetadata scope=\"http://www.dcimovies.com/schemas/2018/HDR-Metadata\"><m:Name>Image Encoding Parameters</m:Name><m:PropertyList>{prop}</m:PropertyList></m:ExtensionMetadata></m:ExtensionMetadataList></m:CompositionMetadataAsset>",
+        uuid(n)
+    )
+}
+
+fn hdr_run(name: &str, picture: Vec<u8>, eotf: Option<Option<&str>>) -> ValidationReport {
+    let end = "</AssetList></Reel></ReelList>";
+    let cpl = eotf.map(|e| vec![(end, format!("{}{end}", hdr_asset(60, e)))]).unwrap_or_default();
+    edited(name, Edit { picture: Some(picture), cpl, ..Edit::default() }, "smpte-cinema")
+}
+
+#[test]
+fn hdr_signalling_must_agree_between_the_track_file_and_the_composition() {
+    use cfa4_dcp::hdr::TRANSFER_ST2084;
+    let hdr_file = || with_label(good_track_file(), 0x3210, TRANSFER_ST2084);
+    // both signal HDR
+    let r = hdr_run("hdr-good", hdr_file(), Some(Some("ST 2084")));
+    assert_eq!(statuses(&r, HDR_SIGNAL), [Status::Pass], "{:?}", outcome(&r));
+    assert_eq!(statuses(&r, HDR_LIMITS), [Status::Pass], "{:?}", outcome(&r));
+    // neither does: not HDR, nothing to say
+    let r = hdr_run("hdr-sdr", good_track_file(), None);
+    assert_eq!(
+        (statuses(&r, HDR_SIGNAL), statuses(&r, HDR_LIMITS), statuses(&r, HDR_PHFR)),
+        (vec![Status::Pass], vec![Status::Pass], vec![Status::Pass]),
+        "{:?}",
+        outcome(&r)
+    );
+    // the label without the composition flag
+    let r = hdr_run("hdr-no-flag", hdr_file(), None);
+    assert!(messages(&r, HDR_SIGNAL, Status::Fail)[0].contains("composition has no \"Image Encoding Parameters\""), "{:?}", outcome(&r));
+    // the flag without the label
+    let r = hdr_run("hdr-no-label", good_track_file(), Some(Some("ST 2084")));
+    assert!(messages(&r, HDR_SIGNAL, Status::Fail)[0].contains("does not carry the ST 2084 TransferCharacteristic"), "{:?}", outcome(&r));
+    // another transfer function, and a metadata without the property
+    let r = hdr_run("hdr-other-eotf", hdr_file(), Some(Some("HLG")));
+    assert!(messages(&r, HDR_SIGNAL, Status::Fail)[0].contains("EOTF = \"HLG\""), "{:?}", outcome(&r));
+    let r = hdr_run("hdr-no-eotf", hdr_file(), Some(None));
+    assert!(messages(&r, HDR_SIGNAL, Status::Fail)[0].contains("no EOTF property"), "{:?}", outcome(&r));
+}
+
+#[test]
+fn hdr_pictures_keep_the_size_of_table_3() {
+    use cfa4_dcp::hdr::TRANSFER_ST2084;
+    let big = with_label(track_file(3, &[frame_2k()], 24, (4500, 2200)), 0x3210, TRANSFER_ST2084);
+    let r = hdr_run("hdr-big", big, Some(Some("ST 2084")));
+    assert!(messages(&r, HDR_LIMITS, Status::Fail)[0].contains("larger than the 4096 × 2160"), "{:?}", outcome(&r));
+}
+
+#[test]
+fn a_phfr_picture_is_recognised_and_never_written() {
+    use cfa4_dcp::hdr::PHFR_2K;
+    let r = hdr_run("phfr", with_label(good_track_file(), 0x3201, PHFR_2K), None);
+    let w = messages(&r, HDR_PHFR, Status::Warning);
+    assert!(w[0].contains("2K P-HFR picture") && w[0].contains("neither writes nor plays"), "{w:?}");
+    // 24 is not a P-HFR edit rate (48, 50 or 60)
+    assert!(messages(&r, HDR_PHFR, Status::Fail)[0].contains("not 48, 50 or 60"), "{:?}", outcome(&r));
+}
+
+#[test]
+fn the_hdr_rules_arrived_with_profile_versions_6_7_and_8() {
+    for (id, v) in [("smpte-cinema", 6), ("delivery-preflight", 7), ("rdd52-bv21", 8)] {
+        for rule in [HDR_SIGNAL, HDR_LIMITS, HDR_PHFR] {
+            let (now, before) = (Profile::builtin_version(id, v).unwrap(), Profile::builtin_version(id, v - 1).unwrap());
+            assert!(now.contains(rule) && !before.contains(rule), "{id} {rule}");
+            assert!(now.rules.iter().any(|r| r.rule == rule && !r.required), "{id} {rule} is optional");
+        }
+    }
+    assert_eq!(rules::find(HDR_SIGNAL).map(|r| r.task), Some("ISDCF-11"));
+}

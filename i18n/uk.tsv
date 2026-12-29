@@ -7016,6 +7016,11 @@
 	Check error	Помилка перевірки
 	The report was saved.	Звіт збережено.
 	Bank {bank} of {banks}	Банк {bank} з {banks}
+	OSC remote control	Дистанційне керування OSC
+	Allow other computers	Дозволити інші комп’ютери
+	Allowed senders (one IP address per line)	Дозволені відправники (одна IP-адреса на рядок)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Інші комп’ютери можуть керувати CFA4 лише з перелічених тут адрес. Залиште вимкненим, якщо не довіряєте своїй мережі.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC на {address}: {messages} повідомлень, {rejected} відхилено, {malformed} пошкоджено
 	This codec cannot go into the chosen container.	Цей кодек не можна помістити у вибраний контейнер.
 	This container is not supported for copying.	Цей контейнер не підтримується для копіювання.
 	This cut point cannot be copied without re-encoding.	Цю точку розрізу не можна скопіювати без перекодування.
@@ -7311,15 +7316,10 @@
 	Leaves	Виходить
 	Stays	Перебуває
 	Crosses	Перетинає
-	Draw a zone or a line, then analyze the tracked objects.	Намалюйте зону або лінію, потім проаналізуйте відстежувані об'єкти.
 	The sequence changed since this analysis. Analyze again.	Послідовність змінилася після цього аналізу. Проаналізуйте знову.
-	No object reached a zone or a line.	Жоден об'єкт не досяг зони чи лінії.
-	{shown} of {total} events	{shown} із {total} подій
 	Set Zone	Задати зону
 	Remove Zone	Вилучити зону
 	List Zones	Перелік зон
-	Analyze Zones	Аналізувати зони
-	Zone Analysis Results	Результати аналізу зон
 	Set Spatial Overlay	Налаштувати просторовий шар
 	Add Zone	Додати зону
 	Change Zone	Змінити зону
@@ -7329,3 +7329,33 @@
 	HDR Vivid Analysis	Аналіз HDR Vivid
 	Sidecar file:	Допоміжний файл:
 	Frames to average:	Кадрів для усереднення:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Файл відеодоріжки HDR і його композиція позначають HDR однаково (DCI HDR Addendum 1.2.2, розділ 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Зображення HDR дотримується частот кадрів, розміру та розмірів кодових потоків за DCI HDR Addendum 1.2.2 (таблиці 2, 3 і 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Файл відеодоріжки P-HFR (ISDCF 2012) розпізнається, його частоти перевіряються; він не записується
+	Relations	Відношення
+	Trajectories	Траєкторії
+	Appears	З’являється
+	Disappears	Зникає
+	Stops	Зупиняється
+	Gets closer to	Наближається до
+	Stands still	Стоїть на місці
+	Moves steadily	Рухається рівномірно
+	Speeds up	Прискорюється
+	Slows down	Сповільнюється
+	Turns	Повертає
+	Left of	Ліворуч від
+	Right of	Праворуч від
+	Overlaps	Перекриває
+	Moves away from	Віддаляється від
+	Add Markers	Додати маркери
+	These may be the same object, hidden for a while:	Можливо, це той самий об’єкт, який був тимчасово прихований:
+	Join Objects	Об’єднати об’єкти
+	Motion on the picture: the movement of the camera is included.	Рух у кадрі: рух камери враховано разом з об’єктом.
+	Too many objects to compare with each other. Analyze fewer at once.	Забагато об’єктів для порівняння. Аналізуйте менше за один раз.
+	Analyze the tracked objects to see results here.	Проаналізуйте відстежувані об’єкти, щоб побачити тут результати.
+	Nothing was found.	Нічого не знайдено.
+	{shown} of {total} results	{shown} з {total} результатів
+	Analyze Tracked Objects	Аналізувати відстежувані об’єкти
+	Spatial Analysis Results	Результати просторового аналізу
+	Apply Spatial Findings	Застосувати просторові результати
+	Add Spatial Markers	Додати просторові маркери

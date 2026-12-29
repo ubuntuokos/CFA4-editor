@@ -7042,6 +7042,11 @@
 	Check error	検証エラー
 	The report was saved.	レポートを保存しました。
 	Bank {bank} of {banks}	バンク {bank} / {banks}
+	OSC remote control	OSCリモート制御
+	Allow other computers	他のコンピューターを許可
+	Allowed senders (one IP address per line)	許可する送信元(1行に1つのIPアドレス)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	他のコンピューターは、ここに挙げたアドレスからのみCFA4を操作できます。ネットワークを信頼できない場合はオフのままにしてください。
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address}でOSC動作中:{messages}件のメッセージ、{rejected}件を拒否、{malformed}件が不正
 	This codec cannot go into the chosen container.	このコーデックは選択したコンテナに入れられません。
 	This container is not supported for copying.	このコンテナはコピーに対応していません。
 	This cut point cannot be copied without re-encoding.	このカット点は再エンコードなしではコピーできません。
@@ -7337,15 +7342,10 @@
 	Leaves	退出
 	Stays	滞在
 	Crosses	横断
-	Draw a zone or a line, then analyze the tracked objects.	ゾーンまたはラインを描いてから、追跡済みのオブジェクトを解析してください。
 	The sequence changed since this analysis. Analyze again.	この解析の後にシーケンスが変更されました。もう一度解析してください。
-	No object reached a zone or a line.	ゾーンやラインに達したオブジェクトはありません。
-	{shown} of {total} events	{total} 件中 {shown} 件のイベント
 	Set Zone	ゾーンを設定
 	Remove Zone	ゾーンを削除
 	List Zones	ゾーンを一覧表示
-	Analyze Zones	ゾーンを解析
-	Zone Analysis Results	ゾーン解析の結果
 	Set Spatial Overlay	空間オーバーレイを設定
 	Add Zone	ゾーンを追加
 	Change Zone	ゾーンを変更
@@ -7355,3 +7355,33 @@
 	HDR Vivid Analysis	HDR Vivid 解析
 	Sidecar file:	サイドカーファイル:
 	Frames to average:	平均するフレーム数:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDRのピクチャートラックファイルとそのコンポジションは、同じ方法でHDRを示す(DCI HDR Addendum 1.2.2、7.2節)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR画像は、DCI HDR Addendum 1.2.2のフレームレート、サイズ、コードストリームサイズを守る(表2、3、5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFRのピクチャートラックファイル(ISDCF 2012)は認識され、そのレートが検査される。書き出しはしない
+	Relations	関係
+	Trajectories	軌跡
+	Appears	出現
+	Disappears	消失
+	Stops	停止
+	Gets closer to	接近中の相手
+	Stands still	静止
+	Moves steadily	一定の動き
+	Speeds up	加速
+	Slows down	減速
+	Turns	方向転換
+	Left of	左側にある(基準)
+	Right of	右側にある(基準)
+	Overlaps	重なり
+	Moves away from	遠ざかる相手
+	Add Markers	マーカーを追加
+	These may be the same object, hidden for a while:	しばらく隠れていた同じオブジェクトの可能性があります:
+	Join Objects	オブジェクトを結合
+	Motion on the picture: the movement of the camera is included.	画面上の動き: カメラの動きも含まれています。
+	Too many objects to compare with each other. Analyze fewer at once.	互いに比較するオブジェクトが多すぎます。一度に分析する数を減らしてください。
+	Analyze the tracked objects to see results here.	追跡したオブジェクトを分析すると、ここに結果が表示されます。
+	Nothing was found.	何も見つかりませんでした。
+	{shown} of {total} results	{total} 件中 {shown} 件の結果
+	Analyze Tracked Objects	追跡したオブジェクトを分析
+	Spatial Analysis Results	空間分析の結果
+	Apply Spatial Findings	空間分析の結果を適用
+	Add Spatial Markers	空間マーカーを追加
