@@ -24,6 +24,9 @@ class Engine:
         self.replies = replies or {}
         self.error = error
 
+    def last(self) -> tuple[str, dict[str, Any]]:
+        return self.calls[-1]
+
     def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
         self.calls.append((command, params))
         if self.error is not None:
@@ -85,22 +88,22 @@ def test_the_controls_send_the_commands_with_their_values() -> None:
     dialog.vendor.setCurrentIndex(dialog.vendor.findData("amd"))
     dialog.features.setText("shader-f16, x")
     dialog.check.click()
-    assert engine.calls[-1] == ("texture.capabilities", {"vendor": "amd", "features": ["shader-f16", "x"]})
+    assert engine.last() == ("texture.capabilities", {"vendor": "amd", "features": ["shader-f16", "x"]})
     dialog.template.setText("/t/m.json")
     dialog.sources.setText("a.png, b.png")
     dialog.store.setText("/s")
     dialog.staging.setText("/w")
     dialog.start.click()
-    assert engine.calls[-1] == (
+    assert engine.last() == (
         "texture.encode",
         {"templatePath": "/t/m.json", "sources": ["a.png", "b.png"], "store": "/s", "staging": "/w"},
     )
     assert dialog.job == 7 and dialog.cancel.isEnabled()
     dialog.cancel.click()
-    assert engine.calls[-1] == ("texture.cancel", {"job": 7})
+    assert engine.last() == ("texture.cancel", {"job": 7})
     dialog.manifest.setText("/s/m.json")
     dialog.validate_button.click()
-    assert engine.calls[-1] == ("texture.validate", {"manifest": "/s/m.json"})
+    assert engine.last() == ("texture.validate", {"manifest": "/s/m.json"})
     assert "hash mismatch" in dialog.validation.text()
 
 
