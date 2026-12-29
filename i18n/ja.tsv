@@ -7239,3 +7239,15 @@
 	Text to Speech script	テキスト読み上げの原稿
 	Tidy up	整える
 	{count} sentences start with “{word}”	{count}個の文が「{word}」で始まっています
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	ターゲット証明書…
+	Choose the KDM files	KDM ファイルを選択
+	KDM files (*.xml);;All files (*)	KDM ファイル (*.xml);;すべてのファイル (*)
+	Choose the target device certificate	ターゲット機器の証明書を選択
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	証明書 (*.pem *.crt *.cer *.der);;すべてのファイル (*)
+	No KDM selected	KDM が選択されていません
+	KDM files: {n}	KDM ファイル: {n}
+	Target certificate: {name}	ターゲット証明書: {name}
+	KDM checks	KDM チェック
+	All KDMs	すべての KDM

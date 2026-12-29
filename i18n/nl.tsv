@@ -7230,3 +7230,15 @@ export.summary	Low	laag
 	Text to Speech script	Script voor tekst-naar-spraak
 	Tidy up	Opschonen
 	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Doelcertificaat…
+	Choose the KDM files	Kies de KDM-bestanden
+	KDM files (*.xml);;All files (*)	KDM-bestanden (*.xml);;Alle bestanden (*)
+	Choose the target device certificate	Kies het certificaat van het doelapparaat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificaten (*.pem *.crt *.cer *.der);;Alle bestanden (*)
+	No KDM selected	Geen KDM gekozen
+	KDM files: {n}	KDM-bestanden: {n}
+	Target certificate: {name}	Doelcertificaat: {name}
+	KDM checks	KDM-controles
+	All KDMs	Alle KDM's

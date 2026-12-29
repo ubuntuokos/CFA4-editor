@@ -7232,3 +7232,15 @@ export.summary	Low	matala
 	Text to Speech script	Puhesynteesin käsikirjoitus
 	Tidy up	Siisti
 	{count} sentences start with “{word}”	{count} virkettä alkaa sanalla ”{word}”
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Kohdevarmenne…
+	Choose the KDM files	Valitse KDM-tiedostot
+	KDM files (*.xml);;All files (*)	KDM-tiedostot (*.xml);;Kaikki tiedostot (*)
+	Choose the target device certificate	Valitse kohdelaitteen varmenne
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Varmenteet (*.pem *.crt *.cer *.der);;Kaikki tiedostot (*)
+	No KDM selected	KDM:ää ei ole valittu
+	KDM files: {n}	KDM-tiedostot: {n}
+	Target certificate: {name}	Kohdevarmenne: {name}
+	KDM checks	KDM-tarkistukset
+	All KDMs	Kaikki KDM:t

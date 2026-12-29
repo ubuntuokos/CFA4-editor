@@ -7240,3 +7240,15 @@
 	Text to Speech script	Roteiro da conversão de texto em fala
 	Tidy up	Arrumar
 	{count} sentences start with “{word}”	{count} frases começam com “{word}”
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certificado de destino…
+	Choose the KDM files	Escolha os arquivos KDM
+	KDM files (*.xml);;All files (*)	Arquivos KDM (*.xml);;Todos os arquivos (*)
+	Choose the target device certificate	Escolha o certificado do dispositivo de destino
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificados (*.pem *.crt *.cer *.der);;Todos os arquivos (*)
+	No KDM selected	Nenhum KDM selecionado
+	KDM files: {n}	Arquivos KDM: {n}
+	Target certificate: {name}	Certificado de destino: {name}
+	KDM checks	Verificações de KDM
+	All KDMs	Todos os KDM

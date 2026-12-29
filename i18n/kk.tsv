@@ -7232,3 +7232,15 @@ export.summary	Low	төмен
 	Text to Speech script	Мәтінді дыбыстау сценарийі
 	Tidy up	Ретке келтіру
 	{count} sentences start with “{word}”	{count} сөйлем «{word}» сөзінен басталады
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Мақсатты сертификат…
+	Choose the KDM files	KDM файлдарын таңдаңыз
+	KDM files (*.xml);;All files (*)	KDM файлдары (*.xml);;Барлық файлдар (*)
+	Choose the target device certificate	Мақсатты құрылғы сертификатын таңдаңыз
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификаттар (*.pem *.crt *.cer *.der);;Барлық файлдар (*)
+	No KDM selected	KDM таңдалмаған
+	KDM files: {n}	KDM файлдары: {n}
+	Target certificate: {name}	Мақсатты сертификат: {name}
+	KDM checks	KDM тексерулері
+	All KDMs	Барлық KDM

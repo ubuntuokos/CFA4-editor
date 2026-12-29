@@ -7230,3 +7230,15 @@ export.summary	Low	низак
 	Text to Speech script	Предложак за претварање текста у говор
 	Tidy up	Среди
 	{count} sentences start with “{word}”	Реченице које почињу речју „{word}“: {count}
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Циљни сертификат…
+	Choose the KDM files	Изаберите KDM датотеке
+	KDM files (*.xml);;All files (*)	KDM датотеке (*.xml);;Све датотеке (*)
+	Choose the target device certificate	Изаберите сертификат циљног уређаја
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификати (*.pem *.crt *.cer *.der);;Све датотеке (*)
+	No KDM selected	Није изабран ниједан KDM
+	KDM files: {n}	KDM датотеке: {n}
+	Target certificate: {name}	Циљни сертификат: {name}
+	KDM checks	Провере KDM-а
+	All KDMs	Сви KDM-ови

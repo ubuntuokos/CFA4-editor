@@ -7233,3 +7233,15 @@ export.summary	Low	nizka
 	Text to Speech script	Scenarij za pretvorbo besedila v govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	Stavki, ki se začnejo z „{word}“: {count}
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Ciljno potrdilo…
+	Choose the KDM files	Izberite datoteke KDM
+	KDM files (*.xml);;All files (*)	Datoteke KDM (*.xml);;Vse datoteke (*)
+	Choose the target device certificate	Izberite potrdilo ciljne naprave
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Potrdila (*.pem *.crt *.cer *.der);;Vse datoteke (*)
+	No KDM selected	KDM ni izbran
+	KDM files: {n}	Datoteke KDM: {n}
+	Target certificate: {name}	Ciljno potrdilo: {name}
+	KDM checks	Preverjanja KDM
+	All KDMs	Vsi KDM

@@ -7175,3 +7175,15 @@ export.summary	Low	తక్కువ
 	Text to Speech script	టెక్స్ట్ టు స్పీచ్ స్క్రిప్ట్
 	Tidy up	చక్కదిద్దు
 	{count} sentences start with “{word}”	{count} వాక్యాలు “{word}”తో మొదలవుతున్నాయి
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	లక్ష్య సర్టిఫికెట్…
+	Choose the KDM files	KDM ఫైళ్లను ఎంచుకోండి
+	KDM files (*.xml);;All files (*)	KDM ఫైళ్లు (*.xml);;అన్ని ఫైళ్లు (*)
+	Choose the target device certificate	లక్ష్య పరికర సర్టిఫికెట్‌ను ఎంచుకోండి
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	సర్టిఫికెట్లు (*.pem *.crt *.cer *.der);;అన్ని ఫైళ్లు (*)
+	No KDM selected	KDM ఎంచుకోలేదు
+	KDM files: {n}	KDM ఫైళ్లు: {n}
+	Target certificate: {name}	లక్ష్య సర్టిఫికెట్: {name}
+	KDM checks	KDM తనిఖీలు
+	All KDMs	అన్ని KDMలు

@@ -7232,3 +7232,15 @@ export.summary	Low	madal
 	Text to Speech script	Kõnesünteesi tekst
 	Tidy up	Korrasta
 	{count} sentences start with “{word}”	{count} lauset algab sõnaga „{word}“
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Sihtsertifikaat…
+	Choose the KDM files	Valige KDM-failid
+	KDM files (*.xml);;All files (*)	KDM-failid (*.xml);;Kõik failid (*)
+	Choose the target device certificate	Valige sihtseadme sertifikaat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikaadid (*.pem *.crt *.cer *.der);;Kõik failid (*)
+	No KDM selected	KDM-i pole valitud
+	KDM files: {n}	KDM-failid: {n}
+	Target certificate: {name}	Sihtsertifikaat: {name}
+	KDM checks	KDM-i kontrollid
+	All KDMs	Kõik KDM-id

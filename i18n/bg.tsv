@@ -7233,3 +7233,15 @@ export.summary	Low	ниско
 	Text to Speech script	Сценарий за синтез на реч
 	Tidy up	Подреждане
 	{count} sentences start with “{word}”	{count} изречения започват с „{word}“
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Сертификат на целта…
+	Choose the KDM files	Изберете файловете KDM
+	KDM files (*.xml);;All files (*)	KDM файлове (*.xml);;Всички файлове (*)
+	Choose the target device certificate	Изберете сертификата на целевото устройство
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификати (*.pem *.crt *.cer *.der);;Всички файлове (*)
+	No KDM selected	Няма избран KDM
+	KDM files: {n}	KDM файлове: {n}
+	Target certificate: {name}	Сертификат на целта: {name}
+	KDM checks	Проверки на KDM
+	All KDMs	Всички KDM

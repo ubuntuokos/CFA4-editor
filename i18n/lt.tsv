@@ -7233,3 +7233,15 @@ export.summary	Low	žema
 	Text to Speech script	Teksto įgarsinimo scenarijus
 	Tidy up	Sutvarkyti
 	{count} sentences start with “{word}”	Sakinių, prasidedančių žodžiu „{word}“: {count}
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Tikslinis sertifikatas…
+	Choose the KDM files	Pasirinkite KDM failus
+	KDM files (*.xml);;All files (*)	KDM failai (*.xml);;Visi failai (*)
+	Choose the target device certificate	Pasirinkite tikslinio įrenginio sertifikatą
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikatai (*.pem *.crt *.cer *.der);;Visi failai (*)
+	No KDM selected	KDM nepasirinktas
+	KDM files: {n}	KDM failai: {n}
+	Target certificate: {name}	Tikslinis sertifikatas: {name}
+	KDM checks	KDM patikros
+	All KDMs	Visi KDM

@@ -7230,3 +7230,15 @@ export.summary	Low	niska
 	Text to Speech script	Scenariusz syntezy mowy
 	Tidy up	Uporządkuj
 	{count} sentences start with “{word}”	Zdania zaczynające się od „{word}”: {count}
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certyfikat docelowy…
+	Choose the KDM files	Wybierz pliki KDM
+	KDM files (*.xml);;All files (*)	Pliki KDM (*.xml);;Wszystkie pliki (*)
+	Choose the target device certificate	Wybierz certyfikat urządzenia docelowego
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certyfikaty (*.pem *.crt *.cer *.der);;Wszystkie pliki (*)
+	No KDM selected	Nie wybrano KDM
+	KDM files: {n}	Pliki KDM: {n}
+	Target certificate: {name}	Certyfikat docelowy: {name}
+	KDM checks	Kontrole KDM
+	All KDMs	Wszystkie KDM

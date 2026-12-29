@@ -7497,3 +7497,15 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Text to Speech script	A szövegfelolvasó szövege
 	Tidy up	Rendezés
 	{count} sentences start with “{word}”	{count} mondat kezdődik ezzel: „{word}”
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Célcertifikát…
+	Choose the KDM files	KDM-fájlok kiválasztása
+	KDM files (*.xml);;All files (*)	KDM-fájlok (*.xml);;Minden fájl (*)
+	Choose the target device certificate	A célkészülék tanúsítványának kiválasztása
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Tanúsítványok (*.pem *.crt *.cer *.der);;Minden fájl (*)
+	No KDM selected	Nincs KDM kiválasztva
+	KDM files: {n}	KDM-fájlok: {n}
+	Target certificate: {name}	Célcertifikát: {name}
+	KDM checks	KDM-ellenőrzések
+	All KDMs	Minden KDM

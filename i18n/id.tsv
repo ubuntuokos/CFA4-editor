@@ -7238,3 +7238,15 @@
 	Text to Speech script	Naskah teks ke ucapan
 	Tidy up	Rapikan
 	{count} sentences start with “{word}”	{count} kalimat diawali dengan “{word}”
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Sertifikat target…
+	Choose the KDM files	Pilih berkas KDM
+	KDM files (*.xml);;All files (*)	Berkas KDM (*.xml);;Semua berkas (*)
+	Choose the target device certificate	Pilih sertifikat perangkat target
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikat (*.pem *.crt *.cer *.der);;Semua berkas (*)
+	No KDM selected	Tidak ada KDM dipilih
+	KDM files: {n}	Berkas KDM: {n}
+	Target certificate: {name}	Sertifikat target: {name}
+	KDM checks	Pemeriksaan KDM
+	All KDMs	Semua KDM

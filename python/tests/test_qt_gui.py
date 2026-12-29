@@ -16701,6 +16701,75 @@ def test_dcp_validation_window_runs_shows_and_saves(app):
         dlg.close()
 
 
+def test_dcp_validation_window_sends_kdms_and_shows_their_checks(app):
+    """DCP-33: the KDM and certificate choices go to ``dcp.validate``, the ``DCP.KDM.*`` results appear on the
+    Security tab by KDM file, and a finding that names a KDM jumps there."""
+    from cfa4_qt.panels.dcp_validation import KDM_LIMIT, DcpValidationDialog
+
+    class Engine:
+        running = True
+
+        def __init__(self):
+            self.sent = []
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            self.sent.append((command, dict(params or {}), on_reply, on_error))
+            return 0
+
+    engine = Engine()
+    dlg = DcpValidationDialog(engine)  # type: ignore[arg-type]
+    try:
+        assert dlg.kdm_button.objectName() == "dcpval.kdm"
+        assert dlg.certificate_button.objectName() == "dcpval.certificate"
+        assert not dlg.kdm_clear.isEnabled() and dlg.kdm_label.text()
+
+        # nothing chosen: the request has no KDM keys
+        dlg.folder.setText("/dcp/a")
+        dlg.run_check()
+        assert "kdm" not in engine.sent[-1][1] and "recipientCertificate" not in engine.sent[-1][1]
+
+        dlg.kdms = [f"/k/{i}.xml" for i in range(3)]
+        dlg.recipient_certificate = "/k/target.pem"
+        dlg._update_kdm_label()
+        assert "3" in dlg.kdm_label.text() and "target.pem" in dlg.kdm_label.text() and dlg.kdm_clear.isEnabled()
+        dlg.run_check()
+        params = engine.sent[-1][1]
+        assert params["kdm"] == dlg.kdms and params["recipientCertificate"] == "/k/target.pem"
+        assert KDM_LIMIT == 64
+
+        report = {
+            "verdict": "FAIL",
+            "profile": {"id": "kdm-delivery", "version": 1},
+            "findings": [
+                {"rule": "DCP.KDM.001", "status": "PASS", "message": "ok", "location": {"file": "0.xml"}},
+                {"rule": "DCP.KDM.003", "status": "FAIL", "message": "expired", "location": {"file": "0.xml"}},
+                {"rule": "DCP.KDM.007", "status": "SKIPPED", "message": "no KDM was given"},
+            ],
+        }
+        dlg._on_report({"report": report, "markdown": ""}, None)
+        dlg._on_package({"files": [], "compositions": []}, None)  # the package views follow the report
+        groups = [dlg.security.topLevelItem(i) for i in range(dlg.security.topLevelItemCount())]
+        group = next(g for g in groups if g.text(0) == "KDM checks")
+        assert [group.child(i).text(0) for i in range(group.childCount())] == ["0.xml", "All KDMs"]
+        first = group.child(0)
+        assert first.childCount() == 2 and first.child(0).text(0) == "DCP.KDM.001"  # in rule order
+        assert first.child(1).text(0) == "DCP.KDM.003" and first.child(1).child(0).text(0) == "expired"
+
+        # a finding that names the KDM file jumps to its node on the Security tab
+        row = next(r for r in range(dlg.findings.rowCount()) if dlg.findings.item(r, 1).text() == "DCP.KDM.003")
+        dlg.tabs.setCurrentIndex(0)
+        dlg._jump_to_finding(row)
+        assert dlg.tabs.currentWidget() is dlg.security and dlg.security.currentItem() is first
+
+        # clearing forgets both, and a new check starts without them
+        dlg._clear_kdms()
+        assert dlg.kdms == [] and dlg.recipient_certificate == "" and not dlg.kdm_clear.isEnabled()
+        dlg.run_check()
+        assert "kdm" not in engine.sent[-1][1]
+    finally:
+        dlg.close()
+
+
 def test_dcp_validation_window_translates_rule_titles_profiles_and_the_note(app):
     """DCP-28: the Rules tab has a Title column with the engine's English rule title translated into
     the interface language, the profile list shows the translated name, and the window says that

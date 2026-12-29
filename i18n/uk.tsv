@@ -7213,3 +7213,15 @@
 	Text to Speech script	Сценарій озвучення тексту
 	Tidy up	Упорядкувати
 	{count} sentences start with “{word}”	Речень, що починаються з «{word}»: {count}
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Сертифікат цілі…
+	Choose the KDM files	Виберіть файли KDM
+	KDM files (*.xml);;All files (*)	Файли KDM (*.xml);;Усі файли (*)
+	Choose the target device certificate	Виберіть сертифікат цільового пристрою
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертифікати (*.pem *.crt *.cer *.der);;Усі файли (*)
+	No KDM selected	KDM не вибрано
+	KDM files: {n}	Файли KDM: {n}
+	Target certificate: {name}	Сертифікат цілі: {name}
+	KDM checks	Перевірки KDM
+	All KDMs	Усі KDM

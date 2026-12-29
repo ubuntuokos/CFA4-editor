@@ -7257,3 +7257,15 @@
 	Text to Speech script	Guion de texto a voz
 	Tidy up	Ordenar
 	{count} sentences start with “{word}”	{count} frases empiezan por «{word}»
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certificado de destino…
+	Choose the KDM files	Elija los archivos KDM
+	KDM files (*.xml);;All files (*)	Archivos KDM (*.xml);;Todos los archivos (*)
+	Choose the target device certificate	Elija el certificado del dispositivo de destino
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificados (*.pem *.crt *.cer *.der);;Todos los archivos (*)
+	No KDM selected	Ningún KDM seleccionado
+	KDM files: {n}	Archivos KDM: {n}
+	Target certificate: {name}	Certificado de destino: {name}
+	KDM checks	Comprobaciones de KDM
+	All KDMs	Todos los KDM

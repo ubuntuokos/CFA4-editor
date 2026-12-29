@@ -7230,3 +7230,15 @@ export.summary	Low	nízká
 	Text to Speech script	Scénář pro převod textu na řeč
 	Tidy up	Upravit
 	{count} sentences start with “{word}”	{count} vět začíná slovem „{word}“
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certifikát cíle…
+	Choose the KDM files	Vyberte soubory KDM
+	KDM files (*.xml);;All files (*)	Soubory KDM (*.xml);;Všechny soubory (*)
+	Choose the target device certificate	Vyberte certifikát cílového zařízení
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikáty (*.pem *.crt *.cer *.der);;Všechny soubory (*)
+	No KDM selected	Není vybrána žádná KDM
+	KDM files: {n}	Soubory KDM: {n}
+	Target certificate: {name}	Certifikát cíle: {name}
+	KDM checks	Kontroly KDM
+	All KDMs	Všechny KDM

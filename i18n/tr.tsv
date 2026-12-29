@@ -7231,3 +7231,15 @@ export.summary	Low	düşük
 	Text to Speech script	Metinden konuşmaya metni
 	Tidy up	Derle toparla
 	{count} sentences start with “{word}”	{count} cümle “{word}” ile başlıyor
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Hedef sertifika…
+	Choose the KDM files	KDM dosyalarını seçin
+	KDM files (*.xml);;All files (*)	KDM dosyaları (*.xml);;Tüm dosyalar (*)
+	Choose the target device certificate	Hedef cihaz sertifikasını seçin
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikalar (*.pem *.crt *.cer *.der);;Tüm dosyalar (*)
+	No KDM selected	KDM seçilmedi
+	KDM files: {n}	KDM dosyaları: {n}
+	Target certificate: {name}	Hedef sertifika: {name}
+	KDM checks	KDM denetimleri
+	All KDMs	Tüm KDM'ler

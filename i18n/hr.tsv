@@ -7232,3 +7232,15 @@ export.summary	Low	niska
 	Text to Speech script	Predložak za pretvaranje teksta u govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	{count} rečenica počinje riječju „{word}”
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Ciljni certifikat…
+	Choose the KDM files	Odaberite KDM datoteke
+	KDM files (*.xml);;All files (*)	KDM datoteke (*.xml);;Sve datoteke (*)
+	Choose the target device certificate	Odaberite certifikat ciljnog uređaja
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikati (*.pem *.crt *.cer *.der);;Sve datoteke (*)
+	No KDM selected	Nije odabran nijedan KDM
+	KDM files: {n}	KDM datoteke: {n}
+	Target certificate: {name}	Ciljni certifikat: {name}
+	KDM checks	Provjere KDM-a
+	All KDMs	Svi KDM-ovi

@@ -7227,3 +7227,15 @@
 	Text to Speech script	文本转语音脚本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 个句子以“{word}”开头
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	目标证书…
+	Choose the KDM files	选择 KDM 文件
+	KDM files (*.xml);;All files (*)	KDM 文件 (*.xml);;所有文件 (*)
+	Choose the target device certificate	选择目标设备证书
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	证书 (*.pem *.crt *.cer *.der);;所有文件 (*)
+	No KDM selected	未选择 KDM
+	KDM files: {n}	KDM 文件：{n}
+	Target certificate: {name}	目标证书：{name}
+	KDM checks	KDM 检查
+	All KDMs	所有 KDM

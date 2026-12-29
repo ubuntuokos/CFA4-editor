@@ -30,7 +30,7 @@ python3 packaging/linux/test_dcp_validation.py
 | 14 | Licence compliance documented | `docs/licensing.md`, `docs/development/dcp-validation.md` (dcp_inspect is an external, optional tool) | Partly: no source-level audit of dcp_inspect beyond that |
 | 15 | Native vs reference engine differences documented | `crates/dcp-inspect/tests/parity.rs`, parity section of `dcp-validation.md` (DCP-17) | Partly: the real-engine run needs Ubuntu 26.04 and was not run |
 | 16 | Profile and standard version traceable | `fixture_matrix.rs::the_report_names_the_profile_version_and_standard_and_survives_json` | Met |
-| 17 | KDM check without a key (F15 phase 2, plan chapter 20) | `crates/dcp/src/kdm_public.rs` and `tests`, `crates/dcp-validate/src/kdm.rs`, `src/tests.rs` (`kdm_*`), profile `kdm-delivery` | Partly: the signature-verified path runs only where `xmlsec1` is installed, and no KDM from a real server was tried (recorded as a skipped physical test in the project plan, chapter 20.7); the Qt tab is DCP-33 |
+| 17 | KDM check without a key (F15 phase 2, plan chapter 20) | `crates/dcp/src/kdm_public.rs` and `tests`, `crates/dcp-validate/src/kdm.rs`, `src/tests.rs` (`kdm_*`), profile `kdm-delivery`, Qt: `panels/dcp_validation.py` (`KDM…`, `Target certificate…`, Security tab) and `test_dcp_validation_window_sends_kdms_and_shows_their_checks` | Partly: the signature-verified path runs only where `xmlsec1` is installed, and no KDM from a real server was tried (recorded as a skipped physical test in the project plan, chapter 20.7); the Qt part (DCP-33) ran on an offscreen display only |
 
 ## Not covered yet (plan §12)
 

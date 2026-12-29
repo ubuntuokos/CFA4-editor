@@ -7251,3 +7251,15 @@
 	Text to Speech script	Sprechtext der Sprachausgabe
 	Tidy up	Aufräumen
 	{count} sentences start with “{word}”	{count} Sätze beginnen mit „{word}“
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Zielzertifikat…
+	Choose the KDM files	KDM-Dateien auswählen
+	KDM files (*.xml);;All files (*)	KDM-Dateien (*.xml);;Alle Dateien (*)
+	Choose the target device certificate	Zertifikat des Zielgeräts auswählen
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Zertifikate (*.pem *.crt *.cer *.der);;Alle Dateien (*)
+	No KDM selected	Keine KDM ausgewählt
+	KDM files: {n}	KDM-Dateien: {n}
+	Target certificate: {name}	Zielzertifikat: {name}
+	KDM checks	KDM-Prüfungen
+	All KDMs	Alle KDMs

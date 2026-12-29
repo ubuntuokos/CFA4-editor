@@ -7230,3 +7230,15 @@ export.summary	Low	thấp
 	Text to Speech script	Kịch bản chuyển văn bản thành giọng nói
 	Tidy up	Dọn gọn
 	{count} sentences start with “{word}”	{count} câu bắt đầu bằng “{word}”
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Chứng chỉ đích…
+	Choose the KDM files	Chọn các tệp KDM
+	KDM files (*.xml);;All files (*)	Tệp KDM (*.xml);;Tất cả tệp (*)
+	Choose the target device certificate	Chọn chứng chỉ thiết bị đích
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Chứng chỉ (*.pem *.crt *.cer *.der);;Tất cả tệp (*)
+	No KDM selected	Chưa chọn KDM
+	KDM files: {n}	Tệp KDM: {n}
+	Target certificate: {name}	Chứng chỉ đích: {name}
+	KDM checks	Kiểm tra KDM
+	All KDMs	Tất cả KDM

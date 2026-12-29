@@ -7224,3 +7224,15 @@
 	Text to Speech script	텍스트 음성 변환 원고
 	Tidy up	정돈
 	{count} sentences start with “{word}”	{count}개 문장이 “{word}”(으)로 시작합니다
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	대상 인증서…
+	Choose the KDM files	KDM 파일 선택
+	KDM files (*.xml);;All files (*)	KDM 파일 (*.xml);;모든 파일 (*)
+	Choose the target device certificate	대상 장치 인증서 선택
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	인증서 (*.pem *.crt *.cer *.der);;모든 파일 (*)
+	No KDM selected	선택한 KDM 없음
+	KDM files: {n}	KDM 파일: {n}
+	Target certificate: {name}	대상 인증서: {name}
+	KDM checks	KDM 검사
+	All KDMs	모든 KDM

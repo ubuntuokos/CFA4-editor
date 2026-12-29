@@ -7232,3 +7232,15 @@ export.summary	Low	χαμηλή
 	Text to Speech script	Σενάριο εκφώνησης από κείμενο
 	Tidy up	Τακτοποίηση
 	{count} sentences start with “{word}”	{count} προτάσεις αρχίζουν με «{word}»
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Πιστοποιητικό στόχου…
+	Choose the KDM files	Επιλέξτε τα αρχεία KDM
+	KDM files (*.xml);;All files (*)	Αρχεία KDM (*.xml);;Όλα τα αρχεία (*)
+	Choose the target device certificate	Επιλέξτε το πιστοποιητικό της συσκευής-στόχου
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Πιστοποιητικά (*.pem *.crt *.cer *.der);;Όλα τα αρχεία (*)
+	No KDM selected	Δεν επιλέχθηκε KDM
+	KDM files: {n}	Αρχεία KDM: {n}
+	Target certificate: {name}	Πιστοποιητικό στόχου: {name}
+	KDM checks	Έλεγχοι KDM
+	All KDMs	Όλα τα KDM

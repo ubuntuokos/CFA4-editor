@@ -7229,3 +7229,15 @@ export.summary	Low	低
 	Text to Speech script	文字轉語音腳本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 個句子以「{word}」開頭
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	目標憑證…
+	Choose the KDM files	選擇 KDM 檔案
+	KDM files (*.xml);;All files (*)	KDM 檔案 (*.xml);;所有檔案 (*)
+	Choose the target device certificate	選擇目標裝置憑證
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	憑證 (*.pem *.crt *.cer *.der);;所有檔案 (*)
+	No KDM selected	未選擇 KDM
+	KDM files: {n}	KDM 檔案：{n}
+	Target certificate: {name}	目標憑證：{name}
+	KDM checks	KDM 檢查
+	All KDMs	所有 KDM

@@ -7232,3 +7232,15 @@ export.summary	Low	låg
 	Text to Speech script	Manus för text till tal
 	Tidy up	Snygga till
 	{count} sentences start with “{word}”	{count} meningar börjar med ”{word}”
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Målcertifikat…
+	Choose the KDM files	Välj KDM-filerna
+	KDM files (*.xml);;All files (*)	KDM-filer (*.xml);;Alla filer (*)
+	Choose the target device certificate	Välj målenhetens certifikat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikat (*.pem *.crt *.cer *.der);;Alla filer (*)
+	No KDM selected	Ingen KDM vald
+	KDM files: {n}	KDM-filer: {n}
+	Target certificate: {name}	Målcertifikat: {name}
+	KDM checks	KDM-kontroller
+	All KDMs	Alla KDM:er
