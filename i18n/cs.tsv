@@ -7346,3 +7346,7 @@ export.summary	Low	nízká
 	HDR Vivid Analysis	Analýza HDR Vivid
 	Sidecar file:	Doprovodný soubor:
 	Frames to average:	Počet průměrovaných snímků:
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Dekódování H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Dekódování H.266/VVC (samostatný proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Nainstalovaný balíček s omezenými kodeky ({extras}) neodpovídá CFA4 ({base}). Aktualizujte oba společně: {command}

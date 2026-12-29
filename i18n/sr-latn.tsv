@@ -7348,3 +7348,7 @@ export.summary	Low	nizak
 	HDR Vivid Analysis	HDR Vivid analiza
 	Sidecar file:	Pomoćna datoteka:
 	Frames to average:	Broj kadrova za usrednjavanje:
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Dekodiranje H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Dekodiranje H.266/VVC (poseban proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Instalirani paket ograničenih kodeka ({extras}) ne odgovara CFA4 ({base}). Ažurirajte oba zajedno: {command}

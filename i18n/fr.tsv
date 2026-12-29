@@ -7351,3 +7351,7 @@
 	HDR Vivid Analysis	Analyse HDR Vivid
 	Sidecar file:	Fichier annexe :
 	Frames to average:	Images à moyenner :
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Décodage H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Décodage H.266/VVC (processus séparé)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Le paquet de codecs restreints installé ({extras}) ne correspond pas à CFA4 ({base}). Mettez les deux à jour ensemble : {command}

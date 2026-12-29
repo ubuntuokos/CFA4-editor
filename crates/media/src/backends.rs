@@ -15,6 +15,8 @@ use serde::Serialize;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RestrictedItem {
+    /// Stable machine-readable id (`vvdec`, `libx264`…); the GUI translates `purpose`, not this.
+    pub id: String,
     pub name: String,
     pub purpose: String,
     pub available: bool,
@@ -50,6 +52,57 @@ pub struct BackendReport {
     pub restricted: Vec<RestrictedItem>,
     /// Package that installs the restricted components (`cfa4-restricted-extras`).
     pub restricted_package: Option<String>,
+    /// Installed version of [`Self::restricted_package`] (filled by [`backend_reports`] from the dpkg
+    /// database; `None` when the package is not installed or the database is unreadable).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub restricted_package_version: Option<String>,
+    /// Installed version of the base package `cfa4`, for the match check (the extras package
+    /// `Depends: cfa4 (= version)`). Filled by [`backend_reports`] together with the field above.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub base_package_version: Option<String>,
+}
+
+/// Name of the base package the restricted-extras package depends on.
+pub const BASE_PACKAGE: &str = "cfa4";
+
+/// The dpkg database ([`installed_package_version`] reads it; read-only).
+const DPKG_STATUS: &str = "/var/lib/dpkg/status";
+
+/// Most bytes of the dpkg database read (a real one is a few MiB).
+const DPKG_STATUS_MAX: u64 = 64 * 1024 * 1024;
+
+/// Version of the installed Debian package `name`, from the dpkg database. `None` when it is not
+/// installed, the database is missing (a checkout, a tarball) or too large. Never panics.
+pub fn installed_package_version(name: &str) -> Option<String> {
+    use std::io::Read;
+    if name.is_empty() || name.len() > 128 {
+        return None;
+    }
+    let file = std::fs::File::open(DPKG_STATUS).ok()?;
+    let mut text = String::new();
+    file.take(DPKG_STATUS_MAX).read_to_string(&mut text).ok()?;
+    version_in_status(&text, name)
+}
+
+/// Looks `name` up in the text of a dpkg `status` file: its version when the stanza says the
+/// package is installed.
+pub fn version_in_status(text: &str, name: &str) -> Option<String> {
+    text.split("\n\n").find_map(|stanza| {
+        let (mut pkg, mut version, mut installed) = (None, None, false);
+        for line in stanza.lines() {
+            if let Some(v) = line.strip_prefix("Package: ") {
+                pkg = Some(v.trim());
+            } else if let Some(v) = line.strip_prefix("Version: ") {
+                version = Some(v.trim());
+            } else if let Some(v) = line.strip_prefix("Status: ") {
+                installed = v.trim().ends_with(" installed");
+            }
+        }
+        match (pkg, version) {
+            (Some(p), Some(v)) if p == name && installed && !v.is_empty() => Some(v.to_string()),
+            _ => None,
+        }
+    })
 }
 
 /// A registered backend.
@@ -90,6 +143,10 @@ pub fn backend_reports() -> Vec<BackendReport> {
             let mut r = (e.report)();
             r.id = e.id.to_string();
             r.enabled = backend_enabled(e.id);
+            if let Some(package) = r.restricted_package.as_deref() {
+                r.restricted_package_version = installed_package_version(package);
+                r.base_package_version = installed_package_version(BASE_PACKAGE);
+            }
             r
         })
         .collect()
@@ -134,6 +191,21 @@ mod tests {
         assert!(backend_reports().iter().any(|r| r.id == "test-backend" && !r.enabled));
         set_backend_enabled("test-backend", true);
         assert!(backend_enabled("test-backend"));
+    }
+
+    #[test]
+    fn dpkg_status_lookup_finds_only_installed_packages() {
+        let status = "Package: cfa4\nStatus: install ok installed\nVersion: 1.4.0-1\n\n\
+                      Package: cfa4-restricted-extras\nStatus: install ok installed\nVersion: 1.4.0-1\n\n\
+                      Package: gone\nStatus: deinstall ok config-files\nVersion: 2\n\n\
+                      Package: broken\nStatus: install ok installed\n";
+        assert_eq!(version_in_status(status, "cfa4").as_deref(), Some("1.4.0-1"));
+        assert_eq!(version_in_status(status, "cfa4-restricted-extras").as_deref(), Some("1.4.0-1"));
+        assert_eq!(version_in_status(status, "gone"), None, "removed packages do not count");
+        assert_eq!(version_in_status(status, "broken"), None);
+        assert_eq!(version_in_status(status, "cfa4-restricted"), None, "whole names only");
+        assert_eq!(version_in_status("", "cfa4"), None);
+        assert_eq!(installed_package_version(""), None);
     }
 
     #[test]

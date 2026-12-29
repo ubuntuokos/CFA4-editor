@@ -7349,3 +7349,7 @@ export.summary	Low	დაბალი
 	HDR Vivid Analysis	HDR Vivid ანალიზი
 	Sidecar file:	თანმხლები ფაილი:
 	Frames to average:	საშუალოდ გასაანგარიშებელი კადრები:
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC დეკოდირება (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC დეკოდირება (ცალკე პროცესი)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	დაყენებული შეზღუდული კოდეკების პაკეტი ({extras}) არ ემთხვევა CFA4-ს ({base}). განაახლეთ ორივე ერთად: {command}

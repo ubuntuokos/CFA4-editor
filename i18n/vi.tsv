@@ -7346,3 +7346,7 @@ export.summary	Low	thấp
 	HDR Vivid Analysis	Phân tích HDR Vivid
 	Sidecar file:	Tệp đi kèm:
 	Frames to average:	Số khung hình lấy trung bình:
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Giải mã H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Giải mã H.266/VVC (tiến trình riêng)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Gói codec bị hạn chế đã cài ({extras}) không khớp với CFA4 ({base}). Hãy cập nhật cả hai cùng lúc: {command}

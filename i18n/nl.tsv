@@ -7346,3 +7346,7 @@ export.summary	Low	laag
 	HDR Vivid Analysis	HDR Vivid-analyse
 	Sidecar file:	Bijbehorend bestand:
 	Frames to average:	Te middelen beelden:
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-decodering (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-decodering (apart proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Het geïnstalleerde pakket met beperkte codecs ({extras}) komt niet overeen met CFA4 ({base}). Werk beide samen bij: {command}

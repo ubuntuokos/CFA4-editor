@@ -7329,3 +7329,7 @@
 	HDR Vivid Analysis	Анализ HDR Vivid
 	Sidecar file:	Вспомогательный файл:
 	Frames to average:	Кадров для усреднения:
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Декодирование H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Декодирование H.266/VVC (отдельный процесс)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Установленный пакет ограниченных кодеков ({extras}) не соответствует CFA4 ({base}). Обновите оба вместе: {command}

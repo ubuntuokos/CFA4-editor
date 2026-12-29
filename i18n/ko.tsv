@@ -7340,3 +7340,7 @@
 	HDR Vivid Analysis	HDR Vivid 분석
 	Sidecar file:	사이드카 파일:
 	Frames to average:	평균할 프레임 수:
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC 디코딩 (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC 디코딩 (별도 프로세스)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	설치된 제한된 코덱 패키지({extras})가 CFA4({base})와 일치하지 않습니다. 둘을 함께 업데이트하세요: {command}
