@@ -11,6 +11,8 @@
 //! document, device entry or binding is reported as a [`Warning`] and skipped: the user's layer
 //! always stays usable.
 
+use std::borrow::Cow;
+
 use serde_json::Value;
 
 use crate::control_surfaces::{Binding, ControlSurfacePrefs, DeviceSetting};
@@ -88,6 +90,18 @@ pub fn apply(user: &ControlSurfacePrefs, layer: Option<&Value>, command_known: i
         }
     }
     out
+}
+
+/// What every consumer reads: the user's preferences with the embedded profiles laid under them and
+/// the project's layer over them (`project > user > built-in`), and the project layer's warnings.
+/// Borrowed unchanged when neither lies under or over anything.
+pub fn effective<'a>(prefs: &'a ControlSurfacePrefs, layer: Option<&Value>) -> (Cow<'a, ControlSurfacePrefs>, Vec<Warning>) {
+    let base = crate::surface_builtin::effective(prefs);
+    if layer.is_none() {
+        return (base, Vec::new());
+    }
+    let layered = apply(&base, layer, crate::surface_runtime::command_known);
+    (Cow::Owned(layered.prefs), layered.warnings)
 }
 
 #[cfg(test)]
@@ -168,6 +182,19 @@ mod tests {
         let l = apply(&user(), Some(&bad_binding), known);
         assert_eq!(l.prefs.devices[0].bindings.len(), 2);
         assert_eq!(l.warnings[0].problem, "project_profile_damaged");
+    }
+
+    #[test]
+    fn effective_lays_the_project_over_the_user_and_only_while_the_layer_is_given() {
+        let doc = layer_for(&binding(1, "playback.stop"));
+        let u = user();
+        let (with, warnings) = effective(&u, Some(&doc));
+        assert!(warnings.is_empty());
+        assert_eq!(with.devices[0].bindings.iter().find(|b| b.control == ctl(1)).map(|b| b.command.as_str()), Some("playback.stop"));
+        let (without, none) = effective(&u, None);
+        assert!(none.is_empty());
+        assert!(matches!(without, Cow::Borrowed(_)));
+        assert_eq!(without.devices[0].bindings[0].command, "playback.toggle");
     }
 
     #[test]

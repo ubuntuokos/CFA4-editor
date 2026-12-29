@@ -1483,6 +1483,13 @@ pub struct Project {
     /// Schema v24. Additive: missing in old projects, defaults to empty.
     #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
     pub camera: camera::CameraProject,
+    /// Control surface assignments of this project (CFA4-CONTROL-SURFACE-001 F1b-D, plan D-6): the
+    /// project layer above the user's assignments, `{"devices": [{"device", "bindings": [..]}]}`.
+    /// Kept as JSON so a damaged or newer document never stops the project from opening; the
+    /// engine reads it and reports what is wrong (`surface_project`). Absent when the project has
+    /// none. Schema v25. Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_profile: Option<serde_json::Value>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1605,6 +1612,7 @@ impl Project {
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
             camera: camera::CameraProject::default(),
+            surface_profile: None,
         }
     }
 
