@@ -14,6 +14,7 @@
 pub mod aaf_omf;
 mod adm_swap;
 pub mod ai_jobs_approval;
+pub mod ai_jobs_commands;
 pub mod ai_runtime;
 pub mod as02_import;
 mod atrac_convert;
@@ -22,6 +23,9 @@ pub mod auto_previews;
 mod auto_previews_tests;
 pub mod autosave;
 pub mod background;
+mod background_fx;
+#[cfg(test)]
+mod background_fx_tests;
 pub mod beat_markers;
 pub mod calibration_noise;
 pub mod camera;
@@ -68,6 +72,7 @@ pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
+mod graphic_lines;
 mod graphic_merge;
 mod hfr_timecode;
 mod mxf_labels;
@@ -82,7 +87,9 @@ pub mod grade_exchange;
 mod graphic_frames;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hardware_prefs;
 pub mod hte;
+pub mod humanize;
 pub mod ingest;
 mod inspect_filter;
 pub mod interchange;
@@ -91,6 +98,9 @@ pub mod keyboard;
 mod keyframe_clip;
 mod keyframe_move;
 mod layer_ids;
+mod layered_import;
+#[cfg(test)]
+mod layered_import_tests;
 pub mod legibility;
 pub mod live;
 mod live_data;
@@ -105,6 +115,7 @@ pub mod media_route;
 pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
+pub mod multicam_auto;
 pub mod narration;
 pub mod objects;
 pub mod objects_track;
@@ -151,6 +162,7 @@ pub mod scene3d_core;
 mod scene3d_validate;
 pub mod scene_detect;
 pub mod scopes;
+pub mod score;
 pub mod security;
 pub mod segment_detect;
 mod segment_io;
@@ -764,6 +776,8 @@ pub struct Session {
     pub approvals: Arc<std::sync::Mutex<cfa4_approval::ApprovalLedger>>,
     /// Hash chain of the `ai.job.approve` decisions (`cfa4-audit` rules, WP5).
     pub ai_job_audit: ai_jobs_approval::AiJobAudit,
+    /// The session's AI jobs (`ai.job.submit|list|cancel`, CFA4-AI-JOBS-001 WP8) and their journal slot.
+    pub ai_jobs: ai_jobs_commands::AiJobs,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -947,6 +961,7 @@ impl Session {
             expr_trust: Default::default(),
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
+            ai_jobs: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -1040,6 +1055,7 @@ impl Session {
     pub fn start_autosave(&mut self, cfg: autosave::AutosaveConfig) -> std::io::Result<()> {
         let prefs_path = cfg.data_dir.join("preferences.json");
         self.prefs = autosave::Preferences::load(&prefs_path);
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         for warning in crate::surface_profile::load_into(&mut self.prefs.control_surfaces, &crate::surface_profile::dir_for(&cfg.data_dir)) {
             self.log.push(crate::panels::Level::Warning, "surface", warning);
         }
@@ -1135,7 +1151,17 @@ impl Session {
     pub fn set_prefs(&mut self, p: autosave::Preferences) -> std::io::Result<()> {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
+        let saved = match &self.prefs_path {
+            Some(path) => p.save(path),
+            None => Ok(()),
+        };
+        let mut p = p;
+        if saved.is_err() {
+            // an AI switch the disk did not take must not steer the scheduler
+            p.hardware = self.prefs.hardware.clone();
+        }
         self.prefs = p;
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         self.prefs.apply_hardware_decoding();
         if cache_changed {
             self.apply_media_cache();
@@ -1147,10 +1173,6 @@ impl Session {
         if let Some(w) = &self.persistence {
             w.set_prefs(self.prefs.auto_save.clone());
         }
-        let saved = match &self.prefs_path {
-            Some(path) => self.prefs.save(path),
-            None => Ok(()),
-        };
         if surfaces_changed
             && let Some(path) = &self.prefs_path
             && let Some(data) = path.parent()
@@ -1194,8 +1216,9 @@ impl Session {
             return Err(e);
         }
         // DP-14: the external-source switches are `human_only` preferences, whatever their value
+        // the per-card AI switch is one too (CFA4-ADAPTIVE-CAPABILITY-001 §8)
         if id == "prefs.set"
-            && let Some(key) = crate::external_prefs::switch_key_in(&params)
+            && let Some(key) = crate::external_prefs::switch_key_in(&params).or_else(|| crate::hardware_prefs::switch_key_in(&params))
         {
             let e = EngineError::HumanOnlyPrefRefused(key);
             self.log.push(panels::Level::Warning, id, e.to_string());
@@ -1972,6 +1995,8 @@ mod ai_jobs_approval_tests;
 #[cfg(test)]
 mod ai_jobs_approve_tests;
 #[cfg(test)]
+mod ai_jobs_commands_tests;
+#[cfg(test)]
 mod animated_image_tests;
 #[cfg(test)]
 mod as02_import_tests;
@@ -2166,6 +2191,8 @@ mod scene3d_tests;
 #[cfg(test)]
 mod scopes_tests;
 #[cfg(test)]
+mod score_tests;
+#[cfg(test)]
 mod segment_detect_tests;
 #[cfg(test)]
 mod segment_io_tests;
@@ -2191,6 +2218,8 @@ mod shortcuts_snapshot_tests;
 mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
+#[cfg(test)]
+mod smart_cut_bench_tests;
 #[cfg(test)]
 mod smart_cut_mkv_tests;
 #[cfg(test)]

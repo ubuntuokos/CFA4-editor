@@ -73,7 +73,8 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             r#"{"path":str.clf,"profile":"Live_Broadcast_LUT33"|"Live_Broadcast_LUT65"|"Live_Broadcast_Advanced"|null?}"#,
             check_profile,
         ),
-        query("lut.export", "Export LUT", r#"{"lut":"lib:<id>"|"builtin:<id>","path":str,"format":"cube"|"3dl"|"clf"?}"#, export),
+        // writes a file: a writing command, so agents need approval (C7)
+        spec("lut.export", "Export LUT", &[], r#"{"lut":"lib:<id>"|"builtin:<id>","path":str,"format":"cube"|"3dl"|"clf"?}"#, always, export),
         spec(
             "lumetri.setInputLut",
             "Set Input LUT",

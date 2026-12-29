@@ -62,6 +62,7 @@ from .panels.effects import EffectsPanel
 from .panels.recipes import RecipeBrowserPanel
 from .panels.object_view import ObjectViewPanel
 from .panels.review_notes import ReviewNotesPanel
+from .panels.score import ScorePanel
 from .panels.production_board import ProductionBoardPanel
 from .panels.sfx import SfxPanel
 from .panels.spectrogram import SpectrogramPanel
@@ -93,6 +94,7 @@ from .panels.mixer import ClipMixerPanel, TrackMixerPanel
 from .panels.monitor import Monitor, ProgramMonitor, SourceMonitor
 from .panels.monitor_view import build_view_menu
 from .panels.multicam import EditCamerasDialog, MulticamController, SyncDialog
+from .panels.multicam_auto import AutoSwitchDialog
 from .panels.project import ProjectPanel
 from .panels.properties import PropertiesPanel
 from .panels.quick_export import QuickExport
@@ -121,6 +123,7 @@ from .panels.template_dialogs import ExportTemplateDialog, ReplaceFontsDialog
 from .panels.text import TextPanel
 from .panels.timeline import TimelinePanel, project_has_sequence
 from .panels.tools import ToolsPanel, tool_commands
+from .panels.humanizer import HumanizerPanel
 from .panels.tts import TextToSpeechPanel
 from .panels.voiceover import VoiceOverRecorder, VoiceOverSettingsDialog
 from .status_bar import JobStatus, tool_hint
@@ -187,7 +190,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 29  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes
+LAYOUT_VERSION = 31  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -221,6 +224,7 @@ DOCK_PLAN = (
     ("Production Board", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Object View", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Review Notes", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Music Score", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Creative Projects", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Intelligent Canvas", Qt.DockWidgetArea.LeftDockWidgetArea),
@@ -231,6 +235,7 @@ DOCK_PLAN = (
     ("Lumetri Color", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Sound", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Text to Speech", Qt.DockWidgetArea.RightDockWidgetArea),
+    ("Humanizer", Qt.DockWidgetArea.RightDockWidgetArea),
     ("History", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Tools", Qt.DockWidgetArea.BottomDockWidgetArea),
     ("Timeline", Qt.DockWidgetArea.BottomDockWidgetArea),
@@ -461,6 +466,7 @@ class MainWindow(QMainWindow):
         self.history = HistoryPanel(self)
         self.markers = MarkersPanel(self)
         self.review_notes = ReviewNotesPanel(engine, self)
+        self.score_panel = ScorePanel(engine, self)
         self.info = InfoPanel(self)
         self.metadata = MetadataPanel(self)
         self.notes = NotesPanel(self)
@@ -500,6 +506,8 @@ class MainWindow(QMainWindow):
         self.essential_graphics = EssentialGraphicsPanel(engine, self)
         self.essential_graphics.attach_settings(self.settings)
         self.tts = TextToSpeechPanel(engine, self)
+        self.humanizer = HumanizerPanel(engine, self)
+        self.humanizer.narration_text = self.tts.text.toPlainText
         self._project_generation = 0  # counts project opens: two untitled projects share a name
         self.last_dialog: QDialog | None = None  # the last frontend dialog opened (tests, agents)
         self.template_dialog: QDialog | None = None  # Export As Motion Graphics Template / Replace Fonts
@@ -565,6 +573,7 @@ class MainWindow(QMainWindow):
             "Production Board": self.production_board,
             "Object View": self.object_view,
             "Review Notes": self.review_notes,
+            "Music Score": self.score_panel,
             "Plan Review": self.plan_review,
             "Creative Projects": self.creative_projects,
             "Intelligent Canvas": self.creative_canvas,
@@ -580,6 +589,7 @@ class MainWindow(QMainWindow):
             "Essential Sound": self.essential_sound,
             "Essential Graphics": self.essential_graphics,
             "Text to Speech": self.tts,
+            "Humanizer": self.humanizer,
         }
         for name, area in DOCK_PLAN:
             self._dock(name, widgets[name], area)
@@ -645,6 +655,7 @@ class MainWindow(QMainWindow):
             self.essential_sound,
             self.essential_graphics,
             self.tts,
+            self.humanizer,
         ):
             panel.command.connect(self.execute)
         self.media_browser.attach_settings(self.settings)
@@ -675,6 +686,7 @@ class MainWindow(QMainWindow):
         self.review_notes.spots_changed.connect(self.monitor.overlay.set_spots)
         self.monitor.overlay.spot_picked.connect(self.review_notes.set_spot)
         self.monitor.overlay.spot_cancelled.connect(self.review_notes.clear_spot)
+        self.score_panel.command.connect(self.execute)
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
         self.monitor.overlay.paint_finished.connect(self.effect_controls.paint_done)
@@ -704,6 +716,8 @@ class MainWindow(QMainWindow):
         self.monitor.overlay.text_selection_changed.connect(self.essential_graphics.editor.selection_changed)
         self.tts.status.connect(lambda text: self.statusBar().showMessage(text, 6000))
         self.tts.changed.connect(self.schedule_refresh)
+        self.humanizer.status.connect(lambda text: self.statusBar().showMessage(text, 6000))
+        self.humanizer.to_narration.connect(self._humanized_narration)
         self.tts.bring_forward.connect(lambda: self._bring_forward("Text to Speech"))
         app = QApplication.instance()
         if isinstance(app, QApplication):
@@ -804,10 +818,11 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Spectrogram"], d["Production Board"])
         win.tabifyDockWidget(d["Production Board"], d["Object View"])
         win.tabifyDockWidget(d["Object View"], d["Review Notes"])
-        win.tabifyDockWidget(d["Review Notes"], d["Creative Projects"])
+        win.tabifyDockWidget(d["Review Notes"], d["Music Score"])
+        win.tabifyDockWidget(d["Music Score"], d["Creative Projects"])
         win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
         win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -819,9 +834,11 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Text"], d["Lumetri Color"])
         win.tabifyDockWidget(d["Lumetri Color"], d["Essential Sound"])  # egui's Audio workspace
         win.tabifyDockWidget(d["Essential Sound"], d["Text to Speech"])
+        win.tabifyDockWidget(d["Text to Speech"], d["Humanizer"])
         d["Lumetri Color"].hide()
         d["Essential Sound"].hide()
         d["Text to Speech"].hide()
+        d["Humanizer"].hide()
         for name in ("Source", "Project", "Properties", "Timeline"):
             d[name].raise_()
         win.resizeDocks([d["Timeline"]], [300], Qt.Orientation.Vertical)
@@ -1756,6 +1773,19 @@ class MainWindow(QMainWindow):
         dialog.open()
         return dialog
 
+    def open_auto_switch(self) -> AutoSwitchDialog:
+        """Clip ▸ Multi-Camera ▸ Automatic Switching…"""
+
+        def done(text: str) -> None:
+            self.statusBar().showMessage(text, 6000)
+            self.schedule_refresh()
+
+        dialog = AutoSwitchDialog(self, self.engine, (self.sequence or {}).get("settings"), done)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.last_dialog = dialog
+        dialog.open()
+        return dialog
+
     def open_clip_dialog(self, cid: str) -> None:
         """An Edit / Clip / File menu command's dialog, from the engine's ``dialog.defaults``."""
 
@@ -2170,6 +2200,11 @@ class MainWindow(QMainWindow):
     def _object_mix_changed(self) -> None:
         for m in (self.monitor, self.source_monitor):
             m.object_mix = self.object_view.mix.params()
+
+    def _humanized_narration(self, text: str) -> None:
+        """The Humanizer's accepted script goes to Text to Speech, where Save regenerates it."""
+        self.tts.text.setPlainText(text)
+        self._bring_forward("Text to Speech")
 
     def _bring_forward(self, title: str) -> None:
         dock = self.docks[title]
@@ -2618,6 +2653,7 @@ class MainWindow(QMainWindow):
             self.sequence["playhead"] = self.monitor.playhead
         self.timeline.set_sequence(self.sequence)
         self.review_notes.set_sequence(self.sequence)
+        self.score_panel.set_sequence(self.sequence)
         self.monitor.set_sequence(self.sequence, self.revision)
         self.reference.set_sequence(self.sequence, self.revision)
         self.update_scopes()
@@ -3278,6 +3314,9 @@ class MainWindow(QMainWindow):
             return
         if cmd.id in SYNC_DIALOGS:
             self.open_sync_dialog(SYNC_DIALOGS[cmd.id])
+            return
+        if cmd.id == "multicam.autoSwitch":
+            self.open_auto_switch()
             return
         if cmd.id == "clip.remix.properties":
             self.open_remix_properties()

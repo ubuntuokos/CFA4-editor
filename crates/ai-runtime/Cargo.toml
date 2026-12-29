@@ -1,0 +1,14 @@
+[package]
+name = "cfa4-ai-runtime"
+description = "CFA4 AI runtime (layer L2): the shared accelerator interface of speech and tts (Runtime and Session traits over named tensors), the adapter that registers a runtime in the compute router, and the run-with-fallback loop (ACCEL-G5 R3.1, ADR 0004)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-route = { workspace = true }
+thiserror = { workspace = true }

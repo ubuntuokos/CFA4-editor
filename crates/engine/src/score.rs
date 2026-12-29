@@ -1,0 +1,276 @@
+//! The musical score of a sequence (CFA4-AUDIO-LAYER-MASTER-PLAN-001, M4).
+//!
+//! | Command | Effect |
+//! |---|---|
+//! | `score.get` | the score of the active sequence, or `null` |
+//! | `score.new` / `score.delete` | create or remove it (undoable, like every edit here) |
+//! | `score.track.add` / `.remove` | tracks |
+//! | `score.note.add` / `.edit` / `.delete` | Piano Roll editing |
+//! | `score.quantize` / `score.transpose` | whole-score edits |
+//! | `score.setTempo` | the tempo at a position |
+//! | `score.hitPoint.add` | lock a picture position to a bar and beat |
+//! | `score.import` / `score.export` | Standard MIDI File and MusicXML |
+//!
+//! All times are ticks from the start of the sequence.
+
+use std::io::Read;
+use std::path::Path;
+use std::sync::Arc;
+
+use cfa4_midi::{HitPoint, MidiError, MidiNote, MidiTrack, ScoreDocument};
+use cfa4_project::ItemId;
+use cfa4_time::Tick;
+use serde_json::{Value, json};
+
+use crate::commands::{CommandSpec, bad, has_seq, str_p};
+use crate::{EngineError, Result, Session};
+
+fn midi(cmd: &str) -> impl Fn(MidiError) -> EngineError + '_ {
+    move |e| bad(cmd, e.to_string())
+}
+
+fn sequence_id(s: &Session) -> Result<ItemId> {
+    s.state.active_sequence.ok_or(EngineError::NoSequence)
+}
+
+fn current(s: &Session, cmd: &str) -> Result<Arc<ScoreDocument>> {
+    let id = sequence_id(s)?;
+    s.project.scores.get(&id).cloned().ok_or_else(|| bad(cmd, "the sequence has no score (run score.new)"))
+}
+
+/// An integer parameter; a fraction or a non-number is an error, not a silent 0.
+fn int(p: &Value, key: &str, cmd: &str) -> Result<Option<i64>> {
+    match p.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) => v.as_i64().map(Some).ok_or_else(|| bad(cmd, format!("`{key}` must be a whole number"))),
+    }
+}
+
+fn need(p: &Value, key: &str, cmd: &str) -> Result<i64> {
+    int(p, key, cmd)?.ok_or_else(|| bad(cmd, format!("need `{key}`")))
+}
+
+fn narrow<T: TryFrom<i64>>(n: i64, key: &str, cmd: &str) -> Result<T> {
+    T::try_from(n).map_err(|_| bad(cmd, format!("`{key}` is out of range")))
+}
+
+fn index(p: &Value, key: &str, cmd: &str) -> Result<usize> {
+    narrow(need(p, key, cmd)?, key, cmd)
+}
+
+fn summary(score: &ScoreDocument) -> Value {
+    json!({"tracks": score.tracks.len(), "notes": score.tracks.iter().map(|t| t.notes.len()).sum::<usize>(), "duration": score.duration().0})
+}
+
+/// Stores a validated score as one undo step.
+fn store(s: &mut Session, cmd: &str, label: &str, score: ScoreDocument) -> Result<Value> {
+    score.validate().map_err(midi(cmd))?;
+    let id = sequence_id(s)?;
+    let out = summary(&score);
+    let score = Arc::new(score);
+    s.edit(label, |pr, _| {
+        pr.scores.insert(id, score);
+        Ok(())
+    })?;
+    Ok(out)
+}
+
+fn get(s: &mut Session, _: &Value) -> Result<Value> {
+    let id = sequence_id(s)?;
+    Ok(json!({"sequence": id.0, "score": s.project.scores.get(&id).map(|d| &**d)}))
+}
+
+fn new_score(s: &mut Session, p: &Value) -> Result<Value> {
+    if s.project.scores.contains_key(&sequence_id(s)?) {
+        return Err(bad("score.new", "the sequence already has a score"));
+    }
+    store(s, "score.new", "New Score", ScoreDocument::new(str_p(p, "title").unwrap_or("Score")))
+}
+
+fn delete(s: &mut Session, _: &Value) -> Result<Value> {
+    current(s, "score.delete")?;
+    let id = sequence_id(s)?;
+    s.edit("Delete Score", |pr, _| {
+        pr.scores.remove(&id);
+        Ok(())
+    })?;
+    Ok(json!({"deleted": true}))
+}
+
+fn track_add(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.track.add";
+    let score = current(s, cmd)?;
+    let channel: u8 = narrow(int(p, "channel", cmd)?.unwrap_or(0), "channel", cmd)?;
+    let name = str_p(p, "name").unwrap_or("Track");
+    let out = cfa4_midi::add_track(&score, MidiTrack::new(name, channel)).map_err(midi(cmd))?;
+    store(s, cmd, "Add Score Track", out)
+}
+
+fn track_remove(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.track.remove";
+    let mut score = (*current(s, cmd)?).clone();
+    let track = index(p, "track", cmd)?;
+    if track >= score.tracks.len() {
+        return Err(bad(cmd, "no such track"));
+    }
+    score.tracks.remove(track);
+    store(s, cmd, "Remove Score Track", score)
+}
+
+fn note_add(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.note.add";
+    let score = current(s, cmd)?;
+    let track = index(p, "track", cmd)?;
+    let default_channel = score.tracks.get(track).map_or(0, |t| t.channel);
+    let note = MidiNote::checked(
+        narrow(need(p, "pitch", cmd)?, "pitch", cmd)?,
+        narrow(int(p, "velocity", cmd)?.unwrap_or(96), "velocity", cmd)?,
+        Tick(need(p, "start", cmd)?),
+        Tick(need(p, "duration", cmd)?),
+        narrow(int(p, "channel", cmd)?.unwrap_or(i64::from(default_channel)), "channel", cmd)?,
+    )
+    .map_err(midi(cmd))?;
+    let out = cfa4_midi::insert_note(&score, track, note).map_err(midi(cmd))?;
+    store(s, cmd, "Add Note", out)
+}
+
+fn note_edit(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.note.edit";
+    let score = current(s, cmd)?;
+    let track = index(p, "track", cmd)?;
+    let at = index(p, "index", cmd)?;
+    let old = score.tracks.get(track).and_then(|t| t.notes.get(at)).copied().ok_or_else(|| bad(cmd, "no such note"))?;
+    let note = MidiNote::checked(
+        narrow(int(p, "pitch", cmd)?.unwrap_or(i64::from(old.pitch)), "pitch", cmd)?,
+        narrow(int(p, "velocity", cmd)?.unwrap_or(i64::from(old.velocity)), "velocity", cmd)?,
+        Tick(int(p, "start", cmd)?.unwrap_or(old.start.0)),
+        Tick(int(p, "duration", cmd)?.unwrap_or(old.duration.0)),
+        old.channel,
+    )
+    .map_err(midi(cmd))?;
+    let out = cfa4_midi::replace_note(&score, track, at, note).map_err(midi(cmd))?;
+    store(s, cmd, "Edit Note", out)
+}
+
+fn note_delete(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.note.delete";
+    let score = current(s, cmd)?;
+    let out = cfa4_midi::delete_note(&score, index(p, "track", cmd)?, index(p, "index", cmd)?).map_err(midi(cmd))?;
+    store(s, cmd, "Delete Note", out)
+}
+
+fn quantize(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.quantize";
+    let score = current(s, cmd)?;
+    let strength: u32 = narrow(int(p, "strength", cmd)?.unwrap_or(100), "strength", cmd)?;
+    let out = cfa4_midi::quantize(&score, Tick(need(p, "grid", cmd)?), strength.min(100), 100).map_err(midi(cmd))?;
+    store(s, cmd, "Quantize Score", out)
+}
+
+fn transpose(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.transpose";
+    let score = current(s, cmd)?;
+    let semitones = narrow(need(p, "semitones", cmd)?, "semitones", cmd)?;
+    let out = cfa4_midi::transpose(&score, semitones).map_err(midi(cmd))?;
+    store(s, cmd, "Transpose Score", out)
+}
+
+fn set_tempo(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.setTempo";
+    let mut score = (*current(s, cmd)?).clone();
+    let bpm = p.get("bpm").and_then(Value::as_f64).filter(|b| (10.0..=1000.0).contains(b)).ok_or_else(|| bad(cmd, "`bpm` must be 10…1000"))?;
+    let at = Tick(int(p, "at", cmd)?.unwrap_or(0));
+    let event = cfa4_midi::TempoEvent { at, microseconds_per_quarter: (60_000_000.0 / bpm).round() as u32 };
+    let tempos = &mut score.tempo_map.tempos;
+    tempos.retain(|t| t.at != at);
+    if tempos.len() >= cfa4_midi::limits::MAX_EVENTS {
+        return Err(bad(cmd, "too many tempo changes"));
+    }
+    tempos.push(event);
+    tempos.sort_by_key(|t| t.at);
+    store(s, cmd, "Set Tempo", score)
+}
+
+fn hit_point_add(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.hitPoint.add";
+    let score = current(s, cmd)?;
+    let id = str_p(p, "id").filter(|i| !i.is_empty()).ok_or_else(|| bad(cmd, "need `id`"))?;
+    if score.tempo_map.hit_points.iter().any(|h| h.id == id) {
+        return Err(bad(cmd, "a hit-point with this id exists"));
+    }
+    let hit = HitPoint {
+        id: id.to_string(),
+        video: Tick(need(p, "video", cmd)?),
+        bar: narrow(need(p, "bar", cmd)?, "bar", cmd)?,
+        beat: narrow(int(p, "beat", cmd)?.unwrap_or(1), "beat", cmd)?,
+    };
+    let out = cfa4_midi::add_hit_point(&score, hit).map_err(midi(cmd))?;
+    store(s, cmd, "Add Hit Point", out)
+}
+
+fn is_midi_path(path: &Path, cmd: &str) -> Result<bool> {
+    match path.extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase).as_deref() {
+        Some("mid" | "midi" | "smf") => Ok(true),
+        Some("musicxml" | "xml") => Ok(false),
+        _ => Err(bad(cmd, "the file must be .mid, .midi, .smf, .musicxml or .xml (compressed .mxl is not supported yet)")),
+    }
+}
+
+fn import(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.import";
+    sequence_id(s)?;
+    let path = Path::new(str_p(p, "path").ok_or_else(|| bad(cmd, "need `path`"))?);
+    let is_midi = is_midi_path(path, cmd)?;
+    // A FIFO or a device would block or never end.
+    let io = |e: std::io::Error| bad(cmd, e.to_string());
+    if !std::fs::metadata(path).map_err(io)?.is_file() {
+        return Err(bad(cmd, "not a regular file"));
+    }
+    let max = cfa4_midi::limits::MAX_DOCUMENT_BYTES;
+    let mut bytes = Vec::new();
+    std::fs::File::open(path).map_err(io)?.take(max as u64 + 1).read_to_end(&mut bytes).map_err(io)?;
+    if bytes.len() > max {
+        return Err(bad(cmd, "the file is too large"));
+    }
+    let score = if is_midi {
+        cfa4_midi::read_smf(&bytes)
+    } else {
+        cfa4_midi::read_musicxml(std::str::from_utf8(&bytes).map_err(|_| bad(cmd, "MusicXML must be UTF-8"))?)
+    }
+    .map_err(midi(cmd))?;
+    store(s, cmd, "Import Score", score)
+}
+
+fn export(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.export";
+    let score = current(s, cmd)?;
+    let path = Path::new(str_p(p, "path").ok_or_else(|| bad(cmd, "need `path`"))?);
+    let bytes = if is_midi_path(path, cmd)? {
+        cfa4_midi::write_smf(&score).map_err(midi(cmd))?
+    } else {
+        cfa4_midi::write_musicxml(&score).map_err(midi(cmd))?.into_bytes()
+    };
+    cfa4_format::atomic_write(path, &bytes).map_err(|e| bad(cmd, e.to_string()))?;
+    Ok(json!({"path": path.display().to_string(), "bytes": bytes.len()}))
+}
+
+pub(crate) fn commands() -> Vec<CommandSpec> {
+    let c = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: has_seq, run, journal: true };
+    let q = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: has_seq, run, journal: false };
+    vec![
+        q("score.get", "Get Score", "{}", get),
+        c("score.new", "New Score", r#"{"title":str?}"#, new_score),
+        c("score.delete", "Delete Score", "{}", delete),
+        c("score.track.add", "Add Score Track", r#"{"name":str?,"channel":0..15?}"#, track_add),
+        c("score.track.remove", "Remove Score Track", r#"{"track":n}"#, track_remove),
+        c("score.note.add", "Add Note", r#"{"track":n,"pitch":0..127,"start":ticks,"duration":ticks,"velocity":1..127?,"channel":0..15?}"#, note_add),
+        c("score.note.edit", "Edit Note", r#"{"track":n,"index":n,"pitch":n?,"velocity":n?,"start":ticks?,"duration":ticks?}"#, note_edit),
+        c("score.note.delete", "Delete Note", r#"{"track":n,"index":n}"#, note_delete),
+        c("score.quantize", "Quantize Score", r#"{"grid":ticks,"strength":0..100?}"#, quantize),
+        c("score.transpose", "Transpose Score", r#"{"semitones":n}"#, transpose),
+        c("score.setTempo", "Set Tempo", r#"{"bpm":10..1000,"at":ticks?}"#, set_tempo),
+        c("score.hitPoint.add", "Add Hit Point", r#"{"id":str,"video":ticks,"bar":n,"beat":n?}"#, hit_point_add),
+        c("score.import", "Import Score", r#"{"path":str}"#, import),
+        q("score.export", "Export Score", r#"{"path":str}"#, export),
+    ]
+}

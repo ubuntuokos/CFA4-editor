@@ -6533,6 +6533,14 @@
 	No changes	无更改
 	The project changed; this plan was not applied.	项目已更改；此计划未应用。
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	设备选择
+	Preview and compositing	预览与合成
+	CPU only	仅 CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	允许特定厂商的后端（如 NVIDIA 解码器）
+	Reset to Automatic	恢复为自动
+	A change applies after CFA4 restarts.	更改将在重启 CFA4 后生效。
+	The saved choices cannot be used: {warning}	已保存的选择无法使用：{warning}
+	The choice was not saved: {error}	未能保存该选择：{error}
 	Add 3D Light	添加 3D 灯光
 	Add 3D Scene Node	添加 3D 场景节点
 	Add Virtual Camera	添加虚拟摄像机
@@ -7121,3 +7129,101 @@
 	The studio {name} could not be loaded: {error}	无法加载工作室 {name}：{error}
 	Audio Input	音频输入
 	Audio Output	音频输出
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM 格式正确，并指明了合成、有效期和密钥 (ST 430-1 节 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM 签名验证通过，并覆盖两个经过认证的部分 (ST 430-1 节 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM 有效期包含检查时刻 (ST 430-1 节 6.3.7 和 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM 用于软件包中的某个合成 (ST 430-1 节 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM 为其合成中的每个加密轨道文件提供了密钥 (ST 430-1 节 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM 的接收方是给定的目标设备证书 (ST 430-1 节 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM 中没有其合成未使用的密钥 (ST 430-1 节 6.3.9)
+	KDM Delivery	KDM 交付
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	图层在线性光中混合，因此柔边和半透明图层可能与绘图程序中的效果不同。如需与文件完全一致，请以合并方式导入。
+	The file stores no merged picture: it was built from the layers.	文件未存储合并图像：已由图层生成。
+	16 bits per channel were reduced to 8.	每通道 16 位已降为 8 位。
+	Text came in as pixels and cannot be edited.	文字以像素形式导入，无法编辑。
+	A smart object came in as its stored pixels.	智能对象以其存储的像素导入。
+	Layer effects were left out.	图层效果已忽略。
+	A vector mask was left out.	矢量蒙版已忽略。
+	An adjustment or fill layer was left out.	调整图层或填充图层已忽略。
+	Layer data that is not understood was skipped.	无法识别的图层数据已跳过。
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	剪贴蒙版已应用到图层透明度；移动图层会使其脱离基底。
+	Clipping to a group is not supported: the layer was imported unclipped.	不支持剪贴到组：该图层未经剪贴导入。
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus 模式已按 Linear Dodge (Add) 导入，仅为近似。
+	The blend mode is not supported and was imported as Normal.	不支持该混合模式，已按 Normal 导入。
+	A pass-through group with less than full opacity can look different.	不透明度低于 100% 的穿透组外观可能不同。
+	An empty layer was left out.	空图层已忽略。
+	Music Score	音乐总谱
+	New Score	新建总谱
+	Add Track	添加轨道
+	Remove Track	移除轨道
+	Piano Roll	钢琴卷帘
+	Sheet Music	五线谱
+	Quantize	量化
+	Transpose Up	向上移调
+	Transpose Down	向下移调
+	This sequence has no score.	此序列没有总谱。
+	MIDI and MusicXML files	MIDI 和 MusicXML 文件
+	Use for AI tasks	用于 AI 任务
+	This card drives the display, so a large AI task can make it stutter.	此显卡正在驱动显示器,大型 AI 任务可能导致画面卡顿。
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 无法判断此显卡是否驱动显示器,因此按驱动显示器处理。
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 无法读取此显卡的显存大小或地址,因此无法将其设置用于 AI 任务。
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 列出系统报告的 GPU 和 NPU,不对系统做任何更改;“用于 AI 任务”只是 CFA4 自身的设置。当没有加速器能接手时,每个任务也会在 CPU 上运行。
+	Automatic Switching…	自动切换…
+	Automatic Switching	自动切换
+	Separate microphones	独立麦克风
+	Transcript speakers (less accurate)	转录中的说话人（准确度较低）
+	Wide camera:	全景机位：
+	Shortest shot (s):	最短镜头（秒）：
+	Cut before speech (s):	说话前切换（秒）：
+	Not a microphone	不是麦克风
+	No camera	无机位
+	None (keep the shot)	无（保持当前镜头）
+	The multi-camera source has no transcript with speakers.	多机位源没有带说话人的转录。
+	Starts on {camera}	从{camera}开始
+	No cuts: nobody speaks long enough to switch.	无剪切点：没有人说话时间长到需要切换。
+	{n} cut(s)	{n} 个剪切点
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	本地推理运行时未安装。
+	The local inference runtime is not running. Turn it on first.	本地推理运行时未运行。请先将其开启。
+	Confirm the expert-use warning first.	请先确认专家使用警告。
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	推理引擎没有响应或已停止。请先关闭再重新开启运行时。
+	The runtime does not support this model or this engine version.	运行时不支持此模型或此版本的引擎。
+	The model files are missing or have changed. Check the model in the Model Manager.	模型文件缺失或已更改。请在模型管理器中检查该模型。
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	尚未接受此模型的许可协议。请在模型管理器中接受。
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	内存不足，或设备正忙或不可用。请稍后重试，或选择较小的模型。
+	The security policy refused the request.	安全策略拒绝了该请求。
+	The runtime could not complete the request. The details are in the diagnostics export.	运行时无法完成该请求。详细信息见诊断导出。
+	Arrow	箭头
+	Straight	直线
+	Elbow	折线
+	Line Width	线宽
+	Start Cap	起点样式
+	End Cap	终点样式
+	Route	路径走向
+	New Arrow	新建箭头
+	Connect Line	连接线条
+	Disconnect Line	断开线条
+# CFA4-HUMANIZER-001
+	Accept	接受
+	Added: {kind} “{value}”	新增了：{kind}“{value}”
+	Check rewrite	检查改写
+	Formal and informal address are mixed	敬称与非敬称混用
+	Humanizer	文本润色拟人化
+	Long sentences: {words} words on average	长句：平均 {words} 个词
+	Missing or changed: {kind} “{value}”	缺失或已更改：{kind}“{value}”
+	No style hints	没有文风提示
+	Nothing protected changed	受保护内容未改变
+	Number	数字
+	Original	原文
+	Pasted text	粘贴的文本
+	Protected content	受保护内容
+	Quotation	引文
+	Rewrite	改写
+	Rewrite applied	已应用改写
+	Stock phrase: “{phrase}”	套话：“{phrase}”
+	Style hints	文风提示
+	Term	术语
+	Text to Speech script	文本转语音脚本
+	Tidy up	整理
+	{count} sentences start with “{word}”	有 {count} 个句子以“{word}”开头

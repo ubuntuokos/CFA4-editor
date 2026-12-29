@@ -6529,6 +6529,14 @@ export.summary	Low	madal
 	No changes	Muudatusi pole
 	The project changed; this plan was not applied.	Projekt muutus; seda plaani ei rakendatud.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Seadme valik
+	Preview and compositing	Eelvaade ja komponeerimine
+	CPU only	Ainult CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Luba tootjaspetsiifilised taustaprogrammid (nt NVIDIA dekooder)
+	Reset to Automatic	Lähtesta automaatseks
+	A change applies after CFA4 restarts.	Muudatus rakendub CFA4 taaskäivitamisel.
+	The saved choices cannot be used: {warning}	Salvestatud valikuid ei saa kasutada: {warning}
+	The choice was not saved: {error}	Valikut ei salvestatud: {error}
 	Add 3D Light	Lisa 3D-valgus
 	Add 3D Scene Node	Lisa 3D-stseeni sõlm
 	Add Virtual Camera	Lisa virtuaalkaamera
@@ -7126,3 +7134,101 @@ export.summary	Low	madal
 	The studio {name} could not be loaded: {error}	Stuudiot {name} ei õnnestunud laadida: {error}
 	Audio Input	Heli sisend
 	Audio Output	Heli väljund
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM on korrektselt vormistatud ning nimetab kompositsiooni, kehtivusaja ja võtmed (ST 430-1 jaotis 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM-i allkiri kontrollitakse ja see katab mõlemat autenditud osa (ST 430-1 jaotis 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM-i kehtivusaeg hõlmab kontrolli ajahetke (ST 430-1 jaotised 6.3.7 ja 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM on mõeldud paketi kompositsioonile (ST 430-1 jaotis 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM-il on võti iga selle kompositsiooni krüptitud rajafaili jaoks (ST 430-1 jaotis 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM-i saaja on antud sihtseadme sertifikaat (ST 430-1 jaotis 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-il pole võtit, mida selle kompositsioon ei kasuta (ST 430-1 jaotis 6.3.9)
+	KDM Delivery	KDM-i kohaletoimetamine
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Kihid segatakse lineaarses valguses, mistõttu pehmed servad ja poolläbipaistvad kihid võivad joonistusprogrammist erineda. Faili täpseks vasteks impordi ühendatuna.
+	The file stores no merged picture: it was built from the layers.	Fail ei sisalda ühendatud pilti: see koostati kihtidest.
+	16 bits per channel were reduced to 8.	16 bitti kanali kohta vähendati 8 bitile.
+	Text came in as pixels and cannot be edited.	Tekst tuli sisse pikslitena ja seda ei saa muuta.
+	A smart object came in as its stored pixels.	Nutiobjekt tuli sisse salvestatud pikslitega.
+	Layer effects were left out.	Kihiefektid jäeti välja.
+	A vector mask was left out.	Vektormask jäeti välja.
+	An adjustment or fill layer was left out.	Korrigeerimis- või täitekiht jäeti välja.
+	Layer data that is not understood was skipped.	Tundmatud kihiandmed jäeti vahele.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Lõikemask rakendati kihi läbipaistvusele; kihi nihutamine viib selle alusest eemale.
+	Clipping to a group is not supported: the layer was imported unclipped.	Grupile lõikamist ei toetata: kiht imporditi lõikamata.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Režiim svg:plus imporditi kui Linear Dodge (Add), mis on ainult ligikaudne.
+	The blend mode is not supported and was imported as Normal.	Segamisrežiimi ei toetata ja see imporditi kui Normal.
+	A pass-through group with less than full opacity can look different.	Läbilaskev grupp, mille läbipaistmatus pole täielik, võib teistsugune välja näha.
+	An empty layer was left out.	Tühi kiht jäeti välja.
+	Music Score	Muusikapartituur
+	New Score	Uus partituur
+	Add Track	Lisa rada
+	Remove Track	Eemalda rada
+	Piano Roll	Klaverirull
+	Sheet Music	Noodistik
+	Quantize	Kvanti
+	Transpose Up	Transponeeri üles
+	Transpose Down	Transponeeri alla
+	This sequence has no score.	Sellel jadal pole partituuri.
+	MIDI and MusicXML files	MIDI ja MusicXML failid
+	Use for AI tasks	Kasuta AI-ülesanneteks
+	This card drives the display, so a large AI task can make it stutter.	See kaart juhib ekraani, seega võib suur AI-ülesanne põhjustada pildi hakkimist.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ei suuda kindlaks teha, kas see kaart juhib ekraani, seega koheldakse seda nii, nagu juhiks.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ei suuda lugeda selle kaardi mälumahtu ega aadressi, seega ei saa seda AI-ülesanneteks seadistada.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 loetleb süsteemi teatatud GPU-d ja NPU-d ega muuda süsteemis midagi; „Kasuta AI-ülesanneteks“ on ainult CFA4 seadistus. Iga töö jookseb ka protsessoril, kui ükski kiirendi seda üle ei võta.
+	Automatic Switching…	Automaatne ümberlülitus…
+	Automatic Switching	Automaatne ümberlülitus
+	Separate microphones	Eraldi mikrofonid
+	Transcript speakers (less accurate)	Kõnelejad transkriptsioonist (ebatäpsem)
+	Wide camera:	Üldplaani kaamera:
+	Shortest shot (s):	Lühim plaan (s):
+	Cut before speech (s):	Lõige enne kõnet (s):
+	Not a microphone	Pole mikrofon
+	No camera	Kaamerata
+	None (keep the shot)	Puudub (jäta plaan)
+	The multi-camera source has no transcript with speakers.	Mitme kaamera allikal pole kõnelejatega transkriptsiooni.
+	Starts on {camera}	Alustab: {camera}
+	No cuts: nobody speaks long enough to switch.	Lõikeid pole: keegi ei räägi ümberlülituseks piisavalt kaua.
+	{n} cut(s)	{n} lõiget
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Kohalik järeldusmootori käituskeskkond ei ole paigaldatud.
+	The local inference runtime is not running. Turn it on first.	Kohalik järeldusmootori käituskeskkond ei tööta. Lülita see esmalt sisse.
+	Confirm the expert-use warning first.	Kinnita esmalt eksperdikasutuse hoiatus.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Järeldusmootor ei vastanud või on peatunud. Lülita käituskeskkond välja ja uuesti sisse.
+	The runtime does not support this model or this engine version.	Käituskeskkond ei toeta seda mudelit ega seda mootori versiooni.
+	The model files are missing or have changed. Check the model in the Model Manager.	Mudeli failid puuduvad või on muutunud. Kontrolli mudelit mudelihalduris.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Selle mudeli litsentsi ei ole veel vastu võetud. Võta see vastu mudelihalduris.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Mälu ei ole piisavalt või seade on hõivatud või kättesaamatu. Proovi hiljem uuesti või vali väiksem mudel.
+	The security policy refused the request.	Turvapoliitika lükkas päringu tagasi.
+	The runtime could not complete the request. The details are in the diagnostics export.	Käituskeskkond ei suutnud päringut lõpule viia. Üksikasjad on diagnostika ekspordis.
+	Arrow	Nool
+	Straight	Sirge
+	Elbow	Nurgaga
+	Line Width	Joone laius
+	Start Cap	Alguse ots
+	End Cap	Lõpu ots
+	Route	Teekond
+	New Arrow	Uus nool
+	Connect Line	Ühenda joon
+	Disconnect Line	Lahuta joon
+# CFA4-HUMANIZER-001
+	Accept	Nõustu
+	Added: {kind} “{value}”	Lisatud: {kind} „{value}“
+	Check rewrite	Kontrolli ümbersõnastust
+	Formal and informal address are mixed	Sina- ja teievorm on segamini
+	Humanizer	Teksti inimlikustaja
+	Long sentences: {words} words on average	Pikad laused: keskmiselt {words} sõna
+	Missing or changed: {kind} “{value}”	Puudub või on muudetud: {kind} „{value}“
+	No style hints	Stiilisoovitusi pole
+	Nothing protected changed	Midagi kaitstut ei muudetud
+	Number	Arv
+	Original	Algtekst
+	Pasted text	Kleebitud tekst
+	Protected content	Kaitstud sisu
+	Quotation	Tsitaat
+	Rewrite	Ümbersõnastus
+	Rewrite applied	Ümbersõnastus rakendatud
+	Stock phrase: “{phrase}”	Kulunud väljend: „{phrase}“
+	Style hints	Stiilisoovitused
+	Term	Termin
+	Text to Speech script	Kõnesünteesi tekst
+	Tidy up	Korrasta
+	{count} sentences start with “{word}”	{count} lauset algab sõnaga „{word}“

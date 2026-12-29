@@ -210,8 +210,10 @@ const LAYERS: &[(&str, u8)] = &[
     ("face", 2),
     ("ai-workers", 3),
     ("tts", 2),
+    ("ai-runtime", 2),
     ("tts-text", 2),
     ("hte", 2),
+    ("humanize", 2), // CFA4-HUMANIZER-001: depends on nothing (pure text checks)
     ("creative-workflow", 2),
     ("interchange", 2),
     ("rawadapter", 2),
@@ -289,6 +291,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("ingest-capture", "ingest"),
     ("project", "media"),
     ("project", "frame"),
+    ("project", "midi"),
     ("project", "camera-core"),
     ("effects", "keyframe"),
     ("audio", "keyframe"),
