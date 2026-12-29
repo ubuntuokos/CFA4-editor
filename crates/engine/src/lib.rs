@@ -72,6 +72,7 @@ mod graphic_merge;
 mod hfr_timecode;
 mod mxf_labels;
 pub mod particle_emitter;
+pub mod texture_cmds;
 mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
 pub mod grade_exchange;
@@ -820,6 +821,7 @@ pub struct Session {
     pub qc: qc::QcSession,
     /// DCP validation jobs and the latest report of each package (`dcp.validate*` commands).
     pub dcp_validation: dcp_validation::DcpValidationSession,
+    pub texture: texture_cmds::TextureSession,
     /// Snapshot and verification jobs of DCP repairs (`dcp.snapshot`, `dcp.manifest.verify`).
     pub dcp_repair: dcp_repair::DcpRepairSession,
     /// Exports run a batch at a time by [`Session::pump_jobs`] (hosts without threads: web).
@@ -962,6 +964,7 @@ impl Session {
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
+            texture: Default::default(),
             dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
@@ -1005,7 +1008,11 @@ impl Session {
                 break;
             }
         }
-        !self.stepped.is_empty() || self.export_queue.is_active() || !self.qc.pending.is_empty() || !self.dcp_validation.pending.is_empty()
+        !self.stepped.is_empty()
+            || self.export_queue.is_active()
+            || !self.qc.pending.is_empty()
+            || !self.dcp_validation.pending.is_empty()
+            || !self.texture.pending.is_empty()
     }
 
     /// Start auto-save and the crash-recovery journal (native frontends). Loads preferences from
@@ -1079,6 +1086,7 @@ impl Session {
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
+        texture_cmds::poll(self);
         auto_previews::poll(self);
         panels::log_jobs(self);
         let Some(p) = self.persistence.as_mut() else { return };
