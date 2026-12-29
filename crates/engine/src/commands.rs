@@ -10,7 +10,7 @@ use cfa4_media::Generator;
 use cfa4_media::generators::GeneratorSource;
 use cfa4_project::{
     ClipId, ItemId, ItemKind, Label, Marker, MarkerId, MarkerKind, MediaClip, MediaRef, ParamValue, Project, SequenceSettings, Track, TrackId, TrackKind,
-    Transition, TransitionId, resolve_auto_points,
+    Transition, TransitionAlign, TransitionId, resolve_auto_points,
 };
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange, parse_timecode};
 use serde_json::{Value, json};
@@ -2909,7 +2909,7 @@ fn build() -> Vec<CommandSpec> {
             "Apply Video Transition",
             ["Sequence"],
             Some("Cmd+D"),
-            r#"{"clip":id?,"effect":"cross_dissolve|Cross Dissolve|…"?,"frames":i64?,"edge":"in"|"out"?,"params":{param:value}?,"reverse":bool?}"#,
+            r#"{"clip":id?,"effect":"cross_dissolve|Cross Dissolve|…"?,"frames":i64?,"edge":"in"|"out"?,"align":"center"|"start"|"end"?,"params":{param:value}?,"reverse":bool?}"#,
             has_seq,
             |s, p| apply_transition(s, p, TrackKind::Video)
         ),
@@ -2918,7 +2918,7 @@ fn build() -> Vec<CommandSpec> {
             "Apply Audio Transition",
             ["Sequence"],
             Some("Cmd+Shift+D"),
-            r#"{"clip":id?,"effect":"constant_power|Constant Power|…"?,"frames":i64?,"edge":"in"|"out"?,"params":{param:value}?,"reverse":bool?}"#,
+            r#"{"clip":id?,"effect":"constant_power|Constant Power|…"?,"frames":i64?,"edge":"in"|"out"?,"align":"center"|"start"|"end"?,"params":{param:value}?,"reverse":bool?}"#,
             has_seq,
             |s, p| apply_transition(s, p, TrackKind::Audio)
         ),
@@ -5950,8 +5950,8 @@ fn apply_transition(s: &mut Session, p: &Value, kind: TrackKind) -> Result<Value
 }
 
 /// Plan an applied transition without editing the project or allocating an id.
-/// Uses the same `effect`, `clip`, `edge`, `frames` and settings as transition application,
-/// so a drag preview shows the exact range that release will commit.
+/// Uses the same `effect`, `clip`, `edge`, `align`, `frames` and settings as transition
+/// application, so a drag preview shows the exact range that release will commit.
 pub fn preview_transition(s: &Session, p: &Value, kind: TrackKind) -> Result<(TrackId, Transition)> {
     let eff_id = str_p(p, "effect")
         .map(str::to_string)
@@ -6006,11 +6006,17 @@ pub fn preview_transition(s: &Session, p: &Value, kind: TrackKind) -> Result<(Tr
     if q.track(track).is_some_and(|tr| tr.locked) {
         return Err(edit::EditError::Locked.into());
     }
+    // Where the transition sits on the cut: Center at Cut (default), Start at Cut (its start on
+    // the cut) or End at Cut (its end on the cut). A one-sided fade keeps its clip edge.
+    let align = match str_p(p, "align") {
+        Some(a) => edit::transitions::Alignment::parse(a).ok_or_else(|| bad("transition", format!("`align` is center, start or end, not `{a}`")))?,
+        None => edit::transitions::Alignment::Center,
+    };
     // A transition has to fit the clips around its cut: `edit::transitions::set_span` keeps that
     // invariant when one is resized, but nothing limited the duration when a transition was
     // created, so a default longer than a short clip can hold went in unchecked (#3455). Clamp
     // the planned duration to the same limit: a centered crossfade spends half on each side of
-    // the cut, a fade to/from nothing spends it all on its one side.
+    // the cut, an off-centre one or a fade to/from nothing spends it all on its one side.
     let (lo, hi) = {
         let track_ref = q.track(track).ok_or_else(|| EngineError::Other("no track at the edit point".into()))?;
         let f = from.and_then(|c| track_ref.item(c));
@@ -6023,7 +6029,11 @@ pub fn preview_transition(s: &Session, p: &Value, kind: TrackKind) -> Result<(Tr
         }
     };
     let room = if from.is_some() && to.is_some() {
-        (cut - lo).min(hi - cut).mul_ratio(2, 1)
+        match align {
+            edit::transitions::Alignment::Start => hi - cut,
+            edit::transitions::Alignment::End => cut - lo,
+            _ => (cut - lo).min(hi - cut).mul_ratio(2, 1),
+        }
     } else if to.is_some() {
         hi - cut
     } else {
@@ -6033,24 +6043,19 @@ pub fn preview_transition(s: &Session, p: &Value, kind: TrackKind) -> Result<(Tr
     if dur < rate.tick_of(1) {
         return Err(bad("transition", "no room for a transition at this cut: the clip(s) around it are shorter than a frame"));
     }
-    let start = if from.is_some() && to.is_some() {
-        cut - dur.mul_ratio(1, 2)
+    let (start, align) = if from.is_some() && to.is_some() {
+        match align {
+            edit::transitions::Alignment::Start => (cut, TransitionAlign::StartAtCut),
+            edit::transitions::Alignment::End => (cut - dur, TransitionAlign::EndAtCut),
+            _ => (cut - dur.mul_ratio(1, 2), TransitionAlign::CenterAtCut),
+        }
     } else if to.is_some() {
-        cut
+        (cut, TransitionAlign::StartAtCut)
     } else {
-        cut - dur
+        (cut - dur, TransitionAlign::EndAtCut)
     };
-    let tr = Transition {
-        id: TransitionId(0),
-        effect: instance,
-        start: rate.snap(start),
-        duration: dur,
-        from,
-        to,
-        align: Default::default(),
-        reverse,
-        interchange: Default::default(),
-    };
+    let tr =
+        Transition { id: TransitionId(0), effect: instance, start: rate.snap(start), duration: dur, from, to, align, reverse, interchange: Default::default() };
     Ok((track, tr))
 }
 

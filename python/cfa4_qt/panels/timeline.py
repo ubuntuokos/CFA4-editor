@@ -83,6 +83,7 @@ MASTER_H = 34  # egui's Mix row under the audio tracks
 VIDEO_H = 60  # egui's default track heights (state.rs)
 AUDIO_H = 56
 DRAG_MIN_H, DRAG_MAX_H = 22, 220  # dragging a header edge (timeline.rs)
+ALIGN_PX = 12  # a transition dropped this far off a cut starts or ends at it
 KEY_MIN_H, KEY_MAX_H = 24, 240  # Increase / Decrease … Tracks Height (keyboard.rs)
 HEIGHT_STEP = 12
 EXPANDED_H = 120  # Expand All Tracks
@@ -561,6 +562,7 @@ class TimelineCanvas(QWidget):
         self._lock_timer.timeout.connect(self._engage_click_lock)
         self._drop_preview: tuple[int, Row] | None = None
         self._effect_target: tuple[Row, dict[str, Any], str] | None = None  # an effect dragged over a clip
+        self._effect_align = "center"  # a dragged transition's side of the cut
         self.last_dialog: QDialog | None = None
         # the main window: runs the context menus' commands, knows which are enabled
         self.menu_host: timeline_menus.MenuHost | None = None
@@ -1124,6 +1126,10 @@ class TimelineCanvas(QWidget):
                     if edge:
                         x = r.left() if edge == "in" else r.right()
                         p.fillRect(QRectF(x - 1.5, r.top(), 3, r.height()), accent)
+                        # the side of the cut the transition will take
+                        w = z(ALIGN_PX) * 2
+                        left = x - {"end": w, "start": 0, "center": w / 2}[self._effect_align]
+                        p.fillRect(QRectF(left, r.top(), w, 4), accent)
                 if self._drop_preview and self._drop_preview[1].kind == kind:
                     t, row = self._drop_preview
                     x = self.x_of(t)
@@ -3255,6 +3261,17 @@ class TimelineCanvas(QWidget):
         r = self.clip_rect(row, clip)
         return row, clip, "in" if pos.x() - r.left() < r.right() - pos.x() else "out"
 
+    def drop_align(self, target: tuple[Row, dict[str, Any], str] | None, x: float) -> str:
+        """Where a transition dropped at ``x`` sits on its cut (upstream): left of it "end" (End
+        at Cut), right of it "start", near it or on a clip end with no neighbour "center"."""
+        if target is None or not target[2]:
+            return "center"
+        row, clip, edge = target
+        if self.neighbour(row, clip, edge) is None:
+            return "center"
+        dx = x - self.x_of(edge_time(clip, edge == "out"))
+        return "end" if dx < -z(ALIGN_PX) else "start" if dx > z(ALIGN_PX) else "center"
+
     def dragMoveEvent(self, e) -> None:
         if not self.sequence:
             m = e.mimeData()
@@ -3265,6 +3282,7 @@ class TimelineCanvas(QWidget):
         effect = dropped_effect(e.mimeData())
         if effect is not None:
             self._effect_target = self.effect_target(pos, effect)
+            self._effect_align = self.drop_align(self._effect_target, pos.x())
             self._drop_preview = None
             if self._effect_target is None:
                 e.ignore()
@@ -3355,7 +3373,9 @@ class TimelineCanvas(QWidget):
                 elif effect.startswith("lumetri:"):
                     self.command.emit("lumetri.applyPreset", {"name": effect[len("lumetri:"):], "clips": [cid]})
                 elif edge:
-                    self.command.emit("effects.apply", {"effect": effect, "clip": cid, "edge": edge})
+                    align = self.drop_align(target, e.position().x())
+                    extra = {} if align == "center" else {"align": align}
+                    self.command.emit("effects.apply", {"effect": effect, "clip": cid, "edge": edge, **extra})
                 else:
                     self.command.emit("effects.apply", {"effect": effect, "clips": [cid]})
                 self.command.emit("timeline.select", {"clips": [cid]})

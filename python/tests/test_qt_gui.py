@@ -11761,6 +11761,16 @@ def test_effects_panel(app, tmp_path: Path):
         tmime = effect_mime(cross)  # kept: the event doesn't own its mime data
         canvas.dragMoveEvent(QtGui.QDragMoveEvent(near_in, Qt.DropAction.CopyAction, tmime, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier))
         assert canvas._effect_target is not None and canvas._effect_target[2] == "in"
+        # between two clips the pointer's side of the cut aligns it (upstream): the cut itself
+        # centres, left of it ends there, right of it starts there
+        target = canvas._effect_target
+        cut = canvas.x_of(int(target[1].get("start") or 0))
+        real = canvas.neighbour
+        canvas.neighbour = lambda row, clip, edge: clip
+        try:
+            assert [canvas.drop_align(target, cut + dx) for dx in (0, -40, 40)] == ["center", "end", "start"]
+        finally:
+            canvas.neighbour = real
         canvas.dragLeaveEvent(None)
     finally:
         win._quit_confirmed = True
