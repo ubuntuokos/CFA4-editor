@@ -7040,3 +7040,4 @@ export.summary	Low	తక్కువ
 	These commands run as administrator, only after you approve this plan and enter your password:	ఈ ఆదేశాలు అడ్మినిస్ట్రేటర్‌గా నడుస్తాయి, మీరు ఈ ప్లాన్‌ను ఆమోదించి పాస్‌వర్డ్ ఇచ్చిన తర్వాత మాత్రమే:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18 కంటే పాత PostgreSQL ఇన్‌స్టాల్ చేయబడింది. CFA4 దానిని మార్చదు లేదా అప్‌గ్రేడ్ చేయదు, కాబట్టి టాస్క్ క్యూ మరియు AI ఫీచర్లు ఆఫ్‌లోనే ఉంటాయి. ఎడిటింగ్‌పై ప్రభావం ఉండదు.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	మీరు లోడ్ చేసిన తర్వాత ఈ క్యాప్షన్ ట్రాక్‌ను మరొకరు మార్చారు. మీ మార్పు వర్తించలేదు.
+	Camera control is not available in this package.	ఈ ప్యాకేజీలో కెమెరా నియంత్రణ అందుబాటులో లేదు.

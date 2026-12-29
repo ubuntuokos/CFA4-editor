@@ -7094,3 +7094,4 @@ export.summary	Low	低
 	These commands run as administrator, only after you approve this plan and enter your password:	這些指令以管理員身分執行，只有在您核准此計畫並輸入密碼之後才會執行：
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	已安裝低於 18 版的 PostgreSQL。CFA4 不會變更或升級它，因此工作佇列和 AI 功能維持關閉。剪輯不受影響。
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	載入後，此字幕軌已被其他人變更。您的變更未被套用。
+	Camera control is not available in this package.	此套件無法使用攝影機控制。

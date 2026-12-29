@@ -7105,3 +7105,4 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Estes comandos são executados como administrador, somente depois que você aprovar este plano e digitar sua senha:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Há um PostgreSQL anterior à versão 18 instalado. O CFA4 não o altera nem o atualiza, então a fila de tarefas e os recursos de IA permanecem desligados. A edição não é afetada.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Esta faixa de legendas foi alterada por outra pessoa depois que você a carregou. Sua alteração não foi aplicada.
+	Camera control is not available in this package.	O controle da câmera não está disponível neste pacote.

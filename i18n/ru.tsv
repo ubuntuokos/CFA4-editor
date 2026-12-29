@@ -7078,3 +7078,4 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Эти команды выполняются от имени администратора, только после того как вы одобрите этот план и введёте пароль:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Установлена версия PostgreSQL старше 18. CFA4 не изменяет и не обновляет её, поэтому очередь задач и функции ИИ остаются выключенными. Монтаж это не затрагивает.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Эту дорожку субтитров изменил кто-то другой после того, как вы её загрузили. Ваше изменение не применено.
+	Camera control is not available in this package.	Управление камерой недоступно в этом пакете.

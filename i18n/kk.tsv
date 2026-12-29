@@ -7097,3 +7097,4 @@ export.summary	Low	төмен
 	These commands run as administrator, only after you approve this plan and enter your password:	Бұл пәрмендер әкімші ретінде орындалады, тек осы жоспарды бекітіп, құпиясөзді енгізгеннен кейін ғана:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18-ден ескі PostgreSQL орнатылған. CFA4 оны өзгертпейді және жаңартпайды, сондықтан тапсырмалар кезегі мен жасанды интеллект функциялары өшірулі қалады. Монтаждауға әсер етпейді.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Бұл субтитр жолағын сіз жүктегеннен кейін басқа адам өзгертті. Сіздің өзгерісіңіз қолданылмады.
+	Camera control is not available in this package.	Бұл дестеде камераны басқару қолжетімсіз.

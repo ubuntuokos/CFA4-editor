@@ -7097,3 +7097,4 @@ export.summary	Low	niska
 	These commands run as administrator, only after you approve this plan and enter your password:	Ove se naredbe izvode kao administrator, tek nakon što odobrite ovaj plan i unesete lozinku:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Instaliran je PostgreSQL stariji od verzije 18. CFA4 ga ne mijenja niti nadograđuje, pa red zadataka i AI funkcije ostaju isključeni. Montaža nije pogođena.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ovu stazu titlova promijenila je netko drugi nakon što ste je učitali. Vaša promjena nije primijenjena.
+	Camera control is not available in this package.	Upravljanje kamerom nije dostupno u ovom paketu.

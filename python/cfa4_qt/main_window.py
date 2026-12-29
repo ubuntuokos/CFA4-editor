@@ -2214,9 +2214,13 @@ class MainWindow(QMainWindow):
 
     def _camera_restore(self) -> None:
         """Camera profiles marked "restore on reconnect" (CFA4-PRO-CAMERA-SYSTEM-001 P3)."""
-        from .panels.camera_controls import CameraRestorer
+        from .panels.camera_controls import CameraRestorer, CameraSurfaceFeed
 
-        self.camera_restorer = CameraRestorer(self, self.engine, lambda text: self.statusBar().showMessage(text, 15000))
+        def report(text: str) -> None:
+            self.statusBar().showMessage(text, 15000)
+
+        self.camera_feed = CameraSurfaceFeed(self, self.engine, report)
+        self.camera_restorer = CameraRestorer(self, self.engine, report)
         self.camera_restorer.start()
 
     def card_inserted(self, root: str, title: str) -> None:
@@ -2994,6 +2998,12 @@ class MainWindow(QMainWindow):
                     self.mixer.surface_value(lane, strip, float(value))
             except (TypeError, ValueError):
                 return
+            return
+        if cid == "devices.camera.control.set" and ("position" in params or "delta" in params):
+            self.camera_feed.push(params)
+            return
+        if cid == "devices.camera.profile.apply" and params.get("name"):
+            self.camera_feed.apply_profile(params)
             return
         if cid in ("playback.shuttleSpeed", "playhead.stepForward", "playhead.stepBack") and self.surface_trim(cid, params):
             return
