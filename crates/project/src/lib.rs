@@ -62,7 +62,7 @@ pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
 pub use narration::{Narration, NarrationCue, NarrationWord, VocalPitch};
 pub use shared::Shared;
-pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
+pub use studio::{AudioMix, LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
 
 macro_rules! id_type {

@@ -116,14 +116,17 @@ fn audio_sources_are_edited_and_listed_apart_from_the_layers() {
     assert_eq!(
         program_audio(&s.project.studio),
         vec![
-            ProgramAudio { source: mic, direction: AudioDirection::Input, device: "alsa_input.usb-Mic.analog-stereo".into() },
-            ProgramAudio { source: desk, direction: AudioDirection::Output, device: String::new() },
+            ProgramAudio { source: mic, direction: AudioDirection::Input, device: "alsa_input.usb-Mic.analog-stereo".into(), mix: Default::default() },
+            ProgramAudio { source: desk, direction: AudioDirection::Output, device: String::new(), mix: Default::default() },
         ]
     );
     // the device changes (undoable); a hidden source is off; the type cannot change
     ok(&mut s, "live.studio.source.set", json!({"id": mic, "device": ""}));
     ok(&mut s, "live.studio.source.set", json!({"id": desk, "visible": false}));
-    assert_eq!(program_audio(&s.project.studio), vec![ProgramAudio { source: mic, direction: AudioDirection::Input, device: String::new() }]);
+    assert_eq!(
+        program_audio(&s.project.studio),
+        vec![ProgramAudio { source: mic, direction: AudioDirection::Input, device: String::new(), mix: Default::default() }]
+    );
     for p in [
         json!({"id": mic, "device": 5}),
         json!({"id": mic, "device": "x".repeat(600)}),
@@ -352,4 +355,42 @@ fn the_live_program_is_a_picture_for_the_studio() {
     assert_eq!(rgba.len(), (w * h * 4) as usize);
     ok(&mut s, "live.out", json!({}));
     assert_eq!(crate::live::program_picture(&mut s, 320).expect("draw"), None, "OUT takes the program off");
+}
+
+/// S3: volume, mute and sync offset are set on a sound source, validated, undoable, listed with the
+/// program's sound and refused on a source with no sound.
+#[test]
+fn the_mixer_strip_of_a_sound_source_is_edited_and_validated() {
+    use super::program_audio;
+    let mut s = Session::default();
+    scene(&mut s, "Main");
+    let bg = source(&mut s, json!({"type": "color"}));
+    let mic = source(&mut s, json!({"type": "audioInput", "volumeDb": -6.5, "muted": true, "syncOffsetMs": 80}));
+    let shown = ok(&mut s, "live.studio.scenes", json!({}));
+    assert_eq!(shown["scenes"][0]["sources"][1]["mix"], json!({"volumeDb": -6.5, "muted": true, "syncOffsetMs": 80}));
+    // a plain strip is still shown, with its defaults
+    let desk = source(&mut s, json!({"type": "audioOutput"}));
+    let shown = ok(&mut s, "live.studio.scenes", json!({}));
+    assert_eq!(shown["scenes"][0]["sources"][2]["mix"], json!({"volumeDb": 0.0, "muted": false, "syncOffsetMs": 0}));
+    // a part of the strip changes, the rest stays
+    ok(&mut s, "live.studio.source.set", json!({"id": mic, "muted": false}));
+    let a = program_audio(&s.project.studio);
+    assert_eq!((a[0].source, a[0].mix.volume_db, a[0].mix.muted, a[0].mix.sync_offset_ms), (mic, -6.5, false, 80));
+    assert_eq!(a[1].source, desk);
+    for p in [
+        json!({"id": mic, "volumeDb": 21}),
+        json!({"id": mic, "volumeDb": -101}),
+        json!({"id": mic, "volumeDb": "loud"}),
+        json!({"id": mic, "muted": "yes"}),
+        json!({"id": mic, "syncOffsetMs": 20001}),
+        json!({"id": mic, "syncOffsetMs": -951}),
+        json!({"id": mic, "syncOffsetMs": 1.5}),
+        json!({"id": mic, "syncOffsetMs": 5_000_000_000i64}),
+        json!({"id": bg, "muted": true}),
+    ] {
+        assert!(s.execute("live.studio.source.set", p.clone()).is_err(), "{p}");
+    }
+    assert!(s.execute("live.studio.source.add", json!({"type": "color", "volumeDb": -3})).is_err(), "a picture has no strip");
+    s.undo();
+    assert!(program_audio(&s.project.studio)[0].mix.muted);
 }

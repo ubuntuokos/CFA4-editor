@@ -932,6 +932,7 @@ mod tests {
                 kind: SourceKind::text("Hello"),
                 transform: SourceTransform::default(),
                 visible: true,
+                mix: Default::default(),
             }],
         });
         p.studio.current = Some(scene);
@@ -967,6 +968,7 @@ mod tests {
                 kind: cfa4_project::SourceKind::text("Hello"),
                 transform: cfa4_project::SourceTransform::default(),
                 visible: true,
+                mix: Default::default(),
             }],
         });
         let mut v: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
