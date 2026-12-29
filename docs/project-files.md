@@ -391,6 +391,14 @@ Create Proxies dialog ids: `proxies.preset.<id>`, `proxies.destination`, `proxie
 `proxies.ok`, `proxies.cancel`. Monitor button: `program.transport.media.toggleProxies` (and
 `source.…`). It is lit while proxies are on.
 
+### Layered stills (PSD, OpenRaster)
+
+`file.import {paths, layered: "merged"|"layers"}` (default `merged`). `merged` imports the picture
+stored in the file; `layers` builds one sequence of the canvas size with a track per layer (the
+bottom layer on V1) and a nested sequence per group. `file.layeredInfo {paths}` answers
+`{files: [{path, layers}]}` for the `.psd` / `.ora` paths; the Qt6 window uses it and asks when a
+file has more than one layer. What does not come through is listed in the Import Report.
+
 ### Ingest settings
 
 `project.ingestSettings {enabled, action: copy|transcode|createProxies|copyAndCreateProxies,
