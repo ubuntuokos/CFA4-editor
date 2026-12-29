@@ -4,7 +4,7 @@
 //! | Command | What it does |
 //! |---|---|
 //! | `face.model` | the YuNet face model's record (source, licence, size) and whether it is downloaded |
-//! | `face.downloadModel` | downloads it (confined `cfa4-fetch`, pinned URL and SHA-256) after the user accepted the licence; writes the licence sidecar |
+//! | `face.downloadModel` | downloads it (confined `cfa4-fetch`, pinned URL and SHA-256) after the user accepted the licence; writes the licence sidecar. `human_only` (ADR 0017): only the GUI's own dialog runs it |
 //! | `quickClip.reframeSubject` | the quick clip's Auto Reframe follows faces or the saliency centroid (one undo step) |
 //! | `quickClip.splitScreen` | two speakers in the two halves of the frame: one two-shot clip (left and right face) or two clips (one undo step) |
 //!
@@ -101,7 +101,9 @@ pub fn sidecar_text() -> String {
 }
 
 /// `face.downloadModel {licenseAccepted: true}`: download YuNet into the model store and start
-/// following faces. Refused unless the caller says the user has seen the licence and accepted it.
+/// following faces. Accepting a licence is a person's decision, so the command is `human_only` (R5.12):
+/// the CLI, the control channel and MCP are refused whatever they pass, and the GUI's own path must
+/// still say that the user has seen the licence and accepted it.
 fn download_model(_: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "face.downloadModel";
     if bool_p(p, "licenseAccepted") != Some(true) {

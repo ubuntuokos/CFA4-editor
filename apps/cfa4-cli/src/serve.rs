@@ -1443,10 +1443,11 @@ mod tests {
         assert_eq!(bad.json["ok"], json!(false));
         let missing = handle(&mut s, json!(4), "engine.execute", json!({})).expect("reply");
         assert_eq!(missing.json["ok"], json!(false));
-        let human_refused =
-            handle(&mut s, json!(40), "engine.execute", json!({"command": "tts.downloadVoices", "params": {"licenseAccepted": true}})).expect("reply");
-        assert_eq!(human_refused.json["ok"], json!(false));
-        assert!(human_refused.json["error"].as_str().unwrap_or("").starts_with("HUMAN_ONLY_REFUSED"), "{}", human_refused.json);
+        for command in ["tts.downloadVoices", "face.downloadModel"] {
+            let human_refused = handle(&mut s, json!(40), "engine.execute", json!({"command": command, "params": {"licenseAccepted": true}})).expect("reply");
+            assert_eq!(human_refused.json["ok"], json!(false), "{command}");
+            assert!(human_refused.json["error"].as_str().unwrap_or("").starts_with("HUMAN_ONLY_REFUSED"), "{}", human_refused.json);
+        }
         let no_licence = handle(&mut s, json!(41), "engine.executeHuman", json!({"command": "tts.downloadVoices", "params": {}})).expect("reply");
         assert_eq!(no_licence.json["ok"], json!(false));
         assert!(no_licence.json["error"].as_str().unwrap_or("").contains("licenseAccepted"), "{}", no_licence.json);

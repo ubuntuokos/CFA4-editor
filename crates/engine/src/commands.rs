@@ -59,6 +59,8 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
+/// `face.downloadModel` (accepting the face model's licence) joined on the owner's approval of
+/// CFA4-CFA3-CREATIVE-001 1.1, A-1 (2026-12-29).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
     "expr.revoke",
@@ -68,6 +70,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "external.approval.decide",
     "external.log",
     "tts.downloadVoices",
+    "face.downloadModel",
     "creative.project.approve",
     "creative.proposal.approve",
     "creative.skill.makeAvailable",

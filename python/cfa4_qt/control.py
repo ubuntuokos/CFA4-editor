@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .human_gate import INPUT_METHODS, human_gate_open
 from .panels.clip_dialogs import ClipDialog
 from .panels.export_effects import SECTION_KEYS
 from .panels.monitor_view import RESOLUTIONS, MonitorView
@@ -396,6 +397,8 @@ class ControlServer(QObject):
     # ----- methods -----
     def dispatch(self, method: str, p: dict[str, Any], reply: Reply) -> None:
         win = self.window
+        if method in INPUT_METHODS and human_gate_open():
+            raise ControlError(f"HUMAN_GATE_OPEN: {method} is refused while a window waits for a person's decision")
         if method == "engine.execute":
             cid, params = self._command(p)
             cmd = win.registry.commands.get(cid) if getattr(win, "registry", None) is not None else None

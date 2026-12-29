@@ -72,7 +72,7 @@ Reveal Texts makes every text of the clip appear word by word, typed, popping or
 (`quickClip.reveal`), and Add Sticker puts a short text on a yellow badge, a white bubble or outlined at the playhead
 (`quickClip.sticker`); both stay ordinary text layers. F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
-licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
+licence and download come first, and only a person can accept the licence, ADR 0017; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a
 two-shot: left face above, right face below; `quickClip.reframeSubject`, `quickClip.splitScreen`, `face.model`,
 `face.downloadModel`).

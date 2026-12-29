@@ -6,7 +6,7 @@ Face detection for CFA4 (layer L2): Auto Reframe's **Face** subject and the Quic
 - **Model:** YuNet (`yunet_n_dynamic.onnx`, about 320 KB) from
   [libfacedetection.train](https://github.com/ShiqiYu/libfacedetection.train), BSD-3-Clause,
   © Shiqi Yu. It is **never bundled or committed**: the user downloads it once after accepting its
-  licence (`face.model`, `face.downloadModel {licenseAccepted: true}`), into
+  licence (`face.model`, `face.downloadModel {licenseAccepted: true}`, `human_only`: only from the GUI's dialog), into
   `<data dir>/models/yunet/`, pinned to commit `dca340aa…` and checked against its SHA-256 before
   every load. A licence note (`yunet.attribution`) is written next to it.
 - **Inference:** feature `yunet`, on the CPU through `tract` (pure Rust, MIT OR Apache-2.0); any
