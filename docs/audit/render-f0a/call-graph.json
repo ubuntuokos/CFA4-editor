@@ -12750,6 +12750,11 @@
   },
   {
    "from": "cfa4-engine/media_pool.rs",
+   "item": "DemoScene",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/media_pool.rs",
    "item": "FrameRequest",
    "to": "cfa4-media"
   },

@@ -686,8 +686,9 @@ pub(crate) fn launch(s: &mut Session, seq: ItemId, rate: FrameRate, dir: PathBuf
     let job = crate::Job { id, label, progress: Default::default(), result: Default::default() };
     job.progress.total.store(frames.max(1) as u64, Ordering::Relaxed);
     let project = s.project.clone();
-    // Previews are cached by content and reused with proxies on or off: always full resolution.
-    let provider = s.media.full_res_provider(project.clone(), s.services.clone());
+    // Previews are cached by content and reused with proxies on or off: always full resolution,
+    // from their own copies of the files so the monitors keep their decoders.
+    let provider = s.media.full_res_provider(project.clone(), s.services.clone()).own_sources();
     let (prog, res) = (job.progress.clone(), job.result.clone());
     let nseg = todo.len();
     let run = move || {
@@ -788,7 +789,7 @@ pub fn render_audio(s: &mut Session, p: &Value) -> Result<Value> {
     let job = crate::Job { id, label: "Rendering audio previews".into(), progress: Default::default(), result: Default::default() };
     job.progress.total.store(total.max(1) as u64, Ordering::Relaxed);
     let project = s.project.clone();
-    let provider = s.media.full_res_provider(project.clone(), s.services.clone());
+    let provider = s.media.full_res_provider(project.clone(), s.services.clone()).own_sources();
     let (prog, res) = (job.progress.clone(), job.result.clone());
     let nseg = todo.len();
     let run = move || {
