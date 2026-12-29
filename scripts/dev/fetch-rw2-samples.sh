@@ -8,6 +8,12 @@
 #
 #   scripts/dev/fetch-rw2-samples.sh [DIR]
 #
+# The samples are mirrored in the CFA4-editor release `rw2-samples-cc0-1` (same file names, same
+# SHA-256, CC0 1.0); the script takes them from there first (CFA4_RW2_MIRROR overrides the base URL)
+# and falls back to raw.pixls.us only when the mirror does not have a file, because raw.pixls.us is
+# often unreachable. Either way the SHA-256 below decides. The mirror is made by the manual
+# workflow `rw2-mirror` (.github/workflows/rw2-mirror.yml).
+#
 # The tests read CFA4_RW2_SAMPLES (default: target/fixtures/rw2) and skip when a sample is missing
 # (CFA4_REQUIRE_ORACLES=1 makes that a failure).
 set -euo pipefail
@@ -15,6 +21,7 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 dir="${1:-${CFA4_RW2_SAMPLES:-$root/target/fixtures/rw2}}"
 mkdir -p "$dir"
+mirror="${CFA4_RW2_MIRROR:-https://github.com/ubuntuokos/CFA4-editor/releases/download/rw2-samples-cc0-1}"
 command -v curl >/dev/null || { echo "missing tool: curl" >&2; exit 1; }
 
 # file name | raw.pixls.us URL | SHA-256
@@ -36,10 +43,19 @@ for entry in "${samples[@]}"; do
   fi
   part="$out.part.$$"
   trap 'rm -f "$part"' EXIT
-  curl --fail --location --show-error --silent --retry 5 --retry-all-errors --retry-delay 5 \
-    --proto '=https' --tlsv1.2 "$url" --output "$part"
-  if ! printf '%s  %s\n' "$sha256" "$part" | sha256sum --check --quiet; then
-    echo "$name: SHA-256 mismatch; refusing it" >&2
+  got=0
+  for src in "$mirror/$name" "$url"; do
+    rm -f "$part"
+    if curl --fail --location --show-error --silent --retry 3 --retry-all-errors --retry-delay 5 \
+      --connect-timeout 20 --max-time 300 --proto '=https' --tlsv1.2 "$src" --output "$part" &&
+      printf '%s  %s\n' "$sha256" "$part" | sha256sum --check --quiet --status; then
+      got=1
+      break
+    fi
+    echo "$name: not usable from $src" >&2
+  done
+  if [[ $got -ne 1 ]]; then
+    echo "$name: no source gave a file with the pinned SHA-256; refusing" >&2
     rm -f "$part"
     exit 1
   fi

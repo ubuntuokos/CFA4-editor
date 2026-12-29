@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Manual: mirrors the three CC0 RW2 samples of scripts/dev/fetch-rw2-samples.sh into the release
+# `rw2-samples-cc0-1`, so CI does not depend on raw.pixls.us. Files come either from raw.pixls.us
+# (the script's own fetch, SHA-256 checked) or from a pre-made artifact; nothing is published
+# unless the pinned SHA-256 matches.
+name: rw2-mirror
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch from raw.pixls.us only (no mirror), SHA-256 checked
+        run: CFA4_RW2_MIRROR=https://invalid.invalid bash scripts/dev/fetch-rw2-samples.sh "$RUNNER_TEMP/rw2"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view rw2-samples-cc0-1 >/dev/null 2>&1 || gh release create rw2-samples-cc0-1 \
+            --title "RW2 test samples (CC0 1.0, mirror of raw.pixls.us)" \
+            --notes "Panasonic RW2 samples from raw.pixls.us, CC0 1.0. SHA-256 in scripts/dev/fetch-rw2-samples.sh."
+          gh release upload rw2-samples-cc0-1 "$RUNNER_TEMP"/rw2/*.rw2 --clobber
