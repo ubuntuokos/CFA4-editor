@@ -7127,3 +7127,6 @@ export.summary	Low	nizka
 	The studio {name} could not be loaded: {error}	Studia {name} ni bilo mogoče naložiti: {error}
 	Audio Input	Zvočni vhod
 	Audio Output	Zvočni izhod
+	No camera parallax: using the Subspace Warp	Ni paralakse kamere: uporabljen je Subspace Warp
+	No camera pose found: using the Subspace Warp	Poza kamere ni najdena: uporabljen je Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Prikaže zadnji upodobljeni učinek 3D kamere.

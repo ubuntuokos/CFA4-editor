@@ -7126,3 +7126,6 @@ export.summary	Low	madal
 	The studio {name} could not be loaded: {error}	Stuudiot {name} ei õnnestunud laadida: {error}
 	Audio Input	Heli sisend
 	Audio Output	Heli väljund
+	No camera parallax: using the Subspace Warp	Kaamera parallaksi puudub: kasutatakse Subspace Warpi
+	No camera pose found: using the Subspace Warp	Kaamera asendit ei leitud: kasutatakse Subspace Warpi
+	Shows the 3-D Camera effect that was rendered last.	Näitab viimati renderdatud 3D-kaamera efekti.

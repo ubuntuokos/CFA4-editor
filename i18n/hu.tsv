@@ -7391,3 +7391,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
 	Audio Input	Hangbemenet
 	Audio Output	Hangkimenet
+	No camera parallax: using the Subspace Warp	Nincs kameraparallaxis: a Subspace Warp dolgozik
+	No camera pose found: using the Subspace Warp	Nem található kamerapóz: a Subspace Warp dolgozik
+	Shows the 3-D Camera effect that was rendered last.	Az utoljára renderelt 3D kamera hatást mutatja.

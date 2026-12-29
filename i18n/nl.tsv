@@ -7124,3 +7124,6 @@ export.summary	Low	laag
 	The studio {name} could not be loaded: {error}	De studio {name} kon niet worden geladen: {error}
 	Audio Input	Audio-ingang
 	Audio Output	Audio-uitgang
+	No camera parallax: using the Subspace Warp	Geen cameraparallax: Subspace Warp wordt gebruikt
+	No camera pose found: using the Subspace Warp	Geen camerapositie gevonden: Subspace Warp wordt gebruikt
+	Shows the 3-D Camera effect that was rendered last.	Toont het laatst gerenderde 3D-cameraeffect.

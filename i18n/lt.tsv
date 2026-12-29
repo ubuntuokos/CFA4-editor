@@ -7127,3 +7127,6 @@ export.summary	Low	žema
 	The studio {name} could not be loaded: {error}	Nepavyko įkelti studijos {name}: {error}
 	Audio Input	Garso įvestis
 	Audio Output	Garso išvestis
+	No camera parallax: using the Subspace Warp	Nėra kameros paralaksės: naudojamas Subspace Warp
+	No camera pose found: using the Subspace Warp	Kameros padėtis nerasta: naudojamas Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Rodo paskutinį atvaizduotą 3D kameros efektą.

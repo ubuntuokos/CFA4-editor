@@ -7126,3 +7126,6 @@ export.summary	Low	niska
 	The studio {name} could not be loaded: {error}	Studio {name} nije moguće učitati: {error}
 	Audio Input	Audioulaz
 	Audio Output	Audioizlaz
+	No camera parallax: using the Subspace Warp	Nema paralakse kamere: koristi se Subspace Warp
+	No camera pose found: using the Subspace Warp	Poza kamere nije pronađena: koristi se Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Prikazuje zadnji iscrtani efekt 3D kamere.

@@ -7126,3 +7126,6 @@ export.summary	Low	төмен
 	The studio {name} could not be loaded: {error}	{name} студиясын жүктеу мүмкін болмады: {error}
 	Audio Input	Аудио кіріс
 	Audio Output	Аудио шығыс
+	No camera parallax: using the Subspace Warp	Камера параллаксы жоқ: Subspace Warp қолданылады
+	No camera pose found: using the Subspace Warp	Камера қалпы табылмады: Subspace Warp қолданылады
+	Shows the 3-D Camera effect that was rendered last.	Соңғы рет рендерленген 3D камера эффектісін көрсетеді.

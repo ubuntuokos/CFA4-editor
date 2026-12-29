@@ -7123,3 +7123,6 @@ export.summary	Low	低
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
 	Audio Input	音訊輸入
 	Audio Output	音訊輸出
+	No camera parallax: using the Subspace Warp	沒有攝影機視差：使用 Subspace Warp
+	No camera pose found: using the Subspace Warp	找不到攝影機姿態：使用 Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	顯示最近一次算繪的 3D 攝影機效果。

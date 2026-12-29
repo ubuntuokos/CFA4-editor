@@ -7069,3 +7069,6 @@ export.summary	Low	తక్కువ
 	The studio {name} could not be loaded: {error}	{name} స్టూడియోను లోడ్ చేయడం సాధ్యం కాలేదు: {error}
 	Audio Input	ఆడియో ఇన్పుట్
 	Audio Output	ఆడియో అవుట్పుట్
+	No camera parallax: using the Subspace Warp	కెమెరా పారలాక్స్ లేదు: Subspace Warp ఉపయోగించబడుతోంది
+	No camera pose found: using the Subspace Warp	కెమెరా భంగిమ కనుగొనబడలేదు: Subspace Warp ఉపయోగించబడుతోంది
+	Shows the 3-D Camera effect that was rendered last.	చివరిగా రెండర్ చేయబడిన 3D కెమెరా ప్రభావాన్ని చూపుతుంది.

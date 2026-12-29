@@ -7125,3 +7125,6 @@ export.summary	Low	düşük
 	The studio {name} could not be loaded: {error}	{name} stüdyosu yüklenemedi: {error}
 	Audio Input	Ses girişi
 	Audio Output	Ses çıkışı
+	No camera parallax: using the Subspace Warp	Kamera paralaksı yok: Subspace Warp kullanılıyor
+	No camera pose found: using the Subspace Warp	Kamera pozu bulunamadı: Subspace Warp kullanılıyor
+	Shows the 3-D Camera effect that was rendered last.	En son oluşturulan 3D Kamera efektini gösterir.

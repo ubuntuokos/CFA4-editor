@@ -7126,3 +7126,6 @@ export.summary	Low	χαμηλή
 	The studio {name} could not be loaded: {error}	Δεν ήταν δυνατή η φόρτωση του στούντιο {name}: {error}
 	Audio Input	Είσοδος ήχου
 	Audio Output	Έξοδος ήχου
+	No camera parallax: using the Subspace Warp	Καμία παράλλαξη κάμερας: χρησιμοποιείται το Subspace Warp
+	No camera pose found: using the Subspace Warp	Δεν βρέθηκε θέση κάμερας: χρησιμοποιείται το Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Εμφανίζει το τελευταίο εφέ κάμερας 3D που αποδόθηκε.

@@ -7151,3 +7151,6 @@
 	The studio {name} could not be loaded: {error}	No se pudo cargar el estudio {name}: {error}
 	Audio Input	Entrada de audio
 	Audio Output	Salida de audio
+	No camera parallax: using the Subspace Warp	Sin paralaje de cámara: se usa Subspace Warp
+	No camera pose found: using the Subspace Warp	No se encontró la pose de la cámara: se usa Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Muestra el último efecto de cámara 3D renderizado.

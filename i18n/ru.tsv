@@ -7107,3 +7107,6 @@
 	The studio {name} could not be loaded: {error}	Не удалось загрузить студию {name}: {error}
 	Audio Input	Аудиовход
 	Audio Output	Аудиовыход
+	No camera parallax: using the Subspace Warp	Нет параллакса камеры: используется Subspace Warp
+	No camera pose found: using the Subspace Warp	Поза камеры не найдена: используется Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Показывает последний отрисованный эффект «3D-камера».

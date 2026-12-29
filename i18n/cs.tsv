@@ -7124,3 +7124,6 @@ export.summary	Low	nízká
 	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
 	Audio Input	Zvukový vstup
 	Audio Output	Zvukový výstup
+	No camera parallax: using the Subspace Warp	Žádná paralaxa kamery: použit Subspace Warp
+	No camera pose found: using the Subspace Warp	Pozice kamery nenalezena: použit Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Ukazuje naposledy vykreslený efekt 3D kamery.

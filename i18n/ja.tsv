@@ -7133,3 +7133,6 @@
 	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}
 	Audio Input	オーディオ入力
 	Audio Output	オーディオ出力
+	No camera parallax: using the Subspace Warp	カメラの視差がありません: Subspace Warpを使用します
+	No camera pose found: using the Subspace Warp	カメラの姿勢が見つかりません: Subspace Warpを使用します
+	Shows the 3-D Camera effect that was rendered last.	最後にレンダリングされた3Dカメラエフェクトの状態を示します。

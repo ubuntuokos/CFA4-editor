@@ -7124,3 +7124,6 @@ export.summary	Low	niska
 	The studio {name} could not be loaded: {error}	Nie można wczytać studia {name}: {error}
 	Audio Input	Wejście audio
 	Audio Output	Wyjście audio
+	No camera parallax: using the Subspace Warp	Brak paralaksy kamery: używany jest Subspace Warp
+	No camera pose found: using the Subspace Warp	Nie znaleziono pozycji kamery: używany jest Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Pokazuje ostatnio wyrenderowany efekt kamery 3D.

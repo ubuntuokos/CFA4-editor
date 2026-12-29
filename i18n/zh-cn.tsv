@@ -7121,3 +7121,6 @@
 	The studio {name} could not be loaded: {error}	无法加载工作室 {name}：{error}
 	Audio Input	音频输入
 	Audio Output	音频输出
+	No camera parallax: using the Subspace Warp	没有摄像机视差：使用 Subspace Warp
+	No camera pose found: using the Subspace Warp	未找到摄像机姿态：使用 Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	显示最近一次渲染的 3D 摄像机效果。

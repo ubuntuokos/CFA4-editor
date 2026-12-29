@@ -7132,3 +7132,6 @@
 	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}
 	Audio Input	Input Audio
 	Audio Output	Output Audio
+	No camera parallax: using the Subspace Warp	Tidak ada paralaks kamera: Subspace Warp digunakan
+	No camera pose found: using the Subspace Warp	Pose kamera tidak ditemukan: Subspace Warp digunakan
+	Shows the 3-D Camera effect that was rendered last.	Menampilkan efek Kamera 3D yang terakhir dirender.

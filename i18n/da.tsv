@@ -7126,3 +7126,6 @@ export.summary	Low	lav
 	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
 	Audio Input	Lydindgang
 	Audio Output	Lydudgang
+	No camera parallax: using the Subspace Warp	Ingen kameraparallakse: Subspace Warp bruges
+	No camera pose found: using the Subspace Warp	Ingen kameraposition fundet: Subspace Warp bruges
+	Shows the 3-D Camera effect that was rendered last.	Viser den 3D-kameraeffekt, der blev gengivet senest.
