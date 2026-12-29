@@ -7666,3 +7666,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Spatial Analysis Results	Térbeli elemzés eredményei
 	Apply Spatial Findings	Térbeli eredmények alkalmazása
 	Add Spatial Markers	Térbeli jelölők hozzáadása
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC dekódolás (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC dekódolás (külön folyamat)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	A telepített korlátozott kodekcsomag ({extras}) nem egyezik a CFA4-gyel ({base}). Frissítse mindkettőt együtt: {command}

@@ -7379,3 +7379,7 @@ export.summary	Low	ниско
 	Spatial Analysis Results	Резултати от пространствения анализ
 	Apply Spatial Findings	Прилагане на пространствените резултати
 	Add Spatial Markers	Добавяне на пространствени маркери
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC декодиране (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC декодиране (отделен процес)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Инсталираният пакет с ограничени кодеци ({extras}) не съвпада с CFA4 ({base}). Обновете двата заедно: {command}

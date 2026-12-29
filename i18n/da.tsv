@@ -7378,3 +7378,7 @@ export.summary	Low	lav
 	Spatial Analysis Results	Resultater af rumlig analyse
 	Apply Spatial Findings	Anvend rumlige resultater
 	Add Spatial Markers	Tilføj rumlige markører
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-afkodning (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-afkodning (separat proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Den installerede pakke med begrænsede codecs ({extras}) passer ikke til CFA4 ({base}). Opdater begge sammen: {command}

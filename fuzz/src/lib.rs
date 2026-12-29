@@ -93,6 +93,28 @@ pub fn model3d(data: &[u8]) {
             std::hint::black_box(s);
         }
     }
+    rig(data, &limits);
+}
+
+/// The skeleton, pose and humanoid readers (CFA4-ANATOMICAL-INTELLIGENCE-001 E-4) read a file, so the
+/// input goes through one per thread.
+fn rig(data: &[u8], limits: &cfa4_model3d::Limits) {
+    use cfa4_model3d::{HUMANOID_BONES, Humanoid, PoseAsset, validate_file, validate_humanoid};
+    let name = format!("cfa4-fuzz-rig-{}-{:?}", std::process::id(), std::thread::current().id());
+    let ext = if data.starts_with(b"glTF") { "glb" } else { "gltf" };
+    let path = std::env::temp_dir().join(name).with_extension(ext);
+    if std::fs::write(&path, data).is_err() {
+        return;
+    }
+    std::hint::black_box(validate_file(&path, limits).is_ok());
+    let roles = HUMANOID_BONES.iter().enumerate().map(|(i, n)| ((*n).to_string(), i)).collect();
+    std::hint::black_box(validate_humanoid(&path, limits, &Humanoid { roles, ..Humanoid::default() }).is_ok());
+    if let Ok(a) = PoseAsset::load(&path, limits) {
+        for i in 0..a.animation_count().min(3) {
+            std::hint::black_box(a.evaluate(Some(i), cfa4_time::Tick(cfa4_time::TICKS_PER_SECOND / 2)).is_ok());
+        }
+    }
+    let _ = std::fs::remove_file(&path);
 }
 
 pub fn matroska(data: &[u8]) {
@@ -1398,6 +1420,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("isobmff", "cfa4-isobmff", isobmff),
     ("matroska", "cfa4-matroska", matroska),
     ("mxf", "cfa4-mxf", mxf),
+    ("model3d", "cfa4-model3d", model3d),
     ("avi", "cfa4-avi", avi),
     ("mpegts", "cfa4-mpegts", mpegts),
     ("ogg", "cfa4-ogg", ogg),

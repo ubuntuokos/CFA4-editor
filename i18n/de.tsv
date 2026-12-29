@@ -7397,3 +7397,7 @@
 	Spatial Analysis Results	Ergebnisse der räumlichen Analyse
 	Apply Spatial Findings	Räumliche Ergebnisse anwenden
 	Add Spatial Markers	Räumliche Marker hinzufügen
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-Dekodierung (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-Dekodierung (eigener Prozess)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Das installierte Paket mit den eingeschränkten Codecs ({extras}) passt nicht zu CFA4 ({base}). Aktualisieren Sie beide zusammen: {command}

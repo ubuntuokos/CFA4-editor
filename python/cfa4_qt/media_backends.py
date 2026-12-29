@@ -40,17 +40,35 @@ ROLES = {
     "builtin": N_("Own Rust decoders and encoders: always used first, and the fallback when a supplementary backend fails"),
     "ffmpeg": N_("Supplementary decoder for formats the own engine does not read yet (10-bit and 4:2:2 camera media, AVI, DV, WMV, MPEG-4 Part 2…)"),
     "gstreamer": N_("Supplementary decoder from the system's GStreamer (Ogg Theora, FLV, WMV and other formats); LGPL, from Ubuntu's repositories"),
+    "vvdec": N_("H.266/VVC decoding (separate process)"),
 }
 PURPOSES = {
     "libx264": N_("H.264 software encoding (x264)"),
     "libx265": N_("HEVC software encoding (x265)"),
     "libvvenc": N_("H.266/VVC software encoding (VVenC)"),
+    "vvdec": N_("H.266/VVC decoding (VVdeC)"),
 }
 NAMES = {"builtin": N_("CFA4 engine")}
 
 
 def install_command(package: str) -> str:
     return f"sudo apt install {package}"
+
+
+def update_command(packages: list[str]) -> str:
+    return "sudo apt update && sudo apt install " + " ".join(["cfa4", *packages])
+
+
+def version_mismatch(backend: dict[str, Any]) -> tuple[str, str] | None:
+    """(restricted package version, cfa4 version) when both are known and differ, else None.
+
+    The extras .deb ``Depends: cfa4 (= version)``, so a mismatch is a half-finished update: the
+    panel warns, it is not an error (VVC-07d). Unknown versions (a checkout, a tarball) warn about nothing.
+    """
+    extras, base = backend.get("restrictedPackageVersion"), backend.get("basePackageVersion")
+    if isinstance(extras, str) and isinstance(base, str) and extras and base and extras != base:
+        return extras, base
+    return None
 
 
 class MediaBackendsDialog(QDialog):
@@ -220,16 +238,43 @@ class MediaBackendsDialog(QDialog):
         layout.addWidget(note)
         form = QFormLayout()
         packages: list[str] = []
+        shown_versions: set[str] = set()
         for backend, r in items:
             name = str(r.get("name") or "")
             mark = "✓ " + tr("installed") if r.get("available") else "✗ " + tr("not installed")
-            value = QLabel(f"{tr(PURPOSES.get(name, str(r.get('purpose') or name)))} — {mark}", box)
+            purpose = tr(PURPOSES.get(str(r.get("id") or name), str(r.get("purpose") or name)))
+            value = QLabel(f"{purpose} — {mark}", box)
             value.setObjectName(f"mediaBackends.restricted.{name}")
             form.addRow(name, value)
             pkg = backend.get("restrictedPackage")
             if pkg and pkg not in packages:
                 packages.append(str(pkg))
+            installed_version = backend.get("restrictedPackageVersion")
+            if pkg and isinstance(installed_version, str) and installed_version and str(pkg) not in shown_versions:
+                shown_versions.add(str(pkg))
+                package_version = QLabel(f"{pkg} {installed_version}", box)
+                package_version.setObjectName("mediaBackends.restricted.version")
+                package_version.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+                form.addRow(tr("Version"), package_version)
         layout.addLayout(form)
+        for backend, _r in items:
+            mismatch = version_mismatch(backend)
+            if mismatch is not None:
+                warning = QLabel(
+                    fmt(
+                        "The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}",
+                        extras=mismatch[0],
+                        base=mismatch[1],
+                        command=update_command(packages),
+                    ),
+                    box,
+                )
+                warning.setObjectName("mediaBackends.restricted.mismatch")
+                warning.setWordWrap(True)
+                warning.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+                warning.setStyleSheet(f"color: {CP.ERROR_SOFT_RED};")
+                layout.addWidget(warning)
+                break
         missing = any(not r.get("available") for _b, r in items)
         if packages and missing:
             command = install_command(" ".join(packages))

@@ -36,6 +36,21 @@ def stage(tmp_path: Path, vvdec: str | None = VVDEC) -> Path:
     return tmp_path
 
 
+VVENC = "89abcdef0123456789abcdef0123456789abcdef"
+
+
+def with_vvenc(root: Path, commit: str | None = VVENC) -> Path:
+    env = mod.read_env(ENV)
+    ffmpeg = root / "opt/cfa4" / f"ffmpeg-{env['CFA4_FFMPEG_VERSION']}-restricted"
+    (ffmpeg / "lib/libvvenc.so.1.14").write_bytes(b"vvenc")
+    doc = ffmpeg / "share/doc/vvenc"
+    doc.mkdir(parents=True)
+    (doc / "LICENSE.txt").write_text("licence\n", encoding="utf-8")
+    if commit is not None:
+        (doc / "SOURCE-COMMIT").write_text(commit + "\n", encoding="utf-8")
+    return root
+
+
 def build(root: Path, depends: list[str] | None = None) -> dict[str, Any]:
     return mod.build_sbom(root, "0.1.0", mod.read_env(ENV), DEPENDS if depends is None else depends)
 
@@ -67,6 +82,28 @@ def test_lists_x264_x265_and_vvdec_as_restricted(tmp_path: Path) -> None:
     for ref in ("pkg:deb/ubuntu/libx264-165", "pkg:deb/ubuntu/libx265-209", f"pkg:generic/vvdec@{VVDEC}"):
         assert {"name": "cfa4:patent-restricted", "value": "true"} in refs[ref]["properties"]
     assert "pkg:deb/ubuntu/libva2" not in refs
+
+
+def test_lists_vvenc_when_the_build_has_libvvenc(tmp_path: Path) -> None:
+    sbom = build(with_vvenc(stage(tmp_path)))
+    refs = by_ref(sbom)
+    assert {"name": "cfa4:patent-restricted", "value": "true"} in refs[f"pkg:generic/vvenc@{VVENC}"]["properties"]
+    assert any(r.endswith("/lib/libvvenc.so.1.14") for r in refs)
+    assert any(r.endswith("/share/doc/vvenc/LICENSE.txt") for r in refs)
+    ffmpeg = next(c for c in sbom["components"] if c["name"] == "ffmpeg")
+    assert {"name": "cfa4:build", "value": "restricted (x264, x265, VVenC)"} in ffmpeg["properties"]
+    deps = {d["ref"]: d["dependsOn"] for d in sbom["dependencies"]}
+    assert f"pkg:generic/vvenc@{VVENC}" in deps[ffmpeg["bom-ref"]]
+
+
+def test_no_vvenc_component_without_libvvenc(tmp_path: Path) -> None:
+    assert not [c for c in build(stage(tmp_path))["components"] if c["name"] == "vvenc"]
+
+
+@pytest.mark.parametrize("commit", [None, "abc"])
+def test_libvvenc_without_a_good_commit_is_an_error(tmp_path: Path, commit: str | None) -> None:
+    with pytest.raises(mod.RestrictedSbomError, match="libvvenc is staged"):
+        build(with_vvenc(stage(tmp_path), commit))
 
 
 @pytest.mark.parametrize("depends", [["libx264-165"], ["libx265-209"], []])

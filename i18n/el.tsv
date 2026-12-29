@@ -7378,3 +7378,7 @@ export.summary	Low	χαμηλή
 	Spatial Analysis Results	Αποτελέσματα χωρικής ανάλυσης
 	Apply Spatial Findings	Εφαρμογή χωρικών αποτελεσμάτων
 	Add Spatial Markers	Προσθήκη χωρικών δεικτών
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Αποκωδικοποίηση H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Αποκωδικοποίηση H.266/VVC (ξεχωριστή διεργασία)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Το εγκατεστημένο πακέτο περιορισμένων codecs ({extras}) δεν ταιριάζει με το CFA4 ({base}). Ενημερώστε και τα δύο μαζί: {command}

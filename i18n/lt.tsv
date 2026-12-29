@@ -7379,3 +7379,7 @@ export.summary	Low	žema
 	Spatial Analysis Results	Erdvinės analizės rezultatai
 	Apply Spatial Findings	Taikyti erdvinius rezultatus
 	Add Spatial Markers	Pridėti erdvinius žymeklius
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC dekodavimas (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC dekodavimas (atskiras procesas)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Įdiegtas ribotų kodekų paketas ({extras}) neatitinka CFA4 ({base}). Atnaujinkite abu kartu: {command}
