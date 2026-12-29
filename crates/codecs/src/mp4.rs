@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex};
 
 use cfa4_color::ColorInfo;
 use cfa4_frame::{AudioBuffer, Region, VideoFrame};
-use cfa4_isobmff::{ByteSource, CleanAperture, CodecConfig, Mp4File, TrackKind};
+use cfa4_isobmff::{ByteSource, CleanAperture, CodecConfig, Mp4File, Sample, TrackKind};
 use cfa4_media::{AudioStreamInfo, FrameRequest, MediaError, MediaInfo, MediaKind, MediaSource, SharedSource, VideoStreamInfo};
 use cfa4_time::{FrameRate, Tick};
 
@@ -24,6 +24,30 @@ const MAX_AAC_PROBE_UNIT: usize = 8 * 6144 / 8;
 struct DecodedAudioPacket {
     samples: Vec<Vec<f32>>,
     failed: bool,
+}
+
+/// How far a track's nominal rate may sit from a standard rate and still be read as it. Timestamps
+/// rounded to a coarse unit (whole milliseconds in a 90 kHz track, as phones and messaging apps
+/// write them) move the average by less than this at every standard rate (#1700).
+const STANDARD_RATE_TOLERANCE: f64 = 0.005;
+
+/// A video track's nominal frame rate: the mean of the sample durations within a quarter frame of
+/// the median duration, read as the closest standard rate when close enough.
+///
+/// A duration near the median is the same frame period as rounding has quantised it; one much
+/// longer belongs to a variable-rate frame and stays out of the mean. The mean sees through a
+/// millisecond rounder the median cannot: 30 fps over 90 kHz is 2970 and 3060 units in turn, whose
+/// median reads 30.303 fps but whose mean is 30 fps (#1700).
+fn nominal_rate(timescale: u32, samples: &[Sample]) -> Option<FrameRate> {
+    let mut durs: Vec<u32> = samples.iter().map(|s| s.duration).filter(|&d| d > 0).collect();
+    durs.sort_unstable();
+    let &median = durs.get(durs.len() / 2)?;
+    let near: Vec<f64> = durs.iter().filter(|&&d| d.abs_diff(median) * 4 <= median).map(|&d| f64::from(d)).collect();
+    let mean = near.iter().sum::<f64>() / near.len().max(1) as f64;
+    if mean <= 0.0 {
+        return None;
+    }
+    Some(FrameRate::from_f64_within(f64::from(timescale) / mean, STANDARD_RATE_TOLERANCE).sane())
 }
 
 struct AudioState {
@@ -311,13 +335,8 @@ impl Mp4Source {
             // the clean aperture is in base picture coordinates: not used over an enhancement
             aperture = vp.clean_aperture.filter(|_| lcevc.is_none()).and_then(|c| clean_aperture(c, (w, h)));
             let (w, h) = aperture.map_or((w, h), |r| (r.w as u32, r.h as u32));
-            // frame rate from the median sample duration
-            let mut durs: Vec<u32> = t.samples.iter().take(240).map(|s| s.duration).collect();
-            durs.sort_unstable();
-            let d = durs.get(durs.len() / 2).copied().unwrap_or(1).max(1);
-            let rate = FrameRate::from_f64(t.timescale as f64 / d as f64);
             // A rate that rounds to zero (one sample per huge duration) can't be divided by.
-            let rate = if rate.num > 0 && rate.den > 0 { rate } else { FrameRate::default() };
+            let rate = nominal_rate(t.timescale, &t.samples).unwrap_or_default();
             color = color_from(entry, w, h);
             if entry.video.as_ref().is_some_and(|v| matches!(v.color, Some(cfa4_isobmff::ColorInfo::Nclx { .. } | cfa4_isobmff::ColorInfo::Nclc { .. }))) {
                 explicit_color = Some(color);
@@ -680,6 +699,45 @@ impl MediaSource for Mp4Source {
     }
 }
 
+/// Channel layout and sample rate metadata for AC-3 in ISO-BMFF. The sample-entry channel
+/// count is required to be two, but the real layout is in `dac3` (ETSI TS 102 366 Annex F).
+/// Without a usable descriptor, a primary syncframe header is a safe fallback.
+fn ac3_stream_info(t: &cfa4_isobmff::Track, bytes: &crate::Src) -> Option<(u32, u32)> {
+    let entry = t.entries.first()?;
+    if let CodecConfig::Ac3 { dac3 } = &entry.codec
+        && let Some(layout) = dac3_layout(dac3)
+    {
+        return Some(layout);
+    }
+    let data = t.samples.first().and_then(|s| cfa4_media::reader::read_range(&*bytes.0, s.offset, s.size as usize).ok());
+    let h = cfa4_ac3::parse_header(data.as_deref()?).ok()?;
+    let rate = h.sample_rate;
+    let channels = u32::try_from(h.channels()).ok()?;
+    (rate > 0 && channels > 0).then_some((rate, channels))
+}
+
+/// AC-3 `ac-3` entry: `dac3` begins with the syncframe bitstream information: sample rate code,
+/// bit stream id, bit stream mode, channel mode and LFE flag. The descriptor has no sample rate,
+/// so the caller keeps the sample-entry rate.
+fn dac3_layout(payload: &[u8]) -> Option<(u32, u32)> {
+    if payload.len() < 3 {
+        return None;
+    }
+    // The descriptor begins with the bitstream information: fscod(2), bsid(5), bsmod(3),
+    // acmod(3) and lfeon(1), continuing in the second payload byte.
+    let bits = u32::from_be_bytes([0, 0, payload[1], payload[2]]);
+    let acmod = ((bits >> 11) & 0x7) as u8;
+    let lfeon = bits & 0x400 != 0;
+    let channels = dac3_channels(acmod, lfeon)?;
+    Some((0, channels))
+}
+
+/// Full-bandwidth channels per AC-3 channel mode (Table 5.8) plus the optional LFE channel.
+fn dac3_channels(acmod: u8, lfeon: bool) -> Option<u32> {
+    let n = [2u32, 1, 2, 3, 3, 4, 4, 5].get(usize::from(acmod & 7))?.checked_add(u32::from(lfeon))?;
+    (n > 0).then_some(n)
+}
+
 /// What the file says about one audio track (`None`: the track has no sample description).
 fn audio_stream_info(t: &cfa4_isobmff::Track, bytes: &crate::Src) -> Option<AudioStreamInfo> {
     let entry = t.entries.first()?;
@@ -707,6 +765,17 @@ fn audio_stream_info(t: &cfa4_isobmff::Track, bytes: &crate::Src) -> Option<Audi
         ),
         CodecConfig::Pcm(p) => (p.sample_rate as u32, p.channels, Some(p.bits as u32)),
         CodecConfig::Opus(o) => (crate::audio::OPUS_RATE, (o.output_channels as u32).max(1), None),
+        CodecConfig::Ac3 { .. } => match ac3_stream_info(t, bytes) {
+            // A syncframe fallback names the sample rate; a descriptor alone does not, so keep
+            // the sample-entry rate, which the muxer must supply.
+            Some((rate, ch)) if rate > 0 => (rate, ch, None),
+            // A partial descriptor can still say the exact number of channels even without
+            // enough bytes for the sample-rate field.
+            Some((_, ch)) => (if ap.sample_rate > 0.0 { ap.sample_rate as u32 } else { t.timescale }, ch, None),
+            // Without a descriptor, a normal primary-frame fallback gives both fields.
+            None if ap.sample_rate > 0.0 => (ap.sample_rate as u32, ap.channels.max(1), None),
+            None => (t.timescale, ap.channels.max(1), None),
+        },
         // 3GPP TS 26.244 writes 2 channels into AMR sample entries; the codec is mono
         CodecConfig::Unknown { fourcc, raw } if fourcc.0 == *b"QDM2" => match cfa4_qdm2::Decoder::new(raw) {
             Ok(d) => (d.sample_rate, d.channels as u32, None),
@@ -931,19 +1000,10 @@ pub fn opener(name: &str, bytes: Arc<[u8]>) -> Option<Result<SharedSource, Media
 fn snap_to_frame_grid(file: &mut Mp4File, vtrack: Option<usize>) {
     let Some(t) = vtrack.and_then(|i| file.tracks.get_mut(i)) else { return };
     let Some(first) = t.samples.iter().map(|s| s.pts).min() else { return };
-    // The nominal duration: the median sample duration, averaged with the durations one unit from
-    // it. Those are the same duration rounded to the timescale (1501 and 1502 at 59.94 fps over
-    // 90 kHz): the median alone drifts half a unit a frame, enough to snap a short clip onto the
-    // wrong points.
-    let mut durs: Vec<u32> = t.samples.iter().map(|s| s.duration).collect();
-    durs.sort_unstable();
-    let Some(&median) = durs.get(durs.len() / 2) else { return };
-    let near: Vec<f64> = durs.iter().filter(|&&d| d.abs_diff(median) <= 1).map(|&d| f64::from(d)).collect();
-    let mean = near.iter().sum::<f64>() / near.len().max(1) as f64;
-    if mean <= 0.0 {
-        return;
-    }
-    let rate = FrameRate::from_f64(f64::from(t.timescale) / mean);
+    // The nominal duration: the mean of the samples near the median, with the rate snapped to its
+    // standard form when rounding moved it. Whole-millisecond timestamps turn 30 fps into 33/34 ms
+    // durations; the median alone picks either side, while the recovered mean keeps the whole grid.
+    let Some(rate) = nominal_rate(t.timescale, &t.samples) else { return };
     // one frame lasts `step_num / step_den` track units
     let (step_num, step_den) = (i128::from(t.timescale) * i128::from(rate.den), i128::from(rate.num));
     if step_num <= 0 || step_den <= 0 {

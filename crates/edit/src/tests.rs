@@ -1396,3 +1396,51 @@ fn orphan_transitions_are_dropped_and_valid_ones_kept() {
     let kept: Vec<u64> = track.transitions.iter().map(|t| t.id.0).collect();
     assert_eq!(kept, vec![1, 2, 3]);
 }
+
+#[test]
+fn a_slip_moves_a_stretched_graphic_by_what_was_asked() {
+    let mut fx = Fx::new();
+    let v1 = fx.v(0);
+    let g = fx.put(v1, 20, 10, 0);
+    fx.seq.find_item_mut(g).unwrap().1.item = ItemId(2);
+    let mut n = fx.next;
+    trim(&mut fx.seq, g, Edge::In, TrimMode::Regular, -f(12), &mut graphic_ctx(&mut n)).unwrap();
+    assert_eq!(fx.seq.find_item(g).unwrap().1.source_in, -f(12));
+    let d = slip(&mut fx.seq, g, f(1), &mut graphic_ctx(&mut n)).unwrap();
+    assert_eq!(d, f(1));
+    assert_eq!(fx.seq.find_item(g).unwrap().1.source_in, -f(11));
+}
+
+#[test]
+fn a_roll_extends_a_frame_held_graphic() {
+    let mut fx = Fx::new();
+    let v1 = fx.v(0);
+    let a = fx.put(v1, 0, 10, 10);
+    let g = fx.put(v1, 10, 10, 0);
+    {
+        let it = fx.seq.find_item_mut(g).unwrap().1;
+        it.item = ItemId(2);
+        it.source_in = -f(5);
+        it.frame_hold = Some(Tick::ZERO);
+    }
+    let mut n = fx.next;
+    let d = roll(&mut fx.seq, a, g, -f(3), &mut graphic_ctx(&mut n)).unwrap();
+    assert_eq!(d, -f(3));
+}
+
+#[test]
+fn a_slip_moves_a_frame_held_stretched_graphic_by_what_was_asked() {
+    let mut fx = Fx::new();
+    let v1 = fx.v(0);
+    let g = fx.put(v1, 20, 10, 0);
+    {
+        let it = fx.seq.find_item_mut(g).unwrap().1;
+        it.item = ItemId(2);
+        it.source_in = -f(12);
+        it.frame_hold = Some(Tick::ZERO);
+    }
+    let mut n = fx.next;
+    let d = slip(&mut fx.seq, g, f(1), &mut graphic_ctx(&mut n)).unwrap();
+    assert_eq!(d, f(1));
+    assert_eq!(fx.seq.find_item(g).unwrap().1.source_in, -f(11));
+}
