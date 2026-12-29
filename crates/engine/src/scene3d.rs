@@ -34,6 +34,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     ]
     .into_iter()
     .chain(crate::scene3d_core::commands())
+    .chain(crate::scene3d_validate::commands())
     .collect()
 }
 
@@ -142,6 +143,7 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
             active_camera: None,
             active_animation: None,
             overrides: Vec::new(),
+            humanoid: None,
             extra: Default::default(),
         });
         bump_scene(proj);
@@ -240,6 +242,9 @@ fn relink(s: &mut Session, p: &Value) -> Result<Value> {
                 a.summary = summary(&model);
                 // node numbers of the old file mean nothing in a different one
                 a.overrides.clear();
+                if let Some(h) = &mut a.humanoid {
+                    h.roles.clear();
+                }
                 a.active_camera = None;
                 a.active_animation = None;
             }

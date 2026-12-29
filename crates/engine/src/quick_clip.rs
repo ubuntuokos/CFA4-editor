@@ -13,6 +13,8 @@
 //! | `quickClip.suggestClips`, `quickClip.applySuggestion` | candidate stretches for a short video from the transcript, and keeping one of them (F3, [`crate::quick_clip_suggest`]) |
 //! | `quickClip.templateFromReference`, `quickClip.replaceShot` | a reference video's shots and beats as an editable skeleton, and the user's own picture in a shot (F3, [`crate::quick_clip_template`]) |
 //! | `quickClip.dub` | the quick clip's speech spoken again by a narration voice, sentence by sentence, optionally translated (F4, [`crate::quick_clip_dub`]) |
+//! | `quickClip.reveal`, `quickClip.sticker` | text reveals started on the beat, and text stickers on a rounded badge (F2, [`crate::quick_clip_reveal`]) |
+//! | `quickClip.variants` | one sequence per row of a variant table (hook, call to action, narrator, language, aspect), each queued for export (F5, [`crate::quick_clip_variants`]) |
 //!
 //! There is no own file format: the quick clip is an ordinary sequence of the `.fcproj`, and the
 //! only thing stored is a marker in that sequence's item metadata ([`QUICK_CLIP_KEY`]). At most one
@@ -244,6 +246,9 @@ pub fn state_json(s: &Session) -> Value {
         "dub": crate::quick_clip_dub::dub_json(s, seq),
         "dubLanguages": crate::quick_clip_dub::translation_targets(s),
         "dubOriginal": crate::quick_clip_dub::ORIGINAL,
+        "variants": crate::quick_clip_variants::variants_json(s, seq),
+        "reveals": crate::quick_clip_reveal::REVEALS.iter().map(|(k, _)| *k).collect::<Vec<_>>(),
+        "stickerStyles": crate::quick_clip_reveal::STICKER_STYLES,
         "active": s.state.active_sequence == Some(seq),
         "steps": steps,
         "aspects": QUICK_ASPECTS,
@@ -300,5 +305,7 @@ pub fn commands() -> Vec<CommandSpec> {
     .chain(crate::quick_clip_suggest::commands())
     .chain(crate::quick_clip_template::commands())
     .chain(crate::quick_clip_dub::commands())
+    .chain(crate::quick_clip_variants::commands())
+    .chain(crate::quick_clip_reveal::commands())
     .collect()
 }

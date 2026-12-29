@@ -121,6 +121,7 @@
 	Continuous Bezier	Bezier liên tục
 	Copy Paste Includes Sequence Markers	Sao chép và dán kèm điểm đánh dấu của chuỗi
 	Create Captions from Transcript…	Tạo phụ đề từ bản ghi lời…
+	Create Captions from Narration	Tạo phụ đề từ lời thuyết minh
 	Create Multi-Camera Source Sequence…	Tạo chuỗi nguồn đa camera…
 	Create Proxies…	Tạo proxy…
 	Crossfade	Chuyển âm chéo
@@ -838,6 +839,7 @@
 	Pinned Edges	Cạnh được ghim
 	Point Text	Văn bản điểm
 	Polygon Sides	Số cạnh đa giác
+	Trim Path	Cắt đường dẫn
 	Postroll	Phần sau
 	Preroll	Phần trước
 	Responsive Design - Position	Thiết kế đáp ứng - Vị trí
@@ -1014,6 +1016,8 @@
 	Color Management · {n} item	Quản lý màu · {n} mục
 	Color Management · {n} items	Quản lý màu · {n} mục
 	Media colour space (from file metadata): {detected}	Không gian màu của phương tiện (từ siêu dữ liệu tệp): {detected}
+	Camera metadata ({source}) suggests: {space}	Siêu dữ liệu máy quay ({source}) đề xuất: {space}
+	Use suggested colour space	Dùng không gian màu được đề xuất
 	Override media colour space:	Ghi đè không gian màu của phương tiện:
 	Decode Auro-3D height channels	Giải mã kênh độ cao Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Tắt: tệp phát các kênh của chính nó, như khi không có bộ giải mã Auro-3D.
@@ -1262,6 +1266,7 @@
 	Show Event Indicator	Hiện chỉ báo sự kiện
 	Show Home	Hiện màn hình chính
 	Show Mask Tracker Preview	Hiện bản xem trước theo dõi mặt nạ
+	Desktop notifications for long work and decisions	Thông báo trên màn hình nền cho tác vụ dài và quyết định
 	Show Open Dialog	Hiện hộp thoại Mở
 	Show Project Load Error Dialog	Hiện hộp thoại lỗi tải dự án
 	Show Rich Tool Tips	Hiện chú giải công cụ chi tiết
@@ -1603,6 +1608,7 @@
 	Apply Default Video Transition	Áp dụng chuyển cảnh video mặc định
 	Apply a cut at each detected cut point	Cắt tại mỗi điểm cắt phát hiện được
 	At Unnumbered Markers	Tại điểm đánh dấu không đánh số
+	At Beat Markers	Tại điểm đánh dấu nhịp
 	Audio Only	Chỉ âm thanh
 	Audio Previews:	Xem trước âm thanh:
 	Audio analysis:	Phân tích âm thanh:
@@ -4349,6 +4355,8 @@ export.summary	Low	thấp
 	No preview	Không có bản xem trước
 	Placing…	Đang đặt…
 	Placed {n} pages on the timeline.	Đã đặt {n} trang lên dòng thời gian.
+	Select Entire Credits	Chọn toàn bộ danh đề
+	Showing the credits selected on the timeline.	Đang hiển thị danh đề đã chọn trên dòng thời gian.
 	Credits Page Picture	Hình trang danh đề
 	Preview Credits	Xem trước danh đề
 	Credits Styles	Kiểu danh đề
@@ -4830,6 +4838,7 @@ export.summary	Low	thấp
 	Filter messages	Lọc thông điệp
 	Idle	Chờ
 	Kernel dropped: {count}	Nhân bỏ: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Phản hồi gửi đi: {sent} đã gửi, {dropped} bị bỏ, {offline} không có thiết bị, {errors} lỗi, {unsupported} không hỗ trợ
 	Learn Assignments…	Học gán phím…
 	Load profile	Tải hồ sơ
 	MIDI Monitor…	Màn hình MIDI…
@@ -5296,6 +5305,8 @@ export.summary	Low	thấp
 	Chapter menu	Menu chương
 	DVD subtitles	Phụ đề DVD
 	Subtitle language (en)	Ngôn ngữ phụ đề (en)
+	Blu-ray subtitles	Phụ đề Blu-ray
+	Subtitle language (eng)	Ngôn ngữ phụ đề (eng)
 	System	Hệ thống
 	Locations	Vị trí
 	External Programs	Chương trình bên ngoài
@@ -6508,6 +6519,7 @@ export.summary	Low	thấp
 	Object	Đối tượng
 	Pause	Tạm dừng
 	Resume	Tiếp tục
+	This job cannot be paused.	Không thể tạm dừng tác vụ này.
 	Skill	Kỹ năng
 	Step	Bước
 	Apply this edit plan?	Áp dụng kế hoạch dựng này?
@@ -6642,6 +6654,427 @@ export.summary	Low	thấp
 	TRANSCRIPT	BẢN GHI
 	GENERATING	ĐANG TẠO
 	ERROR	LỖI
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset cung cấp vùng hình ảnh đã lưu và vùng hoạt động của tệp rãnh hình ảnh cùng đúng một phần tử MCASubDescriptors (RDD 52, mục 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Biến thể
+	Hook	Móc câu
+	Call to action	Kêu gọi hành động
+	Narrator	Người dẫn
+	Add Variant	Thêm biến thể
+	Remove Variant	Xóa biến thể
+	Queue for export	Đưa vào hàng đợi xuất
+	Make Variants	Tạo biến thể
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Mỗi hàng thành một chuỗi riêng từ clip này: phương tiện dùng chung, chỉ phần khác là mới
+	The quick clip's sound	Âm thanh của clip nhanh
+	Same aspect	Cùng tỉ lệ khung hình
+	Making variants…	Đang tạo biến thể…
+	{count} variants made	Đã tạo {count} biến thể
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Hãy điền ít nhất một hàng: móc câu, kêu gọi hành động, người dẫn, ngôn ngữ hoặc tỉ lệ khung hình
+	Quick Clip Variants	Biến thể clip nhanh
+	UI Font Size	Cỡ chữ giao diện
+	Not recommended on this machine.	Không khuyến nghị trên máy này.
+	Preparation needed.	Cần chuẩn bị.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Mô-đun VRAMShare đã được nạp nhưng việc sao chép giữa các card chưa được kiểm chứng: hãy chạy bài kiểm tra sao chép trong hướng dẫn.
+	Cannot be determined: some data cannot be read.	Không thể xác định: một số dữ liệu không đọc được.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Hai card nằm trên hai bộ xử lý khác nhau nên sao chép trực tiếp có thể chậm hơn đi qua bộ nhớ hệ thống. Tắt máy rồi chuyển cả hai card sang các khe của cùng một bộ xử lý.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Cả hai card đều nằm sau chipset, nơi bản sao có thể bị mất mà không báo lỗi. Hãy cắm ít nhất một card vào khe nối trực tiếp với bộ xử lý.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Cửa sổ bộ nhớ (BAR1) nhỏ nên chỉ chia sẻ được bộ đệm nhỏ. Bật Above 4G Decoding và Resizable BAR trong BIOS, hoặc xem hướng dẫn.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot đang bật nên mô-đun tự biên dịch chỉ nạp được khi bạn ký bằng khóa của mình.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU đang dịch địa chỉ: hướng dẫn yêu cầu tùy chọn nhân iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Nhánh trình điều khiển NVIDIA này không được hỗ trợ (hỗ trợ: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Mô-đun VRAMShare chưa được nạp.
+	Processor of each card	Bộ xử lý của từng card
+	Slot wiring	Cách nối khe cắm
+	Memory window (BAR1)	Cửa sổ bộ nhớ (BAR1)
+	NVIDIA driver version	Phiên bản trình điều khiển NVIDIA
+	VRAMShare module	Mô-đun VRAMShare
+	Not readable: {items}	Không đọc được: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Bạn không cần làm gì: dữ liệu đi giữa các card qua bộ nhớ hệ thống.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Chưa có tính năng nào của CFA4 dùng VRAMShare. Cài đặt chỉ giúp ích cho chương trình riêng của bạn (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Nếu card của bạn hỗ trợ CUDA P2P (kiểm tra bằng nvidia-smi topo -p2p r), hãy dùng nó thay cho VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Cảnh báo: VRAMShare đang thử nghiệm. Nó thay một mô-đun nhân của NVIDIA bằng bản biên dịch lại. Phiên đồ họa dừng trong lúc thay, lỗi trình điều khiển hoặc nhân có thể làm treo máy và mất dữ liệu, và không đảm bảo hỗ trợ cặp card của bạn.
+	Setup guide of the VRAMShare project ({version})	Hướng dẫn cài đặt của dự án VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Chia sẻ bộ nhớ giữa các card đồ họa (VRAMShare)
+	Apply Anyway	Vẫn áp dụng
+	Correct clock drift (changes clip speed)	Sửa độ trôi đồng hồ (thay đổi tốc độ clip)
+	{name}: offset {seconds} s, reliable match	{name}: độ lệch {seconds} giây, khớp đáng tin cậy
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: độ lệch {seconds} giây, khớp không đáng tin cậy. Hãy kiểm tra, hoặc dùng điểm đánh dấu hay điểm In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
+	Analyzing audio…	Đang phân tích âm thanh…
+	unknown	không rõ
+	Free memory {free}, reserved {reserved}	Bộ nhớ trống {free}, đã giữ chỗ {reserved}
+	Processors reserved {reserved} of {budget}	Bộ xử lý đã giữ chỗ {reserved} trên {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM trống {free}, đã giữ chỗ {reserved}
+	Waiting for your decision	Đang chờ bạn quyết định
+	External request: {who}	Yêu cầu bên ngoài: {who}
+	Insert the selected words at the playhead	Chèn các từ đã chọn tại đầu phát
+	Overwrite with the selected words at the playhead	Ghi đè bằng các từ đã chọn tại đầu phát
+	Show Source Transcript (Shift+Z)	Hiện bản chép lời của nguồn (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Clip con được chèn nguyên vẹn. Hãy mở clip gốc để chọn từ.
+	Transcribe clip	Chép lời clip
+	Open a clip in the Source monitor to see its transcript.	Mở một clip trong màn hình nguồn để xem bản chép lời.
+	Copy Keyframes	Sao chép khung hình chính
+	Paste Keyframes	Dán khung hình chính
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Đã nhập: {imported}, bỏ qua: {skipped} (đã có), từ chối: {failed}
+	Changed by hand	Đã sửa bằng tay
+	Back to Template Value	Trở về giá trị của mẫu
+	Changed by hand: {count}	Đã sửa bằng tay: {count}
+	Update From Template	Cập nhật từ mẫu
+	Hand-changed values kept: {count}	Giá trị sửa bằng tay được giữ lại: {count}
+	Reset to Template Value	Đặt lại về giá trị của mẫu
+	Apply New Version	Áp dụng phiên bản mới
+	Track Plane	Theo dõi mặt phẳng
+	Track plane backward and apply	Theo dõi mặt phẳng lùi và áp dụng
+	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
+	Tracking {done}/{total}	Đang theo dõi {done}/{total}
+	Plane applied	Đã áp dụng mặt phẳng
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Nhân hệ thống phát hiện
+	Kernel driver	Trình điều khiển nhân
+	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
+	External source: {summary}	Nguồn ngoài: {summary}
+	{provider}, revision {revision}, {file}	{provider}, phiên bản {revision}, {file}
+	{provider}, revision {revision}	{provider}, phiên bản {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Từng từ
+	Pop	Bật lên
+	No reveal	Không hiệu ứng hiện
+	Yellow badge	Nhãn vàng
+	White bubble	Bong bóng trắng
+	Outlined text	Chữ viền
+	In the center	Ở giữa
+	Near the top	Gần phía trên
+	Near the bottom	Gần phía dưới
+	Reveals and Stickers	Hiệu ứng hiện và nhãn dán
+	Start on the beat	Bắt đầu theo nhịp
+	Reveal Texts	Hiện chữ
+	Sticker text, e.g. NEW!	Chữ trên nhãn dán, vd. MỚI!
+	Add Sticker	Thêm nhãn dán
+	{count} texts revealed	Đã hiện {count} chữ
+	Quick Clip Reveal	Hiệu ứng hiện của clip nhanh
+	Quick Clip Sticker	Nhãn dán của clip nhanh
+	Render previews automatically when idle	Tự động kết xuất bản xem trước khi rảnh
+	Idle time before automatic rendering	Thời gian rảnh trước khi tự động kết xuất
+	Disk limit for automatic previews	Giới hạn đĩa cho bản xem trước tự động
+	live data	dữ liệu trực tiếp
+	Data Source…	Nguồn dữ liệu…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Điền thuộc tính của cue đồ họa đã chọn từ tệp CSV hoặc JSON
+	Data row	Hàng dữ liệu
+	Data files (*.csv *.json)	Tệp dữ liệu (*.csv *.json)
+	Data Source	Nguồn dữ liệu
+	A change of the file also changes the picture on air	Thay đổi tệp cũng thay đổi hình đang phát sóng
+	Data file	Tệp dữ liệu
+	Only a graphic made from a template can take data.	Chỉ đồ họa tạo từ mẫu mới nhận được dữ liệu.
+	Bind Graphic Data	Gắn dữ liệu cho đồ họa
+	Read Graphic Data	Đọc dữ liệu đồ họa
+	Review Notes	Ghi chú duyệt
+	Add Review Note	Thêm ghi chú duyệt
+	List Review Notes	Liệt kê ghi chú duyệt
+	Remove Review Note	Xóa ghi chú duyệt
+	Write a note for this range…	Viết ghi chú cho đoạn này…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Chưa có ghi chú duyệt. Ghi chú gắn với đoạn từ điểm vào đến điểm ra, hoặc với khung hình tại đầu phát.
+	Review notes are not saved with the project.	Ghi chú duyệt không được lưu cùng dự án.
+	{note} (changed since the note was made)	{note} (đã thay đổi kể từ khi tạo ghi chú)
+	A file name cannot be used. Rename the file and try again.	Không thể dùng tên tệp. Hãy đổi tên tệp rồi thử lại.
+	A file or folder was not accepted. See the details.	Một tệp hoặc thư mục không được chấp nhận. Xem chi tiết.
+	A limit was exceeded or something required is missing. See the details.	Đã vượt quá giới hạn hoặc thiếu thứ cần thiết. Xem chi tiết.
+	A source file changed during the run. Nothing was written.	Một tệp nguồn đã thay đổi trong lúc chạy. Chưa ghi gì cả.
+	Add at least one input file.	Hãy thêm ít nhất một tệp đầu vào.
+	Audio peaks	Đỉnh âm thanh
+	Black level limit	Giới hạn mức đen
+	CFA4's own FFmpeg	FFmpeg riêng của CFA4
+	Canceled	Đã hủy
+	Check Installation	Kiểm tra cài đặt
+	Check the content	Kiểm tra nội dung
+	Choose a work folder.	Hãy chọn một thư mục làm việc.
+	Choose an output file name.	Hãy chọn tên tệp đầu ra.
+	Contact sheet file name	Tệp bảng thu nhỏ
+	Cut sensitivity	Độ nhạy khi cắt
+	Cut tolerance (s)	Dung sai khi cắt (giây)
+	Deep analysis	Phép đo bổ sung
+	Delivery Check	Kiểm tra bàn giao
+	Detect Black Borders	Phát hiện viền đen
+	EDL file name	Tệp EDL
+	Elapsed	Đã trôi qua
+	Export ProRes	Xuất sang ProRes
+	FFmpeg license	Giấy phép FFmpeg
+	FFmpeg or ffprobe was not found.	Không tìm thấy FFmpeg hoặc ffprobe.
+	FFmpeg version	Phiên bản FFmpeg
+	Find Scenes	Phát hiện cảnh
+	Find beats	Phát hiện nhịp
+	Follow the center of motion	Bám theo chuyển động
+	Frame-accurate cut	Cắt chính xác từng khung hình
+	Highlight ratio	Tỷ lệ đoạn nổi bật
+	Ink-saving colors	Màu tiết kiệm mực
+	Input files:	Tệp đầu vào:
+	Job Monitor	Trình theo dõi tác vụ
+	Keep the edit list	Giữ danh sách dựng
+	Largest file (MB)	Kích thước lớn nhất (MB)
+	List only	Chỉ liệt kê
+	Longest duration (s)	Thời lượng dài nhất (giây)
+	Longest scene (s)	Cảnh dài nhất (giây)
+	Loudness range (LU)	Dải độ lớn âm thanh (LU)
+	Margin (s)	Biên (giây)
+	Measure only	Chỉ đo
+	Media Operations	Thao tác phương tiện
+	Media inspection tool (ffprobe)	Công cụ kiểm tra phương tiện (ffprobe)
+	Minimum confidence	Độ tin cậy tối thiểu
+	Most cuts	Số lần cắt tối đa
+	Normalize Loudness	Hiệu chỉnh độ lớn âm thanh
+	Operation	Thao tác
+	Operation:	Thao tác:
+	Output file name:	Tên tệp đầu ra:
+	Platform	Nền tảng
+	Probe	Thông tin phương tiện
+	Python version	Phiên bản Python
+	Quarterly review of the skill version	Xem xét hằng quý phiên bản công cụ phương tiện
+	Rank by	Xếp theo
+	Refused	Bị từ chối
+	Round to (pixels)	Làm tròn đến (điểm ảnh)
+	Run	Chạy
+	Sample rate (Hz)	Tần số lấy mẫu (Hz)
+	Sampled	Đã lấy mẫu
+	Samples	Mẫu
+	Seconds to examine	Số giây cần quét
+	Segments (START-END, …)	Đoạn (BẮT ĐẦU-KẾT THÚC, …)
+	Sheet width (pixels)	Chiều rộng (px)
+	Shortest piece to keep (s)	Đoạn ngắn nhất được giữ lại (giây)
+	Shortest scene (s)	Cảnh ngắn nhất (giây)
+	Shortest silence (s)	Khoảng lặng ngắn nhất (giây)
+	Shots	Cú máy
+	Silence threshold (dB)	Ngưỡng im lặng (dB)
+	Skill folder	Thư mục công cụ phương tiện
+	Skill scripts	Tập lệnh công cụ phương tiện
+	Skill version	Phiên bản công cụ phương tiện
+	Skip the loudness check	Bỏ qua kiểm tra độ lớn âm thanh
+	Speech	Giọng nói
+	Speech aware	Nhận biết giọng nói
+	Target duration (s)	Độ dài mục tiêu (giây)
+	Target loudness (LUFS)	Độ lớn mục tiêu (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Không đọc được phản hồi của công cụ, hoặc thiếu tệp đầu ra.
+	The installation has a problem.	Cài đặt có vấn đề.
+	The installation is ready.	Cài đặt đã sẵn sàng.
+	The list of operations is not available yet.	Danh sách thao tác chưa khả dụng.
+	The operation did not complete.	Thao tác chưa hoàn tất.
+	The operation failed. The source files are unchanged.	Thao tác không thành công. Các tệp nguồn không thay đổi.
+	The operation took too long and was stopped.	Thao tác mất quá nhiều thời gian và đã bị dừng.
+	The operation used too much memory and was stopped.	Thao tác dùng quá nhiều bộ nhớ và đã bị dừng.
+	The operation was canceled. No output file was written.	Thao tác đã bị hủy. Chưa ghi tệp đầu ra nào.
+	The operation “{op}” has no setting “{key}”.	Thao tác “{op}” không có cài đặt “{key}”.
+	The operation “{op}” is not available.	Thao tác “{op}” không khả dụng.
+	The request could not be read.	Không đọc được yêu cầu.
+	The result did not pass the check. See the details.	Kết quả không qua được bước kiểm tra. Xem chi tiết.
+	The setting “{key}” of “{op}” has an invalid value.	Cài đặt “{key}” của “{op}” có giá trị không hợp lệ.
+	Tiles (columns x rows)	Ô (cột x hàng)
+	Time map file name	Tệp bản đồ thời gian
+	True peak limit (dBTP)	Giới hạn đỉnh thực (dBTP)
+	Variable frame rate guard	Bảo vệ tốc độ khung hình thay đổi
+	Waiting	Đang chờ
+	Work folder:	Thư mục làm việc:
+	“{value}” is not a valid number for “{name}”.	“{value}” không phải là số hợp lệ cho “{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: giữ yên nút để kéo mà không cần giữ
+	Click Lock: click to drop, Esc to cancel	Click Lock: bấm để thả, Esc để hủy
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Tham chiếu cảnh quay…
+	Shot Reference	Tham chiếu cảnh quay
+	Shot UUID (empty removes the reference):	UUID cảnh quay (để trống để xóa tham chiếu):
+	Touch screen: detected	Màn hình cảm ứng: đã phát hiện
+	Touch screen: not detected	Màn hình cảm ứng: không phát hiện
+	Touchpad gestures: detected	Cử chỉ bàn di chuột: đã phát hiện
+	Touchpad gestures: not detected	Cử chỉ bàn di chuột: không phát hiện
+	Analyze the motion of this clip now; click again to stop	Phân tích chuyển động của clip này ngay; nhấp lần nữa để dừng
+	Analyzing {done}/{total}	Đang phân tích {done}/{total}
+	Analysis stopped	Đã dừng phân tích
+	Cached analyses: {files} ({size})	Phân tích đã lưu đệm: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: chỉ theo dõi độ dịch của hình ảnh. Nhanh nhất, ít lỗi hình nhất.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: cũng sửa độ nghiêng và độ trôi của zoom.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: sửa chuyển động xoay của toàn bộ máy quay. Phù hợp với hầu hết cảnh quay cầm tay.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: uốn cong hình ảnh để loại bỏ cả rung do thị sai. Chậm nhất; cần cảnh quay dài, theo dõi được.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Đạt
+	Warns	Cảnh báo
+	Profile…	Hồ sơ…
+	Look at, copy or change the limits of this profile	Xem, sao chép hoặc thay đổi các giới hạn của hồ sơ này
+	Quality Check Profile	Hồ sơ kiểm tra chất lượng
+	Mandatory	Bắt buộc
+	Optional	Tùy chọn
+	Ignore	Bỏ qua
+	Forbid	Cấm
+	Require	Yêu cầu
+	Warn	Cảnh báo
+	Name (id)	Tên (id)
+	Human review	Người xem xét
+	Containers allowed	Vùng chứa được phép
+	Video codecs	Codec video
+	Bit depth	Độ sâu bit
+	Chroma subsampling	Lấy mẫu con màu (chroma)
+	Alpha channel	Kênh alpha
+	Audio codecs	Codec âm thanh
+	True peak at most (dBTP)	Đỉnh thực tối đa (dBTP)
+	Programme loudness (LUFS)	Độ lớn chương trình (LUFS)
+	A file with decode errors always fails.	Tệp có lỗi giải mã luôn không đạt.
+	Frame count may differ by	Số khung hình có thể chênh lệch tối đa
+	Duration may differ by (ms)	Thời lượng có thể chênh lệch tối đa (ms)
+	Audio and picture end apart by (ms)	Phần cuối của âm thanh và hình ảnh có thể chênh lệch tối đa (ms)
+	Streams the plan does not expect	Luồng mà kế hoạch không mong đợi
+	Discard Changes	Bỏ thay đổi
+	Saved.	Đã lưu.
+	Web delivery	Giao qua web
+	Broadcast (EBU R 128)	Phát sóng (EBU R 128)
+	Archive: FFV1 in Matroska	Lưu trữ: FFV1 trong Matroska
+	Archive: ProRes in QuickTime	Lưu trữ: ProRes trong QuickTime
+	Mezzanine	Trung gian (mezzanine)
+	Blank (basic checks only)	Trống (chỉ kiểm tra cơ bản)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Tệp để phát trực tuyến và tải xuống: độ lớn, đỉnh, hình ảnh và giải mã sạch.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Giao để phát sóng theo EBU R 128: -23 LUFS, đỉnh thực, độ dài chính xác từng khung hình.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Lưu trữ không mất dữ liệu: FFV1 trong Matroska, ít nhất 10 bit, âm thanh PCM ít nhất 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Lưu trữ hoặc bản gốc: ProRes 422 HQ hoặc 4444 trong QuickTime, âm thanh PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Bản làm việc giữa các bước: ProRes hoặc DNxHR, âm thanh PCM, người xem xét là tùy chọn.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Chỉ mở, giải mã và đếm khung hình: điểm khởi đầu cho các giới hạn của riêng bạn.
+	from	từ
+	to	đến
+	Built-in	Có sẵn
+	Requirement	Yêu cầu
+	Passes from	Đạt từ
+	Passes to	Đạt đến
+	Warns outside	Cảnh báo ngoài
+	Container and video	Vùng chứa và video
+	Checks	Kiểm tra
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Đây là hồ sơ có sẵn. Hãy đặt tên riêng và lưu lại: bạn có thể tự do sửa bản sao.
+	Your own profile. Saving it raises its version.	Hồ sơ của riêng bạn. Lưu sẽ tăng phiên bản của nó.
+	Save as My Profile	Lưu thành hồ sơ của tôi
+	Needed	Bắt buộc điền
+	Not a valid value	Giá trị không hợp lệ
+	Needed when a warning band is set	Bắt buộc khi đã đặt dải cảnh báo
+	Needed when a warning list is set	Bắt buộc khi đã đặt danh sách cảnh báo
+	Some values are not valid; they are marked next to the field.	Một số giá trị không hợp lệ; chúng được đánh dấu cạnh trường.
+	Unknown	Không rõ
+	LUT Information	Thông tin LUT
+	Input Color Space	Không gian màu đầu vào
+	Output Color Space	Không gian màu đầu ra
+	LUT Type	Loại LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT yêu cầu {lut}, nhưng tín hiệu của clip là {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Chuyển đổi log hai lần: clip đã được giải mã từ {space}.
+	Halation	Quầng sáng
+	Dither 8-bit output	Dithering đầu ra 8 bit
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Giảm dải màu trên chuyển sắc mượt; không ảnh hưởng đến đầu ra 10 bit và HDR
+	Monitor Assist	Trợ giúp màn hình
+	Monitoring LUT	LUT giám sát
+	False Color	Màu giả
+	Zebra Stripes	Sọc ngựa vằn
+	Gamut and Clipping Warning	Cảnh báo gam màu và cắt ngưỡng
+	Assist Levels…	Mức trợ giúp…
+	SDR levels (IRE)	Mức SDR (IRE)
+	HDR levels (cd/m²)	Mức HDR (cd/m²)
+	False color level {n}	Mức màu giả {n}
+	Zebra low	Sọc vằn dưới
+	Zebra high	Sọc vằn trên
+	The levels must ascend.	Các mức phải tăng dần.
+	The monitoring LUT is no longer in the project.	LUT giám sát không còn trong dự án.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Một composition Interop được mã hóa có phụ đề không mã hóa, vì phụ đề Interop không thể mã hóa (ISDCF Doc 14)
+	Note on Picture	Ghi chú trên hình
+	Click or drag on the Program monitor	Nhấp hoặc kéo trên màn hình chương trình
+	Write a note for this spot…	Viết ghi chú cho vị trí này…
+	Save Grade as LUT…	Lưu chỉnh màu thành LUT…
+	Identity HaldCLUT…	HaldCLUT trung tính…
+	Import CDL…	Nhập CDL…
+	Export CDL…	Xuất CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Lưu hiệu ứng màu của clip thành LUT .cube hoặc .clf
+	LUT size	Kích thước LUT
+	not a per-pixel color effect	không phải hiệu ứng màu theo từng điểm ảnh
+	masked effect	hiệu ứng có mặt nạ
+	keyframed: current frame value used	có khung hình khóa: dùng giá trị của khung hiện tại
+	HSL Denoise	Khử nhiễu HSL
+	HSL Blur	Làm mờ HSL
+	HSL Show Mask	Hiện mặt nạ HSL
+	{path}: grade saved as LUT	{path}: đã lưu chỉnh màu thành LUT
+	Not in the LUT: {effect} ({reason})	Không có trong LUT: {effect} ({reason})
+	ASC CDL correction	Hiệu chỉnh ASC CDL
+	LUT Library	Thư viện LUT
+	User LUT folder	Thư mục LUT người dùng
+	Validate…	Kiểm tra hợp lệ…
+	3D Asset Check	Kiểm tra tài nguyên 3D
+	Skeleton:	Bộ xương:
+	Check results:	Kết quả kiểm tra:
+	Save Report…	Lưu báo cáo…
+	Not verifiable	Không thể xác minh
+	Check error	Lỗi kiểm tra
+	The report was saved.	Đã lưu báo cáo.
+	Bank {bank} of {banks}	Ngân hàng {bank} / {banks}
+	This codec cannot go into the chosen container.	Bộ mã hóa này không thể đưa vào vùng chứa đã chọn.
+	This container is not supported for copying.	Vùng chứa này không được hỗ trợ để sao chép.
+	This cut point cannot be copied without re-encoding.	Điểm cắt này không thể sao chép mà không mã hóa lại.
+	The settings do not match the source.	Các thiết lập không khớp với nguồn.
+	The source has invalid timestamps.	Nguồn có dấu thời gian không hợp lệ.
+	This stream format cannot be copied unchanged.	Định dạng luồng này không thể sao chép nguyên trạng.
+	A bit-exact copy would need a change to the stream data.	Bản sao giống hệt từng bit sẽ cần thay đổi dữ liệu luồng.
+	This change is not allowed in this copy mode.	Thay đổi này không được phép ở chế độ sao chép này.
+	The bit-exact copy failed its check.	Bản sao giống hệt từng bit không vượt qua bước kiểm tra.
+	The compatible copy failed its check.	Bản sao tương thích không vượt qua bước kiểm tra.
+	The source file changed during the copy.	Tệp nguồn đã thay đổi trong lúc sao chép.
+	Reading or writing the file failed.	Đọc hoặc ghi tệp không thành công.
+	Copy cancelled.	Đã hủy sao chép.
+	The output file could not be written safely.	Không thể ghi tệp đầu ra một cách an toàn.
+	HFR Timecode	Mã thời gian HFR
+	HFR Timecode…	Mã thời gian HFR…
+	Frame count:	Số khung hình:
+	Codeword:	Từ mã:
+	TLX Inspector	Trình kiểm tra TLX
+	TLX Inspector…	Trình kiểm tra TLX…
+	Inspect	Kiểm tra
+	Items:	Mục:
+	Profiles:	Hồ sơ:
+	MCA / MGA Labels	MCA / MGA Nhãn
+	MCA / MGA Labels…	MCA / MGA Nhãn…
+	Labels:	Nhãn:
+	ST 2046-1 Safe Areas	ST 2046-1 Vùng an toàn
+	Safe Area Preset:	Cài đặt sẵn vùng an toàn:
+	3-D Camera	Camera 3D
+	Field of View	Trường nhìn
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Camera 3D: bám theo đường đi 3D thực của camera, nên cảnh có chiều sâu và camera di chuyển vẫn tự nhiên. Cần camera thực sự di chuyển; nếu không sẽ dùng Subspace Warp.
+	List Cameras	Liệt kê máy ảnh
+	Get Camera	Lấy máy ảnh
+	Set Camera	Đặt máy ảnh
+	Delete Camera	Xóa máy ảnh
+	Stopped with the engine	Đã dừng cùng bộ máy
+	No finished tasks yet.	Chưa có tác vụ nào kết thúc.
+	{n} unreadable records left out	Đã bỏ qua {n} bản ghi không đọc được
+	Low priority	Ưu tiên thấp
+	High priority	Ưu tiên cao
+	Move earlier in the queue	Chuyển lên trước trong hàng đợi
+	Move later in the queue	Chuyển ra sau trong hàng đợi
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Hãy vẽ ở đây bằng bút để thử.
+	Copy the report	Sao chép báo cáo
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Thiết lập thủ công. CFA4 không chạy bất kỳ lệnh nào trong số này.
+	Install preview (not run)	Xem trước cài đặt (không chạy)
+	Undo preview (not run)	Xem trước hoàn tác (không chạy)
+	Humanoid profile	Hồ sơ dạng người
+	Profile:	Hồ sơ:
+	Technical animation check, not a medical or biomechanical assessment.	Đây là kiểm tra kỹ thuật hoạt ảnh, không phải đánh giá y khoa hay cơ sinh học.
+	Facing:	Hướng mặt:
+	Left/right length difference (%):	Chênh lệch chiều dài trái/phải (%):
+	Ignored bend (degrees):	Độ gập được bỏ qua (độ):
+	Bone roles:	Vai trò xương:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Tỷ lệ khung hình được bảo vệ
+	Paint	Vẽ
+	Add Paint Stroke	Thêm nét cọ
+	Remove Paint Stroke	Xóa nét cọ
+	Change Paint Stroke	Thay đổi nét cọ
+	Clear Paint Strokes	Xóa tất cả nét cọ
+	List Paint Strokes	Liệt kê nét cọ
+	Camera controls…	Điều khiển máy quay…
+	Camera controls	Điều khiển máy quay
+	Reset to Defaults	Đặt lại về mặc định
+	Restore when the camera is reconnected	Khôi phục khi máy quay được kết nối lại
+	This camera has no controls.	Máy quay này không có điều khiển nào.
+	No camera found.	Không tìm thấy máy quay.
+	Remove the camera profile {name}?	Xóa cấu hình máy quay {name}?
+	Some values were not applied:	Một số giá trị chưa được áp dụng:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Các máy quay và card ghi hình mà hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không ghi gì ở đây.
 	Use for AI tasks	Dùng cho tác vụ AI
 	This card drives the display, so a large AI task can make it stutter.	Card này đang điều khiển màn hình nên một tác vụ AI lớn có thể làm hình bị giật.
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 không xác định được card này có điều khiển màn hình hay không nên coi như có.

@@ -16,7 +16,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPainter, QPaintEvent
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
+from ..design import content_panels as CP
 from ..i18n import tr
+from ..design import scale
 
 MAX_FRAMES = 128
 MAX_BINS = 1025
@@ -47,7 +49,7 @@ class SpectrogramView(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("spectrogram.view")
-        self.setMinimumSize(160, 80)
+        self.setMinimumSize(scale.px(160), scale.px(80))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.frames: list[list[float]] = []
 
@@ -57,9 +59,9 @@ class SpectrogramView(QWidget):
 
     def paintEvent(self, _event: QPaintEvent) -> None:  # noqa: N802 - Qt API
         painter = QPainter(self)
-        painter.fillRect(self.rect(), QColor(12, 14, 18))
+        painter.fillRect(self.rect(), QColor(*CP.SPECTROGRAM_BG))
         if not self.frames:
-            painter.setPen(QColor(180, 180, 180))
+            painter.setPen(QColor(*CP.SPECTROGRAM_TEXT))
             painter.drawText(self.rect(), int(Qt.AlignmentFlag.AlignCenter), tr("No audio to show"))
             return
         cols = len(self.frames)
@@ -86,7 +88,7 @@ class SpectrogramPanel(QWidget):
         self.setObjectName("panel.Spectrogram")
         self.engine = engine
         root = QVBoxLayout(self)
-        root.setContentsMargins(6, 6, 6, 6)
+        root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         bar = QHBoxLayout()
         self.refresh_button = QPushButton(tr("Refresh"), self)
         self.refresh_button.setObjectName("spectrogram.refresh")

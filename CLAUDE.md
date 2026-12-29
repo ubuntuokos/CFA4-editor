@@ -8,12 +8,12 @@ The binding rules are in [`AGENTS.md`](AGENTS.md) (the core, loaded above) and i
 notes) is in [`docs/development/reference-machine.md`](docs/development/reference-machine.md). The inherited engineering context below does not
 override them (pure-Rust-only frontends, upstream release processes, macOS/Windows/WASM targets). The editor GUI is the
 Qt 6 / PySide6 frontend in `python/cfa4_qt/` ([`docs/qt-gui.md`](docs/qt-gui.md)); all new UI work goes there. The egui
-frontend (`crates/ui-egui`) stays only until the Qt6 GUI does everything it does ([`docs/qt-parity.md`](docs/qt-parity.md)).
+frontend was removed on 2026-12-24 at the owner's explicit order (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`; record and open rows: [`docs/qt-parity.md`](docs/qt-parity.md)); `git revert` restores it.
 
 ## Start every session here
 `plan/` is maintainer-local (gitignored, not in the repo). Each step names the public equivalent to use if you don't have it.
 0. Read [`docs/development/reference-machine.md`](docs/development/reference-machine.md) (the owner's reference machine and measurement rules; [`AGENTS.md`](AGENTS.md), owner decision 2026-11-02). Never ask the owner for machine data.
-1. Read `plan/STATUS.md` (current milestone, next unchecked task, blockers). Public: [`ROADMAP.md`](ROADMAP.md), then [`docs/gaps.md`](docs/gaps.md) (ranked shortfalls) and [`docs/roadmap.md`](docs/roadmap.md) (current focus).
+1. Read `plan/STATUS.md` (current milestone, next unchecked task, blockers). Public: [`docs/target-app-parity.md`](docs/target-app-parity.md) (stage, readiness numbers), then [`docs/gaps.md`](docs/gaps.md) (ranked shortfalls).
 2. Read the task in `plan/execution-plan.md` §3, the relevant section of `plan/architecture.md`, and the README/docs of the crate you touch. Public: [`docs/architecture.md`](docs/architecture.md), [`docs/contributing.md`](docs/contributing.md), [`docs/testing.md`](docs/testing.md). Visual/behaviour reference: `plan/premiere/` (local only, never committed).
 3. Follow the autonomous operation protocol (`plan/execution-plan.md` §7; public summary: [`docs/agents.md`](docs/agents.md) §5–7) **inside your own project** (owner decision, 2026-10-31): the owner-approved plan, ADR or issue your session was started on. Within it, pick the next task yourself in a logical order; **never take a task from another project**. Report an overlap or conflict with another project to the merge coordinator ([`docs/coordination.md`](docs/coordination.md) §2.8); the owner and the coordinator decide together, and that decision stands. Development starts only on an owner-approved plan, and a plan change (including one you ask for) stops the work until the owner approves it ([`docs/coordination.md`](docs/coordination.md) §2.10). Inside the approved plan, don't stop to ask unless it lists the decision as the user's.
 
@@ -23,7 +23,7 @@ frontend (`crates/ui-egui`) stays only until the Qt6 GUI does everything it does
   ([`docs/rules/never-crash.md`](docs/rules/never-crash.md); outranks feature work), assets and attribution, fonts and
   clean-room ([`docs/rules/assets.md`](docs/rules/assets.md); `cargo xtask assets`), and licence, media backends,
   GStreamer, GPU vendor neutrality, layering and time ([`docs/rules/platform.md`](docs/rules/platform.md)).
-- **Fonts, in practice:** `CFA4_FONTS_DIR=/path/to/extra-fonts cargo run -p cfa4` (used for Japanese in the UI
+- **Fonts, in practice:** `CFA4_FONTS_DIR=/path/to/extra-fonts` is read by the Qt GUI and the engine (Japanese in the UI
   and titles). Tests on its glyphs skip when it is empty, so run the gates with and without `CFA4_FONTS_DIR` when
   you touch fonts.
 - **Rust first** (R5.4). OS media APIs only via Rust bindings in `crates/platform` (`docs/rules/never-crash.md` §0.3,

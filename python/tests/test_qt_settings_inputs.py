@@ -184,3 +184,88 @@ def test_midi_links_and_overview(app: Any) -> None:
     find(d, QtWidgets.QPushButton, "settings.midi.open.timecodeSync").click()
     assert d.page == "timecodeSync"
     d.close()
+
+
+SYSFS_REPLY = {
+    "devices": [
+        {"sysfs": "input12", "name": "Wacom Intuos S Pen", "vendorId": 0x056A, "productId": 0x0374, "busType": 3, "driver": "wacom",
+         "advertised": {"pressure": True, "tilt": True, "eraser": True, "stylusButtons": True, "distance": True, "touch": True}},
+        {"sysfs": "input20", "name": "Basic pen", "vendorId": None, "productId": "x", "driver": 7,
+         "advertised": {"pressure": False, "tilt": "yes"}},
+        {"name": "no sysfs entry: left out"},
+        "junk",
+    ],
+    "notes": ["input7: vendor unreadable", 3],
+}
+
+
+def test_sysfs_tablets_are_read_defensively() -> None:
+    from cfa4_qt.panels.settings_inputs import sysfs_tablets
+
+    found, notes = sysfs_tablets(SYSFS_REPLY)
+    assert [f.sysfs for f in found] == ["input12", "input20"]
+    assert found[0].usb_id == "056a:0374" and found[0].driver == "wacom"
+    assert found[0].advertised == frozenset({"pressure", "tilt", "hover"})
+    assert found[1].usb_id == "Not available" and found[1].driver == "" and found[1].advertised == frozenset()
+    assert notes == ["input7: vendor unreadable"]
+    assert sysfs_tablets("junk") == ([], []) and sysfs_tablets({"devices": 5}) == ([], [])
+
+
+def test_sysfs_match_needs_agreeing_names() -> None:
+    from cfa4_qt.panels.settings_inputs import Tablet, sysfs_match, sysfs_tablets
+
+    found, _ = sysfs_tablets(SYSFS_REPLY)
+    assert sysfs_match(Tablet("1", "Wacom Intuos S", "pen"), found) is found[0]
+    assert sysfs_match(Tablet("2", "Some other pen", "pen"), found) is None
+    assert sysfs_match(Tablet("3", "", "pen"), found) is None
+
+
+class SysfsEngine:
+    def __init__(self, reply: Any = SYSFS_REPLY, fail: bool = False) -> None:
+        self.reply, self.fail = reply, fail
+        self.sent: list[str] = []
+
+    def call(self, method: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+        self.sent.append(method)
+        if self.fail:
+            on_error("engine gone")
+        else:
+            on_reply(self.reply, None)
+        return len(self.sent)
+
+
+def test_tablets_pages_show_the_kernel_list(app: Any) -> None:
+    from cfa4_qt.panels.settings_inputs import TABLETS_PAGE, TabletPages
+
+    eng = SysfsEngine()
+    pages = TabletPages(None, lambda _p: None, lambda: list(PENS[:1]), engine=eng)
+    pages.load(TABLETS_PAGE)
+    assert eng.sent == ["devices.tablets"]
+    entries = pages._entries()
+    # the kernel's Basic pen is not in Qt: listed on its own; Wacom Intuos S Pen is matched to a Qt pen only if the names agree
+    assert any(e.id == "sysfs:input20" for e in entries)
+    assert any("kernel" in line.lower() or "tablet device" in line for line in pages.log)
+
+
+def test_tablets_pages_survive_an_engine_error(app: Any) -> None:
+    from cfa4_qt.panels.settings_inputs import TABLETS_PAGE, TabletPages
+
+    pages = TabletPages(None, lambda _p: None, lambda: [], engine=SysfsEngine(fail=True))
+    pages.load(TABLETS_PAGE)
+    assert pages.sysfs == [] and any("engine gone" in line for line in pages.log)
+    TabletPages(None, lambda _p: None, lambda: [], engine=None).load(TABLETS_PAGE)  # no engine: nothing asked
+
+
+def test_manual_rows_show_sources_and_commands_only_when_known() -> None:
+    from cfa4_qt.panels.settings_inputs import manual_rows
+
+    rows = dict(manual_rows([
+        {"name": "libwacom", "sources": [{"url": "https://a"}, {"nourl": 1}], "ubuntuPackage": {"name": "libwacom-bin"}},
+        {"name": "XPPen", "sources": [], "ubuntuPackage": None},
+        {"name": "Odd", "ubuntuPackage": {"name": "x; rm -rf /"}},
+    ]))
+    assert rows["libwacom · Source"] == "https://a"
+    assert rows["libwacom · Install preview (not run)"] == "sudo apt install libwacom-bin"
+    assert rows["libwacom · Undo preview (not run)"] == "sudo apt remove libwacom-bin"
+    assert not any(k.startswith(("XPPen", "Odd")) for k in rows)  # nothing invented, nothing unsafe
+    assert manual_rows([]) == []

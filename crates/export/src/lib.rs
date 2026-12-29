@@ -24,6 +24,7 @@ pub mod as02_share;
 pub mod atomic;
 pub mod audio_copy;
 mod audio_out;
+mod bd_subtitle;
 pub mod boundary_reencode;
 mod boundary_reencode_av1;
 #[cfg(test)]
@@ -31,10 +32,12 @@ mod boundary_reencode_av1_tests;
 mod boundary_reencode_hevc;
 #[cfg(test)]
 mod boundary_reencode_hevc_tests;
+pub mod boundary_reencode_mkv;
 pub mod boundary_reencode_mpeg;
 #[cfg(test)]
 mod boundary_reencode_mpeg_tests;
 pub mod copy;
+pub mod cover;
 mod dash_out;
 mod dcp_atmos;
 mod dcp_iab;
@@ -74,8 +77,8 @@ pub use dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
 pub use dcp_out::DcpClosedText;
 pub use dcp_out::{
-    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, dcdm_code, dcp_content_kind, dcp_export_rate, dcp_isdcf_date, dcp_isdcf_name, dcp_language,
-    dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
+    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, MAX_DCP_EXTRA_SUBTITLES, dcdm_code, dcp_content_kind, dcp_export_rate,
+    dcp_extra_subtitle_languages, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
 };
 pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
 pub use hls_vtt::SubtitleTrack;
@@ -534,6 +537,11 @@ pub struct ExportSettings {
     /// Burn the visible caption tracks into the picture (Export ▸ Captions ▸ Burn Captions Into
     /// Video).
     pub burn_captions: bool,
+    /// Add a fixed, small dither pattern before the picture is rounded to 8 bits, against banding
+    /// in smooth gradients. Off by default; it has no effect on 10-bit and deeper output, nor on
+    /// HDR ([`ExportSettings::codes_8_bit`]).
+    #[serde(default)]
+    pub dither: bool,
     /// This export is one part of a larger job (render previews): the caller owns
     /// `progress.total`, `finished` and the final status; this call only adds to `done`.
     #[serde(default)]
@@ -661,6 +669,14 @@ pub struct ExportSettings {
     /// ISO 639-1 language of the DVD subtitle stream (two lowercase letters; empty: none named).
     #[serde(default)]
     pub dvd_subtitle_language: String,
+    /// Blu-ray export (`mpeg2_container` `bdmv`): the sequence's first caption track as a
+    /// switchable subtitle stream (presentation graphics, not burned in). Off by default; the
+    /// output is then unchanged.
+    #[serde(default)]
+    pub bd_subtitles: bool,
+    /// ISO 639-2 language of the Blu-ray subtitle stream (three lowercase letters; empty: `und`).
+    #[serde(default)]
+    pub bd_subtitle_language: String,
     /// Password-encrypt the finished file as `<path>.cfa4enc` (CFA4ENC1, `docs/formats/cfa4enc.md`)
     /// and remove the unencrypted file. Never serialised: the password is not part of any project,
     /// preset, log or control-channel state. `None` (the default): the output is unchanged.
@@ -722,6 +738,13 @@ pub struct ExportSettings {
     /// DCP / IMF subtitle language, an RFC 5646 tag (empty = [`ExportSettings::dcp_language`]).
     #[serde(default)]
     pub dcp_subtitle_language: String,
+    /// DCP language versions (ISDCF-13): further subtitle languages, RFC 5646 tags. Each one takes
+    /// the enabled caption track of the sequence with that language and becomes a track file of its
+    /// own with its own `MainSubtitle` in the same reel; the first caption track and
+    /// [`ExportSettings::dcp_subtitle_language`] stay the package's primary subtitles, and the ISDCF
+    /// name does not change. Needs `dcp_subtitles`; at most [`crate::MAX_DCP_EXTRA_SUBTITLES`].
+    #[serde(default)]
+    pub dcp_extra_subtitle_languages: Vec<String>,
     /// DCP subtitle font: an OpenType / TrueType file embedded in the timed text track file
     /// (empty = the bundled Inter Regular, SIL OFL 1.1).
     #[serde(default)]
@@ -1076,6 +1099,7 @@ impl Default for ExportSettings {
             quality: 90,
             bitrate_kbps: 20_000,
             burn_captions: false,
+            dither: false,
             part_of_batch: false,
             max_threads: 0,
             prores_profile: String::new(),
@@ -1106,6 +1130,8 @@ impl Default for ExportSettings {
             dvd_menu: None,
             dvd_subtitles: false,
             dvd_subtitle_language: String::new(),
+            bd_subtitles: false,
+            bd_subtitle_language: String::new(),
             encryption: None,
             cenc: None,
             mpeg2_422: false,
@@ -1121,6 +1147,7 @@ impl Default for ExportSettings {
             dcp_language: String::new(),
             dcp_subtitles: false,
             dcp_subtitle_language: String::new(),
+            dcp_extra_subtitle_languages: Vec::new(),
             dcp_subtitle_font: String::new(),
             dcp_subtitle_depth: None,
             dcp_closed_text: String::new(),
@@ -1178,6 +1205,32 @@ fn default_crf() -> f32 {
 }
 
 impl ExportSettings {
+    /// Whether the picture of this (SDR) export is coded with 8 bits per component, so that
+    /// [`ExportSettings::dither`] acts on it.
+    pub fn codes_8_bit(&self) -> bool {
+        use cfa4_dnx::Profile;
+        if self.format.is_mxf() && self.mxf_video_codec == MxfVideoCodec::Uyvy {
+            return true;
+        }
+        match self.video_format() {
+            Format::H264
+            | Format::Hevc
+            | Format::Av1
+            | Format::WebM
+            | Format::Mjpeg
+            | Format::Dv
+            | Format::Mpeg2
+            | Format::PngSequence
+            | Format::TiffSequence
+            | Format::BmpSequence
+            | Format::JpegSequence
+            | Format::TgaSequence
+            | Format::Gif => true,
+            Format::DnxHr => !matches!(dnx_profile(&self.dnx_profile), Profile::Hqx | Profile::Hd1235 | Profile::Hd1241 | Profile::Hd1250),
+            _ => false,
+        }
+    }
+
     /// A DVD-Video export with soft 3:2 pulldown ([`ExportSettings::dvd_pulldown`] is `soft`).
     pub(crate) fn dvd_soft_pulldown(&self) -> bool {
         self.dvd_pulldown.trim() == "soft"
@@ -1449,6 +1502,13 @@ impl ExportSettings {
             }
             if self.dvd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd)) {
                 return Err(ExportError::Unsupported("DVD subtitles (dvdSubtitles) need the DVD-Video container (mpeg2Container dvd)".into()));
+            }
+            if self.bd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Bdmv)) {
+                return Err(ExportError::Unsupported("Blu-ray subtitles (bdSubtitles) need the Blu-ray container (mpeg2Container bdmv)".into()));
+            }
+            let bd_lang = self.bd_subtitle_language.trim();
+            if !bd_lang.is_empty() && !(bd_lang.len() == 3 && bd_lang.bytes().all(|b| b.is_ascii_lowercase())) {
+                return Err(ExportError::Unsupported(format!("bdSubtitleLanguage {bd_lang:?}: three lowercase letters (ISO 639-2), for example eng")));
             }
             let lang = self.dvd_subtitle_language.trim();
             if !lang.is_empty() && !(lang.len() == 2 && lang.bytes().all(|b| b.is_ascii_lowercase())) {
@@ -4128,9 +4188,13 @@ mod audio_copy_bitstream_tests;
 #[cfg(test)]
 mod audio_copy_tests;
 #[cfg(test)]
+mod boundary_reencode_mkv_tests;
+#[cfg(test)]
 mod boundary_reencode_tests;
 #[cfg(test)]
 mod dcp_tests;
+#[cfg(test)]
+mod dither_tests;
 #[cfg(test)]
 mod imf_tests;
 #[cfg(test)]

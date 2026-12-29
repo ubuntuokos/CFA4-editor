@@ -1,0 +1,21 @@
+# Required interface strings of CFA4-ANATOMICAL-INTELLIGENCE-001 (AN-1, the 3D asset check window).
+# One American-English source string per line; every key needs an entry in all 32 full catalogs.
+Validate…
+3D Asset Check
+Skeleton:
+Check results:
+Save Report…
+Not verifiable
+Check error
+The report was saved.
+# AN-3, the humanoid profile.
+Humanoid profile
+Profile:
+Technical animation check, not a medical or biomechanical assessment.
+Facing:
+Left/right length difference (%):
+Ignored bend (degrees):
+Bone roles:
+Technical
+Apply
+Automatic

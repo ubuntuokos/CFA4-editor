@@ -41,6 +41,9 @@ chmod 755 "$STAGE/usr/bin/cfa4-fetch"
 install -d "$STAGE/usr/libexec/cfa4"
 printf '#!/bin/sh\necho "cfa4-system-helper (deb-contents-check stand-in)"\n' >"$STAGE/usr/libexec/cfa4/cfa4-system-helper"
 chmod 755 "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
+# stand-in for the PostgreSQL cluster setup (CFA4-DATA-PG-001 PG-V3)
+printf '#!/bin/sh\necho "cfa4-db-setup (deb-contents-check stand-in)"\n' >"$STAGE/usr/libexec/cfa4/cfa4-db-setup"
+chmod 755 "$STAGE/usr/libexec/cfa4/cfa4-db-setup"
 # shellcheck source=packaging/ffmpeg-version.env
 . "$ROOT/packaging/ffmpeg-version.env"
 ffmpeg="$FFMPEG_DEB/opt/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION"
@@ -88,7 +91,14 @@ python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
 install -d "$STAGE/usr/share/metainfo" "$STAGE/usr/share/icons" "$STAGE/usr/share/doc/cfa4"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
+install -d "$STAGE/usr/share/cfa4/control-surfaces"
+install -m644 "$ROOT"/crates/engine/profiles/*.json "$STAGE/usr/share/cfa4/control-surfaces/"
+for f in "$ROOT"/crates/engine/profiles/*.json; do
+  cmp -s "$f" "$STAGE/usr/share/cfa4/control-surfaces/$(basename "$f")" || { echo "profile $(basename "$f") differs from its source" >&2; exit 1; }
+  [ "$(stat -c %a "$STAGE/usr/share/cfa4/control-surfaces/$(basename "$f")")" = 644 ] || { echo "profile $(basename "$f") is not mode 0644" >&2; exit 1; }
+done
 cp -R "$ROOT/assets/cfa4/hicolor" "$STAGE/usr/share/icons/"
+cp -R "$ROOT/assets/credits/hicolor" "$STAGE/usr/share/icons/"
 CFA4_THIRD_PARTY_LICENSES_FILE="$work/THIRD-PARTY-LICENSES.txt" CFA4_SBOM_FILE="$work/cfa4.cdx.json" \
   copy_docs "$STAGE/usr/share/doc/cfa4"
 install -Dm644 "$HERE/copyright" "$STAGE/usr/share/doc/cfa4/copyright"

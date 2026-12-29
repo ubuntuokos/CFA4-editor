@@ -35,7 +35,7 @@ description: |-
 # The binaries link glibc, libgcc_s and, since ADR 0002 step 6 (owner decision 2026-10-25), the
 # system GStreamer libraries (LGPL-2.1-or-later, from Ubuntu's archive, never bundled). Windowing
 # (X11/Wayland, xkbcommon) and the GPU (Vulkan, EGL/GL) are loaded at runtime, so they are
-# dependencies/recommendations here rather than ELF NEEDED entries. Measured on Ubuntu 26.04: docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md.
+# dependencies/recommendations here rather than ELF NEEDED entries. Measured on Ubuntu 26.04: https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md.
 overrides:
   deb:
     depends:
@@ -131,6 +131,10 @@ contents:
   # the root helper of the Settings root page (ADR-0018); its polkit action is in usr/share
   - src: ${STAGE}/usr/libexec/cfa4/cfa4-system-helper
     dst: /usr/libexec/cfa4/cfa4-system-helper
+    file_info: { mode: 0755 }
+  # the PostgreSQL cluster setup (CFA4-DATA-PG-001 PG-V3): run by the helper's postgresql component and by the postinst
+  - src: ${STAGE}/usr/libexec/cfa4/cfa4-db-setup
+    dst: /usr/libexec/cfa4/cfa4-db-setup
     file_info: { mode: 0755 }
 
 scripts:

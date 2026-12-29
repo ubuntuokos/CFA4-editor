@@ -39,6 +39,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import tr
+from .camera_controls import controls_dialog
 from .live_studio import LiveStudioPreview
 from ..design import content_panels as CP
 
@@ -167,6 +168,9 @@ class StudioWorkspace(QWidget):
         self.props_layout.addRow(tr("Name"), self.name_edit)
         self.props_layout.addRow(self.visible_box)
         self.props_layout.addRow(self.kind_form)
+        self.camera_button = self._button("live_studio.prop.cameraControls", tr("Camera controls…"), self.open_camera_controls)
+        self.camera_button.hide()
+        self.props_layout.addRow(self.camera_button)
         self._build_transform()
         self.hint = QLabel(tr("Add a scene, then a source to it."), self)
         self.hint.setObjectName("live_studio.hint")
@@ -202,7 +206,7 @@ class StudioWorkspace(QWidget):
         self._timer.setSingleShot(True)
         self._timer.setInterval(REFRESH_DEBOUNCE_MS)
         self._timer.timeout.connect(self.refresh)
-        engine.event.connect(self._on_event)
+        engine.engine_event.connect(self._on_event)
         self._update_buttons()
         self._show_properties(None)
 
@@ -346,6 +350,12 @@ class StudioWorkspace(QWidget):
 
     def _source(self, source_id: int | None) -> dict[str, Any] | None:
         return next((s for s in sources_of(self._scene(self.current_scene)) if s["id"] == source_id), None)
+
+    def open_camera_controls(self) -> None:
+        """The hardware controls of the chosen camera source (CFA4-PRO-CAMERA-SYSTEM-001 P3)."""
+        source = self._source(self.selected_source) if self.selected_source is not None else None
+        if source is not None and source.get("type") == "camera":
+            controls_dialog(self, self.engine, str(source.get("device") or "")).show()
 
     def _update_buttons(self) -> None:
         scene_row = self.scene_list.currentRow()
@@ -494,6 +504,7 @@ class StudioWorkspace(QWidget):
         type-specific rows are rebuilt only when another source or type is chosen, so typing in a
         field is not interrupted by the refresh that follows each change."""
         self.props.setEnabled(src is not None)
+        self.camera_button.setVisible(src is not None and src.get("type") == "camera")
         was = self._updating
         self._updating = True
         try:

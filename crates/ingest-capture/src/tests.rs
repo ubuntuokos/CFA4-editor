@@ -60,7 +60,7 @@ fn a_dropped_frame_is_filled_and_reported() {
     // 7 frames arrived, 1 was dropped: 8 pictures in the file, the gap filled
     assert_eq!((rep.frames, rep.dropped), (8, 1));
     assert_eq!(rep.lost.len(), 1);
-    assert_eq!(rep.lost[0].0, "dropped frames");
+    assert_eq!(rep.lost[0].0, "dropped_frames");
     let f = cfa4_mxf::open(&std::fs::read(&j.target).unwrap()[..]).unwrap();
     assert_eq!(f.tracks.iter().find(|t| t.kind == TrackKind::Picture).unwrap().samples.len(), 8);
 }

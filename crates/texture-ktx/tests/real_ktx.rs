@@ -7,7 +7,7 @@
 use cfa4_texture_backend::{BackendErrorCode, CompressionBackend, EncodeRequest};
 use cfa4_texture_host::Worker;
 use cfa4_texture_ktx::{KtxBackend, publish};
-use cfa4_texture_model::Manifest;
+use cfa4_texture_model::{ChannelSemantic, Manifest};
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -150,14 +150,29 @@ fn a_full_pbr_set_goes_through_encode_validate_manifest_publish_and_read_back() 
         for ((n, bytes), p) in data.iter().zip(&paths) {
             assert_eq!(&fs::read(p).unwrap(), bytes, "{n} changed");
         }
+        // the quality step: three channel bindings measured, no temporary file left, nothing else in the manifest changed
+        let measured = backend.measure_quality(&out.manifest, &paths, &staging).unwrap();
+        assert_eq!(names(&staging), ["texture-0.ktx2", "texture-1.ktx2", "texture-2.ktx2"], "{params}: the decoded PNGs must be removed");
+        assert_eq!(measured.quality_metrics.channels.len(), 3, "{params}");
+        let colour_psnr = measured.quality_metrics.channels.get(&ChannelSemantic::BaseColor).and_then(|m| m.psnr_db).unwrap();
+        for (semantic, m) in &measured.quality_metrics.channels {
+            let psnr = m.psnr_db.unwrap_or(f64::NAN);
+            assert!(psnr > 10.0 && psnr <= 100.0, "{params} {semantic:?}: PSNR {psnr}");
+            assert_eq!(m.delta_e.is_some(), semantic.is_colour(), "{params} {semantic:?}");
+            eprintln!("{params} {semantic:?}: {m:?}");
+        }
+        assert!(colour_psnr.is_finite());
+        let mut unchanged = measured.clone();
+        unchanged.quality_metrics.channels.clear();
+        assert_eq!(unchanged, out.manifest, "{params}: only the channel metrics may differ");
         let fin = d.join("final");
         fs::create_dir_all(&fin).unwrap();
-        publish(&out.manifest, &staging, &fin).unwrap();
+        publish(&measured, &staging, &fin).unwrap();
         assert!(names(&staging).is_empty(), "{params}");
         assert_eq!(names(&fin.join("paving.1k")), ["manifest.json", "texture-0.ktx2", "texture-1.ktx2", "texture-2.ktx2"], "{params}");
         // read back: the manifest parses and every published file still has its hash and validates
         let back = Manifest::from_json(&fs::read(fin.join("paving.1k").join("manifest.json")).unwrap()).unwrap();
-        assert_eq!(back, out.manifest);
+        assert_eq!(back, measured);
         for t in &back.textures {
             let file = fin.join(&t.payload_uri);
             assert_eq!(hex(&fs::read(&file).unwrap()), t.payload_hash);
@@ -183,4 +198,30 @@ fn a_hostile_source_with_the_right_hash_fails_cleanly_and_leaves_no_file() {
         backend.encode(&EncodeRequest { sources: std::mem::take(&mut paths), staging_dir: staging.clone(), manifest: template(&data, 16, "{}") }).unwrap_err();
     assert!(matches!(e.code, BackendErrorCode::ToolFailed | BackendErrorCode::InvalidInput), "{e}");
     assert!(names(&staging).is_empty(), "left over: {:?}", names(&staging));
+}
+
+#[test]
+fn the_quality_step_refuses_a_changed_source_or_payload_and_leaves_no_temporary_file() {
+    let Some((worker, _)) = real() else { return };
+    let d = tmp("quality-refuse");
+    let staging = d.join("staging");
+    fs::create_dir_all(&staging).unwrap();
+    let backend = KtxBackend::new(worker, "ktx version: v4.4.2");
+    let (paths, data) = write_set(&d, 16);
+    let out = backend.encode(&EncodeRequest { sources: paths.clone(), staging_dir: staging.clone(), manifest: template(&data, 16, "{}") }).unwrap();
+    // a source that is not the one the manifest describes
+    let mut swapped = data[0].1.clone();
+    swapped.push(0);
+    fs::write(&paths[0], &swapped).unwrap();
+    let e = backend.measure_quality(&out.manifest, &paths, &staging).unwrap_err();
+    assert_eq!(e.code, BackendErrorCode::InvalidInput, "{e}");
+    fs::write(&paths[0], &data[0].1).unwrap();
+    // a payload edited after the encode
+    let victim = staging.join("texture-1.ktx2");
+    let mut bytes = fs::read(&victim).unwrap();
+    bytes.push(0);
+    fs::write(&victim, &bytes).unwrap();
+    let e = backend.measure_quality(&out.manifest, &paths, &staging).unwrap_err();
+    assert_eq!(e.code, BackendErrorCode::InvalidInput, "{e}");
+    assert_eq!(names(&staging), ["texture-0.ktx2", "texture-1.ktx2", "texture-2.ktx2"], "no temporary PNG may stay behind");
 }

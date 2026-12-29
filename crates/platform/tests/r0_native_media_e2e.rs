@@ -76,6 +76,7 @@ fn project_8_frames() -> (Arc<Project>, cfa4_project::ItemId, SourceMap) {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,

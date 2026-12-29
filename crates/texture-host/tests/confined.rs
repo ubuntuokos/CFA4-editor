@@ -209,6 +209,20 @@ fn real_ktx_encodes_validates_and_transcodes_confined() {
         )
         .unwrap();
     assert!(w.validate(&astc.path, &st).unwrap().valid);
+    // every codec decodes to a PNG file in the staging directory (the quality step reads it)
+    for (name, art) in [("u", &uastc), ("e", &etc), ("a", &astc)] {
+        let out = w.extract_png(&art.path, &st, &format!("{name}.decoded.png")).unwrap();
+        let bytes = fs::read(&out.path).unwrap();
+        assert!(bytes.starts_with(b"\x89PNG\r\n\x1a\n"), "{name}: not a PNG");
+        assert_eq!(out.bytes, u64::try_from(bytes.len()).unwrap());
+        // a second extract to the same name is refused, not overwritten
+        assert!(w.extract_png(&art.path, &st, &format!("{name}.decoded.png")).is_err());
+    }
+    // a file that is not KTX2 fails without leaving an output
+    let junk = st.dir().join("junk.ktx2");
+    fs::write(&junk, b"not a ktx2 file").unwrap();
+    assert!(w.extract_png(&junk, &st, "junk.decoded.png").is_err());
+    assert!(!st.dir().join("junk.decoded.png").exists());
     assert!(w.version(&st).unwrap().contains("4.4.2"));
 }
 

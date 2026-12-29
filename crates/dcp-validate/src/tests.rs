@@ -1149,6 +1149,45 @@ fn rdd52_composition_metadata_names_the_profile_and_a_valid_sound_configuration(
 }
 
 #[test]
+fn rdd52_picture_areas_and_mca_sub_descriptors_of_the_composition_metadata() {
+    let end = "</AssetList></Reel></ReelList>";
+    let m = "xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"";
+    let asset = |n: u32, body: &str| {
+        format!(
+            "<m:CompositionMetadataAsset {m}><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>{body}</m:CompositionMetadataAsset>{end}",
+            uuid(n)
+        )
+    };
+    let area = |name: &str, w: u32, h: u32| format!("<m:{name}><m:Width>{w}</m:Width><m:Height>{h}</m:Height></m:{name}>");
+    let run = |name: &str, body: String| {
+        let r = rdd52_docs(name, vec![(end, body)], vec![]);
+        (messages(&r, RDD52_AREAS, Status::Fail), messages(&r, RDD52_AREAS, Status::Warning))
+    };
+    // nothing given: the stored area is required, the active area and the MCA list are not
+    let (f, w) = run("rdd52-areas-none", asset(60, ""));
+    assert!(f.iter().any(|m| m.contains("no MainPictureStoredArea")), "{f:?}");
+    assert!(w.iter().any(|m| m.contains("no MainPictureActiveArea")), "{w:?}");
+    // an active area larger than the stored one
+    let body = format!("{}{}", area("MainPictureStoredArea", 1998, 1080), area("MainPictureActiveArea", 2048, 1080));
+    let (f, _) = run("rdd52-areas-active-larger", asset(61, &body));
+    assert!(f.iter().any(|m| m.contains("is larger than the MainPictureStoredArea 1998×1080")), "{f:?}");
+    // two MCASubDescriptors elements, and none
+    let mca = "<mca:MCASubDescriptors xmlns:mca=\"http://isdcf.com/ns/cplmd/mca\"/>";
+    let sound = format!("<MainSound><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration><Duration>1</Duration></MainSound>", uuid(63));
+    let r = rdd52_docs("rdd52-areas-two-mca", vec![(end, format!("{sound}{}", asset(62, &format!("{mca}{mca}"))))], vec![]);
+    assert!(messages(&r, RDD52_AREAS, Status::Fail).iter().any(|m| m.contains("has 2 MCASubDescriptors elements")), "{:?}", outcome(&r));
+    let r = rdd52_docs("rdd52-areas-no-mca", vec![(end, format!("{sound}{}", asset(64, "")))], vec![]);
+    assert!(messages(&r, RDD52_AREAS, Status::Warning).iter().any(|m| m.contains("no MCASubDescriptors element")), "{:?}", outcome(&r));
+}
+
+#[test]
+fn rdd52_areas_rule_arrived_with_profile_version_7() {
+    assert!(Profile::builtin("rdd52-bv21").unwrap().contains(RDD52_AREAS));
+    assert!(!Profile::builtin_version("rdd52-bv21", 6).unwrap().contains(RDD52_AREAS));
+    assert_eq!(rules::find(RDD52_AREAS).map(|r| r.task), Some("ISDCF-04"));
+}
+
+#[test]
 fn rdd52_metadata_fields_rule_arrived_with_profile_version_6() {
     assert!(Profile::builtin("rdd52-bv21").unwrap().contains(RDD52_METADATA_FIELDS));
     assert!(!Profile::builtin_version("rdd52-bv21", 5).unwrap().contains(RDD52_METADATA_FIELDS));

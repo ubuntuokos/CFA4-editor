@@ -26,10 +26,11 @@ UI commands ``multicam.toggleView`` (Shift+0), ``multicam.recordToggle`` (0) and
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable
 from typing import Any
 
-from PySide6.QtCore import QObject, QPointF, QRectF, Qt, Signal
+from PySide6.QtCore import QLocale, QObject, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QImage, QMouseEvent, QPainter, QPaintEvent, QPen, QPixmap
 from PySide6.QtWidgets import (
     QButtonGroup,
@@ -49,6 +50,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
@@ -128,7 +130,7 @@ class MulticamGrid(QWidget):
     def __init__(self, engine: EngineClient, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("program.multicam.grid")
-        self.setMinimumWidth(120)
+        self.setMinimumWidth(scale.px(120))
         self.engine = engine
         self.info: dict[str, Any] = {}
         self.image: QImage | None = None
@@ -222,7 +224,7 @@ class MulticamGrid(QWidget):
         self.engine.call(
             "multicam.frame",
             {"time": t, "maxWidth": min(8192, width), "maxHeight": min(8192, height), "scale": scale, "playing": playing},
-            on_reply=lambda r, b, k=key: self._on_frame(k, r, b),
+            on_reply=functools.partial(self._on_frame, key),
             on_error=self._on_error,
         )
 
@@ -329,7 +331,7 @@ class MulticamGrid(QWidget):
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             p.drawImage(pic, self.image)
         f = p.font()
-        f.setPixelSize(11)
+        f.setPixelSize(scale.font_px(11))
         p.setFont(f)
         for c, r in self.cell_rects():
             if c.get("active") is True:
@@ -369,7 +371,8 @@ class MulticamController(QObject):
 
     @property
     def grid(self) -> MulticamGrid:
-        return self.monitor.grid
+        grid: MulticamGrid = self.monitor.grid
+        return grid
 
     def toggle_record(self, on: bool | None = None) -> None:
         self.grid.set_record(not self.grid.record_on if on is None else bool(on))
@@ -416,6 +419,13 @@ class MulticamController(QObject):
         self.refresh.emit()
 
 
+ANALYSIS_RATE = 48_000  # the engine's audio sync sample rate
+
+
+def _decimal(value: float, places: int) -> str:
+    return QLocale().toString(value, "f", places)
+
+
 class SyncDialog(QDialog):
     """Synchronize Clips / Merge Clips / Create Multi-Camera Source Sequence (egui's
     ``show_dialog``): ``kind`` is ``synchronize``, ``merge`` or ``multicam``."""
@@ -444,7 +454,7 @@ class SyncDialog(QDialog):
             row.addWidget(QLabel(tr("Clip Name:") if pre == "merge" else tr("Sequence Name:"), self))
             self.name = QLineEdit(self)
             self.name.setObjectName(f"{pre}.name")
-            self.name.setMinimumWidth(300)
+            self.name.setMinimumWidth(scale.px(300))
             row.addWidget(self.name, 1)
             lay.addLayout(row)
         lay.addWidget(self.summary)
@@ -457,7 +467,7 @@ class SyncDialog(QDialog):
         self.marker = QLineEdit(self)
         self.marker.setObjectName(f"{pre}.marker")
         self.marker.setPlaceholderText(tr("first marker"))
-        self.marker.setMaximumWidth(160)
+        self.marker.setMaximumWidth(scale.px(160))
         for key, label in METHODS:
             row = QHBoxLayout()
             b = QRadioButton(tr(label), self)
@@ -482,6 +492,17 @@ class SyncDialog(QDialog):
         row.addStretch(1)
         grid.addLayout(row)
         lay.addWidget(box)
+        # audio sync is analysed first: the report is shown, and a second click applies it
+        self.previewed = False
+        self.results = QLabel("", self)
+        self.results.setObjectName(f"{pre}.results")
+        self.results.setWordWrap(True)
+        self.results.hide()
+        lay.addWidget(self.results)
+        self.correct_drift = QCheckBox(tr("Correct clock drift (changes clip speed)"), self)
+        self.correct_drift.setObjectName(f"{pre}.correctDrift")
+        self.correct_drift.hide()
+        lay.addWidget(self.correct_drift)
         self.track: QLineEdit | None = None
         self.remove_audio: QCheckBox | None = None
         self.audio: dict[str, QRadioButton] = {}
@@ -493,7 +514,7 @@ class SyncDialog(QDialog):
             self.track = QLineEdit(self)
             self.track.setObjectName("sync.track")
             self.track.setPlaceholderText(tr("lowest (V1…)"))
-            self.track.setMaximumWidth(110)
+            self.track.setMaximumWidth(scale.px(110))
             row.addWidget(self.track)
             row.addStretch(1)
             lay.addLayout(row)
@@ -533,6 +554,10 @@ class SyncDialog(QDialog):
         lay.addLayout(row)
         self.method_buttons["in"].setChecked(True)
         self._method_changed()
+        self.offset.valueChanged.connect(self._reset_preview)
+        self.marker.textChanged.connect(self._reset_preview)
+        if self.track is not None:
+            self.track.textChanged.connect(self._reset_preview)
         engine.call("multicam.selection", {}, on_reply=lambda r, _b: self._load(r), on_error=self.show_error)
 
     def _radios(self, lay: QVBoxLayout, prefix: str, choices: tuple[tuple[str, str], ...], default: str) -> dict[str, QRadioButton]:
@@ -557,6 +582,8 @@ class SyncDialog(QDialog):
         m = self.method()
         self.ignore_hours.setEnabled(m == "timecode")
         self.marker.setEnabled(m == "marker")
+        if hasattr(self, "ok"):
+            self._reset_preview()
 
     def _load(self, result: Any) -> None:
         if not isinstance(result, dict):
@@ -595,7 +622,71 @@ class SyncDialog(QDialog):
             p["track"] = self.track.text()
         return p
 
+    def _reset_preview(self, *_a: Any) -> None:
+        """The shown report no longer matches the inputs: analyse again."""
+        self.previewed = False
+        self.results.hide()
+        self.correct_drift.setChecked(False)
+        self.correct_drift.hide()
+        self.ok.setText(tr("OK"))
+
+    def _preview(self, result: Any, _b: bytes | None = None) -> None:
+        self.ok.setEnabled(True)
+        clips = result.get("clips") if isinstance(result, dict) else None
+        lines: list[str] = []
+        unreliable = correctable = False
+        for clip in clips if isinstance(clips, list) else []:
+            audio = clip.get("audio") if isinstance(clip, dict) else None
+            if not isinstance(audio, dict):
+                continue  # the reference
+            name = str(clip.get("name") or "")
+            seconds = _decimal(float(audio.get("lagSamples") or 0) / ANALYSIS_RATE, 3)
+            if audio.get("reliable"):
+                lines.append(fmt("{name}: offset {seconds} s, reliable match", name=name, seconds=seconds))
+            else:
+                unreliable = True
+                lines.append(fmt("{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.", name=name, seconds=seconds))
+            drift = clip.get("drift")
+            if not isinstance(drift, dict) or not drift.get("noticeable"):
+                continue
+            lines.append(
+                fmt(
+                    "{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min",
+                    name=name,
+                    ppm=_decimal(float(drift.get("ppm") or 0), 1),
+                    ms=_decimal(float(drift.get("errorSeconds") or 0) * 1000, 0),
+                    minutes=_decimal(float(drift.get("spanSeconds") or 0) / 60, 1),
+                )
+            )
+            if drift.get("correctable"):
+                correctable = True
+            else:
+                times = ", ".join(_decimal(float(t), 0) for t in drift.get("nonLinearSeconds") or [])
+                lines.append(fmt("{name}: the drift is not constant (around {times} s), so it is not corrected automatically", name=name, times=times))
+        self.previewed = True
+        self.results.setText("\n".join(lines))
+        self.results.show()
+        self.correct_drift.setVisible(correctable)
+        self.ok.setText(tr("Apply Anyway") if unreliable else tr("Apply"))
+
     def apply(self) -> None:
+        params = self.values()
+        if self.method() == "audio" and not self.previewed:
+
+            def failed(message: str) -> None:
+                self.ok.setEnabled(True)
+                self.results.hide()
+                self.show_error(message)
+
+            self.error.hide()
+            self.results.setText(tr("Analyzing audio…"))
+            self.results.show()
+            self.ok.setEnabled(False)
+            self.engine.execute(self.command, {**params, "dryRun": True}, on_reply=self._preview, on_error=failed)
+            return
+        if self.correct_drift.isChecked():
+            params["correctDrift"] = True
+
         def done(result: Any, _b: bytes | None) -> None:
             r = result if isinstance(result, dict) else {}
             if self.pre == "sync":
@@ -608,7 +699,7 @@ class SyncDialog(QDialog):
             self.done_message(text)
             self.accept()
 
-        self.engine.execute(self.command, self.values(), on_reply=done, on_error=self.show_error)
+        self.engine.execute(self.command, params, on_reply=done, on_error=self.show_error)
 
 
 class EditCamerasDialog(QDialog):
@@ -645,16 +736,16 @@ class EditCamerasDialog(QDialog):
             row.addWidget(on)
             thumb = QLabel(body)
             thumb.setObjectName(f"editCameras.thumb.{a}")
-            thumb.setFixedSize(self.THUMB_W, self.THUMB_W * 9 // 16)
+            thumb.setFixedSize(self.THUMB_W, self.THUMB_W * scale.px(9) // scale.px(16))
             thumb.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            thumb.setStyleSheet(f"background: {theme.current().tl_bg}; color: {theme.current().text_dim}; font-size: 10px;")
+            thumb.setStyleSheet(f"background: {theme.current().tl_bg}; color: {theme.current().text_dim}; font-size: {scale.font_px(10)}px;")
             if cam.get("video") is False:
                 thumb.setText(tr("Audio"))
             row.addWidget(thumb)
             row.addWidget(QLabel(str(a + 1), body))
             name = QLineEdit(str(cam.get("name") or ""), body)
             name.setObjectName(f"editCameras.name.{a}")
-            name.setMinimumWidth(180)
+            name.setMinimumWidth(scale.px(180))
             row.addWidget(name, 1)
             rows.addLayout(row)
             self.enabled[a], self.names[a], self.thumbs[a] = on, name, thumb
@@ -662,12 +753,12 @@ class EditCamerasDialog(QDialog):
                 engine.call(
                     "multicam.angleFrame",
                     {"sequence": self.sequence, "angle": a, "time": source_time, "maxWidth": self.THUMB_W * 2},
-                    on_reply=lambda r, b, lab=thumb: self._thumb(lab, r, b),
+                    on_reply=functools.partial(self._thumb, thumb),
                 )
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setWidget(body)
-        scroll.setMaximumHeight(420)
+        scroll.setMaximumHeight(scale.px(420))
         lay.addWidget(scroll)
         self.error = QLabel("", self)
         self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")

@@ -15,7 +15,8 @@
 
 use cfa4_dcp::{AssetKind, Composition, PackingList};
 
-use crate::integrity::{asset_element, at, played};
+use crate::integrity::{Files, asset_element, at, played};
+use crate::media::FileSource;
 use crate::rules::*;
 use crate::{Finding, Status};
 
@@ -237,6 +238,59 @@ pub(crate) fn metadata_fields(cpls: &[(String, Composition)]) -> (Vec<Finding>, 
         }
     }
     (out, format!("{} compositions checked for the DCP Constraints Profile and MainSoundConfiguration", cpls.len()))
+}
+
+/// `DCP.RDD52.013` (section 8.6, ST 429-16): the first `CompositionMetadataAsset` gives the
+/// `MainPictureStoredArea` of the picture track file (equal to its stored size, when the file can be
+/// read) and a `MainPictureActiveArea` that fits inside it, and has exactly one `MCASubDescriptors`
+/// element when the composition has sound.
+pub(crate) fn areas(cpls: &[(String, Composition)], files: &Files) -> (Vec<Finding>, String) {
+    let mut out = Vec::new();
+    for (path, c) in cpls {
+        let Some((r, a)) =
+            c.reels.iter().enumerate().find_map(|(r, reel)| reel.assets.iter().find(|a| a.kind == AssetKind::CompositionMetadata).map(|a| (r, a)))
+        else {
+            continue; // DCP.RDD52.007 reports the missing asset
+        };
+        let add = |out: &mut Vec<Finding>, status: Status, m: String| {
+            out.push(Finding::new(RDD52_AREAS, status, m).at(at(path, asset_element(r, a), Some(a.pos), c.id)))
+        };
+        let pictures = || c.reels.iter().flat_map(|r| &r.assets).filter(|p| p.kind == AssetKind::MainPicture);
+        match (a.main_picture_stored_area, pictures().next()) {
+            (None, Some(_)) => add(&mut out, Status::Fail, "the CompositionMetadataAsset has no MainPictureStoredArea (ST 429-16)".into()),
+            (Some((w, h)), Some(p)) => {
+                let size = p.id.and_then(|id| files.get(&id)).and_then(|(_, f)| {
+                    let src = FileSource::open(f).ok()?;
+                    cfa4_mxf::open(&src).ok()?.tracks.into_iter().find_map(|t| t.picture)
+                });
+                if let Some(s) = size
+                    && (s.stored_width, s.stored_height) != (w, h)
+                {
+                    add(
+                        &mut out,
+                        Status::Fail,
+                        format!("the MainPictureStoredArea is {w}×{h}, the picture track file is {}×{}", s.stored_width, s.stored_height),
+                    );
+                }
+            }
+            _ => {}
+        }
+        match (a.main_picture_stored_area, a.main_picture_active_area) {
+            (_, None) => add(&mut out, Status::Warning, "the CompositionMetadataAsset has no MainPictureActiveArea (ST 429-16)".into()),
+            (Some((sw, sh)), Some((w, h))) if w > sw || h > sh => {
+                add(&mut out, Status::Fail, format!("the MainPictureActiveArea {w}×{h} is larger than the MainPictureStoredArea {sw}×{sh}"))
+            }
+            _ => {}
+        }
+        if c.reels.iter().flat_map(|r| &r.assets).any(|s| s.kind == AssetKind::MainSound) {
+            match a.mca_sub_descriptor_lists {
+                0 => add(&mut out, Status::Warning, "the CompositionMetadataAsset has no MCASubDescriptors element (RDD 52 8.6.4)".into()),
+                1 => {}
+                n => add(&mut out, Status::Fail, format!("the CompositionMetadataAsset has {n} MCASubDescriptors elements, RDD 52 8.6.4 allows one")),
+            }
+        }
+    }
+    (out, format!("{} compositions checked for the picture areas and the MCA sub-descriptors", cpls.len()))
 }
 
 /// `DCP.RDD52.009` (section 8.3): no `MainCaption` and no `ClosedSubtitle` (8.3.1); if a reel has a

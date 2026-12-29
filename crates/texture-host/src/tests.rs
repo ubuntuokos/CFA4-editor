@@ -62,6 +62,29 @@ fn encode_hashes_the_output_and_passes_the_ktx_arguments() {
 }
 
 #[test]
+fn extract_png_runs_ktx_extract_with_an_absolute_input_and_a_new_output() {
+    let d = tmp("extract");
+    let st = staging(&d);
+    let w = script(&d, r#"for last; do :; done; printf 'PNGDATA' > "$last"; printf '%s\n' "$@" > "$last.args""#);
+    let ktx = d.join("in.ktx2");
+    fs::write(&ktx, b"KTX2").unwrap();
+    let a = w.extract_png(&ktx, &st, "decoded.png").unwrap();
+    assert_eq!(a.bytes, 7);
+    let args = fs::read_to_string(st.dir().join("decoded.png.args")).unwrap();
+    let lines: Vec<&str> = args.lines().collect();
+    assert_eq!(lines.first(), Some(&"extract"));
+    assert!(lines.get(1).is_some_and(|l| l.starts_with('/') && l.ends_with("in.ktx2")), "{args}");
+    assert!(lines.get(2).is_some_and(|l| l.ends_with("decoded.png")), "{args}");
+    assert_eq!(lines.len(), 3, "no other option is passed: {args}");
+    // an existing output is never overwritten
+    assert!(w.extract_png(&ktx, &st, "decoded.png").is_err());
+    // a worker failure leaves no output behind
+    let bad = script(&d, "echo broken >&2; exit 3");
+    assert!(bad.extract_png(&ktx, &st, "never.png").is_err());
+    assert!(!st.dir().join("never.png").exists());
+}
+
+#[test]
 fn every_codec_builds_valid_arguments() {
     let linear = |codec| EncodeParams { channels: 4, color_space: ColorSpace::Linear, codec, mipmaps: false };
     let a = encode_args(&linear(Codec::Astc { block: AstcBlock::B6x6, quality: AstcQuality::Medium })).unwrap();

@@ -50,7 +50,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             label: "Track Plane",
             menu: &[],
             shortcut: None,
-            params: r#"{"clip":id?,"corners":[[x,y],[x,y],[x,y],[x,y]],"time":t?,"direction":"forward"|"backward"?,"frames":n?,"wait":bool?}"#,
+            params: r#"{"clip":id?,"corners":[[x,y],[x,y],[x,y],[x,y]]? (default: the middle half of the picture),"time":t?,"direction":"forward"|"backward"?,"frames":n?,"wait":bool?}"#,
             enabled: always,
             run: track,
             journal: false,
@@ -72,8 +72,24 @@ fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-fn corners_p(p: &Value) -> Result<[Vec2; 4]> {
+/// The plane to follow when none is given: the middle half of the picture (clip pixels), upper
+/// left, upper right, lower right, lower left.
+pub(crate) fn default_corners(size: (u32, u32)) -> [Vec2; 4] {
+    let (w, h) = (f64::from(size.0), f64::from(size.1));
+    [Vec2::new(w * 0.25, h * 0.25), Vec2::new(w * 0.75, h * 0.25), Vec2::new(w * 0.75, h * 0.75), Vec2::new(w * 0.25, h * 0.75)]
+}
+
+fn corners_p(p: &Value, size: Option<(u32, u32)>) -> Result<[Vec2; 4]> {
     const C: &str = "tracking.plane";
+    if p.get("corners").is_none_or(Value::is_null)
+        && let Some(size) = size
+    {
+        let corners = default_corners(size);
+        if !cfa4_render::plane::is_sane(&corners) {
+            return Err(bad(C, "the picture is too small to follow a plane in"));
+        }
+        return Ok(corners);
+    }
     let list = p.get("corners").and_then(Value::as_array).filter(|a| a.len() == 4).ok_or_else(|| bad(C, "`corners` is four [x, y] points"))?;
     let mut out = [Vec2::new(0.0, 0.0); 4];
     for (slot, v) in out.iter_mut().zip(list) {
@@ -92,7 +108,6 @@ fn corners_p(p: &Value) -> Result<[Vec2; 4]> {
 
 fn track(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "tracking.plane";
-    let corners = corners_p(p)?;
     let clip = target_clip(s, p)?;
     let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
     let (_, it) = seq.find_item(clip).ok_or_else(|| bad(C, "no such clip"))?;
@@ -126,6 +141,7 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let src = s.source(it.item).ok_or_else(|| EngineError::Other("the clip has no media to track".into()))?;
     let size = cfa4_render::source_size(&s.project, it.item).ok_or_else(|| bad(C, "the clip has no picture"))?;
+    let corners = corners_p(p, Some(size))?;
     let scale = (TRACK_MAX_WIDTH / f64::from(size.0.max(1))).min(1.0) as f32;
     let jid = s.jobs.iter().map(|j| j.id).chain(s.plane_tracks.iter().map(|j| j.job)).max().unwrap_or(0) + 1;
     let label = format!("Track plane ({})", if backward { "backward" } else { "forward" });

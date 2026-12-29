@@ -94,6 +94,8 @@ const OP_GLITCH_WAVE: u32 = 57;
 const OP_GLITCH_LINE_BLOCK: u32 = 58;
 const OP_GLITCH_NOISE: u32 = 59;
 const OP_GLITCH_STRIPE: u32 = 60;
+const OP_HALATION_SOURCE: u32 = 74;
+const OP_HALATION_APPLY: u32 = 75;
 
 /// Working textures an op with explicit routing ([`Step::slots`]) may use: its input and four more.
 const SLOTS: usize = 5;
@@ -288,6 +290,19 @@ fn steps(op: &FxOp) -> Vec<Step> {
                     s.unsharp_blur = true;
                 }
                 let mut s = step(OP_LOW_LIGHT_APPLY, [*show as u32, 0, 0, 0], &[*k, *max_gain]);
+                s.combine = true;
+                out.push(s);
+            }
+        }
+        FxOp::Halation { thr, tint, rx, ry } => {
+            if tint.iter().any(|v| *v > 0.0) && !(rx.is_empty() && ry.is_empty()) {
+                out.push(step(OP_HALATION_SOURCE, [0; 4], &[*thr]));
+                boxes(rx, false, false, &mut out);
+                boxes(ry, true, false, &mut out);
+                for s in &mut out {
+                    s.unsharp_blur = true;
+                }
+                let mut s = step(OP_HALATION_APPLY, [0; 4], &[*thr, tint[0], tint[1], tint[2]]);
                 s.combine = true;
                 out.push(s);
             }

@@ -24,6 +24,23 @@ pub(crate) fn cfa4_hevc_mp4() -> Vec<u8> {
 /// [`cfa4_hevc_mp4`]; with `in_band`, every IDR sample also carries the VPS / SPS / PPS (as in
 /// `hev1` streams).
 pub(crate) fn cfa4_hevc_mp4_with(in_band: bool) -> Vec<u8> {
+    cfa4_hevc_mp4_build(in_band, false)
+}
+
+/// The HDR Vivid dynamic-metadata SEI of source picture `i` of [`cfa4_hevc_mp4_vivid`]: the average
+/// max-RGB value identifies the picture.
+pub(crate) fn vivid_payload(i: usize) -> cfa4_hdrvivid::T35Payload {
+    use cfa4_hdrvivid::{Body, Dynamic, T35Payload};
+    let body = Body { average_maxrgb_pq: 100 + i as u16, maximum_maxrgb_pq: 4000, ..Default::default() };
+    T35Payload { terminal_provide_code: 4, terminal_provide_oriented_code: 5, metadata: Dynamic { system_start_code: 1, body: Some(body) } }
+}
+
+/// [`cfa4_hevc_mp4`] with an HDR Vivid SEI in front of every picture.
+pub(crate) fn cfa4_hevc_mp4_vivid() -> Vec<u8> {
+    cfa4_hevc_mp4_build(false, true)
+}
+
+fn cfa4_hevc_mp4_build(in_band: bool, vivid: bool) -> Vec<u8> {
     use cfa4_hevc::encode::{Encoder, EncoderConfig, PacketFormat, YuvFrame};
     let mut cfg = EncoderConfig::new(64, 48, 25, 1);
     cfg.keyint = 10;
@@ -44,8 +61,15 @@ pub(crate) fn cfa4_hevc_mp4_with(in_band: bool) -> Vec<u8> {
         prefix.extend((ps.len() as u32).to_be_bytes());
         prefix.extend(ps);
     }
-    for p in &packets {
-        let data = if in_band && p.keyframe { [prefix.as_slice(), &p.data].concat() } else { p.data.clone() };
+    for (i, p) in packets.iter().enumerate() {
+        let mut data = if in_band && p.keyframe { [prefix.as_slice(), &p.data].concat() } else { p.data.clone() };
+        if vivid {
+            let nal = cfa4_hdrvivid::embed::dynamic_sei_nal(cfa4_hdrvivid::embed::SeiCodec::Hevc, &vivid_payload(i)).unwrap();
+            let mut with = (nal.len() as u32).to_be_bytes().to_vec();
+            with.extend(nal);
+            with.extend(data);
+            data = with;
+        }
         mux.write_sample(t, WriteSample { data: &data, duration: 1, composition_offset: (p.pts - p.dts) as i32, is_sync: p.keyframe }).unwrap();
     }
     mux.finish().unwrap().into_inner()

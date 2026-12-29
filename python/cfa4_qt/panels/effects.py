@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import QMimeData, QModelIndex, QPoint, QRect, QSettings, QSize, Qt, Signal
+from PySide6.QtCore import QMimeData, QModelIndex, QPersistentModelIndex, QPoint, QRect, QSettings, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QDrag, QFont, QIcon, QImage, QPainter, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, tr
 
 EFFECT_MIME = "application/x-cfa4-effect"  # an effect id, `preset:<name>` or `lumetri:<name>`
@@ -73,7 +74,7 @@ def _icon(kind: str, accent: bool = False) -> QIcon:
             p.drawLine(1, 13, 13, 1)
         else:
             f = QFont(p.font())
-            f.setPixelSize(7)
+            f.setPixelSize(scale.font_px(7))
             p.setFont(f)
             p.drawText(QRect(1, 1, 12, 12), Qt.AlignmentFlag.AlignCenter, "fx")
     p.end()
@@ -83,7 +84,7 @@ def _icon(kind: str, accent: bool = False) -> QIcon:
 class BadgeDelegate(QStyledItemDelegate):
     """Paints an effect row's badges (accelerated / 32-bit / YUV) at the right, as egui's."""
 
-    def paint(self, p: QPainter, opt: QStyleOptionViewItem, index: QModelIndex) -> None:
+    def paint(self, p: QPainter, opt: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         super().paint(p, opt, index)
         badges = index.data(ROLE_BADGES)
         if not badges:
@@ -91,7 +92,7 @@ class BadgeDelegate(QStyledItemDelegate):
         t = theme.current()
         p.save()
         f = QFont(opt.font)
-        f.setPixelSize(9)
+        f.setPixelSize(scale.font_px(9))
         p.setFont(f)
         x = opt.rect.right() - 8
         for label in badges:
@@ -148,7 +149,7 @@ class PresetGrid(QListWidget):
         super().__init__(parent)
         self.setObjectName("effects.presetGrid")
         self.setViewMode(QListWidget.ViewMode.IconMode)
-        self.setIconSize(QSize(150, 84))
+        self.setIconSize(QSize(scale.px(150), scale.px(84)))
         self.setGridSize(QSize(158, 112))
         self.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.setMovement(QListWidget.Movement.Static)
@@ -188,7 +189,7 @@ class EffectsPanel(QWidget):
         self.tree = EffectTree(self)
         self.tree.setObjectName("effects.tree")
         self.tree.setHeaderHidden(True)
-        self.tree.setIconSize(QSize(32, 18))  # a Lumetri preset's thumbnail; the 14 px icons stay 14 px
+        self.tree.setIconSize(QSize(scale.px(32), scale.px(18)))  # a Lumetri preset's thumbnail; the 14 px icons stay 14 px
         self.tree.setItemDelegate(BadgeDelegate(self.tree))
         self.tree.setDragEnabled(True)
         self.tree.setIndentation(16)
@@ -210,7 +211,7 @@ class EffectsPanel(QWidget):
         body.addWidget(self.tree, 1)
         body.addWidget(self.grid, 1)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 2, 2)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(2), scale.px(2))
         layout.addWidget(self.search)
         layout.addLayout(body, 1)
         self._building = False
@@ -279,10 +280,12 @@ class EffectsPanel(QWidget):
                 if icon is not None:
                     it.setIcon(0, icon)
             for i in range(it.childCount()):
-                walk(it.child(i))
+                if (child := it.child(i)) is not None:
+                    walk(child)
 
         for i in range(self.tree.topLevelItemCount()):
-            walk(self.tree.topLevelItem(i))
+            if (top := self.tree.topLevelItem(i)) is not None:
+                walk(top)
         for i in range(self.grid.count()):
             it = self.grid.item(i)
             icon = self.thumbs.get((str(it.data(ROLE_ID))[len("lumetri:"):], 160))
@@ -312,7 +315,10 @@ class EffectsPanel(QWidget):
 
     def _rebuild(self) -> None:
         q = self.search.text().strip().lower()
-        match = lambda name: not q or q in str(name).lower() or q in tr(str(name)).lower()
+
+        def match(name: object) -> bool:
+            return not q or q in str(name).lower() or q in tr(str(name)).lower()
+
         self._building = True
         self.tree.setUpdatesEnabled(False)
         self.tree.clear()
@@ -340,11 +346,11 @@ class EffectsPanel(QWidget):
                     items = [p for p in presets if p.get("folder") == sub]
                     if not items:
                         continue
-                    s = self._folder(f, f"{top}/{sub}", str(sub))
-                    folders.append(s)
+                    sub_folder = self._folder(f, f"{top}/{sub}", str(sub))
+                    folders.append(sub_folder)
                     for p in items:
                         name = str(p.get("name"))
-                        it = self._leaf(s, f"lumetri:{name}", "lumetri", name, str(p.get("description") or ""))
+                        it = self._leaf(sub_folder, f"lumetri:{name}", "lumetri", name, str(p.get("description") or ""))
                         icon = self.thumb(name, 64)
                         if icon is not None:
                             it.setIcon(0, icon)
@@ -399,7 +405,7 @@ class EffectsPanel(QWidget):
     def _show_grid(self) -> None:
         wide = self.width() > WIDE_PX and self.grid_folder is not None
         self.grid.setVisible(wide)
-        self.tree.setMaximumWidth(300 if wide else 16_777_215)
+        self.tree.setMaximumWidth(scale.px(300) if wide else 16_777_215)
         if not wide:
             return
         names = [str(p.get("name")) for p in self.lumetri.get("presets") or [] if isinstance(p, dict) and p.get("folder") == self.grid_folder]
@@ -425,7 +431,7 @@ class EffectsPanel(QWidget):
             it = view.currentItem() if view is not None else None
             if it is None:
                 continue
-            if view is self.tree:
+            if isinstance(it, QTreeWidgetItem):
                 if it.data(0, ROLE_KIND) in ("folder", None):
                     continue
                 eid, kind = str(it.data(0, ROLE_ID)), it.data(0, ROLE_KIND)

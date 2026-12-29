@@ -1,4 +1,5 @@
-//! DV encoder: 25 Mbit/s DV (IEC 61834-2), DVCPRO 25 and DVCPRO 50 (SMPTE 314M) frames.
+//! DV encoder: 25 Mbit/s DV (IEC 61834-2), DVCPRO 25 and DVCPRO 50 (SMPTE 314M) and DVCPRO HD
+//! (SMPTE 370M, 100 Mbit/s) frames.
 //!
 //! The inverse of the decoder, built on the same tables: every DCT block is transformed (8-8,
 //! or 2-4-8 when its two fields differ much more than its neighbouring lines), weighted and
@@ -13,40 +14,76 @@
 //! blocks with an AAUX source pack: 16-bit PCM at 48 kHz, two channels (silence when no sound is
 //! given). Written from the decoder's structure and the published DIF layout; no encoder source
 //! (libdv, FFmpeg) was read.
+//!
+//! DVCPRO HD (DV-5e) is the inverse of `pro.rs`: the macroblocks sit where the decoder puts them
+//! (`pro::coords`), each has eight 8x8 blocks (Y0-Y3, Cr0, Cr1, Cb0, Cb1) in smaller areas, the
+//! DCT is always 8x8, a field-coded macroblock (mode bit of the blocks) holds alternate lines, and
+//! the DV100 quantiser takes the QNO as an index into a table of steps that grow with the QNO
+//! (at 25 and 50 Mbit/s a higher QNO is finer). The frame has no sound yet (DV-5f).
 
 use crate::dif::{Aspect, BLOCK_SIZE, ChromaFormat, Format, SEQUENCE_SIZE, System, sct};
 use crate::layout::{self, Shape};
+use crate::pro::{self, Kind};
 use crate::subcode::{TIMECODE_PACK, Timecode};
 use crate::{Error, Result, idct, quant, vlc};
+
+/// Picture layout of a DVCPRO HD frame.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum HdLayout {
+    /// 1080i: 1280 x 1080 at 59.94 fields/s ([`System::Lines525`]) or 1440 x 1080 at 50 fields/s
+    /// ([`System::Lines625`]), four DIF channels.
+    #[default]
+    Interlaced1080,
+    /// 720p: 960 x 720 at 59.94 ([`System::Lines525`]) or 50 ([`System::Lines625`]) frames/s,
+    /// two DIF channels.
+    Progressive720,
+}
 
 /// What to encode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EncoderConfig {
     pub system: System,
     /// [`Format::Dv25`] (4:1:1 at 525 lines, 4:2:0 at 625), [`Format::Dvcpro25`] (4:1:1) or
-    /// [`Format::Dvcpro50`] (4:2:2, two channels of DIF sequences).
+    /// [`Format::Dvcpro50`] (4:2:2, two channels of DIF sequences) or [`Format::DvcproHd`]
+    /// (4:2:2, 16:9, [`EncoderConfig::hd`] says which picture layout).
     pub format: Format,
     pub aspect: Aspect,
+    /// Picture layout of [`Format::DvcproHd`] (ignored by the other formats).
+    pub hd: HdLayout,
 }
 
 impl EncoderConfig {
     /// Chroma format of the pictures the encoder takes.
     pub fn chroma(&self) -> ChromaFormat {
         match (self.format, self.system) {
-            (Format::Dvcpro50, _) => ChromaFormat::Yuv422,
+            (Format::Dvcpro50 | Format::DvcproHd, _) => ChromaFormat::Yuv422,
             (Format::Dv25, System::Lines625) => ChromaFormat::Yuv420,
             _ => ChromaFormat::Yuv411,
         }
     }
 
-    /// DIF channels: 2 for DVCPRO 50, else 1.
+    /// DIF channels: 2 for DVCPRO 50 and 720p, 4 for 1080i, else 1.
     fn channels(&self) -> usize {
-        if self.format == Format::Dvcpro50 { 2 } else { 1 }
+        match (self.format, self.hd) {
+            (Format::Dvcpro50, _) | (Format::DvcproHd, HdLayout::Progressive720) => 2,
+            (Format::DvcproHd, HdLayout::Interlaced1080) => 4,
+            _ => 1,
+        }
     }
 
-    /// Picture size (720 × 480 or 720 × 576).
+    fn is_hd(&self) -> bool {
+        self.format == Format::DvcproHd
+    }
+
+    /// Picture size: 720 × 480 or 720 × 576; DVCPRO HD 1280 × 1080 (60i), 1440 × 1080 (50i) or
+    /// 960 × 720.
     pub fn size(&self) -> (u32, u32) {
-        (720, if self.system == System::Lines525 { 480 } else { 576 })
+        let ntsc = self.system == System::Lines525;
+        match (self.format, self.hd) {
+            (Format::DvcproHd, HdLayout::Interlaced1080) => (if ntsc { 1280 } else { 1440 }, 1080),
+            (Format::DvcproHd, HdLayout::Progressive720) => (960, 720),
+            _ => (720, if ntsc { 480 } else { 576 }),
+        }
     }
 
     /// DIF sequences per channel.
@@ -60,12 +97,17 @@ impl EncoderConfig {
     }
 
     fn apt(&self) -> u8 {
-        u8::from(matches!(self.format, Format::Dvcpro25 | Format::Dvcpro50))
+        u8::from(matches!(self.format, Format::Dvcpro25 | Format::Dvcpro50 | Format::DvcproHd))
     }
 
     /// The stream type of the VAUX source pack.
     fn stype(&self) -> u8 {
-        if self.format == Format::Dvcpro50 { 4 } else { 0 }
+        match (self.format, self.hd) {
+            (Format::Dvcpro50, _) => 4,
+            (Format::DvcproHd, HdLayout::Interlaced1080) => 0x14,
+            (Format::DvcproHd, HdLayout::Progressive720) => 0x18,
+            _ => 0,
+        }
     }
 
     /// Audio samples per channel the frame `index` (from 0) of a stream carries at 48 kHz: 1920 at
@@ -82,7 +124,7 @@ impl EncoderConfig {
 
 /// One picture in the encoder's chroma format ([`EncoderConfig::chroma`]): tight 8-bit planes,
 /// luma `width × height`, chroma `width / 4 × height` (4:1:1), `width / 2 × height / 2` (4:2:0)
-/// or `width / 2 × height` (4:2:2).
+/// or `width / 2 × height` (4:2:2); [`EncoderConfig::size`] gives the luma size.
 #[derive(Clone, Copy, Debug)]
 pub struct EncoderInput<'a> {
     pub y: &'a [u8],
@@ -103,21 +145,46 @@ pub struct Encoder {
     frames: u64,
 }
 
-/// Second byte of a DIF block ID: the sequence number, the channel (FSC) and reserved bits.
+/// Second byte of a DIF block ID: the sequence number, the channel (FSC bit for the odd channel,
+/// the reserved bit below it cleared for the second pair of channels of 1080i) and reserved bits.
 fn dif_id1(seq: usize, chan: usize) -> u8 {
-    ((seq as u8) << 4) | ((chan as u8 & 1) << 3) | 0x07
+    ((seq as u8) << 4) | ((chan as u8 & 1) << 3) | if chan >= 2 { 0x03 } else { 0x07 }
 }
 
-/// Bits of the AC data area of each block of a macroblock (Y0-Y3: 14 bytes, Cr, Cb: 10, less
-/// the 12 bits of DC, DCT mode and class).
-const AREA_BITS: [usize; 6] = [100, 100, 100, 100, 68, 68];
-/// First byte of each block's area in a video DIF block.
-const AREA_START: [usize; 6] = [4, 18, 32, 46, 60, 70];
-const SEGMENT_BITS: usize = 5 * (4 * 100 + 2 * 68);
+/// Where the coded bits of a macroblock go: the blocks of a macroblock and their areas.
+struct Geometry {
+    /// First byte of each block's area in a video DIF block.
+    start: &'static [usize],
+    /// Bits of the AC data area of each block (the area less the 12 bits of DC, DCT mode and class).
+    bits: &'static [usize],
+    /// AC bits of a whole segment (five macroblocks).
+    segment_bits: usize,
+    /// DV100: the quantisation steps grow with the QNO (otherwise they shrink).
+    steps_grow: bool,
+}
+
+/// 25 and 50 Mbit/s: Y0-Y3 in 14-byte areas, Cr and Cb in 10-byte areas.
+const SD_GEOMETRY: Geometry =
+    Geometry { start: &[4, 18, 32, 46, 60, 70], bits: &[100, 100, 100, 100, 68, 68], segment_bits: 5 * (4 * 100 + 2 * 68), steps_grow: false };
+/// 100 Mbit/s: Y0-Y3, Cr0, Cr1 in 10-byte areas, Cb0, Cb1 in 8-byte areas.
+const HD_GEOMETRY: Geometry =
+    Geometry { start: &[4, 14, 24, 34, 44, 54, 64, 72], bits: &[68, 68, 68, 68, 68, 68, 52, 52], segment_bits: 5 * (6 * 68 + 2 * 52), steps_grow: true };
+
+impl Geometry {
+    /// The QNOs from the finest quantisation to the coarsest. DV100 QNO 0 and 1 are the same step.
+    fn finest_first(&self) -> Vec<u8> {
+        if self.steps_grow { (1..=15).collect() } else { (0..=15).rev().collect() }
+    }
+
+    /// The QNOs finer than `q`, the finest first.
+    fn finer_than(&self, q: u8) -> Vec<u8> {
+        self.finest_first().into_iter().take_while(|&f| f != q).collect()
+    }
+}
 
 impl Encoder {
     pub fn new(cfg: EncoderConfig) -> Result<Self> {
-        if !matches!(cfg.format, Format::Dv25 | Format::Dvcpro25 | Format::Dvcpro50) {
+        if !matches!(cfg.format, Format::Dv25 | Format::Dvcpro25 | Format::Dvcpro50 | Format::DvcproHd) {
             return Err(Error::Unsupported(cfg.format));
         }
         Ok(Self { cfg, threads: cfg!(feature = "threads"), frames: 0 })
@@ -142,10 +209,30 @@ impl Encoder {
         if input.y.len() < w * h || input.cb.len() < cw * ch || input.cr.len() < cw * ch {
             return Err(Error::Input(format!("planes of {w}x{h} ({cw}x{ch} chroma) expected")));
         }
-        let pic = Planes { y: input.y, cb: input.cb, cr: input.cr, w, cw, chroma: cfg.chroma() };
+        let hd = cfg.is_hd().then(|| Hd { kind: hd_kind(&cfg), is720: cfg.hd == HdLayout::Progressive720 });
+        let pic = Planes { y: input.y, cb: input.cb, cr: input.cr, w, cw, chroma: cfg.chroma(), hd };
         let mut frame = vec![0xffu8; cfg.frame_size()];
         let seqs = cfg.sequences();
-        let jobs: Vec<(usize, usize, usize)> = (0..cfg.channels()).flat_map(|c| (0..seqs).flat_map(move |s| (0..27).map(move |k| (c, s, k)))).collect();
+        let (width, is720) = (w as u32, cfg.hd == HdLayout::Progressive720);
+        let skipped = |c: usize, s: usize| cfg.is_hd() && pro::skipped_by(width, is720, c, s);
+        let jobs: Vec<(usize, usize, usize)> = (0..cfg.channels())
+            .flat_map(|c| (0..seqs).map(move |s| (c, s)))
+            .filter(|&(c, s)| !skipped(c, s))
+            .flat_map(|(c, s)| (0..27).map(move |k| (c, s, k)))
+            .collect();
+        // video segments the picture does not use (1080i50 sequence 11 of channels 1-3, 720p50
+        // sequences 10 and 11) hold zeros
+        for c in 0..cfg.channels() {
+            for s in (0..seqs).filter(|&s| skipped(c, s)) {
+                for n in 0..135 {
+                    let at = (c * seqs + s) * SEQUENCE_SIZE + (6 + (n / 15) * 16 + 1 + n % 15) * BLOCK_SIZE;
+                    if let Some(dst) = frame.get_mut(at..at + BLOCK_SIZE) {
+                        dst.fill(0);
+                        dst[..3].copy_from_slice(&[(sct::VIDEO << 5) | 0x1f, dif_id1(s, c), n as u8]);
+                    }
+                }
+            }
+        }
         let run = |&(c, s, k): &(usize, usize, usize)| encode_segment(&pic, seqs, c, s, k);
         #[cfg(feature = "threads")]
         let segments: Vec<[[u8; BLOCK_SIZE]; 5]> = if self.threads {
@@ -306,6 +393,22 @@ struct Planes<'a> {
     w: usize,
     cw: usize,
     chroma: ChromaFormat,
+    hd: Option<Hd>,
+}
+
+/// What the DVCPRO HD macroblock placement and quantiser depend on.
+#[derive(Clone, Copy)]
+struct Hd {
+    kind: Kind,
+    is720: bool,
+}
+
+fn hd_kind(cfg: &EncoderConfig) -> Kind {
+    match (cfg.hd, cfg.system) {
+        (HdLayout::Progressive720, _) => Kind::Hd960,
+        (HdLayout::Interlaced1080, System::Lines525) => Kind::Hd1280,
+        (HdLayout::Interlaced1080, System::Lines625) => Kind::Hd1440,
+    }
 }
 
 /// `w × h` pixels at (`x`, `y`) of `plane` into `dst` at column `dst_x`.
@@ -356,11 +459,22 @@ fn interlaced(p: &[u8; 64]) -> bool {
     adjacent > 256 && adjacent * 3 > same_field * 7
 }
 
+/// The quantiser of a block.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Quant {
+    /// 25 and 50 Mbit/s (IEC 61834-2, SMPTE 314M).
+    Sd,
+    /// DV100: 720p or 1080 weights, luma or chroma.
+    Hd { is720: bool, chroma: bool },
+}
+
 /// One transformed block, ready to quantise.
 struct Coded {
     dc: i32,
+    /// 2-4-8 DCT (25 / 50 Mbit/s), or the field-coded flag of a DVCPRO HD macroblock.
     mode248: bool,
     class: u8,
+    quant: Quant,
     /// Coefficients in zigzag order (index 0 unused).
     zz: [f32; 64],
 }
@@ -384,14 +498,26 @@ fn transform(p: &[u8; 64]) -> Coded {
         _ => 0,
     };
     let dc = ((c[0] / 4.0).round() as i32).clamp(-256, 255);
-    Coded { dc, mode248, class, zz }
+    Coded { dc, mode248, class, quant: Quant::Sd, zz }
 }
 
 /// Quantised amplitudes (zigzag order) of a block at `qno`.
 fn quantise(b: &Coded, qno: u8) -> [i16; 64] {
+    let mut a = [0i16; 64];
+    if let Quant::Hd { is720, chroma } = b.quant {
+        // the decoder's coefficient is `a * step * weight / 2^14` with `step = QSTEP[qno] << (class + 9)`
+        let w = pro::hd_weights(is720, chroma);
+        let step = (pro::DV100_QSTEP[usize::from(qno & 15)] << (u32::from(b.class & 3) + 9)) as f32;
+        for i in 1..64 {
+            let v = b.zz[i] * 16384.0 / (step * w[i] as f32);
+            // rounding with a small dead zone
+            let m = (v.abs() + 0.45).floor().min(255.0) as i16;
+            a[i] = if v < 0.0 { -m } else { m };
+        }
+        return a;
+    }
     let (f, extra) = quant::factors(b.mode248, b.class, qno);
     let scan = if b.mode248 { &quant::SCAN_248 } else { &quant::SCAN_88 };
-    let mut a = [0i16; 64];
     for i in 1..64 {
         let v = b.zz[i] / (f[usize::from(scan[i] & 63)] * extra);
         // rounding with a small dead zone
@@ -483,39 +609,154 @@ impl Bits {
     }
 }
 
-/// The coded bits of a macroblock's six blocks at `qno`.
-fn code_mb(blocks: &[Coded; 6], qno: u8) -> [Bits; 6] {
+/// The coded bits of a macroblock's blocks at `qno`.
+fn code_mb(blocks: &[Coded], qno: u8) -> Vec<Bits> {
     let t = vlc_table();
-    std::array::from_fn(|i| {
-        let mut b = Bits::default();
-        t.block(&quantise(&blocks[i], qno), &mut b);
-        b
-    })
+    blocks
+        .iter()
+        .map(|blk| {
+            let mut b = Bits::default();
+            t.block(&quantise(blk, qno), &mut b);
+            b
+        })
+        .collect()
 }
 
-fn total(mbs: &[[Bits; 6]]) -> usize {
+fn total(mbs: &[Vec<Bits>]) -> usize {
     mbs.iter().flat_map(|m| m.iter()).map(|b| b.0.len()).sum()
 }
 
 fn encode_segment(pic: &Planes<'_>, seqs: usize, chan: usize, seq: usize, k: usize) -> [[u8; BLOCK_SIZE]; 5] {
-    let mbs: Vec<[Coded; 6]> = (0..5)
+    if let Some(hd) = pic.hd {
+        let mbs: Vec<Vec<Coded>> = (0..5)
+            .map(|m| {
+                let (x, y) = pro::coords(hd.kind, seqs, chan, seq, k, m);
+                encode_mb_hd(pic, hd, x, y)
+            })
+            .collect();
+        return fit_segment(mbs, &HD_GEOMETRY);
+    }
+    let mbs: Vec<Vec<Coded>> = (0..5)
         .map(|m| {
             let px = if pic.chroma == ChromaFormat::Yuv422 {
-                let (x, y) = crate::pro::sd422_position(seqs, chan, seq, k, m);
+                let (x, y) = pro::sd422_position(seqs, chan, seq, k, m);
                 fetch422(pic, x * 8, y * 8)
             } else {
                 let (x, y, shape) = layout::place(pic.chroma, seqs, seq, k, m);
                 fetch(pic, x, y, shape)
             };
-            std::array::from_fn(|i| if pic.chroma == ChromaFormat::Yuv422 && matches!(i, 1 | 3) { dummy() } else { transform(&px[i]) })
+            (0..6).map(|i| if pic.chroma == ChromaFormat::Yuv422 && matches!(i, 1 | 3) { dummy() } else { transform(&px[i]) }).collect()
         })
         .collect();
-    fit_segment(mbs)
+    fit_segment(mbs, &SD_GEOMETRY)
+}
+
+/// `rows` lines (every `step`-th line from `y`) of `w` pixels at (`x`, `y`) of `plane` into `dst`
+/// from its row `dst_row`, column `dst_x`: the inverse of the decoder's `put`.
+#[allow(clippy::too_many_arguments)]
+fn get_lines(plane: &[u8], stride: usize, x: usize, y: usize, step: usize, w: usize, rows: usize, dst: &mut [u8; 64], dst_row: usize, dst_x: usize) {
+    for r in 0..rows {
+        let at = (y + r * step) * stride + x;
+        let to = (dst_row + r) * 8 + dst_x;
+        if let (Some(src), Some(d)) = (plane.get(at..at + w), dst.get_mut(to..to + w)) {
+            d.copy_from_slice(src);
+        }
+    }
+}
+
+/// The eight 8x8 blocks (Y0-Y3, Cr0, Cr1, Cb0, Cb1) of a DVCPRO HD macroblock at (`mx`, `my`) in
+/// units of 8 pixels, as the decoder (`pro::place`) puts them: 16x16 luma and 8x16 chroma (a field
+/// macroblock splits them into the two fields), or in the last 8 lines of a 1080 picture 32x8 luma
+/// and 16x8 chroma.
+fn fetch_hd(p: &Planes<'_>, mx: usize, my: usize, field: bool) -> [[u8; 64]; 8] {
+    let mut b = [[128u8; 64]; 8];
+    let (px, py, cx) = (mx * 8, my * 8, mx * 4);
+    let (w, cw) = (p.w, p.cw);
+    if my == pro::LAST_ROW_1080 {
+        if field {
+            for (i, (dx, dy)) in [(0, 0), (8, 0), (0, 1), (8, 1)].into_iter().enumerate() {
+                get_lines(p.y, w, px + dx, py + dy, 2, 8, 4, &mut b[i], 0, 0);
+                get_lines(p.y, w, px + dx + 16, py + dy, 2, 8, 4, &mut b[i], 4, 0);
+            }
+            for (plane, first) in [(p.cr, 4), (p.cb, 6)] {
+                for dy in 0..2 {
+                    get_lines(plane, cw, cx, py + dy, 2, 8, 4, &mut b[first + dy], 0, 0);
+                    get_lines(plane, cw, cx + 8, py + dy, 2, 8, 4, &mut b[first + dy], 4, 0);
+                }
+            }
+        } else {
+            for (i, blk) in b.iter_mut().take(4).enumerate() {
+                get_lines(p.y, w, px + 8 * i, py, 1, 8, 8, blk, 0, 0);
+            }
+            for (plane, first) in [(p.cr, 4), (p.cb, 6)] {
+                get_lines(plane, cw, cx, py, 1, 8, 8, &mut b[first], 0, 0);
+                get_lines(plane, cw, cx + 8, py, 1, 8, 8, &mut b[first + 1], 0, 0);
+            }
+        }
+        return b;
+    }
+    let (step, down) = if field { (2, 1) } else { (1, 8) };
+    for (i, blk) in b.iter_mut().take(4).enumerate() {
+        get_lines(p.y, w, px + 8 * (i & 1), py + down * (i >> 1), step, 8, 8, blk, 0, 0);
+    }
+    for (plane, first) in [(p.cr, 4), (p.cb, 6)] {
+        get_lines(plane, cw, cx, py, step, 8, 8, &mut b[first], 0, 0);
+        get_lines(plane, cw, cx, py + down, step, 8, 8, &mut b[first + 1], 0, 0);
+    }
+    b
+}
+
+/// Whether the lines of one field of the luma of a DVCPRO HD macroblock differ much less from
+/// each other than from the lines of the other field (motion between the fields): the
+/// macroblock is then field-coded.
+fn hd_field(p: &Planes<'_>, mx: usize, my: usize) -> bool {
+    let (x, y) = (mx * 8, my * 8);
+    let (w, rows) = if my == pro::LAST_ROW_1080 { (32, 8) } else { (16, 16) };
+    let line = |r: usize| p.y.get((y + r) * p.w + x..(y + r) * p.w + x + w);
+    let d = |a: usize, b: usize| -> u32 {
+        match (line(a), line(b)) {
+            (Some(l), Some(m)) => l.iter().zip(m).map(|(&u, &v)| u32::from(u.abs_diff(v))).sum(),
+            _ => 0,
+        }
+    };
+    let adjacent: u32 = (0..rows - 1).map(|r| d(r, r + 1)).sum();
+    let same_field: u32 = (0..rows - 2).map(|r| d(r, r + 2)).sum();
+    adjacent * 2 > 9 * (w * (rows - 1)) as u32 && adjacent * 3 > same_field * 7
+}
+
+/// The class of a DV100 block from its largest weighted coefficient at the finest step: busy
+/// blocks get the coarser steps of higher classes, and always one where the amplitudes stay
+/// below 256 at the finest QNO.
+fn hd_class(zz: &[f32; 64], weights: &[u32; 64]) -> u8 {
+    let max = (1..64).map(|i| zz[i].abs() * 32.0 / weights[i] as f32).fold(0f32, f32::max);
+    match max {
+        m if m > 960.0 => 3,
+        m if m > 480.0 => 2,
+        m if m > 192.0 => 1,
+        _ => 0,
+    }
+}
+
+fn transform_hd(p: &[u8; 64], field: bool, is720: bool, chroma: bool) -> Coded {
+    let c = idct::fdct_88(p);
+    let mut zz = [0f32; 64];
+    for (i, z) in zz.iter_mut().enumerate().skip(1) {
+        *z = c[usize::from(quant::SCAN_88[i] & 63)];
+    }
+    let class = hd_class(&zz, pro::hd_weights(is720, chroma));
+    let dc = ((c[0] / 4.0).round() as i32).clamp(-256, 255);
+    Coded { dc, mode248: field, class, quant: Quant::Hd { is720, chroma }, zz }
+}
+
+/// The eight transformed blocks of the DVCPRO HD macroblock at (`mx`, `my`).
+fn encode_mb_hd(p: &Planes<'_>, hd: Hd, mx: usize, my: usize) -> Vec<Coded> {
+    let field = !hd.is720 && hd_field(p, mx, my);
+    fetch_hd(p, mx, my, field).iter().enumerate().map(|(i, blk)| transform_hd(blk, field, hd.is720, i >= 4)).collect()
 }
 
 /// The unused luma slots of a DVCPRO 50 macroblock: DC at its lowest, no coefficients.
 fn dummy() -> Coded {
-    Coded { dc: -256, mode248: false, class: 0, zz: [0.0; 64] }
+    Coded { dc: -256, mode248: false, class: 0, quant: Quant::Sd, zz: [0.0; 64] }
 }
 
 /// The six block slots of a DVCPRO 50 macroblock (16x8 pixels at luma (`x`, `y`)): Y0, unused,
@@ -530,25 +771,26 @@ fn fetch422(p: &Planes<'_>, x: usize, y: usize) -> [[u8; 64]; 6] {
 }
 
 /// Quantise the five macroblocks of a segment to fit and lay them out in five DIF blocks.
-fn fit_segment(mut mbs: Vec<[Coded; 6]>) -> [[u8; BLOCK_SIZE]; 5] {
+fn fit_segment(mut mbs: Vec<Vec<Coded>>, geom: &Geometry) -> [[u8; BLOCK_SIZE]; 5] {
     // the finest common QNO that fits, then finer QNOs for single macroblocks while it still fits
-    let mut qno = [0u8; 5];
-    let mut coded: Vec<[Bits; 6]> = Vec::new();
-    for q in (0..=15u8).rev() {
-        let c: Vec<[Bits; 6]> = mbs.iter().map(|b| code_mb(b, q)).collect();
-        if total(&c) <= SEGMENT_BITS || q == 0 {
+    let order = geom.finest_first();
+    let mut qno = [order.last().copied().unwrap_or(0); 5];
+    let mut coded: Vec<Vec<Bits>> = Vec::new();
+    for (n, &q) in order.iter().enumerate() {
+        let c: Vec<Vec<Bits>> = mbs.iter().map(|b| code_mb(b, q)).collect();
+        if total(&c) <= geom.segment_bits || n + 1 == order.len() {
             qno = [q; 5];
             coded = c;
             break;
         }
     }
     for m in 0..5 {
-        for q in (qno[m] + 1..=15).rev() {
+        for q in geom.finer_than(qno[m]) {
             let Some(mb) = mbs.get(m) else { break };
             let c = code_mb(mb, q);
             let before: usize = coded.get(m).map_or(0, |b| b.iter().map(|x| x.0.len()).sum());
             let after: usize = c.iter().map(|x| x.0.len()).sum();
-            if total(&coded) - before + after <= SEGMENT_BITS {
+            if total(&coded) - before + after <= geom.segment_bits {
                 if let Some(slot) = coded.get_mut(m) {
                     *slot = c;
                 }
@@ -557,18 +799,18 @@ fn fit_segment(mut mbs: Vec<[Coded; 6]>) -> [[u8; BLOCK_SIZE]; 5] {
             }
         }
     }
-    // still too long at QNO 0: drop the last codes of the longest blocks
-    while total(&coded) > SEGMENT_BITS {
+    // still too long at the finest... coarsest QNO: drop the last codes of the longest blocks
+    while total(&coded) > geom.segment_bits {
         if !drop_last_coefficient(&mut mbs, &qno, &mut coded) {
             break;
         }
     }
-    layout_segment(&mbs, &qno, &coded)
+    layout_segment(&mbs, &qno, &coded, geom)
 }
 
 /// Zero the last non-zero coefficient of the longest block and re-code it; false when nothing is
 /// left to drop.
-fn drop_last_coefficient(mbs: &mut [[Coded; 6]], qno: &[u8; 5], coded: &mut [[Bits; 6]]) -> bool {
+fn drop_last_coefficient(mbs: &mut [Vec<Coded>], qno: &[u8; 5], coded: &mut [Vec<Bits>]) -> bool {
     let mut longest: Option<(usize, usize, usize)> = None;
     for (m, c) in coded.iter().enumerate() {
         for (b, bits) in c.iter().enumerate() {
@@ -593,17 +835,18 @@ fn drop_last_coefficient(mbs: &mut [[Coded; 6]], qno: &[u8; 5], coded: &mut [[Bi
 
 /// Lay the coded bits out in the five DIF video blocks (IDs filled in by the caller): each block
 /// in its own area, overflow in the free space of its macroblock, then of the segment.
-fn layout_segment(mbs: &[[Coded; 6]], qno: &[u8; 5], coded: &[[Bits; 6]]) -> [[u8; BLOCK_SIZE]; 5] {
-    // bit buffers of the 30 areas, all ones (unused space)
-    let mut areas: Vec<Vec<u8>> = (0..5).flat_map(|_| AREA_BITS.iter().map(|&n| vec![1u8; n])).collect();
+fn layout_segment(mbs: &[Vec<Coded>], qno: &[u8; 5], coded: &[Vec<Bits>], geom: &Geometry) -> [[u8; BLOCK_SIZE]; 5] {
+    let nb = geom.bits.len();
+    // bit buffers of the areas of every block, all ones (unused space)
+    let mut areas: Vec<Vec<u8>> = (0..5).flat_map(|_| geom.bits.iter().map(|&n| vec![1u8; n])).collect();
     // pass 1
-    let mut left: Vec<&[u8]> = Vec::with_capacity(30);
-    let mut used = vec![0usize; 30];
+    let mut left: Vec<&[u8]> = Vec::with_capacity(5 * nb);
+    let mut used = vec![0usize; 5 * nb];
     for m in 0..5 {
-        for b in 0..6 {
-            let i = m * 6 + b;
+        for b in 0..nb {
+            let i = m * nb + b;
             let bits: &[u8] = coded.get(m).and_then(|c| c.get(b)).map_or(&[], |x| &x.0);
-            let n = bits.len().min(AREA_BITS[b]);
+            let n = bits.len().min(geom.bits[b]);
             if let Some(a) = areas.get_mut(i) {
                 a[..n].copy_from_slice(&bits[..n]);
             }
@@ -613,15 +856,15 @@ fn layout_segment(mbs: &[[Coded; 6]], qno: &[u8; 5], coded: &[[Bits; 6]]) -> [[u
     }
     // free space of the blocks that ended, as (area, from, to)
     let free = |used: &[usize], left: &[&[u8]], i: usize| -> Option<(usize, usize, usize)> {
-        let to = AREA_BITS[i % 6];
+        let to = geom.bits[i % nb];
         (left[i].is_empty() && used[i] < to).then_some((i, used[i], to))
     };
     // pass 2: within each macroblock
     let mut seg_free: Vec<(usize, usize, usize)> = Vec::new();
     let mut pending: Vec<usize> = Vec::new();
     for m in 0..5 {
-        let mut pool: Vec<(usize, usize, usize)> = (m * 6..m * 6 + 6).filter_map(|i| free(&used, &left, i)).collect();
-        for i in m * 6..m * 6 + 6 {
+        let mut pool: Vec<(usize, usize, usize)> = (m * nb..(m + 1) * nb).filter_map(|i| free(&used, &left, i)).collect();
+        for i in m * nb..(m + 1) * nb {
             if left[i].is_empty() {
                 continue;
             }
@@ -641,14 +884,14 @@ fn layout_segment(mbs: &[[Coded; 6]], qno: &[u8; 5], coded: &[[Bits; 6]]) -> [[u
     let mut out = [[0xffu8; BLOCK_SIZE]; 5];
     for (m, blk) in out.iter_mut().enumerate() {
         blk[3] = qno.get(m).copied().unwrap_or(0) & 0x0f;
-        for b in 0..6 {
+        for b in 0..nb {
             let Some(c) = mbs.get(m).and_then(|mb| mb.get(b)) else { continue };
-            let start = AREA_START[b] * 8;
+            let start = geom.start[b] * 8;
             let mut bits = Bits::default();
             bits.push((c.dc & 0x1ff) as u32, 9);
             bits.push(u32::from(c.mode248), 1);
             bits.push(u32::from(c.class), 2);
-            bits.0.extend_from_slice(areas.get(m * 6 + b).map_or(&[][..], |a| a.as_slice()));
+            bits.0.extend_from_slice(areas.get(m * nb + b).map_or(&[][..], |a| a.as_slice()));
             for (j, &bit) in bits.0.iter().enumerate() {
                 let (byte, shift) = ((start + j) / 8, 7 - (start + j) % 8);
                 if let Some(v) = blk.get_mut(byte) {
@@ -735,7 +978,7 @@ mod tests {
     #[test]
     fn round_trip_through_the_decoder() {
         for (system, format) in [(System::Lines525, Format::Dv25), (System::Lines625, Format::Dv25), (System::Lines625, Format::Dvcpro25)] {
-            let cfg = EncoderConfig { system, format, aspect: Aspect::Ratio16x9 };
+            let cfg = EncoderConfig { system, format, aspect: Aspect::Ratio16x9, hd: HdLayout::default() };
             let (y, cb, cr) = picture(&cfg, 7);
             let tc = Timecode { hours: 1, minutes: 2, seconds: 3, frames: 4, drop_frame: system == System::Lines525 };
             let left: Vec<i16> = (0..1920).map(|i| ((i as f32 * 0.05).sin() * 12000.0) as i16).collect();
@@ -760,7 +1003,7 @@ mod tests {
     #[test]
     fn dvcpro50_round_trip_through_the_decoder() {
         for system in [System::Lines525, System::Lines625] {
-            let cfg = EncoderConfig { system, format: Format::Dvcpro50, aspect: Aspect::Ratio16x9 };
+            let cfg = EncoderConfig { system, format: Format::Dvcpro50, aspect: Aspect::Ratio16x9, hd: HdLayout::default() };
             let (y, cb, cr) = picture(&cfg, 11);
             let tc = Timecode { hours: 1, minutes: 2, seconds: 3, frames: 4, drop_frame: system == System::Lines525 };
             let frame = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, timecode: Some(tc) }).unwrap();
@@ -777,7 +1020,7 @@ mod tests {
 
     #[test]
     fn ntsc_audio_follows_the_five_frame_cycle() {
-        let cfg = EncoderConfig { system: System::Lines525, format: Format::Dv25, aspect: Aspect::Ratio4x3 };
+        let cfg = EncoderConfig { system: System::Lines525, format: Format::Dv25, aspect: Aspect::Ratio4x3, hd: HdLayout::default() };
         let (y, cb, cr) = picture(&cfg, 1);
         let mut enc = Encoder::new(cfg).unwrap();
         let counts: Vec<usize> = (0..6)
@@ -792,7 +1035,7 @@ mod tests {
 
     #[test]
     fn noise_still_fits_and_decodes_cleanly() {
-        let cfg = EncoderConfig { system: System::Lines625, format: Format::Dv25, aspect: Aspect::Ratio4x3 };
+        let cfg = EncoderConfig { system: System::Lines625, format: Format::Dv25, aspect: Aspect::Ratio4x3, hd: HdLayout::default() };
         let mut r = 99u32;
         let mut next = move || {
             r = r.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
@@ -805,11 +1048,199 @@ mod tests {
         assert_eq!((pic.errors, pic.concealed), (0, 0));
     }
 
+    /// Planes of a pattern in which almost every pixel differs from its neighbours.
+    fn hash_planes(cfg: &EncoderConfig) -> (Vec<u8>, Vec<u8>, Vec<u8>) {
+        let (w, h) = cfg.size();
+        let (w, h) = (w as usize, h as usize);
+        let f = |i: usize, k: usize| ((i.wrapping_mul(2_654_435_761).wrapping_add(k * 97)) >> 7) as u8;
+        ((0..w * h).map(|i| f(i, 1)).collect(), (0..w / 2 * h).map(|i| f(i, 2)).collect(), (0..w / 2 * h).map(|i| f(i, 3)).collect())
+    }
+
+    fn hd_configs() -> [EncoderConfig; 4] {
+        let hd = |system, hd| EncoderConfig { system, format: Format::DvcproHd, aspect: Aspect::Ratio16x9, hd };
+        [
+            hd(System::Lines525, HdLayout::Interlaced1080),
+            hd(System::Lines625, HdLayout::Interlaced1080),
+            hd(System::Lines525, HdLayout::Progressive720),
+            hd(System::Lines625, HdLayout::Progressive720),
+        ]
+    }
+
+    /// `fetch_hd` is the inverse of the decoder's `place`: the pixels of every macroblock, frame or
+    /// field coded, cut into blocks and put back, are the picture.
+    #[test]
+    fn hd_blocks_are_the_decoders_inverse() {
+        for cfg in hd_configs() {
+            let (y, cb, cr) = hash_planes(&cfg);
+            let (w, h) = cfg.size();
+            let hd = Hd { kind: hd_kind(&cfg), is720: cfg.hd == HdLayout::Progressive720 };
+            let planes = Planes { y: &y, cb: &cb, cr: &cr, w: w as usize, cw: w as usize / 2, chroma: ChromaFormat::Yuv422, hd: Some(hd) };
+            for field in [false, true] {
+                let mut pic = crate::Picture {
+                    profile: crate::probe(&crate::dif::tests_support::head(u8::from(cfg.system == System::Lines625), 1, cfg.stype(), 0)).unwrap(),
+                    width: w,
+                    height: h,
+                    y: vec![0; y.len()],
+                    cb: vec![0; cb.len()],
+                    cr: vec![0; cr.len()],
+                    concealed: 0,
+                    errors: 0,
+                };
+                let seqs = cfg.sequences();
+                for c in 0..cfg.channels() {
+                    for s in (0..seqs).filter(|&s| !pro::skipped_by(w, hd.is720, c, s)) {
+                        for k in 0..27 {
+                            for m in 0..5 {
+                                let (mx, my) = pro::coords(hd.kind, seqs, c, s, k, m);
+                                let f = field && !(hd.is720);
+                                let blocks = fetch_hd(&planes, mx, my, f).to_vec();
+                                pro::place(&mut pic, hd.kind, &pro::Mb { mb_x: mx, mb_y: my, field: f, blocks });
+                            }
+                        }
+                    }
+                }
+                assert!(pic.y == y && pic.cb == cb && pic.cr == cr, "{cfg:?} field {field}");
+            }
+        }
+    }
+
+    #[test]
+    fn dvcpro_hd_round_trip_through_the_decoder() {
+        for cfg in hd_configs() {
+            let (y, cb, cr) = picture(&cfg, 21);
+            let tc = Timecode { hours: 1, minutes: 2, seconds: 3, frames: 4, drop_frame: cfg.system == System::Lines525 };
+            let mut enc = Encoder::new(cfg).unwrap();
+            let frame = enc.encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, timecode: Some(tc) }).unwrap();
+            let want = match (cfg.hd, cfg.system) {
+                (HdLayout::Interlaced1080, System::Lines525) => 480_000,
+                (HdLayout::Interlaced1080, System::Lines625) => 576_000,
+                (HdLayout::Progressive720, System::Lines525) => 240_000,
+                (HdLayout::Progressive720, System::Lines625) => 288_000,
+            };
+            assert_eq!((frame.len(), cfg.frame_size()), (want, want), "{cfg:?}");
+            let pic = Decoder::new().decode(&frame).unwrap();
+            let (w, h) = cfg.size();
+            assert_eq!(
+                (pic.profile.format, pic.profile.chroma, pic.profile.aspect, pic.width, pic.height),
+                (Format::DvcproHd, ChromaFormat::Yuv422, Aspect::Ratio16x9, w, h)
+            );
+            assert_eq!(pic.profile.is_720p(), cfg.hd == HdLayout::Progressive720);
+            assert_eq!((pic.errors, pic.concealed), (0, 0), "{cfg:?}");
+            let (py, pcb, pcr) = (psnr(&y, &pic.y), psnr(&cb, &pic.cb), psnr(&cr, &pic.cr));
+            assert!(py > 38.0 && pcb > 40.0 && pcr > 40.0, "{cfg:?}: PSNR {py:.1} / {pcb:.1} / {pcr:.1}");
+            assert_eq!(timecode(&frame), Some(tc));
+        }
+    }
+
+    /// Two fields that differ (motion between them) make field-coded macroblocks, which the
+    /// decoder puts back line for line; the frame mode would smear the fields.
+    #[test]
+    fn dvcpro_hd_codes_moving_fields_as_fields() {
+        let cfg = hd_configs()[1];
+        let (w, h) = cfg.size();
+        let (w, h) = (w as usize, h as usize);
+        let y: Vec<u8> = (0..w * h).map(|i| if (i / w) % 2 == 0 { 60 + ((i % w) / 4 % 64) as u8 } else { 190 - ((i % w) / 6 % 64) as u8 }).collect();
+        let c: Vec<u8> = (0..w / 2 * h).map(|i| 100 + ((i / (w / 2)) % 2) as u8 * 40).collect();
+        let planes = Planes { y: &y, cb: &c, cr: &c, w, cw: w / 2, chroma: ChromaFormat::Yuv422, hd: Some(Hd { kind: hd_kind(&cfg), is720: false }) };
+        assert!(hd_field(&planes, 10, 10));
+        assert!(hd_field(&planes, 0, pro::LAST_ROW_1080));
+        let flat = vec![128u8; w * h];
+        let planes = Planes { y: &flat, ..planes };
+        assert!(!hd_field(&planes, 10, 10));
+        let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &c, cr: &c, audio: None, timecode: None }).unwrap();
+        let pic = Decoder::new().decode(&f).unwrap();
+        assert_eq!((pic.errors, pic.concealed), (0, 0));
+        assert!(psnr(&y, &pic.y) > 40.0, "PSNR {:.1}", psnr(&y, &pic.y));
+    }
+
+    /// Frame size and signal type, the unused segments (zeros) and the 720p layout the decoder
+    /// does not shift (first DIF block ID with the channel bits of channel 0).
+    #[test]
+    fn dvcpro_hd_frame_structure() {
+        for cfg in hd_configs() {
+            let (y, cb, cr) = picture(&cfg, 5);
+            let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, timecode: None }).unwrap();
+            let p = crate::probe(&f).unwrap();
+            assert_eq!((p.format, p.stype, p.channels, p.sequences), (Format::DvcproHd, cfg.stype(), cfg.channels(), cfg.sequences()));
+            assert_eq!(f[1] & 0x0c, 0x04, "first block ID of channel 0");
+            // every DIF block of every channel carries its own sequence number and channel bits
+            for c in 0..cfg.channels() {
+                for s in 0..cfg.sequences() {
+                    for b in 0..150 {
+                        let at = (c * cfg.sequences() + s) * SEQUENCE_SIZE + b * BLOCK_SIZE;
+                        assert_eq!(f[at + 1], dif_id1(s, c), "channel {c} sequence {s} block {b}");
+                    }
+                }
+            }
+            let skipped: Vec<(usize, usize)> = (0..cfg.channels())
+                .flat_map(|c| (0..cfg.sequences()).map(move |s| (c, s)))
+                .filter(|&(c, s)| pro::skipped_by(cfg.size().0, cfg.hd == HdLayout::Progressive720, c, s))
+                .collect();
+            assert_eq!(
+                skipped.len(),
+                match (cfg.hd, cfg.system) {
+                    (HdLayout::Interlaced1080, System::Lines625) => 3,
+                    (HdLayout::Progressive720, System::Lines625) => 4,
+                    _ => 0,
+                }
+            );
+            for (c, s) in skipped {
+                let seq = &f[(c * cfg.sequences() + s) * SEQUENCE_SIZE..][..SEQUENCE_SIZE];
+                for g in 0..9 {
+                    for v in 1..16 {
+                        let blk = &seq[(6 + g * 16 + v) * BLOCK_SIZE..][..BLOCK_SIZE];
+                        assert!(blk[3..].iter().all(|&x| x == 0));
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn dvcpro_hd_noise_still_fits_and_decodes_cleanly() {
+        for cfg in hd_configs() {
+            let mut r = 99u32;
+            let mut next = move || {
+                r = r.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                (r >> 24) as u8
+            };
+            let (w, h) = cfg.size();
+            let y: Vec<u8> = (0..w * h).map(|_| next()).collect();
+            let c: Vec<u8> = (0..w / 2 * h).map(|_| next()).collect();
+            let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &c, cr: &c, audio: None, timecode: None }).unwrap();
+            let pic = Decoder::new().decode(&f).unwrap();
+            assert_eq!((pic.errors, pic.concealed), (0, 0), "{cfg:?}");
+        }
+    }
+
+    #[test]
+    fn dv100_quantiser_is_the_decoders_inverse() {
+        // an amplitude quantised back by the decoder's dequantiser lands within half a step
+        let mut zz = [0f32; 64];
+        for (i, z) in zz.iter_mut().enumerate().skip(1) {
+            *z = ((i * 37) % 200) as f32 - 100.0;
+        }
+        for (is720, chroma) in [(false, false), (false, true), (true, false), (true, true)] {
+            for class in 0..4u8 {
+                for qno in 1..16u8 {
+                    let b = Coded { dc: 0, mode248: false, class, quant: Quant::Hd { is720, chroma }, zz };
+                    let a = quantise(&b, qno);
+                    let w = pro::hd_weights(is720, chroma);
+                    let step = (pro::DV100_QSTEP[usize::from(qno)] << (u32::from(class) + 9)) as f32;
+                    for i in 1..64 {
+                        let back = f32::from(a[i]) * step * w[i] as f32 / 16384.0;
+                        let tol = step * w[i] as f32 / 16384.0;
+                        assert!(a[i].abs() == 255 || (back - zz[i]).abs() <= tol * 0.55 + 0.01, "class {class} qno {qno} zz {i}: {back} vs {}", zz[i]);
+                    }
+                }
+            }
+        }
+    }
+
     #[test]
     fn short_planes_are_refused() {
-        let cfg = EncoderConfig { system: System::Lines525, format: Format::Dvcpro25, aspect: Aspect::Ratio4x3 };
+        let cfg = EncoderConfig { system: System::Lines525, format: Format::Dvcpro25, aspect: Aspect::Ratio4x3, hd: HdLayout::default() };
         let mut enc = Encoder::new(cfg).unwrap();
         assert!(enc.encode(&EncoderInput { y: &[], cb: &[], cr: &[], audio: None, timecode: None }).is_err());
-        assert!(Encoder::new(EncoderConfig { format: Format::DvcproHd, ..cfg }).is_err());
     }
 }

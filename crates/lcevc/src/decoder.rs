@@ -11,6 +11,7 @@
 use crate::Error;
 use crate::bits::unencapsulate;
 use crate::config::{self, Chroma, FieldType, Global, Persistent, Scaling, Sequence};
+use crate::dither::{self, Dither};
 use crate::residual::{self, Plane};
 
 /// A planar picture: 8-bit samples or 10/12/14-bit samples, one `u16` per sample.
@@ -44,6 +45,10 @@ pub struct Decoded {
     /// LCEVCdec, decodes it as a picture of its own size; interleaving the two fields is the
     /// caller's job.
     pub field: Option<FieldType>,
+    /// `false` when dithering read past the end of LCEVCdec's 16384-entry dither table, which
+    /// LCEVCdec itself does by reading whatever memory follows it: the picture is then
+    /// valid, but not necessarily the one LCEVCdec produces. Always `true` without dithering.
+    pub dither_exact: bool,
 }
 
 /// LCEVC decoder: one call per picture, in decoding order.
@@ -53,6 +58,10 @@ pub struct Decoder {
     global: Option<Global>,
     persistent: Persistent,
     temporal: Vec<Option<Plane>>,
+    dither_seed: u64,
+    dither_table: Vec<u16>,
+    /// Pictures decoded so far; the next one's dither timestamp is this plus one.
+    pictures: u64,
 }
 
 /// `fpU16ToS16`: unsigned sample of `bits` bits to the signed internal range.
@@ -147,25 +156,78 @@ fn upscale(src: &Plane, mode: Scaling, kernel: [u16; 4], pa: bool) -> Plane {
 
 /// S-filter (LCEVCdec `sharpen_scalar.c`): `c + ((strength * (4c - left - right - top - bottom)
 /// + 2^15) >> 16)` on the luma plane, clamped; the outermost rows and columns stay as they are.
-fn sharpen(plane: &mut [u16], width: usize, height: usize, strength: i64, max: i64) {
+/// With `dither` the result is dithered in the same pass (strength 0 only dithers).
+fn sharpen(plane: &mut [u16], width: usize, height: usize, strength: i64, max: i64, mut dither: Option<&mut Dither<'_>>) {
     if width < 3 || height < 3 || plane.len() < width * height {
         return;
     }
     let src = plane.to_vec();
     let at = |x: usize, y: usize| i64::from(src.get(y * width + x).copied().unwrap_or(0));
     for y in 1..height - 1 {
+        let start = dither.as_mut().and_then(|d| d.row_start(width - 2));
         for x in 1..width - 1 {
             let c = at(x, y);
             let weight = (c << 2) - (at(x - 1, y) + at(x + 1, y) + at(x, y - 1) + at(x, y + 1));
             let coeff = (strength * weight + (1 << 15)) >> 16;
+            let mut v = (c + coeff).clamp(0, max);
+            if let (Some(d), Some(s)) = (dither.as_mut(), start) {
+                v = i64::from(d.apply(v as i32, s + x - 1, 0)).clamp(0, max);
+            }
             if let Some(p) = plane.get_mut(y * width + x) {
-                *p = (c + coeff).clamp(0, max) as u16;
+                *p = v as u16;
+            }
+        }
+    }
+}
+
+/// Dithers an upscaled plane the way LCEVCdec's scalar upscale loops do (`scalar_1d_loop.h`,
+/// `scalar_2d_loop.h`): per source row one start in the table, then eight entries for every
+/// block of four source samples and output row. The blocks run to `srcX == width` and the last
+/// one is clamped to the right edge, so the samples it covers are written again with later
+/// entries: the dither of the last write is the one that counts.
+fn dither_upscaled(dst: &mut Plane, src_width: usize, src_height: usize, mode: Scaling, d: &mut Dither<'_>, shift: u32) {
+    let rows = match mode {
+        Scaling::None => return,
+        Scaling::Horizontal => 1,
+        Scaling::Both => 2,
+    };
+    let right_edge = src_width.saturating_sub(4);
+    for y in 0..src_height {
+        let Some(start) = d.row_start(src_width << 2) else { return };
+        let mut maps = vec![vec![usize::MAX; dst.width]; rows];
+        let mut used = 0usize;
+        for block in (0..=src_width).step_by(4) {
+            let dst_x = block.min(right_edge) * 2;
+            for map in maps.iter_mut() {
+                for i in 0..8 {
+                    if let Some(slot) = map.get_mut(dst_x + i) {
+                        *slot = start + used;
+                    }
+                    used += 1;
+                }
+            }
+        }
+        for (dy, map) in maps.iter().enumerate() {
+            for (x, &index) in map.iter().enumerate() {
+                if index != usize::MAX {
+                    let y_out = y * rows + dy;
+                    let v = i32::from(dst.get(x, y_out));
+                    dst.set(x, y_out, sat16(d.apply(v, index, shift)));
+                }
             }
         }
     }
 }
 
 impl Decoder {
+    /// Sets the seed of LCEVCdec's global dither table (`dither_seed`; 0 means a fixed default
+    /// here, not the wall clock). The pictures' dither also depends on their timestamp, which is
+    /// the number of the picture, starting at 1, as in the test oracle; `decode_at` takes another.
+    pub fn set_dither_seed(&mut self, seed: u64) {
+        self.dither_seed = seed;
+        self.dither_table.clear();
+    }
+
     pub fn new() -> Self {
         Self::default()
     }
@@ -209,9 +271,9 @@ impl Decoder {
             .collect()
     }
 
-    fn output(g: &Global, planes: Vec<Vec<u16>>, field: Option<FieldType>) -> Decoded {
+    fn output(g: &Global, planes: Vec<Vec<u16>>, field: Option<FieldType>, dither_exact: bool) -> Decoded {
         let chroma = g.chroma;
-        Decoded { picture: Picture { width: g.width, height: g.height, bit_depth: g.enhanced_depth, chroma, planes }, crop: g.crop, field }
+        Decoded { picture: Picture { width: g.width, height: g.height, bit_depth: g.enhanced_depth, chroma, planes }, crop: g.crop, field, dither_exact }
     }
 
     /// The base picture upscaled with the last configuration, without residuals: what a picture
@@ -225,19 +287,32 @@ impl Decoder {
                 cur.data.iter().map(|&a| from_internal(i32::from(a), g.enhanced_depth)).collect()
             })
             .collect();
-        Ok(Self::output(g, planes, None))
+        Ok(Self::output(g, planes, None, true))
     }
 
     /// Forgets the temporal buffer and the configuration (after a seek).
     pub fn reset(&mut self) {
+        let (seed, pictures) = (self.dither_seed, self.pictures);
         *self = Self::default();
+        self.dither_seed = seed;
+        self.pictures = pictures;
     }
 
     /// Decodes one LCEVC access unit (an Annex B NAL unit, start code included) on top of the
     /// decoded `base` picture.
     pub fn decode(&mut self, nal: &[u8], base: &Picture) -> Result<Decoded, Error> {
+        let timestamp = self.pictures.saturating_add(1);
+        self.decode_at(nal, base, timestamp)
+    }
+
+    /// `decode` with the picture's timestamp, which seeds its dither.
+    pub fn decode_at(&mut self, nal: &[u8], base: &Picture, timestamp: u64) -> Result<Decoded, Error> {
+        self.pictures = self.pictures.saturating_add(1);
         let (data, idr) = unencapsulate(nal)?;
         let frame = config::parse(&data, idr, &mut self.sequence, &mut self.global, &mut self.persistent)?;
+        if frame.dither_strength > 0 && self.dither_table.is_empty() {
+            self.dither_table = dither::table(self.dither_seed);
+        }
         let g = self.global.as_ref().ok_or(Error::Invalid("no global configuration"))?;
         if !frame.set {
             return Err(Error::Invalid("no picture configuration"));
@@ -246,14 +321,37 @@ impl Decoder {
         if self.temporal.len() != planes.len() {
             self.temporal = vec![None; planes.len()];
         }
+        // Which upscales dither and which output planes go through the sharpen pass follows
+        // LCEVCdec's task graph (`tasks_cpu.cpp`, `tasks_base.cpp`).
+        let dithering = frame.dither_strength > 0;
+        let no_scaling = g.scaling[0] == Scaling::None && g.scaling[1] == Scaling::None;
+        let both_scaling = g.scaling[0] != Scaling::None && g.scaling[1] != Scaling::None;
+        let table = &self.dither_table;
+        let mut exact = true;
         let mut out_planes = Vec::with_capacity(planes.len());
+        let mut dims = Vec::with_capacity(planes.len());
         for (p, cur) in planes.into_iter().enumerate() {
             let enhanced = p < g.num_planes;
-            let mut cur = upscale(&cur, g.scaling[1], g.kernel, g.predicted_average);
+            // Luma defers its dither to the sharpen pass; an unenhanced plane that is only
+            // upscaled once at its own depth is written directly, without dither.
+            let sharpened = p == 0 && frame.sharpen > 0;
+            let dither_upscales = dithering && !sharpened && (enhanced || both_scaling || g.base_depth != g.enhanced_depth);
+            let shift = 15 - g.base_depth;
+            let mut up = |plane: &Plane, mode: Scaling| -> Plane {
+                let mut out = upscale(plane, mode, g.kernel, g.predicted_average);
+                if dither_upscales {
+                    let mut d = Dither::new(table, timestamp, frame.dither_strength, p);
+                    dither_upscaled(&mut out, plane.width, plane.height, mode, &mut d, shift);
+                    exact &= !d.overrun;
+                }
+                out
+            };
+            let mut cur = up(&cur, g.scaling[1]);
             if enhanced && frame.loq_enabled[1] {
                 residual::decode(g, &frame, &data, &self.persistent.qm, p, 1, &mut cur)?;
             }
-            cur = upscale(&cur, g.scaling[0], g.kernel, g.predicted_average);
+            cur = up(&cur, g.scaling[0]);
+            dims.push((cur.width, cur.height));
             let out: Vec<u16> = if g.temporal_enabled && enhanced {
                 let slot = self.temporal.get_mut(p).ok_or(Error::Invalid("temporal buffer"))?;
                 let fresh = frame.idr || frame.temporal_refresh;
@@ -273,11 +371,17 @@ impl Decoder {
             };
             out_planes.push(out);
         }
-        if frame.sharpen > 0
-            && let Some(luma) = out_planes.first_mut()
-        {
-            sharpen(luma, g.width as usize, g.height as usize, i64::from(frame.sharpen), (1i64 << g.enhanced_depth) - 1);
+        for (p, plane) in out_planes.iter_mut().enumerate().take(g.num_planes) {
+            let luma_sharpen = p == 0 && frame.sharpen > 0;
+            if !luma_sharpen && !(no_scaling && dithering) {
+                continue;
+            }
+            let strength = if luma_sharpen { i64::from(frame.sharpen) } else { 0 };
+            let mut d = dithering.then(|| Dither::new(table, timestamp, frame.dither_strength, p));
+            let (w, h) = dims.get(p).copied().unwrap_or((0, 0));
+            sharpen(plane, w, h, strength, (1i64 << g.enhanced_depth) - 1, d.as_mut());
+            exact &= d.is_none_or(|d| !d.overrun);
         }
-        Ok(Self::output(g, out_planes, frame.field))
+        Ok(Self::output(g, out_planes, frame.field, exact))
     }
 }

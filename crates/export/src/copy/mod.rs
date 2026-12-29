@@ -31,11 +31,14 @@
 pub mod adapter;
 mod compatible;
 mod matroska;
+mod mp4_matroska;
 mod strict;
 mod validate;
 
 #[cfg(test)]
 mod matroska_tests;
+#[cfg(test)]
+mod mp4_matroska_tests;
 #[cfg(test)]
 mod tests;
 
@@ -45,6 +48,7 @@ use serde::{Deserialize, Serialize};
 
 pub use compatible::{stream_copy_compatible, validate_copy};
 pub use matroska::{is_matroska, matroska_copy_tracks};
+pub use mp4_matroska::mp4_matroska_tracks;
 pub use strict::stream_copy_strict;
 
 use crate::atomic::Overwrite;

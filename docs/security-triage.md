@@ -1,6 +1,6 @@
 # Statikus elemzés: találatok kezelése (hamis pozitívok)
 
-Érvényes a `cfa4-gate`, a `cfa4-security` és a `codeql` eredményeire. Terv: [`docs/plans/CFA4-FEJLESZTESI-ELLENOR-001-VEGLEGES-2026-12-11.md`](plans/CFA4-FEJLESZTESI-ELLENOR-001-VEGLEGES-2026-12-11.md).
+Érvényes a `cfa4-gate`, a `cfa4-security` és a `codeql` eredményeire. Terv: [`docs/plans/CFA4-FEJLESZTESI-ELLENOR-001-VEGLEGES-2026-12-11.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-FEJLESZTESI-ELLENOR-001-VEGLEGES-2026-12-11.md).
 
 ## Állapotok
 - **FAIL**: egy blokkoló ellenőrzés bukott. A PR nem olvasztható be.
@@ -13,7 +13,7 @@
 | Elemző | Hatás PR-on |
 |---|---|
 | rustfmt, cargo-deny, Ruff, mypy, actionlint, zizmor, Semgrep, suppressions | blokkol |
-| OSV-Scanner (`cfa4-security`, PR) | blokkol, csak a PR által hozott új sérülékenységre |
+| OSV-Scanner (`cfa4-security`, merge queue és `main`; PR-on 2026-12-24 óta nem fut) | blokkol, csak az új sérülékenységre |
 | Bandit, Cppcheck, pip-audit, Python licencek | report-only: REVIEW REQUIRED |
 | Lizard (komplexitás, duplikáció) | csak jelentés, soha nem jelez |
 

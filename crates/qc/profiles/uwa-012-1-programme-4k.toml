@@ -1,0 +1,84 @@
+# CFA4 QC profile: UWA parameter check, 4K programme (T/UWA 012.1).
+# T/UWA 012.1-2023 sections 6.1, 6.4, 7.2, 7.3 and 8 (parameters only; the standard's text is not copied).
+#
+# Not checked here (no CFA4 QC check measures it yet): bitrate and bitrate window, frame rate,
+# GOP length, signal range, file length. Those stay a human review.
+# This profile checks parameters; it does not say a file is certified by anyone.
+# Raise `version` whenever a bound changes: reports record id, version and the file's SHA-256.
+schema = "cfa4-qc-profile/2"
+id = "uwa-012-1-programme-4k"
+version = 1
+title = "UWA parameter check: 4K programme (T/UWA 012.1)"
+description = "4K UHD programme file by the parameters of T/UWA 012.1-2023: MXF OP1a, 3840x2160, 4:2:2 or 4:4:4, 10 or 12 bit, BT.2020 with HLG or PQ, 48 kHz or higher audio, true peak at most -2 dBTP, loudness -24 LKFS +-2 LU, A/V offset within 20 ms (warn to 60 ms)."
+human_review = "mandatory"
+
+[target.container]
+allow = ["MXF OP1a"]
+[target.video]
+width = { pass = { min = 3840, max = 3840 } }
+height = { pass = { min = 2160, max = 2160 } }
+bit_depth = { pass = { min = 10, max = 12 } }
+chroma = { pass = ["4:2:2", "4:4:4"] }
+color = { primaries = ["bt2020"], transfer = ["hlg", "pq"] }
+
+[target.audio]
+sample_rate = { pass = [48000, 96000, 192000] }
+bit_depth = { pass = { min = 16 } }
+[target.loudness]
+true_peak_max = -2.0
+integrated = { pass = { min = -26.0, max = -22.0 } }
+
+[tolerance]
+decode_errors = 0
+frame_count = 0
+# one frame at 50 Hz is 20 ms
+duration_ms = { pass = 20, accept = 40 }
+unexpected_streams = "warn"
+av_offset_ms = { pass = 20, accept = 60 }
+
+[checks."probe.open"]
+[checks."probe.video"]
+[checks."probe.color"]
+[checks."probe.audio"]
+[checks."probe.timecode"]
+requirement = "optional"
+[checks."probe.consistency"]
+
+[checks."integrity.frames"]
+
+[checks."audio.silence"]
+requirement = "optional"
+[checks."audio.clipping"]
+pass = { max = 0.0 }
+[checks."audio.layout"]
+
+[checks."video.black"]
+requirement = "optional"
+[checks."video.scan"]
+[checks."video.frozen"]
+requirement = "optional"
+[checks."video.flash"]
+requirement = "optional"
+[checks."video.clipBlack"]
+requirement = "optional"
+pass = { max = 1.0 }
+accept = { max = 5.0 }
+[checks."video.clipWhite"]
+requirement = "optional"
+pass = { max = 1.0 }
+accept = { max = 5.0 }
+
+# Second opinion: a second media engine reads the file too (NOT_RUN when the build has none).
+[checks."crosscheck.streams"]
+requirement = "optional"
+[checks."crosscheck.duration"]
+requirement = "optional"
+pass = { min = -20.0, max = 20.0 }
+accept = { min = -40.0, max = 40.0 }
+[checks."crosscheck.frameCount"]
+requirement = "optional"
+pass = { min = 0.0, max = 0.0 }
+[checks."crosscheck.loudness"]
+requirement = "optional"
+pass = { min = -0.1, max = 0.1 }
+accept = { min = -0.5, max = 0.5 }
