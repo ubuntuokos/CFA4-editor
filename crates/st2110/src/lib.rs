@@ -29,6 +29,7 @@ pub mod format;
 pub mod net;
 pub mod pack;
 pub mod receiver;
+pub mod rgba;
 pub mod rtp;
 pub mod sdp;
 pub mod validate;
