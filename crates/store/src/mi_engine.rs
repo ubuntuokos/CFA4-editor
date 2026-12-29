@@ -199,7 +199,7 @@ fn run_indexer(config: StoreConfig, jobs: Receiver<IndexJob>, stop: Arc<AtomicBo
         log::warn!("media index: the indexer could not connect; index requests stay pending");
         return;
     };
-    let indexer = Indexer::new(store, Arc::new(FsSource), Arc::new(MediaProbe));
+    let indexer = Indexer::new(store, Arc::new(FsSource), Arc::new(MediaProbe)).with_shot_detector(Arc::new(RenderShotDetector::new()));
     while let Ok(job) = jobs.recv() {
         if stop.load(std::sync::atomic::Ordering::Relaxed) {
             return;
