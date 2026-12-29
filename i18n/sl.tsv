@@ -7278,6 +7278,13 @@ export.summary	Low	nizka
 	Instrument files	Datoteke glasbil
 	PDF saved: {path}	PDF shranjen: {path}
 	Could not write the PDF file.	Datoteke PDF ni bilo mogoče zapisati.
+	Bar number	Številka takta
+	Beat number	Številka dobe
+	Add at Playhead	Dodaj pri predvajalni glavi
+	Move to Playhead	Premakni k predvajalni glavi
+	Remove Hit Point	Odstrani točko sinhronizacije
+	Align Tempo	Poravnaj tempo
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, doba {beat}: {seconds} s
 	Explainers	Razlagalne
 	Explainer – Process	Razlaga – postopek
 	Explainer – Comparison	Razlaga – primerjava

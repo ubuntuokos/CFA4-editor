@@ -693,6 +693,7 @@ class MainWindow(QMainWindow):
         self.monitor.overlay.spot_picked.connect(self.review_notes.set_spot)
         self.monitor.overlay.spot_cancelled.connect(self.review_notes.clear_spot)
         self.score_panel.command.connect(self.execute)
+        self.score_panel.playhead = lambda: int(self.monitor.playhead)
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
         self.monitor.overlay.paint_finished.connect(self.effect_controls.paint_done)

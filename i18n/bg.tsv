@@ -7278,6 +7278,13 @@ export.summary	Low	ниско
 	Instrument files	Файлове с инструменти
 	PDF saved: {path}	PDF е записан: {path}
 	Could not write the PDF file.	PDF файлът не можа да бъде записан.
+	Bar number	Номер на такта
+	Beat number	Номер на времето в такта
+	Add at Playhead	Добавяне при показалеца
+	Move to Playhead	Преместване при показалеца
+	Remove Hit Point	Премахване на синхронната точка
+	Align Tempo	Подравняване на темпото
+	Bar {bar}, beat {beat}: {seconds} s	Такт {bar}, време {beat}: {seconds} s
 	Explainers	Обяснителни
 	Explainer – Process	Обяснение – процес
 	Explainer – Comparison	Обяснение – сравнение

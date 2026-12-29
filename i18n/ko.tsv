@@ -7269,6 +7269,13 @@
 	Instrument files	악기 파일
 	PDF saved: {path}	PDF 저장됨: {path}
 	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
+	Bar number	마디 번호
+	Beat number	박 번호
+	Add at Playhead	재생헤드 위치에 추가
+	Move to Playhead	재생헤드 위치로 이동
+	Remove Hit Point	싱크 지점 제거
+	Align Tempo	템포 맞추기
+	Bar {bar}, beat {beat}: {seconds} s	{bar}마디 {beat}박: {seconds}초
 	Explainers	설명 영상
 	Explainer – Process	설명 – 과정
 	Explainer – Comparison	설명 – 비교

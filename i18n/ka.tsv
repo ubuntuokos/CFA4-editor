@@ -7278,6 +7278,13 @@ export.summary	Low	დაბალი
 	Instrument files	ინსტრუმენტის ფაილები
 	PDF saved: {path}	PDF შენახულია: {path}
 	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.
+	Bar number	ტაქტის ნომერი
+	Beat number	დარტყმის ნომერი
+	Add at Playhead	დამატება საკრავ თავთან
+	Move to Playhead	გადატანა საკრავ თავთან
+	Remove Hit Point	სინქრონიზაციის წერტილის წაშლა
+	Align Tempo	ტემპის გასწორება
+	Bar {bar}, beat {beat}: {seconds} s	ტაქტი {bar}, დარტყმა {beat}: {seconds} წმ
 	Explainers	ამხსნელი
 	Explainer – Process	ახსნა – პროცესი
 	Explainer – Comparison	ახსნა – შედარება

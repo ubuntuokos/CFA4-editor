@@ -7277,6 +7277,13 @@ export.summary	Low	matala
 	Instrument files	Soitintiedostot
 	PDF saved: {path}	PDF tallennettu: {path}
 	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.
+	Bar number	Tahdin numero
+	Beat number	Iskun numero
+	Add at Playhead	Lisää toistopään kohdalle
+	Move to Playhead	Siirrä toistopään kohdalle
+	Remove Hit Point	Poista synkronointipiste
+	Align Tempo	Sovita tempo
+	Bar {bar}, beat {beat}: {seconds} s	Tahti {bar}, isku {beat}: {seconds} s
 	Explainers	Selittävät
 	Explainer – Process	Selitys – prosessi
 	Explainer – Comparison	Selitys – vertailu

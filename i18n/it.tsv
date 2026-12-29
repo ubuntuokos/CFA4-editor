@@ -7275,6 +7275,13 @@
 	Instrument files	File di strumenti
 	PDF saved: {path}	PDF salvato: {path}
 	Could not write the PDF file.	Impossibile scrivere il file PDF.
+	Bar number	Numero di battuta
+	Beat number	Numero del movimento
+	Add at Playhead	Aggiungi alla testina
+	Move to Playhead	Sposta alla testina
+	Remove Hit Point	Rimuovi punto di sincronia
+	Align Tempo	Allinea il tempo
+	Bar {bar}, beat {beat}: {seconds} s	Battuta {bar}, movimento {beat}: {seconds} s
 	Explainers	Esplicativi
 	Explainer – Process	Esplicativo: processo
 	Explainer – Comparison	Esplicativo: confronto

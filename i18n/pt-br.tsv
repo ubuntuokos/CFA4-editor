@@ -7285,6 +7285,13 @@
 	Instrument files	Arquivos de instrumento
 	PDF saved: {path}	PDF salvo: {path}
 	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
+	Bar number	Número do compasso
+	Beat number	Número do tempo
+	Add at Playhead	Adicionar no cursor de reprodução
+	Move to Playhead	Mover para o cursor de reprodução
+	Remove Hit Point	Remover ponto de sincronia
+	Align Tempo	Alinhar andamento
+	Bar {bar}, beat {beat}: {seconds} s	Compasso {bar}, tempo {beat}: {seconds} s
 	Explainers	Explicativos
 	Explainer – Process	Explicativo – processo
 	Explainer – Comparison	Explicativo – comparação

@@ -7284,6 +7284,13 @@
 	Instrument files	音源ファイル
 	PDF saved: {path}	PDF を保存しました: {path}
 	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
+	Bar number	小節番号
+	Beat number	拍番号
+	Add at Playhead	再生ヘッドの位置に追加
+	Move to Playhead	再生ヘッドの位置へ移動
+	Remove Hit Point	同期ポイントを削除
+	Align Tempo	テンポを合わせる
+	Bar {bar}, beat {beat}: {seconds} s	{bar}小節 {beat}拍: {seconds}秒
 	Explainers	解説
 	Explainer – Process	解説 – プロセス
 	Explainer – Comparison	解説 – 比較
