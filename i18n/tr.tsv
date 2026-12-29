@@ -7173,3 +7173,17 @@ export.summary	Low	düşük
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 bu kartın bir ekran sürüp sürmediğini belirleyemiyor, bu yüzden sürüyormuş gibi davranılıyor.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 bu kartın bellek boyutunu veya adresini okuyamıyor, bu yüzden YZ görevleri için ayarlanamaz.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4, sistemin bildirdiği GPU ve NPU'ları listeler ve sistemde hiçbir şeyi değiştirmez; “YZ görevlerinde kullan” yalnızca CFA4'ün bir ayarıdır. Hiçbir hızlandırıcı üstlenemezse her iş CPU'da da çalışır.
+	Automatic Switching…	Otomatik Geçiş…
+	Automatic Switching	Otomatik Geçiş
+	Separate microphones	Ayrı mikrofonlar
+	Transcript speakers (less accurate)	Döküm konuşmacıları (daha az isabetli)
+	Wide camera:	Geniş açı kamerası:
+	Shortest shot (s):	En kısa çekim (sn):
+	Cut before speech (s):	Konuşmadan önce kesme (sn):
+	Not a microphone	Mikrofon değil
+	No camera	Kamera yok
+	None (keep the shot)	Yok (çekim kalsın)
+	The multi-camera source has no transcript with speakers.	Çok kameralı kaynakta konuşmacılı döküm yok.
+	Starts on {camera}	{camera} ile başlar
+	No cuts: nobody speaks long enough to switch.	Kesme yok: geçiş için yeterince uzun konuşan yok.
+	{n} cut(s)	{n} kesme

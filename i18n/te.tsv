@@ -7117,3 +7117,17 @@ export.summary	Low	తక్కువ
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	ఈ కార్డ్ డిస్‌ప్లేను నడుపుతోందో లేదో CFA4 తెలుసుకోలేదు, కాబట్టి నడుపుతున్నట్లుగానే పరిగణిస్తుంది.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	ఈ కార్డ్ మెమరీ పరిమాణం లేదా చిరునామాను CFA4 చదవలేదు, కాబట్టి దీన్ని AI పనులకు సెట్ చేయలేరు.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	సిస్టమ్ నివేదించే GPUలు మరియు NPUలను CFA4 జాబితా చేస్తుంది, సిస్టమ్‌లో ఏమీ మార్చదు; “AI పనులకు ఉపయోగించు” అనేది CFA4 సెట్టింగ్ మాత్రమే. ఏ యాక్సిలరేటర్ తీసుకోలేనప్పుడు ప్రతి జాబ్ CPUలో కూడా నడుస్తుంది.
+	Automatic Switching…	ఆటోమేటిక్ స్విచింగ్…
+	Automatic Switching	ఆటోమేటిక్ స్విచింగ్
+	Separate microphones	వేర్వేరు మైక్రోఫోన్లు
+	Transcript speakers (less accurate)	ట్రాన్స్‌క్రిప్ట్ వక్తలు (తక్కువ ఖచ్చితత్వం)
+	Wide camera:	వైడ్ కెమెరా:
+	Shortest shot (s):	అతి చిన్న షాట్ (సె):
+	Cut before speech (s):	మాటకు ముందు కట్ (సె):
+	Not a microphone	మైక్రోఫోన్ కాదు
+	No camera	కెమెరా లేదు
+	None (keep the shot)	ఏదీ లేదు (షాట్ కొనసాగించు)
+	The multi-camera source has no transcript with speakers.	మల్టీ-కెమెరా సోర్స్‌లో వక్తలతో ట్రాన్స్‌క్రిప్ట్ లేదు.
+	Starts on {camera}	{camera} తో ప్రారంభం
+	No cuts: nobody speaks long enough to switch.	కట్‌లు లేవు: మారడానికి సరిపడా సేపు ఎవరూ మాట్లాడరు.
+	{n} cut(s)	{n} కట్(లు)

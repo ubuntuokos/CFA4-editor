@@ -7174,3 +7174,17 @@ export.summary	Low	madal
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ei suuda kindlaks teha, kas see kaart juhib ekraani, seega koheldakse seda nii, nagu juhiks.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ei suuda lugeda selle kaardi mälumahtu ega aadressi, seega ei saa seda AI-ülesanneteks seadistada.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 loetleb süsteemi teatatud GPU-d ja NPU-d ega muuda süsteemis midagi; „Kasuta AI-ülesanneteks“ on ainult CFA4 seadistus. Iga töö jookseb ka protsessoril, kui ükski kiirendi seda üle ei võta.
+	Automatic Switching…	Automaatne ümberlülitus…
+	Automatic Switching	Automaatne ümberlülitus
+	Separate microphones	Eraldi mikrofonid
+	Transcript speakers (less accurate)	Kõnelejad transkriptsioonist (ebatäpsem)
+	Wide camera:	Üldplaani kaamera:
+	Shortest shot (s):	Lühim plaan (s):
+	Cut before speech (s):	Lõige enne kõnet (s):
+	Not a microphone	Pole mikrofon
+	No camera	Kaamerata
+	None (keep the shot)	Puudub (jäta plaan)
+	The multi-camera source has no transcript with speakers.	Mitme kaamera allikal pole kõnelejatega transkriptsiooni.
+	Starts on {camera}	Alustab: {camera}
+	No cuts: nobody speaks long enough to switch.	Lõikeid pole: keegi ei räägi ümberlülituseks piisavalt kaua.
+	{n} cut(s)	{n} lõiget

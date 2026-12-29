@@ -7174,3 +7174,17 @@ export.summary	Low	lav
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan ikke afgøre, om dette kort styrer en skærm, så det behandles, som om det gør.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan ikke læse kortets hukommelsesstørrelse eller adresse, så det kan ikke indstilles til AI-opgaver.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 viser de GPU'er og NPU'er, systemet rapporterer, og ændrer intet på systemet; „Brug til AI-opgaver“ er kun en indstilling i CFA4. Hvert job kører også på CPU'en, når ingen accelerator kan tage det.
+	Automatic Switching…	Automatisk skift…
+	Automatic Switching	Automatisk skift
+	Separate microphones	Separate mikrofoner
+	Transcript speakers (less accurate)	Talere fra udskriften (mindre nøjagtigt)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Korteste indstilling (s):
+	Cut before speech (s):	Klip før tale (s):
+	Not a microphone	Ikke en mikrofon
+	No camera	Intet kamera
+	None (keep the shot)	Ingen (behold indstillingen)
+	The multi-camera source has no transcript with speakers.	Multikamerakilden har ingen udskrift med talere.
+	Starts on {camera}	Starter på {camera}
+	No cuts: nobody speaks long enough to switch.	Ingen klip: ingen taler længe nok til at skifte.
+	{n} cut(s)	{n} klip

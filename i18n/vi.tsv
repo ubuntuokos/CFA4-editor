@@ -7172,3 +7172,17 @@ export.summary	Low	thấp
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 không xác định được card này có điều khiển màn hình hay không nên coi như có.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 không đọc được dung lượng bộ nhớ hoặc địa chỉ của card này nên không thể đặt nó cho tác vụ AI.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 liệt kê các GPU và NPU mà hệ thống báo cáo và không thay đổi gì trên hệ thống; “Dùng cho tác vụ AI” chỉ là thiết lập của CFA4. Mọi tác vụ cũng chạy trên CPU khi không bộ tăng tốc nào nhận được.
+	Automatic Switching…	Tự động chuyển máy…
+	Automatic Switching	Tự động chuyển máy
+	Separate microphones	Micrô riêng
+	Transcript speakers (less accurate)	Người nói trong bản ghi lời (kém chính xác hơn)
+	Wide camera:	Máy quay toàn cảnh:
+	Shortest shot (s):	Cảnh ngắn nhất (giây):
+	Cut before speech (s):	Cắt trước lời nói (giây):
+	Not a microphone	Không phải micrô
+	No camera	Không có máy quay
+	None (keep the shot)	Không (giữ cảnh)
+	The multi-camera source has no transcript with speakers.	Nguồn nhiều máy quay không có bản ghi lời kèm người nói.
+	Starts on {camera}	Bắt đầu từ {camera}
+	No cuts: nobody speaks long enough to switch.	Không có điểm cắt: không ai nói đủ lâu để chuyển.
+	{n} cut(s)	{n} điểm cắt

@@ -7175,3 +7175,17 @@ export.summary	Low	დაბალი
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ვერ ადგენს, მართავს თუ არა ეს ბარათი ეკრანს, ამიტომ მას ისე ეპყრობა, თითქოს მართავს.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ვერ კითხულობს ამ ბარათის მეხსიერების ზომას ან მისამართს, ამიტომ მისი AI ამოცანებისთვის დაყენება შეუძლებელია.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 ჩამოთვლის სისტემის მიერ მოხსენებულ GPU-სა და NPU-ს და სისტემაში არაფერს ცვლის; „AI ამოცანებისთვის გამოყენება“ მხოლოდ CFA4-ის პარამეტრია. ყოველი დავალება CPU-ზეც სრულდება, როცა მას არცერთი აქსელერატორი ვერ აიღებს.
+	Automatic Switching…	ავტომატური გადართვა…
+	Automatic Switching	ავტომატური გადართვა
+	Separate microphones	ცალკე მიკროფონები
+	Transcript speakers (less accurate)	მოსაუბრეები ტრანსკრიპტიდან (ნაკლებად ზუსტი)
+	Wide camera:	ფართო ხედის კამერა:
+	Shortest shot (s):	უმოკლესი კადრი (წმ):
+	Cut before speech (s):	ჭრა საუბრამდე (წმ):
+	Not a microphone	არ არის მიკროფონი
+	No camera	კამერის გარეშე
+	None (keep the shot)	არცერთი (კადრი დარჩეს)
+	The multi-camera source has no transcript with speakers.	მრავალკამერიან წყაროს არ აქვს ტრანსკრიპტი მოსაუბრეებით.
+	Starts on {camera}	იწყება კამერით {camera}
+	No cuts: nobody speaks long enough to switch.	ჭრა არ არის: არავინ საუბრობს გადასართავად საკმარისად დიდხანს.
+	{n} cut(s)	{n} ჭრა

@@ -7175,3 +7175,17 @@ export.summary	Low	žema
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 negali nustatyti, ar ši plokštė valdo ekraną, todėl su ja elgiamasi taip, lyg valdytų.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 negali nuskaityti šios plokštės atminties dydžio ar adreso, todėl jos negalima nustatyti DI užduotims.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 išvardija sistemos pranešamus GPU ir NPU ir nieko nekeičia sistemoje; „Naudoti DI užduotims“ yra tik CFA4 nustatymas. Kiekvienas darbas vykdomas ir procesoriuje, kai jo negali perimti joks spartintuvas.
+	Automatic Switching…	Automatinis perjungimas…
+	Automatic Switching	Automatinis perjungimas
+	Separate microphones	Atskiri mikrofonai
+	Transcript speakers (less accurate)	Kalbėtojai iš transkripcijos (mažiau tikslu)
+	Wide camera:	Bendro plano kamera:
+	Shortest shot (s):	Trumpiausias kadras (s):
+	Cut before speech (s):	Pjūvis prieš kalbą (s):
+	Not a microphone	Ne mikrofonas
+	No camera	Be kameros
+	None (keep the shot)	Nėra (palikti kadrą)
+	The multi-camera source has no transcript with speakers.	Kelių kamerų šaltinis neturi transkripcijos su kalbėtojais.
+	Starts on {camera}	Pradedama nuo {camera}
+	No cuts: nobody speaks long enough to switch.	Pjūvių nėra: niekas nekalba pakankamai ilgai, kad būtų perjungta.
+	{n} cut(s)	{n} pjūvis(-iai)

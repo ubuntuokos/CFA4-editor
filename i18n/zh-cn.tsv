@@ -7169,3 +7169,17 @@
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 无法判断此显卡是否驱动显示器,因此按驱动显示器处理。
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 无法读取此显卡的显存大小或地址,因此无法将其设置用于 AI 任务。
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 列出系统报告的 GPU 和 NPU,不对系统做任何更改;“用于 AI 任务”只是 CFA4 自身的设置。当没有加速器能接手时,每个任务也会在 CPU 上运行。
+	Automatic Switching…	自动切换…
+	Automatic Switching	自动切换
+	Separate microphones	独立麦克风
+	Transcript speakers (less accurate)	转录中的说话人（准确度较低）
+	Wide camera:	全景机位：
+	Shortest shot (s):	最短镜头（秒）：
+	Cut before speech (s):	说话前切换（秒）：
+	Not a microphone	不是麦克风
+	No camera	无机位
+	None (keep the shot)	无（保持当前镜头）
+	The multi-camera source has no transcript with speakers.	多机位源没有带说话人的转录。
+	Starts on {camera}	从{camera}开始
+	No cuts: nobody speaks long enough to switch.	无剪切点：没有人说话时间长到需要切换。
+	{n} cut(s)	{n} 个剪切点

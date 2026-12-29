@@ -7193,3 +7193,17 @@
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kann nicht feststellen, ob diese Karte einen Bildschirm steuert, daher wird sie so behandelt, als täte sie es.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kann die Speichergröße oder die Adresse dieser Karte nicht lesen, daher kann sie nicht für KI-Aufgaben eingestellt werden.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 listet die vom System gemeldeten GPUs und NPUs auf und ändert nichts am System; „Für KI-Aufgaben verwenden“ ist nur eine Einstellung von CFA4. Jeder Auftrag läuft außerdem auf der CPU, wenn ihn kein Beschleuniger übernehmen kann.
+	Automatic Switching…	Automatisches Umschalten…
+	Automatic Switching	Automatisches Umschalten
+	Separate microphones	Getrennte Mikrofone
+	Transcript speakers (less accurate)	Sprecher aus dem Transkript (ungenauer)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Kürzeste Einstellung (s):
+	Cut before speech (s):	Schnitt vor dem Sprechen (s):
+	Not a microphone	Kein Mikrofon
+	No camera	Keine Kamera
+	None (keep the shot)	Keine (Einstellung behalten)
+	The multi-camera source has no transcript with speakers.	Die Multikameraquelle hat kein Transkript mit Sprechern.
+	Starts on {camera}	Beginnt mit {camera}
+	No cuts: nobody speaks long enough to switch.	Keine Schnitte: Niemand spricht lange genug zum Umschalten.
+	{n} cut(s)	{n} Schnitt(e)

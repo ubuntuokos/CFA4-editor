@@ -7172,3 +7172,17 @@ export.summary	Low	низак
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 не може да утврди да ли ова картица покреће екран, па се према њој поступа као да га покреће.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 не може да прочита величину меморије или адресу ове картице, па се не може подесити за AI задатке.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 исписује ГПУ и НПУ јединице које систем пријављује и ништа не мења у систему; „Користи за AI задатке“ је подешавање само за CFA4. Сваки посао се извршава и на процесору када га ниједан акцелератор не може преузети.
+	Automatic Switching…	Аутоматско пребацивање…
+	Automatic Switching	Аутоматско пребацивање
+	Separate microphones	Одвојени микрофони
+	Transcript speakers (less accurate)	Говорници из транскрипта (мање тачно)
+	Wide camera:	Широка камера:
+	Shortest shot (s):	Најкраћи кадар (с):
+	Cut before speech (s):	Рез пре говора (с):
+	Not a microphone	Није микрофон
+	No camera	Без камере
+	None (keep the shot)	Ниједна (задржи кадар)
+	The multi-camera source has no transcript with speakers.	Вишекамерни извор нема транскрипт са говорницима.
+	Starts on {camera}	Почиње са {camera}
+	No cuts: nobody speaks long enough to switch.	Нема резова: нико не говори довољно дуго за пребацивање.
+	{n} cut(s)	{n} рез(ова)

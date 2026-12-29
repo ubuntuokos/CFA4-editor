@@ -7439,3 +7439,17 @@ gesture.error	{key} is required	{key} megadása kötelező
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	A CFA4 nem tudja megállapítani, hogy ez a kártya hajt-e kijelzőt, ezért úgy kezeli, mintha hajtana.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	A CFA4 nem tudja kiolvasni a kártya memóriaméretét vagy címét, ezért nem állítható be AI-feladatokra.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	A CFA4 felsorolja a rendszer által jelentett GPU-kat és NPU-kat, és a rendszeren semmit nem módosít; az „AI-feladatokra használható” csak a CFA4 saját beállítása. Minden feladat a processzoron is fut, ha egyik gyorsító sem veheti át.
+	Automatic Switching…	Automatikus váltás…
+	Automatic Switching	Automatikus váltás
+	Separate microphones	Külön mikrofonok
+	Transcript speakers (less accurate)	Beszélők az átiratból (pontatlanabb)
+	Wide camera:	Totálkamera:
+	Shortest shot (s):	Legrövidebb beállítás (mp):
+	Cut before speech (s):	Vágás a megszólalás előtt (mp):
+	Not a microphone	Nem mikrofon
+	No camera	Nincs kamera
+	None (keep the shot)	Nincs (marad a beállítás)
+	The multi-camera source has no transcript with speakers.	A multikamerás forrásnak nincs beszélőket tartalmazó átirata.
+	Starts on {camera}	Kezdő kamera: {camera}
+	No cuts: nobody speaks long enough to switch.	Nincs vágás: senki sem beszél elég hosszan a váltáshoz.
+	{n} cut(s)	{n} vágás

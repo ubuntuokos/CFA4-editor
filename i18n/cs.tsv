@@ -7172,3 +7172,17 @@ export.summary	Low	nízká
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 nedokáže zjistit, zda tato karta obsluhuje obrazovku, proto s ní zachází, jako by ji obsluhovala.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 nedokáže přečíst velikost paměti nebo adresu této karty, proto ji nelze nastavit pro úlohy AI.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 vypisuje GPU a NPU, které systém hlásí, a v systému nic nemění; „Používat pro úlohy AI“ je pouze nastavení CFA4. Každá úloha běží také na CPU, když ji žádný akcelerátor nepřevezme.
+	Automatic Switching…	Automatické přepínání…
+	Automatic Switching	Automatické přepínání
+	Separate microphones	Samostatné mikrofony
+	Transcript speakers (less accurate)	Mluvčí z přepisu (méně přesné)
+	Wide camera:	Celková kamera:
+	Shortest shot (s):	Nejkratší záběr (s):
+	Cut before speech (s):	Střih před řečí (s):
+	Not a microphone	Není mikrofon
+	No camera	Žádná kamera
+	None (keep the shot)	Žádná (ponechat záběr)
+	The multi-camera source has no transcript with speakers.	Zdroj z více kamer nemá přepis s mluvčími.
+	Starts on {camera}	Začíná na {camera}
+	No cuts: nobody speaks long enough to switch.	Žádné střihy: nikdo nemluví dost dlouho na přepnutí.
+	{n} cut(s)	{n} střih(ů)

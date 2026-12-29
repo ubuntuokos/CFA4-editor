@@ -7174,3 +7174,17 @@ export.summary	Low	matala
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ei pysty selvittämään, ohjaako tämä kortti näyttöä, joten sitä kohdellaan kuin se ohjaisi.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ei pysty lukemaan tämän kortin muistin kokoa tai osoitetta, joten sitä ei voi asettaa tekoälytehtäviin.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 listaa järjestelmän ilmoittamat GPU:t ja NPU:t eikä muuta järjestelmässä mitään; ”Käytä tekoälytehtäviin” on vain CFA4:n asetus. Jokainen työ ajetaan myös suorittimella, kun mikään kiihdytin ei voi ottaa sitä.
+	Automatic Switching…	Automaattinen vaihto…
+	Automatic Switching	Automaattinen vaihto
+	Separate microphones	Erilliset mikrofonit
+	Transcript speakers (less accurate)	Puhujat litteroinnista (epätarkempi)
+	Wide camera:	Laajakuvakamera:
+	Shortest shot (s):	Lyhin otos (s):
+	Cut before speech (s):	Leikkaus ennen puhetta (s):
+	Not a microphone	Ei mikrofoni
+	No camera	Ei kameraa
+	None (keep the shot)	Ei mitään (pidä otos)
+	The multi-camera source has no transcript with speakers.	Monikameralähteessä ei ole litterointia, jossa on puhujat.
+	Starts on {camera}	Alkaa kamerasta {camera}
+	No cuts: nobody speaks long enough to switch.	Ei leikkauksia: kukaan ei puhu tarpeeksi pitkään vaihtoa varten.
+	{n} cut(s)	{n} leikkaus(ta)

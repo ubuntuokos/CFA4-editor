@@ -7155,3 +7155,17 @@
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 не может определить, выводит ли эта карта изображение на экран, поэтому считает, что выводит.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 не может прочитать объём памяти или адрес этой карты, поэтому её нельзя настроить для задач ИИ.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 перечисляет GPU и NPU, о которых сообщает система, и ничего не меняет в системе; «Использовать для задач ИИ» — настройка только CFA4. Каждая задача также выполняется на CPU, если её не может взять ни один ускоритель.
+	Automatic Switching…	Автоматическое переключение…
+	Automatic Switching	Автоматическое переключение
+	Separate microphones	Отдельные микрофоны
+	Transcript speakers (less accurate)	Говорящие из расшифровки (менее точно)
+	Wide camera:	Камера общего плана:
+	Shortest shot (s):	Самый короткий план (с):
+	Cut before speech (s):	Склейка до начала речи (с):
+	Not a microphone	Не микрофон
+	No camera	Без камеры
+	None (keep the shot)	Нет (оставить план)
+	The multi-camera source has no transcript with speakers.	В многокамерном источнике нет расшифровки с говорящими.
+	Starts on {camera}	Начинается с {camera}
+	No cuts: nobody speaks long enough to switch.	Склеек нет: никто не говорит достаточно долго для переключения.
+	{n} cut(s)	Склеек: {n}

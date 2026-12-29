@@ -7180,3 +7180,17 @@
 	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 tidak dapat mengetahui apakah kartu ini menggerakkan layar, sehingga diperlakukan seolah-olah demikian.
 	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 tidak dapat membaca ukuran memori atau alamat kartu ini, sehingga tidak dapat diatur untuk tugas AI.
 	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 mendaftar GPU dan NPU yang dilaporkan sistem dan tidak mengubah apa pun pada sistem; “Gunakan untuk tugas AI” hanyalah pengaturan CFA4. Setiap pekerjaan juga berjalan di CPU bila tidak ada akselerator yang dapat mengambilnya.
+	Automatic Switching…	Peralihan Otomatis…
+	Automatic Switching	Peralihan Otomatis
+	Separate microphones	Mikrofon terpisah
+	Transcript speakers (less accurate)	Pembicara dari transkrip (kurang akurat)
+	Wide camera:	Kamera lebar:
+	Shortest shot (s):	Shot terpendek (d):
+	Cut before speech (s):	Potong sebelum bicara (d):
+	Not a microphone	Bukan mikrofon
+	No camera	Tanpa kamera
+	None (keep the shot)	Tidak ada (pertahankan shot)
+	The multi-camera source has no transcript with speakers.	Sumber multikamera tidak memiliki transkrip dengan pembicara.
+	Starts on {camera}	Mulai dari {camera}
+	No cuts: nobody speaks long enough to switch.	Tidak ada potongan: tidak ada yang bicara cukup lama untuk beralih.
+	{n} cut(s)	{n} potongan
