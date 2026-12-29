@@ -202,7 +202,8 @@ async fn the_shot_stage_stores_the_shots_and_a_resume_does_not_detect_again() {
             coverage: Coverage { shots: true, transcript: false }
         }
     );
-    assert!(store.mi().activate_generation(&uuid(1), job.generation).await.expect("activate"));
+    // the run itself activated the generation (MI-F2.10): a second activation finds it active
+    assert!(!store.mi().activate_generation(&uuid(1), job.generation).await.expect("activate"));
     let shots = crate::mi_shots::MiShots::new(store.clone()).shots(&uuid(1)).await.expect("shots");
     assert_eq!(shots.iter().map(|s| (s.start().0, s.end().0)).collect::<Vec<_>>(), vec![(0, second), (second, 3 * second), (3 * second, 10 * second)]);
     let again = indexer.run(&job, no_cancel()).await.expect("again");
