@@ -1673,6 +1673,7 @@ dependencies = [
  "cfa4-scopes",
  "cfa4-sfx",
  "cfa4-smart-edit",
+ "cfa4-spatial-model",
  "cfa4-speech",
  "cfa4-style",
  "cfa4-surface-model",
@@ -1680,6 +1681,12 @@ dependencies = [
  "cfa4-tcsync",
  "cfa4-testkit",
  "cfa4-text",
+ "cfa4-texture-backend",
+ "cfa4-texture-host",
+ "cfa4-texture-ktx",
+ "cfa4-texture-model",
+ "cfa4-texture-nntc",
+ "cfa4-texture-orch",
  "cfa4-time",
  "cfa4-tlx",
  "cfa4-tts",
@@ -1689,6 +1696,7 @@ dependencies = [
  "chrono",
  "image",
  "log",
+ "proptest",
  "serde",
  "serde_json",
  "sha2",
@@ -2309,6 +2317,7 @@ dependencies = [
  "serde",
  "tempfile",
  "thiserror 2.0.21",
+ "zip",
 ]
 
 [[package]]
@@ -2628,6 +2637,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+ "uuid",
 ]
 
 [[package]]
@@ -2898,6 +2908,17 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "cfa4-spatial-model"
+version = "0.10.0"
+dependencies = [
+ "cfa4-geom",
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -3251,8 +3272,10 @@ dependencies = [
 name = "cfa4-tsnc"
 version = "0.10.0"
 dependencies = [
+ "pollster",
  "proptest",
  "thiserror 2.0.21",
+ "wgpu",
 ]
 
 [[package]]

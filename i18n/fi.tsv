@@ -6445,77 +6445,75 @@ export.summary	Low	matala
 	Spectrogram	Spektrogrammi
 	No audio to show	Ei näytettävää ääntä
 	Sequence mix	Sekvenssin miksaus
-	Create project	Create project
+	Create project	Luo projekti
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Hyväksy projekti
+	Cancel execution	Peruuta suoritus
+	Kill Switch	Hätäpysäytys
+	No creative project yet.	Ei vielä luovaa projektia.
+	Project id	Projektin tunnus
+	Project id and title are required.	Projektin tunnus ja nimi vaaditaan.
+	Waiting for approval	Odottaa hyväksyntää
+	Waiting for approval: {ids}	Odottaa hyväksyntää: {ids}
+	Active step: {id}	Aktiivinen vaihe: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · suoritusympäristö {runtime}
+	Manual	Manuaalinen
+	Hybrid	Hybridi
+	Proposal	Ehdotus
+	No canvas yet.	Ei vielä piirtoaluetta.
+	New payload	Uusi sisältö
+	Preview impact	Esikatsele vaikutus
+	Apply to selected object	Käytä valittuun kohteeseen
+	Restore version	Palauta versio
+	Impact preview	Vaikutuksen esikatselu
+	Impact: {n} objects	Vaikutus: {n} kohdetta
+	{n} canvas objects	{n} piirtoalueen kohdetta
+	No skills yet.	Ei vielä taitoja.
+	Skill id	Taidon tunnus
+	Skill name	Taidon nimi
+	Import skill	Tuo taito
+	Review selected	Tarkista valittu
+	Make available	Aseta saataville
+	Skill id and name are required.	Taidon tunnus ja nimi vaaditaan.
+	{n} skill versions, {blocked} blocked	{n} taitoversiota, {blocked} estetty
+	Model recommendation	Mallisuositus
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 ei jakele malleja. Käynnistät jokaisen latauksen itse. Vain sinä päätät, hyväksytkö mallin lisenssin. Käsin tehtävä editointi toimii ilman mallia.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Toiminto: {function}. Laitteisto: {hardware}. Lähde: {source}. Lisenssi: {license}.
+	Create Creative Project	Luo luova projekti
+	List Creative Projects	Luettele luovat projektit
+	Load Creative Project	Lataa luova projekti
+	Creative Project State	Luovan projektin tila
+	Change Creative Project State	Muuta luovan projektin tilaa
+	Approve Creative Project	Hyväksy luova projekti
+	Creative Project Snapshot	Luovan projektin tilannevedos
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Luovan työnkulun tila
+	Start Creative Execution	Aloita luova suoritus
+	Pause Creative Execution	Keskeytä luova suoritus
+	Resume Creative Execution	Jatka luovaa suoritusta
+	Cancel Creative Execution	Peruuta luova suoritus
+	Start Creative Step	Aloita luova vaihe
+	Complete Creative Step	Viimeistele luova vaihe
+	Creative Kill Switch	Luovien prosessien hätäpysäytys
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Luettele luovat ehdotukset
+	Approve Creative Proposal	Hyväksy luova ehdotus
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Tarkista luova taito
+	Make Creative Skill Available	Aseta luova taito saataville
+	Run Creative Skill	Suorita luova taito
+	List Creative Skills	Luettele luovat taidot
+	Creative Canvas State	Luovan piirtoalueen tila
+	Insert Canvas Object	Lisää kohde piirtoalueelle
+	Link Canvas Objects	Linkitä piirtoalueen kohteet
+	Preview Canvas Impact	Esikatsele vaikutus piirtoalueeseen
+	Apply Canvas Change	Käytä piirtoalueen muutos
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Kumoa piirtoalueen muutos
+	Restore Canvas Version	Palauta piirtoalueen versio
+	Recommend Creative Model	Suosittele luovaa mallia
 	AI	tekoäly
 	Kind	Laji
 	Object	Objekti
@@ -6652,6 +6650,30 @@ export.summary	Low	matala
 	The driver catalog could not be read.	Ajuriluettelon lukeminen epäonnistui.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nimeää DCP Constraints Profile -profiilin SMPTE-RDD-52:2020-Bv2.1 ja antaa kelvollisen MainSoundConfigurationin (RDD 52, kohta 8.6, ST 429-16)
 	Cloner…	Kloonaaja…
+	Aligned	Kohdistettu
+	Clear All Strokes	Poista kaikki vedot
+	Clone source: {x}, {y}	Kloonauslähde: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Aseta kloonauslähde Ctrl+napsautuksella kuvaan.
+	Delete Stroke	Poista veto
+	Erase	Pyyhin
+	Flow	Virtaus
+	Hardness	Kovuus
+	Mirror source	Peilaa lähde
+	No clone source: Ctrl+click on the picture.	Ei kloonauslähdettä: Ctrl+napsauta kuvaa.
+	Opacity follows pressure	Peittävyys seuraa painetta
+	Paint on monitor	Maalaa monitorilla
+	Paint this frame only	Maalaa vain tähän ruutuun
+	Sample earlier strokes	Näytteistä myös aiemmat vedot
+	Show source under the pointer	Näytä lähde osoittimen alla
+	Size follows pressure	Koko seuraa painetta
+	Source frame offset	Lähderuudun siirtymä
+	Source rotation	Lähteen kierto
+	Source scale	Lähteen mittakaava
+	Spacing	Väli
+	Stroke {n}: {tool}	Veto {n}: {tool}
+	Strokes	Vedot
+	The source is outside the picture: nothing is painted here.	Lähde on kuvan ulkopuolella: tähän ei maalata mitään.
+	Tool	Työkalu
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	LITTEROINTI
 	GENERATING	LUODAAN
@@ -7077,3 +7099,30 @@ export.summary	Low	matala
 	Remove the camera profile {name}?	Poistetaanko kameraprofiili {name}?
 	Some values were not applied:	Joitakin arvoja ei otettu käyttöön:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Järjestelmän ilmoittamat kamerat ja kaappauskortit sekä liitetyt kameran muistikortit. CFA4 ei tallenna täällä mitään.
+	Build Explainer Video	Luo selitysvideo
+	Update Explainer Video	Päivitä selitysvideo
+	Explainer Build	Selitysvideon luonti
+	Explainer Update	Selitysvideon päivitys
+	Explainer Script	Selitysvideon käsikirjoitus
+	Update	Päivitä
+	Build	Luo
+	Explainer video scenes: {count}	Selitysvideon kohtauksia: {count}
+	Caption styles	Tekstitystyylit
+	Line spacing	Riviväli
+	Margin	Marginaali
+	Outline	Reunaviiva
+	Database setup	Tietokannan asennus
+	Don't ask again	Älä kysy uudelleen
+	Install and set up	Asenna ja määritä
+	Not now	Ei nyt
+	Set up	Määritä
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Tehtäväjono ja tekoälyominaisuudet tarvitsevat PostgreSQL-tietokannan, jota ei ole asennettu tälle tietokoneelle. Leikkaus, toisto ja tallennus toimivat ilman sitä.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Tehtäväjono ja tekoälyominaisuudet tarvitsevat CFA4:n tietokantaklusterin, jota ei ole vielä määritetty sinulle. Leikkaus, toisto ja tallennus toimivat ilman sitä.
+	These commands run as administrator, only after you approve this plan and enter your password:	Nämä komennot suoritetaan järjestelmänvalvojana vasta, kun hyväksyt tämän suunnitelman ja annat salasanasi:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Asennettuna on version 18 vanhempi PostgreSQL. CFA4 ei muuta eikä päivitä sitä, joten tehtäväjono ja tekoälyominaisuudet pysyvät pois päältä. Leikkaus ei häiriinny.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Joku toinen muutti tätä tekstitysraitaa sen jälkeen, kun latasit sen. Muutostasi ei otettu käyttöön.
+	Camera control is not available in this package.	Kameran ohjaus ei ole käytettävissä tässä paketissa.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studiota {name} ei voitu ladata: {error}
+	Audio Input	Äänitulo
+	Audio Output	Äänilähtö

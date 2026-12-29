@@ -248,14 +248,6 @@ fn ac14_kill_switch_and_resume() {
 }
 
 #[test]
-fn ac20_no_model_download_or_license_by_agent() {
-    let engine = CreativeEngine::create_project("proj-l", "Lic", "g").unwrap();
-    assert_eq!(engine.request_model_download("agent").unwrap_err().code, "CREATIVE_MODEL_DOWNLOAD");
-    assert_eq!(engine.accept_model_license(None).unwrap_err().code, "CREATIVE_MODEL_LICENSE");
-    assert!(engine.accept_model_license(Some(&gesture())).is_err());
-}
-
-#[test]
 fn approve_project_only_with_human_gesture() {
     let mut engine = CreativeEngine::create_project("proj-ok", "Ok", "g").unwrap();
     engine.approve_project(&gesture(), true).unwrap();

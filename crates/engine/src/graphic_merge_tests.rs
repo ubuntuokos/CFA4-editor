@@ -163,3 +163,34 @@ fn refuses_what_it_cannot_merge_without_changing_anything() {
     assert!(e.to_string().contains("hand-made"), "{e}");
     assert_eq!(scene(&mut s, clip), before);
 }
+
+/// A project file may carry any layer id, the largest one too.
+#[test]
+fn the_largest_layer_id_neither_hangs_the_merge_nor_repeats() {
+    let mut s = session();
+    let (clip, u) = generated(&mut s);
+    let own = run(&mut s, "graphics.newText", json!({"clip": clip, "text": "my own"}))["uid"].as_u64().expect("uid");
+    let mut project = (*s.project).clone();
+    let q = project.sequence_mut(s.state.active_sequence.expect("sequence")).expect("sequence");
+    let (_, it) = q.find_item_mut(cfa4_project::ClipId(clip)).expect("clip");
+    for e in it.effects.iter_mut() {
+        if let Some(x) = e.layer.as_mut()
+            && x.uid == own
+        {
+            x.uid = u64::MAX;
+        }
+    }
+    s.project = std::sync::Arc::new(project);
+
+    let layers: Vec<Value> = u.iter().map(|&uid| text(Some(uid), "kept", 50.0)).chain([text(None, "fresh", 40.0), text(None, "fresher", 30.0)]).collect();
+    let done = run(&mut s, "graphics.regenerate.apply", json!({"clip": clip, "layers": layers}));
+    let added: Vec<u64> = done["added"].as_array().expect("added").iter().filter_map(Value::as_u64).collect();
+    assert_eq!(added.len(), 2);
+    let now = scene(&mut s, clip);
+    let mut all: Vec<u64> = now["layers"].as_array().expect("layers").iter().filter_map(|l| l["uid"].as_u64()).collect();
+    let count = all.len();
+    all.sort_unstable();
+    all.dedup();
+    assert_eq!((all.len(), count), (6, 6), "every layer has its own id: {now}");
+    assert_eq!(layer(&now, u64::MAX).expect("own layer")["params"]["text"]["value"], "my own");
+}

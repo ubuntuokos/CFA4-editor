@@ -6445,77 +6445,75 @@ export.summary	Low	niska
 	Spectrogram	Spektrogram
 	No audio to show	Nema zvuka za prikaz
 	Sequence mix	Miks sekvence
-	Create project	Create project
+	Create project	Stvori projekt
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Odobri projekt
+	Cancel execution	Otkaži izvođenje
+	Kill Switch	Hitno zaustavljanje
+	No creative project yet.	Još nema kreativnog projekta.
+	Project id	ID projekta
+	Project id and title are required.	Potrebni su ID i naslov projekta.
+	Waiting for approval	Čeka odobrenje
+	Waiting for approval: {ids}	Čeka odobrenje: {ids}
+	Active step: {id}	Aktivni korak: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · izvršno okruženje {runtime}
+	Manual	Ručni
+	Hybrid	Hibridni
+	Proposal	Prijedlog
+	No canvas yet.	Još nema platna.
+	New payload	Novi sadržaj
+	Preview impact	Pretpregledaj utjecaj
+	Apply to selected object	Primijeni na odabrani objekt
+	Restore version	Vrati verziju
+	Impact preview	Pretpregled utjecaja
+	Impact: {n} objects	Utjecaj na objekte: {n}
+	{n} canvas objects	Objekti na platnu: {n}
+	No skills yet.	Još nema vještina.
+	Skill id	ID vještine
+	Skill name	Naziv vještine
+	Import skill	Uvezi vještinu
+	Review selected	Pregledaj odabrano
+	Make available	Učini dostupnom
+	Skill id and name are required.	Potrebni su ID i naziv vještine.
+	{n} skill versions, {blocked} blocked	Verzije vještina: {n}, blokirane: {blocked}
+	Model recommendation	Preporuka modela
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 ne distribuira modele. Svako preuzimanje pokrećete sami. Samo vi odlučujete hoćete li prihvatiti licencu modela. Ručna montaža radi i bez modela.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkcija: {function}. Hardver: {hardware}. Izvor: {source}. Licenca: {license}.
+	Create Creative Project	Stvori kreativni projekt
+	List Creative Projects	Popis kreativnih projekata
+	Load Creative Project	Učitaj kreativni projekt
+	Creative Project State	Stanje kreativnog projekta
+	Change Creative Project State	Promijeni stanje kreativnog projekta
+	Approve Creative Project	Odobri kreativni projekt
+	Creative Project Snapshot	Snimka kreativnog projekta
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Stanje kreativnog tijeka rada
+	Start Creative Execution	Pokreni kreativno izvođenje
+	Pause Creative Execution	Pauziraj kreativno izvođenje
+	Resume Creative Execution	Nastavi kreativno izvođenje
+	Cancel Creative Execution	Otkaži kreativno izvođenje
+	Start Creative Step	Pokreni kreativni korak
+	Complete Creative Step	Dovrši kreativni korak
+	Creative Kill Switch	Kreativni prekidač za hitno zaustavljanje
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Popis kreativnih prijedloga
+	Approve Creative Proposal	Odobri kreativni prijedlog
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Pregledaj kreativnu vještinu
+	Make Creative Skill Available	Učini kreativnu vještinu dostupnom
+	Run Creative Skill	Pokreni kreativnu vještinu
+	List Creative Skills	Popis kreativnih vještina
+	Creative Canvas State	Stanje kreativnog platna
+	Insert Canvas Object	Umetni objekt na platno
+	Link Canvas Objects	Poveži objekte na platnu
+	Preview Canvas Impact	Pretpregledaj utjecaj na platno
+	Apply Canvas Change	Primijeni promjenu na platnu
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Poništi promjenu na platnu
+	Restore Canvas Version	Vrati verziju platna
+	Recommend Creative Model	Preporuči kreativni model
 	AI	UI
 	Kind	Vrsta
 	Object	Objekt
@@ -6652,6 +6650,30 @@ export.summary	Low	niska
 	The driver catalog could not be read.	Katalog upravljačkih programa nije bilo moguće pročitati.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset navodi DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 i daje valjanu MainSoundConfiguration (RDD 52, odjeljak 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Poravnato
+	Clear All Strokes	Izbriši sve poteze
+	Clone source: {x}, {y}	Izvor kloniranja: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik na sliku za postavljanje izvora kloniranja.
+	Delete Stroke	Izbriši potez
+	Erase	Brisanje
+	Flow	Protok
+	Hardness	Tvrdoća
+	Mirror source	Zrcali izvor
+	No clone source: Ctrl+click on the picture.	Nema izvora kloniranja: Ctrl+klik na sliku.
+	Opacity follows pressure	Neprozirnost prati pritisak
+	Paint on monitor	Crtaj na monitoru
+	Paint this frame only	Crtaj samo na ovom kadru
+	Sample earlier strokes	Uzorkuj i prethodne poteze
+	Show source under the pointer	Prikaži izvor ispod pokazivača
+	Size follows pressure	Veličina prati pritisak
+	Source frame offset	Pomak izvorišnog kadra
+	Source rotation	Zakretanje izvora
+	Source scale	Mjerilo izvora
+	Spacing	Razmak
+	Stroke {n}: {tool}	Potez {n}: {tool}
+	Strokes	Potezi
+	The source is outside the picture: nothing is painted here.	Izvor je izvan slike: ovdje se ništa ne crta.
+	Tool	Alat
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRIPT
 	GENERATING	GENERIRANJE
@@ -7077,3 +7099,30 @@ export.summary	Low	niska
 	Remove the camera profile {name}?	Ukloniti profil kamere {name}?
 	Some values were not applied:	Neke vrijednosti nisu primijenjene:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere i kartice za snimanje koje sustav prijavljuje te spojene kartice iz kamera. CFA4 ovdje ništa ne snima.
+	Build Explainer Video	Izradi objašnjavajući video
+	Update Explainer Video	Ažuriraj objašnjavajući video
+	Explainer Build	Izrada objašnjavajućeg videa
+	Explainer Update	Ažuriranje objašnjavajućeg videa
+	Explainer Script	Scenarij objašnjavajućeg videa
+	Update	Ažuriraj
+	Build	Izradi
+	Explainer video scenes: {count}	Scene objašnjavajućeg videa: {count}
+	Caption styles	Stilovi titlova
+	Line spacing	Razmak redaka
+	Margin	Margina
+	Outline	Obris
+	Database setup	Postavljanje baze podataka
+	Don't ask again	Ne pitaj ponovno
+	Install and set up	Instaliraj i postavi
+	Not now	Ne sada
+	Set up	Postavi
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Redu zadataka i AI funkcijama treba PostgreSQL baza podataka, koja nije instalirana na ovom računalu. Montaža, reprodukcija i spremanje rade i bez nje.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Redu zadataka i AI funkcijama treba CFA4 klaster baze podataka, koji još nije postavljen za vas. Montaža, reprodukcija i spremanje rade i bez njega.
+	These commands run as administrator, only after you approve this plan and enter your password:	Ove se naredbe izvode kao administrator, tek nakon što odobrite ovaj plan i unesete lozinku:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Instaliran je PostgreSQL stariji od verzije 18. CFA4 ga ne mijenja niti nadograđuje, pa red zadataka i AI funkcije ostaju isključeni. Montaža nije pogođena.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ovu stazu titlova promijenila je netko drugi nakon što ste je učitali. Vaša promjena nije primijenjena.
+	Camera control is not available in this package.	Upravljanje kamerom nije dostupno u ovom paketu.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studio {name} nije moguće učitati: {error}
+	Audio Input	Audioulaz
+	Audio Output	Audioizlaz

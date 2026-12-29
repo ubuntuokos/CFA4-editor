@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..caption_conflict import CaptionRevisions
 from ..design import scale
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
@@ -373,13 +374,16 @@ class CaptionsTab(QWidget):
         self.merge = _tool(self.body, "text.captions.merge", "⛓", N_("Merge selected captions"))
         self.delete = _tool(self.body, "text.captions.delete", "🗑", N_("Delete selected captions"))
         self.export = _tool(self.body, "text.captions.export", "⇪", N_("Export captions…"))
+        self.styles = _tool(self.body, "text.captions.styles", "Aa", N_("Caption styles"))
+        self.styles_dialog: Any = None
+        self.styles.clicked.connect(self._open_styles)
         # at the shown playhead: while playing the engine's stays where playback started
         self.add.clicked.connect(lambda: panel.send("captions.add", {"track": self.track().get("id"), "time": panel.playhead()}))
         self.split.clicked.connect(self._split)
         self.merge.clicked.connect(lambda: panel.send("captions.merge", {}))
         self.delete.clicked.connect(lambda: panel.send("captions.delete", {}))
         self.export.clicked.connect(lambda: panel.run.emit("captions.export", {"track": self.track().get("id")}))
-        for b in (self.add, self.split, self.merge, self.delete, self.export):
+        for b in (self.add, self.split, self.merge, self.delete, self.export, self.styles):
             bar.addWidget(b)
         bar.addStretch(1)
         self.table = QTableWidget(0, len(self.COLUMNS), self.body)
@@ -484,12 +488,32 @@ class CaptionsTab(QWidget):
 
     def set_data(self, data: Any) -> None:
         self.data = data if isinstance(data, dict) else {}
+        # F3.4: the revisions shown are the base of the next change (AC-16)
+        self.panel.revisions.set_tracks(self.tracks())
         self.stack.setCurrentWidget(self.body if self.tracks() else self.empty)
         self._fill()
+        self._refresh_styles()
 
     def set_fonts(self, fonts: list[str]) -> None:
         self.fonts = fonts
         self._fill_style()
+        if self.styles_dialog is not None:
+            self.styles_dialog.set_fonts(fonts)
+
+    def _open_styles(self) -> None:
+        """The named styles of the track (F3.3): a window of its own, refreshed with the list."""
+        from .caption_styles import CaptionStylesDialog
+
+        if self.styles_dialog is None:
+            self.styles_dialog = CaptionStylesDialog(self.panel.send, lambda: list(self.data.get("selection") or []), self.window())
+            self.styles_dialog.set_fonts(self.fonts)
+        self.styles_dialog.set_track(self.track())
+        self.styles_dialog.show()
+        self.styles_dialog.raise_()
+
+    def _refresh_styles(self) -> None:
+        if self.styles_dialog is not None and self.styles_dialog.isVisible():
+            self.styles_dialog.set_track(self.track())
 
     def _size_changed(self, v: float) -> None:
         if not self._filling:
@@ -518,6 +542,7 @@ class CaptionsTab(QWidget):
             self.merge.setEnabled(len(sel) > 1)
             self.delete.setEnabled(bool(sel))
             self.export.setEnabled(bool(track.get("captions")))
+            self.styles.setEnabled(bool(track))
             q = self.search.text().lower()
             rows = [
                 (n, c)
@@ -831,6 +856,7 @@ class TextPanel(QWidget):
         super().__init__(parent)
         self.setObjectName("panel.Text")
         self.engine = engine
+        self.revisions = CaptionRevisions()  # F3.4: the caption revisions the GUI last showed
         self.sequence: dict[str, Any] | None = None
         self.formats: list[str] = []
         self.speech = False

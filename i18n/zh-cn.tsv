@@ -1476,6 +1476,30 @@
 	Client	客户端
 	Clip	剪辑
 	Cloner…	克隆器…
+	Aligned	对齐
+	Clear All Strokes	清除所有笔触
+	Clone source: {x}, {y}	仿制源：{x}, {y}
+	Ctrl+click on the picture to set the clone source.	按住 Ctrl 单击画面以设置仿制源。
+	Delete Stroke	删除笔触
+	Erase	橡皮擦
+	Flow	流量
+	Hardness	硬度
+	Mirror source	镜像源
+	No clone source: Ctrl+click on the picture.	没有仿制源：请按住 Ctrl 单击画面。
+	Opacity follows pressure	不透明度随压力变化
+	Paint on monitor	在监视器上绘制
+	Paint this frame only	仅在此帧上绘制
+	Sample earlier strokes	同时采样之前的笔触
+	Show source under the pointer	在指针下显示源
+	Size follows pressure	大小随压力变化
+	Source frame offset	源帧偏移
+	Source rotation	源旋转
+	Source scale	源缩放
+	Spacing	间距
+	Stroke {n}: {tool}	笔触 {n}：{tool}
+	Strokes	笔触
+	The source is outside the picture: nothing is painted here.	源位于画面之外：此处不会绘制任何内容。
+	Tool	工具
 	Clip Level	剪辑电平
 	Clipping	削波
 	Clock Wipe	时钟擦除
@@ -6425,77 +6449,75 @@
 	Spectrogram	频谱图
 	No audio to show	没有可显示的音频
 	Sequence mix	序列混音
-	Create project	Create project
+	Create project	创建项目
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	批准项目
+	Cancel execution	取消执行
+	Kill Switch	紧急停止
+	No creative project yet.	还没有创作项目。
+	Project id	项目 ID
+	Project id and title are required.	必须填写项目 ID 和标题。
+	Waiting for approval	等待批准
+	Waiting for approval: {ids}	等待批准：{ids}
+	Active step: {id}	当前步骤：{id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · 运行时 {runtime}
+	Manual	手动
+	Hybrid	混合
+	Proposal	提案
+	No canvas yet.	还没有画布。
+	New payload	新内容
+	Preview impact	预览影响
+	Apply to selected object	应用到所选对象
+	Restore version	恢复版本
+	Impact preview	影响预览
+	Impact: {n} objects	影响：{n} 个对象
+	{n} canvas objects	{n} 个画布对象
+	No skills yet.	还没有技能。
+	Skill id	技能 ID
+	Skill name	技能名称
+	Import skill	导入技能
+	Review selected	审查所选
+	Make available	启用
+	Skill id and name are required.	必须填写技能 ID 和名称。
+	{n} skill versions, {blocked} blocked	{n} 个技能版本，{blocked} 个已阻止
+	Model recommendation	模型推荐
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 不分发模型。每次下载都由你自己发起。是否接受模型许可只由你决定。没有模型也可以继续手动剪辑。
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	功能：{function}。硬件：{hardware}。来源：{source}。许可：{license}。
+	Create Creative Project	创建创作项目
+	List Creative Projects	列出创作项目
+	Load Creative Project	加载创作项目
+	Creative Project State	创作项目状态
+	Change Creative Project State	更改创作项目状态
+	Approve Creative Project	批准创作项目
+	Creative Project Snapshot	创作项目快照
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	创作工作流状态
+	Start Creative Execution	开始创作执行
+	Pause Creative Execution	暂停创作执行
+	Resume Creative Execution	继续创作执行
+	Cancel Creative Execution	取消创作执行
+	Start Creative Step	开始创作步骤
+	Complete Creative Step	完成创作步骤
+	Creative Kill Switch	创作紧急停止
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	列出创作提案
+	Approve Creative Proposal	批准创作提案
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	审查创作技能
+	Make Creative Skill Available	启用创作技能
+	Run Creative Skill	运行创作技能
+	List Creative Skills	列出创作技能
+	Creative Canvas State	创作画布状态
+	Insert Canvas Object	插入画布对象
+	Link Canvas Objects	链接画布对象
+	Preview Canvas Impact	预览画布影响
+	Apply Canvas Change	应用画布更改
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	撤销画布更改
+	Restore Canvas Version	恢复画布版本
+	Recommend Creative Model	推荐创作模型
 	AI	人工智能
 	Kind	种类
 	Object	对象
@@ -7026,6 +7048,8 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080（MP4，适用于 Apple 设备），VBR 1 遍，目标 10 Mbps，AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC)，沿用序列的帧尺寸和帧率，恒定质量 (CRF 18)，AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1，沿用序列的帧尺寸和帧率，恒定质量 (CRF 24)，AAC 320 kbps
+	Post-Export Command	导出后命令
+	Set Post-Export Command	设置导出后命令
 	ST 2046-1 Safe Areas	ST 2046-1 安全区域
 	Safe Area Preset:	安全区域预设：
 	3-D Camera	3D 摄像机
@@ -7072,3 +7096,30 @@
 	Remove the camera profile {name}?	要删除摄像头配置文件 {name} 吗？
 	Some values were not applied:	部分值未应用：
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系统报告的摄像头和采集卡，以及已连接的摄像机存储卡。CFA4 在此处不录制任何内容。
+	Build Explainer Video	构建讲解视频
+	Update Explainer Video	更新讲解视频
+	Explainer Build	构建讲解视频
+	Explainer Update	更新讲解视频
+	Explainer Script	讲解视频脚本
+	Update	更新
+	Build	构建
+	Explainer video scenes: {count}	讲解视频场景数：{count}
+	Caption styles	字幕样式
+	Line spacing	行距
+	Margin	边距
+	Outline	轮廓
+	Database setup	数据库设置
+	Don't ask again	不再询问
+	Install and set up	安装并设置
+	Not now	暂不
+	Set up	设置
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	任务队列和 AI 功能需要 PostgreSQL 数据库，但此电脑上尚未安装。没有它，剪辑、播放和保存仍可正常使用。
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	任务队列和 AI 功能需要 CFA4 数据库集群，但尚未为您设置。没有它，剪辑、播放和保存仍可正常使用。
+	These commands run as administrator, only after you approve this plan and enter your password:	这些命令以管理员身份运行，只有在您批准此计划并输入密码之后才会执行：
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	已安装低于 18 版本的 PostgreSQL。CFA4 不会更改或升级它，因此任务队列和 AI 功能保持关闭。剪辑不受影响。
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	加载后，此字幕轨道已被其他人更改。您的更改未被应用。
+	Camera control is not available in this package.	此软件包中无法使用摄像机控制。
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	无法加载工作室 {name}：{error}
+	Audio Input	音频输入
+	Audio Output	音频输出

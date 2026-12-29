@@ -20,6 +20,7 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QCheckBox,
     QColorDialog,
+    QComboBox,
     QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
@@ -30,6 +31,7 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QMenu,
+    QProgressBar,
     QPushButton,
     QSpinBox,
     QSplitter,
@@ -45,8 +47,13 @@ from ..design import content_panels as CP
 
 IMAGE_FILTER = "Pictures (*.png *.jpg *.jpeg *.webp *.tif *.tiff *.bmp *.gif *.exr *.dpx *.tga);;All files (*)"
 VIDEO_FILTER = "Video (*.mp4 *.mov *.mkv *.webm *.avi *.mxf *.mpg *.mpeg *.ts *.m2ts);;All files (*)"
-SOURCE_TYPES = ("color", "image", "text", "media", "liveGraphics")
+SOURCE_TYPES = ("color", "image", "text", "media", "liveGraphics", "camera", "screen", "audioInput", "audioOutput")
 FILE_TYPES = ("image", "media")  # sources that need a file before they can be added
+CAPTURE_TYPES = ("camera", "screen", "audioInput", "audioOutput")  # the host captures them (S2): they have a status
+DEVICE_TYPES = ("camera", "audioInput", "audioOutput")  # sources that pick a device from `live.studio.device.list`
+SOUND_TYPES = ("audioInput", "audioOutput")  # no picture: a level instead
+STATUS_POLL_MS = 1000
+LEVEL_FLOOR_DB = -60.0  # the level bar is empty at and below this
 REFRESH_DEBOUNCE_MS = 40
 SCENE_ROLE = Qt.ItemDataRole.UserRole
 
@@ -59,7 +66,46 @@ def source_type_label(kind: str) -> str:
         "text": tr("Text"),
         "media": tr("Media File"),
         "liveGraphics": tr("Live Graphics"),
+        "camera": tr("Camera"),
+        "screen": tr("Screen"),
+        "audioInput": tr("Audio Input"),
+        "audioOutput": tr("Audio Output"),
     }.get(kind, kind)
+
+
+def state_label(state: str) -> str:
+    """The user-facing name of a capture source's state (``live.studio.source.status``)."""
+    return {
+        "ok": tr("OK"),
+        "waiting": tr("Waiting"),
+        "lost": tr("Missing"),
+        "error": tr("Error"),
+        "idle": tr("Idle"),
+    }.get(state, state)
+
+
+def default_device_label(kind: str) -> str:
+    """The entry for "no device named": a camera has to be chosen, a sound source follows the system."""
+    return tr("None") if kind == "camera" else tr("System default")
+
+
+def level_percent(peak_db: Any) -> int:
+    """A sound source's peak level (dBFS, 0 is full scale) as 0-100 for the level bar; anything that
+    is not a finite number gives 0 (silence)."""
+    if isinstance(peak_db, bool) or not isinstance(peak_db, (int, float)) or peak_db != peak_db:
+        return 0
+    return int(round(100.0 * (min(0.0, max(LEVEL_FLOOR_DB, float(peak_db))) - LEVEL_FLOOR_DB) / -LEVEL_FLOOR_DB))
+
+
+def devices_of(result: Any) -> list[tuple[str, str]]:
+    """The ``(id, name)`` pairs of a ``live.studio.device.list`` reply; a malformed reply gives none."""
+    if not isinstance(result, dict) or not isinstance(result.get("devices"), list):
+        return []
+    found: list[tuple[str, str]] = []
+    for d in result["devices"]:
+        if isinstance(d, dict) and isinstance(d.get("id"), str) and d["id"]:
+            found.append((d["id"], str(d.get("name") or d["id"])))
+    return found
 
 
 def as_dict(value: Any) -> dict[str, Any]:
@@ -111,6 +157,8 @@ class StudioWorkspace(QWidget):
         self._updating = False
         self._refresh_due = False
         self.error = ""
+        self.states: dict[int, dict[str, Any]] = {}  # source id -> its last `live.studio.source.status` reply
+        self.devices: dict[str, list[tuple[str, str]]] = {}  # device kind -> what the host offered last
 
         self.preview = LiveStudioPreview(engine, self)
         self.preview.setObjectName("live_studio.preview")
@@ -163,7 +211,7 @@ class StudioWorkspace(QWidget):
         self.kind_form.setObjectName("live_studio.prop.kind")
         self.kind_layout = QFormLayout(self.kind_form)
         self.kind_layout.setContentsMargins(0, 0, 0, 0)
-        self.kind_widgets: dict[str, QWidget] = {}
+        self.kind_widgets: dict[str, Any] = {}
         self.transform_widgets: dict[str, Any] = {}
         self.props_layout.addRow(tr("Name"), self.name_edit)
         self.props_layout.addRow(self.visible_box)
@@ -171,6 +219,21 @@ class StudioWorkspace(QWidget):
         self.camera_button = self._button("live_studio.prop.cameraControls", tr("Camera controls…"), self.open_camera_controls)
         self.camera_button.hide()
         self.props_layout.addRow(self.camera_button)
+        self.status_label = QLabel("", self)
+        self.status_label.setObjectName("live_studio.prop.status")
+        self.status_label.setWordWrap(True)
+        self.level_bar = QProgressBar(self)
+        self.level_bar.setObjectName("live_studio.prop.level")
+        self.level_bar.setRange(0, 100)
+        self.level_bar.setTextVisible(False)
+        self.status_row = QWidget(self)
+        status_layout = QFormLayout(self.status_row)
+        status_layout.setContentsMargins(0, 0, 0, 0)
+        status_layout.addRow(tr("Status"), self.status_label)
+        status_layout.addRow(tr("Level"), self.level_bar)
+        self.status_layout = status_layout
+        self.props_layout.addRow(self.status_row)
+        self.status_row.hide()
         self._build_transform()
         self.hint = QLabel(tr("Add a scene, then a source to it."), self)
         self.hint.setObjectName("live_studio.hint")
@@ -206,6 +269,9 @@ class StudioWorkspace(QWidget):
         self._timer.setSingleShot(True)
         self._timer.setInterval(REFRESH_DEBOUNCE_MS)
         self._timer.timeout.connect(self.refresh)
+        self._status_timer = QTimer(self)
+        self._status_timer.setInterval(STATUS_POLL_MS)
+        self._status_timer.timeout.connect(self.poll_status)
         engine.engine_event.connect(self._on_event)
         self._update_buttons()
         self._show_properties(None)
@@ -331,7 +397,7 @@ class StudioWorkspace(QWidget):
                     item.setData(SCENE_ROLE, src["id"])
                     item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsEditable)
                     item.setCheckState(Qt.CheckState.Checked if src.get("visible", True) else Qt.CheckState.Unchecked)
-                    item.setToolTip(source_type_label(str(src.get("type", ""))))
+                    item.setToolTip(self._tooltip(src))
                     self.source_list.addItem(item)
                     if src["id"] == self.selected_source:
                         self.source_list.setCurrentItem(item)
@@ -344,6 +410,14 @@ class StudioWorkspace(QWidget):
         self.hint.setVisible(not scenes or not sources)
         self.hint.setText(tr("Add a scene, then a source to it."))
         self._update_buttons()
+
+    def _tooltip(self, src: dict[str, Any]) -> str:
+        """The type of a source, and for a capture source how it is doing."""
+        text = source_type_label(str(src.get("type", "")))
+        state = self.states.get(src["id"], {}).get("state")
+        if src.get("type") in CAPTURE_TYPES and isinstance(state, str):
+            text += f" – {state_label(state)}"
+        return text
 
     def _scene(self, scene_id: int | None) -> dict[str, Any] | None:
         return next((s for s in self.scenes if s["id"] == scene_id), None)
@@ -505,6 +579,9 @@ class StudioWorkspace(QWidget):
         field is not interrupted by the refresh that follows each change."""
         self.props.setEnabled(src is not None)
         self.camera_button.setVisible(src is not None and src.get("type") == "camera")
+        self.status_row.setVisible(src is not None and src.get("type") in CAPTURE_TYPES)
+        if src is not None:
+            self._show_status(src)
         was = self._updating
         self._updating = True
         try:
@@ -518,6 +595,8 @@ class StudioWorkspace(QWidget):
                 self._shown_source = (src["id"], kind)
                 self._clear_kind_form()
                 self._build_kind_form(kind)
+                if kind in DEVICE_TYPES:
+                    self.load_devices(kind)
             if not self.name_edit.hasFocus():
                 self.name_edit.setText(str(src.get("name", "")))
             self.visible_box.setChecked(bool(src.get("visible", True)))
@@ -550,7 +629,7 @@ class StudioWorkspace(QWidget):
                 side = QSpinBox(self)
                 side.setObjectName(f"live_studio.prop.{key}")
                 side.setRange(1, 16384)
-                side.valueChanged.connect(lambda _v, k=key: self._set_source({k: self.kind_widgets[k].value()}, k))  # type: ignore[attr-defined]
+                side.valueChanged.connect(lambda _v, k=key: self._set_source({k: self.kind_widgets[k].value()}, k))
                 self.kind_widgets[key] = side
                 layout.addRow(label, side)
         if kind in FILE_TYPES:
@@ -587,6 +666,44 @@ class StudioWorkspace(QWidget):
             self.kind_widgets["size"] = size
             layout.addRow(tr("Text"), text)
             layout.addRow(tr("Size"), size)
+        if kind in DEVICE_TYPES:
+            row = QWidget(self)
+            row_layout = QHBoxLayout(row)
+            row_layout.setContentsMargins(0, 0, 0, 0)
+            combo = QComboBox(row)
+            combo.setObjectName("live_studio.prop.device")
+            combo.addItem(default_device_label(kind), "")
+            combo.activated.connect(lambda _i: self._set_source({"device": str(combo.currentData() or "")}))
+            refresh = QPushButton(tr("Refresh"), row)
+            refresh.setObjectName("live_studio.prop.deviceRefresh")
+            refresh.clicked.connect(lambda _c=False, k=kind: self.load_devices(k))
+            row_layout.addWidget(combo, 1)
+            row_layout.addWidget(refresh)
+            self.kind_widgets["device"] = combo
+            layout.addRow(tr("Device"), row)
+        if kind == "camera":
+            # 0 is the camera's own mode: the boxes say "Automatic" there
+            for key, label, top in (("width", tr("Width"), 16384), ("height", tr("Height"), 16384), ("fps", tr("Frame rate"), 240)):
+                box = QSpinBox(self)
+                box.setObjectName(f"live_studio.prop.{key}")
+                box.setRange(0, top)
+                box.setSpecialValueText(tr("Automatic"))
+                box.valueChanged.connect(lambda _v, k=key: self._set_source({k: self.kind_widgets[k].value()}, k))
+                self.kind_widgets[key] = box
+                layout.addRow(label, box)
+        if kind == "screen":
+            target = QComboBox(self)
+            target.setObjectName("live_studio.prop.target")
+            for value, label in (("either", tr("Any")), ("monitor", tr("Monitor")), ("window", tr("Window"))):
+                target.addItem(label, value)
+            target.activated.connect(lambda _i: self._set_source({"target": str(target.currentData())}))
+            cursor = QCheckBox(tr("Cursor"), self)
+            cursor.setObjectName("live_studio.prop.cursor")
+            cursor.toggled.connect(lambda on: self._set_source({"cursor": bool(on)}))
+            self.kind_widgets["target"] = target
+            self.kind_widgets["cursor"] = cursor
+            layout.addRow(tr("Source"), target)
+            layout.addRow(cursor)
 
     def _load_kind(self, src: dict[str, Any]) -> None:
         kind_data = as_dict(src.get("kind"))
@@ -599,6 +716,8 @@ class StudioWorkspace(QWidget):
                 widget.setStyleSheet(
                     f"background: {color.name()}; color: {'black' if color.lightness() > 128 else 'white'};"
                 )
+            elif isinstance(widget, QComboBox):
+                self._select_combo(widget, str(kind_data.get(key, "")))
             elif isinstance(widget, QSpinBox):
                 widget.setValue(int(kind_data.get(key, widget.minimum())))
             elif isinstance(widget, QDoubleSpinBox):
@@ -606,7 +725,96 @@ class StudioWorkspace(QWidget):
             elif isinstance(widget, QLineEdit):
                 widget.setText(str(kind_data.get(key, "")))
             elif isinstance(widget, QCheckBox):
-                widget.setChecked(bool(kind_data.get("loop", True)))
+                widget.setChecked(bool(kind_data.get(key, key == "loop")))
+
+    @staticmethod
+    def _select_combo(combo: QComboBox, value: str) -> None:
+        """Choose the entry whose data is ``value``; a device that is not on the list (unplugged) is
+        added under its own id, so the project's choice is shown and kept."""
+        index = combo.findData(value)
+        if index < 0:
+            combo.addItem(value, value)
+            index = combo.count() - 1
+        combo.setCurrentIndex(index)
+
+    # ----- capture sources (S2) -----
+    def load_devices(self, kind: str) -> None:
+        """Ask the host what devices ``kind`` has and fill the device box. Without a running host there
+        is no list: the box keeps the default entry and the chosen device."""
+        if not self.engine.running:
+            return
+
+        def listed(result: Any, _b: bytes | None) -> None:
+            self.devices[kind] = devices_of(result)
+            self._fill_devices(kind)
+
+        def unavailable(_message: str) -> None:
+            self.devices[kind] = []
+            self._fill_devices(kind)
+
+        self.engine.execute("live.studio.device.list", {"kind": kind}, on_reply=listed, on_error=unavailable)
+
+    def _fill_devices(self, kind: str) -> None:
+        combo = self.kind_widgets.get("device")
+        src = self._source(self.selected_source)
+        if not isinstance(combo, QComboBox) or src is None or src.get("type") != kind:
+            return
+        chosen = str(as_dict(src.get("kind")).get("device", ""))
+        was = self._updating
+        self._updating = True
+        try:
+            with QSignalBlocker(combo):
+                combo.clear()
+                combo.addItem(default_device_label(kind), "")
+                for device_id, name in self.devices.get(kind, []):
+                    combo.addItem(name, device_id)
+                self._select_combo(combo, chosen)
+        finally:
+            self._updating = was
+
+    def _show_status(self, src: dict[str, Any]) -> None:
+        status = self.states.get(src["id"], {})
+        state = status.get("state")
+        message = status.get("message")
+        text = state_label(state) if isinstance(state, str) else ""
+        if isinstance(message, str) and message:
+            text += f": {message}"
+        self.status_label.setText(text)
+        sound = src.get("type") in SOUND_TYPES
+        self.status_layout.setRowVisible(self.level_bar, sound)
+        self.level_bar.setValue(level_percent(status.get("peakDb")) if sound else 0)
+
+    def poll_status(self) -> None:
+        """Ask for the state of every capture source of the current scene (the host may lose a camera
+        or end a shared screen at any time) and show it in the source list and the property form."""
+        if not self.engine.running or not self.isVisible():
+            return
+        for src in sources_of(self._scene(self.current_scene)):
+            if src.get("type") in CAPTURE_TYPES:
+                self._ask_status(src["id"])
+
+    def _ask_status(self, source_id: int) -> None:
+        def arrived(result: Any, _b: bytes | None) -> None:
+            self._status_arrived(source_id, result)
+
+        def failed(_message: str) -> None:
+            self._status_arrived(source_id, {"state": "idle"})
+
+        self.engine.execute("live.studio.source.status", {"id": source_id}, on_reply=arrived, on_error=failed)
+
+    def _status_arrived(self, source_id: int, result: Any) -> None:
+        if not isinstance(result, dict):
+            return
+        self.states[source_id] = result
+        src = self._source(source_id)
+        if src is None:
+            return
+        for row in range(self.source_list.count()):
+            item = self.source_list.item(row)
+            if item.data(SCENE_ROLE) == source_id:
+                item.setToolTip(self._tooltip(src))
+        if source_id == self.selected_source:
+            self._show_status(src)
 
     def choose_color(self) -> None:
         src = self._source(self.selected_source)
@@ -632,10 +840,16 @@ class StudioWorkspace(QWidget):
     def showEvent(self, event: Any) -> None:
         super().showEvent(event)
         self.refresh()
+        self._status_timer.start()
         if self.auto_start and self.engine.running and not self.preview.frame_timer.isActive():
             self.preview.start_host()
 
+    def hideEvent(self, event: Any) -> None:
+        self._status_timer.stop()
+        super().hideEvent(event)
+
     def closeEvent(self, event: Any) -> None:
         self._timer.stop()
+        self._status_timer.stop()
         self.preview.close()
         super().closeEvent(event)

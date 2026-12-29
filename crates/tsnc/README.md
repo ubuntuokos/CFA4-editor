@@ -32,6 +32,13 @@ activation on the hidden layers only, no clamp. Strict readings are refused as
 `InvalidFormat` (layers that do not chain). The facts are in the R8 report
 (`TSNC-R8-donor-tenyek.md`); no donor code is copied.
 
+## WGSL FMA decoder (P6-2)
+
+`shaders/tsnc_fma.wgsl` is the GPU port of the same network (`f32`, one invocation per texel, the file's own
+column-major weight order, no donor shader text). The test `gpu_tests` checks it against `Decoder::decode`
+(activations x shapes, 257 texels, tolerance 2e-3) on the first wgpu adapter; it skips itself without one. The weights come
+from a test writer with pseudo-random values, so nothing is claimed about compression quality.
+
 ## Gaps in the document (not guessed)
 
 The hash algorithm, the meaning of `shiftX` / `shiftY`, the donor's `MAX_LATENTS` / `MAX_LAYERS`

@@ -27,4 +27,4 @@ Engine command: `pack.extract {archive, dest, sha256?}` (`docs/control-protocol.
 
 ## Open
 
-- Done: the Recipes panel has "Import pack…" (unpacks into a new subfolder of the open recipe folder, then reloads). Open: the same button in the Styles and SFX panels.
+- Done: the Recipes panel has "Import pack…" (unpacks into a new subfolder of the open recipe folder, then reloads). The SFX panel has the same button (unpacks into a subfolder of the open sound folder, or of a folder the person picks first). Open: the same in a Styles browser (the styles live in a row of the Recipes panel; a pack of styles unpacks through the Recipes button today).

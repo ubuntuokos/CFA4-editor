@@ -1,7 +1,7 @@
 Source: cfa4-ffmpeg
 Section: video
 Priority: optional
-Maintainer: CFA4 contributors <contributors@cfa4.invalid>
+Maintainer: Horváth H. István <ubuntuokos@gmail.com>
 Rules-Requires-Root: no
 Standards-Version: 4.7.0
 Homepage: https://ffmpeg.org/
