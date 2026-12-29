@@ -708,6 +708,9 @@ pub struct Session {
     pub project: Arc<Project>,
     pub history: History,
     pub revision: u64,
+    /// Changes whenever another project replaces the session's (so work that belongs to the old
+    /// document is not applied to the new one). Edits do not change it.
+    pub document_epoch: u64,
     pub saved_revision: u64,
     pub path: Option<String>,
     pub state: EditorState,
@@ -899,6 +902,7 @@ impl Session {
             project: Arc::new(Project::new("Untitled")),
             history: History { limit: 200, ..Default::default() },
             revision: 1,
+            document_epoch: 0,
             saved_revision: 1,
             path: None,
             state: EditorState {
@@ -1184,6 +1188,11 @@ impl Session {
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
         let spec = commands::find(id).ok_or_else(|| EngineError::UnknownCommand(id.to_string()))?;
+        // headless sessions (CLI, MCP, control channel) have no UI frame loop calling
+        // `poll_persistence`: apply background mask tracking before each command (#3302)
+        if self.exec_depth == 0 && !self.mask_jobs.is_empty() {
+            masks::poll(self);
+        }
         if self.exec_depth == 0 && spec.journal && id != "jobs.cancel" {
             auto_previews::note_activity(self);
         }
