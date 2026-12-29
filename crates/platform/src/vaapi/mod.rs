@@ -12,6 +12,8 @@
 
 pub mod encode;
 pub mod encode_caps;
+#[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+pub mod export;
 pub mod ffi;
 pub mod h264;
 pub mod hevc;

@@ -70,6 +70,8 @@ pub fn register() -> Availability {
         // (`routes::nvenc_allowed`) before it opens the driver, and an export with hardware
         // encoding Auto that the router sends to the software encoder counts as declined.
         cfa4_export::register_encoder(nvenc::export::factory);
+        // VA-API encoding (experimental): acts only where the router sends H.264 encoding to `vaapi`
+        cfa4_export::register_encoder(vaapi::export::factory);
         cfa4_export::register_hardware_caps(nvenc::hardware_caps);
         // Linux uses the same CUDA NVENC HEVC implementation as H.264. A successful hardware
         // probe is required before the HEVC format is offered; the probe is only registered (and
