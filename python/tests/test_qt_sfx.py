@@ -13,6 +13,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 QtCore = pytest.importorskip("PySide6.QtCore")
 QtWidgets = pytest.importorskip("PySide6.QtWidgets")
 
+from PySide6.QtCore import QObject, Signal  # noqa: E402
+
 from cfa4_qt.panels import sfx as sp  # noqa: E402
 
 SOUNDS = [
@@ -126,8 +128,8 @@ def test_the_folder_is_remembered_and_loaded_on_first_show(app: Any) -> None:
     s.remove(sp.SETTINGS_KEY)
 
 
-class FakePlayer(QtCore.QObject):
-    playbackStateChanged = QtCore.Signal(object)
+class FakePlayer(QObject):
+    playbackStateChanged = Signal(object)
 
     def __init__(self) -> None:
         super().__init__()
