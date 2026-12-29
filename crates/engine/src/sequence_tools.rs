@@ -624,7 +624,6 @@ fn make_subsequence(s: &mut Session, p: &Value) -> Result<Value> {
         add_transitions(nq, &transitions);
         for tr in nq.all_tracks_mut() {
             tr.sort();
-            edit::remove_orphan_transitions(tr);
         }
         nq.check().map_err(EngineError::Other)?;
         st.project_selection = vec![nid];

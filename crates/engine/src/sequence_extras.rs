@@ -367,7 +367,6 @@ pub fn simplify_sequence(proj: &cfa4_project::Project, q: &mut Sequence, o: &Sim
                 it.link = None;
             }
         }
-        edit::remove_orphan_transitions(t);
     }
     if o.remove_text {
         q.caption_tracks.clear();

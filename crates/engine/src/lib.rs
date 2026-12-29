@@ -1327,6 +1327,27 @@ impl Session {
         }
     }
 
+    /// Every edit passes through here too: a transition whose clip the edit removed, or whose two
+    /// clips it moved apart, goes away (`cfa4_edit::remove_orphan_transitions`), whichever
+    /// command made the edit. Sequences the edit did not touch are left as they are (the edit
+    /// cloned only what it changed, so this costs nothing for them).
+    fn drop_orphan_transitions(&self, edited: &mut Project) {
+        for (id, it) in &mut edited.items {
+            let cfa4_project::ItemKind::Sequence(q) = &mut it.kind else { continue };
+            if matches!(self.project.items.get(id).map(|o| &o.kind), Some(cfa4_project::ItemKind::Sequence(o)) if Arc::ptr_eq(o, q)) {
+                continue;
+            }
+            if !q.all_tracks().any(cfa4_edit::has_orphan_transitions) {
+                continue;
+            }
+            for t in Arc::make_mut(q).all_tracks_mut() {
+                if cfa4_edit::has_orphan_transitions(t) {
+                    cfa4_edit::remove_orphan_transitions(t);
+                }
+            }
+        }
+    }
+
     /// Apply an undoable project edit. The closure gets a mutable copy; on error nothing changes.
     pub fn edit<R>(&mut self, label: &str, f: impl FnOnce(&mut Project, &mut EditorState) -> Result<R>) -> Result<R> {
         // later edits of a group: its undo step is already the state before the first one, so the
@@ -1338,6 +1359,7 @@ impl Session {
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
         self.refuse_self_nesting(&p)?;
+        self.drop_orphan_transitions(&mut p);
         let old = std::mem::replace(&mut self.project, Arc::new(p));
         // inside a group only the first edit keeps its "before" state: the group's one undo step
         // is that state, so the later ones are dropped here, not at the end of the group
@@ -1401,6 +1423,7 @@ impl Session {
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
         self.refuse_self_nesting(&p)?;
+        self.drop_orphan_transitions(&mut p);
         self.project = Arc::new(p);
         self.state = st;
         self.drop_stale_gap();

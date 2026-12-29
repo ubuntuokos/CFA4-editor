@@ -176,25 +176,38 @@ pub fn track_range_empty(track: &Track, range: TimeRange) -> bool {
     !track.items.iter().any(|i| i.range().overlaps(&range))
 }
 
-/// Drop transitions whose clips no longer exist or are no longer adjacent to them.
+/// Drop transitions whose clips no longer exist or are no longer adjacent to them (a transition
+/// between two clips must sit on their cut: the outgoing clip's end = the incoming clip's start).
+/// A one-sided fade needs only its clip. `Session::edit` runs this on every sequence an edit
+/// changed, so commands need not call it themselves.
 pub fn remove_orphan_transitions(track: &mut Track) {
-    // Most tracks have no transitions: nothing to check, and no per-clip work. This runs on every
-    // overwrite/insert, so building a map of all clips here made N placements O(N²).
+    let ids = transition_clips(track);
+    track.transitions.retain(|tr| transition_joins(tr, &ids));
+}
+
+/// Whether [`remove_orphan_transitions`] would drop anything. Reading only, so a caller holding a
+/// shared track copies it just when it has to change.
+pub fn has_orphan_transitions(track: &Track) -> bool {
+    let ids = transition_clips(track);
+    track.transitions.iter().any(|tr| !transition_joins(tr, &ids))
+}
+
+/// Start and end of the clips the track's transitions name (only those: this runs on every
+/// overwrite and insert, and indexing every clip made N placements O(N²)).
+fn transition_clips(track: &Track) -> HashMap<ClipId, (Tick, Tick)> {
     if track.transitions.is_empty() {
-        return;
+        return HashMap::new();
     }
-    // Only the clips the transitions name matter: look those up, instead of indexing every clip.
-    let mut wanted: HashSet<ClipId> = HashSet::new();
-    for tr in &track.transitions {
-        wanted.extend(tr.from);
-        wanted.extend(tr.to);
+    let wanted: HashSet<ClipId> = track.transitions.iter().flat_map(|tr| [tr.from, tr.to]).flatten().collect();
+    track.items.iter().filter(|i| wanted.contains(&i.id)).map(|i| (i.id, (i.start, i.end()))).collect()
+}
+
+fn transition_joins(tr: &Transition, ids: &HashMap<ClipId, (Tick, Tick)>) -> bool {
+    match (tr.from, tr.to) {
+        (Some(f), Some(t)) => matches!((ids.get(&f), ids.get(&t)), (Some(&(_, end)), Some(&(start, _))) if end == start),
+        (Some(c), None) | (None, Some(c)) => ids.contains_key(&c),
+        (None, None) => false,
     }
-    let present: HashSet<ClipId> = track.items.iter().map(|i| i.id).filter(|id| wanted.contains(id)).collect();
-    track.transitions.retain(|tr| {
-        let from_ok = tr.from.is_none_or(|f| present.contains(&f));
-        let to_ok = tr.to.is_none_or(|t| present.contains(&t));
-        from_ok && to_ok && (tr.from.is_some() || tr.to.is_some())
-    });
 }
 
 /// Where a transition sits: the incoming clip's start, or the outgoing clip's end for a fade to nothing.
