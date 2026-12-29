@@ -71,6 +71,12 @@ impl EncoderConfig {
         }
     }
 
+    /// Whether the frames can carry sound: all but DVCPRO HD 720p (whose sample count per frame
+    /// the 720p DIF layout does not settle without SMPTE 370M).
+    pub fn has_audio(&self) -> bool {
+        !(self.format == Format::DvcproHd && self.hd == HdLayout::Progressive720)
+    }
+
     fn is_hd(&self) -> bool {
         self.format == Format::DvcproHd
     }
@@ -133,6 +139,10 @@ pub struct EncoderInput<'a> {
     /// Two channels of 16-bit PCM at 48 kHz, each [`EncoderConfig::audio_samples`] long (longer
     /// slices are cut, shorter ones padded with silence); `None` writes silence.
     pub audio: Option<[&'a [i16]; 2]>,
+    /// More channel pairs for DVCPRO 50 (one: channels 3 and 4) and DVCPRO HD 1080i (up to three),
+    /// each laid out like [`EncoderInput::audio`], which is the first pair; ignored by DV and
+    /// DVCPRO 25, and when `audio` is `None`.
+    pub more_audio: &'a [[&'a [i16]; 2]],
     /// Time code of the frame, written to the subcode.
     pub timecode: Option<Timecode>,
 }
@@ -312,7 +322,7 @@ impl Encoder {
                     }
                 }
                 if cfg.channels() > 1 {
-                    // no sound yet: audio blocks with their IDs and unused data
+                    // audio blocks with their IDs and unused data (put_audio_pairs fills them in)
                     for b in 0..9 {
                         id(frame, base + (6 + b * 16) * BLOCK_SIZE, id1, sct::AUDIO, b as u8);
                     }
@@ -324,6 +334,10 @@ impl Encoder {
         }
         if cfg.channels() == 1 {
             put_audio(frame, cfg.system, samples, input.audio.unwrap_or([&[], &[]]));
+        } else if let (Some(first), true) = (input.audio, cfg.has_audio()) {
+            // DVCPRO 50 / DVCPRO HD 1080i: a channel pair in every DIF channel that has one
+            let pairs: Vec<[&[i16]; 2]> = std::iter::once(first).chain(input.more_audio.iter().copied()).collect();
+            put_audio_pairs(frame, cfg.system, samples, &pairs);
         }
     }
 }
@@ -351,30 +365,46 @@ pub fn put_timecode(frame: &mut [u8], system: System, tc: Timecode) {
 /// missing samples are silence) into the audio blocks of an encoded frame: a container that
 /// carries the sound beside the pictures (a raw `.dv` file) fills it in after encoding.
 pub fn put_audio(frame: &mut [u8], system: System, samples: usize, audio: [&[i16]; 2]) {
+    put_audio_pairs(frame, system, samples, &[audio]);
+}
+
+/// [`put_audio`] for any number of channel pairs: DIF channel `c` of the frame carries pair `c`
+/// (DVCPRO 50: two pairs; DVCPRO HD 1080i: up to four). A DIF channel without a pair keeps its
+/// audio blocks unused, and so does any DIF channel of a frame with a single pair.
+pub fn put_audio_pairs(frame: &mut [u8], system: System, samples: usize, pairs: &[[&[i16]; 2]]) {
     let fifty = system == System::Lines625;
     let seqs = if fifty { 12 } else { 10 };
     let half = seqs / 2;
     let min = if fifty { 1896 } else { 1580 };
     let af = (samples.saturating_sub(min)).min(63) as u8;
-    let aaux_source = [0x50, 0xc0 | af, 0x00, 0xc0 | (u8::from(fifty) << 5), 0xc0];
+    // the AAUX stream type says how many channel pairs the frame can hold: 0, 2 (DVCPRO 50) or 3 (HD)
+    let dif_channels = (frame.len() / (seqs * SEQUENCE_SIZE)).clamp(1, 4);
+    let stype = match dif_channels {
+        1 => 0,
+        2 => 2,
+        _ => 3,
+    };
+    let aaux_source = [0x50, 0xc0 | af, 0x00, 0xc0 | (u8::from(fifty) << 5) | stype, 0xc0];
     let stride = if fifty { 54 } else { 45 };
-    for s in 0..seqs {
-        let base = s * SEQUENCE_SIZE;
-        let (chan, ds) = if s < half { (0, s) } else { (1, s - half) };
-        let pcm = audio.get(chan).copied().unwrap_or(&[]);
-        let first_pack = if s.is_multiple_of(2) { 3 } else { 0 };
-        for b in 0..9 {
-            let at = base + (6 + b * 16) * BLOCK_SIZE;
-            let Some(block) = frame.get_mut(at..at + BLOCK_SIZE) else { continue };
-            block[..3].copy_from_slice(&[(sct::AUDIO << 5) | 0x1f, ((s as u8) << 4) | 0x07, b as u8]);
-            if b == first_pack {
-                block[3..8].copy_from_slice(&aaux_source);
-            }
-            let Some(base_pos) = crate::audio::unshuffle(fifty, ds, b) else { continue };
-            for k in 0..36 {
-                let n = base_pos + k * stride;
-                let v = if n < samples { pcm.get(n).copied().unwrap_or(0) } else { 0 };
-                block[8 + 2 * k..10 + 2 * k].copy_from_slice(&v.to_be_bytes());
+    for (c, audio) in pairs.iter().enumerate().take(dif_channels) {
+        for s in 0..seqs {
+            let base = (c * seqs + s) * SEQUENCE_SIZE;
+            let (chan, ds) = if s < half { (0, s) } else { (1, s - half) };
+            let pcm = audio.get(chan).copied().unwrap_or(&[]);
+            let first_pack = if s.is_multiple_of(2) { 3 } else { 0 };
+            for b in 0..9 {
+                let at = base + (6 + b * 16) * BLOCK_SIZE;
+                let Some(block) = frame.get_mut(at..at + BLOCK_SIZE) else { continue };
+                block[..3].copy_from_slice(&[(sct::AUDIO << 5) | 0x1f, dif_id1(s, c), b as u8]);
+                if b == first_pack {
+                    block[3..8].copy_from_slice(&aaux_source);
+                }
+                let Some(base_pos) = crate::audio::unshuffle(fifty, ds, b) else { continue };
+                for k in 0..36 {
+                    let n = base_pos + k * stride;
+                    let v = if n < samples { pcm.get(n).copied().unwrap_or(0) } else { 0 };
+                    block[8 + 2 * k..10 + 2 * k].copy_from_slice(&v.to_be_bytes());
+                }
             }
         }
     }
@@ -984,7 +1014,7 @@ mod tests {
             let left: Vec<i16> = (0..1920).map(|i| ((i as f32 * 0.05).sin() * 12000.0) as i16).collect();
             let right: Vec<i16> = left.iter().map(|v| -v / 2).collect();
             let mut enc = Encoder::new(cfg).unwrap();
-            let frame = enc.encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: Some([&left, &right]), timecode: Some(tc) }).unwrap();
+            let frame = enc.encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: Some([&left, &right]), more_audio: &[], timecode: Some(tc) }).unwrap();
             assert_eq!(frame.len(), cfg.frame_size());
             let pic = Decoder::new().decode(&frame).unwrap();
             assert_eq!((pic.profile.format, pic.profile.chroma, pic.profile.aspect), (format, cfg.chroma(), Aspect::Ratio16x9), "{cfg:?}");
@@ -1000,13 +1030,53 @@ mod tests {
         }
     }
 
+    /// DV-5f: DVCPRO 50 and DVCPRO HD 1080i frames carry a channel pair per DIF channel.
+    #[test]
+    fn four_channel_sound_round_trips() {
+        let cases = [
+            (System::Lines525, Format::Dvcpro50, HdLayout::default(), 4),
+            (System::Lines625, Format::Dvcpro50, HdLayout::default(), 4),
+            (System::Lines525, Format::DvcproHd, HdLayout::Interlaced1080, 4),
+            (System::Lines625, Format::DvcproHd, HdLayout::Interlaced1080, 8),
+        ];
+        for (system, format, hd, channels) in cases {
+            let cfg = EncoderConfig { system, format, aspect: Aspect::Ratio16x9, hd };
+            let (y, cb, cr) = picture(&cfg, 5);
+            let n = cfg.audio_samples(0);
+            let pcm: Vec<Vec<i16>> =
+                (0..channels).map(|c| (0..n).map(|i| ((i as f32 * 0.03 * (c + 1) as f32).sin() * 9000.0) as i16 + c as i16).collect()).collect();
+            let pairs: Vec<[&[i16]; 2]> = pcm.chunks(2).map(|p| [&p[0][..], &p[1][..]]).collect();
+            let input = EncoderInput { y: &y, cb: &cb, cr: &cr, audio: Some(pairs[0]), more_audio: &pairs[1..], timecode: None };
+            let frame = Encoder::new(cfg).unwrap().encode(&input).unwrap();
+            let a = decode_audio(&frame).unwrap();
+            assert_eq!((a.format.channels, a.format.samples, a.errors), (channels, n, 0), "{cfg:?}");
+            for (c, want) in pcm.iter().enumerate() {
+                assert_eq!(&a.channels[c], want, "{cfg:?} channel {c}");
+            }
+            // the picture is still decoded
+            let pic = Decoder::new().decode(&frame).unwrap();
+            assert_eq!((pic.errors, pic.concealed), (0, 0), "{cfg:?}");
+        }
+    }
+
+    /// DVCPRO HD 720p keeps silent audio blocks (its sample count per frame is not settled).
+    #[test]
+    fn hd_720p_stays_silent() {
+        let cfg = EncoderConfig { system: System::Lines625, format: Format::DvcproHd, aspect: Aspect::Ratio16x9, hd: HdLayout::Progressive720 };
+        let (y, cb, cr) = picture(&cfg, 5);
+        let pcm = vec![1000i16; 1920];
+        let frame =
+            Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: Some([&pcm, &pcm]), more_audio: &[], timecode: None }).unwrap();
+        assert!(decode_audio(&frame).is_none());
+    }
+
     #[test]
     fn dvcpro50_round_trip_through_the_decoder() {
         for system in [System::Lines525, System::Lines625] {
             let cfg = EncoderConfig { system, format: Format::Dvcpro50, aspect: Aspect::Ratio16x9, hd: HdLayout::default() };
             let (y, cb, cr) = picture(&cfg, 11);
             let tc = Timecode { hours: 1, minutes: 2, seconds: 3, frames: 4, drop_frame: system == System::Lines525 };
-            let frame = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, timecode: Some(tc) }).unwrap();
+            let frame = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, more_audio: &[], timecode: Some(tc) }).unwrap();
             assert_eq!(frame.len(), cfg.frame_size());
             assert_eq!(frame.len(), if system == System::Lines525 { 240_000 } else { 288_000 });
             let pic = Decoder::new().decode(&frame).unwrap();
@@ -1025,7 +1095,7 @@ mod tests {
         let mut enc = Encoder::new(cfg).unwrap();
         let counts: Vec<usize> = (0..6)
             .map(|_| {
-                let f = enc.encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, timecode: None }).unwrap();
+                let f = enc.encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, more_audio: &[], timecode: None }).unwrap();
                 assert_eq!(timecode(&f), None);
                 decode_audio(&f).unwrap().format.samples
             })
@@ -1043,7 +1113,7 @@ mod tests {
         };
         let y: Vec<u8> = (0..720 * 576).map(|_| next()).collect();
         let c: Vec<u8> = (0..360 * 288).map(|_| next()).collect();
-        let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &c, cr: &c, audio: None, timecode: None }).unwrap();
+        let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &c, cr: &c, audio: None, more_audio: &[], timecode: None }).unwrap();
         let pic = Decoder::new().decode(&f).unwrap();
         assert_eq!((pic.errors, pic.concealed), (0, 0));
     }
@@ -1110,7 +1180,7 @@ mod tests {
             let (y, cb, cr) = picture(&cfg, 21);
             let tc = Timecode { hours: 1, minutes: 2, seconds: 3, frames: 4, drop_frame: cfg.system == System::Lines525 };
             let mut enc = Encoder::new(cfg).unwrap();
-            let frame = enc.encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, timecode: Some(tc) }).unwrap();
+            let frame = enc.encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, more_audio: &[], timecode: Some(tc) }).unwrap();
             let want = match (cfg.hd, cfg.system) {
                 (HdLayout::Interlaced1080, System::Lines525) => 480_000,
                 (HdLayout::Interlaced1080, System::Lines625) => 576_000,
@@ -1147,7 +1217,7 @@ mod tests {
         let flat = vec![128u8; w * h];
         let planes = Planes { y: &flat, ..planes };
         assert!(!hd_field(&planes, 10, 10));
-        let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &c, cr: &c, audio: None, timecode: None }).unwrap();
+        let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &c, cr: &c, audio: None, more_audio: &[], timecode: None }).unwrap();
         let pic = Decoder::new().decode(&f).unwrap();
         assert_eq!((pic.errors, pic.concealed), (0, 0));
         assert!(psnr(&y, &pic.y) > 40.0, "PSNR {:.1}", psnr(&y, &pic.y));
@@ -1159,7 +1229,7 @@ mod tests {
     fn dvcpro_hd_frame_structure() {
         for cfg in hd_configs() {
             let (y, cb, cr) = picture(&cfg, 5);
-            let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, timecode: None }).unwrap();
+            let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, more_audio: &[], timecode: None }).unwrap();
             let p = crate::probe(&f).unwrap();
             assert_eq!((p.format, p.stype, p.channels, p.sequences), (Format::DvcproHd, cfg.stype(), cfg.channels(), cfg.sequences()));
             assert_eq!(f[1] & 0x0c, 0x04, "first block ID of channel 0");
@@ -1207,7 +1277,7 @@ mod tests {
             let (w, h) = cfg.size();
             let y: Vec<u8> = (0..w * h).map(|_| next()).collect();
             let c: Vec<u8> = (0..w / 2 * h).map(|_| next()).collect();
-            let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &c, cr: &c, audio: None, timecode: None }).unwrap();
+            let f = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &c, cr: &c, audio: None, more_audio: &[], timecode: None }).unwrap();
             let pic = Decoder::new().decode(&f).unwrap();
             assert_eq!((pic.errors, pic.concealed), (0, 0), "{cfg:?}");
         }
@@ -1241,6 +1311,6 @@ mod tests {
     fn short_planes_are_refused() {
         let cfg = EncoderConfig { system: System::Lines525, format: Format::Dvcpro25, aspect: Aspect::Ratio4x3, hd: HdLayout::default() };
         let mut enc = Encoder::new(cfg).unwrap();
-        assert!(enc.encode(&EncoderInput { y: &[], cb: &[], cr: &[], audio: None, timecode: None }).is_err());
+        assert!(enc.encode(&EncoderInput { y: &[], cb: &[], cr: &[], audio: None, more_audio: &[], timecode: None }).is_err());
     }
 }
