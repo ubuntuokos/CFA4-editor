@@ -70,9 +70,12 @@ async fn the_hash_and_metadata_stages_fill_the_asset_and_write_checkpoints() {
     let indexer = Indexer::new(store.clone(), files.clone(), probe.clone());
     let job = job_for(&store, &uuid(1)).await;
     let out = indexer.run(&job, no_cancel()).await.expect("run");
-    assert_eq!(out, IndexOutcome::Partial { finished: vec![IndexStage::Hash, IndexStage::Metadata], next: Some(IndexStage::Shots) });
+    assert_eq!(
+        out,
+        IndexOutcome::Indexed { finished: vec![IndexStage::Hash, IndexStage::Metadata], next: Some(IndexStage::Shots), coverage: Coverage::default() }
+    );
     let asset = mi.asset(&uuid(1)).await.expect("get").expect("asset");
-    assert_eq!((asset.index_state, asset.duration_ticks), (IndexState::Indexing, Some(254_016_000_000)));
+    assert_eq!((asset.index_state, asset.duration_ticks), (IndexState::Indexed, Some(254_016_000_000)));
     assert!(asset.hash.is_some(), "the hash is recorded and the asset left pending_hash");
     let last = mi.last_checkpoint(&job.task_id()).await.expect("cp").expect("some");
     assert_eq!((last.stage, last.detail["format"].as_str()), (IndexStage::Metadata.number(), Some("mov")));
@@ -87,7 +90,7 @@ async fn a_second_run_continues_after_the_checkpoint_and_never_reads_the_file_ag
     let job = job_for(&store, &uuid(1)).await;
     indexer.run(&job, no_cancel()).await.expect("first");
     let again = indexer.run(&job, no_cancel()).await.expect("second");
-    assert_eq!(again, IndexOutcome::Partial { finished: vec![], next: Some(IndexStage::Shots) });
+    assert_eq!(again, IndexOutcome::Indexed { finished: vec![], next: Some(IndexStage::Shots), coverage: Coverage::default() });
     assert_eq!((files.opened.load(Ordering::SeqCst), probe.probed.load(Ordering::SeqCst)), (1, 1), "no stage ran twice");
 }
 
@@ -103,7 +106,7 @@ async fn a_task_that_stopped_after_the_hash_resumes_at_the_metadata() {
     mi.save_checkpoint(&job.task_id(), IndexStage::Hash.number(), &uuid(1), job.generation, &json!({})).await.expect("cp");
     let (files, probe) = (Files::new(7), Probe::new(5));
     let out = Indexer::new(store.clone(), files.clone(), probe.clone()).run(&job, no_cancel()).await.expect("resume");
-    assert_eq!(out, IndexOutcome::Partial { finished: vec![IndexStage::Metadata], next: Some(IndexStage::Shots) });
+    assert_eq!(out, IndexOutcome::Indexed { finished: vec![IndexStage::Metadata], next: Some(IndexStage::Shots), coverage: Coverage::default() });
     assert_eq!((files.opened.load(Ordering::SeqCst), probe.probed.load(Ordering::SeqCst)), (0, 1));
 }
 
@@ -191,12 +194,19 @@ async fn the_shot_stage_stores_the_shots_and_a_resume_does_not_detect_again() {
     let indexer = Indexer::new(store.clone(), Files::new(7), Probe::new(10 * second)).with_shot_detector(detector.clone());
     let job = job_for(&store, &uuid(1)).await;
     let out = indexer.run(&job, no_cancel()).await.expect("run");
-    assert_eq!(out, IndexOutcome::Partial { finished: vec![IndexStage::Hash, IndexStage::Metadata, IndexStage::Shots], next: Some(IndexStage::Transcript) });
+    assert_eq!(
+        out,
+        IndexOutcome::Indexed {
+            finished: vec![IndexStage::Hash, IndexStage::Metadata, IndexStage::Shots],
+            next: Some(IndexStage::Transcript),
+            coverage: Coverage { shots: true, transcript: false }
+        }
+    );
     assert!(store.mi().activate_generation(&uuid(1), job.generation).await.expect("activate"));
     let shots = crate::mi_shots::MiShots::new(store.clone()).shots(&uuid(1)).await.expect("shots");
     assert_eq!(shots.iter().map(|s| (s.start().0, s.end().0)).collect::<Vec<_>>(), vec![(0, second), (second, 3 * second), (3 * second, 10 * second)]);
     let again = indexer.run(&job, no_cancel()).await.expect("again");
-    assert_eq!(again, IndexOutcome::Partial { finished: vec![], next: Some(IndexStage::Transcript) });
+    assert_eq!(again, IndexOutcome::Indexed { finished: vec![], next: Some(IndexStage::Transcript), coverage: Coverage { shots: true, transcript: false } });
     assert_eq!(detector.runs.load(Ordering::SeqCst), 1, "the checkpoint stops a second detection");
 }
 
@@ -209,6 +219,43 @@ async fn a_file_without_a_duration_has_no_shots_and_the_stage_still_finishes() {
     let indexer = Indexer::new(store.clone(), Files::new(7), probe).with_shot_detector(detector.clone());
     let job = job_for(&store, &uuid(1)).await;
     let out = indexer.run(&job, no_cancel()).await.expect("run");
-    assert_eq!(out, IndexOutcome::Partial { finished: vec![IndexStage::Hash, IndexStage::Metadata, IndexStage::Shots], next: Some(IndexStage::Transcript) });
+    assert_eq!(
+        out,
+        IndexOutcome::Indexed {
+            finished: vec![IndexStage::Hash, IndexStage::Metadata, IndexStage::Shots],
+            next: Some(IndexStage::Transcript),
+            coverage: Coverage { shots: true, transcript: false }
+        }
+    );
     assert_eq!(detector.runs.load(Ordering::SeqCst), 0, "a still image is not scanned");
+}
+
+#[tokio::test]
+async fn the_finished_run_makes_the_generation_active_and_searchable_with_its_coverage() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let second = 254_016_000_000;
+    let detector = Arc::new(Cuts { runs: AtomicUsize::new(0), cuts: vec![2 * second] });
+    let indexer = Indexer::new(store.clone(), Files::new(7), Probe::new(5 * second)).with_shot_detector(detector);
+    let job = job_for(&store, &uuid(1)).await;
+    assert_eq!(store.mi().active_generation(&uuid(1)).await.expect("before"), None);
+    let out = indexer.run(&job, no_cancel()).await.expect("run");
+    assert!(matches!(out, IndexOutcome::Indexed { coverage: Coverage { shots: true, transcript: false }, .. }), "{out:?}");
+    assert_eq!(store.mi().active_generation(&uuid(1)).await.expect("after"), Some(job.generation));
+    assert_eq!(store.mi().asset(&uuid(1)).await.expect("get").expect("asset").index_state, IndexState::Indexed);
+    assert_eq!(crate::mi_shots::MiShots::new(store.clone()).shots(&uuid(1)).await.expect("shots").len(), 2, "the shots are readable once active");
+    // running the same job again changes nothing and keeps the generation active
+    indexer.run(&job, no_cancel()).await.expect("again");
+    assert_eq!(store.mi().active_generation(&uuid(1)).await.expect("still"), Some(job.generation));
+}
+
+#[tokio::test]
+async fn a_cancelled_run_does_not_activate_the_generation() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let indexer = Indexer::new(store.clone(), Files::new(7), Probe::new(5));
+    let job = job_for(&store, &uuid(1)).await;
+    let out = indexer.run(&job, Arc::new(AtomicBool::new(true))).await.expect("run");
+    assert_eq!(out, IndexOutcome::Cancelled);
+    assert_eq!(store.mi().active_generation(&uuid(1)).await.expect("none"), None);
 }
