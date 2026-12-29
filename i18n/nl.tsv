@@ -7230,3 +7230,11 @@ export.summary	Low	laag
 	Text to Speech script	Script voor tekst-naar-spraak
 	Tidy up	Opschonen
 	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’
+	Choose Instrument…	Instrument kiezen…
+	Built-in synthesizer	Ingebouwde synthesizer
+	Preset number	Presetnummer
+	Render Audio…	Audio renderen…
+	Export PDF…	PDF exporteren…
+	Instrument files	Instrumentbestanden
+	PDF saved: {path}	PDF opgeslagen: {path}
+	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.

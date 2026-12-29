@@ -7229,3 +7229,11 @@ export.summary	Low	低
 	Text to Speech script	文字轉語音腳本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 個句子以「{word}」開頭
+	Choose Instrument…	樂器…
+	Built-in synthesizer	內建合成器
+	Preset number	預設編號
+	Render Audio…	算繪音訊…
+	Export PDF…	匯出 PDF…
+	Instrument files	樂器檔案
+	PDF saved: {path}	PDF 已儲存：{path}
+	Could not write the PDF file.	無法寫入 PDF 檔案。

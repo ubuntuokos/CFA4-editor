@@ -7227,3 +7227,11 @@
 	Text to Speech script	文本转语音脚本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 个句子以“{word}”开头
+	Choose Instrument…	乐器…
+	Built-in synthesizer	内置合成器
+	Preset number	预设编号
+	Render Audio…	渲染音频…
+	Export PDF…	导出 PDF…
+	Instrument files	乐器文件
+	PDF saved: {path}	PDF 已保存：{path}
+	Could not write the PDF file.	无法写入 PDF 文件。

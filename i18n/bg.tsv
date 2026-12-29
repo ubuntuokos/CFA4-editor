@@ -7233,3 +7233,11 @@ export.summary	Low	ниско
 	Text to Speech script	Сценарий за синтез на реч
 	Tidy up	Подреждане
 	{count} sentences start with “{word}”	{count} изречения започват с „{word}“
+	Choose Instrument…	Инструмент…
+	Built-in synthesizer	Вграден синтезатор
+	Preset number	Номер на пресет
+	Render Audio…	Рендиране на аудио…
+	Export PDF…	Експортиране на PDF…
+	Instrument files	Файлове с инструменти
+	PDF saved: {path}	PDF е записан: {path}
+	Could not write the PDF file.	PDF файлът не можа да бъде записан.

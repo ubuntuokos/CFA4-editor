@@ -7175,3 +7175,11 @@ export.summary	Low	తక్కువ
 	Text to Speech script	టెక్స్ట్ టు స్పీచ్ స్క్రిప్ట్
 	Tidy up	చక్కదిద్దు
 	{count} sentences start with “{word}”	{count} వాక్యాలు “{word}”తో మొదలవుతున్నాయి
+	Choose Instrument…	వాద్యం…
+	Built-in synthesizer	అంతర్నిర్మిత సింథసైజర్
+	Preset number	ప్రీసెట్ సంఖ్య
+	Render Audio…	ఆడియో రెండర్ చేయి…
+	Export PDF…	PDF ఎగుమతి చేయి…
+	Instrument files	వాద్య ఫైళ్లు
+	PDF saved: {path}	PDF సేవ్ అయింది: {path}
+	Could not write the PDF file.	PDF ఫైల్‌ను వ్రాయలేకపోయాం.

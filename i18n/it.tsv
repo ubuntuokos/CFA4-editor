@@ -7230,3 +7230,11 @@
 	Text to Speech script	Copione della sintesi vocale
 	Tidy up	Riordina
 	{count} sentences start with “{word}”	{count} frasi iniziano con «{word}»
+	Choose Instrument…	Strumento…
+	Built-in synthesizer	Sintetizzatore integrato
+	Preset number	Numero del preset
+	Render Audio…	Genera audio…
+	Export PDF…	Esporta in PDF…
+	Instrument files	File di strumenti
+	PDF saved: {path}	PDF salvato: {path}
+	Could not write the PDF file.	Impossibile scrivere il file PDF.

@@ -7238,3 +7238,11 @@
 	Text to Speech script	Naskah teks ke ucapan
 	Tidy up	Rapikan
 	{count} sentences start with “{word}”	{count} kalimat diawali dengan “{word}”
+	Choose Instrument…	Instrumen…
+	Built-in synthesizer	Synthesizer bawaan
+	Preset number	Nomor preset
+	Render Audio…	Render audio…
+	Export PDF…	Ekspor PDF…
+	Instrument files	Berkas instrumen
+	PDF saved: {path}	PDF disimpan: {path}
+	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.

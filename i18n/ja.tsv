@@ -7239,3 +7239,11 @@
 	Text to Speech script	テキスト読み上げの原稿
 	Tidy up	整える
 	{count} sentences start with “{word}”	{count}個の文が「{word}」で始まっています
+	Choose Instrument…	音源を選択…
+	Built-in synthesizer	内蔵シンセサイザー
+	Preset number	プリセット番号
+	Render Audio…	オーディオを書き出し…
+	Export PDF…	PDF を書き出し…
+	Instrument files	音源ファイル
+	PDF saved: {path}	PDF を保存しました: {path}
+	Could not write the PDF file.	PDF ファイルを書き込めませんでした。

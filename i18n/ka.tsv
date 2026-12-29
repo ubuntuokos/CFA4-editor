@@ -7233,3 +7233,11 @@ export.summary	Low	დაბალი
 	Text to Speech script	ტექსტის გახმოვანების სცენარი
 	Tidy up	მოწესრიგება
 	{count} sentences start with “{word}”	{count} წინადადება იწყება სიტყვით „{word}“
+	Choose Instrument…	ინსტრუმენტი…
+	Built-in synthesizer	ჩაშენებული სინთეზატორი
+	Preset number	პრესეტის ნომერი
+	Render Audio…	აუდიოს რენდერი…
+	Export PDF…	PDF-ის ექსპორტი…
+	Instrument files	ინსტრუმენტის ფაილები
+	PDF saved: {path}	PDF შენახულია: {path}
+	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.

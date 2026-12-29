@@ -7224,3 +7224,11 @@
 	Text to Speech script	텍스트 음성 변환 원고
 	Tidy up	정돈
 	{count} sentences start with “{word}”	{count}개 문장이 “{word}”(으)로 시작합니다
+	Choose Instrument…	악기…
+	Built-in synthesizer	내장 신시사이저
+	Preset number	프리셋 번호
+	Render Audio…	오디오 렌더링…
+	Export PDF…	PDF 내보내기…
+	Instrument files	악기 파일
+	PDF saved: {path}	PDF 저장됨: {path}
+	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.

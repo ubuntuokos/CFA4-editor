@@ -7233,3 +7233,11 @@ export.summary	Low	nizka
 	Text to Speech script	Scenarij za pretvorbo besedila v govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	Stavki, ki se začnejo z „{word}“: {count}
+	Choose Instrument…	Glasbilo…
+	Built-in synthesizer	Vgrajeni sintetizator
+	Preset number	Številka prednastavitve
+	Render Audio…	Upodobi zvok…
+	Export PDF…	Izvozi PDF…
+	Instrument files	Datoteke glasbil
+	PDF saved: {path}	PDF shranjen: {path}
+	Could not write the PDF file.	Datoteke PDF ni bilo mogoče zapisati.

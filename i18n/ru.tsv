@@ -7213,3 +7213,11 @@
 	Text to Speech script	Сценарий озвучивания текста
 	Tidy up	Привести в порядок
 	{count} sentences start with “{word}”	Предложений, начинающихся с «{word}»: {count}
+	Choose Instrument…	Инструмент…
+	Built-in synthesizer	Встроенный синтезатор
+	Preset number	Номер пресета
+	Render Audio…	Отрендерить аудио…
+	Export PDF…	Экспорт в PDF…
+	Instrument files	Файлы инструментов
+	PDF saved: {path}	PDF сохранён: {path}
+	Could not write the PDF file.	Не удалось записать файл PDF.

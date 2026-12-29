@@ -7497,3 +7497,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Text to Speech script	A szövegfelolvasó szövege
 	Tidy up	Rendezés
 	{count} sentences start with “{word}”	{count} mondat kezdődik ezzel: „{word}”
+	Choose Instrument…	Hangszer…
+	Built-in synthesizer	Beépített szintetizátor
+	Preset number	Hangszín sorszáma
+	Render Audio…	Hang renderelése…
+	Export PDF…	Exportálás PDF-be…
+	Instrument files	Hangszerfájlok
+	PDF saved: {path}	PDF mentve: {path}
+	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.

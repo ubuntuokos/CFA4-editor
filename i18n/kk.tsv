@@ -7232,3 +7232,11 @@ export.summary	Low	төмен
 	Text to Speech script	Мәтінді дыбыстау сценарийі
 	Tidy up	Ретке келтіру
 	{count} sentences start with “{word}”	{count} сөйлем «{word}» сөзінен басталады
+	Choose Instrument…	Аспап…
+	Built-in synthesizer	Кіріктірілген синтезатор
+	Preset number	Пресет нөмірі
+	Render Audio…	Аудионы рендерлеу…
+	Export PDF…	PDF экспорттау…
+	Instrument files	Аспап файлдары
+	PDF saved: {path}	PDF сақталды: {path}
+	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.

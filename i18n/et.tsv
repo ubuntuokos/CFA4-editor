@@ -7232,3 +7232,11 @@ export.summary	Low	madal
 	Text to Speech script	Kõnesünteesi tekst
 	Tidy up	Korrasta
 	{count} sentences start with “{word}”	{count} lauset algab sõnaga „{word}“
+	Choose Instrument…	Pill…
+	Built-in synthesizer	Sisseehitatud süntesaator
+	Preset number	Eelseade number
+	Render Audio…	Renderda heli…
+	Export PDF…	Ekspordi PDF…
+	Instrument files	Pillifailid
+	PDF saved: {path}	PDF salvestatud: {path}
+	Could not write the PDF file.	PDF-faili ei saanud kirjutada.

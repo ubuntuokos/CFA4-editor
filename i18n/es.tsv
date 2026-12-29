@@ -7257,3 +7257,11 @@
 	Text to Speech script	Guion de texto a voz
 	Tidy up	Ordenar
 	{count} sentences start with “{word}”	{count} frases empiezan por «{word}»
+	Choose Instrument…	Instrumento…
+	Built-in synthesizer	Sintetizador integrado
+	Preset number	Número de preajuste
+	Render Audio…	Renderizar audio…
+	Export PDF…	Exportar a PDF…
+	Instrument files	Archivos de instrumento
+	PDF saved: {path}	PDF guardado: {path}
+	Could not write the PDF file.	No se pudo escribir el archivo PDF.

@@ -7251,3 +7251,11 @@
 	Text to Speech script	Sprechtext der Sprachausgabe
 	Tidy up	Aufräumen
 	{count} sentences start with “{word}”	{count} Sätze beginnen mit „{word}“
+	Choose Instrument…	Instrument wählen…
+	Built-in synthesizer	Integrierter Synthesizer
+	Preset number	Presetnummer
+	Render Audio…	Audio rendern…
+	Export PDF…	Als PDF exportieren…
+	Instrument files	Instrumentdateien
+	PDF saved: {path}	PDF gespeichert: {path}
+	Could not write the PDF file.	Die PDF-Datei konnte nicht geschrieben werden.

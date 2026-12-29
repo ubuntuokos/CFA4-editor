@@ -7232,3 +7232,11 @@ export.summary	Low	χαμηλή
 	Text to Speech script	Σενάριο εκφώνησης από κείμενο
 	Tidy up	Τακτοποίηση
 	{count} sentences start with “{word}”	{count} προτάσεις αρχίζουν με «{word}»
+	Choose Instrument…	Όργανο…
+	Built-in synthesizer	Ενσωματωμένος συνθεσάιζερ
+	Preset number	Αριθμός προρύθμισης
+	Render Audio…	Απόδοση ήχου…
+	Export PDF…	Εξαγωγή PDF…
+	Instrument files	Αρχεία οργάνων
+	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
+	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.

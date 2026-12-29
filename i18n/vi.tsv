@@ -7230,3 +7230,11 @@ export.summary	Low	thấp
 	Text to Speech script	Kịch bản chuyển văn bản thành giọng nói
 	Tidy up	Dọn gọn
 	{count} sentences start with “{word}”	{count} câu bắt đầu bằng “{word}”
+	Choose Instrument…	Nhạc cụ…
+	Built-in synthesizer	Bộ tổng hợp tích hợp
+	Preset number	Số preset
+	Render Audio…	Kết xuất âm thanh…
+	Export PDF…	Xuất PDF…
+	Instrument files	Tệp nhạc cụ
+	PDF saved: {path}	Đã lưu PDF: {path}
+	Could not write the PDF file.	Không thể ghi tệp PDF.

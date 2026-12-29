@@ -7231,3 +7231,11 @@ export.summary	Low	düşük
 	Text to Speech script	Metinden konuşmaya metni
 	Tidy up	Derle toparla
 	{count} sentences start with “{word}”	{count} cümle “{word}” ile başlıyor
+	Choose Instrument…	Çalgı…
+	Built-in synthesizer	Yerleşik sentezleyici
+	Preset number	Ön ayar numarası
+	Render Audio…	Sesi işle…
+	Export PDF…	PDF dışa aktar…
+	Instrument files	Çalgı dosyaları
+	PDF saved: {path}	PDF kaydedildi: {path}
+	Could not write the PDF file.	PDF dosyası yazılamadı.

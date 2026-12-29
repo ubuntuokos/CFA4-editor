@@ -7233,3 +7233,11 @@ export.summary	Low	žema
 	Text to Speech script	Teksto įgarsinimo scenarijus
 	Tidy up	Sutvarkyti
 	{count} sentences start with “{word}”	Sakinių, prasidedančių žodžiu „{word}“: {count}
+	Choose Instrument…	Instrumentas…
+	Built-in synthesizer	Įtaisytasis sintezatorius
+	Preset number	Išankstinės nuostatos numeris
+	Render Audio…	Atvaizduoti garsą…
+	Export PDF…	Eksportuoti PDF…
+	Instrument files	Instrumentų failai
+	PDF saved: {path}	PDF įrašytas: {path}
+	Could not write the PDF file.	Nepavyko įrašyti PDF failo.

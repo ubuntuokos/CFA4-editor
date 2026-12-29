@@ -7230,3 +7230,11 @@ export.summary	Low	niska
 	Text to Speech script	Scenariusz syntezy mowy
 	Tidy up	Uporządkuj
 	{count} sentences start with “{word}”	Zdania zaczynające się od „{word}”: {count}
+	Choose Instrument…	Wybierz instrument…
+	Built-in synthesizer	Wbudowany syntezator
+	Preset number	Numer presetu
+	Render Audio…	Renderuj dźwięk…
+	Export PDF…	Eksportuj PDF…
+	Instrument files	Pliki instrumentów
+	PDF saved: {path}	Zapisano PDF: {path}
+	Could not write the PDF file.	Nie udało się zapisać pliku PDF.

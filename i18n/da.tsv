@@ -7232,3 +7232,11 @@ export.summary	Low	lav
 	Text to Speech script	Manuskript til tekst til tale
 	Tidy up	Ryd op
 	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”
+	Choose Instrument…	Vælg instrument…
+	Built-in synthesizer	Indbygget synthesizer
+	Preset number	Forindstillingens nummer
+	Render Audio…	Gengiv lyd…
+	Export PDF…	Eksportér PDF…
+	Instrument files	Instrumentfiler
+	PDF saved: {path}	PDF gemt: {path}
+	Could not write the PDF file.	PDF-filen kunne ikke skrives.

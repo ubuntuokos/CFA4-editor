@@ -7232,3 +7232,11 @@ export.summary	Low	matala
 	Text to Speech script	Puhesynteesin käsikirjoitus
 	Tidy up	Siisti
 	{count} sentences start with “{word}”	{count} virkettä alkaa sanalla ”{word}”
+	Choose Instrument…	Soitin…
+	Built-in synthesizer	Sisäänrakennettu syntetisaattori
+	Preset number	Esiasetuksen numero
+	Render Audio…	Renderöi ääni…
+	Export PDF…	Vie PDF…
+	Instrument files	Soitintiedostot
+	PDF saved: {path}	PDF tallennettu: {path}
+	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.

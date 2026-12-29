@@ -7213,3 +7213,11 @@
 	Text to Speech script	Сценарій озвучення тексту
 	Tidy up	Упорядкувати
 	{count} sentences start with “{word}”	Речень, що починаються з «{word}»: {count}
+	Choose Instrument…	Інструмент…
+	Built-in synthesizer	Вбудований синтезатор
+	Preset number	Номер пресету
+	Render Audio…	Відрендерити аудіо…
+	Export PDF…	Експорт у PDF…
+	Instrument files	Файли інструментів
+	PDF saved: {path}	PDF збережено: {path}
+	Could not write the PDF file.	Не вдалося записати файл PDF.

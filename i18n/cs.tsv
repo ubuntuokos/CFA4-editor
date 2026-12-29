@@ -7230,3 +7230,11 @@ export.summary	Low	nízká
 	Text to Speech script	Scénář pro převod textu na řeč
 	Tidy up	Upravit
 	{count} sentences start with “{word}”	{count} vět začíná slovem „{word}“
+	Choose Instrument…	Nástroj…
+	Built-in synthesizer	Vestavěný syntezátor
+	Preset number	Číslo předvolby
+	Render Audio…	Vykreslit zvuk…
+	Export PDF…	Exportovat PDF…
+	Instrument files	Soubory nástrojů
+	PDF saved: {path}	PDF uloženo: {path}
+	Could not write the PDF file.	Soubor PDF se nepodařilo zapsat.

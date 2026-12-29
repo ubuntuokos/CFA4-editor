@@ -7232,3 +7232,11 @@ export.summary	Low	nizak
 	Text to Speech script	Predložak za pretvaranje teksta u govor
 	Tidy up	Sredi
 	{count} sentences start with “{word}”	Rečenice koje počinju rečju „{word}“: {count}
+	Choose Instrument…	Izaberi instrument…
+	Built-in synthesizer	Ugrađeni sintisajzer
+	Preset number	Broj pretpodešavanja
+	Render Audio…	Renderuj zvuk…
+	Export PDF…	Izvezi PDF…
+	Instrument files	Datoteke instrumenata
+	PDF saved: {path}	PDF je sačuvan: {path}
+	Could not write the PDF file.	PDF datoteka nije mogla da se upiše.
