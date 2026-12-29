@@ -7076,3 +7076,14 @@ export.summary	Low	düşük
 	Remove the camera profile {name}?	{name} kamera profili kaldırılsın mı?
 	Some values were not applied:	Bazı değerler uygulanmadı:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir şey kaydetmez.
+	Music Score	Müzik partisyonu
+	New Score	Yeni partisyon
+	Add Track	Parça ekle
+	Remove Track	Parçayı kaldır
+	Piano Roll	Piyano rulosu
+	Sheet Music	Nota kâğıdı
+	Quantize	Nicemle
+	Transpose Up	Yukarı transpoze et
+	Transpose Down	Aşağı transpoze et
+	This sequence has no score.	Bu sekansta partisyon yok.
+	MIDI and MusicXML files	MIDI ve MusicXML dosyaları

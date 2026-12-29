@@ -7075,3 +7075,14 @@ export.summary	Low	laag
 	Remove the camera profile {name}?	Cameraprofiel {name} verwijderen?
 	Some values were not applied:	Sommige waarden zijn niet toegepast:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De camera’s en opnamekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 neemt hier niets op.
+	Music Score	Muziekpartituur
+	New Score	Nieuwe partituur
+	Add Track	Spoor toevoegen
+	Remove Track	Spoor verwijderen
+	Piano Roll	Pianorol
+	Sheet Music	Bladmuziek
+	Quantize	Kwantiseren
+	Transpose Up	Omhoog transponeren
+	Transpose Down	Omlaag transponeren
+	This sequence has no score.	Deze reeks heeft geen partituur.
+	MIDI and MusicXML files	MIDI- en MusicXML-bestanden

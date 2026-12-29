@@ -7075,3 +7075,14 @@ export.summary	Low	низак
 	Remove the camera profile {name}?	Уклонити профил камере {name}?
 	Some values were not applied:	Неке вредности нису примењене:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камере и картице за снимање које систем пријављује и повезане картице из камера. CFA4 овде ништа не снима.
+	Music Score	Музичка партитура
+	New Score	Нова партитура
+	Add Track	Додај траку
+	Remove Track	Уклони траку
+	Piano Roll	Клавирска ролна
+	Sheet Music	Нотни запис
+	Quantize	Квантизуј
+	Transpose Up	Транспонуј нагоре
+	Transpose Down	Транспонуј надоле
+	This sequence has no score.	Ова секвенца нема партитуру.
+	MIDI and MusicXML files	MIDI и MusicXML датотеке

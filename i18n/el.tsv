@@ -7077,3 +7077,14 @@ export.summary	Low	χαμηλή
 	Remove the camera profile {name}?	Να αφαιρεθεί το προφίλ κάμερας {name};
 	Some values were not applied:	Ορισμένες τιμές δεν εφαρμόστηκαν:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Οι κάμερες και οι κάρτες σύλληψης που αναφέρει το σύστημα, και οι συνδεδεμένες κάρτες καμερών. Το CFA4 δεν εγγράφει τίποτα εδώ.
+	Music Score	Μουσική παρτιτούρα
+	New Score	Νέα παρτιτούρα
+	Add Track	Προσθήκη κομματιού
+	Remove Track	Αφαίρεση κομματιού
+	Piano Roll	Ρολό πιάνου
+	Sheet Music	Πεντάγραμμο
+	Quantize	Κβαντισμός
+	Transpose Up	Μεταφορά προς τα πάνω
+	Transpose Down	Μεταφορά προς τα κάτω
+	This sequence has no score.	Αυτή η ακολουθία δεν έχει παρτιτούρα.
+	MIDI and MusicXML files	Αρχεία MIDI και MusicXML

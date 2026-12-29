@@ -7078,3 +7078,14 @@ export.summary	Low	დაბალი
 	Remove the camera profile {name}?	წაიშალოს კამერის პროფილი {name}?
 	Some values were not applied:	ზოგიერთი მნიშვნელობა ვერ გამოყენდა:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	სისტემის მიერ ნაჩვენები კამერები და ჩაწერის ბარათები, ასევე მიერთებული კამერის ბარათები. CFA4 აქ არაფერს იწერს.
+	Music Score	მუსიკალური პარტიტურა
+	New Score	ახალი პარტიტურა
+	Add Track	ბილიკის დამატება
+	Remove Track	ბილიკის წაშლა
+	Piano Roll	საფორტეპიანო რულონი
+	Sheet Music	ნოტები
+	Quantize	კვანტიზაცია
+	Transpose Up	ტრანსპონირება ზემოთ
+	Transpose Down	ტრანსპონირება ქვემოთ
+	This sequence has no score.	ამ თანმიმდევრობას პარტიტურა არ აქვს.
+	MIDI and MusicXML files	MIDI და MusicXML ფაილები

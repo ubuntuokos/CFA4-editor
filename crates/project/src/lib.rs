@@ -1471,6 +1471,10 @@ pub struct Project {
     /// Schema v24. Additive: missing in old projects, defaults to empty.
     #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
     pub camera: camera::CameraProject,
+    /// Musical scores (AUDIO-LAYER M4; `score.*`), keyed by the sequence they are written for.
+    /// Shared (`Arc`) so undo snapshots don't copy them. Schema v26.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1583,6 +1587,7 @@ impl Project {
             search_bins: Vec::new(),
             source_graphics: BTreeMap::new(),
             narrations: BTreeMap::new(),
+            scores: BTreeMap::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),

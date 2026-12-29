@@ -7069,3 +7069,14 @@
 	Remove the camera profile {name}?	카메라 프로필 {name}을(를) 제거할까요?
 	Some values were not applied:	일부 값이 적용되지 않았습니다:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	시스템이 보고하는 카메라와 캡처 카드, 그리고 연결된 카메라 카드입니다. CFA4는 여기에서 아무것도 녹화하지 않습니다.
+	Music Score	음악 악보
+	New Score	새 악보
+	Add Track	트랙 추가
+	Remove Track	트랙 제거
+	Piano Roll	피아노 롤
+	Sheet Music	오선보
+	Quantize	퀀타이즈
+	Transpose Up	위로 조옮김
+	Transpose Down	아래로 조옮김
+	This sequence has no score.	이 시퀀스에는 악보가 없습니다.
+	MIDI and MusicXML files	MIDI 및 MusicXML 파일

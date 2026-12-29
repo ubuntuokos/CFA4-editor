@@ -7078,3 +7078,14 @@ export.summary	Low	žema
 	Remove the camera profile {name}?	Pašalinti kameros profilį {name}?
 	Some values were not applied:	Kai kurios reikšmės nebuvo pritaikytos:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemos nurodytos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia nieko neįrašo.
+	Music Score	Muzikos partitūra
+	New Score	Nauja partitūra
+	Add Track	Pridėti takelį
+	Remove Track	Šalinti takelį
+	Piano Roll	Pianino ritinys
+	Sheet Music	Natų lapas
+	Quantize	Kvantuoti
+	Transpose Up	Transponuoti aukštyn
+	Transpose Down	Transponuoti žemyn
+	This sequence has no score.	Ši seka neturi partitūros.
+	MIDI and MusicXML files	MIDI ir MusicXML failai

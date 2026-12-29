@@ -7077,3 +7077,14 @@ export.summary	Low	төмен
 	Remove the camera profile {name}?	{name} камера профилін жою керек пе?
 	Some values were not applied:	Кейбір мәндер қолданылмады:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.
+	Music Score	Музыкалық партитура
+	New Score	Жаңа партитура
+	Add Track	Жол қосу
+	Remove Track	Жолды өшіру
+	Piano Roll	Фортепиано орамы
+	Sheet Music	Нота жазбасы
+	Quantize	Кванттау
+	Transpose Up	Жоғары транспозициялау
+	Transpose Down	Төмен транспозициялау
+	This sequence has no score.	Бұл тізбекте партитура жоқ.
+	MIDI and MusicXML files	MIDI және MusicXML файлдары

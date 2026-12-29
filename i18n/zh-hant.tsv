@@ -7074,3 +7074,14 @@ export.summary	Low	低
 	Remove the camera profile {name}?	要移除攝影機設定檔 {name} 嗎？
 	Some values were not applied:	部分值未套用：
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。
+	Music Score	音樂總譜
+	New Score	新增總譜
+	Add Track	加入軌道
+	Remove Track	移除軌道
+	Piano Roll	鋼琴捲簾
+	Sheet Music	五線譜
+	Quantize	量化
+	Transpose Up	向上移調
+	Transpose Down	向下移調
+	This sequence has no score.	此序列沒有總譜。
+	MIDI and MusicXML files	MIDI 和 MusicXML 檔案

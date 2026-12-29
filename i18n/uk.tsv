@@ -7058,3 +7058,14 @@
 	Remove the camera profile {name}?	Вилучити профіль камери {name}?
 	Some values were not applied:	Деякі значення не застосовано:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камери та плати захоплення, про які повідомляє система, і підключені картки з камер. CFA4 тут нічого не записує.
+	Music Score	Музична партитура
+	New Score	Нова партитура
+	Add Track	Додати доріжку
+	Remove Track	Вилучити доріжку
+	Piano Roll	Клавішний редактор
+	Sheet Music	Нотний стан
+	Quantize	Квантувати
+	Transpose Up	Транспонувати вгору
+	Transpose Down	Транспонувати вниз
+	This sequence has no score.	У цієї послідовності немає партитури.
+	MIDI and MusicXML files	Файли MIDI та MusicXML

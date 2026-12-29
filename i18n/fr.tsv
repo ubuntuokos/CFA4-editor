@@ -7080,3 +7080,14 @@
 	Remove the camera profile {name}?	Supprimer le profil de caméra {name} ?
 	Some values were not applied:	Certaines valeurs n’ont pas été appliquées :
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Les caméras et cartes d’acquisition signalées par le système, et les cartes de caméra connectées. CFA4 n’enregistre rien ici.
+	Music Score	Partition musicale
+	New Score	Nouvelle partition
+	Add Track	Ajouter une piste
+	Remove Track	Supprimer la piste
+	Piano Roll	Rouleau de piano
+	Sheet Music	Partition notée
+	Quantize	Quantifier
+	Transpose Up	Transposer vers le haut
+	Transpose Down	Transposer vers le bas
+	This sequence has no score.	Cette séquence n’a pas de partition.
+	MIDI and MusicXML files	Fichiers MIDI et MusicXML

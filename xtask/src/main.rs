@@ -288,6 +288,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("ingest-capture", "ingest"),
     ("project", "media"),
     ("project", "frame"),
+    ("project", "midi"),
     ("project", "camera-core"),
     ("effects", "keyframe"),
     ("audio", "keyframe"),

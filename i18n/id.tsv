@@ -7083,3 +7083,14 @@
 	Remove the camera profile {name}?	Hapus profil kamera {name}?
 	Some values were not applied:	Beberapa nilai tidak diterapkan:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak merekam apa pun di sini.
+	Music Score	Partitur musik
+	New Score	Partitur baru
+	Add Track	Tambah trek
+	Remove Track	Hapus trek
+	Piano Roll	Gulungan piano
+	Sheet Music	Notasi balok
+	Quantize	Kuantisasi
+	Transpose Up	Transposisi naik
+	Transpose Down	Transposisi turun
+	This sequence has no score.	Sekuens ini belum memiliki partitur.
+	MIDI and MusicXML files	Berkas MIDI dan MusicXML

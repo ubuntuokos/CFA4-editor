@@ -7075,3 +7075,14 @@ export.summary	Low	nízká
 	Remove the camera profile {name}?	Odebrat profil kamery {name}?
 	Some values were not applied:	Některé hodnoty nebyly použity:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery a záznamové karty hlášené systémem a připojené paměťové karty z kamer. CFA4 zde nic nenahrává.
+	Music Score	Hudební partitura
+	New Score	Nová partitura
+	Add Track	Přidat stopu
+	Remove Track	Odebrat stopu
+	Piano Roll	Klavírní role
+	Sheet Music	Notový zápis
+	Quantize	Kvantizovat
+	Transpose Up	Transponovat nahoru
+	Transpose Down	Transponovat dolů
+	This sequence has no score.	Tato sekvence nemá partituru.
+	MIDI and MusicXML files	Soubory MIDI a MusicXML

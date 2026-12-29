@@ -145,6 +145,7 @@ pub mod scene3d_core;
 mod scene3d_validate;
 pub mod scene_detect;
 pub mod scopes;
+pub mod score;
 pub mod security;
 pub mod segment_detect;
 mod segment_io;
@@ -2116,6 +2117,8 @@ mod sc5_shotcut_tests;
 mod scene3d_tests;
 #[cfg(test)]
 mod scopes_tests;
+#[cfg(test)]
+mod score_tests;
 #[cfg(test)]
 mod segment_detect_tests;
 #[cfg(test)]

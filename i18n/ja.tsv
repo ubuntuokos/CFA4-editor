@@ -7084,3 +7084,14 @@
 	Remove the camera profile {name}?	カメラプロファイル {name} を削除しますか？
 	Some values were not applied:	一部の値は適用されませんでした:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	システムが報告するカメラとキャプチャカード、および接続されたカメラのメモリカード。CFA4 はここでは何も録画しません。
+	Music Score	楽譜エディター
+	New Score	新規楽譜
+	Add Track	トラックを追加
+	Remove Track	トラックを削除
+	Piano Roll	ピアノロール
+	Sheet Music	五線譜
+	Quantize	クオンタイズ
+	Transpose Up	上に移調
+	Transpose Down	下に移調
+	This sequence has no score.	このシーケンスには楽譜がありません。
+	MIDI and MusicXML files	MIDI・MusicXML ファイル

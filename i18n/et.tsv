@@ -7077,3 +7077,14 @@ export.summary	Low	madal
 	Remove the camera profile {name}?	Kas eemaldada kaameraprofiil {name}?
 	Some values were not applied:	Mõnda väärtust ei rakendatud:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamera mälukaardid. CFA4 ei salvesta siin midagi.
+	Music Score	Muusikapartituur
+	New Score	Uus partituur
+	Add Track	Lisa rada
+	Remove Track	Eemalda rada
+	Piano Roll	Klaverirull
+	Sheet Music	Noodistik
+	Quantize	Kvanti
+	Transpose Up	Transponeeri üles
+	Transpose Down	Transponeeri alla
+	This sequence has no score.	Sellel jadal pole partituuri.
+	MIDI and MusicXML files	MIDI ja MusicXML failid
