@@ -302,6 +302,13 @@ class RecipeBrowserPanel(QWidget):
         self.style_note.setWordWrap(True)
         self.style_note.setEnabled(False)
         root.addWidget(self.style_note)
+        # the chosen style's tokens and prose (``style.get``), read-only
+        self.style_detail = QPlainTextEdit(self)
+        self.style_detail.setObjectName("recipes.styleDetail")
+        self.style_detail.setReadOnly(True)
+        self.style_detail.setMaximumHeight(scale.px(120))
+        self.style_detail.setVisible(False)
+        root.addWidget(self.style_detail)
 
         split = QSplitter(Qt.Orientation.Horizontal, self)
         root.addWidget(split, 1)
@@ -500,6 +507,8 @@ class RecipeBrowserPanel(QWidget):
         chosen = next((s for s in self.styles if f"{s['id']}@{s['hash']}" == ref), None)
         if chosen is None:
             self.style_note.setText("")
+            self.style_detail.clear()
+            self.style_detail.setVisible(False)
             return
         roles = ", ".join(str(x) for x in _list(chosen.get("roles")))
         text = str(chosen.get("summary") or "")
@@ -507,6 +516,25 @@ class RecipeBrowserPanel(QWidget):
             text = (text + " " if text else "") + fmt("Roles: {roles}", roles=roles)
         self.style_note.setText(text)
         self.style_note.setToolTip(str(chosen.get("license", "")))
+        if self._ready():
+            self.engine.execute("style.get", {"style": ref}, on_reply=lambda r, _b=None: self._style_got(ref, r), on_error=lambda m: self._say(str(m)))
+
+    def _style_got(self, ref: str, result: Any) -> None:
+        """Tokens (``recipe.parameter = value``), then the prose and any header diagnostics, as plain text."""
+        if ref != self.style_reference() or not isinstance(result, dict):
+            return
+        tokens = result.get("tokens")
+        lines: list[str] = []
+        if isinstance(tokens, dict):
+            lines += [f"{str(k)[:80]} = {str(v)[:80]}" for k, v in list(tokens.items())[:200]]
+        prose = result.get("prose")
+        if isinstance(prose, str) and prose.strip():
+            lines += ["", prose.strip()[:4000]]
+        for d in _list(result.get("diagnostics"))[:20]:
+            d = _dict(d)
+            lines.append(f"{d.get('line', '')}: {str(d.get('message', ''))[:200]}")
+        self.style_detail.setPlainText("\n".join(lines))
+        self.style_detail.setVisible(bool(lines))
 
     def choose_folder(self) -> None:
         path = self.pick_folder(tr("Open folder…"), self.folder)
