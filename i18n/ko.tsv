@@ -6943,3 +6943,10 @@
 	Set Page…	페이지 설정…
 	Paste Section	섹션 붙여넣기
 	Gray	회색
+	Clip Mismatch Warning	클립 불일치 경고
+	This clip does not match the sequence settings.	이 클립은 시퀀스 설정과 일치하지 않습니다.
+	Change the sequence to match the clip's settings?	클립 설정에 맞게 시퀀스를 변경하시겠습니까?
+	Change Sequence Settings	시퀀스 설정 변경
+	Keep Existing Settings	기존 설정 유지
+	Clip settings: {settings}	클립 설정: {settings}
+	Sequence settings: {settings}	시퀀스 설정: {settings}

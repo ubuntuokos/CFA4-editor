@@ -6951,3 +6951,10 @@ export.summary	Low	matala
 	Set Page…	Aseta sivu…
 	Paste Section	Liitä jakso
 	Gray	Harmaa
+	Clip Mismatch Warning	Varoitus: leike ei vastaa
+	This clip does not match the sequence settings.	Tämä leike ei vastaa sekvenssin asetuksia.
+	Change the sequence to match the clip's settings?	Muutetaanko sekvenssi leikkeen asetusten mukaiseksi?
+	Change Sequence Settings	Muuta sekvenssin asetuksia
+	Keep Existing Settings	Säilytä nykyiset asetukset
+	Clip settings: {settings}	Leikkeen asetukset: {settings}
+	Sequence settings: {settings}	Sekvenssin asetukset: {settings}

@@ -6951,3 +6951,10 @@ export.summary	Low	madal
 	Set Page…	Määra lehekülg…
 	Paste Section	Kleebi lõik
 	Gray	Hall
+	Clip Mismatch Warning	Klipi mittevastavuse hoiatus
+	This clip does not match the sequence settings.	See klipp ei vasta jada sätetele.
+	Change the sequence to match the clip's settings?	Kas muuta jada klipi sätetele vastavaks?
+	Change Sequence Settings	Muuda jada sätteid
+	Keep Existing Settings	Säilita praegused sätted
+	Clip settings: {settings}	Klipi sätted: {settings}
+	Sequence settings: {settings}	Jada sätted: {settings}

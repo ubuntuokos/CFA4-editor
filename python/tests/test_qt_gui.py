@@ -17062,3 +17062,51 @@ def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
     finally:
         engine.stop()
         win.close()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_clip_mismatch_warning(app, tmp_path: Path):
+    """The first clip put in an empty sequence that doesn't match it asks: Keep puts it in as
+    before, Change gives the sequence its frame size, Escape puts nothing in."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+
+    def items() -> int:
+        seq = win.sequence or {}
+        return sum(len(t.get("items") or t.get("clips") or []) for t in [*(seq.get("video") or []), *(seq.get("audio") or [])])
+
+    def dialog():
+        return next((d for d in win.findChildren(QtWidgets.QDialog, "dialog.clipMismatch") if d.isVisible()), None)
+
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and items() > 0)
+        movie = next(c for t in win.sequence["video"] for c in (t.get("items") or t.get("clips") or []))
+        item = movie.get("item") or movie.get("source")
+        first = win.sequence.get("id")
+        win.execute("file.newSequence", {"name": "Small", "width": 640, "height": 360})
+        assert wait_until(app, lambda: (win.sequence or {}).get("id") != first and items() == 0)
+        place = {"item": item, "time": 0, "track": win.sequence["video"][0]["id"]}
+
+        win.execute("timeline.place", place)
+        assert wait_until(app, lambda: dialog() is not None)
+        dialog().reject()
+        assert items() == 0
+
+        win.execute("timeline.place", place)
+        assert wait_until(app, lambda: dialog() is not None)
+        dialog().findChild(QtWidgets.QPushButton, "clipMismatch.change").click()
+        assert wait_until(app, lambda: items() > 0 and win.sequence.get("width", win.sequence.get("settings", {}).get("width")) == 1920)
+        win.execute("edit.undo")
+        assert wait_until(app, lambda: items() == 0)
+
+        win.execute("timeline.place", place)
+        assert wait_until(app, lambda: dialog() is not None)
+        dialog().findChild(QtWidgets.QPushButton, "clipMismatch.keep").click()
+        assert wait_until(app, lambda: items() > 0)
+    finally:
+        engine.stop()

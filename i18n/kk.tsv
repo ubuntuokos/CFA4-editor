@@ -6951,3 +6951,10 @@ export.summary	Low	төмен
 	Set Page…	Бетті орнату…
 	Paste Section	Бөлімді қою
 	Gray	Сұр
+	Clip Mismatch Warning	Клиптің сәйкессіздігі туралы ескерту
+	This clip does not match the sequence settings.	Бұл клип тізбек параметрлеріне сәйкес келмейді.
+	Change the sequence to match the clip's settings?	Тізбекті клип параметрлеріне сәйкестендіру керек пе?
+	Change Sequence Settings	Тізбек параметрлерін өзгерту
+	Keep Existing Settings	Бар параметрлерді қалдыру
+	Clip settings: {settings}	Клип параметрлері: {settings}
+	Sequence settings: {settings}	Тізбек параметрлері: {settings}

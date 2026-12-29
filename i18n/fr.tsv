@@ -6954,3 +6954,10 @@
 	Set Page…	Définir la page…
 	Paste Section	Coller la section
 	Gray	Gris
+	Clip Mismatch Warning	Avertissement de non-concordance
+	This clip does not match the sequence settings.	Ce plan ne correspond pas aux réglages de la séquence.
+	Change the sequence to match the clip's settings?	Adapter la séquence aux réglages du plan ?
+	Change Sequence Settings	Modifier les réglages de la séquence
+	Keep Existing Settings	Conserver les réglages actuels
+	Clip settings: {settings}	Réglages du plan : {settings}
+	Sequence settings: {settings}	Réglages de la séquence : {settings}

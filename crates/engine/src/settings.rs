@@ -1996,7 +1996,7 @@ static CATEGORIES: &[Category] = &[
             b("timeline.autoRenderPreviews", "Render previews automatically when idle", true),
             f("timeline.autoRenderIdleSeconds", "Idle time before automatic rendering", int(1.0, 600.0, "seconds"), true),
             f("timeline.autoRenderCapGb", "Disk limit for automatic previews", int(1.0, 1000.0, "GB"), true),
-            b("timeline.clipMismatchWarning", "Show Clip Mismatch Warning dialog", false),
+            b("timeline.clipMismatchWarning", "Show Clip Mismatch Warning dialog", true),
             b("timeline.matchFrameSetsIn", "Match frame sets in point", false),
             b("timeline.restoreOpenSequences", "Restore open sequences when opening projects", true),
             b("timeline.addTracksAutomatically", "Add tracks automatically when editing source clips onto the Timeline", false),

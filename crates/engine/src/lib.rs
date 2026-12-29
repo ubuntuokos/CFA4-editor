@@ -1917,6 +1917,8 @@ mod camera_proxies_tests;
 #[cfg(test)]
 mod captions_titles_tests;
 #[cfg(test)]
+mod clip_mismatch_tests;
+#[cfg(test)]
 mod clip_ops_tests;
 #[cfg(test)]
 mod cloner_tests;

@@ -6952,3 +6952,10 @@ export.summary	Low	ниско
 	Set Page…	Задаване на страница…
 	Paste Section	Поставяне на секция
 	Gray	Сиво
+	Clip Mismatch Warning	Предупреждение за несъвпадащ клип
+	This clip does not match the sequence settings.	Този клип не съответства на настройките на секвенцията.
+	Change the sequence to match the clip's settings?	Да се промени ли секвенцията според настройките на клипа?
+	Change Sequence Settings	Промяна на настройките на секвенцията
+	Keep Existing Settings	Запазване на текущите настройки
+	Clip settings: {settings}	Настройки на клипа: {settings}
+	Sequence settings: {settings}	Настройки на секвенцията: {settings}

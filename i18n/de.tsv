@@ -6956,3 +6956,10 @@
 	Set Page…	Seite festlegen…
 	Paste Section	Abschnitt einfügen
 	Gray	Grau
+	Clip Mismatch Warning	Warnung: Clip passt nicht
+	This clip does not match the sequence settings.	Dieser Clip passt nicht zu den Sequenzeinstellungen.
+	Change the sequence to match the clip's settings?	Sequenz an die Clip-Einstellungen anpassen?
+	Change Sequence Settings	Sequenzeinstellungen ändern
+	Keep Existing Settings	Vorhandene Einstellungen beibehalten
+	Clip settings: {settings}	Clip-Einstellungen: {settings}
+	Sequence settings: {settings}	Sequenzeinstellungen: {settings}

@@ -7208,3 +7208,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Set Script Mark Time	Jelölés időpontjának megadása
 	Move Script Mark	Jelölés áthelyezése
 	Delete Script Mark	Jelölés törlése
+	Clip Mismatch Warning	Klipeltérési figyelmeztetés
+	This clip does not match the sequence settings.	Ez a klip nem egyezik a sorozat beállításaival.
+	Change the sequence to match the clip's settings?	A sorozat igazodjon a klip beállításaihoz?
+	Change Sequence Settings	Sorozatbeállítások módosítása
+	Keep Existing Settings	Meglévő beállítások megtartása
+	Clip settings: {settings}	A klip beállításai: {settings}
+	Sequence settings: {settings}	A sorozat beállításai: {settings}

@@ -6952,3 +6952,10 @@ export.summary	Low	დაბალი
 	Set Page…	გვერდის მითითება…
 	Paste Section	სექციის ჩასმა
 	Gray	ნაცრისფერი
+	Clip Mismatch Warning	კლიპის შეუსაბამობის გაფრთხილება
+	This clip does not match the sequence settings.	ეს კლიპი არ შეესაბამება თანმიმდევრობის პარამეტრებს.
+	Change the sequence to match the clip's settings?	შეიცვალოს თანმიმდევრობა კლიპის პარამეტრების მიხედვით?
+	Change Sequence Settings	თანმიმდევრობის პარამეტრების შეცვლა
+	Keep Existing Settings	არსებული პარამეტრების შენარჩუნება
+	Clip settings: {settings}	კლიპის პარამეტრები: {settings}
+	Sequence settings: {settings}	თანმიმდევრობის პარამეტრები: {settings}

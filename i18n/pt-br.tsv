@@ -6959,3 +6959,10 @@
 	Set Page…	Definir página…
 	Paste Section	Colar seção
 	Gray	Cinza
+	Clip Mismatch Warning	Aviso de incompatibilidade de clipe
+	This clip does not match the sequence settings.	Este clipe não corresponde às configurações da sequência.
+	Change the sequence to match the clip's settings?	Alterar a sequência para corresponder às configurações do clipe?
+	Change Sequence Settings	Alterar configurações da sequência
+	Keep Existing Settings	Manter configurações atuais
+	Clip settings: {settings}	Configurações do clipe: {settings}
+	Sequence settings: {settings}	Configurações da sequência: {settings}

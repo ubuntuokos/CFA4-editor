@@ -6951,3 +6951,10 @@ export.summary	Low	χαμηλή
 	Set Page…	Ορισμός σελίδας…
 	Paste Section	Επικόλληση ενότητας
 	Gray	Γκρι
+	Clip Mismatch Warning	Προειδοποίηση ασυμφωνίας κλιπ
+	This clip does not match the sequence settings.	Αυτό το κλιπ δεν ταιριάζει με τις ρυθμίσεις της ακολουθίας.
+	Change the sequence to match the clip's settings?	Να αλλάξει η ακολουθία ώστε να ταιριάζει με τις ρυθμίσεις του κλιπ;
+	Change Sequence Settings	Αλλαγή ρυθμίσεων ακολουθίας
+	Keep Existing Settings	Διατήρηση υπαρχουσών ρυθμίσεων
+	Clip settings: {settings}	Ρυθμίσεις κλιπ: {settings}
+	Sequence settings: {settings}	Ρυθμίσεις ακολουθίας: {settings}

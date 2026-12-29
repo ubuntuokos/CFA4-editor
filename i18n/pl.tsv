@@ -6949,3 +6949,10 @@ export.summary	Low	niska
 	Set Page…	Ustaw stronę…
 	Paste Section	Wklej sekcję
 	Gray	Szary
+	Clip Mismatch Warning	Ostrzeżenie o niezgodności klipu
+	This clip does not match the sequence settings.	Ten klip nie pasuje do ustawień sekwencji.
+	Change the sequence to match the clip's settings?	Dopasować sekwencję do ustawień klipu?
+	Change Sequence Settings	Zmień ustawienia sekwencji
+	Keep Existing Settings	Zachowaj obecne ustawienia
+	Clip settings: {settings}	Ustawienia klipu: {settings}
+	Sequence settings: {settings}	Ustawienia sekwencji: {settings}

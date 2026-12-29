@@ -6949,3 +6949,10 @@ export.summary	Low	thấp
 	Set Page…	Đặt trang…
 	Paste Section	Dán phần
 	Gray	Xám
+	Clip Mismatch Warning	Cảnh báo clip không khớp
+	This clip does not match the sequence settings.	Clip này không khớp với thiết lập của chuỗi.
+	Change the sequence to match the clip's settings?	Đổi chuỗi cho khớp với thiết lập của clip?
+	Change Sequence Settings	Đổi thiết lập chuỗi
+	Keep Existing Settings	Giữ thiết lập hiện có
+	Clip settings: {settings}	Thiết lập clip: {settings}
+	Sequence settings: {settings}	Thiết lập chuỗi: {settings}

@@ -6951,3 +6951,10 @@ export.summary	Low	niska
 	Set Page…	Postavi stranicu…
 	Paste Section	Zalijepi odjeljak
 	Gray	Siva
+	Clip Mismatch Warning	Upozorenje o neusklađenom isječku
+	This clip does not match the sequence settings.	Ovaj isječak ne odgovara postavkama sekvence.
+	Change the sequence to match the clip's settings?	Prilagoditi sekvencu postavkama isječka?
+	Change Sequence Settings	Promijeni postavke sekvence
+	Keep Existing Settings	Zadrži postojeće postavke
+	Clip settings: {settings}	Postavke isječka: {settings}
+	Sequence settings: {settings}	Postavke sekvence: {settings}

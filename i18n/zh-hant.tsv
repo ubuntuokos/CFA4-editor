@@ -6948,3 +6948,10 @@ export.summary	Low	低
 	Set Page…	設定頁碼…
 	Paste Section	貼上段落
 	Gray	灰色
+	Clip Mismatch Warning	剪輯不相符警告
+	This clip does not match the sequence settings.	此剪輯與序列設定不相符。
+	Change the sequence to match the clip's settings?	要變更序列以符合剪輯的設定嗎？
+	Change Sequence Settings	變更序列設定
+	Keep Existing Settings	保留現有設定
+	Clip settings: {settings}	剪輯設定：{settings}
+	Sequence settings: {settings}	序列設定：{settings}

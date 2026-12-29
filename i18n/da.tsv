@@ -6951,3 +6951,10 @@ export.summary	Low	lav
 	Set Page…	Angiv side…
 	Paste Section	Indsæt afsnit
 	Gray	Grå
+	Clip Mismatch Warning	Advarsel om uoverensstemmende klip
+	This clip does not match the sequence settings.	Dette klip passer ikke til sekvensens indstillinger.
+	Change the sequence to match the clip's settings?	Skal sekvensen tilpasses klippets indstillinger?
+	Change Sequence Settings	Skift sekvensindstillinger
+	Keep Existing Settings	Behold nuværende indstillinger
+	Clip settings: {settings}	Klippets indstillinger: {settings}
+	Sequence settings: {settings}	Sekvensens indstillinger: {settings}

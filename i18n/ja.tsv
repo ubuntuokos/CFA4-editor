@@ -6958,3 +6958,10 @@
 	Set Page…	ページを設定…
 	Paste Section	セクションを貼り付け
 	Gray	グレー
+	Clip Mismatch Warning	クリップの不一致警告
+	This clip does not match the sequence settings.	このクリップはシーケンス設定と一致しません。
+	Change the sequence to match the clip's settings?	シーケンスをクリップの設定に合わせますか？
+	Change Sequence Settings	シーケンス設定を変更
+	Keep Existing Settings	現在の設定を維持
+	Clip settings: {settings}	クリップの設定：{settings}
+	Sequence settings: {settings}	シーケンス設定：{settings}

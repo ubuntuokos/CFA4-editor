@@ -6949,3 +6949,10 @@ export.summary	Low	laag
 	Set Page…	Pagina instellen…
 	Paste Section	Sectie plakken
 	Gray	Grijs
+	Clip Mismatch Warning	Waarschuwing: clip komt niet overeen
+	This clip does not match the sequence settings.	Deze clip komt niet overeen met de sequentie-instellingen.
+	Change the sequence to match the clip's settings?	De sequentie aanpassen aan de clipinstellingen?
+	Change Sequence Settings	Sequentie-instellingen wijzigen
+	Keep Existing Settings	Bestaande instellingen behouden
+	Clip settings: {settings}	Clipinstellingen: {settings}
+	Sequence settings: {settings}	Sequentie-instellingen: {settings}

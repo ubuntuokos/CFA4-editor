@@ -6894,3 +6894,10 @@ export.summary	Low	తక్కువ
 	Set Page…	పేజీ సెట్ చేయండి…
 	Paste Section	విభాగాన్ని అతికించండి
 	Gray	బూడిద
+	Clip Mismatch Warning	క్లిప్ సరిపోలని హెచ్చరిక
+	This clip does not match the sequence settings.	ఈ క్లిప్ సీక్వెన్స్ సెట్టింగ్‌లకు సరిపోలడం లేదు.
+	Change the sequence to match the clip's settings?	క్లిప్ సెట్టింగ్‌లకు సరిపోయేలా సీక్వెన్స్‌ను మార్చాలా?
+	Change Sequence Settings	సీక్వెన్స్ సెట్టింగ్‌లను మార్చు
+	Keep Existing Settings	ప్రస్తుత సెట్టింగ్‌లను ఉంచు
+	Clip settings: {settings}	క్లిప్ సెట్టింగ్‌లు: {settings}
+	Sequence settings: {settings}	సీక్వెన్స్ సెట్టింగ్‌లు: {settings}

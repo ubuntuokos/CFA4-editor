@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
 
 from . import __version__, crash, dock_commands, locations, theme
 from .gesture_hud import GestureLayer
+from .clip_mismatch import CLIP_EDITS, ClipMismatchDialog, edit_item, sequence_is_empty
 from .commands import Command, CommandRegistry, qt_shortcut
 from .dialogs import ErrorDialog, InterpretFootageDialog, ParamDialog, path_params
 from .dock_gutters import DockGutters
@@ -2649,6 +2650,9 @@ class MainWindow(QMainWindow):
             # the engine's playhead is still where Program playback started: stopping sends the
             # shown frame first, so the edit lands where the timeline shows the playhead
             self.monitor.stop()
+        if command in CLIP_EDITS and "matchSequence" not in (params or {}) and sequence_is_empty(self.sequence):
+            self._ask_clip_mismatch(command, dict(params or {}))
+            return
         sent = self.in_open_bin(command, params or {})
         self.engine.execute(
             command,
@@ -2656,6 +2660,23 @@ class MainWindow(QMainWindow):
             on_reply=lambda r, _b: self._command_done(command, r),
             on_error=lambda m: self._command_failed(command, m, sent),
         )
+
+    def _ask_clip_mismatch(self, command: str, params: dict[str, Any]) -> None:
+        """Before the first clip goes in an empty sequence: the Clip Mismatch Warning, when the
+        engine says the clip differs and the setting is on."""
+
+        def answer(change: bool) -> None:
+            self.execute(command, {**params, "matchSequence": change})
+
+        def reply(result: Any, _b: bytes | None) -> None:
+            if not isinstance(result, dict):
+                self.execute(command, {**params, "matchSequence": False})
+                return
+            ClipMismatchDialog(self, str(result.get("clip", "")), str(result.get("sequence", "")), answer).open()
+
+        item = edit_item(params)
+        self.engine.execute("sequence.clipMismatch", {} if item is None else {"item": item}, on_reply=reply,
+                            on_error=lambda _m: answer(False))
 
     def _command_done(self, command: str, result: Any = None) -> None:
         if command == "file.import":
@@ -3164,6 +3185,9 @@ class MainWindow(QMainWindow):
         # an Effect Controls value still in its send delay goes first (Save must write it)
         self.flush_editors()
         if cmd.id in ("markers.markIn", "markers.markOut") and self.project_panel.hover_mark(cmd.id == "markers.markIn"):
+            return
+        if cmd.id in CLIP_EDITS:
+            self.execute(cmd.id, given or {})
             return
         if cmd.id == "edit.selectAll" and self.effect_controls.select_all_keyframes():
             return

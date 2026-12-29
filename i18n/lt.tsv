@@ -6952,3 +6952,10 @@ export.summary	Low	žema
 	Set Page…	Nustatyti puslapį…
 	Paste Section	Įklijuoti skyrių
 	Gray	Pilka
+	Clip Mismatch Warning	Klipo neatitikimo įspėjimas
+	This clip does not match the sequence settings.	Šis klipas neatitinka sekos parametrų.
+	Change the sequence to match the clip's settings?	Pakeisti seką pagal klipo parametrus?
+	Change Sequence Settings	Keisti sekos parametrus
+	Keep Existing Settings	Palikti esamus parametrus
+	Clip settings: {settings}	Klipo parametrai: {settings}
+	Sequence settings: {settings}	Sekos parametrai: {settings}

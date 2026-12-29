@@ -75,3 +75,10 @@ Set Scene…
 Set Page…
 Paste Section
 Gray
+Clip Mismatch Warning
+This clip does not match the sequence settings.
+Change the sequence to match the clip's settings?
+Change Sequence Settings
+Keep Existing Settings
+Clip settings: {settings}
+Sequence settings: {settings}

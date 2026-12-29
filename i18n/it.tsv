@@ -6949,3 +6949,10 @@
 	Set Page…	Imposta pagina…
 	Paste Section	Incolla sezione
 	Gray	Grigio
+	Clip Mismatch Warning	Avviso di clip non corrispondente
+	This clip does not match the sequence settings.	Questa clip non corrisponde alle impostazioni della sequenza.
+	Change the sequence to match the clip's settings?	Adattare la sequenza alle impostazioni della clip?
+	Change Sequence Settings	Cambia impostazioni sequenza
+	Keep Existing Settings	Mantieni le impostazioni esistenti
+	Clip settings: {settings}	Impostazioni clip: {settings}
+	Sequence settings: {settings}	Impostazioni sequenza: {settings}

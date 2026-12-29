@@ -6949,3 +6949,10 @@ export.summary	Low	nízká
 	Set Page…	Nastavit stranu…
 	Paste Section	Vložit úsek
 	Gray	Šedá
+	Clip Mismatch Warning	Upozornění na neshodu klipu
+	This clip does not match the sequence settings.	Tento klip neodpovídá nastavení sekvence.
+	Change the sequence to match the clip's settings?	Upravit sekvenci podle nastavení klipu?
+	Change Sequence Settings	Změnit nastavení sekvence
+	Keep Existing Settings	Ponechat stávající nastavení
+	Clip settings: {settings}	Nastavení klipu: {settings}
+	Sequence settings: {settings}	Nastavení sekvence: {settings}

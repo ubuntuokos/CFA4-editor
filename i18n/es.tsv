@@ -6956,3 +6956,10 @@
 	Set Page…	Definir página…
 	Paste Section	Pegar sección
 	Gray	Gris
+	Clip Mismatch Warning	Aviso de discrepancia de clip
+	This clip does not match the sequence settings.	Este clip no coincide con los ajustes de la secuencia.
+	Change the sequence to match the clip's settings?	¿Cambiar la secuencia para que coincida con los ajustes del clip?
+	Change Sequence Settings	Cambiar ajustes de secuencia
+	Keep Existing Settings	Mantener los ajustes actuales
+	Clip settings: {settings}	Ajustes del clip: {settings}
+	Sequence settings: {settings}	Ajustes de la secuencia: {settings}

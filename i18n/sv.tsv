@@ -6951,3 +6951,10 @@ export.summary	Low	låg
 	Set Page…	Ange sida…
 	Paste Section	Klistra in avsnitt
 	Gray	Grå
+	Clip Mismatch Warning	Varning för avvikande klipp
+	This clip does not match the sequence settings.	Klippet matchar inte sekvensinställningarna.
+	Change the sequence to match the clip's settings?	Vill du ändra sekvensen så att den matchar klippets inställningar?
+	Change Sequence Settings	Ändra sekvensinställningar
+	Keep Existing Settings	Behåll befintliga inställningar
+	Clip settings: {settings}	Klippets inställningar: {settings}
+	Sequence settings: {settings}	Sekvensens inställningar: {settings}

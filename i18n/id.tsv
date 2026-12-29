@@ -6957,3 +6957,10 @@
 	Set Page…	Atur halaman…
 	Paste Section	Tempel bagian
 	Gray	Abu-abu
+	Clip Mismatch Warning	Peringatan klip tidak cocok
+	This clip does not match the sequence settings.	Klip ini tidak cocok dengan pengaturan sekuens.
+	Change the sequence to match the clip's settings?	Ubah sekuens agar cocok dengan pengaturan klip?
+	Change Sequence Settings	Ubah pengaturan sekuens
+	Keep Existing Settings	Pertahankan pengaturan yang ada
+	Clip settings: {settings}	Pengaturan klip: {settings}
+	Sequence settings: {settings}	Pengaturan sekuens: {settings}

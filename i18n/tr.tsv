@@ -6950,3 +6950,10 @@ export.summary	Low	düşük
 	Set Page…	Sayfayı ayarla…
 	Paste Section	Bölümü yapıştır
 	Gray	Gri
+	Clip Mismatch Warning	Klip Uyuşmazlığı Uyarısı
+	This clip does not match the sequence settings.	Bu klip sekans ayarlarıyla uyuşmuyor.
+	Change the sequence to match the clip's settings?	Sekans klibin ayarlarına uyacak şekilde değiştirilsin mi?
+	Change Sequence Settings	Sekans Ayarlarını Değiştir
+	Keep Existing Settings	Mevcut Ayarları Koru
+	Clip settings: {settings}	Klip ayarları: {settings}
+	Sequence settings: {settings}	Sekans ayarları: {settings}

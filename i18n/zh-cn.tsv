@@ -6929,3 +6929,10 @@
 	Set Page…	设置页码…
 	Paste Section	粘贴段落
 	Gray	灰色
+	Clip Mismatch Warning	剪辑不匹配警告
+	This clip does not match the sequence settings.	此剪辑与序列设置不匹配。
+	Change the sequence to match the clip's settings?	是否更改序列以匹配剪辑的设置？
+	Change Sequence Settings	更改序列设置
+	Keep Existing Settings	保留现有设置
+	Clip settings: {settings}	剪辑设置：{settings}
+	Sequence settings: {settings}	序列设置：{settings}

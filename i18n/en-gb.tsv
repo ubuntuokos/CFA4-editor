@@ -250,3 +250,10 @@
 	10-bit color	10-bit colour
 	Color of Selected Lines	Colour of Selected Lines
 	Gray	Grey
+	Clip Mismatch Warning	Clip Mismatch Warning
+	This clip does not match the sequence settings.	This clip does not match the sequence settings.
+	Change the sequence to match the clip's settings?	Change the sequence to match the clip's settings?
+	Change Sequence Settings	Change Sequence Settings
+	Keep Existing Settings	Keep Existing Settings
+	Clip settings: {settings}	Clip settings: {settings}
+	Sequence settings: {settings}	Sequence settings: {settings}

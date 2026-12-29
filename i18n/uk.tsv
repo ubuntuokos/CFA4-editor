@@ -6932,3 +6932,10 @@
 	Set Page…	Задати сторінку…
 	Paste Section	Вставити розділ
 	Gray	Сірий
+	Clip Mismatch Warning	Попередження про невідповідність кліпу
+	This clip does not match the sequence settings.	Цей кліп не відповідає параметрам секвенції.
+	Change the sequence to match the clip's settings?	Змінити секвенцію відповідно до параметрів кліпу?
+	Change Sequence Settings	Змінити параметри секвенції
+	Keep Existing Settings	Залишити поточні параметри
+	Clip settings: {settings}	Параметри кліпу: {settings}
+	Sequence settings: {settings}	Параметри секвенції: {settings}

@@ -6952,3 +6952,10 @@ export.summary	Low	nizka
 	Set Page…	Nastavi stran…
 	Paste Section	Prilepi odsek
 	Gray	Siva
+	Clip Mismatch Warning	Opozorilo o neujemanju posnetka
+	This clip does not match the sequence settings.	Ta posnetek se ne ujema z nastavitvami sekvence.
+	Change the sequence to match the clip's settings?	Želite sekvenco prilagoditi nastavitvam posnetka?
+	Change Sequence Settings	Spremeni nastavitve sekvence
+	Keep Existing Settings	Obdrži obstoječe nastavitve
+	Clip settings: {settings}	Nastavitve posnetka: {settings}
+	Sequence settings: {settings}	Nastavitve sekvence: {settings}
