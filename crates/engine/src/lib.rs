@@ -1993,13 +1993,13 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 #[cfg(test)]
 mod aaf_omf_tests;
 #[cfg(test)]
+mod agent_host_tests;
+#[cfg(test)]
 mod ai_jobs_approval_tests;
 #[cfg(test)]
 mod ai_jobs_approve_tests;
 #[cfg(test)]
 mod ai_jobs_commands_tests;
-#[cfg(test)]
-mod agent_host_tests;
 #[cfg(test)]
 mod animated_image_tests;
 #[cfg(test)]
