@@ -17,10 +17,16 @@ pub mod ai_jobs_approval;
 pub mod ai_runtime;
 pub mod as02_import;
 mod atrac_convert;
+pub mod auto_previews;
+#[cfg(test)]
+mod auto_previews_tests;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
 pub mod calibration_noise;
+pub mod camera;
+pub mod camera_hw;
+pub mod camera_profiles;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
@@ -35,6 +41,7 @@ pub mod control_surfaces;
 mod copy_commands;
 pub mod creative_workflow;
 pub mod credits;
+pub mod dcp_drive;
 pub mod dcp_export;
 pub mod dcp_import;
 pub mod dcp_package;
@@ -62,7 +69,16 @@ pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
 mod graphic_merge;
+mod hfr_timecode;
+mod mxf_labels;
+pub mod particle_emitter;
+pub mod texture_cmds;
+mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
+pub mod explainer;
+#[cfg(test)]
+mod explainer_tests;
+pub mod grade_exchange;
 mod graphic_frames;
 pub mod graphic_templates;
 pub mod graphics;
@@ -77,6 +93,7 @@ mod keyframe_move;
 mod layer_ids;
 pub mod legibility;
 pub mod live;
+mod live_data;
 pub mod ltc_read;
 mod marker_export;
 pub mod marker_exports;
@@ -93,17 +110,20 @@ pub mod objects;
 pub mod objects_track;
 mod opatom;
 mod pack;
+pub mod paint;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
 pub mod pkg;
 pub mod plan;
 pub mod plane_track;
+pub mod post_export;
 pub mod presets;
 pub mod previews;
 pub mod program_overlay;
 pub mod project_archive;
 pub mod project_check;
+pub(crate) mod project_id;
 pub mod project_manager;
 pub mod project_panel;
 pub mod project_tools;
@@ -114,6 +134,7 @@ pub mod quick_clip_captions;
 pub mod quick_clip_dub;
 pub mod quick_clip_fit;
 pub mod quick_clip_reframe;
+pub mod quick_clip_reveal;
 pub mod quick_clip_suggest;
 pub mod quick_clip_template;
 pub mod quick_clip_variants;
@@ -127,6 +148,7 @@ pub mod render_job;
 mod route_cmd;
 pub mod scene3d;
 pub mod scene3d_core;
+mod scene3d_validate;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
@@ -150,10 +172,12 @@ mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
+pub mod spatial;
 pub mod spectrogram;
 pub mod stabilizer_analyze;
 pub mod studio;
 pub mod styles;
+pub mod surface_builtin;
 pub mod surface_edit;
 pub mod surface_feedback;
 pub mod surface_out;
@@ -161,11 +185,16 @@ pub mod surface_profile;
 pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
+pub mod tacks;
+mod task_history;
 pub mod task_host;
+pub mod text_extrude;
 pub mod timecode_sync;
+pub mod timeline_adapter;
 pub mod track_apply;
 pub mod transcript;
 pub mod trim;
+mod user_luts;
 pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
@@ -180,6 +209,7 @@ use cfa4_time::{FrameRate, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub use cfa4_color::Lut;
 pub use cfa4_export as export;
 pub use cfa4_project as project;
 pub use cfa4_render as render;
@@ -200,6 +230,27 @@ pub trait DisplayRenderer {
         opts: cfa4_render::RenderOptions,
         sources: &dyn cfa4_render::SourceProvider,
     ) -> Option<(usize, usize, Vec<u8>, bool)>;
+
+    /// Draw the assist views of an SDR monitor frame (`w` pixels wide) in place. `false` leaves
+    /// `px` untouched for the CPU pass.
+    fn assist_rgba8(&mut self, _assist: &cfa4_render::assist::Assist, _lut: Option<&cfa4_color::Lut>, _w: usize, _px: &mut [u8]) -> bool {
+        false
+    }
+}
+
+/// [`Session::try_render_program_assist`]'s frame.
+pub struct AssistFrame {
+    pub w: usize,
+    pub h: usize,
+    pub px: Vec<u8>,
+    pub offline: Vec<media_pool::OfflineMedia>,
+    pub on_gpu: bool,
+    /// The unit the thresholds were read in: "ire" or "nits".
+    pub unit: &'static str,
+    /// The false-colour scale, when false colour is on.
+    pub legend: Vec<cfa4_render::assist::Zone>,
+    /// A monitoring LUT was asked for and is not there (removed from the project).
+    pub lut_missing: bool,
 }
 
 /// The OS temp folder; `/tmp` on wasm32, where `std::env::temp_dir()` panics ("no filesystem on
@@ -230,6 +281,44 @@ pub fn set_temp_dir(dir: Option<std::path::PathBuf>) -> std::path::PathBuf {
     temp_dir()
 }
 
+/// A folder under [`temp_dir`] that only this user can enter, created fresh the first time it is asked
+/// for and the same for the rest of the process (a new one if the cached folder was removed). Use it, not a fixed name in the shared temp folder:
+/// another local user can pre-create that name and plant links in it. An error when no folder could
+/// be created (a missing `TMPDIR`): callers must not fall back to creating the path themselves, which
+/// would make it with the default mode.
+pub fn private_temp_dir() -> std::io::Result<std::path::PathBuf> {
+    use std::hash::{BuildHasher, Hasher};
+    // The folder and the (device, inode) it was created with.
+    static DIR: std::sync::Mutex<Option<(std::path::PathBuf, Option<(u64, u64)>)>> = std::sync::Mutex::new(None);
+    fn identity(p: &std::path::Path) -> Option<(u64, u64)> {
+        use std::os::unix::fs::MetadataExt;
+        std::fs::symlink_metadata(p).ok().map(|m| (m.dev(), m.ino()))
+    }
+    let mut cached = DIR.lock().unwrap_or_else(|e| e.into_inner());
+    // A folder removed or swapped since (a temp cleaner, then another user's folder or link at the
+    // same name) is replaced by a new private one, not recreated by a caller with the default mode.
+    // shortcut: this is a check at reuse; a swap between the check and the write needs directory-handle I/O.
+    if let Some((d, _)) = cached.as_ref().filter(|(d, id)| std::fs::symlink_metadata(d).is_ok_and(|m| m.is_dir()) && identity(d) == *id) {
+        return Ok(d.clone());
+    }
+    let mut last = None;
+    for _ in 0..16 {
+        let nonce = std::collections::hash_map::RandomState::new().build_hasher().finish();
+        let path = temp_dir().join(format!("CFA4-{nonce:016x}"));
+        let mut dir = std::fs::DirBuilder::new();
+        std::os::unix::fs::DirBuilderExt::mode(&mut dir, 0o700);
+        // `create` fails when the name exists, so a folder someone else made is never accepted
+        match dir.create(&path) {
+            Ok(()) => {
+                *cached = Some((path.clone(), identity(&path)));
+                return Ok(path);
+            }
+            Err(e) => last = Some(e),
+        }
+    }
+    Err(last.unwrap_or_else(|| std::io::Error::other("no private temp folder")))
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum EngineError {
     #[error("unknown command `{0}`")]
@@ -252,6 +341,12 @@ pub enum EngineError {
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
     )]
     StaleRevision { track: u64, expected: u64, current: u64, changes: String },
+    /// F3.4: an external entry (CLI, control channel, MCP) ran a caption-changing command without
+    /// `expectedRevision` (AC-16).
+    #[error(
+        "EXPECTED_REVISION_REQUIRED: `{0}` changes a caption track, so it needs `expectedRevision` (the track's `revision` from `captions.list`), or `\"any\"` to overwrite knowingly; nothing was changed"
+    )]
+    ExpectedRevisionRequired(String),
     /// E1: a prepared plan's `baseRevision` is not the project's current revision.
     #[error("PLAN_REVISION_CONFLICT: plan expected revision {expected}, project is at {current}; nothing was changed")]
     PlanRevisionConflict { expected: u64, current: u64 },
@@ -270,6 +365,15 @@ pub type Result<T> = std::result::Result<T, EngineError>;
 /// Host services (file access, clipboard…) injected by the frontend.
 pub trait Services: Send + Sync {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>>;
+    /// Read a whole file, refusing one over `max` bytes. Hosts that can read natively override
+    /// this so an oversize file is refused before its bytes fill memory.
+    fn read_file_bounded(&self, path: &str, max: u64) -> std::io::Result<Vec<u8>> {
+        let bytes = self.read_file(path)?;
+        if bytes.len() as u64 > max {
+            return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, format!("{path}: {} bytes is over the {max} byte limit", bytes.len())));
+        }
+        Ok(bytes)
+    }
     fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()>;
     /// Publish a complete new file only when the final path is unoccupied. Publication must
     /// reject a concurrent collision; a prior existence check alone is insufficient.
@@ -331,6 +435,9 @@ pub struct FsServices;
 impl Services for FsServices {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>> {
         std::fs::read(path)
+    }
+    fn read_file_bounded(&self, path: &str, max: u64) -> std::io::Result<Vec<u8>> {
+        cfa4_media::reader::read_regular_file_bounded(std::path::Path::new(path), max)
     }
     fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()> {
         // Atomic + durable: temp file in the same directory, fsync, rename, fsync the directory.
@@ -647,6 +754,8 @@ pub struct Session {
     pub external_approvals: external_approval::Approvals,
     /// Prepared E1 edit plans waiting for `plan.commit` or `plan.discard` (memory only).
     pub prepared_plans: plan::PlanStore,
+    /// Review notes on time ranges (`tack.*`); memory only, gone with the project.
+    pub tacks: tacks::TackBook,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
@@ -682,6 +791,8 @@ pub struct Session {
     pub sfx: Option<cfa4_sfx::Library>,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
+    /// Automatic background preview rendering (CG4).
+    pub auto_previews: auto_previews::AutoPreviews,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
     pub live: live::LiveState,
     /// Keyboard shortcuts (active bindings, presets; `shortcuts.*` commands).
@@ -729,6 +840,7 @@ pub struct Session {
     pub qc: qc::QcSession,
     /// DCP validation jobs and the latest report of each package (`dcp.validate*` commands).
     pub dcp_validation: dcp_validation::DcpValidationSession,
+    pub texture: texture_cmds::TextureSession,
     /// Snapshot and verification jobs of DCP repairs (`dcp.snapshot`, `dcp.manifest.verify`).
     pub dcp_repair: dcp_repair::DcpRepairSession,
     /// Exports run a batch at a time by [`Session::pump_jobs`] (hosts without threads: web).
@@ -736,6 +848,12 @@ pub struct Session {
     /// Speech recogniser for `transcript.generate` (None = the Whisper model named by the command,
     /// feature `whisper`). Hosts and tests install one here.
     pub transcriber: Option<Arc<dyn cfa4_speech::Transcriber>>,
+    /// Camera hardware backend for `devices.camera.*` (None: the commands say it is not available).
+    pub camera_host: Option<Arc<dyn camera_hw::CameraHost>>,
+    /// The camera profile file (`devices.camera.profile.*`; None: profiles are not available).
+    pub camera_profiles_path: Option<std::path::PathBuf>,
+    /// Cameras `devices.camera.profile.restore` has already seen (memory only).
+    pub camera_seen: std::collections::BTreeSet<String>,
     /// The Events panel log: failed commands, job results, auto-save errors, messages.
     pub log: panels::EventLog,
     /// Media Browser navigation (directory, back / forward history, selected files).
@@ -749,6 +867,8 @@ pub struct Session {
     /// Each media file's size and modification time when last seen (Settings ▸ Media ▸
     /// Automatically refresh growing files, [`media_watch`]).
     pub media_stamps: std::collections::HashMap<String, media_watch::Stamp>,
+    /// Media files that changed on disk this session, with their new identity.
+    pub(crate) media_changed: std::collections::HashMap<String, cfa4_project::MediaIdentity>,
     /// The stamps being taken on a worker thread ([`Session::start_media_scan`]).
     pub media_scan: Option<media_watch::MediaScan>,
 }
@@ -799,7 +919,7 @@ impl Default for Session {
 impl Session {
     pub fn new(services: Arc<dyn Services>) -> Self {
         Self {
-            project: Arc::new(Project::new("Untitled")),
+            project: Arc::new(project_id::untitled()),
             history: History { limit: 200, ..Default::default() },
             revision: 1,
             saved_revision: 1,
@@ -823,6 +943,7 @@ impl Session {
             external_log_path: None,
             external_approvals: Default::default(),
             prepared_plans: Default::default(),
+            tacks: Default::default(),
             expr_trust: Default::default(),
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
@@ -839,6 +960,7 @@ impl Session {
             styles: Vec::new(),
             sfx: None,
             trim_play: Default::default(),
+            auto_previews: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
             offline: Default::default(),
@@ -861,15 +983,20 @@ impl Session {
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
+            texture: Default::default(),
             dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
+            camera_host: None,
+            camera_profiles_path: None,
+            camera_seen: Default::default(),
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
             layer_refs: None,
             caption_log: Default::default(),
             media_stamps: Default::default(),
+            media_changed: Default::default(),
             media_scan: None,
         }
     }
@@ -900,7 +1027,11 @@ impl Session {
                 break;
             }
         }
-        !self.stepped.is_empty() || self.export_queue.is_active() || !self.qc.pending.is_empty() || !self.dcp_validation.pending.is_empty()
+        !self.stepped.is_empty()
+            || self.export_queue.is_active()
+            || !self.qc.pending.is_empty()
+            || !self.dcp_validation.pending.is_empty()
+            || !self.texture.pending.is_empty()
     }
 
     /// Start auto-save and the crash-recovery journal (native frontends). Loads preferences from
@@ -957,6 +1088,12 @@ impl Session {
         p.last_sent = Some(cur);
     }
 
+    /// A host shows a frame, plays or otherwise works with the project: automatic preview
+    /// rendering gives way and waits for the next quiet time.
+    pub fn note_activity(&mut self) {
+        auto_previews::note_activity(self);
+    }
+
     /// Apply worker notifications (call regularly, e.g. once per UI frame). Also applies the
     /// results of finished proxy / ingest jobs.
     pub fn poll_persistence(&mut self) {
@@ -968,6 +1105,8 @@ impl Session {
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
+        texture_cmds::poll(self);
+        auto_previews::poll(self);
         panels::log_jobs(self);
         let Some(p) = self.persistence.as_mut() else { return };
         for ev in p.drain_events() {
@@ -1074,6 +1213,9 @@ impl Session {
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
         let spec = commands::find(id).ok_or_else(|| EngineError::UnknownCommand(id.to_string()))?;
+        if self.exec_depth == 0 && spec.journal && id != "jobs.cancel" {
+            auto_previews::note_activity(self);
+        }
         if self.exec_depth == 0 && spec.journal && self.trim_play.active() {
             self.settle_trim_playback(id);
         }
@@ -1092,6 +1234,7 @@ impl Session {
         }
         // the project before a top-level command: caption tracks it changes get a new revision
         let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
+        let revised_track = (self.exec_depth == 0 && caption_revision::is_guarded(id)).then(|| caption_revision::target_track(self, &params)).flatten();
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -1099,8 +1242,15 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if r.is_ok() && (matches!(id, "edit.undo" | "edit.redo") || id.starts_with("history.")) {
+            self.reapply_media_changes();
+        }
         if let (Some(before), true) = (&before, r.is_ok()) {
             caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
+        }
+        let mut r = r;
+        if let Ok(reply) = &mut r {
+            caption_revision::add_track_revision(self, revised_track, reply);
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
@@ -1405,7 +1555,9 @@ impl Session {
             n += 1;
         }
         if let Some(prev) = earliest {
+            let id = self.project.project_uuid.clone();
             self.project = prev;
+            self.keep_project_identity(&id);
             self.history.merge_key = None;
             self.fix_state();
             self.bump();
@@ -1445,6 +1597,7 @@ impl Session {
         let (label, prev) = self.history.undo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, prev);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.redo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
@@ -1455,10 +1608,19 @@ impl Session {
         let (label, next) = self.history.redo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, next);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.undo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
         Some(label)
+    }
+
+    /// The project's identity is not an edit: after restoring an older snapshot (undo, redo,
+    /// cancelled drag or group) the current id stays.
+    pub(crate) fn keep_project_identity(&mut self, id: &str) {
+        if self.project.project_uuid != id {
+            Arc::make_mut(&mut self.project).project_uuid = id.to_owned();
+        }
     }
 
     /// Drop dangling references after undo/redo/delete.
@@ -1660,6 +1822,54 @@ impl Session {
         Ok((w, h, px, provider.offline_used(), false))
     }
 
+    /// The monitor's frame with its assist views (monitoring LUT, false colour, zebra, gamut
+    /// warning; [`cfa4_render::assist`]). These are view parameters of this frame only: nothing is
+    /// stored, and export, previews and scopes never see them. `keep_alpha` leaves the picture's
+    /// alpha in the fourth byte.
+    pub fn try_render_program_assist(
+        &self,
+        scale: f32,
+        t: Tick,
+        assist: &cfa4_render::assist::Assist,
+        keep_alpha: bool,
+        mut display: Option<&mut dyn DisplayRenderer>,
+    ) -> Result<AssistFrame> {
+        assist.check().map_err(EngineError::Other)?;
+        let seq = self.renderable_sequence(scale)?;
+        let sequence = self.project.sequence(seq).ok_or(EngineError::NoSequence)?;
+        let pipe = sequence.settings.color;
+        let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
+        let lut_missing = !assist.lut.is_empty() && lut.is_none();
+        let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
+            // the ordinary monitor frame (GPU or CPU), marked afterwards, on the GPU if it can
+            let renderer = display.as_mut().map(|d| &mut **d as &mut dyn DisplayRenderer);
+            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, renderer)?;
+            if !display.is_some_and(|d| d.assist_rgba8(assist, lut.as_deref(), w, &mut px)) {
+                cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            }
+            (w, h, px, offline, on_gpu)
+        } else {
+            let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
+            let t = self.sequence_rate().snap(t.max(Tick::ZERO));
+            let opts = cfa4_render::RenderOptions { scale, captions: true, working_output: true, ..Default::default() };
+            let img = cfa4_render::render_sequence(&self.project, seq, t, opts, &provider);
+            let px = cfa4_render::assist::apply_linear(assist, lut.as_deref(), &pipe, &img, keep_alpha);
+            (img.w, img.h, px, provider.offline_used(), false)
+        };
+        let (w, h, px, offline, on_gpu) = frame;
+        let levels = assist.levels(&pipe);
+        Ok(AssistFrame {
+            w,
+            h,
+            px,
+            offline,
+            on_gpu,
+            unit: if pipe.working.is_hdr() { "nits" } else { "ire" },
+            legend: if assist.false_color { cfa4_render::assist::legend(&levels) } else { Vec::new() },
+            lut_missing,
+        })
+    }
+
     fn render_program_with(&self, scale: f32, t: Tick, provider: &dyn cfa4_render::SourceProvider) -> Result<cfa4_render::Image> {
         let seq = self.renderable_sequence(scale)?;
         let t = self.sequence_rate().snap(t.max(Tick::ZERO));
@@ -1782,6 +1992,8 @@ mod calibration_noise_tests;
 #[cfg(test)]
 mod camera_proxies_tests;
 #[cfg(test)]
+mod camera_tests;
+#[cfg(test)]
 mod captions_titles_tests;
 #[cfg(test)]
 mod clip_ops_tests;
@@ -1886,6 +2098,8 @@ mod panels_tests;
 #[cfg(test)]
 mod par_tests;
 #[cfg(test)]
+mod particle_emitter_tests;
+#[cfg(test)]
 mod paste_media_tests;
 #[cfg(test)]
 mod pkg_tests;
@@ -1906,6 +2120,8 @@ mod project_check_tests;
 #[cfg(test)]
 mod project_damage_tests;
 #[cfg(test)]
+mod project_id_tests;
+#[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]
 mod project_panel_tests;
@@ -1921,6 +2137,8 @@ mod quick_clip_dub_tests;
 mod quick_clip_fit_tests;
 #[cfg(test)]
 mod quick_clip_reframe_tests;
+#[cfg(test)]
+mod quick_clip_reveal_tests;
 #[cfg(test)]
 mod quick_clip_suggest_tests;
 #[cfg(test)]
@@ -1986,6 +2204,8 @@ mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
 #[cfg(test)]
+mod spatial_tests;
+#[cfg(test)]
 mod spectrogram_tests;
 #[cfg(test)]
 mod split_edit_ripple_trim_tests;
@@ -1997,6 +2217,8 @@ mod stored_paths_tests;
 mod styles_tests;
 #[cfg(test)]
 mod sync_drift_tests;
+#[cfg(test)]
+mod tacks_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
@@ -2015,6 +2237,8 @@ mod vdb_tests;
 mod vfx_tests;
 #[cfg(test)]
 mod voiceover_tests;
+#[cfg(all(test, feature = "vvc-external"))]
+mod vvc_editing_tests;
 #[cfg(test)]
 mod work_area_tests;
 #[cfg(test)]
@@ -2027,3 +2251,15 @@ mod source_placement_tests;
 mod frame_export_tests;
 #[cfg(test)]
 mod wasm_clock_tests;
+
+#[cfg(test)]
+mod private_temp_dir_tests {
+    #[test]
+    fn the_private_temp_dir_is_new_owner_only_and_stable() {
+        use std::os::unix::fs::PermissionsExt;
+        let d = super::private_temp_dir().unwrap();
+        assert!(d.is_dir());
+        assert_eq!(std::fs::metadata(&d).unwrap().permissions().mode() & 0o777, 0o700);
+        assert_eq!(d, super::private_temp_dir().unwrap());
+    }
+}

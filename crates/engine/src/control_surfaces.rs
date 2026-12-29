@@ -311,7 +311,16 @@ pub const SHUTTLE_KDENLIVE: [f64; 7] = [1.0, 2.0, 4.0, 5.0, 8.0, 8.0, 8.0];
 /// GUI targets that follow a control's value instead of running on a press: an Audio Track
 /// Mixer strip's volume or pan (`params.strip`: `A1`, `A2`, … or `Mix`). The action carries the
 /// control's position as `value` in 0..=1.
-pub const VALUE_COMMANDS: &[&str] = &["mixer.stripVolume", "mixer.stripPan"];
+pub const VALUE_COMMANDS: &[&str] = &["mixer.stripVolume", "mixer.stripPan", CAMERA_CONTROL];
+
+/// The camera control value target (`params.control`, optional `params.device`). Its command also
+/// takes a raw `value`, so the control's place travels as `position` (CFA4-PRO-CAMERA-SYSTEM-001 P4).
+pub const CAMERA_CONTROL: &str = "devices.camera.control.set";
+
+/// The parameter a value target's command takes a fader's position (0..=1) in.
+pub(crate) fn position_key(command: &str) -> &'static str {
+    if command == CAMERA_CONTROL { "position" } else { "value" }
+}
 
 /// Encoder steps for the whole 0..=1 range (a 7-bit fader's resolution): one detent moves a
 /// strip as far as one step of a fader does.
@@ -336,6 +345,11 @@ pub struct Triggers {
 }
 
 impl Triggers {
+    /// Forgets what `device` holds down (it was disconnected, its release will not come).
+    pub fn forget(&mut self, device: &str) {
+        self.down.retain(|(d, _)| d != device);
+    }
+
     /// The control `input` presses on `device`, if it is a press.
     pub fn press(&mut self, device: &str, input: &SurfaceInput) -> Option<ControlId> {
         let (control, high) = match input {
@@ -457,7 +471,7 @@ impl ControlSurfacePrefs {
             SurfaceInput::Absolute { .. } if relative => return None,
             SurfaceInput::Absolute { value, bits, .. } => {
                 let max = (1u32 << u32::from(*bits).clamp(1, 16)) - 1;
-                o.insert("value".into(), json!(f64::from(*value).min(f64::from(max)) / f64::from(max)));
+                o.insert(position_key(&b.command).into(), json!(f64::from(*value).min(f64::from(max)) / f64::from(max)));
             }
             SurfaceInput::Relative { delta, .. } => {
                 if *delta == 0 {
@@ -628,7 +642,12 @@ pub const PROFILES: &[BuiltinProfile] = &[
 ];
 
 fn profiles(_: &mut Session, _: &Value) -> Result<Value> {
-    let list: Vec<Value> = PROFILES.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true})).collect();
+    let embedded = crate::surface_builtin::all();
+    let list: Vec<Value> = PROFILES
+        .iter()
+        .map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": p.default, "builtin": true}))
+        .chain(embedded.iter().map(|p| json!({"id": p.id, "name": p.name, "driver": p.driver, "default": false, "builtin": true})))
+        .collect();
     Ok(json!({"profiles": list}))
 }
 

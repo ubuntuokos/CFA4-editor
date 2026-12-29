@@ -14,7 +14,7 @@ from cfa4_backlothub.errors import WorkflowDefinitionInvalid
 from cfa4_backlothub.workflow import guards
 
 SCHEMA = "cfa4.backlot.workflow/1"
-TARGET_KINDS = ("production", "entity", "task", "version", "document", "delivery", "archive")
+TARGET_KINDS = ("production", "entity", "task", "version", "document", "delivery", "archive", "story")
 ROLES = ("owner", "producer", "coordinator", "artist", "viewer")
 MAX_STATES = 64
 MAX_TRANSITIONS = 256

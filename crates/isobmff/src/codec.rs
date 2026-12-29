@@ -45,6 +45,9 @@ pub struct VideoParams {
     pub mastering_display: Option<MasteringDisplay>,
     /// `clli`: content light level (MaxCLL, MaxFALL in cd/m²; 0 = unknown).
     pub content_light: Option<(u16, u16)>,
+    /// `cuvv`: the HDR Vivid configuration box payload (T/UWA 005.2-1), kept verbatim so a copy or a
+    /// smart cut of the file does not lose it.
+    pub hdr_vivid: Option<Vec<u8>>,
 }
 
 /// SMPTE ST 2086 mastering display metadata, in the units of the `mdcv` box and the H.264/HEVC
@@ -977,7 +980,9 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
         }
         return Ok(SampleEntry { format, data_reference_index, codec: CodecConfig::Timecode(tc), video: None, audio: None, bitrate: None });
     }
-    let video_like = is_video_fourcc(f) || (handler == b"vide" && !is_audio_fourcc(f));
+    // `raw ` names both uncompressed video and unsigned 8-bit PCM: the track's handler decides.
+    let raw_audio = f == b"raw " && handler == b"soun";
+    let video_like = (is_video_fourcc(f) && !raw_audio) || (handler == b"vide" && !is_audio_fourcc(f));
     let audio_like = is_audio_fourcc(f) || (handler == b"soun" && !video_like);
     if video_like {
         let mut v = VideoParams::default();
@@ -1012,6 +1017,7 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
                 b"colr" => v.color = parse_colr(p).ok(),
                 b"mdcv" => v.mastering_display = MasteringDisplay::parse(p),
                 b"clli" if p.len() >= 4 => v.content_light = Some((u16::from_be_bytes([p[0], p[1]]), u16::from_be_bytes([p[2], p[3]]))),
+                b"cuvv" => v.hdr_vivid = Some(p.to_vec()),
                 b"pasp" => {
                     let mut c = Cur::new(p, "pasp");
                     v.pixel_aspect = Some((c.u32()?, c.u32()?));
@@ -1072,6 +1078,9 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
             let _size_of_struct = c.u32()?;
             a.sample_rate = c.f64()?;
             a.channels = c.u32()?;
+            if a.channels > u32::from(u16::MAX) {
+                return Err(Error::Invalid(format!("QuickTime v2 sound entry with {} channels", a.channels)));
+            }
             let _always = c.u32()?;
             a.const_bits_per_channel = c.u32()?;
             a.lpcm_flags = c.u32()?;
@@ -1121,7 +1130,7 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
                 None => unknown(),
             },
             b"mlpa" => CodecConfig::TrueHd { dmlp: get(b"dmlp").unwrap_or(&[]).to_vec() },
-            b"lpcm" | b"sowt" | b"twos" | b"in24" | b"in32" | b"fl32" | b"fl64" | b"raw " | b"NONE" => CodecConfig::Pcm(qt_pcm(f, &a)),
+            b"lpcm" | b"sowt" | b"twos" | b"in24" | b"in32" | b"fl32" | b"fl64" | b"raw " | b"NONE" => CodecConfig::Pcm(qt_pcm(f, &a)?),
             b"ipcm" | b"fpcm" => {
                 let mut pcm =
                     PcmConfig { bits: a.sample_size, float: f == b"fpcm", big_endian: true, signed: true, channels: a.channels, sample_rate: a.sample_rate };
@@ -1141,11 +1150,11 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
     Ok(SampleEntry { format, data_reference_index, codec: unknown(), video: None, audio: None, bitrate: None })
 }
 
-fn qt_pcm(f: &[u8; 4], a: &AudioParams) -> PcmConfig {
+fn qt_pcm(f: &[u8; 4], a: &AudioParams) -> Result<PcmConfig> {
     let mut p = PcmConfig { channels: a.channels, sample_rate: a.sample_rate, signed: true, ..Default::default() };
     match f {
         b"lpcm" => {
-            p.bits = a.const_bits_per_channel as u16;
+            p.bits = u16::try_from(a.const_bits_per_channel).map_err(|_| Error::Invalid(format!("lpcm with {} bits per channel", a.const_bits_per_channel)))?;
             p.float = a.lpcm_flags & 1 != 0;
             p.big_endian = a.lpcm_flags & 2 != 0;
             p.signed = a.lpcm_flags & 4 != 0 || p.float;
@@ -1176,7 +1185,7 @@ fn qt_pcm(f: &[u8; 4], a: &AudioParams) -> PcmConfig {
         }
         _ => {}
     }
-    p
+    Ok(p)
 }
 
 fn parse_btrt(p: &[u8]) -> Result<BitRate> {
@@ -1539,6 +1548,9 @@ impl SampleEntry {
                 d.extend_from_slice(&fall.to_be_bytes());
                 b.leaf(b"clli", &d);
             }
+            if let Some(cuvv) = &v.hdr_vivid {
+                b.leaf(b"cuvv", cuvv);
+            }
             if let Some((h, vv)) = v.pixel_aspect {
                 let m = b.start(b"pasp");
                 b.u32(h);
@@ -1571,7 +1583,7 @@ impl SampleEntry {
                     if p.bits == 16 && !p.float {
                         (if p.big_endian { *b"twos" } else { *b"sowt" }, 0u16, Some(*p))
                     } else if p.bits == 8 && !p.float {
-                        (*b"raw ", 0, Some(*p))
+                        (if p.signed { *b"twos" } else { *b"raw " }, 0, Some(*p))
                     } else {
                         (*b"lpcm", 2, Some(*p))
                     }
@@ -1751,6 +1763,7 @@ mod tests {
         e.video.as_mut().unwrap().clean_aperture = Some(CleanAperture { width: (1920, 1), height: (1080, 1), horiz_offset: (-2, 1), vert_offset: (0, 1) });
         e.video.as_mut().unwrap().mastering_display = Some(MasteringDisplay::bt2020(1000.0, 0.0001));
         e.video.as_mut().unwrap().content_light = Some((1000, 400));
+        e.video.as_mut().unwrap().hdr_vivid = Some(vec![1, 0x24, 0x80, 0]);
         e.bitrate = Some(BitRate { buffer_size: 1, max_bitrate: 2, avg_bitrate: 3 });
         assert_eq!(roundtrip(&e, false, b"vide"), e);
         assert_eq!(MasteringDisplay::bt2020(1000.0, 0.0001).max_nits(), 1000.0);
@@ -1875,5 +1888,36 @@ mod tests {
     fn asc_parse() {
         assert_eq!(parse_asc(&[0x11, 0x90]), Some((2, 48000, 2)));
         assert_eq!(parse_asc(&[]), None);
+    }
+    #[test]
+    fn qt_v2_pcm_rejects_channels_and_bits_past_16_bits() {
+        let entry = |channels: u32, bits: u32| {
+            let mut b = crate::bytes::BoxBuf::new();
+            b.zeros(6);
+            b.u16(1);
+            b.u16(2);
+            b.u16(0);
+            b.u32(0);
+            b.u16(3);
+            b.u16(16);
+            b.i16(-2);
+            b.u16(0);
+            b.u32(65536);
+            b.u32(72);
+            b.f64(48000.0);
+            b.u32(channels);
+            b.u32(0x7F00_0000);
+            b.u32(bits);
+            b.u32(0xC);
+            b.u32(4);
+            b.u32(1);
+            parse_sample_entry(FourCc(*b"lpcm"), &b.buf, FourCc(*b"soun"), true)
+        };
+        assert!(matches!(entry(u32::MAX, 16), Err(Error::Invalid(_))));
+        assert!(matches!(entry(65_536, 16), Err(Error::Invalid(_))));
+        assert!(entry(65_535, 16).is_ok());
+        // 0x0001_0010 would read as 16-bit PCM
+        assert!(matches!(entry(2, 0x0001_0010), Err(Error::Invalid(_))));
+        assert!(matches!(entry(2, 24).map(|e| e.codec), Ok(CodecConfig::Pcm(p)) if p.bits == 24));
     }
 }

@@ -10,6 +10,7 @@
 
 use std::sync::atomic::Ordering;
 
+use cfa4_tasks::Priority;
 use cfa4_tasks::manager::Class;
 
 use crate::task_host::{Admission, Outcome};
@@ -46,11 +47,13 @@ pub struct Need {
     pub class: Class,
     pub ram_bytes: u64,
     pub cpu_milli: u64,
+    /// Queued behind everything else (CG4 automatic previews).
+    pub low: bool,
 }
 
 impl Need {
     pub const fn background(ram_mib: u64, cpus: u64) -> Need {
-        Need { class: Class::Background, ram_bytes: ram_mib.saturating_mul(1 << 20), cpu_milli: cpus.saturating_mul(1000) }
+        Need { class: Class::Background, ram_bytes: ram_mib.saturating_mul(1 << 20), cpu_milli: cpus.saturating_mul(1000), low: false }
     }
 }
 
@@ -75,7 +78,7 @@ fn spawn(s: &mut Session, job: u64, task: String, name: &str, run: Run) -> Resul
             Ok(())
         }
         Err(e) => {
-            s.tasks.end(&task, Outcome::Failed);
+            s.tasks.fail(&task, &e.to_string());
             Err(EngineError::Other(e.to_string()))
         }
     }
@@ -87,7 +90,8 @@ pub fn start(s: &mut Session, job: u64, need: Need, name: &str, run: impl FnOnce
     let task = s.tasks.new_id("job");
     let label = s.jobs.iter().find(|j| j.id == job).map_or_else(|| name.to_owned(), |j| j.label.clone());
     s.tasks.set_label(&task, &label);
-    match s.tasks.admit(&task, |h| h.fit(need.class, need.ram_bytes, need.cpu_milli)) {
+    let priority = if need.low { Priority::Low } else { Priority::Normal };
+    match s.tasks.admit_with(&task, priority, |h| h.fit(need.class, need.ram_bytes, need.cpu_milli)) {
         Admission::Start => spawn(s, job, task, name, Box::new(run)),
         Admission::Wait(reasons) => {
             set_status(s, job, format!("Waiting: {}", reasons.join("; ")));
@@ -95,7 +99,7 @@ pub fn start(s: &mut Session, job: u64, need: Need, name: &str, run: impl FnOnce
             Ok(())
         }
         Admission::Refused(reason) => {
-            s.tasks.end(&task, Outcome::Failed);
+            s.tasks.fail(&task, &reason);
             fail(s, job, format!("no resources for this job: {reason}"));
             Ok(())
         }
@@ -114,7 +118,11 @@ pub fn pump(s: &mut Session) {
             }
             Some(Some(Ok(_))) => Outcome::Succeeded,
             Some(Some(Err(e))) if e == "cancelled" => Outcome::Cancelled,
-            Some(Some(Err(_))) | None => Outcome::Failed,
+            Some(Some(Err(e))) => {
+                s.tasks.fail(&task, &e);
+                continue;
+            }
+            None => Outcome::Failed,
         };
         s.tasks.end(&task, outcome);
     }
@@ -138,7 +146,7 @@ pub fn pump(s: &mut Session) {
                 s.background.waiting.push(w);
             }
             Admission::Refused(reason) => {
-                s.tasks.end(&w.task, Outcome::Failed);
+                s.tasks.fail(&w.task, &reason);
                 fail(s, w.job, format!("no resources for this job: {reason}"));
             }
         }

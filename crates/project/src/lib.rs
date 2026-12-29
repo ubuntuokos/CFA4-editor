@@ -13,6 +13,7 @@ pub mod caption;
 pub mod caption_model;
 pub mod effect;
 pub mod essential;
+pub mod explainer;
 pub mod expr;
 pub mod external;
 pub mod find;
@@ -24,8 +25,9 @@ pub mod legacy;
 pub mod mask;
 pub mod mixer;
 pub mod multicam;
-pub mod narration;
+mod narration;
 pub mod object;
+pub mod paint;
 pub mod scene3d;
 pub mod shared;
 pub mod studio;
@@ -42,11 +44,15 @@ use serde::{Deserialize, Serialize};
 
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
 pub use caption_model::{
-    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
-    is_valid_language_tag,
+    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, MAX_NAMED_STYLES, NamedStyle, Origin, ReviewState, TimingState, TrackBinding,
+    TranslationState, WordTime, is_valid_language_tag, new_cue_uuid,
 };
+/// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
+/// type lives in one place.
+pub use cfa4_camera_core as camera;
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
+pub use explainer::{ExplainerBuild, ExplainerScene};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
 pub use find::{FindOp, FindQuery, FindRow, SearchBin};
 pub use graphic_design::{CharStyle, CreditsLink, GraphicMeta, LayerExtra, LayerStamp, Pin, PinTarget, Roll, RollMode, SourceGraphic, StyleRun};
@@ -54,9 +60,9 @@ pub use keyframe::{Interpolation, Keyframe, Param, ParamValue};
 pub use mask::{Mask, MaskMode, MaskPath, MaskSource, MaskVertex, TrackMethod, Tracker};
 pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
-pub use narration::{Narration, VocalPitch};
+pub use narration::{Narration, NarrationCue, NarrationWord, VocalPitch};
 pub use shared::Shared;
-pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
+pub use studio::{AudioMix, LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
 
 macro_rules! id_type {
@@ -605,6 +611,10 @@ pub struct Marker {
     pub comment: String,
     pub kind: MarkerKind,
     pub color: Label,
+    /// The production shot the marker stands for: the UUID of a BacklotHub shot, only a reference
+    /// (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 PS-2). The engine checks the format. Schema v23.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shot_ref: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -1405,6 +1415,12 @@ impl Default for ProjectSettings {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Project {
     pub name: String,
+    /// Stable identity of this project (a UUID string), independent of its name and path.
+    /// Project memory and every other per-project store are keyed by it, so it is not an edit:
+    /// undo and redo keep it, and a copy of the project gets a new one. Empty until the engine
+    /// assigns it (new projects at creation, older files at their first save). Schema v27.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub project_uuid: String,
     pub settings: ProjectSettings,
     pub root: Bin,
     pub items: BTreeMap<ItemId, ProjectItem>,
@@ -1430,6 +1446,10 @@ pub struct Project {
     /// made from, keyed by that item. Schema v14.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub narrations: BTreeMap<ItemId, Narration>,
+    /// Explainer videos built from a build list (`explainer.build`): which clips each scene made,
+    /// so that `explainer.update` can redo them. Schema v27.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub explainers: Vec<ExplainerBuild>,
     /// Project notes (Window ▸ Project Notes): free plain text kept with the project, for to-dos,
     /// instructions for whoever opens it next, frame numbers and the like. Schema v15.
     #[serde(default, skip_serializing_if = "String::is_empty")]
@@ -1459,6 +1479,17 @@ pub struct Project {
     /// none. Schema v20 (CFA4-AX-INTERPRETER-001, X3).
     #[serde(default, skip_serializing_if = "expr::Expressions::is_empty")]
     pub expressions: expr::Expressions,
+    /// Cameras (CFA4-CAMERA-INTELLIGENCE-001 F1; Camera Entity, pose, calibration, ...).
+    /// Schema v24. Additive: missing in old projects, defaults to empty.
+    #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
+    pub camera: camera::CameraProject,
+    /// Control surface assignments of this project (CFA4-CONTROL-SURFACE-001 F1b-D, plan D-6): the
+    /// project layer above the user's assignments, `{"devices": [{"device", "bindings": [..]}]}`.
+    /// Kept as JSON so a damaged or newer document never stops the project from opening; the
+    /// engine reads it and reports what is wrong (`surface_project`). Absent when the project has
+    /// none. Schema v25. Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_profile: Option<serde_json::Value>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1536,6 +1567,15 @@ pub struct ProjectLut {
     pub format: String,
     /// The file's text.
     pub text: std::sync::Arc<str>,
+    /// Colour space the LUT expects (a `cfa4_color::ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub input_space: Option<String>,
+    /// Colour space the LUT produces (a `ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub output_space: Option<String>,
+    /// `technical` or `creative`, when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
 }
 
 impl Default for Project {
@@ -1552,6 +1592,7 @@ impl Project {
 
     pub fn new(name: &str) -> Self {
         Self {
+            project_uuid: String::new(),
             name: name.into(),
             settings: ProjectSettings::default(),
             root: Bin { id: BinId(0), name: name.into(), children: Vec::new() },
@@ -1562,6 +1603,7 @@ impl Project {
             search_bins: Vec::new(),
             source_graphics: BTreeMap::new(),
             narrations: BTreeMap::new(),
+            explainers: Vec::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),
@@ -1569,6 +1611,8 @@ impl Project {
             external: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
+            camera: camera::CameraProject::default(),
+            surface_profile: None,
         }
     }
 
@@ -1608,6 +1652,7 @@ impl Project {
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
+        self.camera.cameras.keys().for_each(|id| see(id.0));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {
@@ -2524,5 +2569,32 @@ mod tests {
         assert_eq!(p.source_par(adj), None);
         assert_eq!(p.conformed_source_size(adj, (4, 3)), Some((1440.0, 1080.0)));
         assert_eq!(p.source_par(ItemId(987_654_321)), None);
+    }
+
+    /// F1 §11: a project JSON without a `camera` key opens with an empty default section.
+    #[test]
+    fn project_json_without_camera_key_loads_empty_camera_section() {
+        let p = Project::new("Legacy cameras");
+        let mut v = serde_json::to_value(&p).unwrap();
+        v.as_object_mut().unwrap().remove("camera");
+        let back: Project = serde_json::from_value(v).unwrap();
+        assert!(back.camera.is_empty());
+        assert_eq!(back.name, "Legacy cameras");
+    }
+
+    /// F1 §11: a newer file that carries `camera` is still readable by a reader that ignores unknown fields.
+    #[test]
+    fn project_json_with_camera_key_is_ignored_by_old_reader() {
+        #[derive(serde::Deserialize)]
+        struct OldProject {
+            name: String,
+        }
+        let mut p = Project::new("With cameras");
+        let id = camera::CameraId(p.alloc_id());
+        p.camera.cameras.insert(id, camera::CameraEntity::new(id));
+        let v = serde_json::to_value(&p).unwrap();
+        assert!(v.get("camera").is_some());
+        let old: OldProject = serde_json::from_value(v).unwrap();
+        assert_eq!(old.name, "With cameras");
     }
 }

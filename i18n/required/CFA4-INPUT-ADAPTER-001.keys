@@ -1,0 +1,4 @@
+# Required interface strings of CFA4-INPUT-ADAPTER-001 (Timeline Click Lock).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Click Lock: hold the button still to drag without holding it
+Click Lock: click to drop, Esc to cancel

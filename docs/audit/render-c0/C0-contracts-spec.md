@@ -21,7 +21,7 @@
 | Render-esemény | `RenderEvent`, `RenderEventKind`, `RenderProgress`, `RenderFallback` (`cfa4-tasks/src/render.rs`) | az adapter, amely az `Exporter` haladását ebbe tölti (a kliens rétege) |
 | Cancel | `Queue::cancel`, `Progress.cancel`; mérés: 20/20 megszakítás, medián ≈ 5–7 ms (`render-c0/C0-cancel-latency.md`) | Küszöb@F0 PENDING (referenciagép) |
 | Atomikus kimenet | `AtomicOutput` (`atomic.rs`), SIGKILL-mérés a #1738-ban; a fő exportút (`Out::Atomic`) már használja, a megszakítás utáni fájlmentességet teszt kényszeríti ki (`cancel_latency_tests.rs`) | **a csomag-kimenetek (DCP, IMF, MXF, OP-Atom: `Out::create_path`) még helyben írnak**; ezek átállítása nyitott |
-| Frame ABI | `VideoFrame` + `FrameSideData` (forrás-azonosító, forgatás, HDR, `dynamic_hdr`, `Residency`); matte-sík (`MatteFrame`, `MatteRef`) a #1823-ban | timecode a `FrameSideData`-ban (a matte már hordozza) |
+| Frame ABI | `VideoFrame` + `FrameSideData` (forrás-azonosító, forgatás, HDR, `dynamic_hdr`, `Residency`); matte-sík (`MatteFrame`, `MatteRef`) a #1823-ban | ~~timecode a `FrameSideData`-ban~~ KÉSZ: `FrameSideData::timecode` (opcionális, 0.2) |
 | Konverziós mátrix | `cfa4_frame::convert::plan/convert`, 25 pár tesztelve, `Unsupported` explicit | GPU-sor (PENDING, `crates/gpu` kötés) |
 | Audio ABI | `AudioBuffer` (planáris f32, `sample_rate`); `ChannelLayout` és `AudioFormat` a #1823-ban | 24 bit és 48/96 kHz mérése az F0V-harnessen (MQ-7) |
 | Időmodell | `Tick` (254 016 000 000/s), racionális `FrameRate` | timeline→média PTS és a VFR-szabály igazolása valódi VFR klippel |

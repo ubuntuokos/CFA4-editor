@@ -68,13 +68,13 @@ fn traditional_edit_still_works_with_creative_session() {
 }
 
 #[test]
-fn agent_cannot_download_or_accept_license() {
-    let mut s = session();
-    s.execute("creative.project.create", json!({"id": "p1", "title": "Pilot", "goal": "short"})).unwrap();
-    let err = s.execute("creative.model.download", json!({"actor": "agent"})).unwrap_err();
-    assert!(err.to_string().contains("CREATIVE_MODEL_DOWNLOAD"), "{err}");
-    let err = s.execute("creative.model.acceptLicense", json!({})).unwrap_err();
-    assert!(matches!(err, EngineError::HumanOnlyRefused(_)), "{err}");
+fn creative_model_download_and_licence_commands_are_retired() {
+    // FINAL 1.1 §18.3: licence and download decisions live only on the shared model commands.
+    for id in ["creative.model.download", "creative.model.acceptLicense"] {
+        assert!(crate::commands::find(id).is_none(), "{id} must stay retired");
+        assert!(!crate::commands::is_human_only(id), "{id}");
+    }
+    assert!(crate::commands::is_human_only("aiRuntime.acceptLicense"));
 }
 
 #[test]

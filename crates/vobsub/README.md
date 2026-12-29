@@ -2,7 +2,7 @@
 
 Pure-Rust (no `unsafe`) VobSub reader: DVD sub-pictures from Matroska `S_VOBSUB` and from `.idx` /
 `.sub` pairs. L0 crate (`thiserror` and `miniz_oxide` for zlib). Codec backlog item CB-M.6
-([plan](../../docs/plans/CODEC-BACKLOG-2026-10-27.md)). `cfa4-dvd` only *writes* sub-picture units
+([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CODEC-BACKLOG-2026-10-27.md)). `cfa4-dvd` only *writes* sub-picture units
 (menu buttons); this crate decodes them.
 
 ## Sources and licences

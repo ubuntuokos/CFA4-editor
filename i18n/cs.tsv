@@ -123,6 +123,7 @@
 	Continuous Bezier	Plynulá Bézierova
 	Copy Paste Includes Sequence Markers	Kopírovat a vložit včetně značek sekvence
 	Create Captions from Transcript…	Vytvořit titulky z přepisu…
+	Create Captions from Narration	Vytvořit titulky z komentáře
 	Create Multi-Camera Source Sequence…	Vytvořit zdrojovou vícekamerovou sekvenci…
 	Create Proxies…	Vytvořit proxy…
 	Crossfade	Prolnutí
@@ -839,6 +840,7 @@
 	Pinned Edges	Připnuté okraje
 	Point Text	Bodový text
 	Polygon Sides	Strany mnohoúhelníku
+	Trim Path	Oříznutí křivky
 	Postroll	Dojezd
 	Preroll	Předjezd
 	Responsive Design - Position	Responzivní design - pozice
@@ -1016,6 +1018,8 @@
 	Color Management · {n} item	Správa barev · {n} položka
 	Color Management · {n} items	Správa barev · položky: {n}
 	Media colour space (from file metadata): {detected}	Barevný prostor média (z metadat souboru): {detected}
+	Camera metadata ({source}) suggests: {space}	Metadata kamery ({source}) navrhují: {space}
+	Use suggested colour space	Použít navržený barevný prostor
 	Override media colour space:	Přepsat barevný prostor média:
 	Decode Auro-3D height channels	Dekódovat výškové kanály Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Vypnuto: soubor přehrává vlastní kanály, jako bez dekodéru Auro-3D.
@@ -1265,6 +1269,7 @@
 	Show Event Indicator	Zobrazit ukazatel událostí
 	Show Home	Zobrazit domovskou obrazovku
 	Show Mask Tracker Preview	Zobrazit náhled sledování masky
+	Desktop notifications for long work and decisions	Oznámení na ploše o dlouhých úlohách a rozhodnutích
 	Show Open Dialog	Zobrazit dialog Otevřít
 	Show Project Load Error Dialog	Zobrazit dialog chyby načtení projektu
 	Show Rich Tool Tips	Zobrazovat rozšířené popisky
@@ -4350,6 +4355,8 @@ export.summary	Low	nízká
 	No preview	Bez náhledu
 	Placing…	Umísťování…
 	Placed {n} pages on the timeline.	Na časovou osu umístěno stránek: {n}.
+	Select Entire Credits	Vybrat celé titulky tvůrců
+	Showing the credits selected on the timeline.	Zobrazují se titulky tvůrců vybrané na časové ose.
 	Credits Page Picture	Obrázek stránky titulků tvůrců
 	Preview Credits	Náhled titulků tvůrců
 	Credits Styles	Styly titulků tvůrců
@@ -5298,6 +5305,8 @@ export.summary	Low	nízká
 	Chapter menu	Menu kapitol
 	DVD subtitles	Titulky DVD
 	Subtitle language (en)	Jazyk titulků (en)
+	Blu-ray subtitles	Titulky Blu-ray
+	Subtitle language (eng)	Jazyk titulků (eng)
 	System	Systém
 	Locations	Umístění
 	External Programs	Externí programy
@@ -6434,82 +6443,81 @@ export.summary	Low	nízká
 	Spectrogram	Spektrogram
 	No audio to show	Žádný zvuk k zobrazení
 	Sequence mix	Mix sekvence
-	Create project	Create project
+	Create project	Vytvořit projekt
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Schválit projekt
+	Cancel execution	Zrušit provádění
+	Kill Switch	Nouzové zastavení
+	No creative project yet.	Zatím žádný kreativní projekt.
+	Project id	ID projektu
+	Project id and title are required.	ID a název projektu jsou povinné.
+	Waiting for approval	Čeká na schválení
+	Waiting for approval: {ids}	Čeká na schválení: {ids}
+	Active step: {id}	Aktivní krok: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · běhové prostředí {runtime}
+	Manual	Ruční
+	Hybrid	Hybridní
+	Proposal	Návrh
+	No canvas yet.	Zatím žádné plátno.
+	New payload	Nový obsah
+	Preview impact	Zobrazit náhled dopadu
+	Apply to selected object	Použít na vybraný objekt
+	Restore version	Obnovit verzi
+	Impact preview	Náhled dopadu
+	Impact: {n} objects	Dopad: {n} objektů
+	{n} canvas objects	Objekty na plátně: {n}
+	No skills yet.	Zatím žádné dovednosti.
+	Skill id	ID dovednosti
+	Skill name	Název dovednosti
+	Import skill	Importovat dovednost
+	Review selected	Zkontrolovat vybrané
+	Make available	Zpřístupnit
+	Skill id and name are required.	ID a název dovednosti jsou povinné.
+	{n} skill versions, {blocked} blocked	Verze dovedností: {n}, blokované: {blocked}
+	Model recommendation	Doporučení modelu
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 nedistribuuje modely. Každé stahování spouštíte sami. Jen vy rozhodujete, zda přijmete licenci modelu. Ruční střih funguje i bez modelu.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkce: {function}. Hardware: {hardware}. Zdroj: {source}. Licence: {license}.
+	Create Creative Project	Vytvořit kreativní projekt
+	List Creative Projects	Vypsat kreativní projekty
+	Load Creative Project	Načíst kreativní projekt
+	Creative Project State	Stav kreativního projektu
+	Change Creative Project State	Změnit stav kreativního projektu
+	Approve Creative Project	Schválit kreativní projekt
+	Creative Project Snapshot	Snímek kreativního projektu
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Stav kreativního pracovního postupu
+	Start Creative Execution	Spustit kreativní provádění
+	Pause Creative Execution	Pozastavit kreativní provádění
+	Resume Creative Execution	Pokračovat v kreativním provádění
+	Cancel Creative Execution	Zrušit kreativní provádění
+	Start Creative Step	Zahájit kreativní krok
+	Complete Creative Step	Dokončit kreativní krok
+	Creative Kill Switch	Kreativní nouzové zastavení
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Vypsat kreativní návrhy
+	Approve Creative Proposal	Schválit kreativní návrh
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Zkontrolovat kreativní dovednost
+	Make Creative Skill Available	Zpřístupnit kreativní dovednost
+	Run Creative Skill	Spustit kreativní dovednost
+	List Creative Skills	Vypsat kreativní dovednosti
+	Creative Canvas State	Stav kreativního plátna
+	Insert Canvas Object	Vložit objekt na plátno
+	Link Canvas Objects	Propojit objekty na plátně
+	Preview Canvas Impact	Zobrazit náhled dopadu na plátno
+	Apply Canvas Change	Použít změnu plátna
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Vrátit změnu plátna
+	Restore Canvas Version	Obnovit verzi plátna
+	Recommend Creative Model	Doporučit kreativní model
 	AI	Umělá inteligence
 	Kind	Druh
 	Object	Objekt
 	Pause	Pozastavit
 	Resume	Pokračovat
+	This job cannot be paused.	Tuto úlohu nelze pozastavit.
 	Skill	Dovednost
 	Step	Krok
 	Apply this edit plan?	Použít tento plán střihu?
@@ -6640,6 +6648,30 @@ export.summary	Low	nízká
 	The driver catalog could not be read.	Katalog ovladačů se nepodařilo přečíst.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 a obsahuje platnou MainSoundConfiguration (RDD 52, oddíl 8.6, ST 429-16)
 	Cloner…	Klonovač…
+	Aligned	Zarovnáno
+	Clear All Strokes	Vymazat všechny tahy
+	Clone source: {x}, {y}	Zdroj klonování: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Kliknutím s Ctrl do obrazu nastavíte zdroj klonování.
+	Delete Stroke	Smazat tah
+	Erase	Mazání
+	Flow	Tok
+	Hardness	Tvrdost
+	Mirror source	Zrcadlit zdroj
+	No clone source: Ctrl+click on the picture.	Chybí zdroj klonování: klikněte do obrazu s Ctrl.
+	Opacity follows pressure	Krytí podle přítlaku
+	Paint on monitor	Malovat na monitoru
+	Paint this frame only	Malovat jen na tomto snímku
+	Sample earlier strokes	Vzorkovat i dřívější tahy
+	Show source under the pointer	Zobrazit zdroj pod ukazatelem
+	Size follows pressure	Velikost podle přítlaku
+	Source frame offset	Posun zdrojového snímku
+	Source rotation	Otočení zdroje
+	Source scale	Měřítko zdroje
+	Spacing	Rozestup
+	Stroke {n}: {tool}	Tah {n}: {tool}
+	Strokes	Tahy
+	The source is outside the picture: nothing is painted here.	Zdroj leží mimo obraz: zde se nic nenamaluje.
+	Tool	Nástroj
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	PŘEPIS
 	GENERATING	GENEROVÁNÍ
@@ -6661,6 +6693,7 @@ export.summary	Low	nízká
 	{count} variants made	Vytvořeno variant: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vyplňte alespoň jeden řádek: háček, výzvu k akci, vypravěče, jazyk nebo poměr stran
 	Quick Clip Variants	Varianty rychlého klipu
+	UI Font Size	Velikost písma rozhraní
 	Not recommended on this machine.	Na tomto počítači se nedoporučuje.
 	Preparation needed.	Je nutná příprava.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je zaveden, ale kopírování mezi kartami není ověřeno: spusťte test kopírování z návodu.
@@ -6691,13 +6724,18 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+	unknown	neznámé
+	Free memory {free}, reserved {reserved}	Volná paměť {free}, rezervováno {reserved}
+	Processors reserved {reserved} of {budget}	Rezervované procesory {reserved} z {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: volná VRAM {free}, rezervováno {reserved}
+	Waiting for your decision	Čeká na vaše rozhodnutí
+	External request: {who}	Externí požadavek: {who}
 	Insert the selected words at the playhead	Vložit vybraná slova na pozici přehrávací hlavy
 	Overwrite with the selected words at the playhead	Přepsat vybranými slovy na pozici přehrávací hlavy
 	Show Source Transcript (Shift+Z)	Zobrazit přepis zdroje (Shift+Z)
 	A subclip is inserted whole. Open its master clip to pick words.	Podklip se vkládá celý. Chcete-li vybírat slova, otevřete hlavní klip.
 	Transcribe clip	Přepsat klip
 	Open a clip in the Source monitor to see its transcript.	Otevřete klip ve zdrojovém monitoru, abyste viděli jeho přepis.
-	UI Font Size	Velikost písma rozhraní
 	Copy Keyframes	Kopírovat klíčové snímky
 	Paste Keyframes	Vložit klíčové snímky
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importováno: {imported}, přeskočeno: {skipped} (už existují), odmítnuto: {failed}
@@ -6713,3 +6751,376 @@ export.summary	Low	nízká
 	Track plane forward and apply	Sledovat rovinu vpřed a použít
 	Tracking {done}/{total}	Sledování {done}/{total}
 	Plane applied	Rovina použita
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zjištěno jádrem
+	Kernel driver	Ovladač jádra
+	Reported by the hardware, not measured.	Hlásí hardware, neměřeno.
+	External source: {summary}	Externí zdroj: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
+	{provider}, revision {revision}	{provider}, revize {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Slovo po slově
+	Pop	Vyskočení
+	No reveal	Bez odhalení
+	Yellow badge	Žlutý štítek
+	White bubble	Bílá bublina
+	Outlined text	Obrysový text
+	In the center	Uprostřed
+	Near the top	U horního okraje
+	Near the bottom	U dolního okraje
+	Reveals and Stickers	Odhalení a nálepky
+	Start on the beat	Začít do rytmu
+	Reveal Texts	Odhalit texty
+	Sticker text, e.g. NEW!	Text nálepky, např. NOVÉ!
+	Add Sticker	Přidat nálepku
+	{count} texts revealed	Odhaleno textů: {count}
+	Quick Clip Reveal	Odhalení rychlého klipu
+	Quick Clip Sticker	Nálepka rychlého klipu
+	Render previews automatically when idle	Automaticky renderovat náhledy při nečinnosti
+	Idle time before automatic rendering	Doba nečinnosti před automatickým renderováním
+	Disk limit for automatic previews	Limit disku pro automatické náhledy
+	live data	živá data
+	Data Source…	Zdroj dat…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Vyplnit vlastnosti vybrané grafické položky ze souboru CSV nebo JSON
+	Data row	Řádek dat
+	Data files (*.csv *.json)	Datové soubory (*.csv *.json)
+	Data Source	Zdroj dat
+	A change of the file also changes the picture on air	Změna souboru změní i obraz ve vysílání
+	Data file	Datový soubor
+	Only a graphic made from a template can take data.	Data může přijímat jen grafika vytvořená ze šablony.
+	Bind Graphic Data	Připojit data ke grafice
+	Read Graphic Data	Načíst data grafiky
+	Review Notes	Poznámky ke kontrole
+	Add Review Note	Přidat poznámku ke kontrole
+	List Review Notes	Vypsat poznámky ke kontrole
+	Remove Review Note	Odebrat poznámku ke kontrole
+	Write a note for this range…	Napište poznámku k tomuto rozsahu…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
+	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
+	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)
+	A file name cannot be used. Rename the file and try again.	Název souboru nelze použít. Přejmenujte soubor a zkuste to znovu.
+	A file or folder was not accepted. See the details.	Soubor nebo složka nebyly přijaty. Viz podrobnosti.
+	A limit was exceeded or something required is missing. See the details.	Byl překročen limit nebo chybí něco potřebného. Viz podrobnosti.
+	A source file changed during the run. Nothing was written.	Zdrojový soubor se během běhu změnil. Nic se nezapsalo.
+	Add at least one input file.	Přidejte alespoň jeden vstupní soubor.
+	Audio peaks	Zvukové špičky
+	Black level limit	Limit úrovně černé
+	CFA4's own FFmpeg	Vlastní FFmpeg programu CFA4
+	Canceled	Zrušeno
+	Check Installation	Zkontrolovat instalaci
+	Check the content	Kontrola obsahu
+	Choose a work folder.	Vyberte pracovní složku.
+	Choose an output file name.	Vyberte název výstupního souboru.
+	Contact sheet file name	Soubor kontaktního archu
+	Cut sensitivity	Citlivost střihu
+	Cut tolerance (s)	Tolerance střihu (s)
+	Deep analysis	Další měření
+	Delivery Check	Kontrola před odevzdáním
+	Detect Black Borders	Detekce černých okrajů
+	EDL file name	Soubor EDL
+	Elapsed	Uplynulo
+	Export ProRes	Exportovat jako ProRes
+	FFmpeg license	Licence FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg nebo ffprobe nebyl nalezen.
+	FFmpeg version	Verze FFmpeg
+	Find Scenes	Detekce scén
+	Find beats	Rozpoznávat údery
+	Follow the center of motion	Sledovat pohyb
+	Frame-accurate cut	Střih přesný na snímek
+	Highlight ratio	Poměr nejzajímavějších míst
+	Ink-saving colors	Barvy šetřící inkoust
+	Input files:	Vstupní soubory:
+	Job Monitor	Sledování úloh
+	Keep the edit list	Zachovat střihový seznam
+	Largest file (MB)	Největší velikost (MB)
+	List only	Pouze vypsat
+	Longest duration (s)	Nejdelší doba trvání (s)
+	Longest scene (s)	Nejdelší scéna (s)
+	Loudness range (LU)	Rozsah hlasitosti (LU)
+	Margin (s)	Rezerva (s)
+	Measure only	Pouze měřit
+	Media Operations	Operace s médii
+	Media inspection tool (ffprobe)	Nástroj pro kontrolu médií (ffprobe)
+	Minimum confidence	Minimální jistota
+	Most cuts	Nejvyšší počet střihů
+	Normalize Loudness	Korekce hlasitosti
+	Operation	Operace
+	Operation:	Operace:
+	Output file name:	Název výstupního souboru:
+	Platform	Platforma
+	Probe	Informace o médiu
+	Python version	Verze Pythonu
+	Quarterly review of the skill version	Čtvrtletní kontrola verze mediálních nástrojů
+	Rank by	Seřadit podle
+	Refused	Odmítnuto
+	Round to (pixels)	Zaokrouhlit na (pixely)
+	Run	Spustit
+	Sample rate (Hz)	Vzorkovací frekvence (Hz)
+	Sampled	Vzorkováno
+	Samples	Vzorky
+	Seconds to examine	Sekundy ke zkoumání
+	Segments (START-END, …)	Úseky (ZAČÁTEK-KONEC, …)
+	Sheet width (pixels)	Šířka (px)
+	Shortest piece to keep (s)	Nejkratší zachovaný úsek (s)
+	Shortest scene (s)	Nejkratší scéna (s)
+	Shortest silence (s)	Nejkratší ticho (s)
+	Shots	Záběry
+	Silence threshold (dB)	Práh ticha (dB)
+	Skill folder	Složka mediálních nástrojů
+	Skill scripts	Skripty mediálních nástrojů
+	Skill version	Verze mediálních nástrojů
+	Skip the loudness check	Přeskočit kontrolu hlasitosti
+	Speech	Řeč
+	Speech aware	S ohledem na řeč
+	Target duration (s)	Cílová délka (s)
+	Target loudness (LUFS)	Cílová hlasitost (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Odpověď nástroje nelze přečíst, nebo chybí výstupní soubor.
+	The installation has a problem.	Instalace má problém.
+	The installation is ready.	Instalace je připravena.
+	The list of operations is not available yet.	Seznam operací zatím není k dispozici.
+	The operation did not complete.	Operace nebyla dokončena.
+	The operation failed. The source files are unchanged.	Operace se nezdařila. Zdrojové soubory jsou beze změny.
+	The operation took too long and was stopped.	Operace trvala příliš dlouho a byla zastavena.
+	The operation used too much memory and was stopped.	Operace použila příliš mnoho paměti a byla zastavena.
+	The operation was canceled. No output file was written.	Operace byla zrušena. Nebyl zapsán žádný výstupní soubor.
+	The operation “{op}” has no setting “{key}”.	Operace „{op}“ nemá nastavení „{key}“.
+	The operation “{op}” is not available.	Operace „{op}“ není dostupná.
+	The request could not be read.	Požadavek nelze přečíst.
+	The result did not pass the check. See the details.	Výsledek neprošel kontrolou. Viz podrobnosti.
+	The setting “{key}” of “{op}” has an invalid value.	Nastavení „{key}“ operace „{op}“ má neplatnou hodnotu.
+	Tiles (columns x rows)	Dlaždice (sloupce x řádky)
+	Time map file name	Soubor časové mapy
+	True peak limit (dBTP)	Limit skutečné špičky (dBTP)
+	Variable frame rate guard	Ochrana proměnlivé snímkové frekvence
+	Waiting	Čeká
+	Work folder:	Pracovní složka:
+	“{value}” is not a valid number for “{name}”.	„{value}“ není platné číslo pro „{name}“.
+	Click Lock: hold the button still to drag without holding it	Click Lock: podržte tlačítko bez pohybu a táhněte bez jeho držení
+	Click Lock: click to drop, Esc to cancel	Click Lock: kliknutím pustíte, Esc zruší
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Odkaz na záběr…
+	Shot Reference	Odkaz na záběr
+	Shot UUID (empty removes the reference):	UUID záběru (prázdné pole odkaz odstraní):
+	Touch screen: detected	Dotyková obrazovka: zjištěna
+	Touch screen: not detected	Dotyková obrazovka: nezjištěna
+	Touchpad gestures: detected	Gesta touchpadu: zjištěna
+	Touchpad gestures: not detected	Gesta touchpadu: nezjištěna
+	Analyze the motion of this clip now; click again to stop	Analyzovat pohyb tohoto klipu hned; dalším kliknutím zastavíte
+	Analyzing {done}/{total}	Analyzuji {done}/{total}
+	Analysis stopped	Analýza zastavena
+	Cached analyses: {files} ({size})	Analýzy v mezipaměti: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: sleduje jen posun obrazu. Nejrychlejší, nejméně artefaktů.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: opravuje i náklon a drift přiblížení.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: opravuje otočení kamery jako celku. Vhodné pro většinu záběrů z ruky.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: ohýbá obraz, aby odstranil i chvění z paralaxy. Nejpomalejší; potřebuje dlouhé, sledovatelné záběry.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Vyhovuje
+	Warns	Varuje
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Prohlédněte si, zkopírujte nebo změňte meze tohoto profilu
+	Quality Check Profile	Profil kontroly kvality
+	Mandatory	Povinné
+	Optional	Volitelné
+	Ignore	Ignorovat
+	Forbid	Zakázat
+	Require	Vyžadovat
+	Warn	Varování
+	Name (id)	Název (id)
+	Human review	Lidská kontrola
+	Containers allowed	Povolené kontejnery
+	Video codecs	Videokodeky
+	Bit depth	Bitová hloubka
+	Chroma subsampling	Podvzorkování barev (chroma)
+	Alpha channel	Alfa kanál
+	Audio codecs	Zvukové kodeky
+	True peak at most (dBTP)	Skutečná špička nejvýše (dBTP)
+	Programme loudness (LUFS)	Hlasitost programu (LUFS)
+	A file with decode errors always fails.	Soubor s chybami dekódování vždy propadne.
+	Frame count may differ by	Počet snímků se smí lišit nejvýše o
+	Duration may differ by (ms)	Délka se smí lišit nejvýše o (ms)
+	Audio and picture end apart by (ms)	Konec zvuku a obrazu se smí lišit nejvýše o (ms)
+	Streams the plan does not expect	Streamy, které plán neočekává
+	Discard Changes	Zahodit změny
+	Saved.	Uloženo.
+	Web delivery	Webové publikování
+	Broadcast (EBU R 128)	Vysílání (EBU R 128)
+	Archive: FFV1 in Matroska	Archiv: FFV1 v Matroska
+	Archive: ProRes in QuickTime	Archiv: ProRes v QuickTime
+	Mezzanine	Mezistupeň (mezzanine)
+	Blank (basic checks only)	Prázdný (jen základní kontroly)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Soubory pro streamování a stahování: hlasitost, špičky, obraz a čisté dekódování.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Předání pro vysílání podle EBU R 128: -23 LUFS, skutečná špička, délka přesná na snímek.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Bezeztrátový archiv: FFV1 v Matroska, alespoň 10 bitů, PCM zvuk alespoň 24 bitů.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archiv nebo master: ProRes 422 HQ nebo 4444 v QuickTime, PCM zvuk.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Pracovní kopie mezi kroky: ProRes nebo DNxHR, PCM zvuk, lidská kontrola není povinná.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Jen otevře, dekóduje a spočítá snímky: výchozí bod pro vlastní meze.
+	from	od
+	to	do
+	Built-in	Vestavěné
+	Requirement	Požadavek
+	Passes from	Vyhovuje od
+	Passes to	Vyhovuje do
+	Warns outside	Varuje mimo
+	Container and video	Kontejner a video
+	Checks	Kontroly
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Toto je vestavěný profil. Dejte mu vlastní název a uložte ho: kopii můžete libovolně upravit.
+	Your own profile. Saving it raises its version.	Vlastní profil. Uložením se zvýší jeho verze.
+	Save as My Profile	Uložit jako můj profil
+	Needed	Povinné vyplnit
+	Not a valid value	Neplatná hodnota
+	Needed when a warning band is set	Povinné, je-li zadáno pásmo varování
+	Needed when a warning list is set	Povinné, je-li zadán seznam varování
+	Some values are not valid; they are marked next to the field.	Některé hodnoty nejsou platné; jsou označeny u pole.
+	Unknown	Neznámé
+	LUT Information	Informace o LUT
+	Input Color Space	Vstupní barevný prostor
+	Output Color Space	Výstupní barevný prostor
+	LUT Type	Typ LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT očekává {lut}, ale signál klipu je {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dvojitý převod z logu: klip je již dekódován z {space}.
+	Halation	Halace
+	Dither 8-bit output	Rozptylování 8bitového výstupu
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Omezuje pruhování v plynulých přechodech; na 10bitový a HDR výstup nemá vliv
+	Monitor Assist	Pomůcky monitoru
+	Monitoring LUT	Náhledová LUT
+	False Color	Falešné barvy
+	Zebra Stripes	Zebra pruhy
+	Gamut and Clipping Warning	Upozornění na gamut a ořez
+	Assist Levels…	Úrovně pomůcek…
+	SDR levels (IRE)	Úrovně SDR (IRE)
+	HDR levels (cd/m²)	Úrovně HDR (cd/m²)
+	False color level {n}	Úroveň falešných barev {n}
+	Zebra low	Dolní zebra
+	Zebra high	Horní zebra
+	The levels must ascend.	Úrovně musí být vzestupné.
+	The monitoring LUT is no longer in the project.	Náhledová LUT už v projektu není.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrovaná kompozice Interop má titulky nešifrované, protože titulky Interop nelze šifrovat (ISDCF Doc 14)
+	Note on Picture	Poznámka do obrazu
+	Click or drag on the Program monitor	Klikněte nebo táhněte v programovém monitoru
+	Write a note for this spot…	Napište poznámku k tomuto místu…
+	Save Grade as LUT…	Uložit korekci jako LUT…
+	Identity HaldCLUT…	Neutrální HaldCLUT…
+	Import CDL…	Importovat CDL…
+	Export CDL…	Exportovat CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Uloží barevné efekty klipu jako LUT .cube nebo .clf
+	LUT size	Velikost LUT
+	not a per-pixel color effect	není to barevný efekt po pixelech
+	masked effect	maskovaný efekt
+	keyframed: current frame value used	klíčované: použita hodnota aktuálního snímku
+	HSL Denoise	HSL redukce šumu
+	HSL Blur	HSL rozostření
+	HSL Show Mask	HSL zobrazení masky
+	{path}: grade saved as LUT	{path}: korekce uložena jako LUT
+	Not in the LUT: {effect} ({reason})	Není v LUT: {effect} ({reason})
+	ASC CDL correction	Korekce ASC CDL
+	LUT Library	Knihovna LUT
+	User LUT folder	Složka uživatelských LUT
+	Validate…	Ověřit…
+	3D Asset Check	Kontrola 3D prvku
+	Skeleton:	Kostra:
+	Check results:	Výsledky kontroly:
+	Save Report…	Uložit zprávu…
+	Not verifiable	Nelze ověřit
+	Check error	Chyba kontroly
+	The report was saved.	Zpráva byla uložena.
+	Bank {bank} of {banks}	Banka {bank} z {banks}
+	This codec cannot go into the chosen container.	Tento kodek nelze vložit do zvoleného kontejneru.
+	This container is not supported for copying.	Tento kontejner není pro kopírování podporován.
+	This cut point cannot be copied without re-encoding.	Tento střihový bod nelze zkopírovat bez překódování.
+	The settings do not match the source.	Nastavení neodpovídá zdroji.
+	The source has invalid timestamps.	Zdroj má neplatné časové značky.
+	This stream format cannot be copied unchanged.	Tento formát proudu nelze zkopírovat beze změny.
+	A bit-exact copy would need a change to the stream data.	Bitově přesná kopie by vyžadovala změnu dat proudu.
+	This change is not allowed in this copy mode.	Tato změna není v tomto režimu kopírování povolena.
+	The bit-exact copy failed its check.	Bitově přesná kopie neprošla kontrolou.
+	The compatible copy failed its check.	Kompatibilní kopie neprošla kontrolou.
+	The source file changed during the copy.	Zdrojový soubor se během kopírování změnil.
+	Reading or writing the file failed.	Čtení nebo zápis souboru se nezdařil.
+	Copy cancelled.	Kopírování zrušeno.
+	The output file could not be written safely.	Výstupní soubor se nepodařilo bezpečně zapsat.
+	HFR Timecode	HFR časový kód
+	HFR Timecode…	HFR časový kód…
+	Frame count:	Počet snímků:
+	Codeword:	Kódové slovo:
+	TLX Inspector	Inspektor TLX
+	TLX Inspector…	Inspektor TLX…
+	Inspect	Zkontrolovat
+	Items:	Položky:
+	Profiles:	Profily:
+	MCA / MGA Labels	MCA / MGA Štítky
+	MCA / MGA Labels…	MCA / MGA Štítky…
+	Labels:	Štítky:
+	ST 2046-1 Safe Areas	ST 2046-1 Bezpečné oblasti
+	Safe Area Preset:	Předvolba bezpečné oblasti:
+	3-D Camera	3D kamera
+	Field of View	Zorné pole
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D kamera: sleduje skutečnou 3D dráhu kamery, takže záběry s hloubkou a pohybující se kamerou zůstanou přirozené. Vyžaduje kameru, která se opravdu pohybuje; jinak použije Subspace Warp.
+	List Cameras	Vypsat kamery
+	Get Camera	Získat kameru
+	Set Camera	Nastavit kameru
+	Delete Camera	Smazat kameru
+	Stopped with the engine	Zastaveno spolu s jádrem
+	No finished tasks yet.	Zatím žádné dokončené úlohy.
+	{n} unreadable records left out	Vynechané nečitelné záznamy: {n}
+	Low priority	Nízká priorita
+	High priority	Vysoká priorita
+	Move earlier in the queue	Posunout ve frontě dopředu
+	Move later in the queue	Posunout ve frontě dozadu
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Pro vyzkoušení tu kreslete perem.
+	Copy the report	Zkopírovat zprávu
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ruční nastavení. CFA4 žádný z těchto příkazů nespouští.
+	Install preview (not run)	Náhled instalace (nespuštěno)
+	Undo preview (not run)	Náhled odinstalace (nespuštěno)
+	Humanoid profile	Humanoidní profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Technická kontrola animace, nikoli lékařské ani biomechanické posouzení.
+	Facing:	Směr dopředu:
+	Left/right length difference (%):	Rozdíl délek vlevo/vpravo (%):
+	Ignored bend (degrees):	Přehlížené ohnutí (stupně):
+	Bone roles:	Role kostí:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Chráněné poměry stran
+	Paint	Malování
+	Add Paint Stroke	Přidat tah štětcem
+	Remove Paint Stroke	Odebrat tah štětcem
+	Change Paint Stroke	Změnit tah štětcem
+	Clear Paint Strokes	Vymazat tahy štětcem
+	List Paint Strokes	Vypsat tahy štětcem
+	Camera controls…	Ovládání kamery…
+	Camera controls	Ovládání kamery
+	Reset to Defaults	Obnovit výchozí hodnoty
+	Restore when the camera is reconnected	Obnovit po opětovném připojení kamery
+	This camera has no controls.	Tato kamera nemá žádné ovládací prvky.
+	No camera found.	Nenalezena žádná kamera.
+	Remove the camera profile {name}?	Odebrat profil kamery {name}?
+	Some values were not applied:	Některé hodnoty nebyly použity:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery a záznamové karty hlášené systémem a připojené paměťové karty z kamer. CFA4 zde nic nenahrává.
+	Build Explainer Video	Vytvořit vysvětlující video
+	Update Explainer Video	Aktualizovat vysvětlující video
+	Explainer Build	Vytvoření vysvětlujícího videa
+	Explainer Update	Aktualizace vysvětlujícího videa
+	Explainer Script	Scénář vysvětlujícího videa
+	Update	Aktualizovat
+	Build	Vytvořit
+	Explainer video scenes: {count}	Scény vysvětlujícího videa: {count}
+	Caption styles	Styly titulků
+	Line spacing	Řádkování
+	Margin	Okraj
+	Outline	Obrys
+	Database setup	Nastavení databáze
+	Don't ask again	Příště se neptat
+	Install and set up	Nainstalovat a nastavit
+	Not now	Teď ne
+	Set up	Nastavit
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Fronta úloh a funkce AI potřebují databázi PostgreSQL, která na tomto počítači není nainstalována. Střih, přehrávání a ukládání fungují i bez ní.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Fronta úloh a funkce AI potřebují databázový cluster CFA4, který pro vás ještě není nastaven. Střih, přehrávání a ukládání fungují i bez něj.
+	These commands run as administrator, only after you approve this plan and enter your password:	Tyto příkazy se spustí jako správce, až poté, co tento plán schválíte a zadáte heslo:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Je nainstalován PostgreSQL starší než 18. CFA4 jej nemění ani neaktualizuje, proto fronta úloh a funkce AI zůstávají vypnuté. Střih tím není dotčen.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Tuto stopu titulků změnil někdo jiný poté, co jste ji načetli. Vaše změna nebyla použita.
+	Camera control is not available in this package.	Ovládání kamery není v tomto balíčku dostupné.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
+	Audio Input	Zvukový vstup
+	Audio Output	Zvukový výstup

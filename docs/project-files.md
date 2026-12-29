@@ -59,6 +59,7 @@ writing them is `crates/format` (`cfa4-format`); the engine's `file.*` commands 
 | 17 | Object Mask | tracked objects (`project.objects`: object tracks per media item, media time); no-op step |
 | 18 | CFA4-VIDEO-EXTERNAL-SOURCES-001 F1 | external-source records (`project.external`: where imported data came from, per project item; `ExternalRecord` in `cfa4-project`, repaired on load); no-op step. Rows 14–17 were added later (plan V-14); rows from v19 to v21 are still missing |
 | 22 | CFA4-THREEJS-PLAN-001 G2 | scene core on `project.scene3d`: cameras, lights, nodes, Tick keyframes, viewport, stable UUIDs next to existing `u64` asset ids. v19 assets without a UUID receive a stable one on load. Older builds refuse v22 rather than dropping the new fields |
+| 25 | CFA4-AGENTIC-INTELLIGENCE-001 E1 | stable project identity (`project.project_uuid`, see [ADR 0024](adr/ADR-0024-project-identity.md)): new projects get it at creation, older files at their first save; Save As to another file, Save a Copy and exported projects get a new one; templates have none; no-op step |
 
 **Schema owner (owner decision, István, 2026-12-23):** the `.fcproj` schema (`crates/format`, `crates/project`) is owned by the CFA4-editor merge host. Every schema bump is coordinated through a `Gazda: …` issue, and a version number is assigned only after the earlier schema PRs have merged, so migrations never collide (the next free version, with the host's approval).
 

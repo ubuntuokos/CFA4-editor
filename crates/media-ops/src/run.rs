@@ -25,7 +25,7 @@ use sha2::{Digest as _, Sha256};
 
 use crate::Reject;
 use crate::outcome::{self, Exit, Kind, Outcome};
-use crate::plan::Plan;
+use crate::plan::{Commit, Plan};
 use crate::runtime::{PINNED_COMMIT, PINNED_VERSION, Runtime};
 
 const POLL: Duration = Duration::from_millis(50);
@@ -66,6 +66,10 @@ pub struct Provenance {
     pub skill_commit: &'static str,
     pub ffmpeg: String,
     pub ffprobe: String,
+    /// The `ffmpeg` the child's `PATH` starts with (plan AC-14: a CFA4 prefix, never the system's).
+    pub ffmpeg_path: String,
+    /// The stable codes of every `doctor` check that did not pass when the run started (AC-14).
+    pub doctor_warnings: Vec<String>,
     pub params_sha256: String,
     pub inputs: Vec<FileRecord>,
     pub outputs: Vec<FileRecord>,
@@ -170,7 +174,13 @@ pub fn default_memory_limit() -> Option<u64> {
         .and_then(|v| v.split_whitespace().next()?.parse::<u64>().ok())?
         .saturating_mul(1024);
     let cgroup = fs::read_to_string("/sys/fs/cgroup/memory.max").ok().and_then(|v| v.trim().parse::<u64>().ok());
-    Some(cgroup.map_or(total, |c| c.min(total)).saturating_mul(MEMORY_FRACTION_PERCENT) / 100)
+    Some(memory_limit_for(total, cgroup))
+}
+
+/// The budget for a machine with `total` bytes of RAM and an optional cgroup limit (plan AC-11 b):
+/// [`MEMORY_FRACTION_PERCENT`] of the smaller of the two (16 GB gives 12 GB, 32 GB gives 24 GB).
+pub fn memory_limit_for(total: u64, cgroup: Option<u64>) -> u64 {
+    cgroup.map_or(total, |c| c.min(total)).saturating_mul(MEMORY_FRACTION_PERCENT) / 100
 }
 
 /// Pin the child to at most [`DEFAULT_CPUS`] of the CPUs it may use (inherited by FFmpeg).
@@ -246,15 +256,15 @@ fn remove_quietly(path: &Path) {
 }
 
 /// Hard-link every staging file to its final name; on any failure remove what was linked.
-fn commit(plan: &Plan) -> Result<Vec<PathBuf>, String> {
-    for c in &plan.commits {
+fn commit(commits: &[Commit]) -> Result<Vec<PathBuf>, String> {
+    for c in commits {
         let meta = fs::symlink_metadata(&c.staging).map_err(|e| format!("{}: {e}", c.staging.display()))?;
         if !meta.is_file() || meta.len() == 0 {
             return Err(format!("{} was not written (missing or empty)", c.staging.display()));
         }
     }
     let mut linked: Vec<PathBuf> = Vec::new();
-    for c in &plan.commits {
+    for c in commits {
         if let Err(e) = fs::hard_link(&c.staging, &c.final_path) {
             for done in &linked {
                 remove_quietly(done);
@@ -296,6 +306,12 @@ pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Rejec
     if opts.launcher.is_none() && !opts.allow_unconfined {
         return Err(Reject::Limit("no confining launcher (Landlock + seccomp): the adapter does not start unconfined (plan D4)".into()));
     }
+    if rt.ffmpeg_is_system() {
+        return Err(Reject::Limit(format!(
+            "ffmpeg_is_system: {} is a system directory; the adapter starts only with CFA4's own FFmpeg (plan AC-12)",
+            rt.ffmpeg_bin.display()
+        )));
+    }
     let started = Instant::now();
     let before: Vec<Result<Fingerprint, String>> = plan.inputs.iter().map(|p| fingerprint(p).map_err(|e| format!("{}: {e}", p.display()))).collect();
     let mut provenance = Provenance {
@@ -304,6 +320,8 @@ pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Rejec
         skill_commit: PINNED_COMMIT,
         ffmpeg: tool_version(&rt.ffmpeg_bin.join("ffmpeg")),
         ffprobe: tool_version(&rt.ffmpeg_bin.join("ffprobe")),
+        ffmpeg_path: rt.ffmpeg_bin.join("ffmpeg").display().to_string(),
+        doctor_warnings: crate::runtime::doctor(rt).checks.iter().filter_map(|c| c.code.map(str::to_string)).collect(),
         params_sha256: sha256_hex(plan.args.join("\0").as_bytes()),
         inputs: plan.inputs.iter().map(|p| record(p)).collect(),
         outputs: Vec::new(),
@@ -377,29 +395,44 @@ pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Rejec
     }
 
     let mut committed = Vec::new();
+    // The provenance sidecar is part of the same commit step (plan AC-14, D-5): it is written under a hidden
+    // name first and linked together with the outputs; if it cannot be written or linked, nothing is committed.
+    let mut sidecar_staging: Option<PathBuf> = None;
     if result.completed {
-        match commit(plan) {
-            Ok(done) => {
-                provenance.outputs = done.iter().map(|p| record(p)).collect();
-                committed = done.iter().map(|p| p.display().to_string()).collect();
+        let mut all: Vec<Commit> = plan.commits.clone();
+        provenance.outputs = plan.commits.iter().map(|c| FileRecord { path: c.final_path.display().to_string(), ..record(&c.staging) }).collect();
+        provenance.duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+        if let Some(first) = plan.commits.first() {
+            let staging = PathBuf::from(format!("{}.provenance-staging", first.staging.display()));
+            let final_path = PathBuf::from(format!("{}.provenance.json", first.final_path.display()));
+            match serde_json::to_vec_pretty(&provenance)
+                .map_err(|e| e.to_string())
+                .and_then(|json| fs::write(&staging, json).map_err(|e| format!("{}: {e}", staging.display())))
+            {
+                Ok(()) => {
+                    all.push(Commit { staging: staging.clone(), final_path });
+                    sidecar_staging = Some(staging);
+                }
+                Err(e) => result = bad(Kind::Failed, format!("the provenance file cannot be written: {e}")),
             }
-            Err(e) => result = bad(Kind::MalformedOutput, e),
+        }
+        if result.completed {
+            match commit(&all) {
+                // `committed` lists the outputs; the sidecar sits next to the first one
+                Ok(done) => committed = done.iter().take(plan.commits.len()).map(|p| p.display().to_string()).collect(),
+                // a sidecar that cannot be linked (one already exists) is a failed run, like one that cannot be written
+                Err(e) if e.contains(".provenance.json") => result = bad(Kind::Failed, format!("the provenance file cannot be committed: {e}")),
+                Err(e) => result = bad(Kind::MalformedOutput, e),
+            }
+        }
+        if !result.completed {
+            provenance.outputs = Vec::new();
         }
     }
     cleanup(plan);
-    let report = finish(result, committed, provenance, tail);
-    // the provenance record next to the first output (a new file; never replaces one)
-    if report.outcome.completed
-        && let Some(first) = report.committed.first()
-    {
-        let sidecar = PathBuf::from(format!("{first}.provenance.json"));
-        if let Ok(json) = serde_json::to_vec_pretty(&report.provenance) {
-            let tmp = sidecar.with_extension("tmp-provenance");
-            if fs::write(&tmp, json).is_ok() {
-                let _ = fs::hard_link(&tmp, &sidecar);
-            }
-            remove_quietly(&tmp);
-        }
+    if let Some(staging) = &sidecar_staging {
+        remove_quietly(staging);
     }
+    let report = finish(result, committed, provenance, tail);
     Ok(report)
 }

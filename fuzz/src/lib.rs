@@ -299,6 +299,28 @@ pub fn cfb(data: &[u8]) {
     }
 }
 
+pub fn psd(data: &[u8]) {
+    if data.starts_with(b"8BPS") {
+        layered(data);
+    }
+}
+
+pub fn ora(data: &[u8]) {
+    if data.starts_with(b"PK") {
+        layered(data);
+    }
+}
+
+/// CFA4-IMAGE-INTELLIGENCE-001 K1: the layer tree, the first layers and the merged picture.
+fn layered(data: &[u8]) {
+    if let Ok(mut doc) = cfa4_media::layered::Document::open(data) {
+        for i in 0..4 {
+            let _ = doc.layer(i);
+        }
+        let _ = doc.merged();
+    }
+}
+
 pub fn heif(data: &[u8]) {
     let _ = cfa4_heif::parse(data);
 }
@@ -440,6 +462,10 @@ pub fn tsnc(data: &[u8]) {
         }
         for l in &b.latents {
             assert_eq!(l.mip_range(l.mip_count.saturating_sub(1)).map(|r| r.end), Some(l.data.len()));
+        }
+        // P6-1: the CPU decoder accepts or refuses, and never panics on what parses.
+        if let Ok(d) = b.decoder() {
+            let _ = d.decode(&[[0.5; 3]; 4]);
         }
     }
 }
@@ -1085,6 +1111,30 @@ pub fn cfx(data: &[u8]) {
     }
 }
 
+/// Property expressions (CFA4-VFX-001 VFX-4): the bytes as expression text, syntax-checked and, when it
+/// passes, evaluated at two times with a host that has no properties. The work budgets of `cfa4-expr`
+/// must end every input with a value or an error, never a panic or a hang.
+pub fn expr(data: &[u8]) {
+    use cfa4_expr::{Evaluation, NoHost, Value, check_syntax, evaluate};
+    let text = String::from_utf8_lossy(data);
+    if check_syntax(&text).is_err() {
+        return;
+    }
+    for t in [0.0, 1.25] {
+        let e = Evaluation {
+            text: &text,
+            time: cfa4_time::Tick::from_seconds_f64(t),
+            value: Value::Vec(vec![1.0, 2.0]),
+            property: "layer/position",
+            property_uid: 1,
+            layer_index: 1,
+            frame_duration: 0.04,
+            host: &NoHost,
+        };
+        let _ = evaluate(&e);
+    }
+}
+
 pub fn hca(data: &[u8]) {
     let _ = cfa4_hca::decode_file(data, None);
     let _ = cfa4_hca::decode_file(data, Some(cfa4_hca::Key { key: 0xCF22_2F1F_E074_8978, subkey: 0x3B8E }));
@@ -1369,6 +1419,8 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("speex", "cfa4-speex", speex),
     ("cfb", "cfa4-cfb", cfb),
     ("heif", "cfa4-heif", heif),
+    ("psd", "cfa4-media", psd),
+    ("ora", "cfa4-media", ora),
     ("dcp", "cfa4-dcp", dcp),
     ("iab", "cfa4-iab", iab),
     ("dv", "cfa4-dv", dv),
@@ -1432,6 +1484,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("shorten", "cfa4-shorten", shorten),
     ("adx", "cfa4-adx", adx),
     ("cfx", "cfa4-cfx", cfx),
+    ("expr", "cfa4-expr", expr),
     ("acm", "cfa4-acm", acm),
     ("roq", "cfa4-roq", roq),
     ("mve", "cfa4-mve", mve),

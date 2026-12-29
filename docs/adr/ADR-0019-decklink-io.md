@@ -1,7 +1,7 @@
 # ADR 0019 – DeckLink I/O (külön folyamat, C++-réteg, licenckivétel)
 
 **Dátum:** 2026-12-07 · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`, 2026-12-07; a döntések D1–D13 jóváhagyottak 2026-11-14-től, ez az ADR csak írásba foglalja őket) ·
-**Terv:** [CFA4-DECKLINK-001 FINAL 1.0](../plans/CFA4-DECKLINK-001-FINAL-1.0.md) F0.4 ·
+**Terv:** [CFA4-DECKLINK-001 FINAL 1.0](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DECKLINK-001-FINAL-1.0.md) F0.4 ·
 **Érintett rész:** új `crates/capture`, `crates/anc`, `crates/ingest`, `crates/io`, `crates/decklink`, `apps/cfa4-io-host`, `apps/cfa4-cli` (serve `io.*`), `docs/licensing.md`.
 
 **Számozás:** a terv ezt ADR-0012-ként említi; az a szám a vezérlőfelület ADR-jéé ([ADR-0012-control-surface](ADR-0012-control-surface.md)), ezért ez az ADR a 0019-es számot kapta. A tartalom a terv F0.4 sorával azonos.

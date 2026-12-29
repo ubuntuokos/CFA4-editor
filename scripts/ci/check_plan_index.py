@@ -43,7 +43,9 @@ EXCEPTIONS = Path("docs/coordination-exceptions.md")
 EXCEPTIONS_HEADING = "## Kivételek"
 CHECK_NAMES = {"cfa4-plan-index", "cargo-check"}
 TIMEZONE = ZoneInfo("Europe/Budapest")
-STATES = {"fut", "vár", "lezárt", "összevonandó", "nincs megadva"}
+# "kanonikus-plans": the plan lives in CFA4-Plans only (AGENTS.md R1.14d); the plan file may be missing here.
+STATES = {"fut", "vár", "lezárt", "összevonandó", "nincs megadva", "kanonikus-plans"}
+NO_LOCAL_FILE_STATES = {"összevonandó", "kanonikus-plans"}
 ID_FORMAT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 ROW = re.compile(r"^\|\s*`?([^|`]+?)`?\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*$")
 PENDING = re.compile(r"^- \[`([^`]+)`\]\(([^)\s]+)\) → `?([^`\s]+)`?\s*$")
@@ -128,7 +130,7 @@ def check(root: Path, base: Base | None = None) -> list[str]:
             errors.append(f"to be merged: {path} does not exist (remove its line once merged)")
 
     for pid, state in sorted(reg.projects.items()):
-        if state != "összevonandó" and not (plans / f"{pid}.md").is_file():
+        if state not in NO_LOCAL_FILE_STATES and not (plans / f"{pid}.md").is_file():
             errors.append(f"{pid}: plan file {pid}.md is missing (state {state!r})")
 
     for entry in sorted(plans.iterdir()):

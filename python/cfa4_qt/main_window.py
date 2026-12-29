@@ -36,17 +36,21 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, crash, dock_commands, locations, theme
+from . import __version__, crash, dock_commands, locations, studio_host, theme
 from .gesture_hud import GestureLayer
+from .caption_conflict import GUARDED as CAPTION_GUARDED
+from .caption_conflict import resolve as resolve_caption_conflict
 from .commands import Command, CommandRegistry, qt_shortcut
 from .dialogs import ErrorDialog, InterpretFootageDialog, ParamDialog, path_params
 from .dock_gutters import DockGutters
 from .engine import EngineClient, EngineError
+from .external_approval_dialog import open_pending_approval
 from .i18n import LANGUAGES, N_, TR, fmt, tr
 from .i18n import system_language as i18n_system_language
 from .import_report import open_import_report
 from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
+from .notify import WorkNotifier
 from .panels.about import AboutDialog
 from .panels.clip_dialogs import DIALOGS as CLIP_DIALOGS
 from .panels.clip_dialogs import ClipDialog
@@ -57,6 +61,7 @@ from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
 from .panels.recipes import RecipeBrowserPanel
 from .panels.object_view import ObjectViewPanel
+from .panels.review_notes import ReviewNotesPanel
 from .panels.production_board import ProductionBoardPanel
 from .panels.sfx import SfxPanel
 from .panels.spectrogram import SpectrogramPanel
@@ -67,6 +72,7 @@ from .panels.export import ExportDialog
 from .panels.export_dialogs import EXPORT_DIALOGS, ExportSettingsDialog
 from .panels.fx_editor import FxEditor, target_key
 from .panels.home import HomePage
+from .design import scale
 from .panels.info import InfoPanel, MarkersPanel, MetadataPanel, NotesPanel
 from .panels.dcp_validation import DcpValidationDialog
 from .panels.kdm_dialog import KdmDialog
@@ -100,6 +106,7 @@ from .panels.tasks import TaskManagerPanel
 from .panels.recovery import RecoveryDialog, recovery_lines
 from .panels.reference import ReferenceMonitor
 from .panels.remix import RemixPropertiesDialog
+from .panels.explainer import ExplainerDialog
 from .panels.scopes import ScopesPanel
 from .panels.sequence_profiles import SequenceProfiles
 from .panels.sequence_settings import Draft as SeqDraft
@@ -180,7 +187,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 28  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library
+LAYOUT_VERSION = 29  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -213,6 +220,7 @@ DOCK_PLAN = (
     ("Spectrogram", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Production Board", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Object View", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Review Notes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Creative Projects", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Intelligent Canvas", Qt.DockWidgetArea.LeftDockWidgetArea),
@@ -318,6 +326,30 @@ def profile_check_lines(result: Any) -> list[str]:
     return lines
 
 
+BAKE_SKIPPED = {
+    "not_color": N_("not a per-pixel color effect"),
+    "mask": N_("masked effect"),
+    "keyframes": N_("keyframed: current frame value used"),
+    "vignette": N_("Vignette"),
+    "sharpen": N_("Sharpen"),
+    "hsl_denoise": N_("HSL Denoise"),
+    "hsl_blur": N_("HSL Blur"),
+    "hsl_show_mask": N_("HSL Show Mask"),
+}
+
+
+def bake_lines(result: dict[str, Any]) -> list[str]:
+    """``lut.bakeGrade``'s answer as event lines: the file, then what it leaves out."""
+    lines = [fmt("{path}: grade saved as LUT", path=str(result.get("path") or ""))]
+    for item in result.get("skipped") or []:
+        if not isinstance(item, dict):
+            continue
+        reason = BAKE_SKIPPED.get(str(item.get("reason")))
+        what = str(item.get("effect") or "")
+        lines.append(fmt("Not in the LUT: {effect} ({reason})", effect=what, reason=tr(reason) if reason else str(item.get("reason"))))
+    return lines
+
+
 def result_status(command: str, result: Any) -> str | None:
     """A status-bar line for commands whose result is not otherwise visible (beat markers,
     Check Before Export, social deliverables, batch variants), as egui says it."""
@@ -353,7 +385,7 @@ def result_status(command: str, result: Any) -> str | None:
 
 
 SYNC_DIALOGS = {"clip.synchronize": "synchronize", "clip.mergeClips": "merge", "clip.createMulticam": "multicam"}
-EDITS_AT_PLAYHEAD = frozenset({"source.insert", "source.overwrite", "sequence.lift", "sequence.extract", "effects.eyedropper", "effects.pickWhiteBalance"})
+EDITS_AT_PLAYHEAD = frozenset({"source.insert", "source.overwrite", "sequence.lift", "sequence.extract", "effects.eyedropper", "effects.pickWhiteBalance", "tack.add"})
 
 class MainWindow(QMainWindow):
     def __init__(self, engine: EngineClient, settings: QSettings | None = None) -> None:
@@ -428,6 +460,7 @@ class MainWindow(QMainWindow):
         self.effect_controls.attach_settings(self.settings)
         self.history = HistoryPanel(self)
         self.markers = MarkersPanel(self)
+        self.review_notes = ReviewNotesPanel(engine, self)
         self.info = InfoPanel(self)
         self.metadata = MetadataPanel(self)
         self.notes = NotesPanel(self)
@@ -440,6 +473,7 @@ class MainWindow(QMainWindow):
         self.progress.poll.timeout.connect(self.update_jobs)
         self.task_manager = TaskManagerPanel(engine, self)
         self.task_manager.attach_settings(self.settings)
+        self.task_manager.open_approval.connect(lambda rid: open_pending_approval(self, rid or None))
         self.recipes = RecipeBrowserPanel(engine, self)
         self.recipes.attach_settings(self.settings)
         self.sfx = SfxPanel(engine, self)
@@ -476,6 +510,8 @@ class MainWindow(QMainWindow):
         self.lumetri.program = self.monitor
         self.monitor.view_set.connect(self.lumetri.show_comparison)
         self.lumetri.attach_settings(self.settings)
+        self.lumetri.cdl_import.connect(self.import_cdl)
+        self.lumetri.refresh_wanted.connect(self.update_lumetri)
         self._lumetri_busy = False
         self._clip_mixer_busy = False
         self._mixer_busy = False
@@ -528,6 +564,7 @@ class MainWindow(QMainWindow):
             "Spectrogram": self.spectrogram,
             "Production Board": self.production_board,
             "Object View": self.object_view,
+            "Review Notes": self.review_notes,
             "Plan Review": self.plan_review,
             "Creative Projects": self.creative_projects,
             "Intelligent Canvas": self.creative_canvas,
@@ -546,6 +583,7 @@ class MainWindow(QMainWindow):
         }
         for name, area in DOCK_PLAN:
             self._dock(name, widgets[name], area)
+        self.studios: list[studio_host.Studio] = []
         # The window itself only ever gets its tab groups through restoreState() (see
         # _default_layout_state and docs/qt-gui.md, "Known Qt issues").
         self._default_state = self._default_layout_state()
@@ -558,7 +596,7 @@ class MainWindow(QMainWindow):
         # egui's status bar: the tool's hint on the left, the running job and the engine on the right
         self.status_hint = QLabel(self)
         self.status_hint.setObjectName("status.hint")
-        self.status_hint.setContentsMargins(8, 0, 0, 0)
+        self.status_hint.setContentsMargins(scale.px(8), 0, 0, 0)
         self.statusBar().addWidget(self.status_hint, 1)
         self.job_status = JobStatus(self)
         self.job_status.cancel.connect(lambda jid: self.execute("jobs.cancel", {"job": jid}))
@@ -570,6 +608,7 @@ class MainWindow(QMainWindow):
         self.audio_session_log: list[str] = []  # Settings ▸ Audio Hardware ▸ Diagnostics
         self.statusBar().addPermanentWidget(self.status_engine)
         self._card_watch()
+        self._camera_restore()
         self._show_tool_hint("selection")
         self.tools.tool_selected.connect(self._show_tool_hint)
         self.job_watch = QTimer(self, interval=250)  # while a job runs, as egui repaints
@@ -631,8 +670,16 @@ class MainWindow(QMainWindow):
         self.monitor.multicam_command.connect(self.multicam.view_command)
         self.monitor.multicam_record.connect(self.multicam.toggle_record)
         self.markers.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
+        self.review_notes.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
+        self.review_notes.pick_armed.connect(self.monitor.overlay.arm_spot)
+        self.review_notes.spots_changed.connect(self.monitor.overlay.set_spots)
+        self.monitor.overlay.spot_picked.connect(self.review_notes.set_spot)
+        self.monitor.overlay.spot_cancelled.connect(self.review_notes.clear_spot)
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
+        self.monitor.overlay.paint_finished.connect(self.effect_controls.paint_done)
+        self.monitor.overlay.paint_source_changed.connect(self.effect_controls.paint_source_picked)
+        self.monitor.overlay.paint_message.connect(lambda text: self.statusBar().showMessage(text, 6000))
         self.effect_controls.eyedropper_armed.connect(self.monitor.overlay.arm_eyedropper)
         self.effect_controls.eyedropper_armed.connect(self.lumetri.release_eyedropper)
         self.lumetri.eyedropper_armed.connect(self.arm_wb_eyedropper)
@@ -700,9 +747,16 @@ class MainWindow(QMainWindow):
         engine.engine_event.connect(self._on_event)
         self.gestures = GestureLayer(self, engine)
         engine.job.connect(self._job_started)
+        # desktop notifications for long work while the window is not active (TCC T4)
+        self.notifier = WorkNotifier(engine, self)
+        engine.job.connect(self.notifier.job_started)
+        engine.started.connect(lambda _hello: self.notifier.start())
+        engine.stopped.connect(lambda _reason: self.notifier.stop())
         engine.failure.connect(lambda m: self.events.log(m, error=True))
         engine.stopped.connect(self._on_engine_stopped)
 
+        # installed creative studios (ADR 0025): before the layout is restored, so their docks get theirs back
+        self.studios = studio_host.load_studios(self)
         self._build_local_actions()
         self.menuBar().addMenu(tr("File"))  # placeholder until the registry arrives
         self.resize(1440, 900)
@@ -749,7 +803,11 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Sound Effects"], d["Spectrogram"])
         win.tabifyDockWidget(d["Spectrogram"], d["Production Board"])
         win.tabifyDockWidget(d["Production Board"], d["Object View"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Object View"], d["Review Notes"])
+        win.tabifyDockWidget(d["Review Notes"], d["Creative Projects"])
+        win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
+        win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -985,7 +1043,7 @@ class MainWindow(QMainWindow):
             else:
                 bar = QWidget(dock)
                 bar.setObjectName(f"dock.{name}.{mode}")
-                bar.setFixedHeight(6 if mode == "grip" else 0)
+                bar.setFixedHeight(scale.px(6) if mode == "grip" else 0)
                 bar.setToolTip(tr(name))
                 dock.setTitleBarWidget(bar)
         dock_commands.add_menu_buttons(self)
@@ -1283,6 +1341,8 @@ class MainWindow(QMainWindow):
         self._window_actions = bind_free(self, [(a, self._local_keys(cid, k)) for a, cid, k in window_shortcuts], keys) + [
             a for a in window_menu.actions() if a not in {p[0] for p in window_shortcuts}
         ]
+        # after _window_actions: a rebuild deletes those, the studios' actions stay
+        studio_host.add_to_menus(self.studios, self.docks, window_menu, tools_menu, menus.get("menu.File"))
         for a in self._window_actions:
             keys |= {s.toString() for s in a.shortcuts()}
         for a, cid, _k in [*self.local_action_pairs(), *self.tools.shortcut_pairs(), *window_shortcuts]:
@@ -1350,16 +1410,6 @@ class MainWindow(QMainWindow):
             else:
                 file_menu.addMenu(browser)
             self._media_browser_menu = browser
-            if "external.import" in self.registry.commands:
-                from .external_import_dialog import open_external_import
-
-                external = QAction(tr("Import External File…"), file_menu)
-                external.setObjectName("command.external.import")
-                external.triggered.connect(lambda _c=False: open_external_import(self))
-                if after is not None:
-                    file_menu.insertAction(after, external)
-                else:
-                    file_menu.addAction(external)
         clip_menu = menus.get("menu.Clip")
         if clip_menu is not None:
             clip_menu.addSeparator()
@@ -1409,6 +1459,7 @@ class MainWindow(QMainWindow):
         self.engine.call("engine.commands", on_reply=self._on_commands)
         self.engine.execute("effects.list", {}, on_reply=self._on_effects_list)
         self.load_appearance()
+        self.load_timeline_prefs()
         self.load_locations()
         self.refresh_timecode_devices()
         self.timecode_sync.report()  # a restarted engine knows nothing of the player
@@ -1417,6 +1468,16 @@ class MainWindow(QMainWindow):
         recovery = hello.get("recovery")
         if isinstance(recovery, list) and any(isinstance(c, dict) for c in recovery):
             QTimer.singleShot(0, lambda c=list(recovery): self._offer_recovery(c))
+
+    def load_timeline_prefs(self) -> None:
+        """The Timeline's own reading of Settings ▸ Timeline (Click Lock)."""
+
+        def got(result: Any, _data: bytes | None) -> None:
+            if isinstance(result, dict):
+                value = result.get("value", result)
+                self.timeline.canvas.click_lock = value is True
+
+        self.engine.execute("prefs.get", {"key": "timeline.clickLock"}, on_reply=got, on_error=lambda _m: None)
 
     # ----- appearance -----
     def load_appearance(self) -> None:
@@ -1444,8 +1505,8 @@ class MainWindow(QMainWindow):
             corner = QWidget(self.menuBar())
             corner.setObjectName("header")
             row = QHBoxLayout(corner)
-            row.setContentsMargins(0, 0, 4, 0)
-            row.setSpacing(2)
+            row.setContentsMargins(0, 0, scale.px(4), 0)
+            row.setSpacing(scale.px(2))
 
             def tool(name: str, text: str, tip: str, slot: Callable[[], object] | None = None) -> QToolButton:
                 b = QToolButton(corner)
@@ -1485,8 +1546,8 @@ class MainWindow(QMainWindow):
             corner = self.mode_corner = QWidget(self.menuBar())
             corner.setObjectName("header.modes")
             row = QHBoxLayout(corner)
-            row.setContentsMargins(4, 0, 8, 0)
-            row.setSpacing(2)
+            row.setContentsMargins(scale.px(4), 0, scale.px(8), 0)
+            row.setSpacing(scale.px(2))
             home = QToolButton(corner)
             home.setObjectName("header.home")
             home.setAutoRaise(True)
@@ -2030,6 +2091,18 @@ class MainWindow(QMainWindow):
 
         self.engine.execute("clip.remix.properties", {}, on_reply=got, on_error=lambda m: self._command_failed("clip.remix.properties", m))
 
+    def open_explainer(self) -> None:
+        """Build Explainer Video without parameters: the explainer script window."""
+
+        def done(text: str) -> None:
+            self.statusBar().showMessage(text, 6000)
+            self.schedule_refresh()
+
+        dialog = ExplainerDialog(self, self.engine, done)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.last_dialog = dialog
+        dialog.open()
+
     def open_edit_cameras(self) -> None:
         """Edit Cameras for the multi-camera clip at the shown playhead."""
 
@@ -2147,6 +2220,17 @@ class MainWindow(QMainWindow):
         self.card_watcher.inserted.connect(self.card_inserted)
         self.card_watcher.start()
 
+    def _camera_restore(self) -> None:
+        """Camera profiles marked "restore on reconnect" (CFA4-PRO-CAMERA-SYSTEM-001 P3)."""
+        from .panels.camera_controls import CameraRestorer, CameraSurfaceFeed
+
+        def report(text: str) -> None:
+            self.statusBar().showMessage(text, 15000)
+
+        self.camera_feed = CameraSurfaceFeed(self, self.engine, report)
+        self.camera_restorer = CameraRestorer(self, self.engine, report)
+        self.camera_restorer.start()
+
     def card_inserted(self, root: str, title: str) -> None:
         from .panels.settings_cameras import card_action
 
@@ -2222,6 +2306,7 @@ class MainWindow(QMainWindow):
         if isinstance(mode, str):
             self.set_interface_mode(mode)
         self.load_appearance()
+        self.load_timeline_prefs()
         self.load_locations()
         self.load_audio_output()
         lang = changes.get("general.interfaceLanguage")
@@ -2475,6 +2560,11 @@ class MainWindow(QMainWindow):
             self.docks["Project"].raise_()
         elif kind == "surfaceAction":
             self.run_surface_action(ev)
+        elif kind == "surfaceDisconnected":
+            # G4: only a pointer device can be the one holding a Timeline drag (IA-07: a
+            # controller going away leaves the mouse alone)
+            if str(ev.get("device") or "").startswith("evdev:"):
+                self.timeline.canvas.cancel_drag("device")
 
     # ----- state refresh -----
     def schedule_refresh(self) -> None:
@@ -2527,11 +2617,13 @@ class MainWindow(QMainWindow):
         if self.monitor.playing and self.sequence is not None:
             self.sequence["playhead"] = self.monitor.playhead
         self.timeline.set_sequence(self.sequence)
+        self.review_notes.set_sequence(self.sequence)
         self.monitor.set_sequence(self.sequence, self.revision)
         self.reference.set_sequence(self.sequence, self.revision)
         self.update_scopes()
         self.inspector.set_sequence(self.sequence)
         self.effect_controls.refresh((self.sequence or {}).get("selection"), (self.sequence or {}).get("transitionSelection"))
+        self.recipes.set_selection((self.sequence or {}).get("selection"))
         self.monitor.overlay.refresh()
         self.update_lumetri()
         self.update_essential_sound()
@@ -2543,6 +2635,8 @@ class MainWindow(QMainWindow):
         self.media_browser.refresh()
         self.text_panel.set_sequence(self.sequence, self.monitor.playhead)
         self.update_inspectors()
+        if self.credits_dialog is not None:
+            self.credits_dialog.follow_sequence(self.sequence)
         if self.quick_clip_window is not None:
             self.quick_clip_window.schedule_refresh()
 
@@ -2582,15 +2676,21 @@ class MainWindow(QMainWindow):
             # the engine's playhead is still where Program playback started: stopping sends the
             # shown frame first, so the edit lands where the timeline shows the playhead
             self.monitor.stop()
-        sent = params or {}
+        # F3.4 (AC-16): a caption change names the revision this window last showed
+        sent = self.text_panel.revisions.guard(command, params or {})
         self.engine.execute(
             command,
             sent,
-            on_reply=lambda r, _b: self._command_done(command, r),
+            on_reply=lambda r, _b: self._command_done(command, r, sent),
             on_error=lambda m: self._command_failed(command, m, sent),
         )
 
-    def _command_done(self, command: str, result: Any = None) -> None:
+    def _command_done(self, command: str, result: Any = None, sent: dict[str, Any] | None = None) -> None:
+        if command in CAPTION_GUARDED:
+            self.text_panel.revisions.note_reply(command, sent or {}, result)
+        elif command in ("edit.undo", "edit.redo") or command.startswith(("file.", "history.")):
+            # undo, redo and a new project move revisions the window did not see: ask again
+            self.text_panel.revisions.clear()
         if command == "file.import":
             # an interchange document (Shotcut / Kdenlive .mlt, EDL, XML…) tells what did not come
             # through exactly (SC-5.5)
@@ -2603,6 +2703,10 @@ class MainWindow(QMainWindow):
                     else fmt("Text legibility: {count} problems marked on the timeline (orange markers)", count=count))
             self.events.log(text, source=command)
             self.statusBar().showMessage(text, 6000)
+        if command == "lut.bakeGrade" and isinstance(result, dict):
+            for line in bake_lines(result):
+                self.events.log(line, source=command)
+                self.statusBar().showMessage(line, 10000)
         if command == "lut.checkProfile":
             lines = profile_check_lines(result)
             for line in lines:
@@ -2625,9 +2729,26 @@ class MainWindow(QMainWindow):
         text = f"{command}: {message}"
         self.events.log(text, error=True, source=command)
         self.statusBar().showMessage(text, 6000)
+        if command in CAPTION_GUARDED and params is not None:
+            # F3.4: another writer got there first; the engine wrote nothing (AC-16)
+            resolve_caption_conflict(
+                self,
+                self.engine,
+                self.text_panel.revisions,
+                command,
+                params,
+                message,
+                resend=self.execute,
+                reload=self._reload_after_caption_conflict,
+            )
         if command in ("recipe.apply", "recipe.applyTransition"):
             # keyframes the recipe would overwrite: the panel asks, and on yes sends the call again
             self.recipes.apply_refused(command, params or {}, message)
+
+    def _reload_after_caption_conflict(self) -> None:
+        """Discard: show the track as it is now."""
+        self.schedule_refresh()
+        self.text_panel.refresh()
 
     def confirm_delete_redoable(self) -> bool:
         """Delete Redoable Actions' question (Cancel by default); automation id
@@ -2649,6 +2770,10 @@ class MainWindow(QMainWindow):
             # Settings ▸ Audio Hardware ▸ Test (CFA4-SETTINGS-HW-008 M)
             self.test_audio_device()
             return True
+        if cid == "explainer.build" and not params:
+            # from the menu or a key, the script window; an agent's parameters build directly
+            self.open_explainer()
+            return True
         if cid == "live.window" and not params:
             # Graphics and Titles ▸ Live Graphics…: the Live window
             self.open_live()
@@ -2660,6 +2785,11 @@ class MainWindow(QMainWindow):
         if cid == "graphics.credits.import" and not params:
             # from the menu or a key, the Credits window; an agent's parameters import directly
             self.open_credits()
+            if self.credits_dialog is not None:
+                self.credits_dialog.follow_sequence(self.sequence, opened=True)
+            return True
+        if cid == "graphics.credits.select":
+            self.select_credits(params or {})
             return True
         if cid == "graphics.credits.refresh" and not params:
             # the row-by-row review window; an agent's parameters refresh directly
@@ -2878,6 +3008,12 @@ class MainWindow(QMainWindow):
             except (TypeError, ValueError):
                 return
             return
+        if cid == "devices.camera.control.set" and ("position" in params or "delta" in params):
+            self.camera_feed.push(params)
+            return
+        if cid == "devices.camera.profile.apply" and params.get("name"):
+            self.camera_feed.apply_profile(params)
+            return
         if cid in ("playback.shuttleSpeed", "playhead.stepForward", "playhead.stepBack") and self.surface_trim(cid, params):
             return
         if cid == "playback.shuttleSpeed":
@@ -3092,6 +3228,11 @@ class MainWindow(QMainWindow):
             return
         if cmd.id in ("file.exportMedia", "export.queue.add"):
             self.open_export()
+            return
+        if cmd.id == "external.import" and not given:
+            from .external_import_dialog import open_external_import
+
+            open_external_import(self)
             return
         if self.ui_command(cmd.id):
             # a menu item or key whose dialog or file manager is the frontend's (clip and menu
@@ -3470,6 +3611,23 @@ class MainWindow(QMainWindow):
                 if row.eyedropper is not None:
                     row.eyedropper.setChecked(False)
         self.monitor.overlay.arm_eyedropper(target)
+
+    def import_cdl(self, path: str, clip: Any) -> None:
+        """``cdl.import``; a file with several corrections asks which one."""
+
+        def read(result: Any, _b: bytes | None) -> None:
+            found = result.get("corrections") if isinstance(result, dict) else None
+            found = found if isinstance(found, list) else []
+            index = 0
+            if len(found) > 1:
+                names = [f"{n + 1}: {c.get('id') or ''}" for n, c in enumerate(found) if isinstance(c, dict)]
+                choice, ok = QInputDialog.getItem(self, tr("Import CDL…"), tr("ASC CDL correction"), names, 0, False)
+                if not ok:
+                    return
+                index = names.index(choice)
+            self.execute("cdl.import", {"clip": clip, "path": path, "index": index})
+
+        self.engine.execute("cdl.read", {"path": path}, on_reply=read, on_error=lambda m: self._command_failed("cdl.read", m))
 
     def update_lumetri(self) -> None:
         """The Lumetri Color panel: the selected video clip's Lumetri values at the playhead."""
@@ -3865,6 +4023,12 @@ class MainWindow(QMainWindow):
             popup.status.connect(self._log_status)
         popup.open_at(at, self.sequence)
 
+    def open_credits_workspace(self) -> None:
+        """The CFA4 Credits menu entry (`cfa4-qt --credits` with no file): the full workspace."""
+        self.open_credits()
+        if self.credits_dialog is not None:
+            self.credits_dialog.set_full_view(True)
+
     def open_credits_file(self, path: str) -> None:
         """A credits file, template or spreadsheet opened from the file manager or the command
         line: the full Credits workspace with it (a template is chosen, with its sample sheet)."""
@@ -3873,11 +4037,23 @@ class MainWindow(QMainWindow):
         if dlg is None:
             return
         dlg.set_full_view(True)
+        dlg.show_placed(None)
         if path.lower().endswith(".cfa4credtpl"):
             dlg.use_template_file(path)
         else:
-            dlg.path.setText(path)
-            dlg.refresh()
+            dlg.choose_path(path)
+
+    def select_credits(self, params: dict[str, Any]) -> None:
+        """The timeline's clip menu ▸ Select Entire Credits: every page with its backgrounds and
+        pictures; an open Credits window shows them."""
+
+        def selected(result: Any, _b: bytes | None) -> None:
+            self.schedule_refresh()
+            clip = result.get("clip") if isinstance(result, dict) else None
+            if self.credits_dialog is not None and self.credits_dialog.isVisible() and isinstance(clip, int):
+                self.credits_dialog.show_placed(clip)
+
+        self.engine.execute("graphics.credits.select", params, on_reply=selected, on_error=lambda m: self._command_failed("graphics.credits.select", m))
 
     def open_credits_refresh(self, clip: int | None = None) -> None:
         """Graphics and Titles ▸ Refresh Credits from Spreadsheet…: the changes, row by row."""

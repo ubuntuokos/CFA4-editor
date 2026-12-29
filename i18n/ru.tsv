@@ -408,6 +408,8 @@
 	Color Management · {n} item	Управление цветом · {n} элемент
 	Color Management · {n} items	Управление цветом · {n} элементов
 	Media colour space (from file metadata): {detected}	Цветовое пространство медиа (из метаданных файла): {detected}
+	Camera metadata ({source}) suggests: {space}	Метаданные камеры ({source}) предлагают: {space}
+	Use suggested colour space	Использовать предложенное цветовое пространство
 	Override media colour space:	Переопределить цветовое пространство медиа:
 	Use file metadata	Использовать метаданные файла
 	Sequence Color Management	Управление цветом секвенции
@@ -1085,6 +1087,7 @@
 	Size	Размер
 	Corner Radius	Радиус углов
 	Polygon Sides	Сторон многоугольника
+	Trim Path	Обрезка контура
 	Fill	Заливка
 	Stroke	Обводка
 	Stroke 2	Обводка 2
@@ -2418,6 +2421,7 @@
 	Rack	Перевод
 	Show Home	Показывать главную страницу
 	Show Mask Tracker Preview	Показывать предпросмотр трекинга маски
+	Desktop notifications for long work and decisions	Уведомления на рабочем столе о долгих задачах и решениях
 	Show Only Noise	Показывать только шум
 	Show Open Dialog	Показывать диалог открытия
 	Show Project Load Error Dialog	Показывать диалог ошибки загрузки проекта
@@ -4331,6 +4335,8 @@
 	No preview	Нет предпросмотра
 	Placing…	Размещение…
 	Placed {n} pages on the timeline.	Размещено страниц на таймлайне: {n}.
+	Select Entire Credits	Выделить титры целиком
+	Showing the credits selected on the timeline.	Показаны титры, выбранные на таймлайне.
 	Credits Page Picture	Изображение страницы титров
 	Preview Credits	Предпросмотр титров
 	Credits Styles	Стили титров
@@ -5277,6 +5283,8 @@
 	Chapter menu	Меню глав
 	DVD subtitles	Субтитры DVD
 	Subtitle language (en)	Язык субтитров (en)
+	Blu-ray subtitles	Субтитры Blu-ray
+	Subtitle language (eng)	Язык субтитров (eng)
 	System	Система
 	Locations	Расположения
 	External Programs	Внешние программы
@@ -6417,82 +6425,81 @@
 	Spectrogram	Спектрограмма
 	No audio to show	Нет звука для отображения
 	Sequence mix	Микс секвенции
-	Create project	Create project
+	Create project	Создать проект
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Одобрить проект
+	Cancel execution	Отменить выполнение
+	Kill Switch	Аварийная остановка
+	No creative project yet.	Творческого проекта пока нет.
+	Project id	ID проекта
+	Project id and title are required.	Требуются ID и название проекта.
+	Waiting for approval	Ожидает одобрения
+	Waiting for approval: {ids}	Ожидает одобрения: {ids}
+	Active step: {id}	Активный шаг: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · среда выполнения {runtime}
+	Manual	Ручной
+	Hybrid	Гибридный
+	Proposal	Предложение
+	No canvas yet.	Холста пока нет.
+	New payload	Новое содержимое
+	Preview impact	Показать влияние
+	Apply to selected object	Применить к выбранному объекту
+	Restore version	Восстановить версию
+	Impact preview	Предпросмотр влияния
+	Impact: {n} objects	Затронуто объектов: {n}
+	{n} canvas objects	Объектов на холсте: {n}
+	No skills yet.	Навыков пока нет.
+	Skill id	ID навыка
+	Skill name	Название навыка
+	Import skill	Импортировать навык
+	Review selected	Проверить выбранный
+	Make available	Сделать доступным
+	Skill id and name are required.	Требуются ID и название навыка.
+	{n} skill versions, {blocked} blocked	Версий навыков: {n}, заблокировано: {blocked}
+	Model recommendation	Рекомендация модели
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 не распространяет модели. Каждую загрузку вы запускаете сами. Только вы решаете, принимать ли лицензию модели. Ручной монтаж работает и без модели.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Функция: {function}. Оборудование: {hardware}. Источник: {source}. Лицензия: {license}.
+	Create Creative Project	Создать творческий проект
+	List Creative Projects	Список творческих проектов
+	Load Creative Project	Загрузить творческий проект
+	Creative Project State	Состояние творческого проекта
+	Change Creative Project State	Изменить состояние творческого проекта
+	Approve Creative Project	Одобрить творческий проект
+	Creative Project Snapshot	Снимок творческого проекта
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Состояние творческого рабочего процесса
+	Start Creative Execution	Начать творческое выполнение
+	Pause Creative Execution	Приостановить творческое выполнение
+	Resume Creative Execution	Возобновить творческое выполнение
+	Cancel Creative Execution	Отменить творческое выполнение
+	Start Creative Step	Начать творческий шаг
+	Complete Creative Step	Завершить творческий шаг
+	Creative Kill Switch	Аварийная остановка творческих процессов
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Список творческих предложений
+	Approve Creative Proposal	Одобрить творческое предложение
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Проверить творческий навык
+	Make Creative Skill Available	Сделать творческий навык доступным
+	Run Creative Skill	Запустить творческий навык
+	List Creative Skills	Список творческих навыков
+	Creative Canvas State	Состояние творческого холста
+	Insert Canvas Object	Вставить объект на холст
+	Link Canvas Objects	Связать объекты холста
+	Preview Canvas Impact	Предпросмотр влияния на холст
+	Apply Canvas Change	Применить изменение холста
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Отменить изменение холста
+	Restore Canvas Version	Восстановить версию холста
+	Recommend Creative Model	Рекомендовать творческую модель
 	AI	ИИ
 	Kind	Вид
 	Object	Объект
 	Pause	Пауза
 	Resume	Продолжить
+	This job cannot be paused.	Эту задачу нельзя приостановить.
 	Skill	Навык
 	Step	Шаг
 	Apply this edit plan?	Применить этот план правок?
@@ -6623,6 +6630,30 @@
 	The driver catalog could not be read.	Не удалось прочитать каталог драйверов.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset указывает DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и содержит допустимую MainSoundConfiguration (RDD 52, раздел 8.6, ST 429-16)
 	Cloner…	Клонер…
+	Aligned	Выровненный
+	Clear All Strokes	Очистить все мазки
+	Clone source: {x}, {y}	Источник клонирования: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Щёлкните по изображению с Ctrl, чтобы задать источник клонирования.
+	Delete Stroke	Удалить мазок
+	Erase	Ластик
+	Flow	Поток
+	Hardness	Жёсткость
+	Mirror source	Отразить источник
+	No clone source: Ctrl+click on the picture.	Нет источника клонирования: щёлкните по изображению с Ctrl.
+	Opacity follows pressure	Непрозрачность зависит от нажима
+	Paint on monitor	Рисовать на мониторе
+	Paint this frame only	Рисовать только на этом кадре
+	Sample earlier strokes	Брать образец и из прежних мазков
+	Show source under the pointer	Показывать источник под указателем
+	Size follows pressure	Размер зависит от нажима
+	Source frame offset	Смещение кадра источника
+	Source rotation	Поворот источника
+	Source scale	Масштаб источника
+	Spacing	Интервал
+	Stroke {n}: {tool}	Мазок {n}: {tool}
+	Strokes	Мазки
+	The source is outside the picture: nothing is painted here.	Источник вне изображения: здесь ничего не будет нарисовано.
+	Tool	Инструмент
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ
@@ -6644,6 +6675,7 @@
 	{count} variants made	Создано вариантов: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заполните хотя бы одну строку: зацепку, призыв к действию, диктора, язык или соотношение сторон
 	Quick Clip Variants	Варианты быстрого клипа
+	UI Font Size	Размер шрифта интерфейса
 	Not recommended on this machine.	На этом компьютере не рекомендуется.
 	Preparation needed.	Требуется подготовка.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модуль VRAMShare загружен, но копирование между картами не проверено: запустите тест копирования из руководства.
@@ -6674,13 +6706,18 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	unknown	неизвестно
+	Free memory {free}, reserved {reserved}	Свободная память {free}, зарезервировано {reserved}
+	Processors reserved {reserved} of {budget}	Зарезервировано процессоров: {reserved} из {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: свободная VRAM {free}, зарезервировано {reserved}
+	Waiting for your decision	Ожидает вашего решения
+	External request: {who}	Внешний запрос: {who}
 	Insert the selected words at the playhead	Вставить выбранные слова в позицию указателя воспроизведения
 	Overwrite with the selected words at the playhead	Перезаписать выбранными словами в позиции указателя воспроизведения
 	Show Source Transcript (Shift+Z)	Показать расшифровку источника (Shift+Z)
 	A subclip is inserted whole. Open its master clip to pick words.	Подклип вставляется целиком. Чтобы выбирать слова, откройте основной клип.
 	Transcribe clip	Расшифровать клип
 	Open a clip in the Source monitor to see its transcript.	Откройте клип в мониторе источника, чтобы увидеть его расшифровку.
-	UI Font Size	Размер шрифта интерфейса
 	Copy Keyframes	Копировать ключевые кадры
 	Paste Keyframes	Вставить ключевые кадры
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортировано: {imported}, пропущено: {skipped} (уже есть), отклонено: {failed}
@@ -6696,3 +6733,377 @@
 	Track plane forward and apply	Отследить плоскость вперёд и применить
 	Tracking {done}/{total}	Отслеживание {done}/{total}
 	Plane applied	Плоскость применена
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Обнаружено ядром
+	Kernel driver	Драйвер ядра
+	Reported by the hardware, not measured.	Сообщено оборудованием, не измерено.
+	External source: {summary}	Внешний источник: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизия {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	По словам
+	Pop	Всплывание
+	No reveal	Без появления
+	Yellow badge	Жёлтый значок
+	White bubble	Белый пузырь
+	Outlined text	Текст с контуром
+	In the center	По центру
+	Near the top	Ближе к верху
+	Near the bottom	Ближе к низу
+	Reveals and Stickers	Появления и стикеры
+	Start on the beat	Начинать в такт
+	Reveal Texts	Показать тексты
+	Sticker text, e.g. NEW!	Текст стикера, напр. НОВОЕ!
+	Add Sticker	Добавить стикер
+	{count} texts revealed	Показано текстов: {count}
+	Quick Clip Reveal	Появление в быстром клипе
+	Quick Clip Sticker	Стикер быстрого клипа
+	Render previews automatically when idle	Автоматически просчитывать превью при простое
+	Idle time before automatic rendering	Время простоя до автоматического просчёта
+	Disk limit for automatic previews	Лимит диска для автоматических превью
+	live data	живые данные
+	Data Source…	Источник данных…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Заполнить свойства выбранной графической реплики из файла CSV или JSON
+	Data row	Строка данных
+	Data files (*.csv *.json)	Файлы данных (*.csv *.json)
+	Data Source	Источник данных
+	A change of the file also changes the picture on air	Изменение файла меняет и изображение в эфире
+	Data file	Файл данных
+	Only a graphic made from a template can take data.	Данные может принимать только графика, созданная из шаблона.
+	Bind Graphic Data	Привязать данные к графике
+	Read Graphic Data	Прочитать данные графики
+	Review Notes	Заметки проверки
+	Add Review Note	Добавить заметку проверки
+	List Review Notes	Список заметок проверки
+	Remove Review Note	Удалить заметку проверки
+	Write a note for this range…	Напишите заметку к этому диапазону…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нет заметок проверки. Заметка относится к диапазону между точками входа и выхода или к кадру у указателя воспроизведения.
+	Review notes are not saved with the project.	Заметки проверки не сохраняются вместе с проектом.
+	{note} (changed since the note was made)	{note} (изменено после создания заметки)
+	A file name cannot be used. Rename the file and try again.	Имя файла нельзя использовать. Переименуйте файл и повторите попытку.
+	A file or folder was not accepted. See the details.	Файл или папка не принят. См. подробности.
+	A limit was exceeded or something required is missing. See the details.	Превышен предел или отсутствует необходимое. См. подробности.
+	A source file changed during the run. Nothing was written.	Исходный файл изменился во время выполнения. Ничего не записано.
+	Add at least one input file.	Добавьте хотя бы один входной файл.
+	Audio peaks	Пики звука
+	Black level limit	Предел уровня чёрного
+	CFA4's own FFmpeg	Собственный FFmpeg программы CFA4
+	Canceled	Отменено
+	Check Installation	Проверить установку
+	Check the content	Проверка содержимого
+	Choose a work folder.	Выберите рабочую папку.
+	Choose an output file name.	Выберите имя выходного файла.
+	Contact sheet file name	Файл контактного листа
+	Cut sensitivity	Чувствительность разреза
+	Cut tolerance (s)	Допуск разреза (с)
+	Deep analysis	Дополнительные измерения
+	Delivery Check	Проверка перед сдачей
+	Detect Black Borders	Поиск чёрных полос
+	EDL file name	Файл EDL
+	Elapsed	Прошло
+	Export ProRes	Экспорт в ProRes
+	FFmpeg license	Лицензия FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg или ffprobe не найден.
+	FFmpeg version	Версия FFmpeg
+	Find Scenes	Поиск сцен
+	Find beats	Находить биты
+	Follow the center of motion	Следовать за движением
+	Frame-accurate cut	Покадровая точная резка
+	Highlight ratio	Доля ярких моментов
+	Ink-saving colors	Цвета с экономией чернил
+	Input files:	Входные файлы:
+	Job Monitor	Монитор заданий
+	Keep the edit list	Сохранить список монтажа
+	Largest file (MB)	Наибольший размер (МБ)
+	List only	Только список
+	Longest duration (s)	Наибольшая длительность (с)
+	Longest scene (s)	Самая длинная сцена (с)
+	Loudness range (LU)	Диапазон громкости (LU)
+	Margin (s)	Запас (с)
+	Measure only	Только измерение
+	Media Operations	Медиаоперации
+	Media inspection tool (ffprobe)	Средство проверки медиа (ffprobe)
+	Minimum confidence	Минимальная достоверность
+	Most cuts	Наибольшее число разрезов
+	Normalize Loudness	Коррекция громкости
+	Operation	Операция
+	Operation:	Операция:
+	Output file name:	Имя выходного файла:
+	Platform	Платформа
+	Probe	Сведения о медиафайле
+	Python version	Версия Python
+	Quarterly review of the skill version	Ежеквартальная проверка версии медиаинструментов
+	Rank by	Сортировать по
+	Refused	Отклонено
+	Round to (pixels)	Округлять до (пикселей)
+	Run	Выполнить
+	Sample rate (Hz)	Частота дискретизации (Гц)
+	Sampled	Выборочно
+	Samples	Выборки
+	Seconds to examine	Секунд для анализа
+	Segments (START-END, …)	Отрезки (НАЧАЛО-КОНЕЦ, …)
+	Sheet width (pixels)	Ширина (пикс.)
+	Shortest piece to keep (s)	Самый короткий сохраняемый фрагмент (с)
+	Shortest scene (s)	Самая короткая сцена (с)
+	Shortest silence (s)	Самая короткая пауза (с)
+	Shots	Планы
+	Silence threshold (dB)	Порог тишины (дБ)
+	Skill folder	Папка медиаинструментов
+	Skill scripts	Скрипты медиаинструментов
+	Skill version	Версия медиаинструментов
+	Skip the loudness check	Пропустить проверку громкости
+	Speech	Речь
+	Speech aware	С учётом речи
+	Target duration (s)	Целевая длина (с)
+	Target loudness (LUFS)	Целевая громкость (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Не удалось прочитать ответ инструмента, либо выходной файл отсутствует.
+	The installation has a problem.	В установке есть проблема.
+	The installation is ready.	Установка готова.
+	The list of operations is not available yet.	Список операций пока недоступен.
+	The operation did not complete.	Операция не завершена.
+	The operation failed. The source files are unchanged.	Операция не удалась. Исходные файлы не изменены.
+	The operation took too long and was stopped.	Операция шла слишком долго и была остановлена.
+	The operation used too much memory and was stopped.	Операция использовала слишком много памяти и была остановлена.
+	The operation was canceled. No output file was written.	Операция отменена. Выходной файл не записан.
+	The operation “{op}” has no setting “{key}”.	У операции «{op}» нет параметра «{key}».
+	The operation “{op}” is not available.	Операция «{op}» недоступна.
+	The request could not be read.	Не удалось прочитать запрос.
+	The result did not pass the check. See the details.	Результат не прошёл проверку. См. подробности.
+	The setting “{key}” of “{op}” has an invalid value.	У параметра «{key}» операции «{op}» недопустимое значение.
+	Tiles (columns x rows)	Плитки (столбцы x строки)
+	Time map file name	Файл карты времени
+	True peak limit (dBTP)	Предел истинного пика (dBTP)
+	Variable frame rate guard	Защита от переменной частоты кадров
+	Waiting	Ожидает
+	Work folder:	Рабочая папка:
+	“{value}” is not a valid number for “{name}”.	«{value}» — недопустимое число для параметра «{name}».
+	Create Captions from Narration	Создать субтитры из озвучки
+	Click Lock: hold the button still to drag without holding it	Click Lock: удерживайте кнопку неподвижно, чтобы перетаскивать, не держа её
+	Click Lock: click to drop, Esc to cancel	Click Lock: щёлкните, чтобы отпустить, Esc — отмена
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Ссылка на кадр…
+	Shot Reference	Ссылка на кадр
+	Shot UUID (empty removes the reference):	UUID кадра (пустое поле удаляет ссылку):
+	Touch screen: detected	Сенсорный экран: обнаружен
+	Touch screen: not detected	Сенсорный экран: не обнаружен
+	Touchpad gestures: detected	Жесты тачпада: обнаружены
+	Touchpad gestures: not detected	Жесты тачпада: не обнаружены
+	Analyze the motion of this clip now; click again to stop	Проанализировать движение этого клипа сейчас; повторный щелчок остановит
+	Analyzing {done}/{total}	Анализ {done}/{total}
+	Analysis stopped	Анализ остановлен
+	Cached analyses: {files} ({size})	Анализы в кэше: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: следует только за сдвигом изображения. Самый быстрый, меньше всего артефактов.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: также исправляет наклон и дрейф масштаба.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: исправляет поворот камеры в целом. Подходит для большинства съёмок с рук.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: изгибает кадр, убирая и дрожание от параллакса. Самый медленный; нужны длинные, отслеживаемые кадры.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Соответствует
+	Warns	Предупреждает
+	Profile…	Профиль…
+	Look at, copy or change the limits of this profile	Просмотреть, скопировать или изменить границы этого профиля
+	Quality Check Profile	Профиль проверки качества
+	Mandatory	Обязательно
+	Optional	Необязательно
+	Ignore	Игнорировать
+	Forbid	Запретить
+	Require	Требовать
+	Warn	Предупреждать
+	Name (id)	Имя (id)
+	Human review	Проверка человеком
+	Containers allowed	Разрешённые контейнеры
+	Video codecs	Видеокодеки
+	Bit depth	Разрядность
+	Chroma subsampling	Субдискретизация цвета (chroma)
+	Alpha channel	Альфа-канал
+	Audio codecs	Аудиокодеки
+	True peak at most (dBTP)	Истинный пик не более (dBTP)
+	Programme loudness (LUFS)	Громкость программы (LUFS)
+	A file with decode errors always fails.	Файл с ошибками декодирования всегда не проходит проверку.
+	Frame count may differ by	Число кадров может отличаться не более чем на
+	Duration may differ by (ms)	Длительность может отличаться не более чем на (мс)
+	Audio and picture end apart by (ms)	Конец звука и картинки может отличаться не более чем на (мс)
+	Streams the plan does not expect	Потоки, которых план не ожидает
+	Discard Changes	Отменить изменения
+	Saved.	Сохранено.
+	Web delivery	Веб-выдача
+	Broadcast (EBU R 128)	Вещание (EBU R 128)
+	Archive: FFV1 in Matroska	Архив: FFV1 в Matroska
+	Archive: ProRes in QuickTime	Архив: ProRes в QuickTime
+	Mezzanine	Промежуточный (mezzanine)
+	Blank (basic checks only)	Пустой (только базовые проверки)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Файлы для стриминга и загрузки: громкость, пики, картинка и чистое декодирование.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Сдача для вещания по EBU R 128: −23 LUFS, истинный пик, длина с точностью до кадра.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Архив без потерь: FFV1 в Matroska, не менее 10 бит, PCM-звук не менее 24 бит.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Архив или мастер: ProRes 422 HQ или 4444 в QuickTime, PCM-звук.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Рабочая копия между шагами: ProRes или DNxHR, PCM-звук, проверка человеком необязательна.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Только открывает, декодирует и считает кадры: отправная точка для ваших собственных границ.
+	from	от
+	to	до
+	Built-in	Встроенные
+	Requirement	Требование
+	Passes from	Соответствует от
+	Passes to	Соответствует до
+	Warns outside	Предупреждает за пределами
+	Container and video	Контейнер и видео
+	Checks	Проверки
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Это встроенный профиль. Дайте ему своё имя и сохраните: копию можно свободно менять.
+	Your own profile. Saving it raises its version.	Ваш собственный профиль. При сохранении его версия повышается.
+	Save as My Profile	Сохранить как мой профиль
+	Needed	Обязательно заполнить
+	Not a valid value	Недопустимое значение
+	Needed when a warning band is set	Обязательно, если задана полоса предупреждения
+	Needed when a warning list is set	Обязательно, если задан список предупреждений
+	Some values are not valid; they are marked next to the field.	Некоторые значения недопустимы; они отмечены рядом с полем.
+	Unknown	Неизвестно
+	LUT Information	Сведения о LUT
+	Input Color Space	Входное цветовое пространство
+	Output Color Space	Выходное цветовое пространство
+	LUT Type	Тип LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT ожидает {lut}, а сигнал клипа — {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Двойное log-преобразование: клип уже декодируется из {space}.
+	Halation	Ореол (галация)
+	Dither 8-bit output	Дизеринг 8-битного вывода
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Уменьшает полосы на плавных градиентах; не влияет на 10-битный и HDR-вывод
+	Monitor Assist	Вспомогательные режимы монитора
+	Monitoring LUT	LUT мониторинга
+	False Color	Ложные цвета
+	Zebra Stripes	Зебра
+	Gamut and Clipping Warning	Предупреждение о гамуте и клиппинге
+	Assist Levels…	Уровни вспомогательных режимов…
+	SDR levels (IRE)	Уровни SDR (IRE)
+	HDR levels (cd/m²)	Уровни HDR (кд/м²)
+	False color level {n}	Уровень ложных цветов {n}
+	Zebra low	Нижняя зебра
+	Zebra high	Верхняя зебра
+	The levels must ascend.	Уровни должны идти по возрастанию.
+	The monitoring LUT is no longer in the project.	LUT мониторинга больше нет в проекте.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	У зашифрованной композиции Interop субтитры не зашифрованы, потому что субтитры Interop нельзя шифровать (ISDCF Doc 14)
+	Note on Picture	Заметка на изображении
+	Click or drag on the Program monitor	Щёлкните или проведите по программному монитору
+	Write a note for this spot…	Напишите заметку к этому месту…
+	Save Grade as LUT…	Сохранить цветокоррекцию как LUT…
+	Identity HaldCLUT…	Нейтральный HaldCLUT…
+	Import CDL…	Импорт CDL…
+	Export CDL…	Экспорт CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Сохранить цветовые эффекты клипа как LUT .cube или .clf
+	LUT size	Размер LUT
+	not a per-pixel color effect	не является попиксельным цветовым эффектом
+	masked effect	эффект с маской
+	keyframed: current frame value used	с ключевыми кадрами: взято значение текущего кадра
+	HSL Denoise	Шумоподавление HSL
+	HSL Blur	Размытие HSL
+	HSL Show Mask	Показ маски HSL
+	{path}: grade saved as LUT	{path}: цветокоррекция сохранена как LUT
+	Not in the LUT: {effect} ({reason})	Не вошло в LUT: {effect} ({reason})
+	ASC CDL correction	Коррекция ASC CDL
+	LUT Library	Библиотека LUT
+	User LUT folder	Папка пользовательских LUT
+	Validate…	Проверить…
+	3D Asset Check	Проверка 3D-ресурса
+	Skeleton:	Скелет:
+	Check results:	Результаты проверки:
+	Save Report…	Сохранить отчёт…
+	Not verifiable	Невозможно проверить
+	Check error	Ошибка проверки
+	The report was saved.	Отчёт сохранён.
+	Bank {bank} of {banks}	Банк {bank} из {banks}
+	This codec cannot go into the chosen container.	Этот кодек нельзя поместить в выбранный контейнер.
+	This container is not supported for copying.	Этот контейнер не поддерживается для копирования.
+	This cut point cannot be copied without re-encoding.	Эту точку разреза нельзя скопировать без перекодирования.
+	The settings do not match the source.	Параметры не совпадают с источником.
+	The source has invalid timestamps.	В источнике недопустимые метки времени.
+	This stream format cannot be copied unchanged.	Этот формат потока нельзя скопировать без изменений.
+	A bit-exact copy would need a change to the stream data.	Для побитно точной копии пришлось бы изменить данные потока.
+	This change is not allowed in this copy mode.	Это изменение не разрешено в этом режиме копирования.
+	The bit-exact copy failed its check.	Побитно точная копия не прошла проверку.
+	The compatible copy failed its check.	Совместимая копия не прошла проверку.
+	The source file changed during the copy.	Исходный файл изменился во время копирования.
+	Reading or writing the file failed.	Не удалось прочитать или записать файл.
+	Copy cancelled.	Копирование отменено.
+	The output file could not be written safely.	Не удалось безопасно записать выходной файл.
+	HFR Timecode	Тайм-код HFR
+	HFR Timecode…	Тайм-код HFR…
+	Frame count:	Число кадров:
+	Codeword:	Кодовое слово:
+	TLX Inspector	Инспектор TLX
+	TLX Inspector…	Инспектор TLX…
+	Inspect	Проверить
+	Items:	Элементы:
+	Profiles:	Профили:
+	MCA / MGA Labels	MCA / MGA Метки
+	MCA / MGA Labels…	MCA / MGA Метки…
+	Labels:	Метки:
+	ST 2046-1 Safe Areas	ST 2046-1 Безопасные зоны
+	Safe Area Preset:	Пресет безопасной зоны:
+	3-D Camera	3D-камера
+	Field of View	Поле зрения
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-камера: следует реальной 3D-траектории камеры, поэтому кадры с глубиной и движущейся камерой остаются естественными. Нужна камера, которая действительно движется; иначе используется Subspace Warp.
+	List Cameras	Список камер
+	Get Camera	Получить камеру
+	Set Camera	Задать камеру
+	Delete Camera	Удалить камеру
+	Stopped with the engine	Остановлена вместе с движком
+	No finished tasks yet.	Завершённых задач пока нет.
+	{n} unreadable records left out	Пропущено нечитаемых записей: {n}
+	Low priority	Низкий приоритет
+	High priority	Высокий приоритет
+	Move earlier in the queue	Передвинуть раньше в очереди
+	Move later in the queue	Передвинуть позже в очереди
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Рисуйте здесь пером, чтобы проверить его.
+	Copy the report	Копировать отчёт
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ручная настройка. CFA4 не выполняет ни одну из этих команд.
+	Install preview (not run)	Предпросмотр установки (не выполняется)
+	Undo preview (not run)	Предпросмотр отмены (не выполняется)
+	Humanoid profile	Профиль гуманоида
+	Profile:	Профиль:
+	Technical animation check, not a medical or biomechanical assessment.	Техническая проверка анимации, а не медицинская или биомеханическая оценка.
+	Facing:	Направление вперёд:
+	Left/right length difference (%):	Разница длины слева/справа (%):
+	Ignored bend (degrees):	Игнорируемый сгиб (градусы):
+	Bone roles:	Роли костей:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Защищаемые форматы кадра
+	Paint	Рисование
+	Add Paint Stroke	Добавить мазок
+	Remove Paint Stroke	Удалить мазок
+	Change Paint Stroke	Изменить мазок
+	Clear Paint Strokes	Очистить мазки
+	List Paint Strokes	Список мазков
+	Camera controls…	Управление камерой…
+	Camera controls	Управление камерой
+	Reset to Defaults	Сбросить на значения по умолчанию
+	Restore when the camera is reconnected	Восстанавливать при повторном подключении камеры
+	This camera has no controls.	У этой камеры нет настроек.
+	No camera found.	Камера не найдена.
+	Remove the camera profile {name}?	Удалить профиль камеры {name}?
+	Some values were not applied:	Некоторые значения не применены:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камеры и платы захвата, о которых сообщает система, и подключённые карты из камер. CFA4 здесь ничего не записывает.
+	Build Explainer Video	Создать объясняющее видео
+	Update Explainer Video	Обновить объясняющее видео
+	Explainer Build	Создание объясняющего видео
+	Explainer Update	Обновление объясняющего видео
+	Explainer Script	Сценарий объясняющего видео
+	Update	Обновить
+	Build	Создать
+	Explainer video scenes: {count}	Сцены объясняющего видео: {count}
+	Caption styles	Стили субтитров
+	Line spacing	Межстрочный интервал
+	Margin	Поле
+	Outline	Контур
+	Database setup	Настройка базы данных
+	Don't ask again	Больше не спрашивать
+	Install and set up	Установить и настроить
+	Not now	Не сейчас
+	Set up	Настроить
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Очереди задач и функциям ИИ нужна база данных PostgreSQL, которая не установлена на этом компьютере. Монтаж, воспроизведение и сохранение работают и без неё.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Очереди задач и функциям ИИ нужен кластер базы данных CFA4, который ещё не настроен для вас. Монтаж, воспроизведение и сохранение работают и без него.
+	These commands run as administrator, only after you approve this plan and enter your password:	Эти команды выполняются от имени администратора, только после того как вы одобрите этот план и введёте пароль:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Установлена версия PostgreSQL старше 18. CFA4 не изменяет и не обновляет её, поэтому очередь задач и функции ИИ остаются выключенными. Монтаж это не затрагивает.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Эту дорожку субтитров изменил кто-то другой после того, как вы её загрузили. Ваше изменение не применено.
+	Camera control is not available in this package.	Управление камерой недоступно в этом пакете.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Не удалось загрузить студию {name}: {error}
+	Audio Input	Аудиовход
+	Audio Output	Аудиовыход

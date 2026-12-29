@@ -133,6 +133,11 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
             seeds.push(b"reads @density; writes @mask; @mask = @density > 0.5 ? 1.0 : 0.0;".to_vec());
             seeds.push(b"writes @color; param float s = 2.0; float a = 0.0; for i in 0..8 { a = a + noise(P * 0.1 + vec3(float(i))); } @color = vec3(a) * s;".to_vec());
         }
+        "expr" => {
+            seeds.push(b"wiggle(2, 30) + value".to_vec());
+            seeds.push(b"var a = [value[0] * 2, 3]; loopOut(\"cycle\"); a".to_vec());
+            seeds.push(b"linear(time, 0, 1, 0, 100)".to_vec());
+        }
         "hca" => seeds.push(hca_seed()),
         _ => {}
     }

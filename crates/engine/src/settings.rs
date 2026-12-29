@@ -56,6 +56,9 @@ pub struct GeneralPrefs {
     pub show_compatibility_issues: bool,
     pub show_project_bin_in_tab: bool,
     pub show_mask_tracker_preview: bool,
+    /// Qt GUI: a desktop notification when long work ends or a decision waits while CFA4 is not
+    /// the active window.
+    pub desktop_notifications: bool,
     /// Interface mode (CFA4-SETTINGS-PAGES-001 P6): `full` (every workspace and panel) | `simple`
     /// (a workspace with the Project panel, the monitors, the Timeline and Export). The commands
     /// and menus are the same in both; the Qt GUI changes the workspace.
@@ -83,6 +86,7 @@ impl Default for GeneralPrefs {
             show_compatibility_issues: true,
             show_project_bin_in_tab: true,
             show_mask_tracker_preview: true,
+            desktop_notifications: true,
             interface_mode: "full".into(),
             recent_projects: Vec::new(),
         }
@@ -252,11 +256,13 @@ pub struct ColorPrefs {
     pub extended_dynamic_range: bool,
     /// HDR Graphics White (nits): `100` | `203` | `300`.
     pub hdr_graphics_white: String,
+    /// Folder whose LUTs every project offers (C2); empty = none.
+    pub lut_folder: String,
 }
 
 impl Default for ColorPrefs {
     fn default() -> Self {
-        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into() }
+        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into(), lut_folder: String::new() }
     }
 }
 
@@ -1075,6 +1081,9 @@ pub struct TimelinePrefs {
     pub multichannel_mono_media_tracks: String,
     pub focus_timeline_on_edit: bool,
     pub snap_playhead: bool,
+    /// Click Lock (CFA4-INPUT-ADAPTER-001 G2): holding still on a Timeline drag keeps it going
+    /// after the button is released, until the next click.
+    pub click_lock: bool,
     pub return_to_beginning: bool,
     pub out_of_sync_unlinked: bool,
     pub play_after_rendering: bool,
@@ -1084,6 +1093,11 @@ pub struct TimelinePrefs {
     pub add_tracks_automatically: bool,
     /// Files dropped onto the Timeline are placed directly on it.
     pub drop_import_to_timeline: bool,
+    /// Render previews automatically while nothing else happens (CG4).
+    pub auto_render_previews: bool,
+    pub auto_render_idle_seconds: u32,
+    /// Disk limit of the automatically rendered previews, in GB.
+    pub auto_render_cap_gb: u32,
 }
 
 impl Default for TimelinePrefs {
@@ -1103,6 +1117,7 @@ impl Default for TimelinePrefs {
             multichannel_mono_media_tracks: "useFile".into(),
             focus_timeline_on_edit: false,
             snap_playhead: true,
+            click_lock: false,
             return_to_beginning: true,
             out_of_sync_unlinked: false,
             play_after_rendering: true,
@@ -1111,6 +1126,9 @@ impl Default for TimelinePrefs {
             restore_open_sequences: true,
             add_tracks_automatically: true,
             drop_import_to_timeline: true,
+            auto_render_previews: false,
+            auto_render_idle_seconds: 5,
+            auto_render_cap_gb: 20,
         }
     }
 }
@@ -1491,6 +1509,7 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+            b("general.desktopNotifications", "Desktop notifications for long work and decisions", true),
             f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
             Row::Note(
                 "Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.",
@@ -1654,6 +1673,7 @@ static CATEGORIES: &[Category] = &[
                     f("color.hdrGraphicsWhite", "HDR Graphics White (Nits)", Kind::Choice(HDR_WHITE), false),
                 ],
             ),
+            Row::Group("LUT Library", &[f("color.lutFolder", "User LUT folder", Kind::Path, true)]),
             Row::Note("For color management parameters, go to the Settings tab in the Lumetri Color panel."),
         ],
     },
@@ -1973,9 +1993,13 @@ static CATEGORIES: &[Category] = &[
             ),
             b("timeline.focusTimelineOnEdit", "Set focus on the Timeline when performing Insert/Overwrite edits", false),
             b("timeline.snapPlayhead", "Snap playhead in Timeline when Snap is enabled", true),
+            b("timeline.clickLock", "Click Lock: hold the button still to drag without holding it", true),
             b("timeline.returnToBeginning", "At playback end, return to beginning when restarting playback", true),
             b("timeline.outOfSyncUnlinked", "Display out of sync indicators for unlinked clips", false),
             b("timeline.playAfterRendering", "Play after rendering previews", true),
+            b("timeline.autoRenderPreviews", "Render previews automatically when idle", true),
+            f("timeline.autoRenderIdleSeconds", "Idle time before automatic rendering", int(1.0, 600.0, "seconds"), true),
+            f("timeline.autoRenderCapGb", "Disk limit for automatic previews", int(1.0, 1000.0, "GB"), true),
             b("timeline.clipMismatchWarning", "Show Clip Mismatch Warning dialog", false),
             b("timeline.matchFrameSetsIn", "Match frame sets in point", false),
             b("timeline.restoreOpenSequences", "Restore open sequences when opening projects", true),

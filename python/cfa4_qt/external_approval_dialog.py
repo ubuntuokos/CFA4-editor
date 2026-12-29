@@ -227,13 +227,14 @@ def open_plan_approval(win: Any, plan: list[Any], base_revision: int) -> PlanApp
     return shown[0] if shown else None
 
 
-def open_pending_approval(win: Any) -> ExternalApprovalDialog | None:
-    """Reads ``external.approval.list`` and shows the first waiting request (one window at a time)."""
+def open_pending_approval(win: Any, request_id: str | None = None) -> ExternalApprovalDialog | None:
+    """Reads ``external.approval.list`` and shows ``request_id``, or the first waiting request (one
+    window at a time)."""
     shown: list[ExternalApprovalDialog] = []
 
     def done(result: Any, _blob: bytes | None) -> None:
         pending = result.get("pending") if isinstance(result, dict) else None
-        first = next((p for p in pending if isinstance(p, dict)), None) if isinstance(pending, list) else None
+        first = next((p for p in pending if isinstance(p, dict) and request_id in (None, p.get("request_id"))), None) if isinstance(pending, list) else None
         if first is not None:
             dlg = ExternalApprovalDialog(win, first, win)
             win.external_approval = dlg

@@ -206,6 +206,7 @@ fn restore(s: &mut Session, store: &mut QueueStore) {
             import_when_done: x.import_when_done,
             imported: Vec::new(),
             dcpomatic: x.dcpomatic,
+            shot_ref: None,
         });
     }
     if skipped > 0 {

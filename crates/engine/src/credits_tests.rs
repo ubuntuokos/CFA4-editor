@@ -1402,3 +1402,109 @@ fn genre_templates_render_names_in_many_scripts() {
         }
     }
 }
+
+#[test]
+fn select_takes_the_whole_credits_which_move_and_delete_as_one() {
+    let mut s = demo("credits-select");
+    let dir = tmp_dir("credits-select");
+    image::RgbaImage::from_pixel(64, 32, image::Rgba([40, 90, 200, 255])).save(dir.join("sky.png")).unwrap();
+    image::RgbaImage::from_pixel(64, 32, image::Rgba([200, 90, 40, 255])).save(dir.join("logo.png")).unwrap();
+    let sheet = dir.join("look.csv");
+    std::fs::write(&sheet, "Body,Page Style\nFIRST,Night\nSECOND,Night\n{{Pic logo.png}},Sky\n").unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet, "styling": LOOK})).unwrap();
+    let pages = clips(&v);
+    let mut all: Vec<ClipId> = pages.clone();
+    for c in v["clips"].as_array().unwrap() {
+        for k in ["pictures", "backgroundClips"] {
+            all.extend(c[k].as_array().unwrap().iter().map(|x| ClipId(x.as_u64().unwrap())));
+        }
+    }
+    assert_eq!(all.len(), 7, "three pages, three backgrounds and a picture: {v}");
+    // a second import is credits of its own
+    s.execute("playhead.set", json!({"seconds": 1200})).unwrap();
+    let other = clips(&s.execute("graphics.credits.import", json!({"csv": SHEET})).unwrap());
+
+    // from any page, given or selected; no undo step
+    let undo = s.history.undo.len();
+    let sorted = |v: &[ClipId]| {
+        let mut v = v.to_vec();
+        v.sort_by_key(|c| c.0);
+        v
+    };
+    s.execute("timeline.select", json!({"clips": [pages[1].0]})).unwrap();
+    let r = s.execute("graphics.credits.select", json!({})).unwrap();
+    assert_eq!((r["clip"].as_u64(), r["pages"].as_u64(), r["group"].as_u64()), (Some(pages[0].0), Some(3), v["group"].as_u64()));
+    assert_eq!(sorted(&s.state.selection), sorted(&all));
+    s.execute("timeline.select", json!({"clips": []})).unwrap();
+    s.execute("graphics.credits.select", json!({"clip": pages[2].0})).unwrap();
+    assert_eq!(sorted(&s.state.selection), sorted(&all));
+    assert!(!s.state.selection.contains(&other[0]));
+    assert_eq!(s.history.undo.len(), undo);
+
+    // one move takes everything, one undo brings it back
+    let starts = |s: &Session| all.iter().map(|c| item(s, *c).start).collect::<Vec<_>>();
+    let before = starts(&s);
+    let by = s.sequence_rate().snap(Tick::from_seconds_f64(100.0));
+    let moves: Vec<Value> = s
+        .state
+        .selection
+        .iter()
+        .map(|c| json!({"clip": c.0, "track": s.active_sequence().unwrap().video_tracks[track_of(&s, *c)].id.0, "time": (item(&s, *c).start + by).0}))
+        .collect();
+    s.execute("timeline.move", json!({"moves": moves})).unwrap();
+    assert_eq!(starts(&s), before.iter().map(|t| *t + by).collect::<Vec<_>>());
+    assert_eq!(s.history.undo.len(), undo + 1);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(starts(&s), before);
+
+    // a copy is credits of its own, whole again
+    s.execute("graphics.credits.select", json!({"clip": pages[0].0})).unwrap();
+    s.execute("edit.copy", json!({})).unwrap();
+    s.execute("playhead.set", json!({"seconds": 1800})).unwrap();
+    s.execute("edit.paste", json!({})).unwrap();
+    let pasted = s.state.selection.clone();
+    assert_eq!(pasted.len(), all.len());
+    let page = *pasted.iter().find(|c| item(&s, **c).graphic.is_some_and(|g| g.credits.is_some())).unwrap();
+    s.execute("graphics.credits.select", json!({"clip": page.0})).unwrap();
+    assert_eq!(sorted(&s.state.selection), sorted(&pasted));
+
+    // deleting the selection leaves nothing of the first credits; a missing picture is no error
+    s.execute("edit.clear", json!({"clips": [all[6].0]})).unwrap();
+    s.execute("graphics.credits.select", json!({"clip": pages[0].0})).unwrap();
+    assert_eq!(s.state.selection.len(), all.len() - 1);
+    s.execute("edit.clear", json!({})).unwrap();
+    assert!(all.iter().all(|c| s.active_sequence().unwrap().find_item(*c).is_none()));
+    assert!(s.active_sequence().unwrap().find_item(other[0]).is_some());
+
+    // no page of credits: an error, nothing selected
+    s.execute("timeline.select", json!({"clips": []})).unwrap();
+    assert!(!s.is_enabled("graphics.credits.select"));
+    assert!(s.execute("graphics.credits.select", json!({})).is_err());
+    assert!(s.execute("graphics.credits.select", json!({"clip": pages[0].0})).is_err());
+    assert!(s.execute("graphics.credits.select", json!({"clip": u64::MAX})).is_err());
+}
+
+#[test]
+fn placed_credits_are_previewed_from_their_clip() {
+    let mut s = demo("credits-preview-placed");
+    let v = s.execute("graphics.credits.import", json!({"csv": SHEET})).unwrap();
+    let c = clips(&v);
+    let sheet = s.execute("graphics.credits.preview", json!({"csv": SHEET})).unwrap();
+    let placed = s.execute("graphics.credits.preview", json!({"clip": c[1].0})).unwrap();
+    assert_eq!(placed["pages"], sheet["pages"]);
+    let t = s.execute("graphics.credits.thumbnail", json!({"clip": c[0].0, "page": 1, "width": 64})).unwrap();
+    assert_eq!((t["page"].as_u64(), t["pages"].as_u64()), (Some(1), Some(2)));
+    // the sequence names the credits' pages
+    let q = s.execute("sequence.inspect", json!({})).unwrap();
+    let marked: Vec<u64> = q["video"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|t| t["items"].as_array().unwrap())
+        .filter(|i| i["credits"] == v["group"])
+        .map(|i| i["clip"].as_u64().unwrap())
+        .collect();
+    assert_eq!(marked, vec![c[0].0, c[1].0]);
+    assert!(s.execute("graphics.credits.preview", json!({"clip": u64::MAX})).is_err());
+    assert!(s.execute("graphics.credits.preview", json!({})).is_err());
+}

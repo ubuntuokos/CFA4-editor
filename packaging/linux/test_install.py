@@ -136,8 +136,10 @@ class InstallTests(unittest.TestCase):
         result = self.install("--prefix", prefix)
         self.assertEqual(result.returncode, 0, result.stderr)
         entry = (prefix / "share/applications" / f"{APP_ID}.credits.desktop").read_text()
-        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" %f\n', entry)
+        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" --credits %f\n', entry)
         self.assertIn(f"TryExec={prefix}/bin/cfa4-qt\n", entry)
+        self.assertNotIn("NoDisplay", entry)
+        self.assertIn(f"Icon={APP_ID}.credits\n", entry)
         self.assertIn("MimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;", entry)
         if shutil.which("desktop-file-validate"):
             subprocess.run(["desktop-file-validate", str(prefix / "share/applications" / f"{APP_ID}.credits.desktop")], check=True)
@@ -398,6 +400,10 @@ class InstallTests(unittest.TestCase):
         helper = binaries / "cfa4-system-helper"
         helper.write_text("#!/bin/sh\necho 'CFA4 helper fixture'\n")
         helper.chmod(0o755)
+        # the PostgreSQL cluster setup the helper and the postinst run (CFA4-DATA-PG-001 PG-V3)
+        db_setup = binaries / "cfa4-db-setup"
+        db_setup.write_text("#!/bin/sh\necho 'CFA4 db-setup fixture'\n")
+        db_setup.chmod(0o755)
         # the model downloader ships next to cfa4-cli (gaps.md G19)
         fetch = binaries / "cfa4-fetch"
         fetch.write_text("#!/bin/sh\necho 'CFA4 fetch fixture'\n")
