@@ -2172,6 +2172,8 @@ mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
 #[cfg(test)]
+mod smart_cut_bench_tests;
+#[cfg(test)]
 mod smart_cut_mkv_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
