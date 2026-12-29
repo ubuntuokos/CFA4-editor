@@ -1219,7 +1219,7 @@ A többi 958 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `media_index.rs` | enum | `DependencyStatus` |
 | `cfa4-testkit` | `fixtures.rs` | enum | `Status` |
 
-### Hang (61)
+### Hang (62)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1274,6 +1274,7 @@ A többi 958 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-project` | `mixer.rs` | struct | `MixerStrip` |
 | `cfa4-project` | `multicam.rs` | enum | `MulticamAudio` |
 | `cfa4-project` | `object.rs` | struct | `ObjectSample` |
+| `cfa4-project` | `studio.rs` | struct | `AudioMix` |
 | `cfa4-qc` | `audio.rs` | struct | `AudioFacts` |
 | `cfa4-qc` | `target.rs` | struct | `AudioTarget` |
 | `cfa4-qc` | `target.rs` | struct | `LoudnessTarget` |

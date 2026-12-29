@@ -1482,6 +1482,13 @@
   },
   {
    "class": "audio",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "studio.rs",
+   "name": "AudioMix"
+  },
+  {
+   "class": "audio",
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "audio.rs",
