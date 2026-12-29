@@ -292,3 +292,81 @@ def test_new_sequence_editing_the_size_leaves_the_profile(app: Any) -> None:
         dialog2.deleteLater()
     finally:
         dialog.deleteLater()
+
+
+HDR = {**USER, "description": "HDR 44k", "pixelAspect": [1, 1], "width": 1920, "displayAspect": [16, 9], "sampleRate": 44_100, "workingSpace": "rec2100-pq"}
+
+
+def test_draft_and_params_carry_the_optional_audio_rate_and_colour_space() -> None:
+    d = sp.draft_from(HDR)
+    assert (d.sample_rate, d.working_space) == (44_100, "rec2100-pq")
+    params = sp.profile_params(d)
+    assert (params["sampleRate"], params["workingSpace"]) == (44_100, "rec2100-pq")
+    plain = sp.profile_params(sp.draft_from(USER))
+    assert "sampleRate" not in plain and "workingSpace" not in plain
+    # damaged values read as "do not change"
+    for bad in (True, 0, 7_999, 384_001, 1.5, "48000", None, [48_000]):
+        assert sp.draft_from({**USER, "sampleRate": bad}).sample_rate is None, bad
+    for bad in ("aces", "", 709, None, True):
+        assert sp.draft_from({**USER, "workingSpace": bad}).working_space is None, bad
+
+
+def test_editor_sets_and_clears_the_audio_rate_and_colour_space(app: Any) -> None:
+    engine = Engine([BUILTIN, USER])
+    ed = sp.ProfileEditor(None, engine, sp.draft_from(USER), engine.profiles, "My HDV")
+    try:
+        assert ed.sample_rate.currentIndex() == 0 and ed.working_space.currentIndex() == 0
+        assert ed.sample_rate.itemText(0) == "Do not change"
+        ed.sample_rate.setCurrentIndex(ed.sample_rate.findData(96_000))
+        ed.working_space.setCurrentIndex(ed.working_space.findData("rec2100-hlg"))
+        ed.ok.click()
+        saved = [p for c, p in engine.sent if c == "sequenceProfiles.save"][-1]["profile"]
+        assert (saved["sampleRate"], saved["workingSpace"]) == (96_000, "rec2100-hlg")
+        ed2 = sp.ProfileEditor(None, engine, sp.draft_from(HDR), engine.profiles, "HDR 44k")
+        assert ed2.sample_rate.currentData() == 44_100 and ed2.working_space.currentData() == "rec2100-pq"
+        ed2.sample_rate.setCurrentIndex(0)
+        ed2.working_space.setCurrentIndex(0)
+        assert (ed2.d.sample_rate, ed2.d.working_space) == (None, None)
+        # a rate outside the usual list is shown, not lost
+        odd = sp.ProfileEditor(None, engine, sp.draft_from({**HDR, "sampleRate": 22_050}), engine.profiles, "HDR 44k")
+        assert odd.sample_rate.currentData() == 22_050
+        odd.deleteLater()
+        ed2.deleteLater()
+    finally:
+        ed.deleteLater()
+
+
+def test_new_sequence_from_a_v2_profile_takes_its_rate_and_colour_space_and_the_dialog_wins(app: Any) -> None:
+    dialog, sent = _new_sequence_dialog([BUILTIN, HDR])
+    try:
+        dialog.preset.setCurrentIndex(2)
+        dialog.preset.activated.emit(2)
+        assert (dialog.d.sample_rate, dialog.d.working_space) == (44_100, "rec2100-pq")
+        assert dialog.sample_rate.currentData() == 44_100
+        dialog.ok.click()
+        assert [c for c, _ in sent] == ["file.newSequence", "sequenceProfiles.apply", "sequence.settings"]
+        assert sent[0][1]["sampleRate"] == 44_100
+        assert sent[2][1] == {"sampleRate": 44_100, "workingSpace": "rec2100-pq"}
+    finally:
+        dialog.deleteLater()
+    # an edit by hand after picking the profile is kept (the profile's apply must not undo it)
+    dialog, sent = _new_sequence_dialog([BUILTIN, HDR])
+    try:
+        dialog.preset.setCurrentIndex(2)
+        dialog.preset.activated.emit(2)
+        i = dialog.sample_rate.findData(96_000)
+        dialog.sample_rate.setCurrentIndex(i)
+        dialog.sample_rate.activated.emit(i)
+        dialog.ok.click()
+        assert sent[-1][1]["sampleRate"] == 96_000 and sent[-1][1]["workingSpace"] == "rec2100-pq"
+    finally:
+        dialog.deleteLater()
+    # a profile without the two fields sends no extra settings
+    dialog, sent = _new_sequence_dialog([BUILTIN, USER])
+    try:
+        dialog.preset.setCurrentIndex(1)
+        dialog.preset.activated.emit(1)
+        dialog.ok.click()
+        assert [c for c, _ in sent] == ["file.newSequence", "sequenceProfiles.apply"]
+    finally:
+        dialog.deleteLater()

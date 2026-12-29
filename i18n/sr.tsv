@@ -7124,3 +7124,4 @@ export.summary	Low	низак
 	The studio {name} could not be loaded: {error}	Студио {name} није могуће учитати: {error}
 	Audio Input	Аудио улаз
 	Audio Output	Аудио излаз
+	Do not change	Не мењај

@@ -7125,3 +7125,4 @@ export.summary	Low	düşük
 	The studio {name} could not be loaded: {error}	{name} stüdyosu yüklenemedi: {error}
 	Audio Input	Ses girişi
 	Audio Output	Ses çıkışı
+	Do not change	Değiştirme

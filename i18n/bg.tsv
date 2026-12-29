@@ -7127,3 +7127,4 @@ export.summary	Low	ниско
 	The studio {name} could not be loaded: {error}	Студиото {name} не можа да бъде заредено: {error}
 	Audio Input	Аудиовход
 	Audio Output	Аудиоизход
+	Do not change	Без промяна

@@ -7126,3 +7126,4 @@ export.summary	Low	låg
 	The studio {name} could not be loaded: {error}	Studion {name} kunde inte läsas in: {error}
 	Audio Input	Ljudingång
 	Audio Output	Ljudutgång
+	Do not change	Ändra inte

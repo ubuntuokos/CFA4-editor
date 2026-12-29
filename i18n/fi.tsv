@@ -7126,3 +7126,4 @@ export.summary	Low	matala
 	The studio {name} could not be loaded: {error}	Studiota {name} ei voitu ladata: {error}
 	Audio Input	Äänitulo
 	Audio Output	Äänilähtö
+	Do not change	Älä muuta

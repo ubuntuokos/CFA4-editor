@@ -7126,3 +7126,4 @@ export.summary	Low	χαμηλή
 	The studio {name} could not be loaded: {error}	Δεν ήταν δυνατή η φόρτωση του στούντιο {name}: {error}
 	Audio Input	Είσοδος ήχου
 	Audio Output	Έξοδος ήχου
+	Do not change	Χωρίς αλλαγή
