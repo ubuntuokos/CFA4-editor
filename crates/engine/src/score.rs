@@ -10,6 +10,7 @@
 //! | `score.setTempo` | the tempo at a position |
 //! | `score.hitPoint.add` | lock a picture position to a bar and beat |
 //! | `score.import` / `score.export` | Standard MIDI File and MusicXML |
+//! | `score.render` | the score as a WAV file, on an SF2/SFZ instrument or the built-in synth |
 //!
 //! All times are ticks from the start of the sequence.
 
@@ -17,7 +18,7 @@ use std::io::Read;
 use std::path::Path;
 use std::sync::Arc;
 
-use cfa4_midi::{HitPoint, MidiError, MidiNote, MidiTrack, ScoreDocument};
+use cfa4_midi::{BankSampler, BuiltinSynth, HitPoint, MidiError, MidiNote, MidiTrack, SamplerEngine, ScoreDocument};
 use cfa4_project::ItemId;
 use cfa4_time::Tick;
 use serde_json::{Value, json};
@@ -254,6 +255,41 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"path": path.display().to_string(), "bytes": bytes.len()}))
 }
 
+/// Sample rate of rendered score audio (D8).
+const RENDER_RATE: u32 = cfa4_midi::DEFAULT_SAMPLE_RATE;
+/// Silence after the last note, for the instrument's release.
+const RENDER_TAIL_SECONDS: usize = 2;
+
+fn render(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.render";
+    let score = current(s, cmd)?;
+    let path = Path::new(str_p(p, "path").ok_or_else(|| bad(cmd, "need `path`"))?);
+    if !path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("wav")) {
+        return Err(bad(cmd, "the file must be .wav"));
+    }
+    if score.tracks.iter().all(|t| t.notes.is_empty()) {
+        return Err(bad(cmd, "the score has no notes"));
+    }
+    let end = usize::try_from(score.duration().to_units_floor(i64::from(RENDER_RATE))).unwrap_or(usize::MAX);
+    let frames = end.saturating_add(RENDER_TAIL_SECONDS * RENDER_RATE as usize);
+    if frames > cfa4_midi::MAX_RENDER_FRAMES {
+        return Err(bad(cmd, "the score is longer than ten minutes"));
+    }
+    let audio = match str_p(p, "instrument").filter(|i| !i.is_empty()) {
+        Some(instrument) => {
+            let bank: u16 = narrow(int(p, "bank", cmd)?.unwrap_or(0), "bank", cmd)?;
+            let program: u16 = narrow(int(p, "program", cmd)?.unwrap_or(0), "program", cmd)?;
+            let instrument = cfa4_midi::open_instrument(Path::new(instrument), bank, program).map_err(midi(cmd))?;
+            BankSampler::new(instrument, RENDER_RATE).map_err(midi(cmd))?.render_offline(&score, frames)
+        }
+        None => BuiltinSynth::default_48k().render_offline(&score, frames),
+    }
+    .map_err(midi(cmd))?;
+    let bytes = cfa4_midi::write_wav(&audio).map_err(midi(cmd))?;
+    cfa4_format::atomic_write(path, &bytes).map_err(|e| bad(cmd, e.to_string()))?;
+    Ok(json!({"path": path.display().to_string(), "frames": frames, "sampleRate": RENDER_RATE}))
+}
+
 pub(crate) fn commands() -> Vec<CommandSpec> {
     let c = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: has_seq, run, journal: true };
     let q = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: has_seq, run, journal: false };
@@ -272,5 +308,6 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("score.hitPoint.add", "Add Hit Point", r#"{"id":str,"video":ticks,"bar":n,"beat":n?}"#, hit_point_add),
         c("score.import", "Import Score", r#"{"path":str}"#, import),
         q("score.export", "Export Score", r#"{"path":str}"#, export),
+        q("score.render", "Render Score Audio", r#"{"path":str,"instrument":str?,"bank":n?,"program":n?}"#, render),
     ]
 }

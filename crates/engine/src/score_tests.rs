@@ -98,3 +98,20 @@ fn the_score_survives_saving_the_project() {
     other.execute("file.open", json!({"path": path})).unwrap();
     assert_eq!(other.execute("score.get", json!({})).unwrap()["score"], before);
 }
+
+#[test]
+fn the_score_renders_to_a_wav_file() {
+    let dir = TempDir::new();
+    let mut s = with_score();
+    let path = dir.0.join("score.wav");
+    let r = s.execute("score.render", json!({"path": path})).unwrap();
+    assert_eq!(r["sampleRate"], 48_000);
+    let bytes = std::fs::read(&path).unwrap();
+    assert_eq!(&bytes[..4], b"RIFF");
+    assert_eq!(bytes.len() as u64, 44 + r["frames"].as_u64().unwrap() * 8);
+    assert!(bytes[44..].iter().any(|b| *b != 0), "not silent");
+    for p in [json!({"path": dir.0.join("score.mp3")}), json!({"path": dir.0.join("x.wav"), "instrument": dir.0.join("missing.sf2")})] {
+        assert!(s.execute("score.render", p.clone()).is_err(), "{p}");
+    }
+    assert!(!dir.0.join("x.wav").exists());
+}

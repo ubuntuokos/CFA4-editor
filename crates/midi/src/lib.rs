@@ -26,7 +26,7 @@ pub mod tempo;
 #[cfg(test)]
 mod tests;
 
-pub use bank::{BankSampler, Instrument, Zone, open_instrument, write_wav};
+pub use bank::{BankSampler, Instrument, MAX_RENDER_FRAMES, Zone, open_instrument, write_wav};
 pub use edit::{add_hit_point, align_hit_points, quantize, replace_note, set_hit_point_video, transpose, velocity_scale};
 pub use error::MidiError;
 pub use host::{ContractPluginHost, CrashSimulatingHost, HostError, IsolatedPluginHost, PluginId, PluginKind};

@@ -232,6 +232,8 @@ impl SamplerEngine for BuiltinSynth {
         let mut left = vec![0.0f32; frames];
         let mut right = vec![0.0f32; frames];
         let sr = self.sample_rate as i64;
+        let limit = crate::bank::MAX_VOICE_FRAMES;
+        let mut work = 0u64;
         for track in &score.tracks {
             for note in &track.notes {
                 let start = tick_to_frame(note.start, sr);
@@ -243,6 +245,10 @@ impl SamplerEngine for BuiltinSynth {
                 let amp = f32::from(note.velocity) / 127.0 * 0.2;
                 let from = start.max(0) as usize;
                 let to = end.min(frames as i64).max(0) as usize;
+                work += to.saturating_sub(from) as u64;
+                if work > limit {
+                    return Err(MidiError::range("score", "too many notes sounding to render"));
+                }
                 for i in from..to {
                     let t = i as f32 / self.sample_rate as f32;
                     let env = envelope(i - from, to.saturating_sub(from));
