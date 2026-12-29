@@ -163,7 +163,11 @@ pub enum TimingState {
     Stale,
 }
 
-/// One word or syllable time range (carried over from a transcript).
+/// One word or syllable time range (carried over from a transcript or an ASS karaoke tag).
+///
+/// `start` and `end` are **offsets from the start of the cue** (not sequence time), so moving a
+/// cue, a ripple or a retime of the whole track keeps its word times valid. Cutting a cue
+/// (split, trim, overwrite) goes through [`CueExt::clip_words`].
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct WordTime {
     pub start: Tick,
@@ -240,7 +244,55 @@ fn finite_in(v: f32, lo: f32, hi: f32) -> bool {
     v.is_finite() && v >= lo && v <= hi
 }
 
+/// A fresh stable cue identity (UUIDv7, lower-case hyphenated).
+pub fn new_cue_uuid() -> String {
+    uuid::Uuid::now_v7().to_string()
+}
+
 impl CueExt {
+    /// Gives the cue a new identity (copies and the right half of a split are new cues).
+    pub fn renew_uuid(&mut self) {
+        self.cue_uuid = new_cue_uuid();
+    }
+
+    /// Gives the cue an identity when it has none.
+    pub fn ensure_uuid(&mut self) {
+        if self.cue_uuid.is_empty() {
+            self.renew_uuid();
+        }
+    }
+
+    /// Appends `other` word times shifted by `by` (joining two cues); stops at [`MAX_WORD_TIMES`].
+    pub fn append_words(&mut self, other: &[crate::WordTime], by: Tick) {
+        for w in other {
+            if self.word_times.len() >= MAX_WORD_TIMES {
+                break;
+            }
+            self.word_times.push(crate::WordTime {
+                start: Tick(w.start.0.saturating_add(by.0)),
+                end: Tick(w.end.0.saturating_add(by.0)),
+                confidence: w.confidence,
+            });
+        }
+    }
+
+    /// Keeps the word times inside the window `head .. head + len` of the cue and rebases them to
+    /// the start of that window: used when a cue is cut, trimmed or split. A word partly outside
+    /// the window is clamped to it; a word wholly outside goes.
+    pub fn clip_words(&mut self, head: Tick, len: Tick) {
+        if self.word_times.is_empty() {
+            return;
+        }
+        let tail = head.0.saturating_add(len.0.max(0));
+        self.word_times = std::mem::take(&mut self.word_times)
+            .into_iter()
+            .filter_map(|w| {
+                let (s, e) = (w.start.0.max(head.0), w.end.0.min(tail));
+                (e > s).then(|| crate::WordTime { start: Tick(s.saturating_sub(head.0)), end: Tick(e.saturating_sub(head.0)), confidence: w.confidence })
+            })
+            .collect();
+    }
+
     /// Validates what a file could have damaged. `cue` names the cue in the message.
     pub fn check(&self, cue: &str) -> Result<(), String> {
         if self.word_times.len() > MAX_WORD_TIMES {

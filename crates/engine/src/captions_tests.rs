@@ -596,6 +596,35 @@ fn ass_import_keeps_styles_and_export_writes_them_back() {
     assert_eq!(back.events[0].text, "Hello\\Nworld");
 }
 
+/// F3.6 prerequisite: every imported cue gets a stable `cue_uuid` (ASS and the other formats), and
+/// ASS karaoke tags become word times (offsets from the cue start).
+#[test]
+fn imported_cues_get_uuids_and_ass_karaoke_becomes_word_times() {
+    let dir = std::env::temp_dir().join(format!("fc-uuid-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let ass = dir.join("k.ass");
+    let text = "[Script Info]\nPlayResX: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,40,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,-1,0,0,0,100,100,0,0,1,2,1,8,10,10,30,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\\k50}Ka{\\k150}ra\nDialogue: 0,0:00:04.00,0:00:05.00,Default,,0,0,0,,plain\n";
+    std::fs::write(&ass, text).unwrap();
+    let srt = dir.join("a.srt");
+    std::fs::write(&srt, "1\n00:00:01,000 --> 00:00:02,000\none\n\n2\n00:00:03,000 --> 00:00:04,000\ntwo\n").unwrap();
+    let mut s = demo();
+    s.execute("captions.import", json!({"path": ass.to_string_lossy()})).unwrap();
+    s.execute("captions.import", json!({"path": srt.to_string_lossy()})).unwrap();
+    let q = s.active_sequence().unwrap();
+    let mut all = std::collections::HashSet::new();
+    for t in &q.caption_tracks {
+        for c in &t.captions {
+            assert!(!c.ext.cue_uuid.is_empty());
+            assert!(all.insert(c.ext.cue_uuid.clone()), "uuids are distinct across tracks");
+        }
+    }
+    assert_eq!(all.len(), 4);
+    let karaoke = q.caption_tracks.iter().flat_map(|t| t.captions.iter()).find(|c| c.text.contains("Ka")).unwrap();
+    let cs = cfa4_time::TICKS_PER_SECOND / 100;
+    let w: Vec<(i64, i64)> = karaoke.ext.word_times.iter().map(|w| (w.start.0, w.end.0)).collect();
+    assert_eq!(w, vec![(0, 50 * cs), (50 * cs, 200 * cs)].into_iter().map(|(a, b)| (a, b.min(karaoke.duration.0))).collect::<Vec<_>>());
+}
+
 /// F2.5: a stale-revision error says what changed since the caller's revision, and
 /// `captions.changes` returns the logged steps with a UUIDv7 `opId`.
 #[test]
