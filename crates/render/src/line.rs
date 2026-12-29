@@ -11,7 +11,7 @@ use cfa4_geom::Vec2;
 use cfa4_project::graphic::{LINE_MAX_POINTS, LayerContent, LayerSpec, SHAPE_LINE, ShapeProps};
 use cfa4_project::graphic_design::LineEnd;
 
-use crate::graphic_clip::{layer_matrix, layer_quad};
+use crate::graphic_clip::{layer_local_bounds, layer_matrix};
 
 /// Coordinates further from the layer origin than this are clamped.
 const LIMIT: f32 = 1.0e6;
@@ -148,7 +148,15 @@ pub fn connectable(spec: &LayerSpec) -> bool {
 
 /// The edge middles (left, top, right, bottom) and the centre of a layer's box on the canvas.
 fn anchors(spec: &LayerSpec) -> ([Vec2; 4], Vec2) {
-    let [tl, tr, br, bl] = layer_quad(spec);
+    // a text's background card is part of its box: a line ends at the card, not under it
+    let pad = match (&spec.content, spec.appearance.background) {
+        (LayerContent::Text(_), Some((_, pad, _))) if pad.is_finite() => pad.max(0.0),
+        _ => 0.0,
+    };
+    let [x0, y0, x1, y1] = layer_local_bounds(spec);
+    let m = layer_matrix(spec);
+    let at = |x: f32, y: f32| m.apply(Vec2::new(f64::from(x), f64::from(y)));
+    let [tl, tr, br, bl] = [at(x0 - pad, y0 - pad), at(x1 + pad, y0 - pad), at(x1 + pad, y1 + pad), at(x0 - pad, y1 + pad)];
     let mid = |a: Vec2, b: Vec2| Vec2::new((a.x + b.x) / 2.0, (a.y + b.y) / 2.0);
     ([mid(tl, bl), mid(tl, tr), mid(tr, br), mid(bl, br)], mid(tl, br))
 }

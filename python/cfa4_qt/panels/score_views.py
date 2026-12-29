@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import QKeyEvent, QMouseEvent, QPainter, QPaintEvent, QPen
+from PySide6.QtGui import QColor, QKeyEvent, QMouseEvent, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import QWidget
 
 from ..design import scale
@@ -219,62 +220,82 @@ class StaffView(_ScoreView):
         self.setObjectName("score.staff")
         self.setMinimumHeight(scale.px(160))
 
-    def bass_clef(self) -> bool:
-        notes = self.notes()
-        return bool(notes) and sum(int(n["pitch"]) for n in notes) / len(notes) < 60
-
     def paintEvent(self, e: QPaintEvent) -> None:
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         area = QRectF(e.rect())
         palette = self.palette()
         p.fillRect(area, palette.base())
-        ink = palette.text().color()
         half = scale.px(5)  # half the distance of two staff lines: one diatonic step
-        bass = self.bass_clef()
-        bottom_step = 18 if bass else 30  # G2 or E4, the lowest line
-        bottom = self.height() / 2 + 4 * half
-        p.setPen(QPen(ink, 1))
-        for line in range(5):
-            y = bottom - 2 * line * half
-            p.drawLine(QPointF(area.left(), y), QPointF(area.right(), y))
-        font = p.font()
-        font.setPixelSize(6 * half)
-        p.setFont(font)
-        # the clef letter sits on its own line: F on the fourth, G on the second
-        clef_y = bottom - (6 if bass else 2) * half
-        p.drawText(QRectF(0, clef_y - 4 * half, self.margin, 8 * half), Qt.AlignmentFlag.AlignCenter, "F" if bass else "G")
-        for q in self.bars[1:]:
-            x = self.x_of(q) - half
-            p.drawLine(QPointF(x, bottom - 8 * half), QPointF(x, bottom))
-        font.setPixelSize(3 * half)
-        p.setFont(font)
-        for n in self.notes():
-            pitch = int(n["pitch"])
-            start = quarters(self.segments, int(n["start"]))
-            length = quarters(self.segments, int(n["start"]) + int(n["duration"])) - start
-            x = self.x_of(start) + half
-            if x < area.left() - 40 or x > area.right() + 40:
-                continue
-            step = (pitch // 12 - 1) * 7 + STEPS[pitch % 12]
-            y = bottom - (step - bottom_step) * half
-            for extra in range(bottom_step - 2, step - 1, -2):
-                ly = bottom - (extra - bottom_step) * half
-                p.drawLine(QPointF(x - 2 * half, ly), QPointF(x + 2 * half, ly))
-            for extra in range(bottom_step + 10, step + 1, 2):
-                ly = bottom - (extra - bottom_step) * half
-                p.drawLine(QPointF(x - 2 * half, ly), QPointF(x + 2 * half, ly))
-            if pitch % 12 in BLACK_KEYS:
-                p.drawText(QPointF(x - 3.5 * half, y + half), "#")
-            p.setBrush(ink if length < 1.99 else Qt.BrushStyle.NoBrush)
-            p.drawEllipse(QPointF(x, y), 1.3 * half, half)
-            if length >= 3.99:
-                continue
-            up = step < bottom_step + 4
-            sx = x + 1.3 * half if up else x - 1.3 * half
-            sy = y - 7 * half if up else y + 7 * half
-            p.drawLine(QPointF(sx, y), QPointF(sx, sy))
-            for flag in range((length < 0.99) + (length < 0.49)):
-                fy = sy + (flag * 2 * half if up else -flag * 2 * half)
-                p.drawLine(QPointF(sx, fy), QPointF(sx + 2 * half, fy + (2 * half if up else -2 * half)))
+        draw_staff(
+            p, self.notes(), self.segments, self.bars[1:], self.x_of, palette.text().color(),
+            bass_clef(self.notes()), self.height() / 2 + 4 * half, half, area.left(), area.right(), self.margin,
+        )
         p.end()
+
+
+def bass_clef(notes: list[dict[str, Any]]) -> bool:
+    return bool(notes) and sum(int(n["pitch"]) for n in notes) / len(notes) < 60
+
+
+def draw_staff(
+    p: QPainter,
+    notes: list[dict[str, Any]],
+    segments: list[tuple[int, float, int]],
+    bar_lines: list[float],
+    x_of: Callable[[float], float],
+    ink: QColor,
+    bass: bool,
+    bottom: float,
+    half: float,
+    left: float,
+    right: float,
+    margin: float,
+) -> None:
+    """One staff with its clef at ``left``, lines up to ``right``; ``bottom`` is the lowest line.
+    Draws the notes and bar lines that fall between the two."""
+    bottom_step = 18 if bass else 30  # G2 or E4, the lowest line
+    p.setPen(QPen(ink, max(1.0, half / 8)))
+    for line in range(5):
+        y = bottom - 2 * line * half
+        p.drawLine(QPointF(left, y), QPointF(right, y))
+    font = p.font()
+    font.setPixelSize(int(6 * half))
+    p.setFont(font)
+    # the clef letter sits on its own line: F on the fourth, G on the second
+    clef_y = bottom - (6 if bass else 2) * half
+    p.drawText(QRectF(0, clef_y - 4 * half, margin, 8 * half), Qt.AlignmentFlag.AlignCenter, "F" if bass else "G")
+    for q in bar_lines:
+        x = x_of(q) - half
+        if left <= x <= right:
+            p.drawLine(QPointF(x, bottom - 8 * half), QPointF(x, bottom))
+    font.setPixelSize(int(3 * half))
+    p.setFont(font)
+    for n in notes:
+        pitch = int(n["pitch"])
+        start = quarters(segments, int(n["start"]))
+        length = quarters(segments, int(n["start"]) + int(n["duration"])) - start
+        x = x_of(start) + half
+        if x < left - 8 * half or x > right + 8 * half:
+            continue
+        step = (pitch // 12 - 1) * 7 + STEPS[pitch % 12]
+        y = bottom - (step - bottom_step) * half
+        for extra in range(bottom_step - 2, step - 1, -2):
+            ly = bottom - (extra - bottom_step) * half
+            p.drawLine(QPointF(x - 2 * half, ly), QPointF(x + 2 * half, ly))
+        for extra in range(bottom_step + 10, step + 1, 2):
+            ly = bottom - (extra - bottom_step) * half
+            p.drawLine(QPointF(x - 2 * half, ly), QPointF(x + 2 * half, ly))
+        if pitch % 12 in BLACK_KEYS:
+            p.drawText(QPointF(x - 3.5 * half, y + half), "#")
+        p.setBrush(ink if length < 1.99 else Qt.BrushStyle.NoBrush)
+        p.drawEllipse(QPointF(x, y), 1.3 * half, half)
+        if length >= 3.99:
+            continue
+        up = step < bottom_step + 4
+        sx = x + 1.3 * half if up else x - 1.3 * half
+        sy = y - 7 * half if up else y + 7 * half
+        p.drawLine(QPointF(sx, y), QPointF(sx, sy))
+        for flag in range((length < 0.99) + (length < 0.49)):
+            fy = sy + (flag * 2 * half if up else -flag * 2 * half)
+            p.drawLine(QPointF(sx, fy), QPointF(sx + 2 * half, fy + (2 * half if up else -2 * half)))

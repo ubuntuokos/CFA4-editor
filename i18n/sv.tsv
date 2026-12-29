@@ -7249,3 +7249,61 @@ export.summary	Low	låg
 	Template manifest	Mallmanifest
 	Texture Compression…	Texturkomprimering…
 	Valid: {files} files checked	Giltig: {files} filer kontrollerade
+	H.266/VVC software encoding (VVenC)	H.266/VVC-programvarukodning (VVenC)
+	Import notes	Anmärkningar vid import
+	Export notes	Anmärkningar vid export
+	Caption files	Undertextfiler
+	No camera parallax: using the Subspace Warp	Ingen kameraparallax: Subspace Warp används
+	No camera pose found: using the Subspace Warp	Ingen kameraposition hittades: Subspace Warp används
+	Shows the 3-D Camera effect that was rendered last.	Visar den senast renderade 3D-kameraeffekten.
+	Do not change	Ändra inte
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Målcertifikat…
+	Choose the KDM files	Välj KDM-filerna
+	KDM files (*.xml);;All files (*)	KDM-filer (*.xml);;Alla filer (*)
+	Choose the target device certificate	Välj målenhetens certifikat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikat (*.pem *.crt *.cer *.der);;Alla filer (*)
+	No KDM selected	Ingen KDM vald
+	KDM files: {n}	KDM-filer: {n}
+	Target certificate: {name}	Målcertifikat: {name}
+	KDM checks	KDM-kontroller
+	All KDMs	Alla KDM:er
+	Choose Instrument…	Välj instrument…
+	Built-in synthesizer	Inbyggd synthesizer
+	Preset number	Förinställningens nummer
+	Render Audio…	Rendera ljud…
+	Export PDF…	Exportera PDF…
+	Instrument files	Instrumentfiler
+	PDF saved: {path}	PDF sparad: {path}
+	Could not write the PDF file.	PDF-filen kunde inte skrivas.
+	Explainers	Förklaringar
+	Explainer – Process	Förklaring – process
+	Explainer – Comparison	Förklaring – jämförelse
+	Explainer – Timeline	Förklaring – tidslinje
+	Explainer – Big Number	Förklaring – stort tal
+	Explainer – List	Förklaring – lista
+	Explainer – Architecture	Förklaring – arkitektur
+	Three to six steps joined by arrows.	Tre till sex steg förbundna med pilar.
+	Two sides with a heading and three points each.	Två sidor med en rubrik och tre punkter var.
+	Up to five dated events down a line.	Upp till fem daterade händelser längs en linje.
+	A large figure with a heading and an explanation.	Ett stort tal med rubrik och förklaring.
+	Up to five points that can appear one by one.	Upp till fem punkter som kan visas en i taget.
+	Four boxes joined by connectors that follow them.	Fyra rutor förbundna med kopplingar som följer dem.
+	Step {n}	Steg {n}
+	Show Step {n}	Visa steg {n}
+	Event {n}	Händelse {n}
+	Show Event {n}	Visa händelse {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Visa punkt {n}
+	Box {n}	Ruta {n}
+	Show Box {n}	Visa ruta {n}
+	Left Heading	Vänster rubrik
+	Right Heading	Höger rubrik
+	Left Point {n}	Vänster punkt {n}
+	Right Point {n}	Höger punkt {n}
+	Number Color	Talets färg
+	Caption	Bildtext
+	Import layered image	Importera bild med lager
+	{name} has several layers. How should it be imported?	{name} har flera lager. Hur ska den importeras?
+	As layers	Som lager

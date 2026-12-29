@@ -4,6 +4,7 @@ Piano Roll or as sheet music and imports or exports MIDI and MusicXML files."""
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import Qt, QTimer, Signal
@@ -15,6 +16,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPushButton,
+    QSpinBox,
     QScrollArea,
     QTabWidget,
     QVBoxLayout,
@@ -23,7 +25,8 @@ from PySide6.QtWidgets import (
 
 from ..design import scale
 from ..engine import EngineClient
-from ..i18n import tr
+from ..i18n import fmt, tr
+from .score_pdf import write_pdf
 from .score_time import DEFAULT_US, tempo_segments, ticks
 from .score_views import PianoRoll, StaffView
 
@@ -46,6 +49,21 @@ class ScorePanel(QWidget):
         self.new_button = self._button("score.new", tr("New Score"), lambda: self.command.emit("score.new", {}))
         self.import_button = self._button("score.import", tr("Import…"), self._import)
         self.export_button = self._button("score.export", tr("Export…"), self._export)
+        self.instrument = ""  # an SF2 or SFZ file; empty: the built-in synthesizer
+        self.instrument_button = self._button("score.instrument", tr("Choose Instrument…"), self._choose_instrument)
+        self.instrument_label = QLabel(tr("Built-in synthesizer"), self)
+        self.instrument_label.setObjectName("score.instrumentName")
+        self.instrument_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.program = QSpinBox(self)
+        self.program.setObjectName("score.program")
+        self.program.setRange(0, 127)
+        self.program.setToolTip(tr("Preset number"))
+        self.render_button = self._button("score.render", tr("Render Audio…"), self._render)
+        self.pdf_button = self._button("score.pdf", tr("Export PDF…"), self._export_pdf)
+        self.status = QLabel(self)
+        self.status.setObjectName("score.status")
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
+        self.status.setWordWrap(True)
         self.tracks = QComboBox(self)
         self.tracks.setObjectName("score.track")
         self.tracks.currentIndexChanged.connect(lambda _i: self._show_track())
@@ -102,6 +120,12 @@ class ScorePanel(QWidget):
         files.addWidget(self.import_button)
         files.addWidget(self.export_button)
         files.addStretch(1)
+        output_row = QHBoxLayout()
+        output_row.addWidget(self.instrument_button)
+        output_row.addWidget(self.instrument_label, 1)
+        output_row.addWidget(self.program)
+        output_row.addWidget(self.render_button)
+        output_row.addWidget(self.pdf_button)
         track_row = QHBoxLayout()
         track_row.addWidget(self.tracks, 1)
         track_row.addWidget(self.add_track_button)
@@ -120,6 +144,8 @@ class ScorePanel(QWidget):
         layout.addLayout(track_row)
         layout.addLayout(edit_row)
         layout.addWidget(self.views, 1)
+        layout.addLayout(output_row)
+        layout.addWidget(self.status)
         self.set_score(None)
 
     def _button(self, name: str, text: str, run: Any) -> QPushButton:
@@ -179,7 +205,7 @@ class ScorePanel(QWidget):
         have = score is not None
         self.new_button.setEnabled(self.sequence is not None and not have)
         self.import_button.setEnabled(self.sequence is not None)
-        for widget in (self.export_button, self.add_track_button, self.tempo, self.quantize_button):
+        for widget in (self.export_button, self.add_track_button, self.tempo, self.quantize_button, self.render_button, self.pdf_button):
             widget.setEnabled(have)
         for button in (self.remove_track_button, self.up_button, self.down_button):
             button.setEnabled(bool(tracks))
@@ -220,3 +246,34 @@ class ScorePanel(QWidget):
         path, _ = QFileDialog.getSaveFileName(self, tr("Music Score"), "score.musicxml", self._filter())
         if path:
             self.command.emit("score.export", {"path": path})
+
+    def _choose_instrument(self) -> None:
+        pattern = f"{tr('Instrument files')} (*.sf2 *.sfz)"
+        path, _ = QFileDialog.getOpenFileName(self, tr("Choose Instrument…"), "", pattern)
+        if path:
+            self.instrument = path
+            self.instrument_label.setText(Path(path).name)
+
+    def _render(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(self, tr("Render Audio…"), "score.wav", "WAV (*.wav)")
+        if path:
+            self.render_to(path)
+
+    def render_to(self, path: str) -> None:
+        """Render the score and, when that succeeded, import the file into the project."""
+        params: dict[str, Any] = {"path": path}
+        if self.instrument:
+            params |= {"instrument": self.instrument, "program": self.program.value()}
+        self.status.setText("")
+        self.engine.execute(
+            "score.render",
+            params,
+            on_reply=lambda _r, _b: self.command.emit("file.import", {"paths": [path]}),
+            on_error=self.status.setText,
+        )
+
+    def _export_pdf(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(self, tr("Export PDF…"), "score.pdf", "PDF (*.pdf)")
+        if path and self.score is not None:
+            saved = write_pdf(path, self.score)
+            self.status.setText(fmt("PDF saved: {path}", path=path) if saved else tr("Could not write the PDF file."))

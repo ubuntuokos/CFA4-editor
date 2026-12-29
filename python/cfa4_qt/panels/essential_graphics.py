@@ -173,6 +173,16 @@ def paint_glyph(p: QPainter, r: QRectF, how: str, c: QColor) -> None:
 SHAPE_LINE = 4
 
 
+def control_label(name: str) -> str:
+    """A template property's name as shown: a numbered one ("Step 2") is translated by its pattern."""
+    base, _, number = name.rpartition(" ")
+    if base and number.isdigit():
+        pattern = f"{base} {{n}}"
+        if (shown := tr(pattern)) != pattern:
+            return shown.replace("{n}", number)
+    return tr(name)
+
+
 class GlyphButton(QToolButton):
     def __init__(self, how: str, tip: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -1431,7 +1441,7 @@ class GraphicEditor(QWidget):
             return next((c.get("value") for c in (d.get("template") or {}).get("controls") or [] if c.get("id") == cid), None)
 
         for c in [x for x in tpl.get("controls") or [] if isinstance(x, dict)]:
-            cid, kind, name = c.get("id"), c.get("kind"), tr(str(c.get("name") or ""))
+            cid, kind, name = c.get("id"), c.get("kind"), control_label(str(c.get("name") or ""))
             set_ = setter(cid)
             oid = f"gfxTemplates.control.{cid}"
             if kind == "text" and c.get("param") != "enabled" and "\n" in str(c.get("value") or ""):

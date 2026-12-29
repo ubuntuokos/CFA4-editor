@@ -501,3 +501,96 @@ fn write_disc_ifo(spec: &TitleSetSpec) -> Vec<u8> {
     let _ = std::fs::remove_dir_all(&d);
     a.vts_ifo
 }
+
+fn two_title_inputs(name: &str) -> Option<(PathBuf, PathBuf, PathBuf, Vec<u8>)> {
+    let d = dir(name);
+    let (a, b) = (d.join("a"), d.join("b"));
+    std::fs::create_dir_all(&a).unwrap();
+    std::fs::create_dir_all(&b).unwrap();
+    Some((d, ffmpeg_vob(&a)?, ffmpeg_vob(&b)?, still_picture()?))
+}
+
+fn title_menu(picture: Vec<u8>, titles: u8) -> MenuSpec {
+    let buttons =
+        (1..=titles).map(|n| MenuButton { rect: (100, 100 + 40 * u16::from(n), 499, 139 + 40 * u16::from(n)), action: MenuAction::PlayTitle(n) }).collect();
+    menu_spec(picture, buttons)
+}
+
+#[test]
+fn a_disc_with_two_titles_has_two_title_sets_and_a_title_table_with_both() {
+    let Some((d, v1, v2, pic)) = two_title_inputs("two-titles") else { return };
+    let disc = d.join("disc");
+    let titles = [DiscTitle { spec: spec(vec![2 * 90_000]), chapter_menu: None }, DiscTitle { spec: spec(vec![2 * 90_000, 5 * 90_000]), chapter_menu: None }];
+    let a = write_disc_titles(&disc, &[v1.as_path(), v2.as_path()], &titles, Some(&title_menu(pic, 2))).unwrap();
+    let v = disc.join("VIDEO_TS");
+    for name in ["VIDEO_TS.IFO", "VIDEO_TS.BUP", "VIDEO_TS.VOB", "VTS_01_0.IFO", "VTS_01_0.BUP", "VTS_01_1.VOB", "VTS_02_0.IFO", "VTS_02_0.BUP", "VTS_02_1.VOB"]
+    {
+        assert!(v.join(name).exists(), "{name}");
+    }
+    assert_eq!((a.titles[0].chapters, a.titles[1].chapters), (2, 3));
+    let ifo = &a.vmg_ifo;
+    assert_eq!(u16::from_be_bytes([ifo[0x3E], ifo[0x3F]]), 2, "title sets on the disc");
+    let n = ifo.len() / SECTOR;
+    let menu_sectors = a.menu_vob.as_ref().unwrap().len() / SECTOR;
+    let tt = be32(ifo, 0xC4) as usize * SECTOR;
+    assert_eq!(u16::from_be_bytes([ifo[tt], ifo[tt + 1]]), 2, "titles in TT_SRPT");
+    // entry k: chapters at 2, title set number at 6, title in the set at 7, start sector at 8
+    let e = |k: usize| &ifo[tt + 8 + 12 * k..tt + 20 + 12 * k];
+    assert_eq!((u16::from_be_bytes([e(0)[2], e(0)[3]]), e(0)[6], e(0)[7]), (2, 1, 1));
+    assert_eq!((u16::from_be_bytes([e(1)[2], e(1)[3]]), e(1)[6], e(1)[7]), (3, 2, 1));
+    let first = 2 * n + menu_sectors;
+    assert_eq!(be32(e(0), 8) as usize, first);
+    // title set 2 starts where title set 1 ends: its IFO says how long that is
+    assert_eq!(be32(e(1), 8) as usize, first + be32(&a.titles[0].vts_ifo, 0x0C) as usize + 1);
+    // VMG_VTS_ATRT lists both title sets
+    let at = be32(ifo, 0xD0) as usize * SECTOR;
+    assert_eq!(u16::from_be_bytes([ifo[at], ifo[at + 1]]), 2);
+    // each title VOB is as long as its title set says
+    assert_eq!(std::fs::metadata(v.join("VTS_02_1.VOB")).unwrap().len() as usize, a.titles[1].sectors as usize * SECTOR);
+    if std::env::var_os("CFA4_DVD_KEEP").is_none() {
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}
+
+#[test]
+fn a_one_title_disc_is_what_write_disc_with_menus_writes() {
+    let Some((d, v1, v2, pic)) = two_title_inputs("one-title") else { return };
+    let s = spec(vec![2 * 90_000]);
+    let old = author_with_menus(
+        &mut std::fs::OpenOptions::new().read(true).write(true).open(&v1).unwrap(),
+        &s,
+        &DiscMenus { main: title_menu(pic.clone(), 1), chapters: None },
+    )
+    .unwrap();
+    let new = write_disc_titles(&d.join("disc"), &[v2.as_path()], &[DiscTitle { spec: s, chapter_menu: None }], Some(&title_menu(pic, 1))).unwrap();
+    assert_eq!(old.disc.vmg_ifo, new.vmg_ifo, "VIDEO_TS.IFO");
+    assert_eq!(old.disc.vts_ifo, new.titles[0].vts_ifo, "VTS_01_0.IFO");
+    assert_eq!(old.menu_vob, new.menu_vob.unwrap(), "VIDEO_TS.VOB");
+    if std::env::var_os("CFA4_DVD_KEEP").is_none() {
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}
+
+#[test]
+fn a_disc_refuses_what_it_cannot_hold() {
+    let Some((d, v1, v2, pic)) = two_title_inputs("titles-refused") else { return };
+    let t = |s: TitleSetSpec| DiscTitle { spec: s, chapter_menu: None };
+    let open = |p: &PathBuf| std::fs::OpenOptions::new().read(true).write(true).open(p).unwrap();
+    // no titles
+    assert!(author_disc::<std::fs::File>(&mut [], &[], None).is_err());
+    // a button for a title that is not there
+    let mut files = [open(&v1), open(&v2)];
+    assert!(author_disc(&mut files, &[t(spec(vec![])), t(spec(vec![]))], Some(&title_menu(pic.clone(), 3))).is_err());
+    // titles of two video standards
+    let mut ntsc = spec(vec![]);
+    ntsc.timing = Timing::Ntsc;
+    assert!(author_disc(&mut files, &[t(spec(vec![])), t(ntsc)], None).is_err());
+    // a chapter-menu button of a title that has no chapter menu
+    let button = vec![MenuButton { rect: (100, 100, 499, 139), action: MenuAction::ShowTitleChapterMenu(2) }];
+    assert!(author_disc(&mut files, &[t(spec(vec![])), t(spec(vec![]))], Some(&menu_spec(pic, button))).is_err());
+    // more VOBs than titles
+    assert!(author_disc(&mut files, &[t(spec(vec![]))], None).is_err());
+    if std::env::var_os("CFA4_DVD_KEEP").is_none() {
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

@@ -7249,3 +7249,61 @@ export.summary	Low	төмен
 	Template manifest	Үлгі манифесті
 	Texture Compression…	Текстураларды сығу…
 	Valid: {files} files checked	Жарамды: {files} файл тексерілді
+	H.266/VVC software encoding (VVenC)	H.266/VVC бағдарламалық кодтау (VVenC)
+	Import notes	Импорт ескертпелері
+	Export notes	Экспорт ескертпелері
+	Caption files	Субтитр файлдары
+	No camera parallax: using the Subspace Warp	Камера параллаксы жоқ: Subspace Warp қолданылады
+	No camera pose found: using the Subspace Warp	Камера қалпы табылмады: Subspace Warp қолданылады
+	Shows the 3-D Camera effect that was rendered last.	Соңғы рет рендерленген 3D камера эффектісін көрсетеді.
+	Do not change	Өзгертпеу
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Мақсатты сертификат…
+	Choose the KDM files	KDM файлдарын таңдаңыз
+	KDM files (*.xml);;All files (*)	KDM файлдары (*.xml);;Барлық файлдар (*)
+	Choose the target device certificate	Мақсатты құрылғы сертификатын таңдаңыз
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификаттар (*.pem *.crt *.cer *.der);;Барлық файлдар (*)
+	No KDM selected	KDM таңдалмаған
+	KDM files: {n}	KDM файлдары: {n}
+	Target certificate: {name}	Мақсатты сертификат: {name}
+	KDM checks	KDM тексерулері
+	All KDMs	Барлық KDM
+	Choose Instrument…	Аспап…
+	Built-in synthesizer	Кіріктірілген синтезатор
+	Preset number	Пресет нөмірі
+	Render Audio…	Аудионы рендерлеу…
+	Export PDF…	PDF экспорттау…
+	Instrument files	Аспап файлдары
+	PDF saved: {path}	PDF сақталды: {path}
+	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.
+	Explainers	Түсіндірме
+	Explainer – Process	Түсіндірме – үдеріс
+	Explainer – Comparison	Түсіндірме – салыстыру
+	Explainer – Timeline	Түсіндірме – уақыт шкаласы
+	Explainer – Big Number	Түсіндірме – үлкен сан
+	Explainer – List	Түсіндірме – тізім
+	Explainer – Architecture	Түсіндірме – архитектура
+	Three to six steps joined by arrows.	Көрсеткілермен жалғанған үштен алтыға дейін қадам.
+	Two sides with a heading and three points each.	Әрқайсысында тақырып пен үш тармағы бар екі жақ.
+	Up to five dated events down a line.	Сызық бойындағы күні көрсетілген бес оқиғаға дейін.
+	A large figure with a heading and an explanation.	Тақырыбы мен түсіндірмесі бар үлкен сан.
+	Up to five points that can appear one by one.	Бір-бірден пайда бола алатын бес тармаққа дейін.
+	Four boxes joined by connectors that follow them.	Соңынан еретін байланыстармен жалғанған төрт жәшік.
+	Step {n}	{n}-қадам
+	Show Step {n}	{n}-қадамды көрсету
+	Event {n}	{n}-оқиға
+	Show Event {n}	{n}-оқиғаны көрсету
+	Point {n}	{n}-тармақ
+	Show Point {n}	{n}-тармақты көрсету
+	Box {n}	{n}-жәшік
+	Show Box {n}	{n}-жәшікті көрсету
+	Left Heading	Сол жақ тақырып
+	Right Heading	Оң жақ тақырып
+	Left Point {n}	Сол жақ {n}-тармақ
+	Right Point {n}	Оң жақ {n}-тармақ
+	Number Color	Сан түсі
+	Caption	Жазба
+	Import layered image	Қабатты кескінді импорттау
+	{name} has several layers. How should it be imported?	{name} файлында бірнеше қабат бар. Қалай импортталсын?
+	As layers	Қабаттар ретінде

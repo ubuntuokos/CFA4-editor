@@ -3240,6 +3240,20 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "agent_host.rs",
+   "name": "Reply"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "agent_host.rs",
+   "name": "Request"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "struct",
    "module": "ai_jobs_approval.rs",
    "name": "LedgerApprovalPort"
@@ -10056,6 +10070,11 @@
   },
   {
    "from": "cfa4-cli/main.rs",
+   "item": "agent_host",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
    "item": "autosave",
    "to": "cfa4-engine"
   },
@@ -12910,6 +12929,31 @@
    "to": "cfa4-route"
   },
   {
+   "from": "cfa4-engine/hdr_vivid_analyze.rs",
+   "item": "REFERENCE_WHITE_NITS",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/hdr_vivid_analyze.rs",
+   "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/hdr_vivid_analyze.rs",
+   "item": "TrackKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/hdr_vivid_analyze.rs",
+   "item": "scene",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/hdr_vivid_analyze.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/hfr_timecode.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
@@ -15158,6 +15202,11 @@
    "from": "cfa4-engine/sequence_extras.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/sequence_profiles.rs",
+   "item": "WorkingSpace",
+   "to": "cfa4-color"
   },
   {
    "from": "cfa4-engine/sequence_profiles.rs",
@@ -17943,6 +17992,11 @@
    "from": "cfa4-project/gtemplate.rs",
    "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/gtemplate/explainer.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
   },
   {
    "from": "cfa4-project/keyframe.rs",

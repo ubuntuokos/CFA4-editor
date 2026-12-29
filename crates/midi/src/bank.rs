@@ -22,7 +22,7 @@ pub const MAX_ZONES: usize = 16_384;
 /// Longest render: ten minutes at 48 kHz.
 pub const MAX_RENDER_FRAMES: usize = 48_000 * 60 * 10;
 /// Cap of the summed length of all sounding voices, so a dense score cannot run for hours.
-const MAX_VOICE_FRAMES: u64 = MAX_RENDER_FRAMES as u64 * 64;
+pub(crate) const MAX_VOICE_FRAMES: u64 = MAX_RENDER_FRAMES as u64 * 64;
 
 /// One sample mapped to a key and velocity range.
 #[derive(Clone, Debug)]

@@ -7247,3 +7247,61 @@ export.summary	Low	низак
 	Template manifest	Шаблон манифеста
 	Texture Compression…	Компресија текстура…
 	Valid: {files} files checked	Важеће: проверено датотека: {files}
+	H.266/VVC software encoding (VVenC)	Софтверско H.266/VVC кодирање (VVenC)
+	Import notes	Напомене о увозу
+	Export notes	Напомене о извозу
+	Caption files	Датотеке титлова
+	No camera parallax: using the Subspace Warp	Нема паралаксе камере: користи се Subspace Warp
+	No camera pose found: using the Subspace Warp	Поза камере није пронађена: користи се Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Приказује последњи исцртани ефекат 3D камере.
+	Do not change	Не мењај
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Циљни сертификат…
+	Choose the KDM files	Изаберите KDM датотеке
+	KDM files (*.xml);;All files (*)	KDM датотеке (*.xml);;Све датотеке (*)
+	Choose the target device certificate	Изаберите сертификат циљног уређаја
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификати (*.pem *.crt *.cer *.der);;Све датотеке (*)
+	No KDM selected	Није изабран ниједан KDM
+	KDM files: {n}	KDM датотеке: {n}
+	Target certificate: {name}	Циљни сертификат: {name}
+	KDM checks	Провере KDM-а
+	All KDMs	Сви KDM-ови
+	Choose Instrument…	Инструмент…
+	Built-in synthesizer	Уграђени синтисајзер
+	Preset number	Број претподешавања
+	Render Audio…	Рендеруј звук…
+	Export PDF…	Извези PDF…
+	Instrument files	Датотеке инструмената
+	PDF saved: {path}	PDF је сачуван: {path}
+	Could not write the PDF file.	PDF датотека није могла да се упише.
+	Explainers	Објашњења
+	Explainer – Process	Објашњење – поступак
+	Explainer – Comparison	Објашњење – поређење
+	Explainer – Timeline	Објашњење – временска линија
+	Explainer – Big Number	Објашњење – велики број
+	Explainer – List	Објашњење – списак
+	Explainer – Architecture	Објашњење – архитектура
+	Three to six steps joined by arrows.	Од три до шест корака повезаних стрелицама.
+	Two sides with a heading and three points each.	Две стране са насловом и по три тачке.
+	Up to five dated events down a line.	До пет датираних догађаја дуж линије.
+	A large figure with a heading and an explanation.	Велики број са насловом и објашњењем.
+	Up to five points that can appear one by one.	До пет тачака које могу да се појављују једна по једна.
+	Four boxes joined by connectors that follow them.	Четири оквира повезана спојницама које их прате.
+	Step {n}	Корак {n}
+	Show Step {n}	Прикажи корак {n}
+	Event {n}	Догађај {n}
+	Show Event {n}	Прикажи догађај {n}
+	Point {n}	Тачка {n}
+	Show Point {n}	Прикажи тачку {n}
+	Box {n}	Оквир {n}
+	Show Box {n}	Прикажи оквир {n}
+	Left Heading	Леви наслов
+	Right Heading	Десни наслов
+	Left Point {n}	Лева тачка {n}
+	Right Point {n}	Десна тачка {n}
+	Number Color	Боја броја
+	Caption	Натпис
+	Import layered image	Увоз слике са слојевима
+	{name} has several layers. How should it be imported?	{name} има више слојева. Како је увести?
+	As layers	Као слојеве

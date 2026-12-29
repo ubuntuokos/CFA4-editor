@@ -7247,3 +7247,61 @@ export.summary	Low	niska
 	Template manifest	Manifest szablonu
 	Texture Compression…	Kompresja tekstur…
 	Valid: {files} files checked	Prawidłowe: sprawdzono plików: {files}
+	H.266/VVC software encoding (VVenC)	Programowe kodowanie H.266/VVC (VVenC)
+	Import notes	Uwagi do importu
+	Export notes	Uwagi do eksportu
+	Caption files	Pliki napisów
+	No camera parallax: using the Subspace Warp	Brak paralaksy kamery: używany jest Subspace Warp
+	No camera pose found: using the Subspace Warp	Nie znaleziono pozycji kamery: używany jest Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Pokazuje ostatnio wyrenderowany efekt kamery 3D.
+	Do not change	Nie zmieniaj
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certyfikat docelowy…
+	Choose the KDM files	Wybierz pliki KDM
+	KDM files (*.xml);;All files (*)	Pliki KDM (*.xml);;Wszystkie pliki (*)
+	Choose the target device certificate	Wybierz certyfikat urządzenia docelowego
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certyfikaty (*.pem *.crt *.cer *.der);;Wszystkie pliki (*)
+	No KDM selected	Nie wybrano KDM
+	KDM files: {n}	Pliki KDM: {n}
+	Target certificate: {name}	Certyfikat docelowy: {name}
+	KDM checks	Kontrole KDM
+	All KDMs	Wszystkie KDM
+	Choose Instrument…	Wybierz instrument…
+	Built-in synthesizer	Wbudowany syntezator
+	Preset number	Numer presetu
+	Render Audio…	Renderuj dźwięk…
+	Export PDF…	Eksportuj PDF…
+	Instrument files	Pliki instrumentów
+	PDF saved: {path}	Zapisano PDF: {path}
+	Could not write the PDF file.	Nie udało się zapisać pliku PDF.
+	Explainers	Objaśniające
+	Explainer – Process	Objaśnienie – proces
+	Explainer – Comparison	Objaśnienie – porównanie
+	Explainer – Timeline	Objaśnienie – oś czasu
+	Explainer – Big Number	Objaśnienie – duża liczba
+	Explainer – List	Objaśnienie – lista
+	Explainer – Architecture	Objaśnienie – architektura
+	Three to six steps joined by arrows.	Od trzech do sześciu kroków połączonych strzałkami.
+	Two sides with a heading and three points each.	Dwie strony z nagłówkiem i trzema punktami.
+	Up to five dated events down a line.	Do pięciu datowanych zdarzeń wzdłuż linii.
+	A large figure with a heading and an explanation.	Duża liczba z nagłówkiem i objaśnieniem.
+	Up to five points that can appear one by one.	Do pięciu punktów, które mogą pojawiać się po kolei.
+	Four boxes joined by connectors that follow them.	Cztery pola połączone podążającymi za nimi łącznikami.
+	Step {n}	Krok {n}
+	Show Step {n}	Pokaż krok {n}
+	Event {n}	Zdarzenie {n}
+	Show Event {n}	Pokaż zdarzenie {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Pokaż punkt {n}
+	Box {n}	Pole {n}
+	Show Box {n}	Pokaż pole {n}
+	Left Heading	Lewy nagłówek
+	Right Heading	Prawy nagłówek
+	Left Point {n}	Lewy punkt {n}
+	Right Point {n}	Prawy punkt {n}
+	Number Color	Kolor liczby
+	Caption	Podpis
+	Import layered image	Import obrazu z warstwami
+	{name} has several layers. How should it be imported?	{name} ma kilka warstw. Jak go zaimportować?
+	As layers	Jako warstwy

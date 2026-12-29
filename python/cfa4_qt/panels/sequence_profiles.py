@@ -25,6 +25,7 @@ from typing import Any
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
+    QComboBox,
     QDialog,
     QFileDialog,
     QFormLayout,
@@ -41,8 +42,11 @@ from PySide6.QtWidgets import (
 
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
+from .sequence_settings import SAMPLE_RATES, WORKING_SPACES
 
 MAX_FRAME_SIDE = 32_768  # cfa4_project::MAX_FRAME_SIDE
+SAMPLE_RATE_MIN, SAMPLE_RATE_MAX = 8_000, 384_000  # cfa4_engine::sequence_profiles
+WORKING_SPACE_IDS = [key for key, _label in WORKING_SPACES]
 MAX_TERM = 2**31 - 1  # QSpinBox's range; profile terms are u32 in the engine
 DESCRIPTION_MAX = 128  # sequence_profiles::DESCRIPTION_MAX
 MAX_PIXEL_ASPECT = 8.0  # cfa4_project::MAX_PIXEL_ASPECT
@@ -99,6 +103,8 @@ class ProfileDraft:
     fps: tuple[int, int] = (25, 1)
     interlaced: bool = False
     spherical: bool = False
+    sample_rate: int | None = None  # None: applying keeps the sequence's own
+    working_space: str | None = None  # None: applying keeps the sequence's own
     builtin: bool = False
 
 
@@ -115,13 +121,19 @@ def draft_from(p: Any) -> ProfileDraft:
         spherical=p.get("spherical") is True,
         builtin=p.get("builtin") is True,
     )
+    hz = p.get("sampleRate")
+    if isinstance(hz, int) and not isinstance(hz, bool) and SAMPLE_RATE_MIN <= hz <= SAMPLE_RATE_MAX:
+        d.sample_rate = hz
+    space = p.get("workingSpace")
+    if isinstance(space, str) and space in WORKING_SPACE_IDS:
+        d.working_space = space
     d.dar = display_aspect_for(d.width, d.height, d.par) or _pair(p.get("displayAspect"), (16, 9))
     return d
 
 
 def profile_params(d: ProfileDraft) -> dict[str, Any]:
     """The draft as ``sequenceProfiles.save``'s ``profile``."""
-    return {
+    out: dict[str, Any] = {
         "description": " ".join(d.description.split()),
         "width": d.width,
         "height": d.height,
@@ -131,6 +143,11 @@ def profile_params(d: ProfileDraft) -> dict[str, Any]:
         "interlaced": d.interlaced,
         "spherical": d.spherical,
     }
+    if d.sample_rate is not None:
+        out["sampleRate"] = d.sample_rate
+    if d.working_space is not None:
+        out["workingSpace"] = d.working_space
+    return out
 
 
 def problem(d: ProfileDraft, profiles: list[dict[str, Any]], original: str | None) -> str:
@@ -208,6 +225,21 @@ class ProfileEditor(QDialog):
         self.spherical.toggled.connect(lambda on: self._set("spherical", on))
         form.addRow(self.interlaced)
         form.addRow(self.spherical)
+        self.sample_rate = QComboBox(self)
+        self.sample_rate.setObjectName("profileEditor.sampleRate")
+        rates = sorted({*SAMPLE_RATES, *([self.d.sample_rate] if self.d.sample_rate else [])})
+        self.sample_rate.addItem(tr("Do not change"), None)
+        for hz in rates:
+            self.sample_rate.addItem(f"{hz} Hz", hz)
+        self.sample_rate.currentIndexChanged.connect(lambda _i: self._set("sample_rate", self.sample_rate.currentData()))
+        form.addRow(tr("Sample Rate:"), self.sample_rate)
+        self.working_space = QComboBox(self)
+        self.working_space.setObjectName("profileEditor.workingSpace")
+        self.working_space.addItem(tr("Do not change"), None)
+        for key, label in WORKING_SPACES:
+            self.working_space.addItem(tr(label), key)
+        self.working_space.currentIndexChanged.connect(lambda _i: self._set("working_space", self.working_space.currentData()))
+        form.addRow(tr("Working Color Space:"), self.working_space)
         lay.addLayout(form)
         if draft.builtin:
             note = QLabel(tr("Built-in profiles are kept: this is saved as a new profile."), self)
@@ -309,6 +341,8 @@ class ProfileEditor(QDialog):
             box.setValue(max(box.minimum(), min(box.maximum(), v)))
         self.interlaced.setChecked(d.interlaced)
         self.spherical.setChecked(d.spherical)
+        self.sample_rate.setCurrentIndex(0 if d.sample_rate is None else max(0, self.sample_rate.findData(d.sample_rate)))
+        self.working_space.setCurrentIndex(0 if d.working_space is None else max(0, self.working_space.findData(d.working_space)))
         self.fps_text.setText(fmt("{rate} fps", rate=fps_label(*d.fps)))
         self._syncing = False
         self._check()

@@ -7514,3 +7514,61 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Template manifest	Sablon-manifest
 	Texture Compression…	Textúratömörítés…
 	Valid: {files} files checked	Érvényes: {files} fájl ellenőrizve
+	H.266/VVC software encoding (VVenC)	H.266/VVC szoftveres kódolás (VVenC)
+	Import notes	Importálási megjegyzések
+	Export notes	Exportálási megjegyzések
+	Caption files	Feliratfájlok
+	No camera parallax: using the Subspace Warp	Nincs kameraparallaxis: a Subspace Warp dolgozik
+	No camera pose found: using the Subspace Warp	Nem található kamerapóz: a Subspace Warp dolgozik
+	Shows the 3-D Camera effect that was rendered last.	Az utoljára renderelt 3D kamera hatást mutatja.
+	Do not change	Ne változtassa
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Célcertifikát…
+	Choose the KDM files	KDM-fájlok kiválasztása
+	KDM files (*.xml);;All files (*)	KDM-fájlok (*.xml);;Minden fájl (*)
+	Choose the target device certificate	A célkészülék tanúsítványának kiválasztása
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Tanúsítványok (*.pem *.crt *.cer *.der);;Minden fájl (*)
+	No KDM selected	Nincs KDM kiválasztva
+	KDM files: {n}	KDM-fájlok: {n}
+	Target certificate: {name}	Célcertifikát: {name}
+	KDM checks	KDM-ellenőrzések
+	All KDMs	Minden KDM
+	Choose Instrument…	Hangszer…
+	Built-in synthesizer	Beépített szintetizátor
+	Preset number	Hangszín sorszáma
+	Render Audio…	Hang renderelése…
+	Export PDF…	Exportálás PDF-be…
+	Instrument files	Hangszerfájlok
+	PDF saved: {path}	PDF mentve: {path}
+	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
+	Explainers	Magyarázó sablonok
+	Explainer – Process	Magyarázó – folyamat
+	Explainer – Comparison	Magyarázó – összehasonlítás
+	Explainer – Timeline	Magyarázó – idővonal
+	Explainer – Big Number	Magyarázó – nagy szám
+	Explainer – List	Magyarázó – felsorolás
+	Explainer – Architecture	Magyarázó – architektúra
+	Three to six steps joined by arrows.	Három–hat lépés nyilakkal összekötve.
+	Two sides with a heading and three points each.	Két oldal, mindegyiken cím és három pont.
+	Up to five dated events down a line.	Legfeljebb öt keltezett esemény egy vonal mentén.
+	A large figure with a heading and an explanation.	Nagy szám címmel és magyarázattal.
+	Up to five points that can appear one by one.	Legfeljebb öt pont, amely egyenként is megjelenhet.
+	Four boxes joined by connectors that follow them.	Négy doboz, amelyeket velük mozgó összekötők kapcsolnak össze.
+	Step {n}	{n}. lépés
+	Show Step {n}	{n}. lépés megjelenítése
+	Event {n}	{n}. esemény
+	Show Event {n}	{n}. esemény megjelenítése
+	Point {n}	{n}. pont
+	Show Point {n}	{n}. pont megjelenítése
+	Box {n}	{n}. doboz
+	Show Box {n}	{n}. doboz megjelenítése
+	Left Heading	Bal oldali cím
+	Right Heading	Jobb oldali cím
+	Left Point {n}	Bal oldali {n}. pont
+	Right Point {n}	Jobb oldali {n}. pont
+	Number Color	A szám színe
+	Caption	Képaláírás
+	Import layered image	Réteges kép importálása
+	{name} has several layers. How should it be imported?	A(z) {name} több réteget tartalmaz. Hogyan importáljuk?
+	As layers	Rétegekként

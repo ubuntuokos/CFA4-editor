@@ -7250,3 +7250,61 @@ export.summary	Low	nizka
 	Template manifest	Predloga manifesta
 	Texture Compression…	Stiskanje tekstur…
 	Valid: {files} files checked	Veljavno: preverjenih datotek: {files}
+	H.266/VVC software encoding (VVenC)	Programsko kodiranje H.266/VVC (VVenC)
+	Import notes	Opombe uvoza
+	Export notes	Opombe izvoza
+	Caption files	Datoteke podnapisov
+	No camera parallax: using the Subspace Warp	Ni paralakse kamere: uporabljen je Subspace Warp
+	No camera pose found: using the Subspace Warp	Poza kamere ni najdena: uporabljen je Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Prikaže zadnji upodobljeni učinek 3D kamere.
+	Do not change	Ne spreminjaj
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Ciljno potrdilo…
+	Choose the KDM files	Izberite datoteke KDM
+	KDM files (*.xml);;All files (*)	Datoteke KDM (*.xml);;Vse datoteke (*)
+	Choose the target device certificate	Izberite potrdilo ciljne naprave
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Potrdila (*.pem *.crt *.cer *.der);;Vse datoteke (*)
+	No KDM selected	KDM ni izbran
+	KDM files: {n}	Datoteke KDM: {n}
+	Target certificate: {name}	Ciljno potrdilo: {name}
+	KDM checks	Preverjanja KDM
+	All KDMs	Vsi KDM
+	Choose Instrument…	Glasbilo…
+	Built-in synthesizer	Vgrajeni sintetizator
+	Preset number	Številka prednastavitve
+	Render Audio…	Upodobi zvok…
+	Export PDF…	Izvozi PDF…
+	Instrument files	Datoteke glasbil
+	PDF saved: {path}	PDF shranjen: {path}
+	Could not write the PDF file.	Datoteke PDF ni bilo mogoče zapisati.
+	Explainers	Razlagalne
+	Explainer – Process	Razlaga – postopek
+	Explainer – Comparison	Razlaga – primerjava
+	Explainer – Timeline	Razlaga – časovnica
+	Explainer – Big Number	Razlaga – veliko število
+	Explainer – List	Razlaga – seznam
+	Explainer – Architecture	Razlaga – arhitektura
+	Three to six steps joined by arrows.	Od tri do šest korakov, povezanih s puščicami.
+	Two sides with a heading and three points each.	Dve strani z naslovom in po tremi točkami.
+	Up to five dated events down a line.	Do pet datiranih dogodkov ob črti.
+	A large figure with a heading and an explanation.	Veliko število z naslovom in razlago.
+	Up to five points that can appear one by one.	Do pet točk, ki se lahko prikazujejo ena za drugo.
+	Four boxes joined by connectors that follow them.	Štirje okvirji, povezani s povezavami, ki jim sledijo.
+	Step {n}	Korak {n}
+	Show Step {n}	Pokaži korak {n}
+	Event {n}	Dogodek {n}
+	Show Event {n}	Pokaži dogodek {n}
+	Point {n}	Točka {n}
+	Show Point {n}	Pokaži točko {n}
+	Box {n}	Okvir {n}
+	Show Box {n}	Pokaži okvir {n}
+	Left Heading	Levi naslov
+	Right Heading	Desni naslov
+	Left Point {n}	Leva točka {n}
+	Right Point {n}	Desna točka {n}
+	Number Color	Barva števila
+	Caption	Napis
+	Import layered image	Uvoz slike s plastmi
+	{name} has several layers. How should it be imported?	{name} ima več plasti. Kako naj se uvozi?
+	As layers	Kot plasti

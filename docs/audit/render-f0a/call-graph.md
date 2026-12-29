@@ -127,7 +127,7 @@ graph LR
 | `cfa4-cli/ff_cmd.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-cli/gpu_multi.rs` | `cfa4-gpu` | `export_renderer`, `multi`, `transfer` |
 | `cfa4-cli/gpu_transfer.rs` | `cfa4-gpu` | `export_renderer`, `transfer` |
-| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `caption_revision`, `media_pool`, `render`, `security` |
+| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `agent_host`, `autosave`, `caption_revision`, `media_pool`, `render`, `security` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
 | `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
 | `cfa4-cli/main.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
@@ -332,6 +332,11 @@ graph LR
 | `cfa4-engine/graphics.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix` |
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/hardware_prefs.rs` | `cfa4-route` | `Vendor` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-color` | `REFERENCE_WHITE_NITS` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-media` | `FrameRequest` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-project` | `TrackKind` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-render` | `scene` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/hfr_timecode.rs` | `cfa4-time` | `FrameRate`, `hfr` |
 | `cfa4-engine/hte.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/humanize.rs` | `cfa4-project` | `ClipId` |
@@ -547,6 +552,7 @@ graph LR
 | `cfa4-engine/sequence_extras.rs` | `cfa4-project` | `ClipId`, `Project`, `TrackItem`, `graphic` |
 | `cfa4-engine/sequence_extras.rs` | `cfa4-render` | `audio` |
 | `cfa4-engine/sequence_extras.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/sequence_profiles.rs` | `cfa4-color` | `WorkingSpace` |
 | `cfa4-engine/sequence_profiles.rs` | `cfa4-project` | `checked_par` |
 | `cfa4-engine/sequence_profiles.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/sequence_tools.rs` | `cfa4-media` | `MediaKind` |
@@ -838,6 +844,7 @@ graph LR
 | `cfa4-project/graphic_design.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-project/gtemplate.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/gtemplate.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
+| `cfa4-project/gtemplate/explainer.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/keyframe.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/keyframe.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/lib.rs` | `cfa4-color` | `ColorPipeline`, `ColorSpace` |
@@ -1149,7 +1156,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 990 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 992 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

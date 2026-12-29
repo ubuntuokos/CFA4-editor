@@ -128,6 +128,17 @@ fn layers_import_builds_sequences_that_look_like_the_file_and_reopen() {
 }
 
 #[test]
+fn layered_info_counts_layers_of_layered_files_only() {
+    let dir = dir("info");
+    let file = dir.join("art.ora");
+    ora(&file, true);
+    let mut s = Session::default();
+    let out = s.execute("file.layeredInfo", json!({"paths": [file.to_string_lossy(), "a.png", "missing.psd"]})).unwrap();
+    assert_eq!(out, json!({"files": [{"path": file.to_string_lossy(), "layers": 5}, {"path": "missing.psd", "layers": 0}]}));
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
 fn an_unknown_layered_value_is_refused() {
     let mut s = Session::default();
     assert!(s.execute("file.import", json!({"paths": ["a.ora"], "layered": "all"})).is_err());

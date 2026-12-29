@@ -22,3 +22,7 @@ The svg:plus mode was imported as Linear Dodge (Add), which only approximates it
 The blend mode is not supported and was imported as Normal.
 A pass-through group with less than full opacity can look different.
 An empty layer was left out.
+Import layered image
+{name} has several layers. How should it be imported?
+Merged
+As layers
