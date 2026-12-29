@@ -360,8 +360,11 @@ impl VideoDecoder for H264Decoder {
         self.dec.flush().into_iter().map(Self::convert).collect()
     }
     fn reset(&mut self) {
-        if let Ok(d) = Self::make_inner(&self.avcc, self.threads) {
-            self.dec = d;
+        // keeps the worker threads; the pictures of the old position stop decoding
+        self.dec.reset();
+        if !self.avcc.is_empty() {
+            // the same record parsed when the decoder was made
+            let _ = self.dec.configure_avcc(&self.avcc);
         }
         self.dec.set_draft(self.draft);
     }

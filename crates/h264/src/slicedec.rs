@@ -12,6 +12,8 @@ use crate::slice::{SliceHeader, SliceType};
 use crate::tables::*;
 use crate::transform::{self, LevelScale};
 use cfa4_bitstream::BitReader;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 /// Per-slice data kept with the picture (deblocking, motion field export).
 #[derive(Clone, Debug, Default)]
@@ -72,6 +74,8 @@ pub struct PicState<S> {
     rows_published: usize,
     /// Draft mode for a non-reference picture: rows are published without deblocking.
     pub skip_deblock: bool,
+    /// Checked once per macroblock row: when set, slice decoding stops ([`crate::Decoder::reset`]).
+    pub cancel: Option<Arc<AtomicBool>>,
 }
 
 impl<S: deblock::Lanes> PicState<S> {
@@ -99,6 +103,7 @@ impl<S: deblock::Lanes> PicState<S> {
             rows_deblocked: 0,
             rows_published: 0,
             skip_deblock: false,
+            cancel: None,
         }
     }
 
@@ -132,20 +137,30 @@ impl<S: deblock::Lanes> PicState<S> {
         if self.mbaff { 2 * self.mb_w } else { self.mb_w }
     }
 
-    /// Record a decoded macroblock and deblock / publish rows that became final.
+    /// Whether [`crate::Decoder::reset`] has abandoned this picture.
+    pub fn cancelled(&self) -> bool {
+        self.cancel.as_ref().is_some_and(|c| c.load(Ordering::Relaxed))
+    }
+
+    /// Record a decoded macroblock and deblock / publish rows that became final. Fails when the
+    /// picture was cancelled.
     #[inline]
-    pub fn mb_done(&mut self, addr: usize) {
+    pub fn mb_done(&mut self, addr: usize) -> Result<()> {
         self.decoded_mbs += 1;
         let per = self.row_mbs();
         let r = addr / per;
-        let Some(c) = self.row_count.get_mut(r) else { return };
+        let Some(c) = self.row_count.get_mut(r) else { return Ok(()) };
         *c += 1;
         if *c as usize >= per && r == self.rows_recon {
             while self.rows_recon < self.row_count.len() && self.row_count[self.rows_recon] as usize >= per {
                 self.rows_recon += 1;
             }
+            if self.cancelled() {
+                return invalid("decoding cancelled");
+            }
             self.flush_rows(false);
         }
+        Ok(())
     }
 
     /// Deblock and publish rows. With `finished`, everything remaining is processed (also rows with
@@ -2260,7 +2275,7 @@ impl<'a, S: deblock::Lanes> SliceDecoder<'a, S> {
                 for _ in 0..run {
                     self.start_mb(addr);
                     self.decode_skip()?;
-                    self.pic.mb_done(addr);
+                    self.pic.mb_done(addr)?;
                     addr += 1;
                 }
                 if run > 0 && !r.more_rbsp_data() {
@@ -2270,7 +2285,7 @@ impl<'a, S: deblock::Lanes> SliceDecoder<'a, S> {
             }
             self.start_mb(addr);
             self.decode_mb_cavlc(r)?;
-            self.pic.mb_done(addr);
+            self.pic.mb_done(addr)?;
             addr += 1;
             if !r.more_rbsp_data() {
                 break;
@@ -2299,7 +2314,7 @@ impl<'a, S: deblock::Lanes> SliceDecoder<'a, S> {
                     }
                     self.start_mb(addr);
                     self.decode_skip()?;
-                    self.pic.mb_done(addr);
+                    self.pic.mb_done(addr)?;
                     addr += 1;
                 }
                 if run > 0 && !r.more_rbsp_data() {
@@ -2313,7 +2328,7 @@ impl<'a, S: deblock::Lanes> SliceDecoder<'a, S> {
             }
             self.start_mb(addr);
             self.decode_mb_cavlc(r)?;
-            self.pic.mb_done(addr);
+            self.pic.mb_done(addr)?;
             addr += 1;
             if !r.more_rbsp_data() {
                 break;

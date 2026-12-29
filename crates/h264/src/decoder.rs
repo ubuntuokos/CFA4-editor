@@ -16,6 +16,7 @@ use crate::transform::LevelScale;
 use crate::{ColorInfo, Picture};
 use cfa4_bitstream::{BitReader, annexb_nals, length_prefixed_nals, unescape_rbsp};
 use std::collections::VecDeque;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// The decoder supports at most 16 reference pictures, so constructing more
@@ -92,6 +93,8 @@ struct Shared {
     /// Recycled picture buffers, per sample storage type.
     pool8: Mutex<Vec<PicState<u8>>>,
     pool16: Mutex<Vec<PicState<u16>>>,
+    /// Set by [`Decoder::reset`]: jobs still running stop at the next macroblock row.
+    cancel: Arc<AtomicBool>,
     /// Tests: a pause before a job counts its picture (widens the window a count published after
     /// the picture's rows would be missed in).
     #[cfg(test)]
@@ -204,6 +207,30 @@ impl Decoder {
 
     pub fn draft(&self) -> bool {
         self.draft
+    }
+
+    /// Forget the stream (parameter sets, `avcC` configuration, reference pictures and pending
+    /// output) as if the decoder were new, e.g. to seek. Unlike making a new decoder, this keeps
+    /// the worker threads, the draft setting and the recycled picture buffers, and the pictures
+    /// still being decoded stop at their next macroblock row instead of running to the end.
+    pub fn reset(&mut self) {
+        self.shared.cancel.store(true, Ordering::Relaxed);
+        let pool8 = self.shared.pool8.lock().map(|mut p| std::mem::take(&mut *p)).unwrap_or_default();
+        let pool16 = self.shared.pool16.lock().map(|mut p| std::mem::take(&mut *p)).unwrap_or_default();
+        self.shared = Arc::new(Shared { pool8: Mutex::new(pool8), pool16: Mutex::new(pool16), ..Shared::default() });
+        self.spss.fill(None);
+        self.ppss.fill(None);
+        self.nal_length_size = None;
+        self.dpb = Dpb::new();
+        self.poc_state = PocState::default();
+        self.prev_ref_frame_num = 0;
+        self.pending = None;
+        self.first_field = None;
+        self.next_id = 1;
+        self.active_sps = None;
+        self.ls_cache.clear();
+        self.out_queue.clear();
+        self.in_flight.clear();
     }
 
     /// Configure from an `avcC` (AVCDecoderConfigurationRecord) box payload.
@@ -699,6 +726,7 @@ fn run_job_as<S: crate::deblock::Lanes>(
         _ => PicState::new(frame.clone(), field, mbaff),
     };
     pic.skip_deblock = draft;
+    pic.cancel = Some(shared.cancel.clone());
     if let Some(p) = field {
         pic.poc = frame.field_poc()[p as usize & 1];
     }
@@ -708,9 +736,16 @@ fn run_job_as<S: crate::deblock::Lanes>(
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut first_err = None;
         for s in &slices {
+            if pic.cancelled() {
+                break;
+            }
             if let Err(e) = decode_slice(s, &mut pic) {
                 first_err.get_or_insert(e);
             }
+        }
+        if pic.cancelled() {
+            // nothing will show this picture: publish the remaining rows as they are
+            pic.skip_deblock = true;
         }
         record_picture(shared, &pic, draft, first_err);
         recorded = true;

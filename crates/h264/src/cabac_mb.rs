@@ -135,7 +135,7 @@ impl<S: crate::deblock::Lanes> SliceDecoder<'_, S> {
                 }
                 self.decode_mb_cabac(&mut c)?;
             }
-            self.pic.mb_done(addr);
+            self.pic.mb_done(addr)?;
             ensure!(!c.overrun(), "CABAC read past end of slice data");
             // MBAFF: end_of_slice_flag follows bottom macroblocks only
             if !top && c.decode_terminate() == 1 {
