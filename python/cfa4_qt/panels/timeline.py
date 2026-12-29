@@ -539,6 +539,8 @@ class TimelineCanvas(QWidget):
         self.show_thumbnails = True
         self.thumbnail_mode = "head"
         self.show_waveforms = True
+        self.show_video_names = True  # the clips' name strip, per track kind (upstream #3746)
+        self.show_audio_names = True
         self.waveform_channels = "merged"  # SC-3: "merged" or "channels" (one band per channel)
         self.channel_zoom = 1.0  # SC-3: vertical zoom of the per-channel bands (linear amplitude)
         # View ▸ Dynamic Audio Waveforms (egui's, on by default): a logarithmic scale, −48 dB at the
@@ -973,7 +975,8 @@ class TimelineCanvas(QWidget):
         all tracks or (Shift) only the clicked one, as the egui editor does."""
         ids = []
         for r in self.rows:
-            if single_track and r is not row:
+            # a locked track is skipped: its clips cannot move, and would block the drag
+            if r.track.get("locked") is True or (single_track and r is not row):
                 continue
             for c in r.track.get("items") or []:
                 if (int(c.get("end") or 0) > t) if forward else (int(c.get("start") or 0) < t):
@@ -1134,7 +1137,8 @@ class TimelineCanvas(QWidget):
                             text = "fx " + text
                         p.setPen(QColor(content.ON_CONTENT))
                         clip_text = fm.elidedText(text, Qt.TextElideMode.ElideRight, int(r.width()) - 8)
-                        p.drawText(r.adjusted(4, 2, -4, -2), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, clip_text)
+                        if self.show_video_names if row.kind == "video" else self.show_audio_names:
+                            p.drawText(r.adjusted(4, 2, -4, -2), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, clip_text)
                     chosen = set(self.transition_selection)
                     for x in row.track.get("transitions") or []:
                         if isinstance(x, dict):
@@ -2523,6 +2527,14 @@ class TimelineCanvas(QWidget):
             m.setChecked(self.channel_zoom == z)
             m.setEnabled(self.show_waveforms and self.waveform_channels == "channels")
             m.triggered.connect(lambda _c=False, zz=z: self._set_display(channel_zoom=zz))
+        for key, label, shown in (("showVideoNames", N_("Show Video Names"), self.show_video_names),
+                                  ("showAudioNames", N_("Show Audio Names"), self.show_audio_names)):
+            a = menu.addAction(tr(label))
+            a.setObjectName(f"timeline.settings.{key}")
+            a.setCheckable(True)
+            a.setChecked(shown)
+            field = "show_video_names" if key == "showVideoNames" else "show_audio_names"
+            a.toggled.connect(lambda on, f=field: self._set_display(**{f: on}))
         menu.addSeparator()
         a = menu.addAction(tr("Show Through Edits"))
         a.setObjectName("timeline.settings.showThroughEdits")
