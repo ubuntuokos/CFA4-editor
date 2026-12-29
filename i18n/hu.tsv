@@ -6720,41 +6720,39 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Model recommendation	Modellellenőrzés
 	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	A CFA4 nem terjeszt modelleket. A letöltést Ön indítja. A modelllicenc elfogadásáról kizárólag Ön dönt. A kézi szerkesztés modell nélkül is folytatható.
 	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkció: {function}. Hardver: {hardware}. Forrás: {source}. Licenc: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Create Creative Project	Kreatív projekt létrehozása
+	List Creative Projects	Kreatív projektek listázása
+	Load Creative Project	Kreatív projekt betöltése
+	Creative Project State	Kreatív projekt állapota
+	Change Creative Project State	Kreatív projekt állapotának módosítása
+	Approve Creative Project	Kreatív projekt jóváhagyása
+	Creative Project Snapshot	Kreatív projekt pillanatképe
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Kreatív munkafolyamat állapota
+	Start Creative Execution	Kreatív végrehajtás indítása
+	Pause Creative Execution	Kreatív végrehajtás szüneteltetése
+	Resume Creative Execution	Kreatív végrehajtás folytatása
+	Cancel Creative Execution	Kreatív végrehajtás megszakítása
+	Start Creative Step	Kreatív lépés indítása
+	Complete Creative Step	Kreatív lépés befejezése
+	Creative Kill Switch	Kreatív vészleállító
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Kreatív javaslatok listázása
+	Approve Creative Proposal	Kreatív javaslat jóváhagyása
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Kreatív skill átvizsgálása
+	Make Creative Skill Available	Kreatív skill elérhetővé tétele
+	Run Creative Skill	Kreatív skill futtatása
+	List Creative Skills	Kreatív skillek listázása
+	Creative Canvas State	Kreatív vászon állapota
+	Insert Canvas Object	Vászonobjektum beszúrása
+	Link Canvas Objects	Vászonobjektumok összekapcsolása
+	Preview Canvas Impact	Vászonhatás előnézete
+	Apply Canvas Change	Vászonmódosítás alkalmazása
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Vászonmódosítás visszavonása
+	Restore Canvas Version	Vászonverzió visszaállítása
+	Recommend Creative Model	Kreatív modell ajánlása
 	AI	MI
 	Kind	Fajta
 	Object	Objektum
@@ -7295,6 +7293,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 MP4-ben Apple-eszközökhöz, VBR, 1 menet, 10 Mbps cél, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) a sorozat képméretén és képsebességén, állandó minőség (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 a sorozat képméretén és képsebességén, állandó minőség (CRF 24), AAC 320 kbps
+	Post-Export Command	Export utáni parancs
+	Set Post-Export Command	Export utáni parancs beállítása
 	ST 2046-1 Safe Areas	ST 2046-1 Biztonsági területek
 	Safe Area Preset:	Biztonsági terület előbeállítása:
 	3-D Camera	3D kamera
@@ -7341,6 +7341,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Remove the camera profile {name}?	Eltávolítja a(z) {name} kameraprofilt?
 	Some values were not applied:	Néhány értéket nem sikerült alkalmazni:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	A rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerás memóriakártyák. A CFA4 itt semmit sem rögzít.
+	Build Explainer Video	Magyarázóvideó építése
+	Update Explainer Video	Magyarázóvideó frissítése
+	Explainer Build	Magyarázóvideó építése
+	Explainer Update	Magyarázóvideó frissítése
+	Explainer Script	Magyarázó forgatókönyv
+	Update	Frissítés
+	Build	Építés
+	Explainer video scenes: {count}	A magyarázóvideó jelenetei: {count}
 	Arrow	Nyíl
 	Straight	Egyenes
 	Elbow	Derékszögű

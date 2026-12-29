@@ -6437,77 +6437,75 @@
 	Spectrogram	스펙트로그램
 	No audio to show	표시할 오디오가 없습니다
 	Sequence mix	시퀀스 믹스
-	Create project	Create project
+	Create project	프로젝트 만들기
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	프로젝트 승인
+	Cancel execution	실행 취소
+	Kill Switch	긴급 정지
+	No creative project yet.	아직 창작 프로젝트가 없습니다.
+	Project id	프로젝트 ID
+	Project id and title are required.	프로젝트 ID와 제목이 필요합니다.
+	Waiting for approval	승인 대기 중
+	Waiting for approval: {ids}	승인 대기 중: {ids}
+	Active step: {id}	활성 단계: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · 런타임 {runtime}
+	Manual	수동
+	Hybrid	하이브리드
+	Proposal	제안
+	No canvas yet.	아직 캔버스가 없습니다.
+	New payload	새 내용
+	Preview impact	영향 미리 보기
+	Apply to selected object	선택한 개체에 적용
+	Restore version	버전 복원
+	Impact preview	영향 미리보기
+	Impact: {n} objects	영향: 개체 {n}개
+	{n} canvas objects	캔버스 개체 {n}개
+	No skills yet.	아직 스킬이 없습니다.
+	Skill id	스킬 ID
+	Skill name	스킬 이름
+	Import skill	스킬 가져오기
+	Review selected	선택 항목 검토
+	Make available	사용 가능하게 하기
+	Skill id and name are required.	스킬 ID와 이름이 필요합니다.
+	{n} skill versions, {blocked} blocked	스킬 버전 {n}개, 차단됨 {blocked}개
+	Model recommendation	모델 추천
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4는 모델을 배포하지 않습니다. 모든 다운로드는 직접 시작합니다. 모델 라이선스 동의 여부는 사용자만 결정합니다. 모델이 없어도 수동 편집은 계속할 수 있습니다.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	기능: {function}. 하드웨어: {hardware}. 출처: {source}. 라이선스: {license}.
+	Create Creative Project	창작 프로젝트 만들기
+	List Creative Projects	창작 프로젝트 목록
+	Load Creative Project	창작 프로젝트 불러오기
+	Creative Project State	창작 프로젝트 상태
+	Change Creative Project State	창작 프로젝트 상태 변경
+	Approve Creative Project	창작 프로젝트 승인
+	Creative Project Snapshot	창작 프로젝트 스냅숏
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	창작 워크플로 상태
+	Start Creative Execution	창작 실행 시작
+	Pause Creative Execution	창작 실행 일시 정지
+	Resume Creative Execution	창작 실행 재개
+	Cancel Creative Execution	창작 실행 취소
+	Start Creative Step	창작 단계 시작
+	Complete Creative Step	창작 단계 완료
+	Creative Kill Switch	창작 긴급 정지
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	창작 제안 목록
+	Approve Creative Proposal	창작 제안 승인
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	창작 스킬 검토
+	Make Creative Skill Available	창작 스킬 사용 가능하게 하기
+	Run Creative Skill	창작 스킬 실행
+	List Creative Skills	창작 스킬 목록
+	Creative Canvas State	창작 캔버스 상태
+	Insert Canvas Object	캔버스 개체 삽입
+	Link Canvas Objects	캔버스 개체 연결
+	Preview Canvas Impact	캔버스 영향 미리보기
+	Apply Canvas Change	캔버스 변경 적용
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	캔버스 변경 실행 취소
+	Restore Canvas Version	캔버스 버전 복원
+	Recommend Creative Model	창작 모델 추천
 	AI	인공지능
 	Kind	종류
 	Object	객체
@@ -7069,6 +7067,14 @@
 	Remove the camera profile {name}?	카메라 프로필 {name}을(를) 제거할까요?
 	Some values were not applied:	일부 값이 적용되지 않았습니다:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	시스템이 보고하는 카메라와 캡처 카드, 그리고 연결된 카메라 카드입니다. CFA4는 여기에서 아무것도 녹화하지 않습니다.
+	Build Explainer Video	설명 영상 만들기
+	Update Explainer Video	설명 영상 업데이트
+	Explainer Build	설명 영상 만들기
+	Explainer Update	설명 영상 업데이트
+	Explainer Script	설명 영상 대본
+	Update	업데이트
+	Build	만들기
+	Explainer video scenes: {count}	설명 영상 장면 수: {count}
 	Arrow	화살표
 	Straight	직선
 	Elbow	꺾은선

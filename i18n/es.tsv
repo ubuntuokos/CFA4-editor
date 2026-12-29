@@ -6451,77 +6451,75 @@
 	Spectrogram	Espectrograma
 	No audio to show	No hay audio que mostrar
 	Sequence mix	Mezcla de la secuencia
-	Create project	Create project
+	Create project	Crear proyecto
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Approve project	Aprobar proyecto
+	Cancel execution	Cancelar ejecución
+	Kill Switch	Parada de emergencia
+	No creative project yet.	Aún no hay ningún proyecto creativo.
+	Project id	ID del proyecto
+	Project id and title are required.	El ID y el título del proyecto son obligatorios.
+	Waiting for approval	Esperando aprobación
+	Waiting for approval: {ids}	Esperando aprobación: {ids}
+	Active step: {id}	Paso activo: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · entorno {runtime}
 	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Hybrid	Híbrido
+	Proposal	Propuesta
+	No canvas yet.	Aún no hay lienzo.
+	New payload	Nuevo contenido
+	Preview impact	Previsualizar impacto
+	Apply to selected object	Aplicar al objeto seleccionado
+	Restore version	Restaurar versión
+	Impact preview	Vista previa del impacto
+	Impact: {n} objects	Impacto: {n} objetos
+	{n} canvas objects	{n} objetos en el lienzo
+	No skills yet.	Aún no hay habilidades.
+	Skill id	ID de la habilidad
+	Skill name	Nombre de la habilidad
+	Import skill	Importar habilidad
+	Review selected	Revisar selección
+	Make available	Habilitar
+	Skill id and name are required.	El ID y el nombre de la habilidad son obligatorios.
+	{n} skill versions, {blocked} blocked	{n} versiones de habilidades, {blocked} bloqueadas
+	Model recommendation	Recomendación de modelo
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 no distribuye modelos. Cada descarga la inicias tú. Solo tú decides si aceptas la licencia de un modelo. La edición manual continúa sin modelo.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Función: {function}. Hardware: {hardware}. Origen: {source}. Licencia: {license}.
+	Create Creative Project	Crear proyecto creativo
+	List Creative Projects	Listar proyectos creativos
+	Load Creative Project	Cargar proyecto creativo
+	Creative Project State	Estado del proyecto creativo
+	Change Creative Project State	Cambiar estado del proyecto creativo
+	Approve Creative Project	Aprobar proyecto creativo
+	Creative Project Snapshot	Instantánea del proyecto creativo
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Estado del flujo de trabajo creativo
+	Start Creative Execution	Iniciar ejecución creativa
+	Pause Creative Execution	Pausar ejecución creativa
+	Resume Creative Execution	Reanudar ejecución creativa
+	Cancel Creative Execution	Cancelar ejecución creativa
+	Start Creative Step	Iniciar paso creativo
+	Complete Creative Step	Completar paso creativo
+	Creative Kill Switch	Parada de emergencia creativa
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Listar propuestas creativas
+	Approve Creative Proposal	Aprobar propuesta creativa
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Revisar habilidad creativa
+	Make Creative Skill Available	Habilitar habilidad creativa
+	Run Creative Skill	Ejecutar habilidad creativa
+	List Creative Skills	Listar habilidades creativas
+	Creative Canvas State	Estado del lienzo creativo
+	Insert Canvas Object	Insertar objeto en el lienzo
+	Link Canvas Objects	Enlazar objetos del lienzo
+	Preview Canvas Impact	Previsualizar impacto en el lienzo
+	Apply Canvas Change	Aplicar cambio del lienzo
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Deshacer cambio del lienzo
+	Restore Canvas Version	Restaurar versión del lienzo
+	Recommend Creative Model	Recomendar modelo creativo
 	AI	IA
 	Kind	Tipo
 	Object	Objeto
@@ -7054,6 +7052,8 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 en MP4 para dispositivos Apple, VBR de 1 pasada, objetivo de 10 Mbps, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 24), AAC 320 kbps
+	Post-Export Command	Comando posterior a la exportación
+	Set Post-Export Command	Establecer el comando posterior a la exportación
 	ST 2046-1 Safe Areas	ST 2046-1 Áreas seguras
 	Safe Area Preset:	Ajuste preestablecido de área segura:
 	3-D Camera	Cámara 3D
@@ -7100,6 +7100,14 @@
 	Remove the camera profile {name}?	¿Eliminar el perfil de cámara {name}?
 	Some values were not applied:	Algunos valores no se aplicaron:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Las cámaras y tarjetas de captura que informa el sistema, y las tarjetas de cámara conectadas. CFA4 no graba nada aquí.
+	Build Explainer Video	Crear vídeo explicativo
+	Update Explainer Video	Actualizar vídeo explicativo
+	Explainer Build	Creación de vídeo explicativo
+	Explainer Update	Actualización de vídeo explicativo
+	Explainer Script	Guion del vídeo explicativo
+	Update	Actualizar
+	Build	Crear
+	Explainer video scenes: {count}	Escenas del vídeo explicativo: {count}
 	Arrow	Flecha
 	Straight	Recta
 	Elbow	En ángulo

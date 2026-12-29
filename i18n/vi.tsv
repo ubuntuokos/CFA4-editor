@@ -6443,77 +6443,75 @@ export.summary	Low	thấp
 	Spectrogram	Phổ tần
 	No audio to show	Không có âm thanh để hiện
 	Sequence mix	Bản phối sequence
-	Create project	Create project
+	Create project	Tạo dự án
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Phê duyệt dự án
+	Cancel execution	Hủy thực thi
+	Kill Switch	Dừng khẩn cấp
+	No creative project yet.	Chưa có dự án sáng tạo.
+	Project id	ID dự án
+	Project id and title are required.	Cần có ID và tiêu đề dự án.
+	Waiting for approval	Đang chờ phê duyệt
+	Waiting for approval: {ids}	Đang chờ phê duyệt: {ids}
+	Active step: {id}	Bước đang thực hiện: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · môi trường chạy {runtime}
+	Manual	Thủ công
+	Hybrid	Kết hợp
+	Proposal	Đề xuất
+	No canvas yet.	Chưa có khung vẽ.
+	New payload	Nội dung mới
+	Preview impact	Xem trước tác động
+	Apply to selected object	Áp dụng cho đối tượng đã chọn
+	Restore version	Khôi phục phiên bản
+	Impact preview	Xem trước tác động
+	Impact: {n} objects	Tác động: {n} đối tượng
+	{n} canvas objects	{n} đối tượng khung vẽ
+	No skills yet.	Chưa có kỹ năng.
+	Skill id	ID kỹ năng
+	Skill name	Tên kỹ năng
+	Import skill	Nhập kỹ năng
+	Review selected	Xét duyệt mục đã chọn
+	Make available	Cho phép dùng
+	Skill id and name are required.	Cần có ID và tên kỹ năng.
+	{n} skill versions, {blocked} blocked	{n} phiên bản kỹ năng, {blocked} bị chặn
+	Model recommendation	Đề xuất mô hình
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 không phân phối mô hình. Bạn tự bắt đầu mọi lượt tải xuống. Chỉ bạn quyết định có chấp nhận giấy phép của mô hình hay không. Vẫn dựng thủ công được khi không có mô hình.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Chức năng: {function}. Phần cứng: {hardware}. Nguồn: {source}. Giấy phép: {license}.
+	Create Creative Project	Tạo dự án sáng tạo
+	List Creative Projects	Liệt kê dự án sáng tạo
+	Load Creative Project	Tải dự án sáng tạo
+	Creative Project State	Trạng thái dự án sáng tạo
+	Change Creative Project State	Đổi trạng thái dự án sáng tạo
+	Approve Creative Project	Phê duyệt dự án sáng tạo
+	Creative Project Snapshot	Bản chụp dự án sáng tạo
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Trạng thái quy trình sáng tạo
+	Start Creative Execution	Bắt đầu thực thi sáng tạo
+	Pause Creative Execution	Tạm dừng thực thi sáng tạo
+	Resume Creative Execution	Tiếp tục thực thi sáng tạo
+	Cancel Creative Execution	Hủy thực thi sáng tạo
+	Start Creative Step	Bắt đầu bước sáng tạo
+	Complete Creative Step	Hoàn tất bước sáng tạo
+	Creative Kill Switch	Dừng khẩn cấp sáng tạo
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Liệt kê đề xuất sáng tạo
+	Approve Creative Proposal	Phê duyệt đề xuất sáng tạo
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Xét duyệt kỹ năng sáng tạo
+	Make Creative Skill Available	Cho phép dùng kỹ năng sáng tạo
+	Run Creative Skill	Chạy kỹ năng sáng tạo
+	List Creative Skills	Liệt kê kỹ năng sáng tạo
+	Creative Canvas State	Trạng thái khung vẽ sáng tạo
+	Insert Canvas Object	Chèn đối tượng vào khung vẽ
+	Link Canvas Objects	Liên kết các đối tượng khung vẽ
+	Preview Canvas Impact	Xem trước tác động lên khung vẽ
+	Apply Canvas Change	Áp dụng thay đổi khung vẽ
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Hoàn tác thay đổi khung vẽ
+	Restore Canvas Version	Khôi phục phiên bản khung vẽ
+	Recommend Creative Model	Đề xuất mô hình sáng tạo
 	AI	Trí tuệ nhân tạo
 	Kind	Loại
 	Object	Đối tượng
@@ -7075,6 +7073,14 @@ export.summary	Low	thấp
 	Remove the camera profile {name}?	Xóa cấu hình máy quay {name}?
 	Some values were not applied:	Một số giá trị chưa được áp dụng:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Các máy quay và card ghi hình mà hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không ghi gì ở đây.
+	Build Explainer Video	Dựng video giải thích
+	Update Explainer Video	Cập nhật video giải thích
+	Explainer Build	Dựng video giải thích
+	Explainer Update	Cập nhật video giải thích
+	Explainer Script	Kịch bản video giải thích
+	Update	Cập nhật
+	Build	Dựng
+	Explainer video scenes: {count}	Cảnh trong video giải thích: {count}
 	Arrow	Mũi tên
 	Straight	Thẳng
 	Elbow	Gấp khúc

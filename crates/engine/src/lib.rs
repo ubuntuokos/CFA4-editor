@@ -75,6 +75,9 @@ mod mxf_labels;
 pub mod particle_emitter;
 mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
+pub mod explainer;
+#[cfg(test)]
+mod explainer_tests;
 pub mod grade_exchange;
 mod graphic_frames;
 pub mod graphic_templates;
@@ -114,11 +117,13 @@ pub mod perf;
 pub mod pkg;
 pub mod plan;
 pub mod plane_track;
+pub mod post_export;
 pub mod presets;
 pub mod previews;
 pub mod program_overlay;
 pub mod project_archive;
 pub mod project_check;
+pub(crate) mod project_id;
 pub mod project_manager;
 pub mod project_panel;
 pub mod project_tools;
@@ -203,6 +208,7 @@ use cfa4_time::{FrameRate, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub use cfa4_color::Lut;
 pub use cfa4_export as export;
 pub use cfa4_project as project;
 pub use cfa4_render as render;
@@ -223,6 +229,12 @@ pub trait DisplayRenderer {
         opts: cfa4_render::RenderOptions,
         sources: &dyn cfa4_render::SourceProvider,
     ) -> Option<(usize, usize, Vec<u8>, bool)>;
+
+    /// Draw the assist views of an SDR monitor frame (`w` pixels wide) in place. `false` leaves
+    /// `px` untouched for the CPU pass.
+    fn assist_rgba8(&mut self, _assist: &cfa4_render::assist::Assist, _lut: Option<&cfa4_color::Lut>, _w: usize, _px: &mut [u8]) -> bool {
+        false
+    }
 }
 
 /// [`Session::try_render_program_assist`]'s frame.
@@ -899,7 +911,7 @@ impl Default for Session {
 impl Session {
     pub fn new(services: Arc<dyn Services>) -> Self {
         Self {
-            project: Arc::new(Project::new("Untitled")),
+            project: Arc::new(project_id::untitled()),
             history: History { limit: 200, ..Default::default() },
             revision: 1,
             saved_revision: 1,
@@ -1524,7 +1536,9 @@ impl Session {
             n += 1;
         }
         if let Some(prev) = earliest {
+            let id = self.project.project_uuid.clone();
             self.project = prev;
+            self.keep_project_identity(&id);
             self.history.merge_key = None;
             self.fix_state();
             self.bump();
@@ -1564,6 +1578,7 @@ impl Session {
         let (label, prev) = self.history.undo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, prev);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.redo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
@@ -1574,10 +1589,19 @@ impl Session {
         let (label, next) = self.history.redo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, next);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.undo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
         Some(label)
+    }
+
+    /// The project's identity is not an edit: after restoring an older snapshot (undo, redo,
+    /// cancelled drag or group) the current id stays.
+    pub(crate) fn keep_project_identity(&mut self, id: &str) {
+        if self.project.project_uuid != id {
+            Arc::make_mut(&mut self.project).project_uuid = id.to_owned();
+        }
     }
 
     /// Drop dangling references after undo/redo/delete.
@@ -1789,7 +1813,7 @@ impl Session {
         t: Tick,
         assist: &cfa4_render::assist::Assist,
         keep_alpha: bool,
-        display: Option<&mut dyn DisplayRenderer>,
+        mut display: Option<&mut dyn DisplayRenderer>,
     ) -> Result<AssistFrame> {
         assist.check().map_err(EngineError::Other)?;
         let seq = self.renderable_sequence(scale)?;
@@ -1798,9 +1822,12 @@ impl Session {
         let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
         let lut_missing = !assist.lut.is_empty() && lut.is_none();
         let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
-            // the ordinary monitor frame (GPU or CPU), marked afterwards
-            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, display)?;
-            cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            // the ordinary monitor frame (GPU or CPU), marked afterwards, on the GPU if it can
+            let renderer = display.as_mut().map(|d| &mut **d as &mut dyn DisplayRenderer);
+            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, renderer)?;
+            if !display.is_some_and(|d| d.assist_rgba8(assist, lut.as_deref(), w, &mut px)) {
+                cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            }
             (w, h, px, offline, on_gpu)
         } else {
             let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
@@ -2073,6 +2100,8 @@ mod project_archive_tests;
 mod project_check_tests;
 #[cfg(test)]
 mod project_damage_tests;
+#[cfg(test)]
+mod project_id_tests;
 #[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]

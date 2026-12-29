@@ -24,6 +24,7 @@ pub mod dpx;
 pub mod encrypted;
 pub mod fallback;
 pub mod generators;
+pub mod layered;
 pub mod oma;
 pub mod pending;
 pub mod reader;
