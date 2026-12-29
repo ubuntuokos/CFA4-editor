@@ -29,6 +29,12 @@ vvc-external = ["cfa4-codecs/vvc-external"]
 [dependencies]
 cfa4-time = { workspace = true }
 cfa4-tlx = { workspace = true }
+cfa4-texture-model = { workspace = true }
+cfa4-texture-backend = { workspace = true }
+cfa4-texture-host = { workspace = true }
+cfa4-texture-ktx = { workspace = true }
+cfa4-texture-nntc = { workspace = true }
+cfa4-texture-orch = { workspace = true }
 cfa4-geom = { workspace = true }
 cfa4-color = { workspace = true }
 # HaldCLUT pictures: PNG only (CFA4-PROFESSIONAL-COLOR-SUITE-001 C2)
