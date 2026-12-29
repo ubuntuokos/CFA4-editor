@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Fetch from raw.pixls.us only (no mirror), SHA-256 checked
         run: CFA4_RW2_MIRROR=https://invalid.invalid bash scripts/dev/fetch-rw2-samples.sh "$RUNNER_TEMP/rw2"
       - name: Publish the release
