@@ -24,6 +24,7 @@ WHITE_RGB: Final[RGB] = (255, 255, 255)  # for a white whose alpha is computed
 WHITE_RGBA: Final[RGBA] = (255, 255, 255, 255)
 BLACK_RGB: Final[RGB] = (0, 0, 0)
 PURE_RED: Final = "#ff0000"  # Qt.red: a failed item in a list
+INK_DEFAULT: Final = "#ff0000"  # the drawing tool's starting colour (the engine's default too)
 PURE_GREEN: Final = "#00ff00"  # Qt.green
 DARK_YELLOW: Final = "#808000"  # Qt.darkYellow
 GREY_LABEL_FALLBACK: Final = "#808080"  # a label colour that cannot be read; QSS "gray"

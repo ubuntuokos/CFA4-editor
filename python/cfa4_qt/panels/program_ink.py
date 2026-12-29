@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING, Any
 from PySide6.QtCore import QEvent, QObject, QPointF, Qt, Signal
 from PySide6.QtGui import QColor, QKeyEvent, QMouseEvent, QPainter, QPainterPath, QPen, QTabletEvent, QTransform
 
+from ..design.content_panels import INK_DEFAULT
 from ..tablet_input import (
     PenTracker,
     TabletSample,
@@ -36,7 +37,7 @@ MAX_POINTS = 20_000
 
 @dataclass
 class InkSettings:
-    color: str = "#ff0000"
+    color: str = INK_DEFAULT
     width: float = 8.0  # canvas pixels at full pressure
     opacity: float = 1.0
     pressure_width: bool = True
