@@ -3221,6 +3221,8 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert "dvdTitles" not in dlg.params()
         dlg.dvd_titles.item(1).setCheckState(QtCore.Qt.CheckState.Checked)
         assert dlg.params()["dvdTitles"] == [9]
+        dlg.dvd_titles.item(1).setCheckState(QtCore.Qt.CheckState.Unchecked)  # the ids are made up: the real engine must not see them
+        assert "dvdTitles" not in dlg.params()
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
