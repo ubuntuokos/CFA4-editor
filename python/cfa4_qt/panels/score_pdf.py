@@ -7,9 +7,10 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QPointF, Qt
+from PySide6.QtCore import QPointF
 from PySide6.QtGui import QColor, QPageSize, QPainter, QPdfWriter
 
+from ..design import content
 from .score_time import bar_quarters, length_quarters, quarters, tempo_segments
 from .score_views import bass_clef, draw_staff
 
@@ -51,7 +52,7 @@ def _paint(path: str, score: dict[str, Any]) -> bool:
         width, height = float(writer.width()), float(writer.height())
         half = DPI / 24  # half a staff space
         margin = 8 * half
-        ink = QColor(Qt.GlobalColor.black)
+        ink = QColor(content.SCORE_PRINT_INK)
         line_height = 26 * half
         p.setPen(ink)
         p.drawText(QPointF(0, 4 * half), title)
