@@ -81,6 +81,8 @@ class FakeEngine:
                 "rejected": [{"folder": "bad", "message": "no STYLE.md"}],
                 "styles": 1,
             }
+        elif command == "style.get":
+            reply = {"id": "quiet", "tokens": {"soft-title-rise.distance": 40, "x": [1]}, "prose": "Cut slowly.\nHold shots.", "diagnostics": [{"line": 3, "message": "unknown field"}, 5]}
         elif command == "pack.extract":
             reply = {"dest": params.get("dest"), "files": ["a.json", "b.json"], "bytes": 10, "sha256": "0" * 64}
         elif command == "recipe.search":
@@ -413,3 +415,22 @@ def test_a_chosen_style_goes_with_apply_and_none_sends_nothing(app: Any) -> None
     p.style_box.setCurrentIndex(0)
     p.apply()
     assert "style" not in got[-1][1]
+
+
+def test_a_chosen_style_shows_its_tokens_prose_and_diagnostics(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/lib")
+    p.load_styles("/styles")
+    assert not p.style_detail.isVisibleTo(p)
+    p.style_box.setCurrentIndex(1)
+    assert e.last("style.get") == {"style": "quiet@" + "ab" * 32}
+    text = p.style_detail.toPlainText()
+    assert p.style_detail.isVisibleTo(p) and p.style_detail.isReadOnly()
+    assert "soft-title-rise.distance = 40" in text and "Cut slowly." in text and "3: unknown field" in text
+    p.style_box.setCurrentIndex(0)
+    assert p.style_detail.toPlainText() == "" and not p.style_detail.isVisibleTo(p)
+    # an engine refusal is shown and leaves the panel standing
+    e.fail["style.get"] = "STYLE_HASH: changed"
+    p.style_box.setCurrentIndex(1)
+    assert "STYLE_HASH" in p.note.text()
