@@ -34,6 +34,7 @@ pub mod studio;
 pub mod text_animator;
 pub mod transcript;
 pub mod vtransition;
+pub mod zone;
 
 use std::collections::BTreeMap;
 
@@ -1194,6 +1195,9 @@ pub struct Sequence {
     /// Split In/Out points (Markers ▸ Mark Split): per-channel overrides of `mark_in`/`mark_out`.
     #[serde(default, skip_serializing_if = "SplitMarks::is_empty")]
     pub split: SplitMarks,
+    /// Zones and lines on the picture, for the spatial analysis. Schema v25. Never rendered.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub zones: Vec<zone::Zone>,
     /// Metadata other programs stored on this object in an interchange file (the OTIO `metadata`
     /// keys other than CFA4's own), written back unchanged on export. Empty for CFA4's own work.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -1311,6 +1315,7 @@ impl Sequence {
         {
             return Err("sequence marks or work area are outside supported time bounds".into());
         }
+        zone::check_list(&self.zones)?;
         for t in self.all_tracks() {
             t.check_bounds()?;
         }
@@ -1686,6 +1691,7 @@ impl Project {
                 ItemKind::Subclip { parent, .. } => see(parent.0),
                 ItemKind::Sequence(s) => {
                     s.markers.iter().for_each(|mk| see(mk.id.0));
+                    s.zones.iter().for_each(|z| see(z.id.0));
                     mixer(&s.master_mixer).for_each(&mut see);
                     for t in s.all_tracks().chain(s.submix_tracks.iter().map(|t| &**t)) {
                         see(t.id.0);
@@ -1884,6 +1890,7 @@ impl Project {
             multicam: None,
             merged: None,
             split: SplitMarks::default(),
+            zones: Vec::new(),
         };
         for i in 0..v {
             let id = TrackId(self.alloc_id());
