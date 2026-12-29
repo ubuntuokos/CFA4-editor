@@ -6651,6 +6651,30 @@ export.summary	Low	žema
 	The driver catalog could not be read.	Nepavyko perskaityti tvarkyklių katalogo.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nurodo DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 ir pateikia tinkamą MainSoundConfiguration (RDD 52, 8.6 skyrius, ST 429-16)
 	Cloner…	Klonuotojas…
+	Aligned	Sulygiuota
+	Clear All Strokes	Išvalyti visus potėpius
+	Clone source: {x}, {y}	Klonavimo šaltinis: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Norėdami nustatyti klonavimo šaltinį, spustelėkite vaizdą laikydami Ctrl.
+	Delete Stroke	Ištrinti potėpį
+	Erase	Trintukas
+	Flow	Srautas
+	Hardness	Kietumas
+	Mirror source	Atspindėti šaltinį
+	No clone source: Ctrl+click on the picture.	Nėra klonavimo šaltinio: spustelėkite vaizdą laikydami Ctrl.
+	Opacity follows pressure	Nepermatomumas priklauso nuo spaudimo
+	Paint on monitor	Piešti monitoriuje
+	Paint this frame only	Piešti tik šiame kadre
+	Sample earlier strokes	Imti mėginį ir iš ankstesnių potėpių
+	Show source under the pointer	Rodyti šaltinį po žymekliu
+	Size follows pressure	Dydis priklauso nuo spaudimo
+	Source frame offset	Šaltinio kadro poslinkis
+	Source rotation	Šaltinio pasukimas
+	Source scale	Šaltinio mastelis
+	Spacing	Tarpas
+	Stroke {n}: {tool}	Potėpis {n}: {tool}
+	Strokes	Potėpiai
+	The source is outside the picture: nothing is painted here.	Šaltinis yra už vaizdo ribų: čia niekas nepiešiama.
+	Tool	Įrankis
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRIPCIJA
 	GENERATING	GENERAVIMAS
@@ -7084,3 +7108,22 @@ export.summary	Low	žema
 	Update	Atnaujinti
 	Build	Sukurti
 	Explainer video scenes: {count}	Aiškinamojo vaizdo įrašo scenos: {count}
+	Caption styles	Subtitrų stiliai
+	Line spacing	Eilučių tarpai
+	Margin	Paraštė
+	Outline	Kontūras
+	Database setup	Duomenų bazės nustatymas
+	Don't ask again	Daugiau neklausti
+	Install and set up	Įdiegti ir nustatyti
+	Not now	Ne dabar
+	Set up	Nustatyti
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Užduočių eilei ir DI funkcijoms reikia PostgreSQL duomenų bazės, kurios šiame kompiuteryje nėra. Montavimas, atkūrimas ir įrašymas veikia ir be jos.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Užduočių eilei ir DI funkcijoms reikia CFA4 duomenų bazės klasterio, kuris dar nenustatytas jums. Montavimas, atkūrimas ir įrašymas veikia ir be jo.
+	These commands run as administrator, only after you approve this plan and enter your password:	Šios komandos vykdomos kaip administratorius, tik jums patvirtinus šį planą ir įvedus slaptažodį:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Įdiegta senesnė nei 18 PostgreSQL versija. CFA4 jos nekeičia ir neatnaujina, todėl užduočių eilė ir DI funkcijos lieka išjungtos. Montavimui tai įtakos neturi.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Šį subtitrų takelį kažkas kitas pakeitė, kai jį įkėlėte. Jūsų pakeitimas nebuvo pritaikytas.
+	Camera control is not available in this package.	Kameros valdymas šiame pakete neprieinamas.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Nepavyko įkelti studijos {name}: {error}
+	Audio Input	Garso įvestis
+	Audio Output	Garso išvestis

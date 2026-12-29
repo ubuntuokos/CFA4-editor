@@ -6630,6 +6630,30 @@
 	The driver catalog could not be read.	Не удалось прочитать каталог драйверов.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset указывает DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и содержит допустимую MainSoundConfiguration (RDD 52, раздел 8.6, ST 429-16)
 	Cloner…	Клонер…
+	Aligned	Выровненный
+	Clear All Strokes	Очистить все мазки
+	Clone source: {x}, {y}	Источник клонирования: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Щёлкните по изображению с Ctrl, чтобы задать источник клонирования.
+	Delete Stroke	Удалить мазок
+	Erase	Ластик
+	Flow	Поток
+	Hardness	Жёсткость
+	Mirror source	Отразить источник
+	No clone source: Ctrl+click on the picture.	Нет источника клонирования: щёлкните по изображению с Ctrl.
+	Opacity follows pressure	Непрозрачность зависит от нажима
+	Paint on monitor	Рисовать на мониторе
+	Paint this frame only	Рисовать только на этом кадре
+	Sample earlier strokes	Брать образец и из прежних мазков
+	Show source under the pointer	Показывать источник под указателем
+	Size follows pressure	Размер зависит от нажима
+	Source frame offset	Смещение кадра источника
+	Source rotation	Поворот источника
+	Source scale	Масштаб источника
+	Spacing	Интервал
+	Stroke {n}: {tool}	Мазок {n}: {tool}
+	Strokes	Мазки
+	The source is outside the picture: nothing is painted here.	Источник вне изображения: здесь ничего не будет нарисовано.
+	Tool	Инструмент
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ
@@ -7064,3 +7088,22 @@
 	Update	Обновить
 	Build	Создать
 	Explainer video scenes: {count}	Сцены объясняющего видео: {count}
+	Caption styles	Стили субтитров
+	Line spacing	Межстрочный интервал
+	Margin	Поле
+	Outline	Контур
+	Database setup	Настройка базы данных
+	Don't ask again	Больше не спрашивать
+	Install and set up	Установить и настроить
+	Not now	Не сейчас
+	Set up	Настроить
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Очереди задач и функциям ИИ нужна база данных PostgreSQL, которая не установлена на этом компьютере. Монтаж, воспроизведение и сохранение работают и без неё.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Очереди задач и функциям ИИ нужен кластер базы данных CFA4, который ещё не настроен для вас. Монтаж, воспроизведение и сохранение работают и без него.
+	These commands run as administrator, only after you approve this plan and enter your password:	Эти команды выполняются от имени администратора, только после того как вы одобрите этот план и введёте пароль:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Установлена версия PostgreSQL старше 18. CFA4 не изменяет и не обновляет её, поэтому очередь задач и функции ИИ остаются выключенными. Монтаж это не затрагивает.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Эту дорожку субтитров изменил кто-то другой после того, как вы её загрузили. Ваше изменение не применено.
+	Camera control is not available in this package.	Управление камерой недоступно в этом пакете.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Не удалось загрузить студию {name}: {error}
+	Audio Input	Аудиовход
+	Audio Output	Аудиовыход

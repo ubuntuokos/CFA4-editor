@@ -1,0 +1,26 @@
+# Required interface strings of CFA4-IMAGE-INTELLIGENCE-001 K2.4/2 (painting on the monitor).
+# Every key here has an entry in ALL 32 full catalogs.
+Aligned
+Clear All Strokes
+Clone source: {x}, {y}
+Ctrl+click on the picture to set the clone source.
+Delete Stroke
+Erase
+Flow
+Hardness
+Mirror source
+No clone source: Ctrl+click on the picture.
+Opacity follows pressure
+Paint on monitor
+Paint this frame only
+Sample earlier strokes
+Show source under the pointer
+Size follows pressure
+Source frame offset
+Source rotation
+Source scale
+Spacing
+Stroke {n}: {tool}
+Strokes
+The source is outside the picture: nothing is painted here.
+Tool

@@ -94,12 +94,12 @@ fn read_document(s: &Session, path: &str) -> std::result::Result<Document, Strin
 
 /// `Some(Err)` for a DCP that cannot be read at all (no readable asset map, no composition);
 /// `None` when `path` is not a DCP.
-pub fn import_package(s: &mut Session, path: &str, bin: Option<BinId>) -> Option<Result<Value>> {
+pub fn import_package(s: &mut Session, path: &str, bin: Option<BinId>, again: bool) -> Option<Result<Value>> {
     let (root, only_cpl) = package_of(s, path)?;
-    Some(import_root(s, &root, only_cpl.as_deref(), bin))
+    Some(import_root(s, &root, only_cpl.as_deref(), bin, again))
 }
 
-fn import_root(s: &mut Session, root: &str, only_cpl: Option<&str>, bin: Option<BinId>) -> Result<Value> {
+fn import_root(s: &mut Session, root: &str, only_cpl: Option<&str>, bin: Option<BinId>, again: bool) -> Result<Value> {
     let map = ASSET_MAP_NAMES
         .iter()
         .map(|n| Path::new(root).join(n).to_string_lossy().into_owned())
@@ -158,12 +158,32 @@ fn import_root(s: &mut Session, root: &str, only_cpl: Option<&str>, bin: Option<
     s.edit_group_isolated(&format!("Import DCP {root_name}"), |s| {
         let mut sequences = Vec::new();
         let mut items: HashMap<String, ItemId> = HashMap::new();
+        // ISDCF Doc 12: what is already there is not brought in again (unless asked: `importAgain`)
+        let mut reused = 0usize;
+        if !again {
+            let known: HashMap<&str, ItemId> = s
+                .project
+                .items
+                .iter()
+                .filter_map(|(id, i)| match &i.as_media()?.media {
+                    cfa4_project::MediaRef::File { path } => Some((path.as_str(), *id)),
+                    _ => None,
+                })
+                .collect();
+            items = files.values().filter_map(|f| known.get(f.as_str()).map(|id| (f.clone(), *id))).collect();
+            reused = items.len();
+        }
         for (cpl_path, cpl) in &compositions {
             let name = cpl.content_title.clone().or_else(|| cpl.annotation.clone()).unwrap_or_else(|| root_name.clone());
             match import_composition(s, &name, cpl, &files, &mut items, bin, &mut warnings) {
                 Ok(v) => sequences.push(v),
                 Err(e) => warnings.push(format!("{cpl_path}: {e}")),
             }
+        }
+        if reused > 0 {
+            warnings.push(format!(
+                "{reused} file(s) of this package were already in the project and are reused, not imported again (importAgain: true imports them again)"
+            ));
         }
         if sequences.is_empty() {
             return Err(EngineError::Other(format!("{root}: nothing could be imported: {}", warnings.join("; "))));
@@ -177,6 +197,7 @@ fn import_root(s: &mut Session, root: &str, only_cpl: Option<&str>, bin: Option<
             "sequences": sequences.iter().map(|c| c["sequence"].clone()).collect::<Vec<_>>(),
             "compositions": sequences,
             "items": items.values().map(|i| i.0).collect::<Vec<_>>(),
+            "reused": reused,
             "warnings": warnings,
         }))
     })

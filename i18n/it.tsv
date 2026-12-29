@@ -6648,6 +6648,30 @@
 	The driver catalog could not be read.	Impossibile leggere il catalogo dei driver.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Il CompositionMetadataAsset indica il DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 e fornisce una MainSoundConfiguration valida (RDD 52, sezione 8.6, ST 429-16)
 	Cloner…	Clonatore…
+	Aligned	Allineato
+	Clear All Strokes	Cancella tutti i tratti
+	Clone source: {x}, {y}	Origine clone: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+clic sull’immagine per impostare l’origine del clone.
+	Delete Stroke	Elimina tratto
+	Erase	Gomma
+	Flow	Flusso
+	Hardness	Durezza
+	Mirror source	Rifletti origine
+	No clone source: Ctrl+click on the picture.	Nessuna origine clone: Ctrl+clic sull’immagine.
+	Opacity follows pressure	L’opacità segue la pressione
+	Paint on monitor	Dipingi sul monitor
+	Paint this frame only	Dipingi solo su questo fotogramma
+	Sample earlier strokes	Campiona anche i tratti precedenti
+	Show source under the pointer	Mostra l’origine sotto il puntatore
+	Size follows pressure	La dimensione segue la pressione
+	Source frame offset	Scostamento fotogrammi dell’origine
+	Source rotation	Rotazione dell’origine
+	Source scale	Scala dell’origine
+	Spacing	Spaziatura
+	Stroke {n}: {tool}	Tratto {n}: {tool}
+	Strokes	Tratti
+	The source is outside the picture: nothing is painted here.	L’origine è fuori dall’immagine: qui non viene dipinto nulla.
+	Tool	Strumento
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRASCRIZIONE
 	GENERATING	GENERAZIONE
@@ -7081,3 +7105,22 @@
 	Update	Aggiorna
 	Build	Crea
 	Explainer video scenes: {count}	Scene del video esplicativo: {count}
+	Caption styles	Stili dei sottotitoli
+	Line spacing	Interlinea
+	Margin	Margine
+	Outline	Contorno
+	Database setup	Configurazione del database
+	Don't ask again	Non chiedere più
+	Install and set up	Installa e configura
+	Not now	Non ora
+	Set up	Configura
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	La coda delle attività e le funzioni IA richiedono un database PostgreSQL, che non è installato su questo computer. Montaggio, riproduzione e salvataggio funzionano anche senza.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	La coda delle attività e le funzioni IA richiedono il cluster di database di CFA4, che non è ancora configurato per te. Montaggio, riproduzione e salvataggio funzionano anche senza.
+	These commands run as administrator, only after you approve this plan and enter your password:	Questi comandi vengono eseguiti come amministratore, solo dopo che hai approvato questo piano e inserito la password:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	È installato un PostgreSQL precedente alla versione 18. CFA4 non lo modifica né lo aggiorna, quindi la coda delle attività e le funzioni IA restano disattivate. Il montaggio non è interessato.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Questa traccia di sottotitoli è stata modificata da qualcun altro dopo che l'hai caricata. La tua modifica non è stata applicata.
+	Camera control is not available in this package.	Il controllo della videocamera non è disponibile in questo pacchetto.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Impossibile caricare lo studio {name}: {error}
+	Audio Input	Ingresso audio
+	Audio Output	Uscita audio

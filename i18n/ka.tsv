@@ -6651,6 +6651,30 @@ export.summary	Low	დაბალი
 	The driver catalog could not be read.	დრაივერების კატალოგის წაკითხვა ვერ მოხერხდა.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset მიუთითებს DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1-ს და შეიცავს ვალიდურ MainSoundConfiguration-ს (RDD 52, ნაწილი 8.6, ST 429-16)
 	Cloner…	კლონერი…
+	Aligned	გასწორებული
+	Clear All Strokes	ყველა მონასმის წაშლა
+	Clone source: {x}, {y}	კლონირების წყარო: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	კლონირების წყაროს დასაყენებლად სურათზე Ctrl+დაწკაპეთ.
+	Delete Stroke	მონასმის წაშლა
+	Erase	საშლელი
+	Flow	ნაკადი
+	Hardness	სიმკვრივე
+	Mirror source	წყაროს არეკვლა
+	No clone source: Ctrl+click on the picture.	კლონირების წყარო არ არის: სურათზე Ctrl+დაწკაპეთ.
+	Opacity follows pressure	გაუმჭვირვალობა მიჰყვება წნევას
+	Paint on monitor	დახატვა მონიტორზე
+	Paint this frame only	მხოლოდ ამ კადრზე ხატვა
+	Sample earlier strokes	წინა მონასმებიდანაც აღება
+	Show source under the pointer	წყაროს ჩვენება მაჩვენებლის ქვეშ
+	Size follows pressure	ზომა მიჰყვება წნევას
+	Source frame offset	წყაროს კადრის წანაცვლება
+	Source rotation	წყაროს შებრუნება
+	Source scale	წყაროს მასშტაბი
+	Spacing	ინტერვალი
+	Stroke {n}: {tool}	მონასმი {n}: {tool}
+	Strokes	მონასმები
+	The source is outside the picture: nothing is painted here.	წყარო სურათის გარეთაა: აქ არაფერი იხატება.
+	Tool	ხელსაწყო
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ტრანსკრიფცია
 	GENERATING	გენერირება
@@ -7084,3 +7108,22 @@ export.summary	Low	დაბალი
 	Update	განახლება
 	Build	შექმნა
 	Explainer video scenes: {count}	ამხსნელი ვიდეოს სცენები: {count}
+	Caption styles	სუბტიტრების სტილები
+	Line spacing	ხაზებს შორის დაშორება
+	Margin	ველი
+	Outline	კონტური
+	Database setup	მონაცემთა ბაზის დაყენება
+	Don't ask again	აღარ მკითხო
+	Install and set up	დაყენება და გამართვა
+	Not now	ახლა არა
+	Set up	გამართვა
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	ამოცანების რიგს და ხელოვნური ინტელექტის ფუნქციებს სჭირდება PostgreSQL მონაცემთა ბაზა, რომელიც ამ კომპიუტერზე დაყენებული არ არის. მონტაჟი, დაკვრა და შენახვა მის გარეშეც მუშაობს.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	ამოცანების რიგს და ხელოვნური ინტელექტის ფუნქციებს სჭირდება CFA4-ის მონაცემთა ბაზის კლასტერი, რომელიც ჯერ არ არის თქვენთვის გამართული. მონტაჟი, დაკვრა და შენახვა მის გარეშეც მუშაობს.
+	These commands run as administrator, only after you approve this plan and enter your password:	ეს ბრძანებები სრულდება ადმინისტრატორის სახით, მხოლოდ მას შემდეგ, რაც ამ გეგმას დაამტკიცებთ და პაროლს შეიყვანთ:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	დაყენებულია 18-ზე ძველი PostgreSQL. CFA4 მას არ ცვლის და არ განაახლებს, ამიტომ ამოცანების რიგი და ხელოვნური ინტელექტის ფუნქციები გამორთული რჩება. მონტაჟზე ეს გავლენას არ ახდენს.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	ეს სუბტიტრების ტრეკი სხვამ შეცვალა მას შემდეგ, რაც ჩატვირთეთ. თქვენი ცვლილება არ გამოიყენა.
+	Camera control is not available in this package.	კამერის მართვა ამ პაკეტში მიუწვდომელია.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	სტუდია {name} ვერ ჩაიტვირთა: {error}
+	Audio Input	აუდიო შეყვანა
+	Audio Output	აუდიო გამოტანა

@@ -6593,6 +6593,30 @@ export.summary	Low	తక్కువ
 	The driver catalog could not be read.	డ్రైవర్ కేటలాగ్‌ను చదవడం సాధ్యం కాలేదు.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1ను పేర్కొంటుంది మరియు చెల్లుబాటు అయ్యే MainSoundConfigurationను ఇస్తుంది (RDD 52, విభాగం 8.6, ST 429-16)
 	Cloner…	క్లోనర్…
+	Aligned	సమలేఖనం
+	Clear All Strokes	అన్ని స్ట్రోక్‌లను తొలగించు
+	Clone source: {x}, {y}	క్లోన్ మూలం: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	క్లోన్ మూలాన్ని సెట్ చేయడానికి చిత్రంపై Ctrl+క్లిక్ చేయండి.
+	Delete Stroke	స్ట్రోక్‌ను తొలగించు
+	Erase	చెరిపివేత
+	Flow	ప్రవాహం
+	Hardness	గట్టిదనం
+	Mirror source	మూలాన్ని ప్రతిబింబించు
+	No clone source: Ctrl+click on the picture.	క్లోన్ మూలం లేదు: చిత్రంపై Ctrl+క్లిక్ చేయండి.
+	Opacity follows pressure	అపారదర్శకత ఒత్తిడిని అనుసరిస్తుంది
+	Paint on monitor	మానిటర్‌పై పెయింట్ చేయి
+	Paint this frame only	ఈ ఫ్రేమ్‌పై మాత్రమే పెయింట్ చేయి
+	Sample earlier strokes	మునుపటి స్ట్రోక్‌ల నుండి కూడా నమూనా తీయి
+	Show source under the pointer	పాయింటర్ కింద మూలాన్ని చూపు
+	Size follows pressure	పరిమాణం ఒత్తిడిని అనుసరిస్తుంది
+	Source frame offset	మూల ఫ్రేమ్ ఆఫ్‌సెట్
+	Source rotation	మూల భ్రమణం
+	Source scale	మూల స్కేల్
+	Spacing	ఎడం
+	Stroke {n}: {tool}	స్ట్రోక్ {n}: {tool}
+	Strokes	స్ట్రోక్‌లు
+	The source is outside the picture: nothing is painted here.	మూలం చిత్రం వెలుపల ఉంది: ఇక్కడ ఏదీ పెయింట్ కాదు.
+	Tool	సాధనం
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	లిప్యంతరీకరణ
 	GENERATING	సృష్టిస్తోంది
@@ -7026,3 +7050,22 @@ export.summary	Low	తక్కువ
 	Update	నవీకరించు
 	Build	నిర్మించు
 	Explainer video scenes: {count}	వివరణ వీడియో సన్నివేశాలు: {count}
+	Caption styles	ఉపశీర్షిక శైలులు
+	Line spacing	పంక్తి అంతరం
+	Margin	మార్జిన్
+	Outline	రూపురేఖ
+	Database setup	డేటాబేస్ సెటప్
+	Don't ask again	మళ్లీ అడగవద్దు
+	Install and set up	ఇన్‌స్టాల్ చేసి సెటప్ చేయండి
+	Not now	ఇప్పుడు కాదు
+	Set up	సెటప్
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	టాస్క్ క్యూ మరియు AI ఫీచర్లకు PostgreSQL డేటాబేస్ అవసరం, అది ఈ కంప్యూటర్‌లో ఇన్‌స్టాల్ చేయబడలేదు. ఎడిటింగ్, ప్లేబ్యాక్ మరియు సేవ్ చేయడం అది లేకుండానే పనిచేస్తాయి.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	టాస్క్ క్యూ మరియు AI ఫీచర్లకు CFA4 డేటాబేస్ క్లస్టర్ అవసరం, అది ఇంకా మీ కోసం సెటప్ చేయబడలేదు. ఎడిటింగ్, ప్లేబ్యాక్ మరియు సేవ్ చేయడం అది లేకుండానే పనిచేస్తాయి.
+	These commands run as administrator, only after you approve this plan and enter your password:	ఈ ఆదేశాలు అడ్మినిస్ట్రేటర్‌గా నడుస్తాయి, మీరు ఈ ప్లాన్‌ను ఆమోదించి పాస్‌వర్డ్ ఇచ్చిన తర్వాత మాత్రమే:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18 కంటే పాత PostgreSQL ఇన్‌స్టాల్ చేయబడింది. CFA4 దానిని మార్చదు లేదా అప్‌గ్రేడ్ చేయదు, కాబట్టి టాస్క్ క్యూ మరియు AI ఫీచర్లు ఆఫ్‌లోనే ఉంటాయి. ఎడిటింగ్‌పై ప్రభావం ఉండదు.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	మీరు లోడ్ చేసిన తర్వాత ఈ క్యాప్షన్ ట్రాక్‌ను మరొకరు మార్చారు. మీ మార్పు వర్తించలేదు.
+	Camera control is not available in this package.	ఈ ప్యాకేజీలో కెమెరా నియంత్రణ అందుబాటులో లేదు.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	{name} స్టూడియోను లోడ్ చేయడం సాధ్యం కాలేదు: {error}
+	Audio Input	ఆడియో ఇన్పుట్
+	Audio Output	ఆడియో అవుట్పుట్

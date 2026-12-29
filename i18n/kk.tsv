@@ -6650,6 +6650,30 @@ export.summary	Low	төмен
 	The driver catalog could not be read.	Драйверлер каталогын оқу мүмкін болмады.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 мәнін көрсетеді және жарамды MainSoundConfiguration береді (RDD 52, 8.6-бөлім, ST 429-16)
 	Cloner…	Клондаушы…
+	Aligned	Тураланған
+	Clear All Strokes	Барлық жағындыларды өшіру
+	Clone source: {x}, {y}	Клондау көзі: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Клондау көзін орнату үшін суретті Ctrl+шертіңіз.
+	Delete Stroke	Жағындыны жою
+	Erase	Өшіргіш
+	Flow	Ағын
+	Hardness	Қаттылық
+	Mirror source	Көзді айналап шағылдыру
+	No clone source: Ctrl+click on the picture.	Клондау көзі жоқ: суретті Ctrl+шертіңіз.
+	Opacity follows pressure	Мөлдір еместік қысымға сәйкес
+	Paint on monitor	Мониторда сурет салу
+	Paint this frame only	Тек осы кадрда салу
+	Sample earlier strokes	Алдыңғы жағындылардан да үлгі алу
+	Show source under the pointer	Көзді меңзер астында көрсету
+	Size follows pressure	Өлшем қысымға сәйкес
+	Source frame offset	Көз кадрының ығысуы
+	Source rotation	Көзді бұру
+	Source scale	Көз масштабы
+	Spacing	Аралық
+	Stroke {n}: {tool}	{n}-жағынды: {tool}
+	Strokes	Жағындылар
+	The source is outside the picture: nothing is painted here.	Көз суреттен тыс: мұнда ештеңе салынбайды.
+	Tool	Құрал
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ
@@ -7083,3 +7107,22 @@ export.summary	Low	төмен
 	Update	Жаңарту
 	Build	Жасау
 	Explainer video scenes: {count}	Түсіндірме бейне көріністері: {count}
+	Caption styles	Субтитр мәнерлері
+	Line spacing	Жол аралығы
+	Margin	Шет
+	Outline	Контур
+	Database setup	Дерекқорды орнату
+	Don't ask again	Қайта сұрамау
+	Install and set up	Орнату және баптау
+	Not now	Қазір емес
+	Set up	Баптау
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Тапсырмалар кезегі мен жасанды интеллект функцияларына PostgreSQL дерекқоры қажет, ол бұл компьютерде орнатылмаған. Монтаждау, ойнату және сақтау онсыз да жұмыс істейді.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Тапсырмалар кезегі мен жасанды интеллект функцияларына CFA4 дерекқор кластері қажет, ол сіз үшін әлі бапталмаған. Монтаждау, ойнату және сақтау онсыз да жұмыс істейді.
+	These commands run as administrator, only after you approve this plan and enter your password:	Бұл пәрмендер әкімші ретінде орындалады, тек осы жоспарды бекітіп, құпиясөзді енгізгеннен кейін ғана:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18-ден ескі PostgreSQL орнатылған. CFA4 оны өзгертпейді және жаңартпайды, сондықтан тапсырмалар кезегі мен жасанды интеллект функциялары өшірулі қалады. Монтаждауға әсер етпейді.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Бұл субтитр жолағын сіз жүктегеннен кейін басқа адам өзгертті. Сіздің өзгерісіңіз қолданылмады.
+	Camera control is not available in this package.	Бұл дестеде камераны басқару қолжетімсіз.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	{name} студиясын жүктеу мүмкін болмады: {error}
+	Audio Input	Аудио кіріс
+	Audio Output	Аудио шығыс

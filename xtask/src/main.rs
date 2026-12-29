@@ -340,7 +340,17 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
         .filter(|p| {
             !matches!(
                 p["name"].as_str(),
-                Some("xtask" | "cfa4-docpath" | "rsmedia" | "rsmpeg" | "rusty_ffmpeg" | "cfa4-ai-jobs" | "cfa4-ai-runtime-api" | "cfa4-ai-protocol")
+                Some(
+                    "xtask"
+                        | "cfa4-docpath"
+                        | "rsmedia"
+                        | "rsmpeg"
+                        | "rusty_ffmpeg"
+                        | "cfa4-ai-jobs"
+                        | "cfa4-ai-runtime-api"
+                        | "cfa4-spatial-model"
+                        | "cfa4-ai-protocol"
+                )
             )
         })
         .map(|p| {

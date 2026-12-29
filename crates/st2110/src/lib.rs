@@ -13,6 +13,9 @@
 //! - [`pack`]: ST 2110-20 packetization (General and Block Packing Mode) and reassembly, and
 //!   conversion between sample planes and pgroup rows.
 //!
+//! - [`receiver`]: the receiving side of a -20 stream without sockets: two legs (ST 2022-7), in-order
+//!   delivery, the Link Offset Delay and the counters (T3).
+//!
 //! No sockets, clocks or threads: those come with the network phases (T1+). Every input from the
 //! network is checked; malformed data is an [`Error`], never a panic.
 
@@ -21,6 +24,7 @@
 pub mod clock;
 pub mod format;
 pub mod pack;
+pub mod receiver;
 pub mod rtp;
 pub mod sdp;
 pub mod validate;
@@ -28,6 +32,7 @@ pub mod video;
 
 pub use format::VideoFormat;
 pub use pack::{Depacketizer, Image, Packetizer, Planes, planes_to_rows, rows_to_planes};
+pub use receiver::{Leg, Receiver, ReceiverStats};
 
 /// ST 2110-10 Standard UDP Size Limit: the largest UDP datagram, header included.
 pub const STANDARD_UDP_LIMIT: usize = 1460;

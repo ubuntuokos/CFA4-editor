@@ -44,8 +44,8 @@ use serde::{Deserialize, Serialize};
 
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
 pub use caption_model::{
-    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
-    is_valid_language_tag,
+    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, MAX_NAMED_STYLES, NamedStyle, Origin, ReviewState, TimingState, TrackBinding,
+    TranslationState, WordTime, is_valid_language_tag, new_cue_uuid,
 };
 /// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
 /// type lives in one place.
@@ -62,7 +62,7 @@ pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
 pub use narration::{Narration, NarrationCue, NarrationWord, VocalPitch};
 pub use shared::Shared;
-pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
+pub use studio::{AudioMix, LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
 
 macro_rules! id_type {
@@ -1483,6 +1483,13 @@ pub struct Project {
     /// Schema v24. Additive: missing in old projects, defaults to empty.
     #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
     pub camera: camera::CameraProject,
+    /// Control surface assignments of this project (CFA4-CONTROL-SURFACE-001 F1b-D, plan D-6): the
+    /// project layer above the user's assignments, `{"devices": [{"device", "bindings": [..]}]}`.
+    /// Kept as JSON so a damaged or newer document never stops the project from opening; the
+    /// engine reads it and reports what is wrong (`surface_project`). Absent when the project has
+    /// none. Schema v25. Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_profile: Option<serde_json::Value>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1605,6 +1612,7 @@ impl Project {
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
             camera: camera::CameraProject::default(),
+            surface_profile: None,
         }
     }
 

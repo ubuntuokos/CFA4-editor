@@ -6650,6 +6650,30 @@ export.summary	Low	låg
 	The driver catalog could not be read.	Drivrutinskatalogen kunde inte läsas.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset anger DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 och ger en giltig MainSoundConfiguration (RDD 52, avsnitt 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Justerad
+	Clear All Strokes	Rensa alla drag
+	Clone source: {x}, {y}	Klonkälla: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klicka i bilden för att ange klonkällan.
+	Delete Stroke	Ta bort drag
+	Erase	Sudd
+	Flow	Flöde
+	Hardness	Hårdhet
+	Mirror source	Spegla källan
+	No clone source: Ctrl+click on the picture.	Ingen klonkälla: Ctrl+klicka i bilden.
+	Opacity follows pressure	Opaciteten följer trycket
+	Paint on monitor	Måla på monitorn
+	Paint this frame only	Måla bara på den här bildrutan
+	Sample earlier strokes	Sampla även tidigare drag
+	Show source under the pointer	Visa källan under pekaren
+	Size follows pressure	Storleken följer trycket
+	Source frame offset	Källans bildruteförskjutning
+	Source rotation	Källans rotation
+	Source scale	Källans skala
+	Spacing	Avstånd
+	Stroke {n}: {tool}	Drag {n}: {tool}
+	Strokes	Drag
+	The source is outside the picture: nothing is painted here.	Källan ligger utanför bilden: inget målas här.
+	Tool	Verktyg
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRIPTION
 	GENERATING	GENERERAR
@@ -7083,3 +7107,22 @@ export.summary	Low	låg
 	Update	Uppdatera
 	Build	Bygg
 	Explainer video scenes: {count}	Scener i förklaringsvideon: {count}
+	Caption styles	Undertextstilar
+	Line spacing	Radavstånd
+	Margin	Marginal
+	Outline	Kontur
+	Database setup	Databasinställning
+	Don't ask again	Fråga inte igen
+	Install and set up	Installera och ställ in
+	Not now	Inte nu
+	Set up	Ställ in
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Uppgiftskön och AI-funktionerna behöver en PostgreSQL-databas, som inte är installerad på den här datorn. Redigering, uppspelning och sparande fungerar även utan den.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Uppgiftskön och AI-funktionerna behöver CFA4:s databaskluster, som ännu inte är inställt för dig. Redigering, uppspelning och sparande fungerar även utan det.
+	These commands run as administrator, only after you approve this plan and enter your password:	Dessa kommandon körs som administratör, först efter att du godkänt den här planen och angett ditt lösenord:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	En PostgreSQL äldre än 18 är installerad. CFA4 ändrar eller uppgraderar den inte, så uppgiftskön och AI-funktionerna förblir avstängda. Redigering påverkas inte.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Det här undertextspåret ändrades av någon annan efter att du läste in det. Din ändring tillämpades inte.
+	Camera control is not available in this package.	Kamerastyrning är inte tillgänglig i det här paketet.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studion {name} kunde inte läsas in: {error}
+	Audio Input	Ljudingång
+	Audio Output	Ljudutgång

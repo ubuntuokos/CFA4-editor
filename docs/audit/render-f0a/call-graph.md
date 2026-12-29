@@ -127,7 +127,7 @@ graph LR
 | `cfa4-cli/ff_cmd.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-cli/gpu_multi.rs` | `cfa4-gpu` | `export_renderer`, `multi`, `transfer` |
 | `cfa4-cli/gpu_transfer.rs` | `cfa4-gpu` | `export_renderer`, `transfer` |
-| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `media_pool`, `render`, `security` |
+| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `caption_revision`, `media_pool`, `render`, `security` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
 | `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
 | `cfa4-cli/main.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
@@ -178,7 +178,7 @@ graph LR
 | `cfa4-cli/serve_scopes.rs` | `cfa4-engine` | `Session`, `scopes` |
 | `cfa4-cli/serve_scopes.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_shuttle.rs` | `cfa4-audio-dsp` | `AudioEffect` |
-| `cfa4-cli/serve_surface.rs` | `cfa4-engine` | `EngineError`, `Session`, `control_surfaces`, `gesture_evdev`, `surface_builtin` |
+| `cfa4-cli/serve_surface.rs` | `cfa4-engine` | `EngineError`, `Session`, `control_surfaces`, `gesture_evdev`, `surface_project` |
 | `cfa4-cli/serve_tcsync.rs` | `cfa4-engine` | `Session` |
 | `cfa4-cli/serve_tcsync.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-cli/serve_text.rs` | `cfa4-engine` | `Session`, `transcript` |
@@ -256,7 +256,7 @@ graph LR
 | `cfa4-engine/dcp_export.rs` | `cfa4-export` | `DcpAspect`, `DcpStereo`, `dcp_export_rate`, `export_range` |
 | `cfa4-engine/dcp_export.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/dcp_export.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/dcp_import.rs` | `cfa4-project` | `BinId` |
+| `cfa4-engine/dcp_import.rs` | `cfa4-project` | `BinId`, `MediaRef` |
 | `cfa4-engine/dcp_import.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/dcp_repair.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/dcp_validation.rs` | `cfa4-export` | `Report` |
@@ -566,6 +566,8 @@ graph LR
 | `cfa4-engine/social.rs` | `cfa4-render` | `source_par`, `source_size` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-project` | `ClipId`, `ItemKind` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-engine/spatial.rs` | `cfa4-project` | `object` |
+| `cfa4-engine/spatial.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-audio-dsp` | `spectrogram` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-render` | `audio` |
 | `cfa4-engine/stabilizer_analyze.rs` | `cfa4-export` | `Report` |
@@ -585,6 +587,7 @@ graph LR
 | `cfa4-engine/tacks.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix`, `source_par`, `source_size` |
 | `cfa4-engine/tacks.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/task_host.rs` | `cfa4-route` | `Vendor` |
+| `cfa4-engine/texture_cmds.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/timecode_sync.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/timeline_adapter.rs` | `cfa4-time` | `Tick`, `TimeRange` |
 | `cfa4-engine/tlx_inspect.rs` | `cfa4-time` | `FrameRate` |
@@ -1116,9 +1119,9 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 969 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 972 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (42)
+### Képkocka, kép, pixel (44)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1129,6 +1132,8 @@ A többi 969 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `keyboard.rs` | struct | `FrameExportTarget` |
 | `cfa4-engine` | `lib.rs` | struct | `AssistFrame` |
 | `cfa4-engine` | `sequence_tools.rs` | struct | `DuplicateFrames` |
+| `cfa4-engine` | `texture_cmds.rs` | struct | `PendingTexture` |
+| `cfa4-engine` | `texture_cmds.rs` | struct | `TextureSession` |
 | `cfa4-export` | `lib.rs` | struct | `EncoderFrame` |
 | `cfa4-export` | `lib.rs` | trait | `FrameRenderer` |
 | `cfa4-export` | `lib.rs` | type | `FrameRendererFactory` |
@@ -1228,7 +1233,7 @@ A többi 969 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `media_index.rs` | enum | `DependencyStatus` |
 | `cfa4-testkit` | `fixtures.rs` | enum | `Status` |
 
-### Hang (61)
+### Hang (62)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1283,6 +1288,7 @@ A többi 969 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-project` | `mixer.rs` | struct | `MixerStrip` |
 | `cfa4-project` | `multicam.rs` | enum | `MulticamAudio` |
 | `cfa4-project` | `object.rs` | struct | `ObjectSample` |
+| `cfa4-project` | `studio.rs` | struct | `AudioMix` |
 | `cfa4-qc` | `audio.rs` | struct | `AudioFacts` |
 | `cfa4-qc` | `target.rs` | struct | `AudioTarget` |
 | `cfa4-qc` | `target.rs` | struct | `LoudnessTarget` |

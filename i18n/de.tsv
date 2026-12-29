@@ -93,6 +93,30 @@
 	Clear Selected Marker	Ausgewählten Marker entfernen
 	Clip	Clip
 	Cloner…	Klonierer…
+	Aligned	Ausgerichtet
+	Clear All Strokes	Alle Striche löschen
+	Clone source: {x}, {y}	Klonquelle: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Strg+Klick auf das Bild, um die Klonquelle festzulegen.
+	Delete Stroke	Strich löschen
+	Erase	Radieren
+	Flow	Fluss
+	Hardness	Härte
+	Mirror source	Quelle spiegeln
+	No clone source: Ctrl+click on the picture.	Keine Klonquelle: Strg+Klick auf das Bild.
+	Opacity follows pressure	Deckkraft folgt dem Druck
+	Paint on monitor	Auf dem Monitor malen
+	Paint this frame only	Nur auf diesem Frame malen
+	Sample earlier strokes	Frühere Striche mit aufnehmen
+	Show source under the pointer	Quelle unter dem Zeiger zeigen
+	Size follows pressure	Größe folgt dem Druck
+	Source frame offset	Frameversatz der Quelle
+	Source rotation	Drehung der Quelle
+	Source scale	Skalierung der Quelle
+	Spacing	Abstand
+	Stroke {n}: {tool}	Strich {n}: {tool}
+	Strokes	Striche
+	The source is outside the picture: nothing is painted here.	Die Quelle liegt außerhalb des Bildes: Hier wird nichts gemalt.
+	Tool	Werkzeug
 	Particle Emitter…	Partikelemitter…
 	Close	Schließen
 	Close All Other Projects	Alle anderen Projekte schließen
@@ -7102,3 +7126,22 @@
 	Update	Aktualisieren
 	Build	Erstellen
 	Explainer video scenes: {count}	Szenen im Erklärvideo: {count}
+	Caption styles	Untertitelstile
+	Line spacing	Zeilenabstand
+	Margin	Rand
+	Outline	Kontur
+	Database setup	Datenbank einrichten
+	Don't ask again	Nicht mehr fragen
+	Install and set up	Installieren und einrichten
+	Not now	Jetzt nicht
+	Set up	Einrichten
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Die Aufgabenwarteschlange und die KI-Funktionen brauchen eine PostgreSQL-Datenbank, die auf diesem Computer nicht installiert ist. Schneiden, Wiedergabe und Speichern funktionieren auch ohne sie.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Die Aufgabenwarteschlange und die KI-Funktionen brauchen den CFA4-Datenbank-Cluster, der für Sie noch nicht eingerichtet ist. Schneiden, Wiedergabe und Speichern funktionieren auch ohne ihn.
+	These commands run as administrator, only after you approve this plan and enter your password:	Diese Befehle laufen als Administrator, erst nachdem Sie diesen Plan bestätigt und Ihr Passwort eingegeben haben:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Es ist ein PostgreSQL älter als 18 installiert. CFA4 ändert oder aktualisiert es nicht, daher bleiben die Aufgabenwarteschlange und die KI-Funktionen ausgeschaltet. Das Bearbeiten ist nicht betroffen.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Diese Untertitelspur wurde von jemand anderem geändert, nachdem Sie sie geladen haben. Ihre Änderung wurde nicht angewendet.
+	Camera control is not available in this package.	Die Kamerasteuerung ist in diesem Paket nicht verfügbar.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Das Studio {name} konnte nicht geladen werden: {error}
+	Audio Input	Audioeingang
+	Audio Output	Audioausgang

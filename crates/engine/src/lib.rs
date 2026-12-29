@@ -72,6 +72,7 @@ mod graphic_merge;
 mod hfr_timecode;
 mod mxf_labels;
 pub mod particle_emitter;
+pub mod texture_cmds;
 mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
 pub mod explainer;
@@ -171,6 +172,7 @@ mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
+pub mod spatial;
 pub mod spectrogram;
 pub mod stabilizer_analyze;
 pub mod studio;
@@ -339,6 +341,12 @@ pub enum EngineError {
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
     )]
     StaleRevision { track: u64, expected: u64, current: u64, changes: String },
+    /// F3.4: an external entry (CLI, control channel, MCP) ran a caption-changing command without
+    /// `expectedRevision` (AC-16).
+    #[error(
+        "EXPECTED_REVISION_REQUIRED: `{0}` changes a caption track, so it needs `expectedRevision` (the track's `revision` from `captions.list`), or `\"any\"` to overwrite knowingly; nothing was changed"
+    )]
+    ExpectedRevisionRequired(String),
     /// E1: a prepared plan's `baseRevision` is not the project's current revision.
     #[error("PLAN_REVISION_CONFLICT: plan expected revision {expected}, project is at {current}; nothing was changed")]
     PlanRevisionConflict { expected: u64, current: u64 },
@@ -832,6 +840,7 @@ pub struct Session {
     pub qc: qc::QcSession,
     /// DCP validation jobs and the latest report of each package (`dcp.validate*` commands).
     pub dcp_validation: dcp_validation::DcpValidationSession,
+    pub texture: texture_cmds::TextureSession,
     /// Snapshot and verification jobs of DCP repairs (`dcp.snapshot`, `dcp.manifest.verify`).
     pub dcp_repair: dcp_repair::DcpRepairSession,
     /// Exports run a batch at a time by [`Session::pump_jobs`] (hosts without threads: web).
@@ -974,6 +983,7 @@ impl Session {
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
+            texture: Default::default(),
             dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
@@ -1017,7 +1027,11 @@ impl Session {
                 break;
             }
         }
-        !self.stepped.is_empty() || self.export_queue.is_active() || !self.qc.pending.is_empty() || !self.dcp_validation.pending.is_empty()
+        !self.stepped.is_empty()
+            || self.export_queue.is_active()
+            || !self.qc.pending.is_empty()
+            || !self.dcp_validation.pending.is_empty()
+            || !self.texture.pending.is_empty()
     }
 
     /// Start auto-save and the crash-recovery journal (native frontends). Loads preferences from
@@ -1091,6 +1105,7 @@ impl Session {
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
+        texture_cmds::poll(self);
         auto_previews::poll(self);
         panels::log_jobs(self);
         let Some(p) = self.persistence.as_mut() else { return };
@@ -1219,6 +1234,7 @@ impl Session {
         }
         // the project before a top-level command: caption tracks it changes get a new revision
         let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
+        let revised_track = (self.exec_depth == 0 && caption_revision::is_guarded(id)).then(|| caption_revision::target_track(self, &params)).flatten();
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -1231,6 +1247,10 @@ impl Session {
         }
         if let (Some(before), true) = (&before, r.is_ok()) {
             caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
+        }
+        let mut r = r;
+        if let Ok(reply) = &mut r {
+            caption_revision::add_track_revision(self, revised_track, reply);
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
@@ -2183,6 +2203,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod spatial_tests;
 #[cfg(test)]
 mod spectrogram_tests;
 #[cfg(test)]

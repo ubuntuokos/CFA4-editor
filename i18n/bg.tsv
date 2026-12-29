@@ -6651,6 +6651,30 @@ export.summary	Low	ниско
 	The driver catalog could not be read.	Каталогът с драйвери не може да бъде прочетен.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset посочва DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и дава валидна MainSoundConfiguration (RDD 52, раздел 8.6, ST 429-16)
 	Cloner…	Клонер…
+	Aligned	Подравнено
+	Clear All Strokes	Изчистване на всички щрихи
+	Clone source: {x}, {y}	Източник за клониране: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Щракнете с Ctrl върху картината, за да зададете източника за клониране.
+	Delete Stroke	Изтриване на щриха
+	Erase	Изтриване
+	Flow	Поток
+	Hardness	Твърдост
+	Mirror source	Огледален източник
+	No clone source: Ctrl+click on the picture.	Няма източник за клониране: щракнете с Ctrl върху картината.
+	Opacity follows pressure	Непрозрачността следва натиска
+	Paint on monitor	Рисуване на монитора
+	Paint this frame only	Рисуване само на този кадър
+	Sample earlier strokes	Вземане и от предишните щрихи
+	Show source under the pointer	Показване на източника под показалеца
+	Size follows pressure	Размерът следва натиска
+	Source frame offset	Отместване на изходния кадър
+	Source rotation	Завъртане на източника
+	Source scale	Мащаб на източника
+	Spacing	Разстояние
+	Stroke {n}: {tool}	Щрих {n}: {tool}
+	Strokes	Щрихи
+	The source is outside the picture: nothing is painted here.	Източникът е извън картината: тук нищо не се рисува.
+	Tool	Инструмент
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРИРАНЕ
@@ -7084,3 +7108,22 @@ export.summary	Low	ниско
 	Update	Обнови
 	Build	Създай
 	Explainer video scenes: {count}	Сцени на обяснителното видео: {count}
+	Caption styles	Стилове на субтитрите
+	Line spacing	Междуредие
+	Margin	Поле
+	Outline	Контур
+	Database setup	Настройване на база данни
+	Don't ask again	Не питай отново
+	Install and set up	Инсталирай и настрой
+	Not now	Не сега
+	Set up	Настрой
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Опашката със задачи и функциите с ИИ се нуждаят от база данни PostgreSQL, която не е инсталирана на този компютър. Монтажът, възпроизвеждането и запазването работят и без нея.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Опашката със задачи и функциите с ИИ се нуждаят от клъстера на базата данни на CFA4, който още не е настроен за вас. Монтажът, възпроизвеждането и запазването работят и без него.
+	These commands run as administrator, only after you approve this plan and enter your password:	Тези команди се изпълняват като администратор, едва след като одобрите този план и въведете паролата си:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Инсталиран е PostgreSQL, по-стар от версия 18. CFA4 не го променя и не го надгражда, затова опашката със задачи и функциите с ИИ остават изключени. Монтажът не е засегнат.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Този трак със субтитри е променен от някой друг, след като сте го заредили. Вашата промяна не е приложена.
+	Camera control is not available in this package.	Управлението на камерата не е достъпно в този пакет.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Студиото {name} не можа да бъде заредено: {error}
+	Audio Input	Аудиовход
+	Audio Output	Аудиоизход

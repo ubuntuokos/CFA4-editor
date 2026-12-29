@@ -1482,6 +1482,13 @@
   },
   {
    "class": "audio",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "studio.rs",
+   "name": "AudioMix"
+  },
+  {
+   "class": "audio",
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "audio.rs",
@@ -1829,6 +1836,20 @@
    "kind": "struct",
    "module": "sequence_tools.rs",
    "name": "DuplicateFrames"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "texture_cmds.rs",
+   "name": "PendingTexture"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "texture_cmds.rs",
+   "name": "TextureSession"
   },
   {
    "class": "frame",
@@ -4580,6 +4601,27 @@
    "kind": "enum",
    "module": "source_monitor.rs",
    "name": "RangeEdge"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "spatial.rs",
+   "name": "BridgeError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "spatial.rs",
+   "name": "Picture"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "spatial.rs",
+   "name": "Snapshot"
   },
   {
    "class": "other",
@@ -9879,6 +9921,11 @@
   },
   {
    "from": "cfa4-cli/main.rs",
+   "item": "caption_revision",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
    "item": "media_pool",
    "to": "cfa4-engine"
   },
@@ -10479,7 +10526,7 @@
   },
   {
    "from": "cfa4-cli/serve_surface.rs",
-   "item": "surface_builtin",
+   "item": "surface_project",
    "to": "cfa4-engine"
   },
   {
@@ -11625,6 +11672,11 @@
   {
    "from": "cfa4-engine/dcp_import.rs",
    "item": "BinId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/dcp_import.rs",
+   "item": "MediaRef",
    "to": "cfa4-project"
   },
   {
@@ -15268,6 +15320,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/spatial.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/spectrogram.rs",
    "item": "spectrogram",
    "to": "cfa4-audio-dsp"
@@ -15431,6 +15493,11 @@
    "from": "cfa4-engine/task_host.rs",
    "item": "Vendor",
    "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-engine/texture_cmds.rs",
+   "item": "Report",
+   "to": "cfa4-export"
   },
   {
    "from": "cfa4-engine/timecode_sync.rs",

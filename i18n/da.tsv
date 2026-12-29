@@ -6650,6 +6650,30 @@ export.summary	Low	lav
 	The driver catalog could not be read.	Driverkataloget kunne ikke læses.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset angiver DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 og giver en gyldig MainSoundConfiguration (RDD 52, afsnit 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Justeret
+	Clear All Strokes	Ryd alle strøg
+	Clone source: {x}, {y}	Klonkilde: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik på billedet for at angive klonkilden.
+	Delete Stroke	Slet strøg
+	Erase	Viskelæder
+	Flow	Gennemløb
+	Hardness	Hårdhed
+	Mirror source	Spejlvend kilde
+	No clone source: Ctrl+click on the picture.	Ingen klonkilde: Ctrl+klik på billedet.
+	Opacity follows pressure	Opacitet følger trykket
+	Paint on monitor	Mal på skærmen
+	Paint this frame only	Mal kun på dette billede
+	Sample earlier strokes	Sample tidligere strøg
+	Show source under the pointer	Vis kilden under markøren
+	Size follows pressure	Størrelse følger trykket
+	Source frame offset	Forskydning af kildebillede
+	Source rotation	Rotation af kilde
+	Source scale	Skalering af kilde
+	Spacing	Afstand
+	Stroke {n}: {tool}	Strøg {n}: {tool}
+	Strokes	Strøg
+	The source is outside the picture: nothing is painted here.	Kilden ligger uden for billedet: der males intet her.
+	Tool	Værktøj
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSSKRIPTION
 	GENERATING	GENERERER
@@ -7083,3 +7107,22 @@ export.summary	Low	lav
 	Update	Opdater
 	Build	Byg
 	Explainer video scenes: {count}	Scener i forklaringsvideoen: {count}
+	Caption styles	Undertekststile
+	Line spacing	Linjeafstand
+	Margin	Margen
+	Outline	Kontur
+	Database setup	Opsætning af database
+	Don't ask again	Spørg ikke igen
+	Install and set up	Installér og opsæt
+	Not now	Ikke nu
+	Set up	Opsæt
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Opgavekøen og AI-funktionerne har brug for en PostgreSQL-database, som ikke er installeret på denne computer. Redigering, afspilning og lagring fungerer uden den.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Opgavekøen og AI-funktionerne har brug for CFA4's databaseklynge, som endnu ikke er sat op til dig. Redigering, afspilning og lagring fungerer uden den.
+	These commands run as administrator, only after you approve this plan and enter your password:	Disse kommandoer kører som administrator, først når du har godkendt denne plan og indtastet din adgangskode:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	En PostgreSQL ældre end 18 er installeret. CFA4 ændrer eller opgraderer den ikke, så opgavekøen og AI-funktionerne forbliver slået fra. Redigering påvirkes ikke.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Dette undertekstspor blev ændret af en anden, efter du indlæste det. Din ændring blev ikke anvendt.
+	Camera control is not available in this package.	Kamerastyring er ikke tilgængelig i denne pakke.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
+	Audio Input	Lydindgang
+	Audio Output	Lydudgang

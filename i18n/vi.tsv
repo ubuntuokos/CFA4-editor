@@ -6648,6 +6648,30 @@ export.summary	Low	thấp
 	The driver catalog could not be read.	Không thể đọc danh mục trình điều khiển.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nêu DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 và cung cấp MainSoundConfiguration hợp lệ (RDD 52, mục 8.6, ST 429-16)
 	Cloner…	Bộ nhân bản…
+	Aligned	Căn chỉnh
+	Clear All Strokes	Xóa tất cả nét vẽ
+	Clone source: {x}, {y}	Nguồn nhân bản: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+bấm vào hình để đặt nguồn nhân bản.
+	Delete Stroke	Xóa nét vẽ
+	Erase	Tẩy
+	Flow	Dòng chảy
+	Hardness	Độ cứng
+	Mirror source	Lật nguồn
+	No clone source: Ctrl+click on the picture.	Chưa có nguồn nhân bản: Ctrl+bấm vào hình.
+	Opacity follows pressure	Độ mờ theo lực nhấn
+	Paint on monitor	Vẽ trên màn hình xem
+	Paint this frame only	Chỉ vẽ trên khung hình này
+	Sample earlier strokes	Lấy mẫu cả các nét trước đó
+	Show source under the pointer	Hiện nguồn dưới con trỏ
+	Size follows pressure	Kích thước theo lực nhấn
+	Source frame offset	Độ lệch khung hình nguồn
+	Source rotation	Xoay nguồn
+	Source scale	Tỷ lệ nguồn
+	Spacing	Khoảng cách
+	Stroke {n}: {tool}	Nét {n}: {tool}
+	Strokes	Các nét
+	The source is outside the picture: nothing is painted here.	Nguồn nằm ngoài hình: không có gì được vẽ ở đây.
+	Tool	Công cụ
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	BẢN GHI
 	GENERATING	ĐANG TẠO
@@ -7081,3 +7105,22 @@ export.summary	Low	thấp
 	Update	Cập nhật
 	Build	Dựng
 	Explainer video scenes: {count}	Cảnh trong video giải thích: {count}
+	Caption styles	Kiểu phụ đề
+	Line spacing	Giãn dòng
+	Margin	Lề
+	Outline	Viền
+	Database setup	Thiết lập cơ sở dữ liệu
+	Don't ask again	Không hỏi lại
+	Install and set up	Cài đặt và thiết lập
+	Not now	Để sau
+	Set up	Thiết lập
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Hàng đợi tác vụ và các tính năng AI cần cơ sở dữ liệu PostgreSQL, nhưng máy tính này chưa cài. Dựng phim, phát lại và lưu vẫn hoạt động mà không cần nó.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Hàng đợi tác vụ và các tính năng AI cần cụm cơ sở dữ liệu CFA4, nhưng chưa được thiết lập cho bạn. Dựng phim, phát lại và lưu vẫn hoạt động mà không cần nó.
+	These commands run as administrator, only after you approve this plan and enter your password:	Các lệnh này chạy với quyền quản trị, chỉ sau khi bạn chấp thuận kế hoạch này và nhập mật khẩu:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Đã cài PostgreSQL cũ hơn phiên bản 18. CFA4 không thay đổi hay nâng cấp nó, nên hàng đợi tác vụ và các tính năng AI vẫn tắt. Việc dựng phim không bị ảnh hưởng.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Track phụ đề này đã bị người khác thay đổi sau khi bạn tải nó. Thay đổi của bạn chưa được áp dụng.
+	Camera control is not available in this package.	Không thể điều khiển máy ảnh trong gói này.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
+	Audio Input	Đầu vào âm thanh
+	Audio Output	Đầu ra âm thanh

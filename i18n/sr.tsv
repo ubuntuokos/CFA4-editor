@@ -6648,6 +6648,30 @@ export.summary	Low	низак
 	The driver catalog could not be read.	Каталог драјвера није могуће прочитати.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset наводи DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и даје важећу MainSoundConfiguration (RDD 52, одељак 8.6, ST 429-16)
 	Cloner…	Клонер…
+	Aligned	Поравнато
+	Clear All Strokes	Обриши све потезе
+	Clone source: {x}, {y}	Извор клонирања: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+клик на слику да бисте поставили извор клонирања.
+	Delete Stroke	Обриши потез
+	Erase	Брисање
+	Flow	Проток
+	Hardness	Тврдоћа
+	Mirror source	Пресликај извор
+	No clone source: Ctrl+click on the picture.	Нема извора клонирања: Ctrl+клик на слику.
+	Opacity follows pressure	Непровидност прати притисак
+	Paint on monitor	Цртај на монитору
+	Paint this frame only	Цртај само на овом кадру
+	Sample earlier strokes	Узоркуј и претходне потезе
+	Show source under the pointer	Прикажи извор испод показивача
+	Size follows pressure	Величина прати притисак
+	Source frame offset	Померај изворног кадра
+	Source rotation	Ротација извора
+	Source scale	Размера извора
+	Spacing	Размак
+	Stroke {n}: {tool}	Потез {n}: {tool}
+	Strokes	Потези
+	The source is outside the picture: nothing is painted here.	Извор је ван слике: овде се ништа не црта.
+	Tool	Алатка
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПТ
 	GENERATING	ГЕНЕРИСАЊЕ
@@ -7081,3 +7105,22 @@ export.summary	Low	низак
 	Update	Ажурирај
 	Build	Направи
 	Explainer video scenes: {count}	Сцене објашњавајућег видеа: {count}
+	Caption styles	Стилови титлова
+	Line spacing	Размак између редова
+	Margin	Маргина
+	Outline	Контура
+	Database setup	Подешавање базе података
+	Don't ask again	Не питај поново
+	Install and set up	Инсталирај и подеси
+	Not now	Не сада
+	Set up	Подеси
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Реду задатака и АИ функцијама потребна је PostgreSQL база података, која није инсталирана на овом рачунару. Монтажа, репродукција и чување раде и без ње.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Реду задатака и АИ функцијама потребан је CFA4 кластер базе података, који још није подешен за вас. Монтажа, репродукција и чување раде и без њега.
+	These commands run as administrator, only after you approve this plan and enter your password:	Ове команде се извршавају као администратор, тек пошто одобрите овај план и унесете лозинку:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Инсталиран је PostgreSQL старији од верзије 18. CFA4 га не мења нити надограђује, па ред задатака и АИ функције остају искључени. Монтажа није погођена.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ову стазу титлова је променио неко други након што сте је учитали. Ваша промена није примењена.
+	Camera control is not available in this package.	Управљање камером није доступно у овом пакету.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Студио {name} није могуће учитати: {error}
+	Audio Input	Аудио улаз
+	Audio Output	Аудио излаз

@@ -6648,6 +6648,30 @@ export.summary	Low	nízká
 	The driver catalog could not be read.	Katalog ovladačů se nepodařilo přečíst.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 a obsahuje platnou MainSoundConfiguration (RDD 52, oddíl 8.6, ST 429-16)
 	Cloner…	Klonovač…
+	Aligned	Zarovnáno
+	Clear All Strokes	Vymazat všechny tahy
+	Clone source: {x}, {y}	Zdroj klonování: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Kliknutím s Ctrl do obrazu nastavíte zdroj klonování.
+	Delete Stroke	Smazat tah
+	Erase	Mazání
+	Flow	Tok
+	Hardness	Tvrdost
+	Mirror source	Zrcadlit zdroj
+	No clone source: Ctrl+click on the picture.	Chybí zdroj klonování: klikněte do obrazu s Ctrl.
+	Opacity follows pressure	Krytí podle přítlaku
+	Paint on monitor	Malovat na monitoru
+	Paint this frame only	Malovat jen na tomto snímku
+	Sample earlier strokes	Vzorkovat i dřívější tahy
+	Show source under the pointer	Zobrazit zdroj pod ukazatelem
+	Size follows pressure	Velikost podle přítlaku
+	Source frame offset	Posun zdrojového snímku
+	Source rotation	Otočení zdroje
+	Source scale	Měřítko zdroje
+	Spacing	Rozestup
+	Stroke {n}: {tool}	Tah {n}: {tool}
+	Strokes	Tahy
+	The source is outside the picture: nothing is painted here.	Zdroj leží mimo obraz: zde se nic nenamaluje.
+	Tool	Nástroj
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	PŘEPIS
 	GENERATING	GENEROVÁNÍ
@@ -7081,3 +7105,22 @@ export.summary	Low	nízká
 	Update	Aktualizovat
 	Build	Vytvořit
 	Explainer video scenes: {count}	Scény vysvětlujícího videa: {count}
+	Caption styles	Styly titulků
+	Line spacing	Řádkování
+	Margin	Okraj
+	Outline	Obrys
+	Database setup	Nastavení databáze
+	Don't ask again	Příště se neptat
+	Install and set up	Nainstalovat a nastavit
+	Not now	Teď ne
+	Set up	Nastavit
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Fronta úloh a funkce AI potřebují databázi PostgreSQL, která na tomto počítači není nainstalována. Střih, přehrávání a ukládání fungují i bez ní.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Fronta úloh a funkce AI potřebují databázový cluster CFA4, který pro vás ještě není nastaven. Střih, přehrávání a ukládání fungují i bez něj.
+	These commands run as administrator, only after you approve this plan and enter your password:	Tyto příkazy se spustí jako správce, až poté, co tento plán schválíte a zadáte heslo:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Je nainstalován PostgreSQL starší než 18. CFA4 jej nemění ani neaktualizuje, proto fronta úloh a funkce AI zůstávají vypnuté. Střih tím není dotčen.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Tuto stopu titulků změnil někdo jiný poté, co jste ji načetli. Vaše změna nebyla použita.
+	Camera control is not available in this package.	Ovládání kamery není v tomto balíčku dostupné.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
+	Audio Input	Zvukový vstup
+	Audio Output	Zvukový výstup

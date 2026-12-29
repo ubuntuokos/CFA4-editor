@@ -85,6 +85,13 @@ if let Some(image) = rx.pop() { /* image.data, image.complete */ }
     timestamp changes; duplicates and late packets are ignored; lost packets are counted.
   - `planes_to_rows` / `rows_to_planes` convert `u16` sample planes (4:4:4, RGB, XYZ, 4:2:2, key;
     8 to 16 bit) to and from pgroup rows, zero-filling the last pgroup of a row.
+- **Receiver** (`receiver`, T3): `Receiver` takes datagrams from one or two legs (ST 2022-7) with a caller-supplied
+  microsecond clock and no sockets. One reorder buffer keyed by the extended sequence number delivers each packet
+  once and in order; the copy from the other leg is a counted duplicate. A gap holds later packets for the Link
+  Offset Delay (V-06; default 2 ms, at most 1 s, `set_link_offset_us`), then it is given up (the depacketizer
+  counts the loss, the image is incomplete). At most 8192 packets are held; a jump of more than 65536 in the
+  sequence restarts the stream; malformed datagrams are counted, never fatal. `stats()` reports received and
+  delivered per leg, duplicates, malformed, lost, reordered, restarts and images (complete or not).
 
 ## Tests
 

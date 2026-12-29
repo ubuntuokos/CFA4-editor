@@ -6649,6 +6649,30 @@ export.summary	Low	düşük
 	The driver catalog could not be read.	Sürücü kataloğu okunamadı.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset, DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 değerini belirtir ve geçerli bir MainSoundConfiguration verir (RDD 52, bölüm 8.6, ST 429-16)
 	Cloner…	Klonlayıcı…
+	Aligned	Hizalı
+	Clear All Strokes	Tüm vuruşları temizle
+	Clone source: {x}, {y}	Klon kaynağı: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Klon kaynağını belirlemek için resme Ctrl+tıklayın.
+	Delete Stroke	Vuruşu sil
+	Erase	Silgi
+	Flow	Akış
+	Hardness	Sertlik
+	Mirror source	Kaynağı aynala
+	No clone source: Ctrl+click on the picture.	Klon kaynağı yok: resme Ctrl+tıklayın.
+	Opacity follows pressure	Opaklık basınca bağlı
+	Paint on monitor	Monitörde boya
+	Paint this frame only	Yalnızca bu karede boya
+	Sample earlier strokes	Önceki vuruşlardan da örnek al
+	Show source under the pointer	Kaynağı imlecin altında göster
+	Size follows pressure	Boyut basınca bağlı
+	Source frame offset	Kaynak kare ofseti
+	Source rotation	Kaynak döndürme
+	Source scale	Kaynak ölçeği
+	Spacing	Aralık
+	Stroke {n}: {tool}	{n}. vuruş: {tool}
+	Strokes	Vuruşlar
+	The source is outside the picture: nothing is painted here.	Kaynak resmin dışında: buraya hiçbir şey boyanmaz.
+	Tool	Araç
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRİPT
 	GENERATING	OLUŞTURULUYOR
@@ -7082,3 +7106,22 @@ export.summary	Low	düşük
 	Update	Güncelle
 	Build	Oluştur
 	Explainer video scenes: {count}	Açıklayıcı video sahneleri: {count}
+	Caption styles	Altyazı stilleri
+	Line spacing	Satır aralığı
+	Margin	Kenar boşluğu
+	Outline	Anahat
+	Database setup	Veritabanı kurulumu
+	Don't ask again	Bir daha sorma
+	Install and set up	Kur ve yapılandır
+	Not now	Şimdi değil
+	Set up	Yapılandır
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Görev kuyruğu ve yapay zekâ özellikleri bir PostgreSQL veritabanına ihtiyaç duyar; bu bilgisayarda kurulu değil. Düzenleme, oynatma ve kaydetme onsuz da çalışır.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Görev kuyruğu ve yapay zekâ özellikleri CFA4 veritabanı kümesine ihtiyaç duyar; bu henüz sizin için yapılandırılmadı. Düzenleme, oynatma ve kaydetme onsuz da çalışır.
+	These commands run as administrator, only after you approve this plan and enter your password:	Bu komutlar yönetici olarak çalışır; yalnızca bu planı onaylayıp parolanızı girdikten sonra:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18'den eski bir PostgreSQL kurulu. CFA4 onu değiştirmez veya yükseltmez; bu yüzden görev kuyruğu ve yapay zekâ özellikleri kapalı kalır. Düzenleme etkilenmez.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Bu altyazı izi, siz yükledikten sonra başka biri tarafından değiştirildi. Değişikliğiniz uygulanmadı.
+	Camera control is not available in this package.	Kamera denetimi bu pakette kullanılamıyor.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	{name} stüdyosu yüklenemedi: {error}
+	Audio Input	Ses girişi
+	Audio Output	Ses çıkışı

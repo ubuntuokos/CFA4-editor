@@ -109,6 +109,30 @@
 	Clear Selected Marker	清除所選標記
 	Clip	剪輯
 	Cloner…	複製器…
+	Aligned	對齊
+	Clear All Strokes	清除所有筆觸
+	Clone source: {x}, {y}	仿製來源：{x}, {y}
+	Ctrl+click on the picture to set the clone source.	按住 Ctrl 點選畫面以設定仿製來源。
+	Delete Stroke	刪除筆觸
+	Erase	橡皮擦
+	Flow	流量
+	Hardness	硬度
+	Mirror source	鏡像來源
+	No clone source: Ctrl+click on the picture.	沒有仿製來源：請按住 Ctrl 點選畫面。
+	Opacity follows pressure	不透明度隨壓力變化
+	Paint on monitor	在監看器上繪製
+	Paint this frame only	僅在此影格上繪製
+	Sample earlier strokes	同時取樣先前的筆觸
+	Show source under the pointer	在指標下顯示來源
+	Size follows pressure	大小隨壓力變化
+	Source frame offset	來源影格位移
+	Source rotation	來源旋轉
+	Source scale	來源縮放
+	Spacing	間距
+	Stroke {n}: {tool}	筆觸 {n}：{tool}
+	Strokes	筆觸
+	The source is outside the picture: nothing is painted here.	來源位於畫面之外：此處不會繪製任何內容。
+	Tool	工具
 	Close All Other Projects	關閉其他所有專案
 	Close All Projects	關閉所有專案
 	Close Gap	閉合間隙
@@ -7080,3 +7104,22 @@ export.summary	Low	低
 	Update	更新
 	Build	建立
 	Explainer video scenes: {count}	解說影片場景數：{count}
+	Caption styles	字幕樣式
+	Line spacing	行距
+	Margin	邊距
+	Outline	輪廓
+	Database setup	資料庫設定
+	Don't ask again	不再詢問
+	Install and set up	安裝並設定
+	Not now	暫不
+	Set up	設定
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	工作佇列和 AI 功能需要 PostgreSQL 資料庫，但這台電腦尚未安裝。沒有它，剪輯、播放和儲存仍可正常使用。
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	工作佇列和 AI 功能需要 CFA4 資料庫叢集，但尚未為您設定。沒有它，剪輯、播放和儲存仍可正常使用。
+	These commands run as administrator, only after you approve this plan and enter your password:	這些指令以管理員身分執行，只有在您核准此計畫並輸入密碼之後才會執行：
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	已安裝低於 18 版的 PostgreSQL。CFA4 不會變更或升級它，因此工作佇列和 AI 功能維持關閉。剪輯不受影響。
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	載入後，此字幕軌已被其他人變更。您的變更未被套用。
+	Camera control is not available in this package.	此套件無法使用攝影機控制。
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
+	Audio Input	音訊輸入
+	Audio Output	音訊輸出

@@ -1499,6 +1499,30 @@
 	Client	クライアント
 	Clip	クリップ
 	Cloner…	クローナー…
+	Aligned	整列
+	Clear All Strokes	すべてのストロークを消去
+	Clone source: {x}, {y}	クローンソース: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	画像を Ctrl+クリックしてクローンソースを指定します。
+	Delete Stroke	ストロークを削除
+	Erase	消去
+	Flow	流量
+	Hardness	硬さ
+	Mirror source	ソースを反転
+	No clone source: Ctrl+click on the picture.	クローンソースがありません: 画像を Ctrl+クリックしてください。
+	Opacity follows pressure	不透明度を筆圧に連動
+	Paint on monitor	モニターでペイント
+	Paint this frame only	このフレームのみにペイント
+	Sample earlier strokes	以前のストロークもサンプリング
+	Show source under the pointer	ポインターの下にソースを表示
+	Size follows pressure	サイズを筆圧に連動
+	Source frame offset	ソースのフレームオフセット
+	Source rotation	ソースの回転
+	Source scale	ソースの拡大縮小
+	Spacing	間隔
+	Stroke {n}: {tool}	ストローク {n}: {tool}
+	Strokes	ストローク
+	The source is outside the picture: nothing is painted here.	ソースが画像の外にあります: ここには何もペイントされません。
+	Tool	ツール
 	Clip Level	クリッピングレベル
 	Clipping	クリッピング
 	Clock Wipe	クロックワイプ
@@ -7090,3 +7114,22 @@
 	Update	更新
 	Build	作成
 	Explainer video scenes: {count}	解説ビデオのシーン数: {count}
+	Caption styles	字幕スタイル
+	Line spacing	行間
+	Margin	マージン
+	Outline	輪郭
+	Database setup	データベースの設定
+	Don't ask again	今後は確認しない
+	Install and set up	インストールして設定
+	Not now	今はしない
+	Set up	設定
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	タスクキューとAI機能にはPostgreSQLデータベースが必要ですが、このコンピューターにはインストールされていません。編集、再生、保存はなくても動作します。
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	タスクキューとAI機能にはCFA4のデータベースクラスターが必要ですが、まだあなた用に設定されていません。編集、再生、保存はなくても動作します。
+	These commands run as administrator, only after you approve this plan and enter your password:	これらのコマンドは管理者として実行されます。この計画を承認し、パスワードを入力した後にのみ実行されます:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18より古いPostgreSQLがインストールされています。CFA4はこれを変更もアップグレードもしないため、タスクキューとAI機能はオフのままです。編集には影響しません。
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	このキャプショントラックは、読み込んだ後に他のユーザーによって変更されました。あなたの変更は適用されていません。
+	Camera control is not available in this package.	このパッケージではカメラ制御は利用できません。
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}
+	Audio Input	オーディオ入力
+	Audio Output	オーディオ出力

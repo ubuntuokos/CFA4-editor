@@ -36,8 +36,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, crash, dock_commands, locations, theme
+from . import __version__, crash, dock_commands, locations, studio_host, theme
 from .gesture_hud import GestureLayer
+from .caption_conflict import GUARDED as CAPTION_GUARDED
+from .caption_conflict import resolve as resolve_caption_conflict
 from .commands import Command, CommandRegistry, qt_shortcut
 from .dialogs import ErrorDialog, InterpretFootageDialog, ParamDialog, path_params
 from .dock_gutters import DockGutters
@@ -581,6 +583,7 @@ class MainWindow(QMainWindow):
         }
         for name, area in DOCK_PLAN:
             self._dock(name, widgets[name], area)
+        self.studios: list[studio_host.Studio] = []
         # The window itself only ever gets its tab groups through restoreState() (see
         # _default_layout_state and docs/qt-gui.md, "Known Qt issues").
         self._default_state = self._default_layout_state()
@@ -674,6 +677,9 @@ class MainWindow(QMainWindow):
         self.monitor.overlay.spot_cancelled.connect(self.review_notes.clear_spot)
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
+        self.monitor.overlay.paint_finished.connect(self.effect_controls.paint_done)
+        self.monitor.overlay.paint_source_changed.connect(self.effect_controls.paint_source_picked)
+        self.monitor.overlay.paint_message.connect(lambda text: self.statusBar().showMessage(text, 6000))
         self.effect_controls.eyedropper_armed.connect(self.monitor.overlay.arm_eyedropper)
         self.effect_controls.eyedropper_armed.connect(self.lumetri.release_eyedropper)
         self.lumetri.eyedropper_armed.connect(self.arm_wb_eyedropper)
@@ -749,6 +755,8 @@ class MainWindow(QMainWindow):
         engine.failure.connect(lambda m: self.events.log(m, error=True))
         engine.stopped.connect(self._on_engine_stopped)
 
+        # installed creative studios (ADR 0025): before the layout is restored, so their docks get theirs back
+        self.studios = studio_host.load_studios(self)
         self._build_local_actions()
         self.menuBar().addMenu(tr("File"))  # placeholder until the registry arrives
         self.resize(1440, 900)
@@ -1333,6 +1341,8 @@ class MainWindow(QMainWindow):
         self._window_actions = bind_free(self, [(a, self._local_keys(cid, k)) for a, cid, k in window_shortcuts], keys) + [
             a for a in window_menu.actions() if a not in {p[0] for p in window_shortcuts}
         ]
+        # after _window_actions: a rebuild deletes those, the studios' actions stay
+        studio_host.add_to_menus(self.studios, self.docks, window_menu, tools_menu, menus.get("menu.File"))
         for a in self._window_actions:
             keys |= {s.toString() for s in a.shortcuts()}
         for a, cid, _k in [*self.local_action_pairs(), *self.tools.shortcut_pairs(), *window_shortcuts]:
@@ -2212,9 +2222,13 @@ class MainWindow(QMainWindow):
 
     def _camera_restore(self) -> None:
         """Camera profiles marked "restore on reconnect" (CFA4-PRO-CAMERA-SYSTEM-001 P3)."""
-        from .panels.camera_controls import CameraRestorer
+        from .panels.camera_controls import CameraRestorer, CameraSurfaceFeed
 
-        self.camera_restorer = CameraRestorer(self, self.engine, lambda text: self.statusBar().showMessage(text, 15000))
+        def report(text: str) -> None:
+            self.statusBar().showMessage(text, 15000)
+
+        self.camera_feed = CameraSurfaceFeed(self, self.engine, report)
+        self.camera_restorer = CameraRestorer(self, self.engine, report)
         self.camera_restorer.start()
 
     def card_inserted(self, root: str, title: str) -> None:
@@ -2609,6 +2623,7 @@ class MainWindow(QMainWindow):
         self.update_scopes()
         self.inspector.set_sequence(self.sequence)
         self.effect_controls.refresh((self.sequence or {}).get("selection"), (self.sequence or {}).get("transitionSelection"))
+        self.recipes.set_selection((self.sequence or {}).get("selection"))
         self.monitor.overlay.refresh()
         self.update_lumetri()
         self.update_essential_sound()
@@ -2661,15 +2676,21 @@ class MainWindow(QMainWindow):
             # the engine's playhead is still where Program playback started: stopping sends the
             # shown frame first, so the edit lands where the timeline shows the playhead
             self.monitor.stop()
-        sent = params or {}
+        # F3.4 (AC-16): a caption change names the revision this window last showed
+        sent = self.text_panel.revisions.guard(command, params or {})
         self.engine.execute(
             command,
             sent,
-            on_reply=lambda r, _b: self._command_done(command, r),
+            on_reply=lambda r, _b: self._command_done(command, r, sent),
             on_error=lambda m: self._command_failed(command, m, sent),
         )
 
-    def _command_done(self, command: str, result: Any = None) -> None:
+    def _command_done(self, command: str, result: Any = None, sent: dict[str, Any] | None = None) -> None:
+        if command in CAPTION_GUARDED:
+            self.text_panel.revisions.note_reply(command, sent or {}, result)
+        elif command in ("edit.undo", "edit.redo") or command.startswith(("file.", "history.")):
+            # undo, redo and a new project move revisions the window did not see: ask again
+            self.text_panel.revisions.clear()
         if command == "file.import":
             # an interchange document (Shotcut / Kdenlive .mlt, EDL, XML…) tells what did not come
             # through exactly (SC-5.5)
@@ -2708,9 +2729,26 @@ class MainWindow(QMainWindow):
         text = f"{command}: {message}"
         self.events.log(text, error=True, source=command)
         self.statusBar().showMessage(text, 6000)
+        if command in CAPTION_GUARDED and params is not None:
+            # F3.4: another writer got there first; the engine wrote nothing (AC-16)
+            resolve_caption_conflict(
+                self,
+                self.engine,
+                self.text_panel.revisions,
+                command,
+                params,
+                message,
+                resend=self.execute,
+                reload=self._reload_after_caption_conflict,
+            )
         if command in ("recipe.apply", "recipe.applyTransition"):
             # keyframes the recipe would overwrite: the panel asks, and on yes sends the call again
             self.recipes.apply_refused(command, params or {}, message)
+
+    def _reload_after_caption_conflict(self) -> None:
+        """Discard: show the track as it is now."""
+        self.schedule_refresh()
+        self.text_panel.refresh()
 
     def confirm_delete_redoable(self) -> bool:
         """Delete Redoable Actions' question (Cancel by default); automation id
@@ -2969,6 +3007,12 @@ class MainWindow(QMainWindow):
                     self.mixer.surface_value(lane, strip, float(value))
             except (TypeError, ValueError):
                 return
+            return
+        if cid == "devices.camera.control.set" and ("position" in params or "delta" in params):
+            self.camera_feed.push(params)
+            return
+        if cid == "devices.camera.profile.apply" and params.get("name"):
+            self.camera_feed.apply_profile(params)
             return
         if cid in ("playback.shuttleSpeed", "playhead.stepForward", "playhead.stepBack") and self.surface_trim(cid, params):
             return

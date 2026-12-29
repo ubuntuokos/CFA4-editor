@@ -1625,7 +1625,7 @@ fn build() -> Vec<CommandSpec> {
                     continue;
                 }
                 // A DCP folder, asset map or composition playlist: one sequence per playlist.
-                if let Some(r) = crate::dcp_import::import_package(s, &path, bin) {
+                if let Some(r) = crate::dcp_import::import_package(s, &path, bin, p.get("importAgain").and_then(Value::as_bool).unwrap_or(false)) {
                     match r {
                         Ok(r) => {
                             sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
@@ -4292,6 +4292,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::post_export::commands());
     v.extend(crate::pkg::commands());
     v.extend(crate::dcp_validation::commands());
+    v.extend(crate::texture_cmds::commands());
     v.extend(crate::dcp_package::commands());
     v.extend(crate::dcp_drive::commands());
     v.extend(crate::dcp_repair::commands());

@@ -115,6 +115,29 @@
 	Clear Selected Marker	Kijelölt jelölő törlése
 	Clip	Klip
 	Cloner…	Klónozó…
+	Aligned	Igazított
+	Clear All Strokes	Minden vonás törlése
+	Clone source: {x}, {y}	Klónforrás: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	A klónforrás megadásához Ctrl+kattintás a képen.
+	Delete Stroke	Vonás törlése
+	Erase	Radír
+	Hardness	Keménység
+	Mirror source	Forrás tükrözése
+	No clone source: Ctrl+click on the picture.	Nincs klónforrás: Ctrl+kattintás a képen.
+	Opacity follows pressure	Az átlátszatlanság a nyomást követi
+	Paint on monitor	Festés a monitoron
+	Paint this frame only	Csak ezen a képkockán fessen
+	Sample earlier strokes	A korábbi vonásokból is mintázzon
+	Show source under the pointer	Forrás mutatása a kurzor alatt
+	Size follows pressure	A méret a nyomást követi
+	Source frame offset	Forrás képkocka-eltolása
+	Source rotation	Forrás forgatása
+	Source scale	Forrás méretezése
+	Spacing	Térköz
+	Stroke {n}: {tool}	{n}. vonás: {tool}
+	Strokes	Vonások
+	The source is outside the picture: nothing is painted here.	A forrás a képen kívül van: ide semmi nem kerül.
+	Tool	Eszköz
 	Particle Emitter…	Részecske-kibocsátó…
 	Close	Bezárás
 	Close All Other Projects	Minden más projekt bezárása
@@ -7349,3 +7372,22 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Update	Frissítés
 	Build	Építés
 	Explainer video scenes: {count}	A magyarázóvideó jelenetei: {count}
+	Caption styles	Feliratstílusok
+	Line spacing	Sortávolság
+	Margin	Margó
+	Outline	Körvonal
+	Database setup	Adatbázis beállítása
+	Don't ask again	Ne kérdezd újra
+	Install and set up	Telepítés és beállítás
+	Not now	Most nem
+	Set up	Beállítás
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	A feladatsornak és a MI-funkcióknak PostgreSQL-adatbázis kell, ami nincs telepítve ezen a számítógépen. A vágás, a lejátszás és a mentés enélkül is működik.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	A feladatsornak és a MI-funkcióknak a CFA4 adatbázis-fürtje kell, ami még nincs beállítva az Ön számára. A vágás, a lejátszás és a mentés enélkül is működik.
+	These commands run as administrator, only after you approve this plan and enter your password:	Ezek a parancsok rendszergazdaként futnak, csak miután jóváhagyja ezt a tervet és megadja a jelszavát:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18-nál régebbi PostgreSQL van telepítve. A CFA4 nem módosítja és nem frissíti, ezért a feladatsor és a MI-funkciók kikapcsolva maradnak. A vágást ez nem érinti.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ezt a feliratsávot valaki más módosította, miután betöltötte. A módosítása nem lett alkalmazva.
+	Camera control is not available in this package.	A kameravezérlés ebben a csomagban nem érhető el.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
+	Audio Input	Hangbemenet
+	Audio Output	Hangkimenet

@@ -6650,6 +6650,30 @@ export.summary	Low	matala
 	The driver catalog could not be read.	Ajuriluettelon lukeminen epäonnistui.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nimeää DCP Constraints Profile -profiilin SMPTE-RDD-52:2020-Bv2.1 ja antaa kelvollisen MainSoundConfigurationin (RDD 52, kohta 8.6, ST 429-16)
 	Cloner…	Kloonaaja…
+	Aligned	Kohdistettu
+	Clear All Strokes	Poista kaikki vedot
+	Clone source: {x}, {y}	Kloonauslähde: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Aseta kloonauslähde Ctrl+napsautuksella kuvaan.
+	Delete Stroke	Poista veto
+	Erase	Pyyhin
+	Flow	Virtaus
+	Hardness	Kovuus
+	Mirror source	Peilaa lähde
+	No clone source: Ctrl+click on the picture.	Ei kloonauslähdettä: Ctrl+napsauta kuvaa.
+	Opacity follows pressure	Peittävyys seuraa painetta
+	Paint on monitor	Maalaa monitorilla
+	Paint this frame only	Maalaa vain tähän ruutuun
+	Sample earlier strokes	Näytteistä myös aiemmat vedot
+	Show source under the pointer	Näytä lähde osoittimen alla
+	Size follows pressure	Koko seuraa painetta
+	Source frame offset	Lähderuudun siirtymä
+	Source rotation	Lähteen kierto
+	Source scale	Lähteen mittakaava
+	Spacing	Väli
+	Stroke {n}: {tool}	Veto {n}: {tool}
+	Strokes	Vedot
+	The source is outside the picture: nothing is painted here.	Lähde on kuvan ulkopuolella: tähän ei maalata mitään.
+	Tool	Työkalu
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	LITTEROINTI
 	GENERATING	LUODAAN
@@ -7083,3 +7107,22 @@ export.summary	Low	matala
 	Update	Päivitä
 	Build	Luo
 	Explainer video scenes: {count}	Selitysvideon kohtauksia: {count}
+	Caption styles	Tekstitystyylit
+	Line spacing	Riviväli
+	Margin	Marginaali
+	Outline	Reunaviiva
+	Database setup	Tietokannan asennus
+	Don't ask again	Älä kysy uudelleen
+	Install and set up	Asenna ja määritä
+	Not now	Ei nyt
+	Set up	Määritä
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Tehtäväjono ja tekoälyominaisuudet tarvitsevat PostgreSQL-tietokannan, jota ei ole asennettu tälle tietokoneelle. Leikkaus, toisto ja tallennus toimivat ilman sitä.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Tehtäväjono ja tekoälyominaisuudet tarvitsevat CFA4:n tietokantaklusterin, jota ei ole vielä määritetty sinulle. Leikkaus, toisto ja tallennus toimivat ilman sitä.
+	These commands run as administrator, only after you approve this plan and enter your password:	Nämä komennot suoritetaan järjestelmänvalvojana vasta, kun hyväksyt tämän suunnitelman ja annat salasanasi:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Asennettuna on version 18 vanhempi PostgreSQL. CFA4 ei muuta eikä päivitä sitä, joten tehtäväjono ja tekoälyominaisuudet pysyvät pois päältä. Leikkaus ei häiriinny.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Joku toinen muutti tätä tekstitysraitaa sen jälkeen, kun latasit sen. Muutostasi ei otettu käyttöön.
+	Camera control is not available in this package.	Kameran ohjaus ei ole käytettävissä tässä paketissa.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studiota {name} ei voitu ladata: {error}
+	Audio Input	Äänitulo
+	Audio Output	Äänilähtö
