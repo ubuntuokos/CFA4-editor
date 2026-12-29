@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QListWidgetItem,
+    QComboBox,
     QPushButton,
     QVBoxLayout,
     QWidget,
@@ -95,6 +96,11 @@ class SfxPanel(QWidget):
         self.search.setClearButtonEnabled(True)
         self.search.textChanged.connect(lambda _t: self.refresh())
         root.addWidget(self.search)
+        self.tag = QComboBox(self)
+        self.tag.setObjectName("sfx.tag")
+        self.tag.addItem(tr("All tags"), "")
+        self.tag.currentIndexChanged.connect(lambda _i: self.refresh())
+        root.addWidget(self.tag)
         self.list = QListWidget(self)
         self.list.setObjectName("sfx.list")
         self.list.currentItemChanged.connect(self._row_changed)
@@ -209,11 +215,29 @@ class SfxPanel(QWidget):
     def refresh(self) -> None:
         if not self._ready():
             return
-        self.engine.execute("sfx.search", {"query": self.search.text(), "limit": 200}, on_reply=self._searched, on_error=lambda m: self._say(str(m)))
+        params: dict[str, Any] = {"query": self.search.text(), "limit": 200}
+        tag = self.tag.currentData()
+        if isinstance(tag, str) and tag:
+            params["tag"] = tag
+        self.engine.execute("sfx.search", params, on_reply=self._searched, on_error=lambda m: self._say(str(m)))
+
+    def _fill_tags(self, rows: list[Any]) -> None:
+        """The tag list follows the sounds of the search; while a tag is chosen it stays as it is."""
+        chosen = self.tag.currentData()
+        if isinstance(chosen, str) and chosen:
+            return
+        tags = sorted({t for row in rows for t in _list(_dict(row).get("tags")) if isinstance(t, str) and t}, key=str.lower)
+        self.tag.blockSignals(True)
+        self.tag.clear()
+        self.tag.addItem(tr("All tags"), "")
+        for t in tags[:MAX_ROWS]:
+            self.tag.addItem(t, t)
+        self.tag.blockSignals(False)
 
     def _searched(self, result: Any, _b: Any = None) -> None:
         r = _dict(result)
         keep = self.current
+        self._fill_tags(_list(r.get("sounds")))
         self.list.blockSignals(True)
         self.list.clear()
         for row in _list(r.get("sounds"))[:MAX_ROWS]:

@@ -152,3 +152,16 @@ def test_a_pack_is_unpacked_into_the_sound_folder_and_it_reloads(app: Any) -> No
     n = len(e.calls)
     p.import_pack()
     assert len(e.calls) == n
+
+
+def test_the_tag_filter_lists_the_tags_and_narrows_the_search(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/sounds")
+    assert [p.tag.itemText(i) for i in range(p.tag.count())] == ["All tags", "air", "door"]
+    p.tag.setCurrentIndex(2)
+    assert e.last("sfx.search")["tag"] == "door"
+    # the list of tags stays while one is chosen; back to "All tags" sends no tag
+    assert p.tag.count() == 3
+    p.tag.setCurrentIndex(0)
+    assert "tag" not in e.last("sfx.search")
