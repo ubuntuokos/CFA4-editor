@@ -11319,8 +11319,11 @@ def test_text_panel(app, tmp_path: Path):
         assert tp.captions.table.rowCount() == 0 and tp.captions.note.text() == "No matching captions."
         tp.captions.search.clear()
         # upstream #3042: the list follows the playhead, bringing the caption it reaches into view
+        # one at a time: F3.4 sends the revision the window last showed, so a burst that does not wait
+        # for each reply is (rightly) refused as a stale edit
         for i in range(40):
             win.execute("captions.add", {"text": f"line {i}", "time": TICKS_PER_SECOND * (30 + 2 * i), "durationSeconds": 1})
+            assert wait_until(app, lambda n=i: tp.captions.table.rowCount() == 2 + n, 10_000), (i, tp.captions.table.rowCount())
         assert wait_until(app, lambda: tp.captions.table.rowCount() == 41, 20_000), tp.captions.table.rowCount()
         table = tp.captions.table
         table.verticalScrollBar().setValue(0)
