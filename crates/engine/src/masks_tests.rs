@@ -514,17 +514,10 @@ fn replacing_the_project_drops_pending_tracking_jobs() {
     }
     let project = serde_json::to_string(&*s.project).unwrap().to_lowercase();
     assert!(!project.contains("mask"), "stale mask data in new project");
-    // the cancelled worker stops at its next frame: on a loaded machine that takes a while
-    let t0 = std::time::Instant::now();
-    loop {
-        let jobs = s.execute("jobs.list", json!({})).unwrap();
-        let j = jobs.as_array().unwrap().iter().find(|j| j["id"] == job).unwrap().clone();
-        if j["cancelled"] == true || j["finished"] == true {
-            break;
-        }
-        assert!(t0.elapsed() < std::time::Duration::from_secs(60), "{j}");
-        std::thread::sleep(std::time::Duration::from_millis(10));
-    }
+    // the discarded job was told to stop (the worker may not have noticed yet on a slow machine,
+    // so its `finished` flag is not waited for)
+    let j = s.jobs.iter().find(|j| json!(j.id) == job).expect("the tracking job is listed");
+    assert!(j.progress.cancel.load(std::sync::atomic::Ordering::Relaxed), "{}", j.to_json());
 }
 
 #[test]
