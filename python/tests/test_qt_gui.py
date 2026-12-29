@@ -17335,3 +17335,20 @@ def test_timeline_ruler_context_menu(app) -> None:  # type: ignore[no-untyped-de
     assert not by_name["timeline.rulerMenu.markers.clearIn"].isEnabled()
     by_name["timeline.rulerMenu.markers.markIn"].trigger()
     assert ran == ["markers.markIn"]
+
+
+def test_timeline_caption_snapping_follows_the_snap_toggle(app) -> None:  # type: ignore[no-untyped-def]
+    """A caption edge snaps to clip and caption edges; with Snap off nothing snaps."""
+    from cfa4_qt.panels.timeline import TICKS_PER_SECOND, TimelineCanvas
+
+    canvas = TimelineCanvas()
+    canvas.pps = 10.0
+    s = TICKS_PER_SECOND
+    seq = {"toggles": {"snapping": True}, "captionTracks": [{"captions": [{"id": 1, "start": 4 * s, "end": 5 * s}, {"id": 2, "start": 9 * s, "end": 10 * s}]}]}
+    canvas.sequence = seq
+    near = 9 * s - s // 10
+    assert canvas.snap_caption(near, {1}) == 9 * s
+    assert canvas.snap_caption(near, {1, 2}) == near
+    seq["toggles"]["snapping"] = False
+    assert canvas.snap_caption(near, {1}) == near
+    assert canvas.snap(s // 10, set()) == s // 10

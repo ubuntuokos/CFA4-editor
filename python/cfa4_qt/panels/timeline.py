@@ -992,8 +992,31 @@ class TimelineCanvas(QWidget):
         settings = (self.sequence or {}).get("settings")
         return format_time(ticks, frame, drop_frame(settings), time_display(settings))
 
+    def snapping(self) -> bool:
+        """The Timeline's Snap toggle (on when the engine has not said)."""
+        return ((self.sequence or {}).get("toggles") or {}).get("snapping") is not False
+
+    def snap_caption(self, ticks: int, exclude: set[Any]) -> int:
+        """Where a dragged caption edge lands: :meth:`snap`, or the nearest edge of a caption that
+        is not being dragged when that is closer (upstream #3746)."""
+        if not self.snapping() or not self.pps > 0:
+            return ticks
+
+        def px(t: int) -> float:
+            return abs(t - ticks) * self.pps / TICKS_PER_SECOND
+
+        edges = [int(c.get(k) or 0) for t in self.caption_tracks() for c in t.get("captions") or []
+                 if c.get("id") not in exclude for k in ("start", "end")]
+        near = min((e for e in edges if px(e) <= SNAP_PX), key=px, default=None)
+        at = self.snap(ticks, set())
+        if near is not None and (at == ticks or px(near) < px(at)):
+            return near
+        return at
+
     def snap(self, ticks: int, exclude: set[Any]) -> int:
-        """Snap to the playhead and clip edges within SNAP_PX."""
+        """Snap to the playhead and clip edges within SNAP_PX, unless Snap is off."""
+        if not self.snapping():
+            return ticks
         best, best_px = ticks, SNAP_PX + 1.0
         candidates = [self.playhead, 0]
         for r in self.rows:
@@ -1855,12 +1878,21 @@ class TimelineCanvas(QWidget):
         self._drag = Drag("caption", c, pos, 0, edge=g, volume={"locked": t.get("locked") is True, "add": add})
         return True
 
-    def _caption_drag(self, d: Drag, pos: QPoint) -> None:
+    def _caption_drag(self, d: Drag, pos: QPoint, mods: Qt.KeyboardModifier) -> None:
         if (d.volume or {}).get("locked") or (d.volume or {}).get("add") or not self.pps > 0:
             return
         ft = max(1, self.frame_ticks())
         raw = (pos.x() - d.origin.x()) * TICKS_PER_SECOND / self.pps
-        d.delta = round(raw / ft) * ft  # whole frames (egui's snap_nearest)
+        delta = round(raw / ft) * ft  # whole frames (egui's snap_nearest)
+        if d.clip is not None and not mods & Qt.KeyboardModifier.ShiftModifier:
+            # edges snap as clips' do; a move takes whichever end has the nearer target
+            start, end = as_int(d.clip.get("start")), as_int(d.clip.get("end"))
+            ends = [start] if d.edge == "in" else [end] if d.edge == "out" else [start, end]
+            cid = d.clip.get("id")
+            exclude = set(self.caption_selection) if d.edge == "move" and cid in self.caption_selection else {cid}
+            hits = [at - e for e in ends for at in (self.snap_caption(e + delta, exclude),) if at != e + delta]
+            delta = min(hits, key=lambda v: abs(v - delta), default=delta)
+        d.delta = delta
         self.update()
 
     def _caption_release(self, d: Drag, copy: bool = False) -> None:
@@ -2917,7 +2949,7 @@ class TimelineCanvas(QWidget):
         if d is None:
             return
         if d.kind == "caption":
-            self._caption_drag(d, pos)
+            self._caption_drag(d, pos, mods)
             return
         if d.kind == "workArea":
             self._work_area_drag(d, pos)
