@@ -30,3 +30,12 @@ when it arrives). Limits: packet 8192 bytes, 64 arguments, 64 bundle elements, 4
 `surface.state` has an `osc` object while the source runs: `port`, `address`, `running`, and the counters `packets`, `messages`,
 `rejected` (a sender that is not allowed; always zero on localhost), `malformed` and `ignored`. A bad packet never stops the source.
 Replies to a client (feedback) and the LAN mode with its allowed-sender list come with F-OSC-4 and are not part of this step.
+
+## Network (F-OSC-4b)
+
+By default the socket listens on `127.0.0.1` only. When a person has opened the network (the `human_only`
+command `surface.osc.lan.set`, stored in `<data dir>/Control Surfaces/osc-lan.json`) and listed at least one
+sender, `serve` binds every interface and accepts packets only from the listed addresses; everything else is
+dropped before it is parsed and counted as `rejected`. A change of the permission takes effect within a second
+(the file is read at most once a second) by rebinding the socket; withdrawing it returns to `127.0.0.1`.
+`surface.state` `osc.lan` shows which mode is running.

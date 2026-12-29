@@ -378,8 +378,10 @@ struct State {
     adapter_retry: HashMap<String, Instant>,
     reader: Option<MidiReader>,
     /// F-OSC: the OSC source with the port it was started for, and when a failed start may be tried again.
-    osc: Option<(OscReader, u16)>,
+    osc: Option<(OscReader, OscConfig)>,
     osc_retry: Option<Instant>,
+    /// F-OSC-4: the stored network permission, read at most once a second.
+    osc_lan: Option<(Instant, Option<Vec<std::net::IpAddr>>)>,
     /// F1b-E: feedback toward the controllers (planning, rate limit, writer).
     feedback: crate::serve_feedback::Host,
     seen_lost: u64,
@@ -680,10 +682,10 @@ pub fn state(s: &Session) -> Value {
     if let Some(o) = v.as_object_mut() {
         o.insert("latency".into(), Value::Object(latency));
         let osc = STATE.with(|st| {
-            st.borrow().osc.as_ref().map(|(r, port)| {
+            st.borrow().osc.as_ref().map(|(r, cfg)| {
                 let n = |c: &std::sync::atomic::AtomicU64| c.load(std::sync::atomic::Ordering::Relaxed);
                 let s = r.stats();
-                json!({"port": port, "address": r.local_addr().to_string(), "running": r.running(), "packets": n(&s.packets), "messages": n(&s.messages),
+                json!({"port": cfg.port, "lan": cfg.lan.is_some(), "address": r.local_addr().to_string(), "running": r.running(), "packets": n(&s.packets), "messages": n(&s.messages),
                        "rejected": n(&s.rejected), "malformed": n(&s.malformed), "ignored": n(&s.ignored)})
             })
         });
@@ -734,7 +736,8 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         let mut out = midi_upkeep(&mut st, prefs, now);
         let leftover = st.keep_hid(prefs, now);
         let mut inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
-        let osc_inputs = osc_upkeep(&mut st, prefs, now, &mut out);
+        let lan = osc_lan(&mut st, s, prefs, now);
+        let osc_inputs = osc_upkeep(&mut st, prefs, lan, now, &mut out);
         inputs.extend(osc_inputs);
         let adapter_inputs = adapter_upkeep(&mut st, prefs, now, &mut out);
         let stamps: Vec<(String, u64)> = adapter_inputs.iter().map(|q| (q.device.0.clone(), q.at.0)).collect();
@@ -759,29 +762,52 @@ const OSC_RETRY: Duration = Duration::from_secs(5);
 
 /// F-OSC: runs the OSC source while it is switched on (and surfaces are), on `127.0.0.1` only, and
 /// reads what it received. A failed bind is reported once per retry, never repeated every tick.
-fn osc_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant, out: &mut Vec<Value>) -> Vec<Queued> {
-    osc_upkeep_with(st, prefs, now, out, &|port| OscReader::start(OscConfig::localhost(port)))
+fn osc_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, lan: Option<Vec<std::net::IpAddr>>, now: Instant, out: &mut Vec<Value>) -> Vec<Queued> {
+    osc_upkeep_with(st, prefs, lan, now, out, &OscReader::start)
+}
+
+/// F-OSC-4: the senders allowed from the network, from the human-set permission in the data folder (`None`:
+/// closed). Read while the OSC source is switched on, at most once a second.
+fn osc_lan(st: &mut State, s: &Session, prefs: &ControlSurfacePrefs, now: Instant) -> Option<Vec<std::net::IpAddr>> {
+    if !(prefs.enabled && prefs.osc) {
+        st.osc_lan = None;
+        return None;
+    }
+    if let Some((at, list)) = &st.osc_lan
+        && now.saturating_duration_since(*at) < Duration::from_secs(1)
+    {
+        return list.clone();
+    }
+    let list = s.prefs_path.as_ref().and_then(|p| p.parent()).and_then(|d| cfa4_engine::surface_osc_lan::load_for(d).senders());
+    st.osc_lan = Some((now, list.clone()));
+    list
 }
 
 fn osc_upkeep_with(
     st: &mut State,
     prefs: &ControlSurfacePrefs,
+    lan: Option<Vec<std::net::IpAddr>>,
     now: Instant,
     out: &mut Vec<Value>,
-    start: &dyn Fn(u16) -> Result<OscReader, String>,
+    start: &dyn Fn(OscConfig) -> Result<OscReader, String>,
 ) -> Vec<Queued> {
+    let want = match lan {
+        Some(list) => OscConfig::lan(prefs.osc_port, list),
+        None => OscConfig::localhost(prefs.osc_port),
+    };
     if !(prefs.enabled && prefs.osc) {
         st.osc = None;
         st.osc_retry = None;
         return Vec::new();
     }
-    if st.osc.as_ref().is_some_and(|(r, port)| *port != prefs.osc_port || !r.running()) {
-        st.osc = None; // the port changed, or the thread ended: start again below
+    if st.osc.as_ref().is_some_and(|(r, cfg)| *cfg != want || !r.running()) {
+        st.osc_retry = None; // a change takes effect at once; only a failed bind waits
+        st.osc = None; // the port or the network permission changed, or the thread ended: start again below
     }
     if st.osc.is_none() && st.osc_retry.is_none_or(|t| now.saturating_duration_since(t) >= OSC_RETRY) {
         st.osc_retry = Some(now);
-        match start(prefs.osc_port) {
-            Ok(reader) => st.osc = Some((reader, prefs.osc_port)),
+        match start(want.clone()) {
+            Ok(reader) => st.osc = Some((reader, want)),
             Err(e) => st.note_error("osc_start", &e, now, out),
         }
     }
@@ -1188,19 +1214,19 @@ mod tests {
 
     #[test]
     fn the_osc_source_runs_only_while_switched_on_and_hands_over_what_it_got() {
-        let start = |_port: u16| OscReader::start(OscConfig::localhost(0));
+        let start = |c: OscConfig| OscReader::start(c);
         let mut st = State::default();
         let mut out = Vec::new();
         let now = Instant::now();
-        assert!(osc_upkeep_with(&mut st, &osc_prefs(false, 0), now, &mut out, &start).is_empty());
+        assert!(osc_upkeep_with(&mut st, &osc_prefs(false, 0), None, now, &mut out, &start).is_empty());
         assert!(st.osc.is_none(), "off by default: nothing listens");
-        osc_upkeep_with(&mut st, &osc_prefs(true, 0), now, &mut out, &start);
+        osc_upkeep_with(&mut st, &osc_prefs(true, 0), None, now, &mut out, &start);
         let addr = st.osc.as_ref().map(|(r, _)| r.local_addr()).expect("started");
         let m = cfa4_surface_model::osc::OscMessage { address: "/cfa4/x".into(), args: vec![] };
         std::net::UdpSocket::bind("127.0.0.1:0").unwrap().send_to(&cfa4_surface_model::osc::encode(&m).unwrap(), addr).unwrap();
         let mut got = Vec::new();
         for _ in 0..100 {
-            got = osc_upkeep_with(&mut st, &osc_prefs(true, 0), now, &mut out, &start);
+            got = osc_upkeep_with(&mut st, &osc_prefs(true, 0), None, now, &mut out, &start);
             if !got.is_empty() {
                 break;
             }
@@ -1208,22 +1234,42 @@ mod tests {
         }
         assert_eq!(got.len(), 2, "a click: press and release");
         assert_eq!(got[0].device.0, "net:osc:127.0.0.1");
-        osc_upkeep_with(&mut st, &osc_prefs(false, 0), now, &mut out, &start);
+        osc_upkeep_with(&mut st, &osc_prefs(false, 0), None, now, &mut out, &start);
         assert!(st.osc.is_none(), "switching it off closes the socket");
     }
 
     #[test]
+    fn the_network_permission_reopens_the_socket_only_with_a_sender_list() {
+        let seen = std::cell::RefCell::new(Vec::new());
+        let start = |c: OscConfig| {
+            seen.borrow_mut().push(c.lan.clone());
+            OscReader::start(OscConfig { port: 0, ..c })
+        };
+        let mut st = State::default();
+        let mut out = Vec::new();
+        let now = Instant::now();
+        let ip: std::net::IpAddr = "192.168.1.20".parse().unwrap();
+        osc_upkeep_with(&mut st, &osc_prefs(true, 0), None, now, &mut out, &start);
+        assert_eq!(st.osc.as_ref().map(|(_, c)| c.lan.clone()), Some(None), "closed: localhost only");
+        osc_upkeep_with(&mut st, &osc_prefs(true, 0), Some(vec![ip]), now, &mut out, &start);
+        assert_eq!(st.osc.as_ref().map(|(_, c)| c.lan.clone()), Some(Some(vec![ip])), "permission given: it listens for that sender");
+        osc_upkeep_with(&mut st, &osc_prefs(true, 0), None, now, &mut out, &start);
+        assert_eq!(st.osc.as_ref().map(|(_, c)| c.lan.clone()), Some(None), "permission withdrawn: back to localhost");
+        assert_eq!(seen.borrow().len(), 3);
+    }
+
+    #[test]
     fn a_failed_osc_start_is_reported_and_tried_again_only_after_the_wait() {
-        let failing = |_port: u16| -> Result<OscReader, String> { Err("OSC: cannot bind: in use".into()) };
+        let failing = |_c: OscConfig| -> Result<OscReader, String> { Err("OSC: cannot bind: in use".into()) };
         let mut st = State::default();
         let mut out = Vec::new();
         let t0 = Instant::now();
-        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), t0, &mut out, &failing);
+        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), None, t0, &mut out, &failing);
         assert_eq!(out.len(), 1);
         assert_eq!(out[0]["code"], "osc_start");
-        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), t0 + Duration::from_secs(1), &mut out, &failing);
+        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), None, t0 + Duration::from_secs(1), &mut out, &failing);
         assert_eq!(out.len(), 1, "no second attempt inside the wait");
-        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), t0 + OSC_RETRY + Duration::from_secs(1), &mut out, &failing);
+        osc_upkeep_with(&mut st, &osc_prefs(true, 9000), None, t0 + OSC_RETRY + Duration::from_secs(1), &mut out, &failing);
         assert_eq!(out.len(), 2, "tried again after the wait");
     }
 
