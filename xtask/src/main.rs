@@ -35,6 +35,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("testkit", 0),
     ("time", 0),
     ("geom", 0),
+    ("brush", 1),
     ("color", 0),
     ("bitstream", 0),
     ("isobmff", 0),
