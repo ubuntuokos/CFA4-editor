@@ -7258,6 +7258,8 @@
 	Instrument files	Файли інструментів
 	PDF saved: {path}	PDF збережено: {path}
 	Could not write the PDF file.	Не вдалося записати файл PDF.
+	Record MIDI	Записати MIDI
+	Stop Recording	Зупинити запис
 	Bar number	Номер такту
 	Beat number	Номер долі
 	Add at Playhead	Додати в позиції відтворення

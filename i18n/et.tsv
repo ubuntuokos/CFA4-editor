@@ -7277,6 +7277,8 @@ export.summary	Low	madal
 	Instrument files	Pillifailid
 	PDF saved: {path}	PDF salvestatud: {path}
 	Could not write the PDF file.	PDF-faili ei saanud kirjutada.
+	Record MIDI	Salvesta MIDI
+	Stop Recording	Peata salvestamine
 	Bar number	Takti number
 	Beat number	Löögi number
 	Add at Playhead	Lisa esituspea juurde

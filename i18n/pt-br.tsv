@@ -7285,6 +7285,8 @@
 	Instrument files	Arquivos de instrumento
 	PDF saved: {path}	PDF salvo: {path}
 	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
+	Record MIDI	Gravar MIDI
+	Stop Recording	Parar gravação
 	Bar number	Número do compasso
 	Beat number	Número do tempo
 	Add at Playhead	Adicionar no cursor de reprodução

@@ -175,6 +175,7 @@ graph LR
 | `cfa4-cli/serve_project.rs` | `cfa4-project` | `Bin` |
 | `cfa4-cli/serve_project.rs` | `cfa4-render` | `offline` |
 | `cfa4-cli/serve_project.rs` | `cfa4-time` | `Tick` |
+| `cfa4-cli/serve_record.rs` | `cfa4-engine` | `Session` |
 | `cfa4-cli/serve_scopes.rs` | `cfa4-engine` | `Session`, `scopes` |
 | `cfa4-cli/serve_scopes.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_shuttle.rs` | `cfa4-audio-dsp` | `AudioEffect` |

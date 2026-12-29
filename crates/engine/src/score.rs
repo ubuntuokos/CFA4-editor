@@ -8,6 +8,7 @@
 //! | `score.note.add` / `.edit` / `.delete` | Piano Roll editing |
 //! | `score.quantize` / `score.transpose` | whole-score edits |
 //! | `score.setTempo` | the tempo at a position |
+//! | `score.recordTake` | the notes of a recorded MIDI take |
 //! | `score.hitPoint.add` | lock a picture position to a bar and beat |
 //! | `score.hitPoint.move` / `remove` | move a hit-point's picture position or drop it |
 //! | `score.hitPoint.align` | retime the tempo map so the hit-points land on their beats |
@@ -20,7 +21,7 @@ use std::io::Read;
 use std::path::Path;
 use std::sync::Arc;
 
-use cfa4_midi::{BankSampler, BuiltinSynth, HitPoint, MidiError, MidiNote, MidiTrack, SamplerEngine, ScoreDocument};
+use cfa4_midi::{BankSampler, BuiltinSynth, HitPoint, MidiError, MidiNote, MidiTrack, SamplerEngine, ScoreDocument, TakeEvent};
 use cfa4_project::ItemId;
 use cfa4_time::Tick;
 use serde_json::{Value, json};
@@ -160,6 +161,42 @@ fn note_delete(s: &mut Session, p: &Value) -> Result<Value> {
     let score = current(s, cmd)?;
     let out = cfa4_midi::delete_note(&score, index(p, "track", cmd)?, index(p, "index", cmd)?).map_err(midi(cmd))?;
     store(s, cmd, "Delete Note", out)
+}
+
+/// Adds a recorded take (`events`: `[ns, status, data1, data2]`) to a track as one undo step.
+fn record_take(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.recordTake";
+    if let Some(sequence) = int(p, "sequence", cmd)?
+        && u64::try_from(sequence).ok() != Some(sequence_id(s)?.0)
+    {
+        return Err(bad(cmd, "the take was recorded in another sequence"));
+    }
+    let mut score = (*current(s, cmd)?).clone();
+    let track = index(p, "track", cmd)?;
+    let raw = p.get("events").and_then(Value::as_array).ok_or_else(|| bad(cmd, "need `events`"))?;
+    if raw.len() > cfa4_midi::MAX_TAKE_EVENTS {
+        return Err(bad(cmd, "the take is too long"));
+    }
+    let events = raw
+        .iter()
+        .map(|e| {
+            let n = |i: usize| e.get(i).and_then(Value::as_u64).ok_or_else(|| bad(cmd, "an event is [ns, status, data1, data2]"));
+            let byte = |i: usize| n(i).and_then(|v| u8::try_from(v).map_err(|_| bad(cmd, "a MIDI byte is 0…255")));
+            Ok(TakeEvent { ns: n(0)?, status: byte(1)?, data1: byte(2)?, data2: byte(3)? })
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let end = u64::try_from(need(p, "end", cmd)?).map_err(|_| bad(cmd, "`end` must be ≥ 0"))?;
+    let slot = score.tracks.get_mut(track).ok_or_else(|| bad(cmd, "no such track"))?;
+    let notes = cfa4_midi::notes_from_take(&events, end, Tick(need(p, "at", cmd)?), slot.channel).map_err(midi(cmd))?;
+    if notes.is_empty() {
+        return Err(bad(cmd, "no notes were played"));
+    }
+    let added = notes.len();
+    slot.notes.extend(notes);
+    slot.notes.sort_by_key(|n| (n.start, n.pitch));
+    score.validate().map_err(midi(cmd))?;
+    store(s, cmd, "Record MIDI", score)?;
+    Ok(json!({"added": added}))
 }
 
 fn quantize(s: &mut Session, p: &Value) -> Result<Value> {
@@ -339,6 +376,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("score.note.add", "Add Note", r#"{"track":n,"pitch":0..127,"start":ticks,"duration":ticks,"velocity":1..127?,"channel":0..15?}"#, note_add),
         c("score.note.edit", "Edit Note", r#"{"track":n,"index":n,"pitch":n?,"velocity":n?,"start":ticks?,"duration":ticks?}"#, note_edit),
         c("score.note.delete", "Delete Note", r#"{"track":n,"index":n}"#, note_delete),
+        c("score.recordTake", "Record MIDI", r#"{"track":n,"at":ticks,"end":ns,"events":[[ns,status,data1,data2]],"sequence":id?}"#, record_take),
         c("score.quantize", "Quantize Score", r#"{"grid":ticks,"strength":0..100?}"#, quantize),
         c("score.transpose", "Transpose Score", r#"{"semitones":n}"#, transpose),
         c("score.setTempo", "Set Tempo", r#"{"bpm":10..1000,"at":ticks?}"#, set_tempo),

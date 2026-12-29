@@ -7278,6 +7278,8 @@ export.summary	Low	დაბალი
 	Instrument files	ინსტრუმენტის ფაილები
 	PDF saved: {path}	PDF შენახულია: {path}
 	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.
+	Record MIDI	MIDI-ის ჩაწერა
+	Stop Recording	ჩაწერის შეჩერება
 	Bar number	ტაქტის ნომერი
 	Beat number	დარტყმის ნომერი
 	Add at Playhead	დამატება საკრავ თავთან

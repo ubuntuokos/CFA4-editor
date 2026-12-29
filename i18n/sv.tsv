@@ -7277,6 +7277,8 @@ export.summary	Low	låg
 	Instrument files	Instrumentfiler
 	PDF saved: {path}	PDF sparad: {path}
 	Could not write the PDF file.	PDF-filen kunde inte skrivas.
+	Record MIDI	Spela in MIDI
+	Stop Recording	Stoppa inspelningen
 	Bar number	Taktnummer
 	Beat number	Slagnummer
 	Add at Playhead	Lägg till vid spelhuvudet

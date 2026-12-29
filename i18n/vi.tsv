@@ -7275,6 +7275,8 @@ export.summary	Low	thấp
 	Instrument files	Tệp nhạc cụ
 	PDF saved: {path}	Đã lưu PDF: {path}
 	Could not write the PDF file.	Không thể ghi tệp PDF.
+	Record MIDI	Ghi MIDI
+	Stop Recording	Dừng ghi
 	Bar number	Số ô nhịp
 	Beat number	Số phách
 	Add at Playhead	Thêm tại đầu phát

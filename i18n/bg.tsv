@@ -7278,6 +7278,8 @@ export.summary	Low	ниско
 	Instrument files	Файлове с инструменти
 	PDF saved: {path}	PDF е записан: {path}
 	Could not write the PDF file.	PDF файлът не можа да бъде записан.
+	Record MIDI	MIDI запис
+	Stop Recording	Спиране на записа
 	Bar number	Номер на такта
 	Beat number	Номер на времето в такта
 	Add at Playhead	Добавяне при показалеца

@@ -7220,6 +7220,8 @@ export.summary	Low	తక్కువ
 	Instrument files	వాద్య ఫైళ్లు
 	PDF saved: {path}	PDF సేవ్ అయింది: {path}
 	Could not write the PDF file.	PDF ఫైల్‌ను వ్రాయలేకపోయాం.
+	Record MIDI	MIDI రికార్డ్ చేయి
+	Stop Recording	రికార్డింగ్ ఆపు
 	Bar number	బార్ సంఖ్య
 	Beat number	బీట్ సంఖ్య
 	Add at Playhead	ప్లేహెడ్ వద్ద జోడించు

@@ -7542,6 +7542,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Instrument files	Hangszerfájlok
 	PDF saved: {path}	PDF mentve: {path}
 	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
+	Record MIDI	MIDI-felvétel
+	Stop Recording	Felvétel leállítása
 	Bar number	Ütem sorszáma
 	Beat number	Ütésszám az ütemben
 	Add at Playhead	Hozzáadás a lejátszófejnél

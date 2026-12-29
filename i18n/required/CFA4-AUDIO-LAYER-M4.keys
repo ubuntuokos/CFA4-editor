@@ -28,3 +28,5 @@ Move to Playhead
 Remove Hit Point
 Align Tempo
 Bar {bar}, beat {beat}: {seconds} s
+Record MIDI
+Stop Recording

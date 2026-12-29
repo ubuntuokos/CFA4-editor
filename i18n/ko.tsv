@@ -7269,6 +7269,8 @@
 	Instrument files	악기 파일
 	PDF saved: {path}	PDF 저장됨: {path}
 	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
+	Record MIDI	MIDI 녹음
+	Stop Recording	녹음 중지
 	Bar number	마디 번호
 	Beat number	박 번호
 	Add at Playhead	재생헤드 위치에 추가

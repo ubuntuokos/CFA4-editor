@@ -170,3 +170,38 @@ def test_hit_points_are_set_at_the_playhead() -> None:
     ]
     panel.close()
     app.processEvents()
+
+
+def test_recording_is_started_and_stopped_at_the_playhead() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    from cfa4_qt.panels.score import ScorePanel
+
+    app = QApplication.instance() or QApplication([])
+
+    class _Host(_Engine):
+        fail = False
+        calls: list[tuple[str, dict[str, Any]]] = []
+
+        def call(self, method: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+            self.calls.append((method, params))
+            if self.fail:
+                on_error("no MIDI input device is connected")
+            elif on_reply:
+                on_reply({}, None)
+
+    engine = _Host()
+    panel = ScorePanel(engine)  # type: ignore[arg-type]
+    panel.playhead = lambda: QUARTER
+    panel.show()
+    panel.set_sequence(SEQUENCE)
+    panel.record_button.click()
+    assert panel.record_button.isChecked() and panel.record_button.text() == "Stop Recording"
+    panel.record_button.click()
+    assert not panel.record_button.isChecked()
+    assert engine.calls == [("score.record.start", {"track": 0, "at": QUARTER}), ("score.record.stop", {})]
+    engine.fail = True
+    panel.record_button.click()
+    assert not panel.record_button.isChecked() and panel.status.text() == "no MIDI input device is connected"
+    panel.close()
+    app.processEvents()

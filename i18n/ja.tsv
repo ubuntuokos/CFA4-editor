@@ -7284,6 +7284,8 @@
 	Instrument files	音源ファイル
 	PDF saved: {path}	PDF を保存しました: {path}
 	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
+	Record MIDI	MIDIを録音
+	Stop Recording	録音を停止
 	Bar number	小節番号
 	Beat number	拍番号
 	Add at Playhead	再生ヘッドの位置に追加

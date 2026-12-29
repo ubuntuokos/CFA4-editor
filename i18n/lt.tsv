@@ -7278,6 +7278,8 @@ export.summary	Low	žema
 	Instrument files	Instrumentų failai
 	PDF saved: {path}	PDF įrašytas: {path}
 	Could not write the PDF file.	Nepavyko įrašyti PDF failo.
+	Record MIDI	Įrašyti MIDI
+	Stop Recording	Stabdyti įrašymą
 	Bar number	Takto numeris
 	Beat number	Dūžio numeris
 	Add at Playhead	Pridėti ties atkūrimo žymekliu

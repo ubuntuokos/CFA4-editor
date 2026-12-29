@@ -7274,6 +7274,8 @@ export.summary	Low	低
 	Instrument files	樂器檔案
 	PDF saved: {path}	PDF 已儲存：{path}
 	Could not write the PDF file.	無法寫入 PDF 檔案。
+	Record MIDI	錄製 MIDI
+	Stop Recording	停止錄製
 	Bar number	小節編號
 	Beat number	拍子編號
 	Add at Playhead	在播放磁頭處新增

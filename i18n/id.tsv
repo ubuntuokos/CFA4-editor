@@ -7283,6 +7283,8 @@
 	Instrument files	Berkas instrumen
 	PDF saved: {path}	PDF disimpan: {path}
 	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
+	Record MIDI	Rekam MIDI
+	Stop Recording	Hentikan perekaman
 	Bar number	Nomor birama
 	Beat number	Nomor ketukan
 	Add at Playhead	Tambahkan di kepala pemutar

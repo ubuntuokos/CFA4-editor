@@ -7277,6 +7277,8 @@ export.summary	Low	niska
 	Instrument files	Datoteke glazbala
 	PDF saved: {path}	PDF spremljen: {path}
 	Could not write the PDF file.	PDF datoteku nije moguće zapisati.
+	Record MIDI	Snimi MIDI
+	Stop Recording	Zaustavi snimanje
 	Bar number	Broj takta
 	Beat number	Broj dobe
 	Add at Playhead	Dodaj na glavi reprodukcije
