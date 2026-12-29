@@ -7083,3 +7083,18 @@ export.summary	Low	madal
 	Update	Uuenda
 	Build	Loo
 	Explainer video scenes: {count}	Selgitava video stseene: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Kihid segatakse lineaarses valguses, mistõttu pehmed servad ja poolläbipaistvad kihid võivad joonistusprogrammist erineda. Faili täpseks vasteks impordi ühendatuna.
+	The file stores no merged picture: it was built from the layers.	Fail ei sisalda ühendatud pilti: see koostati kihtidest.
+	16 bits per channel were reduced to 8.	16 bitti kanali kohta vähendati 8 bitile.
+	Text came in as pixels and cannot be edited.	Tekst tuli sisse pikslitena ja seda ei saa muuta.
+	A smart object came in as its stored pixels.	Nutiobjekt tuli sisse salvestatud pikslitega.
+	Layer effects were left out.	Kihiefektid jäeti välja.
+	A vector mask was left out.	Vektormask jäeti välja.
+	An adjustment or fill layer was left out.	Korrigeerimis- või täitekiht jäeti välja.
+	Layer data that is not understood was skipped.	Tundmatud kihiandmed jäeti vahele.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Lõikemask rakendati kihi läbipaistvusele; kihi nihutamine viib selle alusest eemale.
+	Clipping to a group is not supported: the layer was imported unclipped.	Grupile lõikamist ei toetata: kiht imporditi lõikamata.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Režiim svg:plus imporditi kui Linear Dodge (Add), mis on ainult ligikaudne.
+	The blend mode is not supported and was imported as Normal.	Segamisrežiimi ei toetata ja see imporditi kui Normal.
+	A pass-through group with less than full opacity can look different.	Läbilaskev grupp, mille läbipaistmatus pole täielik, võib teistsugune välja näha.
+	An empty layer was left out.	Tühi kiht jäeti välja.

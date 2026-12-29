@@ -7078,3 +7078,18 @@
 	Update	更新
 	Build	构建
 	Explainer video scenes: {count}	讲解视频场景数：{count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	图层在线性光中混合，因此柔边和半透明图层可能与绘图程序中的效果不同。如需与文件完全一致，请以合并方式导入。
+	The file stores no merged picture: it was built from the layers.	文件未存储合并图像：已由图层生成。
+	16 bits per channel were reduced to 8.	每通道 16 位已降为 8 位。
+	Text came in as pixels and cannot be edited.	文字以像素形式导入，无法编辑。
+	A smart object came in as its stored pixels.	智能对象以其存储的像素导入。
+	Layer effects were left out.	图层效果已忽略。
+	A vector mask was left out.	矢量蒙版已忽略。
+	An adjustment or fill layer was left out.	调整图层或填充图层已忽略。
+	Layer data that is not understood was skipped.	无法识别的图层数据已跳过。
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	剪贴蒙版已应用到图层透明度；移动图层会使其脱离基底。
+	Clipping to a group is not supported: the layer was imported unclipped.	不支持剪贴到组：该图层未经剪贴导入。
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus 模式已按 Linear Dodge (Add) 导入，仅为近似。
+	The blend mode is not supported and was imported as Normal.	不支持该混合模式，已按 Normal 导入。
+	A pass-through group with less than full opacity can look different.	不透明度低于 100% 的穿透组外观可能不同。
+	An empty layer was left out.	空图层已忽略。

@@ -7064,3 +7064,18 @@
 	Update	Обновить
 	Build	Создать
 	Explainer video scenes: {count}	Сцены объясняющего видео: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Слои смешиваются в линейном свете, поэтому мягкие края и полупрозрачные слои могут отличаться от программы рисования. Для точного соответствия файлу импортируйте объединённое изображение.
+	The file stores no merged picture: it was built from the layers.	В файле нет объединённого изображения: оно собрано из слоёв.
+	16 bits per channel were reduced to 8.	16 бит на канал уменьшены до 8.
+	Text came in as pixels and cannot be edited.	Текст импортирован как пиксели и не редактируется.
+	A smart object came in as its stored pixels.	Смарт-объект импортирован с сохранёнными пикселями.
+	Layer effects were left out.	Эффекты слоя пропущены.
+	A vector mask was left out.	Векторная маска пропущена.
+	An adjustment or fill layer was left out.	Корректирующий слой или слой заливки пропущен.
+	Layer data that is not understood was skipped.	Нераспознанные данные слоя пропущены.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Обтравочная маска применена к прозрачности слоя; перемещение слоя отрывает его от основы.
+	Clipping to a group is not supported: the layer was imported unclipped.	Обтравка по группе не поддерживается: слой импортирован без обтравки.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Режим svg:plus импортирован как Linear Dodge (Add), что лишь приближает его.
+	The blend mode is not supported and was imported as Normal.	Режим наложения не поддерживается и импортирован как Normal.
+	A pass-through group with less than full opacity can look different.	Сквозная группа с неполной непрозрачностью может выглядеть иначе.
+	An empty layer was left out.	Пустой слой пропущен.

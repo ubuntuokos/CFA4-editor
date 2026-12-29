@@ -7084,3 +7084,18 @@ export.summary	Low	nizka
 	Update	Posodobi
 	Build	Izdelaj
 	Explainer video scenes: {count}	Prizori pojasnjevalnega videa: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Plasti se mešajo v linearni svetlobi, zato se mehki robovi in polprosojne plasti lahko razlikujejo od risarskega programa. Za natančno ujemanje z datoteko uvozite združeno.
+	The file stores no merged picture: it was built from the layers.	Datoteka ne hrani združene slike: sestavljena je bila iz plasti.
+	16 bits per channel were reduced to 8.	16 bitov na kanal je bilo zmanjšanih na 8.
+	Text came in as pixels and cannot be edited.	Besedilo je prišlo kot slikovne pike in ga ni mogoče urejati.
+	A smart object came in as its stored pixels.	Pametni predmet je prišel s shranjenimi slikovnimi pikami.
+	Layer effects were left out.	Učinki plasti so bili izpuščeni.
+	A vector mask was left out.	Vektorska maska je bila izpuščena.
+	An adjustment or fill layer was left out.	Prilagoditvena ali polnilna plast je bila izpuščena.
+	Layer data that is not understood was skipped.	Neprepoznani podatki plasti so bili preskočeni.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Izrezna maska je bila uporabljena na prosojnosti plasti; premik plasti jo odmakne od osnove.
+	Clipping to a group is not supported: the layer was imported unclipped.	Izrez na skupino ni podprt: plast je bila uvožena brez izreza.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Način svg:plus je bil uvožen kot Linear Dodge (Add), kar ga le približno posnema.
+	The blend mode is not supported and was imported as Normal.	Način mešanja ni podprt in je bil uvožen kot Normal.
+	A pass-through group with less than full opacity can look different.	Prepustna skupina z manj kot polno neprosojnostjo je lahko videti drugače.
+	An empty layer was left out.	Prazna plast je bila izpuščena.

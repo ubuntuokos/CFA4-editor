@@ -210,6 +210,21 @@ pub struct Interpretation {
     /// (FFmpeg's conventions for video FFmpeg encoded).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dnx_conventions: Option<DnxConventions>,
+    /// The one layer of a PSD or OpenRaster file this item shows (CFA4-IMAGE-INTELLIGENCE-001
+    /// K1.5). None = the whole picture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer: Option<LayerRef>,
+}
+
+/// Names one raster layer of a layered still image: by the file's own layer id when it has one
+/// (PSD `lyid`), otherwise by the names of its groups and itself and, among equals, its position.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LayerRef {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<u32>,
+    pub path: Vec<String>,
+    #[serde(default)]
+    pub index: u32,
 }
 
 /// How DNx (VC-3) video is decoded: SMPTE ST 2019-1 (inverse quantisation by equation 8.1, the

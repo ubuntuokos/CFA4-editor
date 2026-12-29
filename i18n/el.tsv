@@ -7083,3 +7083,18 @@ export.summary	Low	χαμηλή
 	Update	Ενημέρωση
 	Build	Δημιουργία
 	Explainer video scenes: {count}	Σκηνές επεξηγηματικού βίντεο: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Τα επίπεδα αναμειγνύονται σε γραμμικό φως, οπότε οι απαλές άκρες και τα ημιδιαφανή επίπεδα μπορεί να διαφέρουν από το πρόγραμμα σχεδίασης. Εισαγάγετε συγχωνευμένο για ακριβή αντιστοίχιση με το αρχείο.
+	The file stores no merged picture: it was built from the layers.	Το αρχείο δεν περιέχει συγχωνευμένη εικόνα: δημιουργήθηκε από τα επίπεδα.
+	16 bits per channel were reduced to 8.	Τα 16 bit ανά κανάλι μειώθηκαν σε 8.
+	Text came in as pixels and cannot be edited.	Το κείμενο εισήχθη ως εικονοστοιχεία και δεν μπορεί να επεξεργαστεί.
+	A smart object came in as its stored pixels.	Ένα έξυπνο αντικείμενο εισήχθη με τα αποθηκευμένα εικονοστοιχεία του.
+	Layer effects were left out.	Τα εφέ επιπέδου παραλείφθηκαν.
+	A vector mask was left out.	Μια διανυσματική μάσκα παραλείφθηκε.
+	An adjustment or fill layer was left out.	Ένα επίπεδο προσαρμογής ή γεμίσματος παραλείφθηκε.
+	Layer data that is not understood was skipped.	Μη αναγνωρίσιμα δεδομένα επιπέδου παραλείφθηκαν.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Μια μάσκα αποκοπής εφαρμόστηκε στη διαφάνεια του επιπέδου· η μετακίνηση του επιπέδου το απομακρύνει από τη βάση του.
+	Clipping to a group is not supported: the layer was imported unclipped.	Η αποκοπή σε ομάδα δεν υποστηρίζεται: το επίπεδο εισήχθη χωρίς αποκοπή.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Η λειτουργία svg:plus εισήχθη ως Linear Dodge (Add), που απλώς την προσεγγίζει.
+	The blend mode is not supported and was imported as Normal.	Η λειτουργία ανάμειξης δεν υποστηρίζεται και εισήχθη ως Normal.
+	A pass-through group with less than full opacity can look different.	Μια διαπερατή ομάδα με λιγότερο από πλήρη αδιαφάνεια μπορεί να φαίνεται διαφορετική.
+	An empty layer was left out.	Ένα κενό επίπεδο παραλείφθηκε.

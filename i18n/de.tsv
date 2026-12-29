@@ -7102,3 +7102,18 @@
 	Update	Aktualisieren
 	Build	Erstellen
 	Explainer video scenes: {count}	Szenen im Erklärvideo: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Die Ebenen werden im linearen Licht gemischt, daher können weiche Kanten und halbtransparente Ebenen vom Zeichenprogramm abweichen. Für eine exakte Übereinstimmung mit der Datei zusammengeführt importieren.
+	The file stores no merged picture: it was built from the layers.	Die Datei enthält kein zusammengeführtes Bild: Es wurde aus den Ebenen erzeugt.
+	16 bits per channel were reduced to 8.	16 Bit pro Kanal wurden auf 8 reduziert.
+	Text came in as pixels and cannot be edited.	Text wurde als Pixel übernommen und kann nicht bearbeitet werden.
+	A smart object came in as its stored pixels.	Ein Smartobjekt wurde mit seinen gespeicherten Pixeln übernommen.
+	Layer effects were left out.	Ebeneneffekte wurden ausgelassen.
+	A vector mask was left out.	Eine Vektormaske wurde ausgelassen.
+	An adjustment or fill layer was left out.	Eine Einstellungs- oder Füllebene wurde ausgelassen.
+	Layer data that is not understood was skipped.	Nicht verstandene Ebenendaten wurden übersprungen.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Eine Schnittmaske wurde auf die Transparenz der Ebene angewendet; Verschieben der Ebene entfernt sie von ihrer Basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Beschneiden auf eine Gruppe wird nicht unterstützt: Die Ebene wurde unbeschnitten importiert.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Der Modus svg:plus wurde als Linear Dodge (Add) importiert, was ihn nur annähert.
+	The blend mode is not supported and was imported as Normal.	Der Mischmodus wird nicht unterstützt und wurde als Normal importiert.
+	A pass-through group with less than full opacity can look different.	Eine hindurchwirkende Gruppe mit weniger als voller Deckkraft kann anders aussehen.
+	An empty layer was left out.	Eine leere Ebene wurde ausgelassen.

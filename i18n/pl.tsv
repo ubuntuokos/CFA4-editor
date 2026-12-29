@@ -7081,3 +7081,18 @@ export.summary	Low	niska
 	Update	Aktualizuj
 	Build	Zbuduj
 	Explainer video scenes: {count}	Sceny filmu objaśniającego: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Warstwy są mieszane w świetle liniowym, więc miękkie krawędzie i półprzezroczyste warstwy mogą różnić się od programu graficznego. Aby uzyskać wierną zgodność z plikiem, zaimportuj scalony obraz.
+	The file stores no merged picture: it was built from the layers.	Plik nie zawiera scalonego obrazu: zbudowano go z warstw.
+	16 bits per channel were reduced to 8.	16 bitów na kanał zredukowano do 8.
+	Text came in as pixels and cannot be edited.	Tekst wczytano jako piksele i nie można go edytować.
+	A smart object came in as its stored pixels.	Obiekt inteligentny wczytano z zapisanymi pikselami.
+	Layer effects were left out.	Pominięto efekty warstwy.
+	A vector mask was left out.	Pominięto maskę wektorową.
+	An adjustment or fill layer was left out.	Pominięto warstwę korekcyjną lub wypełnienia.
+	Layer data that is not understood was skipped.	Pominięto nierozpoznane dane warstwy.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Maskę przycinającą zastosowano do przezroczystości warstwy; przesunięcie warstwy odsuwa ją od podstawy.
+	Clipping to a group is not supported: the layer was imported unclipped.	Przycinanie do grupy nie jest obsługiwane: warstwę zaimportowano bez przycięcia.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Tryb svg:plus zaimportowano jako Linear Dodge (Add), co jest tylko przybliżeniem.
+	The blend mode is not supported and was imported as Normal.	Tryb mieszania nie jest obsługiwany i zaimportowano go jako Normal.
+	A pass-through group with less than full opacity can look different.	Grupa przenikająca z kryciem mniejszym niż pełne może wyglądać inaczej.
+	An empty layer was left out.	Pominięto pustą warstwę.

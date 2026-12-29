@@ -90,6 +90,9 @@ pub mod keyboard;
 mod keyframe_clip;
 mod keyframe_move;
 mod layer_ids;
+mod layered_import;
+#[cfg(test)]
+mod layered_import_tests;
 pub mod legibility;
 pub mod live;
 mod live_data;

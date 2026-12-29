@@ -7091,3 +7091,18 @@
 	Update	Atualizar
 	Build	Criar
 	Explainer video scenes: {count}	Cenas do vídeo explicativo: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	As camadas são mescladas em luz linear, por isso bordas suaves e camadas semitransparentes podem diferir do programa de desenho. Importe mesclado para corresponder exatamente ao arquivo.
+	The file stores no merged picture: it was built from the layers.	O arquivo não guarda uma imagem mesclada: ela foi criada a partir das camadas.
+	16 bits per channel were reduced to 8.	Os 16 bits por canal foram reduzidos para 8.
+	Text came in as pixels and cannot be edited.	O texto entrou como pixels e não pode ser editado.
+	A smart object came in as its stored pixels.	Um objeto inteligente entrou com seus pixels armazenados.
+	Layer effects were left out.	Os efeitos de camada foram omitidos.
+	A vector mask was left out.	Uma máscara vetorial foi omitida.
+	An adjustment or fill layer was left out.	Uma camada de ajuste ou de preenchimento foi omitida.
+	Layer data that is not understood was skipped.	Dados de camada não reconhecidos foram ignorados.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Uma máscara de recorte foi aplicada à transparência da camada; mover a camada a afasta da base.
+	Clipping to a group is not supported: the layer was imported unclipped.	O recorte sobre um grupo não é suportado: a camada foi importada sem recorte.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	O modo svg:plus foi importado como Linear Dodge (Add), que apenas o aproxima.
+	The blend mode is not supported and was imported as Normal.	O modo de mesclagem não é suportado e foi importado como Normal.
+	A pass-through group with less than full opacity can look different.	Um grupo de passagem com opacidade inferior a 100% pode parecer diferente.
+	An empty layer was left out.	Uma camada vazia foi omitida.

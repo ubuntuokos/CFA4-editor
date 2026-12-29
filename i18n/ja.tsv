@@ -7090,3 +7090,18 @@
 	Update	更新
 	Build	作成
 	Explainer video scenes: {count}	解説ビデオのシーン数: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	レイヤーはリニアライトで合成されるため、ソフトな境界や半透明のレイヤーは描画ソフトと異なる場合があります。ファイルと完全に一致させるには統合して読み込んでください。
+	The file stores no merged picture: it was built from the layers.	ファイルに統合画像がないため、レイヤーから作成しました。
+	16 bits per channel were reduced to 8.	チャンネルあたり 16 ビットを 8 ビットに落としました。
+	Text came in as pixels and cannot be edited.	テキストはピクセルとして読み込まれ、編集できません。
+	A smart object came in as its stored pixels.	スマートオブジェクトは保存されたピクセルで読み込まれました。
+	Layer effects were left out.	レイヤー効果は省略されました。
+	A vector mask was left out.	ベクトルマスクは省略されました。
+	An adjustment or fill layer was left out.	調整レイヤーまたは塗りつぶしレイヤーは省略されました。
+	Layer data that is not understood was skipped.	解釈できないレイヤーデータは読み飛ばされました。
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	クリッピングマスクはレイヤーの透明度に適用されました。レイヤーを動かすと下地からずれます。
+	Clipping to a group is not supported: the layer was imported unclipped.	グループへのクリッピングには対応していないため、クリッピングせずに読み込みました。
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus モードは Linear Dodge (Add) として読み込みました。近似にすぎません。
+	The blend mode is not supported and was imported as Normal.	この描画モードには対応していないため、Normal として読み込みました。
+	A pass-through group with less than full opacity can look different.	不透明度が 100% 未満の通過グループは、見え方が異なる場合があります。
+	An empty layer was left out.	空のレイヤーは省略されました。

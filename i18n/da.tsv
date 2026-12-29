@@ -7083,3 +7083,18 @@ export.summary	Low	lav
 	Update	Opdater
 	Build	Byg
 	Explainer video scenes: {count}	Scener i forklaringsvideoen: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lag blandes i lineært lys, så bløde kanter og halvgennemsigtige lag kan afvige fra tegneprogrammet. Importér flettet for at matche filen præcist.
+	The file stores no merged picture: it was built from the layers.	Filen gemmer intet flettet billede: det blev dannet af lagene.
+	16 bits per channel were reduced to 8.	16 bit pr. kanal blev reduceret til 8.
+	Text came in as pixels and cannot be edited.	Tekst kom ind som pixels og kan ikke redigeres.
+	A smart object came in as its stored pixels.	Et intelligent objekt kom ind med sine gemte pixels.
+	Layer effects were left out.	Lageffekter blev udeladt.
+	A vector mask was left out.	En vektormaske blev udeladt.
+	An adjustment or fill layer was left out.	Et justerings- eller udfyldningslag blev udeladt.
+	Layer data that is not understood was skipped.	Lagdata, der ikke forstås, blev sprunget over.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	En beskæringsmaske blev anvendt på lagets gennemsigtighed; flyttes laget, fjernes det fra sin basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Beskæring til en gruppe understøttes ikke: laget blev importeret uden beskæring.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Tilstanden svg:plus blev importeret som Linear Dodge (Add), som kun tilnærmer den.
+	The blend mode is not supported and was imported as Normal.	Blandingstilstanden understøttes ikke og blev importeret som Normal.
+	A pass-through group with less than full opacity can look different.	En gennemgående gruppe med mindre end fuld opacitet kan se anderledes ud.
+	An empty layer was left out.	Et tomt lag blev udeladt.

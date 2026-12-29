@@ -7080,3 +7080,18 @@ export.summary	Low	低
 	Update	更新
 	Build	建立
 	Explainer video scenes: {count}	解說影片場景數：{count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	圖層在線性光中混合，因此柔邊與半透明圖層可能與繪圖程式中的效果不同。若要與檔案完全一致，請以合併方式匯入。
+	The file stores no merged picture: it was built from the layers.	檔案未儲存合併影像：已由圖層產生。
+	16 bits per channel were reduced to 8.	每色版 16 位元已降為 8 位元。
+	Text came in as pixels and cannot be edited.	文字以像素形式匯入，無法編輯。
+	A smart object came in as its stored pixels.	智慧型物件以其儲存的像素匯入。
+	Layer effects were left out.	圖層效果已略過。
+	A vector mask was left out.	向量遮色片已略過。
+	An adjustment or fill layer was left out.	調整圖層或填色圖層已略過。
+	Layer data that is not understood was skipped.	無法辨識的圖層資料已跳過。
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	剪裁遮色片已套用至圖層透明度；移動圖層會使其脫離基底。
+	Clipping to a group is not supported: the layer was imported unclipped.	不支援剪裁至群組：該圖層未經剪裁即匯入。
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus 模式已按 Linear Dodge (Add) 匯入，僅為近似。
+	The blend mode is not supported and was imported as Normal.	不支援此混合模式，已按 Normal 匯入。
+	A pass-through group with less than full opacity can look different.	不透明度低於 100% 的穿透群組外觀可能不同。
+	An empty layer was left out.	空白圖層已略過。

@@ -6889,6 +6889,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "lib.rs",
+   "name": "LayerRef"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "lib.rs",
    "name": "Marker"
   },
   {
@@ -12798,6 +12805,101 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "Transfer",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "MediaError",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "MediaKind",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "layered",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "still",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "BinId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "Interpretation",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "Label",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "MediaIdentity",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "ParamValue",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "Project",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "resolve_auto_points",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "validate_frame_size",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "blend",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "image",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/layered_import.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/legibility.rs",
    "item": "ItemKind",
    "to": "cfa4-project"
@@ -13345,6 +13447,11 @@
   {
    "from": "cfa4-engine/media_pool.rs",
    "item": "Label",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/media_pool.rs",
+   "item": "LayerRef",
    "to": "cfa4-project"
   },
   {

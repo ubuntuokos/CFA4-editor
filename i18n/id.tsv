@@ -7089,3 +7089,18 @@
 	Update	Perbarui
 	Build	Buat
 	Explainer video scenes: {count}	Adegan video penjelasan: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lapisan dicampur dalam cahaya linear, sehingga tepi lembut dan lapisan semi-transparan bisa berbeda dari program gambar. Impor versi gabungan agar sama persis dengan berkas.
+	The file stores no merged picture: it was built from the layers.	Berkas tidak menyimpan gambar gabungan: gambar dibuat dari lapisan.
+	16 bits per channel were reduced to 8.	16 bit per kanal diturunkan menjadi 8.
+	Text came in as pixels and cannot be edited.	Teks masuk sebagai piksel dan tidak dapat diedit.
+	A smart object came in as its stored pixels.	Objek pintar masuk dengan piksel tersimpannya.
+	Layer effects were left out.	Efek lapisan dilewati.
+	A vector mask was left out.	Masker vektor dilewati.
+	An adjustment or fill layer was left out.	Lapisan penyesuaian atau isian dilewati.
+	Layer data that is not understood was skipped.	Data lapisan yang tidak dipahami dilewati.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Masker potong diterapkan pada transparansi lapisan; memindahkan lapisan menjauhkannya dari dasarnya.
+	Clipping to a group is not supported: the layer was imported unclipped.	Pemotongan ke grup tidak didukung: lapisan diimpor tanpa dipotong.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Mode svg:plus diimpor sebagai Linear Dodge (Add), yang hanya mendekatinya.
+	The blend mode is not supported and was imported as Normal.	Mode pencampuran tidak didukung dan diimpor sebagai Normal.
+	A pass-through group with less than full opacity can look different.	Grup tembus dengan opasitas kurang dari penuh bisa terlihat berbeda.
+	An empty layer was left out.	Lapisan kosong dilewati.

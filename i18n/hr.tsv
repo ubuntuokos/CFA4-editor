@@ -7083,3 +7083,18 @@ export.summary	Low	niska
 	Update	Ažuriraj
 	Build	Izradi
 	Explainer video scenes: {count}	Scene objašnjavajućeg videa: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Slojevi se miješaju u linearnom svjetlu, pa se meki rubovi i poluprozirni slojevi mogu razlikovati od programa za crtanje. Za točno podudaranje s datotekom uvezite spojeno.
+	The file stores no merged picture: it was built from the layers.	Datoteka ne sadrži spojenu sliku: izgrađena je iz slojeva.
+	16 bits per channel were reduced to 8.	16 bita po kanalu smanjeno je na 8.
+	Text came in as pixels and cannot be edited.	Tekst je uvezen kao pikseli i ne može se uređivati.
+	A smart object came in as its stored pixels.	Pametni objekt uvezen je sa spremljenim pikselima.
+	Layer effects were left out.	Efekti sloja su izostavljeni.
+	A vector mask was left out.	Vektorska maska je izostavljena.
+	An adjustment or fill layer was left out.	Sloj prilagodbe ili ispune je izostavljen.
+	Layer data that is not understood was skipped.	Nepoznati podaci sloja su preskočeni.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Maska izrezivanja primijenjena je na prozirnost sloja; pomicanje sloja odmiče ga od podloge.
+	Clipping to a group is not supported: the layer was imported unclipped.	Izrezivanje na grupu nije podržano: sloj je uvezen bez izrezivanja.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Način svg:plus uvezen je kao Linear Dodge (Add), što ga samo približava.
+	The blend mode is not supported and was imported as Normal.	Način stapanja nije podržan i uvezen je kao Normal.
+	A pass-through group with less than full opacity can look different.	Propusna grupa s neprozirnošću manjom od pune može izgledati drukčije.
+	An empty layer was left out.	Prazan sloj je izostavljen.

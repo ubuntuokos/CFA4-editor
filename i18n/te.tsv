@@ -7026,3 +7026,18 @@ export.summary	Low	తక్కువ
 	Update	నవీకరించు
 	Build	నిర్మించు
 	Explainer video scenes: {count}	వివరణ వీడియో సన్నివేశాలు: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	లేయర్లు లీనియర్ లైట్‌లో కలుస్తాయి, కాబట్టి మృదువైన అంచులు మరియు అర్ధ-పారదర్శక లేయర్లు డ్రాయింగ్ ప్రోగ్రామ్‌కు భిన్నంగా ఉండవచ్చు. ఫైల్‌తో సరిగ్గా సరిపోలడానికి విలీనం చేసి దిగుమతి చేయండి.
+	The file stores no merged picture: it was built from the layers.	ఫైల్‌లో విలీన చిత్రం లేదు: ఇది లేయర్ల నుండి రూపొందించబడింది.
+	16 bits per channel were reduced to 8.	ఛానల్‌కు 16 బిట్లు 8కి తగ్గించబడ్డాయి.
+	Text came in as pixels and cannot be edited.	టెక్స్ట్ పిక్సెల్‌లుగా వచ్చింది, సవరించలేరు.
+	A smart object came in as its stored pixels.	స్మార్ట్ ఆబ్జెక్ట్ నిల్వ చేసిన పిక్సెల్‌లతో వచ్చింది.
+	Layer effects were left out.	లేయర్ ఎఫెక్ట్‌లు వదిలివేయబడ్డాయి.
+	A vector mask was left out.	వెక్టర్ మాస్క్ వదిలివేయబడింది.
+	An adjustment or fill layer was left out.	సర్దుబాటు లేదా ఫిల్ లేయర్ వదిలివేయబడింది.
+	Layer data that is not understood was skipped.	అర్థం కాని లేయర్ డేటా దాటవేయబడింది.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	క్లిప్పింగ్ మాస్క్ లేయర్ పారదర్శకతకు వర్తింపజేయబడింది; లేయర్‌ను కదిలిస్తే అది దాని ఆధారం నుండి దూరమవుతుంది.
+	Clipping to a group is not supported: the layer was imported unclipped.	గ్రూప్‌కు క్లిప్పింగ్‌కు మద్దతు లేదు: లేయర్ క్లిప్ చేయకుండా దిగుమతి అయింది.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus మోడ్ Linear Dodge (Add)గా దిగుమతి అయింది, ఇది సుమారు మాత్రమే.
+	The blend mode is not supported and was imported as Normal.	బ్లెండ్ మోడ్‌కు మద్దతు లేదు, Normalగా దిగుమతి అయింది.
+	A pass-through group with less than full opacity can look different.	పూర్తి అపారదర్శకత కంటే తక్కువ ఉన్న పాస్-త్రూ గ్రూప్ భిన్నంగా కనిపించవచ్చు.
+	An empty layer was left out.	ఖాళీ లేయర్ వదిలివేయబడింది.

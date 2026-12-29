@@ -7086,3 +7086,18 @@
 	Update	Mettre à jour
 	Build	Créer
 	Explainer video scenes: {count}	Scènes de la vidéo explicative : {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Les calques sont mélangés en lumière linéaire : les bords doux et les calques semi-transparents peuvent différer du logiciel de dessin. Importez en image fusionnée pour correspondre exactement au fichier.
+	The file stores no merged picture: it was built from the layers.	Le fichier ne contient pas d'image fusionnée : elle a été construite à partir des calques.
+	16 bits per channel were reduced to 8.	Les 16 bits par canal ont été réduits à 8.
+	Text came in as pixels and cannot be edited.	Le texte a été importé en pixels et ne peut pas être modifié.
+	A smart object came in as its stored pixels.	Un objet dynamique a été importé avec ses pixels enregistrés.
+	Layer effects were left out.	Les effets de calque ont été omis.
+	A vector mask was left out.	Un masque vectoriel a été omis.
+	An adjustment or fill layer was left out.	Un calque de réglage ou de remplissage a été omis.
+	Layer data that is not understood was skipped.	Des données de calque non reconnues ont été ignorées.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Un masque d'écrêtage a été appliqué à la transparence du calque ; déplacer le calque l'éloigne de sa base.
+	Clipping to a group is not supported: the layer was imported unclipped.	L'écrêtage sur un groupe n'est pas pris en charge : le calque a été importé sans écrêtage.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Le mode svg:plus a été importé comme Linear Dodge (Add), qui ne fait que l'approcher.
+	The blend mode is not supported and was imported as Normal.	Le mode de fusion n'est pas pris en charge et a été importé comme Normal.
+	A pass-through group with less than full opacity can look different.	Un groupe transparent avec une opacité inférieure à 100 % peut paraître différent.
+	An empty layer was left out.	Un calque vide a été omis.

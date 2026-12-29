@@ -7082,3 +7082,18 @@ export.summary	Low	düşük
 	Update	Güncelle
 	Build	Oluştur
 	Explainer video scenes: {count}	Açıklayıcı video sahneleri: {count}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Katmanlar doğrusal ışıkta karıştırılır; bu yüzden yumuşak kenarlar ve yarı saydam katmanlar çizim programından farklı olabilir. Dosyayla tam eşleşmesi için birleştirilmiş olarak içe aktarın.
+	The file stores no merged picture: it was built from the layers.	Dosyada birleştirilmiş resim yok: katmanlardan oluşturuldu.
+	16 bits per channel were reduced to 8.	Kanal başına 16 bit, 8 bite indirildi.
+	Text came in as pixels and cannot be edited.	Metin piksel olarak geldi ve düzenlenemez.
+	A smart object came in as its stored pixels.	Akıllı nesne saklanan pikselleriyle geldi.
+	Layer effects were left out.	Katman efektleri atlandı.
+	A vector mask was left out.	Bir vektör maskesi atlandı.
+	An adjustment or fill layer was left out.	Bir ayarlama veya dolgu katmanı atlandı.
+	Layer data that is not understood was skipped.	Anlaşılmayan katman verisi atlandı.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Kırpma maskesi katmanın saydamlığına uygulandı; katmanı taşımak onu tabanından ayırır.
+	Clipping to a group is not supported: the layer was imported unclipped.	Gruba kırpma desteklenmiyor: katman kırpılmadan içe aktarıldı.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus modu, yalnızca yaklaşık karşılığı olan Linear Dodge (Add) olarak içe aktarıldı.
+	The blend mode is not supported and was imported as Normal.	Karışım modu desteklenmiyor, Normal olarak içe aktarıldı.
+	A pass-through group with less than full opacity can look different.	Tam opaklıktan az olan geçirgen bir grup farklı görünebilir.
+	An empty layer was left out.	Boş bir katman atlandı.
