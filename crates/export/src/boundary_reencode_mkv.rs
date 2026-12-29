@@ -102,6 +102,41 @@ pub(crate) fn strip_redundant_sets(data: &[u8], config: &CodecConfig) -> Result<
     Ok(out)
 }
 
+/// The standard frame rates (numerator, denominator) a Matroska source is snapped to.
+const STANDARD_RATES: [(u32, u32); 9] = [(24000, 1001), (24, 1), (25, 1), (30000, 1001), (30, 1), (48, 1), (50, 1), (60000, 1001), (60, 1)];
+
+/// R2-08e: the nominal-rate grid of presentation times counted in `1/timescale` ticks, when they
+/// follow one within one tick but are not evenly spaced themselves (Matroska counts milliseconds,
+/// so 24000/1001 fps alternates 41 and 42 ms). Returns the MP4 timescale (the rate's numerator)
+/// and the constant picture duration (its denominator); `None` when the times are already even, or
+/// when any picture is more than one tick off the grid (a real variable frame rate: refused later).
+pub(crate) fn nominal_grid(sorted: &[i64], timescale: u32, default_duration_ns: Option<u64>) -> Option<(u32, i64)> {
+    let n = sorted.len();
+    if n < 3 || sorted.windows(2).map(|w| w[1] - w[0]).collect::<std::collections::BTreeSet<_>>().len() < 2 {
+        return None;
+    }
+    // the rate: the DefaultDuration when the track has one, else the median distance of the pictures
+    let mut gaps: Vec<i64> = sorted.windows(2).map(|w| w[1] - w[0]).collect();
+    gaps.sort_unstable();
+    let ticks = |num: u32, den: u32| f64::from(timescale) * f64::from(den) / f64::from(num);
+    let want = match default_duration_ns {
+        Some(ns) => ns as f64 * f64::from(timescale) / 1e9,
+        None => gaps[gaps.len() / 2] as f64,
+    };
+    let &(num, den) = STANDARD_RATES.iter().min_by(|a, b| (ticks(a.0, a.1) - want).abs().total_cmp(&(ticks(b.0, b.1) - want).abs()))?;
+    if (ticks(num, den) - want).abs() > 1.0 {
+        return None;
+    }
+    // every picture within one tick of the grid that starts at the first one
+    let (t, n_, d_) = (i128::from(timescale), i128::from(num), i128::from(den));
+    let first = i128::from(sorted[0]);
+    let on_grid = sorted.iter().enumerate().all(|(r, &p)| {
+        let ideal = first * n_ + r as i128 * t * d_;
+        (i128::from(p) * n_ - ideal).abs() <= n_
+    });
+    on_grid.then_some((num, i64::from(den)))
+}
+
 fn bridge<S: ByteSource + ?Sized>(plan: &ExportExecutionPlan, index: &StreamIndex, source: &MkvCopySource<'_, S>) -> Result<Bridge, SmartCutError> {
     if plan.plan_version != PLAN_VERSION {
         return Err(SmartCutError::PlanVersion { found: plan.plan_version });
@@ -136,13 +171,23 @@ fn bridge<S: ByteSource + ?Sized>(plan: &ExportExecutionPlan, index: &StreamInde
     if sorted.windows(2).any(|w| w[0] == w[1]) {
         return Err(SmartCutError::Timestamps { decode_index: 0 });
     }
+    // millisecond timestamps of a 23.976 fps source alternate 41 and 42 ms: the nominal rate's grid
+    let grid = nominal_grid(&sorted, timescale, track.default_duration_ns);
+    let (timescale, pts, sorted, grid_step) = match grid {
+        Some((scale, step)) => {
+            let rank = |p: i64| sorted.binary_search(&p).unwrap_or(0) as i64;
+            (scale, pts.iter().map(|&p| rank(p) * step).collect::<Vec<i64>>(), (0..sorted.len() as i64).map(|r| r * step).collect::<Vec<i64>>(), Some(step))
+        }
+        None => (timescale, pts, sorted, None),
+    };
     // decode times: the sorted presentation times, delayed so that no picture is decoded after it
     // is presented
     let shift = sorted.iter().zip(&pts).map(|(s, p)| s - p).max().unwrap_or(0).max(0);
     let base = sorted[0] - shift;
     let dts: Vec<i64> = sorted.iter().map(|s| s - shift - base).collect();
-    let last_duration =
-        track.samples.last().map(|s| i64::try_from(s.duration).unwrap_or(0)).filter(|&d| d > 0).or_else(|| (n > 1).then(|| sorted[n - 1] - sorted[n - 2]));
+    let last_duration = grid_step.or_else(|| {
+        track.samples.last().map(|s| i64::try_from(s.duration).unwrap_or(0)).filter(|&d| d > 0).or_else(|| (n > 1).then(|| sorted[n - 1] - sorted[n - 2]))
+    });
     let mut durations = Vec::with_capacity(n);
     for k in 0..n {
         let d = match dts.get(k + 1) {
@@ -204,6 +249,11 @@ fn bridge<S: ByteSource + ?Sized>(plan: &ExportExecutionPlan, index: &StreamInde
     let d = plan.expected_duration;
     let ticks = i128::from(d.value) * i128::from(d.timebase.num) * i128::from(timescale) / i128::from(d.timebase.den.max(1));
     plan2.expected_duration.value = i64::try_from(ticks).map_err(|_| SmartCutError::Timestamps { decode_index: 0 })?;
+    if let Some(step) = grid_step {
+        // on the nominal grid every planned picture is shown for exactly one step
+        let pictures: u64 = plan.segments.iter().map(|s| s.presentation.count()).sum();
+        plan2.expected_duration.value = i64::try_from(pictures).ok().and_then(|p| p.checked_mul(step)).ok_or(SmartCutError::Timestamps { decode_index: 0 })?;
+    }
     plan2.expected_duration.timebase = stream.timebase;
     Ok(Bridge { file: mp4_file, bytes: file, index: stream, plan: plan2 })
 }
