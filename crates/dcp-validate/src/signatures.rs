@@ -47,7 +47,7 @@ enum Outcome {
     },
 }
 
-fn signer_serial(root: roxmltree::Node<'_, '_>) -> Option<String> {
+pub(crate) fn signer_serial(root: roxmltree::Node<'_, '_>) -> Option<String> {
     let signer = root.children().find(|c| c.is_element() && c.tag_name().name() == "Signer")?;
     signer
         .descendants()

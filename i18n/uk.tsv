@@ -7107,3 +7107,7 @@
 	The studio {name} could not be loaded: {error}	Не вдалося завантажити студію {name}: {error}
 	Audio Input	Аудіовхід
 	Audio Output	Аудіовихід
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	Типи ключів KDM у пакеті — чотирилітерні коди, а MDMK називає ключ, який він захищає (SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	Прапорці форензичного маркування KDM унікальні, відомі й відповідають ключу KDM (SMPTE ST 430-1, ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	ContentAuthenticator у KDM називає сертифікат із ланцюжка підписанта його списку відтворення композиції (SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	KDM у пакеті вказує SHA-1 як метод гешування кожного зашифрованого ключа (SMPTE ST 430-3)

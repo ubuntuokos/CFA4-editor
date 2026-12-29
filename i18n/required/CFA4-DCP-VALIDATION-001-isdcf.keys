@@ -2,3 +2,7 @@
 The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)
 The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)
 An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)
+The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)
+The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)
+The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)
+A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)

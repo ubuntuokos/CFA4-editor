@@ -7126,3 +7126,7 @@ export.summary	Low	lav
 	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
 	Audio Input	Lydindgang
 	Audio Output	Lydudgang
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	Nøgletyperne i en KDM i pakken er firebogstavskoder, og en MDMK navngiver den nøgle, den beskytter (SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	Forensisk-markeringsflagene i en KDM er unikke, kendte og svarer til en nøgle i KDM'en (SMPTE ST 430-1, ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	ContentAuthenticator i en KDM navngiver et certifikat i underskriverkæden for dens kompositionsafspilningsliste (SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	En KDM i pakken angiver SHA-1 som digestmetode for hver krypteret nøgle (SMPTE ST 430-3)

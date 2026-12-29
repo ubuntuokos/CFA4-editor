@@ -7126,3 +7126,7 @@ export.summary	Low	χαμηλή
 	The studio {name} could not be loaded: {error}	Δεν ήταν δυνατή η φόρτωση του στούντιο {name}: {error}
 	Audio Input	Είσοδος ήχου
 	Audio Output	Έξοδος ήχου
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	Οι τύποι κλειδιών ενός KDM στο πακέτο είναι κωδικοί τεσσάρων γραμμάτων και ένα MDMK ονομάζει το κλειδί που προστατεύει (SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	Οι σημαίες εγκληματολογικής επισήμανσης ενός KDM είναι μοναδικές, γνωστές και αντιστοιχούν σε κλειδί του KDM (SMPTE ST 430-1, ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	Το ContentAuthenticator ενός KDM ονομάζει ένα πιστοποιητικό της αλυσίδας υπογράφοντος της λίστας αναπαραγωγής σύνθεσής του (SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	Ένα KDM στο πακέτο ορίζει το SHA-1 ως μέθοδο σύνοψης κάθε κρυπτογραφημένου κλειδιού (SMPTE ST 430-3)

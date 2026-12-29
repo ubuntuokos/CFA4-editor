@@ -7125,3 +7125,7 @@ export.summary	Low	düşük
 	The studio {name} could not be loaded: {error}	{name} stüdyosu yüklenemedi: {error}
 	Audio Input	Ses girişi
 	Audio Output	Ses çıkışı
+	The KeyTypes of a KDM in the package are four-letter codes and an MDMK names the key it protects (SMPTE ST 430-1)	Paketteki bir KDM'nin anahtar türleri dört harfli kodlardır ve bir MDMK koruduğu anahtarı adlandırır (SMPTE ST 430-1)
+	The forensic marking flags of a KDM are unique, known, and match a key of the KDM (SMPTE ST 430-1, ISDCF Doc 5)	Bir KDM'nin adli işaretleme bayrakları benzersiz ve bilinen olup KDM'nin bir anahtarıyla eşleşir (SMPTE ST 430-1, ISDCF Doc 5)
+	The ContentAuthenticator of a KDM names a certificate of the signer chain of its composition playlist (SMPTE ST 430-1)	Bir KDM'nin ContentAuthenticator değeri, kompozisyon oynatma listesinin imzalayan zincirindeki bir sertifikayı adlandırır (SMPTE ST 430-1)
+	A KDM in the package names SHA-1 as the digest method of every encrypted key (SMPTE ST 430-3)	Paketteki bir KDM, her şifreli anahtarın özet yöntemi olarak SHA-1'i belirtir (SMPTE ST 430-3)

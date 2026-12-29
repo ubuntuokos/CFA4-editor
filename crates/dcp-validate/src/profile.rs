@@ -67,6 +67,7 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("subtitle-accessibility", 2, "offers DCP.LANG.001, the syntax of the Language values (optional)"),
     ("audio-quality", 1, "first version (DCP-03)"),
     ("security", 1, "first version (DCP-03)"),
+    ("security", 2, "offers DCP.KDM.TYPE, FM, CA and PAYLOAD, the checks of the KDMs in the package (optional, ISDCF-08)"),
     ("delivery-preflight", 1, "first version (DCP-03)"),
     ("delivery-preflight", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("delivery-preflight", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
@@ -182,6 +183,8 @@ impl Profile {
             };
             if has { [rules, vec![DELIVERY_INTEROP_SUBTITLES]].concat() } else { rules }
         };
+        // the KDM checks are optional rules of security 2 (ISDCF-08)
+        let kdm: Vec<&'static str> = if id == "security" && version >= 2 { vec![KDM_TYPE, KDM_FM, KDM_CA, KDM_PAYLOAD] } else { vec![] };
         let (title, standard, required, optional): (&str, Option<Standard>, Vec<&str>, Vec<&str>) = match id {
             "quick-scan" => ("Quick Scan", None, QUICK.to_vec(), vec![]),
             "full-integrity" => ("Full Integrity", None, [QUICK, &integrity].concat(), vec![]),
@@ -193,7 +196,7 @@ impl Profile {
             }
             "subtitle-accessibility" => ("Subtitle & Accessibility", None, [QUICK, &[SUB_DOCUMENTS]].concat(), lang(vec![])),
             "audio-quality" => ("Audio Quality", None, [QUICK, &[AUD_PCM, AUD_LOUDNESS]].concat(), vec![IAB_TRACK]),
-            "security" => ("Security", None, [QUICK, &[SIG_SIGNATURE, SIG_CERTIFICATES]].concat(), vec![]),
+            "security" => ("Security", None, [QUICK, &[SIG_SIGNATURE, SIG_CERTIFICATES]].concat(), kdm),
             "delivery-preflight" => (
                 "Delivery Preflight",
                 None,
