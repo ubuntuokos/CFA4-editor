@@ -57,6 +57,36 @@ impl Backend for Hardware {
     }
 }
 
+/// VA-API: the hardware decoder, and (experimental, CFA4-ACCEL-G5-REMAINING-001 R2.4) an export
+/// encoder: any GPU with a working VA-API display. One backend serves both families, because the
+/// router keeps one backend per id. Encoding is H.264 only until HEVC follows (R2.5): the H.265
+/// task passes it over, so Export ▸ H.265 is still offered only where NVENC does it.
+struct Vaapi {
+    id: BackendId,
+    probe: Probe,
+}
+
+impl Backend for Vaapi {
+    fn id(&self) -> &BackendId {
+        &self.id
+    }
+
+    fn devices<'a>(&self, inventory: &'a Inventory) -> Vec<&'a Device> {
+        inventory.gpus().filter(|d| any_gpu(d)).collect()
+    }
+
+    fn accepts(&self, task: &Task, _device: &Device) -> Result<(), String> {
+        if task.family == Family::CodecEncode && task.id.as_str() != ENCODE_TASK {
+            return Err("VA-API encodes H.264 only so far".into());
+        }
+        (self.probe)().map(|_| ())
+    }
+
+    fn serves(&self, family: Family) -> bool {
+        matches!(family, Family::CodecDecode | Family::CodecEncode)
+    }
+}
+
 /// CFA4's own software codecs: the CPU, always.
 struct Software(BackendId);
 
@@ -181,9 +211,9 @@ pub fn route_with(table: Table, inventory: Inventory, probes: Probes, mut prefs:
         Ok(Arc::new(Hardware { id: id(name)?, family: Family::CodecDecode, select, probe }))
     };
     router.register(decoder("nvdec", nvidia_proprietary, probes.nvdec)?);
-    // VA-API decodes only: VA-API encoding is ADR 0004 phase 3, and the encode family reports
-    // its `vaapi` route as not implemented
-    router.register(decoder("vaapi", any_gpu, probes.vaapi)?);
+    // VA-API decodes, and encodes H.264 experimentally (R2.4); it is probed only when NVDEC (for
+    // decoding) or NVENC (for encoding), first in the shipped order, is not here
+    router.register(Arc::new(Vaapi { id: id("vaapi")?, probe: probes.vaapi }));
     // NVENC is asked at export time (a session per export); whether an NVIDIA GPU on the
     // proprietary driver is here is all the route needs
     router.register(Arc::new(Hardware { id: id("nvenc")?, family: Family::CodecEncode, select: nvidia_proprietary, probe: Box::new(|| Ok("NVENC".into())) }));
@@ -317,6 +347,16 @@ pub fn nvenc_allowed() -> Result<(), String> {
     }
 }
 
+/// Whether the router lets the VA-API export encoder act (`Err` says why not). Without routes
+/// there is no VA-API encoding: it is a router-chosen backend only.
+pub fn vaapi_allowed() -> Result<(), String> {
+    match current() {
+        None => Err("no compute routes".into()),
+        Some(r) if r.encoder() == "vaapi" => Ok(()),
+        Some(r) => Err(format!("the compute router chose {} for H.264 encoding (VA-API: {})", r.encoder(), r.encode.why_not("vaapi"))),
+    }
+}
+
 /// Whether the router lets the GPU compositor act (`Err` says why not): the `display` task routes
 /// to `wgpu` on a GPU of this machine. Without routes the compositor decides alone, as before.
 pub fn gpu_compositor_allowed() -> Result<(), String> {
@@ -430,14 +470,34 @@ mod tests {
     }
 
     #[test]
-    fn amd_and_intel_decode_on_vaapi_and_encode_on_the_cpu() {
+    fn amd_and_intel_decode_and_encode_h264_on_vaapi() {
         for (vendor, driver) in [(Vendor::Amd, "amdgpu"), (Vendor::Intel, "xe"), (Vendor::Nvidia, "nouveau")] {
             let (r, calls) = routes(Inventory::new([gpu("renderd128", vendor, driver)]), Ok("NVDEC"), Ok("VA-API"));
             assert_eq!(r.decoder(), "vaapi", "{driver}");
-            assert_eq!(calls, 1);
+            assert_eq!(calls, 2, "the decoder and the H.264 encoder each ask the display");
             assert_eq!(r.decode.chain.declined[0].reason, Reason::NoDevice, "{driver}: NVDEC needs the proprietary driver");
-            assert_eq!(r.encoder(), "software", "{driver}: no vendor-neutral hardware encoder yet");
+            assert_eq!((r.encoder(), r.encode.device()), ("vaapi", "gpu:renderd128"), "{driver}: experimental VA-API H.264 encoding");
+            assert_eq!(chain(&r.encode.chain), vec!["vaapi", "software"], "{driver}");
+            assert_eq!(r.hevc_encoder(), "software", "{driver}: HEVC follows (R2.5)");
         }
+    }
+
+    #[test]
+    fn a_broken_vaapi_leaves_the_encoder_on_the_cpu_and_nvenc_stays_first() {
+        let (r, _) = routes(Inventory::new([gpu("renderd128", Vendor::Amd, "amdgpu")]), Ok("NVDEC"), Err("no libva"));
+        assert_eq!((r.decoder(), r.encoder()), ("software", "software"));
+        // NVIDIA's NVENC comes first, so VA-API is not even probed for encoding
+        let (r, calls) = routes(Inventory::new([gpu("renderd128", Vendor::Nvidia, "nvidia")]), Ok("NVDEC"), Ok("VA-API"));
+        assert_eq!((r.encoder(), calls), ("nvenc", 0));
+        // an NVIDIA GPU next to an Intel one: NVENC is the encoder, the Intel GPU is not asked
+        let hybrid = Inventory::new([gpu("renderd128", Vendor::Intel, "i915"), gpu("renderd129", Vendor::Nvidia, "nvidia")]);
+        let (r, _) = routes(hybrid, Ok("NVDEC"), Ok("VA-API"));
+        assert_eq!(r.encoder(), "nvenc");
+        // vendor-locked backends off (Settings ▸ Accelerators): VA-API takes the NVIDIA machine too
+        let prefs = Preferences { allow_vendor_locked: false, ..Preferences::default() };
+        let inv = Inventory::new([gpu("renderd128", Vendor::Nvidia, "nvidia")]);
+        let r = route_with(Table::builtin().unwrap(), inv, probes(Ok("NVDEC"), Ok("VA-API"), Arc::new(AtomicUsize::new(0))), prefs).unwrap();
+        assert_eq!(r.encoder(), "vaapi");
     }
 
     #[test]

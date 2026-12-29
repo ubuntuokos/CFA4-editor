@@ -684,7 +684,10 @@ mod tests {
         let enc = r.choose(&task("video.encode.h264", Family::CodecEncode)).unwrap();
         assert_eq!(enc.backend.as_str(), "software");
         let vaapi = enc.declined.iter().find(|x| x.backend.as_str() == "vaapi").unwrap();
-        assert_eq!(vaapi.reason, Reason::NotImplemented, "VA-API encoding is planned, not written");
+        assert_eq!(vaapi.reason, Reason::NotRegistered, "the backend that decodes is not taken for encoding");
+        // a planned backend that nothing registered is reported as not implemented
+        let planned = enc.declined.iter().find(|x| x.backend.as_str() == "gstreamer-va");
+        assert!(planned.is_none_or(|x| x.reason == Reason::NotImplemented));
     }
 
     #[test]

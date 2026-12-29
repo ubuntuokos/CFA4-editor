@@ -12,6 +12,7 @@
 
 pub mod encode;
 pub mod encode_caps;
+pub mod export;
 pub mod ffi;
 pub mod h264;
 pub mod hevc;
