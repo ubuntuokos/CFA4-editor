@@ -49,6 +49,20 @@ pub struct Param {
     pub kind: Kind,
 }
 
+/// What the operation does with the audio tracks of an input that has several (plan AC-06 a, D-7). The
+/// adapter, not the skill, handles this: the skill keeps the first audio track only, so the adapter runs it
+/// per track and joins the results with a stream copy (`crate::tracks`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Tracks {
+    /// No media output (analysis), or not a track-wise operation: the input is passed as it is.
+    None,
+    /// Every track gets the same edit; `dropTracks` may leave tracks out on request.
+    DropOnly,
+    /// As `DropOnly`, and `audioTracks` chooses the tracks the operation runs on: the others pass unchanged.
+    Select,
+}
+
 /// Whether the operation writes a main output file.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Output {
@@ -73,6 +87,7 @@ pub struct Operation {
     pub out_exts: &'static [&'static str],
     /// Arguments that are always passed.
     pub fixed: &'static [&'static str],
+    pub tracks: Tracks,
     pub params: &'static [Param],
     /// Why the operation is restricted.
     pub note: &'static str,
@@ -119,6 +134,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::None,
         out_exts: &[],
         fixed: &[],
+        tracks: Tracks::None,
         params: &[flag("analyze", "--analyze")],
         note: "measurement JSON on stdout",
     },
@@ -131,6 +147,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::None,
         out_exts: &[],
         fixed: &[],
+        tracks: Tracks::None,
         params: &[
             Param { key: "platform", flag: "--platform", kind: Kind::Choice(PLATFORMS) },
             flag("content", "--content"),
@@ -151,6 +168,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::None,
         out_exts: &[],
         fixed: &["--no-timecode"],
+        tracks: Tracks::None,
         params: &[
             num("threshold", "--threshold", 0.0, 100.0),
             num("minScene", "--min-scene", 0.0, 3600.0),
@@ -178,6 +196,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::None,
         out_exts: &[],
         fixed: &[],
+        tracks: Tracks::None,
         params: &[
             num("limit", "--limit", 0.0, 1.0),
             int("round", "--round", 2, 256),
@@ -196,6 +215,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::Required,
         out_exts: &["png"],
         fixed: &["--no-timecode"],
+        tracks: Tracks::None,
         params: &[Param { key: "tiles", flag: "--tiles", kind: Kind::Tiles }, int("width", "--width", 320, 7680), flag("ink", "--ink")],
         note: "contact sheet only; `--no-timecode` is fixed (no drawtext in the base build)",
     },
@@ -208,6 +228,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::RequiredUnless("measureOnly"),
         out_exts: &[],
         fixed: &[],
+        tracks: Tracks::Select,
         params: &[
             num("lufs", "--lufs", -70.0, 0.0),
             num("lra", "--lra", 1.0, 50.0),
@@ -226,6 +247,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::Required,
         out_exts: VIDEO_OUT,
         fixed: &["--codec=prores"],
+        tracks: Tracks::DropOnly,
         params: &[
             Param { key: "start", flag: "--start", kind: Kind::Time },
             Param { key: "end", flag: "--end", kind: Kind::Time },
@@ -247,6 +269,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::RequiredUnless("list"),
         out_exts: VIDEO_OUT,
         fixed: &["--codec=prores"],
+        tracks: Tracks::DropOnly,
         params: &[
             flag("list", "--list"),
             num("threshold", "--threshold", -90.0, 0.0),
@@ -269,6 +292,7 @@ pub const OPERATIONS: &[Operation] = &[
         output: Output::Required,
         out_exts: &["mov"],
         fixed: &["--preset=prores"],
+        tracks: Tracks::DropOnly,
         params: &[],
         note: "ProRes 422 HQ only: the base FFmpeg build has no software H.264, HEVC or AV1 encoder",
     },

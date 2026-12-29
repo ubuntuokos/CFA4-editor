@@ -74,6 +74,9 @@ pub struct Provenance {
     pub inputs: Vec<FileRecord>,
     pub outputs: Vec<FileRecord>,
     pub duration_ms: u64,
+    /// Only for an input with several audio tracks (plan AC-06 a): what happened to each one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_tracks: Option<crate::tracks::TrackRecord>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -280,29 +283,39 @@ fn commit(commits: &[Commit]) -> Result<Vec<PathBuf>, String> {
 /// (the inputs, the skill, the directory of CFA4's FFmpeg and what sits beside it), the one directory it
 /// may write (the work directory) and the three programs it may start; then `-- program args…`.
 pub fn launcher_args(plan: &Plan, rt: &Runtime) -> Vec<String> {
+    launcher_args_for(&plan.inputs, &plan.work_dir, &plan.program, &plan.program, &plan.args, rt)
+}
+
+/// [`launcher_args`] for any program of the allowed three: `python` is the one the profile lets start besides
+/// FFmpeg and ffprobe.
+pub(crate) fn launcher_args_for(reads: &[PathBuf], work_dir: &Path, python: &Path, program: &Path, args: &[String], rt: &Runtime) -> Vec<String> {
     let text = |p: &Path| p.display().to_string();
-    let mut args: Vec<String> = Vec::new();
-    let mut read: Vec<&Path> = plan.inputs.iter().map(PathBuf::as_path).collect();
+    let mut out: Vec<String> = Vec::new();
+    let mut read: Vec<&Path> = reads.iter().map(PathBuf::as_path).collect();
     read.push(&rt.skill_dir);
     read.push(&rt.ffmpeg_bin);
     if let Some(parent) = rt.ffmpeg_bin.parent() {
         read.push(parent);
     }
     for p in read {
-        args.extend(["--read".to_string(), text(p)]);
+        out.extend(["--read".to_string(), text(p)]);
     }
-    args.extend(["--write".to_string(), text(&plan.work_dir)]);
-    for p in [plan.program.clone(), rt.ffmpeg_bin.join("ffmpeg"), rt.ffmpeg_bin.join("ffprobe")] {
-        args.extend(["--exec".to_string(), text(&p)]);
+    out.extend(["--write".to_string(), text(work_dir)]);
+    for p in [python.to_path_buf(), rt.ffmpeg_bin.join("ffmpeg"), rt.ffmpeg_bin.join("ffprobe")] {
+        out.extend(["--exec".to_string(), text(&p)]);
     }
-    args.push("--".to_string());
-    args.push(text(&plan.program));
-    args.extend(plan.args.iter().cloned());
-    args
+    out.push("--".to_string());
+    out.push(text(program));
+    out.extend(args.iter().cloned());
+    out
 }
 
-/// Run `plan`. `Err` only when the run is refused before anything starts (no confinement).
-pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Reject> {
+fn not_completed(kind: Kind, message: String) -> Outcome {
+    Outcome { completed: false, kind: Some(kind), message, skill_kind: None, skill_reason: None, result: None }
+}
+
+/// The two refusals before anything starts: no confinement, or an FFmpeg that is the system's.
+pub(crate) fn guard(rt: &Runtime, opts: &RunOptions) -> Result<(), Reject> {
     if opts.launcher.is_none() && !opts.allow_unconfined {
         return Err(Reject::Limit("no confining launcher (Landlock + seccomp): the adapter does not start unconfined (plan D4)".into()));
     }
@@ -312,36 +325,111 @@ pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Rejec
             rt.ffmpeg_bin.display()
         )));
     }
-    let started = Instant::now();
-    let before: Vec<Result<Fingerprint, String>> = plan.inputs.iter().map(|p| fingerprint(p).map_err(|e| format!("{}: {e}", p.display()))).collect();
-    let mut provenance = Provenance {
+    Ok(())
+}
+
+/// The provenance of a run. `full`: every field (tool versions, `doctor` codes, input hashes); a step of a
+/// multi-track run needs none of that, only the top-level record is written.
+pub(crate) fn new_provenance(plan: &Plan, rt: &Runtime, full: bool) -> Provenance {
+    Provenance {
         operation: plan.operation,
         skill_version: PINNED_VERSION,
         skill_commit: PINNED_COMMIT,
-        ffmpeg: tool_version(&rt.ffmpeg_bin.join("ffmpeg")),
-        ffprobe: tool_version(&rt.ffmpeg_bin.join("ffprobe")),
+        ffmpeg: if full { tool_version(&rt.ffmpeg_bin.join("ffmpeg")) } else { String::new() },
+        ffprobe: if full { tool_version(&rt.ffmpeg_bin.join("ffprobe")) } else { String::new() },
         ffmpeg_path: rt.ffmpeg_bin.join("ffmpeg").display().to_string(),
-        doctor_warnings: crate::runtime::doctor(rt).checks.iter().filter_map(|c| c.code.map(str::to_string)).collect(),
+        doctor_warnings: if full { crate::runtime::doctor(rt).checks.iter().filter_map(|c| c.code.map(str::to_string)).collect() } else { Vec::new() },
         params_sha256: sha256_hex(plan.args.join("\0").as_bytes()),
-        inputs: plan.inputs.iter().map(|p| record(p)).collect(),
+        inputs: if full { plan.inputs.iter().map(|p| record(p)).collect() } else { Vec::new() },
         outputs: Vec::new(),
         duration_ms: 0,
-    };
+        audio_tracks: None,
+    }
+}
+
+/// Link the staging files to their final names and, with `sidecar`, the provenance file next to the first
+/// one, in the same step (plan AC-14, D-5): if the sidecar cannot be written or linked, nothing is committed.
+/// Returns the committed output paths and the sidecar's staging path (the caller removes it).
+pub(crate) fn finalize(
+    commits: &[Commit],
+    result: &mut Outcome,
+    provenance: &mut Provenance,
+    started: Instant,
+    sidecar: bool,
+) -> (Vec<String>, Option<PathBuf>) {
+    let mut committed = Vec::new();
+    let mut sidecar_staging: Option<PathBuf> = None;
+    if !result.completed {
+        return (committed, None);
+    }
+    let mut all: Vec<Commit> = commits.to_vec();
+    provenance.outputs = commits.iter().map(|c| FileRecord { path: c.final_path.display().to_string(), ..record(&c.staging) }).collect();
+    provenance.duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    if sidecar && let Some(first) = commits.first() {
+        let staging = PathBuf::from(format!("{}.provenance-staging", first.staging.display()));
+        let final_path = PathBuf::from(format!("{}.provenance.json", first.final_path.display()));
+        match serde_json::to_vec_pretty(&*provenance)
+            .map_err(|e| e.to_string())
+            .and_then(|json| fs::write(&staging, json).map_err(|e| format!("{}: {e}", staging.display())))
+        {
+            Ok(()) => {
+                all.push(Commit { staging: staging.clone(), final_path });
+                sidecar_staging = Some(staging);
+            }
+            Err(e) => *result = not_completed(Kind::Failed, format!("the provenance file cannot be written: {e}")),
+        }
+    }
+    if result.completed {
+        match commit(&all) {
+            // `committed` lists the outputs; the sidecar sits next to the first one
+            Ok(done) => committed = done.iter().take(commits.len()).map(|p| p.display().to_string()).collect(),
+            // a sidecar that cannot be linked (one already exists) is a failed run, like one that cannot be written
+            Err(e) if e.contains(".provenance.json") => *result = not_completed(Kind::Failed, format!("the provenance file cannot be committed: {e}")),
+            Err(e) => *result = not_completed(Kind::MalformedOutput, e),
+        }
+    }
+    if !result.completed {
+        provenance.outputs = Vec::new();
+    }
+    (committed, sidecar_staging)
+}
+
+/// Run `plan`. `Err` only when the run is refused before anything starts (no confinement, or a track
+/// selection the input cannot satisfy).
+///
+/// An operation that keeps the media of its input (`cut`, `loudness`, `silence`, `export`) on an input with
+/// several audio tracks runs per track, see [`crate::tracks`]; everything else is one process.
+pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Reject> {
+    guard(rt, opts)?;
+    if crate::tracks::applies(plan.operation)
+        && let Some(job) = crate::tracks::prepare(plan, rt, opts)?
+    {
+        return Ok(crate::tracks::run_multi(plan, rt, opts, &job));
+    }
+    Ok(run_plain(plan, rt, opts, true))
+}
+
+/// One skill process for `plan`. `sidecar`: the top-level run, which writes the provenance file; a step of a
+/// multi-track run passes `false`.
+pub(crate) fn run_plain(plan: &Plan, rt: &Runtime, opts: &RunOptions, sidecar: bool) -> Report {
+    let started = Instant::now();
+    let before: Vec<Result<Fingerprint, String>> = plan.inputs.iter().map(|p| fingerprint(p).map_err(|e| format!("{}: {e}", p.display()))).collect();
+    let mut provenance = new_provenance(plan, rt, sidecar);
     let finish = |outcome: Outcome, committed: Vec<String>, mut provenance: Provenance, tail: String| {
         provenance.duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
         Report { outcome, committed, provenance, stderr_tail: tail }
     };
-    let bad = |kind: Kind, message: String| Outcome { completed: false, kind: Some(kind), message, skill_kind: None, skill_reason: None, result: None };
+    let bad = not_completed;
 
     if let Some(Err(e)) = before.iter().find(|b| b.is_err()) {
-        return Ok(finish(bad(Kind::Failed, format!("an input cannot be read: {e}")), Vec::new(), provenance, String::new()));
+        return finish(bad(Kind::Failed, format!("an input cannot be read: {e}")), Vec::new(), provenance, String::new());
     }
 
     // the private HOME/TMPDIR, also the place of stdout and stderr (no pipe can fill up)
     let home = plan.env.iter().find(|(k, _)| k == "HOME").map(|(_, v)| PathBuf::from(v));
-    let Some(home) = home else { return Ok(finish(bad(Kind::Failed, "the plan has no HOME".into()), Vec::new(), provenance, String::new())) };
+    let Some(home) = home else { return finish(bad(Kind::Failed, "the plan has no HOME".into()), Vec::new(), provenance, String::new()) };
     if let Err(e) = fs::DirBuilder::new().mode(0o700).create(&home) {
-        return Ok(finish(bad(Kind::Failed, format!("{}: {e}", home.display())), Vec::new(), provenance, String::new()));
+        return finish(bad(Kind::Failed, format!("{}: {e}", home.display())), Vec::new(), provenance, String::new());
     }
     let out_path = home.join("stdout.json");
     let err_path = home.join("stderr.txt");
@@ -364,14 +452,14 @@ pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Rejec
         }
         _ => {
             cleanup(plan);
-            return Ok(finish(bad(Kind::Failed, "cannot create the output files in the private directory".into()), Vec::new(), provenance, String::new()));
+            return finish(bad(Kind::Failed, "cannot create the output files in the private directory".into()), Vec::new(), provenance, String::new());
         }
     }
     let mut child = match command.spawn() {
         Ok(c) => c,
         Err(e) => {
             cleanup(plan);
-            return Ok(finish(bad(Kind::MissingTool, format!("{} cannot be started: {e}", program.display())), Vec::new(), provenance, String::new()));
+            return finish(bad(Kind::MissingTool, format!("{} cannot be started: {e}", program.display())), Vec::new(), provenance, String::new());
         }
     };
     limit_cpus(&child);
@@ -394,45 +482,10 @@ pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Rejec
         result = bad(Kind::SourceChanged, "an input file changed during the run; nothing is committed".into());
     }
 
-    let mut committed = Vec::new();
-    // The provenance sidecar is part of the same commit step (plan AC-14, D-5): it is written under a hidden
-    // name first and linked together with the outputs; if it cannot be written or linked, nothing is committed.
-    let mut sidecar_staging: Option<PathBuf> = None;
-    if result.completed {
-        let mut all: Vec<Commit> = plan.commits.clone();
-        provenance.outputs = plan.commits.iter().map(|c| FileRecord { path: c.final_path.display().to_string(), ..record(&c.staging) }).collect();
-        provenance.duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
-        if let Some(first) = plan.commits.first() {
-            let staging = PathBuf::from(format!("{}.provenance-staging", first.staging.display()));
-            let final_path = PathBuf::from(format!("{}.provenance.json", first.final_path.display()));
-            match serde_json::to_vec_pretty(&provenance)
-                .map_err(|e| e.to_string())
-                .and_then(|json| fs::write(&staging, json).map_err(|e| format!("{}: {e}", staging.display())))
-            {
-                Ok(()) => {
-                    all.push(Commit { staging: staging.clone(), final_path });
-                    sidecar_staging = Some(staging);
-                }
-                Err(e) => result = bad(Kind::Failed, format!("the provenance file cannot be written: {e}")),
-            }
-        }
-        if result.completed {
-            match commit(&all) {
-                // `committed` lists the outputs; the sidecar sits next to the first one
-                Ok(done) => committed = done.iter().take(plan.commits.len()).map(|p| p.display().to_string()).collect(),
-                // a sidecar that cannot be linked (one already exists) is a failed run, like one that cannot be written
-                Err(e) if e.contains(".provenance.json") => result = bad(Kind::Failed, format!("the provenance file cannot be committed: {e}")),
-                Err(e) => result = bad(Kind::MalformedOutput, e),
-            }
-        }
-        if !result.completed {
-            provenance.outputs = Vec::new();
-        }
-    }
+    let (committed, sidecar_staging) = finalize(&plan.commits, &mut result, &mut provenance, started, sidecar);
     cleanup(plan);
     if let Some(staging) = &sidecar_staging {
         remove_quietly(staging);
     }
-    let report = finish(result, committed, provenance, tail);
-    Ok(report)
+    finish(result, committed, provenance, tail)
 }
