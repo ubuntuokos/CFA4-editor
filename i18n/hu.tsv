@@ -7514,3 +7514,31 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Template manifest	Sablon-manifest
 	Texture Compression…	Textúratömörítés…
 	Valid: {files} files checked	Érvényes: {files} fájl ellenőrizve
+	Spatial Analysis	Térbeli elemzés
+	Objects	Objektumok
+	Motion and Events	Mozgás és események
+	Object Boxes	Objektumkeretek
+	There are no tracked objects in this project.	Ebben a projektben nincs követett objektum.
+	No class	Nincs osztály
+	Zones	Zónák
+	Draw Zone	Zóna rajzolása
+	Draw Line	Vonal rajzolása
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Kattints a sarkokra a Program monitoron. Az Enter lezárja a zónát, az Esc megszakítja.
+	Click the two ends on the Program monitor. Esc cancels.	Kattints a két végpontra a Program monitoron. Az Esc megszakítja.
+	Shortest stay that is listed	A legrövidebb listázott tartózkodás
+	Enters	Belép
+	Leaves	Kilép
+	Stays	Bent van
+	Crosses	Áthalad
+	Draw a zone or a line, then analyze the tracked objects.	Rajzolj egy zónát vagy vonalat, majd elemezd a követett objektumokat.
+	The sequence changed since this analysis. Analyze again.	A szekvencia megváltozott az elemzés óta. Elemezd újra.
+	No object reached a zone or a line.	Egyetlen objektum sem ért el zónát vagy vonalat.
+	{shown} of {total} events	{shown} / {total} esemény
+	Set Zone	Zóna beállítása
+	Remove Zone	Zóna eltávolítása
+	List Zones	Zónák listázása
+	Analyze Zones	Zónák elemzése
+	Zone Analysis Results	Zónaelemzés eredményei
+	Set Spatial Overlay	Térbeli réteg beállítása
+	Add Zone	Zóna hozzáadása
+	Change Zone	Zóna módosítása

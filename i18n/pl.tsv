@@ -7247,3 +7247,31 @@ export.summary	Low	niska
 	Template manifest	Manifest szablonu
 	Texture Compression…	Kompresja tekstur…
 	Valid: {files} files checked	Prawidłowe: sprawdzono plików: {files}
+	Spatial Analysis	Analiza przestrzenna
+	Objects	Obiekty
+	Motion and Events	Ruch i zdarzenia
+	Object Boxes	Ramki obiektów
+	There are no tracked objects in this project.	W tym projekcie nie ma śledzonych obiektów.
+	No class	Bez klasy
+	Zones	Strefy
+	Draw Zone	Rysuj strefę
+	Draw Line	Rysuj linię
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klikaj narożniki na monitorze programu. Enter zamyka strefę, Esc anuluje.
+	Click the two ends on the Program monitor. Esc cancels.	Kliknij oba końce na monitorze programu. Esc anuluje.
+	Shortest stay that is listed	Najkrótszy pobyt na liście
+	Enters	Wchodzi
+	Leaves	Wychodzi
+	Stays	Przebywa
+	Crosses	Przekracza
+	Draw a zone or a line, then analyze the tracked objects.	Narysuj strefę lub linię, a potem przeanalizuj śledzone obiekty.
+	The sequence changed since this analysis. Analyze again.	Sekwencja zmieniła się od tej analizy. Przeanalizuj ponownie.
+	No object reached a zone or a line.	Żaden obiekt nie dotarł do strefy ani linii.
+	{shown} of {total} events	{shown} z {total} zdarzeń
+	Set Zone	Ustaw strefę
+	Remove Zone	Usuń strefę
+	List Zones	Wyświetl listę stref
+	Analyze Zones	Analizuj strefy
+	Zone Analysis Results	Wyniki analizy stref
+	Set Spatial Overlay	Ustaw nakładkę przestrzenną
+	Add Zone	Dodaj strefę
+	Change Zone	Zmień strefę

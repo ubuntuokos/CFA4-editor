@@ -7248,3 +7248,31 @@ export.summary	Low	düşük
 	Template manifest	Şablon manifesti
 	Texture Compression…	Doku sıkıştırma…
 	Valid: {files} files checked	Geçerli: {files} dosya denetlendi
+	Spatial Analysis	Uzamsal Analiz
+	Objects	Nesneler
+	Motion and Events	Hareket ve Olaylar
+	Object Boxes	Nesne Çerçeveleri
+	There are no tracked objects in this project.	Bu projede izlenen nesne yok.
+	No class	Sınıf yok
+	Zones	Bölgeler
+	Draw Zone	Bölge Çiz
+	Draw Line	Çizgi Çiz
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Program monitöründe köşelere tıklayın. Enter bölgeyi kapatır, Esc iptal eder.
+	Click the two ends on the Program monitor. Esc cancels.	Program monitöründe iki uca tıklayın. Esc iptal eder.
+	Shortest stay that is listed	Listelenen en kısa kalış
+	Enters	Giriyor
+	Leaves	Çıkıyor
+	Stays	Kalıyor
+	Crosses	Geçiyor
+	Draw a zone or a line, then analyze the tracked objects.	Bir bölge veya çizgi çizin, ardından izlenen nesneleri analiz edin.
+	The sequence changed since this analysis. Analyze again.	Sekans bu analizden sonra değişti. Yeniden analiz edin.
+	No object reached a zone or a line.	Hiçbir nesne bir bölgeye veya çizgiye ulaşmadı.
+	{shown} of {total} events	{total} olaydan {shown} tanesi
+	Set Zone	Bölge Ayarla
+	Remove Zone	Bölgeyi Kaldır
+	List Zones	Bölgeleri Listele
+	Analyze Zones	Bölgeleri Analiz Et
+	Zone Analysis Results	Bölge Analizi Sonuçları
+	Set Spatial Overlay	Uzamsal Katmanı Ayarla
+	Add Zone	Bölge Ekle
+	Change Zone	Bölgeyi Değiştir

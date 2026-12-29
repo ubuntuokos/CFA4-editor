@@ -7247,3 +7247,31 @@
 	Template manifest	Manifesto modello
 	Texture Compression…	Compressione texture…
 	Valid: {files} files checked	Valido: {files} file controllati
+	Spatial Analysis	Analisi spaziale
+	Objects	Oggetti
+	Motion and Events	Movimento ed eventi
+	Object Boxes	Riquadri degli oggetti
+	There are no tracked objects in this project.	In questo progetto non ci sono oggetti tracciati.
+	No class	Nessuna classe
+	Zones	Zone
+	Draw Zone	Disegna zona
+	Draw Line	Disegna linea
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Fai clic sugli angoli nel monitor Programma. Invio chiude la zona, Esc annulla.
+	Click the two ends on the Program monitor. Esc cancels.	Fai clic sulle due estremità nel monitor Programma. Esc annulla.
+	Shortest stay that is listed	Permanenza più breve elencata
+	Enters	Entra
+	Leaves	Esce
+	Stays	Resta
+	Crosses	Attraversa
+	Draw a zone or a line, then analyze the tracked objects.	Disegna una zona o una linea, poi analizza gli oggetti tracciati.
+	The sequence changed since this analysis. Analyze again.	La sequenza è cambiata dopo questa analisi. Ripeti l'analisi.
+	No object reached a zone or a line.	Nessun oggetto ha raggiunto una zona o una linea.
+	{shown} of {total} events	{shown} di {total} eventi
+	Set Zone	Imposta zona
+	Remove Zone	Rimuovi zona
+	List Zones	Elenca zone
+	Analyze Zones	Analizza zone
+	Zone Analysis Results	Risultati dell'analisi delle zone
+	Set Spatial Overlay	Imposta sovrapposizione spaziale
+	Add Zone	Aggiungi zona
+	Change Zone	Modifica zona

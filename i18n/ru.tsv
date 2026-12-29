@@ -7230,3 +7230,31 @@
 	Template manifest	Манифест шаблона
 	Texture Compression…	Сжатие текстур…
 	Valid: {files} files checked	Допустимо: проверено файлов: {files}
+	Spatial Analysis	Пространственный анализ
+	Objects	Объекты
+	Motion and Events	Движение и события
+	Object Boxes	Рамки объектов
+	There are no tracked objects in this project.	В этом проекте нет отслеживаемых объектов.
+	No class	Без класса
+	Zones	Зоны
+	Draw Zone	Нарисовать зону
+	Draw Line	Нарисовать линию
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Щёлкайте по углам на программном мониторе. Enter замыкает зону, Esc отменяет.
+	Click the two ends on the Program monitor. Esc cancels.	Щёлкните по двум концам на программном мониторе. Esc отменяет.
+	Shortest stay that is listed	Самое короткое пребывание в списке
+	Enters	Входит
+	Leaves	Выходит
+	Stays	Находится
+	Crosses	Пересекает
+	Draw a zone or a line, then analyze the tracked objects.	Нарисуйте зону или линию, затем проанализируйте отслеживаемые объекты.
+	The sequence changed since this analysis. Analyze again.	Последовательность изменилась после этого анализа. Проанализируйте снова.
+	No object reached a zone or a line.	Ни один объект не достиг зоны или линии.
+	{shown} of {total} events	{shown} из {total} событий
+	Set Zone	Задать зону
+	Remove Zone	Удалить зону
+	List Zones	Список зон
+	Analyze Zones	Анализировать зоны
+	Zone Analysis Results	Результаты анализа зон
+	Set Spatial Overlay	Настроить пространственный слой
+	Add Zone	Добавить зону
+	Change Zone	Изменить зону

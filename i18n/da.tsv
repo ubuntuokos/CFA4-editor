@@ -7249,3 +7249,31 @@ export.summary	Low	lav
 	Template manifest	Skabelonmanifest
 	Texture Compression…	Teksturkomprimering…
 	Valid: {files} files checked	Gyldig: {files} filer kontrolleret
+	Spatial Analysis	Rumlig analyse
+	Objects	Objekter
+	Motion and Events	Bevægelse og hændelser
+	Object Boxes	Objektrammer
+	There are no tracked objects in this project.	Der er ingen sporede objekter i dette projekt.
+	No class	Ingen klasse
+	Zones	Zoner
+	Draw Zone	Tegn zone
+	Draw Line	Tegn linje
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik på hjørnerne i programmonitoren. Enter lukker zonen, Esc annullerer.
+	Click the two ends on the Program monitor. Esc cancels.	Klik på de to ender i programmonitoren. Esc annullerer.
+	Shortest stay that is listed	Korteste ophold, der vises
+	Enters	Går ind
+	Leaves	Går ud
+	Stays	Bliver
+	Crosses	Krydser
+	Draw a zone or a line, then analyze the tracked objects.	Tegn en zone eller en linje, og analysér derefter de sporede objekter.
+	The sequence changed since this analysis. Analyze again.	Sekvensen er ændret siden denne analyse. Analysér igen.
+	No object reached a zone or a line.	Intet objekt nåede en zone eller en linje.
+	{shown} of {total} events	{shown} af {total} hændelser
+	Set Zone	Indstil zone
+	Remove Zone	Fjern zone
+	List Zones	Vis zoner på liste
+	Analyze Zones	Analysér zoner
+	Zone Analysis Results	Resultater af zoneanalyse
+	Set Spatial Overlay	Indstil rumligt overlejringslag
+	Add Zone	Tilføj zone
+	Change Zone	Skift zone

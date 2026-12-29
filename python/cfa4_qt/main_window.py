@@ -66,6 +66,7 @@ from .panels.review_notes import ReviewNotesPanel
 from .panels.score import ScorePanel
 from .panels.production_board import ProductionBoardPanel
 from .panels.sfx import SfxPanel
+from .panels.spatial_analysis import SpatialAnalysisPanel
 from .panels.spectrogram import SpectrogramPanel
 from .panels.essential_graphics import EssentialGraphicsPanel
 from .panels.essential_sound import EssentialSoundPanel
@@ -191,7 +192,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 31  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer
+LAYOUT_VERSION = 32  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -226,6 +227,7 @@ DOCK_PLAN = (
     ("Object View", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Review Notes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Music Score", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Spatial Analysis", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Creative Projects", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Intelligent Canvas", Qt.DockWidgetArea.LeftDockWidgetArea),
@@ -469,6 +471,7 @@ class MainWindow(QMainWindow):
         self.markers = MarkersPanel(self)
         self.review_notes = ReviewNotesPanel(engine, self)
         self.score_panel = ScorePanel(engine, self)
+        self.spatial = SpatialAnalysisPanel(engine, self)
         self.info = InfoPanel(self)
         self.metadata = MetadataPanel(self)
         self.notes = NotesPanel(self)
@@ -576,6 +579,7 @@ class MainWindow(QMainWindow):
             "Object View": self.object_view,
             "Review Notes": self.review_notes,
             "Music Score": self.score_panel,
+            "Spatial Analysis": self.spatial,
             "Plan Review": self.plan_review,
             "Creative Projects": self.creative_projects,
             "Intelligent Canvas": self.creative_canvas,
@@ -689,6 +693,10 @@ class MainWindow(QMainWindow):
         self.monitor.overlay.spot_picked.connect(self.review_notes.set_spot)
         self.monitor.overlay.spot_cancelled.connect(self.review_notes.clear_spot)
         self.score_panel.command.connect(self.execute)
+        self.spatial.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
+        self.spatial.draw_armed.connect(self.monitor.overlay.arm_zone)
+        self.monitor.overlay.zone_drawn.connect(self.spatial.zone_drawn)
+        self.monitor.overlay.zone_cancelled.connect(self.spatial.stop_drawing)
         self.effect_controls.seek.connect(self._seek_program)
         self.monitor.overlay.pen_finished.connect(self.effect_controls.pen_done)
         self.monitor.overlay.paint_finished.connect(self.effect_controls.paint_done)
@@ -821,10 +829,11 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Production Board"], d["Object View"])
         win.tabifyDockWidget(d["Object View"], d["Review Notes"])
         win.tabifyDockWidget(d["Review Notes"], d["Music Score"])
-        win.tabifyDockWidget(d["Music Score"], d["Creative Projects"])
+        win.tabifyDockWidget(d["Music Score"], d["Spatial Analysis"])
+        win.tabifyDockWidget(d["Spatial Analysis"], d["Creative Projects"])
         win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
         win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -2656,6 +2665,7 @@ class MainWindow(QMainWindow):
         self.timeline.set_sequence(self.sequence)
         self.review_notes.set_sequence(self.sequence)
         self.score_panel.set_sequence(self.sequence)
+        self.spatial.set_sequence(self.sequence)
         self.monitor.set_sequence(self.sequence, self.revision)
         self.reference.set_sequence(self.sequence, self.revision)
         self.update_scopes()

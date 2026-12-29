@@ -7250,3 +7250,31 @@ export.summary	Low	žema
 	Template manifest	Šablono manifestas
 	Texture Compression…	Tekstūrų suspaudimas…
 	Valid: {files} files checked	Tinkama: patikrinta failų: {files}
+	Spatial Analysis	Erdvinė analizė
+	Objects	Objektai
+	Motion and Events	Judesys ir įvykiai
+	Object Boxes	Objektų rėmeliai
+	There are no tracked objects in this project.	Šiame projekte nėra sekamų objektų.
+	No class	Be klasės
+	Zones	Zonos
+	Draw Zone	Piešti zoną
+	Draw Line	Piešti liniją
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Spustelėkite kampus programos monitoriuje. „Enter“ uždaro zoną, „Esc“ atšaukia.
+	Click the two ends on the Program monitor. Esc cancels.	Spustelėkite abu galus programos monitoriuje. „Esc“ atšaukia.
+	Shortest stay that is listed	Trumpiausias rodomas buvimas
+	Enters	Įeina
+	Leaves	Išeina
+	Stays	Būna
+	Crosses	Kerta
+	Draw a zone or a line, then analyze the tracked objects.	Nupieškite zoną arba liniją, tada analizuokite sekamus objektus.
+	The sequence changed since this analysis. Analyze again.	Po šios analizės seka pasikeitė. Analizuokite iš naujo.
+	No object reached a zone or a line.	Nė vienas objektas nepasiekė zonos ar linijos.
+	{shown} of {total} events	{shown} iš {total} įvykių
+	Set Zone	Nustatyti zoną
+	Remove Zone	Pašalinti zoną
+	List Zones	Išvardyti zonas
+	Analyze Zones	Analizuoti zonas
+	Zone Analysis Results	Zonų analizės rezultatai
+	Set Spatial Overlay	Nustatyti erdvinę perdangą
+	Add Zone	Pridėti zoną
+	Change Zone	Keisti zoną

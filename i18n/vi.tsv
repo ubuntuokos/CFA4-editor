@@ -7247,3 +7247,31 @@ export.summary	Low	thấp
 	Template manifest	Manifest mẫu
 	Texture Compression…	Nén kết cấu…
 	Valid: {files} files checked	Hợp lệ: đã kiểm tra {files} tệp
+	Spatial Analysis	Phân tích không gian
+	Objects	Đối tượng
+	Motion and Events	Chuyển động và sự kiện
+	Object Boxes	Khung đối tượng
+	There are no tracked objects in this project.	Dự án này không có đối tượng nào được theo dõi.
+	No class	Không có lớp
+	Zones	Vùng
+	Draw Zone	Vẽ vùng
+	Draw Line	Vẽ đường
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Nhấp vào các góc trên màn hình Chương trình. Enter đóng vùng, Esc hủy.
+	Click the two ends on the Program monitor. Esc cancels.	Nhấp vào hai đầu trên màn hình Chương trình. Esc hủy.
+	Shortest stay that is listed	Thời gian ở lại ngắn nhất được liệt kê
+	Enters	Đi vào
+	Leaves	Rời đi
+	Stays	Ở lại
+	Crosses	Băng qua
+	Draw a zone or a line, then analyze the tracked objects.	Vẽ một vùng hoặc đường, rồi phân tích các đối tượng được theo dõi.
+	The sequence changed since this analysis. Analyze again.	Chuỗi đã thay đổi kể từ lần phân tích này. Hãy phân tích lại.
+	No object reached a zone or a line.	Không có đối tượng nào đến vùng hoặc đường.
+	{shown} of {total} events	{shown} trên {total} sự kiện
+	Set Zone	Đặt vùng
+	Remove Zone	Xóa vùng
+	List Zones	Liệt kê vùng
+	Analyze Zones	Phân tích vùng
+	Zone Analysis Results	Kết quả phân tích vùng
+	Set Spatial Overlay	Đặt lớp phủ không gian
+	Add Zone	Thêm vùng
+	Change Zone	Thay đổi vùng

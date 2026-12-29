@@ -7192,3 +7192,31 @@ export.summary	Low	తక్కువ
 	Template manifest	టెంప్లేట్ మానిఫెస్ట్
 	Texture Compression…	టెక్స్చర్ కుదింపు…
 	Valid: {files} files checked	చెల్లుతుంది: {files} ఫైళ్లు తనిఖీ చేయబడ్డాయి
+	Spatial Analysis	ప్రాదేశిక విశ్లేషణ
+	Objects	వస్తువులు
+	Motion and Events	కదలిక మరియు సంఘటనలు
+	Object Boxes	వస్తువుల చట్రాలు
+	There are no tracked objects in this project.	ఈ ప్రాజెక్ట్‌లో ట్రాక్ చేసిన వస్తువులు లేవు.
+	No class	తరగతి లేదు
+	Zones	మండలాలు
+	Draw Zone	మండలాన్ని గీయండి
+	Draw Line	గీతను గీయండి
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	ప్రోగ్రామ్ మానిటర్‌లో మూలలను క్లిక్ చేయండి. Enter మండలాన్ని మూసివేస్తుంది, Esc రద్దు చేస్తుంది.
+	Click the two ends on the Program monitor. Esc cancels.	ప్రోగ్రామ్ మానిటర్‌లో రెండు చివరలను క్లిక్ చేయండి. Esc రద్దు చేస్తుంది.
+	Shortest stay that is listed	జాబితాలో చూపే అతి తక్కువ బస
+	Enters	ప్రవేశిస్తుంది
+	Leaves	వెళ్లిపోతుంది
+	Stays	ఉంటుంది
+	Crosses	దాటుతుంది
+	Draw a zone or a line, then analyze the tracked objects.	మండలం లేదా గీతను గీసి, ఆపై ట్రాక్ చేసిన వస్తువులను విశ్లేషించండి.
+	The sequence changed since this analysis. Analyze again.	ఈ విశ్లేషణ తర్వాత సీక్వెన్స్ మారింది. మళ్లీ విశ్లేషించండి.
+	No object reached a zone or a line.	ఏ వస్తువూ మండలాన్ని లేదా గీతను చేరలేదు.
+	{shown} of {total} events	{total} సంఘటనలలో {shown}
+	Set Zone	మండలాన్ని సెట్ చేయండి
+	Remove Zone	మండలాన్ని తీసివేయండి
+	List Zones	మండలాల జాబితా
+	Analyze Zones	మండలాలను విశ్లేషించండి
+	Zone Analysis Results	మండల విశ్లేషణ ఫలితాలు
+	Set Spatial Overlay	ప్రాదేశిక పొరను సెట్ చేయండి
+	Add Zone	మండలాన్ని జోడించండి
+	Change Zone	మండలాన్ని మార్చండి

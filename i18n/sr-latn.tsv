@@ -7249,3 +7249,31 @@ export.summary	Low	nizak
 	Template manifest	Šablon manifesta
 	Texture Compression…	Kompresija tekstura…
 	Valid: {files} files checked	Važeće: provereno datoteka: {files}
+	Spatial Analysis	Prostorna analiza
+	Objects	Objekti
+	Motion and Events	Kretanje i događaji
+	Object Boxes	Okviri objekata
+	There are no tracked objects in this project.	U ovom projektu nema praćenih objekata.
+	No class	Bez klase
+	Zones	Zone
+	Draw Zone	Nacrtaj zonu
+	Draw Line	Nacrtaj liniju
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Kliknite na uglove na programskom monitoru. Enter zatvara zonu, Esc odustaje.
+	Click the two ends on the Program monitor. Esc cancels.	Kliknite na oba kraja na programskom monitoru. Esc odustaje.
+	Shortest stay that is listed	Najkraći navedeni boravak
+	Enters	Ulazi
+	Leaves	Izlazi
+	Stays	Boravi
+	Crosses	Prelazi
+	Draw a zone or a line, then analyze the tracked objects.	Nacrtajte zonu ili liniju, pa analizirajte praćene objekte.
+	The sequence changed since this analysis. Analyze again.	Sekvenca je promenjena posle ove analize. Analizirajte ponovo.
+	No object reached a zone or a line.	Nijedan objekat nije stigao do zone ni linije.
+	{shown} of {total} events	{shown} od {total} događaja
+	Set Zone	Podesi zonu
+	Remove Zone	Ukloni zonu
+	List Zones	Izlistaj zone
+	Analyze Zones	Analiziraj zone
+	Zone Analysis Results	Rezultati analize zona
+	Set Spatial Overlay	Podesi prostorni sloj
+	Add Zone	Dodaj zonu
+	Change Zone	Promeni zonu

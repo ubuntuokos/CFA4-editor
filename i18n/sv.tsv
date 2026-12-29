@@ -7249,3 +7249,31 @@ export.summary	Low	låg
 	Template manifest	Mallmanifest
 	Texture Compression…	Texturkomprimering…
 	Valid: {files} files checked	Giltig: {files} filer kontrollerade
+	Spatial Analysis	Rumslig analys
+	Objects	Objekt
+	Motion and Events	Rörelse och händelser
+	Object Boxes	Objektramar
+	There are no tracked objects in this project.	Det finns inga spårade objekt i projektet.
+	No class	Ingen klass
+	Zones	Zoner
+	Draw Zone	Rita zon
+	Draw Line	Rita linje
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klicka på hörnen i programmonitorn. Enter stänger zonen, Esc avbryter.
+	Click the two ends on the Program monitor. Esc cancels.	Klicka på de två ändarna i programmonitorn. Esc avbryter.
+	Shortest stay that is listed	Kortaste vistelse som visas
+	Enters	Går in
+	Leaves	Går ut
+	Stays	Stannar
+	Crosses	Korsar
+	Draw a zone or a line, then analyze the tracked objects.	Rita en zon eller en linje och analysera sedan de spårade objekten.
+	The sequence changed since this analysis. Analyze again.	Sekvensen har ändrats sedan analysen. Analysera igen.
+	No object reached a zone or a line.	Inget objekt nådde en zon eller en linje.
+	{shown} of {total} events	{shown} av {total} händelser
+	Set Zone	Ställ in zon
+	Remove Zone	Ta bort zon
+	List Zones	Lista zoner
+	Analyze Zones	Analysera zoner
+	Zone Analysis Results	Resultat av zonanalys
+	Set Spatial Overlay	Ställ in rumsligt överlägg
+	Add Zone	Lägg till zon
+	Change Zone	Ändra zon

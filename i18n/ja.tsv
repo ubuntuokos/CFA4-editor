@@ -7256,3 +7256,31 @@
 	Template manifest	テンプレートマニフェスト
 	Texture Compression…	テクスチャ圧縮…
 	Valid: {files} files checked	有効: {files} 個のファイルを確認しました
+	Spatial Analysis	空間解析
+	Objects	オブジェクト
+	Motion and Events	動きとイベント
+	Object Boxes	オブジェクトの枠
+	There are no tracked objects in this project.	このプロジェクトには追跡済みのオブジェクトがありません。
+	No class	クラスなし
+	Zones	ゾーン
+	Draw Zone	ゾーンを描く
+	Draw Line	ラインを描く
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	プログラムモニターで角をクリックします。Enter でゾーンを閉じ、Esc でキャンセルします。
+	Click the two ends on the Program monitor. Esc cancels.	プログラムモニターで両端をクリックします。Esc でキャンセルします。
+	Shortest stay that is listed	一覧に表示する最短の滞在時間
+	Enters	進入
+	Leaves	退出
+	Stays	滞在
+	Crosses	横断
+	Draw a zone or a line, then analyze the tracked objects.	ゾーンまたはラインを描いてから、追跡済みのオブジェクトを解析してください。
+	The sequence changed since this analysis. Analyze again.	この解析の後にシーケンスが変更されました。もう一度解析してください。
+	No object reached a zone or a line.	ゾーンやラインに達したオブジェクトはありません。
+	{shown} of {total} events	{total} 件中 {shown} 件のイベント
+	Set Zone	ゾーンを設定
+	Remove Zone	ゾーンを削除
+	List Zones	ゾーンを一覧表示
+	Analyze Zones	ゾーンを解析
+	Zone Analysis Results	ゾーン解析の結果
+	Set Spatial Overlay	空間オーバーレイを設定
+	Add Zone	ゾーンを追加
+	Change Zone	ゾーンを変更

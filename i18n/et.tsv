@@ -7249,3 +7249,31 @@ export.summary	Low	madal
 	Template manifest	Malli manifest
 	Texture Compression…	Tekstuuride tihendus…
 	Valid: {files} files checked	Kehtiv: kontrolliti {files} faili
+	Spatial Analysis	Ruumiline analüüs
+	Objects	Objektid
+	Motion and Events	Liikumine ja sündmused
+	Object Boxes	Objektide raamid
+	There are no tracked objects in this project.	Selles projektis pole jälgitud objekte.
+	No class	Klass puudub
+	Zones	Tsoonid
+	Draw Zone	Joonista tsoon
+	Draw Line	Joonista joon
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klõpsa programmimonitoris nurkadel. Enter sulgeb tsooni, Esc tühistab.
+	Click the two ends on the Program monitor. Esc cancels.	Klõpsa programmimonitoris mõlemal otsal. Esc tühistab.
+	Shortest stay that is listed	Lühim loendis näidatav viibimine
+	Enters	Siseneb
+	Leaves	Lahkub
+	Stays	Viibib
+	Crosses	Ületab
+	Draw a zone or a line, then analyze the tracked objects.	Joonista tsoon või joon ja analüüsi seejärel jälgitud objekte.
+	The sequence changed since this analysis. Analyze again.	Jada on pärast seda analüüsi muutunud. Analüüsi uuesti.
+	No object reached a zone or a line.	Ükski objekt ei jõudnud tsooni ega jooneni.
+	{shown} of {total} events	{shown}/{total} sündmust
+	Set Zone	Määra tsoon
+	Remove Zone	Eemalda tsoon
+	List Zones	Loetle tsoonid
+	Analyze Zones	Analüüsi tsoone
+	Zone Analysis Results	Tsoonianalüüsi tulemused
+	Set Spatial Overlay	Määra ruumiline ülekate
+	Add Zone	Lisa tsoon
+	Change Zone	Muuda tsooni

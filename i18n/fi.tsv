@@ -7249,3 +7249,31 @@ export.summary	Low	matala
 	Template manifest	Mallimanifesti
 	Texture Compression…	Tekstuurien pakkaus…
 	Valid: {files} files checked	Kelvollinen: {files} tiedostoa tarkistettu
+	Spatial Analysis	Tilallinen analyysi
+	Objects	Kohteet
+	Motion and Events	Liike ja tapahtumat
+	Object Boxes	Kohteiden kehykset
+	There are no tracked objects in this project.	Tässä projektissa ei ole seurattuja kohteita.
+	No class	Ei luokkaa
+	Zones	Alueet
+	Draw Zone	Piirrä alue
+	Draw Line	Piirrä viiva
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Napsauta kulmia ohjelmamonitorissa. Enter sulkee alueen, Esc peruuttaa.
+	Click the two ends on the Program monitor. Esc cancels.	Napsauta kumpaakin päätä ohjelmamonitorissa. Esc peruuttaa.
+	Shortest stay that is listed	Lyhin luetteloitava oleskelu
+	Enters	Saapuu
+	Leaves	Poistuu
+	Stays	Viipyy
+	Crosses	Ylittää
+	Draw a zone or a line, then analyze the tracked objects.	Piirrä alue tai viiva ja analysoi sitten seuratut kohteet.
+	The sequence changed since this analysis. Analyze again.	Sekvenssi on muuttunut tämän analyysin jälkeen. Analysoi uudelleen.
+	No object reached a zone or a line.	Yksikään kohde ei saavuttanut aluetta tai viivaa.
+	{shown} of {total} events	{shown}/{total} tapahtumaa
+	Set Zone	Aseta alue
+	Remove Zone	Poista alue
+	List Zones	Luettele alueet
+	Analyze Zones	Analysoi alueet
+	Zone Analysis Results	Alueanalyysin tulokset
+	Set Spatial Overlay	Aseta tilallinen peitekerros
+	Add Zone	Lisää alue
+	Change Zone	Muuta aluetta

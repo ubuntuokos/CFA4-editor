@@ -7244,3 +7244,31 @@
 	Template manifest	模板清单
 	Texture Compression…	纹理压缩…
 	Valid: {files} files checked	有效：已检查 {files} 个文件
+	Spatial Analysis	空间分析
+	Objects	对象
+	Motion and Events	运动与事件
+	Object Boxes	对象边框
+	There are no tracked objects in this project.	此项目中没有已跟踪的对象。
+	No class	无类别
+	Zones	区域
+	Draw Zone	绘制区域
+	Draw Line	绘制线条
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	在节目监视器中单击各个角点。按 Enter 闭合区域，按 Esc 取消。
+	Click the two ends on the Program monitor. Esc cancels.	在节目监视器中单击两个端点。按 Esc 取消。
+	Shortest stay that is listed	列出的最短停留时间
+	Enters	进入
+	Leaves	离开
+	Stays	停留
+	Crosses	越过
+	Draw a zone or a line, then analyze the tracked objects.	先绘制区域或线条，然后分析已跟踪的对象。
+	The sequence changed since this analysis. Analyze again.	此次分析后序列已更改。请重新分析。
+	No object reached a zone or a line.	没有对象到达区域或线条。
+	{shown} of {total} events	{total} 个事件中的 {shown} 个
+	Set Zone	设置区域
+	Remove Zone	移除区域
+	List Zones	列出区域
+	Analyze Zones	分析区域
+	Zone Analysis Results	区域分析结果
+	Set Spatial Overlay	设置空间叠加层
+	Add Zone	添加区域
+	Change Zone	更改区域

@@ -7230,3 +7230,31 @@
 	Template manifest	Маніфест шаблону
 	Texture Compression…	Стиснення текстур…
 	Valid: {files} files checked	Дійсно: перевірено файлів: {files}
+	Spatial Analysis	Просторовий аналіз
+	Objects	Об'єкти
+	Motion and Events	Рух і події
+	Object Boxes	Рамки об'єктів
+	There are no tracked objects in this project.	У цьому проєкті немає відстежуваних об'єктів.
+	No class	Без класу
+	Zones	Зони
+	Draw Zone	Намалювати зону
+	Draw Line	Намалювати лінію
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Клацайте кути на програмному моніторі. Enter замикає зону, Esc скасовує.
+	Click the two ends on the Program monitor. Esc cancels.	Клацніть обидва кінці на програмному моніторі. Esc скасовує.
+	Shortest stay that is listed	Найкоротше перебування у списку
+	Enters	Входить
+	Leaves	Виходить
+	Stays	Перебуває
+	Crosses	Перетинає
+	Draw a zone or a line, then analyze the tracked objects.	Намалюйте зону або лінію, потім проаналізуйте відстежувані об'єкти.
+	The sequence changed since this analysis. Analyze again.	Послідовність змінилася після цього аналізу. Проаналізуйте знову.
+	No object reached a zone or a line.	Жоден об'єкт не досяг зони чи лінії.
+	{shown} of {total} events	{shown} із {total} подій
+	Set Zone	Задати зону
+	Remove Zone	Вилучити зону
+	List Zones	Перелік зон
+	Analyze Zones	Аналізувати зони
+	Zone Analysis Results	Результати аналізу зон
+	Set Spatial Overlay	Налаштувати просторовий шар
+	Add Zone	Додати зону
+	Change Zone	Змінити зону

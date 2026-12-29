@@ -7250,3 +7250,31 @@ export.summary	Low	დაბალი
 	Template manifest	შაბლონის მანიფესტი
 	Texture Compression…	ტექსტურების შეკუმშვა…
 	Valid: {files} files checked	სწორია: შემოწმდა {files} ფაილი
+	Spatial Analysis	სივრცითი ანალიზი
+	Objects	ობიექტები
+	Motion and Events	მოძრაობა და მოვლენები
+	Object Boxes	ობიექტების ჩარჩოები
+	There are no tracked objects in this project.	ამ პროექტში თვალყურდევნებული ობიექტები არ არის.
+	No class	კლასის გარეშე
+	Zones	ზონები
+	Draw Zone	ზონის დახაზვა
+	Draw Line	ხაზის დახაზვა
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	დააწკაპუნეთ კუთხეებზე პროგრამის მონიტორზე. Enter კეტავს ზონას, Esc აუქმებს.
+	Click the two ends on the Program monitor. Esc cancels.	დააწკაპუნეთ ორივე ბოლოზე პროგრამის მონიტორზე. Esc აუქმებს.
+	Shortest stay that is listed	სიაში ნაჩვენები უმოკლესი ყოფნა
+	Enters	შედის
+	Leaves	გადის
+	Stays	რჩება
+	Crosses	კვეთს
+	Draw a zone or a line, then analyze the tracked objects.	დახაზეთ ზონა ან ხაზი, შემდეგ გააანალიზეთ თვალყურდევნებული ობიექტები.
+	The sequence changed since this analysis. Analyze again.	ამ ანალიზის შემდეგ მიმდევრობა შეიცვალა. გააანალიზეთ ხელახლა.
+	No object reached a zone or a line.	არცერთმა ობიექტმა არ მიაღწია ზონას ან ხაზს.
+	{shown} of {total} events	{shown} მოვლენა {total}-დან
+	Set Zone	ზონის დაყენება
+	Remove Zone	ზონის წაშლა
+	List Zones	ზონების ჩამონათვალი
+	Analyze Zones	ზონების ანალიზი
+	Zone Analysis Results	ზონების ანალიზის შედეგები
+	Set Spatial Overlay	სივრცითი ფენის დაყენება
+	Add Zone	ზონის დამატება
+	Change Zone	ზონის შეცვლა
