@@ -176,6 +176,40 @@ class F5StagingTests(unittest.TestCase):
                     with self.assertRaisesRegex(AuditError, message):
                         f5.smart_cut_mkv_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
 
+    def test_smart_cut_mkv_frame_accurate_smoke_checks_the_cut(self):
+        frames = f5.FRAME_ACCURATE_FRAMES
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            out = tmp / "work" / "smart-cut-frame-accurate.mkv"
+            cases = {
+                None: lambda r: None,
+                "audio was not copied": lambda r: r[1]["result"]["audio"].update(tracks=[]),
+                "not verified": lambda r: r[1]["result"].update(verified=False),
+                "unexpected frame-accurate plan": lambda r: r[0]["result"]["boundaryReencode"].update(ready=False),
+                "reads back wrong": lambda r: r[2]["result"].update(frames=3),
+            }
+            for message, spoil in cases.items():
+                results = [
+                    {"ok": True, "result": {"boundaryReencode": {"ready": True},
+                                            "summary": {"lossless": False, "reencodedFrames": 9}}},
+                    {"ok": True, "result": {"verified": True, "bytes": 188, "audio": {"tracks": [{}]},
+                                            "report": {"video": {"samples": frames, "copied": 30, "reencoded": 10,
+                                                                "minPsnr": 40.0}}}},
+                    {"ok": True, "result": {"codec": "h264", "frames": frames}},
+                ]
+                spoil(results)
+                lines = "\n".join(json.dumps({"line": n + 1, "id": "x", **r}) for n, r in enumerate(results))
+                cli = tmp / "cfa4-cli"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                cli.write_text(f"#!/bin/sh\nhead -c 188 /dev/zero > '{out}'\ncat <<'EOF'\n{lines}\nEOF\n")
+                cli.chmod(0o755)
+                if message is None:
+                    result = f5.smart_cut_mkv_frame_accurate_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
+                    self.assertEqual((result["copied"], result["reencoded"], result["audio_tracks"]), (30, 10, 1))
+                else:
+                    with self.assertRaisesRegex(AuditError, message):
+                        f5.smart_cut_mkv_frame_accurate_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
+
     def test_mkv_companion_is_found_next_to_the_fixture(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)

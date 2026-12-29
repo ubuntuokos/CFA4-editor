@@ -95,6 +95,8 @@ FRAME_ACCURATE_MIN_PSNR = 30.0
 
 
 MKV_FIXTURE_NAME = "smart-cut-source.mkv"
+# R2-08c: the frame-accurate Matroska case needs H.264 or HEVC video (MPEG-2 in Matroska cuts on GOPs only).
+MKV_H264_FIXTURE_NAME = "smart-cut-source-h264.mkv"
 
 
 def fixture_ffmpeg() -> str:
@@ -141,6 +143,58 @@ def make_smart_cut_mkv_fixture(ffmpeg: str, work: Path, env: dict[str, str]) -> 
     if not source.is_file() or source.stat().st_size == 0:
         raise AuditError("ffmpeg wrote no Smart Cut Matroska fixture")
     return source
+
+
+def make_smart_cut_mkv_h264_fixture(ffmpeg: str, work: Path, env: dict[str, str]) -> Path:
+    """H.264 with closed GOPs of 10 and AC-3 audio in Matroska (R2-08c: the frame-accurate Matroska case)."""
+    source = work / MKV_H264_FIXTURE_NAME
+    invoke([
+        ffmpeg, "-v", "error", "-y",
+        "-f", "lavfi", "-i", "testsrc2=size=176x144:rate=25",
+        "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", "4",
+        "-c:v", "libx264", "-x264-params", "keyint=10:min-keyint=10:scenecut=0:open-gop=0:bframes=2",
+        "-pix_fmt", "yuv420p", "-c:a", "ac3", "-b:a", "192k",
+        "-f", "matroska", str(source),
+    ], env=env, timeout=60)
+    if not source.is_file() or source.stat().st_size == 0:
+        raise AuditError("ffmpeg wrote no Smart Cut H.264 Matroska fixture")
+    return source
+
+
+def mkv_h264_companion(source: Path) -> Path | None:
+    """The H.264 Matroska twin of the Smart Cut fixture, when `audit` made one."""
+    twin = source.with_name(MKV_H264_FIXTURE_NAME)
+    return twin if twin.is_file() else None
+
+
+def smart_cut_mkv_frame_accurate_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) -> dict:
+    """Matroska to Matroska frame accurately: the boundary pictures re-encoded, the whole GOPs and the
+    audio copied, verified by the executor and read back (R2-08c)."""
+    work.mkdir(parents=True, exist_ok=True)
+    output = work / "smart-cut-frame-accurate.mkv"
+    first, end = FRAME_ACCURATE_RANGE
+    cut = {"path": str(source), "in": {"frame": first}, "out": {"frame": end},
+           "mode": "frame-accurate", "output": str(output), "confirm": True}
+    steps = [
+        {"id": "export.plan", "params": cut},
+        {"id": "export.start", "params": cut},
+        {"id": "export.analyze", "params": {"path": str(output)}},
+    ]
+    script = work / "smart-cut-mkv-frame-accurate.jsonl"
+    script.write_text("".join(json.dumps(step) + "\n" for step in steps), encoding="utf-8")
+    results = run_results(invoke([str(cli), "run", str(script), "--data-dir", str(work / "data")],
+                                 env=env, timeout=180))
+    if len(results) != len(steps) or not all(r.get("ok") for r in results):
+        raise AuditError(f"Smart Cut Matroska frame-accurate smoke failed: {results}")
+    planned, done, back = (r.get("result") or {} for r in results)
+    tracks = (done.get("audio") or {}).get("tracks") or []
+    if len(tracks) != 1:
+        raise AuditError(f"Smart Cut Matroska frame-accurate smoke: the audio was not copied: {done}")
+    # The Matroska report nests the picture figures under `video` (the audio has its own report).
+    video = (done.get("report") or {}).get("video") or {}
+    result = check_frame_accurate(output, planned, {**done, "report": video}, back, codec="h264")
+    result.update(scope="SMART_CUT_MKV_TO_MKV_FRAME_ACCURATE_IN_PACKAGED_CLI", audio_tracks=len(tracks))
+    return result
 
 
 def mkv_companion(source: Path) -> Path | None:
@@ -260,10 +314,14 @@ def smart_cut_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) ->
     mkv = mkv_companion(source)
     if mkv is not None:
         result["matroska"] = smart_cut_mkv_smoke(cli, mkv, work / "mkv", env)
+    h264 = mkv_h264_companion(source)
+    if h264 is not None:
+        result["matroska_frame_accurate"] = smart_cut_mkv_frame_accurate_smoke(cli, h264, work / "mkv-fa", env)
     return result
 
 
-def check_frame_accurate(output: Path, planned: dict, done: dict, back: dict) -> dict:
+def check_frame_accurate(output: Path, planned: dict, done: dict, back: dict,
+                         codec: str = "mpeg2-video") -> dict:
     """The frame-accurate cut: boundaries re-encoded, whole GOPs copied, verified and readable."""
     ready = (planned.get("boundaryReencode") or {}).get("ready")
     summary = planned.get("summary") or {}
@@ -277,7 +335,7 @@ def check_frame_accurate(output: Path, planned: dict, done: dict, back: dict) ->
         raise AuditError(f"Smart Cut smoke: the frame-accurate cut was not verified: {done}")
     if not output.is_file() or output.stat().st_size != done.get("bytes"):
         raise AuditError("Smart Cut smoke: the frame-accurate output differs from the reported file")
-    if back.get("codec") != "mpeg2-video" or back.get("frames") != FRAME_ACCURATE_FRAMES:
+    if back.get("codec") != codec or back.get("frames") != FRAME_ACCURATE_FRAMES:
         raise AuditError(f"Smart Cut smoke: the frame-accurate output reads back wrong: {back}")
     return {"frames": FRAME_ACCURATE_FRAMES, "copied": report["copied"],
             "reencoded": report["reencoded"], "min_psnr": psnr}
@@ -693,6 +751,7 @@ def audit(dist: Path, version: str) -> dict:
         ffmpeg = fixture_ffmpeg()
         fixture = make_smart_cut_fixture(ffmpeg, root, env)
         make_smart_cut_mkv_fixture(ffmpeg, root, env)
+        make_smart_cut_mkv_h264_fixture(ffmpeg, root, env)
         qc_fixture = make_qc_fixture(ffmpeg, root, env)
         flatpak = stage_flatpak(dist / f"{basename}.flatpak", root, env)
         flatpak["payload"] = flatpak_payload(root, flatpak["ref"], version, env, fixture, qc_fixture)
