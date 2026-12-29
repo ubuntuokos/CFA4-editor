@@ -43,6 +43,7 @@ cfa4-mi = { workspace = true }
 cfa4-export = { workspace = true }
 cfa4-project = { workspace = true }
 cfa4-render = { workspace = true }
+cfa4-render-slices = { path = "../../crates/render-slices" }
 cfa4-scopes = { workspace = true }
 cfa4-audio-dsp = { workspace = true }
 cfa4-time = { workspace = true }
@@ -84,6 +85,8 @@ wgpu = { version = "30", default-features = false, features = ["wgsl", "vulkan",
 
 [dev-dependencies]
 tempfile = "3.27"
+cfa4-tasks = { workspace = true }
+cfa4-time = { workspace = true }
 cfa4-testkit = { workspace = true }
 cfa4-metrics = { workspace = true }
 cfa4-tts = { workspace = true }
