@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import base64
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from PySide6.QtCore import QMimeData, QPointF, QRectF, QSettings, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QDrag, QFont, QIcon, QImage, QPainter, QPaintEvent, QPen, QPixmap
@@ -48,8 +48,12 @@ from .. import theme
 from ..design import scale
 from ..hot_number import HotSpin
 from ..i18n import N_, fmt, tr
+from .ink_bar import InkBar
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
+
+if TYPE_CHECKING:
+    from .program_ink import InkTool
 
 TEMPLATE_MIME = "application/x-cfa4-template"
 LABEL_W = 130  # egui's label column
@@ -1557,11 +1561,22 @@ class EssentialGraphicsPanel(QWidget):
         row.addWidget(self.tabs)
         row.addStretch(1)
         lay.addLayout(row)
+        self.ink_bar: InkBar | None = None
         lay.addWidget(self.stack, 1)
         self._library_asked = False
         self._fonts_asked = False
         # the Program monitor's Type-tool selection in a layer: (clip, layer) → (start, end) or None
         self.text_selection: Callable[[Any, int], tuple[int, int] | None] = lambda _c, _l: None
+        self._show_tab()
+
+    def attach_ink(self, tool: InkTool) -> None:
+        """The Program monitor's drawing tool: its controls sit above the Edit tab."""
+        if self.ink_bar is not None:
+            return
+        self.ink_bar = InkBar(self, tool)
+        lay = self.layout()
+        if isinstance(lay, QVBoxLayout):
+            lay.insertWidget(lay.indexOf(self.stack), self.ink_bar)
         self._show_tab()
 
     def attach_settings(self, settings: QSettings) -> None:
@@ -1634,6 +1649,10 @@ class EssentialGraphicsPanel(QWidget):
         self.tabs.setCurrentIndex(1 if edit else 0)
         self.tabs.blockSignals(False)
         self.stack.setCurrentWidget(self.editor if edit else self.browser)
+        if self.ink_bar is not None:
+            self.ink_bar.setVisible(edit)
+            if not edit:
+                self.ink_bar.tool.stop()
         if not edit:
             self.refresh_library()
 

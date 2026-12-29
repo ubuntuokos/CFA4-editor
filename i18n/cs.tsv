@@ -7124,3 +7124,14 @@ export.summary	Low	nízká
 	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
 	Audio Input	Zvukový vstup
 	Audio Output	Zvukový výstup
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Kreslit
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Kreslete na monitoru Program perem nebo myší (Esc ukončí)
+	Remove last stroke	Odstranit poslední tah
+	Pressure changes:	Přítlak mění:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Platí jen pro kreslicí vrstvy CFA4, po systémové křivce přítlaku. Tlačítka pera jsou systémová nastavení.
+	Drawing	Kresba
+	Pressure curve	Křivka přítlaku
+	Width at no pressure	Šířka bez přítlaku
+	Add Drawing Stroke	Přidat tah kresby
+	Remove Drawing Stroke	Odstranit tah kresby

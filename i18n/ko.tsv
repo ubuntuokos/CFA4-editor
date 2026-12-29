@@ -7118,3 +7118,14 @@
 	The studio {name} could not be loaded: {error}	{name} 스튜디오를 불러올 수 없습니다: {error}
 	Audio Input	오디오 입력
 	Audio Output	오디오 출력
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	그리기
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	펜이나 마우스로 프로그램 모니터에 그립니다(Esc로 종료)
+	Remove last stroke	마지막 획 제거
+	Pressure changes:	필압이 바꾸는 항목:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	시스템의 필압 곡선 다음에 CFA4의 그리기 레이어에만 적용됩니다. 펜 버튼은 시스템 설정입니다.
+	Drawing	드로잉
+	Pressure curve	필압 곡선
+	Width at no pressure	필압이 없을 때 너비
+	Add Drawing Stroke	그리기 획 추가
+	Remove Drawing Stroke	그리기 획 제거

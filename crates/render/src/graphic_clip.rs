@@ -15,8 +15,10 @@ use crate::blend::Blend;
 use cfa4_geom::{Affine, Vec2};
 use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, Reveal, ShapeProps, TextProps, eval_layer};
 use cfa4_project::graphic_design::{GraphicMeta, PinNode, remap_time, resolve_pins, roll_offset};
+use cfa4_project::ink::{InkData, InkStroke, MAX_INK_LAYER_POINTS, MAX_INK_POINTS, MAX_INK_STROKES, MAX_INK_WIDTH};
 use cfa4_project::{EffectInstance, TrackItem};
 use cfa4_text::charfx::{self, CharAnim, GlyphFx, Order, Unit};
+use cfa4_text::pen;
 use cfa4_text::raster::{Xform, apply, fill_into, xform_scale};
 use cfa4_text::{Align, Caps, Layout, Mask, ParagraphStyle, StrokeKind, StyleRun, TextStyle, Warp, WarpFrame, layout_rich, mask, render, warp};
 use cfa4_time::Tick;
@@ -207,6 +209,7 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
             }
             None => [0.0; 4],
         },
+        LayerContent::Ink(ink) => ink_bounds(ink),
         LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
         // a group has no box of its own: a point at its anchor
         LayerContent::Group(_) | LayerContent::Camera(_) => [0.0; 4],
@@ -427,6 +430,9 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
         (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) => return None,
         _ => None,
     };
+    if let LayerContent::Ink(ink) = &spec.content {
+        return raster_ink(spec, ink, m, cw, ch);
+    }
     let s = xform_scale(m).max(1e-6);
     let ap = &spec.appearance;
     let text = match &spec.content {
@@ -437,7 +443,7 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
             }
             Some(l)
         }
-        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => None,
+        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Ink(_) | LayerContent::Group(_) | LayerContent::Camera(_) => None,
     };
     let frame = match (&spec.content, &text) {
         (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
@@ -610,6 +616,141 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
     for ((sm, c), (_, _, k)) in strokes.iter().zip(&ap.strokes).rev() {
         if !outer(*k) {
             over_mask(&mut px, sm, premul_linear(*c));
+        }
+    }
+    if let Some(rv) = &spec.reveal
+        && let Some(inv) = invert_xform(m)
+    {
+        apply_reveal(&mut px, w, rv, lb, &inv, (x0, y0));
+    }
+    let op = spec.transform.opacity;
+    if op < 1.0 {
+        px.iter_mut().for_each(|v| *v *= op);
+    }
+    Some(LayerRaster { x: x0, y: y0, img: Image { w, h, px } })
+}
+
+/// The strokes of `ink` that are drawn, within the layer's point budget.
+fn drawn_strokes(ink: &InkData) -> impl Iterator<Item = InkStroke> + '_ {
+    let mut budget = MAX_INK_LAYER_POINTS;
+    ink.strokes.iter().take(MAX_INK_STROKES).map_while(move |s| {
+        budget = budget.checked_sub(s.points.len().min(MAX_INK_POINTS))?;
+        Some(s.clone())
+    })
+}
+
+/// A drawing layer's box in layer pixels (the widest each stroke can reach).
+fn ink_bounds(ink: &InkData) -> [f32; 4] {
+    let mut b: Option<[f32; 4]> = None;
+    for s in ink.strokes.iter().take(MAX_INK_STROKES) {
+        let r = if s.width.is_finite() { s.width.clamp(0.0, MAX_INK_WIDTH) / 2.0 } else { 0.0 };
+        for p in s.points.iter().take(MAX_INK_POINTS).filter(|p| p.x.is_finite() && p.y.is_finite()) {
+            let q = [p.x - r, p.y - r, p.x + r, p.y + r];
+            b = Some(b.map_or(q, |a| union(a, q)));
+        }
+    }
+    b.unwrap_or([0.0; 4])
+}
+
+/// Points closer than this (device pixels) to the last drawn one add nothing visible.
+const INK_MIN_STEP: f32 = 0.25;
+/// Pressure opacity is drawn in this many steps.
+const INK_OPACITY_STEPS: u32 = 8;
+
+/// The samples of one stroke in layer pixels, `(x, y, radius, opacity part)`, thinned to about
+/// one per quarter device pixel; the stored points are not changed.
+fn ink_samples(st: &InkStroke, scale: f32) -> Vec<(f32, f32, f32, f32)> {
+    let step = INK_MIN_STEP / scale.max(1e-6);
+    let mut out: Vec<(f32, f32, f32, f32)> = Vec::new();
+    for (i, p) in st.points.iter().enumerate() {
+        let last = i + 1 == st.points.len();
+        if !last && out.last().is_some_and(|q| (p.x - q.0).hypot(p.y - q.1) < step) {
+            continue;
+        }
+        let pr = p.p.unwrap_or(1.0);
+        let part = if st.pressure_width { st.min_width + (1.0 - st.min_width) * pr } else { 1.0 };
+        let a = if st.pressure_opacity { pr } else { 1.0 };
+        // a hair-thin floor, so a line at no pressure does not vanish
+        out.push((p.x, p.y, (st.width * part / 2.0).max(0.05), a));
+    }
+    out
+}
+
+/// The coverage of one stroke in the `w`×`h` window whose origin is `(x0, y0)` device pixels.
+/// With pressure opacity each step of opacity is filled on its own and the strongest one wins,
+/// so the joins of a stroke do not add up.
+fn ink_coverage(st: &InkStroke, m: &Xform, scale: f32, w: usize, h: usize, x0: i32, y0: i32) -> Mask {
+    let samples = ink_samples(st, scale);
+    let mut cover = Mask::new(w, h);
+    let steps = if st.pressure_opacity { INK_OPACITY_STEPS } else { 1 };
+    for k in 1..=steps {
+        let level = k as f32 / steps as f32;
+        let lo = (k - 1) as f32 / steps as f32;
+        // runs of samples at least this opaque (a segment counts by its stronger end)
+        let mut run: Vec<(f32, f32, f32)> = Vec::new();
+        let mut path = cfa4_text::Path::new();
+        for (i, q) in samples.iter().enumerate() {
+            let strong = |j: usize| samples.get(j).is_some_and(|s| s.3 > lo);
+            if strong(i) || (i > 0 && strong(i - 1)) || strong(i + 1) {
+                run.push((q.0, q.1, q.2));
+            } else if !run.is_empty() {
+                path.contours.extend(pen::stroke_variable(&run).contours);
+                run.clear();
+            }
+        }
+        path.contours.extend(pen::stroke_variable(&run).contours);
+        if path.contours.is_empty() {
+            continue;
+        }
+        let mut band = Mask::new(w, h);
+        fill_into(&path.transformed(m), &mut band, -x0 as f32, -y0 as f32);
+        band.a.iter_mut().for_each(|v| *v *= level);
+        cover.max_with(&band);
+    }
+    cover
+}
+
+/// A drawing layer: every stroke in its own colour, over the ones before it. Preview and export
+/// both come through here, so they cannot differ.
+fn raster_ink(spec: &LayerSpec, ink: &InkData, m: &Xform, cw: usize, ch: usize) -> Option<LayerRaster> {
+    if ink.strokes.is_empty() {
+        return None;
+    }
+    let lb = ink_bounds(ink);
+    let bb = bbox_of(m, lb, 2.0);
+    let (x0, y0) = (bb[0].floor().max(-2.0) as i32, bb[1].floor().max(-2.0) as i32);
+    let (x1, y1) = (bb[2].ceil().min(cw as f32 + 2.0) as i32, bb[3].ceil().min(ch as f32 + 2.0) as i32);
+    if x1 <= x0 || y1 <= y0 || x1 <= 0 || y1 <= 0 || x0 >= cw as i32 || y0 >= ch as i32 {
+        return None;
+    }
+    let (w, h) = ((x1 - x0) as usize, (y1 - y0) as usize);
+    if w.saturating_mul(h) > 64 << 20 {
+        return None;
+    }
+    let scale = xform_scale(m).max(1e-6);
+    let mut px = vec![0.0f32; w * h * 4];
+    for st in drawn_strokes(ink).filter_map(InkStroke::sanitized) {
+        // only the stroke's own window is rasterised
+        let one = InkData { strokes: vec![st], ..InkData::default() };
+        let b = bbox_of(m, ink_bounds(&one), 2.0);
+        let (sx0, sy0) = (b[0].floor().max(x0 as f32) as i32, b[1].floor().max(y0 as f32) as i32);
+        let (sx1, sy1) = (b[2].ceil().min(x1 as f32) as i32, b[3].ceil().min(y1 as f32) as i32);
+        let Some(st) = one.strokes.first().filter(|_| sx1 > sx0 && sy1 > sy0) else { continue };
+        let (sw, sh) = ((sx1 - sx0) as usize, (sy1 - sy0) as usize);
+        let cover = ink_coverage(st, m, scale, sw, sh, sx0, sy0);
+        let mut c = st.color;
+        c[3] *= st.opacity;
+        let c = premul_linear(c);
+        let (ox, oy) = ((sx0 - x0) as usize, (sy0 - y0) as usize);
+        for (row, mrow) in px.chunks_exact_mut(w * 4).skip(oy).zip(cover.a.chunks_exact(sw)) {
+            for (p, &a) in row.as_chunks_mut::<4>().0.iter_mut().skip(ox).zip(mrow) {
+                if a > 0.0 {
+                    let k = 1.0 - c[3] * a;
+                    for i in 0..4 {
+                        p[i] = c[i] * a + p[i] * k;
+                    }
+                }
+            }
         }
     }
     if let Some(rv) = &spec.reveal
@@ -1156,6 +1297,62 @@ pub fn render_graphic_tight_with(
     let mut img = Image::new((x1 - x0) as usize, (y1 - y0) as usize);
     compose_rasters(&mut img, &rasters, -x0, -y0);
     Some((img, x0, y0))
+}
+
+#[cfg(test)]
+mod ink_tests {
+    use super::*;
+    use cfa4_project::graphic::new_ink_layer;
+    use cfa4_project::ink::{InkBrush, InkPoint};
+
+    fn raster(strokes: Vec<InkStroke>) -> Option<LayerRaster> {
+        let mut e = new_ink_layer(Vec2::new(50.0, 50.0));
+        e.layer.get_or_insert_with(Default::default).ink = Some(Arc::new(InkData { strokes, ..Default::default() }));
+        let spec = eval_layer(&e, Tick::ZERO, (100, 100))?;
+        raster_layer(&spec, &xform(&layer_matrix(&spec)), 100, 100)
+    }
+
+    fn stroke(width: f32, points: &[(f32, f32, Option<f32>)]) -> InkStroke {
+        InkStroke {
+            id: 1,
+            brush: InkBrush::Round,
+            color: [1.0; 4],
+            width,
+            opacity: 1.0,
+            pressure_width: true,
+            pressure_opacity: false,
+            min_width: 0.0,
+            start: Tick::ZERO,
+            points: points.iter().map(|&(x, y, p)| InkPoint { x, y, p }).collect(),
+        }
+    }
+
+    fn alpha(r: &LayerRaster, x: i32, y: i32) -> f32 {
+        let (u, v) = (x - r.x, y - r.y);
+        if u < 0 || v < 0 || u >= r.img.w as i32 || v >= r.img.h as i32 { 0.0 } else { r.img.px[(v as usize * r.img.w + u as usize) * 4 + 3] }
+    }
+
+    #[test]
+    fn pressure_narrows_the_line() {
+        let r = raster(vec![stroke(20.0, &[(-30.0, 0.0, Some(0.2)), (30.0, 0.0, Some(1.0))])]).unwrap();
+        assert!(alpha(&r, 75, 57) > 0.9, "wide at full pressure");
+        assert!(alpha(&r, 25, 57) < 0.1, "narrow at low pressure");
+    }
+
+    #[test]
+    fn pressure_fades_the_line_without_darker_joins() {
+        let mut s = stroke(10.0, &[(-30.0, 0.0, Some(0.25)), (0.0, 0.0, Some(0.25)), (30.0, 0.0, Some(0.25))]);
+        (s.pressure_width, s.pressure_opacity) = (false, true);
+        let r = raster(vec![s]).unwrap();
+        assert!((alpha(&r, 50, 50) - 0.25).abs() < 0.02 && (alpha(&r, 35, 50) - 0.25).abs() < 0.02);
+    }
+
+    #[test]
+    fn hostile_strokes_do_not_panic() {
+        let bad = [(f32::NAN, 0.0, None), (f32::INFINITY, 1.0, Some(f32::NAN)), (1e30, -1e30, Some(9.0)), (0.0, 0.0, Some(-1.0))];
+        let _ = raster(vec![stroke(f32::NAN, &bad), stroke(f32::INFINITY, &bad), stroke(-1.0, &[]), stroke(1e30, &[(0.0, 0.0, None)])]);
+        assert!(raster(Vec::new()).is_none());
+    }
 }
 
 #[cfg(test)]

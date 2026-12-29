@@ -7125,3 +7125,14 @@ export.summary	Low	düşük
 	The studio {name} could not be loaded: {error}	{name} stüdyosu yüklenemedi: {error}
 	Audio Input	Ses girişi
 	Audio Output	Ses çıkışı
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Çiz
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Program monitörüne kalem veya fareyle çizin (Esc bitirir)
+	Remove last stroke	Son çizgiyi kaldır
+	Pressure changes:	Basınç şunu değiştirir:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Yalnızca CFA4 çizim katmanlarına, sistemin basınç eğrisinden sonra uygulanır. Kalem düğmeleri sistem ayarıdır.
+	Drawing	Çizim
+	Pressure curve	Basınç eğrisi
+	Width at no pressure	Basınçsız genişlik
+	Add Drawing Stroke	Çizim çizgisi ekle
+	Remove Drawing Stroke	Çizim çizgisini kaldır

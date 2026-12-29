@@ -1059,6 +1059,30 @@ impl CameraPrefs {
     }
 }
 
+/// Hardware & Devices ▸ Drawing Tablets (CFA4-DIGITAL-DRAWING-001 D4, plan 5.3): how CFA4's
+/// own drawing reads a pen. The system's pressure curve applies first; this one is on top of it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct TabletPrefs {
+    /// The exponent of the brush's pressure curve; 1 = as the pen reports it.
+    pub pressure_curve: f64,
+    /// The line width at no pressure, in percent of the full width.
+    pub min_width: u32,
+}
+
+impl Default for TabletPrefs {
+    fn default() -> Self {
+        Self { pressure_curve: 1.0, min_width: 20 }
+    }
+}
+
+impl TabletPrefs {
+    pub(crate) fn clamp(&mut self) {
+        self.pressure_curve = if self.pressure_curve.is_finite() { self.pressure_curve.clamp(0.25, 4.0) } else { 1.0 };
+        self.min_width = self.min_width.min(100);
+    }
+}
+
 /// Settings ▸ Timeline.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -1602,6 +1626,16 @@ static CATEGORIES: &[Category] = &[
         group: "hardware",
         title: "Cameras & Card Readers",
         rows: &[Row::Custom("cameraDevices"), f("cameras.onCardInserted", "When a camera card is inserted", Kind::Choice(CARD_INSERTED), true)],
+    },
+    Category {
+        id: "tablets",
+        group: "hardware",
+        title: "Drawing Tablets",
+        rows: &[
+            Row::Custom("tabletDevices"),
+            f("tablets.pressureCurve", "Pressure curve", float(0.25, 4.0, 2, ""), true),
+            f("tablets.minWidth", "Width at no pressure", int(0.0, 100.0, "%"), true),
+        ],
     },
     Category {
         id: "audioHardware",

@@ -50,10 +50,10 @@ from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
 # the pages without a prefs.schema category of their own (Displays, Storage Devices and Cameras have one
-# since CFA4-SETTINGS-HW-009; against an older engine their page carries "qtOnly" instead)
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, TABLETS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, VERSIONS_PAGE})
+# since CFA4-SETTINGS-HW-009, Drawing Tablets since CFA4-DIGITAL-DRAWING-001 D4; against an older engine their page carries "qtOnly" instead)
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, VERSIONS_PAGE})
 # the schema's custom rows of the device pages: the device list, drawn by the Qt page of that name
-DEVICE_ROWS = {"displayDevices": DISPLAYS_PAGE, "storageDevices": STORAGE_PAGE, "cameraDevices": CAMERAS_PAGE}
+DEVICE_ROWS = {"displayDevices": DISPLAYS_PAGE, "storageDevices": STORAGE_PAGE, "cameraDevices": CAMERAS_PAGE, "tabletDevices": TABLETS_PAGE}
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")
@@ -149,7 +149,7 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
 
             members[0:0] = [_overview_page(), _accelerators_page(), schema_or_qt(DISPLAYS_PAGE, DISPLAYS_TITLE),
                             schema_or_qt(STORAGE_PAGE, STORAGE_TITLE), schema_or_qt(CAMERAS_PAGE, CAMERAS_TITLE),
-                            _device_page(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE),
+                            schema_or_qt(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE),
                             _device_page(SURFACES_PAGE, SURFACES_TITLE)]
             members.append(_system_page())
         if g["id"] == "ai":

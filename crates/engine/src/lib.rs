@@ -68,6 +68,9 @@ pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
+mod graphic_ink;
+#[cfg(test)]
+mod graphic_ink_tests;
 mod graphic_merge;
 mod hfr_timecode;
 mod mxf_labels;

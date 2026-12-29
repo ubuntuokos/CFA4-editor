@@ -1,0 +1,12 @@
+# Required interface strings of CFA4-DIGITAL-DRAWING-001 D4 (drawing layers).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Draw
+Draw on the Program monitor with a pen or the mouse (Esc stops)
+Remove last stroke
+Pressure changes:
+These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.
+Drawing
+Pressure curve
+Width at no pressure
+Add Drawing Stroke
+Remove Drawing Stroke

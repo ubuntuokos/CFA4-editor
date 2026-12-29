@@ -7127,3 +7127,14 @@ export.summary	Low	žema
 	The studio {name} could not be loaded: {error}	Nepavyko įkelti studijos {name}: {error}
 	Audio Input	Garso įvestis
 	Audio Output	Garso išvestis
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Piešti
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Pieškite Program monitoriuje rašikliu arba pele (Esc sustabdo)
+	Remove last stroke	Pašalinti paskutinį potėpį
+	Pressure changes:	Spaudimas keičia:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Taikoma tik CFA4 piešimo sluoksniams, po sistemos spaudimo kreivės. Rašiklio mygtukai yra sistemos nuostatos.
+	Drawing	Piešinys
+	Pressure curve	Spaudimo kreivė
+	Width at no pressure	Plotis be spaudimo
+	Add Drawing Stroke	Pridėti piešinio potėpį
+	Remove Drawing Stroke	Pašalinti piešinio potėpį

@@ -7126,3 +7126,14 @@ export.summary	Low	låg
 	The studio {name} could not be loaded: {error}	Studion {name} kunde inte läsas in: {error}
 	Audio Input	Ljudingång
 	Audio Output	Ljudutgång
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Rita
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Rita på Program-monitorn med en penna eller musen (Esc avslutar)
+	Remove last stroke	Ta bort sista penndraget
+	Pressure changes:	Trycket ändrar:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Gäller bara CFA4:s ritlager, efter systemets tryckkurva. Pennans knappar är systeminställningar.
+	Drawing	Teckning
+	Pressure curve	Tryckkurva
+	Width at no pressure	Bredd utan tryck
+	Add Drawing Stroke	Lägg till ritdrag
+	Remove Drawing Stroke	Ta bort ritdrag

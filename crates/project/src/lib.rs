@@ -20,6 +20,7 @@ pub mod find;
 pub mod graphic;
 pub mod graphic_design;
 pub mod gtemplate;
+pub mod ink;
 pub mod keyframe;
 pub mod legacy;
 pub mod mask;

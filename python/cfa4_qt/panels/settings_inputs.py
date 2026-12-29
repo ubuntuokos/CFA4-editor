@@ -174,6 +174,8 @@ class TabletPages(QObject):
         self.tablets: list[Tablet] | None = None
         self.log: list[str] = []
         self.selected = ""
+        # the schema's fields for the Settings tab (CFA4-DIGITAL-DRAWING-001 D4), set by the dialog
+        self.field: Callable[[QWidget, str], QWidget | None] | None = None
 
     def load(self, page: str, refresh: bool = False) -> None:
         if page != TABLETS_PAGE or (self.tablets is not None and not refresh):
@@ -254,7 +256,15 @@ class TabletPages(QObject):
             col.addWidget(rows_widget(box, [(tr(title), tr("Yes") if c in have else tr("No")) for c, title in CAPABILITY_TITLES],
                                       "settings.tablets.capabilities"))
             return box
-        return label(parent, tr("The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here."), dim=True)
+        box = QWidget(parent)
+        col = QVBoxLayout(box)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.addWidget(label(box, tr("These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings."), dim=True))
+        for field_key in ("tablets.pressureCurve", "tablets.minWidth"):
+            row = self.field(box, field_key) if self.field is not None else None
+            if row is not None:
+                col.addWidget(row)
+        return box
 
 
     def _diagnostics(self, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:

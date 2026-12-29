@@ -7127,3 +7127,14 @@ export.summary	Low	ниско
 	The studio {name} could not be loaded: {error}	Студиото {name} не можа да бъде заредено: {error}
 	Audio Input	Аудиовход
 	Audio Output	Аудиоизход
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Рисуване
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Рисувайте на монитора Program с писалка или мишка (Esc спира)
+	Remove last stroke	Премахни последния щрих
+	Pressure changes:	Натискът променя:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Важат само за слоевете за рисуване на CFA4, след системната крива на натиска. Бутоните на писалката са системни настройки.
+	Drawing	Рисунка
+	Pressure curve	Крива на натиска
+	Width at no pressure	Ширина без натиск
+	Add Drawing Stroke	Добавяне на щрих в рисунката
+	Remove Drawing Stroke	Премахване на щрих от рисунката

@@ -7126,3 +7126,14 @@ export.summary	Low	niska
 	The studio {name} could not be loaded: {error}	Studio {name} nije moguće učitati: {error}
 	Audio Input	Audioulaz
 	Audio Output	Audioizlaz
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Crtaj
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Crtajte na monitoru Program olovkom ili mišem (Esc zaustavlja)
+	Remove last stroke	Ukloni zadnji potez
+	Pressure changes:	Pritisak mijenja:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Vrijede samo za slojeve za crtanje u CFA4, nakon sustavske krivulje pritiska. Gumbi olovke su postavke sustava.
+	Drawing	Crtež
+	Pressure curve	Krivulja pritiska
+	Width at no pressure	Širina bez pritiska
+	Add Drawing Stroke	Dodaj potez crteža
+	Remove Drawing Stroke	Ukloni potez crteža

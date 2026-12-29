@@ -161,6 +161,24 @@ shadow). Automation ids: `graphics.layers.<n>`, `graphics.prop.<parameter id>`,
 `graphics.textProperties` (the wrench) and in its dialog `graphics.textProperties.type`,
 `.type.point`, `.type.paragraph`, `.ligatures`, `.ok`, `.cancel`.
 
+## Drawing layers
+
+A **drawing layer** (`graphic_ink`, layer kind `drawing`) holds pen or mouse strokes (CFA4-DIGITAL-DRAWING-001
+D4–D5). Each stroke keeps its points (canvas position and, from a pen, pressure), colour, width, opacity, and
+what the pressure changes (width, opacity). It saves with the project, one stroke is one undo step, and preview
+and export use the same renderer. Essential Graphics ▸ Edit ▸ **Draw** arms the tool on the Program monitor
+(Esc stops); the selected graphic clip under the playhead takes the strokes, otherwise a new graphic clip is
+made. Settings ▸ Drawing Tablets sets CFA4's own pressure curve and the width at no pressure, applied after the
+system's curve.
+
+| Command | Params |
+|---|---|
+| `graphics.ink.addStroke` | `points` (`[[x, y, pressure?]]` in frame pixels, pressure 0..1), `clip`, `layer` or `uid`, `color`, `width` (px, 0.5..2000, default 8), `opacity` (0..1), `pressureWidth` (true), `pressureOpacity` (false), `minWidth` (0..1, default 0.2), `seconds` (length of a new clip) |
+| `graphics.ink.removeStroke` | `clip`, `layer` or `uid`, `id` (default: the last stroke) |
+
+Limits: 20 000 points per stroke, 5 000 strokes and 1 000 000 points per layer. Not yet: eraser, other brush
+shapes, tilt.
+
 ## Per-character styles
 
 Select characters with the Type tool and change font, style, size, colour, faux bold / italic,

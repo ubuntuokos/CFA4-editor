@@ -7133,3 +7133,14 @@
 	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}
 	Audio Input	オーディオ入力
 	Audio Output	オーディオ出力
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	描画
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	ペンまたはマウスでプログラムモニターに描画します（Esc で終了）
+	Remove last stroke	最後のストロークを削除
+	Pressure changes:	筆圧で変化:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	システムの筆圧カーブの後に、CFA4 の描画レイヤーにのみ適用されます。ペンのボタンはシステム設定です。
+	Drawing	ドローイング
+	Pressure curve	筆圧カーブ
+	Width at no pressure	筆圧ゼロでの太さ
+	Add Drawing Stroke	描画ストロークを追加
+	Remove Drawing Stroke	描画ストロークを削除

@@ -93,6 +93,7 @@ fn categories_follow_premiere_order() {
             "displays",
             "storage",
             "cameras",
+            "tablets",
             "audioHardware",
             "autoSave",
             "color",

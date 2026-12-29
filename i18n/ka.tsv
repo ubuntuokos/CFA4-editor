@@ -7127,3 +7127,14 @@ export.summary	Low	დაბალი
 	The studio {name} could not be loaded: {error}	სტუდია {name} ვერ ჩაიტვირთა: {error}
 	Audio Input	აუდიო შეყვანა
 	Audio Output	აუდიო გამოტანა
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	ხატვა
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	დახატეთ Program მონიტორზე კალმით ან თაგვით (Esc აჩერებს)
+	Remove last stroke	ბოლო მონასმის წაშლა
+	Pressure changes:	წნევა ცვლის:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	მოქმედებს მხოლოდ CFA4-ის სახატავ ფენებზე, სისტემის წნევის მრუდის შემდეგ. კალმის ღილაკები სისტემის პარამეტრებია.
+	Drawing	ნახატი
+	Pressure curve	წნევის მრუდი
+	Width at no pressure	სიგანე წნევის გარეშე
+	Add Drawing Stroke	ნახატის მონასმის დამატება
+	Remove Drawing Stroke	ნახატის მონასმის წაშლა

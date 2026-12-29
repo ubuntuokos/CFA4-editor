@@ -160,7 +160,7 @@ pub(crate) fn graphic_source(p: &mut cfa4_project::Project, w: u32, h: u32, rate
 
 /// Place a new graphic clip holding `layer` at the playhead: on the first video track above the
 /// topmost clip at the playhead that is free for the duration (a track is added if needed).
-fn new_graphic_clip(s: &mut Session, cmd: &str, layer: cfa4_project::EffectInstance, name: &str, p: &Value) -> Result<ClipId> {
+pub(crate) fn new_graphic_clip(s: &mut Session, cmd: &str, layer: cfa4_project::EffectInstance, name: &str, p: &Value) -> Result<ClipId> {
     let mut layer = layer;
     layer.layer.get_or_insert_with(Default::default).uid = 1;
     let seconds = f64_p(p, "seconds").unwrap_or(5.0).max(0.01);
@@ -541,6 +541,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 LayerContent::Text(t) => ("text", Some(t.text.clone())),
                 LayerContent::Shape(sh) => (SHAPE_OPTS.get(sh.shape as usize).copied().unwrap_or("Shape"), None),
                 LayerContent::Media(_) => ("media", None),
+                LayerContent::Ink(_) => ("drawing", None),
                 LayerContent::Group(_) => ("group", None),
                 LayerContent::Camera(_) => ("camera", None),
             };
@@ -550,7 +551,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                     (Some("paragraph"), Some([t.box_width, t.box_height]), Some(text_layout(t).overflow))
                 }
                 LayerContent::Text(_) => (Some("point"), None, None),
-                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => (None, None, None),
+                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Ink(_) | LayerContent::Group(_) | LayerContent::Camera(_) => (None, None, None),
             };
             Some(json!({
                 "layer": i,

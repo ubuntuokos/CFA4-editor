@@ -7124,3 +7124,14 @@ export.summary	Low	thấp
 	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
 	Audio Input	Đầu vào âm thanh
 	Audio Output	Đầu ra âm thanh
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Vẽ
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Vẽ trên màn hình Program bằng bút hoặc chuột (Esc để dừng)
+	Remove last stroke	Xóa nét cuối
+	Pressure changes:	Lực nhấn thay đổi:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Chỉ áp dụng cho các lớp vẽ của CFA4, sau đường cong lực nhấn của hệ thống. Các nút trên bút là cài đặt hệ thống.
+	Drawing	Bản vẽ
+	Pressure curve	Đường cong lực nhấn
+	Width at no pressure	Độ rộng khi không nhấn
+	Add Drawing Stroke	Thêm nét vẽ
+	Remove Drawing Stroke	Xóa nét vẽ

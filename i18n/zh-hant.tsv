@@ -7123,3 +7123,14 @@ export.summary	Low	低
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
 	Audio Input	音訊輸入
 	Audio Output	音訊輸出
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	繪製
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	用數位筆或滑鼠在節目監視器上繪製（按 Esc 結束）
+	Remove last stroke	移除最後一筆
+	Pressure changes:	壓力影響：
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	僅在系統壓力曲線之後套用到 CFA4 的繪圖圖層。筆上的按鈕屬於系統設定。
+	Drawing	繪圖
+	Pressure curve	壓力曲線
+	Width at no pressure	無壓力時的寬度
+	Add Drawing Stroke	新增繪圖筆畫
+	Remove Drawing Stroke	移除繪圖筆畫

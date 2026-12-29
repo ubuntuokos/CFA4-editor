@@ -7134,3 +7134,14 @@
 	The studio {name} could not be loaded: {error}	Não foi possível carregar o estúdio {name}: {error}
 	Audio Input	Entrada de áudio
 	Audio Output	Saída de áudio
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Desenhar
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Desenhe no monitor do programa com uma caneta ou o mouse (Esc encerra)
+	Remove last stroke	Remover o último traço
+	Pressure changes:	A pressão altera:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Valem apenas para as camadas de desenho do CFA4, depois da curva de pressão do sistema. Os botões da caneta são configurações do sistema.
+	Drawing	Desenho
+	Pressure curve	Curva de pressão
+	Width at no pressure	Largura sem pressão
+	Add Drawing Stroke	Adicionar traço de desenho
+	Remove Drawing Stroke	Remover traço de desenho

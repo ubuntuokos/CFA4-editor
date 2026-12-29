@@ -237,6 +237,9 @@ fn graphics(s: &Session) -> Value {
                         "cornerRadius": num(f64::from(md.corner_radius)),
                     });
                 }
+                LayerContent::Ink(ink) => {
+                    v["ink"] = json!({"strokes": ink.strokes.len()});
+                }
                 LayerContent::Group(_) => {
                     v["group"] = json!(true);
                 }

@@ -314,6 +314,10 @@ graph LR
 | `cfa4-engine/graphic_frames.rs` | `cfa4-qc` | `picture` |
 | `cfa4-engine/graphic_frames.rs` | `cfa4-render` | `RenderOptions`, `graphic_clip`, `output_size`, `render_sequence` |
 | `cfa4-engine/graphic_frames.rs` | `cfa4-time` | `FrameRate`, `format_timecode_frames` |
+| `cfa4-engine/graphic_ink.rs` | `cfa4-geom` | `Affine`, `Vec2` |
+| `cfa4-engine/graphic_ink.rs` | `cfa4-project` | `ClipId`, `graphic`, `ink` |
+| `cfa4-engine/graphic_ink.rs` | `cfa4-render` | `graphic_clip` |
+| `cfa4-engine/graphic_ink.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/graphic_merge.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/graphic_merge.rs` | `cfa4-project` | `ClipId`, `ItemId`, `graphic`, `graphic_design`, `gtemplate`, `resolve_auto_points` |
 | `cfa4-engine/graphic_merge.rs` | `cfa4-time` | `Tick` |
@@ -811,6 +815,7 @@ graph LR
 | `cfa4-project/graphic_design.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-project/gtemplate.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/gtemplate.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
+| `cfa4-project/ink.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/keyframe.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/keyframe.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/lib.rs` | `cfa4-color` | `ColorPipeline`, `ColorSpace` |
@@ -881,7 +886,7 @@ graph LR
 | `cfa4-render/graph.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-color` | `srgb_to_linear` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-geom` | `Affine` |
-| `cfa4-render/graphic_clip.rs` | `cfa4-project` | `EffectInstance`, `ItemId`, `ItemKind`, `Label`, `ParamValue`, `Project`, `RollMode`, `TrackKind`, `effect`, `graphic`, `graphic_design` |
+| `cfa4-render/graphic_clip.rs` | `cfa4-project` | `EffectInstance`, `ItemId`, `ItemKind`, `Label`, `ParamValue`, `Project`, `RollMode`, `TrackKind`, `effect`, `graphic`, `graphic_design`, `ink` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-time` | `FrameRate`, `Tick`, `TimeRange` |
 | `cfa4-render/graphics.rs` | `cfa4-color` | `srgb_to_linear` |
 | `cfa4-render/graphics.rs` | `cfa4-geom` | `Vec2` |
@@ -1119,7 +1124,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 972 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 977 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

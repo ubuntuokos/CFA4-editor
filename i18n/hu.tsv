@@ -7391,3 +7391,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
 	Audio Input	Hangbemenet
 	Audio Output	Hangkimenet
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Rajzolás
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Rajzolj a Program monitoron tollal vagy egérrel (Esc: befejezés)
+	Remove last stroke	Utolsó vonás eltávolítása
+	Pressure changes:	A nyomás változtatja:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Csak a CFA4 rajzrétegeire vonatkoznak, a rendszer nyomásgörbéje után. A toll gombjai rendszerbeállítások.
+	Drawing	Rajz
+	Pressure curve	Nyomásgörbe
+	Width at no pressure	Vastagság nyomás nélkül
+	Add Drawing Stroke	Rajzvonás hozzáadása
+	Remove Drawing Stroke	Rajzvonás eltávolítása

@@ -701,6 +701,7 @@ class MainWindow(QMainWindow):
         self.essential_graphics.run.connect(self.run_preset)
         # a Type-tool selection on the Program monitor: Essential Graphics styles those characters
         self.essential_graphics.text_selection = self.monitor.overlay.graphics.selection_range
+        self.essential_graphics.attach_ink(self.monitor.overlay.ink)
         self.monitor.overlay.text_selection_changed.connect(self.essential_graphics.editor.selection_changed)
         self.tts.status.connect(lambda text: self.statusBar().showMessage(text, 6000))
         self.tts.changed.connect(self.schedule_refresh)

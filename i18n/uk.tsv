@@ -7107,3 +7107,14 @@
 	The studio {name} could not be loaded: {error}	Не вдалося завантажити студію {name}: {error}
 	Audio Input	Аудіовхід
 	Audio Output	Аудіовихід
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Малювати
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Малюйте на моніторі Program пером або мишею (Esc — завершити)
+	Remove last stroke	Вилучити останній штрих
+	Pressure changes:	Натиск змінює:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Діють лише на шари малювання CFA4, після системної кривої натиску. Кнопки пера налаштовуються в системі.
+	Drawing	Малюнок
+	Pressure curve	Крива натиску
+	Width at no pressure	Ширина без натиску
+	Add Drawing Stroke	Додати штрих малюнка
+	Remove Drawing Stroke	Вилучити штрих малюнка

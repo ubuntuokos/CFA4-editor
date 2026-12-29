@@ -7126,3 +7126,14 @@ export.summary	Low	төмен
 	The studio {name} could not be loaded: {error}	{name} студиясын жүктеу мүмкін болмады: {error}
 	Audio Input	Аудио кіріс
 	Audio Output	Аудио шығыс
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Сурет салу
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Program мониторында қаламмен немесе тінтуірмен сурет салыңыз (Esc тоқтатады)
+	Remove last stroke	Соңғы сызықты жою
+	Pressure changes:	Қысым өзгертеді:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Жүйенің қысым қисығынан кейін тек CFA4 сурет қабаттарына қолданылады. Қалам түймелері жүйе параметрлері болып табылады.
+	Drawing	Сурет
+	Pressure curve	Қысым қисығы
+	Width at no pressure	Қысымсыз ені
+	Add Drawing Stroke	Сурет сызығын қосу
+	Remove Drawing Stroke	Сурет сызығын жою

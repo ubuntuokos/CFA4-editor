@@ -87,6 +87,32 @@ pub fn stroke_polyline(points: &[(f32, f32)], width: f32) -> Path {
     path
 }
 
+/// An open stroke whose half width follows the points: each sample is `(x, y, radius)`, with a
+/// disc at every sample and the two common tangents' quad between neighbours (the same round
+/// caps and joins as [`stroke_polyline`]). Non-finite samples and non-positive radii are
+/// dropped; at most [`MAX_POINTS`] samples are drawn.
+pub fn stroke_variable(samples: &[(f32, f32, f32)]) -> Path {
+    let mut path = Path::new();
+    let pts: Vec<(f32, f32, f32)> = samples.iter().copied().filter(|&(x, y, r)| finite((x, y)) && r.is_finite() && r > 0.0).take(MAX_POINTS).collect();
+    for &(x, y, r) in &pts {
+        push_oriented(&mut path, disc((x, y), r));
+    }
+    for w in pts.windows(2) {
+        let (a, b) = (w[0], w[1]);
+        let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+        let l = dx.hypot(dy);
+        if l <= f32::EPSILON {
+            continue;
+        }
+        let (nx, ny) = (-dy / l, dx / l);
+        push_oriented(
+            &mut path,
+            vec![(a.0 + nx * a.2, a.1 + ny * a.2), (b.0 + nx * b.2, b.1 + ny * b.2), (b.0 - nx * b.2, b.1 - ny * b.2), (a.0 - nx * a.2, a.1 - ny * a.2)],
+        );
+    }
+    path
+}
+
 /// Insert points so that no segment is longer than `max_step` (so the wobble can follow the
 /// line). Returns at most [`MAX_POINTS`] points; a non-positive `max_step` returns the cleaned
 /// polyline unchanged.

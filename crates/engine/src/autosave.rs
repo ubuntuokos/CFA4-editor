@@ -192,6 +192,8 @@ pub struct Preferences {
     pub storage: settings::StoragePrefs,
     /// Hardware & Devices ▸ Cameras & Card Readers (Qt editor; CFA4-SETTINGS-HW-005).
     pub cameras: settings::CameraPrefs,
+    /// Hardware & Devices ▸ Drawing Tablets (Qt editor; CFA4-DIGITAL-DRAWING-001 D4).
+    pub tablets: settings::TabletPrefs,
     pub playback: PlaybackPrefs,
     pub plugins: settings::PluginPrefs,
     pub project_defaults: settings::ProjectDefaultsPrefs,
@@ -239,6 +241,7 @@ impl Default for Preferences {
             displays: Default::default(),
             storage: Default::default(),
             cameras: Default::default(),
+            tablets: Default::default(),
             playback: Default::default(),
             plugins: Default::default(),
             project_defaults: Default::default(),
@@ -453,6 +456,7 @@ impl Preferences {
         self.displays.clamp();
         self.storage.clamp();
         self.cameras.clamp();
+        self.tablets.clamp();
         self.labels.sanitize_labels();
         self.external.clamp();
         self.appearance.sync_color_theme();

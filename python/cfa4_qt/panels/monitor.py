@@ -544,7 +544,7 @@ class _FrameViewBase(_ViewBase):
         super().mouseDoubleClickEvent(e)
 
     def tabletEvent(self, e: QTabletEvent) -> None:
-        if self.overlay is not None and not self.hand and self.overlay.brush.tablet(e):
+        if self.overlay is not None and not self.hand and (self.overlay.brush.tablet(e) or self.overlay.ink.tablet(e)):
             e.accept()
             return
         super().tabletEvent(e)

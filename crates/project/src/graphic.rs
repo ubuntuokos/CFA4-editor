@@ -30,6 +30,9 @@ pub const GROUP_LAYER: &str = "graphic_group";
 /// It draws nothing itself; the first visible one is used.
 pub const CAMERA_LAYER: &str = "graphic_camera";
 
+/// Strokes drawn with a pen or the mouse (CFA4-DIGITAL-DRAWING-001 D4).
+pub const INK_LAYER: &str = "graphic_ink";
+
 pub const ALIGN_OPTS: &[&str] = &["Left", "Center", "Right", "Justify"];
 pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
 pub const STROKE_OPTS: &[&str] = &["Outer", "Center", "Inner"];
@@ -44,7 +47,7 @@ pub const REVEAL_OPTS: &[&str] = &["None", "Left to Right", "Right to Left", "To
 
 /// Whether an effect instance is a graphic layer.
 pub fn is_layer_id(id: &str) -> bool {
-    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER || id == GROUP_LAYER || id == CAMERA_LAYER
+    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER || id == GROUP_LAYER || id == CAMERA_LAYER || id == INK_LAYER
 }
 
 /// The uid of the group layer `e` belongs to (0 = none). A group is never in a group.
@@ -198,6 +201,23 @@ fn layer_def(id: &'static str, name: &'static str, mut params: Vec<ParamDef>) ->
     EffectDef { id, name, kind: EffectKind::Video, category: &[], params, intrinsic: false, accelerated: true, float32: true, yuv: false }
 }
 
+/// A drawing layer: its strokes carry their own colour and width, so it has no appearance
+/// properties, only the mask, reveal and transform ones.
+fn ink_def() -> EffectDef {
+    let mut params = vec![tx("name", "Layer Name", "", false, "")];
+    params.extend(mask_and_reveal());
+    params.extend(transform());
+    EffectDef { id: INK_LAYER, name: "Drawing", kind: EffectKind::Video, category: &[], params, intrinsic: false, accelerated: true, float32: true, yuv: false }
+}
+
+/// A new, empty drawing layer at `position` (graphic canvas pixels).
+pub fn new_ink_layer(position: Vec2) -> EffectInstance {
+    let mut e = layer_instance(INK_LAYER);
+    set(&mut e, "position", ParamValue::Vec2(position));
+    e.layer.get_or_insert_with(Default::default).ink = Some(Default::default());
+    e
+}
+
 /// Definitions of the two layer kinds (appended to the effect registry; not in the Effects panel).
 pub(crate) fn layer_defs() -> Vec<EffectDef> {
     const X: &str = "Text";
@@ -300,6 +320,7 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 bo("media_loop", "Loop", false, MEDIA),
             ],
         ),
+        ink_def(),
         group_def(),
         camera_def(),
     ]
@@ -477,6 +498,8 @@ pub enum LayerContent {
     Text(TextProps),
     Shape(ShapeProps),
     Media(MediaProps),
+    /// A drawing: the strokes, in layer pixels.
+    Ink(std::sync::Arc<crate::ink::InkData>),
     /// A group layer (F10-C19c): nothing to draw.
     Group(GroupProps),
     /// The camera (F10-C19d): nothing to draw.
@@ -674,6 +697,7 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 looped: bb(e, "media_loop", t),
             })
         }
+        INK_LAYER => LayerContent::Ink(e.layer.as_ref().and_then(|x| x.ink.clone()).unwrap_or_default()),
         GROUP_LAYER => LayerContent::Group(GroupProps {
             stagger: Tick::from_seconds_f64(f64::from(ff(e, "stagger", t)).clamp(0.0, 600.0)),
             order: ch(e, "stagger_order", t).min(3),
@@ -866,6 +890,8 @@ pub fn layer_display_name(e: &EffectInstance, index: usize) -> String {
         let t = ss(e, "text", Tick::ZERO);
         let first = t.lines().next().unwrap_or("").trim().to_string();
         if first.is_empty() { "Text".into() } else { first.chars().take(40).collect() }
+    } else if e.effect == INK_LAYER {
+        format!("Drawing {:02}", index + 1)
     } else if e.effect == MEDIA_LAYER {
         format!("Media {:02}", index + 1)
     } else if e.effect == GROUP_LAYER {

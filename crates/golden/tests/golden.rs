@@ -396,6 +396,51 @@ fn graphic_title() -> Scene {
     graphic_scene(DemoScene::CityNight, vec![bar, title, sub])
 }
 
+/// A drawing layer (CFA4-DIGITAL-DRAWING-001 D5): pressure width, pressure opacity, a dot, a
+/// half-transparent stroke crossing another, on a rotated and scaled layer.
+fn graphic_ink() -> Scene {
+    use cfa4_project::graphic::new_ink_layer;
+    use cfa4_project::ink::{InkBrush, InkData, InkPoint, InkStroke};
+    let stroke = |id: u64, color: [f32; 4], width: f32, opacity: f32, points: Vec<InkPoint>| InkStroke {
+        id,
+        brush: InkBrush::Round,
+        color,
+        width,
+        opacity,
+        pressure_width: true,
+        pressure_opacity: false,
+        min_width: 0.2,
+        start: Default::default(),
+        points,
+    };
+    let wave = |y: f32, phase: f32| {
+        (0..=120)
+            .map(|i| {
+                let t = i as f32 / 120.0;
+                InkPoint { x: -130.0 + 260.0 * t, y: y + 20.0 * (t * 9.0 + phase).sin(), p: Some(t) }
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut fade = stroke(2, [0.2, 0.9, 0.5, 1.0], 14.0, 1.0, wave(15.0, 1.5));
+    fade.pressure_width = false;
+    fade.pressure_opacity = true;
+    let bar = vec![InkPoint { x: -60.0, y: -70.0, p: None }, InkPoint { x: 60.0, y: 70.0, p: None }];
+    let data = InkData {
+        next_id: 5,
+        strokes: vec![
+            stroke(1, [1.0, 0.85, 0.1, 1.0], 12.0, 1.0, wave(-35.0, 0.0)),
+            fade,
+            stroke(3, [0.9, 0.15, 0.2, 1.0], 18.0, 0.6, bar),
+            stroke(4, [1.0, 1.0, 1.0, 1.0], 20.0, 1.0, vec![InkPoint { x: 100.0, y: 55.0, p: None }]),
+        ],
+        ..Default::default()
+    };
+    let mut ink = new_ink_layer(Vec2::new(160.0, 90.0));
+    ink.layer.get_or_insert_with(Default::default).ink = Some(std::sync::Arc::new(data));
+    set(&mut ink, &[("rotation", fl(-6.0)), ("scale", fl(105.0))]);
+    graphic_scene(DemoScene::Forest, vec![ink])
+}
+
 /// Shapes: ellipse with centre stroke, rotated polygon with inner stroke, a pen path, rotated
 /// boxed text with a background and 2 strokes.
 fn graphic_shapes() -> Scene {
@@ -625,6 +670,7 @@ fn scenes() -> Vec<(&'static str, &'static str, fn() -> Scene)> {
         ("graphic_title", "Graphic clip: title text with stroke and shadow, lower-third bar", graphic_title),
         ("graphic_shapes", "Graphic clip: ellipse, polygon, path and rotated text with background", graphic_shapes),
         ("graphic_template", "Graphics template (Lower Third – Slab) with overridden properties", graphic_template),
+        ("graphic_ink", "Graphic clip: pen strokes with pressure width and opacity", graphic_ink),
         ("graphic_rich_text", "Per-character text styles and a box pinned around the text", graphic_rich_text),
         ("log_to_rec709", "Colour management: S-Log3/S-Gamut3.Cine footage to Rec. 709 (tone mapped)", log_to_rec709),
         ("hdr_tone_map", "Colour management: Rec. 2100 PQ footage tone mapped into a Rec. 709 sequence", hdr_tone_map),
@@ -694,6 +740,7 @@ goldens!(
     graphic_shapes,
     graphic_template,
     graphic_rich_text,
+    graphic_ink,
     log_to_rec709,
     hdr_tone_map,
     lumetri_hdr_pq,

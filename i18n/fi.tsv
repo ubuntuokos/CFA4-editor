@@ -7126,3 +7126,14 @@ export.summary	Low	matala
 	The studio {name} could not be loaded: {error}	Studiota {name} ei voitu ladata: {error}
 	Audio Input	Äänitulo
 	Audio Output	Äänilähtö
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Piirrä
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Piirrä Program-monitorille kynällä tai hiirellä (Esc lopettaa)
+	Remove last stroke	Poista viimeisin veto
+	Pressure changes:	Paine muuttaa:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Koskevat vain CFA4:n piirustustasoja järjestelmän painekäyrän jälkeen. Kynän painikkeet ovat järjestelmäasetuksia.
+	Drawing	Piirros
+	Pressure curve	Painekäyrä
+	Width at no pressure	Leveys ilman painetta
+	Add Drawing Stroke	Lisää piirtoveto
+	Remove Drawing Stroke	Poista piirtoveto

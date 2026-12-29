@@ -7124,3 +7124,14 @@ export.summary	Low	laag
 	The studio {name} could not be loaded: {error}	De studio {name} kon niet worden geladen: {error}
 	Audio Input	Audio-ingang
 	Audio Output	Audio-uitgang
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Tekenen
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Teken op de Program-monitor met een pen of de muis (Esc stopt)
+	Remove last stroke	Laatste streek verwijderen
+	Pressure changes:	Druk verandert:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Gelden alleen voor de tekenlagen van CFA4, na de drukcurve van het systeem. De penknoppen zijn systeeminstellingen.
+	Drawing	Tekening
+	Pressure curve	Drukcurve
+	Width at no pressure	Breedte zonder druk
+	Add Drawing Stroke	Tekenstreek toevoegen
+	Remove Drawing Stroke	Tekenstreek verwijderen

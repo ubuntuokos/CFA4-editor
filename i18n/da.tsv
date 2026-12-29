@@ -7126,3 +7126,14 @@ export.summary	Low	lav
 	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
 	Audio Input	Lydindgang
 	Audio Output	Lydudgang
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Tegn
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Tegn på Program-monitoren med en pen eller musen (Esc stopper)
+	Remove last stroke	Fjern sidste strøg
+	Pressure changes:	Trykket ændrer:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Gælder kun CFA4's tegnelag, efter systemets trykkurve. Pennens knapper er systemindstillinger.
+	Drawing	Tegning
+	Pressure curve	Trykkurve
+	Width at no pressure	Bredde uden tryk
+	Add Drawing Stroke	Tilføj tegnestrøg
+	Remove Drawing Stroke	Fjern tegnestrøg

@@ -7124,3 +7124,14 @@ export.summary	Low	niska
 	The studio {name} could not be loaded: {error}	Nie można wczytać studia {name}: {error}
 	Audio Input	Wejście audio
 	Audio Output	Wyjście audio
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Rysuj
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Rysuj na monitorze Program piórkiem lub myszą (Esc kończy)
+	Remove last stroke	Usuń ostatnie pociągnięcie
+	Pressure changes:	Nacisk zmienia:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Dotyczą tylko warstw rysunkowych CFA4, po systemowej krzywej nacisku. Przyciski piórka to ustawienia systemu.
+	Drawing	Rysunek
+	Pressure curve	Krzywa nacisku
+	Width at no pressure	Szerokość bez nacisku
+	Add Drawing Stroke	Dodaj pociągnięcie rysunku
+	Remove Drawing Stroke	Usuń pociągnięcie rysunku

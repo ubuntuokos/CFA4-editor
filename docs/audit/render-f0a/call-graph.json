@@ -4523,6 +4523,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "TabletPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "TimelinePrefs"
   },
   {
@@ -6827,6 +6834,34 @@
    "kind": "struct",
    "module": "gtemplate.rs",
    "name": "TemplateLink"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "ink.rs",
+   "name": "InkBrush"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "ink.rs",
+   "name": "InkData"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "ink.rs",
+   "name": "InkPoint"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "ink.rs",
+   "name": "InkStroke"
   },
   {
    "class": "other",
@@ -12485,6 +12520,41 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/graphic_ink.rs",
+   "item": "Affine",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/graphic_ink.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/graphic_ink.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_ink.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_ink.rs",
+   "item": "ink",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_ink.rs",
+   "item": "graphic_clip",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_ink.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/graphic_merge.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
@@ -17515,6 +17585,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-project/ink.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-project/keyframe.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
@@ -18232,6 +18307,11 @@
   {
    "from": "cfa4-render/graphic_clip.rs",
    "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/graphic_clip.rs",
+   "item": "ink",
    "to": "cfa4-project"
   },
   {

@@ -7132,3 +7132,14 @@
 	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}
 	Audio Input	Input Audio
 	Audio Output	Output Audio
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Gambar
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Gambar di monitor Program dengan pena atau tetikus (Esc untuk berhenti)
+	Remove last stroke	Hapus goresan terakhir
+	Pressure changes:	Tekanan mengubah:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Hanya berlaku untuk lapisan gambar CFA4, setelah kurva tekanan sistem. Tombol pena adalah pengaturan sistem.
+	Drawing	Gambar coretan
+	Pressure curve	Kurva tekanan
+	Width at no pressure	Lebar tanpa tekanan
+	Add Drawing Stroke	Tambah goresan gambar
+	Remove Drawing Stroke	Hapus goresan gambar

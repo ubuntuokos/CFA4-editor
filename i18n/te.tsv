@@ -7069,3 +7069,14 @@ export.summary	Low	తక్కువ
 	The studio {name} could not be loaded: {error}	{name} స్టూడియోను లోడ్ చేయడం సాధ్యం కాలేదు: {error}
 	Audio Input	ఆడియో ఇన్పుట్
 	Audio Output	ఆడియో అవుట్పుట్
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	గీయండి
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	పెన్ లేదా మౌస్‌తో Program మానిటర్‌పై గీయండి (ఆపడానికి Esc)
+	Remove last stroke	చివరి గీతను తొలగించు
+	Pressure changes:	ఒత్తిడి మార్చేవి:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	సిస్టమ్ ఒత్తిడి వక్రరేఖ తర్వాత CFA4 డ్రాయింగ్ లేయర్‌లకు మాత్రమే వర్తిస్తాయి. పెన్ బటన్లు సిస్టమ్ సెట్టింగ్‌లు.
+	Drawing	డ్రాయింగ్
+	Pressure curve	ఒత్తిడి వక్రరేఖ
+	Width at no pressure	ఒత్తిడి లేనప్పుడు వెడల్పు
+	Add Drawing Stroke	డ్రాయింగ్ గీతను జోడించు
+	Remove Drawing Stroke	డ్రాయింగ్ గీతను తొలగించు

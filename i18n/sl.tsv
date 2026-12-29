@@ -7127,3 +7127,14 @@ export.summary	Low	nizka
 	The studio {name} could not be loaded: {error}	Studia {name} ni bilo mogoče naložiti: {error}
 	Audio Input	Zvočni vhod
 	Audio Output	Zvočni izhod
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Riši
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Rišite na monitorju Program s peresom ali miško (Esc konča)
+	Remove last stroke	Odstrani zadnjo potezo
+	Pressure changes:	Pritisk spreminja:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Veljajo samo za risalne plasti CFA4, po sistemski krivulji pritiska. Gumbi peresa so sistemske nastavitve.
+	Drawing	Risba
+	Pressure curve	Krivulja pritiska
+	Width at no pressure	Širina brez pritiska
+	Add Drawing Stroke	Dodaj potezo risbe
+	Remove Drawing Stroke	Odstrani potezo risbe

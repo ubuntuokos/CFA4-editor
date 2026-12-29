@@ -135,6 +135,7 @@ fn layer_kind(e: &cfa4_project::EffectInstance) -> &'static str {
         graphic::TEXT_LAYER => "text",
         graphic::MEDIA_LAYER => "media",
         graphic::GROUP_LAYER => "group",
+        graphic::INK_LAYER => "drawing",
         graphic::CAMERA_LAYER => "camera",
         _ => "shape",
     }

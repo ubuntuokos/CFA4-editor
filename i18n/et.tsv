@@ -7126,3 +7126,14 @@ export.summary	Low	madal
 	The studio {name} could not be loaded: {error}	Stuudiot {name} ei õnnestunud laadida: {error}
 	Audio Input	Heli sisend
 	Audio Output	Heli väljund
+# CFA4-DIGITAL-DRAWING-001 D4: drawing layers
+	Draw	Joonista
+	Draw on the Program monitor with a pen or the mouse (Esc stops)	Joonista Programi monitoril pliiatsi või hiirega (Esc lõpetab)
+	Remove last stroke	Eemalda viimane tõmme
+	Pressure changes:	Surve muudab:
+	These apply to CFA4's drawing layers only, after the system's pressure curve. The pen buttons are system settings.	Kehtivad ainult CFA4 joonistuskihtidele, pärast süsteemi survekõverat. Pliiatsi nupud on süsteemi seaded.
+	Drawing	Joonistus
+	Pressure curve	Survekõver
+	Width at no pressure	Laius ilma surveta
+	Add Drawing Stroke	Lisa joonistustõmme
+	Remove Drawing Stroke	Eemalda joonistustõmme

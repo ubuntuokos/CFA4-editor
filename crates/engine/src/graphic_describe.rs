@@ -87,6 +87,7 @@ fn kind(e: &EffectInstance) -> &'static str {
         graphic::SHAPE_LAYER => "shape",
         graphic::MEDIA_LAYER => "media",
         graphic::GROUP_LAYER => "group",
+        graphic::INK_LAYER => "drawing",
         _ => "camera",
     }
 }

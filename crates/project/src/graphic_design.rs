@@ -49,11 +49,15 @@ pub struct LayerExtra {
     /// transform and opacity apply on top of the layer's own, and its stagger delays the layer.
     #[serde(skip_serializing_if = "is_zero")]
     pub group: u64,
+    /// The strokes of a drawing layer (CFA4-DIGITAL-DRAWING-001 D4). Shared, so undo snapshots
+    /// do not copy them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ink: Option<std::sync::Arc<crate::ink::InkData>>,
 }
 
 impl LayerExtra {
     pub fn is_empty(&self) -> bool {
-        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0
+        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0 && self.ink.is_none()
     }
 }
 
