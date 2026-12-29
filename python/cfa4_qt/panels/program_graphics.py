@@ -445,6 +445,14 @@ class GraphicsTools:
         chosen = chosen if isinstance(chosen, list) else []
         return [v for v in self.layers() if clip is not None and v.clip == clip and v.layer in chosen]
 
+    @staticmethod
+    def _outline(layers: list[Layer]) -> list[QPointF]:
+        """The box around every layer's corners."""
+        if len(layers) == 1:
+            return layers[0].quad()
+        box = QPolygonF([q for v in layers for q in v.quad()]).boundingRect()
+        return [box.topLeft(), box.topRight(), box.bottomRight(), box.bottomLeft()]
+
     def canvas_target(self) -> tuple[Any, QTransform] | None:
         """Where a new layer goes and graphic canvas → view: the selected graphic clip under the
         playhead (its Motion applies), else the frame."""
@@ -882,7 +890,8 @@ class GraphicsTools:
         start, cur, kind, v = d["start"], d["cur"], d["kind"], d.get("view")
         if kind == "move" and v is not None:
             off = d.get("off", cur - start)
-            p.drawPolygon(QPolygonF([q + off for q in v.quad()]))
+            for x in d["group"]:
+                p.drawPolygon(QPolygonF([q + off for q in x.quad()]))
         elif kind == "handle" and v is not None:
             p.drawPolygon(QPolygonF(handle_drag(v, d["n"], start, cur, d.get("shift", False))[0]))
         elif kind == "anchor" and v is not None:
@@ -964,7 +973,8 @@ class GraphicsTools:
             return True
         # Selection: the selected layers' anchor point, handles, corner circles; then any layer
         sel = self.selected()
-        for v in sel:
+        ctrl = bool(e.modifiers() & Qt.KeyboardModifier.ControlModifier)
+        for v in [] if shift or ctrl else sel:  # Shift / Ctrl-click there changes the selection
             if _len(v.anchor_screen() - at) <= HANDLE_GRAB:
                 self.drag = {"kind": "anchor", "view": v, "start": at, "cur": None}
                 return True
@@ -981,9 +991,15 @@ class GraphicsTools:
                     return True
         hit = next((x for x in self.layers() if x.hit(at)), None)
         if hit is not None:
-            if not any(s.clip == hit.clip and s.layer == hit.layer for s in sel):
-                self.overlay.send("graphics.selectLayer", {"clip": hit.clip, "layers": [hit.layer]})
-            self.drag = {"kind": "move", "view": hit, "start": at, "cur": None}
+            chosen = [x.layer for x in sel if x.clip == hit.clip]
+            selected = hit.layer in chosen
+            if not selected:  # Shift adds the pressed layer to the selection, else it is the selection
+                chosen = [*chosen, hit.layer] if shift else [hit.layer]
+                self.overlay.send("graphics.selectLayer", {"clip": hit.clip, "layers": chosen})
+            # a selected layer drags every selected layer along
+            group = [x for x in self.layers() if x.clip == hit.clip and x.layer in chosen]
+            self.drag = {"kind": "move", "view": hit, "group": group, "selected": selected,
+                         "toggle": shift or ctrl, "start": at, "cur": None}
             return True
         if sel:  # a click beside every layer lets go of them
             self.drag = {"kind": "deselect", "start": at, "cur": None, "clip": sel[0].clip}
@@ -1011,7 +1027,7 @@ class GraphicsTools:
             off = at - d["start"]
             lines: list[tuple[bool, float]] = []
             if not e.modifiers() & Qt.KeyboardModifier.ControlModifier:
-                off, lines = self.overlay._snap({"quad": d["view"].quad()}, off)
+                off, lines = self.overlay._snap({"quad": self._outline(d["group"])}, off)  # a group snaps as one
             d["off"] = off
             self.overlay.snap_lines = lines
         self.overlay.view.update()
@@ -1028,10 +1044,16 @@ class GraphicsTools:
         send = self.overlay.send
         if kind == "move" and moved and v is not None:
             delta = _linear_inverse(v.canvas_to_screen, d.get("off", cur - d["start"]))
-            send("graphics.set", {"clip": v.clip, "layer": v.layer, "shown": True,
-                                  "props": {"position": [v.position.x() + delta.x(), v.position.y() + delta.y()]}})
+            if len(d["group"]) > 1:  # one graphic's layers share its canvas: one delta moves them all
+                send("graphics.moveLayers", {"clip": v.clip, "layers": [x.layer for x in d["group"]], "delta": [delta.x(), delta.y()]})
+            else:
+                send("graphics.set", {"clip": v.clip, "layer": v.layer, "shown": True,
+                                      "props": {"position": [v.position.x() + delta.x(), v.position.y() + delta.y()]}})
         elif kind == "move" and v is not None:
-            send("graphics.selectLayer", {"clip": v.clip, "layers": [v.layer]})
+            if not d["toggle"]:
+                send("graphics.selectLayer", {"clip": v.clip, "layers": [v.layer]})
+            elif d["selected"]:  # Shift / Ctrl-click takes a selected layer out
+                send("graphics.selectLayer", {"clip": v.clip, "layers": [x.layer for x in d["group"] if x.layer != v.layer]})
         elif kind == "handle" and moved and v is not None:
             props = handle_drag(v, d["n"], d["start"], cur, bool(e.modifiers() & Qt.KeyboardModifier.ShiftModifier))[1]
             # the handle's Position is the shown (pinned) one, as a body drag's

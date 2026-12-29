@@ -17143,3 +17143,75 @@ def test_rename_dialog(app, tmp_path: Path):
         assert wait_until(app, lambda: [c["name"] for c in clips() if c["clip"] in ids] == ["Renamed"] * len(ids))
     finally:
         engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_program_monitor_shift_click_selects_and_drags_several_layers(app, tmp_path: Path):
+    """Shift-click adds or removes a layer of the graphic; dragging a selected layer moves every
+    selected one by the same amount, as one command."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    view, ov = win.monitor.view, win.monitor.overlay
+    gt = ov.graphics
+    left, none = QtCore.Qt.MouseButton.LeftButton, QtCore.Qt.MouseButton.NoButton
+    nomod, ctrl, shift = (QtCore.Qt.KeyboardModifier.NoModifier, QtCore.Qt.KeyboardModifier.ControlModifier,
+                          QtCore.Qt.KeyboardModifier.ShiftModifier)
+
+    def send(kind, at, button, buttons, mods) -> None:
+        p = QtCore.QPointF(at)
+        QtWidgets.QApplication.sendEvent(view, QtGui.QMouseEvent(kind, p, p, view.mapToGlobal(p), button, buttons, mods))
+
+    def drag(a, b, mods=nomod) -> None:
+        send(QtCore.QEvent.Type.MouseButtonPress, a, left, left, mods)
+        for i in range(1, 5):
+            send(QtCore.QEvent.Type.MouseMove, a + (b - a) * (i / 4), none, left, mods)
+        send(QtCore.QEvent.Type.MouseButtonRelease, b, left, none, mods)
+
+    def click(a, mods=nomod) -> None:
+        send(QtCore.QEvent.Type.MouseButtonPress, a, left, left, mods)
+        send(QtCore.QEvent.Type.MouseButtonRelease, a, left, none, mods)
+
+    def layers():
+        return ((ov.data or {}).get("graphics") or {}).get("layers") or []
+
+    def chosen() -> list[int]:
+        return sorted(v.layer for v in gt.selected())
+
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        win._seek_program(0)
+        assert wait_until(app, lambda: ov.data is not None and ov.frame_to_view() is not None, 20_000)
+        pic = view.picture_rect()
+
+        def at(fx: float, fy: float) -> QtCore.QPointF:
+            return QtCore.QPointF(pic.left() + pic.width() * fx, pic.top() + pic.height() * fy)
+
+        win.tools.select("rectangle")
+        drag(at(0.1, 0.1), at(0.3, 0.3))
+        assert wait_until(app, lambda: len(layers()) == 1, 20_000)
+        drag(at(0.6, 0.6), at(0.8, 0.8))
+        assert wait_until(app, lambda: len(layers()) == 2, 20_000)
+        win.tools.select("selection")
+        first, second = at(0.2, 0.2), at(0.7, 0.7)
+        click(first)
+        assert wait_until(app, lambda: chosen() == [0])
+        click(second, shift)
+        assert wait_until(app, lambda: chosen() == [0, 1])
+        click(second, shift)
+        assert wait_until(app, lambda: chosen() == [0])
+        click(second, shift)
+        assert wait_until(app, lambda: chosen() == [0, 1])
+        before = {d["layer"]: d["position"] for d in layers()}
+        drag(first, at(0.25, 0.2), ctrl)
+        assert wait_until(app, lambda: all(d["position"][0] > before[d["layer"]][0] + 50 for d in layers()), 10_000)
+        moved = [d["position"][0] - before[d["layer"]][0] for d in layers()]
+        assert abs(moved[0] - moved[1]) < 0.01
+        assert chosen() == [0, 1]
+    finally:
+        engine.stop()
