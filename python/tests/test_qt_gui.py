@@ -17110,3 +17110,36 @@ def test_clip_mismatch_warning(app, tmp_path: Path):
         assert wait_until(app, lambda: items() > 0)
     finally:
         engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_rename_dialog(app, tmp_path: Path):
+    """Clip ▸ Rename… asks for the name (the current one filled in) and renames a linked picture
+    and sound together."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+
+    def clips() -> list[dict]:
+        seq = win.sequence or {}
+        return [c for t in [*(seq.get("video") or []), *(seq.get("audio") or [])] for c in t.get("items") or []]
+
+    try:
+        assert wait_until(app, lambda: bool(clips()))
+        pair = next([c for c in clips() if c.get("link") == a["link"]] for a in clips()
+                    if a.get("link") is not None and sum(c.get("link") == a["link"] for c in clips()) > 1)
+        ids = [c["clip"] for c in pair]
+        win.execute("timeline.select", {"clips": ids})
+        assert wait_until(app, lambda: sorted((win.sequence or {}).get("selection") or []) == sorted(ids))
+        win.open_rename_dialog()
+        dialog = next(d for d in win.findChildren(QtWidgets.QInputDialog, "dialog.rename") if d.isVisible())
+        assert dialog.textValue() == pair[0]["name"]
+        dialog.setTextValue("Renamed")
+        dialog.accept()
+        assert wait_until(app, lambda: [c["name"] for c in clips() if c["clip"] in ids] == ["Renamed"] * len(ids))
+    finally:
+        engine.stop()

@@ -7215,3 +7215,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Keep Existing Settings	Meglévő beállítások megtartása
 	Clip settings: {settings}	A klip beállításai: {settings}
 	Sequence settings: {settings}	A sorozat beállításai: {settings}
+	Select one clip in the Timeline, or one item in the Project panel, to rename	Átnevezéshez jelöljön ki egy klipet az idővonalon vagy egy elemet a Projekt panelen

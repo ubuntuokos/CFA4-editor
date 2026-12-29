@@ -6959,3 +6959,4 @@ export.summary	Low	nizka
 	Keep Existing Settings	Obdrži obstoječe nastavitve
 	Clip settings: {settings}	Nastavitve posnetka: {settings}
 	Sequence settings: {settings}	Nastavitve sekvence: {settings}
+	Select one clip in the Timeline, or one item in the Project panel, to rename	Za preimenovanje izberite en posnetek na časovnici ali en element v plošči Projekt

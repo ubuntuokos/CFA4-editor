@@ -6959,3 +6959,4 @@ export.summary	Low	ниско
 	Keep Existing Settings	Запазване на текущите настройки
 	Clip settings: {settings}	Настройки на клипа: {settings}
 	Sequence settings: {settings}	Настройки на секвенцията: {settings}
+	Select one clip in the Timeline, or one item in the Project panel, to rename	За преименуване изберете един клип в таймлайна или един елемент в панела „Проект“

@@ -3164,6 +3164,47 @@ class MainWindow(QMainWindow):
                         out.append(item)
         return out
 
+    def rename_target(self) -> tuple[dict[str, Any], str] | None:
+        """What Clip ▸ Rename… renames, with its current name: the selected Project item when the
+        Project panel has focus, else the selected Timeline clip (with its linked partners when
+        they are selected too), else the one selected Project item. None when that is ambiguous."""
+        seq = self.sequence or {}
+        picked = self.project_panel.selected_items()
+        names = {r.get("item"): str(r.get("name") or "") for r in self.project_panel.shown().data.get("rows") or [] if isinstance(r, dict)}
+        item = ({"item": picked[0]}, names.get(picked[0], "")) if len(picked) == 1 else None
+        focus = QApplication.focusWidget()
+        selection = [i for i in seq.get("selection") or [] if isinstance(i, int)]
+        if not selection or (focus is not None and self.project_panel.isAncestorOf(focus)):
+            return item
+        clips = {c.get("clip"): c for t in [*(seq.get("video") or []), *(seq.get("audio") or [])]
+                 if isinstance(t, dict) for c in t.get("items") or []}
+        chosen = [clips.get(i) for i in selection]
+        first = chosen[0]
+        if first is None or (len(chosen) > 1 and (first.get("link") is None or any(c is None or c.get("link") != first.get("link") for c in chosen))):
+            return None
+        return {"clips": selection}, str(first.get("name") or "")
+
+    def open_rename_dialog(self) -> None:
+        """Clip ▸ Rename…: ask for the new name, the current one ready to type over."""
+        target = self.rename_target()
+        if target is None:
+            self.statusBar().showMessage(tr("Select one clip in the Timeline, or one item in the Project panel, to rename"), 8000)
+            return
+        params, name = target
+        dialog = QInputDialog(self)
+        dialog.setObjectName("dialog.rename")
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.setWindowTitle(tr("Rename"))
+        dialog.setLabelText(tr("Name:"))
+        dialog.setTextValue(name)
+
+        def send(text: str) -> None:
+            if text.strip():
+                self.execute("clip.rename", {**params, "name": text.strip()})
+
+        dialog.textValueSelected.connect(send)
+        dialog.open()
+
     def graphics_text_pending(self, then: Callable[[], None]) -> bool:
         """Text typed into a new layer on the Program monitor before the engine made it is sent
         once the layer is there: ``then`` (a save, the unsaved-changes check) waits for that.
@@ -3188,6 +3229,9 @@ class MainWindow(QMainWindow):
             return
         if cmd.id in CLIP_EDITS:
             self.execute(cmd.id, given or {})
+            return
+        if cmd.id == "clip.rename" and not given:
+            self.open_rename_dialog()
             return
         if cmd.id == "edit.selectAll" and self.effect_controls.select_all_keyframes():
             return
