@@ -17377,3 +17377,18 @@ def test_stay_open_menu_toggles_without_closing(app) -> None:  # type: ignore[no
     release(toggle)
     assert not toggle.isChecked() and menu.isVisible()
     menu.close()
+
+
+def test_engine_toggle_commands_show_a_check_mark(app) -> None:  # type: ignore[no-untyped-def]
+    """Snap, Linked Selection and the other on/off menu commands show the engine's state."""
+    from types import SimpleNamespace
+
+    from PySide6 import QtGui
+
+    from cfa4_qt.main_window import MENU_CHECKS, MainWindow
+
+    actions = {cid: QtGui.QAction() for cid in MENU_CHECKS}
+    window = SimpleNamespace(sequence={"toggles": {"snapping": True}}, registry=SimpleNamespace(actions=actions))
+    MainWindow._sync_menu_checks(window)  # type: ignore[arg-type]
+    assert actions["sequence.snap"].isChecked()
+    assert actions["sequence.showThroughEdits"].isCheckable() and not actions["sequence.showThroughEdits"].isChecked()

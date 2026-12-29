@@ -6235,7 +6235,9 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         // the Timeline's tabs: the open sequences in tab order (`sequence.open` / `close` / `moveTab`)
         "openSequences": s.state.open_sequences.iter().filter_map(|i| s.project.sequence(*i).map(|_| json!({"id": i.0, "name": s.project.item(*i).map(|x| x.name.clone())}))).collect::<Vec<_>>(),
         // the timeline toolbar's toggles and Display Settings (session-wide)
-        "toggles": {"snapping": s.state.snapping, "linkedSelection": s.state.linked_selection, "nest": !s.state.sequences_as_clips, "showThroughEdits": s.state.show_through_edits},
+        "toggles": {"snapping": s.state.snapping, "linkedSelection": s.state.linked_selection, "nest": !s.state.sequences_as_clips, "showThroughEdits": s.state.show_through_edits,
+                    "selectionFollowsPlayhead": s.state.selection_follows_playhead, "rippleSequenceMarkers": s.state.ripple_sequence_markers,
+                    "copyPasteSequenceMarkers": s.state.copy_paste_sequence_markers},
         // the caption track rows above the video tracks and the selected captions
         "captionTracks": caption_tracks(q),
         "captionSelection": if s.state.active_sequence == Some(id) { s.state.caption_selection.iter().map(|c| c.0).collect::<Vec<_>>() } else { Vec::new() },

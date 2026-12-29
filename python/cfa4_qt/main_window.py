@@ -379,6 +379,16 @@ NEW_IN_BIN = frozenset({"file.newSequence", "file.newAdjustmentLayer", "file.new
                         "file.newColorMatte", "file.newCountingLeader", "file.newTransparentVideo"})
 EDITS_AT_PLAYHEAD = frozenset({"source.insert", "source.overwrite", "sequence.lift", "sequence.extract", "effects.eyedropper", "effects.pickWhiteBalance", "tack.add"})
 
+# menu command → the sequence.inspect ``toggles`` field its check mark follows
+MENU_CHECKS = {
+    "sequence.snap": "snapping",
+    "sequence.linkedSelection": "linkedSelection",
+    "sequence.selectionFollowsPlayhead": "selectionFollowsPlayhead",
+    "sequence.showThroughEdits": "showThroughEdits",
+    "markers.rippleSequenceMarkers": "rippleSequenceMarkers",
+    "markers.copyPasteIncludesSequenceMarkers": "copyPasteSequenceMarkers",
+}
+
 class MainWindow(QMainWindow):
     def __init__(self, engine: EngineClient, settings: QSettings | None = None) -> None:
         super().__init__()
@@ -1240,6 +1250,15 @@ class MainWindow(QMainWindow):
                 out.append((a.menu().objectName(), r.translated(at), a.text().replace("&", "")))
         return out
 
+    def _sync_menu_checks(self) -> None:
+        """The engine's on/off menu commands show their state as a check mark (upstream #3746)."""
+        toggles = (self.sequence or {}).get("toggles") or {}
+        for cid, field in MENU_CHECKS.items():
+            action = self.registry.actions.get(cid)
+            if action is not None:
+                action.setCheckable(True)
+                action.setChecked(toggles.get(field) is True)
+
     def _build_menus(self) -> None:
         self.registry.build_menus(
             self.menuBar(), self, {
@@ -1342,6 +1361,7 @@ class MainWindow(QMainWindow):
         bind_free(self, extra, keys)
         self.registry.local_actions = local
         self._build_ac17_menus(menus, local)
+        self._sync_menu_checks()
 
     def _ac17_engine_actions(self) -> list[QAction]:
         """Sequence ▸ Toggle Audio During Scrubbing, Mute / Solo for All Targeted Audio Tracks: the engine
@@ -2573,6 +2593,7 @@ class MainWindow(QMainWindow):
 
     def _on_sequence(self, result: Any, _b: bytes | None) -> None:
         self.sequence = result if isinstance(result, dict) else None
+        self._sync_menu_checks()
         if self.export_dialog is not None and self.export_dialog.isVisible() and self.export_dialog.sequence is not None:
             same = self.sequence is not None and self.sequence.get("id") == self.export_dialog.sequence.get("id")
             # a caption track added or removed while the Export window is open
