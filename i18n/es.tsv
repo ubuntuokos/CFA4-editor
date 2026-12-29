@@ -7112,3 +7112,12 @@
 	Line spacing	Interlineado
 	Margin	Margen
 	Outline	Contorno
+	Database setup	Configuración de la base de datos
+	Don't ask again	No volver a preguntar
+	Install and set up	Instalar y configurar
+	Not now	Ahora no
+	Set up	Configurar
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	La cola de tareas y las funciones de IA necesitan una base de datos PostgreSQL, que no está instalada en este equipo. Editar, reproducir y guardar funcionan sin ella.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	La cola de tareas y las funciones de IA necesitan el clúster de base de datos de CFA4, que aún no está configurado para usted. Editar, reproducir y guardar funcionan sin él.
+	These commands run as administrator, only after you approve this plan and enter your password:	Estos comandos se ejecutan como administrador, solo después de que apruebe este plan e introduzca su contraseña:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Hay instalado un PostgreSQL anterior a la versión 18. CFA4 no lo modifica ni lo actualiza, así que la cola de tareas y las funciones de IA siguen desactivadas. La edición no se ve afectada.

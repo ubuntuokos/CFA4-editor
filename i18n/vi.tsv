@@ -7085,3 +7085,12 @@ export.summary	Low	thấp
 	Line spacing	Giãn dòng
 	Margin	Lề
 	Outline	Viền
+	Database setup	Thiết lập cơ sở dữ liệu
+	Don't ask again	Không hỏi lại
+	Install and set up	Cài đặt và thiết lập
+	Not now	Để sau
+	Set up	Thiết lập
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Hàng đợi tác vụ và các tính năng AI cần cơ sở dữ liệu PostgreSQL, nhưng máy tính này chưa cài. Dựng phim, phát lại và lưu vẫn hoạt động mà không cần nó.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Hàng đợi tác vụ và các tính năng AI cần cụm cơ sở dữ liệu CFA4, nhưng chưa được thiết lập cho bạn. Dựng phim, phát lại và lưu vẫn hoạt động mà không cần nó.
+	These commands run as administrator, only after you approve this plan and enter your password:	Các lệnh này chạy với quyền quản trị, chỉ sau khi bạn chấp thuận kế hoạch này và nhập mật khẩu:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Đã cài PostgreSQL cũ hơn phiên bản 18. CFA4 không thay đổi hay nâng cấp nó, nên hàng đợi tác vụ và các tính năng AI vẫn tắt. Việc dựng phim không bị ảnh hưởng.
