@@ -63,6 +63,7 @@ PANELS = (
     PanelEntry(N_("Essential Graphics")),
     PanelEntry(N_("Essential Sound")),
     PanelEntry(N_("Text to Speech")),
+    PanelEntry(N_("Humanizer")),
     PanelEntry(N_("Properties")),
     PanelEntry(N_("Text")),
     PanelEntry(N_("Events")),

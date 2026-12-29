@@ -293,6 +293,7 @@ const NOT_CODECS: &[&str] = &[
     "alsa-announce",
     "gate",
     "hte",
+    "humanize",
     "usd-import",
     "media-ops",
     "media-host",

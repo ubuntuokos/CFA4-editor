@@ -89,6 +89,7 @@ pub mod graphic_templates;
 pub mod graphics;
 pub mod hardware_prefs;
 pub mod hte;
+pub mod humanize;
 pub mod ingest;
 mod inspect_filter;
 pub mod interchange;
