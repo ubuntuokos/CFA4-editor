@@ -374,6 +374,7 @@ const NOT_CODECS: &[&str] = &[
     "qc",
     "render",
     "render-contracts",
+    "render-slices",
     "route",
     "sandbox",
     "scopes",
