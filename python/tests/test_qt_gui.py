@@ -3212,8 +3212,9 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert dlg.dvd_subtitle_language.isEnabled() and dlg.params()["dvdSubtitles"] is True
         assert dlg.params()["dvdSubtitleLanguage"] == "hu"
         # DVD titles (CFA4-DVD-MENU-001 chapter 8, D3a): the project's other sequences by name, only for a DVD-Video folder
-        assert not dlg.dvd_titles.isEnabled() and "dvdTitles" not in dlg.params()  # no other sequence yet
         dlg.sequence = {"id": 7, "name": "Main"}
+        dlg.set_project_sequences([(7, "Main")])
+        assert not dlg.dvd_titles.isEnabled() and "dvdTitles" not in dlg.params()  # no other sequence
         dlg.set_project_sequences([(7, "Main"), (8, "Extra"), (9, "Trailer")])
         assert dlg.dvd_titles.isEnabled()
         assert [dlg.dvd_titles.item(i).text() for i in range(dlg.dvd_titles.count())] == ["Extra", "Trailer"]
