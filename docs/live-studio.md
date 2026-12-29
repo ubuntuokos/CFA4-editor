@@ -52,3 +52,14 @@ the first beep of a level series from one clock (positive: the sound lags). The 
 plays a flash-and-beep clip and feeds it the screen source's brightness and the output-monitor
 source's level; S3's sync offset starts from that number
 ([`development/deferred-physical-tests.md`](development/deferred-physical-tests.md)).
+
+## Mixer strip (S3, engine and host)
+
+Every sound source (`audioInput`, `audioOutput`) has a strip: `volumeDb` (-100 to 20, default 0),
+`muted` (default false) and `syncOffsetMs` (-950 to 20000, default 0; positive delays the sound
+against the picture, start from the number `flash_to_beep_ms` measures). Set them with
+`live.studio.source.add` / `source.set`; the source's JSON carries them as `mix`, and a change is
+one undo step. The host applies a changed strip to the running capture in place (libobs
+`obs_source_set_volume`, `_set_muted`, `_set_sync_offset`), so the sound does not drop out. A muted
+source is still metered (`sourceLevel`). Other sources refuse these fields. The Qt6 faders and the
+filters (noise suppression, gate, compressor, EQ) are later S3 steps.
