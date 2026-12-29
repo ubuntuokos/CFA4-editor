@@ -7378,3 +7378,20 @@ export.summary	Low	lav
 	Spatial Analysis Results	Resultater af rumlig analyse
 	Apply Spatial Findings	Anvend rumlige resultater
 	Add Spatial Markers	Tilføj rumlige markører
+	3D Reconstruction	3D-rekonstruktion
+	Check Dataset…	Kontrollér datasæt…
+	Choose the folder of a COLMAP dataset.	Vælg mappen med et COLMAP-datasæt.
+	Starting a reconstruction is not available yet.	Det er endnu ikke muligt at starte en rekonstruktion.
+	Import Result…	Importér resultat…
+	There are no reconstructions in this project.	Der er ingen rekonstruktioner i dette projekt.
+	There is no 3D preview yet.	Der er endnu ingen 3D-forhåndsvisning.
+	COLMAP dataset folder	Mappe med COLMAP-datasæt
+	Reconstruction result folder	Mappe med rekonstruktionsresultat
+	{images} images, {cameras} cameras, {points} points	{images} billeder, {cameras} kameraer, {points} punkter
+	Expected time: not measured	Forventet tid: ikke målt
+	Gaussian points: {n}	Gaussiske punkter: {n}
+	Files are missing	Der mangler filer
+	The size of the scene is not known.	Scenens størrelse er ikke kendt.
+	Check Reconstruction Dataset	Kontrollér rekonstruktionsdatasæt
+	Import Reconstruction	Importér rekonstruktion
+	List Reconstructions	Vis rekonstruktioner

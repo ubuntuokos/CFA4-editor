@@ -7376,3 +7376,20 @@ export.summary	Low	laag
 	Spatial Analysis Results	Resultaten van de ruimtelijke analyse
 	Apply Spatial Findings	Ruimtelijke resultaten toepassen
 	Add Spatial Markers	Ruimtelijke markeringen toevoegen
+	3D Reconstruction	3D-reconstructie
+	Check Dataset…	Dataset controleren…
+	Choose the folder of a COLMAP dataset.	Kies de map van een COLMAP-dataset.
+	Starting a reconstruction is not available yet.	Een reconstructie starten is nog niet mogelijk.
+	Import Result…	Resultaat importeren…
+	There are no reconstructions in this project.	Er zijn geen reconstructies in dit project.
+	There is no 3D preview yet.	Er is nog geen 3D-voorbeeld.
+	COLMAP dataset folder	Map van de COLMAP-dataset
+	Reconstruction result folder	Map met reconstructieresultaat
+	{images} images, {cameras} cameras, {points} points	{images} afbeeldingen, {cameras} camera’s, {points} punten
+	Expected time: not measured	Verwachte tijd: niet gemeten
+	Gaussian points: {n}	Gauss-punten: {n}
+	Files are missing	Bestanden ontbreken
+	The size of the scene is not known.	De grootte van de scène is niet bekend.
+	Check Reconstruction Dataset	Reconstructiedataset controleren
+	Import Reconstruction	Reconstructie importeren
+	List Reconstructions	Reconstructies weergeven

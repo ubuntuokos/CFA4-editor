@@ -7379,3 +7379,20 @@ export.summary	Low	დაბალი
 	Spatial Analysis Results	სივრცითი ანალიზის შედეგები
 	Apply Spatial Findings	სივრცითი შედეგების გამოყენება
 	Add Spatial Markers	სივრცითი მარკერების დამატება
+	3D Reconstruction	3D რეკონსტრუქცია
+	Check Dataset…	მონაცემთა ნაკრების შემოწმება…
+	Choose the folder of a COLMAP dataset.	აირჩიეთ COLMAP მონაცემთა ნაკრების საქაღალდე.
+	Starting a reconstruction is not available yet.	რეკონსტრუქციის დაწყება ჯერ მიუწვდომელია.
+	Import Result…	შედეგის იმპორტი…
+	There are no reconstructions in this project.	ამ პროექტში რეკონსტრუქციები არ არის.
+	There is no 3D preview yet.	3D გადახედვა ჯერ არ არის.
+	COLMAP dataset folder	COLMAP მონაცემთა ნაკრების საქაღალდე
+	Reconstruction result folder	რეკონსტრუქციის შედეგის საქაღალდე
+	{images} images, {cameras} cameras, {points} points	{images} სურათი, {cameras} კამერა, {points} წერტილი
+	Expected time: not measured	მოსალოდნელი დრო: არ არის გაზომილი
+	Gaussian points: {n}	გაუსის წერტილები: {n}
+	Files are missing	ფაილები აკლია
+	The size of the scene is not known.	სცენის ზომა უცნობია.
+	Check Reconstruction Dataset	რეკონსტრუქციის მონაცემთა ნაკრების შემოწმება
+	Import Reconstruction	რეკონსტრუქციის იმპორტი
+	List Reconstructions	რეკონსტრუქციების სია

@@ -7376,3 +7376,20 @@ export.summary	Low	nízká
 	Spatial Analysis Results	Výsledky prostorové analýzy
 	Apply Spatial Findings	Použít prostorové výsledky
 	Add Spatial Markers	Přidat prostorové značky
+	3D Reconstruction	3D rekonstrukce
+	Check Dataset…	Zkontrolovat datovou sadu…
+	Choose the folder of a COLMAP dataset.	Vyberte složku datové sady COLMAP.
+	Starting a reconstruction is not available yet.	Spuštění rekonstrukce zatím není k dispozici.
+	Import Result…	Importovat výsledek…
+	There are no reconstructions in this project.	V tomto projektu nejsou žádné rekonstrukce.
+	There is no 3D preview yet.	3D náhled zatím není k dispozici.
+	COLMAP dataset folder	Složka datové sady COLMAP
+	Reconstruction result folder	Složka s výsledkem rekonstrukce
+	{images} images, {cameras} cameras, {points} points	{images} obrázků, {cameras} kamer, {points} bodů
+	Expected time: not measured	Očekávaná doba: nezměřeno
+	Gaussian points: {n}	Gaussovy body: {n}
+	Files are missing	Chybějí soubory
+	The size of the scene is not known.	Velikost scény není známa.
+	Check Reconstruction Dataset	Zkontrolovat datovou sadu pro rekonstrukci
+	Import Reconstruction	Importovat rekonstrukci
+	List Reconstructions	Vypsat rekonstrukce

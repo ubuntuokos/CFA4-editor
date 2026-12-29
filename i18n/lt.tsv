@@ -7379,3 +7379,20 @@ export.summary	Low	žema
 	Spatial Analysis Results	Erdvinės analizės rezultatai
 	Apply Spatial Findings	Taikyti erdvinius rezultatus
 	Add Spatial Markers	Pridėti erdvinius žymeklius
+	3D Reconstruction	3D rekonstrukcija
+	Check Dataset…	Tikrinti duomenų rinkinį…
+	Choose the folder of a COLMAP dataset.	Pasirinkite COLMAP duomenų rinkinio aplanką.
+	Starting a reconstruction is not available yet.	Rekonstrukcijos dar negalima pradėti.
+	Import Result…	Importuoti rezultatą…
+	There are no reconstructions in this project.	Šiame projekte nėra rekonstrukcijų.
+	There is no 3D preview yet.	3D peržiūros dar nėra.
+	COLMAP dataset folder	COLMAP duomenų rinkinio aplankas
+	Reconstruction result folder	Rekonstrukcijos rezultato aplankas
+	{images} images, {cameras} cameras, {points} points	{images} vaizdų, {cameras} kamerų, {points} taškų
+	Expected time: not measured	Numatoma trukmė: neišmatuota
+	Gaussian points: {n}	Gauso taškai: {n}
+	Files are missing	Trūksta failų
+	The size of the scene is not known.	Scenos dydis nežinomas.
+	Check Reconstruction Dataset	Tikrinti rekonstrukcijos duomenų rinkinį
+	Import Reconstruction	Importuoti rekonstrukciją
+	List Reconstructions	Rodyti rekonstrukcijas

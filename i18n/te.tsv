@@ -7321,3 +7321,20 @@ export.summary	Low	తక్కువ
 	Spatial Analysis Results	ప్రాదేశిక విశ్లేషణ ఫలితాలు
 	Apply Spatial Findings	ప్రాదేశిక ఫలితాలను వర్తింపజేయి
 	Add Spatial Markers	ప్రాదేశిక మార్కర్లను జోడించు
+	3D Reconstruction	3D పునర్నిర్మాణం
+	Check Dataset…	డేటాసెట్‌ను తనిఖీ చేయి…
+	Choose the folder of a COLMAP dataset.	COLMAP డేటాసెట్ ఫోల్డర్‌ను ఎంచుకోండి.
+	Starting a reconstruction is not available yet.	పునర్నిర్మాణాన్ని ప్రారంభించడం ఇంకా అందుబాటులో లేదు.
+	Import Result…	ఫలితాన్ని దిగుమతి చేయి…
+	There are no reconstructions in this project.	ఈ ప్రాజెక్ట్‌లో పునర్నిర్మాణాలు లేవు.
+	There is no 3D preview yet.	ఇంకా 3D మునుజూపు లేదు.
+	COLMAP dataset folder	COLMAP డేటాసెట్ ఫోల్డర్
+	Reconstruction result folder	పునర్నిర్మాణ ఫలిత ఫోల్డర్
+	{images} images, {cameras} cameras, {points} points	{images} చిత్రాలు, {cameras} కెమెరాలు, {points} బిందువులు
+	Expected time: not measured	అంచనా సమయం: కొలవలేదు
+	Gaussian points: {n}	గాసియన్ బిందువులు: {n}
+	Files are missing	ఫైళ్లు లేవు
+	The size of the scene is not known.	దృశ్యం పరిమాణం తెలియదు.
+	Check Reconstruction Dataset	పునర్నిర్మాణ డేటాసెట్‌ను తనిఖీ చేయి
+	Import Reconstruction	పునర్నిర్మాణాన్ని దిగుమతి చేయి
+	List Reconstructions	పునర్నిర్మాణాల జాబితా

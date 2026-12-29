@@ -7376,3 +7376,20 @@ export.summary	Low	niska
 	Spatial Analysis Results	Wyniki analizy przestrzennej
 	Apply Spatial Findings	Zastosuj wyniki przestrzenne
 	Add Spatial Markers	Dodaj znaczniki przestrzenne
+	3D Reconstruction	Rekonstrukcja 3D
+	Check Dataset…	Sprawdź zbiór danych…
+	Choose the folder of a COLMAP dataset.	Wybierz folder zbioru danych COLMAP.
+	Starting a reconstruction is not available yet.	Uruchamianie rekonstrukcji nie jest jeszcze dostępne.
+	Import Result…	Importuj wynik…
+	There are no reconstructions in this project.	W tym projekcie nie ma rekonstrukcji.
+	There is no 3D preview yet.	Nie ma jeszcze podglądu 3D.
+	COLMAP dataset folder	Folder zbioru danych COLMAP
+	Reconstruction result folder	Folder z wynikiem rekonstrukcji
+	{images} images, {cameras} cameras, {points} points	{images} obrazów, {cameras} kamer, {points} punktów
+	Expected time: not measured	Przewidywany czas: nie zmierzono
+	Gaussian points: {n}	Punkty Gaussa: {n}
+	Files are missing	Brakuje plików
+	The size of the scene is not known.	Rozmiar sceny nie jest znany.
+	Check Reconstruction Dataset	Sprawdź zbiór danych do rekonstrukcji
+	Import Reconstruction	Importuj rekonstrukcję
+	List Reconstructions	Wyświetl rekonstrukcje

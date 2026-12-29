@@ -7385,3 +7385,20 @@
 	Spatial Analysis Results	空間分析の結果
 	Apply Spatial Findings	空間分析の結果を適用
 	Add Spatial Markers	空間マーカーを追加
+	3D Reconstruction	3D 再構築
+	Check Dataset…	データセットを確認…
+	Choose the folder of a COLMAP dataset.	COLMAP データセットのフォルダーを選択してください。
+	Starting a reconstruction is not available yet.	再構築の開始はまだ利用できません。
+	Import Result…	結果を読み込む…
+	There are no reconstructions in this project.	このプロジェクトに再構築はありません。
+	There is no 3D preview yet.	3D プレビューはまだありません。
+	COLMAP dataset folder	COLMAP データセットのフォルダー
+	Reconstruction result folder	再構築結果のフォルダー
+	{images} images, {cameras} cameras, {points} points	画像 {images} 枚、カメラ {cameras} 台、点 {points} 個
+	Expected time: not measured	予想時間: 未計測
+	Gaussian points: {n}	ガウス点: {n}
+	Files are missing	ファイルがありません
+	The size of the scene is not known.	シーンの大きさは不明です。
+	Check Reconstruction Dataset	再構築データセットを確認
+	Import Reconstruction	再構築を読み込む
+	List Reconstructions	再構築の一覧

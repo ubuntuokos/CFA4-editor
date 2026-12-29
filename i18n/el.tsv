@@ -7378,3 +7378,20 @@ export.summary	Low	χαμηλή
 	Spatial Analysis Results	Αποτελέσματα χωρικής ανάλυσης
 	Apply Spatial Findings	Εφαρμογή χωρικών αποτελεσμάτων
 	Add Spatial Markers	Προσθήκη χωρικών δεικτών
+	3D Reconstruction	Τρισδιάστατη ανακατασκευή
+	Check Dataset…	Έλεγχος συνόλου δεδομένων…
+	Choose the folder of a COLMAP dataset.	Επιλέξτε τον φάκελο ενός συνόλου δεδομένων COLMAP.
+	Starting a reconstruction is not available yet.	Η έναρξη ανακατασκευής δεν είναι ακόμη διαθέσιμη.
+	Import Result…	Εισαγωγή αποτελέσματος…
+	There are no reconstructions in this project.	Δεν υπάρχουν ανακατασκευές σε αυτό το έργο.
+	There is no 3D preview yet.	Δεν υπάρχει ακόμη τρισδιάστατη προεπισκόπηση.
+	COLMAP dataset folder	Φάκελος συνόλου δεδομένων COLMAP
+	Reconstruction result folder	Φάκελος αποτελέσματος ανακατασκευής
+	{images} images, {cameras} cameras, {points} points	{images} εικόνες, {cameras} κάμερες, {points} σημεία
+	Expected time: not measured	Αναμενόμενος χρόνος: δεν έχει μετρηθεί
+	Gaussian points: {n}	Σημεία Gauss: {n}
+	Files are missing	Λείπουν αρχεία
+	The size of the scene is not known.	Το μέγεθος της σκηνής δεν είναι γνωστό.
+	Check Reconstruction Dataset	Έλεγχος συνόλου δεδομένων ανακατασκευής
+	Import Reconstruction	Εισαγωγή ανακατασκευής
+	List Reconstructions	Λίστα ανακατασκευών

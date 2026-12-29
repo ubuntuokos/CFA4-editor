@@ -7378,3 +7378,20 @@ export.summary	Low	matala
 	Spatial Analysis Results	Tila-analyysin tulokset
 	Apply Spatial Findings	Käytä tila-analyysin tuloksia
 	Add Spatial Markers	Lisää tila-analyysin merkit
+	3D Reconstruction	3D-rekonstruktio
+	Check Dataset…	Tarkista tietojoukko…
+	Choose the folder of a COLMAP dataset.	Valitse COLMAP-tietojoukon kansio.
+	Starting a reconstruction is not available yet.	Rekonstruktiota ei voi vielä käynnistää.
+	Import Result…	Tuo tulos…
+	There are no reconstructions in this project.	Tässä projektissa ei ole rekonstruktioita.
+	There is no 3D preview yet.	3D-esikatselua ei vielä ole.
+	COLMAP dataset folder	COLMAP-tietojoukon kansio
+	Reconstruction result folder	Rekonstruktion tuloskansio
+	{images} images, {cameras} cameras, {points} points	{images} kuvaa, {cameras} kameraa, {points} pistettä
+	Expected time: not measured	Arvioitu aika: ei mitattu
+	Gaussian points: {n}	Gaussin pisteet: {n}
+	Files are missing	Tiedostoja puuttuu
+	The size of the scene is not known.	Kohtauksen kokoa ei tiedetä.
+	Check Reconstruction Dataset	Tarkista rekonstruktion tietojoukko
+	Import Reconstruction	Tuo rekonstruktio
+	List Reconstructions	Luettele rekonstruktiot

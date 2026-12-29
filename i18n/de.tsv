@@ -7397,3 +7397,20 @@
 	Spatial Analysis Results	Ergebnisse der räumlichen Analyse
 	Apply Spatial Findings	Räumliche Ergebnisse anwenden
 	Add Spatial Markers	Räumliche Marker hinzufügen
+	3D Reconstruction	3D-Rekonstruktion
+	Check Dataset…	Datensatz prüfen…
+	Choose the folder of a COLMAP dataset.	Wählen Sie den Ordner eines COLMAP-Datensatzes.
+	Starting a reconstruction is not available yet.	Eine Rekonstruktion kann noch nicht gestartet werden.
+	Import Result…	Ergebnis importieren…
+	There are no reconstructions in this project.	In diesem Projekt gibt es keine Rekonstruktionen.
+	There is no 3D preview yet.	Es gibt noch keine 3D-Vorschau.
+	COLMAP dataset folder	Ordner des COLMAP-Datensatzes
+	Reconstruction result folder	Ordner mit dem Rekonstruktionsergebnis
+	{images} images, {cameras} cameras, {points} points	{images} Bilder, {cameras} Kameras, {points} Punkte
+	Expected time: not measured	Erwartete Dauer: nicht gemessen
+	Gaussian points: {n}	Gauß-Punkte: {n}
+	Files are missing	Dateien fehlen
+	The size of the scene is not known.	Die Größe der Szene ist nicht bekannt.
+	Check Reconstruction Dataset	Rekonstruktionsdatensatz prüfen
+	Import Reconstruction	Rekonstruktion importieren
+	List Reconstructions	Rekonstruktionen auflisten

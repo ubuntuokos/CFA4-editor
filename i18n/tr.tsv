@@ -7377,3 +7377,20 @@ export.summary	Low	düşük
 	Spatial Analysis Results	Uzamsal analiz sonuçları
 	Apply Spatial Findings	Uzamsal sonuçları uygula
 	Add Spatial Markers	Uzamsal işaretçiler ekle
+	3D Reconstruction	3B Yeniden Oluşturma
+	Check Dataset…	Veri Kümesini Denetle…
+	Choose the folder of a COLMAP dataset.	Bir COLMAP veri kümesinin klasörünü seçin.
+	Starting a reconstruction is not available yet.	Yeniden oluşturmayı başlatmak henüz mümkün değil.
+	Import Result…	Sonucu İçe Aktar…
+	There are no reconstructions in this project.	Bu projede yeniden oluşturma yok.
+	There is no 3D preview yet.	Henüz 3B önizleme yok.
+	COLMAP dataset folder	COLMAP veri kümesi klasörü
+	Reconstruction result folder	Yeniden oluşturma sonuç klasörü
+	{images} images, {cameras} cameras, {points} points	{images} görüntü, {cameras} kamera, {points} nokta
+	Expected time: not measured	Beklenen süre: ölçülmedi
+	Gaussian points: {n}	Gauss noktaları: {n}
+	Files are missing	Dosyalar eksik
+	The size of the scene is not known.	Sahnenin boyutu bilinmiyor.
+	Check Reconstruction Dataset	Yeniden Oluşturma Veri Kümesini Denetle
+	Import Reconstruction	Yeniden Oluşturmayı İçe Aktar
+	List Reconstructions	Yeniden Oluşturmaları Listele

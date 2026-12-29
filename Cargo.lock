@@ -2068,6 +2068,7 @@ dependencies = [
  "cfa4-qc",
  "cfa4-rawadapter",
  "cfa4-recipe",
+ "cfa4-recon",
  "cfa4-redline",
  "cfa4-render",
  "cfa4-route",
@@ -3157,6 +3158,17 @@ version = "0.10.0"
 dependencies = [
  "cfa4-approval",
  "cfa4-time",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-recon"
+version = "0.10.0"
+dependencies = [
+ "cfa4-spatial-model",
  "serde",
  "serde_json",
  "sha2",

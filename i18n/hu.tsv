@@ -7666,3 +7666,20 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Spatial Analysis Results	Térbeli elemzés eredményei
 	Apply Spatial Findings	Térbeli eredmények alkalmazása
 	Add Spatial Markers	Térbeli jelölők hozzáadása
+	3D Reconstruction	3D-rekonstrukció
+	Check Dataset…	Adatkészlet ellenőrzése…
+	Choose the folder of a COLMAP dataset.	Válassza ki egy COLMAP-adatkészlet mappáját.
+	Starting a reconstruction is not available yet.	A rekonstrukció indítása még nem érhető el.
+	Import Result…	Eredmény importálása…
+	There are no reconstructions in this project.	Ebben a projektben nincs rekonstrukció.
+	There is no 3D preview yet.	3D-előnézet még nincs.
+	COLMAP dataset folder	COLMAP-adatkészlet mappája
+	Reconstruction result folder	Rekonstrukciós eredmény mappája
+	{images} images, {cameras} cameras, {points} points	{images} kép, {cameras} kamera, {points} pont
+	Expected time: not measured	Várható idő: nincs mérés
+	Gaussian points: {n}	Gauss-pontok: {n}
+	Files are missing	Hiányzó fájlok
+	The size of the scene is not known.	A jelenet mérete nem ismert.
+	Check Reconstruction Dataset	Rekonstrukciós adatkészlet ellenőrzése
+	Import Reconstruction	Rekonstrukció importálása
+	List Reconstructions	Rekonstrukciók listázása

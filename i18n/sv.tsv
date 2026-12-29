@@ -7378,3 +7378,20 @@ export.summary	Low	låg
 	Spatial Analysis Results	Resultat av rumslig analys
 	Apply Spatial Findings	Tillämpa rumsliga resultat
 	Add Spatial Markers	Lägg till rumsliga markörer
+	3D Reconstruction	3D-rekonstruktion
+	Check Dataset…	Kontrollera datauppsättning…
+	Choose the folder of a COLMAP dataset.	Välj mappen för en COLMAP-datauppsättning.
+	Starting a reconstruction is not available yet.	Det går ännu inte att starta en rekonstruktion.
+	Import Result…	Importera resultat…
+	There are no reconstructions in this project.	Det finns inga rekonstruktioner i det här projektet.
+	There is no 3D preview yet.	Det finns ingen 3D-förhandsvisning ännu.
+	COLMAP dataset folder	Mapp för COLMAP-datauppsättning
+	Reconstruction result folder	Mapp med rekonstruktionsresultat
+	{images} images, {cameras} cameras, {points} points	{images} bilder, {cameras} kameror, {points} punkter
+	Expected time: not measured	Förväntad tid: inte uppmätt
+	Gaussian points: {n}	Gausspunkter: {n}
+	Files are missing	Filer saknas
+	The size of the scene is not known.	Scenens storlek är inte känd.
+	Check Reconstruction Dataset	Kontrollera datauppsättning för rekonstruktion
+	Import Reconstruction	Importera rekonstruktion
+	List Reconstructions	Lista rekonstruktioner

@@ -7376,3 +7376,20 @@
 	Spatial Analysis Results	Risultati dell’analisi spaziale
 	Apply Spatial Findings	Applica risultati spaziali
 	Add Spatial Markers	Aggiungi marcatori spaziali
+	3D Reconstruction	Ricostruzione 3D
+	Check Dataset…	Controlla set di dati…
+	Choose the folder of a COLMAP dataset.	Scegli la cartella di un set di dati COLMAP.
+	Starting a reconstruction is not available yet.	Non è ancora possibile avviare una ricostruzione.
+	Import Result…	Importa risultato…
+	There are no reconstructions in this project.	In questo progetto non ci sono ricostruzioni.
+	There is no 3D preview yet.	Non c’è ancora un’anteprima 3D.
+	COLMAP dataset folder	Cartella del set di dati COLMAP
+	Reconstruction result folder	Cartella del risultato della ricostruzione
+	{images} images, {cameras} cameras, {points} points	{images} immagini, {cameras} camere, {points} punti
+	Expected time: not measured	Tempo previsto: non misurato
+	Gaussian points: {n}	Punti gaussiani: {n}
+	Files are missing	File mancanti
+	The size of the scene is not known.	La dimensione della scena non è nota.
+	Check Reconstruction Dataset	Controlla set di dati di ricostruzione
+	Import Reconstruction	Importa ricostruzione
+	List Reconstructions	Elenca ricostruzioni

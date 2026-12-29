@@ -7379,3 +7379,20 @@ export.summary	Low	ниско
 	Spatial Analysis Results	Резултати от пространствения анализ
 	Apply Spatial Findings	Прилагане на пространствените резултати
 	Add Spatial Markers	Добавяне на пространствени маркери
+	3D Reconstruction	3D реконструкция
+	Check Dataset…	Проверка на набор от данни…
+	Choose the folder of a COLMAP dataset.	Изберете папката на COLMAP набор от данни.
+	Starting a reconstruction is not available yet.	Стартирането на реконструкция все още не е достъпно.
+	Import Result…	Импортиране на резултат…
+	There are no reconstructions in this project.	В този проект няма реконструкции.
+	There is no 3D preview yet.	Все още няма 3D преглед.
+	COLMAP dataset folder	Папка с COLMAP набор от данни
+	Reconstruction result folder	Папка с резултата от реконструкцията
+	{images} images, {cameras} cameras, {points} points	{images} изображения, {cameras} камери, {points} точки
+	Expected time: not measured	Очаквано време: не е измерено
+	Gaussian points: {n}	Гаусови точки: {n}
+	Files are missing	Липсват файлове
+	The size of the scene is not known.	Размерът на сцената не е известен.
+	Check Reconstruction Dataset	Проверка на набор за реконструкция
+	Import Reconstruction	Импортиране на реконструкция
+	List Reconstructions	Списък на реконструкциите

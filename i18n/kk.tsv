@@ -7378,3 +7378,20 @@ export.summary	Low	төмен
 	Spatial Analysis Results	Кеңістіктік талдау нәтижелері
 	Apply Spatial Findings	Кеңістіктік нәтижелерді қолдану
 	Add Spatial Markers	Кеңістіктік маркерлер қосу
+	3D Reconstruction	3D қайта құру
+	Check Dataset…	Деректер жинағын тексеру…
+	Choose the folder of a COLMAP dataset.	COLMAP деректер жинағының қалтасын таңдаңыз.
+	Starting a reconstruction is not available yet.	Қайта құруды бастау әзірге қолжетімсіз.
+	Import Result…	Нәтижені импорттау…
+	There are no reconstructions in this project.	Бұл жобада қайта құрулар жоқ.
+	There is no 3D preview yet.	3D алдын ала қарау әзірге жоқ.
+	COLMAP dataset folder	COLMAP деректер жинағының қалтасы
+	Reconstruction result folder	Қайта құру нәтижесінің қалтасы
+	{images} images, {cameras} cameras, {points} points	{images} кескін, {cameras} камера, {points} нүкте
+	Expected time: not measured	Күтілетін уақыт: өлшенбеген
+	Gaussian points: {n}	Гаусс нүктелері: {n}
+	Files are missing	Файлдар жоқ
+	The size of the scene is not known.	Көріністің өлшемі белгісіз.
+	Check Reconstruction Dataset	Қайта құру деректер жинағын тексеру
+	Import Reconstruction	Қайта құруды импорттау
+	List Reconstructions	Қайта құрулар тізімі

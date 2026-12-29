@@ -7384,3 +7384,20 @@
 	Spatial Analysis Results	Hasil analisis spasial
 	Apply Spatial Findings	Terapkan hasil spasial
 	Add Spatial Markers	Tambahkan penanda spasial
+	3D Reconstruction	Rekonstruksi 3D
+	Check Dataset…	Periksa Set Data…
+	Choose the folder of a COLMAP dataset.	Pilih folder set data COLMAP.
+	Starting a reconstruction is not available yet.	Memulai rekonstruksi belum tersedia.
+	Import Result…	Impor Hasil…
+	There are no reconstructions in this project.	Tidak ada rekonstruksi dalam proyek ini.
+	There is no 3D preview yet.	Belum ada pratinjau 3D.
+	COLMAP dataset folder	Folder set data COLMAP
+	Reconstruction result folder	Folder hasil rekonstruksi
+	{images} images, {cameras} cameras, {points} points	{images} gambar, {cameras} kamera, {points} titik
+	Expected time: not measured	Perkiraan waktu: belum diukur
+	Gaussian points: {n}	Titik Gauss: {n}
+	Files are missing	Berkas tidak ditemukan
+	The size of the scene is not known.	Ukuran adegan tidak diketahui.
+	Check Reconstruction Dataset	Periksa Set Data Rekonstruksi
+	Import Reconstruction	Impor Rekonstruksi
+	List Reconstructions	Daftar Rekonstruksi

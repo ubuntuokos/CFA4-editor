@@ -7378,3 +7378,20 @@ export.summary	Low	niska
 	Spatial Analysis Results	Rezultati prostorne analize
 	Apply Spatial Findings	Primijeni prostorne rezultate
 	Add Spatial Markers	Dodaj prostorne oznake
+	3D Reconstruction	3D rekonstrukcija
+	Check Dataset…	Provjeri skup podataka…
+	Choose the folder of a COLMAP dataset.	Odaberite mapu COLMAP skupa podataka.
+	Starting a reconstruction is not available yet.	Pokretanje rekonstrukcije još nije dostupno.
+	Import Result…	Uvezi rezultat…
+	There are no reconstructions in this project.	U ovom projektu nema rekonstrukcija.
+	There is no 3D preview yet.	3D pregled još ne postoji.
+	COLMAP dataset folder	Mapa COLMAP skupa podataka
+	Reconstruction result folder	Mapa s rezultatom rekonstrukcije
+	{images} images, {cameras} cameras, {points} points	{images} slika, {cameras} kamera, {points} točaka
+	Expected time: not measured	Očekivano vrijeme: nije izmjereno
+	Gaussian points: {n}	Gaussove točke: {n}
+	Files are missing	Datoteke nedostaju
+	The size of the scene is not known.	Veličina scene nije poznata.
+	Check Reconstruction Dataset	Provjeri skup podataka za rekonstrukciju
+	Import Reconstruction	Uvezi rekonstrukciju
+	List Reconstructions	Popis rekonstrukcija

@@ -7445,6 +7445,20 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "reconstruction.rs",
+   "name": "Reconstruction"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "reconstruction.rs",
+   "name": "ReconstructionFile"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "scene3d.rs",
    "name": "AnimationTrack"
   },
@@ -14990,6 +15004,11 @@
    "from": "cfa4-engine/recipes.rs",
    "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/recon.rs",
+   "item": "reconstruction",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/redline.rs",

@@ -7359,3 +7359,20 @@
 	Spatial Analysis Results	Результаты пространственного анализа
 	Apply Spatial Findings	Применить пространственные результаты
 	Add Spatial Markers	Добавить пространственные маркеры
+	3D Reconstruction	3D-реконструкция
+	Check Dataset…	Проверить набор данных…
+	Choose the folder of a COLMAP dataset.	Выберите папку набора данных COLMAP.
+	Starting a reconstruction is not available yet.	Запуск реконструкции пока недоступен.
+	Import Result…	Импортировать результат…
+	There are no reconstructions in this project.	В этом проекте нет реконструкций.
+	There is no 3D preview yet.	3D-предпросмотра пока нет.
+	COLMAP dataset folder	Папка набора данных COLMAP
+	Reconstruction result folder	Папка с результатом реконструкции
+	{images} images, {cameras} cameras, {points} points	{images} изображений, {cameras} камер, {points} точек
+	Expected time: not measured	Ожидаемое время: не измерено
+	Gaussian points: {n}	Гауссовы точки: {n}
+	Files are missing	Файлы отсутствуют
+	The size of the scene is not known.	Размер сцены неизвестен.
+	Check Reconstruction Dataset	Проверить набор данных для реконструкции
+	Import Reconstruction	Импортировать реконструкцию
+	List Reconstructions	Список реконструкций

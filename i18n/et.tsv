@@ -7378,3 +7378,20 @@ export.summary	Low	madal
 	Spatial Analysis Results	Ruumilise analüüsi tulemused
 	Apply Spatial Findings	Rakenda ruumilised tulemused
 	Add Spatial Markers	Lisa ruumilised markerid
+	3D Reconstruction	3D-rekonstrueerimine
+	Check Dataset…	Kontrolli andmestikku…
+	Choose the folder of a COLMAP dataset.	Valige COLMAP-andmestiku kaust.
+	Starting a reconstruction is not available yet.	Rekonstrueerimist ei saa veel käivitada.
+	Import Result…	Impordi tulemus…
+	There are no reconstructions in this project.	Selles projektis pole rekonstruktsioone.
+	There is no 3D preview yet.	3D-eelvaadet veel pole.
+	COLMAP dataset folder	COLMAP-andmestiku kaust
+	Reconstruction result folder	Rekonstrueerimise tulemuse kaust
+	{images} images, {cameras} cameras, {points} points	{images} pilti, {cameras} kaamerat, {points} punkti
+	Expected time: not measured	Eeldatav aeg: mõõtmata
+	Gaussian points: {n}	Gaussi punktid: {n}
+	Files are missing	Failid puuduvad
+	The size of the scene is not known.	Stseeni suurus pole teada.
+	Check Reconstruction Dataset	Kontrolli rekonstrueerimise andmestikku
+	Import Reconstruction	Impordi rekonstruktsioon
+	List Reconstructions	Loetle rekonstruktsioonid
