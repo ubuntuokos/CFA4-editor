@@ -7305,3 +7305,31 @@ export.summary	Low	nízká
 	Import layered image	Import obrázku s vrstvami
 	{name} has several layers. How should it be imported?	{name} má několik vrstev. Jak se má importovat?
 	As layers	Jako vrstvy
+	Spatial Analysis	Prostorová analýza
+	Objects	Objekty
+	Motion and Events	Pohyb a události
+	Object Boxes	Rámečky objektů
+	There are no tracked objects in this project.	V tomto projektu nejsou žádné sledované objekty.
+	No class	Bez třídy
+	Zones	Zóny
+	Draw Zone	Nakreslit zónu
+	Draw Line	Nakreslit čáru
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klikejte na rohy v monitoru programu. Enter zónu uzavře, Esc kreslení zruší.
+	Click the two ends on the Program monitor. Esc cancels.	Klikněte na oba konce v monitoru programu. Esc kreslení zruší.
+	Shortest stay that is listed	Nejkratší uváděný pobyt
+	Enters	Vstoupí
+	Leaves	Odejde
+	Stays	Zůstává
+	Crosses	Překročí
+	Draw a zone or a line, then analyze the tracked objects.	Nakreslete zónu nebo čáru a pak analyzujte sledované objekty.
+	The sequence changed since this analysis. Analyze again.	Sekvence se od této analýzy změnila. Analyzujte znovu.
+	No object reached a zone or a line.	Žádný objekt nedosáhl zóny ani čáry.
+	{shown} of {total} events	{shown} z {total} událostí
+	Set Zone	Nastavit zónu
+	Remove Zone	Odebrat zónu
+	List Zones	Vypsat zóny
+	Analyze Zones	Analyzovat zóny
+	Zone Analysis Results	Výsledky analýzy zón
+	Set Spatial Overlay	Nastavit prostorovou vrstvu
+	Add Zone	Přidat zónu
+	Change Zone	Změnit zónu

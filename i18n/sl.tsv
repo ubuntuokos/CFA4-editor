@@ -7308,3 +7308,31 @@ export.summary	Low	nizka
 	Import layered image	Uvoz slike s plastmi
 	{name} has several layers. How should it be imported?	{name} ima več plasti. Kako naj se uvozi?
 	As layers	Kot plasti
+	Spatial Analysis	Prostorska analiza
+	Objects	Predmeti
+	Motion and Events	Gibanje in dogodki
+	Object Boxes	Okvirji predmetov
+	There are no tracked objects in this project.	V tem projektu ni sledenih predmetov.
+	No class	Brez razreda
+	Zones	Območja
+	Draw Zone	Nariši območje
+	Draw Line	Nariši črto
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Kliknite vogale na programskem monitorju. Enter zapre območje, Esc prekliče.
+	Click the two ends on the Program monitor. Esc cancels.	Kliknite oba konca na programskem monitorju. Esc prekliče.
+	Shortest stay that is listed	Najkrajše navedeno zadrževanje
+	Enters	Vstopi
+	Leaves	Izstopi
+	Stays	Se zadržuje
+	Crosses	Prečka
+	Draw a zone or a line, then analyze the tracked objects.	Narišite območje ali črto, nato analizirajte sledene predmete.
+	The sequence changed since this analysis. Analyze again.	Sekvenca se je po tej analizi spremenila. Analizirajte znova.
+	No object reached a zone or a line.	Noben predmet ni dosegel območja ali črte.
+	{shown} of {total} events	{shown} od {total} dogodkov
+	Set Zone	Nastavi območje
+	Remove Zone	Odstrani območje
+	List Zones	Naštej območja
+	Analyze Zones	Analiziraj območja
+	Zone Analysis Results	Rezultati analize območij
+	Set Spatial Overlay	Nastavi prostorsko prekrivanje
+	Add Zone	Dodaj območje
+	Change Zone	Spremeni območje

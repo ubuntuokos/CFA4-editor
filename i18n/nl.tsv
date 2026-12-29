@@ -7305,3 +7305,31 @@ export.summary	Low	laag
 	Import layered image	Afbeelding met lagen importeren
 	{name} has several layers. How should it be imported?	{name} heeft meerdere lagen. Hoe moet het worden geïmporteerd?
 	As layers	Als lagen
+	Spatial Analysis	Ruimtelijke analyse
+	Objects	Objecten
+	Motion and Events	Beweging en gebeurtenissen
+	Object Boxes	Objectkaders
+	There are no tracked objects in this project.	Dit project bevat geen gevolgde objecten.
+	No class	Geen klasse
+	Zones	Zones tonen
+	Draw Zone	Zone tekenen
+	Draw Line	Lijn tekenen
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik op de hoeken in de programmamonitor. Enter sluit de zone, Esc annuleert.
+	Click the two ends on the Program monitor. Esc cancels.	Klik op de twee uiteinden in de programmamonitor. Esc annuleert.
+	Shortest stay that is listed	Kortste verblijf dat wordt vermeld
+	Enters	Komt binnen
+	Leaves	Gaat weg
+	Stays	Blijft
+	Crosses	Kruist
+	Draw a zone or a line, then analyze the tracked objects.	Teken een zone of lijn en analyseer daarna de gevolgde objecten.
+	The sequence changed since this analysis. Analyze again.	De sequentie is sinds deze analyse gewijzigd. Analyseer opnieuw.
+	No object reached a zone or a line.	Geen enkel object bereikte een zone of lijn.
+	{shown} of {total} events	{shown} van {total} gebeurtenissen
+	Set Zone	Zone instellen
+	Remove Zone	Zone verwijderen
+	List Zones	Zones weergeven
+	Analyze Zones	Zones analyseren
+	Zone Analysis Results	Resultaten van zoneanalyse
+	Set Spatial Overlay	Ruimtelijke overlay instellen
+	Add Zone	Zone toevoegen
+	Change Zone	Zone wijzigen

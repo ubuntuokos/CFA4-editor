@@ -7308,3 +7308,31 @@ export.summary	Low	ниско
 	Import layered image	Импортиране на изображение със слоеве
 	{name} has several layers. How should it be imported?	{name} има няколко слоя. Как да бъде импортирано?
 	As layers	Като слоеве
+	Spatial Analysis	Пространствен анализ
+	Objects	Обекти
+	Motion and Events	Движение и събития
+	Object Boxes	Рамки на обектите
+	There are no tracked objects in this project.	В този проект няма проследени обекти.
+	No class	Без клас
+	Zones	Зони
+	Draw Zone	Начертай зона
+	Draw Line	Начертай линия
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Щракнете върху ъглите в програмния монитор. Enter затваря зоната, Esc отказва.
+	Click the two ends on the Program monitor. Esc cancels.	Щракнете върху двата края в програмния монитор. Esc отказва.
+	Shortest stay that is listed	Най-кратък престой в списъка
+	Enters	Влиза
+	Leaves	Излиза
+	Stays	Остава
+	Crosses	Пресича
+	Draw a zone or a line, then analyze the tracked objects.	Начертайте зона или линия, след което анализирайте проследените обекти.
+	The sequence changed since this analysis. Analyze again.	Секвенцията е променена след този анализ. Анализирайте отново.
+	No object reached a zone or a line.	Никой обект не достигна зона или линия.
+	{shown} of {total} events	{shown} от {total} събития
+	Set Zone	Задай зона
+	Remove Zone	Премахни зона
+	List Zones	Изброй зоните
+	Analyze Zones	Анализирай зоните
+	Zone Analysis Results	Резултати от анализа на зоните
+	Set Spatial Overlay	Задай пространствен слой
+	Add Zone	Добави зона
+	Change Zone	Промени зона

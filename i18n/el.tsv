@@ -7307,3 +7307,31 @@ export.summary	Low	χαμηλή
 	Import layered image	Εισαγωγή εικόνας με επίπεδα
 	{name} has several layers. How should it be imported?	Το {name} έχει πολλά επίπεδα. Πώς να εισαχθεί;
 	As layers	Ως επίπεδα
+	Spatial Analysis	Χωρική ανάλυση
+	Objects	Αντικείμενα
+	Motion and Events	Κίνηση και συμβάντα
+	Object Boxes	Πλαίσια αντικειμένων
+	There are no tracked objects in this project.	Δεν υπάρχουν παρακολουθούμενα αντικείμενα σε αυτό το έργο.
+	No class	Χωρίς κλάση
+	Zones	Ζώνες
+	Draw Zone	Σχεδίαση ζώνης
+	Draw Line	Σχεδίαση γραμμής
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Κάντε κλικ στις γωνίες στην οθόνη προγράμματος. Το Enter κλείνει τη ζώνη, το Esc ακυρώνει.
+	Click the two ends on the Program monitor. Esc cancels.	Κάντε κλικ στα δύο άκρα στην οθόνη προγράμματος. Το Esc ακυρώνει.
+	Shortest stay that is listed	Η συντομότερη παραμονή που εμφανίζεται
+	Enters	Εισέρχεται
+	Leaves	Εξέρχεται
+	Stays	Παραμένει
+	Crosses	Διασχίζει
+	Draw a zone or a line, then analyze the tracked objects.	Σχεδιάστε μια ζώνη ή γραμμή και μετά αναλύστε τα παρακολουθούμενα αντικείμενα.
+	The sequence changed since this analysis. Analyze again.	Η ακολουθία άλλαξε μετά από αυτή την ανάλυση. Αναλύστε ξανά.
+	No object reached a zone or a line.	Κανένα αντικείμενο δεν έφτασε σε ζώνη ή γραμμή.
+	{shown} of {total} events	{shown} από {total} συμβάντα
+	Set Zone	Ορισμός ζώνης
+	Remove Zone	Αφαίρεση ζώνης
+	List Zones	Λίστα ζωνών
+	Analyze Zones	Ανάλυση ζωνών
+	Zone Analysis Results	Αποτελέσματα ανάλυσης ζωνών
+	Set Spatial Overlay	Ορισμός χωρικής επικάλυψης
+	Add Zone	Προσθήκη ζώνης
+	Change Zone	Αλλαγή ζώνης

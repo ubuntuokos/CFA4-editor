@@ -7307,3 +7307,31 @@ export.summary	Low	niska
 	Import layered image	Uvoz slike sa slojevima
 	{name} has several layers. How should it be imported?	{name} ima više slojeva. Kako je uvesti?
 	As layers	Kao slojeve
+	Spatial Analysis	Prostorna analiza
+	Objects	Objekti
+	Motion and Events	Kretanje i događaji
+	Object Boxes	Okviri objekata
+	There are no tracked objects in this project.	U ovom projektu nema praćenih objekata.
+	No class	Bez klase
+	Zones	Zone
+	Draw Zone	Nacrtaj zonu
+	Draw Line	Nacrtaj crtu
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Kliknite kutove na programskom monitoru. Enter zatvara zonu, Esc odustaje.
+	Click the two ends on the Program monitor. Esc cancels.	Kliknite oba kraja na programskom monitoru. Esc odustaje.
+	Shortest stay that is listed	Najkraći navedeni boravak
+	Enters	Ulazi
+	Leaves	Izlazi
+	Stays	Boravi
+	Crosses	Prelazi
+	Draw a zone or a line, then analyze the tracked objects.	Nacrtajte zonu ili crtu, zatim analizirajte praćene objekte.
+	The sequence changed since this analysis. Analyze again.	Sekvenca se promijenila nakon ove analize. Analizirajte ponovno.
+	No object reached a zone or a line.	Nijedan objekt nije dosegnuo zonu ni crtu.
+	{shown} of {total} events	{shown} od {total} događaja
+	Set Zone	Postavi zonu
+	Remove Zone	Ukloni zonu
+	List Zones	Popiši zone
+	Analyze Zones	Analiziraj zone
+	Zone Analysis Results	Rezultati analize zona
+	Set Spatial Overlay	Postavi prostorni sloj
+	Add Zone	Dodaj zonu
+	Change Zone	Promijeni zonu

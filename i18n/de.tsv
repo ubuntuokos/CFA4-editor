@@ -7326,3 +7326,31 @@
 	Import layered image	Ebenenbild importieren
 	{name} has several layers. How should it be imported?	{name} hat mehrere Ebenen. Wie soll importiert werden?
 	As layers	Als Ebenen
+	Spatial Analysis	Räumliche Analyse
+	Objects	Objekte
+	Motion and Events	Bewegung und Ereignisse
+	Object Boxes	Objektrahmen
+	There are no tracked objects in this project.	In diesem Projekt gibt es keine verfolgten Objekte.
+	No class	Keine Klasse
+	Zones	Zonen
+	Draw Zone	Zone zeichnen
+	Draw Line	Linie zeichnen
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klicke auf dem Programmmonitor die Ecken an. Enter schließt die Zone, Esc bricht ab.
+	Click the two ends on the Program monitor. Esc cancels.	Klicke auf dem Programmmonitor die beiden Enden an. Esc bricht ab.
+	Shortest stay that is listed	Kürzester Aufenthalt, der aufgeführt wird
+	Enters	Betritt
+	Leaves	Verlässt
+	Stays	Bleibt
+	Crosses	Überquert
+	Draw a zone or a line, then analyze the tracked objects.	Zeichne eine Zone oder Linie und analysiere dann die verfolgten Objekte.
+	The sequence changed since this analysis. Analyze again.	Die Sequenz hat sich seit dieser Analyse geändert. Analysiere erneut.
+	No object reached a zone or a line.	Kein Objekt hat eine Zone oder Linie erreicht.
+	{shown} of {total} events	{shown} von {total} Ereignissen
+	Set Zone	Zone festlegen
+	Remove Zone	Zone entfernen
+	List Zones	Zonen auflisten
+	Analyze Zones	Zonen analysieren
+	Zone Analysis Results	Ergebnisse der Zonenanalyse
+	Set Spatial Overlay	Räumliche Überlagerung festlegen
+	Add Zone	Zone hinzufügen
+	Change Zone	Zone ändern

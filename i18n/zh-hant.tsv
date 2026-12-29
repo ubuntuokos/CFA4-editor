@@ -7304,3 +7304,31 @@ export.summary	Low	低
 	Import layered image	匯入分層影像
 	{name} has several layers. How should it be imported?	{name} 有多個圖層。要如何匯入？
 	As layers	作為圖層
+	Spatial Analysis	空間分析
+	Objects	物件
+	Motion and Events	動作與事件
+	Object Boxes	物件外框
+	There are no tracked objects in this project.	此專案中沒有已追蹤的物件。
+	No class	無類別
+	Zones	區域
+	Draw Zone	繪製區域
+	Draw Line	繪製線條
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	在節目監視器中按一下各個角點。按 Enter 封閉區域，按 Esc 取消。
+	Click the two ends on the Program monitor. Esc cancels.	在節目監視器中按一下兩個端點。按 Esc 取消。
+	Shortest stay that is listed	列出的最短停留時間
+	Enters	進入
+	Leaves	離開
+	Stays	停留
+	Crosses	越過
+	Draw a zone or a line, then analyze the tracked objects.	先繪製區域或線條，然後分析已追蹤的物件。
+	The sequence changed since this analysis. Analyze again.	此次分析後序列已變更。請重新分析。
+	No object reached a zone or a line.	沒有物件到達區域或線條。
+	{shown} of {total} events	{total} 個事件中的 {shown} 個
+	Set Zone	設定區域
+	Remove Zone	移除區域
+	List Zones	列出區域
+	Analyze Zones	分析區域
+	Zone Analysis Results	區域分析結果
+	Set Spatial Overlay	設定空間疊加層
+	Add Zone	新增區域
+	Change Zone	變更區域
