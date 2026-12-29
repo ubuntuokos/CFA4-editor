@@ -5,12 +5,14 @@ that don't fit in a "More transport controls" menu."""
 from __future__ import annotations
 
 from collections.abc import Callable
+import re
 from dataclasses import dataclass
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF, QResizeEvent, QShowEvent
+from PySide6.QtGui import QKeySequence, QAction, QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QMenu, QToolButton, QWidget
 
+from ..commands import qt_shortcut
 from ..i18n import N_, tr
 from ..design import content_panels as CP
 from ..design import scale
@@ -19,6 +21,7 @@ BUTTON = 28  # egui's TRANSPORT_BUTTON
 ICON = 18
 ICON_COLOR = QColor(CP.TRANSPORT_ICON)
 ACCENT = QColor(CP.TRANSPORT_ACCENT)
+_KEY_HINT = re.compile(r"\s*[(（](?:[^()（）]|[()])*?[)）]\s*$")
 
 
 @dataclass(frozen=True)
@@ -58,6 +61,14 @@ SOURCE_BUTTONS: tuple[TransportDef, ...] = (
     TransportDef("exportFrame", "exportFrame", "camera", N_("Export Frame")),
     TransportDef("proxies", "media.toggleProxies", "proxy", N_("Toggle Proxies")),
 )
+
+
+def tooltip_with_key(label: str, keys: str) -> str:
+    """``label`` with its trailing "(key)" replaced by ``keys`` (the engine's spelling)."""
+    base = _KEY_HINT.sub("", label)
+    q = qt_shortcut(keys)
+    native = QKeySequence(q).toString(QKeySequence.SequenceFormat.NativeText) if q else ""
+    return f"{base} ({native})" if native else base
 
 
 def _icon_path(name: str) -> tuple[QPainterPath, QPainterPath]:
@@ -187,6 +198,13 @@ class TransportBar(QWidget):
 
     triggered = Signal(str)  # command
     hidden_changed = Signal(list)
+
+    def set_shortcuts(self, keys: dict[str, str]) -> None:
+        """Tooltips name the current key of their command, not the default one in the label
+        (upstream #3746); ``keys`` is command id → its key ("" for none)."""
+        for d in self.defs:
+            if d.command in keys and d.key in self.buttons:
+                self.buttons[d.key].setToolTip(tooltip_with_key(tr(d.label), keys[d.command]))
 
     def __init__(self, prefix: str, defs: tuple[TransportDef, ...], hidden: list[str], parent: QWidget | None = None) -> None:
         super().__init__(parent)

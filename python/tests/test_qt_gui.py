@@ -17425,3 +17425,13 @@ def test_timeline_middle_drag_scrolls(app) -> None:  # type: ignore[no-untyped-d
     canvas._pan = (QtCore.QPointF(300, 100), 10 * TICKS_PER_SECOND, 0, 0)
     canvas._pan_to(QtCore.QPointF(250, 100))
     assert canvas.scroll_ticks == 15 * TICKS_PER_SECOND
+
+
+def test_transport_tooltips_name_the_current_key(app) -> None:  # type: ignore[no-untyped-def]
+    """A remapped command's button shows its new key; an unbound one none."""
+    from cfa4_qt.panels.transport import tooltip_with_key
+
+    assert tooltip_with_key("Add Marker (M)", "K") == "Add Marker (K)"
+    assert tooltip_with_key("Lift (;)", "") == "Lift"
+    assert tooltip_with_key("Play-Stop Toggle (Space)", "Cmd+Space") == "Play-Stop Toggle (Ctrl+Space)"
+    assert tooltip_with_key("マーカーを追加（M）", "M") == "マーカーを追加 (M)"

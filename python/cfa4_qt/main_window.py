@@ -2379,6 +2379,9 @@ class MainWindow(QMainWindow):
     def _on_commands(self, result: Any, _binary: bytes | None) -> None:
         self.registry.load(result)
         self._build_menus()
+        keys = {cid: cmd.shortcut or "" for cid, cmd in self.registry.commands.items()}
+        for monitor in (self.monitor, self.source_monitor):
+            monitor.transport.set_shortcuts(keys)
 
     # ----- keyboard shortcuts -----
     def register_local_commands(self) -> None:
