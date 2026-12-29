@@ -41,6 +41,16 @@ it checked and why. `--smoke [--screenshot out.png]`
 starts, waits for the engine, and quits (CI). `--no-autosave` turns off the auto-save and
 crash-recovery journal, `--data-dir` moves it.
 
+**Subtitler (separate subtitle editor, F3.5).** `cfa4-qt --subtitles [FILE…]` starts the same GUI and the same
+engine but shows only the Subtitler: the Text panel's Captions tab in a window of its own, without the video
+editor (SUBTITLE-STUDIO-PLAN-001, VISION 2.7, decision D1). The `.ass .ssa .srt .vtt` FILEs are imported as
+caption tracks (`captions.import`; the import makes the sequence itself); File ▸ Open…, drops, Export captions…,
+and Open in Full Editor, which gives the Text panel back to the editor. The window borrows the editor's own panel,
+so commands, caption model, revisions and settings are shared, nothing is copied. The packaged
+`io.github.ubuntuokos.cfa4.subtitles.desktop` is the same `cfa4-qt` with `--subtitles`; its `Exec=` line is the
+only one that changes when the ADR 0014 launcher exists. It takes the system's `text/x-ssa`, `application/x-subrip`
+and `text/vtt` types; the main program's entry does not. Packaging it is F3.9.
+
 **Quick Clip (quick mode).** `cfa4-qt --quick-clip [FILE…]` starts in the quick mode instead of the
 full editor (CFA4-CFA3-CREATIVE-001 0.4 §2, F1): one window for a short vertical video. Media FILEs become a
 new quick clip (imported, back to back, reframed to 9:16 with Auto Reframe); a `.fcproj` opens with its quick
