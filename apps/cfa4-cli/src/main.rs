@@ -224,6 +224,12 @@ SUBCOMMANDS
   mcp                           MCP server on stdio (headless, or --bridge to the live app);
                                 --budget BYTES cuts a tool result larger than BYTES (1024 to
                                 67108864) to a summary with a ctx:// reference (docs/agents.md)
+  agent-host [--project FILE|--demo]
+                                the confined AgentHost of the AI jobs (CFA4-AI-JOBS-001 WP8):
+                                loads the project read-only, applies the AgentHost sandbox
+                                profile (strict: it does not start without it), then answers
+                                JSON-line tool calls on stdin/stdout; queries run, a writing
+                                command comes back as a proposal and never runs here
   serve [--autosave]            headless engine server for the CFA4 Qt 6 GUI: JSON lines on
                                 stdin/stdout with binary frames (docs/qt-gui.md); --autosave
                                 starts auto-save and the crash-recovery journal in the data dir
@@ -328,6 +334,8 @@ impl Backend {
     }
 
     async fn exec(&mut self, id: &str, mut params: Value) -> Result<Value, String> {
+        // F3.4 (AC-16): the CLI must say which caption revision it edits (`"expectedRevision": "any"` overwrites knowingly)
+        cfa4_engine::caption_revision::require_expected(id, &params).map_err(|e| e.to_string())?;
         match self {
             // this process exits after the command, so a background export would never be written:
             // long commands wait unless the caller says otherwise (#2342)
@@ -1026,6 +1034,23 @@ async fn cli() {
             check_offline(&a, &offline, &format!("render: {out}"));
             diag(format_args!("rendered {}x{} in {:.1} ms → {out}", img.w, img.h, dt.as_secs_f64() * 1000.0));
         }
+        "agent-host" => {
+            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir"]) {
+                usage(format!("unknown agent-host option `{opt}`"));
+            }
+            let Backend::Local(mut s) = Backend::open(&a) else { usage("agent-host is headless; it cannot use --bridge") };
+            // the project is loaded before the confinement (the profile makes it read-only), then nothing
+            // untrusted is read until the process is confined: strict, no fallback
+            if let Err(e) = cfa4_engine::agent_host::confine(&s) {
+                diag(format_args!("cfa4-cli agent-host: cannot confine the process ({e}); the host does not start"));
+                std::process::exit(1);
+            }
+            let stdin = std::io::stdin();
+            if let Err(e) = cfa4_engine::agent_host::serve(&mut s, stdin.lock(), std::io::stdout().lock()) {
+                diag(format_args!("cfa4-cli agent-host: {e}"));
+                std::process::exit(1);
+            }
+        }
         "serve" => {
             if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--autosave", "--no-db", "--confine"]) {
                 usage(format!("unknown serve option `{opt}`"));
@@ -1050,6 +1075,11 @@ async fn cli() {
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mirror::SessionMirror::start(c, std::time::Duration::from_secs(5))) {
                     Ok(mirror) => s.tasks.set_journal(Box::new(mirror)),
                     Err(e) => diag(format_args!("cfa4-cli serve: the task record in PostgreSQL is off ({e}); tasks run as before")),
+                }
+                // reading that record back (`tasks.history`, CFA4-TASK-CONTROL-CENTER-001 T2)
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::history::StoreHistory::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(history) => s.tasks.set_history(std::sync::Arc::new(history)),
+                    Err(e) => diag(format_args!("cfa4-cli serve: the task history is off ({e}); tasks run as before")),
                 }
                 // the media index (CFA4-MEDIA-INTELLIGENCE-001 F1): search and status; without it the `mi.*` commands say so
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mi_engine::StoreIndex::start(c, std::time::Duration::from_secs(5))) {

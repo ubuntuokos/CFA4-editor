@@ -243,4 +243,31 @@
 	False color level {n}	False colour level {n}
 	Save the clip's color effects as a .cube or .clf LUT	Save the clip's colour effects as a .cube or .clf LUT
 	not a per-pixel color effect	not a per-pixel colour effect
+	Camera control is not available in this package.	Camera control is not available in this package.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	The studio {name} could not be loaded: {error}
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.
+	The file stores no merged picture: it was built from the layers.	The file stores no merged picture: it was built from the layers.
+	16 bits per channel were reduced to 8.	16 bits per channel were reduced to 8.
+	Text came in as pixels and cannot be edited.	Text came in as pixels and cannot be edited.
+	A smart object came in as its stored pixels.	A smart object came in as its stored pixels.
+	Layer effects were left out.	Layer effects were left out.
+	A vector mask was left out.	A vector mask was left out.
+	An adjustment or fill layer was left out.	An adjustment or fill layer was left out.
+	Layer data that is not understood was skipped.	Layer data that is not understood was skipped.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.
+	Clipping to a group is not supported: the layer was imported unclipped.	Clipping to a group is not supported: the layer was imported unclipped.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.
+	The blend mode is not supported and was imported as Normal.	The blend mode is not supported and was imported as Normal.
+	A pass-through group with less than full opacity can look different.	A pass-through group with less than full opacity can look different.
+	An empty layer was left out.	An empty layer was left out.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	The licence of this model has not been accepted yet. Accept it in the Model Manager.
+	Number Color	Number Colour
+	Import layered image	Import layered image
+	{name} has several layers. How should it be imported?	{name} has several layers. How should it be imported?
+	Merged	Merged
+	As layers	As layers
+	Draw a zone or a line, then analyze the tracked objects.	Draw a zone or a line, then analyse the tracked objects.
+	The sequence changed since this analysis. Analyze again.	The sequence changed since this analysis. Analyse again.
+	Analyze Zones	Analyse Zones
 	Use embedded ICC color profiles in still images	Use embedded ICC colour profiles in still images

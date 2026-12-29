@@ -1027,6 +1027,9 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 seed(),
             ],
         ),
+        // CFA4's own: strokes painted on the clip (CFA4-IMAGE-INTELLIGENCE-001 K2); they are
+        // drawn with the `paint.*` commands, not with parameters.
+        EffectDef { accelerated: false, ..video("paint", "Paint", GENERATE, vec![]) },
         // ---- Time ----
         video("posterize_time", "Posterize Time", TIME, vec![fs("rate", "Frame Rate", 12.0, (0.1, 99.0), (1.0, 60.0), "", 2)]),
         // CFA4's own (not in Premiere's bin): time displacement along one axis of the frame.

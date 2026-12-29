@@ -149,6 +149,13 @@ def path_params(
         return {"path": path} if path else {"__cancel__": True}
     if cid == "export.batchShots":  # the marker kind, the folder and whether the queue starts now
         return batch_shots_params(parent, command, project_path, given or {})
+    if cid == "captions.import":
+        patterns = " ".join(f"*.{e}" for e in CAPTION_IMPORT_EXTENSIONS)
+        filt = tr("Caption files") + f" ({patterns});;" + tr("All files") + " (*)"
+        path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), locations.start_dir("import", project_path), filt)
+        if path:
+            locations.remember("import", path)
+        return {"path": path} if path else {"__cancel__": True}
     if cid.startswith("file.import") and "paths" in names:
         paths, _ = QFileDialog.getOpenFileNames(parent, tr(command.label), locations.start_dir("import", project_path), tr("All files") + " (*)")
         if paths:
@@ -233,14 +240,17 @@ CAPTION_FORMATS = (
     ("ttml", "TTML (IMSC1)"),
     ("dfxp", "DFXP (TTML1)"),
     ("smptett", "SMPTE-TT (ST 2052-1)"),
+    ("ass", "Advanced SubStation Alpha (ASS)"),
 )
+# what `captions.import` reads: the export formats plus SubStation's older .ssa (read as ASS)
+CAPTION_IMPORT_EXTENSIONS = ("srt", "vtt", "webvtt", "scc", "mcc", "stl", "ttml", "dfxp", "xml", "ass", "ssa")
 CAPTION_FORMAT_KEY = "captionExport/format"  # the format written last, offered next time
 
 
 def caption_format(name: Any) -> str | None:
     """The extension of the caption format ``name`` names (an extension or the engine's names)."""
     key = str(name or "").strip().lstrip(".").lower()
-    aliases = {"subrip": "srt", "webvtt": "vtt", "ebu": "stl", "ebu stl": "stl", "imsc1": "ttml", "xml": "ttml", "smpte-tt": "smptett", "st2052": "smptett"}
+    aliases = {"subrip": "srt", "webvtt": "vtt", "ebu": "stl", "ebu stl": "stl", "imsc1": "ttml", "xml": "ttml", "smpte-tt": "smptett", "st2052": "smptett", "ssa": "ass", "substation alpha": "ass"}
     key = aliases.get(key, key)
     return key if any(key == ext for ext, _ in CAPTION_FORMATS) else None
 

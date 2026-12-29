@@ -1,0 +1,34 @@
+diff -ru /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pliron-llvm-0.19.0/src/llvm_sys/target.rs vendor/pliron-llvm/src/llvm_sys/target.rs
+--- /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pliron-llvm-0.19.0/src/llvm_sys/target.rs	2006-07-24 01:21:28.000000000 +0000
++++ vendor/pliron-llvm/src/llvm_sys/target.rs	2026-12-24 08:43:28.057501329 +0000
+@@ -12,11 +12,7 @@
+     LLVMTypeKind,
+     core::LLVMDisposeMessage,
+     target::{
+-        LLVM_InitializeAllAsmParsers, LLVM_InitializeAllAsmPrinters,
+-        LLVM_InitializeAllDisassemblers, LLVM_InitializeAllTargetInfos,
+-        LLVM_InitializeAllTargetMCs, LLVM_InitializeAllTargets, LLVM_InitializeNativeAsmParser,
+-        LLVM_InitializeNativeAsmPrinter, LLVM_InitializeNativeDisassembler,
+-        LLVM_InitializeNativeTarget, LLVMABIAlignmentOfType, LLVMABISizeOfType,
++        LLVMABIAlignmentOfType, LLVMABISizeOfType,
+         LLVMCopyStringRepOfTargetData, LLVMCreateTargetData, LLVMDisposeTargetData,
+         LLVMOffsetOfElement, LLVMPointerSizeForAS, LLVMPreferredAlignmentOfType,
+         LLVMSizeOfTypeInBits, LLVMStoreSizeOfType, LLVMTargetDataRef,
+@@ -27,6 +23,17 @@
+         LLVMRelocMode,
+     },
+ };
++// SPIKE PATCH: llvm-sys built with `disable-alltargets-init` (as cubecl-llvm requires) has no wrappers.
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeAllAsmParsers() {}
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeAllAsmPrinters() {}
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeAllDisassemblers() {}
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeAllTargetInfos() {}
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeAllTargetMCs() {}
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeAllTargets() {}
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeNativeAsmParser() -> i32 { 0 }
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeNativeAsmPrinter() -> i32 { 0 }
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeNativeDisassembler() -> i32 { 0 }
++#[allow(non_snake_case)] unsafe fn LLVM_InitializeNativeTarget() -> i32 { 0 }
+ use std::{
+     mem::MaybeUninit,
+     sync::{Mutex, PoisonError},

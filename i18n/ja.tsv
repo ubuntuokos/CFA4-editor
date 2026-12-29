@@ -1059,6 +1059,7 @@
 	Size	サイズ
 	Corner Radius	角丸の半径
 	Polygon Sides	多角形の辺の数
+	Trim Path	パスのトリミング
 	Fill	塗り
 	Stroke	線
 	Stroke 2	線 2
@@ -1498,6 +1499,30 @@
 	Client	クライアント
 	Clip	クリップ
 	Cloner…	クローナー…
+	Aligned	整列
+	Clear All Strokes	すべてのストロークを消去
+	Clone source: {x}, {y}	クローンソース: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	画像を Ctrl+クリックしてクローンソースを指定します。
+	Delete Stroke	ストロークを削除
+	Erase	消去
+	Flow	流量
+	Hardness	硬さ
+	Mirror source	ソースを反転
+	No clone source: Ctrl+click on the picture.	クローンソースがありません: 画像を Ctrl+クリックしてください。
+	Opacity follows pressure	不透明度を筆圧に連動
+	Paint on monitor	モニターでペイント
+	Paint this frame only	このフレームのみにペイント
+	Sample earlier strokes	以前のストロークもサンプリング
+	Show source under the pointer	ポインターの下にソースを表示
+	Size follows pressure	サイズを筆圧に連動
+	Source frame offset	ソースのフレームオフセット
+	Source rotation	ソースの回転
+	Source scale	ソースの拡大縮小
+	Spacing	間隔
+	Stroke {n}: {tool}	ストローク {n}: {tool}
+	Strokes	ストローク
+	The source is outside the picture: nothing is painted here.	ソースが画像の外にあります: ここには何もペイントされません。
+	Tool	ツール
 	Clip Level	クリッピングレベル
 	Clipping	クリッピング
 	Clock Wipe	クロックワイプ
@@ -2395,6 +2420,7 @@
 	Rack	ラック
 	Show Home	ホームを表示
 	Show Mask Tracker Preview	マスクトラッカーのプレビューを表示
+	Desktop notifications for long work and decisions	時間のかかる処理と判断待ちをデスクトップに通知
 	Show Only Noise	ノイズのみ表示
 	Show Open Dialog	「開く」ダイアログを表示
 	Show Project Load Error Dialog	プロジェクトの読み込みエラーダイアログを表示
@@ -6451,77 +6477,75 @@
 	Spectrogram	スペクトログラム
 	No audio to show	表示する音声がありません
 	Sequence mix	シーケンスミックス
-	Create project	Create project
+	Create project	プロジェクトを作成
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	プロジェクトを承認
+	Cancel execution	実行をキャンセル
+	Kill Switch	緊急停止
+	No creative project yet.	クリエイティブプロジェクトはまだありません。
+	Project id	プロジェクトID
+	Project id and title are required.	プロジェクトIDとタイトルが必要です。
+	Waiting for approval	承認待ち
+	Waiting for approval: {ids}	承認待ち: {ids}
+	Active step: {id}	実行中のステップ: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · ランタイム {runtime}
+	Manual	手動
+	Hybrid	ハイブリッド
+	Proposal	提案
+	No canvas yet.	キャンバスはまだありません。
+	New payload	新しい内容
+	Preview impact	影響をプレビュー
+	Apply to selected object	選択したオブジェクトに適用
+	Restore version	バージョンを復元
+	Impact preview	影響のプレビュー
+	Impact: {n} objects	影響: {n}個のオブジェクト
+	{n} canvas objects	キャンバスオブジェクト{n}個
+	No skills yet.	スキルはまだありません。
+	Skill id	スキルID
+	Skill name	スキル名
+	Import skill	スキルを読み込む
+	Review selected	選択項目を審査
+	Make available	利用可能にする
+	Skill id and name are required.	スキルIDと名前が必要です。
+	{n} skill versions, {blocked} blocked	スキルのバージョン{n}件、ブロック{blocked}件
+	Model recommendation	モデルの推奨
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4はモデルを配布しません。ダウンロードはすべてご自身で開始します。モデルのライセンスに同意するかどうかを決めるのはあなただけです。モデルがなくても手動編集は続けられます。
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	機能: {function}。ハードウェア: {hardware}。入手元: {source}。ライセンス: {license}。
+	Create Creative Project	クリエイティブプロジェクトを作成
+	List Creative Projects	クリエイティブプロジェクトを一覧表示
+	Load Creative Project	クリエイティブプロジェクトを読み込む
+	Creative Project State	クリエイティブプロジェクトの状態
+	Change Creative Project State	クリエイティブプロジェクトの状態を変更
+	Approve Creative Project	クリエイティブプロジェクトを承認
+	Creative Project Snapshot	クリエイティブプロジェクトのスナップショット
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	クリエイティブワークフローの状態
+	Start Creative Execution	クリエイティブ実行を開始
+	Pause Creative Execution	クリエイティブ実行を一時停止
+	Resume Creative Execution	クリエイティブ実行を再開
+	Cancel Creative Execution	クリエイティブ実行をキャンセル
+	Start Creative Step	クリエイティブステップを開始
+	Complete Creative Step	クリエイティブステップを完了
+	Creative Kill Switch	クリエイティブ緊急停止
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	クリエイティブ提案を一覧表示
+	Approve Creative Proposal	クリエイティブ提案を承認
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	クリエイティブスキルを審査
+	Make Creative Skill Available	クリエイティブスキルを利用可能にする
+	Run Creative Skill	クリエイティブスキルを実行
+	List Creative Skills	クリエイティブスキルを一覧表示
+	Creative Canvas State	クリエイティブキャンバスの状態
+	Insert Canvas Object	キャンバスオブジェクトを挿入
+	Link Canvas Objects	キャンバスオブジェクトをリンク
+	Preview Canvas Impact	キャンバスへの影響をプレビュー
+	Apply Canvas Change	キャンバスの変更を適用
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	キャンバスの変更を元に戻す
+	Restore Canvas Version	キャンバスのバージョンを復元
+	Recommend Creative Model	クリエイティブモデルを推奨
 	AI	人工知能
 	Kind	種類
 	Object	オブジェクト
@@ -6537,6 +6561,14 @@
 	No changes	変更なし
 	The project changed; this plan was not applied.	プロジェクトが変わったため、このプランは適用されませんでした。
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	デバイスの選択
+	Preview and compositing	プレビューと合成
+	CPU only	CPUのみ
+	Allow vendor-specific backends (such as NVIDIA's decoder)	ベンダー固有のバックエンドを許可（NVIDIAのデコーダーなど）
+	Reset to Automatic	自動に戻す
+	A change applies after CFA4 restarts.	変更はCFA4の再起動後に反映されます。
+	The saved choices cannot be used: {warning}	保存された選択は使用できません: {warning}
+	The choice was not saved: {error}	選択を保存できませんでした: {error}
 	Add 3D Light	3Dライトを追加
 	Add 3D Scene Node	3Dシーンノードを追加
 	Add Virtual Camera	仮想カメラを追加
@@ -6709,6 +6741,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	unknown	不明
+	Free memory {free}, reserved {reserved}	空きメモリ {free}、予約済み {reserved}
+	Processors reserved {reserved} of {budget}	予約済みプロセッサ {budget} 中 {reserved}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: 空き VRAM {free}、予約済み {reserved}
+	Waiting for your decision	あなたの判断待ち
+	External request: {who}	外部リクエスト: {who}
 	Insert the selected words at the playhead	選択した単語を再生ヘッドに挿入
 	Overwrite with the selected words at the playhead	選択した単語で再生ヘッド位置を上書き
 	Show Source Transcript (Shift+Z)	ソースのトランスクリプトを表示（Shift+Z）
@@ -6730,6 +6768,10 @@
 	Track plane forward and apply	平面を順方向にトラッキングして適用
 	Tracking {done}/{total}	トラッキング中 {done}/{total}
 	Plane applied	平面を適用しました
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	カーネルが検出
+	Kernel driver	カーネルドライバー
+	Reported by the hardware, not measured.	ハードウェアの申告値であり、実測ではありません。
 	External source: {summary}	外部ソース: {summary}
 	{provider}, revision {revision}, {file}	{provider}、リビジョン {revision}、{file}
 	{provider}, revision {revision}	{provider}、リビジョン {revision}
@@ -6970,9 +7012,6 @@
 	The levels must ascend.	レベルは昇順で指定してください。
 	The monitoring LUT is no longer in the project.	モニタリングLUTはプロジェクトにありません。
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	カーネルが検出
-	Kernel driver	カーネルドライバー
-	Reported by the hardware, not measured.	ハードウェアの申告値であり、実測ではありません。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	暗号化された Interop コンポジションの字幕は平文です。Interop の字幕は暗号化できないためです（ISDCF Doc 14）
 	Note on Picture	画面にメモ
 	Click or drag on the Program monitor	プログラムモニターをクリックまたはドラッグしてください
@@ -7038,6 +7077,271 @@
 	Get Camera	カメラを取得
 	Set Camera	カメラを設定
 	Delete Camera	カメラを削除
+	Stopped with the engine	エンジンと一緒に停止しました
+	No finished tasks yet.	終了したタスクはまだありません。
+	{n} unreadable records left out	読み取れない記録 {n} 件を除外しました
+	Low priority	優先度：低
+	High priority	優先度：高
+	Move earlier in the queue	キュー内で前に移動
+	Move later in the queue	キュー内で後ろに移動
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	ペンでここに描いてテストします。
+	Copy the report	レポートをコピー
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	手動設定です。CFA4 はこれらのコマンドを一切実行しません。
+	Install preview (not run)	インストールのプレビュー（実行されません）
+	Undo preview (not run)	元に戻す手順のプレビュー（実行されません）
+	Humanoid profile	ヒューマノイド プロファイル
+	Profile:	プロファイル:
+	Technical animation check, not a medical or biomechanical assessment.	アニメーションの技術的な検査であり、医学的・生体力学的な評価ではありません。
+	Facing:	正面の向き:
+	Left/right length difference (%):	左右の長さの差 (%):
+	Ignored bend (degrees):	無視する曲がり (度):
+	Bone roles:	ボーンの役割:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 保護されるアスペクト比
+	Paint	ペイント
+	Add Paint Stroke	ストロークを追加
+	Remove Paint Stroke	ストロークを削除
+	Change Paint Stroke	ストロークを変更
+	Clear Paint Strokes	ストロークをすべて消去
+	List Paint Strokes	ストロークを一覧表示
+	Camera controls…	カメラコントロール…
+	Camera controls	カメラコントロール
+	Reset to Defaults	既定値に戻す
+	Restore when the camera is reconnected	カメラを再接続したときに復元する
+	This camera has no controls.	このカメラにはコントロールがありません。
+	No camera found.	カメラが見つかりません。
+	Remove the camera profile {name}?	カメラプロファイル {name} を削除しますか？
+	Some values were not applied:	一部の値は適用されませんでした:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	システムが報告するカメラとキャプチャカード、および接続されたカメラのメモリカード。CFA4 はここでは何も録画しません。
+	Build Explainer Video	解説ビデオを作成
+	Update Explainer Video	解説ビデオを更新
+	Explainer Build	解説ビデオの作成
+	Explainer Update	解説ビデオの更新
+	Explainer Script	解説ビデオの台本
+	Update	更新
+	Build	作成
+	Explainer video scenes: {count}	解説ビデオのシーン数: {count}
+	Caption styles	字幕スタイル
+	Line spacing	行間
+	Margin	マージン
+	Outline	輪郭
+	Database setup	データベースの設定
+	Don't ask again	今後は確認しない
+	Install and set up	インストールして設定
+	Not now	今はしない
+	Set up	設定
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	タスクキューとAI機能にはPostgreSQLデータベースが必要ですが、このコンピューターにはインストールされていません。編集、再生、保存はなくても動作します。
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	タスクキューとAI機能にはCFA4のデータベースクラスターが必要ですが、まだあなた用に設定されていません。編集、再生、保存はなくても動作します。
+	These commands run as administrator, only after you approve this plan and enter your password:	これらのコマンドは管理者として実行されます。この計画を承認し、パスワードを入力した後にのみ実行されます:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18より古いPostgreSQLがインストールされています。CFA4はこれを変更もアップグレードもしないため、タスクキューとAI機能はオフのままです。編集には影響しません。
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	このキャプショントラックは、読み込んだ後に他のユーザーによって変更されました。あなたの変更は適用されていません。
+	Camera control is not available in this package.	このパッケージではカメラ制御は利用できません。
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}
+	Audio Input	オーディオ入力
+	Audio Output	オーディオ出力
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM は正しい形式で、コンポジション、有効期間、キーを指定している (ST 430-1 節 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM の署名は検証でき、認証された両方の部分を対象としている (ST 430-1 節 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM の有効期間に確認時刻が含まれている (ST 430-1 節 6.3.7 および 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM はパッケージ内のコンポジション向けである (ST 430-1 節 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM にはコンポジションの暗号化された各トラックファイルのキーがある (ST 430-1 節 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM の受信者は指定されたターゲット機器の証明書である (ST 430-1 節 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM にはコンポジションが使用しないキーがない (ST 430-1 節 6.3.9)
+	KDM Delivery	KDM の配信
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	レイヤーはリニアライトで合成されるため、ソフトな境界や半透明のレイヤーは描画ソフトと異なる場合があります。ファイルと完全に一致させるには統合して読み込んでください。
+	The file stores no merged picture: it was built from the layers.	ファイルに統合画像がないため、レイヤーから作成しました。
+	16 bits per channel were reduced to 8.	チャンネルあたり 16 ビットを 8 ビットに落としました。
+	Text came in as pixels and cannot be edited.	テキストはピクセルとして読み込まれ、編集できません。
+	A smart object came in as its stored pixels.	スマートオブジェクトは保存されたピクセルで読み込まれました。
+	Layer effects were left out.	レイヤー効果は省略されました。
+	A vector mask was left out.	ベクトルマスクは省略されました。
+	An adjustment or fill layer was left out.	調整レイヤーまたは塗りつぶしレイヤーは省略されました。
+	Layer data that is not understood was skipped.	解釈できないレイヤーデータは読み飛ばされました。
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	クリッピングマスクはレイヤーの透明度に適用されました。レイヤーを動かすと下地からずれます。
+	Clipping to a group is not supported: the layer was imported unclipped.	グループへのクリッピングには対応していないため、クリッピングせずに読み込みました。
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus モードは Linear Dodge (Add) として読み込みました。近似にすぎません。
+	The blend mode is not supported and was imported as Normal.	この描画モードには対応していないため、Normal として読み込みました。
+	A pass-through group with less than full opacity can look different.	不透明度が 100% 未満の通過グループは、見え方が異なる場合があります。
+	An empty layer was left out.	空のレイヤーは省略されました。
+	Music Score	楽譜エディター
+	New Score	新規楽譜
+	Add Track	トラックを追加
+	Remove Track	トラックを削除
+	Piano Roll	ピアノロール
+	Sheet Music	五線譜
+	Quantize	クオンタイズ
+	Transpose Up	上に移調
+	Transpose Down	下に移調
+	This sequence has no score.	このシーケンスには楽譜がありません。
+	MIDI and MusicXML files	MIDI・MusicXML ファイル
+	Use for AI tasks	AI タスクに使用する
+	This card drives the display, so a large AI task can make it stutter.	このカードは画面表示を担当しているため、大きな AI タスクで表示がカクつくことがあります。
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	このカードが画面表示を担当しているかどうか CFA4 には判別できないため、担当しているものとして扱います。
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	このカードのメモリ容量またはアドレスを CFA4 が読み取れないため、AI タスク用に設定できません。
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 はシステムが報告する GPU と NPU を一覧表示し、システムは何も変更しません。「AI タスクに使用する」は CFA4 だけの設定です。アクセラレーターが処理できない場合、すべてのジョブは CPU でも実行されます。
+	Automatic Switching…	自動切り替え…
+	Automatic Switching	自動切り替え
+	Separate microphones	個別のマイク
+	Transcript speakers (less accurate)	文字起こしの話者（精度は低め）
+	Wide camera:	引きのカメラ：
+	Shortest shot (s):	最短ショット（秒）：
+	Cut before speech (s):	発話前のカット（秒）：
+	Not a microphone	マイクではない
+	No camera	カメラなし
+	None (keep the shot)	なし（ショットを維持）
+	The multi-camera source has no transcript with speakers.	マルチカメラのソースには話者付きの文字起こしがありません。
+	Starts on {camera}	{camera}から開始
+	No cuts: nobody speaks long enough to switch.	カットなし：切り替えに十分な長さの発話がありません。
+	{n} cut(s)	{n}件のカット
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	ローカル推論ランタイムがインストールされていません。
+	The local inference runtime is not running. Turn it on first.	ローカル推論ランタイムが動作していません。先にオンにしてください。
+	Confirm the expert-use warning first.	先に上級者向けの警告を確認してください。
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	推論エンジンが応答しないか、停止しました。ランタイムを一度オフにして、もう一度オンにしてください。
+	The runtime does not support this model or this engine version.	このランタイムは、このモデルまたはこのエンジンのバージョンに対応していません。
+	The model files are missing or have changed. Check the model in the Model Manager.	モデルのファイルが見つからないか、変更されています。モデルマネージャーでモデルを確認してください。
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	このモデルのライセンスはまだ承諾されていません。モデルマネージャーで承諾してください。
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	メモリが足りないか、デバイスが使用中または利用できません。しばらくしてからやり直すか、より小さいモデルを選んでください。
+	The security policy refused the request.	セキュリティポリシーによりリクエストが拒否されました。
+	The runtime could not complete the request. The details are in the diagnostics export.	ランタイムがリクエストを完了できませんでした。詳細は診断エクスポートにあります。
+	Arrow	矢印
+	Straight	直線
+	Elbow	カギ線
+	Line Width	線の太さ
+	Start Cap	始点の形
+	End Cap	終点の形
+	Route	経路
+	New Arrow	新規矢印
+	Connect Line	線を接続
+	Disconnect Line	線の接続を解除
+# CFA4-HUMANIZER-001
+	Accept	適用する
+	Added: {kind} “{value}”	追加されています: {kind}「{value}」
+	Check rewrite	書き直しを確認
+	Formal and informal address are mixed	敬体とくだけた呼び方が混在しています
+	Humanizer	文章の自然化
+	Long sentences: {words} words on average	長い文: 平均{words}語
+	Missing or changed: {kind} “{value}”	欠落または変更: {kind}「{value}」
+	No style hints	文体の指摘はありません
+	Nothing protected changed	保護対象は変わっていません
+	Number	数値
+	Original	原文
+	Pasted text	貼り付けたテキスト
+	Protected content	保護対象
+	Quotation	引用
+	Rewrite	書き直し
+	Rewrite applied	書き直しを適用しました
+	Stock phrase: “{phrase}”	決まり文句:「{phrase}」
+	Style hints	文体の指摘
+	Term	用語
+	Text to Speech script	テキスト読み上げの原稿
+	Tidy up	整える
+	{count} sentences start with “{word}”	{count}個の文が「{word}」で始まっています
+	Blocked: not permitted	ブロック: 許可されていません
+	Blocked: worker missing	ブロック: ワーカーがありません
+	Compress	圧縮
+	Compression job {job} started	圧縮ジョブ {job} を開始しました
+	GPU features, comma separated	GPU機能（カンマ区切り）
+	Manifest file	マニフェストファイル
+	Missing GPU features: {features}	不足しているGPU機能: {features}
+	Not valid: {count} problems	無効: {count} 件の問題
+	Other	その他
+	Scratch directory	作業フォルダー
+	Source files, comma separated	ソースファイル（カンマ区切り）
+	Store directory	保存フォルダー
+	Supported	対応
+	Supported with limitations	制限付きで対応
+	Template manifest	テンプレートマニフェスト
+	Texture Compression…	テクスチャ圧縮…
+	Valid: {files} files checked	有効: {files} 個のファイルを確認しました
+	H.266/VVC software encoding (VVenC)	H.266/VVC ソフトウェアエンコード (VVenC)
+	Import notes	インポートの注意点
+	Export notes	エクスポートの注意点
+	Caption files	字幕ファイル
+	No camera parallax: using the Subspace Warp	カメラの視差がありません: Subspace Warpを使用します
+	No camera pose found: using the Subspace Warp	カメラの姿勢が見つかりません: Subspace Warpを使用します
+	Shows the 3-D Camera effect that was rendered last.	最後にレンダリングされた3Dカメラエフェクトの状態を示します。
+	Do not change	変更しない
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	ターゲット証明書…
+	Choose the KDM files	KDM ファイルを選択
+	KDM files (*.xml);;All files (*)	KDM ファイル (*.xml);;すべてのファイル (*)
+	Choose the target device certificate	ターゲット機器の証明書を選択
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	証明書 (*.pem *.crt *.cer *.der);;すべてのファイル (*)
+	No KDM selected	KDM が選択されていません
+	KDM files: {n}	KDM ファイル: {n}
+	Target certificate: {name}	ターゲット証明書: {name}
+	KDM checks	KDM チェック
+	All KDMs	すべての KDM
+	Choose Instrument…	音源を選択…
+	Built-in synthesizer	内蔵シンセサイザー
+	Preset number	プリセット番号
+	Render Audio…	オーディオを書き出し…
+	Export PDF…	PDF を書き出し…
+	Instrument files	音源ファイル
+	PDF saved: {path}	PDF を保存しました: {path}
+	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
+	Explainers	解説
+	Explainer – Process	解説 – プロセス
+	Explainer – Comparison	解説 – 比較
+	Explainer – Timeline	解説 – タイムライン
+	Explainer – Big Number	解説 – 大きな数字
+	Explainer – List	解説 – リスト
+	Explainer – Architecture	解説 – アーキテクチャ
+	Three to six steps joined by arrows.	矢印でつないだ3～6個のステップ。
+	Two sides with a heading and three points each.	見出しと3項目ずつの2つの面。
+	Up to five dated events down a line.	線に沿った日付付きの出来事（最大5件）。
+	A large figure with a heading and an explanation.	見出しと説明を添えた大きな数字。
+	Up to five points that can appear one by one.	1つずつ表示できる項目（最大5個）。
+	Four boxes joined by connectors that follow them.	追従するコネクタでつないだ4つのボックス。
+	Step {n}	ステップ {n}
+	Show Step {n}	ステップ {n} を表示
+	Event {n}	出来事 {n}
+	Show Event {n}	出来事 {n} を表示
+	Point {n}	項目 {n}
+	Show Point {n}	項目 {n} を表示
+	Box {n}	ボックス {n}
+	Show Box {n}	ボックス {n} を表示
+	Left Heading	左の見出し
+	Right Heading	右の見出し
+	Left Point {n}	左の項目 {n}
+	Right Point {n}	右の項目 {n}
+	Number Color	数字の色
+	Caption	キャプション
+	Import layered image	レイヤー画像の読み込み
+	{name} has several layers. How should it be imported?	{name} には複数のレイヤーがあります。どのように読み込みますか？
+	As layers	レイヤーとして
+	Spatial Analysis	空間解析
+	Objects	オブジェクト
+	Motion and Events	動きとイベント
+	Object Boxes	オブジェクトの枠
+	There are no tracked objects in this project.	このプロジェクトには追跡済みのオブジェクトがありません。
+	No class	クラスなし
+	Zones	ゾーン
+	Draw Zone	ゾーンを描く
+	Draw Line	ラインを描く
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	プログラムモニターで角をクリックします。Enter でゾーンを閉じ、Esc でキャンセルします。
+	Click the two ends on the Program monitor. Esc cancels.	プログラムモニターで両端をクリックします。Esc でキャンセルします。
+	Shortest stay that is listed	一覧に表示する最短の滞在時間
+	Enters	進入
+	Leaves	退出
+	Stays	滞在
+	Crosses	横断
+	Draw a zone or a line, then analyze the tracked objects.	ゾーンまたはラインを描いてから、追跡済みのオブジェクトを解析してください。
+	The sequence changed since this analysis. Analyze again.	この解析の後にシーケンスが変更されました。もう一度解析してください。
+	No object reached a zone or a line.	ゾーンやラインに達したオブジェクトはありません。
+	{shown} of {total} events	{total} 件中 {shown} 件のイベント
+	Set Zone	ゾーンを設定
+	Remove Zone	ゾーンを削除
+	List Zones	ゾーンを一覧表示
+	Analyze Zones	ゾーンを解析
+	Zone Analysis Results	ゾーン解析の結果
+	Set Spatial Overlay	空間オーバーレイを設定
+	Add Zone	ゾーンを追加
+	Change Zone	ゾーンを変更
 	Use embedded ICC color profiles in still images	静止画に埋め込まれた ICC カラープロファイルを使用
 	ICC profile: {profile}	ICC プロファイル: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC プロファイル: 破損または非対応のため sRGB として表示

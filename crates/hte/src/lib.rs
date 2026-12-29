@@ -259,6 +259,7 @@ impl Orchestrator {
 }
 
 pub mod glossary;
+pub mod worker;
 
 #[cfg(test)]
 mod tests {

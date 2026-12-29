@@ -159,7 +159,7 @@ fn check(spec: &Spec) {
             pcm.extend_from_slice(&[*l, *r]);
         }
         let tc = Timecode { hours: 10, minutes: 0, seconds: 0, frames: i as u8, drop_frame: ntsc };
-        let input = EncoderInput { y: &f[..ys], cb: &f[ys..ys + cs], cr: &f[ys + cs..], audio: Some([&left, &right]), timecode: Some(tc) };
+        let input = EncoderInput { y: &f[..ys], cb: &f[ys..ys + cs], cr: &f[ys + cs..], audio: Some([&left, &right]), more_audio: &[], timecode: Some(tc) };
         dv.extend_from_slice(&enc.encode(&input).unwrap());
     }
     let file = dir().join(format!("{}.dv", spec.name));

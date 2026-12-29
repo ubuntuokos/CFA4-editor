@@ -5,7 +5,7 @@
 # headers, no CMake files) with the licence files, a generated THIRD-PARTY-NOTICES.txt, BUILDINFO.json and SHA256SUMS,
 # then writes a deterministic tar.gz and a .deb ("cfa4-usd-worker": the USD runtime, and with --worker the U2 worker
 # executables, which find the libraries through RUNPATH $ORIGIN/../lib).
-# Nothing in CFA4's cargo, test or release steps calls it. AppImage and Flatpak are NOT done here (see the plan).
+# Nothing in CFA4's cargo, test or release steps calls it.
 #
 #   packaging/linux/stage-usd.sh [--prefix DIR] [--src DIR] [--out DIR] [--env FILE] [--worker FILE]...
 #

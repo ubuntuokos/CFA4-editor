@@ -273,6 +273,7 @@ pub type FnGetVersionString = unsafe extern "C" fn() -> *const c_char;
 pub type FnSetNixPlatform = unsafe extern "C" fn(obs_nix_platform_type);
 pub type FnSetNixPlatformDisplay = unsafe extern "C" fn(*mut c_void);
 pub type FnStartup = unsafe extern "C" fn(locale: *const c_char, module_config_path: *const c_char, store: *mut c_void) -> bool;
+pub type FnAddDataPath = unsafe extern "C" fn(path: *const c_char);
 pub type FnShutdown = unsafe extern "C" fn();
 pub type FnResetAudio = unsafe extern "C" fn(oai: *const obs_audio_info) -> bool;
 pub type FnOpenModule = unsafe extern "C" fn(module: *mut *mut obs_module_t, path: *const c_char, data_path: *const c_char) -> c_int;
@@ -289,6 +290,9 @@ pub type FnRemoveRawVideoCallback = unsafe extern "C" fn(callback: RawVideoCallb
 
 pub type FnRegisterSource = unsafe extern "C" fn(info: *const obs_source_info, size: usize);
 pub type FnSourceCreatePrivate = unsafe extern "C" fn(id: *const c_char, name: *const c_char, settings: *mut obs_data_t) -> *mut obs_source_t;
+pub type FnSourceSetVolume = unsafe extern "C" fn(source: *mut obs_source_t, volume: f32);
+pub type FnSourceSetMuted = unsafe extern "C" fn(source: *mut obs_source_t, muted: bool);
+pub type FnSourceSetSyncOffset = unsafe extern "C" fn(source: *mut obs_source_t, offset: i64);
 pub type FnSourceRelease = unsafe extern "C" fn(source: *mut obs_source_t);
 pub type FnSourceOutputVideo = unsafe extern "C" fn(source: *mut obs_source_t, frame: *const obs_source_frame);
 pub type FnSourceSetAsyncUnbuffered = unsafe extern "C" fn(source: *mut obs_source_t, unbuffered: bool);

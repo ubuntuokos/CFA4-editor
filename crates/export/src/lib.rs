@@ -167,8 +167,9 @@ pub enum Format {
     /// QuickTime, Motion-JPEG + PCM.
     #[serde(rename = "mjpeg", alias = "Mjpeg")]
     Mjpeg,
-    /// QuickTime, DV / DVCAM or DVCPRO 25 ([`ExportSettings::dv_profile`]) by CFA4's own encoder
-    /// + PCM: 720 × 480 at 29.97 fps or 720 × 576 at 25 fps.
+    /// QuickTime, DV / DVCAM, DVCPRO 25, DVCPRO 50 or DVCPRO HD ([`ExportSettings::dv_profile`])
+    /// by CFA4's own encoder + PCM: 720 × 480 at 29.97 fps or 720 × 576 at 25 fps (DVCPRO HD:
+    /// 1280 × 1080 at 29.97, 1440 × 1080 at 25, 960 × 720 at 59.94 or 50).
     #[serde(rename = "dv", alias = "Dv")]
     Dv,
     /// Numbered PNG stills ([`image_sequence_path`]).
@@ -574,7 +575,7 @@ pub struct ExportSettings {
     /// (empty = Film Scan 1).
     #[serde(default)]
     pub cineform_quality: String,
-    /// DV flavour: `dv` (DV / DVCAM) or `dvcpro` (DVCPRO 25) (empty = DV).
+    /// DV flavour: `dv` (DV / DVCAM), `dvcpro` (DVCPRO 25), `dvcpro50` or `dvcprohd` (empty = DV).
     #[serde(default)]
     pub dv_profile: String,
     /// DV exported to a `.avi` path: 1 = type 1 (one `iavs` stream, the sound in the DIF frames);
@@ -4235,6 +4236,8 @@ mod hdr_tests;
 
 #[cfg(test)]
 mod deep_sdr_tests;
+#[cfg(test)]
+mod render_graph_flag_tests;
 
 #[cfg(test)]
 mod convert_tests {

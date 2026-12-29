@@ -125,7 +125,7 @@ fn a_camera_a_screen_and_a_sound_source_live_in_one_scene() {
         picture: PictureRef::Camera { device: "/dev/cfa4-no-such-camera".into(), width: 1280, height: 720, fps: 30 },
         transform: Transform::default(),
     };
-    let audio = AudioRef { id: 3, kind: AudioKind::Input, device: "cfa4-no-such-source".into() };
+    let audio = AudioRef { id: 3, kind: AudioKind::Input, device: "cfa4-no-such-source".into(), mix: Default::default() };
     let together = |revision: u64, x: f64| {
         let mut shared = screen(2, ScreenTarget::Monitor, "");
         shared.transform.x = x;

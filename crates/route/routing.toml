@@ -25,6 +25,12 @@ compute = ["wgpu-compute", "ktx2", "cpu"]
 order = ["burn-cuda", "burn-vulkan", "candle-cpu"]
 min_free_vram_mb = 2048
 
+# Kokoro's decoder and vocoder convolutions (R3.3). CUDA is postponed (D14), so the GPU route is
+# Burn on Vulkan; the same video-memory budget as Whisper.
+[compute.task."ai.tts.kokoro"]
+order = ["burn-vulkan", "candle-cpu"]
+min_free_vram_mb = 1024
+
 # Media QC's second opinion (docs/plans/MEDIA-QC-FFMPEG-KERESZTELLENORZES-2026-11-28.md, X2): a
 # second, independent reader of the file. Only FFmpeg does it; leaving it out of a user table
 # switches the cross-check off.

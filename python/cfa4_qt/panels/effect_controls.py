@@ -63,6 +63,7 @@ from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
 from .fx_editor import HAS_EDITOR
+from .paint_controls import PaintControls
 from ..design import content_panels as CP
 from ..design import scale
 
@@ -212,6 +213,14 @@ STABILIZER_HELP = {
     "Subspace Warp": N_("Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots."),
     "3-D Camera": N_("3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp."),
 }
+# Warp Stabilizer, Method 3-D Camera: why the engine used the Subspace Warp's smoothing instead
+# (``stabilizer.status`` → ``cameraFallback``)
+STABILIZER_FALLBACK = {
+    "lowParallax": N_("No camera parallax: using the Subspace Warp"),
+    "noPose": N_("No camera pose found: using the Subspace Warp"),
+}
+CAMERA_METHOD = "3-D Camera"
+FALLBACK_WATCH_MS = 3000
 
 
 class LinedRow(QWidget):
@@ -460,15 +469,41 @@ class StabilizerRow(LinedRow):
         self.help.setWordWrap(True)
         self.help.setStyleSheet(f"color: {theme.current().text_dim};")
         self.help.setGeometry(42, ROW_H, 420, ROW_H)
-        self.set_method(method)
+        self.fallback = QLabel(self)
+        self.fallback.setObjectName(f"{name}.stabilizer.fallback")
+        self.fallback.setStyleSheet(f"color: {theme.current().text_dim};")
+        self.fallback.setToolTip(tr("Shows the 3-D Camera effect that was rendered last."))
+        self.fallback.setGeometry(42, ROW_H * 2, 420, ROW_H)
         self.timer = QTimer(self, interval=300)
         self.timer.timeout.connect(self.poll)
+        # 3-D Camera only: the fallback is known after a frame was rendered, not when a job ends
+        self.watch = QTimer(self, interval=FALLBACK_WATCH_MS)
+        self.watch.timeout.connect(self.watch_fallback)
+        self.method = ""
+        self.set_method(method)
         self.ask_status()
 
     def set_method(self, method: str) -> None:
         text = STABILIZER_HELP.get(method)
         self.help.setText(tr(text) if text else "")
         self.help.setToolTip(self.help.text())
+        three_d = method == CAMERA_METHOD
+        self.method = method
+        self.setFixedHeight(ROW_H * (3 if three_d else 2))
+        self.show_fallback(None)
+        if three_d:
+            self.watch.start()
+        else:
+            self.watch.stop()
+
+    def watch_fallback(self) -> None:
+        if self.method == CAMERA_METHOD and self.isVisible():
+            self.ask_status()
+
+    def show_fallback(self, reason: Any) -> None:
+        text = STABILIZER_FALLBACK.get(reason) if self.method == CAMERA_METHOD and isinstance(reason, str) else None
+        self.fallback.setText(tr(text) if text else "")
+        self.fallback.setVisible(bool(text))
 
     def toggle(self) -> None:
         if self.job is not None:
@@ -505,6 +540,7 @@ class StabilizerRow(LinedRow):
     def polled(self, reply: Any, _blob: Any = None) -> None:
         if not isinstance(reply, dict):
             return
+        self.show_fallback(reply.get("cameraFallback"))
         if self.job is not None and reply.get("analysing"):
             self.status.setText(fmt("Analyzing {done}/{total}", done=as_int(reply.get("done")), total=as_int(reply.get("total"))))
             return
@@ -1873,6 +1909,7 @@ class EffectControlsPanel(QWidget):
         self.headers: dict[tuple[int, int], EffectHeader] = {}
         self.effect_rows: dict[tuple[int, int], list[ParamRow]] = {}
         self.custom_rows: dict[tuple[int, int], CustomSetupRow] = {}
+        self.paint_rows: dict[tuple[int, int], PaintControls] = {}
         self.stabilizer_rows: dict[tuple[int, int], StabilizerRow] = {}
         self.collapsed: set[tuple[int, int]] = set()
         self.open_graphs: set[tuple[int, int, str]] = set()
@@ -2298,6 +2335,7 @@ class EffectControlsPanel(QWidget):
                             self._apply_graph(row)
                         if isinstance(row.editor, MaskTracking):
                             row.editor.set_state(m)
+        self._refresh_paint()
         # keep only selected keyframes that still exist
         shown = {pt["ref"] for pt in self.lane.points()} if self.lane.isVisible() else None
         if shown is not None:
@@ -2314,6 +2352,7 @@ class EffectControlsPanel(QWidget):
                 w.deleteLater()
         self.rows, self.linked_rows, self.headers, self.effect_rows = {}, {}, {}, {}
         self.custom_rows = {}
+        self.paint_rows = {}
         self.stabilizer_rows = {}
         self.masks, self.mask_tools = {}, {}
         self._shape = None
@@ -2348,6 +2387,10 @@ class EffectControlsPanel(QWidget):
                     custom = CustomSetupRow(self, self.column, cid, index, str(e.get("effect")))
                     self.custom_rows[(cid, index)] = custom
                     self._add(custom)
+                if str(e.get("effect") or "") == "paint" and n == 0:
+                    brush = PaintControls(self.column, cid, index, f"{prefix}.{index}", self.program_overlay, self.send)
+                    self.paint_rows[(cid, index)] = brush
+                    self._add(brush)
                 if str(e.get("effect") or "") in PLANE_TARGETS:
                     plane = PlaneTrackRow(self, self.column, cid, index, str(e.get("effect")), f"{prefix}.{index}")
                     self._add(plane)
@@ -2413,6 +2456,9 @@ class EffectControlsPanel(QWidget):
         custom = self.custom_rows.get((clip, index))
         if custom is not None:
             custom.setVisible(is_open)
+        brush = self.paint_rows.get((clip, index))
+        if brush is not None:
+            brush.setVisible(is_open)
         for (c, i, k), (mh, mrows, inverted) in self.masks.items():
             if (c, i) == (clip, index):
                 mh.setVisible(is_open)
@@ -2465,6 +2511,40 @@ class EffectControlsPanel(QWidget):
         while w is not None and not isinstance(w, QMainWindow):
             w = w.parentWidget()
         return w
+
+    def program_overlay(self) -> Any:
+        """The Program monitor's overlay, where painting and the mask pen happen (None without one)."""
+        monitor = getattr(self.main_window(), "monitor", None)
+        overlay = getattr(monitor, "overlay", None)
+        return overlay if overlay is not None and hasattr(overlay, "start_paint") else None
+
+    def paint_done(self) -> None:
+        """Painting on the Program monitor ended: the switches go off."""
+        for row in self.paint_rows.values():
+            row.set_armed(False)
+
+    def paint_source_picked(self) -> None:
+        for row in self.paint_rows.values():
+            row.show_source()
+
+    def _refresh_paint(self) -> None:
+        overlay = self.program_overlay()
+        target = overlay.brush.target if overlay is not None else None
+        # an armed Paint effect that the panel no longer shows cannot be painted on
+        if target is not None and target not in self.paint_rows:
+            overlay.brush.stop()
+            target = None
+        for key, row in self.paint_rows.items():
+            row.set_armed(key == target)
+            if self.engine is None or not getattr(self.engine, "running", False):
+                continue
+            self.engine.execute("paint.list", {"clip": key[0], "effect": key[1]},
+                                on_reply=lambda r, _b, row=row, key=key: self._show_strokes(key, row, r),
+                                on_error=lambda _m: None)
+
+    def _show_strokes(self, key: tuple[int, int], row: PaintControls, reply: Any) -> None:
+        if self.paint_rows.get(key) is row and isinstance(reply, dict):
+            row.set_strokes(reply.get("strokes"))
 
     def mask_pen(self, clip: int, effect: int, on: bool) -> None:
         """The pen: place a free-drawn Bezier mask's points on the Program monitor."""

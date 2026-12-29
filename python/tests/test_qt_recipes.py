@@ -64,6 +64,7 @@ class FakeEngine:
     def __init__(self) -> None:
         self.calls: list[tuple[str, dict[str, Any]]] = []
         self.fail: dict[str, str] = {}
+        self.slots: list[str] = ["title"]
 
     def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
         params = params or {}
@@ -81,12 +82,14 @@ class FakeEngine:
                 "rejected": [{"folder": "bad", "message": "no STYLE.md"}],
                 "styles": 1,
             }
+        elif command == "style.get":
+            reply = {"id": "quiet", "tokens": {"soft-title-rise.distance": 40, "x": [1]}, "prose": "Cut slowly.\nHold shots.", "diagnostics": [{"line": 3, "message": "unknown field"}, 5]}
         elif command == "pack.extract":
             reply = {"dest": params.get("dest"), "files": ["a.json", "b.json"], "bytes": 10, "sha256": "0" * 64}
         elif command == "recipe.search":
             reply = dict(LIST)
         elif command == "recipe.get":
-            reply = {"recipe": RISE, "version": 1, "status": "DRAFT", "slots": ["title"], "contentHash": "0" * 64}
+            reply = {"recipe": RISE, "version": 1, "status": "DRAFT", "slots": self.slots, "contentHash": "0" * 64}
         elif command == "recipe.curves":
             reply = curves(float(params.get("params", {}).get("distance", 80.0)))
         if on_reply:
@@ -413,3 +416,49 @@ def test_a_chosen_style_goes_with_apply_and_none_sends_nothing(app: Any) -> None
     p.style_box.setCurrentIndex(0)
     p.apply()
     assert "style" not in got[-1][1]
+
+
+def test_the_person_chooses_which_selected_clip_goes_into_which_slot(app: Any) -> None:
+    e = FakeEngine()
+    e.slots = ["from", "to"]
+    p = panel(e)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    p.command.connect(lambda c, params: sent.append((c, params)))
+    p.load_folder("/lib")
+    p.set_selection([7])
+    p.select("blur-in")
+    assert not p.bind_host.isVisibleTo(p)  # one clip for two slots: no choice, the engine reports it
+    p.set_selection([7, 9, 12, True, "x"])
+    assert [n for n, _ in p.bind_boxes] == ["from", "to"]
+    assert [b.currentData() for _, b in p.bind_boxes] == [7, 9]
+    p.bind_boxes[0][1].setCurrentIndex(2)
+    p.apply()
+    assert sent[-1][0] == "recipe.apply" and sent[-1][1]["bind"] == {"from": 12, "to": 9}
+    p.recipes = [{**r, "category": "transition"} if r["id"] == "blur-in" else r for r in p.recipes]
+    p.apply()
+    assert sent[-1][0] == "recipe.applyTransition" and (sent[-1][1]["from"], sent[-1][1]["to"]) == (12, 9)
+    assert "bind" not in sent[-1][1]
+    # a one-slot recipe sends no binding
+    e.slots = ["title"]
+    p.select("soft-title-rise")
+    p.apply()
+    assert "bind" not in sent[-1][1]
+
+
+def test_a_chosen_style_shows_its_tokens_prose_and_diagnostics(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/lib")
+    p.load_styles("/styles")
+    assert not p.style_detail.isVisibleTo(p)
+    p.style_box.setCurrentIndex(1)
+    assert e.last("style.get") == {"style": "quiet@" + "ab" * 32}
+    text = p.style_detail.toPlainText()
+    assert p.style_detail.isVisibleTo(p) and p.style_detail.isReadOnly()
+    assert "soft-title-rise.distance = 40" in text and "Cut slowly." in text and "3: unknown field" in text
+    p.style_box.setCurrentIndex(0)
+    assert p.style_detail.toPlainText() == "" and not p.style_detail.isVisibleTo(p)
+    # an engine refusal is shown and leaves the panel standing
+    e.fail["style.get"] = "STYLE_HASH: changed"
+    p.style_box.setCurrentIndex(1)
+    assert "STYLE_HASH" in p.note.text()

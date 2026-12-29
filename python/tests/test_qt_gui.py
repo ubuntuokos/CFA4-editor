@@ -642,7 +642,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
 
     dlg = CaptionExportDialog(None, "vtt")
     combo = dlg.findChild(QtWidgets.QComboBox, "captionExport.format")
-    assert combo.count() == 8 and dlg.chosen() == "vtt"
+    assert combo.count() == 9 and dlg.chosen() == "vtt"
     assert dlg.findChild(QtWidgets.QPushButton, "captionExport.ok") is not None
 
     class Window(QtWidgets.QMainWindow):
@@ -1484,7 +1484,7 @@ def test_real_engine_preferences_dialog_and_favourite_themes_as_egui(app, tmp_pa
         assert win.menuBar().findChild(QtGui.QAction, "app.settings.general").shortcut().toString() == "Ctrl+,"
         d = opened("timeline")
         assert d.objectName() == "settings" and d.findChild(QtWidgets.QPushButton, "settings.category.timeline").isChecked()
-        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 35  # the 27 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 8 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward)
+        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 37  # the 28 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 9 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward; Inference Runtime added the ninth)
         scroll = d.findChild(QtWidgets.QComboBox, "settings.timeline.autoScroll")
         scroll.setCurrentIndex(scroll.findData("smoothScroll"))
         d.findChild(QtWidgets.QPushButton, "settings.cancel").click()
@@ -5881,7 +5881,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Humanizer", "Spatial Analysis"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():
@@ -10462,7 +10462,7 @@ def test_program_monitor_controls_as_egui(app, tmp_path: Path, monkeypatch):
         # the wrench menu, as egui's
         mon._fill_wrench_menu()
         names = {a.objectName() for a in mon.wrench.menu().actions()}
-        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.st2046SafeAreas", "program.settings.showTransport", "program.settings.loop"} <= names
+        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.st2046SafeAreas", "program.settings.rp20462ProtectedAspect", "program.settings.showTransport", "program.settings.loop"} <= names
         # the View menu acts on the focused monitor
         view_menu = next(a.menu() for a in win.menuBar().actions() if a.menu() and a.menu().objectName() == "menu.View")
         titles = [a.text() for a in view_menu.actions()]
@@ -11273,12 +11273,57 @@ def test_text_panel(app, tmp_path: Path):
         assert wait_until(app, lambda: captions()[0].get("editLock") is True, 10_000), captions()
         table.item(0, 8).setCheckState(QtCore.Qt.CheckState.Unchecked)
         assert wait_until(app, lambda: captions()[0].get("editLock") is False, 10_000), captions()
+        # F3.2: the notes of the last import / export are shown, not dropped (AC-02); ASS is a format
+        from cfa4_qt.dialogs import CAPTION_FORMATS, caption_format
+
+        assert ("ass", "Advanced SubStation Alpha (ASS)") in CAPTION_FORMATS and caption_format("ssa") == "ass"
+        rep = tp.captions.report
+        tp.captions.set_report("captions.export", {"losses": ["Bold is not kept in SRT", "Layer 2 dropped"]})
+        assert not rep.isHidden() and "Export notes (2)" in rep.text() and "• Layer 2 dropped" in rep.text()
+        tp.captions.set_report("captions.import", {"warnings": ["event 3 overlaps event 2; cut"]})
+        assert "Import notes (1)" in rep.text() and "Export notes" not in rep.text()
+        tp.captions.set_report("captions.import", {"warnings": []})
+        assert rep.isHidden() and rep.text() == ""
+        # F3.3: the style editor window adds, edits, renames, applies and deletes named styles
+        def styles() -> list[dict]:
+            return tp.captions.track().get("namedStyles") or []
+
+        tp.captions.styles.click()
+        sd = tp.captions.styles_dialog
+        assert sd is not None and sd.isVisible()
+        sd.add.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Style"], 10_000), styles()
+        assert wait_until(app, lambda: sd.listing.count() == 1 and sd.size_box.isEnabled(), 10_000)
+        sd.size_box.setValue(31.5)
+        assert wait_until(app, lambda: styles()[0].get("size") == 31.5, 10_000), styles()
+        sd.margin.setValue(12)
+        assert wait_until(app, lambda: abs(styles()[0].get("margin") - 0.12) < 1e-6, 10_000), styles()
+        sd.align.setCurrentIndex(0)
+        sd.align.activated.emit(0)
+        assert wait_until(app, lambda: styles()[0].get("align") == "left", 10_000), styles()
+        sd.name.setText("Sign")
+        sd.name.editingFinished.emit()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign"], 10_000), styles()
+        table.selectRow(0)
+        assert wait_until(app, lambda: sd.assign.isEnabled(), 10_000)
+        sd.assign.click()
+        assert wait_until(app, lambda: captions()[0].get("style") == "Sign" and table.item(0, 5).text() == "Sign", 10_000), captions()
+        sd.duplicate.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign", "Sign 2"], 10_000), styles()
+        assert styles()[1].get("size") == 31.5, "a copy keeps the values"
+        sd.listing.setCurrentRow(0)
+        sd.delete.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign 2"] and captions()[0].get("style") is None, 10_000), styles()
+        sd.close()
         tp.captions.search.setText("nothing like it")
         assert tp.captions.table.rowCount() == 0 and tp.captions.note.text() == "No matching captions."
         tp.captions.search.clear()
         # upstream #3042: the list follows the playhead, bringing the caption it reaches into view
+        # one at a time: F3.4 sends the revision the window last showed, so a burst that does not wait
+        # for each reply is (rightly) refused as a stale edit
         for i in range(40):
             win.execute("captions.add", {"text": f"line {i}", "time": TICKS_PER_SECOND * (30 + 2 * i), "durationSeconds": 1})
+            assert wait_until(app, lambda n=i: tp.captions.table.rowCount() == 2 + n, 10_000), (i, tp.captions.table.rowCount())
         assert wait_until(app, lambda: tp.captions.table.rowCount() == 41, 20_000), tp.captions.table.rowCount()
         table = tp.captions.table
         table.verticalScrollBar().setValue(0)
@@ -16670,6 +16715,75 @@ def test_dcp_validation_window_runs_shows_and_saves(app):
         dlg.close()
 
 
+def test_dcp_validation_window_sends_kdms_and_shows_their_checks(app):
+    """DCP-33: the KDM and certificate choices go to ``dcp.validate``, the ``DCP.KDM.*`` results appear on the
+    Security tab by KDM file, and a finding that names a KDM jumps there."""
+    from cfa4_qt.panels.dcp_validation import KDM_LIMIT, DcpValidationDialog
+
+    class Engine:
+        running = True
+
+        def __init__(self):
+            self.sent = []
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            self.sent.append((command, dict(params or {}), on_reply, on_error))
+            return 0
+
+    engine = Engine()
+    dlg = DcpValidationDialog(engine)  # type: ignore[arg-type]
+    try:
+        assert dlg.kdm_button.objectName() == "dcpval.kdm"
+        assert dlg.certificate_button.objectName() == "dcpval.certificate"
+        assert not dlg.kdm_clear.isEnabled() and dlg.kdm_label.text()
+
+        # nothing chosen: the request has no KDM keys
+        dlg.folder.setText("/dcp/a")
+        dlg.run_check()
+        assert "kdm" not in engine.sent[-1][1] and "recipientCertificate" not in engine.sent[-1][1]
+
+        dlg.kdms = [f"/k/{i}.xml" for i in range(3)]
+        dlg.recipient_certificate = "/k/target.pem"
+        dlg._update_kdm_label()
+        assert "3" in dlg.kdm_label.text() and "target.pem" in dlg.kdm_label.text() and dlg.kdm_clear.isEnabled()
+        dlg.run_check()
+        params = engine.sent[-1][1]
+        assert params["kdm"] == dlg.kdms and params["recipientCertificate"] == "/k/target.pem"
+        assert KDM_LIMIT == 64
+
+        report = {
+            "verdict": "FAIL",
+            "profile": {"id": "kdm-delivery", "version": 1},
+            "findings": [
+                {"rule": "DCP.KDM.001", "status": "PASS", "message": "ok", "location": {"file": "0.xml"}},
+                {"rule": "DCP.KDM.003", "status": "FAIL", "message": "expired", "location": {"file": "0.xml"}},
+                {"rule": "DCP.KDM.007", "status": "SKIPPED", "message": "no KDM was given"},
+            ],
+        }
+        dlg._on_report({"report": report, "markdown": ""}, None)
+        dlg._on_package({"files": [], "compositions": []}, None)  # the package views follow the report
+        groups = [dlg.security.topLevelItem(i) for i in range(dlg.security.topLevelItemCount())]
+        group = next(g for g in groups if g.text(0) == "KDM checks")
+        assert [group.child(i).text(0) for i in range(group.childCount())] == ["0.xml", "All KDMs"]
+        first = group.child(0)
+        assert first.childCount() == 2 and first.child(0).text(0) == "DCP.KDM.001"  # in rule order
+        assert first.child(1).text(0) == "DCP.KDM.003" and first.child(1).child(0).text(0) == "expired"
+
+        # a finding that names the KDM file jumps to its node on the Security tab
+        row = next(r for r in range(dlg.findings.rowCount()) if dlg.findings.item(r, 1).text() == "DCP.KDM.003")
+        dlg.tabs.setCurrentIndex(0)
+        dlg._jump_to_finding(row)
+        assert dlg.tabs.currentWidget() is dlg.security and dlg.security.currentItem() is first
+
+        # clearing forgets both, and a new check starts without them
+        dlg._clear_kdms()
+        assert dlg.kdms == [] and dlg.recipient_certificate == "" and not dlg.kdm_clear.isEnabled()
+        dlg.run_check()
+        assert "kdm" not in engine.sent[-1][1]
+    finally:
+        dlg.close()
+
+
 def test_dcp_validation_window_translates_rule_titles_profiles_and_the_note(app):
     """DCP-28: the Rules tab has a Title column with the engine's English rule title translated into
     the interface language, the profile list shows the translated name, and the window says that
@@ -17075,6 +17189,7 @@ def test_export_hardware_options_follow_the_gpu_caps(app):
     dlg.deleteLater()
 
 
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
     """CFA4-FINAL-PLAN F4 (W-1): the panel adds a note through the engine, lists it and removes it."""
     from cfa4_qt.main_window import MainWindow

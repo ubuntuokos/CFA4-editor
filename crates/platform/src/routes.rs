@@ -57,6 +57,43 @@ impl Backend for Hardware {
     }
 }
 
+/// VA-API: decoding on any GPU with a working display, and H.264 encoding on the GPUs that have a
+/// VA-API driver (AMD, Intel, nouveau; NVIDIA's proprietary driver encodes through NVENC).
+struct Vaapi {
+    id: BackendId,
+    decode: Probe,
+    encode: Probe,
+}
+
+impl Backend for Vaapi {
+    fn id(&self) -> &BackendId {
+        &self.id
+    }
+
+    fn devices<'a>(&self, inventory: &'a Inventory) -> Vec<&'a Device> {
+        inventory.gpus().collect()
+    }
+
+    fn accepts(&self, task: &Task, device: &Device) -> Result<(), String> {
+        match task.family {
+            Family::CodecEncode => {
+                if task.id.as_str() == ENCODE_HEVC_TASK {
+                    return Err("VA-API HEVC encoding is not written yet (H.264 only)".into());
+                }
+                if !device.has_vaapi_driver() {
+                    return Err("this GPU has no VA-API driver (NVIDIA's proprietary driver encodes through NVENC)".into());
+                }
+                (self.encode)().map(|_| ())
+            }
+            _ => (self.decode)().map(|_| ()),
+        }
+    }
+
+    fn serves(&self, family: Family) -> bool {
+        matches!(family, Family::CodecDecode | Family::CodecEncode)
+    }
+}
+
 /// CFA4's own software codecs: the CPU, always.
 struct Software(BackendId);
 
@@ -78,6 +115,9 @@ impl Backend for Software {
 pub struct Probes {
     pub nvdec: Probe,
     pub vaapi: Probe,
+    /// Whether VA-API encodes H.264 here (the display works and a profile has an encode entry
+    /// point with the rate control and packed headers CFA4 uses).
+    pub vaapi_encode: Probe,
 }
 
 /// NVDEC needs NVIDIA's proprietary driver.
@@ -181,9 +221,10 @@ pub fn route_with(table: Table, inventory: Inventory, probes: Probes, mut prefs:
         Ok(Arc::new(Hardware { id: id(name)?, family: Family::CodecDecode, select, probe }))
     };
     router.register(decoder("nvdec", nvidia_proprietary, probes.nvdec)?);
-    // VA-API decodes only: VA-API encoding is ADR 0004 phase 3, and the encode family reports
-    // its `vaapi` route as not implemented
-    router.register(decoder("vaapi", any_gpu, probes.vaapi)?);
+    // VA-API decodes, and encodes H.264 (ADR 0004 phase 3, experimental). One backend id names
+    // both, so one backend serves the two families. Whether an export encodes in hardware at all
+    // stays the per-export Hardware encoding setting.
+    router.register(Arc::new(Vaapi { id: id("vaapi")?, decode: probes.vaapi, encode: probes.vaapi_encode }));
     // NVENC is asked at export time (a session per export); whether an NVIDIA GPU on the
     // proprietary driver is here is all the route needs
     router.register(Arc::new(Hardware { id: id("nvenc")?, family: Family::CodecEncode, select: nvidia_proprietary, probe: Box::new(|| Ok("NVENC".into())) }));
@@ -255,6 +296,11 @@ fn real_probes() -> Probes {
             log::info!("startup stage: VA-API display probe returned");
             result
         }),
+        vaapi_encode: Box::new(|| {
+            // the display probe is the same (and cached) one the decoder asks
+            (*crate::vaapi::va::probe()).clone()?;
+            crate::vaapi::export::probe_encode()
+        }),
     }
 }
 
@@ -314,6 +360,16 @@ pub fn nvenc_allowed() -> Result<(), String> {
         None => Ok(()),
         Some(r) if r.encoder() == "nvenc" => Ok(()),
         Some(r) => Err(format!("the compute router chose {} for H.264 encoding (NVENC: {})", r.encoder(), r.encode.why_not("nvenc"))),
+    }
+}
+
+/// Whether the router lets the VA-API export encoder act (`Err` says why not). Without routes the
+/// encoder decides alone, as before the router.
+pub fn vaapi_encode_allowed() -> Result<(), String> {
+    match current() {
+        None => Ok(()),
+        Some(r) if r.encoder() == "vaapi" => Ok(()),
+        Some(r) => Err(format!("the compute router chose {} for H.264 encoding (VA-API: {})", r.encoder(), r.encode.why_not("vaapi"))),
     }
 }
 
@@ -394,6 +450,7 @@ mod tests {
                 vaapi_calls.fetch_add(1, Ordering::Relaxed);
                 vaapi.map(str::to_string).map_err(str::to_string)
             }),
+            vaapi_encode: Box::new(move || vaapi.map(str::to_string).map_err(str::to_string)),
         }
     }
 
@@ -430,14 +487,26 @@ mod tests {
     }
 
     #[test]
-    fn amd_and_intel_decode_on_vaapi_and_encode_on_the_cpu() {
+    fn amd_and_intel_decode_and_encode_on_vaapi() {
         for (vendor, driver) in [(Vendor::Amd, "amdgpu"), (Vendor::Intel, "xe"), (Vendor::Nvidia, "nouveau")] {
             let (r, calls) = routes(Inventory::new([gpu("renderd128", vendor, driver)]), Ok("NVDEC"), Ok("VA-API"));
             assert_eq!(r.decoder(), "vaapi", "{driver}");
             assert_eq!(calls, 1);
             assert_eq!(r.decode.chain.declined[0].reason, Reason::NoDevice, "{driver}: NVDEC needs the proprietary driver");
-            assert_eq!(r.encoder(), "software", "{driver}: no vendor-neutral hardware encoder yet");
+            assert_eq!((r.encoder(), r.encode.device()), ("vaapi", "gpu:renderd128"), "{driver}: the vendor-neutral hardware encoder");
+            assert_eq!(chain(&r.encode.chain), vec!["vaapi", "software"], "{driver}");
+            assert_eq!(r.encode.chain.declined[0].reason, Reason::NoDevice, "{driver}: NVENC needs the proprietary driver");
+            assert_eq!(r.hevc_encoder(), "software", "{driver}: VA-API HEVC encoding follows in R2.5");
         }
+        // the driver can decode but not encode: the CPU encodes, and the route says why
+        let probes = Probes {
+            nvdec: Box::new(|| Err("no libnvcuvid".into())),
+            vaapi: Box::new(|| Ok("VA-API".into())),
+            vaapi_encode: Box::new(|| Err("no encode entry point".into())),
+        };
+        let r = route(Table::builtin().unwrap(), Inventory::new([gpu("renderd128", Vendor::Nvidia, "nouveau")]), probes).unwrap();
+        assert_eq!((r.decoder(), r.encoder()), ("vaapi", "software"));
+        assert_eq!(r.encode.chain.declined[1].reason, Reason::Declined { why: "no encode entry point".into() }, "NVENC first, then VA-API");
     }
 
     #[test]

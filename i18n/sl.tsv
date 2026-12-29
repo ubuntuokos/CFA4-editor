@@ -1011,6 +1011,7 @@
 	Pinned Edges	Pripeti robovi
 	Point Text	Točkovno besedilo
 	Polygon Sides	Stranice mnogokotnika
+	Trim Path	Obrezovanje poti
 	Postroll	Po predvajanju
 	Preroll	Pred predvajanjem
 	Responsive Design - Position	Odzivni dizajn – položaj
@@ -1479,6 +1480,7 @@
 	Show Event Indicator	Pokaži oznako dogodka
 	Show Home	Pokaži začetni zaslon
 	Show Mask Tracker Preview	Pokaži predogled sledilnika maske
+	Desktop notifications for long work and decisions	Namizna obvestila o dolgih opravilih in odločitvah
 	Show Open Dialog	Pokaži pogovorno okno Odpri
 	Show Project Load Error Dialog	Pokaži pogovorno okno z napako nalaganja projekta
 	Show Rich Tool Tips	Pokaži bogate opise orodij
@@ -6444,77 +6446,75 @@ export.summary	Low	nizka
 	Spectrogram	Spektrogram
 	No audio to show	Ni zvoka za prikaz
 	Sequence mix	Miks sekvence
-	Create project	Create project
+	Create project	Ustvari projekt
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Odobri projekt
+	Cancel execution	Prekliči izvajanje
+	Kill Switch	Zaustavitev v sili
+	No creative project yet.	Ustvarjalnega projekta še ni.
+	Project id	ID projekta
+	Project id and title are required.	ID in naslov projekta sta obvezna.
+	Waiting for approval	Čaka na odobritev
+	Waiting for approval: {ids}	Čaka na odobritev: {ids}
+	Active step: {id}	Aktivni korak: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · izvajalno okolje {runtime}
+	Manual	Ročni
+	Hybrid	Hibridni
+	Proposal	Predlog
+	No canvas yet.	Platna še ni.
+	New payload	Nova vsebina
+	Preview impact	Predogled vpliva
+	Apply to selected object	Uporabi na izbranem predmetu
+	Restore version	Obnovi različico
+	Impact preview	Predogled vpliva
+	Impact: {n} objects	Vpliv na predmete: {n}
+	{n} canvas objects	Predmeti na platnu: {n}
+	No skills yet.	Veščin še ni.
+	Skill id	ID veščine
+	Skill name	Ime veščine
+	Import skill	Uvozi veščino
+	Review selected	Preglej izbrano
+	Make available	Omogoči
+	Skill id and name are required.	ID in ime veščine sta obvezna.
+	{n} skill versions, {blocked} blocked	Različice veščin: {n}, blokirane: {blocked}
+	Model recommendation	Priporočilo modela
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 ne razširja modelov. Vsak prenos zaženete sami. Samo vi odločate, ali boste sprejeli licenco modela. Ročna montaža deluje tudi brez modela.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkcija: {function}. Strojna oprema: {hardware}. Vir: {source}. Licenca: {license}.
+	Create Creative Project	Ustvari ustvarjalni projekt
+	List Creative Projects	Seznam ustvarjalnih projektov
+	Load Creative Project	Naloži ustvarjalni projekt
+	Creative Project State	Stanje ustvarjalnega projekta
+	Change Creative Project State	Spremeni stanje ustvarjalnega projekta
+	Approve Creative Project	Odobri ustvarjalni projekt
+	Creative Project Snapshot	Posnetek stanja ustvarjalnega projekta
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Stanje ustvarjalnega poteka dela
+	Start Creative Execution	Začni ustvarjalno izvajanje
+	Pause Creative Execution	Začasno ustavi ustvarjalno izvajanje
+	Resume Creative Execution	Nadaljuj ustvarjalno izvajanje
+	Cancel Creative Execution	Prekliči ustvarjalno izvajanje
+	Start Creative Step	Začni ustvarjalni korak
+	Complete Creative Step	Dokončaj ustvarjalni korak
+	Creative Kill Switch	Ustvarjalna zaustavitev v sili
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Seznam ustvarjalnih predlogov
+	Approve Creative Proposal	Odobri ustvarjalni predlog
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Preglej ustvarjalno veščino
+	Make Creative Skill Available	Omogoči ustvarjalno veščino
+	Run Creative Skill	Zaženi ustvarjalno veščino
+	List Creative Skills	Seznam ustvarjalnih veščin
+	Creative Canvas State	Stanje ustvarjalnega platna
+	Insert Canvas Object	Vstavi predmet na platno
+	Link Canvas Objects	Poveži predmete na platnu
+	Preview Canvas Impact	Predogled vpliva na platno
+	Apply Canvas Change	Uporabi spremembo platna
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Razveljavi spremembo platna
+	Restore Canvas Version	Obnovi različico platna
+	Recommend Creative Model	Priporoči ustvarjalni model
 	AI	UI
 	Kind	Vrsta
 	Object	Predmet
@@ -6530,6 +6530,14 @@ export.summary	Low	nizka
 	No changes	Ni sprememb
 	The project changed; this plan was not applied.	Projekt se je spremenil; ta načrt ni bil uveljavljen.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Izbira naprave
+	Preview and compositing	Predogled in kompozicija
+	CPU only	Samo CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Dovoli zaledja določenega proizvajalca (npr. dekoder NVIDIA)
+	Reset to Automatic	Ponastavi na Samodejno
+	A change applies after CFA4 restarts.	Sprememba velja po ponovnem zagonu CFA4.
+	The saved choices cannot be used: {warning}	Shranjenih izbir ni mogoče uporabiti: {warning}
+	The choice was not saved: {error}	Izbira ni bila shranjena: {error}
 	Add 3D Light	Dodaj 3D luč
 	Add 3D Scene Node	Dodaj vozlišče 3D prizora
 	Add Virtual Camera	Dodaj virtualno kamero
@@ -6651,6 +6659,30 @@ export.summary	Low	nizka
 	The driver catalog could not be read.	Kataloga gonilnikov ni bilo mogoče prebrati.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset navaja DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 in vsebuje veljavno MainSoundConfiguration (RDD 52, razdelek 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Poravnano
+	Clear All Strokes	Počisti vse poteze
+	Clone source: {x}, {y}	Vir kloniranja: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik na sliko za nastavitev vira kloniranja.
+	Delete Stroke	Izbriši potezo
+	Erase	Radirka
+	Flow	Pretok
+	Hardness	Trdota
+	Mirror source	Zrcali vir
+	No clone source: Ctrl+click on the picture.	Ni vira kloniranja: Ctrl+klik na sliko.
+	Opacity follows pressure	Neprosojnost sledi pritisku
+	Paint on monitor	Riši na monitorju
+	Paint this frame only	Riši samo na tej sličici
+	Sample earlier strokes	Vzorči tudi prejšnje poteze
+	Show source under the pointer	Pokaži vir pod kazalcem
+	Size follows pressure	Velikost sledi pritisku
+	Source frame offset	Zamik izvorne sličice
+	Source rotation	Zasuk vira
+	Source scale	Merilo vira
+	Spacing	Razmik
+	Stroke {n}: {tool}	Poteza {n}: {tool}
+	Strokes	Poteze
+	The source is outside the picture: nothing is painted here.	Vir je zunaj slike: tu se nič ne nariše.
+	Tool	Orodje
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	PREPIS
 	GENERATING	USTVARJANJE
@@ -6703,6 +6735,12 @@ export.summary	Low	nizka
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
+	unknown	neznano
+	Free memory {free}, reserved {reserved}	Prost pomnilnik {free}, rezervirano {reserved}
+	Processors reserved {reserved} of {budget}	Rezervirani procesorji {reserved} od {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: prost VRAM {free}, rezervirano {reserved}
+	Waiting for your decision	Čaka na vašo odločitev
+	External request: {who}	Zunanja zahteva: {who}
 	Insert the selected words at the playhead	Vstavi izbrane besede na predvajalno glavo
 	Overwrite with the selected words at the playhead	Prepiši z izbranimi besedami na predvajalni glavi
 	Show Source Transcript (Shift+Z)	Pokaži prepis vira (Shift+Z)
@@ -6724,6 +6762,10 @@ export.summary	Low	nizka
 	Track plane forward and apply	Sledi ravnini naprej in uporabi
 	Tracking {done}/{total}	Sledenje {done}/{total}
 	Plane applied	Ravnina uporabljena
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zaznalo jedro
+	Kernel driver	Gonilnik jedra
+	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	External source: {summary}	Zunanji vir: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
 	{provider}, revision {revision}	{provider}, revizija {revision}
@@ -6964,9 +7006,6 @@ export.summary	Low	nizka
 	The levels must ascend.	Ravni morajo naraščati.
 	The monitoring LUT is no longer in the project.	LUT za nadzor ni več v projektu.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Zaznalo jedro
-	Kernel driver	Gonilnik jedra
-	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana kompozicija Interop ima podnapise nešifrirane, ker podnapisov Interop ni mogoče šifrirati (ISDCF Doc 14)
 	Note on Picture	Opomba na sliki
 	Click or drag on the Program monitor	Kliknite ali povlecite na programskem monitorju
@@ -7032,6 +7071,271 @@ export.summary	Low	nizka
 	Get Camera	Pridobi kamero
 	Set Camera	Nastavi kamero
 	Delete Camera	Izbriši kamero
+	Stopped with the engine	Ustavljeno skupaj s pogonom
+	No finished tasks yet.	Zaključenih opravil še ni.
+	{n} unreadable records left out	Izpuščeni neberljivi zapisi: {n}
+	Low priority	Nizka prednost
+	High priority	Visoka prednost
+	Move earlier in the queue	Premakni naprej v čakalni vrsti
+	Move later in the queue	Premakni nazaj v čakalni vrsti
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Za preizkus tukaj rišite s peresom.
+	Copy the report	Kopiraj poročilo
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ročna nastavitev. CFA4 ne zažene nobenega od teh ukazov.
+	Install preview (not run)	Predogled namestitve (se ne izvede)
+	Undo preview (not run)	Predogled razveljavitve (se ne izvede)
+	Humanoid profile	Humanoidni profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Tehnično preverjanje animacije, ne medicinska ali biomehanska ocena.
+	Facing:	Smer naprej:
+	Left/right length difference (%):	Razlika dolžine levo/desno (%):
+	Ignored bend (degrees):	Prezrt upogib (stopinje):
+	Bone roles:	Vloge kosti:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Zaščitena razmerja stranic
+	Paint	Slikanje
+	Add Paint Stroke	Dodaj potezo čopiča
+	Remove Paint Stroke	Odstrani potezo čopiča
+	Change Paint Stroke	Spremeni potezo čopiča
+	Clear Paint Strokes	Počisti poteze čopiča
+	List Paint Strokes	Seznam potez čopiča
+	Camera controls…	Nadzor kamere…
+	Camera controls	Nadzor kamere
+	Reset to Defaults	Ponastavi na privzete vrednosti
+	Restore when the camera is reconnected	Obnovi, ko je kamera znova priključena
+	This camera has no controls.	Ta kamera nima kontrolnikov.
+	No camera found.	Kamera ni bila najdena.
+	Remove the camera profile {name}?	Ali želite odstraniti profil kamere {name}?
+	Some values were not applied:	Nekatere vrednosti niso bile uporabljene:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere in zajemne kartice, ki jih sporoča sistem, ter priključene pomnilniške kartice iz kamer. CFA4 tukaj ničesar ne snema.
+	Build Explainer Video	Izdelaj pojasnjevalni video
+	Update Explainer Video	Posodobi pojasnjevalni video
+	Explainer Build	Izdelava pojasnjevalnega videa
+	Explainer Update	Posodobitev pojasnjevalnega videa
+	Explainer Script	Scenarij pojasnjevalnega videa
+	Update	Posodobi
+	Build	Izdelaj
+	Explainer video scenes: {count}	Prizori pojasnjevalnega videa: {count}
+	Caption styles	Slogi podnapisov
+	Line spacing	Razmik med vrsticami
+	Margin	Rob
+	Outline	Obris
+	Database setup	Nastavitev zbirke podatkov
+	Don't ask again	Ne vprašaj več
+	Install and set up	Namesti in nastavi
+	Not now	Ne zdaj
+	Set up	Nastavi
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Čakalna vrsta opravil in funkcije UI potrebujejo zbirko podatkov PostgreSQL, ki ni nameščena v tem računalniku. Montaža, predvajanje in shranjevanje delujejo tudi brez nje.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Čakalna vrsta opravil in funkcije UI potrebujejo gručo zbirke podatkov CFA4, ki še ni nastavljena za vas. Montaža, predvajanje in shranjevanje delujejo tudi brez nje.
+	These commands run as administrator, only after you approve this plan and enter your password:	Ti ukazi se izvedejo kot skrbnik, šele ko potrdite ta načrt in vnesete geslo:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Nameščen je PostgreSQL, starejši od različice 18. CFA4 ga ne spreminja in ne posodablja, zato čakalna vrsta opravil in funkcije UI ostanejo izklopljene. Montaža ni prizadeta.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ta podnapisna sled je bila spremenjena, ko ste jo naložili, in sicer jo je spremenil nekdo drug. Vaša sprememba ni bila uporabljena.
+	Camera control is not available in this package.	Upravljanje kamere v tem paketu ni na voljo.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studia {name} ni bilo mogoče naložiti: {error}
+	Audio Input	Zvočni vhod
+	Audio Output	Zvočni izhod
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM je pravilno oblikovan in navaja kompozicijo, obdobje veljavnosti ter ključe (ST 430-1 razdelek 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Podpis KDM je preverjen in zajema oba overjena dela (ST 430-1 razdelek 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Obdobje veljavnosti KDM vključuje trenutek preverjanja (ST 430-1 razdelki 6.3.7 in 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM je namenjen kompoziciji iz paketa (ST 430-1 razdelek 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM ima ključ za vsako šifrirano datoteko sledi svoje kompozicije (ST 430-1 razdelek 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Prejemnik KDM je podano potrdilo ciljne naprave (ST 430-1 razdelek 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM nima ključa, ki ga njegova kompozicija ne uporablja (ST 430-1 razdelek 6.3.9)
+	KDM Delivery	Dostava KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Plasti se mešajo v linearni svetlobi, zato se mehki robovi in polprosojne plasti lahko razlikujejo od risarskega programa. Za natančno ujemanje z datoteko uvozite združeno.
+	The file stores no merged picture: it was built from the layers.	Datoteka ne hrani združene slike: sestavljena je bila iz plasti.
+	16 bits per channel were reduced to 8.	16 bitov na kanal je bilo zmanjšanih na 8.
+	Text came in as pixels and cannot be edited.	Besedilo je prišlo kot slikovne pike in ga ni mogoče urejati.
+	A smart object came in as its stored pixels.	Pametni predmet je prišel s shranjenimi slikovnimi pikami.
+	Layer effects were left out.	Učinki plasti so bili izpuščeni.
+	A vector mask was left out.	Vektorska maska je bila izpuščena.
+	An adjustment or fill layer was left out.	Prilagoditvena ali polnilna plast je bila izpuščena.
+	Layer data that is not understood was skipped.	Neprepoznani podatki plasti so bili preskočeni.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Izrezna maska je bila uporabljena na prosojnosti plasti; premik plasti jo odmakne od osnove.
+	Clipping to a group is not supported: the layer was imported unclipped.	Izrez na skupino ni podprt: plast je bila uvožena brez izreza.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Način svg:plus je bil uvožen kot Linear Dodge (Add), kar ga le približno posnema.
+	The blend mode is not supported and was imported as Normal.	Način mešanja ni podprt in je bil uvožen kot Normal.
+	A pass-through group with less than full opacity can look different.	Prepustna skupina z manj kot polno neprosojnostjo je lahko videti drugače.
+	An empty layer was left out.	Prazna plast je bila izpuščena.
+	Music Score	Glasbena partitura
+	New Score	Nova partitura
+	Add Track	Dodaj stezo
+	Remove Track	Odstrani stezo
+	Piano Roll	Klavirski zvitek
+	Sheet Music	Notni zapis
+	Quantize	Kvantiziraj
+	Transpose Up	Transponiraj navzgor
+	Transpose Down	Transponiraj navzdol
+	This sequence has no score.	To zaporedje nima partiture.
+	MIDI and MusicXML files	Datoteke MIDI in MusicXML
+	Use for AI tasks	Uporabi za opravila UI
+	This card drives the display, so a large AI task can make it stutter.	Ta kartica poganja zaslon, zato lahko veliko opravilo UI povzroči zatikanje slike.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ne more ugotoviti, ali ta kartica poganja zaslon, zato jo obravnava, kot da ga.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ne more prebrati velikosti pomnilnika ali naslova te kartice, zato je ni mogoče nastaviti za opravila UI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 našteje grafične in nevronske procesorje, ki jih sporoča sistem, in v sistemu ničesar ne spreminja; »Uporabi za opravila UI« je nastavitev samo za CFA4. Vsako opravilo teče tudi na procesorju, če ga noben pospeševalnik ne more prevzeti.
+	Automatic Switching…	Samodejno preklapljanje…
+	Automatic Switching	Samodejno preklapljanje
+	Separate microphones	Ločeni mikrofoni
+	Transcript speakers (less accurate)	Govorci iz prepisa (manj natančno)
+	Wide camera:	Kamera s širokim kadrom:
+	Shortest shot (s):	Najkrajši posnetek (s):
+	Cut before speech (s):	Rez pred govorom (s):
+	Not a microphone	Ni mikrofon
+	No camera	Brez kamere
+	None (keep the shot)	Brez (ohrani kader)
+	The multi-camera source has no transcript with speakers.	Večkamerni vir nima prepisa z govorci.
+	Starts on {camera}	Začne s {camera}
+	No cuts: nobody speaks long enough to switch.	Ni rezov: nihče ne govori dovolj dolgo za preklop.
+	{n} cut(s)	Rezi: {n}
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Lokalno okolje za sklepanje ni nameščeno.
+	The local inference runtime is not running. Turn it on first.	Lokalno okolje za sklepanje ne deluje. Najprej ga vklopite.
+	Confirm the expert-use warning first.	Najprej potrdite opozorilo za strokovno uporabo.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Mehanizem za sklepanje se ni odzval ali se je ustavil. Okolje izklopite in znova vklopite.
+	The runtime does not support this model or this engine version.	Okolje ne podpira tega modela ali te različice mehanizma.
+	The model files are missing or have changed. Check the model in the Model Manager.	Datoteke modela manjkajo ali so se spremenile. Preverite model v upravitelju modelov.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licenca tega modela še ni sprejeta. Sprejmite jo v upravitelju modelov.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Ni dovolj pomnilnika ali pa je naprava zasedena oziroma nedosegljiva. Poskusite pozneje ali izberite manjši model.
+	The security policy refused the request.	Varnostna pravila so zavrnila zahtevo.
+	The runtime could not complete the request. The details are in the diagnostics export.	Okolje ni moglo dokončati zahteve. Podrobnosti so v izvozu diagnostike.
+	Arrow	Puščica
+	Straight	Ravna
+	Elbow	Pravokotna
+	Line Width	Debelina črte
+	Start Cap	Začetni zaključek
+	End Cap	Končni zaključek
+	Route	Potek
+	New Arrow	Nova puščica
+	Connect Line	Poveži črto
+	Disconnect Line	Odklopi črto
+# CFA4-HUMANIZER-001
+	Accept	Sprejmi
+	Added: {kind} “{value}”	Dodano: {kind} „{value}“
+	Check rewrite	Preveri predelavo
+	Formal and informal address are mixed	Tikanje in vikanje sta pomešana
+	Humanizer	Počlovečevalnik besedila
+	Long sentences: {words} words on average	Dolgi stavki: povprečno {words} besed
+	Missing or changed: {kind} “{value}”	Manjka ali je spremenjeno: {kind} „{value}“
+	No style hints	Ni slogovnih namigov
+	Nothing protected changed	Nič zaščitenega se ni spremenilo
+	Number	Število
+	Original	Izvirnik
+	Pasted text	Prilepljeno besedilo
+	Protected content	Zaščitena vsebina
+	Quotation	Navedek
+	Rewrite	Predelava
+	Rewrite applied	Predelava je uporabljena
+	Stock phrase: “{phrase}”	Obrabljena fraza: „{phrase}“
+	Style hints	Slogovni namigi
+	Term	Izraz
+	Text to Speech script	Scenarij za pretvorbo besedila v govor
+	Tidy up	Uredi
+	{count} sentences start with “{word}”	Stavki, ki se začnejo z „{word}“: {count}
+	Blocked: not permitted	Blokirano: ni dovoljeno
+	Blocked: worker missing	Blokirano: manjka delovni proces
+	Compress	Stisni
+	Compression job {job} started	Naloga stiskanja {job} je zagnana
+	GPU features, comma separated	Funkcije GPU, ločene z vejicami
+	Manifest file	Datoteka manifesta
+	Missing GPU features: {features}	Manjkajoče funkcije GPU: {features}
+	Not valid: {count} problems	Neveljavno: {count} težav
+	Other	Drugo
+	Scratch directory	Delovna mapa
+	Source files, comma separated	Izvorne datoteke, ločene z vejicami
+	Store directory	Mapa za shranjevanje
+	Supported	Podprto
+	Supported with limitations	Podprto z omejitvami
+	Template manifest	Predloga manifesta
+	Texture Compression…	Stiskanje tekstur…
+	Valid: {files} files checked	Veljavno: preverjenih datotek: {files}
+	H.266/VVC software encoding (VVenC)	Programsko kodiranje H.266/VVC (VVenC)
+	Import notes	Opombe uvoza
+	Export notes	Opombe izvoza
+	Caption files	Datoteke podnapisov
+	No camera parallax: using the Subspace Warp	Ni paralakse kamere: uporabljen je Subspace Warp
+	No camera pose found: using the Subspace Warp	Poza kamere ni najdena: uporabljen je Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Prikaže zadnji upodobljeni učinek 3D kamere.
+	Do not change	Ne spreminjaj
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Ciljno potrdilo…
+	Choose the KDM files	Izberite datoteke KDM
+	KDM files (*.xml);;All files (*)	Datoteke KDM (*.xml);;Vse datoteke (*)
+	Choose the target device certificate	Izberite potrdilo ciljne naprave
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Potrdila (*.pem *.crt *.cer *.der);;Vse datoteke (*)
+	No KDM selected	KDM ni izbran
+	KDM files: {n}	Datoteke KDM: {n}
+	Target certificate: {name}	Ciljno potrdilo: {name}
+	KDM checks	Preverjanja KDM
+	All KDMs	Vsi KDM
+	Choose Instrument…	Glasbilo…
+	Built-in synthesizer	Vgrajeni sintetizator
+	Preset number	Številka prednastavitve
+	Render Audio…	Upodobi zvok…
+	Export PDF…	Izvozi PDF…
+	Instrument files	Datoteke glasbil
+	PDF saved: {path}	PDF shranjen: {path}
+	Could not write the PDF file.	Datoteke PDF ni bilo mogoče zapisati.
+	Explainers	Razlagalne
+	Explainer – Process	Razlaga – postopek
+	Explainer – Comparison	Razlaga – primerjava
+	Explainer – Timeline	Razlaga – časovnica
+	Explainer – Big Number	Razlaga – veliko število
+	Explainer – List	Razlaga – seznam
+	Explainer – Architecture	Razlaga – arhitektura
+	Three to six steps joined by arrows.	Od tri do šest korakov, povezanih s puščicami.
+	Two sides with a heading and three points each.	Dve strani z naslovom in po tremi točkami.
+	Up to five dated events down a line.	Do pet datiranih dogodkov ob črti.
+	A large figure with a heading and an explanation.	Veliko število z naslovom in razlago.
+	Up to five points that can appear one by one.	Do pet točk, ki se lahko prikazujejo ena za drugo.
+	Four boxes joined by connectors that follow them.	Štirje okvirji, povezani s povezavami, ki jim sledijo.
+	Step {n}	Korak {n}
+	Show Step {n}	Pokaži korak {n}
+	Event {n}	Dogodek {n}
+	Show Event {n}	Pokaži dogodek {n}
+	Point {n}	Točka {n}
+	Show Point {n}	Pokaži točko {n}
+	Box {n}	Okvir {n}
+	Show Box {n}	Pokaži okvir {n}
+	Left Heading	Levi naslov
+	Right Heading	Desni naslov
+	Left Point {n}	Leva točka {n}
+	Right Point {n}	Desna točka {n}
+	Number Color	Barva števila
+	Caption	Napis
+	Import layered image	Uvoz slike s plastmi
+	{name} has several layers. How should it be imported?	{name} ima več plasti. Kako naj se uvozi?
+	As layers	Kot plasti
+	Spatial Analysis	Prostorska analiza
+	Objects	Predmeti
+	Motion and Events	Gibanje in dogodki
+	Object Boxes	Okvirji predmetov
+	There are no tracked objects in this project.	V tem projektu ni sledenih predmetov.
+	No class	Brez razreda
+	Zones	Območja
+	Draw Zone	Nariši območje
+	Draw Line	Nariši črto
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Kliknite vogale na programskem monitorju. Enter zapre območje, Esc prekliče.
+	Click the two ends on the Program monitor. Esc cancels.	Kliknite oba konca na programskem monitorju. Esc prekliče.
+	Shortest stay that is listed	Najkrajše navedeno zadrževanje
+	Enters	Vstopi
+	Leaves	Izstopi
+	Stays	Se zadržuje
+	Crosses	Prečka
+	Draw a zone or a line, then analyze the tracked objects.	Narišite območje ali črto, nato analizirajte sledene predmete.
+	The sequence changed since this analysis. Analyze again.	Sekvenca se je po tej analizi spremenila. Analizirajte znova.
+	No object reached a zone or a line.	Noben predmet ni dosegel območja ali črte.
+	{shown} of {total} events	{shown} od {total} dogodkov
+	Set Zone	Nastavi območje
+	Remove Zone	Odstrani območje
+	List Zones	Naštej območja
+	Analyze Zones	Analiziraj območja
+	Zone Analysis Results	Rezultati analize območij
+	Set Spatial Overlay	Nastavi prostorsko prekrivanje
+	Add Zone	Dodaj območje
+	Change Zone	Spremeni območje
 	Use embedded ICC color profiles in still images	Uporabi vdelane barvne profile ICC v mirujočih slikah
 	ICC profile: {profile}	Profil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: poškodovan ali nepodprt, prikazan kot sRGB

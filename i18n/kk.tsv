@@ -1009,6 +1009,7 @@
 	Pinned Edges	Бекітілген жиектер
 	Point Text	Нүктелік мәтін
 	Polygon Sides	Көпбұрыш қабырғалары
+	Trim Path	Жолды қию
 	Postroll	Жазудан кейін
 	Preroll	Жазудан бұрын
 	Responsive Design - Position	Бейімделгіш дизайн – орны
@@ -1478,6 +1479,7 @@
 	Show Event Indicator	Оқиға көрсеткішін көрсету
 	Show Home	Басты бетті көрсету
 	Show Mask Tracker Preview	Маска бақылауын алдын ала қарауды көрсету
+	Desktop notifications for long work and decisions	Ұзақ жұмыстар мен шешімдер туралы жұмыс үстелі хабарландырулары
 	Show Open Dialog	Ашу диалогын көрсету
 	Show Project Load Error Dialog	Жобаны жүктеу қатесі диалогын көрсету
 	Show Rich Tool Tips	Толық кеңестерді көрсету
@@ -6443,77 +6445,75 @@ export.summary	Low	төмен
 	Spectrogram	Спектрограмма
 	No audio to show	Көрсетілетін дыбыс жоқ
 	Sequence mix	Секвенция миксі
-	Create project	Create project
+	Create project	Жоба жасау
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Жобаны мақұлдау
+	Cancel execution	Орындаудан бас тарту
+	Kill Switch	Апаттық тоқтату
+	No creative project yet.	Әзірге шығармашылық жоба жоқ.
+	Project id	Жоба ID-і
+	Project id and title are required.	Жоба ID-і мен атауы қажет.
+	Waiting for approval	Мақұлдау күтілуде
+	Waiting for approval: {ids}	Мақұлдау күтілуде: {ids}
+	Active step: {id}	Белсенді қадам: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · орындау ортасы {runtime}
+	Manual	Қолмен
+	Hybrid	Гибридті
+	Proposal	Ұсыныс
+	No canvas yet.	Әзірге кенеп жоқ.
+	New payload	Жаңа мазмұн
+	Preview impact	Әсерді қарау
+	Apply to selected object	Таңдалған нысанға қолдану
+	Restore version	Нұсқаны қалпына келтіру
+	Impact preview	Әсерді алдын ала қарау
+	Impact: {n} objects	Әсер: {n} нысан
+	{n} canvas objects	Кенеп нысандары: {n}
+	No skills yet.	Әзірге дағдылар жоқ.
+	Skill id	Дағды ID-і
+	Skill name	Дағды атауы
+	Import skill	Дағдыны импорттау
+	Review selected	Таңдалғанды тексеру
+	Make available	Қолжетімді ету
+	Skill id and name are required.	Дағды ID-і мен атауы қажет.
+	{n} skill versions, {blocked} blocked	Дағды нұсқалары: {n}, бұғатталған: {blocked}
+	Model recommendation	Модель ұсынысы
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 модельдерді таратпайды. Әр жүктеуді өзіңіз бастайсыз. Модель лицензиясын қабылдау-қабылдамауды тек өзіңіз шешесіз. Қолмен монтаждау модельсіз де жалғасады.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Функция: {function}. Жабдық: {hardware}. Көзі: {source}. Лицензия: {license}.
+	Create Creative Project	Шығармашылық жоба жасау
+	List Creative Projects	Шығармашылық жобалар тізімі
+	Load Creative Project	Шығармашылық жобаны жүктеу
+	Creative Project State	Шығармашылық жоба күйі
+	Change Creative Project State	Шығармашылық жоба күйін өзгерту
+	Approve Creative Project	Шығармашылық жобаны мақұлдау
+	Creative Project Snapshot	Шығармашылық жоба көшірмесі
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Шығармашылық жұмыс барысының күйі
+	Start Creative Execution	Шығармашылық орындауды бастау
+	Pause Creative Execution	Шығармашылық орындауды кідірту
+	Resume Creative Execution	Шығармашылық орындауды жалғастыру
+	Cancel Creative Execution	Шығармашылық орындаудан бас тарту
+	Start Creative Step	Шығармашылық қадамды бастау
+	Complete Creative Step	Шығармашылық қадамды аяқтау
+	Creative Kill Switch	Шығармашылық апаттық тоқтату
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Шығармашылық ұсыныстар тізімі
+	Approve Creative Proposal	Шығармашылық ұсынысты мақұлдау
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Шығармашылық дағдыны тексеру
+	Make Creative Skill Available	Шығармашылық дағдыны қолжетімді ету
+	Run Creative Skill	Шығармашылық дағдыны іске қосу
+	List Creative Skills	Шығармашылық дағдылар тізімі
+	Creative Canvas State	Шығармашылық кенеп күйі
+	Insert Canvas Object	Кенепке нысан кірістіру
+	Link Canvas Objects	Кенеп нысандарын байланыстыру
+	Preview Canvas Impact	Кенепке әсерді алдын ала қарау
+	Apply Canvas Change	Кенеп өзгерісін қолдану
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Кенеп өзгерісін болдырмау
+	Restore Canvas Version	Кенеп нұсқасын қалпына келтіру
+	Recommend Creative Model	Шығармашылық модель ұсыну
 	AI	ЖИ
 	Kind	Түрі
 	Object	Нысан
@@ -6529,6 +6529,14 @@ export.summary	Low	төмен
 	No changes	Өзгеріс жоқ
 	The project changed; this plan was not applied.	Жоба өзгерді; бұл жоспар қолданылмады.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Құрылғыны таңдау
+	Preview and compositing	Алдын ала қарау және композиция
+	CPU only	Тек CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Өндірушіге тән бэкендтерге рұқсат беру (мысалы, NVIDIA декодері)
+	Reset to Automatic	Автоматты күйге қайтару
+	A change applies after CFA4 restarts.	Өзгеріс CFA4 қайта іске қосылғаннан кейін қолданылады.
+	The saved choices cannot be used: {warning}	Сақталған таңдауды пайдалану мүмкін емес: {warning}
+	The choice was not saved: {error}	Таңдау сақталмады: {error}
 	Add 3D Light	3D жарықты қосу
 	Add 3D Scene Node	3D сахна түйінін қосу
 	Add Virtual Camera	Виртуалды камераны қосу
@@ -6650,6 +6658,30 @@ export.summary	Low	төмен
 	The driver catalog could not be read.	Драйверлер каталогын оқу мүмкін болмады.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 мәнін көрсетеді және жарамды MainSoundConfiguration береді (RDD 52, 8.6-бөлім, ST 429-16)
 	Cloner…	Клондаушы…
+	Aligned	Тураланған
+	Clear All Strokes	Барлық жағындыларды өшіру
+	Clone source: {x}, {y}	Клондау көзі: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Клондау көзін орнату үшін суретті Ctrl+шертіңіз.
+	Delete Stroke	Жағындыны жою
+	Erase	Өшіргіш
+	Flow	Ағын
+	Hardness	Қаттылық
+	Mirror source	Көзді айналап шағылдыру
+	No clone source: Ctrl+click on the picture.	Клондау көзі жоқ: суретті Ctrl+шертіңіз.
+	Opacity follows pressure	Мөлдір еместік қысымға сәйкес
+	Paint on monitor	Мониторда сурет салу
+	Paint this frame only	Тек осы кадрда салу
+	Sample earlier strokes	Алдыңғы жағындылардан да үлгі алу
+	Show source under the pointer	Көзді меңзер астында көрсету
+	Size follows pressure	Өлшем қысымға сәйкес
+	Source frame offset	Көз кадрының ығысуы
+	Source rotation	Көзді бұру
+	Source scale	Көз масштабы
+	Spacing	Аралық
+	Stroke {n}: {tool}	{n}-жағынды: {tool}
+	Strokes	Жағындылар
+	The source is outside the picture: nothing is painted here.	Көз суреттен тыс: мұнда ештеңе салынбайды.
+	Tool	Құрал
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ
@@ -6702,6 +6734,12 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	unknown	белгісіз
+	Free memory {free}, reserved {reserved}	Бос жад {free}, резервтелгені {reserved}
+	Processors reserved {reserved} of {budget}	Резервтелген процессорлар: {budget} ішінен {reserved}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: бос VRAM {free}, резервтелгені {reserved}
+	Waiting for your decision	Шешіміңізді күтуде
+	External request: {who}	Сыртқы сұраныс: {who}
 	Insert the selected words at the playhead	Таңдалған сөздерді ойнату басына кірістіру
 	Overwrite with the selected words at the playhead	Ойнату басында таңдалған сөздермен үстінен жазу
 	Show Source Transcript (Shift+Z)	Дереккөз транскриптін көрсету (Shift+Z)
@@ -6723,6 +6761,10 @@ export.summary	Low	төмен
 	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
 	Tracking {done}/{total}	Бақылау {done}/{total}
 	Plane applied	Жазықтық қолданылды
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Ядро анықтаған
+	Kernel driver	Ядро драйвері
+	Reported by the hardware, not measured.	Жабдық хабарлаған, өлшенбеген.
 	External source: {summary}	Сыртқы дереккөз: {summary}
 	{provider}, revision {revision}, {file}	{provider}, нұсқа {revision}, {file}
 	{provider}, revision {revision}	{provider}, нұсқа {revision}
@@ -6963,9 +7005,6 @@ export.summary	Low	төмен
 	The levels must ascend.	Деңгейлер өсу ретімен болуы керек.
 	The monitoring LUT is no longer in the project.	Бақылау LUT енді жобада жоқ.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Ядро анықтаған
-	Kernel driver	Ядро драйвері
-	Reported by the hardware, not measured.	Жабдық хабарлаған, өлшенбеген.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрланған Interop композициясының субтитрлері шифрланбаған, себебі Interop субтитрлерін шифрлау мүмкін емес (ISDCF Doc 14)
 	Note on Picture	Кескінге жазба
 	Click or drag on the Program monitor	Бағдарлама мониторында басыңыз немесе сүйреңіз
@@ -7031,6 +7070,271 @@ export.summary	Low	төмен
 	Get Camera	Камераны алу
 	Set Camera	Камераны орнату
 	Delete Camera	Камераны жою
+	Stopped with the engine	Қозғалтқышпен бірге тоқтады
+	No finished tasks yet.	Әзірге аяқталған тапсырмалар жоқ.
+	{n} unreadable records left out	Оқылмайтын {n} жазба өткізіп жіберілді
+	Low priority	Төмен басымдық
+	High priority	Жоғары басымдық
+	Move earlier in the queue	Кезекте алға жылжыту
+	Move later in the queue	Кезекте артқа жылжыту
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Тексеру үшін мұнда қаламмен сызыңыз.
+	Copy the report	Есепті көшіру
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Қолмен орнату. CFA4 бұл пәрмендердің ешқайсысын орындамайды.
+	Install preview (not run)	Орнатуды алдын ала қарау (орындалмайды)
+	Undo preview (not run)	Болдырмауды алдын ала қарау (орындалмайды)
+	Humanoid profile	Гуманоид профилі
+	Profile:	Профиль:
+	Technical animation check, not a medical or biomechanical assessment.	Бұл анимацияны техникалық тексеру, медициналық немесе биомеханикалық бағалау емес.
+	Facing:	Алдыңғы бағыт:
+	Left/right length difference (%):	Сол/оң ұзындық айырмасы (%):
+	Ignored bend (degrees):	Ескерілмейтін бүгілу (градус):
+	Bone roles:	Сүйек рөлдері:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Қорғалған көрініс арақатынастары
+	Paint	Бояу
+	Add Paint Stroke	Қылқалам жағысын қосу
+	Remove Paint Stroke	Қылқалам жағысын жою
+	Change Paint Stroke	Қылқалам жағысын өзгерту
+	Clear Paint Strokes	Қылқалам жағыстарын тазалау
+	List Paint Strokes	Қылқалам жағыстарының тізімі
+	Camera controls…	Камераны басқару…
+	Camera controls	Камераны басқару
+	Reset to Defaults	Әдепкі мәндерге қайтару
+	Restore when the camera is reconnected	Камера қайта қосылғанда қалпына келтіру
+	This camera has no controls.	Бұл камерада басқару элементтері жоқ.
+	No camera found.	Камера табылмады.
+	Remove the camera profile {name}?	{name} камера профилін жою керек пе?
+	Some values were not applied:	Кейбір мәндер қолданылмады:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.
+	Build Explainer Video	Түсіндірме бейне жасау
+	Update Explainer Video	Түсіндірме бейнені жаңарту
+	Explainer Build	Түсіндірме бейне жасау
+	Explainer Update	Түсіндірме бейнені жаңарту
+	Explainer Script	Түсіндірме бейне сценарийі
+	Update	Жаңарту
+	Build	Жасау
+	Explainer video scenes: {count}	Түсіндірме бейне көріністері: {count}
+	Caption styles	Субтитр мәнерлері
+	Line spacing	Жол аралығы
+	Margin	Шет
+	Outline	Контур
+	Database setup	Дерекқорды орнату
+	Don't ask again	Қайта сұрамау
+	Install and set up	Орнату және баптау
+	Not now	Қазір емес
+	Set up	Баптау
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Тапсырмалар кезегі мен жасанды интеллект функцияларына PostgreSQL дерекқоры қажет, ол бұл компьютерде орнатылмаған. Монтаждау, ойнату және сақтау онсыз да жұмыс істейді.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Тапсырмалар кезегі мен жасанды интеллект функцияларына CFA4 дерекқор кластері қажет, ол сіз үшін әлі бапталмаған. Монтаждау, ойнату және сақтау онсыз да жұмыс істейді.
+	These commands run as administrator, only after you approve this plan and enter your password:	Бұл пәрмендер әкімші ретінде орындалады, тек осы жоспарды бекітіп, құпиясөзді енгізгеннен кейін ғана:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18-ден ескі PostgreSQL орнатылған. CFA4 оны өзгертпейді және жаңартпайды, сондықтан тапсырмалар кезегі мен жасанды интеллект функциялары өшірулі қалады. Монтаждауға әсер етпейді.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Бұл субтитр жолағын сіз жүктегеннен кейін басқа адам өзгертті. Сіздің өзгерісіңіз қолданылмады.
+	Camera control is not available in this package.	Бұл дестеде камераны басқару қолжетімсіз.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	{name} студиясын жүктеу мүмкін болмады: {error}
+	Audio Input	Аудио кіріс
+	Audio Output	Аудио шығыс
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM дұрыс құрылған және композицияны, жарамдылық мерзімін және кілттерді көрсетеді (ST 430-1 бөлім 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM қолтаңбасы расталады және екі аутентификацияланған бөлікті де қамтиды (ST 430-1 бөлім 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM жарамдылық мерзімі тексеру сәтін қамтиды (ST 430-1 бөлімдер 6.3.7 және 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM пакеттегі композицияға арналған (ST 430-1 бөлім 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM-де композицияның әрбір шифрланған трек файлына кілт бар (ST 430-1 бөлім 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM алушысы – көрсетілген мақсатты құрылғының сертификаты (ST 430-1 бөлім 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-де композиция қолданбайтын кілт жоқ (ST 430-1 бөлім 6.3.9)
+	KDM Delivery	KDM жеткізу
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Қабаттар сызықтық жарықта араластырылады, сондықтан жұмсақ жиектер мен жартылай мөлдір қабаттар сурет салу бағдарламасынан өзгеше болуы мүмкін. Файлға дәл сәйкес болу үшін біріктірілген күйде импорттаңыз.
+	The file stores no merged picture: it was built from the layers.	Файлда біріктірілген сурет жоқ: ол қабаттардан құрастырылды.
+	16 bits per channel were reduced to 8.	Арнаға 16 бит 8 битке дейін азайтылды.
+	Text came in as pixels and cannot be edited.	Мәтін пиксель ретінде енгізілді және оны өңдеу мүмкін емес.
+	A smart object came in as its stored pixels.	Смарт нысан сақталған пиксельдерімен енгізілді.
+	Layer effects were left out.	Қабат әсерлері қалдырылды.
+	A vector mask was left out.	Векторлық маска қалдырылды.
+	An adjustment or fill layer was left out.	Түзету немесе толтыру қабаты қалдырылды.
+	Layer data that is not understood was skipped.	Танылмаған қабат деректері өткізіп жіберілді.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Қию маскасы қабаттың мөлдірлігіне қолданылды; қабатты жылжытса, ол негізінен ажырайды.
+	Clipping to a group is not supported: the layer was imported unclipped.	Топқа қию қолдау таппайды: қабат қиылмай импортталды.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus режимі Linear Dodge (Add) ретінде импортталды, бұл тек жуық мән.
+	The blend mode is not supported and was imported as Normal.	Араластыру режимі қолдау таппайды және Normal ретінде импортталды.
+	A pass-through group with less than full opacity can look different.	Толық емес мөлдірсіздігі бар өткізгіш топ басқаша көрінуі мүмкін.
+	An empty layer was left out.	Бос қабат қалдырылды.
+	Music Score	Музыкалық партитура
+	New Score	Жаңа партитура
+	Add Track	Жол қосу
+	Remove Track	Жолды өшіру
+	Piano Roll	Фортепиано орамы
+	Sheet Music	Нота жазбасы
+	Quantize	Кванттау
+	Transpose Up	Жоғары транспозициялау
+	Transpose Down	Төмен транспозициялау
+	This sequence has no score.	Бұл тізбекте партитура жоқ.
+	MIDI and MusicXML files	MIDI және MusicXML файлдары
+	Use for AI tasks	AI тапсырмаларына пайдалану
+	This card drives the display, so a large AI task can make it stutter.	Бұл карта экранды басқарады, сондықтан үлкен AI тапсырмасы кескіннің кідіруіне әкелуі мүмкін.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 бұл картаның экранды басқаратынын анықтай алмайды, сондықтан оны басқарады деп есептейді.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 бұл картаның жад көлемін немесе мекенжайын оқи алмайды, сондықтан оны AI тапсырмаларына орнату мүмкін емес.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 жүйе хабарлайтын GPU мен NPU тізімін көрсетеді және жүйеде ештеңені өзгертпейді; «AI тапсырмаларына пайдалану» — тек CFA4 параметрі. Ешбір үдеткіш алмаса, әр тапсырма CPU-да да орындалады.
+	Automatic Switching…	Автоматты ауыстыру…
+	Automatic Switching	Автоматты ауыстыру
+	Separate microphones	Бөлек микрофондар
+	Transcript speakers (less accurate)	Транскрипттегі сөйлеушілер (дәлдігі төмен)
+	Wide camera:	Жалпы жоспар камерасы:
+	Shortest shot (s):	Ең қысқа кадр (с):
+	Cut before speech (s):	Сөз алдындағы кесу (с):
+	Not a microphone	Микрофон емес
+	No camera	Камерасыз
+	None (keep the shot)	Жоқ (кадр қалсын)
+	The multi-camera source has no transcript with speakers.	Көпкамералы дереккөзде сөйлеушілері бар транскрипт жоқ.
+	Starts on {camera}	{camera} камерасынан басталады
+	No cuts: nobody speaks long enough to switch.	Кесу жоқ: ауыстыруға жететіндей ұзақ ешкім сөйлемейді.
+	{n} cut(s)	{n} кесу
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Жергілікті қорытынды орындау ортасы орнатылмаған.
+	The local inference runtime is not running. Turn it on first.	Жергілікті қорытынды орындау ортасы жұмыс істеп тұрған жоқ. Алдымен оны қосыңыз.
+	Confirm the expert-use warning first.	Алдымен сарапшыларға арналған ескертуді растаңыз.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Қорытынды қозғалтқышы жауап бермеді немесе тоқтап қалды. Орындау ортасын өшіріп, қайта қосыңыз.
+	The runtime does not support this model or this engine version.	Орындау ортасы бұл модельді немесе қозғалтқыштың бұл нұсқасын қолдамайды.
+	The model files are missing or have changed. Check the model in the Model Manager.	Модель файлдары жоқ немесе өзгерген. Модельді Модель менеджерінде тексеріңіз.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Бұл модельдің лицензиясы әлі қабылданбаған. Оны Модель менеджерінде қабылдаңыз.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Жады жеткіліксіз немесе құрылғы бос емес не қолжетімсіз. Кейінірек қайталап көріңіз немесе кішірек модельді таңдаңыз.
+	The security policy refused the request.	Қауіпсіздік саясаты сұрауды қабылдамады.
+	The runtime could not complete the request. The details are in the diagnostics export.	Орындау ортасы сұрауды аяқтай алмады. Мәліметтер диагностика экспортында.
+	Arrow	Көрсеткі
+	Straight	Түзу
+	Elbow	Бұрышты
+	Line Width	Сызық қалыңдығы
+	Start Cap	Бастапқы ұшы
+	End Cap	Соңғы ұшы
+	Route	Бағыт
+	New Arrow	Жаңа көрсеткі
+	Connect Line	Сызықты жалғау
+	Disconnect Line	Сызықты ажырату
+# CFA4-HUMANIZER-001
+	Accept	Қабылдау
+	Added: {kind} “{value}”	Қосылған: {kind} «{value}»
+	Check rewrite	Қайта жазылғанды тексеру
+	Formal and informal address are mixed	«Сен» мен «сіз» араласып кеткен
+	Humanizer	Мәтінді табиғиландыру
+	Long sentences: {words} words on average	Ұзын сөйлемдер: орташа есеппен {words} сөз
+	Missing or changed: {kind} “{value}”	Жоқ немесе өзгерген: {kind} «{value}»
+	No style hints	Стиль бойынша ескерту жоқ
+	Nothing protected changed	Қорғалған ештеңе өзгермеген
+	Number	Сан
+	Original	Түпнұсқа
+	Pasted text	Қойылған мәтін
+	Protected content	Қорғалған мазмұн
+	Quotation	Дәйексөз
+	Rewrite	Қайта жазылған нұсқа
+	Rewrite applied	Қайта жазылған нұсқа қолданылды
+	Stock phrase: “{phrase}”	Жаттанды тіркес: «{phrase}»
+	Style hints	Стиль ескертулері
+	Term	Термин
+	Text to Speech script	Мәтінді дыбыстау сценарийі
+	Tidy up	Ретке келтіру
+	{count} sentences start with “{word}”	{count} сөйлем «{word}» сөзінен басталады
+	Blocked: not permitted	Бұғатталған: рұқсат етілмейді
+	Blocked: worker missing	Бұғатталған: жұмыс процесі жоқ
+	Compress	Сығу
+	Compression job {job} started	{job} сығу тапсырмасы басталды
+	GPU features, comma separated	GPU мүмкіндіктері, үтірмен бөлінген
+	Manifest file	Манифест файлы
+	Missing GPU features: {features}	Жоқ GPU мүмкіндіктері: {features}
+	Not valid: {count} problems	Жарамсыз: {count} мәселе
+	Other	Басқа
+	Scratch directory	Уақытша қалта
+	Source files, comma separated	Бастапқы файлдар, үтірмен бөлінген
+	Store directory	Сақтау қалтасы
+	Supported	Қолдау көрсетіледі
+	Supported with limitations	Шектеулермен қолдау көрсетіледі
+	Template manifest	Үлгі манифесті
+	Texture Compression…	Текстураларды сығу…
+	Valid: {files} files checked	Жарамды: {files} файл тексерілді
+	H.266/VVC software encoding (VVenC)	H.266/VVC бағдарламалық кодтау (VVenC)
+	Import notes	Импорт ескертпелері
+	Export notes	Экспорт ескертпелері
+	Caption files	Субтитр файлдары
+	No camera parallax: using the Subspace Warp	Камера параллаксы жоқ: Subspace Warp қолданылады
+	No camera pose found: using the Subspace Warp	Камера қалпы табылмады: Subspace Warp қолданылады
+	Shows the 3-D Camera effect that was rendered last.	Соңғы рет рендерленген 3D камера эффектісін көрсетеді.
+	Do not change	Өзгертпеу
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Мақсатты сертификат…
+	Choose the KDM files	KDM файлдарын таңдаңыз
+	KDM files (*.xml);;All files (*)	KDM файлдары (*.xml);;Барлық файлдар (*)
+	Choose the target device certificate	Мақсатты құрылғы сертификатын таңдаңыз
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификаттар (*.pem *.crt *.cer *.der);;Барлық файлдар (*)
+	No KDM selected	KDM таңдалмаған
+	KDM files: {n}	KDM файлдары: {n}
+	Target certificate: {name}	Мақсатты сертификат: {name}
+	KDM checks	KDM тексерулері
+	All KDMs	Барлық KDM
+	Choose Instrument…	Аспап…
+	Built-in synthesizer	Кіріктірілген синтезатор
+	Preset number	Пресет нөмірі
+	Render Audio…	Аудионы рендерлеу…
+	Export PDF…	PDF экспорттау…
+	Instrument files	Аспап файлдары
+	PDF saved: {path}	PDF сақталды: {path}
+	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.
+	Explainers	Түсіндірме
+	Explainer – Process	Түсіндірме – үдеріс
+	Explainer – Comparison	Түсіндірме – салыстыру
+	Explainer – Timeline	Түсіндірме – уақыт шкаласы
+	Explainer – Big Number	Түсіндірме – үлкен сан
+	Explainer – List	Түсіндірме – тізім
+	Explainer – Architecture	Түсіндірме – архитектура
+	Three to six steps joined by arrows.	Көрсеткілермен жалғанған үштен алтыға дейін қадам.
+	Two sides with a heading and three points each.	Әрқайсысында тақырып пен үш тармағы бар екі жақ.
+	Up to five dated events down a line.	Сызық бойындағы күні көрсетілген бес оқиғаға дейін.
+	A large figure with a heading and an explanation.	Тақырыбы мен түсіндірмесі бар үлкен сан.
+	Up to five points that can appear one by one.	Бір-бірден пайда бола алатын бес тармаққа дейін.
+	Four boxes joined by connectors that follow them.	Соңынан еретін байланыстармен жалғанған төрт жәшік.
+	Step {n}	{n}-қадам
+	Show Step {n}	{n}-қадамды көрсету
+	Event {n}	{n}-оқиға
+	Show Event {n}	{n}-оқиғаны көрсету
+	Point {n}	{n}-тармақ
+	Show Point {n}	{n}-тармақты көрсету
+	Box {n}	{n}-жәшік
+	Show Box {n}	{n}-жәшікті көрсету
+	Left Heading	Сол жақ тақырып
+	Right Heading	Оң жақ тақырып
+	Left Point {n}	Сол жақ {n}-тармақ
+	Right Point {n}	Оң жақ {n}-тармақ
+	Number Color	Сан түсі
+	Caption	Жазба
+	Import layered image	Қабатты кескінді импорттау
+	{name} has several layers. How should it be imported?	{name} файлында бірнеше қабат бар. Қалай импортталсын?
+	As layers	Қабаттар ретінде
+	Spatial Analysis	Кеңістіктік талдау
+	Objects	Нысандар
+	Motion and Events	Қозғалыс және оқиғалар
+	Object Boxes	Нысан жақтаулары
+	There are no tracked objects in this project.	Бұл жобада бақыланған нысандар жоқ.
+	No class	Сыныпсыз
+	Zones	Аймақтар
+	Draw Zone	Аймақ сызу
+	Draw Line	Сызық сызу
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Бағдарлама мониторында бұрыштарды басыңыз. Enter аймақты жабады, Esc бас тартады.
+	Click the two ends on the Program monitor. Esc cancels.	Бағдарлама мониторында екі ұшын басыңыз. Esc бас тартады.
+	Shortest stay that is listed	Тізімдегі ең қысқа болу уақыты
+	Enters	Кіреді
+	Leaves	Шығады
+	Stays	Болады
+	Crosses	Кесіп өтеді
+	Draw a zone or a line, then analyze the tracked objects.	Аймақ немесе сызық сызып, содан кейін бақыланған нысандарды талдаңыз.
+	The sequence changed since this analysis. Analyze again.	Осы талдаудан кейін тізбек өзгерді. Қайта талдаңыз.
+	No object reached a zone or a line.	Ешбір нысан аймаққа немесе сызыққа жетпеді.
+	{shown} of {total} events	{total} оқиғаның {shown}
+	Set Zone	Аймақты орнату
+	Remove Zone	Аймақты жою
+	List Zones	Аймақтар тізімі
+	Analyze Zones	Аймақтарды талдау
+	Zone Analysis Results	Аймақ талдауының нәтижелері
+	Set Spatial Overlay	Кеңістіктік қабатты орнату
+	Add Zone	Аймақ қосу
+	Change Zone	Аймақты өзгерту
 	Use embedded ICC color profiles in still images	Қозғалмайтын суреттердегі кірістірілген ICC түс профильдерін пайдалану
 	ICC profile: {profile}	ICC профилі: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC профилі: бүлінген немесе қолдау көрсетілмейді, sRGB ретінде көрсетіледі

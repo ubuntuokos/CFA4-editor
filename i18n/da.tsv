@@ -934,6 +934,7 @@
 	Pinned Edges	Fastgjorte kanter
 	Point Text	Punkttekst
 	Polygon Sides	Polygonsider
+	Trim Path	Beskær sti
 	Postroll	Efterløb
 	Preroll	Forløb
 	Responsive Design - Position	Responsivt design – placering
@@ -1382,6 +1383,7 @@
 	Show Event Indicator	Vis hændelsesindikator
 	Show Home	Vis startskærm
 	Show Mask Tracker Preview	Vis eksempel for maskesporing
+	Desktop notifications for long work and decisions	Skrivebordsmeddelelser om lange opgaver og beslutninger
 	Show Open Dialog	Vis dialogen Åbn
 	Show Project Load Error Dialog	Vis dialog om fejl ved indlæsning af projekt
 	Show Rich Tool Tips	Vis udvidede værktøjstip
@@ -6443,77 +6445,75 @@ export.summary	Low	lav
 	Spectrogram	Spektrogram
 	No audio to show	Ingen lyd at vise
 	Sequence mix	Sekvensmix
-	Create project	Create project
+	Create project	Opret projekt
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
+	Approve project	Godkend projekt
+	Cancel execution	Annuller kørsel
+	Kill Switch	Nødstop
+	No creative project yet.	Intet kreativt projekt endnu.
+	Project id	Projekt-id
+	Project id and title are required.	Projekt-id og titel er påkrævet.
+	Waiting for approval	Venter på godkendelse
+	Waiting for approval: {ids}	Venter på godkendelse: {ids}
+	Active step: {id}	Aktivt trin: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · kørselsmiljø {runtime}
+	Manual	Manuel
 	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Proposal	Forslag
+	No canvas yet.	Intet lærred endnu.
+	New payload	Nyt indhold
+	Preview impact	Forhåndsvis påvirkning
+	Apply to selected object	Anvend på det valgte objekt
+	Restore version	Gendan version
+	Impact preview	Forhåndsvisning af påvirkning
+	Impact: {n} objects	Påvirkning: {n} objekter
+	{n} canvas objects	{n} objekter på lærredet
+	No skills yet.	Ingen færdigheder endnu.
+	Skill id	Færdigheds-id
+	Skill name	Færdighedens navn
+	Import skill	Importér færdighed
+	Review selected	Gennemgå valgte
+	Make available	Gør tilgængelig
+	Skill id and name are required.	Færdigheds-id og navn er påkrævet.
+	{n} skill versions, {blocked} blocked	{n} færdighedsversioner, {blocked} blokeret
+	Model recommendation	Modelanbefaling
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 distribuerer ikke modeller. Du starter selv hver download. Kun du afgør, om du accepterer en modellicens. Manuel redigering fortsætter uden en model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funktion: {function}. Hardware: {hardware}. Kilde: {source}. Licens: {license}.
+	Create Creative Project	Opret kreativt projekt
+	List Creative Projects	Vis kreative projekter
+	Load Creative Project	Indlæs kreativt projekt
+	Creative Project State	Status for kreativt projekt
+	Change Creative Project State	Skift det kreative projekts status
+	Approve Creative Project	Godkend kreativt projekt
+	Creative Project Snapshot	Øjebliksbillede af kreativt projekt
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Status for kreativ arbejdsgang
+	Start Creative Execution	Start kreativ kørsel
+	Pause Creative Execution	Sæt kreativ kørsel på pause
+	Resume Creative Execution	Genoptag kreativ kørsel
+	Cancel Creative Execution	Annuller kreativ kørsel
+	Start Creative Step	Start kreativt trin
+	Complete Creative Step	Fuldfør kreativt trin
+	Creative Kill Switch	Kreativt nødstop
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Vis kreative forslag
+	Approve Creative Proposal	Godkend kreativt forslag
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Gennemgå kreativ færdighed
+	Make Creative Skill Available	Gør kreativ færdighed tilgængelig
+	Run Creative Skill	Kør kreativ færdighed
+	List Creative Skills	Vis kreative færdigheder
+	Creative Canvas State	Status for kreativt lærred
+	Insert Canvas Object	Indsæt objekt på lærredet
+	Link Canvas Objects	Forbind objekter på lærredet
+	Preview Canvas Impact	Forhåndsvis påvirkning på lærredet
+	Apply Canvas Change	Anvend ændring på lærredet
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Fortryd ændring på lærredet
+	Restore Canvas Version	Gendan lærredsversion
+	Recommend Creative Model	Anbefal kreativ model
 	AI	Kunstig intelligens
 	Kind	Art
 	Object	Objekt
@@ -6529,6 +6529,14 @@ export.summary	Low	lav
 	No changes	Ingen ændringer
 	The project changed; this plan was not applied.	Projektet blev ændret; denne plan blev ikke anvendt.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Valg af enhed
+	Preview and compositing	Forhåndsvisning og sammensætning
+	CPU only	Kun CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Tillad producentspecifikke backends (som NVIDIA's dekoder)
+	Reset to Automatic	Nulstil til Automatisk
+	A change applies after CFA4 restarts.	En ændring træder i kraft, når CFA4 genstartes.
+	The saved choices cannot be used: {warning}	De gemte valg kan ikke bruges: {warning}
+	The choice was not saved: {error}	Valget blev ikke gemt: {error}
 	Add 3D Light	Tilføj 3D-lys
 	Add 3D Scene Node	Tilføj 3D-scenenode
 	Add Virtual Camera	Tilføj virtuelt kamera
@@ -6650,6 +6658,30 @@ export.summary	Low	lav
 	The driver catalog could not be read.	Driverkataloget kunne ikke læses.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset angiver DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 og giver en gyldig MainSoundConfiguration (RDD 52, afsnit 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Justeret
+	Clear All Strokes	Ryd alle strøg
+	Clone source: {x}, {y}	Klonkilde: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik på billedet for at angive klonkilden.
+	Delete Stroke	Slet strøg
+	Erase	Viskelæder
+	Flow	Gennemløb
+	Hardness	Hårdhed
+	Mirror source	Spejlvend kilde
+	No clone source: Ctrl+click on the picture.	Ingen klonkilde: Ctrl+klik på billedet.
+	Opacity follows pressure	Opacitet følger trykket
+	Paint on monitor	Mal på skærmen
+	Paint this frame only	Mal kun på dette billede
+	Sample earlier strokes	Sample tidligere strøg
+	Show source under the pointer	Vis kilden under markøren
+	Size follows pressure	Størrelse følger trykket
+	Source frame offset	Forskydning af kildebillede
+	Source rotation	Rotation af kilde
+	Source scale	Skalering af kilde
+	Spacing	Afstand
+	Stroke {n}: {tool}	Strøg {n}: {tool}
+	Strokes	Strøg
+	The source is outside the picture: nothing is painted here.	Kilden ligger uden for billedet: der males intet her.
+	Tool	Værktøj
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSSKRIPTION
 	GENERATING	GENERERER
@@ -6702,6 +6734,12 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+	unknown	ukendt
+	Free memory {free}, reserved {reserved}	Ledig hukommelse {free}, reserveret {reserved}
+	Processors reserved {reserved} of {budget}	Reserverede processorer {reserved} af {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ledig VRAM {free}, reserveret {reserved}
+	Waiting for your decision	Afventer din beslutning
+	External request: {who}	Ekstern anmodning: {who}
 	Insert the selected words at the playhead	Indsæt de valgte ord ved afspilningshovedet
 	Overwrite with the selected words at the playhead	Overskriv med de valgte ord ved afspilningshovedet
 	Show Source Transcript (Shift+Z)	Vis kildens transskription (Shift+Z)
@@ -6723,6 +6761,10 @@ export.summary	Low	lav
 	Track plane forward and apply	Følg planet fremad og anvend
 	Tracking {done}/{total}	Følger {done}/{total}
 	Plane applied	Plan anvendt
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Registreret af kernen
+	Kernel driver	Kernedriver
+	Reported by the hardware, not measured.	Rapporteret af hardwaren, ikke målt.
 	External source: {summary}	Ekstern kilde: {summary}
 	{provider}, revision {revision}, {file}	{provider}, udgave {revision}, {file}
 	{provider}, revision {revision}	{provider}, udgave {revision}
@@ -6963,9 +7005,6 @@ export.summary	Low	lav
 	The levels must ascend.	Niveauerne skal være stigende.
 	The monitoring LUT is no longer in the project.	Visnings-LUT'en er ikke længere i projektet.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Registreret af kernen
-	Kernel driver	Kernedriver
-	Reported by the hardware, not measured.	Rapporteret af hardwaren, ikke målt.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	En krypteret Interop-komposition har sine undertekster i klartekst, fordi Interop-undertekster ikke kan krypteres (ISDCF Doc 14)
 	Note on Picture	Note på billedet
 	Click or drag on the Program monitor	Klik eller træk på programmonitoren
@@ -7031,6 +7070,271 @@ export.summary	Low	lav
 	Get Camera	Hent kamera
 	Set Camera	Angiv kamera
 	Delete Camera	Slet kamera
+	Stopped with the engine	Stoppet sammen med motoren
+	No finished tasks yet.	Ingen afsluttede opgaver endnu.
+	{n} unreadable records left out	{n} ulæselige poster udeladt
+	Low priority	Lav prioritet
+	High priority	Høj prioritet
+	Move earlier in the queue	Flyt frem i køen
+	Move later in the queue	Flyt tilbage i køen
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Tegn her med pennen for at afprøve den.
+	Copy the report	Kopiér rapporten
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Manuel opsætning. CFA4 kører ingen af disse kommandoer.
+	Install preview (not run)	Forhåndsvisning af installation (køres ikke)
+	Undo preview (not run)	Forhåndsvisning af fortrydelse (køres ikke)
+	Humanoid profile	Humanoid profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Teknisk kontrol af animationen, ikke en medicinsk eller biomekanisk vurdering.
+	Facing:	Retning fremad:
+	Left/right length difference (%):	Længdeforskel venstre/højre (%):
+	Ignored bend (degrees):	Ignoreret bøjning (grader):
+	Bone roles:	Knogleroller:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Beskyttede billedformater
+	Paint	Mal
+	Add Paint Stroke	Tilføj penselstrøg
+	Remove Paint Stroke	Fjern penselstrøg
+	Change Paint Stroke	Ret penselstrøg
+	Clear Paint Strokes	Ryd penselstrøg
+	List Paint Strokes	Vis liste over penselstrøg
+	Camera controls…	Kamerakontroller…
+	Camera controls	Kamerakontroller
+	Reset to Defaults	Nulstil til standardværdier
+	Restore when the camera is reconnected	Gendan, når kameraet tilsluttes igen
+	This camera has no controls.	Dette kamera har ingen kontroller.
+	No camera found.	Intet kamera fundet.
+	Remove the camera profile {name}?	Fjern kameraprofilen {name}?
+	Some values were not applied:	Nogle værdier blev ikke anvendt:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.
+	Build Explainer Video	Byg forklaringsvideo
+	Update Explainer Video	Opdater forklaringsvideo
+	Explainer Build	Opbygning af forklaringsvideo
+	Explainer Update	Opdatering af forklaringsvideo
+	Explainer Script	Manuskript til forklaringsvideo
+	Update	Opdater
+	Build	Byg
+	Explainer video scenes: {count}	Scener i forklaringsvideoen: {count}
+	Caption styles	Undertekststile
+	Line spacing	Linjeafstand
+	Margin	Margen
+	Outline	Kontur
+	Database setup	Opsætning af database
+	Don't ask again	Spørg ikke igen
+	Install and set up	Installér og opsæt
+	Not now	Ikke nu
+	Set up	Opsæt
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Opgavekøen og AI-funktionerne har brug for en PostgreSQL-database, som ikke er installeret på denne computer. Redigering, afspilning og lagring fungerer uden den.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Opgavekøen og AI-funktionerne har brug for CFA4's databaseklynge, som endnu ikke er sat op til dig. Redigering, afspilning og lagring fungerer uden den.
+	These commands run as administrator, only after you approve this plan and enter your password:	Disse kommandoer kører som administrator, først når du har godkendt denne plan og indtastet din adgangskode:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	En PostgreSQL ældre end 18 er installeret. CFA4 ændrer eller opgraderer den ikke, så opgavekøen og AI-funktionerne forbliver slået fra. Redigering påvirkes ikke.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Dette undertekstspor blev ændret af en anden, efter du indlæste det. Din ændring blev ikke anvendt.
+	Camera control is not available in this package.	Kamerastyring er ikke tilgængelig i denne pakke.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
+	Audio Input	Lydindgang
+	Audio Output	Lydudgang
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM'en er velformet og angiver en komposition, en gyldighedsperiode og nøgler (ST 430-1 afsnit 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM'ens signatur kan verificeres og dækker begge godkendte dele (ST 430-1 afsnit 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM'ens gyldighedsperiode omfatter tidspunktet for kontrollen (ST 430-1 afsnit 6.3.7 og 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM'en er til en komposition i pakken (ST 430-1 afsnit 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM'en har en nøgle til hver krypteret sporfil i sin komposition (ST 430-1 afsnit 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM'ens modtager er det angivne certifikat for målenheden (ST 430-1 afsnit 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM'en har ingen nøgle, som dens komposition ikke bruger (ST 430-1 afsnit 6.3.9)
+	KDM Delivery	KDM-levering
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lag blandes i lineært lys, så bløde kanter og halvgennemsigtige lag kan afvige fra tegneprogrammet. Importér flettet for at matche filen præcist.
+	The file stores no merged picture: it was built from the layers.	Filen gemmer intet flettet billede: det blev dannet af lagene.
+	16 bits per channel were reduced to 8.	16 bit pr. kanal blev reduceret til 8.
+	Text came in as pixels and cannot be edited.	Tekst kom ind som pixels og kan ikke redigeres.
+	A smart object came in as its stored pixels.	Et intelligent objekt kom ind med sine gemte pixels.
+	Layer effects were left out.	Lageffekter blev udeladt.
+	A vector mask was left out.	En vektormaske blev udeladt.
+	An adjustment or fill layer was left out.	Et justerings- eller udfyldningslag blev udeladt.
+	Layer data that is not understood was skipped.	Lagdata, der ikke forstås, blev sprunget over.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	En beskæringsmaske blev anvendt på lagets gennemsigtighed; flyttes laget, fjernes det fra sin basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Beskæring til en gruppe understøttes ikke: laget blev importeret uden beskæring.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Tilstanden svg:plus blev importeret som Linear Dodge (Add), som kun tilnærmer den.
+	The blend mode is not supported and was imported as Normal.	Blandingstilstanden understøttes ikke og blev importeret som Normal.
+	A pass-through group with less than full opacity can look different.	En gennemgående gruppe med mindre end fuld opacitet kan se anderledes ud.
+	An empty layer was left out.	Et tomt lag blev udeladt.
+	Music Score	Musikpartitur
+	New Score	Nyt partitur
+	Add Track	Tilføj spor
+	Remove Track	Fjern spor
+	Piano Roll	Klaverrulle
+	Sheet Music	Noder
+	Quantize	Kvantisér
+	Transpose Up	Transponér op
+	Transpose Down	Transponér ned
+	This sequence has no score.	Denne sekvens har intet partitur.
+	MIDI and MusicXML files	MIDI- og MusicXML-filer
+	Use for AI tasks	Brug til AI-opgaver
+	This card drives the display, so a large AI task can make it stutter.	Dette kort styrer skærmen, så en stor AI-opgave kan få den til at hakke.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan ikke afgøre, om dette kort styrer en skærm, så det behandles, som om det gør.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan ikke læse kortets hukommelsesstørrelse eller adresse, så det kan ikke indstilles til AI-opgaver.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 viser de GPU'er og NPU'er, systemet rapporterer, og ændrer intet på systemet; „Brug til AI-opgaver“ er kun en indstilling i CFA4. Hvert job kører også på CPU'en, når ingen accelerator kan tage det.
+	Automatic Switching…	Automatisk skift…
+	Automatic Switching	Automatisk skift
+	Separate microphones	Separate mikrofoner
+	Transcript speakers (less accurate)	Talere fra udskriften (mindre nøjagtigt)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Korteste indstilling (s):
+	Cut before speech (s):	Klip før tale (s):
+	Not a microphone	Ikke en mikrofon
+	No camera	Intet kamera
+	None (keep the shot)	Ingen (behold indstillingen)
+	The multi-camera source has no transcript with speakers.	Multikamerakilden har ingen udskrift med talere.
+	Starts on {camera}	Starter på {camera}
+	No cuts: nobody speaks long enough to switch.	Ingen klip: ingen taler længe nok til at skifte.
+	{n} cut(s)	{n} klip
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Den lokale inferenskørsel er ikke installeret.
+	The local inference runtime is not running. Turn it on first.	Den lokale inferenskørsel kører ikke. Slå den til først.
+	Confirm the expert-use warning first.	Bekræft først advarslen om ekspertbrug.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Inferensmotoren svarede ikke eller er stoppet. Slå kørslen fra og til igen.
+	The runtime does not support this model or this engine version.	Kørslen understøtter ikke denne model eller denne motorversion.
+	The model files are missing or have changed. Check the model in the Model Manager.	Modelfilerne mangler eller er ændret. Tjek modellen i Modelstyringen.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licensen til denne model er endnu ikke accepteret. Accepter den i Modelstyringen.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Der er ikke nok hukommelse, eller enheden er optaget eller utilgængelig. Prøv igen senere, eller vælg en mindre model.
+	The security policy refused the request.	Sikkerhedspolitikken afviste anmodningen.
+	The runtime could not complete the request. The details are in the diagnostics export.	Kørslen kunne ikke gennemføre anmodningen. Detaljerne står i diagnoseeksporten.
+	Arrow	Pil
+	Straight	Lige
+	Elbow	Vinklet
+	Line Width	Stregtykkelse
+	Start Cap	Startende
+	End Cap	Slutende
+	Route	Forløb
+	New Arrow	Ny pil
+	Connect Line	Forbind linje
+	Disconnect Line	Afbryd linje
+# CFA4-HUMANIZER-001
+	Accept	Accepter
+	Added: {kind} “{value}”	Tilføjet: {kind} “{value}”
+	Check rewrite	Kontrollér omskrivningen
+	Formal and informal address are mixed	Formel og uformel tiltale er blandet
+	Humanizer	Tekstmenneskeliggører
+	Long sentences: {words} words on average	Lange sætninger: {words} ord i gennemsnit
+	Missing or changed: {kind} “{value}”	Mangler eller er ændret: {kind} “{value}”
+	No style hints	Ingen stilforslag
+	Nothing protected changed	Intet beskyttet er ændret
+	Number	Tal
+	Original	Originaltekst
+	Pasted text	Indsat tekst
+	Protected content	Beskyttet indhold
+	Quotation	Citat
+	Rewrite	Omskrivning
+	Rewrite applied	Omskrivningen er anvendt
+	Stock phrase: “{phrase}”	Fortærsket vending: “{phrase}”
+	Style hints	Stilforslag
+	Term	Fagterm
+	Text to Speech script	Manuskript til tekst til tale
+	Tidy up	Ryd op
+	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”
+	Blocked: not permitted	Blokeret: ikke tilladt
+	Blocked: worker missing	Blokeret: arbejdsproces mangler
+	Compress	Komprimér
+	Compression job {job} started	Komprimeringsjob {job} er startet
+	GPU features, comma separated	GPU-funktioner, adskilt med komma
+	Manifest file	Manifestfil
+	Missing GPU features: {features}	Manglende GPU-funktioner: {features}
+	Not valid: {count} problems	Ugyldig: {count} problemer
+	Other	Andet
+	Scratch directory	Midlertidig mappe
+	Source files, comma separated	Kildefiler, adskilt med komma
+	Store directory	Lagermappe
+	Supported	Understøttet
+	Supported with limitations	Understøttet med begrænsninger
+	Template manifest	Skabelonmanifest
+	Texture Compression…	Teksturkomprimering…
+	Valid: {files} files checked	Gyldig: {files} filer kontrolleret
+	H.266/VVC software encoding (VVenC)	H.266/VVC-softwarekodning (VVenC)
+	Import notes	Noter om import
+	Export notes	Noter om eksport
+	Caption files	Undertekstfiler
+	No camera parallax: using the Subspace Warp	Ingen kameraparallakse: Subspace Warp bruges
+	No camera pose found: using the Subspace Warp	Ingen kameraposition fundet: Subspace Warp bruges
+	Shows the 3-D Camera effect that was rendered last.	Viser den 3D-kameraeffekt, der blev gengivet senest.
+	Do not change	Ændr ikke
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Målcertifikat…
+	Choose the KDM files	Vælg KDM-filerne
+	KDM files (*.xml);;All files (*)	KDM-filer (*.xml);;Alle filer (*)
+	Choose the target device certificate	Vælg målenhedens certifikat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikater (*.pem *.crt *.cer *.der);;Alle filer (*)
+	No KDM selected	Ingen KDM valgt
+	KDM files: {n}	KDM-filer: {n}
+	Target certificate: {name}	Målcertifikat: {name}
+	KDM checks	KDM-kontroller
+	All KDMs	Alle KDM'er
+	Choose Instrument…	Vælg instrument…
+	Built-in synthesizer	Indbygget synthesizer
+	Preset number	Forindstillingens nummer
+	Render Audio…	Gengiv lyd…
+	Export PDF…	Eksportér PDF…
+	Instrument files	Instrumentfiler
+	PDF saved: {path}	PDF gemt: {path}
+	Could not write the PDF file.	PDF-filen kunne ikke skrives.
+	Explainers	Forklaringer
+	Explainer – Process	Forklaring – proces
+	Explainer – Comparison	Forklaring – sammenligning
+	Explainer – Timeline	Forklaring – tidslinje
+	Explainer – Big Number	Forklaring – stort tal
+	Explainer – List	Forklaring – liste
+	Explainer – Architecture	Forklaring – arkitektur
+	Three to six steps joined by arrows.	Tre til seks trin forbundet med pile.
+	Two sides with a heading and three points each.	To sider med en overskrift og tre punkter hver.
+	Up to five dated events down a line.	Op til fem daterede begivenheder langs en linje.
+	A large figure with a heading and an explanation.	Et stort tal med en overskrift og en forklaring.
+	Up to five points that can appear one by one.	Op til fem punkter, der kan dukke op et ad gangen.
+	Four boxes joined by connectors that follow them.	Fire bokse forbundet med forbindelseslinjer, der følger dem.
+	Step {n}	Trin {n}
+	Show Step {n}	Vis trin {n}
+	Event {n}	Begivenhed {n}
+	Show Event {n}	Vis begivenhed {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Vis punkt {n}
+	Box {n}	Boks {n}
+	Show Box {n}	Vis boks {n}
+	Left Heading	Venstre overskrift
+	Right Heading	Højre overskrift
+	Left Point {n}	Venstre punkt {n}
+	Right Point {n}	Højre punkt {n}
+	Number Color	Tallets farve
+	Caption	Billedtekst
+	Import layered image	Importér billede med lag
+	{name} has several layers. How should it be imported?	{name} har flere lag. Hvordan skal den importeres?
+	As layers	Som lag
+	Spatial Analysis	Rumlig analyse
+	Objects	Objekter
+	Motion and Events	Bevægelse og hændelser
+	Object Boxes	Objektrammer
+	There are no tracked objects in this project.	Der er ingen sporede objekter i dette projekt.
+	No class	Ingen klasse
+	Zones	Zoner
+	Draw Zone	Tegn zone
+	Draw Line	Tegn linje
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik på hjørnerne i programmonitoren. Enter lukker zonen, Esc annullerer.
+	Click the two ends on the Program monitor. Esc cancels.	Klik på de to ender i programmonitoren. Esc annullerer.
+	Shortest stay that is listed	Korteste ophold, der vises
+	Enters	Går ind
+	Leaves	Går ud
+	Stays	Bliver
+	Crosses	Krydser
+	Draw a zone or a line, then analyze the tracked objects.	Tegn en zone eller en linje, og analysér derefter de sporede objekter.
+	The sequence changed since this analysis. Analyze again.	Sekvensen er ændret siden denne analyse. Analysér igen.
+	No object reached a zone or a line.	Intet objekt nåede en zone eller en linje.
+	{shown} of {total} events	{shown} af {total} hændelser
+	Set Zone	Indstil zone
+	Remove Zone	Fjern zone
+	List Zones	Vis zoner på liste
+	Analyze Zones	Analysér zoner
+	Zone Analysis Results	Resultater af zoneanalyse
+	Set Spatial Overlay	Indstil rumligt overlejringslag
+	Add Zone	Tilføj zone
+	Change Zone	Skift zone
 	Use embedded ICC color profiles in still images	Brug indlejrede ICC-farveprofiler i stillbilleder
 	ICC profile: {profile}	ICC-profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: beskadiget eller ikke understøttet, vises som sRGB

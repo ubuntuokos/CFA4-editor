@@ -13,6 +13,7 @@ pub mod caption;
 pub mod caption_model;
 pub mod effect;
 pub mod essential;
+pub mod explainer;
 pub mod expr;
 pub mod external;
 pub mod find;
@@ -24,14 +25,16 @@ pub mod legacy;
 pub mod mask;
 pub mod mixer;
 pub mod multicam;
-pub mod narration;
+mod narration;
 pub mod object;
+pub mod paint;
 pub mod scene3d;
 pub mod shared;
 pub mod studio;
 pub mod text_animator;
 pub mod transcript;
 pub mod vtransition;
+pub mod zone;
 
 use std::collections::BTreeMap;
 
@@ -42,14 +45,15 @@ use serde::{Deserialize, Serialize};
 
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
 pub use caption_model::{
-    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
-    is_valid_language_tag,
+    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, MAX_NAMED_STYLES, NamedStyle, Origin, ReviewState, TimingState, TrackBinding,
+    TranslationState, WordTime, is_valid_language_tag, new_cue_uuid,
 };
 /// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
 /// type lives in one place.
 pub use cfa4_camera_core as camera;
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
+pub use explainer::{ExplainerBuild, ExplainerScene};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
 pub use find::{FindOp, FindQuery, FindRow, SearchBin};
 pub use graphic_design::{CharStyle, CreditsLink, GraphicMeta, LayerExtra, LayerStamp, Pin, PinTarget, Roll, RollMode, SourceGraphic, StyleRun};
@@ -59,7 +63,7 @@ pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
 pub use narration::{Narration, NarrationCue, NarrationWord, VocalPitch};
 pub use shared::Shared;
-pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
+pub use studio::{AudioMix, LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
 
 macro_rules! id_type {
@@ -207,6 +211,21 @@ pub struct Interpretation {
     /// (FFmpeg's conventions for video FFmpeg encoded).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dnx_conventions: Option<DnxConventions>,
+    /// The one layer of a PSD or OpenRaster file this item shows (CFA4-IMAGE-INTELLIGENCE-001
+    /// K1.5). None = the whole picture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer: Option<LayerRef>,
+}
+
+/// Names one raster layer of a layered still image: by the file's own layer id when it has one
+/// (PSD `lyid`), otherwise by the names of its groups and itself and, among equals, its position.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LayerRef {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<u32>,
+    pub path: Vec<String>,
+    #[serde(default)]
+    pub index: u32,
 }
 
 /// How DNx (VC-3) video is decoded: SMPTE ST 2019-1 (inverse quantisation by equation 8.1, the
@@ -1176,6 +1195,9 @@ pub struct Sequence {
     /// Split In/Out points (Markers ▸ Mark Split): per-channel overrides of `mark_in`/`mark_out`.
     #[serde(default, skip_serializing_if = "SplitMarks::is_empty")]
     pub split: SplitMarks,
+    /// Zones and lines on the picture, for the spatial analysis. Schema v25. Never rendered.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub zones: Vec<zone::Zone>,
     /// Metadata other programs stored on this object in an interchange file (the OTIO `metadata`
     /// keys other than CFA4's own), written back unchanged on export. Empty for CFA4's own work.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -1293,6 +1315,7 @@ impl Sequence {
         {
             return Err("sequence marks or work area are outside supported time bounds".into());
         }
+        zone::check_list(&self.zones)?;
         for t in self.all_tracks() {
             t.check_bounds()?;
         }
@@ -1418,6 +1441,12 @@ impl Default for ProjectSettings {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Project {
     pub name: String,
+    /// Stable identity of this project (a UUID string), independent of its name and path.
+    /// Project memory and every other per-project store are keyed by it, so it is not an edit:
+    /// undo and redo keep it, and a copy of the project gets a new one. Empty until the engine
+    /// assigns it (new projects at creation, older files at their first save). Schema v27.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub project_uuid: String,
     pub settings: ProjectSettings,
     pub root: Bin,
     pub items: BTreeMap<ItemId, ProjectItem>,
@@ -1443,6 +1472,10 @@ pub struct Project {
     /// made from, keyed by that item. Schema v14.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub narrations: BTreeMap<ItemId, Narration>,
+    /// Explainer videos built from a build list (`explainer.build`): which clips each scene made,
+    /// so that `explainer.update` can redo them. Schema v27.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub explainers: Vec<ExplainerBuild>,
     /// Project notes (Window ▸ Project Notes): free plain text kept with the project, for to-dos,
     /// instructions for whoever opens it next, frame numbers and the like. Schema v15.
     #[serde(default, skip_serializing_if = "String::is_empty")]
@@ -1476,6 +1509,17 @@ pub struct Project {
     /// Schema v24. Additive: missing in old projects, defaults to empty.
     #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
     pub camera: camera::CameraProject,
+    /// Control surface assignments of this project (CFA4-CONTROL-SURFACE-001 F1b-D, plan D-6): the
+    /// project layer above the user's assignments, `{"devices": [{"device", "bindings": [..]}]}`.
+    /// Kept as JSON so a damaged or newer document never stops the project from opening; the
+    /// engine reads it and reports what is wrong (`surface_project`). Absent when the project has
+    /// none. Schema v25. Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_profile: Option<serde_json::Value>,
+    /// Musical scores (AUDIO-LAYER M4; `score.*`), keyed by the sequence they are written for.
+    /// Shared (`Arc`) so undo snapshots don't copy them. Schema v29.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1578,6 +1622,7 @@ impl Project {
 
     pub fn new(name: &str) -> Self {
         Self {
+            project_uuid: String::new(),
             name: name.into(),
             settings: ProjectSettings::default(),
             root: Bin { id: BinId(0), name: name.into(), children: Vec::new() },
@@ -1588,6 +1633,8 @@ impl Project {
             search_bins: Vec::new(),
             source_graphics: BTreeMap::new(),
             narrations: BTreeMap::new(),
+            explainers: Vec::new(),
+            scores: BTreeMap::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),
@@ -1596,6 +1643,7 @@ impl Project {
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
             camera: camera::CameraProject::default(),
+            surface_profile: None,
         }
     }
 
@@ -1649,6 +1697,7 @@ impl Project {
                 ItemKind::Subclip { parent, .. } => see(parent.0),
                 ItemKind::Sequence(s) => {
                     s.markers.iter().for_each(|mk| see(mk.id.0));
+                    s.zones.iter().for_each(|z| see(z.id.0));
                     mixer(&s.master_mixer).for_each(&mut see);
                     for t in s.all_tracks().chain(s.submix_tracks.iter().map(|t| &**t)) {
                         see(t.id.0);
@@ -1847,6 +1896,7 @@ impl Project {
             multicam: None,
             merged: None,
             split: SplitMarks::default(),
+            zones: Vec::new(),
         };
         for i in 0..v {
             let id = TrackId(self.alloc_id());

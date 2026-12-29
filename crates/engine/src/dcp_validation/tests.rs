@@ -149,3 +149,26 @@ fn repair_plan_sorts_the_findings_and_changes_nothing() {
     assert!(std::fs::read_dir(&dir).unwrap().next().is_none(), "the package folder is untouched");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// DCP-32: `kdm`, `recipientCertificate` and `at` are accepted by `dcp.validate`, checked at the
+/// door, and the KDM rules answer for a package that cannot be read (no private key is a parameter).
+#[test]
+fn kdm_parameters_are_checked_and_reach_the_validator() {
+    let (mut s, _) = session();
+    let dir = temp("kdm-params");
+    let root = dir.to_string_lossy().into_owned();
+    let err = |s: &mut Session, p: Value| s.execute("dcp.validate", p).unwrap_err().to_string();
+    assert!(err(&mut s, json!({"root": root, "profile": "kdm-delivery", "at": "yesterday"})).contains("RFC 3339"));
+    assert!(err(&mut s, json!({"root": root, "profile": "kdm-delivery", "kdm": 5})).contains("`kdm`"));
+    assert!(err(&mut s, json!({"root": root, "profile": "kdm-delivery", "kdm": [1]})).contains("`kdm`"));
+    let many: Vec<String> = (0..65).map(|i| format!("/k/{i}.xml")).collect();
+    assert!(err(&mut s, json!({"root": root, "profile": "kdm-delivery", "kdm": many})).contains("at most 64"));
+    let r = result(
+        s.execute("dcp.validate", json!({"root": root, "profile": "kdm-delivery", "kdm": "/no/such/kdm.xml", "at": "2026-12-28T10:00:00Z", "wait": true}))
+            .unwrap(),
+    );
+    let findings = r["report"]["findings"].as_array().unwrap();
+    assert!(findings.iter().any(|f| f["rule"] == "DCP.KDM.001"), "{r}");
+    assert_ne!(r["report"]["verdict"], "PASS");
+    std::fs::remove_dir_all(dir).unwrap();
+}

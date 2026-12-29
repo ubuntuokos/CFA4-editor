@@ -169,3 +169,46 @@ async fn unusable_facts_fail_the_asset() {
     assert!(Indexer::new(store.clone(), Files::new(7), bad).run(&job, no_cancel()).await.is_err());
     assert_eq!(mi.asset(&uuid(1)).await.expect("get").map(|a| a.index_state), Some(IndexState::Failed));
 }
+
+struct Cuts {
+    runs: AtomicUsize,
+    cuts: Vec<i64>,
+}
+
+impl cfa4_mi::ShotDetector for Cuts {
+    fn cuts(&self, _path: &str, _cancel: &AtomicBool) -> Result<Vec<Tick>, MiError> {
+        self.runs.fetch_add(1, Ordering::SeqCst);
+        Ok(self.cuts.iter().map(|c| Tick(*c)).collect())
+    }
+}
+
+#[tokio::test]
+async fn the_shot_stage_stores_the_shots_and_a_resume_does_not_detect_again() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let second = 254_016_000_000;
+    let detector = Arc::new(Cuts { runs: AtomicUsize::new(0), cuts: vec![3 * second, second] });
+    let indexer = Indexer::new(store.clone(), Files::new(7), Probe::new(10 * second)).with_shot_detector(detector.clone());
+    let job = job_for(&store, &uuid(1)).await;
+    let out = indexer.run(&job, no_cancel()).await.expect("run");
+    assert_eq!(out, IndexOutcome::Partial { finished: vec![IndexStage::Hash, IndexStage::Metadata, IndexStage::Shots], next: Some(IndexStage::Transcript) });
+    assert!(store.mi().activate_generation(&uuid(1), job.generation).await.expect("activate"));
+    let shots = crate::mi_shots::MiShots::new(store.clone()).shots(&uuid(1)).await.expect("shots");
+    assert_eq!(shots.iter().map(|s| (s.start().0, s.end().0)).collect::<Vec<_>>(), vec![(0, second), (second, 3 * second), (3 * second, 10 * second)]);
+    let again = indexer.run(&job, no_cancel()).await.expect("again");
+    assert_eq!(again, IndexOutcome::Partial { finished: vec![], next: Some(IndexStage::Transcript) });
+    assert_eq!(detector.runs.load(Ordering::SeqCst), 1, "the checkpoint stops a second detection");
+}
+
+#[tokio::test]
+async fn a_file_without_a_duration_has_no_shots_and_the_stage_still_finishes() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.png"), None).await.expect("asset");
+    let detector = Arc::new(Cuts { runs: AtomicUsize::new(0), cuts: vec![5] });
+    let probe = Arc::new(Probe { probed: AtomicUsize::new(0), facts: MediaFacts { duration: None, format: Some("png".into()) } });
+    let indexer = Indexer::new(store.clone(), Files::new(7), probe).with_shot_detector(detector.clone());
+    let job = job_for(&store, &uuid(1)).await;
+    let out = indexer.run(&job, no_cancel()).await.expect("run");
+    assert_eq!(out, IndexOutcome::Partial { finished: vec![IndexStage::Hash, IndexStage::Metadata, IndexStage::Shots], next: Some(IndexStage::Transcript) });
+    assert_eq!(detector.runs.load(Ordering::SeqCst), 0, "a still image is not scanned");
+}

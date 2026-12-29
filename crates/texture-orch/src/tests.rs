@@ -308,3 +308,73 @@ fn a_different_parameter_is_a_different_entry() {
     assert_eq!(r.index.entries.borrow().len(), 2);
     assert!(!b.cached);
 }
+
+/// P4-4: a neural job end to end with the real pinned `nntc_encode` (`CFA4_NNTC`; skipped without it) and the fake KTX2 worker.
+fn neural_rig(name: &str) -> Option<(Rig, NntcBackend)> {
+    let exe = std::env::var_os("CFA4_NNTC").map(PathBuf::from).filter(|p| p.is_file())?;
+    let mut r = Rig::new(name);
+    r.template.schema_version = cfa4_texture_model::SCHEMA_VERSION;
+    r.template.backend_kind = cfa4_texture_model::BackendKind::Neural;
+    r.template.backend_id = "nntc".into();
+    r.template.encoder_parameters.insert("fallback.encode".into(), ParamValue::Text("uastc".into()));
+    r.template.encoder_parameters.insert("jobs".into(), ParamValue::Int(1));
+    Some((r, NntcBackend::new(Worker::at(exe).with_timeout(Duration::from_secs(120)))))
+}
+
+#[test]
+fn a_neural_job_publishes_the_nntc_payload_and_its_ktx2_fallback_together() {
+    let Some((r, nntc)) = neural_rig("neural") else {
+        eprintln!("skipped: CFA4_NNTC names no worker");
+        return;
+    };
+    let orch = r.orch().with_neural(&nntc);
+    let out = orch.run_neural(&r.template, &r.files, &never).unwrap();
+    assert!(!out.cached && out.key.starts_with("tex:"));
+    let m = &out.manifest;
+    assert_eq!(m.backend_kind, cfa4_texture_model::BackendKind::Neural);
+    assert_eq!((m.textures.len(), m.fallback_variants.len()), (3, 3), "three NNTC files, one KTX2 fallback per source");
+    for (uri, hash) in m.textures.iter().map(|t| (&t.payload_uri, &t.payload_hash)).chain(m.fallback_variants.iter().map(|f| (&f.payload_uri, &f.payload_hash)))
+    {
+        let file = out.manifest_path.parent().unwrap().parent().unwrap().join(uri);
+        assert_eq!(&hex_of(&fs::read(&file).unwrap()), hash, "{uri}");
+    }
+    // the NNTC decode is measured per channel; the fake KTX2 decode is perfect, so the fallback is at the PSNR cap
+    assert_eq!(m.quality_metrics.channels.len(), 3);
+    assert!(m.quality_metrics.channels.values().all(|c| c.psnr_db.is_some_and(|p| p > 10.0)));
+    assert_eq!(out.fallback_channels.len(), 3);
+    let (p, pkg) = (m.quality_metrics.payload_bytes.unwrap(), m.quality_metrics.package_bytes.unwrap());
+    assert!(p > 0 && pkg > p);
+    assert!(!names(&r.dir.join("staging")).iter().any(|n| n.starts_with("job-")), "no staging directory is left");
+    // a second run is a validated hit and encodes nothing
+    let encodes = creates(&r.dir);
+    let again = orch.run_neural(&r.template, &r.files, &never).unwrap();
+    assert!(again.cached && again.manifest == out.manifest);
+    assert_eq!(creates(&r.dir), encodes);
+    // a damaged fallback file makes the entry stale: it is forgotten and rebuilt
+    let fb = out.manifest_path.parent().unwrap().parent().unwrap().join(&m.fallback_variants[0].payload_uri);
+    fs::write(&fb, b"damaged").unwrap();
+    assert!(!orch.run_neural(&r.template, &r.files, &never).unwrap().cached);
+}
+
+#[test]
+fn a_cancelled_or_unprepared_neural_job_leaves_nothing_behind() {
+    let Some((r, nntc)) = neural_rig("neural-cancel") else {
+        eprintln!("skipped: CFA4_NNTC names no worker");
+        return;
+    };
+    for n in 1..=5u32 {
+        let calls = Cell::new(0u32);
+        let cancel = || {
+            calls.set(calls.get() + 1);
+            calls.get() >= n
+        };
+        let orch = r.orch().with_neural(&nntc);
+        assert!(matches!(orch.run_neural(&r.template, &r.files, &cancel), Err(OrchError::Cancelled)), "cancelled at check {n}");
+        assert_nothing_left(&r);
+    }
+    // without `with_neural`, and with a conventional template, the job is refused before anything runs
+    assert!(matches!(r.orch().run_neural(&r.template, &r.files, &never), Err(OrchError::Invalid(_))));
+    let mut conventional = r.template.clone();
+    conventional.backend_kind = cfa4_texture_model::BackendKind::Conventional;
+    assert!(matches!(r.orch().with_neural(&nntc).run_neural(&conventional, &r.files, &never), Err(OrchError::Invalid(_))));
+}

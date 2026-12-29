@@ -1,0 +1,23 @@
+# Required interface strings of the Music Score panel (CFA4-AUDIO-LAYER-MASTER-PLAN-001, M4).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Music Score
+New Score
+Add Track
+Remove Track
+Piano Roll
+Sheet Music
+Quantize
+Transpose Up
+Transpose Down
+This sequence has no score.
+MIDI and MusicXML files
+Import…
+Export…
+Choose Instrument…
+Built-in synthesizer
+Preset number
+Render Audio…
+Export PDF…
+Instrument files
+PDF saved: {path}
+Could not write the PDF file.

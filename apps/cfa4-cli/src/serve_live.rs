@@ -331,6 +331,7 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
                 studio::AudioDirection::Output => AudioKind::Output,
             },
             device: a.device,
+            mix: cfa4_obs::sources::AudioMix { volume_db: a.mix.volume_db, muted: a.mix.muted, sync_offset_ms: a.mix.sync_offset_ms },
         })
         .collect();
     HostScene { revision: sync.revision, layers: host_layers, audio }
