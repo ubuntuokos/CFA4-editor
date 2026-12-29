@@ -308,6 +308,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("automation", "store"),
     // the control surface MIDI reader takes its hot-plug from the shared System Announce crate (CONTROL-SURFACE-001 F1b-A, plan D-2)
     ("surface", "alsa-announce"),
+    ("tts", "ai-runtime"), // R3.3: the Kokoro decoder on the GPU runs through the AI runtime
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).
