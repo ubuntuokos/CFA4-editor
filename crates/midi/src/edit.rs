@@ -83,6 +83,8 @@ pub fn align_hit_points(score: &ScoreDocument) -> Result<ScoreDocument, MidiErro
         let a = pair.first().ok_or_else(|| MidiError::Edit("missing hit-point".into()))?;
         let b = pair.get(1).ok_or_else(|| MidiError::Edit("missing hit-point".into()))?;
         let us = score.tempo_map.tempo_between_hit_points(a, b)?;
+        // One event per tick: a first hit-point at the origin replaces the opening tempo.
+        tempos.retain(|t: &crate::tempo::TempoEvent| t.at != a.video);
         tempos.push(crate::tempo::TempoEvent { at: a.video, microseconds_per_quarter: us });
     }
     out.tempo_map.tempos = tempos;

@@ -7274,6 +7274,13 @@ export.summary	Low	低
 	Instrument files	樂器檔案
 	PDF saved: {path}	PDF 已儲存：{path}
 	Could not write the PDF file.	無法寫入 PDF 檔案。
+	Bar number	小節編號
+	Beat number	拍子編號
+	Add at Playhead	在播放磁頭處新增
+	Move to Playhead	移到播放磁頭處
+	Remove Hit Point	移除同步點
+	Align Tempo	對齊速度
+	Bar {bar}, beat {beat}: {seconds} s	第 {bar} 小節第 {beat} 拍：{seconds} 秒
 	Explainers	解說
 	Explainer – Process	解說 – 流程
 	Explainer – Comparison	解說 – 比較

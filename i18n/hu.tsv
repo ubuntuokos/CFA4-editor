@@ -7542,6 +7542,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Instrument files	Hangszerfájlok
 	PDF saved: {path}	PDF mentve: {path}
 	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
+	Bar number	Ütem sorszáma
+	Beat number	Ütésszám az ütemben
+	Add at Playhead	Hozzáadás a lejátszófejnél
+	Move to Playhead	Áthelyezés a lejátszófejhez
+	Remove Hit Point	Szinkronpont törlése
+	Align Tempo	Tempó igazítása
+	Bar {bar}, beat {beat}: {seconds} s	{bar}. ütem, {beat}. ütés: {seconds} mp
 	Explainers	Magyarázó sablonok
 	Explainer – Process	Magyarázó – folyamat
 	Explainer – Comparison	Magyarázó – összehasonlítás

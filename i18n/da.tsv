@@ -7277,6 +7277,13 @@ export.summary	Low	lav
 	Instrument files	Instrumentfiler
 	PDF saved: {path}	PDF gemt: {path}
 	Could not write the PDF file.	PDF-filen kunne ikke skrives.
+	Bar number	Taktnummer
+	Beat number	Slagnummer
+	Add at Playhead	Tilføj ved afspilningshovedet
+	Move to Playhead	Flyt til afspilningshovedet
+	Remove Hit Point	Fjern synkpunkt
+	Align Tempo	Tilpas tempo
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, slag {beat}: {seconds} s
 	Explainers	Forklaringer
 	Explainer – Process	Forklaring – proces
 	Explainer – Comparison	Forklaring – sammenligning

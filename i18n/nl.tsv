@@ -7275,6 +7275,13 @@ export.summary	Low	laag
 	Instrument files	Instrumentbestanden
 	PDF saved: {path}	PDF opgeslagen: {path}
 	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
+	Bar number	Maatnummer
+	Beat number	Telnummer
+	Add at Playhead	Toevoegen bij afspeelkop
+	Move to Playhead	Naar afspeelkop verplaatsen
+	Remove Hit Point	Synchronisatiepunt verwijderen
+	Align Tempo	Tempo uitlijnen
+	Bar {bar}, beat {beat}: {seconds} s	Maat {bar}, tel {beat}: {seconds} s
 	Explainers	Uitleg
 	Explainer – Process	Uitleg – proces
 	Explainer – Comparison	Uitleg – vergelijking

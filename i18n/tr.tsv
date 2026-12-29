@@ -7276,6 +7276,13 @@ export.summary	Low	düşük
 	Instrument files	Çalgı dosyaları
 	PDF saved: {path}	PDF kaydedildi: {path}
 	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Bar number	Ölçü numarası
+	Beat number	Vuruş numarası
+	Add at Playhead	Oynatma kafasına ekle
+	Move to Playhead	Oynatma kafasına taşı
+	Remove Hit Point	Eşleme noktasını kaldır
+	Align Tempo	Tempoyu hizala
+	Bar {bar}, beat {beat}: {seconds} s	Ölçü {bar}, vuruş {beat}: {seconds} sn
 	Explainers	Anlatımlar
 	Explainer – Process	Anlatım – süreç
 	Explainer – Comparison	Anlatım – karşılaştırma

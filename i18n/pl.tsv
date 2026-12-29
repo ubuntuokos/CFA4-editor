@@ -7275,6 +7275,13 @@ export.summary	Low	niska
 	Instrument files	Pliki instrumentów
 	PDF saved: {path}	Zapisano PDF: {path}
 	Could not write the PDF file.	Nie udało się zapisać pliku PDF.
+	Bar number	Numer taktu
+	Beat number	Numer miary
+	Add at Playhead	Dodaj przy głowicy
+	Move to Playhead	Przenieś do głowicy
+	Remove Hit Point	Usuń punkt synchronizacji
+	Align Tempo	Dopasuj tempo
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, miara {beat}: {seconds} s
 	Explainers	Objaśniające
 	Explainer – Process	Objaśnienie – proces
 	Explainer – Comparison	Objaśnienie – porównanie
