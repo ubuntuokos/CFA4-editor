@@ -1131,10 +1131,11 @@ A többi 921 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `plan.rs` | enum | `FramePlan` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
-### Idő (10)
+### Idő (11)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
+| `cfa4-engine` | `media_queue.rs` | struct | `Ticket` |
 | `cfa4-engine` | `timecode_sync.rs` | struct | `TimecodeSyncPrefs` |
 | `cfa4-ffmpeg` | `vvenc.rs` | enum | `Rate` |
 | `cfa4-qc` | `expect.rs` | struct | `Rate` |
@@ -1146,7 +1147,7 @@ A többi 921 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (39)
+### Job, sor, folyamat, megszakítás (40)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1163,6 +1164,7 @@ A többi 921 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `lib.rs` | struct | `Job` |
 | `cfa4-engine` | `lib.rs` | struct | `SteppedJob` |
 | `cfa4-engine` | `media_pool.rs` | struct | `OfflineStatus` |
+| `cfa4-engine` | `media_queue.rs` | struct | `Queue` |
 | `cfa4-engine` | `plane_track.rs` | struct | `PlaneJob` |
 | `cfa4-engine` | `proxies.rs` | struct | `PendingJob` |
 | `cfa4-engine` | `qc.rs` | enum | `QcStatus` |

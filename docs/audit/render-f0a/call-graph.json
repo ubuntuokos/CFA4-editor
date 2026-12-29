@@ -2104,6 +2104,13 @@
    "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "media_queue.rs",
+   "name": "Queue"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "plane_track.rs",
    "name": "PlaneJob"
   },
@@ -9246,6 +9253,13 @@
    "kind": "struct",
    "module": "av2.rs",
    "name": "Source"
+  },
+  {
+   "class": "time",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "media_queue.rs",
+   "name": "Ticket"
   },
   {
    "class": "time",

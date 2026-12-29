@@ -283,7 +283,19 @@ fn start_job(s: &mut Session, label: String, work: Vec<(ItemId, ReservedOutput, 
     job.progress.total.store(total, std::sync::atomic::Ordering::Relaxed);
     let outputs: Arc<Mutex<Vec<(ItemId, String)>>> = Arc::default();
     let (prog, res, outs) = (job.progress.clone(), job.result.clone(), outputs.clone());
+    // Media jobs run one after another, in the order they were started (upstream #1831): each is
+    // an export that already uses every core.
+    let ticket = {
+        let ahead = crate::media_queue::MEDIA_JOBS.ahead();
+        if ahead > 0 {
+            *job.progress.status.lock().unwrap_or_else(std::sync::PoisonError::into_inner) =
+                format!("Waiting for {ahead} earlier job{}", if ahead == 1 { "" } else { "s" });
+        }
+        crate::media_queue::MEDIA_JOBS.ticket()
+    };
     let run = move || {
+        // a job cancelled while it waits raises the same flag the loop below checks
+        ticket.wait(&prog.cancel);
         let t0 = web_time::Instant::now();
         let mut bytes = 0;
         let mut err = None;
