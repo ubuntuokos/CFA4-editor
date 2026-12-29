@@ -540,6 +540,7 @@ class TimelineCanvas(QWidget):
         self.show_thumbnails = True
         self.thumbnail_mode = "head"
         self.show_waveforms = True
+        self._pan: tuple[QPointF, int, int, int] | None = None  # a middle-button drag
         self.show_video_names = True  # the clips' name strip, per track kind (upstream #3746)
         self.show_audio_names = True
         self.waveform_channels = "merged"  # SC-3: "merged" or "channels" (one band per channel)
@@ -2629,6 +2630,11 @@ class TimelineCanvas(QWidget):
                 return
             self.context_menu(e.position().toPoint(), e.globalPosition().toPoint())
             return
+        if self.sequence and e.button() == Qt.MouseButton.MiddleButton:
+            # a middle-button drag scrolls: in time, and the tracks under where it began
+            self._pan = (e.position(), self.scroll_ticks, self.v_scroll, self.a_scroll)
+            self.setCursor(Qt.CursorShape.ClosedHandCursor)
+            return
         if not self.sequence or e.button() != Qt.MouseButton.LeftButton:
             return
         pos = e.position().toPoint()
@@ -2884,6 +2890,9 @@ class TimelineCanvas(QWidget):
         self._drag = Drag("transition", None, pos, 0, edge=edge, mode="toggle" if shift else "pick", transition=dict(x))
 
     def mouseMoveEvent(self, e: QMouseEvent) -> None:
+        if self._pan is not None:
+            self._pan_to(e.position())
+            return
         if not self.sequence:
             hover = self.demo_button_rect().contains(e.position())
             if hover != self._demo_hover:
@@ -3116,7 +3125,24 @@ class TimelineCanvas(QWidget):
         })
         d.begun = True
 
+    def _pan_to(self, at: QPointF) -> None:
+        if self._pan is None or not self.pps > 0:
+            return
+        start, scroll, v, a = self._pan
+        dx, dy = at.x() - start.x(), int(at.y() - start.y())
+        self.scroll_ticks = max(0, int(scroll - dx * TICKS_PER_SECOND / self.pps))
+        if start.y() < self.split_y():
+            self.set_offsets(v + dy, self.a_scroll)
+        else:
+            self.set_offsets(self.v_scroll, a - dy)
+        self.update()
+
     def mouseReleaseEvent(self, e: QMouseEvent) -> None:
+        if self._pan is not None:
+            if e.button() == Qt.MouseButton.MiddleButton:
+                self._pan = None
+                self.unsetCursor()
+            return
         if self.click_locked:
             if e.button() == Qt.MouseButton.LeftButton:
                 self._lock_release_pending = False

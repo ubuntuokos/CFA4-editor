@@ -65,6 +65,8 @@ class JobStatus(QWidget):
         self.setObjectName("status.job")
         self.job: dict[str, Any] | None = None
         self.text = QLabel(self)
+        # the message can be selected and copied (upstream #3746)
+        self.text.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.text.setObjectName("status.job.text")
         self.bar = QProgressBar(self)
         self.bar.setObjectName("status.job.progress")

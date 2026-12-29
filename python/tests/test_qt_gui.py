@@ -7575,9 +7575,9 @@ def test_real_engine_clip_dialogs_as_egui(app, tmp_path: Path):
         assert d.windowTitle() == "Clip Speed / Duration"
         speed = child(d, "speed", QtWidgets.QDoubleSpinBox)
         assert speed.value() == 100.0
-        before = child(d, "duration", QtWidgets.QLabel).text()
+        before = child(d, "duration", QtWidgets.QLineEdit).text()
         speed.setValue(200.0)
-        after = child(d, "duration", QtWidgets.QLabel).text()
+        after = child(d, "duration", QtWidgets.QLineEdit).text()
         assert after != before and after < before
         assert child(d, "interpolation.frameSampling", QtWidgets.QRadioButton).isChecked()
         child(d, "interpolation.frameBlending", QtWidgets.QRadioButton).setChecked(True)
@@ -17392,3 +17392,34 @@ def test_engine_toggle_commands_show_a_check_mark(app) -> None:  # type: ignore[
     MainWindow._sync_menu_checks(window)  # type: ignore[arg-type]
     assert actions["sequence.snap"].isChecked()
     assert actions["sequence.showThroughEdits"].isCheckable() and not actions["sequence.showThroughEdits"].isChecked()
+
+
+def test_speed_dialog_duration_is_editable(app) -> None:  # type: ignore[no-untyped-def]
+    """A typed duration sets the speed that gives it, one frame included."""
+    from cfa4_qt.panels.clip_dialogs import ClipDialog
+
+    info = {"duration": 254_016_000_000 * 10, "speed": 1.0, "fpsNum": 25, "fpsDen": 1}
+    d = ClipDialog(None, {"command": "clip.speedDuration", "params": {"speed": 100.0, "reverse": True}, "info": info}, lambda *_a: None)
+    assert d.duration.text() == "00:00:10:00" and d.params["reverse"] is True
+    d.duration.setText("5:00")
+    d.duration.editingFinished.emit()
+    assert d.params["speed"] == 200.0 and d.duration.text() == "00:00:05:00"
+    d.duration.setText("1")
+    d.duration.editingFinished.emit()
+    assert d.duration.text() == "00:00:00:01"
+    d.duration.setText("nonsense")
+    d.duration.editingFinished.emit()
+    assert d.duration.text() == "00:00:00:01"
+
+
+def test_timeline_middle_drag_scrolls(app) -> None:  # type: ignore[no-untyped-def]
+    """A middle-button drag scrolls the Timeline in time."""
+    from PySide6 import QtCore
+
+    from cfa4_qt.panels.timeline import TICKS_PER_SECOND, TimelineCanvas
+
+    canvas = TimelineCanvas()
+    canvas.pps = 10.0
+    canvas._pan = (QtCore.QPointF(300, 100), 10 * TICKS_PER_SECOND, 0, 0)
+    canvas._pan_to(QtCore.QPointF(250, 100))
+    assert canvas.scroll_ticks == 15 * TICKS_PER_SECOND

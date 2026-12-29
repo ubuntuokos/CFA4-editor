@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from ..timecode import parse_timecode
 from ..design import content_panels as CP
 from ..design import scale
 
@@ -512,31 +513,56 @@ class ClipDialog(QDialog):
         self.radios("processing", PROCESSING)
 
     def _speed(self) -> None:
-        self.number("speed", N_("Speed:"), 0.01, 100_000, " %")
+        self.speed_box = self.number("speed", N_("Speed:"), 0.01, 100_000, " %")
         row = self._row(N_("Duration:"))
-        self.duration = QLabel(self)
+        # typing a duration sets the speed that gives it (upstream #3746)
+        self.duration = QLineEdit(self)
         self.duration.setObjectName(f"{self.pre}.duration")
         self.duration.setFont(self.mono)
+        self.duration.editingFinished.connect(self._duration_typed)
         row.addWidget(self.duration)
         row.addStretch(1)
         self.check("reverse", N_("Reverse Speed"))
         self.check("ripple", N_("Ripple Edit, Shifting Trailing Clips"))
         self._heading(N_("Time Interpolation"))
         self.radios("interpolation", INTERPOLATION)
+        self._shown_duration = ""
         self._update_duration()
+
+    def _fps(self) -> float:
+        num, den = _int(self.info.get("fpsNum"), 0), _int(self.info.get("fpsDen"), 0)
+        return num / den if num > 0 and den > 0 else _num(self.info.get("fps"), 24.0)
+
+    def _duration_typed(self) -> None:
+        """The speed for a typed duration; anything unreadable or zero restores the shown one."""
+        text, fps = self.duration.text(), self._fps()
+        dur, was = _int(self.info.get("duration"), 0), _num(self.info.get("speed"), 1.0)
+        if text == self._shown_duration or dur <= 0 or not 0 < fps < 10_000:
+            return
+        frames = parse_timecode(text, round(254_016_000_000 / fps))
+        if frames is None or frames <= 0:
+            self.duration.setText(self._shown_duration)
+            return
+        frames = min(frames, MAX_FRAME)
+        # unrounded, so that the typed length (one frame included) is the one that results
+        speed = max(0.01, min(100_000.0, dur * was * fps / (frames * 254_016_000_000) * 100.0))
+        self.speed_box.blockSignals(True)
+        self.speed_box.setValue(speed)
+        self.speed_box.blockSignals(False)
+        self._set("speed", speed)
 
     def _update_duration(self) -> None:
         """Duration follows the speed: the media shown stays the same."""
         dur = _int(self.info.get("duration"), 0)
         was = _num(self.info.get("speed"), 1.0)
         now = _num(self.params.get("speed"), 100.0) / 100.0
-        num, den = _int(self.info.get("fpsNum"), 0), _int(self.info.get("fpsDen"), 0)
-        fps = num / den if num > 0 and den > 0 else _num(self.info.get("fps"), 24.0)
+        fps = self._fps()
         shown = dur > 0 and now > 0 and fps > 0
         if shown:
             ticks = dur * was / now
             frames = math.floor(ticks * fps / 254_016_000_000 + 1e-9) if math.isfinite(ticks) else 0
-            self.duration.setText(timecode_of_frames(max(0, min(frames, MAX_FRAME)), fps))
+            self._shown_duration = timecode_of_frames(max(0, min(frames, MAX_FRAME)), fps)
+            self.duration.setText(self._shown_duration)
         self.duration.setVisible(shown)
 
     # ----- OK -----
