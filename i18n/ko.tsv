@@ -7299,3 +7299,6 @@
 	Import layered image	레이어 이미지 가져오기
 	{name} has several layers. How should it be imported?	{name}에 레이어가 여러 개 있습니다. 어떻게 가져올까요?
 	As layers	레이어로
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR 픽처 트랙 파일과 해당 컴포지션은 같은 방식으로 HDR을 표시합니다(DCI HDR Addendum 1.2.2, 7.2절)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR 이미지는 DCI HDR Addendum 1.2.2의 프레임 속도, 크기, 코드스트림 크기를 지킵니다(표 2, 3, 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR 픽처 트랙 파일(ISDCF 2012)은 인식되고 속도가 검사되며, 작성하지는 않습니다

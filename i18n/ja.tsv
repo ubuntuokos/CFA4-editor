@@ -7314,3 +7314,6 @@
 	Import layered image	レイヤー画像の読み込み
 	{name} has several layers. How should it be imported?	{name} には複数のレイヤーがあります。どのように読み込みますか？
 	As layers	レイヤーとして
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDRのピクチャートラックファイルとそのコンポジションは、同じ方法でHDRを示す(DCI HDR Addendum 1.2.2、7.2節)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR画像は、DCI HDR Addendum 1.2.2のフレームレート、サイズ、コードストリームサイズを守る(表2、3、5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFRのピクチャートラックファイル(ISDCF 2012)は認識され、そのレートが検査される。書き出しはしない

@@ -7307,3 +7307,6 @@ export.summary	Low	төмен
 	Import layered image	Қабатты кескінді импорттау
 	{name} has several layers. How should it be imported?	{name} файлында бірнеше қабат бар. Қалай импортталсын?
 	As layers	Қабаттар ретінде
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR кескін трегінің файлы мен оның композициясы HDR-ді бірдей тәсілмен белгілейді (DCI HDR Addendum 1.2.2, 7.2 бөлімі)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR кескіні DCI HDR Addendum 1.2.2 кадр жиіліктерін, өлшемін және код ағынының өлшемдерін сақтайды (2, 3 және 5 кестелер)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR кескін трегінің файлы (ISDCF 2012) танылады, оның жиіліктері тексеріледі; ол жазылмайды

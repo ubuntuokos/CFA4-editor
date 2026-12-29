@@ -7308,3 +7308,6 @@ export.summary	Low	ниско
 	Import layered image	Импортиране на изображение със слоеве
 	{name} has several layers. How should it be imported?	{name} има няколко слоя. Как да бъде импортирано?
 	As layers	Като слоеве
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Файлът с картина HDR и неговият списък за възпроизвеждане сигнализират HDR по един и същи начин (DCI HDR Addendum 1.2.2, раздел 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Картина HDR спазва честотите на кадрите, размера и размерите на кодовите потоци от DCI HDR Addendum 1.2.2 (таблици 2, 3 и 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Файл с картина P-HFR (ISDCF 2012) се разпознава и честотите му се проверяват; не се записва

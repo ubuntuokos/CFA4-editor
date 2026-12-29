@@ -7306,3 +7306,6 @@ export.summary	Low	düşük
 	Import layered image	Katmanlı görüntüyü içe aktar
 	{name} has several layers. How should it be imported?	{name} birkaç katman içeriyor. Nasıl içe aktarılsın?
 	As layers	Katman olarak
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Bir HDR görüntü izi dosyası ve kompozisyonu HDR'yi aynı şekilde belirtir (DCI HDR Addendum 1.2.2, bölüm 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Bir HDR görüntüsü DCI HDR Addendum 1.2.2'nin kare hızlarına, boyutuna ve kod akışı boyutlarına uyar (tablo 2, 3 ve 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Bir P-HFR görüntü izi dosyası (ISDCF 2012) tanınır ve hızları denetlenir; yazılmaz
