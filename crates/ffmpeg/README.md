@@ -68,7 +68,7 @@ cargo build --release -p cfa4 -p cfa4-cli --features cfa4/ffmpeg,cfa4-cli/ffmpeg
 
 The apps link FFmpeg dynamically and look for it at run time in
 `/opt/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION-restricted/lib` first, `/opt/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION/lib` second and
-`$ORIGIN/../lib/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION/lib` third, the copy the tarball, AppImage and Flatpak carry
+`$ORIGIN/../lib/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION/lib` third, the copy the tarball carries
 next to the binary (`apps/*/build.rs`, `CFA4_FFMPEG_PREFIX` moves the first two). The release
 packages ship this build (ADR 0005 step 4, `packaging/linux/stage-ffmpeg.sh`): the `.deb` installs
 it into `/opt/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION`. The restricted build, the same FFmpeg with

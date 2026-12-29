@@ -316,7 +316,7 @@ distributions are not targets.
   AC-3 / E-AC-3 audio (the `cfa4-ac3` encoder exists, #86; export wiring #119),
   interlaced encoding other than MPEG-2, smart render; HEVC B pictures in the export (the encoder codes them since #171, `bframes`; the export setting is open), SAO, 2-pass and 4:2:2 / 4:4:4 encoding
   (#171–#180).
-- **DCP through DCP-o-matic** (plan CFA4-DCPOMATIC-001, done 2026-12-07): the `.deb` carries CFA4's own DCP-o-matic 2.18.51 command-line build (`/usr/lib/cfa4/dcpomatic`, off `PATH`), which writes what CFA4's own DCP export does not: Interop, several contents, 3D from two eye files, subtitle tracks, encrypted DCPs and KDMs, from the Export window (File ▸ Export) or Tools ▸ Video Tools ▸ Publish ([dcpomatic.md](development/dcpomatic.md)). The tarball, AppImage and Flatpak do not carry it.
+- **DCP through DCP-o-matic** (plan CFA4-DCPOMATIC-001, done 2026-12-07): the `.deb` carries CFA4's own DCP-o-matic 2.18.51 command-line build (`/usr/lib/cfa4/dcpomatic`, off `PATH`), which writes what CFA4's own DCP export does not: Interop, several contents, 3D from two eye files, subtitle tracks, encrypted DCPs and KDMs, from the Export window (File ▸ Export) or Tools ▸ Video Tools ▸ Publish ([dcpomatic.md](development/dcpomatic.md)). The tarball does not carry it.
 - **Have:** MPEG-2 export (#243: program stream with DVD LPCM, transport stream / BDAV `.m2ts`
   with AAC, `.m2v` elementary stream; IBBP with closed GOPs by default, #240; interlaced upper / lower field first with
   per-macroblock field prediction and field DCT, #241; CBR with real vbv_delay and stuffing, or
@@ -414,8 +414,7 @@ distributions are not targets.
 
 ## G19. Speech to text off in release builds
 
-- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball,
-  AppImage, Flatpak) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
+- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
   downloader `cfa4-fetch` next to it. The model is never bundled: the Qt GUI's Transcribe shows the
   default model's size, licence and source and downloads it only after the user ticks the licence
   acceptance; `transcript.downloadModel` refuses without `licenseAccepted: true`.

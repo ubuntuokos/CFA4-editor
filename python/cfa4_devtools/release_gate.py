@@ -19,7 +19,7 @@ REQUIRED = frozenset({
     "xdg_metadata_source",
     "native_media_prior_physical_h264_hevc",
     "qt6_architecture_source",
-    "real_four_format_build",
+    "real_package_build",
     "clean_vm_install_uninstall",
     "desktop_kde_gnome_cinnamon_runtime",
     "runtime_abi_dependencies",
@@ -32,7 +32,7 @@ REQUIRED = frozenset({
     "patent_review_recorded",
 })
 PATENT_GATE = "patent_review_recorded"
-FORMATS = {"deb", "AppImage", "flatpak", "tar.gz"}
+FORMATS = {"deb", "tar.gz"}
 
 
 class ReleaseGateError(ValueError):
@@ -51,7 +51,7 @@ def evaluate(data: Any) -> dict[str, Any]:
         if data.get(field) != expected:
             raise ReleaseGateError(f"invalid CFA4 {field}")
     if set(data.get("artifact_formats", [])) != FORMATS:
-        raise ReleaseGateError("CFA4 must require exactly four formats")
+        raise ReleaseGateError("CFA4 must require exactly two formats")
     items = data.get("gates")
     if not isinstance(items, list) or len(items) != len(REQUIRED):
         raise ReleaseGateError("missing or duplicated required release gates")

@@ -21,7 +21,7 @@
 # belong only in cfa4-restricted-extras (docs/licensing.md section 7).
 set -euo pipefail
 # The pinned DCP-o-matic release (the tag of the commit fetched below). stage-dcpomatic.sh,
-# packaging/linux/package.sh, scripts/release/build-cfa4-four-formats.sh and
+# packaging/linux/package.sh, scripts/release/build-cfa4-packages.sh and
 # scripts/release/verify_cfa4_packages.py read it from this line (CFA4-DCPOMATIC-002 K5).
 DCPOMATIC_VERSION=2.18.51
 D=${DCPOM_DIR:-$HOME/dcpom}
@@ -160,7 +160,7 @@ fi
 
 t "check"
 # A build for another folder looks for libdcp's data there, which does not exist yet; DCP-o-matic's
-# APPDIR (AppImage) setting points it at $APPDIR/usr/share/libdcp instead, for this check only.
+# APPDIR setting points it at $APPDIR/usr/share/libdcp instead, for this check only.
 # CFA4 never passes APPDIR to the tools (cfa4-dcpomatic clears their environment).
 check_env=()
 if [[ $runtime != "$P" ]]; then

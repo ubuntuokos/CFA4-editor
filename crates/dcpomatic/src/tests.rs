@@ -625,7 +625,7 @@ fn the_language_patch_keeps_closed_caption_tracks_and_permissions() {
 
 #[test]
 fn a_package_without_the_private_folder_is_not_called_damaged() {
-    // CFA4-DCPOMATIC-002 K5 (D6): tar, AppImage and Flatpak have no /usr/lib/cfa4/dcpomatic at all
+    // CFA4-DCPOMATIC-002 K5 (D6): tar has no /usr/lib/cfa4/dcpomatic at all
     let folder = std::env::temp_dir().join(format!("cfa4-dcpom-pkg-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&folder);
     assert!(Dcpomatic::not_in_this_package_for(None, &folder));

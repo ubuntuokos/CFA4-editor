@@ -106,7 +106,7 @@ audit, a live studio, a release candidate és az F9 hold-konzisztencia is succes
 | `ci-gpu-source.yml` | GPU-forrás audit | success (köteg) |
 | `ci-native-media-source.yml`, `cfa4-f7-media-timing.yml` | natív média, A/V időzítés | success (2026-11-13 / 11-14) |
 | `cfa4-ffmpeg-prebuilt.yml` | FFmpeg 9.0.2 előre fordított build | success (2026-11-11) |
-| `cfa4-four-formats-hosted.yml` | négy csomagformátum | **failure** (2026-11-13, `koteg/20261113-1`) – nem render-ügy, de a terv F9 kapuját érinti |
+| `cfa4-packages-hosted.yml` | négy csomagformátum | **failure** (2026-11-13, `koteg/20261113-1`) – nem render-ügy, de a terv F9 kapuját érinti |
 | `cfa4-release-candidate.yml` | kiadásjelölt-ellenőrzés | success (köteg); `main` kézi futás 2026-11-08: failure |
 | `dcpomatic.yml` | DCP-o-matic build (másik projekt) | success (2026-11-14) |
 

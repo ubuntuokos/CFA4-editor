@@ -5813,7 +5813,7 @@ def test_desktop_entry_is_opt_in_and_never_overrides_a_package(tmp_path: Path, m
     system = tmp_path / "system"
     monkeypatch.setenv("XDG_DATA_HOME", str(home))
     monkeypatch.setenv("XDG_DATA_DIRS", str(system))
-    for var in ("APPIMAGE", "FLATPAK_ID", *de.ENV_FLAGS):
+    for var in de.ENV_FLAGS:
         monkeypatch.delenv(var, raising=False)
     entry = home / "applications" / "io.github.ubuntuokos.cfa4.desktop"
     assert not de.requested_by_env()
@@ -5832,11 +5832,7 @@ def test_desktop_entry_is_opt_in_and_never_overrides_a_package(tmp_path: Path, m
     (system / "applications").mkdir(parents=True)
     (system / "applications" / "io.github.ubuntuokos.cfa4.desktop").write_text("[Desktop Entry]\n", encoding="utf-8")
     assert de.install(io.StringIO()) and not entry.exists()
-    # AppImage / Flatpak runs never write
     (system / "applications" / "io.github.ubuntuokos.cfa4.desktop").unlink()
-    monkeypatch.setenv("FLATPAK_ID", "io.github.ubuntuokos.cfa4")
-    assert not de.install(io.StringIO()) and not entry.exists()
-    monkeypatch.delenv("FLATPAK_ID")
     # paths a desktop entry cannot carry are refused, not written broken
     with pytest.raises(ValueError):
         de.exec_line(["/tmp/a%b/cfa4-qt"])

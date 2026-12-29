@@ -3,7 +3,7 @@
 
 CFA4-TITLE-CREDITS-001 1.1 §18 (C25c, R5.8, L-9): the translations of a packaged desktop entry
 and MIME file live in the shared catalogs, not in the files. The source files hold the English
-text only; packaging (package.sh, the from-source Flatpak manifest) runs this script, which adds
+text only; packaging (package.sh) runs this script, which adds
 one localized line after each English one for every catalog that translates it (plain entries,
 as the Quick Clip entry's, unless --context names one):
 
@@ -12,7 +12,7 @@ as the Quick Clip entry's, unless --context names one):
 
 desktop: `Name=`, `GenericName=` and `Comment=` get `Key[locale]=` lines.
 mime: each `<comment>` without `xml:lang` gets `<comment xml:lang="locale">` lines.
-A text no catalog translates stays English only. Standard library only (the Flatpak SDK's python3).
+A text no catalog translates stays English only. Standard library only.
 """
 
 from __future__ import annotations

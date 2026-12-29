@@ -53,7 +53,6 @@ routeren át (R5.2).
 - A `--dry-run` JSON `schema_version` mezője 1; szerkezeti változás új szám és új golden-teszt.
 - A `cfa4-cli help` `ff` szakasza és ez a táblázat ugyanazt a kapcsolólistát adja: a `help_and_doc_list_every_accepted_option` teszt bukik, ha eltérnek.
 - A csomagolt felhasználó referenciája az angol `cfa4-cli help` (a csomag nem szállítja a `docs/` mappát).
-- **Flatpak:** a sandbox csak a `home`, `/media`, `/run/media` és `/mnt` útvonalat látja; más útvonal bemenete vagy kimenete futási hiba (kód 1). Hívás: `flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 ff …`.
 - **Kodekek az alapcsomagban:** az x264/x265 nincs benne (`docs/licensing.md` §7), ezért `-c:v libx264` az alapcsomagban hibát ad a `cfa4-cli codecs` említésével; a restricted csomagváltozatban a lista szerint működik.
 
 ## Kilépési kódok (FF-2)

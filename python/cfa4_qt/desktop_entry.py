@@ -11,7 +11,6 @@ Same rules as the egui launcher (``apps/cfa4/src/dev_icon.rs``):
 - opt-in only: nothing is written into the user's profile unless asked;
 - a packaged entry in a system data dir is never overridden;
 - our own user-level copy is rewritten when it starts another program (another checkout);
-- AppImage and Flatpak runs never write (they ship their own entry);
 - failures are reported and skipped, never fatal.
 
 The shell picks the entry up at the next start of the program.
@@ -95,9 +94,6 @@ def entry_text(exec_value: str) -> str:
 
 def install(out: TextIO = sys.stdout) -> bool:
     """Install the user-level entry and icons. Returns whether the shell now has an entry."""
-    if os.environ.get("APPIMAGE") or os.environ.get("FLATPAK_ID"):
-        print("cfa4-qt: packaged run (AppImage/Flatpak): its own desktop entry is used", file=out)
-        return False
     name = f"{ICON_NAME}.desktop"
     user = user_data_dir()
     for directory in system_data_dirs():

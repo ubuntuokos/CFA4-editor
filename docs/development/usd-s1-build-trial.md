@@ -41,4 +41,4 @@ a different compiler or distribution (the manual workflow `cfa4-usd-build.yml` r
 
 The main CFA4 package does not change: the USD runtime is a separate optional package, so non-USD users pay no size.
 
-**Not done:** AppImage (no `appimagetool` here; the tar.gz layout is what the AppImage would hold) and Flatpak (a Flatpak source needs a download URL with stable bytes; our pin is the SHA-256 of a `git archive`, so this needs the CFA4 source mirror, D-SB-3). The .deb was built but not installed or linted (`lintian` not run). PEGTL has no licence text in the source tree (its header points to the upstream LICENSE); the notices file says so by quoting only the header. SB-G5 is therefore met for tar.gz and .deb, **not** for AppImage and Flatpak.
+**Not done:** The .deb was built but not installed or linted (`lintian` not run). PEGTL has no licence text in the source tree (its header points to the upstream LICENSE); the notices file says so by quoting only the header. SB-G5 is therefore met for tar.gz and .deb (the only package formats, owner decision 2026-12-24).

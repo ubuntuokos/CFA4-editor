@@ -24,7 +24,7 @@ Cél: Ubuntu 26.04 AMD64, négy csomagformátum (.deb, AppImage, Flatpak, tar.gz
 | `native_media_prior_physical_h264_hevc` | PASS | PASS | nincs (2026-10-22-i fizikai mérés) |
 | `qt6_architecture_source` | PASS | PASS | nincs |
 | `protected_main_integration` | OPEN | **PASS-ra javasolt** | a PR-lánc bekerült, a `main` védett, kötelező teljes CI-kapuval |
-| `real_four_format_build` | OPEN | OPEN, **részben teljesül** | 2026-10-26: négy valódi csomag épült a saját futtatón, de nem a mostani `main`-ből |
+| `real_package_build` | OPEN | OPEN, **részben teljesül** | 2026-10-26: négy valódi csomag épült a saját futtatón, de nem a mostani `main`-ből |
 | `full_qt6_nle_parity` | OPEN | OPEN, **nagyrészt teljesül** | `docs/qt-parity.md`: nincs ❌ sor, 4 sor 🟡 |
 | `desktop_kde_gnome_cinnamon_runtime` | OPEN | OPEN, **részben teljesül** | valódi X11- és Wayland-szerveren fut a CI-ban, telepített csomaggal asztali környezetenként még nem |
 | `av_content_sync_precision` | OPEN | OPEN, **részben teljesül** | a Qt-lejátszás a hanghoz igazítja a képet (#475), valódi kimeneti mérés nincs |
@@ -62,7 +62,7 @@ A JSON indoka („PR #17/#20 and stacked PR #23-#30 are still drafts”) elavult
 
 A PASS-ra állítás a tulajdonos döntése, a JSON-ban a #248 után.
 
-### `real_four_format_build`: OPEN, részben teljesül
+### `real_package_build`: OPEN, részben teljesül
 - A `cfa4-release-candidate.yml` kézi futása a tulajdonos saját futtatóján
   ([40363682631](https://github.com/ubuntuokos/CinemaFundArchitecture4/actions/runs/40363682631),
   2026-10-26, zöld) mind a négy csomagot elkészítette: `cfa4-0.10.0-linux-x86_64.deb` (41 MB),
@@ -116,7 +116,7 @@ kipróbálta.
 
 ### `clean_vm_install_uninstall`: OPEN
 Nincs bizonyíték tiszta Ubuntu 26.04 AMD64 rendszeren mind a négy formátum telepítésére és
-eltávolítására. Ez a `real_four_format_build` után következik.
+eltávolítására. Ez a `real_package_build` után következik.
 
 ### `native_av1_nvdec_heif_icc_hdr`: OPEN
 - A #18 nyitott. A `crates/platform/src/nvdec` továbbra is csak H.264/HEVC-t dekódol.
@@ -136,7 +136,7 @@ eltávolítására. Ez a `real_four_format_build` után következik.
 ## 4. A következő lépések sorrendje
 
 1. #743 (FFmpeg a csomagokban), utána négyformátumú build a `main` fejéről
-   (`real_four_format_build`).
+   (`real_package_build`).
 2. Futásidejű függőségek újramérése a négy csomagon (`runtime_abi_dependencies`).
 3. Tiszta VM-telepítés és -eltávolítás, majd asztali környezetenkénti futtatás
    (`clean_vm_install_uninstall`, `desktop_kde_gnome_cinnamon_runtime`). Ehhez a tulajdonos

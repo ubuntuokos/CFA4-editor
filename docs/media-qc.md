@@ -309,7 +309,7 @@ disk, checks them and saves reviews, and follows each export's QC state in
 ## Installed builds
 
 `scripts/release/f5_staged_runtime.py` runs the QC with the CLI of every package format
-(tarball, .deb, AppImage, and the Flatpak's tree). Each package must:
+(tarball and .deb). Each package must:
 
 - read an MP4 fixture (MPEG-2 video and AAC, made with FFmpeg as for the Smart Cut smoke) through
   its own decoders (`probe.open` and `integrity.decode` PASS) with the built-in `delivery-web`
@@ -317,7 +317,7 @@ disk, checks them and saves reviews, and follows each export's QC state in
 - FAIL the same file against a render plan with one more frame (`integrity.frameCount`);
 - FAIL a truncated copy (`integrity.decode`).
 
-The audit's `qc_profiles` part covers the archive profiles the same way in all four formats: `qc profiles list` shows the four built-in sets as `builtin`; a ProRes 422 HQ
+The audit's `qc_profiles` part covers the archive profiles the same way in both packages: `qc profiles list` shows the four built-in sets as `builtin`; a ProRes 422 HQ
 QuickTime file with 24 bit PCM (made with FFmpeg on the spot, never packaged or downloaded) meets `archive-prores-mov` (`probe.container`, `probe.videoFormat` and
 `probe.audioFormat` PASS); the MPEG-2 MP4 fixture FAILs it at `probe.container`; and a profile written to the isolated user folder (`$XDG_CONFIG_HOME/cfa4/qc-profiles/`) is
 listed as `user` and runs, then is removed. The profiles are compiled into the library, so no format gets a new file; the user's own profiles are never part of a

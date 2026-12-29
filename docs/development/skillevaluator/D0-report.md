@@ -51,7 +51,7 @@ Mérések (izolált `uv` venv, `git+https://github.com/NVIDIA/SkillSpector.git@v
 Következmények:
 
 1. **A 3.14-kockázat (terv 12.2) enyhült, de nem tűnt el:** működik, de a YARA-összetevő 3.14-en natív fordítást igényelhet
-   (C fordító, Python-fejlécek). Ez a P réteg csomagolására hat (a `.deb`/Flatpak/AppImage-ben a Python-futtatókörnyezet és a
+   (C fordító, Python-fejlécek). Ez a P réteg csomagolására hat (a `.deb`-ben a Python-futtatókörnyezet és a
    kerekek eredete), ezért **P-függőség** (lásd 7.).
 2. **A kimenet változott a 2.13.2-höz képest.** A CFA4 doksija szerint 2.13.2 a `cfa4-elephant`-ra `CAUTION`/`partial`-t adott;
    a 2.13.7 `SAFE` és `complete_with_caveats` (`analysis_completeness.is_complete: true`). A JSON-szerkezet is más lehet. A D3
@@ -110,7 +110,7 @@ A lista **nincs bekötve**: a `install-skillspector.sh` még a 2.13.2-es, nem ha
 
 ## 7. P-függőségek (jelzés a P szálnak; a P-hez nem nyúltam)
 
-1. **Csomagolás:** a SkillSpector 76 csomagos Python-futtatókörnyezetének eredete a `.deb`/AppImage/Flatpak-ban; a `yara-python`
+1. **Csomagolás:** a SkillSpector 76 csomagos Python-futtatókörnyezetének eredete a `.deb`-ban; a `yara-python`
    3.14-es natív fordítása (C fordító) vagy a 3.13-ra rögzített futtatókörnyezet választása. Döntés: P3 lezárása előtt.
 2. **Letöltés:** a szkenner telepítése nem automatikus; a P-ben a `cfa4-fetch` útján, látható forrással.
 3. **A `skillevaluator`-féle automatikus letöltések** (Gitleaks, SkillSpector-kerék) nem engedhetők a termékben.

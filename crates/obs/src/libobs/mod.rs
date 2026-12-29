@@ -29,8 +29,8 @@ use std::time::{Duration, Instant};
 /// The libobs soname the build installs.
 pub const LIBOBS_SONAME: &str = "libobs.so.30";
 
-/// The directory of the CFA4 libobs build: `CFA4_LIBOBS_DIR`, else the relocatable bundle of the tarball and
-/// the AppImage (`../lib/cfa4/libobs-VERSION` next to the running program's directory), else the default prefix
+/// The directory of the CFA4 libobs build: `CFA4_LIBOBS_DIR`, else the relocatable bundle of the tarball
+/// (`../lib/cfa4/libobs-VERSION` next to the running program's directory), else the default prefix
 /// (the `cfa4-live-studio` .deb).
 pub fn default_dir() -> PathBuf {
     if let Some(dir) = std::env::var_os("CFA4_LIBOBS_DIR") {

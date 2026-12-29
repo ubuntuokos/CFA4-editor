@@ -10,7 +10,7 @@ fn main() -> Result<(), String> {
     let version = pinned("CFA4_FFMPEG_VERSION")?;
     let base = std::env::var("CFA4_FFMPEG_PREFIX").unwrap_or_else(|_| format!("/opt/cfa4/ffmpeg-{version}"));
     println!("cargo:rustc-link-arg-bins=-Wl,--enable-new-dtags");
-    // Third: the copy a relocatable package (tarball, AppImage, Flatpak) carries next to the binary
+    // Third: the copy a relocatable package (the tarball) carries next to the binary
     // (packaging/linux/stage-ffmpeg.sh). The .deb installs into /opt/cfa4, the first two entries.
     println!("cargo:rustc-link-arg-bins=-Wl,-rpath,{base}-restricted/lib:{base}/lib:$ORIGIN/../lib/cfa4/ffmpeg-{version}/lib");
     Ok(())

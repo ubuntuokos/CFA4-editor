@@ -198,7 +198,7 @@ fn strict_mode_names_what_is_missing() {
     assert_eq!(missing(&engine, &old), vec!["Landlock ABI 4 (network port rules)".to_string()]);
     assert!(missing(&Profile::for_process(ProcessKind::StudioHost, &c), &old).is_empty());
 
-    // the browser source needs AppArmor for Chromium's sandbox (AppImage has none: D4, VIII)
+    // the browser source needs AppArmor for Chromium's sandbox
     let browser = Profile::for_process(ProcessKind::BrowserSource, &c);
     assert!(missing(&browser, &full_support()).is_empty());
     assert_eq!(missing(&browser, &Support { apparmor: false, ..full_support() }).len(), 1);

@@ -3,7 +3,7 @@
 # and the repository's real licence, attribution, desktop and Qt GUI files, then audit its
 # contents with verify_cfa4_packages.verify_deb (dpkg-deb). Only the binaries, the FFmpeg
 # libraries, the DCP-o-matic tree and the crate notices are stand-ins: building them needs the
-# release toolchain and the FFmpeg and DCP-o-matic builds, which the self-hosted four-formats job has (it audits the real ones too).
+# release toolchain and the FFmpeg and DCP-o-matic builds, which the self-hosted packages job has (it audits the real ones too).
 #   deb-contents-check.sh [--keep DIR]    keep the staged tree and the .deb in DIR
 # Needs: the pinned nfpm (scripts/release/install-nfpm.sh), dpkg-deb, python3.
 set -euo pipefail

@@ -38,7 +38,7 @@ def unavailable_reason(status: Any) -> str:
     if status.get("available") is True:
         return ""
     if status.get("notInThisPackage") is True:
-        # CFA4-DCPOMATIC-002 K5 (D6): the tar, AppImage and Flatpak carry no DCP-o-matic
+        # CFA4-DCPOMATIC-002 K5 (D6): the tar carries no DCP-o-matic
         return tr("DCP-o-matic is only available in CFA4's .deb package.")
     why = str(status.get("error") or "")
     where = str(status.get("dir") or "")

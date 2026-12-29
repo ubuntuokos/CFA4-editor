@@ -87,7 +87,7 @@ vesszük fel, ha LTS-kiadásuk lesz.
 
 Minden változaton ellenőrizendő: telepítés és eltávolítás, menübejegyzés és ikon,
 fájltársítás, megnyitás/mentés párbeszédablak, hang, GPU-gyorsítás és CPU-s tartalék.
-Csomagformátumok: `.deb`, AppImage, Flatpak, `tar.gz` (lásd F3–F6 auditok).
+Csomagformátumok: `.deb` és `tar.gz` (tulajdonosi döntés, 2026-12-24) (lásd F3–F6 auditok).
 
 ## 4. Egyesítendő programok és képességeik
 

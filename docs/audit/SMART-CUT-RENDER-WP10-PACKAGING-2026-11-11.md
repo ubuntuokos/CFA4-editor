@@ -7,7 +7,7 @@ Terv: [`docs/plans/CFA4-SMART-CUT-RENDER-R1.md`](https://github.com/ubuntuokos/C
 ## Mit ellenőriz a csomagok futásidejű auditja
 
 A [`scripts/release/f5_staged_runtime.py`](../../scripts/release/f5_staged_runtime.py) audit a
-[`cfa4-four-formats-hosted.yml`](../../.github/workflows/cfa4-four-formats-hosted.yml) munkafolyamat végén
+[`cfa4-packages-hosted.yml`](../../.github/workflows/cfa4-packages-hosted.yml) munkafolyamat végén
 fut. Mind a négy csomagban a csomagolt `cfa4-cli`-t futtatja:
 
 | Csomag | Hogyan jut a CLI-hez | Smart Cut próba | GOPchop-mentesség |

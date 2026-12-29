@@ -139,10 +139,6 @@ def test_packaging_stages_both_files_through_the_generator() -> None:
     package = (PACKAGE / "package.sh").read_text(encoding="utf-8")
     assert 'python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \\\n  "$HERE/$APP_ID.credits.desktop"' in package
     assert 'python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \\\n  "$HERE/$APP_ID.mime.xml"' in package
-    flatpak = (PACKAGE / "flatpak" / f"{APP}.yml").read_text(encoding="utf-8")
-    assert f"python3 packaging/linux/l10n_entries.py desktop --i18n i18n packaging/linux/{APP}.credits.desktop" in flatpak
-    assert f"python3 packaging/linux/l10n_entries.py mime --i18n i18n packaging/linux/{APP}.mime.xml" in flatpak
-    assert f"install -Dm644 packaging/linux/{APP}.mime.xml" not in flatpak
 
 
 @pytest.mark.skipif(shutil.which("desktop-file-validate") is None, reason="desktop-file-validate is not installed")

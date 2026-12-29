@@ -32,7 +32,7 @@
 
 1. A Desktop Video telepítése a felhasználó feladata (a Blackmagic csomagjából); a CFA4 telepítője nem érint hozzá.
 2. A CFA4 az indításkor `dlopen`-nel keresi a `libDeckLinkAPI.so`-t **az `ioHost` folyamatban**; ha hiányzik, az eszközlista üres és az ok („Desktop Video nincs telepítve", „a modul nem töltődött be") a Beállítások ▸ Biztonság és az I/O panel szövegében látszik. A szerkesztő folyamatába a könyvtár soha nem töltődik.
-3. Flatpak: a Desktop Video illesztőprogramja és a `/dev/blackmagic*` csomópontok a gazdarendszeren vannak. A sandboxolt futtatás csak akkor lát DeckLink-et, ha a csomag megkapja a `--device=all` jogot és a gazda `libDeckLinkAPI.so`-ját; ezt *ellenőrizendő* a csomagolás fázisában (F7/F8), addig a DeckLink támogatott módja a natív csomag.
+3. A Desktop Video illesztőprogramja és a `/dev/blackmagic*` csomópontok a gazdarendszeren vannak; a DeckLink támogatott módja a natív csomag (.deb vagy tar.gz).
 4. Együttélés az ST 2110-zal: az IP-kártyák (D13) a DeckLink SDK-n át is kezelhetők, de az ST 2110 területe nem igényel Blackmagic szoftvert, és nem függhet tőle.
 5. Egy kártyát egyszerre egy folyamat használ: a Desktop Video Setup vagy más alkalmazás foglalhatja az eszközt, ilyenkor `device_busy` jellegű hibát jelzünk (az adapterprotokoll `device_busy` kódja), nem veszünk át semmit erőszakkal.
 

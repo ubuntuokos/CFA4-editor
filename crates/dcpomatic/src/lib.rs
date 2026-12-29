@@ -198,7 +198,7 @@ impl Dcpomatic {
 
     /// True when this CFA4 was installed without its DCP-o-matic: no [`ENV_BIN_DIR`] override and
     /// no [`PRIVATE_DIR`] at all. Only the `.deb` carries DCP-o-matic (plan CFA4-DCPOMATIC-001 D9,
-    /// CFA4-DCPOMATIC-002 D6/D8); the tar, AppImage and Flatpak never have the folder, so this is
+    /// CFA4-DCPOMATIC-002 D6/D8); the tar never has the folder, so this is
     /// not "missing or damaged".
     pub fn not_in_this_package() -> bool {
         Dcpomatic::not_in_this_package_for(std::env::var_os(ENV_BIN_DIR), Path::new(PRIVATE_DIR))
