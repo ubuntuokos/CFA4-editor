@@ -5,9 +5,9 @@
 //! and, when `striped`, hatches it. No I/O, no `unsafe`, no panics; any input gives finite
 //! numbers or an empty list.
 
+use crate::Vec2;
 use crate::gait::{Gait, GaitKind};
 use crate::ink::{hang, joint};
-use crate::Vec2;
 
 /// An `[r, g, b]` colour, 0..255.
 pub type Colour = [u8; 3];
@@ -66,10 +66,12 @@ fn finite(p: Vec2) -> bool {
 }
 
 fn ellipse(c: Vec2, rx: f64, ry: f64) -> Vec<Vec2> {
-    (0..24).map(|i| {
-        let a = f64::from(i) / 24.0 * std::f64::consts::TAU;
-        [c[0] + rx * a.cos(), c[1] + ry * a.sin()]
-    }).collect()
+    (0..24)
+        .map(|i| {
+            let a = f64::from(i) / 24.0 * std::f64::consts::TAU;
+            [c[0] + rx * a.cos(), c[1] + ry * a.sin()]
+        })
+        .collect()
 }
 
 fn shoe(ankle: Vec2, pitch: f64, fill: Colour) -> Prim {
@@ -105,17 +107,38 @@ pub fn walker(build: Build, outfit: &Outfit, phase: f64, go: f64) -> Vec<Prim> {
     };
     side(0, &mut out);
     out.push(Prim::Body {
-        pts: vec![[shoulder[0] - sh * 0.6, shoulder[1]], [shoulder[0] + sh * 0.6, shoulder[1]], [shoulder[0] + sh, shoulder[1] + 18.0], [hip[0] + wa, hip[1] + 1.0], [hip[0] - wa, hip[1] + 1.0], [shoulder[0] - sh, shoulder[1] + 18.0]],
+        pts: vec![
+            [shoulder[0] - sh * 0.6, shoulder[1]],
+            [shoulder[0] + sh * 0.6, shoulder[1]],
+            [shoulder[0] + sh, shoulder[1] + 18.0],
+            [hip[0] + wa, hip[1] + 1.0],
+            [hip[0] - wa, hip[1] + 1.0],
+            [shoulder[0] - sh, shoulder[1] + 18.0],
+        ],
         fill: Some(outfit.top),
         striped: outfit.striped,
     });
     side(1, &mut out);
     let head = [shoulder[0] + 0.8, shoulder[1] - 9.0];
     out.push(Prim::Body { pts: ellipse(head, 5.2, 6.0), fill: None, striped: false });
-    out.push(Prim::Body { pts: vec![[head[0] - 5.4, head[1] - 2.0], [head[0] - 4.0, head[1] - 7.0], [head[0] + 1.0, head[1] - 7.6], [head[0] + 4.6, head[1] - 5.0], [head[0] - 1.0, head[1] - 4.4]], fill: Some(outfit.hair), striped: false });
+    out.push(Prim::Body {
+        pts: vec![
+            [head[0] - 5.4, head[1] - 2.0],
+            [head[0] - 4.0, head[1] - 7.0],
+            [head[0] + 1.0, head[1] - 7.6],
+            [head[0] + 4.6, head[1] - 5.0],
+            [head[0] - 1.0, head[1] - 4.4],
+        ],
+        fill: Some(outfit.hair),
+        striped: false,
+    });
     if outfit.hat {
         out.push(Prim::Line { pts: vec![[head[0] - 7.5, head[1] - 5.0], [head[0] + 7.5, head[1] - 5.0]] });
-        out.push(Prim::Body { pts: vec![[head[0] - 4.5, head[1] - 5.0], [head[0] - 3.5, head[1] - 11.0], [head[0] + 3.5, head[1] - 11.0], [head[0] + 4.5, head[1] - 5.0]], fill: Some(outfit.top), striped: false });
+        out.push(Prim::Body {
+            pts: vec![[head[0] - 4.5, head[1] - 5.0], [head[0] - 3.5, head[1] - 11.0], [head[0] + 3.5, head[1] - 11.0], [head[0] + 4.5, head[1] - 5.0]],
+            fill: Some(outfit.top),
+            striped: false,
+        });
     }
     out
 }

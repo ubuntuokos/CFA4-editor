@@ -17,8 +17,8 @@
 //! caller maps `cfa4_time::Tick` to it (the renderer, L3, owns that conversion).
 
 pub mod daynight;
-pub mod gait;
 pub mod figures;
+pub mod gait;
 pub mod ink;
 pub mod motion;
 

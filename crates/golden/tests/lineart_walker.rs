@@ -7,12 +7,12 @@
 //! Golden: `crates/golden/goldens/lineart_walker.png` (a 640×360 window of the day sheet).
 
 use cfa4_lineart::daynight::{night_tint, palette, to_rgb};
-use cfa4_lineart::figures::{walker, Build, Outfit, Prim};
+use cfa4_lineart::figures::{Build, Outfit, Prim, walker};
 use cfa4_lineart::gait::{Gait, GaitKind};
-use cfa4_lineart::ink::{limb, PEN};
-use cfa4_testkit::golden::{assert_golden, write_png, Rgba8, Tolerance};
+use cfa4_lineart::ink::{PEN, limb};
+use cfa4_testkit::golden::{Rgba8, Tolerance, assert_golden, write_png};
 use cfa4_text::pen::{hatch, resample, stroke_polyline, wobble};
-use cfa4_text::raster::{fill, Mask, Path};
+use cfa4_text::raster::{Mask, Path, fill};
 use std::path::PathBuf;
 
 type F = [f32; 3];
@@ -69,10 +69,14 @@ impl Canvas {
 
 /// `"M1 2L3 4L5 6Z"` → points.
 fn parse(d: &str) -> Vec<(f32, f32)> {
-    d.trim_start_matches('M').trim_end_matches('Z').split('L').filter_map(|s| {
-        let mut it = s.split_whitespace().filter_map(|v| v.parse::<f32>().ok());
-        Some((it.next()?, it.next()?))
-    }).collect()
+    d.trim_start_matches('M')
+        .trim_end_matches('Z')
+        .split('L')
+        .filter_map(|s| {
+            let mut it = s.split_whitespace().filter_map(|v| v.parse::<f32>().ok());
+            Some((it.next()?, it.next()?))
+        })
+        .collect()
 }
 
 fn f32p(p: [f64; 2]) -> (f32, f32) {
@@ -156,7 +160,13 @@ fn walker_demo_sheets() {
     }
     let img = Rgba8::new(640, 360, px);
     let g = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("goldens/lineart_walker.png");
-    let d = assert_golden(&g, &img, Tolerance::RENDER, "Line-art walker (adult, medium build, striped coat, hat) at phases 3 and 4 of 8", "crates/golden/tests/lineart_walker.rs (walker_demo_sheets)");
+    let d = assert_golden(
+        &g,
+        &img,
+        Tolerance::RENDER,
+        "Line-art walker (adult, medium build, striped coat, hat) at phases 3 and 4 of 8",
+        "crates/golden/tests/lineart_walker.rs (walker_demo_sheets)",
+    );
     eprintln!("lineart_walker: {d}");
 }
 
