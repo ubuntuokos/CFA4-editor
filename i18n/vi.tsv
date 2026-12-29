@@ -7305,3 +7305,7 @@ export.summary	Low	thấp
 	Import layered image	Nhập ảnh nhiều lớp
 	{name} has several layers. How should it be imported?	{name} có nhiều lớp. Nhập như thế nào?
 	As layers	Thành các lớp
+	HDR Vivid Analysis…	Phân tích HDR Vivid…
+	HDR Vivid Analysis	Phân tích HDR Vivid
+	Sidecar file:	Tệp đi kèm:
+	Frames to average:	Số khung hình lấy trung bình:

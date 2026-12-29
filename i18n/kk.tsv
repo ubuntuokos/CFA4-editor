@@ -7307,3 +7307,7 @@ export.summary	Low	төмен
 	Import layered image	Қабатты кескінді импорттау
 	{name} has several layers. How should it be imported?	{name} файлында бірнеше қабат бар. Қалай импортталсын?
 	As layers	Қабаттар ретінде
+	HDR Vivid Analysis…	HDR Vivid талдауы…
+	HDR Vivid Analysis	HDR Vivid талдауы
+	Sidecar file:	Қосымша файл:
+	Frames to average:	Орташаланатын кадрлар:

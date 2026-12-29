@@ -7307,3 +7307,7 @@ export.summary	Low	matala
 	Import layered image	Tuo tasollinen kuva
 	{name} has several layers. How should it be imported?	Tiedostossa {name} on useita tasoja. Miten se tuodaan?
 	As layers	Tasoina
+	HDR Vivid Analysis…	HDR Vivid -analyysi…
+	HDR Vivid Analysis	HDR Vivid -analyysi
+	Sidecar file:	Oheistiedosto:
+	Frames to average:	Keskiarvoistettavat ruudut:

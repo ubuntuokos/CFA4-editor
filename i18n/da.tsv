@@ -7307,3 +7307,7 @@ export.summary	Low	lav
 	Import layered image	Importér billede med lag
 	{name} has several layers. How should it be imported?	{name} har flere lag. Hvordan skal den importeres?
 	As layers	Som lag
+	HDR Vivid Analysis…	HDR Vivid-analyse…
+	HDR Vivid Analysis	HDR Vivid-analyse
+	Sidecar file:	Ledsagefil:
+	Frames to average:	Billeder til gennemsnit:

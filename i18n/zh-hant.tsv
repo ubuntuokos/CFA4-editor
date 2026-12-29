@@ -7304,3 +7304,7 @@ export.summary	Low	低
 	Import layered image	匯入分層影像
 	{name} has several layers. How should it be imported?	{name} 有多個圖層。要如何匯入？
 	As layers	作為圖層
+	HDR Vivid Analysis…	HDR Vivid 分析…
+	HDR Vivid Analysis	HDR Vivid 分析
+	Sidecar file:	附屬檔案:
+	Frames to average:	平均影格數:

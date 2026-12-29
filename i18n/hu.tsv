@@ -7572,3 +7572,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Import layered image	Réteges kép importálása
 	{name} has several layers. How should it be imported?	A(z) {name} több réteget tartalmaz. Hogyan importáljuk?
 	As layers	Rétegekként
+	HDR Vivid Analysis…	HDR Vivid elemzés…
+	HDR Vivid Analysis	HDR Vivid elemzés
+	Sidecar file:	Kísérőfájl:
+	Frames to average:	Átlagolt képkockák:

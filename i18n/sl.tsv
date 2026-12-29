@@ -7308,3 +7308,7 @@ export.summary	Low	nizka
 	Import layered image	Uvoz slike s plastmi
 	{name} has several layers. How should it be imported?	{name} ima več plasti. Kako naj se uvozi?
 	As layers	Kot plasti
+	HDR Vivid Analysis…	Analiza HDR Vivid…
+	HDR Vivid Analysis	Analiza HDR Vivid
+	Sidecar file:	Spremljevalna datoteka:
+	Frames to average:	Sličice za povprečenje:

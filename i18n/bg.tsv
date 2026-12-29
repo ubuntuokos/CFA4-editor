@@ -7308,3 +7308,7 @@ export.summary	Low	ниско
 	Import layered image	Импортиране на изображение със слоеве
 	{name} has several layers. How should it be imported?	{name} има няколко слоя. Как да бъде импортирано?
 	As layers	Като слоеве
+	HDR Vivid Analysis…	HDR Vivid анализ…
+	HDR Vivid Analysis	HDR Vivid анализ
+	Sidecar file:	Придружаващ файл:
+	Frames to average:	Кадри за усредняване:

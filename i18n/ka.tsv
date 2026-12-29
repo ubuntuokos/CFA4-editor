@@ -7308,3 +7308,7 @@ export.summary	Low	დაბალი
 	Import layered image	შრეებიანი სურათის იმპორტი
 	{name} has several layers. How should it be imported?	{name} რამდენიმე შრეს შეიცავს. როგორ შემოვიტანოთ?
 	As layers	შრეებად
+	HDR Vivid Analysis…	HDR Vivid ანალიზი…
+	HDR Vivid Analysis	HDR Vivid ანალიზი
+	Sidecar file:	თანმხლები ფაილი:
+	Frames to average:	საშუალოდ გასაანგარიშებელი კადრები:

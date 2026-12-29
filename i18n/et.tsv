@@ -7307,3 +7307,7 @@ export.summary	Low	madal
 	Import layered image	Kihilise pildi importimine
 	{name} has several layers. How should it be imported?	Failis {name} on mitu kihti. Kuidas see importida?
 	As layers	Kihtidena
+	HDR Vivid Analysis…	HDR Vivid analüüs…
+	HDR Vivid Analysis	HDR Vivid analüüs
+	Sidecar file:	Kaasfail:
+	Frames to average:	Keskmistatavad kaadrid:

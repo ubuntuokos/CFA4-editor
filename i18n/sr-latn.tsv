@@ -7307,3 +7307,7 @@ export.summary	Low	nizak
 	Import layered image	Uvoz slike sa slojevima
 	{name} has several layers. How should it be imported?	{name} ima više slojeva. Kako je uvesti?
 	As layers	Kao slojeve
+	HDR Vivid Analysis…	HDR Vivid analiza…
+	HDR Vivid Analysis	HDR Vivid analiza
+	Sidecar file:	Pomoćna datoteka:
+	Frames to average:	Broj kadrova za usrednjavanje:

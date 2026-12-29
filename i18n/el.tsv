@@ -7307,3 +7307,7 @@ export.summary	Low	χαμηλή
 	Import layered image	Εισαγωγή εικόνας με επίπεδα
 	{name} has several layers. How should it be imported?	Το {name} έχει πολλά επίπεδα. Πώς να εισαχθεί;
 	As layers	Ως επίπεδα
+	HDR Vivid Analysis…	Ανάλυση HDR Vivid…
+	HDR Vivid Analysis	Ανάλυση HDR Vivid
+	Sidecar file:	Συνοδευτικό αρχείο:
+	Frames to average:	Καρέ για μέσο όρο:

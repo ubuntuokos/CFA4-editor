@@ -7288,3 +7288,7 @@
 	Import layered image	Импорт изображения со слоями
 	{name} has several layers. How should it be imported?	В файле {name} несколько слоёв. Как его импортировать?
 	As layers	Слоями
+	HDR Vivid Analysis…	Анализ HDR Vivid…
+	HDR Vivid Analysis	Анализ HDR Vivid
+	Sidecar file:	Вспомогательный файл:
+	Frames to average:	Кадров для усреднения:

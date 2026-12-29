@@ -7305,3 +7305,7 @@ export.summary	Low	niska
 	Import layered image	Import obrazu z warstwami
 	{name} has several layers. How should it be imported?	{name} ma kilka warstw. Jak go zaimportować?
 	As layers	Jako warstwy
+	HDR Vivid Analysis…	Analiza HDR Vivid…
+	HDR Vivid Analysis	Analiza HDR Vivid
+	Sidecar file:	Plik towarzyszący:
+	Frames to average:	Liczba uśrednianych klatek:

@@ -7307,3 +7307,7 @@ export.summary	Low	låg
 	Import layered image	Importera bild med lager
 	{name} has several layers. How should it be imported?	{name} har flera lager. Hur ska den importeras?
 	As layers	Som lager
+	HDR Vivid Analysis…	HDR Vivid-analys…
+	HDR Vivid Analysis	HDR Vivid-analys
+	Sidecar file:	Följefil:
+	Frames to average:	Bildrutor att medelvärdesbilda:

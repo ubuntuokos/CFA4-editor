@@ -7305,3 +7305,7 @@ export.summary	Low	nízká
 	Import layered image	Import obrázku s vrstvami
 	{name} has several layers. How should it be imported?	{name} má několik vrstev. Jak se má importovat?
 	As layers	Jako vrstvy
+	HDR Vivid Analysis…	Analýza HDR Vivid…
+	HDR Vivid Analysis	Analýza HDR Vivid
+	Sidecar file:	Doprovodný soubor:
+	Frames to average:	Počet průměrovaných snímků:
