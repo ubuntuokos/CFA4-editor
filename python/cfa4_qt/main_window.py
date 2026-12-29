@@ -1656,6 +1656,12 @@ class MainWindow(QMainWindow):
         reset = menu.addAction(tr("Reset to Saved Layout"))
         reset.setObjectName("header.workspaces.reset")
         reset.triggered.connect(self.reset_panel_layout)
+        # the rest of Window ▸ Workspaces, the same commands (upstream #3746)
+        for key, label in (("saveChanges", N_("Save Changes to this Workspace")), ("saveAs", N_("Save as New Workspace…")),
+                           ("edit", N_("Edit Workspaces…"))):
+            a = menu.addAction(tr(label))
+            a.setObjectName(f"header.workspaces.{key}")
+            a.triggered.connect(lambda _c=False, cid=f"window.workspace.{key}": self.trigger_local(cid))
         self.last_menu = menu
         b = self.workspace_name_button
         menu.popup(b.mapToGlobal(b.rect().bottomLeft()) + QPoint(0, 4))
@@ -2766,6 +2772,12 @@ class MainWindow(QMainWindow):
         box.setObjectName("history.deleteRedoable")
         box.setDefaultButton(QMessageBox.StandardButton.Cancel)
         return box.exec() == QMessageBox.StandardButton.Ok
+
+    def trigger_local(self, cid: str) -> None:
+        """Run one of the window's own commands (menu actions the Qt GUI handles itself)."""
+        action = self.registry.local_actions.get(cid)
+        if action is not None:
+            action.trigger()
 
     def ui_command(self, cid: str, params: dict[str, Any] | None = None) -> bool:
         """egui's UI commands (voice-over, multi-camera, docking, …): True when ``cid`` was one."""

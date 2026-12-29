@@ -6106,6 +6106,8 @@ def test_header_right_cluster_as_egui(app, fake_engine: Path, tmp_path: Path):
         acts = {a.objectName(): a for a in menu.actions() if a.objectName()}
         assert acts["header.workspaces.Editing"].isChecked() and not acts["header.workspaces.Color"].isChecked()
         assert "header.workspaces.CaptionsandGraphics" in acts and "header.workspaces.reset" in acts
+        assert {f"header.workspaces.{k}" for k in ("saveChanges", "saveAs", "edit")} <= set(acts)
+        assert "window.workspace.saveAs" in win.registry.local_actions
         menu.close()
         acts["header.workspaces.Color"].trigger()
         assert win.workspaces.current == "Color"
