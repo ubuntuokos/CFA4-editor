@@ -7351,3 +7351,6 @@ export.summary	Low	thấp
 	HDR Vivid Analysis	Phân tích HDR Vivid
 	Sidecar file:	Tệp đi kèm:
 	Frames to average:	Số khung hình lấy trung bình:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Tệp rãnh hình ảnh HDR và thành phẩm của nó báo hiệu HDR theo cùng một cách (DCI HDR Addendum 1.2.2, mục 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Hình ảnh HDR giữ đúng tốc độ khung, kích thước và kích thước luồng mã của DCI HDR Addendum 1.2.2 (bảng 2, 3 và 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Tệp rãnh hình ảnh P-HFR (ISDCF 2012) được nhận diện và tốc độ của nó được kiểm tra; không ghi ra

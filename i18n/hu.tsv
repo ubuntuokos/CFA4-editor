@@ -7641,3 +7641,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	some formatting is not visible in the text	egyes formázások a szövegben nem látszanak
 	The screenplay program (cfa4-screenplay) is not installed.	A forgatókönyv-program (cfa4-screenplay) nincs telepítve.
 	The screenplay program failed: {error}	A forgatókönyv-program hibázott: {error}
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Egy HDR képsáv-fájl és a kompozíciója ugyanúgy jelzi a HDR-t (DCI HDR Addendum 1.2.2, 7.2. szakasz)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	A HDR kép betartja a DCI HDR Addendum 1.2.2 képfrekvenciáit, méretét és kódfolyam-méreteit (2., 3. és 5. táblázat)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	A P-HFR képsáv-fájlt (ISDCF 2012) felismeri, és ellenőrzi a frekvenciáit; nem írja

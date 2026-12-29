@@ -7351,3 +7351,6 @@
 	HDR Vivid Analysis	Analisi HDR Vivid
 	Sidecar file:	File accessorio:
 	Frames to average:	Fotogrammi da mediare:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Un file di traccia immagine HDR e la sua composizione segnalano l'HDR allo stesso modo (DCI HDR Addendum 1.2.2, sezione 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Un'immagine HDR rispetta le frequenze, la dimensione e le dimensioni dei codestream del DCI HDR Addendum 1.2.2 (tabelle 2, 3 e 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Un file di traccia immagine P-HFR (ISDCF 2012) viene riconosciuto e le sue frequenze verificate; non viene scritto

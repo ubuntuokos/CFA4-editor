@@ -7354,3 +7354,6 @@ export.summary	Low	nizka
 	HDR Vivid Analysis	Analiza HDR Vivid
 	Sidecar file:	Spremljevalna datoteka:
 	Frames to average:	Sličice za povprečenje:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Datoteka slikovne sledi HDR in njena kompozicija signalizirata HDR na enak način (DCI HDR Addendum 1.2.2, razdelek 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Slika HDR upošteva hitrosti sličic, velikost in velikosti kodnih tokov iz DCI HDR Addendum 1.2.2 (preglednice 2, 3 in 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Datoteka slikovne sledi P-HFR (ISDCF 2012) se prepozna in njene hitrosti se preverijo; ne zapisuje se
