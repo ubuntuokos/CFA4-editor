@@ -7666,3 +7666,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Spatial Analysis Results	Térbeli elemzés eredményei
 	Apply Spatial Findings	Térbeli eredmények alkalmazása
 	Add Spatial Markers	Térbeli jelölők hozzáadása
+# Story & Screenplay studio of CFA4 AI modules: characters, locations, props (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Characters	Karakterek
+	Props	Kellékek
+	Profile saved	Adatlap elmentve
+	Clothing	Ruházat
+	Scenes: {list}	Jelenetek: {list}
+	Discard the unsaved changes of the profile?	Elveti az adatlap nem mentett módosításait?
