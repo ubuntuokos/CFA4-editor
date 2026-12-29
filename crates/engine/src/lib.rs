@@ -180,6 +180,7 @@ pub mod styles;
 pub mod surface_builtin;
 pub mod surface_edit;
 pub mod surface_feedback;
+pub mod surface_osc_lan;
 pub mod surface_out;
 pub mod surface_profile;
 pub mod surface_project;
