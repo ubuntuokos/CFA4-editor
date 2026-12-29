@@ -7246,3 +7246,61 @@ export.summary	Low	低
 	Template manifest	範本清單
 	Texture Compression…	紋理壓縮…
 	Valid: {files} files checked	有效：已檢查 {files} 個檔案
+	H.266/VVC software encoding (VVenC)	H.266/VVC 軟體編碼 (VVenC)
+	Import notes	匯入說明
+	Export notes	匯出說明
+	Caption files	字幕檔案
+	No camera parallax: using the Subspace Warp	沒有攝影機視差：使用 Subspace Warp
+	No camera pose found: using the Subspace Warp	找不到攝影機姿態：使用 Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	顯示最近一次算繪的 3D 攝影機效果。
+	Do not change	不變更
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	目標憑證…
+	Choose the KDM files	選擇 KDM 檔案
+	KDM files (*.xml);;All files (*)	KDM 檔案 (*.xml);;所有檔案 (*)
+	Choose the target device certificate	選擇目標裝置憑證
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	憑證 (*.pem *.crt *.cer *.der);;所有檔案 (*)
+	No KDM selected	未選擇 KDM
+	KDM files: {n}	KDM 檔案：{n}
+	Target certificate: {name}	目標憑證：{name}
+	KDM checks	KDM 檢查
+	All KDMs	所有 KDM
+	Choose Instrument…	樂器…
+	Built-in synthesizer	內建合成器
+	Preset number	預設編號
+	Render Audio…	算繪音訊…
+	Export PDF…	匯出 PDF…
+	Instrument files	樂器檔案
+	PDF saved: {path}	PDF 已儲存：{path}
+	Could not write the PDF file.	無法寫入 PDF 檔案。
+	Explainers	解說
+	Explainer – Process	解說 – 流程
+	Explainer – Comparison	解說 – 比較
+	Explainer – Timeline	解說 – 時間軸
+	Explainer – Big Number	解說 – 大數字
+	Explainer – List	解說 – 清單
+	Explainer – Architecture	解說 – 架構
+	Three to six steps joined by arrows.	以箭頭連接的三到六個步驟。
+	Two sides with a heading and three points each.	兩側各有一個標題和三個重點。
+	Up to five dated events down a line.	沿線排列的最多五個附日期事件。
+	A large figure with a heading and an explanation.	附標題與說明的大數字。
+	Up to five points that can appear one by one.	最多五個可逐一出現的重點。
+	Four boxes joined by connectors that follow them.	四個方框，以跟隨它們的連接線相連。
+	Step {n}	步驟 {n}
+	Show Step {n}	顯示步驟 {n}
+	Event {n}	事件 {n}
+	Show Event {n}	顯示事件 {n}
+	Point {n}	重點 {n}
+	Show Point {n}	顯示重點 {n}
+	Box {n}	方框 {n}
+	Show Box {n}	顯示方框 {n}
+	Left Heading	左側標題
+	Right Heading	右側標題
+	Left Point {n}	左側重點 {n}
+	Right Point {n}	右側重點 {n}
+	Number Color	數字顏色
+	Caption	說明文字
+	Import layered image	匯入分層影像
+	{name} has several layers. How should it be imported?	{name} 有多個圖層。要如何匯入？
+	As layers	作為圖層

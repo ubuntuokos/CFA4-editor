@@ -7249,3 +7249,61 @@ export.summary	Low	χαμηλή
 	Template manifest	Μανιφέστο προτύπου
 	Texture Compression…	Συμπίεση υφών…
 	Valid: {files} files checked	Έγκυρο: ελέγχθηκαν {files} αρχεία
+	H.266/VVC software encoding (VVenC)	Κωδικοποίηση H.266/VVC με λογισμικό (VVenC)
+	Import notes	Σημειώσεις εισαγωγής
+	Export notes	Σημειώσεις εξαγωγής
+	Caption files	Αρχεία υποτίτλων
+	No camera parallax: using the Subspace Warp	Καμία παράλλαξη κάμερας: χρησιμοποιείται το Subspace Warp
+	No camera pose found: using the Subspace Warp	Δεν βρέθηκε θέση κάμερας: χρησιμοποιείται το Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Εμφανίζει το τελευταίο εφέ κάμερας 3D που αποδόθηκε.
+	Do not change	Χωρίς αλλαγή
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Πιστοποιητικό στόχου…
+	Choose the KDM files	Επιλέξτε τα αρχεία KDM
+	KDM files (*.xml);;All files (*)	Αρχεία KDM (*.xml);;Όλα τα αρχεία (*)
+	Choose the target device certificate	Επιλέξτε το πιστοποιητικό της συσκευής-στόχου
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Πιστοποιητικά (*.pem *.crt *.cer *.der);;Όλα τα αρχεία (*)
+	No KDM selected	Δεν επιλέχθηκε KDM
+	KDM files: {n}	Αρχεία KDM: {n}
+	Target certificate: {name}	Πιστοποιητικό στόχου: {name}
+	KDM checks	Έλεγχοι KDM
+	All KDMs	Όλα τα KDM
+	Choose Instrument…	Όργανο…
+	Built-in synthesizer	Ενσωματωμένος συνθεσάιζερ
+	Preset number	Αριθμός προρύθμισης
+	Render Audio…	Απόδοση ήχου…
+	Export PDF…	Εξαγωγή PDF…
+	Instrument files	Αρχεία οργάνων
+	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
+	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.
+	Explainers	Επεξηγηματικά
+	Explainer – Process	Επεξήγηση – διαδικασία
+	Explainer – Comparison	Επεξήγηση – σύγκριση
+	Explainer – Timeline	Επεξήγηση – χρονολόγιο
+	Explainer – Big Number	Επεξήγηση – μεγάλος αριθμός
+	Explainer – List	Επεξήγηση – λίστα
+	Explainer – Architecture	Επεξήγηση – αρχιτεκτονική
+	Three to six steps joined by arrows.	Τρία έως έξι βήματα που ενώνονται με βέλη.
+	Two sides with a heading and three points each.	Δύο πλευρές με επικεφαλίδα και τρία σημεία η καθεμία.
+	Up to five dated events down a line.	Έως πέντε χρονολογημένα γεγονότα πάνω σε μια γραμμή.
+	A large figure with a heading and an explanation.	Ένας μεγάλος αριθμός με επικεφαλίδα και εξήγηση.
+	Up to five points that can appear one by one.	Έως πέντε σημεία που μπορούν να εμφανίζονται ένα ένα.
+	Four boxes joined by connectors that follow them.	Τέσσερα πλαίσια με συνδέσμους που τα ακολουθούν.
+	Step {n}	Βήμα {n}
+	Show Step {n}	Εμφάνιση βήματος {n}
+	Event {n}	Γεγονός {n}
+	Show Event {n}	Εμφάνιση γεγονότος {n}
+	Point {n}	Σημείο {n}
+	Show Point {n}	Εμφάνιση σημείου {n}
+	Box {n}	Πλαίσιο {n}
+	Show Box {n}	Εμφάνιση πλαισίου {n}
+	Left Heading	Αριστερή επικεφαλίδα
+	Right Heading	Δεξιά επικεφαλίδα
+	Left Point {n}	Αριστερό σημείο {n}
+	Right Point {n}	Δεξί σημείο {n}
+	Number Color	Χρώμα αριθμού
+	Caption	Λεζάντα
+	Import layered image	Εισαγωγή εικόνας με επίπεδα
+	{name} has several layers. How should it be imported?	Το {name} έχει πολλά επίπεδα. Πώς να εισαχθεί;
+	As layers	Ως επίπεδα

@@ -1,0 +1,18 @@
+[package]
+name = "cfa4-render-slices"
+description = "CFA4 sliced render, worker side and process side (KDN-14, slice S2b of CFA4-KDENLIVE-EXECUTION-PLAN-001): a render slice runs in a separate worker process that starts with the render-contracts version handshake and then takes slice jobs as JSON lines"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-render-contracts = { path = "../render-contracts" }
+cfa4-tasks = { path = "../tasks" }
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }

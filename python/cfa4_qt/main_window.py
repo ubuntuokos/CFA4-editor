@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, crash, dock_commands, locations, studio_host, theme
+from . import __version__, crash, dock_commands, layered_import, locations, studio_host, theme
 from .gesture_hud import GestureLayer
 from .caption_conflict import GUARDED as CAPTION_GUARDED
 from .caption_conflict import resolve as resolve_caption_conflict
@@ -387,6 +387,10 @@ def result_status(command: str, result: Any) -> str | None:
         return text
     if command == "export.batchShots":
         return fmt("{n} exports queued (the Export window shows the queue)", n=count("queued"))
+    if command == "captions.import" and count("warnings"):
+        return f"{tr('Import notes')}: {count('warnings')}"
+    if command == "captions.export" and count("losses"):
+        return f"{tr('Export notes')}: {count('losses')}"
     return None
 
 
@@ -2714,6 +2718,9 @@ class MainWindow(QMainWindow):
             # the engine's playhead is still where Program playback started: stopping sends the
             # shown frame first, so the edit lands where the timeline shows the playhead
             self.monitor.stop()
+        # a PSD / OpenRaster file with several layers: merged or as layers is asked first
+        if command == "file.import" and layered_import.ask(self, params or {}, lambda q: self.execute(command, q)):
+            return
         # F3.4 (AC-16): a caption change names the revision this window last showed
         sent = self.text_panel.revisions.guard(command, params or {})
         self.engine.execute(
@@ -3328,6 +3335,10 @@ class MainWindow(QMainWindow):
         if params is not None:
             if params.get("__cancel__"):
                 return
+            if cmd.id == "file.import":
+                # the layered question and the Import Report live there
+                self.execute(cmd.id, params)
+                return
             self.engine.execute(
                 cmd.id,
                 params,
@@ -3356,6 +3367,8 @@ class MainWindow(QMainWindow):
 
     def _command_result(self, command: str, result: Any) -> None:
         """A menu command finished: refresh, and say what it did when nothing on screen shows it."""
+        if command in ("captions.import", "captions.export"):
+            self.text_panel.captions.set_report(command, result)
         text = result_status(command, result)
         if text:
             self.events.log(text)

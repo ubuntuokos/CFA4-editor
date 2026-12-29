@@ -44,6 +44,7 @@ ROLES = {
 PURPOSES = {
     "libx264": N_("H.264 software encoding (x264)"),
     "libx265": N_("HEVC software encoding (x265)"),
+    "libvvenc": N_("H.266/VVC software encoding (VVenC)"),
 }
 NAMES = {"builtin": N_("CFA4 engine")}
 

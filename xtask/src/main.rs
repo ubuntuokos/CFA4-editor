@@ -220,6 +220,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("redline", 2),
     ("render", 3),
     ("render-contracts", 3),
+    ("render-slices", 3),
     ("gpu", 3),
     ("golden", 3),
     ("cinema-acceptance", 3),
@@ -259,6 +260,7 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 
 /// Allowed same-layer edges (from, to).
 const SAME_LAYER: &[(&str, &str)] = &[
+    ("render-slices", "render-contracts"),
     ("texture-ktx", "route"),
     ("hrtf", "audio-dsp"),
     ("recipe", "approval"),
@@ -308,6 +310,8 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("automation", "store"),
     // the control surface MIDI reader takes its hot-plug from the shared System Announce crate (CONTROL-SURFACE-001 F1b-A, plan D-2)
     ("surface", "alsa-announce"),
+    ("speech", "ai-runtime"), // R3.2: the Whisper encoder on the GPU runs through the AI runtime
+    ("tts", "ai-runtime"),    // R3.3: the Kokoro decoder on the GPU runs through the AI runtime
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).

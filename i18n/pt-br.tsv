@@ -7257,3 +7257,61 @@
 	Template manifest	Manifesto de modelo
 	Texture Compression…	Compressão de texturas…
 	Valid: {files} files checked	Válido: {files} arquivos verificados
+	H.266/VVC software encoding (VVenC)	Codificação H.266/VVC por software (VVenC)
+	Import notes	Observações da importação
+	Export notes	Observações da exportação
+	Caption files	Arquivos de legendas
+	No camera parallax: using the Subspace Warp	Sem paralaxe de câmera: o Subspace Warp é usado
+	No camera pose found: using the Subspace Warp	Pose da câmera não encontrada: o Subspace Warp é usado
+	Shows the 3-D Camera effect that was rendered last.	Mostra o último efeito de Câmera 3D renderizado.
+	Do not change	Não alterar
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certificado de destino…
+	Choose the KDM files	Escolha os arquivos KDM
+	KDM files (*.xml);;All files (*)	Arquivos KDM (*.xml);;Todos os arquivos (*)
+	Choose the target device certificate	Escolha o certificado do dispositivo de destino
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificados (*.pem *.crt *.cer *.der);;Todos os arquivos (*)
+	No KDM selected	Nenhum KDM selecionado
+	KDM files: {n}	Arquivos KDM: {n}
+	Target certificate: {name}	Certificado de destino: {name}
+	KDM checks	Verificações de KDM
+	All KDMs	Todos os KDM
+	Choose Instrument…	Instrumento…
+	Built-in synthesizer	Sintetizador integrado
+	Preset number	Número da predefinição
+	Render Audio…	Renderizar áudio…
+	Export PDF…	Exportar PDF…
+	Instrument files	Arquivos de instrumento
+	PDF saved: {path}	PDF salvo: {path}
+	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
+	Explainers	Explicativos
+	Explainer – Process	Explicativo – processo
+	Explainer – Comparison	Explicativo – comparação
+	Explainer – Timeline	Explicativo – linha do tempo
+	Explainer – Big Number	Explicativo – número grande
+	Explainer – List	Explicativo – lista
+	Explainer – Architecture	Explicativo – arquitetura
+	Three to six steps joined by arrows.	De três a seis etapas ligadas por setas.
+	Two sides with a heading and three points each.	Dois lados, cada um com um título e três pontos.
+	Up to five dated events down a line.	Até cinco eventos datados ao longo de uma linha.
+	A large figure with a heading and an explanation.	Um número grande com título e explicação.
+	Up to five points that can appear one by one.	Até cinco pontos que podem aparecer um a um.
+	Four boxes joined by connectors that follow them.	Quatro caixas ligadas por conectores que as acompanham.
+	Step {n}	Etapa {n}
+	Show Step {n}	Mostrar etapa {n}
+	Event {n}	Evento {n}
+	Show Event {n}	Mostrar evento {n}
+	Point {n}	Ponto {n}
+	Show Point {n}	Mostrar ponto {n}
+	Box {n}	Caixa {n}
+	Show Box {n}	Mostrar caixa {n}
+	Left Heading	Título esquerdo
+	Right Heading	Título direito
+	Left Point {n}	Ponto esquerdo {n}
+	Right Point {n}	Ponto direito {n}
+	Number Color	Cor do número
+	Caption	Legenda
+	Import layered image	Importar imagem com camadas
+	{name} has several layers. How should it be imported?	{name} tem várias camadas. Como importar?
+	As layers	Como camadas

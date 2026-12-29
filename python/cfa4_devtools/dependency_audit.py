@@ -140,6 +140,30 @@ def verify_vendored_files(root: Path) -> list[str]:
         }
         for untracked in sorted(actual_paths - expected_paths):
             errors.append(f"{package}: unmanifested source file {untracked}")
+        sha256 = ledger.get("sha256")
+        if package == "cfa4-spatial-model" and not isinstance(sha256, dict):
+            errors.append(f"{package}: SHA-256 provenance list missing")
+        elif sha256 is not None:
+            if not isinstance(sha256, dict):
+                errors.append(f"{package}: invalid SHA-256 provenance list")
+            elif set(sha256) != expected_paths:
+                errors.append(f"{package}: SHA-256 list does not match the source file list")
+            else:
+                for path, expected in sha256.items():
+                    if not isinstance(expected, str) or len(expected) != 64 or not all(c in "0123456789abcdef" for c in expected):
+                        errors.append(f"{package}: invalid SHA-256 for {path}")
+                        continue
+                    candidate = (directory / path).resolve()
+                    if not candidate.is_relative_to(directory.resolve()):
+                        errors.append(f"{package}: unsafe provenance path {path}")
+                        continue
+                    try:
+                        actual = hashlib.sha256(candidate.read_bytes()).hexdigest()
+                    except OSError as exc:
+                        errors.append(f"{package}: missing source {path}: {exc}")
+                        continue
+                    if actual != expected:
+                        errors.append(f"{package}: changed vendor source {path}: SHA-256 differs")
         for path, expected in files.items():
             if not isinstance(path, str) or not isinstance(expected, str):
                 errors.append(f"{package}: invalid provenance path/hash entry")

@@ -7247,3 +7247,61 @@ export.summary	Low	thấp
 	Template manifest	Manifest mẫu
 	Texture Compression…	Nén kết cấu…
 	Valid: {files} files checked	Hợp lệ: đã kiểm tra {files} tệp
+	H.266/VVC software encoding (VVenC)	Mã hóa phần mềm H.266/VVC (VVenC)
+	Import notes	Ghi chú nhập
+	Export notes	Ghi chú xuất
+	Caption files	Tệp phụ đề
+	No camera parallax: using the Subspace Warp	Không có thị sai của camera: dùng Subspace Warp
+	No camera pose found: using the Subspace Warp	Không tìm thấy tư thế camera: dùng Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Hiển thị hiệu ứng Camera 3D được kết xuất gần nhất.
+	Do not change	Không thay đổi
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Chứng chỉ đích…
+	Choose the KDM files	Chọn các tệp KDM
+	KDM files (*.xml);;All files (*)	Tệp KDM (*.xml);;Tất cả tệp (*)
+	Choose the target device certificate	Chọn chứng chỉ thiết bị đích
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Chứng chỉ (*.pem *.crt *.cer *.der);;Tất cả tệp (*)
+	No KDM selected	Chưa chọn KDM
+	KDM files: {n}	Tệp KDM: {n}
+	Target certificate: {name}	Chứng chỉ đích: {name}
+	KDM checks	Kiểm tra KDM
+	All KDMs	Tất cả KDM
+	Choose Instrument…	Nhạc cụ…
+	Built-in synthesizer	Bộ tổng hợp tích hợp
+	Preset number	Số preset
+	Render Audio…	Kết xuất âm thanh…
+	Export PDF…	Xuất PDF…
+	Instrument files	Tệp nhạc cụ
+	PDF saved: {path}	Đã lưu PDF: {path}
+	Could not write the PDF file.	Không thể ghi tệp PDF.
+	Explainers	Giải thích
+	Explainer – Process	Giải thích – quy trình
+	Explainer – Comparison	Giải thích – so sánh
+	Explainer – Timeline	Giải thích – dòng thời gian
+	Explainer – Big Number	Giải thích – con số lớn
+	Explainer – List	Giải thích – danh sách
+	Explainer – Architecture	Giải thích – kiến trúc
+	Three to six steps joined by arrows.	Ba đến sáu bước nối bằng mũi tên.
+	Two sides with a heading and three points each.	Hai bên, mỗi bên có tiêu đề và ba ý.
+	Up to five dated events down a line.	Tối đa năm sự kiện có ngày tháng dọc một đường kẻ.
+	A large figure with a heading and an explanation.	Một con số lớn kèm tiêu đề và lời giải thích.
+	Up to five points that can appear one by one.	Tối đa năm ý có thể xuất hiện lần lượt.
+	Four boxes joined by connectors that follow them.	Bốn hộp nối bằng đường nối di chuyển theo chúng.
+	Step {n}	Bước {n}
+	Show Step {n}	Hiện bước {n}
+	Event {n}	Sự kiện {n}
+	Show Event {n}	Hiện sự kiện {n}
+	Point {n}	Ý {n}
+	Show Point {n}	Hiện ý {n}
+	Box {n}	Hộp {n}
+	Show Box {n}	Hiện hộp {n}
+	Left Heading	Tiêu đề trái
+	Right Heading	Tiêu đề phải
+	Left Point {n}	Ý bên trái {n}
+	Right Point {n}	Ý bên phải {n}
+	Number Color	Màu con số
+	Caption	Chú thích
+	Import layered image	Nhập ảnh nhiều lớp
+	{name} has several layers. How should it be imported?	{name} có nhiều lớp. Nhập như thế nào?
+	As layers	Thành các lớp

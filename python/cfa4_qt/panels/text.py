@@ -457,11 +457,18 @@ class CaptionsTab(QWidget):
         self.note = QLabel(self.body)
         self.note.setObjectName("text.captions.note")
         self.note.setEnabled(False)
+        # what the last import or export could not keep (AC-02): visible until the next one
+        self.report = QLabel(self.body)
+        self.report.setObjectName("text.captions.report")
+        self.report.setWordWrap(True)
+        self.report.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.report.setVisible(False)
         v = QVBoxLayout(self.body)
         v.setContentsMargins(0, 0, 0, 0)
         v.addLayout(bar)
         v.addWidget(self.table, 1)
         v.addWidget(self.note)
+        v.addWidget(self.report)
         v.addLayout(style)
         v.addLayout(place)
         self.stack = QStackedWidget(self)
@@ -470,6 +477,23 @@ class CaptionsTab(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.addWidget(self.stack)
+
+    def set_report(self, command: str, result: Any) -> None:
+        """Show the warnings of an import or the losses of an export (the engine's own lines, in
+        English: they carry the stable detail), or clear the last report when there are none."""
+        key = "warnings" if command == "captions.import" else "losses"
+        items = [str(x) for x in (result.get(key) if isinstance(result, dict) else None) or [] if isinstance(x, str)]
+        if not items:
+            self.report.clear()
+            self.report.setVisible(False)
+            return
+        head = tr("Import notes") if command == "captions.import" else tr("Export notes")
+        shown = items[:20]
+        lines = [f"{head} ({len(items)}):", *(f"• {x}" for x in shown)]
+        if len(items) > len(shown):
+            lines.append(f"… +{len(items) - len(shown)}")
+        self.report.setText("\n".join(lines))
+        self.report.setVisible(True)
 
     def tracks(self) -> list[dict[str, Any]]:
         return [t for t in self.data.get("tracks") or [] if isinstance(t, dict)]

@@ -7241,3 +7241,61 @@
 	Template manifest	템플릿 매니페스트
 	Texture Compression…	텍스처 압축…
 	Valid: {files} files checked	유효함: 파일 {files}개 확인함
+	H.266/VVC software encoding (VVenC)	H.266/VVC 소프트웨어 인코딩(VVenC)
+	Import notes	가져오기 참고 사항
+	Export notes	내보내기 참고 사항
+	Caption files	자막 파일
+	No camera parallax: using the Subspace Warp	카메라 시차가 없습니다: Subspace Warp를 사용합니다
+	No camera pose found: using the Subspace Warp	카메라 자세를 찾지 못했습니다: Subspace Warp를 사용합니다
+	Shows the 3-D Camera effect that was rendered last.	마지막으로 렌더링된 3D 카메라 효과를 표시합니다.
+	Do not change	변경 안 함
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	대상 인증서…
+	Choose the KDM files	KDM 파일 선택
+	KDM files (*.xml);;All files (*)	KDM 파일 (*.xml);;모든 파일 (*)
+	Choose the target device certificate	대상 장치 인증서 선택
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	인증서 (*.pem *.crt *.cer *.der);;모든 파일 (*)
+	No KDM selected	선택한 KDM 없음
+	KDM files: {n}	KDM 파일: {n}
+	Target certificate: {name}	대상 인증서: {name}
+	KDM checks	KDM 검사
+	All KDMs	모든 KDM
+	Choose Instrument…	악기…
+	Built-in synthesizer	내장 신시사이저
+	Preset number	프리셋 번호
+	Render Audio…	오디오 렌더링…
+	Export PDF…	PDF 내보내기…
+	Instrument files	악기 파일
+	PDF saved: {path}	PDF 저장됨: {path}
+	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
+	Explainers	설명 영상
+	Explainer – Process	설명 – 과정
+	Explainer – Comparison	설명 – 비교
+	Explainer – Timeline	설명 – 타임라인
+	Explainer – Big Number	설명 – 큰 숫자
+	Explainer – List	설명 – 목록
+	Explainer – Architecture	설명 – 아키텍처
+	Three to six steps joined by arrows.	화살표로 연결한 3~6단계.
+	Two sides with a heading and three points each.	제목과 항목 세 개가 있는 두 쪽.
+	Up to five dated events down a line.	선을 따라 배치한 날짜별 사건(최대 5개).
+	A large figure with a heading and an explanation.	제목과 설명이 있는 큰 숫자.
+	Up to five points that can appear one by one.	하나씩 나타낼 수 있는 항목(최대 5개).
+	Four boxes joined by connectors that follow them.	따라 움직이는 연결선으로 이은 상자 네 개.
+	Step {n}	{n}단계
+	Show Step {n}	{n}단계 표시
+	Event {n}	사건 {n}
+	Show Event {n}	사건 {n} 표시
+	Point {n}	항목 {n}
+	Show Point {n}	항목 {n} 표시
+	Box {n}	상자 {n}
+	Show Box {n}	상자 {n} 표시
+	Left Heading	왼쪽 제목
+	Right Heading	오른쪽 제목
+	Left Point {n}	왼쪽 항목 {n}
+	Right Point {n}	오른쪽 항목 {n}
+	Number Color	숫자 색상
+	Caption	캡션
+	Import layered image	레이어 이미지 가져오기
+	{name} has several layers. How should it be imported?	{name}에 레이어가 여러 개 있습니다. 어떻게 가져올까요?
+	As layers	레이어로

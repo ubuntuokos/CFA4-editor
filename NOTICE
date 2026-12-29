@@ -87,6 +87,13 @@ it include its COPYING, BUILDINFO (source URL and SHA-256) and SHA256SUMS in sha
 C declarations in crates/obs/src/libobs/ffi.rs are transcribed from its headers. CFA4 is not made,
 sponsored or endorsed by the OBS Project and uses none of its trademarks or logos.
 
+H.266/VVC decoding (the separate cfa4-restricted-extras package only, never the base package) uses VVdeC,
+Copyright (c) Fraunhofer-Gesellschaft zur Foerderung der angewandten Forschung e.V. (Fraunhofer HHI) and
+the VVdeC contributors, licensed under the BSD-3-Clause-Clear licence, unmodified, in its own process
+(helper cfa4-vvc-decode). The VVenC encoder (same licence) will follow through FFmpeg `libvvenc`. That
+licence grants no patent rights, and H.266/VVC is covered by patents (docs/licensing.md section 7,
+docs/patent-review.md). CFA4 is not made, sponsored or endorsed by Fraunhofer HHI.
+
 DCP mastering (Interop, 3D, subtitles, encrypted DCPs and KDMs) runs the command-line tools of
 DCP-o-matic (https://dcpomatic.com): Copyright (C) Carl Hetherington and the DCP-o-matic
 contributors, licensed under the GNU General Public License, version 2 or later. CFA4 builds the

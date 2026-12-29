@@ -92,3 +92,52 @@ def test_the_panel_shows_a_score_and_edits_it_with_the_mouse() -> None:
     assert not panel.new_button.isEnabled()
     panel.close()
     app.processEvents()
+
+
+def test_rendering_imports_the_file_only_when_it_worked() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    from cfa4_qt.panels.score import ScorePanel
+
+    app = QApplication.instance() or QApplication([])
+
+    class _Renderer(_Engine):
+        fail = False
+        asked: dict[str, Any] = {}
+
+        def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+            if command != "score.render":
+                return super().execute(command, params, on_reply, on_error)
+            self.asked = params
+            if self.fail:
+                on_error("no preset 0:5")
+            else:
+                on_reply({}, None)
+
+    engine = _Renderer()
+    panel = ScorePanel(engine)  # type: ignore[arg-type]
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.set_sequence(SEQUENCE)
+    panel.render_to("/tmp/a.wav")
+    assert engine.asked == {"path": "/tmp/a.wav"} and sent == [("file.import", {"paths": ["/tmp/a.wav"]})]
+    engine.fail, panel.instrument = True, "/tmp/x.sf2"
+    panel.render_to("/tmp/b.wav")
+    assert engine.asked == {"path": "/tmp/b.wav", "instrument": "/tmp/x.sf2", "program": 0}
+    assert len(sent) == 1 and panel.status.text() == "no preset 0:5"
+    app.processEvents()
+
+
+def test_the_score_is_written_as_a_pdf(tmp_path: Any) -> None:
+    from PySide6.QtWidgets import QApplication
+
+    from cfa4_qt.panels.score_pdf import write_pdf
+
+    QApplication.instance() or QApplication([])
+    many = [{**NOTE, "start": i * QUARTER} for i in range(400)]
+    path = tmp_path / "score.pdf"
+    assert write_pdf(str(path), {**SCORE, "tracks": [{"name": "Strings", "notes": many}]})
+    data = path.read_bytes()
+    assert data.startswith(b"%PDF") and data.count(b"/Type /Page\n") > 1
+    assert not write_pdf(str(tmp_path / "missing" / "score.pdf"), SCORE)
+    assert [p.name for p in tmp_path.iterdir()] == ["score.pdf"]

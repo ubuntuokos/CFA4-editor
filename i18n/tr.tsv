@@ -7248,3 +7248,61 @@ export.summary	Low	düşük
 	Template manifest	Şablon manifesti
 	Texture Compression…	Doku sıkıştırma…
 	Valid: {files} files checked	Geçerli: {files} dosya denetlendi
+	H.266/VVC software encoding (VVenC)	H.266/VVC yazılımsal kodlama (VVenC)
+	Import notes	İçe aktarma notları
+	Export notes	Dışa aktarma notları
+	Caption files	Altyazı dosyaları
+	No camera parallax: using the Subspace Warp	Kamera paralaksı yok: Subspace Warp kullanılıyor
+	No camera pose found: using the Subspace Warp	Kamera pozu bulunamadı: Subspace Warp kullanılıyor
+	Shows the 3-D Camera effect that was rendered last.	En son oluşturulan 3D Kamera efektini gösterir.
+	Do not change	Değiştirme
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Hedef sertifika…
+	Choose the KDM files	KDM dosyalarını seçin
+	KDM files (*.xml);;All files (*)	KDM dosyaları (*.xml);;Tüm dosyalar (*)
+	Choose the target device certificate	Hedef cihaz sertifikasını seçin
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikalar (*.pem *.crt *.cer *.der);;Tüm dosyalar (*)
+	No KDM selected	KDM seçilmedi
+	KDM files: {n}	KDM dosyaları: {n}
+	Target certificate: {name}	Hedef sertifika: {name}
+	KDM checks	KDM denetimleri
+	All KDMs	Tüm KDM'ler
+	Choose Instrument…	Çalgı…
+	Built-in synthesizer	Yerleşik sentezleyici
+	Preset number	Ön ayar numarası
+	Render Audio…	Sesi işle…
+	Export PDF…	PDF dışa aktar…
+	Instrument files	Çalgı dosyaları
+	PDF saved: {path}	PDF kaydedildi: {path}
+	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Explainers	Anlatımlar
+	Explainer – Process	Anlatım – süreç
+	Explainer – Comparison	Anlatım – karşılaştırma
+	Explainer – Timeline	Anlatım – zaman çizelgesi
+	Explainer – Big Number	Anlatım – büyük sayı
+	Explainer – List	Anlatım – liste
+	Explainer – Architecture	Anlatım – mimari
+	Three to six steps joined by arrows.	Oklarla bağlanan üç ila altı adım.
+	Two sides with a heading and three points each.	Her biri bir başlık ve üç madde içeren iki taraf.
+	Up to five dated events down a line.	Bir çizgi boyunca tarihli en fazla beş olay.
+	A large figure with a heading and an explanation.	Başlık ve açıklamayla büyük bir sayı.
+	Up to five points that can appear one by one.	Tek tek belirebilen en fazla beş madde.
+	Four boxes joined by connectors that follow them.	Onları izleyen bağlayıcılarla birleştirilen dört kutu.
+	Step {n}	Adım {n}
+	Show Step {n}	{n}. adımı göster
+	Event {n}	Olay {n}
+	Show Event {n}	{n}. olayı göster
+	Point {n}	Madde {n}
+	Show Point {n}	{n}. maddeyi göster
+	Box {n}	Kutu {n}
+	Show Box {n}	{n}. kutuyu göster
+	Left Heading	Sol başlık
+	Right Heading	Sağ başlık
+	Left Point {n}	Sol madde {n}
+	Right Point {n}	Sağ madde {n}
+	Number Color	Sayı rengi
+	Caption	Resim yazısı
+	Import layered image	Katmanlı görüntüyü içe aktar
+	{name} has several layers. How should it be imported?	{name} birkaç katman içeriyor. Nasıl içe aktarılsın?
+	As layers	Katman olarak

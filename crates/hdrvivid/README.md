@@ -101,3 +101,14 @@ points:
   not available to this work): the caller passes the `scene_change` flag;
 * curve parameter generation (A.2, A.3, GY/T 358 B.5-B.6) is not part of the statistical mode and
   stays out (R1.14c).
+
+## Analysis command (H4)
+
+`clip.hdrVividAnalyze` (engine) runs the statistics over a video clip and writes a sidecar JSON file
+(`cfa4-hdrvivid-analysis`, version 1): per frame the raw and the temporally filtered statistics and the
+`itu_t_t35_payload()` hex of the statistical-mode metadata. Open points, all documented here on purpose:
+
+- The pixels are taken as BT.2020 primaries, no gamut conversion; other gamuts give approximate figures.
+- Linear 1.0 is mapped to 203 cd/m2 (the working-space reference white), then PQ-coded.
+- The scene changes come from the Scene Edit Detection shot detector (005.1 does not specify one).
+- The run is synchronous (no background job yet); the export does not read the file (separate plan).

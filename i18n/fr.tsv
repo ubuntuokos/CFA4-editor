@@ -7252,3 +7252,61 @@
 	Template manifest	Manifeste modèle
 	Texture Compression…	Compression de textures…
 	Valid: {files} files checked	Valide : {files} fichiers vérifiés
+	H.266/VVC software encoding (VVenC)	Encodage logiciel H.266/VVC (VVenC)
+	Import notes	Remarques d’importation
+	Export notes	Remarques d’exportation
+	Caption files	Fichiers de sous-titres
+	No camera parallax: using the Subspace Warp	Pas de parallaxe de caméra : Subspace Warp utilisé
+	No camera pose found: using the Subspace Warp	Pose de caméra introuvable : Subspace Warp utilisé
+	Shows the 3-D Camera effect that was rendered last.	Indique le dernier effet Caméra 3D rendu.
+	Do not change	Ne pas modifier
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certificat cible…
+	Choose the KDM files	Choisir les fichiers KDM
+	KDM files (*.xml);;All files (*)	Fichiers KDM (*.xml);;Tous les fichiers (*)
+	Choose the target device certificate	Choisir le certificat de l'appareil cible
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificats (*.pem *.crt *.cer *.der);;Tous les fichiers (*)
+	No KDM selected	Aucun KDM sélectionné
+	KDM files: {n}	Fichiers KDM : {n}
+	Target certificate: {name}	Certificat cible : {name}
+	KDM checks	Contrôles KDM
+	All KDMs	Tous les KDM
+	Choose Instrument…	Instrument virtuel…
+	Built-in synthesizer	Synthétiseur intégré
+	Preset number	Numéro de préréglage
+	Render Audio…	Générer l’audio…
+	Export PDF…	Exporter en PDF…
+	Instrument files	Fichiers d’instrument
+	PDF saved: {path}	PDF enregistré : {path}
+	Could not write the PDF file.	Impossible d’écrire le fichier PDF.
+	Explainers	Explications
+	Explainer – Process	Explication – processus
+	Explainer – Comparison	Explication – comparaison
+	Explainer – Timeline	Explication – chronologie
+	Explainer – Big Number	Explication – grand chiffre
+	Explainer – List	Explication – liste
+	Explainer – Architecture	Explication – architecture
+	Three to six steps joined by arrows.	De trois à six étapes reliées par des flèches.
+	Two sides with a heading and three points each.	Deux côtés avec chacun un titre et trois points.
+	Up to five dated events down a line.	Jusqu’à cinq événements datés le long d’une ligne.
+	A large figure with a heading and an explanation.	Un grand chiffre avec un titre et une explication.
+	Up to five points that can appear one by one.	Jusqu’à cinq points qui peuvent apparaître un par un.
+	Four boxes joined by connectors that follow them.	Quatre cadres reliés par des connecteurs qui les suivent.
+	Step {n}	Étape {n}
+	Show Step {n}	Afficher l’étape {n}
+	Event {n}	Événement {n}
+	Show Event {n}	Afficher l’événement {n}
+	Point {n}	Point n° {n}
+	Show Point {n}	Afficher le point {n}
+	Box {n}	Cadre {n}
+	Show Box {n}	Afficher le cadre {n}
+	Left Heading	Titre de gauche
+	Right Heading	Titre de droite
+	Left Point {n}	Point de gauche {n}
+	Right Point {n}	Point de droite {n}
+	Number Color	Couleur du chiffre
+	Caption	Légende
+	Import layered image	Importer une image à calques
+	{name} has several layers. How should it be imported?	{name} contient plusieurs calques. Comment l’importer ?
+	As layers	En calques

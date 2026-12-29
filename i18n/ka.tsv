@@ -7250,3 +7250,61 @@ export.summary	Low	დაბალი
 	Template manifest	შაბლონის მანიფესტი
 	Texture Compression…	ტექსტურების შეკუმშვა…
 	Valid: {files} files checked	სწორია: შემოწმდა {files} ფაილი
+	H.266/VVC software encoding (VVenC)	H.266/VVC პროგრამული კოდირება (VVenC)
+	Import notes	იმპორტის შენიშვნები
+	Export notes	ექსპორტის შენიშვნები
+	Caption files	სუბტიტრების ფაილები
+	No camera parallax: using the Subspace Warp	კამერის პარალაქსი არ არის: გამოიყენება Subspace Warp
+	No camera pose found: using the Subspace Warp	კამერის პოზა ვერ მოიძებნა: გამოიყენება Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	აჩვენებს ბოლოს დარენდერებულ 3D კამერის ეფექტს.
+	Do not change	არ შეიცვალოს
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	სამიზნე სერტიფიკატი…
+	Choose the KDM files	აირჩიეთ KDM ფაილები
+	KDM files (*.xml);;All files (*)	KDM ფაილები (*.xml);;ყველა ფაილი (*)
+	Choose the target device certificate	აირჩიეთ სამიზნე მოწყობილობის სერტიფიკატი
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	სერტიფიკატები (*.pem *.crt *.cer *.der);;ყველა ფაილი (*)
+	No KDM selected	KDM არ არის არჩეული
+	KDM files: {n}	KDM ფაილები: {n}
+	Target certificate: {name}	სამიზნე სერტიფიკატი: {name}
+	KDM checks	KDM-ის შემოწმებები
+	All KDMs	ყველა KDM
+	Choose Instrument…	ინსტრუმენტი…
+	Built-in synthesizer	ჩაშენებული სინთეზატორი
+	Preset number	პრესეტის ნომერი
+	Render Audio…	აუდიოს რენდერი…
+	Export PDF…	PDF-ის ექსპორტი…
+	Instrument files	ინსტრუმენტის ფაილები
+	PDF saved: {path}	PDF შენახულია: {path}
+	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.
+	Explainers	ამხსნელი
+	Explainer – Process	ახსნა – პროცესი
+	Explainer – Comparison	ახსნა – შედარება
+	Explainer – Timeline	ახსნა – ქრონოლოგია
+	Explainer – Big Number	ახსნა – დიდი რიცხვი
+	Explainer – List	ახსნა – სია
+	Explainer – Architecture	ახსნა – არქიტექტურა
+	Three to six steps joined by arrows.	სამიდან ექვსამდე ნაბიჯი, ისრებით შეერთებული.
+	Two sides with a heading and three points each.	ორი მხარე, თითოეულზე სათაური და სამი პუნქტი.
+	Up to five dated events down a line.	ხუთამდე დათარიღებული მოვლენა ხაზის გასწვრივ.
+	A large figure with a heading and an explanation.	დიდი რიცხვი სათაურითა და განმარტებით.
+	Up to five points that can appear one by one.	ხუთამდე პუნქტი, რომლებიც სათითაოდ შეიძლება გამოჩნდეს.
+	Four boxes joined by connectors that follow them.	ოთხი ყუთი, შეერთებული მათთან ერთად მოძრავი ხაზებით.
+	Step {n}	ნაბიჯი {n}
+	Show Step {n}	ნაბიჯი {n} ჩვენება
+	Event {n}	მოვლენა {n}
+	Show Event {n}	მოვლენა {n} ჩვენება
+	Point {n}	პუნქტი {n}
+	Show Point {n}	პუნქტი {n} ჩვენება
+	Box {n}	ყუთი {n}
+	Show Box {n}	ყუთი {n} ჩვენება
+	Left Heading	მარცხენა სათაური
+	Right Heading	მარჯვენა სათაური
+	Left Point {n}	მარცხენა პუნქტი {n}
+	Right Point {n}	მარჯვენა პუნქტი {n}
+	Number Color	რიცხვის ფერი
+	Caption	წარწერა
+	Import layered image	შრეებიანი სურათის იმპორტი
+	{name} has several layers. How should it be imported?	{name} რამდენიმე შრეს შეიცავს. როგორ შემოვიტანოთ?
+	As layers	შრეებად

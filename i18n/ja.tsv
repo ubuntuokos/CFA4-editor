@@ -7256,3 +7256,61 @@
 	Template manifest	テンプレートマニフェスト
 	Texture Compression…	テクスチャ圧縮…
 	Valid: {files} files checked	有効: {files} 個のファイルを確認しました
+	H.266/VVC software encoding (VVenC)	H.266/VVC ソフトウェアエンコード (VVenC)
+	Import notes	インポートの注意点
+	Export notes	エクスポートの注意点
+	Caption files	字幕ファイル
+	No camera parallax: using the Subspace Warp	カメラの視差がありません: Subspace Warpを使用します
+	No camera pose found: using the Subspace Warp	カメラの姿勢が見つかりません: Subspace Warpを使用します
+	Shows the 3-D Camera effect that was rendered last.	最後にレンダリングされた3Dカメラエフェクトの状態を示します。
+	Do not change	変更しない
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	ターゲット証明書…
+	Choose the KDM files	KDM ファイルを選択
+	KDM files (*.xml);;All files (*)	KDM ファイル (*.xml);;すべてのファイル (*)
+	Choose the target device certificate	ターゲット機器の証明書を選択
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	証明書 (*.pem *.crt *.cer *.der);;すべてのファイル (*)
+	No KDM selected	KDM が選択されていません
+	KDM files: {n}	KDM ファイル: {n}
+	Target certificate: {name}	ターゲット証明書: {name}
+	KDM checks	KDM チェック
+	All KDMs	すべての KDM
+	Choose Instrument…	音源を選択…
+	Built-in synthesizer	内蔵シンセサイザー
+	Preset number	プリセット番号
+	Render Audio…	オーディオを書き出し…
+	Export PDF…	PDF を書き出し…
+	Instrument files	音源ファイル
+	PDF saved: {path}	PDF を保存しました: {path}
+	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
+	Explainers	解説
+	Explainer – Process	解説 – プロセス
+	Explainer – Comparison	解説 – 比較
+	Explainer – Timeline	解説 – タイムライン
+	Explainer – Big Number	解説 – 大きな数字
+	Explainer – List	解説 – リスト
+	Explainer – Architecture	解説 – アーキテクチャ
+	Three to six steps joined by arrows.	矢印でつないだ3～6個のステップ。
+	Two sides with a heading and three points each.	見出しと3項目ずつの2つの面。
+	Up to five dated events down a line.	線に沿った日付付きの出来事（最大5件）。
+	A large figure with a heading and an explanation.	見出しと説明を添えた大きな数字。
+	Up to five points that can appear one by one.	1つずつ表示できる項目（最大5個）。
+	Four boxes joined by connectors that follow them.	追従するコネクタでつないだ4つのボックス。
+	Step {n}	ステップ {n}
+	Show Step {n}	ステップ {n} を表示
+	Event {n}	出来事 {n}
+	Show Event {n}	出来事 {n} を表示
+	Point {n}	項目 {n}
+	Show Point {n}	項目 {n} を表示
+	Box {n}	ボックス {n}
+	Show Box {n}	ボックス {n} を表示
+	Left Heading	左の見出し
+	Right Heading	右の見出し
+	Left Point {n}	左の項目 {n}
+	Right Point {n}	右の項目 {n}
+	Number Color	数字の色
+	Caption	キャプション
+	Import layered image	レイヤー画像の読み込み
+	{name} has several layers. How should it be imported?	{name} には複数のレイヤーがあります。どのように読み込みますか？
+	As layers	レイヤーとして

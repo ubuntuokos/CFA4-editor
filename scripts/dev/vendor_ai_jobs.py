@@ -3,7 +3,7 @@
 """Vendors the `cfa4-ai-jobs` crate, its `cfa4-ai-runtime-api` dependency and the spatial data
 contract `cfa4-spatial-model` from `CFA4-AI_modules` into `vendor/cfa4-ai/`, byte-for-byte from the
 pinned upstream commit of each crate, with the provenance ledger `python/cfa4_devtools/dependency_audit.py` verifies (F1-02: no Cargo Git
-sources).
+sources). The spatial contract ledger also carries the SHA-256 of every copied file.
 
     python3 scripts/dev/vendor_ai_jobs.py /path/to/CFA4-AI_modules
 
@@ -30,10 +30,14 @@ DEST = ROOT / "vendor" / "cfa4-ai"
 
 URL = "https://github.com/ubuntuokos/CFA4-AI_modules"
 AI_JOBS_REV = "e9484245725a759fb1ba5c6e889e05d599e3230d"
-# CFA4-AI_modules #631 (SMI-1)
-SPATIAL_REV = "bb053605adea84eed527d12ac33f96bb056160f9"
+# CFA4-AI_modules #631 (SMI-1) merge commit
+SPATIAL_REV = "49b167b2e2827cad619d144187153e35f5a2d038"
 # CFA4-AI_modules #652 (SMI-3)
 SPATIAL_OPS_REV = "85b22bb01ee4c3a84aff1a634bfad5aa875e2541"
+
+# Crates whose ledger also carries a SHA-256 per copied source file. The older snapshots keep the
+# Git blob SHA-1 ledger until they are re-pinned.
+SHA256_CRATES = {"cfa4-spatial-model"}
 
 # The pinned commit of each crate; a crate moves to a newer commit without touching the others.
 REVS = {
@@ -153,6 +157,7 @@ def vendor(name: str, checkout: Path) -> None:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     files: dict[str, str] = {}
+    sha256: dict[str, str] = {}
     listing = git(checkout, "ls-tree", "-r", "--name-only", rev).decode().splitlines()
     for path in listing:
         if not path.startswith(crate_dir + "/"):
@@ -161,10 +166,13 @@ def vendor(name: str, checkout: Path) -> None:
         if top not in entries:
             continue
         data = git(checkout, "show", f"{rev}:{path}")
-        target = out / path[len(crate_dir) + 1:]
+        rel = path[len(crate_dir) + 1:]
+        target = out / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-        files[path[len(crate_dir) + 1:]] = blob(data)
+        files[rel] = blob(data)
+        if name in SHA256_CRATES:
+            sha256[rel] = hashlib.sha256(data).hexdigest()
     original_bytes = git(checkout, "show", f"{rev}:{crate_dir}/Cargo.toml")
     (out / "Cargo.toml").write_text(manifest(name, tomllib.loads(original_bytes.decode()), workspace), encoding="utf-8")
     ledger = {
@@ -176,7 +184,12 @@ def vendor(name: str, checkout: Path) -> None:
                 f"{local} as local paths, no test targets). {use}",
         "files": dict(sorted(files.items())),
     }
+    if name in SHA256_CRATES:
+        ledger["sha256"] = dict(sorted(sha256.items()))
     (out / "SOURCE_MANIFEST.json").write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
+    for rel, expected in sha256.items():
+        if hashlib.sha256((out / rel).read_bytes()).hexdigest() != expected:
+            raise SystemExit(f"{name}: {rel}: written SHA-256 differs")
     print(f"{name}: {len(files)} files from {URL} @ {rev}")
 
 
