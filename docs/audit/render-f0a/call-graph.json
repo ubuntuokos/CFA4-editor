@@ -425,6 +425,10 @@
    "to": "cfa4-testkit"
   },
   {
+   "from": "cfa4-cli",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine",
    "to": "cfa4-testkit"
   },
@@ -5217,6 +5221,13 @@
    "kind": "struct",
    "module": "dvd_menu.rs",
    "name": "DvdMenu"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "dvd_titles.rs",
+   "name": "Collect"
   },
   {
    "class": "other",
