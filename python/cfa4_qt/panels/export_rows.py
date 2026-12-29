@@ -28,6 +28,7 @@ RATES: tuple[tuple[str, Any], ...] = (
     ("23.976", {"num": 24000, "den": 1001}), ("24", {"num": 24, "den": 1}), ("25", {"num": 25, "den": 1}),
     ("29.97", {"num": 30000, "den": 1001}), ("30", {"num": 30, "den": 1}), ("50", {"num": 50, "den": 1}),
     ("59.94", {"num": 60000, "den": 1001}), ("60", {"num": 60, "den": 1}),
+    ("119.88", {"num": 120000, "den": 1001}), ("120", {"num": 120, "den": 1}),
 )
 FIELD_ORDERS = ((N_("Progressive"), "progressive"), (N_("Upper First"), "upperFirst"), (N_("Lower First"), "lowerFirst"))
 # pixel aspect ratios (egui's PARS): None = square

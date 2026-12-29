@@ -708,6 +708,8 @@ class ExportDialog(QDialog):
         self.preview = PreviewColumn(self)
         self.preview.transport.moved.connect(lambda _t: self.refresh_preview())
         self._preview_busy = False
+        #: the sequence and its marks the Range was last chosen for
+        self._range_for: tuple[Any, Any, Any] | None = None
         self._preview_stale = False
         # H.264 / H.265: MP4 or QuickTime (egui's Multiplexer section)
         self.multiplexer = QComboBox(self)
@@ -1114,6 +1116,21 @@ class ExportDialog(QDialog):
         self.no_sequence.setVisible(none)
         tracks = (sequence or {}).get("captionTracks")
         self.captions.set_has_track(isinstance(tracks, list) and bool(tracks))
+        self._follow_marks(sequence)
+
+    def _follow_marks(self, sequence: dict[str, Any] | None) -> None:
+        """A sequence with In/Out marks exports that range unless another is chosen. Only when the
+        sequence or its marks change, so a Range picked by hand stays (upstream #2749)."""
+        if sequence is None:
+            return
+        now = (sequence.get("id"), sequence.get("in"), sequence.get("out"))
+        if now == self._range_for:
+            return
+        self._range_for = now
+        marked = sequence.get("in") is not None or sequence.get("out") is not None
+        index = self.range.findData("inOut" if marked else "entire")
+        if index >= 0:
+            self.range.setCurrentIndex(index)
 
     def refresh_preview(self) -> None:
         """The preview's frame: the sequence at the playhead (egui's export preview)."""

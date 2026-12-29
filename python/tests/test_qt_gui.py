@@ -17244,3 +17244,36 @@ def test_double_click_on_a_ruler_marker_edits_it(app, tmp_path: Path, monkeypatc
         assert opened == [marker["id"]]
     finally:
         engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_export_range_follows_the_in_out_marks(app, tmp_path: Path):
+    """A sequence with In/Out marks starts on Sequence In/Out; a Range picked by hand stays until
+    the marks change."""
+    from cfa4_qt.main_window import MainWindow
+    from cfa4_qt.panels.export import ExportDialog
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None)
+        dialog = ExportDialog.__new__(ExportDialog)  # only the rule under test
+        QtWidgets.QDialog.__init__(dialog)
+        dialog.range = QtWidgets.QComboBox(dialog)
+        for key in ("entire", "inOut"):
+            dialog.range.addItem(key, key)
+        dialog._range_for = None
+        dialog._follow_marks({"id": 1, "in": None, "out": None})
+        assert dialog.range.currentData() == "entire"
+        dialog._follow_marks({"id": 1, "in": 0, "out": 10})
+        assert dialog.range.currentData() == "inOut"
+        dialog.range.setCurrentIndex(0)
+        dialog._follow_marks({"id": 1, "in": 0, "out": 10})
+        assert dialog.range.currentData() == "entire"
+        dialog._follow_marks({"id": 1, "in": 5, "out": 10})
+        assert dialog.range.currentData() == "inOut"
+    finally:
+        engine.stop()
