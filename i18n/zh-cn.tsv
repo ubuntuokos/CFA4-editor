@@ -7048,8 +7048,6 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080（MP4，适用于 Apple 设备），VBR 1 遍，目标 10 Mbps，AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC)，沿用序列的帧尺寸和帧率，恒定质量 (CRF 18)，AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1，沿用序列的帧尺寸和帧率，恒定质量 (CRF 24)，AAC 320 kbps
-	Post-Export Command	导出后命令
-	Set Post-Export Command	设置导出后命令
 	ST 2046-1 Safe Areas	ST 2046-1 安全区域
 	Safe Area Preset:	安全区域预设：
 	3-D Camera	3D 摄像机
