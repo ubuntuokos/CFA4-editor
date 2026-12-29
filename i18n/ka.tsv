@@ -7308,3 +7308,5 @@ export.summary	Low	დაბალი
 	Import layered image	შრეებიანი სურათის იმპორტი
 	{name} has several layers. How should it be imported?	{name} რამდენიმე შრეს შეიცავს. როგორ შემოვიტანოთ?
 	As layers	შრეებად
+	DVD titles	DVD-ს სათაურები
+	Tick the sequences to write as further titles of the DVD	მონიშნეთ მიმდევრობები, რომლებიც DVD-ზე დამატებით სათაურებად ჩაიწერება

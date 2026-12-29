@@ -7307,3 +7307,5 @@ export.summary	Low	madal
 	Import layered image	Kihilise pildi importimine
 	{name} has several layers. How should it be imported?	Failis {name} on mitu kihti. Kuidas see importida?
 	As layers	Kihtidena
+	DVD titles	DVD pealkirjad
+	Tick the sequences to write as further titles of the DVD	Märkige jadad, mis kirjutatakse DVD täiendavate pealkirjadena

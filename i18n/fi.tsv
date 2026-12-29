@@ -7307,3 +7307,5 @@ export.summary	Low	matala
 	Import layered image	Tuo tasollinen kuva
 	{name} has several layers. How should it be imported?	Tiedostossa {name} on useita tasoja. Miten se tuodaan?
 	As layers	Tasoina
+	DVD titles	DVD-nimikkeet
+	Tick the sequences to write as further titles of the DVD	Valitse sekvenssit, jotka kirjoitetaan DVD:n lisänimikkeiksi

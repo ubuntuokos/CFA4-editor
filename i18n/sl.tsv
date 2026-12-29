@@ -7308,3 +7308,5 @@ export.summary	Low	nizka
 	Import layered image	Uvoz slike s plastmi
 	{name} has several layers. How should it be imported?	{name} ima več plasti. Kako naj se uvozi?
 	As layers	Kot plasti
+	DVD titles	Naslovi DVD
+	Tick the sequences to write as further titles of the DVD	Označite sekvence, ki se zapišejo kot dodatni naslovi DVD-ja

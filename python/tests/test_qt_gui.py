@@ -3211,12 +3211,22 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.dvd_subtitle_language.setText("HU")
         assert dlg.dvd_subtitle_language.isEnabled() and dlg.params()["dvdSubtitles"] is True
         assert dlg.params()["dvdSubtitleLanguage"] == "hu"
+        # DVD titles (CFA4-DVD-MENU-001 chapter 8, D3a): the project's other sequences by name, only for a DVD-Video folder
+        assert not dlg.dvd_titles.isEnabled() and "dvdTitles" not in dlg.params()  # no other sequence yet
+        dlg.sequence = {"id": 7, "name": "Main"}
+        dlg.set_project_sequences([(7, "Main"), (8, "Extra"), (9, "Trailer")])
+        assert dlg.dvd_titles.isEnabled()
+        assert [dlg.dvd_titles.item(i).text() for i in range(dlg.dvd_titles.count())] == ["Extra", "Trailer"]
+        assert "dvdTitles" not in dlg.params()
+        dlg.dvd_titles.item(1).setCheckState(QtCore.Qt.CheckState.Checked)
+        assert dlg.params()["dvdTitles"] == [9]
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
         assert dlg.params()["mpeg2Container"] == "bdmv"
         # Blu-ray subtitles (CFA4-BLURAY-001 B3): only for a BDMV folder, off until ticked
         assert not dlg.dvd_subtitles.isEnabled() and dlg.bd_subtitles.isEnabled() and not dlg.bd_subtitle_language.isEnabled()
+        assert not dlg.dvd_titles.isEnabled() and "dvdTitles" not in dlg.params()
         assert dlg.params()["bdSubtitles"] is False and "bdSubtitleLanguage" not in dlg.params()
         dlg.bd_subtitles.setChecked(True)
         dlg.bd_subtitle_language.setText("HUN")

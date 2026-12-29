@@ -7572,3 +7572,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Import layered image	Réteges kép importálása
 	{name} has several layers. How should it be imported?	A(z) {name} több réteget tartalmaz. Hogyan importáljuk?
 	As layers	Rétegekként
+	DVD titles	DVD-címek
+	Tick the sequences to write as further titles of the DVD	Jelölje be azokat a szekvenciákat, amelyek további címként kerülnek a DVD-re

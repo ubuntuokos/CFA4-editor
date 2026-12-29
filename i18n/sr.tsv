@@ -7305,3 +7305,5 @@ export.summary	Low	низак
 	Import layered image	Увоз слике са слојевима
 	{name} has several layers. How should it be imported?	{name} има више слојева. Како је увести?
 	As layers	Као слојеве
+	DVD titles	DVD наслови
+	Tick the sequences to write as further titles of the DVD	Означите секвенце које ће се уписати као додатни наслови DVD-а

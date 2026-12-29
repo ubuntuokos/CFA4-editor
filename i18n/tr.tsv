@@ -7306,3 +7306,5 @@ export.summary	Low	düşük
 	Import layered image	Katmanlı görüntüyü içe aktar
 	{name} has several layers. How should it be imported?	{name} birkaç katman içeriyor. Nasıl içe aktarılsın?
 	As layers	Katman olarak
+	DVD titles	DVD başlıkları
+	Tick the sequences to write as further titles of the DVD	DVD'ye ek başlık olarak yazılacak dizileri işaretleyin
