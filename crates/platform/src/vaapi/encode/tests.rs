@@ -377,3 +377,44 @@ fn the_coded_buffer_is_bounded() {
     assert!(coded_buffer_size(1920, 1088) > 1920 * 1088 * 3 / 2);
     assert_eq!(coded_buffer_size(u32::MAX, u32::MAX), MAX_CODED_BYTES);
 }
+
+#[test]
+fn the_export_factory_hands_the_encoder_to_the_export_and_a_failing_open_falls_back() {
+    use cfa4_export::{BitrateMode, ExportSettings, Format, HardwareEncoding};
+    use cfa4_time::FrameRate;
+
+    let settings =
+        ExportSettings { hardware_encoding: HardwareEncoding::Auto, bitrate_mode: BitrateMode::Cbr, keyframe_distance: Some(2), ..Default::default() };
+    let seen = Arc::new(Mutex::new(Vec::new()));
+    let opened = Arc::new(Mutex::new(None));
+    let (s2, o2) = (seen.clone(), opened.clone());
+    let made = super::super::export::factory_with(
+        Format::H264,
+        32,
+        16,
+        FrameRate::FPS_24,
+        &settings,
+        || Ok(()),
+        move |c| {
+            *o2.lock().unwrap() = Some(c.clone());
+            let fake = Fake { seen: s2, answer: Arc::new(Mutex::new(Answer::Normal)) };
+            Ok(Box::new(H264Encoder::new(fake, c.clone())?) as Box<dyn VideoEncoder>)
+        },
+    );
+    let mut enc = made.expect("the factory takes the export").expect("the encoder opens");
+    let c = opened.lock().unwrap().clone().unwrap();
+    assert!(c.cbr && c.keyint == 2 && c.fps == (24, 1));
+    assert_eq!(enc.timescale(), 24);
+    let rgba = vec![60u8; 32 * 16 * 4];
+    let mut keys = Vec::new();
+    for i in 0..4 {
+        for p in enc.encode(&frame(32, 16, &rgba, i)).unwrap() {
+            keys.push(p.key);
+        }
+    }
+    assert!(enc.flush().unwrap().is_empty());
+    assert_eq!(keys, [true, false, true, false]);
+    assert_eq!(seen.lock().unwrap().len(), 4);
+    // the sample entry carries the parameter sets of the stream, ready for the MP4 writer
+    assert!(matches!(enc.sample_entry().codec, cfa4_isobmff::CodecConfig::Avc(_)));
+}

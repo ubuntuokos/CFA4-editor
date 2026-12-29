@@ -96,7 +96,15 @@ pub const CATALOG: &[Entry] = &[
     entry(F::CodecDecode, "gstreamer", Done, &[C], None, "crates/gstreamer", "the system's GStreamer: files neither the engine nor FFmpeg opens (ADR 0002)"),
     entry(F::CodecDecode, "gstreamer-vulkan-video", Planned, &[G], None, "crates/gstreamer", "Vulkan Video decode queues through GStreamer (ADR 0002)"),
     entry(F::CodecEncode, "nvenc", Done, &[G], NVIDIA, "crates/platform/src/nvenc", "H.264 and HEVC; proprietary driver only"),
-    entry(F::CodecEncode, "vaapi", Planned, &[G], None, "crates/platform/src/vaapi", "H.264 / HEVC on AMD and Intel (docs/gaps.md G5)"),
+    entry(
+        F::CodecEncode,
+        "vaapi",
+        Maturity::Implemented,
+        &[G],
+        None,
+        "crates/platform/src/vaapi",
+        "H.264 on AMD and Intel, experimental (HEVC follows; docs/gaps.md G5)",
+    ),
     entry(F::CodecEncode, "software", Done, &[C], None, "crates/h264enc, crates/prores, crates/dnx, crates/apv", "built-in encoders"),
     entry(F::CodecEncode, "ffmpeg", Planned, &[G, C], None, "ADR 0005", "FFmpeg 9 supplementary backend"),
     entry(
@@ -228,7 +236,7 @@ mod tests {
         let all = coverage();
         let get = |f: Family| all.iter().find(|c| c.family == f).unwrap();
         let neutral: Vec<Family> = all.iter().filter(|c| c.vendor_neutral).map(|c| c.family).collect();
-        assert_eq!(neutral, vec![Family::Display, Family::CodecDecode]);
+        assert_eq!(neutral, vec![Family::Display, Family::CodecDecode, Family::CodecEncode]);
 
         let display = get(Family::Display);
         assert_eq!((display.open.clone(), display.locked.clone()), (vec!["wgpu"], vec![]));
@@ -238,10 +246,10 @@ mod tests {
         // FFmpeg and GStreamer decode on the CPU: not accelerators, so not in `open`
         assert_eq!(decode.planned_open, vec!["gstreamer-vulkan-video"]);
 
-        // hardware encoding is NVIDIA-only today: AMD and Intel encode on the CPU
+        // hardware encoding is NVIDIA's NVENC plus VA-API H.264 (experimental, R2.4); HEVC on VA-API follows
         let encode = get(Family::CodecEncode);
-        assert_eq!((encode.open.clone(), encode.locked.clone()), (vec![], vec!["nvenc"]));
-        assert_eq!(encode.planned_open, vec!["vaapi", "ffmpeg", "gstreamer-va"]);
+        assert_eq!((encode.open.clone(), encode.locked.clone()), (vec!["vaapi"], vec!["nvenc"]));
+        assert_eq!(encode.planned_open, vec!["ffmpeg", "gstreamer-va"]);
 
         // local AI runs on the CPU (candle) everywhere
         let ai = get(Family::Ai);
@@ -260,6 +268,7 @@ mod tests {
         let v = serde_json::to_value(coverage()).unwrap();
         assert_eq!(v[1]["family"], "codec_decode");
         assert_eq!(v[1]["locked"], serde_json::json!(["nvdec", "ffmpeg-amf"]));
-        assert_eq!(v[2]["vendor_neutral"], false);
+        assert_eq!(v[2]["vendor_neutral"], true, "VA-API encodes H.264 on any GPU");
+        assert_eq!(v[3]["vendor_neutral"], false);
     }
 }
