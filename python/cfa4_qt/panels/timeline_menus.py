@@ -103,6 +103,40 @@ def track_header_menu(parent: QWidget, host: MenuHost, row: Any) -> QMenu:
     return menu
 
 
+# the menu of a right-clicked ruler (off the markers): the In and Out points and the marker, at
+# the playhead; groups of (label, command), object names ``timeline.rulerMenu.<command>``
+RULER_MENU: tuple[tuple[tuple[str, str], ...], ...] = (
+    (
+        (N_("Mark In"), "markers.markIn"),
+        (N_("Mark Out"), "markers.markOut"),
+        (N_("Mark Clip"), "markers.markClip"),
+        (N_("Mark Selection"), "markers.markSelection"),
+    ),
+    ((N_("Go to In"), "markers.goToIn"), (N_("Go to Out"), "markers.goToOut")),
+    (
+        (N_("Clear In"), "markers.clearIn"),
+        (N_("Clear Out"), "markers.clearOut"),
+        (N_("Clear In and Out"), "markers.clearInOut"),
+    ),
+    ((N_("Add Marker"), "markers.add"),),
+)
+
+
+def ruler_menu(parent: QWidget, host: MenuHost) -> QMenu:
+    """The ruler's menu (upstream #3746)."""
+    menu = QMenu(parent)
+    menu.setObjectName("timeline.rulerMenu")
+    for i, group in enumerate(RULER_MENU):
+        if i:
+            menu.addSeparator()
+        for label, cid in group:
+            a = menu.addAction(tr(label))
+            a.setObjectName(f"timeline.rulerMenu.{cid}")
+            a.setEnabled(host.command_enabled(cid))
+            a.triggered.connect(lambda _c=False, c=cid: host.run_menu_command(c, {}))
+    return menu
+
+
 def swatch(color: str) -> QIcon:
     pm = QPixmap(12, 12)
     pm.fill(QColor(color))

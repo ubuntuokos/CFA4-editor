@@ -2713,6 +2713,8 @@ class TimelineCanvas(QWidget):
                 self.command.emit("playhead.set", {"time": t})
                 self.update()
                 self._popup(timeline_menus.marker_menu(self, host, marker), global_pos)
+            else:  # anywhere else on the ruler, the work area bar included
+                self._popup(timeline_menus.ruler_menu(self, host), global_pos)
             return
         lk = self.lane_key_at(pos)
         if lk is not None:  # a track keyframe: Delete

@@ -17309,3 +17309,29 @@ def test_timeline_track_header_context_menu(app) -> None:  # type: ignore[no-unt
     assert ran[2] == ("sequence.deleteTrack", {"track": 7})
     empty = track_header_menu(parent, Host(), None)  # type: ignore[arg-type]
     assert [a.objectName().rsplit(".", 1)[-1] for a in empty.actions() if not a.isSeparator()] == ["addTracks", "deleteTracks"]
+
+
+def test_timeline_ruler_context_menu(app) -> None:  # type: ignore[no-untyped-def]
+    """The ruler's menu off the markers: In/Out and marker commands, at the playhead."""
+    from PySide6 import QtWidgets
+
+    from cfa4_qt.panels.timeline_menus import ruler_menu
+
+    ran: list[str] = []
+
+    class Host:
+        sequence = None
+
+        def command_enabled(self, cid: str) -> bool:
+            return cid != "markers.clearIn"
+
+        def run_menu_command(self, cid: str, _params: dict[str, object]) -> None:
+            ran.append(cid)
+
+    parent = QtWidgets.QWidget()
+    menu = ruler_menu(parent, Host())  # type: ignore[arg-type]
+    by_name = {a.objectName(): a for a in menu.actions() if not a.isSeparator()}
+    assert len(by_name) == 10
+    assert not by_name["timeline.rulerMenu.markers.clearIn"].isEnabled()
+    by_name["timeline.rulerMenu.markers.markIn"].trigger()
+    assert ran == ["markers.markIn"]
