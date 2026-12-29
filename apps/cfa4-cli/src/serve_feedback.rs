@@ -12,7 +12,7 @@
 use std::collections::{HashMap, HashSet};
 use std::time::{Duration, Instant};
 
-use cfa4_engine::control_surfaces::ControlSurfacePrefs;
+use cfa4_engine::control_surfaces::{ControlSurfacePrefs, DeviceSetting};
 use cfa4_engine::surface_runtime;
 use cfa4_surface::midi_out::{MidiWriter, Msg, WriterStats};
 use cfa4_surface_model::midi_out::{EchoFilter, FeedbackGate, encode};
@@ -27,11 +27,19 @@ const RETRY: Duration = Duration::from_secs(5);
 struct Lane {
     gate: FeedbackGate,
     echo: EchoFilter,
+    /// The settings the lane was built with (the profile's `feedback`): a change rebuilds it.
+    key: (bool, u32, u32),
+}
+
+/// The lane settings of a device: `(enabled, minIntervalMs, echoSuppressMs)`, in the schema's
+/// ranges (a stored value past them is cut, never trusted).
+fn lane_key(d: &DeviceSetting) -> (bool, u32, u32) {
+    (d.feedback_enabled, d.feedback_min_interval_ms.unwrap_or(MIN_INTERVAL_MS).min(1000), d.feedback_echo_suppress_ms.unwrap_or(ECHO_MS).min(500))
 }
 
 impl Lane {
-    fn new() -> Self {
-        Self { gate: FeedbackGate::new(MIN_INTERVAL_MS, true), echo: EchoFilter::new(ECHO_MS) }
+    fn new(key: (bool, u32, u32)) -> Self {
+        Self { gate: FeedbackGate::new(key.1, key.0), echo: EchoFilter::new(key.2), key }
     }
 }
 
@@ -50,7 +58,13 @@ impl Host {
         let mut present = HashSet::new();
         for d in prefs.devices.iter().filter(|d| d.device.starts_with("midi:") && d.enabled && prefs.enabled) {
             let id = DeviceId(d.device.clone());
-            let lane = self.lanes.entry(d.device.clone()).or_insert_with(Lane::new);
+            let key = lane_key(d);
+            let lane = self.lanes.entry(d.device.clone()).or_insert_with(|| Lane::new(key));
+            if lane.key != key {
+                *lane = Lane::new(key);
+                // a rebuilt gate knows nothing: the device is shown everything again
+                self.online_before.remove(&d.device);
+            }
             if !online.contains(&id) {
                 if self.online_before.remove(&d.device) {
                     lane.gate.device_offline();
@@ -182,6 +196,28 @@ mod tests {
         assert!(!host.is_echo("midi:20:0", &[0x90, 94, 0], MonoNs(20)), "a different value is a hand");
         assert!(!host.is_echo("midi:20:0", &[0x90, 94, 127], MonoNs(10 + 200_000_000)), "after the window it is a hand");
         assert!(!host.is_echo("midi:9:9", &[0x90, 94, 127], MonoNs(20)));
+    }
+
+    #[test]
+    fn the_profile_feedback_settings_reach_the_lane() {
+        surface_runtime::with(|rt| *rt = surface_runtime::Runtime::default());
+        let mut host = Host::default();
+        let now = Instant::now();
+        let online = HashSet::from([DeviceId("midi:20:0".into())]);
+        clock(true, now);
+        // feedback.enabled = false: silent
+        let mut off = prefs();
+        off.devices[0].feedback_enabled = false;
+        assert!(host.step(&off, &online, now, MonoNs(1)).is_empty());
+        // a 500 ms echo window (not the 100 ms default) still recognises the repeat
+        let mut wide = prefs();
+        wide.devices[0].feedback_echo_suppress_ms = Some(500);
+        host.step(&wide, &online, now, MonoNs(10));
+        assert!(host.is_echo("midi:20:0", &[0x90, 94, 127], MonoNs(10 + 400_000_000)));
+        // out-of-range stored value is cut to the schema maximum
+        let mut huge = prefs();
+        huge.devices[0].feedback_echo_suppress_ms = Some(u32::MAX);
+        assert_eq!(lane_key(&huge.devices[0]).2, 500);
     }
 
     #[test]

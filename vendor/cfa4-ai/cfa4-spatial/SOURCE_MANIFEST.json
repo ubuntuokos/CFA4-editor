@@ -1,0 +1,18 @@
+{
+  "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
+  "source_commit": "85b22bb01ee4c3a84aff1a634bfad5aa875e2541",
+  "original_crate_manifest_blob_sha1": "29f800368eee81a7219ae41bb844a9506156dd6a",
+  "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, cfa4-spatial-model, cfa4-time, cfa4-geom and cfa4-objtrack as local paths, no test targets). Used only by cfa4-engine for the spatial analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4, SMI-7).",
+  "files": {
+    "README.md": "7ac2bcd0b1de127300a923dc9e0be56d3a25e560",
+    "src/lib.rs": "8c4d08f520b5397133a17a717930e566ac157778",
+    "src/ops/coco.rs": "261a45814b449e95b7b54da838c96c082e370139",
+    "src/ops/metrics.rs": "30a0264a4300412659a5bac236a7b3a781ec9d4a",
+    "src/ops/mod.rs": "ad78f8dc760265137990af5de73d730d77da3c60",
+    "src/ops/select.rs": "f5e3821d97da457c308cb26d2f4eae61b1460753",
+    "src/ops/shape.rs": "71e20b9cd6332fcb3157eff4b0fb77f59e35f505",
+    "src/ops/tile.rs": "8a054e2f34f4d8bd3fc5c0e504e9047848310a40",
+    "src/ops/zone.rs": "d37e9d5a2a77bcea2744532615cc61b32f7543ca",
+    "src/path.rs": "704dc96e6530b9fb496ec065978e970ac315a54b"
+  }
+}

@@ -169,6 +169,9 @@ pub struct Pipeline {
     /// the output frame on its own, and [`Pipeline::frame`] gives the left picture then the right
     /// one in the same buffers.
     pub stereo: crate::dcp_out::DcpStereo,
+    /// The render graph's root hash (CFA4-RENDER-INTEGRATION-PLAN-001 F3-7), only when the render
+    /// graph flag is on ([`Pipeline::with_render_graph`]); `None` with the flag off, the old path.
+    graph_hash: Option<cfa4_render::graph::GraphHash>,
 }
 
 impl Drop for Pipeline {
@@ -273,7 +276,22 @@ impl Pipeline {
             effects,
             overlay,
             stereo,
+            graph_hash: None,
         })
+    }
+
+    /// With `on`, build the sequence's render graph (F3-7, feature flag) and keep its root hash.
+    /// The frames themselves are not changed: the output stays bit-identical with the flag on or
+    /// off. A graph that cannot be built (too large, too deep, a cycle) leaves the hash `None` and
+    /// the export on the old path, it does not fail the export.
+    pub fn with_render_graph(mut self, on: bool) -> Self {
+        self.graph_hash = on.then(|| cfa4_render::graph::RenderGraph::build(&self.project, self.seq).ok().map(|g| g.root_hash())).flatten();
+        self
+    }
+
+    /// The render graph's root hash as hex, when [`Pipeline::with_render_graph`] built one.
+    pub fn render_graph_hash(&self) -> Option<String> {
+        self.graph_hash.as_ref().map(cfa4_render::graph::GraphHash::to_hex)
     }
 
     /// Pictures per output frame: 2 for a stereoscopic DCP (left, right), else 1.

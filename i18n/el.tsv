@@ -7232,3 +7232,20 @@ export.summary	Low	χαμηλή
 	Text to Speech script	Σενάριο εκφώνησης από κείμενο
 	Tidy up	Τακτοποίηση
 	{count} sentences start with “{word}”	{count} προτάσεις αρχίζουν με «{word}»
+	Blocked: not permitted	Αποκλεισμένο: δεν επιτρέπεται
+	Blocked: worker missing	Αποκλεισμένο: λείπει η διεργασία εργασίας
+	Compress	Συμπίεση
+	Compression job {job} started	Η εργασία συμπίεσης {job} ξεκίνησε
+	GPU features, comma separated	Λειτουργίες GPU, χωρισμένες με κόμμα
+	Manifest file	Αρχείο μανιφέστου
+	Missing GPU features: {features}	Λείπουν λειτουργίες GPU: {features}
+	Not valid: {count} problems	Μη έγκυρο: {count} προβλήματα
+	Other	Άλλο
+	Scratch directory	Φάκελος εργασίας
+	Source files, comma separated	Αρχεία πηγής, χωρισμένα με κόμμα
+	Store directory	Φάκελος αποθήκευσης
+	Supported	Υποστηρίζεται
+	Supported with limitations	Υποστηρίζεται με περιορισμούς
+	Template manifest	Μανιφέστο προτύπου
+	Texture Compression…	Συμπίεση υφών…
+	Valid: {files} files checked	Έγκυρο: ελέγχθηκαν {files} αρχεία

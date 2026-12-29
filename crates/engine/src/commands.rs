@@ -59,6 +59,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
+/// `surface.osc.lan.set` (opening the OSC socket to the network) is the human decision of plan CFA4-CONTROL-SURFACE-001 D-5 (approved 2026-12-23).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
     "expr.revoke",
@@ -76,6 +77,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "ai.job.approve",
     "ingest.release",
     "export.postCommand.set",
+    "surface.osc.lan.set",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -4247,6 +4249,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::timecode_sync::commands());
     v.extend(crate::multicam_auto::commands());
     v.extend(crate::control_surfaces::commands());
+    v.extend(crate::surface_osc_lan::commands());
     v.extend(crate::gesture_ui::commands());
     v.extend(crate::ltc_read::commands());
     v.extend(crate::mixer::commands());
@@ -4311,6 +4314,8 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::route_cmd::commands());
     v.extend(crate::camera::commands());
     v.extend(crate::program_overlay::commands());
+    v.extend(crate::spatial_zones::commands());
+    v.extend(crate::spatial_analysis::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::background_fx::commands());
     v.extend(crate::fx_editor::commands());

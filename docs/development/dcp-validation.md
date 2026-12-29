@@ -236,7 +236,7 @@ unchanged. The titles of the rules and of the profile (`KDM Delivery`) are in
 
 ## Linux packages (DCP-18, DCP-30)
 
-The `.deb`, the Flatpak, the AppImage and the tarball all ship `cfa4-cli`, the engine that serves `dcp.validate*`,
+The `.deb` and the tarball both ship `cfa4-cli`, the engine that serves `dcp.validate*`,
 `dcp.repair.*`, `dcp.package.info` and the export checks, so the native validator (`cfa4-dcp-validate`, pure
 Rust) works in every package with no extra step.
 
@@ -248,15 +248,10 @@ rule on non-Rust components (R5.4) allows only outside the editor process and wi
 reason; bundling it would add a second runtime and its licence and security review to every format for a
 tool that is a *reference for comparison*, not part of the product. It stays the optional,
 user-installed `scripts/dev/setup-dcp-inspect.sh` setup, which keeps its own gems in
-`~/.cache/cfa4/dcp-inspect`. The Flatpak sandbox has no Ruby either, so the reference engine is available
-there only through a host-side install that CFA4 is pointed to; without it the validator reports the engine as
+`~/.cache/cfa4/dcp-inspect`. Without it the validator reports the engine as
 unavailable (`DCP.REF.001`, Unchecked) and the native result stands.
 
-Flatpak permissions that matter for DCPs: `--filesystem=home`, `/media`, `/run/media` and `/mnt` (exports and
-imported packages live there; a DCP on an external drive is reachable) and **no** host-wide filesystem access
-(`host`, `host-os`, `host-etc`). The Flatpak also shares the network, for the opt-in sandboxed `cfa4-fetch`
-downloader only (owner decision 2026-12-21); the validator itself never uses the network.
-`packaging/linux/test_dcp_validation.py` checks these rules statically.
+`packaging/linux/test_dcp_validation.py` checks the package rules statically.
 
 ### Content inventory, DCP rows (L-16)
 
@@ -266,11 +261,10 @@ when it exists (R1.10: only these rows).
 
 | Component | Package formats | Installed at | Permission | Test step |
 |---|---|---|---|---|
-| `cfa4-cli` (`dcp.validate*`, `dcp.package.info`, `dcp.repair.*`, `dcp.snapshot`, `dcp.manifest.verify`, `dcp.preflight`, `dcp.keys`) | .deb, Flatpak, AppImage, tar.gz | the existing `cfa4-cli` path (`usr/bin/cfa4-cli`) | none | installed binary validates a synthetic package (`test_dcp_validation.py`, installed mode) |
-| Qt window and its translations | all four | `usr/lib/cfa4/python/cfa4_qt/panels/dcp_validation.py`, `.../cfa4_qt/i18n/*.tsv` | none | installed mode: the window opens offscreen in `hu`, its title is translated |
+| `cfa4-cli` (`dcp.validate*`, `dcp.package.info`, `dcp.repair.*`, `dcp.snapshot`, `dcp.manifest.verify`, `dcp.preflight`, `dcp.keys`) | .deb, tar.gz | the existing `cfa4-cli` path (`usr/bin/cfa4-cli`) | none | installed binary validates a synthetic package (`test_dcp_validation.py`, installed mode) |
+| Qt window and its translations | both | `usr/lib/cfa4/python/cfa4_qt/panels/dcp_validation.py`, `.../cfa4_qt/i18n/*.tsv` | none | installed mode: the window opens offscreen in `hu`, its title is translated |
 | Built-in profiles (`cfa4-dcp-profile/1`) | in the binary | none | none | installed mode: `dcp.validate.profiles` lists them |
 | Report, package, manifest and repair-log formats (`cfa4-dcp-report/1`, `cfa4-dcp-package/1`, `cfa4-dcp-manifest/1`, `cfa4-dcp-repair-log/1`) | in the binary | none | none | installed mode: the report names its schema |
-| Flatpak permissions | Flatpak | manifest `finish-args` | see above | the static test, plus the installed-mode run on a Flatpak tree |
 | dcp_inspect, Ruby, gems, asdcplib | **none (D3)** | none | none | the static negative tests, and the installed-mode scan of the tree, its SBOM and attribution files |
 
 ### Installed-tree test (DCP-30, L-18 DCP rows)

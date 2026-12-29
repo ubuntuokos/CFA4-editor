@@ -185,6 +185,8 @@ mod smart_render;
 pub mod social;
 pub mod source_monitor;
 pub mod spatial;
+pub mod spatial_analysis;
+pub mod spatial_zones;
 pub mod spectrogram;
 pub mod stabilizer_analyze;
 pub mod studio;
@@ -192,6 +194,7 @@ pub mod styles;
 pub mod surface_builtin;
 pub mod surface_edit;
 pub mod surface_feedback;
+pub mod surface_osc_lan;
 pub mod surface_out;
 pub mod surface_profile;
 pub mod surface_project;
@@ -674,6 +677,9 @@ pub struct EditorState {
     /// selecting an effect clears the mask selection.
     #[serde(default)]
     pub selected_effect: Option<EffectSel>,
+    /// Zones and object boxes over the Program monitor's picture (`spatial.overlay.set`).
+    #[serde(default)]
+    pub spatial_overlay: spatial_analysis::SpatialOverlay,
     /// Multi-Camera Audio Follows Video: switching a multi-camera clip's angle switches its linked
     /// audio clips too.
     #[serde(default)]
@@ -823,6 +829,8 @@ pub struct Session {
     pub mask_jobs: Vec<masks::PendingTrack>,
     /// Object tracking jobs whose samples are still being written.
     pub object_jobs: Vec<objects_track::PendingObjectTrack>,
+    /// The last zone analysis (`spatial.*`), memory only.
+    pub spatial: spatial_analysis::SpatialSession,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Segment analyses of a source (`segments.detect*`) and their proposals (the last few).
@@ -984,6 +992,7 @@ impl Session {
             growing: Default::default(),
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
+            spatial: Default::default(),
             scene_jobs: Vec::new(),
             segment_scans: Vec::new(),
             plane_tracks: Vec::new(),
@@ -2232,6 +2241,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod spatial_analysis_tests;
 #[cfg(test)]
 mod spatial_tests;
 #[cfg(test)]

@@ -76,6 +76,12 @@ use crate::imf_out::{ImfMux, ImfSetup};
 use crate::mpeg_out::{MpegAudio, MpegMux};
 use crate::mxf_out::{MxfMux, MxfSetup};
 use crate::pipeline::Pipeline;
+
+/// The render graph feature flag (CFA4-RENDER-INTEGRATION-PLAN-001 F3-7): `CFA4_RENDER_GRAPH=1`.
+/// Off (unset or anything else) is the old path.
+fn render_graph_flag() -> bool {
+    std::env::var_os("CFA4_RENDER_GRAPH").is_some_and(|v| v == "1")
+}
 use crate::settings::{AudioCodec, BitrateMode};
 use crate::webm_out::{WebmMux, WebmSetup};
 use crate::{
@@ -470,7 +476,11 @@ impl Exporter {
                 }
             }
         }
-        let pipe = Arc::new(Pipeline::new(project.clone(), seq, &settings, hdr_out)?.with_deep_sdr(deep_sdr_output(settings.video_format())));
+        let pipe = Arc::new(
+            Pipeline::new(project.clone(), seq, &settings, hdr_out)?
+                .with_deep_sdr(deep_sdr_output(settings.video_format()))
+                .with_render_graph(render_graph_flag()),
+        );
         let (f0, f1) = frame_span(pipe.rate, range);
         let nframes = (f1 - f0) as u64;
         if !settings.part_of_batch {

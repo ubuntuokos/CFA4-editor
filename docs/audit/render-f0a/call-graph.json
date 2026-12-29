@@ -4661,6 +4661,20 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "spatial_analysis.rs",
+   "name": "SpatialOverlay"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "spatial_analysis.rs",
+   "name": "SpatialSession"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "studio.rs",
    "name": "LayerPicture"
@@ -4706,6 +4720,13 @@
    "kind": "enum",
    "module": "surface_feedback.rs",
    "name": "TallyLed"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_osc_lan.rs",
+   "name": "OscLan"
   },
   {
    "class": "other",
@@ -7537,6 +7558,34 @@
   },
   {
    "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "zone.rs",
+   "name": "Zone"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "zone.rs",
+   "name": "ZoneError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "zone.rs",
+   "name": "ZoneId"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "zone.rs",
+   "name": "ZoneShape"
+  },
+  {
+   "class": "other",
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "captions.rs",
@@ -8374,6 +8423,34 @@
    "kind": "enum",
    "module": "offline.rs",
    "name": "OfflineReason"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "open_line.rs",
+   "name": "OpenLines"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "open_line.rs",
+   "name": "OpenStroke"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "open_line.rs",
+   "name": "StrokePoint"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "open_line.rs",
+   "name": "Wobble"
   },
   {
    "class": "other",
@@ -15618,6 +15695,66 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "Affine",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "zone",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "motion_matrix",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "source_par",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "source_size",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/spatial_analysis.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/spatial_zones.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/spatial_zones.rs",
+   "item": "zone",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/spectrogram.rs",
    "item": "spectrogram",
    "to": "cfa4-audio-dsp"
@@ -16420,6 +16557,11 @@
   {
    "from": "cfa4-export/pipeline.rs",
    "item": "Image",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/pipeline.rs",
+   "item": "graph",
    "to": "cfa4-render"
   },
   {
@@ -17906,6 +18048,11 @@
    "from": "cfa4-project/transcript.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/zone.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
   },
   {
    "from": "cfa4-qc/audio.rs",

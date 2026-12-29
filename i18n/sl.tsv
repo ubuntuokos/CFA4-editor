@@ -7233,3 +7233,20 @@ export.summary	Low	nizka
 	Text to Speech script	Scenarij za pretvorbo besedila v govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	Stavki, ki se začnejo z „{word}“: {count}
+	Blocked: not permitted	Blokirano: ni dovoljeno
+	Blocked: worker missing	Blokirano: manjka delovni proces
+	Compress	Stisni
+	Compression job {job} started	Naloga stiskanja {job} je zagnana
+	GPU features, comma separated	Funkcije GPU, ločene z vejicami
+	Manifest file	Datoteka manifesta
+	Missing GPU features: {features}	Manjkajoče funkcije GPU: {features}
+	Not valid: {count} problems	Neveljavno: {count} težav
+	Other	Drugo
+	Scratch directory	Delovna mapa
+	Source files, comma separated	Izvorne datoteke, ločene z vejicami
+	Store directory	Mapa za shranjevanje
+	Supported	Podprto
+	Supported with limitations	Podprto z omejitvami
+	Template manifest	Predloga manifesta
+	Texture Compression…	Stiskanje tekstur…
+	Valid: {files} files checked	Veljavno: preverjenih datotek: {files}

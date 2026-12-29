@@ -11,7 +11,7 @@ original authorship of the inherited code.
 | Property | CFA4 |
 |---|---|
 | Repository | https://github.com/CFA4-video-editor/CinemaFundArchitecture4 |
-| Desktop/Flatpak/AppStream ID | `io.github.ubuntuokos.cfa4` |
+| Desktop/AppStream ID | `io.github.ubuntuokos.cfa4` |
 | Package name | `cfa4` |
 | Installed app binary | `cfa4` (temporarily built from existing Rust `cfa4` target) |
 | Installed command tool | `cfa4-cli` (temporarily built from `cfa4-cli`) |

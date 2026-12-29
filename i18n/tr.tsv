@@ -7231,3 +7231,20 @@ export.summary	Low	düşük
 	Text to Speech script	Metinden konuşmaya metni
 	Tidy up	Derle toparla
 	{count} sentences start with “{word}”	{count} cümle “{word}” ile başlıyor
+	Blocked: not permitted	Engellendi: izin verilmiyor
+	Blocked: worker missing	Engellendi: çalışan işlem eksik
+	Compress	Sıkıştır
+	Compression job {job} started	{job} sıkıştırma işi başlatıldı
+	GPU features, comma separated	GPU özellikleri, virgülle ayrılmış
+	Manifest file	Manifest dosyası
+	Missing GPU features: {features}	Eksik GPU özellikleri: {features}
+	Not valid: {count} problems	Geçersiz: {count} sorun
+	Other	Diğer
+	Scratch directory	Geçici klasör
+	Source files, comma separated	Kaynak dosyalar, virgülle ayrılmış
+	Store directory	Depolama klasörü
+	Supported	Destekleniyor
+	Supported with limitations	Sınırlamalarla destekleniyor
+	Template manifest	Şablon manifesti
+	Texture Compression…	Doku sıkıştırma…
+	Valid: {files} files checked	Geçerli: {files} dosya denetlendi

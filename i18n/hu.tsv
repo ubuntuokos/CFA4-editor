@@ -7497,3 +7497,20 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Text to Speech script	A szövegfelolvasó szövege
 	Tidy up	Rendezés
 	{count} sentences start with “{word}”	{count} mondat kezdődik ezzel: „{word}”
+	Blocked: not permitted	Letiltva: nem engedélyezett
+	Blocked: worker missing	Letiltva: hiányzik a munkafolyamat
+	Compress	Tömörítés
+	Compression job {job} started	A(z) {job}. tömörítési feladat elindult
+	GPU features, comma separated	GPU-képességek, vesszővel elválasztva
+	Manifest file	Manifestfájl
+	Missing GPU features: {features}	Hiányzó GPU-képességek: {features}
+	Not valid: {count} problems	Érvénytelen: {count} hiba
+	Other	Egyéb
+	Scratch directory	Ideiglenes mappa
+	Source files, comma separated	Forrásfájlok, vesszővel elválasztva
+	Store directory	Tárolómappa
+	Supported	Támogatott
+	Supported with limitations	Korlátozásokkal támogatott
+	Template manifest	Sablon-manifest
+	Texture Compression…	Textúratömörítés…
+	Valid: {files} files checked	Érvényes: {files} fájl ellenőrizve

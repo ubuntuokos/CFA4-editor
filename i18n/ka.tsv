@@ -7233,3 +7233,20 @@ export.summary	Low	დაბალი
 	Text to Speech script	ტექსტის გახმოვანების სცენარი
 	Tidy up	მოწესრიგება
 	{count} sentences start with “{word}”	{count} წინადადება იწყება სიტყვით „{word}“
+	Blocked: not permitted	დაბლოკილია: დაუშვებელია
+	Blocked: worker missing	დაბლოკილია: სამუშაო პროცესი აკლია
+	Compress	შეკუმშვა
+	Compression job {job} started	შეკუმშვის დავალება {job} დაიწყო
+	GPU features, comma separated	GPU ფუნქციები, მძიმით გამოყოფილი
+	Manifest file	მანიფესტის ფაილი
+	Missing GPU features: {features}	აკლია GPU ფუნქციები: {features}
+	Not valid: {count} problems	არასწორია: {count} პრობლემა
+	Other	სხვა
+	Scratch directory	დროებითი საქაღალდე
+	Source files, comma separated	წყაროს ფაილები, მძიმით გამოყოფილი
+	Store directory	შენახვის საქაღალდე
+	Supported	მხარდაჭერილია
+	Supported with limitations	მხარდაჭერილია შეზღუდვებით
+	Template manifest	შაბლონის მანიფესტი
+	Texture Compression…	ტექსტურების შეკუმშვა…
+	Valid: {files} files checked	სწორია: შემოწმდა {files} ფაილი

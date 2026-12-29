@@ -7232,3 +7232,20 @@ export.summary	Low	lav
 	Text to Speech script	Manuskript til tekst til tale
 	Tidy up	Ryd op
 	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”
+	Blocked: not permitted	Blokeret: ikke tilladt
+	Blocked: worker missing	Blokeret: arbejdsproces mangler
+	Compress	Komprimér
+	Compression job {job} started	Komprimeringsjob {job} er startet
+	GPU features, comma separated	GPU-funktioner, adskilt med komma
+	Manifest file	Manifestfil
+	Missing GPU features: {features}	Manglende GPU-funktioner: {features}
+	Not valid: {count} problems	Ugyldig: {count} problemer
+	Other	Andet
+	Scratch directory	Midlertidig mappe
+	Source files, comma separated	Kildefiler, adskilt med komma
+	Store directory	Lagermappe
+	Supported	Understøttet
+	Supported with limitations	Understøttet med begrænsninger
+	Template manifest	Skabelonmanifest
+	Texture Compression…	Teksturkomprimering…
+	Valid: {files} files checked	Gyldig: {files} filer kontrolleret

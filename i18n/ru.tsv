@@ -7213,3 +7213,20 @@
 	Text to Speech script	Сценарий озвучивания текста
 	Tidy up	Привести в порядок
 	{count} sentences start with “{word}”	Предложений, начинающихся с «{word}»: {count}
+	Blocked: not permitted	Заблокировано: не разрешено
+	Blocked: worker missing	Заблокировано: отсутствует рабочий процесс
+	Compress	Сжать
+	Compression job {job} started	Задание сжатия {job} запущено
+	GPU features, comma separated	Функции GPU, через запятую
+	Manifest file	Файл манифеста
+	Missing GPU features: {features}	Отсутствующие функции GPU: {features}
+	Not valid: {count} problems	Недопустимо: проблем: {count}
+	Other	Другое
+	Scratch directory	Рабочая папка
+	Source files, comma separated	Исходные файлы, через запятую
+	Store directory	Папка хранилища
+	Supported	Поддерживается
+	Supported with limitations	Поддерживается с ограничениями
+	Template manifest	Манифест шаблона
+	Texture Compression…	Сжатие текстур…
+	Valid: {files} files checked	Допустимо: проверено файлов: {files}

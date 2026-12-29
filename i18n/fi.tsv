@@ -7232,3 +7232,20 @@ export.summary	Low	matala
 	Text to Speech script	Puhesynteesin käsikirjoitus
 	Tidy up	Siisti
 	{count} sentences start with “{word}”	{count} virkettä alkaa sanalla ”{word}”
+	Blocked: not permitted	Estetty: ei sallittu
+	Blocked: worker missing	Estetty: työprosessi puuttuu
+	Compress	Pakkaa
+	Compression job {job} started	Pakkaustyö {job} käynnistyi
+	GPU features, comma separated	GPU-ominaisuudet, pilkulla erotettuina
+	Manifest file	Manifestitiedosto
+	Missing GPU features: {features}	Puuttuvat GPU-ominaisuudet: {features}
+	Not valid: {count} problems	Virheellinen: {count} ongelmaa
+	Other	Muu
+	Scratch directory	Työkansio
+	Source files, comma separated	Lähdetiedostot, pilkulla erotettuina
+	Store directory	Tallennuskansio
+	Supported	Tuettu
+	Supported with limitations	Tuettu rajoituksin
+	Template manifest	Mallimanifesti
+	Texture Compression…	Tekstuurien pakkaus…
+	Valid: {files} files checked	Kelvollinen: {files} tiedostoa tarkistettu

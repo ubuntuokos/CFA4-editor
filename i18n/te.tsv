@@ -7175,3 +7175,20 @@ export.summary	Low	తక్కువ
 	Text to Speech script	టెక్స్ట్ టు స్పీచ్ స్క్రిప్ట్
 	Tidy up	చక్కదిద్దు
 	{count} sentences start with “{word}”	{count} వాక్యాలు “{word}”తో మొదలవుతున్నాయి
+	Blocked: not permitted	బ్లాక్ చేయబడింది: అనుమతి లేదు
+	Blocked: worker missing	బ్లాక్ చేయబడింది: వర్కర్ లేదు
+	Compress	కుదించు
+	Compression job {job} started	కుదింపు పని {job} ప్రారంభమైంది
+	GPU features, comma separated	GPU ఫీచర్లు, కామాతో వేరు చేయబడినవి
+	Manifest file	మానిఫెస్ట్ ఫైల్
+	Missing GPU features: {features}	లేని GPU ఫీచర్లు: {features}
+	Not valid: {count} problems	చెల్లదు: {count} సమస్యలు
+	Other	ఇతర
+	Scratch directory	తాత్కాలిక ఫోల్డర్
+	Source files, comma separated	మూల ఫైళ్లు, కామాతో వేరు చేయబడినవి
+	Store directory	నిల్వ ఫోల్డర్
+	Supported	మద్దతు ఉంది
+	Supported with limitations	పరిమితులతో మద్దతు ఉంది
+	Template manifest	టెంప్లేట్ మానిఫెస్ట్
+	Texture Compression…	టెక్స్చర్ కుదింపు…
+	Valid: {files} files checked	చెల్లుతుంది: {files} ఫైళ్లు తనిఖీ చేయబడ్డాయి

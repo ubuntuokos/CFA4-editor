@@ -58,15 +58,21 @@ impl Signed {
     /// A root (`.root`), an intermediate (`.inter`) and a signer (`CS.signer`, serial
     /// [`SIGNER_SERIAL`]) keeping ST 430-2, or `None` without openssl and xmlsec1.
     pub fn new(name: &str) -> Option<Signed> {
-        Signed::make(name, true)
+        Signed::make(name, true, "CS.signer")
+    }
+
+    /// The ST 430-2 chain with another leaf common name, for example `SM.signer` (a signer that
+    /// is not a content signer).
+    pub fn with_leaf_name(name: &str, leaf_cn: &str) -> Option<Signed> {
+        Signed::make(name, true, leaf_cn)
     }
 
     /// The same chain as plain X.509: no dnQualifier, path lengths or AuthorityKeyIdentifier.
     pub fn non_conforming(name: &str) -> Option<Signed> {
-        Signed::make(name, false)
+        Signed::make(name, false, "CS.signer")
     }
 
-    fn make(name: &str, st430: bool) -> Option<Signed> {
+    fn make(name: &str, st430: bool, leaf_cn: &str) -> Option<Signed> {
         if !tool("openssl", "version") || !tool("xmlsec1", "--version") {
             return None;
         }
@@ -75,7 +81,7 @@ impl Signed {
         let dir = std::env::temp_dir().join(format!("cfa4-xmldsig-{name}-{}-{n}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("ext.cnf"), if st430 { EXT } else { PLAIN_EXT }).unwrap();
-        for (k, cn) in [("root", ".root"), ("inter", ".inter"), ("leaf", "CS.signer")] {
+        for (k, cn) in [("root", ".root"), ("inter", ".inter"), ("leaf", leaf_cn)] {
             run(&dir, "openssl", &["genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048", "-out", &format!("{k}.key")]);
             // the subject, with the public key thumbprint as dnQualifier (ST 430-2 5.3.1, 5.4)
             let mut dn = format!("[req]\ndistinguished_name=dn\nprompt=no\n[dn]\nO=test\nOU=cfa4\nCN={cn}\n");

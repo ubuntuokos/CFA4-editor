@@ -88,6 +88,7 @@ cfa4-tasks = { workspace = true }
 cfa4-approval = { workspace = true }
 cfa4-audit = { workspace = true }
 cfa4-ai-jobs = { workspace = true }
+cfa4-spatial = { workspace = true }
 cfa4-spatial-model = { workspace = true }
 cfa4-mi = { workspace = true }
 cfa4-external = { workspace = true }

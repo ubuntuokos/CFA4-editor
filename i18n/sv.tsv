@@ -7232,3 +7232,20 @@ export.summary	Low	låg
 	Text to Speech script	Manus för text till tal
 	Tidy up	Snygga till
 	{count} sentences start with “{word}”	{count} meningar börjar med ”{word}”
+	Blocked: not permitted	Blockerad: inte tillåten
+	Blocked: worker missing	Blockerad: arbetsprocess saknas
+	Compress	Komprimera
+	Compression job {job} started	Komprimeringsjobb {job} startades
+	GPU features, comma separated	GPU-funktioner, kommaseparerade
+	Manifest file	Manifestfil
+	Missing GPU features: {features}	Saknade GPU-funktioner: {features}
+	Not valid: {count} problems	Ogiltig: {count} problem
+	Other	Annat
+	Scratch directory	Tillfällig mapp
+	Source files, comma separated	Källfiler, kommaseparerade
+	Store directory	Lagringsmapp
+	Supported	Stöds
+	Supported with limitations	Stöds med begränsningar
+	Template manifest	Mallmanifest
+	Texture Compression…	Texturkomprimering…
+	Valid: {files} files checked	Giltig: {files} filer kontrollerade

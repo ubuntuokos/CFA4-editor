@@ -23,4 +23,5 @@ uuid = { version = "1", default-features = false, features = ["std", "v7"] }
 tempfile = "3.27"
 
 [dev-dependencies]
+cfa4-geom = { workspace = true }
 cfa4-time = { workspace = true }

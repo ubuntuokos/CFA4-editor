@@ -7257,3 +7257,20 @@
 	Text to Speech script	Guion de texto a voz
 	Tidy up	Ordenar
 	{count} sentences start with “{word}”	{count} frases empiezan por «{word}»
+	Blocked: not permitted	Bloqueado: no permitido
+	Blocked: worker missing	Bloqueado: falta el proceso de trabajo
+	Compress	Comprimir
+	Compression job {job} started	Se inició el trabajo de compresión {job}
+	GPU features, comma separated	Funciones de GPU, separadas por comas
+	Manifest file	Archivo de manifiesto
+	Missing GPU features: {features}	Funciones de GPU que faltan: {features}
+	Not valid: {count} problems	No válido: {count} problemas
+	Other	Otro
+	Scratch directory	Carpeta temporal
+	Source files, comma separated	Archivos de origen, separados por comas
+	Store directory	Carpeta de almacenamiento
+	Supported	Compatible
+	Supported with limitations	Compatible con limitaciones
+	Template manifest	Manifiesto de plantilla
+	Texture Compression…	Compresión de texturas…
+	Valid: {files} files checked	Válido: {files} archivos comprobados

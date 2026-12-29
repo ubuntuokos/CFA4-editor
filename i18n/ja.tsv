@@ -7239,3 +7239,20 @@
 	Text to Speech script	テキスト読み上げの原稿
 	Tidy up	整える
 	{count} sentences start with “{word}”	{count}個の文が「{word}」で始まっています
+	Blocked: not permitted	ブロック: 許可されていません
+	Blocked: worker missing	ブロック: ワーカーがありません
+	Compress	圧縮
+	Compression job {job} started	圧縮ジョブ {job} を開始しました
+	GPU features, comma separated	GPU機能（カンマ区切り）
+	Manifest file	マニフェストファイル
+	Missing GPU features: {features}	不足しているGPU機能: {features}
+	Not valid: {count} problems	無効: {count} 件の問題
+	Other	その他
+	Scratch directory	作業フォルダー
+	Source files, comma separated	ソースファイル（カンマ区切り）
+	Store directory	保存フォルダー
+	Supported	対応
+	Supported with limitations	制限付きで対応
+	Template manifest	テンプレートマニフェスト
+	Texture Compression…	テクスチャ圧縮…
+	Valid: {files} files checked	有効: {files} 個のファイルを確認しました

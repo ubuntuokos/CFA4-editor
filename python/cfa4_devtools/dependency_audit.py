@@ -27,6 +27,7 @@ VENDORED = {
     "cfa4-ai-runtime-api": "vendor/cfa4-ai/cfa4-ai-runtime-api",
     # CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2: the spatial data contract
     "cfa4-spatial-model": "vendor/cfa4-ai/cfa4-spatial-model",
+    "cfa4-spatial": "vendor/cfa4-ai/cfa4-spatial",
     # the CFA4-sdk worker protocol (MIT OR Apache-2.0), used by crates/ai-workers (AI-MOVE phase 3)
     "cfa4-ai-protocol": "vendor/cfa4-sdk/cfa4-ai-protocol",
 }
@@ -38,6 +39,7 @@ VENDORED_UPSTREAM = {
     "cfa4-ai-jobs": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-ai-runtime-api": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-spatial-model": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-spatial": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-ai-protocol": "https://github.com/ubuntuokos/CFA4-sdk",
 }
 

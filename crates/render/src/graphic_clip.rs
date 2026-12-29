@@ -24,6 +24,7 @@ use rayon::prelude::*;
 
 use crate::graphics::{premul_linear, premul_linear_lerp};
 use crate::image::Image;
+use crate::open_line::OpenLines;
 
 /// f64 affine → the text crate's f32 transform.
 pub fn xform(a: &Affine) -> Xform {
@@ -411,11 +412,34 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
 /// [`raster_layer`] with the picture of a media layer (F10-C19b); a media layer without one draws
 /// nothing.
 pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>) -> Option<LayerRaster> {
+    raster_layer_core(spec, m, cw, ch, pic, None)
+}
+
+/// Rasterise open lines (CFA4-LINEART-001 L2b) as a layer: `lines` replaces the layer's own
+/// content (text, shape or picture), and the rest of `spec` styles it as it styles a shape: the
+/// fill is the colour of the lines, strokes outline them, then the background, shadow, glow,
+/// reveal, opacity and transform apply as for any layer. Without a fill the lines are not drawn.
+pub fn raster_open_lines(spec: &LayerSpec, lines: &OpenLines, m: &Xform, cw: usize, ch: usize) -> Option<LayerRaster> {
+    raster_layer_core(spec, m, cw, ch, None, Some(lines))
+}
+
+/// [`raster_open_lines`] through the small cache of [`raster_layer_cached`].
+pub fn raster_open_lines_cached(spec: &LayerSpec, lines: &OpenLines, m: &Xform, cw: usize, ch: usize) -> Option<Arc<LayerRaster>> {
+    let mut hs = std::collections::hash_map::DefaultHasher::new();
+    format!("{spec:?}").hash(&mut hs);
+    format!("{lines:?}").hash(&mut hs);
+    m.iter().for_each(|v| v.to_bits().hash(&mut hs));
+    (cw, ch).hash(&mut hs);
+    cached(hs.finish(), || raster_open_lines(spec, lines, m, cw, ch))
+}
+
+fn raster_layer_core(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>, open: Option<&OpenLines>) -> Option<LayerRaster> {
     if !spec.enabled || spec.transform.opacity <= 0.0 {
         return None;
     }
     // a media layer: where its picture goes, and the part of it its box shows
     let media = match (&spec.content, pic) {
+        _ if open.is_some() => None,
         (LayerContent::Media(md), Some(pic)) if pic.w > 0 && pic.h > 0 => {
             let r = media_rect(md, pic.w as f32, pic.h as f32);
             let (bw, bh) = (md.size.0 / 2.0, md.size.1 / 2.0);
@@ -431,6 +455,7 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
     let s = xform_scale(m).max(1e-6);
     let ap = &spec.appearance;
     let text = match &spec.content {
+        _ if open.is_some() => None,
         LayerContent::Text(t) => {
             let l = text_layout(t);
             if l.glyphs.is_empty() && l.underlines.is_empty() && ap.background.is_none() {
@@ -460,11 +485,12 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
         (Some(l), Some(f)) => (f.bounds(l.bounds, 0.0), f.bounds(l.bounds, overhang)),
         (Some(l), None) => (l.bounds, l.bounds),
         (None, _) => {
-            let b = layer_local_bounds(spec);
+            let b = open.map_or_else(|| layer_local_bounds(spec), OpenLines::bounds);
             (b, b)
         }
     };
     let shape = match (&spec.content, &media) {
+        _ if open.is_some() => open.map(|o| o.path().transformed(m)),
         (LayerContent::Shape(sh), _) => Some(shape_path(sh).transformed(m)),
         (_, Some((_, _, b, r))) => Some(cfa4_text::Path::round_rect(b[0], b[1], b[2], b[3], *r).transformed(m)),
         _ => None,
@@ -770,21 +796,29 @@ pub fn raster_layer_cached(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) ->
     m.iter().for_each(|v| v.to_bits().hash(&mut hs));
     (cw, ch).hash(&mut hs);
     let key = hs.finish();
+    cached(key, || raster_layer(spec, m, cw, ch))
+}
+
+fn cached(key: u64, draw: impl FnOnce() -> Option<LayerRaster>) -> Option<Arc<LayerRaster>> {
     static CLOCK: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let now = CLOCK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     if let Some(e) = raster_cache().lock().unwrap_or_else(|e| e.into_inner()).get_mut(&key) {
         e.0 = now;
         return e.1.clone();
     }
-    let r = raster_layer(spec, m, cw, ch).map(Arc::new);
+    let r = draw().map(Arc::new);
+    cache_put(key, now, r.clone());
+    r
+}
+
+fn cache_put(key: u64, now: u64, r: Option<Arc<LayerRaster>>) {
     let mut c = raster_cache().lock().unwrap_or_else(|e| e.into_inner());
     if c.len() >= 96
         && let Some(k) = c.iter().min_by_key(|(_, v)| v.0).map(|(k, _)| *k)
     {
         c.remove(&k);
     }
-    c.insert(key, (now, r.clone()));
-    r
+    c.insert(key, (now, r));
 }
 
 /// Over-composite a raster at (`r.x` + `dx`, `r.y` + `dy`) onto `img`.

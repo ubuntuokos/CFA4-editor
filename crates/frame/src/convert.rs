@@ -1,5 +1,5 @@
 //! Pixel-format conversion matrix of the Frame ABI v0 (CFA4-RENDER-INTEGRATION-PLAN-001 phase C0,
-//! `docs/audit/render-c0/C0-contracts-spec.md` §4).
+//! `CFA4-Plans docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001/render-c0/C0-contracts-spec.md` §4).
 //!
 //! One table says which (source format, target format) pairs this crate converts and how; every
 //! other pair is an **explicit error**, never a silent fallback. The supported targets are the two

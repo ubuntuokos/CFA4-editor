@@ -16,13 +16,17 @@
 //! - [`receiver`]: the receiving side of a -20 stream without sockets: two legs (ST 2022-7), in-order
 //!   delivery, the Link Offset Delay and the counters (T3).
 //!
-//! No sockets, clocks or threads: those come with the network phases (T1+). Every input from the
+//! - [`net`]: UDP receiving (one socket and thread per leg, multicast join, big receive buffer) around
+//!   a [`receiver::Receiver`] (T3).
+//!
+//! Only [`net`] opens sockets and starts threads; the other modules are pure. Every input from the
 //! network is checked; malformed data is an [`Error`], never a panic.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod clock;
 pub mod format;
+pub mod net;
 pub mod pack;
 pub mod receiver;
 pub mod rtp;
