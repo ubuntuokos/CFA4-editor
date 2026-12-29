@@ -7400,3 +7400,20 @@ export.summary	Low	niska
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Ujęcie {n}
 	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Wideo w języku migowym jest na kanale 15 z etykietą SLVS, poprawnym nagłówkiem bloku i metadanymi Sign Language Video kompozycji (RDD 52 sekcja 10.3.3 i załącznik A, ISDCF Doc 13)
+	3D Reconstruction	Rekonstrukcja 3D
+	Check Dataset…	Sprawdź zbiór danych…
+	Choose the folder of a COLMAP dataset.	Wybierz folder zbioru danych COLMAP.
+	Starting a reconstruction is not available yet.	Uruchamianie rekonstrukcji nie jest jeszcze dostępne.
+	Import Result…	Importuj wynik…
+	There are no reconstructions in this project.	W tym projekcie nie ma rekonstrukcji.
+	There is no 3D preview yet.	Nie ma jeszcze podglądu 3D.
+	COLMAP dataset folder	Folder zbioru danych COLMAP
+	Reconstruction result folder	Folder z wynikiem rekonstrukcji
+	{images} images, {cameras} cameras, {points} points	{images} obrazów, {cameras} kamer, {points} punktów
+	Expected time: not measured	Przewidywany czas: nie zmierzono
+	Gaussian points: {n}	Punkty Gaussa: {n}
+	Files are missing	Brakuje plików
+	The size of the scene is not known.	Rozmiar sceny nie jest znany.
+	Check Reconstruction Dataset	Sprawdź zbiór danych do rekonstrukcji
+	Import Reconstruction	Importuj rekonstrukcję
+	List Reconstructions	Wyświetl rekonstrukcje

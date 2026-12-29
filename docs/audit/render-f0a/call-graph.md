@@ -516,6 +516,7 @@ graph LR
 | `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/recipes.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `TrackItem`, `TrackKind`, `find_effect`, `mask` |
 | `cfa4-engine/recipes.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
+| `cfa4-engine/recon.rs` | `cfa4-project` | `reconstruction` |
 | `cfa4-engine/redline.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/relink.rs` | `cfa4-media` | `MediaInfo`, `SharedSource`, `is_importable` |
 | `cfa4-engine/relink.rs` | `cfa4-project` | `ItemId` |
@@ -1161,7 +1162,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 999 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1001 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

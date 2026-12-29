@@ -7405,3 +7405,20 @@
 	{verdict}: {seconds} seconds	{verdict} : {seconds} s
 	Saved take {n}	Prise {n}
 	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	La vidéo en langue des signes est sur le canal 15 avec l'étiquette SLVS, un en-tête de bloc valide et les métadonnées Sign Language Video de la composition (RDD 52 section 10.3.3 et annexe A, ISDCF Doc 13)
+	3D Reconstruction	Reconstruction 3D
+	Check Dataset…	Vérifier le jeu de données…
+	Choose the folder of a COLMAP dataset.	Choisissez le dossier d’un jeu de données COLMAP.
+	Starting a reconstruction is not available yet.	Le lancement d’une reconstruction n’est pas encore disponible.
+	Import Result…	Importer un résultat…
+	There are no reconstructions in this project.	Ce projet ne contient aucune reconstruction.
+	There is no 3D preview yet.	Il n’y a pas encore d’aperçu 3D.
+	COLMAP dataset folder	Dossier du jeu de données COLMAP
+	Reconstruction result folder	Dossier du résultat de reconstruction
+	{images} images, {cameras} cameras, {points} points	{images} images, {cameras} caméras, {points} points
+	Expected time: not measured	Durée prévue : non mesurée
+	Gaussian points: {n}	Points gaussiens : {n}
+	Files are missing	Des fichiers sont manquants
+	The size of the scene is not known.	La taille de la scène n’est pas connue.
+	Check Reconstruction Dataset	Vérifier le jeu de données de reconstruction
+	Import Reconstruction	Importer une reconstruction
+	List Reconstructions	Lister les reconstructions

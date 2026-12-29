@@ -154,6 +154,7 @@ pub mod quick_clip_template;
 pub mod quick_clip_variants;
 mod raw_adapter;
 pub mod recipes;
+pub mod recon;
 mod redline;
 pub mod relink;
 pub mod remix;
@@ -2191,6 +2192,8 @@ mod quick_clip_tests;
 mod quick_clip_variants_tests;
 #[cfg(test)]
 mod recipes_tests;
+#[cfg(test)]
+mod recon_tests;
 #[cfg(test)]
 mod relink_tests;
 #[cfg(test)]

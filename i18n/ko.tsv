@@ -7394,3 +7394,20 @@
 	{verdict}: {seconds} seconds	{verdict}: {seconds}초
 	Saved take {n}	테이크 {n}
 	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	수어 영상은 SLVS 레이블, 유효한 블록 헤더, 컴포지션의 Sign Language Video 메타데이터와 함께 채널 15에 있습니다(RDD 52 10.3.3절 및 부록 A, ISDCF Doc 13)
+	3D Reconstruction	3D 재구성
+	Check Dataset…	데이터세트 확인…
+	Choose the folder of a COLMAP dataset.	COLMAP 데이터세트 폴더를 선택하세요.
+	Starting a reconstruction is not available yet.	재구성 시작은 아직 사용할 수 없습니다.
+	Import Result…	결과 가져오기…
+	There are no reconstructions in this project.	이 프로젝트에는 재구성이 없습니다.
+	There is no 3D preview yet.	아직 3D 미리보기가 없습니다.
+	COLMAP dataset folder	COLMAP 데이터세트 폴더
+	Reconstruction result folder	재구성 결과 폴더
+	{images} images, {cameras} cameras, {points} points	이미지 {images}개, 카메라 {cameras}대, 점 {points}개
+	Expected time: not measured	예상 시간: 측정되지 않음
+	Gaussian points: {n}	가우시안 점: {n}
+	Files are missing	파일이 없습니다
+	The size of the scene is not known.	장면의 크기를 알 수 없습니다.
+	Check Reconstruction Dataset	재구성 데이터세트 확인
+	Import Reconstruction	재구성 가져오기
+	List Reconstructions	재구성 목록

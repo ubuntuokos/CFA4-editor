@@ -28,6 +28,7 @@ VENDORED = {
     # CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2: the spatial data contract
     "cfa4-spatial-model": "vendor/cfa4-ai/cfa4-spatial-model",
     "cfa4-spatial": "vendor/cfa4-ai/cfa4-spatial",
+    "cfa4-recon": "vendor/cfa4-ai/cfa4-recon",
     # the CFA4-sdk worker protocol (MIT OR Apache-2.0), used by crates/ai-workers (AI-MOVE phase 3)
     "cfa4-ai-protocol": "vendor/cfa4-sdk/cfa4-ai-protocol",
 }
@@ -40,6 +41,7 @@ VENDORED_UPSTREAM = {
     "cfa4-ai-runtime-api": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-spatial-model": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-spatial": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-recon": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-ai-protocol": "https://github.com/ubuntuokos/CFA4-sdk",
 }
 
@@ -141,7 +143,7 @@ def verify_vendored_files(root: Path) -> list[str]:
         for untracked in sorted(actual_paths - expected_paths):
             errors.append(f"{package}: unmanifested source file {untracked}")
         sha256 = ledger.get("sha256")
-        if package == "cfa4-spatial-model" and not isinstance(sha256, dict):
+        if package in {"cfa4-spatial-model", "cfa4-recon"} and not isinstance(sha256, dict):
             errors.append(f"{package}: SHA-256 provenance list missing")
         elif sha256 is not None:
             if not isinstance(sha256, dict):

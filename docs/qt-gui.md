@@ -235,6 +235,13 @@ Objects* put the selected rows into the project; undo takes them back. The filte
 they are never in the rendered picture or an export. Agents use the same commands (`spatial.*`,
 [`control-protocol.md`](control-protocol.md)).
 
+## 3D Reconstruction
+
+Window ▸ 3D Reconstruction (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-13) checks a COLMAP dataset and
+adds a finished 3D (Gaussian splat) result to the project. *Start* is disabled: the editor has no
+runner for AI jobs yet. There is no 3D preview. Agents use the same commands (`recon.*`,
+[control protocol](control-protocol.md)).
+
 ## Known Qt issues
 
 Checked 2026-10-24 with PySide6 6.10.2, 6.10.3, 6.11.2 and 6.12.0 (offscreen and minimal
