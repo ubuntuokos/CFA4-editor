@@ -72,6 +72,10 @@ pub fn register() -> Availability {
         cfa4_export::register_encoder(nvenc::export::factory);
         // VA-API encoding (experimental): acts only where the router sends H.264 encoding to `vaapi`
         cfa4_export::register_encoder(vaapi::export::factory);
+        // H.265 through VA-API (experimental): offered where the router sends `video.encode.hevc` to `vaapi`
+        if routes::current().is_some_and(|r| r.hevc_encoder() == "vaapi") {
+            cfa4_export::register_format_probe(cfa4_export::Format::Hevc, vaapi::export::hevc_available);
+        }
         cfa4_export::register_hardware_caps(nvenc::hardware_caps);
         // Linux uses the same CUDA NVENC HEVC implementation as H.264. A successful hardware
         // probe is required before the HEVC format is offered; the probe is only registered (and
