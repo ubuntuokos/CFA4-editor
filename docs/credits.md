@@ -1,7 +1,7 @@
 # Credits sequences (stáblista)
 
 CFA4 builds film credits from a spreadsheet: write the credits in LibreOffice Calc, Excel or
-any spreadsheet, save it (`.ods`, `.xlsx` or CSV), and **Graphics and Titles ▸ Import Credits
+any spreadsheet, save it (`.ods`, `.xlsx` or CSV), and **Graphics ▸ Import Credits
 Spreadsheet…** opens the Credits window (Qt6): choose the sheet, see the pages, warnings and a
 picture of each page, then place them at the playhead: one graphic clip per page. Each page is an ordinary graphic: edit it in Essential
 Graphics, trim it, export it. Design decision: [ADR F10](adr/ADR-F10-CREDITS-SPREADSHEET-2026-10-23.md).
@@ -354,7 +354,7 @@ Template…* keeps the current look (styling or template, and the structure of t
 rows as the sample: names, roles, notes and voices become placeholders, so a template never
 carries the credits' content) as your own (a background picture or video is then named by its
 full path, so the template finds it from any spreadsheet; a graphics template that a title,
-chapter or lower-third page fills goes inside the template). **Graphics and Titles ▸ Apply Credits Template…** gives placed credits
+chapter or lower-third page fills goes inside the template). **Graphics ▸ Apply Credits Template…** gives placed credits
 another look, keeping their rows and hand edits (even when the template changes the blocks'
 default style), as one undo step. Template files over 8 MiB are skipped.
 
@@ -423,7 +423,7 @@ More than 50 of one kind are counted in one line. Codes, severities and values a
 
 ## Fit to music
 
-With a credits page selected, **Graphics and Titles ▸ Fit Credits to Music…** picks the music –
+With a credits page selected, **Graphics ▸ Fit Credits to Music…** picks the music –
 the selected audio clip, else the audio clip that overlaps the credits most – and shows what the
 engine found in it: its length, where the sound ends, its tempo, and the credits' length without
 fitting. The music is heard as the timeline plays it: with its speed, reverse, Remix edits and
@@ -476,7 +476,7 @@ are ignored.
 
 **Linked pages.** Every placed page keeps the credits document as accepted, its pictures' clips
 and a fingerprint of every layer it made (`GraphicMeta.credits` in the project file). When the
-spreadsheet changes, **Graphics and Titles ▸ Refresh Credits from Spreadsheet…** (with a credits
+spreadsheet changes, **Graphics ▸ Refresh Credits from Spreadsheet…** (with a credits
 page selected) lists what changed since, **row by row** – added, removed and changed rows,
 before and after – with a tick for each, and the layers you edited by hand. *Apply* replaces the
 pages in place with the ticked changes, as one undo step:
@@ -563,7 +563,7 @@ Reopened from the editor the window is compact again; while it stays open it kee
 
 ## Live graphics
 
-**Graphics and Titles ▸ Live Graphics…** (Qt6) runs CFA4 graphics live, like a character
+**Graphics ▸ Live Graphics…** (Qt6) runs CFA4 graphics live, like a character
 generator: credits from a spreadsheet, credits file or template, or a graphic clip of the
 sequence (a title, a lower third), prepared as **cues**.
 
@@ -604,7 +604,7 @@ CFA4) and the running order (rundown) follow in their own plan,
 
 | Command | Params |
 |---|---|
-| `live.window` | Graphics and Titles ▸ Live Graphics… (status, like `live.status`) |
+| `live.window` | Graphics ▸ Live Graphics… (status, like `live.status`) |
 | `live.status` | → `{cues: [{id, name, kind (credits/clip), pages, duration, seconds, audio, holdCards}], preview, program: {cue, name, page, pages, elapsed, held, finished}, onAir, audioMode, width, height, server: {port, url}, obs, seq}` |
 | `live.cue.add` | `name`?, `clip` (a graphic clip) or the credits parameters of `graphics.credits.preview`, `audio` / `audioClip`?, `holdCards` (default true) |
 | `live.cue.remove` | `id` (not while on air) |
@@ -624,16 +624,16 @@ CFA4) and the running order (rundown) follow in their own plan,
 
 | Command | Menu | Params |
 |---|---|---|
-| `graphics.credits.import` | Graphics and Titles ▸ Import Credits Spreadsheet… | `path` (.csv/.tsv/.xlsx/.ods/.cfa4credits, or a Cinecred project folder / its `Styling.toml`, with `credits` to pick its spreadsheet) or `csv` (text), `sheet`, `pictureDir`, `styling`, `template` (its styling and fitting; `styling` wins), `time`, `track` (of each page's lowest clip: its background, else the page) → `{clips: [{clip, start, duration, behaviour, pictures, background, backgroundClips, transition}], group, end, sheet, warnings}` (`backgroundClips`: every clip of the background, several for a looped video); one undo step |
+| `graphics.credits.import` | Graphics ▸ Import Credits Spreadsheet… | `path` (.csv/.tsv/.xlsx/.ods/.cfa4credits, or a Cinecred project folder / its `Styling.toml`, with `credits` to pick its spreadsheet) or `csv` (text), `sheet`, `pictureDir`, `styling`, `template` (its styling and fitting; `styling` wins), `time`, `track` (of each page's lowest clip: its background, else the page) → `{clips: [{clip, start, duration, behaviour, pictures, background, backgroundClips, transition}], group, end, sheet, warnings}` (`backgroundClips`: every clip of the background, several for a looped video); one undo step |
 | `graphics.credits.preview` | (query) | as above, or `clip` (a page of placed credits, without `path` / `csv`) → `{pages: [{name, style, row, behaviour (scroll/card/crawl/title/opening/chapter/lowerThird), duration, seconds, layers, contentHeight, contentWidth, background, transition: {effect, duration}, blocks: [{style, head, body (the first 40 cells), bodyCount, tails, pictures, row, lastRow, spine, parallel, cardPoint ({y, anchor: middle/below/above} or null; null on a hooked spine), at (0–1: the moment of the page that shows the block), hook (`{back, from, to, dx, dy}` or null)}], spinePoints (a card's spine points, [x, y] frame pixels)}], duration, sheets, sheet, warnings, issues}` |
 | `graphics.credits.thumbnail` | (query) | as preview, plus `page`, `at` (0–1, moment in the page), `width`, `guides`, `grid` → `{width, height, page, pages, time, pngBase64}`: the page's background (a picture or video as grey) and text with the roll, crawl or fades applied, pictures outlined, guides drawn (a card's spine points as diamonds) |
 | `graphics.credits.validate` | (query; shown in the Credits window) | as preview, or `clip` for placed credits → `{errors, warnings, infos, issues: [{code, severity, page?, row?, values, message}]}` |
 | `graphics.credits.music` | (query; the Fit window) | `audio`?, `clip`? → `{audio, name, start, duration, soundEnd, bpm, beat, beats, suggestions: [{id: musicLength/soundEnd/lastBar, total}], credits, natural, fit}`; changes nothing |
-| `graphics.credits.fit` | Graphics and Titles ▸ Fit Credits to Music… | `clip`?, `total` / `seconds` / `use` (a suggestion id, default `musicLength`), `audio`?, `cardsOnBeat`, `alignToAudio`, `off` → `{clips, group, end, fit, report: {natural, target, result, scrollPages}, warnings}`; one undo step |
+| `graphics.credits.fit` | Graphics ▸ Fit Credits to Music… | `clip`?, `total` / `seconds` / `use` (a suggestion id, default `musicLength`), `audio`?, `cardsOnBeat`, `alignToAudio`, `off` → `{clips, group, end, fit, report: {natural, target, result, scrollPages}, warnings}`; one undo step |
 | `graphics.credits.select` | Timeline: right-click a credits page ▸ Select Entire Credits | `clip`? (a page; default the selection) → `{group, clip (the first page), pages, selection}`: every page with its backgrounds and pictures |
 | `graphics.credits.save` | Credits window: *Save as Credits File…* | `to` (.cfa4credits), and `clip` (placed credits; default the selection) or `from` {import parameters} → `{path, rows}` |
 | `graphics.credits.diff` | (query) | `clip`?, `source`? (the spreadsheet's new place) → `{group, clip (a page of the group), source, changes: [{id, kind: added/removed/changed, oldRows, newRows (1-based), before, after}], manual: [{key, page, layer, text, survivesAll}]}` |
-| `graphics.credits.refresh` | Graphics and Titles ▸ Refresh Credits from Spreadsheet… | `clip`?, `source`?, `accept` ("all" / "none" / [ids], default all), `keepManual` (default true), `styling`? → `{clips, group, accepted, changes, keptEdits, lostEdits, warnings}`; one undo step. The pages are new clips: `group` (the first page) names the credits for the next command |
+| `graphics.credits.refresh` | Graphics ▸ Refresh Credits from Spreadsheet… | `clip`?, `source`?, `accept` ("all" / "none" / [ids], default all), `keepManual` (default true), `styling`? → `{clips, group, accepted, changes, keptEdits, lostEdits, warnings}`; one undo step. The pages are new clips: `group` (the first page) names the credits for the next command |
 | `graphics.credits.styles` | (query) | `styling` → style names, inline style names, column names and a starter styling |
 | `graphics.credits.templates` | (query) | `kind`?, `genre`?, `category`? (`builtin`, `user`, `project`), `query`? → `{templates: [{id, name, description, category, source, license, path, pages, fit, kinds, genres, genreNames, graphics}]}` |
 | `graphics.credits.template.kinds` | (query) | → `{kinds: [{id, name}]}` (the ten content kinds) |
@@ -644,7 +644,7 @@ CFA4) and the running order (rundown) follow in their own plan,
 | `graphics.credits.template.get` | (query) | `id` (id, name or `.cfa4credtpl` path) → `{template, sampleCsv}` |
 | `graphics.credits.template.save` | Credits window: *Save as Template…*; template manager: *Save as…* | `name`, `description`?, `license`?, `source`?, `where` (`user`, `project`, `file` with `to`), and `clip` (placed credits) or `from` {import parameters} or `styling` (+ `sample`) or `basedOn` (another template), `kinds`?, `genres`? → `{id, category, path?}`; names from credits become placeholders; to the project: one undo step |
 | `graphics.credits.template.delete` | (query) | `id` (user or project templates) |
-| `graphics.credits.template.apply` | Graphics and Titles ▸ Apply Credits Template… | `id`, `clip`? → `{clips, group, end, template, warnings}`; one undo step |
+| `graphics.credits.template.apply` | Graphics ▸ Apply Credits Template… | `id`, `clip`? → `{clips, group, end, template, warnings}`; one undo step |
 | `graphics.credits.template.newSheet` | Credits window: *New Spreadsheet from Template…* | `id`, `to` (.csv) → `{path, rows}` |
 
 Problems in the sheet (unknown styles, bad numbers, unsupported `{{…}}` tags) are warnings with

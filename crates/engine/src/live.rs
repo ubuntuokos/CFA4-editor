@@ -1048,7 +1048,7 @@ fn spec(
 pub fn commands() -> Vec<CommandSpec> {
     const CUE: &str = r#"{"name":str?,"clip":graphic clip id? (a title, lower third or credits page of the sequence),"path"|"csv"|"template"|"styling"|"sheet"|"pictureDir": credits as graphics.credits.preview?,"audio":path?|"audioClip":clip id? (the cue's sound),"holdCards":bool=true (a card waits for NEXT instead of fading out)}"#;
     vec![
-        spec("live.window", "Live Graphics…", &["Graphics and Titles"], "{} → as live.status (the Qt GUI opens the Live window)", always, status_cmd),
+        spec("live.window", "Live Graphics…", &["Graphics"], "{} → as live.status (the Qt GUI opens the Live window)", always, status_cmd),
         spec(
             "live.status",
             "Live Status",

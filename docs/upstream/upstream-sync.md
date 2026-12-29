@@ -438,7 +438,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #1311 | Double-click the value graph to add a keyframe | C+D | átvesz (Qt6) | tisztán | – | – | folyamatban |
 | 0.21.0 | #2351 | Slip Monitor: a live four-up in the Program monitor while slipping | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #2726 | Script: organize takes against screenplay lines | C+D | István 2026-12-28: átvenni; U1-D25/D26 (motor, Qt6 panel) | kézi port | – | – | lezárva |
-| 0.21.0 | #3215 | gpu: 10-bit video uploads as its codes, with no half-float conversion | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #3215 | gpu: 10-bit video uploads as its codes, with no half-float conversion | C+D | tulajdonosi döntés: mérésig félretéve (István, 2026-12-29) | kézi port | – | – | tervezett |
 | 0.21.0 | #3232 | ui: Lumetri Scopes computed off the UI thread | C+D | már megvan (Qt6): a scope-képeket a motor számolja (scopes.image), a Qt aszinkron válaszra vár, egyszerre egy kéréssel, így a felületet nem állítja meg | tisztán | – | – | lezárva |
 | 0.21.0 | #3318 | Move the example control port off 9876 and report collisions clearly | C+D | nem alkalmazható: az egui alkalmazás vezérlőportjáról és hídjáról szól; a Qt6 felület a motorral stdio-n beszél (cfa4-cli serve) | kézi port | – | – | lezárva |
 | 0.21.0 | #4763 | Use shared ProRes codec in [upstream] | C+D | kihagy: a saját ProRes crate marad (D8) | kézi port | – | – | lezárva |
@@ -446,7 +446,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #4917 | Pin [upstream]-libs crates to [upstream]-libs main dc6adc3f | C+D | kihagy: külső könyvtár verzió-rögzítése (D8) | kézi port | – | – | lezárva |
 | 0.21.0 | #5090 | Adopt the shared AGENTS.md (RFC-0072) | C+D | kihagy: upstream szervezeti AGENTS.md | kézi port | – | – | lezárva |
 | 0.21.0 | #5214 | [upstream]: move to [upstream]-libs next (minimal port) | C+D | kihagy: átállás a külső könyvtárra (D8) | kézi port | – | – | lezárva |
-| 0.21.0 | #5350 | ui: rename the Graphics and Titles menu to Graphics | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.21.0 | #5350 | ui: rename the Graphics and Titles menu to Graphics | C+D | átveszi (motor + Qt6 menü) | kézi port | – | – | folyamatban |
 | 0.21.0 | #1854 | #1540: engine.execute over the control channel never opens a parameter dialog | D | már megvan (Qt6): a vezérlőcsatorna engine.execute úgy futtatja a parancsot, ahogy kapta, ablak nélkül | kézi port | – | – | lezárva |
 | 0.21.0 | #2359 | Add a hex field to colour parameters in Effect Controls | D | átvesz (Qt6) | kézi port | – | – | folyamatban |
 | 0.21.0 | #2425 | #2421: the layout in use when the app closes comes back at the next launch, saved workspace or not | D | már megvan (Qt6): a Qt6 bezáráskor menti, induláskor visszaállítja az elrendezést | kézi port | – | – | lezárva |
@@ -652,8 +652,8 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #1580 | #1221: H.264 High 10 and High 10 Intra export in the built-in encoder | C+D | átvesz (motor+Qt6): H.264 High 10 és High 10 Intra export a saját kódolóval, a tulajdonos jóváhagyta; a szabadalmi sor függőben | kézi port | – | – | lezárva |
 | 0.18.0 | #2632 | Drag and drop folders in project media | C+D | átvesz (motor + Qt6; a mappák behúzása már ment, a hibaüzenetek jöttek) | kézi port | – | – | folyamatban |
 | 0.18.0 | #2719 | Import Premiere .prfpset files and add Presets folder context menu | C+D | átvesz (Qt6+motor): .prfpset import, Effect Presets mappa, a Presets mappa helyi menüje | kézi port | – | – | lezárva |
-| 0.18.0 | #3032 | render, gpu: adjustment layers composited on the GPU | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
-| 0.18.0 | #3484 | render: turn display-rotated video on the GPU (#3467) | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
+| 0.18.0 | #3032 | render, gpu: adjustment layers composited on the GPU | C+D | tulajdonosi döntés: mérésig félretéve (István, 2026-12-29) | kézi port | – | – | tervezett |
+| 0.18.0 | #3484 | render: turn display-rotated video on the GPU (#3467) | C+D | tulajdonosi döntés: mérésig félretéve (István, 2026-12-29) | kézi port | – | – | tervezett |
 | 0.18.0 | #4010 | Name Apple Intermediate Codec and show why a clip is unreadable (part of #3646) | C+D | átvesz (motor + Qt6) | kézi port | – | – | folyamatban |
 | 0.18.0 | #4087 | gpu: the off-screen instance reads wgpu's flag variables (#4084) | C+D | kihagy: csak WSL2 / Windows | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.18.0 | #1665 | Projects: Open Project asks to save unsaved changes first | D | már megvan (Qt6): a mentetlen változásokra a Qt6 a megnyitás előtt rákérdez (`confirm_unsaved`) | kézi port | – | – | lezárva |

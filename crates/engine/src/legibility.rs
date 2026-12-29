@@ -1,4 +1,4 @@
-//! Graphics and Titles ▸ Check Text Legibility: finds titles that are hard to read and marks
+//! Graphics ▸ Check Text Legibility: finds titles that are hard to read and marks
 //! each one on the timeline.
 //!
 //! | kind | what is found |
@@ -374,7 +374,7 @@ pub fn commands() -> Vec<CommandSpec> {
         CommandSpec {
             id: "graphics.checkLegibility",
             label: "Check Text Legibility",
-            menu: &["Graphics and Titles"],
+            menu: &["Graphics"],
             shortcut: None,
             params: r#"{"sequence":id?,"minContrast":f64=4.5,"largeContrast":f64=3,"minSize":percent=2.5,"titleSafe":bool=true,"markers":bool=true}"#,
             enabled: has_seq,

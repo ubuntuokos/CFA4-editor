@@ -281,7 +281,7 @@ fn text_animators_change_what_a_title_shows_over_time() {
         ("graphics.textAnimator.none", "None"),
     ] {
         let spec = crate::commands::find(id).unwrap();
-        assert_eq!(spec.menu, &["Graphics and Titles", "Text Animator"]);
+        assert_eq!(spec.menu, &["Graphics", "Text Animator"]);
         assert_eq!(spec.label, label);
         assert!((spec.enabled)(&s).is_ok(), "{id}");
     }
@@ -319,7 +319,7 @@ fn glitch_pop_jolts_a_title_and_settles() {
     let r = s.execute("graphics.newText", json!({"text": "Glitch Pop"})).unwrap();
     let clip = ClipId(r["clip"].as_u64().unwrap());
     let spec = crate::commands::find("graphics.textAnimator.glitchPop").unwrap();
-    assert_eq!(spec.menu, &["Graphics and Titles", "Text Animator"]);
+    assert_eq!(spec.menu, &["Graphics", "Text Animator"]);
     assert_eq!(spec.label, "Glitch Pop");
     assert!((spec.enabled)(&s).is_ok());
     let at = |s: &Session, secs: f64| -> (String, f64, bool) {

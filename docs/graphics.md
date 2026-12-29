@@ -27,7 +27,7 @@ kerning and ligatures, bidi, line breaking, all drawn as vectors in linear light
 | Group | Properties (parameter ids) |
 |---|---|
 | Text | `text` (Source Text), `font`, `font_style`, `size` (px), `align` (Left/Center/Right/Justify), `tracking` (1/1000 em), `kerning`, `ligatures`, `leading` (px added to the natural line height), `baseline_shift`, `faux_bold`, `faux_italic`, `caps` (Normal/All Caps/Small Caps), `underline`, `strikethrough`, `box_width` (0 = point text, else paragraph text wrapped at that width), `box_height` (paragraph text: lines that do not fit are not shown; 0 = as tall as the text) |
-| Text Animator | `anim` (None/Counter/Typewriter/Word by Word/Scramble/Glitch Pop), `anim_duration` (s, default 1), `anim_delay` (s): changes the text shown over the first seconds of the clip without changing the Source Text; Graphics and Titles ▸ Text Animator (`graphics.textAnimator.*`). See [marketing-tools.md](marketing-tools.md) |
+| Text Animator | `anim` (None/Counter/Typewriter/Word by Word/Scramble/Glitch Pop), `anim_duration` (s, default 1), `anim_delay` (s): changes the text shown over the first seconds of the clip without changing the Source Text; Graphics ▸ Text Animator (`graphics.textAnimator.*`). See [marketing-tools.md](marketing-tools.md) |
 | Text Warp | `arc` (degrees of arc the text's width spans; positive arches upward, 0 = straight), `persp_tilt` (degrees about the horizontal axis; positive leans the top away), `persp_turn` (degrees about the vertical axis; positive turns the right side away), `persp_distance` (viewing distance in px, default 1000). The warp bends the laid-out outlines (`cfa4_text::warp`), so line breaks, character styles and gradients stay; the selection and background boxes follow the warped text. Vertical text is not warped. F10-C18 |
 | Character Animation | `char_anim` (None/Letters/Words/Lines: the unit that animates), `char_order` (Forward/Backward/From Center/Random), `char_progress` (%, 0 every unit at its start state … 100 the text as typed; keyframe it), `char_overlap` (%, 0 one unit after another … 100 all together), `char_offset` (px each unit starts away from its place), `char_scale` (%), `char_rotation` (degrees), `char_opacity` (%, the start state each unit eases out of). Each unit turns about its own centre; it works on warped text, and underlines are not animated. F10-C18c |
 | Shape | `shape` (Rectangle/Ellipse/Polygon/Path), `size` [w, h], `sides`, `corner_radius` (one radius for all four corners, at most half the shorter side; on the Program monitor, drag one of the four small circles just inside a selected rectangle's corners), `points` (path vertices relative to the layer origin) |
@@ -92,7 +92,7 @@ Timecode and Clip Name effects also draw with the text engine.
 
 | Command | Menu / shortcut | Params |
 |---|---|---|
-| `graphics.newText` | Graphics and Titles ▸ New Layer ▸ Text (⌘T) | `text`, `position`, `box` (`[w, h]`: paragraph text in a box, `position` is its top-left corner), `clip` (add to this graphic), `vertical`, `size`, `font`, `fontStyle`, `seconds` (5), `track`, `time` |
+| `graphics.newText` | Graphics ▸ New Layer ▸ Text (⌘T) | `text`, `position`, `box` (`[w, h]`: paragraph text in a box, `position` is its top-left corner), `clip` (add to this graphic), `vertical`, `size`, `font`, `fontStyle`, `seconds` (5), `track`, `time` |
 | `graphics.newVerticalText` | New Layer ▸ Vertical Text | as `graphics.newText`; characters stack top to bottom, paragraphs are columns right to left |
 | `graphics.newRectangle`, `graphics.newEllipse`, `graphics.newPolygon` | New Layer ▸ Rectangle (⌥⌘R), Ellipse (⌥⌘E), Polygon | `position` (the shape's centre), `size`, `clip`, `seconds` (5), `track`, `time`; polygon `sides` (6) |
 | `graphics.newFromFile` | New Layer ▸ From file… | `path` — imports the image or video and places it above the clips at the playhead (a separate clip; for a picture inside a graphic use `graphics.newMedia`) |
@@ -235,9 +235,9 @@ engine at runtime.
 |---|---|---|
 | `graphics.template.list` | (query) | `query`, `category`, `source` (builtin / user) |
 | `graphics.template.apply` | Browse tab: drag or double-click | `template` (id, name or `.fcgt` path), `values` {control: value}, `time`, `track` |
-| `graphics.template.export` | Graphics and Titles ▸ Export As Motion Graphics Template… | `clip`, `name`, `category`, `description`, `controls` [{`layer`, `param`, `name`, `kind`, `min`, `max`}], `path` (default: the user folder), `embedFonts` |
+| `graphics.template.export` | Graphics ▸ Export As Motion Graphics Template… | `clip`, `name`, `category`, `description`, `controls` [{`layer`, `param`, `name`, `kind`, `min`, `max`}], `path` (default: the user folder), `embedFonts` |
 | `file.exportGraphicsTemplate` | File ▸ Export ▸ Motion Graphics Template… | as above |
-| `graphics.template.install` | Graphics and Titles ▸ Install Motion Graphics Template… | `path` (a `.fcgt`) |
+| `graphics.template.install` | Graphics ▸ Install Motion Graphics Template… | `path` (a `.fcgt`) |
 | `graphics.template.remove` | Browse tab | `template` (user templates) |
 | `graphics.template.set` / `graphics.template.controls` | Essential Graphics ▸ Edit | `clip`, `control`, `value` / `values` |
 | `graphics.template.thumbnail` | (query) | `template`, `width`, `path` (PNG) |
@@ -279,7 +279,7 @@ panel state and the Type-tool selection.
 
 ## Credits from a spreadsheet
 
-Graphics and Titles ▸ Import Credits Spreadsheet… (`graphics.credits.import`) turns a CSV credits
+Graphics ▸ Import Credits Spreadsheet… (`graphics.credits.import`) turns a CSV credits
 sheet into graphic clips, one per page: scroll pages use the Roll above, card pages fade with
 opacity keyframes. See [credits.md](credits.md).
 
@@ -287,9 +287,9 @@ opacity keyframes. See [credits.md](credits.md).
 
 | Command | Menu | Params |
 |---|---|---|
-| `graphics.upgradeCaption` | Graphics and Titles ▸ Upgrade Caption to Graphic | `captions` (default: the selection, else the one under the playhead): each caption becomes a graphic clip on a video track with the track style (font, size, colour, background, outline, alignment, position); `<i>`/`<b>`/`<u>` become character styles; one undo step |
-| `graphics.upgradeToSourceGraphic` | Graphics and Titles ▸ Upgrade to Source Graphic | `clip`: the graphic gets its own project item (shown in the Project panel); every clip of that item shares its layers — editing one updates the others in the same undo step (`project.source_graphics`) |
-| `file.replaceFonts` | Graphics and Titles ▸ Replace Fonts in Projects… | `from` (family or {family, style}), `to`, `toStyle`: graphic layers, character styles, source graphics and caption tracks |
+| `graphics.upgradeCaption` | Graphics ▸ Upgrade Caption to Graphic | `captions` (default: the selection, else the one under the playhead): each caption becomes a graphic clip on a video track with the track style (font, size, colour, background, outline, alignment, position); `<i>`/`<b>`/`<u>` become character styles; one undo step |
+| `graphics.upgradeToSourceGraphic` | Graphics ▸ Upgrade to Source Graphic | `clip`: the graphic gets its own project item (shown in the Project panel); every clip of that item shares its layers — editing one updates the others in the same undo step (`project.source_graphics`) |
+| `file.replaceFonts` | Graphics ▸ Replace Fonts in Projects… | `from` (family or {family, style}), `to`, `toStyle`: graphic layers, character styles, source graphics and caption tracks |
 | `graphics.fonts.used` | (query) | fonts in use with counts and whether they are missing |
 
 ## Gradient fills
@@ -304,7 +304,7 @@ solid fill colour.
 
 ## Text legibility check
 
-Graphics and Titles ▸ Check Text Legibility (`graphics.checkLegibility`, CFA4's own) checks every
+Graphics ▸ Check Text Legibility (`graphics.checkLegibility`, CFA4's own) checks every
 text layer of every graphic clip at the middle of the clip and marks problems with orange
 sequence markers (comment `Legibility check: <kind> …`); Markers ▸ Clear Legibility Markers
 (`markers.clearLegibility`) removes them, and running the check again replaces them.

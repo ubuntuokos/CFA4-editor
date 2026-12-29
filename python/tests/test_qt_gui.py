@@ -13558,7 +13558,7 @@ def test_real_engine_template_dialogs_as_egui(app, tmp_path: Path):
         win.run_command(Command("file.exportGraphicsTemplate", "Motion Graphics Template…", ["File", "Export"], "", "{}", True))
         assert wait_until(app, lambda: win.statusBar().currentMessage() == "select a graphic clip", 10_000)
         # Replace Fonts in Projects
-        win.run_command(Command("file.replaceFonts", "Replace Fonts…", ["Graphics and Titles"], "", "{}", True))
+        win.run_command(Command("file.replaceFonts", "Replace Fonts…", ["Graphics"], "", "{}", True))
         assert wait_until(app, lambda: dialog(ReplaceFontsDialog) is not None, 10_000)
         d = dialog(ReplaceFontsDialog)
         assert d.windowTitle() == "Replace Fonts in Projects" and d.used.topLevelItemCount() >= 1
@@ -13570,7 +13570,7 @@ def test_real_engine_template_dialogs_as_egui(app, tmp_path: Path):
         assert wait_until(app, lambda: dialog(ReplaceFontsDialog) is None, 20_000)
         assert wait_until(app, lambda: win.statusBar().currentMessage().startswith("Replaced "), 5_000)
         # null closes an open dialog
-        win.run_command(Command("file.replaceFonts", "Replace Fonts…", ["Graphics and Titles"], "", "{}", True))
+        win.run_command(Command("file.replaceFonts", "Replace Fonts…", ["Graphics"], "", "{}", True))
         assert wait_until(app, lambda: dialog(ReplaceFontsDialog) is not None, 10_000)
         assert c.call("ui.set", {"gfxTemplates": {"replace": None}})["ok"]
         assert wait_until(app, lambda: dialog(ReplaceFontsDialog) is None, 5_000)
@@ -15973,7 +15973,7 @@ def test_live_window_helpers(app):
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_live_window(app, tmp_path: Path):
-    """C10: Graphics and Titles ▸ Live Graphics… prepares cues, shows PREVIEW and PROGRAM, runs
+    """C10: Graphics ▸ Live Graphics… prepares cues, shows PREVIEW and PROGRAM, runs
     TAKE / NEXT / HOLD / CONTINUE / OUT, serves the live page on 127.0.0.1 and keeps it moving."""
     import urllib.request
 
@@ -16041,7 +16041,7 @@ def test_real_engine_live_window(app, tmp_path: Path):
     reason="needs cfa4-cli and cfa4-studio-host (cargo build -p cfa4-cli -p cfa4-studio-host)",
 )
 def test_real_engine_live_studio_workspace(app, tmp_path: Path):
-    """S1c: Graphics and Titles ▸ Live Studio… opens the workspace; a scene and a source made there
+    """S1c: Graphics ▸ Live Studio… opens the workspace; a scene and a source made there
     are engine commands (undoable from the main window) and the program picture shows them."""
     from cfa4_qt.main_window import MainWindow
 
@@ -16377,7 +16377,7 @@ def test_real_engine_load_kdm_dialog(app, tmp_path: Path):
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_check_text_legibility_reports_as_egui(app, tmp_path: Path):
-    """Graphics and Titles ▸ Check Text Legibility (``graphics.checkLegibility``) comes from the
+    """Graphics ▸ Check Text Legibility (``graphics.checkLegibility``) comes from the
     engine's registry; its result goes to the status line and the Events panel in egui's words."""
     from cfa4_qt.main_window import MainWindow
 
@@ -16390,7 +16390,7 @@ def test_real_engine_check_text_legibility_reports_as_egui(app, tmp_path: Path):
     try:
         assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
         cmd = win.registry.commands.get("graphics.checkLegibility")
-        assert cmd is not None and "Graphics and Titles" in cmd.menu, cmd
+        assert cmd is not None and "Graphics" in cmd.menu, cmd
         win.statusBar().clearMessage()
         # the menu item asks for its thresholds in a dialog (every parameter has a default); run it
         # with them given, as the dialog's OK would

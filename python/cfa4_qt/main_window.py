@@ -2668,7 +2668,7 @@ class MainWindow(QMainWindow):
             self.events.log(text, source=command)
             self.statusBar().showMessage(text, 10000)
         if command == "graphics.checkLegibility" and isinstance(result, dict):
-            # egui's status line for Graphics and Titles ▸ Check Text Legibility
+            # egui's status line for Graphics ▸ Check Text Legibility
             count = result.get("count")
             count = count if isinstance(count, int) and not isinstance(count, bool) else 0
             text = (tr("Text legibility: no problems found") if count == 0
@@ -2732,11 +2732,11 @@ class MainWindow(QMainWindow):
             self.test_audio_device()
             return True
         if cid == "live.window" and not params:
-            # Graphics and Titles ▸ Live Graphics…: the Live window
+            # Graphics ▸ Live Graphics…: the Live window
             self.open_live()
             return True
         if cid == "live.studio.window" and not params:
-            # Graphics and Titles ▸ Live Studio…: the Live Studio workspace (scenes, sources, program)
+            # Graphics ▸ Live Studio…: the Live Studio workspace (scenes, sources, program)
             self.open_live_studio()
             return True
         if cid == "graphics.credits.import" and not params:
@@ -3870,7 +3870,7 @@ class MainWindow(QMainWindow):
 
     # ----- credits -----
     def open_credits(self, path: str | None = None) -> None:
-        """Graphics and Titles ▸ Import Credits Spreadsheet…: the Credits window."""
+        """Graphics ▸ Import Credits Spreadsheet…: the Credits window."""
         if self.credits_dialog is None:
             self.credits_dialog = CreditsDialog(self.engine, self)
             self.credits_dialog.imported.connect(lambda _n: self.schedule_refresh())
@@ -3878,14 +3878,14 @@ class MainWindow(QMainWindow):
         self.credits_dialog.open_with(path)
 
     def open_live(self) -> None:
-        """Graphics and Titles ▸ Live Graphics…: cues, PREVIEW / PROGRAM, TAKE … OUT, the live page
+        """Graphics ▸ Live Graphics…: cues, PREVIEW / PROGRAM, TAKE … OUT, the live page
         for OBS."""
         if self.live_dialog is None:
             self.live_dialog = LiveDialog(self.engine, self, selected_clips=lambda: [c for c in (self.sequence or {}).get("selection") or [] if isinstance(c, int)])
         self.live_dialog.open_window()
 
     def open_live_studio(self) -> None:
-        """Graphics and Titles ▸ Live Studio…: scenes, sources and the program picture of the live
+        """Graphics ▸ Live Studio…: scenes, sources and the program picture of the live
         studio (CFA4-LIVE-STUDIO-001 S1c), in a window of its own."""
         if self.live_studio is None:
             self.live_studio = StudioWorkspace(self.engine, self)
@@ -4006,14 +4006,14 @@ class MainWindow(QMainWindow):
         self.engine.execute("graphics.credits.select", params, on_reply=selected, on_error=lambda m: self._command_failed("graphics.credits.select", m))
 
     def open_credits_refresh(self, clip: int | None = None) -> None:
-        """Graphics and Titles ▸ Refresh Credits from Spreadsheet…: the changes, row by row."""
+        """Graphics ▸ Refresh Credits from Spreadsheet…: the changes, row by row."""
         if self.credits_refresh is None:
             self.credits_refresh = CreditsRefreshDialog(self.engine, self)
             self.credits_refresh.refreshed.connect(lambda _r: self.schedule_refresh())
         self.credits_refresh.open_for(clip)
 
     def choose_credits_template(self) -> None:
-        """Graphics and Titles ▸ Apply Credits Template…: pick a template for the selected
+        """Graphics ▸ Apply Credits Template…: pick a template for the selected
         credits; the engine replaces their pages in one undo step."""
 
         def chosen(result: Any, _b: bytes | None) -> None:
@@ -4029,7 +4029,7 @@ class MainWindow(QMainWindow):
         self.engine.execute("graphics.credits.templates", {}, on_reply=chosen, on_error=lambda m: self.statusBar().showMessage(m, 6000))
 
     def open_credits_fit(self) -> None:
-        """Graphics and Titles ▸ Fit Credits to Music…: lengths from the music, then fit."""
+        """Graphics ▸ Fit Credits to Music…: lengths from the music, then fit."""
         if self.credits_fit is None:
             self.credits_fit = CreditsFitDialog(self.engine, self)
             self.credits_fit.fitted.connect(lambda _r: self.schedule_refresh())

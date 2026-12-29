@@ -27,7 +27,7 @@ The owner chose a **clean-room CFA4 credits module** (2026-10-23):
   graphic-clip text layers with exact `Tick` durations.
 - Engine module `crates/engine/src/credits.rs` (L4): commands `graphics.credits.import`,
   `graphics.credits.preview`, `graphics.credits.styles`; measurement with the real text engine.
-- egui: Graphics and Titles ▸ Import Credits Spreadsheet… (file dialog).
+- egui: Graphics ▸ Import Credits Spreadsheet… (file dialog).
 - Written only from Cinecred's **public user guide** (cinecred.com/guide: what the spreadsheet
   columns and styles do). No Cinecred source file was opened. Built-in styles are original.
 - Output is **native CFA4 graphics**: each page is a graphic clip that can be edited in

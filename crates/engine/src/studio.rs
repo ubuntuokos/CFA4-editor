@@ -522,7 +522,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         CommandSpec {
             id: "live.studio.window",
             label: "Live Studio…",
-            menu: &["Graphics and Titles"],
+            menu: &["Graphics"],
             shortcut: None,
             params: "{} → as live.studio.scenes (the Qt GUI opens the Live Studio workspace)",
             enabled: always,

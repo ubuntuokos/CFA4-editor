@@ -20,7 +20,7 @@ Zones overlay, the spreadsheet picker and the result messages are Qt6 features
 | Social deliverables | File ▸ Export ▸ Social Deliverables… | `export.socialDeliverables` | `crates/engine/src/social.rs` |
 | Check before export | File ▸ Export ▸ Check Before Export…, Markers ▸ Clear Check Markers | `sequence.checkDelivery`, `markers.clearChecks` | `crates/engine/src/delivery_check.rs` |
 | Batch variants | File ▸ Export ▸ Batch Variants from Spreadsheet… | `export.batchVariants` | `crates/engine/src/variants.rs` |
-| Text animators | Graphics and Titles ▸ Text Animator ▸ None / Counter / Typewriter / Word by Word / Scramble / Glitch Pop | `graphics.textAnimator.*` | `crates/project/src/text_animator.rs` |
+| Text animators | Graphics ▸ Text Animator ▸ None / Counter / Typewriter / Word by Word / Scramble / Glitch Pop | `graphics.textAnimator.*` | `crates/project/src/text_animator.rs` |
 
 ## Beat markers
 
@@ -102,7 +102,7 @@ VIP,Members first,free
 
 ## Text animators
 
-Graphics and Titles ▸ Text Animator sets an animator on the selected text layer. It changes the
+Graphics ▸ Text Animator sets an animator on the selected text layer. It changes the
 text shown during `anim_delay` … `anim_delay + anim_duration` seconds of the clip; the Source Text
 stays what was typed and is shown after the animator ends.
 

@@ -2292,7 +2292,7 @@ pub fn commands() -> Vec<CommandSpec> {
         CommandSpec {
             id: "graphics.credits.import",
             label: "Import Credits Spreadsheet…",
-            menu: &["Graphics and Titles"],
+            menu: &["Graphics"],
             shortcut: None,
             params: P,
             enabled: has_seq,
@@ -2342,7 +2342,7 @@ pub fn commands() -> Vec<CommandSpec> {
         CommandSpec {
             id: "graphics.credits.fit",
             label: "Fit Credits to Music…",
-            menu: &["Graphics and Titles"],
+            menu: &["Graphics"],
             shortcut: None,
             params: r#"{"clip":credits page?,"total":ticks?|"seconds":n?|"use":"musicLength|soundEnd|lastBar"="musicLength","audio":clip?,"cardsOnBeat":bool=false,"alignToAudio":bool=false,"off":bool=false}"#,
             enabled: has_credits_selection,
@@ -2382,7 +2382,7 @@ pub fn commands() -> Vec<CommandSpec> {
         CommandSpec {
             id: "graphics.credits.refresh",
             label: "Refresh Credits from Spreadsheet…",
-            menu: &["Graphics and Titles"],
+            menu: &["Graphics"],
             shortcut: None,
             params: r#"{"clip":id?,"source":path?,"accept":"all"|"none"|[change id]="all","keepManual":bool=true,"styling":object|JSON text|path?}"#,
             enabled: has_credits_selection,
@@ -2432,7 +2432,7 @@ pub fn commands() -> Vec<CommandSpec> {
         CommandSpec {
             id: "graphics.credits.template.apply",
             label: "Apply Credits Template…",
-            menu: &["Graphics and Titles"],
+            menu: &["Graphics"],
             shortcut: None,
             params: r#"{"id":id|name|path,"clip":id? (default the selection)}"#,
             enabled: has_credits_selection,
