@@ -3920,6 +3920,14 @@ def test_real_engine_effect_controls_lane_as_egui(app, tmp_path: Path):
         send(lane, QtCore.QEvent.Type.MouseButtonPress, pts["scale@0"]["pos"], QtCore.Qt.MouseButton.RightButton,
              QtCore.Qt.MouseButton.RightButton)
         assert wait_until(app, lambda: min(keys("scale"), key=lambda k: k["time"])["interpolation"] == "hold", 10_000)
+        # on a selected key the menu applies to the whole selection, in one step (upstream #1916)
+        steps = win.history.list.count()
+        run_menu("effectControls.keyframeMenu.hold")
+        send(lane, QtCore.QEvent.Type.MouseButtonPress, pts["rotation@0"]["pos"], QtCore.Qt.MouseButton.RightButton,
+             QtCore.Qt.MouseButton.RightButton)
+        assert wait_until(app, lambda: keys("rotation")[0]["interpolation"] == "hold"
+                          and max(keys("scale"), key=lambda k: k["time"])["interpolation"] == "hold", 10_000)
+        assert wait_until(app, lambda: win.history.list.count() == steps + 1, 10_000)
         # egui's Easing Presets submenu: CFA4's fixed curves (no influence handles), one undo step each
         menu_shown: list[list[str]] = []
 

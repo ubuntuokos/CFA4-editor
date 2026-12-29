@@ -150,6 +150,15 @@ def as_int(value: Any, fallback: int = 0) -> int:
     return value if isinstance(value, int) and not isinstance(value, bool) else fallback
 
 
+def keyframe_ref(key: tuple[Any, ...]) -> dict[str, Any]:
+    """The engine's reference of a selected keyframe (clip, effect, param, mask, media time)."""
+    clip, effect, param, mask, media = key
+    ref: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "time": media}
+    if mask is not None:
+        ref["mask"] = mask
+    return ref
+
+
 def span(clip: dict[str, Any] | None) -> tuple[int, int]:
     """A clip snapshot's [start, end) on the timeline; never empty."""
     c = clip or {}
@@ -1731,6 +1740,9 @@ class KeyLane(QWidget):
         params: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "mediaTime": media}
         if mask is not None:
             params["mask"] = mask
+        # a key of the selection stands for the whole selection, any other one only for itself
+        selected = list(self.panel.keyframe_selection)
+        keys = selected if key["ref"] in selected else [key["ref"]]
         menu = QMenu(self)
         title = menu.addAction(tr("Temporal Interpolation"))
         title.setEnabled(False)
@@ -1739,7 +1751,8 @@ class KeyLane(QWidget):
             a.setObjectName(f"effectControls.keyframeMenu.{k}")
             a.setCheckable(True)
             a.setChecked(key["interp"] == k)
-            a.triggered.connect(lambda _c=False: self.panel.send("effects.setInterpolation", {**params, "interpolation": k}))
+            target = {"keyframes": [keyframe_ref(r) for r in keys]} if len(keys) > 1 else params
+            a.triggered.connect(lambda _c=False: self.panel.send("effects.setInterpolation", {**target, "interpolation": k}))
 
         for k, label in INTERPOLATIONS:
             choice(menu, k, label)
@@ -1750,8 +1763,6 @@ class KeyLane(QWidget):
         menu.addSeparator()
         copy = menu.addAction(tr("Copy"))
         copy.setObjectName("effectControls.keyframeMenu.copy")
-        selected = list(self.panel.keyframe_selection)
-        keys = selected if key["ref"] in selected else [key["ref"]]
         copy.triggered.connect(lambda: self.panel.send_copy_keyframes(keys))
         paste = menu.addAction(tr("Paste"))
         paste.setObjectName("effectControls.keyframeMenu.paste")
@@ -2635,12 +2646,7 @@ class EffectControlsPanel(QWidget):
         return True
 
     def send_copy_keyframes(self, keys: list[tuple[Any, ...]]) -> None:
-        refs = []
-        for clip, effect, param, mask, media in keys:
-            ref: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "time": media}
-            if mask is not None:
-                ref["mask"] = mask
-            refs.append(ref)
+        refs = [keyframe_ref(k) for k in keys]
         self.keyframes_copied = bool(refs)
         self.send("effects.copyKeyframes", {"keyframes": refs})
 
@@ -2653,12 +2659,7 @@ class EffectControlsPanel(QWidget):
 
     def move_keyframes(self, keys: list[tuple[Any, ...]], delta: int) -> None:
         """One ``effects.moveKeyframes`` for the dragged selection; the moved keys stay selected."""
-        refs = []
-        for clip, effect, param, mask, media in keys:
-            ref: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "time": media}
-            if mask is not None:
-                ref["mask"] = mask
-            refs.append(ref)
+        refs = [keyframe_ref(k) for k in keys]
         if not refs or self.engine is None:
             return
         self.flush()
