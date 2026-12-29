@@ -24,6 +24,7 @@ use socket2::{Domain, Protocol, Socket, Type};
 use crate::format::VideoFormat;
 use crate::pack::Image;
 use crate::receiver::{Leg, Receiver, ReceiverStats};
+use crate::sdp::Session;
 use crate::{EXTENDED_UDP_LIMIT, Error};
 
 /// The receive buffer asked for, per socket (about 30 ms of a 2.2 Gbit/s stream).
@@ -234,6 +235,36 @@ fn receive_loop(shared: &Shared, socket: &UdpSocket, leg: Leg) {
     }
 }
 
+/// The stream a receiver SDP describes: its video format and where each leg arrives (one `video`
+/// section, or the two sections of an ST 2022-7 `DUP` pair). The SDP must pass the ST 2110 checks
+/// of [`crate::validate`]; the connection of a section is its own `c=` line, else the session's.
+/// `interface` is where the group is joined (`0.0.0.0`: the system chooses).
+pub fn from_sdp(text: &str, interface: Ipv4Addr) -> Result<(VideoFormat, Vec<LegConfig>), Error> {
+    let session = Session::parse(text)?;
+    crate::validate::validate(&session)?;
+    let mut format: Option<VideoFormat> = None;
+    let mut legs = Vec::new();
+    for m in session.media.iter().filter(|m| m.media == "video") {
+        let pt: u8 = m.formats.first().and_then(|p| p.parse().ok()).ok_or(Error::Invalid("m= payload type"))?;
+        let fmtp = m.fmtp(pt).ok_or(Error::Missing("a=fmtp"))?;
+        let f = VideoFormat::from_fmtp(&fmtp)?;
+        if format.as_ref().is_some_and(|first| *first != f) {
+            return Err(Error::Invalid("the legs of a pair describe different video"));
+        }
+        format = Some(f);
+        let conn = m.connections.first().or_else(|| session.connections.first()).ok_or(Error::Missing("c="))?;
+        // `IN IP4 239.10.10.1/32`
+        let addr = conn.split_whitespace().nth(2).and_then(|a| a.split('/').next()).and_then(|a| a.parse::<Ipv4Addr>().ok());
+        let address = addr.ok_or_else(|| Error::Unsupported(format!("c={conn} (an IPv4 address is needed)")))?;
+        legs.push(LegConfig { address, port: m.port, interface });
+    }
+    let format = format.ok_or(Error::Missing("a video media section"))?;
+    if legs.is_empty() || legs.len() > 2 {
+        return Err(Error::Unsupported(format!("{} video sections", legs.len())));
+    }
+    Ok((format, legs))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -335,6 +366,21 @@ mod tests {
         assert!(!got.complete);
         let s = stream.stats();
         assert_eq!((s.receiver.lost, s.receiver.malformed, s.failed), (1, 1, false));
+    }
+
+    const SDP: &str = "v=0\r\no=- 1 1 IN IP4 192.0.2.1\r\ns=cam\r\nt=0 0\r\n\
+m=video 5004 RTP/AVP 96\r\nc=IN IP4 239.10.10.1/32\r\na=source-filter: incl IN IP4 239.10.10.1 192.0.2.1\r\n\
+a=rtpmap:96 raw/90000\r\n\
+a=fmtp:96 sampling=YCbCr-4:2:2; width=64; height=16; exactframerate=50; depth=10; TCS=SDR; colorimetry=BT709; PM=2110GPM; SSN=ST2110-20:2017; TP=2110TPN\r\n\
+a=ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127\r\na=mediaclk:direct=0\r\n";
+
+    #[test]
+    fn an_sdp_gives_the_format_and_the_leg() {
+        let (f, legs) = from_sdp(SDP, Ipv4Addr::UNSPECIFIED).unwrap();
+        assert_eq!((f.width, f.height), (64, 16));
+        assert_eq!(legs, vec![LegConfig { address: Ipv4Addr::new(239, 10, 10, 1), port: 5004, interface: Ipv4Addr::UNSPECIFIED }]);
+        assert!(from_sdp("v=0\r\n", Ipv4Addr::UNSPECIFIED).is_err());
+        assert!(from_sdp(&SDP.replace("239.10.10.1/32", "ff02::1/32"), Ipv4Addr::UNSPECIFIED).is_err());
     }
 
     #[test]

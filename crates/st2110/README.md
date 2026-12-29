@@ -98,6 +98,10 @@ if let Some(image) = rx.pop() { /* image.data, image.complete */ }
   `Receiver`. `take_image()` returns the newest finished image; images a newer one replaced are counted
   (`missed_by_consumer`), so the receive threads never wait for the consumer. A panicking thread is caught and
   reported (`failed`); socket errors are counted. Tests run over loopback unicast.
+- **SDP in** (`net::from_sdp`, T3): the sender's SDP (checked by `validate`) gives the `VideoFormat` and the leg
+  addresses (one `video` section, or the two of a `DUP` pair).
+- **To RGBA** (`rgba`, T3): `to_rgba8` shows Y′C′BC′R 4:4:4 / 4:2:2 and RGB, 8 to 16 bit, narrow or full range, BT.601 /
+  709 / 2020 matrices, as encoded (no tone mapping): SDR only; `PQ`, `HLG`, interlaced and 4:2:0 are refused with a reason.
 
 ## Tests
 

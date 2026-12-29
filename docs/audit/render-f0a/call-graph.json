@@ -3029,6 +3029,13 @@
   },
   {
    "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "studio_feeds.rs",
+   "name": "St2110Feed"
+  },
+  {
+   "class": "other",
    "crate": "cfa4-color",
    "kind": "struct",
    "module": "cdl.rs",

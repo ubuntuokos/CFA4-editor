@@ -35,6 +35,10 @@ pub const MAX_PATH_BYTES: usize = 4096;
 pub const MAX_CAMERA_FPS: u32 = 240;
 /// Longest device id of a capture source (bytes): a PulseAudio name or a device path.
 pub const MAX_DEVICE_BYTES: usize = 512;
+/// Longest SDP text of an ST 2110 source.
+pub const MAX_SDP_BYTES: usize = 16 * 1024;
+/// Largest Link Offset Delay of an ST 2110 source (microseconds): one second, as the receiver's own limit.
+pub const MAX_LINK_OFFSET_US: u32 = 1_000_000;
 /// Quietest volume of a sound source, in dB (below it the source is as good as off: mute it).
 pub const MIN_VOLUME_DB: f32 = -100.0;
 /// Loudest volume of a sound source, in dB.
@@ -166,7 +170,7 @@ pub fn read_sources(scene: Option<&str>, values: Vec<serde_json::Value>) -> (Vec
 }
 
 /// The `type` names of [`SourceKind`].
-const KNOWN_KINDS: &[&str] = &["color", "image", "text", "media", "liveGraphics", "audioInput", "audioOutput", "camera", "screen"];
+const KNOWN_KINDS: &[&str] = &["color", "image", "text", "media", "liveGraphics", "audioInput", "audioOutput", "camera", "screen", "st2110"];
 
 fn tolerant_sources<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<StudioSource>, D::Error> {
     let values = Vec::<serde_json::Value>::deserialize(d)?;
@@ -244,6 +248,16 @@ pub enum SourceKind {
         #[serde(default)]
         device: String,
     },
+    /// An ST 2110-20 video stream from the network (ST 2110 plan, phase T3): `sdp` is the sender's
+    /// SDP text (it names the multicast group, the port, the format and, for an ST 2022-7 pair, the
+    /// second leg); `link_offset_us` is the receiver's Link Offset Delay in microseconds (0: the
+    /// default). A moving picture; the engine receives it and feeds the host.
+    #[serde(rename_all = "camelCase")]
+    St2110 {
+        sdp: String,
+        #[serde(default)]
+        link_offset_us: u32,
+    },
 }
 
 /// What a screen source offers to share.
@@ -296,6 +310,7 @@ impl SourceKind {
             SourceKind::AudioOutput { .. } => "audioOutput",
             SourceKind::Camera { .. } => "camera",
             SourceKind::Screen { .. } => "screen",
+            SourceKind::St2110 { .. } => "st2110",
         }
     }
 
@@ -307,7 +322,7 @@ impl SourceKind {
     /// Whether the source's picture keeps changing (a playing file, the live program): the host
     /// takes it as a feed of frames, not as one picture.
     pub fn is_moving(&self) -> bool {
-        matches!(self, SourceKind::Media { .. } | SourceKind::LiveGraphics {})
+        matches!(self, SourceKind::Media { .. } | SourceKind::LiveGraphics {} | SourceKind::St2110 { .. })
     }
 
     /// A default text source.
@@ -381,6 +396,12 @@ impl StudioSource {
                 }
             }
             SourceKind::LiveGraphics {} | SourceKind::Screen { .. } => {}
+            SourceKind::St2110 { sdp, link_offset_us } => {
+                if sdp.len() > MAX_SDP_BYTES || sdp.contains('\0') {
+                    return None;
+                }
+                *link_offset_us = (*link_offset_us).min(MAX_LINK_OFFSET_US);
+            }
             SourceKind::AudioInput { device } | SourceKind::AudioOutput { device } => {
                 if device.len() > MAX_DEVICE_BYTES || device.contains('\0') {
                     return None;
@@ -615,6 +636,31 @@ mod tests {
 
     /// S2b: the audio sources keep their device id, an absent device is the default one, and a
     /// hostile device id is dropped by `repair`.
+    #[test]
+    fn an_st2110_source_is_read_written_and_repaired() {
+        let k = SourceKind::St2110 { sdp: "v=0".into(), link_offset_us: 2500 };
+        assert_eq!(serde_json::to_string(&k).expect("json"), r#"{"type":"st2110","sdp":"v=0","linkOffsetUs":2500}"#);
+        let back: SourceKind = serde_json::from_str(r#"{"type":"st2110","sdp":"v=0"}"#).expect("defaults");
+        assert_eq!(back, SourceKind::St2110 { sdp: "v=0".into(), link_offset_us: 0 });
+        assert_eq!((k.type_name(), k.is_moving(), k.is_audio()), ("st2110", true, false));
+        let src = |id, kind| StudioSource { kind, ..color(id) };
+        let mut st = LiveStudio {
+            scenes: vec![StudioScene {
+                id: 1,
+                name: "A".into(),
+                sources: vec![
+                    src(2, SourceKind::St2110 { sdp: "ok".into(), link_offset_us: u32::MAX }),
+                    src(3, SourceKind::St2110 { sdp: "a\0b".into(), link_offset_us: 0 }),
+                    src(4, SourceKind::St2110 { sdp: "x".repeat(MAX_SDP_BYTES + 1), link_offset_us: 0 }),
+                ],
+            }],
+            current: Some(1),
+        };
+        assert_eq!(st.repair(), 2, "an SDP with a NUL or too long is dropped");
+        assert_eq!(st.scenes[0].sources.iter().map(|s| s.id).collect::<Vec<_>>(), [2]);
+        assert!(matches!(&st.scenes[0].sources[0].kind, SourceKind::St2110 { link_offset_us: MAX_LINK_OFFSET_US, .. }), "the offset is clamped");
+    }
+
     #[test]
     fn audio_sources_have_a_device_and_are_repaired() {
         let mic = SourceKind::AudioInput { device: "alsa_input.usb-Mic.analog-stereo".into() };
