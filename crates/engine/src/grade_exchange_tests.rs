@@ -141,3 +141,19 @@ fn the_user_lut_folder_lists_luts_and_using_one_copies_it_into_the_project() {
     assert_eq!(r["name"], json!("swap"));
     assert_eq!(s.project.luts.len(), 1);
 }
+
+/// C7: a command that writes a file is not a read-only query (agents need approval for it).
+#[test]
+fn the_colour_exports_are_writing_commands_that_leave_the_project_alone() {
+    for id in ["lut.export", "lut.exportHald", "lut.bakeGrade", "cdl.export"] {
+        let spec = crate::commands::find(id).unwrap();
+        assert!(spec.journal && !spec.meta().read_only, "{id}");
+    }
+    let d = std::env::temp_dir().join(format!("cfa4-c7-{}", std::process::id()));
+    std::fs::create_dir_all(&d).unwrap();
+    let mut s = Session::default();
+    let (revision, undo, dirty) = (s.revision, s.history.undo.len(), s.is_dirty());
+    s.execute("lut.exportHald", json!({"path": d.join("identity.png").to_string_lossy(), "level": 2})).unwrap();
+    assert_eq!((s.revision, s.history.undo.len(), s.is_dirty()), (revision, undo, dirty));
+    std::fs::remove_dir_all(&d).unwrap();
+}
