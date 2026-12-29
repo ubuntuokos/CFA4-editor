@@ -336,7 +336,7 @@ graph LR
 | `cfa4-engine/legibility.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/lib.rs` | `cfa4-export` | `Exporter`, `Progress`, `Report`, `Step` |
 | `cfa4-engine/lib.rs` | `cfa4-media` | `MediaError`, `MediaKind`, `SharedReader`, `SharedSource`, `reader`, `sequence` |
-| `cfa4-engine/lib.rs` | `cfa4-project` | `AutomationMode`, `Caption`, `ClipId`, `EffectInstance`, `HexColor`, `ItemKind`, `Label`, `Marker`, `MediaIdentity`, `ProjectView`, `SequenceView`, `TrackItem`, `TransitionId`, `validate_frame_size` |
+| `cfa4-engine/lib.rs` | `cfa4-project` | `AutomationMode`, `Caption`, `ClipId`, `EffectInstance`, `HexColor`, `ItemKind`, `Label`, `Marker`, `MediaIdentity`, `ProjectView`, `SequenceView`, `TrackItem`, `Transition`, `TransitionId`, `validate_frame_size` |
 | `cfa4-engine/lib.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `output_size`, `render_sequence`, `render_sequence_rgba8` |
 | `cfa4-engine/lib.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/live.rs` | `cfa4-export` | `encode_png` |
@@ -847,7 +847,7 @@ graph LR
 | `cfa4-render/effects.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/epipolar.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/gpufx.rs` | `cfa4-color` | `Matrix`, `WorkingSpace`, `hsl_to_rgb`, `linear_to_srgb`, `rgb_to_ycbcr`, `srgb_to_linear` |
-| `cfa4-render/gpufx.rs` | `cfa4-geom` | `Affine`, `Rect` |
+| `cfa4-render/gpufx.rs` | `cfa4-geom` | `Affine`, `Rect`, `Vec2` |
 | `cfa4-render/gpufx.rs` | `cfa4-project` | `EffectInstance`, `ParamValue` |
 | `cfa4-render/gpufx.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-color` | `srgb_to_linear` |

@@ -12391,6 +12391,11 @@
   },
   {
    "from": "cfa4-engine/lib.rs",
+   "item": "Transition",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
    "item": "TransitionId",
    "to": "cfa4-project"
   },
@@ -17422,6 +17427,11 @@
   {
    "from": "cfa4-render/gpufx.rs",
    "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-render/gpufx.rs",
+   "item": "Vec2",
    "to": "cfa4-geom"
   },
   {
