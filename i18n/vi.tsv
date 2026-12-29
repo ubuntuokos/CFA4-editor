@@ -7112,6 +7112,7 @@ export.summary	Low	thấp
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Các máy quay và card ghi hình mà hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không ghi gì ở đây.
 	Build Explainer Video	Dựng video giải thích
 	Update Explainer Video	Cập nhật video giải thích
+	Cancel Explainer Video	Hủy video giải thích
 	Explainer Build	Dựng video giải thích
 	Explainer Update	Cập nhật video giải thích
 	Explainer Script	Kịch bản video giải thích

@@ -249,3 +249,18 @@ fn an_oversized_broken_or_wrongly_cued_list_changes_nothing() {
     let _ = std::fs::remove_file(&path);
     assert_eq!((clips(&s), s.history.undo.len()), (0, undo));
 }
+
+#[test]
+fn a_cancelled_build_changes_nothing_until_the_cancel_is_answered() {
+    let mut s = session("cancel");
+    speak(&s, "One.", 1, &[]);
+    let list = json!({"version": 1, "scenes": [scene("a", "One.")]});
+    let undo = s.history.undo.len();
+    s.explainer_cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+    let e = s.execute("explainer.build", json!({"script": list})).unwrap_err();
+    assert!(e.to_string().contains("cancelled"), "{e}");
+    assert_eq!((clips(&s), s.history.undo.len()), (0, undo));
+    s.execute("explainer.cancel", json!({})).unwrap();
+    s.execute("explainer.build", json!({"script": list})).unwrap();
+    assert!(clips(&s) > 0);
+}

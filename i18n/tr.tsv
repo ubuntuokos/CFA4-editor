@@ -7113,6 +7113,7 @@ export.summary	Low	düşük
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir şey kaydetmez.
 	Build Explainer Video	Açıklayıcı video oluştur
 	Update Explainer Video	Açıklayıcı videoyu güncelle
+	Cancel Explainer Video	Açıklama Videosunu İptal Et
 	Explainer Build	Açıklayıcı video oluşturma
 	Explainer Update	Açıklayıcı video güncelleme
 	Explainer Script	Açıklayıcı video senaryosu

@@ -7114,6 +7114,7 @@ export.summary	Low	lav
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.
 	Build Explainer Video	Byg forklaringsvideo
 	Update Explainer Video	Opdater forklaringsvideo
+	Cancel Explainer Video	Annuller forklaringsvideo
 	Explainer Build	Opbygning af forklaringsvideo
 	Explainer Update	Opdatering af forklaringsvideo
 	Explainer Script	Manuskript til forklaringsvideo

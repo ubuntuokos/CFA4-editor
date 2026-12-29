@@ -7115,6 +7115,7 @@ export.summary	Low	žema
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemos nurodytos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia nieko neįrašo.
 	Build Explainer Video	Sukurti aiškinamąjį vaizdo įrašą
 	Update Explainer Video	Atnaujinti aiškinamąjį vaizdo įrašą
+	Cancel Explainer Video	Atšaukti aiškinamąjį vaizdo įrašą
 	Explainer Build	Aiškinamojo vaizdo įrašo kūrimas
 	Explainer Update	Aiškinamojo vaizdo įrašo atnaujinimas
 	Explainer Script	Aiškinamojo vaizdo įrašo scenarijus
