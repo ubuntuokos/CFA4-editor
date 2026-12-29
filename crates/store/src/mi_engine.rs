@@ -27,7 +27,9 @@ use cfa4_tasks::index::IndexJob;
 use crate::mi_indexer::Indexer;
 
 mod probe;
+mod shots;
 pub use probe::MediaProbe;
+pub use shots::RenderShotDetector;
 
 use crate::{Store, StoreConfig, StoreError};
 
