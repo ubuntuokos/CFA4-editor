@@ -1,11 +1,18 @@
 //! Still images (PNG, JPEG (with HDR gain maps and MPF / `.mpo`, [`gainmap`]), GIF, WebP, HEIF/HEIC, TIFF, BMP, Targa, DPX, OpenEXR, Radiance HDR, JPEG XL, DNG camera raw; Panasonic RW2 through the FFmpeg backend) as media
 //! sources. Animated PNG, GIF and WebP files open as movies instead ([`crate::animated`]); here they would
 //! show their first frame.
+//!
+//! JPEG, PNG, WebP and TIFF stills are turned upright by their EXIF Orientation (a phone photo
+//! stored sideways decodes with its size swapped), so everything downstream sees the picture as
+//! the camera meant it. The uncompressed / PackBits YCbCr TIFFs read by our own decoder, DNG and
+//! the other formats ignore it.
 
 use std::sync::Arc;
 
 use cfa4_frame::VideoFrame;
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick};
+use image::ImageDecoder;
+use image::metadata::Orientation;
 
 use crate::{FrameRequest, MediaError, MediaInfo, MediaKind, MediaSource, Result, VideoStreamInfo};
 
@@ -92,11 +99,21 @@ pub fn decode_raster(name: &str, bytes: &[u8]) -> Result<Raster> {
         return jxl_raster(name, bytes);
     }
     check_pixel_count(name, bytes)?;
-    let img = image::load_from_memory(bytes).map_err(|e| MediaError::Decode(format!("{name}: {e}")))?;
+    let orientation = exif_orientation(bytes);
+    let mut img = image::load_from_memory(bytes).map_err(|e| MediaError::Decode(format!("{name}: {e}")))?;
     let has_alpha = img.color().has_alpha();
-    let rgba = img.to_rgba8();
+    img.apply_orientation(orientation);
+    let rgba = img.into_rgba8();
     let (width, height) = rgba.dimensions();
     Ok(Raster { width, height, rgba: rgba.into_raw(), has_alpha })
+}
+
+/// The EXIF Orientation of a JPEG, PNG, WebP or TIFF, from its headers alone (no pixels are
+/// decoded). A missing, unknown or unreadable value means no transform: a damaged tag never fails
+/// an import.
+fn exif_orientation(bytes: &[u8]) -> Orientation {
+    let probe = || image::ImageReader::new(std::io::Cursor::new(bytes)).with_guessed_format().ok()?.into_decoder().ok()?.orientation().ok();
+    probe().unwrap_or(Orientation::NoTransforms)
 }
 
 /// A HEIF / HEIC still: CFA4's own decoder, or the libheif tools for what it does not decode yet.
