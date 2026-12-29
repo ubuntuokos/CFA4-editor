@@ -51,6 +51,12 @@ pub struct DeviceSetting {
     /// Default off (MG0). Omitted from MIDI and HID preferences.
     #[serde(default, skip_serializing_if = "is_false")]
     pub mirror_ergonomic: bool,
+    /// The profile's `feedback.enabled` (F1b-C): `false` keeps this device silent. Default on.
+    pub feedback_enabled: bool,
+    /// The profile's `feedback.minIntervalMs`; `None` = the host default (15 ms), at most 1000.
+    pub feedback_min_interval_ms: Option<u32>,
+    /// The profile's `feedback.echoSuppressMs`; `None` = the host default (100 ms), at most 500.
+    pub feedback_echo_suppress_ms: Option<u32>,
 }
 
 fn is_false(value: &bool) -> bool {
@@ -80,6 +86,9 @@ impl Default for DeviceSetting {
             shuttle_sound: String::new(),
             gestures: Vec::new(),
             mirror_ergonomic: false,
+            feedback_enabled: true,
+            feedback_min_interval_ms: None,
+            feedback_echo_suppress_ms: None,
         }
     }
 }
@@ -147,6 +156,20 @@ struct RawDeviceSetting {
     gestures: Vec<StoredGesture>,
     #[serde(default, skip_serializing_if = "is_false")]
     mirror_ergonomic: bool,
+    #[serde(default = "default_true", skip_serializing_if = "is_true")]
+    feedback_enabled: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    feedback_min_interval_ms: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    feedback_echo_suppress_ms: Option<u32>,
+}
+
+fn default_true() -> bool {
+    true
+}
+
+fn is_true(v: &bool) -> bool {
+    *v
 }
 
 fn default_threshold7() -> u16 {
@@ -177,6 +200,9 @@ impl Default for RawDeviceSetting {
             shuttle_sound: String::new(),
             gestures: Vec::new(),
             mirror_ergonomic: false,
+            feedback_enabled: true,
+            feedback_min_interval_ms: None,
+            feedback_echo_suppress_ms: None,
         }
     }
 }
@@ -202,6 +228,9 @@ impl From<RawDeviceSetting> for DeviceSetting {
             shuttle_sound: r.shuttle_sound,
             gestures: r.gestures,
             mirror_ergonomic: r.mirror_ergonomic,
+            feedback_enabled: r.feedback_enabled,
+            feedback_min_interval_ms: r.feedback_min_interval_ms,
+            feedback_echo_suppress_ms: r.feedback_echo_suppress_ms,
         }
     }
 }
@@ -219,6 +248,9 @@ impl From<DeviceSetting> for RawDeviceSetting {
             shuttle_sound: d.shuttle_sound,
             gestures: d.gestures,
             mirror_ergonomic: d.mirror_ergonomic,
+            feedback_enabled: d.feedback_enabled,
+            feedback_min_interval_ms: d.feedback_min_interval_ms,
+            feedback_echo_suppress_ms: d.feedback_echo_suppress_ms,
         }
     }
 }

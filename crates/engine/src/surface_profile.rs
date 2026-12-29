@@ -143,7 +143,7 @@ pub fn document(device: &DeviceSetting) -> Value {
         return pointer_document(device);
     }
     let controls: Vec<Value> = device.bindings.iter().filter_map(binding_json).collect();
-    json!({
+    let mut doc = json!({
         "format": FORMAT,
         "version": VERSION,
         "id": profile_id(&device.device),
@@ -155,7 +155,27 @@ pub fn document(device: &DeviceSetting) -> Value {
         "pickup": {"enabled": true, "threshold7": device.pickup_threshold7, "threshold14": device.pickup_threshold14},
         "shuttle": {"sound": if device.shuttle_sound == "mute" { "mute" } else { "follow-playback" }},
         "controls": controls,
-    })
+    });
+    if let (Some(obj), Some(feedback)) = (doc.as_object_mut(), feedback_json(device)) {
+        obj.insert("feedback".into(), feedback);
+    }
+    doc
+}
+
+/// The profile's `feedback` object, only when something differs from the defaults.
+fn feedback_json(device: &DeviceSetting) -> Option<Value> {
+    if device.feedback_enabled && device.feedback_min_interval_ms.is_none() && device.feedback_echo_suppress_ms.is_none() {
+        return None;
+    }
+    let mut f = serde_json::Map::new();
+    f.insert("enabled".into(), json!(device.feedback_enabled));
+    if let Some(ms) = device.feedback_min_interval_ms {
+        f.insert("minIntervalMs".into(), json!(ms));
+    }
+    if let Some(ms) = device.feedback_echo_suppress_ms {
+        f.insert("echoSuppressMs".into(), json!(ms));
+    }
+    Some(Value::Object(f))
 }
 
 /// Why a document cannot be applied.
@@ -417,6 +437,14 @@ fn apply_file(d: &mut DeviceSetting, value: &Value) {
             d.pickup_threshold14 = u16::try_from(t).unwrap_or(crate::control_surfaces::PICKUP_THRESHOLD14).min(16383);
         }
     }
+    // F1b-C: the profile's feedback settings (schema: enabled, minIntervalMs 0..=1000,
+    // echoSuppressMs 0..=500). A value out of range or of the wrong type is ignored.
+    let feedback = value.get("feedback").and_then(Value::as_object);
+    d.feedback_enabled = feedback.and_then(|f| f.get("enabled")).and_then(Value::as_bool).unwrap_or(true);
+    d.feedback_min_interval_ms =
+        feedback.and_then(|f| f.get("minIntervalMs")).and_then(Value::as_u64).filter(|v| *v <= 1000).and_then(|v| u32::try_from(v).ok());
+    d.feedback_echo_suppress_ms =
+        feedback.and_then(|f| f.get("echoSuppressMs")).and_then(Value::as_u64).filter(|v| *v <= 500).and_then(|v| u32::try_from(v).ok());
     let sound = value.get("shuttle").and_then(|s| s.get("sound")).and_then(Value::as_str).unwrap_or("");
     d.shuttle_sound = if sound == "mute" { "mute".into() } else { String::new() };
 }
@@ -643,6 +671,29 @@ mod tests {
         assert!(warnings.iter().any(|w| w.contains("read-only")), "{warnings:?}");
         assert_eq!(fs::read(&path).unwrap_or_default(), before, "a newer version is not overwritten");
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn feedback_settings_round_trip_and_bad_values_fall_back() {
+        let mut d = DeviceSetting {
+            device: "midi:7:0".into(),
+            feedback_enabled: false,
+            feedback_min_interval_ms: Some(55),
+            feedback_echo_suppress_ms: Some(200),
+            ..Default::default()
+        };
+        let doc = document(&d);
+        assert_eq!(doc["feedback"], json!({"enabled": false, "minIntervalMs": 55, "echoSuppressMs": 200}));
+        let mut back = DeviceSetting::default();
+        apply_file(&mut back, &doc);
+        assert!(!back.feedback_enabled);
+        assert_eq!((back.feedback_min_interval_ms, back.feedback_echo_suppress_ms), (Some(55), Some(200)));
+        // defaults write no feedback object; out-of-range or mistyped values are ignored
+        d = DeviceSetting { device: "midi:7:0".into(), ..Default::default() };
+        assert!(document(&d).get("feedback").is_none());
+        apply_file(&mut back, &json!({"feedback": {"enabled": "no", "minIntervalMs": 5000, "echoSuppressMs": -1}}));
+        assert!(back.feedback_enabled);
+        assert_eq!((back.feedback_min_interval_ms, back.feedback_echo_suppress_ms), (None, None));
     }
 
     #[test]
