@@ -4,8 +4,12 @@ The YuNet face model is never bundled. When **Follow faces** finds it missing, t
 engine's record (``face.model``: size, licence, source); only after the user ticks the licence
 acceptance does **Download the face model** run ``face.downloadModel`` with ``licenseAccepted: true``
 (the engine refuses without it). It is the speech model dialog with the face model's texts and
-command. Automation ids: ``faceModel.acceptLicence``, ``faceModel.download``, ``faceModel.cancel``,
-``faceModel.status``.
+command.
+
+Accepting a licence is a person's decision, so the command is ``human_only`` (ADR 0017, R5.12;
+CREATIVE-001 1.1, A-1): it runs only through the engine client's ``execute_human``. ADR 0017 §3 and
+§4: no widget here has an automation id, and while the dialog is open the control channel refuses
+simulated input (``HUMAN_GATE_PROPERTY``).
 """
 
 from __future__ import annotations
@@ -15,6 +19,7 @@ from typing import Any
 
 from PySide6.QtWidgets import QWidget
 
+from ..human_gate import HUMAN_GATE_PROPERTY
 from ..i18n import fmt, tr
 from ..speech_model_dialog import SpeechModelDialog
 
@@ -37,22 +42,21 @@ class FaceModelDialog(SpeechModelDialog):
         self, engine: Any, model: dict[str, Any], on_ready: Callable[[str], None], parent: QWidget | None = None
     ) -> None:
         super().__init__(engine, model, on_ready, parent)
-        self.setObjectName("faceModel")
+        self.setProperty(HUMAN_GATE_PROPERTY, True)
         self.setWindowTitle(tr("Face model"))
         self.info.setText(describe_face_model(model))
         self.download.setText(tr("Download the face model"))
-        for widget, oid in (
-            (self.info, "faceModel.info"),
-            (self.accept_licence, "faceModel.acceptLicence"),
-            (self.status, "faceModel.status"),
-            (self.cancel, "faceModel.cancel"),
-            (self.download, "faceModel.download"),
-        ):
-            widget.setObjectName(oid)
+        # the speech dialog's automation ids must not reach a licence acceptance (ADR 0017 §3)
+        for widget in (self, *self.findChildren(QWidget)):
+            widget.setObjectName("")
 
     def run_download(self) -> None:
         if not self.accept_licence.isChecked():
             self.status.setText(tr("Accept the licence first."))
+            return
+        run = getattr(self.engine, "execute_human", None)
+        if not callable(run):
+            self.status.setText("HUMAN_ONLY_REFUSED: the face model download needs the GUI user-gesture path")
             return
         self._busy = True
         self._refresh()
@@ -70,4 +74,4 @@ class FaceModelDialog(SpeechModelDialog):
             self.status.setText(message)
             self._refresh()
 
-        self.engine.execute("face.downloadModel", {"licenseAccepted": True}, on_reply=done, on_error=failed)
+        run("face.downloadModel", {"licenseAccepted": True}, on_reply=done, on_error=failed)

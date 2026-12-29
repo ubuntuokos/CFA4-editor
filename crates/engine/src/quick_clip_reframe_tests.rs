@@ -62,7 +62,7 @@ fn the_commands_are_registered_and_the_licence_gates_the_download() {
     for (id, journal) in [("face.model", false), ("face.downloadModel", false), ("quickClip.reframeSubject", true), ("quickClip.splitScreen", true)] {
         let spec = crate::commands::find(id).unwrap_or_else(|| panic!("{id} is not registered"));
         assert_eq!(spec.journal, journal, "{id}");
-        assert!(!crate::commands::is_human_only(id));
+        assert_eq!(crate::commands::is_human_only(id), id == "face.downloadModel", "{id}");
     }
     let mut s = Session::default();
     let m = s.execute("face.model", json!({})).unwrap();
@@ -71,10 +71,14 @@ fn the_commands_are_registered_and_the_licence_gates_the_download() {
     assert!(m["source"].as_str().unwrap().contains("libfacedetection.train"));
     assert_eq!(m["size"], cfa4_face::MODEL.size());
     assert_eq!(m["detectorAvailable"], cfg!(feature = "yunet"));
-    // nothing is downloaded without the user's acceptance
+    // accepting the licence is a person's decision: the shared entry point refuses even an accepted one
+    let refused = s.execute("face.downloadModel", json!({"licenseAccepted": true})).unwrap_err().to_string();
+    assert!(refused.starts_with("HUMAN_ONLY_REFUSED"), "{refused}");
+    // the GUI's path downloads nothing without the user's acceptance
     for p in [json!({}), json!({"licenseAccepted": false}), json!({"licenseAccepted": "yes"})] {
         if crate::commands::find("face.downloadModel").is_some_and(|c| (c.enabled)(&s).is_ok()) {
-            assert!(s.execute("face.downloadModel", p).is_err());
+            let e = s.execute_human("face.downloadModel", p.clone()).unwrap_err().to_string();
+            assert!(e.contains("licenseAccepted"), "{p}: {e}");
         }
     }
     // the licence sidecar names the licence, the source and the pinned file

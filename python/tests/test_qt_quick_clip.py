@@ -274,11 +274,16 @@ class FakeEngine:
     def __init__(self) -> None:
         self.sent: list[tuple[str, dict[str, Any]]] = []
         self.replies: dict[str, Any] = {}
+        self.human: list[str] = []
 
     def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
         self.sent.append((command, dict(params)))
         if command in self.replies and on_reply is not None:
             on_reply(self.replies[command], None)
+
+    def execute_human(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        self.human.append(command)
+        self.execute(command, params, on_reply, on_error)
 
 
 class FakeHost:
@@ -641,6 +646,8 @@ def test_follow_faces_with_an_installed_model_switches_the_subject(qt: Any) -> N
 
 
 def test_follow_faces_without_the_model_asks_for_the_licence_first(qt: Any) -> None:
+    from PySide6.QtWidgets import QWidget
+
     from cfa4_qt.quick_clip.face_model_dialog import FaceModelDialog
 
     w, host = window(qt)
@@ -653,13 +660,15 @@ def test_follow_faces_without_the_model_asks_for_the_licence_first(qt: Any) -> N
         "nothing before the licence"
     )
     dialog = w.findChildren(FaceModelDialog)[-1]
-    assert dialog.objectName() == "faceModel" and dialog.download.objectName() == "faceModel.download"
+    named = [x.objectName() for x in (dialog, *dialog.findChildren(QWidget)) if x.objectName()]
+    assert not [n for n in named if not n.startswith("qt_")], "a licence acceptance has no automation id (ADR 0017)"
     assert not dialog.download.isEnabled(), "download only after accepting the licence"
     assert "323 KB" in dialog.info.text() and "BSD-3-Clause" in dialog.info.text()
     dialog.accept_licence.setChecked(True)
     host.engine.replies["face.downloadModel"] = {"model": "yunet", "following": True}
     dialog.download.click()
     assert ("face.downloadModel", {"licenseAccepted": True}) in host.engine.sent
+    assert host.engine.human == ["face.downloadModel"], "only through the GUI's user-gesture path"
     sent = [c for c, _p in host.engine.sent]
     assert sent.index("quickClip.reframeSubject") > sent.index("face.downloadModel"), (
         "the subject switches after the download"
