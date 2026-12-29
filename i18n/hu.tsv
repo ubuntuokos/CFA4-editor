@@ -7689,3 +7689,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Length scale and pause must be numbers	A hosszszorzó és a szünet szám legyen
 	{verdict}: {seconds} seconds	{verdict}: {seconds} mp
 	Saved take {n}	{n}. változat
+# Story & Screenplay studio of CFA4 AI modules: characters, locations, props (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Characters	Karakterek
+	Props	Kellékek
+	Profile saved	Adatlap elmentve
+	Clothing	Ruházat
+	Scenes: {list}	Jelenetek: {list}
+	Discard the unsaved changes of the profile?	Elveti az adatlap nem mentett módosításait?
