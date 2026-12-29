@@ -45,7 +45,7 @@ def split_color(value: Any) -> QColor:
             return QColor(int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16), alpha)
     except ValueError:
         pass
-    return QColor(255, 255, 255, 255)
+    return QColor.fromRgba(0xFFFFFFFF)
 
 
 def color_hex(c: QColor) -> str:
