@@ -228,7 +228,8 @@ explicit values and keyframes are retained and scaled.
 packages): Install refuses `.mogrt` paths without opening them, and the reader rejects ZIP
 archives. Built-in templates are original designs made for CFA4 in code (no image, font or
 template files): lower thirds (Slab, Rule, Ticker crawl), titles (Centered, Boxed), end credits
-(Roll) and callouts (Pointer, Tag), with the bundled Inter font. Thumbnails are rendered by the
+(Roll), callouts (Pointer, Tag) and explainer scenes (Process, Comparison, Timeline, Big Number,
+List, Architecture; see [`explainer.md`](explainer.md#templates)), with the bundled Inter font. Thumbnails are rendered by the
 engine at runtime.
 
 | Command | Menu | Params |

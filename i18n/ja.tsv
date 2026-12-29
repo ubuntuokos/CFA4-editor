@@ -16,7 +16,7 @@
 #     (not 効果), ぼかし, 音量, ビデオ, 再生ヘッド, イン点/アウト点.
 #   - "Horizontal"/"Vertical" are 水平/垂直 (guides, blur, axes); vertical text is "Vertical Text".
 
-	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
+	Caption	キャプション
 
 # System appearance modes and theme cards.
 

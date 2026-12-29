@@ -196,3 +196,19 @@ fn an_update_keeps_what_was_changed_by_hand() {
     let text = serde_json::to_string(&clip(&s, &graphic).effects).unwrap();
     assert!(text.contains("Mine") && text.contains("Editor") && !text.contains("Bea"), "{text}");
 }
+
+#[test]
+fn a_build_reveals_a_step_of_an_explainer_template_at_its_cue() {
+    let mut s = session("step");
+    speak(&s, "One [cue two] two.", 2, &[("two", 1)]);
+    let mut first = scene("a", "One [cue two] two.");
+    first["template"] = json!("builtin:explain-process");
+    first["values"] = json!({"step_2": "Second"});
+    first["reveal"] = json!([{"layer": "Step 2", "cue": "two"}]);
+    let r = s.execute("explainer.build", json!({"script": {"version": 1, "scenes": [first]}, "time": 0})).unwrap();
+    let g = clip(&s, &r["scenes"][0]["graphicClip"]);
+    let shown: Vec<_> = g.effects.iter().filter(|e| e.params.get("opacity").is_some_and(|p| !p.keyframes.is_empty())).collect();
+    assert_eq!(shown.len(), 1, "one layer fades in");
+    assert_eq!(cfa4_project::graphic::layer_display_name(shown[0], 0), "Step 2");
+    assert_eq!(shown[0].effect, cfa4_project::graphic::GROUP_LAYER, "the group, so its arrow comes with it");
+}

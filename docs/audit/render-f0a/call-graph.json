@@ -17994,6 +17994,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-project/gtemplate/explainer.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
    "from": "cfa4-project/keyframe.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
