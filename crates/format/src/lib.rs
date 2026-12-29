@@ -725,7 +725,7 @@ mod tests {
         assert!(loaded.migrated());
         assert!(loaded.project.surface_profile.is_none());
         let migrated = migrate_with(MIGRATIONS, v, 27).unwrap();
-        assert_eq!(migrated["schema_version"], 28);
+        assert_eq!(migrated["schema_version"], SCHEMA_VERSION);
         let again = v27_to_v28(migrated.clone()).unwrap();
         assert_eq!(again["project"], migrated["project"]);
 
