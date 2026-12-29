@@ -290,6 +290,7 @@ const NOT_CODECS: &[&str] = &[
     "lineart",
     "crypt",
     "ai-workers",
+    "ai-runtime",
     "alsa-announce",
     "gate",
     "hte",
