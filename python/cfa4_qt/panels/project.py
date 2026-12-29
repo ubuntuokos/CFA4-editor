@@ -726,6 +726,7 @@ class FreeformCanvas(QWidget):
         self._offset = QPointF()
         self._marquee: QRectF | None = None
         self._editor: QLineEdit | None = None
+        self._pan: tuple[QPointF, int, int] | None = None  # a middle-button drag
 
     # ----- data -----
     def set_data(self, cards: Any, rows: list[dict[str, Any]], opts: Any, selection: set[int]) -> None:
@@ -860,6 +861,12 @@ class FreeformCanvas(QWidget):
     def mousePressEvent(self, e: Any) -> None:
         self.setFocus()
         pos = e.position()
+        if e.button() == Qt.MouseButton.MiddleButton:
+            # a middle-button drag pans the view (upstream #3746)
+            area = self.view.free_scroll
+            self._pan = (e.globalPosition(), area.horizontalScrollBar().value(), area.verticalScrollBar().value())
+            self.setCursor(Qt.CursorShape.ClosedHandCursor)
+            return
         if e.button() != Qt.MouseButton.LeftButton:
             c = self.card_at(pos)
             if c is not None and c["item"] not in self.selected:
@@ -883,6 +890,13 @@ class FreeformCanvas(QWidget):
         self._offset = QPointF()
 
     def mouseMoveEvent(self, e: Any) -> None:
+        if self._pan is not None:
+            start, x, y = self._pan
+            d = e.globalPosition() - start
+            area = self.view.free_scroll
+            area.horizontalScrollBar().setValue(x - int(d.x()))
+            area.verticalScrollBar().setValue(y - int(d.y()))
+            return
         pos = e.position()
         if self._marquee is not None and self._press is not None:
             self._marquee = QRectF(self._press, pos)
@@ -920,6 +934,11 @@ class FreeformCanvas(QWidget):
         self.view._hovered(c["item"], max(0, min(t, dur - frame)))
 
     def mouseReleaseEvent(self, e: Any) -> None:
+        if self._pan is not None:
+            if e.button() == Qt.MouseButton.MiddleButton:
+                self._pan = None
+                self.unsetCursor()
+            return
         if self._marquee is not None:
             r = self._marquee.normalized()
             self._marquee = None
