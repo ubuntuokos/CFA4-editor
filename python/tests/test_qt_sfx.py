@@ -124,3 +124,16 @@ def test_the_folder_is_remembered_and_loaded_on_first_show(app: Any) -> None:
     p.watch(True)
     assert len(e.calls) == n, "loaded once"
     s.remove(sp.SETTINGS_KEY)
+
+
+def test_the_tag_filter_lists_the_tags_and_narrows_the_search(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/sounds")
+    assert [p.tag.itemText(i) for i in range(p.tag.count())] == ["All tags", "air", "door"]
+    p.tag.setCurrentIndex(2)
+    assert e.last("sfx.search")["tag"] == "door"
+    # the list of tags stays while one is chosen; back to "All tags" sends no tag
+    assert p.tag.count() == 3
+    p.tag.setCurrentIndex(0)
+    assert "tag" not in e.last("sfx.search")
