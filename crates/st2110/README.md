@@ -92,6 +92,12 @@ if let Some(image) = rx.pop() { /* image.data, image.complete */ }
   counts the loss, the image is incomplete). At most 8192 packets are held; a jump of more than 65536 in the
   sequence restarts the stream; malformed datagrams are counted, never fatal. `stats()` reports received and
   delivered per leg, duplicates, malformed, lost, reordered, restarts and images (complete or not).
+- **UDP** (`net`, T3): `Stream::start(format, legs, link_offset_us)` opens one socket per leg (one or two; a multicast
+  group is joined on the given interface, `SO_REUSEADDR`, an 8 MiB receive buffer whose granted size is reported),
+  one thread per leg with a 2 ms receive timeout (so a quiet network still gives up a gap), all feeding one
+  `Receiver`. `take_image()` returns the newest finished image; images a newer one replaced are counted
+  (`missed_by_consumer`), so the receive threads never wait for the consumer. A panicking thread is caught and
+  reported (`failed`); socket errors are counted. Tests run over loopback unicast.
 
 ## Tests
 

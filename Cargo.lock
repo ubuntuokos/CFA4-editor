@@ -2981,6 +2981,7 @@ name = "cfa4-st2110"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
+ "socket2",
  "thiserror 2.0.21",
 ]
 
