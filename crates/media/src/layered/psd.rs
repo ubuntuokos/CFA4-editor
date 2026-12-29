@@ -77,6 +77,8 @@ struct Raster<'a> {
     /// (channel id, compressed data including the compression word)
     channels: Vec<(i16, &'a [u8])>,
     mask: Option<Mask>,
+    /// Masks of the enclosing groups, with their channel data.
+    group_masks: Vec<(Mask, &'a [u8])>,
 }
 
 pub(super) struct Psd<'a> {
@@ -203,7 +205,7 @@ fn record<'a>(c: &mut Cur<'a>) -> Result<Record<'a>, MediaError> {
         notes,
         kind: Kind::Raster(0),
     };
-    Ok(Record { layer, raster: Raster { rect: r, channels: Vec::new(), mask }, lengths, section, section_blend })
+    Ok(Record { layer, raster: Raster { rect: r, channels: Vec::new(), mask, group_masks: Vec::new() }, lengths, section, section_blend })
 }
 
 /// The layer records and their channel data, as a tree (bottom to top) and a list of rasters.
@@ -248,6 +250,12 @@ fn layers<'a>(mut info: Cur<'a>, rasters: &mut Vec<Raster<'a>>) -> Result<(Vec<L
                     layer.blend = b;
                 }
                 let pass_through = layer.blend == "pass";
+                // A group mask is baked into every layer of the group.
+                if let Some(mask) = rec.raster.mask.filter(|m| !m.disabled)
+                    && let Some(&(_, data)) = rec.raster.channels.iter().find(|c| c.0 == -2)
+                {
+                    mask_members(&children, rasters, mask, data);
+                }
                 layer.kind = Kind::Group { layers: children, pass_through };
             }
             _ => {
@@ -269,6 +277,19 @@ fn layers<'a>(mut info: Cur<'a>, rasters: &mut Vec<Raster<'a>>) -> Result<(Vec<L
         return Err(bad("PSD group without an end"));
     }
     Ok((stack.pop().unwrap_or_default(), merged_alpha))
+}
+
+fn mask_members<'a>(layers: &[Layer], rasters: &mut [Raster<'a>], mask: Mask, data: &'a [u8]) {
+    for layer in layers {
+        match &layer.kind {
+            Kind::Raster(i) => {
+                if let Some(r) = rasters.get_mut(*i) {
+                    r.group_masks.push((mask, data));
+                }
+            }
+            Kind::Group { layers, .. } => mask_members(layers, rasters, mask, data),
+        }
+    }
 }
 
 /// Whether the merged picture is real (image resource 1057, "version info").
@@ -512,6 +533,10 @@ impl Psd<'_> {
         if let Some(mask) = r.mask.filter(|m| !m.disabled)
             && let Some(src) = find(-2)
         {
+            let plane = channel(src, mask.rect.width, mask.rect.height, self.depth)?;
+            apply_mask(&mut data, r.rect, mask, &plane);
+        }
+        for &(mask, src) in &r.group_masks {
             let plane = channel(src, mask.rect.width, mask.rect.height, self.depth)?;
             apply_mask(&mut data, r.rect, mask, &plane);
         }

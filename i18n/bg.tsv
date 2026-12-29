@@ -7136,3 +7136,18 @@ export.summary	Low	ниско
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Получателят на KDM е зададеният сертификат на целевото устройство (ST 430-1 раздел 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM няма ключ, който композицията му не използва (ST 430-1 раздел 6.3.9)
 	KDM Delivery	Доставка на KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Слоевете се смесват в линейна светлина, затова меките ръбове и полупрозрачните слоеве може да се различават от програмата за рисуване. За точно съвпадение с файла импортирайте обединено.
+	The file stores no merged picture: it was built from the layers.	Файлът не съдържа обединено изображение: то е изградено от слоевете.
+	16 bits per channel were reduced to 8.	16 бита на канал са намалени до 8.
+	Text came in as pixels and cannot be edited.	Текстът е внесен като пиксели и не може да се редактира.
+	A smart object came in as its stored pixels.	Интелигентен обект е внесен със запазените си пиксели.
+	Layer effects were left out.	Ефектите на слоя са пропуснати.
+	A vector mask was left out.	Векторна маска е пропусната.
+	An adjustment or fill layer was left out.	Коригиращ или запълващ слой е пропуснат.
+	Layer data that is not understood was skipped.	Неразпознати данни за слой са пропуснати.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Изрязваща маска е приложена към прозрачността на слоя; преместването на слоя го отдалечава от основата.
+	Clipping to a group is not supported: the layer was imported unclipped.	Изрязване спрямо група не се поддържа: слоят е импортиран без изрязване.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Режимът svg:plus е импортиран като Linear Dodge (Add), което само го приближава.
+	The blend mode is not supported and was imported as Normal.	Режимът на смесване не се поддържа и е импортиран като Normal.
+	A pass-through group with less than full opacity can look different.	Преминаваща група с непълна непрозрачност може да изглежда различно.
+	An empty layer was left out.	Празен слой е пропуснат.

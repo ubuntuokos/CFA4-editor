@@ -7136,3 +7136,18 @@ export.summary	Low	დაბალი
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM-ის ადრესატი მითითებული სამიზნე მოწყობილობის სერტიფიკატია (ST 430-1 ნაწილი 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-ში არ არის გასაღები, რომელსაც მისი კომპოზიცია არ იყენებს (ST 430-1 ნაწილი 6.3.9)
 	KDM Delivery	KDM-ის მიწოდება
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	ფენები წრფივ სინათლეში ერევა, ამიტომ რბილი კიდეები და ნახევრად გამჭვირვალე ფენები შეიძლება განსხვავდებოდეს სახატავი პროგრამისგან. ფაილთან ზუსტი დამთხვევისთვის იმპორტი გაერთიანებულად გააკეთეთ.
+	The file stores no merged picture: it was built from the layers.	ფაილი არ შეიცავს გაერთიანებულ გამოსახულებას: ის ფენებიდან აიგო.
+	16 bits per channel were reduced to 8.	არხზე 16 ბიტი 8-მდე შემცირდა.
+	Text came in as pixels and cannot be edited.	ტექსტი პიქსელებად შემოვიდა და ვერ რედაქტირდება.
+	A smart object came in as its stored pixels.	ჭკვიანი ობიექტი შენახული პიქსელებით შემოვიდა.
+	Layer effects were left out.	ფენის ეფექტები გამოტოვებულია.
+	A vector mask was left out.	ვექტორული ნიღაბი გამოტოვებულია.
+	An adjustment or fill layer was left out.	კორექციის ან შევსების ფენა გამოტოვებულია.
+	Layer data that is not understood was skipped.	გაუგებარი ფენის მონაცემები გამოტოვებულია.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	ამოჭრის ნიღაბი ფენის გამჭვირვალობას მიესადაგა; ფენის გადაადგილება მას ფუძეს აშორებს.
+	Clipping to a group is not supported: the layer was imported unclipped.	ჯგუფზე ამოჭრა არ არის მხარდაჭერილი: ფენა ამოჭრის გარეშე შემოვიდა.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	რეჟიმი svg:plus შემოვიდა როგორც Linear Dodge (Add), რაც მხოლოდ მიახლოებაა.
+	The blend mode is not supported and was imported as Normal.	შერევის რეჟიმი არ არის მხარდაჭერილი და Normal-ად შემოვიდა.
+	A pass-through group with less than full opacity can look different.	გამტარი ჯგუფი არასრული გაუმჭვირვალობით შეიძლება სხვაგვარად გამოიყურებოდეს.
+	An empty layer was left out.	ცარიელი ფენა გამოტოვებულია.

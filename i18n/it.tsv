@@ -7133,3 +7133,18 @@
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Il destinatario del KDM è il certificato del dispositivo di destinazione indicato (ST 430-1 sezione 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	Il KDM non ha chiavi che la sua composizione non usi (ST 430-1 sezione 6.3.9)
 	KDM Delivery	Consegna del KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	I livelli sono miscelati in luce lineare, quindi bordi morbidi e livelli semitrasparenti possono differire dal programma di disegno. Importa unito per corrispondere esattamente al file.
+	The file stores no merged picture: it was built from the layers.	Il file non contiene un'immagine unita: è stata creata dai livelli.
+	16 bits per channel were reduced to 8.	I 16 bit per canale sono stati ridotti a 8.
+	Text came in as pixels and cannot be edited.	Il testo è entrato come pixel e non può essere modificato.
+	A smart object came in as its stored pixels.	Un oggetto avanzato è entrato con i pixel memorizzati.
+	Layer effects were left out.	Gli effetti di livello sono stati omessi.
+	A vector mask was left out.	Una maschera vettoriale è stata omessa.
+	An adjustment or fill layer was left out.	Un livello di regolazione o di riempimento è stato omesso.
+	Layer data that is not understood was skipped.	I dati di livello non riconosciuti sono stati saltati.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Una maschera di ritaglio è stata applicata alla trasparenza del livello; spostando il livello lo si allontana dalla base.
+	Clipping to a group is not supported: the layer was imported unclipped.	Il ritaglio su un gruppo non è supportato: il livello è stato importato senza ritaglio.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	La modalità svg:plus è stata importata come Linear Dodge (Add), che la approssima soltanto.
+	The blend mode is not supported and was imported as Normal.	La modalità di fusione non è supportata ed è stata importata come Normal.
+	A pass-through group with less than full opacity can look different.	Un gruppo passante con opacità inferiore al 100% può apparire diverso.
+	An empty layer was left out.	Un livello vuoto è stato omesso.

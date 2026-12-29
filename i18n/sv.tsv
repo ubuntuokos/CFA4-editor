@@ -7135,3 +7135,18 @@ export.summary	Low	låg
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM:ens mottagare är det angivna certifikatet för målenheten (ST 430-1 avsnitt 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM:en har ingen nyckel som dess komposition inte använder (ST 430-1 avsnitt 6.3.9)
 	KDM Delivery	KDM-leverans
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lagren blandas i linjärt ljus, så mjuka kanter och halvgenomskinliga lager kan skilja sig från ritprogrammet. Importera sammanslaget för att matcha filen exakt.
+	The file stores no merged picture: it was built from the layers.	Filen lagrar ingen sammanslagen bild: den byggdes från lagren.
+	16 bits per channel were reduced to 8.	16 bitar per kanal minskades till 8.
+	Text came in as pixels and cannot be edited.	Text kom in som pixlar och kan inte redigeras.
+	A smart object came in as its stored pixels.	Ett smart objekt kom in med sina lagrade pixlar.
+	Layer effects were left out.	Lagereffekter utelämnades.
+	A vector mask was left out.	En vektormask utelämnades.
+	An adjustment or fill layer was left out.	Ett justerings- eller fyllningslager utelämnades.
+	Layer data that is not understood was skipped.	Lagerdata som inte förstås hoppades över.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	En urklippsmask tillämpades på lagrets genomskinlighet; om lagret flyttas lämnar det sin bas.
+	Clipping to a group is not supported: the layer was imported unclipped.	Urklippning mot en grupp stöds inte: lagret importerades utan urklippning.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Läget svg:plus importerades som Linear Dodge (Add), vilket bara är en approximation.
+	The blend mode is not supported and was imported as Normal.	Blandningsläget stöds inte och importerades som Normal.
+	A pass-through group with less than full opacity can look different.	En genomsläppande grupp med lägre än full opacitet kan se annorlunda ut.
+	An empty layer was left out.	Ett tomt lager utelämnades.

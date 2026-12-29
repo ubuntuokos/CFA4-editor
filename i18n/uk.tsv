@@ -7116,3 +7116,18 @@
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Отримувач KDM — указаний сертифікат цільового пристрою (ST 430-1 розділ 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	У KDM немає ключа, який його композиція не використовує (ST 430-1 розділ 6.3.9)
 	KDM Delivery	Доставка KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Шари змішуються в лінійному світлі, тому м’які краї та напівпрозорі шари можуть відрізнятися від програми малювання. Для точної відповідності файлу імпортуйте об’єднане зображення.
+	The file stores no merged picture: it was built from the layers.	Файл не містить об’єднаного зображення: його побудовано із шарів.
+	16 bits per channel were reduced to 8.	16 біт на канал зменшено до 8.
+	Text came in as pixels and cannot be edited.	Текст імпортовано як пікселі, його не можна редагувати.
+	A smart object came in as its stored pixels.	Смарт-об’єкт імпортовано зі збереженими пікселями.
+	Layer effects were left out.	Ефекти шару пропущено.
+	A vector mask was left out.	Векторну маску пропущено.
+	An adjustment or fill layer was left out.	Коригувальний шар або шар заливки пропущено.
+	Layer data that is not understood was skipped.	Нерозпізнані дані шару пропущено.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Обтравну маску застосовано до прозорості шару; переміщення шару відриває його від основи.
+	Clipping to a group is not supported: the layer was imported unclipped.	Обтравка за групою не підтримується: шар імпортовано без обтравки.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Режим svg:plus імпортовано як Linear Dodge (Add), що лише наближає його.
+	The blend mode is not supported and was imported as Normal.	Режим накладання не підтримується, імпортовано як Normal.
+	A pass-through group with less than full opacity can look different.	Наскрізна група з неповною непрозорістю може виглядати інакше.
+	An empty layer was left out.	Порожній шар пропущено.

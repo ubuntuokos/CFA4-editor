@@ -7133,3 +7133,18 @@ export.summary	Low	laag
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	De ontvanger van de KDM is het opgegeven certificaat van het doelapparaat (ST 430-1 sectie 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	De KDM heeft geen sleutel die zijn compositie niet gebruikt (ST 430-1 sectie 6.3.9)
 	KDM Delivery	KDM-levering
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lagen worden in lineair licht gemengd, dus zachte randen en halftransparante lagen kunnen afwijken van het tekenprogramma. Importeer samengevoegd om exact met het bestand overeen te komen.
+	The file stores no merged picture: it was built from the layers.	Het bestand bevat geen samengevoegde afbeelding: die is uit de lagen opgebouwd.
+	16 bits per channel were reduced to 8.	16 bits per kanaal zijn teruggebracht tot 8.
+	Text came in as pixels and cannot be edited.	Tekst is als pixels binnengekomen en kan niet worden bewerkt.
+	A smart object came in as its stored pixels.	Een slim object is met de opgeslagen pixels binnengekomen.
+	Layer effects were left out.	Laageffecten zijn weggelaten.
+	A vector mask was left out.	Een vectormasker is weggelaten.
+	An adjustment or fill layer was left out.	Een aanpassings- of vullaag is weggelaten.
+	Layer data that is not understood was skipped.	Onbegrepen laaggegevens zijn overgeslagen.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Een uitknipmasker is op de transparantie van de laag toegepast; de laag verplaatsen haalt die weg van de basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Uitknippen op een groep wordt niet ondersteund: de laag is zonder uitknippen geïmporteerd.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	De modus svg:plus is geïmporteerd als Linear Dodge (Add), wat slechts een benadering is.
+	The blend mode is not supported and was imported as Normal.	De overvloeimodus wordt niet ondersteund en is als Normal geïmporteerd.
+	A pass-through group with less than full opacity can look different.	Een doorlaatgroep met minder dan volledige dekking kan er anders uitzien.
+	An empty layer was left out.	Een lege laag is weggelaten.

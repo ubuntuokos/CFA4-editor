@@ -7135,3 +7135,18 @@ export.summary	Low	төмен
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM алушысы – көрсетілген мақсатты құрылғының сертификаты (ST 430-1 бөлім 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-де композиция қолданбайтын кілт жоқ (ST 430-1 бөлім 6.3.9)
 	KDM Delivery	KDM жеткізу
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Қабаттар сызықтық жарықта араластырылады, сондықтан жұмсақ жиектер мен жартылай мөлдір қабаттар сурет салу бағдарламасынан өзгеше болуы мүмкін. Файлға дәл сәйкес болу үшін біріктірілген күйде импорттаңыз.
+	The file stores no merged picture: it was built from the layers.	Файлда біріктірілген сурет жоқ: ол қабаттардан құрастырылды.
+	16 bits per channel were reduced to 8.	Арнаға 16 бит 8 битке дейін азайтылды.
+	Text came in as pixels and cannot be edited.	Мәтін пиксель ретінде енгізілді және оны өңдеу мүмкін емес.
+	A smart object came in as its stored pixels.	Смарт нысан сақталған пиксельдерімен енгізілді.
+	Layer effects were left out.	Қабат әсерлері қалдырылды.
+	A vector mask was left out.	Векторлық маска қалдырылды.
+	An adjustment or fill layer was left out.	Түзету немесе толтыру қабаты қалдырылды.
+	Layer data that is not understood was skipped.	Танылмаған қабат деректері өткізіп жіберілді.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Қию маскасы қабаттың мөлдірлігіне қолданылды; қабатты жылжытса, ол негізінен ажырайды.
+	Clipping to a group is not supported: the layer was imported unclipped.	Топқа қию қолдау таппайды: қабат қиылмай импортталды.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus режимі Linear Dodge (Add) ретінде импортталды, бұл тек жуық мән.
+	The blend mode is not supported and was imported as Normal.	Араластыру режимі қолдау таппайды және Normal ретінде импортталды.
+	A pass-through group with less than full opacity can look different.	Толық емес мөлдірсіздігі бар өткізгіш топ басқаша көрінуі мүмкін.
+	An empty layer was left out.	Бос қабат қалдырылды.

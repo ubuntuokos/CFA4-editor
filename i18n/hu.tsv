@@ -7400,3 +7400,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	A KDM címzettje a megadott célkészülék-tanúsítvány (ST 430-1 szakasz 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	A KDM-ben nincs olyan kulcs, amelyet a kompozíciója nem használ (ST 430-1 szakasz 6.3.9)
 	KDM Delivery	KDM-kézbesítés
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	A rétegek lineáris fényben keverednek, ezért a lágy élek és a félig átlátszó rétegek eltérhetnek a rajzprogramban látottól. A fájllal pontosan egyező eredményhez importáld egyesítve.
+	The file stores no merged picture: it was built from the layers.	A fájl nem tárol egyesített képet: a rétegekből készült el.
+	16 bits per channel were reduced to 8.	A csatornánkénti 16 bit 8 bitre csökkent.
+	Text came in as pixels and cannot be edited.	A szöveg képpontokként került be, nem szerkeszthető.
+	A smart object came in as its stored pixels.	Az intelligens objektum a tárolt képpontjaival került be.
+	Layer effects were left out.	A réteghatások kimaradtak.
+	A vector mask was left out.	Egy vektormaszk kimaradt.
+	An adjustment or fill layer was left out.	Egy korrekciós vagy kitöltőréteg kimaradt.
+	Layer data that is not understood was skipped.	Az ismeretlen rétegadat kimaradt.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	A vágómaszk a réteg átlátszóságába került; a réteg mozgatása elválasztja az alapjától.
+	Clipping to a group is not supported: the layer was imported unclipped.	Csoportra vágás nem támogatott: a réteg vágás nélkül került be.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Az svg:plus mód Linear Dodge (Add) módként került be, ami csak közelítés.
+	The blend mode is not supported and was imported as Normal.	A keverési mód nem támogatott, Normal módként került be.
+	A pass-through group with less than full opacity can look different.	Az áteresztő csoport 100%-nál kisebb átlátszósággal másképp nézhet ki.
+	An empty layer was left out.	Egy üres réteg kimaradt.

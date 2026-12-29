@@ -7133,3 +7133,18 @@ export.summary	Low	nízká
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Příjemcem KDM je zadaný certifikát cílového zařízení (ST 430-1 oddíl 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM nemá klíč, který její kompozice nepoužívá (ST 430-1 oddíl 6.3.9)
 	KDM Delivery	Doručení KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Vrstvy se míchají v lineárním světle, takže měkké okraje a poloprůhledné vrstvy se mohou lišit od kreslicího programu. Pro přesnou shodu se souborem importujte sloučeně.
+	The file stores no merged picture: it was built from the layers.	Soubor neobsahuje sloučený obraz: byl sestaven z vrstev.
+	16 bits per channel were reduced to 8.	16 bitů na kanál bylo sníženo na 8.
+	Text came in as pixels and cannot be edited.	Text byl převzat jako pixely a nelze jej upravovat.
+	A smart object came in as its stored pixels.	Inteligentní objekt byl převzat s uloženými pixely.
+	Layer effects were left out.	Efekty vrstvy byly vynechány.
+	A vector mask was left out.	Vektorová maska byla vynechána.
+	An adjustment or fill layer was left out.	Vrstva úprav nebo výplně byla vynechána.
+	Layer data that is not understood was skipped.	Nerozpoznaná data vrstvy byla přeskočena.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Ořezová maska byla použita na průhlednost vrstvy; posunutím se vrstva vzdálí od svého základu.
+	Clipping to a group is not supported: the layer was imported unclipped.	Ořez na skupinu není podporován: vrstva byla importována bez ořezu.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Režim svg:plus byl importován jako Linear Dodge (Add), což je jen přibližné.
+	The blend mode is not supported and was imported as Normal.	Režim prolnutí není podporován a byl importován jako Normal.
+	A pass-through group with less than full opacity can look different.	Průchozí skupina s menší než plnou neprůhledností může vypadat jinak.
+	An empty layer was left out.	Prázdná vrstva byla vynechána.

@@ -7135,3 +7135,18 @@ export.summary	Low	matala
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM:n vastaanottaja on annettu kohdelaitteen varmenne (ST 430-1 kohta 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM:ssä ei ole avainta, jota sen sommitelma ei käytä (ST 430-1 kohta 6.3.9)
 	KDM Delivery	KDM-toimitus
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Tasot sekoitetaan lineaarisessa valossa, joten pehmeät reunat ja puoliläpinäkyvät tasot voivat poiketa piirto-ohjelmasta. Tuo yhdistettynä, niin tulos vastaa tiedostoa tarkasti.
+	The file stores no merged picture: it was built from the layers.	Tiedostossa ei ole yhdistettyä kuvaa: se koottiin tasoista.
+	16 bits per channel were reduced to 8.	16 bittiä kanavaa kohden pienennettiin 8 bittiin.
+	Text came in as pixels and cannot be edited.	Teksti tuotiin kuvapisteinä, eikä sitä voi muokata.
+	A smart object came in as its stored pixels.	Älyobjekti tuotiin tallennettuine kuvapisteineen.
+	Layer effects were left out.	Tasotehosteet jätettiin pois.
+	A vector mask was left out.	Vektorimaski jätettiin pois.
+	An adjustment or fill layer was left out.	Säätö- tai täyttötaso jätettiin pois.
+	Layer data that is not understood was skipped.	Tuntemattomat tasotiedot ohitettiin.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Leikkausmaski lisättiin tason läpinäkyvyyteen; tason siirtäminen irrottaa sen pohjastaan.
+	Clipping to a group is not supported: the layer was imported unclipped.	Ryhmään leikkaamista ei tueta: taso tuotiin leikkaamatta.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Tila svg:plus tuotiin Linear Dodge (Add) -tilana, joka vain likimain vastaa sitä.
+	The blend mode is not supported and was imported as Normal.	Sekoitustilaa ei tueta, ja se tuotiin Normal-tilana.
+	A pass-through group with less than full opacity can look different.	Läpäisevä ryhmä, jonka peittävyys on alle täyden, voi näyttää erilaiselta.
+	An empty layer was left out.	Tyhjä taso jätettiin pois.

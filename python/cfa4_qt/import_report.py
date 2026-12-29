@@ -76,7 +76,8 @@ def summary_line(entries: list[dict[str, Any]]) -> str:
 
 def row_text(entry: dict[str, Any]) -> str:
     where = entry.get("location")
-    text = str(entry.get("message", ""))
+    # fixed sentences of the engine are in the catalogs; others come through unchanged
+    text = tr(str(entry.get("message", "")))
     count = entry_count(entry)
     if count > 1:
         text = f"{text} (×{count})"

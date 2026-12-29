@@ -7133,3 +7133,18 @@ export.summary	Low	thấp
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Người nhận KDM là chứng chỉ thiết bị đích đã cho (ST 430-1 mục 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM không có khóa nào mà bố cục của nó không dùng (ST 430-1 mục 6.3.9)
 	KDM Delivery	Chuyển giao KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Các lớp được trộn trong ánh sáng tuyến tính, nên cạnh mềm và lớp bán trong suốt có thể khác với phần mềm vẽ. Hãy nhập ảnh đã gộp để khớp chính xác với tệp.
+	The file stores no merged picture: it was built from the layers.	Tệp không lưu ảnh đã gộp: ảnh được dựng từ các lớp.
+	16 bits per channel were reduced to 8.	16 bit mỗi kênh đã giảm xuống 8.
+	Text came in as pixels and cannot be edited.	Văn bản được nhập dưới dạng điểm ảnh và không thể chỉnh sửa.
+	A smart object came in as its stored pixels.	Đối tượng thông minh được nhập bằng điểm ảnh đã lưu.
+	Layer effects were left out.	Hiệu ứng lớp đã bị bỏ qua.
+	A vector mask was left out.	Mặt nạ vectơ đã bị bỏ qua.
+	An adjustment or fill layer was left out.	Lớp điều chỉnh hoặc lớp tô đã bị bỏ qua.
+	Layer data that is not understood was skipped.	Dữ liệu lớp không hiểu được đã bị bỏ qua.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Mặt nạ cắt đã được áp vào độ trong suốt của lớp; di chuyển lớp sẽ tách nó khỏi lớp nền.
+	Clipping to a group is not supported: the layer was imported unclipped.	Không hỗ trợ cắt theo nhóm: lớp được nhập mà không cắt.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Chế độ svg:plus được nhập thành Linear Dodge (Add), chỉ gần đúng.
+	The blend mode is not supported and was imported as Normal.	Chế độ hòa trộn không được hỗ trợ và được nhập thành Normal.
+	A pass-through group with less than full opacity can look different.	Nhóm xuyên qua có độ mờ dưới 100% có thể trông khác.
+	An empty layer was left out.	Một lớp trống đã bị bỏ qua.

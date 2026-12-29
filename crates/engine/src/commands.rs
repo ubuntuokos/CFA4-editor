@@ -1585,7 +1585,7 @@ fn build() -> Vec<CommandSpec> {
                 Ok(json!({"items": ids.iter().map(|i| i.0).collect::<Vec<_>>()}))
             }
         ),
-        cmd!("file.import", "Import…", ["File"], Some("Cmd+I"), r#"{"paths":[str],"bin":binId?,"imageSequence":bool?,"replace":bool?}"#, always, |s, p| {
+        cmd!("file.import", "Import…", ["File"], Some("Cmd+I"), r#"{"paths":[str],"bin":binId?,"imageSequence":bool?,"replace":bool?,"layered":"merged"|"layers"=merged}"#, always, |s, p| {
             let bin = u64_p(p, "bin").map(cfa4_project::BinId);
             let paths: Vec<String> = match p.get("paths").and_then(Value::as_array) {
                 Some(a) => a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect(),
@@ -1594,6 +1594,11 @@ fn build() -> Vec<CommandSpec> {
             if paths.is_empty() {
                 return Err(bad("file.import", "need `paths`"));
             }
+            let layers = match str_p(p, "layered") {
+                None | Some("merged") => false,
+                Some("layers") => true,
+                Some(other) => return Err(bad("file.import", format!("unknown `layered` value {other:?}: use merged or layers"))),
+            };
             if bool_p(p, "replace").unwrap_or(false) {
                 let name = s.project.name.clone();
                 s.execute("file.newProject", json!({ "name": name }))?;
@@ -1614,7 +1619,21 @@ fn build() -> Vec<CommandSpec> {
                 if clip_files.contains(&path) {
                     continue;
                 }
-                if as_sequence || (detect && detect_image_sequence(s, &path)) {
+                // PSD / OpenRaster: the merged picture imports like any still below.
+                if crate::layered_import::is_layered(&path) {
+                    if layers {
+                        match crate::layered_import::import_layers(s, &path, bin) {
+                            Ok(r) => {
+                                sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
+                                reports.push(r);
+                            }
+                            Err(e) => errors.push(e.to_string()),
+                        }
+                        continue;
+                    }
+                    reports.extend(s.services.read_file(&path).ok().and_then(|b| crate::layered_import::merged_report(&b)));
+                }
+                if as_sequence || (detect && !crate::layered_import::is_layered(&path) && detect_image_sequence(s, &path)) {
                     match import_image_sequence(s, &path, bin) {
                         Ok((id, frames, missing)) => {
                             ids.push(id.0);

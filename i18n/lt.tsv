@@ -7136,3 +7136,18 @@ export.summary	Low	žema
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM gavėjas yra nurodytas tikslinio įrenginio sertifikatas (ST 430-1 skyrius 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM neturi rakto, kurio jo kompozicija nenaudoja (ST 430-1 skyrius 6.3.9)
 	KDM Delivery	KDM pristatymas
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Sluoksniai maišomi tiesinėje šviesoje, todėl minkšti kraštai ir pusiau skaidrūs sluoksniai gali skirtis nuo piešimo programos. Kad tiksliai atitiktų failą, importuokite sujungtą.
+	The file stores no merged picture: it was built from the layers.	Faile nėra sujungto vaizdo: jis sukurtas iš sluoksnių.
+	16 bits per channel were reduced to 8.	16 bitų kanalui sumažinta iki 8.
+	Text came in as pixels and cannot be edited.	Tekstas perkeltas kaip pikseliai ir jo redaguoti negalima.
+	A smart object came in as its stored pixels.	Išmanusis objektas perkeltas su išsaugotais pikseliais.
+	Layer effects were left out.	Sluoksnio efektai praleisti.
+	A vector mask was left out.	Vektorinė kaukė praleista.
+	An adjustment or fill layer was left out.	Koregavimo arba užpildo sluoksnis praleistas.
+	Layer data that is not understood was skipped.	Nesuprantami sluoksnio duomenys praleisti.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Apkarpymo kaukė pritaikyta sluoksnio skaidrumui; perkeliant sluoksnį jis atsiskiria nuo pagrindo.
+	Clipping to a group is not supported: the layer was imported unclipped.	Apkarpymas pagal grupę nepalaikomas: sluoksnis importuotas neapkarpytas.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Režimas svg:plus importuotas kaip Linear Dodge (Add), kuris jį tik apytiksliai atitinka.
+	The blend mode is not supported and was imported as Normal.	Maišymo režimas nepalaikomas ir importuotas kaip Normal.
+	A pass-through group with less than full opacity can look different.	Praleidžianti grupė su mažesniu nei visu nepermatomumu gali atrodyti kitaip.
+	An empty layer was left out.	Tuščias sluoksnis praleistas.

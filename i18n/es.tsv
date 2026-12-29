@@ -7160,3 +7160,18 @@
 	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	El destinatario del KDM es el certificado del dispositivo de destino indicado (ST 430-1 sección 6.3.2)
 	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	El KDM no tiene ninguna clave que su composición no use (ST 430-1 sección 6.3.9)
 	KDM Delivery	Entrega de KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Las capas se mezclan en luz lineal, por lo que los bordes suaves y las capas semitransparentes pueden diferir del programa de dibujo. Importa combinado para que coincida exactamente con el archivo.
+	The file stores no merged picture: it was built from the layers.	El archivo no guarda una imagen combinada: se creó a partir de las capas.
+	16 bits per channel were reduced to 8.	Los 16 bits por canal se redujeron a 8.
+	Text came in as pixels and cannot be edited.	El texto entró como píxeles y no se puede editar.
+	A smart object came in as its stored pixels.	Un objeto inteligente entró con sus píxeles guardados.
+	Layer effects were left out.	Se omitieron los efectos de capa.
+	A vector mask was left out.	Se omitió una máscara vectorial.
+	An adjustment or fill layer was left out.	Se omitió una capa de ajuste o de relleno.
+	Layer data that is not understood was skipped.	Se saltaron datos de capa que no se entienden.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Se aplicó una máscara de recorte a la transparencia de la capa; mover la capa la separa de su base.
+	Clipping to a group is not supported: the layer was imported unclipped.	No se admite recortar sobre un grupo: la capa se importó sin recorte.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	El modo svg:plus se importó como Linear Dodge (Add), que solo lo aproxima.
+	The blend mode is not supported and was imported as Normal.	El modo de fusión no se admite y se importó como Normal.
+	A pass-through group with less than full opacity can look different.	Un grupo de paso directo con opacidad inferior al 100 % puede verse distinto.
+	An empty layer was left out.	Se omitió una capa vacía.
