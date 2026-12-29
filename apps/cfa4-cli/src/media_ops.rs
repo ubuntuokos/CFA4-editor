@@ -53,7 +53,7 @@ fn list() -> Value {
                 Output::RequiredUnless(k) => json!({"requiredUnless": k}),
             };
             let params: Vec<Value> = o.params.iter().map(|p| json!({"key": p.key, "flag": p.flag, "type": kind_text(&p.kind)})).collect();
-            json!({"operation": o.name, "role": o.role, "inputs": [o.min_inputs, o.max_inputs], "output": output, "outputExtensions": o.out_exts, "params": params, "note": o.note})
+            json!({"operation": o.name, "role": o.role, "inputs": [o.min_inputs, o.max_inputs], "output": output, "outputExtensions": o.out_exts, "audioTracks": o.tracks, "params": params, "note": o.note})
         })
         .collect();
     json!({"pin": {"version": runtime::PINNED_VERSION, "commit": runtime::PINNED_COMMIT}, "operations": ops})

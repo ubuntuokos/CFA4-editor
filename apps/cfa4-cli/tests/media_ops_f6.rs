@@ -304,11 +304,10 @@ fn ac06_a_late_audio_start_is_reported_and_kept() {
     assert!(((start("audio") - start("video")) - skew).abs() <= 0.042, "reported skew {skew}, file {probe}");
 }
 
-/// AC-06 (a), many audio tracks: every audio stream of the input must be in the output unless the operation's
-/// contract leaves it out. The skill's `cut` and `loudness` map the first audio stream only, and its contract does
-/// not say so. Waiting for a decision (see the PR); run with `--ignored` to see it.
+/// AC-06 (a), many audio tracks (plan 1.5): every audio track of the input is in the output, the same cut on
+/// each, and `loudness` works on each track by itself. The skill keeps only the first track, so the adapter runs
+/// it per track and joins the results.
 #[test]
-#[ignore = "AC-06 (a): the skill keeps only the first audio stream of a multi-track input; awaiting the owner's decision"]
 fn ac06_every_audio_track_survives() {
     let env = env_or_skip!("ac06m");
     let pink2 = "anoisesrc=d=12:c=brown:r=48000:a=0.2:seed=9";
@@ -319,6 +318,29 @@ fn ac06_every_audio_track_survives() {
         let n = env.probe(&out)["streams"].as_array().unwrap().iter().filter(|s| s["codec_type"] == "audio").count();
         assert_eq!(n, 2, "{op}");
     }
+}
+
+/// AC-06 (a), plan 1.5: `audioTracks` picks the tracks `loudness` runs on (the others pass unchanged), `dropTracks`
+/// leaves a track out on request only, and the sidecar says what happened to each track.
+#[test]
+fn ac06_track_choice_is_kept_and_recorded() {
+    let env = env_or_skip!("ac06s");
+    let pink2 = "anoisesrc=d=12:c=brown:r=48000:a=0.2:seed=9";
+    let src = env.make("multi.mov", Some(VIDEO), &[PINK, pink2], &["-map", "0:v", "-map", "1:a", "-map", "2:a", "-c:v", "prores_ks", "-c:a", "pcm_s16le"]);
+    let audio = |m: &Path| env.probe(m)["streams"].as_array().unwrap().iter().filter(|s| s["codec_type"] == "audio").count();
+    let side = |out: &str| -> Value { serde_json::from_slice(&std::fs::read(env.work(&format!("{out}.provenance.json"))).unwrap()).unwrap() };
+
+    let out = env.work("sel.mov");
+    env.run("loudness", &[&src], &out, json!({"lufs": -14.0, "truePeak": -1.0, "audioTracks": [1]}));
+    assert_eq!(audio(&out), 2);
+    let rec = &side("sel.mov")["audioTracks"];
+    assert_eq!((rec["sourceTracks"].as_u64(), &rec["processed"], &rec["unchanged"]), (Some(2), &json!([1]), &json!([0])));
+
+    let out = env.work("drop.mov");
+    env.run("cut", &[&src], &out, json!({"start": 1.0, "end": 5.0, "accurate": true, "dropTracks": [1]}));
+    assert_eq!(audio(&out), 1);
+    let rec = &side("drop.mov")["audioTracks"];
+    assert_eq!((&rec["processed"], &rec["dropped"]), (&json!([0]), &json!([1])));
 }
 
 /// AC-14 against the real skill: the sidecar matches the disk and carries the skill's own report fields.

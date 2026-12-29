@@ -7,10 +7,11 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::Reject;
-use crate::catalog::{self, Kind, Operation, Output, Param};
+use crate::catalog::{self, Kind, Operation, Output, Param, Tracks};
 use crate::paths;
 use crate::request::Request;
 use crate::runtime::Runtime;
+use crate::tracks::TrackSel;
 
 /// A file the run writes: under `staging` until it is committed to `final_path` (a hard link, so an
 /// existing file is never replaced; plan "Részleges kimenet nem végleges").
@@ -35,6 +36,8 @@ pub struct Plan {
     pub inputs: Vec<PathBuf>,
     pub commits: Vec<Commit>,
     pub timeout_seconds: u64,
+    /// The audio tracks the request chose (plan AC-06 a); empty for an operation without a media output.
+    pub tracks: TrackSel,
 }
 
 fn bad(op: &Operation, key: &str, reason: impl Into<String>) -> Reject {
@@ -125,10 +128,20 @@ pub fn build(req: &Request, rt: &Runtime, run_tag: &str) -> Result<Plan, Reject>
     // parameters: every key must be listed
     let mut flags = Vec::new();
     let mut commits = Vec::new();
-    for key in req.params.keys() {
-        if op.param(key).is_none() {
-            return Err(Reject::UnknownParam { op: op.name, key: key.chars().take(64).collect() });
+    // `audioTracks` and `dropTracks` are the adapter's own keys (not skill flags): they are listed per operation
+    let mut tracks = TrackSel::default();
+    for (key, value) in &req.params {
+        match key.as_str() {
+            "dropTracks" if op.tracks != Tracks::None => tracks.drop = TrackSel::parse(op.name, key, value)?,
+            "audioTracks" if op.tracks == Tracks::Select => tracks.audio = Some(TrackSel::parse(op.name, key, value)?),
+            _ if op.param(key).is_some() => {}
+            _ => return Err(Reject::UnknownParam { op: op.name, key: key.chars().take(64).collect() }),
         }
+    }
+    if let Some(audio) = &tracks.audio
+        && let Some(both) = audio.iter().find(|t| tracks.drop.contains(t))
+    {
+        return Err(bad(op, "audioTracks", format!("track {both} is also in dropTracks")));
     }
     for p in op.params {
         if let Some(value) = req.params.get(p.key)
@@ -181,5 +194,5 @@ pub fn build(req: &Request, rt: &Runtime, run_tag: &str) -> Result<Plan, Reject>
         ("PYTHONDONTWRITEBYTECODE".into(), "1".into()),
         ("PYTHONNOUSERSITE".into(), "1".into()),
     ];
-    Ok(Plan { operation: op.name, program: rt.python.clone(), args, env, work_dir, inputs, commits, timeout_seconds: timeout })
+    Ok(Plan { operation: op.name, program: rt.python.clone(), args, env, work_dir, inputs, commits, timeout_seconds: timeout, tracks })
 }

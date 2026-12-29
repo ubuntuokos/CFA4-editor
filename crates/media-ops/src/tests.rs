@@ -536,3 +536,30 @@ mod outcomes {
         assert_eq!(classify(Exit::Signal, b"", false).kind, Some(Kind::Cancelled));
     }
 }
+
+#[test]
+fn track_selection_keys_are_checked_per_operation() {
+    let (work, media) = setup("trk");
+    let mut v = base(&work, &media, "loudness");
+    v["output"] = json!(work.s("out.mov"));
+    v["params"] = json!({"audioTracks": [1, 0], "dropTracks": [2]});
+    let p = plan::build(&request(v.clone()), &rt(), "n1").unwrap();
+    assert_eq!(p.tracks.audio, Some(vec![0, 1]));
+    assert_eq!(p.tracks.drop, vec![2]);
+    assert!(!p.args.iter().any(|a| a.contains("Tracks")), "the adapter's keys never reach the skill");
+
+    // a track both processed and dropped, a repeated track, a huge number and a non-list are refused
+    for params in [json!({"audioTracks": [1], "dropTracks": [1]}), json!({"audioTracks": [1, 1]}), json!({"dropTracks": [9999]}), json!({"dropTracks": 1})] {
+        v["params"] = params;
+        assert!(matches!(rejected(plan::build(&request(v.clone()), &rt(), "n1")), Reject::BadParam { .. }));
+    }
+
+    // `audioTracks` belongs to loudness only; probe takes neither key
+    let mut c = base(&work, &media, "cut");
+    c["output"] = json!(work.s("cut.mov"));
+    c["params"] = json!({"start": 0, "end": 1, "audioTracks": [0]});
+    assert!(matches!(rejected(plan::build(&request(c.clone()), &rt(), "n1")), Reject::UnknownParam { .. }));
+    let mut p0 = base(&work, &media, "probe");
+    p0["params"] = json!({"dropTracks": [0]});
+    assert!(matches!(rejected(plan::build(&request(p0), &rt(), "n1")), Reject::UnknownParam { .. }));
+}
