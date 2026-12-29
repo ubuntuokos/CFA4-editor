@@ -1505,6 +1505,30 @@
 	Client	Cliente
 	Clip	Clip
 	Cloner…	Clonador…
+	Aligned	Alineado
+	Clear All Strokes	Borrar todos los trazos
+	Clone source: {x}, {y}	Origen de clonación: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+clic en la imagen para definir el origen de clonación.
+	Delete Stroke	Eliminar trazo
+	Erase	Borrador
+	Flow	Flujo
+	Hardness	Dureza
+	Mirror source	Reflejar origen
+	No clone source: Ctrl+click on the picture.	Sin origen de clonación: Ctrl+clic en la imagen.
+	Opacity follows pressure	La opacidad sigue la presión
+	Paint on monitor	Pintar en el monitor
+	Paint this frame only	Pintar solo este fotograma
+	Sample earlier strokes	Muestrear también los trazos anteriores
+	Show source under the pointer	Mostrar el origen bajo el puntero
+	Size follows pressure	El tamaño sigue la presión
+	Source frame offset	Desfase de fotogramas del origen
+	Source rotation	Rotación del origen
+	Source scale	Escala del origen
+	Spacing	Espaciado
+	Stroke {n}: {tool}	Trazo {n}: {tool}
+	Strokes	Trazos
+	The source is outside the picture: nothing is painted here.	El origen está fuera de la imagen: aquí no se pinta nada.
+	Tool	Herramienta
 	Clip Level	Nivel del clip
 	Clipping	Recorte
 	Clock Wipe	Barrido de reloj

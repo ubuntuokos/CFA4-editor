@@ -115,6 +115,29 @@
 	Clear Selected Marker	Kijelölt jelölő törlése
 	Clip	Klip
 	Cloner…	Klónozó…
+	Aligned	Igazított
+	Clear All Strokes	Minden vonás törlése
+	Clone source: {x}, {y}	Klónforrás: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	A klónforrás megadásához Ctrl+kattintás a képen.
+	Delete Stroke	Vonás törlése
+	Erase	Radír
+	Hardness	Keménység
+	Mirror source	Forrás tükrözése
+	No clone source: Ctrl+click on the picture.	Nincs klónforrás: Ctrl+kattintás a képen.
+	Opacity follows pressure	Az átlátszatlanság a nyomást követi
+	Paint on monitor	Festés a monitoron
+	Paint this frame only	Csak ezen a képkockán fessen
+	Sample earlier strokes	A korábbi vonásokból is mintázzon
+	Show source under the pointer	Forrás mutatása a kurzor alatt
+	Size follows pressure	A méret a nyomást követi
+	Source frame offset	Forrás képkocka-eltolása
+	Source rotation	Forrás forgatása
+	Source scale	Forrás méretezése
+	Spacing	Térköz
+	Stroke {n}: {tool}	{n}. vonás: {tool}
+	Strokes	Vonások
+	The source is outside the picture: nothing is painted here.	A forrás a képen kívül van: ide semmi nem kerül.
+	Tool	Eszköz
 	Particle Emitter…	Részecske-kibocsátó…
 	Close	Bezárás
 	Close All Other Projects	Minden más projekt bezárása

@@ -109,6 +109,30 @@
 	Clear Selected Marker	清除所選標記
 	Clip	剪輯
 	Cloner…	複製器…
+	Aligned	對齊
+	Clear All Strokes	清除所有筆觸
+	Clone source: {x}, {y}	仿製來源：{x}, {y}
+	Ctrl+click on the picture to set the clone source.	按住 Ctrl 點選畫面以設定仿製來源。
+	Delete Stroke	刪除筆觸
+	Erase	橡皮擦
+	Flow	流量
+	Hardness	硬度
+	Mirror source	鏡像來源
+	No clone source: Ctrl+click on the picture.	沒有仿製來源：請按住 Ctrl 點選畫面。
+	Opacity follows pressure	不透明度隨壓力變化
+	Paint on monitor	在監看器上繪製
+	Paint this frame only	僅在此影格上繪製
+	Sample earlier strokes	同時取樣先前的筆觸
+	Show source under the pointer	在指標下顯示來源
+	Size follows pressure	大小隨壓力變化
+	Source frame offset	來源影格位移
+	Source rotation	來源旋轉
+	Source scale	來源縮放
+	Spacing	間距
+	Stroke {n}: {tool}	筆觸 {n}：{tool}
+	Strokes	筆觸
+	The source is outside the picture: nothing is painted here.	來源位於畫面之外：此處不會繪製任何內容。
+	Tool	工具
 	Close All Other Projects	關閉其他所有專案
 	Close All Projects	關閉所有專案
 	Close Gap	閉合間隙

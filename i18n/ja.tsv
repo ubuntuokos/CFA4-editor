@@ -1499,6 +1499,30 @@
 	Client	クライアント
 	Clip	クリップ
 	Cloner…	クローナー…
+	Aligned	整列
+	Clear All Strokes	すべてのストロークを消去
+	Clone source: {x}, {y}	クローンソース: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	画像を Ctrl+クリックしてクローンソースを指定します。
+	Delete Stroke	ストロークを削除
+	Erase	消去
+	Flow	流量
+	Hardness	硬さ
+	Mirror source	ソースを反転
+	No clone source: Ctrl+click on the picture.	クローンソースがありません: 画像を Ctrl+クリックしてください。
+	Opacity follows pressure	不透明度を筆圧に連動
+	Paint on monitor	モニターでペイント
+	Paint this frame only	このフレームのみにペイント
+	Sample earlier strokes	以前のストロークもサンプリング
+	Show source under the pointer	ポインターの下にソースを表示
+	Size follows pressure	サイズを筆圧に連動
+	Source frame offset	ソースのフレームオフセット
+	Source rotation	ソースの回転
+	Source scale	ソースの拡大縮小
+	Spacing	間隔
+	Stroke {n}: {tool}	ストローク {n}: {tool}
+	Strokes	ストローク
+	The source is outside the picture: nothing is painted here.	ソースが画像の外にあります: ここには何もペイントされません。
+	Tool	ツール
 	Clip Level	クリッピングレベル
 	Clipping	クリッピング
 	Clock Wipe	クロックワイプ

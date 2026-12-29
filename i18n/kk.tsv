@@ -6650,6 +6650,30 @@ export.summary	Low	төмен
 	The driver catalog could not be read.	Драйверлер каталогын оқу мүмкін болмады.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 мәнін көрсетеді және жарамды MainSoundConfiguration береді (RDD 52, 8.6-бөлім, ST 429-16)
 	Cloner…	Клондаушы…
+	Aligned	Тураланған
+	Clear All Strokes	Барлық жағындыларды өшіру
+	Clone source: {x}, {y}	Клондау көзі: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Клондау көзін орнату үшін суретті Ctrl+шертіңіз.
+	Delete Stroke	Жағындыны жою
+	Erase	Өшіргіш
+	Flow	Ағын
+	Hardness	Қаттылық
+	Mirror source	Көзді айналап шағылдыру
+	No clone source: Ctrl+click on the picture.	Клондау көзі жоқ: суретті Ctrl+шертіңіз.
+	Opacity follows pressure	Мөлдір еместік қысымға сәйкес
+	Paint on monitor	Мониторда сурет салу
+	Paint this frame only	Тек осы кадрда салу
+	Sample earlier strokes	Алдыңғы жағындылардан да үлгі алу
+	Show source under the pointer	Көзді меңзер астында көрсету
+	Size follows pressure	Өлшем қысымға сәйкес
+	Source frame offset	Көз кадрының ығысуы
+	Source rotation	Көзді бұру
+	Source scale	Көз масштабы
+	Spacing	Аралық
+	Stroke {n}: {tool}	{n}-жағынды: {tool}
+	Strokes	Жағындылар
+	The source is outside the picture: nothing is painted here.	Көз суреттен тыс: мұнда ештеңе салынбайды.
+	Tool	Құрал
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРАЦИЯ
