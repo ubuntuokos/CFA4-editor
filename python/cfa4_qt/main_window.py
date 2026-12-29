@@ -387,6 +387,10 @@ def result_status(command: str, result: Any) -> str | None:
         return text
     if command == "export.batchShots":
         return fmt("{n} exports queued (the Export window shows the queue)", n=count("queued"))
+    if command == "captions.import" and count("warnings"):
+        return f"{tr('Import notes')}: {count('warnings')}"
+    if command == "captions.export" and count("losses"):
+        return f"{tr('Export notes')}: {count('losses')}"
     return None
 
 
@@ -3356,6 +3360,8 @@ class MainWindow(QMainWindow):
 
     def _command_result(self, command: str, result: Any) -> None:
         """A menu command finished: refresh, and say what it did when nothing on screen shows it."""
+        if command in ("captions.import", "captions.export"):
+            self.text_panel.captions.set_report(command, result)
         text = result_status(command, result)
         if text:
             self.events.log(text)

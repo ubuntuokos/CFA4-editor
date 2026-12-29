@@ -642,7 +642,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
 
     dlg = CaptionExportDialog(None, "vtt")
     combo = dlg.findChild(QtWidgets.QComboBox, "captionExport.format")
-    assert combo.count() == 8 and dlg.chosen() == "vtt"
+    assert combo.count() == 9 and dlg.chosen() == "vtt"
     assert dlg.findChild(QtWidgets.QPushButton, "captionExport.ok") is not None
 
     class Window(QtWidgets.QMainWindow):
@@ -11273,6 +11273,17 @@ def test_text_panel(app, tmp_path: Path):
         assert wait_until(app, lambda: captions()[0].get("editLock") is True, 10_000), captions()
         table.item(0, 8).setCheckState(QtCore.Qt.CheckState.Unchecked)
         assert wait_until(app, lambda: captions()[0].get("editLock") is False, 10_000), captions()
+        # F3.2: the notes of the last import / export are shown, not dropped (AC-02); ASS is a format
+        from cfa4_qt.dialogs import CAPTION_FORMATS, caption_format
+
+        assert ("ass", "Advanced SubStation Alpha (ASS)") in CAPTION_FORMATS and caption_format("ssa") == "ass"
+        rep = tp.captions.report
+        tp.captions.set_report("captions.export", {"losses": ["Bold is not kept in SRT", "Layer 2 dropped"]})
+        assert not rep.isHidden() and "Export notes (2)" in rep.text() and "• Layer 2 dropped" in rep.text()
+        tp.captions.set_report("captions.import", {"warnings": ["event 3 overlaps event 2; cut"]})
+        assert "Import notes (1)" in rep.text() and "Export notes" not in rep.text()
+        tp.captions.set_report("captions.import", {"warnings": []})
+        assert rep.isHidden() and rep.text() == ""
         # F3.3: the style editor window adds, edits, renames, applies and deletes named styles
         def styles() -> list[dict]:
             return tp.captions.track().get("namedStyles") or []
