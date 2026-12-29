@@ -326,3 +326,7 @@ An installed package adds a studio with an entry point in the `cfa4.studios` gro
 function (`python/cfa4_qt/studio_host.py`): `host.add_panel` (closed until opened from the Window menu),
 `host.add_menu_action` (Tools, or File ▸ New with `new_project=True`), `host.engine` and `host.log`. A studio that
 fails to load is logged in the Events panel and removed; without studios nothing changes.
+
+A studio stores its screenplays, entities and dependency edges with the `story.*` methods of `cfa4-cli serve`
+(`host.engine.call("story.revision.save", …)`; the list is at the top of `crates/store/src/story_api.rs`). A save
+names the revision it was made on: a concurrent change answers `STORY_CONFLICT` and nothing is overwritten.
