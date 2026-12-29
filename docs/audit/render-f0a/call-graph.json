@@ -5215,6 +5215,13 @@
    "class": "other",
    "crate": "cfa4-export",
    "kind": "struct",
+   "module": "dvd_titles.rs",
+   "name": "Collect"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
    "module": "hls_out.rs",
    "name": "HlsFiles"
   },
