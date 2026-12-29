@@ -191,7 +191,7 @@ pub fn apply(item: &mut TrackItem, values: &BTreeMap<String, String>, playhead: 
         }
         let key = if c.kind == ControlKind::Font { "font" } else { c.param.as_str() };
         let props: serde_json::Map<String, Value> = [(key.to_string(), v)].into_iter().collect();
-        if crate::graphics::apply_props(e, &props, mt).is_err() {
+        if crate::graphics::apply_props(e, &props, mt, false).is_err() {
             problems.push(format!("`{}`: the value does not fit", c.name));
         }
     }

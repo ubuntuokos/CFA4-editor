@@ -342,17 +342,30 @@ fn param_entry<'a>(e: &'a mut EffectInstance, id: &str) -> Option<&'a mut Param>
 
 /// Set properties `props` on layer `e` (keyframe-aware at media time `mt`). Changing the text
 /// keeps per-character styles on their characters.
-pub(crate) fn apply_props(e: &mut EffectInstance, props: &serde_json::Map<String, Value>, mt: Tick) -> Result<()> {
+///
+/// With `keyframe`, each property gets a keyframe at `mt` (it becomes animated, the same as
+/// `effects.setParam` with `keyframe: true`) instead of changing its static value when it is not
+/// animated yet; the result lists each such property's keyframe count (upstream #1877).
+pub(crate) fn apply_props(e: &mut EffectInstance, props: &serde_json::Map<String, Value>, mt: Tick, keyframe: bool) -> Result<Vec<(String, usize)>> {
+    let mut counts = Vec::new();
     for (k, v) in props {
         if k == "enabled" {
             e.enabled = v.as_bool().unwrap_or(true);
             continue;
         }
         let id = param_id(k);
+        if keyframe && cfa4_project::find_effect(&e.effect).and_then(|d| d.param(id)).is_some_and(|d| !d.animatable) {
+            return Err(bad("graphics.set", format!("`{k}` cannot be animated")));
+        }
         let prm = param_entry(e, id).ok_or_else(|| bad("graphics.set", format!("no property `{k}`")))?;
         let pv = to_param(&prm.value, id, v).ok_or_else(|| bad("graphics.set", format!("`{k}`: value has the wrong type")))?;
         let old = prm.value_at(mt);
-        prm.set_at(mt, pv.clone());
+        if keyframe {
+            prm.put_keyframe(mt, pv.clone());
+            counts.push((k.clone(), prm.keyframes.len()));
+        } else {
+            prm.set_at(mt, pv.clone());
+        }
         if let (ParamValue::Text(a), ParamValue::Text(b), "text") = (&old, &pv, id)
             && let Some(x) = e.layer.as_mut()
         {
@@ -369,7 +382,7 @@ pub(crate) fn apply_props(e: &mut EffectInstance, props: &serde_json::Map<String
             pin.offsets[3] += dy;
         }
     }
-    Ok(())
+    Ok(counts)
 }
 
 /// A pinned layer is shown where its pins put it, not at its authored Position: a `position` in
@@ -414,11 +427,12 @@ pub(crate) fn set_props(
     label: &str,
     merge: Option<&str>,
 ) -> Result<()> {
-    set_props_on(s, &[(clip, eidx)], props, tl, label, merge)
+    set_props_on(s, &[(clip, eidx)], props, tl, label, merge, false).map(|_| ())
 }
 
 /// [`set_props`] on several layers (each a clip and the effect index of one of its layers) as one
-/// undo step, each at its own clip's media time; an error on any of them changes none.
+/// undo step, each at its own clip's media time; an error on any of them changes none. With
+/// `keyframe`, returns each property's keyframe count (of the last layer).
 fn set_props_on(
     s: &mut Session,
     targets: &[(ClipId, usize)],
@@ -426,17 +440,25 @@ fn set_props_on(
     tl: Tick,
     label: &str,
     merge: Option<&str>,
-) -> Result<()> {
+    keyframe: bool,
+) -> Result<Vec<(String, usize)>> {
     let props = props.clone();
+    let mut counts = Vec::new();
     s.edit_sequence_as(label, merge, |q, _, _| {
         for &(clip, eidx) in targets {
             let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
             let mt = it.source_time_at(tl.clamp(it.start, it.end() - Tick(1)));
             let e = it.effects.get_mut(eidx).ok_or_else(|| bad("graphics.set", "no such layer"))?;
-            apply_props(e, &props, mt)?;
+            counts = apply_props(e, &props, mt, keyframe)?;
         }
         Ok(())
-    })
+    })?;
+    Ok(counts)
+}
+
+/// The `graphics.set` result for a call with `keyframe: true`: each property's keyframe count.
+fn keyframe_counts(counts: Vec<(String, usize)>) -> Value {
+    json!({"keyframes": counts.into_iter().map(|(k, n)| (k, json!(n))).collect::<serde_json::Map<_, _>>()})
 }
 
 /// `graphics.set {clips}`: several selected graphic clips take a property change together
@@ -463,8 +485,9 @@ fn set_on_clips(s: &mut Session, p: &Value) -> Result<Value> {
     if bool_p(p, "begin").unwrap_or(false) {
         s.history.merge_key = None;
     }
-    set_props_on(s, &targets, &props, tl, "Change Graphic Property", merge.as_deref())?;
-    Ok(Value::Null)
+    let keyframe = bool_p(p, "keyframe").unwrap_or(false);
+    let counts = set_props_on(s, &targets, &props, tl, "Change Graphic Property", merge.as_deref(), keyframe)?;
+    Ok(if keyframe { keyframe_counts(counts) } else { Value::Null })
 }
 
 /// Turn a text layer into point text (no box; the lines the box wrapped become real lines) or
@@ -536,7 +559,7 @@ fn set_text_type(s: &mut Session, p: &Value) -> Result<Value> {
     s.edit_sequence("Text Layer Type", |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
         let e = it.effects.get_mut(ei).ok_or_else(|| bad(ID, "no such layer"))?;
-        apply_props(e, &props, mt)?;
+        apply_props(e, &props, mt, false)?;
         if let Some(a) = param_entry(e, "anchor") {
             a.map_values(|v| match v.as_vec2() {
                 Some(a) => ParamValue::Vec2(Vec2::new(a.x + shift.0 as f64, a.y + shift.1 as f64)),
@@ -1367,7 +1390,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Set Graphic Properties",
             &[],
             None,
-            r##"{"clip":id?,"clips":[id]? (instead of `clip`: the same props on that layer of each listed graphic clip, as one undo step),"layer":n|name?,"uid":uid?,"props":{"font":"Inter","font_style":"Bold","size":120,"align":"center","tracking":50,"leading":0,"fill_color":"#ffcc00","stroke":true,"stroke_width":6,"background":true,"shadow":true,"position":[x,y],"scale":100,"rotation":0,"opacity":100,…},"time":ticks?,"merge":bool?,"begin":bool?,"shown":bool? (true: `position` is where the layer is shown, after its pins: a monitor drag)}"##,
+            r##"{"clip":id?,"clips":[id]? (instead of `clip`: the same props on that layer of each listed graphic clip, as one undo step),"layer":n|name?,"uid":uid?,"props":{"font":"Inter","font_style":"Bold","size":120,"align":"center","tracking":50,"leading":0,"fill_color":"#ffcc00","stroke":true,"stroke_width":6,"background":true,"shadow":true,"position":[x,y],"scale":100,"rotation":0,"opacity":100,…},"time":ticks? (timeline time, default the playhead: a property that is already animated gets or changes a keyframe there, any other changes its fixed value),"keyframe":bool? (true: every property in `props` gets a keyframe at `time` and becomes animated; the result lists each one's keyframe count),"merge":bool?,"begin":bool?,"shown":bool? (true: `position` is where the layer is shown, after its pins: a monitor drag)}"##,
             has_graphic,
             |s, p| {
                 if p.get("clips").is_some() {
@@ -1386,8 +1409,10 @@ pub fn commands() -> Vec<CommandSpec> {
                 if bool_p(p, "begin").unwrap_or(false) {
                     s.history.merge_key = None;
                 }
-                set_props(s, clip, ei, &props, tl, "Change Graphic Property", merge.as_deref())?;
-                Ok(Value::Null)
+                let keyframe = bool_p(p, "keyframe").unwrap_or(false);
+                let counts = set_props_on(s, &[(clip, ei)], &props, tl, "Change Graphic Property", merge.as_deref(), keyframe)?;
+                // unchanged for a call without `keyframe`: nothing to report
+                Ok(if keyframe { keyframe_counts(counts) } else { Value::Null })
             },
         ),
         spec(
