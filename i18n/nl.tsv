@@ -7120,3 +7120,5 @@ export.summary	Low	laag
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Er is een PostgreSQL ouder dan 18 geïnstalleerd. CFA4 wijzigt of upgradet die niet, dus de taakwachtrij en de AI-functies blijven uit. Bewerken wordt niet beïnvloed.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Dit ondertitelspoor is door iemand anders gewijzigd nadat u het had geladen. Uw wijziging is niet toegepast.
 	Camera control is not available in this package.	Camerabediening is niet beschikbaar in dit pakket.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	De studio {name} kon niet worden geladen: {error}

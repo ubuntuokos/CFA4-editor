@@ -319,3 +319,10 @@ fields marked at once with nothing sent. A built-in profile opens as a copy name
 **Delete** removes it, **Discard Changes** reloads it. Your own profiles are the files in `$XDG_CONFIG_HOME/cfa4/qc-profiles/`. The picker and the editor
 only send engine commands (`qc.profiles.list|get|validate|save|delete`), so everything is also available from the CLI (`cfa4-cli qc profiles ...`). Every
 text is translated in all 32 full catalogs (`i18n/required/CFA4-MEDIA-QC.keys`). Tests: `python/tests/test_qt_qc_profiles.py`.
+
+## Creative studios (ADR 0025)
+
+An installed package adds a studio with an entry point in the `cfa4.studios` group that names a `register(host)`
+function (`python/cfa4_qt/studio_host.py`): `host.add_panel` (closed until opened from the Window menu),
+`host.add_menu_action` (Tools, or File ▸ New with `new_project=True`), `host.engine` and `host.log`. A studio that
+fails to load is logged in the Events panel and removed; without studios nothing changes.

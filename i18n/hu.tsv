@@ -7387,3 +7387,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18-nál régebbi PostgreSQL van telepítve. A CFA4 nem módosítja és nem frissíti, ezért a feladatsor és a MI-funkciók kikapcsolva maradnak. A vágást ez nem érinti.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ezt a feliratsávot valaki más módosította, miután betöltötte. A módosítása nem lett alkalmazva.
 	Camera control is not available in this package.	A kameravezérlés ebben a csomagban nem érhető el.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
