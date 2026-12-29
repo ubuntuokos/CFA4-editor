@@ -24,6 +24,7 @@ pub mod heic;
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 pub mod heif;
 pub mod jxl;
+pub mod psd;
 pub mod rw2;
 mod ycbcr_tiff;
 
@@ -61,6 +62,7 @@ pub fn sniff(name: &str, b: &[u8]) -> bool {
     crate::dpx::sniff(b)
         || hdr::sniff(b)
         || jxl::sniff(b)
+        || psd::sniff(b)
         || crate::tga::sniff(name, b)
         || b.starts_with(b"\x89PNG")
         || b.starts_with(&[0xFF, 0xD8, 0xFF])
@@ -91,6 +93,9 @@ pub fn decode_raster(name: &str, bytes: &[u8]) -> Result<Raster> {
     }
     if crate::tga::sniff(name, bytes) {
         return crate::tga::decode(name, bytes);
+    }
+    if psd::sniff(bytes) {
+        return psd::decode(name, bytes);
     }
     if ycbcr_tiff::sniff(bytes) {
         return ycbcr_tiff::decode(name, bytes);
