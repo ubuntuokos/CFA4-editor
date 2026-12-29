@@ -142,3 +142,74 @@ pub fn walker(build: Build, outfit: &Outfit, phase: f64, go: f64) -> Vec<Prim> {
     }
     out
 }
+
+/// What the running child wears.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ChildOutfit {
+    pub top: Colour,
+    pub bottom: Colour,
+    pub shoes: Colour,
+    pub hair: Colour,
+    pub striped: bool,
+}
+
+impl Default for ChildOutfit {
+    fn default() -> Self {
+        Self { top: [196, 80, 70], bottom: [60, 70, 90], shoes: [40, 36, 34], hair: [60, 44, 34], striped: false }
+    }
+}
+
+/// The running child at `phase` (cycles), from the run gait of the original (short ground contact,
+/// flight phase, heel kick) on a smaller body: shorter legs and torso, a bigger head, arms bent at
+/// the elbow and pumping against the legs. Back to front.
+pub fn runner_child(outfit: &ChildOutfit, phase: f64) -> Vec<Prim> {
+    let gait = Gait::new(GaitKind::Run);
+    let pose = gait.pose(phase, 1.0);
+    let hip = pose.hip;
+    if !finite(hip) || pose.feet.iter().any(|f| !finite(f.ankle) || !finite(f.knee)) {
+        return Vec::new();
+    }
+    let (torso, lw) = (17.0, 3.8);
+    let shoulder = [hip[0] + 1.5, hip[1] - torso]; // a little forward lean
+    let half = (gait.params.stride / 2.0).max(1e-6);
+    let mut out = Vec::new();
+    let side = |i: usize, out: &mut Vec<Prim>| {
+        let f = &pose.feet[i];
+        let other = &pose.feet[1 - i];
+        out.push(Prim::Limb { joints: vec![hip, f.knee, f.ankle], width: lw, fill: Some(outfit.bottom) });
+        out.push(shoe(f.ankle, f.pitch, outfit.shoes));
+        let swing = (45.0 * ((other.ankle[0] - 40.0) / half)).clamp(-55.0, 55.0);
+        let sh_pt = [shoulder[0], shoulder[1] + 1.5];
+        let hand = hang(sh_pt, 11.0, swing);
+        let elbow = joint(sh_pt, hand, 7.5, 7.0, 1);
+        out.push(Prim::Limb { joints: vec![sh_pt, elbow, hand], width: lw * 0.85, fill: Some(outfit.top) });
+    };
+    side(0, &mut out);
+    out.push(Prim::Body {
+        pts: vec![
+            [shoulder[0] - 2.6, shoulder[1]],
+            [shoulder[0] + 2.6, shoulder[1]],
+            [shoulder[0] + 4.4, shoulder[1] + 10.0],
+            [hip[0] + 4.0, hip[1] + 1.0],
+            [hip[0] - 4.0, hip[1] + 1.0],
+            [shoulder[0] - 4.2, shoulder[1] + 10.0],
+        ],
+        fill: Some(outfit.top),
+        striped: outfit.striped,
+    });
+    side(1, &mut out);
+    let head = [shoulder[0] + 1.6, shoulder[1] - 6.8];
+    out.push(Prim::Body { pts: ellipse(head, 5.4, 5.8), fill: None, striped: false });
+    out.push(Prim::Body {
+        pts: vec![
+            [head[0] - 5.6, head[1] - 1.0],
+            [head[0] - 4.2, head[1] - 6.0],
+            [head[0] + 1.0, head[1] - 6.4],
+            [head[0] + 4.8, head[1] - 4.0],
+            [head[0] - 1.0, head[1] - 3.6],
+        ],
+        fill: Some(outfit.hair),
+        striped: false,
+    });
+    out
+}

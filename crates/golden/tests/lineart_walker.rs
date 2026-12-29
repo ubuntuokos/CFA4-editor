@@ -7,7 +7,7 @@
 //! Golden: `crates/golden/goldens/lineart_walker.png` (a 640×360 window of the day sheet).
 
 use cfa4_lineart::daynight::{night_tint, palette, to_rgb};
-use cfa4_lineart::figures::{Build, Outfit, Prim, walker};
+use cfa4_lineart::figures::{Build, ChildOutfit, Outfit, Prim, runner_child, walker};
 use cfa4_lineart::gait::{Gait, GaitKind};
 use cfa4_lineart::ink::{PEN, limb};
 use cfa4_testkit::golden::{Rgba8, Tolerance, assert_golden, write_png};
@@ -113,19 +113,19 @@ fn outfit(top: [u8; 3], bottom: [u8; 3], striped: bool, hat: bool) -> Outfit {
 }
 
 /// A sheet of 8 phases (one cycle) at one time of day, one build per call.
-fn sheet(tau: f64, build: Build, o: &Outfit) -> Rgba8 {
+fn sheet(tau: f64, scale: f32, foot: f32, who: &dyn Fn(f64) -> Vec<Prim>) -> Rgba8 {
     let p = palette(tau);
     let (w, h, cells) = (1920usize, 540usize, 8usize);
     let to_f = |c: [f64; 3]| [c[0] as f32, c[1] as f32, c[2] as f32];
     let mut c = Canvas::new(w, h, to_f(p.paper), to_f(p.ink));
-    c.scale = 5.0;
+    c.scale = scale;
     for i in 0..cells {
         let cx = (i as f32 + 0.5) * (w / cells) as f32;
         c.ox = cx - 40.0 * c.scale;
-        c.oy = h as f32 - 128.0 * c.scale;
+        c.oy = h as f32 - foot * c.scale;
         c.seed = 7 + i as u32;
         c.pen(&[(10.0, 121.0), (40.0, 121.4), (70.0, 120.8)], PEN as f32);
-        draw(&mut c, &walker(build, o, i as f64 / cells as f64, 1.0), to_f(p.paper), p.ink_t, &p);
+        draw(&mut c, &who(i as f64 / cells as f64), to_f(p.paper), p.ink_t, &p);
     }
     let mut px = Vec::with_capacity(w * h * 4);
     for v in &c.rgb {
@@ -148,11 +148,13 @@ fn walker_demo_sheets() {
     let builds = [Build::Slim, Build::Medium, Build::Broad];
     if let Ok(dir) = std::env::var("CFA4_LINEART_DEMO_DIR") {
         for (i, (b, o)) in builds.iter().zip(&o).enumerate() {
-            let img = stack(&sheet(0.5, *b, o), &sheet(0.02, *b, o));
+            let who = |ph: f64| walker(*b, o, ph, 1.0);
+            let img = stack(&sheet(0.5, 5.0, 128.0, &who), &sheet(0.02, 5.0, 128.0, &who));
             write_png(&PathBuf::from(&dir).join(format!("walker-{i}.png")), &img).unwrap();
         }
     }
-    let day = sheet(0.5, Build::Medium, &o[0]);
+    let med = |ph: f64| walker(Build::Medium, &o[0], ph, 1.0);
+    let day = sheet(0.5, 5.0, 128.0, &med);
     let mut px = Vec::new();
     for row in 90..450usize {
         let a = (row * 1920 + 640) * 4;
@@ -207,5 +209,76 @@ fn walker_hostile_input_does_not_panic() {
         for go in [f64::NAN, -5.0, 9.0] {
             let _ = walker(Build::Broad, &o, ph, go);
         }
+    }
+}
+
+fn child_outfits() -> [ChildOutfit; 3] {
+    [
+        ChildOutfit::default(),
+        ChildOutfit { top: [70, 120, 100], bottom: [150, 130, 100], striped: true, ..ChildOutfit::default() },
+        ChildOutfit { top: [240, 200, 80], bottom: [90, 60, 110], ..ChildOutfit::default() },
+    ]
+}
+
+#[test]
+fn child_demo_sheets() {
+    let outfits = child_outfits();
+    if let Ok(dir) = std::env::var("CFA4_LINEART_DEMO_DIR") {
+        for (i, o) in outfits.iter().enumerate() {
+            let who = |ph: f64| runner_child(o, ph);
+            let img = stack(&sheet(0.5, 7.0, 122.0, &who), &sheet(0.02, 7.0, 122.0, &who));
+            write_png(&PathBuf::from(&dir).join(format!("child-{i}.png")), &img).unwrap();
+        }
+    }
+    let who = |ph: f64| runner_child(&outfits[0], ph);
+    let day = sheet(0.5, 7.0, 122.0, &who);
+    let mut px = Vec::new();
+    for row in 140..500usize {
+        let a = (row * 1920 + 480) * 4;
+        px.extend_from_slice(&day.px[a..a + 640 * 4]);
+    }
+    let img = Rgba8::new(640, 360, px);
+    let g = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("goldens/lineart_child.png");
+    let d =
+        assert_golden(&g, &img, Tolerance::RENDER, "Line-art running child at phases 2 to 4 of 8", "crates/golden/tests/lineart_walker.rs (child_demo_sheets)");
+    eprintln!("lineart_child: {d}");
+}
+
+/// The child's run has a flight phase (no foot planted) and a planted foot never slides.
+#[test]
+fn child_flies_and_planted_foot_does_not_slide() {
+    let g = Gait::new(GaitKind::Run);
+    let flight = (0..200)
+        .filter(|k| {
+            let p = g.pose(f64::from(*k) / 200.0, 1.0);
+            p.feet.iter().all(|f| !f.stance)
+        })
+        .count();
+    assert!(flight > 10, "flight samples: {flight}");
+    let dt = 1e-3;
+    let mut checked = 0;
+    for foot in 0..2 {
+        for k in 0..500 {
+            let ph = f64::from(k) * dt / g.params.period;
+            let (a, b) = (g.pose(ph, 1.0).feet[foot], g.pose(ph + dt / g.params.period, 1.0).feet[foot]);
+            if a.stance && b.stance && a.pitch.abs() < 1e-9 {
+                let v = -(b.ankle[0] - a.ankle[0]) / dt;
+                assert!((v - g.speed).abs() < g.speed * 0.01, "foot {foot} slides: {v} vs {}", g.speed);
+                checked += 1;
+            }
+        }
+    }
+    assert!(checked > 20, "only {checked} flat-foot samples");
+}
+
+#[test]
+fn child_cycle_closes_deterministic_and_hostile_input_is_safe() {
+    let o = ChildOutfit::default();
+    let a = runner_child(&o, 0.3);
+    assert_eq!(a, runner_child(&o, 0.3));
+    assert_eq!(a, runner_child(&o, 1.3));
+    assert!(!a.is_empty());
+    for ph in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -1e300, 1e300] {
+        let _ = runner_child(&o, ph);
     }
 }
