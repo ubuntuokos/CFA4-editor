@@ -7336,15 +7336,10 @@ export.summary	Low	ниско
 	Leaves	Излиза
 	Stays	Остава
 	Crosses	Пресича
-	Draw a zone or a line, then analyze the tracked objects.	Начертайте зона или линия, след което анализирайте проследените обекти.
 	The sequence changed since this analysis. Analyze again.	Секвенцията е променена след този анализ. Анализирайте отново.
-	No object reached a zone or a line.	Никой обект не достигна зона или линия.
-	{shown} of {total} events	{shown} от {total} събития
 	Set Zone	Задай зона
 	Remove Zone	Премахни зона
 	List Zones	Изброй зоните
-	Analyze Zones	Анализирай зоните
-	Zone Analysis Results	Резултати от анализа на зоните
 	Set Spatial Overlay	Задай пространствен слой
 	Add Zone	Добави зона
 	Change Zone	Промени зона
@@ -7357,3 +7352,30 @@ export.summary	Low	ниско
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Файлът с картина HDR и неговият списък за възпроизвеждане сигнализират HDR по един и същи начин (DCI HDR Addendum 1.2.2, раздел 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Картина HDR спазва честотите на кадрите, размера и размерите на кодовите потоци от DCI HDR Addendum 1.2.2 (таблици 2, 3 и 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Файл с картина P-HFR (ISDCF 2012) се разпознава и честотите му се проверяват; не се записва
+	Relations	Отношения
+	Trajectories	Траектории
+	Appears	Появява се
+	Disappears	Изчезва
+	Stops	Спира
+	Gets closer to	Приближава се до
+	Stands still	Стои на място
+	Moves steadily	Движи се равномерно
+	Speeds up	Ускорява
+	Slows down	Забавя
+	Turns	Завива
+	Left of	Вляво от
+	Right of	Вдясно от
+	Overlaps	Припокрива
+	Moves away from	Отдалечава се от
+	Add Markers	Добавяне на маркери
+	These may be the same object, hidden for a while:	Това може да е същият обект, скрит за известно време:
+	Join Objects	Обединяване на обекти
+	Motion on the picture: the movement of the camera is included.	Движение в кадъра: включено е и движението на камерата.
+	Too many objects to compare with each other. Analyze fewer at once.	Твърде много обекти за сравнение. Анализирайте по-малко наведнъж.
+	Analyze the tracked objects to see results here.	Анализирайте проследените обекти, за да видите резултати тук.
+	Nothing was found.	Нищо не е намерено.
+	{shown} of {total} results	{shown} от {total} резултата
+	Analyze Tracked Objects	Анализ на проследените обекти
+	Spatial Analysis Results	Резултати от пространствения анализ
+	Apply Spatial Findings	Прилагане на пространствените резултати
+	Add Spatial Markers	Добавяне на пространствени маркери

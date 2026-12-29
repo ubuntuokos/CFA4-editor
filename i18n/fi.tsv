@@ -7335,15 +7335,10 @@ export.summary	Low	matala
 	Leaves	Poistuu
 	Stays	Viipyy
 	Crosses	Ylittää
-	Draw a zone or a line, then analyze the tracked objects.	Piirrä alue tai viiva ja analysoi sitten seuratut kohteet.
 	The sequence changed since this analysis. Analyze again.	Sekvenssi on muuttunut tämän analyysin jälkeen. Analysoi uudelleen.
-	No object reached a zone or a line.	Yksikään kohde ei saavuttanut aluetta tai viivaa.
-	{shown} of {total} events	{shown}/{total} tapahtumaa
 	Set Zone	Aseta alue
 	Remove Zone	Poista alue
 	List Zones	Luettele alueet
-	Analyze Zones	Analysoi alueet
-	Zone Analysis Results	Alueanalyysin tulokset
 	Set Spatial Overlay	Aseta tilallinen peitekerros
 	Add Zone	Lisää alue
 	Change Zone	Muuta aluetta
@@ -7356,3 +7351,30 @@ export.summary	Low	matala
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR-kuvaraitatiedosto ja sen sisältölista ilmaisevat HDR:n samalla tavalla (DCI HDR Addendum 1.2.2, kohta 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR-kuva noudattaa DCI HDR Addendum 1.2.2:n kuvataajuuksia, kokoa ja koodivirran kokoja (taulukot 2, 3 ja 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR-kuvaraitatiedosto (ISDCF 2012) tunnistetaan ja sen taajuudet tarkistetaan; sitä ei kirjoiteta
+	Relations	Suhteet
+	Trajectories	Liikeradat
+	Appears	Ilmestyy
+	Disappears	Katoaa
+	Stops	Pysähtyy
+	Gets closer to	Lähestyy kohdetta
+	Stands still	Seisoo paikallaan
+	Moves steadily	Liikkuu tasaisesti
+	Speeds up	Kiihdyttää
+	Slows down	Hidastaa
+	Turns	Kääntyy
+	Left of	Vasemmalla kohteesta
+	Right of	Oikealla kohteesta
+	Overlaps	Peittää osittain
+	Moves away from	Etääntyy kohteesta
+	Add Markers	Lisää merkkejä
+	These may be the same object, hidden for a while:	Nämä voivat olla sama kohde, joka oli hetken piilossa:
+	Join Objects	Yhdistä kohteet
+	Motion on the picture: the movement of the camera is included.	Liike kuvassa: kameran liike on mukana.
+	Too many objects to compare with each other. Analyze fewer at once.	Liian monta kohdetta vertailtavaksi keskenään. Analysoi vähemmän kerralla.
+	Analyze the tracked objects to see results here.	Analysoi seuratut kohteet, niin tulokset näkyvät tässä.
+	Nothing was found.	Mitään ei löytynyt.
+	{shown} of {total} results	{shown}/{total} tulosta
+	Analyze Tracked Objects	Analysoi seuratut kohteet
+	Spatial Analysis Results	Tila-analyysin tulokset
+	Apply Spatial Findings	Käytä tila-analyysin tuloksia
+	Add Spatial Markers	Lisää tila-analyysin merkit

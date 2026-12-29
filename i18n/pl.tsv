@@ -7333,15 +7333,10 @@ export.summary	Low	niska
 	Leaves	Wychodzi
 	Stays	Przebywa
 	Crosses	Przekracza
-	Draw a zone or a line, then analyze the tracked objects.	Narysuj strefę lub linię, a potem przeanalizuj śledzone obiekty.
 	The sequence changed since this analysis. Analyze again.	Sekwencja zmieniła się od tej analizy. Przeanalizuj ponownie.
-	No object reached a zone or a line.	Żaden obiekt nie dotarł do strefy ani linii.
-	{shown} of {total} events	{shown} z {total} zdarzeń
 	Set Zone	Ustaw strefę
 	Remove Zone	Usuń strefę
 	List Zones	Wyświetl listę stref
-	Analyze Zones	Analizuj strefy
-	Zone Analysis Results	Wyniki analizy stref
 	Set Spatial Overlay	Ustaw nakładkę przestrzenną
 	Add Zone	Dodaj strefę
 	Change Zone	Zmień strefę
@@ -7354,3 +7349,30 @@ export.summary	Low	niska
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Plik ścieżki obrazu HDR i jego kompozycja sygnalizują HDR w ten sam sposób (DCI HDR Addendum 1.2.2, sekcja 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Obraz HDR zachowuje częstotliwości klatek, rozmiar i rozmiary strumieni kodu z DCI HDR Addendum 1.2.2 (tabele 2, 3 i 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Plik ścieżki obrazu P-HFR (ISDCF 2012) jest rozpoznawany, a jego częstotliwości są sprawdzane; nie jest zapisywany
+	Relations	Relacje
+	Trajectories	Trajektorie
+	Appears	Pojawia się
+	Disappears	Znika
+	Stops	Zatrzymuje się
+	Gets closer to	Zbliża się do
+	Stands still	Stoi w miejscu
+	Moves steadily	Porusza się jednostajnie
+	Speeds up	Przyspiesza
+	Slows down	Zwalnia
+	Turns	Skręca
+	Left of	Na lewo od
+	Right of	Na prawo od
+	Overlaps	Nakłada się na
+	Moves away from	Oddala się od
+	Add Markers	Dodaj znaczniki
+	These may be the same object, hidden for a while:	To może być ten sam obiekt, zasłonięty przez pewien czas:
+	Join Objects	Połącz obiekty
+	Motion on the picture: the movement of the camera is included.	Ruch na obrazie: ruch kamery jest wliczony.
+	Too many objects to compare with each other. Analyze fewer at once.	Za dużo obiektów do porównania. Analizuj mniej naraz.
+	Analyze the tracked objects to see results here.	Przeanalizuj śledzone obiekty, aby zobaczyć tu wyniki.
+	Nothing was found.	Nic nie znaleziono.
+	{shown} of {total} results	{shown} z {total} wyników
+	Analyze Tracked Objects	Analizuj śledzone obiekty
+	Spatial Analysis Results	Wyniki analizy przestrzennej
+	Apply Spatial Findings	Zastosuj wyniki przestrzenne
+	Add Spatial Markers	Dodaj znaczniki przestrzenne

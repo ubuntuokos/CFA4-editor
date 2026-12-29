@@ -7333,15 +7333,10 @@
 	Leaves	Esce
 	Stays	Resta
 	Crosses	Attraversa
-	Draw a zone or a line, then analyze the tracked objects.	Disegna una zona o una linea, poi analizza gli oggetti tracciati.
 	The sequence changed since this analysis. Analyze again.	La sequenza è cambiata dopo questa analisi. Ripeti l'analisi.
-	No object reached a zone or a line.	Nessun oggetto ha raggiunto una zona o una linea.
-	{shown} of {total} events	{shown} di {total} eventi
 	Set Zone	Imposta zona
 	Remove Zone	Rimuovi zona
 	List Zones	Elenca zone
-	Analyze Zones	Analizza zone
-	Zone Analysis Results	Risultati dell'analisi delle zone
 	Set Spatial Overlay	Imposta sovrapposizione spaziale
 	Add Zone	Aggiungi zona
 	Change Zone	Modifica zona
@@ -7354,3 +7349,30 @@
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Un file di traccia immagine HDR e la sua composizione segnalano l'HDR allo stesso modo (DCI HDR Addendum 1.2.2, sezione 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Un'immagine HDR rispetta le frequenze, la dimensione e le dimensioni dei codestream del DCI HDR Addendum 1.2.2 (tabelle 2, 3 e 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Un file di traccia immagine P-HFR (ISDCF 2012) viene riconosciuto e le sue frequenze verificate; non viene scritto
+	Relations	Relazioni
+	Trajectories	Traiettorie
+	Appears	Appare
+	Disappears	Scompare
+	Stops	Si ferma
+	Gets closer to	Si avvicina a
+	Stands still	Sta fermo
+	Moves steadily	Si muove in modo costante
+	Speeds up	Accelera
+	Slows down	Rallenta
+	Turns	Svolta
+	Left of	A sinistra di
+	Right of	A destra di
+	Overlaps	Si sovrappone a
+	Moves away from	Si allontana da
+	Add Markers	Aggiungi marcatori
+	These may be the same object, hidden for a while:	Potrebbe essere lo stesso oggetto, nascosto per un po’:
+	Join Objects	Unisci oggetti
+	Motion on the picture: the movement of the camera is included.	Movimento nell’immagine: il movimento della camera è incluso.
+	Too many objects to compare with each other. Analyze fewer at once.	Troppi oggetti da confrontare tra loro. Analizzane meno alla volta.
+	Analyze the tracked objects to see results here.	Analizza gli oggetti tracciati per vedere qui i risultati.
+	Nothing was found.	Nessun risultato trovato.
+	{shown} of {total} results	{shown} di {total} risultati
+	Analyze Tracked Objects	Analizza oggetti tracciati
+	Spatial Analysis Results	Risultati dell’analisi spaziale
+	Apply Spatial Findings	Applica risultati spaziali
+	Add Spatial Markers	Aggiungi marcatori spaziali

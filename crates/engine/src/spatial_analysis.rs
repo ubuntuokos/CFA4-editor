@@ -1,24 +1,30 @@
 //! `spatial.analyze`, `spatial.results`, `spatial.overlay.set`: what the tracked objects of the
-//! active sequence do at its zones and lines (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4).
+//! active sequence do at its zones and lines, how they move and how they lie to each other
+//! (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4, SMI-7).
 //!
 //! Every object box is placed in the sequence frame as its clip shows it (Motion, speed, holds),
 //! once per sequence frame, so an event is on the exact timeline frame it can be seen on. A box
 //! that Motion turned counts as the upright box around it. Other effects that move the picture are
 //! not followed.
 //!
-//! Results are suggestions: they live in the session, change nothing in the project and are only
-//! filtered, never deleted, by `spatial.results`. When a clip, an object or a zone they were made
+//! Motion is motion on the picture: no camera is known here, so a panning shot moves everything.
+//!
+//! Results are suggestions: they live in the session, change nothing in the project (that is
+//! `spatial.apply`) and are only filtered, never deleted, by `spatial.results`. When a clip, an object or a zone they were made
 //! from changes, they are reported as `stale`.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use cfa4_geom::{Rect, Vec2};
 use cfa4_project::object::{ObjectId, ObjectTrack};
 use cfa4_project::zone::{Zone, ZoneId, ZoneShape};
 use cfa4_project::{ClipId, ItemId, SequenceSettings, Shared, TrackItem};
+use cfa4_spatial::join::{self, JoinConfig};
+use cfa4_spatial::motion::{self, MotionConfig};
 use cfa4_spatial::ops::zone as ops;
-use cfa4_spatial::{Anchor, PathSample, TrackPath};
-use cfa4_spatial_model::{EventKind, MAX_COORDINATE, TrackKey};
+use cfa4_spatial::relations::{self, Observed};
+use cfa4_spatial::{Anchor, PathSample, TrackPath, scene_events};
+use cfa4_spatial_model::{EventKind, FrameId, MAX_COORDINATE, MotionKind, MotionTrajectory, RelationKind, SceneEvent, TrackKey};
 use cfa4_time::{Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -37,8 +43,90 @@ const MAX_PAGE: usize = 10_000;
 /// Longest list of hidden classes.
 const MAX_CLASSES: usize = 1024;
 
-const KINDS: [(EventKind, &str); 4] =
-    [(EventKind::ZoneEnter, "zoneEnter"), (EventKind::ZoneExit, "zoneExit"), (EventKind::ZoneDwell, "zoneDwell"), (EventKind::LineCross, "lineCross")];
+/// Most samples compared in pairs for the relations of one analysis.
+const MAX_PAIR_SAMPLES: usize = 20_000_000;
+/// The trajectory is drawn this long before and after the playhead.
+const TRAIL: Tick = Tick(2 * cfa4_time::TICKS_PER_SECOND);
+
+/// The four lists of an analysis, by the names the commands use.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum List {
+    Events,
+    Motion,
+    Relations,
+    Joins,
+}
+
+impl List {
+    const ALL: [(List, &'static str); 4] = [(List::Events, "events"), (List::Motion, "motion"), (List::Relations, "relations"), (List::Joins, "joins")];
+
+    pub(crate) fn param(p: &Value, cmd: &str) -> Result<(List, &'static str)> {
+        match p.get("list") {
+            None | Some(Value::Null) => Ok(List::ALL[0]),
+            Some(v) => List::ALL.into_iter().find(|(_, n)| v.as_str() == Some(n)).ok_or_else(|| bad(cmd, "`list` is events, motion, relations or joins")),
+        }
+    }
+}
+
+/// Every kind a row can have.
+const KINDS: [&str; 21] = [
+    "zoneEnter",
+    "zoneExit",
+    "zoneDwell",
+    "lineCross",
+    "appear",
+    "disappear",
+    "stop",
+    "approach",
+    "still",
+    "steady",
+    "accelerating",
+    "decelerating",
+    "turning",
+    "leftOf",
+    "rightOf",
+    "overlaps",
+    "inFrontOf",
+    "behind",
+    "approaching",
+    "receding",
+    "join",
+];
+
+fn event_kind(k: EventKind) -> &'static str {
+    match k {
+        EventKind::ZoneEnter => "zoneEnter",
+        EventKind::ZoneExit => "zoneExit",
+        EventKind::ZoneDwell => "zoneDwell",
+        EventKind::LineCross => "lineCross",
+        EventKind::Appear => "appear",
+        EventKind::Disappear => "disappear",
+        EventKind::Stop => "stop",
+        EventKind::Approach => "approach",
+    }
+}
+
+fn motion_kind(k: MotionKind) -> &'static str {
+    match k {
+        MotionKind::Still => "still",
+        MotionKind::Steady => "steady",
+        MotionKind::Accelerating => "accelerating",
+        MotionKind::Decelerating => "decelerating",
+        MotionKind::Turning => "turning",
+    }
+}
+
+fn relation_kind(k: RelationKind) -> &'static str {
+    match k {
+        RelationKind::LeftOf => "leftOf",
+        RelationKind::RightOf => "rightOf",
+        RelationKind::Overlaps => "overlaps",
+        RelationKind::InFrontOf => "inFrontOf",
+        RelationKind::Behind => "behind",
+        RelationKind::Approaching => "approaching",
+        RelationKind::Receding => "receding",
+    }
+}
 
 /// What the Program monitor shows of the spatial data (UI state; never part of the picture).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -47,13 +135,15 @@ pub struct SpatialOverlay {
     pub zones: bool,
     pub objects: bool,
     pub labels: bool,
+    /// The way of the objects around the playhead, from the last analysis.
+    pub trajectories: bool,
     /// Classes whose boxes are not shown; `""` stands for objects without a class.
     pub hidden_classes: BTreeSet<String>,
 }
 
 impl Default for SpatialOverlay {
     fn default() -> Self {
-        Self { zones: false, objects: false, labels: true, hidden_classes: BTreeSet::new() }
+        Self { zones: false, objects: false, labels: true, trajectories: false, hidden_classes: BTreeSet::new() }
     }
 }
 
@@ -65,14 +155,69 @@ pub struct SpatialSession {
 }
 
 #[derive(Debug)]
-struct Run {
-    id: u64,
+pub(crate) struct Run {
+    pub(crate) id: u64,
     request: Request,
     inputs: Inputs,
     tracks: Vec<Subject>,
-    events: Vec<ops::ZoneEvent>,
+    events: Vec<Finding>,
+    motion: Vec<Finding>,
+    relations: Vec<Finding>,
+    /// Two tracks of one clip that may be the same object; the range is the time between them.
+    joins: Vec<Finding>,
+    trajectories: Vec<MotionTrajectory>,
+    counts: Vec<ops::ZoneCount>,
+    /// Too many objects at once to compare them in pairs.
+    too_many: bool,
     /// Boxes left out because they are empty or not a usable number.
     skipped: usize,
+}
+
+/// One row of a result list.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Finding {
+    pub(crate) kind: &'static str,
+    pub(crate) range: TimeRange,
+    /// Whom it is about; a relation, an approach and a join have two.
+    pub(crate) who: Subject,
+    pub(crate) other: Option<Subject>,
+    pub(crate) zone: Option<u64>,
+    direction: Option<&'static str>,
+    score: f32,
+}
+
+impl Run {
+    pub(crate) fn sequence(&self) -> ItemId {
+        self.request.sequence
+    }
+
+    pub(crate) fn list(&self, list: List) -> &[Finding] {
+        match list {
+            List::Events => &self.events,
+            List::Motion => &self.motion,
+            List::Relations => &self.relations,
+            List::Joins => &self.joins,
+        }
+    }
+
+    pub(crate) fn object(&self, id: ObjectId) -> Option<&ObjectTrack> {
+        self.inputs.clips.iter().flat_map(|(_, t)| t).find(|t| t.id == id)
+    }
+
+    pub(crate) fn zone_name(&self, id: u64) -> &str {
+        self.inputs.zones.iter().find(|z| z.id.0 == id).map_or("", |z| &z.name)
+    }
+
+    /// True when a clip, an object or a zone it was made from is no longer the same.
+    pub(crate) fn is_stale(&self, s: &Session) -> bool {
+        gather(s, &self.request).is_none_or(|now| !now.same_as(&self.inputs))
+    }
+}
+
+impl SpatialSession {
+    pub(crate) fn last(&self) -> Option<&Run> {
+        self.last.as_ref()
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -87,24 +232,48 @@ struct Request {
 }
 
 /// Everything the result depends on, kept to tell when it is out of date.
-#[derive(Debug, PartialEq)]
+#[derive(Debug)]
 struct Inputs {
     settings: SequenceSettings,
     zones: Vec<Zone>,
     clips: Vec<(Shared<TrackItem>, Vec<ObjectTrack>)>,
 }
 
+/// The same as [`Inputs`] in the project as it is now.
+struct Current<'a> {
+    settings: &'a SequenceSettings,
+    zones: Vec<&'a Zone>,
+    clips: Vec<(&'a Shared<TrackItem>, Vec<&'a ObjectTrack>)>,
+}
+
+impl Current<'_> {
+    fn same_as(&self, i: &Inputs) -> bool {
+        *self.settings == i.settings
+            && self.zones.iter().copied().eq(&i.zones)
+            && self.clips.len() == i.clips.len()
+            && self.clips.iter().zip(&i.clips).all(|((a, x), (b, y))| *a == b && x.iter().copied().eq(y))
+    }
+
+    fn to_owned(&self) -> Inputs {
+        Inputs {
+            settings: self.settings.clone(),
+            zones: self.zones.iter().copied().cloned().collect(),
+            clips: self.clips.iter().map(|(it, t)| ((*it).clone(), t.iter().copied().cloned().collect())).collect(),
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct Subject {
-    clip: ClipId,
-    object: ObjectId,
+pub(crate) struct Subject {
+    pub(crate) clip: ClipId,
+    pub(crate) object: ObjectId,
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
         CommandSpec {
             id: "spatial.analyze",
-            label: "Analyze Zones",
+            label: "Analyze Tracked Objects",
             menu: &[],
             shortcut: None,
             params: r#"{"clips":[id]? (default: the selected clips that have objects, else all),"objects":[id]?,"zones":[id]?,"anchor":"bottom"|"center"?,"minDwell":ticks? (default 1 s)}"#,
@@ -114,10 +283,10 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         },
         CommandSpec {
             id: "spatial.results",
-            label: "Zone Analysis Results",
+            label: "Spatial Analysis Results",
             menu: &[],
             shortcut: None,
-            params: r#"{"kinds":["zoneEnter"|"zoneExit"|"zoneDwell"|"lineCross"]?,"clips":[id]?,"objects":[id]?,"zones":[id]?,"from":ticks?,"to":ticks?,"offset":n?,"limit":n?}"#,
+            params: r#"{"list":"events"|"motion"|"relations"|"joins"? (default events),"kinds":[s]?,"clips":[id]?,"objects":[id]?,"zones":[id]?,"from":ticks?,"to":ticks?,"offset":n?,"limit":n?}"#,
             enabled: always,
             run: results,
             journal: false,
@@ -127,7 +296,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             label: "Set Spatial Overlay",
             menu: &[],
             shortcut: None,
-            params: r#"{"zones":bool?,"objects":bool?,"labels":bool?,"hiddenClasses":[s]? ("" = objects without a class)}"#,
+            params: r#"{"zones":bool?,"objects":bool?,"labels":bool?,"trajectories":bool?,"hiddenClasses":[s]? ("" = objects without a class)}"#,
             enabled: always,
             run: overlay_set,
             journal: false,
@@ -158,7 +327,7 @@ fn count_p(p: &Value, key: &str, default: usize, cmd: &str) -> Result<usize> {
     }
 }
 
-fn gather(s: &Session, r: &Request) -> Option<Inputs> {
+fn gather<'a>(s: &'a Session, r: &Request) -> Option<Current<'a>> {
     let q = s.project.sequence(r.sequence)?;
     let mut clips = Vec::new();
     for it in q.video_tracks.iter().filter(|t| t.enabled).flat_map(|t| &t.items).filter(|it| it.enabled) {
@@ -166,13 +335,13 @@ fn gather(s: &Session, r: &Request) -> Option<Inputs> {
             continue;
         }
         let Some(tracks) = s.project.objects.get(&it.item) else { continue };
-        let tracks: Vec<ObjectTrack> = tracks.iter().filter(|t| r.objects.as_ref().is_none_or(|o| o.contains(&t.id))).cloned().collect();
+        let tracks: Vec<&ObjectTrack> = tracks.iter().filter(|t| r.objects.as_ref().is_none_or(|o| o.contains(&t.id))).collect();
         if !tracks.is_empty() {
-            clips.push((it.clone(), tracks));
+            clips.push((it, tracks));
         }
     }
-    let zones = q.zones.iter().filter(|z| r.zones.as_ref().is_none_or(|w| w.contains(&z.id))).cloned().collect();
-    Some(Inputs { settings: q.settings.clone(), zones, clips })
+    let zones = q.zones.iter().filter(|z| r.zones.as_ref().is_none_or(|w| w.contains(&z.id))).collect();
+    Some(Current { settings: &q.settings, zones, clips })
 }
 
 /// The object's box at media time `t`: the one the Object Mask shows, but not across a time in
@@ -205,12 +374,28 @@ fn key(run: u64, local_id: usize) -> TrackKey {
     TrackKey { run_id: format!("zones-{run}"), stream_index: 0, local_id: local_id as u64 }
 }
 
+/// The boxes of the objects of one clip.
+struct ClipPaths {
+    /// The frames of the clip.
+    span: TimeRange,
+    /// Its tracks in [`Placed::paths`].
+    tracks: std::ops::Range<usize>,
+}
+
+struct Placed {
+    paths: Vec<TrackPath>,
+    subjects: Vec<Subject>,
+    clips: Vec<ClipPaths>,
+    skipped: usize,
+}
+
 /// The boxes of every object in the sequence frame, one per sequence frame.
-fn paths(s: &Session, r: &Request, inputs: &Inputs, run: u64) -> Result<(Vec<TrackPath>, Vec<Subject>, usize)> {
+fn paths(s: &Session, r: &Request, inputs: &Inputs, run: u64) -> Result<Placed> {
     const C: &str = "spatial.analyze";
     let q = s.project.sequence(r.sequence).ok_or(EngineError::NoSequence)?;
     let rate = q.frame_rate();
-    let (mut out, mut subjects, mut skipped, mut boxes) = (Vec::new(), Vec::new(), 0_usize, 0_usize);
+    let mut out = Placed { paths: Vec::new(), subjects: Vec::new(), clips: Vec::new(), skipped: 0 };
+    let mut boxes = 0_usize;
     for (it, tracks) in &inputs.clips {
         let Some(size) = cfa4_render::source_size(&s.project, it.item) else { continue };
         let par = cfa4_render::source_par(&s.project, it.item);
@@ -222,6 +407,7 @@ fn paths(s: &Session, r: &Request, inputs: &Inputs, run: u64) -> Result<(Vec<Tra
         if boxes > MAX_BOXES {
             return Err(bad(C, "too much to analyze at once: pass fewer `clips` or `objects`"));
         }
+        let mut span: Option<TimeRange> = None;
         let mut of_clip: Vec<Vec<PathSample>> = tracks.iter().map(|_| Vec::new()).collect();
         for f in first..=last {
             // a clip may start between two frames: its first picture is the next one
@@ -229,22 +415,98 @@ fn paths(s: &Session, r: &Request, inputs: &Inputs, run: u64) -> Result<(Vec<Tra
             if t < start || t >= it.end() {
                 continue;
             }
+            span = Some(TimeRange::from_bounds(span.map_or(t, |s| s.start), next));
             let m = cfa4_render::motion_matrix(q, it, size, par, it.effect_time_at(t));
             let media = it.source_time_at(t);
             for (track, samples) in tracks.iter().zip(&mut of_clip) {
                 let Some(b) = seen_box(track, media) else { continue };
                 match placed(&m, &b) {
                     Some(rect) => samples.push(PathSample { range: TimeRange::from_bounds(t, next), rect }),
-                    None => skipped += 1,
+                    None => out.skipped += 1,
                 }
             }
         }
+        let before = out.paths.len();
         for (track, samples) in tracks.iter().zip(of_clip) {
-            out.push(TrackPath { track: key(run, subjects.len()), samples });
-            subjects.push(Subject { clip: it.id, object: track.id });
+            out.paths.push(TrackPath { track: key(run, out.subjects.len()), samples });
+            out.subjects.push(Subject { clip: it.id, object: track.id });
+        }
+        if let Some(span) = span {
+            out.clips.push(ClipPaths { span, tracks: before..out.paths.len() });
         }
     }
-    Ok((out, subjects, skipped))
+    Ok(out)
+}
+
+/// Turns the results of `cfa4-spatial` into rows; a track key leads back to its subject.
+struct Rows<'a>(&'a [Subject]);
+
+impl Rows<'_> {
+    fn subject(&self, t: &TrackKey) -> Option<Subject> {
+        self.0.get(usize::try_from(t.local_id).ok()?).copied()
+    }
+
+    fn event(&self, e: &SceneEvent, direction: Option<&'static str>) -> Option<Finding> {
+        Some(Finding {
+            kind: event_kind(e.kind),
+            range: e.range,
+            who: self.subject(e.subjects.first()?)?,
+            other: e.subjects.get(1).and_then(|t| self.subject(t)),
+            zone: e.zone.as_ref().and_then(|z| z.parse().ok()),
+            direction,
+            score: e.score,
+        })
+    }
+
+    fn row(&self, kind: &'static str, range: TimeRange, who: &TrackKey, other: Option<&TrackKey>, score: f32) -> Option<Finding> {
+        let other = match other {
+            Some(t) => Some(self.subject(t)?),
+            None => None,
+        };
+        Some(Finding { kind, range, who: self.subject(who)?, other, zone: None, direction: None, score })
+    }
+}
+
+/// Which tracks of one clip may be one object that was hidden for a while. Only tracks of the same
+/// class are compared, and only those that are nowhere in the media at the same time.
+fn joins(
+    placed: &Placed,
+    inputs: &Inputs,
+    config: &MotionConfig,
+    rows: &Rows<'_>,
+) -> std::result::Result<(Vec<Finding>, bool), cfa4_spatial_model::SpatialError> {
+    let object = |o: ObjectId| inputs.clips.iter().flat_map(|(_, t)| t).find(|t| t.id == o);
+    let (mut out, mut too_many): (Vec<Finding>, bool) = (Vec::new(), false);
+    let mut known = BTreeSet::new();
+    for clip in &placed.clips {
+        let mut classes: BTreeMap<Option<&str>, Vec<TrackPath>> = BTreeMap::new();
+        for (path, who) in placed.paths.iter().zip(&placed.subjects).skip(clip.tracks.start).take(clip.tracks.len()) {
+            classes.entry(object(who.object).and_then(|t| t.class.as_deref())).or_default().push(path.clone());
+        }
+        for paths in classes.into_values() {
+            if paths.len() > join::MAX_TRACKS {
+                too_many = true;
+                continue;
+            }
+            for j in join::propose(&paths, config, &JoinConfig::default())? {
+                let Some(row) = rows.row("join", j.hidden, &j.earlier, Some(&j.later), j.score) else { continue };
+                let Some(b) = row.other.map(|o| o.object) else { continue };
+                let a = row.who.object;
+                let apart = object(a).zip(object(b)).is_some_and(|(x, y)| can_join(x, y));
+                // the same media in two clips gives the same proposal twice
+                if apart && known.insert((a.min(b), a.max(b))) {
+                    out.push(row);
+                }
+            }
+        }
+    }
+    out.sort_by_key(|f| f.range.start);
+    Ok((out, too_many))
+}
+
+/// Two tracks can be one object only if one ends before the other starts.
+pub(crate) fn can_join(a: &ObjectTrack, b: &ObjectTrack) -> bool {
+    a.time_range().zip(b.time_range()).is_some_and(|((a0, a1), (b0, b1))| a1 < b0 || b1 < a0)
 }
 
 fn analyze(s: &mut Session, p: &Value) -> Result<Value> {
@@ -277,15 +539,12 @@ fn analyze(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let min_dwell = ticks_p(p, "minDwell", C)?.unwrap_or(Tick(cfa4_time::TICKS_PER_SECOND));
     let request = Request { sequence, clips, objects, zones, anchor, min_dwell };
-    let inputs = gather(s, &request).ok_or(EngineError::NoSequence)?;
-    if inputs.zones.is_empty() {
-        return Err(bad(C, "the sequence has no zone or line yet"));
-    }
+    let inputs = gather(s, &request).ok_or(EngineError::NoSequence)?.to_owned();
     if inputs.clips.is_empty() {
         return Err(bad(C, "there is no tracked object to analyze"));
     }
     let id = s.spatial.runs.saturating_add(1);
-    let (paths, tracks, skipped) = paths(s, &request, &inputs, id)?;
+    let placed = paths(s, &request, &inputs, id)?;
     let shapes: Vec<ops::Zone> = inputs
         .zones
         .iter()
@@ -299,83 +558,133 @@ fn analyze(s: &mut Session, p: &Value) -> Result<Value> {
         .collect();
     // no gap is bridged here: a frame without a box is one the object was not seen on
     let config = ops::ZoneConfig { anchor, min_dwell, max_gap: Tick::ZERO };
-    let events = ops::events(&shapes, &paths, &config).map_err(|e| bad(C, e.to_string()))?;
-    s.spatial.runs = id;
-    s.spatial.last = Some(Run { id, request, inputs, tracks, events, skipped });
-    results(s, &json!({}))
-}
+    let failed = |e: cfa4_spatial_model::SpatialError| bad(C, e.to_string());
+    let rows = Rows(&placed.subjects);
+    let zone_events = if shapes.is_empty() { Vec::new() } else { ops::events(&shapes, &placed.paths, &config).map_err(failed)? };
+    let counts = ops::count(&zone_events);
+    let counts = shapes.iter().map(|z| counts.get(&z.id).cloned().unwrap_or_default()).collect();
+    let mut events: Vec<Finding> = zone_events
+        .iter()
+        .filter_map(|e| {
+            let way = e.crossing.map(|c| match c {
+                ops::Crossing::LeftToRight => "leftToRight",
+                ops::Crossing::RightToLeft => "rightToLeft",
+            });
+            rows.event(&e.event, way)
+        })
+        .collect();
 
-fn kind_name(kind: EventKind) -> Option<&'static str> {
-    KINDS.iter().find(|(k, _)| *k == kind).map(|(_, n)| *n)
+    let motion_config = MotionConfig::for_image(inputs.settings.width, inputs.settings.height);
+    let space = FrameId(0);
+    let (mut segments, mut trajectories) = (Vec::new(), Vec::new());
+    for path in placed.paths.iter().filter(|p| !p.samples.is_empty()) {
+        let m = motion::on_picture(path, anchor, space, &motion_config).map_err(failed)?;
+        segments.extend(m.segments);
+        trajectories.push(m.trajectory);
+    }
+    // an object that is there when its clip starts did not appear: the cut brought it
+    for clip in &placed.clips {
+        let of_clip = placed.paths.get(clip.tracks.clone()).unwrap_or_default();
+        let own: Vec<_> = segments.iter().filter(|g| usize::try_from(g.track.local_id).is_ok_and(|n| clip.tracks.contains(&n))).cloned().collect();
+        events.extend(scene_events(clip.span, of_clip, &own, &[]).map_err(failed)?.iter().filter_map(|e| rows.event(e, None)));
+    }
+    let mut pairs = 0_usize;
+    for (i, p) in placed.paths.iter().enumerate() {
+        pairs = pairs.saturating_add(p.samples.len().saturating_mul(i));
+    }
+    let mut too_many = placed.paths.len() > relations::MAX_TRACKS || pairs > MAX_PAIR_SAMPLES;
+    let related = if too_many {
+        Vec::new()
+    } else {
+        let observed: Vec<_> = placed.paths.iter().map(|path| Observed { path, distances: None }).collect();
+        relations::relations(&observed, &motion_config).map_err(failed)?
+    };
+    events.extend(scene_events(TimeRange::default(), &[], &[], &related).map_err(failed)?.iter().filter_map(|e| rows.event(e, None)));
+    events.sort_by_key(|e| e.range.start);
+    let (joins, more) = joins(&placed, &inputs, &motion_config, &rows).map_err(failed)?;
+    too_many |= more;
+    let mut motion: Vec<Finding> = segments.iter().filter_map(|g| rows.row(motion_kind(g.kind), g.range, &g.track, None, g.score)).collect();
+    motion.sort_by_key(|e| e.range.start);
+    let relations = related.iter().filter_map(|r| rows.row(relation_kind(r.kind), r.range, &r.subject, Some(&r.object), r.score)).collect();
+
+    let Placed { subjects: tracks, skipped, .. } = placed;
+    s.spatial.runs = id;
+    s.spatial.last = Some(Run { id, request, inputs, tracks, events, motion, relations, joins, trajectories, counts, too_many, skipped });
+    results(s, &json!({}))
 }
 
 fn results(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "spatial.results";
-    let kinds: Option<Vec<EventKind>> = match p.get("kinds") {
+    let (list, list_name) = List::param(p, C)?;
+    let kinds: Option<Vec<&'static str>> = match p.get("kinds") {
         None | Some(Value::Null) => None,
         Some(v) => Some(
             v.as_array()
-                .and_then(|l| l.iter().map(|k| KINDS.iter().find(|(_, n)| k.as_str() == Some(n)).map(|(k, _)| *k)).collect::<Option<_>>())
-                .ok_or_else(|| bad(C, "`kinds` is a list of zoneEnter, zoneExit, zoneDwell, lineCross"))?,
+                .and_then(|l| l.iter().map(|k| KINDS.into_iter().find(|n| k.as_str() == Some(n))).collect::<Option<_>>())
+                .ok_or_else(|| bad(C, format!("`kinds` is a list of {}", KINDS.join(", "))))?,
         ),
     };
     let (clips, objects, zones) = (ids_p(p, "clips", C)?, ids_p(p, "objects", C)?, ids_p(p, "zones", C)?);
     let (from, to) = (ticks_p(p, "from", C)?.unwrap_or(Tick::ZERO), ticks_p(p, "to", C)?.unwrap_or(Tick::MAX));
     let (offset, limit) = (count_p(p, "offset", 0, C)?, count_p(p, "limit", PAGE, C)?.min(MAX_PAGE));
-    let Some(run) = &s.spatial.last else { return Ok(json!({"run": null, "events": [], "total": 0, "matching": 0})) };
+    let Some(run) = &s.spatial.last else {
+        let mut none = json!({"run": null, "list": list_name, "total": 0, "matching": 0});
+        none[list_name] = json!([]);
+        return Ok(none);
+    };
 
+    let all = run.list(list);
     let mut matching = 0_usize;
-    let mut events = Vec::new();
-    for (i, e) in run.events.iter().enumerate() {
-        let Some(who) = e.event.subjects.first().and_then(|t| usize::try_from(t.local_id).ok()).and_then(|n| run.tracks.get(n)) else { continue };
-        let Some(zone) = e.event.zone.as_ref().and_then(|z| z.parse::<u64>().ok()) else { continue };
-        let r = e.event.range;
-        let wanted = |set: &Option<BTreeSet<u64>>, id: u64| set.as_ref().is_none_or(|w| w.contains(&id));
-        if kinds.as_ref().is_some_and(|k| !k.contains(&e.event.kind))
-            || !wanted(&clips, who.clip.0)
-            || !wanted(&objects, who.object.0)
-            || !wanted(&zones, zone)
-            || r.end() <= from
-            || r.start >= to
+    let mut shown = Vec::new();
+    for (i, e) in all.iter().enumerate() {
+        let wanted = |set: &Option<BTreeSet<u64>>, ids: [Option<u64>; 2]| set.as_ref().is_none_or(|w| ids.into_iter().flatten().any(|id| w.contains(&id)));
+        if kinds.as_ref().is_some_and(|k| !k.contains(&e.kind))
+            || !wanted(&clips, [Some(e.who.clip.0), e.other.map(|o| o.clip.0)])
+            || !wanted(&objects, [Some(e.who.object.0), e.other.map(|o| o.object.0)])
+            || !wanted(&zones, [e.zone, None])
+            || e.range.end() <= from
+            || e.range.start >= to
         {
             continue;
         }
         matching += 1;
-        if matching <= offset || events.len() >= limit {
+        if matching <= offset || shown.len() >= limit {
             continue;
         }
-        events.push(json!({
-            "id": i, "kind": kind_name(e.event.kind), "start": r.start.0, "duration": r.duration.0,
-            "zone": zone, "clip": who.clip.0, "object": who.object.0,
-            "direction": e.crossing.map(|c| match c { ops::Crossing::LeftToRight => "leftToRight", ops::Crossing::RightToLeft => "rightToLeft" }),
+        shown.push(json!({
+            "id": i, "kind": e.kind, "start": e.range.start.0, "duration": e.range.duration.0,
+            "zone": e.zone, "clip": e.who.clip.0, "object": e.who.object.0,
+            "otherClip": e.other.map(|o| o.clip.0), "otherObject": e.other.map(|o| o.object.0),
+            "direction": e.direction, "score": e.score,
         }));
     }
-    let counts = ops::count(&run.events);
     let counts: Vec<Value> = run
         .inputs
         .zones
         .iter()
-        .map(|z| {
-            let c = counts.get(&z.id.0.to_string()).cloned().unwrap_or_default();
+        .zip(&run.counts)
+        .map(|(z, c)| {
             json!({
                 "zone": z.id.0, "name": z.name, "entered": c.entered, "left": c.left,
                 "leftToRight": c.left_to_right, "rightToLeft": c.right_to_left, "dwell": c.dwell.0, "objects": c.tracks.len(),
             })
         })
         .collect();
-    let stale = gather(s, &run.request).is_none_or(|now| now != run.inputs);
-    Ok(json!({
-        "run": run.id, "sequence": run.request.sequence.0, "stale": stale,
+    let mut out = json!({
+        "run": run.id, "sequence": run.request.sequence.0, "stale": run.is_stale(s),
         "anchor": if run.request.anchor == Anchor::Center { "center" } else { "bottom" }, "minDwell": run.request.min_dwell.0,
         "tracks": run.tracks.len(), "skipped": run.skipped, "counts": counts,
-        "total": run.events.len(), "matching": matching, "events": events,
-    }))
+        "cameraCompensated": false, "tooManyToCompare": run.too_many,
+        "list": list_name, "total": all.len(), "matching": matching,
+    });
+    out[list_name] = Value::Array(shown);
+    Ok(out)
 }
 
 fn overlay_set(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "spatial.overlay.set";
     let mut o = s.state.spatial_overlay.clone();
-    for (key, to) in [("zones", &mut o.zones), ("objects", &mut o.objects), ("labels", &mut o.labels)] {
+    for (key, to) in [("zones", &mut o.zones), ("objects", &mut o.objects), ("labels", &mut o.labels), ("trajectories", &mut o.trajectories)] {
         match p.get(key) {
             None | Some(Value::Null) => {}
             Some(v) => *to = v.as_bool().ok_or_else(|| bad(C, format!("`{key}` is true or false")))?,
@@ -396,7 +705,7 @@ fn overlay_set(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 fn state_json(o: &SpatialOverlay) -> Value {
-    json!({"zones": o.zones, "objects": o.objects, "labels": o.labels, "hiddenClasses": o.hidden_classes})
+    json!({"zones": o.zones, "objects": o.objects, "labels": o.labels, "trajectories": o.trajectories, "hiddenClasses": o.hidden_classes})
 }
 
 /// The `spatial` part of `program.overlay`: the settings, the zones and the object boxes at the
@@ -422,7 +731,32 @@ pub(crate) fn overlay(s: &Session) -> Value {
             }
         }
     }
+    out["paths"] = Value::Array(if o.trajectories { trails(s) } else { Vec::new() });
     out["zoneShapes"] = Value::Array(zones);
     out["boxes"] = Value::Array(boxes);
+    out
+}
+
+/// The way of every object of the clips at the playhead, [`TRAIL`] before and after it, broken
+/// where the object was not seen. Nothing when the last analysis is out of date.
+fn trails(s: &Session) -> Vec<Value> {
+    let Some(run) = s.spatial.last.as_ref().filter(|r| Some(r.request.sequence) == s.state.active_sequence && !r.is_stale(s)) else { return Vec::new() };
+    let ph = s.playhead();
+    let frame = run.inputs.settings.frame_rate.tick_of(1);
+    let here: Vec<ClipId> = run.inputs.clips.iter().filter(|(it, _)| it.start <= ph && ph < it.end()).map(|(it, _)| it.id).collect();
+    let mut out = Vec::new();
+    for t in &run.trajectories {
+        let Some(who) = usize::try_from(t.track.local_id).ok().and_then(|n| run.tracks.get(n)).filter(|w| here.contains(&w.clip)) else { continue };
+        let class = run.object(who.object).and_then(|o| o.class.as_deref()).unwrap_or("");
+        if s.state.spatial_overlay.hidden_classes.contains(class) {
+            continue;
+        }
+        let from = t.samples.partition_point(|x| x.time < ph - TRAIL);
+        let to = t.samples.partition_point(|x| x.time <= ph + TRAIL);
+        for piece in t.samples.get(from..to).unwrap_or_default().chunk_by(|a, b| b.time - a.time < frame + frame) {
+            let points: Vec<[f64; 2]> = piece.iter().map(|x| [x.position.x, x.position.y]).collect();
+            out.push(json!({"object": who.object.0, "clip": who.clip.0, "points": points}));
+        }
+    }
     out
 }

@@ -7335,15 +7335,10 @@ export.summary	Low	niska
 	Leaves	Izlazi
 	Stays	Boravi
 	Crosses	Prelazi
-	Draw a zone or a line, then analyze the tracked objects.	Nacrtajte zonu ili crtu, zatim analizirajte praćene objekte.
 	The sequence changed since this analysis. Analyze again.	Sekvenca se promijenila nakon ove analize. Analizirajte ponovno.
-	No object reached a zone or a line.	Nijedan objekt nije dosegnuo zonu ni crtu.
-	{shown} of {total} events	{shown} od {total} događaja
 	Set Zone	Postavi zonu
 	Remove Zone	Ukloni zonu
 	List Zones	Popiši zone
-	Analyze Zones	Analiziraj zone
-	Zone Analysis Results	Rezultati analize zona
 	Set Spatial Overlay	Postavi prostorni sloj
 	Add Zone	Dodaj zonu
 	Change Zone	Promijeni zonu
@@ -7356,3 +7351,30 @@ export.summary	Low	niska
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Datoteka slikovne staze HDR i njezina kompozicija signaliziraju HDR na isti način (DCI HDR Addendum 1.2.2, odjeljak 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR slika poštuje brzine sličica, veličinu i veličine kodnih tokova prema DCI HDR Addendum 1.2.2 (tablice 2, 3 i 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Datoteka slikovne staze P-HFR (ISDCF 2012) prepoznaje se i njezine se brzine provjeravaju; ne zapisuje se
+	Relations	Odnosi
+	Trajectories	Putanje
+	Appears	Pojavljuje se
+	Disappears	Nestaje
+	Stops	Zaustavlja se
+	Gets closer to	Približava se
+	Stands still	Stoji na mjestu
+	Moves steadily	Kreće se jednoliko
+	Speeds up	Ubrzava
+	Slows down	Usporava
+	Turns	Skreće
+	Left of	Lijevo od
+	Right of	Desno od
+	Overlaps	Preklapa se s
+	Moves away from	Udaljava se od
+	Add Markers	Dodaj oznake
+	These may be the same object, hidden for a while:	Ovo bi mogao biti isti objekt, neko vrijeme skriven:
+	Join Objects	Spoji objekte
+	Motion on the picture: the movement of the camera is included.	Kretanje na slici: uključeno je i kretanje kamere.
+	Too many objects to compare with each other. Analyze fewer at once.	Previše objekata za međusobnu usporedbu. Analizirajte ih manje odjednom.
+	Analyze the tracked objects to see results here.	Analizirajte praćene objekte da biste ovdje vidjeli rezultate.
+	Nothing was found.	Ništa nije pronađeno.
+	{shown} of {total} results	{shown} od {total} rezultata
+	Analyze Tracked Objects	Analiziraj praćene objekte
+	Spatial Analysis Results	Rezultati prostorne analize
+	Apply Spatial Findings	Primijeni prostorne rezultate
+	Add Spatial Markers	Dodaj prostorne oznake

@@ -7335,15 +7335,10 @@ export.summary	Low	төмен
 	Leaves	Шығады
 	Stays	Болады
 	Crosses	Кесіп өтеді
-	Draw a zone or a line, then analyze the tracked objects.	Аймақ немесе сызық сызып, содан кейін бақыланған нысандарды талдаңыз.
 	The sequence changed since this analysis. Analyze again.	Осы талдаудан кейін тізбек өзгерді. Қайта талдаңыз.
-	No object reached a zone or a line.	Ешбір нысан аймаққа немесе сызыққа жетпеді.
-	{shown} of {total} events	{total} оқиғаның {shown}
 	Set Zone	Аймақты орнату
 	Remove Zone	Аймақты жою
 	List Zones	Аймақтар тізімі
-	Analyze Zones	Аймақтарды талдау
-	Zone Analysis Results	Аймақ талдауының нәтижелері
 	Set Spatial Overlay	Кеңістіктік қабатты орнату
 	Add Zone	Аймақ қосу
 	Change Zone	Аймақты өзгерту
@@ -7356,3 +7351,30 @@ export.summary	Low	төмен
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR кескін трегінің файлы мен оның композициясы HDR-ді бірдей тәсілмен белгілейді (DCI HDR Addendum 1.2.2, 7.2 бөлімі)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR кескіні DCI HDR Addendum 1.2.2 кадр жиіліктерін, өлшемін және код ағынының өлшемдерін сақтайды (2, 3 және 5 кестелер)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR кескін трегінің файлы (ISDCF 2012) танылады, оның жиіліктері тексеріледі; ол жазылмайды
+	Relations	Қатынастар
+	Trajectories	Қозғалыс жолдары
+	Appears	Пайда болады
+	Disappears	Жоғалады
+	Stops	Тоқтайды
+	Gets closer to	Жақындайды
+	Stands still	Орнында тұр
+	Moves steadily	Бірқалыпты қозғалады
+	Speeds up	Жылдамдайды
+	Slows down	Баяулайды
+	Turns	Бұрылады
+	Left of	Сол жағында
+	Right of	Оң жағында
+	Overlaps	Қабаттасады
+	Moves away from	Алыстайды
+	Add Markers	Маркерлер қосу
+	These may be the same object, hidden for a while:	Бұл біраз уақыт жасырын болған сол бір нысан болуы мүмкін:
+	Join Objects	Нысандарды біріктіру
+	Motion on the picture: the movement of the camera is included.	Кадрдағы қозғалыс: камераның қозғалысы да кіреді.
+	Too many objects to compare with each other. Analyze fewer at once.	Өзара салыстыру үшін нысандар тым көп. Бір жолы азырақ талдаңыз.
+	Analyze the tracked objects to see results here.	Нәтижелерді осында көру үшін бақыланған нысандарды талдаңыз.
+	Nothing was found.	Ештеңе табылмады.
+	{shown} of {total} results	{total} нәтиженің {shown} көрсетілді
+	Analyze Tracked Objects	Бақыланған нысандарды талдау
+	Spatial Analysis Results	Кеңістіктік талдау нәтижелері
+	Apply Spatial Findings	Кеңістіктік нәтижелерді қолдану
+	Add Spatial Markers	Кеңістіктік маркерлер қосу

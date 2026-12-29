@@ -7334,15 +7334,10 @@ export.summary	Low	düşük
 	Leaves	Çıkıyor
 	Stays	Kalıyor
 	Crosses	Geçiyor
-	Draw a zone or a line, then analyze the tracked objects.	Bir bölge veya çizgi çizin, ardından izlenen nesneleri analiz edin.
 	The sequence changed since this analysis. Analyze again.	Sekans bu analizden sonra değişti. Yeniden analiz edin.
-	No object reached a zone or a line.	Hiçbir nesne bir bölgeye veya çizgiye ulaşmadı.
-	{shown} of {total} events	{total} olaydan {shown} tanesi
 	Set Zone	Bölge Ayarla
 	Remove Zone	Bölgeyi Kaldır
 	List Zones	Bölgeleri Listele
-	Analyze Zones	Bölgeleri Analiz Et
-	Zone Analysis Results	Bölge Analizi Sonuçları
 	Set Spatial Overlay	Uzamsal Katmanı Ayarla
 	Add Zone	Bölge Ekle
 	Change Zone	Bölgeyi Değiştir
@@ -7355,3 +7350,30 @@ export.summary	Low	düşük
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Bir HDR görüntü izi dosyası ve kompozisyonu HDR'yi aynı şekilde belirtir (DCI HDR Addendum 1.2.2, bölüm 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Bir HDR görüntüsü DCI HDR Addendum 1.2.2'nin kare hızlarına, boyutuna ve kod akışı boyutlarına uyar (tablo 2, 3 ve 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Bir P-HFR görüntü izi dosyası (ISDCF 2012) tanınır ve hızları denetlenir; yazılmaz
+	Relations	İlişkiler
+	Trajectories	Hareket yolları
+	Appears	Beliriyor
+	Disappears	Kayboluyor
+	Stops	Duruyor
+	Gets closer to	Şuna yaklaşıyor:
+	Stands still	Hareketsiz duruyor
+	Moves steadily	Sabit hızla ilerliyor
+	Speeds up	Hızlanıyor
+	Slows down	Yavaşlıyor
+	Turns	Dönüyor
+	Left of	Şunun solunda:
+	Right of	Şunun sağında:
+	Overlaps	Şununla örtüşüyor:
+	Moves away from	Şundan uzaklaşıyor:
+	Add Markers	İşaretçiler ekle
+	These may be the same object, hidden for a while:	Bunlar bir süre gizli kalan aynı nesne olabilir:
+	Join Objects	Nesneleri birleştir
+	Motion on the picture: the movement of the camera is included.	Görüntüdeki hareket: kameranın hareketi de dahildir.
+	Too many objects to compare with each other. Analyze fewer at once.	Birbiriyle karşılaştırmak için çok fazla nesne var. Tek seferde daha azını analiz edin.
+	Analyze the tracked objects to see results here.	Sonuçları burada görmek için izlenen nesneleri analiz edin.
+	Nothing was found.	Hiçbir şey bulunamadı.
+	{shown} of {total} results	{shown} / {total} sonuç
+	Analyze Tracked Objects	İzlenen nesneleri analiz et
+	Spatial Analysis Results	Uzamsal analiz sonuçları
+	Apply Spatial Findings	Uzamsal sonuçları uygula
+	Add Spatial Markers	Uzamsal işaretçiler ekle

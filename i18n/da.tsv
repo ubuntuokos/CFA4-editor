@@ -7335,15 +7335,10 @@ export.summary	Low	lav
 	Leaves	Går ud
 	Stays	Bliver
 	Crosses	Krydser
-	Draw a zone or a line, then analyze the tracked objects.	Tegn en zone eller en linje, og analysér derefter de sporede objekter.
 	The sequence changed since this analysis. Analyze again.	Sekvensen er ændret siden denne analyse. Analysér igen.
-	No object reached a zone or a line.	Intet objekt nåede en zone eller en linje.
-	{shown} of {total} events	{shown} af {total} hændelser
 	Set Zone	Indstil zone
 	Remove Zone	Fjern zone
 	List Zones	Vis zoner på liste
-	Analyze Zones	Analysér zoner
-	Zone Analysis Results	Resultater af zoneanalyse
 	Set Spatial Overlay	Indstil rumligt overlejringslag
 	Add Zone	Tilføj zone
 	Change Zone	Skift zone
@@ -7356,3 +7351,30 @@ export.summary	Low	lav
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	En HDR-billedsporfil og dens komposition signalerer HDR på samme måde (DCI HDR Addendum 1.2.2, afsnit 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Et HDR-billede overholder billedhastigheder, størrelse og kodestrømstørrelser i DCI HDR Addendum 1.2.2 (tabel 2, 3 og 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	En P-HFR-billedsporfil (ISDCF 2012) genkendes, og dens hastigheder kontrolleres; den skrives ikke
+	Relations	Relationer
+	Trajectories	Bevægelsesbaner
+	Appears	Dukker op
+	Disappears	Forsvinder
+	Stops	Standser
+	Gets closer to	Nærmer sig
+	Stands still	Står stille
+	Moves steadily	Bevæger sig jævnt
+	Speeds up	Sætter farten op
+	Slows down	Sætter farten ned
+	Turns	Drejer
+	Left of	Til venstre for
+	Right of	Til højre for
+	Overlaps	Overlapper
+	Moves away from	Fjerner sig fra
+	Add Markers	Tilføj markører
+	These may be the same object, hidden for a while:	Det kan være det samme objekt, der var skjult et stykke tid:
+	Join Objects	Saml objekter
+	Motion on the picture: the movement of the camera is included.	Bevægelse i billedet: kameraets bevægelse er medregnet.
+	Too many objects to compare with each other. Analyze fewer at once.	Der er for mange objekter at sammenligne. Analysér færre ad gangen.
+	Analyze the tracked objects to see results here.	Analysér de sporede objekter for at se resultater her.
+	Nothing was found.	Intet fundet.
+	{shown} of {total} results	{shown} af {total} resultater
+	Analyze Tracked Objects	Analysér sporede objekter
+	Spatial Analysis Results	Resultater af rumlig analyse
+	Apply Spatial Findings	Anvend rumlige resultater
+	Add Spatial Markers	Tilføj rumlige markører

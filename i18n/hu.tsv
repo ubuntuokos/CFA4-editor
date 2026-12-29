@@ -7600,15 +7600,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Leaves	Kilép
 	Stays	Bent van
 	Crosses	Áthalad
-	Draw a zone or a line, then analyze the tracked objects.	Rajzolj egy zónát vagy vonalat, majd elemezd a követett objektumokat.
 	The sequence changed since this analysis. Analyze again.	A szekvencia megváltozott az elemzés óta. Elemezd újra.
-	No object reached a zone or a line.	Egyetlen objektum sem ért el zónát vagy vonalat.
-	{shown} of {total} events	{shown} / {total} esemény
 	Set Zone	Zóna beállítása
 	Remove Zone	Zóna eltávolítása
 	List Zones	Zónák listázása
-	Analyze Zones	Zónák elemzése
-	Zone Analysis Results	Zónaelemzés eredményei
 	Set Spatial Overlay	Térbeli réteg beállítása
 	Add Zone	Zóna hozzáadása
 	Change Zone	Zóna módosítása
@@ -7644,3 +7639,30 @@ gesture.error	{key} is required	{key} megadása kötelező
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Egy HDR képsáv-fájl és a kompozíciója ugyanúgy jelzi a HDR-t (DCI HDR Addendum 1.2.2, 7.2. szakasz)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	A HDR kép betartja a DCI HDR Addendum 1.2.2 képfrekvenciáit, méretét és kódfolyam-méreteit (2., 3. és 5. táblázat)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	A P-HFR képsáv-fájlt (ISDCF 2012) felismeri, és ellenőrzi a frekvenciáit; nem írja
+	Relations	Kapcsolatok
+	Trajectories	Mozgáspályák
+	Appears	Megjelenik
+	Disappears	Eltűnik
+	Stops	Megáll
+	Gets closer to	Közeledik ehhez:
+	Stands still	Áll
+	Moves steadily	Egyenletesen mozog
+	Speeds up	Gyorsul
+	Slows down	Lassul
+	Turns	Kanyarodik
+	Left of	Balra ettől:
+	Right of	Jobbra ettől:
+	Overlaps	Átfedi
+	Moves away from	Távolodik ettől:
+	Add Markers	Jelölők hozzáadása
+	These may be the same object, hidden for a while:	Ezek ugyanannak az egy ideig takart objektumnak a részei lehetnek:
+	Join Objects	Objektumok összefűzése
+	Motion on the picture: the movement of the camera is included.	Képsíkbeli mozgás: a kamera mozgása is benne van.
+	Too many objects to compare with each other. Analyze fewer at once.	Túl sok az objektum az összehasonlításhoz. Elemezz egyszerre kevesebbet.
+	Analyze the tracked objects to see results here.	Elemezd a követett objektumokat, és itt megjelennek az eredmények.
+	Nothing was found.	Nincs találat.
+	{shown} of {total} results	{shown} / {total} eredmény
+	Analyze Tracked Objects	Követett objektumok elemzése
+	Spatial Analysis Results	Térbeli elemzés eredményei
+	Apply Spatial Findings	Térbeli eredmények alkalmazása
+	Add Spatial Markers	Térbeli jelölők hozzáadása

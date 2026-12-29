@@ -7335,15 +7335,10 @@ export.summary	Low	χαμηλή
 	Leaves	Εξέρχεται
 	Stays	Παραμένει
 	Crosses	Διασχίζει
-	Draw a zone or a line, then analyze the tracked objects.	Σχεδιάστε μια ζώνη ή γραμμή και μετά αναλύστε τα παρακολουθούμενα αντικείμενα.
 	The sequence changed since this analysis. Analyze again.	Η ακολουθία άλλαξε μετά από αυτή την ανάλυση. Αναλύστε ξανά.
-	No object reached a zone or a line.	Κανένα αντικείμενο δεν έφτασε σε ζώνη ή γραμμή.
-	{shown} of {total} events	{shown} από {total} συμβάντα
 	Set Zone	Ορισμός ζώνης
 	Remove Zone	Αφαίρεση ζώνης
 	List Zones	Λίστα ζωνών
-	Analyze Zones	Ανάλυση ζωνών
-	Zone Analysis Results	Αποτελέσματα ανάλυσης ζωνών
 	Set Spatial Overlay	Ορισμός χωρικής επικάλυψης
 	Add Zone	Προσθήκη ζώνης
 	Change Zone	Αλλαγή ζώνης
@@ -7356,3 +7351,30 @@ export.summary	Low	χαμηλή
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Ένα αρχείο εικόνας HDR και η σύνθεσή του σηματοδοτούν το HDR με τον ίδιο τρόπο (DCI HDR Addendum 1.2.2, ενότητα 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Μια εικόνα HDR τηρεί τους ρυθμούς καρέ, το μέγεθος και τα μεγέθη ροών κώδικα του DCI HDR Addendum 1.2.2 (πίνακες 2, 3 και 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Ένα αρχείο εικόνας P-HFR (ISDCF 2012) αναγνωρίζεται και οι ρυθμοί του ελέγχονται· δεν γράφεται
+	Relations	Σχέσεις
+	Trajectories	Τροχιές
+	Appears	Εμφανίζεται
+	Disappears	Εξαφανίζεται
+	Stops	Σταματά
+	Gets closer to	Πλησιάζει προς
+	Stands still	Στέκεται ακίνητο
+	Moves steadily	Κινείται σταθερά
+	Speeds up	Επιταχύνει
+	Slows down	Επιβραδύνει
+	Turns	Στρίβει
+	Left of	Αριστερά από
+	Right of	Δεξιά από
+	Overlaps	Επικαλύπτει
+	Moves away from	Απομακρύνεται από
+	Add Markers	Προσθήκη δεικτών
+	These may be the same object, hidden for a while:	Ίσως είναι το ίδιο αντικείμενο που ήταν κρυμμένο για λίγο:
+	Join Objects	Ένωση αντικειμένων
+	Motion on the picture: the movement of the camera is included.	Κίνηση στην εικόνα: περιλαμβάνεται και η κίνηση της κάμερας.
+	Too many objects to compare with each other. Analyze fewer at once.	Πάρα πολλά αντικείμενα για σύγκριση. Αναλύστε λιγότερα κάθε φορά.
+	Analyze the tracked objects to see results here.	Αναλύστε τα παρακολουθούμενα αντικείμενα για να δείτε εδώ αποτελέσματα.
+	Nothing was found.	Δεν βρέθηκε τίποτα.
+	{shown} of {total} results	{shown} από {total} αποτελέσματα
+	Analyze Tracked Objects	Ανάλυση παρακολουθούμενων αντικειμένων
+	Spatial Analysis Results	Αποτελέσματα χωρικής ανάλυσης
+	Apply Spatial Findings	Εφαρμογή χωρικών αποτελεσμάτων
+	Add Spatial Markers	Προσθήκη χωρικών δεικτών

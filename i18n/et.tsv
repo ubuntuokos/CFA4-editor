@@ -7335,15 +7335,10 @@ export.summary	Low	madal
 	Leaves	Lahkub
 	Stays	Viibib
 	Crosses	Ületab
-	Draw a zone or a line, then analyze the tracked objects.	Joonista tsoon või joon ja analüüsi seejärel jälgitud objekte.
 	The sequence changed since this analysis. Analyze again.	Jada on pärast seda analüüsi muutunud. Analüüsi uuesti.
-	No object reached a zone or a line.	Ükski objekt ei jõudnud tsooni ega jooneni.
-	{shown} of {total} events	{shown}/{total} sündmust
 	Set Zone	Määra tsoon
 	Remove Zone	Eemalda tsoon
 	List Zones	Loetle tsoonid
-	Analyze Zones	Analüüsi tsoone
-	Zone Analysis Results	Tsoonianalüüsi tulemused
 	Set Spatial Overlay	Määra ruumiline ülekate
 	Add Zone	Lisa tsoon
 	Change Zone	Muuda tsooni
@@ -7356,3 +7351,30 @@ export.summary	Low	madal
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR-pildirajafail ja selle kompositsioon märgivad HDR-i samamoodi (DCI HDR Addendum 1.2.2, jaotis 7.2)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR-pilt peab kinni DCI HDR Addendum 1.2.2 kaadrisagedustest, suurusest ja koodivoo suurustest (tabelid 2, 3 ja 5)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR-pildirajafail (ISDCF 2012) tuvastatakse ja selle sagedusi kontrollitakse; seda ei kirjutata
+	Relations	Seosed
+	Trajectories	Liikumisteed
+	Appears	Ilmub
+	Disappears	Kaob
+	Stops	Peatub
+	Gets closer to	Läheneb objektile
+	Stands still	Seisab paigal
+	Moves steadily	Liigub ühtlaselt
+	Speeds up	Kiirendab
+	Slows down	Aeglustab
+	Turns	Pöörab
+	Left of	Vasakul objektist
+	Right of	Paremal objektist
+	Overlaps	Kattub osaliselt
+	Moves away from	Kaugeneb objektist
+	Add Markers	Lisa markerid
+	These may be the same object, hidden for a while:	See võib olla sama objekt, mis oli mõnda aega varjatud:
+	Join Objects	Ühenda objektid
+	Motion on the picture: the movement of the camera is included.	Liikumine pildil: kaamera liikumine on kaasa arvatud.
+	Too many objects to compare with each other. Analyze fewer at once.	Omavahel võrdlemiseks on objekte liiga palju. Analüüsi korraga vähem.
+	Analyze the tracked objects to see results here.	Analüüsi jälgitud objekte, et näha siin tulemusi.
+	Nothing was found.	Midagi ei leitud.
+	{shown} of {total} results	{shown}/{total} tulemust
+	Analyze Tracked Objects	Analüüsi jälgitud objekte
+	Spatial Analysis Results	Ruumilise analüüsi tulemused
+	Apply Spatial Findings	Rakenda ruumilised tulemused
+	Add Spatial Markers	Lisa ruumilised markerid

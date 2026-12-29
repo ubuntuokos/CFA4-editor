@@ -7336,15 +7336,10 @@ export.summary	Low	žema
 	Leaves	Išeina
 	Stays	Būna
 	Crosses	Kerta
-	Draw a zone or a line, then analyze the tracked objects.	Nupieškite zoną arba liniją, tada analizuokite sekamus objektus.
 	The sequence changed since this analysis. Analyze again.	Po šios analizės seka pasikeitė. Analizuokite iš naujo.
-	No object reached a zone or a line.	Nė vienas objektas nepasiekė zonos ar linijos.
-	{shown} of {total} events	{shown} iš {total} įvykių
 	Set Zone	Nustatyti zoną
 	Remove Zone	Pašalinti zoną
 	List Zones	Išvardyti zonas
-	Analyze Zones	Analizuoti zonas
-	Zone Analysis Results	Zonų analizės rezultatai
 	Set Spatial Overlay	Nustatyti erdvinę perdangą
 	Add Zone	Pridėti zoną
 	Change Zone	Keisti zoną
@@ -7357,3 +7352,30 @@ export.summary	Low	žema
 	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR vaizdo takelio failas ir jo kompozicija HDR žymi vienodai (DCI HDR Addendum 1.2.2, 7.2 skyrius)
 	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR vaizdas laikosi DCI HDR Addendum 1.2.2 kadrų dažnių, dydžio ir kodo srauto dydžių (2, 3 ir 5 lentelės)
 	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR vaizdo takelio failas (ISDCF 2012) atpažįstamas ir jo dažniai tikrinami; jis nerašomas
+	Relations	Ryšiai
+	Trajectories	Judėjimo trajektorijos
+	Appears	Pasirodo
+	Disappears	Dingsta
+	Stops	Sustoja
+	Gets closer to	Artėja prie
+	Stands still	Stovi vietoje
+	Moves steadily	Juda tolygiai
+	Speeds up	Greitėja
+	Slows down	Lėtėja
+	Turns	Suka
+	Left of	Kairėje nuo
+	Right of	Dešinėje nuo
+	Overlaps	Persidengia su
+	Moves away from	Tolsta nuo
+	Add Markers	Pridėti žymeklius
+	These may be the same object, hidden for a while:	Tai gali būti tas pats kurį laiką paslėptas objektas:
+	Join Objects	Sujungti objektus
+	Motion on the picture: the movement of the camera is included.	Judėjimas vaizde: kameros judėjimas įskaičiuotas.
+	Too many objects to compare with each other. Analyze fewer at once.	Per daug objektų palyginti tarpusavyje. Analizuokite mažiau vienu metu.
+	Analyze the tracked objects to see results here.	Išanalizuokite sekamus objektus, kad čia matytumėte rezultatus.
+	Nothing was found.	Nieko nerasta.
+	{shown} of {total} results	{shown} iš {total} rezultatų
+	Analyze Tracked Objects	Analizuoti sekamus objektus
+	Spatial Analysis Results	Erdvinės analizės rezultatai
+	Apply Spatial Findings	Taikyti erdvinius rezultatus
+	Add Spatial Markers	Pridėti erdvinius žymeklius
