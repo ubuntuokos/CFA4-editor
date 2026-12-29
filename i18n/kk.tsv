@@ -7384,3 +7384,20 @@ export.summary	Low	төмен
 	H.266/VVC decoding (VVdeC)	H.266/VVC декодтау (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC декодтау (бөлек процесс)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Орнатылған шектеулі кодектер бумасы ({extras}) CFA4 нұсқасына ({base}) сәйкес келмейді. Екеуін бірге жаңартыңыз: {command}
+	Narration script	Дыбыстау мәтіні
+	Plan delivery	Айтылуын жоспарлау
+	Phrase	Сөйлем бөлігі
+	Length scale	Ұзақтық коэффициенті
+	Pause in milliseconds	Үзіліс (мс)
+	Pronunciations, one per line: written = spoken	Айтылымдар, әр жолда біреуден: жазылуы = айтылуы
+	Target length (seconds)	Мақсатты ұзақтық (секунд)
+	Fit length	Ұзақтыққа келтіру
+	Save take	Дубльді сақтау
+	Send to Text to Speech	Мәтінді сөйлеуге жіберу
+	The length fits	Ұзақтық сәйкес
+	Tempo adjusted to the length	Қарқын ұзақтыққа бейімделді
+	A shorter text is needed	Қысқарақ мәтін керек
+	A longer text is needed	Ұзынырақ мәтін керек
+	Length scale and pause must be numbers	Ұзақтық коэффициенті мен үзіліс сан болуы керек
+	{verdict}: {seconds} seconds	{verdict}: {seconds} с
+	Saved take {n}	{n}-дубль

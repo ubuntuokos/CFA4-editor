@@ -7384,3 +7384,20 @@ export.summary	Low	niska
 	H.266/VVC decoding (VVdeC)	H.266/VVC dekodiranje (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC dekodiranje (zaseban proces)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Instalirani paket ograničenih kodeka ({extras}) ne odgovara CFA4 ({base}). Ažurirajte oba zajedno: {command}
+	Narration script	Tekst naracije
+	Plan delivery	Isplaniraj izgovor
+	Phrase	Dio rečenice
+	Length scale	Faktor duljine
+	Pause in milliseconds	Stanka (ms)
+	Pronunciations, one per line: written = spoken	Izgovori, jedan po retku: napisano = izgovoreno
+	Target length (seconds)	Ciljna duljina (sekunde)
+	Fit length	Prilagodi duljinu
+	Save take	Spremi snimku
+	Send to Text to Speech	Pošalji u pretvaranje teksta u govor
+	The length fits	Duljina odgovara
+	Tempo adjusted to the length	Tempo prilagođen duljini
+	A shorter text is needed	Potreban je kraći tekst
+	A longer text is needed	Potreban je dulji tekst
+	Length scale and pause must be numbers	Faktor duljine i stanka moraju biti brojevi
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Snimka {n}

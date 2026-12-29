@@ -7327,3 +7327,20 @@ export.summary	Low	తక్కువ
 	H.266/VVC decoding (VVdeC)	H.266/VVC డీకోడింగ్ (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC డీకోడింగ్ (ప్రత్యేక ప్రక్రియ)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	ఇన్‌స్టాల్ చేసిన పరిమిత కోడెక్‌ల ప్యాకేజీ ({extras}) CFA4 ({base})తో సరిపోలడం లేదు. రెండింటినీ కలిపి అప్‌డేట్ చేయండి: {command}
+	Narration script	కథన పాఠ్యం
+	Plan delivery	ఉచ్చారణను ప్రణాళిక చేయి
+	Phrase	పదబంధం
+	Length scale	నిడివి గుణకం
+	Pause in milliseconds	విరామం (ms)
+	Pronunciations, one per line: written = spoken	ఉచ్చారణలు, ప్రతి పంక్తికి ఒకటి: రాసినది = పలికేది
+	Target length (seconds)	లక్ష్య నిడివి (సెకన్లు)
+	Fit length	నిడివికి సరిపెట్టు
+	Save take	టేక్‌ను సేవ్ చేయి
+	Send to Text to Speech	టెక్స్ట్ టు స్పీచ్‌కు పంపు
+	The length fits	నిడివి సరిపోయింది
+	Tempo adjusted to the length	వేగం నిడివికి సరిచేయబడింది
+	A shorter text is needed	చిన్న పాఠ్యం అవసరం
+	A longer text is needed	పెద్ద పాఠ్యం అవసరం
+	Length scale and pause must be numbers	నిడివి గుణకం, విరామం సంఖ్యలు కావాలి
+	{verdict}: {seconds} seconds	{verdict}: {seconds} సె
+	Saved take {n}	టేక్ {n}

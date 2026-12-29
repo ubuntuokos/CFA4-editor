@@ -7385,3 +7385,20 @@ export.summary	Low	დაბალი
 	H.266/VVC decoding (VVdeC)	H.266/VVC დეკოდირება (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC დეკოდირება (ცალკე პროცესი)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	დაყენებული შეზღუდული კოდეკების პაკეტი ({extras}) არ ემთხვევა CFA4-ს ({base}). განაახლეთ ორივე ერთად: {command}
+	Narration script	ნარაციის ტექსტი
+	Plan delivery	წარმოთქმის დაგეგმვა
+	Phrase	ფრაზა
+	Length scale	ხანგრძლივობის კოეფიციენტი
+	Pause in milliseconds	პაუზა (მწ)
+	Pronunciations, one per line: written = spoken	წარმოთქმები, თითო ხაზზე: დაწერილი = წარმოთქმული
+	Target length (seconds)	სამიზნე ხანგრძლივობა (წამი)
+	Fit length	ხანგრძლივობაზე მორგება
+	Save take	დუბლის შენახვა
+	Send to Text to Speech	ტექსტის გახმოვანებაში გაგზავნა
+	The length fits	ხანგრძლივობა ეხამება
+	Tempo adjusted to the length	ტემპი ხანგრძლივობას მოერგო
+	A shorter text is needed	საჭიროა უფრო მოკლე ტექსტი
+	A longer text is needed	საჭიროა უფრო გრძელი ტექსტი
+	Length scale and pause must be numbers	კოეფიციენტი და პაუზა რიცხვები უნდა იყოს
+	{verdict}: {seconds} seconds	{verdict}: {seconds} წმ
+	Saved take {n}	დუბლი {n}

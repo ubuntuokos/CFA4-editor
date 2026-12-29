@@ -7381,3 +7381,20 @@ export.summary	Low	低
 	H.266/VVC decoding (VVdeC)	H.266/VVC 解碼 (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC 解碼 (獨立程序)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	已安裝的受限編解碼器套件 ({extras}) 與 CFA4 ({base}) 不相符。請同時更新兩者: {command}
+	Narration script	旁白稿
+	Plan delivery	規劃朗讀
+	Phrase	片語
+	Length scale	時長係數
+	Pause in milliseconds	停頓（毫秒）
+	Pronunciations, one per line: written = spoken	讀音，每行一條：書寫 = 讀法
+	Target length (seconds)	目標時長（秒）
+	Fit length	配合時長
+	Save take	儲存版本
+	Send to Text to Speech	傳送到文字轉語音
+	The length fits	時長合適
+	Tempo adjusted to the length	已依時長調整語速
+	A shorter text is needed	需要較短的文字
+	A longer text is needed	需要較長的文字
+	Length scale and pause must be numbers	時長係數和停頓必須是數字
+	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
+	Saved take {n}	版本 {n}

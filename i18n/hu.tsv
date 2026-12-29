@@ -7672,3 +7672,20 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.266/VVC decoding (VVdeC)	H.266/VVC dekódolás (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC dekódolás (külön folyamat)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	A telepített korlátozott kodekcsomag ({extras}) nem egyezik a CFA4-gyel ({base}). Frissítse mindkettőt együtt: {command}
+	Narration script	Narrációs szöveg
+	Plan delivery	Előadás megtervezése
+	Phrase	Mondatrész
+	Length scale	Hosszszorzó
+	Pause in milliseconds	Szünet (ms)
+	Pronunciations, one per line: written = spoken	Kiejtések, soronként egy: írott = ejtett
+	Target length (seconds)	Célhossz (másodperc)
+	Fit length	Igazítás a hosszhoz
+	Save take	Változat mentése
+	Send to Text to Speech	Küldés a Szövegfelolvasásba
+	The length fits	A hossz megfelel
+	Tempo adjusted to the length	A tempó a hosszhoz igazítva
+	A shorter text is needed	Rövidebb szöveg kell
+	A longer text is needed	Hosszabb szöveg kell
+	Length scale and pause must be numbers	A hosszszorzó és a szünet szám legyen
+	{verdict}: {seconds} seconds	{verdict}: {seconds} mp
+	Saved take {n}	{n}. változat

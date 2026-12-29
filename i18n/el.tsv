@@ -7384,3 +7384,20 @@ export.summary	Low	χαμηλή
 	H.266/VVC decoding (VVdeC)	Αποκωδικοποίηση H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Αποκωδικοποίηση H.266/VVC (ξεχωριστή διεργασία)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Το εγκατεστημένο πακέτο περιορισμένων codecs ({extras}) δεν ταιριάζει με το CFA4 ({base}). Ενημερώστε και τα δύο μαζί: {command}
+	Narration script	Κείμενο αφήγησης
+	Plan delivery	Σχεδίαση εκφοράς
+	Phrase	Φράση
+	Length scale	Συντελεστής διάρκειας
+	Pause in milliseconds	Παύση (ms)
+	Pronunciations, one per line: written = spoken	Προφορές, μία ανά γραμμή: γραπτό = προφορικό
+	Target length (seconds)	Διάρκεια-στόχος (δευτερόλεπτα)
+	Fit length	Προσαρμογή διάρκειας
+	Save take	Αποθήκευση λήψης
+	Send to Text to Speech	Αποστολή στο Κείμενο σε ομιλία
+	The length fits	Η διάρκεια ταιριάζει
+	Tempo adjusted to the length	Ο ρυθμός προσαρμόστηκε στη διάρκεια
+	A shorter text is needed	Χρειάζεται συντομότερο κείμενο
+	A longer text is needed	Χρειάζεται μεγαλύτερο κείμενο
+	Length scale and pause must be numbers	Ο συντελεστής διάρκειας και η παύση πρέπει να είναι αριθμοί
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Λήψη {n}

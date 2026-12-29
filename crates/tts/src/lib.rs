@@ -125,7 +125,7 @@ pub struct VoiceInfo {
 /// A voice that turns a script into audio.
 pub trait Voice: Send + Sync {
     fn info(&self) -> VoiceInfo;
-    /// Speak `text` (pause and cue markers allowed). Fails on an empty or over-long script, or bad params.
+    /// Speak `text` (pause, pace, say and cue markers allowed). Fails on an empty or over-long script, or bad params.
     fn synthesize(&self, text: &str, params: &Params) -> Result<Audio, TtsError>;
 }
 
@@ -183,8 +183,13 @@ pub fn check_text(text: &str) -> Result<(), TtsError> {
     if text.len() > MAX_TEXT_BYTES {
         return Err(TtsError::TextTooLong);
     }
-    let (spoken, _) = script::strip_cues(text).map_err(TtsError::Invalid)?;
-    let says_something = script::parse(&spoken).iter().any(|s| matches!(s, script::Segment::Speech(t) if t.chars().any(char::is_alphanumeric)));
+    let (spoken, _) = script::strip_says(text).map_err(TtsError::Invalid)?;
+    let (spoken, _) = script::strip_cues(&spoken).map_err(TtsError::Invalid)?;
+    let segments = script::parse(&spoken);
+    if segments.iter().any(|s| matches!(s, script::Segment::Pace { milli } if !script::PACE_MILLI.contains(milli))) {
+        return Err(TtsError::Invalid(format!("a [pace] marker must be between {MIN_PACE} and {MAX_PACE}")));
+    }
+    let says_something = segments.iter().any(|s| matches!(s, script::Segment::Speech(t) if t.chars().any(char::is_alphanumeric)));
     if !says_something {
         return Err(TtsError::Empty);
     }

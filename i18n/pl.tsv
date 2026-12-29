@@ -7382,3 +7382,20 @@ export.summary	Low	niska
 	H.266/VVC decoding (VVdeC)	Dekodowanie H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Dekodowanie H.266/VVC (osobny proces)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Zainstalowany pakiet kodeków z ograniczeniami ({extras}) nie pasuje do CFA4 ({base}). Zaktualizuj oba razem: {command}
+	Narration script	Tekst narracji
+	Plan delivery	Zaplanuj interpretację
+	Phrase	Fraza
+	Length scale	Mnożnik długości
+	Pause in milliseconds	Pauza (ms)
+	Pronunciations, one per line: written = spoken	Wymowa, po jednej w wierszu: pisane = mówione
+	Target length (seconds)	Docelowa długość (sekundy)
+	Fit length	Dopasuj długość
+	Save take	Zapisz ujęcie
+	Send to Text to Speech	Wyślij do zamiany tekstu na mowę
+	The length fits	Długość pasuje
+	Tempo adjusted to the length	Tempo dopasowane do długości
+	A shorter text is needed	Potrzebny jest krótszy tekst
+	A longer text is needed	Potrzebny jest dłuższy tekst
+	Length scale and pause must be numbers	Mnożnik długości i pauza muszą być liczbami
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Ujęcie {n}
