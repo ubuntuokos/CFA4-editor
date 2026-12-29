@@ -332,6 +332,11 @@ graph LR
 | `cfa4-engine/graphics.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix` |
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/hardware_prefs.rs` | `cfa4-route` | `Vendor` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-color` | `REFERENCE_WHITE_NITS` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-media` | `FrameRequest` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-project` | `TrackKind` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-render` | `scene` |
+| `cfa4-engine/hdr_vivid_analyze.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/hfr_timecode.rs` | `cfa4-time` | `FrameRate`, `hfr` |
 | `cfa4-engine/hte.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/humanize.rs` | `cfa4-project` | `ClipId` |
