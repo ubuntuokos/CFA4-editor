@@ -7033,6 +7033,11 @@ export.summary	Low	nízká
 	Check error	Chyba kontroly
 	The report was saved.	Zpráva byla uložena.
 	Bank {bank} of {banks}	Banka {bank} z {banks}
+	OSC remote control	Dálkové ovládání OSC
+	Allow other computers	Povolit další počítače
+	Allowed senders (one IP address per line)	Povolení odesílatelé (jedna IP adresa na řádek)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Jiné počítače mohou ovládat CFA4 jen z adres uvedených zde. Nechte vypnuté, pokud nevěříte své síti.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} zpráv, {rejected} odmítnuto, {malformed} poškozeno
 	This codec cannot go into the chosen container.	Tento kodek nelze vložit do zvoleného kontejneru.
 	This container is not supported for copying.	Tento kontejner není pro kopírování podporován.
 	This cut point cannot be copied without re-encoding.	Tento střihový bod nelze zkopírovat bez překódování.

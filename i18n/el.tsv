@@ -7035,6 +7035,11 @@ export.summary	Low	χαμηλή
 	Check error	Σφάλμα ελέγχου
 	The report was saved.	Η αναφορά αποθηκεύτηκε.
 	Bank {bank} of {banks}	Τράπεζα {bank} από {banks}
+	OSC remote control	Τηλεχειρισμός OSC
+	Allow other computers	Να επιτρέπονται άλλοι υπολογιστές
+	Allowed senders (one IP address per line)	Επιτρεπόμενοι αποστολείς (μία διεύθυνση IP ανά γραμμή)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Άλλοι υπολογιστές μπορούν να ελέγχουν το CFA4 μόνο από τις διευθύνσεις της λίστας. Αφήστε το απενεργοποιημένο αν δεν εμπιστεύεστε το δίκτυό σας.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC στο {address}: {messages} μηνύματα, {rejected} απορρίφθηκαν, {malformed} κατεστραμμένα
 	This codec cannot go into the chosen container.	Αυτός ο κωδικοποιητής δεν μπορεί να μπει στο επιλεγμένο κοντέινερ.
 	This container is not supported for copying.	Αυτό το κοντέινερ δεν υποστηρίζεται για αντιγραφή.
 	This cut point cannot be copied without re-encoding.	Αυτό το σημείο κοπής δεν μπορεί να αντιγραφεί χωρίς επανακωδικοποίηση.

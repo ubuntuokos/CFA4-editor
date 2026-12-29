@@ -7027,6 +7027,11 @@
 	Check error	검사 오류
 	The report was saved.	보고서를 저장했습니다.
 	Bank {bank} of {banks}	뱅크 {bank} / {banks}
+	OSC remote control	OSC 원격 제어
+	Allow other computers	다른 컴퓨터 허용
+	Allowed senders (one IP address per line)	허용된 발신자(한 줄에 IP 주소 하나)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	다른 컴퓨터는 여기에 나열된 주소에서만 CFA4를 제어할 수 있습니다. 네트워크를 신뢰할 수 없으면 꺼 두세요.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address}에서 OSC 작동 중: 메시지 {messages}개, 거부 {rejected}개, 손상 {malformed}개
 	This codec cannot go into the chosen container.	이 코덱은 선택한 컨테이너에 넣을 수 없습니다.
 	This container is not supported for copying.	이 컨테이너는 복사를 지원하지 않습니다.
 	This cut point cannot be copied without re-encoding.	이 컷 지점은 다시 인코딩하지 않고는 복사할 수 없습니다.

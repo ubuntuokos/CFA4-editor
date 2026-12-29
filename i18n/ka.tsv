@@ -7036,6 +7036,11 @@ export.summary	Low	დაბალი
 	Check error	შემოწმების შეცდომა
 	The report was saved.	ანგარიში შენახულია.
 	Bank {bank} of {banks}	ბანკი {bank} / {banks}
+	OSC remote control	OSC დისტანციური მართვა
+	Allow other computers	სხვა კომპიუტერების დაშვება
+	Allowed senders (one IP address per line)	დაშვებული გამგზავნები (თითო IP მისამართი ხაზზე)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	სხვა კომპიუტერებს CFA4-ის მართვა მხოლოდ აქ ჩამოთვლილი მისამართებიდან შეუძლიათ. თუ თქვენს ქსელს არ ენდობით, გამორთული დატოვეთ.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC მისამართზე {address}: {messages} შეტყობინება, {rejected} უარყოფილი, {malformed} დაზიანებული
 	This codec cannot go into the chosen container.	ამ კოდეკის არჩეულ კონტეინერში ჩადება შეუძლებელია.
 	This container is not supported for copying.	ეს კონტეინერი კოპირებისთვის მხარდაჭერილი არ არის.
 	This cut point cannot be copied without re-encoding.	ამ ჭრის წერტილის კოპირება ხელახალი კოდირების გარეშე შეუძლებელია.

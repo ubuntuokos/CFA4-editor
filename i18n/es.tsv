@@ -7043,6 +7043,11 @@
 	Check error	Error de comprobación
 	The report was saved.	El informe se ha guardado.
 	Bank {bank} of {banks}	Banco {bank} de {banks}
+	OSC remote control	Control remoto OSC
+	Allow other computers	Permitir otros equipos
+	Allowed senders (one IP address per line)	Remitentes permitidos (una dirección IP por línea)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Otros equipos solo pueden controlar CFA4 desde las direcciones de esta lista. Déjelo desactivado si no confía en su red.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC en {address}: {messages} mensajes, {rejected} rechazados, {malformed} dañados
 	This codec cannot go into the chosen container.	Este códec no puede ir en el contenedor elegido.
 	This container is not supported for copying.	Este contenedor no se admite para copiar.
 	This cut point cannot be copied without re-encoding.	Este punto de corte no se puede copiar sin recodificar.
