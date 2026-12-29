@@ -1153,6 +1153,7 @@ class BinView(QWidget):
         self.hover: tuple[Any, int] | None = None
         self.arrangements: list[str] = []  # Freeform: the bin's saved arrangements
         self._updating = False
+        self.selection_buttons: dict[str, QToolButton] = {}
         self._shown: Any = None
         self.setObjectName(f"{prefix}.view")
 
@@ -1336,6 +1337,9 @@ class BinView(QWidget):
                 b.dropped.connect(lambda items: self.panel.command.emit("file.newSequenceFromClip", {"items": items}))
             else:
                 b.clicked.connect(lambda _c=False, k=key: self._footer(k))
+            if key in ("clip.automateToSequence", "project.delete"):
+                self.selection_buttons[key] = b
+                b.setEnabled(False)
             foot.addWidget(b)
 
         layout = QVBoxLayout(self)
@@ -1457,6 +1461,7 @@ class BinView(QWidget):
         finally:
             self._updating = False
         self._update_head(selection)
+        self._sync_selection_buttons()
         if self.top is not None:
             self.panel._update_tab_names()
 
@@ -1658,9 +1663,16 @@ class BinView(QWidget):
         else:
             bins = [it.data(0, BIN_ROLE) for it in self.tree.selectedItems() if it.data(0, BIN_ROLE) is not None]
         self.selected_bin = bins[-1] if bins and not items else None
+        self._sync_selection_buttons()
         del view
         self.update_external_metadata()
         self.panel.command.emit("project.select", {"items": items})
+
+    def _sync_selection_buttons(self) -> None:
+        """Automate to Sequence and Clear need something selected."""
+        picked = bool(self.selected_items())
+        for key, b in self.selection_buttons.items():
+            b.setEnabled(picked or (key == "project.delete" and self.selected_bin is not None))
 
     def update_external_metadata(self) -> None:
         """Show external.list origin metadata for the selected item(s), or all items with
@@ -2700,6 +2712,9 @@ class ProjectPanel(QWidget):
             a.triggered.connect(fn)
 
         sel = {"items": [item]}
+        # Interpret Footage and Proxy act on the whole selection the clicked item is part of
+        picked = view.selected_items()
+        group = picked if item in picked else [item]
 
         def select_then(cid: str, params: dict[str, Any] | None = None, dialog: bool = False) -> Any:
             def go() -> None:
@@ -2715,11 +2730,17 @@ class ProjectPanel(QWidget):
         add("openInSource", N_("Open in Source Monitor"), lambda: self.command.emit("source.open", {"item": item}))
         if row.get("sequence"):
             add("openInTimeline", N_("Open in Timeline"), lambda: self.command.emit("sequence.open", {"item": item}))
+
+            def settings() -> None:  # the dialog edits the active sequence: open this one first
+                self.command.emit("sequence.open", {"item": item})
+                self.invoke.emit("sequence.settings")
+
+            add("sequenceSettings", N_("Sequence Settings…"), settings)
         add("newSequenceFromClip", N_("New Sequence From Clip"), lambda: self.run.emit("file.newSequence", {"fromItem": item}))
         add("duplicate", N_("Duplicate"), select_then("edit.duplicate"))
         hover = view.hover if view.hover is not None and view.hover[0] == item else None
         add("setPosterFrame", N_("Set Poster Frame"), select_then("clip.setPosterFrame", {"item": item, "time": hover[1]} if hover else {}))
-        add("interpretFootage", N_("Interpret Footage…"), lambda: self.run.emit("clip.interpretFootage", {"items": [item]}))
+        add("interpretFootage", N_("Interpret Footage…"), lambda: self.run.emit("clip.interpretFootage", {"items": group}))
         if row.get("media"):
             add("makeSubclip", N_("Make Subclip…"), select_then("clip.makeSubclip", dialog=True))
         if row.get("subclip"):
@@ -2756,7 +2777,11 @@ class ProjectPanel(QWidget):
             ):
                 a = proxy.addAction(tr(label))
                 a.setObjectName(f"project.itemMenu.{cid}")
-                a.triggered.connect(select_then(cid, dialog=True))
+                if cid == "media.createProxies":
+                    sel_group = {"items": group}
+                    a.triggered.connect(lambda _c=False, p=sel_group, c=cid: (self.command.emit("project.select", p), self.invoke.emit(c)))
+                else:
+                    a.triggered.connect(select_then(cid, dialog=True))
         m.addSeparator()
         add("clear", N_("Clear"), lambda: self.command.emit("project.delete", {"items": [item]}))
         return m
