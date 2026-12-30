@@ -204,3 +204,38 @@ fn a_secret_is_located_without_its_value_and_an_old_pass_expires() {
     assert!(cfa4_assurance::report::expired(&report, &rules, at("2026-12-30T23:00:00Z")).is_empty());
     assert_eq!(cfa4_assurance::report::expired(&report, &rules, at("2026-12-31T01:00:00Z")), ["CAR-SEC-001 r"]);
 }
+
+#[test]
+fn the_release_gate_holds_and_no_release_result_is_a_pass() {
+    let clone = tempfile::tempdir().unwrap();
+    git(clone.path(), &["init", "-q"]);
+    std::fs::create_dir_all(clone.path().join("docs/audit")).unwrap();
+    std::fs::create_dir_all(clone.path().join("packaging")).unwrap();
+    std::fs::write(clone.path().join("packaging/nfpm.yaml"), "arch: arm64\n").unwrap();
+    let gate = r#"{"verdict":"HOLD","gates":[{"id":"a","status":"PASS"},{"id":"clean_vm","status":"OPEN"}]}"#;
+    std::fs::write(clone.path().join("docs/audit/f9-release-readiness.json"), gate).unwrap();
+    git(clone.path(), &["add", "-A"]);
+    git(clone.path(), &["commit", "-qm", "x"]);
+    let fake = Fake {
+        answers: vec![
+            ("/releases", 200, r#"[{"tag_name":"v1","draft":false,"assets":[{"name":"a.deb"}]}]"#.into()),
+            ("/git/ref/tags/v1", 200, "{}".into()),
+            ("/actions/runs", 200, r#"{"workflow_runs":[]}"#.into()),
+        ],
+        asked: RefCell::default(),
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let store = EvidenceStore::new(dir.path());
+    let meta =
+        RunMeta { run_id: "r".into(), profile: "release".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
+    let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]);
+    let sources = Sources { clones, github: Some(&fake), sarif: BTreeMap::new() };
+    let done = run(&RuleSet::builtin().unwrap(), meta, &["CFA4-editor".to_owned()], &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap();
+    let of = |rule: &str| done.results.iter().find(|r| r.rule_id == rule).unwrap().outcome.clone();
+    let cfa4_assurance::Outcome::Blocked { detail, .. } = of("CAR-REL-001") else { panic!("{:?}", of("CAR-REL-001")) };
+    assert!(detail.contains("HOLD") && detail.contains("clean_vm"), "{detail}");
+    // A real failure behind the held gate stays visible: the release file has no checksum.
+    assert_eq!(of("CAR-REL-002").status(), Status::Fail);
+    assert_eq!(of("CAR-PKG-001").status(), Status::Fail);
+    assert_eq!(done.release_readiness(), "HOLD");
+}
