@@ -140,7 +140,7 @@ def list_resources(engine: Engine, params: Mapping[str, Any] | None = None) -> l
     if limit > _PAGE_MAX:
         raise InvalidInput(f"limit is at most {_PAGE_MAX}")
     q = (
-        select(t.resource).join(t.person, t.person.c.id == t.resource.c.person_id)
+        select(t.resource, t.person.c.display_name).join(t.person, t.person.c.id == t.resource.c.person_id)
         .order_by(func.lower(t.person.c.display_name), t.resource.c.id).limit(limit).offset(offset)
     )  # fmt: skip
     if not p.get("include_retired"):
@@ -149,6 +149,6 @@ def list_resources(engine: Engine, params: Mapping[str, Any] | None = None) -> l
         q = q.where(literal(_text("role", p["role"], max_len=_ROLE_LEN)) == any_(t.resource.c.roles))
     try:
         with engine.connect() as conn:
-            return [view(r) for r in conn.execute(q).mappings()]
+            return [view(r) | {"display_name": r["display_name"]} for r in conn.execute(q).mappings()]  # the name is the person's, for lists
     except DBAPIError as exc:
         raise _guard_db(exc) from exc

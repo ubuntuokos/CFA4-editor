@@ -76,7 +76,7 @@ def test_the_tables_match_the_sqlalchemy_definitions(engine: Engine) -> None:
         for name in names:
             table = t.metadata.tables[f"backlot.{name}"]
             cols = {r[0] for r in conn.execute(text("SELECT column_name FROM information_schema.columns WHERE table_schema = 'backlot' AND table_name = :t"), {"t": name})}
-            assert cols == {c.name for c in table.columns}, name
+            assert cols - {"search_vector"} == {c.name for c in table.columns}, name  # the team has the generated search column
 
 
 def test_the_system_calendar_is_seeded(engine: Engine) -> None:

@@ -7958,3 +7958,15 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
 	Hex value	Hexadecimális érték
 	Recent colors	Legutóbbi színek
+	Planning	Tervezés
+	Overloaded resources	Túlterhelt erőforrások
+	Utilization	Kihasználtság
+	{n} overloaded resources in the next {days} days	{n} túlterhelt erőforrás a következő {days} napban
+	Utilization: {p} % of the next {days} days	Kihasználtság: {p} % a következő {days} napra
+	Day	Nap
+	Week	Hét
+	Month	Hónap
+	Zoom:	Nagyítás:
+	Gantt	Gantt-diagram
+	Resources	Erőforrások
+	{n} tasks, {c} critical, {v} dependency violations	{n} feladat, ebből {c} kritikus, {v} függőségsértés
