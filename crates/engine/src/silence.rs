@@ -445,7 +445,7 @@ fn start_job(s: &mut Session, reads: Vec<ClipRead>, sp: SilenceParams, detector:
                 seconds: t0.elapsed().as_secs_f64(),
                 bytes: 0,
                 render_fps: 0.0,
-                extra_files: Vec::new(),
+                ..Default::default()
             }
         });
         if let Err(e) = &r {

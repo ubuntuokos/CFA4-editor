@@ -189,7 +189,7 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
                 seconds: t0.elapsed().as_secs_f64(),
                 bytes: o.bytes,
                 render_fps: 0.0,
-                extra_files: Vec::new(),
+                ..Default::default()
             }
         });
         if let Err(e) = &r {

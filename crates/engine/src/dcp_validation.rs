@@ -147,7 +147,7 @@ pub(crate) fn start(s: &mut Session, cmd: &str, root: String, profile: Profile, 
             seconds: t0.elapsed().as_secs_f64(),
             bytes: 0,
             render_fps: 0.0,
-            extra_files: Vec::new(),
+            ..Default::default()
         };
         *lock(&res) = Some(r.as_ref().map(report).map_err(|e| e.clone()));
         *lock(&out) = Some(r);

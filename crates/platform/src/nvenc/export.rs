@@ -77,6 +77,10 @@ fn composition_offset(pts: i64, dts: i64, den: i64) -> i32 {
 }
 
 impl VideoEncoder for NvencEncoder {
+    fn hardware(&self) -> Option<&'static str> {
+        Some("NVENC")
+    }
+
     fn sample_entry(&self) -> SampleEntry {
         let (sps, pps) = self.enc.parameter_sets();
         // `config` declines sizes above u16::MAX
@@ -229,7 +233,7 @@ pub fn factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettin
         && let Err(why) = crate::routes::nvenc_allowed()
     {
         log::info!("hardware encoding declined: {why}");
-        cfa4_export::note_hw_encode_declined();
+        cfa4_export::note_hw_encode_declined_by("NVENC", &why.to_string());
         return None;
     }
     factory_with(format, w, h, rate, s, |cfg| open(cfg, &Signal::default()))
@@ -263,7 +267,7 @@ fn factory_with(
     }
     let declined = |why: &str| {
         log::info!("hardware encoding declined: {why}");
-        cfa4_export::note_hw_encode_declined();
+        cfa4_export::note_hw_encode_declined_by("NVENC", why);
         None
     };
     let cfg = match config(format, w, h, rate, s) {
@@ -284,7 +288,7 @@ fn factory_with(
 fn hevc_factory(w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
     let declined = |why: &str| {
         log::info!("hardware H.265 encoding declined: {why}");
-        cfa4_export::note_hw_encode_declined();
+        cfa4_export::note_hw_encode_declined_by("NVENC", why);
         None
     };
     let cfg = match config(Format::Hevc, w, h, rate, s) {

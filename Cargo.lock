@@ -1759,6 +1759,7 @@ dependencies = [
  "cfa4-truehd",
  "cfa4-vp9",
  "image",
+ "log",
  "rayon",
  "serde",
  "serde_json",

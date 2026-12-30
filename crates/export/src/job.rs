@@ -76,11 +76,11 @@ use crate::imf_out::{ImfMux, ImfSetup};
 use crate::mpeg_out::{MpegAudio, MpegMux};
 use crate::mxf_out::{MxfMux, MxfSetup};
 use crate::pipeline::Pipeline;
-use crate::settings::{AudioCodec, BitrateMode};
+use crate::settings::{AudioCodec, BitrateMode, HardwareEncoding};
 use crate::webm_out::{WebmMux, WebmSetup};
 use crate::{
     AudioEncoder, ColorSignal, EncodedPacket, EncoderFrame, ExportError, ExportSettings, Format, H264Pass, Out, PrepareAhead, Progress, Report, Result, Stage,
-    VideoEncoder, audio_factories, export_chapters, export_range, frame_span, note_stage, timed, video_factories,
+    VideoEncoder, audio_factories, export_chapters, export_range, frame_span, note_stage, take_hw_encode_decline, timed, video_factories,
 };
 
 /// Output frames per interleaved group: the video packets of these frames, then the audio up to
@@ -301,6 +301,8 @@ pub struct Exporter {
     measured: bool,
     /// The first pass of a two-pass encode is running.
     first_pass: bool,
+    /// For the report: the software encoder ran where a hardware one was asked for ([`software_fallback`]).
+    warnings: Vec<String>,
     /// Encoded video packets not written yet (the current [`INTERLEAVE`] group).
     queued: Vec<EncodedPacket>,
     /// Created after the first group was encoded (encoders may finalise their codec config then).
@@ -396,13 +398,35 @@ fn rung_max_kbps(settings: &ExportSettings, kbps: u32) -> u32 {
     }
 }
 
-fn make_venc(settings: &ExportSettings, w: u32, h: u32, rate: FrameRate) -> Result<Box<dyn VideoEncoder>> {
-    video_factories()
+/// What the report says when CFA4's own encoder runs where a hardware one was asked for (H.264
+/// with Hardware encoding Auto) or declined the export (`declined`: which one and why). `None` when
+/// a hardware encoder runs, or none was asked for.
+fn software_fallback(settings: &ExportSettings, venc: &dyn VideoEncoder, declined: Option<String>) -> Option<String> {
+    if venc.hardware().is_some() {
+        return None;
+    }
+    let format = settings.video_format();
+    match declined {
+        Some(why) => Some(format!("hardware encoding declined ({why}); the software {} encoder ran", format.label())),
+        None if format == Format::H264 && settings.hardware_encoding == HardwareEncoding::Auto => {
+            Some("hardware encoding is Auto, but no hardware H.264 encoder is available here; the software encoder ran".into())
+        }
+        None => None,
+    }
+}
+
+/// The encoder for an export, and which hardware encoder declined it before that and why, if one did
+/// ([`crate::note_hw_encode_declined_by`]).
+fn make_venc(settings: &ExportSettings, w: u32, h: u32, rate: FrameRate) -> Result<(Box<dyn VideoEncoder>, Option<String>)> {
+    // a reason left on this thread by an earlier request is not this export's
+    let _ = take_hw_encode_decline();
+    let venc = video_factories()
         .read()
         .unwrap_or_else(|e| e.into_inner())
         .iter()
         .find_map(|fac| fac(settings.video_format(), w, h, rate, settings))
-        .ok_or_else(|| ExportError::Unsupported(format!("{} encoder not available yet", settings.video_format().label())))?
+        .ok_or_else(|| ExportError::Unsupported(format!("{} encoder not available yet", settings.video_format().label())))??;
+    Ok((venc, take_hw_encode_decline()))
 }
 
 impl Exporter {
@@ -477,13 +501,18 @@ impl Exporter {
             progress.total.store(nframes * if two_pass { 2 } else { 1 }, Ordering::Relaxed);
             progress.set_status(format!("Exporting {} frames ({})", nframes, settings.format.label()));
         }
-        let venc = make_venc(&settings, pipe.w, pipe.h, pipe.rate)?;
+        let (venc, declined) = make_venc(&settings, pipe.w, pipe.h, pipe.rate)?;
+        log::info!("{} export: {} encoder", settings.video_format().label(), venc.hardware().unwrap_or("software"));
+        let warnings: Vec<String> = software_fallback(&settings, venc.as_ref(), declined).into_iter().collect();
+        for w in &warnings {
+            log::warn!("{w}");
+        }
         let mut ladder = Vec::new();
         for &(w, h, kbps) in rungs.iter().skip(1) {
             let mut rung_settings = settings.clone();
             rung_settings.bitrate_kbps = kbps;
             rung_settings.max_bitrate_kbps = Some(rung_max_kbps(&settings, kbps));
-            let rung = Rung { w, h, venc: make_venc(&rung_settings, w, h, pipe.rate)?, queued: Vec::new() };
+            let rung = Rung { w, h, venc: make_venc(&rung_settings, w, h, pipe.rate)?.0, queued: Vec::new() };
             if rung.venc.timescale() != venc.timescale() {
                 return Err(ExportError::Encode("internal: the HLS renditions have different timescales".into()));
             }
@@ -552,6 +581,7 @@ impl Exporter {
             alts,
             measured,
             first_pass: two_pass,
+            warnings,
             queued: Vec::new(),
             mux: None,
             mxf: None,
@@ -1000,7 +1030,8 @@ impl Exporter {
             let _ = self.venc.flush()?;
             let stats = self.venc.pass_stats().ok_or_else(|| ExportError::Encode("two-pass statistics missing".into()))?;
             self.settings.h264_pass = H264Pass::Second(stats);
-            self.venc = make_venc(&self.settings, self.pipe.w, self.pipe.h, self.pipe.rate)?;
+            // the same request as the analysis pass's: a hardware encoder declines it again, already reported
+            self.venc = make_venc(&self.settings, self.pipe.w, self.pipe.h, self.pipe.rate)?.0;
             self.first_pass = false;
             self.next = self.f0;
             return Ok(Step::Progress);
@@ -1092,7 +1123,16 @@ impl Exporter {
         } else {
             final_path
         };
-        Ok(Step::Done(Report { path: final_path, frames: nframes, seconds: secs, bytes, render_fps: nframes as f64 / secs.max(1e-6), extra_files }))
+        Ok(Step::Done(Report {
+            path: final_path,
+            frames: nframes,
+            seconds: secs,
+            bytes,
+            render_fps: nframes as f64 / secs.max(1e-6),
+            extra_files,
+            encoder: Some(self.venc.hardware().unwrap_or("software").to_string()),
+            warnings: std::mem::take(&mut self.warnings),
+        }))
     }
 
     /// Encode (and mux) the batch starting at `self.next`, rendering the one after it meanwhile.

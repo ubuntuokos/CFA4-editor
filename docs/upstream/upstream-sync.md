@@ -374,7 +374,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #3070 | Store media paths relative to the project file | C | átvesz | kézi port | U1-C18 | – | ágon, PR a #1931 után |
 | 0.21.0 | #3214 | platform: read VA-API pictures through vaDeriveImage | C | vár: GPU-s mérés a referenciagépen (D12) | kézi port | – | – | vár |
 | 0.21.0 | #3222 | platform: export a decoded VA-API surface as DMABUF (Linux) | C | vár: GPU-s mérés a referenciagépen (D12) | kézi port | – | – | vár |
-| 0.21.0 | #3953 | export: say which encoder ran, and when hardware encoding fell back to software (#3952) | C | átvesz | kézi port | – | – | tervezett |
+| 0.21.0 | #3953 | export: say which encoder ran, and when hardware encoding fell back to software (#3952) | C | átvesz | kézi port | U1-C22 | – | ágon, PR a #1931 után |
 | 0.21.0 | #4657 | export: mix the loudness range once and refine over the stored mix | C | már megvan | kézi port | – | – | lezárva |
 | 0.21.0 | #4661 | export: APV 4:4:4 profiles carry full-resolution chroma (#4656) | C | átvesz | kézi port | U1-C15 | – | ágon, PR a #1931 után |
 | 0.21.0 | #4669 | export: mix the loudness range once and refine over the stored mix | C | átvesz | kézi port | U1-C14 | – | ágon, PR a #1931 után |

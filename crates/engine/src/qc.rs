@@ -300,6 +300,7 @@ fn spawn(
             bytes: 0,
             render_fps: 0.0,
             extra_files: o.sheet_path.iter().cloned().collect(),
+            ..Default::default()
         };
         *lock(&res) = Some(r.as_ref().map(report).map_err(|e| e.clone()));
         *lock(&out) = Some(r);

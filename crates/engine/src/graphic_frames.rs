@@ -384,7 +384,7 @@ fn frame_sheet(s: &mut Session, p: &Value) -> Result<Value> {
             seconds: t0.elapsed().as_secs_f64(),
             bytes,
             render_fps: 0.0,
-            extra_files: Vec::new(),
+            ..Default::default()
         });
         if let Err(e) = &r {
             *prog.error.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(e.clone());

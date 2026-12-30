@@ -200,7 +200,7 @@ mod tests {
         assert_eq!(state_of(&job(Some(Err("I/O: disk full".into())), true)), RenderState::Failed);
         assert_eq!(
             state_of(&job(
-                Some(Ok(cfa4_export::Report { path: String::new(), frames: 0, seconds: 0.0, bytes: 0, render_fps: 0.0, extra_files: Vec::new() })),
+                Some(Ok(cfa4_export::Report { path: String::new(), frames: 0, seconds: 0.0, bytes: 0, render_fps: 0.0, ..Default::default() })),
                 false
             )),
             RenderState::Completed

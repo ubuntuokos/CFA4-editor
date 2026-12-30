@@ -337,7 +337,7 @@ fn start(s: &mut Session, p: &Value, kind: ScanKind, cmd: &str) -> Result<Value>
         };
         let report = r.map(|f| {
             *lock(&out) = Some(f);
-            cfa4_export::Report { path: String::new(), frames: done_units, seconds: secs, bytes: 0, render_fps: 0.0, extra_files: Vec::new() }
+            cfa4_export::Report { path: String::new(), frames: done_units, seconds: secs, bytes: 0, render_fps: 0.0, ..Default::default() }
         });
         *lock(&res) = Some(report);
         prog.finished.store(true, Ordering::Relaxed);

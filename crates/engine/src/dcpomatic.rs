@@ -303,6 +303,7 @@ fn make_dcp(s: &mut Session, p: &Value) -> Result<Value> {
                 bytes: dir_bytes(&out.dcp),
                 render_fps: 0.0,
                 extra_files: vec![out.film_dir.display().to_string()],
+                ..Default::default()
             }
         });
         if let Err(e) = &r {

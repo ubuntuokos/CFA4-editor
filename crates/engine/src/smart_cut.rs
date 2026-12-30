@@ -486,7 +486,7 @@ fn start_single(s: &mut Session, p: &Value) -> Result<Value> {
                 progress.done.store(1, Ordering::Relaxed);
                 progress.finished.store(true, Ordering::Relaxed);
                 *result.lock().unwrap_or_else(|x| x.into_inner()) =
-                    Some(Ok(Report { path, frames, seconds: 0.0, bytes, render_fps: 0.0, extra_files: Vec::new() }));
+                    Some(Ok(Report { path, frames, seconds: 0.0, bytes, render_fps: 0.0, ..Default::default() }));
             }
             Err(e) => {
                 let msg = e.to_string();

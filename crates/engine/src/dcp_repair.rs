@@ -51,14 +51,9 @@ fn start(
         }
         prog.done.store(prog.total.load(Ordering::Relaxed), Ordering::Relaxed);
         *lock(&res) = Some(match &r {
-            Ok(_) => Ok(cfa4_export::Report {
-                path: String::new(),
-                frames: 0,
-                seconds: t0.elapsed().as_secs_f64(),
-                bytes: 0,
-                render_fps: 0.0,
-                extra_files: Vec::new(),
-            }),
+            Ok(_) => {
+                Ok(cfa4_export::Report { path: String::new(), frames: 0, seconds: t0.elapsed().as_secs_f64(), bytes: 0, render_fps: 0.0, ..Default::default() })
+            }
             Err(e) => Err(e.clone()),
         });
         *lock(&out) = Some(r);

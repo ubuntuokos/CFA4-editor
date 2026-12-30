@@ -387,7 +387,7 @@ fn report_json(r: &CopyReport) -> Value {
 
 fn job_report(r: &CopyReport) -> Report {
     let frames = r.validation.packets;
-    Report { path: r.output.display().to_string(), frames, seconds: 0.0, bytes: r.bytes, render_fps: 0.0, extra_files: Vec::new() }
+    Report { path: r.output.display().to_string(), frames, seconds: 0.0, bytes: r.bytes, render_fps: 0.0, ..Default::default() }
 }
 
 fn run_copy(req: &StrictCopyRequest, guarantee: Guarantee, progress: &Progress) -> std::result::Result<CopyReport, CopyError> {

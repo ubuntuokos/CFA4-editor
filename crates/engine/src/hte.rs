@@ -79,7 +79,7 @@ fn translate_text(s: &mut Session, p: &Value) -> Result<Value> {
         use std::sync::atomic::Ordering;
         let t0 = web_time::Instant::now();
         let r = if prog.cancel.load(Ordering::Relaxed) { Err("cancelled".to_string()) } else { orch.translate(&req).map_err(|f| f.to_string()) };
-        let report = |secs| cfa4_export::Report { path: String::new(), frames: 0, seconds: secs, bytes: 0, render_fps: 0.0, extra_files: Vec::new() };
+        let report = |secs| cfa4_export::Report { path: String::new(), frames: 0, seconds: secs, bytes: 0, render_fps: 0.0, ..Default::default() };
         let out = match &r {
             Ok(t) => {
                 *prog.status.lock().unwrap_or_else(PoisonError::into_inner) = format!("translated by {}", t.engine);

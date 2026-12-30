@@ -1110,6 +1110,9 @@ fn item_json(s: &Session, it: &QueueItem) -> Value {
         "job": it.job,
         "error": it.error,
         "offlineMedia": it.job.map_or_else(|| json!([]), |j| offline_media_json(s, j)),
+        // the finished export's report, as `file.exportMedia` and `jobs.list` give it: the encoder
+        // that ran and its warnings (`null` until it is done, and when it failed)
+        "result": it.job.and_then(|id| s.jobs.iter().find(|j| j.id == id)).and_then(|j| j.result.lock().unwrap_or_else(|e| e.into_inner()).clone()).and_then(std::result::Result::ok),
         "qc": crate::qc::item_json(&it.qc),
         "dcpValidation": crate::dcp_export::item_json(&it.dcp),
         "paused": job.is_some_and(|j| j.progress.pause.load(Ordering::Relaxed)) && it.status == QueueStatus::Encoding,

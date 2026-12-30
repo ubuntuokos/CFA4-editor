@@ -104,14 +104,8 @@ fn analyze(s: &mut Session, p: &Value) -> Result<Value> {
         *prog.status.lock().unwrap_or_else(|e| e.into_inner()) =
             if stopped { format!("Stopped after {done} of {total} frame(s)") } else { format!("Analysed {total} frame(s) in {secs:.1}s") };
         prog.finished.store(true, Ordering::Relaxed);
-        let report = cfa4_export::Report {
-            path: String::new(),
-            frames: done,
-            seconds: secs,
-            bytes: 0,
-            render_fps: done as f64 / secs.max(1e-6),
-            extra_files: Vec::new(),
-        };
+        let report =
+            cfa4_export::Report { path: String::new(), frames: done, seconds: secs, bytes: 0, render_fps: done as f64 / secs.max(1e-6), ..Default::default() };
         // stopping is not an error: the frames analysed stay in the report
         *res.lock().unwrap_or_else(|e| e.into_inner()) = Some(Ok(report));
     };

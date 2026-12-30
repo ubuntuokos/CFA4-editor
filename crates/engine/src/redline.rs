@@ -172,7 +172,7 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
                     seconds: secs,
                     bytes: dir_bytes(&ijob.out_dir),
                     render_fps: if secs > 0.0 { n as f64 / secs } else { 0.0 },
-                    extra_files: Vec::new(),
+                    ..Default::default()
                 })
             }
             Err(RedlineError::Cancelled) => Err("cancelled".to_string()),

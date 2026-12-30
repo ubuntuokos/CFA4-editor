@@ -358,6 +358,7 @@ pub(crate) fn spawn(
                 bytes: dir_bytes(&out.dcp),
                 render_fps: 0.0,
                 extra_files: vec![out.film_dir.display().to_string()],
+                ..Default::default()
             })
         })();
         if let Err(e) = &r {
