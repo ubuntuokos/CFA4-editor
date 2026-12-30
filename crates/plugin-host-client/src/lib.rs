@@ -46,12 +46,87 @@ pub struct Request {
     pub frames: usize,
     /// `(frame, status, data1, data2)`, sorted by frame.
     pub events: Vec<(u32, u8, u8, u8)>,
+    /// The content of a preset file: a CLAP state, or an LV2 state/preset in Turtle.
+    #[serde(default)]
+    pub preset: Option<Vec<u8>>,
+    /// List the instruments in `path` instead of rendering.
+    #[serde(default)]
+    pub list: bool,
 }
 
 /// The line after [`MAGIC`].
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Answer {
     pub error: Option<String>,
+    /// The answer to [`Request::list`].
+    #[serde(default)]
+    pub plugins: Vec<PluginInfo>,
+}
+
+/// An instrument inside one file or bundle.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PluginInfo {
+    /// What `score.render` takes as `plugin`: the CLAP id or the LV2 URI.
+    pub id: String,
+    pub name: String,
+}
+
+/// An installed instrument found by [`Host::scan`].
+#[derive(Clone, Debug, Serialize)]
+pub struct Found {
+    /// `clap` or `lv2`.
+    pub format: &'static str,
+    /// The `.clap` file or `.lv2` folder.
+    pub path: PathBuf,
+    pub id: String,
+    pub name: String,
+}
+
+/// What [`Host::scan`] saw.
+#[derive(Debug, Default, Serialize)]
+pub struct Scan {
+    pub plugins: Vec<Found>,
+    /// Files and bundles that could not be read (crash, hang, not a plugin) or were not reached.
+    pub failed: Vec<PathBuf>,
+}
+
+/// The largest preset file a render takes.
+pub const MAX_PRESET: usize = 4 * 1024 * 1024;
+/// The most files and bundles one scan opens, and the most instruments it reports.
+const MAX_SCANNED: usize = 512;
+const MAX_FOUND: usize = 2_000;
+/// Time limits of a scan: one file or bundle, and all of them.
+const SCAN_ITEM: Duration = Duration::from_secs(20);
+const SCAN_TOTAL: Duration = Duration::from_secs(60);
+
+/// Where CLAP and LV2 plugins live: `CLAP_PATH` / `LV2_PATH`, or the standard folders.
+pub fn default_dirs() -> (Vec<PathBuf>, Vec<PathBuf>) {
+    let home = std::env::var_os("HOME").map(PathBuf::from);
+    let dirs = |variable: &str, personal: &str, system: &[&str]| match std::env::var_os(variable) {
+        Some(value) => std::env::split_paths(&value).filter(|p| p.is_absolute()).collect(),
+        None => home.iter().map(|h| h.join(personal)).chain(system.iter().map(PathBuf::from)).collect(),
+    };
+    (
+        dirs("CLAP_PATH", ".clap", &["/usr/lib/clap", "/usr/local/lib/clap"]),
+        dirs("LV2_PATH", ".lv2", &["/usr/lib/lv2", "/usr/local/lib/lv2", "/usr/lib/x86_64-linux-gnu/lv2"]),
+    )
+}
+
+/// The entries of `dir` with `extension`, looking `depth` folders further down, up to the scan cap.
+fn entries(dir: &Path, extension: &str, depth: u32, out: &mut Vec<PathBuf>) {
+    let Ok(read) = std::fs::read_dir(dir) else { return };
+    let mut paths: Vec<PathBuf> = read.take(4 * MAX_SCANNED).filter_map(|e| e.ok().map(|e| e.path())).collect();
+    paths.sort();
+    for path in paths {
+        if out.len() >= MAX_SCANNED {
+            return;
+        }
+        if path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(extension)) {
+            out.push(path);
+        } else if depth > 0 && path.is_dir() {
+            entries(&path, extension, depth - 1, out);
+        }
+    }
 }
 
 /// Why a render failed.
@@ -138,17 +213,72 @@ impl Host {
         self
     }
 
-    /// `frames` of stereo audio of `score` played by the plugin in `path`.
-    pub fn render(&self, path: &Path, plugin: Option<&str>, score: &ScoreDocument, rate: u32, frames: usize) -> Result<PlanarAudio, Error> {
+    /// The instruments in the file or bundle at `path`.
+    pub fn list(&self, path: &Path) -> Result<Vec<PluginInfo>, Error> {
+        let path = std::fs::canonicalize(path).map_err(|e| Error::Refused(format!("{}: {e}", path.display())))?;
+        let request = Request { path, plugin: None, rate: 48_000, frames: 0, events: Vec::new(), preset: None, list: true };
+        let line = serde_json::to_vec(&request).map_err(|e| Error::Refused(e.to_string()))?;
+        let output = self.run(line, MAX_NOISE)?;
+        Ok(answer(&output)?.0.plugins)
+    }
+
+    /// Every instrument under the given folders, one host process per file or bundle, so a broken
+    /// plugin costs only its own entry.
+    pub fn scan(&self, clap_dirs: &[PathBuf], lv2_dirs: &[PathBuf]) -> Result<Scan, Error> {
+        if !self.exe.is_file() {
+            return Err(Error::Unavailable);
+        }
+        let mut candidates = Vec::new();
+        for (format, dirs, depth) in [("clap", clap_dirs, 3), ("lv2", lv2_dirs, 0)] {
+            for dir in dirs {
+                let mut found = Vec::new();
+                entries(dir, format, depth, &mut found);
+                candidates.extend(found.into_iter().map(|p| (format, p)));
+            }
+        }
+        let host = self.clone().with_timeout(self.timeout.min(SCAN_ITEM));
+        let started = std::time::Instant::now();
+        let mut scan = Scan::default();
+        for (number, (format, path)) in candidates.into_iter().enumerate() {
+            if number >= MAX_SCANNED || started.elapsed() > SCAN_TOTAL || scan.plugins.len() >= MAX_FOUND {
+                scan.failed.push(path);
+                continue;
+            }
+            match host.list(&path) {
+                Ok(list) => scan.plugins.extend(list.into_iter().take(MAX_FOUND - scan.plugins.len()).map(|p| Found {
+                    format,
+                    path: path.clone(),
+                    id: p.id,
+                    name: p.name,
+                })),
+                Err(_) => scan.failed.push(path),
+            }
+        }
+        Ok(scan)
+    }
+
+    /// `frames` of stereo audio of `score` played by the plugin in `path`, after loading `preset`.
+    pub fn render(
+        &self,
+        path: &Path,
+        plugin: Option<&str>,
+        preset: Option<&[u8]>,
+        score: &ScoreDocument,
+        rate: u32,
+        frames: usize,
+    ) -> Result<PlanarAudio, Error> {
         if frames == 0 || frames > MAX_RENDER_FRAMES {
             return Err(Error::Refused(format!("cannot render {frames} frames")));
+        }
+        if preset.is_some_and(|p| p.len() > MAX_PRESET) {
+            return Err(Error::Refused("the preset file is too large".into()));
         }
         let events = events(score, rate);
         if events.len() > MAX_EVENTS {
             return Err(Error::Refused("too many MIDI events".into()));
         }
         let path = std::fs::canonicalize(path).map_err(|e| Error::Refused(format!("{}: {e}", path.display())))?;
-        let request = Request { path, plugin: plugin.map(str::to_string), rate, frames, events };
+        let request = Request { path, plugin: plugin.map(str::to_string), rate, frames, events, preset: preset.map(<[u8]>::to_vec), list: false };
         let line = serde_json::to_vec(&request).map_err(|e| Error::Refused(e.to_string()))?;
         let output = self.run(line, frames as u64 * 8 + MAX_NOISE)?;
         parse(&output, rate, frames)
@@ -220,16 +350,23 @@ fn wait(child: &mut std::process::Child, timeout: Duration) -> Option<std::proce
     }
 }
 
-fn parse(output: &[u8], rate: u32, frames: usize) -> Result<PlanarAudio, Error> {
+/// The answer line and the bytes after it.
+fn answer(output: &[u8]) -> Result<(Answer, &[u8]), Error> {
     let bad = || Error::Crashed("the answer is incomplete".into());
     let start = output.windows(MAGIC.len()).position(|w| w == MAGIC).ok_or_else(bad)? + MAGIC.len();
     let rest = output.get(start..).ok_or_else(bad)?;
     let end = rest.iter().position(|b| *b == b'\n').ok_or_else(bad)?;
-    let answer: Answer = serde_json::from_slice(rest.get(..end).ok_or_else(bad)?).map_err(|_| bad())?;
-    if let Some(error) = answer.error {
+    let mut answer: Answer = serde_json::from_slice(rest.get(..end).ok_or_else(bad)?).map_err(|_| bad())?;
+    if let Some(error) = answer.error.take() {
         return Err(Error::Refused(error));
     }
-    let audio = rest.get(end + 1..).and_then(|a| a.get(..frames.checked_mul(8)?)).ok_or_else(bad)?;
+    Ok((answer, rest.get(end + 1..).ok_or_else(bad)?))
+}
+
+fn parse(output: &[u8], rate: u32, frames: usize) -> Result<PlanarAudio, Error> {
+    let bad = || Error::Crashed("the answer is incomplete".into());
+    let (_, rest) = answer(output)?;
+    let audio = rest.get(..frames.checked_mul(8).ok_or_else(bad)?).ok_or_else(bad)?;
     let channel = |bytes: &[u8]| {
         bytes
             .chunks_exact(4)

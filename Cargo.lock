@@ -4002,6 +4002,7 @@ dependencies = [
  "bitflags 2.13.2",
  "clack-common",
  "clack-host",
+ "clack-plugin",
  "clap-sys",
 ]
 

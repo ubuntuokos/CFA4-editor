@@ -30,7 +30,7 @@ crate-type = ["cdylib"]
 [dependencies]
 cfa4-plugin-host-client = { workspace = true }
 cfa4-sandbox = { workspace = true }
-clack-extensions = { version = "0.2", features = ["clack-host", "audio-ports", "note-ports"] }
+clack-extensions = { version = "0.2", features = ["clack-host", "audio-ports", "note-ports", "state"] }
 clack-host = "0.2"
 livi = "0.9"
 serde_json = { workspace = true }
@@ -40,4 +40,6 @@ cfa4-engine = { workspace = true }
 cfa4-midi = { workspace = true }
 cfa4-time = { workspace = true }
 clack-plugin = "0.2"
+# the test plugin implements the state extension
+clack-extensions = { version = "0.2", features = ["clack-plugin", "state"] }
 tempfile = "3.27"
