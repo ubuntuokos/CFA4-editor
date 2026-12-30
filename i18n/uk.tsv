@@ -7649,3 +7649,9 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Null Object	Порожній об’єкт
 	Set Parent	Призначити батьківський
 	New Null Object	Новий порожній об’єкт
+	Open in Editor	Відкрити в редакторі
+	Place the credits in a new project in the CFA4 editor, with your edits	Розміщує титри з вашими правками в новому проєкті в редакторі CFA4
+	Opening in the editor…	Відкриття в редакторі…
+	Edit in CFA4 Credits…	Редагувати в CFA4 Титри…
+	Opened in CFA4 Credits: {file}	Відкрито в CFA4 Титри: {file}
+	CFA4 Credits could not be started.	Не вдалося запустити CFA4 Титри.

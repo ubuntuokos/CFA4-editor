@@ -7665,3 +7665,9 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Null Object	空物件
 	Set Parent	設定父級
 	New Null Object	新增空物件
+	Open in Editor	在編輯器中開啟
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕連同你的編輯放進 CFA4 編輯器的新專案
+	Opening in the editor…	正在編輯器中開啟…
+	Edit in CFA4 Credits…	在 CFA4 演職員表中編輯…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演職員表中開啟:{file}
+	CFA4 Credits could not be started.	無法啟動 CFA4 演職員表。

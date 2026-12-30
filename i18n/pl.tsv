@@ -7666,3 +7666,9 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Null Object	Obiekt pusty
 	Set Parent	Ustaw element nadrzędny
 	New Null Object	Nowy obiekt pusty
+	Open in Editor	Otwórz w edytorze
+	Place the credits in a new project in the CFA4 editor, with your edits	Umieszcza napisy z twoimi zmianami w nowym projekcie w edytorze CFA4
+	Opening in the editor…	Otwieranie w edytorze…
+	Edit in CFA4 Credits…	Edytuj w CFA4 Napisy końcowe…
+	Opened in CFA4 Credits: {file}	Otwarto w CFA4 Napisy końcowe: {file}
+	CFA4 Credits could not be started.	Nie udało się uruchomić CFA4 Napisy końcowe.

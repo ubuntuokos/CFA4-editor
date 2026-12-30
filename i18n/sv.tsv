@@ -7668,3 +7668,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Null Object	Tomt objekt
 	Set Parent	Ange överordnad
 	New Null Object	Nytt tomt objekt
+	Open in Editor	Öppna i redigeraren
+	Place the credits in a new project in the CFA4 editor, with your edits	Lägger eftertexterna med dina ändringar i ett nytt projekt i CFA4-redigeraren
+	Opening in the editor…	Öppnar i redigeraren…
+	Edit in CFA4 Credits…	Redigera i CFA4 Eftertexter…
+	Opened in CFA4 Credits: {file}	Öppnat i CFA4 Eftertexter: {file}
+	CFA4 Credits could not be started.	CFA4 Eftertexter kunde inte startas.

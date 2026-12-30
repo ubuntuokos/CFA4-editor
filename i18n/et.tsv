@@ -7668,3 +7668,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Null Object	Tühiobjekt
 	Set Parent	Määra ülemklipp
 	New Null Object	Uus tühiobjekt
+	Open in Editor	Ava redaktoris
+	Place the credits in a new project in the CFA4 editor, with your edits	Paigutab tiitrid koos sinu muudatustega uude projekti CFA4 redaktoris
+	Opening in the editor…	Avatakse redaktoris…
+	Edit in CFA4 Credits…	Muuda rakenduses CFA4 Tiitrid…
+	Opened in CFA4 Credits: {file}	Avatud rakenduses CFA4 Tiitrid: {file}
+	CFA4 Credits could not be started.	CFA4 Tiitreid ei saanud käivitada.

@@ -7669,3 +7669,9 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Null Object	Празен обект
 	Set Parent	Задаване на родител
 	New Null Object	Нов празен обект
+	Open in Editor	Отваряне в редактора
+	Place the credits in a new project in the CFA4 editor, with your edits	Поставя надписите в нов проект в редактора на CFA4, с вашите редакции
+	Opening in the editor…	Отваряне в редактора…
+	Edit in CFA4 Credits…	Редактиране в CFA4 Надписи…
+	Opened in CFA4 Credits: {file}	Отворено в CFA4 Надписи: {file}
+	CFA4 Credits could not be started.	CFA4 Надписи не може да се стартира.

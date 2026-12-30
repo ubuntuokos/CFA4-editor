@@ -7687,3 +7687,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Null Object	Null-Objekt
 	Set Parent	Übergeordneten Clip festlegen
 	New Null Object	Neues Null-Objekt
+	Open in Editor	Im Editor öffnen
+	Place the credits in a new project in the CFA4 editor, with your edits	Legt den Abspann mit Ihren Änderungen in ein neues Projekt im CFA4-Editor
+	Opening in the editor…	Wird im Editor geöffnet…
+	Edit in CFA4 Credits…	In CFA4 Abspann bearbeiten…
+	Opened in CFA4 Credits: {file}	In CFA4 Abspann geöffnet: {file}
+	CFA4 Credits could not be started.	CFA4 Abspann konnte nicht gestartet werden.

@@ -7660,3 +7660,9 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Null Object	널 오브젝트
 	Set Parent	부모 설정
 	New Null Object	새 널 오브젝트
+	Open in Editor	편집기에서 열기
+	Place the credits in a new project in the CFA4 editor, with your edits	편집 내용과 함께 크레딧을 CFA4 편집기의 새 프로젝트에 배치합니다
+	Opening in the editor…	편집기에서 여는 중…
+	Edit in CFA4 Credits…	CFA4 크레딧에서 편집…
+	Opened in CFA4 Credits: {file}	CFA4 크레딧에서 열었습니다: {file}
+	CFA4 Credits could not be started.	CFA4 크레딧을 시작할 수 없습니다.

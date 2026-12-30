@@ -7675,3 +7675,9 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Null Object	ヌルオブジェクト
 	Set Parent	親を設定
 	New Null Object	新規ヌルオブジェクト
+	Open in Editor	エディターで開く
+	Place the credits in a new project in the CFA4 editor, with your edits	編集内容を含めて、クレジットを CFA4 エディターの新しいプロジェクトに配置します
+	Opening in the editor…	エディターで開いています…
+	Edit in CFA4 Credits…	CFA4 クレジットで編集…
+	Opened in CFA4 Credits: {file}	CFA4 クレジットで開きました: {file}
+	CFA4 Credits could not be started.	CFA4 クレジットを起動できませんでした。

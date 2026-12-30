@@ -7667,3 +7667,9 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Null Object	Boş nesne
 	Set Parent	Üst öğeyi ayarla
 	New Null Object	Yeni boş nesne
+	Open in Editor	Düzenleyicide aç
+	Place the credits in a new project in the CFA4 editor, with your edits	Jeneriği düzenlemelerinizle birlikte CFA4 düzenleyicisinde yeni bir projeye yerleştirir
+	Opening in the editor…	Düzenleyicide açılıyor…
+	Edit in CFA4 Credits…	CFA4 Jenerik'te düzenle…
+	Opened in CFA4 Credits: {file}	CFA4 Jenerik'te açıldı: {file}
+	CFA4 Credits could not be started.	CFA4 Jenerik başlatılamadı.

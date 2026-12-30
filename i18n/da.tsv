@@ -7668,3 +7668,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Null Object	Tomt objekt
 	Set Parent	Angiv overordnet
 	New Null Object	Nyt tomt objekt
+	Open in Editor	Åbn i editoren
+	Place the credits in a new project in the CFA4 editor, with your edits	Placerer rulleteksterne i et nyt projekt i CFA4-editoren, med dine rettelser
+	Opening in the editor…	Åbner i editoren…
+	Edit in CFA4 Credits…	Redigér i CFA4 Rulletekster…
+	Opened in CFA4 Credits: {file}	Åbnet i CFA4 Rulletekster: {file}
+	CFA4 Credits could not be started.	CFA4 Rulletekster kunne ikke startes.

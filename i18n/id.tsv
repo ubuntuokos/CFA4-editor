@@ -7674,3 +7674,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Null Object	Objek kosong
 	Set Parent	Atur induk
 	New Null Object	Objek kosong baru
+	Open in Editor	Buka di editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Menempatkan kredit di proyek baru di editor CFA4, dengan suntingan Anda
+	Opening in the editor…	Membuka di editor…
+	Edit in CFA4 Credits…	Sunting di CFA4 Kredit…
+	Opened in CFA4 Credits: {file}	Dibuka di CFA4 Kredit: {file}
+	CFA4 Credits could not be started.	CFA4 Kredit tidak dapat dijalankan.

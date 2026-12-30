@@ -7666,3 +7666,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Null Object	Đối tượng rỗng
 	Set Parent	Đặt đối tượng cha
 	New Null Object	Đối tượng rỗng mới
+	Open in Editor	Mở trong trình biên tập
+	Place the credits in a new project in the CFA4 editor, with your edits	Đặt phần giới thiệu cùng các chỉnh sửa của bạn vào một dự án mới trong trình biên tập CFA4
+	Opening in the editor…	Đang mở trong trình biên tập…
+	Edit in CFA4 Credits…	Chỉnh sửa trong CFA4 Danh đề…
+	Opened in CFA4 Credits: {file}	Đã mở trong CFA4 Danh đề: {file}
+	CFA4 Credits could not be started.	Không thể khởi động CFA4 Danh đề.

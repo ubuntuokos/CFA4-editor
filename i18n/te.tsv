@@ -7611,3 +7611,9 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Null Object	ఖాళీ వస్తువు
 	Set Parent	పేరెంట్‌ను సెట్ చేయి
 	New Null Object	కొత్త ఖాళీ వస్తువు
+	Open in Editor	ఎడిటర్‌లో తెరువు
+	Place the credits in a new project in the CFA4 editor, with your edits	మీ సవరణలతో క్రెడిట్స్‌ను CFA4 ఎడిటర్‌లోని కొత్త ప్రాజెక్ట్‌లో ఉంచుతుంది
+	Opening in the editor…	ఎడిటర్‌లో తెరుస్తోంది…
+	Edit in CFA4 Credits…	CFA4 క్రెడిట్స్‌లో సవరించు…
+	Opened in CFA4 Credits: {file}	CFA4 క్రెడిట్స్‌లో తెరవబడింది: {file}
+	CFA4 Credits could not be started.	CFA4 క్రెడిట్స్‌ను ప్రారంభించలేకపోయాము.

@@ -7671,3 +7671,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Null Object	Objet nul
 	Set Parent	Définir le parent
 	New Null Object	Nouvel objet nul
+	Open in Editor	Ouvrir dans l’éditeur
+	Place the credits in a new project in the CFA4 editor, with your edits	Place le générique dans un nouveau projet de l’éditeur CFA4, avec vos modifications
+	Opening in the editor…	Ouverture dans l’éditeur…
+	Edit in CFA4 Credits…	Modifier dans CFA4 Générique…
+	Opened in CFA4 Credits: {file}	Ouvert dans CFA4 Générique : {file}
+	CFA4 Credits could not be started.	Impossible de démarrer CFA4 Générique.

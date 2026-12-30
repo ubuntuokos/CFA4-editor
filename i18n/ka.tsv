@@ -7669,3 +7669,9 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Null Object	ცარიელი ობიექტი
 	Set Parent	მშობლის დაყენება
 	New Null Object	ახალი ცარიელი ობიექტი
+	Open in Editor	რედაქტორში გახსნა
+	Place the credits in a new project in the CFA4 editor, with your edits	ტიტრებს თქვენი ცვლილებებით ათავსებს ახალ პროექტში CFA4 რედაქტორში
+	Opening in the editor…	იხსნება რედაქტორში…
+	Edit in CFA4 Credits…	რედაქტირება CFA4 ტიტრებში…
+	Opened in CFA4 Credits: {file}	გაიხსნა CFA4 ტიტრებში: {file}
+	CFA4 Credits could not be started.	CFA4 ტიტრების გაშვება ვერ მოხერხდა.

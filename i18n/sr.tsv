@@ -7666,3 +7666,9 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Null Object	Празан објекат
 	Set Parent	Постави родитеља
 	New Null Object	Нови празан објекат
+	Open in Editor	Отвори у уређивачу
+	Place the credits in a new project in the CFA4 editor, with your edits	Поставља одјавну шпицу са вашим изменама у нови пројекат у уређивачу CFA4
+	Opening in the editor…	Отварање у уређивачу…
+	Edit in CFA4 Credits…	Уреди у CFA4 Шпица…
+	Opened in CFA4 Credits: {file}	Отворено у CFA4 Шпица: {file}
+	CFA4 Credits could not be started.	CFA4 Шпица није могла да се покрене.

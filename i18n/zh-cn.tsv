@@ -7663,3 +7663,9 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Null Object	空对象
 	Set Parent	设置父级
 	New Null Object	新建空对象
+	Open in Editor	在编辑器中打开
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕连同你的编辑放进 CFA4 编辑器的新项目
+	Opening in the editor…	正在编辑器中打开…
+	Edit in CFA4 Credits…	在 CFA4 演职员表中编辑…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演职员表中打开:{file}
+	CFA4 Credits could not be started.	无法启动 CFA4 演职员表。

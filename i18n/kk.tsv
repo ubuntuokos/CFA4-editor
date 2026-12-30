@@ -7668,3 +7668,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Null Object	Бос нысан
 	Set Parent	Ата-ананы орнату
 	New Null Object	Жаңа бос нысан
+	Open in Editor	Редакторда ашу
+	Place the credits in a new project in the CFA4 editor, with your edits	Титрлерді өзгерістеріңізбен бірге CFA4 редакторындағы жаңа жобаға орналастырады
+	Opening in the editor…	Редакторда ашылуда…
+	Edit in CFA4 Credits…	CFA4 Титрлерде өңдеу…
+	Opened in CFA4 Credits: {file}	CFA4 Титрлерде ашылды: {file}
+	CFA4 Credits could not be started.	CFA4 Титрлерді іске қосу мүмкін болмады.

@@ -7669,3 +7669,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Null Object	Prazen predmet
 	Set Parent	Nastavi nadrejenega
 	New Null Object	Nov prazen predmet
+	Open in Editor	Odpri v urejevalniku
+	Place the credits in a new project in the CFA4 editor, with your edits	Odjavno špico z vašimi popravki postavi v nov projekt v urejevalniku CFA4
+	Opening in the editor…	Odpiranje v urejevalniku…
+	Edit in CFA4 Credits…	Uredi v CFA4 Odjavna špica…
+	Opened in CFA4 Credits: {file}	Odprto v CFA4 Odjavna špica: {file}
+	CFA4 Credits could not be started.	CFA4 Odjavne špice ni bilo mogoče zagnati.

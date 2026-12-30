@@ -7668,3 +7668,9 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Null Object	Κενό αντικείμενο
 	Set Parent	Ορισμός γονικού
 	New Null Object	Νέο κενό αντικείμενο
+	Open in Editor	Άνοιγμα στον επεξεργαστή
+	Place the credits in a new project in the CFA4 editor, with your edits	Τοποθετεί τους τίτλους σε νέο έργο στον επεξεργαστή CFA4, με τις αλλαγές σου
+	Opening in the editor…	Άνοιγμα στον επεξεργαστή…
+	Edit in CFA4 Credits…	Επεξεργασία στο CFA4 Τίτλοι συντελεστών…
+	Opened in CFA4 Credits: {file}	Άνοιξε στο CFA4 Τίτλοι συντελεστών: {file}
+	CFA4 Credits could not be started.	Το CFA4 Τίτλοι συντελεστών δεν ξεκίνησε.

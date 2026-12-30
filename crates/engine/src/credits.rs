@@ -1024,6 +1024,14 @@ fn save(s: &mut Session, p: &Value) -> Result<Value> {
                 .take(cfa4_credits::doc::MAX_EDITS)
                 .map(|(key, layer, base)| ManualEdit { key, base: base.as_ref().map_or(0, cfa4_credits::doc::layer_fingerprint), layer })
                 .collect();
+            // the placed pages found their pictures next to the spreadsheet: the file says so,
+            // or a credits file saved elsewhere (Edit in CFA4 Credits, F10-C23c) would look
+            // beside itself and lose them
+            if doc.picture_dir.is_none()
+                && let Some(dir) = doc.source.as_ref().and_then(|src| std::path::Path::new(&src.path).parent().filter(|d| d.is_dir()))
+            {
+                doc.picture_dir = Some(dir.to_string_lossy().into_owned());
+            }
             doc
         }
     };

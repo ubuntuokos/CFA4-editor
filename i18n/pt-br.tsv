@@ -7676,3 +7676,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Null Object	Objeto nulo
 	Set Parent	Definir pai
 	New Null Object	Novo objeto nulo
+	Open in Editor	Abrir no editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Coloca os créditos em um novo projeto no editor do CFA4, com suas edições
+	Opening in the editor…	Abrindo no editor…
+	Edit in CFA4 Credits…	Editar no CFA4 Créditos…
+	Opened in CFA4 Credits: {file}	Aberto no CFA4 Créditos: {file}
+	CFA4 Credits could not be started.	Não foi possível iniciar o CFA4 Créditos.
