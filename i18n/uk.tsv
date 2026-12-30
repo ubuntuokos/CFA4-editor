@@ -7589,3 +7589,14 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	The server asks for a key, which is not supported yet.	Сервер вимагає ключ, а це ще не підтримується.
 	The server does not answer.	Сервер не відповідає.
 	{model} (runs in a cloud)	{model} (працює в хмарі)
+	Smoothing	Згладжування
+	Taper in (px)	Звуження на початку (px)
+	Taper out (px)	Звуження в кінці (px)
+	Pressure curve	Крива натиску
+	Symmetry centre X (%)	Центр симетрії X (%)
+	Symmetry centre Y (%)	Центр симетрії Y (%)
+	Mirror left to right	Віддзеркалити зліва направо
+	Mirror top to bottom	Віддзеркалити згори донизу
+	Symmetry	Симетрія
+	Radial copies	Радіальні копії
+	Shift+drag draws a straight line.	Shift+перетягування малює пряму лінію.

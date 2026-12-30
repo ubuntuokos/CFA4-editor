@@ -37,6 +37,9 @@ if TYPE_CHECKING:
 # the engine's limits (crates/project/src/paint.rs)
 MAX_SIZE = 2000.0
 MAX_POINTS = 20_000
+MAX_TAPER = 100_000.0
+MAX_COPIES = 32
+SYMMETRIES = ("none", "horizontal", "vertical", "radial")
 
 
 @dataclass
@@ -57,6 +60,14 @@ class BrushSettings:
     frame_offset: int = 0
     this_frame: bool = False  # the stroke shows on the current frame only
     preview: bool = True  # the source under the pointer
+    pressure_curve: float = 1.0
+    smoothing: float = 0.0
+    taper_in: float = 0.0  # source pixels
+    taper_out: float = 0.0
+    symmetry: str = "none"  # one of SYMMETRIES
+    copies: int = 6  # radial symmetry
+    center_x: float = 50.0  # symmetry centre, percent of the picture
+    center_y: float = 50.0
 
 
 def clone_map(anchor: QPointF, source: QPointF, scale: float, rotation: float, mirror: bool) -> QTransform:
@@ -73,8 +84,24 @@ def clone_map(anchor: QPointF, source: QPointF, scale: float, rotation: float, m
     return QTransform(m11, m12, m21, m22, dx, dy)
 
 
+def symmetry_copies(symmetry: str, copies: int, center: QPointF) -> list[QTransform]:
+    """The transforms of a symmetric stroke in clip pixels, the drawn one first, as the renderer's
+    (``cfa4-render`` ``paint.rs``)."""
+    out = [QTransform()]
+    if symmetry in ("horizontal", "vertical"):
+        turns = [QTransform().scale(-1.0, 1.0) if symmetry == "horizontal" else QTransform().scale(1.0, -1.0)]
+    elif symmetry == "radial":
+        n = min(max(copies, 2), MAX_COPIES)
+        turns = [QTransform().rotate(360.0 * i / n) for i in range(1, n)]
+    else:
+        return out
+    to_origin = QTransform.fromTranslate(-center.x(), -center.y())
+    back = QTransform.fromTranslate(center.x(), center.y())
+    return out + [to_origin * turn * back for turn in turns]
+
+
 def stroke_params(brush: BrushSettings, clip: int, effect: int, points: list[list[float]], source: QPointF | None,
-                  anchor: QPointF | None, tool: str | None = None) -> dict[str, Any]:
+                  anchor: QPointF | None, tool: str | None = None, center: QPointF | None = None) -> dict[str, Any]:
     """``paint.addStroke``'s parameters. ``source`` and ``anchor`` are for a clone stroke only;
     without an ``anchor`` the engine takes the first point (the fixed, not aligned, source)."""
     tool = tool or brush.tool
@@ -83,7 +110,13 @@ def stroke_params(brush: BrushSettings, clip: int, effect: int, points: list[lis
         "hardness": brush.hardness, "opacity": brush.opacity, "flow": brush.flow, "spacing": brush.spacing,
         "pressureSize": brush.pressure_size, "pressureOpacity": brush.pressure_opacity,
         "range": "frame" if brush.this_frame else "clip",
+        "pressureCurve": brush.pressure_curve, "smoothing": brush.smoothing,
+        "taperIn": brush.taper_in, "taperOut": brush.taper_out,
     }
+    if brush.symmetry != "none" and center is not None:
+        out.update(symmetry=brush.symmetry, center=[center.x(), center.y()])
+        if brush.symmetry == "radial":
+            out["copies"] = brush.copies
     if tool == "clone" and source is not None:
         out["source"] = [source.x(), source.y()]
         if anchor is not None:
@@ -107,6 +140,7 @@ class PaintTool:
         self.tracker = PenTracker(MAX_POINTS)
         self._to_clip: QTransform | None = None  # view → clip, fixed at the press of a stroke
         self._stroke_tool = "clone"
+        self._straight = False  # Shift at the press: the stroke is a straight line
 
     # ----- state -----
     @property
@@ -174,6 +208,14 @@ class PaintTool:
                 return far.x(), far.y()
         return None
 
+    def symmetry_center(self) -> QPointF | None:
+        """The symmetry centre in clip pixels (None without symmetry or a picture)."""
+        s = self.settings
+        size = self.picture_size()
+        if s.symmetry == "none" or size is None:
+            return None
+        return QPointF(size[0] * s.center_x / 100.0, size[1] * s.center_y / 100.0)
+
     def _map_at(self, dest: QPointF) -> QTransform | None:
         """The clone map as it stands for a stroke starting at ``dest`` (clip pixels)."""
         if self.source is None:
@@ -220,7 +262,8 @@ class PaintTool:
         if e.modifiers() & Qt.KeyboardModifier.ControlModifier:
             self.set_source(to_clip.map(at))
             return True
-        self._begin(sample_from_mouse(at.x(), at.y(), e.timestamp()), self.settings.tool, to_clip)
+        self._begin(sample_from_mouse(at.x(), at.y(), e.timestamp()), self.settings.tool, to_clip,
+                    bool(e.modifiers() & Qt.KeyboardModifier.ShiftModifier))
         return True
 
     def move(self, e: QMouseEvent) -> bool:
@@ -253,7 +296,8 @@ class PaintTool:
                 if e.modifiers() & Qt.KeyboardModifier.ControlModifier:
                     self.set_source(to_clip.map(e.position()))
                 else:
-                    self._begin(sample, "erase" if sample.eraser else self.settings.tool, to_clip)
+                    self._begin(sample, "erase" if sample.eraser else self.settings.tool, to_clip,
+                                bool(e.modifiers() & Qt.KeyboardModifier.ShiftModifier))
         elif kind == QEvent.Type.TabletMove:
             self.tracker.move(sample)
         elif kind == QEvent.Type.TabletRelease and self.tracker.active:
@@ -261,13 +305,14 @@ class PaintTool:
         self.overlay.view.update()
         return True
 
-    def _begin(self, sample: TabletSample | None, tool: str, to_clip: QTransform) -> None:
+    def _begin(self, sample: TabletSample | None, tool: str, to_clip: QTransform, straight: bool = False) -> None:
         if tool == "clone" and self.source is None:
             self.overlay.paint_message.emit(tr("Ctrl+click on the picture to set the clone source."))
             return
         if self.tracker.press(sample):
             self._stroke_tool = tool
             self._to_clip = to_clip
+            self._straight = straight
 
     def _finish(self, stroke: Any) -> None:
         to_clip, self._to_clip = self._to_clip, None
@@ -275,7 +320,10 @@ class PaintTool:
             return
         t0 = stroke.points[0].t_ms
         pts: list[list[float]] = []
-        for s in stroke.points:
+        samples = stroke.points
+        if self._straight and len(samples) > 2:
+            samples = [samples[0], samples[-1]]
+        for s in samples:
             p = to_clip.map(QPointF(s.x, s.y))
             ticks = max(0, s.t_ms - t0) * TICKS_PER_SECOND // 1000
             pts.append([p.x(), p.y(), 1.0 if s.pressure is None else s.pressure, ticks])
@@ -286,7 +334,8 @@ class PaintTool:
             anchor = self.anchor
         clip, effect = self.target
         self.overlay.send("paint.addStroke",
-                          stroke_params(self.settings, clip, effect, pts, self.source, anchor, self._stroke_tool))
+                          stroke_params(self.settings, clip, effect, pts, self.source, anchor, self._stroke_tool,
+                                        self.symmetry_center()))
 
     def leave(self) -> None:
         if self.hover is not None:
@@ -314,6 +363,7 @@ class PaintTool:
             return
         accent = theme.current().c("accent")
         r = self.radius_on_screen()
+        self._paint_axes(p, t, accent)
         if self.tracker.active:
             self._paint_stroke(p, accent, r)
         hover = self.hover
@@ -338,6 +388,8 @@ class PaintTool:
         pts = self.tracker.points()
         if not pts:
             return
+        if self._straight and len(pts) > 2:
+            pts = [pts[0], pts[-1]]
         path = QPainterPath(QPointF(pts[0].x, pts[0].y))
         for s in pts[1:]:
             path.lineTo(s.x, s.y)
@@ -348,10 +400,38 @@ class PaintTool:
         pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
         p.setPen(pen)
         p.setBrush(Qt.BrushStyle.NoBrush)
-        if len(pts) == 1:
-            p.drawPoint(QPointF(pts[0].x, pts[0].y))
+        for view in self._views_of_copies():
+            if len(pts) == 1:
+                p.drawPoint(view.map(QPointF(pts[0].x, pts[0].y)))
+            else:
+                p.drawPath(view.map(path))
+
+    def _views_of_copies(self) -> list[QTransform]:
+        """View → view transforms of the stroke and its symmetric copies."""
+        center, t = self.symmetry_center(), self.clip_to_view()
+        if center is None or t is None:
+            return [QTransform()]
+        inv, ok = t.inverted()
+        if not ok:
+            return [QTransform()]
+        return [inv * copy * t for copy in symmetry_copies(self.settings.symmetry, self.settings.copies, center)]
+
+    def _paint_axes(self, p: QPainter, t: QTransform, accent: QColor) -> None:
+        """The mirror axis, or the spokes of a radial symmetry, over the picture."""
+        center, size = self.symmetry_center(), self.picture_size()
+        if center is None or size is None:
+            return
+        s, reach = self.settings, math.hypot(*size)
+        if s.symmetry == "horizontal":
+            ends = [(QPointF(center.x(), 0.0), QPointF(center.x(), size[1]))]
+        elif s.symmetry == "vertical":
+            ends = [(QPointF(0.0, center.y()), QPointF(size[0], center.y()))]
         else:
-            p.drawPath(path)
+            spoke = QPointF(center.x(), center.y() - reach / 4)
+            ends = [(center, copy.map(spoke)) for copy in symmetry_copies("radial", s.copies, center)]
+        p.setPen(QPen(accent, 1.0, Qt.PenStyle.DashLine))
+        for a, b in ends:
+            p.drawLine(t.map(a), t.map(b))
 
     def _paint_preview(self, p: QPainter, t: QTransform, hover: QPointF, r: float) -> None:
         """The source under the pointer: the picture on screen moved by the inverse clone map.

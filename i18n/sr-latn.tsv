@@ -7608,3 +7608,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The server asks for a key, which is not supported yet.	Server traži ključ, što još nije podržano.
 	The server does not answer.	Server ne odgovara.
 	{model} (runs in a cloud)	{model} (radi u oblaku)
+	Smoothing	Ublažavanje
+	Taper in (px)	Sužavanje na početku (px)
+	Taper out (px)	Sužavanje na kraju (px)
+	Pressure curve	Kriva pritiska
+	Symmetry centre X (%)	Centar simetrije X (%)
+	Symmetry centre Y (%)	Centar simetrije Y (%)
+	Mirror left to right	Preslikaj sleva nadesno
+	Mirror top to bottom	Preslikaj odozgo nadole
+	Symmetry	Simetrija
+	Radial copies	Radijalne kopije
+	Shift+drag draws a straight line.	Shift+prevlačenje crta pravu liniju.

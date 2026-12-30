@@ -7606,3 +7606,14 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	The server asks for a key, which is not supported yet.	Máy chủ yêu cầu khóa, hiện chưa được hỗ trợ.
 	The server does not answer.	Máy chủ không phản hồi.
 	{model} (runs in a cloud)	{model} (chạy trên đám mây)
+	Smoothing	Làm mượt
+	Taper in (px)	Vuốt nhọn đầu nét (px)
+	Taper out (px)	Vuốt nhọn cuối nét (px)
+	Pressure curve	Đường cong lực nhấn
+	Symmetry centre X (%)	Tâm đối xứng X (%)
+	Symmetry centre Y (%)	Tâm đối xứng Y (%)
+	Mirror left to right	Lật trái sang phải
+	Mirror top to bottom	Lật trên xuống dưới
+	Symmetry	Đối xứng
+	Radial copies	Bản sao toả tròn
+	Shift+drag draws a straight line.	Shift+kéo để vẽ đường thẳng.

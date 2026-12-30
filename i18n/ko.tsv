@@ -7600,3 +7600,14 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	The server asks for a key, which is not supported yet.	서버가 키를 요구하지만 아직 지원되지 않습니다.
 	The server does not answer.	서버가 응답하지 않습니다.
 	{model} (runs in a cloud)	{model} (클라우드에서 실행)
+	Smoothing	부드럽게
+	Taper in (px)	시작 가늘게 (px)
+	Taper out (px)	끝 가늘게 (px)
+	Pressure curve	필압 곡선
+	Symmetry centre X (%)	대칭 중심 X (%)
+	Symmetry centre Y (%)	대칭 중심 Y (%)
+	Mirror left to right	좌우 반전
+	Mirror top to bottom	상하 반전
+	Symmetry	대칭
+	Radial copies	방사형 복사본
+	Shift+drag draws a straight line.	Shift+드래그로 직선을 그립니다.

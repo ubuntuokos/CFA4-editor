@@ -7609,3 +7609,14 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	The server asks for a key, which is not supported yet.	სერვერი ითხოვს გასაღებს, რაც ჯერ არ არის მხარდაჭერილი.
 	The server does not answer.	სერვერი არ პასუხობს.
 	{model} (runs in a cloud)	{model} (მუშაობს ღრუბელში)
+	Smoothing	მოსწორება
+	Taper in (px)	დავიწროება დასაწყისში (px)
+	Taper out (px)	დავიწროება ბოლოში (px)
+	Pressure curve	წნევის მრუდი
+	Symmetry centre X (%)	სიმეტრიის ცენტრი X (%)
+	Symmetry centre Y (%)	სიმეტრიის ცენტრი Y (%)
+	Mirror left to right	სარკისებრად მარცხნიდან მარჯვნივ
+	Mirror top to bottom	სარკისებრად ზემოდან ქვემოთ
+	Symmetry	სიმეტრია
+	Radial copies	რადიალური ასლები
+	Shift+drag draws a straight line.	Shift+გადათრევა ხაზავს სწორ ხაზს.

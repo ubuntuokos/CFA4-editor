@@ -29,7 +29,7 @@ from PySide6.QtWidgets import (
 
 from ..design import scale
 from ..i18n import N_, fmt, tr
-from .program_paint import MAX_SIZE, BrushSettings
+from .program_paint import MAX_COPIES, MAX_SIZE, MAX_TAPER, SYMMETRIES, BrushSettings
 from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 # (settings field, label, lowest, highest, step, decimals)
@@ -41,6 +41,12 @@ NUMBERS: tuple[tuple[str, str, float, float, float, int], ...] = (
     ("spacing", N_("Spacing"), 0.01, 10.0, 0.05, 2),
     ("scale", N_("Source scale"), 0.01, 100.0, 0.05, 2),
     ("rotation", N_("Source rotation"), -360.0, 360.0, 1.0, 1),
+    ("smoothing", N_("Smoothing"), 0.0, 1.0, 0.05, 2),
+    ("taper_in", N_("Taper in (px)"), 0.0, MAX_TAPER, 5.0, 0),
+    ("taper_out", N_("Taper out (px)"), 0.0, MAX_TAPER, 5.0, 0),
+    ("pressure_curve", N_("Pressure curve"), 0.1, 10.0, 0.1, 2),
+    ("center_x", N_("Symmetry centre X (%)"), -100.0, 200.0, 1.0, 1),
+    ("center_y", N_("Symmetry centre Y (%)"), -100.0, 200.0, 1.0, 1),
 )
 FLAGS: tuple[tuple[str, str], ...] = (
     ("aligned", N_("Aligned")),
@@ -52,6 +58,8 @@ FLAGS: tuple[tuple[str, str], ...] = (
     ("this_frame", N_("Paint this frame only")),
 )
 TOOL_NAMES = {"clone": N_("Clone"), "erase": N_("Erase")}
+SYMMETRY_NAMES = {"none": N_("None"), "horizontal": N_("Mirror left to right"),
+                  "vertical": N_("Mirror top to bottom"), "radial": N_("Radial")}
 
 
 class PaintControls(QWidget):
@@ -109,6 +117,20 @@ class PaintControls(QWidget):
         self.offset.setValue(self.settings.frame_offset)
         self.offset.valueChanged.connect(lambda value: self._set("frame_offset", int(value)))
         form.addRow(tr("Source frame offset"), self.offset)
+        self.symmetry = QComboBox(self)
+        self.symmetry.setObjectName(f"{name}.paint.symmetry")
+        for key in SYMMETRIES:
+            self.symmetry.addItem(tr(SYMMETRY_NAMES[key]), key)
+        self.symmetry.setCurrentIndex(max(0, self.symmetry.findData(self.settings.symmetry)))
+        self.symmetry.currentIndexChanged.connect(lambda _i: self._set("symmetry", str(self.symmetry.currentData())))
+        form.addRow(tr("Symmetry"), self.symmetry)
+        self.copies = CalcSpinBox(self)
+        self.copies.setObjectName(f"{name}.paint.copies")
+        self.copies.setRange(2, MAX_COPIES)
+        self.copies.setKeyboardTracking(False)
+        self.copies.setValue(self.settings.copies)
+        self.copies.valueChanged.connect(lambda value: self._set("copies", int(value)))
+        form.addRow(tr("Radial copies"), self.copies)
         v.addLayout(form)
 
         self.flags: dict[str, QCheckBox] = {}
@@ -119,6 +141,10 @@ class PaintControls(QWidget):
             check.toggled.connect(lambda on, f=field: self._set(f, bool(on)))
             v.addWidget(check)
             self.flags[field] = check
+
+        hint = QLabel(tr("Shift+drag draws a straight line."), self)
+        hint.setWordWrap(True)
+        v.addWidget(hint)
 
         v.addWidget(QLabel(tr("Strokes"), self))
         self.strokes = QListWidget(self)

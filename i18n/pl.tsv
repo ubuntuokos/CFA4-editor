@@ -7606,3 +7606,14 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	The server asks for a key, which is not supported yet.	Serwer wymaga klucza, co nie jest jeszcze obsługiwane.
 	The server does not answer.	Serwer nie odpowiada.
 	{model} (runs in a cloud)	{model} (działa w chmurze)
+	Smoothing	Wygładzanie
+	Taper in (px)	Zwężenie na początku (px)
+	Taper out (px)	Zwężenie na końcu (px)
+	Pressure curve	Krzywa nacisku
+	Symmetry centre X (%)	Środek symetrii X (%)
+	Symmetry centre Y (%)	Środek symetrii Y (%)
+	Mirror left to right	Odbicie z lewej na prawą
+	Mirror top to bottom	Odbicie z góry na dół
+	Symmetry	Symetria
+	Radial copies	Kopie promieniste
+	Shift+drag draws a straight line.	Shift+przeciąganie rysuje linię prostą.

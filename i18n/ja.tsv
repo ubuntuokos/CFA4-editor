@@ -7615,3 +7615,14 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The server asks for a key, which is not supported yet.	サーバーがキーを要求していますが、まだ対応していません。
 	The server does not answer.	サーバーが応答しません。
 	{model} (runs in a cloud)	{model}（クラウドで実行）
+	Smoothing	スムージング
+	Taper in (px)	入り抜き：始点（px）
+	Taper out (px)	入り抜き：終点（px）
+	Pressure curve	筆圧カーブ
+	Symmetry centre X (%)	対称の中心 X（%）
+	Symmetry centre Y (%)	対称の中心 Y（%）
+	Mirror left to right	左右反転
+	Mirror top to bottom	上下反転
+	Symmetry	対称
+	Radial copies	放射状コピー
+	Shift+drag draws a straight line.	Shift+ドラッグで直線を描きます。

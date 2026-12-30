@@ -7608,3 +7608,14 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The server asks for a key, which is not supported yet.	Ο διακομιστής ζητά κλειδί, κάτι που δεν υποστηρίζεται ακόμη.
 	The server does not answer.	Ο διακομιστής δεν απαντά.
 	{model} (runs in a cloud)	{model} (εκτελείται στο νέφος)
+	Smoothing	Εξομάλυνση
+	Taper in (px)	Λέπτυνση στην αρχή (px)
+	Taper out (px)	Λέπτυνση στο τέλος (px)
+	Pressure curve	Καμπύλη πίεσης
+	Symmetry centre X (%)	Κέντρο συμμετρίας X (%)
+	Symmetry centre Y (%)	Κέντρο συμμετρίας Y (%)
+	Mirror left to right	Κατοπτρισμός αριστερά προς δεξιά
+	Mirror top to bottom	Κατοπτρισμός πάνω προς κάτω
+	Symmetry	Συμμετρία
+	Radial copies	Ακτινικά αντίγραφα
+	Shift+drag draws a straight line.	Το Shift+σύρσιμο σχεδιάζει ευθεία γραμμή.

@@ -7614,3 +7614,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The server asks for a key, which is not supported yet.	Server meminta kunci, yang belum didukung.
 	The server does not answer.	Server tidak menjawab.
 	{model} (runs in a cloud)	{model} (berjalan di cloud)
+	Smoothing	Penghalusan
+	Taper in (px)	Penirisan awal (px)
+	Taper out (px)	Penirisan akhir (px)
+	Pressure curve	Kurva tekanan
+	Symmetry centre X (%)	Pusat simetri X (%)
+	Symmetry centre Y (%)	Pusat simetri Y (%)
+	Mirror left to right	Cerminkan kiri ke kanan
+	Mirror top to bottom	Cerminkan atas ke bawah
+	Symmetry	Simetri
+	Radial copies	Salinan radial
+	Shift+drag draws a straight line.	Shift+seret menggambar garis lurus.

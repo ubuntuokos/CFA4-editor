@@ -7605,3 +7605,14 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The server asks for a key, which is not supported yet.	伺服器要求金鑰，目前尚不支援。
 	The server does not answer.	伺服器沒有回應。
 	{model} (runs in a cloud)	{model}（在雲端執行）
+	Smoothing	平滑
+	Taper in (px)	起筆漸細 (px)
+	Taper out (px)	收筆漸細 (px)
+	Pressure curve	壓力曲線
+	Symmetry centre X (%)	對稱中心 X (%)
+	Symmetry centre Y (%)	對稱中心 Y (%)
+	Mirror left to right	左右鏡像
+	Mirror top to bottom	上下鏡像
+	Symmetry	對稱
+	Radial copies	放射狀複本
+	Shift+drag draws a straight line.	按住 Shift 拖曳可畫直線。

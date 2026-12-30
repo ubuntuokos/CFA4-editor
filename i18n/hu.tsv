@@ -7926,3 +7926,14 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The server asks for a key, which is not supported yet.	A szerver kulcsot kér, ez még nem támogatott.
 	The server does not answer.	A szerver nem válaszol.
 	{model} (runs in a cloud)	{model} (felhőben fut)
+	Smoothing	Simítás
+	Taper in (px)	Vékonyítás az elején (px)
+	Taper out (px)	Vékonyítás a végén (px)
+	Pressure curve	Nyomásgörbe
+	Symmetry centre X (%)	Szimmetria középpontja X (%)
+	Symmetry centre Y (%)	Szimmetria középpontja Y (%)
+	Mirror left to right	Tükrözés balról jobbra
+	Mirror top to bottom	Tükrözés fentről lefelé
+	Symmetry	Szimmetria
+	Radial copies	Sugaras másolatok
+	Shift+drag draws a straight line.	Shift+húzás egyenes vonalat rajzol.

@@ -7608,3 +7608,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The server asks for a key, which is not supported yet.	Server küsib võtit, mida veel ei toetata.
 	The server does not answer.	Server ei vasta.
 	{model} (runs in a cloud)	{model} (töötab pilves)
+	Smoothing	Silumine
+	Taper in (px)	Ahenemine alguses (px)
+	Taper out (px)	Ahenemine lõpus (px)
+	Pressure curve	Survekõver
+	Symmetry centre X (%)	Sümmeetriakese X (%)
+	Symmetry centre Y (%)	Sümmeetriakese Y (%)
+	Mirror left to right	Peegelda vasakult paremale
+	Mirror top to bottom	Peegelda ülalt alla
+	Symmetry	Sümmeetria
+	Radial copies	Radiaalsed koopiad
+	Shift+drag draws a straight line.	Shift+lohistamine joonistab sirgjoone.

@@ -111,6 +111,14 @@ painting. A clone from another frame (source frame offset) has no source preview
 stroke list (enable, delete, clear) are in Effect Controls; the strokes live in the project and are
 edited with the `paint.*` commands.
 
+**Smoothing** evens out the path, **Taper in/out** grows the size from nothing at the start and
+shrinks it at the end, and **Pressure curve** is the exponent on the pen pressure (below 1 reacts to a
+light touch). **Shift+drag** draws a straight line. **Symmetry** draws mirrored (left to right, top to
+bottom) or radial copies of every stroke around the chosen centre; a clone copy shows what the drawn
+stroke shows, mirrored or turned. Where copies overlap, a brush that is not fully opaque builds up. These are stored with
+each stroke (project schema 33).
+
+
 ## Architecture
 
 ```text

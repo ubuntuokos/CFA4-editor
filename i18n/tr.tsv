@@ -7607,3 +7607,14 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The server asks for a key, which is not supported yet.	Sunucu bir anahtar istiyor; bu henüz desteklenmiyor.
 	The server does not answer.	Sunucu yanıt vermiyor.
 	{model} (runs in a cloud)	{model} (bulutta çalışıyor)
+	Smoothing	Yumuşatma
+	Taper in (px)	Başta inceltme (px)
+	Taper out (px)	Sonda inceltme (px)
+	Pressure curve	Basınç eğrisi
+	Symmetry centre X (%)	Simetri merkezi X (%)
+	Symmetry centre Y (%)	Simetri merkezi Y (%)
+	Mirror left to right	Soldan sağa yansıt
+	Mirror top to bottom	Yukarıdan aşağıya yansıt
+	Symmetry	Simetri
+	Radial copies	Dairesel kopyalar
+	Shift+drag draws a straight line.	Shift+sürükleme düz bir çizgi çizer.
