@@ -1,0 +1,47 @@
+name: CFA4 dev evidence
+
+# CFA4-DEV-AI-ORCHESTRATION-001 F7 (CI and evidence integration): the read-only evidence record of a pull request
+# (scripts/dev/evidence_report.py, TC-04) and the drift report of the requirement graph (scripts/dev/drift_report.py,
+# TC-09) in one log. Python standard library only, no build, no network service beyond the GitHub API.
+#
+# Not an automatic check (AGENTS.md R6.2): it runs on workflow_dispatch or the PR `cfa4-full-validation` label event.
+# Non-blocking: it reports, it does not gate. PENDING and BLOCKED are shown as such; SKIPPED, NOT_RUN and neutral are
+# never success. The log is the unfiltered output (R6.3).
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number for the evidence record
+        required: true
+        type: number
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+
+concurrency:
+  group: cfa4-dev-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dev-evidence:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.label.name == 'cfa4-full-validation')
+    name: PR evidence and requirement drift (read-only)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    continue-on-error: true
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.inputs.pr || github.event.pull_request.number }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: PR evidence record (TC-04)
+        run: python3 -I scripts/dev/evidence_report.py --repo "$GITHUB_REPOSITORY" --pr "$PR_NUMBER" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Requirement drift report (TC-09)
+        run: PYTHONPATH=python python3 scripts/dev/drift_report.py | tee -a "$GITHUB_STEP_SUMMARY"
