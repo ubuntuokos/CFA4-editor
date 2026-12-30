@@ -380,6 +380,10 @@ const RENDER_RATE: u32 = cfa4_midi::DEFAULT_SAMPLE_RATE;
 /// Silence after the last note, for the instrument's release.
 const RENDER_TAIL_SECONDS: usize = 2;
 
+fn is_clap(instrument: &str) -> bool {
+    Path::new(instrument).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("clap"))
+}
+
 fn render(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "score.render";
     let score = current(s, cmd)?;
@@ -395,16 +399,21 @@ fn render(s: &mut Session, p: &Value) -> Result<Value> {
     if frames > cfa4_midi::MAX_RENDER_FRAMES {
         return Err(bad(cmd, "the score is longer than ten minutes"));
     }
-    let audio = match str_p(p, "instrument").filter(|i| !i.is_empty()) {
+    let instrument = str_p(p, "instrument").filter(|i| !i.is_empty());
+    let audio = match instrument {
+        Some(clap) if is_clap(clap) => {
+            let host = cfa4_plugin_host_client::Host::locate().ok_or_else(|| bad(cmd, "the plugin host is not installed"))?;
+            let plugin = str_p(p, "plugin").filter(|i| !i.is_empty());
+            host.render(Path::new(clap), plugin, &score, RENDER_RATE, frames).map_err(|e| bad(cmd, e.to_string()))?
+        }
         Some(instrument) => {
             let bank: u16 = narrow(int(p, "bank", cmd)?.unwrap_or(0), "bank", cmd)?;
             let program: u16 = narrow(int(p, "program", cmd)?.unwrap_or(0), "program", cmd)?;
             let instrument = cfa4_midi::open_instrument(Path::new(instrument), bank, program).map_err(midi(cmd))?;
-            BankSampler::new(instrument, RENDER_RATE).map_err(midi(cmd))?.render_offline(&score, frames)
+            BankSampler::new(instrument, RENDER_RATE).map_err(midi(cmd))?.render_offline(&score, frames).map_err(midi(cmd))?
         }
-        None => BuiltinSynth::default_48k().render_offline(&score, frames),
-    }
-    .map_err(midi(cmd))?;
+        None => BuiltinSynth::default_48k().render_offline(&score, frames).map_err(midi(cmd))?,
+    };
     let bytes = cfa4_midi::write_wav(&audio).map_err(midi(cmd))?;
     cfa4_format::atomic_write(path, &bytes).map_err(|e| bad(cmd, e.to_string()))?;
     Ok(json!({"path": path.display().to_string(), "frames": frames, "sampleRate": RENDER_RATE}))
@@ -441,6 +450,6 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("score.hitPoint.align", "Align Tempo to Hit Points", "{}", hit_point_align),
         c("score.import", "Import Score", r#"{"path":str}"#, import),
         q("score.export", "Export Score", r#"{"path":str}"#, export),
-        q("score.render", "Render Score Audio", r#"{"path":str,"instrument":str?,"bank":n?,"program":n?}"#, render),
+        q("score.render", "Render Score Audio", r#"{"path":str,"instrument":str?,"plugin":str?,"bank":n?,"program":n?}"#, render),
     ]
 }

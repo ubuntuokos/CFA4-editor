@@ -238,6 +238,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("fetch-client", 3),
     ("account-client", 3),
     ("media-host-client", 3),
+    ("plugin-host-client", 3),
     ("secret-broker", 3),
     ("format", 3),
     ("engine", 4),
@@ -251,6 +252,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("studio-host", 6),
     ("fetch", 6),
     ("media-host", 6),
+    ("plugin-host", 6),
     ("system-helper", 6),
     ("secret-broker-bin", 6),
 ];
