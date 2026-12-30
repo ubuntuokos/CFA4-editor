@@ -7033,6 +7033,10 @@
 	Check error	Errore di controllo
 	The report was saved.	Il rapporto è stato salvato.
 	Bank {bank} of {banks}	Banco {bank} di {banks}
+	Show the timecode on the device display	Mostra il timecode sul display del dispositivo
+	This profile does not say how to show a timecode, so the switch has no effect.	Questo profilo non indica come mostrare un timecode, quindi l'interruttore non ha effetto.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Il modello deve iniziare con F0, finire con F7 e contenere esattamente un segnaposto TC.
+	Digits	Cifre
 	OSC remote control	Controllo remoto OSC
 	Allow other computers	Consenti altri computer
 	Allowed senders (one IP address per line)	Mittenti consentiti (un indirizzo IP per riga)
@@ -7438,3 +7442,5 @@
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Modificare le impostazioni di sistema per CFA4 (accesso alla GPU, driver VA-API, la regola udev delle superfici di controllo, il deposito cifrato opzionale dei segreti, il server PostgreSQL della coda di attività e le funzioni di IA)
 	CFA4 needs your password to apply the change you approved	CFA4 ha bisogno della tua password per applicare la modifica che hai approvato
 	CFA4 Quick Clip	CFA4 Clip rapida
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Resistenza dell’aria

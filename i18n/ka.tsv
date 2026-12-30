@@ -7036,6 +7036,10 @@ export.summary	Low	დაბალი
 	Check error	შემოწმების შეცდომა
 	The report was saved.	ანგარიში შენახულია.
 	Bank {bank} of {banks}	ბანკი {bank} / {banks}
+	Show the timecode on the device display	დროის კოდის ჩვენება მოწყობილობის ეკრანზე
+	This profile does not say how to show a timecode, so the switch has no effect.	ამ პროფილში არ არის მითითებული, როგორ უნდა ჩანდეს დროის კოდი, ამიტომ გადამრთველს ეფექტი არ აქვს.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	შაბლონი უნდა იწყებოდეს F0-ით, მთავრდებოდეს F7-ით და შეიცავდეს ზუსტად ერთ TC მარკერს.
+	Digits	ციფრები
 	OSC remote control	OSC დისტანციური მართვა
 	Allow other computers	სხვა კომპიუტერების დაშვება
 	Allowed senders (one IP address per line)	დაშვებული გამგზავნები (თითო IP მისამართი ხაზზე)
@@ -7441,3 +7445,5 @@ export.summary	Low	დაბალი
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4-ის სისტემური პარამეტრების შეცვლა (GPU-ზე წვდომა, VA-API დრაივერები, მართვის პულტების udev წესი, არასავალდებულო დაშიფრული საიდუმლოებების საცავი, ამოცანების რიგის PostgreSQL სერვერი და ხელოვნური ინტელექტის ფუნქციები)
 	CFA4 needs your password to apply the change you approved	CFA4-ს სჭირდება თქვენი პაროლი, რომ დამტკიცებული ცვლილება გამოიყენოს
 	CFA4 Quick Clip	CFA4 სწრაფი კლიპი
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	ჰაერის წინააღმდეგობა

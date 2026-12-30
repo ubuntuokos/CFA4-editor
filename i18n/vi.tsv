@@ -7033,6 +7033,10 @@ export.summary	Low	thấp
 	Check error	Lỗi kiểm tra
 	The report was saved.	Đã lưu báo cáo.
 	Bank {bank} of {banks}	Ngân hàng {bank} / {banks}
+	Show the timecode on the device display	Hiển thị mã thời gian trên màn hình thiết bị
+	This profile does not say how to show a timecode, so the switch has no effect.	Hồ sơ này không nêu cách hiển thị mã thời gian, nên công tắc không có tác dụng.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mẫu phải bắt đầu bằng F0, kết thúc bằng F7 và chứa đúng một dấu TC.
+	Digits	Chữ số
 	OSC remote control	Điều khiển từ xa OSC
 	Allow other computers	Cho phép máy tính khác
 	Allowed senders (one IP address per line)	Người gửi được phép (mỗi dòng một địa chỉ IP)
@@ -7438,3 +7442,5 @@ export.summary	Low	thấp
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Thay đổi cài đặt hệ thống cho CFA4 (quyền truy cập GPU, trình điều khiển VA-API, quy tắc udev của bảng điều khiển, kho bí mật mã hóa tùy chọn, máy chủ PostgreSQL của hàng đợi tác vụ và các tính năng AI)
 	CFA4 needs your password to apply the change you approved	CFA4 cần mật khẩu của bạn để áp dụng thay đổi mà bạn đã duyệt
 	CFA4 Quick Clip	CFA4 Clip nhanh
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Lực cản không khí

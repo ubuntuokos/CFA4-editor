@@ -7033,6 +7033,10 @@ export.summary	Low	niska
 	Check error	Błąd kontroli
 	The report was saved.	Raport został zapisany.
 	Bank {bank} of {banks}	Bank {bank} z {banks}
+	Show the timecode on the device display	Pokaż kod czasowy na wyświetlaczu urządzenia
+	This profile does not say how to show a timecode, so the switch has no effect.	Ten profil nie określa, jak pokazać kod czasowy, więc przełącznik nie ma żadnego skutku.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Szablon musi zaczynać się od F0, kończyć na F7 i zawierać dokładnie jeden znacznik TC.
+	Digits	Cyfry
 	OSC remote control	Zdalne sterowanie OSC
 	Allow other computers	Zezwalaj innym komputerom
 	Allowed senders (one IP address per line)	Dozwoleni nadawcy (jeden adres IP w wierszu)
@@ -7438,3 +7442,5 @@ export.summary	Low	niska
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Zmiana ustawień systemu dla CFA4 (dostęp do GPU, sterowniki VA-API, reguła udev pulpitów sterujących, opcjonalny szyfrowany sejf sekretów, serwer PostgreSQL kolejki zadań i funkcje AI)
 	CFA4 needs your password to apply the change you approved	CFA4 potrzebuje Twojego hasła, aby zastosować zatwierdzoną przez Ciebie zmianę
 	CFA4 Quick Clip	CFA4 Szybki klip
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Opór powietrza

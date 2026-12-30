@@ -7036,6 +7036,10 @@ export.summary	Low	žema
 	Check error	Patikros klaida
 	The report was saved.	Ataskaita įrašyta.
 	Bank {bank} of {banks}	Bankas {bank} iš {banks}
+	Show the timecode on the device display	Rodyti laiko kodą įrenginio ekrane
+	This profile does not say how to show a timecode, so the switch has no effect.	Šiame profilyje nenurodyta, kaip rodyti laiko kodą, todėl jungiklis neturi poveikio.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Šablonas turi prasidėti F0, baigtis F7 ir turėti lygiai vieną TC žymeklį.
+	Digits	Skaitmenys
 	OSC remote control	OSC nuotolinis valdymas
 	Allow other computers	Leisti kitus kompiuterius
 	Allowed senders (one IP address per line)	Leidžiami siuntėjai (vienas IP adresas eilutėje)
@@ -7441,3 +7445,5 @@ export.summary	Low	žema
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Keisti CFA4 sistemos nustatymus (prieiga prie GPU, VA-API tvarkyklės, valdymo pultų udev taisyklė, pasirenkama šifruota paslapčių saugykla, užduočių eilės PostgreSQL serveris ir dirbtinio intelekto funkcijos)
 	CFA4 needs your password to apply the change you approved	CFA4 reikia jūsų slaptažodžio, kad pritaikytų jūsų patvirtintą pakeitimą
 	CFA4 Quick Clip	CFA4 Greitasis klipas
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Oro pasipriešinimas

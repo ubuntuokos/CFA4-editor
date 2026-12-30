@@ -7042,6 +7042,10 @@
 	Check error	検証エラー
 	The report was saved.	レポートを保存しました。
 	Bank {bank} of {banks}	バンク {bank} / {banks}
+	Show the timecode on the device display	タイムコードを機器のディスプレイに表示する
+	This profile does not say how to show a timecode, so the switch has no effect.	このプロファイルにはタイムコードの表示方法が定義されていないため、スイッチは効果がありません。
+	The template must start with F0, end with F7 and contain exactly one TC marker.	テンプレートは F0 で始まり F7 で終わり、TC マーカーをちょうど 1 つ含む必要があります。
+	Digits	数字
 	OSC remote control	OSCリモート制御
 	Allow other computers	他のコンピューターを許可
 	Allowed senders (one IP address per line)	許可する送信元(1行に1つのIPアドレス)
@@ -7447,3 +7451,5 @@
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 のシステム設定を変更します（GPU へのアクセス、VA-API ドライバー、コントロールサーフェスの udev ルール、任意の暗号化シークレット保管庫、タスクキューの PostgreSQL サーバー、AI 機能）
 	CFA4 needs your password to apply the change you approved	承認された変更を適用するには、CFA4 にパスワードが必要です
 	CFA4 Quick Clip	CFA4 クイッククリップ
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	空気抵抗

@@ -7035,6 +7035,10 @@ export.summary	Low	matala
 	Check error	Tarkistusvirhe
 	The report was saved.	Raportti tallennettiin.
 	Bank {bank} of {banks}	Pankki {bank} / {banks}
+	Show the timecode on the device display	Näytä aikakoodi laitteen näytöllä
+	This profile does not say how to show a timecode, so the switch has no effect.	Tämä profiili ei kerro, miten aikakoodi näytetään, joten kytkimellä ei ole vaikutusta.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mallin on alettava F0:lla, päätyttävä F7:ään ja sisällettävä täsmälleen yksi TC-merkki.
+	Digits	Numerot
 	OSC remote control	OSC-kauko-ohjaus
 	Allow other computers	Salli muut tietokoneet
 	Allowed senders (one IP address per line)	Sallitut lähettäjät (yksi IP-osoite riviä kohti)
@@ -7440,3 +7444,5 @@ export.summary	Low	matala
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Muuta CFA4:n järjestelmäasetuksia (GPU-käyttöoikeus, VA-API-ajurit, ohjauspulttien udev-sääntö, valinnainen salattu salaisuuksien holvi, tehtäväjonon PostgreSQL-palvelin ja tekoälytoiminnot)
 	CFA4 needs your password to apply the change you approved	CFA4 tarvitsee salasanasi hyväksymäsi muutoksen tekemiseen
 	CFA4 Quick Clip	CFA4 Pikaleike
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Ilmanvastus

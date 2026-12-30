@@ -7016,6 +7016,10 @@
 	Check error	Помилка перевірки
 	The report was saved.	Звіт збережено.
 	Bank {bank} of {banks}	Банк {bank} з {banks}
+	Show the timecode on the device display	Показувати тайм-код на дисплеї пристрою
+	This profile does not say how to show a timecode, so the switch has no effect.	У цьому профілі не вказано, як показувати тайм-код, тому перемикач не діє.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Шаблон має починатися з F0, закінчуватися F7 і містити рівно один маркер TC.
+	Digits	Цифри
 	OSC remote control	Дистанційне керування OSC
 	Allow other computers	Дозволити інші комп’ютери
 	Allowed senders (one IP address per line)	Дозволені відправники (одна IP-адреса на рядок)
@@ -7421,3 +7425,5 @@
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Зміна системних налаштувань для CFA4 (доступ до GPU, драйвери VA-API, правило udev для пультів керування, необов’язкове зашифроване сховище секретів, сервер PostgreSQL черги завдань і функції ШІ)
 	CFA4 needs your password to apply the change you approved	CFA4 потрібен ваш пароль, щоб застосувати схвалену вами зміну
 	CFA4 Quick Clip	CFA4 Швидкий кліп
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Опір повітря

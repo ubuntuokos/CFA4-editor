@@ -600,8 +600,9 @@ fn dur_p(s: &Session, p: &Value, key: &str) -> Option<Tick> {
     p.get(key).and_then(Value::as_i64).map(Tick)
 }
 
-fn edit_meta(s: &mut Session, clip: ClipId, label: &str, f: impl FnOnce(&mut GraphicMeta, &TrackItem) -> Result<()>) -> Result<GraphicMeta> {
-    s.edit_sequence(label, |q, _, _| {
+fn edit_meta(s: &mut Session, p: &Value, clip: ClipId, label: &str, f: impl FnOnce(&mut GraphicMeta, &TrackItem) -> Result<()>) -> Result<GraphicMeta> {
+    let merge = s.merge_from(p, || format!("graphicMeta:{}", clip.0));
+    s.edit_sequence_as(label, merge.as_deref(), |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
         let mut m = it.graphic.as_deref().cloned().unwrap_or_default();
         f(&mut m, it)?;
@@ -618,7 +619,7 @@ fn set_roll(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let (pre, ei, eo, post) = (dur_p(s, p, "preroll"), dur_p(s, p, "easeIn"), dur_p(s, p, "easeOut"), dur_p(s, p, "postroll"));
     let (so, eoff) = (bool_p(p, "startOffScreen"), bool_p(p, "endOffScreen"));
-    let m = edit_meta(s, clip, "Roll/Crawl Options", |m, _| {
+    let m = edit_meta(s, p, clip, "Roll/Crawl Options", |m, _| {
         if let Some(x) = mode {
             m.roll.mode = x;
         }
@@ -644,7 +645,7 @@ fn set_responsive_time(s: &mut Session, p: &Value) -> Result<Value> {
     if intro.is_none() && outro.is_none() {
         return Err(bad("graphics.setResponsiveTime", "need `introFrames` / `outroFrames` (or seconds / ticks)"));
     }
-    let m = edit_meta(s, clip, "Responsive Design - Time", |m, it| {
+    let m = edit_meta(s, p, clip, "Responsive Design - Time", |m, it| {
         if !m.has_responsive_time() {
             m.design_in = it.source_in;
             m.design_duration = Tick((it.duration.0 as f64 * it.speed.abs()).round() as i64);
@@ -1220,7 +1221,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setRoll",
             "Roll/Crawl Options",
             &[],
-            r#"{"clip":id?,"mode":"off|roll|crawlLeft|crawlRight"?,"startOffScreen":bool?,"endOffScreen":bool?,"prerollFrames":n?,"easeInFrames":n?,"easeOutFrames":n?,"postrollFrames":n? (or …Seconds, or ticks as preroll/easeIn/easeOut/postroll)}"#,
+            r#"{"clip":id?,"mode":"off|roll|crawlLeft|crawlRight"?,"startOffScreen":bool?,"endOffScreen":bool?,"prerollFrames":n?,"easeInFrames":n?,"easeOutFrames":n?,"postrollFrames":n? (or …Seconds, or ticks as preroll/easeIn/easeOut/postroll),"merge":bool|key?,"begin":bool?}"#,
             has_graphic,
             set_roll,
         ),
@@ -1228,7 +1229,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setResponsiveTime",
             "Responsive Design - Time",
             &[],
-            r#"{"clip":id?,"introFrames":n?,"outroFrames":n? (or introSeconds / outroSeconds, or ticks as intro / outro)}"#,
+            r#"{"clip":id?,"introFrames":n?,"outroFrames":n? (or introSeconds / outroSeconds, or ticks as intro / outro),"merge":bool|key?,"begin":bool?}"#,
             has_graphic,
             set_responsive_time,
         ),

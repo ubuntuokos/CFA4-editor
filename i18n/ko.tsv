@@ -7027,6 +7027,10 @@
 	Check error	검사 오류
 	The report was saved.	보고서를 저장했습니다.
 	Bank {bank} of {banks}	뱅크 {bank} / {banks}
+	Show the timecode on the device display	장치 디스플레이에 타임코드 표시
+	This profile does not say how to show a timecode, so the switch has no effect.	이 프로필에는 타임코드를 표시하는 방법이 없으므로 스위치는 아무 효과가 없습니다.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	템플릿은 F0으로 시작하고 F7로 끝나며 TC 표시자를 정확히 하나 포함해야 합니다.
+	Digits	숫자
 	OSC remote control	OSC 원격 제어
 	Allow other computers	다른 컴퓨터 허용
 	Allowed senders (one IP address per line)	허용된 발신자(한 줄에 IP 주소 하나)
@@ -7432,3 +7436,5 @@
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4의 시스템 설정을 변경합니다(GPU 접근, VA-API 드라이버, 컨트롤 서피스의 udev 규칙, 선택적 암호화 비밀 보관소, 작업 대기열의 PostgreSQL 서버, AI 기능)
 	CFA4 needs your password to apply the change you approved	승인한 변경을 적용하려면 CFA4에 암호가 필요합니다
 	CFA4 Quick Clip	CFA4 빠른 클립
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	공기 저항

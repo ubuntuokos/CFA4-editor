@@ -4,7 +4,7 @@
 //! SF2 (SoundFont 2.04, public specification) and SFZ sample playback, offline.
 //!
 //! Played: key and velocity ranges, root key, tuning, attenuation, pan, sample loops, volume
-//! envelope attack and release. Not played: filters, LFOs, modulators, other envelope stages.
+//! envelope attack and release, and the channel automation of `automation`. Not played: filters, LFOs, modulators, other envelope stages.
 //! Every file is local; nothing is downloaded (R4.7).
 
 use std::collections::HashMap;
@@ -12,6 +12,7 @@ use std::io::Read;
 use std::path::{Component, Path};
 use std::sync::Arc;
 
+use crate::automation::Automation;
 use crate::error::MidiError;
 use crate::limits::{MAX_BANK_BYTES, SUPPORTED_SAMPLE_RATES};
 use crate::sampler::{PlanarAudio, SamplerEngine};
@@ -526,9 +527,10 @@ impl SamplerEngine for BankSampler {
         let mut right = vec![0.0f32; frames];
         let sr = i64::from(self.sample_rate);
         let mut work = 0u64;
+        let automation = Automation::new(score, self.sample_rate);
         for note in score.tracks.iter().flat_map(|t| &t.notes) {
             let start = usize::try_from(note.start.to_units_floor(sr)).unwrap_or(0);
-            let held = usize::try_from(note.end().to_units_floor(sr)).unwrap_or(0).saturating_sub(start);
+            let held = automation.release(note, self.sample_rate).saturating_sub(start);
             if start >= frames || held == 0 {
                 continue;
             }
@@ -550,6 +552,7 @@ impl SamplerEngine for BankSampler {
                 let gain = zone.gain * (f32::from(note.velocity) / 127.0).powi(2) * 0.5;
                 let (gain_left, gain_right) = (gain * (1.0 - zone.pan).min(1.0), gain * (1.0 + zone.pan).min(1.0));
                 let mut position = 0.0f64;
+                let mut channel = automation.voice(note.channel, start);
                 // the level the note reached, where the release starts
                 let peak = (held as f32 / attack as f32).min(1.0);
                 for i in 0..length {
@@ -564,10 +567,11 @@ impl SamplerEngine for BankSampler {
                     let envelope = if i < held { (i as f32 / attack as f32).min(1.0) } else { peak * (1.0 - (i - held) as f32 / release as f32).max(0.0) };
                     let value = (a + (b - a) * (position - at as f64) as f32) * envelope;
                     if let (Some(l), Some(r)) = (left.get_mut(start + i), right.get_mut(start + i)) {
-                        *l += value * gain_left;
-                        *r += value * gain_right;
+                        let (left_level, right_level, ratio) = channel.at(start + i);
+                        *l += value * gain_left * left_level;
+                        *r += value * gain_right * right_level;
+                        position += step * ratio;
                     }
-                    position += step;
                 }
             }
         }

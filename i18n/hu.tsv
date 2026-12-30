@@ -7283,6 +7283,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Check error	Ellenőrzési hiba
 	The report was saved.	A jelentés elmentve.
 	Bank {bank} of {banks}	{bank}. bank, összesen {banks}
+	Show the timecode on the device display	Az időkód megjelenítése az eszköz kijelzőjén
+	This profile does not say how to show a timecode, so the switch has no effect.	Ez a profil nem írja le, hogyan kell időkódot megjeleníteni, ezért a kapcsolónak nincs hatása.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	A sablonnak F0-val kell kezdődnie, F7-tel kell végződnie, és pontosan egy TC-jelölőt kell tartalmaznia.
+	Digits	Számjegyek
 	OSC remote control	OSC távvezérlés
 	Allow other computers	Más számítógépek engedélyezése
 	Allowed senders (one IP address per line)	Engedélyezett feladók (soronként egy IP-cím)
@@ -7740,3 +7744,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Move up	Feljebb
 	Move down	Lejjebb
 	Show in text	Megjelenítés a szövegben
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Légellenállás

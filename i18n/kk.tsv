@@ -7035,6 +7035,10 @@ export.summary	Low	төмен
 	Check error	Тексеру қатесі
 	The report was saved.	Есеп сақталды.
 	Bank {bank} of {banks}	Банк {bank} / {banks}
+	Show the timecode on the device display	Уақыт кодын құрылғы дисплейінде көрсету
+	This profile does not say how to show a timecode, so the switch has no effect.	Бұл профильде уақыт кодын қалай көрсету керектігі көрсетілмеген, сондықтан ауыстырғыштың әсері жоқ.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Үлгі F0-ден басталып, F7-мен аяқталуы және дәл бір TC белгісін қамтуы керек.
+	Digits	Цифрлар
 	OSC remote control	OSC қашықтан басқару
 	Allow other computers	Басқа компьютерлерге рұқсат беру
 	Allowed senders (one IP address per line)	Рұқсат етілген жіберушілер (әр жолға бір IP мекенжайы)
@@ -7440,3 +7444,5 @@ export.summary	Low	төмен
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 үшін жүйе параметрлерін өзгерту (GPU-ға қолжетімділік, VA-API драйверлері, басқару пульттерінің udev ережесі, міндетті емес шифрланған құпиялар қоймасы, тапсырмалар кезегінің PostgreSQL серверi және жасанды интеллект функциялары)
 	CFA4 needs your password to apply the change you approved	CFA4 сіз бекіткен өзгерісті қолдану үшін құпиясөзіңізді қажет етеді
 	CFA4 Quick Clip	CFA4 Жылдам клип
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Ауа кедергісі

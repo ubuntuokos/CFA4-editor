@@ -7036,6 +7036,10 @@ export.summary	Low	nizka
 	Check error	Napaka preverjanja
 	The report was saved.	Poročilo je shranjeno.
 	Bank {bank} of {banks}	Banka {bank} od {banks}
+	Show the timecode on the device display	Prikaži časovno kodo na zaslonu naprave
+	This profile does not say how to show a timecode, so the switch has no effect.	Ta profil ne določa, kako prikazati časovno kodo, zato stikalo nima učinka.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Predloga se mora začeti z F0, končati s F7 in vsebovati natanko eno oznako TC.
+	Digits	Števke
 	OSC remote control	Daljinsko upravljanje OSC
 	Allow other computers	Dovoli druge računalnike
 	Allowed senders (one IP address per line)	Dovoljeni pošiljatelji (en naslov IP na vrstico)
@@ -7441,3 +7445,5 @@ export.summary	Low	nizka
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Sprememba sistemskih nastavitev za CFA4 (dostop do GPE, gonilniki VA-API, pravilo udev za nadzorne površine, izbirna šifrirana shramba skrivnosti, strežnik PostgreSQL čakalne vrste opravil in funkcije umetne inteligence)
 	CFA4 needs your password to apply the change you approved	CFA4 potrebuje vaše geslo, da uporabi spremembo, ki ste jo odobrili
 	CFA4 Quick Clip	CFA4 Hitri posnetek
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Zračni upor

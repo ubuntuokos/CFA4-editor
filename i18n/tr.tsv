@@ -7034,6 +7034,10 @@ export.summary	Low	düşük
 	Check error	Denetim hatası
 	The report was saved.	Rapor kaydedildi.
 	Bank {bank} of {banks}	Banka {bank} / {banks}
+	Show the timecode on the device display	Zaman kodunu cihazın ekranında göster
+	This profile does not say how to show a timecode, so the switch has no effect.	Bu profil zaman kodunun nasıl gösterileceğini belirtmiyor, bu nedenle anahtarın bir etkisi yok.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Şablon F0 ile başlamalı, F7 ile bitmeli ve tam olarak bir TC işareti içermelidir.
+	Digits	Rakamlar
 	OSC remote control	OSC uzaktan kumanda
 	Allow other computers	Diğer bilgisayarlara izin ver
 	Allowed senders (one IP address per line)	İzin verilen göndericiler (satır başına bir IP adresi)
@@ -7439,3 +7443,5 @@ export.summary	Low	düşük
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 için sistem ayarlarını değiştir (GPU erişimi, VA-API sürücüleri, kontrol yüzeyi panellerinin udev kuralı, isteğe bağlı şifreli gizli bilgi kasası, görev kuyruğunun PostgreSQL sunucusu ve yapay zekâ özellikleri)
 	CFA4 needs your password to apply the change you approved	CFA4, onayladığınız değişikliği uygulamak için parolanıza ihtiyaç duyuyor
 	CFA4 Quick Clip	CFA4 Hızlı klip
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Hava direnci
