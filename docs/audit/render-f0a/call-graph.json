@@ -862,6 +862,11 @@
   },
   {
    "crate": "cfa4-export",
+   "fn": "note_hw_encode_declined_by",
+   "module": "lib.rs"
+  },
+  {
+   "crate": "cfa4-export",
    "fn": "note_hw_encode_frame",
    "module": "lib.rs"
   },
@@ -1549,6 +1554,13 @@
    "kind": "enum",
    "module": "smk.rs",
    "name": "AudioKind"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "lib.rs",
+   "name": "ColorAssumed"
   },
   {
    "class": "colour",
@@ -3397,6 +3409,13 @@
    "kind": "struct",
    "module": "commands.rs",
    "name": "CommandSpec"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "commands.rs",
+   "name": "NamedKeys"
   },
   {
    "class": "other",
@@ -11690,6 +11709,41 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/doc_path.rs",
+   "item": "MediaInfo",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/doc_path.rs",
+   "item": "MediaKind",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/doc_path.rs",
+   "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/doc_path.rs",
+   "item": "Label",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/doc_path.rs",
+   "item": "MediaClip",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/doc_path.rs",
+   "item": "MediaRef",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/doc_path.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/essential_sound.rs",
    "item": "LoudnessMeter",
    "to": "cfa4-audio-dsp"
@@ -11897,6 +11951,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "hls_rung_kbps",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "image_sequence_path",
    "to": "cfa4-export"
   },
   {
@@ -13222,6 +13281,11 @@
   {
    "from": "cfa4-engine/media_test_util.rs",
    "item": "Format",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/media_test_util.rs",
+   "item": "MxfVideoCodec",
    "to": "cfa4-export"
   },
   {
@@ -16541,6 +16605,21 @@
   },
   {
    "from": "cfa4-gpu/export_renderer.rs",
+   "item": "Transition",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
+   "item": "TransitionId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
    "item": "Image",
    "to": "cfa4-render"
   },
@@ -16876,6 +16955,11 @@
   },
   {
    "from": "cfa4-media/lib.rs",
+   "item": "ColorAssumed",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/lib.rs",
    "item": "ColorInfo",
    "to": "cfa4-color"
   },
@@ -16888,6 +16972,11 @@
    "from": "cfa4-media/lib.rs",
    "item": "AudioBuffer",
    "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-media/lib.rs",
+   "item": "cuts",
+   "to": "cfa4-testkit"
   },
   {
    "from": "cfa4-media/lib.rs",

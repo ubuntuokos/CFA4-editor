@@ -275,13 +275,16 @@ graph LR
 | `cfa4-engine/dialog_defaults.rs` | `cfa4-media` | `Generator` |
 | `cfa4-engine/dialog_defaults.rs` | `cfa4-project` | `AudioChannelMap`, `EffectInstance`, `FieldProcessing`, `FindOp`, `MediaRef`, `TimeInterpolation`, `find`, `graphic` |
 | `cfa4-engine/dialog_defaults.rs` | `cfa4-time` | `TimeDisplay`, `format_time`, `format_timecode_frames` |
+| `cfa4-engine/doc_path.rs` | `cfa4-media` | `MediaInfo`, `MediaKind` |
+| `cfa4-engine/doc_path.rs` | `cfa4-project` | `ItemKind`, `Label`, `MediaClip`, `MediaRef` |
+| `cfa4-engine/doc_path.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-audio-dsp` | `LoudnessMeter`, `ducking`, `normalize_gain_db` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-project` | `ClipId`, `essential` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-render` | `SourceProvider`, `audio` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/export_queue_store.rs` | `cfa4-export` | `ExportSettings` |
 | `cfa4-engine/export_queue_store.rs` | `cfa4-project` | `ItemId` |
-| `cfa4-engine/export_tools.rs` | `cfa4-export` | `BitrateMode`, `DCP_CONTENT_KINDS`, `DcpAspect`, `DcpClosedText`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `Encryption`, `Exporter`, `HardwareQualityTuning`, `HlsAudioRendition`, `HlsRung`, `IMF_CONTENT_KINDS`, `IMF_TIMED_TEXT_KINDS`, `IabFallback`, `Mpeg2Container`, `OutputSink`, `Progress`, `Report`, `available`, `builtin_presets`, `dcp_content_kind`, `dcp_isdcf_date`, `dcp_isdcf_name`, `dcp_language`, `dcp_subtitle_language`, `default_hls_ladder`, `export`, `export_range`, `frame_span`, `hardware_caps`, `hls_rung_kbps`, `imf_content_kind`, `presets`, `probe_iab_source`, `stepped`, `unavailable_reason`, `validate_range` |
+| `cfa4-engine/export_tools.rs` | `cfa4-export` | `BitrateMode`, `DCP_CONTENT_KINDS`, `DcpAspect`, `DcpClosedText`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `Encryption`, `Exporter`, `HardwareQualityTuning`, `HlsAudioRendition`, `HlsRung`, `IMF_CONTENT_KINDS`, `IMF_TIMED_TEXT_KINDS`, `IabFallback`, `Mpeg2Container`, `OutputSink`, `Progress`, `Report`, `available`, `builtin_presets`, `dcp_content_kind`, `dcp_isdcf_date`, `dcp_isdcf_name`, `dcp_language`, `dcp_subtitle_language`, `default_hls_ladder`, `export`, `export_range`, `frame_span`, `hardware_caps`, `hls_rung_kbps`, `image_sequence_path`, `imf_content_kind`, `presets`, `probe_iab_source`, `stepped`, `unavailable_reason`, `validate_range` |
 | `cfa4-engine/export_tools.rs` | `cfa4-project` | `ItemId`, `Sequence`, `legacy` |
 | `cfa4-engine/export_tools.rs` | `cfa4-qc` | `QcProfile` |
 | `cfa4-engine/export_tools.rs` | `cfa4-time` | `FrameRate` |
@@ -378,7 +381,7 @@ graph LR
 | `cfa4-engine/media_pool.rs` | `cfa4-time` | `FrameRate`, `Tick`, `TimeRange` |
 | `cfa4-engine/media_route.rs` | `cfa4-media` | `set_fallback_order` |
 | `cfa4-engine/media_route.rs` | `cfa4-route` | `Backend`, `Reason`, `report` |
-| `cfa4-engine/media_test_util.rs` | `cfa4-export` | `ExportSettings`, `Format`, `export` |
+| `cfa4-engine/media_test_util.rs` | `cfa4-export` | `ExportSettings`, `Format`, `MxfVideoCodec`, `export` |
 | `cfa4-engine/media_test_util.rs` | `cfa4-media` | `DemoScene`, `SharedSource`, `generators` |
 | `cfa4-engine/media_test_util.rs` | `cfa4-project` | `ItemId`, `resolve_auto_points` |
 | `cfa4-engine/media_test_util.rs` | `cfa4-time` | `FrameRate` |
@@ -712,7 +715,7 @@ graph LR
 | `cfa4-gpu/export_renderer.rs` | `cfa4-export` | `FrameRenderer` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-media` | `Generator`, `generators` |
-| `cfa4-gpu/export_renderer.rs` | `cfa4-project` | `ItemId`, `ItemKind`, `ParamValue` |
+| `cfa4-gpu/export_renderer.rs` | `cfa4-project` | `ItemId`, `ItemKind`, `ParamValue`, `Transition`, `TransitionId`, `find_effect` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-render` | `Image`, `SourceMap`, `plan`, `render_sequence` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-gpu/fx.rs` | `cfa4-render` | `gpufx`, `plan` |
@@ -751,8 +754,9 @@ graph LR
 | `cfa4-media/generators.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-media/generators.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-media/generators.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-media/lib.rs` | `cfa4-color` | `ColorInfo`, `HdrMetadata` |
+| `cfa4-media/lib.rs` | `cfa4-color` | `ColorAssumed`, `ColorInfo`, `HdrMetadata` |
 | `cfa4-media/lib.rs` | `cfa4-frame` | `AudioBuffer` |
+| `cfa4-media/lib.rs` | `cfa4-testkit` | `cuts` |
 | `cfa4-media/lib.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-media/oma.rs` | `cfa4-time` | `Tick` |
 | `cfa4-media/reader.rs` | `cfa4-time` | `Tick` |
@@ -1051,6 +1055,7 @@ graph LR
 | `cfa4-export` | `lib.rs` | `gpu_render_stats` |
 | `cfa4-export` | `lib.rs` | `hw_encode_stats` |
 | `cfa4-export` | `lib.rs` | `note_hw_encode_declined` |
+| `cfa4-export` | `lib.rs` | `note_hw_encode_declined_by` |
 | `cfa4-export` | `lib.rs` | `note_hw_encode_frame` |
 | `cfa4-export` | `lib.rs` | `note_hw_encode_session` |
 | `cfa4-export` | `lib.rs` | `register_audio_encoder` |
@@ -1101,7 +1106,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 950 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (41)
 
@@ -1278,10 +1283,11 @@ A többi 949 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (33)
+### Szín (34)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
+| `cfa4-color` | `lib.rs` | struct | `ColorAssumed` |
 | `cfa4-color` | `lib.rs` | struct | `ColorInfo` |
 | `cfa4-color` | `lib.rs` | struct | `HdrMetadata` |
 | `cfa4-color` | `lib.rs` | enum | `Matrix` |
