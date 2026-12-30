@@ -67,8 +67,8 @@ pub use history::{HistoryCursor, HistoryEntry, HistoryPage, MAX_HISTORY, TaskHis
 pub use index::{IndexJob, IndexStage};
 pub use journal::{Note, TaskJournal};
 pub use lifecycle::{
-    AiApproval, AiJobObservation, AiJobsName, AiRunStage, JobDisplayState, LicenseSubject, MAX_ATTEMPTS, NEEDS_ACCEPTANCE, ResourceSituation, ai_jobs_name,
-    display_ai_job, display_non_ai, is_sdk_capability_id, is_transitional_capability_alias, outer_layer_may_retry,
+    AiApproval, AiJobObservation, AiJobsName, AiRunStage, JobDisplayState, LicenseSubject, NEEDS_ACCEPTANCE, ResourceSituation, ai_jobs_name, display_ai_job,
+    display_non_ai, is_sdk_capability_id, is_transitional_capability_alias, outer_layer_may_retry,
 };
 pub use manager::{Class, Denied, GpuRequest, Grant, Manager, Request, ReservationId, Resource, WaitReason};
 pub use monitor::{Event, Level, Monitor, MonitorConfig, NominalChange, Signal};
