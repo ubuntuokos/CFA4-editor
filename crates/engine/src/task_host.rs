@@ -73,6 +73,8 @@ pub struct TaskHost {
     errors: std::collections::HashMap<String, String>,
     /// The ended tasks of earlier sessions (`tasks.history`), injected by the application.
     history: Option<Arc<dyn TaskHistory>>,
+    /// The durable WorkPlan runs (`workflow.*`), injected by the application.
+    workflows: Option<Arc<dyn crate::workflow::WorkflowReader>>,
     /// Where changes are written behind, and what it was last told per task (version, state).
     journal: Option<Box<dyn TaskJournal>>,
     journaled: std::collections::HashMap<String, (u64, State)>,
@@ -156,6 +158,7 @@ impl TaskHost {
             labels: std::collections::HashMap::new(),
             errors: std::collections::HashMap::new(),
             history: None,
+            workflows: None,
             journal: None,
             journaled: std::collections::HashMap::new(),
         }
@@ -176,6 +179,15 @@ impl TaskHost {
 
     pub fn history(&self) -> Option<&dyn TaskHistory> {
         self.history.as_deref()
+    }
+
+    /// Where `workflow.list` and `workflow.get` read from.
+    pub fn set_workflows(&mut self, workflows: Arc<dyn crate::workflow::WorkflowReader>) {
+        self.workflows = Some(workflows);
+    }
+
+    pub fn workflows(&self) -> Option<&dyn crate::workflow::WorkflowReader> {
+        self.workflows.as_deref()
     }
 
     /// Hand the journal the tasks that changed since it was last told.

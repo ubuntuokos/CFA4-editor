@@ -7657,3 +7657,12 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Stop color	色標顏色
 	Add stop	新增色標
 	Remove stop	移除色標
+	Workflows	工作流程清單
+	Workflow	工作流程
+	Current step	目前步驟
+	Attempt	嘗試
+	Depends on	相依於
+	Resources	資源
+	Checkpoint	檢查點
+	No workflows in this project.	此專案中沒有工作流程。
+	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。

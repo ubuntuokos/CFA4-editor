@@ -7660,3 +7660,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Stop color	Stoppets farve
 	Add stop	Tilføj stop
 	Remove stop	Fjern stop
+	Workflows	Arbejdsgange
+	Workflow	Arbejdsgang
+	Current step	Aktuelt trin
+	Attempt	Forsøg
+	Depends on	Afhænger af
+	Resources	Ressourcer
+	Checkpoint	Kontrolpunkt
+	No workflows in this project.	Ingen arbejdsgange i dette projekt.
+	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.

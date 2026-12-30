@@ -7658,3 +7658,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Stop color	Barva zarážky
 	Add stop	Přidat zarážku
 	Remove stop	Odebrat zarážku
+	Workflows	Pracovní postupy
+	Workflow	Pracovní postup
+	Current step	Aktuální krok
+	Attempt	Pokus
+	Depends on	Závisí na
+	Resources	Prostředky
+	Checkpoint	Kontrolní bod
+	No workflows in this project.	V tomto projektu nejsou žádné pracovní postupy.
+	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.

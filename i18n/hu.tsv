@@ -7988,3 +7988,12 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Stop color	Megálló színe
 	Add stop	Megálló hozzáadása
 	Remove stop	Megálló törlése
+	Workflows	Munkafolyamatok
+	Workflow	Munkafolyamat
+	Current step	Aktuális lépés
+	Attempt	Kísérlet
+	Depends on	Ettől függ
+	Resources	Erőforrások
+	Checkpoint	Ellenőrzőpont
+	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
+	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.

@@ -7641,3 +7641,12 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Stop color	Колір точки
 	Add stop	Додати точку
 	Remove stop	Видалити точку
+	Workflows	Робочі процеси
+	Workflow	Робочий процес
+	Current step	Поточний крок
+	Attempt	Спроба
+	Depends on	Залежить від
+	Resources	Ресурси
+	Checkpoint	Контрольна точка
+	No workflows in this project.	У цьому проєкті немає робочих процесів.
+	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.

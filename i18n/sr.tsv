@@ -7658,3 +7658,12 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Stop color	Боја тачке
 	Add stop	Додај тачку
 	Remove stop	Уклони тачку
+	Workflows	Токови рада
+	Workflow	Ток рада
+	Current step	Тренутни корак
+	Attempt	Покушај
+	Depends on	Зависи од
+	Resources	Ресурси
+	Checkpoint	Контролна тачка
+	No workflows in this project.	У овом пројекту нема токова рада.
+	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.

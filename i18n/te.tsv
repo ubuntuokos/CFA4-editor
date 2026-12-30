@@ -7603,3 +7603,12 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Stop color	స్టాప్ రంగు
 	Add stop	స్టాప్‌ను జోడించు
 	Remove stop	స్టాప్‌ను తీసివేయి
+	Workflows	పని విధానాలు
+	Workflow	పని విధానం
+	Current step	ప్రస్తుత దశ
+	Attempt	ప్రయత్నం
+	Depends on	దీనిపై ఆధారపడింది
+	Resources	వనరులు
+	Checkpoint	తనిఖీ కేంద్రం
+	No workflows in this project.	ఈ ప్రాజెక్ట్‌లో పని విధానాలు లేవు.
+	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.

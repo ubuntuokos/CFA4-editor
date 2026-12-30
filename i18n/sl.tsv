@@ -7661,3 +7661,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Stop color	Barva točke
 	Add stop	Dodaj točko
 	Remove stop	Odstrani točko
+	Workflows	Delovni tokovi
+	Workflow	Delovni tok
+	Current step	Trenutni korak
+	Attempt	Poskus
+	Depends on	Odvisen od
+	Resources	Viri
+	Checkpoint	Kontrolna točka
+	No workflows in this project.	V tem projektu ni delovnih tokov.
+	Read only: running workflows cannot be changed from here yet.	Samo za branje: delujočih delovnih tokov od tu še ni mogoče spreminjati.

@@ -7661,3 +7661,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Stop color	Taško spalva
 	Add stop	Pridėti tašką
 	Remove stop	Pašalinti tašką
+	Workflows	Darbų eigos
+	Workflow	Darbų eiga
+	Current step	Dabartinis žingsnis
+	Attempt	Bandymas
+	Depends on	Priklauso nuo
+	Resources	Ištekliai
+	Checkpoint	Kontrolinis taškas
+	No workflows in this project.	Šiame projekte nėra darbų eigų.
+	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.

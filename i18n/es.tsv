@@ -7685,3 +7685,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Stop color	Color de la parada
 	Add stop	Añadir parada
 	Remove stop	Quitar parada
+	Workflows	Flujos de trabajo
+	Workflow	Flujo de trabajo
+	Current step	Paso actual
+	Attempt	Intento
+	Depends on	Depende de
+	Resources	Recursos
+	Checkpoint	Punto de control
+	No workflows in this project.	No hay flujos de trabajo en este proyecto.
+	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.

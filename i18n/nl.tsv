@@ -7658,3 +7658,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Stop color	Kleur van de stop
 	Add stop	Stop toevoegen
 	Remove stop	Stop verwijderen
+	Workflows	Werkstromen
+	Workflow	Werkstroom
+	Current step	Huidige stap
+	Attempt	Poging
+	Depends on	Hangt af van
+	Resources	Bronnen
+	Checkpoint	Controlepunt
+	No workflows in this project.	Geen werkstromen in dit project.
+	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.

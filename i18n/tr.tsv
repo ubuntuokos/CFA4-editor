@@ -7659,3 +7659,12 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Stop color	Durak rengi
 	Add stop	Durak ekle
 	Remove stop	Durağı kaldır
+	Workflows	İş akışları
+	Workflow	İş akışı
+	Current step	Geçerli adım
+	Attempt	Deneme
+	Depends on	Bağlı olduğu
+	Resources	Kaynaklar
+	Checkpoint	Denetim noktası
+	No workflows in this project.	Bu projede iş akışı yok.
+	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
