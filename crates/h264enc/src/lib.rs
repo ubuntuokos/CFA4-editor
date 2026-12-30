@@ -261,6 +261,7 @@ struct Input {
 }
 
 struct Pool {
+    /// Built for every thread count, also 1: rayon calls outside `install` run on the global pool (all cores).
     #[cfg(feature = "threads")]
     pool: Option<rayon::ThreadPool>,
 }
@@ -304,6 +305,7 @@ pub struct Encoder {
     frame_pool: Vec<Frame>,
     hpel_pool: Vec<[picture::Plane; 3]>,
     sei_sent: bool,
+    mbs_pool: Vec<Vec<MbInfo>>,
     slices: usize,
     pool: Pool,
     recon: Option<Vec<ReconFrame>>,
@@ -515,7 +517,14 @@ impl Encoder {
         let threads = if cfg.threads == 0 { std::thread::available_parallelism().map_or(1, |n| n.get()) } else { cfg.threads };
         let slices = if cfg.slices > 0 { cfg.slices.min(mbh) } else { threads.min(mbh.div_ceil(4)).max(1) };
         #[cfg(feature = "threads")]
-        let pool = Pool { pool: if threads > 1 { rayon::ThreadPoolBuilder::new().num_threads(threads).build().ok() } else { None } };
+        let pool = Pool {
+            pool: Some(
+                rayon::ThreadPoolBuilder::new()
+                    .num_threads(threads)
+                    .build()
+                    .map_err(|e| Error::InvalidConfig(format!("cannot build the {threads}-thread pool: {e}")))?,
+            ),
+        };
         #[cfg(not(feature = "threads"))]
         let pool = Pool {};
         let record_pass1 = cfg.pass == Pass::First;
@@ -546,6 +555,7 @@ impl Encoder {
             held: Vec::new(),
             frame_pool: Vec::new(),
             hpel_pool: Vec::new(),
+            mbs_pool: Vec::new(),
             sei_sent: false,
             slices,
             pool,
@@ -814,7 +824,7 @@ impl Encoder {
                 beta_offset_div2: 0,
             };
             let rec = self.new_frame();
-            let mbs = vec![MbInfo::default(); self.params.mbw * self.params.mbh];
+            let mbs = self.new_mbs();
             jobs.push(Job { input, st, idr, qpf, qp, cplx, aq, hdr, nal_ref_idc, l0, l1, poc, rec: Some(rec), mbs, results: Vec::new() });
         }
 
@@ -983,6 +993,7 @@ impl Encoder {
                 self.next_frame_num = (self.next_frame_num + 1) % (1 << LOG2_MAX_FRAME_NUM);
             } else {
                 self.recycle(rec);
+                self.recycle_mbs(mbs);
             }
             if idr {
                 self.idr_count += 1;
@@ -1011,6 +1022,24 @@ impl Encoder {
         if self.hpel_pool.len() < 4 {
             self.hpel_pool.push(r.hpel);
         }
+        self.recycle_mbs(r.mbs);
+    }
+
+    fn new_mbs(&mut self) -> Vec<MbInfo> {
+        let n = self.params.mbw * self.params.mbh;
+        match self.mbs_pool.pop() {
+            Some(mut m) => {
+                m.fill(MbInfo::default());
+                m
+            }
+            None => vec![MbInfo::default(); n],
+        }
+    }
+
+    fn recycle_mbs(&mut self, m: Vec<MbInfo>) {
+        if self.mbs_pool.len() < 8 {
+            self.mbs_pool.push(m);
+        }
     }
 }
 
@@ -1024,3 +1053,34 @@ fn jobs_stride_c(mbw: usize) -> usize {
 
 #[cfg(test)]
 mod inter_only_tests;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A recycled `MbInfo` buffer must come back as all-default entries, whatever the previous picture left in it.
+    #[test]
+    fn recycled_mb_buffers_are_cleared() {
+        let mut core = Encoder::new(EncoderConfig::new(64, 48, 30, 1)).unwrap();
+        let n = core.params.mbw * core.params.mbh;
+        let mut m = core.new_mbs();
+        assert_eq!(m.len(), n);
+        for (i, mb) in m.iter_mut().enumerate() {
+            mb.slice = 1 + i as u16;
+            mb.qp = 40;
+            mb.cbp = 0x2f;
+            mb.t8x8 = true;
+            mb.nnz = [7; 16];
+            mb.imodes = [3; 16];
+            mb.ref_idx = [[2; 4]; 2];
+            mb.mvd = [[[9; 2]; 16]; 2];
+        }
+        core.recycle_mbs(m);
+        assert_eq!(core.mbs_pool.len(), 1);
+        let again = core.new_mbs();
+        assert!(core.mbs_pool.is_empty(), "the recycled buffer is reused, not reallocated");
+        let want = format!("{:?}", MbInfo::default());
+        assert_eq!(again.len(), n);
+        assert!(again.iter().all(|mb| format!("{mb:?}") == want));
+    }
+}

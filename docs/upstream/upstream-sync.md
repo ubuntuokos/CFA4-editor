@@ -556,7 +556,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.19.0 | #3152 | audio-dsp: every effect recovers from one NaN or inf input sample | C | átvesz | kézi port | U1-C6 | – | ágon, PR a #1931 után |
 | 0.19.0 | #3153 | audio-dsp: crossfade convolution reverb impulse changes | C | átvesz | tisztán | U1-C6 | – | ágon, PR a #1931 után |
 | 0.19.0 | #3180 | h264: intra prediction from a u8 edge line with per-mode loops | C | vár: mérés után (D13) | kézi port | – | – | vár |
-| 0.19.0 | #3205 | h264enc: honour threads: 1, reuse MbInfo buffers, add raw-YUV bench | C | átvesz | kézi port | – | – | tervezett |
+| 0.19.0 | #3205 | h264enc: honour threads: 1, reuse MbInfo buffers, add raw-YUV bench | C | átvesz | kézi port | U1-C17 | – | ágon, PR a #1931 után |
 | 0.19.0 | #3294 | vp9: best-fit buffer pool, no clearing of recycled strip planes and mode info | C | átvesz | tisztán | U1-C5 | – | ágon, PR a #1931 után |
 | 0.19.0 | #993 | #977: MP3 export with a clean-room Layer III encoder | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.19.0 | #1880 | Naming: Color Grading and Video Scopes for Lumetri; External Video Output | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
