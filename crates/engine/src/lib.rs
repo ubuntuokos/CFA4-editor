@@ -16,6 +16,7 @@ mod adm_swap;
 pub mod agent_host;
 pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
+pub mod ai_provider;
 pub mod ai_runtime;
 pub mod ai_tools;
 pub mod as02_import;
@@ -221,6 +222,7 @@ mod user_luts;
 pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
+pub mod viewport3d_geometry;
 pub mod voiceover;
 pub mod youtube_chapters;
 

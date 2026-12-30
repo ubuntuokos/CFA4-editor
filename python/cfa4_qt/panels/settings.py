@@ -66,11 +66,13 @@ from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletP
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, DEVICE_ROWS, QT_ONLY_PAGES, HardwarePages, _label, arrange, field_rows
 from .settings_overview import OVERVIEW_PAGE, overview
+from .settings_ai_servers import AI_SERVERS_PAGE, ai_servers_page
 from .settings_runtime import RUNTIME_PAGE, runtime_page
 from .settings_diagnostics import VERSIONS_PAGE, tools_row, versions_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 LIST_W = 216
 LABEL_W = 250
@@ -970,12 +972,12 @@ class PreferencesDialog(QDialog):
 
     def _spin(self, parent: QWidget, key: str, value: float, lo: float, hi: float, decimals: int, whole: bool) -> QWidget:
         if whole:
-            s: QSpinBox | QDoubleSpinBox = QSpinBox(parent)
+            s: QSpinBox | QDoubleSpinBox = CalcSpinBox(parent)
             s.setRange(int(max(lo, -2**31 + 1)), int(min(hi, 2**31 - 1)))
             s.setValue(round(max(lo, min(hi, value))))
             s.valueChanged.connect(lambda v, key=key: self.set_value(key, int(v)))
         else:
-            s = QDoubleSpinBox(parent)
+            s = CalcDoubleSpinBox(parent)
             s.setDecimals(max(0, min(6, decimals)))
             s.setRange(lo, hi)
             s.setValue(max(lo, min(hi, value)))
@@ -1075,6 +1077,8 @@ class PreferencesDialog(QDialog):
     def _custom(self, parent: QWidget, name: str) -> QWidget | None:
         if name == "appearanceModes":
             return self._appearance(parent)
+        if name == AI_SERVERS_PAGE:
+            return ai_servers_page(parent, _label, self.engine)
         if name == RUNTIME_PAGE:
             return runtime_page(parent, _label, self.engine)
         if name == "diagnosticsTools":
@@ -1608,7 +1612,7 @@ class PreferencesDialog(QDialog):
         v.addLayout(row)
         times = QHBoxLayout()
         times.addWidget(QLabel(tr("First message (ms)"), box))
-        first = QSpinBox(box)
+        first = CalcSpinBox(box)
         first.setObjectName("settings.controlSurfaces.assign.firstMs")
         first.setRange(500, 60_000)
         first.blockSignals(True)
@@ -1617,7 +1621,7 @@ class PreferencesDialog(QDialog):
         first.valueChanged.connect(lambda n: self._set_surface_root("learnFirstMs", int(n)))
         times.addWidget(first)
         times.addWidget(QLabel(tr("Silence (ms)"), box))
-        silence = QSpinBox(box)
+        silence = CalcSpinBox(box)
         silence.setObjectName("settings.controlSurfaces.assign.silenceMs")
         silence.setRange(100, 10_000)
         silence.blockSignals(True)
@@ -1854,7 +1858,7 @@ class PreferencesDialog(QDialog):
                                "settings.controlSurfaces.profile.save"))
         row = QHBoxLayout()
         row.addWidget(QLabel(tr("Pickup (7-bit)"), box))
-        t7 = QSpinBox(box)
+        t7 = CalcSpinBox(box)
         t7.setObjectName("settings.controlSurfaces.profile.threshold7")
         t7.setRange(0, 127)
         t7.blockSignals(True)
@@ -1864,7 +1868,7 @@ class PreferencesDialog(QDialog):
         t7.valueChanged.connect(lambda n, i=device: self._set_surface(i, "pickupThreshold7", int(n)) if i else None)
         row.addWidget(t7)
         row.addWidget(QLabel(tr("Pickup (14-bit)"), box))
-        t14 = QSpinBox(box)
+        t14 = CalcSpinBox(box)
         t14.setObjectName("settings.controlSurfaces.profile.threshold14")
         t14.setRange(0, 16383)
         t14.blockSignals(True)

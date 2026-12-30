@@ -169,6 +169,8 @@ pub struct Preferences {
     pub version: u32,
     pub general: settings::GeneralPrefs,
     pub appearance: settings::AppearancePrefs,
+    /// The local AI servers (CFA4-AG-UI-INTEGRATION-001 F5).
+    pub ai_providers: crate::ai_provider::AiProviderPrefs,
     pub audio: AudioPrefs,
     pub audio_hardware: settings::AudioHardwarePrefs,
     pub auto_save: AutoSavePrefs,
@@ -223,6 +225,7 @@ impl Default for Preferences {
             version: settings::PREFS_VERSION,
             general: Default::default(),
             appearance: Default::default(),
+            ai_providers: Default::default(),
             audio: Default::default(),
             audio_hardware: Default::default(),
             auto_save: Default::default(),
@@ -458,6 +461,7 @@ impl Preferences {
         self.cameras.clamp();
         self.labels.sanitize_labels();
         self.external.clamp();
+        self.ai_providers.clamp();
         self.hardware.clamp();
         self.appearance.sync_color_theme();
         self.version = settings::PREFS_VERSION;
@@ -506,6 +510,9 @@ impl Preferences {
 
     /// Set one key (type-checked against the schema, values clamped to their ranges).
     pub fn set(&mut self, key: &str, value: Value) -> Result<(), String> {
+        if key == "aiProviders" || key.starts_with("aiProviders.") {
+            return Err(format!("`{key}` is changed with the `ai.provider.*` commands"));
+        }
         // `hardware.aiGpus.<card>`: the card key holds dots; `null` removes the entry
         if let Some(card) = crate::hardware_prefs::card_of(key) {
             return self.hardware.set(card, &value);

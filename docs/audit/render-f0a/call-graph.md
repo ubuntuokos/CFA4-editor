@@ -187,7 +187,7 @@ graph LR
 | `cfa4-cli/serve_text.rs` | `cfa4-project` | `CaptionFormat`, `graphic` |
 | `cfa4-cli/serve_text.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_tts.rs` | `cfa4-engine` | `Session` |
-| `cfa4-cli/serve_viewport3d.rs` | `cfa4-engine` | `Session`, `viewport3d` |
+| `cfa4-cli/serve_viewport3d.rs` | `cfa4-engine` | `Session`, `viewport3d`, `viewport3d_geometry` |
 | `cfa4-cli/serve_viewport3d.rs` | `cfa4-gpu` | `Viewport3d` |
 | `cfa4-cli/serve_viewport3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/settings_cmd.rs` | `cfa4-engine` | `Session`, `autosave` |
@@ -644,6 +644,8 @@ graph LR
 | `cfa4-engine/vdb.rs` | `cfa4-project` | `BinId`, `ItemId` |
 | `cfa4-engine/viewport3d.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/viewport3d.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/viewport3d_geometry.rs` | `cfa4-project` | `scene3d` |
+| `cfa4-engine/viewport3d_geometry.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/voiceover.rs` | `cfa4-project` | `ItemId`, `Sequence`, `gtemplate` |
 | `cfa4-engine/voiceover.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/youtube_chapters.rs` | `cfa4-project` | `MarkerKind` |
@@ -1163,7 +1165,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1001 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1004 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

@@ -127,6 +127,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   (cd "$ROOT" && cargo build --release --locked -p cfa4-store --bin cfa4-db-setup)
   # the sandboxed downloader of the speech models and voices (docs/transcripts.md; gaps.md G19)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-fetch)
+  # the sandboxed process that talks to local AI servers (CFA4-AG-UI-INTEGRATION-001 F5)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-provider-host-bin)
 fi
 BIN="$CARGO_TARGET_DIR/release"
 WORK="$CARGO_TARGET_DIR/linux-package"
@@ -146,6 +148,9 @@ strip "$STAGE/usr/bin/cfa4-cli" 2>/dev/null || true
 # next to cfa4-cli, where the engine looks for it: the only program that downloads a model (G19)
 install -Dm755 "$BIN/cfa4-fetch" "$STAGE/usr/bin/cfa4-fetch"
 strip "$STAGE/usr/bin/cfa4-fetch" 2>/dev/null || true
+# next to cfa4-cli, where the engine looks for it: the only program that talks to a local AI server
+install -Dm755 "$BIN/cfa4-provider-host" "$STAGE/usr/bin/cfa4-provider-host"
+strip "$STAGE/usr/bin/cfa4-provider-host" 2>/dev/null || true
 # The Qt 6 GUI (ADR F8 phase 7): its Python package and the cfa4-qt launcher. In the .deb and the
 # tarball PySide6 comes from Ubuntu's archive (python3-pyside6.*, LGPL-3.0). The top-level i18n/
 # catalogs (with their attribution sidecars) go with it, so an installed GUI translates as a

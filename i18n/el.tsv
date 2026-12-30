@@ -7586,3 +7586,19 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Origin	Προέλευση
 	Policy version	Έκδοση πολιτικής
 	Quality gate	Πύλη ποιότητας
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Επεξεργασία τιμής
+	Steps waiting for approval: {steps}	Βήματα που περιμένουν έγκριση: {steps}
+	Local AI Servers	Τοπικοί διακομιστές ΤΝ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Επισημάνετε έναν διακομιστή μόνο αν εκτελεί τα μοντέλα του σε αυτόν τον υπολογιστή. Το CFA4 δεν μπορεί να το ελέγξει, και το κείμενο που του στέλνετε πηγαίνει εκεί.
+	Models: {list}	Μοντέλα: {list}
+	No local server found.	Δεν βρέθηκε τοπικός διακομιστής.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Γίνεται δεκτή μόνο διεύθυνση σε αυτόν τον υπολογιστή, για παράδειγμα http://127.0.0.1:11434
+	Runs on this computer	Εκτελείται σε αυτόν τον υπολογιστή
+	Search for Local Servers	Αναζήτηση τοπικών διακομιστών
+	Show Models	Εμφάνιση μοντέλων
+	The program that talks to AI servers is not installed.	Το πρόγραμμα που επικοινωνεί με διακομιστές ΤΝ δεν είναι εγκατεστημένο.
+	The request to the AI server failed.	Το αίτημα προς τον διακομιστή ΤΝ απέτυχε.
+	The server asks for a key, which is not supported yet.	Ο διακομιστής ζητά κλειδί, κάτι που δεν υποστηρίζεται ακόμη.
+	The server does not answer.	Ο διακομιστής δεν απαντά.
+	{model} (runs in a cloud)	{model} (εκτελείται στο νέφος)

@@ -59,6 +59,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
+/// `ai.provider.declareLocal` (the statement that an AI server runs on this computer) awaits the owner's decision on the F5 card.
 /// `surface.osc.lan.set` (opening the OSC socket to the network) is the human decision of plan CFA4-CONTROL-SURFACE-001 D-5 (approved 2026-12-23).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
@@ -74,6 +75,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "creative.skill.makeAvailable",
     "creative.canvas.applyCritical",
     "aiRuntime.acceptLicense",
+    "ai.provider.declareLocal",
     "ai.job.approve",
     "ingest.release",
     "export.postCommand.set",
@@ -2706,7 +2708,7 @@ fn build() -> Vec<CommandSpec> {
             "Edit Transition Settings",
             [],
             None,
-            r#"{"transition":id,"params":{param:value}?,"reverse":bool?,"reset":bool?,"duration":ticks?|"frames":n?|"timecode":"hh:mm:ss:ff"?,"align":"center"|"start"|"end"?|"start":ticks?|"drag":{"edge":"in"|"out"|null,"delta":ticks,"start":ticks,"duration":ticks}?,"merge":bool?,"begin":bool?}"#,
+            r#"{"transition":id,"params":{param:value}?,"reverse":bool?,"reset":bool?,"duration":ticks?|"frames":n?|"timecode":"hh:mm:ss:ff"?,"align":"center"|"start"|"end"?|"start":ticks?|"drag":{"edge":"in"|"out"|null,"delta":ticks,"start":ticks,"duration":ticks}?,"merge":bool|key?,"begin":bool?}"#,
             has_seq,
             set_transition
         ),
@@ -4353,6 +4355,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcp_repair::commands());
     v.extend(crate::dcp_export::commands());
     v.extend(crate::ai_runtime::commands());
+    v.extend(crate::ai_provider::specs());
     v.extend(crate::ai_jobs_commands::commands());
     v.extend(crate::transcript::commands());
     v.extend(crate::external_import::commands());
@@ -5570,10 +5573,7 @@ fn set_transition(s: &mut Session, p: &Value) -> Result<Value> {
         cur.reverse = r;
     }
     let name = cur.effect.def().map_or("Transition", |d| d.name).to_string();
-    if bool_p(p, "begin").unwrap_or(false) {
-        s.history.merge_key = None;
-    }
-    let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("setTransition:{id}"));
+    let merge = s.merge_from(p, || format!("setTransition:{id}"));
     let after = s.edit_sequence_as(&format!("Edit {name}"), merge.as_deref(), |q, _, _| {
         if let Some((st, d)) = span {
             edit::transitions::set_span(q, tid, st, d, frame, frame)?;

@@ -20,13 +20,13 @@ from PySide6.QtWidgets import (
     QLabel,
     QPlainTextEdit,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from ..design import scale
 from ..i18n import fmt, tr
+from ..interaction.spin import CalcSpinBox
 
 PREFIX = "settings.controlSurfaces.osc"
 #: The engine accepts at most this many allowed senders.
@@ -80,7 +80,7 @@ def osc_box(host: Any, parent: QWidget, get_value: Callable[[str], Any], put_val
     use.toggled.connect(lambda on: put_value("controlSurfaces.osc", bool(on)))
     row.addWidget(use)
     row.addWidget(QLabel(tr("Port"), box))
-    port = QSpinBox(box)
+    port = CalcSpinBox(box)
     port.setObjectName(f"{PREFIX}.port")
     port.setRange(1024, 65535)
     stored = get_value("controlSurfaces.oscPort")

@@ -7584,3 +7584,19 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Origin	Pochodzenie
 	Policy version	Wersja zasad
 	Quality gate	Bramka jakości
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Edytuj wartość
+	Steps waiting for approval: {steps}	Kroki oczekujące na zatwierdzenie: {steps}
+	Local AI Servers	Lokalne serwery AI
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Oznacz serwer tylko wtedy, gdy uruchamia swoje modele na tym komputerze. CFA4 nie może tego sprawdzić, a wysyłany do niego tekst trafia właśnie tam.
+	Models: {list}	Modele: {list}
+	No local server found.	Nie znaleziono lokalnego serwera.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Akceptowany jest tylko adres na tym komputerze, na przykład http://127.0.0.1:11434
+	Runs on this computer	Działa na tym komputerze
+	Search for Local Servers	Szukaj serwerów lokalnych
+	Show Models	Pokaż modele
+	The program that talks to AI servers is not installed.	Program komunikujący się z serwerami AI nie jest zainstalowany.
+	The request to the AI server failed.	Żądanie do serwera AI nie powiodło się.
+	The server asks for a key, which is not supported yet.	Serwer wymaga klucza, co nie jest jeszcze obsługiwane.
+	The server does not answer.	Serwer nie odpowiada.
+	{model} (runs in a cloud)	{model} (działa w chmurze)

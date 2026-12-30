@@ -7529,3 +7529,19 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Origin	మూలం
 	Policy version	విధాన వెర్షన్
 	Quality gate	నాణ్యత గేట్
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	విలువను సవరించు
+	Steps waiting for approval: {steps}	ఆమోదం కోసం వేచి ఉన్న దశలు: {steps}
+	Local AI Servers	స్థానిక AI సర్వర్‌లు
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	సర్వర్ తన మోడళ్లను ఈ కంప్యూటర్‌లోనే నడిపితేనే గుర్తించండి. CFA4 దీన్ని తనిఖీ చేయలేదు, మీరు దానికి పంపే వచనం అక్కడికే వెళ్తుంది.
+	Models: {list}	మోడళ్లు: {list}
+	No local server found.	స్థానిక సర్వర్ కనబడలేదు.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	ఈ కంప్యూటర్‌లోని చిరునామా మాత్రమే అంగీకరించబడుతుంది, ఉదాహరణకు http://127.0.0.1:11434
+	Runs on this computer	ఈ కంప్యూటర్‌లో నడుస్తుంది
+	Search for Local Servers	స్థానిక సర్వర్‌ల కోసం వెతకండి
+	Show Models	మోడళ్లను చూపించు
+	The program that talks to AI servers is not installed.	AI సర్వర్‌లతో సంభాషించే ప్రోగ్రామ్ ఇన్‌స్టాల్ కాలేదు.
+	The request to the AI server failed.	AI సర్వర్‌కు పంపిన అభ్యర్థన విఫలమైంది.
+	The server asks for a key, which is not supported yet.	సర్వర్ కీ అడుగుతోంది, దానికి ఇంకా మద్దతు లేదు.
+	The server does not answer.	సర్వర్ స్పందించడం లేదు.
+	{model} (runs in a cloud)	{model} (క్లౌడ్‌లో నడుస్తుంది)

@@ -384,6 +384,10 @@ class InstallTests(unittest.TestCase):
         fetch = binaries / "cfa4-fetch"
         fetch.write_text("#!/bin/sh\necho 'CFA4 fetch fixture'\n")
         fetch.chmod(0o755)
+        # the provider host ships next to cfa4-cli (CFA4-AG-UI-INTEGRATION-001 F5)
+        host = binaries / "cfa4-provider-host"
+        host.write_text("#!/bin/sh\necho 'CFA4 provider host fixture'\n")
+        host.chmod(0o755)
         dist = self.root / "dist"
         # stand-in binaries have no crate sources to list, so ship a stand-in notice file
         notices = self.root / "THIRD-PARTY-LICENSES.txt"

@@ -7584,3 +7584,19 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Origin	Порекло
 	Policy version	Верзија правила
 	Quality gate	Капија квалитета
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Уреди вредност
+	Steps waiting for approval: {steps}	Кораци који чекају одобрење: {steps}
+	Local AI Servers	Локални AI сервери
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Означите сервер само ако своје моделе извршава на овом рачунару. CFA4 то не може да провери, а текст који му пошаљете одлази тамо.
+	Models: {list}	Модели: {list}
+	No local server found.	Није пронађен локални сервер.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Прихвата се само адреса на овом рачунару, на пример http://127.0.0.1:11434
+	Runs on this computer	Ради на овом рачунару
+	Search for Local Servers	Претражи локалне сервере
+	Show Models	Прикажи моделе
+	The program that talks to AI servers is not installed.	Програм који комуницира са AI серверима није инсталиран.
+	The request to the AI server failed.	Захтев AI серверу није успео.
+	The server asks for a key, which is not supported yet.	Сервер тражи кључ, што још није подржано.
+	The server does not answer.	Сервер не одговара.
+	{model} (runs in a cloud)	{model} (ради у облаку)

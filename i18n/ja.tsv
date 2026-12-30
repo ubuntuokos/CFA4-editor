@@ -7593,3 +7593,19 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Origin	入手元
 	Policy version	ポリシーのバージョン
 	Quality gate	品質ゲート
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	値を編集
+	Steps waiting for approval: {steps}	承認待ちのステップ: {steps}
+	Local AI Servers	ローカル AI サーバー
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	モデルをこのコンピューターで実行するサーバーだけにチェックを付けてください。CFA4 はこれを確認できず、送ったテキストはそのサーバーに渡ります。
+	Models: {list}	モデル: {list}
+	No local server found.	ローカルサーバーが見つかりません。
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	このコンピューター上のアドレスのみ指定できます（例: http://127.0.0.1:11434）
+	Runs on this computer	このコンピューターで実行
+	Search for Local Servers	ローカルサーバーを検索
+	Show Models	モデルを表示
+	The program that talks to AI servers is not installed.	AI サーバーと通信するプログラムがインストールされていません。
+	The request to the AI server failed.	AI サーバーへのリクエストに失敗しました。
+	The server asks for a key, which is not supported yet.	サーバーがキーを要求していますが、まだ対応していません。
+	The server does not answer.	サーバーが応答しません。
+	{model} (runs in a cloud)	{model}（クラウドで実行）

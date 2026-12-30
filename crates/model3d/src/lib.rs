@@ -176,6 +176,11 @@ pub struct Scene3d {
 }
 
 impl Scene3d {
+    /// The world matrix of node `i`, column-major 4×4.
+    pub fn world_matrix(&self, i: usize) -> [f64; 16] {
+        export::world(&self.nodes, i)
+    }
+
     pub(crate) fn new(format: Format) -> Self {
         Self {
             format,

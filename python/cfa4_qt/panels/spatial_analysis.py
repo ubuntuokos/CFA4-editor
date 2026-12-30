@@ -27,7 +27,6 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
     QComboBox,
-    QDoubleSpinBox,
     QHBoxLayout,
     QLabel,
     QPushButton,
@@ -43,6 +42,7 @@ from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..timecode import drop_frame, format_timecode, frame_ticks
 from .tab_ids import IdTabBar
+from ..interaction.spin import CalcDoubleSpinBox
 
 TICKS_PER_SECOND = 254_016_000_000
 # the lists of `spatial.results`: (`kind`, shown name)
@@ -188,7 +188,7 @@ class SpatialAnalysisPanel(QWidget):
         self.anchor.setObjectName("spatial.anchor")
         self.anchor.addItem(tr("Bottom Center"), "bottom")
         self.anchor.addItem(tr("Center"), "center")
-        self.min_dwell = QDoubleSpinBox(self)
+        self.min_dwell = CalcDoubleSpinBox(self)
         self.min_dwell.setObjectName("spatial.minDwell")
         self.min_dwell.setRange(0.0, 3600.0)
         self.min_dwell.setSingleStep(0.5)

@@ -12,12 +12,10 @@ from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QShowEvent
 from PySide6.QtWidgets import (
     QComboBox,
-    QDoubleSpinBox,
     QFileDialog,
     QHBoxLayout,
     QLabel,
     QPushButton,
-    QSpinBox,
     QScrollArea,
     QTabWidget,
     QVBoxLayout,
@@ -31,6 +29,7 @@ from .score_events import KINDS, EventList, LaneView
 from .score_pdf import write_pdf
 from .score_time import DEFAULT_US, TICKS_PER_SECOND, tempo_segments, ticks
 from .score_views import PianoRoll, StaffView
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 GRIDS = (4, 8, 16, 32)  # note values
 
@@ -57,7 +56,7 @@ class ScorePanel(QWidget):
         self.instrument_label = QLabel(tr("Built-in synthesizer"), self)
         self.instrument_label.setObjectName("score.instrumentName")
         self.instrument_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.program = QSpinBox(self)
+        self.program = CalcSpinBox(self)
         self.program.setObjectName("score.program")
         self.program.setRange(0, 127)
         self.program.setToolTip(tr("Preset number"))
@@ -74,7 +73,7 @@ class ScorePanel(QWidget):
         self.remove_track_button = self._button(
             "score.track.remove", tr("Remove Track"), lambda: self.command.emit("score.track.remove", {"track": self.track()})
         )
-        self.tempo = QDoubleSpinBox(self)
+        self.tempo = CalcDoubleSpinBox(self)
         self.tempo.setObjectName("score.tempo")
         self.tempo.setRange(10, 1000)
         self.tempo.setDecimals(1)
@@ -96,11 +95,11 @@ class ScorePanel(QWidget):
 
         self.hits = QComboBox(self)
         self.hits.setObjectName("score.hitPoints")
-        self.bar = QSpinBox(self)
+        self.bar = CalcSpinBox(self)
         self.bar.setObjectName("score.hitPoint.bar")
         self.bar.setRange(1, 9999)
         self.bar.setToolTip(tr("Bar number"))
-        self.beat = QSpinBox(self)
+        self.beat = CalcSpinBox(self)
         self.beat.setObjectName("score.hitPoint.beat")
         self.beat.setRange(1, 32)
         self.beat.setToolTip(tr("Beat number"))
@@ -137,7 +136,7 @@ class ScorePanel(QWidget):
         for kind, (label, _low, _high) in KINDS.items():
             self.lane_kind.addItem(tr(label), kind)
         self.lane_kind.currentIndexChanged.connect(lambda _i: self._set_lane())
-        self.lane_controller = QSpinBox(self)
+        self.lane_controller = CalcSpinBox(self)
         self.lane_controller.setObjectName("score.lane.controller")
         self.lane_controller.setRange(0, 127)
         self.lane_controller.setValue(self.lane.controller)

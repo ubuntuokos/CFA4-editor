@@ -37,6 +37,7 @@ from ..design import content_panels as CP
 from ..engine import EngineClient
 from ..i18n import fmt, tr
 from ..timecode import drop_frame, format_timecode, frame_ticks
+from ..interaction.spin import CalcDoubleSpinBox
 
 COMMAND = "multicam.autoSwitch"
 
@@ -131,7 +132,7 @@ class AutoSwitchDialog(QDialog):
         engine.execute(COMMAND, {"preview": True}, on_reply=lambda r, _b: self._load(r), on_error=self._fail)
 
     def _seconds(self, name: str, value: float, maximum: float) -> QDoubleSpinBox:
-        box = QDoubleSpinBox(self)
+        box = CalcDoubleSpinBox(self)
         box.setObjectName(name)
         box.setRange(0.0, maximum)
         box.setSingleStep(0.25)

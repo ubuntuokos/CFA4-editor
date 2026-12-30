@@ -7894,3 +7894,29 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Origin	Eredet
 	Policy version	Szabályverzió
 	Quality gate	Minőségi kapu
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Érték szerkesztése
+	Story	Történet
+	Logline	Logline
+	Synopsis	Szinopszis
+	Treatment	Treatment
+	Act	Felvonás
+	Plot line	Cselekményszál
+	Turning point	Fordulópont
+	Alternative ending	Alternatív befejezés
+	Save story	Történet mentése
+	New note	Új jegyzet
+	Steps waiting for approval: {steps}	Jóváhagyásra váró lépések: {steps}
+	Local AI Servers	Helyi MI-szerverek
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Csak akkor jelöld meg a szervert, ha a modelljei ezen a számítógépen futnak. A CFA4 ezt nem tudja ellenőrizni, és a neki küldött szöveg oda kerül.
+	Models: {list}	Modellek: {list}
+	No local server found.	Nem található helyi szerver.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Csak ezen a számítógépen lévő cím adható meg, például http://127.0.0.1:11434
+	Runs on this computer	Ezen a számítógépen fut
+	Search for Local Servers	Helyi szerverek keresése
+	Show Models	Modellek megjelenítése
+	The program that talks to AI servers is not installed.	Az MI-szerverekkel kommunikáló program nincs telepítve.
+	The request to the AI server failed.	Az MI-szervernek küldött kérés nem sikerült.
+	The server asks for a key, which is not supported yet.	A szerver kulcsot kér, ez még nem támogatott.
+	The server does not answer.	A szerver nem válaszol.
+	{model} (runs in a cloud)	{model} (felhőben fut)
