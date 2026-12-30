@@ -7438,3 +7438,13 @@
 	Check Reconstruction Dataset	Verificar conjunto de dados de reconstrução
 	Import Reconstruction	Importar reconstrução
 	List Reconstructions	Listar reconstruções
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Editor de vídeo
+	Linux video editor under development	Editor de vídeo para Linux em desenvolvimento
+	video;editor;film;timeline;color;grading;nle;	vídeo;editor;filme;linha do tempo;cor;correção;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	curto;vertical;reels;shorts;tiktok;clipe;vídeo;
+	video;video editor;timeline;color grading;nle;	vídeo;editor de vídeo;linha do tempo;correção de cor;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	O CFA4 é um editor de vídeo nativo em desenvolvimento para o Ubuntu 26.04 em sistemas AMD64. Ele oferece uma interface de edição com linha do tempo, importação e exportação local de mídia e ferramentas para trabalhar com imagem e som. O aplicativo é desenvolvido separadamente do projeto de origem, e esta versão de desenvolvimento ainda não foi aprovada para lançamento geral.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Alterar as configurações do sistema para o CFA4 (acesso à GPU, drivers VA-API, a regra udev das superfícies de controle, o cofre criptografado opcional de segredos, o servidor PostgreSQL da fila de tarefas e os recursos de IA)
+	CFA4 needs your password to apply the change you approved	O CFA4 precisa da sua senha para aplicar a alteração que você aprovou
+	CFA4 Quick Clip	CFA4 Clipe rápido

@@ -7411,3 +7411,13 @@
 	Check Reconstruction Dataset	Перевірити набір даних для реконструкції
 	Import Reconstruction	Імпортувати реконструкцію
 	List Reconstructions	Список реконструкцій
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Відеоредактор
+	Linux video editor under development	Відеоредактор для Linux у розробці
+	video;editor;film;timeline;color;grading;nle;	відео;редактор;фільм;монтаж;таймлайн;колір;кольокорекція;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	коротке;вертикальне;reels;shorts;tiktok;кліп;відео;
+	video;video editor;timeline;color grading;nle;	відео;відеоредактор;таймлайн;кольокорекція;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 — це нативний відеоредактор, що розробляється для Ubuntu 26.04 на системах AMD64. Він пропонує інтерфейс монтажу з таймлайном, локальний імпорт та експорт медіа й інструменти для роботи із зображенням і звуком. Застосунок розробляється окремо від початкового проєкту, а ця версія для розробки ще не схвалена для загального випуску.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Зміна системних налаштувань для CFA4 (доступ до GPU, драйвери VA-API, правило udev для пультів керування, необов’язкове зашифроване сховище секретів, сервер PostgreSQL черги завдань і функції ШІ)
+	CFA4 needs your password to apply the change you approved	CFA4 потрібен ваш пароль, щоб застосувати схвалену вами зміну
+	CFA4 Quick Clip	CFA4 Швидкий кліп

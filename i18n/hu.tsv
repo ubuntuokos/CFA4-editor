@@ -7725,3 +7725,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Check Reconstruction Dataset	Rekonstrukciós adatkészlet ellenőrzése
 	Import Reconstruction	Rekonstrukció importálása
 	List Reconstructions	Rekonstrukciók listázása
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videószerkesztő
+	Linux video editor under development	Fejlesztés alatt álló Linux videószerkesztő
+	video;editor;film;timeline;color;grading;nle;	videó;szerkesztő;film;idővonal;szín;színkorrekció;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	rövid;álló;reels;shorts;tiktok;klip;videó;
+	video;video editor;timeline;color grading;nle;	videó;videószerkesztő;idővonal;színkorrekció;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	A CFA4 egy fejlesztés alatt álló, natív videószerkesztő Ubuntu 26.04-hez, AMD64 rendszereken. Idővonalas vágófelületet, helyi médiaimportot és -exportot, valamint a kép és a hang kezelésére szolgáló eszközöket kínál. Az alkalmazás az eredeti projektjétől külön fejlődik, és ez a fejlesztői változat még nincs jóváhagyva általános kiadásra.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Rendszerbeállítás módosítása a CFA4-hez (GPU-hozzáférés, VA-API-meghajtók, a vezérlőpultok udev-szabálya, opcionális titkosított titoktár, a feladatsor és az MI PostgreSQL-kiszolgálója)
+	CFA4 needs your password to apply the change you approved	A CFA4-nek a jelszavára van szüksége a jóváhagyott módosítás végrehajtásához
+	CFA4 Quick Clip	CFA4 Gyors klip
+# Story & Screenplay studio of CFA4 AI modules: scenes (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Time of day	Napszak
+	Move up	Feljebb
+	Move down	Lejjebb
+	Show in text	Megjelenítés a szövegben

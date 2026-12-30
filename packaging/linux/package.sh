@@ -182,20 +182,26 @@ if has deb; then
   bash "$HERE/stage-dcpomatic.sh" --build "$DCPOMATIC_BUILD" --dest "$DCPOM_DEB/usr/lib/cfa4/dcpomatic" \
     --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-$DCPOMATIC_VERSION-source.tar.gz"
 fi
-install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
+# the launcher entries, the software-centre metadata and the polkit prompt speak every finished language: their
+# translations come from the i18n/ catalogs (R5.8; CFA4-FFMPEG-9.1-001 R15)
+python3 "$HERE/l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # credits files open in the Qt GUI's Credits workspace, which has its own menu entry
 # (cfa4-qt --credits; CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a);
 # its translations come from the i18n/ catalogs (R5.8; CFA4-TITLE-CREDITS-001 1.1 §18 C25c)
 python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
 # Quick Clip (CREATIVE-001 0.4 F1): the quick mode's own menu entry (the same cfa4-qt, --quick-clip)
-install -Dm644 "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
+python3 "$HERE/l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
 # the credits types' comments are translated from the catalogs too (C25c)
 python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
+python3 "$HERE/l10n_entries.py" metainfo --i18n "$ROOT/i18n" \
+  "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 # the mpv playback shaders (projection-time corrections, not editor effects; CFA4-SHADERS-001 Z1):
 # shipped for mpv --glsl-shader / libplacebo, with their README
 install -d "$STAGE/usr/share/cfa4/mpv-shaders"
@@ -219,7 +225,8 @@ install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-he
 strip "$STAGE/usr/libexec/cfa4/cfa4-system-helper" 2>/dev/null || true
 install -Dm755 "$BIN/cfa4-db-setup" "$STAGE/usr/libexec/cfa4/cfa4-db-setup"
 strip "$STAGE/usr/libexec/cfa4/cfa4-db-setup" 2>/dev/null || true
-install -Dm644 "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
+python3 "$HERE/l10n_entries.py" policy --i18n "$ROOT/i18n" \
+  "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
 bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 
 if command -v desktop-file-validate >/dev/null; then

@@ -7429,3 +7429,13 @@ export.summary	Low	düşük
 	Check Reconstruction Dataset	Yeniden Oluşturma Veri Kümesini Denetle
 	Import Reconstruction	Yeniden Oluşturmayı İçe Aktar
 	List Reconstructions	Yeniden Oluşturmaları Listele
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Video Düzenleyici
+	Linux video editor under development	Geliştirilmekte olan Linux video düzenleyici
+	video;editor;film;timeline;color;grading;nle;	video;düzenleyici;film;zaman çizelgesi;renk;derecelendirme;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kısa;dikey;reels;shorts;tiktok;klip;video;
+	video;video editor;timeline;color grading;nle;	video;video düzenleyici;zaman çizelgesi;renk derecelendirme;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4, AMD64 sistemlerde Ubuntu 26.04 için geliştirilmekte olan yerel bir video düzenleyicidir. Zaman çizelgeli bir kurgu arayüzü, yerel ortam içe ve dışa aktarma ile görüntü ve sesle çalışma araçları sunar. Uygulama, kaynak projesinden ayrı geliştirilir ve bu geliştirme sürümü henüz genel yayın için onaylanmamıştır.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 için sistem ayarlarını değiştir (GPU erişimi, VA-API sürücüleri, kontrol yüzeyi panellerinin udev kuralı, isteğe bağlı şifreli gizli bilgi kasası, görev kuyruğunun PostgreSQL sunucusu ve yapay zekâ özellikleri)
+	CFA4 needs your password to apply the change you approved	CFA4, onayladığınız değişikliği uygulamak için parolanıza ihtiyaç duyuyor
+	CFA4 Quick Clip	CFA4 Hızlı klip
