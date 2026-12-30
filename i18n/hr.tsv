@@ -7589,3 +7589,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Uredi vrijednost
 	Steps waiting for approval: {steps}	Koraci koji čekaju odobrenje: {steps}
+	Local AI Servers	Lokalni AI poslužitelji
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Označite poslužitelj samo ako svoje modele izvodi na ovom računalu. CFA4 to ne može provjeriti, a tekst koji mu pošaljete odlazi onamo.
+	Models: {list}	Modeli: {list}
+	No local server found.	Nije pronađen lokalni poslužitelj.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Prihvaća se samo adresa na ovom računalu, na primjer http://127.0.0.1:11434
+	Runs on this computer	Radi na ovom računalu
+	Search for Local Servers	Pretraži lokalne poslužitelje
+	Show Models	Prikaži modele
+	The program that talks to AI servers is not installed.	Program koji komunicira s AI poslužiteljima nije instaliran.
+	The request to the AI server failed.	Zahtjev AI poslužitelju nije uspio.
+	The server asks for a key, which is not supported yet.	Poslužitelj traži ključ, što još nije podržano.
+	The server does not answer.	Poslužitelj ne odgovara.
+	{model} (runs in a cloud)	{model} (radi u oblaku)

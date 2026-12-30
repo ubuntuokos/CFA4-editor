@@ -7589,3 +7589,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Redigera värde
 	Steps waiting for approval: {steps}	Steg som väntar på godkännande: {steps}
+	Local AI Servers	Lokala AI-servrar
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markera en server bara om den kör sina modeller på den här datorn. CFA4 kan inte kontrollera det, och text du skickar till den hamnar där.
+	Models: {list}	Modeller: {list}
+	No local server found.	Ingen lokal server hittades.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Endast en adress på den här datorn godtas, till exempel http://127.0.0.1:11434
+	Runs on this computer	Körs på den här datorn
+	Search for Local Servers	Sök efter lokala servrar
+	Show Models	Visa modeller
+	The program that talks to AI servers is not installed.	Programmet som kommunicerar med AI-servrar är inte installerat.
+	The request to the AI server failed.	Förfrågan till AI-servern misslyckades.
+	The server asks for a key, which is not supported yet.	Servern begär en nyckel, vilket inte stöds ännu.
+	The server does not answer.	Servern svarar inte.
+	{model} (runs in a cloud)	{model} (körs i ett moln)

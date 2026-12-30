@@ -2088,6 +2088,8 @@ dependencies = [
  "cfa4-pkg-validate",
  "cfa4-plugin-host-client",
  "cfa4-project",
+ "cfa4-provider",
+ "cfa4-provider-host",
  "cfa4-qc",
  "cfa4-rawadapter",
  "cfa4-recipe",
@@ -3120,6 +3122,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-provider"
+version = "0.10.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-provider-host"
+version = "0.10.0"
+dependencies = [
+ "async-trait",
+ "cfa4-ai-runtime-api",
+ "cfa4-provider",
+ "cfa4-runtime-supervisor",
+ "cfa4-sandbox",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+]
+
+[[package]]
+name = "cfa4-provider-host-bin"
+version = "0.10.0"
+dependencies = [
+ "cfa4-provider-host",
+ "cfa4-sandbox",
+ "serde_json",
+]
+
+[[package]]
 name = "cfa4-qc"
 version = "0.10.0"
 dependencies = [
@@ -3308,6 +3343,16 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "toml",
+]
+
+[[package]]
+name = "cfa4-runtime-supervisor"
+version = "0.10.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

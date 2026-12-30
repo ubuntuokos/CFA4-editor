@@ -17,6 +17,9 @@ exclude = [
     "vendor/cfa4-ai/cfa4-spatial-model",
     "vendor/cfa4-ai/cfa4-spatial",
     "vendor/cfa4-ai/cfa4-recon",
+    "vendor/cfa4-ai/cfa4-runtime-supervisor",
+    "vendor/cfa4-ai/cfa4-provider",
+    "vendor/cfa4-ai/cfa4-provider-host",
 ]
 
 [workspace.package]
@@ -279,6 +282,9 @@ cfa4-ai-runtime-api = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-runti
 cfa4-spatial-model = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial-model" }
 cfa4-spatial = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial" }
 cfa4-recon = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-recon" }
+cfa4-runtime-supervisor = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-runtime-supervisor" }
+cfa4-provider = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-provider" }
+cfa4-provider-host = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-provider-host" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

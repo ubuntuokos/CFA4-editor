@@ -59,6 +59,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
+/// `ai.provider.declareLocal` (the statement that an AI server runs on this computer) awaits the owner's decision on the F5 card.
 /// `surface.osc.lan.set` (opening the OSC socket to the network) is the human decision of plan CFA4-CONTROL-SURFACE-001 D-5 (approved 2026-12-23).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
@@ -74,6 +75,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "creative.skill.makeAvailable",
     "creative.canvas.applyCritical",
     "aiRuntime.acceptLicense",
+    "ai.provider.declareLocal",
     "ai.job.approve",
     "ingest.release",
     "export.postCommand.set",
@@ -4353,6 +4355,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcp_repair::commands());
     v.extend(crate::dcp_export::commands());
     v.extend(crate::ai_runtime::commands());
+    v.extend(crate::ai_provider::specs());
     v.extend(crate::ai_jobs_commands::commands());
     v.extend(crate::transcript::commands());
     v.extend(crate::external_import::commands());

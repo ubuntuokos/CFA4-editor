@@ -7581,3 +7581,16 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	값 편집
 	Steps waiting for approval: {steps}	승인 대기 중인 단계: {steps}
+	Local AI Servers	로컬 AI 서버
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	모델을 이 컴퓨터에서 실행하는 서버만 표시하세요. CFA4는 이를 확인할 수 없으며, 보낸 텍스트는 그 서버로 전달됩니다.
+	Models: {list}	모델: {list}
+	No local server found.	로컬 서버를 찾지 못했습니다.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	이 컴퓨터의 주소만 사용할 수 있습니다. 예: http://127.0.0.1:11434
+	Runs on this computer	이 컴퓨터에서 실행됨
+	Search for Local Servers	로컬 서버 검색
+	Show Models	모델 보기
+	The program that talks to AI servers is not installed.	AI 서버와 통신하는 프로그램이 설치되어 있지 않습니다.
+	The request to the AI server failed.	AI 서버에 대한 요청이 실패했습니다.
+	The server asks for a key, which is not supported yet.	서버가 키를 요구하지만 아직 지원되지 않습니다.
+	The server does not answer.	서버가 응답하지 않습니다.
+	{model} (runs in a cloud)	{model} (클라우드에서 실행)

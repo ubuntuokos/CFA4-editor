@@ -7586,3 +7586,16 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	編輯數值
 	Steps waiting for approval: {steps}	等待核准的步驟：{steps}
+	Local AI Servers	本機 AI 伺服器
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	只有當伺服器在本機執行其模型時才勾選。CFA4 無法查證這一點，您傳送給它的文字會送到該伺服器。
+	Models: {list}	模型：{list}
+	No local server found.	找不到本機伺服器。
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	只接受本機位址，例如 http://127.0.0.1:11434
+	Runs on this computer	在本機執行
+	Search for Local Servers	搜尋本機伺服器
+	Show Models	顯示模型
+	The program that talks to AI servers is not installed.	未安裝與 AI 伺服器通訊的程式。
+	The request to the AI server failed.	傳送給 AI 伺服器的要求失敗。
+	The server asks for a key, which is not supported yet.	伺服器要求金鑰，目前尚不支援。
+	The server does not answer.	伺服器沒有回應。
+	{model} (runs in a cloud)	{model}（在雲端執行）

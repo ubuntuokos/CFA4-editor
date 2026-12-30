@@ -55,7 +55,7 @@ pub fn context_with(s: &Session, data_dir: Option<&Path>) -> cfa4_sandbox::Conte
     if let Ok(exe) = std::env::current_exe()
         && let Some(dir) = exe.parent()
     {
-        for name in ["cfa4-media-host", "cfa4-fetch", "cfa4-plugin-host"] {
+        for name in ["cfa4-media-host", "cfa4-fetch", "cfa4-plugin-host", "cfa4-provider-host"] {
             let p = dir.join(name);
             if p.is_file() {
                 helper_exes.push(p);
@@ -172,7 +172,8 @@ mod tests {
                 "modelConverter",
                 "account",
                 "mediaOps",
-                "agentHost"
+                "agentHost",
+                "providerHost"
             ]
         );
         // in-process Session tests do not confine; `cfa4-cli serve` does (phase B3)

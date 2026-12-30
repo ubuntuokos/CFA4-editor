@@ -7570,3 +7570,16 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Змінити значення
 	Steps waiting for approval: {steps}	Кроки, що очікують схвалення: {steps}
+	Local AI Servers	Локальні сервери ШІ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Позначайте сервер, лише якщо він запускає свої моделі на цьому комп’ютері. CFA4 не може це перевірити, і надісланий йому текст потрапить туди.
+	Models: {list}	Моделі: {list}
+	No local server found.	Локальний сервер не знайдено.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Приймається лише адреса на цьому комп’ютері, наприклад http://127.0.0.1:11434
+	Runs on this computer	Працює на цьому комп’ютері
+	Search for Local Servers	Шукати локальні сервери
+	Show Models	Показати моделі
+	The program that talks to AI servers is not installed.	Програму для зв’язку із серверами ШІ не встановлено.
+	The request to the AI server failed.	Запит до сервера ШІ не виконано.
+	The server asks for a key, which is not supported yet.	Сервер вимагає ключ, а це ще не підтримується.
+	The server does not answer.	Сервер не відповідає.
+	{model} (runs in a cloud)	{model} (працює в хмарі)

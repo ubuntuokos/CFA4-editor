@@ -253,6 +253,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("studio-host", 6),
     ("fetch", 6),
     ("account", 6),
+    ("provider-host-bin", 6),
     ("media-host", 6),
     ("plugin-host", 6),
     ("system-helper", 6),

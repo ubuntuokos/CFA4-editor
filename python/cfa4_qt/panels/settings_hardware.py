@@ -47,6 +47,7 @@ from .settings_surfaces import SURFACES_PAGE, SURFACES_TITLE
 from .settings_inputs import MIDI_PAGE, MIDI_TITLE, TABLETS_PAGE, TABLETS_TITLE
 from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
 from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
+from .settings_ai_servers import AI_SERVERS_PAGE, AI_SERVERS_TITLE
 from .settings_runtime import RUNTIME_PAGE, RUNTIME_TITLE
 from .settings_diagnostics import VERSIONS_PAGE, VERSIONS_TITLE
 from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
@@ -55,7 +56,7 @@ ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
 # the pages without a prefs.schema category of their own (Displays, Storage Devices and Cameras have one
 # since CFA4-SETTINGS-HW-009; against an older engine their page carries "qtOnly" instead)
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, TABLETS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, VERSIONS_PAGE})
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, TABLETS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, AI_SERVERS_PAGE, VERSIONS_PAGE})
 # the schema's custom rows of the device pages: the device list, drawn by the Qt page of that name
 DEVICE_ROWS = {"displayDevices": DISPLAYS_PAGE, "storageDevices": STORAGE_PAGE, "cameraDevices": CAMERAS_PAGE}
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
@@ -110,6 +111,11 @@ def _system_page() -> dict[str, Any]:
             "rows": [{"type": "custom", "id": "system"}]}
 
 
+def _ai_servers_page() -> dict[str, Any]:
+    return {"id": AI_SERVERS_PAGE, "title": AI_SERVERS_TITLE, "group": "ai", "qtOnly": True,
+            "rows": [{"type": "custom", "id": AI_SERVERS_PAGE}]}
+
+
 def _runtime_page() -> dict[str, Any]:
     return {"id": RUNTIME_PAGE, "title": RUNTIME_TITLE, "group": "ai", "qtOnly": True,
             "rows": [{"type": "custom", "id": RUNTIME_PAGE}]}
@@ -157,6 +163,7 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
                             _device_page(SURFACES_PAGE, SURFACES_TITLE)]
             members.append(_system_page())
         if g["id"] == "ai":
+            members.append(_ai_servers_page())
             members.append(_runtime_page())
         if g["id"] == "system":
             members.append(_versions_page())

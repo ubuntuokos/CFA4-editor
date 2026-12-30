@@ -7608,3 +7608,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Wert bearbeiten
 	Steps waiting for approval: {steps}	Schritte, die auf Freigabe warten: {steps}
+	Local AI Servers	Lokale KI-Server
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markieren Sie einen Server nur, wenn er seine Modelle auf diesem Computer ausführt. CFA4 kann das nicht prüfen, und Text, den Sie an ihn senden, geht dorthin.
+	Models: {list}	Modelle: {list}
+	No local server found.	Kein lokaler Server gefunden.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Es wird nur eine Adresse auf diesem Computer akzeptiert, zum Beispiel http://127.0.0.1:11434
+	Runs on this computer	Läuft auf diesem Computer
+	Search for Local Servers	Lokale Server suchen
+	Show Models	Modelle anzeigen
+	The program that talks to AI servers is not installed.	Das Programm, das mit KI-Servern kommuniziert, ist nicht installiert.
+	The request to the AI server failed.	Die Anfrage an den KI-Server ist fehlgeschlagen.
+	The server asks for a key, which is not supported yet.	Der Server verlangt einen Schlüssel, was noch nicht unterstützt wird.
+	The server does not answer.	Der Server antwortet nicht.
+	{model} (runs in a cloud)	{model} (läuft in einer Cloud)

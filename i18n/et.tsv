@@ -7589,3 +7589,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Muuda väärtust
 	Steps waiting for approval: {steps}	Kinnitust ootavad sammud: {steps}
+	Local AI Servers	Kohalikud tehisaru serverid
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Märgi server ainult siis, kui see käitab oma mudeleid selles arvutis. CFA4 ei saa seda kontrollida ja sinna saadetud tekst jõuab sinna.
+	Models: {list}	Mudelid: {list}
+	No local server found.	Kohalikku serverit ei leitud.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Lubatud on ainult selles arvutis olev aadress, näiteks http://127.0.0.1:11434
+	Runs on this computer	Töötab selles arvutis
+	Search for Local Servers	Otsi kohalikke servereid
+	Show Models	Näita mudeleid
+	The program that talks to AI servers is not installed.	Tehisaru serveritega suhtlev programm pole paigaldatud.
+	The request to the AI server failed.	Päring tehisaru serverile ebaõnnestus.
+	The server asks for a key, which is not supported yet.	Server küsib võtit, mida veel ei toetata.
+	The server does not answer.	Server ei vasta.
+	{model} (runs in a cloud)	{model} (töötab pilves)

@@ -7590,3 +7590,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Keisti reikšmę
 	Steps waiting for approval: {steps}	Patvirtinimo laukiantys žingsniai: {steps}
+	Local AI Servers	Vietiniai DI serveriai
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Pažymėkite serverį tik jei jis savo modelius vykdo šiame kompiuteryje. CFA4 to patikrinti negali, o jam siunčiamas tekstas patenka ten.
+	Models: {list}	Modeliai: {list}
+	No local server found.	Vietinis serveris nerastas.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Priimamas tik šio kompiuterio adresas, pavyzdžiui, http://127.0.0.1:11434
+	Runs on this computer	Veikia šiame kompiuteryje
+	Search for Local Servers	Ieškoti vietinių serverių
+	Show Models	Rodyti modelius
+	The program that talks to AI servers is not installed.	Su DI serveriais bendraujanti programa neįdiegta.
+	The request to the AI server failed.	Užklausa DI serveriui nepavyko.
+	The server asks for a key, which is not supported yet.	Serveris prašo rakto, o tai dar nepalaikoma.
+	The server does not answer.	Serveris neatsako.
+	{model} (runs in a cloud)	{model} (veikia debesyje)

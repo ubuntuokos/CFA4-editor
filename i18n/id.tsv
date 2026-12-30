@@ -7595,3 +7595,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Edit Nilai
 	Steps waiting for approval: {steps}	Langkah yang menunggu persetujuan: {steps}
+	Local AI Servers	Server AI Lokal
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Tandai server hanya jika ia menjalankan modelnya di komputer ini. CFA4 tidak dapat memeriksanya, dan teks yang Anda kirim akan sampai ke sana.
+	Models: {list}	Model: {list}
+	No local server found.	Server lokal tidak ditemukan.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Hanya alamat di komputer ini yang diterima, misalnya http://127.0.0.1:11434
+	Runs on this computer	Berjalan di komputer ini
+	Search for Local Servers	Cari Server Lokal
+	Show Models	Tampilkan Model
+	The program that talks to AI servers is not installed.	Program yang berkomunikasi dengan server AI tidak terpasang.
+	The request to the AI server failed.	Permintaan ke server AI gagal.
+	The server asks for a key, which is not supported yet.	Server meminta kunci, yang belum didukung.
+	The server does not answer.	Server tidak menjawab.
+	{model} (runs in a cloud)	{model} (berjalan di cloud)
