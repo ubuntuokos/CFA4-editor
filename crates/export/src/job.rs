@@ -79,7 +79,7 @@ use crate::pipeline::Pipeline;
 
 /// The render graph feature flag (CFA4-RENDER-INTEGRATION-PLAN-001 F3-7): `CFA4_RENDER_GRAPH=1`.
 /// Off (unset or anything else) is the old path.
-fn render_graph_flag() -> bool {
+pub(crate) fn render_graph_flag() -> bool {
     std::env::var_os("CFA4_RENDER_GRAPH").is_some_and(|v| v == "1")
 }
 use crate::settings::{AudioCodec, BitrateMode};

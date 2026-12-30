@@ -289,6 +289,11 @@ impl Pipeline {
         self
     }
 
+    /// The render graph's root hash, when [`Pipeline::with_render_graph`] built one.
+    pub fn render_graph_root(&self) -> Option<cfa4_render::graph::GraphHash> {
+        self.graph_hash
+    }
+
     /// The render graph's root hash as hex, when [`Pipeline::with_render_graph`] built one.
     pub fn render_graph_hash(&self) -> Option<String> {
         self.graph_hash.as_ref().map(cfa4_render::graph::GraphHash::to_hex)
