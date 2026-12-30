@@ -37,6 +37,21 @@ def app_icon() -> QIcon:
     return QIcon.fromTheme(ICON_NAME)
 
 
+SUBTITLES_ICON_NAME = f"{ICON_NAME}.subtitles"
+SUBTITLES_ICON = ROOT / "assets" / "subtitles" / "hicolor" / "scalable" / "apps" / f"{SUBTITLES_ICON_NAME}.svg"
+
+
+def subtitles_icon() -> QIcon:
+    """The Subtitler's own icon (``cfa4-qt --subtitles``): the checkout's SVG, else the installed
+    icon theme entry, else the CFA4 icon."""
+    if SUBTITLES_ICON.is_file():
+        icon = QIcon(str(SUBTITLES_ICON))
+        if not icon.isNull():
+            return icon
+    themed = QIcon.fromTheme(SUBTITLES_ICON_NAME)
+    return themed if not themed.isNull() else app_icon()
+
+
 def logo_pixmap(width: int) -> QPixmap:
     """The full CFA4 logo (emblem and wordmark) at ``width`` pixels, for the About box; the
     icon when the logo file is not there (an installed package ships only the icons)."""

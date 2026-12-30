@@ -81,6 +81,12 @@ def main(argv: list[str] | None = None) -> int:
         help="start in the quick mode (Quick Clip): a short vertical video in one window; media FILEs become a new "
         "quick clip, a project (.fcproj) opens with its quick clip",
     )
+    parser.add_argument(
+        "--subtitles",
+        action="store_true",
+        help="start as the Subtitler (SUBTITLE-STUDIO-PLAN-001 F3.5): the Captions workspace in a window of its own, "
+        "without the video editor; the subtitle files (.ass .ssa .srt .vtt) among the FILEs are opened in it",
+    )
     parser.add_argument("--engine", help="path to cfa4-cli (default: PATH, then target/)")
     parser.add_argument("--demo", action="store_true", help="open the built-in demo project")
     parser.add_argument("--data-dir", help="CFA4 data directory (auto-save, recovery, presets)")
@@ -121,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     choose_audio_backend(log=lambda line: print(line, file=sys.stderr))
     try:
         from PySide6.QtCore import QSettings, QTimer
-        from PySide6.QtWidgets import QApplication, QMessageBox
+        from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
     except ImportError as exc:
         parser.error(f"Qt 6 / PySide6 missing: {exc}; install: python -m pip install -e '.[qt]'")
 
@@ -139,9 +145,11 @@ def main(argv: list[str] | None = None) -> int:
     # the freedesktop app id: Wayland and the taskbar match the window to the .desktop file
     # (packaging/linux/io.github.ubuntuokos.cfa4.desktop), so the panel shows CFA4 and its logo
     app.setDesktopFileName("io.github.ubuntuokos.cfa4")
-    from .branding import app_icon
+    if args.subtitles:  # the Subtitler has its own entry and icon (io.github.ubuntuokos.cfa4.subtitles.desktop)
+        app.setDesktopFileName("io.github.ubuntuokos.cfa4.subtitles")
+    from .branding import app_icon, subtitles_icon
 
-    icon = app_icon()
+    icon = subtitles_icon() if args.subtitles else app_icon()
     if not icon.isNull():
         app.setWindowIcon(icon)
     # exceptions that escape a slot or an event handler go to <data dir>/Logs/crash-<day>.log and
@@ -212,7 +220,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"cfa4-qt: control channel on 127.0.0.1:{control.port()}", file=sys.stderr, flush=True)
         # driving the app never steals the user's keyboard (egui's): opened without activating it
         window.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
-    if args.quick_clip:
+    if args.subtitles:
+        # the Subtitler instead of the full editor: once the engine runs, the subtitle files given
+        from .subtitle_files import subtitle_files
+
+        subtitles = subtitle_files(args.files)
+
+        def subtitler(_hello: dict[str, Any], paths: list[str] = subtitles) -> None:
+            QTimer.singleShot(0, lambda: window.enter_subtitler(paths))
+
+        engine.started.connect(subtitler)
+    elif args.quick_clip:
         # the quick-mode window instead of the full editor: once the engine runs (and has opened
         # the launch project, if any), a new quick clip from the media files or the project's own
         from .quick_clip.model import launch_request
@@ -242,7 +260,10 @@ def main(argv: list[str] | None = None) -> int:
         def finish() -> None:
             if args.screenshot:
                 quick_window = window.quick_clip_window
-                shown = quick_window if quick_window is not None and quick_window.isVisible() else window
+                subtitler_window = window.subtitler_window
+                shown: QWidget = quick_window if quick_window is not None and quick_window.isVisible() else window
+                if subtitler_window is not None and subtitler_window.isVisible():
+                    shown = subtitler_window
                 shown.grab().save(args.screenshot)
             window._quit_confirmed = True
             window.close()

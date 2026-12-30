@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=CFA4 Subtitles
+Name[es]=CFA4 Subtítulos
+Name[hu]=CFA4 Feliratok
+GenericName=Subtitle Editor
+Comment=Edit subtitle files (ASS, SSA, SRT, WebVTT) in the CFA4 Subtitler, without opening a video project
+Exec=cfa4-qt --subtitles %F
+TryExec=cfa4-qt
+Icon=io.github.ubuntuokos.cfa4.subtitles
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.ubuntuokos.cfa4.subtitles
+Categories=AudioVideo;Video;AudioVideoEditing;
+MimeType=text/x-ssa;application/x-subrip;text/vtt;
+Keywords=subtitles;captions;ass;ssa;srt;vtt;

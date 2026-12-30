@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>CFA4 Subtitles</title>
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f4a63"/>
+      <stop offset="1" stop-color="#15202c"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="88" fill="url(#screen)"/>
+  <rect x="32" y="32" width="448" height="448" rx="80" fill="none" stroke="#6f93b3" stroke-width="16"/>
+  <!-- the picture: a horizon and a sun -->
+  <circle cx="352" cy="160" r="40" fill="#8fb4d3" opacity="0.5"/>
+  <path d="M64 296 L168 200 L248 272 L312 224 L448 296 Z" fill="#8fb4d3" opacity="0.35"/>
+  <!-- two lines of subtitles, the second one highlighted -->
+  <rect x="120" y="332" width="272" height="44" rx="22" fill="#ffffff"/>
+  <rect x="160" y="392" width="192" height="44" rx="22" fill="#ff8a5c"/>
+</svg>

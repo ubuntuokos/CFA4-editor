@@ -17254,3 +17254,25 @@ def test_lumetri_shows_lut_warnings_and_asks_about_an_imported_lut(app, monkeypa
     monkeypatch.setattr(lm.QDialog, "exec", lambda _d: QtWidgets.QDialog.DialogCode.Rejected)
     panel._lut("input_lut", combo.findData("__browse__"))  # cancelled: nothing is sent
     assert sent == [("lumetri.setInputLut", {"clip": 7, "path": "/tmp/a.cube", "inputSpace": "rec709"})]
+
+
+def test_subtitler_borrows_the_text_panel_and_gives_it_back(app, fake_engine: Path, tmp_path: Path):
+    """F3.5: the Subtitler window shows the editor's own Text panel (Captions tab only) and the
+    editor gets it back into its dock."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    win = MainWindow(EngineClient(fake_engine), settings)
+    try:
+        panel = win.text_panel
+        win.enter_subtitler([])
+        sub = win.subtitler_window
+        assert sub is not None and sub.isVisible() and not win.isVisible()
+        assert panel.parent() is not None and sub.isAncestorOf(panel) and panel.tab() == "Captions"
+        assert panel.tabs.isHidden()
+        win.leave_subtitler()
+        assert win.docks["Text"].widget() is panel and win.docks["Text"].isAncestorOf(panel)
+        assert not panel.tabs.isHidden() and not sub.isVisible()
+    finally:
+        win._quit_confirmed = True
+        win.close()

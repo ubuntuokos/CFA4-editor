@@ -102,6 +102,7 @@ from .panels.project import ProjectPanel
 from .panels.properties import PropertiesPanel
 from .panels.quick_export import QuickExport
 from .quick_clip.window import QuickClipWindow
+from .subtitler import SubtitlerWindow
 from .panels.readouts import ProgressPanel, TimecodePanel
 from .panels.creative_canvas import CreativeCanvasPanel
 from .panels.creative_projects import CreativeProjectsPanel
@@ -1137,6 +1138,8 @@ class MainWindow(QMainWindow):
         self.dcpomatic_kdm: QDialog | None = None
         # Quick Clip (CREATIVE-001 0.4 F1): File ▸ Open in Quick Mode, the quick-mode window
         self.quick_clip_window: QuickClipWindow | None = None
+        # F3.5: the separately launched Subtitler (`cfa4-qt --subtitles`), the Captions tab in a window of its own
+        self.subtitler_window: SubtitlerWindow | None = None
         self.quick_mode_action = QAction(tr("Open in Quick Mode"), self)
         self.quick_mode_action.setObjectName("qt.file.openInQuickMode")
         self.quick_mode_action.triggered.connect(lambda _c=False: self.enter_quick_clip())
@@ -4082,6 +4085,52 @@ class MainWindow(QMainWindow):
         mon.stop_at = end
         mon.rest_at = max(start, end - mon.frame())
 
+    # ----- Subtitler (SUBTITLE-STUDIO-PLAN-001 F3.5) -----
+    def enter_subtitler(self, paths: list[str] | None = None) -> None:
+        """``cfa4-qt --subtitles``: the Captions tab in a window of its own, with ``paths`` opened;
+        the full editor's window hides."""
+        if self.subtitler_window is None:
+            self.subtitler_window = SubtitlerWindow(self, self)
+            self.subtitler_window.setWindowFlag(Qt.WindowType.Window, True)
+            geometry = self.settings.value("subtitler/geometry")
+            if isinstance(geometry, QByteArray) and not geometry.isEmpty():
+                self.subtitler_window.restoreGeometry(geometry)
+            else:
+                self.subtitler_window.resize(1000, 700)
+        self.subtitler_window.enter(paths)
+        self.hide()
+
+    def leave_subtitler(self) -> None:
+        """Open in Full Editor: the Text panel goes back, the editor's window shows the same sequence."""
+        win = self.subtitler_window
+        if win is None:
+            return
+        self.settings.setValue("subtitler/geometry", win.saveGeometry())
+        win.give_back_panel()
+        win.hide()
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        self.schedule_refresh()
+
+    def quit_from_subtitler(self) -> None:
+        """The Subtitler was closed: quit CFA4 (unsaved changes asked about first)."""
+        if self.subtitler_window is not None:
+            self.settings.setValue("subtitler/geometry", self.subtitler_window.saveGeometry())
+        self.close()
+
+    def borrow_text_panel(self) -> QWidget | None:
+        """The Text panel out of its dock, for the Subtitler window."""
+        dock = self.docks["Text"]
+        if dock.widget() is not self.text_panel:
+            return None
+        dock.setWidget(QWidget(dock))  # an empty body while the panel is away
+        return self.text_panel
+
+    def return_text_panel(self, panel: QWidget) -> None:
+        if panel is self.text_panel:
+            self.docks["Text"].setWidget(panel)
+
     def borrow_program_monitor(self) -> QWidget | None:
         """The Program monitor out of the central area, for the quick-mode window."""
         if self.centralWidget() is not self.monitor:
@@ -4336,6 +4385,8 @@ class MainWindow(QMainWindow):
         self._closing = True
         if self.quick_clip_window is not None:
             self.quick_clip_window.close_for_quit()
+        if self.subtitler_window is not None:
+            self.subtitler_window.close_for_quit()
         self.monitor.stop(notify=False)
         self.source_monitor.stop(notify=False)
         self.settings.setValue("geometry", self.saveGeometry())

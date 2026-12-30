@@ -1,0 +1,8 @@
+asset:        io.github.ubuntuokos.cfa4.subtitles.svg
+title:        CFA4 Subtitles application icon (scalable)
+author:       CFA4 contributors
+source:       original work
+license:      GPL-3.0-or-later
+license-file: LICENSE
+added:        2026-12-29 for F3.5 (SUBTITLE-STUDIO-PLAN-001 FINAL 1.2 §10 F3.5, §19.3 item 5)
+notes:        Written by hand as SVG shapes: a picture (horizon and sun) with two subtitle lines under it, the second highlighted. Not derived from the CFA4 logo and contains no part of it; no third-party artwork was used (R4.1, R4.3).
