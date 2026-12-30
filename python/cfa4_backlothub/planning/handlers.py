@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import Engine
 
 from ..db.uow import Actor
-from . import calendars, resources, teams
+from . import calendars, load, resources, teams
 
 Params = Mapping[str, Any]
 
@@ -79,3 +79,15 @@ def team_member_add(engine: Engine, actor: Actor | None, p: Params) -> Any:
 
 def team_member_remove(engine: Engine, actor: Actor | None, p: Params) -> Any:
     return teams.remove_member(engine, p, actor)
+
+
+def resource_load(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return load.load(engine, p, actor)
+
+
+def resource_conflicts(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return load.conflicts(engine, p, actor)
+
+
+def schedule_forecast(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return load.forecast(engine, p, actor)
