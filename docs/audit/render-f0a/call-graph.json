@@ -11585,6 +11585,11 @@
   },
   {
    "from": "cfa4-engine/commands.rs",
+   "item": "Keyframe",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
    "item": "MediaIdentity",
    "to": "cfa4-project"
   },
