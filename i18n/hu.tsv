@@ -7775,3 +7775,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	History…	Előzmények…
 	Earlier states	Korábbi állapotok
 	current	jelenlegi
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D jelenet pillanatképe
+	Evaluate 3D Scene	3D jelenet kiértékelése
+	Set Virtual Camera	Virtuális kamera beállítása
+	Remove Virtual Camera	Virtuális kamera eltávolítása
+	Set 3D Light	3D fény beállítása
+	Remove 3D Light	3D fény eltávolítása
+	Set 3D Scene Node	3D jelenetcsomópont beállítása
+	Remove 3D Scene Node	3D jelenetcsomópont eltávolítása
+	Add 3D Animation Track	3D animációs sáv hozzáadása
+	Set 3D Keyframe	3D kulcskocka beállítása
+	Remove 3D Keyframe	3D kulcskocka eltávolítása
+	Set 3D Viewport State	3D nézetablak állapotának beállítása
+	Set 3D Selection	3D kijelölés beállítása

@@ -7471,3 +7471,18 @@ export.summary	Low	lav
 	There are no character voice profiles	Der er ingen stemmeprofiler for figurer
 	Audio and picture offset needs a person to review it	Forskydningen mellem lyd og billede skal vurderes af et menneske
 	Explanation	Forklaring
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Øjebliksbillede af 3D-scene
+	Evaluate 3D Scene	Evaluer 3D-scene
+	Set Virtual Camera	Angiv virtuelt kamera
+	Remove Virtual Camera	Fjern virtuelt kamera
+	Set 3D Light	Angiv 3D-lys
+	Remove 3D Light	Fjern 3D-lys
+	Set 3D Scene Node	Angiv 3D-scenenode
+	Remove 3D Scene Node	Fjern 3D-scenenode
+	Add 3D Animation Track	Tilføj 3D-animationsspor
+	Set 3D Keyframe	Angiv 3D-nøglebillede
+	Remove 3D Keyframe	Fjern 3D-nøglebillede
+	Set 3D Viewport State	Angiv 3D-visningsvinduets tilstand
+	Set 3D Selection	Angiv 3D-markering

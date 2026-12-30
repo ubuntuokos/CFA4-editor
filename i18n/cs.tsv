@@ -7469,3 +7469,18 @@ export.summary	Low	nízká
 	There are no character voice profiles	Profily hlasu postav neexistují
 	Audio and picture offset needs a person to review it	Posun zvuku a obrazu musí posoudit člověk
 	Explanation	Vysvětlení
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Snímek 3D scény
+	Evaluate 3D Scene	Vyhodnotit 3D scénu
+	Set Virtual Camera	Nastavit virtuální kameru
+	Remove Virtual Camera	Odebrat virtuální kameru
+	Set 3D Light	Nastavit 3D světlo
+	Remove 3D Light	Odebrat 3D světlo
+	Set 3D Scene Node	Nastavit uzel 3D scény
+	Remove 3D Scene Node	Odebrat uzel 3D scény
+	Add 3D Animation Track	Přidat 3D animační stopu
+	Set 3D Keyframe	Nastavit 3D klíčový snímek
+	Remove 3D Keyframe	Odebrat 3D klíčový snímek
+	Set 3D Viewport State	Nastavit stav 3D pohledu
+	Set 3D Selection	Nastavit 3D výběr

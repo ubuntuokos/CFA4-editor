@@ -7496,3 +7496,18 @@
 	There are no character voice profiles	No hay perfiles de voz de personajes
 	Audio and picture offset needs a person to review it	El desfase entre audio e imagen debe revisarlo una persona
 	Explanation	Explicación
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Instantánea de escena 3D
+	Evaluate 3D Scene	Evaluar escena 3D
+	Set Virtual Camera	Establecer cámara virtual
+	Remove Virtual Camera	Quitar cámara virtual
+	Set 3D Light	Establecer luz 3D
+	Remove 3D Light	Quitar luz 3D
+	Set 3D Scene Node	Establecer nodo de escena 3D
+	Remove 3D Scene Node	Quitar nodo de escena 3D
+	Add 3D Animation Track	Añadir pista de animación 3D
+	Set 3D Keyframe	Establecer fotograma clave 3D
+	Remove 3D Keyframe	Quitar fotograma clave 3D
+	Set 3D Viewport State	Establecer estado del visor 3D
+	Set 3D Selection	Establecer selección 3D

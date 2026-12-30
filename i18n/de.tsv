@@ -7490,3 +7490,18 @@
 	There are no character voice profiles	Es gibt keine Stimmprofile für Figuren
 	Audio and picture offset needs a person to review it	Den Versatz zwischen Ton und Bild muss ein Mensch prüfen
 	Explanation	Erläuterung
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-Szenen-Schnappschuss
+	Evaluate 3D Scene	3D-Szene auswerten
+	Set Virtual Camera	Virtuelle Kamera festlegen
+	Remove Virtual Camera	Virtuelle Kamera entfernen
+	Set 3D Light	3D-Licht festlegen
+	Remove 3D Light	3D-Licht entfernen
+	Set 3D Scene Node	3D-Szenenknoten festlegen
+	Remove 3D Scene Node	3D-Szenenknoten entfernen
+	Add 3D Animation Track	3D-Animationsspur hinzufügen
+	Set 3D Keyframe	3D-Keyframe festlegen
+	Remove 3D Keyframe	3D-Keyframe entfernen
+	Set 3D Viewport State	3D-Ansichtsfensterzustand festlegen
+	Set 3D Selection	3D-Auswahl festlegen

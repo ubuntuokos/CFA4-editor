@@ -256,3 +256,28 @@ fn the_overlay_shows_what_is_switched_on() {
     assert_eq!(s.execute("program.overlay", json!({})).unwrap()["spatial"]["boxes"], json!([]));
     assert_eq!(*s.project, *before, "the overlay is not project data");
 }
+
+/// Plan exit condition of S2: zones and the overlay are guides, the export is the same bit for bit.
+#[test]
+fn zones_and_the_overlay_leave_the_export_bit_identical() {
+    fn export(s: &mut Session, tag: &str) -> Vec<(std::ffi::OsString, Vec<u8>)> {
+        let dir = std::env::temp_dir().join(format!("cfa4-spatial-export-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        s.execute("file.exportMedia", json!({"path": dir.join("f.png"), "format": "png", "wait": true})).unwrap();
+        let mut files: Vec<_> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap()).map(|e| (e.file_name(), std::fs::read(e.path()).unwrap())).collect();
+        files.sort();
+        let _ = std::fs::remove_dir_all(&dir);
+        files
+    }
+    let plain = export(&mut moving(0..48, |f| 6.0 * f as f64).0, "plain");
+    let (mut s, _, _) = moving(0..48, |f| 6.0 * f as f64);
+    area(&mut s, 100.0, 200.0);
+    s.execute("spatial.zone.set", json!({"line": [[160, 0], [160, 240]]})).unwrap();
+    s.execute("spatial.overlay.set", json!({"zones": true, "objects": true, "labels": true})).unwrap();
+    let r = s.execute("spatial.analyze", json!({})).unwrap();
+    assert!(!r["events"].as_array().unwrap().is_empty(), "the zones and the object are in play");
+    let drawn = export(&mut s, "zones");
+    assert_eq!(plain.len(), 48);
+    assert!(plain == drawn, "the exported frames differ");
+}

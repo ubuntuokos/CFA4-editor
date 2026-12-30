@@ -7469,3 +7469,18 @@ export.summary	Low	thấp
 	There are no character voice profiles	Không có hồ sơ giọng nhân vật
 	Audio and picture offset needs a person to review it	Cần người xem xét độ lệch giữa âm thanh và hình
 	Explanation	Giải thích
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Ảnh chụp cảnh 3D
+	Evaluate 3D Scene	Đánh giá cảnh 3D
+	Set Virtual Camera	Đặt camera ảo
+	Remove Virtual Camera	Gỡ camera ảo
+	Set 3D Light	Đặt đèn 3D
+	Remove 3D Light	Gỡ đèn 3D
+	Set 3D Scene Node	Đặt nút cảnh 3D
+	Remove 3D Scene Node	Gỡ nút cảnh 3D
+	Add 3D Animation Track	Thêm rãnh hoạt họa 3D
+	Set 3D Keyframe	Đặt khung hình khóa 3D
+	Remove 3D Keyframe	Gỡ khung hình khóa 3D
+	Set 3D Viewport State	Đặt trạng thái khung nhìn 3D
+	Set 3D Selection	Đặt vùng chọn 3D

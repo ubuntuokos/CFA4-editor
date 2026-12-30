@@ -7469,3 +7469,18 @@ export.summary	Low	низак
 	There are no character voice profiles	Нема гласовних профила ликова
 	Audio and picture offset needs a person to review it	Помак звука и слике мора да оцени човек
 	Explanation	Објашњење
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Снимак 3D сцене
+	Evaluate 3D Scene	Процењи 3D сцену
+	Set Virtual Camera	Подеси виртуелну камеру
+	Remove Virtual Camera	Уклони виртуелну камеру
+	Set 3D Light	Подеси 3D светло
+	Remove 3D Light	Уклони 3D светло
+	Set 3D Scene Node	Подеси чвор 3D сцене
+	Remove 3D Scene Node	Уклони чвор 3D сцене
+	Add 3D Animation Track	Додај 3D анимациону траку
+	Set 3D Keyframe	Подеси 3D кључни кадар
+	Remove 3D Keyframe	Уклони 3D кључни кадар
+	Set 3D Viewport State	Подеси стање 3D приказа
+	Set 3D Selection	Подеси 3D избор

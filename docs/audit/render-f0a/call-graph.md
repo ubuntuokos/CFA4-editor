@@ -1385,7 +1385,7 @@ A többi 1001 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-render` | `luts.rs` | enum | `LutWarningCode` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
-### Render, kompozíció, előnézet, proxy (78)
+### Render, kompozíció, előnézet, proxy (79)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1393,6 +1393,7 @@ A többi 1001 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-audio-dsp` | `remix.rs` | struct | `Plan` |
 | `cfa4-engine` | `auto_previews.rs` | struct | `AutoPreviews` |
 | `cfa4-engine` | `clip_ops.rs` | struct | `SourceView` |
+| `cfa4-engine` | `external_fetch_plan.rs` | enum | `FetchPlanError` |
 | `cfa4-engine` | `gesture_evdev.rs` | enum | `HandSource` |
 | `cfa4-engine` | `lib.rs` | trait | `DisplayRenderer` |
 | `cfa4-engine` | `lib.rs` | struct | `EffectSel` |

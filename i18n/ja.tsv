@@ -7478,3 +7478,18 @@
 	There are no character voice profiles	登場人物の声のプロファイルがありません
 	Audio and picture offset needs a person to review it	音声と映像のずれは人が確認する必要があります
 	Explanation	説明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3Dシーンのスナップショット
+	Evaluate 3D Scene	3Dシーンを評価
+	Set Virtual Camera	仮想カメラを設定
+	Remove Virtual Camera	仮想カメラを削除
+	Set 3D Light	3Dライトを設定
+	Remove 3D Light	3Dライトを削除
+	Set 3D Scene Node	3Dシーンノードを設定
+	Remove 3D Scene Node	3Dシーンノードを削除
+	Add 3D Animation Track	3Dアニメーショントラックを追加
+	Set 3D Keyframe	3Dキーフレームを設定
+	Remove 3D Keyframe	3Dキーフレームを削除
+	Set 3D Viewport State	3Dビューポート状態を設定
+	Set 3D Selection	3D選択を設定

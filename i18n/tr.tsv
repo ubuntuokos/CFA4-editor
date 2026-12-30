@@ -7470,3 +7470,18 @@ export.summary	Low	düşük
 	There are no character voice profiles	Karakter sesi profili yok
 	Audio and picture offset needs a person to review it	Ses ile görüntü kaymasını bir insan incelemeli
 	Explanation	Açıklama
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3B sahne anlık görüntüsü
+	Evaluate 3D Scene	3B sahneyi değerlendir
+	Set Virtual Camera	Sanal kamerayı ayarla
+	Remove Virtual Camera	Sanal kamerayı kaldır
+	Set 3D Light	3B ışığı ayarla
+	Remove 3D Light	3B ışığı kaldır
+	Set 3D Scene Node	3B sahne düğümünü ayarla
+	Remove 3D Scene Node	3B sahne düğümünü kaldır
+	Add 3D Animation Track	3B animasyon izi ekle
+	Set 3D Keyframe	3B ana kareyi ayarla
+	Remove 3D Keyframe	3B ana kareyi kaldır
+	Set 3D Viewport State	3B görünüm durumunu ayarla
+	Set 3D Selection	3B seçimi ayarla
