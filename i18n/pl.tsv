@@ -7658,3 +7658,23 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Stop color	Kolor punktu
 	Add stop	Dodaj punkt
 	Remove stop	Usuń punkt
+	Compatibility Report…	Raport zgodności…
+	Save Compatibility Report	Zapisz raport zgodności
+	The report could not be saved: {error}	Nie można zapisać raportu: {error}
+	Dedicated	Dedykowany
+	Integrated	Zintegrowany
+	Display connected	Podłączony ekran
+	Video memory	Pamięć wideo
+	Compute capability	Możliwości obliczeniowe
+	Support level	Poziom obsługi
+	T0: detected only	T0: tylko wykryto
+	T1: a driver starts on this device	T1: sterownik uruchamia się na tym urządzeniu
+	Driver version	Wersja sterownika
+	Shader precision	Precyzja shaderów
+	Hardware encoding	Kodowanie sprzętowe
+	Backends	Silniki
+	JSON files (*.json)	Pliki JSON (*.json)
+	GPU type	Typ GPU
+	needs an NVIDIA GPU on the proprietary driver	wymaga GPU NVIDIA z własnościowym sterownikiem
+	needs another vendor's GPU	wymaga GPU innego producenta
+	needs a GPU with a VA-API driver	wymaga GPU ze sterownikiem VA-API

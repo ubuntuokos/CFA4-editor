@@ -7661,3 +7661,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Stop color	Taško spalva
 	Add stop	Pridėti tašką
 	Remove stop	Pašalinti tašką
+	Compatibility Report…	Suderinamumo ataskaita…
+	Save Compatibility Report	Įrašyti suderinamumo ataskaitą
+	The report could not be saved: {error}	Ataskaitos įrašyti nepavyko: {error}
+	Dedicated	Atskira
+	Integrated	Integruota
+	Display connected	Prijungtas ekranas
+	Video memory	Vaizdo atmintis
+	Compute capability	Skaičiavimo galimybės
+	Support level	Palaikymo lygis
+	T0: detected only	T0: tik aptikta
+	T1: a driver starts on this device	T1: šiame įrenginyje paleidžiama tvarkyklė
+	Driver version	Tvarkyklės versija
+	Shader precision	Šešėliuoklių tikslumas
+	Hardware encoding	Aparatinis kodavimas
+	Backends	Posistemės
+	JSON files (*.json)	JSON failai (*.json)
+	GPU type	GPU tipas
+	needs an NVIDIA GPU on the proprietary driver	reikia NVIDIA GPU su gamintojo tvarkykle
+	needs another vendor's GPU	reikia kito gamintojo GPU
+	needs a GPU with a VA-API driver	reikia GPU su VA-API tvarkykle

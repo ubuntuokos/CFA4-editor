@@ -1181,12 +1181,12 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         // Settings ▸ Hardware & Devices ▸ Accelerators and Media & Playback ▸ Decoding & Encoding
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
-        "hardware.inventory" => {
-            // the probe is cached; the per-card AI use follows the preferences and NVML on each call
-            let mut report = hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware);
-            let compute = cfa4_platform::nvml::devices().iter().filter_map(|d| Some((d.pci.to_string(), d.compute_capability?))).collect();
-            cfa4_engine::hardware_prefs::annotate(&mut report, &cfa4_platform::nvml::sample(), &s.prefs.hardware.ai_gpus, &compute);
-            Reply::ok(id, report)
+        "hardware.inventory" => Reply::ok(id, inventory_report(s, &params)),
+        // Settings ▸ Accelerators ▸ Compatibility Report: the same as one document the user saves
+        "hardware.compatibilityReport" => {
+            let report = inventory_report(s, &params);
+            let home = std::env::var("HOME").ok();
+            Reply::ok(id, json!({ "report": crate::gpu_report::document(&report, std::path::Path::new("/"), home.as_deref()) }))
         }
         "codecs.capabilities" => Reply::ok(id, hardware_report(&params, &CODECS, crate::codecs_cmd::codecs)),
         // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
@@ -1238,6 +1238,31 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
     };
     Some(reply)
 }
+
+/// `hardware.inventory`: the probe is cached; the per-card AI use and free VRAM follow the
+/// preferences and NVML on each call, the drivers are asked once per refresh.
+fn inventory_report(s: &Session, params: &Value) -> Value {
+    let mut report = hardware_report(params, &HARDWARE, crate::settings_cmd::hardware);
+    let compute = cfa4_platform::nvml::devices().iter().filter_map(|d| Some((d.pci.to_string(), d.compute_capability?))).collect();
+    let snapshot = cfa4_platform::nvml::sample();
+    cfa4_engine::hardware_prefs::annotate(&mut report, &snapshot, &s.prefs.hardware.ai_gpus, &compute);
+    let refresh = params.get("refresh").and_then(Value::as_bool).unwrap_or(false);
+    let probes = {
+        let mut cached = PROBES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        match &*cached {
+            Some(p) if !refresh => p.clone(),
+            _ => {
+                let p = crate::gpu_report::probe(!snapshot.nominal.gpus.is_empty());
+                *cached = Some(p.clone());
+                p
+            }
+        }
+    };
+    crate::gpu_report::annotate(&mut report, std::path::Path::new("/"), &snapshot, &probes);
+    report
+}
+
+static PROBES: std::sync::Mutex<Option<crate::gpu_report::Probes>> = std::sync::Mutex::new(None);
 
 /// The last `hardware.inventory` and `codecs.capabilities` reports of this session. Probing
 /// registers the hardware decoder and asks GStreamer, which can take a moment, so a report is made

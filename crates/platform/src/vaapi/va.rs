@@ -127,6 +127,9 @@ pub struct Display {
     api: &'static Api,
     dpy: ffi::VADisplay,
     vendor: String,
+    /// The path of the render node (`/dev/dri/renderD128`); empty for a display not opened by
+    /// [`Display::open`].
+    node: String,
     /// The render node; open for as long as the display uses it.
     _device: File,
 }
@@ -184,7 +187,10 @@ impl Display {
             let path = format!("/dev/dri/renderD{n}");
             let Ok(file) = OpenOptions::new().read(true).write(true).open(&path) else { continue };
             match Self::init(api, file) {
-                Ok(d) => return Ok(d),
+                Ok(mut d) => {
+                    d.node = path;
+                    return Ok(d);
+                }
                 Err(e) => why = format!("{path}: {e}"),
             }
         }
@@ -199,7 +205,7 @@ impl Display {
             return Err("vaGetDisplayDRM failed".into());
         }
         // From here on `Drop` terminates the display.
-        let mut d = Self { api, dpy, vendor: String::new(), _device: device };
+        let mut d = Self { api, dpy, vendor: String::new(), node: String::new(), _device: device };
         // SAFETY: `dpy` is a display from vaGetDisplayDRM; a null info callback turns libva's info
         // messages off, and `on_error` matches `VAMessageCallback` and never unwinds.
         unsafe {
@@ -641,6 +647,33 @@ pub fn encode_capabilities(profile: ffi::VAProfile) -> Result<EncodeCaps, String
 /// Whether one of a profile's entry points is the decoder's (VLD).
 fn has_vld(entrypoints: &[ffi::VAEntrypoint]) -> bool {
     entrypoints.contains(&ffi::VAEntrypointVLD)
+}
+
+/// What the shared display's driver decodes and encodes, and which render node it is.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Support {
+    pub node: String,
+    pub vendor: String,
+    /// Codec name and whether the driver has a decode (VLD) entry point for it.
+    pub decode: Vec<(&'static str, bool)>,
+    /// Codec name and whether CFA4 can encode it here ([`EncodeCaps`] accepted).
+    pub encode: Vec<(&'static str, bool)>,
+}
+
+/// See [`Support`]; opens the display on first use like [`probe`].
+pub fn support() -> Result<Support, String> {
+    let d = shared()?;
+    let mut decode = Vec::new();
+    for (name, profile) in
+        [("h264", ffi::VAProfileH264High), ("hevc", ffi::VAProfileHEVCMain), ("hevc-10bit", ffi::VAProfileHEVCMain10), ("vvc-10bit", ffi::VAProfileVVCMain10)]
+    {
+        decode.push((name, d.decodes(profile)?));
+    }
+    let encode = [("h264", ffi::VAProfileH264High), ("hevc", ffi::VAProfileHEVCMain), ("hevc-10bit", ffi::VAProfileHEVCMain10)]
+        .into_iter()
+        .map(|(name, profile)| (name, d.encode_caps(profile).is_ok()))
+        .collect();
+    Ok(Support { node: d.node.clone(), vendor: d.vendor().to_string(), decode, encode })
 }
 
 /// What the shared display's driver says about decoding H.266/VVC Main 10 in hardware (plan

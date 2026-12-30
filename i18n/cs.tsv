@@ -7658,3 +7658,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Stop color	Barva zarážky
 	Add stop	Přidat zarážku
 	Remove stop	Odebrat zarážku
+	Compatibility Report…	Zpráva o kompatibilitě…
+	Save Compatibility Report	Uložit zprávu o kompatibilitě
+	The report could not be saved: {error}	Zprávu nelze uložit: {error}
+	Dedicated	Dedikovaná
+	Integrated	Integrovaná
+	Display connected	Připojený displej
+	Video memory	Grafická paměť
+	Compute capability	Výpočetní schopnost
+	Support level	Úroveň podpory
+	T0: detected only	T0: pouze rozpoznáno
+	T1: a driver starts on this device	T1: na tomto zařízení se spustí ovladač
+	Driver version	Verze ovladače
+	Shader precision	Přesnost shaderů
+	Hardware encoding	Hardwarové kódování
+	Backends	Backendy
+	JSON files (*.json)	Soubory JSON (*.json)
+	GPU type	Typ GPU
+	needs an NVIDIA GPU on the proprietary driver	vyžaduje GPU NVIDIA s proprietárním ovladačem
+	needs another vendor's GPU	vyžaduje GPU jiného výrobce
+	needs a GPU with a VA-API driver	vyžaduje GPU s ovladačem VA-API

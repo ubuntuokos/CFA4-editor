@@ -7660,3 +7660,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Stop color	Stoppets farve
 	Add stop	Tilføj stop
 	Remove stop	Fjern stop
+	Compatibility Report…	Kompatibilitetsrapport…
+	Save Compatibility Report	Gem kompatibilitetsrapport
+	The report could not be saved: {error}	Rapporten kunne ikke gemmes: {error}
+	Dedicated	Dedikeret
+	Integrated	Integreret
+	Display connected	Skærm tilsluttet
+	Video memory	Grafikhukommelse
+	Compute capability	Beregningskapacitet
+	Support level	Supportniveau
+	T0: detected only	T0: kun registreret
+	T1: a driver starts on this device	T1: en driver starter på denne enhed
+	Driver version	Driverversion
+	Shader precision	Shaderpræcision
+	Hardware encoding	Hardwarekodning
+	Backends	Backendsystemer
+	JSON files (*.json)	JSON-filer (*.json)
+	GPU type	GPU-type
+	needs an NVIDIA GPU on the proprietary driver	kræver en NVIDIA-GPU med den proprietære driver
+	needs another vendor's GPU	kræver en GPU fra en anden producent
+	needs a GPU with a VA-API driver	kræver en GPU med en VA-API-driver

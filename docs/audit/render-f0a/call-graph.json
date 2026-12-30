@@ -2958,6 +2958,27 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "struct",
+   "module": "gpu_report.rs",
+   "name": "AdapterFacts"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "gpu_report.rs",
+   "name": "NvencSupport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "gpu_report.rs",
+   "name": "Probes"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
    "module": "serve.rs",
    "name": "Reply"
   },
@@ -10182,6 +10203,16 @@
    "from": "cfa4-cli/gpu_multi.rs",
    "item": "transfer",
    "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_report.rs",
+   "item": "transfer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_report.rs",
+   "item": "Vendor",
+   "to": "cfa4-route"
   },
   {
    "from": "cfa4-cli/gpu_transfer.rs",

@@ -62,6 +62,7 @@ cfa4-codecs = { workspace = true }
 cfa4-format = { workspace = true }
 cfa4-qc = { workspace = true }
 cfa4-platform = { workspace = true }
+cfa4-tasks = { workspace = true }
 cfa4-gstreamer = { workspace = true }
 cfa4-obs = { workspace = true }
 cfa4-ffmpeg = { workspace = true }
