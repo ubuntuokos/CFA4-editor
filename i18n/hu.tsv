@@ -7715,3 +7715,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Check Reconstruction Dataset	Rekonstrukciós adatkészlet ellenőrzése
 	Import Reconstruction	Rekonstrukció importálása
 	List Reconstructions	Rekonstrukciók listázása
+# Story & Screenplay studio of CFA4 AI modules: scenes (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Time of day	Napszak
+	Move up	Feljebb
+	Move down	Lejjebb
+	Show in text	Megjelenítés a szövegben
