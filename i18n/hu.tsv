@@ -7799,3 +7799,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Shares scenes with: {list}	Közös jelenet: {list}
 	Appears at: {list}	Helyszínei: {list}
 	Who is here: {list}	Itt szerepel: {list}
+	This camera has no permanent identifier; its device number can change.	Ennek a kamerának nincs állandó azonosítója; az eszközszáma megváltozhat.

@@ -7491,3 +7491,4 @@ export.summary	Low	madal
 	Floor Position	Põranda asukoht
 	Bounciness	Põrkuvus
 	Friction	Hõõrdumine
+	This camera has no permanent identifier; its device number can change.	Sellel kaameral pole püsivat tunnust; seadme number võib muutuda.
