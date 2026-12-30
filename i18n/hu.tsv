@@ -7754,6 +7754,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 # Story & Screenplay studio of CFA4 AI modules: scenes (CFA4-CREATIVE-AI-WORKFLOW-001 B)
 	Time of day	Napszak
 	Move up	Feljebb
+	Scene card…	Jelenetkártya…
+	Scene card	Jelenetkártya
+	Scene function	A jelenet funkciója
+	Scene state	A jelenet állapota
 	Number scenes	Jelenetek számozása
 	Move down	Lejjebb
 	Show in text	Megjelenítés a szövegben
