@@ -7114,6 +7114,7 @@ export.summary	Low	lav
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.
 	Build Explainer Video	Byg forklaringsvideo
 	Update Explainer Video	Opdater forklaringsvideo
+	Cancel Explainer Video	Annuller forklaringsvideo
 	Explainer Build	Opbygning af forklaringsvideo
 	Explainer Update	Opdatering af forklaringsvideo
 	Explainer Script	Manuskript til forklaringsvideo
@@ -7401,3 +7402,21 @@ export.summary	Low	lav
 	Length scale and pause must be numbers	Længdefaktor og pause skal være tal
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Take {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Tegnsprogsvideo ligger på kanal 15 med SLVS-etiketten, en gyldig blokhoved og kompositionens metadata Sign Language Video (RDD 52 afsnit 10.3.3 og bilag A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstruktion
+	Check Dataset…	Kontrollér datasæt…
+	Choose the folder of a COLMAP dataset.	Vælg mappen med et COLMAP-datasæt.
+	Starting a reconstruction is not available yet.	Det er endnu ikke muligt at starte en rekonstruktion.
+	Import Result…	Importér resultat…
+	There are no reconstructions in this project.	Der er ingen rekonstruktioner i dette projekt.
+	There is no 3D preview yet.	Der er endnu ingen 3D-forhåndsvisning.
+	COLMAP dataset folder	Mappe med COLMAP-datasæt
+	Reconstruction result folder	Mappe med rekonstruktionsresultat
+	{images} images, {cameras} cameras, {points} points	{images} billeder, {cameras} kameraer, {points} punkter
+	Expected time: not measured	Forventet tid: ikke målt
+	Gaussian points: {n}	Gaussiske punkter: {n}
+	Files are missing	Der mangler filer
+	The size of the scene is not known.	Scenens størrelse er ikke kendt.
+	Check Reconstruction Dataset	Kontrollér rekonstruktionsdatasæt
+	Import Reconstruction	Importér rekonstruktion
+	List Reconstructions	Vis rekonstruktioner

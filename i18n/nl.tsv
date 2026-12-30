@@ -7112,6 +7112,7 @@ export.summary	Low	laag
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De camera’s en opnamekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 neemt hier niets op.
 	Build Explainer Video	Uitlegvideo maken
 	Update Explainer Video	Uitlegvideo bijwerken
+	Cancel Explainer Video	Uitlegvideo annuleren
 	Explainer Build	Uitlegvideo maken
 	Explainer Update	Uitlegvideo bijwerken
 	Explainer Script	Script van uitlegvideo
@@ -7399,3 +7400,21 @@ export.summary	Low	laag
 	Length scale and pause must be numbers	Lengtefactor en pauze moeten getallen zijn
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Take {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Gebarentaalvideo staat op kanaal 15 met het SLVS-label, een geldige blokkop en de metadata Sign Language Video van de composition (RDD 52 sectie 10.3.3 en bijlage A, ISDCF Doc 13)
+	3D Reconstruction	3D-reconstructie
+	Check Dataset…	Dataset controleren…
+	Choose the folder of a COLMAP dataset.	Kies de map van een COLMAP-dataset.
+	Starting a reconstruction is not available yet.	Een reconstructie starten is nog niet mogelijk.
+	Import Result…	Resultaat importeren…
+	There are no reconstructions in this project.	Er zijn geen reconstructies in dit project.
+	There is no 3D preview yet.	Er is nog geen 3D-voorbeeld.
+	COLMAP dataset folder	Map van de COLMAP-dataset
+	Reconstruction result folder	Map met reconstructieresultaat
+	{images} images, {cameras} cameras, {points} points	{images} afbeeldingen, {cameras} camera’s, {points} punten
+	Expected time: not measured	Verwachte tijd: niet gemeten
+	Gaussian points: {n}	Gauss-punten: {n}
+	Files are missing	Bestanden ontbreken
+	The size of the scene is not known.	De grootte van de scène is niet bekend.
+	Check Reconstruction Dataset	Reconstructiedataset controleren
+	Import Reconstruction	Reconstructie importeren
+	List Reconstructions	Reconstructies weergeven

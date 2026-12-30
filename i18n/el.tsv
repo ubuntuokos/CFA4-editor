@@ -7114,6 +7114,7 @@ export.summary	Low	χαμηλή
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Οι κάμερες και οι κάρτες σύλληψης που αναφέρει το σύστημα, και οι συνδεδεμένες κάρτες καμερών. Το CFA4 δεν εγγράφει τίποτα εδώ.
 	Build Explainer Video	Δημιουργία επεξηγηματικού βίντεο
 	Update Explainer Video	Ενημέρωση επεξηγηματικού βίντεο
+	Cancel Explainer Video	Ακύρωση επεξηγηματικού βίντεο
 	Explainer Build	Δημιουργία επεξηγηματικού βίντεο
 	Explainer Update	Ενημέρωση επεξηγηματικού βίντεο
 	Explainer Script	Σενάριο επεξηγηματικού βίντεο
@@ -7401,3 +7402,21 @@ export.summary	Low	χαμηλή
 	Length scale and pause must be numbers	Ο συντελεστής διάρκειας και η παύση πρέπει να είναι αριθμοί
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Λήψη {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Το βίντεο νοηματικής γλώσσας βρίσκεται στο κανάλι 15 με την ετικέτα SLVS, έγκυρη κεφαλίδα μπλοκ και τα μεταδεδομένα Sign Language Video της σύνθεσης (RDD 52 ενότητα 10.3.3 και παράρτημα A, ISDCF Doc 13)
+	3D Reconstruction	Τρισδιάστατη ανακατασκευή
+	Check Dataset…	Έλεγχος συνόλου δεδομένων…
+	Choose the folder of a COLMAP dataset.	Επιλέξτε τον φάκελο ενός συνόλου δεδομένων COLMAP.
+	Starting a reconstruction is not available yet.	Η έναρξη ανακατασκευής δεν είναι ακόμη διαθέσιμη.
+	Import Result…	Εισαγωγή αποτελέσματος…
+	There are no reconstructions in this project.	Δεν υπάρχουν ανακατασκευές σε αυτό το έργο.
+	There is no 3D preview yet.	Δεν υπάρχει ακόμη τρισδιάστατη προεπισκόπηση.
+	COLMAP dataset folder	Φάκελος συνόλου δεδομένων COLMAP
+	Reconstruction result folder	Φάκελος αποτελέσματος ανακατασκευής
+	{images} images, {cameras} cameras, {points} points	{images} εικόνες, {cameras} κάμερες, {points} σημεία
+	Expected time: not measured	Αναμενόμενος χρόνος: δεν έχει μετρηθεί
+	Gaussian points: {n}	Σημεία Gauss: {n}
+	Files are missing	Λείπουν αρχεία
+	The size of the scene is not known.	Το μέγεθος της σκηνής δεν είναι γνωστό.
+	Check Reconstruction Dataset	Έλεγχος συνόλου δεδομένων ανακατασκευής
+	Import Reconstruction	Εισαγωγή ανακατασκευής
+	List Reconstructions	Λίστα ανακατασκευών

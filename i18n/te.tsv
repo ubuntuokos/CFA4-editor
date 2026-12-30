@@ -7057,6 +7057,7 @@ export.summary	Low	తక్కువ
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	సిస్టమ్ తెలిపే కెమెరాలు, క్యాప్చర్ కార్డులు మరియు కనెక్ట్ చేసిన కెమెరా కార్డులు. CFA4 ఇక్కడ ఏమీ రికార్డ్ చేయదు.
 	Build Explainer Video	వివరణ వీడియోను నిర్మించు
 	Update Explainer Video	వివరణ వీడియోను నవీకరించు
+	Cancel Explainer Video	వివరణ వీడియోను రద్దు చేయి
 	Explainer Build	వివరణ వీడియో నిర్మాణం
 	Explainer Update	వివరణ వీడియో నవీకరణ
 	Explainer Script	వివరణ వీడియో స్క్రిప్ట్
@@ -7344,3 +7345,21 @@ export.summary	Low	తక్కువ
 	Length scale and pause must be numbers	నిడివి గుణకం, విరామం సంఖ్యలు కావాలి
 	{verdict}: {seconds} seconds	{verdict}: {seconds} సె
 	Saved take {n}	టేక్ {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	సంజ్ఞా భాష వీడియో SLVS లేబుల్, చెల్లుబాటు అయ్యే బ్లాక్ హెడర్ మరియు కంపోజిషన్ యొక్క Sign Language Video మెటాడేటాతో ఛానెల్ 15 పై ఉంటుంది (RDD 52 సెక్షన్ 10.3.3 మరియు అనుబంధం A, ISDCF Doc 13)
+	3D Reconstruction	3D పునర్నిర్మాణం
+	Check Dataset…	డేటాసెట్‌ను తనిఖీ చేయి…
+	Choose the folder of a COLMAP dataset.	COLMAP డేటాసెట్ ఫోల్డర్‌ను ఎంచుకోండి.
+	Starting a reconstruction is not available yet.	పునర్నిర్మాణాన్ని ప్రారంభించడం ఇంకా అందుబాటులో లేదు.
+	Import Result…	ఫలితాన్ని దిగుమతి చేయి…
+	There are no reconstructions in this project.	ఈ ప్రాజెక్ట్‌లో పునర్నిర్మాణాలు లేవు.
+	There is no 3D preview yet.	ఇంకా 3D మునుజూపు లేదు.
+	COLMAP dataset folder	COLMAP డేటాసెట్ ఫోల్డర్
+	Reconstruction result folder	పునర్నిర్మాణ ఫలిత ఫోల్డర్
+	{images} images, {cameras} cameras, {points} points	{images} చిత్రాలు, {cameras} కెమెరాలు, {points} బిందువులు
+	Expected time: not measured	అంచనా సమయం: కొలవలేదు
+	Gaussian points: {n}	గాసియన్ బిందువులు: {n}
+	Files are missing	ఫైళ్లు లేవు
+	The size of the scene is not known.	దృశ్యం పరిమాణం తెలియదు.
+	Check Reconstruction Dataset	పునర్నిర్మాణ డేటాసెట్‌ను తనిఖీ చేయి
+	Import Reconstruction	పునర్నిర్మాణాన్ని దిగుమతి చేయి
+	List Reconstructions	పునర్నిర్మాణాల జాబితా

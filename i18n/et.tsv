@@ -7114,6 +7114,7 @@ export.summary	Low	madal
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamera mälukaardid. CFA4 ei salvesta siin midagi.
 	Build Explainer Video	Loo selgitav video
 	Update Explainer Video	Uuenda selgitavat videot
+	Cancel Explainer Video	Katkesta selgitusvideo
 	Explainer Build	Selgitava video loomine
 	Explainer Update	Selgitava video uuendamine
 	Explainer Script	Selgitava video stsenaarium
@@ -7401,3 +7402,21 @@ export.summary	Low	madal
 	Length scale and pause must be numbers	Pikkustegur ja paus peavad olema arvud
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Võte {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Viipekeele video on kanalil 15 SLVS-sildi, kehtiva ploki päise ja kompositsiooni metaandmetega Sign Language Video (RDD 52 jaotis 10.3.3 ja lisa A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstrueerimine
+	Check Dataset…	Kontrolli andmestikku…
+	Choose the folder of a COLMAP dataset.	Valige COLMAP-andmestiku kaust.
+	Starting a reconstruction is not available yet.	Rekonstrueerimist ei saa veel käivitada.
+	Import Result…	Impordi tulemus…
+	There are no reconstructions in this project.	Selles projektis pole rekonstruktsioone.
+	There is no 3D preview yet.	3D-eelvaadet veel pole.
+	COLMAP dataset folder	COLMAP-andmestiku kaust
+	Reconstruction result folder	Rekonstrueerimise tulemuse kaust
+	{images} images, {cameras} cameras, {points} points	{images} pilti, {cameras} kaamerat, {points} punkti
+	Expected time: not measured	Eeldatav aeg: mõõtmata
+	Gaussian points: {n}	Gaussi punktid: {n}
+	Files are missing	Failid puuduvad
+	The size of the scene is not known.	Stseeni suurus pole teada.
+	Check Reconstruction Dataset	Kontrolli rekonstrueerimise andmestikku
+	Import Reconstruction	Impordi rekonstruktsioon
+	List Reconstructions	Loetle rekonstruktsioonid

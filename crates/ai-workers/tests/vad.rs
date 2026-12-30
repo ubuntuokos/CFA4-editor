@@ -168,37 +168,3 @@ fn the_real_worker_without_a_model_says_not_installed() {
     };
     assert!(matches!(v.detect(&[0.0; 16_000], &|| false), Err(SpeechError::NotInstalled(_))));
 }
-
-/// Equivalence (AI-MOVE phase 3): the same audio gives the same speech/silence windows from the
-/// real worker and from the in-process model. Needs `--features silero`, `CFA4_SPEECH_WORKER` and
-/// `CFA4_VAD_MODELS_DIR` (the user's own download of `silero-vad`); skipped otherwise.
-#[cfg(feature = "silero")]
-#[test]
-fn the_worker_and_the_in_process_model_agree() {
-    use cfa4_speech::vad::{SilenceParams, silence_regions_from_voiced, silero};
-    let (Some(dir), Some(exe)) = (std::env::var_os("CFA4_VAD_MODELS_DIR"), std::env::var_os("CFA4_SPEECH_WORKER")) else {
-        eprintln!("SKIPPED: set CFA4_SPEECH_WORKER and CFA4_VAD_MODELS_DIR");
-        return;
-    };
-    let dir = std::path::PathBuf::from(dir);
-    if !silero::installed(&dir) {
-        eprintln!("SKIPPED: no silero-vad model in {}", dir.display());
-        return;
-    }
-    // two seconds of a 220 Hz tone with a gap, then silence, then noise-like speech stand-in
-    let audio: Vec<f32> = (0..16_000 * 6)
-        .map(|i| {
-            let t = i as f32 / 16_000.0;
-            if (2.0..4.0).contains(&t) { 0.0 } else { 0.4 * (t * 220.0 * std::f32::consts::TAU).sin() * (1.0 + (t * 3.0).sin()) * 0.5 }
-        })
-        .collect();
-    let inproc = silero::SileroVad::load(&dir).unwrap().voiced(&audio).unwrap();
-    let worker = WorkerVad::new(exe.into(), dir).detect(&audio, &|| false).unwrap();
-    assert_eq!(worker.window_samples, silero::WINDOW);
-    assert_eq!(worker.voiced, inproc);
-    let p = SilenceParams::default();
-    assert_eq!(
-        silence_regions_from_voiced(&worker.voiced, worker.window_samples, audio.len(), &p),
-        silence_regions_from_voiced(&inproc, silero::WINDOW, audio.len(), &p)
-    );
-}

@@ -29,6 +29,7 @@ pub mod multicam;
 mod narration;
 pub mod object;
 pub mod paint;
+pub mod reconstruction;
 pub mod scene3d;
 pub mod shared;
 pub mod studio;
@@ -1491,6 +1492,9 @@ pub struct Project {
     /// the project item it belongs to. Schema v18.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub external: BTreeMap<ItemId, Vec<external::ExternalRecord>>,
+    /// Finished 3D reconstructions, keyed by their result id (schema v31).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub reconstructions: BTreeMap<String, reconstruction::Reconstruction>,
     /// 3D assets (glTF, OBJ, STL references with their import report and node overrides) and the
     /// G2 scene core (cameras, lights, Tick animation, viewport); absent when the project has none.
     /// Schema v19 (CFA4-OPENUSD-3D-001, U1), extended in v22 (CFA4-THREEJS-PLAN-001 G2).
@@ -1635,6 +1639,7 @@ impl Project {
             studio: LiveStudio::default(),
             objects: BTreeMap::new(),
             external: BTreeMap::new(),
+            reconstructions: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
             camera: camera::CameraProject::default(),

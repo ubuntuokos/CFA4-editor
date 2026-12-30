@@ -81,6 +81,7 @@ PANELS = (
     PanelEntry(N_("Review Notes")),
     PanelEntry(N_("Music Score")),
     PanelEntry(N_("Spatial Analysis")),
+    PanelEntry(N_("3D Reconstruction")),
     PanelEntry(N_("Reference Monitor")),
     PanelEntry(N_("Timecode")),
     PanelEntry(N_("Project Notes")),

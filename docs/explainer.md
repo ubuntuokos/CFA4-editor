@@ -50,5 +50,8 @@ fields hold about 40 characters; check longer text with **Check Text Legibility*
 - `explainer.update {"script" | "path", "dryRun": bool?}`: scenes are matched by `id`. A changed
   narration is spoken again and the later scenes move; a template property changed by hand is kept
   (with a warning); another template for a scene, or a changed transition, needs a new build.
+- `explainer.cancel {}` (the window's **Cancel** button): stops a running build or update between
+  two scenes; nothing it made stays. Only `cfa4-cli serve`, which the Qt6 GUI drives, reads it
+  while the other command is still running.
 
 The reply lists each scene's start, duration, clip ids and warnings.

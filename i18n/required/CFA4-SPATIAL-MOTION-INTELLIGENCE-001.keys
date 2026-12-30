@@ -50,3 +50,20 @@ Analyze Tracked Objects
 Spatial Analysis Results
 Apply Spatial Findings
 Add Spatial Markers
+3D Reconstruction
+Check Dataset…
+Choose the folder of a COLMAP dataset.
+Starting a reconstruction is not available yet.
+Import Result…
+There are no reconstructions in this project.
+There is no 3D preview yet.
+COLMAP dataset folder
+Reconstruction result folder
+{images} images, {cameras} cameras, {points} points
+Expected time: not measured
+Gaussian points: {n}
+Files are missing
+The size of the scene is not known.
+Check Reconstruction Dataset
+Import Reconstruction
+List Reconstructions

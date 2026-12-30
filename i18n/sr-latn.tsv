@@ -7114,6 +7114,7 @@ export.summary	Low	nizak
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere i kartice za snimanje koje sistem prijavljuje i povezane kartice iz kamera. CFA4 ovde ništa ne snima.
 	Build Explainer Video	Napravi objašnjavajući video
 	Update Explainer Video	Ažuriraj objašnjavajući video
+	Cancel Explainer Video	Otkaži video sa objašnjenjem
 	Explainer Build	Izrada objašnjavajućeg videa
 	Explainer Update	Ažuriranje objašnjavajućeg videa
 	Explainer Script	Scenario objašnjavajućeg videa
@@ -7401,3 +7402,21 @@ export.summary	Low	nizak
 	Length scale and pause must be numbers	Faktor dužine i pauza moraju biti brojevi
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Snimak {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Video na znakovnom jeziku je na kanalu 15 sa oznakom SLVS, ispravnim zaglavljem bloka i metapodacima Sign Language Video kompozicije (RDD 52, odeljak 10.3.3 i dodatak A, ISDCF Doc 13)
+	3D Reconstruction	3D rekonstrukcija
+	Check Dataset…	Proveri skup podataka…
+	Choose the folder of a COLMAP dataset.	Izaberite fasciklu COLMAP skupa podataka.
+	Starting a reconstruction is not available yet.	Pokretanje rekonstrukcije još nije dostupno.
+	Import Result…	Uvezi rezultat…
+	There are no reconstructions in this project.	U ovom projektu nema rekonstrukcija.
+	There is no 3D preview yet.	3D pregled još ne postoji.
+	COLMAP dataset folder	Fascikla COLMAP skupa podataka
+	Reconstruction result folder	Fascikla sa rezultatom rekonstrukcije
+	{images} images, {cameras} cameras, {points} points	{images} slika, {cameras} kamera, {points} tačaka
+	Expected time: not measured	Očekivano vreme: nije izmereno
+	Gaussian points: {n}	Gausove tačke: {n}
+	Files are missing	Datoteke nedostaju
+	The size of the scene is not known.	Veličina scene nije poznata.
+	Check Reconstruction Dataset	Proveri skup podataka za rekonstrukciju
+	Import Reconstruction	Uvezi rekonstrukciju
+	List Reconstructions	Spisak rekonstrukcija

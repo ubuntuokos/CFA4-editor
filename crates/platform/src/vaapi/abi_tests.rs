@@ -515,6 +515,8 @@ fn encoder_layouts_match_the_header() {
     assert_eq!(1u32 << enc_pic_bits::TRANSFORM_8X8_MODE_FLAG, 256);
     assert_eq!(1u32 << enc_pic_bits::DEBLOCKING_FILTER_CONTROL_PRESENT_FLAG, 512);
     assert_eq!(VAProfileH264High10, 36);
+    // va.h of libva master (intel/libva, va/va.h): VAProfileVVCMain10 = 37
+    assert_eq!(VAProfileVVCMain10, 37);
     assert_eq!(VAEntrypointEncSlice, 6);
     assert_eq!(VAEntrypointEncSliceLP, 8);
     assert_eq!(VAConfigAttribRateControl, 5);

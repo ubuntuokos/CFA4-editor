@@ -7122,6 +7122,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	As câmeras e placas de captura informadas pelo sistema e os cartões de câmera conectados. O CFA4 não grava nada aqui.
 	Build Explainer Video	Criar vídeo explicativo
 	Update Explainer Video	Atualizar vídeo explicativo
+	Cancel Explainer Video	Cancelar vídeo explicativo
 	Explainer Build	Criação do vídeo explicativo
 	Explainer Update	Atualização do vídeo explicativo
 	Explainer Script	Roteiro do vídeo explicativo
@@ -7409,3 +7410,21 @@
 	Length scale and pause must be numbers	O fator de duração e a pausa devem ser números
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Tomada {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	O vídeo em língua de sinais está no canal 15 com o rótulo SLVS, um cabeçalho de bloco válido e os metadados Sign Language Video da composição (RDD 52 seção 10.3.3 e anexo A, ISDCF Doc 13)
+	3D Reconstruction	Reconstrução 3D
+	Check Dataset…	Verificar conjunto de dados…
+	Choose the folder of a COLMAP dataset.	Escolha a pasta de um conjunto de dados COLMAP.
+	Starting a reconstruction is not available yet.	Ainda não é possível iniciar uma reconstrução.
+	Import Result…	Importar resultado…
+	There are no reconstructions in this project.	Não há reconstruções neste projeto.
+	There is no 3D preview yet.	Ainda não há pré-visualização 3D.
+	COLMAP dataset folder	Pasta do conjunto de dados COLMAP
+	Reconstruction result folder	Pasta do resultado da reconstrução
+	{images} images, {cameras} cameras, {points} points	{images} imagens, {cameras} câmeras, {points} pontos
+	Expected time: not measured	Tempo previsto: não medido
+	Gaussian points: {n}	Pontos gaussianos: {n}
+	Files are missing	Faltam arquivos
+	The size of the scene is not known.	O tamanho da cena não é conhecido.
+	Check Reconstruction Dataset	Verificar conjunto de dados de reconstrução
+	Import Reconstruction	Importar reconstrução
+	List Reconstructions	Listar reconstruções

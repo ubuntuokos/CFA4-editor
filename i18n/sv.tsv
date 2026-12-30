@@ -7114,6 +7114,7 @@ export.summary	Low	låg
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameror och capturekort som systemet rapporterar och anslutna kamerakort. CFA4 spelar inte in något här.
 	Build Explainer Video	Bygg förklaringsvideo
 	Update Explainer Video	Uppdatera förklaringsvideo
+	Cancel Explainer Video	Avbryt förklaringsvideo
 	Explainer Build	Bygge av förklaringsvideo
 	Explainer Update	Uppdatering av förklaringsvideo
 	Explainer Script	Manus till förklaringsvideo
@@ -7401,3 +7402,21 @@ export.summary	Low	låg
 	Length scale and pause must be numbers	Längdfaktor och paus måste vara tal
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Tagning {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Teckenspråksvideo ligger på kanal 15 med SLVS-etiketten, ett giltigt blockhuvud och kompositionens metadata Sign Language Video (RDD 52 avsnitt 10.3.3 och bilaga A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstruktion
+	Check Dataset…	Kontrollera datauppsättning…
+	Choose the folder of a COLMAP dataset.	Välj mappen för en COLMAP-datauppsättning.
+	Starting a reconstruction is not available yet.	Det går ännu inte att starta en rekonstruktion.
+	Import Result…	Importera resultat…
+	There are no reconstructions in this project.	Det finns inga rekonstruktioner i det här projektet.
+	There is no 3D preview yet.	Det finns ingen 3D-förhandsvisning ännu.
+	COLMAP dataset folder	Mapp för COLMAP-datauppsättning
+	Reconstruction result folder	Mapp med rekonstruktionsresultat
+	{images} images, {cameras} cameras, {points} points	{images} bilder, {cameras} kameror, {points} punkter
+	Expected time: not measured	Förväntad tid: inte uppmätt
+	Gaussian points: {n}	Gausspunkter: {n}
+	Files are missing	Filer saknas
+	The size of the scene is not known.	Scenens storlek är inte känd.
+	Check Reconstruction Dataset	Kontrollera datauppsättning för rekonstruktion
+	Import Reconstruction	Importera rekonstruktion
+	List Reconstructions	Lista rekonstruktioner

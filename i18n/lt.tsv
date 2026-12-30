@@ -7115,6 +7115,7 @@ export.summary	Low	žema
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemos nurodytos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia nieko neįrašo.
 	Build Explainer Video	Sukurti aiškinamąjį vaizdo įrašą
 	Update Explainer Video	Atnaujinti aiškinamąjį vaizdo įrašą
+	Cancel Explainer Video	Atšaukti aiškinamąjį vaizdo įrašą
 	Explainer Build	Aiškinamojo vaizdo įrašo kūrimas
 	Explainer Update	Aiškinamojo vaizdo įrašo atnaujinimas
 	Explainer Script	Aiškinamojo vaizdo įrašo scenarijus
@@ -7402,3 +7403,21 @@ export.summary	Low	žema
 	Length scale and pause must be numbers	Trukmės daugiklis ir pauzė turi būti skaičiai
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Variantas {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Gestų kalbos vaizdas yra 15 kanale su SLVS žyma, tinkama bloko antrašte ir kompozicijos metaduomenimis Sign Language Video (RDD 52 10.3.3 skyrius ir A priedas, ISDCF Doc 13)
+	3D Reconstruction	3D rekonstrukcija
+	Check Dataset…	Tikrinti duomenų rinkinį…
+	Choose the folder of a COLMAP dataset.	Pasirinkite COLMAP duomenų rinkinio aplanką.
+	Starting a reconstruction is not available yet.	Rekonstrukcijos dar negalima pradėti.
+	Import Result…	Importuoti rezultatą…
+	There are no reconstructions in this project.	Šiame projekte nėra rekonstrukcijų.
+	There is no 3D preview yet.	3D peržiūros dar nėra.
+	COLMAP dataset folder	COLMAP duomenų rinkinio aplankas
+	Reconstruction result folder	Rekonstrukcijos rezultato aplankas
+	{images} images, {cameras} cameras, {points} points	{images} vaizdų, {cameras} kamerų, {points} taškų
+	Expected time: not measured	Numatoma trukmė: neišmatuota
+	Gaussian points: {n}	Gauso taškai: {n}
+	Files are missing	Trūksta failų
+	The size of the scene is not known.	Scenos dydis nežinomas.
+	Check Reconstruction Dataset	Tikrinti rekonstrukcijos duomenų rinkinį
+	Import Reconstruction	Importuoti rekonstrukciją
+	List Reconstructions	Rodyti rekonstrukcijas

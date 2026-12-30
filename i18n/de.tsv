@@ -7133,6 +7133,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Die vom System gemeldeten Kameras und Capture-Karten sowie die angeschlossenen Kamera-Speicherkarten. CFA4 nimmt hier nichts auf.
 	Build Explainer Video	Erklärvideo erstellen
 	Update Explainer Video	Erklärvideo aktualisieren
+	Cancel Explainer Video	Erklärvideo abbrechen
 	Explainer Build	Erklärvideo-Erstellung
 	Explainer Update	Erklärvideo-Aktualisierung
 	Explainer Script	Erklärvideo-Skript
@@ -7420,3 +7421,21 @@
 	Length scale and pause must be numbers	Längenfaktor und Pause müssen Zahlen sein
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Take {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Gebärdensprachvideo liegt auf Kanal 15 mit dem SLVS-Label, einem gültigen Blockkopf und den Metadaten Sign Language Video der Composition (RDD 52 Abschnitt 10.3.3 und Anhang A, ISDCF Doc 13)
+	3D Reconstruction	3D-Rekonstruktion
+	Check Dataset…	Datensatz prüfen…
+	Choose the folder of a COLMAP dataset.	Wählen Sie den Ordner eines COLMAP-Datensatzes.
+	Starting a reconstruction is not available yet.	Eine Rekonstruktion kann noch nicht gestartet werden.
+	Import Result…	Ergebnis importieren…
+	There are no reconstructions in this project.	In diesem Projekt gibt es keine Rekonstruktionen.
+	There is no 3D preview yet.	Es gibt noch keine 3D-Vorschau.
+	COLMAP dataset folder	Ordner des COLMAP-Datensatzes
+	Reconstruction result folder	Ordner mit dem Rekonstruktionsergebnis
+	{images} images, {cameras} cameras, {points} points	{images} Bilder, {cameras} Kameras, {points} Punkte
+	Expected time: not measured	Erwartete Dauer: nicht gemessen
+	Gaussian points: {n}	Gauß-Punkte: {n}
+	Files are missing	Dateien fehlen
+	The size of the scene is not known.	Die Größe der Szene ist nicht bekannt.
+	Check Reconstruction Dataset	Rekonstruktionsdatensatz prüfen
+	Import Reconstruction	Rekonstruktion importieren
+	List Reconstructions	Rekonstruktionen auflisten

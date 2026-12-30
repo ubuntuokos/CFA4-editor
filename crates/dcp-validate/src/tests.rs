@@ -1632,3 +1632,109 @@ fn the_hdr_rules_arrived_with_profile_versions_6_7_and_8() {
     }
     assert_eq!(rules::find(HDR_SIGNAL).map(|r| r.task), Some("ISDCF-11"));
 }
+
+/// ISDCF-10: a 16-channel sound track file whose channel 15 starts with a sign language block header
+/// (`header`: the lengths of the VP9 segment, the block and the EBML header, and the EBML magic) and
+/// which has an SLVS channel label on `label_channel`.
+fn slv_sound(label_channel: Option<u32>, header: Option<(u32, u32, u32, bool)>) -> Vec<u8> {
+    let mut stream: Vec<u8> = Vec::new();
+    if let Some((vp9, block, ebml, magic)) = header {
+        stream.extend_from_slice(&[0xFF; 4]);
+        for v in [vp9, block, ebml] {
+            stream.extend_from_slice(&v.to_be_bytes());
+        }
+        stream.extend_from_slice(&[0xFF; 4]);
+        stream.extend_from_slice(if magic { &[0x1A, 0x45, 0xDF, 0xA3] } else { &[0, 0, 0, 0] });
+    }
+    let mut pcm = vec![0u8; 2000 * 16 * 3];
+    for (j, b) in stream.iter().enumerate() {
+        pcm[(j / 3) * 48 + 14 * 3 + j % 3] = *b;
+    }
+    dcinema_file(
+        |c| {
+            c.sound = vec![cfa4_mxf::SoundDesc { sample_rate: 48_000, channels: 16, bits: 24 }];
+            c.mca = label_channel
+                .map(|ch| cfa4_mxf::McaLabel {
+                    dictionary: [0x06, 0x0E, 0x2B, 0x34, 0x04, 0x01, 0x01, 0x0D, 0x0D, 0x0F, 0x03, 0x02, 0x01, 0x01, 0x00, 0x00],
+                    link: [0x61; 16],
+                    symbol: "SLVS".into(),
+                    name: "Sign Language Video Stream".into(),
+                    channel: Some(ch),
+                    language: None,
+                    group: None,
+                    titles: None,
+                })
+                .into_iter()
+                .collect();
+        },
+        |w| w.push_sound(0, &pcm).unwrap(),
+    )
+}
+
+/// The `Sign Language Video` metadata asset of RDD 52 Annex A.4 with the tag `tag` (`None`: no property).
+fn slv_meta(n: u32, tag: Option<&str>) -> String {
+    let prop = tag
+        .map(|v| format!("<m:Property><m:Name>Language Tag</m:Name><m:Value>{v}</m:Value></m:Property>"))
+        .unwrap_or_else(|| "<m:Property><m:Name>Other</m:Name><m:Value>x</m:Value></m:Property>".into());
+    format!(
+        "<m:CompositionMetadataAsset xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>\
+         <m:ExtensionMetadataList><m:ExtensionMetadata scope=\"http://isdcf.com/2017/10/SignLanguageVideo\"><m:Name>Sign Language Video</m:Name><m:PropertyList>{prop}</m:PropertyList></m:ExtensionMetadata></m:ExtensionMetadataList></m:CompositionMetadataAsset>",
+        uuid(n)
+    )
+}
+
+fn slv_run(name: &str, file: Vec<u8>, tag: Option<Option<&str>>) -> ValidationReport {
+    let end = "</AssetList></Reel></ReelList>";
+    let mut cpl = as_sound(1);
+    if let Some(t) = tag {
+        // the sound asset is rewritten by `as_sound`; the metadata asset goes before the end of the reel
+        cpl.push((end, format!("{}{end}", slv_meta(61, t))));
+    }
+    edited(name, Edit { picture: Some(file), cpl, ..Edit::default() }, "delivery-preflight")
+}
+
+#[test]
+fn sign_language_video_carriage_is_checked() {
+    let good = (1000, 288_000, 100, true);
+    // labelled, with a valid header and the composition metadata
+    let r = slv_run("slv-good", slv_sound(Some(15), Some(good)), Some(Some("ase")));
+    assert_eq!(statuses(&r, SLV_CARRIAGE), [Status::Pass], "{:?}", outcome(&r));
+    // no sign language at all
+    let r = slv_run("slv-none", slv_sound(None, None), None);
+    assert_eq!(statuses(&r, SLV_CARRIAGE), [Status::NotApplicable], "{:?}", outcome(&r));
+    // carried but the composition does not say so
+    let r = slv_run("slv-no-meta", slv_sound(Some(15), Some(good)), None);
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail)[0].contains("has no \"Sign Language Video\" ExtensionMetadata"), "{:?}", outcome(&r));
+    // announced but not carried
+    let r = slv_run("slv-announced", slv_sound(None, None), Some(Some("ase")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Warning)[0].contains("announces sign language video"), "{:?}", outcome(&r));
+    // the tag is not well formed, or missing
+    let r = slv_run("slv-bad-tag", slv_sound(Some(15), Some(good)), Some(Some("a-")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail)[0].contains("not a well-formed RFC 5646 tag"), "{:?}", outcome(&r));
+    let r = slv_run("slv-no-tag", slv_sound(Some(15), Some(good)), Some(None));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail)[0].contains("has no Language Tag property"), "{:?}", outcome(&r));
+    // on the wrong channel
+    let r = slv_run("slv-ch14", slv_sound(Some(14), Some(good)), Some(Some("ase")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail).iter().any(|m| m.contains("labels channel 14")), "{:?}", outcome(&r));
+    // a label without any block on channel 15
+    let r = slv_run("slv-label-only", slv_sound(Some(15), None), Some(Some("ase")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail)[0].contains("hold no block header"), "{:?}", outcome(&r));
+    // a block without the label
+    let r = slv_run("slv-block-only", slv_sound(None, Some(good)), Some(Some("ase")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Warning)[0].contains("no SLVS channel label"), "{:?}", outcome(&r));
+    // wrong block length, no EBML magic
+    let r = slv_run("slv-bad-header", slv_sound(Some(15), Some((1000, 96_000, 100, false))), Some(Some("ase")));
+    let m = messages(&r, SLV_CARRIAGE, Status::Fail);
+    assert!(m.iter().any(|m| m.contains("the block length is 96000 bytes, not 288000")), "{m:?}");
+    assert!(m.iter().any(|m| m.contains("EBML magic")), "{m:?}");
+}
+
+#[test]
+fn the_sign_language_rule_arrived_with_profile_versions_7_8_and_9() {
+    for (id, v) in [("smpte-cinema", 7), ("delivery-preflight", 8), ("rdd52-bv21", 9)] {
+        let (now, before) = (Profile::builtin_version(id, v).unwrap(), Profile::builtin_version(id, v - 1).unwrap());
+        assert!(now.contains(SLV_CARRIAGE) && !before.contains(SLV_CARRIAGE), "{id}");
+        assert!(now.rules.iter().any(|r| r.rule == SLV_CARRIAGE && !r.required), "{id} is optional");
+    }
+    assert_eq!(rules::find(SLV_CARRIAGE).map(|r| r.task), Some("ISDCF-10"));
+}

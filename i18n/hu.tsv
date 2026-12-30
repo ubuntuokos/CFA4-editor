@@ -7379,6 +7379,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	A rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerás memóriakártyák. A CFA4 itt semmit sem rögzít.
 	Build Explainer Video	Magyarázóvideó építése
 	Update Explainer Video	Magyarázóvideó frissítése
+	Cancel Explainer Video	Magyarázóvideó megszakítása
 	Explainer Build	Magyarázóvideó építése
 	Explainer Update	Magyarázóvideó frissítése
 	Explainer Script	Magyarázó forgatókönyv
@@ -7696,3 +7697,21 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Clothing	Ruházat
 	Scenes: {list}	Jelenetek: {list}
 	Discard the unsaved changes of the profile?	Elveti az adatlap nem mentett módosításait?
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	A jelnyelvi videó a 15. csatornán van az SLVS címkével, érvényes blokkfejléccel és a kompozíció Sign Language Video metaadataival (RDD 52 10.3.3. szakasz és A melléklet, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstrukció
+	Check Dataset…	Adatkészlet ellenőrzése…
+	Choose the folder of a COLMAP dataset.	Válassza ki egy COLMAP-adatkészlet mappáját.
+	Starting a reconstruction is not available yet.	A rekonstrukció indítása még nem érhető el.
+	Import Result…	Eredmény importálása…
+	There are no reconstructions in this project.	Ebben a projektben nincs rekonstrukció.
+	There is no 3D preview yet.	3D-előnézet még nincs.
+	COLMAP dataset folder	COLMAP-adatkészlet mappája
+	Reconstruction result folder	Rekonstrukciós eredmény mappája
+	{images} images, {cameras} cameras, {points} points	{images} kép, {cameras} kamera, {points} pont
+	Expected time: not measured	Várható idő: nincs mérés
+	Gaussian points: {n}	Gauss-pontok: {n}
+	Files are missing	Hiányzó fájlok
+	The size of the scene is not known.	A jelenet mérete nem ismert.
+	Check Reconstruction Dataset	Rekonstrukciós adatkészlet ellenőrzése
+	Import Reconstruction	Rekonstrukció importálása
+	List Reconstructions	Rekonstrukciók listázása

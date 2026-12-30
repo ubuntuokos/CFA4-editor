@@ -7111,6 +7111,7 @@ export.summary	Low	低
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。
 	Build Explainer Video	建立解說影片
 	Update Explainer Video	更新解說影片
+	Cancel Explainer Video	取消解說影片
 	Explainer Build	建立解說影片
 	Explainer Update	更新解說影片
 	Explainer Script	解說影片腳本
@@ -7398,3 +7399,21 @@ export.summary	Low	低
 	Length scale and pause must be numbers	時長係數和停頓必須是數字
 	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
 	Saved take {n}	版本 {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	手語影片位於第15聲道,帶有SLVS標籤、有效的區塊標頭和合成的Sign Language Video中繼資料(RDD 52第10.3.3節和附錄A,ISDCF Doc 13)
+	3D Reconstruction	3D 重建
+	Check Dataset…	檢查資料集…
+	Choose the folder of a COLMAP dataset.	請選擇 COLMAP 資料集的資料夾。
+	Starting a reconstruction is not available yet.	目前尚無法開始重建。
+	Import Result…	匯入結果…
+	There are no reconstructions in this project.	此專案中沒有重建。
+	There is no 3D preview yet.	尚無 3D 預覽。
+	COLMAP dataset folder	COLMAP 資料集資料夾
+	Reconstruction result folder	重建結果資料夾
+	{images} images, {cameras} cameras, {points} points	{images} 張影像，{cameras} 台攝影機，{points} 個點
+	Expected time: not measured	預計時間：未測量
+	Gaussian points: {n}	高斯點：{n}
+	Files are missing	缺少檔案
+	The size of the scene is not known.	場景尺寸未知。
+	Check Reconstruction Dataset	檢查重建資料集
+	Import Reconstruction	匯入重建
+	List Reconstructions	列出重建

@@ -154,6 +154,7 @@ pub mod quick_clip_template;
 pub mod quick_clip_variants;
 mod raw_adapter;
 pub mod recipes;
+pub mod recon;
 mod redline;
 pub mod relink;
 pub mod remix;
@@ -807,6 +808,9 @@ pub struct Session {
     pub tts_preview: Option<Arc<cfa4_tts::Audio>>,
     /// Synthesized narrations (`tts.render` fills it from a background job).
     pub tts_cache: narration::SynthCache,
+    /// Set to stop a running `explainer.build` / `explainer.update` between two scenes. A host that
+    /// reads requests on another thread sets it on `explainer.cancel`; that command clears it.
+    pub explainer_cancel: Arc<std::sync::atomic::AtomicBool>,
     /// The recipe library the panel searches (`recipe.*` commands; F5).
     pub recipes: cfa4_recipe::Registry,
     /// The style library (`style.*` commands; F6c).
@@ -983,6 +987,7 @@ impl Session {
             timecode_sync: Default::default(),
             tts_preview: None,
             tts_cache: Default::default(),
+            explainer_cancel: Default::default(),
             recipes: Default::default(),
             styles: Vec::new(),
             sfx: None,
@@ -2191,6 +2196,8 @@ mod quick_clip_tests;
 mod quick_clip_variants_tests;
 #[cfg(test)]
 mod recipes_tests;
+#[cfg(test)]
+mod recon_tests;
 #[cfg(test)]
 mod relink_tests;
 #[cfg(test)]

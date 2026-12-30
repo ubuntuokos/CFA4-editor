@@ -7112,6 +7112,7 @@ export.summary	Low	thấp
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Các máy quay và card ghi hình mà hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không ghi gì ở đây.
 	Build Explainer Video	Dựng video giải thích
 	Update Explainer Video	Cập nhật video giải thích
+	Cancel Explainer Video	Hủy video giải thích
 	Explainer Build	Dựng video giải thích
 	Explainer Update	Cập nhật video giải thích
 	Explainer Script	Kịch bản video giải thích
@@ -7399,3 +7400,21 @@ export.summary	Low	thấp
 	Length scale and pause must be numbers	Hệ số độ dài và thời gian ngắt phải là số
 	{verdict}: {seconds} seconds	{verdict}: {seconds} giây
 	Saved take {n}	Bản đọc {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Video ngôn ngữ ký hiệu nằm trên kênh 15 với nhãn SLVS, tiêu đề khối hợp lệ và siêu dữ liệu Sign Language Video của thành phẩm (RDD 52 mục 10.3.3 và phụ lục A, ISDCF Doc 13)
+	3D Reconstruction	Tái dựng 3D
+	Check Dataset…	Kiểm tra bộ dữ liệu…
+	Choose the folder of a COLMAP dataset.	Chọn thư mục của một bộ dữ liệu COLMAP.
+	Starting a reconstruction is not available yet.	Chưa thể bắt đầu tái dựng.
+	Import Result…	Nhập kết quả…
+	There are no reconstructions in this project.	Dự án này không có bản tái dựng nào.
+	There is no 3D preview yet.	Chưa có bản xem trước 3D.
+	COLMAP dataset folder	Thư mục bộ dữ liệu COLMAP
+	Reconstruction result folder	Thư mục kết quả tái dựng
+	{images} images, {cameras} cameras, {points} points	{images} ảnh, {cameras} máy quay, {points} điểm
+	Expected time: not measured	Thời gian dự kiến: chưa đo
+	Gaussian points: {n}	Điểm Gauss: {n}
+	Files are missing	Thiếu tệp
+	The size of the scene is not known.	Không biết kích thước của cảnh.
+	Check Reconstruction Dataset	Kiểm tra bộ dữ liệu tái dựng
+	Import Reconstruction	Nhập bản tái dựng
+	List Reconstructions	Liệt kê bản tái dựng

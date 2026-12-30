@@ -7109,6 +7109,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系统报告的摄像头和采集卡，以及已连接的摄像机存储卡。CFA4 在此处不录制任何内容。
 	Build Explainer Video	构建讲解视频
 	Update Explainer Video	更新讲解视频
+	Cancel Explainer Video	取消讲解视频
 	Explainer Build	构建讲解视频
 	Explainer Update	更新讲解视频
 	Explainer Script	讲解视频脚本
@@ -7396,3 +7397,21 @@
 	Length scale and pause must be numbers	时长系数和停顿必须是数字
 	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
 	Saved take {n}	版本 {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	手语视频位于第15声道,带有SLVS标签、有效的块头和合成的Sign Language Video元数据(RDD 52第10.3.3节和附录A,ISDCF Doc 13)
+	3D Reconstruction	3D 重建
+	Check Dataset…	检查数据集…
+	Choose the folder of a COLMAP dataset.	请选择 COLMAP 数据集的文件夹。
+	Starting a reconstruction is not available yet.	暂时无法开始重建。
+	Import Result…	导入结果…
+	There are no reconstructions in this project.	此项目中没有重建。
+	There is no 3D preview yet.	暂无 3D 预览。
+	COLMAP dataset folder	COLMAP 数据集文件夹
+	Reconstruction result folder	重建结果文件夹
+	{images} images, {cameras} cameras, {points} points	{images} 张图像，{cameras} 台相机，{points} 个点
+	Expected time: not measured	预计时间：未测量
+	Gaussian points: {n}	高斯点：{n}
+	Files are missing	缺少文件
+	The size of the scene is not known.	场景尺寸未知。
+	Check Reconstruction Dataset	检查重建数据集
+	Import Reconstruction	导入重建
+	List Reconstructions	列出重建

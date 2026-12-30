@@ -251,6 +251,24 @@ impl Display {
         })
     }
 
+    /// Whether the driver decodes `profile` (a VLD entry point exists for it), or why it cannot.
+    /// `Ok(false)` is a driver that does not know the profile (VVC-TEST-013, a plan VVC-05 probe).
+    pub fn decodes(&self, profile: ffi::VAProfile) -> Result<bool, String> {
+        // SAFETY: `dpy` is an initialised display.
+        let max = unsafe { (self.api.max_num_entrypoints)(self.dpy) };
+        let max = usize::try_from(max).ok().filter(|n| (1..=64).contains(n)).ok_or_else(|| format!("vaMaxNumEntrypoints: {max}"))?;
+        let mut entrypoints = vec![0 as ffi::VAEntrypoint; max];
+        let mut n: c_int = 0;
+        // SAFETY: `entrypoints` has room for the `max` entry points libva may write, `n` is a live local.
+        let st = unsafe { (self.api.query_config_entrypoints)(self.dpy, profile, entrypoints.as_mut_ptr(), &mut n) };
+        if st == ffi::VA_STATUS_ERROR_UNSUPPORTED_PROFILE {
+            return Ok(false);
+        }
+        self.check(st, "vaQueryConfigEntrypoints")?;
+        entrypoints.truncate(usize::try_from(n).unwrap_or(0).min(max));
+        Ok(has_vld(&entrypoints))
+    }
+
     fn check(&self, st: ffi::VAStatus, what: &str) -> Result<(), String> {
         if st == ffi::VA_STATUS_SUCCESS {
             return Ok(());
@@ -620,6 +638,20 @@ pub fn encode_capabilities(profile: ffi::VAProfile) -> Result<EncodeCaps, String
     shared()?.encode_caps(profile)
 }
 
+/// Whether one of a profile's entry points is the decoder's (VLD).
+fn has_vld(entrypoints: &[ffi::VAEntrypoint]) -> bool {
+    entrypoints.contains(&ffi::VAEntrypointVLD)
+}
+
+/// What the shared display's driver says about decoding H.266/VVC Main 10 in hardware (plan
+/// VVC-05, VVC-TEST-013 and 014). A report only: no CFA4 path decodes VVC on a GPU yet, so the
+/// router keeps VVdeC and FFmpeg; an answer of `Ok(true)` is the cue to add a VA-API row after a
+/// runtime test on that device. `Ok(false)` is NOT SUPPORTED (an NVIDIA or Battlemage machine); `Err`
+/// is no working VA-API driver at all. Opens the display on first use like [`probe`].
+pub fn vvc_hardware_decode() -> Result<bool, String> {
+    shared()?.decodes(ffi::VAProfileVVCMain10)
+}
+
 /// `VAEncMiscParameterBuffer` with the parameter structure that follows it in the buffer.
 #[repr(C)]
 struct MiscBuffer<T> {
@@ -943,5 +975,32 @@ impl Drop for EncodeSession {
                 (api.destroy_config)(dpy, self.config);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod vvc_probe_tests {
+    use super::*;
+
+    #[test]
+    fn only_a_vld_entry_point_means_decoding() {
+        assert!(has_vld(&[ffi::VAEntrypointVLD]));
+        assert!(has_vld(&[6, ffi::VAEntrypointVLD]));
+        // an encode-only entry point (VAEntrypointEncSlice = 6) is no decoder
+        assert!(!has_vld(&[6, 8]));
+        assert!(!has_vld(&[]));
+    }
+
+    /// VVC-TEST-013/014 on whatever machine runs the tests: the question is answered without a
+    /// panic, with or without a VA-API driver, and the shared display is not opened more than once.
+    #[test]
+    fn the_hardware_question_is_always_answered() {
+        let first = vvc_hardware_decode();
+        let second = vvc_hardware_decode();
+        assert_eq!(first.is_ok(), second.is_ok());
+        if let (Ok(a), Ok(b)) = (&first, &second) {
+            assert_eq!(a, b);
+        }
+        assert!(displays_opened() <= 1);
     }
 }

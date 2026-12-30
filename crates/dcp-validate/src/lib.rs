@@ -32,6 +32,7 @@ pub mod repair;
 pub mod report;
 pub mod rules;
 mod signatures;
+mod signlang;
 pub mod snapshot;
 mod subtitles;
 

@@ -7115,6 +7115,7 @@ export.summary	Low	nizka
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere in zajemne kartice, ki jih sporoča sistem, ter priključene pomnilniške kartice iz kamer. CFA4 tukaj ničesar ne snema.
 	Build Explainer Video	Izdelaj pojasnjevalni video
 	Update Explainer Video	Posodobi pojasnjevalni video
+	Cancel Explainer Video	Prekliči pojasnjevalni video
 	Explainer Build	Izdelava pojasnjevalnega videa
 	Explainer Update	Posodobitev pojasnjevalnega videa
 	Explainer Script	Scenarij pojasnjevalnega videa
@@ -7402,3 +7403,21 @@ export.summary	Low	nizka
 	Length scale and pause must be numbers	Faktor dolžine in premor morata biti števili
 	{verdict}: {seconds} seconds	{verdict}: {seconds} s
 	Saved take {n}	Posnetek {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Video v znakovnem jeziku je na kanalu 15 z oznako SLVS, veljavno glavo bloka in metapodatki Sign Language Video kompozicije (RDD 52, razdelek 10.3.3 in dodatek A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstrukcija
+	Check Dataset…	Preveri nabor podatkov…
+	Choose the folder of a COLMAP dataset.	Izberite mapo nabora podatkov COLMAP.
+	Starting a reconstruction is not available yet.	Zagon rekonstrukcije še ni na voljo.
+	Import Result…	Uvozi rezultat…
+	There are no reconstructions in this project.	V tem projektu ni rekonstrukcij.
+	There is no 3D preview yet.	3D-predogleda še ni.
+	COLMAP dataset folder	Mapa nabora podatkov COLMAP
+	Reconstruction result folder	Mapa z rezultatom rekonstrukcije
+	{images} images, {cameras} cameras, {points} points	{images} slik, {cameras} kamer, {points} točk
+	Expected time: not measured	Pričakovani čas: ni izmerjen
+	Gaussian points: {n}	Gaussove točke: {n}
+	Files are missing	Datoteke manjkajo
+	The size of the scene is not known.	Velikost prizora ni znana.
+	Check Reconstruction Dataset	Preveri nabor podatkov za rekonstrukcijo
+	Import Reconstruction	Uvozi rekonstrukcijo
+	List Reconstructions	Seznam rekonstrukcij

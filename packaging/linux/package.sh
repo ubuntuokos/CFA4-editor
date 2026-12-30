@@ -104,11 +104,11 @@ echo "==> CFA4 $VERSION for Linux $ARCH ($FORMATS)"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   # Only the engine: the packages carry no egui editor (docs/plans/CFA4-QT6-FINISH-001.md Q4.3).
-  # whisper: speech-to-text (Transcribe, text-based editing, auto captions) in the packages; the model
-  # itself is never bundled, the user downloads it after accepting its licence (gaps.md G19).
+  # speech-download: the user downloads the speech models (Whisper, Silero VAD) after accepting their
+  # licence; they are never bundled and run in the AI worker of CFA4-AI_modules (AI-MOVE phase 4).
   # face: YuNet face detection for Auto Reframe (Quick Clip F2); its model is downloaded the same way.
-  # neural-voices / silero: Kokoro TTS and Silero VAD in the Qt `cfa4-cli serve` engine; models stay user-downloaded (R4.7).
-  features=cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
+  # neural-voices: Kokoro TTS in the Qt `cfa4-cli serve` engine; models stay user-downloaded (R4.7).
+  features=cfa4-cli/gstreamer,cfa4-cli/speech-download,cfa4-cli/face,cfa4-cli/neural-voices
   if [[ "$WITH_FFMPEG" == 1 ]]; then
     features+=,cfa4-cli/ffmpeg
     # Link against the build, but keep the canonical /opt/cfa4 run-time path (no CFA4_FFMPEG_PREFIX).
