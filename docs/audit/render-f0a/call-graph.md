@@ -925,7 +925,7 @@ graph LR
 | `cfa4-render/graph.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-color` | `srgb_to_linear` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-geom` | `Affine` |
-| `cfa4-render/graphic_clip.rs` | `cfa4-project` | `EffectInstance`, `ItemId`, `ItemKind`, `Label`, `ParamValue`, `Project`, `RollMode`, `TrackKind`, `effect`, `graphic`, `graphic_design` |
+| `cfa4-render/graphic_clip.rs` | `cfa4-project` | `EffectInstance`, `ItemId`, `ItemKind`, `Label`, `Param`, `ParamValue`, `Project`, `RollMode`, `TrackKind`, `effect`, `graphic`, `graphic_design` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-time` | `FrameRate`, `Tick`, `TimeRange` |
 | `cfa4-render/graphics.rs` | `cfa4-color` | `srgb_to_linear` |
 | `cfa4-render/graphics.rs` | `cfa4-geom` | `Vec2` |
