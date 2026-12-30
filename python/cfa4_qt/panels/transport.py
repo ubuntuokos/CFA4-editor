@@ -37,9 +37,11 @@ PROGRAM_BUTTONS: tuple[TransportDef, ...] = (
     TransportDef("markIn", "markers.markIn", "markIn", N_("Mark In (I)")),
     TransportDef("markOut", "markers.markOut", "markOut", N_("Mark Out (O)")),
     TransportDef("goIn", "markers.goToIn", "goIn", N_("Go to In (Shift+I)")),
+    TransportDef("prevEdit", "playhead.prevEdit", "prevEdit", N_("Go to Previous Edit Point")),
     TransportDef("stepBack", "playhead.stepBack", "stepBack", N_("Step Back 1 Frame (Left)")),
     TransportDef("toggle", "playback.toggle", "play", N_("Play-Stop Toggle (Space)")),
     TransportDef("stepForward", "playhead.stepForward", "stepForward", N_("Step Forward 1 Frame (Right)")),
+    TransportDef("nextEdit", "playhead.nextEdit", "nextEdit", N_("Go to Next Edit Point")),
     TransportDef("goOut", "markers.goToOut", "goOut", N_("Go to Out (Shift+O)")),
     TransportDef("lift", "sequence.lift", "lift", N_("Lift (;)")),
     TransportDef("extract", "sequence.extract", "extract", N_("Extract (')")),
@@ -108,6 +110,12 @@ def _icon_path(name: str) -> tuple[QPainterPath, QPainterPath]:
     elif name == "stepForward":
         fill.addRect(QRectF(12.5, 4, 2, 10))
         poly((3.5, 4), (3.5, 14), (11, 9), filled=True)
+    elif name in ("prevEdit", "nextEdit"):  # a triangle towards a cut (upstream #1800)
+        x, tip, back = (4.5, 8.5, 15.5) if name == "prevEdit" else (13.5, 9.5, 2.5)
+        poly((x, 3), (x, 15), closed=False)
+        poly((x - 2.5, 3), (x + 2.5, 3), closed=False)
+        poly((x - 2.5, 15), (x + 2.5, 15), closed=False)
+        poly((back, 4), (back, 14), (tip, 9), filled=True)
     elif name == "play":
         poly((5, 3), (5, 15), (15, 9), filled=True)
     elif name == "pause":

@@ -1241,6 +1241,10 @@ class Monitor(QWidget):
             self.run.emit("file.exportFrame", {**target, "time": self.playhead})
         elif command == "playback.loop":
             self.set_view(looping=not self.mv.looping)
+        elif command in ("playhead.prevEdit", "playhead.nextEdit"):
+            if self.playing:  # seek from the shown frame, not from where playback started
+                self.toggle_playback()
+            self.command.emit(command, {})
         else:  # sequence.lift / extract, source.insert / overwrite, media.toggleProxies
             self.command.emit(command, {})
 

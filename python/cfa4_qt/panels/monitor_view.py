@@ -98,7 +98,8 @@ def source_payload(raw: Any) -> dict[str, Any] | None:
     if item is None or start is None or not dur or not (video or audio):
         return None
     return {"item": item, "sourceIn": start, "duration": dur, "video": video, "audio": audio}
-DEFAULT_HIDDEN = ("playback.loop",)  # egui: the Loop button is in the Button Editor, not shown
+# optional buttons: offered by the Button Editor, not shown by default (upstream #1800)
+DEFAULT_HIDDEN = ("playback.loop", "playhead.prevEdit", "playhead.nextEdit")
 
 
 def res_scale(res: str) -> float:

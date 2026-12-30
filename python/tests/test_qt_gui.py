@@ -10421,14 +10421,22 @@ def test_program_monitor_controls_as_egui(app, tmp_path: Path, monkeypatch):
         view_menu = next(a.menu() for a in win.menuBar().actions() if a.menu() and a.menu().objectName() == "menu.View")
         titles = [a.text() for a in view_menu.actions()]
         assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles
-        # the transport row: egui's buttons, Loop only from the Button Editor
+        # the transport row: Loop and the edit point buttons only from the Button Editor
         shown = [d.command for d in mon.transport.shown()]
-        assert shown == [d.command for d in PROGRAM_BUTTONS if d.command != "playback.loop"]
+        optional = {"playback.loop", "playhead.prevEdit", "playhead.nextEdit"}
+        assert shown == [d.command for d in PROGRAM_BUTTONS if d.command not in optional]
         assert all(mon.buttons[d.key].isVisible() for d in mon.transport.shown())
         mon.transport.set_hidden([*mon.mv.hidden, "markers.add"])
         assert not mon.buttons["marker"].isVisible()
         assert "markers.add" in MonitorView.load(settings, "monitor/program").hidden
         mon.transport.set_hidden(["playback.loop"])
+        # Go to Next / Previous Edit Point, once the Button Editor shows them
+        mon.seek(0)
+        assert wait_until(app, lambda: (win.sequence or {}).get("playhead") == 0, 10_000)
+        mon.buttons["nextEdit"].click()
+        assert wait_until(app, lambda: (win.sequence or {}).get("playhead", 0) > 0, 10_000)
+        mon.buttons["prevEdit"].click()
+        assert wait_until(app, lambda: (win.sequence or {}).get("playhead") == 0, 10_000)
         # narrow: what doesn't fit goes to the overflow menu
         mon.transport.resize(220, mon.transport.height())
         assert mon.transport.overflow and mon.transport.more.isVisible()
