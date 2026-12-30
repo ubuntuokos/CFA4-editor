@@ -130,7 +130,18 @@ fn sequence_inspect_reports_frame_holds_and_the_timeline_toggles() {
     s.execute("sequence.showThroughEdits", json!({"on": true})).unwrap();
     let js = s.execute("sequence.inspect", json!({})).unwrap();
     assert_eq!(js["video"][0]["items"][0]["frameHold"], json!(source_in));
-    assert_eq!(js["toggles"], json!({"snapping": !snapping, "linkedSelection": false, "nest": false, "showThroughEdits": true}));
+    assert_eq!(
+        js["toggles"],
+        json!({
+            "snapping": !snapping,
+            "linkedSelection": false,
+            "selectionFollowsPlayhead": false,
+            "nest": false,
+            "showThroughEdits": true,
+            "rippleSequenceMarkers": false,
+            "copyPasteSequenceMarkers": false,
+        })
+    );
 }
 
 #[test]
