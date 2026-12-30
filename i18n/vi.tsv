@@ -7600,3 +7600,12 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	The server asks for a key, which is not supported yet.	Máy chủ yêu cầu khóa, hiện chưa được hỗ trợ.
 	The server does not answer.	Máy chủ không phản hồi.
 	{model} (runs in a cloud)	{model} (chạy trên đám mây)
+	3D View…	Khung nhìn 3D…
+	3D View	Khung nhìn 3D
+	Project camera	Máy quay của dự án
+	Time (s):	Thời gian (giây):
+	Drag to rotate, scroll to zoom.	Kéo để xoay, cuộn để thu phóng.
+	No geometry to draw	Không có hình học để vẽ
+	Shown without animation	Hiển thị không có hoạt ảnh
+	The active animation is missing	Thiếu hoạt ảnh đang dùng
+	Too large for the preview	Quá lớn để xem trước

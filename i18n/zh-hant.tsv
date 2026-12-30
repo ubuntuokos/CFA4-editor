@@ -7599,3 +7599,12 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The server asks for a key, which is not supported yet.	伺服器要求金鑰，目前尚不支援。
 	The server does not answer.	伺服器沒有回應。
 	{model} (runs in a cloud)	{model}（在雲端執行）
+	3D View…	3D 檢視…
+	3D View	3D 檢視
+	Project camera	專案攝影機
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	拖曳旋轉，捲動縮放。
+	No geometry to draw	沒有可繪製的幾何體
+	Shown without animation	顯示時不含動畫
+	The active animation is missing	缺少目前的動畫
+	Too large for the preview	對預覽而言過大

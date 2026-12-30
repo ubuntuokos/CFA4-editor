@@ -7627,3 +7627,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	The server asks for a key, which is not supported yet.	El servidor pide una clave, algo que aún no se admite.
 	The server does not answer.	El servidor no responde.
 	{model} (runs in a cloud)	{model} (se ejecuta en la nube)
+	3D View…	Vista 3D…
+	3D View	Vista 3D
+	Project camera	Cámara del proyecto
+	Time (s):	Tiempo (s):
+	Drag to rotate, scroll to zoom.	Arrastre para girar, use la rueda para ampliar.
+	No geometry to draw	No hay geometría que dibujar
+	Shown without animation	Se muestra sin animación
+	The active animation is missing	Falta la animación activa
+	Too large for the preview	Demasiado grande para la vista previa

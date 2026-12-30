@@ -7600,3 +7600,12 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	The server asks for a key, which is not supported yet.	Сервер тражи кључ, што још није подржано.
 	The server does not answer.	Сервер не одговара.
 	{model} (runs in a cloud)	{model} (ради у облаку)
+	3D View…	3D приказ…
+	3D View	3D приказ
+	Project camera	Камера пројекта
+	Time (s):	Време (s):
+	Drag to rotate, scroll to zoom.	Превуците за ротацију, скролујте за зум.
+	No geometry to draw	Нема геометрије за цртање
+	Shown without animation	Приказано без анимације
+	The active animation is missing	Активна анимација недостаје
+	Too large for the preview	Превелико за преглед

@@ -7608,3 +7608,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The server asks for a key, which is not supported yet.	Server meminta kunci, yang belum didukung.
 	The server does not answer.	Server tidak menjawab.
 	{model} (runs in a cloud)	{model} (berjalan di cloud)
+	3D View…	Tampilan 3D…
+	3D View	Tampilan 3D
+	Project camera	Kamera proyek
+	Time (s):	Waktu (d):
+	Drag to rotate, scroll to zoom.	Seret untuk memutar, gulir untuk memperbesar.
+	No geometry to draw	Tidak ada geometri untuk digambar
+	Shown without animation	Ditampilkan tanpa animasi
+	The active animation is missing	Animasi aktif tidak ditemukan
+	Too large for the preview	Terlalu besar untuk pratinjau

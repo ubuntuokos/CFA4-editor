@@ -7602,3 +7602,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The server asks for a key, which is not supported yet.	Palvelin pyytää avainta, mitä ei vielä tueta.
 	The server does not answer.	Palvelin ei vastaa.
 	{model} (runs in a cloud)	{model} (toimii pilvessä)
+	3D View…	3D-näkymä…
+	3D View	3D-näkymä
+	Project camera	Projektin kamera
+	Time (s):	Aika (s):
+	Drag to rotate, scroll to zoom.	Kierrä vetämällä, zoomaa vierittämällä.
+	No geometry to draw	Ei piirrettävää geometriaa
+	Shown without animation	Näytetään ilman animaatiota
+	The active animation is missing	Aktiivinen animaatio puuttuu
+	Too large for the preview	Liian suuri esikatseluun

@@ -7603,3 +7603,12 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	The server asks for a key, which is not supported yet.	სერვერი ითხოვს გასაღებს, რაც ჯერ არ არის მხარდაჭერილი.
 	The server does not answer.	სერვერი არ პასუხობს.
 	{model} (runs in a cloud)	{model} (მუშაობს ღრუბელში)
+	3D View…	3D ხედი…
+	3D View	3D ხედი
+	Project camera	პროექტის კამერა
+	Time (s):	დრო (წმ):
+	Drag to rotate, scroll to zoom.	მოსატრიალებლად გადაათრიეთ, მასშტაბირებისთვის გადაახვიეთ.
+	No geometry to draw	დასახატი გეომეტრია არ არის
+	Shown without animation	ნაჩვენებია ანიმაციის გარეშე
+	The active animation is missing	აქტიური ანიმაცია აკლია
+	Too large for the preview	გადახედვისთვის მეტისმეტად დიდია

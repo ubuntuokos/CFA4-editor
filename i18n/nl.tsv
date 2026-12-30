@@ -7600,3 +7600,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	The server asks for a key, which is not supported yet.	De server vraagt om een sleutel, wat nog niet wordt ondersteund.
 	The server does not answer.	De server antwoordt niet.
 	{model} (runs in a cloud)	{model} (draait in een cloud)
+	3D View…	3D-weergave…
+	3D View	3D-weergave
+	Project camera	Projectcamera
+	Time (s):	Tijd (s):
+	Drag to rotate, scroll to zoom.	Sleep om te draaien, scrol om te zoomen.
+	No geometry to draw	Geen geometrie om te tekenen
+	Shown without animation	Weergegeven zonder animatie
+	The active animation is missing	De actieve animatie ontbreekt
+	Too large for the preview	Te groot voor het voorbeeld

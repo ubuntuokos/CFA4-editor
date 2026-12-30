@@ -103,11 +103,15 @@ impl Viewport3d {
 
     /// Draw `meshes` (world coordinates) from the first camera of `scene` into packed RGBA8.
     /// Without a camera the view is framed around the meshes.
-    pub fn draw(&mut self, scene: &EvaluatedScene, meshes: &[MeshGeometry], width: u32, height: u32) -> Result<Vec<u8>, String> {
+    /// With `orbit` the view circles the meshes instead of using the scene's camera.
+    pub fn draw(&mut self, scene: &EvaluatedScene, meshes: &[MeshGeometry], orbit: Option<Orbit>, width: u32, height: u32) -> Result<Vec<u8>, String> {
         let width = width.clamp(16, 1920);
         let height = height.clamp(16, 1080);
         let merged = merge(meshes)?;
-        let camera = scene.cameras.first().cloned().unwrap_or_else(|| framing(merged.as_ref()));
+        let camera = match (orbit, scene.cameras.first()) {
+            (None, Some(camera)) => camera.clone(),
+            (orbit, _) => framing(merged.as_ref(), orbit.unwrap_or_default()),
+        };
         let light = scene.lights.first();
         let uploaded = match merged {
             Some(mesh) => Some(MeshGpu::upload(&self.device, &self.queue, &mesh)?),
@@ -255,6 +259,32 @@ impl MeshGpu {
     }
 }
 
+/// A free view around the meshes: angles in radians, `zoom` > 1 comes closer.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Orbit {
+    pub yaw: f64,
+    pub pitch: f64,
+    pub zoom: f64,
+}
+
+impl Default for Orbit {
+    fn default() -> Self {
+        Orbit { yaw: 0.0, pitch: 0.0, zoom: 1.0 }
+    }
+}
+
+impl Orbit {
+    /// Finite and in range, whatever the input was.
+    fn bounded(self) -> Self {
+        let finite = |v: f64, or: f64| if v.is_finite() { v } else { or };
+        Orbit {
+            yaw: finite(self.yaw, 0.0) % std::f64::consts::TAU,
+            pitch: finite(self.pitch, 0.0).clamp(-1.5, 1.5),
+            zoom: finite(self.zoom, 1.0).clamp(0.1, 20.0),
+        }
+    }
+}
+
 /// Most vertices one preview frame draws.
 const MAX_VERTICES: usize = 4_000_000;
 
@@ -272,8 +302,10 @@ fn merge(meshes: &[MeshGeometry]) -> Result<Option<MeshGeometry>, String> {
     Ok((!out.indices.is_empty()).then_some(out))
 }
 
-/// A camera on +Z that sees the bounds of `mesh` (the origin when there is none).
-fn framing(mesh: Option<&MeshGeometry>) -> Camera {
+/// A camera that sees the bounds of `mesh` (the origin when there is none) from `orbit`; the
+/// default orbit looks from +Z.
+fn framing(mesh: Option<&MeshGeometry>, orbit: Orbit) -> Camera {
+    let orbit = orbit.bounded();
     let mut camera = Camera::new(0, "default".into(), "Camera".into());
     let (mut lo, mut hi) = ([f32::MAX; 3], [f32::MIN; 3]);
     for p in mesh.iter().flat_map(|m| &m.positions).filter(|p| p.iter().all(|x| x.is_finite())) {
@@ -287,8 +319,13 @@ fn framing(mesh: Option<&MeshGeometry>) -> Camera {
     }
     let center = [0, 1, 2].map(|i| f64::from(lo[i]) * 0.5 + f64::from(hi[i]) * 0.5);
     let radius = [0, 1, 2].map(|i| f64::from(hi[i]) - f64::from(lo[i])).iter().map(|x| x * x).sum::<f64>().sqrt().max(0.01) * 0.5;
-    let distance = radius / (camera.vfov_rad() * 0.5).sin().max(0.05) * 1.1;
-    camera.transform.translation = [center[0], center[1], center[2] + distance];
+    let distance = radius / (camera.vfov_rad() * 0.5).sin().max(0.05) * 1.1 / orbit.zoom;
+    let (sy, cy) = orbit.yaw.sin_cos();
+    let (sp, cp) = orbit.pitch.sin_cos();
+    camera.transform.translation = [center[0] + distance * cp * sy, center[1] + distance * sp, center[2] + distance * cp * cy];
+    // yaw about +Y, then pitch about the camera's own X
+    let (hy, hp) = (orbit.yaw * 0.5, -orbit.pitch * 0.5);
+    camera.transform.rotation = [hy.cos() * hp.sin(), hy.sin() * hp.cos(), -hy.sin() * hp.sin(), hy.cos() * hp.cos()];
     camera.near = (distance - radius * 2.0).max(distance * 0.001);
     camera.far = distance + radius * 4.0;
     camera
@@ -452,15 +489,21 @@ mod tests {
         cam.transform.translation = [0.0, 0.0, 2.2];
         scene.cameras.push(cam);
         let ev = scene.evaluate(Tick::ZERO);
-        let px = gpu.draw(&ev, &[], 64, 64).expect("draw");
+        let px = gpu.draw(&ev, &[], None, 64, 64).expect("draw");
         let lit = px.chunks_exact(4).filter(|p| p[0] > 40).count();
         assert!(lit > 10, "expected a visible preview, lit={lit}");
 
         // a triangle far from the origin and no camera: the view is framed around it
         let tri = MeshGeometry { positions: vec![[99.0, 99.0, 0.0], [101.0, 99.0, 0.0], [100.0, 101.0, 0.0]], indices: vec![0, 1, 2] };
         let empty = Scene3d::default().evaluate(Tick::ZERO);
-        let px = gpu.draw(&empty, &[tri], 64, 64).expect("draw");
+        let px = gpu.draw(&empty, std::slice::from_ref(&tri), None, 64, 64).expect("draw");
         let center = px.get((32 * 64 + 32) * 4).copied().unwrap_or(0);
         assert!(center > 25, "expected the framed triangle in the middle, {center}");
+
+        // the free view turned a little still sees it, also with a project camera in the scene
+        let orbit = Orbit { yaw: 0.6, pitch: 0.4, zoom: 1.0 };
+        let px = gpu.draw(&ev, &[tri], Some(orbit), 64, 64).expect("draw");
+        let center = px.get((32 * 64 + 32) * 4).copied().unwrap_or(0);
+        assert!(center > 25, "expected the orbited triangle in the middle, {center}");
     }
 }

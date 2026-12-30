@@ -7597,3 +7597,12 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	The server asks for a key, which is not supported yet.	服务器要求提供密钥，目前尚不支持。
 	The server does not answer.	服务器没有响应。
 	{model} (runs in a cloud)	{model}（在云端运行）
+	3D View…	3D 视图…
+	3D View	3D 视图
+	Project camera	项目摄像机
+	Time (s):	时间（秒）：
+	Drag to rotate, scroll to zoom.	拖动旋转，滚动缩放。
+	No geometry to draw	没有可绘制的几何体
+	Shown without animation	显示时不含动画
+	The active animation is missing	缺少当前动画
+	Too large for the preview	对预览来说过大

@@ -7920,3 +7920,12 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The server asks for a key, which is not supported yet.	A szerver kulcsot kér, ez még nem támogatott.
 	The server does not answer.	A szerver nem válaszol.
 	{model} (runs in a cloud)	{model} (felhőben fut)
+	3D View…	3D nézet…
+	3D View	3D nézet
+	Project camera	Projektkamera
+	Time (s):	Idő (s):
+	Drag to rotate, scroll to zoom.	Húzással forgat, görgetéssel nagyít.
+	No geometry to draw	Nincs kirajzolható geometria
+	Shown without animation	Animáció nélkül látható
+	The active animation is missing	Az aktív animáció hiányzik
+	Too large for the preview	Túl nagy az előnézethez

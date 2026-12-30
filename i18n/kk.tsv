@@ -7602,3 +7602,12 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The server asks for a key, which is not supported yet.	Сервер кілт сұрайды, бұған әзірге қолдау жоқ.
 	The server does not answer.	Сервер жауап бермейді.
 	{model} (runs in a cloud)	{model} (бұлтта жұмыс істейді)
+	3D View…	3D көрінісі…
+	3D View	3D көрінісі
+	Project camera	Жоба камерасы
+	Time (s):	Уақыт (с):
+	Drag to rotate, scroll to zoom.	Бұру үшін сүйреңіз, масштабтау үшін айналдырыңыз.
+	No geometry to draw	Сызатын геометрия жоқ
+	Shown without animation	Анимациясыз көрсетілген
+	The active animation is missing	Белсенді анимация жоқ
+	Too large for the preview	Алдын ала қарау үшін тым үлкен

@@ -7594,3 +7594,12 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	The server asks for a key, which is not supported yet.	서버가 키를 요구하지만 아직 지원되지 않습니다.
 	The server does not answer.	서버가 응답하지 않습니다.
 	{model} (runs in a cloud)	{model} (클라우드에서 실행)
+	3D View…	3D 보기…
+	3D View	3D 보기
+	Project camera	프로젝트 카메라
+	Time (s):	시간(초):
+	Drag to rotate, scroll to zoom.	드래그하여 회전하고 스크롤하여 확대/축소합니다.
+	No geometry to draw	그릴 지오메트리가 없습니다
+	Shown without animation	애니메이션 없이 표시됨
+	The active animation is missing	활성 애니메이션이 없습니다
+	Too large for the preview	미리보기에는 너무 큽니다

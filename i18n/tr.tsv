@@ -7601,3 +7601,12 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The server asks for a key, which is not supported yet.	Sunucu bir anahtar istiyor; bu henüz desteklenmiyor.
 	The server does not answer.	Sunucu yanıt vermiyor.
 	{model} (runs in a cloud)	{model} (bulutta çalışıyor)
+	3D View…	3B Görünüm…
+	3D View	3B Görünüm
+	Project camera	Proje kamerası
+	Time (s):	Süre (sn):
+	Drag to rotate, scroll to zoom.	Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.
+	No geometry to draw	Çizilecek geometri yok
+	Shown without animation	Animasyonsuz gösteriliyor
+	The active animation is missing	Etkin animasyon eksik
+	Too large for the preview	Önizleme için çok büyük

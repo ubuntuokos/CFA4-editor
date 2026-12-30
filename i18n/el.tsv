@@ -7602,3 +7602,12 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The server asks for a key, which is not supported yet.	Ο διακομιστής ζητά κλειδί, κάτι που δεν υποστηρίζεται ακόμη.
 	The server does not answer.	Ο διακομιστής δεν απαντά.
 	{model} (runs in a cloud)	{model} (εκτελείται στο νέφος)
+	3D View…	Προβολή 3D…
+	3D View	Προβολή 3D
+	Project camera	Κάμερα έργου
+	Time (s):	Χρόνος (s):
+	Drag to rotate, scroll to zoom.	Σύρετε για περιστροφή, κυλήστε για ζουμ.
+	No geometry to draw	Δεν υπάρχει γεωμετρία για σχεδίαση
+	Shown without animation	Εμφανίζεται χωρίς κίνηση
+	The active animation is missing	Η ενεργή κίνηση λείπει
+	Too large for the preview	Πολύ μεγάλο για την προεπισκόπηση

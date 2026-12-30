@@ -7603,3 +7603,12 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	The server asks for a key, which is not supported yet.	Сървърът иска ключ, което още не се поддържа.
 	The server does not answer.	Сървърът не отговаря.
 	{model} (runs in a cloud)	{model} (работи в облак)
+	3D View…	3D изглед…
+	3D View	3D изглед
+	Project camera	Камера на проекта
+	Time (s):	Време (s):
+	Drag to rotate, scroll to zoom.	Плъзнете за завъртане, превъртете за мащабиране.
+	No geometry to draw	Няма геометрия за изчертаване
+	Shown without animation	Показано без анимация
+	The active animation is missing	Активната анимация липсва
+	Too large for the preview	Твърде голямо за прегледа

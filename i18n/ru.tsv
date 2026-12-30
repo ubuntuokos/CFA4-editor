@@ -7583,3 +7583,12 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	The server asks for a key, which is not supported yet.	Сервер требует ключ, а это пока не поддерживается.
 	The server does not answer.	Сервер не отвечает.
 	{model} (runs in a cloud)	{model} (работает в облаке)
+	3D View…	3D-вид…
+	3D View	3D-вид
+	Project camera	Камера проекта
+	Time (s):	Время (с):
+	Drag to rotate, scroll to zoom.	Перетаскивайте для поворота, прокручивайте для масштаба.
+	No geometry to draw	Нет геометрии для отрисовки
+	Shown without animation	Показано без анимации
+	The active animation is missing	Активная анимация отсутствует
+	Too large for the preview	Слишком большой объект для просмотра

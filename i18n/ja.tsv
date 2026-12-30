@@ -7609,3 +7609,12 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The server asks for a key, which is not supported yet.	サーバーがキーを要求していますが、まだ対応していません。
 	The server does not answer.	サーバーが応答しません。
 	{model} (runs in a cloud)	{model}（クラウドで実行）
+	3D View…	3D ビュー…
+	3D View	3D ビュー
+	Project camera	プロジェクトのカメラ
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	ドラッグで回転、スクロールでズーム。
+	No geometry to draw	描画するジオメトリがありません
+	Shown without animation	アニメーションなしで表示
+	The active animation is missing	有効なアニメーションがありません
+	Too large for the preview	プレビューには大きすぎます
