@@ -7093,6 +7093,21 @@ export.summary	Low	låg
 	Manual setup. CFA4 runs none of these commands.	Manuell inställning. CFA4 kör inget av dessa kommandon.
 	Install preview (not run)	Förhandsvisning av installation (körs inte)
 	Undo preview (not run)	Förhandsvisning av ångra (körs inte)
+	Ticked attributes are removed.	Markerade attribut tas bort.
+	Three-Way Color Corrector	Trevägs färgkorrigering
+	Tonal Range	Tonområde
+	Shadow Hue	Skuggor: Nyans
+	Shadow Balance	Skuggor: Balans
+	Shadow Level	Skuggor: Nivå
+	Shadow Softness	Skuggor: Mjukhet
+	Midtone Hue	Mellantoner: Nyans
+	Midtone Balance	Mellantoner: Balans
+	Midtone Level	Mellantoner: Nivå
+	Highlight Hue	Högdagrar: Nyans
+	Highlight Balance	Högdagrar: Balans
+	Highlight Level	Högdagrar: Nivå
+	Highlight Softness	Högdagrar: Mjukhet
+	Maintain Audio Pitch	Behåll ljudets tonhöjd
 	Humanoid profile	Humanoid profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Teknisk kontroll av animationen, inte en medicinsk eller biomekanisk bedömning.
@@ -7660,6 +7675,24 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Stop color	Stoppets färg
 	Add stop	Lägg till stopp
 	Remove stop	Ta bort stopp
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateral oskärpa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Gör översta klippet överordnat
+	Clear Parent	Ta bort överordnad
+	Null Object	Tomt objekt
+	Set Parent	Ange överordnad
+	New Null Object	Nytt tomt objekt
+	Open in Editor	Öppna i redigeraren
+	Place the credits in a new project in the CFA4 editor, with your edits	Lägger eftertexterna med dina ändringar i ett nytt projekt i CFA4-redigeraren
+	Opening in the editor…	Öppnar i redigeraren…
+	Edit in CFA4 Credits…	Redigera i CFA4 Eftertexter…
+	Opened in CFA4 Credits: {file}	Öppnat i CFA4 Eftertexter: {file}
+	CFA4 Credits could not be started.	CFA4 Eftertexter kunde inte startas.
+	Zoom to Fit	Anpassa till vyn
+	Lock this curve against dragging	Lås kurvan mot dragning
+	Hide this curve	Dölj denna kurva
+	Show the other open curves here	Visa de andra öppna kurvorna här
 	Compatibility Report…	Kompatibilitetsrapport…
 	Save Compatibility Report	Spara kompatibilitetsrapport
 	The report could not be saved: {error}	Rapporten kunde inte sparas: {error}

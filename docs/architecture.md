@@ -33,6 +33,8 @@ Design principles:
      DCP validation: dcp-validate · dcp-inspect · DCP mastering: dcpomatic · downloads: fetch-client · account sign-in: account-client · media host: media-host-client
  L2  tasks (cfa4-tasks) · assurance (cfa4-assurance) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · face · tts · tts-text · hte · humanize · creative-workflow (cfa4-creative-workflow)
  L1  frame · io-core · capture · media · project · camera-core · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · adapters (cfa4-adapters) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog
+ L2  tasks (cfa4-tasks) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · face · tts · tts-text · hte · creative-workflow (cfa4-creative-workflow)
+ L1  frame · io-core · capture · media · project · camera-core · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · adapters (cfa4-adapters) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog · brush
  L0  foundation: time · geom · color · bitstream · testkit (dev-dependency only)
      codecs/containers: isobmff · matroska · mxf · cfb · mpegts · st2110 · ogg · h264 · h264enc · hevc · vp9 · av1 · mpeg2v · dv · lcevc · prores · dnx · apv · dng · aac · ac3 · dts · mpa · opus
      documents: dcp
@@ -46,6 +48,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 |---|---|---|
 | `time` | L0 | `Tick`, `FrameRate`, `TimeRange`, timecode parse/format (NDF/DF, frames, feet+frames, samples) |
 | `geom` | L0 | `Vec2`, `Rect`, `Affine`, Motion-transform composition |
+| `brush` | L1 | `cfa4-brush`: raster brush engine adapter: checked MyPaint `.myb` presets, pointer strokes onto a bounded tiled canvas over the vendored `hokusai-core` (`vendor/hokusai-core`, per-event work limits) ([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-IMAGE-INTELLIGENCE-001.md) K2.3) |
 | `color` | L0 | colour spaces, transfer functions, YUV↔RGB matrices, LUTs |
 | `bitstream` | L0 | bit reader/writer, Exp-Golomb, emulation prevention |
 | `isobmff` | L0 | MP4/MOV demux and mux |

@@ -7074,6 +7074,21 @@
 	Manual setup. CFA4 runs none of these commands.	Ручная настройка. CFA4 не выполняет ни одну из этих команд.
 	Install preview (not run)	Предпросмотр установки (не выполняется)
 	Undo preview (not run)	Предпросмотр отмены (не выполняется)
+	Ticked attributes are removed.	Отмеченные атрибуты удаляются.
+	Three-Way Color Corrector	Трёхполосный цветокорректор
+	Tonal Range	Тональный диапазон
+	Shadow Hue	Тени: Тон
+	Shadow Balance	Тени: Баланс
+	Shadow Level	Тени: Уровень
+	Shadow Softness	Тени: Мягкость
+	Midtone Hue	Средние тона: Тон
+	Midtone Balance	Средние тона: Баланс
+	Midtone Level	Средние тона: Уровень
+	Highlight Hue	Света: Тон
+	Highlight Balance	Света: Баланс
+	Highlight Level	Света: Уровень
+	Highlight Softness	Света: Мягкость
+	Maintain Audio Pitch	Сохранять высоту тона
 	Humanoid profile	Профиль гуманоида
 	Profile:	Профиль:
 	Technical animation check, not a medical or biomechanical assessment.	Техническая проверка анимации, а не медицинская или биомеханическая оценка.
@@ -7641,6 +7656,24 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Stop color	Цвет точки
 	Add stop	Добавить точку
 	Remove stop	Удалить точку
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Билатеральное размытие
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Сделать верхний клип родительским
+	Clear Parent	Убрать родителя
+	Null Object	Пустой объект
+	Set Parent	Назначить родителя
+	New Null Object	Новый пустой объект
+	Open in Editor	Открыть в редакторе
+	Place the credits in a new project in the CFA4 editor, with your edits	Помещает титры с вашими правками в новый проект в редакторе CFA4
+	Opening in the editor…	Открытие в редакторе…
+	Edit in CFA4 Credits…	Править в CFA4 Титры…
+	Opened in CFA4 Credits: {file}	Открыто в CFA4 Титры: {file}
+	CFA4 Credits could not be started.	Не удалось запустить CFA4 Титры.
+	Zoom to Fit	Вписать в окно
+	Lock this curve against dragging	Запретить перетаскивание кривой
+	Hide this curve	Скрыть эту кривую
+	Show the other open curves here	Показать здесь другие открытые кривые
 	Compatibility Report…	Отчёт о совместимости…
 	Save Compatibility Report	Сохранить отчёт о совместимости
 	The report could not be saved: {error}	Не удалось сохранить отчёт: {error}

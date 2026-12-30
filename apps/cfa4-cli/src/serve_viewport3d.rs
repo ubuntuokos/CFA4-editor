@@ -6,7 +6,7 @@
 
 use cfa4_engine::Session;
 use cfa4_engine::viewport3d::{self, AdapterState};
-use cfa4_engine::viewport3d_geometry::{GeometryCache, scene_meshes};
+use cfa4_engine::viewport3d_geometry::{GeometryCache, gizmo_frame, scene_meshes};
 use cfa4_gpu::{Orbit, Viewport3d};
 use serde_json::{Value, json};
 
@@ -70,13 +70,23 @@ pub fn render(s: &mut Session, params: &Value) -> Result<(Value, Vec<u8>), Strin
         evaluated.cameras.swap(0, i);
     }
     let drawn = ASSETS.with(|a| scene_meshes(s, &evaluated, time, &mut a.borrow_mut(), &selection));
+    // one selected node gets a move gizmo
+    let gizmo_at = match selection.as_slice() {
+        [uuid] => gizmo_frame(&s.project.scene3d.nodes, uuid),
+        _ => None,
+    };
+    let mut gizmo = None;
     let pixels = GPU.with(|slot| {
         let mut gpu = slot.borrow_mut();
         if gpu.is_none() {
             *gpu = Some(Viewport3d::open()?);
         }
         match gpu.as_mut() {
-            Some(v) => v.draw(&evaluated, &drawn.meshes, &drawn.selected, orbit, width, height),
+            Some(v) => {
+                let pixels = v.draw(&evaluated, &drawn.meshes, &drawn.selected, orbit, width, height)?;
+                gizmo = gizmo_at.and_then(|(origin, axes)| v.gizmo(origin, axes, width, height));
+                Ok::<_, String>(pixels)
+            }
             None => Err("viewport GPU missing".into()),
         }
     })?;
@@ -87,6 +97,7 @@ pub fn render(s: &mut Session, params: &Value) -> Result<(Value, Vec<u8>), Strin
         "revision": s.project.scene3d.revision,
         "time": time.0,
         "preview": true,
+        "gizmo": gizmo.map(|g| json!({"origin": g.origin, "tips": g.tips, "step": g.step})),
         "warnings": drawn.warnings.iter().map(|(asset, code)| json!({"asset": asset, "code": code})).collect::<Vec<_>>(),
     });
     Ok((meta, pixels))

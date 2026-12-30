@@ -7036,6 +7036,22 @@ export.summary	Low	తక్కువ
 	Manual setup. CFA4 runs none of these commands.	మాన్యువల్ సెటప్. CFA4 ఈ ఆదేశాలలో ఏదీ అమలు చేయదు.
 	Install preview (not run)	ఇన్‌స్టాలేషన్ ప్రివ్యూ (అమలు చేయబడదు)
 	Undo preview (not run)	రద్దు ప్రివ్యూ (అమలు చేయబడదు)
+	Ticked attributes are removed.	టిక్ చేసిన లక్షణాలు తీసివేయబడతాయి.
+	Three-Way Color Corrector	మూడు-మార్గాల రంగు సవరణ
+	Tonal Range	టోనల్ పరిధి
+	Shadow Hue	నీడలు: హ్యూ
+	Shadow Balance	నీడలు: బ్యాలెన్స్
+	Shadow Level	నీడలు: స్థాయి
+	Shadow Softness	నీడలు: మెత్తదనం
+	Shadow Threshold	నీడలు: థ్రెషోల్డ్
+	Midtone Hue	మిడ్‌టోన్స్: హ్యూ
+	Midtone Balance	మిడ్‌టోన్స్: బ్యాలెన్స్
+	Midtone Level	మిడ్‌టోన్స్: స్థాయి
+	Highlight Hue	హైలైట్స్: హ్యూ
+	Highlight Balance	హైలైట్స్: బ్యాలెన్స్
+	Highlight Level	హైలైట్స్: స్థాయి
+	Highlight Softness	హైలైట్స్: మెత్తదనం
+	Maintain Audio Pitch	ఆడియో పిచ్‌ను నిలిపి ఉంచు
 	Humanoid profile	మానవాకృతి ప్రొఫైల్
 	Profile:	ప్రొఫైల్:
 	Technical animation check, not a medical or biomechanical assessment.	ఇది యానిమేషన్ సాంకేతిక తనిఖీ మాత్రమే, వైద్య లేదా జీవయాంత్రిక మూల్యాంకనం కాదు.
@@ -7603,6 +7619,24 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Stop color	స్టాప్ రంగు
 	Add stop	స్టాప్‌ను జోడించు
 	Remove stop	స్టాప్‌ను తీసివేయి
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	ద్విపార్శ్వ బ్లర్
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	పై క్లిప్‌ను పేరెంట్‌గా చేయి
+	Clear Parent	పేరెంట్‌ను తొలగించు
+	Null Object	ఖాళీ వస్తువు
+	Set Parent	పేరెంట్‌ను సెట్ చేయి
+	New Null Object	కొత్త ఖాళీ వస్తువు
+	Open in Editor	ఎడిటర్‌లో తెరువు
+	Place the credits in a new project in the CFA4 editor, with your edits	మీ సవరణలతో క్రెడిట్స్‌ను CFA4 ఎడిటర్‌లోని కొత్త ప్రాజెక్ట్‌లో ఉంచుతుంది
+	Opening in the editor…	ఎడిటర్‌లో తెరుస్తోంది…
+	Edit in CFA4 Credits…	CFA4 క్రెడిట్స్‌లో సవరించు…
+	Opened in CFA4 Credits: {file}	CFA4 క్రెడిట్స్‌లో తెరవబడింది: {file}
+	CFA4 Credits could not be started.	CFA4 క్రెడిట్స్‌ను ప్రారంభించలేకపోయాము.
+	Zoom to Fit	వీక్షణకు సరిపోల్చు
+	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
+	Hide this curve	ఈ వక్రరేఖను దాచు
+	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
 	Compatibility Report…	అనుకూలత నివేదిక…
 	Save Compatibility Report	అనుకూలత నివేదికను సేవ్ చేయి
 	The report could not be saved: {error}	నివేదికను సేవ్ చేయలేకపోయాం: {error}

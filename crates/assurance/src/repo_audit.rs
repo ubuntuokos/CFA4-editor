@@ -6,7 +6,10 @@ use std::path::PathBuf;
 
 use serde::Deserialize;
 
-use crate::collect::{Recorder, ai, blocked, database, hardware, interfaces, license, media, models, modules, not_applicable, not_tested, qt, security};
+use crate::collect::{
+    Recorder, ai, blocked, database, hardware, interfaces, license, media, models, modules, not_applicable, not_tested, packaging, qt, release, repro,
+    security, testing,
+};
 use crate::github::Transport;
 use crate::{AssuranceError, Outcome, Reason, RuleSet, Run, RunBuilder, RunMeta, ci_import, repo, sarif};
 
@@ -37,6 +40,9 @@ pub struct RepoConfig {
     /// The CI step that runs `cargo xtask assets`.
     #[serde(default)]
     pub asset_jobs: Vec<String>,
+    /// The CI jobs that are the required gates of a commit, tests included.
+    #[serde(default)]
+    pub test_jobs: Vec<String>,
     /// The plans repository.
     #[serde(default)]
     pub plans: bool,
@@ -207,6 +213,16 @@ fn check(id: &str, context: &Context<'_>, sources: &Sources<'_>, rec: Recorder<'
         },
         "CAR-LIC-002" => ci_rule(&full, clone, sources, &config.asset_jobs, "assets", rec),
         "CAR-LIC-003" => clone.map_or_else(no_clone, |c| license::patent_register(c, rec)),
+        "CAR-TEST-001" => ci_rule(&full, clone, sources, &config.test_jobs, "gates", rec),
+        "CAR-TEST-002" => Ok(testing::coverage()),
+        "CAR-TEST-003" => clone.map_or_else(no_clone, |c| repro::pinned_inputs(c, rec)),
+        "CAR-PKG-001" => clone.map_or_else(no_clone, |c| packaging::formats(c, rec)),
+        "CAR-PKG-002" => Ok(clone.map_or_else(|| blocked(Reason::NoAccess, "there is no local clone"), packaging::install)),
+        "CAR-REL-001" => clone.map_or_else(no_clone, |c| release::f9_gate(c, owner, rec)),
+        "CAR-REL-002" => match sources.github {
+            Some(t) => release::published(t, &full, rec),
+            None => offline(),
+        },
         _ => Ok(not_tested(Reason::NotImplemented, "no collector for this rule yet")),
     }
 }

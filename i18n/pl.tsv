@@ -7091,6 +7091,21 @@ export.summary	Low	niska
 	Manual setup. CFA4 runs none of these commands.	Konfiguracja ręczna. CFA4 nie uruchamia żadnego z tych poleceń.
 	Install preview (not run)	Podgląd instalacji (nie jest uruchamiany)
 	Undo preview (not run)	Podgląd cofnięcia (nie jest uruchamiany)
+	Ticked attributes are removed.	Zaznaczone atrybuty zostaną usunięte.
+	Three-Way Color Corrector	Trójdrożna korekcja kolorów
+	Tonal Range	Zakres tonalny
+	Shadow Hue	Cienie: Barwa
+	Shadow Balance	Cienie: Równowaga
+	Shadow Level	Cienie: Poziom
+	Shadow Softness	Cienie: Miękkość
+	Midtone Hue	Półtony: Barwa
+	Midtone Balance	Półtony: Równowaga
+	Midtone Level	Półtony: Poziom
+	Highlight Hue	Światła: Barwa
+	Highlight Balance	Światła: Równowaga
+	Highlight Level	Światła: Poziom
+	Highlight Softness	Światła: Miękkość
+	Maintain Audio Pitch	Zachowaj wysokość dźwięku
 	Humanoid profile	Profil humanoidalny
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Techniczna kontrola animacji, nie ocena medyczna ani biomechaniczna.
@@ -7658,6 +7673,24 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Stop color	Kolor punktu
 	Add stop	Dodaj punkt
 	Remove stop	Usuń punkt
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Rozmycie bilateralne
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Ustaw górny klip jako nadrzędny
+	Clear Parent	Usuń element nadrzędny
+	Null Object	Obiekt pusty
+	Set Parent	Ustaw element nadrzędny
+	New Null Object	Nowy obiekt pusty
+	Open in Editor	Otwórz w edytorze
+	Place the credits in a new project in the CFA4 editor, with your edits	Umieszcza napisy z twoimi zmianami w nowym projekcie w edytorze CFA4
+	Opening in the editor…	Otwieranie w edytorze…
+	Edit in CFA4 Credits…	Edytuj w CFA4 Napisy końcowe…
+	Opened in CFA4 Credits: {file}	Otwarto w CFA4 Napisy końcowe: {file}
+	CFA4 Credits could not be started.	Nie udało się uruchomić CFA4 Napisy końcowe.
+	Zoom to Fit	Dopasuj do widoku
+	Lock this curve against dragging	Zablokuj krzywą przed przeciąganiem
+	Hide this curve	Ukryj tę krzywą
+	Show the other open curves here	Pokaż tutaj pozostałe otwarte krzywe
 	Compatibility Report…	Raport zgodności…
 	Save Compatibility Report	Zapisz raport zgodności
 	The report could not be saved: {error}	Nie można zapisać raportu: {error}

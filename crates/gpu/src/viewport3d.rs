@@ -9,6 +9,8 @@ use cfa4_project::scene3d::{Camera, EvaluatedScene, Light, Scene3d};
 
 /// Off-screen wgpu 30 viewport.
 pub struct Viewport3d {
+    /// The camera of the last drawn frame.
+    camera: Option<Camera>,
     device: wgpu::Device,
     queue: wgpu::Queue,
     pipeline: wgpu::RenderPipeline,
@@ -90,6 +92,7 @@ impl Viewport3d {
         });
         let mesh = MeshGpu::upload(&device, &queue, &merge(&cube_geometry()?.meshes.iter().collect::<Vec<_>>())?.ok_or("empty cube")?)?;
         Ok(Self {
+            camera: None,
             device,
             queue,
             pipeline,
@@ -125,6 +128,7 @@ impl Viewport3d {
             (orbit, _) => framing(merged.as_ref(), orbit.unwrap_or_default()),
         };
         let light = scene.lights.first();
+        self.camera = Some(camera.clone());
         let uploaded = match merged {
             Some(mesh) => Some(MeshGpu::upload(&self.device, &self.queue, &mesh)?),
             None => None,
@@ -132,6 +136,13 @@ impl Viewport3d {
         let drawn = uploaded.as_ref().unwrap_or(&self.mesh);
         let split = if uploaded.is_some() { u32::try_from(split).unwrap_or(u32::MAX).min(drawn.index_count) } else { drawn.index_count };
         self.draw_camera(drawn, split, &camera, light, width, height)
+    }
+
+    /// Where a move gizmo at `origin` shows in the last drawn frame of this size. `axes` are the
+    /// world directions of one unit of the three coordinates that dragging changes. `None` before
+    /// the first frame or when the origin is behind the camera.
+    pub fn gizmo(&self, origin: [f64; 3], axes: [[f64; 3]; 3], width: u32, height: u32) -> Option<Gizmo> {
+        gizmo_in(self.camera.as_ref()?, origin, axes, width.clamp(16, 1920), height.clamp(16, 1080))
     }
 
     fn draw_camera(&self, mesh: &MeshGpu, split: u32, camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Result<Vec<u8>, String> {
@@ -390,7 +401,39 @@ fn cube_glb() -> Vec<u8> {
     out
 }
 
-fn uniforms(camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Vec<u8> {
+/// A move gizmo in frame pixels.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Gizmo {
+    pub origin: [f32; 2],
+    /// The point `step` units along each axis; `None` when it is behind the camera.
+    pub tips: [Option<[f32; 2]>; 3],
+    pub step: f64,
+}
+
+fn gizmo_in(camera: &Camera, origin: [f64; 3], axes: [[f64; 3]; 3], width: u32, height: u32) -> Option<Gizmo> {
+    let mvp = view_projection(camera, width, height);
+    let screen = |p: [f64; 3]| {
+        let [x, y, z] = p.map(|v| v as f32);
+        let clip = |row: usize| [x, y, z, 1.0].iter().enumerate().map(|(k, v)| mvp.get(k * 4 + row).copied().unwrap_or(0.0) * v).sum::<f32>();
+        let w = clip(3);
+        let at = [(clip(0) / w * 0.5 + 0.5) * width as f32, (0.5 - clip(1) / w * 0.5) * height as f32];
+        (w > 1e-6 && at.iter().all(|v| v.is_finite())).then_some(at)
+    };
+    let eye = camera.transform.translation;
+    let distance = origin.iter().zip(eye).map(|(a, b)| (a - b) * (a - b)).sum::<f64>().sqrt();
+    // a tenth of the distance: long enough on screen, short enough to stay nearly linear
+    let step = (distance * 0.1).max(1e-3);
+    let tips = axes.map(|axis| {
+        let mut tip = origin;
+        for (t, d) in tip.iter_mut().zip(axis) {
+            *t += d * step;
+        }
+        screen(tip)
+    });
+    Some(Gizmo { origin: screen(origin)?, tips, step })
+}
+
+fn view_projection(camera: &Camera, width: u32, height: u32) -> [f32; 16] {
     let aspect = if height == 0 { camera.aspect as f32 } else { width as f32 / height as f32 };
     let proj = match camera.kind {
         cfa4_project::scene3d::CameraKind::Perspective => perspective(camera.vfov_rad() as f32, aspect, camera.near as f32, camera.far as f32),
@@ -400,7 +443,11 @@ fn uniforms(camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> 
     let fwd = Scene3d::camera_forward(camera);
     let target = [eye[0] + fwd[0] as f32, eye[1] + fwd[1] as f32, eye[2] + fwd[2] as f32];
     let view = look_at(eye, target, [0.0, 1.0, 0.0]);
-    let mvp = mul4(&proj, &view);
+    mul4(&proj, &view)
+}
+
+fn uniforms(camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Vec<u8> {
+    let mvp = view_projection(camera, width, height);
     let (lx, ly, lz, intensity) = match light {
         Some(l) => (l.transform.translation[0] as f32, l.transform.translation[1] as f32, l.transform.translation[2] as f32, l.intensity as f32),
         None => (0.35, 0.8, 0.45, 1.0),
@@ -528,5 +575,18 @@ mod tests {
         let px = gpu.draw(&empty, &[], &[tri], None, 64, 64).expect("draw");
         let i = (32 * 64 + 32) * 4;
         assert!(px.get(i + 2) > px.get(i), "expected the highlight colour");
+    }
+
+    #[test]
+    fn the_gizmo_projects_the_axes_of_the_framing_camera() {
+        let camera = framing(None, Orbit::default());
+        let axes = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+        let g = gizmo_in(&camera, [0.0; 3], axes, 200, 100).expect("visible");
+        assert!((g.origin[0] - 100.0).abs() < 0.5 && (g.origin[1] - 50.0).abs() < 0.5, "{g:?}");
+        let [x, y, z] = g.tips.map(|t| t.expect("tip"));
+        assert!(x[0] > 101.0 && (x[1] - 50.0).abs() < 0.5, "X points right: {x:?}");
+        assert!(y[1] < 49.0 && (y[0] - 100.0).abs() < 0.5, "Y points up: {y:?}");
+        assert!((z[0] - 100.0).abs() < 0.5 && (z[1] - 50.0).abs() < 0.5, "Z points at the camera: {z:?}");
+        assert_eq!(gizmo_in(&camera, [0.0, 0.0, 1e6], axes, 200, 100), None, "behind the camera");
     }
 }

@@ -7093,6 +7093,21 @@ export.summary	Low	matala
 	Manual setup. CFA4 runs none of these commands.	Manuaalinen asennus. CFA4 ei suorita mitään näistä komennoista.
 	Install preview (not run)	Asennuksen esikatselu (ei suoriteta)
 	Undo preview (not run)	Peruutuksen esikatselu (ei suoriteta)
+	Ticked attributes are removed.	Valitut määritteet poistetaan.
+	Three-Way Color Corrector	Kolmitievärikorjain
+	Tonal Range	Sävyalue
+	Shadow Hue	Varjot: Sävy
+	Shadow Balance	Varjot: Tasapaino
+	Shadow Level	Varjot: Taso
+	Shadow Softness	Varjot: Pehmeys
+	Midtone Hue	Keskisävyt: Sävy
+	Midtone Balance	Keskisävyt: Tasapaino
+	Midtone Level	Keskisävyt: Taso
+	Highlight Hue	Kohokohdat: Sävy
+	Highlight Balance	Kohokohdat: Tasapaino
+	Highlight Level	Kohokohdat: Taso
+	Highlight Softness	Kohokohdat: Pehmeys
+	Maintain Audio Pitch	Säilytä äänenkorkeus
 	Humanoid profile	Humanoidiprofiili
 	Profile:	Profiili:
 	Technical animation check, not a medical or biomechanical assessment.	Animaation tekninen tarkistus, ei lääketieteellinen tai biomekaaninen arvio.
@@ -7660,6 +7675,24 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Stop color	Väripisteen väri
 	Add stop	Lisää väripiste
 	Remove stop	Poista väripiste
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraalinen sumennus
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Aseta ylin leike ylätasoksi
+	Clear Parent	Poista ylätaso
+	Null Object	Tyhjä objekti
+	Set Parent	Aseta ylätaso
+	New Null Object	Uusi tyhjä objekti
+	Open in Editor	Avaa editorissa
+	Place the credits in a new project in the CFA4 editor, with your edits	Sijoittaa lopputekstit muutoksineen uuteen projektiin CFA4-editorissa
+	Opening in the editor…	Avataan editorissa…
+	Edit in CFA4 Credits…	Muokkaa sovelluksessa CFA4 Tekijätiedot…
+	Opened in CFA4 Credits: {file}	Avattu sovelluksessa CFA4 Tekijätiedot: {file}
+	CFA4 Credits could not be started.	CFA4 Tekijätietoja ei voitu käynnistää.
+	Zoom to Fit	Sovita näkymään
+	Lock this curve against dragging	Lukitse käyrä vetämistä vastaan
+	Hide this curve	Piilota tämä käyrä
+	Show the other open curves here	Näytä muut avoimet käyrät tässä
 	Compatibility Report…	Yhteensopivuusraportti…
 	Save Compatibility Report	Tallenna yhteensopivuusraportti
 	The report could not be saved: {error}	Raporttia ei voitu tallentaa: {error}

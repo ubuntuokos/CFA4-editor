@@ -24,6 +24,7 @@ _TITLES = {
     "production.overview": N_("Productions"), "production.status": N_("Production"), "milestones.upcoming": N_("Milestones"),
     "tasks.matrix": N_("Tasks by type and state"), "tasks.overdue": N_("Overdue tasks"), "tasks.due_soon": N_("Due soon"),
     "tasks.mine": N_("My tasks"), "entities.progress": N_("Progress"), "changes.recent": N_("Recent changes"),
+    "capacity.overloaded_resources": N_("Overloaded resources"), "capacity.utilization": N_("Utilization"),
 }
 _CATEGORY_NAMES = {"planned": N_("Planned"), "active": N_("Active"), "on_hold": N_("On hold"), "closed": N_("Done"), "cancelled": N_("Cancelled")}
 _CATEGORY_COLORS = {"planned": "#7a8aa0", "active": "#3d8bd9", "on_hold": "#d9a53d", "closed": "#4caf70", "cancelled": "#8a5a5a"}
@@ -202,6 +203,14 @@ class TileView(QFrame):
     def _show_entities_progress(self, d: dict[str, Any]) -> None:
         if self.progress is not None:
             self.progress.set_items(d["entities"])
+
+    def _show_capacity_overloaded_resources(self, d: dict[str, Any]) -> None:
+        self.summary.setText(fmt("{n} overloaded resources in the next {days} days", n=d["total"], days=d["days"]))
+        for r in d["resources"]:
+            self._add(f"{r['display_name'] or r['resource_id'][:8]}  {r['first']} → {r['last']}  (peak {r['peak_minutes']} min)")
+
+    def _show_capacity_utilization(self, d: dict[str, Any]) -> None:
+        self.summary.setText(fmt("Utilization: {p} % of the next {days} days", p="–" if d["percent"] is None else d["percent"], days=d["days"]))
 
     def _show_changes_recent(self, d: dict[str, Any]) -> None:
         for c in d["changes"]:

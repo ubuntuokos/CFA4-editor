@@ -7093,6 +7093,21 @@ export.summary	Low	χαμηλή
 	Manual setup. CFA4 runs none of these commands.	Μη αυτόματη ρύθμιση. Το CFA4 δεν εκτελεί καμία από αυτές τις εντολές.
 	Install preview (not run)	Προεπισκόπηση εγκατάστασης (δεν εκτελείται)
 	Undo preview (not run)	Προεπισκόπηση αναίρεσης (δεν εκτελείται)
+	Ticked attributes are removed.	Τα επιλεγμένα χαρακτηριστικά αφαιρούνται.
+	Three-Way Color Corrector	Διορθωτής χρώματος τριών κατευθύνσεων
+	Tonal Range	Τονικό εύρος
+	Shadow Hue	Σκιές: Απόχρωση
+	Shadow Balance	Σκιές: Ισορροπία
+	Shadow Level	Σκιές: Στάθμη
+	Shadow Softness	Σκιές: Απαλότητα
+	Midtone Hue	Μεσαίοι τόνοι: Απόχρωση
+	Midtone Balance	Μεσαίοι τόνοι: Ισορροπία
+	Midtone Level	Μεσαίοι τόνοι: Στάθμη
+	Highlight Hue	Φωτεινές περιοχές: Απόχρωση
+	Highlight Balance	Φωτεινές περιοχές: Ισορροπία
+	Highlight Level	Φωτεινές περιοχές: Στάθμη
+	Highlight Softness	Φωτεινές περιοχές: Απαλότητα
+	Maintain Audio Pitch	Διατήρηση τονικού ύψους ήχου
 	Humanoid profile	Ανθρωποειδές προφίλ
 	Profile:	Προφίλ:
 	Technical animation check, not a medical or biomechanical assessment.	Τεχνικός έλεγχος κίνησης, όχι ιατρική ή εμβιομηχανική αξιολόγηση.
@@ -7660,6 +7675,24 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Stop color	Χρώμα στάσης
 	Add stop	Προσθήκη στάσης
 	Remove stop	Αφαίρεση στάσης
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Διμερής θόλωση
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Γονικό το επάνω κλιπ
+	Clear Parent	Κατάργηση γονικού
+	Null Object	Κενό αντικείμενο
+	Set Parent	Ορισμός γονικού
+	New Null Object	Νέο κενό αντικείμενο
+	Open in Editor	Άνοιγμα στον επεξεργαστή
+	Place the credits in a new project in the CFA4 editor, with your edits	Τοποθετεί τους τίτλους σε νέο έργο στον επεξεργαστή CFA4, με τις αλλαγές σου
+	Opening in the editor…	Άνοιγμα στον επεξεργαστή…
+	Edit in CFA4 Credits…	Επεξεργασία στο CFA4 Τίτλοι συντελεστών…
+	Opened in CFA4 Credits: {file}	Άνοιξε στο CFA4 Τίτλοι συντελεστών: {file}
+	CFA4 Credits could not be started.	Το CFA4 Τίτλοι συντελεστών δεν ξεκίνησε.
+	Zoom to Fit	Προσαρμογή στην προβολή
+	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
+	Hide this curve	Απόκρυψη αυτής της καμπύλης
+	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
 	Compatibility Report…	Αναφορά συμβατότητας…
 	Save Compatibility Report	Αποθήκευση αναφοράς συμβατότητας
 	The report could not be saved: {error}	Η αναφορά δεν ήταν δυνατό να αποθηκευτεί: {error}

@@ -7085,6 +7085,21 @@
 	Manual setup. CFA4 runs none of these commands.	수동 설정입니다. CFA4는 이 명령을 하나도 실행하지 않습니다.
 	Install preview (not run)	설치 미리보기(실행되지 않음)
 	Undo preview (not run)	되돌리기 미리보기(실행되지 않음)
+	Ticked attributes are removed.	선택한 속성은 제거됩니다.
+	Three-Way Color Corrector	3방향 색상 교정
+	Tonal Range	톤 범위
+	Shadow Hue	어두운 영역: 색조
+	Shadow Balance	어두운 영역: 밸런스
+	Shadow Level	어두운 영역: 레벨
+	Shadow Softness	어두운 영역: 부드러움
+	Midtone Hue	중간 톤: 색조
+	Midtone Balance	중간 톤: 밸런스
+	Midtone Level	중간 톤: 레벨
+	Highlight Hue	밝은 영역: 색조
+	Highlight Balance	밝은 영역: 밸런스
+	Highlight Level	밝은 영역: 레벨
+	Highlight Softness	밝은 영역: 부드러움
+	Maintain Audio Pitch	오디오 피치 유지
 	Humanoid profile	휴머노이드 프로필
 	Profile:	프로필:
 	Technical animation check, not a medical or biomechanical assessment.	기술적인 애니메이션 검사이며 의학적 또는 생체역학적 평가가 아닙니다.
@@ -7652,6 +7667,24 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Stop color	정지점 색상
 	Add stop	정지점 추가
 	Remove stop	정지점 제거
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	양방향 흐림
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	맨 위 클립을 부모로 지정
+	Clear Parent	부모 해제
+	Null Object	널 오브젝트
+	Set Parent	부모 설정
+	New Null Object	새 널 오브젝트
+	Open in Editor	편집기에서 열기
+	Place the credits in a new project in the CFA4 editor, with your edits	편집 내용과 함께 크레딧을 CFA4 편집기의 새 프로젝트에 배치합니다
+	Opening in the editor…	편집기에서 여는 중…
+	Edit in CFA4 Credits…	CFA4 크레딧에서 편집…
+	Opened in CFA4 Credits: {file}	CFA4 크레딧에서 열었습니다: {file}
+	CFA4 Credits could not be started.	CFA4 크레딧을 시작할 수 없습니다.
+	Zoom to Fit	보기에 맞추기
+	Lock this curve against dragging	이 곡선을 끌지 못하게 잠금
+	Hide this curve	이 곡선 숨기기
+	Show the other open curves here	열린 다른 곡선을 여기에 표시
 	Compatibility Report…	호환성 보고서…
 	Save Compatibility Report	호환성 보고서 저장
 	The report could not be saved: {error}	보고서를 저장할 수 없습니다: {error}

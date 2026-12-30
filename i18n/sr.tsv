@@ -7091,6 +7091,21 @@ export.summary	Low	низак
 	Manual setup. CFA4 runs none of these commands.	Ручно подешавање. CFA4 не покреће ниједну од ових команди.
 	Install preview (not run)	Преглед инсталације (не извршава се)
 	Undo preview (not run)	Преглед поништавања (не извршава се)
+	Ticked attributes are removed.	Означени атрибути се уклањају.
+	Three-Way Color Corrector	Тросмерни коректор боја
+	Tonal Range	Тонски опсег
+	Shadow Hue	Сенке: Нијанса
+	Shadow Balance	Сенке: Баланс
+	Shadow Level	Сенке: Ниво
+	Shadow Softness	Сенке: Мекоћа
+	Midtone Hue	Средњи тонови: Нијанса
+	Midtone Balance	Средњи тонови: Баланс
+	Midtone Level	Средњи тонови: Ниво
+	Highlight Hue	Светли тонови: Нијанса
+	Highlight Balance	Светли тонови: Баланс
+	Highlight Level	Светли тонови: Ниво
+	Highlight Softness	Светли тонови: Мекоћа
+	Maintain Audio Pitch	Задржи висину тона
 	Humanoid profile	Хуманоидни профил
 	Profile:	Профил:
 	Technical animation check, not a medical or biomechanical assessment.	Техничка провера анимације, а не медицинска или биомеханичка процена.
@@ -7658,6 +7673,24 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Stop color	Боја тачке
 	Add stop	Додај тачку
 	Remove stop	Уклони тачку
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Билатерално замућење
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Горњи клип као родитељ
+	Clear Parent	Уклони родитеља
+	Null Object	Празан објекат
+	Set Parent	Постави родитеља
+	New Null Object	Нови празан објекат
+	Open in Editor	Отвори у уређивачу
+	Place the credits in a new project in the CFA4 editor, with your edits	Поставља одјавну шпицу са вашим изменама у нови пројекат у уређивачу CFA4
+	Opening in the editor…	Отварање у уређивачу…
+	Edit in CFA4 Credits…	Уреди у CFA4 Шпица…
+	Opened in CFA4 Credits: {file}	Отворено у CFA4 Шпица: {file}
+	CFA4 Credits could not be started.	CFA4 Шпица није могла да се покрене.
+	Zoom to Fit	Уклопи у приказ
+	Lock this curve against dragging	Закључај криву од превлачења
+	Hide this curve	Сакриј ову криву
+	Show the other open curves here	Овде прикажи остале отворене криве
 	Compatibility Report…	Извештај о компатибилности…
 	Save Compatibility Report	Сачувај извештај о компатибилности
 	The report could not be saved: {error}	Извештај није могао да се сачува: {error}

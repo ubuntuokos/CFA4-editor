@@ -7092,6 +7092,21 @@ export.summary	Low	düşük
 	Manual setup. CFA4 runs none of these commands.	Elle kurulum. CFA4 bu komutların hiçbirini çalıştırmaz.
 	Install preview (not run)	Kurulum önizlemesi (çalıştırılmaz)
 	Undo preview (not run)	Geri alma önizlemesi (çalıştırılmaz)
+	Ticked attributes are removed.	İşaretli öznitelikler kaldırılır.
+	Three-Way Color Corrector	Üç Yönlü Renk Düzeltici
+	Tonal Range	Ton Aralığı
+	Shadow Hue	Gölgeler: Renk Tonu
+	Shadow Balance	Gölgeler: Denge
+	Shadow Level	Gölgeler: Seviye
+	Shadow Softness	Gölgeler: Yumuşaklık
+	Midtone Hue	Orta tonlar: Renk Tonu
+	Midtone Balance	Orta tonlar: Denge
+	Midtone Level	Orta tonlar: Seviye
+	Highlight Hue	Parlak Tonlar: Renk Tonu
+	Highlight Balance	Parlak Tonlar: Denge
+	Highlight Level	Parlak Tonlar: Seviye
+	Highlight Softness	Parlak Tonlar: Yumuşaklık
+	Maintain Audio Pitch	Ses Perdesini Koru
 	Humanoid profile	İnsansı profili
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Teknik bir animasyon denetimidir; tıbbi veya biyomekanik bir değerlendirme değildir.
@@ -7659,6 +7674,24 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Stop color	Durak rengi
 	Add stop	Durak ekle
 	Remove stop	Durağı kaldır
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	İki yönlü bulanıklık
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Üstteki klibi üst öğe yap
+	Clear Parent	Üst öğeyi kaldır
+	Null Object	Boş nesne
+	Set Parent	Üst öğeyi ayarla
+	New Null Object	Yeni boş nesne
+	Open in Editor	Düzenleyicide aç
+	Place the credits in a new project in the CFA4 editor, with your edits	Jeneriği düzenlemelerinizle birlikte CFA4 düzenleyicisinde yeni bir projeye yerleştirir
+	Opening in the editor…	Düzenleyicide açılıyor…
+	Edit in CFA4 Credits…	CFA4 Jenerik'te düzenle…
+	Opened in CFA4 Credits: {file}	CFA4 Jenerik'te açıldı: {file}
+	CFA4 Credits could not be started.	CFA4 Jenerik başlatılamadı.
+	Zoom to Fit	Görünüme sığdır
+	Lock this curve against dragging	Bu eğriyi sürüklemeye karşı kilitle
+	Hide this curve	Bu eğriyi gizle
+	Show the other open curves here	Açık diğer eğrileri burada göster
 	Compatibility Report…	Uyumluluk Raporu…
 	Save Compatibility Report	Uyumluluk Raporunu Kaydet
 	The report could not be saved: {error}	Rapor kaydedilemedi: {error}

@@ -7100,6 +7100,21 @@
 	Manual setup. CFA4 runs none of these commands.	手動設定です。CFA4 はこれらのコマンドを一切実行しません。
 	Install preview (not run)	インストールのプレビュー（実行されません）
 	Undo preview (not run)	元に戻す手順のプレビュー（実行されません）
+	Ticked attributes are removed.	チェックした属性は削除されます。
+	Three-Way Color Corrector	3ウェイカラー補正
+	Tonal Range	階調範囲
+	Shadow Hue	シャドウ：色相
+	Shadow Balance	シャドウ：バランス
+	Shadow Level	シャドウ：レベル
+	Shadow Softness	シャドウ：柔らかさ
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：バランス
+	Midtone Level	中間調：レベル
+	Highlight Hue	ハイライト：色相
+	Highlight Balance	ハイライト：バランス
+	Highlight Level	ハイライト：レベル
+	Highlight Softness	ハイライト：柔らかさ
+	Maintain Audio Pitch	オーディオのピッチを維持
 	Humanoid profile	ヒューマノイド プロファイル
 	Profile:	プロファイル:
 	Technical animation check, not a medical or biomechanical assessment.	アニメーションの技術的な検査であり、医学的・生体力学的な評価ではありません。
@@ -7667,6 +7682,24 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Stop color	分岐点のカラー
 	Add stop	分岐点を追加
 	Remove stop	分岐点を削除
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	バイラテラルブラー
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	一番上のクリップを親にする
+	Clear Parent	親を解除
+	Null Object	ヌルオブジェクト
+	Set Parent	親を設定
+	New Null Object	新規ヌルオブジェクト
+	Open in Editor	エディターで開く
+	Place the credits in a new project in the CFA4 editor, with your edits	編集内容を含めて、クレジットを CFA4 エディターの新しいプロジェクトに配置します
+	Opening in the editor…	エディターで開いています…
+	Edit in CFA4 Credits…	CFA4 クレジットで編集…
+	Opened in CFA4 Credits: {file}	CFA4 クレジットで開きました: {file}
+	CFA4 Credits could not be started.	CFA4 クレジットを起動できませんでした。
+	Zoom to Fit	全体を表示
+	Lock this curve against dragging	このカーブをドラッグできないようにロック
+	Hide this curve	このカーブを隠す
+	Show the other open curves here	開いている他のカーブをここに表示
 	Compatibility Report…	互換性レポート…
 	Save Compatibility Report	互換性レポートを保存
 	The report could not be saved: {error}	レポートを保存できませんでした: {error}

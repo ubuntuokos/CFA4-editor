@@ -10,8 +10,12 @@ pub mod license;
 pub mod media;
 pub mod models;
 pub mod modules;
+pub mod packaging;
 pub mod qt;
+pub mod release;
+pub mod repro;
 pub mod security;
+pub mod testing;
 
 /// The evidence store and the time of the run.
 #[derive(Debug, Clone, Copy)]
