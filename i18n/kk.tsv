@@ -7662,3 +7662,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Remove stop	Нүктені жою
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Билатералды бұлдырату
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Жоғарғы клипті ата-ана ету
+	Clear Parent	Ата-ананы алып тастау
+	Null Object	Бос нысан
+	Set Parent	Ата-ананы орнату
+	New Null Object	Жаңа бос нысан

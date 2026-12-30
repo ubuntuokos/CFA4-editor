@@ -7687,3 +7687,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Remove stop	Quitar parada
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Desenfoque bilateral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Vincular al clip superior
+	Clear Parent	Quitar el principal
+	Null Object	Objeto nulo
+	Set Parent	Definir principal
+	New Null Object	Nuevo objeto nulo

@@ -7660,3 +7660,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Remove stop	Xóa điểm dừng
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Làm mờ song phương
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Đặt clip trên cùng làm cha
+	Clear Parent	Bỏ đối tượng cha
+	Null Object	Đối tượng rỗng
+	Set Parent	Đặt đối tượng cha
+	New Null Object	Đối tượng rỗng mới

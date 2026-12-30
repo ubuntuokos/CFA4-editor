@@ -4278,6 +4278,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::color::commands());
     v.extend(crate::grade_exchange::commands());
     v.extend(crate::graphics::commands());
+    v.extend(crate::parenting::commands());
     v.extend(crate::graphic_templates::commands());
     v.extend(crate::graphic_merge::commands());
     v.extend(crate::graphic_lines::commands());
@@ -4760,6 +4761,7 @@ fn paste(s: &mut Session, insert: bool) -> Result<Value> {
             }
             placements.push((t.id, it));
         }
+        cfa4_project::remap_parents(placements.iter_mut().map(|(_, it)| it), &ids);
         // pasted credits pages form a credits group of their own
         cfa4_project::graphic_design::remap_copied_credits(placements.iter_mut().map(|(_, it)| it), &ids, || ctx.alloc());
         let end = placements.iter().map(|p| p.1.end()).max().unwrap_or(at);

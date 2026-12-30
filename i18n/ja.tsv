@@ -7669,3 +7669,9 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Remove stop	分岐点を削除
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	バイラテラルブラー
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	一番上のクリップを親にする
+	Clear Parent	親を解除
+	Null Object	ヌルオブジェクト
+	Set Parent	親を設定
+	New Null Object	新規ヌルオブジェクト

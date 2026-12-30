@@ -7654,3 +7654,9 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Remove stop	정지점 제거
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	양방향 흐림
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	맨 위 클립을 부모로 지정
+	Clear Parent	부모 해제
+	Null Object	널 오브젝트
+	Set Parent	부모 설정
+	New Null Object	새 널 오브젝트

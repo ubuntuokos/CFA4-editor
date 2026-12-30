@@ -7663,3 +7663,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Remove stop	Pašalinti tašką
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Dvišalis suliejimas
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Viršutinį klipą padaryti pirminiu
+	Clear Parent	Pašalinti pirminį
+	Null Object	Tuščias objektas
+	Set Parent	Nustatyti pirminį
+	New Null Object	Naujas tuščias objektas

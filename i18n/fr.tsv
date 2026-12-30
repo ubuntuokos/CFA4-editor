@@ -7665,3 +7665,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Remove stop	Supprimer le point
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Flou bilatéral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Associer au clip supérieur
+	Clear Parent	Supprimer le parent
+	Null Object	Objet nul
+	Set Parent	Définir le parent
+	New Null Object	Nouvel objet nul

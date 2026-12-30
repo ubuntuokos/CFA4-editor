@@ -7605,3 +7605,9 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Remove stop	స్టాప్‌ను తీసివేయి
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	ద్విపార్శ్వ బ్లర్
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	పై క్లిప్‌ను పేరెంట్‌గా చేయి
+	Clear Parent	పేరెంట్‌ను తొలగించు
+	Null Object	ఖాళీ వస్తువు
+	Set Parent	పేరెంట్‌ను సెట్ చేయి
+	New Null Object	కొత్త ఖాళీ వస్తువు

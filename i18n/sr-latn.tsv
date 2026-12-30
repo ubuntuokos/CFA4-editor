@@ -7662,3 +7662,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Remove stop	Ukloni tačku
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Bilateralno zamućenje
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Gornji klip kao roditelj
+	Clear Parent	Ukloni roditelja
+	Null Object	Prazan objekat
+	Set Parent	Postavi roditelja
+	New Null Object	Novi prazan objekat

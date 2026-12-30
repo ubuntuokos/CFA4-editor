@@ -7660,3 +7660,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Remove stop	Stop verwijderen
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Bilateraal vervagen
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Bovenste clip als bovenliggend
+	Clear Parent	Bovenliggend wissen
+	Null Object	Leeg object
+	Set Parent	Bovenliggend instellen
+	New Null Object	Nieuw leeg object

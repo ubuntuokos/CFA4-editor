@@ -129,6 +129,7 @@ mod opatom;
 mod pack;
 pub mod paint;
 pub mod panels;
+pub mod parenting;
 pub mod paste_media;
 pub mod perf;
 pub mod pkg;
@@ -1453,6 +1454,7 @@ impl Session {
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
         self.refuse_self_nesting(&p)?;
+        p.drop_dangling_parents();
         let old = std::mem::replace(&mut self.project, Arc::new(p));
         // inside a group only the first edit keeps its "before" state: the group's one undo step
         // is that state, so the later ones are dropped here, not at the end of the group
@@ -1489,6 +1491,7 @@ impl Session {
         };
         match r {
             Ok(r) => {
+                Arc::make_mut(&mut self.project).drop_dangling_parents();
                 self.history.redo.clear();
                 self.history.merge_key = None;
                 self.state = st;
@@ -2165,6 +2168,8 @@ mod otio_size_tests;
 mod panels_tests;
 #[cfg(test)]
 mod par_tests;
+#[cfg(test)]
+mod parenting_tests;
 #[cfg(test)]
 mod particle_emitter_tests;
 #[cfg(test)]

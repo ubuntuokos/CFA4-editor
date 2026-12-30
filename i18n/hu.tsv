@@ -7990,3 +7990,9 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Remove stop	Megálló törlése
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Bilaterális elmosás
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	A legfelső klip legyen a szülő
+	Clear Parent	Szülő törlése
+	Null Object	Üres objektum
+	Set Parent	Szülő beállítása
+	New Null Object	Új üres objektum

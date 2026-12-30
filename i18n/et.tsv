@@ -7662,3 +7662,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Remove stop	Eemalda värvipunkt
 # CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
 	Bilateral Blur	Bilateraalne hägu
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Määra ülemine klipp ülemklipiks
+	Clear Parent	Eemalda ülemklipp
+	Null Object	Tühiobjekt
+	Set Parent	Määra ülemklipp
+	New Null Object	Uus tühiobjekt

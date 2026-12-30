@@ -579,6 +579,7 @@ fn make_subsequence(s: &mut Session, p: &Value) -> Result<Value> {
             }
             placed.push((kind, ti, it));
         }
+        cfa4_project::remap_parents(placed.iter_mut().map(|(_, _, it)| it), &ids);
         let mut transitions = Vec::new();
         for (kind, tracks) in [(TrackKind::Video, &q.video_tracks), (TrackKind::Audio, &q.audio_tracks)] {
             for (ti, tr) in tracks.iter().enumerate() {
@@ -699,6 +700,7 @@ pub(crate) fn place_sequence_clips(
             }
             placed.push((kind, lane, it));
         }
+        cfa4_project::remap_parents(placed.iter_mut().map(|(_, _, it)| it), &ids);
         let mut transitions = Vec::new();
         for (kind, tracks) in [(TrackKind::Video, &src.video_tracks), (TrackKind::Audio, &src.audio_tracks)] {
             for (ti, tr) in tracks.iter().enumerate() {
