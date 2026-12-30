@@ -7660,3 +7660,7 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Stop color	Нүктенің түсі
 	Add stop	Нүкте қосу
 	Remove stop	Нүктені жою
+	Zoom to Fit	Көрініске сыйғызу
+	Lock this curve against dragging	Қисықты сүйреуден құлыптау
+	Hide this curve	Бұл қисықты жасыру
+	Show the other open curves here	Басқа ашық қисықтарды осында көрсету

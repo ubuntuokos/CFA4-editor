@@ -7661,3 +7661,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Stop color	Taško spalva
 	Add stop	Pridėti tašką
 	Remove stop	Pašalinti tašką
+	Zoom to Fit	Sutalpinti rodinyje
+	Lock this curve against dragging	Užrakinti kreivę nuo tempimo
+	Hide this curve	Slėpti šią kreivę
+	Show the other open curves here	Čia rodyti kitas atvertas kreives

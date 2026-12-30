@@ -7658,3 +7658,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Stop color	Barva zarážky
 	Add stop	Přidat zarážku
 	Remove stop	Odebrat zarážku
+	Zoom to Fit	Přizpůsobit zobrazení
+	Lock this curve against dragging	Zamknout křivku proti přetažení
+	Hide this curve	Skrýt tuto křivku
+	Show the other open curves here	Zobrazit zde ostatní otevřené křivky

@@ -7661,3 +7661,7 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Stop color	წერტილის ფერი
 	Add stop	წერტილის დამატება
 	Remove stop	წერტილის წაშლა
+	Zoom to Fit	ხედზე მორგება
+	Lock this curve against dragging	მრუდის ჩაკეტვა გადათრევისგან
+	Hide this curve	ამ მრუდის დამალვა
+	Show the other open curves here	სხვა ღია მრუდების აქ ჩვენება

@@ -7641,3 +7641,7 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Stop color	Цвет точки
 	Add stop	Добавить точку
 	Remove stop	Удалить точку
+	Zoom to Fit	Вписать в окно
+	Lock this curve against dragging	Запретить перетаскивание кривой
+	Hide this curve	Скрыть эту кривую
+	Show the other open curves here	Показать здесь другие открытые кривые

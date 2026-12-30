@@ -7603,3 +7603,7 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Stop color	స్టాప్ రంగు
 	Add stop	స్టాప్‌ను జోడించు
 	Remove stop	స్టాప్‌ను తీసివేయి
+	Zoom to Fit	వీక్షణకు సరిపోల్చు
+	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
+	Hide this curve	ఈ వక్రరేఖను దాచు
+	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు

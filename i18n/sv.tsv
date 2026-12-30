@@ -7660,3 +7660,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Stop color	Stoppets färg
 	Add stop	Lägg till stopp
 	Remove stop	Ta bort stopp
+	Zoom to Fit	Anpassa till vyn
+	Lock this curve against dragging	Lås kurvan mot dragning
+	Hide this curve	Dölj denna kurva
+	Show the other open curves here	Visa de andra öppna kurvorna här

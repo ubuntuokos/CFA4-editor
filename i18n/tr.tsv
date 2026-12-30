@@ -7659,3 +7659,7 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Stop color	Durak rengi
 	Add stop	Durak ekle
 	Remove stop	Durağı kaldır
+	Zoom to Fit	Görünüme sığdır
+	Lock this curve against dragging	Bu eğriyi sürüklemeye karşı kilitle
+	Hide this curve	Bu eğriyi gizle
+	Show the other open curves here	Açık diğer eğrileri burada göster

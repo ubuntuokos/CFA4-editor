@@ -4059,7 +4059,7 @@ fn build() -> Vec<CommandSpec> {
             "Edit Keyframe",
             [],
             None,
-            r#"{"clip":id,"effect":str|index,"param":str,"mediaTime":ticks,"value":any?,"inInfluence":0..1?,"outInfluence":0..1?,"merge":bool?,"begin":bool?}"#,
+            r#"{"clip":id,"effect":str|index,"param":str,"mediaTime":ticks,"value":any?,"inInfluence":0..1?,"outInfluence":0..1?,"outY":-4..5?,"inY":-4..5?,"merge":bool?,"begin":bool?}"#,
             has_seq,
             |s, p| keyframe_op(s, p, "set")
         ),
@@ -4422,6 +4422,32 @@ fn reset_params(e: &mut cfa4_project::EffectInstance, only: Option<&str>, frame:
 /// the playhead fallback is pinned to the clip's last tick. `add` replies `{added, mediaTime}`:
 /// whether it added the keyframe or (it is a toggle) removed the one there, and the media time of
 /// that keyframe. `delete` replies `{removed}`: whether a keyframe sat exactly at `mediaTime`.
+/// Turn the segment leaving keyframe `i` into a free curve (`Interpolation::Curve`) with the given
+/// value handle(s), in units of the segment (0 = its start value, 1 = its end value). A handle not
+/// given keeps the curve's own, or the one that draws the same shape as the current ease. `None`
+/// without a keyframe after `i`.
+fn set_curve_handle(keys: &mut [cfa4_project::Keyframe], i: usize, out_y: Option<f64>, in_y: Option<f64>) -> Option<()> {
+    use cfa4_project::Interpolation as I;
+    let next = keys.get(i.checked_add(1)?)?;
+    let (next_interp, next_in) = (next.interp, next.in_influence);
+    let k = keys.get_mut(i)?;
+    let (y1, y2) = match k.interp {
+        I::Curve { y1, y2 } => (f64::from(y1) / 1000.0, f64::from(y2) / 1000.0),
+        a => {
+            let out_ease = matches!(a, I::Bezier | I::AutoBezier | I::ContinuousBezier | I::EaseOut);
+            let in_ease = matches!(next_interp, I::Bezier | I::AutoBezier | I::ContinuousBezier | I::EaseIn) || matches!(a, I::Bezier | I::ContinuousBezier);
+            // a straight handle sits where the time handle is, so an un-eased side stays straight
+            let y1 = if out_ease { 0.0 } else { k.out_influence.clamp(0.01, 1.0) };
+            let y2 = if in_ease { 1.0 } else { 1.0 - next_in.clamp(0.01, 1.0) };
+            (y1, y2)
+        }
+    };
+    let milli = |y: f64| (y.clamp(-4.0, 5.0) * 1000.0).round() as i16;
+    let pick = |given: Option<f64>, old: f64| milli(given.filter(|y| y.is_finite()).unwrap_or(old));
+    k.interp = I::Curve { y1: pick(out_y, y1), y2: pick(in_y, y2) };
+    Some(())
+}
+
 fn keyframe_op(s: &mut Session, p: &Value, op: &str) -> Result<Value> {
     let c = clip_p(p, "clip").ok_or_else(|| bad("keyframe", "need `clip`"))?;
     let pid = str_p(p, "param").ok_or_else(|| bad("keyframe", "need `param`"))?.to_string();
@@ -4492,6 +4518,21 @@ fn keyframe_op(s: &mut Session, p: &Value, op: &str) -> Result<Value> {
                 }
                 if let Some(x) = f64_p(p, "outInfluence") {
                     k.out_influence = x.clamp(0.01, 1.0);
+                }
+                // the value handles of the curve leaving this keyframe (`outY`) and of the one
+                // arriving at it (`inY`, which lives on the keyframe before)
+                if let Some(y) = f64_p(p, "outY") {
+                    let i = prm.keyframes.iter().position(|k| k.time == at).ok_or_else(|| bad("keyframe", "no keyframe at that time"))?;
+                    set_curve_handle(&mut prm.keyframes, i, Some(y), None).ok_or_else(|| bad("keyframe", "no keyframe after it"))?;
+                }
+                if let Some(y) = f64_p(p, "inY") {
+                    let i = prm
+                        .keyframes
+                        .iter()
+                        .position(|k| k.time == at)
+                        .and_then(|i| i.checked_sub(1))
+                        .ok_or_else(|| bad("keyframe", "no keyframe before it"))?;
+                    set_curve_handle(&mut prm.keyframes, i, None, Some(y)).ok_or_else(|| bad("keyframe", "no keyframe after it"))?;
                 }
             }
             _ => {
@@ -5272,6 +5313,10 @@ fn param_state_json(
                     "interpolation": interpolation_id(k.interp),
                     "inInfluence": k.in_influence,
                     "outInfluence": k.out_influence,
+                    "curve": match k.interp {
+                        cfa4_project::Interpolation::Curve { y1, y2 } => json!([f64::from(y1) / 1000.0, f64::from(y2) / 1000.0]),
+                        _ => Value::Null,
+                    },
                 })
             })
             .collect(),

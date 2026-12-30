@@ -7661,3 +7661,7 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Stop color	Цвят на точката
 	Add stop	Добавяне на точка
 	Remove stop	Премахване на точката
+	Zoom to Fit	Побиране в изгледа
+	Lock this curve against dragging	Заключване на кривата срещу влачене
+	Hide this curve	Скриване на тази крива
+	Show the other open curves here	Показване на другите отворени криви тук

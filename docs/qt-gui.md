@@ -119,6 +119,28 @@ stroke shows, mirrored or turned. Where copies overlap, a brush that is not full
 each stroke (project schema 33).
 
 
+## Keyframe graphs and curves
+
+View settings below are not saved in the project.
+
+| In Effect Controls (lane and graphs) | |
+|---|---|
+| Ctrl+wheel | zoom the time axis around the pointer |
+| Shift+wheel, horizontal wheel, middle drag | pan along time |
+| Alt+wheel over a graph | zoom its value axis |
+| Home, or right-click on empty space | Zoom to Fit |
+| PageUp / PageDown | select the previous / next keyframe |
+| Left / Right (Ctrl: 10) | move the selected keyframes by a frame |
+| Up / Down (Shift: a tenth, Ctrl: ten times) | change the selected values on open graphs by 1 % of the shown range |
+
+Each open graph has **Lock** (no dragging or nudging), **Hide** (its curve is not drawn) and
+**Overlay** (the other open curves are drawn dashed, each scaled to its own range). Dragging a
+Bezier handle sideways sets the influence; dragging it up or down makes the segment a free curve
+(`effects.setKeyframe` `outY` / `inY`, in units of the segment: 0 = start value, 1 = end value).
+
+In the Lumetri curve editors: PageUp / PageDown choose a point, the arrows move it (Shift: finely),
+Insert adds a point after it, Delete removes it.
+
 ## Architecture
 
 ```text

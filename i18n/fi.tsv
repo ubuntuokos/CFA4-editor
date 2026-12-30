@@ -7660,3 +7660,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Stop color	Väripisteen väri
 	Add stop	Lisää väripiste
 	Remove stop	Poista väripiste
+	Zoom to Fit	Sovita näkymään
+	Lock this curve against dragging	Lukitse käyrä vetämistä vastaan
+	Hide this curve	Piilota tämä käyrä
+	Show the other open curves here	Näytä muut avoimet käyrät tässä

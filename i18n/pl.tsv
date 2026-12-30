@@ -7658,3 +7658,7 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Stop color	Kolor punktu
 	Add stop	Dodaj punkt
 	Remove stop	Usuń punkt
+	Zoom to Fit	Dopasuj do widoku
+	Lock this curve against dragging	Zablokuj krzywą przed przeciąganiem
+	Hide this curve	Ukryj tę krzywą
+	Show the other open curves here	Pokaż tutaj pozostałe otwarte krzywe

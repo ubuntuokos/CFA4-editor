@@ -7660,3 +7660,7 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Stop color	Χρώμα στάσης
 	Add stop	Προσθήκη στάσης
 	Remove stop	Αφαίρεση στάσης
+	Zoom to Fit	Προσαρμογή στην προβολή
+	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
+	Hide this curve	Απόκρυψη αυτής της καμπύλης
+	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ

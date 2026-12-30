@@ -7657,3 +7657,7 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Stop color	色標顏色
 	Add stop	新增色標
 	Remove stop	移除色標
+	Zoom to Fit	縮放至適合大小
+	Lock this curve against dragging	鎖定此曲線以防拖曳
+	Hide this curve	隱藏此曲線
+	Show the other open curves here	在此顯示其他已開啟的曲線

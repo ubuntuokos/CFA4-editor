@@ -7658,3 +7658,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Stop color	Kleur van de stop
 	Add stop	Stop toevoegen
 	Remove stop	Stop verwijderen
+	Zoom to Fit	Passend in weergave
+	Lock this curve against dragging	Deze curve vergrendelen tegen slepen
+	Hide this curve	Deze curve verbergen
+	Show the other open curves here	De andere open curven hier tonen

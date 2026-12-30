@@ -7658,3 +7658,7 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Stop color	Боја тачке
 	Add stop	Додај тачку
 	Remove stop	Уклони тачку
+	Zoom to Fit	Уклопи у приказ
+	Lock this curve against dragging	Закључај криву од превлачења
+	Hide this curve	Сакриј ову криву
+	Show the other open curves here	Овде прикажи остале отворене криве

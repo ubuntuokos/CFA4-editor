@@ -17394,3 +17394,137 @@ def test_graphics_gradient_stops(app, tmp_path: Path):
     finally:
         engine.stop()
         win.close()
+
+
+def test_lumetri_curve_points_move_with_the_keyboard(app):
+    """CFA4-BUI-ADAPTATION-001 G1: choose, move, add and remove curve points without the mouse."""
+    from cfa4_qt.panels.lumetri import CurveEditor
+
+    ed = CurveEditor("curve_luma", False, QtGui.QColor("white"))
+    ed.points = [[0.0, 0.0], [1.0, 1.0]]
+    sent: list = []
+    started: list = []
+    ed.changed.connect(lambda pid, pts, imm: sent.append(pts))
+    ed.started.connect(lambda: started.append(True))
+    key = QtCore.Qt.Key
+    QtTest.QTest.keyClick(ed, key.Key_PageDown)
+    assert ed.selected == 0 and not sent
+    QtTest.QTest.keyClick(ed, key.Key_Delete)
+    assert ed.points == [[0.0, 0.0], [1.0, 1.0]], "an end point stays"
+    QtTest.QTest.keyClick(ed, key.Key_Insert)
+    assert ed.points[-1] == [0.5, 0.5] and ed.selected == 2
+    QtTest.QTest.keyClick(ed, key.Key_Up)
+    QtTest.QTest.keyClick(ed, key.Key_Right, QtCore.Qt.KeyboardModifier.ShiftModifier)
+    assert ed.points[2] == [0.501, 0.51]
+    QtTest.QTest.keyClick(ed, key.Key_Delete)
+    assert ed.points == [[0.0, 0.0], [1.0, 1.0]] and ed.selected is None
+    assert len(started) == len(sent) == 4, "each press is its own undo step"
+    ed.close()
+
+
+def test_time_view_zooms_about_a_point_and_stays_inside_the_clip():
+    from cfa4_qt.interaction.view import TimeView, zoom_factor, zoom_range
+
+    v = TimeView()
+    assert v.fitted and v.shown(0.25) == 0.25
+    v.zoom(0.25, 0.5)
+    assert (v.lo, v.hi) == (0.125, 0.625) and v.shown(0.25) == 0.25
+    v.pan(10.0)
+    assert (v.lo, v.hi) == (0.5, 1.0)
+    for _ in range(50):
+        v.zoom(0.5, zoom_factor(960))
+    assert v.span == 1.0 / 512
+    v.zoom(0.5, 1e9)
+    assert v.fitted
+    lo, hi = zoom_range((0.0, 10.0), 0.5, 0.5)
+    assert (lo, hi) == (2.5, 7.5)
+
+
+def test_real_engine_effect_controls_graph_view_and_handles(app, tmp_path: Path):
+    """CFA4-BUI-ADAPTATION-001 G: the time axis zooms and fits, arrows edit the selected
+    keyframes, a locked curve cannot be dragged, and a Bezier handle dragged up makes a free
+    curve in one undo step."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    ec = win.effect_controls
+    lane = ec.lane
+    left, none = QtCore.Qt.MouseButton.LeftButton, QtCore.Qt.MouseButton.NoButton
+    nomod = QtCore.Qt.KeyboardModifier.NoModifier
+    key = QtCore.Qt.Key
+
+    def send(kind, at: QtCore.QPointF, button, buttons) -> None:
+        p = QtCore.QPointF(at)
+        QtWidgets.QApplication.sendEvent(lane, QtGui.QMouseEvent(kind, p, p, lane.mapToGlobal(p), button, buttons, nomod))
+
+    def drag(a: QtCore.QPointF, b: QtCore.QPointF) -> None:
+        send(QtCore.QEvent.Type.MouseButtonPress, a, left, left)
+        for i in range(1, 6):
+            send(QtCore.QEvent.Type.MouseMove, a + (b - a) * (i / 5), none, left)
+        send(QtCore.QEvent.Type.MouseButtonRelease, b, left, none)
+
+    def scale() -> list[dict]:
+        e = next(e for e in ec.clip["effects"] if e["effect"] == "motion")
+        return next(p for p in e["params"] if p["id"] == "scale")["keyframes"]
+
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        dock = next(d for d in win.findChildren(QtWidgets.QDockWidget) if d.widget() is ec)
+        dock.setFloating(True)
+        dock.resize(1000, 700)
+        dock.show()
+        clip = win.sequence["video"][0]["items"][1]
+        cid = clip["clip"]
+        start, end = clip["start"], clip["end"]
+        for t, v in ((start, 80.0), (start + (end - start) // 2, 120.0)):
+            win.execute("effects.setParam", {"clip": cid, "effect": "motion", "param": "scale", "value": v,
+                                             "keyframe": True, "time": t})
+        win.execute("timeline.select", {"clips": [cid]})
+        assert wait_until(app, lambda: ec.clip_id == cid and len(lane.points()) == 2, 30_000)
+        row = next(r for (_e, pid), r in ec.rows.items() if pid == "scale")
+        ec.toggle_graph(row)
+        assert wait_until(app, lambda: row.graph is not None and len(row.graph.values) > 8 and row.graph.range is not None
+                          and row.graph.isVisible(), 30_000)
+        wait_until(app, lambda: False, 200)
+
+        # zoom about the start, pan, fit
+        width = lane.lane_x(ec.clip, end) - lane.lane_x(ec.clip, start)
+        ec.time_view.zoom(0.0, 0.5)
+        assert lane.lane_x(ec.clip, end) - lane.lane_x(ec.clip, start) == pytest.approx(2 * width)
+        QtTest.QTest.keyClick(lane, key.Key_Home)
+        assert ec.time_view.fitted
+
+        # choose with PageDown, move by a frame, change the value
+        frame = ec.clip["frame"]
+        times = [k["time"] for k in scale()]
+        QtTest.QTest.keyClick(lane, key.Key_PageDown)
+        QtTest.QTest.keyClick(lane, key.Key_PageDown)
+        assert len(ec.keyframe_selection) == 1
+        QtTest.QTest.keyClick(lane, key.Key_Right)
+        assert wait_until(app, lambda: scale()[1]["time"] == times[1] + frame, 10_000)
+        assert wait_until(app, lambda: len(ec.keyframe_selection) == 1 and len(lane.points()) == 2, 10_000)
+        QtTest.QTest.keyClick(lane, key.Key_Up)
+        assert wait_until(app, lambda: scale()[1]["value"] > 120.0, 10_000)
+
+        # a Bezier handle dragged up
+        win.execute("effects.setInterpolation", {"clip": cid, "effect": "motion", "param": "scale",
+                                                 "mediaTime": scale()[0]["mediaTime"], "interpolation": "bezier"})
+        assert wait_until(app, lambda: scale()[0]["interpolation"] == "bezier", 10_000)
+        wait_until(app, lambda: False, 300)
+        handle = next(h for h in lane.graph_handles() if h["side"] > 0)
+        row.graph.toggles["lock"].setChecked(True)
+        assert lane._graph_hit(handle["handle"]) is None
+        row.graph.toggles["lock"].setChecked(False)
+        drag(handle["handle"], handle["handle"] + QtCore.QPointF(0, -20))
+        assert wait_until(app, lambda: scale()[0]["interpolation"] == "curve", 10_000)
+        assert scale()[0]["curve"][0] > 0.0
+        win.execute("edit.undo")
+        assert wait_until(app, lambda: scale()[0]["interpolation"] == "bezier", 10_000), "one drag is one undo step"
+    finally:
+        win._quit_confirmed = True
+        win.close()

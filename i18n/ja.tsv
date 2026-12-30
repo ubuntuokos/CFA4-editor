@@ -7667,3 +7667,7 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Stop color	分岐点のカラー
 	Add stop	分岐点を追加
 	Remove stop	分岐点を削除
+	Zoom to Fit	全体を表示
+	Lock this curve against dragging	このカーブをドラッグできないようにロック
+	Hide this curve	このカーブを隠す
+	Show the other open curves here	開いている他のカーブをここに表示

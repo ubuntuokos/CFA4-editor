@@ -7660,3 +7660,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Stop color	Värvipunkti värv
 	Add stop	Lisa värvipunkt
 	Remove stop	Eemalda värvipunkt
+	Zoom to Fit	Sobita vaatesse
+	Lock this curve against dragging	Lukusta see kõver lohistamise vastu
+	Hide this curve	Peida see kõver
+	Show the other open curves here	Näita siin teisi avatud kõveraid
