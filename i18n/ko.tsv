@@ -7274,6 +7274,16 @@
 	Instrument files	악기 파일
 	PDF saved: {path}	PDF 저장됨: {path}
 	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
+	Time (s)	시간(초)
+	Musical Note	음표
+	Key Velocity	타건 세기
+	Controller	컨트롤러
+	Pitch Bend	피치 벤드
+	Aftertouch	애프터터치
+	Controller number	컨트롤러 번호
+	Delete Event	이벤트 삭제
+	Humanize	사람 연주처럼
+	Event List	이벤트 목록
 	Record MIDI	MIDI 녹음
 	Stop Recording	녹음 중지
 	Bar number	마디 번호

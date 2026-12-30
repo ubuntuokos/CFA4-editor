@@ -7290,6 +7290,16 @@
 	Instrument files	Arquivos de instrumento
 	PDF saved: {path}	PDF salvo: {path}
 	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
+	Time (s)	Tempo (s)
+	Musical Note	Nota musical
+	Key Velocity	Força do toque
+	Controller	Controlador
+	Pitch Bend	Inflexão de altura
+	Aftertouch	Pressão posterior
+	Controller number	Número do controlador
+	Delete Event	Excluir evento
+	Humanize	Humanizar
+	Event List	Lista de eventos
 	Record MIDI	Gravar MIDI
 	Stop Recording	Parar gravação
 	Bar number	Número do compasso

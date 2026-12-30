@@ -7280,6 +7280,16 @@ export.summary	Low	niska
 	Instrument files	Pliki instrumentów
 	PDF saved: {path}	Zapisano PDF: {path}
 	Could not write the PDF file.	Nie udało się zapisać pliku PDF.
+	Time (s)	Czas (s)
+	Musical Note	Nuta
+	Key Velocity	Siła uderzenia
+	Controller	Kontroler
+	Pitch Bend	Odstrojenie wysokości
+	Aftertouch	Docisk
+	Controller number	Numer kontrolera
+	Delete Event	Usuń zdarzenie
+	Humanize	Uczłowiecz
+	Event List	Lista zdarzeń
 	Record MIDI	Nagraj MIDI
 	Stop Recording	Zatrzymaj nagrywanie
 	Bar number	Numer taktu

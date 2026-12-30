@@ -4,7 +4,7 @@
 use cfa4_time::{TICKS_PER_SECOND, Tick};
 
 use crate::error::MidiError;
-use crate::score::MidiNote;
+use crate::score::{ControlChange, MidiNote, MidiTrack, PitchBend, Pressure};
 
 /// Most messages one take may hold.
 pub const MAX_TAKE_EVENTS: usize = 100_000;
@@ -62,6 +62,31 @@ pub fn notes_from_take(events: &[TakeEvent], end_ns: u64, start: Tick, channel: 
     }
     out.sort_by_key(|n| (n.start, n.pitch));
     Ok(out)
+}
+
+/// Adds a take's controller, pitch-bend and aftertouch messages to `track`; returns how many.
+pub fn add_take_events(events: &[TakeEvent], start: Tick, track: &mut MidiTrack) -> Result<usize, MidiError> {
+    if events.len() > MAX_TAKE_EVENTS {
+        return Err(MidiError::range("take events", events.len().to_string()));
+    }
+    let channel = track.channel;
+    let mut added = 0usize;
+    for e in events {
+        let at = Tick(start.0.saturating_add(ticks_of(e.ns)));
+        let (one, two) = (e.data1 & 0x7f, e.data2 & 0x7f);
+        match e.status & 0xf0 {
+            0xa0 => track.pressures.push(Pressure { at, channel, key: Some(one), value: two }),
+            0xb0 => track.controls.push(ControlChange { at, channel, controller: one, value: two }),
+            0xd0 => track.pressures.push(Pressure { at, channel, key: None, value: one }),
+            0xe0 => track.bends.push(PitchBend { at, channel, value: ((i16::from(two) << 7) | i16::from(one)) - 8192 }),
+            _ => continue,
+        }
+        added = added.saturating_add(1);
+    }
+    track.controls.sort_by_key(|c| (c.at, c.controller));
+    track.bends.sort_by_key(|b| b.at);
+    track.pressures.sort_by_key(|p| (p.at, p.key));
+    Ok(added)
 }
 
 #[cfg(test)]

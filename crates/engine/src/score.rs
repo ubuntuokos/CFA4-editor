@@ -8,6 +8,8 @@
 //! | `score.note.add` / `.edit` / `.delete` | Piano Roll editing |
 //! | `score.quantize` / `score.transpose` | whole-score edits |
 //! | `score.setTempo` | the tempo at a position |
+//! | `score.event.add` / `edit` / `delete` | controller, pitch-bend and aftertouch events |
+//! | `score.humanize` | loosen a track's timing and velocities |
 //! | `score.recordTake` | the notes of a recorded MIDI take |
 //! | `score.hitPoint.add` | lock a picture position to a bar and beat |
 //! | `score.hitPoint.move` / `remove` | move a hit-point's picture position or drop it |
@@ -188,15 +190,59 @@ fn record_take(s: &mut Session, p: &Value) -> Result<Value> {
     let end = u64::try_from(need(p, "end", cmd)?).map_err(|_| bad(cmd, "`end` must be ≥ 0"))?;
     let slot = score.tracks.get_mut(track).ok_or_else(|| bad(cmd, "no such track"))?;
     let notes = cfa4_midi::notes_from_take(&events, end, Tick(need(p, "at", cmd)?), slot.channel).map_err(midi(cmd))?;
-    if notes.is_empty() {
-        return Err(bad(cmd, "no notes were played"));
+    let others = cfa4_midi::add_take_events(&events, Tick(need(p, "at", cmd)?), slot).map_err(midi(cmd))?;
+    if notes.is_empty() && others == 0 {
+        return Err(bad(cmd, "nothing was played"));
     }
     let added = notes.len();
     slot.notes.extend(notes);
     slot.notes.sort_by_key(|n| (n.start, n.pitch));
     score.validate().map_err(midi(cmd))?;
     store(s, cmd, "Record MIDI", score)?;
-    Ok(json!({"added": added}))
+    Ok(json!({"added": added, "events": others}))
+}
+
+fn event_add(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.event.add";
+    let score = current(s, cmd)?;
+    let kind = match str_p(p, "kind") {
+        Some("cc") => cfa4_midi::EventKind::Control(narrow(need(p, "controller", cmd)?, "controller", cmd)?),
+        Some("bend") => cfa4_midi::EventKind::Bend,
+        Some("pressure") => cfa4_midi::EventKind::Pressure(match int(p, "key", cmd)? {
+            Some(key) => Some(narrow(key, "key", cmd)?),
+            None => None,
+        }),
+        _ => return Err(bad(cmd, "`kind` must be cc, bend or pressure")),
+    };
+    let out = cfa4_midi::set_event(&score, index(p, "track", cmd)?, kind, Tick(need(p, "at", cmd)?), need(p, "value", cmd)?).map_err(midi(cmd))?;
+    store(s, cmd, "Add MIDI Event", out)
+}
+
+fn event_edit(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.event.edit";
+    let score = current(s, cmd)?;
+    let change = (int(p, "at", cmd)?.map(Tick), int(p, "value", cmd)?);
+    let list = str_p(p, "kind").ok_or_else(|| bad(cmd, "need `kind`"))?;
+    let out = cfa4_midi::change_event(&score, index(p, "track", cmd)?, list, index(p, "index", cmd)?, Some(change)).map_err(midi(cmd))?;
+    store(s, cmd, "Edit MIDI Event", out)
+}
+
+fn event_delete(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.event.delete";
+    let score = current(s, cmd)?;
+    let list = str_p(p, "kind").ok_or_else(|| bad(cmd, "need `kind`"))?;
+    let out = cfa4_midi::change_event(&score, index(p, "track", cmd)?, list, index(p, "index", cmd)?, None).map_err(midi(cmd))?;
+    store(s, cmd, "Delete MIDI Event", out)
+}
+
+fn humanize(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "score.humanize";
+    let score = current(s, cmd)?;
+    let velocity: u8 = narrow(int(p, "velocity", cmd)?.unwrap_or(8), "velocity", cmd)?;
+    let seed = u64::try_from(int(p, "seed", cmd)?.unwrap_or(1)).unwrap_or(1);
+    let timing = Tick(int(p, "timing", cmd)?.unwrap_or(cfa4_time::TICKS_PER_SECOND / 100));
+    let out = cfa4_midi::humanize(&score, index(p, "track", cmd)?, timing, velocity, seed).map_err(midi(cmd))?;
+    store(s, cmd, "Humanize Score", out)
 }
 
 fn quantize(s: &mut Session, p: &Value) -> Result<Value> {
@@ -377,6 +423,15 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("score.note.edit", "Edit Note", r#"{"track":n,"index":n,"pitch":n?,"velocity":n?,"start":ticks?,"duration":ticks?}"#, note_edit),
         c("score.note.delete", "Delete Note", r#"{"track":n,"index":n}"#, note_delete),
         c("score.recordTake", "Record MIDI", r#"{"track":n,"at":ticks,"end":ns,"events":[[ns,status,data1,data2]],"sequence":id?}"#, record_take),
+        c(
+            "score.event.add",
+            "Add MIDI Event",
+            r#"{"track":n,"kind":"cc"|"bend"|"pressure","at":ticks,"value":n,"controller":0..127?,"key":0..127?}"#,
+            event_add,
+        ),
+        c("score.event.edit", "Edit MIDI Event", r#"{"track":n,"kind":str,"index":n,"at":ticks?,"value":n?}"#, event_edit),
+        c("score.event.delete", "Delete MIDI Event", r#"{"track":n,"kind":str,"index":n}"#, event_delete),
+        c("score.humanize", "Humanize Score", r#"{"track":n,"timing":ticks?,"velocity":0..127?,"seed":n?}"#, humanize),
         c("score.quantize", "Quantize Score", r#"{"grid":ticks,"strength":0..100?}"#, quantize),
         c("score.transpose", "Transpose Score", r#"{"semitones":n}"#, transpose),
         c("score.setTempo", "Set Tempo", r#"{"bpm":10..1000,"at":ticks?}"#, set_tempo),

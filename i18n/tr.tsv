@@ -7281,6 +7281,16 @@ export.summary	Low	düşük
 	Instrument files	Çalgı dosyaları
 	PDF saved: {path}	PDF kaydedildi: {path}
 	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Time (s)	Süre (sn)
+	Musical Note	Müzik notası
+	Key Velocity	Vuruş gücü
+	Controller	Denetleyici
+	Pitch Bend	Perde bükme
+	Aftertouch	Basış sonrası basınç
+	Controller number	Denetleyici numarası
+	Delete Event	Olayı sil
+	Humanize	İnsansılaştır
+	Event List	Olay listesi
 	Record MIDI	MIDI kaydet
 	Stop Recording	Kaydı durdur
 	Bar number	Ölçü numarası

@@ -7279,6 +7279,16 @@ export.summary	Low	低
 	Instrument files	樂器檔案
 	PDF saved: {path}	PDF 已儲存：{path}
 	Could not write the PDF file.	無法寫入 PDF 檔案。
+	Time (s)	時間（秒）
+	Musical Note	音符
+	Key Velocity	按鍵力度
+	Controller	控制器
+	Pitch Bend	彎音
+	Aftertouch	觸後
+	Controller number	控制器編號
+	Delete Event	刪除事件
+	Humanize	人性化
+	Event List	事件清單
 	Record MIDI	錄製 MIDI
 	Stop Recording	停止錄製
 	Bar number	小節編號

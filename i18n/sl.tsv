@@ -7283,6 +7283,16 @@ export.summary	Low	nizka
 	Instrument files	Datoteke glasbil
 	PDF saved: {path}	PDF shranjen: {path}
 	Could not write the PDF file.	Datoteke PDF ni bilo mogoče zapisati.
+	Time (s)	Čas (s)
+	Musical Note	Glasbena nota
+	Key Velocity	Jakost udarca
+	Controller	Krmilnik
+	Pitch Bend	Upogib višine tona
+	Aftertouch	Naknadni pritisk
+	Controller number	Številka krmilnika
+	Delete Event	Izbriši dogodek
+	Humanize	Počloveči
+	Event List	Seznam dogodkov
 	Record MIDI	Snemaj MIDI
 	Stop Recording	Ustavi snemanje
 	Bar number	Številka takta

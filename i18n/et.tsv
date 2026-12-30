@@ -7282,6 +7282,16 @@ export.summary	Low	madal
 	Instrument files	Pillifailid
 	PDF saved: {path}	PDF salvestatud: {path}
 	Could not write the PDF file.	PDF-faili ei saanud kirjutada.
+	Time (s)	Aeg (s)
+	Musical Note	Muusikaline noot
+	Key Velocity	Löögitugevus
+	Controller	Kontroller
+	Pitch Bend	Helikõrguse painutus
+	Aftertouch	Järelsurve
+	Controller number	Kontrolleri number
+	Delete Event	Kustuta sündmus
+	Humanize	Inimlikusta
+	Event List	Sündmuste loend
 	Record MIDI	Salvesta MIDI
 	Stop Recording	Peata salvestamine
 	Bar number	Takti number

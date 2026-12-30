@@ -7280,6 +7280,16 @@
 	Instrument files	File di strumenti
 	PDF saved: {path}	PDF salvato: {path}
 	Could not write the PDF file.	Impossibile scrivere il file PDF.
+	Time (s)	Tempo (s)
+	Musical Note	Nota musicale
+	Key Velocity	Forza del tocco
+	Controller	Regolatore
+	Pitch Bend	Curvatura dell’intonazione
+	Aftertouch	Pressione dopo il tocco
+	Controller number	Numero del controller
+	Delete Event	Elimina evento
+	Humanize	Umanizza
+	Event List	Elenco eventi
 	Record MIDI	Registra MIDI
 	Stop Recording	Interrompi registrazione
 	Bar number	Numero di battuta

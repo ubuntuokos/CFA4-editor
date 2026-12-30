@@ -7277,6 +7277,16 @@
 	Instrument files	乐器文件
 	PDF saved: {path}	PDF 已保存：{path}
 	Could not write the PDF file.	无法写入 PDF 文件。
+	Time (s)	时间（秒）
+	Musical Note	音符
+	Key Velocity	按键力度
+	Controller	控制器
+	Pitch Bend	弯音
+	Aftertouch	触后
+	Controller number	控制器编号
+	Delete Event	删除事件
+	Humanize	人性化
+	Event List	事件列表
 	Record MIDI	录制 MIDI
 	Stop Recording	停止录制
 	Bar number	小节号

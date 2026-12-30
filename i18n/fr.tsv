@@ -7285,6 +7285,16 @@
 	Instrument files	Fichiers d’instrument
 	PDF saved: {path}	PDF enregistré : {path}
 	Could not write the PDF file.	Impossible d’écrire le fichier PDF.
+	Time (s)	Temps (s)
+	Musical Note	Note de musique
+	Key Velocity	Vélocité de frappe
+	Controller	Contrôleur
+	Pitch Bend	Variation de hauteur
+	Aftertouch	Pression après frappe
+	Controller number	Numéro de contrôleur
+	Delete Event	Supprimer l’événement
+	Humanize	Humaniser
+	Event List	Liste des événements
 	Record MIDI	Enregistrer le MIDI
 	Stop Recording	Arrêter l’enregistrement
 	Bar number	Numéro de mesure

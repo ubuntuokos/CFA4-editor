@@ -7301,6 +7301,16 @@
 	Instrument files	Instrumentdateien
 	PDF saved: {path}	PDF gespeichert: {path}
 	Could not write the PDF file.	Die PDF-Datei konnte nicht geschrieben werden.
+	Time (s)	Zeit (s)
+	Musical Note	Musiknote
+	Key Velocity	Anschlagstärke
+	Controller	Regler
+	Pitch Bend	Tonhöhenbeugung
+	Aftertouch	Nachdruck
+	Controller number	Controllernummer
+	Delete Event	Ereignis löschen
+	Humanize	Vermenschlichen
+	Event List	Ereignisliste
 	Record MIDI	MIDI aufnehmen
 	Stop Recording	Aufnahme stoppen
 	Bar number	Taktnummer

@@ -7263,6 +7263,16 @@
 	Instrument files	Файлы инструментов
 	PDF saved: {path}	PDF сохранён: {path}
 	Could not write the PDF file.	Не удалось записать файл PDF.
+	Time (s)	Время (с)
+	Musical Note	Музыкальная нота
+	Key Velocity	Сила нажатия
+	Controller	Контроллер
+	Pitch Bend	Изгиб высоты тона
+	Aftertouch	Послекасание
+	Controller number	Номер контроллера
+	Delete Event	Удалить событие
+	Humanize	Очеловечить
+	Event List	Список событий
 	Record MIDI	Записать MIDI
 	Stop Recording	Остановить запись
 	Bar number	Номер такта

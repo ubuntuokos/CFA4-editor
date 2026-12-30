@@ -7282,6 +7282,16 @@ export.summary	Low	төмен
 	Instrument files	Аспап файлдары
 	PDF saved: {path}	PDF сақталды: {path}
 	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.
+	Time (s)	Уақыт (с)
+	Musical Note	Музыкалық нота
+	Key Velocity	Басу күші
+	Controller	Басқару тетігі
+	Pitch Bend	Дыбыс биіктігін ию
+	Aftertouch	Қосымша қысым
+	Controller number	Тетік нөмірі
+	Delete Event	Оқиғаны жою
+	Humanize	Адамша ету
+	Event List	Оқиғалар тізімі
 	Record MIDI	MIDI жазу
 	Stop Recording	Жазуды тоқтату
 	Bar number	Такт нөмірі
