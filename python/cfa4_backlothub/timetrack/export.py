@@ -17,6 +17,7 @@ from ..db.uow import Actor, os_actor, uow
 from ..errors import InvalidInput, TimeExportFailed
 from . import core, report, timesheets
 
+_keep: list[Any] = []  # the headless application object lives as long as the process
 _COLUMNS = ("production", "task", "person", "category", "date", "minutes", "kind", "timesheet_status")
 _FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
 
@@ -56,8 +57,11 @@ def _pdf_lines(engine: Engine, params: Mapping[str, Any], actor: Actor) -> list[
 
 def _write_pdf(path: Path, lines: list[str]) -> None:
     from PySide6.QtCore import QMarginsF
-    from PySide6.QtGui import QFont, QPageLayout, QPageSize, QPainter, QPdfWriter
+    from PySide6.QtGui import QFont, QGuiApplication, QPageLayout, QPageSize, QPainter, QPdfWriter
 
+    if QGuiApplication.instance() is None:  # fonts need an application object; a headless one is enough for a file
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        _keep.append(QGuiApplication([]))
     writer = QPdfWriter(str(path))
     writer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
     writer.setPageMargins(QMarginsF(15, 15, 15, 15), QPageLayout.Unit.Millimeter)
