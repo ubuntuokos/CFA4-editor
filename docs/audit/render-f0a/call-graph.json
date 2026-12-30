@@ -6004,6 +6004,13 @@
    "crate": "cfa4-gpu",
    "kind": "struct",
    "module": "viewport3d.rs",
+   "name": "Orbit"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "viewport3d.rs",
    "name": "Viewport3d"
   },
   {
@@ -10898,7 +10905,7 @@
   },
   {
    "from": "cfa4-cli/serve_viewport3d.rs",
-   "item": "Viewport3d",
+   "item": "Orbit",
    "to": "cfa4-gpu"
   },
   {
@@ -19344,6 +19351,11 @@
   {
    "from": "cfa4-render/preview.rs",
    "item": "MediaRef",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/preview.rs",
+   "item": "ParamValue",
    "to": "cfa4-project"
   },
   {
