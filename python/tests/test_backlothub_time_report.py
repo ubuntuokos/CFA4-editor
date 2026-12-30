@@ -203,3 +203,57 @@ def test_a_timesheet_pdf_and_a_report_pdf_are_valid_files(engine: Engine, tmp_pa
         target = tmp_path / name
         out = ok(engine, "backlot.time.export", {"format": "pdf", "path": str(target), **extra})
         assert out["format"] == "pdf" and target.read_bytes().startswith(b"%PDF-") and uuid.UUID(e["id"])
+
+
+# ---- the search type (G2-07)
+
+def find(engine: Engine, where: dict[str, Any] | None = None, actor: Any = ME, **extra: Any) -> list[dict[str, Any]]:
+    out = ok(engine, "backlot.search.query", {"types": ["time_entry"], "where": where, **extra}, actor)
+    return list(out["hits"])
+
+
+def test_time_entries_are_searchable_by_the_filter_language_but_only_those_the_actor_may_see(engine: Engine) -> None:
+    pid, _ = setup(engine)
+    person(engine, "Anna", OTHER.ref)
+    add_member(engine, pid, OTHER, "artist")
+    mine = add(engine, pid, 60, MON, note="mine")[0]
+    hers = add(engine, pid, 45, MON + timedelta(days=1), actor=OTHER)[0]
+    assert {r["id"] for r in find(engine, {"field": "minutes", "op": "ge", "value": 1})} == {mine["id"], hers["id"]}  # the owner sees both
+    assert [r["id"] for r in find(engine, {"field": "minutes", "op": "ge", "value": 1}, OTHER)] == [hers["id"]]  # an artist only her own
+    assert [r["id"] for r in find(engine, {"field": "date", "op": "eq", "value": MON.isoformat()})] == [mine["id"]]
+    assert [r["id"] for r in find(engine, {"field": "person", "op": "eq", "value": mine["person_id"]})] == [mine["id"]]
+    assert find(engine, {"field": "status", "op": "eq", "value": "approved"}) == []
+    assert all(h["type"] != "time_entry" for h in ok(engine, "backlot.search.query", {"text": "mine"}, ME)["hits"])  # a free text never reads the private notes
+
+
+def test_anonymising_a_person_keeps_the_sums(engine: Engine) -> None:
+    """The entries belong to the person row, not to the name: when a later step anonymises the person, the totals stay (G2-16 section 10)."""
+    pid, me = setup(engine)
+    add(engine, pid, 60)
+    add(engine, pid, 25, MON + timedelta(days=2))
+    before = report(engine, {"group_by": ["person"]})["rows"]
+    with engine.begin() as conn:
+        conn.execute(text("UPDATE backlot.person SET display_name = 'anonymised', anonymized_at = now() WHERE id = :p"), {"p": me})
+    after = report(engine, {"group_by": ["person"]})["rows"]
+    assert [r["logged_minutes"] for r in after] == [r["logged_minutes"] for r in before] == [85]
+    assert after[0]["group"]["person"] == str(me) and after[0]["group"]["person_label"] == "anonymised"
+
+
+@pytest.mark.parametrize("params", [
+    {"minutes": -5}, {"minutes": 0}, {"minutes": 2**40}, {"minutes": True}, {"work_date": "2027-13-45"},
+    {"work_date": "not a date"}, {"note": "x" * 20000}, {"timezone": "Mars/Base"}, {"timezone": "../etc"},
+    {"started_at": "2027-03-01T10:00:00+00:00"}, {"started_at": "2027-03-01T10:00:00+00:00", "ended_at": "2027-03-01T09:00:00+00:00"},
+    {"started_at": "garbage", "ended_at": "garbage"}, {"confirm_overlap": "maybe"}, {"person_id": "nope"}, {"unknown_key": 1},
+])
+def test_hostile_input_is_refused_with_an_error_and_writes_nothing(engine: Engine, params: dict[str, Any]) -> None:
+    pid, _ = setup(engine)
+    base: dict[str, Any] = {"production_id": pid, "category_id": cat_id(engine), "work_date": MON, "minutes": 10}
+    code = err(engine, "backlot.time.entry.add", {**base, **params})
+    assert code in ("INPUT_INVALID", "TIME_ENTRY_INVALID", "TIME_ENTRY_TOO_SHORT", "TIME_ENTRY_OVERLAP"), code
+    assert ok(engine, "backlot.time.entry.list", {"production_id": pid})["entries"] == []
+
+
+def cat_id(engine: Engine) -> uuid.UUID:
+    from test_backlothub_time_entries import cat
+
+    return cat(engine, "meeting")
