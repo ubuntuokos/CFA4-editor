@@ -750,3 +750,21 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #3756 | Updates: shared check-result dialog from craft-update | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.16.0 | #3814 | packaging(flatpak): add OCI image build and GHCR publishing helper | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.16.0 | #3821 | ci(xtask): print the i18n report without recompiling the workspace | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
+
+### #3746 CPU-gyorsítások mérése (terv 1.4, D13; 2026-12-30)
+
+Felhős gép, 4 mag, előtte/utána ugyanazon a gépen, legjobb idő több körből; a kimenet ellenőrzőösszeggel vagy `cmp`-pel vetve össze.
+
+| Upstream commit | Terület | Eredmény | Döntés |
+| --- | --- | --- | --- |
+| 2a2a6c0d, 80f6fb73, fa70ea39, daef98a1 | H.264 dekóder | 1–6 %, bitre egyező | kimarad (10 % alatt) |
+| d601fe1b | HEVC mozgáskompenzáció | −6…+7 %, bitre egyező | kimarad |
+| a1c5930c | HEVC intra predikció | all-intra folyamon egy körben +18 % egy szálon, ismételve 1 %; bitre egyező | kimarad |
+| 38d95171, 71d0b1ea | HEVC z-order, SAO | nem mért: a CFA4 RExt-kódjára kézi átírás kellene (R1.14c) | kimarad |
+| 806ba12e | VP9 token-ciklus | 0–4 %, bitre egyező | kimarad |
+| 819ad976, 3b20899c, 041670ea | ProRes rátaszabályozás, MXF KLV-olvasás | a CFA4-ben már megvan | – |
+| 8cde19ab | 8 bites Y’CbCr konverzió | a CFA4-nek már van saját gyorsított útja | kimarad |
+| 076aa3c9, 4ad7474c | MXF olvasás/írás | a hibás AES3-elem foglalása korlátos lett; tesztek zöldek | átvéve |
+| f9627280 | AAC dekóder | kb. 25 % gyorsabb, bitre egyező | átvéve |
+| 12e32026 | Opus PVQ-tábla | kb. 35 % gyorsabb, bitre egyező | átvéve |
+| 5b35a679 | Remix-elemzés | kb. 2× gyorsabb, bitre egyező | átvéve |
