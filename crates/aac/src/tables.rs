@@ -123,6 +123,16 @@ pub fn pow43(q: u32) -> f32 {
 /// `2^(0.25 * (sf - 100))`, the dequantisation gain of scalefactor `sf`.
 #[inline]
 pub fn sf_gain(sf: i32) -> f32 {
+    use std::sync::OnceLock;
+    static TABLE: OnceLock<[f32; 256]> = OnceLock::new();
+    let t = TABLE.get_or_init(|| std::array::from_fn(|i| sf_gain_exact(i as i32)));
+    match usize::try_from(sf).ok().and_then(|i| t.get(i)) {
+        Some(g) => *g,
+        None => sf_gain_exact(sf),
+    }
+}
+
+fn sf_gain_exact(sf: i32) -> f32 {
     (0.25 * (sf as f64 - 100.0)).exp2() as f32
 }
 
