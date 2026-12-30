@@ -423,6 +423,8 @@ pub(crate) fn exr_with(
     let wn = w as usize;
     let mut px = vec![0_u16; wn * names.len()];
     let mut raw = Vec::with_capacity(line * lines);
+    // the deflate hash tables, shared by the frame's chunks instead of zeroed for each one
+    let mut tables = crate::deflate::Tables::default();
     for (k, block) in rgba[..n].chunks(row * lines).enumerate() {
         raw.clear();
         for (l, src) in block.chunks_exact(row).enumerate() {
@@ -456,7 +458,7 @@ pub(crate) fn exr_with(
         let packed = match compression {
             ExrCompression::None => None,
             ExrCompression::Rle => Some(rle(&predict(&raw))),
-            ExrCompression::Zips | ExrCompression::Zip => Some(crate::deflate::zlib(&predict(&raw))),
+            ExrCompression::Zips | ExrCompression::Zip => Some(crate::deflate::zlib(&predict(&raw), &mut tables)),
             ExrCompression::Piz => {
                 let rows = raw.len() / line;
                 let chans = vec![cfa4_media::still::exr::piz::PizChannel { width: wn, lines: rows, bytes: 2 }; names.len()];

@@ -52,6 +52,7 @@ mod hls_out;
 mod hls_vtt;
 mod imf_out;
 mod job;
+mod mix_store;
 pub mod mkv_source;
 mod mpeg_out;
 pub mod mpegts_profile;
