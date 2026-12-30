@@ -201,6 +201,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: list,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "segments.plan",
@@ -211,6 +212,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: plan,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "segments.export",
@@ -221,6 +223,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: export,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "segments.toSubclips",
@@ -231,6 +234,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: to_subclips,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "segments.toTimeline",
@@ -241,6 +245,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: to_timeline,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

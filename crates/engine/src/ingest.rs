@@ -306,7 +306,17 @@ fn verify(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let spec = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
+    let spec = |id, label, params, run, journal| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         spec(
             "ingest.start",

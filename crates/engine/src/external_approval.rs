@@ -163,7 +163,17 @@ fn log_of(s: &Session) -> Option<ExternalLog> {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
+    let c = |id, label, params, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal: false,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         c("external.approval.list", "External Requests Waiting", "{}", list),
         c("external.approval.decide", "Decide External Request", r#"{"requestId":str,"decision":"approve"|"cancel"}"#, decide),

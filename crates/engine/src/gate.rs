@@ -174,7 +174,17 @@ fn not_applicable(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 pub fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
+    let c = |id, label, params, run, journal| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         c("gate.get", "Production Gate State", "{}", get, false),
         c("gate.setArtifact", "Set Production Artifact", r#"{"stage":s,"id":s,"sha256":s}"#, set_artifact, true),

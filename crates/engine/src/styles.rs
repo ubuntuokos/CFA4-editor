@@ -218,8 +218,19 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: load_dir,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
-        CommandSpec { id: "style.list", label: "List Styles", menu: &[], shortcut: None, params: "{}", enabled: always, run: list, journal: false },
+        CommandSpec {
+            id: "style.list",
+            label: "List Styles",
+            menu: &[],
+            shortcut: None,
+            params: "{}",
+            enabled: always,
+            run: list,
+            journal: false,
+            named: crate::commands::NamedKeys::NONE,
+        },
         CommandSpec {
             id: "style.get",
             label: "Style Details",
@@ -229,6 +240,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: get,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "style.resolveTaste",
@@ -239,6 +251,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: resolve_taste,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

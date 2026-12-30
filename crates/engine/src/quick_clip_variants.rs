@@ -281,5 +281,6 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: has_quick_clip,
         run: variants,
         journal: true,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }

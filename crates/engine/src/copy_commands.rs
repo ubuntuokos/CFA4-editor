@@ -477,7 +477,17 @@ fn validate(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let spec = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
+    let spec = |id, label, params, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal: false,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         spec("export.cancel", "Cancel Export Job", r#"{"job":id} → {job, cancelling}"#, cancel as fn(&mut Session, &Value) -> Result<Value>),
         spec(

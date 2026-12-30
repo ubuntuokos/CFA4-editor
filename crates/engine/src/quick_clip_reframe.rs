@@ -392,7 +392,17 @@ fn has_quick_seq(s: &Session) -> std::result::Result<(), String> {
 
 pub fn commands() -> Vec<CommandSpec> {
     vec![
-        CommandSpec { id: "face.model", label: "Face Model Info", menu: &[], shortcut: None, params: "{}", enabled: always, run: model, journal: false },
+        CommandSpec {
+            id: "face.model",
+            label: "Face Model Info",
+            menu: &[],
+            shortcut: None,
+            params: "{}",
+            enabled: always,
+            run: model,
+            journal: false,
+            named: crate::commands::NamedKeys::NONE,
+        },
         CommandSpec {
             id: "face.downloadModel",
             label: "Download Face Model",
@@ -408,6 +418,7 @@ pub fn commands() -> Vec<CommandSpec> {
             },
             run: download_model,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "quickClip.reframeSubject",
@@ -418,6 +429,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_seq,
             run: reframe_subject,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "quickClip.splitScreen",
@@ -428,6 +440,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_seq,
             run: split_screen,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

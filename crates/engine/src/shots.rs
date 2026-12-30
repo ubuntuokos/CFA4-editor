@@ -182,6 +182,7 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: has_seq,
         run: batch,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

@@ -32,6 +32,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: pick,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "effects.pickWhiteBalance",
@@ -42,6 +43,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: pick_white_balance,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

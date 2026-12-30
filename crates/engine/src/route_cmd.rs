@@ -19,7 +19,17 @@ use crate::{Result, Session};
 const FAMILIES: [Family; 2] = [Family::Display, Family::CodecDecode];
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
+    let c = |id, label, params, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal: false,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         c("route.preferences", "Device Choices", "{}", preferences),
         c(

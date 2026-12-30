@@ -81,5 +81,6 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: has_seq,
         run: import_as_titles,
         journal: true,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }

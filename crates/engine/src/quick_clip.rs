@@ -266,6 +266,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: open,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "quickClip.newFromMedia",
@@ -276,6 +277,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: new_from_media,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "quickClip.openInEditor",
@@ -286,6 +288,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_clip,
             run: open_in_editor,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "quickClip.state",
@@ -296,6 +299,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: |s, _| Ok(state_json(s)),
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
     .into_iter()

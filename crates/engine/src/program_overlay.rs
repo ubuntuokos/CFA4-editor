@@ -46,6 +46,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         enabled: has_seq,
         run: overlay,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

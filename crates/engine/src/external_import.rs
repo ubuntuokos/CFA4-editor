@@ -322,6 +322,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: import,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "external.list",
@@ -332,6 +333,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: list,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

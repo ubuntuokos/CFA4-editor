@@ -281,6 +281,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: import_csv,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "markers.importEdl",
@@ -291,6 +292,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: import_edl,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "markers.exportEdl",
@@ -301,6 +303,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: export_edl,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

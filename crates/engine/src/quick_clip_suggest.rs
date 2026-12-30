@@ -524,6 +524,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_clip,
             run: suggest_clips,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: APPLY_CMD,
@@ -534,6 +535,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_clip,
             run: apply_suggestion,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

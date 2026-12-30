@@ -372,6 +372,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: auto_reframe,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "export.socialDeliverables",
@@ -382,6 +383,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: deliverables,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

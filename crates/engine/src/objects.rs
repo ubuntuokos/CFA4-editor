@@ -31,6 +31,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: create_from_box,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "objects.list",
@@ -41,6 +42,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: list,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "objects.remove",
@@ -51,6 +53,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: remove,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

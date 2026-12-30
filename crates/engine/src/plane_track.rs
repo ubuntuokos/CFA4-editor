@@ -54,6 +54,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: track,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "tracking.planeResult",
@@ -64,6 +65,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: result,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

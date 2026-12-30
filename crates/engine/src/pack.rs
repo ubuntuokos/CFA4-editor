@@ -45,6 +45,7 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: always,
         run: extract,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

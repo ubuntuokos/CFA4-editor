@@ -353,6 +353,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: status,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "dcpomatic.makeDcp",
@@ -363,6 +364,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: make_dcp,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "dcpomatic.makeKdm",
@@ -373,6 +375,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: make_kdm,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

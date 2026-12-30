@@ -331,6 +331,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         enabled: has_seq,
         run: preflight_cmd,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

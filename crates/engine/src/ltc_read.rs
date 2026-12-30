@@ -176,6 +176,7 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: crate::commands::always,
         run: read_ltc,
         journal: true,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

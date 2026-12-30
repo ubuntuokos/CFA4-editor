@@ -96,7 +96,17 @@ fn hash_of(source: &str) -> String {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
+    let c = |id, label, params, run, journal| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         c("expr.check", "Check Expression", r#"{"id":n?,"source":str?,"attrs":{name:"float"|"vec3"}?,"input":"file.vdb"?}"#, check, false),
         c("expr.save", "Save Expression", r#"{"id":n?,"name":str?,"source":str?,"params":{name:[1 or 3 numbers]}?}"#, save, true),

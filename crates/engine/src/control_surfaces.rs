@@ -714,6 +714,7 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: always,
         run,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     };
     vec![
         spec("surface.learn", "Learn Control", r#"{"target?":{"command":str,"params?":object},"device?":str,"firstMs?":int,"silenceMs?":int}"#, run_learn),
@@ -749,6 +750,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: profile_warnings,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "controlSurfaces.profiles",
@@ -759,6 +761,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: profiles,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "controlSurfaces.reloadProfiles",
@@ -769,6 +772,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: run_reload,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

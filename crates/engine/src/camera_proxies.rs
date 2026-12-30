@@ -155,6 +155,7 @@ pub fn commands() -> Vec<CommandSpec> {
             find(s, p)
         },
         journal: true,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

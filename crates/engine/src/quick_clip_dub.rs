@@ -481,5 +481,6 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: has_transcribed_quick_clip,
         run: dub,
         journal: true,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }

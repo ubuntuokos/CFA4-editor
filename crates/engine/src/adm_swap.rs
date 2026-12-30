@@ -81,8 +81,19 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: swap,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
-        CommandSpec { id: INFO, label: "ADM Objects", menu: &[], shortcut: None, params: r#"{"input":str}"#, enabled: always, run: info, journal: false },
+        CommandSpec {
+            id: INFO,
+            label: "ADM Objects",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"input":str}"#,
+            enabled: always,
+            run: info,
+            journal: false,
+            named: crate::commands::NamedKeys::NONE,
+        },
     ]
 }
 

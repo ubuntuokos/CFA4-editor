@@ -465,5 +465,6 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: has_narration,
         run: fit_to_clip,
         journal: true,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }

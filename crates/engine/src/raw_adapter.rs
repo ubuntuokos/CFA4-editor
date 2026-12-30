@@ -72,7 +72,17 @@ fn probe(_: &mut Session, p: &Value) -> Result<Value> {
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
-        CommandSpec { id: "rawAdapter.list", label: "List RAW Adapters", menu: &[], shortcut: None, params: "{}", enabled: always, run: list, journal: false },
+        CommandSpec {
+            id: "rawAdapter.list",
+            label: "List RAW Adapters",
+            menu: &[],
+            shortcut: None,
+            params: "{}",
+            enabled: always,
+            run: list,
+            journal: false,
+            named: crate::commands::NamedKeys::NONE,
+        },
         CommandSpec {
             id: "rawAdapter.probe",
             label: "Probe RAW Clip…",
@@ -82,6 +92,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: probe,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

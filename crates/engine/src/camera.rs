@@ -7,7 +7,17 @@ use crate::commands::{CommandSpec, always, bad, u64_p};
 use crate::{Result, Session};
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
+    let c = |id, label, params, run, journal| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         c("camera.list", "List Cameras", "{}", list, false),
         c("camera.get", "Get Camera", r#"{"id":n}"#, get, false),

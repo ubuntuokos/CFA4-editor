@@ -112,7 +112,17 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    vec![CommandSpec { id: CMD, label: "MCA / MGA Labels…", menu: &[], shortcut: None, params: r#"{"path":str}"#, enabled: always, run, journal: false }]
+    vec![CommandSpec {
+        id: CMD,
+        label: "MCA / MGA Labels…",
+        menu: &[],
+        shortcut: None,
+        params: r#"{"path":str}"#,
+        enabled: always,
+        run,
+        journal: false,
+        named: crate::commands::NamedKeys::NONE,
+    }]
 }
 
 #[cfg(test)]

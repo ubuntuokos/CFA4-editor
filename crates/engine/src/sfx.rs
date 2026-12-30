@@ -147,6 +147,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: load_dir,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "sfx.search",
@@ -157,8 +158,19 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: search,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
-        CommandSpec { id: "sfx.get", label: "Sound Details", menu: &[], shortcut: None, params: r#"{"sfx":id}"#, enabled: always, run: get, journal: false },
+        CommandSpec {
+            id: "sfx.get",
+            label: "Sound Details",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"sfx":id}"#,
+            enabled: always,
+            run: get,
+            journal: false,
+            named: crate::commands::NamedKeys::NONE,
+        },
         CommandSpec {
             id: "sfx.place",
             label: "Place Sound Effect",
@@ -168,6 +180,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: place,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "sfx.attribution",
@@ -178,6 +191,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: attribution,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

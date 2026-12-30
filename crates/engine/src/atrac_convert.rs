@@ -239,6 +239,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "audio.atracConvert.formats",
@@ -249,6 +250,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: formats,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

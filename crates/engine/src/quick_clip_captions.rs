@@ -305,6 +305,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_clip,
             run: captions,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: STYLE_CMD,
@@ -315,6 +316,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_own_captions,
             run: caption_style,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

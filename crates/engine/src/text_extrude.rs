@@ -43,6 +43,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         enabled: always,
         run: extrude3d,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

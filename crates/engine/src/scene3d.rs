@@ -14,7 +14,17 @@ use crate::commands::{CommandSpec, always, bad, bool_p, str_p, u64_p};
 use crate::{Result, Session};
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
+    let c = |id, label, params, run, journal| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         c("scene3d.import", "Import 3D Asset", r#"{"path":str,"name":str?}"#, import, true),
         c("scene3d.list", "List 3D Assets", "{}", list, false),

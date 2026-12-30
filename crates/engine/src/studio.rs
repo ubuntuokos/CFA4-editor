@@ -507,7 +507,17 @@ fn has_sources(s: &Session) -> std::result::Result<(), String> {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, enabled, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled, run, journal: true };
+    let c = |id, label, params, enabled, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled,
+        run,
+        journal: true,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         CommandSpec {
             id: "live.studio.scenes",
@@ -518,6 +528,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: list,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "live.studio.window",
@@ -528,6 +539,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: list,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         c("live.studio.scene.add", "Add Studio Scene", r#"{"name":string?}"#, always, scene_add),
         c("live.studio.scene.remove", "Remove Studio Scene", r#"{"id":scene}"#, has_scenes, scene_remove),

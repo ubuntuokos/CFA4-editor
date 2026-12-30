@@ -265,6 +265,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_clip,
             run: reveal,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: STICKER,
@@ -275,6 +276,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_clip,
             run: sticker,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

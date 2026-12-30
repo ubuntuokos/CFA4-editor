@@ -374,6 +374,7 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: always,
         run,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     };
     vec![
         spec("surface.gesture.inspect", "Inspect Mouse Gestures", "{}", inspect),

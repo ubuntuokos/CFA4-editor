@@ -54,7 +54,17 @@ fn controls(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let q = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
+    let q = |id, label, params, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal: false,
+        named: crate::commands::NamedKeys::NONE,
+    };
     let mut all = vec![
         q("devices.camera.list", "List Cameras", "{}", list),
         q("devices.camera.modes", "Camera Capture Modes", r#"{"device":"<camera id>"}"#, modes),

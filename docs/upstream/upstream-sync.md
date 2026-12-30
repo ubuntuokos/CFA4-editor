@@ -548,7 +548,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.19.0 | #4063 | mpa: faster synthesis filterbank, Layer I/II decode ~2.5x faster, output bit-identical | B | átvesz | tisztán | – | – | tervezett |
 | 0.19.0 | #4068 | ac3: read bits through the shared BitReader instead of one bit at a time | B | átvesz | kézi port | – | – | tervezett |
 | 0.19.0 | #4539 | Fix #4538: remove unused AV1 row-band setter | B | átvesz | tisztán | – | – | tervezett |
-| 0.19.0 | #1413 | #65: CommandSpec carries which target keys a command takes by name | C | átvesz | kézi port | – | – | tervezett |
+| 0.19.0 | #1413 | #65: CommandSpec carries which target keys a command takes by name | C | átvesz | kézi port | U1-C16 | – | ágon, PR a #1931 után |
 | 0.19.0 | #3108 | chore(av1): remove dead code, the unused bitstream dependency and hand-copied spec tables | C | kihagy: csak belső átrendezés, képességet nem ad | kézi port | – | – | lezárva |
 | 0.19.0 | #3147 | audio-dsp: narrow the public API to what other crates use | C | kihagy: csak belső átrendezés, képességet nem ad | kézi port | – | – | lezárva |
 | 0.19.0 | #3148 | audio-dsp: two channels per complex FFT in the STFT effects | C | vár: mérés után (D13) | kézi port | – | – | vár |

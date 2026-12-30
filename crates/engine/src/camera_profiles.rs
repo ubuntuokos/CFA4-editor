@@ -436,7 +436,17 @@ fn profile_restore(s: &mut Session, _: &Value) -> Result<Value> {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
+    let c = |id, label, params, run, journal| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         c("devices.camera.control.set", "Set Camera Control", r#"{"device":"<camera id>","control":"<id or name>","value":0}"#, control_set, true),
         c("devices.camera.control.reset", "Reset Camera Controls", r#"{"device":"<camera id>","control":"<id or name; omit for all>"}"#, control_reset, true),

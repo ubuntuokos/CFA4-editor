@@ -77,5 +77,6 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: has_seq,
         run: youtube_chapters,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }

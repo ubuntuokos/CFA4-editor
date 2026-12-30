@@ -102,6 +102,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         enabled: hfr_sequence,
         run,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

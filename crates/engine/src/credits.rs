@@ -2298,6 +2298,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: import,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.preview",
@@ -2308,6 +2309,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: preview,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.thumbnail",
@@ -2318,6 +2320,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: thumbnail,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.validate",
@@ -2328,6 +2331,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: validate_cmd,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.music",
@@ -2338,6 +2342,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: music,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.fit",
@@ -2348,6 +2353,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_credits_selection,
             run: fit_cmd,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.select",
@@ -2358,6 +2364,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_credits_selection,
             run: select,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.save",
@@ -2368,6 +2375,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: save,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.diff",
@@ -2378,6 +2386,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_credits_selection,
             run: diff_cmd,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.refresh",
@@ -2388,6 +2397,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_credits_selection,
             run: refresh,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.templates",
@@ -2398,6 +2408,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: templates_cmd,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.template.get",
@@ -2408,6 +2419,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_get,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.template.save",
@@ -2418,6 +2430,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_save,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.template.delete",
@@ -2428,6 +2441,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_delete,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.template.apply",
@@ -2438,6 +2452,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_credits_selection,
             run: template_apply,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.template.newSheet",
@@ -2448,6 +2463,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_sheet,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.template.kinds",
@@ -2458,6 +2474,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_kinds,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.template.export",
@@ -2468,6 +2485,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_export,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.template.import",
@@ -2478,6 +2496,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_import,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.genres",
@@ -2488,6 +2507,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: genres_cmd,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.genre.add",
@@ -2498,6 +2518,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: genre_add,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.genre.rename",
@@ -2508,6 +2529,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: genre_rename,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.genre.remove",
@@ -2518,6 +2540,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: genre_remove,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "graphics.credits.styles",
@@ -2528,6 +2551,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: styles,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

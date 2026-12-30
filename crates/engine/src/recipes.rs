@@ -1048,6 +1048,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: load_dir,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "recipe.search",
@@ -1058,6 +1059,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: search,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "recipe.get",
@@ -1068,6 +1070,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: get,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "recipe.curves",
@@ -1078,6 +1081,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: curves,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "recipe.applyTransition",
@@ -1088,6 +1092,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: apply_transition,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "recipe.apply",
@@ -1098,6 +1103,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: apply,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

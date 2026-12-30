@@ -485,6 +485,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: scenes,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "segments.detectBlack",
@@ -495,6 +496,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: black,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "segments.detectSilence",
@@ -505,6 +507,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: silence,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "segments.proposal",
@@ -515,6 +518,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: proposal,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "segments.add",
@@ -525,6 +529,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: add,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

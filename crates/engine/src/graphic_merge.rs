@@ -618,7 +618,17 @@ pub fn manual_of(item: &TrackItem, uid: u64) -> Vec<String> {
 }
 
 pub fn commands() -> Vec<CommandSpec> {
-    let spec = |id, label, params, enabled, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled, run, journal: true };
+    let spec = |id, label, params, enabled, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled,
+        run,
+        journal: true,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         spec(
             "graphics.template.update",

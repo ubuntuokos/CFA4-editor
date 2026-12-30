@@ -96,6 +96,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         enabled: always,
         run,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }
 

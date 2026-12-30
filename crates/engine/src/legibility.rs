@@ -377,6 +377,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: check,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "markers.clearLegibility",
@@ -387,6 +388,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_checks,
             run: clear,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

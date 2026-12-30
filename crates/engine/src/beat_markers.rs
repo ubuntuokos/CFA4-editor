@@ -153,6 +153,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: can_add,
             run: add_beats,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "markers.clearBeats",
@@ -163,6 +164,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_beat_markers,
             run: clear_beats,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

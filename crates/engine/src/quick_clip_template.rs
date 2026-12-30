@@ -149,6 +149,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_from_reference,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: SHOT_CMD,
@@ -159,6 +160,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_quick_clip,
             run: replace_shot,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

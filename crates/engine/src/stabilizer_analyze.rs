@@ -30,6 +30,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: analyze,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "stabilizer.status",
@@ -40,6 +41,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: status,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

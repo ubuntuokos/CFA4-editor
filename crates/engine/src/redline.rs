@@ -204,7 +204,17 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
-        CommandSpec { id: "redline.status", label: "REDline Status", menu: &[], shortcut: None, params: "{}", enabled: always, run: status, journal: false },
+        CommandSpec {
+            id: "redline.status",
+            label: "REDline Status",
+            menu: &[],
+            shortcut: None,
+            params: "{}",
+            enabled: always,
+            run: status,
+            journal: false,
+            named: crate::commands::NamedKeys::NONE,
+        },
         CommandSpec {
             id: "redline.metadata",
             label: "Read R3D Metadata…",
@@ -214,6 +224,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: metadata,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "redline.import",
@@ -224,6 +235,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: import,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

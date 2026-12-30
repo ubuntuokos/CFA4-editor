@@ -655,6 +655,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: |_| Ok(()),
             run: vad_model,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "speech.downloadVadModel",
@@ -671,6 +672,7 @@ pub fn commands() -> Vec<CommandSpec> {
             },
             run: download_vad_model,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: CMD_DETECT,
@@ -681,6 +683,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: detect,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: CMD_MARK,
@@ -691,6 +694,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: mark,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "silence.regions",
@@ -701,6 +705,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: regions,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: CMD_KEEP,
@@ -711,6 +716,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_silence_markers,
             run: keep,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "silence.clear",
@@ -721,6 +727,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_silence_markers,
             run: clear,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: CMD_REMOVE,
@@ -732,6 +739,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_silence_markers,
             run: remove,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

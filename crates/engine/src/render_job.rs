@@ -115,6 +115,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 Ok(status_json(s, j))
             },
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "render.list",
@@ -125,6 +126,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: |s, _| Ok(Value::Array(s.jobs.iter().map(|j| status_json(s, j)).collect())),
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "render.cancel",
@@ -140,6 +142,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 Ok(json!({"job": id, "state": state_of(j)}))
             },
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "render.pause",
@@ -150,6 +153,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: |s, p| set_paused(s, p, "render.pause", true),
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "render.resume",
@@ -160,6 +164,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: |s, p| set_paused(s, p, "render.resume", false),
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

@@ -124,5 +124,6 @@ pub fn commands() -> Vec<CommandSpec> {
         enabled: always,
         run: contact_sheet,
         journal: false,
+        named: crate::commands::NamedKeys::NONE,
     }]
 }

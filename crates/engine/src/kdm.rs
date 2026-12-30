@@ -177,6 +177,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: load,
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "dcp.keys",
@@ -190,6 +191,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 Ok(json!({"keyIds": ids}))
             },
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
         CommandSpec {
             id: "dcp.clearKeys",
@@ -204,6 +206,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 Ok(json!({"loaded": 0}))
             },
             journal: false,
+            named: crate::commands::NamedKeys::NONE,
         },
     ]
 }

@@ -237,7 +237,17 @@ fn toggle_generate_mtc(s: &mut Session, _: &Value) -> Result<Value> {
 }
 
 pub fn commands() -> Vec<CommandSpec> {
-    let spec = |id, label, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params: "{}", enabled: always, run, journal };
+    let spec = |id, label, run, journal| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params: "{}",
+        enabled: always,
+        run,
+        journal,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         spec("timecodeSync.status", "Timecode Sync Status", status as fn(&mut Session, &Value) -> Result<Value>, false),
         spec("timecodeSync.toggleChase", "Chase External Timecode", toggle_chase, true),

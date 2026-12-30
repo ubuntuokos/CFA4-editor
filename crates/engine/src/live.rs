@@ -1042,7 +1042,7 @@ fn spec(
     run: crate::commands::Run,
 ) -> CommandSpec {
     // live state is the session's, not the project's: nothing is journalled or undone
-    CommandSpec { id, label, menu, shortcut: None, params, enabled, run, journal: false }
+    CommandSpec { id, label, menu, shortcut: None, params, enabled, run, journal: false, named: crate::commands::NamedKeys::NONE }
 }
 
 pub fn commands() -> Vec<CommandSpec> {
@@ -1082,6 +1082,7 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: has_seq,
             run: data_bind,
             journal: true,
+            named: crate::commands::NamedKeys::NONE,
         },
         spec(
             "live.data.read",

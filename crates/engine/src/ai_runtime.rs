@@ -258,7 +258,17 @@ fn cancel(_: &mut Session, p: &Value) -> Result<Value> {
 }
 
 pub fn commands() -> Vec<CommandSpec> {
-    let spec = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
+    let spec = |id, label, params, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal: false,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         spec("aiRuntime.status", "AI Runtime Status", "{}", status),
         spec("aiRuntime.start", "Start AI Runtime", r#"{"confirmExpert":true}"#, start),

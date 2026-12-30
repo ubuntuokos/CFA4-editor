@@ -50,8 +50,28 @@ impl PlanStore {
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let q = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
-    let c = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: true };
+    let q = |id, label, params, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal: false,
+        named: crate::commands::NamedKeys::NONE,
+    };
+    let c = |id, label, params, run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal: true,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         q("plan.prepare", "Prepare Edit Plan", r#"{"plan":[{"id":str,"params":object}],"baseRevision":u64}"#, prepare),
         c("plan.commit", "Commit Edit Plan", r#"{"token":str}"#, commit),

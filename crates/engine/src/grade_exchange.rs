@@ -30,8 +30,19 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         enabled,
         run,
         journal: true,
+        named: crate::commands::NamedKeys::NONE,
     };
-    let query = |id, label, params, run: Run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
+    let query = |id, label, params, run: Run| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal: false,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         query("lut.folder", "List the User LUT Folder", r#"{"refresh":bool?,"wait":bool?}"#, folder),
         query("lut.exportHald", "Export Identity Hald CLUT", r#"{"path":str.png,"level":2..16=8,"bitDepth":8|16=16}"#, export_hald),

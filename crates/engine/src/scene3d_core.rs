@@ -12,7 +12,17 @@ use crate::scene3d::{bump_scene, check_revision};
 use crate::{Result, Session};
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    let c = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
+    let c = |id, label, params, run, journal| CommandSpec {
+        id,
+        label,
+        menu: &[],
+        shortcut: None,
+        params,
+        enabled: always,
+        run,
+        journal,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
         c("scene3d.snapshot", "3D Scene Snapshot", r#"{"time":n?}"#, snapshot, false),
         c("scene3d.evaluate", "Evaluate 3D Scene", r#"{"time":n}"#, evaluate, false),
