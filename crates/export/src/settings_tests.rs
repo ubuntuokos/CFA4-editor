@@ -2584,3 +2584,23 @@ fn binaural_audio_is_two_ears_deterministic_and_block_independent() {
     }
     assert_eq!(whole, joined, "blocks give the same file as one piece");
 }
+
+#[test]
+fn a_displaced_reservation_is_an_error_and_the_replacement_is_kept() {
+    let dir = std::env::temp_dir().join(format!("cfa4-displaced-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("out.gif");
+    let path_str = path.to_string_lossy().into_owned();
+    let file = std::fs::OpenOptions::new().read(true).write(true).create_new(true).open(&path).unwrap();
+    assert!(crate::path_is_file(&path, &file));
+    let settings = crate::ExportSettings { path: path_str.clone(), output_file: Some(std::sync::Arc::new(file)), ..Default::default() };
+    assert_eq!(crate::write_output(&settings, &path_str, b"gif".to_vec()).unwrap(), 3);
+    assert_eq!(std::fs::read(&path).unwrap(), b"gif");
+    // another process replaces the entry
+    std::fs::remove_file(&path).unwrap();
+    std::fs::write(&path, b"theirs").unwrap();
+    assert!(crate::write_output(&settings, &path_str, b"gif".to_vec()).is_err());
+    assert_eq!(std::fs::read(&path).unwrap(), b"theirs");
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -973,6 +973,13 @@ fn write_output(settings: &ExportSettings, path: &str, data: Vec<u8>) -> Result<
     let n = data.len() as u64;
     match &settings.sink {
         Some(sink) => (sink.0)(path, data).map_err(|e| ExportError::Io(e.to_string()))?,
+        // The primary file was reserved and opened by the caller: write through that handle, as
+        // publishing over the path would replace whatever took the entry in the meantime.
+        None if path == settings.path && settings.output_file.is_some() => {
+            if let Some(file) = &settings.output_file {
+                write_reserved(path, file, &data).map_err(|e| ExportError::Io(format!("{path}: {e}")))?;
+            }
+        }
         None => {
             use std::io::Write as _;
             let mut staged =
@@ -982,6 +989,29 @@ fn write_output(settings: &ExportSettings, path: &str, data: Vec<u8>) -> Result<
         }
     }
     Ok(n)
+}
+
+/// Whether `path` still names the open `file` (the same device and inode).
+pub fn path_is_file(path: &std::path::Path, file: &std::fs::File) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    match (std::fs::symlink_metadata(path), file.metadata()) {
+        (Ok(a), Ok(b)) => a.dev() == b.dev() && a.ino() == b.ino(),
+        _ => false,
+    }
+}
+
+fn write_reserved(path: &str, file: &std::fs::File, data: &[u8]) -> std::io::Result<()> {
+    use std::io::{Seek as _, Write as _};
+    let mut f = file.try_clone()?;
+    f.set_len(0)?;
+    f.rewind()?;
+    f.write_all(data)?;
+    f.flush()?;
+    if path_is_file(std::path::Path::new(path), &f) {
+        Ok(())
+    } else {
+        Err(std::io::Error::other("the file was replaced while the export was written; the export was not saved there"))
+    }
 }
 
 impl Write for Out {
