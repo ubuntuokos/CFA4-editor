@@ -496,6 +496,7 @@ CHAR_STYLE_KEYS = {
     "faux_bold": "bold",
     "faux_italic": "italic",
     "underline": "underline",
+    "strikethrough": "strikethrough",
     "tracking": "tracking",
     "baseline_shift": "baselineShift",
     "caps": "caps",
@@ -578,6 +579,26 @@ class GraphicEditor(QWidget):
             return None
         r = self.panel.text_selection(self.clip, self.layer)
         return r if isinstance(r, tuple) and len(r) == 2 else None
+
+    def style_value(self, pid: str, key: str) -> Any:
+        """What a Style button shows (upstream #3673): the layer's ``pid``, or with a Type-tool
+        selection the value every selected character has (its own ``key`` override, else the
+        layer's), None when they differ."""
+        layer, chars = self.param(pid), self.char_range()
+        if chars is None:
+            return layer
+        start, end = max(0, chars[0]), min(chars[1], len(str(self.param("text") or "")))
+        runs = [r for r in self.data.get("styles") or [] if isinstance(r, dict) and key in r]
+        # a run changes the value only where it starts or ends
+        points = {start, *(p for r in runs for p in (r.get("start", 0), r.get("end", 0)) if start < p < end)}
+        values = set()
+        for i in points:
+            value = layer
+            for r in runs:
+                if r.get("start", 0) <= i < r.get("end", 0):
+                    value = r[key]
+            values.add(value)
+        return values.pop() if len(values) == 1 else None
 
     def selection_changed(self) -> None:
         """The Type tool's selection moved: stopwatches follow it (queued: it is noticed while painting)."""
@@ -1280,15 +1301,14 @@ class GraphicEditor(QWidget):
             b.setFixedSize(scale.px(26), scale.px(22))
             if css:
                 b.setStyleSheet(f"QToolButton {{ {css} }}")
-            if pid == "all_caps":
-                is_on: Callable[[], bool] = lambda: self.param("caps") == 1
-                b.clicked.connect(lambda _c=False: self.set("caps", 0 if self.param("caps") == 1 else 1))
-            elif pid == "small_caps":
-                is_on = lambda: self.param("caps") == 2
-                b.clicked.connect(lambda _c=False: self.set("caps", 0 if self.param("caps") == 2 else 2))
+            if pid in ("all_caps", "small_caps"):
+                mode = 1 if pid == "all_caps" else 2
+                is_on: Callable[[], bool] = lambda m=mode: self.style_value("caps", "caps") == m
+                b.clicked.connect(lambda _c=False, m=mode: self.set("caps", 0 if self.style_value("caps", "caps") == m else m))
             else:
-                is_on = lambda p=pid: bool(self.param(p))
-                b.clicked.connect(lambda _c=False, p=pid: self.set(p, not bool(self.param(p))))
+                key = {"faux_bold": "fauxBold", "faux_italic": "fauxItalic"}.get(pid, pid)
+                is_on = lambda p=pid, k=key: bool(self.style_value(p, k))
+                b.clicked.connect(lambda _c=False, p=pid, k=key: self.set(p, not bool(self.style_value(p, k))))
             row.addWidget(b)
             letters.append((b, is_on))
         row.addStretch(1)

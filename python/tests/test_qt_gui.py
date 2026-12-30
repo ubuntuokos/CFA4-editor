@@ -13661,6 +13661,12 @@ def test_real_engine_type_tool_selection_styles_characters_as_egui(app, tmp_path
         assert wait_until(app, lambda: run("graphics.list", {"clip": clip})["layers"][0].get("styles") == [{"start": 6, "end": 11, "fauxBold": True}], 10_000)
         assert run("history.list", {})["undo"][-1] == "Character Style"
         assert run("graphics.list", {"clip": clip})["layers"][0].get("fauxBold") in (None, False), "not the whole layer"
+        # the button shows the selection's style, so a second click turns it off again (upstream #3673)
+        bold = lambda: eg.editor.findChild(QtWidgets.QToolButton, "graphics.prop.faux_bold")
+        assert wait_until(app, lambda: bold().isChecked(), 10_000)
+        bold().click()
+        assert wait_until(app, lambda: not any(r.get("fauxBold") for r in run("graphics.list", {"clip": clip})["layers"][0].get("styles") or []), 10_000)
+        assert wait_until(app, lambda: not bold().isChecked(), 10_000)
         refused = c.call("ui.set", {"gfxEdit": {"clip": clip, "layer": 0}})
         assert refused["ok"] is False and "gfxEdit" in refused["error"], refused
         # null stops editing: the layer takes its properties again

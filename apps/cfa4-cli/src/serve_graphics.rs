@@ -129,6 +129,8 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
     out["uid"] = json!(uid);
     out["manual"] = json!(cfa4_engine::graphic_manual_of(&it, uid));
     out["kind"] = json!(layer_kind(e));
+    // the character overrides, for the Style buttons of a Type-tool selection (upstream #3673)
+    out["styles"] = e.layer.as_ref().map(|x| serde_json::to_value(&x.runs)).transpose().map_err(|e| e.to_string())?.unwrap_or_else(|| json!([]));
     if let Some(item) = e.layer.as_ref().and_then(|x| x.item) {
         // the picture a media layer shows: its project item's name (empty when it was deleted)
         out["media"] = json!({"item": item.0, "name": s.project.item(item).map(|p| p.name.clone()).unwrap_or_default()});
