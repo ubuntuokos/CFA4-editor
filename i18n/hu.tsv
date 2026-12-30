@@ -7771,3 +7771,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	There are no character voice profiles	Nincsenek szereplői hangprofilok
 	Audio and picture offset needs a person to review it	A kép és a hang eltolását embernek kell ellenőriznie
 	Explanation	Magyarázat
+# Story & Screenplay studio of CFA4 AI modules: history (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	History…	Előzmények…
+	Earlier states	Korábbi állapotok
+	current	jelenlegi
