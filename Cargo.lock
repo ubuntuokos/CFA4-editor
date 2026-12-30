@@ -254,9 +254,9 @@ dependencies = [
 
 [[package]]
 name = "async-trait"
-version = "0.1.92"
+version = "0.1.95"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
+checksum = "1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -296,7 +296,7 @@ dependencies = [
  "num-traits",
  "pastey 0.1.1",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "v_frame",
  "y4m",
 ]
@@ -624,7 +624,7 @@ dependencies = [
  "tag_ptr",
  "tap",
  "thin-vec",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "time",
 ]
 
@@ -992,7 +992,7 @@ dependencies = [
  "serde",
  "smallvec",
  "spin",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "uuid",
 ]
 
@@ -1137,7 +1137,7 @@ dependencies = [
  "rand_distr 0.5.1",
  "rayon",
  "safetensors",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tokenizers",
  "yoke",
  "zerocopy",
@@ -1157,7 +1157,7 @@ dependencies = [
  "rayon",
  "safetensors",
  "serde",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1203,7 +1203,7 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1211,7 +1211,7 @@ name = "cfa4-ac3"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1220,7 +1220,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1250,7 +1250,7 @@ name = "cfa4-acm"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1260,7 +1260,7 @@ dependencies = [
  "cfa4-audit",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "toml",
 ]
 
@@ -1269,7 +1269,7 @@ name = "cfa4-adpcm"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1277,14 +1277,14 @@ name = "cfa4-adx"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
 name = "cfa4-afd"
 version = "0.10.0"
 dependencies = [
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1296,7 +1296,7 @@ dependencies = [
  "cfa4-audit",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-util",
  "toml",
@@ -1316,7 +1316,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-route",
  "pollster",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "wgpu",
 ]
 
@@ -1328,7 +1328,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-util",
 ]
@@ -1358,7 +1358,7 @@ name = "cfa4-amr"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1366,7 +1366,7 @@ name = "cfa4-amv"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1375,7 +1375,7 @@ version = "0.10.0"
 dependencies = [
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1383,7 +1383,7 @@ name = "cfa4-ape"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1393,7 +1393,7 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1403,7 +1403,7 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1417,7 +1417,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "toml",
  "ureq",
 ]
@@ -1428,7 +1428,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-realaudio",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1444,7 +1444,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1454,7 +1454,7 @@ dependencies = [
  "chrono",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1479,7 +1479,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tokio",
 ]
 
@@ -1491,7 +1491,7 @@ dependencies = [
  "cfa4-testkit",
  "rayon",
  "rustix",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1500,7 +1500,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1515,7 +1515,7 @@ name = "cfa4-avs2"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1523,7 +1523,7 @@ name = "cfa4-avs3"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1531,7 +1531,7 @@ name = "cfa4-bink"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1547,7 +1547,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-mpegts",
  "cfa4-pgs",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1557,7 +1557,7 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1565,7 +1565,7 @@ name = "cfa4-canopus"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1579,7 +1579,7 @@ dependencies = [
  "cfa4-time",
  "proptest",
  "roxmltree",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1593,7 +1593,7 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1601,7 +1601,7 @@ name = "cfa4-cavs"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1620,7 +1620,7 @@ dependencies = [
  "cfa4-isobmff",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1646,7 +1646,7 @@ dependencies = [
  "serde_json",
  "sha1",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1654,7 +1654,7 @@ name = "cfa4-cinepak"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1821,7 +1821,7 @@ dependencies = [
  "rayon",
  "serde_json",
  "symphonia",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "web-time",
 ]
 
@@ -1846,7 +1846,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1870,7 +1870,7 @@ dependencies = [
  "aes-gcm",
  "argon2",
  "getrandom 0.4.4",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "zeroize",
 ]
 
@@ -1880,7 +1880,7 @@ version = "0.10.0"
 dependencies = [
  "proptest",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1894,7 +1894,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha1",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1933,7 +1933,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1945,14 +1945,14 @@ dependencies = [
  "rustix",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
 name = "cfa4-dirac"
 version = "0.10.0"
 dependencies = [
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1961,7 +1961,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-dng",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1971,7 +1971,7 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1983,7 +1983,7 @@ name = "cfa4-dsd"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1992,7 +1992,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "log",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2001,7 +2001,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2010,7 +2010,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-matroska",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2018,7 +2018,7 @@ name = "cfa4-dvd"
 version = "0.10.0"
 dependencies = [
  "cfa4-mpegts",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2031,7 +2031,7 @@ dependencies = [
  "cfa4-time",
  "proptest",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2138,7 +2138,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-util",
  "uuid",
@@ -2152,7 +2152,7 @@ name = "cfa4-evc"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2209,7 +2209,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "web-time",
  "zeroize",
 ]
@@ -2231,7 +2231,7 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2240,7 +2240,7 @@ version = "0.10.0"
 dependencies = [
  "chrono",
  "serde",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "toml",
 ]
 
@@ -2250,7 +2250,7 @@ version = "0.10.0"
 dependencies = [
  "serde",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tract-onnx",
 ]
 
@@ -2275,7 +2275,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2305,7 +2305,7 @@ dependencies = [
  "rsmpeg",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2313,7 +2313,7 @@ name = "cfa4-ffv1"
 version = "0.10.0"
 dependencies = [
  "cfa4-avi",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2322,7 +2322,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2331,7 +2331,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-flic",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2347,7 +2347,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "uuid",
 ]
 
@@ -2368,7 +2368,7 @@ name = "cfa4-g729"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2377,7 +2377,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-time",
  "serde",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2450,7 +2450,7 @@ dependencies = [
  "gstreamer-pbutils",
  "gstreamer-video",
  "log",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2460,7 +2460,7 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2470,14 +2470,14 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
 name = "cfa4-hap"
 version = "0.10.0"
 dependencies = [
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2485,7 +2485,7 @@ name = "cfa4-hca"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2495,7 +2495,7 @@ dependencies = [
  "cfa4-bitstream",
  "proptest",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2503,7 +2503,7 @@ name = "cfa4-heif"
 version = "0.10.0"
 dependencies = [
  "cfa4-heif",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2513,7 +2513,7 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2523,7 +2523,7 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-iab",
  "cfa4-truehd",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2532,7 +2532,7 @@ version = "0.10.0"
 dependencies = [
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "unicode-normalization",
 ]
 
@@ -2541,7 +2541,7 @@ name = "cfa4-huffyuv"
 version = "0.10.0"
 dependencies = [
  "cfa4-avi",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2549,7 +2549,7 @@ name = "cfa4-humanize"
 version = "0.10.0"
 dependencies = [
  "cfa4-time",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2557,7 +2557,7 @@ name = "cfa4-iab"
 version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2565,7 +2565,7 @@ name = "cfa4-ilbc"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2573,7 +2573,7 @@ name = "cfa4-indeo"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2581,7 +2581,7 @@ name = "cfa4-indeo3"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2589,7 +2589,7 @@ name = "cfa4-indeo45"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2603,7 +2603,7 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2633,7 +2633,7 @@ dependencies = [
  "roxmltree",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2646,7 +2646,7 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2660,7 +2660,7 @@ dependencies = [
  "getrandom 0.4.4",
  "proptest",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "zeroize",
 ]
 
@@ -2670,7 +2670,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2680,7 +2680,7 @@ dependencies = [
  "cfa4-testkit",
  "image",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2688,7 +2688,7 @@ name = "cfa4-lagarith"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2716,7 +2716,7 @@ name = "cfa4-mace"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2725,7 +2725,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-avi",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2764,7 +2764,7 @@ dependencies = [
  "roxmltree",
  "serde",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "zip",
 ]
 
@@ -2796,7 +2796,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2809,7 +2809,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2827,7 +2827,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2839,7 +2839,7 @@ dependencies = [
  "serde",
  "sha2",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2847,7 +2847,7 @@ name = "cfa4-mobiclip"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2859,7 +2859,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2869,7 +2869,7 @@ dependencies = [
  "cfa4-geom",
  "cfa4-project",
  "cfa4-time",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2878,7 +2878,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2887,7 +2887,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2895,7 +2895,7 @@ name = "cfa4-mpegts"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2903,7 +2903,7 @@ name = "cfa4-msmpeg4"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2911,7 +2911,7 @@ name = "cfa4-msvideo"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2919,7 +2919,7 @@ name = "cfa4-musepack"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2927,7 +2927,7 @@ name = "cfa4-mve"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2947,7 +2947,7 @@ name = "cfa4-nstream"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2968,7 +2968,7 @@ dependencies = [
  "rayon",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2991,7 +2991,7 @@ name = "cfa4-pack"
 version = "0.10.0"
 dependencies = [
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "zip",
 ]
 
@@ -2999,7 +2999,7 @@ dependencies = [
 name = "cfa4-pgs"
 version = "0.10.0"
 dependencies = [
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3018,7 +3018,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3029,7 +3029,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "unicode-normalization",
 ]
 
@@ -3088,7 +3088,7 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3097,7 +3097,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-time",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3114,7 +3114,7 @@ dependencies = [
  "proptest",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "uuid",
 ]
 
@@ -3125,7 +3125,7 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3134,7 +3134,7 @@ version = "0.10.0"
 dependencies = [
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3182,7 +3182,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "toml",
 ]
 
@@ -3191,7 +3191,7 @@ name = "cfa4-qcelp"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3199,7 +3199,7 @@ name = "cfa4-qdm2"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3207,7 +3207,7 @@ name = "cfa4-qdmc"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3218,7 +3218,7 @@ dependencies = [
  "cfa4-frame",
  "cfa4-time",
  "rustix",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3227,7 +3227,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-realmedia",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3235,7 +3235,7 @@ name = "cfa4-realmedia"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3244,7 +3244,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-realmedia",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3256,7 +3256,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3267,7 +3267,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3275,7 +3275,7 @@ name = "cfa4-redline"
 version = "0.10.0"
 dependencies = [
  "rustix",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3316,7 +3316,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3338,7 +3338,7 @@ name = "cfa4-roq"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3348,7 +3348,7 @@ dependencies = [
  "rustix",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "toml",
 ]
 
@@ -3359,7 +3359,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3371,7 +3371,7 @@ dependencies = [
  "seccompiler",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3396,7 +3396,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "zeroize",
 ]
 
@@ -3419,7 +3419,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3427,7 +3427,7 @@ name = "cfa4-shorten"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3438,7 +3438,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3446,7 +3446,7 @@ name = "cfa4-smacker"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3487,7 +3487,7 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3501,7 +3501,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3509,7 +3509,7 @@ name = "cfa4-speex"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3517,7 +3517,7 @@ name = "cfa4-sstp"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3526,7 +3526,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "socket2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3569,7 +3569,7 @@ name = "cfa4-style"
 version = "0.10.0"
 dependencies = [
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3584,7 +3584,7 @@ dependencies = [
  "rustix",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3600,7 +3600,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tokio",
  "toml",
 ]
@@ -3611,7 +3611,7 @@ version = "0.10.0"
 dependencies = [
  "serde",
  "serde-saphyr",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "toml",
 ]
 
@@ -3628,7 +3628,7 @@ name = "cfa4-svq1"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3636,7 +3636,7 @@ name = "cfa4-svq3"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3656,7 +3656,7 @@ name = "cfa4-tak"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3720,7 +3720,7 @@ dependencies = [
  "cfa4-texture-model",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3731,7 +3731,7 @@ dependencies = [
  "cfa4-texture-backend",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3755,7 +3755,7 @@ dependencies = [
  "proptest",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3784,7 +3784,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3792,7 +3792,7 @@ name = "cfa4-theora"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3800,7 +3800,7 @@ name = "cfa4-thp"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3817,7 +3817,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-time",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3826,7 +3826,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "log",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3834,7 +3834,7 @@ name = "cfa4-truespeech"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3843,7 +3843,7 @@ version = "0.10.0"
 dependencies = [
  "pollster",
  "proptest",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "wgpu",
 ]
 
@@ -3852,7 +3852,7 @@ name = "cfa4-tta"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3869,7 +3869,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "zip",
 ]
 
@@ -3878,7 +3878,7 @@ name = "cfa4-tts-text"
 version = "0.10.0"
 dependencies = [
  "serde",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3886,7 +3886,7 @@ name = "cfa4-twinvq"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3896,7 +3896,7 @@ dependencies = [
  "cfa4-model3d",
  "cfa4-usd-probe",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3906,7 +3906,7 @@ dependencies = [
  "cfa4-sandbox",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3914,7 +3914,7 @@ name = "cfa4-utvideo"
 version = "0.10.0"
 dependencies = [
  "cfa4-avi",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3925,7 +3925,7 @@ dependencies = [
  "cfa4-sandbox",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3935,7 +3935,7 @@ dependencies = [
  "cfa4-matroska",
  "cfa4-testkit",
  "miniz_oxide 0.9.1",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3943,7 +3943,7 @@ name = "cfa4-vp8"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3953,7 +3953,7 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3962,7 +3962,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3970,7 +3970,7 @@ name = "cfa4-wavpack"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -4558,7 +4558,7 @@ dependencies = [
  "serde",
  "smallvec",
  "spin",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "variadics_please",
 ]
 
@@ -4627,7 +4627,7 @@ dependencies = [
  "log",
  "pliron",
  "smallvec",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -4656,7 +4656,7 @@ dependencies = [
  "serde",
  "serde_json",
  "smallvec",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "wasm-bindgen-futures",
 ]
 
@@ -4686,7 +4686,7 @@ dependencies = [
  "serde",
  "serde_json",
  "smallvec",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -4756,7 +4756,7 @@ dependencies = [
  "log",
  "objc2-metal",
  "pliron",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tracel-ash",
  "wasm-bindgen-futures",
  "wgpu",
@@ -4844,7 +4844,7 @@ dependencies = [
  "cubek-tile",
  "half",
  "serde",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -4870,7 +4870,7 @@ checksum = "8a1e07d045ebcbe5961d1214e2a53d4a07684e3c3cac7c8223100a36a2daec95"
 dependencies = [
  "cubecl",
  "cubecl-common",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -4913,7 +4913,7 @@ dependencies = [
  "half",
  "num-traits",
  "serde",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -6092,7 +6092,7 @@ dependencies = [
  "hashbrown 0.16.1",
  "log",
  "presser",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "windows 0.62.2",
 ]
 
@@ -6128,7 +6128,7 @@ dependencies = [
  "pastey 0.2.3",
  "pin-project-lite",
  "smallvec",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -6227,7 +6227,7 @@ dependencies = [
  "gstreamer-pbutils-sys",
  "gstreamer-video",
  "libc",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -6271,7 +6271,7 @@ dependencies = [
  "gstreamer-base",
  "gstreamer-video-sys",
  "libc",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -6742,7 +6742,7 @@ dependencies = [
  "jni-sys 0.4.1",
  "log",
  "simd_cesu8",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "walkdir 2.5.0",
  "windows-link 0.2.1",
 ]
@@ -6843,7 +6843,7 @@ checksum = "03795bb5dba9d001e861618f7301289e3ad0bb146d0a8192ff5fd8b06d069087"
 dependencies = [
  "enumflags2",
  "libc",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -7289,7 +7289,7 @@ dependencies = [
  "once_cell",
  "rustc-hash 1.1.0",
  "spirv",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "unicode-ident",
 ]
 
@@ -7302,7 +7302,7 @@ dependencies = [
  "hashbrown 0.17.1",
  "indexmap",
  "rustc-hash 1.1.0",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -8067,7 +8067,7 @@ dependencies = [
  "slotmap",
  "smallvec",
  "spin",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -8095,7 +8095,7 @@ dependencies = [
  "derive_more",
  "itertools 0.15.0",
  "pliron",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tracel-rspirv",
 ]
 
@@ -8510,7 +8510,7 @@ dependencies = [
  "rand 0.9.5",
  "rand_chacha",
  "simd_helpers",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "v_frame",
  "wasm-bindgen",
 ]
@@ -8756,7 +8756,7 @@ dependencies = [
  "schemars",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-util",
  "tracing",
@@ -8837,7 +8837,7 @@ dependencies = [
  "bon",
  "paste",
  "rusty_ffmpeg",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -9341,9 +9341,9 @@ dependencies = [
 
 [[package]]
 name = "socket2"
-version = "0.6.5"
+version = "0.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
+checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
@@ -9773,11 +9773,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.21"
+version = "2.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+checksum = "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6"
 dependencies = [
- "thiserror-impl 2.0.21",
+ "thiserror-impl 2.0.27",
 ]
 
 [[package]]
@@ -9793,13 +9793,14 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.21"
+version = "2.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+checksum = "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f"
 dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.6",
+ "unicode-ident",
 ]
 
 [[package]]
@@ -9891,7 +9892,7 @@ dependencies = [
  "serde",
  "serde_json",
  "spm_precompiled",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "unicode-normalization-alignments",
  "unicode-segmentation",
  "unicode_categories",
@@ -10118,7 +10119,7 @@ dependencies = [
  "nom-language",
  "num-integer",
  "num-traits",
- "parking_lot 0.12.5",
+ "parking_lot 0.13.0",
  "smallvec",
  "string-interner",
 ]
@@ -10383,9 +10384,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "ureq"
-version = "3.6.0"
+version = "3.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4"
+checksum = "b019e091c7f0b7d69ff216293c10bfaffc2073516b55ee4bb38e897fbed17559"
 dependencies = [
  "base64 0.23.1",
  "log",
@@ -10399,9 +10400,9 @@ dependencies = [
 
 [[package]]
 name = "ureq-proto"
-version = "0.7.2"
+version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
+checksum = "c52bf72dd94070b2931265ffa590a5a6db92a6878e1795ce0c5591196edb0704"
 dependencies = [
  "base64 0.23.1",
  "http",
@@ -10723,7 +10724,7 @@ dependencies = [
  "raw-window-handle",
  "rustc-hash 1.1.0",
  "smallvec",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "wgpu-core-deps-apple",
  "wgpu-core-deps-emscripten",
  "wgpu-core-deps-windows-linux-android",
@@ -10804,7 +10805,7 @@ dependencies = [
  "renderdoc-sys",
  "smallvec",
  "static_assertions",
- "thiserror 2.0.21",
+ "thiserror 2.0.27",
  "wasm-bindgen",
  "wayland-sys",
  "web-sys",
@@ -11451,9 +11452,9 @@ dependencies = [
 
 [[package]]
 name = "zip"
-version = "9.10.0"
+version = "9.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9fffaf455379727f22cc7e9c3cbb53957829e61d7d92d8462d626e7f9114d304"
+checksum = "2818a6b0a5ec71ca380f55ac6af397b26bfdb8e3764115e2e628245e096a6611"
 dependencies = [
  "constant_time_eq",
  "crc32fast",
