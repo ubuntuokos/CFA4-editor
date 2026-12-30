@@ -7664,3 +7664,6 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Emitter Width	Πλάτος εκπομπέα
 	Emitter Height	Ύψος εκπομπέα
 	Point	Σημείο
+	Turbulence	Αναταράξεις
+	Turbulence Speed	Ταχύτητα αναταράξεων
+	Swirl	Δίνη

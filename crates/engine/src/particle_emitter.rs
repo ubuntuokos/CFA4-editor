@@ -34,6 +34,9 @@ const NUMBERS: &[(&str, &str, f64, f64)] = &[
     ("gravity", "gravity", -5000.0, 5000.0),
     ("wind", "wind", -5000.0, 5000.0),
     ("drag", "drag", 0.0, 20.0),
+    ("turbulence", "turbulence", 0.0, 500.0),
+    ("turbulenceSpeed", "turbulence_speed", 0.0, 100.0),
+    ("swirl", "swirl", -3600.0, 3600.0),
     ("floorHeight", "floor_height", 0.0, 100.0),
     ("bounce", "bounce", 0.0, 100.0),
     ("friction", "friction", 0.0, 100.0),
@@ -98,12 +101,14 @@ pub(crate) fn plan(p: &Value) -> Result<Vec<(&'static str, ParamValue)>> {
     match p.get("shape").and_then(Value::as_str) {
         None => {
             if p.get("shape").is_some_and(|v| !v.is_null()) {
-                return Err(bad(CMD, "`shape` must be \"sprite\" or \"point\""));
+                return Err(bad(CMD, "`shape` must be \"sprite\", \"point\", \"square\" or \"star\""));
             }
         }
         Some("sprite") => out.push(("shape", ParamValue::Choice(0))),
         Some("point") => out.push(("shape", ParamValue::Choice(1))),
-        Some(other) => return Err(bad(CMD, format!("`shape` must be \"sprite\" or \"point\", got `{other}`"))),
+        Some("square") => out.push(("shape", ParamValue::Choice(2))),
+        Some("star") => out.push(("shape", ParamValue::Choice(3))),
+        Some(other) => return Err(bad(CMD, format!("`shape` must be \"sprite\", \"point\", \"square\" or \"star\", got `{other}`"))),
     }
     match p.get("area").and_then(Value::as_str) {
         None => {
@@ -209,7 +214,7 @@ pub fn commands() -> Vec<CommandSpec> {
         label: "Particle Emitter…",
         menu: &["Clip", "Motion"],
         shortcut: None,
-        params: r#"{"clip":clipId? (default: the one selected video clip),"emitter":[x,y]? (pixels; default: the frame centre),"rate":n=40 (births per second, 0..=500),"life":seconds=2 (0.05..=10),"direction":deg=0 (0 is up, clockwise),"spread":deg=60 (0..=360),"speed":px/s=300,"speedRandom":percent=30,"gravity":px/s²=200 (down),"wind":px/s²=0 (right),"drag":per second=0 (air resistance, 0..=20),"floor":bool=false (bounce off a floor),"floorHeight":percent of the frame height from the top=90,"bounce":percent=50,"friction":percent=20 (giving one of these switches the floor on),"size":px=6 (0..=200),"sizeEnd":percent of size=100 (0..=400),"shape":"sprite"|"point"="sprite","spriteTrack":n=0 (the video track drawn as each particle, 1 = V1; 0 = a dot; switch that track off to hide it),"trail":seconds=0 (0..=2),"color":[r,g,b,a]=[1,0.85,0.4,1],"endColor":[r,g,b,a]? (switches the colour curve on),"changeColor":bool?,"fade":bool=true,"composite":bool=true,"seed":n=0}"#,
+        params: r#"{"clip":clipId? (default: the one selected video clip),"emitter":[x,y]? (pixels; default: the frame centre),"area":"point"|"line"|"circle"|"box"="point" (where around the emitter particles are born),"areaWidth":px=100,"areaHeight":px=100 (0..=5000),"rate":n=40 (births per second, 0..=500),"life":seconds=2 (0.05..=10),"direction":deg=0 (0 is up, clockwise),"spread":deg=60 (0..=360),"speed":px/s=300,"speedRandom":percent=30,"gravity":px/s²=200 (down),"wind":px/s²=0 (right),"drag":per second=0 (air resistance, 0..=20),"turbulence":px=0 (wobble, 0..=500),"turbulenceSpeed":cycles per second=1,"swirl":deg per second=0 (turns the path around the emitter, -3600..=3600),"floor":bool=false (bounce off a floor),"floorHeight":percent of the frame height from the top=90,"bounce":percent=50,"friction":percent=20 (giving one of these switches the floor on),"size":px=6 (0..=200),"sizeEnd":percent of size=100 (0..=400),"shape":"sprite"|"point"|"square"|"star"="sprite","spriteTrack":n=0 (the video track drawn as each particle, 1 = V1; 0 = a dot; switch that track off to hide it),"trail":seconds=0 (0..=2),"color":[r,g,b,a]=[1,0.85,0.4,1],"endColor":[r,g,b,a]? (switches the colour curve on),"changeColor":bool?,"fade":bool=true,"composite":bool=true,"seed":n=0}"#,
         enabled: has_seq,
         run,
         journal: true,

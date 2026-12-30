@@ -7671,3 +7671,6 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Emitter Width	エミッターの幅
 	Emitter Height	エミッターの高さ
 	Point	点
+	Turbulence	乱流
+	Turbulence Speed	乱流の速度
+	Swirl	渦

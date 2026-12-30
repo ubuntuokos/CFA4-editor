@@ -7645,3 +7645,6 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Emitter Width	Ширина эмиттера
 	Emitter Height	Высота эмиттера
 	Point	Точка
+	Turbulence	Турбулентность
+	Turbulence Speed	Скорость турбулентности
+	Swirl	Вихрь

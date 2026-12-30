@@ -7983,3 +7983,6 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Emitter Shape	Kibocsátó alakja
 	Emitter Width	Kibocsátó szélessége
 	Emitter Height	Kibocsátó magassága
+	Turbulence	Turbulencia
+	Turbulence Speed	Turbulencia sebessége
+	Swirl	Örvény

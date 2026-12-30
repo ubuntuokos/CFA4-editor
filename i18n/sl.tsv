@@ -7665,3 +7665,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Emitter Width	Širina oddajnika
 	Emitter Height	Višina oddajnika
 	Point	Točka
+	Turbulence	Turbulenca
+	Turbulence Speed	Hitrost turbulence
+	Swirl	Vrtinec

@@ -7665,3 +7665,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Emitter Width	Emiterio plotis
 	Emitter Height	Emiterio aukštis
 	Point	Taškas
+	Turbulence	Turbulencija
+	Turbulence Speed	Turbulencijos greitis
+	Swirl	Sūkurys

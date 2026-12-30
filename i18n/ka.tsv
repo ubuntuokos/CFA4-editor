@@ -7665,3 +7665,6 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Emitter Width	ემიტერის სიგანე
 	Emitter Height	ემიტერის სიმაღლე
 	Point	წერტილი
+	Turbulence	ტურბულენტობა
+	Turbulence Speed	ტურბულენტობის სიჩქარე
+	Swirl	გრიგალი

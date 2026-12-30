@@ -7662,3 +7662,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Emitter Width	Šířka emitoru
 	Emitter Height	Výška emitoru
 	Point	Bod
+	Turbulence	Turbulence
+	Turbulence Speed	Rychlost turbulence
+	Swirl	Vír

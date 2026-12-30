@@ -7682,3 +7682,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Emitter Shape	Emitterform
 	Emitter Width	Emitterbreite
 	Emitter Height	Emitterhöhe
+	Turbulence	Turbulenz
+	Turbulence Speed	Turbulenzgeschwindigkeit
+	Swirl	Wirbel

@@ -7663,3 +7663,6 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Emitter Width	Yayıcı genişliği
 	Emitter Height	Yayıcı yüksekliği
 	Point	Nokta
+	Turbulence	Türbülans
+	Turbulence Speed	Türbülans hızı
+	Swirl	Girdap

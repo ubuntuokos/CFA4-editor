@@ -7664,3 +7664,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Emitter Width	Emitterin leveys
 	Emitter Height	Emitterin korkeus
 	Point	Piste
+	Turbulence	Turbulenssi
+	Turbulence Speed	Turbulenssin nopeus
+	Swirl	Pyörre

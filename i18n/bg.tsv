@@ -7665,3 +7665,6 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Emitter Width	Ширина на емитера
 	Emitter Height	Височина на емитера
 	Point	Точка
+	Turbulence	Турбулентност
+	Turbulence Speed	Скорост на турбулентността
+	Swirl	Завихряне

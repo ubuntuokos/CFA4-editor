@@ -7662,3 +7662,6 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Emitter Width	Chiều rộng bộ phát
 	Emitter Height	Chiều cao bộ phát
 	Point	Điểm
+	Turbulence	Nhiễu loạn
+	Turbulence Speed	Tốc độ nhiễu loạn
+	Swirl	Xoáy

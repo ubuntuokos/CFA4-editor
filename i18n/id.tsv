@@ -7670,3 +7670,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Emitter Width	Lebar emitor
 	Emitter Height	Tinggi emitor
 	Point	Titik
+	Turbulence	Turbulensi
+	Turbulence Speed	Kecepatan turbulensi
+	Swirl	Pusaran

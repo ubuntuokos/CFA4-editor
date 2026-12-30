@@ -7659,3 +7659,6 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Emitter Width	发射器宽度
 	Emitter Height	发射器高度
 	Point	点
+	Turbulence	湍流
+	Turbulence Speed	湍流速度
+	Swirl	旋涡

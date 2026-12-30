@@ -7664,3 +7664,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Emitter Width	Emitterbredde
 	Emitter Height	Emitterhøjde
 	Point	Punkt
+	Turbulence	Turbulens
+	Turbulence Speed	Turbulenshastighed
+	Swirl	Hvirvel

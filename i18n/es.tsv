@@ -7689,3 +7689,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Emitter Width	Ancho del emisor
 	Emitter Height	Alto del emisor
 	Point	Punto
+	Turbulence	Turbulencia
+	Turbulence Speed	Velocidad de turbulencia
+	Swirl	Remolino

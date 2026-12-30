@@ -7656,3 +7656,6 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Emitter Width	방출기 너비
 	Emitter Height	방출기 높이
 	Point	점
+	Turbulence	난류
+	Turbulence Speed	난류 속도
+	Swirl	소용돌이
