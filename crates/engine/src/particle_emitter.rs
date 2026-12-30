@@ -37,6 +37,7 @@ const NUMBERS: &[(&str, &str, f64, f64)] = &[
     ("friction", "friction", 0.0, 100.0),
     ("size", "size", 0.0, 200.0),
     ("sizeEnd", "size_end", 0.0, 400.0),
+    ("trail", "trail", 0.0, 2.0),
     ("seed", "seed", 0.0, 1.0e6),
 ];
 
@@ -123,6 +124,13 @@ pub(crate) fn plan(p: &Value) -> Result<Vec<(&'static str, ParamValue)>> {
     if let Some(b) = flag(p, "composite")? {
         out.push(("composite", ParamValue::Bool(b)));
     }
+    // the video track that is the sprite: 1 = V1, 0 = the built-in dot
+    if let Some(v) = num(p, "spriteTrack", 0.0, 4.0)? {
+        if v.fract() != 0.0 {
+            return Err(bad(CMD, "`spriteTrack` must be a whole number (0 = none, 1 = V1)"));
+        }
+        out.push(("sprite_source", ParamValue::Choice(v as u32)));
+    }
     // the emitter itself has the last word on the combination (it is the one the renderer builds)
     let f = |id: &str| out.iter().find(|(k, _)| *k == id).and_then(|(_, v)| v.as_f64());
     let probe = ParticleEmitter {
@@ -157,6 +165,13 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
         if q.track(tid).is_none_or(|t| t.kind != TrackKind::Video) {
             return Err(bad(CMD, format!("clip {} is not a clip on a video track", clip.0)));
         }
+        if let Some(source) = p.get("spriteTrack").and_then(Value::as_u64).filter(|n| *n > 0) {
+            let index = q.video_tracks.iter().position(|t| t.id == tid);
+            let wanted = source as usize - 1;
+            if q.video_tracks.get(wanted).is_none() || index == Some(wanted) {
+                return Err(bad(CMD, format!("`spriteTrack` {source} must be another video track of this sequence")));
+            }
+        }
     }
     let n = changes.len();
     s.edit_sequence_as("Particle emitter", None, |q, _ctx, _| {
@@ -180,7 +195,7 @@ pub fn commands() -> Vec<CommandSpec> {
         label: "Particle Emitter…",
         menu: &["Clip", "Motion"],
         shortcut: None,
-        params: r#"{"clip":clipId? (default: the one selected video clip),"emitter":[x,y]? (pixels; default: the frame centre),"rate":n=40 (births per second, 0..=500),"life":seconds=2 (0.05..=10),"direction":deg=0 (0 is up, clockwise),"spread":deg=60 (0..=360),"speed":px/s=300,"speedRandom":percent=30,"gravity":px/s²=200 (down),"wind":px/s²=0 (right),"drag":per second=0 (air resistance, 0..=20),"floor":bool=false (bounce off a floor),"floorHeight":percent of the frame height from the top=90,"bounce":percent=50,"friction":percent=20 (giving one of these switches the floor on),"size":px=6 (0..=200),"sizeEnd":percent of size=100 (0..=400),"shape":"sprite"|"point"="sprite","color":[r,g,b,a]=[1,0.85,0.4,1],"endColor":[r,g,b,a]? (switches the colour curve on),"changeColor":bool?,"fade":bool=true,"composite":bool=true,"seed":n=0}"#,
+        params: r#"{"clip":clipId? (default: the one selected video clip),"emitter":[x,y]? (pixels; default: the frame centre),"rate":n=40 (births per second, 0..=500),"life":seconds=2 (0.05..=10),"direction":deg=0 (0 is up, clockwise),"spread":deg=60 (0..=360),"speed":px/s=300,"speedRandom":percent=30,"gravity":px/s²=200 (down),"wind":px/s²=0 (right),"drag":per second=0 (air resistance, 0..=20),"floor":bool=false (bounce off a floor),"floorHeight":percent of the frame height from the top=90,"bounce":percent=50,"friction":percent=20 (giving one of these switches the floor on),"size":px=6 (0..=200),"sizeEnd":percent of size=100 (0..=400),"shape":"sprite"|"point"="sprite","spriteTrack":n=0 (the video track drawn as each particle, 1 = V1; 0 = a dot; switch that track off to hide it),"trail":seconds=0 (0..=2),"color":[r,g,b,a]=[1,0.85,0.4,1],"endColor":[r,g,b,a]? (switches the colour curve on),"changeColor":bool?,"fade":bool=true,"composite":bool=true,"seed":n=0}"#,
         enabled: has_seq,
         run,
         journal: true,

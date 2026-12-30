@@ -7602,3 +7602,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	The server asks for a key, which is not supported yet.	Serveren beder om en nøgle, hvilket ikke understøttes endnu.
 	The server does not answer.	Serveren svarer ikke.
 	{model} (runs in a cloud)	{model} (kører i en sky)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritekilde
+	Trail Length (seconds)	Sporlængde (sekunder)

@@ -7602,3 +7602,6 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The server asks for a key, which is not supported yet.	Ο διακομιστής ζητά κλειδί, κάτι που δεν υποστηρίζεται ακόμη.
 	The server does not answer.	Ο διακομιστής δεν απαντά.
 	{model} (runs in a cloud)	{model} (εκτελείται στο νέφος)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Πηγή sprite
+	Trail Length (seconds)	Μήκος ίχνους (δευτερόλεπτα)

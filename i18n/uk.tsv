@@ -7583,3 +7583,6 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	The server asks for a key, which is not supported yet.	Сервер вимагає ключ, а це ще не підтримується.
 	The server does not answer.	Сервер не відповідає.
 	{model} (runs in a cloud)	{model} (працює в хмарі)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Джерело спрайта
+	Trail Length (seconds)	Довжина сліду (секунди)

@@ -7601,3 +7601,6 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The server asks for a key, which is not supported yet.	Sunucu bir anahtar istiyor; bu henüz desteklenmiyor.
 	The server does not answer.	Sunucu yanıt vermiyor.
 	{model} (runs in a cloud)	{model} (bulutta çalışıyor)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite kaynağı
+	Trail Length (seconds)	İz uzunluğu (saniye)

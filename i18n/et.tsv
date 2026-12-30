@@ -7602,3 +7602,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The server asks for a key, which is not supported yet.	Server küsib võtit, mida veel ei toetata.
 	The server does not answer.	Server ei vasta.
 	{model} (runs in a cloud)	{model} (töötab pilves)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spraidi allikas
+	Trail Length (seconds)	Jälje pikkus (sekundites)

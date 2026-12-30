@@ -7594,3 +7594,6 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	The server asks for a key, which is not supported yet.	서버가 키를 요구하지만 아직 지원되지 않습니다.
 	The server does not answer.	서버가 응답하지 않습니다.
 	{model} (runs in a cloud)	{model} (클라우드에서 실행)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	스프라이트 소스
+	Trail Length (seconds)	궤적 길이(초)

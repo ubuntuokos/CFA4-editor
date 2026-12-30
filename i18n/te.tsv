@@ -7545,3 +7545,6 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	The server asks for a key, which is not supported yet.	సర్వర్ కీ అడుగుతోంది, దానికి ఇంకా మద్దతు లేదు.
 	The server does not answer.	సర్వర్ స్పందించడం లేదు.
 	{model} (runs in a cloud)	{model} (క్లౌడ్‌లో నడుస్తుంది)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	స్ప్రైట్ మూలం
+	Trail Length (seconds)	జాడ పొడవు (సెకన్లు)

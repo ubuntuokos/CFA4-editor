@@ -7600,3 +7600,6 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	The server asks for a key, which is not supported yet.	Serwer wymaga klucza, co nie jest jeszcze obsługiwane.
 	The server does not answer.	Serwer nie odpowiada.
 	{model} (runs in a cloud)	{model} (działa w chmurze)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Źródło sprite’a
+	Trail Length (seconds)	Długość śladu (sekundy)

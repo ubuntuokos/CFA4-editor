@@ -7920,3 +7920,6 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The server asks for a key, which is not supported yet.	A szerver kulcsot kér, ez még nem támogatott.
 	The server does not answer.	A szerver nem válaszol.
 	{model} (runs in a cloud)	{model} (felhőben fut)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite forrása
+	Trail Length (seconds)	Nyomvonal hossza (másodperc)

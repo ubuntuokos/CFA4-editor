@@ -7602,3 +7602,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The server asks for a key, which is not supported yet.	Server traži ključ, što još nije podržano.
 	The server does not answer.	Server ne odgovara.
 	{model} (runs in a cloud)	{model} (radi u oblaku)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Izvor sprajta
+	Trail Length (seconds)	Dužina traga (sekunde)

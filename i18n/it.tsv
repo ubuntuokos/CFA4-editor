@@ -7600,3 +7600,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	The server asks for a key, which is not supported yet.	Il server richiede una chiave, funzione non ancora supportata.
 	The server does not answer.	Il server non risponde.
 	{model} (runs in a cloud)	{model} (eseguito in un cloud)
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sorgente sprite
+	Trail Length (seconds)	Lunghezza della scia (secondi)

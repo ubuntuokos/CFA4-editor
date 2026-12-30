@@ -7597,3 +7597,6 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	The server asks for a key, which is not supported yet.	服务器要求提供密钥，目前尚不支持。
 	The server does not answer.	服务器没有响应。
 	{model} (runs in a cloud)	{model}（在云端运行）
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	精灵图来源
+	Trail Length (seconds)	拖尾长度（秒）
