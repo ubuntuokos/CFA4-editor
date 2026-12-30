@@ -7283,6 +7283,16 @@ export.summary	Low	χαμηλή
 	Instrument files	Αρχεία οργάνων
 	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
 	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.
+	Time (s)	Χρόνος (s)
+	Musical Note	Μουσική νότα
+	Key Velocity	Ένταση κρούσης
+	Controller	Ελεγκτής
+	Pitch Bend	Κάμψη τόνου
+	Aftertouch	Πίεση μετά την κρούση
+	Controller number	Αριθμός ελεγκτή
+	Delete Event	Διαγραφή συμβάντος
+	Humanize	Εξανθρωπισμός
+	Event List	Λίστα συμβάντων
 	Record MIDI	Εγγραφή MIDI
 	Stop Recording	Διακοπή εγγραφής
 	Bar number	Αριθμός μέτρου

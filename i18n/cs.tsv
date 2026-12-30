@@ -7281,6 +7281,16 @@ export.summary	Low	nízká
 	Instrument files	Soubory nástrojů
 	PDF saved: {path}	PDF uloženo: {path}
 	Could not write the PDF file.	Soubor PDF se nepodařilo zapsat.
+	Time (s)	Čas (s)
+	Musical Note	Hudební nota
+	Key Velocity	Dynamika úhozu
+	Controller	Kontrolér
+	Pitch Bend	Ohyb výšky tónu
+	Aftertouch	Dotlak
+	Controller number	Číslo kontroléru
+	Delete Event	Smazat událost
+	Humanize	Zlidštit
+	Event List	Seznam událostí
 	Record MIDI	Nahrát MIDI
 	Stop Recording	Zastavit nahrávání
 	Bar number	Číslo taktu

@@ -205,3 +205,54 @@ def test_recording_is_started_and_stopped_at_the_playhead() -> None:
     assert not panel.record_button.isChecked() and panel.status.text() == "no MIDI input device is connected"
     panel.close()
     app.processEvents()
+
+
+def _cell(table: Any, row: int, column: int) -> Any:
+    item = table.item(row, column)
+    assert item is not None
+    return item
+
+
+def test_events_are_listed_edited_and_drawn_in_the_lane() -> None:
+    from PySide6.QtCore import QEvent, QPointF, Qt
+    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtWidgets import QApplication
+
+    from cfa4_qt.panels.score import ScorePanel
+
+    app = QApplication.instance() or QApplication([])
+    engine = _Engine()
+    track = {**SCORE["tracks"][0], "controls": [{"at": 0, "channel": 0, "controller": 64, "value": 127}]}  # type: ignore[index]
+    engine.score = {**SCORE, "tracks": [track]}
+    panel = ScorePanel(engine)  # type: ignore[arg-type]
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.playhead = lambda: 2 * QUARTER
+    panel.show()
+    panel.set_sequence(SEQUENCE)
+    table = panel.events.table
+    assert [_cell(table, r, 1).text() for r in range(table.rowCount())] == ["Controller", "Musical Note"]
+    _cell(table, 0, 3).setText("0")
+    _cell(table, 1, 3).setText("200")
+    _cell(table, 1, 0).setText("x")
+    table.selectRow(0)
+    panel.events.delete.click()
+    panel.events.kind.setCurrentIndex(1)
+    panel.events.value.setValue(-100)
+    panel.events.add.click()
+    panel.lane_kind.setCurrentIndex(1)
+    assert panel.lane.points() == [(0, 127)]
+    pos = QPointF(1, 0)
+    button = Qt.MouseButton.LeftButton
+    QApplication.sendEvent(panel.lane, QMouseEvent(QEvent.Type.MouseButtonPress, pos, pos, button, button, Qt.KeyboardModifier.NoModifier))
+    panel.humanize_button.click()
+    assert sent == [
+        ("score.event.edit", {"track": 0, "kind": "cc", "index": 0, "at": 0, "value": 0}),
+        ("score.note.edit", {"track": 0, "index": 0, "velocity": 127}),
+        ("score.event.delete", {"track": 0, "kind": "cc", "index": 0}),
+        ("score.event.add", {"track": 0, "kind": "bend", "at": 2 * QUARTER, "value": -100}),
+        ("score.event.add", {"track": 0, "kind": "cc", "at": 0, "value": 127, "controller": 64}),
+        ("score.humanize", {"track": 0, "seed": 1}),
+    ]
+    panel.close()
+    app.processEvents()

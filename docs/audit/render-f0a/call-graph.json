@@ -15224,6 +15224,11 @@
   },
   {
    "from": "cfa4-engine/score.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/score.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

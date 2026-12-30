@@ -7226,6 +7226,16 @@ export.summary	Low	తక్కువ
 	Instrument files	వాద్య ఫైళ్లు
 	PDF saved: {path}	PDF సేవ్ అయింది: {path}
 	Could not write the PDF file.	PDF ఫైల్‌ను వ్రాయలేకపోయాం.
+	Time (s)	సమయం (సె)
+	Musical Note	సంగీత స్వరం
+	Key Velocity	నొక్కే బలం
+	Controller	నియంత్రకం
+	Pitch Bend	పిచ్ వంపు
+	Aftertouch	అనంతర ఒత్తిడి
+	Controller number	నియంత్రక సంఖ్య
+	Delete Event	ఈవెంట్‌ను తొలగించు
+	Humanize	మానవీయంగా చేయి
+	Event List	ఈవెంట్ జాబితా
 	Record MIDI	MIDI రికార్డ్ చేయి
 	Stop Recording	రికార్డింగ్ ఆపు
 	Bar number	బార్ సంఖ్య

@@ -7283,6 +7283,16 @@ export.summary	Low	låg
 	Instrument files	Instrumentfiler
 	PDF saved: {path}	PDF sparad: {path}
 	Could not write the PDF file.	PDF-filen kunde inte skrivas.
+	Time (s)	Tid (s)
+	Musical Note	Not
+	Key Velocity	Anslagsstyrka
+	Controller	Reglage
+	Pitch Bend	Tonhöjdsböjning
+	Aftertouch	Eftertryck
+	Controller number	Kontrollnummer
+	Delete Event	Ta bort händelse
+	Humanize	Förmänskliga
+	Event List	Händelselista
 	Record MIDI	Spela in MIDI
 	Stop Recording	Stoppa inspelningen
 	Bar number	Taktnummer

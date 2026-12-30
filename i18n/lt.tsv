@@ -7284,6 +7284,16 @@ export.summary	Low	žema
 	Instrument files	Instrumentų failai
 	PDF saved: {path}	PDF įrašytas: {path}
 	Could not write the PDF file.	Nepavyko įrašyti PDF failo.
+	Time (s)	Laikas (s)
+	Musical Note	Muzikinė nata
+	Key Velocity	Paspaudimo jėga
+	Controller	Valdiklis
+	Pitch Bend	Tono lenkimas
+	Aftertouch	Papildomas spaudimas
+	Controller number	Valdiklio numeris
+	Delete Event	Šalinti įvykį
+	Humanize	Sužmoginti
+	Event List	Įvykių sąrašas
 	Record MIDI	Įrašyti MIDI
 	Stop Recording	Stabdyti įrašymą
 	Bar number	Takto numeris
