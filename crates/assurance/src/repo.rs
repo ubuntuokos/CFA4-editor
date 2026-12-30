@@ -65,7 +65,29 @@ impl Clone {
         String::from_utf8(git(&self.dir, &["cat-file", "blob", &object])?).ok()
     }
 
-    fn source(&self) -> String {
+    /// The lines of committed files under `paths` that match the extended regular expression,
+    /// as `(path, line number, text)`; `None` when `git` could not search.
+    pub fn grep(&self, pattern: &str, paths: &[&str]) -> Option<Vec<(String, u64, String)>> {
+        let mut command = Command::new("git");
+        command.arg("-C").arg(&self.dir).args(["grep", "-I", "-n", "-z", "-E", "-e", pattern, &self.head, "--"]).args(paths);
+        let output = command.output().ok()?;
+        // Status 1 means that nothing matched.
+        if !matches!(output.status.code(), Some(0 | 1)) {
+            return None;
+        }
+        let prefix = format!("{}:", self.head);
+        let found = String::from_utf8_lossy(&output.stdout)
+            .lines()
+            .filter_map(|row| {
+                let mut parts = row.strip_prefix(&prefix)?.splitn(3, '\0');
+                Some((parts.next()?.to_owned(), parts.next()?.parse().ok()?, parts.next()?.to_owned()))
+            })
+            .collect();
+        Some(found)
+    }
+
+    /// Names the commit in evidence.
+    pub(crate) fn source(&self) -> String {
         format!("git {}", self.head)
     }
 }

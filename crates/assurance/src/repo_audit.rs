@@ -6,11 +6,11 @@ use std::path::PathBuf;
 
 use serde::Deserialize;
 
-use crate::collect::{Recorder, blocked, not_applicable, not_tested};
+use crate::collect::{Recorder, blocked, database, interfaces, modules, not_applicable, not_tested, qt};
 use crate::github::Transport;
 use crate::{AssuranceError, Outcome, Reason, RuleSet, Run, RunBuilder, RunMeta, ci_import, repo, sarif};
 
-/// The profile that selects the repository rules.
+/// The profile of the repository audit; `arch` selects the architecture and module groups.
 pub const PROFILE: &str = "repo";
 
 #[derive(Debug, Clone, Deserialize)]
@@ -21,6 +21,12 @@ pub struct RepoConfig {
     pub required_checks: Vec<String>,
     #[serde(default)]
     pub quality_jobs: Vec<String>,
+    /// The CI job that runs `cargo xtask layers`.
+    #[serde(default)]
+    pub layer_jobs: Vec<String>,
+    /// The CI jobs that run the `human_only` tests.
+    #[serde(default)]
+    pub human_only_jobs: Vec<String>,
     /// The plans repository.
     #[serde(default)]
     pub plans: bool,
@@ -68,11 +74,15 @@ pub fn run(rules: &RuleSet, mut meta: RunMeta, names: &[String], sources: &Sourc
             clones.insert(repo_config.name.clone(), clone);
         }
     }
-    let selected = rules.selected(PROFILE)?;
+    // The two clones other repositories are compared with, whether or not they are audited.
+    let open = |name: &str| sources.clones.get(name).and_then(|dir| repo::Clone::open(dir));
+    let (sdk, plans) = (open("CFA4-sdk"), open("CFA4-Plans"));
+    let selected = rules.selected(&meta.profile)?;
     let mut builder = RunBuilder::new(rules, meta, selected.clone())?;
     for repo_config in chosen {
         for id in &selected {
-            let outcome = check(id, &config.owner, repo_config, clones.get(&repo_config.name), sources, rec)?;
+            let context = Context { owner: &config.owner, config: repo_config, clone: clones.get(&repo_config.name), sdk: sdk.as_ref(), plans: plans.as_ref() };
+            let outcome = check(id, &context, sources, rec)?;
             let fingerprint = None;
             builder.add(id, &repo_config.name, outcome, fingerprint)?;
         }
@@ -80,7 +90,17 @@ pub fn run(rules: &RuleSet, mut meta: RunMeta, names: &[String], sources: &Sourc
     builder.finish()
 }
 
-fn check(id: &str, owner: &str, config: &RepoConfig, clone: Option<&repo::Clone>, sources: &Sources<'_>, rec: Recorder<'_>) -> Result<Outcome, AssuranceError> {
+/// What one repository's checks look at.
+struct Context<'a> {
+    owner: &'a str,
+    config: &'a RepoConfig,
+    clone: Option<&'a repo::Clone>,
+    sdk: Option<&'a repo::Clone>,
+    plans: Option<&'a repo::Clone>,
+}
+
+fn check(id: &str, context: &Context<'_>, sources: &Sources<'_>, rec: Recorder<'_>) -> Result<Outcome, AssuranceError> {
+    let Context { owner, config, clone, sdk, plans } = *context;
     let full = format!("{owner}/{}", config.name);
     if config.structure_only && id != "CAR-REPO-010" {
         return Ok(not_applicable("only the visibility of this repository is examined"));
@@ -102,7 +122,7 @@ fn check(id: &str, owner: &str, config: &RepoConfig, clone: Option<&repo::Clone>
             (Some(t), Some(c)) => {
                 let parent = c.same_tree_parent();
                 let commits: Vec<&str> = std::iter::once(c.head.as_str()).chain(parent.as_deref()).collect();
-                ci_import::quality_jobs(t, &full, &commits, &config.quality_jobs, rec)
+                ci_import::jobs_passed(t, &full, &commits, &config.quality_jobs, "quality jobs", rec)
             }
             (None, _) => offline(),
             (_, None) => no_clone(),
@@ -131,8 +151,43 @@ fn check(id: &str, owner: &str, config: &RepoConfig, clone: Option<&repo::Clone>
         "CAR-DOC-002" => clone.map_or_else(no_clone, |c| repo::plans_elsewhere(c, rec)),
         "CAR-DOC-003" if config.plans => clone.map_or_else(no_clone, |c| repo::one_plan_per_project(c, rec)),
         "CAR-DOC-003" => Ok(not_applicable("plan files live in the plans repository")),
+        "CAR-ARCH-001" => ci_rule(&full, clone, sources, &config.layer_jobs, "layers", rec),
+        "CAR-API-001" => ci_rule(&full, clone, sources, &config.human_only_jobs, "human_only tests", rec),
+        "CAR-ARCH-002" => Ok(not_tested(Reason::ManualReview, "agreement with VISION.md is judged by a person")),
+        "CAR-INT-001" => Ok(not_tested(Reason::ManualReview, "the R8.1–R8.7 evidence of the integration plans is judged by a person")),
+        "CAR-QT-002" => Ok(not_tested(Reason::ManualReview, "that every interactive widget has an automation id is judged by a person")),
+        "CAR-MOD-001" => clone.map_or_else(no_clone, |c| modules::described_and_tested(c, rec)),
+        "CAR-MOD-002" => clone.map_or_else(no_clone, |c| modules::no_orphans(c, rec)),
+        "CAR-API-002" => clone.map_or_else(no_clone, |c| interfaces::protocol_version(c, sdk, rec)),
+        "CAR-DB-001" => clone.map_or_else(no_clone, |c| database::one_engine(c, rec)),
+        "CAR-DB-002" => clone.map_or_else(no_clone, |c| database::schema_map(c, plans, rec)),
+        "CAR-DB-003" => clone.map_or_else(no_clone, |c| database::devtool_engines(c, rec)),
+        "CAR-QT-001" => clone.map_or_else(no_clone, |c| qt::qt6_only(c, rec)),
         _ => Ok(not_tested(Reason::NotImplemented, "no collector for this rule yet")),
     }
+}
+
+/// A rule whose evidence is a CI job on the examined content; nothing is built here.
+fn ci_rule(
+    full: &str,
+    clone: Option<&repo::Clone>,
+    sources: &Sources<'_>,
+    jobs: &[String],
+    location: &str,
+    rec: Recorder<'_>,
+) -> Result<Outcome, AssuranceError> {
+    if jobs.is_empty() {
+        return Ok(not_applicable("no CI job is configured for this repository"));
+    }
+    let Some(transport) = sources.github else {
+        return Ok(blocked(Reason::NoAccess, "the run has no GitHub access"));
+    };
+    let Some(clone) = clone else {
+        return Ok(blocked(Reason::NoAccess, "there is no local clone"));
+    };
+    let parent = clone.same_tree_parent();
+    let commits: Vec<&str> = std::iter::once(clone.head.as_str()).chain(parent.as_deref()).collect();
+    ci_import::jobs_passed(transport, full, &commits, jobs, location, rec)
 }
 
 fn sarif_result(files: &[String], commit: &str, rec: Recorder<'_>) -> Result<Outcome, AssuranceError> {

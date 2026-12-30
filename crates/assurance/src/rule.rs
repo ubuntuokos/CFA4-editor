@@ -61,12 +61,14 @@ const BUILTIN: &[(&str, &str)] = &[
     rule_file!("rel.json"),
     rule_file!("repo.json"),
     rule_file!("doc.json"),
+    rule_file!("qt.json"),
 ];
 
 const PROFILES: &[&str] = &[
     include_str!("../../../config/assurance/profiles/static.json"),
     include_str!("../../../config/assurance/profiles/full.json"),
     include_str!("../../../config/assurance/profiles/repo.json"),
+    include_str!("../../../config/assurance/profiles/arch.json"),
 ];
 
 /// Which rule groups a run covers.

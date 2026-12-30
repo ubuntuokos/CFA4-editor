@@ -99,11 +99,18 @@ pub fn gazda_issues(transport: &dyn Transport, repo: &str, rec: Recorder<'_>) ->
     rec.verdict("report", &format!("{repo} issues"), &format!("{} ready pull request(s)", pulls.len()), &problems, "gazda issues")
 }
 
-/// CAR-REPO-005: the quality jobs passed on this content. `commits` are the commits whose
+/// CAR-REPO-005, CAR-ARCH-001, CAR-API-001: the named jobs passed on this content. `commits` are the commits whose
 /// content is the examined one; a job that did not run is not a pass.
-pub fn quality_jobs(transport: &dyn Transport, repo: &str, commits: &[&str], jobs: &[String], rec: Recorder<'_>) -> Result<Outcome, AssuranceError> {
+pub fn jobs_passed(
+    transport: &dyn Transport,
+    repo: &str,
+    commits: &[&str],
+    jobs: &[String],
+    location: &str,
+    rec: Recorder<'_>,
+) -> Result<Outcome, AssuranceError> {
     if jobs.is_empty() {
-        return Ok(not_applicable("no quality job is configured for this repository"));
+        return Ok(not_applicable("no CI job is configured for this repository"));
     }
     let mut seen: BTreeMap<String, String> = BTreeMap::new();
     for commit in commits {
@@ -131,7 +138,7 @@ pub fn quality_jobs(transport: &dyn Transport, repo: &str, commits: &[&str], job
     let source = format!("{repo} actions");
     let failed: Vec<String> = seen.iter().filter(|(_, c)| c.as_str() != "success").map(|(n, c)| format!("{n}: {c}")).collect();
     if !failed.is_empty() {
-        return rec.verdict("report", &source, &checked, &failed, "quality jobs");
+        return rec.verdict("report", &source, &checked, &failed, location);
     }
     let missing: Vec<&str> = jobs.iter().filter(|j| !seen.contains_key(*j)).map(String::as_str).collect();
     if !missing.is_empty() {
