@@ -14,7 +14,7 @@ use clack_host::events::event_types::{MidiEvent, NoteOffEvent, NoteOnEvent};
 use clack_host::prelude::*;
 
 /// Frames per `process` call.
-const BLOCK: usize = 512;
+pub(crate) const BLOCK: usize = 512;
 /// Caps on what a plugin may declare.
 const MAX_PORTS: u32 = 16;
 const MAX_CHANNELS: u32 = 32;
