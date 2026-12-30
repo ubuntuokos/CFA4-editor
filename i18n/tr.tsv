@@ -7470,3 +7470,8 @@ export.summary	Low	düşük
 	There are no character voice profiles	Karakter sesi profili yok
 	Audio and picture offset needs a person to review it	Ses ile görüntü kaymasını bir insan incelemeli
 	Explanation	Açıklama
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Renk matını kaldır
+	Matte Color	Mat rengi
+	Remove Matte Color	Mat rengini çıkar
+	Color to Alpha	Renkten alfaya

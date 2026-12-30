@@ -7469,3 +7469,8 @@ export.summary	Low	thấp
 	There are no character voice profiles	Không có hồ sơ giọng nhân vật
 	Audio and picture offset needs a person to review it	Cần người xem xét độ lệch giữa âm thanh và hình
 	Explanation	Giải thích
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Loại bỏ viền màu matte
+	Matte Color	Màu matte
+	Remove Matte Color	Bỏ màu matte
+	Color to Alpha	Màu thành alpha

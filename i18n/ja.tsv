@@ -7478,3 +7478,8 @@
 	There are no character voice profiles	登場人物の声のプロファイルがありません
 	Audio and picture offset needs a person to review it	音声と映像のずれは人が確認する必要があります
 	Explanation	説明
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	カラーマットの除去
+	Matte Color	マットカラー
+	Remove Matte Color	マットカラーを除去
+	Color to Alpha	カラーをアルファに

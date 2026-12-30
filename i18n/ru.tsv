@@ -7452,3 +7452,8 @@
 	There are no character voice profiles	Голосовых профилей персонажей нет
 	Audio and picture offset needs a person to review it	Сдвиг звука и изображения должен проверить человек
 	Explanation	Пояснение
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Удаление цветной подложки
+	Matte Color	Цвет подложки
+	Remove Matte Color	Убрать цвет подложки
+	Color to Alpha	Цвет в альфу

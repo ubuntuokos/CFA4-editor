@@ -7468,3 +7468,8 @@ export.summary	Low	低
 	There are no character voice profiles	沒有角色聲音設定檔
 	Audio and picture offset needs a person to review it	聲畫偏移需要由人檢視
 	Explanation	說明
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	移除色彩遮罩邊緣
+	Matte Color	遮罩顏色
+	Remove Matte Color	移除遮罩顏色
+	Color to Alpha	顏色轉 Alpha

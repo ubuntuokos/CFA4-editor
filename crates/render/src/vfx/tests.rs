@@ -64,6 +64,7 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 const NEW_IDS: &[&str] = &[
     "fill",
     "lighting_effects",
+    "remove_matte",
     "duotone",
     "gradient_map",
     "night_vision",
@@ -2978,4 +2979,27 @@ fn camera_3d_plan_time_is_measured_on_a_300_frame_clip() {
         path.rotations.len()
     );
     assert!(sub.is_finite() && cam.is_finite() && est.is_finite());
+}
+
+#[test]
+fn remove_matte_gives_back_the_source_over_the_matte() {
+    let src = picture(16, 12);
+    for matte in [[0.0, 0.0, 0.0], [1.0, 1.0, 1.0], [0.1, 0.8, 0.2]] {
+        let m = dec(matte);
+        let mut e = inst("remove_matte");
+        e.params.get_mut("color").unwrap().value = ParamValue::Color([matte[0], matte[1], matte[2], 1.0]);
+        // derived alpha: laid over the matte again, the result is the source
+        e.params.get_mut("mode").unwrap().value = ParamValue::Choice(1);
+        let out = run("remove_matte", &e, &src, &cx());
+        for (o, s) in out.px.as_chunks::<4>().0.iter().zip(src.px.as_chunks::<4>().0) {
+            assert!((0..3).all(|k| close(o[k] + (1.0 - o[3]) * m[k], s[k], 2e-3)), "{matte:?}: {o:?} {s:?}");
+        }
+        // known alpha: a red blended with the matte comes back red
+        e.params.get_mut("mode").unwrap().value = ParamValue::Choice(0);
+        let red = [1.0, 0.0, 0.0];
+        let blended = std::array::from_fn::<f32, 3, _>(|k| (0.25 * red[k] + 0.75 * m[k]) * 0.25);
+        let px = Image::filled(2, 2, [blended[0], blended[1], blended[2], 0.25]);
+        let out = run("remove_matte", &e, &px, &cx());
+        assert!((0..3).all(|k| close(out.px[k], red[k] * 0.25, 2e-3)) && close(out.px[3], 0.25, 1e-6), "{:?}", &out.px[..4]);
+    }
 }
