@@ -64,6 +64,7 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 const NEW_IDS: &[&str] = &[
     "fill",
     "lighting_effects",
+    "bilateral_blur",
     "minimax",
     "duotone",
     "gradient_map",
@@ -3039,4 +3040,25 @@ fn minimax_matches_the_plain_window_search() {
             }
         }
     }
+}
+
+#[test]
+fn bilateral_blur_smooths_noise_and_keeps_edges() {
+    // two flat halves with a small checker pattern on each
+    let mut img = Image::new(32, 8);
+    for (i, p) in img.px.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+        let (x, y) = (i % 32, i / 32);
+        let v = if x < 16 { 0.2 } else { 0.8 } + if (x + y) % 2 == 0 { 0.02 } else { -0.02 };
+        let l = dec([v; 3]);
+        *p = [l[0], l[1], l[2], 1.0];
+    }
+    let mut e = inst("bilateral_blur");
+    setf(&mut e, "radius", 4.0);
+    let out = run("bilateral_blur", &e, &img, &cx());
+    for (x, want) in [(8, 0.2), (15, 0.2), (16, 0.8), (24, 0.8)] {
+        let p = enc_px(&out, x, 4);
+        assert!(close(p[0], want, 6e-3), "{x}: {p:?}");
+    }
+    setf(&mut e, "radius", 0.0);
+    assert_eq!(run("bilateral_blur", &e, &img, &cx()).px, img.px);
 }

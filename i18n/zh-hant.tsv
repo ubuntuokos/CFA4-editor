@@ -7494,3 +7494,5 @@ export.summary	Low	低
 	Minimum then Maximum	先最小後最大
 	Maximum then Minimum	先最大後最小
 	Color and Alpha	顏色和 Alpha
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	雙邊模糊

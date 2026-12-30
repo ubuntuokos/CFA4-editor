@@ -7498,3 +7498,5 @@ export.summary	Low	დაბალი
 	Minimum then Maximum	ჯერ მინიმუმი, შემდეგ მაქსიმუმი
 	Maximum then Minimum	ჯერ მაქსიმუმი, შემდეგ მინიმუმი
 	Color and Alpha	ფერი და ალფა
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	ორმხრივი ბუნდოვნება
