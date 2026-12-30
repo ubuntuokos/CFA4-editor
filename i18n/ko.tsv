@@ -7685,3 +7685,4 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Lock this curve against dragging	이 곡선을 끌지 못하게 잠금
 	Hide this curve	이 곡선 숨기기
 	Show the other open curves here	열린 다른 곡선을 여기에 표시
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	암호화되지 않은 각 픽처 파일의 모든 프레임이 픽처 디스크립터의 크기와 12비트 3성분으로 완전히 디코딩됩니다(재생 점검, ISDCF-12)

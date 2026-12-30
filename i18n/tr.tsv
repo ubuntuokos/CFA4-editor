@@ -7692,3 +7692,4 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Lock this curve against dragging	Bu eğriyi sürüklemeye karşı kilitle
 	Hide this curve	Bu eğriyi gizle
 	Show the other open curves here	Açık diğer eğrileri burada göster
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Şifrelenmemiş her görüntü dosyasının her kare, görüntü tanımlayıcısının boyutunda ve üç 12 bitlik bileşenle tamamen çözülür (oynatma denetimi, ISDCF-12)
