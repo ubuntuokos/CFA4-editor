@@ -9970,6 +9970,13 @@
   },
   {
    "class": "time",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "serve_feedback.rs",
+   "name": "TimecodeBase"
+  },
+  {
+   "class": "time",
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "timecode_sync.rs",
@@ -10499,6 +10506,16 @@
    "from": "cfa4-cli/serve_feedback.rs",
    "item": "surface_runtime",
    "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_feedback.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/serve_feedback.rs",
+   "item": "frames_to_fields",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-cli/serve_graphics.rs",

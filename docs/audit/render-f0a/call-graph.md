@@ -150,6 +150,7 @@ graph LR
 | `cfa4-cli/serve.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `assist`, `audio`, `mixer`, `render_item` |
 | `cfa4-cli/serve.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `parse_timecode` |
 | `cfa4-cli/serve_feedback.rs` | `cfa4-engine` | `control_surfaces`, `surface_runtime` |
+| `cfa4-cli/serve_feedback.rs` | `cfa4-time` | `FrameRate`, `frames_to_fields` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-engine` | `Session`, `graphic_manual_of` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `effect`, `graphic`, `gtemplate` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-time` | `Tick` |
@@ -1213,10 +1214,11 @@ A többi 1001 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-render` | `scheduler.rs` | struct | `FrameKey` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
-### Idő (10)
+### Idő (11)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
+| `cfa4-cli` | `serve_feedback.rs` | struct | `TimecodeBase` |
 | `cfa4-engine` | `timecode_sync.rs` | struct | `TimecodeSyncPrefs` |
 | `cfa4-ffmpeg` | `vvenc.rs` | enum | `Rate` |
 | `cfa4-qc` | `expect.rs` | struct | `Rate` |
