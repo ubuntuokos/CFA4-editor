@@ -7263,6 +7263,8 @@
 	Instrument files	Файлы инструментов
 	PDF saved: {path}	PDF сохранён: {path}
 	Could not write the PDF file.	Не удалось записать файл PDF.
+	Record MIDI	Записать MIDI
+	Stop Recording	Остановить запись
 	Bar number	Номер такта
 	Beat number	Номер доли
 	Add at Playhead	Добавить в позиции воспроизведения
@@ -7363,3 +7365,20 @@
 	H.266/VVC decoding (VVdeC)	Декодирование H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Декодирование H.266/VVC (отдельный процесс)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Установленный пакет ограниченных кодеков ({extras}) не соответствует CFA4 ({base}). Обновите оба вместе: {command}
+	Narration script	Текст озвучки
+	Plan delivery	Спланировать подачу
+	Phrase	Фраза
+	Length scale	Коэффициент длительности
+	Pause in milliseconds	Пауза (мс)
+	Pronunciations, one per line: written = spoken	Произношения, по одному в строке: написано = произносится
+	Target length (seconds)	Целевая длительность (секунды)
+	Fit length	Подогнать длительность
+	Save take	Сохранить дубль
+	Send to Text to Speech	Отправить в синтез речи
+	The length fits	Длительность подходит
+	Tempo adjusted to the length	Темп подогнан под длительность
+	A shorter text is needed	Нужен более короткий текст
+	A longer text is needed	Нужен более длинный текст
+	Length scale and pause must be numbers	Коэффициент длительности и пауза должны быть числами
+	{verdict}: {seconds} seconds	{verdict}: {seconds} с
+	Saved take {n}	Дубль {n}

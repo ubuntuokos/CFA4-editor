@@ -7281,6 +7281,8 @@ export.summary	Low	düşük
 	Instrument files	Çalgı dosyaları
 	PDF saved: {path}	PDF kaydedildi: {path}
 	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Record MIDI	MIDI kaydet
+	Stop Recording	Kaydı durdur
 	Bar number	Ölçü numarası
 	Beat number	Vuruş numarası
 	Add at Playhead	Oynatma kafasına ekle
@@ -7381,3 +7383,20 @@ export.summary	Low	düşük
 	H.266/VVC decoding (VVdeC)	H.266/VVC kod çözme (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC kod çözme (ayrı süreç)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Kurulu kısıtlı codec paketi ({extras}) CFA4 ({base}) ile eşleşmiyor. İkisini birlikte güncelleyin: {command}
+	Narration script	Anlatım metni
+	Plan delivery	Seslendirmeyi planla
+	Phrase	Cümle parçası
+	Length scale	Süre çarpanı
+	Pause in milliseconds	Duraklama (ms)
+	Pronunciations, one per line: written = spoken	Telaffuzlar, her satıra bir tane: yazılan = söylenen
+	Target length (seconds)	Hedef süre (saniye)
+	Fit length	Süreye uydur
+	Save take	Çekimi kaydet
+	Send to Text to Speech	Metinden Konuşmaya gönder
+	The length fits	Süre uygun
+	Tempo adjusted to the length	Tempo süreye göre ayarlandı
+	A shorter text is needed	Daha kısa bir metin gerekiyor
+	A longer text is needed	Daha uzun bir metin gerekiyor
+	Length scale and pause must be numbers	Süre çarpanı ve duraklama sayı olmalıdır
+	{verdict}: {seconds} seconds	{verdict}: {seconds} sn
+	Saved take {n}	Çekim {n}

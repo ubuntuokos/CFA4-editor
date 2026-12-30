@@ -7282,6 +7282,8 @@ export.summary	Low	lav
 	Instrument files	Instrumentfiler
 	PDF saved: {path}	PDF gemt: {path}
 	Could not write the PDF file.	PDF-filen kunne ikke skrives.
+	Record MIDI	Optag MIDI
+	Stop Recording	Stop optagelse
 	Bar number	Taktnummer
 	Beat number	Slagnummer
 	Add at Playhead	Tilføj ved afspilningshovedet
@@ -7382,3 +7384,20 @@ export.summary	Low	lav
 	H.266/VVC decoding (VVdeC)	H.266/VVC-afkodning (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC-afkodning (separat proces)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Den installerede pakke med begrænsede codecs ({extras}) passer ikke til CFA4 ({base}). Opdater begge sammen: {command}
+	Narration script	Speakermanuskript
+	Plan delivery	Planlæg fremførelsen
+	Phrase	Sætningsled
+	Length scale	Længdefaktor
+	Pause in milliseconds	Pause (ms)
+	Pronunciations, one per line: written = spoken	Udtaler, én pr. linje: skrevet = udtalt
+	Target length (seconds)	Mållængde (sekunder)
+	Fit length	Tilpas længden
+	Save take	Gem take
+	Send to Text to Speech	Send til Tekst til tale
+	The length fits	Længden passer
+	Tempo adjusted to the length	Tempoet er tilpasset længden
+	A shorter text is needed	Der kræves en kortere tekst
+	A longer text is needed	Der kræves en længere tekst
+	Length scale and pause must be numbers	Længdefaktor og pause skal være tal
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Take {n}

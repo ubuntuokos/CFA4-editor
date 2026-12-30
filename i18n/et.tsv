@@ -7282,6 +7282,8 @@ export.summary	Low	madal
 	Instrument files	Pillifailid
 	PDF saved: {path}	PDF salvestatud: {path}
 	Could not write the PDF file.	PDF-faili ei saanud kirjutada.
+	Record MIDI	Salvesta MIDI
+	Stop Recording	Peata salvestamine
 	Bar number	Takti number
 	Beat number	Löögi number
 	Add at Playhead	Lisa esituspea juurde
@@ -7382,3 +7384,20 @@ export.summary	Low	madal
 	H.266/VVC decoding (VVdeC)	H.266/VVC dekodeerimine (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC dekodeerimine (eraldi protsess)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Paigaldatud piiratud koodekite pakett ({extras}) ei vasta CFA4-le ({base}). Uuendage mõlemat koos: {command}
+	Narration script	Jutustuse tekst
+	Plan delivery	Kavanda esitus
+	Phrase	Fraas
+	Length scale	Pikkustegur
+	Pause in milliseconds	Paus (ms)
+	Pronunciations, one per line: written = spoken	Hääldused, üks rea kohta: kirjutatud = öeldud
+	Target length (seconds)	Sihtpikkus (sekundites)
+	Fit length	Sobita pikkus
+	Save take	Salvesta võte
+	Send to Text to Speech	Saada tekstist kõneks
+	The length fits	Pikkus sobib
+	Tempo adjusted to the length	Tempo sobitatud pikkusega
+	A shorter text is needed	Vaja on lühemat teksti
+	A longer text is needed	Vaja on pikemat teksti
+	Length scale and pause must be numbers	Pikkustegur ja paus peavad olema arvud
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Võte {n}

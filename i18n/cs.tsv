@@ -7280,6 +7280,8 @@ export.summary	Low	nízká
 	Instrument files	Soubory nástrojů
 	PDF saved: {path}	PDF uloženo: {path}
 	Could not write the PDF file.	Soubor PDF se nepodařilo zapsat.
+	Record MIDI	Nahrát MIDI
+	Stop Recording	Zastavit nahrávání
 	Bar number	Číslo taktu
 	Beat number	Číslo doby
 	Add at Playhead	Přidat na přehrávací hlavě
@@ -7380,3 +7382,20 @@ export.summary	Low	nízká
 	H.266/VVC decoding (VVdeC)	Dekódování H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Dekódování H.266/VVC (samostatný proces)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Nainstalovaný balíček s omezenými kodeky ({extras}) neodpovídá CFA4 ({base}). Aktualizujte oba společně: {command}
+	Narration script	Text komentáře
+	Plan delivery	Naplánovat přednes
+	Phrase	Úsek věty
+	Length scale	Násobek délky
+	Pause in milliseconds	Pauza (ms)
+	Pronunciations, one per line: written = spoken	Výslovnosti, jedna na řádek: psané = vyslovené
+	Target length (seconds)	Cílová délka (sekundy)
+	Fit length	Přizpůsobit délce
+	Save take	Uložit záběr
+	Send to Text to Speech	Poslat do převodu textu na řeč
+	The length fits	Délka vyhovuje
+	Tempo adjusted to the length	Tempo přizpůsobeno délce
+	A shorter text is needed	Je potřeba kratší text
+	A longer text is needed	Je potřeba delší text
+	Length scale and pause must be numbers	Násobek délky a pauza musí být čísla
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Záběr {n}

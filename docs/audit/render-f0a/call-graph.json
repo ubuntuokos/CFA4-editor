@@ -10702,6 +10702,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-cli/serve_record.rs",
+   "item": "Session",
+   "to": "cfa4-engine"
+  },
+  {
    "from": "cfa4-cli/serve_scopes.rs",
    "item": "Session",
    "to": "cfa4-engine"
@@ -13035,6 +13040,11 @@
    "from": "cfa4-engine/humanize.rs",
    "item": "ClipId",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/humanize.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/ingest.rs",

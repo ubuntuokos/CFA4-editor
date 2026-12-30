@@ -1051,6 +1051,14 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok((meta, bytes)) => Reply::with_binary(id, meta, bytes),
             Err(e) => Reply::err(id, e),
         },
+        "score.record.start" => match crate::serve_record::start(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "score.record.stop" => match crate::serve_record::stop(s) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
         "surface.devices" => Reply::ok(id, crate::serve_surface::devices(s)),
         "surface.monitor" => match crate::serve_surface::monitor(&params) {
             Ok(v) => Reply::ok(id, v),
@@ -1316,6 +1324,7 @@ pub fn run(mut s: Session) {
             Ok(v) => v,
             Err(_) => vec![json!({"event": "surfaceError", "code": "internal", "error": "control surfaces: a fault was contained; the session continues"})],
         };
+        let _ = std::panic::catch_unwind(crate::serve_record::upkeep);
         let system_events = crate::serve_system::upkeep();
         let engine_events = s.drain_events().into_iter().map(|ev| event_json(&ev));
         for json in engine_events.chain(sync_events).chain(surface_events).chain(system_events) {

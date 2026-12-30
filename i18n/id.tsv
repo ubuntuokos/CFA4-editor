@@ -7288,6 +7288,8 @@
 	Instrument files	Berkas instrumen
 	PDF saved: {path}	PDF disimpan: {path}
 	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
+	Record MIDI	Rekam MIDI
+	Stop Recording	Hentikan perekaman
 	Bar number	Nomor birama
 	Beat number	Nomor ketukan
 	Add at Playhead	Tambahkan di kepala pemutar
@@ -7388,3 +7390,20 @@
 	H.266/VVC decoding (VVdeC)	Dekode H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Dekode H.266/VVC (proses terpisah)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Paket codec terbatas yang terpasang ({extras}) tidak cocok dengan CFA4 ({base}). Perbarui keduanya bersamaan: {command}
+	Narration script	Naskah narasi
+	Plan delivery	Rencanakan pengucapan
+	Phrase	Frasa
+	Length scale	Skala durasi
+	Pause in milliseconds	Jeda (md)
+	Pronunciations, one per line: written = spoken	Pelafalan, satu per baris: tertulis = diucapkan
+	Target length (seconds)	Durasi target (detik)
+	Fit length	Sesuaikan durasi
+	Save take	Simpan take
+	Send to Text to Speech	Kirim ke Teks ke Ucapan
+	The length fits	Durasinya pas
+	Tempo adjusted to the length	Tempo disesuaikan dengan durasi
+	A shorter text is needed	Diperlukan teks yang lebih pendek
+	A longer text is needed	Diperlukan teks yang lebih panjang
+	Length scale and pause must be numbers	Skala durasi dan jeda harus berupa angka
+	{verdict}: {seconds} seconds	{verdict}: {seconds} dtk
+	Saved take {n}	Take {n}

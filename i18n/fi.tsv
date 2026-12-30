@@ -7282,6 +7282,8 @@ export.summary	Low	matala
 	Instrument files	Soitintiedostot
 	PDF saved: {path}	PDF tallennettu: {path}
 	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.
+	Record MIDI	Äänitä MIDI
+	Stop Recording	Lopeta tallennus
 	Bar number	Tahdin numero
 	Beat number	Iskun numero
 	Add at Playhead	Lisää toistopään kohdalle
@@ -7382,3 +7384,20 @@ export.summary	Low	matala
 	H.266/VVC decoding (VVdeC)	H.266/VVC-purku (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC-purku (erillinen prosessi)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Asennettu rajoitettujen koodekkien paketti ({extras}) ei vastaa CFA4:ää ({base}). Päivitä molemmat yhdessä: {command}
+	Narration script	Selostuskäsikirjoitus
+	Plan delivery	Suunnittele luenta
+	Phrase	Lauseen osa
+	Length scale	Pituuskerroin
+	Pause in milliseconds	Tauko (ms)
+	Pronunciations, one per line: written = spoken	Ääntämykset, yksi riviä kohden: kirjoitettu = puhuttu
+	Target length (seconds)	Tavoitepituus (sekunteina)
+	Fit length	Sovita pituus
+	Save take	Tallenna otto
+	Send to Text to Speech	Lähetä puhesynteesiin
+	The length fits	Pituus sopii
+	Tempo adjusted to the length	Tempo sovitettu pituuteen
+	A shorter text is needed	Tarvitaan lyhyempi teksti
+	A longer text is needed	Tarvitaan pidempi teksti
+	Length scale and pause must be numbers	Pituuskertoimen ja tauon on oltava lukuja
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Otto {n}

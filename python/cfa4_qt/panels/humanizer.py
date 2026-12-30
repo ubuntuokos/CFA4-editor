@@ -1,4 +1,4 @@
-"""Humanizer panel, Text tab (CFA4-HUMANIZER-001, H1a): put a script or a caption next to its
+"""Humanizer panel (CFA4-HUMANIZER-001). The Voice tab is in ``humanizer_voice``. Text tab (H1a): put a script or a caption next to its
 rewrite, see style hints and the protected content, and accept the rewrite only when nothing
 protected changed. No language model is used: the rewrite is typed or pasted here.
 
@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from .humanizer_voice import VoiceTab
 
 LANGUAGES = (("hu-HU", "Magyar"), ("en-US", "English"))  # names in their own language
 KINDS = {
@@ -128,6 +129,10 @@ class HumanizerPanel(QWidget):
         self.report = QTextBrowser(page)
         self.report.setObjectName("humanizer.report")
         lay.addWidget(self.report, 1)
+        self.voice_tab = VoiceTab(engine, self)
+        self.voice_tab.to_narration.connect(self.to_narration)
+        self.voice_tab.status.connect(self.status)
+        self.tabs.addTab(self.voice_tab, tr("Voice"))
         self._fill_sources([])
         self._edited()
 

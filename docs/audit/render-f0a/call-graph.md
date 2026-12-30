@@ -175,6 +175,7 @@ graph LR
 | `cfa4-cli/serve_project.rs` | `cfa4-project` | `Bin` |
 | `cfa4-cli/serve_project.rs` | `cfa4-render` | `offline` |
 | `cfa4-cli/serve_project.rs` | `cfa4-time` | `Tick` |
+| `cfa4-cli/serve_record.rs` | `cfa4-engine` | `Session` |
 | `cfa4-cli/serve_scopes.rs` | `cfa4-engine` | `Session`, `scopes` |
 | `cfa4-cli/serve_scopes.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_shuttle.rs` | `cfa4-audio-dsp` | `AudioEffect` |
@@ -340,6 +341,7 @@ graph LR
 | `cfa4-engine/hfr_timecode.rs` | `cfa4-time` | `FrameRate`, `hfr` |
 | `cfa4-engine/hte.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/humanize.rs` | `cfa4-project` | `ClipId` |
+| `cfa4-engine/humanize.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/ingest.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/interchange.rs` | `cfa4-project` | `ItemId`, `ProjectItem` |
 | `cfa4-engine/keyboard.rs` | `cfa4-export` | `still` |

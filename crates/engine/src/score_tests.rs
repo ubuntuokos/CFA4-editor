@@ -133,3 +133,21 @@ fn hit_points_move_align_and_go() {
     let left = s.execute("score.get", json!({})).unwrap()["score"]["tempo_map"]["hit_points"].clone();
     assert_eq!(left.as_array().map(Vec::len), Some(1));
 }
+
+#[test]
+fn a_recorded_take_becomes_notes() {
+    let mut s = with_score();
+    let take = json!({"track": 0, "at": QUARTER, "end": 1_000_000_000u64, "events": [[0, 0x90, 67, 100], [500_000_000u64, 0x80, 67, 0]]});
+    assert_eq!(s.execute("score.recordTake", take).unwrap()["added"], 1);
+    assert_eq!(notes(&mut s)[1], json!({"pitch": 67, "velocity": 100, "start": QUARTER, "duration": QUARTER, "channel": 0}));
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(notes(&mut s).as_array().map(Vec::len), Some(1));
+    for bad in [
+        json!({"track": 0, "at": 0, "end": 1, "events": []}),
+        json!({"track": 9, "at": 0, "end": 1, "events": [[0, 0x90, 1, 1]]}),
+        json!({"track": 0, "at": 0, "end": 1, "events": [[0, 999, 1, 1]]}),
+        json!({"track": 0, "at": 0, "end": 1, "events": [[0, 0x90, 1, 1]], "sequence": 999_999}),
+    ] {
+        assert!(s.execute("score.recordTake", bad).is_err());
+    }
+}

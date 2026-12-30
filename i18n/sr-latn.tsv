@@ -7282,6 +7282,8 @@ export.summary	Low	nizak
 	Instrument files	Datoteke instrumenata
 	PDF saved: {path}	PDF je sačuvan: {path}
 	Could not write the PDF file.	PDF datoteka nije mogla da se upiše.
+	Record MIDI	Snimi MIDI
+	Stop Recording	Zaustavi snimanje
 	Bar number	Broj takta
 	Beat number	Broj dobe
 	Add at Playhead	Dodaj kod glave za reprodukciju
@@ -7382,3 +7384,20 @@ export.summary	Low	nizak
 	H.266/VVC decoding (VVdeC)	Dekodiranje H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Dekodiranje H.266/VVC (poseban proces)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Instalirani paket ograničenih kodeka ({extras}) ne odgovara CFA4 ({base}). Ažurirajte oba zajedno: {command}
+	Narration script	Tekst naracije
+	Plan delivery	Isplaniraj izgovor
+	Phrase	Deo rečenice
+	Length scale	Faktor dužine
+	Pause in milliseconds	Pauza (ms)
+	Pronunciations, one per line: written = spoken	Izgovori, po jedan u redu: napisano = izgovoreno
+	Target length (seconds)	Ciljna dužina (sekunde)
+	Fit length	Prilagodi dužinu
+	Save take	Sačuvaj snimak
+	Send to Text to Speech	Pošalji u pretvaranje teksta u govor
+	The length fits	Dužina odgovara
+	Tempo adjusted to the length	Tempo prilagođen dužini
+	A shorter text is needed	Potreban je kraći tekst
+	A longer text is needed	Potreban je duži tekst
+	Length scale and pause must be numbers	Faktor dužine i pauza moraju biti brojevi
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Snimak {n}

@@ -517,6 +517,11 @@ class MainWindow(QMainWindow):
         self.tts = TextToSpeechPanel(engine, self)
         self.humanizer = HumanizerPanel(engine, self)
         self.humanizer.narration_text = self.tts.text.toPlainText
+        voice_tab = self.humanizer.voice_tab
+        voice_tab.narration_text = self.tts.text.toPlainText
+        voice_tab.voice = lambda: {k: v for k, v in self.tts.params().items() if k != "text"}
+        voice_tab.listen = lambda script: self.tts.start("tts.preview", {**self.tts.params(), "text": script}, True)
+        voice_tab.prepare = lambda script, then: self.tts.start("tts.render", {**self.tts.params(), "text": script}, False, then)
         self._project_generation = 0  # counts project opens: two untitled projects share a name
         self.last_dialog: QDialog | None = None  # the last frontend dialog opened (tests, agents)
         self.template_dialog: QDialog | None = None  # Export As Motion Graphics Template / Replace Fonts

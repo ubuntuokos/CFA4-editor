@@ -7280,6 +7280,8 @@ export.summary	Low	laag
 	Instrument files	Instrumentbestanden
 	PDF saved: {path}	PDF opgeslagen: {path}
 	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
+	Record MIDI	MIDI opnemen
+	Stop Recording	Opname stoppen
 	Bar number	Maatnummer
 	Beat number	Telnummer
 	Add at Playhead	Toevoegen bij afspeelkop
@@ -7380,3 +7382,20 @@ export.summary	Low	laag
 	H.266/VVC decoding (VVdeC)	H.266/VVC-decodering (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC-decodering (apart proces)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Het geïnstalleerde pakket met beperkte codecs ({extras}) komt niet overeen met CFA4 ({base}). Werk beide samen bij: {command}
+	Narration script	Vertelscript
+	Plan delivery	Voordracht plannen
+	Phrase	Zinsdeel
+	Length scale	Lengtefactor
+	Pause in milliseconds	Pauze (ms)
+	Pronunciations, one per line: written = spoken	Uitspraken, één per regel: geschreven = gesproken
+	Target length (seconds)	Doellengte (seconden)
+	Fit length	Lengte passend maken
+	Save take	Take opslaan
+	Send to Text to Speech	Naar tekst-naar-spraak sturen
+	The length fits	De lengte klopt
+	Tempo adjusted to the length	Tempo aangepast aan de lengte
+	A shorter text is needed	Er is een kortere tekst nodig
+	A longer text is needed	Er is een langere tekst nodig
+	Length scale and pause must be numbers	Lengtefactor en pauze moeten getallen zijn
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Take {n}
