@@ -32,6 +32,7 @@ from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
 from .panels.expr_panel import open_expr
 from .panels.scene3d_panel import open_scene3d
+from .panels.skills import open_skills
 from .silence_dialog import open_remove_silence
 from .stream_copy_dialog import open_stream_copy
 
@@ -175,6 +176,11 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         expressions = menu.addAction(tr("Expressions…"))
         expressions.setObjectName("tools.expressions")
         expressions.triggered.connect(lambda _c=False: open_expr(win))
+
+    if "skill.list" in getattr(win.registry, "commands", {"skill.list": None}):
+        skills = menu.addAction(tr("Skill Manager…"))
+        skills.setObjectName("tools.skills")
+        skills.triggered.connect(lambda _c=False: open_skills(win, win.engine))
 
     publication = menu.addMenu(tr("Publication Tools"))
     publication.setObjectName("menu.Tools.Publication")

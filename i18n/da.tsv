@@ -7500,3 +7500,89 @@ export.summary	Low	lav
 	Picture (lip sync)	Billede (læbesynk)
 	Lip sync is not available yet	Læbesynkronisering er ikke tilgængelig endnu
 	AI service: compute capability {version}	AI-tjeneste: beregningsevne {version}
+	Activate Skill	Aktivér skill
+	Deactivate Skill	Deaktivér skill
+	Delete Skill	Slet skill
+	Evaluate Skill Gate	Evaluer skillens kvalitetsport
+	Import Skill…	Importér skill…
+	Install Skill into Harness	Installér skill i harness
+	Uninstall Skill from Harness	Afinstallér skill fra harness
+	List Skills	Vis skills
+	Quarantine Skill	Sæt skill i karantæne
+	Release Skill from Quarantine	Frigiv skill fra karantæne
+	Scan Skill for Security Issues	Scan skill for sikkerhedsproblemer
+	Skill Report	Skill-rapport
+	Skill State	Skill-status
+	Validate Skill	Valider skill
+	Quarantined	I karantæne
+skills.error	AUDIT_UNAVAILABLE	Revisionsloggen kan ikke skrives til, så handlingen kan ikke udføres.
+skills.error	SCANNER_MISSING	Sikkerhedsscanneren er ikke installeret; kontrollen blev ikke kørt.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ugyldige parametre.
+skills.error	SKILLQA_INTERNAL	Intern fejl i skillkontrollen.
+skills.error	SKILLQA_OUTPUT_INVALID	Skillkontrollens output er ugyldigt og accepteres ikke.
+skills.error	SKILLQA_POLICY_INVALID	Kvalitetsportens regelfil er ugyldig.
+skills.error	SKILLQA_REVIEW_INVALID	Gennemgangscertifikatet er ugyldigt.
+skills.error	SKILLQA_TIMEOUT	Skillkontrollen overskred tidsgrænsen.
+skills.error	SKILL_AMBIGUOUS_ID	Id'et passer til flere skills; angiv mere af det.
+skills.error	SKILL_BAD_TRANSITION	Handlingen er ikke tilladt fra den aktuelle tilstand.
+skills.error	SKILL_BLOCKED	Kvalitetsporten har blokeret skillen; den kan ikke aktiveres.
+skills.error	SKILL_CONFIRM_REQUIRED	Handlingen kræver udtrykkelig bekræftelse.
+skills.error	SKILL_INVALID_ARCHIVE	Skillpakken er ugyldig eller ulæselig.
+skills.error	SKILL_IO_ERROR	Filhandling mislykkedes under håndtering af skillen.
+skills.error	SKILL_LIMIT_EXCEEDED	Skillen overskrider den tilladte størrelse eller det tilladte antal filer.
+skills.error	SKILL_NOT_FOUND	Skillen blev ikke fundet.
+skills.error	SKILL_PATH_ESCAPE	Skillen ville forlade sin egen mappe (forbudt sti eller symbolsk link).
+skills.error	SKILL_UNKNOWN_ID	Der er ingen skill med det id i registret.
+	Files	Filer
+	Validated	Valideret
+	Reviewed	Gennemgået
+	Review queue	Gennemgangskø
+	Released	Frigivet
+	Skill Manager	Skillhåndtering
+	Import File…	Importér fil…
+	Import Folder…	Importér mappe…
+	Finding	Fund
+	Harness	Harness
+	Uninstall…	Afinstaller…
+	Installs	Installationer
+	Scan	Scan
+	Evaluate gate	Vurder kvalitetsporten
+	Deactivate	Deaktiver
+	Quarantine…	Sæt i karantæne…
+	Activate…	Aktivér…
+	Release…	Frigiv…
+	Release this skill from quarantine?	Frigiv denne skill fra karantænen?
+	Delete this skill and its reports? This cannot be undone.	Slet denne skill og dens rapporter? Det kan ikke fortrydes.
+	Working…	Arbejder…
+	No skills. Import a skill file or folder.	Ingen skills. Importér en skillfil eller -mappe.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Rapporten viser skillen, som den var, da rapporten blev lavet; en vurdering af porten laver en ny.
+	Changes since the previous version:	Ændringer siden forrige version:
+	Allowed tools	Tilladte værktøjer
+	Reason for quarantine:	Årsag til karantæne:
+	The gate did not pass. Give the reason for overriding it:	Porten blev ikke bestået. Angiv årsagen til at tilsidesætte den:
+	Activate this skill?	Aktivér denne skill?
+	User folder	Brugermappe
+	Project folder	Projektmappe
+	Install for Claude Code into:	Installer til Claude Code i:
+	Skill Manager…	Skillhåndtering…
+skills.error	INSTALL_NOT_APPROVED	Skillen bestod ikke kvalitetsporten og kan ikke installeres.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Denne harness har ingen testet installationssti; kun Claude Codes skillmappe understøttes.
+skills.error	INSTALL_EXISTS	En skill med det navn er allerede installeret; den overskrives kun efter udtrykkeligt ønske.
+skills.error	INSTALL_PATH_ESCAPE	Installationsmålet ville ligge uden for den tilladte skillmappe.
+skills.error	INSTALL_HASH_MISMATCH	Indholdet afviger fra den kontrollerede tilstand, handlingen blev stoppet.
+skills.error	UNINSTALL_NOT_OURS	CFA4 har ikke installeret denne skill og fjerner den derfor ikke.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	En installeret kopi er blevet, fordi den er ændret eller ikke kan fjernes. Kontrollér manuelt.
+skills.error	SKILL_STILL_INSTALLED	Skillen er stadig installeret og kan ikke slettes. Afinstaller, deaktiver eller sæt i karantæne først.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Prøvekørsel: skill {name} ville blive installeret i {target} ({count} filer, {bytes} byte). Intet blev skrevet.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Prøvekørsel: der findes allerede en skill i {target}; den erstattes kun efter udtrykkeligt ønske.
+skills.install	Install the skill {name} into {target}?	Installer skill {name} i {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} installeret i {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Prøvekørsel: skill {name} ville blive fjernet fra {target}. Intet blev skrevet.
+skills.install	Remove the skill {name} from {target}?	Fjern skill {name} fra {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra {target}.
+	Coverage	Dækning
+	Exact name	Nøjagtigt navn
+	New executables	Nye eksekverbare filer
+	Origin	Oprindelse
+	Policy version	Regelversion
+	Quality gate	Kvalitetsport

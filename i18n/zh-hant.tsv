@@ -7497,3 +7497,89 @@ export.summary	Low	低
 	Picture (lip sync)	畫面（對嘴同步）
 	Lip sync is not available yet	對嘴同步尚無法使用
 	AI service: compute capability {version}	AI 服務：運算能力 {version}
+	Activate Skill	啟用技能
+	Deactivate Skill	停用技能
+	Delete Skill	刪除技能
+	Evaluate Skill Gate	評估技能品質關卡
+	Import Skill…	匯入技能…
+	Install Skill into Harness	將技能安裝到 harness
+	Uninstall Skill from Harness	從 harness 解除安裝技能
+	List Skills	列出技能
+	Quarantine Skill	隔離技能
+	Release Skill from Quarantine	解除技能隔離
+	Scan Skill for Security Issues	掃描技能的安全問題
+	Skill Report	技能報告
+	Skill State	技能狀態
+	Validate Skill	驗證技能
+	Quarantined	已隔離
+skills.error	AUDIT_UNAVAILABLE	審計日誌不可寫，因此無法執行該操作。
+skills.error	SCANNER_MISSING	未安裝安全掃描器；未執行掃描。
+skills.error	SKILLQA_BAD_ARGUMENTS	引數無效。
+skills.error	SKILLQA_INTERNAL	技能檢查發生內部錯誤。
+skills.error	SKILLQA_OUTPUT_INVALID	技能檢查的輸出無效，不予接受。
+skills.error	SKILLQA_POLICY_INVALID	質量關卡的規則檔案無效。
+skills.error	SKILLQA_REVIEW_INVALID	審查證書無效。
+skills.error	SKILLQA_TIMEOUT	技能檢查超時。
+skills.error	SKILL_AMBIGUOUS_ID	該識別符號匹配多個技能；請提供更多字元。
+skills.error	SKILL_BAD_TRANSITION	當前狀態下不允許此操作。
+skills.error	SKILL_BLOCKED	質量關卡已阻止該技能；無法啟用。
+skills.error	SKILL_CONFIRM_REQUIRED	此操作需要明確確認。
+skills.error	SKILL_INVALID_ARCHIVE	技能包無效或無法讀取。
+skills.error	SKILL_IO_ERROR	管理技能時檔案操作失敗。
+skills.error	SKILL_LIMIT_EXCEEDED	技能超出允許的大小或檔案數量限制。
+skills.error	SKILL_NOT_FOUND	未找到技能。
+skills.error	SKILL_PATH_ESCAPE	技能將離開其自身目錄（禁止的路徑或符號連結）。
+skills.error	SKILL_UNKNOWN_ID	登錄檔中沒有此識別符號的技能。
+	Files	檔案
+	Validated	已驗證
+	Reviewed	已審閱
+	Review queue	待審閱佇列
+	Released	已解除隔離
+	Skill Manager	技能管理員
+	Import File…	匯入檔案…
+	Import Folder…	匯入資料夾…
+	Finding	發現項目
+	Harness	執行框架
+	Uninstall…	解除安裝…
+	Installs	安裝位置
+	Scan	掃描
+	Evaluate gate	評估品質關卡
+	Deactivate	停用
+	Quarantine…	隔離…
+	Activate…	啟用…
+	Release…	解除隔離…
+	Release this skill from quarantine?	要將此技能解除隔離嗎？
+	Delete this skill and its reports? This cannot be undone.	要刪除此技能及其報告嗎？此操作無法復原。
+	Working…	處理中…
+	No skills. Import a skill file or folder.	沒有技能。請匯入技能檔案或資料夾。
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	報告顯示產生報告時的技能狀態；評估關卡會產生新報告。
+	Changes since the previous version:	與上一版本的差異：
+	Allowed tools	允許的工具
+	Reason for quarantine:	隔離原因：
+	The gate did not pass. Give the reason for overriding it:	未通過關卡。請輸入覆寫原因：
+	Activate this skill?	要啟用此技能嗎？
+	User folder	使用者資料夾
+	Project folder	專案資料夾
+	Install for Claude Code into:	為 Claude Code 安裝到：
+	Skill Manager…	技能管理員…
+skills.error	INSTALL_NOT_APPROVED	此技能未通過品質關卡，無法安裝。
+skills.error	INSTALL_TARGET_UNSUPPORTED	此執行框架沒有經過測試的安裝路徑；僅支援 Claude Code 的技能資料夾。
+skills.error	INSTALL_EXISTS	已安裝同名技能；僅在明確要求時覆寫。
+skills.error	INSTALL_PATH_ESCAPE	安裝目標會超出允許的技能資料夾。
+skills.error	INSTALL_HASH_MISMATCH	內容與已檢查的狀態不同，操作已停止。
+skills.error	UNINSTALL_NOT_OURS	此技能並非由 CFA4 安裝，因此不會移除。
+skills.error	SKILL_INSTALL_LEFT_BEHIND	已安裝的副本被保留，因為已遭修改或無法移除。請手動檢查。
+skills.error	SKILL_STILL_INSTALLED	此技能仍在安裝中，無法刪除。請先解除安裝、停用或隔離。
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	試執行：技能 {name} 將安裝到 {target}（{count} 個檔案，{bytes} 位元組）。未寫入任何內容。
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	試執行：{target} 已有技能；僅在明確要求時取代。
+skills.install	Install the skill {name} into {target}?	要將技能 {name} 安裝到 {target} 嗎？
+skills.install	Installed the skill {name} into {target}.	已將技能 {name} 安裝到 {target}。
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	試執行：將從 {target} 移除技能 {name}。未寫入任何內容。
+skills.install	Remove the skill {name} from {target}?	要從 {target} 移除技能 {name} 嗎？
+skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技能 {name}。
+	Coverage	涵蓋範圍
+	Exact name	精確名稱
+	New executables	新增的可執行檔
+	Origin	來源
+	Policy version	政策版本
+	Quality gate	品質關卡

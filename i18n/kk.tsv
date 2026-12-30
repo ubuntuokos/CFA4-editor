@@ -7500,3 +7500,89 @@ export.summary	Low	төмен
 	Picture (lip sync)	Бейне (ерін синхроны)
 	Lip sync is not available yet	Ерін синхрондау әзірге қолжетімсіз
 	AI service: compute capability {version}	ЖИ қызметі: есептеу мүмкіндігі {version}
+	Activate Skill	Skill-ді белсендіру
+	Deactivate Skill	Skill-ді өшіру
+	Delete Skill	Skill-ді жою
+	Evaluate Skill Gate	Skill сапа қақпасын бағалау
+	Import Skill…	Skill импорттау…
+	Install Skill into Harness	Skill-ді harness-ке орнату
+	Uninstall Skill from Harness	Skill-ді harness-тен жою
+	List Skills	Skill тізімі
+	Quarantine Skill	Skill-ді карантинге қою
+	Release Skill from Quarantine	Skill-ді карантиннен шығару
+	Scan Skill for Security Issues	Skill қауіпсіздігін сканерлеу
+	Skill Report	Skill есебі
+	Skill State	Дағды күйі
+	Validate Skill	Skill тексеру
+	Quarantined	Карантинде
+skills.error	AUDIT_UNAVAILABLE	Аудит журналына жазу мүмкін емес, сондықтан әрекетті орындау мүмкін емес.
+skills.error	SCANNER_MISSING	Қауіпсіздік сканері орнатылмаған; сканерлеу орындалмады.
+skills.error	SKILLQA_BAD_ARGUMENTS	Жарамсыз параметрлер.
+skills.error	SKILLQA_INTERNAL	Скилді тексерудегі ішкі қате.
+skills.error	SKILLQA_OUTPUT_INVALID	Скилді тексеру нәтижесі жарамсыз және қабылданбайды.
+skills.error	SKILLQA_POLICY_INVALID	Сапа қақпасының ереже файлы жарамсыз.
+skills.error	SKILLQA_REVIEW_INVALID	Қарау сертификаты жарамсыз.
+skills.error	SKILLQA_TIMEOUT	Скилді тексеру уақыт шегінен асты.
+skills.error	SKILL_AMBIGUOUS_ID	Идентификатор бірнеше скилге сәйкес келеді; көбірек көрсетіңіз.
+skills.error	SKILL_BAD_TRANSITION	Бұл әрекетке ағымдағы күйден рұқсат етілмейді.
+skills.error	SKILL_BLOCKED	Сапа қақпасы скилді бұғаттады; оны белсендіруге болмайды.
+skills.error	SKILL_CONFIRM_REQUIRED	Әрекетке нақты растау қажет.
+skills.error	SKILL_INVALID_ARCHIVE	Скил пакеті жарамсыз немесе оқылмайды.
+skills.error	SKILL_IO_ERROR	Скилді басқару кезінде файл операциясы сәтсіз аяқталды.
+skills.error	SKILL_LIMIT_EXCEEDED	Скил рұқсат етілген өлшемнен немесе файл санынан асады.
+skills.error	SKILL_NOT_FOUND	Скил табылмады.
+skills.error	SKILL_PATH_ESCAPE	Скил өз каталогынан шығып кетер еді (тыйым салынған жол немесе символдық сілтеме).
+skills.error	SKILL_UNKNOWN_ID	Тізілімде мұндай идентификаторы бар скил жоқ.
+	Files	Файлдар
+	Validated	Тексерілді
+	Reviewed	Қарап шығылды
+	Review queue	Қарау кезегі
+	Released	Босатылды
+	Skill Manager	Скилл менеджері
+	Import File…	Файлды импорттау…
+	Import Folder…	Қалтаны импорттау…
+	Finding	Табылған мәселе
+	Harness	Harness
+	Uninstall…	Жою (орнатуды)…
+	Installs	Орнатулар
+	Scan	Сканерлеу
+	Evaluate gate	Сапа шлюзін бағалау
+	Deactivate	Өшіру
+	Quarantine…	Карантинге қою…
+	Activate…	Белсендіру…
+	Release…	Босату…
+	Release this skill from quarantine?	Бұл скиллді карантиннен босату керек пе?
+	Delete this skill and its reports? This cannot be undone.	Бұл скилл мен оның есептерін жою керек пе? Бұл әрекетті қайтару мүмкін емес.
+	Working…	Орындалуда…
+	No skills. Import a skill file or folder.	Скиллдер жоқ. Скилл файлын немесе қалтасын импорттаңыз.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Есеп скиллдің есеп жасалған кездегі күйін көрсетеді; шлюзді бағалау жаңасын жасайды.
+	Changes since the previous version:	Алдыңғы нұсқадан өзгерістер:
+	Allowed tools	Рұқсат етілген құралдар
+	Reason for quarantine:	Карантин себебі:
+	The gate did not pass. Give the reason for overriding it:	Шлюзден өтпеді. Елемеу себебін жазыңыз:
+	Activate this skill?	Бұл скиллді белсендіру керек пе?
+	User folder	Пайдаланушы қалтасы
+	Project folder	Жоба қалтасы
+	Install for Claude Code into:	Claude Code үшін мында орнату:
+	Skill Manager…	Скилл менеджері…
+skills.error	INSTALL_NOT_APPROVED	Скилл сапа шлюзінен өтпеді, сондықтан орнатылмайды.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Бұл harness үшін тексерілген орнату жолы жоқ; тек Claude Code скилл қалтасына қолдау бар.
+skills.error	INSTALL_EXISTS	Осы атаумен скилл орнатылып қойған; тек анық сұралса ғана қайта жазылады.
+skills.error	INSTALL_PATH_ESCAPE	Орнату орны рұқсат етілген скилл қалтасынан шығып кетер еді.
+skills.error	INSTALL_HASH_MISMATCH	Мазмұны тексерілген күйден өзгеше, әрекет тоқтатылды.
+skills.error	UNINSTALL_NOT_OURS	Бұл скиллді CFA4 орнатпаған, сондықтан жойылмайды.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Орнатылған көшірме қалды, себебі ол өзгертілген немесе жойылмайды. Қолмен тексеріңіз.
+skills.error	SKILL_STILL_INSTALLED	Скилл әлі орнатулы, оны жою мүмкін емес. Алдымен орнатуды жойыңыз, өшіріңіз немесе карантинге қойыңыз.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Сынақ: {name} скиллі {target} орнына орнатылар еді ({count} файл, {bytes} байт). Ештеңе жазылмады.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Сынақ: {target} орнында скилл бар; тек анық сұралса ғана ауыстырылады.
+skills.install	Install the skill {name} into {target}?	{name} скиллін {target} орнына орнату керек пе?
+skills.install	Installed the skill {name} into {target}.	{name} скиллі {target} орнына орнатылды.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Сынақ: {name} скиллі {target} орнынан жойылар еді. Ештеңе жазылмады.
+skills.install	Remove the skill {name} from {target}?	{name} скиллін {target} орнынан жою керек пе?
+skills.install	Removed the skill {name} from {target}.	{name} скиллі {target} орнынан жойылды.
+	Coverage	Қамту
+	Exact name	Дәл атауы
+	New executables	Жаңа орындалатын файлдар
+	Origin	Шығу тегі
+	Policy version	Саясат нұсқасы
+	Quality gate	Сапа шлюзі

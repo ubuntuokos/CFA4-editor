@@ -7508,3 +7508,89 @@
 	Picture (lip sync)	Imagem (sincronia labial)
 	Lip sync is not available yet	A sincronia labial ainda não está disponível
 	AI service: compute capability {version}	Serviço de IA: capacidade de computação {version}
+	Activate Skill	Ativar skill
+	Deactivate Skill	Desativar skill
+	Delete Skill	Excluir skill
+	Evaluate Skill Gate	Avaliar o portão de qualidade da skill
+	Import Skill…	Importar skill…
+	Install Skill into Harness	Instalar skill no harness
+	Uninstall Skill from Harness	Desinstalar skill do harness
+	List Skills	Listar skills
+	Quarantine Skill	Colocar skill em quarentena
+	Release Skill from Quarantine	Tirar skill da quarentena
+	Scan Skill for Security Issues	Verificar problemas de segurança da skill
+	Skill Report	Relatório da skill
+	Skill State	Estado da skill
+	Validate Skill	Validar skill
+	Quarantined	Em quarentena
+skills.error	AUDIT_UNAVAILABLE	O registro de auditoria não pode ser gravado, portanto a ação não pode ser executada.
+skills.error	SCANNER_MISSING	O scanner de segurança não está instalado; a verificação não foi executada.
+skills.error	SKILLQA_BAD_ARGUMENTS	Parâmetros inválidos.
+skills.error	SKILLQA_INTERNAL	Erro interno na verificação do skill.
+skills.error	SKILLQA_OUTPUT_INVALID	A saída da verificação do skill é inválida e não é aceita.
+skills.error	SKILLQA_POLICY_INVALID	O arquivo de regras do portão de qualidade é inválido.
+skills.error	SKILLQA_REVIEW_INVALID	O certificado de revisão é inválido.
+skills.error	SKILLQA_TIMEOUT	A verificação do skill excedeu o tempo limite.
+skills.error	SKILL_AMBIGUOUS_ID	O identificador corresponde a vários skills; informe mais dele.
+skills.error	SKILL_BAD_TRANSITION	Esta ação não é permitida a partir do estado atual.
+skills.error	SKILL_BLOCKED	O portão de qualidade bloqueou o skill; ele não pode ser ativado.
+skills.error	SKILL_CONFIRM_REQUIRED	A ação exige confirmação explícita.
+skills.error	SKILL_INVALID_ARCHIVE	O pacote do skill é inválido ou ilegível.
+skills.error	SKILL_IO_ERROR	Falha em uma operação de arquivo ao gerenciar o skill.
+skills.error	SKILL_LIMIT_EXCEEDED	O skill excede o limite permitido de tamanho ou de número de arquivos.
+skills.error	SKILL_NOT_FOUND	Skill não encontrado.
+skills.error	SKILL_PATH_ESCAPE	O skill sairia do próprio diretório (caminho proibido ou link simbólico).
+skills.error	SKILL_UNKNOWN_ID	Não há skill com esse identificador no registro.
+	Files	Arquivos
+	Validated	Validada
+	Reviewed	Revisada
+	Review queue	Fila de revisão
+	Released	Liberada
+	Skill Manager	Gerenciador de skills
+	Import File…	Importar arquivo…
+	Import Folder…	Importar pasta…
+	Finding	Achado
+	Harness	Harness
+	Uninstall…	Desinstalar…
+	Installs	Instalações
+	Scan	Analisar
+	Evaluate gate	Avaliar o controle de qualidade
+	Deactivate	Desativar
+	Quarantine…	Colocar em quarentena…
+	Activate…	Ativar…
+	Release…	Liberar…
+	Release this skill from quarantine?	Liberar esta skill da quarentena?
+	Delete this skill and its reports? This cannot be undone.	Excluir esta skill e seus relatórios? Isso não pode ser desfeito.
+	Working…	Processando…
+	No skills. Import a skill file or folder.	Nenhuma skill. Importe um arquivo ou uma pasta de skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	O relatório mostra a skill como estava quando foi criado; avaliar o controle de qualidade gera um novo.
+	Changes since the previous version:	Mudanças em relação à versão anterior:
+	Allowed tools	Ferramentas permitidas
+	Reason for quarantine:	Motivo da quarentena:
+	The gate did not pass. Give the reason for overriding it:	O controle de qualidade não passou. Informe o motivo para ignorá-lo:
+	Activate this skill?	Ativar esta skill?
+	User folder	Pasta do usuário
+	Project folder	Pasta do projeto
+	Install for Claude Code into:	Instalar para o Claude Code em:
+	Skill Manager…	Gerenciador de skills…
+skills.error	INSTALL_NOT_APPROVED	A skill não passou no controle de qualidade e não pode ser instalada.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Este harness não tem um caminho de instalação testado; só há suporte à pasta de skills do Claude Code.
+skills.error	INSTALL_EXISTS	Já existe uma skill instalada com esse nome; ela só é substituída a pedido expresso.
+skills.error	INSTALL_PATH_ESCAPE	O destino sairia da pasta de skills permitida.
+skills.error	INSTALL_HASH_MISMATCH	O conteúdo difere do estado verificado, a operação foi interrompida.
+skills.error	UNINSTALL_NOT_OURS	O CFA4 não instalou esta skill, por isso ela não é removida.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Uma cópia instalada permaneceu porque foi alterada ou não pode ser removida. Verifique manualmente.
+skills.error	SKILL_STILL_INSTALLED	A skill ainda está instalada e não pode ser excluída. Antes, desinstale, desative ou coloque em quarentena.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Simulação: a skill {name} seria instalada em {target} ({count} arquivos, {bytes} bytes). Nada foi gravado.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Simulação: já existe uma skill em {target}; ela só é substituída a pedido expresso.
+skills.install	Install the skill {name} into {target}?	Instalar a skill {name} em {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} instalada em {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Simulação: a skill {name} seria removida de {target}. Nada foi gravado.
+skills.install	Remove the skill {name} from {target}?	Remover a skill {name} de {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} removida de {target}.
+	Coverage	Cobertura
+	Exact name	Nome exato
+	New executables	Novos executáveis
+	Origin	Origem
+	Policy version	Versão das regras
+	Quality gate	Controle de qualidade

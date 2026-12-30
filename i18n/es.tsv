@@ -7525,3 +7525,89 @@
 	Picture (lip sync)	Imagen (sincronía labial)
 	Lip sync is not available yet	La sincronía labial aún no está disponible
 	AI service: compute capability {version}	Servicio de IA: capacidad de cómputo {version}
+	Activate Skill	Activar skill
+	Deactivate Skill	Desactivar skill
+	Delete Skill	Eliminar skill
+	Evaluate Skill Gate	Evaluar la puerta de calidad del skill
+	Import Skill…	Importar skill…
+	Install Skill into Harness	Instalar skill en el harness
+	Uninstall Skill from Harness	Desinstalar skill del harness
+	List Skills	Listar skills
+	Quarantine Skill	Poner el skill en cuarentena
+	Release Skill from Quarantine	Sacar el skill de la cuarentena
+	Scan Skill for Security Issues	Analizar la seguridad del skill
+	Skill Report	Informe del skill
+	Skill State	Estado de la skill
+	Validate Skill	Validar skill
+skills.error	SKILL_NOT_FOUND	No se encuentra el skill.
+skills.error	SKILL_INVALID_ARCHIVE	El paquete del skill no es válido o no se puede leer.
+skills.error	SKILL_LIMIT_EXCEEDED	El skill supera el límite de tamaño o de número de archivos.
+skills.error	SKILL_PATH_ESCAPE	El skill saldría de su carpeta (ruta o enlace simbólico no permitidos).
+skills.error	SKILL_IO_ERROR	Falló una operación de archivo al tratar el skill.
+skills.error	SKILL_UNKNOWN_ID	No hay ningún skill con ese identificador en el registro.
+skills.error	SKILL_AMBIGUOUS_ID	El identificador coincide con varios skills; indique más caracteres.
+skills.error	SCANNER_MISSING	El analizador de seguridad no está instalado; el análisis no se ha ejecutado.
+skills.error	SKILLQA_INTERNAL	Error interno en la revisión del skill.
+skills.error	SKILLQA_BAD_ARGUMENTS	Parámetros no válidos.
+skills.error	SKILLQA_TIMEOUT	La revisión del skill superó el tiempo límite.
+skills.error	SKILLQA_OUTPUT_INVALID	La salida de la revisión del skill no es válida y no se acepta.
+skills.error	SKILLQA_POLICY_INVALID	El archivo de reglas de la puerta de calidad no es válido.
+skills.error	SKILLQA_REVIEW_INVALID	El certificado de revisión no es válido.
+skills.error	SKILL_BAD_TRANSITION	Esta operación no está permitida desde el estado actual.
+skills.error	SKILL_BLOCKED	La puerta de calidad ha bloqueado el skill; no se puede activar.
+skills.error	SKILL_CONFIRM_REQUIRED	La operación requiere una confirmación explícita.
+skills.error	AUDIT_UNAVAILABLE	No se puede escribir el registro de auditoría; la operación no se ejecuta.
+skills.error	INSTALL_NOT_APPROVED	El skill no ha superado la puerta de calidad (está en cuarentena o se activó con anulación), por lo que no se puede instalar.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Este harness no tiene una ruta de instalación probada; solo se admite la carpeta de skills de Claude Code.
+skills.error	INSTALL_EXISTS	Ya hay instalado un skill con ese nombre; solo se sobrescribe si se pide expresamente.
+skills.error	INSTALL_PATH_ESCAPE	El destino de instalación saldría de la carpeta de skills permitida (ruta no válida o enlace simbólico).
+skills.error	INSTALL_HASH_MISMATCH	El contenido del skill difiere del estado verificado, por lo que la operación se detuvo.
+skills.error	UNINSTALL_NOT_OURS	CFA4 no instaló este skill (o ya no está instalado), por lo que no se elimina.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Quedó una copia instalada porque cambió después de la instalación o no se puede eliminar. Revísala a mano.
+skills.error	SKILL_STILL_INSTALLED	El skill todavía tiene una copia instalada y no se puede borrar. Desinstálalo, desactívalo o ponlo en cuarentena primero.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Simulación: instalaría el skill {name} en {target} ({count} archivos, {bytes} bytes). No se escribió nada.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Simulación: ya hay un skill en {target}; solo se sobrescribe si se pide expresamente.
+skills.install	Install the skill {name} into {target}?	¿Instalar el skill {name} en {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} instalado en {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Simulación: eliminaría el skill {name} de {target}. No se escribió nada.
+skills.install	Remove the skill {name} from {target}?	¿Eliminar el skill {name} de {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de {target}.
+	Quarantined	En cuarentena
+	Files	Archivos
+	Validated	Validado
+	Reviewed	Revisado
+	Review queue	Cola de revisión
+	Released	Liberado
+	Skill Manager	Gestor de skills
+	Import File…	Importar archivo…
+	Import Folder…	Importar carpeta…
+	Finding	Hallazgo
+	Harness	Harness
+	Uninstall…	Desinstalar…
+	Installs	Instalaciones
+	Scan	Analizar
+	Evaluate gate	Evaluar la puerta de calidad
+	Deactivate	Desactivar
+	Quarantine…	Poner en cuarentena…
+	Activate…	Activar…
+	Release…	Liberar…
+	Release this skill from quarantine?	¿Liberar este skill de la cuarentena?
+	Delete this skill and its reports? This cannot be undone.	¿Eliminar este skill y sus informes? Esta acción no se puede deshacer.
+	Working…	Trabajando…
+	No skills. Import a skill file or folder.	No hay skills. Importe un archivo o una carpeta de skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	El informe muestra el skill tal como era al crearse el informe; al evaluar la puerta de calidad se crea uno nuevo.
+	Changes since the previous version:	Cambios respecto a la versión anterior:
+	Allowed tools	Herramientas permitidas
+	Reason for quarantine:	Motivo de la cuarentena:
+	The gate did not pass. Give the reason for overriding it:	La puerta de calidad no se ha superado. Indique el motivo para anularla:
+	Activate this skill?	¿Activar este skill?
+	User folder	Carpeta del usuario
+	Project folder	Carpeta del proyecto
+	Install for Claude Code into:	Instalar para Claude Code en:
+	Skill Manager…	Gestor de skills…
+	Coverage	Cobertura
+	Exact name	Nombre exacto
+	New executables	Nuevos ejecutables
+	Origin	Origen
+	Policy version	Versión de las reglas
+	Quality gate	Puerta de calidad

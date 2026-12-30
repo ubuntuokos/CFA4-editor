@@ -2098,6 +2098,7 @@ dependencies = [
  "cfa4-sandbox",
  "cfa4-scopes",
  "cfa4-sfx",
+ "cfa4-skills",
  "cfa4-smart-edit",
  "cfa4-spatial",
  "cfa4-spatial-model",
@@ -3374,6 +3375,17 @@ name = "cfa4-shorten"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-skills"
+version = "0.10.0"
+dependencies = [
+ "rustix",
+ "serde_json",
+ "sha2",
+ "tempfile",
  "thiserror 2.0.21",
 ]
 
