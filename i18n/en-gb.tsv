@@ -274,3 +274,4 @@
 # CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
 	video;editor;film;timeline;color;grading;nle;	video;editor;film;timeline;colour;grading;nle;
 	video;video editor;timeline;color grading;nle;	video;video editor;timeline;colour grading;nle;
+	This camera has no permanent identifier; its device number can change.	This camera has no permanent identifier; its device number can change.
