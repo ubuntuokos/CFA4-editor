@@ -3,45 +3,81 @@
 
 //! A CLAP instrument for the host's tests: a sine per held note. Keys 0–3 misbehave on purpose:
 //! 0 aborts, 1 never returns, 2 floods stdout, 3 is audible only if it can open a network socket.
+//! Its state (a preset) is one byte: semitones added to every key.
 
 #![allow(unsafe_code)] // the exported CLAP entry point
 
-use std::io::Write;
+use std::io::{Read, Write};
+use std::sync::atomic::{AtomicU8, Ordering};
 
+use clack_extensions::state::{PluginState, PluginStateImpl};
 use clack_plugin::events::spaces::CoreEventSpace;
 use clack_plugin::prelude::*;
+use clack_plugin::stream::{InputStream, OutputStream};
 
 struct TestSynth;
 
 impl Plugin for TestSynth {
     type AudioProcessor<'a> = Voices;
-    type Shared<'a> = ();
-    type MainThread<'a> = ();
+    type Shared<'a> = Transpose;
+    type MainThread<'a> = Main<'a>;
+
+    fn declare_extensions(builder: &mut PluginExtensions<Self>, _shared: Option<&Transpose>) {
+        builder.register::<PluginState>();
+    }
+}
+
+#[derive(Default)]
+struct Transpose(AtomicU8);
+
+impl PluginShared<'_> for Transpose {}
+
+struct Main<'a>(&'a Transpose);
+
+impl<'a> PluginMainThread<'a, Transpose> for Main<'a> {}
+
+impl PluginStateImpl for Main<'_> {
+    fn save(&self, output: &mut OutputStream) -> Result<(), PluginError> {
+        Ok(output.write_all(&[self.0.0.load(Ordering::Relaxed)])?)
+    }
+
+    fn load(&self, input: &mut InputStream) -> Result<(), PluginError> {
+        let mut byte = [0];
+        input.read_exact(&mut byte)?;
+        self.0.0.store(byte[0].min(24), Ordering::Relaxed);
+        Ok(())
+    }
 }
 
 impl DefaultPluginFactory for TestSynth {
     fn get_descriptor() -> PluginDescriptor {
-        PluginDescriptor::new("org.cfa4.test-synth", "CFA4 test synth")
+        PluginDescriptor::new("org.cfa4.test-synth", "CFA4 test synth").with_features([clack_plugin::plugin::features::INSTRUMENT])
     }
 
     fn new_shared(_host: HostSharedHandle<'_>) -> Result<Self::Shared<'_>, PluginError> {
-        Ok(())
+        Ok(Transpose::default())
     }
 
-    fn new_main_thread<'a>(_host: HostMainThreadHandle<'a>, _shared: &'a ()) -> Result<(), PluginError> {
-        Ok(())
+    fn new_main_thread<'a>(_host: HostMainThreadHandle<'a>, shared: &'a Transpose) -> Result<Main<'a>, PluginError> {
+        Ok(Main(shared))
     }
 }
 
 struct Voices {
     rate: f64,
+    transpose: u8,
     /// `(key, phase)` of the held notes.
     held: Vec<(u16, f64)>,
 }
 
-impl<'a> clack_plugin::plugin::PluginAudioProcessor<'a, (), ()> for Voices {
-    fn activate(_host: HostAudioProcessorHandle<'a>, _main_thread: &(), _shared: &'a (), config: PluginAudioConfiguration) -> Result<Self, PluginError> {
-        Ok(Self { rate: config.sample_rate, held: Vec::new() })
+impl<'a> clack_plugin::plugin::PluginAudioProcessor<'a, Transpose, Main<'a>> for Voices {
+    fn activate(
+        _host: HostAudioProcessorHandle<'a>,
+        _main_thread: &Main<'a>,
+        shared: &'a Transpose,
+        config: PluginAudioConfiguration,
+    ) -> Result<Self, PluginError> {
+        Ok(Self { rate: config.sample_rate, transpose: shared.0.load(Ordering::Relaxed), held: Vec::new() })
     }
 
     fn process(&mut self, _process: Process, mut audio: Audio, events: Events) -> Result<ProcessStatus, PluginError> {
@@ -74,7 +110,7 @@ impl<'a> clack_plugin::plugin::PluginAudioProcessor<'a, (), ()> for Voices {
                     continue;
                 }
                 *sample += 0.25 * (std::f64::consts::TAU * *phase).sin() as f32;
-                *phase = (*phase + 440.0 * ((f64::from(*key) - 69.0) / 12.0).exp2() / self.rate).fract();
+                *phase = (*phase + 440.0 * ((f64::from(*key) + f64::from(self.transpose) - 69.0) / 12.0).exp2() / self.rate).fract();
             }
         }
         if let Some(mut port) = audio.output_port(0)
