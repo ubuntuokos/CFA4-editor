@@ -58,7 +58,7 @@ def test_migration_up_down_up_and_seed_data(info: str) -> None:
         with eng.connect() as conn:
             assert conn.execute(text("SELECT to_regclass('backlot.production')")).scalar_one() is None
         migrate.upgrade(eng)
-        assert (_count(eng, "production_type"), _count(eng, "status")) == (5, 30)
+        assert (_count(eng, "production_type"), _count(eng, "status")) == (5, 34)
     finally:
         eng.dispose()
 
