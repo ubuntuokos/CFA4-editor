@@ -7430,3 +7430,13 @@ export.summary	Low	niska
 	Check Reconstruction Dataset	Provjeri skup podataka za rekonstrukciju
 	Import Reconstruction	Uvezi rekonstrukciju
 	List Reconstructions	Popis rekonstrukcija
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Uređivač videa
+	Linux video editor under development	Uređivač videa za Linux u razvoju
+	video;editor;film;timeline;color;grading;nle;	video;uređivač;film;vremenska crta;boja;korekcija;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kratko;okomito;reels;shorts;tiktok;isječak;video;
+	video;video editor;timeline;color grading;nle;	video;uređivač videa;vremenska crta;korekcija boje;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 je izvorni uređivač videa u razvoju za Ubuntu 26.04 na sustavima AMD64. Nudi sučelje za montažu s vremenskom crtom, lokalni uvoz i izvoz medija te alate za rad sa slikom i zvukom. Aplikacija se razvija odvojeno od svojeg izvornog projekta, a ova razvojna verzija još nije odobrena za opće izdanje.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Promjena postavki sustava za CFA4 (pristup GPU-u, upravljački programi VA-API, udev pravilo upravljačkih ploča, neobavezni šifrirani trezor tajni, PostgreSQL poslužitelj reda zadataka i funkcije umjetne inteligencije)
+	CFA4 needs your password to apply the change you approved	CFA4 treba vašu zaporku kako bi primijenio promjenu koju ste odobrili
+	CFA4 Quick Clip	CFA4 Brzi isječak

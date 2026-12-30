@@ -147,8 +147,13 @@ class InstallTests(unittest.TestCase):
     def test_quick_clip_entry_starts_the_installed_qt_gui_in_quick_mode(self):
         """Quick Clip F1 (CREATIVE-001 0.4 §2, A3): its menu entry is the same Qt GUI with
         --quick-clip, visible in the menus, offered for video files."""
-        shutil.copyfile(
-            HERE / f"{APP_ID}.quickclip.desktop", self.share / "applications" / f"{APP_ID}.quickclip.desktop"
+        # the bundle carries the entry as the packaging stages it: translated from the i18n catalogs
+        subprocess.run(
+            [
+                "python3", "-I", str(HERE / "l10n_entries.py"), "desktop", "--strict", "--i18n", str(HERE.parent.parent / "i18n"),
+                str(HERE / f"{APP_ID}.quickclip.desktop"), str(self.share / "applications" / f"{APP_ID}.quickclip.desktop"),
+            ],
+            check=True,
         )
         prefix = self.root / "quick clip"
         result = self.install("--prefix", prefix)
@@ -428,7 +433,8 @@ class InstallTests(unittest.TestCase):
         policy_text = policy.read_text(encoding="utf-8")
         self.assertIn("/usr/libexec/cfa4/cfa4-system-helper", policy_text)
         self.assertIn("secret vault", policy_text)
-        self.assertIn("titoktár", policy_text)
+        # the Hungarian text now lives in i18n/hu.tsv; the generator puts it back (test_credits_desktop_l10n.py)
+        self.assertNotIn("xml:lang", policy_text)
 
         # Locate a built cfa4-system-helper binary if available (CARGO_TARGET_DIR or workspace target)
         candidates = []

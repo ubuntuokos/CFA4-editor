@@ -7431,3 +7431,13 @@ export.summary	Low	დაბალი
 	Check Reconstruction Dataset	რეკონსტრუქციის მონაცემთა ნაკრების შემოწმება
 	Import Reconstruction	რეკონსტრუქციის იმპორტი
 	List Reconstructions	რეკონსტრუქციების სია
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	ვიდეო რედაქტორი
+	Linux video editor under development	Linux-ის ვიდეო რედაქტორი დამუშავების პროცესში
+	video;editor;film;timeline;color;grading;nle;	ვიდეო;რედაქტორი;ფილმი;დროის ღერძი;ფერი;გრედინგი;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	მოკლე;ვერტიკალური;reels;shorts;tiktok;კლიპი;ვიდეო;
+	video;video editor;timeline;color grading;nle;	ვიდეო;ვიდეო რედაქტორი;დროის ღერძი;ფერთა გრედინგი;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 არის Ubuntu 26.04-ისთვის AMD64 სისტემებზე დამუშავების პროცესში მყოფი ნატიური ვიდეო რედაქტორი. ის გთავაზობთ დროის ღერძზე დაფუძნებულ მონტაჟის ინტერფეისს, მედიის ლოკალურ იმპორტსა და ექსპორტს და სურათთან და ხმასთან სამუშაო ინსტრუმენტებს. აპლიკაცია მისი საწყისი პროექტისგან განცალკევებით მუშავდება და ეს სადეველოპმენტო ვერსია ჯერ არ არის დამტკიცებული ზოგადი გამოშვებისთვის.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4-ის სისტემური პარამეტრების შეცვლა (GPU-ზე წვდომა, VA-API დრაივერები, მართვის პულტების udev წესი, არასავალდებულო დაშიფრული საიდუმლოებების საცავი, ამოცანების რიგის PostgreSQL სერვერი და ხელოვნური ინტელექტის ფუნქციები)
+	CFA4 needs your password to apply the change you approved	CFA4-ს სჭირდება თქვენი პაროლი, რომ დამტკიცებული ცვლილება გამოიყენოს
+	CFA4 Quick Clip	CFA4 სწრაფი კლიპი
