@@ -3,12 +3,14 @@
 //! One emitter makes particles at a steady rate. Every particle is a closed-form function of the
 //! emitter's numbers, its seed, its index and the time, so any frame is computed without simulating the
 //! frames before it, and every machine gets the same frame (determinism rule G-8). There is no module
-//! graph and no event system: speed, lifetime, gravity, a size curve and a colour curve, drawn as a
+//! graph and no event system: speed, lifetime, gravity, air resistance, a size curve and a colour curve, drawn as a
 //! point or as a round sprite.
 //!
 //! Particle `i` is born at `i / rate` seconds, lives `life` seconds, leaves the origin at an angle drawn
 //! from `direction ± spread / 2` with a speed of `speed * (1 ± speed_random)` (a seeded hash gives both)
-//! and then falls under `gravity`. Directions: 0° is up, positive turns clockwise (screen y grows down).
+//! and then falls under `gravity` (which also carries the wind), slowed by `drag` (CFA4-VFX-001, E5a):
+//! with `drag = k > 0` the path is the exact solution of `dv/dt = gravity - k v`, so it stays a closed
+//! form. Directions: 0° is up, positive turns clockwise (screen y grows down).
 //!
 //! Every number is checked first ([`Emitter::validate`]): non-finite or out-of-range values are an error,
 //! never a panic, and one frame returns at most [`MAX_PARTICLES`] particles (the newest ones).
@@ -17,7 +19,10 @@ use cfa4_geom::Vec2;
 use cfa4_time::Tick;
 
 use crate::error::MotionError;
-use crate::limits::{MAX_COORD, MAX_LIFE, MAX_PARTICLES, MAX_RATE};
+use crate::limits::{MAX_COORD, MAX_DRAG, MAX_LIFE, MAX_PARTICLES, MAX_RATE};
+
+/// Drag smaller than this (per second) is treated as none.
+const MIN_DRAG: f64 = 1.0e-6;
 
 /// How one particle is drawn.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
@@ -47,6 +52,8 @@ pub struct Emitter {
     pub speed_random: f64,
     /// Acceleration, pixels per second squared (y grows down, so a positive y falls).
     pub gravity: Vec2,
+    /// Air resistance, per second (0 = none).
+    pub drag: f64,
     /// Sprite diameter at birth and at death, pixels.
     pub size_start: f64,
     pub size_end: f64,
@@ -84,6 +91,7 @@ impl Default for Emitter {
             speed: 300.0,
             speed_random: 0.3,
             gravity: Vec2::new(0.0, 200.0),
+            drag: 0.0,
             size_start: 6.0,
             size_end: 6.0,
             color_start: [1.0, 0.85, 0.4, 1.0],
@@ -135,6 +143,7 @@ impl Emitter {
         ok("speed_random", self.speed_random, 0.0, 1.0)?;
         ok("gravity.x", self.gravity.x, -1.0e5, 1.0e5)?;
         ok("gravity.y", self.gravity.y, -1.0e5, 1.0e5)?;
+        ok("drag", self.drag, 0.0, MAX_DRAG)?;
         ok("size_start", self.size_start, 0.0, MAX_COORD)?;
         ok("size_end", self.size_end, 0.0, MAX_COORD)?;
         for (name, c) in [("color_start", self.color_start), ("color_end", self.color_end)] {
@@ -151,6 +160,17 @@ impl Emitter {
             Shape::Point => 0.5,
             Shape::Sprite => (lerp(self.size_start, self.size_end, u) / 2.0).max(0.5),
         }
+    }
+
+    /// `(run, fall)`: the distance covered in `age` seconds per unit of start speed and per unit of
+    /// acceleration. Below [`MIN_DRAG`] the drag terms would only add rounding noise, so the path is
+    /// the ballistic one.
+    fn travel(&self, age: f64) -> (f64, f64) {
+        if self.drag < MIN_DRAG {
+            return (age, 0.5 * age * age);
+        }
+        let run = -(-self.drag * age).exp_m1() / self.drag;
+        (run, (age - run) / self.drag)
     }
 
     /// The particles alive at `now`, oldest first, at most `limit` of them (the newest ones; `limit` is
@@ -177,10 +197,9 @@ impl Emitter {
             let mut rng = Rng(self.seed.wrapping_mul(0x2545_F491_4F6C_DD1D) ^ (i as u64).wrapping_mul(0x9E37_79B9));
             let a = dir + spread * (rng.next() - 0.5);
             let v = self.speed * (1.0 + self.speed_random * rng.signed()).max(0.0);
-            let pos = Vec2::new(
-                self.origin.x + a.sin() * v * age + 0.5 * self.gravity.x * age * age,
-                self.origin.y - a.cos() * v * age + 0.5 * self.gravity.y * age * age,
-            );
+            // how far a unit start speed and a unit acceleration carry a particle in `age` seconds
+            let (run, fall) = self.travel(age);
+            let pos = Vec2::new(self.origin.x + a.sin() * v * run + self.gravity.x * fall, self.origin.y - a.cos() * v * run + self.gravity.y * fall);
             let u = age / self.life;
             let mut color = [0.0f32; 4];
             for (k, c) in color.iter_mut().enumerate() {
@@ -250,6 +269,24 @@ mod tests {
     }
 
     #[test]
+    fn drag_slows_the_flight_and_gives_a_terminal_speed() {
+        let at = |e: Emitter, s: f64| e.particles_at(secs(s), 100).unwrap()[0].pos;
+        let e = Emitter { direction_deg: 90.0, life: 100.0, rate: 0.01, ..base() };
+        // a tiny drag is the ballistic path, bit for bit
+        assert_eq!(at(e, 2.0), at(Emitter { drag: 1.0e-9, ..e }, 2.0));
+        // horizontal flight: x = v (1 - e^-kt) / k
+        let x = at(Emitter { drag: 2.0, ..e }, 1.0).x;
+        assert!((x - (100.0 + 50.0 * (1.0 - (-2.0f64).exp()) / 2.0)).abs() < 1e-9, "{x}");
+        // falling: after a long time the speed settles at gravity / drag
+        let fall = Emitter { speed: 0.0, gravity: Vec2::new(0.0, 100.0), drag: 4.0, ..e };
+        assert!(((at(fall, 11.0).y - at(fall, 10.0).y) - 25.0).abs() < 1e-6);
+        // the smallest drag that counts agrees with the ballistic path
+        let near = at(Emitter { drag: MIN_DRAG, gravity: Vec2::new(0.0, 100.0), ..e }, 1.0);
+        let none = at(Emitter { gravity: Vec2::new(0.0, 100.0), ..e }, 1.0);
+        assert!((near.x - none.x).abs() < 1e-3 && (near.y - none.y).abs() < 1e-3, "{near:?} {none:?}");
+    }
+
+    #[test]
     fn is_a_pure_function_of_time_and_seed() {
         let e = Emitter { spread_deg: 120.0, speed_random: 0.5, seed: 7, ..base() };
         let a = e.particles_at(secs(0.95), 100).unwrap();
@@ -299,6 +336,7 @@ mod tests {
                 |e: &mut Emitter, v| e.speed = v,
                 |e: &mut Emitter, v| e.spread_deg = v,
                 |e: &mut Emitter, v| e.gravity.y = v,
+                |e: &mut Emitter, v| e.drag = v,
                 |e: &mut Emitter, v| e.origin.x = v,
                 |e: &mut Emitter, v| e.size_end = v,
                 |e: &mut Emitter, v| e.speed_random = v,

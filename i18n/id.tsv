@@ -7450,3 +7450,5 @@
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Mengubah pengaturan sistem untuk CFA4 (akses GPU, driver VA-API, aturan udev panel kontrol, brankas rahasia terenkripsi opsional, server PostgreSQL untuk antrean tugas, dan fitur AI)
 	CFA4 needs your password to apply the change you approved	CFA4 memerlukan kata sandi Anda untuk menerapkan perubahan yang Anda setujui
 	CFA4 Quick Clip	CFA4 Klip cepat
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Hambatan udara

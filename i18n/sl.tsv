@@ -7445,3 +7445,5 @@ export.summary	Low	nizka
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Sprememba sistemskih nastavitev za CFA4 (dostop do GPE, gonilniki VA-API, pravilo udev za nadzorne površine, izbirna šifrirana shramba skrivnosti, strežnik PostgreSQL čakalne vrste opravil in funkcije umetne inteligence)
 	CFA4 needs your password to apply the change you approved	CFA4 potrebuje vaše geslo, da uporabi spremembo, ki ste jo odobrili
 	CFA4 Quick Clip	CFA4 Hitri posnetek
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Zračni upor
