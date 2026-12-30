@@ -138,6 +138,17 @@ def upgrade() -> None:
             CHECK (kind <> 'extra_work' OR minutes_override IS NOT NULL)
         )"""
     )
+    # Search (step 7, G2-07 section 3): the generated vector and the trigram indexes of the team (the code A, the name B).
+    op.execute(
+        "ALTER TABLE backlot.team ADD COLUMN search_vector tsvector GENERATED ALWAYS AS ("
+        "setweight(to_tsvector('backlot.backlot_fold'::regconfig, coalesce(code, '')), 'A') || "
+        "setweight(to_tsvector('backlot.backlot_hu'::regconfig, coalesce(name, '')), 'B') || "
+        "setweight(to_tsvector('backlot.backlot_en'::regconfig, coalesce(name, '')), 'B') || "
+        "setweight(to_tsvector('backlot.backlot_fold'::regconfig, coalesce(name, '')), 'B')) STORED"
+    )
+    op.execute("CREATE INDEX team_search_idx ON backlot.team USING gin (search_vector)")
+    op.execute("CREATE INDEX team_code_trgm_idx ON backlot.team USING gin (backlot.f_norm(code) gin_trgm_ops)")
+    op.execute("CREATE INDEX team_name_trgm_idx ON backlot.team USING gin (backlot.f_norm(name) gin_trgm_ops)")
     op.execute("CREATE INDEX calendar_exception_calendar_idx ON backlot.calendar_exception (calendar_id, date_from, date_to)")
     op.execute("CREATE INDEX calendar_exception_resource_idx ON backlot.calendar_exception (resource_id, date_from, date_to)")
 

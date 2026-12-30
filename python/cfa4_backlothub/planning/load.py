@@ -156,17 +156,21 @@ def _capacity(conn: Connection, resources: list[uuid.UUID], first: date, last: d
 
 
 def _compute(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> dict[str, Any]:
-    actor = actor or os_actor()
     try:
         with engine.connect() as conn:
-            scope = _Scope(conn, actor, p)
-            shares, unresourced, no_estimate = _shares(conn, scope)
-            last_due = max([s.due for s in shares if s.due is not None] + [scope.end])
-            last = min(max(scope.end, last_due), scope.as_of + timedelta(days=calc.HORIZON_DAYS))
-            first = min(scope.as_of, scope.start)
-            capacity = _capacity(conn, list(scope.resources), first, last)
+            return compute_in(conn, actor or os_actor(), p)
     except DBAPIError as exc:
         raise _guard_db(exc) from exc
+
+
+def compute_in(conn: Connection, actor: Actor, p: Mapping[str, Any]) -> dict[str, Any]:
+    """The whole computation on one connection (the dashboard tiles use it with the connection they already have)."""
+    scope = _Scope(conn, actor, p)
+    shares, unresourced, no_estimate = _shares(conn, scope)
+    last_due = max([s.due for s in shares if s.due is not None] + [scope.end])
+    last = min(max(scope.end, last_due), scope.as_of + timedelta(days=calc.HORIZON_DAYS))
+    first = min(scope.as_of, scope.start)
+    capacity = _capacity(conn, list(scope.resources), first, last)
     window_days = calc.day_range(scope.start, scope.end)
     load: dict[str, dict[date, int]] = {rid: defaultdict(int) for rid in capacity}
     detail: dict[str, list[dict[str, Any]]] = {rid: [] for rid in capacity}
@@ -233,7 +237,19 @@ def conflicts(engine: Engine, params: Mapping[str, Any], actor: Actor | None = N
                 out.append({"kind": kind, "resource_id": rid, "task_id": tk["task_id"], "minutes": tk["minutes"]})
     if c["no_estimate"]:
         out.append({"kind": "no_estimate", "tasks": c["no_estimate"]})
-    return {"as_of": scope.as_of.isoformat(), "conflicts": out}
+    return {"as_of": scope.as_of.isoformat(), "conflicts": out, "overloaded_resources": len({c["resource_id"] for c in out if c["kind"] == "overload"})}
+
+
+def overloaded_in(conn: Connection, actor: Actor, p: Mapping[str, Any]) -> list[calc.Overload]:
+    """The overload ranges of the scope (``compute_in`` + ``calc.overloads``): the numbers of the capacity tiles."""
+    c = compute_in(conn, actor, p)
+    scope: _Scope = c["scope"]
+    out: list[calc.Overload] = []
+    for rid in sorted(c["capacity"]):
+        cap = c["capacity"][rid]
+        window = {d: cap.get(d, 0) for d in c["days"]}
+        out.extend(calc.overloads(rid, {d: m for d, m in c["load"][rid].items() if d in window}, window, scope.threshold))
+    return out
 
 
 def _has_leave(engine: Engine, resource_id: str, scope: _Scope) -> bool:
