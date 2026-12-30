@@ -82,3 +82,17 @@ fn locked_track_refuses_roll_slip_slide_speed() {
         assert_eq!(*s.project, *snap, "{} must leave the sequence unchanged", cmd["id"]);
     }
 }
+
+/// upstream #1903 follow-up: a rename that is blank, names a non-id, or changes nothing leaves no undo step.
+#[test]
+fn rename_refuses_blank_and_non_ids_and_skips_unchanged_names() {
+    let mut s = Session::default();
+    s.execute("file.newProject", json!({"name": "Rename"})).unwrap();
+    s.execute("file.newOfflineFile", json!({"name": "Media", "seconds": 4, "fps": 25, "video": true, "audio": true, "width": 16, "height": 16})).unwrap();
+    let item = s.project.items.values().find(|i| i.as_media().is_some()).map(|i| i.id.0).unwrap();
+    let undo = s.history.undo.len();
+    assert!(s.execute("clip.rename", json!({"item": item, "name": "  "})).is_err());
+    assert!(s.execute("clip.rename", json!({"clips": ["x"], "name": "New"})).is_err());
+    s.execute("clip.rename", json!({"item": item, "name": "Media"})).unwrap();
+    assert_eq!(s.history.undo.len(), undo);
+}
