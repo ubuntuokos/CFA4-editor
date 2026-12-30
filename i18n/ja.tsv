@@ -7478,3 +7478,10 @@
 	There are no character voice profiles	登場人物の声のプロファイルがありません
 	Audio and picture offset needs a person to review it	音声と映像のずれは人が確認する必要があります
 	Explanation	説明
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	ソースレイヤー
+	Take Red From	赤の取得元
+	Take Green From	緑の取得元
+	Take Blue From	青の取得元
+	Take Alpha From	アルファの取得元
+	Lightness	明度

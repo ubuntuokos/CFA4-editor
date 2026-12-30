@@ -7479,3 +7479,10 @@
 	There are no character voice profiles	Não há perfis de voz de personagens
 	Audio and picture offset needs a person to review it	A defasagem entre áudio e imagem precisa de revisão humana
 	Explanation	Explicação
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Camada de origem
+	Take Red From	Vermelho de
+	Take Green From	Verde de
+	Take Blue From	Azul de
+	Take Alpha From	Alfa de
+	Lightness	Luminosidade (HSL)

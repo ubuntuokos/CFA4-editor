@@ -362,3 +362,52 @@ pub fn noise(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
     });
 }
+
+/// Channel Shift (CFA4-VFX-001, E9): every output channel is taken from a chosen channel (or
+/// derived value) of this layer or of another video track, on the display-encoded straight values.
+/// Another track is sampled where this layer lands in the frame; if it cannot be read, the picture
+/// is left as it is.
+pub(super) fn channel_shift(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let layer = chv(e, "layer") as usize;
+    let other = if layer > 0 {
+        let Some(env) = cx.env else { return };
+        let Some(track) = env.track(layer - 1) else { return };
+        Some((track, env.layer_to_output()))
+    } else {
+        None
+    };
+    let from = [chv(e, "red_from"), chv(e, "green_from"), chv(e, "blue_from"), chv(e, "alpha_from")];
+    let w = img.w;
+    if w == 0 {
+        return;
+    }
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for (x, p) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+            let s = match &other {
+                Some((t, m)) => {
+                    let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+                    t.sample_bilinear(o.x as f32, o.y as f32)
+                }
+                None => *p,
+            };
+            let a = s[3];
+            let c = if a > 1e-6 { enc([s[0] / a, s[1] / a, s[2] / a]) } else { [0.0; 3] };
+            let hsl = rgb_to_hsl(c[0], c[1], c[2]);
+            let [r, g, b, alpha] = from.map(|source| match source {
+                0 => c[0],
+                1 => c[1],
+                2 => c[2],
+                3 => a,
+                4 => luma(c),
+                5 => hsl[0] / 360.0,
+                6 => hsl[1],
+                7 => hsl[2],
+                8 => 1.0,
+                _ => 0.0,
+            });
+            let alpha = alpha.clamp(0.0, 1.0);
+            let lin = dec([r, g, b]);
+            *p = [lin[0] * alpha, lin[1] * alpha, lin[2] * alpha, alpha];
+        }
+    });
+}

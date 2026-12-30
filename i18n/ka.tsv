@@ -7472,3 +7472,10 @@ export.summary	Low	დაბალი
 	There are no character voice profiles	პერსონაჟების ხმის პროფილები არ არის
 	Audio and picture offset needs a person to review it	ხმისა და გამოსახულების აცდენა ადამიანმა უნდა შეამოწმოს
 	Explanation	განმარტება
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	წყაროს ფენა
+	Take Red From	წითელი წყაროდან
+	Take Green From	მწვანე წყაროდან
+	Take Blue From	ლურჯი წყაროდან
+	Take Alpha From	ალფა წყაროდან
+	Lightness	სინათლე

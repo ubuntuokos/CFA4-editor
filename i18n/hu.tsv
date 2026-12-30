@@ -7775,3 +7775,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	History…	Előzmények…
 	Earlier states	Korábbi állapotok
 	current	jelenlegi
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Forrásréteg
+	Take Red From	Vörös forrása
+	Take Green From	Zöld forrása
+	Take Blue From	Kék forrása
+	Take Alpha From	Alfa forrása
+	Lightness	Világosság (HSL)

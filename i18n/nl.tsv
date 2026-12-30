@@ -7469,3 +7469,10 @@ export.summary	Low	laag
 	There are no character voice profiles	Er zijn geen stemprofielen voor personages
 	Audio and picture offset needs a person to review it	De verschuiving tussen geluid en beeld moet door een mens worden beoordeeld
 	Explanation	Toelichting
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Bronlaag
+	Take Red From	Rood uit
+	Take Green From	Groen uit
+	Take Blue From	Blauw uit
+	Take Alpha From	Alfa uit
+	Lightness	Lichtheid

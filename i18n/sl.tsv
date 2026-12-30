@@ -7472,3 +7472,10 @@ export.summary	Low	nizka
 	There are no character voice profiles	Ni glasovnih profilov likov
 	Audio and picture offset needs a person to review it	Zamik med zvokom in sliko mora presoditi človek
 	Explanation	Razlaga
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Izvorni sloj
+	Take Red From	Rdeča iz
+	Take Green From	Zelena iz
+	Take Blue From	Modra iz
+	Take Alpha From	Alfa iz
+	Lightness	Svetlost

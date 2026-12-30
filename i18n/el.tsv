@@ -7471,3 +7471,10 @@ export.summary	Low	χαμηλή
 	There are no character voice profiles	Δεν υπάρχουν φωνητικά προφίλ χαρακτήρων
 	Audio and picture offset needs a person to review it	Την απόκλιση ήχου και εικόνας πρέπει να την ελέγξει άνθρωπος
 	Explanation	Εξήγηση
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Επίπεδο προέλευσης
+	Take Red From	Κόκκινο από
+	Take Green From	Πράσινο από
+	Take Blue From	Μπλε από
+	Take Alpha From	Άλφα από
+	Lightness	Φωτεινότητα (HSL)

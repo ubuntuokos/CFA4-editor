@@ -18,6 +18,8 @@ pub(super) const OBSOLETE: &[&str] = &["Video Effects", "Obsolete"];
 pub(super) const LEGACY: &[&str] = &["Legacy", "Video Effects"];
 
 /// Track choices for effects that read another video track (Track Matte Key, Compound Blur…).
+/// Channel Shift: what an output channel is taken from.
+pub const CHANNEL_SOURCES: &[&str] = &["Red", "Green", "Blue", "Alpha", "Luminance", "Hue", "Saturation", "Lightness", "Full", "Off"];
 pub const TRACK_CHOICES: &[&str] = &["None", "Video 1", "Video 2", "Video 3", "Video 4", "Video 5", "Video 6", "Video 7", "Video 8"];
 /// Equirectangular frame layouts for the Immersive Video effects.
 pub const FRAME_LAYOUTS: &[&str] = &["Monoscopic", "Stereoscopic - Over/Under", "Stereoscopic - Side by Side"];
@@ -587,6 +589,18 @@ pub(super) fn defs() -> Vec<EffectDef> {
             ],
         ),
         // ---- Image Control ----
+        video(
+            "channel_shift",
+            "Channel Shift",
+            IMAGE_CONTROL,
+            vec![
+                ch("layer", "Source Layer", TRACK_CHOICES, 0),
+                ch("red_from", "Take Red From", CHANNEL_SOURCES, 0),
+                ch("green_from", "Take Green From", CHANNEL_SOURCES, 1),
+                ch("blue_from", "Take Blue From", CHANNEL_SOURCES, 2),
+                ch("alpha_from", "Take Alpha From", CHANNEL_SOURCES, 3),
+            ],
+        ),
         video(
             "channel_mix",
             "Channel Mix",
@@ -1615,6 +1629,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
                 | "fill"
                 | "channel_mix"
                 | "rounded_crop"
+                | "channel_shift"
                 | "logo_cutout"
                 | "luma_key"
                 | "track_matte"
@@ -1637,7 +1652,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             Some("Legacy") => !matches!(id, "camera_blur"),
             _ if folder == "Obsolete" => false,
             // CFA4's own CPU-only effects get no badge
-            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill"),
+            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "channel_shift"),
         };
         e.accelerated = accel;
         e.float32 = a32;

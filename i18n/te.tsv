@@ -7414,3 +7414,10 @@ export.summary	Low	తక్కువ
 	There are no character voice profiles	పాత్రల స్వర ప్రొఫైళ్లు లేవు
 	Audio and picture offset needs a person to review it	ధ్వని, చిత్రం మధ్య తేడాను ఒక వ్యక్తి సమీక్షించాలి
 	Explanation	వివరణ
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	మూల లేయర్
+	Take Red From	ఎరుపు మూలం
+	Take Green From	ఆకుపచ్చ మూలం
+	Take Blue From	నీలం మూలం
+	Take Alpha From	ఆల్ఫా మూలం
+	Lightness	లేతదనం

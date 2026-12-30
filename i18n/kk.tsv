@@ -7471,3 +7471,10 @@ export.summary	Low	төмен
 	There are no character voice profiles	Кейіпкерлердің дауыс профильдері жоқ
 	Audio and picture offset needs a person to review it	Дыбыс пен бейне ығысуын адам тексеруі керек
 	Explanation	Түсініктеме
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Бастапқы қабат
+	Take Red From	Қызылды алу көзі
+	Take Green From	Жасылды алу көзі
+	Take Blue From	Көкті алу көзі
+	Take Alpha From	Альфаны алу көзі
+	Lightness	Ашықтық

@@ -7463,3 +7463,10 @@
 	There are no character voice profiles	등장인물 음성 프로필이 없습니다
 	Audio and picture offset needs a person to review it	음성과 영상의 어긋남은 사람이 검토해야 합니다
 	Explanation	설명
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	소스 레이어
+	Take Red From	빨강 가져올 곳
+	Take Green From	초록 가져올 곳
+	Take Blue From	파랑 가져올 곳
+	Take Alpha From	알파 가져올 곳
+	Lightness	명도

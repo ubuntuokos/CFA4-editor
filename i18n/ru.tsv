@@ -7452,3 +7452,10 @@
 	There are no character voice profiles	Голосовых профилей персонажей нет
 	Audio and picture offset needs a person to review it	Сдвиг звука и изображения должен проверить человек
 	Explanation	Пояснение
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Слой-источник
+	Take Red From	Красный из
+	Take Green From	Зелёный из
+	Take Blue From	Синий из
+	Take Alpha From	Альфа из
+	Lightness	Светлота

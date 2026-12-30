@@ -7471,3 +7471,10 @@ export.summary	Low	madal
 	There are no character voice profiles	Tegelaste hääleprofiile pole
 	Audio and picture offset needs a person to review it	Heli ja pildi nihet peab kontrollima inimene
 	Explanation	Selgitus
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Allikakiht
+	Take Red From	Punane allikast
+	Take Green From	Roheline allikast
+	Take Blue From	Sinine allikast
+	Take Alpha From	Alfa allikast
+	Lightness	Heledus

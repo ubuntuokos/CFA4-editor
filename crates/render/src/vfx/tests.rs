@@ -64,6 +64,7 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 const NEW_IDS: &[&str] = &[
     "fill",
     "lighting_effects",
+    "channel_shift",
     "duotone",
     "gradient_map",
     "night_vision",
@@ -2978,4 +2979,24 @@ fn camera_3d_plan_time_is_measured_on_a_300_frame_clip() {
         path.rotations.len()
     );
     assert!(sub.is_finite() && cam.is_finite() && est.is_finite());
+}
+
+#[test]
+fn channel_shift_swaps_and_fills_channels() {
+    let img = solid(4, 4, [0.8, 0.4, 0.1]);
+    let with = |from: [u32; 4]| {
+        let mut e = inst("channel_shift");
+        for (id, v) in ["red_from", "green_from", "blue_from", "alpha_from"].into_iter().zip(from) {
+            e.params.get_mut(id).unwrap().value = ParamValue::Choice(v);
+        }
+        run("channel_shift", &e, &img, &cx())
+    };
+    assert!(max_diff(&with([0, 1, 2, 3]), &img) < 1e-5, "the defaults keep the picture");
+    let p = enc_px(&with([2, 8, 9, 3]), 0, 0);
+    assert!(close(p[0], 0.1, 2e-3) && close(p[1], 1.0, 2e-3) && close(p[2], 0.0, 2e-3), "{p:?}");
+    assert!(with([0, 1, 2, 9]).px.iter().all(|v| *v == 0.0));
+    // a source track that cannot be read leaves the picture alone
+    let mut e = inst("channel_shift");
+    e.params.get_mut("layer").unwrap().value = ParamValue::Choice(3);
+    assert_eq!(run("channel_shift", &e, &img, &cx()).px, img.px);
 }

@@ -7471,3 +7471,10 @@ export.summary	Low	låg
 	There are no character voice profiles	Det finns inga röstprofiler för rollfigurer
 	Audio and picture offset needs a person to review it	Förskjutningen mellan ljud och bild måste bedömas av en människa
 	Explanation	Förklaring
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Källager
+	Take Red From	Rött från
+	Take Green From	Grönt från
+	Take Blue From	Blått från
+	Take Alpha From	Alfa från
+	Lightness	Ljushet

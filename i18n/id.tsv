@@ -7477,3 +7477,10 @@
 	There are no character voice profiles	Tidak ada profil suara karakter
 	Audio and picture offset needs a person to review it	Selisih audio dan gambar perlu ditinjau oleh orang
 	Explanation	Penjelasan
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Lapisan sumber
+	Take Red From	Ambil merah dari
+	Take Green From	Ambil hijau dari
+	Take Blue From	Ambil biru dari
+	Take Alpha From	Ambil alfa dari
+	Lightness	Kecerahan (HSL)

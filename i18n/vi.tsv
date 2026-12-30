@@ -7469,3 +7469,10 @@ export.summary	Low	thấp
 	There are no character voice profiles	Không có hồ sơ giọng nhân vật
 	Audio and picture offset needs a person to review it	Cần người xem xét độ lệch giữa âm thanh và hình
 	Explanation	Giải thích
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	Lớp nguồn
+	Take Red From	Lấy đỏ từ
+	Take Green From	Lấy lục từ
+	Take Blue From	Lấy lam từ
+	Take Alpha From	Lấy alpha từ
+	Lightness	Độ sáng HSL

@@ -7468,3 +7468,10 @@ export.summary	Low	低
 	There are no character voice profiles	沒有角色聲音設定檔
 	Audio and picture offset needs a person to review it	聲畫偏移需要由人檢視
 	Explanation	說明
+# CFA4-VFX-001 E9: Channel Shift effect (machine translation, not reviewed by a native speaker)
+	Source Layer	來源圖層
+	Take Red From	紅色取自
+	Take Green From	綠色取自
+	Take Blue From	藍色取自
+	Take Alpha From	Alpha 取自
+	Lightness	明度
