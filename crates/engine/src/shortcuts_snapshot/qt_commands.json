@@ -131,6 +131,7 @@
 {"id": "window.panel.Progress", "label": "Progress", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.TaskManager", "label": "Task Manager", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.PlanReview", "label": "Plan Review", "menu": ["Window"], "shortcut": ""},
+{"id": "window.panel.AgentSurfaces", "label": "Agent Surfaces", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.Recipes", "label": "Recipes", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.SoundEffects", "label": "Sound Effects", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.ReferenceMonitor", "label": "Reference Monitor", "menu": ["Window"], "shortcut": ""},

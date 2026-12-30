@@ -14,6 +14,7 @@
 pub mod aaf_omf;
 mod adm_swap;
 pub mod agent_host;
+pub mod agent_ui;
 pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
 pub mod ai_runtime;
@@ -747,6 +748,11 @@ pub enum Event {
     OpenSource(ItemId),
     /// Show this item in the Project panel (Reveal in Project).
     RevealInProject(ItemId),
+    /// An agent surface changed (`agentUi.*`); `version` is `None` once it is closed.
+    AgentUiChanged {
+        surface_id: String,
+        version: Option<u64>,
+    },
 }
 
 pub struct Session {
@@ -789,6 +795,8 @@ pub struct Session {
     pub ai_job_audit: ai_jobs_approval::AiJobAudit,
     /// The session's AI jobs (`ai.job.submit|list|cancel`, CFA4-AI-JOBS-001 WP8) and their journal slot.
     pub ai_jobs: ai_jobs_commands::AiJobs,
+    /// Agent-generated surfaces of the open project (`agentUi.*`, CFA4-AG-UI-INTEGRATION-001 F2).
+    pub agent_ui: agent_ui::AgentUi,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -978,6 +986,7 @@ impl Session {
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
             ai_jobs: Default::default(),
+            agent_ui: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),

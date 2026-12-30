@@ -7440,3 +7440,13 @@ export.summary	Low	nizak
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Promena sistemskih podešavanja za CFA4 (GPU pristup, VA-API drajveri, udev pravilo kontrolnih pultova, opcioni šifrovani trezor tajni, PostgreSQL server reda zadataka i funkcije veštačke inteligencije)
 	CFA4 needs your password to apply the change you approved	CFA4 traži vašu lozinku da bi primenio promenu koju ste odobrili
 	CFA4 Quick Clip	CFA4 Brzi klip
+# Agent Surfaces (CFA4-AG-UI-INTEGRATION-001 F2)
+	Agent Surfaces	Površine agenta
+	Made by AI	Napravila veštačka inteligencija
+	No agent surfaces yet.	Još nema površina agenta.
+	Load Sample	Učitaj primer
+	Close Surface	Zatvori površinu
+	Cannot show this element: {reason}	Ovaj element ne može da se prikaže: {reason}
+	Actions are not connected yet.	Radnje još nisu povezane.
+	Waiting for content…	Čeka se sadržaj…
+	Compatibility warnings: {count}	Upozorenja o kompatibilnosti: {count}

@@ -358,6 +358,7 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
                         | "cfa4-spatial-model"
                         | "cfa4-spatial"
                         | "cfa4-recon"
+                        | "cfa4-agent-ui"
                         | "cfa4-ai-protocol"
                 )
             )

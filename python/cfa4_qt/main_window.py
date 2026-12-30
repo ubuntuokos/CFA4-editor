@@ -106,6 +106,7 @@ from .panels.readouts import ProgressPanel, TimecodePanel
 from .panels.creative_canvas import CreativeCanvasPanel
 from .panels.creative_projects import CreativeProjectsPanel
 from .panels.creative_skills import CreativeSkillsPanel
+from .panels.agent_surfaces import AgentSurfacesPanel
 from .panels.plan_review import PlanReviewPanel
 from .panels.tasks import TaskManagerPanel
 from .panels.recovery import RecoveryDialog, recovery_lines
@@ -193,7 +194,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 33  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis; 33: Reconstruction
+LAYOUT_VERSION = 34  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis; 33: Reconstruction; 34: Agent Surfaces
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -234,6 +235,7 @@ DOCK_PLAN = (
     ("Creative Projects", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Intelligent Canvas", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Creative Skill Library", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Agent Surfaces", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Properties", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Graphics", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Text", Qt.DockWidgetArea.RightDockWidgetArea),
@@ -502,6 +504,7 @@ class MainWindow(QMainWindow):
         self.creative_projects = CreativeProjectsPanel(engine, self)
         self.creative_canvas = CreativeCanvasPanel(engine, self)
         self.creative_skills = CreativeSkillsPanel(engine, self)
+        self.agent_surfaces = AgentSurfacesPanel(engine, self)
         self.mixer = TrackMixerPanel(self)
         self.mixer.transport.connect(self._mixer_transport)
         self.clip_mixer = ClipMixerPanel(self)
@@ -597,6 +600,7 @@ class MainWindow(QMainWindow):
             "Creative Projects": self.creative_projects,
             "Intelligent Canvas": self.creative_canvas,
             "Creative Skill Library": self.creative_skills,
+            "Agent Surfaces": self.agent_surfaces,
             "Audio Track Mixer": self.mixer,
             "Audio Clip Mixer": self.clip_mixer,
             "Reference Monitor": self.reference,
@@ -765,6 +769,7 @@ class MainWindow(QMainWindow):
         self.docks["Creative Projects"].visibilityChanged.connect(self.creative_projects.watch)
         self.docks["Intelligent Canvas"].visibilityChanged.connect(self.creative_canvas.watch)
         self.docks["Creative Skill Library"].visibilityChanged.connect(self.creative_skills.watch)
+        self.docks["Agent Surfaces"].visibilityChanged.connect(self.agent_surfaces.watch)
         self.creative_projects.human_command.connect(self.human_execute)
         self.creative_skills.human_command.connect(self.human_execute)
         self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: self._if_shown(shown, self.update_mixer))
@@ -848,7 +853,8 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["3D Reconstruction"], d["Creative Projects"])
         win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
         win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "3D Reconstruction", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Creative Skill Library"], d["Agent Surfaces"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "3D Reconstruction", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Agent Surfaces"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -2617,6 +2623,8 @@ class MainWindow(QMainWindow):
             self.docks["Source"].raise_()
             self.active_monitor = "source"
             self.schedule_refresh()
+        elif kind == "agentUiChanged":
+            self.agent_surfaces.on_changed()
         elif kind == "revealInProject":
             self.docks["Project"].raise_()
         elif kind == "surfaceAction":
@@ -2642,6 +2650,7 @@ class MainWindow(QMainWindow):
         )
         self.engine.execute("history.list", {}, on_reply=lambda r, _b: self.history.set_history(r))
         self.events.refresh()
+        self.agent_surfaces.on_changed()  # another project has other surfaces
         self.update_render_bar()
         self.update_gop_marks()
         self.engine.execute("source.inspect", {}, on_reply=self._on_source, on_error=lambda _m: self._on_source(None, None))

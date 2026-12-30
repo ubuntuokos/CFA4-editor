@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Vendors the `cfa4-ai-jobs` crate, its `cfa4-ai-runtime-api` dependency and the spatial data
-contract `cfa4-spatial-model` from `CFA4-AI_modules` into `vendor/cfa4-ai/`, byte-for-byte from the
+contract `cfa4-spatial-model` from `CFA4-AI_modules` (plus the agent surface model `cfa4-agent-ui`) into `vendor/cfa4-ai/`, byte-for-byte from the
 pinned upstream commit of each crate, with the provenance ledger `python/cfa4_devtools/dependency_audit.py` verifies (F1-02: no Cargo Git
 sources). The spatial contract ledger also carries the SHA-256 of every copied file.
 
@@ -36,10 +36,12 @@ SPATIAL_REV = "49b167b2e2827cad619d144187153e35f5a2d038"
 SPATIAL_OPS_REV = "971b8c6761d76e61a3644dc846fd7163f784dab7"
 # CFA4-AI_modules #690 (SMI-11)
 RECON_REV = "dc0f7125a71fc943454ff6222c3666725f9e3b9b"
+# CFA4-AI_modules #750 (AGUI-F1) merge
+AGENT_UI_REV = "511365b97f15007f6034f3199550466475fb448c"
 
 # Crates whose ledger also carries a SHA-256 per copied source file. The older snapshots keep the
 # Git blob SHA-1 ledger until they are re-pinned.
-SHA256_CRATES = {"cfa4-spatial", "cfa4-spatial-model", "cfa4-recon"}
+SHA256_CRATES = {"cfa4-spatial", "cfa4-spatial-model", "cfa4-recon", "cfa4-agent-ui"}
 
 # The pinned commit of each crate; a crate moves to a newer commit without touching the others.
 REVS = {
@@ -48,6 +50,7 @@ REVS = {
     "cfa4-spatial-model": SPATIAL_REV,
     "cfa4-spatial": SPATIAL_OPS_REV,
     "cfa4-recon": RECON_REV,
+    "cfa4-agent-ui": AGENT_UI_REV,
 }
 
 # name: (upstream crate directory, copied entries, path overrides of workspace dependencies)
@@ -87,6 +90,7 @@ CRATES = {
             "cfa4-time": {"path": "../../../crates/time"},
         },
     ),
+    "cfa4-agent-ui": ("crates/agent-ui", ["src"], {}),
 }
 
 AI_JOBS_USE = "Used only by cfa4-engine for the ApprovalPort adapter (CFA4-AI-JOBS-001 WP5, D-I)."
@@ -105,6 +109,10 @@ NOTES = {
     "cfa4-recon": (
         "cfa4-spatial-model and cfa4-time",
         "Used only by cfa4-engine for the reconstruction commands (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-13).",
+    ),
+    "cfa4-agent-ui": (
+        "",
+        "Used only by cfa4-engine for the agent surfaces (CFA4-AG-UI-INTEGRATION-001 F2).",
     ),
 }
 
@@ -139,7 +147,7 @@ def manifest(name: str, original: dict, workspace: dict) -> str:
     pkg["repository"] = URL
     pkg["publish"] = False
     lines = [f"# Vendored by scripts/dev/vendor_ai_jobs.py from {URL} @ {rev}.",
-             f"# Adapted: workspace fields resolved, {local} are local paths,",
+             f"# Adapted: workspace fields resolved, {local} are local paths," if local else "# Adapted: workspace fields resolved,",
              "# test targets and workspace lints dropped.", "[package]"]
     lines += [f"{k} = {toml_value(v)}" for k, v in pkg.items()]
     dep_ws = workspace["dependencies"]
@@ -196,7 +204,7 @@ def vendor(name: str, checkout: Path) -> None:
         "original_crate_manifest_blob_sha1": blob(original_bytes),
         "note": "Sources and README copied byte-for-byte from the pinned upstream commit by "
                 "scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, "
-                f"{local} as local paths, no test targets). {use}",
+                + (f"{local} as local paths, " if local else "") + f"no test targets). {use}",
         "files": dict(sorted(files.items())),
     }
     if name in SHA256_CRATES:

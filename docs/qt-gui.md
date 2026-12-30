@@ -147,7 +147,7 @@ Replies on stdout, one per request, in order: `{"id": 7, "ok": true, "result": �
 `{"id": 7, "ok": false, "error": "…"}`. A reply with `"binary": N` is followed by exactly `N` raw
 bytes. Lines with an `event` key and no `id` are notifications:
 `projectChanged {revision}`, `toast {message, error}`, `openSequence {item}`, `openSource {item}`,
-`revealInProject {item}`, and while external timecode sync chases (Settings ▸ Timecode Sync)
+`revealInProject {item}`, `agentUiChanged {surfaceId, version}` (an agent surface was made or changed; `version` is `null` once it is closed), and while external timecode sync chases (Settings ▸ Timecode Sync)
 `timecodeSync.locate {time, seconds, play}` (go to `time` and play or hold),
 `timecodeSync.speed {speed}` (varispeed: play on at `speed`, within 2 % of the external clock's;
 only a running player follows it) and `timecodeSync.stop`. `timecodeSync.status` also carries
@@ -203,6 +203,16 @@ With `target: "source"` both render the Source monitor instead: the clip open th
 at the source playhead unless a time is given, in media time. A source picture comes from the
 decoder by whole-number decimation, so it is at least the asked size, not exactly it; the
 source sound is the media's own stream as stereo at `sampleRate` (default 48 000).
+
+## Agent Surfaces
+
+Window ▸ Agent Surfaces shows user interfaces that an agent describes as data (A2UI 1.0,
+CFA4-AG-UI-INTEGRATION-001 F2). Every surface sits in a "Made by AI" frame and is drawn with native
+Qt widgets: text is always plain text, nothing is loaded from a file or the network, and no element
+approves or runs anything. In this version actions are not connected, so a button only says so, and
+an edit stays in the panel. **Load Sample** replays a recorded surface without any AI. Surfaces
+belong to the open project and are dropped when another one is opened. Commands: `agentUi.apply`
+(`{messages}`, at most 64), `agentUi.sample`, `agentUi.list`, `agentUi.get`, `agentUi.close`.
 
 ## Review Notes
 
@@ -272,6 +282,7 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | File | Role |
 |---|---|
 | `apps/cfa4-cli/src/serve.rs` | engine server (protocol, frame/audio rendering, upkeep loop) |
+| `python/cfa4_qt/agent_surface_view.py`, `panels/agent_surfaces.py` | agent surfaces (F2): one surface drawn from an `agentUi.get` snapshot, and the panel that holds them |
 | `python/cfa4_qt/render_notices.py` | warning and fallback events of `render.list` as one-line notices, once per event (C0 Qt6 sketch, step 1; no Qt import) |
 | `python/cfa4_qt/engine.py` | process, framing, request/reply/event plumbing |
 | `python/cfa4_qt/commands.py` | registry → menus, actions, shortcuts; parameter specs |

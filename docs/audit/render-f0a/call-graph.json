@@ -3266,6 +3266,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "agent_ui.rs",
+   "name": "AgentUi"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "ai_jobs_approval.rs",
    "name": "LedgerApprovalPort"
   },

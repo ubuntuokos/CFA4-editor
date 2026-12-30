@@ -131,6 +131,7 @@ pub fn event_json(ev: &Event) -> Value {
         Event::OpenSequence(i) => json!({"event": "openSequence", "item": i.0}),
         Event::OpenSource(i) => json!({"event": "openSource", "item": i.0}),
         Event::RevealInProject(i) => json!({"event": "revealInProject", "item": i.0}),
+        Event::AgentUiChanged { surface_id, version } => json!({"event": "agentUiChanged", "surfaceId": surface_id, "version": version}),
     }
 }
 

@@ -73,6 +73,7 @@ PANELS = (
     PanelEntry(N_("Creative Projects")),
     PanelEntry(N_("Intelligent Canvas")),
     PanelEntry(N_("Creative Skill Library")),
+    PanelEntry(N_("Agent Surfaces")),
     PanelEntry(N_("Recipes")),
     PanelEntry(N_("Sound Effects")),
     PanelEntry(N_("Spectrogram")),

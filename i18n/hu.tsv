@@ -7740,3 +7740,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Move up	Feljebb
 	Move down	Lejjebb
 	Show in text	Megjelenítés a szövegben
+# Agent Surfaces (CFA4-AG-UI-INTEGRATION-001 F2)
+	Agent Surfaces	Ügynökfelületek
+	Made by AI	MI által készített
+	No agent surfaces yet.	Még nincs ügynökfelület.
+	Load Sample	Minta betöltése
+	Close Surface	Felület bezárása
+	Cannot show this element: {reason}	Ez az elem nem jeleníthető meg: {reason}
+	Actions are not connected yet.	A műveletek még nincsenek bekötve.
+	Waiting for content…	Várakozás a tartalomra…
+	Compatibility warnings: {count}	Kompatibilitási figyelmeztetések: {count}

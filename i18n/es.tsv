@@ -7465,3 +7465,13 @@
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Cambiar la configuración del sistema para CFA4 (acceso a la GPU, controladores VA-API, la regla udev de las superficies de control, el almacén cifrado opcional de secretos, el servidor PostgreSQL de la cola de tareas y las funciones de IA)
 	CFA4 needs your password to apply the change you approved	CFA4 necesita su contraseña para aplicar el cambio que ha aprobado
 	CFA4 Quick Clip	CFA4 Clip rápido
+# Agent Surfaces (CFA4-AG-UI-INTEGRATION-001 F2)
+	Agent Surfaces	Superficies del agente
+	Made by AI	Creado por IA
+	No agent surfaces yet.	Todavía no hay superficies del agente.
+	Load Sample	Cargar ejemplo
+	Close Surface	Cerrar superficie
+	Cannot show this element: {reason}	No se puede mostrar este elemento: {reason}
+	Actions are not connected yet.	Las acciones todavía no están conectadas.
+	Waiting for content…	Esperando contenido…
+	Compatibility warnings: {count}	Avisos de compatibilidad: {count}

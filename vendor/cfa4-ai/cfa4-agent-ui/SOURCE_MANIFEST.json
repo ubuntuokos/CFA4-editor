@@ -1,0 +1,34 @@
+{
+  "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
+  "source_commit": "511365b97f15007f6034f3199550466475fb448c",
+  "original_crate_manifest_blob_sha1": "664f31f4565354c96cc610ca6df96afed78c0141",
+  "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, no test targets). Used only by cfa4-engine for the agent surfaces (CFA4-AG-UI-INTEGRATION-001 F2).",
+  "files": {
+    "src/a2ui.rs": "d8c5a572203029f09e0d67f0e09cfab8af25224e",
+    "src/agui/event.rs": "2f4f2c4ee0bb13feab7c9a36581d96911b798ee7",
+    "src/agui/mod.rs": "17c30572995c57da114904b73edeaeeb19f4c951",
+    "src/agui/schema.rs": "b0832834bc430b0bdedd4456560915d59d75c042",
+    "src/agui/session.rs": "cf9d087fb34232eef9a7fb4c0cee9f029ff9f027",
+    "src/bridge.rs": "484502fc3df273e2913743f37f16c20d8c4ae66d",
+    "src/catalog.rs": "2a57d8b69ef27d38a01f293ad7c5d05096ad9298",
+    "src/error.rs": "3a10dce19e37fd557aaa30b54491ecdf3637ddd9",
+    "src/lib.rs": "ca0f0c1fac5f18379fdfa024509df1f8c741d653",
+    "src/patch.rs": "c99f2cfe856dee037c54831c09a2c6ad57716ba0",
+    "src/shape.rs": "0cc4c609411487124c7ab11329353649d267bd77",
+    "src/surface.rs": "29049e4cb2438f2a543dc71998fa1c878ad9bcb2"
+  },
+  "sha256": {
+    "src/a2ui.rs": "08c75cfc0d24783ccc980841a7e4dddba3e45b0ebcdc16dcb9829b3147c72421",
+    "src/agui/event.rs": "a08a66ba414130717fdd7dabe2094b061e72a25cef13d1d89cd0bc9e523d13b8",
+    "src/agui/mod.rs": "a1363a8ac8258ca19b965d2150235d895dd19404ca2b287a4678d8ba5ec39eee",
+    "src/agui/schema.rs": "fa397dc90788bca850f668b8cfbe44d6e10d1ed2f1d9b0eaa7d9b29cc228d5d9",
+    "src/agui/session.rs": "5a8e5f7645f2ae43a7b4fd42e94405f782cba391895eb57306c2a11ce701e48a",
+    "src/bridge.rs": "1d8a087d3e5c9ee5cd7de93f835ae56be0f90c9f8181292fab87603c22815507",
+    "src/catalog.rs": "3e7019a739bac0c0f7edd73d9dbe95bad4116052e01fcc87f6a8d5ef740aa37d",
+    "src/error.rs": "7d83ebe19792b11828d41d5d23d1123237bf488f1b07c27270aed80cdf6f6190",
+    "src/lib.rs": "49b2652b3397873a2030a11708aaac9ad50f3da10fa5fe0431022f29a275673e",
+    "src/patch.rs": "1ac926ebcfeda63f3c811a48835decf6f1eff717306492ecd5c9e4fc7ce42f40",
+    "src/shape.rs": "9db42d95c0522d5919d1795303c84ac402988032d2ee8682163cf5568f169a1f",
+    "src/surface.rs": "954722b8db45a613dfa9b0b86637cbabb22522ba4ac1788a3d4d9c47f3d262ef"
+  }
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "sample.gallery",
+      "catalogId": "cfa4:catalog/1",
+      "dataModel": {
+        "title": "Export settings",
+        "name": "Scene 12",
+        "note": "",
+        "burnIn": false,
+        "date": "2026-12-30",
+        "preset": ["web"],
+        "quality": 60,
+        "clips": [{"label": "Intro"}, {"label": "Interview"}, {"label": "Outro"}]
+      },
+      "components": [
+        {"id": "root", "component": "Column", "children": ["heading", "card", "tabs", "divider", "actions"]},
+        {"id": "heading", "component": "Text", "text": {"@path": "/title"}},
+        {"id": "card", "component": "Card", "child": "form"},
+        {"id": "form", "component": "Column", "children": ["name", "note", "burnIn", "date", "preset", "quality"]},
+        {"id": "name", "component": "TextField", "label": "Name", "value": {"@path": "/name"}, "placeholder": "Clip name"},
+        {"id": "note", "component": "TextField", "label": "Note", "value": {"@path": "/note"}, "variant": "longText"},
+        {"id": "burnIn", "component": "CheckBox", "label": "Burn in timecode", "value": {"@path": "/burnIn"}},
+        {"id": "date", "component": "DateTimeInput", "label": "Delivery date", "value": {"@path": "/date"}, "enableDate": true},
+        {"id": "preset", "component": "ChoicePicker", "label": "Preset", "variant": "mutuallyExclusive", "options": [{"label": "Web", "value": "web"}, {"label": "Archive", "value": "archive"}], "value": {"@path": "/preset"}},
+        {"id": "quality", "component": "Slider", "label": "Quality", "min": 0, "max": 100, "value": {"@path": "/quality"}},
+        {"id": "tabs", "component": "Tabs", "tabs": [{"title": "Clips", "child": "clips"}, {"title": "Preview", "child": "preview"}]},
+        {"id": "clips", "component": "List", "children": {"componentId": "clipRow", "path": "/clips"}},
+        {"id": "clipRow", "component": "Row", "children": ["clipIcon", "clipName"]},
+        {"id": "clipIcon", "component": "Icon", "name": "play"},
+        {"id": "clipName", "component": "Text", "text": {"@path": "label"}},
+        {"id": "preview", "component": "Image", "url": "asset:none"},
+        {"id": "divider", "component": "Divider"},
+        {"id": "actions", "component": "Row", "justify": "end", "children": ["details", "apply"]},
+        {"id": "details", "component": "Modal", "trigger": "detailsButton", "content": "detailsText"},
+        {"id": "detailsButton", "component": "Button", "child": "detailsLabel", "action": {"event": {"name": "details"}}},
+        {"id": "detailsLabel", "component": "Text", "text": "Details"},
+        {"id": "detailsText", "component": "Text", "text": "This surface was replayed from a recorded sample.", "variant": "caption"},
+        {"id": "apply", "component": "Button", "child": "applyLabel", "variant": "primary", "action": {"event": {"name": "apply"}}},
+        {"id": "applyLabel", "component": "Text", "text": "Apply"}
+      ]
+    }
+  }
+]

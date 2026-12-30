@@ -7440,3 +7440,13 @@ export.summary	Low	matala
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Muuta CFA4:n järjestelmäasetuksia (GPU-käyttöoikeus, VA-API-ajurit, ohjauspulttien udev-sääntö, valinnainen salattu salaisuuksien holvi, tehtäväjonon PostgreSQL-palvelin ja tekoälytoiminnot)
 	CFA4 needs your password to apply the change you approved	CFA4 tarvitsee salasanasi hyväksymäsi muutoksen tekemiseen
 	CFA4 Quick Clip	CFA4 Pikaleike
+# Agent Surfaces (CFA4-AG-UI-INTEGRATION-001 F2)
+	Agent Surfaces	Agentin näkymät
+	Made by AI	Tekoälyn tekemä
+	No agent surfaces yet.	Agentin näkymiä ei vielä ole.
+	Load Sample	Lataa esimerkki
+	Close Surface	Sulje näkymä
+	Cannot show this element: {reason}	Tätä elementtiä ei voi näyttää: {reason}
+	Actions are not connected yet.	Toimintoja ei ole vielä kytketty.
+	Waiting for content…	Odotetaan sisältöä…
+	Compatibility warnings: {count}	Yhteensopivuusvaroituksia: {count}

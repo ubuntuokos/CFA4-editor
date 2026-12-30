@@ -1,0 +1,23 @@
+# Vendored by scripts/dev/vendor_ai_jobs.py from https://github.com/ubuntuokos/CFA4-AI_modules @ 511365b97f15007f6034f3199550466475fb448c.
+# Adapted: workspace fields resolved,
+# test targets and workspace lints dropped.
+[package]
+name = "cfa4-agent-ui"
+description = "CFA4 agent UI core (CFA4-AG-UI-INTEGRATION-001 F1): AG-UI 1.0 protocol core and validator, A2UI 1.0 adapter, surface model and component catalog; no I/O, no network, no UI toolkit"
+version = "0.10.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.97"
+repository = "https://github.com/ubuntuokos/CFA4-AI_modules"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1" }
+thiserror = { version = "2" }
+
+[lints.rust]
+unknown_lints = "allow"
+
+[lints.clippy]
+all = { level = "allow", priority = -1 }

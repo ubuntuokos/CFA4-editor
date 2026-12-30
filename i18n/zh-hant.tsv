@@ -7437,3 +7437,13 @@ export.summary	Low	低
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	變更 CFA4 的系統設定（GPU 存取、VA-API 驅動程式、控制面板的 udev 規則、選用的加密機密保管庫、工作佇列的 PostgreSQL 伺服器以及 AI 功能）
 	CFA4 needs your password to apply the change you approved	CFA4 需要您的密碼才能套用您已核准的變更
 	CFA4 Quick Clip	CFA4 快速剪輯
+# Agent Surfaces (CFA4-AG-UI-INTEGRATION-001 F2)
+	Agent Surfaces	代理程式介面
+	Made by AI	由 AI 產生
+	No agent surfaces yet.	尚無代理程式介面。
+	Load Sample	載入範例
+	Close Surface	關閉介面
+	Cannot show this element: {reason}	無法顯示此元素：{reason}
+	Actions are not connected yet.	動作尚未接上。
+	Waiting for content…	正在等待內容…
+	Compatibility warnings: {count}	相容性警告：{count}
