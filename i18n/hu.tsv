@@ -7805,3 +7805,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Minimum then Maximum	Minimum, majd maximum
 	Maximum then Minimum	Maximum, majd minimum
 	Color and Alpha	Szín és alfa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	A legfelső klip legyen a szülő
+	Clear Parent	Szülő törlése
+	Null Object	Üres objektum
+	Set Parent	Szülő beállítása
+	New Null Object	Új üres objektum

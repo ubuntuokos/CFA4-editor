@@ -7498,3 +7498,9 @@ export.summary	Low	ниско
 	Minimum then Maximum	Минимум, после максимум
 	Maximum then Minimum	Максимум, после минимум
 	Color and Alpha	Цвят и алфа
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Родител: горният клип
+	Clear Parent	Премахване на родителя
+	Null Object	Празен обект
+	Set Parent	Задаване на родител
+	New Null Object	Нов празен обект

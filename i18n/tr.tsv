@@ -7496,3 +7496,9 @@ export.summary	Low	düşük
 	Minimum then Maximum	Önce en küçük, sonra en büyük
 	Maximum then Minimum	Önce en büyük, sonra en küçük
 	Color and Alpha	Renk ve alfa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Üstteki klibi üst öğe yap
+	Clear Parent	Üst öğeyi kaldır
+	Null Object	Boş nesne
+	Set Parent	Üst öğeyi ayarla
+	New Null Object	Yeni boş nesne

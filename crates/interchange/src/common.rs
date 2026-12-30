@@ -468,6 +468,7 @@ impl Builder {
             gain_db: 0.0,
             frame_hold: None,
             scale_to_frame: false,
+            parent: None,
             essential: None,
             multicam: None,
             time_interpolation: Default::default(),

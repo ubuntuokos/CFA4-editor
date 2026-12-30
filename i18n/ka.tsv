@@ -7498,3 +7498,9 @@ export.summary	Low	დაბალი
 	Minimum then Maximum	ჯერ მინიმუმი, შემდეგ მაქსიმუმი
 	Maximum then Minimum	ჯერ მაქსიმუმი, შემდეგ მინიმუმი
 	Color and Alpha	ფერი და ალფა
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	ზედა კლიპი მშობლად
+	Clear Parent	მშობლის მოხსნა
+	Null Object	ცარიელი ობიექტი
+	Set Parent	მშობლის დაყენება
+	New Null Object	ახალი ცარიელი ობიექტი

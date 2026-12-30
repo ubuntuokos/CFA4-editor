@@ -7497,3 +7497,9 @@ export.summary	Low	lav
 	Minimum then Maximum	Minimum derefter maksimum
 	Maximum then Minimum	Maksimum derefter minimum
 	Color and Alpha	Farve og alfa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Gør øverste klip til overordnet
+	Clear Parent	Fjern overordnet
+	Null Object	Tomt objekt
+	Set Parent	Angiv overordnet
+	New Null Object	Nyt tomt objekt

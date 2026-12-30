@@ -7498,3 +7498,9 @@ export.summary	Low	nizka
 	Minimum then Maximum	Najprej minimum, nato maksimum
 	Maximum then Minimum	Najprej maksimum, nato minimum
 	Color and Alpha	Barva in alfa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Zgornji posnetek kot nadrejeni
+	Clear Parent	Odstrani nadrejenega
+	Null Object	Prazen predmet
+	Set Parent	Nastavi nadrejenega
+	New Null Object	Nov prazen predmet

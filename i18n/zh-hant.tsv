@@ -7494,3 +7494,9 @@ export.summary	Low	低
 	Minimum then Maximum	先最小後最大
 	Maximum then Minimum	先最大後最小
 	Color and Alpha	顏色和 Alpha
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	以最上層剪輯為父級
+	Clear Parent	清除父級
+	Null Object	空物件
+	Set Parent	設定父級
+	New Null Object	新增空物件

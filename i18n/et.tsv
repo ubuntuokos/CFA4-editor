@@ -7497,3 +7497,9 @@ export.summary	Low	madal
 	Minimum then Maximum	Esmalt miinimum, siis maksimum
 	Maximum then Minimum	Esmalt maksimum, siis miinimum
 	Color and Alpha	Värv ja alfa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Määra ülemine klipp ülemklipiks
+	Clear Parent	Eemalda ülemklipp
+	Null Object	Tühiobjekt
+	Set Parent	Määra ülemklipp
+	New Null Object	Uus tühiobjekt

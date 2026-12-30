@@ -7495,3 +7495,9 @@ export.summary	Low	thấp
 	Minimum then Maximum	Cực tiểu rồi cực đại
 	Maximum then Minimum	Cực đại rồi cực tiểu
 	Color and Alpha	Màu và alpha
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Đặt clip trên cùng làm cha
+	Clear Parent	Bỏ đối tượng cha
+	Null Object	Đối tượng rỗng
+	Set Parent	Đặt đối tượng cha
+	New Null Object	Đối tượng rỗng mới

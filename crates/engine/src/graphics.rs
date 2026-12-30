@@ -713,7 +713,7 @@ fn align_clips(s: &mut Session, clips: &[ClipId], how: &str, mode: AlignTo) -> R
         let Some(src) = s.project.source_size(it.item) else { continue };
         let Some(motion) = it.effect("motion") else { continue };
         let mt = at(it);
-        let m = cfa4_render::motion_matrix(seq, it, src, s.project.source_par(it.item), mt);
+        let m = cfa4_render::placement_matrix(&s.project, seq, it, src, s.project.source_par(it.item), t, mt);
         let (w, h) = (src.0 as f64, src.1 as f64);
         let corners = [(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)].map(|(x, y)| m.apply(Vec2::new(x, y)));
         let b = corners.iter().fold([f64::MAX, f64::MAX, f64::MIN, f64::MIN], |b, p| [b[0].min(p.x), b[1].min(p.y), b[2].max(p.x), b[3].max(p.y)]);

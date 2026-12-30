@@ -7495,3 +7495,9 @@ export.summary	Low	niska
 	Minimum then Maximum	Najpierw minimum, potem maksimum
 	Maximum then Minimum	Najpierw maksimum, potem minimum
 	Color and Alpha	Kolor i alfa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Ustaw górny klip jako nadrzędny
+	Clear Parent	Usuń element nadrzędny
+	Null Object	Obiekt pusty
+	Set Parent	Ustaw element nadrzędny
+	New Null Object	Nowy obiekt pusty

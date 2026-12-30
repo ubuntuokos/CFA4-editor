@@ -7503,3 +7503,9 @@
 	Minimum then Maximum	Minimum lalu maksimum
 	Maximum then Minimum	Maksimum lalu minimum
 	Color and Alpha	Warna dan alfa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Jadikan klip teratas induk
+	Clear Parent	Hapus induk
+	Null Object	Objek kosong
+	Set Parent	Atur induk
+	New Null Object	Objek kosong baru

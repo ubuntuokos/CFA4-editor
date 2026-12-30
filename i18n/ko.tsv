@@ -7489,3 +7489,9 @@
 	Minimum then Maximum	최소 후 최대
 	Maximum then Minimum	최대 후 최소
 	Color and Alpha	색상 및 알파
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	맨 위 클립을 부모로 지정
+	Clear Parent	부모 해제
+	Null Object	널 오브젝트
+	Set Parent	부모 설정
+	New Null Object	새 널 오브젝트

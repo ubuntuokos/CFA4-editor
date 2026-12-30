@@ -7495,3 +7495,9 @@
 	Minimum then Maximum	Minimo poi massimo
 	Maximum then Minimum	Massimo poi minimo
 	Color and Alpha	Colore e alfa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Imparenta al clip superiore
+	Clear Parent	Rimuovi genitore
+	Null Object	Oggetto nullo
+	Set Parent	Imposta genitore
+	New Null Object	Nuovo oggetto nullo

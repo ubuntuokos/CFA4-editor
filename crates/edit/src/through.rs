@@ -26,6 +26,7 @@ pub fn is_through_edit(a: &TrackItem, b: &TrackItem) -> bool {
         || a.gain_db != b.gain_db
         || a.effects != b.effects
         || a.scale_to_frame != b.scale_to_frame
+        || a.parent != b.parent
         || a.hold_filters != b.hold_filters
         || a.time_interpolation != b.time_interpolation
         || a.field_options != b.field_options
@@ -199,6 +200,7 @@ mod tests {
             source_channels: Vec::new(),
             audio_stream: 0,
             graphic: None,
+            parent: None,
         }
     }
 

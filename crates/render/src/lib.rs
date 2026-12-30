@@ -414,7 +414,7 @@ fn adjustment_layer(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick
     let mut weight = Image::filled(w, h, [op; 4]);
     mask::apply_opacity_masks_objects(&mut weight, item, project.objects.get(&item.item).map(Vec::as_slice), mt, opts.scale);
     // Motion moves / scales the adjustment layer's frame: it only applies inside it.
-    if let Some(region) = adjustment_region(seq, item, project, mt, opts.scale, w, h) {
+    if let Some(region) = adjustment_region(seq, item, project, t, mt, opts.scale, w, h) {
         let cov: Vec<f32> = region.px.as_chunks::<4>().0.iter().map(|p| p[3]).collect();
         mask::scale_by(&mut weight, &cov);
     }
@@ -431,9 +431,10 @@ fn adjustment_layer(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick
 
 /// Coverage of an adjustment layer's (Motion-transformed) frame in output pixels, or `None` when
 /// it covers the whole output.
-fn adjustment_region(seq: &Sequence, item: &TrackItem, project: &Project, mt: Tick, scale: f32, w: usize, h: usize) -> Option<Image> {
+#[allow(clippy::too_many_arguments)]
+fn adjustment_region(seq: &Sequence, item: &TrackItem, project: &Project, t: Tick, mt: Tick, scale: f32, w: usize, h: usize) -> Option<Image> {
     let size = source_size(project, item.item).unwrap_or((seq.settings.width, seq.settings.height));
-    let motion = motion_matrix(seq, item, size, source_par(project, item.item), mt);
+    let motion = placement_matrix(project, seq, item, size, source_par(project, item.item), t, mt);
     let s = scale as f64;
     let (fw, fh) = (((size.0 as f64 * s).round() as usize).max(1), ((size.1 as f64 * s).round() as usize).max(1));
     let m = Affine::scale(s, s).then_apply(&motion).then_apply(&Affine::scale(1.0 / s, 1.0 / s));
@@ -499,6 +500,39 @@ pub fn source_par(project: &Project, item: ItemId) -> Option<(u32, u32)> {
 /// 4:3 pixels covers a 1920 x 1080 square-pixel frame at 100 %, and a square-pixel clip in a 4:3
 /// sequence is narrowed to its display width. Scale to Frame Size fits the display size too.
 pub fn motion_matrix(seq: &Sequence, item: &TrackItem, src: (u32, u32), src_par: Option<(u32, u32)>, mt: Tick) -> Affine {
+    motion_placement(seq, item, src, src_par, mt, true)
+}
+
+/// Where a clip is drawn at timeline time `t`: its own Motion ([`motion_matrix`] at `mt`), then
+/// the Motion of the clips it is parented to.
+#[allow(clippy::too_many_arguments)]
+pub fn placement_matrix(project: &Project, seq: &Sequence, item: &TrackItem, src: (u32, u32), src_par: Option<(u32, u32)>, t: Tick, mt: Tick) -> Affine {
+    let own = motion_matrix(seq, item, src, src_par, mt);
+    // unparented clips keep their exact matrix
+    if item.parent.is_none() { own } else { parent_matrix(project, seq, item, t).then_apply(&own) }
+}
+
+/// What the parents of `item` add at timeline time `t`, in sequence pixels: each one's Motion
+/// relative to the placement it would have without Motion, so a parent left at its defaults changes
+/// nothing. Outside a parent's own span its first or last frame holds.
+pub fn parent_matrix(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick) -> Affine {
+    let mut all = Affine::translate(0.0, 0.0);
+    for p in seq.parent_chain(item) {
+        let last = (p.end() - seq.settings.frame_rate.frame_duration()).max(p.start);
+        let mt = p.effect_time_at(t.max(p.start).min(last));
+        let size = source_size(project, p.item).unwrap_or((seq.settings.width, seq.settings.height));
+        let par = source_par(project, p.item);
+        let Some(rest) = motion_placement(seq, p, size, par, mt, false).inverse() else { continue };
+        let next = motion_matrix(seq, p, size, par, mt).then_apply(&rest).then_apply(&all);
+        // a damaged project's huge values must not turn the child's placement into NaN
+        if [next.a, next.b, next.c, next.d, next.e, next.f].iter().all(|v| v.is_finite()) {
+            all = next;
+        }
+    }
+    all
+}
+
+fn motion_placement(seq: &Sequence, item: &TrackItem, src: (u32, u32), src_par: Option<(u32, u32)>, mt: Tick, keyed: bool) -> Affine {
     let (sw, sh) = (seq.settings.width as f64, seq.settings.height as f64);
     let seq_par = cfa4_project::sane_par(seq.settings.par);
     let src_par = src_par.map_or(seq_par, cfa4_project::sane_par);
@@ -507,7 +541,7 @@ pub fn motion_matrix(seq: &Sequence, item: &TrackItem, src: (u32, u32), src_par:
     let mut anchor = Vec2::new(src.0 as f64 / 2.0, src.1 as f64 / 2.0);
     let mut scale = Vec2::new(1.0, 1.0);
     let mut rot = 0.0;
-    if let Some(m) = item.effect("motion").filter(|m| m.enabled) {
+    if let Some(m) = item.effect("motion").filter(|m| keyed && m.enabled) {
         let p = m.vec2_at("position", mt);
         if !p.x.is_nan() && m.param("position").is_some() {
             pos = p;
@@ -582,7 +616,7 @@ pub(crate) fn item_layer_ex(
     // time inside a frame hold without Hold Filters).
     let mt = item.effect_time_at(t);
     let src_size = source_size(project, item.item)?;
-    let motion = motion_matrix(seq, item, src_size, source_par(project, item.item), mt);
+    let motion = placement_matrix(project, seq, item, src_size, source_par(project, item.item), t, mt);
     // How many output pixels one source pixel covers → request a reduced frame when possible.
     let lin = ((motion.a * motion.a + motion.b * motion.b).sqrt()).max((motion.c * motion.c + motion.d * motion.d).sqrt());
     let want = (lin * opts.scale as f64).clamp(1.0 / 64.0, 1.0) as f32;
