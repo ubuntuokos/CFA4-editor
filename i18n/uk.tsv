@@ -7478,3 +7478,92 @@
 	Minimum then Maximum	Спочатку мінімум, потім максимум
 	Maximum then Minimum	Спочатку максимум, потім мінімум
 	Color and Alpha	Колір і альфа
+	Picture (lip sync)	Зображення (ліпсинк)
+	Lip sync is not available yet	Синхронізація губ поки недоступна
+	AI service: compute capability {version}	Служба ШІ: обчислювальна здатність {version}
+	Activate Skill	Активувати скіл
+	Deactivate Skill	Деактивувати скіл
+	Delete Skill	Видалити скіл
+	Evaluate Skill Gate	Оцінити шлюз якості скіла
+	Import Skill…	Імпортувати скіл…
+	Install Skill into Harness	Встановити скіл у harness
+	Uninstall Skill from Harness	Видалити скіл із harness
+	List Skills	Список скілів
+	Quarantine Skill	Помістити скіл у карантин
+	Release Skill from Quarantine	Вивести скіл із карантину
+	Scan Skill for Security Issues	Перевірити скіл на проблеми безпеки
+	Skill Report	Звіт про скіл
+	Skill State	Стан навички
+	Validate Skill	Валідувати скіл
+	Quarantined	У карантині
+skills.error	AUDIT_UNAVAILABLE	Журнал аудиту недоступний для запису, тому дію виконати не можна.
+skills.error	SCANNER_MISSING	Сканер безпеки не встановлено; перевірку не виконано.
+skills.error	SKILLQA_BAD_ARGUMENTS	Недійсні параметри.
+skills.error	SKILLQA_INTERNAL	Внутрішня помилка перевірки навички.
+skills.error	SKILLQA_OUTPUT_INVALID	Результат перевірки навички недійсний і не приймається.
+skills.error	SKILLQA_POLICY_INVALID	Файл правил контролю якості недійсний.
+skills.error	SKILLQA_REVIEW_INVALID	Сертифікат перевірки недійсний.
+skills.error	SKILLQA_TIMEOUT	Перевірка навички перевищила ліміт часу.
+skills.error	SKILL_AMBIGUOUS_ID	Ідентифікатор підходить кільком навичкам; вкажіть більше символів.
+skills.error	SKILL_BAD_TRANSITION	Ця дія недопустима з поточного стану.
+skills.error	SKILL_BLOCKED	Контроль якості заблокував навичку; активувати її не можна.
+skills.error	SKILL_CONFIRM_REQUIRED	Для дії потрібне явне підтвердження.
+skills.error	SKILL_INVALID_ARCHIVE	Пакет навички недійсний або нечитний.
+skills.error	SKILL_IO_ERROR	Збій файлової операції під час роботи з навичкою.
+skills.error	SKILL_LIMIT_EXCEEDED	Навичка перевищує допустимий розмір або кількість файлів.
+skills.error	SKILL_NOT_FOUND	Навичку не знайдено.
+skills.error	SKILL_PATH_ESCAPE	Навичка вийшла б за межі власного каталогу (заборонений шлях або символічне посилання).
+skills.error	SKILL_UNKNOWN_ID	У реєстрі немає навички з таким ідентифікатором.
+	Files	Файли
+	Validated	Перевірено
+	Reviewed	Переглянуто
+	Review queue	Черга на перегляд
+	Released	Випущено
+	Skill Manager	Менеджер скілів
+	Import File…	Імпортувати файл…
+	Import Folder…	Імпортувати теку…
+	Finding	Знахідка
+	Harness	Harness
+	Uninstall…	Видалити встановлення…
+	Installs	Встановлення
+	Scan	Сканувати
+	Evaluate gate	Оцінити контроль якості
+	Deactivate	Вимкнути
+	Quarantine…	У карантин…
+	Activate…	Активувати…
+	Release…	Випустити…
+	Release this skill from quarantine?	Випустити цей скіл із карантину?
+	Delete this skill and its reports? This cannot be undone.	Видалити цей скіл і його звіти? Цю дію не можна скасувати.
+	Working…	Виконується…
+	No skills. Import a skill file or folder.	Скілів немає. Імпортуйте файл або теку скіла.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Звіт показує скіл на момент створення звіту; оцінка контролю якості створює новий.
+	Changes since the previous version:	Зміни порівняно з попередньою версією:
+	Allowed tools	Дозволені інструменти
+	Reason for quarantine:	Причина карантину:
+	The gate did not pass. Give the reason for overriding it:	Контроль якості не пройдено. Вкажіть причину обходу:
+	Activate this skill?	Активувати цей скіл?
+	User folder	Тека користувача
+	Project folder	Тека проєкту
+	Install for Claude Code into:	Встановити для Claude Code в:
+	Skill Manager…	Менеджер скілів…
+skills.error	INSTALL_NOT_APPROVED	Скіл не пройшов контроль якості й не може бути встановлений.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Для цього harness немає перевіреного шляху встановлення; підтримується лише тека скілів Claude Code.
+skills.error	INSTALL_EXISTS	Скіл із такою назвою вже встановлено; він перезаписується лише на явний запит.
+skills.error	INSTALL_PATH_ESCAPE	Ціль встановлення вийшла б за межі дозволеної теки скілів.
+skills.error	INSTALL_HASH_MISMATCH	Вміст відрізняється від перевіреного стану, операцію зупинено.
+skills.error	UNINSTALL_NOT_OURS	CFA4 не встановлював цей скіл, тому не видаляє його.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Встановлена копія залишилася, бо її змінено або неможливо видалити. Перевірте вручну.
+skills.error	SKILL_STILL_INSTALLED	Скіл досі встановлений і не може бути видалений. Спершу видаліть встановлення, вимкніть або помістіть у карантин.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Пробний запуск: скіл {name} було б встановлено в {target} (файлів: {count}, байтів: {bytes}). Нічого не записано.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Пробний запуск: у {target} вже є скіл; він замінюється лише на явний запит.
+skills.install	Install the skill {name} into {target}?	Встановити скіл {name} в {target}?
+skills.install	Installed the skill {name} into {target}.	Скіл {name} встановлено в {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Пробний запуск: скіл {name} було б видалено з {target}. Нічого не записано.
+skills.install	Remove the skill {name} from {target}?	Видалити скіл {name} з {target}?
+skills.install	Removed the skill {name} from {target}.	Скіл {name} видалено з {target}.
+	Coverage	Охоплення
+	Exact name	Точна назва
+	New executables	Нові виконувані файли
+	Origin	Походження
+	Policy version	Версія правил
+	Quality gate	Контроль якості

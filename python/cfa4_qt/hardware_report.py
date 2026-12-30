@@ -153,6 +153,19 @@ class AiUse:
                      _str(raw.get("reason")), display if isinstance(display, bool) else None)
 
 
+def ai_compute(raw: Any) -> dict[str, str]:
+    """``aiRuntime.devices``: the NVIDIA compute capability the AI service reads, by PCI address."""
+    found: dict[str, str] = {}
+    devices = _obj(raw).get("devices")
+    for d in devices if isinstance(devices, list) else []:
+        pci = _obj(_obj(d).get("topology")).get("pci_bus_id")
+        sm = _obj(_obj(_obj(_obj(d).get("compute")).get("architecture")).get("NvidiaSm"))
+        major, minor = sm.get("major"), sm.get("minor")
+        if isinstance(pci, str) and isinstance(major, int) and isinstance(minor, int):
+            found[pci] = f"{major}.{minor}"
+    return found
+
+
 @dataclass(frozen=True)
 class Device:
     kind: str

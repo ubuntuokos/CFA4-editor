@@ -6,9 +6,21 @@ from __future__ import annotations
 from typing import Any
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QLabel, QPushButton, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QDoubleSpinBox,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QTreeWidget,
+    QTreeWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
 
 from ..i18n import N_, fmt, tr
+
+TICKS_PER_SECOND = 254_016_000_000
+CLIP_ROLE = Qt.ItemDataRole.UserRole + 1
 
 VERDICTS = {
     "pass": N_("Passed"),
@@ -51,6 +63,14 @@ class CheckTab(QWidget):
         self.run_button.setObjectName("humanizer.check.run")
         self.run_button.clicked.connect(self.run_checks)
         layout.addWidget(self.run_button)
+        length = QHBoxLayout()
+        length.addWidget(QLabel(tr("Target length (seconds)")))
+        self.target = QDoubleSpinBox(self)
+        self.target.setObjectName("humanizer.check.target")
+        self.target.setRange(0.0, 1800.0)
+        self.target.setDecimals(1)
+        length.addWidget(self.target, 1)
+        layout.addLayout(length)
         self.tree = QTreeWidget()
         self.tree.setObjectName("humanizer.check.report")
         self.tree.setHeaderLabels([tr("Check"), tr("Result"), tr("Explanation")])
@@ -60,10 +80,20 @@ class CheckTab(QWidget):
         self.empty.hide()
         layout.addWidget(self.empty)
 
+    def params(self) -> dict[str, Any]:
+        """A target length applies to one narration: the selected one, else the first."""
+        item = self.tree.currentItem() or self.tree.topLevelItem(0)
+        if item is not None and item.parent() is not None:
+            item = item.parent()
+        clip = None if item is None else item.data(0, CLIP_ROLE)
+        if self.target.value() <= 0 or not isinstance(clip, int):
+            return {}
+        return {"clip": clip, "target": round(self.target.value() * TICKS_PER_SECOND)}
+
     def run_checks(self) -> None:
         self.engine.execute(
             "humanize.check",
-            {},
+            self.params(),
             on_reply=lambda reply, _b=None: self.show_report(reply),
             on_error=self.status.emit,
         )
@@ -75,6 +105,7 @@ class CheckTab(QWidget):
         for index, clip in enumerate(clips, 1):
             top = QTreeWidgetItem([fmt(tr("Narration {n}"), n=index), "", ""])
             top.setData(0, Qt.ItemDataRole.UserRole, clip.get("start"))
+            top.setData(0, CLIP_ROLE, clip.get("clip"))
             self.tree.addTopLevelItem(top)
             for finding in clip.get("findings", []):
                 check, verdict = finding.get("check", ""), finding.get("verdict", "")
@@ -84,6 +115,7 @@ class CheckTab(QWidget):
                 )
                 start = finding.get("start")
                 row.setData(0, Qt.ItemDataRole.UserRole, clip.get("start") if start is None else start)
+                row.setToolTip(2, row.text(2))  # the column is narrower than the sentence
                 top.addChild(row)
             top.setExpanded(True)
         for column in range(2):

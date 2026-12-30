@@ -58,6 +58,8 @@ overrides:
       - python3-pyside6.qtwidgets (>= 6.10)
       - python3-pyside6.qtnetwork (>= 6.10)
       - python3-pyside6.qttest (>= 6.10)
+      # the skill manager's audit log (CFA4-SKILLS-PLAN-001 D55)
+      - python3-psycopg (>= 3.2)
     recommends:
       # the live studio (CFA4-LIVE-STUDIO-001 S0p): libobs 33 and the studio host, in a separate package
       - cfa4-live-studio
@@ -107,6 +109,9 @@ contents:
   - src: ${STAGE}/usr/lib/cfa4/python/
     dst: /usr/lib/cfa4/python/
     type: tree
+  - src: ${STAGE}/usr/lib/cfa4/skills/install-scanner
+    dst: /usr/lib/cfa4/skills/install-scanner
+    file_info: { mode: 0755 }
   # CFA4's FFmpeg ${CFA4_FFMPEG_VERSION}, isolated from the system FFmpeg (ADR 0005, owner decision 2026-10-25),
   # with its licences and source information in share/doc/ffmpeg.
   - src: ${FFMPEG_DEB}/opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}/

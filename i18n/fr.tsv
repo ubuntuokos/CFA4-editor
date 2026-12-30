@@ -7500,3 +7500,92 @@
 	Minimum then Maximum	Minimum puis maximum
 	Maximum then Minimum	Maximum puis minimum
 	Color and Alpha	Couleur et alpha
+	Picture (lip sync)	Image (synchro labiale)
+	Lip sync is not available yet	La synchronisation labiale n’est pas encore disponible
+	AI service: compute capability {version}	Service d’IA : capacité de calcul {version}
+	Activate Skill	Activer le skill
+	Deactivate Skill	Désactiver le skill
+	Delete Skill	Supprimer le skill
+	Evaluate Skill Gate	Évaluer la porte qualité du skill
+	Import Skill…	Importer un skill…
+	Install Skill into Harness	Installer un skill dans le harness
+	Uninstall Skill from Harness	Désinstaller un skill du harness
+	List Skills	Lister les skills
+	Quarantine Skill	Mettre le skill en quarantaine
+	Release Skill from Quarantine	Sortir le skill de la quarantaine
+	Scan Skill for Security Issues	Analyser la sécurité du skill
+	Skill Report	Rapport du skill
+	Skill State	État de la compétence
+	Validate Skill	Valider le skill
+	Quarantined	En quarantaine
+skills.error	AUDIT_UNAVAILABLE	Le journal d'audit n'est pas accessible en écriture, l'action ne peut donc pas être exécutée.
+skills.error	SCANNER_MISSING	Le scanner de sécurité n'est pas installé ; l'analyse n'a pas été exécutée.
+skills.error	SKILLQA_BAD_ARGUMENTS	Paramètres non valides.
+skills.error	SKILLQA_INTERNAL	Erreur interne lors de l'analyse du skill.
+skills.error	SKILLQA_OUTPUT_INVALID	La sortie de l'analyse du skill n'est pas valide et n'est pas acceptée.
+skills.error	SKILLQA_POLICY_INVALID	Le fichier de règles de la porte qualité n'est pas valide.
+skills.error	SKILLQA_REVIEW_INVALID	Le certificat de revue n'est pas valide.
+skills.error	SKILLQA_TIMEOUT	L'analyse du skill a dépassé le délai.
+skills.error	SKILL_AMBIGUOUS_ID	L'identifiant correspond à plusieurs skills ; donnez-en davantage.
+skills.error	SKILL_BAD_TRANSITION	Cette action n'est pas autorisée depuis l'état actuel.
+skills.error	SKILL_BLOCKED	La porte qualité a bloqué le skill ; il ne peut pas être activé.
+skills.error	SKILL_CONFIRM_REQUIRED	L'action nécessite une confirmation explicite.
+skills.error	SKILL_INVALID_ARCHIVE	Le paquet du skill n'est pas valide ou illisible.
+skills.error	SKILL_IO_ERROR	Échec d'une opération sur fichier pendant la gestion du skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Le skill dépasse la limite de taille ou de nombre de fichiers autorisée.
+skills.error	SKILL_NOT_FOUND	Skill introuvable.
+skills.error	SKILL_PATH_ESCAPE	Le skill sortirait de son propre répertoire (chemin interdit ou lien symbolique).
+skills.error	SKILL_UNKNOWN_ID	Aucun skill avec cet identifiant dans le registre.
+	Files	Fichiers
+	Validated	Validé
+	Reviewed	Relu
+	Review queue	File de relecture
+	Released	Libéré
+	Skill Manager	Gestionnaire de skills
+	Import File…	Importer un fichier…
+	Import Folder…	Importer un dossier…
+	Finding	Constat
+	Harness	Harnais
+	Uninstall…	Désinstaller…
+	Installs	Installations
+	Scan	Analyser
+	Evaluate gate	Évaluer le contrôle qualité
+	Deactivate	Désactiver
+	Quarantine…	Mettre en quarantaine…
+	Activate…	Activer…
+	Release…	Libérer…
+	Release this skill from quarantine?	Libérer ce skill de la quarantaine ?
+	Delete this skill and its reports? This cannot be undone.	Supprimer ce skill et ses rapports ? Cette action est irréversible.
+	Working…	Traitement en cours…
+	No skills. Import a skill file or folder.	Aucun skill. Importez un fichier ou un dossier de skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Le rapport montre le skill tel qu’il était à sa création ; l’évaluation du contrôle qualité en crée un nouveau.
+	Changes since the previous version:	Changements depuis la version précédente :
+	Allowed tools	Outils autorisés
+	Reason for quarantine:	Motif de la quarantaine :
+	The gate did not pass. Give the reason for overriding it:	Le contrôle qualité a échoué. Indiquez le motif pour passer outre :
+	Activate this skill?	Activer ce skill ?
+	User folder	Dossier utilisateur
+	Project folder	Dossier du projet
+	Install for Claude Code into:	Installer pour Claude Code dans :
+	Skill Manager…	Gestionnaire de skills…
+skills.error	INSTALL_NOT_APPROVED	Le skill n’a pas réussi le contrôle qualité et ne peut pas être installé.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Ce harnais n’a pas de chemin d’installation testé ; seul le dossier de skills de Claude Code est pris en charge.
+skills.error	INSTALL_EXISTS	Un skill de ce nom est déjà installé ; il n’est remplacé que sur demande explicite.
+skills.error	INSTALL_PATH_ESCAPE	La cible d’installation sortirait du dossier de skills autorisé.
+skills.error	INSTALL_HASH_MISMATCH	Le contenu diffère de l’état vérifié, l’opération a été arrêtée.
+skills.error	UNINSTALL_NOT_OURS	CFA4 n’a pas installé ce skill, il n’est donc pas supprimé.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Une copie installée est restée, car elle a été modifiée ou ne peut pas être supprimée. Vérifiez-la à la main.
+skills.error	SKILL_STILL_INSTALLED	Le skill est encore installé et ne peut pas être supprimé. Désinstallez-le, désactivez-le ou mettez-le en quarantaine d’abord.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Simulation : le skill {name} serait installé dans {target} ({count} fichiers, {bytes} octets). Rien n’a été écrit.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Simulation : un skill existe déjà dans {target} ; il n’est remplacé que sur demande explicite.
+skills.install	Install the skill {name} into {target}?	Installer le skill {name} dans {target} ?
+skills.install	Installed the skill {name} into {target}.	Skill {name} installé dans {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Simulation : le skill {name} serait supprimé de {target}. Rien n’a été écrit.
+skills.install	Remove the skill {name} from {target}?	Supprimer le skill {name} de {target} ?
+skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de {target}.
+	Coverage	Couverture
+	Exact name	Nom exact
+	New executables	Nouveaux exécutables
+	Origin	Origine
+	Policy version	Version des règles
+	Quality gate	Contrôle qualité

@@ -7495,3 +7495,92 @@ export.summary	Low	laag
 	Minimum then Maximum	Eerst minimum, dan maximum
 	Maximum then Minimum	Eerst maximum, dan minimum
 	Color and Alpha	Kleur en alfa
+	Picture (lip sync)	Beeld (lipsync)
+	Lip sync is not available yet	Lipsynchronisatie is nog niet beschikbaar
+	AI service: compute capability {version}	AI-dienst: rekencapaciteit {version}
+	Activate Skill	Skill activeren
+	Deactivate Skill	Skill deactiveren
+	Delete Skill	Skill verwijderen
+	Evaluate Skill Gate	Kwaliteitspoort van skill evalueren
+	Import Skill…	Skill importeren…
+	Install Skill into Harness	Skill in de harness installeren
+	Uninstall Skill from Harness	Skill uit de harness verwijderen
+	List Skills	Skills weergeven
+	Quarantine Skill	Skill in quarantaine plaatsen
+	Release Skill from Quarantine	Skill uit quarantaine halen
+	Scan Skill for Security Issues	Skill scannen op beveiligingsproblemen
+	Skill Report	Skillrapport
+	Skill State	Skillstatus
+	Validate Skill	Skill valideren
+	Quarantined	In quarantaine
+skills.error	AUDIT_UNAVAILABLE	Het auditlogboek is niet beschrijfbaar, dus de actie kan niet worden uitgevoerd.
+skills.error	SCANNER_MISSING	De beveiligingsscanner is niet geïnstalleerd; de controle is niet uitgevoerd.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ongeldige parameters.
+skills.error	SKILLQA_INTERNAL	Interne fout bij de skillcontrole.
+skills.error	SKILLQA_OUTPUT_INVALID	De uitvoer van de skillcontrole is ongeldig en wordt niet geaccepteerd.
+skills.error	SKILLQA_POLICY_INVALID	Het regelbestand van de kwaliteitspoort is ongeldig.
+skills.error	SKILLQA_REVIEW_INVALID	Het beoordelingscertificaat is ongeldig.
+skills.error	SKILLQA_TIMEOUT	De skillcontrole heeft de tijdslimiet overschreden.
+skills.error	SKILL_AMBIGUOUS_ID	De id komt overeen met meerdere skills; geef er meer van op.
+skills.error	SKILL_BAD_TRANSITION	Deze actie is vanuit de huidige status niet toegestaan.
+skills.error	SKILL_BLOCKED	De kwaliteitspoort heeft de skill geblokkeerd; activeren kan niet.
+skills.error	SKILL_CONFIRM_REQUIRED	De actie vereist uitdrukkelijke bevestiging.
+skills.error	SKILL_INVALID_ARCHIVE	Het skillpakket is ongeldig of onleesbaar.
+skills.error	SKILL_IO_ERROR	Bestandsbewerking mislukt tijdens het beheren van de skill.
+skills.error	SKILL_LIMIT_EXCEEDED	De skill overschrijdt de toegestane grootte of het toegestane aantal bestanden.
+skills.error	SKILL_NOT_FOUND	Skill niet gevonden.
+skills.error	SKILL_PATH_ESCAPE	De skill zou zijn eigen map verlaten (verboden pad of symbolische koppeling).
+skills.error	SKILL_UNKNOWN_ID	Er is geen skill met deze id in het register.
+	Files	Bestanden
+	Validated	Gevalideerd
+	Reviewed	Beoordeeld
+	Review queue	Beoordelingswachtrij
+	Released	Vrijgegeven
+	Skill Manager	Skillbeheer
+	Import File…	Bestand importeren…
+	Import Folder…	Map importeren…
+	Finding	Bevinding
+	Harness	Harness
+	Uninstall…	Verwijderen van installatie…
+	Installs	Installaties
+	Scan	Scannen
+	Evaluate gate	Kwaliteitspoort beoordelen
+	Deactivate	Deactiveren
+	Quarantine…	In quarantaine…
+	Activate…	Activeren…
+	Release…	Vrijgeven…
+	Release this skill from quarantine?	Deze skill uit quarantaine vrijgeven?
+	Delete this skill and its reports? This cannot be undone.	Deze skill en de rapporten verwijderen? Dit kan niet ongedaan worden gemaakt.
+	Working…	Bezig…
+	No skills. Import a skill file or folder.	Geen skills. Importeer een skillbestand of -map.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Het rapport toont de skill zoals die was bij het maken ervan; het beoordelen van de kwaliteitspoort maakt een nieuw rapport.
+	Changes since the previous version:	Wijzigingen ten opzichte van de vorige versie:
+	Allowed tools	Toegestane hulpmiddelen
+	Reason for quarantine:	Reden voor quarantaine:
+	The gate did not pass. Give the reason for overriding it:	De kwaliteitspoort is niet gehaald. Geef de reden om dit te negeren:
+	Activate this skill?	Deze skill activeren?
+	User folder	Gebruikersmap
+	Project folder	Projectmap
+	Install for Claude Code into:	Installeren voor Claude Code in:
+	Skill Manager…	Skillbeheer…
+skills.error	INSTALL_NOT_APPROVED	De skill heeft de kwaliteitspoort niet gehaald en kan niet worden geïnstalleerd.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Deze harness heeft geen getest installatiepad; alleen de skillmap van Claude Code wordt ondersteund.
+skills.error	INSTALL_EXISTS	Er is al een skill met die naam geïnstalleerd; die wordt alleen op uitdrukkelijk verzoek overschreven.
+skills.error	INSTALL_PATH_ESCAPE	Het installatiedoel zou buiten de toegestane skillmap vallen.
+skills.error	INSTALL_HASH_MISMATCH	De inhoud wijkt af van de gecontroleerde toestand, de bewerking is gestopt.
+skills.error	UNINSTALL_NOT_OURS	CFA4 heeft deze skill niet geïnstalleerd en verwijdert hem daarom niet.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Een geïnstalleerde kopie is blijven staan omdat die is gewijzigd of niet kan worden verwijderd. Controleer handmatig.
+skills.error	SKILL_STILL_INSTALLED	De skill is nog geïnstalleerd en kan niet worden gewist. Verwijder de installatie, deactiveer of zet in quarantaine.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Proefrun: skill {name} zou in {target} worden geïnstalleerd ({count} bestanden, {bytes} bytes). Er is niets geschreven.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Proefrun: er staat al een skill in {target}; die wordt alleen op uitdrukkelijk verzoek vervangen.
+skills.install	Install the skill {name} into {target}?	Skill {name} in {target} installeren?
+skills.install	Installed the skill {name} into {target}.	Skill {name} geïnstalleerd in {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Proefrun: skill {name} zou uit {target} worden verwijderd. Er is niets geschreven.
+skills.install	Remove the skill {name} from {target}?	Skill {name} uit {target} verwijderen?
+skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd uit {target}.
+	Coverage	Dekking
+	Exact name	Exacte naam
+	New executables	Nieuwe uitvoerbare bestanden
+	Origin	Herkomst
+	Policy version	Beleidsversie
+	Quality gate	Kwaliteitspoort

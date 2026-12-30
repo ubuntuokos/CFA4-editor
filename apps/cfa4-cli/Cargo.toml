@@ -30,6 +30,9 @@ face = ["cfa4-engine/yunet", "cfa4-engine/speech-download"]
 # Natural Text to Speech voices (Kokoro-82M on the CPU). The Qt GUI's `cfa4-cli serve` engine
 # needs this feature; the model is never bundled (R4.7).
 neural-voices = ["cfa4-engine/neural-voices"]
+# `assurance.*` and `cfa4-cli assurance` (CFA4-AUDIT-PROJECT-001): a developer tool, not in the
+# user packages (plan D-1).
+assurance = ["cfa4-store/assurance"]
 
 [dependencies]
 sha2 = { workspace = true }

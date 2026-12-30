@@ -1,0 +1,24 @@
+{
+  "schema": "cfa4-assurance-profile-v1",
+  "id": "full",
+  "title": "Teljes audit",
+  "groups": [
+    "ARCH",
+    "MOD",
+    "API",
+    "INT",
+    "DB",
+    "MEDIA",
+    "AI",
+    "MODEL",
+    "GPU",
+    "PERF",
+    "SEC",
+    "LIC",
+    "TEST",
+    "PKG",
+    "REL",
+    "REPO",
+    "DOC"
+  ]
+}

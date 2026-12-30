@@ -7498,3 +7498,92 @@ export.summary	Low	žema
 	Minimum then Maximum	Minimumas, tada maksimumas
 	Maximum then Minimum	Maksimumas, tada minimumas
 	Color and Alpha	Spalva ir alfa
+	Picture (lip sync)	Vaizdas (lūpų sinchronizacija)
+	Lip sync is not available yet	Lūpų sinchronizacija dar negalima
+	AI service: compute capability {version}	DI paslauga: skaičiavimo galimybės {version}
+	Activate Skill	Aktyvuoti skill
+	Deactivate Skill	Išjungti skill
+	Delete Skill	Ištrinti skill
+	Evaluate Skill Gate	Įvertinti skill kokybės vartus
+	Import Skill…	Importuoti skill…
+	Install Skill into Harness	Įdiegti skill į harness
+	Uninstall Skill from Harness	Pašalinti skill iš harness
+	List Skills	Rodyti skill sąrašą
+	Quarantine Skill	Pateikti skill į karantiną
+	Release Skill from Quarantine	Išimti skill iš karantino
+	Scan Skill for Security Issues	Tikrinti skill saugumą
+	Skill Report	Skill ataskaita
+	Skill State	Įgūdžio būsena
+	Validate Skill	Patikrinti skill
+	Quarantined	Karantine
+skills.error	AUDIT_UNAVAILABLE	Audito žurnalo rašyti negalima, todėl veiksmo atlikti nepavyksta.
+skills.error	SCANNER_MISSING	Saugos skaitytuvas neįdiegtas; patikra nevykdyta.
+skills.error	SKILLQA_BAD_ARGUMENTS	Netinkami parametrai.
+skills.error	SKILLQA_INTERNAL	Vidinė skillo patikros klaida.
+skills.error	SKILLQA_OUTPUT_INVALID	Skillo patikros išvestis netinkama ir nepriimama.
+skills.error	SKILLQA_POLICY_INVALID	Kokybės vartų taisyklių failas netinkamas.
+skills.error	SKILLQA_REVIEW_INVALID	Peržiūros sertifikatas netinkamas.
+skills.error	SKILLQA_TIMEOUT	Skillo patikra viršijo laiko ribą.
+skills.error	SKILL_AMBIGUOUS_ID	Identifikatorius atitinka kelis skillus; nurodykite daugiau.
+skills.error	SKILL_BAD_TRANSITION	Šis veiksmas iš dabartinės būsenos neleidžiamas.
+skills.error	SKILL_BLOCKED	Kokybės vartai užblokavo skillą; jo aktyvuoti negalima.
+skills.error	SKILL_CONFIRM_REQUIRED	Veiksmui reikia aiškaus patvirtinimo.
+skills.error	SKILL_INVALID_ARCHIVE	Skillo paketas netinkamas arba neperskaitomas.
+skills.error	SKILL_IO_ERROR	Failo operacija nepavyko tvarkant skillą.
+skills.error	SKILL_LIMIT_EXCEEDED	Skillas viršija leidžiamą dydį arba failų skaičių.
+skills.error	SKILL_NOT_FOUND	Skillas nerastas.
+skills.error	SKILL_PATH_ESCAPE	Skillas išeitų iš savo katalogo (draudžiamas kelias arba simbolinė nuoroda).
+skills.error	SKILL_UNKNOWN_ID	Registre nėra skillo su šiuo identifikatoriumi.
+	Files	Failai
+	Validated	Patikrinta
+	Reviewed	Peržiūrėta
+	Review queue	Peržiūros eilė
+	Released	Paleista
+	Skill Manager	Skill tvarkytuvė
+	Import File…	Importuoti failą…
+	Import Folder…	Importuoti aplanką…
+	Finding	Radinys
+	Harness	Harness
+	Uninstall…	Išdiegti…
+	Installs	Įdiegimai
+	Scan	Nuskaityti
+	Evaluate gate	Įvertinti kokybės vartus
+	Deactivate	Išjungti
+	Quarantine…	Perkelti į karantiną…
+	Activate…	Aktyvinti…
+	Release…	Paleisti…
+	Release this skill from quarantine?	Paleisti šį skill iš karantino?
+	Delete this skill and its reports? This cannot be undone.	Ištrinti šį skill ir jo ataskaitas? Šio veiksmo atšaukti negalima.
+	Working…	Vykdoma…
+	No skills. Import a skill file or folder.	Skill nėra. Importuokite skill failą arba aplanką.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Ataskaita rodo, koks skill buvo ją kuriant; įvertinus vartus sukuriama nauja.
+	Changes since the previous version:	Pakeitimai nuo ankstesnės versijos:
+	Allowed tools	Leidžiami įrankiai
+	Reason for quarantine:	Karantino priežastis:
+	The gate did not pass. Give the reason for overriding it:	Vartai nepraeiti. Nurodykite, kodėl jų nepaisote:
+	Activate this skill?	Aktyvinti šį skill?
+	User folder	Naudotojo aplankas
+	Project folder	Projekto aplankas
+	Install for Claude Code into:	Įdiegti Claude Code į:
+	Skill Manager…	Skill tvarkytuvė…
+skills.error	INSTALL_NOT_APPROVED	Skill nepraėjo kokybės vartų ir negali būti įdiegtas.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Šis harness neturi išbandyto diegimo kelio; palaikomas tik Claude Code skill aplankas.
+skills.error	INSTALL_EXISTS	Tokio pavadinimo skill jau įdiegtas; jis perrašomas tik aiškiai paprašius.
+skills.error	INSTALL_PATH_ESCAPE	Diegimo vieta būtų už leidžiamo skill aplanko ribų.
+skills.error	INSTALL_HASH_MISMATCH	Turinys skiriasi nuo patikrintos būsenos, veiksmas sustabdytas.
+skills.error	UNINSTALL_NOT_OURS	CFA4 šio skill neįdiegė, todėl jo nešalina.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Įdiegta kopija liko, nes ji pakeista arba jos negalima pašalinti. Patikrinkite rankiniu būdu.
+skills.error	SKILL_STILL_INSTALLED	Skill vis dar įdiegtas ir jo ištrinti negalima. Pirma išdiekite, išjunkite arba perkelkite į karantiną.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Bandymas: skill {name} būtų įdiegtas į {target} ({count} failų, {bytes} baitų). Nieko neįrašyta.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Bandymas: {target} jau yra skill; jis pakeičiamas tik aiškiai paprašius.
+skills.install	Install the skill {name} into {target}?	Įdiegti skill {name} į {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} įdiegtas į {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Bandymas: skill {name} būtų pašalintas iš {target}. Nieko neįrašyta.
+skills.install	Remove the skill {name} from {target}?	Pašalinti skill {name} iš {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas iš {target}.
+	Coverage	Aprėptis
+	Exact name	Tikslus pavadinimas
+	New executables	Nauji vykdomieji failai
+	Origin	Kilmė
+	Policy version	Taisyklių versija
+	Quality gate	Kokybės vartai

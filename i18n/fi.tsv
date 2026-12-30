@@ -7497,3 +7497,92 @@ export.summary	Low	matala
 	Minimum then Maximum	Ensin minimi, sitten maksimi
 	Maximum then Minimum	Ensin maksimi, sitten minimi
 	Color and Alpha	Väri ja alfa
+	Picture (lip sync)	Kuva (huulisynkronointi)
+	Lip sync is not available yet	Huulisynkronointi ei ole vielä käytettävissä
+	AI service: compute capability {version}	Tekoälypalvelu: laskentakyky {version}
+	Activate Skill	Aktivoi skill
+	Deactivate Skill	Poista skill käytöstä
+	Delete Skill	Poista skill
+	Evaluate Skill Gate	Arvioi skillin laatuportti
+	Import Skill…	Tuo skill…
+	Install Skill into Harness	Asenna skill harnessiin
+	Uninstall Skill from Harness	Poista skill harnessista
+	List Skills	Luettele skillit
+	Quarantine Skill	Aseta skill karanteeniin
+	Release Skill from Quarantine	Vapauta skill karanteenista
+	Scan Skill for Security Issues	Tarkista skillin tietoturva
+	Skill Report	Skill-raportti
+	Skill State	Taidon tila
+	Validate Skill	Validoi skill
+	Quarantined	Karanteenissa
+skills.error	AUDIT_UNAVAILABLE	Auditointilokiin ei voi kirjoittaa, joten toimintoa ei voida suorittaa.
+skills.error	SCANNER_MISSING	Tietoturvaskanneria ei ole asennettu; tarkistusta ei suoritettu.
+skills.error	SKILLQA_BAD_ARGUMENTS	Virheelliset parametrit.
+skills.error	SKILLQA_INTERNAL	Skill-tarkistuksen sisäinen virhe.
+skills.error	SKILLQA_OUTPUT_INVALID	Skill-tarkistuksen tuloste on virheellinen eikä sitä hyväksytä.
+skills.error	SKILLQA_POLICY_INVALID	Laatuportin sääntötiedosto on virheellinen.
+skills.error	SKILLQA_REVIEW_INVALID	Tarkastustodistus on virheellinen.
+skills.error	SKILLQA_TIMEOUT	Skill-tarkistus ylitti aikarajan.
+skills.error	SKILL_AMBIGUOUS_ID	Tunniste vastaa useaa skilliä; anna siitä enemmän.
+skills.error	SKILL_BAD_TRANSITION	Toiminto ei ole sallittu nykyisestä tilasta.
+skills.error	SKILL_BLOCKED	Laatuportti esti skillin; sitä ei voi ottaa käyttöön.
+skills.error	SKILL_CONFIRM_REQUIRED	Toiminto vaatii nimenomaisen vahvistuksen.
+skills.error	SKILL_INVALID_ARCHIVE	Skill-paketti on virheellinen tai lukukelvoton.
+skills.error	SKILL_IO_ERROR	Tiedostotoiminto epäonnistui skilliä hallittaessa.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill ylittää sallitun koon tai tiedostomäärän.
+skills.error	SKILL_NOT_FOUND	Skilliä ei löytynyt.
+skills.error	SKILL_PATH_ESCAPE	Skill poistuisi omasta hakemistostaan (kielletty polku tai symbolinen linkki).
+skills.error	SKILL_UNKNOWN_ID	Rekisterissä ei ole skilliä tällä tunnisteella.
+	Files	Tiedostot
+	Validated	Vahvistettu
+	Reviewed	Tarkistettu
+	Review queue	Tarkistusjono
+	Released	Vapautettu
+	Skill Manager	Skillien hallinta
+	Import File…	Tuo tiedosto…
+	Import Folder…	Tuo kansio…
+	Finding	Havainto
+	Harness	Harness
+	Uninstall…	Poista asennus…
+	Installs	Asennukset
+	Scan	Skannaa
+	Evaluate gate	Arvioi laatuportti
+	Deactivate	Poista käytöstä
+	Quarantine…	Siirrä karanteeniin…
+	Activate…	Ota käyttöön…
+	Release…	Vapauta…
+	Release this skill from quarantine?	Vapautetaanko tämä skill karanteenista?
+	Delete this skill and its reports? This cannot be undone.	Poistetaanko tämä skill ja sen raportit? Toimintoa ei voi perua.
+	Working…	Käsitellään…
+	No skills. Import a skill file or folder.	Ei skillejä. Tuo skill-tiedosto tai -kansio.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Raportti näyttää skillin sellaisena kuin se oli raportin luontihetkellä; laatuportin arviointi luo uuden.
+	Changes since the previous version:	Muutokset edelliseen versioon:
+	Allowed tools	Sallitut työkalut
+	Reason for quarantine:	Karanteenin syy:
+	The gate did not pass. Give the reason for overriding it:	Laatuporttia ei läpäisty. Anna syy sen ohittamiseen:
+	Activate this skill?	Otetaanko tämä skill käyttöön?
+	User folder	Käyttäjän kansio
+	Project folder	Projektikansio
+	Install for Claude Code into:	Asenna Claude Codelle kohteeseen:
+	Skill Manager…	Skillien hallinta…
+skills.error	INSTALL_NOT_APPROVED	Skill ei läpäissyt laatuporttia, eikä sitä voi asentaa.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Tälle harnessille ei ole testattua asennuspolkua; vain Claude Coden skill-kansiota tuetaan.
+skills.error	INSTALL_EXISTS	Samanniminen skill on jo asennettu; se korvataan vain erillisestä pyynnöstä.
+skills.error	INSTALL_PATH_ESCAPE	Asennuskohde menisi sallitun skill-kansion ulkopuolelle.
+skills.error	INSTALL_HASH_MISMATCH	Sisältö poikkeaa tarkistetusta tilasta, toiminto keskeytettiin.
+skills.error	UNINSTALL_NOT_OURS	CFA4 ei asentanut tätä skilliä, joten sitä ei poisteta.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Asennettu kopio jäi, koska sitä on muutettu tai sitä ei voi poistaa. Tarkista käsin.
+skills.error	SKILL_STILL_INSTALLED	Skill on yhä asennettu eikä sitä voi hävittää. Poista asennus, poista käytöstä tai siirrä karanteeniin ensin.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Koeajo: skill {name} asennettaisiin kohteeseen {target} ({count} tiedostoa, {bytes} tavua). Mitään ei kirjoitettu.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Koeajo: kohteessa {target} on jo skill; se korvataan vain erillisestä pyynnöstä.
+skills.install	Install the skill {name} into {target}?	Asennetaanko skill {name} kohteeseen {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} asennettu kohteeseen {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Koeajo: skill {name} poistettaisiin kohteesta {target}. Mitään ei kirjoitettu.
+skills.install	Remove the skill {name} from {target}?	Poistetaanko skill {name} kohteesta {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu kohteesta {target}.
+	Coverage	Kattavuus
+	Exact name	Tarkka nimi
+	New executables	Uudet suoritettavat tiedostot
+	Origin	Alkuperä
+	Policy version	Sääntöversio
+	Quality gate	Laatuportti
