@@ -7700,3 +7700,5 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Turbulence	Türbülans
 	Turbulence Speed	Türbülans hızı
 	Swirl	Girdap
+	Link offset (µs)	Bağlantı kayması (µs)
+	The file could not be read.	Dosya okunamadı.

@@ -7701,3 +7701,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Turbulence	Turbulenssi
 	Turbulence Speed	Turbulenssin nopeus
 	Swirl	Pyörre
+	Link offset (µs)	Linkin siirtymä (µs)
+	The file could not be read.	Tiedostoa ei voitu lukea.

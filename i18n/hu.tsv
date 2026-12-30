@@ -8054,3 +8054,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Turbulence	Turbulencia
 	Turbulence Speed	Turbulencia sebessége
 	Swirl	Örvény
+	Link offset (µs)	Kapcsolati eltolás (µs)
+	The file could not be read.	A fájl nem olvasható.

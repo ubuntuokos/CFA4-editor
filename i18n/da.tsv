@@ -7701,3 +7701,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Turbulence	Turbulens
 	Turbulence Speed	Turbulenshastighed
 	Swirl	Hvirvel
+	Link offset (µs)	Linkforskydning (µs)
+	The file could not be read.	Filen kunne ikke læses.

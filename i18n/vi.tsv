@@ -7699,3 +7699,5 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Turbulence	Nhiễu loạn
 	Turbulence Speed	Tốc độ nhiễu loạn
 	Swirl	Xoáy
+	Link offset (µs)	Độ lệch liên kết (µs)
+	The file could not be read.	Không thể đọc tệp.

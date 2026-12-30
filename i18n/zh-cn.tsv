@@ -7697,3 +7697,5 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Turbulence	湍流
 	Turbulence Speed	湍流速度
 	Swirl	旋涡
+	Link offset (µs)	链路偏移 (µs)
+	The file could not be read.	无法读取该文件。

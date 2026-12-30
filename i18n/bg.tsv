@@ -7702,3 +7702,5 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Turbulence	Турбулентност
 	Turbulence Speed	Скорост на турбулентността
 	Swirl	Завихряне
+	Link offset (µs)	Отместване на връзката (µs)
+	The file could not be read.	Файлът не можа да бъде прочетен.

@@ -7682,3 +7682,5 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Turbulence	Турбулентність
 	Turbulence Speed	Швидкість турбулентності
 	Swirl	Вир
+	Link offset (µs)	Зміщення каналу (µs)
+	The file could not be read.	Не вдалося прочитати файл.

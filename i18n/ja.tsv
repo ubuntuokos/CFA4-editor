@@ -7708,3 +7708,5 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Turbulence	乱流
 	Turbulence Speed	乱流の速度
 	Swirl	渦
+	Link offset (µs)	リンクオフセット (µs)
+	The file could not be read.	ファイルを読み込めませんでした。

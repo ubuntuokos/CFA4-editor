@@ -7699,3 +7699,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Turbulence	Turbulence
 	Turbulence Speed	Rychlost turbulence
 	Swirl	Vír
+	Link offset (µs)	Posun linky (µs)
+	The file could not be read.	Soubor nelze přečíst.

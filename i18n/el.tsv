@@ -7701,3 +7701,5 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Turbulence	Αναταράξεις
 	Turbulence Speed	Ταχύτητα αναταράξεων
 	Swirl	Δίνη
+	Link offset (µs)	Μετατόπιση συνδέσμου (µs)
+	The file could not be read.	Δεν ήταν δυνατή η ανάγνωση του αρχείου.

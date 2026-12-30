@@ -7701,3 +7701,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Turbulence	Турбуленттілік
 	Turbulence Speed	Турбуленттілік жылдамдығы
 	Swirl	Құйын
+	Link offset (µs)	Байланыс жылжуы (µs)
+	The file could not be read.	Файлды оқу мүмкін болмады.

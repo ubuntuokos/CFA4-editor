@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Turbulence	난류
 	Turbulence Speed	난류 속도
 	Swirl	소용돌이
+	Link offset (µs)	링크 오프셋 (µs)
+	The file could not be read.	파일을 읽을 수 없습니다.

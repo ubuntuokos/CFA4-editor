@@ -7702,3 +7702,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Turbulence	Turbulencija
 	Turbulence Speed	Turbulencijos greitis
 	Swirl	Sūkurys
+	Link offset (µs)	Ryšio poslinkis (µs)
+	The file could not be read.	Nepavyko nuskaityti failo.

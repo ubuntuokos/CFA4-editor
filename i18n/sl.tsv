@@ -7702,3 +7702,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Turbulence	Turbulenca
 	Turbulence Speed	Hitrost turbulence
 	Swirl	Vrtinec
+	Link offset (µs)	Zamik povezave (µs)
+	The file could not be read.	Datoteke ni bilo mogoče prebrati.

@@ -7702,3 +7702,5 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Turbulence	ტურბულენტობა
 	Turbulence Speed	ტურბულენტობის სიჩქარე
 	Swirl	გრიგალი
+	Link offset (µs)	ბმულის წანაცვლება (µs)
+	The file could not be read.	ფაილის წაკითხვა ვერ მოხერხდა.

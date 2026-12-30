@@ -7726,3 +7726,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Turbulence	Turbulencia
 	Turbulence Speed	Velocidad de turbulencia
 	Swirl	Remolino
+	Link offset (µs)	Desfase del enlace (µs)
+	The file could not be read.	No se pudo leer el archivo.
