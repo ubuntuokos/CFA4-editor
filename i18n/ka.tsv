@@ -7447,3 +7447,28 @@ export.summary	Low	დაბალი
 	CFA4 Quick Clip	CFA4 სწრაფი კლიპი
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	ჰაერის წინააღმდეგობა
+	Check narration	ნარაციის შემოწმება
+	The sequence has no narration clips	სეკვენციაში ნარაციის კლიპები არ არის
+	Narration {n}	ნარაცია {n}
+	Partly	ნაწილობრივ
+	Differs	განსხვავდება
+	Cannot be checked	შემოწმება შეუძლებელია
+	Captions and speech	სუბტიტრები და მეტყველება
+	Speech length	მეტყველების ხანგრძლივობა
+	Protected content in the audio	დაცული შიგთავსი ხმაში
+	Character voice	პერსონაჟის ხმა
+	Audio and picture offset	ხმისა და გამოსახულების აცდენა
+	The voice gave no word times	ხმამ სიტყვების დრო არ მოგვცა
+	There are no captions over the narration	ნარაციის თავზე სუბტიტრები არ არის
+	The captions and the speech say different words	სუბტიტრებსა და მეტყველებაში სხვადასხვა სიტყვაა
+	A caption starts more than 200 ms from its speech	სუბტიტრი მეტყველებიდან 200 მწ-ზე მეტი აცდენით იწყება
+	The captions follow the speech	სუბტიტრები მეტყველებას მიჰყვება
+	The speech is within 5% of the target length	მეტყველება სამიზნე ხანგრძლივობიდან 5%-ის ფარგლებშია
+	The speech misses the target length by more than 5%	მეტყველება სამიზნე ხანგრძლივობას 5%-ზე მეტით სცდება
+	No target length was given	სამიზნე ხანგრძლივობა მითითებული არ არის
+	The narration audio has no transcript	ნარაციის ხმას ტრანსკრიპტი არ აქვს
+	Some protected content was not recognised in the audio	დაცული შიგთავსის ნაწილი ხმაში ვერ ამოიცნო
+	The protected content is recognised in the audio	დაცული შიგთავსი ხმაში ამოიცნობა
+	There are no character voice profiles	პერსონაჟების ხმის პროფილები არ არის
+	Audio and picture offset needs a person to review it	ხმისა და გამოსახულების აცდენა ადამიანმა უნდა შეამოწმოს
+	Explanation	განმარტება

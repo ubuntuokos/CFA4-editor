@@ -7438,3 +7438,28 @@
 	CFA4 Quick Clip	CFA4 빠른 클립
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	공기 저항
+	Check narration	내레이션 점검
+	The sequence has no narration clips	시퀀스에 내레이션 클립이 없습니다
+	Narration {n}	내레이션 {n}
+	Partly	일부
+	Differs	불일치
+	Cannot be checked	점검할 수 없음
+	Captions and speech	자막과 음성
+	Speech length	발화 길이
+	Protected content in the audio	오디오의 보호 내용
+	Character voice	등장인물 목소리
+	Audio and picture offset	음성과 영상의 어긋남
+	The voice gave no word times	음성이 단어 시간을 제공하지 않았습니다
+	There are no captions over the narration	내레이션 위에 자막이 없습니다
+	The captions and the speech say different words	자막과 음성의 단어가 다릅니다
+	A caption starts more than 200 ms from its speech	자막 시작이 음성과 200ms 넘게 어긋납니다
+	The captions follow the speech	자막이 음성을 따라갑니다
+	The speech is within 5% of the target length	발화가 목표 길이의 5% 이내입니다
+	The speech misses the target length by more than 5%	발화가 목표 길이에서 5% 넘게 벗어납니다
+	No target length was given	목표 길이가 지정되지 않았습니다
+	The narration audio has no transcript	내레이션 오디오의 받아쓰기가 없습니다
+	Some protected content was not recognised in the audio	보호 내용 일부가 오디오에서 인식되지 않았습니다
+	The protected content is recognised in the audio	보호 내용이 오디오에서 인식됩니다
+	There are no character voice profiles	등장인물 음성 프로필이 없습니다
+	Audio and picture offset needs a person to review it	음성과 영상의 어긋남은 사람이 검토해야 합니다
+	Explanation	설명

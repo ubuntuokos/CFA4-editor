@@ -7444,3 +7444,28 @@ export.summary	Low	laag
 	CFA4 Quick Clip	CFA4 Snelle clip
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Luchtweerstand
+	Check narration	Vertelling controleren
+	The sequence has no narration clips	De sequentie heeft geen vertelclips
+	Narration {n}	Vertelling {n}
+	Partly	Gedeeltelijk
+	Differs	Wijkt af
+	Cannot be checked	Niet te controleren
+	Captions and speech	Ondertitels en spraak
+	Speech length	Spraakduur
+	Protected content in the audio	Beschermde inhoud in de audio
+	Character voice	Stem van het personage
+	Audio and picture offset	Verschuiving tussen geluid en beeld
+	The voice gave no word times	De stem gaf geen woordtijden
+	There are no captions over the narration	Er zijn geen ondertitels boven de vertelling
+	The captions and the speech say different words	De ondertitels en de spraak bevatten andere woorden
+	A caption starts more than 200 ms from its speech	Een ondertitel begint meer dan 200 ms naast de spraak
+	The captions follow the speech	De ondertitels volgen de spraak
+	The speech is within 5% of the target length	De spraak ligt binnen 5% van de doellengte
+	The speech misses the target length by more than 5%	De spraak wijkt meer dan 5% af van de doellengte
+	No target length was given	Er is geen doellengte opgegeven
+	The narration audio has no transcript	De audio van de vertelling heeft geen transcript
+	Some protected content was not recognised in the audio	Sommige beschermde inhoud is niet herkend in de audio
+	The protected content is recognised in the audio	De beschermde inhoud wordt herkend in de audio
+	There are no character voice profiles	Er zijn geen stemprofielen voor personages
+	Audio and picture offset needs a person to review it	De verschuiving tussen geluid en beeld moet door een mens worden beoordeeld
+	Explanation	Toelichting

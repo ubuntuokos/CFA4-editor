@@ -7444,3 +7444,28 @@ export.summary	Low	thấp
 	CFA4 Quick Clip	CFA4 Clip nhanh
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Lực cản không khí
+	Check narration	Kiểm tra lời thuyết minh
+	The sequence has no narration clips	Chuỗi không có đoạn thuyết minh nào
+	Narration {n}	Thuyết minh {n}
+	Partly	Một phần
+	Differs	Sai khác
+	Cannot be checked	Không kiểm tra được
+	Captions and speech	Phụ đề và lời nói
+	Speech length	Độ dài lời nói
+	Protected content in the audio	Nội dung được bảo vệ trong âm thanh
+	Character voice	Giọng nhân vật
+	Audio and picture offset	Độ lệch giữa âm thanh và hình
+	The voice gave no word times	Giọng đọc không cung cấp thời điểm của từ
+	There are no captions over the narration	Không có phụ đề trên đoạn thuyết minh
+	The captions and the speech say different words	Phụ đề và lời nói có từ khác nhau
+	A caption starts more than 200 ms from its speech	Một phụ đề bắt đầu lệch hơn 200 ms so với lời nói
+	The captions follow the speech	Phụ đề khớp với lời nói
+	The speech is within 5% of the target length	Lời nói lệch không quá 5% so với độ dài mục tiêu
+	The speech misses the target length by more than 5%	Lời nói lệch hơn 5% so với độ dài mục tiêu
+	No target length was given	Chưa đặt độ dài mục tiêu
+	The narration audio has no transcript	Âm thanh thuyết minh chưa có bản chép lời
+	Some protected content was not recognised in the audio	Một số nội dung được bảo vệ không được nhận ra trong âm thanh
+	The protected content is recognised in the audio	Nội dung được bảo vệ được nhận ra trong âm thanh
+	There are no character voice profiles	Không có hồ sơ giọng nhân vật
+	Audio and picture offset needs a person to review it	Cần người xem xét độ lệch giữa âm thanh và hình
+	Explanation	Giải thích

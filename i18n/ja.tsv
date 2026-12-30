@@ -7453,3 +7453,28 @@
 	CFA4 Quick Clip	CFA4 クイッククリップ
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	空気抵抗
+	Check narration	ナレーションを確認
+	The sequence has no narration clips	シーケンスにナレーションのクリップがありません
+	Narration {n}	ナレーション {n}
+	Partly	一部
+	Differs	不一致
+	Cannot be checked	確認できません
+	Captions and speech	字幕と音声
+	Speech length	発話の長さ
+	Protected content in the audio	音声内の保護された内容
+	Character voice	登場人物の声
+	Audio and picture offset	音声と映像のずれ
+	The voice gave no word times	音声から単語の時刻が得られませんでした
+	There are no captions over the narration	ナレーションに字幕がありません
+	The captions and the speech say different words	字幕と音声の言葉が異なります
+	A caption starts more than 200 ms from its speech	字幕の開始が音声から200ミリ秒以上ずれています
+	The captions follow the speech	字幕は音声に合っています
+	The speech is within 5% of the target length	発話は目標の長さの5%以内です
+	The speech misses the target length by more than 5%	発話が目標の長さから5%を超えてずれています
+	No target length was given	目標の長さが指定されていません
+	The narration audio has no transcript	ナレーション音声の文字起こしがありません
+	Some protected content was not recognised in the audio	保護された内容の一部が音声で認識されませんでした
+	The protected content is recognised in the audio	保護された内容は音声で認識されます
+	There are no character voice profiles	登場人物の声のプロファイルがありません
+	Audio and picture offset needs a person to review it	音声と映像のずれは人が確認する必要があります
+	Explanation	説明
