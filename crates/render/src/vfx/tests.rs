@@ -63,6 +63,7 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 /// The ids this milestone added or rebuilt.
 const NEW_IDS: &[&str] = &[
     "lighting_effects",
+    "threshold",
     "duotone",
     "gradient_map",
     "night_vision",
@@ -2960,4 +2961,27 @@ fn camera_3d_plan_time_is_measured_on_a_300_frame_clip() {
         path.rotations.len()
     );
     assert!(sub.is_finite() && cam.is_finite() && est.is_finite());
+}
+
+#[test]
+fn threshold_splits_by_luminance_channel_or_alpha() {
+    let img = solid(4, 4, [0.6, 0.01, 0.01]);
+    let with = |set: &[(&str, ParamValue)]| {
+        let mut e = inst("threshold");
+        for (id, v) in set {
+            e.params.get_mut(*id).unwrap().value = v.clone();
+        }
+        enc_px(&run("threshold", &e, &img, &cx()), 0, 0)
+    };
+    // a red with low luminance: black by luminance, only the red channel on by itself
+    assert!(with(&[])[0] < 1e-3);
+    let rgb = with(&[("channel", ParamValue::Choice(1))]);
+    assert!(rgb[0] > 0.999 && rgb[1] < 1e-3 && rgb[2] < 1e-3, "{rgb:?}");
+    assert!(with(&[("invert", ParamValue::Bool(true))])[0] > 0.999);
+    // an opaque alpha is above the level, so inverted it clears the frame
+    let mut e = inst("threshold");
+    e.params.get_mut("channel").unwrap().value = ParamValue::Choice(2);
+    e.params.get_mut("invert").unwrap().value = ParamValue::Bool(true);
+    let out = run("threshold", &e, &img, &cx());
+    assert!(out.px.iter().all(|v| *v == 0.0));
 }
