@@ -17,7 +17,7 @@ of the crate you will change.
 
 | OS | Extra |
 |---|---|
-| Ubuntu 26.04 | C toolchain and the system headers cpal and rfd need: ALSA (`libasound2-dev`) and GTK 3 (`libgtk-3-dev`), plus the usual X11/Wayland development packages for winit. ffmpeg from your distribution, built with libx264 and libx265. |
+| Ubuntu 26.04 | C toolchain and the system headers cpal and rfd need: ALSA (`libasound2-dev`) and GTK 3 (`libgtk-3-dev`), plus the usual X11/Wayland development packages for winit. `liblilv-dev` (LV2 host, `cfa4-plugin-host`); `mda-lv2` for its instrument test. ffmpeg from your distribution, built with libx264 and libx265. |
 
 CFA4 is developed and tested on Ubuntu 26.04 only (every official flavour, Wayland and X11);
 macOS and Windows are not supported. The oracle tests find ffmpeg on `PATH` or in `/usr/local/bin`,

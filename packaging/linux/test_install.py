@@ -147,8 +147,13 @@ class InstallTests(unittest.TestCase):
     def test_quick_clip_entry_starts_the_installed_qt_gui_in_quick_mode(self):
         """Quick Clip F1 (CREATIVE-001 0.4 §2, A3): its menu entry is the same Qt GUI with
         --quick-clip, visible in the menus, offered for video files."""
-        shutil.copyfile(
-            HERE / f"{APP_ID}.quickclip.desktop", self.share / "applications" / f"{APP_ID}.quickclip.desktop"
+        # the bundle carries the entry as the packaging stages it: translated from the i18n catalogs
+        subprocess.run(
+            [
+                "python3", "-I", str(HERE / "l10n_entries.py"), "desktop", "--strict", "--i18n", str(HERE.parent.parent / "i18n"),
+                str(HERE / f"{APP_ID}.quickclip.desktop"), str(self.share / "applications" / f"{APP_ID}.quickclip.desktop"),
+            ],
+            check=True,
         )
         prefix = self.root / "quick clip"
         result = self.install("--prefix", prefix)
@@ -379,6 +384,10 @@ class InstallTests(unittest.TestCase):
         fetch = binaries / "cfa4-fetch"
         fetch.write_text("#!/bin/sh\necho 'CFA4 fetch fixture'\n")
         fetch.chmod(0o755)
+        # the provider host ships next to cfa4-cli (CFA4-AG-UI-INTEGRATION-001 F5)
+        host = binaries / "cfa4-provider-host"
+        host.write_text("#!/bin/sh\necho 'CFA4 provider host fixture'\n")
+        host.chmod(0o755)
         dist = self.root / "dist"
         # stand-in binaries have no crate sources to list, so ship a stand-in notice file
         notices = self.root / "THIRD-PARTY-LICENSES.txt"
@@ -411,7 +420,13 @@ class InstallTests(unittest.TestCase):
                          "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution",
                          # the design system (CFA4-DESIGN-SYSTEM-001 DS4): the package must carry it
                          "lib/cfa4/python/cfa4_qt/design/tokens.py", "lib/cfa4/python/cfa4_qt/design/qss.py",
-                         "lib/cfa4/python/cfa4_qt/design/content.py", "lib/cfa4/python/cfa4_qt/design/contrast.py"):
+                         "lib/cfa4/python/cfa4_qt/design/content.py", "lib/cfa4/python/cfa4_qt/design/contrast.py",
+                         # the skill manager (CFA4-SKILLS-PLAN-001 D55/D56)
+                         "lib/cfa4/python/cfa4_devtools/skillqa/__main__.py", "lib/cfa4/python/cfa4_audit/store.py",
+                         "lib/cfa4/python/cfa4_audit/migrations/0001_audit_schema.sql",
+                         "lib/cfa4/skills/install-scanner",
+                         "share/cfa4/skills/policy/skillqa-policy.toml",
+                         "share/cfa4/skills/scanner/skillspector-version.env"):
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)
             # the mpv playback shaders and their README (CFA4-SHADERS-001 Z1)
             shaders = sorted(q.name for q in (HERE.parent / "mpv-shaders").glob("*.glsl"))
@@ -428,7 +443,8 @@ class InstallTests(unittest.TestCase):
         policy_text = policy.read_text(encoding="utf-8")
         self.assertIn("/usr/libexec/cfa4/cfa4-system-helper", policy_text)
         self.assertIn("secret vault", policy_text)
-        self.assertIn("titoktár", policy_text)
+        # the Hungarian text now lives in i18n/hu.tsv; the generator puts it back (test_credits_desktop_l10n.py)
+        self.assertNotIn("xml:lang", policy_text)
 
         # Locate a built cfa4-system-helper binary if available (CARGO_TARGET_DIR or workspace target)
         candidates = []

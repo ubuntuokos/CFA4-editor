@@ -31,6 +31,7 @@ fn value_json(v: &ParamValue) -> Value {
         ParamValue::Bool(b) => json!(b),
         ParamValue::Choice(c) => json!(c),
         ParamValue::Text(s) => json!(s),
+        ParamValue::Gradient(g) => json!(g),
         _ => Value::Null,
     }
 }

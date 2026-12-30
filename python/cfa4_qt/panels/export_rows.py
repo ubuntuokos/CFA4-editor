@@ -20,6 +20,7 @@ from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QSpinBox, QWidget
 
 from ..i18n import N_, tr
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 # Frame Rate: (label, {num, den}); None = the sequence's (egui's RATES)
 RATES: tuple[tuple[str, Any], ...] = (
@@ -132,11 +133,11 @@ class ExportRows(QObject):
         self.aspect = _combo(parent, "export.video.aspect", PARS)
         self.profile = _combo(parent, "export.video.profile", H264_PROFILES, translate=False)
         self.level = _combo(parent, "export.video.level", H264_LEVELS)
-        self.crf = QSpinBox(parent)
+        self.crf = CalcSpinBox(parent)
         self.crf.setObjectName("export.video.crf")
         self.crf.setRange(0, 51)
         # in Mbps as egui's; 0 = the engine's 1.5 x target
-        self.max_bitrate = QDoubleSpinBox(parent)
+        self.max_bitrate = CalcDoubleSpinBox(parent)
         self.max_bitrate.setObjectName("export.video.max")
         self.max_bitrate.setRange(0.0, 1000.0)
         self.max_bitrate.setDecimals(1)
@@ -147,11 +148,12 @@ class ExportRows(QObject):
         self.keyframe_box = QWidget(parent)
         self.keyframe_on = QCheckBox(self.keyframe_box)
         self.keyframe_on.setObjectName("export.video.keyframeOn")
-        self.keyframe = QSpinBox(self.keyframe_box)
+        self.keyframe = CalcSpinBox(self.keyframe_box)
         self.keyframe.setObjectName("export.video.keyframe")
         self.keyframe.setRange(1, 600)
         self.keyframe.setValue(KEYFRAME_DEFAULT)
         self.keyframe.setSuffix(" " + tr("frames"))
+        self.keyframe.unit = "frame"
         kf = QHBoxLayout(self.keyframe_box)
         kf.setContentsMargins(0, 0, 0, 0)
         kf.addWidget(self.keyframe_on)
@@ -181,7 +183,7 @@ class ExportRows(QObject):
         self.bits = _combo(parent, "export.audio.bits", SAMPLE_SIZES)
         self.binaural = QCheckBox(tr("Binaural stereo (for headphones)"), parent)
         self.binaural.setObjectName("export.audio.binaural")
-        self.flac_level = QSpinBox(parent)
+        self.flac_level = CalcSpinBox(parent)
         self.flac_level.setObjectName("export.audio.flacLevel")
         self.flac_level.setRange(0, 8)
         self.flac_level.setToolTip(tr("0 fastest, 8 smallest"))

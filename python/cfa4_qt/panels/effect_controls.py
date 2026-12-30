@@ -37,7 +37,6 @@ from PySide6.QtWidgets import (
     QApplication,
     QButtonGroup,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDialog,
     QDialogButtonBox,
@@ -59,6 +58,7 @@ from PySide6.QtWidgets import (
 
 from .. import recent_effects, theme
 from ..hot_number import HotSpin
+from ..interaction.color import get_color, next_color_gesture
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
@@ -90,7 +90,7 @@ EASING_PRESETS = (
     ("elastic", N_("Elastic")),
     ("bounce", N_("Bounce")),
 )
-UNEDITABLE = {"curve", "wheel", "path"}
+UNEDITABLE = {"curve", "wheel", "path", "gradient"}
 ROW_H = 24
 HEAD_H = 18
 RULER_H = 20
@@ -175,6 +175,8 @@ def param_text(info: dict[str, Any], value: Any) -> str:
         if not value or value == [[0.0, 0.0], [1.0, 1.0]]:
             return tr("Default")
         return fmt("Custom ({n} points)", n=len(value))
+    if kind == "gradient" and isinstance(value, list):
+        return fmt("Custom ({n} points)", n=len(value)) if value else tr("Default")
     if isinstance(value, str):
         return value or tr("None")
     return tr("Edited in the Lumetri and mask tools (not yet in the Qt GUI)")
@@ -641,6 +643,7 @@ class ParamRow(LinedRow):
             spin = self._spin(self, info, unit) if self.kind == "float" else self._spin(
                 self, {"speed": 0.5, "decimals": 1, "min": -36000, "max": 36000}, "°")
             self.spins = [spin]
+            spin.setAccessibleName(label.text())
             self.editor = spin
         elif self.kind == "point":
             box = QWidget(self)
@@ -649,7 +652,8 @@ class ParamRow(LinedRow):
             bh.setSpacing(scale.px(2))
             point = {"speed": 1.0, "decimals": 1, "min": -100_000, "max": 100_000}
             self.spins = [self._spin(box, point, ""), self._spin(box, point, "")]
-            for s in self.spins:
+            for axis, s in zip("XY", self.spins, strict=True):
+                s.setAccessibleName(f"{label.text()} {axis}")
                 bh.addWidget(s)
             self.editor = box
         elif self.kind == "bool":
@@ -743,12 +747,13 @@ class ParamRow(LinedRow):
         # narrow docks: let the value fields shrink instead of pushing the buttons out of view
         spin.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         spin.edited.connect(lambda _v, begin, s=spin: self._edited(begin, s))
+        spin.cancelled.connect(self.panel.cancel_gesture)
         return spin
 
     def _edited(self, begin: bool, spin: HotSpin) -> None:
         if begin:  # a typed value or a new scrub: its own undo step
             self.panel.new_gesture()
-        self.panel.set_param(self, self._spin_value(), immediate=begin and not spin._scrubbing)
+        self.panel.set_param(self, self._spin_value(), immediate=begin and not spin._scrubbing, merge=spin.merge)
 
     def _spin_value(self) -> Any:
         if self.kind == "point":
@@ -787,9 +792,14 @@ class ParamRow(LinedRow):
         self.stopwatch.blockSignals(True)
         self.stopwatch.setChecked(self.animated)
         self.stopwatch.blockSignals(False)
-        editing = self.editor.hasFocus() or any(s.hasFocus() for s in self.spins)
+        # a number field with only keyboard focus still follows the engine (``HotSpin.busy``)
+        editing = any(s.busy for s in self.spins) if self.spins else self.editor.hasFocus()
         if not editing:
             self._set_editor(value)
+        default = info.get("default")
+        for i, s in enumerate(self.spins):
+            s.set_default(default[i] if isinstance(default, list) and i < len(default) else default)
+            s.set_animated(self.animated)
         for b in (self.prev_key, self.add_key, self.next_key):
             b.setVisible(self.animated)
         self.graph_twirl.setVisible(self.animated and self.graphable)
@@ -875,10 +885,20 @@ class ParamRow(LinedRow):
 
     def _pick_color(self) -> None:
         current = color_to_qcolor(self.editor.property("cfa4_color"))
-        color = QColorDialog.getColor(current, self.editor, tr(str(self.info.get("label") or self.id)),
-                                      QColorDialog.ColorDialogOption.ShowAlphaChannel)
+        key = next_color_gesture(self.editor.objectName())
+        previewed: list[bool] = []
+
+        def preview(c: QColor) -> None:
+            if not previewed:
+                previewed.append(True)
+                self.panel.new_gesture()
+            self.panel.set_param(self, qcolor_to_value(c), merge=key)
+
+        # the dialog belongs to the panel: a refresh may replace this row's widgets while it is open
+        color = get_color(current, self.panel, tr(str(self.info.get("label") or self.id)), alpha=True,
+                          on_preview=preview, on_cancel=lambda: self.panel.cancel_gesture(key))
         if color.isValid():
-            self.panel.set_param(self, qcolor_to_value(color), immediate=True)
+            self.panel.set_param(self, qcolor_to_value(color), immediate=True, merge=key if previewed else True)
 
     def _add_remove(self) -> None:
         params = self.target()
@@ -2655,12 +2675,13 @@ class EffectControlsPanel(QWidget):
         dlg.open()
 
     # ----- edits -----
-    def set_param(self, row: ParamRow, value: Any, immediate: bool = False) -> None:
+    def set_param(self, row: ParamRow, value: Any, immediate: bool = False, merge: str | bool = True) -> None:
         """Send a new value; spin-box drags are coalesced and become one undo step."""
         if self.clip_id is None:
             return
         at = self._edit_time(None, row.snapshot or self.clip) if row.animated else None
         self._pending[(row.clip, row.effect, row.id, row.mask, at)] = value
+        self._merge = merge
         if immediate:
             self.flush()
         else:
@@ -2686,6 +2707,12 @@ class EffectControlsPanel(QWidget):
         self.flush()
         self._new_gesture = True
 
+    def cancel_gesture(self, key: str) -> None:
+        """Esc during a drag: the unsent values are dropped and the sent ones taken back."""
+        self._send_timer.stop()
+        self._pending.clear()
+        self.command.emit("history.cancelGesture", {"key": key})
+
     def send(self, command: str, params: dict[str, Any]) -> None:
         """Any other edit from the panel: the coalesced values go first, so they don't land on a
         reset, removed or reordered effect."""
@@ -2706,10 +2733,13 @@ class EffectControlsPanel(QWidget):
         self._send_timer.stop()
         if not self._pending:
             return
-        begin = getattr(self, "_new_gesture", False) or not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        merge = getattr(self, "_merge", True)
+        idle = not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        # a drag with its own key stays one step however long the pointer rests
+        begin = getattr(self, "_new_gesture", False) or (merge is True and idle)
         self._new_gesture = False
         for (clip, effect, param, mask, at), value in self._pending.items():
-            params = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": True, "begin": begin}
+            params = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": merge, "begin": begin}
             if mask is not None:
                 params["mask"] = mask
             if at is not None:

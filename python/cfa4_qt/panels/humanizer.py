@@ -1,4 +1,5 @@
-"""Humanizer panel, Text tab (CFA4-HUMANIZER-001, H1a): put a script or a caption next to its
+"""Humanizer panel (CFA4-HUMANIZER-001). The Voice tab is in ``humanizer_voice``, the Checks tab in
+``humanizer_check``. Text tab (H1a): put a script or a caption next to its
 rewrite, see style hints and the protected content, and accept the rewrite only when nothing
 protected changed. No language model is used: the rewrite is typed or pasted here.
 
@@ -27,6 +28,8 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from .humanizer_check import CheckTab
+from .humanizer_voice import VoiceTab
 
 LANGUAGES = (("hu-HU", "Magyar"), ("en-US", "English"))  # names in their own language
 KINDS = {
@@ -128,6 +131,17 @@ class HumanizerPanel(QWidget):
         self.report = QTextBrowser(page)
         self.report.setObjectName("humanizer.report")
         lay.addWidget(self.report, 1)
+        self.voice_tab = VoiceTab(engine, self)
+        self.voice_tab.to_narration.connect(self.to_narration)
+        self.voice_tab.status.connect(self.status)
+        self.tabs.addTab(self.voice_tab, tr("Voice"))
+        # H4 (picture) waits for a video lip sync model; the tab says so instead of being missing
+        picture = self.tabs.addTab(QWidget(self), tr("Picture (lip sync)"))
+        self.tabs.setTabEnabled(picture, False)
+        self.tabs.setTabToolTip(picture, tr("Lip sync is not available yet"))
+        self.check_tab = CheckTab(engine, self)
+        self.check_tab.status.connect(self.status)
+        self.tabs.addTab(self.check_tab, tr("Checks"))
         self._fill_sources([])
         self._edited()
 
@@ -147,7 +161,7 @@ class HumanizerPanel(QWidget):
     def reload(self) -> None:
         """List the captions of the active sequence as sources."""
 
-        def done(reply: Any) -> None:
+        def done(reply: Any, _binary: bytes | None = None) -> None:
             tracks = reply.get("tracks") if isinstance(reply, dict) else None
             self._fill_sources([c for t in tracks or [] for c in t.get("captions") or []])
             self.caption = None
@@ -179,7 +193,7 @@ class HumanizerPanel(QWidget):
         self.report.setPlainText(message)
 
     def analyze(self) -> None:
-        def done(reply: Any) -> None:
+        def done(reply: Any, _binary: bytes | None = None) -> None:
             hints = [hint_line(h) for h in reply.get("hints") or []] or [tr("No style hints")]
             protected = [f"{tr(KINDS.get(p.get('kind'), str(p.get('kind'))))}: {p.get('value')}" for p in reply.get("protected") or []]
             lines = [*hints, "", tr("Protected content"), *protected]
@@ -190,7 +204,7 @@ class HumanizerPanel(QWidget):
     def tidy(self) -> None:
         """Put the source with spacing and punctuation tidied into the rewrite box."""
 
-        def done(reply: Any) -> None:
+        def done(reply: Any, _binary: bytes | None = None) -> None:
             self.rewrite.setPlainText(str(reply.get("normalized") or ""))
 
         self.engine.execute("humanize.text.analyze", self._params(text=self.source.toPlainText()), done, self._failed)
@@ -198,7 +212,7 @@ class HumanizerPanel(QWidget):
     def verify(self) -> None:
         source, rewrite = self.source.toPlainText(), self.rewrite.toPlainText()
 
-        def done(reply: Any) -> None:
+        def done(reply: Any, _binary: bytes | None = None) -> None:
             if (source, rewrite) != (self.source.toPlainText(), self.rewrite.toPlainText()):
                 return  # edited while the engine was checking
             if reply.get("ok") is True:
@@ -224,7 +238,7 @@ class HumanizerPanel(QWidget):
         source, rewrite = self.verified
         if self.caption is not None:
             # the engine verifies again against the caption as it is now: one undo step
-            def done(_reply: Any) -> None:
+            def done(_reply: Any, _binary: bytes | None = None) -> None:
                 self.status.emit(tr("Rewrite applied"))
                 self.reload()
 

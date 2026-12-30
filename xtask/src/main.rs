@@ -158,6 +158,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("text", 1),
     ("route", 1),
     ("audit", 1),
+    ("assurance", 2),
     ("adapters", 1),
     ("tcsync", 1),
     ("tlx", 1),
@@ -238,6 +239,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("fetch-client", 3),
     ("account-client", 3),
     ("media-host-client", 3),
+    ("plugin-host-client", 3),
     ("secret-broker", 3),
     ("format", 3),
     ("engine", 4),
@@ -250,9 +252,13 @@ const LAYERS: &[(&str, u8)] = &[
     ("cli", 6),
     ("studio-host", 6),
     ("fetch", 6),
+    ("account", 6),
+    ("provider-host-bin", 6),
     ("media-host", 6),
+    ("plugin-host", 6),
     ("system-helper", 6),
     ("secret-broker-bin", 6),
+    ("skills", 2),
 ];
 
 /// L0 crates that are not codecs/containers (no `bitstream`-only restriction).
@@ -357,6 +363,7 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
                         | "cfa4-ai-runtime-api"
                         | "cfa4-spatial-model"
                         | "cfa4-spatial"
+                        | "cfa4-recon"
                         | "cfa4-ai-protocol"
                 )
             )
@@ -598,6 +605,23 @@ fn ci() -> Result<(), String> {
     let cargo = env!("CARGO");
     fmt_check()?;
     run(Command::new(cargo).args(["clippy", "--workspace", "--all-targets", "--release", "--", "-D", "warnings"]))?;
+    // The audit tool is behind a feature (CFA4-AUDIT-PROJECT-001): compile and test that branch too.
+    run(Command::new(cargo).args([
+        "clippy",
+        "-p",
+        "cfa4-store",
+        "-p",
+        "cfa4-cli",
+        "--all-targets",
+        "--release",
+        "--features",
+        "cfa4-store/assurance,cfa4-cli/assurance",
+        "--",
+        "-D",
+        "warnings",
+    ]))?;
+    run(Command::new(cargo).args(["test", "-p", "cfa4-store", "--release", "--features", "assurance", "--lib", "assurance"]))?;
+    run(Command::new(cargo).args(["test", "-p", "cfa4-assurance", "--release", "--features", "github"]))?;
     // Full optimized release tests (including FFmpeg oracles) run in the dedicated CI job.
     layers()?;
     assets()?;

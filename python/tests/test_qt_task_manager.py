@@ -101,7 +101,7 @@ def test_panel_shows_three_sources_cancels_and_survives_an_engine_without_the_qu
     panel.watch(True)
     assert panel.poll.isActive()
     panel.refresh()  # a second poll while the first is unanswered asks nothing more
-    assert sorted(c for c, *_ in engine.pending) == ["export.queue.list", "external.approval.list", "jobs.list", "tasks.list", "tasks.resources"]
+    assert sorted(c for c, *_ in engine.pending) == ["ai.job.list", "export.queue.list", "external.approval.list", "jobs.list", "tasks.list", "tasks.resources"]
     engine.take("jobs.list")[0](JOBS, None)
     engine.take("export.queue.list")[0](EXPORTS, None)
     engine.take("tasks.list")[1]("unknown command `tasks.list`")
@@ -344,3 +344,21 @@ def test_a_task_that_has_not_started_can_move_earlier_or_later(app: Any) -> None
     assert sent[-1] == ("tasks.setPriority", {"id": "job-2", "version": 4, "priority": "normal"})
     assert "High priority" in child(panel.groups["queue"], 0).text(2)
     assert tm.task_rows([{**task, "state": "running"}])[0]["actions"] == []
+
+
+def test_ai_jobs_waiting_for_approval_are_shown_without_an_action(app: Any) -> None:
+    reply = {"jobs": [
+        {"id": "ai-1", "label": "Matte", "state": "waiting", "pendingApprovals": [1, 2]},
+        {"id": "ai-2", "label": "Nothing to ask", "state": "running", "pendingApprovals": []},
+        {"id": "ai-3", "label": "Cancelled", "state": "cancelled", "pendingApprovals": [1]},
+    ]}
+    panel = tm.TaskManagerPanel(FakeEngine())
+    panel.set_source("ai", tm.ai_job_rows(reply))
+    group = panel.groups["decisions"]
+    assert group.childCount() == 1 and not group.isHidden()
+    assert child(group, 0).text(0) == "Matte" and "1, 2" in child(group, 0).text(2)
+    assert tm.ai_job_rows(reply)[0]["actions"] == []
+    panel.set_unavailable("ai", "unknown command `ai.job.list`")
+    assert group.isHidden()
+    for bad in (None, 3, {"jobs": "no"}, {"jobs": [None, {"id": 4}, {"id": "x", "pendingApprovals": ["1", True]}]}):
+        assert tm.ai_job_rows(bad) == []

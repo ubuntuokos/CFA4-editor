@@ -7042,6 +7042,15 @@
 	Check error	検証エラー
 	The report was saved.	レポートを保存しました。
 	Bank {bank} of {banks}	バンク {bank} / {banks}
+	Show the timecode on the device display	タイムコードを機器のディスプレイに表示する
+	This profile does not say how to show a timecode, so the switch has no effect.	このプロファイルにはタイムコードの表示方法が定義されていないため、スイッチは効果がありません。
+	The template must start with F0, end with F7 and contain exactly one TC marker.	テンプレートは F0 で始まり F7 で終わり、TC マーカーをちょうど 1 つ含む必要があります。
+	Digits	数字
+	OSC remote control	OSCリモート制御
+	Allow other computers	他のコンピューターを許可
+	Allowed senders (one IP address per line)	許可する送信元(1行に1つのIPアドレス)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	他のコンピューターは、ここに挙げたアドレスからのみCFA4を操作できます。ネットワークを信頼できない場合はオフのままにしてください。
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address}でOSC動作中:{messages}件のメッセージ、{rejected}件を拒否、{malformed}件が不正
 	This codec cannot go into the chosen container.	このコーデックは選択したコンテナに入れられません。
 	This container is not supported for copying.	このコンテナはコピーに対応していません。
 	This cut point cannot be copied without re-encoding.	このカット点は再エンコードなしではコピーできません。
@@ -7116,6 +7125,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	システムが報告するカメラとキャプチャカード、および接続されたカメラのメモリカード。CFA4 はここでは何も録画しません。
 	Build Explainer Video	解説ビデオを作成
 	Update Explainer Video	解説ビデオを更新
+	Cancel Explainer Video	解説ビデオをキャンセル
 	Explainer Build	解説ビデオの作成
 	Explainer Update	解説ビデオの更新
 	Explainer Script	解説ビデオの台本
@@ -7282,8 +7292,26 @@
 	Render Audio…	オーディオを書き出し…
 	Export PDF…	PDF を書き出し…
 	Instrument files	音源ファイル
+	Find Plugins	プラグインを検索
+	Load Preset…	プリセットを読み込む…
+	Looking for plugins…	プラグインを検索中…
+	No instrument plugin found.	楽器プラグインが見つかりません。
+	Choose a plugin…	プラグインを選択…
+	Preset files	プリセットファイル
 	PDF saved: {path}	PDF を保存しました: {path}
 	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
+	Time (s)	時間（秒）
+	Musical Note	音符
+	Key Velocity	打鍵の強さ
+	Controller	コントローラー
+	Pitch Bend	ピッチベンド
+	Aftertouch	アフタータッチ
+	Controller number	コントローラー番号
+	Delete Event	イベントを削除
+	Humanize	人間らしくする
+	Event List	イベントリスト
+	Record MIDI	MIDIを録音
+	Stop Recording	録音を停止
 	Bar number	小節番号
 	Beat number	拍番号
 	Add at Playhead	再生ヘッドの位置に追加
@@ -7337,15 +7365,10 @@
 	Leaves	退出
 	Stays	滞在
 	Crosses	横断
-	Draw a zone or a line, then analyze the tracked objects.	ゾーンまたはラインを描いてから、追跡済みのオブジェクトを解析してください。
 	The sequence changed since this analysis. Analyze again.	この解析の後にシーケンスが変更されました。もう一度解析してください。
-	No object reached a zone or a line.	ゾーンやラインに達したオブジェクトはありません。
-	{shown} of {total} events	{total} 件中 {shown} 件のイベント
 	Set Zone	ゾーンを設定
 	Remove Zone	ゾーンを削除
 	List Zones	ゾーンを一覧表示
-	Analyze Zones	ゾーンを解析
-	Zone Analysis Results	ゾーン解析の結果
 	Set Spatial Overlay	空間オーバーレイを設定
 	Add Zone	ゾーンを追加
 	Change Zone	ゾーンを変更
@@ -7355,3 +7378,292 @@
 	HDR Vivid Analysis	HDR Vivid 解析
 	Sidecar file:	サイドカーファイル:
 	Frames to average:	平均するフレーム数:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDRのピクチャートラックファイルとそのコンポジションは、同じ方法でHDRを示す(DCI HDR Addendum 1.2.2、7.2節)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR画像は、DCI HDR Addendum 1.2.2のフレームレート、サイズ、コードストリームサイズを守る(表2、3、5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFRのピクチャートラックファイル(ISDCF 2012)は認識され、そのレートが検査される。書き出しはしない
+	Relations	関係
+	Trajectories	軌跡
+	Appears	出現
+	Disappears	消失
+	Stops	停止
+	Gets closer to	接近中の相手
+	Stands still	静止
+	Moves steadily	一定の動き
+	Speeds up	加速
+	Slows down	減速
+	Turns	方向転換
+	Left of	左側にある(基準)
+	Right of	右側にある(基準)
+	Overlaps	重なり
+	Moves away from	遠ざかる相手
+	Add Markers	マーカーを追加
+	These may be the same object, hidden for a while:	しばらく隠れていた同じオブジェクトの可能性があります:
+	Join Objects	オブジェクトを結合
+	Motion on the picture: the movement of the camera is included.	画面上の動き: カメラの動きも含まれています。
+	Too many objects to compare with each other. Analyze fewer at once.	互いに比較するオブジェクトが多すぎます。一度に分析する数を減らしてください。
+	Analyze the tracked objects to see results here.	追跡したオブジェクトを分析すると、ここに結果が表示されます。
+	Nothing was found.	何も見つかりませんでした。
+	{shown} of {total} results	{total} 件中 {shown} 件の結果
+	Analyze Tracked Objects	追跡したオブジェクトを分析
+	Spatial Analysis Results	空間分析の結果
+	Apply Spatial Findings	空間分析の結果を適用
+	Add Spatial Markers	空間マーカーを追加
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC デコード (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC デコード (別プロセス)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	インストールされている制限付きコーデックのパッケージ ({extras}) が CFA4 ({base}) と一致しません。両方を一緒に更新してください: {command}
+	Narration script	ナレーション原稿
+	Plan delivery	読み方を計画
+	Phrase	フレーズ
+	Length scale	長さの倍率
+	Pause in milliseconds	間（ミリ秒）
+	Pronunciations, one per line: written = spoken	読み方（1行に1つ）：表記 = 発音
+	Target length (seconds)	目標の長さ（秒）
+	Fit length	長さを合わせる
+	Save take	テイクを保存
+	Send to Text to Speech	テキスト読み上げに送る
+	The length fits	長さは合っています
+	Tempo adjusted to the length	長さに合わせてテンポを調整しました
+	A shorter text is needed	もっと短い文章が必要です
+	A longer text is needed	もっと長い文章が必要です
+	Length scale and pause must be numbers	長さの倍率と間は数値にしてください
+	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
+	Saved take {n}	テイク {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	手話映像は、SLVSラベル、有効なブロックヘッダー、コンポジションのSign Language Videoメタデータとともにチャンネル15にある(RDD 52 10.3.3節と附属書A、ISDCF Doc 13)
+	3D Reconstruction	3D 再構築
+	Check Dataset…	データセットを確認…
+	Choose the folder of a COLMAP dataset.	COLMAP データセットのフォルダーを選択してください。
+	Starting a reconstruction is not available yet.	再構築の開始はまだ利用できません。
+	Import Result…	結果を読み込む…
+	There are no reconstructions in this project.	このプロジェクトに再構築はありません。
+	There is no 3D preview yet.	3D プレビューはまだありません。
+	COLMAP dataset folder	COLMAP データセットのフォルダー
+	Reconstruction result folder	再構築結果のフォルダー
+	{images} images, {cameras} cameras, {points} points	画像 {images} 枚、カメラ {cameras} 台、点 {points} 個
+	Expected time: not measured	予想時間: 未計測
+	Gaussian points: {n}	ガウス点: {n}
+	Files are missing	ファイルがありません
+	The size of the scene is not known.	シーンの大きさは不明です。
+	Check Reconstruction Dataset	再構築データセットを確認
+	Import Reconstruction	再構築を読み込む
+	List Reconstructions	再構築の一覧
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	ビデオエディター
+	Linux video editor under development	開発中の Linux 用ビデオエディター
+	video;editor;film;timeline;color;grading;nle;	ビデオ;動画;エディター;映画;タイムライン;カラー;グレーディング;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	ショート;縦型;リール;shorts;tiktok;クリップ;動画;
+	video;video editor;timeline;color grading;nle;	ビデオ;動画編集;タイムライン;カラーグレーディング;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 は、AMD64 システム上の Ubuntu 26.04 向けに開発中のネイティブなビデオエディターです。タイムライン編集画面、ローカルメディアの読み込みと書き出し、映像と音声を扱うツールを備えています。このアプリケーションは元のプロジェクトとは別に開発されており、この開発版はまだ一般公開向けに承認されていません。
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 のシステム設定を変更します（GPU へのアクセス、VA-API ドライバー、コントロールサーフェスの udev ルール、任意の暗号化シークレット保管庫、タスクキューの PostgreSQL サーバー、AI 機能）
+	CFA4 needs your password to apply the change you approved	承認された変更を適用するには、CFA4 にパスワードが必要です
+	CFA4 Quick Clip	CFA4 クイッククリップ
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	空気抵抗
+	Check narration	ナレーションを確認
+	The sequence has no narration clips	シーケンスにナレーションのクリップがありません
+	Narration {n}	ナレーション {n}
+	Partly	一部
+	Differs	不一致
+	Cannot be checked	確認できません
+	Captions and speech	字幕と音声
+	Speech length	発話の長さ
+	Protected content in the audio	音声内の保護された内容
+	Character voice	登場人物の声
+	Audio and picture offset	音声と映像のずれ
+	The voice gave no word times	音声から単語の時刻が得られませんでした
+	There are no captions over the narration	ナレーションに字幕がありません
+	The captions and the speech say different words	字幕と音声の言葉が異なります
+	A caption starts more than 200 ms from its speech	字幕の開始が音声から200ミリ秒以上ずれています
+	The captions follow the speech	字幕は音声に合っています
+	The speech is within 5% of the target length	発話は目標の長さの5%以内です
+	The speech misses the target length by more than 5%	発話が目標の長さから5%を超えてずれています
+	No target length was given	目標の長さが指定されていません
+	The narration audio has no transcript	ナレーション音声の文字起こしがありません
+	Some protected content was not recognised in the audio	保護された内容の一部が音声で認識されませんでした
+	The protected content is recognised in the audio	保護された内容は音声で認識されます
+	There are no character voice profiles	登場人物の声のプロファイルがありません
+	Audio and picture offset needs a person to review it	音声と映像のずれは人が確認する必要があります
+	Explanation	説明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3Dシーンのスナップショット
+	Evaluate 3D Scene	3Dシーンを評価
+	Set Virtual Camera	仮想カメラを設定
+	Remove Virtual Camera	仮想カメラを削除
+	Set 3D Light	3Dライトを設定
+	Remove 3D Light	3Dライトを削除
+	Set 3D Scene Node	3Dシーンノードを設定
+	Remove 3D Scene Node	3Dシーンノードを削除
+	Add 3D Animation Track	3Dアニメーショントラックを追加
+	Set 3D Keyframe	3Dキーフレームを設定
+	Remove 3D Keyframe	3Dキーフレームを削除
+	Set 3D Viewport State	3Dビューポート状態を設定
+	Set 3D Selection	3D選択を設定
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	床と衝突
+	Floor Position	床の位置
+	Bounciness	弾性
+	Friction	摩擦
+	This camera has no permanent identifier; its device number can change.	このカメラには固定の識別子がありません。デバイス番号は変わることがあります。
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	ミニマックス
+	Minimum then Maximum	最小値の後に最大値
+	Maximum then Minimum	最大値の後に最小値
+	Color and Alpha	カラーとアルファ
+	Picture (lip sync)	映像（リップシンク）
+	Lip sync is not available yet	リップシンクはまだ利用できません
+	AI service: compute capability {version}	AIサービス: 演算性能レベル {version}
+	Activate Skill	スキルを有効化
+	Deactivate Skill	スキルを無効化
+	Delete Skill	スキルを削除
+	Evaluate Skill Gate	スキルの品質ゲートを評価
+	Import Skill…	スキルをインポート…
+	Install Skill into Harness	スキルをハーネスにインストール
+	Uninstall Skill from Harness	スキルをハーネスから削除
+	List Skills	スキルを一覧表示
+	Quarantine Skill	スキルを隔離
+	Release Skill from Quarantine	スキルの隔離を解除
+	Scan Skill for Security Issues	スキルのセキュリティ問題をスキャン
+	Skill Report	スキルレポート
+	Skill State	スキルの状態
+	Validate Skill	スキルを検証
+	Quarantined	隔離中
+skills.error	AUDIT_UNAVAILABLE	監査ログに書き込めないため、操作を実行できません。
+skills.error	SCANNER_MISSING	セキュリティスキャナーがインストールされていません。スキャンは実行されませんでした。
+skills.error	SKILLQA_BAD_ARGUMENTS	パラメーターが無効です。
+skills.error	SKILLQA_INTERNAL	スキル検査で内部エラーが発生しました。
+skills.error	SKILLQA_OUTPUT_INVALID	スキル検査の出力が無効なため、受け付けられません。
+skills.error	SKILLQA_POLICY_INVALID	品質ゲートのルールファイルが無効です。
+skills.error	SKILLQA_REVIEW_INVALID	レビュー証明書が無効です。
+skills.error	SKILLQA_TIMEOUT	スキル検査がタイムアウトしました。
+skills.error	SKILL_AMBIGUOUS_ID	この ID は複数のスキルに一致します。より詳しく指定してください。
+skills.error	SKILL_BAD_TRANSITION	現在の状態ではこの操作は許可されていません。
+skills.error	SKILL_BLOCKED	品質ゲートがスキルをブロックしました。有効化できません。
+skills.error	SKILL_CONFIRM_REQUIRED	この操作には明示的な確認が必要です。
+skills.error	SKILL_INVALID_ARCHIVE	スキルパッケージが無効、または読み取れません。
+skills.error	SKILL_IO_ERROR	スキルの管理中にファイル操作が失敗しました。
+skills.error	SKILL_LIMIT_EXCEEDED	スキルが許可されたサイズまたはファイル数の上限を超えています。
+skills.error	SKILL_NOT_FOUND	スキルが見つかりません。
+skills.error	SKILL_PATH_ESCAPE	スキルが自身のディレクトリの外に出ようとしています（禁止されたパスまたはシンボリックリンク）。
+skills.error	SKILL_UNKNOWN_ID	この ID のスキルはレジストリにありません。
+	Files	ファイル
+	Validated	検証済み
+	Reviewed	レビュー済み
+	Review queue	レビュー待ち
+	Released	解放済み
+	Skill Manager	スキルマネージャー
+	Import File…	ファイルをインポート…
+	Import Folder…	フォルダーをインポート…
+	Finding	検出項目
+	Harness	ハーネス
+	Uninstall…	アンインストール…
+	Installs	インストール先
+	Scan	スキャン
+	Evaluate gate	品質ゲートを評価
+	Deactivate	無効化
+	Quarantine…	隔離…
+	Activate…	有効化…
+	Release…	解放…
+	Release this skill from quarantine?	このスキルを隔離から解放しますか？
+	Delete this skill and its reports? This cannot be undone.	このスキルとレポートを削除しますか？元に戻せません。
+	Working…	処理中…
+	No skills. Import a skill file or folder.	スキルがありません。スキルのファイルかフォルダーをインポートしてください。
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	レポートは作成時点のスキルを示します。ゲートを評価すると新しいレポートが作られます。
+	Changes since the previous version:	前のバージョンからの変更点:
+	Allowed tools	許可されたツール
+	Reason for quarantine:	隔離の理由:
+	The gate did not pass. Give the reason for overriding it:	ゲートに合格していません。上書きする理由を入力してください:
+	Activate this skill?	このスキルを有効化しますか？
+	User folder	ユーザーフォルダー
+	Project folder	プロジェクトフォルダー
+	Install for Claude Code into:	Claude Code 用のインストール先:
+	Skill Manager…	スキルマネージャー…
+skills.error	INSTALL_NOT_APPROVED	スキルは品質ゲートに合格していないため、インストールできません。
+skills.error	INSTALL_TARGET_UNSUPPORTED	このハーネスには検証済みのインストール先がありません。対応しているのは Claude Code のスキルフォルダーのみです。
+skills.error	INSTALL_EXISTS	同じ名前のスキルが既にインストールされています。明示的に指定した場合のみ上書きします。
+skills.error	INSTALL_PATH_ESCAPE	インストール先が許可されたスキルフォルダーの外になります。
+skills.error	INSTALL_HASH_MISMATCH	内容が検証時の状態と異なるため、操作を中止しました。
+skills.error	UNINSTALL_NOT_OURS	このスキルは CFA4 がインストールしたものではないため、削除しません。
+skills.error	SKILL_INSTALL_LEFT_BEHIND	変更されたか削除できないため、インストール済みのコピーが残っています。手動で確認してください。
+skills.error	SKILL_STILL_INSTALLED	スキルはまだインストールされているため削除できません。先にアンインストール、無効化、または隔離してください。
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	試行: スキル {name} を {target} にインストールします（{count} ファイル、{bytes} バイト）。何も書き込んでいません。
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	試行: {target} には既にスキルがあります。明示的に指定した場合のみ置き換えます。
+skills.install	Install the skill {name} into {target}?	スキル {name} を {target} にインストールしますか？
+skills.install	Installed the skill {name} into {target}.	スキル {name} を {target} にインストールしました。
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	試行: スキル {name} を {target} から削除します。何も書き込んでいません。
+skills.install	Remove the skill {name} from {target}?	スキル {name} を {target} から削除しますか？
+skills.install	Removed the skill {name} from {target}.	スキル {name} を {target} から削除しました。
+	Coverage	カバレッジ
+	Exact name	正確な名前
+	New executables	新しい実行ファイル
+	Origin	入手元
+	Policy version	ポリシーのバージョン
+	Quality gate	品質ゲート
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	値を編集
+	Steps waiting for approval: {steps}	承認待ちのステップ: {steps}
+	Local AI Servers	ローカル AI サーバー
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	モデルをこのコンピューターで実行するサーバーだけにチェックを付けてください。CFA4 はこれを確認できず、送ったテキストはそのサーバーに渡ります。
+	Models: {list}	モデル: {list}
+	No local server found.	ローカルサーバーが見つかりません。
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	このコンピューター上のアドレスのみ指定できます（例: http://127.0.0.1:11434）
+	Runs on this computer	このコンピューターで実行
+	Search for Local Servers	ローカルサーバーを検索
+	Show Models	モデルを表示
+	The program that talks to AI servers is not installed.	AI サーバーと通信するプログラムがインストールされていません。
+	The request to the AI server failed.	AI サーバーへのリクエストに失敗しました。
+	The server asks for a key, which is not supported yet.	サーバーがキーを要求していますが、まだ対応していません。
+	The server does not answer.	サーバーが応答しません。
+	{model} (runs in a cloud)	{model}（クラウドで実行）
+	Smoothing	スムージング
+	Taper in (px)	入り抜き：始点（px）
+	Taper out (px)	入り抜き：終点（px）
+	Pressure curve	筆圧カーブ
+	Symmetry centre X (%)	対称の中心 X（%）
+	Symmetry centre Y (%)	対称の中心 Y（%）
+	Mirror left to right	左右反転
+	Mirror top to bottom	上下反転
+	Symmetry	対称
+	Radial copies	放射状コピー
+	Shift+drag draws a straight line.	Shift+ドラッグで直線を描きます。
+	3D View…	3D ビュー…
+	3D View	3D ビュー
+	Project camera	プロジェクトのカメラ
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	ドラッグで回転、スクロールでズーム。
+	No geometry to draw	描画するジオメトリがありません
+	Shown without animation	アニメーションなしで表示
+	The active animation is missing	有効なアニメーションがありません
+	Too large for the preview	プレビューには大きすぎます
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	スプライトのソース
+	Trail Length (seconds)	軌跡の長さ（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相と彩度
+	Before	変更前
+	After	変更後
+	The values are display (encoded) values.	値は表示用（エンコード済み）の値です。
+	Hex value	16進値
+	Recent colors	最近使った色
+	This file is already in the project.	このファイルはすでにプロジェクトにあります。
+	Some scene objects refer to a removed asset.	削除されたアセットを参照しているシーンオブジェクトがあります。
+	Write Back Edits to Spreadsheet	編集内容をスプレッドシートに書き戻す
+	Write Back Edits to Spreadsheet…	編集内容をスプレッドシートに書き戻す…
+	Write Back Edits…	編集内容を書き戻す…
+	Put the text you edited on the pages back into the credits' table, row by row	ページで編集したテキストを、クレジットの表に行ごとに書き戻します
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	スプレッドシートのファイルにも書き込む(CSV 以外のファイルには横に新しい CSV を作成)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	ページでの編集により、クレジットの表の {n} 行が変わります。不要なものはチェックを外してください。
+	None of your edits on the pages can be written back to the credits' table.	ページでの編集のうち、クレジットの表に書き戻せるものはありません。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	これらの編集したレイヤーはページ上だけに残ります。テキストが表の 1 つのセルではないためです: {names}
+	Writing back…	書き戻し中…
+	Written back: {n} rows changed.	書き戻しました: {n} 行が変更されました。
+	Saved to {file}.	{file} に保存しました。
+	Export Video…	ビデオを書き出し…
+	Make a video of the credits with the editor's export settings; no project is kept	エディターの書き出し設定でクレジットのビデオを作成します。プロジェクトは残りません
+	Preparing the export…	書き出しを準備中…
+	Gradient Stops	グラデーションの分岐点
+	Gradient stops	グラデーションの分岐点
+	Stop position	分岐点の位置
+	Stop color	分岐点のカラー
+	Add stop	分岐点を追加
+	Remove stop	分岐点を削除

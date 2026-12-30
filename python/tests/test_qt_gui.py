@@ -5891,7 +5891,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Humanizer", "Spatial Analysis"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Humanizer", "Spatial Analysis", "3D Reconstruction"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():
@@ -10810,6 +10810,14 @@ def test_audio_track_mixer(app, tmp_path: Path, monkeypatch):
             QtTest.QTest.mouseMove(pan, QtCore.QPoint(x, y))
         QtTest.QTest.mouseRelease(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(45, y))
         assert wait_until(app, lambda: abs(strip("A1")["pan"] - 25) < 0.01, 10_000), strip("A1")["pan"]
+        # Esc takes a running drag back (CFA4-BUI-ADAPTATION-001 N2)
+        QtTest.QTest.mousePress(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(20, y))
+        for x in (35, 50):
+            QtTest.QTest.mouseMove(pan, QtCore.QPoint(x, y))
+        assert wait_until(app, lambda: strip("A1")["pan"] > 40, 10_000), strip("A1")["pan"]
+        QtTest.QTest.keyClick(pan, Qt.Key.Key_Escape)
+        QtTest.QTest.mouseRelease(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(50, y))
+        assert wait_until(app, lambda: abs(strip("A1")["pan"] - 25) < 0.01, 10_000), strip("A1")["pan"]
         # routed to a 5.1 submix: egui's 5.1 panner (puck, double-click front centre, Center, LFE)
         win.execute("mixer.addSubmix", {"name": "Surround", "channels": "5.1"})
         assert wait_until(app, lambda: any(s.get("kind") == "submix" for s in mixer.strips_data), 10_000)
@@ -15568,6 +15576,52 @@ def test_real_engine_credits_save_and_refresh(app, tmp_path: Path):
         win.close()
 
 
+def test_credits_write_back_window_shows_the_rows_and_sends_the_choices(app):
+    """C22c: the Refresh window the other way: the rows the edits would change, ticked one by
+    one, what stays on the pages only, and on request the spreadsheet file too."""
+    from cfa4_qt.panels.credits_refresh import CreditsRefreshDialog
+
+    calls: list[tuple[str, dict]] = []
+
+    class Engine:
+        def execute(self, cid, params, on_reply=None, on_error=None):
+            calls.append((cid, dict(params)))
+            if "accept" in params:
+                on_reply({"accepted": len(params["accept"]), "file": "/x/credits-cfa4.csv", "clips": [{"clip": 9}]}, None)
+            else:
+                on_reply(
+                    {
+                        "clip": 7,
+                        "source": "/x/credits.xlsx",
+                        "changes": [
+                            {"id": 0, "kind": "changed", "oldRows": [4, 4], "newRows": [4, 4], "before": [["Cast", "Ann"]], "after": [["Szereplők", "Ann"]]},
+                            {"id": 1, "kind": "changed", "oldRows": [6, 6], "newRows": [6, 6], "before": [["Crew", "Bo"]], "after": [["Stáb", "Bo"]]},
+                        ],
+                        "written": [{"text": "Szereplők"}, {"text": "Stáb"}],
+                        "unresolved": [{"text": "Ann\nBob\nCyd"}],
+                    },
+                    None,
+                )
+
+    dlg = CreditsRefreshDialog(Engine(), None, write_back=True)
+    try:
+        dlg.open_for(5)
+        assert calls[0] == ("graphics.credits.writeBack", {"clip": 5})
+        assert dlg.objectName() == "dialog.creditsWriteBack"
+        assert dlg.changes.rowCount() == 2 and "Szereplők" in dlg.changes.item(0, 3).text()
+        assert "2" in dlg.heading.text() and "Cyd" in dlg.manual.text()
+        assert dlg.to_source.isVisibleTo(dlg) and not dlg.keep_manual.isVisibleTo(dlg)
+        # only the second row, into the file too
+        dlg.changes.cellWidget(0, 0).findChild(QtWidgets.QCheckBox).setChecked(False)
+        dlg.to_source.setChecked(True)
+        dlg.apply()
+        assert calls[1] == ("graphics.credits.writeBack", {"clip": 7, "accept": [1], "toSource": True})
+        # after writing, it compares again for the new pages
+        assert calls[2] == ("graphics.credits.writeBack", {"clip": 9})
+    finally:
+        dlg.close()
+
+
 def test_credits_issue_text_is_worded_from_code_and_values():
     from cfa4_qt.panels.credits import ISSUE_TEXT, issue_text
 
@@ -16017,6 +16071,53 @@ def test_real_engine_media_files_from_the_command_line_are_imported(app, tmp_pat
         assert wait_until(app, lambda: {"first.wav", "second.wav"} <= names(), 60_000), names()
         # into the launch project (here the demo), not instead of it
         assert len(names()) > 2
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_credits_app_works_without_a_project(app, tmp_path: Path):
+    """C23b: ``cfa4-qt --credits`` without a project: the Credits workspace on its own, the
+    editor hidden; a spreadsheet, saved as a credits file, opened again, exported through a
+    scratch project; closing the window quits."""
+    from cfa4_qt.main_window import MainWindow
+
+    sheet = tmp_path / "credits.csv"
+    sheet.write_text("Head,Body\nDirected by,Jordan Lee\n", encoding="utf-8")
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    engine.start()
+    try:
+        assert wait_until(app, lambda: "graphics.credits.save" in win.registry.commands, 60_000)
+        win.enter_credits_app(None)
+        dlg = win.credits_dialog
+        assert dlg is not None and dlg.isVisible() and dlg.standalone and dlg.full_view
+        assert not win.isVisible()
+        assert dlg.windowTitle() == "CFA4 Credits"
+        assert dlg.export_button.isVisibleTo(dlg) and not dlg.import_button.isVisibleTo(dlg)
+        assert not dlg.view_button.isVisibleTo(dlg) and not any(b.isVisibleTo(dlg) for b in dlg.tools)
+        dlg.path.setText(str(sheet))
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1 and dlg.save_button.isEnabled(), 30_000), dlg.status.text()
+        saved = tmp_path / "film.cfa4credits"
+        dlg.save_to(str(saved))
+        assert wait_until(app, saved.is_file, 20_000), dlg.status.text()
+        # opened again, as from the file manager
+        dlg.path.setText("")
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 0, 20_000)
+        win.enter_credits_app(str(saved))
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1 and dlg.path.text() == str(saved), 30_000), dlg.status.text()
+        assert dlg.isVisible() and not win.isVisible()
+        # export: the editor's export window, for a scratch project that is not a file
+        win.export_from_credits_app()
+        assert wait_until(app, lambda: win.export_dialog is not None and win.export_dialog.isVisible(), 30_000), dlg.status.text()
+        assert not (win.project or {}).get("path") and not win.isVisible()
+        win.export_dialog.close()
+        # closing the credits window quits CFA4
+        dlg.close()
+        assert wait_until(app, lambda: win._quit_confirmed, 10_000)
     finally:
         win._quit_confirmed = True
         win.close()
@@ -17254,3 +17355,42 @@ def test_lumetri_shows_lut_warnings_and_asks_about_an_imported_lut(app, monkeypa
     monkeypatch.setattr(lm.QDialog, "exec", lambda _d: QtWidgets.QDialog.DialogCode.Rejected)
     panel._lut("input_lut", combo.findData("__browse__"))  # cancelled: nothing is sent
     assert sent == [("lumetri.setInputLut", {"clip": 7, "path": "/tmp/a.cube", "inputSpace": "rec709"})]
+
+
+@pytest.mark.skipif(REAL is None, reason="cfa4-cli is not built")
+def test_graphics_gradient_stops(app, tmp_path: Path):
+    """CFA4-BUI-ADAPTATION-001 C2: a gradient fill's stops are edited on a bar; a click adds one,
+    saved in ``gradient_stops``, and one undo takes it back."""
+    from cfa4_qt.interaction.gradient import GradientBar
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    eg = win.essential_graphics
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        win.docks["Essential Graphics"].raise_()
+        win.execute("graphics.newRectangle", {})
+        assert wait_until(app, lambda: eg.editor.clip is not None and eg.editor.data.get("kind") == "shape", 20_000), eg.editor.data
+        win.execute("graphics.set", {"props": {"fill": True, "fill_kind": 1}})
+
+        def bar() -> GradientBar | None:
+            return eg.findChild(GradientBar, "graphics.gradient.bar")
+
+        assert wait_until(app, lambda: bar() is not None and len(bar().stops) == 2, 10_000)
+        assert bar().stops[0] == [0.0, 1.0, 1.0, 1.0, 1.0] and bar().stops[1][0] == 1.0 and bar().stops[1][1] < 0.2, "the ends of the plain ramp"
+        eg.editor.scroll.ensureWidgetVisible(bar())
+        app.processEvents()
+        steps = win.history.list.count()
+        QtTest.QTest.mouseClick(bar(), QtCore.Qt.MouseButton.LeftButton, pos=QtCore.QPoint(bar().width() // 2, 8))
+        assert wait_until(app, lambda: len(eg.editor.param("gradient_stops") or []) == 3, 10_000), eg.editor.param("gradient_stops")
+        assert wait_until(app, lambda: win.history.list.count() == steps + 1, 10_000)
+        win.execute("edit.undo")
+        assert wait_until(app, lambda: not eg.editor.param("gradient_stops") and bar() is not None and len(bar().stops) == 2, 10_000)
+    finally:
+        engine.stop()
+        win.close()

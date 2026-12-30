@@ -40,6 +40,7 @@ from ..gesture_hud import (
 )
 from ..i18n import fmt, tr
 from ..design import scale
+from ..interaction.spin import CalcSpinBox
 
 
 def qt_int(value: object) -> int:
@@ -320,7 +321,7 @@ class GesturePage(QGroupBox):
         self._combo_gesture = QLineEdit(box)
         self._combo_gesture.setObjectName("settings.controlSurfaces.gesture.comboGesture")
         self._combo_gesture.setPlaceholderText(tr("Gesture"))
-        self._combo_timeout = QSpinBox(box)
+        self._combo_timeout = CalcSpinBox(box)
         self._combo_timeout.setObjectName("settings.controlSurfaces.gesture.comboTimeout")
         self._combo_timeout.setRange(0, 10_000)
         self._combo_timeout.setSuffix(" ms")
@@ -414,7 +415,7 @@ class GesturePage(QGroupBox):
             ("holdMs", "settings.controlSurfaces.gesture.threshold.holdMs", tr("Hold time"), 1, 60_000, "ms"),
         )
         for key, name, label, low, high, unit in specs:
-            spin = QSpinBox(box)
+            spin = CalcSpinBox(box)
             spin.setObjectName(name)
             spin.setRange(low, high)
             spin.setSuffix(" " + unit)

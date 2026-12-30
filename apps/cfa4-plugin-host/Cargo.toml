@@ -1,0 +1,45 @@
+[package]
+name = "cfa4-plugin-host"
+description = "Confined CLAP and LV2 instrument host process (CFA4-AUDIO-LAYER 16. H1-H2, D9)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+# Loading a plugin is `unsafe` (owner decision T2, 2026-12-30): allowed in `src/plugin.rs` and `src/lv2.rs` only
+# (and in the test plugin's exported entry). Everything else stays `unsafe`-free.
+[lints.rust]
+unsafe_code = "deny"
+deprecated = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+
+[[bin]]
+name = "cfa4-plugin-host"
+path = "src/main.rs"
+
+# The plugin the tests load; `cargo test` builds it.
+[[example]]
+name = "cfa4_test_synth"
+crate-type = ["cdylib"]
+
+[dependencies]
+cfa4-plugin-host-client = { workspace = true }
+cfa4-sandbox = { workspace = true }
+clack-extensions = { version = "0.2", features = ["clack-host", "audio-ports", "note-ports", "state"] }
+clack-host = "0.2"
+livi = "0.9"
+serde_json = { workspace = true }
+
+[dev-dependencies]
+cfa4-engine = { workspace = true }
+cfa4-midi = { workspace = true }
+cfa4-time = { workspace = true }
+clack-plugin = "0.2"
+# the test plugin implements the state extension
+clack-extensions = { version = "0.2", features = ["clack-plugin", "state"] }
+tempfile = "3.27"

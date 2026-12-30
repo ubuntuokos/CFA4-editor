@@ -7036,6 +7036,15 @@ export.summary	Low	nizka
 	Check error	Napaka preverjanja
 	The report was saved.	Poročilo je shranjeno.
 	Bank {bank} of {banks}	Banka {bank} od {banks}
+	Show the timecode on the device display	Prikaži časovno kodo na zaslonu naprave
+	This profile does not say how to show a timecode, so the switch has no effect.	Ta profil ne določa, kako prikazati časovno kodo, zato stikalo nima učinka.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Predloga se mora začeti z F0, končati s F7 in vsebovati natanko eno oznako TC.
+	Digits	Števke
+	OSC remote control	Daljinsko upravljanje OSC
+	Allow other computers	Dovoli druge računalnike
+	Allowed senders (one IP address per line)	Dovoljeni pošiljatelji (en naslov IP na vrstico)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Drugi računalniki lahko upravljajo CFA4 samo z naslovov, navedenih tukaj. Pustite izklopljeno, če ne zaupate svojemu omrežju.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} sporočil, {rejected} zavrnjenih, {malformed} poškodovanih
 	This codec cannot go into the chosen container.	Tega kodeka ni mogoče dati v izbrani vsebnik.
 	This container is not supported for copying.	Ta vsebnik ni podprt za kopiranje.
 	This cut point cannot be copied without re-encoding.	Te točke reza ni mogoče kopirati brez ponovnega kodiranja.
@@ -7110,6 +7119,7 @@ export.summary	Low	nizka
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere in zajemne kartice, ki jih sporoča sistem, ter priključene pomnilniške kartice iz kamer. CFA4 tukaj ničesar ne snema.
 	Build Explainer Video	Izdelaj pojasnjevalni video
 	Update Explainer Video	Posodobi pojasnjevalni video
+	Cancel Explainer Video	Prekliči pojasnjevalni video
 	Explainer Build	Izdelava pojasnjevalnega videa
 	Explainer Update	Posodobitev pojasnjevalnega videa
 	Explainer Script	Scenarij pojasnjevalnega videa
@@ -7276,8 +7286,26 @@ export.summary	Low	nizka
 	Render Audio…	Upodobi zvok…
 	Export PDF…	Izvozi PDF…
 	Instrument files	Datoteke glasbil
+	Find Plugins	Poišči vtičnike
+	Load Preset…	Naloži prednastavitev…
+	Looking for plugins…	Iskanje vtičnikov…
+	No instrument plugin found.	Vtičnik za glasbilo ni bil najden.
+	Choose a plugin…	Izberite vtičnik…
+	Preset files	Datoteke prednastavitev
 	PDF saved: {path}	PDF shranjen: {path}
 	Could not write the PDF file.	Datoteke PDF ni bilo mogoče zapisati.
+	Time (s)	Čas (s)
+	Musical Note	Glasbena nota
+	Key Velocity	Jakost udarca
+	Controller	Krmilnik
+	Pitch Bend	Upogib višine tona
+	Aftertouch	Naknadni pritisk
+	Controller number	Številka krmilnika
+	Delete Event	Izbriši dogodek
+	Humanize	Počloveči
+	Event List	Seznam dogodkov
+	Record MIDI	Snemaj MIDI
+	Stop Recording	Ustavi snemanje
 	Bar number	Številka takta
 	Beat number	Številka dobe
 	Add at Playhead	Dodaj pri predvajalni glavi
@@ -7331,15 +7359,10 @@ export.summary	Low	nizka
 	Leaves	Izstopi
 	Stays	Se zadržuje
 	Crosses	Prečka
-	Draw a zone or a line, then analyze the tracked objects.	Narišite območje ali črto, nato analizirajte sledene predmete.
 	The sequence changed since this analysis. Analyze again.	Sekvenca se je po tej analizi spremenila. Analizirajte znova.
-	No object reached a zone or a line.	Noben predmet ni dosegel območja ali črte.
-	{shown} of {total} events	{shown} od {total} dogodkov
 	Set Zone	Nastavi območje
 	Remove Zone	Odstrani območje
 	List Zones	Naštej območja
-	Analyze Zones	Analiziraj območja
-	Zone Analysis Results	Rezultati analize območij
 	Set Spatial Overlay	Nastavi prostorsko prekrivanje
 	Add Zone	Dodaj območje
 	Change Zone	Spremeni območje
@@ -7349,3 +7372,292 @@ export.summary	Low	nizka
 	HDR Vivid Analysis	Analiza HDR Vivid
 	Sidecar file:	Spremljevalna datoteka:
 	Frames to average:	Sličice za povprečenje:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Datoteka slikovne sledi HDR in njena kompozicija signalizirata HDR na enak način (DCI HDR Addendum 1.2.2, razdelek 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Slika HDR upošteva hitrosti sličic, velikost in velikosti kodnih tokov iz DCI HDR Addendum 1.2.2 (preglednice 2, 3 in 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Datoteka slikovne sledi P-HFR (ISDCF 2012) se prepozna in njene hitrosti se preverijo; ne zapisuje se
+	Relations	Odnosi
+	Trajectories	Poti gibanja
+	Appears	Se pojavi
+	Disappears	Izgine
+	Stops	Se ustavi
+	Gets closer to	Se približuje k
+	Stands still	Stoji pri miru
+	Moves steadily	Se giblje enakomerno
+	Speeds up	Pospešuje
+	Slows down	Upočasnjuje
+	Turns	Zavija
+	Left of	Levo od
+	Right of	Desno od
+	Overlaps	Se prekriva z
+	Moves away from	Se oddaljuje od
+	Add Markers	Dodaj oznake
+	These may be the same object, hidden for a while:	To je lahko isti predmet, ki je bil nekaj časa skrit:
+	Join Objects	Združi predmete
+	Motion on the picture: the movement of the camera is included.	Gibanje na sliki: vključeno je tudi gibanje kamere.
+	Too many objects to compare with each other. Analyze fewer at once.	Preveč predmetov za medsebojno primerjavo. Analizirajte jih manj naenkrat.
+	Analyze the tracked objects to see results here.	Analizirajte sledene predmete, da tukaj vidite rezultate.
+	Nothing was found.	Nič ni bilo najdeno.
+	{shown} of {total} results	{shown} od {total} rezultatov
+	Analyze Tracked Objects	Analiziraj sledene predmete
+	Spatial Analysis Results	Rezultati prostorske analize
+	Apply Spatial Findings	Uporabi prostorske rezultate
+	Add Spatial Markers	Dodaj prostorske oznake
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Dekodiranje H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Dekodiranje H.266/VVC (ločen proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Nameščeni paket omejenih kodekov ({extras}) ne ustreza CFA4 ({base}). Posodobite oba skupaj: {command}
+	Narration script	Besedilo pripovedi
+	Plan delivery	Načrtuj podajanje
+	Phrase	Del stavka
+	Length scale	Faktor dolžine
+	Pause in milliseconds	Premor (ms)
+	Pronunciations, one per line: written = spoken	Izgovarjave, ena na vrstico: zapisano = izgovorjeno
+	Target length (seconds)	Ciljna dolžina (sekunde)
+	Fit length	Prilagodi dolžino
+	Save take	Shrani posnetek
+	Send to Text to Speech	Pošlji v besedilo v govor
+	The length fits	Dolžina ustreza
+	Tempo adjusted to the length	Tempo prilagojen dolžini
+	A shorter text is needed	Potrebno je krajše besedilo
+	A longer text is needed	Potrebno je daljše besedilo
+	Length scale and pause must be numbers	Faktor dolžine in premor morata biti števili
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Posnetek {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Video v znakovnem jeziku je na kanalu 15 z oznako SLVS, veljavno glavo bloka in metapodatki Sign Language Video kompozicije (RDD 52, razdelek 10.3.3 in dodatek A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstrukcija
+	Check Dataset…	Preveri nabor podatkov…
+	Choose the folder of a COLMAP dataset.	Izberite mapo nabora podatkov COLMAP.
+	Starting a reconstruction is not available yet.	Zagon rekonstrukcije še ni na voljo.
+	Import Result…	Uvozi rezultat…
+	There are no reconstructions in this project.	V tem projektu ni rekonstrukcij.
+	There is no 3D preview yet.	3D-predogleda še ni.
+	COLMAP dataset folder	Mapa nabora podatkov COLMAP
+	Reconstruction result folder	Mapa z rezultatom rekonstrukcije
+	{images} images, {cameras} cameras, {points} points	{images} slik, {cameras} kamer, {points} točk
+	Expected time: not measured	Pričakovani čas: ni izmerjen
+	Gaussian points: {n}	Gaussove točke: {n}
+	Files are missing	Datoteke manjkajo
+	The size of the scene is not known.	Velikost prizora ni znana.
+	Check Reconstruction Dataset	Preveri nabor podatkov za rekonstrukcijo
+	Import Reconstruction	Uvozi rekonstrukcijo
+	List Reconstructions	Seznam rekonstrukcij
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Urejevalnik videa
+	Linux video editor under development	Urejevalnik videa za Linux v razvoju
+	video;editor;film;timeline;color;grading;nle;	video;urejevalnik;film;časovnica;barva;korekcija;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kratek;navpičen;reels;shorts;tiktok;posnetek;video;
+	video;video editor;timeline;color grading;nle;	video;urejevalnik videa;časovnica;barvna korekcija;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 je izvorni urejevalnik videa v razvoju za Ubuntu 26.04 na sistemih AMD64. Ponuja vmesnik za montažo s časovnico, lokalni uvoz in izvoz predstavnosti ter orodja za delo s sliko in zvokom. Aplikacija se razvija ločeno od izvirnega projekta, ta razvojna različica pa še ni odobrena za splošno izdajo.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Sprememba sistemskih nastavitev za CFA4 (dostop do GPE, gonilniki VA-API, pravilo udev za nadzorne površine, izbirna šifrirana shramba skrivnosti, strežnik PostgreSQL čakalne vrste opravil in funkcije umetne inteligence)
+	CFA4 needs your password to apply the change you approved	CFA4 potrebuje vaše geslo, da uporabi spremembo, ki ste jo odobrili
+	CFA4 Quick Clip	CFA4 Hitri posnetek
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Zračni upor
+	Check narration	Preveri pripoved
+	The sequence has no narration clips	Sekvenca nima posnetkov pripovedi
+	Narration {n}	Pripoved {n}
+	Partly	Delno
+	Differs	Se razlikuje
+	Cannot be checked	Ni mogoče preveriti
+	Captions and speech	Podnapisi in govor
+	Speech length	Dolžina govora
+	Protected content in the audio	Zaščitena vsebina v zvoku
+	Character voice	Glas lika
+	Audio and picture offset	Zamik med zvokom in sliko
+	The voice gave no word times	Glas ni podal časov besed
+	There are no captions over the narration	Nad pripovedjo ni podnapisov
+	The captions and the speech say different words	Podnapisi in govor vsebujejo različne besede
+	A caption starts more than 200 ms from its speech	Podnapis se začne več kot 200 ms od svojega govora
+	The captions follow the speech	Podnapisi sledijo govoru
+	The speech is within 5% of the target length	Govor je znotraj 5 % ciljne dolžine
+	The speech misses the target length by more than 5%	Govor odstopa od ciljne dolžine za več kot 5 %
+	No target length was given	Ciljna dolžina ni podana
+	The narration audio has no transcript	Zvok pripovedi nima prepisa
+	Some protected content was not recognised in the audio	Del zaščitene vsebine v zvoku ni bil prepoznan
+	The protected content is recognised in the audio	Zaščitena vsebina je v zvoku prepoznana
+	There are no character voice profiles	Ni glasovnih profilov likov
+	Audio and picture offset needs a person to review it	Zamik med zvokom in sliko mora presoditi človek
+	Explanation	Razlaga
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Posnetek 3D-prizora
+	Evaluate 3D Scene	Ovrednoti 3D-prizor
+	Set Virtual Camera	Nastavi virtualno kamero
+	Remove Virtual Camera	Odstrani virtualno kamero
+	Set 3D Light	Nastavi 3D luč
+	Remove 3D Light	Odstrani 3D luč
+	Set 3D Scene Node	Nastavi vozlišče 3D prizora
+	Remove 3D Scene Node	Odstrani vozlišče 3D prizora
+	Add 3D Animation Track	Dodaj 3D animacijsko sled
+	Set 3D Keyframe	Nastavi 3D ključni kader
+	Remove 3D Keyframe	Odstrani 3D ključni kader
+	Set 3D Viewport State	Nastavi stanje 3D pogleda
+	Set 3D Selection	Nastavi 3D izbor
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Trk s tlemi
+	Floor Position	Položaj tal
+	Bounciness	Prožnost
+	Friction	Trenje
+	This camera has no permanent identifier; its device number can change.	Ta kamera nima stalnega identifikatorja; številka naprave se lahko spremeni.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Najprej minimum, nato maksimum
+	Maximum then Minimum	Najprej maksimum, nato minimum
+	Color and Alpha	Barva in alfa
+	Picture (lip sync)	Slika (sinhronizacija ustnic)
+	Lip sync is not available yet	Sinhronizacija ustnic še ni na voljo
+	AI service: compute capability {version}	Storitev UI: računska zmogljivost {version}
+	Activate Skill	Aktiviraj skill
+	Deactivate Skill	Deaktiviraj skill
+	Delete Skill	Izbriši skill
+	Evaluate Skill Gate	Oceni kakovostna vrata skilla
+	Import Skill…	Uvozi skill…
+	Install Skill into Harness	Namesti skill v harness
+	Uninstall Skill from Harness	Odstrani skill iz harnessa
+	List Skills	Prikaži skille
+	Quarantine Skill	Daj skill v karanteno
+	Release Skill from Quarantine	Sprosti skill iz karantene
+	Scan Skill for Security Issues	Preglej skill glede varnostnih težav
+	Skill Report	Poročilo o skillu
+	Skill State	Stanje veščine
+	Validate Skill	Preveri skill
+	Quarantined	V karanteni
+skills.error	AUDIT_UNAVAILABLE	V revizijski dnevnik ni mogoče pisati, zato dejanja ni mogoče izvesti.
+skills.error	SCANNER_MISSING	Varnostni optični bralnik ni nameščen; pregled ni bil izveden.
+skills.error	SKILLQA_BAD_ARGUMENTS	Neveljavni parametri.
+skills.error	SKILLQA_INTERNAL	Notranja napaka pri preverjanju skilla.
+skills.error	SKILLQA_OUTPUT_INVALID	Izhod preverjanja skilla je neveljaven in se ne sprejme.
+skills.error	SKILLQA_POLICY_INVALID	Datoteka pravil kakovostnih vrat je neveljavna.
+skills.error	SKILLQA_REVIEW_INVALID	Potrdilo o pregledu je neveljavno.
+skills.error	SKILLQA_TIMEOUT	Preverjanje skilla je preseglo časovno omejitev.
+skills.error	SKILL_AMBIGUOUS_ID	Identifikator ustreza več skillom; navedi ga natančneje.
+skills.error	SKILL_BAD_TRANSITION	To dejanje iz trenutnega stanja ni dovoljeno.
+skills.error	SKILL_BLOCKED	Kakovostna vrata so skill blokirala; aktivirati ga ni mogoče.
+skills.error	SKILL_CONFIRM_REQUIRED	Dejanje zahteva izrecno potrditev.
+skills.error	SKILL_INVALID_ARCHIVE	Paket skilla je neveljaven ali neberljiv.
+skills.error	SKILL_IO_ERROR	Datotečna operacija pri upravljanju skilla ni uspela.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill presega dovoljeno velikost ali število datotek.
+skills.error	SKILL_NOT_FOUND	Skilla ni mogoče najti.
+skills.error	SKILL_PATH_ESCAPE	Skill bi zapustil lastni imenik (prepovedana pot ali simbolna povezava).
+skills.error	SKILL_UNKNOWN_ID	V registru ni skilla s tem identifikatorjem.
+	Files	Datoteke
+	Validated	Preverjeno
+	Reviewed	Pregledano
+	Review queue	Čakalna vrsta za pregled
+	Released	Sproščeno
+	Skill Manager	Upravitelj skillov
+	Import File…	Uvozi datoteko…
+	Import Folder…	Uvozi mapo…
+	Finding	Ugotovitev
+	Harness	Harness
+	Uninstall…	Odstrani namestitev…
+	Installs	Namestitve
+	Scan	Preglej varnost
+	Evaluate gate	Ovrednoti vrata kakovosti
+	Deactivate	Deaktiviraj
+	Quarantine…	Daj v karanteno…
+	Activate…	Aktiviraj…
+	Release…	Sprosti…
+	Release this skill from quarantine?	Sprostim ta skill iz karantene?
+	Delete this skill and its reports? This cannot be undone.	Izbrišem ta skill in njegova poročila? Tega ni mogoče razveljaviti.
+	Working…	Delam…
+	No skills. Import a skill file or folder.	Ni skillov. Uvozite datoteko ali mapo skilla.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Poročilo prikazuje skill, kakršen je bil ob nastanku poročila; ovrednotenje vrat ustvari novo.
+	Changes since the previous version:	Spremembe glede na prejšnjo različico:
+	Allowed tools	Dovoljena orodja
+	Reason for quarantine:	Razlog za karanteno:
+	The gate did not pass. Give the reason for overriding it:	Vrata niso bila opravljena. Navedite razlog za obhod:
+	Activate this skill?	Aktiviram ta skill?
+	User folder	Uporabniška mapa
+	Project folder	Mapa projekta
+	Install for Claude Code into:	Namesti za Claude Code v:
+	Skill Manager…	Upravitelj skillov…
+skills.error	INSTALL_NOT_APPROVED	Skill ni prestal vrat kakovosti in ga ni mogoče namestiti.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Ta harness nima preizkušene poti namestitve; podprta je le mapa skillov Claude Code.
+skills.error	INSTALL_EXISTS	Skill s tem imenom je že nameščen; prepiše se le na izrecno zahtevo.
+skills.error	INSTALL_PATH_ESCAPE	Cilj namestitve bi segel izven dovoljene mape skillov.
+skills.error	INSTALL_HASH_MISMATCH	Vsebina se razlikuje od preverjenega stanja, postopek je ustavljen.
+skills.error	UNINSTALL_NOT_OURS	CFA4 tega skilla ni namestil, zato ga ne odstrani.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Nameščena kopija je ostala, ker je bila spremenjena ali je ni mogoče odstraniti. Preverite ročno.
+skills.error	SKILL_STILL_INSTALLED	Skill je še nameščen in ga ni mogoče izbrisati. Najprej ga odstranite, deaktivirajte ali dajte v karanteno.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Preizkus: skill {name} bi se namestil v {target} (datotek: {count}, bajtov: {bytes}). Nič ni bilo zapisano.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Preizkus: v {target} skill že obstaja; zamenja se le na izrecno zahtevo.
+skills.install	Install the skill {name} into {target}?	Namestim skill {name} v {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} nameščen v {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Preizkus: skill {name} bi se odstranil iz {target}. Nič ni bilo zapisano.
+skills.install	Remove the skill {name} from {target}?	Odstranim skill {name} iz {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen iz {target}.
+	Coverage	Pokritost
+	Exact name	Točno ime
+	New executables	Nove izvršljive datoteke
+	Origin	Izvor
+	Policy version	Različica pravil
+	Quality gate	Vrata kakovosti
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Uredi vrednost
+	Steps waiting for approval: {steps}	Koraki, ki čakajo na odobritev: {steps}
+	Local AI Servers	Krajevni strežniki UI
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Strežnik označite le, če svoje modele izvaja v tem računalniku. CFA4 tega ne more preveriti in besedilo, ki mu ga pošljete, gre tja.
+	Models: {list}	Modeli: {list}
+	No local server found.	Krajevnega strežnika ni bilo mogoče najti.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Sprejet je le naslov v tem računalniku, na primer http://127.0.0.1:11434
+	Runs on this computer	Teče v tem računalniku
+	Search for Local Servers	Poišči krajevne strežnike
+	Show Models	Pokaži modele
+	The program that talks to AI servers is not installed.	Program, ki komunicira s strežniki UI, ni nameščen.
+	The request to the AI server failed.	Zahteva strežniku UI ni uspela.
+	The server asks for a key, which is not supported yet.	Strežnik zahteva ključ, kar še ni podprto.
+	The server does not answer.	Strežnik se ne odziva.
+	{model} (runs in a cloud)	{model} (teče v oblaku)
+	Smoothing	Glajenje
+	Taper in (px)	Zoženje na začetku (px)
+	Taper out (px)	Zoženje na koncu (px)
+	Pressure curve	Krivulja pritiska
+	Symmetry centre X (%)	Središče simetrije X (%)
+	Symmetry centre Y (%)	Središče simetrije Y (%)
+	Mirror left to right	Zrcali od leve proti desni
+	Mirror top to bottom	Zrcali od zgoraj navzdol
+	Symmetry	Simetrija
+	Radial copies	Radialne kopije
+	Shift+drag draws a straight line.	Shift+vlečenje nariše ravno črto.
+	3D View…	3D-pogled…
+	3D View	3D-pogled
+	Project camera	Kamera projekta
+	Time (s):	Čas (s):
+	Drag to rotate, scroll to zoom.	Povlecite za vrtenje, drsite za povečavo.
+	No geometry to draw	Ni geometrije za izris
+	Shown without animation	Prikazano brez animacije
+	The active animation is missing	Dejavna animacija manjka
+	Too large for the preview	Preveliko za predogled
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Vir sličice
+	Trail Length (seconds)	Dolžina sledi (sekunde)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Odtenek in nasičenost
+	Before	Prej
+	After	Potem
+	The values are display (encoded) values.	Vrednosti so prikazne (kodirane).
+	Hex value	Šestnajstiška vrednost
+	Recent colors	Nedavne barve
+	This file is already in the project.	Ta datoteka je že v projektu.
+	Some scene objects refer to a removed asset.	Nekateri predmeti prizora kažejo na odstranjeno sredstvo.
+	Write Back Edits to Spreadsheet	Zapiši popravke nazaj v preglednico
+	Write Back Edits to Spreadsheet…	Zapiši popravke nazaj v preglednico…
+	Write Back Edits…	Zapiši popravke nazaj…
+	Put the text you edited on the pages back into the credits' table, row by row	Besedilo, popravljeno na straneh, vrne v tabelo odjavne špice, vrstico za vrstico
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Zapiši tudi v datoteko preglednice (datoteka, ki ni CSV, dobi poleg nov CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Vaši popravki na straneh bi spremenili toliko vrstic tabele odjavne špice: {n}. Odznačite, česar ne želite.
+	None of your edits on the pages can be written back to the credits' table.	Nobenega vašega popravka na straneh ni mogoče zapisati nazaj v tabelo odjavne špice.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ti popravljeni sloji ostanejo samo na straneh, ker njihovo besedilo ni ena celica preglednice: {names}
+	Writing back…	Zapisovanje nazaj…
+	Written back: {n} rows changed.	Zapisano nazaj: spremenjenih vrstic: {n}.
+	Saved to {file}.	Shranjeno v {file}.
+	Export Video…	Izvozi video…
+	Make a video of the credits with the editor's export settings; no project is kept	Iz odjavne špice naredi video z nastavitvami izvoza urejevalnika; projekt se ne ohrani
+	Preparing the export…	Pripravljanje izvoza…
+	Gradient Stops	Točke preliva
+	Gradient stops	Točke preliva
+	Stop position	Položaj točke
+	Stop color	Barva točke
+	Add stop	Dodaj točko
+	Remove stop	Odstrani točko

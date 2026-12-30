@@ -2,7 +2,7 @@
 (PLR-F1), and, since PLR-F2, the user's annotations on a version (select text, add a comment, edit, resolve,
 withdraw, delete; the history with the agent's answers) and Compare Versions (``plan.diff``).
 
-Annotating is the user's: the widgets that write an annotation have no automation id (ADR 0017: not
+Annotating is the user's: the widgets that write an annotation have no automation id (ADR 0026: not
 reachable from ``ui.click``), and the MCP server has no annotation tool. Approval and execution
 authorization come in later phases as ``human_only`` commands; this panel has no button for them, and no
 wire method exists for an agent to call.

@@ -52,13 +52,14 @@ pub fn command_specs() -> &'static [CommandSpec] {
     SPECS.get_or_init(build)
 }
 
-/// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
+/// Commands that enforce a human decision (ADR 0026, R5.12): approval, execution authorization and their
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
 /// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
+/// `ai.provider.declareLocal` (the statement that an AI server runs on this computer) awaits the owner's decision on the F5 card.
 /// `surface.osc.lan.set` (opening the OSC socket to the network) is the human decision of plan CFA4-CONTROL-SURFACE-001 D-5 (approved 2026-12-23).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
@@ -74,10 +75,16 @@ pub const HUMAN_ONLY: &[&str] = &[
     "creative.skill.makeAvailable",
     "creative.canvas.applyCritical",
     "aiRuntime.acceptLicense",
+    "ai.provider.declareLocal",
     "ai.job.approve",
     "ingest.release",
     "export.postCommand.set",
     "surface.osc.lan.set",
+    // ADR 0017, amendments 1 and 1.1: what widens, or erases the record of, the skills an agent may load
+    "skill.activate",
+    "skill.release",
+    "skill.delete",
+    "skill.harness.install",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -2028,7 +2035,7 @@ fn build() -> Vec<CommandSpec> {
             Ok(serde_json::json!({"id": id, "state": state}))
         }),
         // CFA4-AI-JOBS-001 WP5: a person's decision on an AI job step's writing tool call. The
-        // shared entry point refuses it (human_only, ADR 0017); only the GUI's gesture path runs
+        // shared entry point refuses it (human_only, ADR 0026); only the GUI's gesture path runs
         // it. This is the only writer of APPROVED on the session's approval ledger (D-G); license
         // acceptance is a different record and never goes through here. The decision goes into
         // the `ai.job.approve` audit chain (`Session.ai_job_audit`, `cfa4-audit` rules).
@@ -2134,6 +2141,10 @@ fn build() -> Vec<CommandSpec> {
         // the History panel menu; neither one changes the project or its unsaved state
         cmd!("history.deleteRedoable", "Delete Redoable Actions", [], None, "{}", can_redo, |s, _| Ok(json!({"deleted": s.history.delete_redoable()}))),
         cmd!("history.clear", "Clear History", [], None, "{}", has_history, |s, _| Ok(json!({"deleted": s.history.clear()}))),
+        cmd!("history.cancelGesture", "Cancel Gesture", [], None, r#"{"key":str (the `merge` string of the drag)}"#, always, |s, p| {
+            let key = str_p(p, "key").ok_or_else(|| bad("history.cancelGesture", "need `key`"))?;
+            Ok(json!({"cancelled": s.cancel_gesture(key)}))
+        }),
         cmd!("edit.cut", "Cut", ["Edit"], Some("Cmd+X"), "{}", has_clips_or_captions, |s, _| {
             if s.state.selection.is_empty() {
                 crate::captions::copy(s);
@@ -2697,7 +2708,7 @@ fn build() -> Vec<CommandSpec> {
             "Edit Transition Settings",
             [],
             None,
-            r#"{"transition":id,"params":{param:value}?,"reverse":bool?,"reset":bool?,"duration":ticks?|"frames":n?|"timecode":"hh:mm:ss:ff"?,"align":"center"|"start"|"end"?|"start":ticks?|"drag":{"edge":"in"|"out"|null,"delta":ticks,"start":ticks,"duration":ticks}?,"merge":bool?,"begin":bool?}"#,
+            r#"{"transition":id,"params":{param:value}?,"reverse":bool?,"reset":bool?,"duration":ticks?|"frames":n?|"timecode":"hh:mm:ss:ff"?,"align":"center"|"start"|"end"?|"start":ticks?|"drag":{"edge":"in"|"out"|null,"delta":ticks,"start":ticks,"duration":ticks}?,"merge":bool|key?,"begin":bool?}"#,
             has_seq,
             set_transition
         ),
@@ -4320,6 +4331,8 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::program_overlay::commands());
     v.extend(crate::spatial_zones::commands());
     v.extend(crate::spatial_analysis::commands());
+    v.extend(crate::spatial_apply::commands());
+    v.extend(crate::recon::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::background_fx::commands());
     v.extend(crate::fx_editor::commands());
@@ -4342,6 +4355,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcp_repair::commands());
     v.extend(crate::dcp_export::commands());
     v.extend(crate::ai_runtime::commands());
+    v.extend(crate::ai_provider::specs());
     v.extend(crate::ai_jobs_commands::commands());
     v.extend(crate::transcript::commands());
     v.extend(crate::external_import::commands());
@@ -4368,6 +4382,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::project_panel::commands());
     v.extend(crate::media_browser::commands());
     v.extend(crate::paste_media::commands());
+    v.extend(crate::skills::commands());
     // Edit ▸ Label ▸ <colour>, Paste Attributes, subclips, Video / Audio Options, Replace With Clip…
     // and their menu order
     crate::clip_ops::apply_layout(&mut v);
@@ -4603,7 +4618,28 @@ pub(crate) fn json_to_param(template: &ParamValue, v: &Value) -> Option<ParamVal
         ParamValue::Curve(_) => {
             ParamValue::Curve(v.as_array()?.iter().filter_map(|p| Some([p.get(0)?.as_f64()? as f32, p.get(1)?.as_f64()? as f32])).collect())
         }
+        ParamValue::Gradient(_) => ParamValue::Gradient(gradient_from_json(v)?),
     })
+}
+
+/// `[[position, r, g, b, a], …]`: none (the two-colour ramp) or 2 to 32 stops, every number in
+/// 0..1; returned sorted by position. A single bad stop refuses the whole list.
+fn gradient_from_json(v: &Value) -> Option<Vec<[f32; 5]>> {
+    let list = v.as_array()?;
+    if !list.is_empty() && !(2..=cfa4_project::graphic::GRADIENT_STOPS_MAX).contains(&list.len()) {
+        return None;
+    }
+    let mut stops = Vec::with_capacity(list.len());
+    for item in list {
+        let item = item.as_array().filter(|a| a.len() == 5)?;
+        let mut stop = [0.0_f32; 5];
+        for (slot, n) in stop.iter_mut().zip(item) {
+            *slot = n.as_f64().filter(|n| (0.0..=1.0).contains(n))? as f32;
+        }
+        stops.push(stop);
+    }
+    stops.sort_by(|a, b| a[0].total_cmp(&b[0]));
+    Some(stops)
 }
 
 /// Encode the accepted parameter value in the JSON shape returned to command callers.
@@ -4616,6 +4652,7 @@ pub(crate) fn param_value_to_json(value: &ParamValue) -> Value {
         ParamValue::Choice(value) => json!(value),
         ParamValue::Text(value) => json!(value),
         ParamValue::Curve(value) => json!(value),
+        ParamValue::Gradient(value) => json!(value),
         ParamValue::Path(value) => crate::masks::path_to_json(value),
     }
 }
@@ -4953,6 +4990,7 @@ pub(crate) fn param_value_json(v: &ParamValue) -> Value {
         ParamValue::Choice(i) => json!(i),
         ParamValue::Text(t) => json!(t),
         ParamValue::Curve(c) => json!(c),
+        ParamValue::Gradient(g) => json!(g),
         ParamValue::Path(_) => serde_json::to_value(v).unwrap_or_default(),
     }
 }
@@ -5276,6 +5314,7 @@ fn param_info(p: &cfa4_project::ParamDef) -> Value {
         K::Angle => "angle",
         K::Text => "text",
         K::Curve { .. } => "curve",
+        K::Gradient => "gradient",
         K::Wheel => "wheel",
         K::Path => "path",
     };
@@ -5558,10 +5597,7 @@ fn set_transition(s: &mut Session, p: &Value) -> Result<Value> {
         cur.reverse = r;
     }
     let name = cur.effect.def().map_or("Transition", |d| d.name).to_string();
-    if bool_p(p, "begin").unwrap_or(false) {
-        s.history.merge_key = None;
-    }
-    let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("setTransition:{id}"));
+    let merge = s.merge_from(p, || format!("setTransition:{id}"));
     let after = s.edit_sequence_as(&format!("Edit {name}"), merge.as_deref(), |q, _, _| {
         if let Some((st, d)) = span {
             edit::transitions::set_span(q, tid, st, d, frame, frame)?;

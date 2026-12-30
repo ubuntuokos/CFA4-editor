@@ -4,7 +4,7 @@ Open a scene list (JSON), preview what ``explainer.build`` or ``explainer.update
 (``dryRun``), then run it: each is one undo step.
 
 Automation ids: the dialog ``explainer``, ``explainer.open``, ``explainer.path``, ``explainer.scenes``,
-``explainer.build``, ``explainer.update``, ``explainer.close``.
+``explainer.build``, ``explainer.update``, ``explainer.cancel``, ``explainer.close``.
 """
 
 from __future__ import annotations
@@ -74,6 +74,9 @@ class ExplainerDialog(QDialog):
         lay.addWidget(self.error)
         row = QHBoxLayout()
         row.addStretch(1)
+        self.cancel_button = self._button("explainer.cancel", tr("Cancel"), self.cancel)
+        self.cancel_button.setEnabled(False)
+        row.addWidget(self.cancel_button)
         row.addWidget(self._button("explainer.close", tr("Close"), self.reject))
         self.update_button = self._button("explainer.update", tr("Update"), lambda: self.run("explainer.update"))
         row.addWidget(self.update_button)
@@ -136,17 +139,25 @@ class ExplainerDialog(QDialog):
             on_error=not_new,
         )
 
+    def cancel(self) -> None:
+        """Stop the running command: nothing it made stays in the project."""
+        self.cancel_button.setEnabled(False)
+        self.engine.execute("explainer.cancel", {})
+
     def run(self, command: str) -> None:
         self.error.hide()
         self._ready(None)
+        self.cancel_button.setEnabled(True)
 
         def done(result: Any, _b: bytes | None) -> None:
+            self.cancel_button.setEnabled(False)
             self.scenes.clear()
             self.scenes.addItems(scene_lines(result))
             self.done_message(fmt("Explainer video scenes: {count}", count=self.scenes.count()))
             self._ready("explainer.update")
 
         def failed(message: str) -> None:
+            self.cancel_button.setEnabled(False)
             self._fail(message)
             self._ready(command)
 

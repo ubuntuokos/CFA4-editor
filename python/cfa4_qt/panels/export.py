@@ -64,6 +64,7 @@ from .qc import QcDialog
 from .qc_profiles import ProfilePicker
 from .smart_export import SmartExportBox
 from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 RANGES = (("entire", N_("Entire Sequence")), ("inOut", N_("Sequence In/Out")), ("workArea", N_("Work Area")), ("custom", N_("Custom")))
 BITRATE_MODES = (("vbr1Pass", N_("VBR, 1 pass")), ("vbr2Pass", N_("VBR, 2 pass")), ("cbr", N_("CBR")), ("crf", N_("Constant quality (CRF)")))
@@ -546,8 +547,8 @@ class ExportDialog(QDialog):
         self.range.setObjectName("export.range")
         for key, label in RANGES:
             self.range.addItem(tr(label), key)
-        self.start = QDoubleSpinBox(self)
-        self.end = QDoubleSpinBox(self)
+        self.start = CalcDoubleSpinBox(self)
+        self.end = CalcDoubleSpinBox(self)
         for spin, name in ((self.start, "start"), (self.end, "end")):
             spin.setObjectName(f"export.range.{name}")
             spin.setDecimals(3)
@@ -566,8 +567,8 @@ class ExportDialog(QDialog):
         self.range_warning.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.range_warning.setVisible(False)
 
-        self.width_spin = QSpinBox(self)
-        self.height_spin = QSpinBox(self)
+        self.width_spin = CalcSpinBox(self)
+        self.height_spin = CalcSpinBox(self)
         for size_spin, name in ((self.width_spin, "width"), (self.height_spin, "height")):
             size_spin.setObjectName(f"export.video.{name}")
             size_spin.setRange(0, 16384)
@@ -589,7 +590,7 @@ class ExportDialog(QDialog):
             self.bitrate_mode.addItem(tr(label), key)
         # Target Bitrate as egui's: Mbps, the preset's value; an adaptive preset (Match Source) shows
         # its bits per pixel with Set, which turns it into a fixed bitrate
-        self.bitrate = QDoubleSpinBox(self)
+        self.bitrate = CalcDoubleSpinBox(self)
         self.bitrate.setObjectName("export.video.target")
         self.bitrate.setRange(0.1, 800.0)
         self.bitrate.setDecimals(1)
@@ -609,17 +610,18 @@ class ExportDialog(QDialog):
         br.addWidget(self.fixed_bitrate)
         self._target_kbps = 0  # the resolved target (an adaptive preset's computed bitrate)
         # MPEG-2 only: GOP length, B pictures, constant quantiser, 4:2:2 Profile
-        self.gop = QSpinBox(self)
+        self.gop = CalcSpinBox(self)
         self.gop.setObjectName("export.mpeg2Gop")
         self.gop.setRange(0, 1000)
         self.gop.setSpecialValueText(tr("From the preset"))
         self.gop.setSuffix(" " + tr("frames"))
-        self.b_frames = QSpinBox(self)
+        self.gop.unit = "frame"
+        self.b_frames = CalcSpinBox(self)
         self.b_frames.setObjectName("export.mpeg2BFrames")
         self.b_frames.setRange(0, 7)
         self.b_frames.setValue(2)
         self.b_frames.setSpecialValueText(tr("None (I and P only)"))
-        self.quantizer = QSpinBox(self)
+        self.quantizer = CalcSpinBox(self)
         self.quantizer.setObjectName("export.mpeg2Quantizer")
         self.quantizer.setRange(0, 31)
         self.quantizer.setSpecialValueText(tr("Off (target bitrate)"))
@@ -654,11 +656,12 @@ class ExportDialog(QDialog):
             self.hls_ladder[height] = box
             ladder_layout.addWidget(box)
         ladder_layout.addStretch(1)
-        self.hls_segment = QSpinBox(self)
+        self.hls_segment = CalcSpinBox(self)
         self.hls_segment.setObjectName("export.video.hlsSegmentSeconds")
         self.hls_segment.setRange(1, 30)
         self.hls_segment.setValue(HLS_SEGMENT_SECONDS)
         self.hls_segment.setSuffix(tr(" seconds"))
+        self.hls_segment.unit = "s"
         # HLS: the caption tracks as WebVTT renditions, and alternative sounds from chosen audio tracks (HLS-ABR B3)
         self.hls_subtitles = QCheckBox(tr("Subtitles"), self)
         self.hls_subtitles.setObjectName("export.video.hlsSubtitles")
@@ -713,7 +716,7 @@ class ExportDialog(QDialog):
             t.setFixedHeight(scale.px(72))
             t.setTabChangesFocus(True)
             self.as11_text[key] = t
-        self.quality = QSpinBox(self)
+        self.quality = CalcSpinBox(self)
         self.quality.setObjectName("export.video.quality")
         self.quality.setRange(1, 100)
         self.hardware = QCheckBox(tr("Use hardware encoding when available"), self)
@@ -736,7 +739,7 @@ class ExportDialog(QDialog):
         for key, label in AUDIO_CODECS:
             self.audio_codec.addItem(tr(label), key)
         # AAC and Opus: the engine clamps Opus to 6..510 kbps
-        self.audio_bitrate = QSpinBox(self)
+        self.audio_bitrate = CalcSpinBox(self)
         self.audio_bitrate.setObjectName("export.audio.bitrate")
         self.audio_bitrate.setRange(0, 1_000)
         self.audio_bitrate.setSuffix(" kbps")

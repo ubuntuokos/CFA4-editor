@@ -1,6 +1,6 @@
 [package]
 name = "cfa4-speech"
-description = "CFA4 speech-to-text: the Transcriber trait, the Whisper model catalogue (downloads run in cfa4-fetch), pure-Rust Whisper inference (candle) with word timestamps, and speaker labelling"
+description = "CFA4 speech-to-text: the Transcriber trait, the Whisper model catalogue (downloads run in cfa4-fetch), and speaker labelling (no model inference: that runs in the AI worker)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,44 +9,14 @@ rust-version.workspace = true
 [lints]
 workspace = true
 
-[features]
-default = []
-# Whisper inference on the CPU via candle (pure Rust). Off by default (and in wasm builds).
-whisper = ["dep:candle-core", "dep:candle-nn"]
-
-# The Whisper encoder on the GPU through Burn (Vulkan, any maker's discrete GPU), routed by `cfa4-route`
-# (ADR 0004, CFA4-ACCEL-G5-REMAINING-001 R3.2). Off by default; the candle CPU encoder stays the
-# fallback. Burn is pinned to the exact version the R3.0 spike measured (docs/audit/R3.0-burn-spike.md).
-whisper-burn = ["whisper", "dep:burn", "dep:safetensors", "dep:cfa4-ai-runtime", "dep:cfa4-route"]
-
-# Silero VAD (speech detection with a model) on the CPU via tract (pure Rust, MIT OR Apache-2.0).
-# Off by default; the model itself is never bundled (see `vad::silero`).
-silero = ["dep:tract-onnx"]
-
 [dependencies]
 cfa4-time = { workspace = true }
 cfa4-project = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
-candle-core = { version = "0.11", default-features = false, optional = true }
-candle-nn = { version = "0.11", default-features = false, optional = true }
 rayon = { workspace = true }
-cfa4-ai-runtime = { workspace = true, features = ["vulkan"], optional = true }
-cfa4-route = { workspace = true, optional = true }
-burn = { version = "=0.22.1", default-features = false, features = ["flex", "vulkan"], optional = true }
-safetensors = { version = "0.6", optional = true }
-tract-onnx = { version = "0.23", default-features = false, optional = true }
 sha2 = "0.11"
 
-[[example]]
-name = "transcribe"
-required-features = ["whisper"]
-
 [dev-dependencies]
-cfa4-tts = { workspace = true }
 tempfile = "3.27"
-
-[[test]]
-name = "silero_model"
-required-features = ["silero"]

@@ -17,8 +17,9 @@ on its row: run now, next slot or cancel (``tasks.decide``). The summary line on
 reason one waits, so the user knows before a task starts why it does not start yet.
 
 The first group, Waiting for your decision, collects what waits for the user: missed starts
-(``tasks.list``) and external requests (``external.approval.list``). It approves nothing: each row
-only opens the place where the decision is made.
+(``tasks.list``), external requests (``external.approval.list``) and AI jobs with a step waiting for
+approval (``ai.job.list``). It approves nothing: a row only opens the place where the decision is
+made, and an AI job, which has no such place yet, is shown for information.
 The last group, History, is collapsed until the user opens it: the ended tasks of this and earlier
 sessions (``tasks.history``), read only. Without the CFA4 database it says that it is not available.
 """
@@ -320,6 +321,23 @@ def approval_rows(result: Any) -> list[dict[str, Any]]:
     return out
 
 
+def ai_job_rows(result: Any) -> list[dict[str, Any]]:
+    """``ai.job.list`` as rows: the jobs with a step that waits for a person. There is no approval
+    window for them yet, so a row has no action."""
+    jobs = result.get("jobs") if isinstance(result, dict) else None
+    out = []
+    for j in (jobs if isinstance(jobs, list) else [])[:MAX_ROWS]:
+        if not isinstance(j, dict) or not isinstance(j.get("id"), str) or j.get("state") in ("succeeded", "failed", "cancelled"):
+            continue
+        pending = j.get("pendingApprovals")
+        steps = [n for n in (pending if isinstance(pending, list) else [])[:MAX_ROWS] if type(n) is int]
+        if not steps:
+            continue
+        row = _open(f"ai.{j['id']}", str(j.get("label") or j["id"])[:200], fmt("Steps waiting for approval: {steps}", steps=", ".join(map(str, steps[:20]))), "", {})
+        out.append({**row, "actions": []})
+    return out
+
+
 def state_label(state: str) -> str:
     return tr(TASK_STATES.get(state) or EXPORT_STATES.get(state) or state)
 
@@ -375,7 +393,7 @@ class TaskManagerPanel(QWidget):
         self.setObjectName("panel.TaskManager")
         self.engine = engine
         self.settings: QSettings | None = None
-        self.sources: dict[str, list[dict[str, Any]]] = {**{key: [] for key, _label in GROUPS}, "approvals": []}
+        self.sources: dict[str, list[dict[str, Any]]] = {**{key: [] for key, _label in GROUPS}, "approvals": [], "ai": []}
         self.polls = 0
         self.unavailable: dict[str, str] = {}
         self.pending: set[str] = set()
@@ -450,7 +468,7 @@ class TaskManagerPanel(QWidget):
     def refresh(self) -> None:
         if not getattr(self.engine, "running", False):
             return
-        for key, cmd, parse in (("jobs", "jobs.list", job_rows), ("exports", "export.queue.list", export_rows), ("queue", "tasks.list", task_rows), ("approvals", "external.approval.list", approval_rows)):
+        for key, cmd, parse in (("jobs", "jobs.list", job_rows), ("exports", "export.queue.list", export_rows), ("queue", "tasks.list", task_rows), ("approvals", "external.approval.list", approval_rows), ("ai", "ai.job.list", ai_job_rows)):
             self._read(key, cmd, {}, parse)
         if "resources" not in self.pending:
             self.pending.add("resources")
@@ -497,7 +515,7 @@ class TaskManagerPanel(QWidget):
     # ----- drawing -----
     def redraw(self) -> None:
         show_finished = self.finished.isChecked()
-        decisions = missed_rows(self.sources["queue"]) + self.sources["approvals"]
+        decisions = missed_rows(self.sources["queue"]) + self.sources["approvals"] + self.sources["ai"]
         for key, _label in GROUPS:
             group = self.groups[key]
             source = decisions if key == "decisions" else self.sources[key]

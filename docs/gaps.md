@@ -106,8 +106,8 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   and HEVC incl. Main 10 HDR; GPU compositing, blend modes, 34 effect ids incl. Lumetri basic / creative / vignette,
   GPU export rendering (#421).
 - **Missing:** zero-copy decoded frames into wgpu (every frame is read back to the CPU and
-  re-uploaded); VA-API VP9 / AV1 and VA-API encode (Intel and AMD encoders, and their 4:2:2
-  decode); AV1 hardware encode; ~48 of Premiere's
+  re-uploaded); VA-API VP9 / AV1 (and the 4:2:2 decode); the VA-API H.264 / HEVC Main encoders for Intel and AMD are
+  written but experimental, not yet tried on real hardware (CFA4-ACCEL-G5-REMAINING-001 R2; HEVC Main 10 not yet); AV1 hardware encode; ~48 of Premiere's
   ~82 accelerated effects (keys, masks, Lumetri curves / wheels / HSL, distortions, transitions);
   external video I/O (DeckLink / AJA, Mercury Transmit), control surfaces (EUCON / Mackie);
   the compositor follows the router onto the right GPU and a software adapter no longer takes exports (#632, CFA4-ACCEL-G5-IV1-001).

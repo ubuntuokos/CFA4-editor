@@ -26,7 +26,6 @@ from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDialog,
     QDoubleSpinBox,
@@ -51,9 +50,12 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..gesture_hud import warning_text
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
+from .settings_osc import osc_box, status_text as osc_status_text
+from .settings_surfaces_timecode import timecode_box
 from .settings_profile_library import library_box
 from .settings_audio import AUDIO_PAGE, HIDDEN_KEYS, AudioDevice, AudioPages, audio_devices
 from .settings_memory import HIDDEN_KEYS as MEMORY_HIDDEN_KEYS
@@ -64,11 +66,13 @@ from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletP
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, DEVICE_ROWS, QT_ONLY_PAGES, HardwarePages, _label, arrange, field_rows
 from .settings_overview import OVERVIEW_PAGE, overview
+from .settings_ai_servers import AI_SERVERS_PAGE, ai_servers_page
 from .settings_runtime import RUNTIME_PAGE, runtime_page
 from .settings_diagnostics import VERSIONS_PAGE, tools_row, versions_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 LIST_W = 216
 LABEL_W = 250
@@ -316,7 +320,7 @@ class Swatch(QToolButton):
         self.setStyleSheet(f"QToolButton {{ background: {c.name()}; border: 1px solid {theme.current().field_border}; border-radius: 3px; }}")
 
     def _pick(self) -> None:
-        c = QColorDialog.getColor(parse_hex(self.colour) or QColor(CP.GREY_LABEL_FALLBACK), self, tr("Color"))
+        c = get_color(parse_hex(self.colour) or QColor(CP.GREY_LABEL_FALLBACK), self, tr("Color"))
         if c.isValid():
             self.set_colour(c.name())
             self.picked.emit(c.name())
@@ -968,12 +972,12 @@ class PreferencesDialog(QDialog):
 
     def _spin(self, parent: QWidget, key: str, value: float, lo: float, hi: float, decimals: int, whole: bool) -> QWidget:
         if whole:
-            s: QSpinBox | QDoubleSpinBox = QSpinBox(parent)
+            s: QSpinBox | QDoubleSpinBox = CalcSpinBox(parent)
             s.setRange(int(max(lo, -2**31 + 1)), int(min(hi, 2**31 - 1)))
             s.setValue(round(max(lo, min(hi, value))))
             s.valueChanged.connect(lambda v, key=key: self.set_value(key, int(v)))
         else:
-            s = QDoubleSpinBox(parent)
+            s = CalcDoubleSpinBox(parent)
             s.setDecimals(max(0, min(6, decimals)))
             s.setRange(lo, hi)
             s.setValue(max(lo, min(hi, value)))
@@ -1073,6 +1077,8 @@ class PreferencesDialog(QDialog):
     def _custom(self, parent: QWidget, name: str) -> QWidget | None:
         if name == "appearanceModes":
             return self._appearance(parent)
+        if name == AI_SERVERS_PAGE:
+            return ai_servers_page(parent, _label, self.engine)
         if name == RUNTIME_PAGE:
             return runtime_page(parent, _label, self.engine)
         if name == "diagnosticsTools":
@@ -1328,6 +1334,7 @@ class PreferencesDialog(QDialog):
         col.addWidget(self._profile_editor(page))
         col.addWidget(library_box(self, page, self._profile_device()))
         col.addWidget(self._profile_warnings_box(page))
+        col.addWidget(osc_box(self, page, lambda k: get(self.values, k), lambda k, x: put(self.values, k, x)))
         col.addWidget(self._midi_monitor(page))
         return page
 
@@ -1390,6 +1397,7 @@ class PreferencesDialog(QDialog):
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         self._paint_text("settings.controlSurfaces.kernelDropped", fmt("Kernel dropped: {count}", count=count))
         self._paint_text("settings.controlSurfaces.feedbackOut", self._feedback_text())
+        self._paint_text("settings.controlSurfaces.osc.status", osc_status_text(self.surface_state.get("osc")))
 
     def _load_surface_extras(self) -> None:
         def state(r: Any, _b: Any) -> None:
@@ -1604,7 +1612,7 @@ class PreferencesDialog(QDialog):
         v.addLayout(row)
         times = QHBoxLayout()
         times.addWidget(QLabel(tr("First message (ms)"), box))
-        first = QSpinBox(box)
+        first = CalcSpinBox(box)
         first.setObjectName("settings.controlSurfaces.assign.firstMs")
         first.setRange(500, 60_000)
         first.blockSignals(True)
@@ -1613,7 +1621,7 @@ class PreferencesDialog(QDialog):
         first.valueChanged.connect(lambda n: self._set_surface_root("learnFirstMs", int(n)))
         times.addWidget(first)
         times.addWidget(QLabel(tr("Silence (ms)"), box))
-        silence = QSpinBox(box)
+        silence = CalcSpinBox(box)
         silence.setObjectName("settings.controlSurfaces.assign.silenceMs")
         silence.setRange(100, 10_000)
         silence.blockSignals(True)
@@ -1850,7 +1858,7 @@ class PreferencesDialog(QDialog):
                                "settings.controlSurfaces.profile.save"))
         row = QHBoxLayout()
         row.addWidget(QLabel(tr("Pickup (7-bit)"), box))
-        t7 = QSpinBox(box)
+        t7 = CalcSpinBox(box)
         t7.setObjectName("settings.controlSurfaces.profile.threshold7")
         t7.setRange(0, 127)
         t7.blockSignals(True)
@@ -1860,7 +1868,7 @@ class PreferencesDialog(QDialog):
         t7.valueChanged.connect(lambda n, i=device: self._set_surface(i, "pickupThreshold7", int(n)) if i else None)
         row.addWidget(t7)
         row.addWidget(QLabel(tr("Pickup (14-bit)"), box))
-        t14 = QSpinBox(box)
+        t14 = CalcSpinBox(box)
         t14.setObjectName("settings.controlSurfaces.profile.threshold14")
         t14.setRange(0, 16383)
         t14.blockSignals(True)
@@ -1877,6 +1885,8 @@ class PreferencesDialog(QDialog):
         mute.setChecked(self._surface_setting(device).get("shuttleSound") == "mute" if device else False)
         mute.toggled.connect(lambda on, i=device: self._set_surface(i, "shuttleSound", "mute" if on else "") if i else None)
         v.addWidget(mute)
+        timecode_box(box, v, device, self._surface_setting(device) if device else {}, self._state_for(device) if device else {},
+                     self._set_surface)
         conflicts = "\n".join(self.profile_conflicts) if self.profile_conflicts else tr("No conflicts.")
         conflict = QLabel(conflicts, box)
         conflict.setObjectName("settings.controlSurfaces.profile.conflicts")

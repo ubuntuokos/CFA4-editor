@@ -11,6 +11,7 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+mod automation;
 pub mod bank;
 pub mod edit;
 pub mod error;
@@ -21,13 +22,16 @@ pub mod piano_roll;
 pub mod sampler;
 pub mod score;
 pub mod smf;
-pub mod tempo;
+pub mod take;
+mod tempo;
 
 #[cfg(test)]
 mod tests;
 
 pub use bank::{BankSampler, Instrument, MAX_RENDER_FRAMES, Zone, open_instrument, write_wav};
-pub use edit::{add_hit_point, align_hit_points, quantize, replace_note, set_hit_point_video, transpose, velocity_scale};
+pub use edit::{
+    EventKind, add_hit_point, align_hit_points, change_event, humanize, quantize, replace_note, set_event, set_hit_point_video, transpose, velocity_scale,
+};
 pub use error::MidiError;
 pub use host::{ContractPluginHost, CrashSimulatingHost, HostError, IsolatedPluginHost, PluginId, PluginKind};
 pub use limits::{DEFAULT_PPQN, DEFAULT_SAMPLE_RATE, DEFAULT_US_PER_QUARTER, SUPPORTED_SAMPLE_RATES};
@@ -38,4 +42,5 @@ pub use sampler::{
 };
 pub use score::{ControlChange, KeySignature, KeySignatureEvent, MidiNote, MidiTrack, ScoreDocument, TimeSignature};
 pub use smf::{read_smf, write_smf};
+pub use take::{MAX_TAKE_EVENTS, MAX_TAKE_NS, TakeEvent, add_take_events, notes_from_take};
 pub use tempo::{HitPoint, MusicalPosition, TempoEvent, TempoMap, TimeSignatureEvent};

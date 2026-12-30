@@ -59,6 +59,8 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("smpte-cinema", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
     ("smpte-cinema", 4, "offers DCP.AUX.001, auxiliary data track files (optional)"),
     ("smpte-cinema", 5, "offers DCP.LANG.001, the syntax of the Language values (optional)"),
+    ("smpte-cinema", 6, "offers DCP.HDR.001 to 003, the HDR signalling and limits and the P-HFR recognition (optional, ISDCF-11)"),
+    ("smpte-cinema", 7, "offers DCP.SLV.001, the carriage of sign language video (optional, ISDCF-10)"),
     ("interop-cinema", 1, "first version (DCP-03)"),
     ("interop-cinema", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("interop-cinema", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
@@ -75,6 +77,8 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("delivery-preflight", 4, "offers DCP.AUX.001, auxiliary data track files (optional)"),
     ("delivery-preflight", 5, "offers DCP.LANG.001, the syntax of the Language values (optional)"),
     ("delivery-preflight", 6, "offers DCP.DELIV.001, unencrypted subtitles of an encrypted Interop composition (optional)"),
+    ("delivery-preflight", 7, "offers DCP.HDR.001 to 003, the HDR signalling and limits and the P-HFR recognition (optional, ISDCF-11)"),
+    ("delivery-preflight", 8, "offers DCP.SLV.001, the carriage of sign language video (optional, ISDCF-10)"),
     (
         "rdd52-bv21",
         1,
@@ -86,6 +90,8 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("rdd52-bv21", 5, "adds DCP.RDD52.011, the channel assignment and MCA label rules of sound track files (ISDCF-05)"),
     ("rdd52-bv21", 6, "adds DCP.RDD52.012, the DCP Constraints Profile and MainSoundConfiguration of the composition metadata (ISDCF-04)"),
     ("rdd52-bv21", 7, "adds DCP.RDD52.013, the stored and active picture area and the MCASubDescriptors element of the composition metadata (ISDCF-04)"),
+    ("rdd52-bv21", 8, "offers DCP.HDR.001 to 003, the HDR signalling and limits and the P-HFR recognition (optional, ISDCF-11)"),
+    ("rdd52-bv21", 9, "offers DCP.SLV.001, the carriage of sign language video (optional, ISDCF-10)"),
 ];
 
 /// The profile file format.
@@ -184,11 +190,31 @@ impl Profile {
             };
             if has { [rules, vec![DELIVERY_INTEROP_SUBTITLES]].concat() } else { rules }
         };
+        // DCP.HDR.001 to 003 are optional rules from smpte-cinema 6, delivery-preflight 7 and rdd52-bv21 8 (ISDCF-11)
+        let hdr = |rules: Vec<&'static str>| -> Vec<&'static str> {
+            let has = match id {
+                "smpte-cinema" => version >= 6,
+                "delivery-preflight" => version >= 7,
+                "rdd52-bv21" => version >= 8,
+                _ => false,
+            };
+            if has { [rules, vec![HDR_SIGNAL, HDR_LIMITS, HDR_PHFR]].concat() } else { rules }
+        };
+        // DCP.SLV.001 is an optional rule from smpte-cinema 7, delivery-preflight 8 and rdd52-bv21 9 (ISDCF-10)
+        let slv = |rules: Vec<&'static str>| -> Vec<&'static str> {
+            let has = match id {
+                "smpte-cinema" => version >= 7,
+                "delivery-preflight" => version >= 8,
+                "rdd52-bv21" => version >= 9,
+                _ => false,
+            };
+            if has { [rules, vec![SLV_CARRIAGE]].concat() } else { rules }
+        };
         let (title, standard, required, optional): (&str, Option<Standard>, Vec<&str>, Vec<&str>) = match id {
             "quick-scan" => ("Quick Scan", None, QUICK.to_vec(), vec![]),
             "full-integrity" => ("Full Integrity", None, [QUICK, &integrity].concat(), vec![]),
             "smpte-cinema" => {
-                ("SMPTE Cinema", Some(Standard::Smpte), [QUICK, &integrity, &cinema].concat(), lang(aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF])))
+                ("SMPTE Cinema", Some(Standard::Smpte), [QUICK, &integrity, &cinema].concat(), lang(aux(hdr(slv(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF])))))
             }
             "interop-cinema" => {
                 ("Interop Cinema", Some(Standard::Interop), [QUICK, &integrity, &cinema].concat(), lang(deliv(vec![SUB_DOCUMENTS, NAME_ISDCF])))
@@ -206,7 +232,7 @@ impl Profile {
                 "Delivery Preflight",
                 None,
                 [QUICK, &integrity, &cinema].concat(),
-                lang(aux(deliv(vec![AUD_LOUDNESS, IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF, SIG_SIGNATURE, SIG_CERTIFICATES]))),
+                lang(aux(deliv(hdr(slv(vec![AUD_LOUDNESS, IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF, SIG_SIGNATURE, SIG_CERTIFICATES]))))),
             ),
             "rdd52-bv21" => (
                 "SMPTE RDD 52 (Bv2.1)",
@@ -223,7 +249,7 @@ impl Profile {
                     if version >= 7 { &[RDD52_AREAS] } else { &[] },
                 ]
                 .concat(),
-                aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF]),
+                aux(hdr(slv(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF]))),
             ),
             _ => return None,
         };

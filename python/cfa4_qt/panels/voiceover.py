@@ -42,6 +42,7 @@ from ..i18n import fmt, tr
 from ..design import content_panels as CP
 from ..design import content
 from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox
 
 try:  # Qt Multimedia is optional: without it there is no microphone, the rest still works
     from PySide6.QtMultimedia import QAudioFormat, QAudioSource, QMediaDevices
@@ -488,12 +489,13 @@ class VoiceOverSettingsDialog(QDialog):
         engine.execute("audio.voiceover.settings", {}, on_reply=lambda r, _b: self._load(r), on_error=self._show_error)
 
     def _seconds(self, name: str) -> QDoubleSpinBox:
-        w = QDoubleSpinBox(self)
+        w = CalcDoubleSpinBox(self)
         w.setObjectName(name)
         w.setRange(0.0, 60.0)
         w.setSingleStep(0.1)
         w.setDecimals(1)
         w.setSuffix(tr(" seconds"))
+        w.unit = "s"
         return w
 
     def channel_count(self) -> int:

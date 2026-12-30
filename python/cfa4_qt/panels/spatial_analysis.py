@@ -1,16 +1,20 @@
-"""Spatial Analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001, SMI-5): what tracked objects do at the
-zones and lines of the active sequence.
+"""Spatial Analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001, SMI-5 and SMI-7): what tracked objects
+do on the picture of the active sequence, at its zones and lines and to each other.
 
 *Objects* lists the project's tracked objects by class and switches their boxes on the Program
 monitor. *Motion and Events* keeps the zones (drawn on the monitor, renamed by a double click),
-runs ``spatial.analyze`` and lists the events; a click goes to the event. Results come from the
-engine and are only filtered here, never deleted. Nothing of this is in the rendered picture.
+runs ``spatial.analyze`` and lists the events or the stretches of motion. *Relations* lists how two
+objects lie and move to each other, and which two may be one object that was hidden for a while. A
+click goes to the row's time. Results come from the engine and are only filtered here, never
+deleted; the project changes only by a button (``spatial.apply``, undoable). Nothing of this is in
+the rendered picture.
 
-Automation ids: ``spatial.tab.objects|events``, ``spatial.objects``, ``spatial.showBoxes``,
-``spatial.showLabels``, ``spatial.showZones``, ``spatial.zones``, ``spatial.drawZone``,
+Automation ids: ``spatial.tab.objects|events|relations``, ``spatial.objects``, ``spatial.showBoxes``,
+``spatial.showLabels``, ``spatial.showZones``, ``spatial.showTrajectories``, ``spatial.zones``, ``spatial.drawZone``,
 ``spatial.drawLine``, ``spatial.removeZone``, ``spatial.anchor``, ``spatial.minDwell``,
-``spatial.analyze``, ``spatial.filterKind``, ``spatial.filterZone``, ``spatial.events``,
-``spatial.status``.
+``spatial.analyze``, ``spatial.list``, ``spatial.filterKind``, ``spatial.filterZone``,
+``spatial.events``, ``spatial.addMarkers``, ``spatial.status``, ``spatial.relations``,
+``spatial.addRelationMarkers``, ``spatial.joins``, ``spatial.join``, ``spatial.relationStatus``.
 """
 
 from __future__ import annotations
@@ -23,7 +27,6 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
     QComboBox,
-    QDoubleSpinBox,
     QHBoxLayout,
     QLabel,
     QPushButton,
@@ -39,12 +42,29 @@ from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..timecode import drop_frame, format_timecode, frame_ticks
 from .tab_ids import IdTabBar
+from ..interaction.spin import CalcDoubleSpinBox
 
 TICKS_PER_SECOND = 254_016_000_000
-# (event `kind`, shown name)
-KINDS = (("zoneEnter", N_("Enters")), ("zoneExit", N_("Leaves")), ("zoneDwell", N_("Stays")), ("lineCross", N_("Crosses")))
+# the lists of `spatial.results`: (`kind`, shown name)
+KINDS = {
+    "events": (
+        ("zoneEnter", N_("Enters")), ("zoneExit", N_("Leaves")), ("zoneDwell", N_("Stays")), ("lineCross", N_("Crosses")),
+        ("appear", N_("Appears")), ("disappear", N_("Disappears")), ("stop", N_("Stops")), ("approach", N_("Gets closer to")),
+    ),
+    "motion": (
+        ("still", N_("Stands still")), ("steady", N_("Moves steadily")), ("accelerating", N_("Speeds up")),
+        ("decelerating", N_("Slows down")), ("turning", N_("Turns")),
+    ),
+    "relations": (
+        ("leftOf", N_("Left of")), ("rightOf", N_("Right of")), ("overlaps", N_("Overlaps")),
+        ("approaching", N_("Gets closer to")), ("receding", N_("Moves away from")),
+    ),
+}
+# rows about a moment: they show no end
+MOMENTS = ("zoneEnter", "zoneExit", "lineCross", "appear", "disappear", "stop")
 ARROWS = {"leftToRight": " →", "rightToLeft": " ←"}
 ID = Qt.ItemDataRole.UserRole
+ROW = Qt.ItemDataRole.UserRole + 1
 
 
 def _dicts(v: Any) -> list[dict[str, Any]]:
@@ -52,7 +72,7 @@ def _dicts(v: Any) -> list[dict[str, Any]]:
 
 
 def _kind_name(kind: Any) -> str:
-    return next((tr(name) for key, name in KINDS if key == kind), str(kind or ""))
+    return next((tr(name) for kinds in KINDS.values() for key, name in kinds if key == kind), str(kind or ""))
 
 
 class SpatialAnalysisPanel(QWidget):
@@ -66,15 +86,19 @@ class SpatialAnalysisPanel(QWidget):
         self.sequence: dict[str, Any] | None = None
         self.objects: list[dict[str, Any]] = []
         self.zones: list[dict[str, Any]] = []
-        self.results: dict[str, Any] = {}
+        self.results: dict[str, Any] = {}  # of the list shown on the events page
+        self.relations: dict[str, Any] = {}
+        self.joins: dict[str, Any] = {}
         self.overlay: dict[str, Any] = {}
-        self.tabs = IdTabBar(["spatial.tab.objects", "spatial.tab.events"], self)
+        self.tabs = IdTabBar(["spatial.tab.objects", "spatial.tab.events", "spatial.tab.relations"], self)
         self.tabs.setObjectName("spatial.tabs")
         self.tabs.addTab(tr("Objects"))
         self.tabs.addTab(tr("Motion and Events"))
+        self.tabs.addTab(tr("Relations"))
         self.pages = QStackedWidget(self)
         self.pages.addWidget(self._objects_page())
         self.pages.addWidget(self._events_page())
+        self.pages.addWidget(self._relations_page())
         self.tabs.currentChanged.connect(self.pages.setCurrentIndex)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
@@ -104,6 +128,22 @@ class SpatialAnalysisPanel(QWidget):
         label.setTextFormat(Qt.TextFormat.PlainText)
         return label
 
+    def _rows_tree(self, name: str, columns: int, button: QPushButton) -> QTreeWidget:
+        """A list of results: a click goes to the row, the button acts on the selected ones."""
+        tree = self._tree(name, columns)
+        tree.setRootIsDecorated(False)
+        tree.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        tree.itemClicked.connect(self._go)
+        tree.itemActivated.connect(self._go)
+        tree.itemSelectionChanged.connect(lambda: button.setEnabled(bool(tree.selectedItems())))
+        button.setEnabled(False)
+        return tree
+
+    def _button(self, text: str, name: str) -> QPushButton:
+        button = QPushButton(text, self)
+        button.setObjectName(name)
+        return button
+
     def _objects_page(self) -> QWidget:
         page = QWidget(self)
         self.show_boxes = self._check(tr("Object Boxes"), "spatial.showBoxes", "objects")
@@ -126,6 +166,7 @@ class SpatialAnalysisPanel(QWidget):
     def _events_page(self) -> QWidget:
         page = QWidget(self)
         self.show_zones = self._check(tr("Zones"), "spatial.showZones", "zones")
+        self.show_trajectories = self._check(tr("Trajectories"), "spatial.showTrajectories", "trajectories")
         self.draw_zone = QPushButton(tr("Draw Zone"), self)
         self.draw_zone.setObjectName("spatial.drawZone")
         self.draw_zone.setToolTip(tr("Click the corners on the Program monitor. Enter closes the zone, Esc cancels."))
@@ -147,7 +188,7 @@ class SpatialAnalysisPanel(QWidget):
         self.anchor.setObjectName("spatial.anchor")
         self.anchor.addItem(tr("Bottom Center"), "bottom")
         self.anchor.addItem(tr("Center"), "center")
-        self.min_dwell = QDoubleSpinBox(self)
+        self.min_dwell = CalcDoubleSpinBox(self)
         self.min_dwell.setObjectName("spatial.minDwell")
         self.min_dwell.setRange(0.0, 3600.0)
         self.min_dwell.setSingleStep(0.5)
@@ -157,27 +198,30 @@ class SpatialAnalysisPanel(QWidget):
         self.analyze_button = QPushButton(tr("Analyze"), self)
         self.analyze_button.setObjectName("spatial.analyze")
         self.analyze_button.clicked.connect(self.analyze)
+        self.list_choice = QComboBox(self)
+        self.list_choice.setObjectName("spatial.list")
+        self.list_choice.addItem(tr("Events"), "events")
+        self.list_choice.addItem(tr("Motion"), "motion")
         self.filter_kind = QComboBox(self)
         self.filter_kind.setObjectName("spatial.filterKind")
-        self.filter_kind.addItem(tr("All"), None)
-        for key, name in KINDS:
-            self.filter_kind.addItem(tr(name), key)
+        self._fill_kinds()
+        self.list_choice.currentIndexChanged.connect(lambda _i: self._list_changed())
         self.filter_zone = QComboBox(self)
         self.filter_zone.setObjectName("spatial.filterZone")
         for combo in (self.filter_kind, self.filter_zone):
             combo.currentIndexChanged.connect(lambda _i: self._get_results())
         self.status = self._note("spatial.status")
-        self.event_tree = self._tree("spatial.events", 4)
-        self.event_tree.setRootIsDecorated(False)
-        self.event_tree.itemClicked.connect(self._go)
-        self.event_tree.itemActivated.connect(self._go)
+        self.add_markers = self._button(tr("Add Markers"), "spatial.addMarkers")
+        self.event_tree = self._rows_tree("spatial.events", 4, self.add_markers)
+        self.add_markers.clicked.connect(lambda: self._apply(self.event_tree, self.results))
 
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
         rows: tuple[tuple[QWidget, ...], ...] = (
-            (self.show_zones, self.draw_zone, self.draw_line, self.remove_button),
+            (self.show_zones, self.show_trajectories),
+            (self.draw_zone, self.draw_line, self.remove_button),
             (self.anchor, self.min_dwell, self.analyze_button),
-            (self.filter_kind, self.filter_zone),
+            (self.list_choice, self.filter_kind, self.filter_zone, self.add_markers),
         )
         built = []
         for widgets in rows:
@@ -187,12 +231,46 @@ class SpatialAnalysisPanel(QWidget):
             row.addStretch(1)
             built.append(row)
         layout.addLayout(built[0])
-        layout.addWidget(self.zone_tree, 1)
         layout.addLayout(built[1])
+        layout.addWidget(self.zone_tree, 1)
         layout.addLayout(built[2])
+        layout.addLayout(built[3])
         layout.addWidget(self.status)
         layout.addWidget(self.event_tree, 2)
         return page
+
+    def _relations_page(self) -> QWidget:
+        page = QWidget(self)
+        self.relation_status = self._note("spatial.relationStatus")
+        self.add_relation_markers = self._button(tr("Add Markers"), "spatial.addRelationMarkers")
+        self.relation_tree = self._rows_tree("spatial.relations", 4, self.add_relation_markers)
+        self.add_relation_markers.clicked.connect(lambda: self._apply(self.relation_tree, self.relations))
+        self.join_note = self._note("spatial.joinNote")
+        self.join_note.setText(tr("These may be the same object, hidden for a while:"))
+        self.join_button = self._button(tr("Join Objects"), "spatial.join")
+        self.join_tree = self._rows_tree("spatial.joins", 4, self.join_button)
+        self.join_button.clicked.connect(lambda: self._apply(self.join_tree, self.joins))
+        layout = QVBoxLayout(page)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.relation_status)
+        layout.addWidget(self.relation_tree, 2)
+        layout.addWidget(self.add_relation_markers, 0, Qt.AlignmentFlag.AlignLeft)
+        layout.addWidget(self.join_note)
+        layout.addWidget(self.join_tree, 1)
+        layout.addWidget(self.join_button, 0, Qt.AlignmentFlag.AlignLeft)
+        return page
+
+    def _fill_kinds(self) -> None:
+        with QSignalBlocker(self.filter_kind):
+            self.filter_kind.clear()
+            self.filter_kind.addItem(tr("All"), None)
+            for key, name in KINDS[self.list_choice.currentData()]:
+                self.filter_kind.addItem(tr(name), key)
+
+    def _list_changed(self) -> None:
+        self._fill_kinds()
+        self.filter_zone.setEnabled(self.list_choice.currentData() == "events")
+        self._get_results()
 
     # ----- the engine -----
     def set_sequence(self, sequence: dict[str, Any] | None) -> None:
@@ -222,14 +300,16 @@ class SpatialAnalysisPanel(QWidget):
         else:
             self.engine.execute("spatial.zone.list", {}, on_reply=self._got_zones)
         self._get_results()
+        self.engine.execute("spatial.results", {"list": "relations"}, on_reply=self._got_relations)
+        self.engine.execute("spatial.results", {"list": "joins"}, on_reply=self._got_joins)
 
     def _get_results(self) -> None:
         if not self.engine.running:
             return
-        params: dict[str, Any] = {}
+        params: dict[str, Any] = {"list": self.list_choice.currentData()}
         if self.filter_kind.currentData() is not None:
             params["kinds"] = [self.filter_kind.currentData()]
-        if self.filter_zone.currentData() is not None:
+        if self.filter_zone.isEnabled() and self.filter_zone.currentData() is not None:
             params["zones"] = [self.filter_zone.currentData()]
         self.engine.execute("spatial.results", params, on_reply=self._got_results)
 
@@ -239,7 +319,8 @@ class SpatialAnalysisPanel(QWidget):
 
     def _got_overlay(self, result: Any, _b: bytes | None) -> None:
         self.overlay = result if isinstance(result, dict) else {}
-        for box, key in ((self.show_boxes, "objects"), (self.show_labels, "labels"), (self.show_zones, "zones")):
+        for box, key in ((self.show_boxes, "objects"), (self.show_labels, "labels"), (self.show_zones, "zones"),
+                         (self.show_trajectories, "trajectories")):
             box.setChecked(self.overlay.get(key) is True)
         self._show_objects()
 
@@ -247,18 +328,31 @@ class SpatialAnalysisPanel(QWidget):
         self.zones = _dicts(result.get("zones")) if isinstance(result, dict) else []
         self._show_zones()
 
+    def _ours(self, result: Any) -> dict[str, Any]:
+        """The results of another sequence stay in the engine but are not shown here."""
+        if not isinstance(result, dict) or self.sequence is None or result.get("sequence") != self.sequence.get("id"):
+            return {}
+        return result
+
     def _got_results(self, result: Any, _b: bytes | None) -> None:
-        result = result if isinstance(result, dict) else {}
-        # the results of another sequence stay in the engine but are not shown here
-        self.results = result if self.sequence is not None and result.get("sequence") == self.sequence.get("id") else {}
+        self.results = self._ours(result)
         self._show_events()
         self._show_zones()
+
+    def _got_relations(self, result: Any, _b: bytes | None) -> None:
+        self.relations = self._ours(result)
+        self._show_relations()
+
+    def _got_joins(self, result: Any, _b: bytes | None) -> None:
+        self.joins = self._ours(result)
+        self._show_relations()
 
     # ----- showing -----
     def _show_all(self) -> None:
         self._show_objects()
         self._show_zones()
         self._show_events()
+        self._show_relations()
 
     def _show_objects(self) -> None:
         hidden = self.overlay.get("hiddenClasses")
@@ -311,39 +405,64 @@ class SpatialAnalysisPanel(QWidget):
                 self._get_results()
         self._enable()
 
-    def _show_events(self) -> None:
-        events, r = _dicts(self.results.get("events")), self.results
+    def _fill_rows(self, tree: QTreeWidget, results: dict[str, Any]) -> int:
+        """Shows a result list: when, who, what, and the zone or the other object."""
+        rows = _dicts(results.get(str(results.get("list"))))
         labels = {o.get("id"): str(o.get("label") or "") for o in self.objects}
         # the names the analysis was made with, so a removed zone still has one
-        zones = {c.get("zone"): str(c.get("name") or "") for c in _dicts(r.get("counts"))}
+        zones = {c.get("zone"): str(c.get("name") or "") for c in _dicts(results.get("counts"))}
         settings = (self.sequence or {}).get("settings")
         frame, drop = frame_ticks(settings), drop_frame(settings)
-        self.event_tree.clear()
-        for e in events:
+        tree.clear()
+        for e in rows:
             start, length = int(e.get("start") or 0), int(e.get("duration") or 0)
             when = format_timecode(start, frame, drop)
-            if e.get("kind") == "zoneDwell":
+            if e.get("kind") not in MOMENTS:
                 when += f" – {format_timecode(start + length, frame, drop)}"
-            what = _kind_name(e.get("kind")) + ARROWS.get(str(e.get("direction") or ""), "")
-            item = QTreeWidgetItem([when, labels.get(e.get("object"), ""), what, zones.get(e.get("zone"), "")])
+            if e.get("kind") == "join":
+                what = f"{float(e.get('score') or 0):.0%}"
+            else:
+                what = _kind_name(e.get("kind")) + ARROWS.get(str(e.get("direction") or ""), "")
+            whom = zones.get(e.get("zone"), "") or labels.get(e.get("otherObject"), "")
+            item = QTreeWidgetItem([when, labels.get(e.get("object"), ""), what, whom])
             item.setData(0, ID, start)
-            self.event_tree.addTopLevelItem(item)
+            item.setData(0, ROW, e.get("id"))
+            tree.addTopLevelItem(item)
         for column in range(3):
-            self.event_tree.resizeColumnToContents(column)
-        self.status.setText(self._status_text(len(events)))
+            tree.resizeColumnToContents(column)
+        return len(rows)
 
-    def _status_text(self, shown: int) -> str:
-        r = self.results
+    def _show_events(self) -> None:
+        shown = self._fill_rows(self.event_tree, self.results)
+        lines = self._status_lines(self.results, shown)
+        if self.results.get("list") == "motion" and shown and self.results.get("cameraCompensated") is not True:
+            lines.append(tr("Motion on the picture: the movement of the camera is included."))
+        self.status.setText("\n".join(lines))
+        self.add_markers.setEnabled(False)
+
+    def _show_relations(self) -> None:
+        shown = self._fill_rows(self.relation_tree, self.relations)
+        lines = self._status_lines(self.relations, shown)
+        if self.relations.get("tooManyToCompare") is True:
+            lines.append(tr("Too many objects to compare with each other. Analyze fewer at once."))
+        self.relation_status.setText("\n".join(lines))
+        self.add_relation_markers.setEnabled(False)
+        joins = self._fill_rows(self.join_tree, self.joins)
+        self.join_button.setEnabled(False)
+        for w in (self.join_note, self.join_tree, self.join_button):
+            w.setVisible(joins > 0)
+
+    def _status_lines(self, r: dict[str, Any], shown: int) -> list[str]:
         if not r:
-            return tr("Draw a zone or a line, then analyze the tracked objects.")
+            return [tr("Analyze the tracked objects to see results here.")]
         lines = []
         if r.get("stale") is True:
             lines.append(tr("The sequence changed since this analysis. Analyze again."))
         if not r.get("total"):
-            lines.append(tr("No object reached a zone or a line."))
+            lines.append(tr("Nothing was found."))
         else:
-            lines.append(fmt("{shown} of {total} events", shown=shown, total=r.get("total")))
-        return "\n".join(lines)
+            lines.append(fmt("{shown} of {total} results", shown=shown, total=r.get("total")))
+        return lines
 
     # ----- actions -----
     def selected_zone(self) -> int | None:
@@ -355,7 +474,7 @@ class SpatialAnalysisPanel(QWidget):
         has = self.sequence is not None
         for w in (self.draw_zone, self.draw_line):
             w.setEnabled(has)
-        self.analyze_button.setEnabled(has and bool(self.zones) and bool(self.objects))
+        self.analyze_button.setEnabled(has and bool(self.objects))
         self.remove_button.setEnabled(self.selected_zone() is not None)
 
     def _classes_changed(self) -> None:
@@ -405,6 +524,12 @@ class SpatialAnalysisPanel(QWidget):
             "anchor": self.anchor.currentData(),
             "minDwell": round(self.min_dwell.value() * TICKS_PER_SECOND),
         })
+
+    def _apply(self, tree: QTreeWidget, results: dict[str, Any]) -> None:
+        """The selected rows become markers, or one object (the joins)."""
+        ids = [i.data(0, ROW) for i in tree.selectedItems()]
+        if ids:
+            self.command.emit("spatial.apply", {"run": results.get("run"), "list": results.get("list"), "ids": ids})
 
     def _go(self, item: QTreeWidgetItem) -> None:
         self.command.emit("playhead.set", {"time": int(item.data(0, ID) or 0)})

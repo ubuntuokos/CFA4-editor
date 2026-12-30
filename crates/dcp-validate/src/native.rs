@@ -50,6 +50,10 @@ const IMPLEMENTED: &[&str] = &[
     KDM_KEYS,
     KDM_RECIPIENT,
     KDM_UNUSED_KEYS,
+    HDR_LIMITS,
+    HDR_PHFR,
+    HDR_SIGNAL,
+    SLV_CARRIAGE,
     RDD52_PICTURE,
     RDD52_TLM,
     RDD52_SOUND,
@@ -214,6 +218,10 @@ impl Run<'_> {
             KDM_KEYS,
             KDM_RECIPIENT,
             KDM_UNUSED_KEYS,
+            SLV_CARRIAGE,
+            HDR_SIGNAL,
+            HDR_LIMITS,
+            HDR_PHFR,
             RDD52_PICTURE,
             RDD52_TLM,
             RDD52_SOUND,
@@ -308,6 +316,7 @@ impl Run<'_> {
             return;
         }
         self.audio(&files, &cpls);
+        self.sign_language(&files, &cpls);
         self.aux_data(&files, &cpls);
         if self.control.is_cancelled() {
             return;
@@ -369,6 +378,16 @@ impl Run<'_> {
 
     /// DCP-07: sound, loudness and immersive audio. Measuring loudness reads every sample and
     /// parsing IAB every frame, so each runs only when the profile asks for it.
+    /// ISDCF-10: `DCP.SLV.001`, the carriage of sign language video.
+    fn sign_language(&mut self, files: &Files, cpls: &[(String, Composition)]) {
+        if !self.request.profile.contains(SLV_CARRIAGE) {
+            return;
+        }
+        if let Some(r) = crate::signlang::check(cpls, files, self.control) {
+            self.rule(SLV_CARRIAGE, r);
+        }
+    }
+
     fn audio(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
         if ![AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND, RDD52_MCA].iter().any(|r| profile.contains(r)) {
@@ -421,11 +440,15 @@ impl Run<'_> {
     /// the track files, and only one with `DCP.J2K.001` reads every frame.
     fn media(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
-        if ![MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT, RDD52_PICTURE, RDD52_TLM, RDD52_MIC].iter().any(|r| profile.contains(r)) {
+        if ![MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT, RDD52_PICTURE, RDD52_TLM, RDD52_MIC, HDR_SIGNAL, HDR_LIMITS, HDR_PHFR]
+            .iter()
+            .any(|r| profile.contains(r))
+        {
             return;
         }
         let rdd52 = (profile.contains(RDD52_PICTURE), profile.contains(RDD52_TLM), profile.contains(RDD52_MIC));
-        let Some(m) = crate::media::check(cpls, files, profile.contains(J2K_CODESTREAM), rdd52, self.control) else { return };
+        let hdr = [profile.contains(HDR_SIGNAL), profile.contains(HDR_LIMITS), profile.contains(HDR_PHFR)];
+        let Some(m) = crate::media::check(cpls, files, profile.contains(J2K_CODESTREAM), rdd52, hdr, self.control) else { return };
         if cpls.is_empty() {
             for r in [MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT] {
                 self.findings.push(Finding::new(r, Status::Unchecked, "no composition playlist was read"));
@@ -444,6 +467,11 @@ impl Run<'_> {
         }
         if let Some(r) = m.rdd52_mic {
             self.rule(RDD52_MIC, r);
+        }
+        for (rule, r) in [HDR_SIGNAL, HDR_LIMITS, HDR_PHFR].into_iter().zip(m.hdr) {
+            if let Some(r) = r {
+                self.rule(rule, r);
+            }
         }
     }
 

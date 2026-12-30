@@ -55,13 +55,18 @@ pub fn context_with(s: &Session, data_dir: Option<&Path>) -> cfa4_sandbox::Conte
     if let Ok(exe) = std::env::current_exe()
         && let Some(dir) = exe.parent()
     {
-        for name in ["cfa4-media-host", "cfa4-fetch"] {
+        for name in ["cfa4-media-host", "cfa4-fetch", "cfa4-plugin-host", "cfa4-provider-host"] {
             let p = dir.join(name);
             if p.is_file() {
                 helper_exes.push(p);
             }
         }
         helper_exes.push(exe);
+    }
+    // the plugin host is started through it, for the address-space limit
+    let prlimit = PathBuf::from("/usr/bin/prlimit");
+    if prlimit.is_file() {
+        helper_exes.push(prlimit);
     }
     let mut font_dirs = Vec::new();
     if let Some(v) = std::env::var_os("CFA4_FONTS_DIR").filter(|v| !v.is_empty()) {
@@ -167,7 +172,8 @@ mod tests {
                 "modelConverter",
                 "account",
                 "mediaOps",
-                "agentHost"
+                "agentHost",
+                "providerHost"
             ]
         );
         // in-process Session tests do not confine; `cfa4-cli serve` does (phase B3)

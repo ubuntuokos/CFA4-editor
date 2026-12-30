@@ -44,6 +44,8 @@ pub enum ParamKind {
     Choice(&'static [&'static str]),
     Angle,
     Text,
+    /// Colour stops of a gradient ([`ParamValue::Gradient`]).
+    Gradient,
     /// Tone curve (x in, y out); `hue` curves use a rainbow baseline with y = 0.5 as neutral.
     Curve {
         hue: bool,
@@ -289,6 +291,8 @@ pub const TONE_CURVES: &[&str] = &["BT.2390", "ACES Filmic", "Soft Filmic"];
 pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhance", "Glitch"];
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
+    "fill",
+    "minimax",
     "paint",
     "slit_scan",
     "time_displacement",

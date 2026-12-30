@@ -30,7 +30,6 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QPushButton,
     QRadioButton,
-    QSpinBox,
     QWidget,
 )
 
@@ -38,6 +37,7 @@ from .. import locations
 from ..i18n import N_, fmt, tr
 from .clip_dialogs import ClipDialog, _int
 from ..design import scale
+from ..interaction.spin import CalcSpinBox
 
 EXPORT_DIALOGS = {
     "file.exportFrame": (N_("Export Frame"), "exportFrame"),
@@ -237,7 +237,7 @@ class ExportSettingsDialog(ClipDialog):
         self._radio_row("bitDepth", N_("Bits per Sample:"), [(16, "16"), (24, "24")])
         self.trim = self.check("trimAudio", N_("Trim audio files"))
         row = self._row(N_("Handle Frames:"))
-        self.handles = QSpinBox(self)
+        self.handles = CalcSpinBox(self)
         self.handles.setObjectName(f"{self.pre}.handles")
         self.handles.setRange(0, 10_000)
         self.handles.setValue(max(0, min(10_000, _int(p.get("handles"), 0))))

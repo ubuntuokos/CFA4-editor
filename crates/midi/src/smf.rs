@@ -7,7 +7,7 @@ use cfa4_time::Tick;
 
 use crate::error::MidiError;
 use crate::limits::{DEFAULT_US_PER_QUARTER, MAX_DOCUMENT_BYTES, MAX_EVENTS, MAX_TRACKS};
-use crate::score::{ControlChange, KeySignature, KeySignatureEvent, MidiNote, MidiTrack, ScoreDocument, TimeSignature};
+use crate::score::{ControlChange, KeySignature, KeySignatureEvent, MidiNote, MidiTrack, PitchBend, Pressure, ScoreDocument, TimeSignature};
 use crate::tempo::{TempoEvent, TempoMap, TimeSignatureEvent};
 
 /// Read an SMF from memory.
@@ -132,6 +132,8 @@ enum RawEvent {
     NoteOn { tick: u64, channel: u8, pitch: u8, velocity: u8 },
     NoteOff { tick: u64, channel: u8, pitch: u8 },
     Control { tick: u64, channel: u8, controller: u8, value: u8 },
+    Bend { tick: u64, channel: u8, value: i16 },
+    Pressure { tick: u64, channel: u8, key: Option<u8>, value: u8 },
     Tempo { tick: u64, us: u32 },
     TimeSig { tick: u64, num: u8, den: u8 },
     KeySig { tick: u64, fifths: i8, minor: bool },
@@ -185,16 +187,26 @@ fn read_track(cur: &mut Cursor<'_>) -> Result<Vec<RawEvent>, MidiError> {
                     events.push(RawEvent::NoteOn { tick, channel: status & 0x0F, pitch, velocity: vel });
                 }
             }
-            0xA0..=0xAF | 0xE0..=0xEF => {
-                inner.skip(2)?;
-                events.push(RawEvent::Other);
+            0xA0..=0xAF => {
+                let key = inner.u8()? & 0x7F;
+                let value = inner.u8()? & 0x7F;
+                events.push(RawEvent::Pressure { tick, channel: status & 0x0F, key: Some(key), value });
+            }
+            0xE0..=0xEF => {
+                let low = i16::from(inner.u8()? & 0x7F);
+                let high = i16::from(inner.u8()? & 0x7F);
+                events.push(RawEvent::Bend { tick, channel: status & 0x0F, value: ((high << 7) | low) - 8192 });
             }
             0xB0..=0xBF => {
                 let controller = inner.u8()? & 0x7F;
                 let value = inner.u8()? & 0x7F;
                 events.push(RawEvent::Control { tick, channel: status & 0x0F, controller, value });
             }
-            0xC0..=0xDF => {
+            0xD0..=0xDF => {
+                let value = inner.u8()? & 0x7F;
+                events.push(RawEvent::Pressure { tick, channel: status & 0x0F, key: None, value });
+            }
+            0xC0..=0xCF => {
                 inner.skip(1)?;
                 events.push(RawEvent::Other);
             }
@@ -333,6 +345,8 @@ fn pair_notes(raw: &[RawEvent], map: &TempoMap) -> Result<MidiTrack, MidiError> 
     let mut pending: Vec<(u64, u8, u8, u8)> = Vec::new(); // tick, ch, pitch, vel
     let mut notes = Vec::new();
     let mut controls = Vec::new();
+    let mut bends = Vec::new();
+    let mut pressures = Vec::new();
     for ev in raw {
         match ev {
             RawEvent::TrackName { name: n } => name = n.clone(),
@@ -352,6 +366,12 @@ fn pair_notes(raw: &[RawEvent], map: &TempoMap) -> Result<MidiTrack, MidiError> 
             RawEvent::Control { tick, channel: ch, controller, value } => {
                 controls.push(ControlChange { at: map.midi_to_tick(*tick)?, channel: *ch, controller: *controller, value: *value });
             }
+            RawEvent::Bend { tick, channel: ch, value } => {
+                bends.push(PitchBend { at: map.midi_to_tick(*tick)?, channel: *ch, value: *value });
+            }
+            RawEvent::Pressure { tick, channel: ch, key, value } => {
+                pressures.push(Pressure { at: map.midi_to_tick(*tick)?, channel: *ch, key: *key, value: *value });
+            }
             _ => {}
         }
     }
@@ -362,7 +382,7 @@ fn pair_notes(raw: &[RawEvent], map: &TempoMap) -> Result<MidiTrack, MidiError> 
         notes.push(MidiNote::checked(pitch, vel, start, duration, ch)?);
     }
     notes.sort_by_key(|n| (n.start, n.pitch));
-    Ok(MidiTrack { name, channel, notes, controls })
+    Ok(MidiTrack { name, channel, notes, controls, bends, pressures })
 }
 
 fn write_track_events(score: &ScoreDocument, track: Option<&MidiTrack>, meta: bool) -> Result<Vec<u8>, MidiError> {
@@ -389,6 +409,20 @@ fn write_track_events(score: &ScoreDocument, track: Option<&MidiTrack>, meta: bo
         for cc in &track.controls {
             let midi = score.tempo_map.tick_to_midi(cc.at)?;
             timed.push((midi, vec![0xB0 | (cc.channel & 0x0F), cc.controller & 0x7F, cc.value & 0x7F]));
+        }
+        for bend in &track.bends {
+            let midi = score.tempo_map.tick_to_midi(bend.at)?;
+            let raw = u16::try_from(i32::from(bend.value) + 8192).unwrap_or(8192).min(0x3FFF);
+            timed.push((midi, vec![0xE0 | (bend.channel & 0x0F), (raw & 0x7F) as u8, ((raw >> 7) & 0x7F) as u8]));
+        }
+        for pressure in &track.pressures {
+            let midi = score.tempo_map.tick_to_midi(pressure.at)?;
+            let value = pressure.value & 0x7F;
+            let bytes = match pressure.key {
+                Some(key) => vec![0xA0 | (pressure.channel & 0x0F), key & 0x7F, value],
+                None => vec![0xD0 | (pressure.channel & 0x0F), value],
+            };
+            timed.push((midi, bytes));
         }
         for note in &track.notes {
             let on = score.tempo_map.tick_to_midi(note.start)?;

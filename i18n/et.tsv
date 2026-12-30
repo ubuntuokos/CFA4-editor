@@ -7035,6 +7035,15 @@ export.summary	Low	madal
 	Check error	Kontrolli viga
 	The report was saved.	Aruanne salvestati.
 	Bank {bank} of {banks}	Pank {bank} / {banks}
+	Show the timecode on the device display	Näita ajakoodi seadme ekraanil
+	This profile does not say how to show a timecode, so the switch has no effect.	See profiil ei määra, kuidas ajakoodi näidata, seega pole lülitil mõju.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mall peab algama F0-ga, lõppema F7-ga ja sisaldama täpselt ühte TC-markerit.
+	Digits	Numbrid
+	OSC remote control	OSC-kaugjuhtimine
+	Allow other computers	Luba teised arvutid
+	Allowed senders (one IP address per line)	Lubatud saatjad (üks IP-aadress real)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Teised arvutid saavad CFA4 juhtida ainult siin loetletud aadressidelt. Jäta välja lülitatuks, kui sa oma võrku ei usalda.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC aadressil {address}: {messages} sõnumit, {rejected} tagasi lükatud, {malformed} rikutud
 	This codec cannot go into the chosen container.	Seda koodekit ei saa valitud konteinerisse panna.
 	This container is not supported for copying.	Seda konteinerit ei toetata kopeerimiseks.
 	This cut point cannot be copied without re-encoding.	Seda lõikepunkti ei saa ilma ümberkodeerimiseta kopeerida.
@@ -7109,6 +7118,7 @@ export.summary	Low	madal
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamera mälukaardid. CFA4 ei salvesta siin midagi.
 	Build Explainer Video	Loo selgitav video
 	Update Explainer Video	Uuenda selgitavat videot
+	Cancel Explainer Video	Katkesta selgitusvideo
 	Explainer Build	Selgitava video loomine
 	Explainer Update	Selgitava video uuendamine
 	Explainer Script	Selgitava video stsenaarium
@@ -7275,8 +7285,26 @@ export.summary	Low	madal
 	Render Audio…	Renderda heli…
 	Export PDF…	Ekspordi PDF…
 	Instrument files	Pillifailid
+	Find Plugins	Otsi pluginaid
+	Load Preset…	Laadi eelseadistus…
+	Looking for plugins…	Pluginate otsimine…
+	No instrument plugin found.	Ühtegi pillipluginat ei leitud.
+	Choose a plugin…	Vali plugin…
+	Preset files	Eelseadistuse failid
 	PDF saved: {path}	PDF salvestatud: {path}
 	Could not write the PDF file.	PDF-faili ei saanud kirjutada.
+	Time (s)	Aeg (s)
+	Musical Note	Muusikaline noot
+	Key Velocity	Löögitugevus
+	Controller	Kontroller
+	Pitch Bend	Helikõrguse painutus
+	Aftertouch	Järelsurve
+	Controller number	Kontrolleri number
+	Delete Event	Kustuta sündmus
+	Humanize	Inimlikusta
+	Event List	Sündmuste loend
+	Record MIDI	Salvesta MIDI
+	Stop Recording	Peata salvestamine
 	Bar number	Takti number
 	Beat number	Löögi number
 	Add at Playhead	Lisa esituspea juurde
@@ -7330,15 +7358,10 @@ export.summary	Low	madal
 	Leaves	Lahkub
 	Stays	Viibib
 	Crosses	Ületab
-	Draw a zone or a line, then analyze the tracked objects.	Joonista tsoon või joon ja analüüsi seejärel jälgitud objekte.
 	The sequence changed since this analysis. Analyze again.	Jada on pärast seda analüüsi muutunud. Analüüsi uuesti.
-	No object reached a zone or a line.	Ükski objekt ei jõudnud tsooni ega jooneni.
-	{shown} of {total} events	{shown}/{total} sündmust
 	Set Zone	Määra tsoon
 	Remove Zone	Eemalda tsoon
 	List Zones	Loetle tsoonid
-	Analyze Zones	Analüüsi tsoone
-	Zone Analysis Results	Tsoonianalüüsi tulemused
 	Set Spatial Overlay	Määra ruumiline ülekate
 	Add Zone	Lisa tsoon
 	Change Zone	Muuda tsooni
@@ -7348,3 +7371,292 @@ export.summary	Low	madal
 	HDR Vivid Analysis	HDR Vivid analüüs
 	Sidecar file:	Kaasfail:
 	Frames to average:	Keskmistatavad kaadrid:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR-pildirajafail ja selle kompositsioon märgivad HDR-i samamoodi (DCI HDR Addendum 1.2.2, jaotis 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR-pilt peab kinni DCI HDR Addendum 1.2.2 kaadrisagedustest, suurusest ja koodivoo suurustest (tabelid 2, 3 ja 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR-pildirajafail (ISDCF 2012) tuvastatakse ja selle sagedusi kontrollitakse; seda ei kirjutata
+	Relations	Seosed
+	Trajectories	Liikumisteed
+	Appears	Ilmub
+	Disappears	Kaob
+	Stops	Peatub
+	Gets closer to	Läheneb objektile
+	Stands still	Seisab paigal
+	Moves steadily	Liigub ühtlaselt
+	Speeds up	Kiirendab
+	Slows down	Aeglustab
+	Turns	Pöörab
+	Left of	Vasakul objektist
+	Right of	Paremal objektist
+	Overlaps	Kattub osaliselt
+	Moves away from	Kaugeneb objektist
+	Add Markers	Lisa markerid
+	These may be the same object, hidden for a while:	See võib olla sama objekt, mis oli mõnda aega varjatud:
+	Join Objects	Ühenda objektid
+	Motion on the picture: the movement of the camera is included.	Liikumine pildil: kaamera liikumine on kaasa arvatud.
+	Too many objects to compare with each other. Analyze fewer at once.	Omavahel võrdlemiseks on objekte liiga palju. Analüüsi korraga vähem.
+	Analyze the tracked objects to see results here.	Analüüsi jälgitud objekte, et näha siin tulemusi.
+	Nothing was found.	Midagi ei leitud.
+	{shown} of {total} results	{shown}/{total} tulemust
+	Analyze Tracked Objects	Analüüsi jälgitud objekte
+	Spatial Analysis Results	Ruumilise analüüsi tulemused
+	Apply Spatial Findings	Rakenda ruumilised tulemused
+	Add Spatial Markers	Lisa ruumilised markerid
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC dekodeerimine (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC dekodeerimine (eraldi protsess)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Paigaldatud piiratud koodekite pakett ({extras}) ei vasta CFA4-le ({base}). Uuendage mõlemat koos: {command}
+	Narration script	Jutustuse tekst
+	Plan delivery	Kavanda esitus
+	Phrase	Fraas
+	Length scale	Pikkustegur
+	Pause in milliseconds	Paus (ms)
+	Pronunciations, one per line: written = spoken	Hääldused, üks rea kohta: kirjutatud = öeldud
+	Target length (seconds)	Sihtpikkus (sekundites)
+	Fit length	Sobita pikkus
+	Save take	Salvesta võte
+	Send to Text to Speech	Saada tekstist kõneks
+	The length fits	Pikkus sobib
+	Tempo adjusted to the length	Tempo sobitatud pikkusega
+	A shorter text is needed	Vaja on lühemat teksti
+	A longer text is needed	Vaja on pikemat teksti
+	Length scale and pause must be numbers	Pikkustegur ja paus peavad olema arvud
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Võte {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Viipekeele video on kanalil 15 SLVS-sildi, kehtiva ploki päise ja kompositsiooni metaandmetega Sign Language Video (RDD 52 jaotis 10.3.3 ja lisa A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstrueerimine
+	Check Dataset…	Kontrolli andmestikku…
+	Choose the folder of a COLMAP dataset.	Valige COLMAP-andmestiku kaust.
+	Starting a reconstruction is not available yet.	Rekonstrueerimist ei saa veel käivitada.
+	Import Result…	Impordi tulemus…
+	There are no reconstructions in this project.	Selles projektis pole rekonstruktsioone.
+	There is no 3D preview yet.	3D-eelvaadet veel pole.
+	COLMAP dataset folder	COLMAP-andmestiku kaust
+	Reconstruction result folder	Rekonstrueerimise tulemuse kaust
+	{images} images, {cameras} cameras, {points} points	{images} pilti, {cameras} kaamerat, {points} punkti
+	Expected time: not measured	Eeldatav aeg: mõõtmata
+	Gaussian points: {n}	Gaussi punktid: {n}
+	Files are missing	Failid puuduvad
+	The size of the scene is not known.	Stseeni suurus pole teada.
+	Check Reconstruction Dataset	Kontrolli rekonstrueerimise andmestikku
+	Import Reconstruction	Impordi rekonstruktsioon
+	List Reconstructions	Loetle rekonstruktsioonid
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videoredaktor
+	Linux video editor under development	Arendusjärgus Linuxi videoredaktor
+	video;editor;film;timeline;color;grading;nle;	video;redaktor;film;ajatelg;värv;värvikorrektsioon;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	lühike;püst;reels;shorts;tiktok;klipp;video;
+	video;video editor;timeline;color grading;nle;	video;videoredaktor;ajatelg;värvikorrektsioon;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 on arendusjärgus natiivne videoredaktor Ubuntu 26.04 jaoks AMD64-süsteemides. See pakub ajatelje põhist monteerimisliidest, kohalikku meedia importi ja eksporti ning tööriistu pildi ja heliga töötamiseks. Rakendust arendatakse algprojektist eraldi ning see arendusversioon pole veel üldiseks väljalaskeks heaks kiidetud.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 süsteemiseadete muutmine (GPU juurdepääs, VA-API draiverid, juhtpultide udev-reegel, valikuline krüptitud saladuste hoidla, ülesandejärjekorra PostgreSQL-server ja tehisintellekti funktsioonid)
+	CFA4 needs your password to apply the change you approved	CFA4 vajab teie parooli, et kinnitatud muudatus rakendada
+	CFA4 Quick Clip	CFA4 Kiirklipp
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Õhutakistus
+	Check narration	Kontrolli jutustust
+	The sequence has no narration clips	Järjendis pole jutustuse klippe
+	Narration {n}	Jutustus {n}
+	Partly	Osaliselt
+	Differs	Erineb
+	Cannot be checked	Ei saa kontrollida
+	Captions and speech	Subtiitrid ja kõne
+	Speech length	Kõne pikkus
+	Protected content in the audio	Kaitstud sisu helis
+	Character voice	Tegelase hääl
+	Audio and picture offset	Heli ja pildi nihe
+	The voice gave no word times	Hääl ei andnud sõnade aegu
+	There are no captions over the narration	Jutustuse kohal pole subtiitreid
+	The captions and the speech say different words	Subtiitrites ja kõnes on erinevad sõnad
+	A caption starts more than 200 ms from its speech	Subtiiter algab kõnest üle 200 ms eemal
+	The captions follow the speech	Subtiitrid järgivad kõnet
+	The speech is within 5% of the target length	Kõne on sihtpikkusest kuni 5% kaugusel
+	The speech misses the target length by more than 5%	Kõne erineb sihtpikkusest üle 5%
+	No target length was given	Sihtpikkust pole antud
+	The narration audio has no transcript	Jutustuse helil pole transkriptsiooni
+	Some protected content was not recognised in the audio	Osa kaitstud sisust ei tuntud helis ära
+	The protected content is recognised in the audio	Kaitstud sisu tuntakse helis ära
+	There are no character voice profiles	Tegelaste hääleprofiile pole
+	Audio and picture offset needs a person to review it	Heli ja pildi nihet peab kontrollima inimene
+	Explanation	Selgitus
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-stseeni hetktõmmis
+	Evaluate 3D Scene	Hinda 3D-stseeni
+	Set Virtual Camera	Määra virtuaalkaamera
+	Remove Virtual Camera	Eemalda virtuaalkaamera
+	Set 3D Light	Määra 3D-valgus
+	Remove 3D Light	Eemalda 3D-valgus
+	Set 3D Scene Node	Määra 3D-stseeni sõlm
+	Remove 3D Scene Node	Eemalda 3D-stseeni sõlm
+	Add 3D Animation Track	Lisa 3D-animatsioonirada
+	Set 3D Keyframe	Määra 3D-võtmekaader
+	Remove 3D Keyframe	Eemalda 3D-võtmekaader
+	Set 3D Viewport State	Määra 3D-vaate olek
+	Set 3D Selection	Määra 3D-valik
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Põrkumine põrandaga
+	Floor Position	Põranda asukoht
+	Bounciness	Põrkuvus
+	Friction	Hõõrdumine
+	This camera has no permanent identifier; its device number can change.	Sellel kaameral pole püsivat tunnust; seadme number võib muutuda.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Esmalt miinimum, siis maksimum
+	Maximum then Minimum	Esmalt maksimum, siis miinimum
+	Color and Alpha	Värv ja alfa
+	Picture (lip sync)	Pilt (huulte sünkroon)
+	Lip sync is not available yet	Huulte sünkroonimine pole veel saadaval
+	AI service: compute capability {version}	Tehisaru teenus: arvutusvõimekus {version}
+	Activate Skill	Aktiveeri skill
+	Deactivate Skill	Deaktiveeri skill
+	Delete Skill	Kustuta skill
+	Evaluate Skill Gate	Hinda skilli kvaliteedivärav
+	Import Skill…	Impordi skill…
+	Install Skill into Harness	Paigalda skill harnessi
+	Uninstall Skill from Harness	Eemalda skill harnessist
+	List Skills	Loetle skillid
+	Quarantine Skill	Pane skill karantiini
+	Release Skill from Quarantine	Vabasta skill karantiinist
+	Scan Skill for Security Issues	Skaneeri skilli turvaprobleemide suhtes
+	Skill Report	Skilli aruanne
+	Skill State	Oskuse olek
+	Validate Skill	Valideeri skill
+	Quarantined	Karantiinis
+skills.error	AUDIT_UNAVAILABLE	Auditilogisse ei saa kirjutada, seega ei saa toimingut sooritada.
+skills.error	SCANNER_MISSING	Turvaskannerit pole paigaldatud; kontrolli ei tehtud.
+skills.error	SKILLQA_BAD_ARGUMENTS	Kehtetud parameetrid.
+skills.error	SKILLQA_INTERNAL	Skilli kontrolli sisemine viga.
+skills.error	SKILLQA_OUTPUT_INVALID	Skilli kontrolli väljund on kehtetu ja seda ei aktsepteerita.
+skills.error	SKILLQA_POLICY_INVALID	Kvaliteedivärava reeglifail on kehtetu.
+skills.error	SKILLQA_REVIEW_INVALID	Ülevaatussertifikaat on kehtetu.
+skills.error	SKILLQA_TIMEOUT	Skilli kontroll ületas ajalimiidi.
+skills.error	SKILL_AMBIGUOUS_ID	Tunnus sobib mitme skilliga; sisesta seda täpsemalt.
+skills.error	SKILL_BAD_TRANSITION	See toiming pole praegusest olekust lubatud.
+skills.error	SKILL_BLOCKED	Kvaliteedivärav blokeeris skilli; seda ei saa aktiveerida.
+skills.error	SKILL_CONFIRM_REQUIRED	Toiming nõuab selgesõnalist kinnitust.
+skills.error	SKILL_INVALID_ARCHIVE	Skilli pakett on kehtetu või loetamatu.
+skills.error	SKILL_IO_ERROR	Failitoiming ebaõnnestus skilli haldamisel.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill ületab lubatud suuruse või failide arvu.
+skills.error	SKILL_NOT_FOUND	Skilli ei leitud.
+skills.error	SKILL_PATH_ESCAPE	Skill väljuks oma kataloogist (keelatud tee või sümbolilink).
+skills.error	SKILL_UNKNOWN_ID	Registris pole selle tunnusega skilli.
+	Files	Failid
+	Validated	Valideeritud
+	Reviewed	Üle vaadatud
+	Review queue	Ülevaatuse järjekord
+	Released	Vabastatud
+	Skill Manager	Skillide haldur
+	Import File…	Impordi fail…
+	Import Folder…	Impordi kaust…
+	Finding	Leid
+	Harness	Harness
+	Uninstall…	Desinstalli…
+	Installs	Installid
+	Scan	Skanni
+	Evaluate gate	Hinda kvaliteediväravat
+	Deactivate	Lülita välja
+	Quarantine…	Pane karantiini…
+	Activate…	Aktiveeri…
+	Release…	Vabasta…
+	Release this skill from quarantine?	Kas vabastada see skill karantiinist?
+	Delete this skill and its reports? This cannot be undone.	Kas kustutada see skill ja selle aruanded? Seda ei saa tagasi võtta.
+	Working…	Töötan…
+	No skills. Import a skill file or folder.	Skille pole. Importige skilli fail või kaust.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Aruanne näitab skilli sellisena, nagu see oli aruande loomise ajal; värava hindamine loob uue.
+	Changes since the previous version:	Muutused eelmise versiooniga võrreldes:
+	Allowed tools	Lubatud tööriistad
+	Reason for quarantine:	Karantiini põhjus:
+	The gate did not pass. Give the reason for overriding it:	Väravat ei läbitud. Märkige, miks selle eirate:
+	Activate this skill?	Kas aktiveerida see skill?
+	User folder	Kasutaja kaust
+	Project folder	Projekti kaust
+	Install for Claude Code into:	Installi Claude Code’ile asukohta:
+	Skill Manager…	Skillide haldur…
+skills.error	INSTALL_NOT_APPROVED	Skill ei läbinud kvaliteediväravat ja seda ei saa installida.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Sellel harnessil pole testitud installiteed; toetatud on ainult Claude Code’i skillide kaust.
+skills.error	INSTALL_EXISTS	Sama nimega skill on juba installitud; see kirjutatakse üle ainult selgel soovil.
+skills.error	INSTALL_PATH_ESCAPE	Installisiht jääks lubatud skillide kaustast välja.
+skills.error	INSTALL_HASH_MISMATCH	Sisu erineb kontrollitud seisust, toiming peatati.
+skills.error	UNINSTALL_NOT_OURS	CFA4 ei installinud seda skilli, seetõttu seda ei eemaldata.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Installitud koopia jäi alles, sest seda on muudetud või ei saa eemaldada. Kontrollige käsitsi.
+skills.error	SKILL_STILL_INSTALLED	Skill on endiselt installitud ja seda ei saa kustutada. Desinstallige, lülitage välja või pange enne karantiini.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Proovikäivitus: skill {name} installitaks asukohta {target} ({count} faili, {bytes} baiti). Midagi ei kirjutatud.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Proovikäivitus: asukohas {target} on juba skill; see asendatakse ainult selgel soovil.
+skills.install	Install the skill {name} into {target}?	Kas installida skill {name} asukohta {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} installiti asukohta {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Proovikäivitus: skill {name} eemaldataks asukohast {target}. Midagi ei kirjutatud.
+skills.install	Remove the skill {name} from {target}?	Kas eemaldada skill {name} asukohast {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati asukohast {target}.
+	Coverage	Kaetus
+	Exact name	Täpne nimi
+	New executables	Uued käivitatavad failid
+	Origin	Päritolu
+	Policy version	Reeglite versioon
+	Quality gate	Kvaliteedivärav
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Muuda väärtust
+	Steps waiting for approval: {steps}	Kinnitust ootavad sammud: {steps}
+	Local AI Servers	Kohalikud tehisaru serverid
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Märgi server ainult siis, kui see käitab oma mudeleid selles arvutis. CFA4 ei saa seda kontrollida ja sinna saadetud tekst jõuab sinna.
+	Models: {list}	Mudelid: {list}
+	No local server found.	Kohalikku serverit ei leitud.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Lubatud on ainult selles arvutis olev aadress, näiteks http://127.0.0.1:11434
+	Runs on this computer	Töötab selles arvutis
+	Search for Local Servers	Otsi kohalikke servereid
+	Show Models	Näita mudeleid
+	The program that talks to AI servers is not installed.	Tehisaru serveritega suhtlev programm pole paigaldatud.
+	The request to the AI server failed.	Päring tehisaru serverile ebaõnnestus.
+	The server asks for a key, which is not supported yet.	Server küsib võtit, mida veel ei toetata.
+	The server does not answer.	Server ei vasta.
+	{model} (runs in a cloud)	{model} (töötab pilves)
+	Smoothing	Silumine
+	Taper in (px)	Ahenemine alguses (px)
+	Taper out (px)	Ahenemine lõpus (px)
+	Pressure curve	Survekõver
+	Symmetry centre X (%)	Sümmeetriakese X (%)
+	Symmetry centre Y (%)	Sümmeetriakese Y (%)
+	Mirror left to right	Peegelda vasakult paremale
+	Mirror top to bottom	Peegelda ülalt alla
+	Symmetry	Sümmeetria
+	Radial copies	Radiaalsed koopiad
+	Shift+drag draws a straight line.	Shift+lohistamine joonistab sirgjoone.
+	3D View…	3D-vaade…
+	3D View	3D-vaade
+	Project camera	Projekti kaamera
+	Time (s):	Aeg (s):
+	Drag to rotate, scroll to zoom.	Pööramiseks lohista, suumimiseks keri.
+	No geometry to draw	Joonistatav geomeetria puudub
+	Shown without animation	Näidatud ilma animatsioonita
+	The active animation is missing	Aktiivne animatsioon puudub
+	Too large for the preview	Eelvaate jaoks liiga suur
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spraidi allikas
+	Trail Length (seconds)	Jälje pikkus (sekundites)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Toon ja küllastus
+	Before	Enne
+	After	Pärast
+	The values are display (encoded) values.	Väärtused on kuvaväärtused (kodeeritud).
+	Hex value	Hex-väärtus
+	Recent colors	Hiljutised värvid
+	This file is already in the project.	See fail on juba projektis.
+	Some scene objects refer to a removed asset.	Mõned stseeni objektid viitavad eemaldatud varale.
+	Write Back Edits to Spreadsheet	Kirjuta muudatused tabelisse tagasi
+	Write Back Edits to Spreadsheet…	Kirjuta muudatused tabelisse tagasi…
+	Write Back Edits…	Kirjuta muudatused tagasi…
+	Put the text you edited on the pages back into the credits' table, row by row	Viib lehtedel muudetud teksti rida-realt tiitrite tabelisse tagasi
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Kirjuta ka tabelifaili (kui see pole CSV, tehakse selle kõrvale uus CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Sinu muudatused lehtedel muudaksid tiitrite tabelis {n} rida. Võta linnuke ära sellelt, mida sa ei soovi.
+	None of your edits on the pages can be written back to the credits' table.	Ühtegi sinu muudatust lehtedel ei saa tiitrite tabelisse tagasi kirjutada.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Need muudetud kihid jäävad ainult lehtedele, sest nende tekst pole tabeli üks lahter: {names}
+	Writing back…	Kirjutatakse tagasi…
+	Written back: {n} rows changed.	Tagasi kirjutatud: muudetud ridu {n}.
+	Saved to {file}.	Salvestatud: {file}.
+	Export Video…	Ekspordi video…
+	Make a video of the credits with the editor's export settings; no project is kept	Teeb tiitritest video redaktori ekspordiseadetega; projekti ei säilitata
+	Preparing the export…	Eksporti ettevalmistamine…
+	Gradient Stops	Ülemineku värvipunktid
+	Gradient stops	Ülemineku värvipunktid
+	Stop position	Värvipunkti asukoht
+	Stop color	Värvipunkti värv
+	Add stop	Lisa värvipunkt
+	Remove stop	Eemalda värvipunkt

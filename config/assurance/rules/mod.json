@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-MOD-001",
+      "version": 1,
+      "title": "minden crate-nek van leírása és tesztje",
+      "severity": "LOW",
+      "required_level": "tested",
+      "source": "új"
+    },
+    {
+      "id": "CAR-MOD-002",
+      "version": 1,
+      "title": "nincs árva modul (senki sem függ tőle, nem program)",
+      "severity": "LOW",
+      "required_level": "tested",
+      "source": "új"
+    }
+  ]
+}
