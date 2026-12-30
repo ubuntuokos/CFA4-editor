@@ -1,4 +1,6 @@
-# ADR 0017 – Human-only parancsok: a jóváhagyás nem hívható agentből
+# ADR 0026 – Human-only parancsok: a jóváhagyás nem hívható agentből
+
+**Számozás:** ez az ADR korábban a 0017-es számot viselte, amely a `context-budget` ADR-é is volt; 2026-12-30-tól 0026 (CFA4-ELFOGADOTT-TERVEK-IGAZITAS-001 E4, D5). A tartalom nem változott.
 
 **Dátum:** 2026-12-04 · **Állapot:** JÓVÁHAGYVA, VÉGLEGES (István, 2026-12-04; a döntések az A-1…A-5 kérdések mellett). Md-fájl, nem PR; az F1 első PR-jának része. Nem implementációs engedély. ·
 **Terv:** [`CFA4-DEV-PLANNOTATOR-001-F0-TERV.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DEV-PLANNOTATOR-001-F0-TERV.md) (jóváhagyva 2026-12-04, Q-PR-1) ·
@@ -64,7 +66,7 @@ A Plan Review jóváhagyása viszont **csak emberi döntés** lehet (handoff 10.
 
 **`CLAUDE.md`, „Everything is a command” pont kiegészítése:**
 
-> … UI, CLI, control channel and MCP all dispatch by id. **Exception:** a `human_only` command (approval and execution authorization of the Plan Review, [`ADR 0017`](docs/adr/ADR-0017-human-only-parancsok.md), R5.12) is run only by the GUI's own user-gesture path; the other entry points refuse it.
+> … UI, CLI, control channel and MCP all dispatch by id. **Exception:** a `human_only` command (approval and execution authorization of the Plan Review, [`ADR 0026`](docs/adr/ADR-0026-human-only-parancsok.md), R5.12) is run only by the GUI's own user-gesture path; the other entry points refuse it.
 
 ## Kérdések és döntések
 
@@ -74,7 +76,7 @@ A Plan Review jóváhagyása viszont **csak emberi döntés** lehet (handoff 10.
 | A-2 | A `human_only` jelző a motor parancsregiszterében éljen-e (ajánlott), vagy a GUI-ban? | A motor regiszterében, hogy minden belépési pont egy forrásból dolgozzon |
 | A-3 | Az egui vezérlőcsatornájára is kerüljön-e védelem (R5.7 szerint csak hiba-/biztonsági javítás)? | Igen, mert ez biztonsági javítás |
 | A-4 | Az elutasított kísérlet Inbox-eseményt kapjon-e (a felhasználó lássa, hogy agent próbálkozott)? | Igen |
-| A-5 | Az ADR száma és helye: `docs/adr/ADR-0017-human-only-parancsok.md` (a legutóbbi számozott ADR a 0016, a többi dátumozott vagy F-jelű) | Ez a név |
+| A-5 | Az ADR száma és helye: `docs/adr/ADR-0026-human-only-parancsok.md` (a jóváhagyáskor `ADR-0017`; a legutóbbi számozott ADR a 0016, a többi dátumozott vagy F-jelű) | Ez a név |
 
 ## Nem ismert / nem megadott
 
@@ -135,7 +137,7 @@ Projekt: CFA4-SKILLS-PLAN-001, S3-0 3. pont (D11). Az ADR 8. pontja szerinti bő
 ### Függőség és ütemezés
 
 
-A 2. fejezet szerint a `human_only` GUI-útvonal, a vezérlőcsatorna-védelem és az általános challenge még nincs a `main`-en. Az S3-1c ezek nélkül **használhatatlan** (nincs ember által hívható út), vagy ami rosszabb, kerülő utat nyitna. Javaslat: az S3-1c **nem indul**, amíg az ADR 0017 megvalósításának GUI-útvonala nincs beolvasztva; az S3-1a/1b (olvasó, nem kitettség-növelő) ettől függetlenül mehet. Ezt a sorrendet az S3 terv 1.3-ban rögzíteném (jóváhagyással).
+A 2. fejezet szerint a `human_only` GUI-útvonal, a vezérlőcsatorna-védelem és az általános challenge még nincs a `main`-en. Az S3-1c ezek nélkül **használhatatlan** (nincs ember által hívható út), vagy ami rosszabb, kerülő utat nyitna. Javaslat: az S3-1c **nem indul**, amíg az ADR 0026 megvalósításának GUI-útvonala nincs beolvasztva; az S3-1a/1b (olvasó, nem kitettség-növelő) ettől függetlenül mehet. Ezt a sorrendet az S3 terv 1.3-ban rögzíteném (jóváhagyással).
 
 ### Döntések (István, 2026-12-12: mind elfogadva)
 
@@ -146,8 +148,8 @@ A 2. fejezet szerint a `human_only` GUI-útvonal, a vezérlőcsatorna-védelem �
 | **B-3** | A `skill.override` csak `REVIEW` ítéletre és csak megállapításonként adható; `BLOCK`-ra, sérült forráshashre és `INCOMPLETE`-re nem (azokat új vizsgálat oldja) | igen (saját javaslatom: az S3 terv ezt nem mondja ki) |
 | **B-4** | Az `AGENTS.md` R5.12 és a `CLAUDE.md` változatlan | igen |
 | **B-5** | A `skillqa` exponáló műveletei csak motor-megbízással futnak (3. fejezet 7. pont) | igen |
-| **B-6** | Az S3-1c várja meg az ADR 0017 GUI-útvonalát (6. fejezet) | igen |
-| **B-7** | Hely és mód: az ADR 0017 végén „1. módosítás”, külön, csak dokumentumot érintő PR | igen |
+| **B-6** | Az S3-1c várja meg az ADR 0026 GUI-útvonalát (6. fejezet) | igen |
+| **B-7** | Hely és mód: az ADR 0026 végén „1. módosítás”, külön, csak dokumentumot érintő PR | igen |
 
 ### 1.1 kiegészítés: `skill.delete` (JÓVÁHAGYVA, István, 2026-12-24)
 

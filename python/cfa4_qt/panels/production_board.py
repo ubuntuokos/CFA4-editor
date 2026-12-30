@@ -3,7 +3,7 @@
 Read-only. ``gate.get`` fills the list (REF, STORY, CHARACTER, KEYFRAMES, CLIPS, AUDIO, FINAL, each with its
 state), the rules of the selected stage and whether the production is ready for approval. The decisions that
 belong to a person (``gate.review``, ``gate.promote``, ``gate.notApplicable``) are ``human_only``
-(R5.12, ADR 0017); they get their own confirmation dialog and have no button here.
+(R5.12, ADR 0026); they get their own confirmation dialog and have no button here.
 
 Automation ids: ``production.stages`` (rows are the parts ``production.stage.<STAGE>``),
 ``production.rules``, ``production.approval``, ``production.refresh``, ``production.message``.

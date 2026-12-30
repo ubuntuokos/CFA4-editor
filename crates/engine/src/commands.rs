@@ -52,7 +52,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
     SPECS.get_or_init(build)
 }
 
-/// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
+/// Commands that enforce a human decision (ADR 0026, R5.12): approval, execution authorization and their
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
 /// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
@@ -2028,7 +2028,7 @@ fn build() -> Vec<CommandSpec> {
             Ok(serde_json::json!({"id": id, "state": state}))
         }),
         // CFA4-AI-JOBS-001 WP5: a person's decision on an AI job step's writing tool call. The
-        // shared entry point refuses it (human_only, ADR 0017); only the GUI's gesture path runs
+        // shared entry point refuses it (human_only, ADR 0026); only the GUI's gesture path runs
         // it. This is the only writer of APPROVED on the session's approval ledger (D-G); license
         // acceptance is a different record and never goes through here. The decision goes into
         // the `ai.job.approve` audit chain (`Session.ai_job_audit`, `cfa4-audit` rules).

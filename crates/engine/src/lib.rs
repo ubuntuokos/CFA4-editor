@@ -349,7 +349,7 @@ pub enum EngineError {
     Disabled(String, String),
     #[error("invalid parameters for `{cmd}`: {msg}")]
     BadParams { cmd: String, msg: String },
-    /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
+    /// A `human_only` command (ADR 0026, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
     /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
@@ -1250,7 +1250,7 @@ impl Session {
         self.execute_unchecked(id, params)
     }
 
-    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0026). Only the confirmation
     /// dialog of the GUI process may call this. `cfa4-cli serve` exposes it as `engine.executeHuman`
     /// for the Qt parent process; `engine.execute`, the control channel, MCP and the CLI refuse it.
     pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {

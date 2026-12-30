@@ -2718,7 +2718,7 @@ class MainWindow(QMainWindow):
 
     # ----- commands -----
     def human_execute(self, command: str, params: dict[str, Any] | None = None) -> None:
-        """GUI user-gesture path for ``human_only`` commands (ADR 0017)."""
+        """GUI user-gesture path for ``human_only`` commands (ADR 0026)."""
         execute_human = getattr(self.engine, "execute_human", None)
         if not callable(execute_human):
             self._command_failed(command, "HUMAN_ONLY_REFUSED: the engine has no GUI gesture path", params or {})
