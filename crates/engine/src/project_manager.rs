@@ -246,9 +246,10 @@ pub fn run(s: &mut Session, p: &Value) -> Result<Value> {
     let prev_dst = crate::previews::dir_for_project(&project_path);
     let services = s.services.clone();
     let archive = archive.map(|(f, a)| (f, a, dest_dir.clone()));
+    let media = s.media.clone();
     let run = move || {
         let t0 = web_time::Instant::now();
-        let r = execute(proj, work, sources, previews.map(|d| (d, prev_dst)), archive, &project_path, pr, &prog, &*services);
+        let r = execute(proj, work, sources, previews.map(|d| (d, prev_dst)), archive, &project_path, pr, &prog, &*services, &media);
         let secs = t0.elapsed().as_secs_f64();
         let r = r.map(|bytes| cfa4_export::Report {
             path: project_path.clone(),
@@ -291,6 +292,7 @@ fn execute(
     pr: &Preset,
     prog: &cfa4_export::Progress,
     services: &dyn crate::Services,
+    media: &crate::MediaPool,
 ) -> std::result::Result<u64, String> {
     let mut bytes = 0;
     let openers = cfa4_codecs::openers();
@@ -346,7 +348,8 @@ fn execute(
     if let Some((from, to)) = previews {
         bytes += copy_dir(&from, &to).map_err(|e| format!("copying previews: {e}"))?;
     }
-    let data = cfa4_format::encode(&proj, false);
+    let stored = crate::doc_path::project_for_document(&proj, Some(project_path), |p| media.follow(p));
+    let data = cfa4_format::encode(&stored, false);
     cfa4_format::atomic_write(Path::new(project_path), &data).map_err(|e| format!("{project_path}: {e}"))?;
     prog.done.fetch_add(1, Ordering::Relaxed);
     bytes += data.len() as u64;

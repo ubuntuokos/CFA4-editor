@@ -370,8 +370,8 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #4712 | media: stabilize odd-sized YCbCr TIFF oracle fixtures | B | átvesz | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.21.0 | #5029 | fix(interchange): report unusable FCPXML lanes on the live import path | B | átvesz | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.21.0 | #5074 | Fix PSD merged row decoding and memory use (#778) | B | átvesz | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.21.0 | #3067 | 媒体路径相对项目文件存储 | C | átvesz | kézi port | – | – | tervezett |
-| 0.21.0 | #3070 | Store media paths relative to the project file | C | átvesz | kézi port | – | – | tervezett |
+| 0.21.0 | #3067 | 媒体路径相对项目文件存储 | C | átvesz | kézi port | U1-C18 | – | ágon, PR a #1931 után |
+| 0.21.0 | #3070 | Store media paths relative to the project file | C | átvesz | kézi port | U1-C18 | – | ágon, PR a #1931 után |
 | 0.21.0 | #3214 | platform: read VA-API pictures through vaDeriveImage | C | vár: GPU-s mérés a referenciagépen (D12) | kézi port | – | – | vár |
 | 0.21.0 | #3222 | platform: export a decoded VA-API surface as DMABUF (Linux) | C | vár: GPU-s mérés a referenciagépen (D12) | kézi port | – | – | vár |
 | 0.21.0 | #3953 | export: say which encoder ran, and when hardware encoding fell back to software (#3952) | C | átvesz | kézi port | – | – | tervezett |
