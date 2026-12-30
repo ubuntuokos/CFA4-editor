@@ -13,25 +13,40 @@ pub fn lcg_rand(seed: u32) -> u32 {
     seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223)
 }
 
+/// Largest band partition (n) and pulse count (k) that can be coded: the last band of a 20 ms
+/// frame has 176 bins, and `get_pulses` yields at most 128 pulses.
+const PVQ_MAX_N: usize = 176;
+const PVQ_MAX_K: usize = 128;
+const PVQ_W: usize = PVQ_MAX_K + 1;
+
+/// V(n, k) for n <= PVQ_MAX_N, k <= PVQ_MAX_K (saturating), built once instead of for every band
+/// partition (upstream #3746).
+fn pvq_table() -> &'static [u64] {
+    static TABLE: std::sync::OnceLock<Vec<u64>> = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| {
+        let mut v = vec![0u64; (PVQ_MAX_N + 1) * PVQ_W];
+        v[0] = 1;
+        for n in 1..=PVQ_MAX_N {
+            v[n * PVQ_W] = 1;
+            for k in 1..PVQ_W {
+                let a = v[(n - 1) * PVQ_W + k];
+                let b = v[n * PVQ_W + k - 1];
+                let c = v[(n - 1) * PVQ_W + k - 1];
+                v[n * PVQ_W + k] = a.saturating_add(b).saturating_add(c);
+            }
+        }
+        v
+    })
+}
+
 /// Codes a PVQ codeword of `k` pulses in `n` dimensions; returns the sum of squares.
 ///
 /// The encoder passes the codeword in `y`; its index is written and `y` is then rebuilt from the
 /// index exactly as the decoder does, so both sides run the same code.
-fn code_pulses<C: Coder>(y: &mut [i32], n: usize, k: usize, dec: &mut C, v: &mut Vec<u64>) -> f32 {
-    // Table of V(nn, kk) for nn in 0..=n, kk in 0..=k (saturating).
-    let w = k + 1;
-    v.clear();
-    v.resize((n + 1) * w, 0);
-    v[0] = 1;
-    for nn in 1..=n {
-        v[nn * w] = 1;
-        for kk in 1..=k {
-            let a = v[(nn - 1) * w + kk];
-            let b = v[nn * w + kk - 1];
-            let c = v[(nn - 1) * w + kk - 1];
-            v[nn * w + kk] = a.saturating_add(b).saturating_add(c);
-        }
-    }
+fn code_pulses<C: Coder>(y: &mut [i32], n: usize, k: usize, dec: &mut C) -> f32 {
+    debug_assert!(n <= PVQ_MAX_N && k <= PVQ_MAX_K);
+    let v = pvq_table();
+    let w = PVQ_W;
     let total = v[n * w + k];
     let ft = total.min(u32::MAX as u64) as u32;
     let idx = if C::ENCODE { pulses_index(y, n, k, v, w) } else { 0 };
@@ -359,7 +374,6 @@ pub struct BandCtx<'m, 'd, C: Coder> {
     pub seed: u32,
     pub disable_inv: bool,
     pub avoid_split_noise: bool,
-    pub pvq_v: Vec<u64>,
     pub iy: Vec<i32>,
     pub tmp: Vec<f32>,
 }
@@ -610,7 +624,7 @@ impl<C: Coder> BandCtx<'_, '_, C> {
                 exp_rotation(&mut x[..n], n, bb, k, self.spread, true);
                 pvq_search(&x[..n], &mut iy, k, n);
             }
-            let ryy = code_pulses(&mut iy, n, k, self.dec, &mut self.pvq_v);
+            let ryy = code_pulses(&mut iy, n, k, self.dec);
             let g = gain / ryy.sqrt();
             for (xv, &yv) in x[..n].iter_mut().zip(iy.iter()) {
                 *xv = g * yv as f32;
@@ -915,7 +929,6 @@ pub fn quant_all_bands<C: Coder>(
         seed: *seed,
         disable_inv,
         avoid_split_noise: bb > 1,
-        pvq_v: Vec::new(),
         iy: Vec::new(),
         tmp: Vec::new(),
     };
@@ -1149,8 +1162,7 @@ mod tests {
                     let buf = e.done();
                     let mut d = crate::range::RangeDecoder::new(&buf);
                     let mut y = vec![0i32; n];
-                    let mut v = Vec::new();
-                    let ryy = code_pulses(&mut y, n, k, &mut d, &mut v);
+                    let ryy = code_pulses(&mut y, n, k, &mut d);
                     assert_eq!(y.iter().map(|v| v.unsigned_abs() as usize).sum::<usize>(), k);
                     assert_eq!(ryy as i32, y.iter().map(|v| v * v).sum::<i32>());
                     assert!(seen.insert(y.clone()), "duplicate codeword n={n} k={k} idx={idx}");
@@ -1172,11 +1184,11 @@ mod tests {
                     e.uint(idx, total);
                     let buf = e.done();
                     let mut y = vec![0i32; n];
-                    code_pulses(&mut y, n, k, &mut RangeDecoder::new(&buf), &mut Vec::new());
+                    code_pulses(&mut y, n, k, &mut RangeDecoder::new(&buf));
                     // Encoding it must write the same index.
                     let mut e = RangeEncoder::new(16);
                     let mut y2 = y.clone();
-                    code_pulses(&mut y2, n, k, &mut e, &mut Vec::new());
+                    code_pulses(&mut y2, n, k, &mut e);
                     assert_eq!(y2, y);
                     let buf = e.done();
                     let mut d = RangeDecoder::new(&buf);
