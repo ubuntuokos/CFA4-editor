@@ -32,7 +32,7 @@ face = ["cfa4-engine/yunet", "cfa4-engine/speech-download"]
 neural-voices = ["cfa4-engine/neural-voices"]
 # `assurance.*` and `cfa4-cli assurance` (CFA4-AUDIT-PROJECT-001): a developer tool, not in the
 # user packages (plan D-1).
-assurance = ["cfa4-store/assurance"]
+assurance = ["cfa4-store/assurance", "dep:cfa4-assurance", "cfa4-assurance/github", "dep:cfa4-secret-broker", "dep:uuid"]
 
 [dependencies]
 sha2 = { workspace = true }
@@ -40,6 +40,9 @@ blake3 = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-engine = { workspace = true }
 cfa4-store = { workspace = true }
+cfa4-assurance = { workspace = true, optional = true }
+cfa4-secret-broker = { workspace = true, optional = true }
+uuid = { version = "1", default-features = false, features = ["std", "v7"], optional = true }
 cfa4-mi = { workspace = true }
 cfa4-export = { workspace = true }
 cfa4-project = { workspace = true }

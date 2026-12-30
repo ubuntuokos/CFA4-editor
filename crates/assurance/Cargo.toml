@@ -16,3 +16,12 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
 thiserror = { workspace = true }
+# The HTTPS transport of the read-only GitHub client; the database side does not need it.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"], optional = true }
+
+[dev-dependencies]
+tempfile = "3.27"
+
+[features]
+github = ["dep:ureq", "dep:rustls"]

@@ -620,6 +620,7 @@ fn ci() -> Result<(), String> {
         "warnings",
     ]))?;
     run(Command::new(cargo).args(["test", "-p", "cfa4-store", "--release", "--features", "assurance", "--lib", "assurance"]))?;
+    run(Command::new(cargo).args(["test", "-p", "cfa4-assurance", "--release", "--features", "github"]))?;
     // Full optimized release tests (including FFmpeg oracles) run in the dedicated CI job.
     layers()?;
     assets()?;

@@ -2,7 +2,7 @@
 //! `cfa4-cli assurance` subcommand when built with the `assurance` feature. No method records a
 //! human verdict: that is the Qt GUI's own `human_only` path (R5.12).
 
-use cfa4_assurance::{RuleSet, legacy};
+use cfa4_assurance::{RuleSet, Run, legacy};
 use serde_json::{Value, json};
 
 use crate::{Store, StoreConfig, StoreError};
@@ -48,6 +48,14 @@ where
             })
             .join()
             .unwrap_or_else(|_| Err(error("ASSURANCE_INTERNAL", "internal error in an assurance.* call; it did not complete")))
+    })
+}
+
+/// Store a finished run of `cfa4-cli assurance run --save`.
+pub fn save(rules: &RuleSet, finished: &Run) -> Result<Value, AssuranceApiError> {
+    run(|store| async move {
+        store.assurance().save_run(rules, finished).await.map_err(store_error)?;
+        Ok(json!({ "saved": true }))
     })
 }
 
