@@ -99,8 +99,9 @@ pub fn gazda_issues(transport: &dyn Transport, repo: &str, rec: Recorder<'_>) ->
     rec.verdict("report", &format!("{repo} issues"), &format!("{} ready pull request(s)", pulls.len()), &problems, "gazda issues")
 }
 
-/// CAR-REPO-005, CAR-ARCH-001, CAR-API-001: the named jobs passed on this content. `commits` are the commits whose
-/// content is the examined one; a job that did not run is not a pass.
+/// The named jobs passed on this content (CI evidence of several rules). `commits` are the commits
+/// whose content is the examined one. `Job::Step` asks for one step of a job. What did not run is
+/// not a pass.
 pub fn jobs_passed(
     transport: &dyn Transport,
     repo: &str,
@@ -125,11 +126,25 @@ pub fn jobs_passed(
                 Err(o) => return Ok(o),
             };
             for job in list {
-                let (name, conclusion) = (text(&job, "/name"), text(&job, "/conclusion"));
-                // A failure wins over any success of the same job.
-                if jobs.iter().any(|j| j == name) && matches!(conclusion, "success" | "failure" | "timed_out") && seen.get(name).is_none_or(|c| c == "success")
-                {
-                    seen.insert(name.to_owned(), conclusion.to_owned());
+                for wanted in jobs {
+                    let (job_name, step) = wanted.split_once("::").map_or((wanted.as_str(), None), |(j, s)| (j, Some(s)));
+                    if text(&job, "/name") != job_name {
+                        continue;
+                    }
+                    let conclusion = match step {
+                        None => text(&job, "/conclusion"),
+                        Some(step) => job
+                            .get("steps")
+                            .and_then(Value::as_array)
+                            .into_iter()
+                            .flatten()
+                            .find(|s| text(s, "/name") == step)
+                            .map_or("", |s| text(s, "/conclusion")),
+                    };
+                    // A failure wins over any success of the same job.
+                    if matches!(conclusion, "success" | "failure" | "timed_out") && seen.get(wanted).is_none_or(|c| c == "success") {
+                        seen.insert(wanted.clone(), conclusion.to_owned());
+                    }
                 }
             }
         }

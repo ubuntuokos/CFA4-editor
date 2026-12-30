@@ -6,10 +6,12 @@ pub mod ai;
 pub mod database;
 pub mod hardware;
 pub mod interfaces;
+pub mod license;
 pub mod media;
 pub mod models;
 pub mod modules;
 pub mod qt;
+pub mod security;
 
 /// The evidence store and the time of the run.
 #[derive(Debug, Clone, Copy)]
