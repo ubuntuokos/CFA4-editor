@@ -7805,3 +7805,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Minimum then Maximum	Minimum, majd maximum
 	Maximum then Minimum	Maximum, majd minimum
 	Color and Alpha	Szín és alfa
+	Picture (lip sync)	Kép (szájszinkron)
+	Lip sync is not available yet	A szájszinkron még nem elérhető
