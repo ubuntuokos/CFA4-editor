@@ -2,6 +2,11 @@
 
 use crate::{AssuranceError, EvidenceLevel, EvidenceStore, Outcome, Reason};
 
+pub mod database;
+pub mod interfaces;
+pub mod modules;
+pub mod qt;
+
 /// The evidence store and the time of the run.
 #[derive(Debug, Clone, Copy)]
 pub struct Recorder<'a> {

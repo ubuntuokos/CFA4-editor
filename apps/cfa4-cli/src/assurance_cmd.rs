@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 
 use crate::args::Args;
 
-const USAGE: &str = "assurance run --root <folder of the clones> [--repo name]... [--sarif name=file]... \
+const USAGE: &str = "assurance run --root <folder of the clones> [--profile repo|arch] [--repo name]... [--sarif name=file]... \
                      [--broker-socket path | --offline] [--out report.json] [--save]";
 /// The name of the read-only fine-grained token in `cfa4-secret-broker`.
 const TOKEN_KEY: &str = "assurance/github-token";
@@ -50,7 +50,7 @@ fn sarif_files(a: &Args) -> Result<BTreeMap<String, Vec<String>>, Refusal> {
 }
 
 pub fn run(a: &Args) -> Result<Value, Refusal> {
-    let allowed = ["--root", "--repo", "--sarif", "--broker-socket", "--offline", "--out", "--save", "--compact"];
+    let allowed = ["--root", "--profile", "--repo", "--sarif", "--broker-socket", "--offline", "--out", "--save", "--compact"];
     if let Some(opt) = a.unknown_opt(&allowed) {
         return Err(Refusal::Usage(format!("unknown assurance option `{opt}`")));
     }
@@ -77,7 +77,7 @@ pub fn run(a: &Args) -> Result<Value, Refusal> {
     let now = chrono::DateTime::<chrono::Utc>::from(std::time::SystemTime::now()).to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
     let meta = RunMeta {
         run_id: uuid::Uuid::now_v7().to_string(),
-        profile: repo_audit::PROFILE.into(),
+        profile: a.opt("--profile").unwrap_or(repo_audit::PROFILE).to_owned(),
         actor: "cfa4-cli".into(),
         started_at: now.clone(),
         commits: BTreeMap::new(),

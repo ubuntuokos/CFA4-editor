@@ -19,6 +19,7 @@
     "PKG",
     "REL",
     "REPO",
-    "DOC"
+    "DOC",
+    "QT"
   ]
 }
