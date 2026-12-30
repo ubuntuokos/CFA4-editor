@@ -7363,3 +7363,13 @@ export.summary	Low	తక్కువ
 	Check Reconstruction Dataset	పునర్నిర్మాణ డేటాసెట్‌ను తనిఖీ చేయి
 	Import Reconstruction	పునర్నిర్మాణాన్ని దిగుమతి చేయి
 	List Reconstructions	పునర్నిర్మాణాల జాబితా
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	వీడియో ఎడిటర్
+	Linux video editor under development	అభివృద్ధిలో ఉన్న Linux వీడియో ఎడిటర్
+	video;editor;film;timeline;color;grading;nle;	వీడియో;ఎడిటర్;సినిమా;టైమ్‌లైన్;రంగు;గ్రేడింగ్;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	చిన్న;నిలువు;reels;shorts;tiktok;క్లిప్;వీడియో;
+	video;video editor;timeline;color grading;nle;	వీడియో;వీడియో ఎడిటర్;టైమ్‌లైన్;కలర్ గ్రేడింగ్;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 అనేది AMD64 సిస్టమ్‌లలో Ubuntu 26.04 కోసం అభివృద్ధిలో ఉన్న స్థానిక వీడియో ఎడిటర్. ఇది టైమ్‌లైన్‌తో కూడిన ఎడిటింగ్ ఇంటర్‌ఫేస్‌ను, స్థానిక మీడియా దిగుమతి మరియు ఎగుమతిని, చిత్రం మరియు ధ్వనితో పని చేసే సాధనాలను అందిస్తుంది. ఈ అప్లికేషన్ దాని మూల ప్రాజెక్ట్ నుండి విడిగా అభివృద్ధి చేయబడుతోంది, మరియు ఈ అభివృద్ధి నిర్మాణం ఇంకా సాధారణ విడుదలకు ఆమోదించబడలేదు.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 కోసం సిస్టమ్ సెట్టింగ్‌లను మార్చండి (GPU యాక్సెస్, VA-API డ్రైవర్లు, కంట్రోల్ సర్ఫేస్ డెక్‌ల udev నియమం, ఐచ్ఛిక ఎన్‌క్రిప్ట్ చేసిన రహస్యాల భాండాగారం, టాస్క్ క్యూ యొక్క PostgreSQL సర్వర్ మరియు AI ఫీచర్లు)
+	CFA4 needs your password to apply the change you approved	మీరు ఆమోదించిన మార్పును వర్తింపజేయడానికి CFA4కు మీ పాస్‌వర్డ్ అవసరం
+	CFA4 Quick Clip	CFA4 త్వరిత క్లిప్

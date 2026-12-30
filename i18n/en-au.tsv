@@ -45,3 +45,6 @@
 	Too many objects to compare with each other. Analyze fewer at once.	Too many objects to compare with each other. Analyse fewer at once.
 	Analyze the tracked objects to see results here.	Analyse the tracked objects to see results here.
 	Analyze Tracked Objects	Analyse Tracked Objects
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;timeline;colour;grading;nle;
+	video;video editor;timeline;color grading;nle;	video;video editor;timeline;colour grading;nle;

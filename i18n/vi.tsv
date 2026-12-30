@@ -7418,3 +7418,13 @@ export.summary	Low	thấp
 	Check Reconstruction Dataset	Kiểm tra bộ dữ liệu tái dựng
 	Import Reconstruction	Nhập bản tái dựng
 	List Reconstructions	Liệt kê bản tái dựng
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Trình chỉnh sửa video
+	Linux video editor under development	Trình chỉnh sửa video cho Linux đang phát triển
+	video;editor;film;timeline;color;grading;nle;	video;trình chỉnh sửa;phim;dòng thời gian;màu;chỉnh màu;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	ngắn;dọc;reels;shorts;tiktok;clip;video;
+	video;video editor;timeline;color grading;nle;	video;trình chỉnh sửa video;dòng thời gian;chỉnh màu;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 là trình chỉnh sửa video gốc đang được phát triển cho Ubuntu 26.04 trên hệ thống AMD64. Ứng dụng cung cấp giao diện dựng phim với dòng thời gian, nhập và xuất phương tiện cục bộ, cùng các công cụ làm việc với hình ảnh và âm thanh. Ứng dụng được phát triển tách biệt với dự án gốc, và bản phát triển này chưa được duyệt để phát hành rộng rãi.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Thay đổi cài đặt hệ thống cho CFA4 (quyền truy cập GPU, trình điều khiển VA-API, quy tắc udev của bảng điều khiển, kho bí mật mã hóa tùy chọn, máy chủ PostgreSQL của hàng đợi tác vụ và các tính năng AI)
+	CFA4 needs your password to apply the change you approved	CFA4 cần mật khẩu của bạn để áp dụng thay đổi mà bạn đã duyệt
+	CFA4 Quick Clip	CFA4 Clip nhanh

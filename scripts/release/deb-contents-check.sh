@@ -81,7 +81,8 @@ cp -R "$ROOT/python/cfa4_qt" "$STAGE/usr/lib/cfa4/python/"
 mkdir -p "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n/"
 find "$STAGE/usr/lib/cfa4/python" -name __pycache__ -type d -prune -exec rm -rf {} +
-install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
+python3 "$HERE/l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # the credits entry, as package.sh stages it (C25c, C25d: verify_deb requires it)
 python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
@@ -91,6 +92,8 @@ python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
 install -d "$STAGE/usr/share/metainfo" "$STAGE/usr/share/icons" "$STAGE/usr/share/doc/cfa4"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
+python3 "$HERE/l10n_entries.py" metainfo --i18n "$ROOT/i18n" \
+  "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 install -d "$STAGE/usr/share/cfa4/control-surfaces"
 install -m644 "$ROOT"/crates/engine/profiles/*.json "$STAGE/usr/share/cfa4/control-surfaces/"
 for f in "$ROOT"/crates/engine/profiles/*.json; do
@@ -112,7 +115,8 @@ done
 if command -v udevadm >/dev/null 2>&1 && udevadm verify --help >/dev/null 2>&1; then
   udevadm verify "$STAGE/usr/lib/udev/rules.d/70-cfa4-surfaces.rules" "$STAGE/usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules"
 fi
-install -Dm644 "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
+python3 "$HERE/l10n_entries.py" policy --i18n "$ROOT/i18n" \
+  "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
 bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 
 deb="$DIST/cfa4-$VERSION-linux-x86_64.deb"

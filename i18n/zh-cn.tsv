@@ -7415,3 +7415,13 @@
 	Check Reconstruction Dataset	检查重建数据集
 	Import Reconstruction	导入重建
 	List Reconstructions	列出重建
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	视频编辑器
+	Linux video editor under development	开发中的 Linux 视频编辑器
+	video;editor;film;timeline;color;grading;nle;	视频;编辑器;电影;时间线;颜色;调色;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	短;竖屏;reels;shorts;tiktok;剪辑;视频;
+	video;video editor;timeline;color grading;nle;	视频;视频编辑器;时间线;调色;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 是为 AMD64 系统上的 Ubuntu 26.04 开发中的原生视频编辑器。它提供带时间线的剪辑界面、本地媒体导入与导出，以及处理图像和声音的工具。该应用与其上游项目分开开发，此开发版本尚未获准正式发布。
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	更改 CFA4 的系统设置（GPU 访问、VA-API 驱动、控制面板的 udev 规则、可选的加密机密保管库、任务队列的 PostgreSQL 服务器以及 AI 功能）
+	CFA4 needs your password to apply the change you approved	CFA4 需要您的密码才能应用您已批准的更改
+	CFA4 Quick Clip	CFA4 快速剪辑

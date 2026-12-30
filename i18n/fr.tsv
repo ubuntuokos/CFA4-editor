@@ -7423,3 +7423,13 @@
 	Check Reconstruction Dataset	Vérifier le jeu de données de reconstruction
 	Import Reconstruction	Importer une reconstruction
 	List Reconstructions	Lister les reconstructions
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Éditeur vidéo
+	Linux video editor under development	Éditeur vidéo pour Linux en développement
+	video;editor;film;timeline;color;grading;nle;	vidéo;éditeur;film;montage;timeline;couleur;étalonnage;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	court;vertical;reels;shorts;tiktok;clip;vidéo;
+	video;video editor;timeline;color grading;nle;	vidéo;éditeur vidéo;timeline;étalonnage;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 est un éditeur vidéo natif en cours de développement pour Ubuntu 26.04 sur les systèmes AMD64. Il propose une interface de montage avec timeline, l’import et l’export local de médias, ainsi que des outils pour travailler l’image et le son. L’application est développée séparément de son projet d’origine, et cette version de développement n’est pas encore approuvée pour une diffusion générale.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Modifier les réglages système pour CFA4 (accès au GPU, pilotes VA-API, règle udev des surfaces de contrôle, coffre-fort de secrets chiffré optionnel, serveur PostgreSQL de la file de tâches et fonctions d’IA)
+	CFA4 needs your password to apply the change you approved	CFA4 a besoin de votre mot de passe pour appliquer la modification que vous avez approuvée
+	CFA4 Quick Clip	CFA4 Clip rapide

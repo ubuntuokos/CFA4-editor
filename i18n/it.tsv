@@ -7418,3 +7418,13 @@
 	Check Reconstruction Dataset	Controlla set di dati di ricostruzione
 	Import Reconstruction	Importa ricostruzione
 	List Reconstructions	Elenca ricostruzioni
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Editor video
+	Linux video editor under development	Editor video per Linux in sviluppo
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;timeline;colore;correzione;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	breve;verticale;reels;shorts;tiktok;clip;video;
+	video;video editor;timeline;color grading;nle;	video;editor video;timeline;color grading;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 è un editor video nativo in sviluppo per Ubuntu 26.04 su sistemi AMD64. Offre un’interfaccia di montaggio con timeline, importazione ed esportazione locale dei contenuti multimediali e strumenti per lavorare con immagini e audio. L’applicazione è sviluppata separatamente dal progetto di origine e questa versione di sviluppo non è ancora approvata per il rilascio generale.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Modificare le impostazioni di sistema per CFA4 (accesso alla GPU, driver VA-API, la regola udev delle superfici di controllo, il deposito cifrato opzionale dei segreti, il server PostgreSQL della coda di attività e le funzioni di IA)
+	CFA4 needs your password to apply the change you approved	CFA4 ha bisogno della tua password per applicare la modifica che hai approvato
+	CFA4 Quick Clip	CFA4 Clip rapida

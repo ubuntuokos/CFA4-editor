@@ -7412,3 +7412,13 @@
 	Check Reconstruction Dataset	재구성 데이터세트 확인
 	Import Reconstruction	재구성 가져오기
 	List Reconstructions	재구성 목록
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	동영상 편집기
+	Linux video editor under development	개발 중인 Linux 동영상 편집기
+	video;editor;film;timeline;color;grading;nle;	동영상;비디오;편집기;영화;타임라인;색;보정;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	짧은;세로;릴스;shorts;tiktok;클립;동영상;
+	video;video editor;timeline;color grading;nle;	동영상;동영상 편집기;타임라인;색보정;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4는 AMD64 시스템의 Ubuntu 26.04용으로 개발 중인 네이티브 동영상 편집기입니다. 타임라인 편집 화면, 로컬 미디어 가져오기와 내보내기, 영상과 소리를 다루는 도구를 제공합니다. 이 애플리케이션은 원래 프로젝트와 별도로 개발되며, 이 개발 빌드는 아직 일반 배포용으로 승인되지 않았습니다.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4의 시스템 설정을 변경합니다(GPU 접근, VA-API 드라이버, 컨트롤 서피스의 udev 규칙, 선택적 암호화 비밀 보관소, 작업 대기열의 PostgreSQL 서버, AI 기능)
+	CFA4 needs your password to apply the change you approved	승인한 변경을 적용하려면 CFA4에 암호가 필요합니다
+	CFA4 Quick Clip	CFA4 빠른 클립

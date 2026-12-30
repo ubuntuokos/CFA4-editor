@@ -7445,3 +7445,13 @@
 	Check Reconstruction Dataset	Comprobar conjunto de datos de reconstrucción
 	Import Reconstruction	Importar reconstrucción
 	List Reconstructions	Listar reconstrucciones
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Editor de vídeo
+	Linux video editor under development	Editor de vídeo para Linux en desarrollo
+	video;editor;film;timeline;color;grading;nle;	vídeo;editor;película;línea de tiempo;color;etalonaje;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	corto;vertical;reels;shorts;tiktok;clip;vídeo;
+	video;video editor;timeline;color grading;nle;	vídeo;editor de vídeo;línea de tiempo;etalonaje;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 es un editor de vídeo nativo en desarrollo para Ubuntu 26.04 en sistemas AMD64. Ofrece una interfaz de edición con línea de tiempo, importación y exportación local de medios y herramientas para trabajar con imagen y sonido. La aplicación se desarrolla por separado de su proyecto de origen y esta versión de desarrollo aún no está aprobada para su publicación general.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Cambiar la configuración del sistema para CFA4 (acceso a la GPU, controladores VA-API, la regla udev de las superficies de control, el almacén cifrado opcional de secretos, el servidor PostgreSQL de la cola de tareas y las funciones de IA)
+	CFA4 needs your password to apply the change you approved	CFA4 necesita su contraseña para aplicar el cambio que ha aprobado
+	CFA4 Quick Clip	CFA4 Clip rápido
