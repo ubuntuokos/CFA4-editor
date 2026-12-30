@@ -7690,3 +7690,4 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Lock this curve against dragging	鎖定此曲線以防拖曳
 	Hide this curve	隱藏此曲線
 	Show the other open curves here	在此顯示其他已開啟的曲線
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每個未加密影像檔的每一幀都能完整解碼,尺寸與影像描述符一致,且為三個12位元分量(放映檢查,ISDCF-12)

@@ -725,6 +725,8 @@ graph LR
 | `cfa4-export/still_gainmap.rs` | `cfa4-media` | `FrameRequest`, `open_bytes`, `still` |
 | `cfa4-export/still_gainmap.rs` | `cfa4-render` | `Image` |
 | `cfa4-export/still_gainmap.rs` | `cfa4-time` | `Tick` |
+| `cfa4-export/still_resume.rs` | `cfa4-project` | `ItemId`, `Project` |
+| `cfa4-export/still_resume.rs` | `cfa4-render` | `checkpoint`, `graph` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-time` | `TimeRange` |
