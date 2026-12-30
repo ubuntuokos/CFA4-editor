@@ -22,15 +22,20 @@ def run(files: dict[str, str]) -> tuple[int, str]:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
         subprocess.run(["git", "-C", tmp, "add", "-A"], check=True)
-        done = subprocess.run(
-            [sys.executable, "-I", str(SCRIPT), tmp], capture_output=True, text=True, check=False
-        )
+        done = subprocess.run([sys.executable, "-I", str(SCRIPT), tmp], capture_output=True, text=True, check=False)
         return done.returncode, done.stdout
 
 
 class I18nCheckTests(unittest.TestCase):
     def test_a_clean_tree_passes(self) -> None:
-        rc, _ = run({"i18n/hu.tsv": HEADER + "\tSave {name}\tMentés {name}\n", "i18n/es.tsv": HEADER})
+        rc, _ = run(
+            {
+                "i18n/hu.tsv": HEADER + "\tSave {name}\tMentés {name}\n",
+                "i18n/hu.tsv.attribution": "asset: hu.tsv\n",
+                "i18n/es.tsv": HEADER,
+                "i18n/es.tsv.attribution": "asset: es.tsv\n",
+            }
+        )
         self.assertEqual(rc, 0)
 
     def test_a_dropped_placeholder_blocks(self) -> None:
@@ -64,10 +69,14 @@ class I18nCheckTests(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("lupdate/lrelease", out)
 
-    def test_a_missing_sidecar_only_asks_for_review(self) -> None:
+    def test_a_catalog_without_sidecar_or_attribution_row_blocks(self) -> None:
         rc, out = run({"i18n/hu.tsv": HEADER})
+        self.assertEqual(rc, 1)
+        self.assertIn("neither a .tsv.attribution sidecar nor an ATTRIBUTION.md row", out)
+
+    def test_an_attribution_row_is_enough(self) -> None:
+        rc, _ = run({"i18n/hu.tsv": HEADER, "ATTRIBUTION.md": "| `i18n/hu.tsv` | CFA4 | original | GPL |\n"})
         self.assertEqual(rc, 0)
-        self.assertIn("FINDINGS", out)
 
 
 if __name__ == "__main__":

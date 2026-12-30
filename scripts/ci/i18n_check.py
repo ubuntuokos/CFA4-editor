@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Fast, non-compiling checks of the interface catalogs (CFA4-FEJLESZTESI-ELLENOR-001, ch. 5, point 16-17).
 
-Blocking (exit 1): (a) every `i18n/*.tsv` line has three columns, is UTF-8, has no duplicate
+Blocking (exit 1): (f) every catalog has a `.tsv.attribution` sidecar or an `ATTRIBUTION.md` row (R4.2; blocking
+since owner decision 2026-12-29, the main branch was green on it); (a) every `i18n/*.tsv` line has three columns, is UTF-8, has no duplicate
 (context, source) pair; (b) `{name}` placeholders match between source and translation (L-12);
 (c) no translation without a source (L-12); (d) every `tv.*`, `recipe.*`, `style.*`, `sfx.*`,
 `agent.*`, `story.*`, `board.*` key has an `hu` and an `es` translation (L-10, L-12); (e) translation
 files exist only under `i18n/` and nothing calls `lupdate`/`lrelease` (R5.8, L-9).
 
-Report-only (REVIEW REQUIRED, never blocks): per-catalog coverage against `hu`, and catalogs with
-neither a `.tsv.attribution` sidecar nor an `ATTRIBUTION.md` row (R4.2). Prints `FINDINGS` when there is something to look at.
+Report-only (REVIEW REQUIRED, never blocks): per-catalog coverage against `hu`. Prints `FINDINGS` when there is something to look at.
 It never writes a catalog and never calls the network (no auto-fix).
 
 Usage: python3 -I scripts/ci/i18n_check.py [root]
@@ -28,17 +28,20 @@ REQUIRED_LANGS = ("hu", "es")
 FOREIGN_SUFFIXES = (".ts", ".qm", ".po", ".mo", ".xlf")
 TOOL_CALL = re.compile(r"\b(lupdate|lrelease)\b")
 TOOL_SUFFIXES = {".py", ".rs", ".sh", ".yml", ".yaml", ".toml", ".txt", ".cmake"}
-SKIP_TOOL_SCAN = ("vendor/", "docs/", "scripts/ci/i18n_check.py",
-    "scripts/ci/test_i18n_check.py", "scripts/ci/rules_guard.py")
+SKIP_TOOL_SCAN = (
+    "vendor/",
+    "docs/",
+    "scripts/ci/i18n_check.py",
+    "scripts/ci/test_i18n_check.py",
+    "scripts/ci/rules_guard.py",
+)
 PARTIAL = {"en", "en-gb", "en-au"}
 # The entries-vs-hu share is informational (hu also holds engine labels); only a large gap is flagged.
 COVERAGE = 0.90
 
 
 def tracked(root: Path) -> list[str]:
-    out = subprocess.run(
-        ["git", "-C", str(root), "ls-files"], capture_output=True, text=True, check=True
-    ).stdout
+    out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, check=True).stdout
     return out.splitlines()
 
 
@@ -111,7 +114,7 @@ def main() -> int:
             if TOOL_CALL.search(line):
                 errors.append(f"{rel}:{number}: lupdate/lrelease is not used (R5.8, L-9)")
 
-    # report-only: coverage and sidecars
+    # coverage (report-only) and sidecars (blocking, R4.2)
     base = len(catalogs.get("hu", {}))
     try:
         attribution_md = (root / "ATTRIBUTION.md").read_text(encoding="utf-8")
@@ -128,7 +131,7 @@ def main() -> int:
         if lang not in PARTIAL and share < COVERAGE:
             review.append(f"{lang}: {share:.1%} of the hu entries (below {COVERAGE:.0%})")
         if not sidecar and not row:
-            review.append(f"{lang}: neither a .tsv.attribution sidecar nor an ATTRIBUTION.md row (R4.2)")
+            errors.append(f"i18n/{lang}.tsv: neither a .tsv.attribution sidecar nor an ATTRIBUTION.md row (R4.2)")
     print("\n".join(lines))
     for item in errors:
         print(f"::error::{item}")

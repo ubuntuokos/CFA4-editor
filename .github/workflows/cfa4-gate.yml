@@ -354,8 +354,8 @@ jobs:
 
   i18n:
     # Plan CFA4-FEJLESZTESI-ELLENOR-001 ch. 5, points 16-17. Does not compile, no network, no auto-fix.
-    # Blocking: catalog format, placeholders, required hu/es keys, translation files only in i18n/ (R5.8).
-    # Report-only: coverage and missing attribution (REVIEW REQUIRED).
+    # Blocking: catalog format, placeholders, required hu/es keys, translation files only in i18n/ (R5.8), attribution (R4.2).
+    # Report-only: coverage (REVIEW REQUIRED).
     name: Translations (i18n catalogs)
     runs-on: ubuntu-26.04
     timeout-minutes: 5
