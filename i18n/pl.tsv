@@ -7617,3 +7617,12 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Symmetry	Symetria
 	Radial copies	Kopie promieniste
 	Shift+drag draws a straight line.	Shift+przeciąganie rysuje linię prostą.
+	3D View…	Widok 3D…
+	3D View	Widok 3D
+	Project camera	Kamera projektu
+	Time (s):	Czas (s):
+	Drag to rotate, scroll to zoom.	Przeciągnij, aby obrócić, przewiń, aby powiększyć.
+	No geometry to draw	Brak geometrii do narysowania
+	Shown without animation	Pokazano bez animacji
+	The active animation is missing	Brakuje aktywnej animacji
+	Too large for the preview	Zbyt duże dla podglądu

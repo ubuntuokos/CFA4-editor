@@ -7617,3 +7617,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Symmetry	Simmetria
 	Radial copies	Copie radiali
 	Shift+drag draws a straight line.	Maiusc+trascinamento disegna una linea retta.
+	3D View…	Vista 3D…
+	3D View	Vista 3D
+	Project camera	Camera del progetto
+	Time (s):	Tempo (s):
+	Drag to rotate, scroll to zoom.	Trascina per ruotare, scorri per ingrandire.
+	No geometry to draw	Nessuna geometria da disegnare
+	Shown without animation	Mostrato senza animazione
+	The active animation is missing	L’animazione attiva è mancante
+	Too large for the preview	Troppo grande per l’anteprima

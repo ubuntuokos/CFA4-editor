@@ -7619,3 +7619,12 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Symmetry	Συμμετρία
 	Radial copies	Ακτινικά αντίγραφα
 	Shift+drag draws a straight line.	Το Shift+σύρσιμο σχεδιάζει ευθεία γραμμή.
+	3D View…	Προβολή 3D…
+	3D View	Προβολή 3D
+	Project camera	Κάμερα έργου
+	Time (s):	Χρόνος (s):
+	Drag to rotate, scroll to zoom.	Σύρετε για περιστροφή, κυλήστε για ζουμ.
+	No geometry to draw	Δεν υπάρχει γεωμετρία για σχεδίαση
+	Shown without animation	Εμφανίζεται χωρίς κίνηση
+	The active animation is missing	Η ενεργή κίνηση λείπει
+	Too large for the preview	Πολύ μεγάλο για την προεπισκόπηση

@@ -7625,3 +7625,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Symmetry	Simetri
 	Radial copies	Salinan radial
 	Shift+drag draws a straight line.	Shift+seret menggambar garis lurus.
+	3D View…	Tampilan 3D…
+	3D View	Tampilan 3D
+	Project camera	Kamera proyek
+	Time (s):	Waktu (d):
+	Drag to rotate, scroll to zoom.	Seret untuk memutar, gulir untuk memperbesar.
+	No geometry to draw	Tidak ada geometri untuk digambar
+	Shown without animation	Ditampilkan tanpa animasi
+	The active animation is missing	Animasi aktif tidak ditemukan
+	Too large for the preview	Terlalu besar untuk pratinjau

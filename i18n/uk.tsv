@@ -7600,3 +7600,12 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Symmetry	Симетрія
 	Radial copies	Радіальні копії
 	Shift+drag draws a straight line.	Shift+перетягування малює пряму лінію.
+	3D View…	3D-вигляд…
+	3D View	3D-вигляд
+	Project camera	Камера проєкту
+	Time (s):	Час (с):
+	Drag to rotate, scroll to zoom.	Перетягуйте, щоб обертати, прокручуйте, щоб масштабувати.
+	No geometry to draw	Немає геометрії для відтворення
+	Shown without animation	Показано без анімації
+	The active animation is missing	Активна анімація відсутня
+	Too large for the preview	Завеликий для перегляду

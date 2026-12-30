@@ -7617,3 +7617,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Symmetry	Symetrie
 	Radial copies	Radiální kopie
 	Shift+drag draws a straight line.	Shift+tažení nakreslí přímku.
+	3D View…	3D pohled…
+	3D View	3D pohled
+	Project camera	Kamera projektu
+	Time (s):	Čas (s):
+	Drag to rotate, scroll to zoom.	Tažením otáčejte, kolečkem přibližujte.
+	No geometry to draw	Není žádná geometrie k vykreslení
+	Shown without animation	Zobrazeno bez animace
+	The active animation is missing	Aktivní animace chybí
+	Too large for the preview	Příliš velké pro náhled

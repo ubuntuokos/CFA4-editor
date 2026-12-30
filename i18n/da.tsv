@@ -7619,3 +7619,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Symmetry	Symmetri
 	Radial copies	Radiale kopier
 	Shift+drag draws a straight line.	Shift+træk tegner en lige linje.
+	3D View…	3D-visning…
+	3D View	3D-visning
+	Project camera	Projektkamera
+	Time (s):	Tid (s):
+	Drag to rotate, scroll to zoom.	Træk for at rotere, rul for at zoome.
+	No geometry to draw	Ingen geometri at tegne
+	Shown without animation	Vist uden animation
+	The active animation is missing	Den aktive animation mangler
+	Too large for the preview	For stor til forhåndsvisningen

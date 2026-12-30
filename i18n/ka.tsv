@@ -7620,3 +7620,12 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Symmetry	სიმეტრია
 	Radial copies	რადიალური ასლები
 	Shift+drag draws a straight line.	Shift+გადათრევა ხაზავს სწორ ხაზს.
+	3D View…	3D ხედი…
+	3D View	3D ხედი
+	Project camera	პროექტის კამერა
+	Time (s):	დრო (წმ):
+	Drag to rotate, scroll to zoom.	მოსატრიალებლად გადაათრიეთ, მასშტაბირებისთვის გადაახვიეთ.
+	No geometry to draw	დასახატი გეომეტრია არ არის
+	Shown without animation	ნაჩვენებია ანიმაციის გარეშე
+	The active animation is missing	აქტიური ანიმაცია აკლია
+	Too large for the preview	გადახედვისთვის მეტისმეტად დიდია

@@ -7620,3 +7620,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Symmetry	Simetrija
 	Radial copies	Spindulinės kopijos
 	Shift+drag draws a straight line.	Shift+vilkimas nubrėžia tiesią liniją.
+	3D View…	3D rodinys…
+	3D View	3D rodinys
+	Project camera	Projekto kamera
+	Time (s):	Laikas (s):
+	Drag to rotate, scroll to zoom.	Vilkite, kad pasuktumėte, slinkite, kad priartintumėte.
+	No geometry to draw	Nėra piešiamos geometrijos
+	Shown without animation	Rodoma be animacijos
+	The active animation is missing	Trūksta aktyvios animacijos
+	Too large for the preview	Per didelis peržiūrai

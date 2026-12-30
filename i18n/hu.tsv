@@ -7937,3 +7937,12 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Symmetry	Szimmetria
 	Radial copies	Sugaras másolatok
 	Shift+drag draws a straight line.	Shift+húzás egyenes vonalat rajzol.
+	3D View…	3D nézet…
+	3D View	3D nézet
+	Project camera	Projektkamera
+	Time (s):	Idő (s):
+	Drag to rotate, scroll to zoom.	Húzással forgat, görgetéssel nagyít.
+	No geometry to draw	Nincs kirajzolható geometria
+	Shown without animation	Animáció nélkül látható
+	The active animation is missing	Az aktív animáció hiányzik
+	Too large for the preview	Túl nagy az előnézethez

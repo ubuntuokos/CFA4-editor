@@ -7620,3 +7620,12 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Symmetry	Симетрия
 	Radial copies	Радиални копия
 	Shift+drag draws a straight line.	Shift+плъзгане чертае права линия.
+	3D View…	3D изглед…
+	3D View	3D изглед
+	Project camera	Камера на проекта
+	Time (s):	Време (s):
+	Drag to rotate, scroll to zoom.	Плъзнете за завъртане, превъртете за мащабиране.
+	No geometry to draw	Няма геометрия за изчертаване
+	Shown without animation	Показано без анимация
+	The active animation is missing	Активната анимация липсва
+	Too large for the preview	Твърде голямо за прегледа

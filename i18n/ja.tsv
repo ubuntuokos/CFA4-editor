@@ -7626,3 +7626,12 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Symmetry	対称
 	Radial copies	放射状コピー
 	Shift+drag draws a straight line.	Shift+ドラッグで直線を描きます。
+	3D View…	3D ビュー…
+	3D View	3D ビュー
+	Project camera	プロジェクトのカメラ
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	ドラッグで回転、スクロールでズーム。
+	No geometry to draw	描画するジオメトリがありません
+	Shown without animation	アニメーションなしで表示
+	The active animation is missing	有効なアニメーションがありません
+	Too large for the preview	プレビューには大きすぎます

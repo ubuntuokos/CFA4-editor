@@ -7614,3 +7614,12 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Symmetry	对称
 	Radial copies	放射状副本
 	Shift+drag draws a straight line.	按住 Shift 拖动可画直线。
+	3D View…	3D 视图…
+	3D View	3D 视图
+	Project camera	项目摄像机
+	Time (s):	时间（秒）：
+	Drag to rotate, scroll to zoom.	拖动旋转，滚动缩放。
+	No geometry to draw	没有可绘制的几何体
+	Shown without animation	显示时不含动画
+	The active animation is missing	缺少当前动画
+	Too large for the preview	对预览来说过大

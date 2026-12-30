@@ -7619,3 +7619,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Symmetry	Simetrija
 	Radial copies	Radijalne kopije
 	Shift+drag draws a straight line.	Shift+prevlačenje crta pravu liniju.
+	3D View…	3D prikaz…
+	3D View	3D prikaz
+	Project camera	Kamera projekta
+	Time (s):	Vreme (s):
+	Drag to rotate, scroll to zoom.	Prevucite za rotaciju, skrolujte za zum.
+	No geometry to draw	Nema geometrije za crtanje
+	Shown without animation	Prikazano bez animacije
+	The active animation is missing	Aktivna animacija nedostaje
+	Too large for the preview	Preveliko za pregled

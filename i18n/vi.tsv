@@ -7617,3 +7617,12 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Symmetry	Đối xứng
 	Radial copies	Bản sao toả tròn
 	Shift+drag draws a straight line.	Shift+kéo để vẽ đường thẳng.
+	3D View…	Khung nhìn 3D…
+	3D View	Khung nhìn 3D
+	Project camera	Máy quay của dự án
+	Time (s):	Thời gian (giây):
+	Drag to rotate, scroll to zoom.	Kéo để xoay, cuộn để thu phóng.
+	No geometry to draw	Không có hình học để vẽ
+	Shown without animation	Hiển thị không có hoạt ảnh
+	The active animation is missing	Thiếu hoạt ảnh đang dùng
+	Too large for the preview	Quá lớn để xem trước
