@@ -7078,6 +7078,8 @@
 	MCA / MGA Labels	MCA / MGA Etiquetas
 	MCA / MGA Labels…	MCA / MGA Etiquetas…
 	Labels:	Etiquetas:
+	Post-Export Command	Comando posterior a la exportación
+	Set Post-Export Command	Establecer el comando posterior a la exportación
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7093,8 +7095,6 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 en MP4 para dispositivos Apple, VBR de 1 pasada, objetivo de 10 Mbps, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 24), AAC 320 kbps
-	Post-Export Command	Comando posterior a la exportación
-	Set Post-Export Command	Establecer el comando posterior a la exportación
 	ST 2046-1 Safe Areas	ST 2046-1 Áreas seguras
 	Safe Area Preset:	Ajuste preestablecido de área segura:
 	3-D Camera	Cámara 3D
