@@ -3,8 +3,8 @@
 
 mod common;
 
-use common::synth;
 use cfa4_h264enc::*;
+use common::synth;
 
 fn encode(rate: RateControl, bframes: u8, threads: usize) -> Vec<u8> {
     let mut c = EncoderConfig::new(320, 192, 24, 1);
