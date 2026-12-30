@@ -531,6 +531,9 @@ pub fn ripple_delete_items(seq: &mut Sequence, items: &[ClipId]) -> Result<Vec<T
             }
             shift_track_from(tr, span.end(), -span.duration);
         }
+        for ct in work.caption_tracks.iter_mut().filter(|c| !c.locked && c.sync_lock) {
+            captions::extract_range(ct, *span);
+        }
     }
     *seq = work;
     Ok(spans)
@@ -1021,7 +1024,15 @@ pub fn slip(seq: &mut Sequence, clip: ClipId, delta_media: Tick, ctx: &mut EditC
     let (_, it) = seq.find_item(clip).ok_or(EditError::NoItem(clip))?;
     let used = src_of(it.duration, it.speed);
     let max_in = media_len(ctx, it).map(|m| m - used).unwrap_or(Tick::MAX);
-    let lo = if it.frame_hold.is_some() { Tick::ZERO } else { (ctx.media_start)(it.item) };
+    // Media with no length has no set time, so no floor either: its `source_in` can already be
+    // below 0 from a left extension, frame-held or not.
+    let lo = if (ctx.media_duration)(it.item).is_none() {
+        Tick::MIN
+    } else if it.frame_hold.is_some() {
+        Tick::ZERO
+    } else {
+        (ctx.media_start)(it.item)
+    };
     let new_in = (it.source_in + delta_media).clamp(lo, max_in.max(lo));
     let d = new_in - it.source_in;
     let (_, it) = seq.find_item_mut(clip).ok_or(EditError::NoItem(clip))?;

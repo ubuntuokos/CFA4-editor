@@ -2,6 +2,7 @@
 //!
 //! - [`oracle`]: find `ffmpeg` / `ffprobe` (env vars, `PATH`, well-known dirs) and skip — or, with
 //!   `CFA4_REQUIRE_ORACLES=1`, fail — when they are missing ([`require_ffmpeg!`] & co.).
+//! - [`cuts`]: assert that audio reads do not depend on where requests start.
 //! - [`fixtures`]: the shared fixture directory (`<workspace>/target/fixtures/<crate>`) and
 //!   collision-free temporary names for concurrent generators.
 //! - [`av2`]: the pinned AVM `avmdec` as the AV2 oracle and the hashed AV2 corpus manifest
@@ -15,6 +16,7 @@
 //! or shipped (docs/rules/assets.md §2).
 
 pub mod av2;
+pub mod cuts;
 pub mod deadline;
 pub mod fixtures;
 pub mod golden;

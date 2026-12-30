@@ -175,10 +175,6 @@ fn clean_aperture(c: CleanAperture, (w, h): (u32, u32)) -> Option<Region> {
     (!r.is_full(w as usize, h as usize)).then_some(r)
 }
 
-/// Colour of a video sample entry. The `colr` box (`nclx` / `nclc`) wins; what it leaves
-/// unspecified, or all of it when there is none (ffmpeg writes MP4 without `colr` by default),
-/// comes from the stream's own description: `vpcC` / `apvC`, or the SPS VUI in `avcC` / `hvcC`
-/// and the sequence header in `av1C`. The rest defaults by frame size.
 /// The colour a track's `colr` box signals (resolved with the bitstream's, as playback applies
 /// it to decoded YUV frames), or `None` without one: then the decoder's own colour stands.
 pub fn container_color(entry: &cfa4_isobmff::SampleEntry, w: u32, h: u32) -> Option<ColorInfo> {
@@ -186,10 +182,15 @@ pub fn container_color(entry: &cfa4_isobmff::SampleEntry, w: u32, h: u32) -> Opt
         .video
         .as_ref()
         .is_some_and(|v| matches!(v.color, Some(cfa4_isobmff::ColorInfo::Nclx { .. } | cfa4_isobmff::ColorInfo::Nclc { .. })))
-        .then(|| color_from(entry, w, h))
+        .then(|| color_from(entry, w, h).0)
 }
 
-fn color_from(entry: &cfa4_isobmff::SampleEntry, w: u32, h: u32) -> ColorInfo {
+/// Colour of a video sample entry. The `colr` box (`nclx` / `nclc`) wins; what it leaves
+/// unspecified, or all of it when there is none (ffmpeg writes MP4 without `colr` by default),
+/// comes from the stream's own description: `vpcC` / `apvC`, or the SPS VUI in `avcC` / `hvcC`
+/// and the sequence header in `av1C`. The rest defaults by frame size, and the second value says
+/// which values did.
+fn color_from(entry: &cfa4_isobmff::SampleEntry, w: u32, h: u32) -> (ColorInfo, cfa4_color::ColorAssumed) {
     use crate::stream_color::ColorCodes;
     use cfa4_isobmff::ColorInfo as Colr;
     let colr = match entry.video.as_ref().and_then(|v| v.color.as_ref()) {
@@ -218,7 +219,7 @@ fn color_from(entry: &cfa4_isobmff::SampleEntry, w: u32, h: u32) -> ColorInfo {
         codec => crate::stream_color::from_codec_config(codec),
     };
     let sources: Vec<ColorCodes> = [colr, stream].into_iter().flatten().collect();
-    crate::stream_color::resolve(w, h, &sources)
+    (crate::stream_color::resolve(w, h, &sources), crate::stream_color::assumed(&sources))
 }
 
 /// First bytes of a Sony `rtmd` sample needed for the start-timecode block (`frames` is last).
@@ -326,7 +327,8 @@ impl Mp4Source {
             let rate = FrameRate::from_f64(t.timescale as f64 / d as f64);
             // A rate that rounds to zero (one sample per huge duration) can't be divided by.
             let rate = if rate.num > 0 && rate.den > 0 { rate } else { FrameRate::default() };
-            color = color_from(entry, w, h);
+            let assumed;
+            (color, assumed) = color_from(entry, w, h);
             if entry.video.as_ref().is_some_and(|v| matches!(v.color, Some(cfa4_isobmff::ColorInfo::Nclx { .. } | cfa4_isobmff::ColorInfo::Nclc { .. }))) {
                 explicit_color = Some(color);
             }
@@ -343,6 +345,7 @@ impl Mp4Source {
                 has_alpha: matches!(&entry.codec, CodecConfig::Apv(a) if a.chroma_format_idc == 4),
                 bitrate,
                 hdr: entry.video.as_ref().and_then(|v| hdr_metadata(v.mastering_display.as_ref(), v.content_light)),
+                color_assumed: Some(assumed),
             };
             if rotation % 2 == 1 {
                 (info.width, info.height) = (info.height, info.width);
@@ -676,18 +679,8 @@ impl MediaSource for Mp4Source {
         }
         // Resample the local window. Its first sample is presentation sample `p0`; the edit list
         // offset is already in `s0` and must not shift the read position a second time.
-        let frac = p0 as f64 - start as f64 * ratio;
         let mut out = AudioBuffer::silence(sample_rate, ch, frames);
-        for k in 0..frames {
-            let pos = k as f64 * ratio - frac;
-            let i0 = pos.floor().max(0.0) as usize;
-            let f = (pos - i0 as f64) as f32;
-            for c in 0..ch {
-                let a = src[c].get(i0).copied().unwrap_or(0.0);
-                let b = src[c].get(i0 + 1).copied().unwrap_or(a);
-                out.channels[c][k] = a + (b - a) * f;
-            }
-        }
+        cfa4_media::resample_window_into(&src, p0, src_rate, start, sample_rate, &mut out.channels);
         Ok(out)
     }
 }
@@ -1492,6 +1485,30 @@ mod multi_audio_tests {
         assert!((primary.channels[0][50] - 0.25).abs() < 0.001);
         assert!((secondary.channels[0][50] + 0.5).abs() < 0.001);
         assert!(source.audio_stream(2, 0, 100, 48_000).is_err());
+    }
+
+    /// Resampled audio must not depend on where a read starts (#4673), with and without an edit
+    /// list that moves presentation away from the first stored sample.
+    #[test]
+    fn resampled_audio_does_not_depend_on_the_read_cuts() {
+        let rate = 44_100u32;
+        for media_time in [None, Some(441)] {
+            let mut mux = Mp4Writer::new(std::io::Cursor::new(Vec::new()), WriterOptions::new(Brand::Mov)).unwrap();
+            let entry = SampleEntry::pcm(PcmConfig { bits: 32, float: true, big_endian: false, signed: true, channels: 1, sample_rate: rate as f64 });
+            let mut cfg = TrackConfig::new(entry, rate);
+            if let Some(media_time) = media_time {
+                cfg.edits = vec![cfa4_isobmff::Edit { segment_duration: 36_000, media_time, media_rate: 0x10000 }];
+            }
+            let track = mux.add_track(cfg).unwrap();
+            let samples = cfa4_testkit::cuts::signs(cfa4_testkit::cuts::SOURCE_SAMPLES, 2);
+            let data: Vec<u8> = samples.iter().flat_map(|v| v.to_le_bytes()).collect();
+            mux.write_sample(track, WriteSample { data: &data, duration: samples.len() as u32, composition_offset: 0, is_sync: true }).unwrap();
+            let source = super::Mp4Source::open("tone.mov", mux.finish().unwrap().into_inner().into()).unwrap();
+            let what = format!("mov 44.1 kHz float at 1999 Hz, edit {media_time:?}");
+            cfa4_testkit::cuts::assert_cut_independent(&what, 1_000, cfa4_testkit::cuts::FRAMES, |s, n| {
+                source.audio(s, n, cfa4_testkit::cuts::RATE).unwrap().channels
+            });
+        }
     }
 }
 

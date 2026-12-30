@@ -296,6 +296,7 @@ impl SmkSource {
         }
         let secs = u64::try_from(rate.tick_of(smk.video_frames() as i64).to_rational_round(1, 1)).ok().filter(|&s| s > 0);
         let video_info = VideoStreamInfo {
+            color_assumed: None,
             width: w,
             height: h,
             frame_rate: rate,

@@ -35,6 +35,7 @@ pub fn camera_raw_still(name: &str, codec: &str, pixel_format: String, w: u32, h
         kind: MediaKind::Still,
         duration: DEFAULT_STILL_DURATION,
         video: Some(VideoStreamInfo {
+            color_assumed: None,
             width: w,
             height: h,
             frame_rate: FrameRate::FPS_29_97,

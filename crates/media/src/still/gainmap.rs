@@ -310,6 +310,7 @@ pub fn still(name: &str, b: &[u8]) -> Result<Option<StillSource>> {
         kind: MediaKind::Still,
         duration: DEFAULT_STILL_DURATION,
         video: Some(VideoStreamInfo {
+            color_assumed: None,
             width: frame.width,
             height: frame.height,
             frame_rate: FrameRate::FPS_29_97,

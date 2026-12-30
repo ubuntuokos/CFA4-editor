@@ -68,6 +68,7 @@ impl RoqSource {
             let secs = duration.seconds();
             let total: usize = stream.video.iter().map(|s| s.len).sum();
             video_info = Some(VideoStreamInfo {
+                color_assumed: None,
                 width: stream.width,
                 height: stream.height,
                 frame_rate: rate,

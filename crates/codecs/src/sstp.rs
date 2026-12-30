@@ -171,6 +171,7 @@ impl SstpSource {
             kind: MediaKind::Movie,
             duration,
             video: Some(VideoStreamInfo {
+                color_assumed: None,
                 width,
                 height,
                 frame_rate: rate,

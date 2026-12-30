@@ -105,6 +105,7 @@ impl FlicSource {
             kind: MediaKind::Movie,
             duration,
             video: Some(VideoStreamInfo {
+                color_assumed: None,
                 width: header.width,
                 height: header.height,
                 frame_rate: rate,

@@ -51,6 +51,7 @@ impl ThpSource {
         let total: usize = movie.video.iter().map(|s| s.len).sum();
         let secs = duration.seconds();
         let video_info = VideoStreamInfo {
+            color_assumed: None,
             width: movie.width,
             height: movie.height,
             frame_rate: rate,

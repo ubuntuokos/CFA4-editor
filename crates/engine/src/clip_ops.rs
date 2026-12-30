@@ -771,6 +771,7 @@ fn offline_file(s: &mut Session, p: &Value) -> Result<Value> {
         kind: if has_v { cfa4_media::MediaKind::Movie } else { cfa4_media::MediaKind::AudioOnly },
         duration,
         video: has_v.then(|| cfa4_media::VideoStreamInfo {
+            color_assumed: None,
             width,
             height,
             frame_rate: rate,

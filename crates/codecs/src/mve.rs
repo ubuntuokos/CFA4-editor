@@ -74,6 +74,7 @@ impl MveSource {
             let total: usize = movie.video.iter().map(|p| p.video.len + p.decode_map.len + p.skip_map.len).sum();
             let secs = duration.seconds();
             video_info = Some(VideoStreamInfo {
+                color_assumed: None,
                 width: movie.width,
                 height: movie.height,
                 frame_rate: rate,

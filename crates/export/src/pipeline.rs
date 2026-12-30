@@ -555,9 +555,21 @@ fn load_overlay(path: &str, width: f32) -> Result<Image> {
 /// Separable resample of a premultiplied image with a triangle filter widened by the reduction
 /// factor (area-correct when downscaling, bilinear when enlarging).
 pub(crate) fn resample(src: &Image, nw: usize, nh: usize) -> Image {
+    // Width first holds an `nw` x `src.h` intermediate, height first a `src.w` x `nh` one. Opposing
+    // thin shapes (1 x 16384 to 16384 x 1) make the first 16384 x 16384: when it is large and the
+    // other order is smaller, take that one (the result is the same filter either way).
+    let (wide, tall) = (nw.saturating_mul(src.h), src.w.saturating_mul(nh));
+    if wide > MAX_RESAMPLE_INTERMEDIATE_PIXELS && tall < wide {
+        let tmp = resample_axis(src, nh, false);
+        return resample_axis(&tmp, nw, true);
+    }
     let tmp = resample_axis(src, nw, true);
     resample_axis(&tmp, nh, false)
 }
+
+/// Pixels of intermediate image a resample may use before it tries the other axis order first
+/// (16 Mi pixels, 256 MiB of float RGBA; HD to UHD is 4 Mi).
+const MAX_RESAMPLE_INTERMEDIATE_PIXELS: usize = 16 << 20;
 
 /// Scale straight RGBA8 pixels (`w` by `h`) to `nw` by `nh` with [`resample`] (premultiplied, so
 /// transparent pixels do not bleed into their neighbours).
@@ -736,4 +748,30 @@ fn limit_px(c: &mut [f32; 3], lo: f32, hi: f32) {
         c.iter_mut().for_each(|v| *v += d);
     }
     c.iter_mut().for_each(|v| *v = v.clamp(0.0, hi.max(lo)));
+}
+
+#[cfg(test)]
+mod resample_order_tests {
+    use super::*;
+
+    #[test]
+    fn either_axis_order_gives_the_same_picture() {
+        let mut src = Image::new(8, 3);
+        for (i, v) in src.px.iter_mut().enumerate() {
+            *v = ((i * 37) % 11) as f32 / 11.0;
+        }
+        let a = resample_axis(&resample_axis(&src, 5, true), 7, false);
+        let b = resample_axis(&resample_axis(&src, 7, false), 5, true);
+        assert!(a.px.iter().zip(&b.px).all(|(x, y)| (x - y).abs() < 1e-5));
+    }
+
+    #[test]
+    fn opposing_thin_shapes_do_not_build_a_huge_intermediate() {
+        // width first would be 6000 x 6000 pixels (576 MiB); height first is 1 x 1
+        let mut src = Image::new(1, 6000);
+        src.px.iter_mut().for_each(|v| *v = 0.5);
+        let out = resample(&src, 6000, 1);
+        assert_eq!((out.w, out.h), (6000, 1));
+        assert!(out.px.iter().all(|v| (v - 0.5).abs() < 1e-4));
+    }
 }

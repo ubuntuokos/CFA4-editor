@@ -596,6 +596,7 @@ impl RmSource {
             let color = crate::stream_color::resolve(u32::from(width), u32::from(height), &[]);
             let bitrate = u64::try_from(duration.to_rational_round(1, 1)).ok().filter(|&s| s > 0).map(|s| bytes.len() as u64 * 8 / s);
             video_info = Some(VideoStreamInfo {
+                color_assumed: None,
                 width: u32::from(width),
                 height: u32::from(height),
                 frame_rate: rate,

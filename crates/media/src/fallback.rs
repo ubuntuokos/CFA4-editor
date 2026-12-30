@@ -229,6 +229,7 @@ mod tests {
             kind: if video { MediaKind::Movie } else { MediaKind::AudioOnly },
             duration: cfa4_time::Tick::from_units(1, 1),
             video: video.then(|| VideoStreamInfo {
+                color_assumed: None,
                 width: 16,
                 height: 16,
                 frame_rate: cfa4_time::FrameRate::FPS_25,

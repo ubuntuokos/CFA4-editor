@@ -1,5 +1,5 @@
 use super::*;
-use cfa4_project::{Label, Project, SequenceSettings, TrackKind};
+use cfa4_project::{Caption, CaptionFormat, CaptionTrack, Label, Project, SequenceSettings, TrackKind};
 use cfa4_time::FrameRate;
 use proptest::prelude::*;
 
@@ -75,6 +75,22 @@ impl Fx {
     }
     fn spans(&self, track: TrackId) -> Vec<(i64, i64)> {
         self.seq.track(track).unwrap().items.iter().map(|i| (R.frame_at(i.start), R.frame_at(i.duration))).collect()
+    }
+    fn add_caption_track(&mut self, name: &str, format: CaptionFormat) -> TrackId {
+        let tid = TrackId(self.next);
+        self.next += 1;
+        let ct = CaptionTrack::new(tid, name.into(), format);
+        self.seq.caption_tracks.push(ct);
+        tid
+    }
+    fn add_caption(&mut self, track: TrackId, start: i64, dur: i64, text: &str) -> ClipId {
+        let mut n = self.next;
+        let id = captions::add_caption(&mut self.seq, track, f(start), f(dur), text, &mut Self::ctx(&mut n)).unwrap();
+        self.next = n;
+        id
+    }
+    fn caption_spans(&self, track: TrackId) -> Vec<(i64, i64, String)> {
+        self.seq.caption_track(track).unwrap().captions.iter().map(|c| (R.frame_at(c.start), R.frame_at(c.duration), c.text.clone())).collect()
     }
 }
 
@@ -238,6 +254,109 @@ fn ripple_delete_closes_the_time_free_on_every_track() {
     let before = fx.seq.clone();
     assert!(matches!(ripple_delete_items(&mut fx.seq, &[x, y]), Err(EditError::Other(_))));
     assert_eq!(fx.seq, before);
+}
+
+#[test]
+fn ripple_delete_sync_locked_caption_tracks() {
+    // 1. Basic ripple delete with before, inside, overlapping, and after captions.
+    let mut fx = Fx::new();
+    let v1 = fx.v(0);
+    let a1 = fx.a(0);
+    let c1 = fx.add_caption_track("C1", CaptionFormat::Subtitle);
+
+    let _v0 = fx.put(v1, 0, 10, 0);
+    let v1_clip = fx.put(v1, 10, 10, 0);
+    let _v2 = fx.put(v1, 20, 10, 0);
+    let _a0 = fx.put(a1, 0, 10, 0);
+    let a1_clip = fx.put(a1, 10, 10, 0);
+    let _a2 = fx.put(a1, 20, 10, 0);
+
+    fx.add_caption(c1, 2, 6, "before");
+    fx.add_caption(c1, 12, 4, "inside");
+    fx.add_caption(c1, 18, 6, "overlap");
+    fx.add_caption(c1, 26, 4, "after");
+
+    ripple_delete_items(&mut fx.seq, &[v1_clip, a1_clip]).unwrap();
+
+    assert_eq!(
+        fx.caption_spans(c1),
+        vec![(2, 6, "before".into()), (10, 4, "overlap".into()), (16, 4, "after".into()),],
+        "captions follow ripple delete on sync-locked track"
+    );
+
+    // 2. Locked caption track and sync_lock=false caption track remain untouched.
+    let mut fx = Fx::new();
+    let v1 = fx.v(0);
+    let c_locked = fx.add_caption_track("C_Locked", CaptionFormat::Subtitle);
+    let c_unsynced = fx.add_caption_track("C_Unsynced", CaptionFormat::Subtitle);
+    fx.seq.caption_track_mut(c_locked).unwrap().locked = true;
+    fx.seq.caption_track_mut(c_unsynced).unwrap().sync_lock = false;
+
+    fx.seq.caption_track_mut(c_locked).unwrap().captions.push(Caption {
+        id: ClipId(50001),
+        start: f(15),
+        duration: f(10),
+        text: "locked".into(),
+        speaker: None,
+        cue_id: None,
+        settings: String::new(),
+        ext: Default::default(),
+    });
+    fx.seq.caption_track_mut(c_unsynced).unwrap().captions.push(Caption {
+        id: ClipId(50002),
+        start: f(15),
+        duration: f(10),
+        text: "unsynced".into(),
+        speaker: None,
+        cue_id: None,
+        settings: String::new(),
+        ext: Default::default(),
+    });
+
+    let _v0 = fx.put(v1, 0, 10, 0);
+    let v1_clip = fx.put(v1, 10, 10, 0);
+    let _v2 = fx.put(v1, 20, 10, 0);
+    ripple_delete_items(&mut fx.seq, &[v1_clip]).unwrap();
+
+    assert_eq!(fx.caption_spans(c_locked), vec![(15, 10, "locked".into())]);
+    assert_eq!(fx.caption_spans(c_unsynced), vec![(15, 10, "unsynced".into())]);
+
+    // 3. Multiple separated spans: right-to-left ripple updates captions correctly for each span.
+    let mut fx = Fx::new();
+    let v1 = fx.v(0);
+    let c1 = fx.add_caption_track("C1", CaptionFormat::Subtitle);
+    let _v0 = fx.put(v1, 0, 10, 0);
+    let v1_clip = fx.put(v1, 10, 10, 0);
+    let _v2 = fx.put(v1, 20, 10, 0);
+    let v3_clip = fx.put(v1, 30, 10, 0);
+    let _v4 = fx.put(v1, 40, 10, 0);
+
+    fx.add_caption(c1, 5, 3, "c0");
+    fx.add_caption(c1, 12, 4, "c1_inside");
+    fx.add_caption(c1, 22, 6, "c2_between");
+    fx.add_caption(c1, 32, 4, "c3_inside");
+    fx.add_caption(c1, 42, 6, "c4_after");
+
+    ripple_delete_items(&mut fx.seq, &[v1_clip, v3_clip]).unwrap();
+    assert_eq!(fx.caption_spans(c1), vec![(5, 3, "c0".into()), (12, 6, "c2_between".into()), (22, 6, "c4_after".into()),]);
+
+    // 4. A later span can already ripple captions before an earlier media conflict aborts.
+    let mut fx = Fx::new();
+    let (v1, a1) = (fx.v(0), fx.a(0));
+    let c1 = fx.add_caption_track("C1", CaptionFormat::Subtitle);
+    let _v0 = fx.put(v1, 0, 10, 0);
+    let v1_clip = fx.put(v1, 10, 10, 0);
+    let _v2 = fx.put(v1, 20, 10, 0);
+    let v3_clip = fx.put(v1, 30, 10, 0);
+    let _v4 = fx.put(v1, 40, 10, 0);
+    fx.put(a1, 12, 5, 0);
+    fx.add_caption(c1, 2, 4, "cap_before");
+    fx.add_caption(c1, 12, 4, "cap_inside");
+    fx.add_caption(c1, 42, 4, "cap_after");
+
+    let before = fx.seq.clone();
+    assert_eq!(ripple_delete_items(&mut fx.seq, &[v1_clip, v3_clip]), Err(EditError::SyncLockConflict("A1".into())));
+    assert_eq!(fx.seq, before, "conflict restores the complete sequence after a later span was processed");
 }
 
 #[test]
@@ -406,6 +525,32 @@ fn ripple_trim_group_takes_a_split_edit_along() {
     ripple_trim_group(&mut fx.seq, &[a], Edge::Out, f(3), &mut Fx::ctx(&mut n)).unwrap();
     assert_eq!(fx.spans(a1), vec![(0, 6), (9, 14)]);
     assert!(fx.seq.track(a1).unwrap().transitions.is_empty());
+}
+
+/// Item 2 is a graphic: media with no length.
+fn graphic_media(id: ItemId) -> Option<Tick> {
+    if id == ItemId(2) { None } else { media(id) }
+}
+
+fn graphic_ctx(n: &mut u64) -> EditCtx<'_> {
+    EditCtx { next_id: n, media_duration: &graphic_media, media_start: &|_| Tick::ZERO, min_duration: f(1) }
+}
+
+#[test]
+fn a_slip_moves_a_frame_held_stretched_graphic_by_what_was_asked() {
+    let mut fx = Fx::new();
+    let v1 = fx.v(0);
+    let g = fx.put(v1, 20, 10, 0);
+    {
+        let it = fx.seq.find_item_mut(g).unwrap().1;
+        it.item = ItemId(2);
+        it.source_in = -f(12);
+        it.frame_hold = Some(Tick::ZERO);
+    }
+    let mut n = fx.next;
+    let d = slip(&mut fx.seq, g, f(1), &mut graphic_ctx(&mut n)).unwrap();
+    assert_eq!(d, f(1));
+    assert_eq!(fx.seq.find_item(g).unwrap().1.source_in, -f(11));
 }
 
 #[test]

@@ -107,6 +107,7 @@ impl OggVideoSource {
             kind: MediaKind::Movie,
             duration,
             video: Some(VideoStreamInfo {
+                color_assumed: None,
                 width: w,
                 height: h,
                 frame_rate: rate,

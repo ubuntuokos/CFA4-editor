@@ -2620,8 +2620,21 @@ pub fn rgba_to_yuv422_10(rgba: &[u8], w: usize, h: usize, y: &mut [u16], cb: &mu
     });
 }
 
+/// Whether a source of `len` values holds a non-empty `w` x `h` picture of `per_px` values per pixel.
+/// The 8-bit conversions size their planes from `w` and `h`, so they check this first: a short
+/// source would otherwise allocate planes far larger than the data (or index past its end).
+fn covers(len: usize, w: usize, h: usize, per_px: usize) -> bool {
+    w > 0 && h > 0 && w.checked_mul(h).and_then(|n| n.checked_mul(per_px)).is_some_and(|n| len >= n)
+}
+
 /// BT.709 limited-range 8-bit 4:2:2 from straight RGBA8 ([`rgba_to_yuv422_10`] rounded to 8 bits).
 pub fn rgba_to_yuv422_8(rgba: &[u8], w: usize, h: usize, y: &mut Vec<u8>, u: &mut Vec<u8>, v: &mut Vec<u8>) {
+    if !covers(rgba.len(), w, h, 4) {
+        y.clear();
+        u.clear();
+        v.clear();
+        return;
+    }
     let cw = w.div_ceil(2);
     let (mut y10, mut u10, mut v10) = (vec![0u16; w * h], vec![0u16; cw * h], vec![0u16; cw * h]);
     rgba_to_yuv422_10(rgba, w, h, &mut y10, &mut u10, &mut v10);
@@ -2871,39 +2884,36 @@ impl VideoEncoder for ApvEncoder {
     }
     fn encode(&mut self, f: &EncoderFrame<'_>) -> Result<Vec<EncodedPacket>> {
         let (w, h) = (f.width as usize, f.height as usize);
-        let mut fr = cfa4_apv::Frame::new(f.width, f.height, self.chroma, 10, self.chroma == cfa4_apv::ChromaFormat::Yuv4444);
-        let mut y422 = vec![0u16; w * h];
-        let cw = w.div_ceil(2);
-        let mut cb422 = vec![0u16; cw * h];
-        let mut cr422 = vec![0u16; cw * h];
+        let short = |what: &str, got: usize| ExportError::Encode(format!("a {w}x{h} picture needs {what}, got {got}"));
         match f.hdr {
-            Some(rgb) => {
-                let (kr, kb) = self.signal.kr_kb();
-                rgbf_to_yuv422_10(rgb, w, h, kr, kb, &mut y422, &mut cb422, &mut cr422);
-            }
-            None => rgba_to_yuv422_10(f.rgba, w, h, &mut y422, &mut cb422, &mut cr422),
+            Some(rgb) if !covers(rgb.len(), w, h, 3) => return Err(short("w*h*3 floats", rgb.len())),
+            None if !covers(f.rgba.len(), w, h, 4) => return Err(short("w*h*4 bytes", f.rgba.len())),
+            _ => {}
         }
-        fr.y = y422;
+        let mut fr = cfa4_apv::Frame::new(f.width, f.height, self.chroma, 10, self.chroma == cfa4_apv::ChromaFormat::Yuv4444);
+        let (kr, kb) = if f.hdr.is_some() { self.signal.kr_kb() } else { (0.2126, 0.0722) };
         match self.chroma {
-            cfa4_apv::ChromaFormat::Monochrome => {
-                fr.cb.clear();
-                fr.cr.clear();
-            }
-            cfa4_apv::ChromaFormat::Yuv422 => {
-                fr.cb = cb422;
-                fr.cr = cr422;
-            }
+            // full-resolution chroma: these profiles must not go through a 4:2:2 conversion
             cfa4_apv::ChromaFormat::Yuv444 | cfa4_apv::ChromaFormat::Yuv4444 => {
-                for row in 0..h {
-                    for x in 0..w {
-                        fr.cb[row * w + x] = cb422[row * cw + x / 2];
-                        fr.cr[row * w + x] = cr422[row * cw + x / 2];
-                    }
+                to_yuv444_10(f.rgba, f.hdr, w, h, kr, kb, &mut fr.y, &mut fr.cb, &mut fr.cr, fr.alpha.as_deref_mut());
+                if let (Some(a), Some(_)) = (fr.alpha.as_mut(), f.hdr) {
+                    a.fill(1023);
                 }
-                if let Some(a) = fr.alpha.as_mut() {
-                    for (i, dst) in a.iter_mut().enumerate() {
-                        *dst = f.rgba.get(i * 4 + 3).map_or(1023, |&v| ((v as u32 * 1023 + 127) / 255) as u16);
-                    }
+            }
+            chroma => {
+                // the 4:2:2 converters want chroma planes; 4:0:0 codes only the luma
+                let n = w.div_ceil(2).saturating_mul(h);
+                let (mut cb422, mut cr422) = (vec![0u16; n], vec![0u16; n]);
+                match f.hdr {
+                    Some(rgb) => rgbf_to_yuv422_10(rgb, w, h, kr, kb, &mut fr.y, &mut cb422, &mut cr422),
+                    None => rgba_to_yuv422_10(f.rgba, w, h, &mut fr.y, &mut cb422, &mut cr422),
+                }
+                if chroma == cfa4_apv::ChromaFormat::Monochrome {
+                    fr.cb.clear();
+                    fr.cr.clear();
+                } else {
+                    fr.cb = cb422;
+                    fr.cr = cr422;
                 }
             }
         }
@@ -3231,6 +3241,12 @@ fn code8(x: f32) -> u8 {
 
 /// BT.709 limited-range 8-bit 4:2:0 from straight RGBA8 (2×2 chroma average).
 pub fn rgba_to_yuv420_8(rgba: &[u8], w: usize, h: usize, y: &mut Vec<u8>, u: &mut Vec<u8>, v: &mut Vec<u8>) {
+    if !covers(rgba.len(), w, h, 4) {
+        y.clear();
+        u.clear();
+        v.clear();
+        return;
+    }
     let (cw, ch) = (w.div_ceil(2), h.div_ceil(2));
     y.resize(w * h, 0);
     u.resize(cw * ch, 0);
@@ -3293,6 +3309,12 @@ pub fn rgba_to_yuv420_8(rgba: &[u8], w: usize, h: usize, y: &mut Vec<u8>, u: &mu
 /// Limited-range 8-bit 4:2:0 from encoded R'G'B' floats with matrix (Kr, Kb).
 #[allow(clippy::too_many_arguments)]
 pub fn rgbf_to_yuv420_8(rgb: &[f32], w: usize, h: usize, kr: f32, kb: f32, y: &mut Vec<u8>, u: &mut Vec<u8>, v: &mut Vec<u8>) {
+    if !covers(rgb.len(), w, h, 3) {
+        y.clear();
+        u.clear();
+        v.clear();
+        return;
+    }
     let (cw, ch) = (w.div_ceil(2), h.div_ceil(2));
     let kg = 1.0 - kr - kb;
     let (sb, sr) = (2.0 * (1.0 - kb), 2.0 * (1.0 - kr));
@@ -4331,5 +4353,21 @@ mod convert_tests {
             let rgba: Vec<u8> = (0..6 * 4).flat_map(|_| [c[0], c[1], c[2], 255]).collect();
             check(&rgba, 6, 4);
         }
+    }
+}
+
+#[cfg(test)]
+mod short_source_tests {
+    use super::*;
+
+    #[test]
+    fn a_source_shorter_than_its_size_converts_to_nothing_without_allocating_the_planes() {
+        let (mut y, mut u, mut v) = (Vec::new(), Vec::new(), Vec::new());
+        rgba_to_yuv420_8(&[0; 16], 1 << 30, 1 << 30, &mut y, &mut u, &mut v);
+        assert!(y.is_empty() && u.is_empty() && v.is_empty() && y.capacity() == 0);
+        rgba_to_yuv422_8(&[0; 16], 1 << 30, 1 << 30, &mut y, &mut u, &mut v);
+        assert!(y.is_empty() && y.capacity() == 0);
+        rgbf_to_yuv420_8(&[0.0; 12], 1 << 30, 1 << 30, 0.2126, 0.0722, &mut y, &mut u, &mut v);
+        assert!(y.is_empty() && y.capacity() == 0);
     }
 }

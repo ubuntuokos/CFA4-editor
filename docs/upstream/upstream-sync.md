@@ -376,11 +376,11 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #3222 | platform: export a decoded VA-API surface as DMABUF (Linux) | C | vár: GPU-s mérés a referenciagépen (D12) | kézi port | – | – | vár |
 | 0.21.0 | #3953 | export: say which encoder ran, and when hardware encoding fell back to software (#3952) | C | átvesz | kézi port | – | – | tervezett |
 | 0.21.0 | #4657 | export: mix the loudness range once and refine over the stored mix | C | már megvan | kézi port | – | – | lezárva |
-| 0.21.0 | #4661 | export: APV 4:4:4 profiles carry full-resolution chroma (#4656) | C | átvesz | kézi port | – | – | tervezett |
+| 0.21.0 | #4661 | export: APV 4:4:4 profiles carry full-resolution chroma (#4656) | C | átvesz | kézi port | U1-C15 | – | ágon, PR a #1931 után |
 | 0.21.0 | #4669 | export: mix the loudness range once and refine over the stored mix | C | átvesz | kézi port | U1-C14 | – | ágon, PR a #1931 után |
 | 0.21.0 | #4674 | Updates: take the [upstream]-libs crates from [upstream]-libs main at 47b6bbad | C | kihagy: átállás a felső projekt közös külső könyvtárára (D7: onnan csak A és B javítás jön) | kézi port | – | – | lezárva |
 | 0.21.0 | #4709 | Captions and exact time formats come from [upstream]-libs | C | kihagy: átállás a felső projekt közös külső könyvtárára (D7: onnan csak A és B javítás jön) | kézi port | – | – | lezárva |
-| 0.21.0 | #4710 | codecs: resampled audio does not depend on where a read starts | C | átvesz | kézi port | – | – | tervezett |
+| 0.21.0 | #4710 | codecs: resampled audio does not depend on where a read starts | C | átvesz | kézi port | U1-C15 | – | ágon, PR a #1931 után |
 | 0.21.0 | #4741 | export: parts of a job reuse the frame renderers of the previous part | C | vár: mérés után (D13) | kézi port | – | – | vár |
 | 0.21.0 | #4742 | codecs: use shared craft-video VP8 decoder | C | kihagy: átállás a felső projekt közös külső könyvtárára (D7: onnan csak A és B javítás jön) | kézi port | – | – | lezárva |
 | 0.21.0 | #4745 | interchange: use shared EDL parser and writer | C | kihagy: átállás a felső projekt közös külső könyvtárára (D7: onnan csak A és B javítás jön) | kézi port | – | – | lezárva |
@@ -625,7 +625,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #4036 | captions: SCC and MCC export name the characters they drop or replace (#4023) | C | átvesz | kézi port | U1-C8 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4041 | project: ducking.against takes the type names setType takes (#4039) | C | átvesz | tisztán | U1-C4 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4066 | ogg: stop reading when the packet list passes 256 MiB | C | átvesz: függ a #1931 beolvadásától | kézi port | – | – | tervezett |
-| 0.18.0 | #4089 | media: say which colour values no tag gave (#4086) | C | átvesz | kézi port | – | – | tervezett |
+| 0.18.0 | #4089 | media: say which colour values no tag gave (#4086) | C | átvesz | kézi port | U1-C15 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4105 | captions: escape a TTML cue's unclosed '<' tail in one pass | C | átvesz | tisztán | U1-C1 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4106 | avi: hold child chunks to their container so lists cannot overlap | C | átvesz | tisztán | U1-C1 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4108 | dng: budget SubIFD references before reading and queueing them | C | átvesz | tisztán | U1-C1 | – | ágon, PR a #1931 után |
@@ -647,7 +647,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #4223 | project: cut the speaker name copied into each derived transcript word | C | átvesz | kézi port | U1-C1 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4224 | edit: search transcript phrases in one pass | C | átvesz | kézi port | U1-C1 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4231 | h264, hevc: refuse a decode call that starts an absurd number of pictures | C | átvesz | kézi port | U1-C1 | – | ágon, PR a #1931 után |
-| 0.18.0 | #4245 | export: pick the cheaper resample axis order and refuse short sources in the 8-bit conversions | C | átvesz | kézi port | – | – | tervezett |
+| 0.18.0 | #4245 | export: pick the cheaper resample axis order and refuse short sources in the 8-bit conversions | C | átvesz | kézi port | U1-C15 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4255 | logging: escape control characters in a log message so it stays one record | C | átvesz | tisztán | U1-C3 | – | ágon, PR a #1931 után |
 | 0.18.0 | #1580 | #1221: H.264 High 10 and High 10 Intra export in the built-in encoder | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #2632 | Drag and drop folders in project media | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
@@ -723,11 +723,11 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.16.0 | #2801 | test: track tile coverage in the AV1 regression fixture | B | átvesz | kézi port | – | – | tervezett |
 | 0.16.0 | #3023 | timeline: Edit Marker keeps a duration the user did not change | B | átvesz | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.16.0 | #3465 | render: add a Three-Way Color Corrector effect | B | átvesz | kézi port | – | – | tervezett |
-| 0.16.0 | #2873 | edit: ripple sync-locked captions with deleted items | C | átvesz | tisztán | – | – | tervezett |
+| 0.16.0 | #2873 | edit: ripple sync-locked captions with deleted items | C | átvesz | tisztán | U1-C15 | – | ágon, PR a #1931 után |
 | 0.16.0 | #3030 | platform: VideoToolbox export takes the RGBA pictures and converts them itself | C | kihagy: macOS (R5.1) | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.16.0 | #3171 | hevc: SAO border lines through the vectorised edge run | C | vár: mérés után (D13) | kézi port | – | – | vár |
 | 0.16.0 | #3200 | h264enc: pay back single-pass VBR/CBR overshoot within a short clip | C | már megvan | kézi port | – | – | lezárva |
-| 0.16.0 | #3367 | edit: slip on frame-held no-length media has no floor either | C | átvesz | kézi port | – | – | tervezett |
+| 0.16.0 | #3367 | edit: slip on frame-held no-length media has no floor either | C | átvesz | kézi port | U1-C15 | – | ágon, PR a #1931 után |
 | 0.16.0 | #1435 | Add shared custom colors and complete marker editing | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.16.0 | #3094 | graphics: gradient stops in Properties can carry opacity | C+D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.16.0 | #3388 | timeline: address review of the Track Select caption move | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |

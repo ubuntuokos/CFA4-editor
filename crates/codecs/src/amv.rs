@@ -47,6 +47,7 @@ impl AmvSource {
         let secs = duration.seconds();
         let total: usize = amv.video.iter().map(|c| c.len).sum();
         let video_info = VideoStreamInfo {
+            color_assumed: None,
             width: amv.width,
             height: amv.height,
             frame_rate: rate,

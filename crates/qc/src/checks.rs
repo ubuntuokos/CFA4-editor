@@ -1241,6 +1241,7 @@ mod tests {
     fn format_info(container: &str, codec: &str, label: &str, audio: Option<(&str, u32, Option<u32>)>) -> Facts {
         use cfa4_media::{AudioStreamInfo, VideoStreamInfo};
         let video = VideoStreamInfo {
+            color_assumed: None,
             width: 1920,
             height: 1080,
             frame_rate: cfa4_time::FrameRate::new(24, 1),

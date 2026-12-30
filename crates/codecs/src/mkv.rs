@@ -589,9 +589,9 @@ fn hdr_metadata(c: &cfa4_matroska::Colour) -> Option<cfa4_color::HdrMetadata> {
 
 /// Colour of a video track: the `Colour` element wins; what it leaves unspecified, or all of it
 /// when there is none, comes from the stream's own description (the SPS VUI in an `avcC` /
-/// `hvcC`, the sequence header in an `av1C`); the rest defaults by frame size. The flag says
-/// whether `Colour` signals anything that overrides the decoder.
-fn color_of(v: &cfa4_matroska::VideoInfo, w: u32, h: u32, stream: Option<ColorCodes>) -> (ColorInfo, bool) {
+/// `hvcC`, the sequence header in an `av1C`); the rest defaults by frame size, as the second value
+/// says. The flag says whether `Colour` signals anything that overrides the decoder.
+fn color_of(v: &cfa4_matroska::VideoInfo, w: u32, h: u32, stream: Option<ColorCodes>) -> (ColorInfo, cfa4_color::ColorAssumed, bool) {
     // H.273 code points; `Range`: 1 broadcast (limited), 2 full, 0 / 3 not signalled here
     let code = |c: Option<u64>| c.unwrap_or(2);
     let container = v.colour.as_ref().map(|col| {
@@ -604,7 +604,7 @@ fn color_of(v: &cfa4_matroska::VideoInfo, w: u32, h: u32, stream: Option<ColorCo
     });
     let explicit = container.is_some_and(|c| Matrix::from_code(c.matrix).is_some() || Transfer::from_code(c.transfer).is_some() || c.full_range == Some(true));
     let sources: Vec<ColorCodes> = [container, stream].into_iter().flatten().collect();
-    (crate::stream_color::resolve(w, h, &sources), explicit)
+    (crate::stream_color::resolve(w, h, &sources), crate::stream_color::assumed(&sources), explicit)
 }
 
 /// The label of a `V_UNCOMPRESSED` track, by its `UncompressedFourCC`.
@@ -763,7 +763,7 @@ impl MkvSource {
             };
             let private = avs1_seq.as_deref().or(avs_seq.as_deref()).unwrap_or(&t.codec_private);
             ventry = sample_entry(&t.codec, private, t.video.as_ref(), w as u16, h as u16);
-            let (color, explicit) = color_of(&v, w, h, ventry.as_ref().and_then(|e| crate::stream_color::from_codec_config(&e.codec)));
+            let (color, assumed, explicit) = color_of(&v, w, h, ventry.as_ref().and_then(|e| crate::stream_color::from_codec_config(&e.codec)));
             if explicit {
                 explicit_color = Some(color);
             }
@@ -781,6 +781,7 @@ impl MkvSource {
                 has_alpha: v.alpha_mode != 0,
                 bitrate,
                 hdr: v.colour.as_ref().and_then(hdr_metadata),
+                color_assumed: Some(assumed),
             };
             // LCEVC enhancement data as T.35 SEI in the first pictures: decoded at its own size
             if let Some(c) = ventry.as_ref().and_then(|e| crate::lcevc::base_of(&e.codec)).and_then(|(base, framing)| {
@@ -1139,18 +1140,8 @@ impl MediaSource for MkvSource {
             i += 1;
         }
         drop(st);
-        let frac = s0 as f64 - start as f64 * ratio;
         let mut out = AudioBuffer::silence(sample_rate, ch, frames);
-        for k in 0..frames {
-            let pos = k as f64 * ratio - frac;
-            let i0 = pos.floor().max(0.0) as usize;
-            let f = (pos - i0 as f64) as f32;
-            for c in 0..ch {
-                let a = src[c].get(i0).copied().unwrap_or(0.0);
-                let b = src[c].get(i0 + 1).copied().unwrap_or(a);
-                out.channels[c][k] = a + (b - a) * f;
-            }
-        }
+        cfa4_media::resample_window_into(&src, s0, src_rate, start, sample_rate, &mut out.channels);
         Ok(out)
     }
 }
@@ -1198,6 +1189,25 @@ mod multi_audio_tests {
         assert!((primary.channels[0][20] - 0.25).abs() < 0.001);
         assert!((secondary.channels[0][20] + 0.5).abs() < 0.001);
         assert!(source.audio_stream(2, 0, 50, 48_000).is_err());
+    }
+
+    /// Resampled audio must not depend on where a read starts (#4673).
+    #[test]
+    fn resampled_audio_does_not_depend_on_the_read_cuts() {
+        // 32-bit float samples: a coarser source (16-bit) hides a one-ulp change of a weight
+        let mut t = TrackSpec::new(TrackKind::Audio, "A_PCM/FLOAT/IEEE");
+        t.audio = Some((48_000.0, 1, Some(32)));
+        let mut writer = MkvWriter::new(std::io::Cursor::new(Vec::new()), vec![t], MuxOptions::default()).unwrap();
+        let signs = cfa4_testkit::cuts::signs(cfa4_testkit::cuts::SOURCE_SAMPLES, 1);
+        for (k, second) in signs.chunks(48_000).enumerate() {
+            let pcm: Vec<u8> = second.iter().flat_map(|v| v.to_le_bytes()).collect();
+            let ns = i64::try_from(k).unwrap() * 1_000_000_000;
+            writer.write_frame(0, ns, true, &pcm, Some(1_000_000_000)).unwrap();
+        }
+        let source = super::MkvSource::open("tone.mkv", writer.finish().unwrap().into_inner().into()).unwrap();
+        cfa4_testkit::cuts::assert_cut_independent("mkv 48 kHz at 1999 Hz", 1_000, cfa4_testkit::cuts::FRAMES, |s, n| {
+            source.audio(s, n, cfa4_testkit::cuts::RATE).unwrap().channels
+        });
     }
 }
 

@@ -102,6 +102,7 @@ impl MobiclipSource {
             })
             .collect();
         let video_info = VideoStreamInfo {
+            color_assumed: None,
             width: movie.width,
             height: movie.height,
             frame_rate: rate,

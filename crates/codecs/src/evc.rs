@@ -308,6 +308,7 @@ impl EvcSource {
             kind: MediaKind::Movie,
             duration,
             video: Some(VideoStreamInfo {
+                color_assumed: None,
                 width: si.width,
                 height: si.height,
                 frame_rate: rate,

@@ -126,6 +126,7 @@ impl BinkSource {
         let has_alpha = bink.flags & 0x0010_0000 != 0;
         let bitrate = u64::try_from(duration.to_rational_round(1, 1)).ok().filter(|&s| s > 0).map(|s| bytes.len() as u64 * 8 / s);
         let video_info = VideoStreamInfo {
+            color_assumed: None,
             width: bink.width,
             height: bink.height,
             frame_rate: rate,

@@ -163,6 +163,7 @@ impl DifSource {
             kind: MediaKind::Movie,
             duration,
             video: Some(VideoStreamInfo {
+                color_assumed: None,
                 width: p.width,
                 height: p.height,
                 frame_rate: rate,

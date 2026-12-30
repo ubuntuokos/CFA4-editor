@@ -27,6 +27,7 @@ fn project() -> (Project, ItemId) {
             has_alpha: false,
             bitrate: None,
             hdr: None,
+            color_assumed: None,
         }),
         audio_streams: vec![cfa4_media::AudioStreamInfo {
             sample_rate: 48_000,
