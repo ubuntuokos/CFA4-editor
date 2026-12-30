@@ -9,7 +9,14 @@ rust-version.workspace = true
 [lints]
 workspace = true
 
+[features]
+default = []
+# The audit schema `cfa4_assurance` and `assurance.*` methods (CFA4-AUDIT-PROJECT-001): a developer
+# tool, never part of the user packages (plan D-1).
+assurance = ["dep:cfa4-assurance"]
+
 [dependencies]
+cfa4-assurance = { workspace = true, optional = true }
 cfa4-tasks = { workspace = true }
 cfa4-mi = { workspace = true }
 cfa4-plan-review = { workspace = true }

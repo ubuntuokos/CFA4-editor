@@ -17,7 +17,16 @@ pub struct Step {
 
 /// Every component and its steps, in the order they are applied.
 pub fn components() -> &'static [(&'static str, &'static [Step])] {
-    &[("tasks", TASKS), ("ai", AI), ("cache", CACHE), ("mi", MI), ("plan", PLAN), ("story", STORY)]
+    &[
+        ("tasks", TASKS),
+        ("ai", AI),
+        ("cache", CACHE),
+        ("mi", MI),
+        ("plan", PLAN),
+        ("story", STORY),
+        #[cfg(feature = "assurance")]
+        ("cfa4_assurance", ASSURANCE),
+    ]
 }
 
 const TASKS: &[Step] = &[
@@ -758,6 +767,11 @@ CREATE TABLE story.edge (
     },
 ];
 
+/// Central and repository audit (CFA4-AUDIT-PROJECT-001, plan ch. 5). The application role may only
+/// `INSERT` and `SELECT`: a change of state is a new row.
+#[cfg(feature = "assurance")]
+const ASSURANCE: &[Step] = &[Step { version: 1, up: include_str!("../sql/assurance/0001.sql"), down: "DROP SCHEMA cfa4_assurance CASCADE;" }];
+
 const LEDGER: &str = "CREATE SCHEMA IF NOT EXISTS cfa4_store;
 CREATE TABLE IF NOT EXISTS cfa4_store.migration (
     component text NOT NULL,
@@ -950,6 +964,9 @@ async fn ensure_app_privileges(client: &mut Object, component: &str) -> Result<(
         )
         .await
         .map_err(StoreError::postgres)?;
+    }
+    if component == "cfa4_assurance" {
+        tx.batch_execute("REVOKE UPDATE, DELETE ON ALL TABLES IN SCHEMA cfa4_assurance FROM cfa4_app_cfa4_assurance;").await.map_err(StoreError::postgres)?;
     }
     tx.commit().await.map_err(StoreError::postgres)?;
     Ok(())

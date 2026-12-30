@@ -449,7 +449,7 @@ jobs:
           rustc --version
           cargo --version
       - name: cfa4-store tests on throw-away PostgreSQL 18 clusters
-        run: cargo test --locked -p cfa4-store --lib
+        run: cargo test --locked -p cfa4-store --lib --features assurance
 
   # The `cfa4-db-setup` idempotence gate (PG-1 gate 3). Owner decision 2026-11-26: non-blocking
   # until its first green CI run; that run happened on 2026-11-27 (#1865), so the job is now part

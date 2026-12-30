@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-DB-001",
+      "version": 1,
+      "title": "egyetlen adatbázismotor (EX-041)",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "új: zárfájlok és függőségfa"
+    },
+    {
+      "id": "CAR-DB-002",
+      "version": 1,
+      "title": "sémák a DATA-PG sématérkép szerint",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "új: migrációk"
+    }
+  ]
+}

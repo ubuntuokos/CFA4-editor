@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-TEST-001",
+      "version": 1,
+      "title": "a kötelező kapuk zöldek a vizsgált commiton",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "CI-eredmény"
+    },
+    {
+      "id": "CAR-TEST-002",
+      "version": 1,
+      "title": "lefedettség mérve van",
+      "severity": "LOW",
+      "required_level": "tested",
+      "source": "ma nincs mérés: NOT_TESTED"
+    }
+  ]
+}
