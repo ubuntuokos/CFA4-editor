@@ -133,7 +133,7 @@ class VoiceTab(QWidget):
     def plan(self) -> None:
         self.engine.execute("humanize.voice.plan", {"text": self.source.toPlainText()}, self.show_plan, self._failed)
 
-    def show_plan(self, plan: dict[str, Any]) -> None:
+    def show_plan(self, plan: dict[str, Any], _binary: bytes | None = None) -> None:
         phrases = plan.get("phrases") or []
         self.table.setRowCount(len(phrases))
         for row, p in enumerate(phrases):
@@ -166,7 +166,7 @@ class VoiceTab(QWidget):
     def _with_script(self, then: Callable[[str], None]) -> None:
         plan = self._current()
         if plan is not None:
-            self.engine.execute("humanize.voice.script", plan, lambda r: then(str(r.get("script") or "")), self._failed)
+            self.engine.execute("humanize.voice.script", plan, lambda r, _b=None: then(str(r.get("script") or "")), self._failed)
 
     def fit(self) -> None:
         plan = self._current()
@@ -174,7 +174,7 @@ class VoiceTab(QWidget):
             return
         target = round(self.target.value() * TICKS_PER_SECOND)
 
-        def done(reply: dict[str, Any]) -> None:
+        def done(reply: dict[str, Any], _binary: bytes | None = None) -> None:
             self.show_plan(reply)
             seconds = int(reply.get("measured") or 0) / TICKS_PER_SECOND
             verdict = tr(FIT_STATUS.get(str(reply.get("status")), "The length fits"))
