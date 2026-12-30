@@ -7807,3 +7807,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Color and Alpha	Szín és alfa
 	Picture (lip sync)	Kép (szájszinkron)
 	Lip sync is not available yet	A szájszinkron még nem elérhető
+	AI service: compute capability {version}	MI-szolgáltatás: számítási képesség {version}

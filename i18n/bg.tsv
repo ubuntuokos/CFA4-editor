@@ -7500,3 +7500,4 @@ export.summary	Low	ниско
 	Color and Alpha	Цвят и алфа
 	Picture (lip sync)	Картина (синхрон на устните)
 	Lip sync is not available yet	Синхронът на устните още не е наличен
+	AI service: compute capability {version}	Услуга за ИИ: изчислителна способност {version}

@@ -7499,3 +7499,4 @@ export.summary	Low	lav
 	Color and Alpha	Farve og alfa
 	Picture (lip sync)	Billede (læbesynk)
 	Lip sync is not available yet	Læbesynkronisering er ikke tilgængelig endnu
+	AI service: compute capability {version}	AI-tjeneste: beregningsevne {version}

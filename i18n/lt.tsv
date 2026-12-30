@@ -7500,3 +7500,4 @@ export.summary	Low	žema
 	Color and Alpha	Spalva ir alfa
 	Picture (lip sync)	Vaizdas (lūpų sinchronizacija)
 	Lip sync is not available yet	Lūpų sinchronizacija dar negalima
+	AI service: compute capability {version}	DI paslauga: skaičiavimo galimybės {version}

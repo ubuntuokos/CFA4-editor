@@ -7497,3 +7497,4 @@ export.summary	Low	низак
 	Color and Alpha	Боја и алфа
 	Picture (lip sync)	Слика (синхронизација усана)
 	Lip sync is not available yet	Синхронизација усана још није доступна
+	AI service: compute capability {version}	Услуга вештачке интелигенције: рачунска способност {version}

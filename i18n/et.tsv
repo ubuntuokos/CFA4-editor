@@ -7499,3 +7499,4 @@ export.summary	Low	madal
 	Color and Alpha	Värv ja alfa
 	Picture (lip sync)	Pilt (huulte sünkroon)
 	Lip sync is not available yet	Huulte sünkroonimine pole veel saadaval
+	AI service: compute capability {version}	Tehisaru teenus: arvutusvõimekus {version}

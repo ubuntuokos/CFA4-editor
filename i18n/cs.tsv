@@ -7497,3 +7497,4 @@ export.summary	Low	nízká
 	Color and Alpha	Barva a alfa
 	Picture (lip sync)	Obraz (synchronizace rtů)
 	Lip sync is not available yet	Synchronizace rtů zatím není k dispozici
+	AI service: compute capability {version}	Služba AI: výpočetní schopnost {version}

@@ -7500,3 +7500,4 @@ export.summary	Low	დაბალი
 	Color and Alpha	ფერი და ალფა
 	Picture (lip sync)	გამოსახულება (ტუჩების სინქრონი)
 	Lip sync is not available yet	ტუჩების სინქრონიზაცია ჯერ მიუწვდომელია
+	AI service: compute capability {version}	ხელოვნური ინტელექტის სერვისი: გამოთვლითი შესაძლებლობა {version}

@@ -7497,3 +7497,4 @@ export.summary	Low	niska
 	Color and Alpha	Kolor i alfa
 	Picture (lip sync)	Obraz (synchronizacja ust)
 	Lip sync is not available yet	Synchronizacja ust nie jest jeszcze dostępna
+	AI service: compute capability {version}	Usługa AI: zdolność obliczeniowa {version}

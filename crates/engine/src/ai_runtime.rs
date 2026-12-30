@@ -239,6 +239,12 @@ fn models(_: &mut Session, _: &Value) -> Result<Value> {
     call_service("GET", "/v1/models", None, HTTP_TIMEOUT)
 }
 
+/// The service's AHTO view of the machine's devices (CFA4-AMPERITE-INTEGRATION-001 SZ2, D19).
+/// The editor's per-card AI switch goes with the request; the service stores nothing.
+fn devices(s: &mut Session, _: &Value) -> Result<Value> {
+    call_service("POST", "/v1/hardware", Some(&json!({"cards": s.prefs.hardware.ai_gpus})), HTTP_TIMEOUT)
+}
+
 fn register(_: &mut Session, p: &Value) -> Result<Value> {
     let manifest = p.get("manifest").ok_or_else(|| other("`manifest` is required"))?;
     call_service("POST", "/v1/models/register", Some(manifest), HTTP_TIMEOUT)
@@ -283,6 +289,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("aiRuntime.status", "AI Runtime Status", "{}", status),
         spec("aiRuntime.start", "Start AI Runtime", r#"{"confirmExpert":true}"#, start),
         spec("aiRuntime.stop", "Stop AI Runtime", "{}", stop),
+        spec("aiRuntime.devices", "List AI Devices", "{}", devices),
         spec("aiRuntime.models", "List AI Models", "{}", models),
         spec("aiRuntime.register", "Register Local AI Model", r#"{"manifest":{id,display_name,local_path,format,file_size_bytes,sha256?,...}}"#, register),
         spec("aiRuntime.load", "Load AI Model", r#"{"modelId":str,"device"?:str}"#, load),
@@ -337,7 +344,9 @@ def serve():
         c, _ = s.accept()
         req = c.recv(65536).decode()
         path = req.split(' ')[1]
-        if path == '/v1/infer':
+        if path == '/v1/hardware':
+            code, b = '200 OK', req.split('\r\n\r\n', 1)[1].encode()
+        elif path == '/v1/infer':
             code, b = '400 Bad Request', b'{"error":{"kind":"invalid_request","message":"no such model"}}'
         else:
             code, b = '200 OK', b'{"state":"Ready","path":"%s"}' % path.encode()
@@ -364,6 +373,9 @@ sys.stdin.read()
         let st = status(&mut s, &json!({})).unwrap();
         assert_eq!(st["state"], "running", "{st}");
         assert_eq!(st["service"]["state"], "Ready");
+        // the device report carries the user's card switches to the service
+        s.prefs.hardware.ai_gpus.insert("0000:07:00.0/10de:24b0".into(), false);
+        assert_eq!(devices(&mut s, &json!({})).unwrap()["cards"]["0000:07:00.0/10de:24b0"], false);
         // model commands reach the service, and its error message is passed on
         assert_eq!(models(&mut s, &json!({})).unwrap()["path"], "/v1/models");
         assert_eq!(unload(&mut s, &json!({"modelId": "m"})).unwrap()["path"], "/v1/models/unload");

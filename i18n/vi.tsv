@@ -7497,3 +7497,4 @@ export.summary	Low	thấp
 	Color and Alpha	Màu và alpha
 	Picture (lip sync)	Hình ảnh (khớp môi)
 	Lip sync is not available yet	Chưa có tính năng khớp môi
+	AI service: compute capability {version}	Dịch vụ AI: khả năng tính toán {version}

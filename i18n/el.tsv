@@ -7499,3 +7499,4 @@ export.summary	Low	χαμηλή
 	Color and Alpha	Χρώμα και άλφα
 	Picture (lip sync)	Εικόνα (συγχρονισμός χειλιών)
 	Lip sync is not available yet	Ο συγχρονισμός χειλιών δεν είναι ακόμη διαθέσιμος
+	AI service: compute capability {version}	Υπηρεσία ΤΝ: υπολογιστική ικανότητα {version}

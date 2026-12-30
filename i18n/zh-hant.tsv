@@ -7496,3 +7496,4 @@ export.summary	Low	低
 	Color and Alpha	顏色和 Alpha
 	Picture (lip sync)	畫面（對嘴同步）
 	Lip sync is not available yet	對嘴同步尚無法使用
+	AI service: compute capability {version}	AI 服務：運算能力 {version}

@@ -7499,3 +7499,4 @@ export.summary	Low	matala
 	Color and Alpha	Väri ja alfa
 	Picture (lip sync)	Kuva (huulisynkronointi)
 	Lip sync is not available yet	Huulisynkronointi ei ole vielä käytettävissä
+	AI service: compute capability {version}	Tekoälypalvelu: laskentakyky {version}
