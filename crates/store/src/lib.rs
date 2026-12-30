@@ -44,6 +44,7 @@ pub mod outbox;
 pub mod plan;
 pub mod plan_annotations;
 pub mod plan_api;
+pub mod pmem;
 pub(crate) mod role;
 pub mod setup;
 pub mod story;

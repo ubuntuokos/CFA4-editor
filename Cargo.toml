@@ -20,6 +20,7 @@ exclude = [
     "vendor/cfa4-ai/cfa4-runtime-supervisor",
     "vendor/cfa4-ai/cfa4-provider",
     "vendor/cfa4-ai/cfa4-provider-host",
+    "vendor/cfa4-ai/cfa4-pmem",
 ]
 
 [workspace.package]
@@ -285,6 +286,7 @@ cfa4-recon = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-recon" }
 cfa4-runtime-supervisor = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-runtime-supervisor" }
 cfa4-provider = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-provider" }
 cfa4-provider-host = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-provider-host" }
+cfa4-pmem = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-pmem" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
