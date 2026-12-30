@@ -7702,3 +7702,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Enter: run · Ctrl+D: favourite	Enter: орындау · Ctrl+D: таңдаулы
 	only from its menu	тек өз мәзірінен
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} оңай қайтарылмайды. Орындау үшін Enter пернесін тағы басыңыз.
+	Search parameters	Параметрлерді іздеу
+	Favorite parameters	Таңдаулы параметрлер

@@ -7702,3 +7702,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Enter: run · Ctrl+D: favourite	Enter: kør · Ctrl+D: favorit
 	only from its menu	kun fra menuen
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} kan ikke bare fortrydes. Tryk på Enter igen for at køre den.
+	Search parameters	Søg i parametre
+	Favorite parameters	Favoritparametre

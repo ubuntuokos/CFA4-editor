@@ -8057,3 +8057,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Enter: run · Ctrl+D: favourite	Enter: futtatás · Ctrl+D: kedvenc
 	only from its menu	csak a menüjéből
 	{name} cannot simply be taken back. Press Enter again to run it.	A(z) {name} nem vonható egyszerűen vissza. A futtatáshoz nyomd meg újra az Entert.
+	Search parameters	Paraméterek keresése
+	Favorite parameters	Kedvenc paraméterek

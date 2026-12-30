@@ -7701,3 +7701,5 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Enter: run · Ctrl+D: favourite	Enter: çalıştır · Ctrl+D: favori
 	only from its menu	yalnızca menüsünden
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} kolayca geri alınamaz. Çalıştırmak için Enter'a yeniden basın.
+	Search parameters	Parametrelerde ara
+	Favorite parameters	Favori parametreler

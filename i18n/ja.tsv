@@ -7709,3 +7709,5 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Enter: run · Ctrl+D: favourite	Enter：実行 · Ctrl+D：お気に入り
 	only from its menu	メニューからのみ
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} は簡単には元に戻せません。実行するにはもう一度 Enter を押してください。
+	Search parameters	パラメーターを検索
+	Favorite parameters	お気に入りのパラメーター

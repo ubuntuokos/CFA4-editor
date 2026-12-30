@@ -7646,3 +7646,5 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Enter: run · Ctrl+D: favourite	Enter: అమలు · Ctrl+D: ఇష్టమైనది
 	only from its menu	దాని మెనూ నుండి మాత్రమే
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} సులభంగా వెనక్కి తీసుకోలేము. అమలు చేయడానికి మళ్లీ Enter నొక్కండి.
+	Search parameters	పారామీటర్లలో వెతుకు
+	Favorite parameters	ఇష్టమైన పారామీటర్లు

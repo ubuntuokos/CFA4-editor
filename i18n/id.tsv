@@ -7708,3 +7708,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Enter: run · Ctrl+D: favourite	Enter: jalankan · Ctrl+D: favorit
 	only from its menu	hanya dari menunya
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} tidak bisa begitu saja dibatalkan. Tekan Enter lagi untuk menjalankannya.
+	Search parameters	Cari parameter
+	Favorite parameters	Parameter favorit

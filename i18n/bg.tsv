@@ -7703,3 +7703,5 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Enter: run · Ctrl+D: favourite	Enter: изпълнение · Ctrl+D: любима
 	only from its menu	само от менюто
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} не може просто да се върне. Натиснете Enter отново, за да се изпълни.
+	Search parameters	Търсене на параметри
+	Favorite parameters	Любими параметри

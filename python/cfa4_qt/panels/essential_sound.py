@@ -37,6 +37,7 @@ from ..i18n import N_, fmt, tr
 from .effect_controls import SEND_DELAY_MS
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
+from ..interaction.section import CollapsibleHeader
 from ..interaction.spin import CalcDoubleSpinBox
 
 # (command id, label) of the four audio types, egui's order
@@ -290,17 +291,14 @@ class SoundSlider(QWidget):
             self.update()
 
 
-class SectionHeader(QWidget):
+class SectionHeader(CollapsibleHeader):
     """A section's twirl row: chevron, bold title, the section switch at the right."""
 
-    twirled = Signal(str)
+    chevron_x, text_x, reserve, chevron_colour = 10.0, 30, 80, "text"
 
     def __init__(self, title: str, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.title = title
-        self.open = False
+        super().__init__(title, 44, parent)
         self.setObjectName(f"essentialSound.section.{title}")
-        self.setFixedHeight(scale.px(44))
         self.switch: Switch | None = None
         if title in SECTION_KEYS:
             self.switch = Switch(f"essentialSound.section.{title}.toggle", self)
@@ -308,30 +306,6 @@ class SectionHeader(QWidget):
     def resizeEvent(self, _e: Any) -> None:
         if self.switch is not None:
             self.switch.move(self.width() - self.switch.width(), (self.height() - self.switch.height()) // 2)
-
-    def paintEvent(self, _e: QPaintEvent) -> None:
-        t = theme.current()
-        p = QPainter(self)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setPen(t.c("separator"))
-        p.drawLine(0, 0, self.width(), 0)
-        mid = self.height() / 2
-        p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(t.c("text"))
-        if self.open:
-            p.drawPolygon([QPointF(5, mid - 3), QPointF(15, mid - 3), QPointF(10, mid + 3)])
-        else:
-            p.drawPolygon([QPointF(7, mid - 5), QPointF(13, mid), QPointF(7, mid + 5)])
-        font = QFont(self.font())
-        font.setPixelSize(scale.font_px(13))
-        font.setWeight(QFont.Weight.DemiBold)
-        p.setFont(font)
-        p.setPen(t.c("text"))
-        p.drawText(QRectF(30, 0, self.width() - 80, self.height()), Qt.AlignmentFlag.AlignVCenter, tr(self.title))
-
-    def mousePressEvent(self, e: QMouseEvent) -> None:
-        if e.button() == Qt.MouseButton.LeftButton:
-            self.twirled.emit(self.title)
 
 
 class TypeButton(QPushButton):

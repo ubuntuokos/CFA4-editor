@@ -7728,3 +7728,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Enter: run · Ctrl+D: favourite	Intro: ejecutar · Ctrl+D: favorito
 	only from its menu	solo desde su menú
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} no se puede deshacer sin más. Pulsa Intro otra vez para ejecutarlo.
+	Search parameters	Buscar parámetros
+	Favorite parameters	Parámetros favoritos

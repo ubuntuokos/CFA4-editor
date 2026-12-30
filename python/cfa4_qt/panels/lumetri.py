@@ -15,7 +15,7 @@ import math
 from typing import Any
 
 from PySide6.QtCore import QElapsedTimer, QEvent, QPointF, QRectF, QSettings, QSize, QTimer, Qt, Signal
-from PySide6.QtGui import QColor, QConicalGradient, QFont, QKeyEvent, QMouseEvent, QPaintEvent, QPainter, QPen, QPolygonF
+from PySide6.QtGui import QColor, QConicalGradient, QKeyEvent, QMouseEvent, QPaintEvent, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..interaction.section import CollapsibleHeader
 from .. import theme
 from ..design import scale
 from ..design import content
@@ -584,58 +585,38 @@ class ColorWheel(QWidget):
             self.changed.emit(self.pid, [0.0, 0.0], True)
 
 
-class SectionHeader(QWidget):
+class SectionHeader(CollapsibleHeader):
     """A section's title row: chevron and name (click: expand or collapse) and the section's
     on/off switch at the right (``lumetri.setSection``)."""
 
-    toggled_open = Signal(str)
     switched = Signal(str)
 
     def __init__(self, title: str, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.title = title
+        super().__init__(title, 40, parent)
         self.setObjectName(f"lumetri.section.{title}")
-        self.setFixedHeight(scale.px(40))
-        self.expanded = False
         self.on = True
 
     def switch_rect(self) -> QRectF:
         return QRectF(self.width() - 31, self.height() / 2 - 7, 26, 14)
 
-    def paintEvent(self, _e: QPaintEvent) -> None:
+    def paintEvent(self, e: QPaintEvent) -> None:
+        super().paintEvent(e)
         t = theme.current()
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setPen(t.c("separator"))
-        p.drawLine(0, 0, self.width(), 0)
-        mid = self.height() / 2
-        p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(t.c("text_dim"))
-        if self.expanded:
-            chevron = [QPointF(2, mid - 3), QPointF(10, mid - 3), QPointF(6, mid + 3)]
-        else:
-            chevron = [QPointF(3, mid - 4), QPointF(9, mid), QPointF(3, mid + 4)]
-        p.drawPolygon(QPolygonF(chevron))
-        font = QFont(self.font())
-        font.setPixelSize(scale.font_px(13))
-        font.setWeight(QFont.Weight.DemiBold)
-        p.setFont(font)
-        p.setPen(t.c("text"))
-        p.drawText(QRectF(20, 0, self.width() - 60, self.height()), Qt.AlignmentFlag.AlignVCenter, tr(self.title))
         sw = self.switch_rect()
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(t.c("accent") if self.on else SWITCH_OFF)
         p.drawRoundedRect(sw, 7, 7)
         p.setBrush(QColor(content.ON_CONTENT))
         p.drawEllipse(QPointF(sw.right() - 7 if self.on else sw.left() + 7, sw.center().y()), 5, 5)
+        p.end()
 
     def mousePressEvent(self, e: QMouseEvent) -> None:
-        if e.button() != Qt.MouseButton.LeftButton:
-            return
-        if self.switch_rect().adjusted(-3, -3, 3, 3).contains(e.position()):
+        if e.button() == Qt.MouseButton.LeftButton and self.switch_rect().adjusted(-3, -3, 3, 3).contains(e.position()):
             self.switched.emit(self.title)
         else:
-            self.toggled_open.emit(self.title)
+            super().mousePressEvent(e)
 
 
 class LumetriColorPanel(QWidget):
@@ -746,7 +727,7 @@ class LumetriColorPanel(QWidget):
     # ----- building -----
     def _section(self, title: str) -> QVBoxLayout:
         head = SectionHeader(title, self.body)
-        head.toggled_open.connect(self._toggle_open)
+        head.twirled.connect(self._toggle_open)
         head.switched.connect(self._switch)
         box = QWidget(self.body)
         box.setObjectName(f"lumetri.body.{title}")
@@ -1088,8 +1069,8 @@ class LumetriColorPanel(QWidget):
 
     def _layout_sections(self) -> None:
         for title, head in self.headers.items():
-            head.expanded = title in self.open_sections
-            self.bodies[title].setVisible(head.expanded)
+            head.open = title in self.open_sections
+            self.bodies[title].setVisible(head.open)
             head.update()
 
     # ----- widgets -> engine -----

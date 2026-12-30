@@ -7700,3 +7700,5 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Enter: run · Ctrl+D: favourite	Enter: uruchom · Ctrl+D: ulubione
 	only from its menu	tylko z menu
 	{name} cannot simply be taken back. Press Enter again to run it.	Działania {name} nie da się po prostu cofnąć. Naciśnij ponownie Enter, aby je uruchomić.
+	Search parameters	Szukaj parametrów
+	Favorite parameters	Ulubione parametry

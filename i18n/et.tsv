@@ -7702,3 +7702,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Enter: run · Ctrl+D: favourite	Enter: käivita · Ctrl+D: lemmik
 	only from its menu	ainult menüüst
 	{name} cannot simply be taken back. Press Enter again to run it.	Toimingut {name} ei saa lihtsalt tagasi võtta. Käivitamiseks vajuta uuesti Enter.
+	Search parameters	Otsi parameetreid
+	Favorite parameters	Lemmikparameetrid

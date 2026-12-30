@@ -7700,3 +7700,5 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Enter: run · Ctrl+D: favourite	Enter: покрени · Ctrl+D: омиљено
 	only from its menu	само из менија
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} се не може једноставно поништити. Поново притисните Enter за покретање.
+	Search parameters	Претражи параметре
+	Favorite parameters	Омиљени параметри

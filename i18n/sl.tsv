@@ -7703,3 +7703,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Enter: run · Ctrl+D: favourite	Enter: zaženi · Ctrl+D: priljubljeno
 	only from its menu	samo iz menija
 	{name} cannot simply be taken back. Press Enter again to run it.	Dejanja {name} ni mogoče preprosto razveljaviti. Za zagon znova pritisnite Enter.
+	Search parameters	Išči parametre
+	Favorite parameters	Priljubljeni parametri

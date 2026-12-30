@@ -7683,3 +7683,5 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Enter: run · Ctrl+D: favourite	Enter: виконати · Ctrl+D: обране
 	only from its menu	лише зі свого меню
 	{name} cannot simply be taken back. Press Enter again to run it.	Дію «{name}» не можна просто скасувати. Натисніть Enter ще раз, щоб виконати.
+	Search parameters	Пошук параметрів
+	Favorite parameters	Обрані параметри

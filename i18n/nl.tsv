@@ -7700,3 +7700,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Enter: run · Ctrl+D: favourite	Enter: uitvoeren · Ctrl+D: favoriet
 	only from its menu	alleen via het menu
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} is niet zomaar terug te draaien. Druk nogmaals op Enter om het uit te voeren.
+	Search parameters	Parameters zoeken
+	Favorite parameters	Favoriete parameters

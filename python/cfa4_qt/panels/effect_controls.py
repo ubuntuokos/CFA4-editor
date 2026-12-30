@@ -58,6 +58,7 @@ from PySide6.QtWidgets import (
 
 from .. import recent_effects, theme
 from ..hot_number import HotSpin
+from ..interaction import params as param_search
 from ..interaction.color import get_color, next_color_gesture
 from ..interaction.view import WHEEL_NOTCH, TimeView, zoom_factor, zoom_range
 from ..i18n import N_, fmt, tr
@@ -594,6 +595,8 @@ class ParamRow(LinedRow):
         self.mask = mask
         self.info = info
         self.id = str(info.get("id"))
+        self.effect_id = effect_id
+        self.pinned = False  # shown in the favourite parameters section
         self.kind = str(info.get("type") or "")
         self.snapshot: dict[str, Any] = {}
         self.setObjectName(name)
@@ -625,7 +628,9 @@ class ParamRow(LinedRow):
         if not animatable:
             self.stopwatch.setText("")
         self.stopwatch.clicked.connect(self._toggle_animation)
-        label = QLabel(tr(str(info.get("label") or self.id)), self)
+        self.label_text = tr(str(info.get("label") or self.id))
+        label = QLabel(self.label_text, self)
+        self.label_widget = label
         label.setToolTip(label.text())
         label.setMinimumWidth(scale.px(40))
         label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
@@ -775,6 +780,23 @@ class ParamRow(LinedRow):
         b.setSizePolicy(policy)
         b.clicked.connect(slot)
         return b
+
+    def favourite_key(self) -> str | None:
+        """``effect:parameter`` for an effect's own parameter; mask parameters have none."""
+        return param_search.key(self.effect_id, self.id) if self.effect_id and self.mask is None else None
+
+    def contextMenuEvent(self, e: Any) -> None:
+        entry = self.favourite_key()
+        if entry is None:
+            super().contextMenuEvent(e)
+            return
+        menu = QMenu(self)
+        on = entry in self.panel.favourites
+        action = menu.addAction(tr("Remove from Favorites") if on else tr("Add to Favorites"))
+        action.setObjectName("effectControls.menu.favourite")
+        action.triggered.connect(lambda: self.panel.toggle_favourite(entry))
+        self.panel.last_menu = menu
+        menu.exec(e.globalPos())
 
     def mousePressEvent(self, e: QMouseEvent) -> None:
         # clicking one of an effect's properties selects the effect, as its header does
@@ -2157,6 +2179,7 @@ class EffectControlsPanel(QWidget):
     seek = Signal(object)  # ticks; object, not a 32-bit int
     eyedropper_armed = Signal(object)  # the colour parameter (effects.* target) or None
     fx_editor = Signal(dict)  # open the Clip Fx Editor of {"clip", "effect"}
+    favourites_changed = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -2176,6 +2199,9 @@ class EffectControlsPanel(QWidget):
         self.custom_rows: dict[tuple[int, int], CustomSetupRow] = {}
         self.paint_rows: dict[tuple[int, int], PaintControls] = {}
         self.stabilizer_rows: dict[tuple[int, int], StabilizerRow] = {}
+        self.other_rows: dict[tuple[int, int], list[QWidget]] = {}  # plane tracking, stabilizer
+        self.favourites: list[str] = []
+        self.favourites_heading: QLabel | None = None
         self.collapsed: set[tuple[int, int]] = set()
         self.open_graphs: set[tuple[int, int, str]] = set()
         # view settings of the lane and the graphs (not project data)
@@ -2264,6 +2290,12 @@ class EffectControlsPanel(QWidget):
         bh.addWidget(self.bulk_off)
         bh.addStretch(1)
         bh.addWidget(self.recent_button)
+        self.search = QLineEdit(self)
+        self.search.setObjectName("effectControls.search")
+        self.search.setPlaceholderText(tr("Search parameters"))
+        self.search.setAccessibleName(tr("Search parameters"))
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(lambda _t: self._apply_filter())
         # body: the list and the lane scroll together; the divider between them
         self.body = QWidget(self)
         content = QHBoxLayout(self.body)
@@ -2304,6 +2336,7 @@ class EffectControlsPanel(QWidget):
         layout.addWidget(self.title)
         layout.addWidget(self.header)
         layout.addWidget(self.bulk_bar)
+        layout.addWidget(self.search)
         layout.addWidget(self.scroll, 1)
         layout.addWidget(self.transition_view, 1)
         layout.addWidget(self.timecode)
@@ -2311,7 +2344,7 @@ class EffectControlsPanel(QWidget):
 
     def _set_visible(self, has_clip: bool) -> None:
         self.title.setVisible(not has_clip)
-        for w in (self.header, self.bulk_bar, self.scroll, self.timecode):
+        for w in (self.header, self.bulk_bar, self.search, self.scroll, self.timecode):
             w.setVisible(has_clip)
 
     # ----- layout -----
@@ -2402,8 +2435,27 @@ class EffectControlsPanel(QWidget):
         self._apply_dropped(effect, [as_int(c.get("clip"), -1) for c in self.clips])
 
     def attach_settings(self, settings: Any) -> None:
-        """The user preferences the recent-effects list lives in (``None``: no list is kept)."""
+        """The user preferences the recent-effects list and the favourite parameters live in
+        (``None``: neither is kept)."""
         self.settings = settings
+        self.favourites = param_search.load(settings)
+        self._reshow()
+
+    def toggle_favourite(self, entry: str) -> None:
+        self.favourites = param_search.toggle(self.favourites, entry, self.settings)
+        self._reshow()
+        self.favourites_changed.emit()
+
+    def reload_favourites(self) -> None:
+        """Take the favourites another panel changed."""
+        self.favourites = param_search.load(self.settings)
+        self._reshow()
+
+    def _reshow(self) -> None:
+        """Rebuild the list from what it shows now."""
+        if self.clip is not None:
+            self._shape = None
+            self._show(self.clip, self.clips[1] if len(self.clips) > 1 else None)
 
     def selected_effect(self) -> tuple[int, int] | None:
         """(clip, index) of the effect selected in the panel (what Clip ▸ Remove Effect removes)."""
@@ -2646,6 +2698,8 @@ class EffectControlsPanel(QWidget):
         self.custom_rows = {}
         self.paint_rows = {}
         self.stabilizer_rows = {}
+        self.other_rows = {}
+        self.favourites_heading = None
         self.masks, self.mask_tools = {}, {}
         self._shape = None
         for n, c in enumerate(clips):
@@ -2685,18 +2739,20 @@ class EffectControlsPanel(QWidget):
                     self._add(brush)
                 if str(e.get("effect") or "") in PLANE_TARGETS:
                     plane = PlaneTrackRow(self, self.column, cid, index, str(e.get("effect")), f"{prefix}.{index}")
+                    self.other_rows.setdefault((cid, index), []).append(plane)
                     self._add(plane)
                 if str(e.get("effect") or "") == "warp_stabilizer":
                     method = next((str(i.get("value")) for i in e.get("params") or [] if isinstance(i, dict) and i.get("id") == "method"), "")
                     self.stabilizer_rows[(cid, index)] = StabilizerRow(self, self.column, cid, index, f"{prefix}.{index}", method)
+                    self.other_rows.setdefault((cid, index), []).append(self.stabilizer_rows[(cid, index)])
                     self._add(self.stabilizer_rows[(cid, index)])
-                params: list[ParamRow] = []
+                params_: list[ParamRow] = []
                 for info in e.get("params") or []:
                     if isinstance(info, dict):
                         row = ParamRow(self, self.column, cid, index, info, f"{prefix}.{index}.{info.get('id')}",
                                        effect_id=str(e.get("effect") or ""))
                         rows[(index, str(info.get("id")))] = row
-                        params.append(row)
+                        params_.append(row)
                         self._add(row)
                         if row.graphable:
                             row.graph = GraphRow(self, self.column, row)
@@ -2728,33 +2784,77 @@ class EffectControlsPanel(QWidget):
                         inverted = MaskInvertedRow(self, self.column, mh, base)
                         self._add(inverted)
                         self.masks[(cid, index, k)] = (mh, mrows, inverted)
-                self.effect_rows[(cid, index)] = params
-                self._apply_collapsed(cid, index)
+                self.effect_rows[(cid, index)] = params_
+        self._pin_favourites()
+        self._apply_filter()
+
+    def _pin_favourites(self) -> None:
+        """Move the favourite parameters' rows (and their graphs) into a section at the top."""
+        rows = [r for key, group in self.effect_rows.items() for r in group if r.favourite_key() in self.favourites]
+        if not rows:
+            return
+        rows.sort(key=lambda r: self.favourites.index(str(r.favourite_key())))
+        heading = QLabel(tr("Favorite parameters"), self.column)
+        heading.setObjectName("effectControls.favourites.heading")
+        heading.setFixedHeight(HEAD_H)
+        heading.setContentsMargins(scale.px(8), 0, 0, 0)
+        font = heading.font()
+        font.setBold(True)
+        heading.setFont(font)
+        heading.setStyleSheet(f"color: {theme.current().text_dim};")
+        self.favourites_heading = heading
+        widgets: list[QWidget] = [heading]
+        for row in rows:
+            row.pinned = True
+            header = self.headers.get((row.clip, row.effect))
+            row.label_widget.setText(f"{header.label if header else row.effect_id}: {row.label_text}")
+            row.label_widget.setToolTip(row.label_widget.text())
+            widgets.append(row)
+            if row.graph is not None:
+                widgets.append(row.graph)
+        for i, w in enumerate(widgets):
+            self.body_layout.removeWidget(w)
+            self.body_layout.insertWidget(i, w)
+
+    def _apply_filter(self) -> None:
+        for clip, index in self.headers:
+            self._apply_collapsed(clip, index)
+        if self.favourites_heading is not None:
+            query = self.search.text()
+            self.favourites_heading.setVisible(any(
+                self._matching(query, r) for group in self.effect_rows.values() for r in group if r.pinned))
+
+    def _matching(self, query: str, row: ParamRow) -> bool:
+        header = self.headers.get((row.clip, row.effect))
+        return param_search.matches(query, header.label if header else "", row.label_text)
 
     def _add(self, w: QWidget) -> None:
         self.body_layout.insertWidget(self.body_layout.count() - 1, w)
 
     def _apply_collapsed(self, clip: int, index: int) -> None:
-        is_open = (clip, index) not in self.collapsed
+        """Which of an effect's rows show: its twirl, or the search while one is typed (which
+        opens every effect it finds something in). Favourite rows ignore the twirl."""
+        query = self.search.text().strip()
         header = self.headers.get((clip, index))
+        named = header is not None and param_search.matches(query, header.label)
+        is_open = bool(query) or (clip, index) not in self.collapsed
+        rows = self.effect_rows.get((clip, index), [])
         if header is not None:
             header.set_open(is_open)
-        for row in self.effect_rows.get((clip, index), []):
-            row.setVisible(is_open)
+            header.setVisible(not query or named or any(self._matching(query, r) for r in rows if not r.pinned))
+        for row in rows:
+            row.setVisible((row.pinned or is_open) and (not query or self._matching(query, row)))
             self._apply_graph(row)
-        tools = self.mask_tools.get((clip, index))
-        if tools is not None:
-            tools.setVisible(is_open)
-        custom = self.custom_rows.get((clip, index))
-        if custom is not None:
-            custom.setVisible(is_open)
-        brush = self.paint_rows.get((clip, index))
-        if brush is not None:
-            brush.setVisible(is_open)
+        for widgets in (self.mask_tools, self.custom_rows, self.paint_rows):
+            w = widgets.get((clip, index))
+            if w is not None:
+                w.setVisible(is_open and (not query or named))
+        for w in self.other_rows.get((clip, index), []):
+            w.setVisible(not query or named)
         for (c, i, k), (mh, mrows, inverted) in self.masks.items():
             if (c, i) == (clip, index):
-                mh.setVisible(is_open)
-                mask_open = is_open and (c, i, k) not in self.collapsed_masks
+                mh.setVisible(is_open and (not query or named))
+                mask_open = is_open and (not query or named) and (c, i, k) not in self.collapsed_masks
                 mh.set_open((c, i, k) not in self.collapsed_masks)
                 for row in [*mrows, inverted]:
                     row.setVisible(mask_open)

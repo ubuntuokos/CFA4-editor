@@ -148,6 +148,15 @@ choosing run nothing: Enter or a click does. A destructive command asks for a se
 `human_only` command is only listed (run it from its menu); a disabled one is dimmed. Ctrl+D
 keeps a row as a favourite; favourites and recently run entries are listed first.
 
+## Panel sections, parameter search and favourites
+
+The collapsible sections of Properties, Essential Graphics, Essential Sound and Lumetri Color share
+one header (`interaction/section.py`; a click, Space or Enter), and each panel keeps which are open.
+Effect Controls and Properties have a parameter search field (every word, without regard to case or
+accents; it opens what it finds). Right-click a parameter to add it to the favourites: they are
+listed at the top of both panels, kept as effect and parameter ids (`params/favourites`), so a
+language change keeps them; a damaged saved value is ignored.
+
 ## Architecture
 
 ```text

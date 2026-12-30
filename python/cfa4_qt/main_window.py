@@ -481,6 +481,8 @@ class MainWindow(QMainWindow):
         self.effect_controls = EffectControlsPanel(self)
         self.effect_controls.attach(engine)
         self.effect_controls.attach_settings(self.settings)
+        self.inspector.favourites_changed.connect(self.effect_controls.reload_favourites)
+        self.effect_controls.favourites_changed.connect(self.inspector.reload_favourites)
         self.history = HistoryPanel(self)
         self.markers = MarkersPanel(self)
         self.review_notes = ReviewNotesPanel(engine, self)

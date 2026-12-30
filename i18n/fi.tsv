@@ -7702,3 +7702,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Enter: run · Ctrl+D: favourite	Enter: suorita · Ctrl+D: suosikki
 	only from its menu	vain valikosta
 	{name} cannot simply be taken back. Press Enter again to run it.	Toimintoa {name} ei voi noin vain perua. Suorita painamalla Enter uudelleen.
+	Search parameters	Hae parametreja
+	Favorite parameters	Suosikkiparametrit

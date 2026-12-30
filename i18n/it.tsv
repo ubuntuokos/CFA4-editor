@@ -7700,3 +7700,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Enter: run · Ctrl+D: favourite	Invio: esegui · Ctrl+D: preferito
 	only from its menu	solo dal suo menu
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} non si può semplicemente annullare. Premi di nuovo Invio per eseguirlo.
+	Search parameters	Cerca parametri
+	Favorite parameters	Parametri preferiti

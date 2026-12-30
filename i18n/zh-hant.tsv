@@ -7699,3 +7699,5 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Enter: run · Ctrl+D: favourite	Enter：執行 · Ctrl+D：我的最愛
 	only from its menu	僅能從其選單執行
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} 無法直接復原。再按一次 Enter 執行。
+	Search parameters	搜尋參數
+	Favorite parameters	最愛的參數
