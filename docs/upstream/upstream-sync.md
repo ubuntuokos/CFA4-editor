@@ -389,7 +389,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #4754 | test: locate CLI executable in relocated nextest archives | C | kihagy: a felső projekt CI-jéhez tartozó tesztigazítás | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.21.0 | #4773 | refactor(codecs): route MJPEG through craft-jpeg | C | kihagy: átállás a felső projekt közös külső könyvtárára (D7: onnan csak A és B javítás jön) | tisztán | – | – | lezárva |
 | 0.21.0 | #4779 | Move [upstream] H.264 encoding to [upstream]-libs | C | kihagy: átállás a felső projekt közös külső könyvtárára (D7: onnan csak A és B javítás jön) | kézi port | – | – | lezárva |
-| 0.21.0 | #4799 | interchange: retry FCPXML media truncated by layout depth | C | átvesz: függ a #4795 mélység miatti újraimportjától, amely még nincs a CFA4-ben | kézi port | – | – | tervezett |
+| 0.21.0 | #4799 | interchange: retry FCPXML media truncated by layout depth | C | átvesz | kézi port | U1-C23 | – | ágon, PR a #1931 után |
 | 0.21.0 | #4815 | cfb: use shared craft-cfb without changing AAF mapping | C | kihagy: átállás a felső projekt közös külső könyvtárára (D7: onnan csak A és B javítás jön) | kézi port | – | – | lezárva |
 | 0.21.0 | #4841 | markers: validate markers.add durationFrames | C | átvesz | kézi port | U1-C4 | – | ágon, PR a #1931 után |
 | 0.21.0 | #4846 | codecs, export: DNxHD / DNxHR from craft-video; remove crates/dnx ([upstream]-libs #778) | C | kihagy: átállás a felső projekt közös külső könyvtárára (D7: onnan csak A és B javítás jön) | kézi port | – | – | lezárva |
