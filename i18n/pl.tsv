@@ -7469,3 +7469,18 @@ export.summary	Low	niska
 	There are no character voice profiles	Brak profili głosu postaci
 	Audio and picture offset needs a person to review it	Przesunięcie dźwięku względem obrazu musi ocenić człowiek
 	Explanation	Objaśnienie
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Migawka sceny 3D
+	Evaluate 3D Scene	Oceń scenę 3D
+	Set Virtual Camera	Ustaw kamerę wirtualną
+	Remove Virtual Camera	Usuń kamerę wirtualną
+	Set 3D Light	Ustaw światło 3D
+	Remove 3D Light	Usuń światło 3D
+	Set 3D Scene Node	Ustaw węzeł sceny 3D
+	Remove 3D Scene Node	Usuń węzeł sceny 3D
+	Add 3D Animation Track	Dodaj ścieżkę animacji 3D
+	Set 3D Keyframe	Ustaw klatkę kluczową 3D
+	Remove 3D Keyframe	Usuń klatkę kluczową 3D
+	Set 3D Viewport State	Ustaw stan widoku 3D
+	Set 3D Selection	Ustaw zaznaczenie 3D

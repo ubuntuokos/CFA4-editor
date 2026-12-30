@@ -7474,3 +7474,18 @@
 	There are no character voice profiles	Aucun profil de voix de personnage
 	Audio and picture offset needs a person to review it	Le décalage entre son et image doit être vérifié par une personne
 	Explanation	Explication
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Instantané de scène 3D
+	Evaluate 3D Scene	Évaluer la scène 3D
+	Set Virtual Camera	Définir la caméra virtuelle
+	Remove Virtual Camera	Supprimer la caméra virtuelle
+	Set 3D Light	Définir la lumière 3D
+	Remove 3D Light	Supprimer la lumière 3D
+	Set 3D Scene Node	Définir le nœud de scène 3D
+	Remove 3D Scene Node	Supprimer le nœud de scène 3D
+	Add 3D Animation Track	Ajouter une piste d'animation 3D
+	Set 3D Keyframe	Définir l'image clé 3D
+	Remove 3D Keyframe	Supprimer l'image clé 3D
+	Set 3D Viewport State	Définir l'état de la vue 3D
+	Set 3D Selection	Définir la sélection 3D

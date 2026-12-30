@@ -7452,3 +7452,18 @@
 	There are no character voice profiles	Голосовых профилей персонажей нет
 	Audio and picture offset needs a person to review it	Сдвиг звука и изображения должен проверить человек
 	Explanation	Пояснение
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Снимок 3D-сцены
+	Evaluate 3D Scene	Вычислить 3D-сцену
+	Set Virtual Camera	Задать виртуальную камеру
+	Remove Virtual Camera	Удалить виртуальную камеру
+	Set 3D Light	Задать 3D-свет
+	Remove 3D Light	Удалить 3D-свет
+	Set 3D Scene Node	Задать узел 3D-сцены
+	Remove 3D Scene Node	Удалить узел 3D-сцены
+	Add 3D Animation Track	Добавить дорожку 3D-анимации
+	Set 3D Keyframe	Задать 3D-ключевой кадр
+	Remove 3D Keyframe	Удалить 3D-ключевой кадр
+	Set 3D Viewport State	Задать состояние 3D-вида
+	Set 3D Selection	Задать 3D-выделение

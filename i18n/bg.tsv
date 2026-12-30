@@ -7472,3 +7472,18 @@ export.summary	Low	ниско
 	There are no character voice profiles	Няма гласови профили на герои
 	Audio and picture offset needs a person to review it	Отместването между звук и картина трябва да се прегледа от човек
 	Explanation	Обяснение
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Моментна снимка на 3D сцена
+	Evaluate 3D Scene	Оценяване на 3D сцена
+	Set Virtual Camera	Задаване на виртуална камера
+	Remove Virtual Camera	Премахване на виртуална камера
+	Set 3D Light	Задаване на 3D светлина
+	Remove 3D Light	Премахване на 3D светлина
+	Set 3D Scene Node	Задаване на възел на 3D сцена
+	Remove 3D Scene Node	Премахване на възел на 3D сцена
+	Add 3D Animation Track	Добавяне на 3D анимационна пътека
+	Set 3D Keyframe	Задаване на 3D ключов кадър
+	Remove 3D Keyframe	Премахване на 3D ключов кадър
+	Set 3D Viewport State	Задаване на състоянието на 3D изгледа
+	Set 3D Selection	Задаване на 3D селекция

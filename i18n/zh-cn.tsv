@@ -7466,3 +7466,18 @@
 	There are no character voice profiles	没有角色声音配置
 	Audio and picture offset needs a person to review it	音画偏移需要人工审核
 	Explanation	说明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 场景快照
+	Evaluate 3D Scene	评估 3D 场景
+	Set Virtual Camera	设置虚拟摄像机
+	Remove Virtual Camera	移除虚拟摄像机
+	Set 3D Light	设置 3D 灯光
+	Remove 3D Light	移除 3D 灯光
+	Set 3D Scene Node	设置 3D 场景节点
+	Remove 3D Scene Node	移除 3D 场景节点
+	Add 3D Animation Track	添加 3D 动画轨道
+	Set 3D Keyframe	设置 3D 关键帧
+	Remove 3D Keyframe	移除 3D 关键帧
+	Set 3D Viewport State	设置 3D 视口状态
+	Set 3D Selection	设置 3D 选择

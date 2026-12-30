@@ -7469,3 +7469,18 @@ export.summary	Low	laag
 	There are no character voice profiles	Er zijn geen stemprofielen voor personages
 	Audio and picture offset needs a person to review it	De verschuiving tussen geluid en beeld moet door een mens worden beoordeeld
 	Explanation	Toelichting
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-scènemomentopname
+	Evaluate 3D Scene	3D-scène evalueren
+	Set Virtual Camera	Virtuele camera instellen
+	Remove Virtual Camera	Virtuele camera verwijderen
+	Set 3D Light	3D-licht instellen
+	Remove 3D Light	3D-licht verwijderen
+	Set 3D Scene Node	3D-scenenode instellen
+	Remove 3D Scene Node	3D-scenenode verwijderen
+	Add 3D Animation Track	3D-animatiespoor toevoegen
+	Set 3D Keyframe	3D-keyframe instellen
+	Remove 3D Keyframe	3D-keyframe verwijderen
+	Set 3D Viewport State	Status van 3D-viewport instellen
+	Set 3D Selection	3D-selectie instellen

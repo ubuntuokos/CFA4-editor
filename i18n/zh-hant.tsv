@@ -7468,3 +7468,18 @@ export.summary	Low	低
 	There are no character voice profiles	沒有角色聲音設定檔
 	Audio and picture offset needs a person to review it	聲畫偏移需要由人檢視
 	Explanation	說明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 場景快照
+	Evaluate 3D Scene	評估 3D 場景
+	Set Virtual Camera	設定虛擬攝影機
+	Remove Virtual Camera	移除虛擬攝影機
+	Set 3D Light	設定 3D 燈光
+	Remove 3D Light	移除 3D 燈光
+	Set 3D Scene Node	設定 3D 場景節點
+	Remove 3D Scene Node	移除 3D 場景節點
+	Add 3D Animation Track	新增 3D 動畫軌道
+	Set 3D Keyframe	設定 3D 關鍵影格
+	Remove 3D Keyframe	移除 3D 關鍵影格
+	Set 3D Viewport State	設定 3D 視埠狀態
+	Set 3D Selection	設定 3D 選取

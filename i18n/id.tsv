@@ -7477,3 +7477,18 @@
 	There are no character voice profiles	Tidak ada profil suara karakter
 	Audio and picture offset needs a person to review it	Selisih audio dan gambar perlu ditinjau oleh orang
 	Explanation	Penjelasan
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Cuplikan adegan 3D
+	Evaluate 3D Scene	Evaluasi adegan 3D
+	Set Virtual Camera	Atur kamera virtual
+	Remove Virtual Camera	Hapus kamera virtual
+	Set 3D Light	Atur lampu 3D
+	Remove 3D Light	Hapus lampu 3D
+	Set 3D Scene Node	Atur node adegan 3D
+	Remove 3D Scene Node	Hapus node adegan 3D
+	Add 3D Animation Track	Tambah trek animasi 3D
+	Set 3D Keyframe	Atur bingkai kunci 3D
+	Remove 3D Keyframe	Hapus bingkai kunci 3D
+	Set 3D Viewport State	Atur status viewport 3D
+	Set 3D Selection	Atur seleksi 3D

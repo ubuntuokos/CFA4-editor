@@ -7471,3 +7471,18 @@ export.summary	Low	madal
 	There are no character voice profiles	Tegelaste hääleprofiile pole
 	Audio and picture offset needs a person to review it	Heli ja pildi nihet peab kontrollima inimene
 	Explanation	Selgitus
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-stseeni hetktõmmis
+	Evaluate 3D Scene	Hinda 3D-stseeni
+	Set Virtual Camera	Määra virtuaalkaamera
+	Remove Virtual Camera	Eemalda virtuaalkaamera
+	Set 3D Light	Määra 3D-valgus
+	Remove 3D Light	Eemalda 3D-valgus
+	Set 3D Scene Node	Määra 3D-stseeni sõlm
+	Remove 3D Scene Node	Eemalda 3D-stseeni sõlm
+	Add 3D Animation Track	Lisa 3D-animatsioonirada
+	Set 3D Keyframe	Määra 3D-võtmekaader
+	Remove 3D Keyframe	Eemalda 3D-võtmekaader
+	Set 3D Viewport State	Määra 3D-vaate olek
+	Set 3D Selection	Määra 3D-valik

@@ -6481,9 +6481,9 @@ export.summary	Low	తక్కువ
 	A change applies after CFA4 restarts.	CFA4 పునఃప్రారంభమైన తర్వాత మార్పు అమలవుతుంది.
 	The saved choices cannot be used: {warning}	సేవ్ చేసిన ఎంపికలను ఉపయోగించలేము: {warning}
 	The choice was not saved: {error}	ఎంపిక సేవ్ కాలేదు: {error}
-	Add 3D Light	Add 3D Light
-	Add 3D Scene Node	Add 3D Scene Node
-	Add Virtual Camera	Add Virtual Camera
+	Add 3D Light	3D లైట్‌ను జోడించు
+	Add 3D Scene Node	3D సన్నివేశ నోడ్‌ను జోడించు
+	Add Virtual Camera	వర్చువల్ కెమెరాను జోడించు
 	Scene3d	Scene3d
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 క్రెడిట్స్
@@ -7414,3 +7414,18 @@ export.summary	Low	తక్కువ
 	There are no character voice profiles	పాత్రల స్వర ప్రొఫైళ్లు లేవు
 	Audio and picture offset needs a person to review it	ధ్వని, చిత్రం మధ్య తేడాను ఒక వ్యక్తి సమీక్షించాలి
 	Explanation	వివరణ
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D సన్నివేశ స్నాప్‌షాట్
+	Evaluate 3D Scene	3D సన్నివేశాన్ని మూల్యాంకనం చేయి
+	Set Virtual Camera	వర్చువల్ కెమెరాను సెట్ చేయి
+	Remove Virtual Camera	వర్చువల్ కెమెరాను తీసివేయి
+	Set 3D Light	3D లైట్‌ను సెట్ చేయి
+	Remove 3D Light	3D లైట్‌ను తీసివేయి
+	Set 3D Scene Node	3D సన్నివేశ నోడ్‌ను సెట్ చేయి
+	Remove 3D Scene Node	3D సన్నివేశ నోడ్‌ను తీసివేయి
+	Add 3D Animation Track	3D యానిమేషన్ ట్రాక్‌ను జోడించు
+	Set 3D Keyframe	3D కీఫ్రేమ్‌ను సెట్ చేయి
+	Remove 3D Keyframe	3D కీఫ్రేమ్‌ను తీసివేయి
+	Set 3D Viewport State	3D వ్యూపోర్ట్ స్థితిని సెట్ చేయి
+	Set 3D Selection	3D ఎంపికను సెట్ చేయి

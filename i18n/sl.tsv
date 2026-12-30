@@ -7472,3 +7472,18 @@ export.summary	Low	nizka
 	There are no character voice profiles	Ni glasovnih profilov likov
 	Audio and picture offset needs a person to review it	Zamik med zvokom in sliko mora presoditi človek
 	Explanation	Razlaga
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Posnetek 3D-prizora
+	Evaluate 3D Scene	Ovrednoti 3D-prizor
+	Set Virtual Camera	Nastavi virtualno kamero
+	Remove Virtual Camera	Odstrani virtualno kamero
+	Set 3D Light	Nastavi 3D luč
+	Remove 3D Light	Odstrani 3D luč
+	Set 3D Scene Node	Nastavi vozlišče 3D prizora
+	Remove 3D Scene Node	Odstrani vozlišče 3D prizora
+	Add 3D Animation Track	Dodaj 3D animacijsko sled
+	Set 3D Keyframe	Nastavi 3D ključni kader
+	Remove 3D Keyframe	Odstrani 3D ključni kader
+	Set 3D Viewport State	Nastavi stanje 3D pogleda
+	Set 3D Selection	Nastavi 3D izbor

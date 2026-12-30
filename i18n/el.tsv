@@ -7471,3 +7471,18 @@ export.summary	Low	χαμηλή
 	There are no character voice profiles	Δεν υπάρχουν φωνητικά προφίλ χαρακτήρων
 	Audio and picture offset needs a person to review it	Την απόκλιση ήχου και εικόνας πρέπει να την ελέγξει άνθρωπος
 	Explanation	Εξήγηση
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Στιγμιότυπο σκηνής 3D
+	Evaluate 3D Scene	Αξιολόγηση σκηνής 3D
+	Set Virtual Camera	Ορισμός εικονικής κάμερας
+	Remove Virtual Camera	Αφαίρεση εικονικής κάμερας
+	Set 3D Light	Ορισμός φωτός 3D
+	Remove 3D Light	Αφαίρεση φωτός 3D
+	Set 3D Scene Node	Ορισμός κόμβου σκηνής 3D
+	Remove 3D Scene Node	Αφαίρεση κόμβου σκηνής 3D
+	Add 3D Animation Track	Προσθήκη κομματιού κίνησης 3D
+	Set 3D Keyframe	Ορισμός καρέ-κλειδιού 3D
+	Remove 3D Keyframe	Αφαίρεση καρέ-κλειδιού 3D
+	Set 3D Viewport State	Ορισμός κατάστασης προβολής 3D
+	Set 3D Selection	Ορισμός επιλογής 3D
