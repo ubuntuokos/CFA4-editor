@@ -7695,3 +7695,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Hide this curve	Slėpti šią kreivę
 	Show the other open curves here	Čia rodyti kitas atvertas kreives
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Kiekvienas neužšifruoto vaizdo failo kadras visiškai dekoduojamas į vaizdo deskriptoriaus dydį ir tris 12 bitų komponentus (atkūrimo patikra, ISDCF-12)
+	Emitter Shape	Emiterio forma
+	Emitter Width	Emiterio plotis
+	Emitter Height	Emiterio aukštis
+	Point	Taškas
+	Turbulence	Turbulencija
+	Turbulence Speed	Turbulencijos greitis
+	Swirl	Sūkurys

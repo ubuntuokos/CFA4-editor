@@ -7692,3 +7692,10 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Hide this curve	Ukryj tę krzywą
 	Show the other open curves here	Pokaż tutaj pozostałe otwarte krzywe
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Każda klatka każdego niezaszyfrowanego pliku obrazu dekoduje się w całości, do rozmiaru deskryptora obrazu i z trzema 12-bitowymi składowymi (kontrola odtwarzania, ISDCF-12)
+	Emitter Shape	Kształt emitera
+	Emitter Width	Szerokość emitera
+	Emitter Height	Wysokość emitera
+	Point	Punkt
+	Turbulence	Turbulencja
+	Turbulence Speed	Szybkość turbulencji
+	Swirl	Wir

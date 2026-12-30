@@ -7694,3 +7694,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Hide this curve	Peida see kõver
 	Show the other open curves here	Näita siin teisi avatud kõveraid
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Iga krüpteerimata pildifaili iga kaader dekodeeritakse täielikult, pildidekriptori suuruses ja kolme 12-bitise komponendiga (taasesituse kontroll, ISDCF-12)
+	Emitter Shape	Emitteri kuju
+	Emitter Width	Emitteri laius
+	Emitter Height	Emitteri kõrgus
+	Point	Punkt
+	Turbulence	Turbulents
+	Turbulence Speed	Turbulentsi kiirus
+	Swirl	Keeris

@@ -7686,3 +7686,10 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Hide this curve	이 곡선 숨기기
 	Show the other open curves here	열린 다른 곡선을 여기에 표시
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	암호화되지 않은 각 픽처 파일의 모든 프레임이 픽처 디스크립터의 크기와 12비트 3성분으로 완전히 디코딩됩니다(재생 점검, ISDCF-12)
+	Emitter Shape	방출기 모양
+	Emitter Width	방출기 너비
+	Emitter Height	방출기 높이
+	Point	점
+	Turbulence	난류
+	Turbulence Speed	난류 속도
+	Swirl	소용돌이
