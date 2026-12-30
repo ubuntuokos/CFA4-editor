@@ -7740,3 +7740,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Move up	Feljebb
 	Move down	Lejjebb
 	Show in text	Megjelenítés a szövegben
+# Story & Screenplay studio of CFA4 AI modules: history (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	History…	Előzmények…
+	Earlier states	Korábbi állapotok
+	current	jelenlegi
