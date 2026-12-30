@@ -173,7 +173,8 @@ proxies (`media.createProxies`, `media.attachProxies`, `media.findCameraProxies`
 **Project archive** (KDN-45): `file.projectManager … "archive": "zip"|"tar"` also packs the finished folder into one archive, `<destination>.zip|.tar` next to it or at `archivePath` (which may not lie inside the destination; an existing archive needs `overwrite`). Zip entries are stored, not deflated (project media is already compressed), UTF-8 named, and use ZIP64 wherever a size, offset or the entry count needs it; tar is POSIX ustar (GNU base-256 sizes past 8 GiB). Symbolic links are skipped, never followed. The archive is written as `<name>.part` and renamed when complete, so a cancel or error leaves no half archive. A dry run reports the archive path and writes nothing.
 
 **Moving clips**: `timeline.move {moves: [{clip, track, time}], insert?, linked?}` → `{moved: [clip ids]}`.
-With Linked Selection on (the default; `linked` overrides the toggle for one call) the linked
+`time` is ticks or a time object at the sequence rate (`{"seconds": 2}`, `{"frame": 48}`, `{"timecode": "00:00:02:00"}`),
+and an entry without a `clip`, `track` or `time` is refused by its index. With Linked Selection on (the default; `linked` overrides the toggle for one call) the linked
 partners of a listed clip that are not listed themselves move by the same time offset and stay on
 their own tracks, so picture and sound stay in sync. Like a listed clip, a partner overwrites
 what is at its destination (or inserts, with `insert`). A partner on a locked track stays where it
