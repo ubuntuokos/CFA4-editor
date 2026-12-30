@@ -20,17 +20,12 @@ same commit; a test compares the two.
 | Format | Rule installed? | What to do |
 |---|---|---|
 | `.deb` | yes, `/usr/lib/udev/rules.d/` (0644); `postinst` reloads udev | plug the device in again |
-| AppImage, tarball | no (no root at install) | copy the rule from the Controllers page or from the archive to `/etc/udev/rules.d/`, reload udev, plug the device in again |
-| Flatpak | no | install the rule on the host; the manifest does not ask for `--device=all` (the only way to reach `hidraw`) |
-
-A Flatpak user who accepts the wider permission can run
-`flatpak override --user --device=all io.github.ubuntuokos.cfa4`. It gives the app access to all
-devices, so it is not the default.
+| tarball | no (no root at install) | copy the rule from the Controllers page or from the archive to `/etc/udev/rules.d/`, reload udev, plug the device in again |
 
 Without access the adapter reports `permission_denied`; the message tells the user to plug the device in
 again and, for a package that is not the `.deb`, to open the Controllers page.
 
-## Installing the rule from CFA4 (AppImage, tarball)
+## Installing the rule from CFA4 (tarball)
 
 `cfa4-system-helper` has one more component, `deck-udev-rule` (AC-12, AC-09). It is not on the Settings
 root page; the Controllers page uses it. The same path as for the other components applies: check, plan
@@ -53,6 +48,6 @@ action of its error code in the user's language (`HINTS` in `python/cfa4_qt/pane
 equals `ErrorCode::hint`; `test_qt_surface_i18n.py` keeps them equal and translated). Under the list,
 **Device access** is the `deck-udev-rule` component: Check, Plan… (shows the exact file), Apply… (only the
 plan on screen, then the `pkexec` password), Undo… (`disable`). Without the installer (no `pkexec`, helper or
-polkit action: a Flatpak, a developer build) the page says so and names the file to copy by hand. The engine
+polkit action: a developer build) the page says so and names the file to copy by hand. The engine
 reaches this component with `system.components {component: "deck-udev-rule"}`, `system.plan`, `system.apply`
 and `system.disable`; the Settings root page does not list it.

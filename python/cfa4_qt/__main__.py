@@ -184,6 +184,10 @@ def main(argv: list[str] | None = None) -> int:
         engine_args.append("--autosave")
     engine = EngineClient(engine_path, engine_args)
     window = MainWindow(engine, settings)
+    if not args.smoke:
+        from .db_offer_dialog import install_offer
+
+        install_offer(window, engine, settings)  # CFA4-DATA-PG-001 §2.8: first-start PostgreSQL offer
     try:
         engine.start()
     except EngineError as exc:

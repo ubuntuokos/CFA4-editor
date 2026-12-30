@@ -5,11 +5,11 @@ provider, the purpose, the exact address and host, what leaves the machine, the 
 licence note, the terms source and date, and the target. Two buttons only: "I allow this one
 request" and "Cancel"; **Cancel is the default** and there is no "always allow".
 
-The decision is a ``human_only`` command (ADR 0017, R5.12): only the GUI's own user-gesture path may
+The decision is a ``human_only`` command (ADR 0026, R5.12): only the GUI's own user-gesture path may
 run ``external.approval.decide``. That path (the ``human_execute`` callable of the window) is the
 PLANNOTATOR project's work and is not on main yet; until the window has it, the approve button is
 disabled and says so, and Cancel only closes the window (the request stays waiting, nothing is
-sent). ADR 0017 §3: no widget here has an automation id, so ``ui.elements`` does not list them and
+sent). ADR 0026 §3: no widget here has an automation id, so ``ui.elements`` does not list them and
 ``ui.click`` cannot reach them.
 """
 
@@ -227,13 +227,14 @@ def open_plan_approval(win: Any, plan: list[Any], base_revision: int) -> PlanApp
     return shown[0] if shown else None
 
 
-def open_pending_approval(win: Any) -> ExternalApprovalDialog | None:
-    """Reads ``external.approval.list`` and shows the first waiting request (one window at a time)."""
+def open_pending_approval(win: Any, request_id: str | None = None) -> ExternalApprovalDialog | None:
+    """Reads ``external.approval.list`` and shows ``request_id``, or the first waiting request (one
+    window at a time)."""
     shown: list[ExternalApprovalDialog] = []
 
     def done(result: Any, _blob: bytes | None) -> None:
         pending = result.get("pending") if isinstance(result, dict) else None
-        first = next((p for p in pending if isinstance(p, dict)), None) if isinstance(pending, list) else None
+        first = next((p for p in pending if isinstance(p, dict) and request_id in (None, p.get("request_id"))), None) if isinstance(pending, list) else None
         if first is not None:
             dlg = ExternalApprovalDialog(win, first, win)
             win.external_approval = dlg

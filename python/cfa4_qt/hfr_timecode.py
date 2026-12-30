@@ -21,12 +21,12 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from .i18n import tr
+from .interaction.spin import CalcSpinBox
 
 # the engine's mode names (ST 12-3 §6.1, Table 1); technical codes, not translated
 MODES = ("72", "96", "100", "120", "120drop", "120x24")
@@ -49,7 +49,7 @@ class HfrTimecodeDialog(QDialog):
             self.mode.addItem(name, name)
         self.mode.setCurrentIndex(MODES.index("120"))
         form.addRow(tr("Mode:"), self.mode)
-        self.frames = QSpinBox()
+        self.frames = CalcSpinBox()
         self.frames.setObjectName("hfrTimecode.frames")
         self.frames.setRange(0, MAX_FRAMES)
         self.frames.valueChanged.connect(lambda _v: self._edited("frames"))

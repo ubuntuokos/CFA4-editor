@@ -1,7 +1,7 @@
 //! AC-14 meter (CFA4-RENDER-INTEGRATION-PLAN-001, F0V): the picture the program monitor shows and
 //! the picture an export writes for the same frame must differ by no more than ΔE₀₀ ≤ 1.0 (the
 //! "just noticeable" limit). Measured here on the CPU path with default export settings; the GPU
-//! path is PENDING (no adapter in CI, see `docs/audit/render-f0v/F0V-ac-meter-map.md`), and an
+//! path is PENDING (no adapter in CI, see `CFA4-Plans docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001/render-f0v/F0V-ac-meter-map.md`), and an
 //! unmeasured path is never reported as PASS.
 //!
 //! The preview is `render_sequence` with `captions: true` and the monitor's `over_black_rgba8`

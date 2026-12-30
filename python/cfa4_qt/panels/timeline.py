@@ -59,8 +59,8 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..design import content
-from ..calc import evaluate
 from ..i18n import N_, fmt, tr
+from ..interaction.units import evaluate_in_unit
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks, parse_timecode
 from . import timeline_menus
 from .effects import EFFECT_MIME, dropped_effect
@@ -467,7 +467,7 @@ def duration_frames(text: str, current: int, frame: int, drop: bool) -> int | No
     tc = parse_timecode(t, frame, drop)
     if tc is not None:
         return tc
-    v = evaluate(t, float(current))
+    v = evaluate_in_unit(t, float(current), "frame", frame=frame, drop=drop)  # 2s, 500ms
     return None if v is None else round(v)
 
 
@@ -1578,25 +1578,26 @@ class TimelineCanvas(QWidget):
         sync lock and output (video) or mute and solo (audio)."""
         t = (self.sequence or {}).get("targeting") or {}
         dest = t.get("videoDest") if row.kind == "video" else t.get("audioDest")
-        y = row.top + (row.height - CELL) // 2
-        x0 = COLOR_STRIP_W
+        cell = z(CELL)  # DS6h: the switches follow the interface size, as the header's width does
+        y = row.top + (row.height - cell) // 2
+        x0 = z(COLOR_STRIP_W)
         cells = [
-            HeaderCell("color", QRect(0, row.top, COLOR_STRIP_W, row.height), "", track_label_color(row.track) is not None, tr("Track Color")),
-            HeaderCell("patch", QRect(x0, y, CELL + 4, CELL), row.short if dest == row.track_id else "", dest == row.track_id, tr("Source patch")),
-            HeaderCell("target", QRect(x0 + 26, y, CELL + 4, CELL), row.short, row.track_id in (t.get("targeted") or []), tr("Toggle track targeting")),
+            HeaderCell("color", QRect(0, row.top, x0, row.height), "", track_label_color(row.track) is not None, tr("Track Color")),
+            HeaderCell("patch", QRect(x0, y, cell + z(4), cell), row.short if dest == row.track_id else "", dest == row.track_id, tr("Source patch")),
+            HeaderCell("target", QRect(x0 + z(26), y, cell + z(4), cell), row.short, row.track_id in (t.get("targeted") or []), tr("Toggle track targeting")),
         ]
-        x = x0 + 54
+        x = x0 + z(54)
         for key, text, tip in HEADER_SWITCHES[row.kind]:
             value = row.track.get(key)
             on = bool(value) if key != "enabled" else value is not False
-            cells.append(HeaderCell(key, QRect(x, y, CELL, CELL), text, on, tr(tip)))
-            x += CELL + 2
+            cells.append(HeaderCell(key, QRect(x, y, cell, cell), text, on, tr(tip)))
+            x += cell + z(2)
         if row.kind == "audio":
             here = self.voiceover_track is not None and self.voiceover_track == row.short
             tip = tr("Stop Voice-over Recording") if here else tr("Voice-over record (right-click: Voice-Over Record Settings…)")
-            cells.append(HeaderCell("voiceover", QRect(x, y, CELL, CELL), "", here, tip))
-            x += CELL + 2
-            cells.append(HeaderCell("keyframes", QRect(x, y, CELL, CELL), "", row.track_id in self.track_lanes, tr("Show Keyframes")))
+            cells.append(HeaderCell("voiceover", QRect(x, y, cell, cell), "", here, tip))
+            x += cell + z(2)
+            cells.append(HeaderCell("keyframes", QRect(x, y, cell, cell), "", row.track_id in self.track_lanes, tr("Show Keyframes")))
         return cells
 
     def mix_rect(self) -> QRect:
@@ -1645,9 +1646,9 @@ class TimelineCanvas(QWidget):
         r = self.caption_row(i)
         cy = r.top() + z(CAPTION_ROW_H) // 2
         return {
-            "badge": QRect(13, r.top() + 3, 24, z(CAPTION_ROW_H) - 6),
-            "locked": QRect(40, cy - 9, 18, 18),
-            "enabled": QRect(64, cy - 9, 18, 18),
+            "badge": QRect(z(13), r.top() + 3, z(24), z(CAPTION_ROW_H) - 6),
+            "locked": QRect(z(40), cy - z(9), z(18), z(18)),
+            "enabled": QRect(z(64), cy - z(9), z(18), z(18)),
         }
 
     def caption_span(self, c: dict[str, Any]) -> tuple[int, int]:

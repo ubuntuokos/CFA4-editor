@@ -342,7 +342,8 @@ class TransitionControls(QWidget):
         layout.addWidget(self.lane, 1)
         self.duration = DurationSpin(self)
         self.duration.setObjectName("effectControls.transition.duration")
-        self.duration.edited.connect(lambda v, begin: self.send({"frames": round(v), "merge": True, "begin": begin}))
+        self.duration.edited.connect(lambda v, begin: self.send({"frames": round(v), "merge": self.duration.merge, "begin": begin}))
+        self.duration.cancelled.connect(self.cancel_gesture)
         self.alignment = QComboBox(self)
         self.alignment.setObjectName("effectControls.transition.alignment")
         for key, label in ALIGNMENTS:
@@ -369,10 +370,15 @@ class TransitionControls(QWidget):
         if self.data is not None:
             self.panel.command.emit(command, {**params, "transition": self.data.get("transition")})
 
-    def _mask_edit(self, k: int, key: str, value: float, begin: bool) -> None:
+    def _mask_edit(self, k: int, key: str, value: float, begin: bool, spin: HotSpin) -> None:
         if begin:
             self._mask_gesture += 1
-        self.mask_cmd("masks.set", {"mask": k, key: value, "merge": f"transition-{key}-{k}-{self._mask_gesture}"})
+        merge = spin.merge if isinstance(spin.merge, str) else f"transition-{key}-{k}-{self._mask_gesture}"
+        self.mask_cmd("masks.set", {"mask": k, key: value, "merge": merge})
+
+    def cancel_gesture(self, key: str) -> None:
+        """Esc during a drag of a number: its edits are taken back."""
+        self.panel.command.emit("history.cancelGesture", {"key": key})
 
     def _mask_select(self, k: int) -> None:
         row = self.mask_rows.get(k)
@@ -497,11 +503,13 @@ class TransitionControls(QWidget):
         feather = HotSpin(row, 0.0, 2000.0, 1, 0.5, "px")
         feather.setObjectName(f"{eid}.feather")
         feather.setToolTip(tr("Feather"))
-        feather.edited.connect(lambda v, begin: self._mask_edit(k, "feather", v, begin))
+        feather.edited.connect(lambda v, begin: self._mask_edit(k, "feather", v, begin, feather))
+        feather.cancelled.connect(self.cancel_gesture)
         expansion = HotSpin(row, -10000.0, 10000.0, 1, 0.5, "px")
         expansion.setObjectName(f"{eid}.expansion")
         expansion.setToolTip(tr("Expansion"))
-        expansion.edited.connect(lambda v, begin: self._mask_edit(k, "expansion", v, begin))
+        expansion.edited.connect(lambda v, begin: self._mask_edit(k, "expansion", v, begin, expansion))
+        expansion.cancelled.connect(self.cancel_gesture)
         delete = QToolButton(row)
         delete.setObjectName(f"{eid}.delete")
         delete.setText("✕")
@@ -540,10 +548,12 @@ class TransitionControls(QWidget):
             soft = (finite(p.get("softMax"), hi) - finite(p.get("softMin"), lo)) / 200
             unit = str(p.get("unit") or "")
             editor = number(lo, hi, max(0, min(6, as_int(p.get("decimals"), 1))), max(0.001, soft), unit, eid)
-            editor.edited.connect(lambda v, begin, pid=pid: self.send({"params": {pid: v}, "merge": True, "begin": begin}))
+            editor.edited.connect(lambda v, begin, pid=pid, s=editor: self.send({"params": {pid: v}, "merge": s.merge, "begin": begin}))
+            editor.cancelled.connect(self.cancel_gesture)
         elif kind == "angle":
             editor = number(-1e6, 1e6, 1, 0.5, "°", eid)
-            editor.edited.connect(lambda v, begin, pid=pid: self.send({"params": {pid: v}, "merge": True, "begin": begin}))
+            editor.edited.connect(lambda v, begin, pid=pid, s=editor: self.send({"params": {pid: v}, "merge": s.merge, "begin": begin}))
+            editor.cancelled.connect(self.cancel_gesture)
         elif kind == "bool":
             editor = QCheckBox(parent)
             editor.setObjectName(eid)
@@ -576,8 +586,9 @@ class TransitionControls(QWidget):
             h.addWidget(QLabel("y", editor))
             h.addWidget(ys)
             for spin in (xs, ys):
-                spin.edited.connect(lambda _v, begin, pid=pid, xs=xs, ys=ys: self.send(
-                    {"params": {pid: [xs.value(), ys.value()]}, "merge": True, "begin": begin}))
+                spin.edited.connect(lambda _v, begin, pid=pid, xs=xs, ys=ys, s=spin: self.send(
+                    {"params": {pid: [xs.value(), ys.value()]}, "merge": s.merge, "begin": begin}))
+                spin.cancelled.connect(self.cancel_gesture)
             editor.setObjectName(eid)
             self.params[pid] = (xs, ys)
             return editor
@@ -604,6 +615,7 @@ class TransitionControls(QWidget):
                 spin.set_value(fallback if c is None or not math.isfinite(finite(c, math.nan)) else finite(c))
         elif isinstance(editor, HotSpin):
             editor.set_value(finite(value))
+            editor.set_default(p.get("default"))
         elif isinstance(editor, QCheckBox):
             editor.setChecked(value is True)
         elif isinstance(editor, QComboBox):

@@ -27,7 +27,7 @@ pub enum AudioKind {
 }
 
 /// A sound source of the scene.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AudioRef {
     /// The project's source id.
@@ -36,9 +36,66 @@ pub struct AudioRef {
     /// The capture device (a PulseAudio / PipeWire-Pulse source name); empty: the default one.
     #[serde(default)]
     pub device: String,
+    /// The mixer strip (S3); a change of it never restarts the capture.
+    #[serde(default, skip_serializing_if = "AudioMix::is_default")]
+    pub mix: AudioMix,
+}
+
+/// Volume, mute and sync offset of a sound source (S3).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AudioMix {
+    /// Volume in dB (0: unchanged).
+    #[serde(default)]
+    pub volume_db: f32,
+    #[serde(default)]
+    pub muted: bool,
+    /// Delays the sound against the picture, in milliseconds (negative: advances it).
+    #[serde(default)]
+    pub sync_offset_ms: i32,
+}
+
+impl Default for AudioMix {
+    fn default() -> Self {
+        AudioMix { volume_db: 0.0, muted: false, sync_offset_ms: 0 }
+    }
+}
+
+/// Quietest and loudest volume the host accepts, in dB (the project's limits).
+pub const MIN_VOLUME_DB: f32 = -100.0;
+pub const MAX_VOLUME_DB: f32 = 20.0;
+/// Earliest and latest sync offset the host accepts, in milliseconds.
+pub const MIN_SYNC_MS: i32 = -950;
+pub const MAX_SYNC_MS: i32 = 20_000;
+
+impl AudioMix {
+    pub fn is_default(&self) -> bool {
+        *self == AudioMix::default()
+    }
+
+    /// The strip with every number inside its limits (the host reads it from another process).
+    pub fn clamped(self) -> Self {
+        let volume_db = if self.volume_db.is_finite() { self.volume_db.clamp(MIN_VOLUME_DB, MAX_VOLUME_DB) } else { 0.0 };
+        AudioMix { volume_db, muted: self.muted, sync_offset_ms: self.sync_offset_ms.clamp(MIN_SYNC_MS, MAX_SYNC_MS) }
+    }
+
+    /// The linear factor libobs multiplies the samples with.
+    pub fn gain(&self) -> f32 {
+        10f32.powf(self.clamped().volume_db / 20.0)
+    }
+
+    /// The sync offset in nanoseconds, as libobs wants it.
+    pub fn sync_offset_ns(&self) -> i64 {
+        i64::from(self.clamped().sync_offset_ms) * 1_000_000
+    }
 }
 
 impl AudioRef {
+    /// Whether both entries run the same capture: the strip may differ, it is applied in place.
+    pub fn same_capture(&self, other: &AudioRef) -> bool {
+        self.id == other.id && self.kind == other.kind && self.device == other.device
+    }
+
     /// Checks the entry: a device id of a sane size and without NUL (it becomes a C string).
     pub fn check(&self) -> Result<()> {
         if self.device.len() > MAX_DEVICE_BYTES || self.device.contains('\0') {
@@ -256,7 +313,7 @@ mod tests {
 
     #[test]
     fn audio_refs_are_checked() {
-        let ok = AudioRef { id: 1, kind: AudioKind::Input, device: "alsa_input.x".into() };
+        let ok = AudioRef { id: 1, kind: AudioKind::Input, device: "alsa_input.x".into(), mix: Default::default() };
         assert!(ok.check().is_ok());
         assert!(AudioRef { device: String::new(), ..ok.clone() }.check().is_ok(), "the default device");
         assert!(AudioRef { device: "a\0b".into(), ..ok.clone() }.check().is_err());
@@ -265,11 +322,11 @@ mod tests {
 
     #[test]
     fn the_wire_forms_are_stable() {
-        let a = AudioRef { id: 7, kind: AudioKind::Output, device: String::new() };
+        let a = AudioRef { id: 7, kind: AudioKind::Output, device: String::new(), mix: Default::default() };
         assert_eq!(serde_json::to_string(&a).expect("json"), r#"{"id":7,"kind":"output","device":""}"#);
         assert_eq!(
             serde_json::from_str::<AudioRef>(r#"{"id":7,"kind":"input"}"#).ok(),
-            Some(AudioRef { id: 7, kind: AudioKind::Input, device: String::new() })
+            Some(AudioRef { id: 7, kind: AudioKind::Input, device: String::new(), mix: Default::default() })
         );
         assert_eq!(serde_json::to_string(&SourceState::Lost).expect("json"), r#""lost""#);
         assert!(DeviceKind::parse("audioInput").is_ok() && DeviceKind::parse("camera").is_ok() && DeviceKind::parse("screen").is_err());
@@ -344,5 +401,27 @@ mod tests {
         assert_eq!(clamp_db(f32::NAN), SILENCE_DB);
         assert_eq!(clamp_db(f32::INFINITY), 20.0);
         assert_eq!(clamp_db(-6.0), -6.0);
+    }
+
+    /// S3: the strip is not written when it is the default, the gain follows the dB, a hostile
+    /// strip is clamped, and a changed strip is still the same capture.
+    #[test]
+    fn the_mixer_strip_is_clamped_and_does_not_change_the_capture() {
+        let a = AudioRef { id: 1, kind: AudioKind::Input, device: String::new(), mix: AudioMix::default() };
+        assert_eq!(serde_json::to_string(&a).expect("json"), r#"{"id":1,"kind":"input","device":""}"#);
+        let b = AudioRef { mix: AudioMix { volume_db: -6.0, muted: true, sync_offset_ms: 40 }, ..a.clone() };
+        let line = serde_json::to_string(&b).expect("json");
+        assert_eq!(line, r#"{"id":1,"kind":"input","device":"","mix":{"volumeDb":-6.0,"muted":true,"syncOffsetMs":40}}"#);
+        assert_eq!(serde_json::from_str::<AudioRef>(&line).ok(), Some(b.clone()));
+        assert!(a.same_capture(&b) && a != b);
+        assert!(!a.same_capture(&AudioRef { id: 2, ..a.clone() }));
+        assert!((AudioMix::default().gain() - 1.0).abs() < 1e-6);
+        assert!((AudioMix { volume_db: -20.0, ..Default::default() }.gain() - 0.1).abs() < 1e-6);
+        assert_eq!(AudioMix { sync_offset_ms: 40, ..Default::default() }.sync_offset_ns(), 40_000_000);
+        let wild = AudioMix { volume_db: f32::INFINITY, muted: false, sync_offset_ms: i32::MIN }.clamped();
+        assert_eq!((wild.volume_db, wild.sync_offset_ms), (0.0, MIN_SYNC_MS));
+        assert_eq!(AudioMix { volume_db: 1e9, ..Default::default() }.clamped().volume_db, MAX_VOLUME_DB);
+        // a line of another version with a strip field missing or extra still reads
+        assert!(serde_json::from_str::<AudioRef>(r#"{"id":1,"kind":"output","mix":{"muted":true},"later":1}"#).is_ok());
     }
 }

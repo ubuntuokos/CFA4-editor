@@ -1,0 +1,29 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-REPO-001",
+      "version": 1,
+      "title": "ruleset aktív, a kötelező ellenőrzések a listán",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "GitHub API"
+    },
+    {
+      "id": "CAR-REPO-002",
+      "version": 1,
+      "title": "workflow-k rögzített SHA-val, PR-en nincs fordítás (R6.2)",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "meglévő: actionlint, zizmor + új"
+    },
+    {
+      "id": "CAR-REPO-003",
+      "version": 1,
+      "title": "PR leírásában Munkamenet: sor (R1.9)",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "GitHub API"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Required interface strings of CFA4-LIVE-STUDIO-001 S2 (capture sources in the Live Studio workspace).
+# One American-English source string per line. Every key must be in ALL 32 full catalogs.
+# Do not reorder or reformat existing lines (R1.10).
+Audio Input
+Audio Output

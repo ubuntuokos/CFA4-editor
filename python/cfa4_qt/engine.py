@@ -284,7 +284,7 @@ class EngineClient(QObject):
         on_reply: Reply | None = None,
         on_error: Failure | None = None,
     ) -> int:
-        """GUI user-gesture path for a ``human_only`` command (ADR 0017)."""
+        """GUI user-gesture path for a ``human_only`` command (ADR 0026)."""
         return self.call("engine.executeHuman", {"command": command, "params": params or {}}, on_reply, on_error)
 
     def _write(self, request: dict[str, Any]) -> None:

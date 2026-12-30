@@ -540,6 +540,7 @@ pub(crate) fn empty_sequence(settings: SequenceSettings) -> Sequence {
         multicam: None,
         merged: None,
         split: Default::default(),
+        zones: Vec::new(),
     }
 }
 
@@ -664,6 +665,7 @@ pub(crate) fn transition_effect(name: &str, audio: bool, report: &mut Report) ->
         enabled: true,
         params: Default::default(),
         masks: vec![],
+        paint: None,
         post_fader: false,
         essential: false,
         layer: None,

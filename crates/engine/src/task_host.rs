@@ -25,7 +25,8 @@ use cfa4_tasks::budget::{Budget, BudgetSettings};
 use cfa4_tasks::manager::{Class, Denied, Request, WaitReason};
 use cfa4_tasks::queue::class_rank;
 use cfa4_tasks::{
-    Manager, MissedStart, Monitor, NewTask, Priority, Queue, QueueBackend, QueueConfig, QueueEvent, Snapshot, StartMode, State, Task, TaskJournal,
+    Manager, MissedStart, Monitor, NewTask, Note, Priority, Queue, QueueBackend, QueueConfig, QueueEvent, Snapshot, StartMode, State, Task, TaskHistory,
+    TaskJournal,
 };
 
 /// Reads the machine's resources (tests install a fixed one).
@@ -68,6 +69,10 @@ pub struct TaskHost {
     next: u64,
     /// What each task is, as the user knows it (the job's or the export's name).
     labels: std::collections::HashMap<String, String>,
+    /// Why a failed task failed.
+    errors: std::collections::HashMap<String, String>,
+    /// The ended tasks of earlier sessions (`tasks.history`), injected by the application.
+    history: Option<Arc<dyn TaskHistory>>,
     /// Where changes are written behind, and what it was last told per task (version, state).
     journal: Option<Box<dyn TaskJournal>>,
     journaled: std::collections::HashMap<String, (u64, State)>,
@@ -86,6 +91,8 @@ pub struct Preview {
 
 /// Longest label kept (labels come from file and sequence names).
 const MAX_LABEL: usize = 200;
+/// Longest error message kept in the task record.
+const MAX_ERROR: usize = 500;
 
 impl Default for TaskHost {
     fn default() -> Self {
@@ -147,6 +154,8 @@ impl TaskHost {
             sampled: None,
             next: 0,
             labels: std::collections::HashMap::new(),
+            errors: std::collections::HashMap::new(),
+            history: None,
             journal: None,
             journaled: std::collections::HashMap::new(),
         }
@@ -158,6 +167,15 @@ impl TaskHost {
         self.journal = Some(journal);
         self.journaled.clear();
         self.sync_journal();
+    }
+
+    /// Where `tasks.history` reads from.
+    pub fn set_history(&mut self, history: Arc<dyn TaskHistory>) {
+        self.history = Some(history);
+    }
+
+    pub fn history(&self) -> Option<&dyn TaskHistory> {
+        self.history.as_deref()
     }
 
     /// Hand the journal the tasks that changed since it was last told.
@@ -178,7 +196,8 @@ impl TaskHost {
                 continue;
             }
             self.journaled.insert(t.id.clone(), now);
-            if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| journal.record(t))).is_err() {
+            let note = Note { label: self.labels.get(&t.id).map(String::as_str), error: self.errors.get(&t.id).map(String::as_str) };
+            if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| journal.record(t, note))).is_err() {
                 broken = true;
                 break;
             }
@@ -258,10 +277,58 @@ impl TaskHost {
         self.get(id).map(|t| t.state).ok_or_else(|| format!("task `{id}` was dropped"))
     }
 
+    /// The user moves `id` (at `version`) within its class before it starts (`low`, `normal`,
+    /// `high`), then runs a scheduler step.
+    pub fn set_priority(&mut self, id: &str, version: u64, priority: &str) -> Result<(), String> {
+        let priority = match priority {
+            "low" => Priority::Low,
+            "normal" => Priority::Normal,
+            "high" => Priority::High,
+            other => return Err(format!("unknown priority `{other}` (low, normal, high)")),
+        };
+        self.queue.set_priority(id, version, priority).map_err(|e| format!("{e:?}"))?;
+        self.tick();
+        Ok(())
+    }
+
+    /// What is free and what CFA4 holds, for the Task Manager's header (`tasks.resources`). It
+    /// reads the sample the queue itself uses (at most one every [`SAMPLE_EVERY`]); a number
+    /// nobody can read is `null`, never 0.
+    pub fn resources(&mut self) -> serde_json::Value {
+        self.refresh(false);
+        let budget = self.manager.budget();
+        let gpus: Vec<serde_json::Value> = self
+            .snap
+            .nominal
+            .gpus
+            .iter()
+            .map(|g| {
+                serde_json::json!({
+                    "node": g.node,
+                    "vramTotalBytes": g.vram_total_bytes,
+                    "vramFreeBytes": self.snap.vram_free_bytes(&g.node),
+                    "vramReservedBytes": self.manager.reserved_vram_bytes(&g.node),
+                })
+            })
+            .collect();
+        serde_json::json!({
+            "ramFreeBytes": self.snap.ram_free_effective_bytes(),
+            "ramReservedBytes": self.manager.reserved_ram_bytes(),
+            "cpuBudgetMilli": budget.cpu_milli,
+            "cpuReservedMilli": self.manager.reserved_cpu_milli(),
+            "gpus": gpus,
+        })
+    }
+
     /// Name task `id` for the user (shown by `tasks.list`).
     pub fn set_label(&mut self, id: &str, label: &str) {
         let label: String = label.chars().take(MAX_LABEL).collect();
-        self.labels.insert(id.to_owned(), label);
+        if self.labels.get(id) != Some(&label) {
+            self.labels.insert(id.to_owned(), label);
+            // the record must name it even if the process dies before its next change
+            self.journaled.remove(id);
+            self.sync_journal();
+        }
     }
 
     /// Would a media task asking for `ram_bytes` and `cpu_milli` start now? Nothing is submitted or
@@ -269,7 +336,15 @@ impl TaskHost {
     pub fn preview(&mut self, class: Class, ram_bytes: u64, cpu_milli: u64) -> Preview {
         self.refresh(false);
         let request = self.fit(class, ram_bytes, cpu_milli);
-        let ahead = self.all().iter().filter(|t| matches!(t.state, State::Queued | State::Waiting) && class_rank(t.request.class) <= class_rank(class)).count();
+        // a new task has normal priority: a lowered one of its class does not go before it
+        let ahead = self
+            .all()
+            .iter()
+            .filter(|t| {
+                let rank = class_rank(t.request.class);
+                matches!(t.state, State::Queued | State::Waiting) && (rank < class_rank(class) || (rank == class_rank(class) && t.priority >= Priority::Normal))
+            })
+            .count();
         let queued = |ahead: usize| if ahead == 1 { "1 task is ahead in the queue".to_owned() } else { format!("{ahead} tasks are ahead in the queue") };
         match self.manager.check(&request, &self.snap, &self.monitor) {
             Ok(_) if ahead == 0 => Preview { verdict: "start", reasons: Vec::new(), ahead },
@@ -357,7 +432,16 @@ impl TaskHost {
         let _ = self.queue.prune(now.saturating_sub(KEEP_FINISHED_MS));
         let present: std::collections::HashSet<String> = self.all().into_iter().map(|t| t.id).collect();
         self.labels.retain(|id, _| present.contains(id));
+        self.errors.retain(|id, _| present.contains(id));
         events
+    }
+
+    /// [`TaskHost::end`] for failed work, keeping `error` in the task record.
+    pub fn fail(&mut self, id: &str, error: &str) {
+        if self.get(id).is_some_and(|t| !t.state.is_terminal()) {
+            self.errors.insert(id.to_owned(), error.chars().take(MAX_ERROR).collect());
+        }
+        self.end(id, Outcome::Failed);
     }
 
     /// The work of `id` ended: release its resources. Unknown ids are ignored.
@@ -444,6 +528,7 @@ impl TaskHost {
                         "state": t.state,
                         "class": t.request.class,
                         "priority": t.priority,
+                        "version": t.version,
                         "ramBytes": t.request.ram_bytes,
                         "cpuMilli": t.request.cpu_milli,
                         "submittedAt": t.submitted_at,
@@ -470,6 +555,25 @@ impl TaskHost {
     pub fn set_settings(&mut self, settings: BudgetSettings) {
         self.settings = settings;
         self.sampled = None;
+    }
+
+    /// Read the machine with `sampler` from now on (the application installs one that also reads
+    /// NVIDIA's VRAM, which lives above this layer).
+    pub fn set_sampler(&mut self, sampler: Sampler) {
+        self.sampler = sampler;
+        self.sampled = None;
+    }
+
+    /// The user's per-card AI switches (`hardware.aiGpus`). Running tasks keep their reservation;
+    /// new ones are planned with the new switches.
+    pub fn set_ai_gpus(&mut self, ai_gpus: &std::collections::BTreeMap<String, bool>) {
+        if self.settings.ai_gpus != *ai_gpus {
+            self.set_settings(BudgetSettings { ai_gpus: ai_gpus.clone(), ..self.settings.clone() });
+        }
+    }
+
+    pub fn settings(&self) -> &BudgetSettings {
+        &self.settings
     }
 }
 
@@ -599,12 +703,73 @@ mod tests {
         assert!(h.schedule("tz", now, Some("Nowhere/Atlantis".into()), MissedStart::RunLate).is_err());
     }
 
+    #[test]
+    fn a_lowered_task_is_not_ahead_of_a_new_one() {
+        let mut h = host_with(Some(14 * GIB));
+        let big = |h: &mut TaskHost| h.fit(Class::Background, 10 * GIB, 1000);
+        assert_eq!(h.admit("job-1", big), Admission::Start);
+        assert!(matches!(h.admit("job-2", big), Admission::Wait(_)));
+        assert_eq!(h.preview(Class::Background, GIB, 1000).ahead, 1);
+        let version = h.task("job-2").map_or(0, |t| t.version);
+        h.set_priority("job-2", version, "low").expect("lowered");
+        assert_eq!(h.preview(Class::Background, GIB, 1000).ahead, 0);
+    }
+
+    #[test]
+    fn resources_show_what_is_read_and_reserved_and_sample_no_faster() {
+        use cfa4_tasks::resources::{Current, GpuCurrent, GpuNominal, Nominal};
+        let reads = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let count = reads.clone();
+        let gpu = |node: &str, total| GpuNominal {
+            node: node.into(),
+            vendor: cfa4_route::Vendor::Amd,
+            driver: "amdgpu".into(),
+            vram_total_bytes: total,
+            drives_display: Some(false),
+            pci: None,
+            pci_id: None,
+        };
+        let mut h = TaskHost::new(Arc::new(move || {
+            count.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            Snapshot {
+                nominal: Nominal {
+                    ram_physical_bytes: Some(32 * GIB),
+                    cpus_online: Some(8),
+                    gpus: vec![gpu("renderD128", Some(8 * GIB)), gpu("renderD129", None)],
+                    ..Nominal::default()
+                },
+                current: Current {
+                    ram_available_bytes: Some(20 * GIB),
+                    gpus: vec![GpuCurrent { node: "renderD128".into(), vram_used_bytes: Some(GIB), busy_percent: None }],
+                    ..Current::default()
+                },
+                notes: vec![],
+            }
+        }));
+        let small = |h: &mut TaskHost| h.fit(Class::Background, 2 * GIB, 1000);
+        assert_eq!(h.admit("job-1", small), Admission::Start);
+        let got = h.resources();
+        assert_eq!((got["ramFreeBytes"].as_u64(), got["ramReservedBytes"].as_u64()), (Some(20 * GIB), Some(2 * GIB)));
+        assert_eq!(got["cpuReservedMilli"], 1000);
+        assert_eq!(got["gpus"][0]["vramFreeBytes"].as_u64(), Some(7 * GIB));
+        assert!(got["gpus"][1]["vramFreeBytes"].is_null() && got["gpus"][1]["vramTotalBytes"].is_null());
+        for _ in 0..50 {
+            h.resources();
+        }
+        assert_eq!(reads.load(std::sync::atomic::Ordering::Relaxed), 1, "one sample per SAMPLE_EVERY");
+
+        let mut empty = TaskHost::new(Arc::new(Snapshot::default));
+        let got = empty.resources();
+        assert!(got["ramFreeBytes"].is_null() && got["cpuBudgetMilli"].is_null());
+        assert_eq!(got["gpus"], serde_json::json!([]));
+    }
+
     /// A journal that keeps what it was told.
     #[derive(Clone, Default)]
     struct Recorded(Arc<std::sync::Mutex<Vec<(String, State, u64)>>>);
 
     impl TaskJournal for Recorded {
-        fn record(&mut self, task: &cfa4_tasks::Task) {
+        fn record(&mut self, task: &cfa4_tasks::Task, _: cfa4_tasks::Note<'_>) {
             self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push((task.id.clone(), task.state, task.version));
         }
     }
@@ -646,7 +811,7 @@ mod tests {
     fn a_journal_that_panics_is_dropped_and_the_queue_goes_on() {
         struct Broken;
         impl TaskJournal for Broken {
-            fn record(&mut self, _: &cfa4_tasks::Task) {
+            fn record(&mut self, _: &cfa4_tasks::Task, _: cfa4_tasks::Note<'_>) {
                 std::panic::resume_unwind(Box::new("journal down"));
             }
         }

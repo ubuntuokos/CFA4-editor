@@ -1,4 +1,4 @@
-//! VFX node graphs of a project (plan CFA4-VFX-001, VFX-2; schema v25).
+//! VFX node graphs of a project (plan CFA4-VFX-001, VFX-2; schema v33).
 //!
 //! A `VfxGraph` is *editing data only* (X-1): nodes name an effect or catalogue entry and carry
 //! numbers, edges connect ports. It has no evaluator; compiling and running a graph belongs to the

@@ -36,12 +36,12 @@ from PySide6.QtWidgets import (
     QListWidgetItem,
     QProgressBar,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from .i18n import N_, tr
+from .interaction.spin import CalcSpinBox
 
 GUARANTEES = (
     ("bit-exact", N_("Bit-exact")),
@@ -216,7 +216,7 @@ class StreamCopyDialog(QDialog):
             self.mux.addItem(tr(label), key)
         self.mux.currentIndexChanged.connect(lambda _i: self._mux_changed())
         pf.addRow(f"{tr('Multiplex')}:", self.mux)
-        self.rate = QSpinBox()
+        self.rate = CalcSpinBox()
         self.rate.setObjectName("streamCopy.muxRate")
         self.rate.setRange(*CBR_MBIT)
         self.rate.setValue(20)

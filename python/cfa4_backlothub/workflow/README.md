@@ -32,7 +32,7 @@ No state-machine library: the definition is data (JSON, PostgreSQL), the runner 
 ## Rules worth knowing
 
 * **Roles:** a transition's `roles` list is checked against the production membership; in M1 (#42) the owner may do everything.
-* **`human_only` (R5.12, ADR 0017):** a transition marked so is refused on every channel but the GUI's own user-gesture path
+* **`human_only` (R5.12, ADR 0026):** a transition marked so is refused on every channel but the GUI's own user-gesture path
   (`runner.transition(..., channel="gui")`); the generic command layer is always the `api` channel. The base flows mark none.
 * **Versions:** activating a new version retires the old one; subjects that follow the old version keep following it until
   `backlot.wf.instance.migrate` moves them (an explicit `state_map` for a state the new version lacks).

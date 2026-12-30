@@ -909,6 +909,7 @@
 	Pinned Edges	Kiinnitetyt reunat
 	Point Text	Pisteteksti
 	Polygon Sides	Monikulmion sivut
+	Trim Path	Polun rajaus
 	Postroll	Jälkirulla
 	Preroll	Esirulla
 	Responsive Design - Position	Responsiivinen suunnittelu – sijainti
@@ -1359,6 +1360,7 @@
 	Show Event Indicator	Näytä tapahtumailmaisin
 	Show Home	Näytä aloitusnäkymä
 	Show Mask Tracker Preview	Näytä maskin seurannan esikatselu
+	Desktop notifications for long work and decisions	Työpöytäilmoitukset pitkistä töistä ja päätöksistä
 	Show Open Dialog	Näytä Avaa-valintaikkuna
 	Show Project Load Error Dialog	Näytä projektin latausvirheen valintaikkuna
 	Show Rich Tool Tips	Näytä laajat työkaluvihjeet
@@ -6443,77 +6445,75 @@ export.summary	Low	matala
 	Spectrogram	Spektrogrammi
 	No audio to show	Ei näytettävää ääntä
 	Sequence mix	Sekvenssin miksaus
-	Create project	Create project
+	Create project	Luo projekti
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Hyväksy projekti
+	Cancel execution	Peruuta suoritus
+	Kill Switch	Hätäpysäytys
+	No creative project yet.	Ei vielä luovaa projektia.
+	Project id	Projektin tunnus
+	Project id and title are required.	Projektin tunnus ja nimi vaaditaan.
+	Waiting for approval	Odottaa hyväksyntää
+	Waiting for approval: {ids}	Odottaa hyväksyntää: {ids}
+	Active step: {id}	Aktiivinen vaihe: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · suoritusympäristö {runtime}
+	Manual	Manuaalinen
+	Hybrid	Hybridi
+	Proposal	Ehdotus
+	No canvas yet.	Ei vielä piirtoaluetta.
+	New payload	Uusi sisältö
+	Preview impact	Esikatsele vaikutus
+	Apply to selected object	Käytä valittuun kohteeseen
+	Restore version	Palauta versio
+	Impact preview	Vaikutuksen esikatselu
+	Impact: {n} objects	Vaikutus: {n} kohdetta
+	{n} canvas objects	{n} piirtoalueen kohdetta
+	No skills yet.	Ei vielä taitoja.
+	Skill id	Taidon tunnus
+	Skill name	Taidon nimi
+	Import skill	Tuo taito
+	Review selected	Tarkista valittu
+	Make available	Aseta saataville
+	Skill id and name are required.	Taidon tunnus ja nimi vaaditaan.
+	{n} skill versions, {blocked} blocked	{n} taitoversiota, {blocked} estetty
+	Model recommendation	Mallisuositus
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 ei jakele malleja. Käynnistät jokaisen latauksen itse. Vain sinä päätät, hyväksytkö mallin lisenssin. Käsin tehtävä editointi toimii ilman mallia.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Toiminto: {function}. Laitteisto: {hardware}. Lähde: {source}. Lisenssi: {license}.
+	Create Creative Project	Luo luova projekti
+	List Creative Projects	Luettele luovat projektit
+	Load Creative Project	Lataa luova projekti
+	Creative Project State	Luovan projektin tila
+	Change Creative Project State	Muuta luovan projektin tilaa
+	Approve Creative Project	Hyväksy luova projekti
+	Creative Project Snapshot	Luovan projektin tilannevedos
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Luovan työnkulun tila
+	Start Creative Execution	Aloita luova suoritus
+	Pause Creative Execution	Keskeytä luova suoritus
+	Resume Creative Execution	Jatka luovaa suoritusta
+	Cancel Creative Execution	Peruuta luova suoritus
+	Start Creative Step	Aloita luova vaihe
+	Complete Creative Step	Viimeistele luova vaihe
+	Creative Kill Switch	Luovien prosessien hätäpysäytys
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Luettele luovat ehdotukset
+	Approve Creative Proposal	Hyväksy luova ehdotus
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Tarkista luova taito
+	Make Creative Skill Available	Aseta luova taito saataville
+	Run Creative Skill	Suorita luova taito
+	List Creative Skills	Luettele luovat taidot
+	Creative Canvas State	Luovan piirtoalueen tila
+	Insert Canvas Object	Lisää kohde piirtoalueelle
+	Link Canvas Objects	Linkitä piirtoalueen kohteet
+	Preview Canvas Impact	Esikatsele vaikutus piirtoalueeseen
+	Apply Canvas Change	Käytä piirtoalueen muutos
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Kumoa piirtoalueen muutos
+	Restore Canvas Version	Palauta piirtoalueen versio
+	Recommend Creative Model	Suosittele luovaa mallia
 	AI	tekoäly
 	Kind	Laji
 	Object	Objekti
@@ -6529,6 +6529,14 @@ export.summary	Low	matala
 	No changes	Ei muutoksia
 	The project changed; this plan was not applied.	Projekti muuttui; tätä suunnitelmaa ei otettu käyttöön.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Laitteen valinta
+	Preview and compositing	Esikatselu ja yhdistäminen
+	CPU only	Vain suoritin
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Salli valmistajakohtaiset taustaosat (kuten NVIDIAn dekooderi)
+	Reset to Automatic	Palauta Automaattiseksi
+	A change applies after CFA4 restarts.	Muutos tulee voimaan, kun CFA4 käynnistetään uudelleen.
+	The saved choices cannot be used: {warning}	Tallennettuja valintoja ei voi käyttää: {warning}
+	The choice was not saved: {error}	Valintaa ei tallennettu: {error}
 	Add 3D Light	Lisää 3D-valo
 	Add 3D Scene Node	Lisää 3D-kohtauksen solmu
 	Add Virtual Camera	Lisää virtuaalikamera
@@ -6650,6 +6658,30 @@ export.summary	Low	matala
 	The driver catalog could not be read.	Ajuriluettelon lukeminen epäonnistui.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nimeää DCP Constraints Profile -profiilin SMPTE-RDD-52:2020-Bv2.1 ja antaa kelvollisen MainSoundConfigurationin (RDD 52, kohta 8.6, ST 429-16)
 	Cloner…	Kloonaaja…
+	Aligned	Kohdistettu
+	Clear All Strokes	Poista kaikki vedot
+	Clone source: {x}, {y}	Kloonauslähde: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Aseta kloonauslähde Ctrl+napsautuksella kuvaan.
+	Delete Stroke	Poista veto
+	Erase	Pyyhin
+	Flow	Virtaus
+	Hardness	Kovuus
+	Mirror source	Peilaa lähde
+	No clone source: Ctrl+click on the picture.	Ei kloonauslähdettä: Ctrl+napsauta kuvaa.
+	Opacity follows pressure	Peittävyys seuraa painetta
+	Paint on monitor	Maalaa monitorilla
+	Paint this frame only	Maalaa vain tähän ruutuun
+	Sample earlier strokes	Näytteistä myös aiemmat vedot
+	Show source under the pointer	Näytä lähde osoittimen alla
+	Size follows pressure	Koko seuraa painetta
+	Source frame offset	Lähderuudun siirtymä
+	Source rotation	Lähteen kierto
+	Source scale	Lähteen mittakaava
+	Spacing	Väli
+	Stroke {n}: {tool}	Veto {n}: {tool}
+	Strokes	Vedot
+	The source is outside the picture: nothing is painted here.	Lähde on kuvan ulkopuolella: tähän ei maalata mitään.
+	Tool	Työkalu
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	LITTEROINTI
 	GENERATING	LUODAAN
@@ -6702,6 +6734,12 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+	unknown	tuntematon
+	Free memory {free}, reserved {reserved}	Vapaa muisti {free}, varattu {reserved}
+	Processors reserved {reserved} of {budget}	Varattuja suorittimia {reserved}/{budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vapaa VRAM {free}, varattu {reserved}
+	Waiting for your decision	Odottaa päätöstäsi
+	External request: {who}	Ulkoinen pyyntö: {who}
 	Insert the selected words at the playhead	Lisää valitut sanat toistopään kohdalle
 	Overwrite with the selected words at the playhead	Korvaa toistopään kohdalta valituilla sanoilla
 	Show Source Transcript (Shift+Z)	Näytä lähteen litterointi (Shift+Z)
@@ -6723,6 +6761,10 @@ export.summary	Low	matala
 	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
 	Tracking {done}/{total}	Seurataan {done}/{total}
 	Plane applied	Taso käytetty
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Ytimen havaitsema
+	Kernel driver	Ytimen ajuri
+	Reported by the hardware, not measured.	Laitteiston ilmoittama, ei mitattu.
 	External source: {summary}	Ulkoinen lähde: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versio {revision}, {file}
 	{provider}, revision {revision}	{provider}, versio {revision}
@@ -6963,9 +7005,6 @@ export.summary	Low	matala
 	The levels must ascend.	Tasojen on oltava nousevassa järjestyksessä.
 	The monitoring LUT is no longer in the project.	Monitorointi-LUT ei ole enää projektissa.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Ytimen havaitsema
-	Kernel driver	Ytimen ajuri
-	Reported by the hardware, not measured.	Laitteiston ilmoittama, ei mitattu.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Salatun Interop-kompositio sisältää tekstitykset salaamattomina, koska Interop-tekstityksiä ei voi salata (ISDCF Doc 14)
 	Note on Picture	Huomautus kuvaan
 	Click or drag on the Program monitor	Napsauta tai vedä ohjelmamonitorissa
@@ -6996,6 +7035,15 @@ export.summary	Low	matala
 	Check error	Tarkistusvirhe
 	The report was saved.	Raportti tallennettiin.
 	Bank {bank} of {banks}	Pankki {bank} / {banks}
+	Show the timecode on the device display	Näytä aikakoodi laitteen näytöllä
+	This profile does not say how to show a timecode, so the switch has no effect.	Tämä profiili ei kerro, miten aikakoodi näytetään, joten kytkimellä ei ole vaikutusta.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mallin on alettava F0:lla, päätyttävä F7:ään ja sisällettävä täsmälleen yksi TC-merkki.
+	Digits	Numerot
+	OSC remote control	OSC-kauko-ohjaus
+	Allow other computers	Salli muut tietokoneet
+	Allowed senders (one IP address per line)	Sallitut lähettäjät (yksi IP-osoite riviä kohti)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Muut tietokoneet voivat ohjata CFA4:ää vain tässä luetelluista osoitteista. Jätä pois päältä, ellet luota verkkoosi.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC osoitteessa {address}: {messages} viestiä, {rejected} hylätty, {malformed} vioittunut
 	This codec cannot go into the chosen container.	Tätä koodekkia ei voi laittaa valittuun säilöön.
 	This container is not supported for copying.	Tätä säiliötä ei tueta kopioinnissa.
 	This cut point cannot be copied without re-encoding.	Tätä leikkauskohtaa ei voi kopioida ilman uudelleenkoodausta.
@@ -7031,3 +7079,526 @@ export.summary	Low	matala
 	Get Camera	Hae kamera
 	Set Camera	Aseta kamera
 	Delete Camera	Poista kamera
+	Stopped with the engine	Pysäytetty moottorin mukana
+	No finished tasks yet.	Valmiita tehtäviä ei vielä ole.
+	{n} unreadable records left out	{n} lukukelvotonta tietuetta jätetty pois
+	Low priority	Matala prioriteetti
+	High priority	Korkea prioriteetti
+	Move earlier in the queue	Siirrä jonossa aiemmaksi
+	Move later in the queue	Siirrä jonossa myöhemmäksi
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Kokeile kynää piirtämällä tähän.
+	Copy the report	Kopioi raportti
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Manuaalinen asennus. CFA4 ei suorita mitään näistä komennoista.
+	Install preview (not run)	Asennuksen esikatselu (ei suoriteta)
+	Undo preview (not run)	Peruutuksen esikatselu (ei suoriteta)
+	Humanoid profile	Humanoidiprofiili
+	Profile:	Profiili:
+	Technical animation check, not a medical or biomechanical assessment.	Animaation tekninen tarkistus, ei lääketieteellinen tai biomekaaninen arvio.
+	Facing:	Suunta eteen:
+	Left/right length difference (%):	Vasemman ja oikean pituusero (%):
+	Ignored bend (degrees):	Ohitettava taivutus (astetta):
+	Bone roles:	Luiden roolit:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Suojatut kuvasuhteet
+	Paint	Maalaus
+	Add Paint Stroke	Lisää siveltimenveto
+	Remove Paint Stroke	Poista siveltimenveto
+	Change Paint Stroke	Muuta siveltimenvetoa
+	Clear Paint Strokes	Tyhjennä siveltimenvedot
+	List Paint Strokes	Luettele siveltimenvedot
+	Camera controls…	Kameran säätimet…
+	Camera controls	Kameran säätimet
+	Reset to Defaults	Palauta oletusarvot
+	Restore when the camera is reconnected	Palauta, kun kamera yhdistetään uudelleen
+	This camera has no controls.	Tässä kamerassa ei ole säätimiä.
+	No camera found.	Kameraa ei löytynyt.
+	Remove the camera profile {name}?	Poistetaanko kameraprofiili {name}?
+	Some values were not applied:	Joitakin arvoja ei otettu käyttöön:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Järjestelmän ilmoittamat kamerat ja kaappauskortit sekä liitetyt kameran muistikortit. CFA4 ei tallenna täällä mitään.
+	Build Explainer Video	Luo selitysvideo
+	Update Explainer Video	Päivitä selitysvideo
+	Cancel Explainer Video	Peruuta selitysvideo
+	Explainer Build	Selitysvideon luonti
+	Explainer Update	Selitysvideon päivitys
+	Explainer Script	Selitysvideon käsikirjoitus
+	Update	Päivitä
+	Build	Luo
+	Explainer video scenes: {count}	Selitysvideon kohtauksia: {count}
+	Caption styles	Tekstitystyylit
+	Line spacing	Riviväli
+	Margin	Marginaali
+	Outline	Reunaviiva
+	Database setup	Tietokannan asennus
+	Don't ask again	Älä kysy uudelleen
+	Install and set up	Asenna ja määritä
+	Not now	Ei nyt
+	Set up	Määritä
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Tehtäväjono ja tekoälyominaisuudet tarvitsevat PostgreSQL-tietokannan, jota ei ole asennettu tälle tietokoneelle. Leikkaus, toisto ja tallennus toimivat ilman sitä.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Tehtäväjono ja tekoälyominaisuudet tarvitsevat CFA4:n tietokantaklusterin, jota ei ole vielä määritetty sinulle. Leikkaus, toisto ja tallennus toimivat ilman sitä.
+	These commands run as administrator, only after you approve this plan and enter your password:	Nämä komennot suoritetaan järjestelmänvalvojana vasta, kun hyväksyt tämän suunnitelman ja annat salasanasi:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Asennettuna on version 18 vanhempi PostgreSQL. CFA4 ei muuta eikä päivitä sitä, joten tehtäväjono ja tekoälyominaisuudet pysyvät pois päältä. Leikkaus ei häiriinny.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Joku toinen muutti tätä tekstitysraitaa sen jälkeen, kun latasit sen. Muutostasi ei otettu käyttöön.
+	Camera control is not available in this package.	Kameran ohjaus ei ole käytettävissä tässä paketissa.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studiota {name} ei voitu ladata: {error}
+	Audio Input	Äänitulo
+	Audio Output	Äänilähtö
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM on kelvollisesti muodostettu ja nimeää sommitelman, voimassaoloajan ja avaimet (ST 430-1 kohta 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM:n allekirjoitus todentuu ja kattaa molemmat todennetut osat (ST 430-1 kohta 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM:n voimassaoloaika sisältää tarkistushetken (ST 430-1 kohdat 6.3.7 ja 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM on tarkoitettu paketin sommitelmalle (ST 430-1 kohta 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM:llä on avain jokaiselle sommitelman salatulle raitatiedostolle (ST 430-1 kohta 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM:n vastaanottaja on annettu kohdelaitteen varmenne (ST 430-1 kohta 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM:ssä ei ole avainta, jota sen sommitelma ei käytä (ST 430-1 kohta 6.3.9)
+	KDM Delivery	KDM-toimitus
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Tasot sekoitetaan lineaarisessa valossa, joten pehmeät reunat ja puoliläpinäkyvät tasot voivat poiketa piirto-ohjelmasta. Tuo yhdistettynä, niin tulos vastaa tiedostoa tarkasti.
+	The file stores no merged picture: it was built from the layers.	Tiedostossa ei ole yhdistettyä kuvaa: se koottiin tasoista.
+	16 bits per channel were reduced to 8.	16 bittiä kanavaa kohden pienennettiin 8 bittiin.
+	Text came in as pixels and cannot be edited.	Teksti tuotiin kuvapisteinä, eikä sitä voi muokata.
+	A smart object came in as its stored pixels.	Älyobjekti tuotiin tallennettuine kuvapisteineen.
+	Layer effects were left out.	Tasotehosteet jätettiin pois.
+	A vector mask was left out.	Vektorimaski jätettiin pois.
+	An adjustment or fill layer was left out.	Säätö- tai täyttötaso jätettiin pois.
+	Layer data that is not understood was skipped.	Tuntemattomat tasotiedot ohitettiin.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Leikkausmaski lisättiin tason läpinäkyvyyteen; tason siirtäminen irrottaa sen pohjastaan.
+	Clipping to a group is not supported: the layer was imported unclipped.	Ryhmään leikkaamista ei tueta: taso tuotiin leikkaamatta.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Tila svg:plus tuotiin Linear Dodge (Add) -tilana, joka vain likimain vastaa sitä.
+	The blend mode is not supported and was imported as Normal.	Sekoitustilaa ei tueta, ja se tuotiin Normal-tilana.
+	A pass-through group with less than full opacity can look different.	Läpäisevä ryhmä, jonka peittävyys on alle täyden, voi näyttää erilaiselta.
+	An empty layer was left out.	Tyhjä taso jätettiin pois.
+	Music Score	Musiikkipartituuri
+	New Score	Uusi partituuri
+	Add Track	Lisää raita
+	Remove Track	Poista raita
+	Piano Roll	Pianorulla
+	Sheet Music	Nuottikuva
+	Quantize	Kvantisoi
+	Transpose Up	Transponoi ylös
+	Transpose Down	Transponoi alas
+	This sequence has no score.	Tällä jaksolla ei ole partituuria.
+	MIDI and MusicXML files	MIDI- ja MusicXML-tiedostot
+	Use for AI tasks	Käytä tekoälytehtäviin
+	This card drives the display, so a large AI task can make it stutter.	Tämä kortti ohjaa näyttöä, joten suuri tekoälytehtävä voi saada kuvan nykimään.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ei pysty selvittämään, ohjaako tämä kortti näyttöä, joten sitä kohdellaan kuin se ohjaisi.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ei pysty lukemaan tämän kortin muistin kokoa tai osoitetta, joten sitä ei voi asettaa tekoälytehtäviin.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 listaa järjestelmän ilmoittamat GPU:t ja NPU:t eikä muuta järjestelmässä mitään; ”Käytä tekoälytehtäviin” on vain CFA4:n asetus. Jokainen työ ajetaan myös suorittimella, kun mikään kiihdytin ei voi ottaa sitä.
+	Automatic Switching…	Automaattinen vaihto…
+	Automatic Switching	Automaattinen vaihto
+	Separate microphones	Erilliset mikrofonit
+	Transcript speakers (less accurate)	Puhujat litteroinnista (epätarkempi)
+	Wide camera:	Laajakuvakamera:
+	Shortest shot (s):	Lyhin otos (s):
+	Cut before speech (s):	Leikkaus ennen puhetta (s):
+	Not a microphone	Ei mikrofoni
+	No camera	Ei kameraa
+	None (keep the shot)	Ei mitään (pidä otos)
+	The multi-camera source has no transcript with speakers.	Monikameralähteessä ei ole litterointia, jossa on puhujat.
+	Starts on {camera}	Alkaa kamerasta {camera}
+	No cuts: nobody speaks long enough to switch.	Ei leikkauksia: kukaan ei puhu tarpeeksi pitkään vaihtoa varten.
+	{n} cut(s)	{n} leikkaus(ta)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Paikallista päättelyajoympäristöä ei ole asennettu.
+	The local inference runtime is not running. Turn it on first.	Paikallinen päättelyajoympäristö ei ole käynnissä. Ota se ensin käyttöön.
+	Confirm the expert-use warning first.	Vahvista ensin asiantuntijakäytön varoitus.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Päättelymoottori ei vastannut tai se on pysähtynyt. Sammuta ajoympäristö ja käynnistä se uudelleen.
+	The runtime does not support this model or this engine version.	Ajoympäristö ei tue tätä mallia tai tätä moottoriversiota.
+	The model files are missing or have changed. Check the model in the Model Manager.	Mallin tiedostot puuttuvat tai ovat muuttuneet. Tarkista malli Mallienhallinnassa.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Tämän mallin lisenssiä ei ole vielä hyväksytty. Hyväksy se Mallienhallinnassa.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Muistia ei ole riittävästi tai laite on varattu tai ei käytettävissä. Yritä myöhemmin uudelleen tai valitse pienempi malli.
+	The security policy refused the request.	Tietoturvakäytäntö hylkäsi pyynnön.
+	The runtime could not complete the request. The details are in the diagnostics export.	Ajoympäristö ei voinut suorittaa pyyntöä loppuun. Lisätiedot ovat diagnostiikkaviennissä.
+	Arrow	Nuoli
+	Straight	Suora
+	Elbow	Kulmikas
+	Line Width	Viivan leveys
+	Start Cap	Alkupää
+	End Cap	Loppupää
+	Route	Reitti
+	New Arrow	Uusi nuoli
+	Connect Line	Yhdistä viiva
+	Disconnect Line	Irrota viiva
+# CFA4-HUMANIZER-001
+	Accept	Hyväksy
+	Added: {kind} “{value}”	Lisätty: {kind} ”{value}”
+	Check rewrite	Tarkista uudelleenkirjoitus
+	Formal and informal address are mixed	Sinuttelu ja teitittely sekaisin
+	Humanizer	Tekstin inhimillistäjä
+	Long sentences: {words} words on average	Pitkiä virkkeitä: keskimäärin {words} sanaa
+	Missing or changed: {kind} “{value}”	Puuttuu tai muuttunut: {kind} ”{value}”
+	No style hints	Ei tyylivinkkejä
+	Nothing protected changed	Mitään suojattua ei muutettu
+	Number	Luku
+	Original	Alkuperäinen
+	Pasted text	Liitetty teksti
+	Protected content	Suojattu sisältö
+	Quotation	Lainaus
+	Rewrite	Uudelleenkirjoitus
+	Rewrite applied	Uudelleenkirjoitus otettu käyttöön
+	Stock phrase: “{phrase}”	Kulunut fraasi: ”{phrase}”
+	Style hints	Tyylivinkit
+	Term	Termi
+	Text to Speech script	Puhesynteesin käsikirjoitus
+	Tidy up	Siisti
+	{count} sentences start with “{word}”	{count} virkettä alkaa sanalla ”{word}”
+	Blocked: not permitted	Estetty: ei sallittu
+	Blocked: worker missing	Estetty: työprosessi puuttuu
+	Compress	Pakkaa
+	Compression job {job} started	Pakkaustyö {job} käynnistyi
+	GPU features, comma separated	GPU-ominaisuudet, pilkulla erotettuina
+	Manifest file	Manifestitiedosto
+	Missing GPU features: {features}	Puuttuvat GPU-ominaisuudet: {features}
+	Not valid: {count} problems	Virheellinen: {count} ongelmaa
+	Other	Muu
+	Scratch directory	Työkansio
+	Source files, comma separated	Lähdetiedostot, pilkulla erotettuina
+	Store directory	Tallennuskansio
+	Supported	Tuettu
+	Supported with limitations	Tuettu rajoituksin
+	Template manifest	Mallimanifesti
+	Texture Compression…	Tekstuurien pakkaus…
+	Valid: {files} files checked	Kelvollinen: {files} tiedostoa tarkistettu
+	H.266/VVC software encoding (VVenC)	H.266/VVC-ohjelmistokoodaus (VVenC)
+	Import notes	Tuonnin huomautukset
+	Export notes	Viennin huomautukset
+	Caption files	Tekstitystiedostot
+	No camera parallax: using the Subspace Warp	Ei kameran parallaksia: käytetään Subspace Warpia
+	No camera pose found: using the Subspace Warp	Kameran asentoa ei löytynyt: käytetään Subspace Warpia
+	Shows the 3-D Camera effect that was rendered last.	Näyttää viimeksi renderöidyn 3D-kameratehosteen.
+	Do not change	Älä muuta
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Kohdevarmenne…
+	Choose the KDM files	Valitse KDM-tiedostot
+	KDM files (*.xml);;All files (*)	KDM-tiedostot (*.xml);;Kaikki tiedostot (*)
+	Choose the target device certificate	Valitse kohdelaitteen varmenne
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Varmenteet (*.pem *.crt *.cer *.der);;Kaikki tiedostot (*)
+	No KDM selected	KDM:ää ei ole valittu
+	KDM files: {n}	KDM-tiedostot: {n}
+	Target certificate: {name}	Kohdevarmenne: {name}
+	KDM checks	KDM-tarkistukset
+	All KDMs	Kaikki KDM:t
+	Choose Instrument…	Soitin…
+	Built-in synthesizer	Sisäänrakennettu syntetisaattori
+	Preset number	Esiasetuksen numero
+	Render Audio…	Renderöi ääni…
+	Export PDF…	Vie PDF…
+	Instrument files	Soitintiedostot
+	PDF saved: {path}	PDF tallennettu: {path}
+	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.
+	Time (s)	Aika (s)
+	Musical Note	Nuotti
+	Key Velocity	Iskuvoimakkuus
+	Controller	Säädin
+	Pitch Bend	Sävelkorkeuden taivutus
+	Aftertouch	Jälkipaine
+	Controller number	Säätimen numero
+	Delete Event	Poista tapahtuma
+	Humanize	Inhimillistä
+	Event List	Tapahtumaluettelo
+	Record MIDI	Äänitä MIDI
+	Stop Recording	Lopeta tallennus
+	Bar number	Tahdin numero
+	Beat number	Iskun numero
+	Add at Playhead	Lisää toistopään kohdalle
+	Move to Playhead	Siirrä toistopään kohdalle
+	Remove Hit Point	Poista synkronointipiste
+	Align Tempo	Sovita tempo
+	Bar {bar}, beat {beat}: {seconds} s	Tahti {bar}, isku {beat}: {seconds} s
+	Explainers	Selittävät
+	Explainer – Process	Selitys – prosessi
+	Explainer – Comparison	Selitys – vertailu
+	Explainer – Timeline	Selitys – aikajana
+	Explainer – Big Number	Selitys – suuri luku
+	Explainer – List	Selitys – luettelo
+	Explainer – Architecture	Selitys – arkkitehtuuri
+	Three to six steps joined by arrows.	Kolmesta kuuteen nuolin yhdistettyä vaihetta.
+	Two sides with a heading and three points each.	Kaksi puolta, kummallakin otsikko ja kolme kohtaa.
+	Up to five dated events down a line.	Enintään viisi päivättyä tapahtumaa viivan varrella.
+	A large figure with a heading and an explanation.	Suuri luku, otsikko ja selitys.
+	Up to five points that can appear one by one.	Enintään viisi kohtaa, jotka voivat ilmestyä yksi kerrallaan.
+	Four boxes joined by connectors that follow them.	Neljä laatikkoa, joita yhdistävät niitä seuraavat liitinviivat.
+	Step {n}	Vaihe {n}
+	Show Step {n}	Näytä vaihe {n}
+	Event {n}	Tapahtuma {n}
+	Show Event {n}	Näytä tapahtuma {n}
+	Point {n}	Kohta {n}
+	Show Point {n}	Näytä kohta {n}
+	Box {n}	Laatikko {n}
+	Show Box {n}	Näytä laatikko {n}
+	Left Heading	Vasen otsikko
+	Right Heading	Oikea otsikko
+	Left Point {n}	Vasen kohta {n}
+	Right Point {n}	Oikea kohta {n}
+	Number Color	Luvun väri
+	Caption	Kuvateksti
+	Import layered image	Tuo tasollinen kuva
+	{name} has several layers. How should it be imported?	Tiedostossa {name} on useita tasoja. Miten se tuodaan?
+	As layers	Tasoina
+	Spatial Analysis	Tilallinen analyysi
+	Objects	Kohteet
+	Motion and Events	Liike ja tapahtumat
+	Object Boxes	Kohteiden kehykset
+	There are no tracked objects in this project.	Tässä projektissa ei ole seurattuja kohteita.
+	No class	Ei luokkaa
+	Zones	Alueet
+	Draw Zone	Piirrä alue
+	Draw Line	Piirrä viiva
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Napsauta kulmia ohjelmamonitorissa. Enter sulkee alueen, Esc peruuttaa.
+	Click the two ends on the Program monitor. Esc cancels.	Napsauta kumpaakin päätä ohjelmamonitorissa. Esc peruuttaa.
+	Shortest stay that is listed	Lyhin luetteloitava oleskelu
+	Enters	Saapuu
+	Leaves	Poistuu
+	Stays	Viipyy
+	Crosses	Ylittää
+	The sequence changed since this analysis. Analyze again.	Sekvenssi on muuttunut tämän analyysin jälkeen. Analysoi uudelleen.
+	Set Zone	Aseta alue
+	Remove Zone	Poista alue
+	List Zones	Luettele alueet
+	Set Spatial Overlay	Aseta tilallinen peitekerros
+	Add Zone	Lisää alue
+	Change Zone	Muuta aluetta
+	DVD titles	DVD-nimikkeet
+	Tick the sequences to write as further titles of the DVD	Valitse sekvenssit, jotka kirjoitetaan DVD:n lisänimikkeiksi
+	HDR Vivid Analysis…	HDR Vivid -analyysi…
+	HDR Vivid Analysis	HDR Vivid -analyysi
+	Sidecar file:	Oheistiedosto:
+	Frames to average:	Keskiarvoistettavat ruudut:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR-kuvaraitatiedosto ja sen sisältölista ilmaisevat HDR:n samalla tavalla (DCI HDR Addendum 1.2.2, kohta 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR-kuva noudattaa DCI HDR Addendum 1.2.2:n kuvataajuuksia, kokoa ja koodivirran kokoja (taulukot 2, 3 ja 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR-kuvaraitatiedosto (ISDCF 2012) tunnistetaan ja sen taajuudet tarkistetaan; sitä ei kirjoiteta
+	Relations	Suhteet
+	Trajectories	Liikeradat
+	Appears	Ilmestyy
+	Disappears	Katoaa
+	Stops	Pysähtyy
+	Gets closer to	Lähestyy kohdetta
+	Stands still	Seisoo paikallaan
+	Moves steadily	Liikkuu tasaisesti
+	Speeds up	Kiihdyttää
+	Slows down	Hidastaa
+	Turns	Kääntyy
+	Left of	Vasemmalla kohteesta
+	Right of	Oikealla kohteesta
+	Overlaps	Peittää osittain
+	Moves away from	Etääntyy kohteesta
+	Add Markers	Lisää merkkejä
+	These may be the same object, hidden for a while:	Nämä voivat olla sama kohde, joka oli hetken piilossa:
+	Join Objects	Yhdistä kohteet
+	Motion on the picture: the movement of the camera is included.	Liike kuvassa: kameran liike on mukana.
+	Too many objects to compare with each other. Analyze fewer at once.	Liian monta kohdetta vertailtavaksi keskenään. Analysoi vähemmän kerralla.
+	Analyze the tracked objects to see results here.	Analysoi seuratut kohteet, niin tulokset näkyvät tässä.
+	Nothing was found.	Mitään ei löytynyt.
+	{shown} of {total} results	{shown}/{total} tulosta
+	Analyze Tracked Objects	Analysoi seuratut kohteet
+	Spatial Analysis Results	Tila-analyysin tulokset
+	Apply Spatial Findings	Käytä tila-analyysin tuloksia
+	Add Spatial Markers	Lisää tila-analyysin merkit
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-purku (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-purku (erillinen prosessi)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Asennettu rajoitettujen koodekkien paketti ({extras}) ei vastaa CFA4:ää ({base}). Päivitä molemmat yhdessä: {command}
+	Narration script	Selostuskäsikirjoitus
+	Plan delivery	Suunnittele luenta
+	Phrase	Lauseen osa
+	Length scale	Pituuskerroin
+	Pause in milliseconds	Tauko (ms)
+	Pronunciations, one per line: written = spoken	Ääntämykset, yksi riviä kohden: kirjoitettu = puhuttu
+	Target length (seconds)	Tavoitepituus (sekunteina)
+	Fit length	Sovita pituus
+	Save take	Tallenna otto
+	Send to Text to Speech	Lähetä puhesynteesiin
+	The length fits	Pituus sopii
+	Tempo adjusted to the length	Tempo sovitettu pituuteen
+	A shorter text is needed	Tarvitaan lyhyempi teksti
+	A longer text is needed	Tarvitaan pidempi teksti
+	Length scale and pause must be numbers	Pituuskertoimen ja tauon on oltava lukuja
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Otto {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Viittomakielivideo on kanavalla 15 SLVS-tunnisteella, kelvollisella lohkon otsakkeella ja sisältölistan Sign Language Video -metatiedoilla (RDD 52 kohta 10.3.3 ja liite A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstruktio
+	Check Dataset…	Tarkista tietojoukko…
+	Choose the folder of a COLMAP dataset.	Valitse COLMAP-tietojoukon kansio.
+	Starting a reconstruction is not available yet.	Rekonstruktiota ei voi vielä käynnistää.
+	Import Result…	Tuo tulos…
+	There are no reconstructions in this project.	Tässä projektissa ei ole rekonstruktioita.
+	There is no 3D preview yet.	3D-esikatselua ei vielä ole.
+	COLMAP dataset folder	COLMAP-tietojoukon kansio
+	Reconstruction result folder	Rekonstruktion tuloskansio
+	{images} images, {cameras} cameras, {points} points	{images} kuvaa, {cameras} kameraa, {points} pistettä
+	Expected time: not measured	Arvioitu aika: ei mitattu
+	Gaussian points: {n}	Gaussin pisteet: {n}
+	Files are missing	Tiedostoja puuttuu
+	The size of the scene is not known.	Kohtauksen kokoa ei tiedetä.
+	Check Reconstruction Dataset	Tarkista rekonstruktion tietojoukko
+	Import Reconstruction	Tuo rekonstruktio
+	List Reconstructions	Luettele rekonstruktiot
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videoeditori
+	Linux video editor under development	Kehitteillä oleva Linux-videoeditori
+	video;editor;film;timeline;color;grading;nle;	video;editori;elokuva;aikajana;väri;väriluokittelu;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	lyhyt;pysty;reels;shorts;tiktok;klippi;video;
+	video;video editor;timeline;color grading;nle;	video;videoeditori;aikajana;väriluokittelu;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 on kehitteillä oleva natiivi videoeditori Ubuntu 26.04:lle AMD64-järjestelmissä. Siinä on aikajanaan perustuva leikkausnäkymä, median paikallinen tuonti ja vienti sekä työkalut kuvan ja äänen käsittelyyn. Sovellusta kehitetään erillään alkuperäisestä projektistaan, eikä tätä kehitysversiota ole vielä hyväksytty yleiseen julkaisuun.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Muuta CFA4:n järjestelmäasetuksia (GPU-käyttöoikeus, VA-API-ajurit, ohjauspulttien udev-sääntö, valinnainen salattu salaisuuksien holvi, tehtäväjonon PostgreSQL-palvelin ja tekoälytoiminnot)
+	CFA4 needs your password to apply the change you approved	CFA4 tarvitsee salasanasi hyväksymäsi muutoksen tekemiseen
+	CFA4 Quick Clip	CFA4 Pikaleike
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Ilmanvastus
+	Check narration	Tarkista selostus
+	The sequence has no narration clips	Jaksossa ei ole selostusleikkeitä
+	Narration {n}	Selostus {n}
+	Partly	Osittain
+	Differs	Poikkeaa
+	Cannot be checked	Ei voi tarkistaa
+	Captions and speech	Tekstitykset ja puhe
+	Speech length	Puheen pituus
+	Protected content in the audio	Suojattu sisältö äänessä
+	Character voice	Hahmon ääni
+	Audio and picture offset	Äänen ja kuvan siirtymä
+	The voice gave no word times	Ääni ei antanut sanojen aikoja
+	There are no captions over the narration	Selostuksen päällä ei ole tekstityksiä
+	The captions and the speech say different words	Tekstityksissä ja puheessa on eri sanat
+	A caption starts more than 200 ms from its speech	Tekstitys alkaa yli 200 ms päässä puheestaan
+	The captions follow the speech	Tekstitykset seuraavat puhetta
+	The speech is within 5% of the target length	Puhe on enintään 5 % päässä tavoitepituudesta
+	The speech misses the target length by more than 5%	Puhe poikkeaa tavoitepituudesta yli 5 %
+	No target length was given	Tavoitepituutta ei annettu
+	The narration audio has no transcript	Selostuksen äänestä ei ole litterointia
+	Some protected content was not recognised in the audio	Osaa suojatusta sisällöstä ei tunnistettu äänestä
+	The protected content is recognised in the audio	Suojattu sisältö tunnistetaan äänestä
+	There are no character voice profiles	Hahmojen ääniprofiileja ei ole
+	Audio and picture offset needs a person to review it	Ihmisen on tarkistettava äänen ja kuvan siirtymä
+	Explanation	Selitys
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-näkymän tilannekuva
+	Evaluate 3D Scene	Arvioi 3D-näkymä
+	Set Virtual Camera	Aseta virtuaalikamera
+	Remove Virtual Camera	Poista virtuaalikamera
+	Set 3D Light	Aseta 3D-valo
+	Remove 3D Light	Poista 3D-valo
+	Set 3D Scene Node	Aseta 3D-kohtauksen solmu
+	Remove 3D Scene Node	Poista 3D-kohtauksen solmu
+	Add 3D Animation Track	Lisää 3D-animaatioraita
+	Set 3D Keyframe	Aseta 3D-avainruutu
+	Remove 3D Keyframe	Poista 3D-avainruutu
+	Set 3D Viewport State	Aseta 3D-näkymän tila
+	Set 3D Selection	Aseta 3D-valinta
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Törmää lattiaan
+	Floor Position	Lattian sijainti
+	Bounciness	Kimmoisuus
+	Friction	Kitka
+	This camera has no permanent identifier; its device number can change.	Tällä kameralla ei ole pysyvää tunnistetta; laitenumero voi muuttua.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Ensin minimi, sitten maksimi
+	Maximum then Minimum	Ensin maksimi, sitten minimi
+	Color and Alpha	Väri ja alfa
+	Picture (lip sync)	Kuva (huulisynkronointi)
+	Lip sync is not available yet	Huulisynkronointi ei ole vielä käytettävissä
+	AI service: compute capability {version}	Tekoälypalvelu: laskentakyky {version}
+	Activate Skill	Aktivoi skill
+	Deactivate Skill	Poista skill käytöstä
+	Delete Skill	Poista skill
+	Evaluate Skill Gate	Arvioi skillin laatuportti
+	Import Skill…	Tuo skill…
+	Install Skill into Harness	Asenna skill harnessiin
+	Uninstall Skill from Harness	Poista skill harnessista
+	List Skills	Luettele skillit
+	Quarantine Skill	Aseta skill karanteeniin
+	Release Skill from Quarantine	Vapauta skill karanteenista
+	Scan Skill for Security Issues	Tarkista skillin tietoturva
+	Skill Report	Skill-raportti
+	Skill State	Taidon tila
+	Validate Skill	Validoi skill
+	Quarantined	Karanteenissa
+skills.error	AUDIT_UNAVAILABLE	Auditointilokiin ei voi kirjoittaa, joten toimintoa ei voida suorittaa.
+skills.error	SCANNER_MISSING	Tietoturvaskanneria ei ole asennettu; tarkistusta ei suoritettu.
+skills.error	SKILLQA_BAD_ARGUMENTS	Virheelliset parametrit.
+skills.error	SKILLQA_INTERNAL	Skill-tarkistuksen sisäinen virhe.
+skills.error	SKILLQA_OUTPUT_INVALID	Skill-tarkistuksen tuloste on virheellinen eikä sitä hyväksytä.
+skills.error	SKILLQA_POLICY_INVALID	Laatuportin sääntötiedosto on virheellinen.
+skills.error	SKILLQA_REVIEW_INVALID	Tarkastustodistus on virheellinen.
+skills.error	SKILLQA_TIMEOUT	Skill-tarkistus ylitti aikarajan.
+skills.error	SKILL_AMBIGUOUS_ID	Tunniste vastaa useaa skilliä; anna siitä enemmän.
+skills.error	SKILL_BAD_TRANSITION	Toiminto ei ole sallittu nykyisestä tilasta.
+skills.error	SKILL_BLOCKED	Laatuportti esti skillin; sitä ei voi ottaa käyttöön.
+skills.error	SKILL_CONFIRM_REQUIRED	Toiminto vaatii nimenomaisen vahvistuksen.
+skills.error	SKILL_INVALID_ARCHIVE	Skill-paketti on virheellinen tai lukukelvoton.
+skills.error	SKILL_IO_ERROR	Tiedostotoiminto epäonnistui skilliä hallittaessa.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill ylittää sallitun koon tai tiedostomäärän.
+skills.error	SKILL_NOT_FOUND	Skilliä ei löytynyt.
+skills.error	SKILL_PATH_ESCAPE	Skill poistuisi omasta hakemistostaan (kielletty polku tai symbolinen linkki).
+skills.error	SKILL_UNKNOWN_ID	Rekisterissä ei ole skilliä tällä tunnisteella.
+	Files	Tiedostot
+	Validated	Vahvistettu
+	Reviewed	Tarkistettu
+	Review queue	Tarkistusjono
+	Released	Vapautettu
+	Skill Manager	Skillien hallinta
+	Import File…	Tuo tiedosto…
+	Import Folder…	Tuo kansio…
+	Finding	Havainto
+	Harness	Harness
+	Uninstall…	Poista asennus…
+	Installs	Asennukset
+	Scan	Skannaa
+	Evaluate gate	Arvioi laatuportti
+	Deactivate	Poista käytöstä
+	Quarantine…	Siirrä karanteeniin…
+	Activate…	Ota käyttöön…
+	Release…	Vapauta…
+	Release this skill from quarantine?	Vapautetaanko tämä skill karanteenista?
+	Delete this skill and its reports? This cannot be undone.	Poistetaanko tämä skill ja sen raportit? Toimintoa ei voi perua.
+	Working…	Käsitellään…
+	No skills. Import a skill file or folder.	Ei skillejä. Tuo skill-tiedosto tai -kansio.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Raportti näyttää skillin sellaisena kuin se oli raportin luontihetkellä; laatuportin arviointi luo uuden.
+	Changes since the previous version:	Muutokset edelliseen versioon:
+	Allowed tools	Sallitut työkalut
+	Reason for quarantine:	Karanteenin syy:
+	The gate did not pass. Give the reason for overriding it:	Laatuporttia ei läpäisty. Anna syy sen ohittamiseen:
+	Activate this skill?	Otetaanko tämä skill käyttöön?
+	User folder	Käyttäjän kansio
+	Project folder	Projektikansio
+	Install for Claude Code into:	Asenna Claude Codelle kohteeseen:
+	Skill Manager…	Skillien hallinta…
+skills.error	INSTALL_NOT_APPROVED	Skill ei läpäissyt laatuporttia, eikä sitä voi asentaa.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Tälle harnessille ei ole testattua asennuspolkua; vain Claude Coden skill-kansiota tuetaan.
+skills.error	INSTALL_EXISTS	Samanniminen skill on jo asennettu; se korvataan vain erillisestä pyynnöstä.
+skills.error	INSTALL_PATH_ESCAPE	Asennuskohde menisi sallitun skill-kansion ulkopuolelle.
+skills.error	INSTALL_HASH_MISMATCH	Sisältö poikkeaa tarkistetusta tilasta, toiminto keskeytettiin.
+skills.error	UNINSTALL_NOT_OURS	CFA4 ei asentanut tätä skilliä, joten sitä ei poisteta.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Asennettu kopio jäi, koska sitä on muutettu tai sitä ei voi poistaa. Tarkista käsin.
+skills.error	SKILL_STILL_INSTALLED	Skill on yhä asennettu eikä sitä voi hävittää. Poista asennus, poista käytöstä tai siirrä karanteeniin ensin.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Koeajo: skill {name} asennettaisiin kohteeseen {target} ({count} tiedostoa, {bytes} tavua). Mitään ei kirjoitettu.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Koeajo: kohteessa {target} on jo skill; se korvataan vain erillisestä pyynnöstä.
+skills.install	Install the skill {name} into {target}?	Asennetaanko skill {name} kohteeseen {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} asennettu kohteeseen {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Koeajo: skill {name} poistettaisiin kohteesta {target}. Mitään ei kirjoitettu.
+skills.install	Remove the skill {name} from {target}?	Poistetaanko skill {name} kohteesta {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu kohteesta {target}.
+	Coverage	Kattavuus
+	Exact name	Tarkka nimi
+	New executables	Uudet suoritettavat tiedostot
+	Origin	Alkuperä
+	Policy version	Sääntöversio
+	Quality gate	Laatuportti
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Muokkaa arvoa
+	Steps waiting for approval: {steps}	Hyväksyntää odottavat vaiheet: {steps}
+	Local AI Servers	Paikalliset tekoälypalvelimet
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Merkitse palvelin vain, jos se suorittaa mallinsa tällä tietokoneella. CFA4 ei voi tarkistaa tätä, ja sille lähettämäsi teksti päätyy sinne.
+	Models: {list}	Mallit: {list}
+	No local server found.	Paikallista palvelinta ei löytynyt.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Vain tämän tietokoneen osoite hyväksytään, esimerkiksi http://127.0.0.1:11434
+	Runs on this computer	Toimii tällä tietokoneella
+	Search for Local Servers	Etsi paikallisia palvelimia
+	Show Models	Näytä mallit
+	The program that talks to AI servers is not installed.	Tekoälypalvelimien kanssa viestivää ohjelmaa ei ole asennettu.
+	The request to the AI server failed.	Pyyntö tekoälypalvelimelle epäonnistui.
+	The server asks for a key, which is not supported yet.	Palvelin pyytää avainta, mitä ei vielä tueta.
+	The server does not answer.	Palvelin ei vastaa.
+	{model} (runs in a cloud)	{model} (toimii pilvessä)

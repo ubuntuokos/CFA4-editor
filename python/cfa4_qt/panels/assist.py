@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 
 from ..design import content_panels as CP
 from ..i18n import N_, fmt, tr
+from ..interaction.spin import CalcDoubleSpinBox
 
 TOGGLES: tuple[tuple[str, str], ...] = (
     ("falseColor", N_("False Color")),
@@ -183,7 +184,7 @@ class LevelsDialog(QDialog):
         self.show_levels(self.settings)
 
     def _spin(self, group: str, key: str, form: QFormLayout, label: str) -> None:
-        spin = QDoubleSpinBox(self)
+        spin = CalcDoubleSpinBox(self)
         spin.setObjectName(f"dialog.assistLevels.{group}.{key}")
         spin.setRange(0.0, MAX_LEVEL)
         spin.setDecimals(2)

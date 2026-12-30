@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-GPU-001",
+      "version": 1,
+      "title": "NVIDIA-útnak van AMD/Intel- vagy CPU-párja (R5.3)",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "kézi + új"
+    },
+    {
+      "id": "CAR-GPU-002",
+      "version": 1,
+      "title": "eszközfelismerés a referenciagépen",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "meglévő: cfa4-doctor, új bővítés"
+    }
+  ]
+}

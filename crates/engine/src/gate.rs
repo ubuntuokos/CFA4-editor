@@ -4,7 +4,7 @@
 //! * The production state is stored as JSON on the active sequence's project item (`gate.production`
 //!   metadata), so it is saved with the project, undoable, and the timeline stays the source of truth.
 //! * The decisions that belong to a person (`gate.review`, `gate.promote`, `gate.notApplicable`) are
-//!   `human_only` (R5.12, ADR 0017; the owner approved the registry change): the shared entry point refuses
+//!   `human_only` (R5.12, ADR 0026; the owner approved the registry change): the shared entry point refuses
 //!   them, only the GUI's own gesture path (`Session::execute_human`) runs them.
 //! * Nothing runs a provider: a stage without its media reports WAITING_FOR_MEDIA, never a pass.
 

@@ -1,10 +1,15 @@
 //! DV export (DV-5b): DV / DVCAM or DVCPRO 25 frames by `cfa4-dv`'s encoder in a QuickTime
 //! movie (`dvc ` at 525 lines, `dvcp` at 625 lines, `dvpp` for DVCPRO 25) with the sound as a
 //! PCM track. The frames carry silent DV audio blocks, as camcorder-free DV in QuickTime does.
+//! DV-5f adds DVCPRO 50 (`dv5n` / `dv5p`, 720 × 480 / 720 × 576) and DVCPRO HD (`dvh6` 1280 ×
+//! 1080 at 29.97, `dvh5` 1440 × 1080 at 25, `dvhp` / `dvhq` 960 × 720 at 59.94 / 50, always
+//! 16:9), the same way.
 //!
 //! A path ending in `.dv` or `.dif` writes a raw DIF stream instead: the sound (two channels of
-//! 16-bit PCM at 48 kHz, what [`normalize`] asks the mixer for) goes into the audio blocks of
-//! the frames themselves, as a camcorder records it.
+//! 16-bit PCM at 48 kHz, four for DVCPRO 50 and DVCPRO HD 1080i, what [`normalize`] asks the
+//! mixer for) goes into the audio blocks of the frames themselves, as a camcorder records it.
+//! DVCPRO HD 720p has no sound in its raw frames (QuickTime only), and `.avi` is for DV and
+//! DVCPRO 25.
 //!
 //! A path ending in `.avi` writes an AVI (AVI-W2, `cfa4_avi::Writer`): type 2 by default (a video
 //! stream of DIF frames, `dvsd` or `dv25`, and the sound as a PCM stream, one chunk of exactly the
@@ -24,13 +29,40 @@ use cfa4_time::FrameRate;
 
 use crate::{AudioCodec, EncodedPacket, EncoderFrame, ExportError, ExportSettings, Format, Out, Result, SampleFormat, VideoEncoder};
 
-/// The DV flavour named by [`ExportSettings::dv_profile`]: `dvcpro` is DVCPRO 25, anything else
-/// DV / DVCAM.
+/// The DV flavour named by [`ExportSettings::dv_profile`]: `dvcpro` is DVCPRO 25, `dvcpro50`
+/// DVCPRO 50, `dvcprohd` DVCPRO HD, anything else DV / DVCAM.
 pub fn dv_profile(name: &str) -> DvFormat {
     match name.to_ascii_lowercase().replace([' ', '-', '_'], "").as_str() {
         "dvcpro" | "dvcpro25" => DvFormat::Dvcpro25,
+        "dvcpro50" | "dv50" => DvFormat::Dvcpro50,
+        "dvcprohd" | "dvcpro100" | "dvhd" => DvFormat::DvcproHd,
         _ => DvFormat::Dv25,
     }
+}
+
+/// The DV system and the DVCPRO HD layout of a picture size and rate for `format`, or why it can't
+/// be DV: DVCPRO HD is 1280 × 1080 at 29.97 fps, 1440 × 1080 at 25 fps (both interlaced), or
+/// 960 × 720 at 59.94 / 50 fps; every other flavour is the SD picture ([`dv_system`]).
+pub(crate) fn dv_geometry(format: DvFormat, w: u32, h: u32, rate: FrameRate) -> Result<(System, HdLayout)> {
+    if format != DvFormat::DvcproHd {
+        return Ok((dv_system(w, h, rate)?, HdLayout::default()));
+    }
+    match (w, h, rate.num, rate.den) {
+        (1280, 1080, 30000, 1001) => Ok((System::Lines525, HdLayout::Interlaced1080)),
+        (1440, 1080, 25, 1) => Ok((System::Lines625, HdLayout::Interlaced1080)),
+        (960, 720, 60000, 1001) => Ok((System::Lines525, HdLayout::Progressive720)),
+        (960, 720, 50, 1) => Ok((System::Lines625, HdLayout::Progressive720)),
+        _ => Err(ExportError::Unsupported(format!(
+            "DVCPRO HD pictures are 1280x1080 at 29.97 fps, 1440x1080 at 25 fps, or 960x720 at 59.94 or 50 fps, not {w}x{h} at {} fps",
+            rate.label()
+        ))),
+    }
+}
+
+/// Channel pairs the sound of a raw DV frame holds: DVCPRO 50 and DVCPRO HD 1080i carry two (four
+/// channels, as far as ffmpeg reads them), the others one.
+fn audio_pairs(config: &EncoderConfig) -> usize {
+    if config.has_audio() && config.format != DvFormat::Dv25 && config.format != DvFormat::Dvcpro25 { 2 } else { 1 }
 }
 
 /// The DV system of a picture size and rate, or why it can't be DV.
@@ -74,11 +106,12 @@ pub(crate) fn raw_dv(s: &ExportSettings) -> bool {
     container(s).is_some()
 }
 
-/// The settings of a raw DV export: its frames carry two channels of 16-bit PCM at 48 kHz.
+/// The settings of a raw DV export: its frames carry two channels of 16-bit PCM at 48 kHz (four
+/// for DVCPRO 50 and DVCPRO HD).
 pub(crate) fn normalize(s: &ExportSettings) -> ExportSettings {
     let mut s = s.clone();
     s.audio.sample_rate = Some(48_000);
-    s.audio.channels = 2;
+    s.audio.channels = if matches!(dv_profile(&s.dv_profile), DvFormat::Dvcpro50 | DvFormat::DvcproHd) { 4 } else { 2 };
     s.audio.codec = AudioCodec::Pcm;
     s.audio.set_sample_format(SampleFormat::Int16);
     s
@@ -96,7 +129,7 @@ pub(crate) struct DvRawMux {
     system: System,
     config: EncoderConfig,
     frames: VecDeque<Vec<u8>>,
-    audio: [VecDeque<i16>; 2],
+    audio: Vec<VecDeque<i16>>,
     sound: bool,
     index: u64,
     /// Time code of the first frame (frames at the DV rate) and whether it drops frames.
@@ -106,13 +139,22 @@ pub(crate) struct DvRawMux {
 
 impl DvRawMux {
     pub(crate) fn new(s: &ExportSettings, w: u32, h: u32, rate: FrameRate, sound: bool, timecode: (i64, bool)) -> Result<Self> {
-        let system = dv_system(w, h, rate)?;
+        let format = dv_profile(&s.dv_profile);
+        let (system, hd) = dv_geometry(format, w, h, rate)?;
         let container = container(s).ok_or_else(|| ExportError::Unsupported("a DV frame stream goes to a .dv, .dif or .avi path".into()))?;
         if s.dv_avi_type > 2 {
             return Err(ExportError::Unsupported(format!("DV in AVI is type 1 or 2, not {}", s.dv_avi_type)));
         }
-        let config = EncoderConfig { system, format: dv_profile(&s.dv_profile), aspect: Aspect::Ratio4x3, hd: HdLayout::default() };
-        let (frames, audio) = (VecDeque::new(), [VecDeque::new(), VecDeque::new()]);
+        if container != Container::Raw && !matches!(format, DvFormat::Dv25 | DvFormat::Dvcpro25) {
+            return Err(ExportError::Unsupported("DVCPRO 50 and DVCPRO HD go to QuickTime or a .dv / .dif stream, not to AVI".into()));
+        }
+        let aspect = if format == DvFormat::DvcproHd { Aspect::Ratio16x9 } else { Aspect::Ratio4x3 };
+        let config = EncoderConfig { system, format, aspect, hd };
+        if sound && !config.has_audio() {
+            return Err(ExportError::Unsupported("DVCPRO HD 720p frames carry no sound here: export it to QuickTime (a PCM track) or without sound".into()));
+        }
+        let frames = VecDeque::new();
+        let audio = (0..2 * audio_pairs(&config)).map(|_| VecDeque::new()).collect();
         let timecode = (timecode.0, timecode.1 && rate.supports_drop_frame());
         Ok(Self { out: Some(Out::create(s)?), avi: None, container, frame_w: w, frame_h: h, system, config, frames, audio, sound, index: 0, timecode, rate })
     }
@@ -131,12 +173,17 @@ impl DvRawMux {
         self.drain(false)
     }
 
-    /// Planar samples in -1..1 (a single channel goes to both).
+    /// Planar samples in -1..1 (a single channel goes to both of the first pair; the channels of
+    /// a further pair that the mix does not have are silent).
     pub(crate) fn write_audio(&mut self, planar: &[Vec<f32>]) -> Result<()> {
         let to_i16 = |v: f32| (v.clamp(-1.0, 1.0) * 32767.0).round() as i16;
+        let len = planar.first().map_or(0, Vec::len);
         for (c, q) in self.audio.iter_mut().enumerate() {
-            if let Some(ch) = planar.get(c).or_else(|| planar.first()) {
-                q.extend(ch.iter().map(|&v| to_i16(v)));
+            let ch = if c < 2 { planar.get(c).or_else(|| planar.first()) } else { planar.get(c) };
+            match ch {
+                Some(ch) => q.extend(ch.iter().map(|&v| to_i16(v))),
+                None if c >= 2 => q.extend(std::iter::repeat_n(0i16, len)),
+                None => {}
             }
         }
         self.drain(false)
@@ -154,7 +201,9 @@ impl DvRawMux {
             let mut pcm = None;
             if self.sound {
                 let take = |q: &mut VecDeque<i16>| q.drain(..n.min(q.len())).collect::<Vec<_>>();
-                let (l, r) = (take(&mut self.audio[0]), take(&mut self.audio[1]));
+                let channels: Vec<Vec<i16>> = self.audio.iter_mut().map(take).collect();
+                let silent = Vec::new();
+                let (l, r) = (channels.first().unwrap_or(&silent), channels.get(1).unwrap_or(&silent));
                 if self.container == Container::AviType2 {
                     // the sound is a stream of its own: the frame keeps its silent audio blocks
                     let mut bytes = Vec::with_capacity(n * 4);
@@ -164,7 +213,8 @@ impl DvRawMux {
                     }
                     pcm = Some(bytes);
                 } else {
-                    cfa4_dv::put_audio(&mut frame, self.system, n, [&l, &r]);
+                    let pairs: Vec<[&[i16]; 2]> = channels.chunks(2).map(|p| [&p[0][..], p.get(1).map_or(&[][..], |v| &v[..])]).collect();
+                    cfa4_dv::put_audio_pairs(&mut frame, self.system, n, &pairs);
                 }
             }
             cfa4_dv::put_timecode(&mut frame, self.system, tc);
@@ -302,17 +352,24 @@ struct DvEncoder {
 
 pub(crate) fn dv_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
     (format == Format::Dv).then(|| {
-        let system = dv_system(w, h, rate)?;
+        let format = dv_profile(&s.dv_profile);
+        let (system, hd) = dv_geometry(format, w, h, rate)?;
         let aspect = match crate::mpeg2_aspect(w, h, s.pixel_aspect) {
+            _ if format == DvFormat::DvcproHd => Aspect::Ratio16x9,
             cfa4_mpeg2v::encode::AspectRatio::Dar16x9 => Aspect::Ratio16x9,
             _ => Aspect::Ratio4x3,
         };
-        let format = dv_profile(&s.dv_profile);
-        let enc = Encoder::new(EncoderConfig { system, format, aspect, hd: HdLayout::default() }).map_err(|e| ExportError::Encode(e.to_string()))?;
-        let fourcc = FourCc(match (format, system) {
-            (DvFormat::Dvcpro25, _) => *b"dvpp",
-            (_, System::Lines525) => *b"dvc ",
-            (_, System::Lines625) => *b"dvcp",
+        let enc = Encoder::new(EncoderConfig { system, format, aspect, hd }).map_err(|e| ExportError::Encode(e.to_string()))?;
+        let fourcc = FourCc(match (format, system, hd) {
+            (DvFormat::Dvcpro25, _, _) => *b"dvpp",
+            (DvFormat::Dvcpro50, System::Lines525, _) => *b"dv5n",
+            (DvFormat::Dvcpro50, System::Lines625, _) => *b"dv5p",
+            (DvFormat::DvcproHd, System::Lines525, HdLayout::Interlaced1080) => *b"dvh6",
+            (DvFormat::DvcproHd, System::Lines625, HdLayout::Interlaced1080) => *b"dvh5",
+            (DvFormat::DvcproHd, System::Lines525, HdLayout::Progressive720) => *b"dvhp",
+            (DvFormat::DvcproHd, System::Lines625, HdLayout::Progressive720) => *b"dvhq",
+            (_, System::Lines525, _) => *b"dvc ",
+            (_, System::Lines625, _) => *b"dvcp",
         });
         Ok(Box::new(DvEncoder { enc, fourcc, w, h, rate, y: Vec::new(), u: Vec::new(), v: Vec::new() }) as Box<dyn VideoEncoder>)
     })
@@ -331,13 +388,19 @@ impl VideoEncoder for DvEncoder {
         self.y.resize(w * h, 0);
         self.u.resize(cw * h, 128);
         self.v.resize(cw * h, 128);
-        crate::rgba_to_yuv422_601(f.rgba, w, h, 0, &mut self.y, &mut self.u, &mut self.v);
-        let chroma = self.enc.config().chroma();
-        let (cb, cr) = match chroma {
+        let cfg = *self.enc.config();
+        if cfg.format == DvFormat::DvcproHd {
+            // DVCPRO HD is BT.709 (the decoder reads it so)
+            crate::rgba_to_yuv422_8(f.rgba, w, h, &mut self.y, &mut self.u, &mut self.v);
+        } else {
+            crate::rgba_to_yuv422_601(f.rgba, w, h, 0, &mut self.y, &mut self.u, &mut self.v);
+        }
+        let (cb, cr) = match cfg.chroma() {
             cfa4_dv::ChromaFormat::Yuv411 => (halve_columns(&self.u, cw, h), halve_columns(&self.v, cw, h)),
-            _ => (halve_rows(&self.u, cw, h), halve_rows(&self.v, cw, h)),
+            cfa4_dv::ChromaFormat::Yuv422 => (self.u.clone(), self.v.clone()),
+            cfa4_dv::ChromaFormat::Yuv420 => (halve_rows(&self.u, cw, h), halve_rows(&self.v, cw, h)),
         };
-        let input = EncoderInput { y: &self.y, cb: &cb, cr: &cr, audio: None, timecode: None };
+        let input = EncoderInput { y: &self.y, cb: &cb, cr: &cr, audio: None, more_audio: &[], timecode: None };
         let data = self.enc.encode(&input).map_err(|e| ExportError::Encode(e.to_string()))?;
         Ok(vec![EncodedPacket { data, key: true, duration: self.rate.den as u32, composition_offset: 0 }])
     }
@@ -483,6 +546,124 @@ mod tests {
                 assert!(txt.contains("dvvideo") && txt.contains("pcm_s16le,48000,2"), "{path}: ffprobe says {txt}");
             }
         }
+    }
+
+    /// DV-5f: DVCPRO 50 and DVCPRO HD in QuickTime (`dv5n`, `dv5p`, `dvh6`, `dvh5`, `dvhp`, `dvhq`)
+    /// and, with four channels of sound in the frames, as raw DIF streams.
+    #[test]
+    fn exports_dvcpro_50_and_hd() {
+        use crate::{AudioCodec, AudioSettings, Progress, export};
+        use cfa4_media::FrameRequest;
+        use cfa4_time::{TICKS_PER_SECOND, Tick};
+        let pal = FrameRate::new(25, 1);
+        let ntsc = FrameRate::new(30000, 1001);
+        let cases = [
+            ("dvcpro50", (720, 480), ntsc, "dv5n", 240_000usize),
+            ("dvcpro50", (720, 576), pal, "dv5p", 288_000),
+            ("dvcprohd", (1280, 1080), ntsc, "dvh6", 480_000),
+            ("dvcprohd", (1440, 1080), pal, "dvh5", 576_000),
+            ("dvcprohd", (960, 720), FrameRate::new(60000, 1001), "dvhp", 240_000),
+            ("dvcprohd", (960, 720), FrameRate::new(50, 1), "dvhq", 288_000),
+        ];
+        for (profile, size, rate, tag, frame_bytes) in cases {
+            let dir = std::env::temp_dir().join(format!("fc-export-dv50hd-{}", std::process::id()));
+            std::fs::create_dir_all(&dir).unwrap();
+            let hd720 = size.1 == 720;
+            for raw in [false, true] {
+                let (p, seq, m) = crate::tests::project();
+                let path = dir
+                    .join(format!("{profile}-{}x{}-{rate_n}.{}", size.0, size.1, if raw { "dv" } else { "mov" }, rate_n = rate.num))
+                    .to_string_lossy()
+                    .to_string();
+                let s = ExportSettings {
+                    format: Format::Dv,
+                    path: path.clone(),
+                    dv_profile: profile.into(),
+                    frame_size: Some(size),
+                    frame_rate: Some(rate),
+                    audio: AudioSettings { codec: AudioCodec::Pcm, sample_rate: Some(48_000), channels: 2, bits: 16, ..Default::default() },
+                    ..Default::default()
+                };
+                if raw && hd720 {
+                    let err = export(&p, seq, &s, &m, &Progress::default()).unwrap_err();
+                    assert!(err.to_string().contains("720p"), "{path}: {err}");
+                    continue;
+                }
+                export(&p, seq, &s, &m, &Progress::default()).unwrap();
+                let bytes: std::sync::Arc<[u8]> = std::fs::read(&path).unwrap().into();
+                if raw {
+                    assert_eq!(bytes.len() % frame_bytes, 0, "{path}");
+                }
+                let src = cfa4_codecs::open_bytes(if raw { "out.dv" } else { "out.mov" }, bytes).unwrap();
+                let info = src.info();
+                let v = info.video.clone().unwrap();
+                assert_eq!((v.width, v.height, v.frame_rate), (size.0, size.1, rate), "{path}");
+                assert!(v.codec.contains("DVCPRO"), "{path}: {}", v.codec);
+                let f = src.video_frame(FrameRequest::full(Tick(TICKS_PER_SECOND / 2))).unwrap().to_rgba8();
+                let mid = ((size.1 as usize / 2) * size.0 as usize + size.0 as usize / 2) * 4;
+                assert!(f[mid] > 200 && f[mid + 1] < 60 && f[mid + 2] < 60, "{path}: red matte reads {:?}", &f[mid..mid + 4]);
+                let a = src.audio(0, 24_000, 48_000).unwrap();
+                assert!((a.peaks()[0] - 0.5).abs() < 0.05, "{path}: tone at -6 dB");
+                if raw {
+                    assert_eq!(info.audio().map(|a| a.channels), Some(4), "{path}: four channels in the frames");
+                    assert!((a.peaks()[1] - 0.5).abs() < 0.05, "{path}: tone on the second channel");
+                }
+                if let Some(ffprobe) = cfa4_testkit::ffprobe_or_skip("export dvcpro 50 hd") {
+                    let out = std::process::Command::new(ffprobe)
+                        .args([
+                            "-v",
+                            "error",
+                            "-select_streams",
+                            if raw { "a" } else { "v:0" },
+                            "-show_entries",
+                            if raw { "stream=sample_rate,channels" } else { "stream=codec_name,codec_tag_string,pix_fmt" },
+                            "-of",
+                            "csv=p=0",
+                            &path,
+                        ])
+                        .output()
+                        .unwrap();
+                    let txt = String::from_utf8_lossy(&out.stdout).into_owned();
+                    if raw {
+                        assert!(txt.lines().filter(|l| *l == "48000,2").count() >= 2, "{path}: ffprobe says {txt}");
+                    } else {
+                        assert!(txt.starts_with("dvvideo") && txt.contains(tag) && txt.contains("yuv422p"), "{path}: ffprobe says {txt}");
+                    }
+                }
+            }
+        }
+    }
+
+    /// DVCPRO 50 and HD do not go to AVI (that is DV and DVCPRO 25).
+    #[test]
+    fn dvcpro_50_in_avi_is_refused() {
+        use crate::{Progress, export};
+        let (p, seq, m) = crate::tests::project();
+        let path = std::env::temp_dir().join(format!("fc-export-dv50avi-{}.avi", std::process::id())).to_string_lossy().to_string();
+        let s = ExportSettings {
+            format: Format::Dv,
+            path,
+            dv_profile: "dvcpro50".into(),
+            frame_size: Some((720, 576)),
+            frame_rate: Some(FrameRate::new(25, 1)),
+            ..Default::default()
+        };
+        let err = export(&p, seq, &s, &m, &Progress::default()).unwrap_err();
+        assert!(err.to_string().contains("AVI"), "{err}");
+    }
+
+    #[test]
+    fn dvcpro_50_and_hd_pictures_and_containers() {
+        assert_eq!(dv_profile("DVCPRO 50"), DvFormat::Dvcpro50);
+        assert_eq!(dv_profile("dvcpro-hd"), DvFormat::DvcproHd);
+        let ntsc = FrameRate::new(30000, 1001);
+        assert!(dv_geometry(DvFormat::DvcproHd, 1280, 1080, ntsc).is_ok());
+        assert!(dv_geometry(DvFormat::DvcproHd, 1920, 1080, ntsc).is_err());
+        assert!(dv_geometry(DvFormat::Dvcpro50, 720, 480, ntsc).is_ok());
+        assert!(dv_geometry(DvFormat::Dvcpro50, 1280, 1080, ntsc).is_err());
+        let s = ExportSettings { format: Format::Dv, dv_profile: "dvcpro50".into(), ..Default::default() };
+        assert_eq!(normalize(&s).audio.channels, 4);
+        assert_eq!(normalize(&ExportSettings { format: Format::Dv, ..Default::default() }).audio.channels, 2);
     }
 
     /// A sequence exported as DV in AVI, type 2 (video and PCM streams) and type 1 (`iavs`): read

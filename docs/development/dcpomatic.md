@@ -153,7 +153,7 @@ the real engine and the export queue against fake tools.
 ## In the package (phase 5)
 
 Only the `.deb` carries DCP-o-matic (plan D9; CFA4-DCPOMATIC-002 D8 keeps it so beside FINAL-PLAN L-15); the
-tarball, the AppImage and the Flatpak do not. There `dcpomatic.status` answers `"notInThisPackage": true` (no
+tarball does not. There `dcpomatic.status` answers `"notInThisPackage": true` (no
 `/usr/lib/cfa4/dcpomatic` at all and no `CFA4_DCPOMATIC_BIN_DIR`), and the greyed menu items say "DCP-o-matic is
 only available in CFA4's .deb package." instead of "missing or damaged" (CFA4-DCPOMATIC-002 K5, D6). The `.deb` holds it in `/usr/lib/cfa4/dcpomatic/`:
 
@@ -214,15 +214,14 @@ passed `full-integrity` (16 findings, none failing), and the encrypted DCP with 
 
 ### Package contents inventory (FINAL-PLAN L-16, CFA4-DCPOMATIC-002 K5)
 
-The DCP-o-matic rows of the package contents inventory, in the L-16 form. Flatpak permissions do not apply:
-no Flatpak carries it (D8). *Base* or *optional* is L-24: nothing of DCP-o-matic is a separate download. The last
+The DCP-o-matic rows of the package contents inventory, in the L-16 form. *Base* or *optional* is L-24: nothing of DCP-o-matic is a separate download. The last
 column is L-33.
 
-| Content | `.deb` | tar.gz | AppImage | Flatpak | Installed at | Test step | Base / optional | Gate → workflow → evidence |
-|---|---|---|---|---|---|---|---|---|
-| The four tools (`dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli`, `dcpomatic2_openssl`) and their links | yes | no (D8) | no (D8) | no (D8) | `/usr/lib/cfa4/dcpomatic/bin/`, links in `/usr/lib/cfa4/dcpomatic/` | `packaging/linux/test-dcpomatic-install.sh`; `verify_cfa4_packages.py` `verify_dcpomatic` | base | package test → `dcpomatic.yml` → log of the step "Package test"; `.deb` audit → `cfa4-four-formats-hosted.yml` → `SHA256SUMS` and F5 report in the job summary |
-| The libraries of the pinned chain | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/lib/` | the same (every library resolves) | base | package test → `dcpomatic.yml` → the same log |
-| Fonts and libdcp data (language tags, schemas, ratings) | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/{dcpomatic2,libdcp}/` | the same (real SMPTE and Interop DCPs, `full-integrity`) | base | package test → `dcpomatic.yml` → the same log |
-| Licences and `BUILDINFO` | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/doc/` | `verify_dcpomatic` | base | `.deb` audit → `cfa4-four-formats-hosted.yml` → its log |
-| GPL source of all of it | released beside the `.deb` | | | | `cfa4-VERSION-dcpomatic-DCPVERSION-source.tar.gz` in `SHA256SUMS` | `verify_dcpomatic_source`, `scripts/release/test_four_formats.py` | beside the package | `verify_dcpomatic_source` → `cfa4-four-formats-hosted.yml` → its log and `SHA256SUMS` |
-| The CFA4 Qt and engine code for DCP-o-matic, and its translations | yes | yes | yes | yes | with the rest of CFA4 | `python/tests/test_qt_dcpomatic.py`, `python/tests/test_i18n_dcpomatic.py`; without the tools the items say why (D6) | base | Python tests → `ci-linux.yml` (`cfa4-full-validation`) → its log; the real-engine DCP test of `test_qt_dcpomatic.py` runs only by hand |
+| Content | `.deb` | tar.gz | Installed at | Test step | Base / optional | Gate → workflow → evidence |
+|---|---|---|---|---|---|---|
+| The four tools (`dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli`, `dcpomatic2_openssl`) and their links | yes | no (D8) | `/usr/lib/cfa4/dcpomatic/bin/`, links in `/usr/lib/cfa4/dcpomatic/` | `packaging/linux/test-dcpomatic-install.sh`; `verify_cfa4_packages.py` `verify_dcpomatic` | base | package test → `dcpomatic.yml` → log of the step "Package test"; `.deb` audit → `cfa4-four-formats-hosted.yml` → `SHA256SUMS` and F5 report in the job summary |
+| The libraries of the pinned chain | yes | no | `/usr/lib/cfa4/dcpomatic/lib/` | the same (every library resolves) | base | package test → `dcpomatic.yml` → the same log |
+| Fonts and libdcp data (language tags, schemas, ratings) | yes | no | `/usr/lib/cfa4/dcpomatic/share/{dcpomatic2,libdcp}/` | the same (real SMPTE and Interop DCPs, `full-integrity`) | base | package test → `dcpomatic.yml` → the same log |
+| Licences and `BUILDINFO` | yes | no | `/usr/lib/cfa4/dcpomatic/share/doc/` | `verify_dcpomatic` | base | `.deb` audit → `cfa4-four-formats-hosted.yml` → its log |
+| GPL source of all of it | released beside the `.deb` | | `cfa4-VERSION-dcpomatic-DCPVERSION-source.tar.gz` in `SHA256SUMS` | `verify_dcpomatic_source`, `scripts/release/test_four_formats.py` | beside the package | `verify_dcpomatic_source` → `cfa4-four-formats-hosted.yml` → its log and `SHA256SUMS` |
+| The CFA4 Qt and engine code for DCP-o-matic, and its translations | yes | yes | with the rest of CFA4 | `python/tests/test_qt_dcpomatic.py`, `python/tests/test_i18n_dcpomatic.py`; without the tools the items say why (D6) | base | Python tests → `ci-linux.yml` (`cfa4-full-validation`) → its log; the real-engine DCP test of `test_qt_dcpomatic.py` runs only by hand |

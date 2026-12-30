@@ -1070,6 +1070,7 @@
 	Size	Ukuran
 	Corner Radius	Radius Sudut
 	Polygon Sides	Sisi Poligon
+	Trim Path	Pangkas jalur
 	Fill	Isian
 	Stroke	Garis Tepi
 	Stroke 2	Garis Tepi 2
@@ -2410,6 +2411,7 @@
 	Rack	Pergeseran
 	Show Home	Tampilkan Beranda
 	Show Mask Tracker Preview	Tampilkan Pratinjau Pelacak Masker
+	Desktop notifications for long work and decisions	Notifikasi desktop untuk pekerjaan lama dan keputusan
 	Show Only Noise	Tampilkan Hanya Derau
 	Show Open Dialog	Tampilkan Dialog Buka
 	Show Project Load Error Dialog	Tampilkan Dialog Galat Memuat Proyek
@@ -6137,7 +6139,7 @@
 	Size limit	Batas ukuran
 	Size reported	Ukuran yang dilaporkan
 	Terms	Ketentuan
-	Target	Target
+	Target	Sasaran
 	Only project metadata	Hanya metadata proyek
 	File: {path}	Berkas: {path}
 	Metadata (oEmbed)	Metadata (oEmbed)
@@ -6449,77 +6451,75 @@
 	Spectrogram	Spektrogram
 	No audio to show	Tidak ada audio untuk ditampilkan
 	Sequence mix	Campuran sekuens
-	Create project	Create project
+	Create project	Buat proyek
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
+	Approve project	Setujui proyek
+	Cancel execution	Batalkan eksekusi
+	Kill Switch	Penghentian darurat
+	No creative project yet.	Belum ada proyek kreatif.
+	Project id	ID proyek
+	Project id and title are required.	ID dan judul proyek wajib diisi.
+	Waiting for approval	Menunggu persetujuan
+	Waiting for approval: {ids}	Menunggu persetujuan: {ids}
+	Active step: {id}	Langkah aktif: {id}
 	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
 	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Hybrid	Hibrida
+	Proposal	Usulan
+	No canvas yet.	Belum ada kanvas.
+	New payload	Muatan baru
+	Preview impact	Pratinjau dampak
+	Apply to selected object	Terapkan ke objek terpilih
+	Restore version	Pulihkan versi
+	Impact preview	Pratinjau dampak
+	Impact: {n} objects	Dampak: {n} objek
+	{n} canvas objects	{n} objek kanvas
+	No skills yet.	Belum ada keterampilan.
+	Skill id	ID keterampilan
+	Skill name	Nama keterampilan
+	Import skill	Impor keterampilan
+	Review selected	Tinjau yang dipilih
+	Make available	Sediakan
+	Skill id and name are required.	ID dan nama keterampilan wajib diisi.
+	{n} skill versions, {blocked} blocked	{n} versi keterampilan, {blocked} diblokir
+	Model recommendation	Rekomendasi model
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 tidak mendistribusikan model. Setiap unduhan Anda mulai sendiri. Hanya Anda yang memutuskan apakah menerima lisensi model. Penyuntingan manual tetap berjalan tanpa model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Fungsi: {function}. Perangkat keras: {hardware}. Sumber: {source}. Lisensi: {license}.
+	Create Creative Project	Buat proyek kreatif
+	List Creative Projects	Daftar proyek kreatif
+	Load Creative Project	Muat proyek kreatif
+	Creative Project State	Status proyek kreatif
+	Change Creative Project State	Ubah status proyek kreatif
+	Approve Creative Project	Setujui proyek kreatif
+	Creative Project Snapshot	Cuplikan proyek kreatif
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Status alur kerja kreatif
+	Start Creative Execution	Mulai eksekusi kreatif
+	Pause Creative Execution	Jeda eksekusi kreatif
+	Resume Creative Execution	Lanjutkan eksekusi kreatif
+	Cancel Creative Execution	Batalkan eksekusi kreatif
+	Start Creative Step	Mulai langkah kreatif
+	Complete Creative Step	Selesaikan langkah kreatif
+	Creative Kill Switch	Penghentian darurat kreatif
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Daftar usulan kreatif
+	Approve Creative Proposal	Setujui usulan kreatif
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Tinjau keterampilan kreatif
+	Make Creative Skill Available	Sediakan keterampilan kreatif
+	Run Creative Skill	Jalankan keterampilan kreatif
+	List Creative Skills	Daftar keterampilan kreatif
+	Creative Canvas State	Status kanvas kreatif
+	Insert Canvas Object	Sisipkan objek kanvas
+	Link Canvas Objects	Tautkan objek kanvas
+	Preview Canvas Impact	Pratinjau dampak kanvas
+	Apply Canvas Change	Terapkan perubahan kanvas
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Urungkan perubahan kanvas
+	Restore Canvas Version	Pulihkan versi kanvas
+	Recommend Creative Model	Rekomendasikan model kreatif
 	AI	Kecerdasan buatan
 	Kind	Jenis
 	Object	Objek
@@ -6535,6 +6535,14 @@
 	No changes	Tidak ada perubahan
 	The project changed; this plan was not applied.	Proyek berubah; rencana ini tidak diterapkan.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Pilihan perangkat
+	Preview and compositing	Pratinjau dan kompositing
+	CPU only	Hanya CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Izinkan backend khusus vendor (seperti dekoder NVIDIA)
+	Reset to Automatic	Setel ulang ke Otomatis
+	A change applies after CFA4 restarts.	Perubahan berlaku setelah CFA4 dimulai ulang.
+	The saved choices cannot be used: {warning}	Pilihan tersimpan tidak dapat digunakan: {warning}
+	The choice was not saved: {error}	Pilihan tidak disimpan: {error}
 	Add 3D Light	Tambah lampu 3D
 	Add 3D Scene Node	Tambah node adegan 3D
 	Add Virtual Camera	Tambah kamera virtual
@@ -6656,6 +6664,30 @@
 	The driver catalog could not be read.	Katalog driver tidak dapat dibaca.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset menyebut DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 dan memberi MainSoundConfiguration yang valid (RDD 52 bagian 8.6, ST 429-16)
 	Cloner…	Pengkloning…
+	Aligned	Sejajar
+	Clear All Strokes	Hapus semua goresan
+	Clone source: {x}, {y}	Sumber klon: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik pada gambar untuk menetapkan sumber klon.
+	Delete Stroke	Hapus goresan
+	Erase	Penghapus
+	Flow	Aliran
+	Hardness	Kekerasan
+	Mirror source	Cerminkan sumber
+	No clone source: Ctrl+click on the picture.	Belum ada sumber klon: Ctrl+klik pada gambar.
+	Opacity follows pressure	Opasitas mengikuti tekanan
+	Paint on monitor	Lukis di monitor
+	Paint this frame only	Lukis hanya pada bingkai ini
+	Sample earlier strokes	Ambil sampel juga dari goresan sebelumnya
+	Show source under the pointer	Tampilkan sumber di bawah penunjuk
+	Size follows pressure	Ukuran mengikuti tekanan
+	Source frame offset	Geseran bingkai sumber
+	Source rotation	Rotasi sumber
+	Source scale	Skala sumber
+	Spacing	Jarak
+	Stroke {n}: {tool}	Goresan {n}: {tool}
+	Strokes	Goresan
+	The source is outside the picture: nothing is painted here.	Sumber berada di luar gambar: tidak ada yang dilukis di sini.
+	Tool	Alat
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRIP
 	GENERATING	MEMBUAT
@@ -6708,6 +6740,12 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+	unknown	tidak diketahui
+	Free memory {free}, reserved {reserved}	Memori bebas {free}, dicadangkan {reserved}
+	Processors reserved {reserved} of {budget}	Prosesor dicadangkan {reserved} dari {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM bebas {free}, dicadangkan {reserved}
+	Waiting for your decision	Menunggu keputusan Anda
+	External request: {who}	Permintaan eksternal: {who}
 	Insert the selected words at the playhead	Sisipkan kata terpilih di playhead
 	Overwrite with the selected words at the playhead	Timpa dengan kata terpilih di playhead
 	Show Source Transcript (Shift+Z)	Tampilkan transkrip sumber (Shift+Z)
@@ -6729,6 +6767,10 @@
 	Track plane forward and apply	Lacak bidang maju dan terapkan
 	Tracking {done}/{total}	Melacak {done}/{total}
 	Plane applied	Bidang diterapkan
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Terdeteksi oleh kernel
+	Kernel driver	Driver kernel
+	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.
 	External source: {summary}	Sumber eksternal: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisi {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisi {revision}
@@ -6969,9 +7011,6 @@
 	The levels must ascend.	Level harus berurutan naik.
 	The monitoring LUT is no longer in the project.	LUT pemantauan sudah tidak ada di proyek.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Terdeteksi oleh kernel
-	Kernel driver	Driver kernel
-	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Komposisi Interop terenkripsi memiliki subtitel tanpa enkripsi, karena subtitel Interop tidak dapat dienkripsi (ISDCF Doc 14)
 	Note on Picture	Catatan pada Gambar
 	Click or drag on the Program monitor	Klik atau seret di monitor Program
@@ -7002,6 +7041,15 @@
 	Check error	Kesalahan pemeriksaan
 	The report was saved.	Laporan telah disimpan.
 	Bank {bank} of {banks}	Bank {bank} dari {banks}
+	Show the timecode on the device display	Tampilkan timecode di layar perangkat
+	This profile does not say how to show a timecode, so the switch has no effect.	Profil ini tidak menyebutkan cara menampilkan timecode, jadi sakelar ini tidak berpengaruh.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Templat harus diawali F0, diakhiri F7, dan berisi tepat satu penanda TC.
+	Digits	Digit
+	OSC remote control	Kendali jarak jauh OSC
+	Allow other computers	Izinkan komputer lain
+	Allowed senders (one IP address per line)	Pengirim yang diizinkan (satu alamat IP per baris)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Komputer lain hanya dapat mengendalikan CFA4 dari alamat yang tercantum di sini. Biarkan nonaktif jika Anda tidak memercayai jaringan Anda.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC di {address}: {messages} pesan, {rejected} ditolak, {malformed} rusak
 	This codec cannot go into the chosen container.	Kodek ini tidak dapat dimasukkan ke wadah yang dipilih.
 	This container is not supported for copying.	Wadah ini tidak didukung untuk penyalinan.
 	This cut point cannot be copied without re-encoding.	Titik potong ini tidak dapat disalin tanpa pengodean ulang.
@@ -7037,3 +7085,526 @@
 	Get Camera	Ambil kamera
 	Set Camera	Atur kamera
 	Delete Camera	Hapus kamera
+	Stopped with the engine	Berhenti bersama mesin
+	No finished tasks yet.	Belum ada tugas yang selesai.
+	{n} unreadable records left out	{n} catatan tak terbaca dilewati
+	Low priority	Prioritas rendah
+	High priority	Prioritas tinggi
+	Move earlier in the queue	Majukan dalam antrean
+	Move later in the queue	Mundurkan dalam antrean
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Gambar di sini dengan pena untuk mengujinya.
+	Copy the report	Salin laporan
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Penyiapan manual. CFA4 tidak menjalankan perintah apa pun di sini.
+	Install preview (not run)	Pratinjau pemasangan (tidak dijalankan)
+	Undo preview (not run)	Pratinjau pembatalan (tidak dijalankan)
+	Humanoid profile	Profil humanoid
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Pemeriksaan teknis animasi, bukan penilaian medis atau biomekanis.
+	Facing:	Arah hadap:
+	Left/right length difference (%):	Selisih panjang kiri/kanan (%):
+	Ignored bend (degrees):	Tekukan yang diabaikan (derajat):
+	Bone roles:	Peran tulang:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Rasio aspek terlindungi
+	Paint	Cat
+	Add Paint Stroke	Tambah sapuan kuas
+	Remove Paint Stroke	Hapus sapuan kuas
+	Change Paint Stroke	Ubah sapuan kuas
+	Clear Paint Strokes	Bersihkan sapuan kuas
+	List Paint Strokes	Daftar sapuan kuas
+	Camera controls…	Kontrol kamera…
+	Camera controls	Kontrol kamera
+	Reset to Defaults	Kembalikan ke bawaan
+	Restore when the camera is reconnected	Pulihkan saat kamera tersambung kembali
+	This camera has no controls.	Kamera ini tidak memiliki kontrol.
+	No camera found.	Kamera tidak ditemukan.
+	Remove the camera profile {name}?	Hapus profil kamera {name}?
+	Some values were not applied:	Beberapa nilai tidak diterapkan:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak merekam apa pun di sini.
+	Build Explainer Video	Buat video penjelasan
+	Update Explainer Video	Perbarui video penjelasan
+	Cancel Explainer Video	Batalkan Video Penjelasan
+	Explainer Build	Pembuatan video penjelasan
+	Explainer Update	Pembaruan video penjelasan
+	Explainer Script	Naskah video penjelasan
+	Update	Perbarui
+	Build	Buat
+	Explainer video scenes: {count}	Adegan video penjelasan: {count}
+	Caption styles	Gaya subjudul
+	Line spacing	Spasi baris
+	Margin	Batas tepi
+	Outline	Kontur
+	Database setup	Penyiapan basis data
+	Don't ask again	Jangan tanya lagi
+	Install and set up	Pasang dan siapkan
+	Not now	Nanti saja
+	Set up	Siapkan
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Antrean tugas dan fitur AI memerlukan basis data PostgreSQL, yang belum terpasang di komputer ini. Penyuntingan, pemutaran, dan penyimpanan tetap berfungsi tanpanya.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Antrean tugas dan fitur AI memerlukan klaster basis data CFA4, yang belum disiapkan untuk Anda. Penyuntingan, pemutaran, dan penyimpanan tetap berfungsi tanpanya.
+	These commands run as administrator, only after you approve this plan and enter your password:	Perintah ini dijalankan sebagai administrator, hanya setelah Anda menyetujui rencana ini dan memasukkan kata sandi:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	PostgreSQL yang lebih lama dari versi 18 terpasang. CFA4 tidak mengubah atau meningkatkannya, sehingga antrean tugas dan fitur AI tetap nonaktif. Penyuntingan tidak terpengaruh.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Trek subtitel ini diubah oleh orang lain setelah Anda memuatnya. Perubahan Anda tidak diterapkan.
+	Camera control is not available in this package.	Kontrol kamera tidak tersedia dalam paket ini.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}
+	Audio Input	Input Audio
+	Audio Output	Output Audio
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM terbentuk dengan benar dan menyebut komposisi, masa berlaku, dan kunci (ST 430-1 bagian 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Tanda tangan KDM terverifikasi dan mencakup kedua bagian yang diautentikasi (ST 430-1 bagian 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Masa berlaku KDM mencakup waktu pemeriksaan (ST 430-1 bagian 6.3.7 dan 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM ditujukan untuk komposisi dalam paket (ST 430-1 bagian 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM memiliki kunci untuk setiap berkas trek terenkripsi dalam komposisinya (ST 430-1 bagian 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Penerima KDM adalah sertifikat perangkat target yang diberikan (ST 430-1 bagian 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM tidak memiliki kunci yang tidak digunakan komposisinya (ST 430-1 bagian 6.3.9)
+	KDM Delivery	Pengiriman KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lapisan dicampur dalam cahaya linear, sehingga tepi lembut dan lapisan semi-transparan bisa berbeda dari program gambar. Impor versi gabungan agar sama persis dengan berkas.
+	The file stores no merged picture: it was built from the layers.	Berkas tidak menyimpan gambar gabungan: gambar dibuat dari lapisan.
+	16 bits per channel were reduced to 8.	16 bit per kanal diturunkan menjadi 8.
+	Text came in as pixels and cannot be edited.	Teks masuk sebagai piksel dan tidak dapat diedit.
+	A smart object came in as its stored pixels.	Objek pintar masuk dengan piksel tersimpannya.
+	Layer effects were left out.	Efek lapisan dilewati.
+	A vector mask was left out.	Masker vektor dilewati.
+	An adjustment or fill layer was left out.	Lapisan penyesuaian atau isian dilewati.
+	Layer data that is not understood was skipped.	Data lapisan yang tidak dipahami dilewati.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Masker potong diterapkan pada transparansi lapisan; memindahkan lapisan menjauhkannya dari dasarnya.
+	Clipping to a group is not supported: the layer was imported unclipped.	Pemotongan ke grup tidak didukung: lapisan diimpor tanpa dipotong.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Mode svg:plus diimpor sebagai Linear Dodge (Add), yang hanya mendekatinya.
+	The blend mode is not supported and was imported as Normal.	Mode pencampuran tidak didukung dan diimpor sebagai Normal.
+	A pass-through group with less than full opacity can look different.	Grup tembus dengan opasitas kurang dari penuh bisa terlihat berbeda.
+	An empty layer was left out.	Lapisan kosong dilewati.
+	Music Score	Partitur musik
+	New Score	Partitur baru
+	Add Track	Tambah trek
+	Remove Track	Hapus trek
+	Piano Roll	Gulungan piano
+	Sheet Music	Notasi balok
+	Quantize	Kuantisasi
+	Transpose Up	Transposisi naik
+	Transpose Down	Transposisi turun
+	This sequence has no score.	Sekuens ini belum memiliki partitur.
+	MIDI and MusicXML files	Berkas MIDI dan MusicXML
+	Use for AI tasks	Gunakan untuk tugas AI
+	This card drives the display, so a large AI task can make it stutter.	Kartu ini menggerakkan layar, sehingga tugas AI yang besar dapat membuatnya tersendat.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 tidak dapat mengetahui apakah kartu ini menggerakkan layar, sehingga diperlakukan seolah-olah demikian.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 tidak dapat membaca ukuran memori atau alamat kartu ini, sehingga tidak dapat diatur untuk tugas AI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 mendaftar GPU dan NPU yang dilaporkan sistem dan tidak mengubah apa pun pada sistem; “Gunakan untuk tugas AI” hanyalah pengaturan CFA4. Setiap pekerjaan juga berjalan di CPU bila tidak ada akselerator yang dapat mengambilnya.
+	Automatic Switching…	Peralihan Otomatis…
+	Automatic Switching	Peralihan Otomatis
+	Separate microphones	Mikrofon terpisah
+	Transcript speakers (less accurate)	Pembicara dari transkrip (kurang akurat)
+	Wide camera:	Kamera lebar:
+	Shortest shot (s):	Shot terpendek (d):
+	Cut before speech (s):	Potong sebelum bicara (d):
+	Not a microphone	Bukan mikrofon
+	No camera	Tanpa kamera
+	None (keep the shot)	Tidak ada (pertahankan shot)
+	The multi-camera source has no transcript with speakers.	Sumber multikamera tidak memiliki transkrip dengan pembicara.
+	Starts on {camera}	Mulai dari {camera}
+	No cuts: nobody speaks long enough to switch.	Tidak ada potongan: tidak ada yang bicara cukup lama untuk beralih.
+	{n} cut(s)	{n} potongan
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Runtime inferensi lokal belum terpasang.
+	The local inference runtime is not running. Turn it on first.	Runtime inferensi lokal tidak berjalan. Nyalakan dulu.
+	Confirm the expert-use warning first.	Konfirmasikan dulu peringatan penggunaan ahli.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Mesin inferensi tidak menjawab atau telah berhenti. Matikan lalu nyalakan lagi runtime.
+	The runtime does not support this model or this engine version.	Runtime tidak mendukung model ini atau versi mesin ini.
+	The model files are missing or have changed. Check the model in the Model Manager.	Berkas model hilang atau berubah. Periksa model di Pengelola Model.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Lisensi model ini belum diterima. Terimalah di Pengelola Model.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Memori tidak cukup, atau perangkat sedang sibuk atau tidak tersedia. Coba lagi nanti atau pilih model yang lebih kecil.
+	The security policy refused the request.	Kebijakan keamanan menolak permintaan.
+	The runtime could not complete the request. The details are in the diagnostics export.	Runtime tidak dapat menyelesaikan permintaan. Rinciannya ada di ekspor diagnostik.
+	Arrow	Panah
+	Straight	Lurus
+	Elbow	Siku
+	Line Width	Lebar Garis
+	Start Cap	Ujung Awal
+	End Cap	Ujung Akhir
+	Route	Rute
+	New Arrow	Panah Baru
+	Connect Line	Hubungkan Garis
+	Disconnect Line	Lepaskan Garis
+# CFA4-HUMANIZER-001
+	Accept	Terima
+	Added: {kind} “{value}”	Ditambahkan: {kind} “{value}”
+	Check rewrite	Periksa penulisan ulang
+	Formal and informal address are mixed	Sapaan resmi dan akrab tercampur
+	Humanizer	Pemanusiawi teks
+	Long sentences: {words} words on average	Kalimat panjang: rata-rata {words} kata
+	Missing or changed: {kind} “{value}”	Hilang atau berubah: {kind} “{value}”
+	No style hints	Tidak ada saran gaya
+	Nothing protected changed	Tidak ada isi terlindung yang berubah
+	Number	Angka
+	Original	Teks asli
+	Pasted text	Teks tempelan
+	Protected content	Isi terlindung
+	Quotation	Kutipan
+	Rewrite	Penulisan ulang
+	Rewrite applied	Penulisan ulang diterapkan
+	Stock phrase: “{phrase}”	Frasa klise: “{phrase}”
+	Style hints	Saran gaya
+	Term	Istilah
+	Text to Speech script	Naskah teks ke ucapan
+	Tidy up	Rapikan
+	{count} sentences start with “{word}”	{count} kalimat diawali dengan “{word}”
+	Blocked: not permitted	Diblokir: tidak diizinkan
+	Blocked: worker missing	Diblokir: proses pekerja tidak ada
+	Compress	Kompres
+	Compression job {job} started	Tugas kompresi {job} dimulai
+	GPU features, comma separated	Fitur GPU, dipisahkan koma
+	Manifest file	Berkas manifes
+	Missing GPU features: {features}	Fitur GPU yang hilang: {features}
+	Not valid: {count} problems	Tidak valid: {count} masalah
+	Other	Lainnya
+	Scratch directory	Folder sementara
+	Source files, comma separated	Berkas sumber, dipisahkan koma
+	Store directory	Folder penyimpanan
+	Supported	Didukung
+	Supported with limitations	Didukung dengan batasan
+	Template manifest	Manifes templat
+	Texture Compression…	Kompresi tekstur…
+	Valid: {files} files checked	Valid: {files} berkas diperiksa
+	H.266/VVC software encoding (VVenC)	Pengodean perangkat lunak H.266/VVC (VVenC)
+	Import notes	Catatan impor
+	Export notes	Catatan ekspor
+	Caption files	Berkas teks terjemahan
+	No camera parallax: using the Subspace Warp	Tidak ada paralaks kamera: Subspace Warp digunakan
+	No camera pose found: using the Subspace Warp	Pose kamera tidak ditemukan: Subspace Warp digunakan
+	Shows the 3-D Camera effect that was rendered last.	Menampilkan efek Kamera 3D yang terakhir dirender.
+	Do not change	Jangan ubah
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Sertifikat target…
+	Choose the KDM files	Pilih berkas KDM
+	KDM files (*.xml);;All files (*)	Berkas KDM (*.xml);;Semua berkas (*)
+	Choose the target device certificate	Pilih sertifikat perangkat target
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikat (*.pem *.crt *.cer *.der);;Semua berkas (*)
+	No KDM selected	Tidak ada KDM dipilih
+	KDM files: {n}	Berkas KDM: {n}
+	Target certificate: {name}	Sertifikat target: {name}
+	KDM checks	Pemeriksaan KDM
+	All KDMs	Semua KDM
+	Choose Instrument…	Instrumen…
+	Built-in synthesizer	Synthesizer bawaan
+	Preset number	Nomor preset
+	Render Audio…	Render audio…
+	Export PDF…	Ekspor PDF…
+	Instrument files	Berkas instrumen
+	PDF saved: {path}	PDF disimpan: {path}
+	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
+	Time (s)	Waktu (dtk)
+	Musical Note	Not musik
+	Key Velocity	Kekuatan tekan
+	Controller	Pengontrol
+	Pitch Bend	Tekukan nada
+	Aftertouch	Tekanan lanjutan
+	Controller number	Nomor pengontrol
+	Delete Event	Hapus peristiwa
+	Humanize	Buat lebih manusiawi
+	Event List	Daftar peristiwa
+	Record MIDI	Rekam MIDI
+	Stop Recording	Hentikan perekaman
+	Bar number	Nomor birama
+	Beat number	Nomor ketukan
+	Add at Playhead	Tambahkan di kepala pemutar
+	Move to Playhead	Pindahkan ke kepala pemutar
+	Remove Hit Point	Hapus titik sinkron
+	Align Tempo	Selaraskan tempo
+	Bar {bar}, beat {beat}: {seconds} s	Birama {bar}, ketukan {beat}: {seconds} s
+	Explainers	Penjelas
+	Explainer – Process	Penjelas – proses
+	Explainer – Comparison	Penjelas – perbandingan
+	Explainer – Timeline	Penjelas – linimasa
+	Explainer – Big Number	Penjelas – angka besar
+	Explainer – List	Penjelas – daftar
+	Explainer – Architecture	Penjelas – arsitektur
+	Three to six steps joined by arrows.	Tiga sampai enam langkah yang dihubungkan panah.
+	Two sides with a heading and three points each.	Dua sisi, masing-masing dengan judul dan tiga poin.
+	Up to five dated events down a line.	Hingga lima peristiwa bertanggal di sepanjang garis.
+	A large figure with a heading and an explanation.	Angka besar dengan judul dan penjelasan.
+	Up to five points that can appear one by one.	Hingga lima poin yang dapat muncul satu per satu.
+	Four boxes joined by connectors that follow them.	Empat kotak yang dihubungkan konektor yang mengikutinya.
+	Step {n}	Langkah {n}
+	Show Step {n}	Tampilkan langkah {n}
+	Event {n}	Peristiwa {n}
+	Show Event {n}	Tampilkan peristiwa {n}
+	Point {n}	Poin {n}
+	Show Point {n}	Tampilkan poin {n}
+	Box {n}	Kotak {n}
+	Show Box {n}	Tampilkan kotak {n}
+	Left Heading	Judul kiri
+	Right Heading	Judul kanan
+	Left Point {n}	Poin kiri {n}
+	Right Point {n}	Poin kanan {n}
+	Number Color	Warna angka
+	Caption	Keterangan
+	Import layered image	Impor gambar berlapis
+	{name} has several layers. How should it be imported?	{name} memiliki beberapa lapisan. Bagaimana cara mengimpornya?
+	As layers	Sebagai lapisan
+	Spatial Analysis	Analisis Spasial
+	Objects	Objek
+	Motion and Events	Gerakan dan Peristiwa
+	Object Boxes	Bingkai Objek
+	There are no tracked objects in this project.	Tidak ada objek terlacak dalam proyek ini.
+	No class	Tanpa kelas
+	Zones	Zona
+	Draw Zone	Gambar Zona
+	Draw Line	Gambar Garis
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik sudut-sudutnya di monitor Program. Enter menutup zona, Esc membatalkan.
+	Click the two ends on the Program monitor. Esc cancels.	Klik kedua ujungnya di monitor Program. Esc membatalkan.
+	Shortest stay that is listed	Durasi tinggal terpendek yang dicantumkan
+	Enters	Masuk
+	Leaves	Keluar
+	Stays	Tinggal
+	Crosses	Melintas
+	The sequence changed since this analysis. Analyze again.	Sekuens berubah sejak analisis ini. Analisis lagi.
+	Set Zone	Atur Zona
+	Remove Zone	Hapus Zona
+	List Zones	Daftar Zona
+	Set Spatial Overlay	Atur Lapisan Spasial
+	Add Zone	Tambah Zona
+	Change Zone	Ubah Zona
+	DVD titles	Judul DVD
+	Tick the sequences to write as further titles of the DVD	Centang urutan yang akan ditulis sebagai judul tambahan DVD
+	HDR Vivid Analysis…	Analisis HDR Vivid…
+	HDR Vivid Analysis	Analisis HDR Vivid
+	Sidecar file:	Berkas pendamping:
+	Frames to average:	Jumlah bingkai rata-rata:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Berkas trek gambar HDR dan komposisinya menandai HDR dengan cara yang sama (DCI HDR Addendum 1.2.2, bagian 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Gambar HDR memenuhi laju bingkai, ukuran, dan ukuran aliran kode dari DCI HDR Addendum 1.2.2 (tabel 2, 3 dan 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Berkas trek gambar P-HFR (ISDCF 2012) dikenali dan lajunya diperiksa; tidak ditulis
+	Relations	Hubungan
+	Trajectories	Lintasan gerak
+	Appears	Muncul
+	Disappears	Menghilang
+	Stops	Berhenti
+	Gets closer to	Mendekati
+	Stands still	Diam di tempat
+	Moves steadily	Bergerak stabil
+	Speeds up	Makin cepat
+	Slows down	Makin lambat
+	Turns	Berbelok
+	Left of	Di kiri dari
+	Right of	Di kanan dari
+	Overlaps	Bertumpang tindih dengan
+	Moves away from	Menjauh dari
+	Add Markers	Tambahkan penanda
+	These may be the same object, hidden for a while:	Ini mungkin objek yang sama, tersembunyi beberapa saat:
+	Join Objects	Gabungkan objek
+	Motion on the picture: the movement of the camera is included.	Gerakan pada gambar: gerakan kamera ikut terhitung.
+	Too many objects to compare with each other. Analyze fewer at once.	Terlalu banyak objek untuk saling dibandingkan. Analisis lebih sedikit sekaligus.
+	Analyze the tracked objects to see results here.	Analisis objek yang dilacak untuk melihat hasilnya di sini.
+	Nothing was found.	Tidak ada yang ditemukan.
+	{shown} of {total} results	{shown} dari {total} hasil
+	Analyze Tracked Objects	Analisis objek yang dilacak
+	Spatial Analysis Results	Hasil analisis spasial
+	Apply Spatial Findings	Terapkan hasil spasial
+	Add Spatial Markers	Tambahkan penanda spasial
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Dekode H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Dekode H.266/VVC (proses terpisah)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Paket codec terbatas yang terpasang ({extras}) tidak cocok dengan CFA4 ({base}). Perbarui keduanya bersamaan: {command}
+	Narration script	Naskah narasi
+	Plan delivery	Rencanakan pengucapan
+	Phrase	Frasa
+	Length scale	Skala durasi
+	Pause in milliseconds	Jeda (md)
+	Pronunciations, one per line: written = spoken	Pelafalan, satu per baris: tertulis = diucapkan
+	Target length (seconds)	Durasi target (detik)
+	Fit length	Sesuaikan durasi
+	Save take	Simpan take
+	Send to Text to Speech	Kirim ke Teks ke Ucapan
+	The length fits	Durasinya pas
+	Tempo adjusted to the length	Tempo disesuaikan dengan durasi
+	A shorter text is needed	Diperlukan teks yang lebih pendek
+	A longer text is needed	Diperlukan teks yang lebih panjang
+	Length scale and pause must be numbers	Skala durasi dan jeda harus berupa angka
+	{verdict}: {seconds} seconds	{verdict}: {seconds} dtk
+	Saved take {n}	Take {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Video bahasa isyarat ada di kanal 15 dengan label SLVS, header blok yang valid, dan metadata Sign Language Video dari komposisi (RDD 52 bagian 10.3.3 dan lampiran A, ISDCF Doc 13)
+	3D Reconstruction	Rekonstruksi 3D
+	Check Dataset…	Periksa Set Data…
+	Choose the folder of a COLMAP dataset.	Pilih folder set data COLMAP.
+	Starting a reconstruction is not available yet.	Memulai rekonstruksi belum tersedia.
+	Import Result…	Impor Hasil…
+	There are no reconstructions in this project.	Tidak ada rekonstruksi dalam proyek ini.
+	There is no 3D preview yet.	Belum ada pratinjau 3D.
+	COLMAP dataset folder	Folder set data COLMAP
+	Reconstruction result folder	Folder hasil rekonstruksi
+	{images} images, {cameras} cameras, {points} points	{images} gambar, {cameras} kamera, {points} titik
+	Expected time: not measured	Perkiraan waktu: belum diukur
+	Gaussian points: {n}	Titik Gauss: {n}
+	Files are missing	Berkas tidak ditemukan
+	The size of the scene is not known.	Ukuran adegan tidak diketahui.
+	Check Reconstruction Dataset	Periksa Set Data Rekonstruksi
+	Import Reconstruction	Impor Rekonstruksi
+	List Reconstructions	Daftar Rekonstruksi
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Editor Video
+	Linux video editor under development	Editor video Linux dalam pengembangan
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;lini masa;warna;grading;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	pendek;vertikal;reels;shorts;tiktok;klip;video;
+	video;video editor;timeline;color grading;nle;	video;editor video;lini masa;pewarnaan;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 adalah editor video native yang sedang dikembangkan untuk Ubuntu 26.04 pada sistem AMD64. Aplikasi ini menyediakan antarmuka penyuntingan dengan lini masa, impor dan ekspor media lokal, serta alat untuk mengolah gambar dan suara. Aplikasi ini dikembangkan terpisah dari proyek asalnya, dan versi pengembangan ini belum disetujui untuk rilis umum.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Mengubah pengaturan sistem untuk CFA4 (akses GPU, driver VA-API, aturan udev panel kontrol, brankas rahasia terenkripsi opsional, server PostgreSQL untuk antrean tugas, dan fitur AI)
+	CFA4 needs your password to apply the change you approved	CFA4 memerlukan kata sandi Anda untuk menerapkan perubahan yang Anda setujui
+	CFA4 Quick Clip	CFA4 Klip cepat
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Hambatan udara
+	Check narration	Periksa narasi
+	The sequence has no narration clips	Sekuens tidak memiliki klip narasi
+	Narration {n}	Narasi {n}
+	Partly	Sebagian
+	Differs	Berbeda
+	Cannot be checked	Tidak dapat diperiksa
+	Captions and speech	Takarir dan ucapan
+	Speech length	Durasi ucapan
+	Protected content in the audio	Konten terlindungi dalam audio
+	Character voice	Suara karakter
+	Audio and picture offset	Selisih audio dan gambar
+	The voice gave no word times	Suara tidak memberikan waktu kata
+	There are no captions over the narration	Tidak ada takarir di atas narasi
+	The captions and the speech say different words	Takarir dan ucapan berisi kata yang berbeda
+	A caption starts more than 200 ms from its speech	Sebuah takarir mulai lebih dari 200 md dari ucapannya
+	The captions follow the speech	Takarir mengikuti ucapan
+	The speech is within 5% of the target length	Ucapan berada dalam 5% dari durasi target
+	The speech misses the target length by more than 5%	Ucapan meleset lebih dari 5% dari durasi target
+	No target length was given	Durasi target tidak diberikan
+	The narration audio has no transcript	Audio narasi tidak memiliki transkrip
+	Some protected content was not recognised in the audio	Sebagian konten terlindungi tidak dikenali dalam audio
+	The protected content is recognised in the audio	Konten terlindungi dikenali dalam audio
+	There are no character voice profiles	Tidak ada profil suara karakter
+	Audio and picture offset needs a person to review it	Selisih audio dan gambar perlu ditinjau oleh orang
+	Explanation	Penjelasan
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Cuplikan adegan 3D
+	Evaluate 3D Scene	Evaluasi adegan 3D
+	Set Virtual Camera	Atur kamera virtual
+	Remove Virtual Camera	Hapus kamera virtual
+	Set 3D Light	Atur lampu 3D
+	Remove 3D Light	Hapus lampu 3D
+	Set 3D Scene Node	Atur node adegan 3D
+	Remove 3D Scene Node	Hapus node adegan 3D
+	Add 3D Animation Track	Tambah trek animasi 3D
+	Set 3D Keyframe	Atur bingkai kunci 3D
+	Remove 3D Keyframe	Hapus bingkai kunci 3D
+	Set 3D Viewport State	Atur status viewport 3D
+	Set 3D Selection	Atur seleksi 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Bertabrakan dengan lantai
+	Floor Position	Posisi lantai
+	Bounciness	Daya pantul
+	Friction	Gesekan
+	This camera has no permanent identifier; its device number can change.	Kamera ini tidak memiliki pengenal permanen; nomor perangkatnya dapat berubah.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum lalu maksimum
+	Maximum then Minimum	Maksimum lalu minimum
+	Color and Alpha	Warna dan alfa
+	Picture (lip sync)	Gambar (sinkron bibir)
+	Lip sync is not available yet	Sinkronisasi bibir belum tersedia
+	AI service: compute capability {version}	Layanan AI: kemampuan komputasi {version}
+	Activate Skill	Aktifkan skill
+	Deactivate Skill	Nonaktifkan skill
+	Delete Skill	Hapus skill
+	Evaluate Skill Gate	Evaluasi gerbang kualitas skill
+	Import Skill…	Impor skill…
+	Install Skill into Harness	Instal skill ke harness
+	Uninstall Skill from Harness	Hapus skill dari harness
+	List Skills	Daftar skill
+	Quarantine Skill	Karantina skill
+	Release Skill from Quarantine	Keluarkan skill dari karantina
+	Scan Skill for Security Issues	Pindai skill untuk masalah keamanan
+	Skill Report	Laporan skill
+	Skill State	Status skill
+	Validate Skill	Validasi skill
+	Quarantined	Dikarantina
+skills.error	AUDIT_UNAVAILABLE	Log audit tidak dapat ditulis, sehingga tindakan tidak dapat dijalankan.
+skills.error	SCANNER_MISSING	Pemindai keamanan belum terpasang; pemindaian tidak dijalankan.
+skills.error	SKILLQA_BAD_ARGUMENTS	Parameter tidak valid.
+skills.error	SKILLQA_INTERNAL	Kesalahan internal pada pemeriksaan skill.
+skills.error	SKILLQA_OUTPUT_INVALID	Keluaran pemeriksaan skill tidak valid dan tidak diterima.
+skills.error	SKILLQA_POLICY_INVALID	Berkas aturan gerbang kualitas tidak valid.
+skills.error	SKILLQA_REVIEW_INVALID	Sertifikat tinjauan tidak valid.
+skills.error	SKILLQA_TIMEOUT	Pemeriksaan skill melampaui batas waktu.
+skills.error	SKILL_AMBIGUOUS_ID	ID cocok dengan beberapa skill; berikan lebih banyak.
+skills.error	SKILL_BAD_TRANSITION	Tindakan ini tidak diizinkan dari status saat ini.
+skills.error	SKILL_BLOCKED	Gerbang kualitas memblokir skill; tidak dapat diaktifkan.
+skills.error	SKILL_CONFIRM_REQUIRED	Tindakan ini memerlukan konfirmasi eksplisit.
+skills.error	SKILL_INVALID_ARCHIVE	Paket skill tidak valid atau tidak terbaca.
+skills.error	SKILL_IO_ERROR	Operasi berkas gagal saat mengelola skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill melampaui batas ukuran atau jumlah berkas yang diizinkan.
+skills.error	SKILL_NOT_FOUND	Skill tidak ditemukan.
+skills.error	SKILL_PATH_ESCAPE	Skill akan keluar dari direktorinya sendiri (jalur terlarang atau tautan simbolis).
+skills.error	SKILL_UNKNOWN_ID	Tidak ada skill dengan ID itu di registri.
+	Files	Berkas
+	Validated	Tervalidasi
+	Reviewed	Sudah ditinjau
+	Review queue	Antrean tinjauan
+	Released	Dilepas
+	Skill Manager	Pengelola skill
+	Import File…	Impor berkas…
+	Import Folder…	Impor folder…
+	Finding	Temuan
+	Harness	Harness
+	Uninstall…	Copot…
+	Installs	Pemasangan
+	Scan	Pindai
+	Evaluate gate	Nilai gerbang mutu
+	Deactivate	Nonaktifkan
+	Quarantine…	Karantina…
+	Activate…	Aktifkan…
+	Release…	Lepaskan…
+	Release this skill from quarantine?	Lepaskan skill ini dari karantina?
+	Delete this skill and its reports? This cannot be undone.	Hapus skill ini beserta laporannya? Tindakan ini tidak dapat dibatalkan.
+	Working…	Sedang diproses…
+	No skills. Import a skill file or folder.	Tidak ada skill. Impor berkas atau folder skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Laporan menunjukkan skill seperti saat laporan dibuat; menilai gerbang mutu membuat laporan baru.
+	Changes since the previous version:	Perubahan sejak versi sebelumnya:
+	Allowed tools	Alat yang diizinkan
+	Reason for quarantine:	Alasan karantina:
+	The gate did not pass. Give the reason for overriding it:	Gerbang mutu tidak lolos. Berikan alasan untuk mengabaikannya:
+	Activate this skill?	Aktifkan skill ini?
+	User folder	Folder pengguna
+	Project folder	Folder proyek
+	Install for Claude Code into:	Pasang untuk Claude Code ke:
+	Skill Manager…	Pengelola skill…
+skills.error	INSTALL_NOT_APPROVED	Skill tidak lolos gerbang mutu sehingga tidak dapat dipasang.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Harness ini belum memiliki lokasi pemasangan yang teruji; hanya folder skill Claude Code yang didukung.
+skills.error	INSTALL_EXISTS	Skill dengan nama itu sudah terpasang; hanya ditimpa bila diminta secara tegas.
+skills.error	INSTALL_PATH_ESCAPE	Tujuan pemasangan akan keluar dari folder skill yang diizinkan.
+skills.error	INSTALL_HASH_MISMATCH	Isinya berbeda dari keadaan yang telah diperiksa, operasi dihentikan.
+skills.error	UNINSTALL_NOT_OURS	CFA4 tidak memasang skill ini sehingga tidak dihapus.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Salinan terpasang masih ada karena telah diubah atau tidak dapat dihapus. Periksa secara manual.
+skills.error	SKILL_STILL_INSTALLED	Skill masih terpasang dan tidak dapat dihapus. Copot, nonaktifkan, atau karantina dahulu.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Uji coba: skill {name} akan dipasang ke {target} ({count} berkas, {bytes} bita). Tidak ada yang ditulis.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Uji coba: sudah ada skill di {target}; hanya diganti bila diminta secara tegas.
+skills.install	Install the skill {name} into {target}?	Pasang skill {name} ke {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} dipasang ke {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Uji coba: skill {name} akan dihapus dari {target}. Tidak ada yang ditulis.
+skills.install	Remove the skill {name} from {target}?	Hapus skill {name} dari {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari {target}.
+	Coverage	Cakupan
+	Exact name	Nama persis
+	New executables	Berkas eksekusi baru
+	Origin	Asal
+	Policy version	Versi kebijakan
+	Quality gate	Gerbang mutu
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Edit Nilai
+	Steps waiting for approval: {steps}	Langkah yang menunggu persetujuan: {steps}
+	Local AI Servers	Server AI Lokal
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Tandai server hanya jika ia menjalankan modelnya di komputer ini. CFA4 tidak dapat memeriksanya, dan teks yang Anda kirim akan sampai ke sana.
+	Models: {list}	Model: {list}
+	No local server found.	Server lokal tidak ditemukan.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Hanya alamat di komputer ini yang diterima, misalnya http://127.0.0.1:11434
+	Runs on this computer	Berjalan di komputer ini
+	Search for Local Servers	Cari Server Lokal
+	Show Models	Tampilkan Model
+	The program that talks to AI servers is not installed.	Program yang berkomunikasi dengan server AI tidak terpasang.
+	The request to the AI server failed.	Permintaan ke server AI gagal.
+	The server asks for a key, which is not supported yet.	Server meminta kunci, yang belum didukung.
+	The server does not answer.	Server tidak menjawab.
+	{model} (runs in a cloud)	{model} (berjalan di cloud)
