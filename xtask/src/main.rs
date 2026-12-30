@@ -158,6 +158,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("text", 1),
     ("route", 1),
     ("audit", 1),
+    ("assurance", 2),
     ("adapters", 1),
     ("tcsync", 1),
     ("tlx", 1),
@@ -601,6 +602,22 @@ fn ci() -> Result<(), String> {
     let cargo = env!("CARGO");
     fmt_check()?;
     run(Command::new(cargo).args(["clippy", "--workspace", "--all-targets", "--release", "--", "-D", "warnings"]))?;
+    // The audit tool is behind a feature (CFA4-AUDIT-PROJECT-001): compile and test that branch too.
+    run(Command::new(cargo).args([
+        "clippy",
+        "-p",
+        "cfa4-store",
+        "-p",
+        "cfa4-cli",
+        "--all-targets",
+        "--release",
+        "--features",
+        "cfa4-store/assurance,cfa4-cli/assurance",
+        "--",
+        "-D",
+        "warnings",
+    ]))?;
+    run(Command::new(cargo).args(["test", "-p", "cfa4-store", "--release", "--features", "assurance", "--lib", "assurance"]))?;
     // Full optimized release tests (including FFmpeg oracles) run in the dedicated CI job.
     layers()?;
     assets()?;

@@ -1398,6 +1398,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-assurance"
+version = "0.10.0"
+dependencies = [
+ "cfa4-audit",
+ "chrono",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-atracenc"
 version = "0.10.0"
 dependencies = [
@@ -3447,6 +3459,7 @@ dependencies = [
 name = "cfa4-store"
 version = "0.10.0"
 dependencies = [
+ "cfa4-assurance",
  "cfa4-audit",
  "cfa4-captions",
  "cfa4-creative-workflow",

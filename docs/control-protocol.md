@@ -354,3 +354,11 @@ checked, and a wrong one is an error reply.
 | `io.input.close` | `{device}` | `{open: false}` |
 | `io.capture.start` | `{device, pull?}` | `{started, pulled, firstSeq, lastSeq, stats}`; `pull` (0 to 10 000) takes that many frames at once |
 | `io.capture.stop` | `{device}` | `{started: false, stats}` |
+
+## Project audit (`assurance.*`)
+
+Only in a `cfa4-cli` built with `--features assurance` (CFA4-AUDIT-PROJECT-001, a developer tool that is not in the
+user packages). `assurance.rules` → `{rulesetSha256, rules}`; `assurance.runs` → `{runs}`; `assurance.report {runId}` →
+the canonical JSON report with its SHA-256; `assurance.legacyImport {path}` → `{records, added}`. The same methods:
+`cfa4-cli assurance rules|runs|report <runId>|legacy-import <inventory.json>`. They need the CFA4 PostgreSQL cluster.
+No method records a person's verdict (R5.12).

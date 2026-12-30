@@ -320,6 +320,7 @@ const NOT_CODECS: &[&str] = &[
     "account-client",
     "secret-broker",
     "audit",
+    "assurance",
     "automation",
     "avi",
     "bitstream",

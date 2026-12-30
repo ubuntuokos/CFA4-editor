@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-MODEL-001",
+      "version": 1,
+      "title": "modell nincs a repóban és a csomagban (R4.7)",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "új"
+    },
+    {
+      "id": "CAR-MODEL-002",
+      "version": 1,
+      "title": "minden modellnek van licence és SHA-256-a",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "új: modelljegyzék"
+    }
+  ]
+}
